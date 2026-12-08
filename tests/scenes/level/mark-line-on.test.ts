@@ -12,6 +12,7 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { MARK_LINE_LISTED, isLined } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { modelLessEdges } from './less-edges';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
 
 /** This file's own time limit, in milliseconds: it builds the scene's view and reads no pack. */
@@ -56,7 +57,7 @@ describe('the line\'s one switch is ON in the game as built (addendum 029, rule 
       const m = made(window);
       expect(isLined(m.body), window).toBe(true);
       expect(isLined(m.boss), window).toBe(false);
-      const model = new SceneModel();
+      const model = modelLessEdges();
       model.tick(m.state, []);
       const list = copy(model.list(m.state, 0));
       const own = marksOf(list, m.body.id);

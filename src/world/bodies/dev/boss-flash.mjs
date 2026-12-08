@@ -108,6 +108,8 @@ try {
   await page.goto(`${base}/src/world/bodies/dev/index.html`);
   await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 120000 });
   await page.evaluate(() => window.bodiesDev.load());
+  // the colour the game lays a hit's shape in, as the page's painters hand it (dev.ts, hitColours: the setting HitFlash_rgb, addendum 047)
+  facts.pulse = await page.evaluate(() => window.bodiesDev.hitColours().pulse);
   facts.marks = await page.evaluate(() => { window.bodiesDev.floorOn(); return window.bodiesDev.marksOn(); });
   facts.game = await page.evaluate(() => window.bodiesDev.gameOn());
   Object.assign(facts, { width, height });
@@ -121,6 +123,13 @@ try {
   const runs = [];
   for (let i = 0; i < said.length;) { let j = i; while (j < said.length && said[j] === said[i]) j++; runs.push({ what: said[i], from: flags.from + 1 + i, steps: j - i }); i = j; }
   const white = runs.filter((r) => r.what === '1'), between = runs.filter((r) => r.what === '0');
+  // A FLASH AT AN EDGE OF THE LISTED STEPS is seen in part: the fight is listed from its first hit to its last, and a
+  // flash the last hit starts runs on past the list (MEASURED Dec 7, 2026 on the joined head 86ef8dca: one flash of one
+  // step among 95 of three). Each flash shorter than the longest is named with where it stands, so that a flash cut
+  // short INSIDE the fight is told apart from one the list's edge cuts.
+  const end = flags.from + said.length;
+  const where = (r) => (r.from + r.steps - 1 === end ? 'cut by the end of the listed steps' : r.from === flags.from + 1 ? 'begun before the listed steps' : 'inside the fight');
+  const whole = white.filter((r) => where(r) === 'inside the fight');
   const starts = white.map((r) => r.from);
   const rests = starts.slice(1).map((s, i) => s - starts[i]);
   const most = (list) => list.reduce((m, x) => Math.max(m, x), 0), least = (list) => list.reduce((m, x) => Math.min(m, x), Infinity);
@@ -130,9 +139,10 @@ try {
   facts.flag = {
     from: flags.from + 1, to: flags.to, steps: said.length, flagged: count('1'), plain: count('0'), notListed: count('-'),
     share: count('1') / (count('1') + count('0')), flashes: white.length, flashStepsLeast: least(white.map((r) => r.steps)), flashStepsMost: most(white.map((r) => r.steps)),
+    wholeFlashStepsLeast: least(whole.map((r) => r.steps)), short: white.filter((r) => r.steps < most(white.map((x) => x.steps))).map((r) => ({ from: r.from, steps: r.steps, where: where(r) })),
     startToStartLeast: least(rests), plainRunLeast: least(between.map((r) => r.steps)), fullestSecond: { ...fullest, share: fullest.flagged / HZ }, said,
   };
-  console.log(`bodies boss flash: THE FLAG, steps ${facts.flag.from} to ${facts.flag.to}: ${facts.flag.flagged} of ${facts.flag.flagged + facts.flag.plain} listed steps carry it (${(100 * facts.flag.share).toFixed(1)} percent; ${facts.flag.notListed} steps not listed); ${white.length} flashes of ${facts.flag.flashStepsLeast} to ${facts.flag.flashStepsMost} steps, start to start at least ${facts.flag.startToStartLeast} steps; the fullest second from step ${fullest.from}: ${fullest.flagged} of ${HZ}`);
+  console.log(`bodies boss flash: THE FLAG, steps ${facts.flag.from} to ${facts.flag.to}: ${facts.flag.flagged} of ${facts.flag.flagged + facts.flag.plain} listed steps carry it (${(100 * facts.flag.share).toFixed(1)} percent; ${facts.flag.notListed} steps not listed); ${white.length} flashes of ${facts.flag.flashStepsLeast} to ${facts.flag.flashStepsMost} steps, start to start at least ${facts.flag.startToStartLeast} steps; shorter than the longest: ${facts.flag.short.length === 0 ? 'none' : facts.flag.short.map((r) => `step ${r.from}, ${r.steps} (${r.where})`).join('; ')}; the fullest second from step ${fullest.from}: ${fullest.flagged} of ${HZ}`);
 
   // 2. THE PICTURE, every step of the thickest second, the game's own way and the page's lever (dev.ts, bossHit)
   facts.ways = {};

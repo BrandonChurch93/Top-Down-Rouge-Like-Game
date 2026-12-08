@@ -1,0 +1,4353 @@
+{
+ "head": "9909ab68e4cf39ee658bd6d89d853088275ffc59",
+ "picksOfTheScript": {
+  "found": 8,
+  "edgeDark": 70,
+  "edgeDrop": 50,
+  "gallop": 0.9
+ },
+ "cases": {
+  "wings p wide": {
+   "pxPerL": 106.67,
+   "cut": [
+    480,
+    228,
+    1440,
+    948
+   ],
+   "ticks": [
+    904,
+    952
+   ],
+   "laidAtTick": 938,
+   "life": [
+    938,
+    944
+   ],
+   "pictures_of_the_life": 7,
+   "gallop": {
+    "fastest_L_a_second": 4.0,
+    "slowest_of_the_life_L_a_second": 4.0,
+    "facing_over_the_life": [
+     1
+    ],
+    "L_a_second_tick_by_tick": {
+     "905": 4.0,
+     "906": 4.0,
+     "907": 4.0,
+     "908": 4.0,
+     "909": 4.0,
+     "910": 4.0,
+     "911": 4.0,
+     "912": 4.0,
+     "913": 4.0,
+     "914": 4.0,
+     "915": 4.0,
+     "916": 4.0,
+     "917": 4.0,
+     "918": 4.0,
+     "919": 4.0,
+     "920": 4.0,
+     "921": 4.0,
+     "922": 4.0,
+     "923": 4.0,
+     "924": 4.0,
+     "925": 4.0,
+     "926": 4.0,
+     "927": 4.0,
+     "928": 4.0,
+     "929": 4.0,
+     "930": 4.0,
+     "931": 4.0,
+     "932": 4.0,
+     "933": 4.0,
+     "934": 4.0,
+     "935": 4.0,
+     "936": 4.0,
+     "937": 3.68,
+     "938": 4.0,
+     "939": 4.0,
+     "940": 4.0,
+     "941": 4.0,
+     "942": 4.0,
+     "943": 4.0,
+     "944": 4.0,
+     "945": 4.0,
+     "946": 4.0,
+     "947": 4.0,
+     "948": 4.0,
+     "949": 4.0,
+     "950": 4.0,
+     "951": 4.0,
+     "952": 4.0
+    }
+   },
+   "heStandsWhiteOfAHitAtTheTicks": [
+    937,
+    938,
+    939
+   ],
+   "ofThemInTheLife": [
+    938,
+    939
+   ],
+   "twinEqualBeforeItIsLaid": 2,
+   "rows": [
+    {
+     "tick": 938,
+     "step": 0,
+     "px": 1924,
+     "standsOff": 32.8,
+     "light": 30.7,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      503,
+      240,
+      532,
+      523
+     ],
+     "wide": 30,
+     "hisGroundPointInTheCut": [
+      474.5,
+      379.7
+     ],
+     "sweepPxWithoutTheMarks": 2524,
+     "sweepInAMarkPx": 1802,
+     "edgePxInTheSweep": 56,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 236977
+    },
+    {
+     "tick": 939,
+     "step": 1,
+     "px": 7629,
+     "standsOff": 31.7,
+     "light": 29.9,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      453,
+      215,
+      532,
+      549
+     ],
+     "wide": 80,
+     "hisGroundPointInTheCut": [
+      474.4,
+      381.0
+     ],
+     "sweepPxWithoutTheMarks": 9447,
+     "sweepInAMarkPx": 6834,
+     "edgePxInTheSweep": 23,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 236977
+    },
+    {
+     "tick": 940,
+     "step": 2,
+     "px": 8755,
+     "standsOff": 28.0,
+     "light": 26.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      425,
+      210,
+      525,
+      560
+     ],
+     "wide": 101,
+     "hisGroundPointInTheCut": [
+      474.4,
+      382.3
+     ],
+     "sweepPxWithoutTheMarks": 11595,
+     "sweepInAMarkPx": 8766,
+     "edgePxInTheSweep": 374,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 237049
+    },
+    {
+     "tick": 941,
+     "step": 3,
+     "px": 8715,
+     "standsOff": 28.0,
+     "light": 26.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      409,
+      207,
+      509,
+      557
+     ],
+     "wide": 101,
+     "hisGroundPointInTheCut": [
+      474.4,
+      383.6
+     ],
+     "sweepPxWithoutTheMarks": 11612,
+     "sweepInAMarkPx": 9054,
+     "edgePxInTheSweep": 382,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 237383
+    },
+    {
+     "tick": 942,
+     "step": 4,
+     "px": 7522,
+     "standsOff": 22.6,
+     "light": 21.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      402,
+      208,
+      499,
+      558
+     ],
+     "wide": 98,
+     "hisGroundPointInTheCut": [
+      474.4,
+      384.9
+     ],
+     "sweepPxWithoutTheMarks": 11014,
+     "sweepInAMarkPx": 8820,
+     "edgePxInTheSweep": 357,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 237486
+    },
+    {
+     "tick": 943,
+     "step": 5,
+     "px": 5563,
+     "standsOff": 17.1,
+     "light": 16.1,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      395,
+      204,
+      491,
+      554
+     ],
+     "wide": 97,
+     "hisGroundPointInTheCut": [
+      474.4,
+      386.2
+     ],
+     "sweepPxWithoutTheMarks": 9110,
+     "sweepInAMarkPx": 7361,
+     "edgePxInTheSweep": 234,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 237057
+    },
+    {
+     "tick": 944,
+     "step": 6,
+     "px": 1809,
+     "standsOff": 14.7,
+     "light": 13.7,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      397,
+      199,
+      488,
+      538
+     ],
+     "wide": 92,
+     "hisGroundPointInTheCut": [
+      474.3,
+      387.5
+     ],
+     "sweepPxWithoutTheMarks": 6609,
+     "sweepInAMarkPx": 5051,
+     "edgePxInTheSweep": 198,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 236787
+    }
+   ],
+   "marks": [
+    {
+     "kind": "circle",
+     "attack": "Fuse Roll",
+     "class": "Heavy",
+     "tellAt": 864,
+     "liveAt": 998,
+     "endAt": 999,
+     "px": [
+      1425.74,
+      700.43
+     ],
+     "shape": {
+      "kind": "circle",
+      "x": -0.42048070843909624,
+      "y": 8.893797393002478,
+      "r": 2
+     },
+     "lane": null,
+     "pxPerL": 106.66666666666667
+    },
+    {
+     "kind": "capsule",
+     "attack": "Fuse Roll",
+     "class": "Hit",
+     "tellAt": 895,
+     "liveAt": 955,
+     "endAt": 1029,
+     "px": [
+      1105.74,
+      737.76
+     ],
+     "shape": {
+      "kind": "capsule",
+      "x0": -1.8038374078652089,
+      "y0": 9.126434893055421,
+      "x1": -1.8563616559963743,
+      "y1": 8.818543224921857,
+      "r": 0.34383015980365333
+     },
+     "lane": {
+      "kind": "box",
+      "x": -3.4204807084390962,
+      "y": 9.243797393002477,
+      "hx": -1.9293148698625335,
+      "hy": 0.32912814290202874,
+      "w": 0.5
+     },
+     "pxPerL": 106.66666666666667
+    }
+   ],
+   "edgePxChangedOverTheLife": 0,
+   "edgePxInTheSweepOverTheLife": 1624
+  },
+  "wings p phoneUpright": {
+   "pxPerL": 128.59,
+   "cut": [
+    108,
+    1590,
+    1068,
+    2310
+   ],
+   "ticks": [
+    904,
+    952
+   ],
+   "laidAtTick": 938,
+   "life": [
+    938,
+    944
+   ],
+   "pictures_of_the_life": 7,
+   "gallop": {
+    "fastest_L_a_second": 4.0,
+    "slowest_of_the_life_L_a_second": 4.0,
+    "facing_over_the_life": [
+     1
+    ],
+    "L_a_second_tick_by_tick": {
+     "905": 4.0,
+     "906": 4.0,
+     "907": 4.0,
+     "908": 4.0,
+     "909": 4.0,
+     "910": 4.0,
+     "911": 4.0,
+     "912": 4.0,
+     "913": 4.0,
+     "914": 4.0,
+     "915": 4.0,
+     "916": 4.0,
+     "917": 4.0,
+     "918": 4.0,
+     "919": 4.0,
+     "920": 4.0,
+     "921": 4.0,
+     "922": 4.0,
+     "923": 4.0,
+     "924": 4.0,
+     "925": 4.0,
+     "926": 4.0,
+     "927": 4.0,
+     "928": 4.0,
+     "929": 4.0,
+     "930": 4.0,
+     "931": 4.0,
+     "932": 4.0,
+     "933": 4.0,
+     "934": 4.0,
+     "935": 4.0,
+     "936": 4.0,
+     "937": 4.0,
+     "938": 4.0,
+     "939": 4.0,
+     "940": 4.0,
+     "941": 4.0,
+     "942": 4.0,
+     "943": 4.0,
+     "944": 4.0,
+     "945": 4.0,
+     "946": 4.0,
+     "947": 4.0,
+     "948": 4.0,
+     "949": 4.0,
+     "950": 4.0,
+     "951": 4.0,
+     "952": 4.0
+    }
+   },
+   "heStandsWhiteOfAHitAtTheTicks": [
+    923,
+    924,
+    925
+   ],
+   "ofThemInTheLife": [],
+   "twinEqualBeforeItIsLaid": 2,
+   "rows": [
+    {
+     "tick": 938,
+     "step": 0,
+     "px": 3369,
+     "standsOff": 32.3,
+     "light": 30.3,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      505,
+      212,
+      539,
+      553
+     ],
+     "wide": 35,
+     "hisGroundPointInTheCut": [
+      474.7,
+      382.1
+     ],
+     "sweepPxWithoutTheMarks": 4415,
+     "sweepInAMarkPx": 3226,
+     "edgePxInTheSweep": 50,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 297260
+    },
+    {
+     "tick": 939,
+     "step": 1,
+     "px": 10370,
+     "standsOff": 28.2,
+     "light": 26.6,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      445,
+      181,
+      539,
+      584
+     ],
+     "wide": 95,
+     "hisGroundPointInTheCut": [
+      474.7,
+      382.8
+     ],
+     "sweepPxWithoutTheMarks": 13245,
+     "sweepInAMarkPx": 10047,
+     "edgePxInTheSweep": 7,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 297402
+    },
+    {
+     "tick": 940,
+     "step": 2,
+     "px": 12699,
+     "standsOff": 27.1,
+     "light": 25.5,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      411,
+      173,
+      530,
+      594
+     ],
+     "wide": 120,
+     "hisGroundPointInTheCut": [
+      474.7,
+      383.5
+     ],
+     "sweepPxWithoutTheMarks": 16996,
+     "sweepInAMarkPx": 13234,
+     "edgePxInTheSweep": 432,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 299603
+    },
+    {
+     "tick": 941,
+     "step": 3,
+     "px": 12699,
+     "standsOff": 26.4,
+     "light": 24.9,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      399,
+      171,
+      519,
+      594
+     ],
+     "wide": 121,
+     "hisGroundPointInTheCut": [
+      474.6,
+      384.2
+     ],
+     "sweepPxWithoutTheMarks": 17152,
+     "sweepInAMarkPx": 13576,
+     "edgePxInTheSweep": 454,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 304028
+    },
+    {
+     "tick": 942,
+     "step": 4,
+     "px": 11041,
+     "standsOff": 21.7,
+     "light": 20.5,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      391,
+      172,
+      509,
+      594
+     ],
+     "wide": 119,
+     "hisGroundPointInTheCut": [
+      474.6,
+      384.9
+     ],
+     "sweepPxWithoutTheMarks": 16545,
+     "sweepInAMarkPx": 13309,
+     "edgePxInTheSweep": 527,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 307748
+    },
+    {
+     "tick": 943,
+     "step": 5,
+     "px": 8397,
+     "standsOff": 17.0,
+     "light": 16.0,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      383,
+      170,
+      498,
+      591
+     ],
+     "wide": 116,
+     "hisGroundPointInTheCut": [
+      474.6,
+      385.5
+     ],
+     "sweepPxWithoutTheMarks": 14077,
+     "sweepInAMarkPx": 11442,
+     "edgePxInTheSweep": 446,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 311649
+    },
+    {
+     "tick": 944,
+     "step": 6,
+     "px": 2588,
+     "standsOff": 14.7,
+     "light": 13.7,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      382,
+      169,
+      490,
+      572
+     ],
+     "wide": 109,
+     "hisGroundPointInTheCut": [
+      474.6,
+      386.2
+     ],
+     "sweepPxWithoutTheMarks": 9957,
+     "sweepInAMarkPx": 7749,
+     "edgePxInTheSweep": 424,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 314159
+    }
+   ],
+   "marks": [
+    {
+     "kind": "circle",
+     "attack": "Fuse Roll",
+     "class": "Heavy",
+     "tellAt": 864,
+     "liveAt": 998,
+     "endAt": 999,
+     "px": [
+      1150.95,
+      2091.8
+     ],
+     "shape": {
+      "kind": "circle",
+      "x": -0.41887446562397646,
+      "y": 8.890062267933194,
+      "r": 2
+     },
+     "lane": null,
+     "pxPerL": 128.5889229720473
+    },
+    {
+     "kind": "capsule",
+     "attack": "Fuse Roll",
+     "class": "Hit",
+     "tellAt": 895,
+     "liveAt": 955,
+     "endAt": 1029,
+     "px": [
+      765.19,
+      2136.81
+     ],
+     "shape": {
+      "kind": "capsule",
+      "x0": -1.802231165050089,
+      "y0": 9.122699767986138,
+      "x1": -1.8547554131812545,
+      "y1": 8.814808099852574,
+      "r": 0.34383015980365333
+     },
+     "lane": {
+      "kind": "box",
+      "x": -3.4188744656239765,
+      "y": 9.240062267933194,
+      "hx": -1.9293148698625335,
+      "hy": 0.32912814290202874,
+      "w": 0.5
+     },
+     "pxPerL": 128.5889229720473
+    }
+   ],
+   "edgePxChangedOverTheLife": 0,
+   "edgePxInTheSweepOverTheLife": 2340
+  },
+  "wings reduced p wide": {
+   "pxPerL": 106.67,
+   "cut": [
+    480,
+    228,
+    1440,
+    948
+   ],
+   "ticks": [
+    904,
+    952
+   ],
+   "laidAtTick": 938,
+   "life": [
+    938,
+    944
+   ],
+   "pictures_of_the_life": 7,
+   "gallop": {
+    "fastest_L_a_second": 4.0,
+    "slowest_of_the_life_L_a_second": 4.0,
+    "facing_over_the_life": [
+     1
+    ],
+    "L_a_second_tick_by_tick": {
+     "905": 4.0,
+     "906": 4.0,
+     "907": 4.0,
+     "908": 4.0,
+     "909": 4.0,
+     "910": 4.0,
+     "911": 4.0,
+     "912": 4.0,
+     "913": 4.0,
+     "914": 4.0,
+     "915": 4.0,
+     "916": 4.0,
+     "917": 4.0,
+     "918": 4.0,
+     "919": 4.0,
+     "920": 4.0,
+     "921": 4.0,
+     "922": 4.0,
+     "923": 4.0,
+     "924": 4.0,
+     "925": 4.0,
+     "926": 4.0,
+     "927": 4.0,
+     "928": 4.0,
+     "929": 4.0,
+     "930": 4.0,
+     "931": 4.0,
+     "932": 4.0,
+     "933": 4.0,
+     "934": 4.0,
+     "935": 4.0,
+     "936": 4.0,
+     "937": 3.68,
+     "938": 4.0,
+     "939": 4.0,
+     "940": 4.0,
+     "941": 4.0,
+     "942": 4.0,
+     "943": 4.0,
+     "944": 4.0,
+     "945": 4.0,
+     "946": 4.0,
+     "947": 4.0,
+     "948": 4.0,
+     "949": 4.0,
+     "950": 4.0,
+     "951": 4.0,
+     "952": 4.0
+    }
+   },
+   "heStandsWhiteOfAHitAtTheTicks": [],
+   "ofThemInTheLife": [],
+   "twinEqualBeforeItIsLaid": 2,
+   "rows": [
+    {
+     "tick": 938,
+     "step": 0,
+     "px": 1748,
+     "standsOff": 24.7,
+     "light": 21.2,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      500,
+      240,
+      532,
+      523
+     ],
+     "wide": 33,
+     "hisGroundPointInTheCut": [
+      474.5,
+      379.7
+     ],
+     "sweepPxWithoutTheMarks": 2394,
+     "sweepInAMarkPx": 1690,
+     "edgePxInTheSweep": 52,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 236977
+    },
+    {
+     "tick": 939,
+     "step": 1,
+     "px": 6916,
+     "standsOff": 24.5,
+     "light": 20.1,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      453,
+      215,
+      532,
+      548
+     ],
+     "wide": 80,
+     "hisGroundPointInTheCut": [
+      474.4,
+      381.0
+     ],
+     "sweepPxWithoutTheMarks": 9217,
+     "sweepInAMarkPx": 6644,
+     "edgePxInTheSweep": 14,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 236977
+    },
+    {
+     "tick": 940,
+     "step": 2,
+     "px": 7816,
+     "standsOff": 22.4,
+     "light": 18.3,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      424,
+      210,
+      525,
+      559
+     ],
+     "wide": 102,
+     "hisGroundPointInTheCut": [
+      474.4,
+      382.3
+     ],
+     "sweepPxWithoutTheMarks": 11340,
+     "sweepInAMarkPx": 8574,
+     "edgePxInTheSweep": 371,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 237049
+    },
+    {
+     "tick": 941,
+     "step": 3,
+     "px": 7771,
+     "standsOff": 22.3,
+     "light": 18.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      408,
+      207,
+      509,
+      557
+     ],
+     "wide": 102,
+     "hisGroundPointInTheCut": [
+      474.4,
+      383.6
+     ],
+     "sweepPxWithoutTheMarks": 11392,
+     "sweepInAMarkPx": 8884,
+     "edgePxInTheSweep": 378,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 237383
+    },
+    {
+     "tick": 942,
+     "step": 4,
+     "px": 6621,
+     "standsOff": 20.3,
+     "light": 17.1,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      400,
+      208,
+      500,
+      558
+     ],
+     "wide": 101,
+     "hisGroundPointInTheCut": [
+      474.4,
+      384.9
+     ],
+     "sweepPxWithoutTheMarks": 10745,
+     "sweepInAMarkPx": 8609,
+     "edgePxInTheSweep": 352,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 237486
+    },
+    {
+     "tick": 943,
+     "step": 5,
+     "px": 4801,
+     "standsOff": 17.4,
+     "light": 15.0,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      394,
+      204,
+      492,
+      553
+     ],
+     "wide": 99,
+     "hisGroundPointInTheCut": [
+      474.4,
+      386.2
+     ],
+     "sweepPxWithoutTheMarks": 9114,
+     "sweepInAMarkPx": 7304,
+     "edgePxInTheSweep": 261,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 237057
+    },
+    {
+     "tick": 944,
+     "step": 6,
+     "px": 2183,
+     "standsOff": 15.1,
+     "light": 13.1,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      396,
+      199,
+      488,
+      544
+     ],
+     "wide": 93,
+     "hisGroundPointInTheCut": [
+      474.3,
+      387.5
+     ],
+     "sweepPxWithoutTheMarks": 6349,
+     "sweepInAMarkPx": 4767,
+     "edgePxInTheSweep": 209,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 236787
+    }
+   ],
+   "marks": [
+    {
+     "kind": "circle",
+     "attack": "Fuse Roll",
+     "class": "Heavy",
+     "tellAt": 864,
+     "liveAt": 998,
+     "endAt": 999,
+     "px": [
+      1425.74,
+      700.43
+     ],
+     "shape": {
+      "kind": "circle",
+      "x": -0.42048070843909624,
+      "y": 8.893797393002478,
+      "r": 2
+     },
+     "lane": null,
+     "pxPerL": 106.66666666666667
+    },
+    {
+     "kind": "capsule",
+     "attack": "Fuse Roll",
+     "class": "Hit",
+     "tellAt": 895,
+     "liveAt": 955,
+     "endAt": 1029,
+     "px": [
+      1105.74,
+      737.76
+     ],
+     "shape": {
+      "kind": "capsule",
+      "x0": -1.8038374078652089,
+      "y0": 9.126434893055421,
+      "x1": -1.8563616559963743,
+      "y1": 8.818543224921857,
+      "r": 0.34383015980365333
+     },
+     "lane": {
+      "kind": "box",
+      "x": -3.4204807084390962,
+      "y": 9.243797393002477,
+      "hx": -1.9293148698625335,
+      "hy": 0.32912814290202874,
+      "w": 0.5
+     },
+     "pxPerL": 106.66666666666667
+    }
+   ],
+   "edgePxChangedOverTheLife": 0,
+   "edgePxInTheSweepOverTheLife": 1637
+  },
+  "wings reduced p phoneUpright": {
+   "pxPerL": 128.59,
+   "cut": [
+    108,
+    1590,
+    1068,
+    2310
+   ],
+   "ticks": [
+    904,
+    952
+   ],
+   "laidAtTick": 938,
+   "life": [
+    938,
+    944
+   ],
+   "pictures_of_the_life": 7,
+   "gallop": {
+    "fastest_L_a_second": 4.0,
+    "slowest_of_the_life_L_a_second": 4.0,
+    "facing_over_the_life": [
+     1
+    ],
+    "L_a_second_tick_by_tick": {
+     "905": 4.0,
+     "906": 4.0,
+     "907": 4.0,
+     "908": 4.0,
+     "909": 4.0,
+     "910": 4.0,
+     "911": 4.0,
+     "912": 4.0,
+     "913": 4.0,
+     "914": 4.0,
+     "915": 4.0,
+     "916": 4.0,
+     "917": 4.0,
+     "918": 4.0,
+     "919": 4.0,
+     "920": 4.0,
+     "921": 4.0,
+     "922": 4.0,
+     "923": 4.0,
+     "924": 4.0,
+     "925": 4.0,
+     "926": 4.0,
+     "927": 4.0,
+     "928": 4.0,
+     "929": 4.0,
+     "930": 4.0,
+     "931": 4.0,
+     "932": 4.0,
+     "933": 4.0,
+     "934": 4.0,
+     "935": 4.0,
+     "936": 4.0,
+     "937": 4.0,
+     "938": 4.0,
+     "939": 4.0,
+     "940": 4.0,
+     "941": 4.0,
+     "942": 4.0,
+     "943": 4.0,
+     "944": 4.0,
+     "945": 4.0,
+     "946": 4.0,
+     "947": 4.0,
+     "948": 4.0,
+     "949": 4.0,
+     "950": 4.0,
+     "951": 4.0,
+     "952": 4.0
+    }
+   },
+   "heStandsWhiteOfAHitAtTheTicks": [],
+   "ofThemInTheLife": [],
+   "twinEqualBeforeItIsLaid": 2,
+   "rows": [
+    {
+     "tick": 938,
+     "step": 0,
+     "px": 3034,
+     "standsOff": 24.5,
+     "light": 20.8,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      500,
+      212,
+      539,
+      553
+     ],
+     "wide": 40,
+     "hisGroundPointInTheCut": [
+      474.7,
+      382.1
+     ],
+     "sweepPxWithoutTheMarks": 4269,
+     "sweepInAMarkPx": 3089,
+     "edgePxInTheSweep": 50,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 297260
+    },
+    {
+     "tick": 939,
+     "step": 1,
+     "px": 9247,
+     "standsOff": 21.7,
+     "light": 17.8,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      444,
+      182,
+      539,
+      584
+     ],
+     "wide": 96,
+     "hisGroundPointInTheCut": [
+      474.7,
+      382.8
+     ],
+     "sweepPxWithoutTheMarks": 12751,
+     "sweepInAMarkPx": 9640,
+     "edgePxInTheSweep": 7,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 297402
+    },
+    {
+     "tick": 940,
+     "step": 2,
+     "px": 11365,
+     "standsOff": 21.1,
+     "light": 17.6,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      409,
+      173,
+      530,
+      594
+     ],
+     "wide": 122,
+     "hisGroundPointInTheCut": [
+      474.7,
+      383.5
+     ],
+     "sweepPxWithoutTheMarks": 16371,
+     "sweepInAMarkPx": 12735,
+     "edgePxInTheSweep": 441,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 299603
+    },
+    {
+     "tick": 941,
+     "step": 3,
+     "px": 11346,
+     "standsOff": 20.7,
+     "light": 17.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      397,
+      171,
+      519,
+      593
+     ],
+     "wide": 123,
+     "hisGroundPointInTheCut": [
+      474.6,
+      384.2
+     ],
+     "sweepPxWithoutTheMarks": 16565,
+     "sweepInAMarkPx": 13096,
+     "edgePxInTheSweep": 460,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 304028
+    },
+    {
+     "tick": 942,
+     "step": 4,
+     "px": 9851,
+     "standsOff": 18.8,
+     "light": 16.1,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      389,
+      172,
+      509,
+      593
+     ],
+     "wide": 121,
+     "hisGroundPointInTheCut": [
+      474.6,
+      384.9
+     ],
+     "sweepPxWithoutTheMarks": 16035,
+     "sweepInAMarkPx": 12867,
+     "edgePxInTheSweep": 545,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 307748
+    },
+    {
+     "tick": 943,
+     "step": 5,
+     "px": 7171,
+     "standsOff": 16.9,
+     "light": 14.7,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      383,
+      170,
+      500,
+      590
+     ],
+     "wide": 118,
+     "hisGroundPointInTheCut": [
+      474.6,
+      385.5
+     ],
+     "sweepPxWithoutTheMarks": 14187,
+     "sweepInAMarkPx": 11440,
+     "edgePxInTheSweep": 532,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 311649
+    },
+    {
+     "tick": 944,
+     "step": 6,
+     "px": 3000,
+     "standsOff": 14.6,
+     "light": 12.9,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      380,
+      168,
+      491,
+      586
+     ],
+     "wide": 112,
+     "hisGroundPointInTheCut": [
+      474.6,
+      386.2
+     ],
+     "sweepPxWithoutTheMarks": 9755,
+     "sweepInAMarkPx": 7542,
+     "edgePxInTheSweep": 442,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 314159
+    }
+   ],
+   "marks": [
+    {
+     "kind": "circle",
+     "attack": "Fuse Roll",
+     "class": "Heavy",
+     "tellAt": 864,
+     "liveAt": 998,
+     "endAt": 999,
+     "px": [
+      1150.95,
+      2091.8
+     ],
+     "shape": {
+      "kind": "circle",
+      "x": -0.41887446562397646,
+      "y": 8.890062267933194,
+      "r": 2
+     },
+     "lane": null,
+     "pxPerL": 128.5889229720473
+    },
+    {
+     "kind": "capsule",
+     "attack": "Fuse Roll",
+     "class": "Hit",
+     "tellAt": 895,
+     "liveAt": 955,
+     "endAt": 1029,
+     "px": [
+      765.19,
+      2136.81
+     ],
+     "shape": {
+      "kind": "capsule",
+      "x0": -1.802231165050089,
+      "y0": 9.122699767986138,
+      "x1": -1.8547554131812545,
+      "y1": 8.814808099852574,
+      "r": 0.34383015980365333
+     },
+     "lane": {
+      "kind": "box",
+      "x": -3.4188744656239765,
+      "y": 9.240062267933194,
+      "hx": -1.9293148698625335,
+      "hy": 0.32912814290202874,
+      "w": 0.5
+     },
+     "pxPerL": 128.5889229720473
+    }
+   ],
+   "edgePxChangedOverTheLife": 0,
+   "edgePxInTheSweepOverTheLife": 2477
+  },
+  "sparks p wide": {
+   "pxPerL": 106.67,
+   "cut": [
+    480,
+    228,
+    1440,
+    948
+   ],
+   "ticks": [
+    904,
+    952
+   ],
+   "laidAtTick": 934,
+   "life": [
+    935,
+    944
+   ],
+   "pictures_of_the_life": 10,
+   "gallop": {
+    "fastest_L_a_second": 4.0,
+    "slowest_of_the_life_L_a_second": 3.68,
+    "facing_over_the_life": [
+     1
+    ],
+    "L_a_second_tick_by_tick": {
+     "905": 4.0,
+     "906": 4.0,
+     "907": 4.0,
+     "908": 4.0,
+     "909": 4.0,
+     "910": 4.0,
+     "911": 4.0,
+     "912": 4.0,
+     "913": 4.0,
+     "914": 4.0,
+     "915": 4.0,
+     "916": 4.0,
+     "917": 4.0,
+     "918": 4.0,
+     "919": 4.0,
+     "920": 4.0,
+     "921": 4.0,
+     "922": 4.0,
+     "923": 4.0,
+     "924": 4.0,
+     "925": 4.0,
+     "926": 4.0,
+     "927": 4.0,
+     "928": 4.0,
+     "929": 4.0,
+     "930": 4.0,
+     "931": 4.0,
+     "932": 4.0,
+     "933": 4.0,
+     "934": 4.0,
+     "935": 4.0,
+     "936": 4.0,
+     "937": 3.68,
+     "938": 4.0,
+     "939": 4.0,
+     "940": 4.0,
+     "941": 4.0,
+     "942": 4.0,
+     "943": 4.0,
+     "944": 4.0,
+     "945": 4.0,
+     "946": 4.0,
+     "947": 4.0,
+     "948": 4.0,
+     "949": 4.0,
+     "950": 4.0,
+     "951": 4.0,
+     "952": 4.0
+    }
+   },
+   "heStandsWhiteOfAHitAtTheTicks": [
+    937,
+    938,
+    939
+   ],
+   "ofThemInTheLife": [
+    937,
+    938,
+    939
+   ],
+   "twinEqualBeforeItIsLaid": 2,
+   "rows": [
+    {
+     "tick": 935,
+     "step": 1,
+     "px": 681,
+     "standsOff": 140.1,
+     "light": 68.6,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      564,
+      350,
+      592,
+      383
+     ],
+     "wide": 29,
+     "hisGroundPointInTheCut": [
+      474.5,
+      375.9
+     ],
+     "foesInTheScan": 6,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 681,
+     "furthestFromHisGroundPointL": 1.1,
+     "whitePx": 60
+    },
+    {
+     "tick": 936,
+     "step": 2,
+     "px": 771,
+     "standsOff": 135.5,
+     "light": 64.7,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      555,
+      349,
+      586,
+      384
+     ],
+     "wide": 32,
+     "hisGroundPointInTheCut": [
+      474.5,
+      377.2
+     ],
+     "foesInTheScan": 6,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 771,
+     "furthestFromHisGroundPointL": 1.05,
+     "whitePx": 63
+    },
+    {
+     "tick": 937,
+     "step": 3,
+     "px": 1617,
+     "standsOff": 118.9,
+     "light": 47.0,
+     "speedLs": 3.68,
+     "facing": 1,
+     "box": [
+      487,
+      348,
+      579,
+      463
+     ],
+     "wide": 93,
+     "hisGroundPointInTheCut": [
+      474.5,
+      378.4
+     ],
+     "foesInTheScan": 6,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 1004,
+     "furthestFromHisGroundPointL": 0.99,
+     "whitePx": 120
+    },
+    {
+     "tick": 938,
+     "step": 4,
+     "px": 1725,
+     "standsOff": 98.9,
+     "light": 38.0,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      475,
+      340,
+      569,
+      456
+     ],
+     "wide": 95,
+     "hisGroundPointInTheCut": [
+      474.5,
+      379.7
+     ],
+     "foesInTheScan": 8,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 987,
+     "furthestFromHisGroundPointL": 0.92,
+     "whitePx": 112
+    },
+    {
+     "tick": 939,
+     "step": 5,
+     "px": 1240,
+     "standsOff": 99.4,
+     "light": 35.8,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      477,
+      354,
+      565,
+      468
+     ],
+     "wide": 89,
+     "hisGroundPointInTheCut": [
+      474.4,
+      381.0
+     ],
+     "foesInTheScan": 9,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 818,
+     "furthestFromHisGroundPointL": 0.86,
+     "whitePx": 90
+    },
+    {
+     "tick": 940,
+     "step": 6,
+     "px": 2354,
+     "standsOff": 112.0,
+     "light": 38.9,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      399,
+      429,
+      508,
+      474
+     ],
+     "wide": 110,
+     "hisGroundPointInTheCut": [
+      474.4,
+      382.3
+     ],
+     "foesInTheScan": 9,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 572,
+     "furthestFromHisGroundPointL": 1.04,
+     "whitePx": 138
+    },
+    {
+     "tick": 941,
+     "step": 7,
+     "px": 2430,
+     "standsOff": 98.5,
+     "light": 33.8,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      383,
+      425,
+      493,
+      474
+     ],
+     "wide": 111,
+     "hisGroundPointInTheCut": [
+      474.4,
+      383.6
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 346,
+     "furthestFromHisGroundPointL": 1.13,
+     "whitePx": 162
+    },
+    {
+     "tick": 942,
+     "step": 8,
+     "px": 1628,
+     "standsOff": 120.4,
+     "light": 40.3,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      372,
+      425,
+      420,
+      476
+     ],
+     "wide": 49,
+     "hisGroundPointInTheCut": [
+      474.4,
+      384.9
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 0,
+     "furthestFromHisGroundPointL": 1.2,
+     "whitePx": 130
+    },
+    {
+     "tick": 943,
+     "step": 9,
+     "px": 1606,
+     "standsOff": 73.7,
+     "light": 26.9,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      365,
+      420,
+      413,
+      471
+     ],
+     "wide": 49,
+     "hisGroundPointInTheCut": [
+      474.4,
+      386.2
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 0,
+     "furthestFromHisGroundPointL": 1.23,
+     "whitePx": 0
+    },
+    {
+     "tick": 944,
+     "step": 10,
+     "px": 1287,
+     "standsOff": 24.1,
+     "light": 9.2,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      365,
+      415,
+      412,
+      465
+     ],
+     "wide": 48,
+     "hisGroundPointInTheCut": [
+      474.3,
+      387.5
+     ],
+     "foesInTheScan": 12,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 12,
+     "furthestFromHisGroundPointL": 1.18,
+     "whitePx": 0
+    }
+   ]
+  },
+  "sparks p phoneUpright": {
+   "pxPerL": 128.59,
+   "cut": [
+    108,
+    1590,
+    1068,
+    2310
+   ],
+   "ticks": [
+    904,
+    952
+   ],
+   "laidAtTick": 934,
+   "life": [
+    935,
+    944
+   ],
+   "pictures_of_the_life": 10,
+   "gallop": {
+    "fastest_L_a_second": 4.0,
+    "slowest_of_the_life_L_a_second": 4.0,
+    "facing_over_the_life": [
+     1
+    ],
+    "L_a_second_tick_by_tick": {
+     "905": 4.0,
+     "906": 4.0,
+     "907": 4.0,
+     "908": 4.0,
+     "909": 4.0,
+     "910": 4.0,
+     "911": 4.0,
+     "912": 4.0,
+     "913": 4.0,
+     "914": 4.0,
+     "915": 4.0,
+     "916": 4.0,
+     "917": 4.0,
+     "918": 4.0,
+     "919": 4.0,
+     "920": 4.0,
+     "921": 4.0,
+     "922": 4.0,
+     "923": 4.0,
+     "924": 4.0,
+     "925": 4.0,
+     "926": 4.0,
+     "927": 4.0,
+     "928": 4.0,
+     "929": 4.0,
+     "930": 4.0,
+     "931": 4.0,
+     "932": 4.0,
+     "933": 4.0,
+     "934": 4.0,
+     "935": 4.0,
+     "936": 4.0,
+     "937": 4.0,
+     "938": 4.0,
+     "939": 4.0,
+     "940": 4.0,
+     "941": 4.0,
+     "942": 4.0,
+     "943": 4.0,
+     "944": 4.0,
+     "945": 4.0,
+     "946": 4.0,
+     "947": 4.0,
+     "948": 4.0,
+     "949": 4.0,
+     "950": 4.0,
+     "951": 4.0,
+     "952": 4.0
+    }
+   },
+   "heStandsWhiteOfAHitAtTheTicks": [
+    923,
+    924,
+    925
+   ],
+   "ofThemInTheLife": [],
+   "twinEqualBeforeItIsLaid": 2,
+   "rows": [
+    {
+     "tick": 935,
+     "step": 1,
+     "px": 995,
+     "standsOff": 137.6,
+     "light": 67.1,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      580,
+      353,
+      614,
+      392
+     ],
+     "wide": 35,
+     "hisGroundPointInTheCut": [
+      474.8,
+      380.5
+     ],
+     "foesInTheScan": 7,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 995,
+     "furthestFromHisGroundPointL": 1.08,
+     "whitePx": 84
+    },
+    {
+     "tick": 936,
+     "step": 2,
+     "px": 1116,
+     "standsOff": 134.4,
+     "light": 64.5,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      571,
+      345,
+      608,
+      387
+     ],
+     "wide": 38,
+     "hisGroundPointInTheCut": [
+      474.8,
+      380.9
+     ],
+     "foesInTheScan": 7,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 1116,
+     "furthestFromHisGroundPointL": 1.04,
+     "whitePx": 88
+    },
+    {
+     "tick": 937,
+     "step": 3,
+     "px": 2340,
+     "standsOff": 114.8,
+     "light": 45.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      489,
+      345,
+      600,
+      483
+     ],
+     "wide": 112,
+     "hisGroundPointInTheCut": [
+      474.8,
+      381.3
+     ],
+     "foesInTheScan": 7,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 1163,
+     "furthestFromHisGroundPointL": 0.98,
+     "whitePx": 151
+    },
+    {
+     "tick": 938,
+     "step": 4,
+     "px": 2526,
+     "standsOff": 93.0,
+     "light": 34.6,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      478,
+      345,
+      591,
+      485
+     ],
+     "wide": 114,
+     "hisGroundPointInTheCut": [
+      474.7,
+      382.1
+     ],
+     "foesInTheScan": 8,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 1121,
+     "furthestFromHisGroundPointL": 0.91,
+     "whitePx": 164
+    },
+    {
+     "tick": 939,
+     "step": 5,
+     "px": 1829,
+     "standsOff": 91.8,
+     "light": 31.2,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      471,
+      356,
+      581,
+      491
+     ],
+     "wide": 111,
+     "hisGroundPointInTheCut": [
+      474.7,
+      382.8
+     ],
+     "foesInTheScan": 9,
+     "foesInTheCut": 20,
+     "pxInTheBoxOfAFoe": 328,
+     "furthestFromHisGroundPointL": 0.87,
+     "whitePx": 144
+    },
+    {
+     "tick": 940,
+     "step": 6,
+     "px": 3415,
+     "standsOff": 111.7,
+     "light": 38.0,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      378,
+      441,
+      509,
+      496
+     ],
+     "wide": 132,
+     "hisGroundPointInTheCut": [
+      474.7,
+      383.5
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 20,
+     "pxInTheBoxOfAFoe": 0,
+     "furthestFromHisGroundPointL": 1.08,
+     "whitePx": 226
+    },
+    {
+     "tick": 941,
+     "step": 7,
+     "px": 3520,
+     "standsOff": 98.5,
+     "light": 33.3,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      365,
+      437,
+      498,
+      497
+     ],
+     "wide": 134,
+     "hisGroundPointInTheCut": [
+      474.6,
+      384.2
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 21,
+     "pxInTheBoxOfAFoe": 0,
+     "furthestFromHisGroundPointL": 1.15,
+     "whitePx": 233
+    },
+    {
+     "tick": 942,
+     "step": 8,
+     "px": 2378,
+     "standsOff": 119.8,
+     "light": 40.0,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      355,
+      437,
+      413,
+      498
+     ],
+     "wide": 59,
+     "hisGroundPointInTheCut": [
+      474.6,
+      384.9
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 21,
+     "pxInTheBoxOfAFoe": 0,
+     "furthestFromHisGroundPointL": 1.2,
+     "whitePx": 177
+    },
+    {
+     "tick": 943,
+     "step": 9,
+     "px": 2332,
+     "standsOff": 73.7,
+     "light": 26.9,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      345,
+      435,
+      404,
+      497
+     ],
+     "wide": 60,
+     "hisGroundPointInTheCut": [
+      474.6,
+      385.5
+     ],
+     "foesInTheScan": 11,
+     "foesInTheCut": 21,
+     "pxInTheBoxOfAFoe": 0,
+     "furthestFromHisGroundPointL": 1.25,
+     "whitePx": 0
+    },
+    {
+     "tick": 944,
+     "step": 10,
+     "px": 1867,
+     "standsOff": 24.1,
+     "light": 9.2,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      340,
+      433,
+      398,
+      494
+     ],
+     "wide": 59,
+     "hisGroundPointInTheCut": [
+      474.6,
+      386.2
+     ],
+     "foesInTheScan": 11,
+     "foesInTheCut": 21,
+     "pxInTheBoxOfAFoe": 0,
+     "furthestFromHisGroundPointL": 1.26,
+     "whitePx": 0
+    }
+   ]
+  },
+  "sparks today p wide": {
+   "pxPerL": 106.67,
+   "cut": [
+    480,
+    228,
+    1440,
+    948
+   ],
+   "ticks": [
+    904,
+    952
+   ],
+   "laidAtTick": 934,
+   "life": [
+    935,
+    950
+   ],
+   "pictures_of_the_life": 16,
+   "gallop": {
+    "fastest_L_a_second": 4.0,
+    "slowest_of_the_life_L_a_second": 3.68,
+    "facing_over_the_life": [
+     1
+    ],
+    "L_a_second_tick_by_tick": {
+     "905": 4.0,
+     "906": 4.0,
+     "907": 4.0,
+     "908": 4.0,
+     "909": 4.0,
+     "910": 4.0,
+     "911": 4.0,
+     "912": 4.0,
+     "913": 4.0,
+     "914": 4.0,
+     "915": 4.0,
+     "916": 4.0,
+     "917": 4.0,
+     "918": 4.0,
+     "919": 4.0,
+     "920": 4.0,
+     "921": 4.0,
+     "922": 4.0,
+     "923": 4.0,
+     "924": 4.0,
+     "925": 4.0,
+     "926": 4.0,
+     "927": 4.0,
+     "928": 4.0,
+     "929": 4.0,
+     "930": 4.0,
+     "931": 4.0,
+     "932": 4.0,
+     "933": 4.0,
+     "934": 4.0,
+     "935": 4.0,
+     "936": 4.0,
+     "937": 3.68,
+     "938": 4.0,
+     "939": 4.0,
+     "940": 4.0,
+     "941": 4.0,
+     "942": 4.0,
+     "943": 4.0,
+     "944": 4.0,
+     "945": 4.0,
+     "946": 4.0,
+     "947": 4.0,
+     "948": 4.0,
+     "949": 4.0,
+     "950": 4.0,
+     "951": 4.0,
+     "952": 4.0
+    }
+   },
+   "heStandsWhiteOfAHitAtTheTicks": [
+    937,
+    938,
+    939
+   ],
+   "ofThemInTheLife": [
+    937,
+    938,
+    939
+   ],
+   "twinEqualBeforeItIsLaid": 2,
+   "rows": [
+    {
+     "tick": 935,
+     "step": 1,
+     "px": 19779,
+     "standsOff": 130.1,
+     "light": 58.2,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      369,
+      269,
+      576,
+      478
+     ],
+     "wide": 208,
+     "hisGroundPointInTheCut": [
+      474.5,
+      375.9
+     ],
+     "foesInTheScan": 6,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 5661,
+     "furthestFromHisGroundPointL": 1.03,
+     "whitePx": 1873
+    },
+    {
+     "tick": 936,
+     "step": 2,
+     "px": 22157,
+     "standsOff": 129.8,
+     "light": 57.5,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      359,
+      266,
+      572,
+      481
+     ],
+     "wide": 214,
+     "hisGroundPointInTheCut": [
+      474.5,
+      377.2
+     ],
+     "foesInTheScan": 6,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 6116,
+     "furthestFromHisGroundPointL": 1.11,
+     "whitePx": 2133
+    },
+    {
+     "tick": 937,
+     "step": 3,
+     "px": 22220,
+     "standsOff": 96.3,
+     "light": 35.8,
+     "speedLs": 3.68,
+     "facing": 1,
+     "box": [
+      350,
+      264,
+      567,
+      483
+     ],
+     "wide": 218,
+     "hisGroundPointInTheCut": [
+      474.5,
+      378.4
+     ],
+     "foesInTheScan": 6,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 6420,
+     "furthestFromHisGroundPointL": 1.2,
+     "whitePx": 3153
+    },
+    {
+     "tick": 938,
+     "step": 4,
+     "px": 24062,
+     "standsOff": 96.4,
+     "light": 35.7,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      337,
+      253,
+      559,
+      477
+     ],
+     "wide": 223,
+     "hisGroundPointInTheCut": [
+      474.5,
+      379.7
+     ],
+     "foesInTheScan": 8,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 6644,
+     "furthestFromHisGroundPointL": 1.34,
+     "whitePx": 3415
+    },
+    {
+     "tick": 939,
+     "step": 5,
+     "px": 25615,
+     "standsOff": 102.3,
+     "light": 38.0,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      339,
+      264,
+      563,
+      490
+     ],
+     "wide": 225,
+     "hisGroundPointInTheCut": [
+      474.4,
+      381.0
+     ],
+     "foesInTheScan": 9,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 7913,
+     "furthestFromHisGroundPointL": 1.3,
+     "whitePx": 3712
+    },
+    {
+     "tick": 940,
+     "step": 6,
+     "px": 28649,
+     "standsOff": 121.4,
+     "light": 51.8,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      330,
+      265,
+      557,
+      494
+     ],
+     "wide": 228,
+     "hisGroundPointInTheCut": [
+      474.4,
+      382.3
+     ],
+     "foesInTheScan": 9,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 8436,
+     "furthestFromHisGroundPointL": 1.38,
+     "whitePx": 2991
+    },
+    {
+     "tick": 941,
+     "step": 7,
+     "px": 29474,
+     "standsOff": 117.9,
+     "light": 49.3,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      313,
+      261,
+      543,
+      493
+     ],
+     "wide": 231,
+     "hisGroundPointInTheCut": [
+      474.4,
+      383.6
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 7920,
+     "furthestFromHisGroundPointL": 1.54,
+     "whitePx": 2841
+    },
+    {
+     "tick": 942,
+     "step": 8,
+     "px": 30120,
+     "standsOff": 111.6,
+     "light": 45.8,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      303,
+      261,
+      534,
+      495
+     ],
+     "wide": 232,
+     "hisGroundPointInTheCut": [
+      474.4,
+      384.9
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 8017,
+     "furthestFromHisGroundPointL": 1.63,
+     "whitePx": 2489
+    },
+    {
+     "tick": 943,
+     "step": 9,
+     "px": 30488,
+     "standsOff": 102.6,
+     "light": 42.3,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      295,
+      256,
+      527,
+      491
+     ],
+     "wide": 233,
+     "hisGroundPointInTheCut": [
+      474.4,
+      386.2
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 8252,
+     "furthestFromHisGroundPointL": 1.72,
+     "whitePx": 1850
+    },
+    {
+     "tick": 944,
+     "step": 10,
+     "px": 30670,
+     "standsOff": 91.8,
+     "light": 38.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      294,
+      249,
+      528,
+      486
+     ],
+     "wide": 235,
+     "hisGroundPointInTheCut": [
+      474.3,
+      387.5
+     ],
+     "foesInTheScan": 12,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 8993,
+     "furthestFromHisGroundPointL": 1.75,
+     "whitePx": 1004
+    },
+    {
+     "tick": 945,
+     "step": 11,
+     "px": 30662,
+     "standsOff": 80.2,
+     "light": 33.9,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      291,
+      253,
+      525,
+      491
+     ],
+     "wide": 235,
+     "hisGroundPointInTheCut": [
+      474.3,
+      388.7
+     ],
+     "foesInTheScan": 12,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 9341,
+     "furthestFromHisGroundPointL": 1.77,
+     "whitePx": 609
+    },
+    {
+     "tick": 946,
+     "step": 12,
+     "px": 30516,
+     "standsOff": 68.0,
+     "light": 28.8,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      281,
+      250,
+      516,
+      488
+     ],
+     "wide": 236,
+     "hisGroundPointInTheCut": [
+      474.3,
+      390.0
+     ],
+     "foesInTheScan": 12,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 8795,
+     "furthestFromHisGroundPointL": 1.87,
+     "whitePx": 481
+    },
+    {
+     "tick": 947,
+     "step": 13,
+     "px": 30135,
+     "standsOff": 56.0,
+     "light": 23.7,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      267,
+      255,
+      502,
+      493
+     ],
+     "wide": 236,
+     "hisGroundPointInTheCut": [
+      474.3,
+      391.2
+     ],
+     "foesInTheScan": 12,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 8015,
+     "furthestFromHisGroundPointL": 1.99,
+     "whitePx": 347
+    },
+    {
+     "tick": 948,
+     "step": 14,
+     "px": 29285,
+     "standsOff": 43.5,
+     "light": 18.6,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      264,
+      254,
+      498,
+      492
+     ],
+     "wide": 235,
+     "hisGroundPointInTheCut": [
+      474.3,
+      392.4
+     ],
+     "foesInTheScan": 12,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 8076,
+     "furthestFromHisGroundPointL": 2.02,
+     "whitePx": 263
+    },
+    {
+     "tick": 949,
+     "step": 15,
+     "px": 27637,
+     "standsOff": 30.7,
+     "light": 13.2,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      260,
+      259,
+      494,
+      495
+     ],
+     "wide": 235,
+     "hisGroundPointInTheCut": [
+      474.3,
+      393.5
+     ],
+     "foesInTheScan": 13,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 7828,
+     "furthestFromHisGroundPointL": 2.05,
+     "whitePx": 177
+    },
+    {
+     "tick": 950,
+     "step": 16,
+     "px": 23147,
+     "standsOff": 17.0,
+     "light": 7.7,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      251,
+      254,
+      484,
+      488
+     ],
+     "wide": 234,
+     "hisGroundPointInTheCut": [
+      474.3,
+      394.6
+     ],
+     "foesInTheScan": 14,
+     "foesInTheCut": 22,
+     "pxInTheBoxOfAFoe": 6144,
+     "furthestFromHisGroundPointL": 2.14,
+     "whitePx": 82
+    }
+   ]
+  },
+  "sparks today p phoneUpright": {
+   "pxPerL": 128.59,
+   "cut": [
+    108,
+    1590,
+    1068,
+    2310
+   ],
+   "ticks": [
+    904,
+    952
+   ],
+   "laidAtTick": 934,
+   "life": [
+    935,
+    950
+   ],
+   "pictures_of_the_life": 16,
+   "gallop": {
+    "fastest_L_a_second": 4.0,
+    "slowest_of_the_life_L_a_second": 4.0,
+    "facing_over_the_life": [
+     1
+    ],
+    "L_a_second_tick_by_tick": {
+     "905": 4.0,
+     "906": 4.0,
+     "907": 4.0,
+     "908": 4.0,
+     "909": 4.0,
+     "910": 4.0,
+     "911": 4.0,
+     "912": 4.0,
+     "913": 4.0,
+     "914": 4.0,
+     "915": 4.0,
+     "916": 4.0,
+     "917": 4.0,
+     "918": 4.0,
+     "919": 4.0,
+     "920": 4.0,
+     "921": 4.0,
+     "922": 4.0,
+     "923": 4.0,
+     "924": 4.0,
+     "925": 4.0,
+     "926": 4.0,
+     "927": 4.0,
+     "928": 4.0,
+     "929": 4.0,
+     "930": 4.0,
+     "931": 4.0,
+     "932": 4.0,
+     "933": 4.0,
+     "934": 4.0,
+     "935": 4.0,
+     "936": 4.0,
+     "937": 4.0,
+     "938": 4.0,
+     "939": 4.0,
+     "940": 4.0,
+     "941": 4.0,
+     "942": 4.0,
+     "943": 4.0,
+     "944": 4.0,
+     "945": 4.0,
+     "946": 4.0,
+     "947": 4.0,
+     "948": 4.0,
+     "949": 4.0,
+     "950": 4.0,
+     "951": 4.0,
+     "952": 4.0
+    }
+   },
+   "heStandsWhiteOfAHitAtTheTicks": [
+    923,
+    924,
+    925
+   ],
+   "ofThemInTheLife": [],
+   "twinEqualBeforeItIsLaid": 2,
+   "rows": [
+    {
+     "tick": 935,
+     "step": 1,
+     "px": 28694,
+     "standsOff": 125.0,
+     "light": 56.0,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      345,
+      255,
+      596,
+      508
+     ],
+     "wide": 252,
+     "hisGroundPointInTheCut": [
+      474.8,
+      380.5
+     ],
+     "foesInTheScan": 7,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 9027,
+     "furthestFromHisGroundPointL": 1.03,
+     "whitePx": 2903
+    },
+    {
+     "tick": 936,
+     "step": 2,
+     "px": 32179,
+     "standsOff": 124.6,
+     "light": 55.2,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      334,
+      245,
+      591,
+      504
+     ],
+     "wide": 258,
+     "hisGroundPointInTheCut": [
+      474.8,
+      380.9
+     ],
+     "foesInTheScan": 7,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 10704,
+     "furthestFromHisGroundPointL": 1.12,
+     "whitePx": 3240
+    },
+    {
+     "tick": 937,
+     "step": 3,
+     "px": 35294,
+     "standsOff": 124.2,
+     "light": 54.3,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      323,
+      243,
+      585,
+      508
+     ],
+     "wide": 263,
+     "hisGroundPointInTheCut": [
+      474.8,
+      381.3
+     ],
+     "foesInTheScan": 7,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 11954,
+     "furthestFromHisGroundPointL": 1.21,
+     "whitePx": 3609
+    },
+    {
+     "tick": 938,
+     "step": 4,
+     "px": 37876,
+     "standsOff": 124.5,
+     "light": 53.6,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      312,
+      240,
+      579,
+      510
+     ],
+     "wide": 268,
+     "hisGroundPointInTheCut": [
+      474.7,
+      382.1
+     ],
+     "foesInTheScan": 8,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 12870,
+     "furthestFromHisGroundPointL": 1.29,
+     "whitePx": 4068
+    },
+    {
+     "tick": 939,
+     "step": 5,
+     "px": 40043,
+     "standsOff": 126.4,
+     "light": 53.6,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      304,
+      243,
+      575,
+      517
+     ],
+     "wide": 272,
+     "hisGroundPointInTheCut": [
+      474.7,
+      382.8
+     ],
+     "foesInTheScan": 9,
+     "foesInTheCut": 20,
+     "pxInTheBoxOfAFoe": 13983,
+     "furthestFromHisGroundPointL": 1.34,
+     "whitePx": 4458
+    },
+    {
+     "tick": 940,
+     "step": 6,
+     "px": 41637,
+     "standsOff": 123.4,
+     "light": 51.7,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      294,
+      243,
+      568,
+      520
+     ],
+     "wide": 275,
+     "hisGroundPointInTheCut": [
+      474.7,
+      383.5
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 20,
+     "pxInTheBoxOfAFoe": 14524,
+     "furthestFromHisGroundPointL": 1.42,
+     "whitePx": 4476
+    },
+    {
+     "tick": 941,
+     "step": 7,
+     "px": 42873,
+     "standsOff": 119.7,
+     "light": 49.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      282,
+      240,
+      559,
+      520
+     ],
+     "wide": 278,
+     "hisGroundPointInTheCut": [
+      474.6,
+      384.2
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 21,
+     "pxInTheBoxOfAFoe": 14881,
+     "furthestFromHisGroundPointL": 1.52,
+     "whitePx": 4323
+    },
+    {
+     "tick": 942,
+     "step": 8,
+     "px": 43731,
+     "standsOff": 113.5,
+     "light": 46.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      271,
+      239,
+      550,
+      522
+     ],
+     "wide": 280,
+     "hisGroundPointInTheCut": [
+      474.6,
+      384.9
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 21,
+     "pxInTheBoxOfAFoe": 15205,
+     "furthestFromHisGroundPointL": 1.6,
+     "whitePx": 3654
+    },
+    {
+     "tick": 943,
+     "step": 9,
+     "px": 44307,
+     "standsOff": 104.3,
+     "light": 43.1,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      261,
+      237,
+      542,
+      521
+     ],
+     "wide": 282,
+     "hisGroundPointInTheCut": [
+      474.6,
+      385.5
+     ],
+     "foesInTheScan": 11,
+     "foesInTheCut": 21,
+     "pxInTheBoxOfAFoe": 15358,
+     "furthestFromHisGroundPointL": 1.68,
+     "whitePx": 2485
+    },
+    {
+     "tick": 944,
+     "step": 10,
+     "px": 44600,
+     "standsOff": 93.3,
+     "light": 39.0,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      255,
+      233,
+      537,
+      519
+     ],
+     "wide": 283,
+     "hisGroundPointInTheCut": [
+      474.6,
+      386.2
+     ],
+     "foesInTheScan": 11,
+     "foesInTheCut": 21,
+     "pxInTheBoxOfAFoe": 15777,
+     "furthestFromHisGroundPointL": 1.73,
+     "whitePx": 1201
+    },
+    {
+     "tick": 945,
+     "step": 11,
+     "px": 44630,
+     "standsOff": 81.1,
+     "light": 34.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      246,
+      235,
+      529,
+      521
+     ],
+     "wide": 284,
+     "hisGroundPointInTheCut": [
+      474.6,
+      386.8
+     ],
+     "foesInTheScan": 12,
+     "foesInTheCut": 21,
+     "pxInTheBoxOfAFoe": 15707,
+     "furthestFromHisGroundPointL": 1.8,
+     "whitePx": 733
+    },
+    {
+     "tick": 946,
+     "step": 12,
+     "px": 44388,
+     "standsOff": 69.2,
+     "light": 29.5,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      237,
+      233,
+      520,
+      520
+     ],
+     "wide": 284,
+     "hisGroundPointInTheCut": [
+      474.5,
+      387.4
+     ],
+     "foesInTheScan": 12,
+     "foesInTheCut": 21,
+     "pxInTheBoxOfAFoe": 15656,
+     "furthestFromHisGroundPointL": 1.88,
+     "whitePx": 339
+    },
+    {
+     "tick": 947,
+     "step": 13,
+     "px": 43754,
+     "standsOff": 56.7,
+     "light": 24.0,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      225,
+      235,
+      508,
+      522
+     ],
+     "wide": 284,
+     "hisGroundPointInTheCut": [
+      474.5,
+      388.0
+     ],
+     "foesInTheScan": 12,
+     "foesInTheCut": 21,
+     "pxInTheBoxOfAFoe": 15029,
+     "furthestFromHisGroundPointL": 1.96,
+     "whitePx": 379
+    },
+    {
+     "tick": 948,
+     "step": 14,
+     "px": 42593,
+     "standsOff": 43.8,
+     "light": 18.8,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      218,
+      235,
+      501,
+      522
+     ],
+     "wide": 284,
+     "hisGroundPointInTheCut": [
+      474.5,
+      388.4
+     ],
+     "foesInTheScan": 12,
+     "foesInTheCut": 21,
+     "pxInTheBoxOfAFoe": 14903,
+     "furthestFromHisGroundPointL": 2.02,
+     "whitePx": 210
+    },
+    {
+     "tick": 949,
+     "step": 15,
+     "px": 40114,
+     "standsOff": 30.9,
+     "light": 13.3,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      212,
+      237,
+      494,
+      523
+     ],
+     "wide": 283,
+     "hisGroundPointInTheCut": [
+      474.5,
+      388.0
+     ],
+     "foesInTheScan": 12,
+     "foesInTheCut": 21,
+     "pxInTheBoxOfAFoe": 14421,
+     "furthestFromHisGroundPointL": 2.06,
+     "whitePx": 104
+    },
+    {
+     "tick": 950,
+     "step": 16,
+     "px": 33674,
+     "standsOff": 17.1,
+     "light": 7.7,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      204,
+      237,
+      484,
+      520
+     ],
+     "wide": 281,
+     "hisGroundPointInTheCut": [
+      474.5,
+      387.6
+     ],
+     "foesInTheScan": 12,
+     "foesInTheCut": 21,
+     "pxInTheBoxOfAFoe": 12343,
+     "furthestFromHisGroundPointL": 2.12,
+     "whitePx": 33
+    }
+   ]
+  },
+  "wings d wide": {
+   "pxPerL": 106.67,
+   "cut": [
+    480,
+    228,
+    1440,
+    948
+   ],
+   "ticks": [
+    904,
+    952
+   ],
+   "laidAtTick": 938,
+   "life": [
+    938,
+    944
+   ],
+   "pictures_of_the_life": 7,
+   "gallop": {
+    "fastest_L_a_second": 4.0,
+    "slowest_of_the_life_L_a_second": 4.0,
+    "facing_over_the_life": [
+     1
+    ],
+    "L_a_second_tick_by_tick": {
+     "905": 4.0,
+     "906": 4.0,
+     "907": 4.0,
+     "908": 4.0,
+     "909": 4.0,
+     "910": 4.0,
+     "911": 4.0,
+     "912": 4.0,
+     "913": 4.0,
+     "914": 4.0,
+     "915": 4.0,
+     "916": 4.0,
+     "917": 4.0,
+     "918": 4.0,
+     "919": 4.0,
+     "920": 4.0,
+     "921": 4.0,
+     "922": 4.0,
+     "923": 4.0,
+     "924": 4.0,
+     "925": 4.0,
+     "926": 4.0,
+     "927": 4.0,
+     "928": 4.0,
+     "929": 4.0,
+     "930": 4.0,
+     "931": 4.0,
+     "932": 4.0,
+     "933": 4.0,
+     "934": 4.0,
+     "935": 3.68,
+     "936": 4.0,
+     "937": 4.0,
+     "938": 4.0,
+     "939": 4.0,
+     "940": 4.0,
+     "941": 4.0,
+     "942": 4.0,
+     "943": 4.0,
+     "944": 4.0,
+     "945": 4.0,
+     "946": 4.0,
+     "947": 4.0,
+     "948": 4.0,
+     "949": 4.0,
+     "950": 4.0,
+     "951": 4.0,
+     "952": 4.0
+    }
+   },
+   "heStandsWhiteOfAHitAtTheTicks": [
+    935,
+    936,
+    937
+   ],
+   "ofThemInTheLife": [],
+   "twinEqualBeforeItIsLaid": 2,
+   "rows": [
+    {
+     "tick": 938,
+     "step": 0,
+     "px": 2211,
+     "standsOff": 32.7,
+     "light": 30.1,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      503,
+      215,
+      531,
+      498
+     ],
+     "wide": 29,
+     "hisGroundPointInTheCut": [
+      474.4,
+      354.9
+     ],
+     "sweepPxWithoutTheMarks": 2803,
+     "sweepInAMarkPx": 2070,
+     "edgePxInTheSweep": 21,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 255521
+    },
+    {
+     "tick": 939,
+     "step": 1,
+     "px": 7409,
+     "standsOff": 32.8,
+     "light": 29.9,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      453,
+      190,
+      531,
+      524
+     ],
+     "wide": 79,
+     "hisGroundPointInTheCut": [
+      474.4,
+      354.9
+     ],
+     "sweepPxWithoutTheMarks": 9169,
+     "sweepInAMarkPx": 6796,
+     "edgePxInTheSweep": 15,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 255420
+    },
+    {
+     "tick": 940,
+     "step": 2,
+     "px": 9005,
+     "standsOff": 30.1,
+     "light": 27.5,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      424,
+      184,
+      524,
+      534
+     ],
+     "wide": 101,
+     "hisGroundPointInTheCut": [
+      474.4,
+      354.9
+     ],
+     "sweepPxWithoutTheMarks": 12060,
+     "sweepInAMarkPx": 9524,
+     "edgePxInTheSweep": 531,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 256837
+    },
+    {
+     "tick": 941,
+     "step": 3,
+     "px": 9162,
+     "standsOff": 29.2,
+     "light": 26.7,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      409,
+      181,
+      509,
+      532
+     ],
+     "wide": 101,
+     "hisGroundPointInTheCut": [
+      474.3,
+      354.9
+     ],
+     "sweepPxWithoutTheMarks": 12446,
+     "sweepInAMarkPx": 10150,
+     "edgePxInTheSweep": 631,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 257147
+    },
+    {
+     "tick": 942,
+     "step": 4,
+     "px": 7941,
+     "standsOff": 23.6,
+     "light": 21.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      402,
+      182,
+      500,
+      532
+     ],
+     "wide": 99,
+     "hisGroundPointInTheCut": [
+      474.3,
+      354.9
+     ],
+     "sweepPxWithoutTheMarks": 11830,
+     "sweepInAMarkPx": 9836,
+     "edgePxInTheSweep": 610,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 257191
+    },
+    {
+     "tick": 943,
+     "step": 5,
+     "px": 6094,
+     "standsOff": 18.1,
+     "light": 16.3,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      396,
+      178,
+      491,
+      527
+     ],
+     "wide": 96,
+     "hisGroundPointInTheCut": [
+      474.3,
+      354.9
+     ],
+     "sweepPxWithoutTheMarks": 10042,
+     "sweepInAMarkPx": 8421,
+     "edgePxInTheSweep": 415,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 256463
+    },
+    {
+     "tick": 944,
+     "step": 6,
+     "px": 2143,
+     "standsOff": 14.3,
+     "light": 12.9,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      397,
+      173,
+      487,
+      513
+     ],
+     "wide": 91,
+     "hisGroundPointInTheCut": [
+      474.3,
+      354.9
+     ],
+     "sweepPxWithoutTheMarks": 7323,
+     "sweepInAMarkPx": 5949,
+     "edgePxInTheSweep": 378,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 255656
+    }
+   ],
+   "marks": [
+    {
+     "kind": "circle",
+     "attack": "Fuse Roll",
+     "class": "Heavy",
+     "tellAt": 864,
+     "liveAt": 998,
+     "endAt": 999,
+     "px": [
+      1425.76,
+      700.22
+     ],
+     "shape": {
+      "kind": "circle",
+      "x": -0.42335775955518073,
+      "y": 9.74196261063038,
+      "r": 2
+     },
+     "lane": null,
+     "pxPerL": 106.66666666666667
+    },
+    {
+     "kind": "capsule",
+     "attack": "Fuse Roll",
+     "class": "Hit",
+     "tellAt": 895,
+     "liveAt": 955,
+     "endAt": 1029,
+     "px": [
+      1105.76,
+      737.55
+     ],
+     "shape": {
+      "kind": "capsule",
+      "x0": -1.8067144589812933,
+      "y0": 9.974600110683323,
+      "x1": -1.8592387071124588,
+      "y1": 9.666708442549758,
+      "r": 0.34383015980365333
+     },
+     "lane": {
+      "kind": "box",
+      "x": -3.4233577595551807,
+      "y": 10.091962610630379,
+      "hx": -1.9293148698625335,
+      "hy": 0.32912814290202874,
+      "w": 0.5
+     },
+     "pxPerL": 106.66666666666667
+    }
+   ],
+   "edgePxChangedOverTheLife": 0,
+   "edgePxInTheSweepOverTheLife": 2601
+  },
+  "wings d phoneUpright": {
+   "pxPerL": 128.59,
+   "cut": [
+    108,
+    819,
+    1068,
+    1539
+   ],
+   "ticks": [
+    904,
+    952
+   ],
+   "laidAtTick": 938,
+   "life": [
+    938,
+    944
+   ],
+   "pictures_of_the_life": 7,
+   "gallop": {
+    "fastest_L_a_second": 4.0,
+    "slowest_of_the_life_L_a_second": 4.0,
+    "facing_over_the_life": [
+     1
+    ],
+    "L_a_second_tick_by_tick": {
+     "905": 4.0,
+     "906": 4.0,
+     "907": 4.0,
+     "908": 4.0,
+     "909": 4.0,
+     "910": 4.0,
+     "911": 4.0,
+     "912": 4.0,
+     "913": 4.0,
+     "914": 4.0,
+     "915": 4.0,
+     "916": 4.0,
+     "917": 4.0,
+     "918": 4.0,
+     "919": 4.0,
+     "920": 4.0,
+     "921": 4.0,
+     "922": 4.0,
+     "923": 4.0,
+     "924": 4.0,
+     "925": 4.0,
+     "926": 4.0,
+     "927": 4.0,
+     "928": 4.0,
+     "929": 4.0,
+     "930": 4.0,
+     "931": 4.0,
+     "932": 4.0,
+     "933": 4.0,
+     "934": 4.0,
+     "935": 4.0,
+     "936": 4.0,
+     "937": 4.0,
+     "938": 4.0,
+     "939": 4.0,
+     "940": 4.0,
+     "941": 4.0,
+     "942": 4.0,
+     "943": 4.0,
+     "944": 4.0,
+     "945": 4.0,
+     "946": 4.0,
+     "947": 4.0,
+     "948": 4.0,
+     "949": 4.0,
+     "950": 4.0,
+     "951": 4.0,
+     "952": 4.0
+    }
+   },
+   "heStandsWhiteOfAHitAtTheTicks": [
+    937,
+    938,
+    939
+   ],
+   "ofThemInTheLife": [
+    938,
+    939
+   ],
+   "twinEqualBeforeItIsLaid": 2,
+   "rows": [
+    {
+     "tick": 938,
+     "step": 0,
+     "px": 2910,
+     "standsOff": 35.2,
+     "light": 32.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      510,
+      214,
+      545,
+      555
+     ],
+     "wide": 36,
+     "hisGroundPointInTheCut": [
+      474.7,
+      381.9
+     ],
+     "sweepPxWithoutTheMarks": 3786,
+     "sweepInAMarkPx": 2640,
+     "edgePxInTheSweep": 133,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 309480
+    },
+    {
+     "tick": 939,
+     "step": 1,
+     "px": 10610,
+     "standsOff": 36.1,
+     "light": 32.9,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      450,
+      183,
+      544,
+      586
+     ],
+     "wide": 95,
+     "hisGroundPointInTheCut": [
+      474.7,
+      381.9
+     ],
+     "sweepPxWithoutTheMarks": 12898,
+     "sweepInAMarkPx": 8852,
+     "edgePxInTheSweep": 50,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 309033
+    },
+    {
+     "tick": 940,
+     "step": 2,
+     "px": 12788,
+     "standsOff": 30.7,
+     "light": 28.1,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      415,
+      177,
+      536,
+      598
+     ],
+     "wide": 122,
+     "hisGroundPointInTheCut": [
+      474.7,
+      381.9
+     ],
+     "sweepPxWithoutTheMarks": 16693,
+     "sweepInAMarkPx": 12393,
+     "edgePxInTheSweep": 636,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 312766
+    },
+    {
+     "tick": 941,
+     "step": 3,
+     "px": 13111,
+     "standsOff": 30.5,
+     "light": 27.9,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      396,
+      172,
+      516,
+      595
+     ],
+     "wide": 121,
+     "hisGroundPointInTheCut": [
+      474.7,
+      381.9
+     ],
+     "sweepPxWithoutTheMarks": 17308,
+     "sweepInAMarkPx": 13492,
+     "edgePxInTheSweep": 783,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 323825
+    },
+    {
+     "tick": 942,
+     "step": 4,
+     "px": 11671,
+     "standsOff": 24.3,
+     "light": 22.1,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      387,
+      173,
+      504,
+      595
+     ],
+     "wide": 118,
+     "hisGroundPointInTheCut": [
+      474.6,
+      381.8
+     ],
+     "sweepPxWithoutTheMarks": 16809,
+     "sweepInAMarkPx": 13611,
+     "edgePxInTheSweep": 824,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 328688
+    },
+    {
+     "tick": 943,
+     "step": 5,
+     "px": 8688,
+     "standsOff": 18.2,
+     "light": 16.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      379,
+      167,
+      494,
+      589
+     ],
+     "wide": 116,
+     "hisGroundPointInTheCut": [
+      474.6,
+      381.8
+     ],
+     "sweepPxWithoutTheMarks": 14174,
+     "sweepInAMarkPx": 11678,
+     "edgePxInTheSweep": 527,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 333645
+    },
+    {
+     "tick": 944,
+     "step": 6,
+     "px": 3153,
+     "standsOff": 14.3,
+     "light": 12.9,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      382,
+      160,
+      490,
+      568
+     ],
+     "wide": 109,
+     "hisGroundPointInTheCut": [
+      474.6,
+      381.8
+     ],
+     "sweepPxWithoutTheMarks": 10308,
+     "sweepInAMarkPx": 8258,
+     "edgePxInTheSweep": 468,
+     "edgePxChanged": 0,
+     "markPxInTheCut": 337594
+    }
+   ],
+   "marks": [
+    {
+     "kind": "circle",
+     "attack": "Fuse Roll",
+     "class": "Heavy",
+     "tellAt": 864,
+     "liveAt": 998,
+     "endAt": 999,
+     "px": [
+      1150.98,
+      1342.43
+     ],
+     "shape": {
+      "kind": "circle",
+      "x": -0.4247509262654434,
+      "y": 9.728837062294144,
+      "r": 2
+     },
+     "lane": null,
+     "pxPerL": 128.5889229720473
+    },
+    {
+     "kind": "capsule",
+     "attack": "Fuse Roll",
+     "class": "Hit",
+     "tellAt": 895,
+     "liveAt": 955,
+     "endAt": 1029,
+     "px": [
+      765.21,
+      1387.44
+     ],
+     "shape": {
+      "kind": "capsule",
+      "x0": -1.808107625691556,
+      "y0": 9.961474562347087,
+      "x1": -1.8606318738227214,
+      "y1": 9.653582894213523,
+      "r": 0.34383015980365333
+     },
+     "lane": {
+      "kind": "box",
+      "x": -3.4247509262654434,
+      "y": 10.078837062294143,
+      "hx": -1.9293148698625335,
+      "hy": 0.32912814290202874,
+      "w": 0.5
+     },
+     "pxPerL": 128.5889229720473
+    }
+   ],
+   "edgePxChangedOverTheLife": 0,
+   "edgePxInTheSweepOverTheLife": 3421
+  },
+  "sparks d wide": {
+   "pxPerL": 106.67,
+   "cut": [
+    480,
+    228,
+    1440,
+    948
+   ],
+   "ticks": [
+    904,
+    952
+   ],
+   "laidAtTick": 934,
+   "life": [
+    935,
+    944
+   ],
+   "pictures_of_the_life": 10,
+   "gallop": {
+    "fastest_L_a_second": 4.0,
+    "slowest_of_the_life_L_a_second": 3.68,
+    "facing_over_the_life": [
+     1
+    ],
+    "L_a_second_tick_by_tick": {
+     "905": 4.0,
+     "906": 4.0,
+     "907": 4.0,
+     "908": 4.0,
+     "909": 4.0,
+     "910": 4.0,
+     "911": 4.0,
+     "912": 4.0,
+     "913": 4.0,
+     "914": 4.0,
+     "915": 4.0,
+     "916": 4.0,
+     "917": 4.0,
+     "918": 4.0,
+     "919": 4.0,
+     "920": 4.0,
+     "921": 4.0,
+     "922": 4.0,
+     "923": 4.0,
+     "924": 4.0,
+     "925": 4.0,
+     "926": 4.0,
+     "927": 4.0,
+     "928": 4.0,
+     "929": 4.0,
+     "930": 4.0,
+     "931": 4.0,
+     "932": 4.0,
+     "933": 4.0,
+     "934": 4.0,
+     "935": 3.68,
+     "936": 4.0,
+     "937": 4.0,
+     "938": 4.0,
+     "939": 4.0,
+     "940": 4.0,
+     "941": 4.0,
+     "942": 4.0,
+     "943": 4.0,
+     "944": 4.0,
+     "945": 4.0,
+     "946": 4.0,
+     "947": 4.0,
+     "948": 4.0,
+     "949": 4.0,
+     "950": 4.0,
+     "951": 4.0,
+     "952": 4.0
+    }
+   },
+   "heStandsWhiteOfAHitAtTheTicks": [
+    935,
+    936,
+    937
+   ],
+   "ofThemInTheLife": [
+    935,
+    936,
+    937
+   ],
+   "twinEqualBeforeItIsLaid": 2,
+   "rows": [
+    {
+     "tick": 935,
+     "step": 1,
+     "px": 687,
+     "standsOff": 136.8,
+     "light": 68.0,
+     "speedLs": 3.68,
+     "facing": 1,
+     "box": [
+      563,
+      330,
+      592,
+      363
+     ],
+     "wide": 30,
+     "hisGroundPointInTheCut": [
+      474.5,
+      355.0
+     ],
+     "foesInTheScan": 5,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 687,
+     "furthestFromHisGroundPointL": 1.1,
+     "whitePx": 53
+    },
+    {
+     "tick": 936,
+     "step": 2,
+     "px": 769,
+     "standsOff": 136.1,
+     "light": 66.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      552,
+      320,
+      582,
+      355
+     ],
+     "wide": 31,
+     "hisGroundPointInTheCut": [
+      474.5,
+      354.9
+     ],
+     "foesInTheScan": 7,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 769,
+     "furthestFromHisGroundPointL": 1.03,
+     "whitePx": 51
+    },
+    {
+     "tick": 937,
+     "step": 3,
+     "px": 1615,
+     "standsOff": 122.0,
+     "light": 46.8,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      487,
+      320,
+      579,
+      435
+     ],
+     "wide": 93,
+     "hisGroundPointInTheCut": [
+      474.4,
+      354.9
+     ],
+     "foesInTheScan": 7,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 936,
+     "furthestFromHisGroundPointL": 0.99,
+     "whitePx": 102
+    },
+    {
+     "tick": 938,
+     "step": 4,
+     "px": 1732,
+     "standsOff": 103.9,
+     "light": 37.5,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      475,
+      320,
+      569,
+      436
+     ],
+     "wide": 95,
+     "hisGroundPointInTheCut": [
+      474.4,
+      354.9
+     ],
+     "foesInTheScan": 7,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 933,
+     "furthestFromHisGroundPointL": 0.9,
+     "whitePx": 102
+    },
+    {
+     "tick": 939,
+     "step": 5,
+     "px": 1226,
+     "standsOff": 106.5,
+     "light": 35.1,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      476,
+      335,
+      566,
+      447
+     ],
+     "wide": 91,
+     "hisGroundPointInTheCut": [
+      474.4,
+      354.9
+     ],
+     "foesInTheScan": 7,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 276,
+     "furthestFromHisGroundPointL": 0.9,
+     "whitePx": 89
+    },
+    {
+     "tick": 940,
+     "step": 6,
+     "px": 2378,
+     "standsOff": 110.4,
+     "light": 37.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      398,
+      406,
+      507,
+      452
+     ],
+     "wide": 110,
+     "hisGroundPointInTheCut": [
+      474.4,
+      354.9
+     ],
+     "foesInTheScan": 8,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 5,
+     "furthestFromHisGroundPointL": 1.09,
+     "whitePx": 147
+    },
+    {
+     "tick": 941,
+     "step": 7,
+     "px": 2438,
+     "standsOff": 96.6,
+     "light": 32.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      382,
+      402,
+      493,
+      451
+     ],
+     "wide": 112,
+     "hisGroundPointInTheCut": [
+      474.3,
+      354.9
+     ],
+     "foesInTheScan": 9,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 1,
+     "furthestFromHisGroundPointL": 1.17,
+     "whitePx": 168
+    },
+    {
+     "tick": 942,
+     "step": 8,
+     "px": 1636,
+     "standsOff": 117.8,
+     "light": 39.1,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      372,
+      402,
+      420,
+      453
+     ],
+     "wide": 49,
+     "hisGroundPointInTheCut": [
+      474.3,
+      354.9
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 0,
+     "furthestFromHisGroundPointL": 1.24,
+     "whitePx": 145
+    },
+    {
+     "tick": 943,
+     "step": 9,
+     "px": 1600,
+     "standsOff": 73.2,
+     "light": 26.3,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      365,
+      398,
+      413,
+      449
+     ],
+     "wide": 49,
+     "hisGroundPointInTheCut": [
+      474.3,
+      354.9
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 0,
+     "furthestFromHisGroundPointL": 1.28,
+     "whitePx": 0
+    },
+    {
+     "tick": 944,
+     "step": 10,
+     "px": 1283,
+     "standsOff": 23.9,
+     "light": 9.1,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      364,
+      392,
+      411,
+      442
+     ],
+     "wide": 48,
+     "hisGroundPointInTheCut": [
+      474.3,
+      354.9
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 18,
+     "pxInTheBoxOfAFoe": 0,
+     "furthestFromHisGroundPointL": 1.25,
+     "whitePx": 0
+    }
+   ]
+  },
+  "sparks d phoneUpright": {
+   "pxPerL": 128.59,
+   "cut": [
+    108,
+    819,
+    1068,
+    1539
+   ],
+   "ticks": [
+    904,
+    952
+   ],
+   "laidAtTick": 934,
+   "life": [
+    935,
+    944
+   ],
+   "pictures_of_the_life": 10,
+   "gallop": {
+    "fastest_L_a_second": 4.0,
+    "slowest_of_the_life_L_a_second": 4.0,
+    "facing_over_the_life": [
+     1
+    ],
+    "L_a_second_tick_by_tick": {
+     "905": 4.0,
+     "906": 4.0,
+     "907": 4.0,
+     "908": 4.0,
+     "909": 4.0,
+     "910": 4.0,
+     "911": 4.0,
+     "912": 4.0,
+     "913": 4.0,
+     "914": 4.0,
+     "915": 4.0,
+     "916": 4.0,
+     "917": 4.0,
+     "918": 4.0,
+     "919": 4.0,
+     "920": 4.0,
+     "921": 4.0,
+     "922": 4.0,
+     "923": 4.0,
+     "924": 4.0,
+     "925": 4.0,
+     "926": 4.0,
+     "927": 4.0,
+     "928": 4.0,
+     "929": 4.0,
+     "930": 4.0,
+     "931": 4.0,
+     "932": 4.0,
+     "933": 4.0,
+     "934": 4.0,
+     "935": 4.0,
+     "936": 4.0,
+     "937": 4.0,
+     "938": 4.0,
+     "939": 4.0,
+     "940": 4.0,
+     "941": 4.0,
+     "942": 4.0,
+     "943": 4.0,
+     "944": 4.0,
+     "945": 4.0,
+     "946": 4.0,
+     "947": 4.0,
+     "948": 4.0,
+     "949": 4.0,
+     "950": 4.0,
+     "951": 4.0,
+     "952": 4.0
+    }
+   },
+   "heStandsWhiteOfAHitAtTheTicks": [
+    937,
+    938,
+    939
+   ],
+   "ofThemInTheLife": [
+    937,
+    938,
+    939
+   ],
+   "twinEqualBeforeItIsLaid": 2,
+   "rows": [
+    {
+     "tick": 935,
+     "step": 1,
+     "px": 991,
+     "standsOff": 137.2,
+     "light": 65.9,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      582,
+      352,
+      616,
+      392
+     ],
+     "wide": 35,
+     "hisGroundPointInTheCut": [
+      474.8,
+      382.0
+     ],
+     "foesInTheScan": 7,
+     "foesInTheCut": 16,
+     "pxInTheBoxOfAFoe": 991,
+     "furthestFromHisGroundPointL": 1.1,
+     "whitePx": 88
+    },
+    {
+     "tick": 936,
+     "step": 2,
+     "px": 1121,
+     "standsOff": 133.0,
+     "light": 63.2,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      572,
+      350,
+      609,
+      392
+     ],
+     "wide": 38,
+     "hisGroundPointInTheCut": [
+      474.8,
+      381.9
+     ],
+     "foesInTheScan": 7,
+     "foesInTheCut": 16,
+     "pxInTheBoxOfAFoe": 1121,
+     "furthestFromHisGroundPointL": 1.05,
+     "whitePx": 101
+    },
+    {
+     "tick": 937,
+     "step": 3,
+     "px": 2350,
+     "standsOff": 125.3,
+     "light": 55.9,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      490,
+      349,
+      601,
+      487
+     ],
+     "wide": 112,
+     "hisGroundPointInTheCut": [
+      474.8,
+      381.9
+     ],
+     "foesInTheScan": 7,
+     "foesInTheCut": 16,
+     "pxInTheBoxOfAFoe": 2350,
+     "furthestFromHisGroundPointL": 0.98,
+     "whitePx": 128
+    },
+    {
+     "tick": 938,
+     "step": 4,
+     "px": 2521,
+     "standsOff": 105.7,
+     "light": 46.9,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      474,
+      337,
+      587,
+      478
+     ],
+     "wide": 114,
+     "hisGroundPointInTheCut": [
+      474.7,
+      381.9
+     ],
+     "foesInTheScan": 9,
+     "foesInTheCut": 16,
+     "pxInTheBoxOfAFoe": 2500,
+     "furthestFromHisGroundPointL": 0.89,
+     "whitePx": 118
+    },
+    {
+     "tick": 939,
+     "step": 5,
+     "px": 1809,
+     "standsOff": 108.3,
+     "light": 46.3,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      477,
+      355,
+      584,
+      492
+     ],
+     "wide": 108,
+     "hisGroundPointInTheCut": [
+      474.7,
+      381.9
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 16,
+     "pxInTheBoxOfAFoe": 1359,
+     "furthestFromHisGroundPointL": 0.9,
+     "whitePx": 90
+    },
+    {
+     "tick": 940,
+     "step": 6,
+     "px": 3426,
+     "standsOff": 112.0,
+     "light": 40.3,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      383,
+      444,
+      515,
+      499
+     ],
+     "wide": 133,
+     "hisGroundPointInTheCut": [
+      474.7,
+      381.9
+     ],
+     "foesInTheScan": 10,
+     "foesInTheCut": 16,
+     "pxInTheBoxOfAFoe": 705,
+     "furthestFromHisGroundPointL": 1.08,
+     "whitePx": 215
+    },
+    {
+     "tick": 941,
+     "step": 7,
+     "px": 3549,
+     "standsOff": 96.7,
+     "light": 33.3,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      362,
+      438,
+      496,
+      497
+     ],
+     "wide": 135,
+     "hisGroundPointInTheCut": [
+      474.7,
+      381.9
+     ],
+     "foesInTheScan": 11,
+     "foesInTheCut": 16,
+     "pxInTheBoxOfAFoe": 636,
+     "furthestFromHisGroundPointL": 1.18,
+     "whitePx": 241
+    },
+    {
+     "tick": 942,
+     "step": 8,
+     "px": 2377,
+     "standsOff": 117.6,
+     "light": 39.0,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      350,
+      437,
+      408,
+      499
+     ],
+     "wide": 59,
+     "hisGroundPointInTheCut": [
+      474.6,
+      381.8
+     ],
+     "foesInTheScan": 11,
+     "foesInTheCut": 16,
+     "pxInTheBoxOfAFoe": 0,
+     "furthestFromHisGroundPointL": 1.25,
+     "whitePx": 200
+    },
+    {
+     "tick": 943,
+     "step": 9,
+     "px": 2329,
+     "standsOff": 73.2,
+     "light": 26.4,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      341,
+      431,
+      399,
+      493
+     ],
+     "wide": 59,
+     "hisGroundPointInTheCut": [
+      474.6,
+      381.8
+     ],
+     "foesInTheScan": 12,
+     "foesInTheCut": 16,
+     "pxInTheBoxOfAFoe": 0,
+     "furthestFromHisGroundPointL": 1.28,
+     "whitePx": 0
+    },
+    {
+     "tick": 944,
+     "step": 10,
+     "px": 1868,
+     "standsOff": 23.9,
+     "light": 9.1,
+     "speedLs": 4.0,
+     "facing": 1,
+     "box": [
+      341,
+      424,
+      398,
+      484
+     ],
+     "wide": 58,
+     "hisGroundPointInTheCut": [
+      474.6,
+      381.8
+     ],
+     "foesInTheScan": 12,
+     "foesInTheCut": 16,
+     "pxInTheBoxOfAFoe": 0,
+     "furthestFromHisGroundPointL": 1.24,
+     "whitePx": 0
+    }
+   ]
+  }
+ },
+ "films": [
+  {
+   "name": "Dusk Knight - The wing sweep under a ring mark and a lane mark at the gallop, ON and under Reduced, computer beside upright phone, true speed then a quarter, a trial not built - T55 trial 9909ab68 - 1920x800.mp4",
+   "bytes": 2823618,
+   "seconds": 5.65,
+   "pictures_a_second": 60,
+   "kbit_a_second_asked": 4077,
+   "order": [
+    {
+     "floor": "p",
+     "part": "wings",
+     "speed": "TRUE SPEED",
+     "ticks": [
+      904,
+      952
+     ],
+     "pictures": 49
+    },
+    {
+     "floor": "p",
+     "part": "wings",
+     "speed": "A QUARTER OF THE SPEED",
+     "ticks": [
+      934,
+      949
+     ],
+     "pictures": 64
+    },
+    {
+     "floor": "p",
+     "part": "wings reduced",
+     "speed": "TRUE SPEED",
+     "ticks": [
+      904,
+      952
+     ],
+     "pictures": 49
+    },
+    {
+     "floor": "p",
+     "part": "wings reduced",
+     "speed": "A QUARTER OF THE SPEED",
+     "ticks": [
+      934,
+      949
+     ],
+     "pictures": 64
+    },
+    {
+     "floor": "d",
+     "part": "wings",
+     "speed": "TRUE SPEED",
+     "ticks": [
+      904,
+      952
+     ],
+     "pictures": 49
+    },
+    {
+     "floor": "d",
+     "part": "wings",
+     "speed": "A QUARTER OF THE SPEED",
+     "ticks": [
+      934,
+      949
+     ],
+     "pictures": 64
+    }
+   ]
+  },
+  {
+   "name": "Dusk Knight - The Static Charge at the gallop into a crowd, the small sparks beside today's crown, computer beside upright phone, true speed then a quarter, a trial not built - T55 trial 9909ab68 - 1920x800.mp4",
+   "bytes": 2910497,
+   "seconds": 6.45,
+   "pictures_a_second": 60,
+   "kbit_a_second_asked": 3572,
+   "order": [
+    {
+     "floor": "p",
+     "part": "sparks",
+     "speed": "TRUE SPEED",
+     "ticks": [
+      904,
+      952
+     ],
+     "pictures": 49
+    },
+    {
+     "floor": "p",
+     "part": "sparks",
+     "speed": "A QUARTER OF THE SPEED",
+     "ticks": [
+      931,
+      949
+     ],
+     "pictures": 76
+    },
+    {
+     "floor": "p",
+     "part": "sparks today",
+     "speed": "TRUE SPEED",
+     "ticks": [
+      904,
+      952
+     ],
+     "pictures": 49
+    },
+    {
+     "floor": "p",
+     "part": "sparks today",
+     "speed": "A QUARTER OF THE SPEED",
+     "ticks": [
+      931,
+      952
+     ],
+     "pictures": 88
+    },
+    {
+     "floor": "d",
+     "part": "sparks",
+     "speed": "TRUE SPEED",
+     "ticks": [
+      904,
+      952
+     ],
+     "pictures": 49
+    },
+    {
+     "floor": "d",
+     "part": "sparks",
+     "speed": "A QUARTER OF THE SPEED",
+     "ticks": [
+      931,
+      949
+     ],
+     "pictures": 76
+    }
+   ]
+  }
+ ]
+}

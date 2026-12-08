@@ -9,7 +9,7 @@ import { FROZEN_ITEM, THAWED_ITEM, frozenMarkOf, thawMarkOf } from './ice';
 import { FURTHER_FROM, furtherPainter } from './further';
 import { LORDS, LORD_FORM, lordBody, lordPainter } from './lord';
 import { BATTLEMENT, battlementPainter } from './battlement';
-import { HIT_CAPPED_FORM, paintedAs } from './plan';
+import { hitCapped, paintedAs } from './plan';
 import type { FrameBook } from './regular';
 import { regularBody, regularPainter } from './regular';
 
@@ -164,12 +164,13 @@ export function plainLines(): BodyLine[] {
 
 /**
  * Every line `installBodies()` names, each drawing as a body of its form.
- * THE HIT OF A BOSS (plan.ts, HIT_CAPPED_FORM, paintedAs; the lead's ruling of Dec 6, 2026, 3:36 PM MT): a line of
- * that form draws as a body of it, so its painter's hit is the capped pulse with Flashing on too. Every other
+ * THE HIT OF A BOSS AND OF A GIANT (plan.ts, HIT_CAPPED_FORMS, hitCapped, paintedAs; the lead's rulings of Dec 6,
+ * 2026, 3:36 PM MT for a boss and 9:13 PM MT for a giant): a line of
+ * such a form draws as a body of it, so its painter's hit is the capped pulse with Flashing on too. Every other
  * line is handed on as it is. No painter is edited: a lord's and the great bodies' read plan.ts's hitLookOf.
  */
 export function bodyLines(): BodyLine[] {
-  return plainLines().map((line): BodyLine => (line.form === HIT_CAPPED_FORM ? { ...line, painter: (frames) => paintedAs(line.form, line.painter(frames)) } : line));
+  return plainLines().map((line): BodyLine => (hitCapped(line.form) ? { ...line, painter: (frames) => paintedAs(line.form, line.painter(frames)) } : line));
 }
 
 /** A dying body's own picture on the tick of its death, in L from its place at facing 1, and how long it dies. */

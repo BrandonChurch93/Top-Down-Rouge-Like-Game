@@ -90,6 +90,20 @@ describe('a line answers the geometry its rules lay', () => {
     // a Fireball's tell is its flight and is drawn still (fireballOf)
     expect(lay('fireball', { shape: 'circle', state: TELL, stateSince: 0, until: 40, x2: 3 }, 30).length).toBeGreaterThan(0);
   });
+  it('THE TELL BEFORE THE HIT is not painted as the blow (the weapons builder\'s row of Dec 6, 2026, 5:41 PM MT by the lead; his word of 5:57 PM MT: a shape of its own in the phase tell, the hit\'s whole shape, ending the tick before the first live tick): the Greatsword\'s sector, the Frost Horn\'s sector and the Pyre Nova\'s circle in that phase lay nothing of the cut, the gust or the ring', () => {
+    for (const [look, shape] of [['greatsword', 'sector'], ['frost_horn', 'sector'], ['pyre_nova', 'circle'], ['pyre_nova', 'ring']] as const) {
+      for (const form of ['base', 'evolved']) {
+        for (const now of [0, 3, 7]) {
+          expect(lay(look, { shape, form, state: TELL, stateSince: 0, until: 7, size: 2, arc: 1 }, now), `${look} ${shape} ${form} at ${now}`).toEqual([]);
+          expect(lay(look, { shape, form, state: TELL, stateSince: 0, until: 7, endAt: 7, size: 2, arc: 1 }, 7 + now), `${look} ${shape} ${form} let go`).toEqual([]);
+        }
+      }
+    }
+    // the blow itself is drawn from its first live tick, as before
+    expect(lay('greatsword', { shape: 'sector', state: 'live', stateSince: 8, until: 20, size: 2, arc: 1 }, 8).map((s) => s.who)).toEqual(['greatsword']);
+    expect(lay('frost_horn', { shape: 'sector', state: 'live', stateSince: 8, until: 20, size: 2, arc: 1 }, 8).map((s) => s.who)).toEqual(['horn']);
+    expect(lay('pyre_nova', { shape: 'ring', state: 'live', stateSince: 8, until: 20, size: 2, size2: 1 }, 8).map((s) => s.who)).toEqual(['pyre']);
+  });
   it("the Sunder's one-tick circle at the lane's end is the burst's and not a thrust: its share of life is counted from the tick it was laid", () => {
     const circle = { shape: 'circle', stateSince: 5, until: 5, t: 1 };
     const first = lay('knight_lance', circle, 5);
@@ -207,7 +221,8 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     return out;
   };
   it('the plan\'s list (game-plan/BALANCE-weapons.md l.1206: "must hold their brightness down inside a mark: Greatsword (Crimson Oath circle), Knight\'s Lance (Sunderlance line and burst), Fireball, ... Frost Horn, Iron Bulwark, Thunder Bell, ... Censer"): the seven looks of it this folder paints, the Lance\'s two pictures under its one look', () => {
-    expect([...DIM_IN_MARK]).toEqual(['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge']);
+    // and the Rune Stones, which the plan's line does not name: a working pick of the lead (Dec 7, 2026, 1:13 AM MT, on the sheet of row O1895)
+    expect([...DIM_IN_MARK]).toEqual(['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones']);
     for (const l of weaponLines(none)) expect(l.painter.dimInMark, l.look).toBe(DIM_IN_MARK.includes(l.look) ? true : undefined);
     // the weapons of the opening that the plan's line does not name are drawn as they are
     for (const look of ['spiked_flail', 'longbow', 'blight_curse']) expect('dimInMark' in weaponLines(none).find((l) => l.look === look)!.painter, look).toBe(false);

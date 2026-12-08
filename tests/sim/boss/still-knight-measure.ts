@@ -3,6 +3,10 @@
  * hold it: still-knight.test.ts (land 1, whose words head this measure) and still-knight-lands.test.ts (every
  * other land). No test of its own: what is held is said in those two files.
  *
+ * A LOW SOLID OF THE BREAKER'S OWN (breaker.ts, BreakerSeams.low: the Titan's drum of the last land) is
+ * read beside the tells: the ticks of each loop in which one lay on the knight's body, so that a loop with
+ * nothing told can be held to its cause (still-knight-lands.test.ts, the known finding, ruled).
+ *
  * Every number of the game is read by name; the grain, the count of loops and the tolerances are the tests'.
  */
 import { levels } from '../../../src/data/index';
@@ -10,6 +14,8 @@ import { solidGap, solidsOf } from '../../../src/sim/contract/index';
 import type { Bounds, LevelId, Vec } from '../../../src/sim/contract/index';
 import { boundsOf, mapShape } from '../../../src/sim/field/maps';
 import { freePlace, solidsNear, solidsWindow } from '../../../src/sim/field/solids';
+import { breakerSign } from '../../../src/sim/boss/breaker';
+import { breakerSigns } from '../../../src/sim/boss/roles';
 import { bossBody, bossFixture, own, tickWithHits, warn } from './helpers';
 import type { BossFixture } from './helpers';
 
@@ -50,7 +56,7 @@ export const LAND = 1;
 
 export const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
 
-export interface Field { level: LevelId; shape: string; bounds: Bounds | null; fight: number; what: string }
+export interface Field { level: LevelId; land: number; shape: string; bounds: Bounds | null; fight: number; what: string }
 
 /** The fights of this frame in the land of the measure: a Breaker's (plain or stronger) or a giant's. */
 export function fields(kind: 'Breaker' | 'giant', of: number = LAND): Field[] {
@@ -64,7 +70,7 @@ export function fields(kind: 'Breaker' | 'giant', of: number = LAND): Field[] {
       const level: LevelId = `LA${land.number}.${lv.level}`;
       const f = bossFixture({ level });
       const what = kind === 'giant' ? `the giant of ${String(x.giantOf)}` : x.strongerForm === true ? 'the stronger Breaker' : 'the Breaker';
-      out.push({ level, shape: mapShape(f.state), bounds: boundsOf(f.state, f.ctx), fight, what });
+      out.push({ level, land: land.number, shape: mapShape(f.state), bounds: boundsOf(f.state, f.ctx), fight, what });
     });
   }
   return out;
@@ -100,8 +106,21 @@ export function sight(f: BossFixture): void {
 export interface Ride {
   /** The tells begun in each whole loop ridden. */
   tells: number[];
+  /**
+   * The ticks of each whole loop ridden in which a low solid of the Breaker's own lay on the knight's body
+   * (breaker.ts, BreakerSeams.low); 0 in a fight that lays none.
+   */
+  under: number[];
   /** The longest time between two attacks, in seconds: no tell, strike or recovery of the boss in it. */
   idleS: number;
+  /** The places of the boss's loop, counted on the ride: the bag's step at its most, and one. */
+  steps: number;
+  /**
+   * Of one time between two attacks, the ticks in which a low solid of the Breaker's own lay in the field,
+   * at the most; and the ticks in which none lay, at the most: once it was gone, or with none laid.
+   */
+  lowTicks: number;
+  clearTicks: number;
   /** What a tell began without, in words; none where every tell had its counted way out. */
   faults: string[];
   /** How far from his place the game's shove and its hits had him at the most. */
@@ -115,8 +134,11 @@ export const BETWEEN: ReadonlySet<string> = new Set(['rest', 'opening', 'approac
  * One fight ridden from a place by a knight who stands still, LOOPS whole loops long. Null where the place is
  * in a solid: no place of a ride. `recast`: a test's own hand on the window of the solids, after the field
  * wrote it and before the tick reads it.
+ * `after`: where the last of the LOOPS loops told nothing, the ride goes on through ONE loop more, so that
+ * the loop after a loop with nothing told is always ridden and the time between two attacks is not cut off
+ * by the ride's end (still-knight-lands.test.ts, the land whose Breaker lays a low solid).
  */
-export function still(w: Field, knight: Vec, recast?: (f: BossFixture) => void): Ride | null {
+export function still(w: Field, knight: Vec, recast?: (f: BossFixture) => void, after = false): Ride | null {
   const f = fieldFixture(w);
   const look = (): void => {
     sight(f);
@@ -133,20 +155,40 @@ export function still(w: Field, knight: Vec, recast?: (f: BossFixture) => void):
     tickWithHits(f);
   }
   if (f.state.boss!.stage !== 'fight') throw new Error(`${w.level}: the fight never started`);
-  const ride: Ride = { tells: [], idleS: 0, faults: [], moved: 0 };
+  const ride: Ride = { tells: [], under: [], idleS: 0, steps: 0, lowTicks: 0, clearTicks: 0, faults: [], moved: 0 };
+  // The low solids are a Breaker's signature's own: a giant's fight of the same land has none.
+  const sign = own(f).kind === 'breaker' ? breakerSign(breakerSigns(), w.land) : null;
   const first = own(f).loop;
+  let loops = LOOPS;
   let idle = 0;
+  let idleLow = 0;
+  let idleClear = 0;
   let before = own(f).phase;
-  for (let i = 0; i < limit && own(f).loop < first + LOOPS; i++) {
+  for (let i = 0; i < limit && own(f).loop < first + loops; i++) {
     look();
     tickWithHits(f);
     ride.moved = Math.max(ride.moved, away(f.state.rider.pos, knight));
     const o = own(f);
     const loop = o.loop - first;
-    if (loop >= LOOPS) break;
-    if (BETWEEN.has(o.phase)) idle += 1;
-    else if (o.phase !== 'entry') idle = 0;
+    // The last loop of the count told nothing: one loop more is ridden, once (`after`).
+    if (after && loop === LOOPS && loops === LOOPS && (ride.tells[LOOPS - 1] ?? 0) === 0) loops += 1;
+    if (loop >= loops) break;
+    const low = sign?.seams.low?.(f.state.boss!) ?? [];
+    const at = f.state.rider.pos;
+    if ((f.state.field.barriers ?? []).some((b) => low.includes(b.id) && solidGap(b.shape, at.x, at.y, BODY) < 0)) ride.under[loop] = (ride.under[loop] ?? 0) + 1;
+    if (BETWEEN.has(o.phase)) {
+      idle += 1;
+      if ((f.state.field.barriers ?? []).some((b) => low.includes(b.id))) idleLow += 1;
+      else idleClear += 1;
+    } else if (o.phase !== 'entry') {
+      idle = 0;
+      idleLow = 0;
+      idleClear = 0;
+    }
     ride.idleS = Math.max(ride.idleS, idle / f.data.stepHz);
+    ride.lowTicks = Math.max(ride.lowTicks, idleLow);
+    ride.clearTicks = Math.max(ride.clearTicks, idleClear);
+    ride.steps = Math.max(ride.steps, o.step + 1);
     if (o.phase === 'tell' && before !== 'tell') {
       ride.tells[loop] = (ride.tells[loop] ?? 0) + 1;
       // The way out its check counted, and where it lies.
@@ -164,8 +206,11 @@ export function still(w: Field, knight: Vec, recast?: (f: BossFixture) => void):
     }
     before = o.phase;
   }
-  if (own(f).loop < first + LOOPS) throw new Error(`${w.level}: ${LOOPS} loops never ended`);
-  for (let l = 0; l < LOOPS; l++) ride.tells[l] = ride.tells[l] ?? 0;
+  if (own(f).loop < first + loops) throw new Error(`${w.level}: ${loops} loops never ended`);
+  for (let l = 0; l < loops; l++) {
+    ride.tells[l] = ride.tells[l] ?? 0;
+    ride.under[l] = ride.under[l] ?? 0;
+  }
   return ride;
 }
 
@@ -191,18 +236,47 @@ export function lattice(b: Bounds | null, band: number = Infinity, grain: number
   return out;
 }
 
-export interface Tally { places: number; bare: number; mute: number; faults: number; moved: number; farthest: number; idleS: number; at: Vec | null; worst: string }
+export interface Tally {
+  places: number; bare: number; mute: number; faults: number; moved: number; farthest: number; idleS: number; at: Vec | null; worst: string;
+  /** The places where a low solid of the Breaker's own lay on the knight in a loop ridden. */
+  under: number;
+  /** The loops with nothing told in which no low solid of the Breaker's own lay on the knight at any tick. */
+  bareClear: number;
+  /** The places with two loops running in which nothing was told. */
+  twice: number;
+  /** The places whose ride went on through one loop more, the last loop of the count having told nothing (still's `after`). */
+  more: number;
+  /** The first place of a loop counted in `bareClear` or of a place counted in `twice`, in words. */
+  cause: string;
+  /** The places of the boss's loop, counted on the rides (Ride.steps), at the most. */
+  steps: number;
+  /** Ride.lowTicks and Ride.clearTicks at the most, and the knight's place of each. */
+  lowTicks: number;
+  clearTicks: number;
+  lowAt: Vec | null;
+  clearAt: Vec | null;
+}
 
 /**
  * The measure over a field's lattice: the places with a loop in which nothing was told (bare), those where
- * nothing was told in any loop (mute), the tells without their way out, the longest time between two attacks.
+ * nothing was told in any loop (mute), the tells without their way out, the longest time between two attacks;
+ * and, for the land whose Breaker lays a low solid of its own, whether each loop with nothing told had that
+ * solid lying on him (bareClear) and whether two such loops ran one after the other (twice). `after`: still's.
  */
-export function measure(w: Field, places: readonly Vec[]): Tally {
-  const tally: Tally = { places: 0, bare: 0, mute: 0, faults: 0, moved: 0, farthest: 0, idleS: 0, at: null, worst: '' };
+export function measure(w: Field, places: readonly Vec[], after = false): Tally {
+  const tally: Tally = { places: 0, bare: 0, mute: 0, faults: 0, moved: 0, farthest: 0, idleS: 0, at: null, worst: '', under: 0, bareClear: 0, twice: 0, more: 0, cause: '', steps: 0, lowTicks: 0, clearTicks: 0, lowAt: null, clearAt: null };
   for (const knight of places) {
-    const ride = still(w, knight);
+    const ride = still(w, knight, undefined, after);
     if (ride === null) continue;
     tally.places += 1;
+    const here = `the knight at (${knight.x}, ${knight.y}): tells by loop ${ride.tells.join(', ')}; ticks under its low solid by loop ${ride.under.join(', ')}`;
+    if (ride.under.some((n) => n > 0)) tally.under += 1;
+    const clear = ride.tells.filter((n, l) => n === 0 && ride.under[l] === 0).length;
+    const twice = ride.tells.some((n, l) => l > 0 && n === 0 && ride.tells[l - 1] === 0);
+    tally.bareClear += clear;
+    if (ride.tells.length > LOOPS) tally.more += 1;
+    if (twice) tally.twice += 1;
+    if ((clear > 0 || twice) && tally.cause === '') tally.cause = here;
     if (ride.tells.some((n) => n === 0)) {
       tally.bare += 1;
       if (tally.worst === '') tally.worst = `the knight at (${knight.x}, ${knight.y}): tells by loop ${ride.tells.join(', ')}`;
@@ -214,6 +288,15 @@ export function measure(w: Field, places: readonly Vec[]): Tally {
     }
     if (ride.moved > EPS_L) tally.moved += 1;
     tally.farthest = Math.max(tally.farthest, ride.moved);
+    tally.steps = Math.max(tally.steps, ride.steps);
+    if (ride.lowTicks > tally.lowTicks) {
+      tally.lowTicks = ride.lowTicks;
+      tally.lowAt = knight;
+    }
+    if (ride.clearTicks > tally.clearTicks) {
+      tally.clearTicks = ride.clearTicks;
+      tally.clearAt = knight;
+    }
     if (ride.idleS > tally.idleS) {
       tally.idleS = ride.idleS;
       tally.at = knight;
@@ -227,3 +310,8 @@ export const say = (w: Field, t: Tally, grain: number = GRAIN_L): string =>
   + `with a loop in which nothing was told ${t.bare}${t.mute > 0 ? ` (in no loop at all ${t.mute})` : ''}; tells without their counted way out ${t.faults}; `
   + `the longest time between two attacks ${t.idleS.toFixed(2)} s${t.at ? ` (the knight at (${t.at.x.toFixed(2)}, ${t.at.y.toFixed(2)}))` : ''}; `
   + `places where the game's shove or a hit moved him ${t.moved}, ${t.farthest.toFixed(2)} L at the most`;
+
+/** The reading of the land whose Breaker lays a low solid of its own, said after `say`'s. */
+export const sayLow = (t: Tally): string =>
+  `a low solid of the Breaker's own lay on him at ${t.under} places; loops with nothing told and no such solid on him at any tick ${t.bareClear}; `
+  + `places with two loops running in which nothing was told ${t.twice}; places ridden one loop more, their last loop having told nothing, ${t.more}`;

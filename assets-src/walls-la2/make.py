@@ -124,7 +124,7 @@ def bark_of(src, boxes):
     return {'px': int(len(p)), 'median': [float(v) for v in np.median(p, 0)], 'median_lightness': round(float(np.median(p @ [0.299, 0.587, 0.114])), 1)}
 
 
-def lay_leaves(blocks, depth, x0, drop, one_L, shut_rows=None):
+def lay_leaves(blocks, depth, x0, drop, one_L, shut_rows=None, twice=False):
     """THE FOOT OF A SIDE. `blocks`: a strip's name to its px from `depth` rows past the line to the deepest foot's
     end (float, RGBA), the columns the take's rows from x0 on. In each stretch of `drop` the take's own px of a
     stretch that is free of every drop (of either strip) are laid: inside the line all of them, so that what lay
@@ -134,6 +134,9 @@ def lay_leaves(blocks, depth, x0, drop, one_L, shut_rows=None):
     stretch laid once before only if no other is as near); the two meet at those rows, so that the foot's outline
     takes no step. A stretch longer than any free one is laid in parts, each meeting the one before it the same way.
     `shut_rows`: rows that are no drop, yet no source either.
+    `twice` (the tenth sheet, a take with more root across its line than leaves beside it; no piece of the repo is
+    cut with it): a part is as long as the longest stretch free of every drop, laid before or not; without it a
+    part is as long as the longest stretch not yet laid, and a take whose free stretches run out cannot be cut.
     THE WAVE (ruling (b) of 5:22 AM MT): the laid stretch is moved across the line, row of the take by row, by up to
     WAVE px (drawn back only so far that WAVE_KEEP px of its foot are left, and moved IN by what a foot thinner than that lacks): by the lightness of its own leaves along the run (wave_of), nought at its two joins; so the edge at
     which the leaves begin and the edge at which they end on the ground both reach in and out, and no stretch of
@@ -247,6 +250,7 @@ def lay_leaves(blocks, depth, x0, drop, one_L, shut_rows=None):
 
     now = {k: v.copy() for k, v in reach.items()}       # how far the foot reaches as it is laid so far
     shut = {k: np.concatenate([[True], busy[k][1:-1], [True]]) for k in blocks}     # a row that is a drop's, laid already, or the strip's end
+    source = {k: v.copy() for k, v in shut.items()}                                   # a row that is a drop's or the strip's end, whatever is laid after
     # violet flowers in the band that would be laid, a row of the take: a stretch with fewer is laid first, so that no flower stands twice
     band = {k: v[depth - OVER:] for k, v in src.items()}
     bloom = {k: ((v[..., 2] > v[..., 1] + 25) & (v[..., 0] > v[..., 1] + 8) & (v[..., 3] > 0)).sum(0) for k, v in band.items()}
@@ -254,7 +258,7 @@ def lay_leaves(blocks, depth, x0, drop, one_L, shut_rows=None):
             lo, hi = s0 - x0, s1 - x0
             assert lo - JOIN >= 0 and hi + JOIN <= n and not dropped[k][lo - JOIN:lo].any() and not dropped[k][hi:hi + JOIN].any(), (k, s0, s1, 'two stretches stand nearer than JOIN')
             parts = 1
-            free = max(len(run) for q in blocks for run in ''.join('x' if v else ' ' for v in shut[q]).split('x'))     # the longest stretch free of every drop and not yet laid
+            free = max(len(run) for q in blocks for run in ''.join('x' if v else ' ' for v in (source[q] if twice else shut[q])).split('x'))     # the longest stretch free of every drop and not yet laid (`twice`: laid before or not)
             while (hi - lo) / parts + 2 * JOIN > free: parts += 1          # a stretch longer than any such is laid in parts, one meeting the next
             at = lo
             for i in range(parts):
@@ -287,7 +291,7 @@ def lay_leaves(blocks, depth, x0, drop, one_L, shut_rows=None):
     return laid, own, whole
 
 
-def cut_take(src, prefix, turned, cut, dark=None, names=None, top_share=TOP_SHARE, soft_out=False, drop=None, gains=None, mirror=False, shut=None):
+def cut_take(src, prefix, turned, cut, dark=None, names=None, top_share=TOP_SHARE, soft_out=False, drop=None, gains=None, mirror=False, shut=None, twice=False):
     """One take of strips into runs and feet. `turned`: the strips stand upright (a side run): the take is read with
     its columns as rows, so that `top` is the wood's side and the line lies toward the ground, and the pieces are
     written turned back. For a side in the game's own view: `soft_out` (the tool's haze, px under SOLID_FROM, left
@@ -339,7 +343,7 @@ def cut_take(src, prefix, turned, cut, dark=None, names=None, top_share=TOP_SHAR
         deep = max(r['foot_to'] - r['line'] for r in read) + WAVE       # room for the wave
         a = a.astype(np.float32); a[..., 3] = np.where(a[..., 3] >= SOLID_FROM, 255, a[..., 3])
         blocks = {name: a[r['line'] - depth:r['line'] + deep, x0:x1].copy() for name, r in zip(names, read)}
-        laid, own, whole = lay_leaves(blocks, depth, x0, drop, cut, shut)
+        laid, own, whole = lay_leaves(blocks, depth, x0, drop, cut, shut, twice)
         for name, r in zip(names, read):
             block = blocks[name]
             if gains is not None: block[..., :3] = np.clip(block[..., :3] * np.asarray(gains, dtype=np.float32), 0, 255)
@@ -390,7 +394,7 @@ def run_as_cut(d):
     return {'px': int(len(px)), 'mean_lightness': round(float((px @ [0.299, 0.587, 0.114]).mean()), 2)}
 
 
-def side_of(src, prefix, key, cut, top, drop=None, shut=None, mirror=False, as_light_as=None):
+def side_of(src, prefix, key, cut, top, drop=None, shut=None, mirror=False, as_light_as=None, twice=False):
     """A side in the game's own view: cut, its foot leaves alone, its bark the upper run's AS CUT.
     `as_light_as` (ruling of 7:06 AM MT, the right side): another side, cut already. The one figure is then not the
     one that gives this side's bark the upper run's lightness but the one that gives ITS RUNS AS CUT, every solid px
@@ -426,7 +430,7 @@ def side_of(src, prefix, key, cut, top, drop=None, shut=None, mirror=False, as_l
         else: hi = mid
     gain = round((lo + hi) / 2, 4); gains = [gain] * 3
     before_cut = bark_as_cut(cut_take(src, prefix, True, cut, top['the_dark'], names=names, top_share=share, soft_out=True, mirror=mirror), BARK[key], True)
-    side = cut_take(src, prefix, True, cut, top['the_dark'], names=names, top_share=share, soft_out=True, drop=SIDE_DROP if drop is None else drop, gains=gains, mirror=mirror, shut=shut)
+    side = cut_take(src, prefix, True, cut, top['the_dark'], names=names, top_share=share, soft_out=True, drop=SIDE_DROP if drop is None else drop, gains=gains, mirror=mirror, shut=shut, twice=twice)
     by_bark = {'one_figure': gain, 'its_bark_as_cut': bark_as_cut(side, BARK[key], True), 'its_runs_as_cut': run_as_cut(side)}
     if as_light_as is not None:
         want = run_as_cut(as_light_as)['mean_lightness']
@@ -434,7 +438,7 @@ def side_of(src, prefix, key, cut, top, drop=None, shut=None, mirror=False, as_l
         lo, hi = gain, 2.0
         for _ in range(LIGHT_STEPS):
             mid = round((lo + hi) / 2, 4)
-            side = cut_take(src, prefix, True, cut, top['the_dark'], names=names, top_share=share, soft_out=True, drop=SIDE_DROP if drop is None else drop, gains=[mid] * 3, mirror=mirror, shut=shut)
+            side = cut_take(src, prefix, True, cut, top['the_dark'], names=names, top_share=share, soft_out=True, drop=SIDE_DROP if drop is None else drop, gains=[mid] * 3, mirror=mirror, shut=shut, twice=twice)
             if run_as_cut(side)['mean_lightness'] < want: lo = mid
             else: hi = mid
             if abs(run_as_cut(side)['mean_lightness'] - want) <= LIGHT_NEAR / 4: break

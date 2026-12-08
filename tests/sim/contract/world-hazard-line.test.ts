@@ -45,7 +45,7 @@ describe('a hazard\'s item: `line`, the second listing painted as the pale edge 
     const { line, ...rest } = second;
     expect(line).toBe(true);
     expect(rest).toEqual(made);
-    // a boss's mark and a field's have no maker, and may be listed a second time all the same
+    // an item with no maker (a field's mark; a boss's too, before the word of Dec 6, 2026, 10:03 PM MT) may be listed a second time all the same
     const bare: WorldItem = { ...first, line: true };
     expect(bare.maker).toBeUndefined();
     expect(paints(bare)).toBe('edge');

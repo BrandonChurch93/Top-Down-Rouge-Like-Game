@@ -43,7 +43,17 @@ export interface DeathFacts {
   readonly dry?: ReadonlySet<string>;
   /** The largest radius the pack keeps the pieces' pixels for: no piece is drawn larger than for a body of it. */
   readonly upToL?: number;
+  /**
+   * The share of the burst's shown life the death itself takes, where the scene shows the burst longer than the
+   * death (the plan's Steel fade, `steel_blood_fade_s`, game-plan/ENEMIES-behaviours.md l.63, against the Death
+   * row of its Clip table, l.629): the dust, the splinters, the flash and the embers run over that share and are
+   * gone at its end, as they ran when the burst lived the death alone; the spray flies and parts by it and fades
+   * over the whole life. Not said, or 1: the burst lives the death alone.
+   */
+  readonly clipShare?: number;
 }
+/** The share of a burst's life the death takes, of what its namer said: 1 where nothing or nothing usable is said. */
+export const clipShareOf = (said: number | undefined): number => (said !== undefined && said > 0 && said < 1 ? said : 1);
 
 const WHITE = 0xffffff;
 const TURN = Math.PI * 2;
@@ -323,7 +333,10 @@ export function guardSpark(book: FrameBook, settings: SettingsOf, unitL: number)
  */
 export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number, facts: DeathFacts = {}): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
-    const t = clamp01(item.t);
+    // `life`: the share of the burst's shown life; `t`: the share of the death inside it (facts.clipShare)
+    const life = clamp01(item.t);
+    const share = clipShareOf(facts.clipShare);
+    const t = clamp01(life / share);
     const set = settings(sink);
     const brightness = set.brightness;
     const blood = set.blood && !(facts.dry?.has(item.look) ?? false);
@@ -335,6 +348,9 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
     const left = Math.abs(ux) > NO_SIDE ? ux < 0 : shareOf(item.id, 1) < 0.5;
     const lean = (shareOf(item.id, 2) * 2 - 1) * LOOK.sprayLean * TURN;
     const fade = fadeAfter(t, LOOK.fadeFrom);
+    // the spray thins from the same moment of the death as the rest, and to nothing at the end of the WHOLE life
+    // (the plan's `steel_blood_fade_s`, "no pools, stains or limbs", game-plan/ENEMIES-behaviours.md l.63)
+    const sprayFade = fadeAfter(life, LOOK.fadeFrom * share);
     const elite = ELITES.has(item.form);
     const long = BIG_FORMS.has(item.form);
     const lit = elite || long || shareOf(item.id, 5) < LOOK.flashShare;
@@ -371,12 +387,12 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
           const lean2 = (shareOf(item.id, 4) * 2 - 1) * LOOK.sprayLean * TURN;
           const rot2 = (left ? -up : up) + lean2;
           put(sink, book, 'blood-1', item.x, sy, grow * LOOK.secondSpray, !left, rot2, whole, false);
-          put(sink, book, 'blood-2', item.x, sy, grow * LOOK.secondSpray, !left, rot2, (1 - whole) * fade, false);
+          put(sink, book, 'blood-2', item.x, sy, grow * LOOK.secondSpray, !left, rot2, (1 - whole) * sprayFade, false);
         }
         put(sink, book, 'blood-1', px, py, grow, left, rot, whole, false);
-        put(sink, book, 'blood-2', px, py, grow, left, rot, (1 - whole) * fade, false);
+        put(sink, book, 'blood-2', px, py, grow, left, rot, (1 - whole) * sprayFade, false);
       } else {
-        put(sink, book, 'grit', px, py, grow, left, rot, fade, false);
+        put(sink, book, 'grit', px, py, grow, left, rot, sprayFade, false);
         debris(sink, book, 'embers', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness);
       }
     }

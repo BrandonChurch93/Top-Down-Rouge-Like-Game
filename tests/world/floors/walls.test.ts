@@ -512,6 +512,65 @@ describe('the map wall is IN the game: the switch', () => {
     }
   });
 
+  it('the threshold of each of the map wall\'s two gates is worn: toned toward the wall\'s own stone, the upper gate\'s near edge broken on the pieces the game loads, the lower gate\'s whole', { timeout: READ_MS }, () => {
+    // Row O1362 of work/OWED.md (the lead's mail of Dec 5, 2026, 12:15 AM MT): "the walls threshold of the gates cut:
+    // toned toward the walls own stone and its near edge broken". The lead's ruling of Dec 6, 2026, 11:13 PM MT on
+    // the forty-eighth sheet: "the offer is cut in: the upper gate as on the page (the tone and the bitten near
+    // edge); at the lower gate hue and saturation alone, its light as it is."
+    const dir = join(ROOT, 'assets-src', WALLS_PART);
+    type Worn = { the_thresholds_middle_hue_sat_light: [number, number, number]; the_walls_stone_beside_the_way: [number, number, number]; the_thresholds_middle_after: [number, number, number];
+      bites?: { columns_px: [number, number]; deep_px: number }[] };
+    type Run = { scale: number; gate: { x_l: number; x_r: number; way: { worn?: Worn; sides: { columns_src_px: [number, number] }[] } }; pieces: { count: number } };
+    const made = JSON.parse(readFileSync(join(dir, 'make.json'), 'utf8')) as Record<string, Run>;
+    // (1) THE TONE, make.py's own reading of the threshold before and after (toned_to), hue in degrees, the others of 1.
+    const LIGHT_KEPT = 0.02;
+    const turn = (a: number, b: number): number => Math.abs(((a - b + 540) % 360) - 180);
+    for (const [name, upper] of [[WALL_FRAMES.run.y0, true], [WALL_FRAMES.run.y1, false]] as const) {
+      const worn = made[name]!.gate.way.worn;
+      expect(worn, `${name}: make.json reads the worn threshold back`).toBeDefined();
+      if (worn === undefined) continue;
+      const [h0, s0, v0] = worn.the_thresholds_middle_hue_sat_light, [hw, sw, vw] = worn.the_walls_stone_beside_the_way, [h1, s1, v1] = worn.the_thresholds_middle_after;
+      expect(turn(h1, hw), `${name}: the hue nearer the wall's stone`).toBeLessThan(turn(h0, hw));
+      expect(Math.abs(s1 - sw), `${name}: the saturation nearer the wall's stone`).toBeLessThan(Math.abs(s0 - sw));
+      if (upper) expect(Math.abs(v1 - vw), `${name}: the light nearer the wall's stone`).toBeLessThan(Math.abs(v0 - vw));
+      else expect(Math.abs(v1 - v0), `${name}: the light as it was`).toBeLessThanOrEqual(LIGHT_KEPT);
+      expect((worn.bites ?? []).length > 0, `${name}: bitten`).toBe(upper);
+    }
+    // (2) THE NEAR EDGE, by this test's own reading of the pieces the game loads: in each column between the piers'
+    // sides (INSET px of the piece off each) the lowest row painted whole (alpha FULL or more: the wall's stone and
+    // what stands on it; the foot's shade under it and the ground in a bite are thinner). The edge is the row most
+    // columns end on (a weed at the foot ends lower). The upper gate: at least WHOLE of the columns end on the edge
+    // (it is bitten, not moved) and at least BITTEN of them end DEEP px or more over it. The lower gate, whose iron
+    // stands on the edge: no column ends over it.
+    const FULL = 250, INSET = 4, WHOLE = 0.25, BITTEN = 0.2, DEEP = 2;
+    for (const [name, upper] of [[WALL_FRAMES.run.y0, true], [WALL_FRAMES.run.y1, false]] as const) {
+      const run = made[name]!;
+      const pieces = Array.from({ length: run.pieces.count }, (_, k) => decodePng(readFileSync(join(dir, `${name}_${k}.png`))) as { width: number; height: number; data: Uint8Array });
+      const from = Math.ceil(run.gate.way.sides[0]!.columns_src_px[1] * run.scale) + INSET, to = Math.floor(run.gate.way.sides[1]!.columns_src_px[0] * run.scale) - INSET;
+      const lowest: number[] = [];
+      let x0 = 0;
+      for (const p of pieces) {
+        for (let x = Math.max(from - x0, 0); x < Math.min(to - x0, p.width); x++) {
+          let low = -1;
+          for (let y = p.height - 1; y >= 0 && low < 0; y--) if (p.data[(y * p.width + x) * 4 + 3]! >= FULL) low = y;
+          lowest.push(low);
+        }
+        x0 += p.width;
+      }
+      expect(lowest.length, `${name}: the way's columns`).toBe(to - from);
+      const ends = new Map<number, number>();
+      for (const y of lowest) ends.set(y, (ends.get(y) ?? 0) + 1);
+      const edge = [...ends].sort((p, q) => q[1] - p[1] || q[0] - p[0])[0]![0];
+      const whole = lowest.filter((y) => y === edge).length / lowest.length, bitten = lowest.filter((y) => edge - y >= DEEP).length / lowest.length;
+      if (upper) {
+        expect(whole, `${name}: the share of the edge left whole`).toBeGreaterThanOrEqual(WHOLE);
+        expect(bitten, `${name}: the share of the edge bitten ${DEEP} px or more`).toBeGreaterThanOrEqual(BITTEN);
+      } else {
+        expect(lowest.filter((y) => y < edge).length, `${name}: the columns that end over the edge under the iron`).toBe(0);
+      }
+    }
+  });
+
   it('no dark upright line stands on the upper wall\'s face beside its gate, nor on the lower\'s: the run\'s own stones pass under the piers, and the count on the pieces the game loads is 0', { timeout: READ_MS }, () => {
     // The lead's mail of Dec 4, 2026, 4:38 PM MT, on the still of gate G1 north in the game: "the dark hairlines where
     // the wall's pieces join are a seam, a fault at every gate, and are mended with R116's rev ..., with a count that

@@ -311,6 +311,8 @@ export function tallPlates<F extends { elements: LayoutElement[] }>(file: F, tim
 
 /** THE PLATES DRAWN AS THEIR TALL KIND (src/ui/tail-plates.json `tall`): by screen, then the kept part and its state, the tall part. */
 const TALL_KINDS = (tailPlates as unknown as { tall: Record<string, Record<string, string>> }).tall;
+/** The tall parts so drawn, of every screen. */
+const TALL_PARTS = new Set(Object.values(TALL_KINDS).flatMap((kinds) => Object.values(kinds)));
 
 /**
  * A PLATE DRAWN AS ITS TALL KIND (the lead's order of Dec 6, 2026, 12:03 PM MT on the chest's ribbon: "section.strip.iron.tall
@@ -1045,7 +1047,7 @@ function headsIn(elements: readonly LayoutElement[], sidesOf: (word: LayoutEleme
 
 /** Where a word's ink stands in its letters, in px at the word's size: how far after the first letter's start it begins, how far before the last letter's end it ends, and how high its capitals and figures stand over the baseline. */
 export interface WordInk { left: number; right: number; caps: number }
-interface FaceInk { caps: number; ascent?: number; sides: Record<string, [number, number] | undefined>; tails?: Record<string, number | undefined> }
+interface FaceInk { caps: number; ascent?: number; sides: Record<string, [number, number] | undefined>; tails?: Record<string, number | undefined>; hangs?: Record<string, number | undefined> }
 const FACES = (ink as unknown as { weights: Record<string, FaceInk | undefined> }).weights;
 
 /** The ink of a word on one line at a size and weight; null where the table has no such weight or lacks the word's first or last letter. */
@@ -1144,7 +1146,23 @@ const FILL_HAIR_PX = 1e-6;
 const LINE_FRAMES = new Set((tailPlates as unknown as { lines: string[] }).lines);
 /** THE PLATES ON WHOSE BOTTOM SHADE A TAIL MAY STAND (src/ui/tail-plates.json `shade`: the dark strip of a card's name). */
 const SHADE_PLATES = new Set((tailPlates as unknown as { shade: string[] }).shade);
+/** The plates whose lit face fades to its foot (src/ui/tail-plates.json `fades`: the chest's tall ribbon): a clear row of such a face is a row wholly on it (`litRows`). */
+const FADE_PLATES = new Set((tailPlates as unknown as { fades: string[] }).fades);
 /** THE PLATES LAID BY THEIR WORD'S BOX (src/ui/tail-plates.json `boxed`), each as its screen and its part. */
+/** THE BUTTONS ON WHICH TWO WORDS STAND ONE OVER THE OTHER AS ONE BLOCK (src/ui/tail-plates.json `stacks`; held by tests/ui/stacked-words.test.ts). */
+const STACK_PLATES = new Set((tailPlates as unknown as { stacks: { parts: string[] } }).stacks.parts);
+/**
+ * THE MARKS THE LOWER WORD OF SUCH A PLATE MAY CARRY WHATEVER IT READS NOW, by part (src/ui/tail-plates.json `stacks.figures`: a stat's figure is a count, and a count
+ * carries its thousands' mark from a thousand on). The kit builder's reader on e458d8bb (Dec 7, 2026, 12:40 AM MT): the comma of "2,014" on the Kills plate of Defeat,
+ * its foot at the plate's lower gold line. THE BLOCK CLOSES: on such a plate the block keeps the middle of the face, and where the mark's foot would keep fewer than
+ * `TAIL_CLEAR_PX` whole points of the plate's ground over its gold line, the two words come a point nearer each other (the upper down, the lower up, so the middle of
+ * their ink holds) until it keeps them, as long as the upper word keeps the room of the face's deepest tail and `TAIL_CLEAR_PX` rows over the lower word's capitals.
+ * The room is left whatever the figure reads, so that like plates in one row keep one line and a figure that grows does not move its plate's words (the lead's ruling
+ * THE WORD HOLDS: "fixed by the plate and the Text size, never by the letters of the word"). Held by tests/ui/stacked-words.test.ts.
+ */
+const STACK_FIGURES = (tailPlates as unknown as { stacks: { figures?: Record<string, string> } }).stacks.figures ?? {};
+/** From how many rows high a block is not lifted for its tail (the lead's ruling THE WORD HOLDS: "Where that line would stand 3.0 or more high, the plate is too short for its letters: list it [...] and leave the line"). */
+export const TOO_HIGH_ROWS = 3;
 const BOXED_PLATES = new Set(Object.entries((tailPlates as unknown as { boxed: Record<string, string[]> }).boxed).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
 /** A letter or a figure: what a word must hold to have a capital's height to stand by. */
 const LETTER = /[\p{L}\p{N}]/u;
@@ -1179,6 +1197,18 @@ export function tailOf(text: string, sizePx: number, weight: number): number | n
 }
 
 /**
+ * How far the deepest ink of a word reaches under the baseline at a size and weight, in px: a letter's tail (`tailOf`) or the hang of any other character of the face
+ * (src/ui/face-ink.json `hangs`: a comma, a bracket, the capital J and Q); null where the word holds neither or the table has no such weight. The kit builder's reader on
+ * e458d8bb (Dec 7, 2026, 12:40 AM MT): the comma of "2,014" on the Kills plate of Defeat, its foot ON the plate's lower gold line.
+ */
+export function hangOf(text: string, sizePx: number, weight: number): number | null {
+  const face = FACES[String(weight)];
+  if (face === undefined) return null;
+  const deep = [...text].map((ch) => face.tails?.[ch] ?? face.hangs?.[ch]).filter((d): d is number => d !== undefined);
+  return deep.length === 0 ? null : Math.max(...deep) * sizePx;
+}
+
+/**
  * How far the DEEPEST tail of the face (g, j, y) reaches under the baseline at a size and weight, in px; null
  * where the table has no such weight. The line of a plate's words is told by it whatever word stands there (the
  * lead's ruling of Dec 6, 2026, 6:41 AM MT, ONE PLATE, ONE LINE: "fixed by the plate and its text size, never by
@@ -1203,10 +1233,15 @@ export const FACE_ROW_SHARE = 0.4;
 
 /**
  * THE ROWS OF A PLATE'S LIT FLAT FACE, WHOLE, as a reader counts them on the still: the first row that is the
- * face's from its top on, and the last row of which more than `FACE_ROW_SHARE` is the face's.
+ * face's from its top on, and the last row of which more than `FACE_ROW_SHARE` is the face's. OF A FACE THAT
+ * FADES TO ITS FOOT (`whole`; the plates of src/ui/tail-plates.json `fades`, `FADE_PLATES`) the last row is the
+ * last one WHOLLY on the face (the lead's word of Dec 6, 2026, 6:44 PM MT on the kit builder's pick: "a clear
+ * row is a whole row of the still, the half row of the table of G3 does not stand"): such a face is at its
+ * foot already darker than beside its letters, so a row that is half the face's and half the shade's under it
+ * is more than 4 levels under the face's own light and no row of it.
  */
-export function litRows(face: { top: number; foot: number }): { first: number; last: number } {
-  return { first: Math.ceil(face.top - FILL_HAIR_PX), last: Math.ceil(face.foot - FACE_ROW_SHARE - FILL_HAIR_PX) - 1 };
+export function litRows(face: { top: number; foot: number }, whole = false): { first: number; last: number } {
+  return { first: Math.ceil(face.top - FILL_HAIR_PX), last: (whole ? Math.floor(face.foot + FILL_HAIR_PX) : Math.ceil(face.foot - FACE_ROW_SHARE - FILL_HAIR_PX)) - 1 };
 }
 
 /**
@@ -1265,10 +1300,14 @@ export interface PlateWords {
   dead(item: Item): boolean;
   /** The plate's lit flat face as laid, up and down; null where the table does not tell it. */
   face(item: Item): { top: number; foot: number } | null;
+  /** The lit flat face of the live plate in whose place the item is drawn dead (a control its binder turned off), as laid in the item's box; null where the item is no such plate. */
+  alive?(item: Item): { top: number; foot: number } | null;
   /** The plate's whole ground as laid, up and down, from under its top rim to the last row before its gold line; null where the table does not tell it. */
   ground(item: Item): { top: number; foot: number } | null;
   /** The plate's lit flat face as laid, across: its inner rims (`faceEnds`); null where the table does not tell it. */
   ends(item: Item): { left: number; right: number } | null;
+  /** How wide a word stands on one line, its letters with the picture beside it and their gap (the breaker's measure); null where the measure is not told. */
+  wide?(item: Item): number | null;
   /** Where a piece's picture is drawn across, as the register lays it in its box. */
   across(item: Item): { left: number; right: number };
 }
@@ -1322,7 +1361,8 @@ export interface PlateWords {
  * moves with "Reroll 2"): a word alone in the middle of a piece painted as the dead form of a plate, no plate
  * of the kit's register itself (`dead`: a spent tool's dashed box), keeps its mark where a marked word of the same size and weight stands on a plate of the kit of
  * the same size, its box as far under the plate's top and as high: it is drawn on that word's line, with its
- * lift.
+ * lift. Where no such word stands on its screen (the chest's spent Redraw), it keeps its mark if it has no letter
+ * with a tail, and is held by its middle alone, as its lit plate's word is in the screen's other moment.
  * A WORD WITH NO TAIL IS HELD BY ITS MIDDLE ALONE (the lead's ruling of Dec 6, 2026, 9:11 AM MT, over (iii) of
  * 6:41 AM: "line (ii) binds a plate only where the word carries a letter with a tail; capitals with no tail are
  * held by the middle alone"; his order of 10:06 AM on the seventh reader's rows 310 and 311: the one large
@@ -1358,11 +1398,125 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     }
     return first;
   };
-  if (!items.some((item) => item.kind === 'text' && item.caps === true)) return;
+  if (!items.some((item) => (item.kind === 'text' && (item.caps === true || (item.told?.length ?? 0) > 1)) || (item.kind !== 'text' && item.piece !== undefined && STACK_PLATES.has(item.piece.part)))) return;
   type Text = Item & { kind: 'text' };
   const stands = items.map((item, n) => (item.kind === 'text' && item.alpha > 0 ? under(n) : -1));
   const count = new Map<number, number>();
   for (const on of stands) if (on >= 0) count.set(on, (count.get(on) ?? 0) + 1);
+  // A NAME ON MORE LINES THAN ONE WHOSE LAST LINE HOLDS NO TAIL STANDS BY ITS MIDDLE on a plate drawn as its tall kind (`TALL_PARTS`: the chest's ribbon; the lead's word of
+  // Dec 6, 2026, 6:44 PM MT on the kit builder's pick, told by him at 8:24 PM MT: "a name of two lines whose last line has no tail, by its middle"; the first line's tail
+  // hangs into the gap of the lines). The painter sets the lines' block in the middle of the word's box, so the ink (the first line's capitals' top to the last line's
+  // baseline) stood over the middle by half the leading and what the face keeps under its baseline: 7 to 7.5 px on the phones. The box is moved so that the middle of that
+  // ink stands on the middle of the lit flat face; the painter then puts the first baseline on a whole point. A name whose last line holds a tail is left as laid: so
+  // lowered its tail would leave the face (a plate too low for two lines with a tail is a row of the kit's). A block the painter draws smaller than its size is left too.
+  items.forEach((item, n) => {
+    if (item.kind !== 'text' || item.alpha <= 0 || item.told === undefined || item.told.length < HALF || item.valign !== 'middle') return;
+    const plate = stands[n]! >= 0 ? items[stands[n]!]! : null;
+    if (plate === null || plate.kind === 'text' || plate.piece === undefined || !TALL_PARTS.has(plate.piece.part) || count.get(stands[n]!) !== 1) return;
+    const face = kit.face(plate);
+    const caps = capsOf(item.sizePx, item.weight);
+    const line = item.sizePx * Math.max(item.lineHeight, 1);
+    const high = line * item.told.length;
+    if (face === null || caps === null || high > Math.max(item.rect.height, item.sizePx * item.lines) + FILL_HAIR_PX || tailOf(item.told[item.told.length - 1]!, item.sizePx, item.weight) !== null) return;
+    const unit = item.unit ?? 1;
+    const under = baseUnder(line, { rise: Math.round((LINE.rise * item.sizePx) / unit), fall: Math.round((LINE.fall * item.sizePx) / unit), unit });
+    // The ink's middle as the painter would lay it: the block's top, down to the first baseline, half the capitals up and half the lines after the first down.
+    const ink = item.rect.y + (item.rect.height - high) / HALF + under - caps / HALF + (high - line) / HALF;
+    item.rect = { ...item.rect, y: item.rect.y + (face.top + face.foot) / HALF - ink };
+  });
+  // TWO WORDS, ONE OVER THE OTHER, ALONE ON ONE BUTTON ARE ONE BLOCK IN THE MIDDLE OF ITS LIT FLAT FACE (`STACK_PLATES`; the lead's rule of a word in its box, Dec 6, 2026,
+  // 1:50 AM MT; the eighth of his nine crops, the hand's Skip with "+18 XP" under it: 6 rows over, 16 under on the upright phone). The files lay the two boxes in the plate's
+  // middle; the upper line holds its leading and its tail's room and the lower ends on its baseline, so the ink stood up to 5.5 px over the middle, and on the menu's button
+  // of two lines up to 6.5 under it. Both boxes are moved alike, by whole points (the painter puts a baseline on a whole point), so that the middle of the ink, the upper
+  // word's capitals' top to the lower word's baseline, stands on the middle of the face. WHERE THE LOWER WORD HOLDS A TAIL that so keeps fewer than 2 clear rows, the block
+  // rises a point at a time until it keeps them, as long as it then stands less than `TOO_HIGH_ROWS` high (half of the rows under its baseline less the rows over its
+  // capitals) with its capitals on the face; a plate that asks more is too short for two lines and a tail (listed by the test): the block keeps the middle.
+  // On a plate whose figure may carry a mark that hangs (`STACK_FIGURES`: a stat's count and its comma) the block keeps the middle and CLOSES for the mark's room instead.
+  // Left as laid: a word of more lines than one, a word not in its box's middle, a word the painter draws smaller than its size, a plate that tells no face.
+  /** The words of the cells of a stat's plate: each keeps its mark to stand by its capitals in its own box. */
+  const celled = new Set<Text>();
+  for (const [on, n] of count) {
+    const plate = items[on]!;
+    if (plate.kind === 'text' || plate.piece === undefined) continue;
+    if (n > HALF && STACK_FIGURES[plate.piece.part] !== undefined) {
+      // THE CELLS OF A STAT'S PLATE (the pause's four: Time, Gold so far, Hits taken, Kills; a row of four on the phones, two rows of two on the wide windows): every box
+      // across the plate holds a label over its figure, each told on one line.
+      // (1) EVERY WORD OF A CELL STANDS BY ITS CAPITALS in the middle of its own box (the mark `caps`, kept for it below): the painter stands a figure's picture by the
+      // middle of the box, so the figure and its picture share one middle (on main the figure stood on its line's box, its capitals over the picture's middle).
+      // (2) THE CELLS ARE ONE BLOCK: from the head of the capitals of the first row of labels to the line of the last row of figures, in the middle of the plate's lit flat
+      // face, every cell moved by the same whole points, so the cells of a row keep their two lines; where the mark a figure may carry would come nearer the plate's ground
+      // than its room, the block goes up for it (tests/ui/stacked-words.test.ts "THE CELLS", "A FIGURE AND THE PICTURE").
+      const boxes = new Map<string, Text[]>();
+      items.forEach((item, i) => {
+        if (item.kind === 'text' && stands[i] === on) boxes.set(`${item.rect.x} ${item.rect.width}`, [...(boxes.get(`${item.rect.x} ${item.rect.width}`) ?? []), item]);
+      });
+      const cells = [...boxes.values()].map((pair) => [...pair].sort((p, q) => p.rect.y - q.rect.y));
+      if (cells.length < HALF || cells.some((pair) => pair.length !== HALF || pair.some((word) => (word.told?.length ?? 1) > 1 || word.valign !== 'middle' || (word.fit ?? 1) !== 1))) continue;
+      const [face, ground, unit] = [kit.face(plate), kit.ground(plate), cells[0]![0]!.unit];
+      // A PLATE TOO NARROW FOR ITS FIGURES IS LEFT AS MAIN LAYS IT: where a figure with its picture would stand outside the plate's lit flat face across (the wide window at
+      // Text 150: the 4 of 2,504 on the plate's gold line), the cells keep their lines, for a block that comes down there comes down into the plate's cut corner. Listed
+      // by the test for the kit builder (the lead's rule of a word in its box, point 4: no ink on a border).
+      const ends = kit.ends(plate);
+      if (ends !== null && cells.some(([, lower]) => {
+        const wide = kit.wide?.(lower!) ?? null;
+        return wide !== null && (midOf(lower!.rect).x - wide / HALF < ends.left || midOf(lower!.rect).x + wide / HALF > ends.right);
+      })) continue;
+      const inks = cells.map(([upper, lower]) => {
+        const [high, low, hang] = [capsOf(upper!.sizePx, upper!.weight), capsOf(lower!.sizePx, lower!.weight), hangOf(lower!.text + STACK_FIGURES[plate.piece!.part]!, lower!.sizePx, lower!.weight)];
+        // The line of a word set by its capitals, as the painter rounds it (`inkRow`).
+        return high === null || low === null || hang === null ? null : { head: Math.round(midOf(upper!.rect).y + high / HALF) - high, last: Math.round(midOf(lower!.rect).y + low / HALF), hang };
+      });
+      if (face === null || ground === null || unit === undefined || inks.some((ink) => ink === null)) continue;
+      const [head, foot] = [Math.min(...inks.map((ink) => ink!.head)), Math.max(...inks.map((ink) => ink!.last))];
+      let dy = Math.round(((face.top + face.foot) / HALF - (head + foot) / HALF) / unit) * unit;
+      const floor = litRows(ground).last;
+      while (inks.some((ink) => floor - tailRow(ink!.last + dy, ink!.hang) < TAIL_CLEAR_PX * unit) && head + dy - unit >= litRows(face).first) dy -= unit;
+      for (const pair of cells) for (const word of pair) {
+        word.caps = true;
+        celled.add(word);
+        if (dy !== 0) word.rect = { ...word.rect, y: word.rect.y + dy };
+      }
+      continue;
+    }
+    if (n !== HALF || !STACK_PLATES.has(plate.piece.part)) continue;
+    const [upper, lower] = items.filter((item, i): item is Text => item.kind === 'text' && stands[i] === on).sort((p, q) => p.rect.y - q.rect.y) as [Text, Text];
+    if ([upper, lower].some((word) => word.lines !== 1 || (word.told?.length ?? 1) > 1 || word.valign !== 'middle' || (word.fit ?? 1) !== 1) || lower.rect.y < upper.rect.y + upper.rect.height - FILL_HAIR_PX) continue;
+    // A BUTTON ITS BINDER TURNED OFF KEEPS ITS BLOCK WHERE IT STOOD: its dead plate's lit face is not the live plate's to the row, and a part of a row is a whole point after
+    // the rounding, so the block is laid by the face of the plate it stood as alive (`alive`; tests/ui/dead-words.test.ts "where they stood", tests/ui/stacked-words.test.ts).
+    const face = kit.alive?.(plate) ?? kit.face(plate);
+    const caps = capsOf(upper.sizePx, upper.weight);
+    const [first, last] = [lineBase(upper, 1), lineBase(lower, 1)];
+    const unit = upper.unit;
+    if (face === null || caps === null || first === null || last === null || unit === undefined) continue;
+    let dy = Math.round(((face.top + face.foot) / HALF - (first - caps + last) / HALF) / unit) * unit;
+    const marks = STACK_FIGURES[plate.piece.part];
+    if (marks !== undefined) {
+      // THE BLOCK CLOSES for the mark its figure may carry (`STACK_FIGURES`): the middle holds.
+      const [ground, hang, under] = [kit.ground(plate), hangOf(lower.text + marks, lower.sizePx, lower.weight), capsOf(lower.sizePx, lower.weight)];
+      let close = 0;
+      if (ground !== null && hang !== null && under !== null) {
+        const foot = litRows(ground).last;
+        const least = (deepTail(upper.sizePx, upper.weight) ?? 0) + TAIL_CLEAR_PX;
+        while (foot - tailRow(last + dy - close, hang) < TAIL_CLEAR_PX * unit && last - close - unit - under - (first + close + unit) >= least) close += unit;
+      }
+      if (dy + close !== 0) upper.rect = { ...upper.rect, y: upper.rect.y + dy + close };
+      if (dy - close !== 0) lower.rect = { ...lower.rect, y: lower.rect.y + dy - close };
+      continue;
+    }
+    const tail = tailOf(lower.text, lower.sizePx, lower.weight);
+    if (tail !== null) {
+      const lit = litRows(face, FADE_PLATES.has(plate.piece.part));
+      const short = (by: number): boolean => lit.last - tailRow(last + by, tail) < TAIL_CLEAR_PX;
+      // Rows over the capitals and under the baseline with the block moved so far.
+      const high = (by: number): number => (lit.last - (last + by - 1) - (first + by - Math.round(caps) - lit.first)) / HALF;
+      let up = dy;
+      while (short(up) && first + up - unit - Math.round(caps) >= lit.first && high(up - unit) < TOO_HIGH_ROWS) up -= unit;
+      if (!short(up)) dy = up;
+    }
+    if (dy === 0) continue;
+    upper.rect = { ...upper.rect, y: upper.rect.y + dy };
+    lower.rect = { ...lower.rect, y: lower.rect.y + dy };
+  }
   // A WORD AND THE FIGURE AFTER IT ARE ONE GROUP ON THEIR PLATE (the buy button: its word, the coins, the price; `pairWords`): the two stand as a word alone does.
   const grouped = new Set<number>();
   for (const [on, n] of count) {
@@ -1378,6 +1532,8 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
   items.forEach((item, n) => {
     if (item.kind !== 'text') return;
     if (item.caps !== true) { delete item.fit; return; }
+    // A word of a cell of a stat's plate keeps its mark: it stands by its capitals in its own box, on no plate alone (`celled`).
+    if (celled.has(item)) return;
     const on = item.alpha > 0 ? stands[n]! : under(n);
     const plate = on >= 0 ? items[on]! : null;
     const alone = plate !== null && ((count.get(on) ?? 0) <= (item.alpha > 0 ? 1 : 0) || (item.alpha > 0 && grouped.has(on)));
@@ -1399,7 +1555,9 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     // (i) The baseline's row with the capitals in the middle of the box, as the painter rounds it.
     const base = Math.round(midOf(item.rect).y + caps / HALF);
     // ONE BASELINE IN A ROW: the words that stand so on plates of one row (the plates' rows the same, the words' boxes and letters the same).
-    const row = [plate.rect.y, plate.rect.height, item.rect.y, item.rect.height, base, item.weight].join(' ');
+    // A TILTED PLATE STANDS ON NO ROW WITH AN UPRIGHT ONE (the lead's word of Dec 6, 2026, 6:44 PM MT on the kit builder's pick: "the middle card of the fan is no row with its tilted
+    // neighbours, its name by its middle"): a row is plates that stand level, so the plate's turn is of its row, and of its kind of like plates (`likeOf`).
+    const row = [plate.rect.y, plate.rect.height, item.rect.y, item.rect.height, base, item.weight, plate.turn ?? 0].join(' ');
     const of = rows.get(row) ?? { words: [], lift: 0 };
     of.words.push(item);
     rows.set(row, of);
@@ -1448,12 +1606,13 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     const tail = deepTail(size, item.weight);
     const face = tail === null ? null : kit.face(plate);
     if (tail === null || face === null) return;
-    const lit = litRows(face);
+    const fades = plate.kind !== 'text' && plate.piece !== undefined && FADE_PLATES.has(plate.piece.part);
+    const lit = litRows(face, fades);
     // (ii) So many rows short of 2 clear under a tail: the line is the highest that leaves exactly 2, and no higher.
     // A TAIL MAY STAND ON THE BOTTOM SHADE of the plates so named (`SHADE_PLATES`; the lead's ruling of 10:06 AM MT on the chest's name strips: "so long as
     // 2 dark rows or more stay between it and the gold line"): there the clear rows are counted to the last row of the ground, not of the lit face.
     const ground = plate.kind !== 'text' && plate.piece !== undefined && SHADE_PLATES.has(plate.piece.part) ? kit.ground(plate) : null;
-    const last = ground === null ? lit.last : litRows({ top: face.top, foot: ground.foot }).last;
+    const last = ground === null ? lit.last : litRows({ top: face.top, foot: ground.foot }, fades).last;
     const need = tailRow(base, tail) + TAIL_CLEAR_PX - last;
     if (need <= 0) return;
     // The capitals' first row, and how far it may rise and stay on the face.
@@ -1468,15 +1627,15 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
     // ... and, on the plates so named (`RIM_PLATES`), A TAIL COMES NO NEARER THAN 2 ROWS TO THE INNER RIM (the lead's ruling of 4:09 AM MT; his ruling (B) of 10:35 AM MT, the boss name on the computer: "T52's row
     // stays", one row over main's): the word rises until its tail keeps 2 rows of the plate's whole ground under it, as far as its capitals stay on that ground.
     const whole = plate.kind !== 'text' && plate.piece !== undefined && RIM_PLATES.has(plate.piece.part) ? kit.ground(plate) : null;
-    const rim = whole === null ? null : litRows(whole);
+    const rim = whole === null ? null : litRows(whole, fades);
     const clear = rim === null ? 0 : Math.max(0, Math.min(tailRow(base, tail) + TAIL_CLEAR_PX - rim.last, top - rim.first));
     of.lift = Math.max(of.lift, Math.min(need, Math.max(room, kept)), clear);
   });
   // LIKE PLATES OF ONE SCREEN SHARE ONE LINE, IN A COLUMN AS IN A ROW (the seventh reader's row 382 of Dec 6, 2026, 12:30 PM MT: "Relics moved 5 px down (T7 B9) while Weapons keeps T2 B14: two like
   // plates of one screen on two lines"; the lead's word of 12:32 PM MT: "row 382 by my ruling of 12:06 PM (Relics on the line of Weapons)"). Like plates: of one part of the kit, as high as each
-  // other, their words' boxes of one height as far under the plate's top, the letters of one drawn size and weight. They take the highest line any of them stands on, and their rows with them.
+  // other, their words' boxes of one height as far under the plate's top, the letters of one drawn size and weight, turned alike (an upright plate and a tilted one are not like). They take the highest line any of them stands on, and their rows with them.
   // A plate laid by its word's box has its own line and is left.
-  const likeOf = (m: (typeof marks)[number]): string => [m.plate.kind !== 'text' ? m.plate.piece?.part : '', m.plate.rect.height, m.word.rect.y - m.plate.rect.y, m.word.rect.height, m.size, m.word.weight].join(' ');
+  const likeOf = (m: (typeof marks)[number]): string => [m.plate.kind !== 'text' ? m.plate.piece?.part : '', m.plate.rect.height, m.word.rect.y - m.plate.rect.y, m.word.rect.height, m.size, m.word.weight, m.plate.turn ?? 0].join(' ');
   // A ROW STANDS IN BY ITS HIGHEST LIKE PLATE, AND THE PASSES ARE COUNTED. Like plates of one row share the row's lift, and their lines can fall a pixel apart (a plate's own top on a
   // part of a pixel): told mark by mark, the lower of the two chased the higher and raised it with itself without end (tests/app/hand-cards.test.ts, the Level Up hand, never came
   // back). So of each row the like plate with the highest line is read, the others of the row ride with it; and no more passes are made than there are marks.
@@ -1519,7 +1678,12 @@ export function capsOnPlates(items: Item[], kit: PlateWords): void {
   for (const twin of twins) {
     const like = marks.find((m) => m.word.weight === twin.word.weight && same(m.size, twin.size) && same(m.plate.rect.width, twin.plate.rect.width) && same(m.plate.rect.height, twin.plate.rect.height)
       && same(m.word.rect.y - m.plate.rect.y, twin.word.rect.y - twin.plate.rect.y) && same(m.word.rect.height, twin.word.rect.height));
-    if (like === undefined) { delete twin.word.caps; delete twin.word.fit; continue; }
+    // A TWIN WITH NO LIT LIKE PLATE ON ITS SCREEN (the chest's spent Redraw: its lit plate is another moment of the screen) keeps its mark where it has no letter with a tail: a
+    // word with no tail is held by its middle alone, so it stands where its lit plate's word stands, and the picture beside it at the box's middle with its capitals.
+    if (like === undefined) {
+      if (tailOf(twin.word.text, twin.size, twin.word.weight) !== null) { delete twin.word.caps; delete twin.word.fit; }
+      continue;
+    }
     if (like.row.lift > 0) twin.word.lift = like.row.lift;
   }
   // A KEY CAP STANDS ON THE LINE OF ITS LEGEND (the lead's ruling (4) of Dec 6, 2026, 12:29 PM MT on the sixth reader's N2: "The word stands in the middle of its cap AND on the baseline of the label
@@ -1609,5 +1773,52 @@ export function besideInk(items: Item[], iconWide: (icon: NonNullable<(Item & { 
     const [left, right] = [(ends.ends[0] / ends.size[0]) * wide, (ends.ends[1] / ends.size[0]) * wide];
     const across = (item.icon.side === 'left' ? letters.right - left : right - letters.left) / HALF;
     if (across !== 0) item.across = across;
+  }
+}
+
+/**
+ * A WORD AND THE PICTURE BESIDE IT SHARE ONE MIDDLE (the lead's order of Dec 7, 2026, 2:26 AM MT: "capitals in
+ * their own box, one middle for a figure and its picture", and his yes of 2:29 AM to G3's pick: "the word holds,
+ * the picture comes to it (the composer tells the painter how far up the picture stands so its middle is on the
+ * middle of the capitals); no word moves"). The painter stands a picture at the middle of its word's box
+ * (src/ui/beside.ts `groupOf`) and a word that is not set by its capitals on its line's box (`besideBase`), so the
+ * middle of the capitals stood over the picture's: the arrows of Skip on the hand's plate 8 px on the upright
+ * phone, the coins of Gold kept on Defeat, the horseshoe of a mutation's line.
+ * Here the painter is told how far up the picture stands (`iconRise`, whole pixels of the window, so the picture
+ * keeps the part of a pixel main draws it on): from the box's middle to the middle of the capitals on the word's
+ * line. The word and its row keep their line.
+ * Called after `capsOnPlates`: only a word that does NOT keep the mark for its capitals (the picture of a marked
+ * word stands at the box's middle with the capitals, `inkRow`), seen, in the middle of its box up and down, on
+ * one line (as it is told; where the page breaks its lines, where the word with its picture has the room of one,
+ * `wide`), with its picture at its left or its right. `seated`: the icon of a plate's seat, which the painter sets
+ * in its socket. Left as laid: every other word.
+ */
+/**
+ * The baseline's row of a one-line word BESIDE ITS PICTURE that is not set by its capitals, drawn at `fit` of its
+ * size: the painter lays the line's box in the middle of the room and puts the canvas on a whole PIXEL
+ * (src/ui/paint.ts `beside`), where a word with no picture stands on a whole point (`lineBase`); null where the
+ * item does not tell the pixels of a point.
+ */
+export function besideBase(item: { rect: Rect; sizePx: number; lineHeight: number; unit?: number }, fit: number): number | null {
+  const unit = item.unit;
+  if (unit === undefined || !(unit > 0)) return null;
+  const line = item.sizePx * Math.max(item.lineHeight, 1);
+  const under = baseUnder(line, { rise: Math.round((LINE.rise * item.sizePx) / unit), fall: Math.round((LINE.fall * item.sizePx) / unit), unit });
+  return Math.round(item.rect.y + (item.rect.height - line * fit) / HALF + under * fit);
+}
+
+export function besideRows(items: Item[], wide: (item: Item) => number | null, seated: (icon: NonNullable<(Item & { kind: 'text' })['icon']>) => boolean): void {
+  for (const item of items) {
+    if (item.kind !== 'text' || item.icon === undefined || item.icon.side === 'top' || item.caps === true || item.valign !== 'middle' || item.alpha <= 0 || seated(item.icon)) continue;
+    const all = wide(item);
+    // A word of one line is made smaller to its room, never broken (src/ui/paint.ts `layingOf`).
+    const one = item.told !== undefined ? item.told.length === 1 : item.lines === 1 || (all !== null && all <= item.rect.width);
+    if (!one) continue;
+    const fit = all !== null && all > item.rect.width ? item.fit : 1;
+    const caps = fit === undefined ? null : capsOf(item.sizePx * fit, item.weight);
+    const line = fit === undefined ? null : besideBase(item, fit);
+    if (caps === null || line === null) continue;
+    const rise = Math.round(item.rect.y + item.rect.height / HALF - (line - caps / HALF));
+    if (rise !== 0) item.iconRise = rise;
   }
 }

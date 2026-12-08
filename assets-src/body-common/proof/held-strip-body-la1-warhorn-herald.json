@@ -1,0 +1,2023 @@
+{
+ "tree": "8d92b4960774b37b81f33b91523ff60b945ee965, no uncommitted file of src/ or assets-src/",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "page": "Vite's dev server, not the built site",
+ "part": "body-la1-warhorn-herald",
+ "seed": 20261202,
+ "level": "LA1.4",
+ "starter": "longbow",
+ "rider": "meet",
+ "from": 5,
+ "within": 600,
+ "tries": 40,
+ "seconds": 5,
+ "boxL": 1.6,
+ "hitColour": "#FFF4DE",
+ "blownFromL": 90,
+ "seenOver": 15,
+ "mostPerS": {
+  "off": 0,
+  "on": 3,
+  "reduced": 1
+ },
+ "mostPerSFrom": {
+  "off": "game-plan/GAME-PLAN-settings.md l.36",
+  "on": "game-plan/GAME-PLAN-settings.md l.353",
+  "reduced": "game-plan/GAME-PLAN-settings.md l.96"
+ },
+ "holds": {
+  "status_freeze_s": 0.75,
+  "status_freeze_immunity_s": 4,
+  "phial_freeze_s": 2,
+  "sim_step_hz": 60
+ },
+ "mostBegunInOneHold": {
+  "status": {
+   "on": 3,
+   "reduced": 1
+  },
+  "phial": {
+   "on": 6,
+   "reduced": 2
+  }
+ },
+ "cases": [
+  {
+   "window": "wide",
+   "word": "on",
+   "hz": 60,
+   "hit": {
+    "tick": 6758,
+    "id": 230,
+    "key": "idle-1",
+    "weapon": "greatsword",
+    "until": 6766,
+    "flash": true,
+    "tried": 5,
+    "pxPerL": 100.55807247555327
+   },
+   "ticksNoted": 155,
+   "ended": {
+    "afterTicks": 155,
+    "why": "the body is not handed or does not live"
+   },
+   "withTheFlag": 18,
+   "held": 8,
+   "heldWithTheFlag": 3,
+   "flashesBegun": 6,
+   "flashesBegunAt": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150
+   ],
+   "mostBegunInOneSecond": 2,
+   "flashesBegunWhileHeld": 1,
+   "ticksOfAFlash": [
+    3
+   ],
+   "firstSecond": {
+    "stills": 60,
+    "withTheFlag": 6,
+    "held": 8,
+    "flashesBegun": 2,
+    "heldWithTheFlag": {
+     "ticks": 3,
+     "meanL": 73.6,
+     "blownPctMean": 36.9,
+     "blownPctMost": 37.9
+    },
+    "heldWithout": {
+     "ticks": 5,
+     "meanL": 50.9,
+     "blownPctMean": 3.9
+    },
+    "freeWithout": {
+     "ticks": 49,
+     "meanL": 41.5
+    },
+    "flagBesideNoFlagPx": {
+     "differ": 25881,
+     "seen": 14117,
+     "ticks": [
+      6758,
+      6761
+     ]
+    },
+    "byTick": [
+     {
+      "n": 0,
+      "flash": true,
+      "held": true,
+      "meanL": 73.2,
+      "blownPct": 35.8
+     },
+     {
+      "n": 1,
+      "flash": true,
+      "held": true,
+      "meanL": 73.7,
+      "blownPct": 36.9
+     },
+     {
+      "n": 2,
+      "flash": true,
+      "held": true,
+      "meanL": 74.0,
+      "blownPct": 37.9
+     },
+     {
+      "n": 3,
+      "flash": false,
+      "held": true,
+      "meanL": 51.0,
+      "blownPct": 5.6
+     },
+     {
+      "n": 4,
+      "flash": false,
+      "held": true,
+      "meanL": 51.6,
+      "blownPct": 5.3
+     },
+     {
+      "n": 5,
+      "flash": false,
+      "held": true,
+      "meanL": 51.7,
+      "blownPct": 4.2
+     },
+     {
+      "n": 6,
+      "flash": false,
+      "held": true,
+      "meanL": 50.9,
+      "blownPct": 2.8
+     },
+     {
+      "n": 7,
+      "flash": false,
+      "held": true,
+      "meanL": 49.5,
+      "blownPct": 1.4
+     },
+     {
+      "n": 8,
+      "flash": false,
+      "held": false,
+      "meanL": 41.8,
+      "blownPct": 0.0
+     },
+     {
+      "n": 9,
+      "flash": false,
+      "held": false,
+      "meanL": 39.1,
+      "blownPct": 0.0
+     },
+     {
+      "n": 10,
+      "flash": false,
+      "held": false,
+      "meanL": 39.1,
+      "blownPct": 0.0
+     },
+     {
+      "n": 11,
+      "flash": false,
+      "held": false,
+      "meanL": 39.1,
+      "blownPct": 0.0
+     },
+     {
+      "n": 12,
+      "flash": false,
+      "held": false,
+      "meanL": 39.1,
+      "blownPct": 0.0
+     },
+     {
+      "n": 13,
+      "flash": false,
+      "held": false,
+      "meanL": 39.2,
+      "blownPct": 0.0
+     },
+     {
+      "n": 14,
+      "flash": false,
+      "held": false,
+      "meanL": 39.4,
+      "blownPct": 0.0
+     },
+     {
+      "n": 15,
+      "flash": false,
+      "held": false,
+      "meanL": 40.8,
+      "blownPct": 1.9
+     },
+     {
+      "n": 16,
+      "flash": false,
+      "held": false,
+      "meanL": 42.0,
+      "blownPct": 2.5
+     },
+     {
+      "n": 17,
+      "flash": false,
+      "held": false,
+      "meanL": 43.0,
+      "blownPct": 2.8
+     },
+     {
+      "n": 18,
+      "flash": false,
+      "held": false,
+      "meanL": 43.9,
+      "blownPct": 3.2
+     },
+     {
+      "n": 19,
+      "flash": false,
+      "held": false,
+      "meanL": 43.6,
+      "blownPct": 3.4
+     },
+     {
+      "n": 20,
+      "flash": false,
+      "held": false,
+      "meanL": 43.7,
+      "blownPct": 3.0
+     },
+     {
+      "n": 21,
+      "flash": false,
+      "held": false,
+      "meanL": 43.2,
+      "blownPct": 2.1
+     },
+     {
+      "n": 22,
+      "flash": false,
+      "held": false,
+      "meanL": 42.0,
+      "blownPct": 0.1
+     },
+     {
+      "n": 23,
+      "flash": false,
+      "held": false,
+      "meanL": 41.1,
+      "blownPct": 0.0
+     },
+     {
+      "n": 24,
+      "flash": false,
+      "held": false,
+      "meanL": 39.4,
+      "blownPct": 0.0
+     },
+     {
+      "n": 25,
+      "flash": false,
+      "held": false,
+      "meanL": 39.6,
+      "blownPct": 0.0
+     },
+     {
+      "n": 26,
+      "flash": false,
+      "held": false,
+      "meanL": 39.7,
+      "blownPct": 0.0
+     },
+     {
+      "n": 27,
+      "flash": false,
+      "held": false,
+      "meanL": 41.1,
+      "blownPct": 0.0
+     },
+     {
+      "n": 28,
+      "flash": false,
+      "held": false,
+      "meanL": 41.4,
+      "blownPct": 0.8
+     },
+     {
+      "n": 29,
+      "flash": false,
+      "held": false,
+      "meanL": 41.8,
+      "blownPct": 1.3
+     },
+     {
+      "n": 30,
+      "flash": true,
+      "held": false,
+      "meanL": 72.1,
+      "blownPct": 41.0
+     },
+     {
+      "n": 31,
+      "flash": true,
+      "held": false,
+      "meanL": 72.6,
+      "blownPct": 41.4
+     },
+     {
+      "n": 32,
+      "flash": true,
+      "held": false,
+      "meanL": 73.1,
+      "blownPct": 42.5
+     },
+     {
+      "n": 33,
+      "flash": false,
+      "held": false,
+      "meanL": 46.0,
+      "blownPct": 5.1
+     },
+     {
+      "n": 34,
+      "flash": false,
+      "held": false,
+      "meanL": 45.6,
+      "blownPct": 5.5
+     },
+     {
+      "n": 35,
+      "flash": false,
+      "held": false,
+      "meanL": 45.5,
+      "blownPct": 5.1
+     },
+     {
+      "n": 36,
+      "flash": false,
+      "held": false,
+      "meanL": 44.7,
+      "blownPct": 4.2
+     },
+     {
+      "n": 37,
+      "flash": false,
+      "held": false,
+      "meanL": 43.9,
+      "blownPct": 2.7
+     },
+     {
+      "n": 38,
+      "flash": false,
+      "held": false,
+      "meanL": 42.2,
+      "blownPct": 2.6
+     },
+     {
+      "n": 39,
+      "flash": false,
+      "held": false,
+      "meanL": 39.8,
+      "blownPct": 2.3
+     },
+     {
+      "n": 40,
+      "flash": false,
+      "held": false,
+      "meanL": 39.4,
+      "blownPct": 2.3
+     },
+     {
+      "n": 41,
+      "flash": false,
+      "held": false,
+      "meanL": 39.7,
+      "blownPct": 2.4
+     },
+     {
+      "n": 42,
+      "flash": false,
+      "held": false,
+      "meanL": 39.7,
+      "blownPct": 2.8
+     },
+     {
+      "n": 43,
+      "flash": false,
+      "held": false,
+      "meanL": 40.6,
+      "blownPct": 3.6
+     },
+     {
+      "n": 44,
+      "flash": false,
+      "held": false,
+      "meanL": 40.1,
+      "blownPct": 4.0
+     },
+     {
+      "n": 45,
+      "flash": false,
+      "held": false,
+      "meanL": 43.2,
+      "blownPct": 7.5
+     },
+     {
+      "n": 46,
+      "flash": false,
+      "held": false,
+      "meanL": 43.3,
+      "blownPct": 7.9
+     },
+     {
+      "n": 47,
+      "flash": false,
+      "held": false,
+      "meanL": 43.5,
+      "blownPct": 8.0
+     },
+     {
+      "n": 48,
+      "flash": false,
+      "held": false,
+      "meanL": 43.8,
+      "blownPct": 8.6
+     },
+     {
+      "n": 49,
+      "flash": false,
+      "held": false,
+      "meanL": 43.4,
+      "blownPct": 8.7
+     },
+     {
+      "n": 50,
+      "flash": false,
+      "held": false,
+      "meanL": 42.8,
+      "blownPct": 8.6
+     },
+     {
+      "n": 51,
+      "flash": false,
+      "held": false,
+      "meanL": 41.7,
+      "blownPct": 7.5
+     },
+     {
+      "n": 52,
+      "flash": false,
+      "held": false,
+      "meanL": 40.2,
+      "blownPct": 6.5
+     },
+     {
+      "n": 53,
+      "flash": false,
+      "held": false,
+      "meanL": 41.0,
+      "blownPct": 6.5
+     },
+     {
+      "n": 54,
+      "flash": false,
+      "held": false,
+      "meanL": 39.9,
+      "blownPct": 5.7
+     },
+     {
+      "n": 55,
+      "flash": false,
+      "held": false,
+      "meanL": 40.3,
+      "blownPct": 6.3
+     },
+     {
+      "n": 56,
+      "flash": false,
+      "held": false,
+      "meanL": 41.0,
+      "blownPct": 6.7
+     },
+     {
+      "n": 57,
+      "flash": false,
+      "held": false,
+      "meanL": 39.9,
+      "blownPct": 6.6
+     },
+     {
+      "n": 58,
+      "flash": false,
+      "held": false,
+      "meanL": 39.5,
+      "blownPct": 5.9
+     },
+     {
+      "n": 59,
+      "flash": false,
+      "held": false,
+      "meanL": 38.4,
+      "blownPct": 5.2
+     }
+    ],
+    "meanLFlagOverNoFlagHeld": 22.7
+   }
+  },
+  {
+   "window": "wide",
+   "word": "reduced",
+   "hz": 60,
+   "hit": {
+    "tick": 6758,
+    "id": 230,
+    "key": "idle-1",
+    "weapon": "greatsword",
+    "until": 6766,
+    "flash": true,
+    "tried": 5,
+    "pxPerL": 100.55807247555327
+   },
+   "ticksNoted": 155,
+   "ended": {
+    "afterTicks": 155,
+    "why": "the body is not handed or does not live"
+   },
+   "withTheFlag": 9,
+   "held": 8,
+   "heldWithTheFlag": 3,
+   "flashesBegun": 3,
+   "flashesBegunAt": [
+    0,
+    60,
+    120
+   ],
+   "mostBegunInOneSecond": 1,
+   "flashesBegunWhileHeld": 1,
+   "ticksOfAFlash": [
+    3
+   ],
+   "firstSecond": {
+    "stills": 60,
+    "withTheFlag": 3,
+    "held": 8,
+    "flashesBegun": 1,
+    "heldWithTheFlag": {
+     "ticks": 3,
+     "meanL": 55.7,
+     "blownPctMean": 0.1,
+     "blownPctMost": 0.2
+    },
+    "heldWithout": {
+     "ticks": 5,
+     "meanL": 47.6,
+     "blownPctMean": 0.5
+    },
+    "freeWithout": {
+     "ticks": 52,
+     "meanL": 40.3
+    },
+    "flagBesideNoFlagPx": {
+     "differ": 25912,
+     "seen": 14146,
+     "ticks": [
+      6758,
+      6761
+     ]
+    },
+    "byTick": [
+     {
+      "n": 0,
+      "flash": true,
+      "held": true,
+      "meanL": 55.5,
+      "blownPct": 0.0
+     },
+     {
+      "n": 1,
+      "flash": true,
+      "held": true,
+      "meanL": 55.7,
+      "blownPct": 0.0
+     },
+     {
+      "n": 2,
+      "flash": true,
+      "held": true,
+      "meanL": 55.9,
+      "blownPct": 0.2
+     },
+     {
+      "n": 3,
+      "flash": false,
+      "held": true,
+      "meanL": 46.9,
+      "blownPct": 0.4
+     },
+     {
+      "n": 4,
+      "flash": false,
+      "held": true,
+      "meanL": 47.5,
+      "blownPct": 0.4
+     },
+     {
+      "n": 5,
+      "flash": false,
+      "held": true,
+      "meanL": 47.9,
+      "blownPct": 0.7
+     },
+     {
+      "n": 6,
+      "flash": false,
+      "held": true,
+      "meanL": 48.0,
+      "blownPct": 0.5
+     },
+     {
+      "n": 7,
+      "flash": false,
+      "held": true,
+      "meanL": 47.5,
+      "blownPct": 0.3
+     },
+     {
+      "n": 8,
+      "flash": false,
+      "held": false,
+      "meanL": 40.8,
+      "blownPct": 0.0
+     },
+     {
+      "n": 9,
+      "flash": false,
+      "held": false,
+      "meanL": 39.1,
+      "blownPct": 0.0
+     },
+     {
+      "n": 10,
+      "flash": false,
+      "held": false,
+      "meanL": 39.1,
+      "blownPct": 0.0
+     },
+     {
+      "n": 11,
+      "flash": false,
+      "held": false,
+      "meanL": 39.1,
+      "blownPct": 0.0
+     },
+     {
+      "n": 12,
+      "flash": false,
+      "held": false,
+      "meanL": 39.1,
+      "blownPct": 0.0
+     },
+     {
+      "n": 13,
+      "flash": false,
+      "held": false,
+      "meanL": 39.2,
+      "blownPct": 0.0
+     },
+     {
+      "n": 14,
+      "flash": false,
+      "held": false,
+      "meanL": 39.4,
+      "blownPct": 0.0
+     },
+     {
+      "n": 15,
+      "flash": false,
+      "held": false,
+      "meanL": 38.9,
+      "blownPct": 0.0
+     },
+     {
+      "n": 16,
+      "flash": false,
+      "held": false,
+      "meanL": 39.6,
+      "blownPct": 0.0
+     },
+     {
+      "n": 17,
+      "flash": false,
+      "held": false,
+      "meanL": 40.3,
+      "blownPct": 0.0
+     },
+     {
+      "n": 18,
+      "flash": false,
+      "held": false,
+      "meanL": 41.0,
+      "blownPct": 0.2
+     },
+     {
+      "n": 19,
+      "flash": false,
+      "held": false,
+      "meanL": 40.9,
+      "blownPct": 0.4
+     },
+     {
+      "n": 20,
+      "flash": false,
+      "held": false,
+      "meanL": 41.3,
+      "blownPct": 0.5
+     },
+     {
+      "n": 21,
+      "flash": false,
+      "held": false,
+      "meanL": 41.3,
+      "blownPct": 0.4
+     },
+     {
+      "n": 22,
+      "flash": false,
+      "held": false,
+      "meanL": 40.7,
+      "blownPct": 0.1
+     },
+     {
+      "n": 23,
+      "flash": false,
+      "held": false,
+      "meanL": 40.4,
+      "blownPct": 0.0
+     },
+     {
+      "n": 24,
+      "flash": false,
+      "held": false,
+      "meanL": 39.4,
+      "blownPct": 0.0
+     },
+     {
+      "n": 25,
+      "flash": false,
+      "held": false,
+      "meanL": 39.6,
+      "blownPct": 0.0
+     },
+     {
+      "n": 26,
+      "flash": false,
+      "held": false,
+      "meanL": 39.7,
+      "blownPct": 0.0
+     },
+     {
+      "n": 27,
+      "flash": false,
+      "held": false,
+      "meanL": 41.1,
+      "blownPct": 0.0
+     },
+     {
+      "n": 28,
+      "flash": false,
+      "held": false,
+      "meanL": 41.4,
+      "blownPct": 0.8
+     },
+     {
+      "n": 29,
+      "flash": false,
+      "held": false,
+      "meanL": 41.8,
+      "blownPct": 1.3
+     },
+     {
+      "n": 30,
+      "flash": false,
+      "held": false,
+      "meanL": 41.2,
+      "blownPct": 1.8
+     },
+     {
+      "n": 31,
+      "flash": false,
+      "held": false,
+      "meanL": 42.2,
+      "blownPct": 1.9
+     },
+     {
+      "n": 32,
+      "flash": false,
+      "held": false,
+      "meanL": 42.7,
+      "blownPct": 2.5
+     },
+     {
+      "n": 33,
+      "flash": false,
+      "held": false,
+      "meanL": 43.2,
+      "blownPct": 2.4
+     },
+     {
+      "n": 34,
+      "flash": false,
+      "held": false,
+      "meanL": 42.8,
+      "blownPct": 2.8
+     },
+     {
+      "n": 35,
+      "flash": false,
+      "held": false,
+      "meanL": 43.0,
+      "blownPct": 2.9
+     },
+     {
+      "n": 36,
+      "flash": false,
+      "held": false,
+      "meanL": 42.8,
+      "blownPct": 2.8
+     },
+     {
+      "n": 37,
+      "flash": false,
+      "held": false,
+      "meanL": 42.5,
+      "blownPct": 2.5
+     },
+     {
+      "n": 38,
+      "flash": false,
+      "held": false,
+      "meanL": 41.4,
+      "blownPct": 2.6
+     },
+     {
+      "n": 39,
+      "flash": false,
+      "held": false,
+      "meanL": 39.8,
+      "blownPct": 2.3
+     },
+     {
+      "n": 40,
+      "flash": false,
+      "held": false,
+      "meanL": 39.4,
+      "blownPct": 2.3
+     },
+     {
+      "n": 41,
+      "flash": false,
+      "held": false,
+      "meanL": 39.7,
+      "blownPct": 2.4
+     },
+     {
+      "n": 42,
+      "flash": false,
+      "held": false,
+      "meanL": 39.7,
+      "blownPct": 2.8
+     },
+     {
+      "n": 43,
+      "flash": false,
+      "held": false,
+      "meanL": 40.5,
+      "blownPct": 3.6
+     },
+     {
+      "n": 44,
+      "flash": false,
+      "held": false,
+      "meanL": 40.0,
+      "blownPct": 3.9
+     },
+     {
+      "n": 45,
+      "flash": false,
+      "held": false,
+      "meanL": 41.2,
+      "blownPct": 4.1
+     },
+     {
+      "n": 46,
+      "flash": false,
+      "held": false,
+      "meanL": 40.9,
+      "blownPct": 4.1
+     },
+     {
+      "n": 47,
+      "flash": false,
+      "held": false,
+      "meanL": 40.9,
+      "blownPct": 4.0
+     },
+     {
+      "n": 48,
+      "flash": false,
+      "held": false,
+      "meanL": 41.0,
+      "blownPct": 4.2
+     },
+     {
+      "n": 49,
+      "flash": false,
+      "held": false,
+      "meanL": 40.6,
+      "blownPct": 4.2
+     },
+     {
+      "n": 50,
+      "flash": false,
+      "held": false,
+      "meanL": 40.1,
+      "blownPct": 4.5
+     },
+     {
+      "n": 51,
+      "flash": false,
+      "held": false,
+      "meanL": 39.4,
+      "blownPct": 4.2
+     },
+     {
+      "n": 52,
+      "flash": false,
+      "held": false,
+      "meanL": 38.4,
+      "blownPct": 4.2
+     },
+     {
+      "n": 53,
+      "flash": false,
+      "held": false,
+      "meanL": 38.9,
+      "blownPct": 4.4
+     },
+     {
+      "n": 54,
+      "flash": false,
+      "held": false,
+      "meanL": 38.4,
+      "blownPct": 4.2
+     },
+     {
+      "n": 55,
+      "flash": false,
+      "held": false,
+      "meanL": 38.5,
+      "blownPct": 4.3
+     },
+     {
+      "n": 56,
+      "flash": false,
+      "held": false,
+      "meanL": 38.9,
+      "blownPct": 4.5
+     },
+     {
+      "n": 57,
+      "flash": false,
+      "held": false,
+      "meanL": 37.8,
+      "blownPct": 4.4
+     },
+     {
+      "n": 58,
+      "flash": false,
+      "held": false,
+      "meanL": 37.6,
+      "blownPct": 4.4
+     },
+     {
+      "n": 59,
+      "flash": false,
+      "held": false,
+      "meanL": 37.0,
+      "blownPct": 4.1
+     }
+    ],
+    "meanLFlagOverNoFlagHeld": 8.1
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "word": "on",
+   "hz": 60,
+   "hit": {
+    "tick": 4113,
+    "id": 143,
+    "key": "idle-1",
+    "weapon": "mutation_steel",
+    "until": 4143,
+    "flash": true,
+    "tried": 1,
+    "pxPerL": 126.25954834761733
+   },
+   "ticksNoted": 247,
+   "ended": {
+    "afterTicks": 247,
+    "why": "the body is not handed or does not live"
+   },
+   "withTheFlag": 18,
+   "held": 30,
+   "heldWithTheFlag": 3,
+   "flashesBegun": 6,
+   "flashesBegunAt": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150
+   ],
+   "mostBegunInOneSecond": 2,
+   "flashesBegunWhileHeld": 1,
+   "ticksOfAFlash": [
+    3
+   ],
+   "firstSecond": {
+    "stills": 60,
+    "withTheFlag": 6,
+    "held": 30,
+    "flashesBegun": 2,
+    "heldWithTheFlag": {
+     "ticks": 3,
+     "meanL": 74.3,
+     "blownPctMean": 35.3,
+     "blownPctMost": 36.2
+    },
+    "heldWithout": {
+     "ticks": 27,
+     "meanL": 52.0,
+     "blownPctMean": 4.9
+    },
+    "freeWithout": {
+     "ticks": 27,
+     "meanL": 42.6
+    },
+    "flagBesideNoFlagPx": {
+     "differ": 40676,
+     "seen": 22466,
+     "ticks": [
+      4113,
+      4116
+     ]
+    },
+    "byTick": [
+     {
+      "n": 0,
+      "flash": true,
+      "held": true,
+      "meanL": 73.9,
+      "blownPct": 35.2
+     },
+     {
+      "n": 1,
+      "flash": true,
+      "held": true,
+      "meanL": 73.9,
+      "blownPct": 34.5
+     },
+     {
+      "n": 2,
+      "flash": true,
+      "held": true,
+      "meanL": 75.2,
+      "blownPct": 36.2
+     },
+     {
+      "n": 3,
+      "flash": false,
+      "held": true,
+      "meanL": 53.6,
+      "blownPct": 6.8
+     },
+     {
+      "n": 4,
+      "flash": false,
+      "held": true,
+      "meanL": 54.2,
+      "blownPct": 7.5
+     },
+     {
+      "n": 5,
+      "flash": false,
+      "held": true,
+      "meanL": 56.2,
+      "blownPct": 10.1
+     },
+     {
+      "n": 6,
+      "flash": false,
+      "held": true,
+      "meanL": 57.5,
+      "blownPct": 11.1
+     },
+     {
+      "n": 7,
+      "flash": false,
+      "held": true,
+      "meanL": 57.7,
+      "blownPct": 11.4
+     },
+     {
+      "n": 8,
+      "flash": false,
+      "held": true,
+      "meanL": 57.3,
+      "blownPct": 10.6
+     },
+     {
+      "n": 9,
+      "flash": false,
+      "held": true,
+      "meanL": 56.0,
+      "blownPct": 9.3
+     },
+     {
+      "n": 10,
+      "flash": false,
+      "held": true,
+      "meanL": 55.0,
+      "blownPct": 8.0
+     },
+     {
+      "n": 11,
+      "flash": false,
+      "held": true,
+      "meanL": 52.7,
+      "blownPct": 3.8
+     },
+     {
+      "n": 12,
+      "flash": false,
+      "held": true,
+      "meanL": 51.4,
+      "blownPct": 2.1
+     },
+     {
+      "n": 13,
+      "flash": false,
+      "held": true,
+      "meanL": 49.4,
+      "blownPct": 0.5
+     },
+     {
+      "n": 14,
+      "flash": false,
+      "held": true,
+      "meanL": 46.8,
+      "blownPct": 0.0
+     },
+     {
+      "n": 15,
+      "flash": false,
+      "held": true,
+      "meanL": 49.9,
+      "blownPct": 2.1
+     },
+     {
+      "n": 16,
+      "flash": false,
+      "held": true,
+      "meanL": 50.6,
+      "blownPct": 2.8
+     },
+     {
+      "n": 17,
+      "flash": false,
+      "held": true,
+      "meanL": 52.8,
+      "blownPct": 5.1
+     },
+     {
+      "n": 18,
+      "flash": false,
+      "held": true,
+      "meanL": 53.7,
+      "blownPct": 6.4
+     },
+     {
+      "n": 19,
+      "flash": false,
+      "held": true,
+      "meanL": 54.6,
+      "blownPct": 7.4
+     },
+     {
+      "n": 20,
+      "flash": false,
+      "held": true,
+      "meanL": 55.3,
+      "blownPct": 8.1
+     },
+     {
+      "n": 21,
+      "flash": false,
+      "held": true,
+      "meanL": 55.4,
+      "blownPct": 8.2
+     },
+     {
+      "n": 22,
+      "flash": false,
+      "held": true,
+      "meanL": 54.7,
+      "blownPct": 6.8
+     },
+     {
+      "n": 23,
+      "flash": false,
+      "held": true,
+      "meanL": 52.8,
+      "blownPct": 3.7
+     },
+     {
+      "n": 24,
+      "flash": false,
+      "held": true,
+      "meanL": 49.2,
+      "blownPct": 1.3
+     },
+     {
+      "n": 25,
+      "flash": false,
+      "held": true,
+      "meanL": 47.2,
+      "blownPct": 0.3
+     },
+     {
+      "n": 26,
+      "flash": false,
+      "held": true,
+      "meanL": 44.8,
+      "blownPct": 0.0
+     },
+     {
+      "n": 27,
+      "flash": false,
+      "held": true,
+      "meanL": 44.9,
+      "blownPct": 0.0
+     },
+     {
+      "n": 28,
+      "flash": false,
+      "held": true,
+      "meanL": 44.7,
+      "blownPct": 0.0
+     },
+     {
+      "n": 29,
+      "flash": false,
+      "held": true,
+      "meanL": 44.8,
+      "blownPct": 0.0
+     },
+     {
+      "n": 30,
+      "flash": true,
+      "held": false,
+      "meanL": 70.0,
+      "blownPct": 38.3
+     },
+     {
+      "n": 31,
+      "flash": true,
+      "held": false,
+      "meanL": 70.1,
+      "blownPct": 38.7
+     },
+     {
+      "n": 32,
+      "flash": true,
+      "held": false,
+      "meanL": 70.6,
+      "blownPct": 39.6
+     },
+     {
+      "n": 33,
+      "flash": false,
+      "held": false,
+      "meanL": 46.3,
+      "blownPct": 6.6
+     },
+     {
+      "n": 34,
+      "flash": false,
+      "held": false,
+      "meanL": 46.8,
+      "blownPct": 7.5
+     },
+     {
+      "n": 35,
+      "flash": false,
+      "held": false,
+      "meanL": 46.9,
+      "blownPct": 7.5
+     },
+     {
+      "n": 36,
+      "flash": false,
+      "held": false,
+      "meanL": 45.7,
+      "blownPct": 6.4
+     },
+     {
+      "n": 37,
+      "flash": false,
+      "held": false,
+      "meanL": 43.9,
+      "blownPct": 4.8
+     },
+     {
+      "n": 38,
+      "flash": false,
+      "held": false,
+      "meanL": 42.8,
+      "blownPct": 2.7
+     },
+     {
+      "n": 39,
+      "flash": false,
+      "held": false,
+      "meanL": 39.6,
+      "blownPct": 0.2
+     },
+     {
+      "n": 40,
+      "flash": false,
+      "held": false,
+      "meanL": 37.4,
+      "blownPct": 0.0
+     },
+     {
+      "n": 41,
+      "flash": false,
+      "held": false,
+      "meanL": 35.7,
+      "blownPct": 0.0
+     },
+     {
+      "n": 42,
+      "flash": false,
+      "held": false,
+      "meanL": 37.7,
+      "blownPct": 0.0
+     },
+     {
+      "n": 43,
+      "flash": false,
+      "held": false,
+      "meanL": 37.8,
+      "blownPct": 0.0
+     },
+     {
+      "n": 44,
+      "flash": false,
+      "held": false,
+      "meanL": 37.3,
+      "blownPct": 0.0
+     },
+     {
+      "n": 45,
+      "flash": false,
+      "held": false,
+      "meanL": 40.6,
+      "blownPct": 2.9
+     },
+     {
+      "n": 46,
+      "flash": false,
+      "held": false,
+      "meanL": 42.0,
+      "blownPct": 3.6
+     },
+     {
+      "n": 47,
+      "flash": false,
+      "held": false,
+      "meanL": 44.4,
+      "blownPct": 5.6
+     },
+     {
+      "n": 48,
+      "flash": false,
+      "held": false,
+      "meanL": 46.0,
+      "blownPct": 6.3
+     },
+     {
+      "n": 49,
+      "flash": false,
+      "held": false,
+      "meanL": 48.3,
+      "blownPct": 7.4
+     },
+     {
+      "n": 50,
+      "flash": false,
+      "held": false,
+      "meanL": 49.4,
+      "blownPct": 7.9
+     },
+     {
+      "n": 51,
+      "flash": false,
+      "held": false,
+      "meanL": 49.1,
+      "blownPct": 6.4
+     },
+     {
+      "n": 52,
+      "flash": false,
+      "held": false,
+      "meanL": 47.8,
+      "blownPct": 5.1
+     },
+     {
+      "n": 53,
+      "flash": false,
+      "held": false,
+      "meanL": 45.7,
+      "blownPct": 2.9
+     },
+     {
+      "n": 54,
+      "flash": false,
+      "held": false,
+      "meanL": 42.4,
+      "blownPct": 0.8
+     },
+     {
+      "n": 55,
+      "flash": false,
+      "held": false,
+      "meanL": 41.3,
+      "blownPct": 0.1
+     },
+     {
+      "n": 56,
+      "flash": false,
+      "held": false,
+      "meanL": 39.1,
+      "blownPct": 0.0
+     },
+     {
+      "n": 57,
+      "flash": false,
+      "held": false,
+      "meanL": 38.9,
+      "blownPct": 0.0
+     },
+     {
+      "n": 58,
+      "flash": false,
+      "held": false,
+      "meanL": 38.7,
+      "blownPct": 0.0
+     },
+     {
+      "n": 59,
+      "flash": false,
+      "held": false,
+      "meanL": 38.6,
+      "blownPct": 0.0
+     }
+    ],
+    "meanLFlagOverNoFlagHeld": 22.3
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "word": "reduced",
+   "hz": 60,
+   "hit": {
+    "tick": 4118,
+    "id": 143,
+    "key": "idle-1",
+    "weapon": "censer",
+    "until": 4143,
+    "flash": true,
+    "tried": 3,
+    "pxPerL": 126.25210488445771
+   },
+   "ticksNoted": 242,
+   "ended": {
+    "afterTicks": 242,
+    "why": "the body is not handed or does not live"
+   },
+   "withTheFlag": 9,
+   "held": 25,
+   "heldWithTheFlag": 3,
+   "flashesBegun": 3,
+   "flashesBegunAt": [
+    0,
+    70,
+    130
+   ],
+   "mostBegunInOneSecond": 1,
+   "flashesBegunWhileHeld": 1,
+   "ticksOfAFlash": [
+    3
+   ],
+   "firstSecond": {
+    "stills": 60,
+    "withTheFlag": 3,
+    "held": 25,
+    "flashesBegun": 1,
+    "heldWithTheFlag": {
+     "ticks": 3,
+     "meanL": 59.4,
+     "blownPctMean": 2.2,
+     "blownPctMost": 2.3
+    },
+    "heldWithout": {
+     "ticks": 22,
+     "meanL": 48.6,
+     "blownPctMean": 0.6
+    },
+    "freeWithout": {
+     "ticks": 35,
+     "meanL": 40.2
+    },
+    "flagBesideNoFlagPx": {
+     "differ": 40584,
+     "seen": 16448,
+     "ticks": [
+      4118,
+      4121
+     ]
+    },
+    "byTick": [
+     {
+      "n": 0,
+      "flash": true,
+      "held": true,
+      "meanL": 58.8,
+      "blownPct": 2.1
+     },
+     {
+      "n": 1,
+      "flash": true,
+      "held": true,
+      "meanL": 59.6,
+      "blownPct": 2.3
+     },
+     {
+      "n": 2,
+      "flash": true,
+      "held": true,
+      "meanL": 59.8,
+      "blownPct": 2.3
+     },
+     {
+      "n": 3,
+      "flash": false,
+      "held": true,
+      "meanL": 52.1,
+      "blownPct": 1.2
+     },
+     {
+      "n": 4,
+      "flash": false,
+      "held": true,
+      "meanL": 51.1,
+      "blownPct": 1.1
+     },
+     {
+      "n": 5,
+      "flash": false,
+      "held": true,
+      "meanL": 50.4,
+      "blownPct": 1.1
+     },
+     {
+      "n": 6,
+      "flash": false,
+      "held": true,
+      "meanL": 49.6,
+      "blownPct": 0.8
+     },
+     {
+      "n": 7,
+      "flash": false,
+      "held": true,
+      "meanL": 49.1,
+      "blownPct": 0.4
+     },
+     {
+      "n": 8,
+      "flash": false,
+      "held": true,
+      "meanL": 48.1,
+      "blownPct": 0.0
+     },
+     {
+      "n": 9,
+      "flash": false,
+      "held": true,
+      "meanL": 46.8,
+      "blownPct": 0.0
+     },
+     {
+      "n": 10,
+      "flash": false,
+      "held": true,
+      "meanL": 47.9,
+      "blownPct": 0.0
+     },
+     {
+      "n": 11,
+      "flash": false,
+      "held": true,
+      "meanL": 48.2,
+      "blownPct": 0.1
+     },
+     {
+      "n": 12,
+      "flash": false,
+      "held": true,
+      "meanL": 49.2,
+      "blownPct": 0.2
+     },
+     {
+      "n": 13,
+      "flash": false,
+      "held": true,
+      "meanL": 49.6,
+      "blownPct": 0.5
+     },
+     {
+      "n": 14,
+      "flash": false,
+      "held": true,
+      "meanL": 50.2,
+      "blownPct": 0.9
+     },
+     {
+      "n": 15,
+      "flash": false,
+      "held": true,
+      "meanL": 50.8,
+      "blownPct": 1.4
+     },
+     {
+      "n": 16,
+      "flash": false,
+      "held": true,
+      "meanL": 51.2,
+      "blownPct": 1.6
+     },
+     {
+      "n": 17,
+      "flash": false,
+      "held": true,
+      "meanL": 50.8,
+      "blownPct": 1.5
+     },
+     {
+      "n": 18,
+      "flash": false,
+      "held": true,
+      "meanL": 49.8,
+      "blownPct": 1.1
+     },
+     {
+      "n": 19,
+      "flash": false,
+      "held": true,
+      "meanL": 47.8,
+      "blownPct": 0.7
+     },
+     {
+      "n": 20,
+      "flash": false,
+      "held": true,
+      "meanL": 46.4,
+      "blownPct": 0.1
+     },
+     {
+      "n": 21,
+      "flash": false,
+      "held": true,
+      "meanL": 44.8,
+      "blownPct": 0.0
+     },
+     {
+      "n": 22,
+      "flash": false,
+      "held": true,
+      "meanL": 44.9,
+      "blownPct": 0.0
+     },
+     {
+      "n": 23,
+      "flash": false,
+      "held": true,
+      "meanL": 44.7,
+      "blownPct": 0.0
+     },
+     {
+      "n": 24,
+      "flash": false,
+      "held": true,
+      "meanL": 44.8,
+      "blownPct": 0.0
+     },
+     {
+      "n": 25,
+      "flash": false,
+      "held": false,
+      "meanL": 39.9,
+      "blownPct": 0.0
+     },
+     {
+      "n": 26,
+      "flash": false,
+      "held": false,
+      "meanL": 40.3,
+      "blownPct": 0.0
+     },
+     {
+      "n": 27,
+      "flash": false,
+      "held": false,
+      "meanL": 41.2,
+      "blownPct": 0.1
+     },
+     {
+      "n": 28,
+      "flash": false,
+      "held": false,
+      "meanL": 41.4,
+      "blownPct": 0.1
+     },
+     {
+      "n": 29,
+      "flash": false,
+      "held": false,
+      "meanL": 41.7,
+      "blownPct": 0.4
+     },
+     {
+      "n": 30,
+      "flash": false,
+      "held": false,
+      "meanL": 41.8,
+      "blownPct": 0.5
+     },
+     {
+      "n": 31,
+      "flash": false,
+      "held": false,
+      "meanL": 41.0,
+      "blownPct": 0.5
+     },
+     {
+      "n": 32,
+      "flash": false,
+      "held": false,
+      "meanL": 39.7,
+      "blownPct": 0.4
+     },
+     {
+      "n": 33,
+      "flash": false,
+      "held": false,
+      "meanL": 39.6,
+      "blownPct": 0.2
+     },
+     {
+      "n": 34,
+      "flash": false,
+      "held": false,
+      "meanL": 38.2,
+      "blownPct": 0.0
+     },
+     {
+      "n": 35,
+      "flash": false,
+      "held": false,
+      "meanL": 36.6,
+      "blownPct": 0.0
+     },
+     {
+      "n": 36,
+      "flash": false,
+      "held": false,
+      "meanL": 35.7,
+      "blownPct": 0.0
+     },
+     {
+      "n": 37,
+      "flash": false,
+      "held": false,
+      "meanL": 37.7,
+      "blownPct": 0.0
+     },
+     {
+      "n": 38,
+      "flash": false,
+      "held": false,
+      "meanL": 37.8,
+      "blownPct": 0.0
+     },
+     {
+      "n": 39,
+      "flash": false,
+      "held": false,
+      "meanL": 37.5,
+      "blownPct": 0.0
+     },
+     {
+      "n": 40,
+      "flash": false,
+      "held": false,
+      "meanL": 37.9,
+      "blownPct": 0.0
+     },
+     {
+      "n": 41,
+      "flash": false,
+      "held": false,
+      "meanL": 38.9,
+      "blownPct": 0.0
+     },
+     {
+      "n": 42,
+      "flash": false,
+      "held": false,
+      "meanL": 40.1,
+      "blownPct": 0.0
+     },
+     {
+      "n": 43,
+      "flash": false,
+      "held": false,
+      "meanL": 41.2,
+      "blownPct": 0.3
+     },
+     {
+      "n": 44,
+      "flash": false,
+      "held": false,
+      "meanL": 43.2,
+      "blownPct": 1.0
+     },
+     {
+      "n": 45,
+      "flash": false,
+      "held": false,
+      "meanL": 44.4,
+      "blownPct": 1.8
+     },
+     {
+      "n": 46,
+      "flash": false,
+      "held": false,
+      "meanL": 44.6,
+      "blownPct": 1.1
+     },
+     {
+      "n": 47,
+      "flash": false,
+      "held": false,
+      "meanL": 43.9,
+      "blownPct": 1.0
+     },
+     {
+      "n": 48,
+      "flash": false,
+      "held": false,
+      "meanL": 42.8,
+      "blownPct": 0.6
+     },
+     {
+      "n": 49,
+      "flash": false,
+      "held": false,
+      "meanL": 41.1,
+      "blownPct": 0.3
+     },
+     {
+      "n": 50,
+      "flash": false,
+      "held": false,
+      "meanL": 40.5,
+      "blownPct": 0.0
+     },
+     {
+      "n": 51,
+      "flash": false,
+      "held": false,
+      "meanL": 39.1,
+      "blownPct": 0.0
+     },
+     {
+      "n": 52,
+      "flash": false,
+      "held": false,
+      "meanL": 38.9,
+      "blownPct": 0.0
+     },
+     {
+      "n": 53,
+      "flash": false,
+      "held": false,
+      "meanL": 38.7,
+      "blownPct": 0.0
+     },
+     {
+      "n": 54,
+      "flash": false,
+      "held": false,
+      "meanL": 38.6,
+      "blownPct": 0.0
+     },
+     {
+      "n": 55,
+      "flash": false,
+      "held": false,
+      "meanL": 38.9,
+      "blownPct": 0.0
+     },
+     {
+      "n": 56,
+      "flash": false,
+      "held": false,
+      "meanL": 39.6,
+      "blownPct": 0.0
+     },
+     {
+      "n": 57,
+      "flash": false,
+      "held": false,
+      "meanL": 40.9,
+      "blownPct": 0.0
+     },
+     {
+      "n": 58,
+      "flash": false,
+      "held": false,
+      "meanL": 41.9,
+      "blownPct": 0.1
+     },
+     {
+      "n": 59,
+      "flash": false,
+      "held": false,
+      "meanL": 42.6,
+      "blownPct": 0.2
+     }
+    ],
+    "meanLFlagOverNoFlagHeld": 10.8
+   }
+  }
+ ],
+ "sheets": [
+  {
+   "window": "wide",
+   "word": "on",
+   "file": "Dusk Knight - A Warhorn Herald the ice holds under many hits, every tick of one second at 100 percent and one hit enlarged, Flashing on, computer, main 6315bbcc - 3278x2130.jpg",
+   "bytes": 2166161
+  },
+  {
+   "window": "wide",
+   "word": "reduced",
+   "file": "Dusk Knight - A Warhorn Herald the ice holds under many hits, every tick of one second at 100 percent and one hit enlarged, Flashing reduced, computer, main 6315bbcc - 3278x2091.jpg",
+   "bytes": 2148807
+  },
+  {
+   "window": "phoneUpright",
+   "word": "on",
+   "file": "Dusk Knight - A Warhorn Herald the ice holds under many hits, every tick of one second at 100 percent and one hit enlarged, Flashing on, upright phone, main 6315bbcc - 4098x2637.jpg",
+   "bytes": 2947733
+  },
+  {
+   "window": "phoneUpright",
+   "word": "reduced",
+   "file": "Dusk Knight - A Warhorn Herald the ice holds under many hits, every tick of one second at 100 percent and one hit enlarged, Flashing reduced, upright phone, main 6315bbcc - 4098x2637.jpg",
+   "bytes": 2923831
+  }
+ ]
+}

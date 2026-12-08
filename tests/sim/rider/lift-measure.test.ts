@@ -10,13 +10,20 @@
 // way of the LAST steer sample that was not at rest (tests/sim/rider/dir.test.ts, clauses (b) and (d)). So what
 // a thumb does in its last ticks on the stick is the way his forward weapons strike for as long as he stands.
 //
-// NO RULE IS BUILT HERE. The rides go through the page's own readers (src/app/inputs/touch.ts, TouchStick;
-// src/app/inputs/gamepad.ts, PadReader) into the rider's own step; the rules beside "as built" are laid in this
-// file alone, as sums over the same steer samples:
+// T IS BUILT (the lead's ruling of Dec 6, 2026, 9:19 PM MT: "T IS THE WORKING RULE ... At a let-go the way kept
+// is the one he had rider_stop_s before his last sample; a tap from a standstill is kept as built; no new
+// number"; src/sim/rider/index.ts, letGo; tests/sim/rider/let-go.test.ts holds its clauses). What stood before
+// it is the line above: the measure of rev 51173862, where this file held the real step to it to the bit, and
+// a sum here now (BEFORE T). The real step is held here to T's own sum, to the bit, in every lift (clause 1).
+//
+// The rides go through the page's own readers (src/app/inputs/touch.ts, TouchStick; src/app/inputs/gamepad.ts,
+// PadReader) into the rider's own step; the rules are laid in this file as sums over the same steer samples:
+//  - BEFORE T: the way of the last sample not at rest;
 //  - W, the working rule of my mail of 8:50 PM: the way is taken only from a tilt past facing_flip_deadzone;
 //  - S, laid beside it because W cures nothing (clauses 2 and 3 below): where he lets go, the way kept is the
 //    way he had rider_stop_s before his last sample;
-//  - T, S with a tap kept: where he stood at rest rider_stop_s before his last sample, the way is as built;
+//  - T, S with a tap kept: where he stood at rest rider_stop_s before his last sample, the way is the last
+//    sample's (the rule BUILT);
 //  - T+, T with a longer look back, rider_accel_s and rider_stop_s together (facing_flip_s, the plan's tenth
 //    of a second, is 0 in the data since BUILD-38 and can lend none).
 // No new number in any of them.
@@ -235,7 +242,7 @@ function tap(headingDeg: number, eighth: number, ticks: number, stood: boolean):
   return { device: word, row: `a ${word} of ${ticks} ticks`, said: `a ${word} of ${ticks} ticks ${(eighth * (HALF_TURN_DEG * TWO)) / EIGHTHS} deg from the way he ${stood ? 'stands' : 'rides'}`, samples, where, held: wayOf(samples[steady]!), steady };
 }
 
-/** AS BUILT, as a sum: the way of the last sample not at rest. */
+/** BEFORE T, as a sum: the way of the last sample not at rest (the real step's law until rev 51173862). */
 function builtWays(samples: readonly Vec[]): Vec[] {
   let way = START;
   return samples.map((s) => (way = atRest(s) ? way : wayOf(s)));
@@ -256,14 +263,15 @@ function waysBack(samples: readonly Vec[], back: number, tapKept: boolean): Vec[
     if (!atRest(s)) way = wayOf(s);
     else if (i > 0 && !atRest(samples[i - 1]!)) {
       const then = i - 1 - back;
-      if (then < 0) way = START;
+      // Before the run's first sample he stood at rest, the way a run starts.
+      if (then < 0) way = tapKept ? way : START;
       else if (!(tapKept && atRest(samples[then]!))) way = ways[then]!;
     }
     ways.push(way);
   });
   return ways;
 }
-/** The rules laid beside AS BUILT, by the name of each in the table. */
+/** The rules laid beside BEFORE T, by the name of each in the table. T is the rule built: the real step is held to it. */
 const RULES: Record<string, (samples: readonly Vec[]) => Vec[]> = {
   W: waysW,
   S: (samples) => waysBack(samples, STOP, false),
@@ -271,11 +279,16 @@ const RULES: Record<string, (samples: readonly Vec[]) => Vec[]> = {
   'T+': (samples) => waysBack(samples, LONG, true),
 };
 const RULE_NAMES = Object.keys(RULES);
+/** The rule built, and the rules that stay sums alone: a column each in the table beside BEFORE T and AS BUILT. */
+const BUILT_RULE = 'T';
+const SUM_NAMES = RULE_NAMES.filter((name) => name !== BUILT_RULE);
 
 interface Measured {
   lift: Lift;
-  /** The way the real step keeps, standing. */
+  /** The way the real step keeps, standing: AS BUILT, which is T. */
   kept: Vec;
+  /** The way he stood with before T: the sum of builtWays. */
+  before: Vec;
   /** The way he rode in the tenth of a second before his last sample: from where he was to where he is. */
   rode: Vec;
   /** The index of the last sample not at rest. */
@@ -306,6 +319,7 @@ function ride(lift: Lift): Measured {
   return {
     lift, last,
     kept: { x: f.state.rider.dir.x, y: f.state.rider.dir.y },
+    before: builtWays(lift.samples).at(-1)!,
     rode: far > 0 ? { x: (to.x - from.x) / far, y: (to.y - from.y) / far } : lift.held,
     ruled: Object.fromEntries(RULE_NAMES.map((name) => [name, RULES[name]!(lift.samples).at(-1)!])),
   };
@@ -341,12 +355,12 @@ function table(title: string, all: readonly Measured[], against: (m: Measured) =
   const rows = new Map<string, Measured[]>();
   for (const m of all) rows.set(m.lift.row, [...(rows.get(m.lift.row) ?? []), m]);
   const line = (name: string, ms: readonly Measured[], to: (m: Measured) => Vec = against): string =>
-    `| ${name} | ${ms.length} | ${cell(ms.map((m) => apart(m.kept, to(m))))} | ${RULE_NAMES.map((r) => cell(ms.map((m) => apart(m.ruled[r]!, to(m))))).join(' | ')} |`;
+    `| ${name} | ${ms.length} | ${cell(ms.map((m) => apart(m.before, to(m))))} | ${cell(ms.map((m) => apart(m.kept, to(m))))} | ${SUM_NAMES.map((r) => cell(ms.map((m) => apart(m.ruled[r]!, to(m))))).join(' | ')} |`;
   return [
     `### ${title}`, '',
     `Each cell: the median in degrees / the most in degrees / how many lifts over ${OVER_DEG} degrees (their share).`, '',
-    `| the lifts | n | AS BUILT | ${RULE_NAMES.join(' | ')} |`,
-    `|---|---|---|${RULE_NAMES.map(() => '---').join('|')}|`,
+    `| the lifts | n | BEFORE T | AS BUILT (${BUILT_RULE}) | ${SUM_NAMES.join(' | ')} |`,
+    `|---|---|---|---|${SUM_NAMES.map(() => '---').join('|')}|`,
     ...[...rows].map(([name, ms]) => line(name, ms)),
     line('ALL', all),
     ...(held ? [line('ALL, held to the way he HELD before the thumb came loose', all, (m) => m.lift.held)] : []), '',
@@ -355,45 +369,46 @@ function table(title: string, all: readonly Measured[], against: (m: Measured) =
 /** One lift, tick by tick, from before the thumb is no more steady. */
 function steps(m: Measured): string[] {
   const built = builtWays(m.lift.samples);
-  const ruled = RULE_NAMES.map((r) => RULES[r]!(m.lift.samples));
+  const builtRule = RULES[BUILT_RULE]!(m.lift.samples);
+  const ruled = SUM_NAMES.map((r) => RULES[r]!(m.lift.samples));
   const bearing = (v: Vec): string => degOf(atan2(v.y, v.x)).toFixed(1);
-  const out = [`${m.lift.said}.`, '', `| tick | thumb or stick (x, y) | steer (x, y) | tilt | AS BUILT way deg | ${RULE_NAMES.map((r) => `${r} way deg`).join(' | ')} |`, `|---|---|---|---|---|${RULE_NAMES.map(() => '---').join('|')}|`];
+  const out = [`${m.lift.said}.`, '', `| tick | thumb or stick (x, y) | steer (x, y) | tilt | BEFORE T way deg | AS BUILT (${BUILT_RULE}) way deg | ${SUM_NAMES.map((r) => `${r} way deg`).join(' | ')} |`, `|---|---|---|---|---|---|${SUM_NAMES.map(() => '---').join('|')}|`];
   for (let i = m.lift.steady - TWO; i < m.lift.samples.length; i++) {
     const p = m.lift.where[i]!;
     const st = m.lift.samples[i]!;
-    out.push(`| ${i - m.lift.steady} | ${p.x.toFixed(TWO)}, ${p.y.toFixed(TWO)} | ${st.x}, ${st.y} | ${tiltOf(st).toFixed(TWO + 1)} | ${bearing(built[i]!)} | ${ruled.map((w) => bearing(w[i]!)).join(' | ')} |`);
+    out.push(`| ${i - m.lift.steady} | ${p.x.toFixed(TWO)}, ${p.y.toFixed(TWO)} | ${st.x}, ${st.y} | ${tiltOf(st).toFixed(TWO + 1)} | ${bearing(built[i]!)} | ${bearing(builtRule[i]!)} | ${ruled.map((w) => bearing(w[i]!)).join(' | ')} |`);
   }
-  out.push('', `He stands: AS BUILT ${apart(m.kept, m.rode).toFixed(1)} deg from the way he rode in his last tenth of a second; ${RULE_NAMES.map((r) => `${r} ${apart(m.ruled[r]!, m.rode).toFixed(1)}`).join(', ')}.`, '');
+  out.push('', `He stands: BEFORE T ${apart(m.before, m.rode).toFixed(1)} deg from the way he rode in his last tenth of a second; AS BUILT (${BUILT_RULE}) ${apart(m.kept, m.rode).toFixed(1)}; ${SUM_NAMES.map((r) => `${r} ${apart(m.ruled[r]!, m.rode).toFixed(1)}`).join(', ')}.`, '');
   return out;
 }
 
-describe('the lift, measured: what a thumb\'s last ticks leave as the way his forward weapons strike (no rule built)', () => {
+describe('the lift, measured: what a thumb\'s last ticks leave as the way his forward weapons strike (T built)', () => {
   const touch = touchLifts().map(ride);
   const pad = padLifts().map(ride);
   const tapped = taps(true).map(ride);
   const flicked = taps(false).map(ride);
 
-  it('(1) AS BUILT: standing, his way is the way of the last sample not at rest, to the bit, in every lift', () => {
+  it('(1) AS BUILT: standing, his way is T\'s, to the bit, in every lift; BEFORE T it was the way of the last sample not at rest', () => {
     for (const m of [...touch, ...pad, ...tapped, ...flicked]) {
-      expect(m.kept, m.lift.said).toEqual(wayOf(m.lift.samples[m.last]!));
-      expect(m.kept, m.lift.said).toEqual(builtWays(m.lift.samples).at(-1));
+      expect(m.kept, m.lift.said).toEqual(m.ruled[BUILT_RULE]);
+      expect(m.before, m.lift.said).toEqual(wayOf(m.lift.samples[m.last]!));
     }
   });
 
-  it('(2) W changes a lift of a controller only on the edge of its dead zone: the stick tells nothing under gamepad_deadzone, which is no less than facing_flip_deadzone', () => {
+  it('(2) W, laid on what stood BEFORE T, changes a lift of a controller only on the edge of its dead zone: the stick tells nothing under gamepad_deadzone, which is no less than facing_flip_deadzone', () => {
     expect(PAD_DEAD).toBeGreaterThanOrEqual(FLIP);
     // The one lift W can change: a last sample on gamepad_deadzone itself, which the grid's rounding may set a step under it.
     const step = 1 / STEER_GRID;
     for (const m of pad) {
       const tilt = tiltOf(m.lift.samples[m.last]!);
       expect(tilt, m.lift.said).toBeGreaterThanOrEqual(PAD_DEAD - step);
-      if (tilt > FLIP) expect(m.ruled['W'], m.lift.said).toEqual(m.kept);
+      if (tilt > FLIP) expect(m.ruled['W'], m.lift.said).toEqual(m.before);
       else expect(tilt, m.lift.said).toBeLessThanOrEqual(PAD_DEAD);
     }
   });
 
-  it('(3) W changes a lift of the touch stick only where the last sample\'s tilt is not past facing_flip_deadzone', () => {
-    const changed = touch.filter((m) => apart(m.ruled['W']!, m.kept) > 0);
+  it('(3) W, laid on what stood BEFORE T, changes a lift of the touch stick only where the last sample\'s tilt is not past facing_flip_deadzone', () => {
+    const changed = touch.filter((m) => apart(m.ruled['W']!, m.before) > 0);
     const inBand = touch.filter((m) => !(tiltOf(m.lift.samples[m.last]!) > FLIP));
     expect(changed.every((m) => inBand.includes(m))).toBe(true);
     // And such lifts are among the scripts: the thumb that leans between the two dead zones.
@@ -406,35 +421,44 @@ describe('the lift, measured: what a thumb\'s last ticks leave as the way his fo
       const short = lifts.filter((m) => loose(m) <= back);
       expect(short.length).toBeGreaterThan(0);
       for (const m of short) expect(m.ruled[name], m.lift.said).toEqual(m.lift.held);
+      // T is built: the real step stands so too.
+      if (name === BUILT_RULE) for (const m of short) expect(m.kept, m.lift.said).toEqual(m.lift.held);
     }
     // And under T+ that is every lift of these scripts.
     expect(lifts.every((m) => loose(m) <= LONG)).toBe(true);
   });
 
-  it('(5) AS BUILT: a stick that swings past its middle by more than gamepad_deadzone leaves him facing back the way he came', () => {
+  it('(5) BEFORE T a stick that swings past its middle by more than gamepad_deadzone left him facing back the way he came; AS BUILT he stands the way he held where it is loose no longer than rider_stop_s', () => {
     const swung = pad.filter((m) => m.lift.where[m.last]!.x * m.lift.held.x + m.lift.where[m.last]!.y * m.lift.held.y < 0);
     // They are every lift whose script swings past the dead zone, and no other.
     expect(swung.map((m) => m.lift.said)).toEqual(pad.filter((m) => OVERSHOOTS.some((over) => over > PAD_DEAD && m.lift.row.startsWith(`past the middle ${over.toFixed(TWO)}`))).map((m) => m.lift.said));
     expect(swung.length).toBeGreaterThan(0);
     // Back to the grid's own rounding of the swing: a step of the grid across the least swing told.
     const hair = degOf(atan2(1, PAD_DEAD * STEER_GRID)) * TWO;
-    for (const m of swung) expect(apart(m.kept, m.lift.held), m.lift.said).toBeGreaterThanOrEqual(HALF_TURN_DEG - hair);
+    for (const m of swung) expect(apart(m.before, m.lift.held), m.lift.said).toBeGreaterThanOrEqual(HALF_TURN_DEG - hair);
+    const cured = swung.filter((m) => loose(m) <= STOP);
+    expect(cured.length).toBeGreaterThan(0);
+    for (const m of cured) expect(m.kept, m.lift.said).toEqual(m.lift.held);
     // And one that stays inside it tells nothing: he stands as the stick's way back left him.
     for (const m of pad.filter((x) => !swung.includes(x))) expect(tiltOf(m.lift.samples[m.last]!), m.lift.said).toBeGreaterThanOrEqual(PAD_DEAD - 1 / STEER_GRID);
   });
 
-  it('(6) WHAT THEY COST: a turn he means that is no longer than the look back is lost: a tap under S, a flick out of a ride under S, T and T+', () => {
+  it('(6) WHAT THEY COST: a turn he means that is no longer than the look back is lost: a tap under S, a flick out of a ride under S, T and T+; AS BUILT, T\'s cost', () => {
     const turned = (m: Measured): Vec => wayOf(m.lift.samples[m.last]!);
     const ticksOfIt = (m: Measured, word: string): number => TAP_TICKS.find((n) => m.lift.row === `a ${word} of ${n} ticks`)!;
     for (const m of tapped) {
-      // As built, under W, and under T and T+, which keep a tap: he turns.
+      // Before T, as built, under W, and under T and T+, which keep a tap: he turns.
+      expect(m.before, m.lift.said).toEqual(turned(m));
       expect(m.kept, m.lift.said).toEqual(turned(m));
       for (const name of ['W', 'T', 'T+']) expect(m.ruled[name], m.lift.said).toEqual(turned(m));
       if (ticksOfIt(m, 'tap') <= STOP) expect(apart(m.ruled['S']!, turned(m)), m.lift.said).toBeGreaterThan(OVER_DEG);
       else expect(m.ruled['S'], m.lift.said).toEqual(turned(m));
     }
     for (const m of flicked) {
-      expect(m.kept, m.lift.said).toEqual(turned(m));
+      expect(m.before, m.lift.said).toEqual(turned(m));
+      // As built: a flick of no more than rider_stop_s ticks out of a ride is lost; a longer one turns him.
+      if (ticksOfIt(m, 'flick') <= STOP) expect(apart(m.kept, turned(m)), m.lift.said).toBeGreaterThan(OVER_DEG);
+      else expect(m.kept, m.lift.said).toEqual(turned(m));
       expect(m.ruled['W'], m.lift.said).toEqual(turned(m));
       for (const [name, back] of [['S', STOP], ['T', STOP], ['T+', LONG]] as const) {
         if (ticksOfIt(m, 'flick') <= back) expect(apart(m.ruled[name]!, turned(m)), m.lift.said).toBeGreaterThan(OVER_DEG);
@@ -444,13 +468,13 @@ describe('the lift, measured: what a thumb\'s last ticks leave as the way his fo
   });
 
   it('the table: every lift counted, and written where LIFT_TABLE names a file (the report holds it)', () => {
-    const worstOf = (ms: readonly Measured[]): Measured => ms.reduce((a, b) => (apart(b.kept, b.rode) > apart(a.kept, a.rode) ? b : a));
+    const worstOf = (ms: readonly Measured[]): Measured => ms.reduce((a, b) => (apart(b.before, b.rode) > apart(a.before, a.rode) ? b : a));
     // One bad lift of each device, step by step: a slow walk's thumb rolled back across its middle; a stick swung past it.
     const slow = touch.filter((m) => m.lift.row.startsWith(`lean ${LEANS[TWO]!.toFixed(TWO + 1)}`) && m.lift.row.endsWith(`roll ${ROLL_MM[TWO + 1]} mm`));
     const swung = pad.filter((m) => m.lift.row.startsWith(`past the middle ${OVERSHOOTS[TWO * TWO]!.toFixed(TWO)}`) && m.lift.row.endsWith(`aside ${BOWS[0]!.toFixed(TWO)}`));
     const out = [
       `Lifts: touch ${touch.length}, controller ${pad.length}, taps ${tapped.length}, flicks ${flicked.length}. Angles in degrees, of the way he stands with from the way he rode in the last tenth of a second before his last sample (${TENTH} ticks); "over 30 deg" counts the lifts past ${OVER_DEG}.`,
-      `Controller: ${pad.filter((m) => m.lift.where[m.last]!.x * m.lift.held.x + m.lift.where[m.last]!.y * m.lift.held.y < 0).length} lifts swing past gamepad_deadzone, and in every one he stands a half turn from the way he held (clause (5)).`,
+      `Controller: ${pad.filter((m) => m.lift.where[m.last]!.x * m.lift.held.x + m.lift.where[m.last]!.y * m.lift.held.y < 0).length} lifts swing past gamepad_deadzone, and BEFORE T he stood a half turn from the way he held in every one (clause (5)).`,
       `Read from the data: facing_flip_deadzone ${FLIP}, touch_stick_deadzone ${TOUCH_DEAD}, gamepad_deadzone ${PAD_DEAD}, steer_full_tilt ${FULL_TILT}, rider_stop_s ${STOP} ticks, rider_accel_s ${ACCEL} ticks, the stick's radius ${REACH_MM} mm (${REACH} pt, ${SIZE.radius_px} px on ${views.touchStickSize.on}), the chase ${chaseRadii()} radii.`, '',
       ...table('TOUCH: by the thumb\'s lean and its roll (each row: 4 ways he rides x 8 bearings of the roll x rolls of 1, 2, 3, 4 and 6 ticks)', touch, (m) => m.rode, true),
       ...table('CONTROLLER: by the stick\'s swing past its middle and how far it is drawn aside on its way back (each row: 4 ways x 3 tilts x 1, 2, 3 ticks back x 1, 2, 3 ticks past, both sides)', pad, (m) => m.rode, true),
@@ -466,7 +490,7 @@ describe('the lift, measured: what a thumb\'s last ticks leave as the way his fo
       mkdirSync(dirname(to), { recursive: true });
       writeFileSync(to, `${out.join('\n')}\n`);
       // The same two lifts as numbers, for a drawing at true size (no file of the repo).
-      const drawn = [worstOf(slow), worstOf(swung)].map((m) => ({ said: m.lift.said, steady: m.lift.steady, where: m.lift.where.slice(m.lift.steady - TWO), samples: m.lift.samples.slice(m.lift.steady - TWO), kept: m.kept, rode: m.rode, held: m.lift.held, ruled: m.ruled }));
+      const drawn = [worstOf(slow), worstOf(swung)].map((m) => ({ said: m.lift.said, steady: m.lift.steady, where: m.lift.where.slice(m.lift.steady - TWO), samples: m.lift.samples.slice(m.lift.steady - TWO), kept: m.kept, before: m.before, rode: m.rode, held: m.lift.held, ruled: m.ruled }));
       writeFileSync(`${to}.json`, JSON.stringify({ radiusMm: REACH_MM, radiusPx: SIZE.radius_px, dead: TOUCH_DEAD, lifts: drawn }));
     }
   });

@@ -18,6 +18,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S } from '../../../src/scenes/level/standin-style';
 import { rowOf } from '../../../src/scenes/level/table';
 import { hazard as marksHazard } from '../../../src/world/marks/paint';
+import { modelLessEdges } from './less-edges';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 import type { Part } from './run';
 
@@ -36,7 +37,7 @@ const STEP = R / 2;
 interface Bed { state: State; model: SceneModel; x: number; y: number }
 function bed(): Bed {
   const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
-  return { state, model: new SceneModel(), x: state.rider.pos.x + OFF, y: state.rider.pos.y };
+  return { state, model: modelLessEdges(), x: state.rider.pos.x + OFF, y: state.rider.pos.y };
 }
 /** The box of the test: no length, the half width W, its middle at the bed's place. */
 const noLength = (b: Bed): AnyShape => shapeBox(b.x, b.y, b.x, b.y, W);

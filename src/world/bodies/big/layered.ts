@@ -26,6 +26,7 @@ import type { BigMoment, BigPose } from './big';
 import { STRONGER_PICTURE, bigMomentOf, bigPoseAt, holds } from './big';
 import type { BigBody } from './painter';
 import { boxOf } from './painter';
+import { hitPulseRgb } from './plan';
 import { layShape } from './shape';
 import layersJson from './layers.json';
 
@@ -203,7 +204,7 @@ export function layeredPoseAt(body: LayeredBody, at: BigMoment, now: number): Bi
  * the hood, the flash of a hit over body and weapon, as bigPainter lays a whole key (painter.ts).
  */
 export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned)): WorldPainter {
-  const look = edgeAndShadow(), tint = reducedHitTint(), margin = aimMarginRad(), l = body.layers;
+  const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb(), margin = aimMarginRad(), l = body.layers;
   return (item: WorldItem, sink: WorldSink): void => {
     const at = moment(item), now = sink.now ?? 0;
     const pose = layeredPoseAt(body, at, now);
@@ -247,12 +248,13 @@ export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (it
         put(EDGE + HOOD_FRAME, item.x, item.y, rot, tall, false);
       }
     }
-    // The hit, as bigPainter lays it: the white shape of the body and of the weapon, each made at the draw from
+    // The hit, as bigPainter lays it: the shape of the body and of the weapon in the pulse's colour (./plan.ts,
+    // hitPulseRgb: the data's `HitFlash_rgb`), each made at the draw from
     // its own frame (shape.ts); under `reduced` the bodies' tint for the tint's own time; under `off` nothing.
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
       const shown = hit === 'white' || (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks));
-      if (shown) for (const p of lays) layShape(sink, frames, body.part, p.name, p.f, (g) => [g.wL * scale * item.facing, g.hL * scale * p.tall], p.x, p.y, p.rot, hit === 'tint' ? tint.rgb : WHITE, hit === 'tint' ? alpha * tint.alpha : alpha);
+      if (shown) for (const p of lays) layShape(sink, frames, body.part, p.name, p.f, (g) => [g.wL * scale * item.facing, g.hL * scale * p.tall], p.x, p.y, p.rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
     }
     // A stunned body tells the box of the key it stands in (ice.ts, noteBody), as bigPainter does: the body's own key.
     if ((item.flags & FLAG.stunned) !== 0) {

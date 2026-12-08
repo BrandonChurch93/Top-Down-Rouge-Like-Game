@@ -25,6 +25,7 @@ import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { isWallFoot } from '../../../src/scenes/level/wall-foot';
 import { SceneModel } from '../../../src/scenes/level/model';
 import showcase from '../../../config/showcase.json';
+import { modelLessEdges } from './less-edges';
 import { aspectOf } from './run';
 
 /** The limit of a test of this file, in milliseconds: it reads no pack and rides no loop (the lead's rule of Dec 4, 2026, 1:22 AM MT). */
@@ -79,7 +80,7 @@ function bed(window: string, zoom: number, open = false): Bed {
   state.boss = null;
   const bounds: Bounds = { x0: open ? null : v.x - v.w / 4, y0: v.y - v.h / 4, x1: open ? null : v.x + v.w / 4, y1: v.y + v.h / 4 };
   state.field.bounds = bounds;
-  const model = new SceneModel();
+  const model = modelLessEdges();
   return {
     state, bounds, events: dev.events,
     list: () => {
@@ -263,7 +264,7 @@ describe('the pale line of a mark at a map\'s wall: the line\'s item carries the
 
       const off = bed(window, ZOOM_NONE);
       const id = mark(off.state, { kind: 'circle', x: p.x, y: p.y, r: STRETCH });
-      const model = new SceneModel();
+      const model = modelLessEdges();
       model.markLine = false;
       model.tick(off.state, []);
       const plain = model.list(off.state, 0);

@@ -10,7 +10,7 @@ import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { BODIES, GIANT_BOAR_PART, LINES, WAITING, bigPainter, giantBody, installBig } from '../../../../src/world/bodies/big/index';
 import { bigPoseAt } from '../../../../src/world/bodies/big/big';
-import { codeMotionOfBig } from '../../../../src/world/bodies/big/plan';
+import { codeMotionOfBig, hitPulseRgb } from '../../../../src/world/bodies/big/plan';
 
 /**
  * The time a test that reads a carried file may take (the lead's rule of Dec 4, 2026, 1:22 AM MT: such a test names
@@ -110,8 +110,9 @@ describe('the painter of a big painted body', () => {
       bigPainter(body, every)(item({ flags, ...more }), { ...s.sink, flashing } as WorldSink);
       return s.laid.find((l) => l.frame.startsWith(`${P}/flash-`));
     };
-    expect(hitOf(undefined, FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
-    expect(hitOf('on', FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
+    // the pulse's colour is the data's (addendum 047, `HitFlash_rgb`), read by the big bodies' one reader
+    expect(hitOf(undefined, FLAG.flash)).toMatchObject({ tint: hitPulseRgb(), alpha: 1 });
+    expect(hitOf('on', FLAG.flash)).toMatchObject({ tint: hitPulseRgb(), alpha: 1 });
     // the tint is the bodies' own (src/world/bodies/plan.ts, reducedHitTint): its colour and its strength are held
     // there and by the bodies' own tests, and this painter lays whatever it gives (the lead's ruling of Dec 4, 2026,
     // 6:12 AM MT changes them; the bodies' painter's mail of 6:22 AM MT)
@@ -136,8 +137,8 @@ describe('the painter of a big painted body', () => {
     expect(hitAt('reduced', T + tint.ticks)).toBeUndefined();
     expect(hitAt('reduced', T + tint.ticks + 1)).toBeUndefined();
     // the white shape stands as long as the scene's flag does
-    expect(hitAt('on', T + tint.ticks + 1)).toMatchObject({ tint: 0xffffff });
-    expect(hitAt(undefined, T + tint.ticks + 1)).toMatchObject({ tint: 0xffffff });
+    expect(hitAt('on', T + tint.ticks + 1)).toMatchObject({ tint: hitPulseRgb() });
+    expect(hitAt(undefined, T + tint.ticks + 1)).toMatchObject({ tint: hitPulseRgb() });
   });
 
   it('lays no ice itself and tells a stunned body\'s box, so that the scene\'s frozen item lays the ice round the body as drawn', () => {
@@ -237,7 +238,8 @@ describe('the two doors of the big bodies', () => {
       ['la1', 'enemy_la1_brigand_quarrelmaster', 'boss'], ['la1', 'enemy_la1_powder_badger', 'boss'],
       ['la1', 'enemy_la1_skull_banner_warchief', 'boss'], ['la1', 'enemy_la1_skull_banner_warchief', 'part'],
       ['la1', 'enemy_la1_fox_plunder_rider', 'boss'],
-      ['la7', 'enemy_la7_giant_redcap_cutthroat', 'giant'], ['la7', 'enemy_la7_giant_gloam_hound', 'giant'], ['la7', 'enemy_la7_giant_blackthorn_knight', 'giant']]);
+      ['la7', 'enemy_la7_giant_redcap_cutthroat', 'giant'], ['la7', 'enemy_la7_giant_gloam_hound', 'giant'], ['la7', 'enemy_la7_giant_blackthorn_knight', 'giant'],
+      ['la8', 'enemy_la8_giant_marble_acolyte', 'giant'], ['la8', 'enemy_la8_giant_brazen_eye_wheel', 'giant'], ['la8', 'enemy_la8_giant_dawn_lancer', 'giant']]);
     for (const line of LINES) expect(typeof line.painter(every)).toBe('function');
   });
   it('names to the game every line but those that wait for their pack, each with its reason', () => {

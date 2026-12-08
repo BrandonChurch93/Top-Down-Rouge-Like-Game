@@ -3,8 +3,9 @@
 // EN3's giant), the Giant Briar Thrall of land 2 (game-plan/boss-cards/LA2-blackwood-weald.md l.184 to l.192) and
 // the Giant Bog Drowned of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.187 to l.191), the Giant Sand
 // Skitterer of land 4 (game-plan/boss-cards/LA4-scorched-wastes.md l.201 to l.217) and the Giant Frost Draugr of
-// land 5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.170 to l.182) and the Giant Redcap Cutthroat of land 7
-// (game-plan/boss-cards/LA7-gloaming-glade.md l.204 to l.215).
+// land 5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.170 to l.182), the Giant Redcap Cutthroat of land 7
+// (game-plan/boss-cards/LA7-gloaming-glade.md l.204 to l.215) and the Giant Marble Acolyte of land 8
+// (game-plan/boss-cards/LA8-dawnreach-terrace.md l.209 to l.221).
 // Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
 import { stepHz } from '../plan';
 import type { BigClips } from './big';
@@ -21,6 +22,7 @@ export const GIANT_DROWNED_PART: PartName = 'body-la3-giant-bog-drowned';
 export const GIANT_SKITTERER_PART: PartName = 'body-la4-giant-sand-skitterer';
 export const GIANT_DRAUGR_PART: PartName = 'body-la5-giant-frost-draugr';
 export const GIANT_REDCAP_PART: PartName = 'body-la7-giant-redcap-cutthroat';
+export const GIANT_ACOLYTE_PART: PartName = 'body-la8-giant-marble-acolyte';
 
 /** The names the boss module gives a giant's two attacks (src/sim/boss/index.ts, AttackName). */
 const HOOK = 'hook';

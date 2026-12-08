@@ -34,12 +34,13 @@ export interface BreakerNow {
 /**
  * A straight strip of floor a Quake Stomp's band is left unfilled in (BreakerSeams.shelter): it lies along
  * `dir` (radians, atan2(y, x)) from the Breaker's middle, `halfL` wide on each side of that line, from
- * `fromL` from the Breaker's middle outward to the ring's wall.
+ * `fromL` from the Breaker's middle outward to `toL` from it, the ring's wall on that line.
  */
 export type BreakerLee = {
   dir: number;
   halfL: number;
   fromL: number;
+  toL: number;
 };
 
 /** The moments at which the frame asks a Breaker's signature. */
@@ -110,7 +111,7 @@ export interface BreakerSeams {
    * Asked as the tell of a Quake Stomp begins, its gap set and checked as the kit sets it (LR29) and its
    * mark not yet laid. An answer is a strip of floor the band is left unfilled in, from the tell's first
    * tick and through the strike (LA7 l.53 "left unfilled behind it, in a strip"): the frame lays the band
-   * in pieces round it. `reaches` answers whether a knight steered straight at a place gets his middle
+   * as one mark with the strip as its hole (the contract's 3C, HoledShape). `reaches` answers whether a knight steered straight at a place gets his middle
    * within `near` of it in the tell less boss_reach_margin_s, the solids and the Breaker's body sliding him
    * and the ring's wall holding him, as the way-out check rides him. Null: the kit's band, whole.
    */

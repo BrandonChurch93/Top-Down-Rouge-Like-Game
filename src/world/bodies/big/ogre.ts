@@ -55,7 +55,7 @@ function chargeStrike(keys: number, lengthL: number, paceLs: number, edgeL: numb
 }
 
 /**
- * The Wrong Foot's keys over the time the Ogre is open (the card, l.38: "1, a fast shuffle step ...; 2, a second
+ * The Wrong Foot's keys over the time the Ogre is open (the card, l.41: "1, a fast shuffle step ...; 2, a second
  * step ...; 3, the boots cross and it lurches ...; 4, down on one knee ..., held and breathing as the opening
  * pose; 5, it pushes up on the club (the opening ends)").
  * PICK (the line orders the keys and times none): each key but the held one stands `boss_flinch_s`, the plan's
@@ -67,6 +67,28 @@ function wrongFoot(keys: number, openTicks: number, quick: number): Clip {
   if (keys < 3 || quick * (keys - 1) >= openTicks) return even(keys, openTicks);
   const starts = Array.from({ length: keys }, (_, k) => (k < keys - 1 ? quick * k : openTicks - quick));
   return { name: 'hit', starts, ticks: openTicks, loop: false };
+}
+
+/**
+ * The Wall Stun's keys over the stun (the card, game-plan/boss-cards/LA1-borderland-keep.md l.42: "Wall Stun key
+ * poses: 1, impact recoil, club bouncing off the stakes and splinters flying; 2, reeling back, helm askew; 3, dazed
+ * sway, eyes unfocused, three small birds of dust circling the helm; 4, shakes its head and lifts the club (the
+ * stun ends)").
+ * WHY (O1899, the mapper's row of Dec 6, 2026: the Wall Stun cannot be told from his standing): the four keys
+ * split the stun evenly, and the first (the club flung up) and the last (the club back on the shoulder) each
+ * stood a quarter of it: half of the stun he was drawn with the club up, near his standing.
+ * RULED (the lead, Dec 6, 2026, 11:45 PM MT): "key 1 (the impact recoil) and key 4 (shakes its head and lifts the
+ * club) each as short as a key of his flinch, keys 2 and 3 share the rest of the stun; the shares are a pick of
+ * the build, logged as such, no number of the plan."
+ * PICK (the line orders the keys and times none): the first and the last key each stand `quick`, one key of his
+ * flinch (the flinch's length over its keys); the keys between share what is left evenly. A stun too short for
+ * that, or a part with fewer than three keys, splits evenly. To undo: `even(keys, stunTicks)`.
+ */
+function wallStun(keys: number, stunTicks: number, quick: number): Clip {
+  if (keys < 3 || quick * 2 >= stunTicks) return even(keys, stunTicks);
+  const each = (stunTicks - 2 * quick) / (keys - 2);
+  const starts = Array.from({ length: keys }, (_, k) => (k === 0 ? 0 : k === keys - 1 ? stunTicks - quick : quick + each * (k - 1)));
+  return { ...even(keys, stunTicks), starts };
 }
 
 /** A Breaker's body of a part: the clips of its keys on the times of the kit of its land. */
@@ -88,8 +110,8 @@ export function ogreBody(part: PartName = OGRE_PART): BigBody {
     deathKeys: n('death'),
     attacks: [charge, cardAttack(SMASH, 'smash', b.smash, n, times), cardAttack(QUAKE, 'quake', b.quake, n, times)],
     own: {
-      // PICK (the card, l.39, orders the Wall Stun's four keys and times none): they split the stun evenly.
-      [WALL_STUN]: { prefix: 'wallstun', clip: even(n('wallstun'), ticksOf(b.wallStunS)) },
+      // the card, l.42, orders the Wall Stun's four keys and times none: wallStun, above
+      [WALL_STUN]: { prefix: 'wallstun', clip: wallStun(n('wallstun'), ticksOf(b.wallStunS), times.flinch / n('flinch')) },
       [WRONG_FOOT]: { prefix: 'wrongfoot', clip: wrongFoot(n('wrongfoot'), ticksOf(settingNumber('ogre.wrongfoot_open_s')), ticksOf(settingNumber('boss_flinch_s'))) },
     },
     times,

@@ -20,6 +20,7 @@ import { bind } from '../../../src/ui/binders/level_up';
 import { LINES } from '../../../src/ui/binders/stable';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { LINE_HEIGHT, needOf, widths } from '../../../src/ui/own-words';
+import { inkAir, kitInset } from '../../../src/ui/sheet-inset';
 import { nameOf, words } from '../../../src/ui/words';
 import { makeCore, toHand } from '../../app/helpers';
 import { carried, FAMILIES, G2_READS_FILES_MS, importsOf, laps, said } from './g2-kit';
@@ -29,7 +30,7 @@ const HAND = 'level_up';
 const MOMENT = 'hand_standard';
 /** The file of the drawing, and what it may read: the rules' door, the plan's lines, the words, the measure. */
 const FILE = 'src/ui/binders/hand-detail.ts';
-const MAY_READ = ['../../sim/cards/told', '../../sim/weapons/recipes', '../bind', '../card-lines', '../own-words', '../words'];
+const MAY_READ = ['../../sim/cards/told', '../../sim/weapons/recipes', '../bind', '../card-lines', '../own-words', '../sheet-inset', '../words'];
 /** The page behind a hand: the layer that dims it lies over the whole of it. */
 const PAGE = 'dim layer';
 const NONE = 0;
@@ -220,9 +221,11 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
           // title, the figures of the ride) lies under it.
           const hides = (a: number, b: number): string[] => under.filter((t) => t.line === true && t.top < b - DUST && a < t.foot - DUST).map((t) => t.name);
           expect([at, hides(top, foot)]).toEqual([at, []]);
-          // As tall as its lines: the air over the first is the air under the last.
-          const lines = shownKids(sheet!);
-          const need = Math.max(...lines.map((el) => el.box![Y]! + el.box![H]!)) + Math.min(...lines.map((el) => el.box![Y]!));
+          // As tall as its words ask: the first capitals and the last baseline at the inset of the kit (the lead's
+          // ruling of Dec 7, 2026, 3:22 AM MT on the sixth reader's table 28, row 3g; changed by G3 with G2's yes).
+          const lines = shownKids(sheet!).sort((a, b) => a.box![Y]! - b.box![Y]!);
+          const inked = lines[lines.length - ONE]!.box![Y]! + lines[lines.length - ONE]!.box![H]! - inkAir(lines[lines.length - ONE]!, h.of.file).under - (lines[NONE]!.box![Y]! + inkAir(lines[NONE]!, h.of.file).over);
+          const need = Math.ceil((inked + kitInset(sheet!, h.of.file) * (ONE + ONE)) * (ONE + ONE) - DUST) / (ONE + ONE);
           const tall = Math.max(need, own.foot - own.top);
           const from = Math.max(h.page[Y]!, Math.min(own.top, h.page[Y]! + h.page[H]! - tall));
           if (cuts(from).length === NONE && cuts(from + tall).length === NONE && hides(from, from + tall).length === NONE) {

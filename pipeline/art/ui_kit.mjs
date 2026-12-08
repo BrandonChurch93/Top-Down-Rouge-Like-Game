@@ -392,6 +392,13 @@ export const LAID_BY_CODE = {
   // these two screens wait for them, so their pictures are held `over` (see HOLDS). A row an element of the kit's
   // binds: tests/world/kit/ui_kit.element_marks.test.ts holds this list to the register's rows and the binder's screens.
   ...Object.fromEntries(['blight', 'fire', 'frost', 'holy', 'steel', 'storm'].map((line) => [`icon.element.${line}`, { screens: ['victory', 'defeat'], by: 'src/ui/binders/results.ts bindResults; the lead\'s ruling of Dec 6, 2026, 7:25 AM MT (a)' }])),
+  // KIT 101 (the pictures: KIT 99): the treasure show's four working pieces, NOT APPROVED: a single coin face on and edge on,
+  // one ray of light, the chest half open (the lead's row of Dec 6, 2026, 10:49 PM MT; his ruling of 11:15 PM MT: "the four
+  // rows enter the register and the pack ... red first, cut once to the widest draw"). No carried layout names one: the
+  // chest's show lays them by code from the lists the second screens helper's drawer gives (his word of 10:57 PM MT: "the
+  // register's piece by name is what he reads, no plain path"). Each is a part, not an icon (`what`): no glyph of the compose
+  // tool stands for one. tests/world/kit/ui_kit.treasure.test.ts holds the rows.
+  ...Object.fromEntries(['coin.face.not_approved', 'coin.edge.not_approved', 'light.ray.not_approved', 'chest.front.half.not_approved'].map((name) => [name, { screens: ['chest'], what: 'part', by: 'the chest\'s treasure show, laid by code from the lists of the second screens helper\'s drawer; the lead\'s row of Dec 6, 2026, 10:49 PM MT, and his ruling of 11:15 PM MT' }])),
 };
 /**
  * THE ROOMS OF THE WORDS LAID ON A PLATE (KIT 47; the lead's order of Dec 5, 2026, 7:55 PM MT: "its record names

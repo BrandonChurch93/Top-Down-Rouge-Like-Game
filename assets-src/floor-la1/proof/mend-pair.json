@@ -1,0 +1,1223 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_mend.py",
+ "tree": "9e31e6ec56e363b27a06fbdf10b95fa7d41dc8c2",
+ "before": "d76bc4f5fa369c3bba11f42389b0def180772ee1",
+ "drawn_by": "tests/world/floors/floor_pixels.py, draw: not the game's own still",
+ "much_of_255": 15,
+ "layouts": {
+  "wide-corner-high": {
+   "window": "wide",
+   "px": [
+    1920,
+    1080
+   ],
+   "px_to_one_L": 80,
+   "px_that_differ_of_100": 53.71,
+   "by_more_than_much_of_100": 16.08,
+   "largest_step_of_255": 149,
+   "the_base_alone": "px for px the same",
+   "things_before": 272,
+   "things_after": 276,
+   "the_same_thing_within_one_L": 270,
+   "of_before_not_found": 2,
+   "new_after": 6,
+   "moved_L": {
+    "half_of_them_no_more_than": 0.009,
+    "most": 0.035
+   },
+   "sides_now_as_a_share_of_before": {
+    "flowers": {
+     "wide": [
+      0.966,
+      0.968
+     ],
+     "high": [
+      0.957,
+      0.959
+     ],
+     "things": 20
+    },
+    "paving": {
+     "wide": [
+      0.952,
+      0.967
+     ],
+     "high": [
+      0.941,
+      0.956
+     ],
+     "things": 2
+    },
+    "paving_a": {
+     "wide": [
+      0.958,
+      0.958
+     ],
+     "high": [
+      0.954,
+      0.954
+     ],
+     "things": 86
+    },
+    "paving_b": {
+     "wide": [
+      0.963,
+      0.963
+     ],
+     "high": [
+      0.951,
+      0.951
+     ],
+     "things": 15
+    },
+    "paving_c": {
+     "wide": [
+      0.967,
+      0.967
+     ],
+     "high": [
+      0.956,
+      0.956
+     ],
+     "things": 24
+    },
+    "paving_d": {
+     "wide": [
+      0.955,
+      0.955
+     ],
+     "high": [
+      0.948,
+      0.948
+     ],
+     "things": 24
+    },
+    "paving_e": {
+     "wide": [
+      0.952,
+      0.952
+     ],
+     "high": [
+      0.941,
+      0.941
+     ],
+     "things": 8
+    },
+    "stones": {
+     "wide": [
+      0.962,
+      0.968
+     ],
+     "high": [
+      0.943,
+      0.971
+     ],
+     "things": 12
+    },
+    "wear": {
+     "wide": [
+      0.936,
+      0.99
+     ],
+     "high": [
+      0.987,
+      0.995
+     ],
+     "things": 79
+    }
+   }
+  },
+  "wide-corner-medium": {
+   "window": "wide",
+   "px": [
+    1920,
+    1080
+   ],
+   "px_to_one_L": 80,
+   "px_that_differ_of_100": 39.0,
+   "by_more_than_much_of_100": 10.94,
+   "largest_step_of_255": 148,
+   "the_base_alone": "px for px the same",
+   "things_before": 143,
+   "things_after": 147,
+   "the_same_thing_within_one_L": 141,
+   "of_before_not_found": 2,
+   "new_after": 6,
+   "moved_L": {
+    "half_of_them_no_more_than": 0.009,
+    "most": 0.035
+   },
+   "sides_now_as_a_share_of_before": {
+    "flowers": {
+     "wide": [
+      0.966,
+      0.968
+     ],
+     "high": [
+      0.957,
+      0.959
+     ],
+     "things": 9
+    },
+    "paving": {
+     "wide": [
+      0.952,
+      0.967
+     ],
+     "high": [
+      0.941,
+      0.956
+     ],
+     "things": 2
+    },
+    "paving_a": {
+     "wide": [
+      0.958,
+      0.958
+     ],
+     "high": [
+      0.954,
+      0.954
+     ],
+     "things": 46
+    },
+    "paving_c": {
+     "wide": [
+      0.967,
+      0.967
+     ],
+     "high": [
+      0.956,
+      0.956
+     ],
+     "things": 18
+    },
+    "paving_d": {
+     "wide": [
+      0.955,
+      0.955
+     ],
+     "high": [
+      0.948,
+      0.948
+     ],
+     "things": 13
+    },
+    "paving_e": {
+     "wide": [
+      0.952,
+      0.952
+     ],
+     "high": [
+      0.941,
+      0.941
+     ],
+     "things": 5
+    },
+    "stones": {
+     "wide": [
+      0.962,
+      0.964
+     ],
+     "high": [
+      0.943,
+      0.962
+     ],
+     "things": 3
+    },
+    "wear": {
+     "wide": [
+      0.936,
+      0.99
+     ],
+     "high": [
+      0.987,
+      0.995
+     ],
+     "things": 45
+    }
+   }
+  },
+  "wide-corner-low": {
+   "window": "wide",
+   "px": [
+    1920,
+    1080
+   ],
+   "px_to_one_L": 80,
+   "px_that_differ_of_100": 19.14,
+   "by_more_than_much_of_100": 6.28,
+   "largest_step_of_255": 141,
+   "the_base_alone": "px for px the same",
+   "things_before": 81,
+   "things_after": 81,
+   "the_same_thing_within_one_L": 81,
+   "of_before_not_found": 0,
+   "new_after": 0,
+   "moved_L": {
+    "half_of_them_no_more_than": 0.012,
+    "most": 0.034
+   },
+   "sides_now_as_a_share_of_before": {
+    "flowers": {
+     "wide": [
+      0.966,
+      0.968
+     ],
+     "high": [
+      0.957,
+      0.959
+     ],
+     "things": 6
+    },
+    "paving": {
+     "wide": [
+      0.952,
+      0.967
+     ],
+     "high": [
+      0.941,
+      0.956
+     ],
+     "things": 2
+    },
+    "paving_a": {
+     "wide": [
+      0.958,
+      0.958
+     ],
+     "high": [
+      0.954,
+      0.954
+     ],
+     "things": 32
+    },
+    "paving_c": {
+     "wide": [
+      0.967,
+      0.967
+     ],
+     "high": [
+      0.956,
+      0.956
+     ],
+     "things": 12
+    },
+    "paving_d": {
+     "wide": [
+      0.955,
+      0.955
+     ],
+     "high": [
+      0.948,
+      0.948
+     ],
+     "things": 5
+    },
+    "paving_e": {
+     "wide": [
+      0.952,
+      0.952
+     ],
+     "high": [
+      0.941,
+      0.941
+     ],
+     "things": 3
+    },
+    "stones": {
+     "wide": [
+      0.964,
+      0.964
+     ],
+     "high": [
+      0.962,
+      0.962
+     ],
+     "things": 1
+    },
+    "wear": {
+     "wide": [
+      0.936,
+      0.99
+     ],
+     "high": [
+      0.988,
+      0.995
+     ],
+     "things": 20
+    }
+   }
+  },
+  "wide-far-high": {
+   "window": "wide",
+   "px": [
+    1920,
+    1080
+   ],
+   "px_to_one_L": 80,
+   "px_that_differ_of_100": 56.51,
+   "by_more_than_much_of_100": 18.85,
+   "largest_step_of_255": 168,
+   "the_base_alone": "px for px the same",
+   "things_before": 329,
+   "things_after": 336,
+   "the_same_thing_within_one_L": 327,
+   "of_before_not_found": 2,
+   "new_after": 9,
+   "moved_L": {
+    "half_of_them_no_more_than": 0.01,
+    "most": 0.035
+   },
+   "sides_now_as_a_share_of_before": {
+    "flowers": {
+     "wide": [
+      0.966,
+      0.968
+     ],
+     "high": [
+      0.957,
+      0.959
+     ],
+     "things": 17
+    },
+    "paving": {
+     "wide": [
+      0.955,
+      0.963
+     ],
+     "high": [
+      0.948,
+      0.954
+     ],
+     "things": 3
+    },
+    "paving_a": {
+     "wide": [
+      0.958,
+      0.958
+     ],
+     "high": [
+      0.954,
+      0.954
+     ],
+     "things": 115
+    },
+    "paving_b": {
+     "wide": [
+      0.963,
+      0.963
+     ],
+     "high": [
+      0.951,
+      0.951
+     ],
+     "things": 23
+    },
+    "paving_c": {
+     "wide": [
+      0.967,
+      0.967
+     ],
+     "high": [
+      0.956,
+      0.956
+     ],
+     "things": 42
+    },
+    "paving_d": {
+     "wide": [
+      0.955,
+      0.955
+     ],
+     "high": [
+      0.948,
+      0.948
+     ],
+     "things": 29
+    },
+    "paving_e": {
+     "wide": [
+      0.952,
+      0.952
+     ],
+     "high": [
+      0.941,
+      0.941
+     ],
+     "things": 3
+    },
+    "stones": {
+     "wide": [
+      0.962,
+      0.968
+     ],
+     "high": [
+      0.943,
+      0.971
+     ],
+     "things": 10
+    },
+    "wear": {
+     "wide": [
+      0.936,
+      0.99
+     ],
+     "high": [
+      0.987,
+      0.995
+     ],
+     "things": 85
+    }
+   }
+  },
+  "ipad-corner-high": {
+   "window": "ipad",
+   "px": [
+    2048,
+    1536
+   ],
+   "px_to_one_L": 98.534446,
+   "px_that_differ_of_100": 54.98,
+   "by_more_than_much_of_100": 16.32,
+   "largest_step_of_255": 164,
+   "the_base_alone": "px for px the same",
+   "things_before": 272,
+   "things_after": 268,
+   "the_same_thing_within_one_L": 268,
+   "of_before_not_found": 4,
+   "new_after": 0,
+   "moved_L": {
+    "half_of_them_no_more_than": 0.009,
+    "most": 0.035
+   },
+   "sides_now_as_a_share_of_before": {
+    "flowers": {
+     "wide": [
+      0.966,
+      0.968
+     ],
+     "high": [
+      0.957,
+      0.959
+     ],
+     "things": 22
+    },
+    "paving": {
+     "wide": [
+      0.952,
+      0.967
+     ],
+     "high": [
+      0.941,
+      0.956
+     ],
+     "things": 2
+    },
+    "paving_a": {
+     "wide": [
+      0.958,
+      0.958
+     ],
+     "high": [
+      0.954,
+      0.954
+     ],
+     "things": 88
+    },
+    "paving_b": {
+     "wide": [
+      0.963,
+      0.963
+     ],
+     "high": [
+      0.951,
+      0.951
+     ],
+     "things": 12
+    },
+    "paving_c": {
+     "wide": [
+      0.967,
+      0.967
+     ],
+     "high": [
+      0.956,
+      0.956
+     ],
+     "things": 22
+    },
+    "paving_d": {
+     "wide": [
+      0.955,
+      0.955
+     ],
+     "high": [
+      0.948,
+      0.948
+     ],
+     "things": 25
+    },
+    "paving_e": {
+     "wide": [
+      0.952,
+      0.952
+     ],
+     "high": [
+      0.941,
+      0.941
+     ],
+     "things": 5
+    },
+    "stones": {
+     "wide": [
+      0.962,
+      0.968
+     ],
+     "high": [
+      0.943,
+      0.971
+     ],
+     "things": 12
+    },
+    "wear": {
+     "wide": [
+      0.936,
+      0.99
+     ],
+     "high": [
+      0.987,
+      0.995
+     ],
+     "things": 80
+    }
+   }
+  },
+  "ipad-far-high": {
+   "window": "ipad",
+   "px": [
+    2048,
+    1536
+   ],
+   "px_to_one_L": 98.534446,
+   "px_that_differ_of_100": 57.11,
+   "by_more_than_much_of_100": 19.39,
+   "largest_step_of_255": 165,
+   "the_base_alone": "px for px the same",
+   "things_before": 320,
+   "things_after": 327,
+   "the_same_thing_within_one_L": 318,
+   "of_before_not_found": 2,
+   "new_after": 9,
+   "moved_L": {
+    "half_of_them_no_more_than": 0.01,
+    "most": 0.035
+   },
+   "sides_now_as_a_share_of_before": {
+    "flowers": {
+     "wide": [
+      0.966,
+      0.968
+     ],
+     "high": [
+      0.957,
+      0.959
+     ],
+     "things": 16
+    },
+    "paving": {
+     "wide": [
+      0.955,
+      0.963
+     ],
+     "high": [
+      0.948,
+      0.954
+     ],
+     "things": 3
+    },
+    "paving_a": {
+     "wide": [
+      0.958,
+      0.958
+     ],
+     "high": [
+      0.954,
+      0.954
+     ],
+     "things": 100
+    },
+    "paving_b": {
+     "wide": [
+      0.963,
+      0.963
+     ],
+     "high": [
+      0.951,
+      0.951
+     ],
+     "things": 23
+    },
+    "paving_c": {
+     "wide": [
+      0.967,
+      0.967
+     ],
+     "high": [
+      0.956,
+      0.956
+     ],
+     "things": 45
+    },
+    "paving_d": {
+     "wide": [
+      0.955,
+      0.955
+     ],
+     "high": [
+      0.948,
+      0.948
+     ],
+     "things": 34
+    },
+    "paving_e": {
+     "wide": [
+      0.952,
+      0.952
+     ],
+     "high": [
+      0.941,
+      0.941
+     ],
+     "things": 5
+    },
+    "stones": {
+     "wide": [
+      0.962,
+      0.968
+     ],
+     "high": [
+      0.943,
+      0.971
+     ],
+     "things": 10
+    },
+    "wear": {
+     "wide": [
+      0.936,
+      0.99
+     ],
+     "high": [
+      0.987,
+      0.995
+     ],
+     "things": 82
+    }
+   }
+  },
+  "phoneUpright-corner-high": {
+   "window": "phoneUpright",
+   "px": [
+    1179,
+    2556
+   ],
+   "px_to_one_L": 96.441692,
+   "px_that_differ_of_100": 52.57,
+   "by_more_than_much_of_100": 16.62,
+   "largest_step_of_255": 155,
+   "the_base_alone": "px for px the same",
+   "things_before": 265,
+   "things_after": 263,
+   "the_same_thing_within_one_L": 263,
+   "of_before_not_found": 2,
+   "new_after": 0,
+   "moved_L": {
+    "half_of_them_no_more_than": 0.009,
+    "most": 0.034
+   },
+   "sides_now_as_a_share_of_before": {
+    "flowers": {
+     "wide": [
+      0.966,
+      0.968
+     ],
+     "high": [
+      0.957,
+      0.959
+     ],
+     "things": 18
+    },
+    "paving": {
+     "wide": [
+      0.952,
+      0.967
+     ],
+     "high": [
+      0.941,
+      0.956
+     ],
+     "things": 3
+    },
+    "paving_a": {
+     "wide": [
+      0.958,
+      0.958
+     ],
+     "high": [
+      0.954,
+      0.954
+     ],
+     "things": 107
+    },
+    "paving_b": {
+     "wide": [
+      0.963,
+      0.963
+     ],
+     "high": [
+      0.951,
+      0.951
+     ],
+     "things": 19
+    },
+    "paving_c": {
+     "wide": [
+      0.967,
+      0.967
+     ],
+     "high": [
+      0.956,
+      0.956
+     ],
+     "things": 13
+    },
+    "paving_d": {
+     "wide": [
+      0.955,
+      0.955
+     ],
+     "high": [
+      0.948,
+      0.948
+     ],
+     "things": 7
+    },
+    "paving_e": {
+     "wide": [
+      0.952,
+      0.952
+     ],
+     "high": [
+      0.941,
+      0.941
+     ],
+     "things": 3
+    },
+    "stones": {
+     "wide": [
+      0.962,
+      0.968
+     ],
+     "high": [
+      0.943,
+      0.971
+     ],
+     "things": 11
+    },
+    "wear": {
+     "wide": [
+      0.936,
+      0.99
+     ],
+     "high": [
+      0.987,
+      0.995
+     ],
+     "things": 82
+    }
+   }
+  },
+  "phoneUpright-far-high": {
+   "window": "phoneUpright",
+   "px": [
+    1179,
+    2556
+   ],
+   "px_to_one_L": 96.441692,
+   "px_that_differ_of_100": 52.58,
+   "by_more_than_much_of_100": 18.65,
+   "largest_step_of_255": 155,
+   "the_base_alone": "px for px the same",
+   "things_before": 311,
+   "things_after": 312,
+   "the_same_thing_within_one_L": 310,
+   "of_before_not_found": 1,
+   "new_after": 2,
+   "moved_L": {
+    "half_of_them_no_more_than": 0.01,
+    "most": 0.035
+   },
+   "sides_now_as_a_share_of_before": {
+    "flowers": {
+     "wide": [
+      0.966,
+      0.968
+     ],
+     "high": [
+      0.957,
+      0.959
+     ],
+     "things": 14
+    },
+    "paving": {
+     "wide": [
+      0.952,
+      0.955
+     ],
+     "high": [
+      0.941,
+      0.948
+     ],
+     "things": 2
+    },
+    "paving_a": {
+     "wide": [
+      0.958,
+      0.958
+     ],
+     "high": [
+      0.954,
+      0.954
+     ],
+     "things": 100
+    },
+    "paving_b": {
+     "wide": [
+      0.963,
+      0.963
+     ],
+     "high": [
+      0.951,
+      0.951
+     ],
+     "things": 29
+    },
+    "paving_c": {
+     "wide": [
+      0.967,
+      0.967
+     ],
+     "high": [
+      0.956,
+      0.956
+     ],
+     "things": 37
+    },
+    "paving_d": {
+     "wide": [
+      0.955,
+      0.955
+     ],
+     "high": [
+      0.948,
+      0.948
+     ],
+     "things": 27
+    },
+    "paving_e": {
+     "wide": [
+      0.952,
+      0.952
+     ],
+     "high": [
+      0.941,
+      0.941
+     ],
+     "things": 8
+    },
+    "stones": {
+     "wide": [
+      0.962,
+      0.968
+     ],
+     "high": [
+      0.943,
+      0.971
+     ],
+     "things": 11
+    },
+    "wear": {
+     "wide": [
+      0.936,
+      0.99
+     ],
+     "high": [
+      0.987,
+      0.995
+     ],
+     "things": 82
+    }
+   }
+  },
+  "phoneSideways-corner-high": {
+   "window": "phoneSideways",
+   "px": [
+    2556,
+    1179
+   ],
+   "px_to_one_L": 96.441692,
+   "px_that_differ_of_100": 51.81,
+   "by_more_than_much_of_100": 15.83,
+   "largest_step_of_255": 175,
+   "the_base_alone": "px for px the same",
+   "things_before": 265,
+   "things_after": 271,
+   "the_same_thing_within_one_L": 265,
+   "of_before_not_found": 0,
+   "new_after": 6,
+   "moved_L": {
+    "half_of_them_no_more_than": 0.009,
+    "most": 0.035
+   },
+   "sides_now_as_a_share_of_before": {
+    "flowers": {
+     "wide": [
+      0.966,
+      0.968
+     ],
+     "high": [
+      0.957,
+      0.959
+     ],
+     "things": 22
+    },
+    "paving": {
+     "wide": [
+      0.952,
+      0.952
+     ],
+     "high": [
+      0.941,
+      0.941
+     ],
+     "things": 1
+    },
+    "paving_a": {
+     "wide": [
+      0.958,
+      0.958
+     ],
+     "high": [
+      0.954,
+      0.954
+     ],
+     "things": 92
+    },
+    "paving_b": {
+     "wide": [
+      0.963,
+      0.963
+     ],
+     "high": [
+      0.951,
+      0.951
+     ],
+     "things": 15
+    },
+    "paving_c": {
+     "wide": [
+      0.967,
+      0.967
+     ],
+     "high": [
+      0.956,
+      0.956
+     ],
+     "things": 24
+    },
+    "paving_d": {
+     "wide": [
+      0.955,
+      0.955
+     ],
+     "high": [
+      0.948,
+      0.948
+     ],
+     "things": 20
+    },
+    "paving_e": {
+     "wide": [
+      0.952,
+      0.952
+     ],
+     "high": [
+      0.941,
+      0.941
+     ],
+     "things": 5
+    },
+    "stones": {
+     "wide": [
+      0.962,
+      0.968
+     ],
+     "high": [
+      0.943,
+      0.971
+     ],
+     "things": 10
+    },
+    "wear": {
+     "wide": [
+      0.936,
+      0.99
+     ],
+     "high": [
+      0.987,
+      0.995
+     ],
+     "things": 76
+    }
+   }
+  },
+  "phoneSideways-far-high": {
+   "window": "phoneSideways",
+   "px": [
+    2556,
+    1179
+   ],
+   "px_to_one_L": 96.441692,
+   "px_that_differ_of_100": 55.52,
+   "by_more_than_much_of_100": 18.42,
+   "largest_step_of_255": 168,
+   "the_base_alone": "px for px the same",
+   "things_before": 324,
+   "things_after": 332,
+   "the_same_thing_within_one_L": 320,
+   "of_before_not_found": 4,
+   "new_after": 12,
+   "moved_L": {
+    "half_of_them_no_more_than": 0.01,
+    "most": 0.035
+   },
+   "sides_now_as_a_share_of_before": {
+    "flowers": {
+     "wide": [
+      0.966,
+      0.968
+     ],
+     "high": [
+      0.957,
+      0.959
+     ],
+     "things": 18
+    },
+    "paving": {
+     "wide": [
+      0.955,
+      0.963
+     ],
+     "high": [
+      0.948,
+      0.954
+     ],
+     "things": 3
+    },
+    "paving_a": {
+     "wide": [
+      0.958,
+      0.958
+     ],
+     "high": [
+      0.954,
+      0.954
+     ],
+     "things": 121
+    },
+    "paving_b": {
+     "wide": [
+      0.963,
+      0.963
+     ],
+     "high": [
+      0.951,
+      0.951
+     ],
+     "things": 23
+    },
+    "paving_c": {
+     "wide": [
+      0.967,
+      0.967
+     ],
+     "high": [
+      0.956,
+      0.956
+     ],
+     "things": 37
+    },
+    "paving_d": {
+     "wide": [
+      0.955,
+      0.955
+     ],
+     "high": [
+      0.948,
+      0.948
+     ],
+     "things": 21
+    },
+    "paving_e": {
+     "wide": [
+      0.952,
+      0.952
+     ],
+     "high": [
+      0.941,
+      0.941
+     ],
+     "things": 3
+    },
+    "stones": {
+     "wide": [
+      0.962,
+      0.968
+     ],
+     "high": [
+      0.943,
+      0.971
+     ],
+     "things": 11
+    },
+    "wear": {
+     "wide": [
+      0.936,
+      0.99
+     ],
+     "high": [
+      0.987,
+      0.995
+     ],
+     "things": 83
+    }
+   }
+  }
+ },
+ "shown": {
+  "layout": "ipad-corner-high",
+  "cut_px": [
+   500,
+   400,
+   1300,
+   1100
+  ],
+  "files": {
+   "before": "Dusk Knight - Working - Floor of land 1 BEFORE the mend of the stretch, main d76bc4f5, the iPad at 100 percent, drawn by the tests' drawer - 800x700.png",
+   "after": "Dusk Knight - Working - Floor of land 1 AFTER the mend of the stretch, the same place, the iPad at 100 percent, drawn by the tests' drawer - 800x700.png",
+   "where": "Dusk Knight - Working - Floor of land 1, where before and after the mend differ by more than 15 of 255 (white), the same place - 800x700.png"
+  },
+  "px_of_the_cut_that_differ_of_100": 60.26,
+  "by_more_than_much_of_100": 20.97
+ }
+}

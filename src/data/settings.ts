@@ -31,6 +31,7 @@ export type SettingName =
   | "CURRENT_RUN_SCHEMA_VERSION"
   | "ClearancePad"
   | "EscapeGap"
+  | "HitFlash_rgb"
   | "LandRule.BriarSnagsCap"
   | "LandRule.CinderFallCap"
   | "LandRule.FaeGlamourCap"

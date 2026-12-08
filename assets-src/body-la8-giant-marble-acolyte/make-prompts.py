@@ -157,7 +157,19 @@ BODY = {
             ('hook-tell-3', "Wind-up three, held: the weight sunk onto the bent back leg with the front leg stretched "
                             "out ahead, the far hand still raised in blessing, the sword drawn back as far as it goes "
                             "behind the near hip, the hood lowered and fixed ahead.")),
-          pick='three keys, the card\'s three poses.'),
+          pick='three keys, the card\'s three poses.',
+          # The lead, Dec 6, 2026, 6:51 PM MT: "in the three keys of hook-tell the sword is long and notched, a
+          # different blade from the short plain one of every other key; one remake of that sheet asking the blade of
+          # the kept look, at most two takes".
+          again={2: "Mind this above all, since the last try got it wrong: the sword. In figures 2, 3 and 4 the last "
+                    "try painted a long narrow blade with a row of notches along it, a different sword from image 1. "
+                    "In every figure the sword is exactly the short-sword of image 1 and of figure 1, the same size "
+                    "and the same shape: a SHORT, BROAD blade of plain bronze, no longer than the statue's forearm "
+                    "and hand together and as wide as its wrist, with two straight smooth edges, a short point and "
+                    "ONE small round bite out of one edge beside the guard; where the words above say notched they "
+                    "mean that one bite and no other. Never a longer blade, never a narrower one, never a saw edge "
+                    "and never a row of notches. Drawn back at the hip in figures 2, 3 and 4 it is that same short "
+                    "broad blade, seen whole, its point no farther from the hand than in figure 1."}),
         P('hook-strike', 'the strike of the inherited Hook', [(218, HOOK_STRIKE)],
           B("These three are the hooking cut itself, a level sweep from the hip round to the front, toward the right; no "
             "trail of the blade is painted.",
@@ -190,7 +202,10 @@ BODY = {
             ('cry-tell-3', "Wind-up three, held: the sword thrust high overhead again in the near hand alone, point "
                            "up, the far arm spread wide and low with the palm open, the hood thrown back and the chest "
                            "pushed out, singing.")),
-          pick='three keys, the card\'s three poses.'),
+          pick='three keys, the card\'s three poses.',
+          again={2: "Mind this above all, since the last try got it wrong: there is ONE short-sword in every figure "
+                    "and never two. In figure 3 the only sword is the one laid flat across the top of the hood in "
+                    "both hands; nothing is held at the chest and no second sword stands in front of the body."}),
         P('cry-strike', 'the strike of Warcry Rally', [(219, CRY_STRIKE)],
           B("This one is the chanted note itself; no sound lines and no ring are painted.",
             ('cry-strike-1', "The note: standing at its full height with both arms spread wide to the sides, the sword "

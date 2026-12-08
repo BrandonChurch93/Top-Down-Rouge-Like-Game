@@ -8,7 +8,7 @@
 // ./frame.ts): the module keeps such a body (its place, its motion between attacks, the push, the guard, the
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, hitKindTold, hudOverGround, insideBounds, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wayForward, wholeOf } from '../contract/index';
+import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, hitKindTold, hudOverGround, insideBounds, moveRound, noteDeparture, pausedAt, sentTo, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wayForward, wholeOf } from '../contract/index';
 import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
@@ -1457,16 +1457,37 @@ function postLets(e: Enemy, dx: number, dy: number): boolean {
   return !post || (onPost(e, post) && outward(post, dx, dy));
 }
 
-/** Pursuit at the body's gait: the motion of a body between its attacks. */
+/**
+ * Pursuit at the body's gait: the motion of a body between its attacks.
+ * A helper its boss stands still (O297; `Enemy.pausedUntil`, read through the contract's `pausedAt`;
+ * LA4-scorched-wastes.md l.158, "pauses that opposite flank's guards"): it takes no step before the tick,
+ * whatever else is said of it ("a paused body that is also sent stands until the pause ends", types.ts).
+ * A helper its boss sends (O297; `Enemy.goTo`, read through the contract's `sentTo`; LA3-blighted-mire.md
+ * l.141, "Already risen guards walk to the indicated bank"): the place stands for the rider as the goal of
+ * the same walk, at the body's own gait, round a solid and in the room of the crowd as in its chase; the
+ * last step ends on the very place, and it stands there until the word is taken off. Neither word is
+ * written or taken off here.
+ * PICK (the contract's words name no order between a post and a place; no boss writes both): a body with a
+ * post keeps to its post. To undo: ask `sentTo` before `postOf` below.
+ * PICK (LA3-blighted-mire.md l.141 names no facing for a guard that walks to a bank): walking, it faces the
+ * way it walks, as a guard to its post does; standing on the place, the rider. To undo: the line that
+ * writes `ai.fx` from `ux`.
+ * PICK (the same line names no gait): its own, as in its chase. To undo: `reach` below.
+ */
 function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly Solid[]): void {
   const ai = aiOf(e);
   const dt = 1 / ctx.data.stepHz;
+  if (pausedAt(e, state.clock.tick)) {
+    e.vel = { x: 0, y: 0 };
+    return;
+  }
   const post = postOf(e);
   if (post) {
     toPost(state, ctx, e, def, solids, post);
     return;
   }
-  const to = goal(state, e, def);
+  const sent = sentTo(e);
+  const to = sent ?? goal(state, e, def);
   const d = dist(e.pos, to);
   const reach = ai.wait === 1 ? 0 : speedOf(state, ctx, e, def) * dt;
   if (d > 0) {
@@ -1485,12 +1506,17 @@ function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
     const held = pack ? packStep(pack, was, laid, solids, ux === sx && uy === sy ? to : null, way) : laid;
     e.pos = held;
     e.vel = held === laid ? { x: ux * stepLen / dt, y: uy * stepLen / dt } : { x: (held.x - was.x) / dt, y: (held.y - was.y) / dt };
-    const r = dist(e.pos, state.rider.pos);
-    if (r > 0) {
-      ai.fx = (state.rider.pos.x - e.pos.x) / r;
-      ai.fy = (state.rider.pos.y - e.pos.y) / r;
+    if (sent && (e.pos.x !== sent.x || e.pos.y !== sent.y)) {
+      ai.fx = ux;
+      ai.fy = uy;
+      return;
     }
   } else e.vel = { x: 0, y: 0 };
+  const r = dist(e.pos, state.rider.pos);
+  if (r > 0 && (d > 0 || sent)) {
+    ai.fx = (state.rider.pos.x - e.pos.x) / r;
+    ai.fy = (state.rider.pos.y - e.pos.y) / r;
+  }
 }
 
 /**
@@ -1746,6 +1772,9 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
     ai.ruleStep = tick;
     return;
   }
+  // OWED O297, the hands' own walks (Hand.walks): where its boss stands this body still or sends it, the place
+  // it stands on is kept before the hand is asked. The one reading of the two words: pausedAt and sentTo.
+  const led = hand.walks === true && (pausedAt(e, tick) || sentTo(e) !== undefined) ? { x: e.pos.x, y: e.pos.y } : null;
   const says = hand.think(state, ctx, e, host);
   // A step a rule began on this tick (LandRule.start, through Host.ruleStart): as above.
   if (ai.ruleStep === tick) {
@@ -1754,7 +1783,21 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
   }
   // No touch through a strike, as for the module's own cards: the strike's hazard is the hit.
   if (ai.st === 'strike') e.contact = false;
-  if (says === 'busy' || e.gone) return;
+  if (e.gone) return;
+  if (says === 'busy') {
+    // PICK (src/sim/contract/types.ts, Enemy.goTo, "in place of its chase ... holds back no attack", and
+    // Enemy.pausedUntil, "the feet alone, by its own walk"; LA3-blighted-mire.md l.141 and
+    // LA4-scorched-wastes.md l.158 name guards and no hand): a hand's walk between two cards is the body's
+    // walk, and the words take it; a card is not. So the hand is asked on every tick: a card it has under
+    // way runs out as it stands, its travel with it (a dive's descent), and one it may begin it begins
+    // (that it begins none is Enemy.holdAttackUntil, which hostOf's mayStart reads). Where it holds no
+    // card after its answer, the step it took by its own walk is put back and the module's pursuit walks
+    // the body: no step for a paused one, a stride at its own gait to the place for a sent one, and no
+    // step on the place. The hand's word on the touch stands (a Flier walked so stays aloft, l.436).
+    // To undo: `walks` off the hand.
+    if (led === null || ai.st !== 'move') return;
+    e.pos = led;
+  }
   pursue(state, ctx, e, def, solids);
 }
 
@@ -2044,7 +2087,7 @@ function fall(state: State, ctx: Ctx, e: Enemy, died: boolean): void {
  * times the sum of their radii apart, each pushed no faster than enemy_sep_push_L_s. A body in a tell, a
  * strike or a recovery is anchored and is not moved. A body under the soil is no body of the crowd.
  */
-function separate(ctx: Ctx, all: Enemy[]): void {
+function separate(ctx: Ctx, all: Enemy[], tick: number): void {
   // PICK (ENEMIES-behaviours.md l.462, "Underground, body has no contact and ordinary hits miss", says it of
   // the rider's touch and of hits and names no crowd; BALANCE-feel.md l.248 names "enemy centres"): a
   // Burrower under the soil is out of the separation both ways, neither pushed by the bodies above it nor
@@ -2129,6 +2172,10 @@ function separate(ctx: Ctx, all: Enemy[]): void {
     // it give way. To undo: this line.
     const post = postOf(e);
     if (post && onPost(e, post)) continue;
+    // A helper its boss stands still (O297, `Enemy.pausedUntil`: "on every tick before it the body does
+    // not walk"): the crowd shifts it no more than its own feet do; the bodies round it give way. A push
+    // or a carry of the rider's is not this step and moves it as on any tick.
+    if (pausedAt(e, tick)) continue;
     const k = Math.min(len, most) / len;
     e.pos = { x: e.pos.x + px[i]! * k, y: e.pos.y + py[i]! * k };
   }
@@ -2252,7 +2299,7 @@ export const enemies: EnemiesModule = {
       });
       pack = null;
       const mine = all.filter((e) => !e.gone);
-      separate(ctx, mine);
+      separate(ctx, mine, tick);
       holdGap(state, ctx, mine);
       // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
       // is put straight out of any it stands in.

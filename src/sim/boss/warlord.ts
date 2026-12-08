@@ -36,21 +36,26 @@
 //   (Beat.guardsTo), a stagger's pause (Stagger.hold) and a beat's grace (Beat.helpers.graceS): the latest.
 // - The guards' walk to a place a beat names (Beat.guardsTo; LA3-blighted-mire.md l.141 "Already risen guards
 //   walk to the indicated bank, harmless while moving"): the place stands in the bag (`guardsTo`) and the
-//   guards begin no attack (`Enemy.holdAttackUntil`). A guard is the enemies' body: the contract has no word
-//   by which its boss names it a place to walk to or takes its touch away (asked of the mapper for
-//   CONTRACT 4).
-// - A paused guard (Stagger.hold; LA4-scorched-wastes.md l.158) begins no attack (`Enemy.holdAttackUntil`);
-//   that it stands still has no word of the contract (asked of the mapper for CONTRACT 4).
+//   guards begin no attack (`Enemy.holdAttackUntil`, held at each guard's next step). Since OWED O297 (the
+//   contract's words, src/sim/contract/types.ts and sent.ts) each living guard carries the place as
+//   `Enemy.goTo`, a pair of its own, on every tick the sending stands, and a touch that deals nothing on
+//   that tick, `Enemy.harmlessUntil`, a tick ahead; both are taken off (deleted, never nulled) on the tick
+//   the sending ends, at a Rise again and at the Warlord's death. The walk is the enemies' own, on the word;
+//   the touch waits for the reader of `harmlessAt` where a body's touch is tested against the rider.
+// - A paused guard (Stagger.hold; LA4-scorched-wastes.md l.158) begins no attack (`Enemy.holdAttackUntil`)
+//   and, since O297, carries the tick its pause ends as `Enemy.pausedUntil` from the stagger's tick: the
+//   bag's own tick (`paused`), so that it stands where it stood through the pause's seconds as the state
+//   shows them; taken off on the tick the bag forgets the pause, at a Rise again and at the death.
 // - "guards keep their distance (2 L)" in the Warlord's tells (l.485): `warlord.guard_keep_L` is read into
 //   the kit; a guard's walk is the enemies' own, with no word of the contract for it.
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById } from '../contract/index';
-import type { BossFight, Ctx, DamageClass, Enemy, HazardMark, HazardShape, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { BossFight, Ctx, DamageClass, DataId, Enemy, HazardFigure, HazardMark, HazardShape, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
-import { rad } from './kit';
+import { bodyIdOf, rad } from './kit';
 import { angleTo, dist, footingOf, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
 import { addPart, fadePart, isTick, keepEntryMarks, laneBox, seamsOf, tellEntryMarks } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
@@ -88,6 +93,15 @@ const SPLASHES = 'B148';
  * name a land card's own helpers, where one does.
  */
 const GUARDS = ['Swarmer', 'Pack Flanker', 'Heavy Shieldbearer'];
+
+/**
+ * One tick ahead: the order of a step, no number of the game (src/sim/loop/sim.ts: in a tick enemies.move
+ * runs before boss.move, and rider.takeHits after it). A word this role writes on a guard in boss.move of a
+ * tick is read by the rider's hits on the same tick and by the guard's own walk and its cards on the tick
+ * after. So a touch that is to be harmless on this tick names the tick after it (`Enemy.harmlessUntil`: "a
+ * tick ahead"), and a hold that is to stand at the guard's next step names the tick after that step.
+ */
+const AHEAD = 1;
 
 export type WarlordAttack = 'call' | 'roar' | 'reave' | 'muster';
 
@@ -166,8 +180,11 @@ export interface WarlordSeams extends BeatSeams {
    * With an answer the role keeps a body for it: a circle of `radiusL` about the pole's foot, the banner's
    * place, with a bar of `full` health (the body's `hp` over its `maxHp`), a target while the standard is
    * planted and stands and `takes` is true. Null, or no seam: the banner is no target.
+   * `lieL`, where the land names one: how far the far end of the toppled, lying pole is from the standard's
+   * place along the level line it lies on, in L (`fallSide` keeps it inside the ring's wall by it). None
+   * named: the wall is not asked.
    */
-  standard?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { radiusL: number; full: number; takes: boolean } | null;
+  standard?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { radiusL: number; full: number; takes: boolean; lieL?: number } | null;
   /**
    * The planted, standing standard lost health: what it lost since the role last looked, and what its bar
    * has `left`. The answer, when this topples the standard, is how long the Warlord stands open while it
@@ -446,6 +463,43 @@ const MUSTER_SIDES: readonly number[] = [1, -1];
 function leftOf(aim: number): Vec {
   const u = unitOf(aim);
   return { x: u.y, y: -u.x };
+}
+
+/** The look of one of the land's guards: the catalogue's id of its body, and that body's radius. */
+interface GuardLook {
+  body: DataId;
+  radius: number;
+}
+
+const lookCache = new WeakMap<SimData, Map<number, GuardLook[]>>();
+
+/**
+ * The looks of a land's guards, in the order of the guards' behaviours (GUARDS): the land's regular body of
+ * each, as a helper of that behaviour is found (index.ts, helperOn: the roster's body of the behaviour, the
+ * catalogue's id by its shown name), with the body radius of its health class (the settings
+ * enemy_<class>_body_radius_L, as src/sim/enemies/bodies.ts reads a regular's). A behaviour of which the
+ * land has no body, or whose class the data gives no radius, is left out. Read once for a data set and a
+ * land; no part of the hashed state.
+ */
+function guardLooks(data: SimData, land: number): GuardLook[] {
+  let byLand = lookCache.get(data);
+  if (!byLand) {
+    byLand = new Map();
+    lookCache.set(data, byLand);
+  }
+  const kept = byLand.get(land);
+  if (kept) return kept;
+  const roster = data.tables.rosters.find((l) => l.number === land);
+  const looks: GuardLook[] = [];
+  for (const behaviour of GUARDS) {
+    const body = roster?.bodies.find((b) => b.fields['Behaviour']?.raw === behaviour);
+    const size = body?.fields['Stats']?.classes?.['health']?.class;
+    const radius = size ? namedOrNull(data, `enemy_${size.toLowerCase()}_body_radius_L`) : null;
+    if (!body || radius === null) continue;
+    looks.push({ body: bodyIdOf(data, land, body.name), radius });
+  }
+  byLand.set(land, looks);
+  return looks;
 }
 
 /** The Warlord, on the frame's hand. */
@@ -881,6 +935,64 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   }
 
   /**
+   * The figures of one side of the row that show on a tick, the row's front that far along the march
+   * (O1774; the contract's key Hazard.figures, the lead's yes of Dec 6, 2026, 3:19 PM MT to the scene
+   * builder's muster row; l.522 "Six spectral guards form side by side in one straight row along the wall
+   * behind the Warlord, at right angles to the march", l.524 "the row of six spectral guards in the land's
+   * guard looks", "The guards stand evenly spaced outside the gap ...; where the round wall cuts the row
+   * short, those beyond the wall do not show. ... They are a formation effect, not helpers, and they do not
+   * count toward the cap"). In their order from the aisle outward. For the picture alone: no rule reads it,
+   * no helper is called, what hurts is the hazard's shape (rowOf) as before.
+   * PICK (l.522, l.524 say "six" and the data's view of W4 holds no count): as many as the Warlord's guards
+   * at full count, `perGuard` of each of his three kinds, six at the helper cap of six (l.105, l.477 "two
+   * Ogre-Knights, two Boar Raiders, two Gargoyle Hounds"). To undo: a datum of the card's Tell, read here.
+   * PICK (l.524 "evenly spaced outside the gap" names no share of the six for a side): the row's line is
+   * the ring's whole width less the gap; the six are shared between the two sides as their floors across
+   * the march are long, to the nearest whole guard (the left side's count rounded, the right side the
+   * rest), and each side's guards stand evenly over their own floor, half a space of theirs from the
+   * aisle's edge and half a space from the wall: so all six show where the row is widest, and no guard
+   * stands in the aisle. To undo: one space for both sides (the line's length by six), counted outward
+   * from each edge of the aisle, where a side's last guard may stand in the wall at every place of the march.
+   * PICK (l.524 "the land's guard looks" names no order): the kinds in turn along the row from the march's
+   * left end to its right, in the order of GUARDS, so each stands twice among six. To undo: `p` below.
+   * PICK (l.522 "along the wall behind the Warlord", "1.2 L deep from front to back"; l.524 names no line
+   * of the guards within the row's depth): they stand on the row's middle line; through the tell, and in
+   * the strike until the row's front has gone the card's depth from the start wall, on the middle line of
+   * the row as it stands whole at that wall. To undo: `along` below is the hazard's own middle (rowOf).
+   * PICK (l.524 "those beyond the wall do not show" names no measure of beyond): a figure shows where its
+   * whole body, by the radius of its look, lies inside the round wall. To undo: the radius is nothing.
+   */
+  function figuresOf(state: State, ctx: Ctx, fight: BossFight, kit: WarlordKit, aim: number, gap: number, side: number, front: number): HazardFigure[] {
+    const ring = fight.ring!;
+    const m = kit.muster;
+    const looks = guardLooks(ctx.data, state.meta.level.land);
+    const count = kit.perGuard * kit.guards.length;
+    // Each side's floor across the march: from the aisle's edge, no nearer than the other wall, to its wall.
+    const floors = MUSTER_SIDES.map((s) => Math.max(0, ring.r - Math.max(s * gap + m.gapL / 2, -ring.r)));
+    const whole = floors[0]! + floors[1]!;
+    if (looks.length === 0 || count <= 0 || whole <= 0) return [];
+    const left = Math.round((count * floors[0]!) / whole);
+    const k = MUSTER_SIDES.indexOf(side);
+    const mine = k === 0 ? left : count - left;
+    if (mine <= 0) return [];
+    const edge = ring.r - floors[k]!;
+    const space = floors[k]! / mine;
+    const along = Math.max(front, m.deepL - ring.r) - m.deepL / 2;
+    const figures: HazardFigure[] = [];
+    for (let turn = 0; turn < mine; turn++) {
+      const out = edge + (turn + 1 / 2) * space;
+      // The place's turn along the whole row, from the march's left end.
+      const p = k === 0 ? left - 1 - turn : left + turn;
+      const look = looks[p % looks.length]!;
+      const room = ring.r - look.radius;
+      if (room < 0 || room * room < along * along + out * out) continue;
+      const at = ringPoint(fight, aim, along, side * out);
+      figures.push({ body: look.body, x: at.x + 0, y: at.y + 0 });
+    }
+    return figures;
+  }
+
+  /**
    * Card W4, Muster Line (l.519 to l.528): a row from wall to wall behind the Warlord, at right angles to the
    * march, with one gap. The gap's middle lies warlord.muster.gap_offset_L along the row from the rider's
    * place, to the left of the march in odd loops and to the right in even ones (LR29). If the way-out check
@@ -928,6 +1040,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       addHazard(state, {
         ownerId: body.id, owner: 'boss', attack: m.name, class: m.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {},
         tellAt: tick, mark: sideMark(fight, kit, aim, gap, MUSTER_SIDES[k]!, -ring.r, tick),
+        // The row forms at the start wall in the tell (l.522): each side's guards that show there.
+        figures: figuresOf(state, ctx, fight, kit, aim, gap, MUSTER_SIDES[k]!, -ring.r),
       }).id,
     );
   }
@@ -1139,18 +1253,144 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * A body that leaves the field (the Warlord died, the signature gives the standard up, another module
    * removed it) keeps the word it had and loses its `until`: nothing raises it.
    */
-  function sayStand(state: State, own: WarlordOwn, part: Enemy): void {
+  function sayStand(
+    state: State, ctx: Ctx, fight: BossFight, own: WarlordOwn, body: Enemy, part: Enemy, lie: { lieL: number; halfL: number } | null,
+  ): void {
     const tick = state.clock.tick;
     const how = own.toppled ? 'lie' : own.planted ? 'planted' : 'held';
-    if (part.stand?.how !== how) part.stand = { how, since: tick };
+    if (part.stand?.how !== how) {
+      part.stand = { how, since: tick };
+      // The tick it comes to lie: the side it falls to (`fallSide`). A stand that is not 'lie' names none.
+      const fall = how === 'lie' ? fallSide(state, ctx, fight, own, body, lie) : null;
+      if (fall !== null) part.stand.fall = fall;
+    }
     if (how === 'lie' && own.phase === 'raise' && own.until > tick) part.stand.until = own.until;
     else delete part.stand.until;
+  }
+
+  /**
+   * "A toppled standard never falls on the rider" (LA1-borderland-keep.md l.151, Never; the lead's row of
+   * Dec 6, 2026, 2:16 PM MT, on the giants painter's sight in a ride of LA1.6: it fell toward the rider and
+   * lay under him). The painted pole tips and lies to the left or to the right alone (src/world/bodies/big/
+   * standard.ts), and it was drawn on the side the part faces, the side it took when it was planted, most
+   * often the rider's. The lead's ruling of 3:05 PM MT: the side it falls to is a sign of its own, written
+   * by the rules on the topple tick, not the part's `facing` turned on that tick. The sign is the contract's
+   * `fall` on the part's stand (PartStand: 1 to the right, -1 to the left, as `facing` says the sides of the
+   * state's ground; written on the tick `how` becomes 'lie' and kept as it is while it lies). `sayStand`
+   * asks this on that tick alone, by either door (`topple`, a signature's `struck`; a stagger with
+   * `toppled`), and the stand it writes is kept whole while it lies, through the heave: so the side is the
+   * one away from the rider AS HE STOOD ON THE TOPPLE TICK, wherever he rides then (the card's word is of
+   * the fall). It is counted from the pole's foot (the banner's place). No length of the pole is read.
+   * PICK (the row's maker, J2, 2:25 PM MT; l.151 names no side for a rider on the pole's own line, his
+   * place neither left nor right of its foot): there it falls to the side away from the Warlord's own body.
+   * To undo: one side named for the line.
+   * PICK (the same; the contract's "absent ... on a lying part whose maker names no side"): the rider and
+   * the Warlord both on the pole's line, no side is named and the painter draws it as it stood. To undo:
+   * a side named there.
+   *
+   * THE WALL (the lead's ruling of Dec 6, 2026, 3:56 PM MT, on the giants painter's still: fallen away from
+   * the rider beside the wall, the lying pole lay out through it): "THE SIDE OF THE FALL is chosen by the
+   * rules on the topple step: away from the rider first; where the reach of the lying pole on that side
+   * would cross the wall of the ring, the other side; where both cross, the side that keeps more of it
+   * inside." `lieL` is how far the pole's far end lies from the standard's place (the land's word,
+   * WarlordSeams.standard; a length of the data, none typed here). The floor it has on a side is the level
+   * line from the standard's place to the ring's wall on that side; it crosses where that is shorter than
+   * `lieL`. With no `lieL` named, or no ring, the wall is not asked and the side is as above.
+   *
+   * THE PLAN FIRST (the lead's ruling of 4:55 PM MT on my measure, a standard at the wall with the rider
+   * on its inner side fell to his side and lay over him; l.151): "the other side, BUT ONLY where the lying
+   * pole does not cover the rider (... the lying pole's box against his body circle); where it would cover
+   * him, it falls away from the rider and the pole lies out through the wall, which is the lesser fault
+   * and a fault of look alone". So the other side is taken for the wall only where the pole lying there
+   * would not touch his body circle (`rider_body_radius_L` about his place on the topple tick).
+   * PICK (the ruling's "the lying pole's box" names no width, and the data holds none of the pole): the
+   * box runs from the standard's place to the pole's far end along the level line and is as wide as the
+   * standard's body, its radius to either side of the line; a circle that touches the box is covered. To
+   * undo: a width of the pole from a row of the data.
+   * PICK (the ruling's "would cross the wall" names no width of the pole and no part of it): the far end
+   * of the lying pole alone is asked, a point on the level line through the standard's place; an end that
+   * comes to lie on the wall itself does not cross. To undo: the pole's width counted too.
+   * PICK (the ruling's "the side that keeps more of it inside" names no side for two floors of one
+   * length): there the side away from the rider, as first. To undo: one side named.
+   * PICK (the ruling begins "away from the rider first" and names no side where none is away, the rider
+   * and the Warlord both on the pole's line): there, where a side would cross the wall, the side with the
+   * longer floor; two floors of one length, or floor enough on both: no side named, as above. To undo: no
+   * side named on that line at the wall either.
+   */
+  function fallSide(
+    state: State, ctx: Ctx, fight: BossFight, own: WarlordOwn, body: Enemy, lie: { lieL: number; halfL: number } | null,
+  ): 1 | -1 | null {
+    const foot = own.banner.x;
+    const from = state.rider.pos.x !== foot ? state.rider.pos.x : body.pos.x;
+    const away = from === foot ? null : from < foot ? 1 : -1;
+    const ring = fight.ring;
+    if (lie === null || !ring) return away;
+    const lieL = lie.lieL;
+    // The floor on the pole's level line from the standard's place to the wall: to the right, to the left.
+    const up = own.banner.y - ring.y;
+    const half = Math.sqrt(Math.max(0, ring.r * ring.r - up * up));
+    const right = ring.x + half - foot;
+    const left = foot - (ring.x - half);
+    if (away === null) {
+      if ((right >= lieL && left >= lieL) || right === left) return null;
+      return right > left ? 1 : -1;
+    }
+    const there = away > 0 ? right : left;
+    const other = away > 0 ? left : right;
+    if (there >= lieL || there >= other) return away;
+    // The other side keeps more of the pole inside: taken, but never onto the rider (l.151). The pole's box
+    // lying there, from the standard's place to its far end, against his body circle.
+    const end = foot - away * lieL;
+    const at = state.rider.pos;
+    const along = Math.max(Math.min(foot, end) - at.x, 0, at.x - Math.max(foot, end));
+    const across = Math.max(Math.abs(at.y - own.banner.y) - lie.halfL, 0);
+    const reach = ctx.data.number('rider_body_radius_L');
+    if (along * along + across * across <= reach * reach) return away;
+    return away > 0 ? -1 : 1;
+  }
+
+  /**
+   * The Warlord's own way through the heave (the contract's Enemy.facing, E4, "its owner writes it"; the
+   * lead's ruling of Dec 6, 2026, 3:56 PM MT, on the giants painter's still: with the pole fallen away from
+   * the rider and the Warchief drawn facing the rider, he stood on the pole that lay behind him: "the rules
+   * write body.facing through the raise in warlord.ts so that he faces the side the standard fell to (the
+   * pole before him, never under him)"; LA1 l.149 "While it heaves the pole upright it stands with its back
+   * to the rider", l.152, key pose 3). Through the phase `raise` his body is told the level way to the side
+   * the standard's part says it fell to (`stand.fall`, `fallSide`), wherever the rider rides then. The
+   * tick the heave is over (`heaved`: the step began in the heave and left it; a Rise again broke it off)
+   * the way goes again: he is told no way, as before (a reader takes the way it moves). On every other
+   * tick the role leaves his way as it stands, so a way another hand told him is kept (`tend` reads one).
+   * Asked after the role's step and before the standard's body is tended, so that the standard that stands
+   * again on the heave's last tick takes its side as before (`tend`: his own `facing` where one is told,
+   * else the rider's side), not the way the heave told.
+   * PICK (the ruling names the side the standard fell to; l.149's "its back to the rider" is all the card
+   * says where no side is named, the rider and the Warlord both on the pole's line on the topple tick, or
+   * no body of the standard left): there his way is the bag's `aim`, the way from the rider to him on the
+   * tick he came to the pole. To undo: untold there.
+   * PICK (the ruling says "through the raise"; the giants painter's word of 3:48 PM MT: "`toBanner`: leave
+   * it untold"): the run to the pole is not told. A Warlord that dies in the heave keeps the way it faced
+   * (`died` has no step after it). To undo: the run's last ticks told too.
+   */
+  function sayFacing(state: State, own: WarlordOwn, body: Enemy, heaved: boolean): void {
+    if (own.phase !== 'raise') {
+      if (heaved) delete body.facing;
+      return;
+    }
+    const part = own.standard < 0 ? undefined : enemyById(state, own.standard);
+    const fall = part?.stand?.fall;
+    const way = fall !== undefined ? { x: fall, y: 0 } : unitOf(own.aim);
+    body.facing = { x: way.x + 0, y: way.y + 0 };
   }
 
   /** T51: a standard's body that leaves the field says no tick it stands again (`sayStand`). */
   function standLeft(part: Enemy | undefined): void {
     if (part?.stand) delete part.stand.until;
   }
+
+  /** The lying pole of a standard, for `fallSide`: its far end from the standard's place, and half its width. */
+  const lieOf = (spec: { radiusL: number; lieL?: number }): { lieL: number; halfL: number } | null => (
+    spec.lieL === undefined ? null : { lieL: spec.lieL, halfL: spec.radiusL }
+  );
 
   /**
    * The standard as a target (a land's signature, WarlordSeams.standard): its body is made the tick the
@@ -1195,7 +1435,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
           if (fall) {
             topple(state, ctx, fight, fall.openS);
             // T51: it lies from this tick, the hit's own (Enemy.stand).
-            sayStand(state, own, part);
+            sayStand(state, ctx, fight, own, body, part, lieOf(spec));
           }
         } else {
           part.hp = own.standardHp;
@@ -1252,7 +1492,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     }
     part.ai['stands'] = stands;
     // T51: how it stands, beside its way (Enemy.stand).
-    sayStand(state, own, part);
+    sayStand(state, ctx, fight, own, body, part, lieOf(spec));
     // Planted, it stands at the pole's foot; held up (the Roar, the Muster Line), it is in the Warlord's hands.
     const at = own.planted ? own.banner : body.pos;
     part.prev.x = part.pos.x;
@@ -1344,12 +1584,19 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * `warlord.banner_guard_share` is taken off it; taken off the guard when it does not glow. With `off`
    * (the Warlord died) both are taken off. The share is held as a share (heldShare): what is left of a hit
    * is never under nothing and never over the whole, whatever the data says.
+   * Since OWED O297, the contract's three words of a helper its boss sends or stands still (types.ts; read
+   * through sentTo, harmlessAt and pausedAt of sent.ts): `goTo`, the place a beat names (Beat.guardsTo;
+   * LA3-blighted-mire.md l.141), a pair of the guard's own, and `harmlessUntil`, the tick after this one,
+   * on every tick the sending stands; `pausedUntil`, the tick the bag says a stagger's pause ends
+   * (Stagger.hold; LA4-scorched-wastes.md l.158). Each is deleted, never nulled, when what it says stands no
+   * more, and with `off`. Only the Warlord's own guards are written: a helper of another's is left as it is.
    */
   function writeGuards(state: State, ctx: Ctx, fight: BossFight, off: boolean): void {
     const kit = kitFor(state, ctx);
     const own = warlordOwn(fight);
     const tick = state.clock.tick;
     const glows = !off && own.planted && !own.toppled && own.phase !== 'opening' && kit.bannerL !== null;
+    const to = off ? null : own.guardsTo;
     for (const g of own.guards) {
       const e = enemyById(state, g.id);
       if (!e || e.gone) continue;
@@ -1362,6 +1609,18 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       else if (e.holdAttackUntil !== undefined) delete e.holdAttackUntil;
       if (glows && !own.noGlow.includes(g.id) && dist(e.pos, own.banner) <= kit.bannerL!) e.takenMult = 1 - heldShare(kit.bannerGuardShare);
       else if (e.takenMult !== undefined) delete e.takenMult;
+      // O297: the place it is sent to and its harmless touch, for as long as the sending stands.
+      if (to) {
+        if (e.goTo === undefined || e.goTo.x !== to.x || e.goTo.y !== to.y) e.goTo = { x: to.x, y: to.y };
+        e.harmlessUntil = tick + AHEAD;
+      } else {
+        if (e.goTo !== undefined) delete e.goTo;
+        if (e.harmlessUntil !== undefined) delete e.harmlessUntil;
+      }
+      // O297: its pause, with the tick the bag says it ends.
+      const pause = off ? undefined : own.paused.find((p) => p.id === g.id && p.until > tick);
+      if (pause) e.pausedUntil = pause.until;
+      else if (e.pausedUntil !== undefined) delete e.pausedUntil;
     }
   }
 
@@ -1369,6 +1628,11 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * The guards of a beat (Beat.guardsTo): while the Warlord is in its beats and one of them named a place,
    * the place stands in the bag and the guards' hold runs tick for tick; the tick it leaves its beats both
    * end. A beat that follows at the same joint and names no place holds them where the last sent them.
+   * The hold names the tick after the guards' next step (AHEAD twice): that step is the enemies' of the tick
+   * after this one and asks `tick < holdAttackUntil` there. Before O297 it named the tick after this one and
+   * no further, which held nothing at that step: a sent guard began its cards on the way (MEASURED in the
+   * real loop, tests/sim/boss/warlord-sent-ride.test.ts, red before). On the tick the Warlord leaves its
+   * beats the hold is written no more, so the guards' step after that tick is free.
    */
   function sendGuards(state: State, own: WarlordOwn): void {
     if (own.phase !== 'beat') {
@@ -1377,7 +1641,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     }
     const to = own.inter?.guardsTo ?? null;
     if (to) own.guardsTo = { x: to.x, y: to.y };
-    if (own.guardsTo) own.guardsHeldUntil = Math.max(own.guardsHeldUntil, state.clock.tick + 1);
+    if (own.guardsTo) own.guardsHeldUntil = Math.max(own.guardsHeldUntil, state.clock.tick + AHEAD + AHEAD);
   }
 
   /** What the body does in its phase on this tick. */
@@ -1415,6 +1679,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
             if (!hazard) return;
             hazard.shape = rowOf(fight, kit, own.aim, own.gap, side, front);
             if (hazard.mark !== undefined) hazard.mark = sideMark(fight, kit, own.aim, own.gap, side, back, hazard.mark.from);
+            // The guards march with the row (l.524): those that show on this tick, written anew.
+            hazard.figures = figuresOf(state, ctx, fight, kit, own.aim, own.gap, side, front);
           });
         }
         break;
@@ -1553,6 +1819,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     move(state, ctx, fight, body) {
       const own = warlordOwn(fight);
       const tick = state.clock.tick;
+      const heaving = own.phase === 'raise';
       stepBody(ctx, body, () => {
         bt.pre(state, ctx, fight, body);
         tidy(state, own);
@@ -1578,6 +1845,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         else if (own.phase !== 'back' && own.phase !== 'toBanner' && own.phase !== 'toPlace' && tick >= own.until) next(state, ctx, fight, body);
         act(state, ctx, fight, body);
       });
+      // His own way: told through the heave alone, before the standard takes its side from it (`sayFacing`).
+      sayFacing(state, own, body, heaving);
       // The standard's body, as the tick left the standard.
       tend(state, ctx, fight, body, true);
       hangClapper(state, ctx, fight, body);
@@ -1606,6 +1875,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       // the walk in does (the line above): no loop has begun that a rest could begin again, and no mark of
       // its own stands to be spent.
       if (own.phase === 'toPlace') return;
+      const heaving = own.phase === 'raise';
       for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
       own.hazards = [];
       own.gust = 0;
@@ -1637,6 +1907,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       own.rose = true;
       body.vel.x = 0;
       body.vel.y = 0;
+      // A heave the Rise again broke off tells his way no more (`sayFacing`).
+      sayFacing(state, own, body, heaving);
       tend(state, ctx, fight, body, true);
       hangClapper(state, ctx, fight, body);
       sendGuards(state, own);

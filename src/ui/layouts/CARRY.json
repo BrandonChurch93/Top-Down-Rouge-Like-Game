@@ -135,6 +135,10 @@
       "cannot_save_view_victory_not_approved",
       "other_tab_view_victory_not_approved",
       "view_victory_not_approved"
+    ],
+    "banish_confirm": [
+      "banish_carried_not_approved",
+      "banish_new_not_approved"
     ]
   },
   "_held_back_note": "Moments of a screen carried by its folder (src/ui/carry-screen.mjs, src/ui/carry/<screen>.json) that are not carried yet, each with why. The day the reason is gone the line is taken out and the screen carried again.",

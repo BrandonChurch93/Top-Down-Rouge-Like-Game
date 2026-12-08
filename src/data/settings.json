@@ -31,6 +31,12 @@
     "unitInValue": "L",
     "value": 2.1
   },
+  "HitFlash_rgb": {
+    "kind": "colour",
+    "parsed": true,
+    "raw": "#FFF4DE",
+    "value": "#FFF4DE"
+  },
   "LandRule.BriarSnagsCap": {
     "kind": "number",
     "parsed": true,

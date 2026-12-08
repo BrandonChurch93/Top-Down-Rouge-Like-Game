@@ -13,7 +13,7 @@ import { atan2, cos, sin } from '../../../src/core/math';
 import { fusions, proseNumber, settingNumber, weapons as weaponRows } from '../../../src/data/index';
 import { CONTRACT_3_EVENTS, EVENT_TYPES, LAID_STATUSES, noteDeparture, SHOWN_STATUSES, solidCapsule, solidCircle, WEAPON_BEATS } from '../../../src/sim/contract/index';
 import type { BarrierAsk, Enemy, Fixture, LaidStatus, RiderHit, ShownStatus, SimEvent, WeaponShape } from '../../../src/sim/contract/index';
-import { addShock, animScale, DEG, facingAngle, LEFT, LINE_SLOT } from '../../../src/sim/weapons/frame';
+import { addShock, animScale, DEG, facingAngle, LEFT, LINE_SLOT, TURN } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { bulwarkBlock } from '../../../src/sim/weapons/iron_bulwark';
 import { mutationId } from '../../../src/sim/weapons/mutation';
@@ -86,6 +86,15 @@ function watch(fx: Fixture, ticks: number, each?: (fx: Fixture) => void, seen: S
 const span = (fx: Fixture) => fx.ctx.ticks(settingNumber('w_snares_armed_s'));
 const reach = settingNumber('aim_reach_nearest_L');
 const body = settingNumber('rider_body_radius_L');
+
+/**
+ * True where a circle lies at a body's place: the tell of a dive, which the flock says AT THE FOE the dive goes
+ * for beside the dive's own shape (storm_falcons.ts, `flock`; dive_tell.test.ts; the lead's row of Dec 6, 2026,
+ * 5:41 PM MT). A dive's own shape, the witness of its start and of its flight, lies at the falcon.
+ */
+function atFoe(fx: Fixture, s: { shape: { kind: string; x?: number; y?: number } }): boolean {
+  return s.shape.kind === 'circle' && fx.state.enemies.some((e) => e.pos.x === s.shape.x && e.pos.y === s.shape.y);
+}
 
 /**
  * Still bodies for every weapon to act on: one a body's width ahead, one half the aim's reach ahead, one
@@ -488,7 +497,8 @@ describe('contract 3: the weapons the helper built', () => {
       expect(seen.fired.filter((b) => b.beat === 'summon').every((b) => b.tick === seen.ticks[0])).toBe(true);
       expect(count(seen, 'fire')).toBe(fx.slot.own['attackNo']);
       expect(count(seen, 'land')).toBeGreaterThan(0);
-      expect(count(seen, 'fire') - count(seen, 'land')).toBe(seen.shapes.at(-1)!.filter((s) => s.flight === true || s.phase === 'tell').length);
+      // The dives still out, by their own shapes (a tell while the bird rises, a shot in flight): the tell each says at its foe is not one more dive.
+      expect(count(seen, 'fire') - count(seen, 'land')).toBe(seen.shapes.at(-1)!.filter((s) => (s.flight === true || s.phase === 'tell') && !atFoe(fx, s)).length);
       for (const b of seen.fired.filter((x) => x.beat === 'land')) expect(fx.hits.some((h) => h.tick === b.tick)).toBe(true);
     });
   }
@@ -511,9 +521,12 @@ describe('contract 3: the weapons the helper built', () => {
       const tick = seen.ticks.at(-1)!;
       const fresh = seen.shapes.at(-1)!.filter((s) => !known.has(s.id));
       for (const s of fresh) known.add(s.id);
-      const began = fresh.filter((s) => s.shape.kind === 'circle');
+      const circles = fresh.filter((s) => s.shape.kind === 'circle');
+      // A dive that begins says two circles on its first tick: its own, at the falcon, and its tell at the foe.
+      const began = circles.filter((s) => !atFoe(fx, s));
       const left = fresh.filter((s) => s.shape.kind === 'capsule');
-      for (const s of began) expect({ from: s.from, phase: s.phase }).toEqual({ from: tick, phase: 'tell' });
+      for (const s of circles) expect({ from: s.from, phase: s.phase }).toEqual({ from: tick, phase: 'tell' });
+      expect(circles.length - began.length, `tells at the foe new at tick ${tick}`).toBe(began.length);
       for (const s of left) expect({ from: s.from, flight: s.flight }).toEqual({ from: tick, flight: true });
       const said = seen.fired.filter((b) => b.tick === tick);
       // A dive's start, and nothing else, says `fire`; arrows leaving, and nothing else, say `volley`, once a loosing.
@@ -955,9 +968,11 @@ describe('contract 3: the wind-up of a thrust and of a wave is shown as a tell (
    * begins on the tick an attack began (`starts`), stands on every tick to its last and on none after, and
    * lasts `ticks` ticks; the shape that hits begins on the tick after it; the attack sends no hit on a tick of it.
    */
-  function held(fx: WeaponFixture, seen: Seen, tells: Life[], starts: number[], ticks: number, kind: WeaponShape['shape']['kind'], own: (enemyId: number) => boolean = () => true): void {
+  function held(fx: WeaponFixture, seen: Seen, tells: Life[], starts: number[], ticks: number, kind: WeaponShape['shape']['kind'], own: (enemyId: number) => boolean = () => true, hit: { kind?: WeaponShape['shape']['kind']; count?: number } = {}): void {
     const last = seen.ticks.at(-1)!;
-    const live = lives(seen).filter((l) => l[0]!.s.phase === 'live' && l[0]!.s.shape.kind === kind);
+    // `hit`: the shape that hits, where it is of another kind than its tell (a ring told by its whole circle)
+    // or more than one begins after one tell (the beams of one cast); unsaid, the tell's kind and one.
+    const live = lives(seen).filter((l) => l[0]!.s.phase === 'live' && l[0]!.s.shape.kind === (hit.kind ?? kind));
     expect(ticks).toBeGreaterThan(0);
     for (const life of tells) {
       const { from, until } = life[0]!.s;
@@ -966,7 +981,7 @@ describe('contract 3: the wind-up of a thrust and of a wave is shown as a tell (
       expect(until - from + 1).toBe(ticks);
       expect(life.map((at) => at.tick)).toEqual(range(from, Math.min(until, last)));
       // The shape that hits takes over on the next tick, under an id of its own.
-      if (until < last) expect(live.filter((l) => l[0]!.s.from === until + 1 && l[0]!.tick === until + 1).length).toBe(1);
+      if (until < last) expect(live.filter((l) => l[0]!.s.from === until + 1 && l[0]!.tick === until + 1).length).toBe(hit.count ?? 1);
       // A status's own tick (the evolved wave's Bleed) is no hit of the attack: it runs on its own clock.
       // `own` names the bodies the told shape alone can hit, where the weapon has another shape at work beside it.
       expect(fx.hits.filter((h) => h.tick >= from && h.tick <= until && h.kind !== 'status' && own(h.enemyId))).toEqual([]);
@@ -1111,6 +1126,252 @@ describe('contract 3: the wind-up of a thrust and of a wave is shown as a tell (
       expect({ weapon: s.weapon, slot: s.slot, form: s.form }).toEqual({ weapon: 'unbroken_charge', slot: slotOf(fx), form: r.form });
       expect([s.shape.x, s.shape.y]).toEqual([at.x, at.y]);
       expect(s.shape.r).toBeCloseTo(settingNumber('f_unbroken_wave_radius_L'));
+    }
+  });
+
+  // THE STRIKES THAT HANDED NOTHING BEFORE THE HIT (the lead's ruling of Dec 6, 2026, 5:41 PM MT, on the
+  // reading of the arsenal: "one show in each file of C ... as the Lance has it, in the place and shape the
+  // strike takes, from the first tick of the wind-up; where the place can still move in the wind-up the show
+  // goes with it"; "NO hit moves by a tick": hits_before.test.ts holds that for each). One case a weapon here:
+  // its tell, its ticks and its place with the knight standing; one case for all six below: it goes with him.
+
+  /** The shape a tell gave way to: the shape that hits which began on the tick after the tell's last. */
+  const after = (seen: Seen, tell: WeaponShape, kind: WeaponShape['shape']['kind']): WeaponShape[] =>
+    (seen.shapes[seen.ticks.indexOf(tell.until + 1)] ?? []).filter((x) => x.phase === 'live' && x.from === tell.until + 1 && x.shape.kind === kind);
+  /** The starts of the ride's attacks, each moved by `by` ticks, that fall on a tick of the ride. */
+  const shifted = (seen: Seen, starts: number[], by: number) => starts.map((tick) => tick + by).filter((tick) => tick <= seen.ticks.at(-1)!);
+
+  /** The names of the cuts' windows in the data, in the order of the cuts (BALANCE-weapons.md l.124). */
+  const CUT_WINDOWS = [
+    ['w_greatsword_cut1_hit_from_s', 'w_greatsword_cut1_hit_to_s'],
+    ['w_greatsword_cut2_hit_from_s', 'w_greatsword_cut2_hit_to_s'],
+    ['w_greatsword_cut3_hit_from_s', 'w_greatsword_cut3_hit_to_s'],
+  ] as const;
+
+  for (const r of [checkRows('greatsword')[0]!, checkRows('greatsword').at(-1)!]) {
+    it(`greatsword, ${r.label}: every cut is told by its own arc, round the knight, from the attack's start (the first) or the end of the cut before (the rest) to the tick before it hits`, () => {
+      const fx = weaponFixture('greatsword', r.rank, r.form);
+      field(fx);
+      const at = { ...fx.state.rider.pos };
+      const seen = watch(fx, span(fx));
+      const circle = r.form === 'evolved';
+      const scale = scaleOf(rowSetting('w_greatsword_cooldown_s', r), circle ? proseNumber('w_greatsword_cut3_end_s') : settingNumber('w_greatsword_anim_s'));
+      const cuts = settingNumber('w_greatsword_cuts') + (circle ? 1 : 0);
+      const fires = seen.fired.filter((b) => b.beat === 'fire').map((b) => b.tick);
+      const all = tellsOf(seen);
+      let told = 0;
+      let before = 0;
+      for (let i = 0; i < cuts; i++) {
+        const opens = fx.ctx.ticks(proseNumber(CUT_WINDOWS[i]![0]) * scale);
+        const starts = shifted(seen, fires, before);
+        const tells = all.filter((l) => starts.includes(l[0]!.s.from) && l[0]!.s.until - l[0]!.s.from + 1 === opens - before);
+        held(fx, seen, tells, starts, opens - before, 'sector');
+        for (const { s } of tells.flat()) {
+          if (s.shape.kind !== 'sector') continue;
+          expect({ weapon: s.weapon, slot: s.slot, form: s.form }).toEqual({ weapon: 'greatsword', slot: slotOf(fx), form: r.form });
+          expect([s.shape.x, s.shape.y]).toEqual([at.x, at.y]);
+          // The cut that hits is the arc its tell showed.
+          for (const cut of after(seen, s, 'sector')) expect(cut.shape).toEqual(s.shape);
+        }
+        told += tells.length;
+        before = fx.ctx.ticks(proseNumber(CUT_WINDOWS[i]![1]) * scale);
+      }
+      // Every tell of the ride is a cut's, and every cut that began was told.
+      expect(all.length).toBe(told);
+      expect(told).toBeGreaterThan(fires.length);
+      expect(fx.hits.length).toBeGreaterThan(0);
+    });
+  }
+
+  for (const r of [checkRows('frost_horn')[0]!, checkRows('frost_horn').at(-1)!]) {
+    it(`frost_horn, ${r.label}: a gust's wind-up shows the cone it will be, from the knight on the facing, for the wind-up's ticks`, () => {
+      const fx = weaponFixture('frost_horn', r.rank, r.form);
+      field(fx);
+      const at = { ...fx.state.rider.pos };
+      const seen = watch(fx, span(fx));
+      const tells = tellsOf(seen);
+      const scale = scaleOf(rowSetting('w_horn_cooldown_s', r), settingNumber('w_horn_anim_s'));
+      expect(tells.length).toBe(fx.slot.own['attackNo']);
+      held(fx, seen, tells, seen.fired.filter((b) => b.beat === 'fire').map((b) => b.tick), fx.ctx.ticks(settingNumber('w_horn_windup_s') * scale), 'sector');
+      expect(fx.hits.length).toBeGreaterThan(0);
+      for (const { s } of tells.flat()) {
+        if (s.shape.kind !== 'sector') continue;
+        expect({ weapon: s.weapon, slot: s.slot, form: s.form }).toEqual({ weapon: 'frost_horn', slot: slotOf(fx), form: r.form });
+        expect([s.shape.x, s.shape.y]).toEqual([at.x, at.y]);
+        expect(s.shape.rOuter).toBeCloseTo(rowSetting('w_horn_length_L', r));
+        // The gust that hits is the cone its tell showed.
+        for (const gust of after(seen, s, 'sector')) expect(gust.shape).toEqual(s.shape);
+      }
+    });
+  }
+
+  /** The ring a circle's tell gave way to, on the ring's last tick of the ride: the reach it grew to. */
+  const grown = (seen: Seen, tell: WeaponShape): WeaponShape | undefined =>
+    lives(seen).find((l) => l[0]!.s.phase === 'live' && l[0]!.s.shape.kind === 'ring' && l[0]!.s.from === tell.until + 1 && l.at(-1)!.tick === l[0]!.s.until)?.at(-1)!.s;
+
+  for (const r of [checkRows('pyre_nova')[0]!, checkRows('pyre_nova').at(-1)!]) {
+    it(`pyre_nova, ${r.label}: a ring's wind-up shows the whole circle the ring will cross, round the knight, for the wind-up's ticks; the second ring's too`, () => {
+      const fx = weaponFixture('pyre_nova', r.rank, r.form);
+      field(fx);
+      const at = { ...fx.state.rider.pos };
+      const seen = watch(fx, span(fx));
+      const tells = tellsOf(seen);
+      const scale = scaleOf(rowSetting('w_pyre_cooldown_s', r), settingNumber('w_pyre_anim_s'));
+      const windup = fx.ctx.ticks(settingNumber('w_pyre_windup_s') * scale);
+      // A ring's clock starts on its attack's `fire` (the first) or on its own `second` (every ring after it).
+      const firsts = seen.fired.filter((b) => b.beat === 'fire').map((b) => b.tick);
+      const seconds = seen.fired.filter((b) => b.beat === 'second').map((b) => b.tick);
+      expect(firsts.length).toBeGreaterThan(0);
+      expect(seconds.length > 0).toBe(r.form === 'evolved');
+      expect(tells.length).toBe(firsts.length + seconds.length);
+      held(fx, seen, tells.filter((l) => firsts.includes(l[0]!.s.from)), firsts, windup, 'circle', undefined, { kind: 'ring' });
+      // The first ring goes on hitting while the second is told, and on the same bodies: no hit of the one
+      // can be told from the other's by its body, so no body is the second's own here (hits_before.test.ts
+      // holds every hit of the weapon, tick by tick).
+      if (seconds.length > 0) held(fx, seen, tells.filter((l) => seconds.includes(l[0]!.s.from)), seconds, windup, 'circle', () => false, { kind: 'ring' });
+      expect(fx.hits.length).toBeGreaterThan(0);
+      let ended = 0;
+      for (const { s } of tells.flat()) {
+        if (s.shape.kind !== 'circle') continue;
+        expect({ weapon: s.weapon, slot: s.slot, form: s.form }).toEqual({ weapon: 'pyre_nova', slot: slotOf(fx), form: r.form });
+        expect([s.shape.x, s.shape.y]).toEqual([at.x, at.y]);
+        // The ring that hits ends at the reach its tell showed.
+        const ring = grown(seen, s)?.shape;
+        if (ring?.kind !== 'ring') continue;
+        expect(s.shape.r).toBeCloseTo(ring.rOuter);
+        ended += 1;
+      }
+      expect(ended).toBeGreaterThan(0);
+    });
+  }
+
+  for (const r of [checkRows('saints_ray')[0]!, checkRows('saints_ray').at(-1)!]) {
+    it(`saints_ray, ${r.label}: a cast's wind-up shows each beam where it will appear, from the knight, the first on the facing, for the wind-up's ticks`, () => {
+      const fx = weaponFixture('saints_ray', r.rank, r.form);
+      field(fx);
+      const at = { ...fx.state.rider.pos };
+      const facing = facingAngle(fx.state);
+      const seen = watch(fx, span(fx));
+      const tells = tellsOf(seen);
+      const beams = rowSetting('w_ray_beams', r);
+      const scale = scaleOf(rowSetting('w_ray_cooldown_s', r), rowSetting('w_ray_sweep_s', r));
+      const fires = seen.fired.filter((b) => b.beat === 'fire').map((b) => b.tick);
+      expect(tells.length).toBe((fx.slot.own['attackNo'] as number) * beams);
+      held(fx, seen, tells, fires.flatMap((tick) => Array.from({ length: beams }, () => tick)), fx.ctx.ticks(settingNumber('w_ray_windup_s') * scale), 'box', undefined, { count: beams });
+      expect(fx.hits.length).toBeGreaterThan(0);
+      for (const tick of fires) {
+        // The beams of one cast, in the order they are said: each a part of the full turn after the one before.
+        const cast = tells.filter((l) => l[0]!.s.from === tick);
+        cast.forEach((life, b) => {
+          for (const { s } of life) {
+            if (s.shape.kind !== 'box') continue;
+            expect({ weapon: s.weapon, slot: s.slot, form: s.form }).toEqual({ weapon: 'saints_ray', slot: slotOf(fx), form: r.form });
+            // Its root is the knight: the box's middle less its half-length.
+            expect(s.shape.x - s.shape.hx).toBeCloseTo(at.x);
+            expect(s.shape.y - s.shape.hy).toBeCloseTo(at.y);
+            const half = Math.hypot(s.shape.hx, s.shape.hy);
+            expect(s.shape.hx).toBeCloseTo(cos(facing + (b * TURN) / beams) * half);
+            expect(s.shape.hy).toBeCloseTo(sin(facing + (b * TURN) / beams) * half);
+            // The beam that hits is as long and as wide as its tell.
+            for (const beam of after(seen, s, 'box')) {
+              if (beam.shape.kind !== 'box') continue;
+              expect(Math.hypot(beam.shape.hx, beam.shape.hy)).toBeCloseTo(half);
+              expect(beam.shape.w).toBe(s.shape.w);
+            }
+          }
+        });
+      }
+    });
+  }
+
+  it('cathedral_of_dawn: the star is told before each flash after the first, the six beams it will be, for the Ray\'s wind-up\'s ticks before the flash', () => {
+    const r = fusionRow('cathedral_of_dawn');
+    const fx = weaponFixture('cathedral_of_dawn', r.rank, r.form);
+    field(fx);
+    const at = { ...fx.state.rider.pos };
+    const seen = watch(fx, span(fx));
+    const tells = tellsOf(seen);
+    const beams = settingNumber('f_cathedral_beams');
+    // The flash has no wind-up of the plan: its tell lies for the Ray's own before the flash's cooldown ends,
+    // and never longer than the ticks between two flashes.
+    const period = fx.ctx.ticks(settingNumber('f_cathedral_beam_cooldown_s'));
+    const lead = Math.min(fx.ctx.ticks(settingNumber('w_ray_windup_s')), period - 1);
+    const fires = seen.fired.filter((b) => b.beat === 'fire').map((b) => b.tick);
+    expect(fires.length).toBeGreaterThan(1);
+    // The flash after each flash of the ride falls a period later; its tell begins `lead` ticks before it.
+    const starts = shifted(seen, fires, period - lead);
+    // The smoke goes on ticking while the star is told: the star's own are the bodies out of the smoke.
+    const smoke = settingNumber('f_cathedral_smoke_radius_L');
+    const out = new Set(fx.state.enemies.filter((e) => Math.hypot(e.pos.x - at.x, e.pos.y - at.y) > smoke).map((e) => e.id));
+    expect(fx.hits.some((h) => out.has(h.enemyId))).toBe(true);
+    held(fx, seen, tells, starts.flatMap((tick) => Array.from({ length: beams }, () => tick)), lead, 'box', (id) => out.has(id), { count: beams });
+    const key = (s: WeaponShape) => JSON.stringify(s.shape);
+    let flashed = 0;
+    for (const life of tells) {
+      const s = life.at(-1)!.s;
+      expect({ weapon: s.weapon, slot: s.slot, form: s.form }).toEqual({ weapon: 'cathedral_of_dawn', slot: slotOf(fx), form: r.form });
+      // The flash is the beams its tell showed: the same boxes, on the tick after the tell's last.
+      const flash = after(seen, s, 'box');
+      if (flash.length === 0) continue;
+      expect(flash.map(key)).toContain(key(s));
+      flashed += 1;
+    }
+    expect(flashed).toBeGreaterThan(0);
+  });
+
+  it('frostfire_maelstrom: the ice ring is told before each attack after the first, the whole circle the rings will cross, for the Pyre\'s wind-up\'s ticks before the attack', () => {
+    const r = fusionRow('frostfire_maelstrom');
+    const fx = weaponFixture('frostfire_maelstrom', r.rank, r.form);
+    field(fx);
+    const at = { ...fx.state.rider.pos };
+    const seen = watch(fx, span(fx));
+    const tells = tellsOf(seen);
+    // The ice ring has no wind-up of the plan: its tell lies for the Pyre's own before the cooldown ends.
+    const cooldown = settingNumber('f_frostfire_cooldown_s');
+    const scale = scaleOf(cooldown, settingNumber('f_frostfire_fire_delay_s') + settingNumber('w_pyre_hit_s'));
+    const period = fx.ctx.ticks(Math.max(settingNumber('cooldown_min_s'), cooldown));
+    const lead = Math.min(fx.ctx.ticks(settingNumber('w_pyre_windup_s') * scale), period - 1);
+    const fires = seen.fired.filter((b) => b.beat === 'fire').map((b) => b.tick);
+    expect(fires.length).toBeGreaterThan(1);
+    held(fx, seen, tells, shifted(seen, fires, period - lead), lead, 'circle', undefined, { kind: 'ring' });
+    expect(fx.hits.length).toBeGreaterThan(0);
+    let ended = 0;
+    for (const { s } of tells.flat()) {
+      if (s.shape.kind !== 'circle') continue;
+      expect({ weapon: s.weapon, slot: s.slot, form: s.form }).toEqual({ weapon: 'frostfire_maelstrom', slot: slotOf(fx), form: r.form });
+      expect([s.shape.x, s.shape.y]).toEqual([at.x, at.y]);
+      // The ice ring ends at the reach its tell showed.
+      const ring = grown(seen, s)?.shape;
+      if (ring?.kind !== 'ring') continue;
+      expect(s.shape.r).toBeCloseTo(ring.rOuter);
+      ended += 1;
+    }
+    expect(ended).toBeGreaterThan(0);
+  });
+
+  // "where the place can still move in the wind-up the show goes with it" (the lead, 5:41 PM MT): each of the
+  // six is laid from the knight, so each goes with him: its root is where he is on every tick it is said.
+  const TOLD: { id: string; row: CheckRow }[] = [
+    ...['greatsword', 'frost_horn', 'pyre_nova', 'saints_ray'].flatMap((id) => [checkRows(id)[0]!, checkRows(id).at(-1)!].map((row) => ({ id, row }))),
+    ...['cathedral_of_dawn', 'frostfire_maelstrom'].map((id) => ({ id, row: fusionRow(id) })),
+  ];
+  it.each(TOLD.map((c) => [`${c.id}, ${c.row.label}`, c] as const))('%s: the tell goes with the knight: on every tick it is said its root is where he is on that tick', (_name, c) => {
+    const fx = weaponFixture(c.id, c.row.rank, c.row.form);
+    field(fx);
+    const place = new Map<number, { x: number; y: number }>();
+    const seen = watch(fx, span(fx), (f) => {
+      rideStraight(f);
+      place.set(f.state.clock.tick, { ...f.state.rider.pos });
+    });
+    const told = tellsOf(seen).flat();
+    expect(told.length).toBeGreaterThan(0);
+    expect(new Set(told.map((at) => JSON.stringify(place.get(at.tick)))).size).toBeGreaterThan(1);
+    for (const { tick, s } of told) {
+      const at = place.get(tick)!;
+      const root = s.shape.kind === 'box' ? { x: s.shape.x - s.shape.hx, y: s.shape.y - s.shape.hy } : s.shape.kind === 'sector' || s.shape.kind === 'circle' ? { x: s.shape.x, y: s.shape.y } : undefined;
+      expect(root, `${s.shape.kind} at tick ${tick}`).toBeDefined();
+      expect(root!.x).toBeCloseTo(at.x);
+      expect(root!.y).toBeCloseTo(at.y);
     }
   });
 });

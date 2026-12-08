@@ -1,3 +1,7 @@
+// SINCE DEC 6, 2026 (the lead's order of 8:19 PM MT: "the plan as written [...] the four fifths of T50 goes"):
+// which names stand on one line and which on two is the plan's rule of the room, held with its figures by
+// tests/ui/warning-room.test.ts; the two clauses here that named four fifths are stated by what is drawn: a name on
+// two lines and a name on one, each at its size on its plate. They are my own clauses of T50, moved by me.
 // THE TWO-LINE WARNING PLATE (the lead's order of Dec 5, 2026, 7:55 PM MT, T50; with the kit builder, who makes
 // the taller plate and names its rooms in the kit's register):
 // "a name whose one-line share would fall under four fifths goes on two lines on the taller plate at its full
@@ -19,11 +23,13 @@ import { bind } from '../../src/ui/binders/boss_warning';
 import { freshRunUi } from '../../src/ui/flow';
 import { COMMITTED, plateRooms, type Piece } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import table from '../../src/ui/name-plates.json';
+import { sizeAt } from '../../src/ui/text-size';
 import type { Rect } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
 import { runState, warn } from './binders/boss_helpers';
 import { layoutsOf, type Held } from './fit/walk';
-import { WHOLE_PX, apart, blockOf, composed, everyName, holds, lineBoxes, linesOf, meets, oneLineWidth, ready, within, type Named, type Word } from './warning-walk';
+import { WHOLE_PX, apart, blockOf, composed, everyName, holds, lineBoxes, linesOf, meets, ready, within, type Named, type Word } from './warning-walk';
 
 /** The time the walk may take, in ms: every name is composed in every carried file of the warning. A test's patience, not a number of the game. */
 const PLATE_MS = 240_000;
@@ -35,8 +41,8 @@ const SCREEN = 'boss_warning';
 const NAME_KEY = 'run.boss.name_banner';
 /** The keys of the kind words begin so (game-plan/GAME-PLAN-text.md, the rows of Screen 17). */
 const KIND_KEYS = 'run.boss.kind_';
-/** The lead's bound (7:00 PM and 7:55 PM MT): under this share of its size on one line, a name goes on two. No number of the game. */
-const LEAST_SHARE = 4 / 5;
+/** The windows where a name may stand one step down, at the kind word's size, by plate (src/ui/name-plates.json `step`; game-plan/SCREENS-run.md, Screen 17: "On the iPad alone"). */
+const STEP = (table as unknown as { step?: Record<string, readonly string[] | undefined> }).step ?? {};
 /** The lead's bound (7:55 PM MT): "no ink within half a stud of a stud". */
 const STUD_SHARE = 1 / 2;
 /** What a share or a size may differ by and be the same: a sum's rounding. */
@@ -52,8 +58,8 @@ interface Row {
   nameEl: LayoutElement; kindEl: LayoutElement;
   /** The plate drawn under the name, and the file's own banner (its part, and its box in px as the file lays it). */
   plate: { rect: Rect; piece: Piece }; own: { part: string; rect: Rect };
-  /** The share of its size the name would be set at on one line of the file's own plate. */
-  share: number;
+  /** The name's full size in px, as the file gives it. */
+  full: number;
 }
 
 describe('the two-line warning plate, for every fight of every land', () => {
@@ -89,9 +95,7 @@ describe('the two-line warning plate, for every fight of every land', () => {
         const banner = held.file.elements.filter((el) => el.part !== undefined && el.hidden !== true && middle(el)).pop();
         if (banner === undefined || name.unit === undefined) throw new Error(`${held.name}: no banner of the file's own under the name`);
         const own = { part: banner.part!, rect: { x: 0, y: 0, width: banner.box![2]! * name.unit, height: banner.box![3]! * name.unit } };
-        // On one line of the file's own plate: in the room its row of the register names, else in the room the file gives the name.
-        const room = plateRooms(COMMITTED, { ...plate.piece, part: own.part }, own.rect)?.name.width ?? (nameEl.box![2]! - 2 * (typeof nameEl.pad === 'number' ? nameEl.pad : 0)) * name.unit;
-        rows.push({ held, one, name, kind, lines: linesOf(name, nameEl, file), nameEl, kindEl, plate, own, share: Math.min(1, room / oneLineWidth(name, nameEl)) });
+        rows.push({ held, one, name, kind, lines: linesOf(name, nameEl, file), nameEl, kindEl, plate, own, full: sizeAt(byKey(held.file.elements, NAME_KEY)[0]!, held.file) * name.unit });
       }
     }
   }, PLATE_MS);
@@ -100,8 +104,8 @@ describe('the two-line warning plate, for every fight of every land', () => {
   /** By window, how many names are at fault and the first of them: a list a person can read. */
   const told = (faults: string[]): string[] => faults.slice().sort();
 
-  it('a name whose one-line share would fall under four fifths stands on two lines on the taller plate at its full size', () => {
-    const long = rows.filter((row) => row.share < LEAST_SHARE);
+  it('a name on two lines stands at its full size on the taller plate, inside it and clear of the kind word, and no name stands on more lines than two', () => {
+    const long = rows.filter((row) => row.lines.length !== 1);
     expect(rows.length).toBe(names * layoutsOf(SCREEN).length);
     expect(long.length).toBeGreaterThan(0);
     const faults: string[] = [];
@@ -109,15 +113,15 @@ describe('the two-line warning plate, for every fight of every land', () => {
       const block = blockOf(row.name, row.nameEl, row.lines);
       const kindBlock = blockOf(row.kind, row.kindEl, linesOf(row.kind, row.kindEl, row.held.file));
       const why: string[] = [];
-      if (row.lines.length !== TWO) why.push(`stands on ${row.lines.length} line${row.lines.length === 1 ? '' : 's'} at ${block.fit.toFixed(3)} of its size (one line would be ${row.share.toFixed(3)})`);
-      else if (block.fit < 1 - SAME) why.push(`stands on two lines at ${block.fit.toFixed(3)} of its size`);
+      if (row.lines.length !== TWO) why.push(`stands on ${row.lines.length} lines`);
+      else if (block.fit < 1 - SAME || Math.abs(row.name.sizePx - row.full) > SAME) why.push(`stands on two lines at ${(row.name.sizePx * block.fit).toFixed(1)} px, its size is ${row.full.toFixed(1)}`);
       if (row.plate.piece.part === row.own.part || COMMITTED.parts[row.plate.piece.part] === undefined) why.push(`stands on ${row.plate.piece.part}, the one-line plate`);
       else if (row.plate.rect.height <= row.own.rect.height + WHOLE_PX) why.push(`stands on a plate ${Math.round(row.plate.rect.height)} px tall, no taller than the one-line plate (${Math.round(row.own.rect.height)} px)`);
       if (!within(block.rect, row.plate.rect)) why.push('reaches out of its plate');
       if (meets(block.rect, kindBlock.rect)) why.push('meets the kind word');
       if (why.length > 0) faults.push(`${said(row)} ${why.join('; ')}`);
     }
-    console.log(`the two-line plate: ${long.length} of ${rows.length} judged would be set under ${LEAST_SHARE} on one line; ${faults.length} of them at fault`);
+    console.log(`the two-line plate: ${long.length} of ${rows.length} judged stand on two lines; ${faults.length} of them at fault`);
     expect(told(faults)).toEqual([]);
   }, PLATE_MS);
 
@@ -155,15 +159,15 @@ describe('the two-line warning plate, for every fight of every land', () => {
     expect(told(faults)).toEqual([]);
   }, PLATE_MS);
 
-  it('every other name stays on the one-line plate, on one line, at four fifths of its size or more', () => {
-    const short = rows.filter((row) => row.share >= LEAST_SHARE);
+  it('every other name stays on the file\'s own plate, on one line, never set under its size: where the table names a step for the window, at its size or at the kind word\'s', () => {
+    const short = rows.filter((row) => row.lines.length === 1);
     expect(short.length).toBeGreaterThan(0);
     const faults: string[] = [];
     for (const row of short) {
       const block = blockOf(row.name, row.nameEl, row.lines);
       const why: string[] = [];
-      if (row.lines.length !== 1) why.push(`stands on ${row.lines.length} lines (${row.lines.join(' / ')})`);
-      if (block.fit < LEAST_SHARE - SAME) why.push(`is set at ${block.fit.toFixed(3)} of its size`);
+      const stepped = (STEP[row.own.part] ?? []).includes(row.held.file.shape) && Math.abs(row.name.sizePx - row.kind.sizePx) <= SAME;
+      if (block.fit < 1 - SAME || (Math.abs(row.name.sizePx - row.full) > SAME && !stepped)) why.push(`is set at ${(row.name.sizePx * block.fit).toFixed(1)} px, its size is ${row.full.toFixed(1)}`);
       if (row.plate.piece.part !== row.own.part) why.push(`stands on ${row.plate.piece.part}, not the file's own ${row.own.part}`);
       if (Math.abs(row.plate.rect.height - row.own.rect.height) > WHOLE_PX) why.push(`stands on a plate ${Math.round(row.plate.rect.height)} px tall, the file's own is ${Math.round(row.own.rect.height)}`);
       if (why.length > 0) faults.push(`${said(row)} ${why.join('; ')}`);

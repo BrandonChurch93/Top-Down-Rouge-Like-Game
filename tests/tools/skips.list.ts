@@ -22,6 +22,22 @@
 // lead's yes by mail, 5:41 PM MT): each is the builder whose commit wrote the place, read from the history;
 // 15 of them are read and confirmed by no owner yet, and are named in work/reports/tools_builder.md.
 //
+// REFILLED (Dec 7, 2026, on the join of round T56 over main 82bb6099, by the lead): 3 places new (a todo of
+// tests/sim/boss/bombardier-ring-wall, and a fails each of tests/world/bodies/boss-flash and ice-phial, both
+// owed anew after the rides of the join are recorded), 1 under a new title (the runIf of
+// tests/scenes/level/ring-spot, whose ring is now held on the shown spot of the boss).
+//
+// LIFTED (Dec 7, 2026, the bodies builder, by the lead's order of 4:18 AM MT): the two fails of
+// tests/world/bodies/boss-flash and ice-phial are gone: their records are made anew over the rides of the join
+// 86ef8dca, and their rows are out of this list.
+//
+// REFILLED (Dec 7, 2026, on the last cut of round T57, d7f73127, by the lead's order of 12:02 PM MT): 5 places
+// new and 3 gone. New, with the movers' joined head c7b52d26: a todo of tests/sim/boss/giant-last-resort, the
+// measure tests/sim/boss/giant-no-room.measure (its group and its tests, ridden only when asked) and a todo of
+// tests/sim/boss/warlord-sent-ride; new with the piece of screens helper 3: a fails of tests/ui/bar-in-strip.
+// Gone, with the joined head: two todos of tests/sim/boss/beat and one of tests/sim/boss/run-stop. The owners
+// of the five are READ from the commits that wrote the places and confirmed by no owner yet.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -39,11 +55,13 @@ export const KEPT = [
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/scenes/level/ring-spot.test.ts', how: 'it.runIf', name: 'in a warning in which the would-be spot jumps at a prop, the drawn ring moves between two ticks by no more than the knight\\\'s own move and the glide\\\'s step, lies on the camera\\\'s aim on every tick, and does not step at the lock', owner: 'scene_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/scenes/level/ring-spot.test.ts', how: 'it.runIf', name: 'in a warning in which the would-be spot jumps at a prop, the drawn ring moves between two ticks by no more than the knight\\\'s own move and the glide\\\'s step, lies on the boss\\\'s shown spot on every tick, and does not step at the lock', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/warning-seen.test.ts', how: 'it.runIf', name: 'MEASURED, written out: the four windows at the views asked, every card, four sides, four ways of riding', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/warning-seen.test.ts', how: 'it.runIf', name: 'MET ON THE STORED RIDES, written out: every mark of an elite, a named elite or a boss at the step it begins to hurt, as the ride was recorded', owner: 'scene_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/sim/boss/beat.test.ts', how: 'it.todo', name: 'staggers, what it takes from the guards: a paused guard stands still (LA4-scorched-wastes.md l.158): no word of the contract by which a boss stands a helper still (asked for CONTRACT 4)', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/sim/boss/beat.test.ts', how: 'it.todo', name: 'a beat\\\'s guardsTo: the living guards walk to the place, their touch deals nothing and they begin no attack (LA3-blighted-mire.md l.141): the hold waits for Enemy.holdAttackUntil (CONTRACT 3), the walk and the touch for a word of the contract by which a boss sends its helpers (asked for CONTRACT 4)', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/boss/bombardier-ring-wall.test.ts', how: 'it.todo', name: 'the Citadel\\\'s Slam, laid round the Hammer Warden: its kegs lie inside a locked ring against a knight who stands at the wall (l.127)', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/boss/giant-last-resort.test.ts', how: 'it.todo', name: 'pinned with a lane shorter than one tick of the lunge, it still attacks the knight who stands still', owner: 'boss_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/boss/giant-no-room.measure.test.ts', how: 'describe.skipIf', name: 'MEASURE: the places of knight and giant that leave a refused giant no room to back off, land 1', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by GIANT_NO_ROOM=1 (the head of the file says so)' },
+  { file: 'tests/sim/boss/giant-no-room.measure.test.ts', how: 'it.skipIf', name: '${w.what} of ${w.level} fight ${w.fight} (${w.shape})', owner: 'boss_builder', lifts: 'none: under the measure above; a fight whose giant has no plain attack that is a lunge is not measured' },
   { file: 'tests/sim/boss/lands-moments.test.ts', how: 'it.todo', name: 'the eye-spots on "Lost in the Dust key 3" (LA7-gloaming-glade.md l.141): the key\\\'s tick stands in the signature\\\'s file and the plan names no time of a key of that stand', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/lords/live-shape.measure.test.ts', how: 'describe.runIf', name: 'a measure: what every lord\\\'s danger hazard is told with, hurts with and prints', owner: 'lords_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/lords/lord-ride-by-play.test.ts', how: 'it.runIf', name: 'the figures of LORD 39\'s mail for ${MAILED.window}: the block ${MAILED.blockPct} per cent, clear ${MAILED.clearL} L, need ${MAILED.need} against the cap boss_camera_max_zoom_out, the ring fitting only under a strip of ${MAILED.fitsUnderL} L or less', owner: 'lords_builder', lifts: 'UNKNOWN' },
@@ -59,7 +77,6 @@ export const KEPT = [
   { file: 'tests/sim/boss/ringspot.test.ts', how: 'it.runIf', name: 'const slides = it.runIf(RING_SLIDES_OFF_PROPS);', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/ringspot.test.ts', how: 'it.runIf', name: 'const stays = it.runIf(!RING_SLIDES_OFF_PROPS);', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/role-corners.measure.test.ts', how: 'describe.skipIf', name: 'O790, a measure: the corners of a card\\\'s rectangle beside the STAND-IN, and W4\\\'s told sides beside the ring\\\'s wall', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/sim/boss/run-stop.test.ts', how: 'it.todo', name: 'the Breaker\\\'s Charge stopped by a prop: it leans on the prop, in it by nothing', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/runner-chase.measure.test.ts', how: 'describe.runIf', name: 'a measure: the Runner before the plan\\\'s all-upgrades rider, as he rides and as he chases', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/runner-la6.test.ts', how: 'it.todo', name: 'by the plan\\\'s own numbers: tithe_rider.greed_coins (l.159 "at least three") and tithe_rider.greed_window_s (l.159 "within 2.0 s"), asked of the data agent; the tests above run on them from the data set that names them', owner: 'scaffold_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/runner-la7.test.ts', how: 'it.todo', name: 'its hounds\\\' copies cannot be pinned (l.196): a Fae Glamour copy is the hounds\\\' land rule; only the Horse-Thief\\\'s own body carries this shadow', owner: 'scaffold_builder', lifts: 'UNKNOWN' },
@@ -71,6 +88,7 @@ export const KEPT = [
   { file: 'tests/sim/boss/skylord-la7.test.ts', how: 'it.todo', name: 'any mark inside the cloud is drawn on top of the haze (l.140): the picture\\\'s', owner: 'scaffold_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/still-knight.test.ts', how: 'it.todo', name: 'the Runner and a knight who stands still: no bound on its time with no tell (ruled: he wins nothing by standing, the Runner leaves)', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/warlord-ride.test.ts', how: 'it.skipIf', name: 'the measure: ${form}, ${name}, from the level\'s start to its last fight', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/boss/warlord-sent-ride.test.ts', how: 'it.todo', name: 'a sent guard\\\'s touch lands no hit on the knight in the real loop ("harmless while moving", LA3-blighted-mire.md l.141): the word is written (Enemy.harmlessUntil, held above on every tick), and waits for its reader where a body\\\'s touch is tested against the rider (harmlessAt in the rider\\\'s step 10, src/sim/rider/, not a file of this seat)', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/warlord.test.ts', how: 'it.todo', name: 'a hasted guard moves one speed step faster (l.502): the rally\\\'s link is the enemies\\\' own bag; the contract has no word by which a boss lays it (CONTRACT 3, E7 (a), words only)', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/warlord.test.ts', how: 'it.todo', name: 'guards keep warlord.guard_keep_L from the rider in the Warlord\\\'s tells, and one guard attacks at a time (l.485): a guard\\\'s walk and its attacks\\\' turn are the enemies\\\' own; no word of the contract', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/cards/armoury.real.test.ts', how: 'it.skipIf', name: '${shown(id)}: picked, it takes a ${kind} slot at the card\'s rank and the world rides on with it', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
@@ -107,6 +125,7 @@ export const KEPT = [
   { file: 'tests/sim/weapons/blight_curse.real.test.ts', how: 'describe.runIf', name: 'the Blight Curse and the real enemies\\\' removals (a boss warning, the far removal, a withdrawal, a helper fading)', owner: 'weapons_builder', lifts: 'UNKNOWN' },
   { file: 'tests/tools/pre-push-fixture/ride.test.ts', how: 'it.skip', name: 'rides on every host (skipped where the fixture is asked to play an unfit host)', owner: 'tools_builder', lifts: 'none: the fixture of tools/pre-push.mjs, skipped only where tests/tools/pre-push.test.ts asks it to play an unfit host' },
   { file: 'tests/tools/review.test.ts', how: 'it.skipIf', name: 'reads the cut of the repo\'s own kit pieces (needs ${lib.KIT_PARTS}/ in the clone; skipped without it)', owner: 'tools_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
+  { file: 'tests/ui/bar-in-strip.test.ts', how: 'it.fails', name: 'under every name the game writes on TWO lines the block ends no lower than the strip (the main of today breaks it: the cases are printed)', owner: 'screens_helper_3', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/chest-lesson.test.ts', how: 'it.skip', name: 'THE RECORD equals its source: the plates as the planning composed them, by src/ui/carry-first-chest-lesson.mjs --check (skipped where the source is not on hand)', owner: 'screens_helper_2', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/binders/chest-show.test.ts', how: 'it.skipIf', name: 'the locks: one tile for each place, in order; those that have begun to lock framed, the others not; no tile on another or on the chest\\\'s words', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/chest-show.test.ts', how: 'it.skipIf', name: 'a place that pays gold locks as any does and shows no item: the tiles are the ranks\\\', framed by their own places', owner: 'screens_helper_2', lifts: 'UNKNOWN' },

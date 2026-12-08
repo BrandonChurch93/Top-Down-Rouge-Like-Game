@@ -12,13 +12,16 @@
  * @typedef {{ step: number, inView: number, overlay: string | null, stage: string | null, paused: boolean,
  *   boss: { fight: number, last: boolean, stage: string } | null, bossMarks: number, ended: boolean,
  *   pace: number, held: string, mutation?: string, mutationFinal?: string, pickupsInView?: number,
- *   statusInView?: number, named?: string, chests?: string, drops?: string }} TraceStep
+ *   statusInView?: number, named?: string, chests?: string, drops?: string,
+ *   show?: { moment: string, place: number | null, step: number, of: number } }} TraceStep
  * A ride after `step` steps: the picture the page draws at toTick(step). `pace` is the knight's speed as a
  * share of his mount's (1 is the whole of it); `held` is the weapons he carries, each with its rank and form;
  * `mutation` is the mount's mutation, each element with its stage, and `mutationFinal` the elements at the
  * last stage the data names; `pickupsInView` and `statusInView` count the pickups lying in the view and the
  * enemies in it whose body shows a status; `named` is the named elites that stand in the view, by their data
- * id; `chests` the ids of the chests that lie in it untouched, `drops` of those that dropped in it on this step.
+ * id; `chests` the ids of the chests that lie in it untouched, `drops` of those that dropped in it on this step;
+ * `show`, on a step the ride's first chest stands on its reveal under the app's show, the show's moment by the
+ * app's name, the show's step the picture stands on and the show's whole length (traceOf, firstChestShowAt).
  */
 
 /** The whole of the mount's speed, as a share: the knight at a gallop. */
@@ -35,6 +38,13 @@ export const SEVERAL = 3;
 export const SEVERAL_LEAST = 2;
 /** Where the kit says "several evolved weapons": the row of `arsenal` in the table of the judged views. */
 export const SEVERAL_SAID = 'kit/02-SUBJECT.md l.151';
+
+/**
+ * The app's word for the moment of a chest's show at its fullest (src/app/chest-show/index.ts, MomentName; the
+ * screen's parts, src/ui/flow.ts, SHOW_ORDER). A word of the app and no number of the game; held against the
+ * app's own schedule by tests/capture/chest-wait.test.ts.
+ */
+export const SHOW_PEAK = 'peak';
 
 /** The weapons of a step, from its `held`: [{ item, rank, form }]. */
 const weaponsOf = (t) => (typeof t.held === 'string' && t.held !== '' ? t.held.split(',').map((w) => { const [item, rank, form] = w.split(':'); return { item, rank: Number(rank), form }; }) : []);
@@ -195,13 +205,38 @@ export const FINDERS = {
     for (const hand of hands) if (hand.steps.at(-1).inView > found.steps.at(-1).inView) found = hand;
     return { step: found.last, words: `hand ${hands.indexOf(found) + 1} of ${hands.length}, over ${found.steps.at(-1).inView} enemies in the view` };
   },
-  /** "a chest opening": the middle of the first chest's reveal; the chest's first picture when it opens without one. */
+  /**
+   * "a chest opening": THE PEAK OF THE FIRST CHEST'S SHOW (the lead's ruling of Dec 7, 2026, 12:28 AM MT: "THE
+   * PEAK, the step where the show stands at its fullest (the chest open, its light at the most, the reward
+   * card whole). Say in the record which step of the 360 that is and by which rule it is found, so that it
+   * does not drift when the show is rebuilt"; "The lid is the clips, not the stills"). It is found by the NAME
+   * the app's show gives its moment (SHOW_PEAK), on the steps the trace holds of that show (`show`, from
+   * tools/lib/judged-ride.mjs, traceOf with chestShowOf): no step of the show is typed, so a show rebuilt with
+   * other lengths gives the same picture of it, and the words name the show's step and its whole length.
+   * PICK (the ruling names the peak and no step of it; kit/addenda/030 gives the peak a length and no fullest
+   * step): its FIRST picture with no pause on it. By the app's schedule the peak's own cue and the first beat
+   * of its strobe fall on the peak's first step and the gold's figure stands whole from it
+   * (src/app/chest-show/index.ts, `lay('peak', ...)`, `lights`, `gold.whole`), and the app tells the screen
+   * every place locked from it (src/app/core.ts, showAsk: `locked` of the peak is the chest's places). To
+   * undo: another picture of `peak` here, one line.
+   * Where the trace holds no peak of the first chest (a ride whose rider did not wait through the show, a
+   * first chest with a change ready, whose show ends at the choice, a trace made without the show): the
+   * middle of the first chest's reveal, as before the ruling, and the words say that no peak stood; the
+   * chest's first picture when it opens without a reveal.
+   */
   chestOpening(trace) {
     const [chest] = spans(trace, (t) => t.overlay === 'chest' && !t.paused);
     if (!chest) throw new Error('the ride never opens a chest');
+    const peak = trace.filter((t) => t.show !== undefined && t.show !== null && t.show.moment === SHOW_PEAK && !t.paused);
+    if (peak.length > 0) {
+      const at = peak[0];
+      return { step: at.step, words: `the peak of the first chest's show at its first picture: step ${at.show.step} of the show's ${at.show.of}, found by the name of the app's moment "${SHOW_PEAK}" (the ride's steps ${at.step} to ${peak.at(-1).step} hold it)` };
+    }
     const reveal = chest.steps.filter((t) => t.stage === 'reveal');
     if (reveal.length === 0) return { step: chest.first, words: `the first chest as it opens, with no reveal (steps ${chest.first} to ${chest.last})` };
-    return { step: reveal[Math.floor(reveal.length / 2)].step, words: `the middle of the first chest's reveal (steps ${reveal[0].step} to ${reveal.at(-1).step})` };
+    const shown = trace.filter((t) => t.show !== undefined && t.show !== null);
+    const none = shown.length === 0 ? '' : `: its show reaches no peak in this ride (it stood ${new Set(shown.map((t) => t.show.step)).size} of its ${shown[0].show.of} steps)`;
+    return { step: reveal[Math.floor(reveal.length / 2)].step, words: `the middle of the first chest's reveal (steps ${reveal[0].step} to ${reveal.at(-1).step})${none}` };
   },
   /** "Chest": the first chest's summary, at its last picture. */
   chestSummary(trace) {

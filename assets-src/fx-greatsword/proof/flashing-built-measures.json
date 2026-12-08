@@ -1,0 +1,3372 @@
+{
+ "main": "6315bbcc97e4cf4e9a13a6d21c09ab17534590d8",
+ "found": 8,
+ "far": 0.8,
+ "white": 230,
+ "box": [
+  1.7,
+  1.7,
+  3.2,
+  0.1
+ ],
+ "cases": {
+  "g p wide": {
+   "began": 933,
+   "step": 5,
+   "tick": 938,
+   "pxPerL": 106.66,
+   "reachPx": 213.3,
+   "steps": {
+    "on": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 44.5,
+      "farLiftAbs": 44.5,
+      "nearLift": 17.0,
+      "floorUneven": 52.2,
+      "floorLum": 163.2,
+      "foundTo": 0.98,
+      "farPx": 15741,
+      "wayDot": 0.972,
+      "movedPx": 30243,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 44.6,
+      "farLiftAbs": 44.6,
+      "nearLift": 16.2,
+      "floorUneven": 43.4,
+      "floorLum": 138.2,
+      "foundTo": 0.98,
+      "farPx": 15729,
+      "wayDot": 0.977,
+      "movedPx": 30911,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "farLift": 57.9,
+      "farLiftAbs": 57.9,
+      "nearLift": 13.3,
+      "floorUneven": 38.7,
+      "floorLum": 143.6,
+      "foundTo": 1.0,
+      "farPx": 15725,
+      "wayDot": 1.0,
+      "movedPx": 37300,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "farLift": 47.8,
+      "farLiftAbs": 47.8,
+      "nearLift": 9.8,
+      "floorUneven": 35.5,
+      "floorLum": 141.5,
+      "foundTo": 0.98,
+      "farPx": 15709,
+      "wayDot": 1.0,
+      "movedPx": 36171,
+      "otherBlowsPx": 0
+     }
+    ],
+    "red": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 31.6,
+      "farLiftAbs": 31.6,
+      "nearLift": 15.3,
+      "floorUneven": 29.5,
+      "floorLum": 137.0,
+      "foundTo": 0.98,
+      "farPx": 15741,
+      "wayDot": 0.975,
+      "movedPx": 30788,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 31.7,
+      "farLiftAbs": 31.7,
+      "nearLift": 14.4,
+      "floorUneven": 36.5,
+      "floorLum": 128.1,
+      "foundTo": 0.98,
+      "farPx": 15729,
+      "wayDot": 0.976,
+      "movedPx": 30775,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "farLift": 39.1,
+      "farLiftAbs": 39.1,
+      "nearLift": 11.6,
+      "floorUneven": 32.9,
+      "floorLum": 135.0,
+      "foundTo": 0.98,
+      "farPx": 15725,
+      "wayDot": 1.0,
+      "movedPx": 37251,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "farLift": 31.6,
+      "farLiftAbs": 31.6,
+      "nearLift": 8.3,
+      "floorUneven": 33.3,
+      "floorLum": 136.5,
+      "foundTo": 0.98,
+      "farPx": 15709,
+      "wayDot": 1.0,
+      "movedPx": 35836,
+      "otherBlowsPx": 0
+     }
+    ],
+    "off": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 31.6,
+      "farLiftAbs": 31.6,
+      "nearLift": 15.4,
+      "floorUneven": 41.8,
+      "floorLum": 120.4,
+      "foundTo": 0.98,
+      "farPx": 15741,
+      "wayDot": 0.976,
+      "movedPx": 31031,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 31.7,
+      "farLiftAbs": 31.7,
+      "nearLift": 14.6,
+      "floorUneven": 40.1,
+      "floorLum": 121.6,
+      "foundTo": 0.98,
+      "farPx": 15729,
+      "wayDot": 0.977,
+      "movedPx": 30885,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "farLift": 41.8,
+      "farLiftAbs": 41.8,
+      "nearLift": 11.9,
+      "floorUneven": 33.3,
+      "floorLum": 127.7,
+      "foundTo": 0.98,
+      "farPx": 15725,
+      "wayDot": 1.0,
+      "movedPx": 37446,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "farLift": 33.0,
+      "farLiftAbs": 33.0,
+      "nearLift": 8.7,
+      "floorUneven": 34.1,
+      "floorLum": 129.0,
+      "foundTo": 0.98,
+      "farPx": 15709,
+      "wayDot": 1.0,
+      "movedPx": 36008,
+      "otherBlowsPx": 0
+     }
+    ]
+   },
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "onLighterAtMost": {
+    "red": 70.1,
+    "off": 72.1
+   },
+   "reducedAgainstOffPxDiffer": 30,
+   "body": {
+    "body": "enemy_la1_boar_raider",
+    "radiusPx": 21.3,
+    "step": 5,
+    "on": {
+     "whiteOfBlow": 0.3361,
+     "blowOn": 0.9815,
+     "lighter": 73.5
+    },
+    "red": {
+     "whiteOfBlow": 0.0151,
+     "blowOn": 0.999,
+     "lighter": 47.2
+    },
+    "off": {
+     "whiteOfBlow": 0.0012,
+     "blowOn": 0.9998,
+     "lighter": 59.1
+    }
+   },
+   "pieceOnStill": [
+    812,
+    303,
+    1230,
+    721
+   ],
+   "reducedEqualsOffInThePiece": false
+  },
+  "g p phoneUpright": {
+   "began": 933,
+   "step": 5,
+   "tick": 938,
+   "pxPerL": 128.59,
+   "reachPx": 257.2,
+   "steps": {
+    "on": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 45.5,
+      "farLiftAbs": 45.5,
+      "nearLift": 13.0,
+      "floorUneven": 47.8,
+      "floorLum": 165.2,
+      "foundTo": 0.98,
+      "farPx": 22855,
+      "wayDot": 0.976,
+      "movedPx": 42213,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 45.5,
+      "farLiftAbs": 45.5,
+      "nearLift": 11.6,
+      "floorUneven": 38.8,
+      "floorLum": 138.8,
+      "foundTo": 0.98,
+      "farPx": 22855,
+      "wayDot": 0.981,
+      "movedPx": 43138,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "farLift": 63.7,
+      "farLiftAbs": 63.7,
+      "nearLift": 10.3,
+      "floorUneven": 35.7,
+      "floorLum": 139.9,
+      "foundTo": 1.0,
+      "farPx": 22861,
+      "wayDot": 1.0,
+      "movedPx": 53330,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "farLift": 52.1,
+      "farLiftAbs": 52.1,
+      "nearLift": 8.7,
+      "floorUneven": 33.1,
+      "floorLum": 138.5,
+      "foundTo": 0.98,
+      "farPx": 22843,
+      "wayDot": 1.0,
+      "movedPx": 53117,
+      "otherBlowsPx": 0
+     }
+    ],
+    "red": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 32.5,
+      "farLiftAbs": 32.5,
+      "nearLift": 11.4,
+      "floorUneven": 22.3,
+      "floorLum": 139.7,
+      "foundTo": 0.98,
+      "farPx": 22855,
+      "wayDot": 0.98,
+      "movedPx": 43326,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 32.5,
+      "farLiftAbs": 32.5,
+      "nearLift": 9.8,
+      "floorUneven": 34.2,
+      "floorLum": 130.3,
+      "foundTo": 0.98,
+      "farPx": 22855,
+      "wayDot": 0.98,
+      "movedPx": 42918,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "farLift": 43.1,
+      "farLiftAbs": 43.1,
+      "nearLift": 8.6,
+      "floorUneven": 32.1,
+      "floorLum": 133.5,
+      "foundTo": 0.98,
+      "farPx": 22861,
+      "wayDot": 1.0,
+      "movedPx": 53117,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "farLift": 34.3,
+      "farLiftAbs": 34.3,
+      "nearLift": 7.6,
+      "floorUneven": 30.8,
+      "floorLum": 134.5,
+      "foundTo": 0.98,
+      "farPx": 22843,
+      "wayDot": 1.0,
+      "movedPx": 52892,
+      "otherBlowsPx": 0
+     }
+    ],
+    "off": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 32.6,
+      "farLiftAbs": 32.6,
+      "nearLift": 11.7,
+      "floorUneven": 40.4,
+      "floorLum": 123.6,
+      "foundTo": 0.98,
+      "farPx": 22855,
+      "wayDot": 0.981,
+      "movedPx": 43733,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 32.5,
+      "farLiftAbs": 32.5,
+      "nearLift": 10.0,
+      "floorUneven": 39.3,
+      "floorLum": 124.8,
+      "foundTo": 0.98,
+      "farPx": 22855,
+      "wayDot": 0.981,
+      "movedPx": 43068,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "farLift": 47.3,
+      "farLiftAbs": 47.3,
+      "nearLift": 9.1,
+      "floorUneven": 35.8,
+      "floorLum": 128.2,
+      "foundTo": 0.98,
+      "farPx": 22861,
+      "wayDot": 1.0,
+      "movedPx": 53414,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "farLift": 36.0,
+      "farLiftAbs": 36.0,
+      "nearLift": 7.9,
+      "floorUneven": 33.6,
+      "floorLum": 130.8,
+      "foundTo": 0.98,
+      "farPx": 22843,
+      "wayDot": 1.0,
+      "movedPx": 53146,
+      "otherBlowsPx": 0
+     }
+    ]
+   },
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "onLighterAtMost": {
+    "red": 68.2,
+    "off": 68.2
+   },
+   "reducedAgainstOffPxDiffer": 33,
+   "body": {
+    "body": "enemy_la1_boar_raider",
+    "radiusPx": 25.7,
+    "step": 5,
+    "on": {
+     "whiteOfBlow": 0.4743,
+     "blowOn": 0.9877,
+     "lighter": 85.4
+    },
+    "red": {
+     "whiteOfBlow": 0.0078,
+     "blowOn": 0.9897,
+     "lighter": 57.1
+    },
+    "off": {
+     "whiteOfBlow": 0.0021,
+     "blowOn": 0.9926,
+     "lighter": 70.2
+    }
+   },
+   "pieceOnStill": [
+    428,
+    1630,
+    912,
+    2114
+   ],
+   "reducedEqualsOffInThePiece": false
+  },
+  "g d wide": {
+   "began": 933,
+   "step": 3,
+   "tick": 936,
+   "pxPerL": 106.67,
+   "reachPx": 213.3,
+   "steps": {
+    "on": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 36.0,
+      "farLiftAbs": 36.0,
+      "nearLift": 10.3,
+      "floorUneven": 57.1,
+      "floorLum": 133.0,
+      "foundTo": 0.98,
+      "farPx": 15730,
+      "wayDot": 0.96,
+      "movedPx": 25531,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 45.2,
+      "farLiftAbs": 45.2,
+      "nearLift": 6.7,
+      "floorUneven": 45.4,
+      "floorLum": 124.1,
+      "foundTo": 1.0,
+      "farPx": 15730,
+      "wayDot": 1.0,
+      "movedPx": 37337,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 936,
+      "farLift": 43.8,
+      "farLiftAbs": 43.8,
+      "nearLift": 6.6,
+      "floorUneven": 48.2,
+      "floorLum": 129.8,
+      "foundTo": 0.98,
+      "farPx": 15719,
+      "wayDot": 1.0,
+      "movedPx": 37046,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 936,
+      "farLift": 29.5,
+      "farLiftAbs": 29.5,
+      "nearLift": 6.4,
+      "floorUneven": 43.6,
+      "floorLum": 123.8,
+      "foundTo": 0.98,
+      "farPx": 15719,
+      "wayDot": 1.0,
+      "movedPx": 36115,
+      "otherBlowsPx": 0
+     }
+    ],
+    "red": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 27.2,
+      "farLiftAbs": 27.2,
+      "nearLift": 8.8,
+      "floorUneven": 42.8,
+      "floorLum": 116.7,
+      "foundTo": 0.98,
+      "farPx": 15730,
+      "wayDot": 0.972,
+      "movedPx": 27517,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 31.2,
+      "farLiftAbs": 31.2,
+      "nearLift": 6.3,
+      "floorUneven": 38.2,
+      "floorLum": 115.4,
+      "foundTo": 0.98,
+      "farPx": 15730,
+      "wayDot": 1.0,
+      "movedPx": 37337,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 936,
+      "farLift": 29.6,
+      "farLiftAbs": 29.6,
+      "nearLift": 5.9,
+      "floorUneven": 42.4,
+      "floorLum": 122.5,
+      "foundTo": 0.98,
+      "farPx": 15719,
+      "wayDot": 1.0,
+      "movedPx": 36403,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 936,
+      "farLift": 21.7,
+      "farLiftAbs": 21.7,
+      "nearLift": 6.1,
+      "floorUneven": 41.8,
+      "floorLum": 120.5,
+      "foundTo": 0.98,
+      "farPx": 15719,
+      "wayDot": 1.0,
+      "movedPx": 35501,
+      "otherBlowsPx": 0
+     }
+    ],
+    "off": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 27.9,
+      "farLiftAbs": 27.9,
+      "nearLift": 9.2,
+      "floorUneven": 43.7,
+      "floorLum": 106.9,
+      "foundTo": 0.98,
+      "farPx": 15730,
+      "wayDot": 0.975,
+      "movedPx": 28108,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 32.6,
+      "farLiftAbs": 32.6,
+      "nearLift": 8.1,
+      "floorUneven": 36.3,
+      "floorLum": 108.4,
+      "foundTo": 0.98,
+      "farPx": 15730,
+      "wayDot": 1.0,
+      "movedPx": 37549,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 936,
+      "farLift": 31.3,
+      "farLiftAbs": 31.3,
+      "nearLift": 8.2,
+      "floorUneven": 37.7,
+      "floorLum": 112.7,
+      "foundTo": 0.98,
+      "farPx": 15719,
+      "wayDot": 1.0,
+      "movedPx": 36647,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 936,
+      "farLift": 21.6,
+      "farLiftAbs": 21.6,
+      "nearLift": 7.1,
+      "floorUneven": 37.9,
+      "floorLum": 113.5,
+      "foundTo": 0.98,
+      "farPx": 15719,
+      "wayDot": 1.0,
+      "movedPx": 35342,
+      "otherBlowsPx": 0
+     }
+    ]
+   },
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "onLighterAtMost": {
+    "red": 69.1,
+    "off": 69.3
+   },
+   "reducedAgainstOffPxDiffer": 123,
+   "body": null,
+   "pieceOnStill": [
+    826,
+    299,
+    1246,
+    719
+   ],
+   "reducedEqualsOffInThePiece": false
+  },
+  "g d phoneUpright": {
+   "began": 933,
+   "step": 3,
+   "tick": 936,
+   "pxPerL": 128.59,
+   "reachPx": 257.2,
+   "steps": {
+    "on": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 17.4,
+      "farLiftAbs": 17.4,
+      "nearLift": 4.6,
+      "floorUneven": 59.2,
+      "floorLum": 133.4,
+      "foundTo": 0.98,
+      "farPx": 22857,
+      "wayDot": 0.999,
+      "movedPx": 40571,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 45.9,
+      "farLiftAbs": 45.9,
+      "nearLift": 6.6,
+      "floorUneven": 41.3,
+      "floorLum": 120.1,
+      "foundTo": 1.0,
+      "farPx": 22848,
+      "wayDot": 0.999,
+      "movedPx": 56995,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 936,
+      "farLift": 42.3,
+      "farLiftAbs": 42.3,
+      "nearLift": 5.6,
+      "floorUneven": 48.1,
+      "floorLum": 127.2,
+      "foundTo": 1.0,
+      "farPx": 22850,
+      "wayDot": 0.999,
+      "movedPx": 57205,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 936,
+      "farLift": 28.1,
+      "farLiftAbs": 28.1,
+      "nearLift": 4.6,
+      "floorUneven": 46.8,
+      "floorLum": 122.9,
+      "foundTo": 0.98,
+      "farPx": 22857,
+      "wayDot": 0.998,
+      "movedPx": 56012,
+      "otherBlowsPx": 0
+     }
+    ],
+    "red": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 19.1,
+      "farLiftAbs": 19.1,
+      "nearLift": 4.7,
+      "floorUneven": 41.7,
+      "floorLum": 113.8,
+      "foundTo": 0.96,
+      "farPx": 22857,
+      "wayDot": 1.0,
+      "movedPx": 51671,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 32.3,
+      "farLiftAbs": 32.3,
+      "nearLift": 5.8,
+      "floorUneven": 36.4,
+      "floorLum": 113.0,
+      "foundTo": 0.98,
+      "farPx": 22848,
+      "wayDot": 0.999,
+      "movedPx": 57592,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 936,
+      "farLift": 28.9,
+      "farLiftAbs": 28.9,
+      "nearLift": 4.9,
+      "floorUneven": 44.5,
+      "floorLum": 122.1,
+      "foundTo": 0.98,
+      "farPx": 22850,
+      "wayDot": 0.998,
+      "movedPx": 56379,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 936,
+      "farLift": 19.8,
+      "farLiftAbs": 19.8,
+      "nearLift": 4.3,
+      "floorUneven": 46.1,
+      "floorLum": 120.8,
+      "foundTo": 0.96,
+      "farPx": 22857,
+      "wayDot": 0.998,
+      "movedPx": 55123,
+      "otherBlowsPx": 0
+     }
+    ],
+    "off": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 24.5,
+      "farLiftAbs": 24.5,
+      "nearLift": 5.8,
+      "floorUneven": 42.9,
+      "floorLum": 100.9,
+      "foundTo": 0.98,
+      "farPx": 22857,
+      "wayDot": 1.0,
+      "movedPx": 53048,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 33.6,
+      "farLiftAbs": 33.6,
+      "nearLift": 6.1,
+      "floorUneven": 35.2,
+      "floorLum": 103.7,
+      "foundTo": 0.98,
+      "farPx": 22848,
+      "wayDot": 0.999,
+      "movedPx": 58037,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 936,
+      "farLift": 30.0,
+      "farLiftAbs": 30.0,
+      "nearLift": 5.1,
+      "floorUneven": 37.3,
+      "floorLum": 108.6,
+      "foundTo": 0.98,
+      "farPx": 22850,
+      "wayDot": 0.998,
+      "movedPx": 56680,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 936,
+      "farLift": 19.4,
+      "farLiftAbs": 19.4,
+      "nearLift": 4.1,
+      "floorUneven": 38.0,
+      "floorLum": 109.1,
+      "foundTo": 0.96,
+      "farPx": 22857,
+      "wayDot": 0.998,
+      "movedPx": 54973,
+      "otherBlowsPx": 0
+     }
+    ]
+   },
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "onLighterAtMost": {
+    "red": 59.0,
+    "off": 59.0
+   },
+   "reducedAgainstOffPxDiffer": 229,
+   "body": null,
+   "pieceOnStill": [
+    470,
+    949,
+    954,
+    1433
+   ],
+   "reducedEqualsOffInThePiece": false
+  },
+  "l p wide": {
+   "began": 991,
+   "step": 7,
+   "tick": 998,
+   "pxPerL": 106.63,
+   "reachPx": 234.6,
+   "steps": {
+    "on": [
+     {
+      "step": 7,
+      "tick": 998,
+      "farLift": 51.0,
+      "farLiftAbs": 51.0,
+      "nearLift": 39.1,
+      "floorUneven": 13.2,
+      "floorLum": 142.9,
+      "foundTo": 1.02,
+      "farPx": 3003,
+      "wayDot": 1.0,
+      "movedPx": 9458,
+      "otherBlowsPx": 33769
+     },
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 47.0,
+      "farLiftAbs": 47.0,
+      "nearLift": 31.3,
+      "floorUneven": 13.3,
+      "floorLum": 142.1,
+      "foundTo": 1.1,
+      "farPx": 3003,
+      "wayDot": 1.0,
+      "movedPx": 10531,
+      "otherBlowsPx": 33769
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 47.4,
+      "farLiftAbs": 47.4,
+      "nearLift": 31.4,
+      "floorUneven": 12.6,
+      "floorLum": 142.7,
+      "foundTo": 1.1,
+      "farPx": 3004,
+      "wayDot": 1.0,
+      "movedPx": 10546,
+      "otherBlowsPx": 33764
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 45.8,
+      "farLiftAbs": 45.8,
+      "nearLift": 19.6,
+      "floorUneven": 12.5,
+      "floorLum": 142.9,
+      "foundTo": 1.1,
+      "farPx": 3001,
+      "wayDot": 1.0,
+      "movedPx": 12158,
+      "otherBlowsPx": 0
+     }
+    ],
+    "red": [
+     {
+      "step": 7,
+      "tick": 998,
+      "farLift": 33.0,
+      "farLiftAbs": 33.6,
+      "nearLift": 25.2,
+      "floorUneven": 13.2,
+      "floorLum": 142.9,
+      "foundTo": 1.02,
+      "farPx": 3003,
+      "wayDot": 1.0,
+      "movedPx": 9458,
+      "otherBlowsPx": 33769
+     },
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 27.9,
+      "farLiftAbs": 28.8,
+      "nearLift": 20.0,
+      "floorUneven": 13.3,
+      "floorLum": 142.1,
+      "foundTo": 1.1,
+      "farPx": 3003,
+      "wayDot": 1.0,
+      "movedPx": 10531,
+      "otherBlowsPx": 33769
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 28.4,
+      "farLiftAbs": 29.1,
+      "nearLift": 20.0,
+      "floorUneven": 12.6,
+      "floorLum": 142.7,
+      "foundTo": 1.1,
+      "farPx": 3004,
+      "wayDot": 1.0,
+      "movedPx": 10546,
+      "otherBlowsPx": 33764
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 30.3,
+      "farLiftAbs": 30.3,
+      "nearLift": 12.6,
+      "floorUneven": 12.5,
+      "floorLum": 142.9,
+      "foundTo": 1.1,
+      "farPx": 3001,
+      "wayDot": 1.0,
+      "movedPx": 12153,
+      "otherBlowsPx": 0
+     }
+    ],
+    "off": [
+     {
+      "step": 7,
+      "tick": 998,
+      "farLift": 33.0,
+      "farLiftAbs": 33.6,
+      "nearLift": 25.2,
+      "floorUneven": 13.2,
+      "floorLum": 142.9,
+      "foundTo": 1.02,
+      "farPx": 3003,
+      "wayDot": 1.0,
+      "movedPx": 9458,
+      "otherBlowsPx": 33769
+     },
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 27.9,
+      "farLiftAbs": 28.8,
+      "nearLift": 20.0,
+      "floorUneven": 13.3,
+      "floorLum": 142.1,
+      "foundTo": 1.1,
+      "farPx": 3003,
+      "wayDot": 1.0,
+      "movedPx": 10531,
+      "otherBlowsPx": 33769
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 28.4,
+      "farLiftAbs": 29.1,
+      "nearLift": 20.0,
+      "floorUneven": 12.6,
+      "floorLum": 142.7,
+      "foundTo": 1.1,
+      "farPx": 3004,
+      "wayDot": 1.0,
+      "movedPx": 10546,
+      "otherBlowsPx": 33764
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 30.3,
+      "farLiftAbs": 30.3,
+      "nearLift": 12.6,
+      "floorUneven": 12.5,
+      "floorLum": 142.9,
+      "foundTo": 1.1,
+      "farPx": 3001,
+      "wayDot": 1.0,
+      "movedPx": 12150,
+      "otherBlowsPx": 0
+     }
+    ]
+   },
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "onLighterAtMost": {
+    "red": 68.2,
+    "off": 68.2
+   },
+   "reducedAgainstOffPxDiffer": 0,
+   "body": {
+    "body": "enemy_la1_boar_raider",
+    "radiusPx": 21.3,
+    "step": 7,
+    "on": {
+     "whiteOfBlow": 0.0294,
+     "blowOn": 0.7331,
+     "lighter": 46.5
+    },
+    "red": {
+     "whiteOfBlow": 0.0,
+     "blowOn": 0.7331,
+     "lighter": 30.3
+    },
+    "off": {
+     "whiteOfBlow": 0.0,
+     "blowOn": 0.7331,
+     "lighter": 30.3
+    }
+   },
+   "pieceOnStill": [
+    886,
+    407,
+    1280,
+    801
+   ],
+   "reducedEqualsOffInThePiece": false
+  },
+  "l p phoneUpright": {
+   "began": 991,
+   "step": 8,
+   "tick": 999,
+   "pxPerL": 128.59,
+   "reachPx": 282.9,
+   "steps": {
+    "on": [
+     null,
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 50.2,
+      "farLiftAbs": 50.2,
+      "nearLift": 30.9,
+      "floorUneven": 15.5,
+      "floorLum": 142.2,
+      "foundTo": 1.1,
+      "farPx": 4102,
+      "wayDot": 0.999,
+      "movedPx": 11573,
+      "otherBlowsPx": 49107
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 49.1,
+      "farLiftAbs": 49.1,
+      "nearLift": 30.9,
+      "floorUneven": 13.4,
+      "floorLum": 140.2,
+      "foundTo": 1.1,
+      "farPx": 4365,
+      "wayDot": 1.0,
+      "movedPx": 15460,
+      "otherBlowsPx": 49107
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 47.6,
+      "farLiftAbs": 47.6,
+      "nearLift": 19.1,
+      "floorUneven": 14.7,
+      "floorLum": 141.7,
+      "foundTo": 1.1,
+      "farPx": 4364,
+      "wayDot": 1.0,
+      "movedPx": 16542,
+      "otherBlowsPx": 0
+     }
+    ],
+    "red": [
+     null,
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 30.0,
+      "farLiftAbs": 31.1,
+      "nearLift": 26.1,
+      "floorUneven": 15.5,
+      "floorLum": 142.2,
+      "foundTo": 1.08,
+      "farPx": 4102,
+      "wayDot": 0.999,
+      "movedPx": 11573,
+      "otherBlowsPx": 49107
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 29.9,
+      "farLiftAbs": 30.6,
+      "nearLift": 20.1,
+      "floorUneven": 13.4,
+      "floorLum": 140.2,
+      "foundTo": 1.08,
+      "farPx": 4365,
+      "wayDot": 1.0,
+      "movedPx": 15453,
+      "otherBlowsPx": 49107
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 31.8,
+      "farLiftAbs": 31.8,
+      "nearLift": 12.0,
+      "floorUneven": 14.7,
+      "floorLum": 141.7,
+      "foundTo": 1.08,
+      "farPx": 4364,
+      "wayDot": 1.0,
+      "movedPx": 16531,
+      "otherBlowsPx": 0
+     }
+    ],
+    "off": [
+     null,
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 30.0,
+      "farLiftAbs": 31.1,
+      "nearLift": 26.1,
+      "floorUneven": 15.5,
+      "floorLum": 142.2,
+      "foundTo": 1.08,
+      "farPx": 4102,
+      "wayDot": 0.999,
+      "movedPx": 11573,
+      "otherBlowsPx": 49107
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 29.9,
+      "farLiftAbs": 30.6,
+      "nearLift": 20.1,
+      "floorUneven": 13.4,
+      "floorLum": 140.2,
+      "foundTo": 1.08,
+      "farPx": 4365,
+      "wayDot": 1.0,
+      "movedPx": 15453,
+      "otherBlowsPx": 49107
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 31.8,
+      "farLiftAbs": 31.8,
+      "nearLift": 12.0,
+      "floorUneven": 14.7,
+      "floorLum": 141.7,
+      "foundTo": 1.08,
+      "farPx": 4364,
+      "wayDot": 1.0,
+      "movedPx": 16543,
+      "otherBlowsPx": 0
+     }
+    ]
+   },
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "onLighterAtMost": {
+    "red": 65.8,
+    "off": 65.8
+   },
+   "reducedAgainstOffPxDiffer": 0,
+   "body": {
+    "body": "enemy_la1_boar_raider",
+    "radiusPx": 25.7,
+    "step": 10,
+    "on": {
+     "whiteOfBlow": 0.0197,
+     "blowOn": 0.7376,
+     "lighter": 39.4
+    },
+    "red": {
+     "whiteOfBlow": 0.0,
+     "blowOn": 0.7376,
+     "lighter": 25.8
+    },
+    "off": {
+     "whiteOfBlow": 0.0,
+     "blowOn": 0.7376,
+     "lighter": 25.8
+    }
+   },
+   "pieceOnStill": [
+    505,
+    1801,
+    947,
+    2243
+   ],
+   "reducedEqualsOffInThePiece": false
+  },
+  "l d wide": {
+   "began": 991,
+   "step": 10,
+   "tick": 1001,
+   "pxPerL": 106.67,
+   "reachPx": 234.7,
+   "steps": {
+    "on": [
+     {
+      "step": 7,
+      "tick": 998,
+      "farLift": 60.0,
+      "farLiftAbs": 60.0,
+      "nearLift": 38.8,
+      "floorUneven": 14.9,
+      "floorLum": 130.5,
+      "foundTo": 1.02,
+      "farPx": 3003,
+      "wayDot": 1.0,
+      "movedPx": 11139,
+      "otherBlowsPx": 33793
+     },
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 63.4,
+      "farLiftAbs": 63.4,
+      "nearLift": 40.1,
+      "floorUneven": 13.9,
+      "floorLum": 120.0,
+      "foundTo": 1.1,
+      "farPx": 3008,
+      "wayDot": 1.0,
+      "movedPx": 11651,
+      "otherBlowsPx": 33796
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 63.7,
+      "farLiftAbs": 63.7,
+      "nearLift": 41.6,
+      "floorUneven": 14.3,
+      "floorLum": 118.3,
+      "foundTo": 1.1,
+      "farPx": 3003,
+      "wayDot": 1.0,
+      "movedPx": 12288,
+      "otherBlowsPx": 33792
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 59.0,
+      "farLiftAbs": 59.0,
+      "nearLift": 40.2,
+      "floorUneven": 15.3,
+      "floorLum": 118.9,
+      "foundTo": 1.1,
+      "farPx": 3009,
+      "wayDot": 1.0,
+      "movedPx": 13219,
+      "otherBlowsPx": 0
+     }
+    ],
+    "red": [
+     {
+      "step": 7,
+      "tick": 998,
+      "farLift": 41.1,
+      "farLiftAbs": 41.2,
+      "nearLift": 27.9,
+      "floorUneven": 14.9,
+      "floorLum": 130.5,
+      "foundTo": 1.02,
+      "farPx": 3003,
+      "wayDot": 1.0,
+      "movedPx": 11136,
+      "otherBlowsPx": 33793
+     },
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 43.0,
+      "farLiftAbs": 43.0,
+      "nearLift": 31.2,
+      "floorUneven": 13.9,
+      "floorLum": 120.0,
+      "foundTo": 1.1,
+      "farPx": 3008,
+      "wayDot": 1.0,
+      "movedPx": 11651,
+      "otherBlowsPx": 33796
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 43.3,
+      "farLiftAbs": 43.4,
+      "nearLift": 32.2,
+      "floorUneven": 14.3,
+      "floorLum": 118.3,
+      "foundTo": 1.1,
+      "farPx": 3003,
+      "wayDot": 1.0,
+      "movedPx": 12287,
+      "otherBlowsPx": 33792
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 42.6,
+      "farLiftAbs": 42.6,
+      "nearLift": 33.2,
+      "floorUneven": 15.3,
+      "floorLum": 118.9,
+      "foundTo": 1.1,
+      "farPx": 3009,
+      "wayDot": 1.0,
+      "movedPx": 13208,
+      "otherBlowsPx": 0
+     }
+    ],
+    "off": [
+     {
+      "step": 7,
+      "tick": 998,
+      "farLift": 41.1,
+      "farLiftAbs": 41.2,
+      "nearLift": 27.9,
+      "floorUneven": 14.9,
+      "floorLum": 130.5,
+      "foundTo": 1.02,
+      "farPx": 3003,
+      "wayDot": 1.0,
+      "movedPx": 11137,
+      "otherBlowsPx": 33793
+     },
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 43.0,
+      "farLiftAbs": 43.0,
+      "nearLift": 31.2,
+      "floorUneven": 13.9,
+      "floorLum": 120.0,
+      "foundTo": 1.1,
+      "farPx": 3008,
+      "wayDot": 1.0,
+      "movedPx": 11651,
+      "otherBlowsPx": 33796
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 43.3,
+      "farLiftAbs": 43.4,
+      "nearLift": 32.2,
+      "floorUneven": 14.3,
+      "floorLum": 118.3,
+      "foundTo": 1.1,
+      "farPx": 3003,
+      "wayDot": 1.0,
+      "movedPx": 12288,
+      "otherBlowsPx": 33792
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 42.6,
+      "farLiftAbs": 42.6,
+      "nearLift": 33.2,
+      "floorUneven": 15.3,
+      "floorLum": 118.9,
+      "foundTo": 1.1,
+      "farPx": 3009,
+      "wayDot": 1.0,
+      "movedPx": 13206,
+      "otherBlowsPx": 0
+     }
+    ]
+   },
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "onLighterAtMost": {
+    "red": 68.0,
+    "off": 68.0
+   },
+   "reducedAgainstOffPxDiffer": 2,
+   "body": {
+    "body": "enemy_la1_boar_raider",
+    "radiusPx": 21.3,
+    "step": 7,
+    "on": {
+     "whiteOfBlow": 0.004,
+     "blowOn": 0.6806,
+     "lighter": 24.2
+    },
+    "red": {
+     "whiteOfBlow": 0.0,
+     "blowOn": 0.6794,
+     "lighter": 17.2
+    },
+    "off": {
+     "whiteOfBlow": 0.0,
+     "blowOn": 0.6796,
+     "lighter": 17.2
+    }
+   },
+   "pieceOnStill": [
+    643,
+    356,
+    1037,
+    750
+   ],
+   "reducedEqualsOffInThePiece": false
+  },
+  "l d phoneUpright": {
+   "began": 991,
+   "step": 7,
+   "tick": 998,
+   "pxPerL": 128.59,
+   "reachPx": 282.9,
+   "steps": {
+    "on": [
+     {
+      "step": 7,
+      "tick": 998,
+      "farLift": 64.0,
+      "farLiftAbs": 64.0,
+      "nearLift": 37.5,
+      "floorUneven": 12.1,
+      "floorLum": 126.0,
+      "foundTo": 1.02,
+      "farPx": 4365,
+      "wayDot": 1.0,
+      "movedPx": 13820,
+      "otherBlowsPx": 49106
+     },
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 58.8,
+      "farLiftAbs": 58.8,
+      "nearLift": 30.6,
+      "floorUneven": 12.7,
+      "floorLum": 126.4,
+      "foundTo": 1.1,
+      "farPx": 4367,
+      "wayDot": 1.0,
+      "movedPx": 15725,
+      "otherBlowsPx": 49111
+     },
+     null,
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 56.8,
+      "farLiftAbs": 56.8,
+      "nearLift": 26.6,
+      "floorUneven": 12.1,
+      "floorLum": 124.7,
+      "foundTo": 1.1,
+      "farPx": 4362,
+      "wayDot": 1.0,
+      "movedPx": 17321,
+      "otherBlowsPx": 0
+     }
+    ],
+    "red": [
+     {
+      "step": 7,
+      "tick": 998,
+      "farLift": 44.8,
+      "farLiftAbs": 44.9,
+      "nearLift": 24.6,
+      "floorUneven": 12.1,
+      "floorLum": 126.0,
+      "foundTo": 1.02,
+      "farPx": 4365,
+      "wayDot": 1.0,
+      "movedPx": 13815,
+      "otherBlowsPx": 49106
+     },
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 38.7,
+      "farLiftAbs": 38.8,
+      "nearLift": 20.8,
+      "floorUneven": 12.7,
+      "floorLum": 126.4,
+      "foundTo": 1.1,
+      "farPx": 4367,
+      "wayDot": 1.0,
+      "movedPx": 15723,
+      "otherBlowsPx": 49111
+     },
+     null,
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 40.4,
+      "farLiftAbs": 40.4,
+      "nearLift": 19.8,
+      "floorUneven": 12.1,
+      "floorLum": 124.7,
+      "foundTo": 1.1,
+      "farPx": 4362,
+      "wayDot": 1.0,
+      "movedPx": 17314,
+      "otherBlowsPx": 0
+     }
+    ],
+    "off": [
+     {
+      "step": 7,
+      "tick": 998,
+      "farLift": 44.8,
+      "farLiftAbs": 44.9,
+      "nearLift": 24.6,
+      "floorUneven": 12.1,
+      "floorLum": 126.0,
+      "foundTo": 1.02,
+      "farPx": 4365,
+      "wayDot": 1.0,
+      "movedPx": 13817,
+      "otherBlowsPx": 49106
+     },
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 38.7,
+      "farLiftAbs": 38.8,
+      "nearLift": 20.6,
+      "floorUneven": 12.7,
+      "floorLum": 126.4,
+      "foundTo": 1.1,
+      "farPx": 4367,
+      "wayDot": 1.0,
+      "movedPx": 15722,
+      "otherBlowsPx": 49111
+     },
+     null,
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 40.4,
+      "farLiftAbs": 40.4,
+      "nearLift": 19.7,
+      "floorUneven": 12.1,
+      "floorLum": 124.7,
+      "foundTo": 1.1,
+      "farPx": 4362,
+      "wayDot": 1.0,
+      "movedPx": 17306,
+      "otherBlowsPx": 0
+     }
+    ]
+   },
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "onLighterAtMost": {
+    "red": 68.6,
+    "off": 68.6
+   },
+   "reducedAgainstOffPxDiffer": 27,
+   "body": {
+    "body": "enemy_la1_boar_raider",
+    "radiusPx": 25.7,
+    "step": 7,
+    "on": {
+     "whiteOfBlow": 0.0144,
+     "blowOn": 0.5779,
+     "lighter": 32.3
+    },
+    "red": {
+     "whiteOfBlow": 0.0,
+     "blowOn": 0.5777,
+     "lighter": 20.9
+    },
+    "off": {
+     "whiteOfBlow": 0.0,
+     "blowOn": 0.5777,
+     "lighter": 20.9
+    }
+   },
+   "pieceOnStill": [
+    487,
+    882,
+    929,
+    1324
+   ],
+   "reducedEqualsOffInThePiece": false
+  },
+  "g p ipad": {
+   "began": 933,
+   "step": 5,
+   "tick": 938,
+   "pxPerL": 131.38,
+   "reachPx": 262.8,
+   "steps": {
+    "on": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 35.6,
+      "farLiftAbs": 35.6,
+      "nearLift": 11.3,
+      "floorUneven": 56.5,
+      "floorLum": 169.0,
+      "foundTo": 0.98,
+      "farPx": 23877,
+      "wayDot": 0.978,
+      "movedPx": 42819,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 43.3,
+      "farLiftAbs": 43.3,
+      "nearLift": 10.8,
+      "floorUneven": 43.5,
+      "floorLum": 134.4,
+      "foundTo": 0.98,
+      "farPx": 23864,
+      "wayDot": 0.989,
+      "movedPx": 47891,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "farLift": 63.6,
+      "farLiftAbs": 63.6,
+      "nearLift": 8.9,
+      "floorUneven": 40.1,
+      "floorLum": 138.2,
+      "foundTo": 1.0,
+      "farPx": 23857,
+      "wayDot": 1.0,
+      "movedPx": 57363,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "farLift": 56.3,
+      "farLiftAbs": 56.3,
+      "nearLift": 7.5,
+      "floorUneven": 36.9,
+      "floorLum": 137.3,
+      "foundTo": 1.0,
+      "farPx": 23861,
+      "wayDot": 1.0,
+      "movedPx": 56209,
+      "otherBlowsPx": 0
+     }
+    ],
+    "red": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 28.2,
+      "farLiftAbs": 28.2,
+      "nearLift": 9.7,
+      "floorUneven": 28.7,
+      "floorLum": 136.7,
+      "foundTo": 0.98,
+      "farPx": 23877,
+      "wayDot": 0.988,
+      "movedPx": 46587,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 30.9,
+      "farLiftAbs": 30.9,
+      "nearLift": 9.1,
+      "floorUneven": 37.9,
+      "floorLum": 124.9,
+      "foundTo": 0.98,
+      "farPx": 23864,
+      "wayDot": 0.989,
+      "movedPx": 47636,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "farLift": 42.9,
+      "farLiftAbs": 42.9,
+      "nearLift": 7.5,
+      "floorUneven": 36.2,
+      "floorLum": 131.2,
+      "foundTo": 0.98,
+      "farPx": 23857,
+      "wayDot": 1.0,
+      "movedPx": 57445,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "farLift": 36.2,
+      "farLiftAbs": 36.2,
+      "nearLift": 6.0,
+      "floorUneven": 35.2,
+      "floorLum": 133.1,
+      "foundTo": 0.98,
+      "farPx": 23861,
+      "wayDot": 1.0,
+      "movedPx": 55909,
+      "otherBlowsPx": 0
+     }
+    ],
+    "off": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 30.8,
+      "farLiftAbs": 30.8,
+      "nearLift": 9.8,
+      "floorUneven": 43.5,
+      "floorLum": 116.0,
+      "foundTo": 0.98,
+      "farPx": 23877,
+      "wayDot": 0.989,
+      "movedPx": 47232,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 31.9,
+      "farLiftAbs": 31.9,
+      "nearLift": 9.2,
+      "floorUneven": 41.4,
+      "floorLum": 118.5,
+      "foundTo": 0.98,
+      "farPx": 23864,
+      "wayDot": 0.99,
+      "movedPx": 47856,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "farLift": 46.9,
+      "farLiftAbs": 46.9,
+      "nearLift": 8.4,
+      "floorUneven": 37.9,
+      "floorLum": 123.8,
+      "foundTo": 0.98,
+      "farPx": 23857,
+      "wayDot": 1.0,
+      "movedPx": 57665,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "farLift": 37.9,
+      "farLiftAbs": 37.9,
+      "nearLift": 6.5,
+      "floorUneven": 36.7,
+      "floorLum": 126.6,
+      "foundTo": 0.98,
+      "farPx": 23861,
+      "wayDot": 1.0,
+      "movedPx": 56119,
+      "otherBlowsPx": 0
+     }
+    ]
+   },
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "onLighterAtMost": {
+    "red": 69.9,
+    "off": 69.9
+   },
+   "reducedAgainstOffPxDiffer": 41,
+   "body": {
+    "body": "enemy_la1_boar_raider",
+    "radiusPx": 26.3,
+    "step": 5,
+    "on": {
+     "whiteOfBlow": 0.4404,
+     "blowOn": 0.9745,
+     "lighter": 73.7
+    },
+    "red": {
+     "whiteOfBlow": 0.0143,
+     "blowOn": 0.9923,
+     "lighter": 50.1
+    },
+    "off": {
+     "whiteOfBlow": 0.0041,
+     "blowOn": 0.9976,
+     "lighter": 66.3
+    }
+   },
+   "pieceOnStill": [
+    866,
+    625,
+    1360,
+    1119
+   ],
+   "reducedEqualsOffInThePiece": false
+  },
+  "g p phoneSideways": {
+   "began": 933,
+   "step": 5,
+   "tick": 938,
+   "pxPerL": 128.59,
+   "reachPx": 257.2,
+   "steps": {
+    "on": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 42.8,
+      "farLiftAbs": 42.8,
+      "nearLift": 15.7,
+      "floorUneven": 50.4,
+      "floorLum": 143.9,
+      "foundTo": 0.98,
+      "farPx": 22865,
+      "wayDot": 0.975,
+      "movedPx": 44848,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 41.6,
+      "farLiftAbs": 41.6,
+      "nearLift": 13.9,
+      "floorUneven": 44.5,
+      "floorLum": 129.4,
+      "foundTo": 0.98,
+      "farPx": 22859,
+      "wayDot": 0.98,
+      "movedPx": 45664,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "farLift": 53.0,
+      "farLiftAbs": 53.0,
+      "nearLift": 10.3,
+      "floorUneven": 44.2,
+      "floorLum": 137.0,
+      "foundTo": 1.0,
+      "farPx": 22848,
+      "wayDot": 1.0,
+      "movedPx": 51865,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "farLift": 45.4,
+      "farLiftAbs": 45.4,
+      "nearLift": 10.6,
+      "floorUneven": 42.6,
+      "floorLum": 136.3,
+      "foundTo": 0.98,
+      "farPx": 22854,
+      "wayDot": 1.0,
+      "movedPx": 52794,
+      "otherBlowsPx": 0
+     }
+    ],
+    "red": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 30.4,
+      "farLiftAbs": 30.4,
+      "nearLift": 14.1,
+      "floorUneven": 39.2,
+      "floorLum": 129.0,
+      "foundTo": 0.98,
+      "farPx": 22865,
+      "wayDot": 0.978,
+      "movedPx": 45658,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 29.5,
+      "farLiftAbs": 29.5,
+      "nearLift": 12.1,
+      "floorUneven": 42.2,
+      "floorLum": 123.9,
+      "foundTo": 0.98,
+      "farPx": 22859,
+      "wayDot": 0.98,
+      "movedPx": 45480,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "farLift": 35.6,
+      "farLiftAbs": 35.6,
+      "nearLift": 8.7,
+      "floorUneven": 40.7,
+      "floorLum": 131.2,
+      "foundTo": 0.98,
+      "farPx": 22848,
+      "wayDot": 1.0,
+      "movedPx": 52341,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "farLift": 30.1,
+      "farLiftAbs": 30.1,
+      "nearLift": 9.3,
+      "floorUneven": 41.1,
+      "floorLum": 132.8,
+      "foundTo": 0.98,
+      "farPx": 22854,
+      "wayDot": 1.0,
+      "movedPx": 52544,
+      "otherBlowsPx": 0
+     }
+    ],
+    "off": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 30.4,
+      "farLiftAbs": 30.4,
+      "nearLift": 14.3,
+      "floorUneven": 45.6,
+      "floorLum": 118.3,
+      "foundTo": 0.98,
+      "farPx": 22865,
+      "wayDot": 0.979,
+      "movedPx": 46042,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 29.5,
+      "farLiftAbs": 29.5,
+      "nearLift": 12.2,
+      "floorUneven": 44.8,
+      "floorLum": 118.3,
+      "foundTo": 0.98,
+      "farPx": 22859,
+      "wayDot": 0.98,
+      "movedPx": 45619,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 938,
+      "farLift": 37.4,
+      "farLiftAbs": 37.4,
+      "nearLift": 8.9,
+      "floorUneven": 41.0,
+      "floorLum": 123.4,
+      "foundTo": 0.98,
+      "farPx": 22848,
+      "wayDot": 1.0,
+      "movedPx": 52611,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 940,
+      "farLift": 31.1,
+      "farLiftAbs": 31.1,
+      "nearLift": 9.8,
+      "floorUneven": 40.5,
+      "floorLum": 125.8,
+      "foundTo": 0.98,
+      "farPx": 22854,
+      "wayDot": 1.0,
+      "movedPx": 52594,
+      "otherBlowsPx": 0
+     }
+    ]
+   },
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "onLighterAtMost": {
+    "red": 58.9,
+    "off": 58.9
+   },
+   "reducedAgainstOffPxDiffer": 122,
+   "body": {
+    "body": "enemy_la1_boar_raider",
+    "radiusPx": 25.7,
+    "step": 5,
+    "on": {
+     "whiteOfBlow": 0.1428,
+     "blowOn": 0.9623,
+     "lighter": 52.4
+    },
+    "red": {
+     "whiteOfBlow": 0.0072,
+     "blowOn": 0.9711,
+     "lighter": 34.4
+    },
+    "off": {
+     "whiteOfBlow": 0.0,
+     "blowOn": 0.9698,
+     "lighter": 41.4
+    }
+   },
+   "pieceOnStill": [
+    1110,
+    295,
+    1594,
+    779
+   ],
+   "reducedEqualsOffInThePiece": false
+  },
+  "g d ipad": {
+   "began": 933,
+   "step": 5,
+   "tick": 937,
+   "pxPerL": 131.38,
+   "reachPx": 262.8,
+   "steps": {
+    "on": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 16.8,
+      "farLiftAbs": 16.8,
+      "nearLift": 3.5,
+      "floorUneven": 55.7,
+      "floorLum": 129.7,
+      "foundTo": 0.98,
+      "farPx": 23858,
+      "wayDot": 0.999,
+      "movedPx": 41981,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 24.9,
+      "farLiftAbs": 24.9,
+      "nearLift": 5.2,
+      "floorUneven": 45.3,
+      "floorLum": 116.8,
+      "foundTo": 0.98,
+      "farPx": 23859,
+      "wayDot": 1.0,
+      "movedPx": 55403,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 937,
+      "farLift": 40.7,
+      "farLiftAbs": 40.7,
+      "nearLift": 6.0,
+      "floorUneven": 46.3,
+      "floorLum": 128.5,
+      "foundTo": 0.98,
+      "farPx": 23846,
+      "wayDot": 0.997,
+      "movedPx": 57890,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 937,
+      "farLift": 27.3,
+      "farLiftAbs": 27.3,
+      "nearLift": 4.7,
+      "floorUneven": 46.3,
+      "floorLum": 127.4,
+      "foundTo": 0.98,
+      "farPx": 23864,
+      "wayDot": 0.996,
+      "movedPx": 56492,
+      "otherBlowsPx": 0
+     }
+    ],
+    "red": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 18.5,
+      "farLiftAbs": 18.5,
+      "nearLift": 3.8,
+      "floorUneven": 42.2,
+      "floorLum": 113.3,
+      "foundTo": 0.96,
+      "farPx": 23858,
+      "wayDot": 1.0,
+      "movedPx": 53056,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 20.0,
+      "farLiftAbs": 20.0,
+      "nearLift": 4.6,
+      "floorUneven": 41.6,
+      "floorLum": 111.0,
+      "foundTo": 0.98,
+      "farPx": 23859,
+      "wayDot": 1.0,
+      "movedPx": 55402,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 937,
+      "farLift": 27.7,
+      "farLiftAbs": 27.7,
+      "nearLift": 5.2,
+      "floorUneven": 44.7,
+      "floorLum": 125.1,
+      "foundTo": 0.98,
+      "farPx": 23846,
+      "wayDot": 0.997,
+      "movedPx": 56988,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 937,
+      "farLift": 19.3,
+      "farLiftAbs": 19.3,
+      "nearLift": 4.4,
+      "floorUneven": 45.7,
+      "floorLum": 125.8,
+      "foundTo": 0.96,
+      "farPx": 23864,
+      "wayDot": 0.996,
+      "movedPx": 55563,
+      "otherBlowsPx": 0
+     }
+    ],
+    "off": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 22.9,
+      "farLiftAbs": 22.9,
+      "nearLift": 4.5,
+      "floorUneven": 41.7,
+      "floorLum": 101.9,
+      "foundTo": 0.98,
+      "farPx": 23858,
+      "wayDot": 1.0,
+      "movedPx": 54952,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 21.4,
+      "farLiftAbs": 21.4,
+      "nearLift": 5.0,
+      "floorUneven": 40.0,
+      "floorLum": 104.0,
+      "foundTo": 0.98,
+      "farPx": 23859,
+      "wayDot": 1.0,
+      "movedPx": 56234,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 937,
+      "farLift": 28.4,
+      "farLiftAbs": 28.4,
+      "nearLift": 5.3,
+      "floorUneven": 36.5,
+      "floorLum": 111.3,
+      "foundTo": 0.98,
+      "farPx": 23846,
+      "wayDot": 0.997,
+      "movedPx": 57349,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 937,
+      "farLift": 18.9,
+      "farLiftAbs": 18.9,
+      "nearLift": 4.3,
+      "floorUneven": 36.7,
+      "floorLum": 113.0,
+      "foundTo": 0.96,
+      "farPx": 23864,
+      "wayDot": 0.996,
+      "movedPx": 55362,
+      "otherBlowsPx": 0
+     }
+    ]
+   },
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "onLighterAtMost": {
+    "red": 60.7,
+    "off": 60.7
+   },
+   "reducedAgainstOffPxDiffer": 172,
+   "body": null,
+   "pieceOnStill": [
+    901,
+    571,
+    1395,
+    1065
+   ],
+   "reducedEqualsOffInThePiece": false
+  },
+  "g d phoneSideways": {
+   "began": 933,
+   "step": 3,
+   "tick": 936,
+   "pxPerL": 128.59,
+   "reachPx": 257.2,
+   "steps": {
+    "on": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 51.8,
+      "farLiftAbs": 51.8,
+      "nearLift": 19.5,
+      "floorUneven": 40.9,
+      "floorLum": 128.1,
+      "foundTo": 1.0,
+      "farPx": 22853,
+      "wayDot": 0.993,
+      "movedPx": 50631,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 54.5,
+      "farLiftAbs": 54.5,
+      "nearLift": 28.8,
+      "floorUneven": 30.4,
+      "floorLum": 136.7,
+      "foundTo": 1.0,
+      "farPx": 22867,
+      "wayDot": 0.998,
+      "movedPx": 60589,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 937,
+      "farLift": 49.4,
+      "farLiftAbs": 49.4,
+      "nearLift": 11.4,
+      "floorUneven": 51.1,
+      "floorLum": 126.6,
+      "foundTo": 1.0,
+      "farPx": 22860,
+      "wayDot": 0.999,
+      "movedPx": 54938,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 937,
+      "farLift": 35.3,
+      "farLiftAbs": 35.3,
+      "nearLift": 10.8,
+      "floorUneven": 45.7,
+      "floorLum": 119.9,
+      "foundTo": 0.98,
+      "farPx": 22860,
+      "wayDot": 1.0,
+      "movedPx": 54993,
+      "otherBlowsPx": 0
+     }
+    ],
+    "red": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 38.5,
+      "farLiftAbs": 38.5,
+      "nearLift": 17.7,
+      "floorUneven": 33.3,
+      "floorLum": 122.1,
+      "foundTo": 0.98,
+      "farPx": 22853,
+      "wayDot": 0.994,
+      "movedPx": 50957,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 41.2,
+      "farLiftAbs": 41.2,
+      "nearLift": 27.6,
+      "floorUneven": 18.8,
+      "floorLum": 130.4,
+      "foundTo": 0.98,
+      "farPx": 22867,
+      "wayDot": 0.998,
+      "movedPx": 61268,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 937,
+      "farLift": 33.8,
+      "farLiftAbs": 33.8,
+      "nearLift": 11.0,
+      "floorUneven": 45.1,
+      "floorLum": 120.4,
+      "foundTo": 0.98,
+      "farPx": 22860,
+      "wayDot": 1.0,
+      "movedPx": 55319,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 937,
+      "farLift": 25.9,
+      "farLiftAbs": 25.9,
+      "nearLift": 10.7,
+      "floorUneven": 42.4,
+      "floorLum": 116.0,
+      "foundTo": 0.98,
+      "farPx": 22860,
+      "wayDot": 1.0,
+      "movedPx": 54416,
+      "otherBlowsPx": 0
+     }
+    ],
+    "off": [
+     {
+      "step": 2,
+      "tick": 935,
+      "farLift": 38.5,
+      "farLiftAbs": 38.5,
+      "nearLift": 17.7,
+      "floorUneven": 37.6,
+      "floorLum": 117.1,
+      "foundTo": 0.98,
+      "farPx": 22853,
+      "wayDot": 0.994,
+      "movedPx": 51149,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 3,
+      "tick": 936,
+      "farLift": 41.2,
+      "farLiftAbs": 41.2,
+      "nearLift": 28.1,
+      "floorUneven": 25.7,
+      "floorLum": 126.7,
+      "foundTo": 0.98,
+      "farPx": 22867,
+      "wayDot": 0.998,
+      "movedPx": 61445,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 5,
+      "tick": 937,
+      "farLift": 35.5,
+      "farLiftAbs": 35.5,
+      "nearLift": 14.2,
+      "floorUneven": 39.8,
+      "floorLum": 109.4,
+      "foundTo": 0.98,
+      "farPx": 22860,
+      "wayDot": 1.0,
+      "movedPx": 55739,
+      "otherBlowsPx": 0
+     },
+     {
+      "step": 7,
+      "tick": 937,
+      "farLift": 25.5,
+      "farLiftAbs": 25.5,
+      "nearLift": 13.2,
+      "floorUneven": 39.1,
+      "floorLum": 108.8,
+      "foundTo": 0.98,
+      "farPx": 22860,
+      "wayDot": 1.0,
+      "movedPx": 54368,
+      "otherBlowsPx": 0
+     }
+    ]
+   },
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "onLighterAtMost": {
+    "red": 56.1,
+    "off": 56.1
+   },
+   "reducedAgainstOffPxDiffer": 0,
+   "body": null,
+   "pieceOnStill": [
+    912,
+    448,
+    1396,
+    932
+   ],
+   "reducedEqualsOffInThePiece": false
+  },
+  "l p ipad": {
+   "began": 991,
+   "step": 10,
+   "tick": 1001,
+   "pxPerL": 131.33,
+   "reachPx": 288.9,
+   "steps": {
+    "on": [
+     null,
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 47.9,
+      "farLiftAbs": 48.0,
+      "nearLift": 38.4,
+      "floorUneven": 19.3,
+      "floorLum": 141.9,
+      "foundTo": 1.1,
+      "farPx": 4557,
+      "wayDot": 1.0,
+      "movedPx": 20614,
+      "otherBlowsPx": 51228
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 48.0,
+      "farLiftAbs": 48.1,
+      "nearLift": 38.5,
+      "floorUneven": 19.2,
+      "floorLum": 142.0,
+      "foundTo": 1.1,
+      "farPx": 4553,
+      "wayDot": 1.0,
+      "movedPx": 20621,
+      "otherBlowsPx": 51229
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 46.2,
+      "farLiftAbs": 46.2,
+      "nearLift": 39.0,
+      "floorUneven": 19.2,
+      "floorLum": 142.0,
+      "foundTo": 1.1,
+      "farPx": 4556,
+      "wayDot": 1.0,
+      "movedPx": 21962,
+      "otherBlowsPx": 0
+     }
+    ],
+    "red": [
+     null,
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 28.7,
+      "farLiftAbs": 30.6,
+      "nearLift": 29.8,
+      "floorUneven": 19.3,
+      "floorLum": 141.9,
+      "foundTo": 1.08,
+      "farPx": 4557,
+      "wayDot": 1.0,
+      "movedPx": 20614,
+      "otherBlowsPx": 51228
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 28.8,
+      "farLiftAbs": 30.5,
+      "nearLift": 30.0,
+      "floorUneven": 19.2,
+      "floorLum": 142.0,
+      "foundTo": 1.08,
+      "farPx": 4553,
+      "wayDot": 1.0,
+      "movedPx": 20621,
+      "otherBlowsPx": 51229
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 30.7,
+      "farLiftAbs": 30.7,
+      "nearLift": 32.2,
+      "floorUneven": 19.2,
+      "floorLum": 142.0,
+      "foundTo": 1.08,
+      "farPx": 4556,
+      "wayDot": 1.0,
+      "movedPx": 21958,
+      "otherBlowsPx": 0
+     }
+    ],
+    "off": [
+     null,
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 28.7,
+      "farLiftAbs": 30.6,
+      "nearLift": 29.8,
+      "floorUneven": 19.3,
+      "floorLum": 141.9,
+      "foundTo": 1.08,
+      "farPx": 4557,
+      "wayDot": 1.0,
+      "movedPx": 20614,
+      "otherBlowsPx": 51228
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 28.8,
+      "farLiftAbs": 30.5,
+      "nearLift": 30.0,
+      "floorUneven": 19.2,
+      "floorLum": 142.0,
+      "foundTo": 1.08,
+      "farPx": 4553,
+      "wayDot": 1.0,
+      "movedPx": 20621,
+      "otherBlowsPx": 51229
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 30.7,
+      "farLiftAbs": 30.7,
+      "nearLift": 32.2,
+      "floorUneven": 19.2,
+      "floorLum": 142.0,
+      "foundTo": 1.08,
+      "farPx": 4556,
+      "wayDot": 1.0,
+      "movedPx": 21962,
+      "otherBlowsPx": 0
+     }
+    ]
+   },
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "onLighterAtMost": {
+    "red": 53.8,
+    "off": 53.8
+   },
+   "reducedAgainstOffPxDiffer": 0,
+   "body": {
+    "body": "enemy_la1_boar_raider",
+    "radiusPx": 26.3,
+    "step": 10,
+    "on": {
+     "whiteOfBlow": 0.0,
+     "blowOn": 0.2201,
+     "lighter": 4.5
+    },
+    "red": {
+     "whiteOfBlow": 0.0,
+     "blowOn": 0.2189,
+     "lighter": 3.8
+    },
+    "off": {
+     "whiteOfBlow": 0.0,
+     "blowOn": 0.2202,
+     "lighter": 3.8
+    }
+   },
+   "pieceOnStill": [
+    862,
+    879,
+    1310,
+    1327
+   ],
+   "reducedEqualsOffInThePiece": false
+  },
+  "l p phoneSideways": {
+   "began": 991,
+   "step": 7,
+   "tick": 998,
+   "pxPerL": 128.55,
+   "reachPx": 282.8,
+   "steps": {
+    "on": [
+     {
+      "step": 7,
+      "tick": 998,
+      "farLift": 51.6,
+      "farLiftAbs": 51.6,
+      "nearLift": 18.1,
+      "floorUneven": 14.5,
+      "floorLum": 144.1,
+      "foundTo": 1.02,
+      "farPx": 4363,
+      "wayDot": 1.0,
+      "movedPx": 10223,
+      "otherBlowsPx": 49081
+     },
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 46.5,
+      "farLiftAbs": 46.5,
+      "nearLift": 11.2,
+      "floorUneven": 14.1,
+      "floorLum": 144.1,
+      "foundTo": 1.1,
+      "farPx": 4364,
+      "wayDot": 1.0,
+      "movedPx": 12176,
+      "otherBlowsPx": 49079
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 46.9,
+      "farLiftAbs": 46.9,
+      "nearLift": 12.2,
+      "floorUneven": 14.7,
+      "floorLum": 143.9,
+      "foundTo": 1.1,
+      "farPx": 4363,
+      "wayDot": 1.0,
+      "movedPx": 12673,
+      "otherBlowsPx": 49076
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 48.4,
+      "farLiftAbs": 48.4,
+      "nearLift": 7.7,
+      "floorUneven": 18.0,
+      "floorLum": 140.6,
+      "foundTo": 1.1,
+      "farPx": 4362,
+      "wayDot": 1.0,
+      "movedPx": 12661,
+      "otherBlowsPx": 0
+     }
+    ],
+    "red": [
+     {
+      "step": 7,
+      "tick": 998,
+      "farLift": 33.4,
+      "farLiftAbs": 34.1,
+      "nearLift": 11.9,
+      "floorUneven": 14.5,
+      "floorLum": 144.1,
+      "foundTo": 1.02,
+      "farPx": 4363,
+      "wayDot": 1.0,
+      "movedPx": 10220,
+      "otherBlowsPx": 49081
+     },
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 27.4,
+      "farLiftAbs": 28.3,
+      "nearLift": 7.5,
+      "floorUneven": 14.1,
+      "floorLum": 144.1,
+      "foundTo": 1.08,
+      "farPx": 4364,
+      "wayDot": 1.0,
+      "movedPx": 12174,
+      "otherBlowsPx": 49079
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 27.8,
+      "farLiftAbs": 29.0,
+      "nearLift": 10.6,
+      "floorUneven": 14.7,
+      "floorLum": 143.9,
+      "foundTo": 1.08,
+      "farPx": 4363,
+      "wayDot": 1.0,
+      "movedPx": 12674,
+      "otherBlowsPx": 49076
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 32.5,
+      "farLiftAbs": 32.5,
+      "nearLift": 6.8,
+      "floorUneven": 18.0,
+      "floorLum": 140.6,
+      "foundTo": 1.08,
+      "farPx": 4362,
+      "wayDot": 1.0,
+      "movedPx": 12660,
+      "otherBlowsPx": 0
+     }
+    ],
+    "off": [
+     {
+      "step": 7,
+      "tick": 998,
+      "farLift": 33.4,
+      "farLiftAbs": 34.1,
+      "nearLift": 11.9,
+      "floorUneven": 14.5,
+      "floorLum": 144.1,
+      "foundTo": 1.02,
+      "farPx": 4363,
+      "wayDot": 1.0,
+      "movedPx": 10220,
+      "otherBlowsPx": 49081
+     },
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 27.4,
+      "farLiftAbs": 28.3,
+      "nearLift": 7.5,
+      "floorUneven": 14.1,
+      "floorLum": 144.1,
+      "foundTo": 1.08,
+      "farPx": 4364,
+      "wayDot": 1.0,
+      "movedPx": 12174,
+      "otherBlowsPx": 49079
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 27.8,
+      "farLiftAbs": 29.0,
+      "nearLift": 10.8,
+      "floorUneven": 14.7,
+      "floorLum": 143.9,
+      "foundTo": 1.08,
+      "farPx": 4363,
+      "wayDot": 1.0,
+      "movedPx": 12674,
+      "otherBlowsPx": 49076
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 32.5,
+      "farLiftAbs": 32.5,
+      "nearLift": 7.5,
+      "floorUneven": 18.0,
+      "floorLum": 140.6,
+      "foundTo": 1.08,
+      "farPx": 4362,
+      "wayDot": 1.0,
+      "movedPx": 12658,
+      "otherBlowsPx": 0
+     }
+    ]
+   },
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "onLighterAtMost": {
+    "red": 53.4,
+    "off": 53.4
+   },
+   "reducedAgainstOffPxDiffer": 0,
+   "body": {
+    "body": "enemy_la1_boar_raider",
+    "radiusPx": 25.7,
+    "step": 8,
+    "on": {
+     "whiteOfBlow": 0.0003,
+     "blowOn": 0.3332,
+     "lighter": 6.2
+    },
+    "red": {
+     "whiteOfBlow": 0.0,
+     "blowOn": 0.3332,
+     "lighter": 5.3
+    },
+    "off": {
+     "whiteOfBlow": 0.0,
+     "blowOn": 0.3332,
+     "lighter": 5.3
+    }
+   },
+   "pieceOnStill": [
+    1130,
+    293,
+    1572,
+    735
+   ],
+   "reducedEqualsOffInThePiece": false
+  },
+  "l d ipad": {
+   "began": 991,
+   "step": 10,
+   "tick": 1001,
+   "pxPerL": 131.38,
+   "reachPx": 289.0,
+   "steps": {
+    "on": [
+     null,
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 42.7,
+      "farLiftAbs": 42.7,
+      "nearLift": 8.9,
+      "floorUneven": 20.2,
+      "floorLum": 121.6,
+      "foundTo": 1.1,
+      "farPx": 1663,
+      "wayDot": 0.995,
+      "movedPx": 4123,
+      "otherBlowsPx": 51263
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 63.6,
+      "farLiftAbs": 63.6,
+      "nearLift": 36.6,
+      "floorUneven": 15.5,
+      "floorLum": 117.6,
+      "foundTo": 1.1,
+      "farPx": 4556,
+      "wayDot": 1.0,
+      "movedPx": 18033,
+      "otherBlowsPx": 51270
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 53.9,
+      "farLiftAbs": 53.9,
+      "nearLift": 41.7,
+      "floorUneven": 13.2,
+      "floorLum": 128.5,
+      "foundTo": 1.1,
+      "farPx": 4555,
+      "wayDot": 1.0,
+      "movedPx": 20584,
+      "otherBlowsPx": 0
+     }
+    ],
+    "red": [
+     null,
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 26.4,
+      "farLiftAbs": 27.2,
+      "nearLift": 8.9,
+      "floorUneven": 20.2,
+      "floorLum": 121.6,
+      "foundTo": 1.1,
+      "farPx": 1663,
+      "wayDot": 0.995,
+      "movedPx": 4123,
+      "otherBlowsPx": 51263
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 43.4,
+      "farLiftAbs": 43.5,
+      "nearLift": 27.6,
+      "floorUneven": 15.5,
+      "floorLum": 117.6,
+      "foundTo": 1.1,
+      "farPx": 4556,
+      "wayDot": 1.0,
+      "movedPx": 18029,
+      "otherBlowsPx": 51270
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 37.7,
+      "farLiftAbs": 37.7,
+      "nearLift": 34.8,
+      "floorUneven": 13.2,
+      "floorLum": 128.5,
+      "foundTo": 1.1,
+      "farPx": 4555,
+      "wayDot": 1.0,
+      "movedPx": 20574,
+      "otherBlowsPx": 0
+     }
+    ],
+    "off": [
+     null,
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 26.4,
+      "farLiftAbs": 27.2,
+      "nearLift": 8.9,
+      "floorUneven": 20.2,
+      "floorLum": 121.6,
+      "foundTo": 1.1,
+      "farPx": 1663,
+      "wayDot": 0.995,
+      "movedPx": 4123,
+      "otherBlowsPx": 51263
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 43.4,
+      "farLiftAbs": 43.5,
+      "nearLift": 27.7,
+      "floorUneven": 15.5,
+      "floorLum": 117.6,
+      "foundTo": 1.1,
+      "farPx": 4556,
+      "wayDot": 1.0,
+      "movedPx": 18027,
+      "otherBlowsPx": 51270
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 37.7,
+      "farLiftAbs": 37.7,
+      "nearLift": 34.8,
+      "floorUneven": 13.2,
+      "floorLum": 128.5,
+      "foundTo": 1.1,
+      "farPx": 4555,
+      "wayDot": 1.0,
+      "movedPx": 20576,
+      "otherBlowsPx": 0
+     }
+    ]
+   },
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "onLighterAtMost": {
+    "red": 67.6,
+    "off": 67.6
+   },
+   "reducedAgainstOffPxDiffer": 14,
+   "body": {
+    "body": "enemy_la1_boar_raider",
+    "radiusPx": 26.3,
+    "step": 10,
+    "on": {
+     "whiteOfBlow": 0.0003,
+     "blowOn": 0.4718,
+     "lighter": 13.4
+    },
+    "red": {
+     "whiteOfBlow": 0.0,
+     "blowOn": 0.4693,
+     "lighter": 8.9
+    },
+    "off": {
+     "whiteOfBlow": 0.0,
+     "blowOn": 0.4729,
+     "lighter": 9.2
+    }
+   },
+   "pieceOnStill": [
+    647,
+    587,
+    1095,
+    1035
+   ],
+   "reducedEqualsOffInThePiece": false
+  },
+  "l d phoneSideways": {
+   "began": 991,
+   "step": 7,
+   "tick": 998,
+   "pxPerL": 128.59,
+   "reachPx": 282.9,
+   "steps": {
+    "on": [
+     {
+      "step": 7,
+      "tick": 998,
+      "farLift": 64.8,
+      "farLiftAbs": 64.8,
+      "nearLift": 27.7,
+      "floorUneven": 13.0,
+      "floorLum": 124.8,
+      "foundTo": 1.02,
+      "farPx": 4365,
+      "wayDot": 1.0,
+      "movedPx": 13061,
+      "otherBlowsPx": 49108
+     },
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 60.3,
+      "farLiftAbs": 60.3,
+      "nearLift": 27.1,
+      "floorUneven": 12.7,
+      "floorLum": 124.3,
+      "foundTo": 1.1,
+      "farPx": 4366,
+      "wayDot": 1.0,
+      "movedPx": 15009,
+      "otherBlowsPx": 49109
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 58.5,
+      "farLiftAbs": 58.5,
+      "nearLift": 18.5,
+      "floorUneven": 12.2,
+      "floorLum": 127.2,
+      "foundTo": 1.1,
+      "farPx": 4362,
+      "wayDot": 1.0,
+      "movedPx": 13931,
+      "otherBlowsPx": 49107
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 53.9,
+      "farLiftAbs": 53.9,
+      "nearLift": 8.4,
+      "floorUneven": 12.9,
+      "floorLum": 127.9,
+      "foundTo": 1.1,
+      "farPx": 4364,
+      "wayDot": 1.0,
+      "movedPx": 13472,
+      "otherBlowsPx": 0
+     }
+    ],
+    "red": [
+     {
+      "step": 7,
+      "tick": 998,
+      "farLift": 45.5,
+      "farLiftAbs": 45.5,
+      "nearLift": 18.0,
+      "floorUneven": 13.0,
+      "floorLum": 124.8,
+      "foundTo": 1.02,
+      "farPx": 4365,
+      "wayDot": 1.0,
+      "movedPx": 13050,
+      "otherBlowsPx": 49108
+     },
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 40.1,
+      "farLiftAbs": 40.2,
+      "nearLift": 17.2,
+      "floorUneven": 12.7,
+      "floorLum": 124.3,
+      "foundTo": 1.1,
+      "farPx": 4366,
+      "wayDot": 1.0,
+      "movedPx": 15004,
+      "otherBlowsPx": 49109
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 38.5,
+      "farLiftAbs": 38.5,
+      "nearLift": 11.8,
+      "floorUneven": 12.2,
+      "floorLum": 127.2,
+      "foundTo": 1.1,
+      "farPx": 4362,
+      "wayDot": 1.0,
+      "movedPx": 13918,
+      "otherBlowsPx": 49107
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 37.7,
+      "farLiftAbs": 37.7,
+      "nearLift": 5.3,
+      "floorUneven": 12.9,
+      "floorLum": 127.9,
+      "foundTo": 1.1,
+      "farPx": 4364,
+      "wayDot": 1.0,
+      "movedPx": 13457,
+      "otherBlowsPx": 0
+     }
+    ],
+    "off": [
+     {
+      "step": 7,
+      "tick": 998,
+      "farLift": 45.5,
+      "farLiftAbs": 45.5,
+      "nearLift": 18.0,
+      "floorUneven": 13.0,
+      "floorLum": 124.8,
+      "foundTo": 1.02,
+      "farPx": 4365,
+      "wayDot": 1.0,
+      "movedPx": 13050,
+      "otherBlowsPx": 49108
+     },
+     {
+      "step": 8,
+      "tick": 999,
+      "farLift": 40.1,
+      "farLiftAbs": 40.2,
+      "nearLift": 17.2,
+      "floorUneven": 12.7,
+      "floorLum": 124.3,
+      "foundTo": 1.1,
+      "farPx": 4366,
+      "wayDot": 1.0,
+      "movedPx": 15003,
+      "otherBlowsPx": 49109
+     },
+     {
+      "step": 10,
+      "tick": 1001,
+      "farLift": 38.5,
+      "farLiftAbs": 38.5,
+      "nearLift": 11.8,
+      "floorUneven": 12.2,
+      "floorLum": 127.2,
+      "foundTo": 1.1,
+      "farPx": 4362,
+      "wayDot": 1.0,
+      "movedPx": 13918,
+      "otherBlowsPx": 49107
+     },
+     {
+      "step": 12,
+      "tick": 1003,
+      "farLift": 37.7,
+      "farLiftAbs": 37.7,
+      "nearLift": 5.3,
+      "floorUneven": 12.9,
+      "floorLum": 127.9,
+      "foundTo": 1.1,
+      "farPx": 4364,
+      "wayDot": 1.0,
+      "movedPx": 13451,
+      "otherBlowsPx": 0
+     }
+    ]
+   },
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "onLighterAtMost": {
+    "red": 67.2,
+    "off": 67.2
+   },
+   "reducedAgainstOffPxDiffer": 22,
+   "body": {
+    "body": "enemy_la1_boar_raider",
+    "radiusPx": 25.7,
+    "step": 8,
+    "on": {
+     "whiteOfBlow": 0.018,
+     "blowOn": 0.5789,
+     "lighter": 34.5
+    },
+    "red": {
+     "whiteOfBlow": 0.0003,
+     "blowOn": 0.5783,
+     "lighter": 22.5
+    },
+    "off": {
+     "whiteOfBlow": 0.0003,
+     "blowOn": 0.5783,
+     "lighter": 22.5
+    }
+   },
+   "pieceOnStill": [
+    1172,
+    317,
+    1614,
+    759
+   ],
+   "reducedEqualsOffInThePiece": false
+  }
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - The Greatsword's cut under Flashing, the built rule, on, reduced and off, the palest paving and the darkest floor, computer and upright phone at true size - main 6315bbcc - 2022x2906.jpg",
+   "bytes": 2513376,
+   "leastDiffer": 32282
+  },
+  {
+   "file": "Dusk Knight - The Lance's thrust under Flashing, the built rule, on, reduced and off, the palest paving and the darkest floor, computer and upright phone at true size - main 6315bbcc - 1854x2850.png",
+   "bytes": 2274362,
+   "leastDiffer": 4565
+  },
+  {
+   "file": "Dusk Knight - The Greatsword's cut under Flashing, the built rule, on, reduced and off, the palest paving and the darkest floor, iPad and sideways phone at true size - main 6315bbcc - 2062x3018.jpg",
+   "bytes": 2686504,
+   "leastDiffer": 20337
+  },
+  {
+   "file": "Dusk Knight - The Lance's thrust under Flashing, the built rule, on, reduced and off, the palest paving and the darkest floor, iPad and sideways phone at true size - main 6315bbcc - 1878x2920.png",
+   "bytes": 2376343,
+   "leastDiffer": 6340
+  }
+ ]
+}

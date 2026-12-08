@@ -23,7 +23,7 @@ type Way = {
 const M = JSON.parse(readFileSync(resolve('assets-src/body-common/proof/boss-flash.json'), 'utf8')) as {
   tree: string; sources: Record<string, string>; ride: string; window: string; stepHz: number;
   boss: { id: number; body: string; hits: number; first: number; last: number; thickFrom: number; thickHits: number };
-  flag: { steps: number; flagged: number; plain: number; notListed: number; flashes: number; flashStepsLeast: number; flashStepsMost: number; startToStartLeast: number; share: number; fullestSecond: number };
+  flag: { steps: number; flagged: number; plain: number; notListed: number; flashes: number; flashStepsLeast: number; flashStepsMost: number; wholeFlashStepsLeast: number; short: { from: number; steps: number; where: string }[]; startToStartLeast: number; share: number; fullestSecond: number };
   plan: Record<string, number>; theSecond: Record<'built' | 'white' | 'reduced' | 'off', string>; ways: Record<'built' | 'white' | 'reduced' | 'off', Way>; sheet: string;
 };
 const HZ = settingNumber('sim_step_hz');
@@ -54,9 +54,13 @@ describe('A BOSS WHEN HIT, THE CAPPED PULSE AND THE WHOLE WHITE MEASURED IN THE 
   it('THE FLAG is the plan\'s HitFlash long and no hit holds it: every flash is that many steps, on a small share of the fight, not on three frames of four', () => {
     const flash = ticksOf(proseNumber('HitFlash_s'));
     expect(M.plan['HitFlash_s']).toBe(proseNumber('HitFlash_s'));
-    expect(M.flag.flashStepsLeast).toBe(flash);
+    // every WHOLE flash: one the edge of the listed steps cuts (the fight is listed from its first hit to its last, and
+    // the last hit's flash runs on past the list) is named with where it stands, and none is cut short inside the fight
+    expect(M.flag.wholeFlashStepsLeast).toBe(flash);
     expect(M.flag.flashStepsMost).toBe(flash);
-    expect(M.flag.flagged).toBe(M.flag.flashes * flash);
+    for (const s of M.flag.short) expect(`step ${s.from}: ${s.where}`).not.toBe(`step ${s.from}: inside the fight`);
+    expect(M.flag.short.length).toBeLessThanOrEqual(2);
+    expect(M.flag.flagged).toBe(M.flag.flashes * flash - M.flag.short.reduce((n, s) => n + flash - s.steps, 0));
     // a flash begins no sooner after the last than the flash itself is long, so the body is read between two
     expect(M.flag.startToStartLeast).toBeGreaterThan(flash);
     // the flag of any one second: no more than the flashes that fit it by the measured rest, each the plan's length

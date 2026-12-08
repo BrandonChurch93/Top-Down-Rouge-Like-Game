@@ -1,0 +1,40 @@
+diff --git a/src/world/effects/greatsword.ts b/src/world/effects/greatsword.ts
+index a54c2994b..e10d651a4 100644
+--- a/src/world/effects/greatsword.ts
++++ b/src/world/effects/greatsword.ts
+@@ -110,7 +110,9 @@ export function greatswordCut(book: FrameBook, settings: SettingsOf, arcsDeg: re
+     const half = (arc * DEG) / 2;
+     const rot = round ? item.angle + sense * (swept >= 1 ? t * TURN - half : half) : item.angle;
+     const light = alpha > 1 ? 1 : alpha;
+-    sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, tint, light * shares.body, f.ax, f.ay, false);
++    // TRIAL (committed nowhere): a third share of the paint where the light is not laid, under reduced, for a sheet
++    const trial = shares === SWING ? shares.body : sink.flashing === 'reduced' ? 1 : shares.body;
++    sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, tint, light * trial, f.ax, f.ay, false);
+     // the light, added: a bright strike flare by the plan, not laid under `flashing` reduced or off (flare.ts); the paint above is laid whole under every word
+     if (flareLaid(sink)) sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, tint, light * shares.glow, f.ax, f.ay, true);
+   };
+diff --git a/src/world/effects/mutations.ts b/src/world/effects/mutations.ts
+index d64637271..305334409 100644
+--- a/src/world/effects/mutations.ts
++++ b/src/world/effects/mutations.ts
+@@ -271,7 +271,8 @@ export function stormSparks(book: FrameBook, settings: SettingsOf): WorldPainter
+     const t = clamp01(item.t);
+     const alpha = (1 - clamp01((t - SPARKS.fadeFrom) / (1 - SPARKS.fadeFrom))) * Math.min(1, settings(sink).brightness);
+     if (alpha <= 0) return;
+-    const k = Math.min(SPARKS.most, item.size / f.wL);
++    // TRIAL (committed nowhere): an offer that changes ON: the crackles at a share of today's size where the light is laid, so more of them stand on the same rim
++    const k = Math.min(SPARKS.most, item.size / f.wL) * (flareLaid(sink) ? 0.5 : 1);
+     const wide = f.wL * k;
+     const ring = item.size - wide / 2;
+     const n = Math.max(SPARKS.fewest, Math.round((TURN * ring) / (wide * SPARKS.apart)));
+@@ -284,7 +285,9 @@ export function stormSparks(book: FrameBook, settings: SettingsOf): WorldPainter
+       const x = item.x + Math.cos(a) * ring, y = item.y + Math.sin(a) * ring;
+       const rot = shareOf(id, i + 1) * TURN;
+       const sx = f.wL * grow * (i % 2 === 0 ? 1 : -1), sy = f.hL * grow;
+-      sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.body, f.ax, f.ay, false);
++      // TRIAL (committed nowhere): a third share of the paint where the light is not laid, under reduced, for a sheet
++      const trial = sink.flashing === 'reduced' ? 0.5 : SPARKS.body;
++      sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * trial, f.ax, f.ay, false);
+       // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36)
+       if (flareLaid(sink)) sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.glow, f.ax, f.ay, true);
+     }

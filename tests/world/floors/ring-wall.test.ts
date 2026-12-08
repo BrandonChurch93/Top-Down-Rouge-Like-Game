@@ -440,7 +440,7 @@ describe('the wall of a boss\'s ring, land 1: the rise and the break', () => {
 
 describe('the wall of a boss\'s ring, land 1: who paints it', () => {
   it('is named for the wall\'s own kind, locked, fighting or dead, and taken back whole', { timeout: SUMS_MS }, () => {
-    const kind = RING_WALL_KIND as WorldKind;
+    const kind: WorldKind = RING_WALL_KIND;
     expect(lookFor(kind, '', 'fight')).toBeNull();
     registerRingWall();
     try {
@@ -459,17 +459,18 @@ describe('the wall of a boss\'s ring, land 1: who paints it', () => {
 // scene". The band's own word is the field's (src/sim/field/index.ts, THE BAND OF A RING IS CLEAR: "the band
 // lies from ring.r to ring.r and boss_arena_band_L from the ring's centre"; a thing is in it "where any part of
 // its circle lies between the two reaches").
-// BEHIND THE SEAM: the scene lists no solids on the wall's item on this tree; the item here is the test's own,
-// as the floors' builder asks it of the contract's and the scene's builders: `solids`, each the solid's own
-// item's five numbers (its middle `x`, `y`, its radius `size`, its half spine `x2`, `y2`; 0, 0: round).
+// THE WORD IS THE CONTRACT'S (src/contracts/world.ts, WorldItem.solids on the kind arenaWall; the lead's loan of
+// Dec 6, 2026, 4:16 PM MT): each a solid's own item's five numbers (its middle `x`, `y`, its radius `size`, its
+// half spine `x2`, `y2`; 0, 0: round). The scene fills it after the landing; the item here is the test's own,
+// typed by the contract with no cast.
 // No size of the game is typed here: the feet are the painted solids' own bodies (solids.json).
 describe('the wall of a boss\'s ring, land 1: it keeps off the foot of a solid of the map that stands in the band (row (c))', () => {
-  interface Stood { x: number; y: number; size: number; x2: number; y2: number }
+  type Stood = NonNullable<WorldItem['solids']>[number];
   const CX = 3, CY = -2, TURN = Math.PI * 2;
   const ROUND = SOLIDS.find((s) => s.class === 'small')!.bodyL / 2;
   const LONG = SOLIDS.find((s) => s.class === 'long')!.bodyL / 2;
   const withSolids = (r: number, form: string, t: number, solids: readonly Stood[], gates?: readonly { dir: number; open: boolean }[]): WorldItem =>
-    Object.freeze({ ...wallItem(r, form, t, true, gates, CX, CY), solids }) as unknown as WorldItem;
+    Object.freeze<WorldItem>({ ...wallItem(r, form, t, true, gates, CX, CY), solids });
   /** A round solid whose middle stands mid band at the place `a` of the ring. */
   const roundAt = (r: number, a: number, off = BAND / 2): Stood => ({ x: CX + Math.cos(a) * (r + off), y: CY + Math.sin(a) * (r + off), size: ROUND, x2: 0, y2: 0 });
   /** A wall of the map across the band at the place `a`: its spine along the ring's own spoke. */
@@ -578,6 +579,21 @@ describe('the wall of a boss\'s ring, land 1: it keeps off the foot of a solid o
       expect(laid.filter(isGate)).toEqual(whole.filter(isGate));
       expect(laid.filter(isGate).length).toBeGreaterThan(0);
     }
+  });
+
+  it('READS THE WORD BY ITS TYPE: the contract holds `solids` and `gates` on the wall\'s item and the wall\'s kind, so the painter\'s file casts neither the item nor the kind and keeps no form of its own for a listed solid or a gate', { timeout: READ_MS }, () => {
+    const code = readFileSync(join(ROOT, 'src', 'world', 'floors', 'ring-wall.ts'), 'utf8').split('\n')
+      .filter((line) => !/^\s*(\/\/|\/\*|\*)/.test(line)).join('\n');
+    expect(code, 'no cast of the item').not.toMatch(/\bitem as\b/);
+    expect(code, 'no cast of the kind').not.toMatch(/\bas WorldKind\b/);
+    expect(code, 'no form of its own').not.toMatch(/\binterface (Stood|Gate)\b/);
+    expect(code, 'the list read off the item').toMatch(/\bitem\.solids\b/);
+    expect(code, 'the gates read off the item').toMatch(/\bitem\.gates\b/);
+    // By tsc: the kind is one of the contract's own, and a listed solid of the test is the contract's.
+    const kind: WorldKind = RING_WALL_KIND;
+    const item: WorldItem = withSolids(R_BOSS, 'fight', 1, [roundAt(R_BOSS, 0)]);
+    expect(item.kind).toBe(kind);
+    expect(item.solids!.length).toBeGreaterThan(0);
   });
 
   it('asks no clock and keeps nothing: the same item gives the same wall twice, and the wall without solids after it is as before it', { timeout: SUMS_MS }, () => {

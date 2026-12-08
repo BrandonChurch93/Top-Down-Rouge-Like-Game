@@ -1,9 +1,9 @@
 // The Splitter (game-plan/ENEMIES-behaviours.md l.311 to l.358): a body that walks at the rider as a Swarmer
 // does, snaps a short box in front of it, and breaks into children when it is killed. Its cards: Shell Snap
 // (the regular), Elite Shell Snap (the elite), Split (either, on death) and Backlog Brood (the elite's second
-// group). NOT BUILT: "It needs the front box to read along an open route" (l.329) and the "safe gap" of the
-// rider's answers (the way out rule, l.39, is not built); the husk's Recovery (l.344, l.355) is a picture
-// with no rule of the game in it.
+// group). The snap's box asks Keep a way out (l.39) with the land's place (takePlace below).
+// NOT BUILT: "It needs the front box to read along an open route" (l.329) beyond that asking; the husk's
+// Recovery (l.344, l.355) is a picture with no rule of the game in it.
 import { atan2, cos, sin } from '../../core/math';
 import { splitterChildren } from '../../data/index';
 import type { SettingName } from '../../data/index';
@@ -170,7 +170,20 @@ export const splitter: Hand = {
         const count = h.own['count'] as number;
         const first = (h.own['first'] as number) + Math.PI / count;
         const places = broodPlaces(state, ctx, { x: h.shape.x, y: h.shape.y }, first, count, r).slice(0, num(BROOD, 'secondChildren'));
-        for (const p of places) layBirth(state, ctx, p, r, brood, body, num(BROOD, 'secondTell_s'));
+        const laid = places.map((p) => layBirth(state, ctx, p, r, brood, body, num(BROOD, 'secondTell_s')));
+        // The second cue says its moment (l.352, "Two separate split or chitter cues, the second quieter
+        // from beneath the crust"; row O1380, the lead's order of Dec 5, 2026, 1:31 AM MT: "a signal of the
+        // rules for the SECOND cue of Backlog Brood"): one beat on the tick its circles are laid; none where
+        // the group is skipped (l.351, "If capped or blocked, skip the second group").
+        // PICK (the plan names the cue and no event; the first cue rides enemyBeat 'split', whose list of
+        // beats is the contract's and holds no second): an attackBeat of the attack's own name, as the Dead
+        // Fuse says its pop (./sapper.ts): the beat 'tell', the class 'none' (l.341, "No red danger cue or
+        // harm"), the dead elite's number and data id, the corpse's place, the tick the child rises as
+        // liveAt, and as its hazard this wait, the one mark that holds the attack's name (the contract's
+        // attackBeat: "`attack` the name Hazard.attack holds"). To undo: take the emit away.
+        if (laid.length > 0) {
+          ctx.emit({ type: 'attackBeat', id: brood, hazard: h.id, body, attack: h.attack, class: 'none', beat: 'tell', pos: { x: h.shape.x, y: h.shape.y }, liveAt: laid[0]!.liveAt });
+        }
       }
     }
   },

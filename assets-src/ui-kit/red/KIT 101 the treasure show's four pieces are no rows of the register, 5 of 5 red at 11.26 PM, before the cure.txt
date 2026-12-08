@@ -1,0 +1,82 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.treasure.test.ts (5 tests | 5 failed) 17ms
+   ❯ the treasure show's four working pieces: a coin face on and edge on, a ray of light, the chest half open (5)
+     × builds with no fault; each is a row of its own, a piece from its kept take, not approved in its name and in its row, laid by the chest's show and by no layout, held through a ride 7ms
+     × ships the half-open chest on the open chest's canvas, cut as the open one is, its foot on the open chest's foot and its body's two sides where the open chest's are 1ms
+     × ships the coin's two views on one canvas, each in its middle, the face filling it across and the edge thin, cut no smaller than its share of the open chest's width 1ms
+     × ships the ray as long as the trim's table says, clear along its top and its two sides, full somewhere, its root at the middle of its foot 1ms
+     × is in the pack as committed, each as it is built, and in the trim's plan by its file 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.treasure.test.ts > the treasure show's four working pieces: a coin face on and edge on, a ray of light, the chest half open > builds with no fault; each is a row of its own, a piece from its kept take, not approved in its name and in its row, laid by the chest's show and by no layout, held through a ride
+AssertionError: the register's row coin.face.not_approved: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.treasure.test.ts:111:49
+    109|     for (const name of ROWS) {
+    110|       const row = parts[name]!;
+    111|       expect(row, `the register's row ${name}`).toBeDefined();
+       |                                                 ^
+    112|       expect(name.endsWith(NAMED), name).toBe(true);
+    113|       expect(row.kind, name).toBe('piece');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.treasure.test.ts > the treasure show's four working pieces: a coin face on and edge on, a ray of light, the chest half open > ships the half-open chest on the open chest's canvas, cut as the open one is, its foot on the open chest's foot and its body's two sides where the open chest's are
+AssertionError: the register's row chest.front.half.not_approved: expected undefined to be defined
+ ❯ picture tests/world/kit/ui_kit.treasure.test.ts:88:53
+     86| const parts = made.register.parts;
+     87| const picture = (name: string): Img => {
+     88|   expect(parts[name], `the register's row ${name}`).toBeDefined();
+       |                                                     ^
+     89|   return decodePng(Buffer.from(made.files.get(parts[name]!.file)!), pa…
+     90| };
+ ❯ tests/world/kit/ui_kit.treasure.test.ts:128:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.treasure.test.ts > the treasure show's four working pieces: a coin face on and edge on, a ray of light, the chest half open > ships the coin's two views on one canvas, each in its middle, the face filling it across and the edge thin, cut no smaller than its share of the open chest's width
+AssertionError: the register's row coin.face.not_approved: expected undefined to be defined
+ ❯ picture tests/world/kit/ui_kit.treasure.test.ts:88:53
+     86| const parts = made.register.parts;
+     87| const picture = (name: string): Img => {
+     88|   expect(parts[name], `the register's row ${name}`).toBeDefined();
+       |                                                     ^
+     89|   return decodePng(Buffer.from(made.files.get(parts[name]!.file)!), pa…
+     90| };
+ ❯ tests/world/kit/ui_kit.treasure.test.ts:148:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.treasure.test.ts > the treasure show's four working pieces: a coin face on and edge on, a ray of light, the chest half open > ships the ray as long as the trim's table says, clear along its top and its two sides, full somewhere, its root at the middle of its foot
+AssertionError: the register's row light.ray.not_approved: expected undefined to be defined
+ ❯ picture tests/world/kit/ui_kit.treasure.test.ts:88:53
+     86| const parts = made.register.parts;
+     87| const picture = (name: string): Img => {
+     88|   expect(parts[name], `the register's row ${name}`).toBeDefined();
+       |                                                     ^
+     89|   return decodePng(Buffer.from(made.files.get(parts[name]!.file)!), pa…
+     90| };
+ ❯ tests/world/kit/ui_kit.treasure.test.ts:177:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.treasure.test.ts > the treasure show's four working pieces: a coin face on and edge on, a ray of light, the chest half open > is in the pack as committed, each as it is built, and in the trim's plan by its file
+AssertionError: public/assets/ui/kit/register.json: coin.face.not_approved: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.treasure.test.ts:198:53
+    196|     const asked = (JSON.parse(readFileSync(join(ROOT, ASKED), 'utf8'))…
+    197|     for (const name of ROWS) {
+    198|       expect(shipped[name], `${REGISTER}: ${name}`).toBeDefined();
+       |                                                     ^
+    199|       expect(shipped[name]!.sha256, name).toBe(parts[name]!.sha256);
+    200|       expect(shipped[name]!.size, name).toEqual(parts[name]!.size);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  06:26:42
+   Duration  4.86s (import 96%, transform 3%)
+

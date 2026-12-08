@@ -35,6 +35,17 @@
 // locked the knight is the bed's rider; from then on the test's hand steers him (RingHand below), and nothing
 // else is the test's. The wall's witness is asked of these rides together; the second ride keeps what it
 // showed more than once at its picking: bodies pushed in the locked ring, and a body in the air.
+// THE FIRST LEVEL'S WITNESSES ARE ASKED OF ITS RIDES TOGETHER, one ride a seed of the bed (the weapons'
+// helper's turn of Dec 7, 2026, with the weapons' builder's yes of 2:17 AM MT; `onTheLevel` below). WHY: the
+// line's weapon is the Greatsword, and the lead's ruling of Dec 7, 2026, 12:28 AM MT (each side cut reads the
+// facing once, on the first step of its own wind-up, and holds it to the cut's end) moved the first seed's
+// ride, no rule failed: on it 57 bodies took the push whole and 0 were stopped short (a probe's figures at the
+// turning; the test prints each ride's own), so the witness of a body stopped short hung on one seed. The
+// asking is not moved: a body moved whole and a body stopped short are both still demanded on the real loop.
+// THE BOUND OF EACH RIDE (`ride` below): a ride ends when the run ends, or at twice its level's ticks of
+// steps at the most, the bed's own bound (a reward's pause is a step and no tick); no ride loops without it.
+// The rides: the first level under each seed of the bed (the first seed's twice, probed and its twin); the
+// last level of a land under the first seed; the hand's level under each seed of the bed.
 // No number of the game is typed here: every one is read from the data or from the ride.
 import { describe, expect, it, vi } from 'vitest';
 import { catalogue, levels, rosters, settingNumber } from '../../../src/data/index';
@@ -312,6 +323,19 @@ let ringRide: Ridden | undefined;
 const probed = (): Ridden => (probedRide ??= ride(true, theLevel()));
 const twin = (): Ridden => (twinRide ??= ride(false, theLevel()));
 const inRing = (): Ridden => (ringRide ??= ride(true, theLastLevel()));
+/**
+ * The first level's rides, one a seed of the bed, each ridden once; the first is the probed ride, whose twin is
+ * ridden. THE WITNESSES ARE ASKED OF THEM TOGETHER (the weapons' helper, Dec 7, 2026, PICK, as the lead ruled
+ * for the wall's witness on Dec 5, 2026, 8:11 AM MT: "so that the walls witness does not hang on one body of
+ * one seed"; the asking is not moved, a body moved whole and a body stopped short are both still demanded on
+ * the real loop). WHY: the line's weapon is the Greatsword, and the lead's ruling of Dec 7, 2026, 12:28 AM MT
+ * (each side cut keeps the facing of its wind-up's first step) moved the first seed's ride, no rule failed:
+ * on it 57 bodies took the push, every one whole, none stopped short, and no capsule's end off its body's
+ * place; the second seed's ride shows 14 whole and 2 stopped short (a probe's figures at the turning; the
+ * test prints each ride's own). To undo: ask of probed() alone.
+ */
+const levelRides: (Ridden | undefined)[] = [];
+const onTheLevel = (): Ridden[] => BED_SEEDS.map((seed, i) => (seed === SEED ? probed() : (levelRides[i] ??= ride(true, theLevel(), seed))));
 /** The hand's rides, one a seed of the bed, each ridden once. */
 const handRides: (Ridden | undefined)[] = [];
 const byHand = (): Ridden[] => BED_SEEDS.map((seed, i) => (handRides[i] ??= ride(true, theHandsLevel(), seed, true)));
@@ -351,48 +375,56 @@ describe('R114 on the real loop: the Steel pulse\'s capsules against the bodies\
     expect(a.hash).toBe(b.hash);
   });
 
-  it('the ride has what is asked: pulses let out by real hits, capsules, and bodies their owner moved whole and stopped short', () => {
-    const r = probed();
-    expect(r.threw).toBeNull();
-    expect(r.pulses).toBeGreaterThan(0);
-    expect(r.capsules).toBeGreaterThan(0);
-    const moved = taken(r);
+  it('the rides have what is asked: pulses let out by real hits and capsules on each, and bodies their owner moved whole and stopped short', () => {
+    const rides = onTheLevel();
+    expect(rides.length).toBeGreaterThan(1);
+    for (const r of rides) {
+      expect(r.threw).toBeNull();
+      expect(r.level).toBe(theLevel());
+      expect(r.pulses).toBeGreaterThan(0);
+      expect(r.capsules).toBeGreaterThan(0);
+    }
+    // Asked of the rides together, so that neither witness hangs on one seed; each ride's own count is printed below.
+    const moved = rides.flatMap(taken);
     expect(moved.filter((s) => s.put!.x === s.stood!.x + s.asked.x && s.put!.y === s.stood!.y + s.asked.y).length).toBeGreaterThan(0);
     expect(moved.filter((s) => went(s) < askedOf(s) && !(s.put!.x === s.stood!.x + s.asked.x && s.put!.y === s.stood!.y + s.asked.y)).length).toBeGreaterThan(0);
   });
 
   it('each capsule is one pushed body\'s, on the pulse\'s tick alone: from the knight\'s place, as wide as the body, a push of that tick on the body', () => {
-    const r = probed();
-    expect(r.stray).toBe(0);
-    expect(r.capsules).toBe(r.shoves.length);
-    const off: string[] = [];
-    for (const s of r.shoves) {
-      const c = s.capsule;
-      if (c.x0 !== s.knight.x || c.y0 !== s.knight.y || c.r !== s.radius || c.from !== s.tick || c.until !== s.tick || askedOf(s) === 0) off.push(say(s));
+    for (const r of onTheLevel()) {
+      expect(r.stray).toBe(0);
+      expect(r.capsules).toBe(r.shoves.length);
+      const off: string[] = [];
+      for (const s of r.shoves) {
+        const c = s.capsule;
+        if (c.x0 !== s.knight.x || c.y0 !== s.knight.y || c.r !== s.radius || c.from !== s.tick || c.until !== s.tick || askedOf(s) === 0) off.push(say(s));
+      }
+      expect(off).toEqual([]);
     }
-    expect(off).toEqual([]);
   });
 
   it('the owner takes the push up in the body\'s next move, from the place the body stood at on the pulse\'s tick', () => {
-    const r = probed();
-    const off: string[] = [];
-    for (const s of r.shoves) {
-      // A body that died before its move took none; no place is asked of it.
-      if (s.gone && s.put === null) continue;
-      if (s.put === null || s.stood === null || s.waits) off.push(`${say(s)}: the push was not taken up`);
-      else if (s.stood.x !== s.at.x || s.stood.y !== s.at.y) off.push(`${say(s)}: it stood at ${s.stood.x}, ${s.stood.y}, not at ${s.at.x}, ${s.at.y}`);
+    for (const r of onTheLevel()) {
+      const off: string[] = [];
+      for (const s of r.shoves) {
+        // A body that died before its move took none; no place is asked of it.
+        if (s.gone && s.put === null) continue;
+        if (s.put === null || s.stood === null || s.waits) off.push(`${say(s)}: the push was not taken up`);
+        else if (s.stood.x !== s.at.x || s.stood.y !== s.at.y) off.push(`${say(s)}: it stood at ${s.stood.x}, ${s.stood.y}, not at ${s.at.x}, ${s.at.y}`);
+      }
+      expect(off).toEqual([]);
     }
-    expect(off).toEqual([]);
   });
 
   it('THE CAPSULE\'S END is the body\'s place after its push: where its owner puts it by that push, whole or stopped short', () => {
-    const r = probed();
-    const off = offEnds(r);
-    // The ride's facts, for the report (no assertion).
-    const wholes = taken(r).filter(whole).length;
-    const none = taken(r).filter((s) => went(s) === 0).length;
-    console.log(`R114, ${r.level}, seed ${r.seed}: pulses ${r.pulses}; capsules ${r.capsules}; bodies that took the push ${taken(r).length} (whole ${wholes}, stopped short ${taken(r).length - wholes}, of them not moved at all ${none}); gone before their move ${r.shoves.filter((s) => s.gone && s.put === null).length}; capsules whose end is not the body's place ${off.length}; the run's end ${r.end}`);
-    expect(off).toEqual([]);
+    for (const r of onTheLevel()) {
+      const off = offEnds(r);
+      // The ride's facts, for the report (no assertion).
+      const wholes = taken(r).filter(whole).length;
+      const none = taken(r).filter((s) => went(s) === 0).length;
+      console.log(`R114, ${r.level}, seed ${r.seed}: pulses ${r.pulses}; capsules ${r.capsules}; bodies that took the push ${taken(r).length} (whole ${wholes}, stopped short ${taken(r).length - wholes}, of them not moved at all ${none}); gone before their move ${r.shoves.filter((s) => s.gone && s.put === null).length}; capsules whose end is not the body's place ${off.length}; the run's end ${r.end}`);
+      expect(off).toEqual([]);
+    }
   });
 });
 

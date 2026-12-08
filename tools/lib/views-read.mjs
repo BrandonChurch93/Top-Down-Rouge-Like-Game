@@ -59,6 +59,17 @@ const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
 export const CLIP_ROUTES = ['returning'];
 
 /**
+ * The second of its level that a clip of a route first shows: the level's first, since the route enters the
+ * level at its first step (tools/views.mjs, routeSource).
+ * PICK (kit/07-QUALITY-BAR.md l.97: "The Builder sets the seed, the level, the second and the window of every
+ * view"; its table gives the menus' clip no level and no second, and the gate's reader, tools/lib/gate2.mjs
+ * viewStands, holds a view with a seed and no level or second as set in part, a fault at every gate): a clip
+ * of a route names the level its route enters and this second of it. To undo: take `level` and `second` out
+ * of the route's branch of viewLacks and out of the set (tools/judged.mjs, viewsSet).
+ */
+export const ROUTE_LEVEL_SECOND = 0;
+
+/**
  * What a view lacks before a file can be written of it: a list of words, empty when it is whole.
  * A view of a run needs its window, seed, level and second; a clip its length and its replay as well.
  * PICK (kit/07-QUALITY-BAR.md l.97 gives a view a seed, a level, a second and a window; its table, l.99 on,
@@ -66,7 +77,8 @@ export const CLIP_ROUTES = ['returning'];
  * view may name a `screen` (a folder of src/ui/layouts/) and a `moment` of it in the place of seed, level
  * and second; it is then opened as the walk opens it. A clip is of a run, or of a `route` (CLIP_ROUTES): the
  * built page pressed on through the menus into a level, which needs its window, its route, its seed (of the
- * run the route begins) and its length, and names no level, second or replay of its own.
+ * run the route begins), its length, the level its route enters and the second of that level it first shows
+ * (ROUTE_LEVEL_SECOND), and names no replay of its own.
  * A clip of a route may name a `ride`: the path of a replay by whose tape its level is ridden (tools/views.mjs,
  * routeSource); with none, nothing is steered in the level.
  * @param {{ name: string, kind: string, view: object | null }} entry
@@ -99,10 +111,11 @@ export function viewLacks(entry, windows) {
     if (kind !== 'clip') { lacks.push('no route (a route through the menus is of a clip)'); return lacks; }
     if (!CLIP_ROUTES.includes(view.route)) lacks.push(`a route of the list (it names "${String(view.route)}"; the routes are ${CLIP_ROUTES.join(', ')})`);
     if (!Number.isInteger(view.seed)) lacks.push('seed');
+    if (typeof view.level !== 'string') lacks.push('level');
+    if (!isNumber(view.second)) lacks.push('second');
+    else if (view.second !== ROUTE_LEVEL_SECOND) lacks.push(`second ${ROUTE_LEVEL_SECOND} (a clip of a route shows the level it enters from that level's first step; it names ${view.second})`);
     if (!isNumber(view.lengthSeconds) || !(view.lengthSeconds > 0)) lacks.push('lengthSeconds');
-    for (const word of ['level', 'second', 'replay']) {
-      if (view[word] !== undefined && view[word] !== null) lacks.push(`no ${word} (a clip of a route begins at the route's first screen and enters the level the app opens)`);
-    }
+    if (view.replay !== undefined && view.replay !== null) lacks.push('no replay (a clip of a route begins at the route\'s first screen and enters the level the app opens)');
     if (view.ride !== undefined && view.ride !== null && typeof view.ride !== 'string') lacks.push('ride as the path of a replay (the ride its level is ridden by), or none');
     return lacks;
   }

@@ -1,0 +1,204 @@
+{
+ "body": "Giant Redcap Cutthroat",
+ "tree": "on the T55 trial head 9909ab68 over main 6315bbcc, addendum 047 wired, a giant not yet capped",
+ "sheets": [
+  {
+   "file": "Dusk Knight - Giant Redcap Cutthroat at play, on the T55 trial head 9909ab68 over main 6315bbcc, addendum 047 wired, a giant not yet capped, wide and upright phone, level LA7.1, 100 and 300 percent - 3684x2058.jpg",
+   "bytes": 1045208,
+   "sha256": "402798293fa1f7c3a803492dcbef270797e970b9ff5ad87b08d4a570d6532cc2"
+  }
+ ],
+ "windows": [
+  {
+   "window": "wide",
+   "level": "LA7.1",
+   "seed": "0",
+   "tree": "9b812a92bf5f0e60fa6f7014e9c5e2c10dc08a47",
+   "rides": [
+    "40bbceb8351f"
+   ],
+   "boxes": [
+    [
+     1073,
+     613,
+     1276,
+     783
+    ],
+    [
+     1190,
+     625,
+     1393,
+     795
+    ],
+    [
+     1190,
+     625,
+     1393,
+     795
+    ],
+    [
+     1190,
+     625,
+     1393,
+     795
+    ],
+    [
+     1117,
+     623,
+     1320,
+     793
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 18432,
+     "differ": 7425,
+     "of": 34510
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing off",
+     "step": 18432,
+     "differ": 7427,
+     "of": 34510
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit, Flashing off",
+     "step": 18432,
+     "differ": 7150,
+     "of": 34510
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Redcap giant tell",
+     "file": "la7-1-none-seed-0-wide-s18556-wide.png",
+     "sha256": "5487a31e6315",
+     "step": 18556,
+     "said": "Giant Redcap Cutthroat: tell of hook, loop 0 step 0, 85 percent through (tell from tick 18280 to 18346); time 0 of 33: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Redcap giant hit, Flashing on",
+     "file": "la7-1-none-seed-0-wide-s18432-wide.png",
+     "sha256": "609aac034135",
+     "step": 18432,
+     "said": "Giant Redcap Cutthroat: the rules sent enemyHit of it, not guarded, at this step (world tick 18212); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2694.2 left; the fight's phase entry; time 0 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Redcap giant hit, Flashing reduced",
+     "file": "la7-1-none-seed-0-wide-s18432-wide-flashing-reduced.png",
+     "sha256": "ba2b9e8917ca",
+     "step": 18432,
+     "said": "Giant Redcap Cutthroat: the rules sent enemyHit of it, not guarded, at this step (world tick 18212); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2694.2 left; the fight's phase entry; time 0 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Redcap giant hit, Flashing off",
+     "file": "la7-1-none-seed-0-wide-s18432-wide-flashing-off.png",
+     "sha256": "08eb0e884fb6",
+     "step": 18432,
+     "said": "Giant Redcap Cutthroat: the rules sent enemyHit of it, not guarded, at this step (world tick 18212); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2694.2 left; the fight's phase entry; time 0 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Redcap giant flinch, Flashing off",
+     "file": "la7-1-none-seed-0-wide-s18476-wide-flashing-off.png",
+     "sha256": "e7f02502005f",
+     "step": 18476,
+     "said": "Giant Redcap Cutthroat: the rules sent enemyHit of it, not guarded, at this step (world tick 18256); its hit before stands 44 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2678 left; the fight's phase approach; time 0 of 1: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    }
+   ],
+   "pxPerL": 64.918
+  },
+  {
+   "window": "phoneUpright",
+   "level": "LA7.1",
+   "seed": "0",
+   "tree": "9b812a92bf5f0e60fa6f7014e9c5e2c10dc08a47",
+   "rides": [
+    "29d1fabf4d8e"
+   ],
+   "boxes": [
+    [
+     330,
+     1287,
+     632,
+     1539
+    ],
+    [
+     93,
+     1086,
+     395,
+     1338
+    ],
+    [
+     93,
+     1086,
+     395,
+     1338
+    ],
+    [
+     93,
+     1086,
+     395,
+     1338
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 18507,
+     "differ": 15769,
+     "of": 76104
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit and flinch, Flashing off",
+     "step": 18507,
+     "differ": 15774,
+     "of": 76104
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit and flinch, Flashing off",
+     "step": 18507,
+     "differ": 15228,
+     "of": 76104
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Redcap giant tell",
+     "file": "la7-1-none-seed-0-phone-upright-s18749-phoneUpright.png",
+     "sha256": "d5b73c4a9b8f",
+     "step": 18749,
+     "said": "Giant Redcap Cutthroat: tell of warcry, loop 0 step 2, 85 percent through and 4 ticks on, its flash of a hit ended (tell from tick 18489 to 18555); time 1 of 30: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Redcap giant hit, Flashing on",
+     "file": "la7-1-none-seed-0-phone-upright-s18507-phoneUpright.png",
+     "sha256": "b873b02e5bd4",
+     "step": 18507,
+     "said": "Giant Redcap Cutthroat: the rules sent enemyHit of it, not guarded, at this step (world tick 18307); its hit before stands 50 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2678 left; the fight's phase approach; time 1 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Redcap giant hit, Flashing reduced",
+     "file": "la7-1-none-seed-0-phone-upright-s18507-phoneUpright-flashing-reduced.png",
+     "sha256": "a25deb4e539f",
+     "step": 18507,
+     "said": "Giant Redcap Cutthroat: the rules sent enemyHit of it, not guarded, at this step (world tick 18307); its hit before stands 50 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2678 left; the fight's phase approach; time 1 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Redcap giant hit, Flashing off",
+     "file": "la7-1-none-seed-0-phone-upright-s18507-phoneUpright-flashing-off.png",
+     "sha256": "03ee5732b16a",
+     "step": 18507,
+     "said": "Giant Redcap Cutthroat: the rules sent enemyHit of it, not guarded, at this step (world tick 18307); its hit before stands 50 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2678 left; the fight's phase approach; time 1 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    }
+   ],
+   "pxPerL": 96.442
+  }
+ ]
+}

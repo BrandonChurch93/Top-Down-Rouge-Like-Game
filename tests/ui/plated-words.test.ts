@@ -1,6 +1,9 @@
 // A PLATE THAT HOLDS A NAME AND ITS KIND WORD lays them by the rooms its row of the kit's register names
 // (src/ui/line-break.ts `platedWords`, called by src/ui/compose.ts; src/ui/kit-register.ts `plateRooms`; the
-// lead's order of Dec 5, 2026, 7:55 PM MT, the two-line warning plate). The laying is held here on a register
+// lead's order of Dec 5, 2026, 7:55 PM MT, the two-line warning plate; since his order of Dec 6, 2026, 8:19 PM MT
+// "the plan as written [...] the four fifths of T50 goes": a name the room holds on one line stands at its size on
+// a plate as wide as it asks, another on two lines on the taller plate as wide as the room; the clauses here that
+// named four fifths are my own of T50 and are moved by me to that rule). The laying is held here on a register
 // of the test's own: the committed register's banner with rooms written on it and a taller row beside it, so
 // the clauses stand whatever the kit's own rooms are (tests/ui/warning-plate.test.ts judges those, with every
 // name). The names, the kind words and the files are read by name; the stand-in's rooms are shares of the
@@ -14,20 +17,22 @@ import { freshRunUi } from '../../src/ui/flow';
 import { COMMITTED, plateRooms, readRegister, type KitRegister, type Piece, type PlateRooms } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { twoLines } from '../../src/ui/line-break';
+import table from '../../src/ui/name-plates.json';
 import { lineMeasure } from '../../src/ui/own-words';
+import { sizeAt } from '../../src/ui/text-size';
 import type { Rect } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
 import { runState, warn } from './binders/boss_helpers';
 import { layoutsOf, type Held } from './fit/walk';
-import { WHOLE_PX, blockOf, bottom, composed, everyName, holds, linesOf, meets, oneLineWidth, ready, right, within, type Named, type Word } from './warning-walk';
+import { WHOLE_PX, blockOf, bottom, composed, everyName, holds, linesOf, meets, ready, right, roomAbout, within, type Named, type Word } from './warning-walk';
 
 /** The time the walk may take, in ms: the carried files of two screens are read and composed with every name. A test's patience. */
 const PLATED_MS = 240_000;
 const NAME_KEY = 'run.boss.name_banner';
 const BANNER = 'banner.danger';
 const TALL = 'banner.danger.test_tall';
-/** The lead's bound: under this share of its size on one line, a name goes on two. */
-const LEAST_SHARE = 4 / 5;
+/** The tables of a plate that grows with its name (src/ui/name-plates.json): the width it is never shorter than, and the windows where a name may stand at the kind word's size. */
+const GROWN = table as unknown as { least?: Record<string, Record<string, number> | undefined>; step?: Record<string, readonly string[] | undefined> };
 const SAME = 1e-6;
 /** The stand-in's rooms, as shares of the banner's picture: the sides the name keeps clear, the band of the name, the band of the kind word. A test's own shapes. */
 const SIDE = 1 / 12;
@@ -53,7 +58,9 @@ function standIn(taller: boolean): KitRegister {
   return read.register;
 }
 
-interface Laid { held: Held; one: Named; /** The plates the file draws after the banner's words that are not the banner: the lesson's own. */ others: Rect[]; name: Word; kind: Word; lines: string[]; nameEl: LayoutElement; kindEl: LayoutElement; plate: { rect: Rect; piece: Piece }; rules: Rect[]; share: number; unit: number }
+interface Laid { held: Held; one: Named; /** The plates the file draws after the banner's words that are not the banner: the lesson's own. */ others: Rect[]; name: Word; kind: Word; lines: string[]; nameEl: LayoutElement; kindEl: LayoutElement; plate: { rect: Rect; piece: Piece }; rules: Rect[]; unit: number;
+  /** In px: the name's full size; what the rule's plate of one line would be wide for the name at its full size and (the step's windows) at the kind word's; the room; the least width. */
+  full: number; asks: number; asksStep: number | null; room: number; least: number }
 
 describe('a plate that names the rooms of its words lays the name and the kind word by them', () => {
   let kit: KitRegister;
@@ -78,11 +85,18 @@ describe('a plate that names the rooms of its words lays the name and the kind w
     const plate = items[plateAt]!;
     const unit = name.unit!;
     const banner = file.elements.find((el) => el.part === BANNER)!;
-    const room = register === null ? 0 : plateRooms(register, { part: BANNER, pt: 1 }, { x: 0, y: 0, width: banner.box![2]! * unit, height: banner.box![3]! * unit })!.name.width;
+    // The stand-in's plate has no studs: a name on one line asks itself and, at each end, what the register's room for the name keeps.
+    const own = register === null ? null : plateRooms(register, { part: BANNER, pt: 1 }, { x: 0, y: 0, width: banner.box![2]! * unit, height: banner.box![3]! * unit })!;
+    const side = own === null ? 0 : banner.box![2]! * unit - own.name.width;
+    const measure = lineMeasure(nameEl.style, (nameEl as { weight?: number }).weight, nameEl.tracking_em)!;
+    const full = sizeAt(byKey(held.file.elements, NAME_KEY)[0]!, held.file) * unit;
+    const stepped = (GROWN.step?.[BANNER] ?? []).includes(file.shape);
     // The rules: the plain faces drawn after the plate that stand level with the kind word.
     const rules = items.slice(plateAt + 1).filter((item) => item.kind !== 'text' && item.rect.height <= WHOLE_PX * unit && holds(plate.rect, item.rect)).map((item) => item.rect);
     const others = items.slice(plateAt + 1).filter((item) => item.kind !== 'text' && item.piece !== undefined && !item.piece.part.startsWith(BANNER) && item.rect.width > plate.rect.width / 2).map((item) => item.rect);
-    return { held, one, others, name, kind, lines: linesOf(name, nameEl, file), nameEl, kindEl, plate: { rect: plate.rect, piece: (plate as { piece: Piece }).piece }, rules, share: room > 0 ? Math.min(1, room / oneLineWidth(name, nameEl)) : 1, unit };
+    return { held, one, others, name, kind, lines: linesOf(name, nameEl, file), nameEl, kindEl, plate: { rect: plate.rect, piece: (plate as { piece: Piece }).piece }, rules, unit,
+      full, asks: measure(one.name, full) + side, asksStep: stepped ? measure(one.name, kind.sizePx) + side : null,
+      room: roomAbout(held.file, banner, (own?.taller?.height ?? banner.box![3]! * unit) / unit) * unit, least: (GROWN.least?.[BANNER]?.[file.shape] ?? Number.NaN) * unit };
   }
 
   beforeAll(async () => {
@@ -100,32 +114,41 @@ describe('a plate that names the rooms of its words lays the name and the kind w
     expect(plateRooms(COMMITTED, { part: 'no.such.part', pt: 1 }, rect)).toBeNull();
   }, PLATED_MS);
 
-  it('a name that one line holds at four fifths or more stays on the file\'s own plate, on one line, in the room the record names', () => {
+  it('a name the room holds on one line stands on the file\'s own plate at the file\'s height, at its size (where the table names a step: or at the kind word\'s), in the room the record names: the plate never narrower than the bar, never wider than the room, about the file\'s middle', () => {
     let seen = 0;
+    let stepped = 0;
     for (const held of layoutsOf('boss_warning')) {
       for (const one of every) {
         const laid = lay(held, one, kit);
-        if (laid.share < LEAST_SHARE) continue;
+        const down = laid.asks > laid.room + SAME && laid.asksStep !== null && laid.asksStep <= laid.room + SAME;
+        if (laid.asks > laid.room + SAME && !down) continue;
         seen += 1;
+        if (down) stepped += 1;
+        const said = `${held.name}: ${one.name}`;
         const banner = held.file.elements.find((el) => el.part === BANNER)!;
-        expect(laid.plate.piece.part, `${held.name}: ${one.name}`).toBe(BANNER);
-        expect(Math.abs(laid.plate.rect.height - banner.box![3]! * laid.unit), `${held.name}: ${one.name}`).toBeLessThanOrEqual(WHOLE_PX);
-        expect(Math.abs(laid.plate.rect.width - banner.box![2]! * laid.unit), `${held.name}: ${one.name}`).toBeLessThanOrEqual(WHOLE_PX);
-        expect(laid.lines, `${held.name}: ${one.name}`).toEqual([one.name]);
+        const before = lay(held, one, null).plate.rect;
+        expect(laid.plate.piece.part, said).toBe(BANNER);
+        expect(Math.abs(laid.plate.rect.height - banner.box![3]! * laid.unit), said).toBeLessThanOrEqual(WHOLE_PX);
+        expect(laid.plate.rect.width, said).toBeGreaterThanOrEqual(laid.least - WHOLE_PX);
+        expect(laid.plate.rect.width, said).toBeLessThanOrEqual(laid.room + WHOLE_PX);
+        expect(Math.abs(laid.plate.rect.x + laid.plate.rect.width / 2 - (before.x + before.width / 2)), said).toBeLessThanOrEqual(laid.unit / 2 + SAME);
+        expect(laid.lines, said).toEqual([one.name]);
         const block = blockOf(laid.name, laid.nameEl, laid.lines);
-        expect(block.fit, `${held.name}: ${one.name}`).toBeGreaterThanOrEqual(LEAST_SHARE - SAME);
-        expect(within(block.rect, plateRooms(kit, laid.plate.piece, laid.plate.rect)!.name), `${held.name}: ${one.name} in the name's room`).toBe(true);
+        expect(block.fit, said).toBeGreaterThanOrEqual(1 - SAME);
+        expect(laid.name.sizePx, said).toBeCloseTo(down ? laid.kind.sizePx : laid.full, 6);
+        expect(within(block.rect, plateRooms(kit, laid.plate.piece, laid.plate.rect)!.name), `${said} in the name's room`).toBe(true);
       }
     }
     expect(seen).toBeGreaterThan(0);
+    expect(stepped, 'names a step down').toBeGreaterThan(0);
   }, PLATED_MS);
 
-  it('a name that one line would set under four fifths stands on two lines at its full size on the taller plate: the same top, the same middle, as wide as the name needs', () => {
+  it('a name the room holds on no one line stands on two lines at its full size on the taller plate: the same top, the same middle, as wide as the room', () => {
     let seen = 0;
     for (const held of layoutsOf('boss_warning')) {
       for (const one of every) {
         const laid = lay(held, one, kit);
-        if (laid.share >= LEAST_SHARE) continue;
+        if (laid.asks <= laid.room + SAME || (laid.asksStep !== null && laid.asksStep <= laid.room + SAME)) continue;
         seen += 1;
         const said = `${held.name}: ${one.name}`;
         const banner = held.file.elements.find((el) => el.part === BANNER)!;
@@ -133,18 +156,17 @@ describe('a plate that names the rooms of its words lays the name and the kind w
         expect(laid.plate.piece.part, said).toBe(TALL);
         expect(laid.plate.rect.height, said).toBeCloseTo(banner.box![3]! * laid.unit * TALLER, 0);
         expect(Math.abs(laid.plate.rect.y - before.y), said).toBeLessThanOrEqual(WHOLE_PX);
-        expect(Math.abs(laid.plate.rect.x + laid.plate.rect.width / 2 - (before.x + before.width / 2)), said).toBeLessThanOrEqual(WHOLE_PX);
-        expect(laid.plate.rect.width, said).toBeGreaterThanOrEqual(before.width - WHOLE_PX);
+        expect(Math.abs(laid.plate.rect.x + laid.plate.rect.width / 2 - (before.x + before.width / 2)), said).toBeLessThanOrEqual(laid.unit / 2 + SAME);
+        expect(Math.abs(laid.plate.rect.width - laid.room), said).toBeLessThanOrEqual(WHOLE_PX);
         const measure = lineMeasure(laid.nameEl.style, (laid.nameEl as { weight?: number }).weight, laid.nameEl.tracking_em)!;
         expect(laid.lines, said).toEqual(twoLines(one.name, (line) => measure(line, laid.name.sizePx))!.lines);
         const block = blockOf(laid.name, laid.nameEl, laid.lines);
         const rooms = plateRooms(kit, laid.plate.piece, laid.plate.rect)!;
         expect(block.fit, said).toBeGreaterThanOrEqual(1 - SAME);
+        expect(laid.name.sizePx, said).toBeCloseTo(laid.full, 6);
         expect(block.rect.x, said).toBeGreaterThanOrEqual(rooms.name.x - WHOLE_PX);
         expect(right(block.rect), said).toBeLessThanOrEqual(right(rooms.name) + WHOLE_PX);
         expect(within(block.rect, laid.plate.rect), `${said} in its plate`).toBe(true);
-        // No wider than the name needs: the file's width, or the room as wide as the wider line.
-        if (laid.plate.rect.width > before.width + WHOLE_PX) expect(Math.abs(rooms.name.width - block.rect.width), said).toBeLessThanOrEqual(WHOLE_PX);
         expect(meets(block.rect, blockOf(laid.kind, laid.kindEl, [laid.kind.text]).rect), `${said} meets the kind word`).toBe(false);
       }
     }
@@ -188,10 +210,11 @@ describe('a plate that names the rooms of its words lays the name and the kind w
       for (const one of every) {
         const laid = lay(held, one, kit);
         const said = `${held.name}: ${one.name}`;
-        expect(laid.plate.piece.part, said).toBe(laid.share < LEAST_SHARE ? TALL : BANNER);
-        expect(laid.lines.length, said).toBe(laid.share < LEAST_SHARE ? 2 : 1);
+        const two = laid.asks > laid.room + SAME && !(laid.asksStep !== null && laid.asksStep <= laid.room + SAME);
+        expect(laid.plate.piece.part, said).toBe(two ? TALL : BANNER);
+        expect(laid.lines.length, said).toBe(two ? 2 : 1);
         expect(within(blockOf(laid.name, laid.nameEl, laid.lines).rect, laid.plate.rect), `${said} in its plate`).toBe(true);
-        if (laid.share < LEAST_SHARE) tall += 1;
+        if (two) tall += 1;
         // A piece under the banner keeps the gap the file gives it; one that stands elsewhere stays where it stood.
         const was = lay(held, one, null);
         expect(laid.others.length, said).toBe(was.others.length);

@@ -20,7 +20,7 @@
 // THE LAW: THE DARK LINE REACHES UNDER THE PALE LINE. Every place of the outer half of the pale line lies
 // under the dark line too: the pale line is laid over it at full strength, so no eye sees it, and what the
 // rounding of a share or the chord of a cut leaves open shows the dark line and never the floor. So
-// (1) on every mark, uncut, in its tell and in its strike: the dark line under the pale line's outer
+// (1) on every mark, uncut, in its tell, in its strike and spent: the dark line under the pale line's outer
 //     half, all round the outline; (2) no bare hairline to either side of the line where the two meet; (3) through
 //     the dev page's stone: every place of the two lines' band that the stone leaves lies under a line.
 // PICK (no line of the plan names how the two lines meet; GAME-PLAN-settings.md l.137 orders them "dark
@@ -32,6 +32,8 @@
 // head it was written on (987b870f): that head held the look of a spent strike (paint.ts, paintSpent), a
 // sheet that rides no round, and this file asked the law of it too; this main holds no such painter, so
 // the clause of a spent mark is left out here and comes back with that look.
+// THE CLAUSE OF A SPENT MARK IS BACK (Dec 6, 2026, with the look wired by the lead's order of 9:50 PM MT):
+// asked through the game's row `hazard` of an item that says the contract's word.
 //
 // NOT ASKED, AND SAID: the print of a beam's fan (shapes.ts, printStroke: built by the same `stroke`, no
 // case here); the neutral ring (paint.ts, entryMark's band: its two lines may be translucent, where a lap
@@ -40,7 +42,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
 import { laneFrame } from '../../../src/world/marks/shapes';
-import { paintNumbers, STRIP } from '../../../src/world/marks/numbers';
+import { paintNumbers, SPENT, STRIP } from '../../../src/world/marks/numbers';
 import type { Card } from '../../../src/world/marks/index';
 import { cardOf, hazard, widths } from '../../../src/world/marks/paint';
 import { READ_LIMIT_MS } from './limits';
@@ -201,6 +203,17 @@ describe('the two edge lines of a danger mark: the dark line reaches under the p
           }
         });
       }
+      it(`${name} spent, on ${window}: the dark line lies under the outer half of the pale line, and no hairline is bare`, () => {
+        const now = { ...it0, form: 'live', t: 1, seen: SPENT.word } as WorldItem;
+        const card = cardOf(now);
+        const got = linesOf(px, points, (sink) => hazard(now, sink));
+        for (const share of HALVES) {
+          const at = bare(card, got.outset - got.dark1 - (got.pale1 / 2) * share, got.outset + 0.3, got.dark);
+          expect(at.asked).toBeGreaterThan(150);
+          expect(at.wrong.slice(0, 3)).toEqual([]);
+        }
+        for (const hair of HAIRS) expect(bare(card, got.outset - got.dark1 + hair, got.outset + 0.3, [...got.dark, ...got.pale]).wrong.slice(0, 3)).toEqual([]);
+      });
     }
   }
 });

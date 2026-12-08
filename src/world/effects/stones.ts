@@ -8,7 +8,9 @@
  * own; stateSince = the tick the scene first listed it; endAt, keptUntil = a shape the rules have let go.
  * It carries no word of the stone's way and none of a bounce (asked of the scene builder and the contract
  * builder for kit/REQUESTS.md, Dec 6, 2026, 2:47 AM MT: the look `stoneBounce`, and `angle` with `size2` on a
- * circle in flight). UNTIL IT DOES this painter lays the stone and its shadow alone: no trace, no flash.
+ * circle in flight). Both are in the contract and on main d76bc4f5 (src/contracts/world.ts l.106 to l.118, l.152
+ * to l.162; src/scenes/level/kinds.ts l.1026 to l.1045): THE TRACE is laid behind a stone whose way is told
+ * (`size2` over 0), and THE FLASH of a bounce with THE TICK of the new way by `stoneBounce` below.
  *
  * THE PICTURE is one take, a working picture (assets-src/fx-stone, RECIPE.md): the same two stones seen from
  * straight above, so that the stone can turn whole as it flies. THE SHADOW is the plan's own law of a shot in
@@ -19,8 +21,12 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/index';
 import { edgeAndShadow } from '../bodies/plan';
+import { flareLaid } from './flare';
+import { BELL_PART } from './open';
 import { ringLeft } from './pyre';
-import type { FrameBook } from './steel';
+import { REDUCE_MOTION } from './rings';
+import { LOOK } from './steel';
+import type { FrameBook, FrameFacts } from './steel';
 
 export const STONE_LOOK = 'rune_stones';
 export const STONE_PART = 'fx-stone';
@@ -56,8 +62,78 @@ export const STONES = {
   shadowDiscs: 3,
 } as const;
 
+/** The scene's word for the ring of a bounce (src/scenes/level/kinds.ts l.1045, RING_STONE_BOUNCE; tests/world/effects/stone-bounce.test.ts holds the two equal). */
+export const STONE_BOUNCE_LOOK = 'stoneBounce';
+/**
+ * THE LIGHT of the trace, the flash and the tick: the Thunder Bell's two kept pieces (the lead, Dec 6, 2026,
+ * 2:37 AM MT: "the bell's kept pieces for the flash"; assets-src/fx-stone/RECIPE.md l.18 and l.33). No new
+ * frame for a pack and no take.
+ */
+export const STONE_LIGHT_FRAMES = { bolt: `${BELL_PART}/bolt`, strike: `${BELL_PART}/strike` } as const;
+
+/**
+ * THE PICKS of the trace behind a stone (the plan's words on its picture WE3-4, assets-src/fx-stone/sheet.py
+ * l.45: "Keep the connecting traces short and broken"; the draft the lead looked at, sheet_take.py l.32 to
+ * l.36 and l.155 to l.165). Each a share or a count; the lengths are shares of the stone's hit radius, so
+ * that Area scales them with the hit and no length in L is typed.
+ */
+export const STONE_TRACE = {
+  /** l.32: the lengths the trace is broken into. PICK, not the draft's: each is the bell's WHOLE bolt drawn small, not a third of it (a sink cuts a picture from its foot alone, src/contracts/world.ts l.775). */
+  bits: 3,
+  /** l.33 (0.2 L at the data's radius): one length, as a share of the hit radius. */
+  bitOfHit: 0.8,
+  /** l.34 (0.12 L): the gap between two, as a share of the hit radius. */
+  gapOfHit: 0.48,
+  /** l.157: the first length begins this share of the DRAWN stone's radius behind its middle, under the stone's own edge. */
+  fromStone: 0.85,
+  /** l.35: the strength of each length, the stone's first. */
+  fall: [0.85, 0.6, 0.35],
+  /** l.162: the bolt's width, as a share of its own shape at that length. */
+  thin: 0.6,
+  /** l.163: each length is laid as paint and then as light, at these strengths. */
+  body: 0.8,
+  glow: 0.4,
+  /** l.36 (176, 150, 255): the trace's tint, toward violet; the bell's own bolt is white-blue. */
+  tint: 0xb096ff,
+} as const;
+
+/**
+ * THE PICKS of the flash of a bounce and of the tick of the new way (sheet.py l.45: "A white-blue flash marks
+ * the corner of each bounce, with a fine violet-indigo tick showing the new way"; sheet_take.py l.167 to
+ * l.180; sheet.py l.55 to l.57).
+ */
+export const STONE_FLASH = {
+  /** THE LEAD, Dec 6, 2026, 3:02 AM MT: "THE FLASH at two thirds of the drawn stone: stands" (the stone shows through its first tick). */
+  ofStone: 2 / 3,
+  /** sheet.py l.55; RECIPE.md l.33, "gone in 6 ticks": the rules' ticks a flash stands. The scene lists the ring for longer (a spark's life). */
+  ticks: 6,
+  /** sheet_take.py l.38: the flash draws in by this share of its size over its life, and keeps its colour. */
+  drawsIn: 0.65,
+  /** l.177: the paint's strength on the first tick, the share of it left on the last, and the light's on the first (to nothing). */
+  body: 0.9,
+  bodyLast: 0.6,
+  glow: 0.6,
+  /** l.178: a turn of the bounce's own tick, so that two flashes do not stand the same way up: this many radians a tick, over this many stands. */
+  turn: 0.6,
+  turns: 7,
+  /** sheet.py l.56 (0.7 L at the data's radius): the tick's length, as a share of the stone's hit radius. */
+  tickOfHit: 2.8,
+  /** sheet_take.py l.180: the bolt's width, as a share of its own shape at that length; and its strength on the first tick. */
+  tickThin: 0.45,
+  tickAlpha: 0.95,
+  /** sheet.py l.57 (150, 96, 255): violet-indigo, by eye from the ticks of the plan's picture. */
+  tickTint: 0x9660ff,
+} as const;
+
+/** The words of the player's `flashing` (game-plan/GAME-PLAN-settings.md l.36), as `WorldSink.flashing` hands them. */
+const FLASHING_REDUCED = 'reduced', FLASHING_OFF = 'off';
+/** The player's Effect brightness as a share (game-plan/BALANCE-weapons.md l.1209: "every weapon effect's opacity is multiplied by the player's slider"). */
+export type BrightnessOf = (sink: WorldSink) => number;
+const WHOLE: BrightnessOf = () => 1;
+
 const WHITE = 0xffffff;
 const TURN = Math.PI * 2;
+const QUARTER = Math.PI / 2;
 const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
 
 /** A shadow's shape and strength: its width and its height as shares of the hit radius, and how dark it stands. */
@@ -84,11 +160,108 @@ function layShadow(item: WorldItem, sink: WorldSink, left: number, shadow: Stone
 }
 
 /**
+ * One length of the bell's bolt, its foot (the frame's own anchor) on x, y and its head `long` L from it along
+ * `way`, `thin` of its own shape wide. A bolt stands upright in its frame, so its turn is the way's less a
+ * quarter turn.
+ */
+function layBolt(sink: WorldSink, f: FrameFacts, x: number, y: number, way: number, long: number, thin: number, tint: number, alpha: number, add: boolean): void {
+  const up = f.hL * f.ay;
+  if (!(alpha > 0) || !(up > 0) || !(long > 0)) return;
+  const k = long / up;
+  sink.picture(STONE_LIGHT_FRAMES.bolt, x, y, f.wL * k * thin, f.hL * k, way + QUARTER, tint, alpha > 1 ? 1 : alpha, f.ax, f.ay, add);
+}
+
+/**
+ * THE TRACE behind a stone whose way the scene tells (`size2` over 0: the length of its last step; `angle`
+ * its way; src/contracts/world.ts l.152 to l.162): STONE_TRACE.bits short lengths of the bell's bolt against
+ * the way, at the stone's own height, under the stone. It reaches no farther back than the stone has flown
+ * since the scene first listed it, by the step told (a faster stone has it sooner; no speed is read here).
+ * NOT KNOWN TO THIS PAINTER: the tick of the stone's last bounce. For the ticks after a corner the far
+ * lengths lie on the line of the NEW way behind the stone, where it did not fly (a need of the scene, asked
+ * for kit/REQUESTS.md, Dec 6, 2026). Under `flashing` reduced and off no light is added: the paint of each
+ * length alone, at its strength (GAME-PLAN-settings.md l.36; the lead's rulings of Dec 6, 2026, 6:44 and
+ * 7:09 PM MT, "The rule covers every knight weapon that lays an added light"; flare.ts).
+ */
+function layTrace(item: WorldItem, sink: WorldSink, bolt: FrameFacts | null | undefined, strength: number): void {
+  if (!bolt || !(item.size2 > 0) || !(strength > 0) || item.stateSince === undefined || sink.now === undefined) return;
+  const flown = (sink.now - item.stateSince) * item.size2;
+  const cos = Math.cos(item.angle), sin = Math.sin(item.angle);
+  const y = item.y - settingNumber('shot_flight_height_L') * STONES.low;
+  const long = STONE_TRACE.bitOfHit * item.size;
+  let d = item.size * STONES.share * STONE_TRACE.fromStone;
+  for (let j = 0; j < STONE_TRACE.bits; j++) {
+    if (d + long > flown) break;
+    const a = STONE_TRACE.fall[j]! * strength;
+    // against the way: the foot toward the stone, the head behind it
+    layBolt(sink, bolt, item.x - cos * d, y - sin * d, item.angle + Math.PI, long, STONE_TRACE.thin, STONE_TRACE.tint, a * STONE_TRACE.body, false);
+    if (flareLaid(sink)) layBolt(sink, bolt, item.x - cos * d, y - sin * d, item.angle + Math.PI, long, STONE_TRACE.thin, STONE_TRACE.tint, a * STONE_TRACE.glow, true);
+    d += long + STONE_TRACE.gapOfHit * item.size;
+  }
+}
+
+/**
+ * THE FLASH OF A BOUNCE AND THE TICK OF THE NEW WAY: the painter of the scene's ring of the look
+ * `stoneBounce`. It reads: x, y = the bounce's place on the ground; stateSince = the bounce's tick, and where
+ * the ring tells none `t`, the share of its own life (MEASURED Dec 6, 2026 on the dev page's stills over main
+ * d76bc4f5: the scene's ring carries no `stateSince`, src/scenes/level/model.ts l.4709 to l.4726, though the
+ * contract words one, l.160; the flash then lives the scene's life of a spark, not STONE_FLASH.ticks); `size2`
+ * first, whether `angle` tells the stone's new way (src/contracts/world.ts l.106 to l.118; NOT told on main
+ * d76bc4f5, src/scenes/level/model.ts l.1648 to l.1652, and then no tick is laid); the bit REDUCE_MOTION of
+ * `flags`. NOT read: `size` (the scene's loose length, a spark's, kinds.ts l.1041). The ring names no stone, so the flash is laid for the stone's hit radius of the data
+ * (`stoneRadiusL`), with no Area: PICK, a knight with Area has a flash a little small for his stone.
+ * `lightRadiusL`: the radius the bell's strike is cut for (its part.json's setting).
+ *
+ * THE FLASH is the bell's strike at STONE_FLASH.ofStone of the DRAWN stone, at the height the stone flies
+ * at, drawing in and going out over STONE_FLASH.ticks of the rules' ticks. By the word of the player's
+ * `flashing` (GAME-PLAN-settings.md l.36; the law of a death's heart, steel.ts): none or `on`, paint under
+ * light; `reduced`, paint alone at or under LOOK.reducedCap; `off`, not laid. Under Reduce Motion it does
+ * not draw in (rings.ts, REDUCE_MOTION: "nothing of these lights grows; all of it fades as it does").
+ * THE TICK is the bell's bolt once, thin and violet-indigo, paint and not light, from the corner along the
+ * new way, over the flash and gone with it; under `off` it alone is laid, at or under LOOK.reducedCap, so
+ * that a bounce keeps a sign (the law of what flies off a blow, steel.ts).
+ */
+export function stoneBounce(book: FrameBook, stoneRadiusL: number, lightRadiusL: number, brightness: BrightnessOf = WHOLE): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (!(stoneRadiusL > 0) || !(lightRadiusL > 0)) return;
+    const strike = book(STONE_LIGHT_FRAMES.strike), bolt = book(STONE_LIGHT_FRAMES.bolt);
+    if (!strike || !bolt) return;
+    // how much of the flash is spent: by the rules' ticks from the bounce's tick where the ring tells one; where it tells none, by the share of its own life the scene tells
+    const told = item.stateSince !== undefined && sink.now !== undefined;
+    const spent = told ? (sink.now! - item.stateSince!) / STONE_FLASH.ticks : item.t;
+    if (!(spent >= 0) || spent >= 1) return;
+    const left = 1 - spent;
+    const bright = brightness(sink);
+    const y = item.y - settingNumber('shot_flight_height_L') * STONES.low;
+    const word = sink.flashing;
+    if (word !== FLASHING_OFF) {
+      const still = ((item.flags ?? 0) & REDUCE_MOTION) !== 0;
+      const k = ((stoneRadiusL * STONES.share * STONE_FLASH.ofStone) / lightRadiusL) * (still ? 1 : 1 - STONE_FLASH.drawsIn * (1 - left));
+      // the stand is the bounce's own: of its tick where one is told, else of its place (the numbers are a hash's, not the game's)
+      const rot = STONE_FLASH.turn * (Math.abs(Math.trunc(told ? item.stateSince! : item.x * 97 + item.y * 61)) % STONE_FLASH.turns);
+      const paint = clamp01(STONE_FLASH.body * (STONE_FLASH.bodyLast + (1 - STONE_FLASH.bodyLast) * left) * bright);
+      if (word === FLASHING_REDUCED) {
+        sink.picture(STONE_LIGHT_FRAMES.strike, item.x, y, strike.wL * k, strike.hL * k, rot, WHITE, Math.min(paint, LOOK.reducedCap), strike.ax, strike.ay, false);
+      } else {
+        if (paint > 0) sink.picture(STONE_LIGHT_FRAMES.strike, item.x, y, strike.wL * k, strike.hL * k, rot, WHITE, paint, strike.ax, strike.ay, false);
+        const light = clamp01(STONE_FLASH.glow * left * bright);
+        if (light > 0) sink.picture(STONE_LIGHT_FRAMES.strike, item.x, y, strike.wL * k, strike.hL * k, rot, WHITE, light, strike.ax, strike.ay, true);
+      }
+    }
+    if (!(item.size2 > 0)) return;
+    const long = STONE_FLASH.tickOfHit * stoneRadiusL;
+    const alpha = STONE_FLASH.tickAlpha * Math.sqrt(left) * bright;
+    // the bolt's foot at the far end, its head back on the corner (sheet_take.py l.180)
+    layBolt(sink, bolt, item.x + Math.cos(item.angle) * long, y + Math.sin(item.angle) * long, item.angle + Math.PI, long, STONE_FLASH.tickThin, STONE_FLASH.tickTint, word === FLASHING_OFF ? Math.min(alpha, LOOK.reducedCap) : alpha, false);
+  };
+}
+
+/**
  * The painter of one stone. `partRadiusL`: the radius the part is cut for (STONE_PART_SETTING).
  * `ticksASecond`: the rules' ticks in a second (index.ts hands it; this file reads no clock).
  * `shadow`: the game names none and the plan's stands; a sheet's page may set another beside it (dev/dev.ts).
+ * `brightness`: the player's Effect brightness, for the trace alone (the stone and its shadow are not light).
  */
-export function runeStone(book: FrameBook, partRadiusL: number, ticksASecond: number, shadow: () => StoneShadow = planShadow): WorldPainter {
+export function runeStone(book: FrameBook, partRadiusL: number, ticksASecond: number, shadow: () => StoneShadow = planShadow, brightness: BrightnessOf = WHOLE): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'circle' || !(item.size > 0) || !(partRadiusL > 0)) return;
     const name = STONE_FRAMES[Math.abs(Math.trunc(item.id)) % STONE_FRAMES.length]!;
@@ -97,6 +270,7 @@ export function runeStone(book: FrameBook, partRadiusL: number, ticksASecond: nu
     const left = ringLeft(item, sink);
     if (!(left > 0)) return;
     layShadow(item, sink, left, shadow());
+    layTrace(item, sink, book(STONE_LIGHT_FRAMES.bolt), left * brightness(sink));
     const k = (item.size / partRadiusL) * STONES.share;
     const flown = item.stateSince !== undefined && sink.now !== undefined && ticksASecond > 0 ? (sink.now - item.stateSince) / ticksASecond : 0;
     const stand = (Math.abs(Math.trunc(item.id)) % STONES.stands) * STONES.apart;

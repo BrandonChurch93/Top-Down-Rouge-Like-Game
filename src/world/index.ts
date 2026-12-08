@@ -401,6 +401,28 @@ export interface WorldDoor {
    * (pipeline/art/PACK.md, The lay). Empty under Node and before a pack stands. The door sends nothing itself.
    */
   sheets(level: string): readonly Texture[];
+  /**
+   * THE SHEET IS ON THE CARD (the lead's ruling of Dec 6, 2026, 9:00 PM MT: "each sheet closed once it is on
+   * the card and at part"): told by the one who holds the renderer, for a sheet `sheets(level)` named, AFTER
+   * it was sent. The door lets the sheet's unpacked picture go (src/world/sheets/load.ts `Unpacked`): the card
+   * holds the sheet, the page no second copy of it. A sheet that is not told stays as it was, whole: a page
+   * that never tells (the bodies' dev pages) loses nothing. THE DRIVEN DRIVE IS NEVER TOLD (the lead's ruling
+   * of Dec 6, 2026, 9:51 PM MT): its bitmaps stay, and a recording is the same, byte for byte and with no
+   * wait, whether or not its card was lost; the played game alone tells.
+   * FROM THE TELLING ON the sheet cannot be sent to a card again until `again()` has answered.
+   * Nothing for a sheet that does not stand; never throws.
+   */
+  carded(sheet: Texture): void;
+  /**
+   * THE CARD WAS LOST AND IS BACK ("the forced-loss test must still pass with the pictures loaded again from
+   * their files"): every sheet that stands and was told `carded` is loaded again from its file. Answers true
+   * once each holds its picture again (at once where none was told); false where a file did not come, with a
+   * line in `faults()`: those sheets are empty on the card, and the call may be made again. THE ONE WHO HOLDS
+   * THE RENDERER calls it at the return, waits for it before the world is drawn for a player, then sends the
+   * sheets (`sheets(level)`) and tells `carded` anew. Until it answers a told sheet is drawn empty, and no
+   * fault is thrown. Never rejects.
+   */
+  again(): Promise<boolean>;
   /** The packs of a level that are on the door's list and do not stand, the shared pack's first: empty where all its pictures stand. */
   missing(level: string): readonly string[];
   /**
@@ -537,6 +559,15 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     },
     faults: () => failed,
     sheets: (level) => of(level).flatMap((pack) => standing.get(pack)?.loaded.sheets ?? []),
+    carded: (sheet) => { for (const here of standing.values()) if (typeof here.loaded.carded === 'function') here.loaded.carded(sheet); },
+    again: () => Promise.allSettled([...standing.values()].map((here) => (typeof here.loaded.again === 'function' ? here.loaded.again() : Promise.resolve()))).then((got) => {
+      for (const g of got) {
+        if (g.status !== 'rejected') continue;
+        const line = g.reason instanceof Error ? g.reason.message : String(g.reason);
+        if (!failed.includes(line)) failed.push(line);
+      }
+      return got.every((g) => g.status === 'fulfilled');
+    }),
     missing: (level) => of(level).filter((pack) => packs.includes(pack) && !entered(pack)),
     ahead: (level) => {
       const pack = packOf(level);

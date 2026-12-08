@@ -7,7 +7,7 @@
 // up to the Pyre's cap; attack speed shortens the cooldown; Projectile count, Duration, Projectile speed and
 // pierce do nothing; a crit rolls for each foe of each ring.
 import type { Json, JsonObject, Tick } from '../contract/index';
-import { addBurn, animScale, beat, cycle, foes, freeze, frozen, hit, inRing, num, ownList, periodS, push, row, show, strikeProps } from './frame';
+import { addBurn, animScale, beat, cycle, foes, freeze, frozen, hit, inRing, num, ownList, ownNumber, periodS, push, row, show, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { bandAt } from './pyre_nova';
 import { radial } from './shapes';
@@ -27,10 +27,27 @@ function tick(f: Fire): void {
   const rings = ownList<Ring>(f.own, 'rings');
   // PICK (BALANCE-weapons.md l.1032, "cooldown, start of ice ring to the next", names no wind-up): the ice
   // ring starts to grow on the tick the cooldown starts; the Pyre's wind-up is not kept.
-  if (cycle(f, cooldown)) rings.push({ at: f.now, fire: false, hit: [] }, { at: f.now + f.ctx.ticks(delay * scale), fire: true, hit: [] });
+  // The tick the next attack falls on, as the cooldown holds it before this tick's turn (frame.ts, cycle).
+  const due = ownNumber(f.own, 'nextAt', f.now);
+  const starts = cycle(f, cooldown);
+  if (starts) rings.push({ at: f.now, fire: false, hit: [] }, { at: f.now + f.ctx.ticks(delay * scale), fire: true, hit: [] });
   const span = f.ctx.ticks(grow * scale);
   const at = f.state.rider.pos;
   const last = Math.min(radial(f, row(f, 'radius_L')), num('w_pyre_radius_cap_L'));
+  if (!starts) {
+    // THE TELL (the lead's ruling of Dec 6, 2026, 5:41 PM MT: "one show ... in the place and shape the strike
+    // takes ...; where the place can still move in the wind-up the show goes with it"): the whole circle of
+    // the rings' last radius, round the knight as he stands on this tick, before the ice ring. A shape of
+    // its own (`tell@`, phase `tell` for its whole life): no rule reads it. To undo: this one `show`.
+    // PICK (BALANCE-weapons.md l.1032 names no wind-up and the ice ring keeps none: the PICK above; the ruling
+    // asks the tell "from the first tick of the wind-up"; l.1239, "Frostfire Maelstrom as Pyre Nova"): the
+    // tell lies for the Pyre's own wind-up, w_pyre_windup_s scaled as the attack, BEFORE the cooldown ends,
+    // and never from sooner than the tick after the attack before it began. So the first attack of a carry
+    // has none. ONE tell an attack: the fire ring crosses the ground the ice ring is then on, and the ice
+    // ring shows it. The circle is the Pyre's tell (pyre_nova.ts). The lead's working values of 6:16 PM MT.
+    const from = Math.max(due - f.ctx.ticks(num('w_pyre_windup_s') * scale), ownNumber(f.own, 'startAt', f.now) + 1);
+    if (f.now >= from && f.now < due) show(f, `tell@${due}`, { kind: 'circle', x: at.x, y: at.y, r: last }, { from, until: due - 1, phase: 'tell' });
+  }
   const damage = row(f, 'damage');
   const shatter = row(f, 'shatter_mult');
   const reach = row(f, 'push_L');

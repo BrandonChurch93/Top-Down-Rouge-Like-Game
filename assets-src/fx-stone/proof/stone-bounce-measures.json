@@ -1,0 +1,602 @@
+{
+ "main": "d76bc4f5fa369c3bba11f42389b0def180772ee1",
+ "window": "wide",
+ "picks": {
+  "share": 0.6666666666666666,
+  "low": 0.5,
+  "ofStone": 0.6666666666666666,
+  "drawsIn": 0.65,
+  "tickOfHit": 2.8,
+  "bits": 3,
+  "bitOfHit": 0.8,
+  "gapOfHit": 0.48,
+  "fromStone": 0.85
+ },
+ "corner": [
+  1.7,
+  -0.5
+ ],
+ "newWay": -2.2,
+ "sparkTicks": 9,
+ "ages": {
+  "0": {
+   "tick": {
+    "px": 581,
+    "far": 74.45,
+    "near": 0.86,
+    "side": -0.01,
+    "widest": 7.15,
+    "most": 210,
+    "farWanted": 74.67
+   },
+   "pxPerL": 106.66666666666667,
+   "corner": [
+    1144.92,
+    534.53
+   ],
+   "stone": {
+    "top": 496,
+    "topWanted": 496.48,
+    "middle": [
+     1144.0,
+     514.0
+    ],
+    "wide": 36,
+    "wideWanted": 35.56
+   },
+   "spentOfTheRing": 0.0,
+   "differ": {
+    "traceVsNone": 212,
+    "bounceVsNone": 959,
+    "tickVsNone": 679
+   },
+   "flash": {
+    "px": 888,
+    "middle": [
+     1145.31,
+     514.9
+    ],
+    "off": [
+     0.4,
+     0.64
+    ],
+    "wide": 37,
+    "tall": 37,
+    "most": 228,
+    "wideWanted": 38.19,
+    "tallWanted": 33.25
+   },
+   "tickOfRide": 900,
+   "trace": {
+    "px": 201,
+    "far": 105.1,
+    "near": 17.9,
+    "side": -0.55,
+    "widest": 3.17,
+    "most": 228,
+    "farWanted": 104.71
+   }
+  },
+  "2": {
+   "tick": {
+    "px": 555,
+    "far": 74.14,
+    "near": 1.13,
+    "side": -0.01,
+    "widest": 7.14,
+    "most": 194,
+    "farWanted": 74.66
+   },
+   "pxPerL": 106.65495557688406,
+   "corner": [
+    1141.06,
+    535.75
+   ],
+   "stone": {
+    "top": 477,
+    "topWanted": 477.59,
+    "middle": [
+     1126.5,
+     495.5
+    ],
+    "wide": 37,
+    "wideWanted": 35.55
+   },
+   "spentOfTheRing": 0.222,
+   "differ": {
+    "traceVsNone": 218,
+    "bounceVsNone": 697,
+    "tickVsNone": 674
+   },
+   "flash": {
+    "px": 633,
+    "middle": [
+     1141.44,
+     515.65
+    ],
+    "off": [
+     0.37,
+     0.17
+    ],
+    "wide": 32,
+    "tall": 29,
+    "most": 221,
+    "wideWanted": 32.67,
+    "tallWanted": 28.44
+   },
+   "tickOfRide": 960,
+   "trace": {
+    "px": 201,
+    "far": 103.81,
+    "near": 17.2,
+    "side": -0.01,
+    "widest": 2.66,
+    "most": 210,
+    "farWanted": 104.7
+   }
+  },
+  "4": {
+   "tick": {
+    "px": 548,
+    "far": 74.44,
+    "near": 0.84,
+    "side": 0.05,
+    "widest": 6.98,
+    "most": 171,
+    "farWanted": 74.63
+   },
+   "pxPerL": 106.60927033707374,
+   "corner": [
+    1137.25,
+    534.25
+   ],
+   "stone": {
+    "top": 456,
+    "topWanted": 456.01,
+    "middle": [
+     1108.0,
+     475.0
+    ],
+    "wide": 38,
+    "wideWanted": 35.54
+   },
+   "spentOfTheRing": 0.444,
+   "differ": {
+    "traceVsNone": 211,
+    "bounceVsNone": 480,
+    "tickVsNone": 678
+   },
+   "flash": {
+    "px": 430,
+    "middle": [
+     1137.71,
+     513.43
+    ],
+    "off": [
+     0.46,
+     -0.56
+    ],
+    "wide": 26,
+    "tall": 25,
+    "most": 176,
+    "wideWanted": 27.14,
+    "tallWanted": 23.63
+   },
+   "tickOfRide": 1020,
+   "trace": {
+    "px": 198,
+    "far": 102.89,
+    "near": 16.29,
+    "side": -0.7,
+    "widest": 3.26,
+    "most": 146,
+    "farWanted": 104.65
+   }
+  },
+  "6": {
+   "tick": {
+    "px": 518,
+    "far": 74.09,
+    "near": 1.68,
+    "side": 0.12,
+    "widest": 7.05,
+    "most": 120,
+    "farWanted": 74.54
+   },
+   "pxPerL": 106.48787307335493,
+   "corner": [
+    1135.97,
+    526.74
+   ],
+   "stone": {
+    "top": 428,
+    "topWanted": 428.49,
+    "middle": [
+     1092.0,
+     447.0
+    ],
+    "wide": 38,
+    "wideWanted": 35.5
+   },
+   "spentOfTheRing": 0.667,
+   "differ": {
+    "traceVsNone": 212,
+    "bounceVsNone": 305,
+    "tickVsNone": 667
+   },
+   "flash": {
+    "px": 266,
+    "middle": [
+     1135.93,
+     506.29
+    ],
+    "off": [
+     -0.04,
+     -0.21
+    ],
+    "wide": 21,
+    "tall": 19,
+    "most": 138,
+    "wideWanted": 21.6,
+    "tallWanted": 18.81
+   },
+   "tickOfRide": 1140,
+   "trace": {
+    "px": 198,
+    "far": 103.7,
+    "near": 15.7,
+    "side": -0.58,
+    "widest": 2.95,
+    "most": 157,
+    "farWanted": 104.54
+   }
+  },
+  "8": {
+   "tick": {
+    "px": 472,
+    "far": 73.2,
+    "near": 4.6,
+    "side": 0.01,
+    "widest": 6.88,
+    "most": 68,
+    "farWanted": 74.51
+   },
+   "pxPerL": 106.4390813352318,
+   "corner": [
+    1139.13,
+    524.23
+   ],
+   "stone": {
+    "top": 405,
+    "topWanted": 405.95,
+    "middle": [
+     1080.5,
+     423.5
+    ],
+    "wide": 37,
+    "wideWanted": 35.48
+   },
+   "spentOfTheRing": 0.889,
+   "differ": {
+    "traceVsNone": 221,
+    "bounceVsNone": 172,
+    "tickVsNone": 657
+   },
+   "flash": {
+    "px": 149,
+    "middle": [
+     1138.98,
+     504.04
+    ],
+    "off": [
+     -0.15,
+     0.03
+    ],
+    "wide": 16,
+    "tall": 15,
+    "most": 131,
+    "wideWanted": 16.09,
+    "tallWanted": 14.01
+   },
+   "tickOfRide": 1200,
+   "trace": {
+    "px": 204,
+    "far": 103.81,
+    "near": 16.4,
+    "side": 0.0,
+    "widest": 2.66,
+    "most": 229,
+    "farWanted": 104.49
+   }
+  },
+  "9": {
+   "tick": 1260,
+   "pxPerL": 106.33964643435432,
+   "corner": [
+    1143.1,
+    524.39
+   ],
+   "stone": {
+    "top": 395,
+    "topWanted": 396.19,
+    "middle": [
+     1077.5,
+     413.5
+    ],
+    "wide": 37,
+    "wideWanted": 35.45
+   },
+   "spentOfTheRing": 1.0,
+   "differ": {
+    "traceVsNone": 215,
+    "bounceVsNone": 0,
+    "tickVsNone": 0
+   },
+   "flash": null,
+   "tickOfRide": 1260,
+   "trace": {
+    "px": 202,
+    "far": 103.81,
+    "near": 17.2,
+    "side": 0.3,
+    "widest": 2.96,
+    "most": 213,
+    "farWanted": 104.39
+   }
+  }
+ },
+ "settings": {
+  "reduced": {
+   "0": {
+    "flash": {
+     "px": 773,
+     "middle": [
+      1145.38,
+      514.99
+     ],
+     "off": [
+      0.46,
+      0.73
+     ],
+     "wide": 36,
+     "tall": 36,
+     "most": 116
+    },
+    "flashAndTick": {
+     "px": 1289,
+     "far": 74.14,
+     "near": -17.4,
+     "side": 0.14,
+     "widest": 18.56,
+     "most": 219
+    },
+    "differ": {
+     "bounceVsNone": 947,
+     "bounceWithItsWayVsNone": 1520
+    }
+   },
+   "4": {
+    "flash": {
+     "px": 402,
+     "middle": [
+      1136.93,
+      513.64
+     ],
+     "off": [
+      -0.32,
+      -0.35
+     ],
+     "wide": 25,
+     "tall": 24,
+     "most": 108
+    },
+    "flashAndTick": {
+     "px": 900,
+     "far": 74.15,
+     "near": -11.28,
+     "side": -0.17,
+     "widest": 13.39,
+     "most": 150
+    },
+    "differ": {
+     "bounceVsNone": 478,
+     "bounceWithItsWayVsNone": 1077
+    }
+   },
+   "8": {
+    "flash": {
+     "px": 147,
+     "middle": [
+      1138.97,
+      504.03
+     ],
+     "off": [
+      -0.16,
+      0.02
+     ],
+     "wide": 16,
+     "tall": 15,
+     "most": 98
+    },
+    "flashAndTick": {
+     "px": 603,
+     "far": 73.37,
+     "near": -7.28,
+     "side": -0.18,
+     "widest": 6.93,
+     "most": 102
+    },
+    "differ": {
+     "bounceVsNone": 172,
+     "bounceWithItsWayVsNone": 789
+    }
+   }
+  },
+  "off": {
+   "0": {
+    "flash": null,
+    "flashAndTick": {
+     "px": 520,
+     "far": 74.14,
+     "near": 2.75,
+     "side": -0.01,
+     "widest": 6.94,
+     "most": 115
+    },
+    "differ": {
+     "bounceVsNone": 0,
+     "bounceWithItsWayVsNone": 666
+    }
+   },
+   "4": {
+    "flash": null,
+    "flashAndTick": {
+     "px": 505,
+     "far": 74.15,
+     "near": 2.54,
+     "side": -0.19,
+     "widest": 7.27,
+     "most": 106
+    },
+    "differ": {
+     "bounceVsNone": 0,
+     "bounceWithItsWayVsNone": 662
+    }
+   },
+   "8": {
+    "flash": null,
+    "flashAndTick": {
+     "px": 479,
+     "far": 73.37,
+     "near": 2.57,
+     "side": -0.14,
+     "widest": 6.93,
+     "most": 67
+    },
+    "differ": {
+     "bounceVsNone": 0,
+     "bounceWithItsWayVsNone": 660
+    }
+   }
+  },
+  "reduceMotion": {
+   "0": {
+    "flash": {
+     "px": 888,
+     "middle": [
+      1145.31,
+      514.9
+     ],
+     "off": [
+      0.4,
+      0.64
+     ],
+     "wide": 37,
+     "tall": 37,
+     "most": 228
+    },
+    "flashAndTick": {
+     "px": 1384,
+     "far": 74.14,
+     "near": -18.79,
+     "side": 0.22,
+     "widest": 18.56,
+     "most": 238
+    },
+    "differ": {
+     "bounceVsNone": 959,
+     "bounceWithItsWayVsNone": 1531
+    }
+   },
+   "4": {
+    "flash": {
+     "px": 846,
+     "middle": [
+      1137.82,
+      513.29
+     ],
+     "off": [
+      0.57,
+      -0.71
+     ],
+     "wide": 37,
+     "tall": 35,
+     "most": 181
+    },
+    "flashAndTick": {
+     "px": 1303,
+     "far": 74.15,
+     "near": -16.5,
+     "side": 0.28,
+     "widest": 18.46,
+     "most": 179
+    },
+    "differ": {
+     "bounceVsNone": 949,
+     "bounceWithItsWayVsNone": 1512
+    }
+   },
+   "8": {
+    "flash": {
+     "px": 812,
+     "middle": [
+      1138.79,
+      503.81
+     ],
+     "off": [
+      -0.34,
+      -0.2
+     ],
+     "wide": 37,
+     "tall": 35,
+     "most": 139
+    },
+    "flashAndTick": {
+     "px": 1223,
+     "far": 73.37,
+     "near": -17.79,
+     "side": -0.16,
+     "widest": 16.35,
+     "most": 139
+    },
+    "differ": {
+     "bounceVsNone": 947,
+     "bounceWithItsWayVsNone": 1479
+    }
+   }
+  }
+ },
+ "drawnAtSharpest": {
+  "fx-bell/strike": [
+   52.7,
+   45.8,
+   111,
+   97
+  ],
+  "fx-bell/bolt": [
+   43.5,
+   102.9,
+   85,
+   201
+  ]
+ },
+ "worst": {
+  "flash": 0.75,
+  "tickEnd": 1.31,
+  "tickSide": 0.12,
+  "traceEnd": 1.76,
+  "traceSide": 0.7,
+  "stone": 1.19,
+  "tickNear": 4.6
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - Rune Stones the bounce as built, the trace, the flash at the corner and the tick of the new way, computer at the start view - main d76bc4f5 - 2550x4065.png",
+   "bytes": 2208152
+  },
+  {
+   "file": "Dusk Knight - Rune Stones the bounce as built under Flashing reduced, Flashing off and Reduce Motion, computer at the start view - main d76bc4f5 - 2658x1584.png",
+   "bytes": 1852335
+  }
+ ]
+}

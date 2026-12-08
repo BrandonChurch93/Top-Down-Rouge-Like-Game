@@ -531,6 +531,63 @@
     "death": 3,
     "open": 2
    }
+  },
+  "body-la8-giant-marble-acolyte": {
+   "pack": "la8",
+   "look": "enemy_la8_giant_marble_acolyte",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "flinch": 3,
+    "hook-strike": 3,
+    "hook-recovery": 3,
+    "cry-strike": 1,
+    "cry-recovery": 3,
+    "death": 3,
+    "cry-tell": 3,
+    "hook-tell": 3
+   }
+  },
+  "body-la8-giant-brazen-eye-wheel": {
+   "pack": "la8",
+   "look": "enemy_la8_giant_brazen_eye_wheel",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "pace": 3,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "cutin-tell": 3,
+    "cutin-strike": 3,
+    "pounce-tell": 3,
+    "pounce-recovery": 3,
+    "death": 3,
+    "flinch": 3,
+    "cutin-recovery": 3
+   }
+  },
+  "body-la8-giant-dawn-lancer": {
+   "pack": "la8",
+   "look": "enemy_la8_giant_dawn_lancer",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "entry": 3,
+    "open": 2,
+    "ram-tell": 3,
+    "breaker-tell": 4,
+    "breaker-strike": 2,
+    "breaker-recovery": 3,
+    "death": 3,
+    "rest": 3,
+    "ram-strike": 3,
+    "ram-recovery": 3,
+    "flinch": 3
+   }
   }
  }
 }

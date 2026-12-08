@@ -4,6 +4,1232 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 111: THE CURE: EACH CUT END OF A MARK'S EDGE LINES IS ONE FADING BOX ALONG THE LINE; LAW 8 GREEN; THE ROW AND THE TWO HELD STRIPS ANEW (Dec 7, 2026; written 7:50 AM MT, amended 7:53 AM MT, each a clock read)
+
+The lead's mails: 5:20 AM MT ("RULED: THE CURE IS THE FADING BOX, your pick, red first, as soon as the scene has
+the shape ... one part an end in place of the three steps ... WITH THE CURE say: the count of parts and the ms of
+the same cases (6, 24, the caps) beside todays row, and the two HELD sheets made anew so the ends can be judged at
+300 percent and at true size"); 6:08 AM ("the fading box carries the cure of the darkened pale line too, law 8
+rides in the cures red rev"); 6:35 AM (the one word of the scene's test lent by name); 7:18 AM (ROUND T56 landed,
+c1274b26: "ONE sha over c1274b26 with the landed main merged under your work").
+
+Branch `agent/world-marks-edge-ends`. It stands over the landed main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9
+(merged under the work at 94481114a, no conflict, no path of the marks' folders moved by the merge) and holds
+MARKS 107, 108, 109, 110 (handed, not rewritten), the law-8 red c2c71460, and the scene builder's fading box
+19f5179644e783327d2c094c582425b9b0a55dfd (merged at b5a877a1e: his line and what rode with it; his to name).
+
+WHAT IT HOLDS, a rev a thing.
+- 3b8b1ab2b RED, d1223f760 green: `src/world/marks/edge-ends.ts`, the geometry with no paint: the pieces of a
+  line as the stroke lays them, the stretch of a piece a box covers, and along the line and across its joints
+  the ramps of the fades (tests/world/marks/edge-ends.test.ts).
+- 219ebd465 RED (31 failed of 43): tests/world/marks/edge-fade.test.ts written to the law ALONG THE LINE, with
+  law 8 (a faded part of the dark edge never lies on the pale line) and law 9 (beside the mark's own cut and on
+  a closing wedge the steps of before); `edge-walk.ts`, the test's own oracle; `raster.ts` reads `fade`.
+- 2d87f9991 GREEN: `src/world/marks/edge-fade.ts` and its one block in paint.ts, edgesLess.
+- e7a3457ee: tests/world/marks/edges.test.ts moved to the new law (a test of mine changed because the law
+  changed, said below under PICKS (b)).
+- 0a30e071a: edge-fade-cost.test.ts and edge-fade-worst.test.ts counted again.
+- bda17184a: the words of EDGE_FADE in numbers.ts (no number changed).
+- 5c1b751c6: ONE WORD of tests/scenes/level/mark-edges-painted.test.ts l.70, LENT by name by the lead (6:35 AM)
+  and by the scene builder (6:33 AM): a `fade` is read at its middle, as a `box` is. The scene builder lent the
+  words of the comment over it too; the lead's loan is the one word, so the comment is not written.
+- d166cab92 RED, 2b167ad5f green: the boxes along a line are read box by box (below, THE FAULT FOUND ON THE WAY).
+- 94481114a: the merge of the landed main.
+- this rev: four proofs under assets-src/marks/proof/, and this report.
+
+HOW IT LAYS (src/world/marks/edge-fade.ts, its head says the whole).
+- The lines are laid ONCE. A piece no box covers is laid as it came, number for number. Of a covered piece: the
+  covered stretch is not laid; each end beside it is ONE `fade` of the scene (full away from the box, nothing at
+  the box, `EDGE_FADE.inLines` breadths of the two lines long, measured along the line); the rest is whole.
+- The dark fade is as broad as the dark line ALONE and the pale fade lies beside it, one shared straight side:
+  no dark part lies under a faded pale one (law 8, the fault of MARKS 110).
+- With no box near a mark, and with `steps` 0, the laying is the one of before, part for part.
+
+MEASURED on this tree (the merge 94481114a; the proofs and this report since), each run ALONE and niced, nothing
+beside it on this machine:
+- the marks' list (tests/world/marks, the scene's files of the edges and of the fading box, tests/sim/contract,
+  the cards' outside-rides, no-clock, engine-math, mark-floor): 192 files, 3,326 passed / 0 failed / 0 skipped
+  (191 s). `tsc --noEmit` exit 0. `npm run build` exit 0.
+- THE WHOLE `npm test`: NOT RUN (the rule of Dec 6, 3:36 AM MT).
+- Stored rides: NOT PLAYED, none recorded. src/data/MANIFEST.json: NOT MOVED (the same as main's). My revs
+  change the painting alone (src/world/marks, its tests, proofs, this report, and the two lent lines); no file of
+  src/sim or src/data: no stored ride moves by them (STATED from the paths; no ride was played to show it).
+- Free space 7.3 GB at 7:48 AM.
+
+THE COUNT OF PARTS (MEASURED: held part for part by tests/world/marks/edge-fade-worst.test.ts; the Quake Stomp's
+tell, kit card B3). Square is the cut with no fade; the steps are the fade of MARKS 107.
+
+| bodies | square | the steps (before) | the fading box (now) |
+|---|---|---|---|
+| 24 along the outer outline (the crowd the ruling was made on) | 1,030 | 3,926 | 152 (STATED, a probe of mine: 96 fades, 46 boxes, 10 sectors) |
+| the dearest crowd along the outline now: 38 | 1,255 | not counted | 186 |
+| a cap along the outline (150 to 450) | 58 to 62 | 300 to 356 | 26 to 28 |
+| cap_phone 150 over the band | 1,020 | 2,268 | 156 |
+| cap_computer 300 over the band | 128 | 1,137 | 42 |
+| cap_event_computer 450 over the band | 108 | 1,328 | 40 |
+
+The faded cut is now FEWER parts than the square one in every counted case (edge-fade-cost.test.ts holds for a
+ring, a disk, a wide disk, a cone and both lanes that the faded cut is no more parts than the square one and
+under its ceiling; STATED, a probe of mine since removed: 96 parts with twelve bodies across a wide disk, where
+the square cut is 440). A closing wedge keeps the steps (STATED by the same probe: 1,354 parts at twelve
+bodies), said below.
+
+THE ROW (MEASURED by dev/edge-cost.mjs on the merged tree, one run alone and niced, 30 pictures a view with the
+first left out; a tool's run, no test holds a time of a page). HAND-SET lay, HELD window, ONE mark. Drawn in
+software (SwiftShader, Chromium 159): the GPU is UNKNOWN. Medians of the view's drawing alone, ms; each holds
+one call into the page (0.60 to 0.79 ms, not taken off). PROVED by the tool in all 14 cases: the picture `faded` is
+the picture as built, pixel for pixel. TODAY'S ROW is MARKS 109's (plain) and MARKS 110's (elites), the steps.
+
+| window | bodies asked (drawn) | indices faded: steps before / fading box now (no edges / whole / square now) | ms faded: steps before / fading box now | ms now: no edges / whole / square |
+|---|---|---|---|---|
+| computer 1920x1080 | 0 | 13,080 / 12,582 (9,450 / 12,546 / 12,636) | 4.37 / 3.39 | 3.44 / 2.53 / 3.89 |
+| computer | 6 (4) | 15,084 / 12,606 (9,498 / 12,594 / 12,990) | 5.15 / 4.69 | 2.93 / 4.62 / 4.30 |
+| computer | 24 (14) | 19,836 / 12,666 (9,618 / 12,714 / 14,097) | 8.16 / 3.52 | 3.64 / 3.07 / 4.08 |
+| computer | cap_phone 150 over the band (132) | 19,551 / 12,834 (11,034 / 14,130 / 14,910) | 17.42 / 4.51 | 3.14 / 4.05 / 7.76 |
+| computer | cap_computer 300 over the band (266) | 18,942 / 13,734 (12,642 / 15,738 / 14,391) | 27.70 / 5.37 | 4.21 / 3.13 / 9.85 |
+| upright phone 1179x2556 | 0 | 12,984 / 12,474 (9,342 / 12,438 / 12,540) | 3.41 / 2.51 | 2.09 / 2.29 / 3.03 |
+| upright phone | 6 (4) | 15,042 / 12,498 (9,390 / 12,486 / 12,921) | 3.62 / 2.11 | 2.30 / 2.19 / 2.64 |
+| upright phone | 24 (18) | 21,561 / 12,594 (9,558 / 12,654 / 14,433) | 7.06 / 2.28 | 1.92 / 1.95 / 3.42 |
+| upright phone | cap_phone 150 (138) | 18,120 / 12,510 (10,998 / 14,094 / 14,304) | 18.74 / 2.69 | 2.19 / 2.17 / 5.27 |
+| upright phone | cap_computer 300 (278) | 18,369 / 13,614 (12,678 / 15,774 / 14,208) | 27.89 / 3.48 | 2.77 / 2.97 / 8.48 |
+| computer | 6 elite (4) | 16,449 / 13,818 | 5.06 / 3.42 | 3.95 / 4.37 / 4.24 |
+| computer | 24 elite (14) | 21,750 / 16,782 | 9.98 / 4.08 | 3.69 / 4.63 / 5.00 |
+| upright phone | 6 elite (4) | 16,278 / 13,674 | 3.85 / 2.56 | 2.36 / 2.34 / 2.94 |
+| upright phone | 24 elite (18) | 22,053 / 17,790 | 8.27 / 3.46 | 3.21 / 2.85 / 4.52 |
+
+- Draws: 4 in every case and view, as before.
+- WHAT IT SAYS. 24 along the rim: the faded edges cost nothing I can measure over no edges on the computer (3.52
+  against 3.64: inside this machine's spread) and 0.4 ms on the phone, where the steps cost 5.3 and 5.1. Under the
+  caps 1.4 and 1.2 ms over no edges on the computer and 0.5 and 0.7 on the phone, where the steps cost 13 to 25.
+  The faded cut is quicker than the square one in every case with a crowd but 6 plain hounds on the computer
+  (4.69 against 4.30, inside the spread), and lays fewer indices than the square cut in every case; fewer than
+  the lines whole at 24 and under the caps, 12 more than the lines whole at 6.
+- The spread of this machine is in the row: at 6 on the computer no edges took 2.93 ms and the lines whole 4.62.
+
+THE FAULT FOUND ON THE WAY AND CURED (red first; it would have met a player under a full crowd).
+- The first green of the fading box was SLOWER than the steps under the caps, MEASURED by the same tool on
+  bda17184a: cap_phone 22.66 ms on the computer (steps 17.42), cap_computer 57.46 ms (steps 27.70), with the
+  indices already low: the time was the reading of the boxes along a line, which asked every stretch between
+  two ways of ANY box of EVERY box, the square of the crowd.
+- d166cab92 RED: a clause of edge-fade-worst.test.ts times both layings of the largest cap over the band (the
+  middle of 9 runs) and holds the faded one to twice the square one: "faded 238.01 ms, square 7.50 ms".
+- 2b167ad5f green: each box that reaches a piece's breadth at all is read by itself and the stretches are made
+  one. The stretches are the same (edge-ends.test.ts and edge-fade.test.ts unchanged and green). The row above
+  is of the cured tree.
+
+THE TWO HELD STRIPS ANEW, at true size and at 300 percent (HAND-SET by dev/edge-lay.ts, the window HELD; the
+stills of dev/edge-still.mjs --walk 12 --steps 4, the same lay and the same step of the cut as MARKS 108: the
+pictures with no edges' listing are those of MARKS 108 pixel for pixel, MEASURED at steps 0, 4, 8 and 10 in both
+windows on the dark floor). 144 stills made on the merged tree, software card.
+- `Dusk Knight - edge lines with the fading box as a crowd walks across the rim step by step at true size computer HELD - 3786x1336.png`
+- `Dusk Knight - edge lines with the fading box as a crowd walks across the rim step by step at true size upright phone HELD - 4554x1536.png`
+- `Dusk Knight - edge lines with the fading box as a crowd walks across the rim steps 8 to 11 at 300 percent computer HELD - 3738x3268.png`
+- `Dusk Knight - edge lines with the fading box as a crowd walks across the rim steps 8 to 11 at 300 percent upright phone HELD - 4506x3848.png`
+MEASURED by the script before it wrote each (it stops if two neighbouring steps are one picture or a step has no
+edge): no two neighbouring steps are one picture; every step has an edge.
+- computer: the edge (every pixel in which the picture as built differs from the same with no listing) holds 8
+  to 427 px a step where it held 124 to 885; from a step to the next 1 to 161 of them change (each: 127 8 2 4 4
+  1 4 3 132 161 142) where 79 to 316 changed. While the hounds stand ON the line (steps 1 to 8) 1 to 8 px change
+  a step.
+- upright phone: 14 to 624 px a step; 0 to 230 change (each: 181 17 0 1 3 3 4 4 194 230 197).
+- THE DARKENED PALE LINE (MARKS 110) IS GONE: at step 4 on the computer the listing changes 7 px of the cell
+  where it changed 116, and on the worst rim with 24 plain hounds the picture as built differs from the picture
+  with no listing in 349 px, the square cut in 350 (STATED: a probe of mine on the stills; law 8 of
+  edge-fade.test.ts holds the cause by its parts, no test holds a pixel).
+LOOKED AT by me: the computer's true-size strip whole, in two halves at about 80 percent; the phone's true-size
+strip, steps 4 to 11, at 100 percent; the computer's 300-percent sheet, steps 9 to 11 of the dark floor, at 60
+to 100 percent; the phone's 300-percent sheet, steps 10 and 11, at 75 percent. NOT looked at: the pale floor's
+rows of any sheet, the phone's steps 0 to 3. WHAT A FRESH EYE WOULD FAULT, by kit/FAULTS.md:
+- does not match the approved picture / the mark is dimmed: UNDER THE GREATSWORD'S BRIGHT CUT THE RIM READS GREY
+  FOR ABOUT A HOUND'S LENGTH BESIDE A HOUND WHO NO LONGER STANDS ON IT (steps 9 to 11, both windows, right of the
+  middle hound). The lines above the weapons' looks are left out of every body's BOX, and the view's box of a
+  hound is broader than his body (his tail, his shadow); the fade takes one length more either side. STATED (a
+  probe of mine on the stills, the computer's step 10, a crop of 330x220 px about the walkers): the listing with
+  nobody's box changes 2,048 px of the picture with no listing, the listing as built 292. It is the ruled leaving-out (the order of Dec 7, 3:12 AM MT) and stood with the square cut too; the fade
+  adds its length at half strength on the mean, as the steps did. No cure built; said to the lead in the mail.
+- flicker or pop: at steps 9 to 11, as a hound leaves the line, a piece of dark edge comes back behind him over
+  his tail and shadow, 14, 24 and 34 px long on the computer (the piece of MARKS 109; it now grows in over three
+  steps where it stood about 30 px long at every step and 40 at the last). At true size I can point to it only knowing where it is.
+- one thing reads as another: that same piece, at 300 percent, still reads as a dark bar the hound drags (the
+  lines over what reaches beyond a body's box: logged by the lead, not mine).
+- visible seam or edge: none found at the ends: no stump, no step; at 300 percent each end thins into the mark's
+  own line under it.
+- NOT SHOWN by these strips: an end over a weapon's bright cut between two bodies standing closer than two fades
+  (there the line between them never reaches full strength: see PICKS (a)); a lane, a cone, a ring, a holed mark.
+
+PICKS, each to undo by the place named (the plan names no fade of a mark's line: numbers.ts, EDGE_FADE, l.1129, its words from l.1104; read anew on the merged tree).
+- (a) THE FADE IS MEASURED ALONG THE LINE from the places a box covers; two fades that meet between two boxes
+  meet in the middle, so between two bodies closer than two fade lengths the line never reaches full strength
+  (so it was with the steps, which took the nearest box's distance). A box that covers no place of a line fades
+  nothing of it however near (the steps faded straight out from a box's sides). To undo: the block of paint.ts, edgesLess, that calls `fadedLine`.
+- (b) A LINE ENDS SQUARE TO ITSELF where its breadth (a quarter of the pale line more a side) first meets a box:
+  beside a box met aslant or at its corner up to about one breadth of line is bare outside the box.
+  edges.test.ts asks the whole lines no nearer a box than two breadths (BARE_BREADTHS) for that.
+- (c) ROUND A BEND a fade is straight boxes that end on the band's outer radius: they lie over one another by a
+  sliver beside their ends, never apart.
+- (d) A CLOSING WEDGE (its line holds a kite, no piece of a line) keeps the steps of before for the whole mark.
+- (e) BESIDE THE MARK'S OWN CUT (a hole, a wall) a fade is `EDGE_FADE.steps` flat boxes: a `fade` through the
+  cutting sink of hole.ts is laid whole (the scene builder's word of 5:44 AM), so none is sent through it.
+- (f) The whole stretches of a ring's part are a true sector between ladder lines and straight boxes beside it,
+  so a moving crowd makes few shapes anew in the view (view.ts keeps a made shape by its numbers).
+
+KNOWN FAULTS, named, not cured.
+- (c): a sliver laid twice where two straight fade boxes meet on a tight bend (a small ring); the strengths at a
+  fade's ends are not corrected for that reach (STATED: under about 3 parts in 100 by my reading of the
+  geometry; no test holds it).
+- (d): law 8 is not held on a closing wedge: there the fade still darkens the pale line.
+- (e): the fade beside the mark's own cut is in steps.
+- (a): the line between two bodies closer than two fades is faint over a weapon's look (no still shows it).
+- The pop of MARKS 108 (a), ruled LEAVE IT; the lines over what reaches beyond a body's box.
+
+WHAT I NEED OF THE SCENE BUILDER (the lead's question of 6:21 AM): NOTHING MORE. My raster reads `fade`; no
+`fade` goes through the cutting sink; the one word of his test is lent and written.
+
+A SLIP OF MINE, owned: my mail to the riders builder of about 5:58 AM said "clock read" and the clock was not
+read at that writing. His ask (dev/ride.mjs l.54 to take `...RIDES_WITH`) is TAKEN and NOT EDITED: RIDES_WITH
+(his 8df94fc8) is not on the landed main c1274b26, so the line would not compile here.
+
+NOT RUN: the whole npm test; a stored ride; the fade in the game itself by a ride; a real GPU; the caps with
+elites; the row with all 24 in a window or with two marks.
+
+NOT DONE (carried, no order now): dev/ride.mjs l.54 `...RIDES_WITH`; a still of an end over a weapon's bright cut
+between two close bodies; the strips on a lane, a cone, a ring, a holed mark, with elites; the fade on a closing
+wedge and beside the mark's own cut as ONE part; a film or strip of the GAME ITSELF of a crowd crossing a rim;
+the lines over what reaches beyond a body's box; the rest of the list of MARKS 110 below, unchanged.
+
+Takes 0 made, 0 kept: no picture is generated. Start 2:32 AM MT Dec 3.
+
+
+
+## MARKS 110: THE ROW WITH ELITES AND THEIR HEALTH MARKS; A FAULT OF THE FADE FOUND: IT DARKENS THE MARK'S OWN PALE LINE (Dec 7, 2026; written 5:38 AM MT, clock read)
+
+The lead's mail of 5:20 AM MT (MARKS 109 2d7d0bbd RECEIVED and TAKEN): "RULED: THE CURE IS THE FADING BOX, your
+pick, red first, as soon as the scene has the shape. ... 107, 108 and 109 join the round after only WITH that
+cure. ... No stopgap is built, it would be thrown away. YOUR NEXT (the same row with elites and their health
+marks on the rim): YES."
+
+Branch `agent/world-marks-edge-walk`, over MARKS 109 2d7d0bbd (not rewritten). No code of the game is changed:
+dev files, one proof, this report. No cure and no stopgap is built.
+
+WHAT IT HOLDS, a rev a thing.
+- ec14db042 dev: the word `elite` of the worst lay (`dev/edge-lay.ts`; `dev/pack-state.ts`; `dev/edge-cost.mjs
+  --elite`; `dev/edge-still.mjs --elite`): the hounds on the rim are elite ones, each with his health mark.
+- this rev: `dev/edge-pair-sheet.py` (one place of two or three stills at true size and enlarged; it proves
+  the stills differ before it writes), one sheet under assets-src/marks/proof/, and this report.
+- NOT IN THIS HEAD, on a branch of its own, pushed and NOT handed in: `agent/world-marks-edge-box`
+  c2c71460d, the RED clause of the fault below (tests/world/marks/edge-fade.test.ts, law 8). Its head is red
+  by design and joins nothing until the cure makes it green.
+
+THE ROW WITH ELITES (MEASURED by dev/edge-cost.mjs --elite, one run alone and niced, 30 pictures a view with the
+first left out; a tool's run, no test holds a time; this machine, software card: SwiftShader, Chromium 159; the
+GPU is UNKNOWN). HAND-SET lay, HELD window, ONE mark. Elite hounds along the outer outline of the Quake Stomp's
+band, each with his health mark: the view's list holds two boxes a body drawn and the knight's health mark (9
+boxes at 6 asked, 29 and 37 at 24). Medians of the view's drawing alone; each time holds one call into the page
+(0.86 ms computer, 0.63 ms phone, not taken off). PROVED by the tool in all four cases: the picture `faded` is
+the picture as built, pixel for pixel.
+
+| window | bodies asked (drawn in the window) | indices: no edges / whole / square / faded | the view's drawing, ms: no edges / whole / square / faded (the same picture as built) |
+|---|---|---|---|
+| computer 1920x1080 | 6 elite (4) | 10,746 / 13,842 / 14,277 / 16,449 | 3.83 / 3.40 / 4.30 / 5.06 (8.63) |
+| computer | 24 elite (14) | 13,986 / 17,082 / 18,204 / 21,750 | 4.58 / 4.31 / 5.72 / 9.98 (10.70) |
+| upright phone 1179x2556 | 6 elite (4) | 10,638 / 13,734 / 14,151 / 16,278 | 2.45 / 2.53 / 2.89 / 3.85 (4.32) |
+| upright phone | 24 elite (18) | 15,174 / 18,270 / 19,275 / 22,053 | 3.34 / 3.31 / 4.11 / 8.27 (8.33) |
+
+- Draws: 4 in every case and view.
+- WHAT IT SAYS BESIDE THE PLAIN ROW OF MARKS 109. The health marks make the fade NO DEARER: at 24 on the rim the
+  faded edges cost 5.4 ms over no edges on the computer (plain hounds 5.3) and 4.9 ms on the phone (5.1); square
+  1.1 and 0.8 ms (plain 1.4 and 1.3). The indices the fade adds over the square cut are FEWER with elites: 3,546
+  against 5,739 on the computer, 2,778 against 7,128 on the phone. Why is not looked at (a guess, STATED: an
+  elite's box is larger and the boxes of neighbours stand nearer, so less of the rim between them is a fade).
+- The spread of this machine shows in the row itself: at 6 elites on the computer the picture as built took
+  8.63 ms and the same picture by the page's read 5.06.
+- The caps were not asked with elites (no pack of the game is a cap of elites).
+
+A FAULT OF THE FADE AS BUILT (MARKS 107, 08dbfbb7), FOUND ON THIS LAY.
+- WHAT. With no weapon's look over the mark the edges' listing lies on the mark's own two lines and should
+  change nothing outside a body. It does: along every fade the OUTER HALF OF THE MARK'S PALE LINE is darker.
+- WHY (read in paint.ts and held by a red clause). The whole dark edge runs under the pale one to its middle
+  (paint.ts, darkWide: so no bare pixel shows between the two), and the pale one covers it at full strength. A
+  FADED dark part there is covered by a faded pale part alone and shows through it. On a strike's first tick,
+  when both lines are laid pale, that half is laid twice.
+- HOW MUCH (STATED: a probe of mine on the stills of dev/edge-still.mjs --worst 24 --elite, computer, 14 bodies
+  drawn; no test holds a pixel). 848 pixels differ between the picture as built and the picture with no edges'
+  listing where the square cut changes nothing; 809 of them are the pale line, darker by 19 parts in 100 (571
+  pixels: the steps of a quarter and of three quarters) or by 25 (231: the step of a half). With plain hounds
+  about 1,177 (the 1,522 of MARKS 109 less the 350 below).
+- THE RED CLAUSE (MEASURED: tests/world/marks/edge-fade.test.ts alone on c2c71460d: 6 failed, the six shapes of
+  the new clause; 34 passed, every older clause). Law 8: where the whole pale line lies, a faded stretch holds
+  ONE part, the pale line's; on a strike's first tick too.
+- A CURE BY THE STEPS WAS TRIED AND THROWN AWAY (not committed): the faded dark part laid no broader than the
+  dark line. Law 8 went green and 26 older clauses went red (MEASURED, the four edge files: 26 failed, 159
+  passed): with the steps' pieces cut straight, places between the two lines were left with no line ("no line
+  0.1300 L from a box"). So the lap cannot simply be dropped from the steps.
+- MY PICK, for the cure the lead ruled: THE FADING BOX CARRIES IT. One box a line an end: the dark one as broad
+  as the dark line alone, the pale one as broad as the pale line, the two sharing one straight side, so nothing
+  lies under the pale and no place between them is bare. Law 8 goes into the cure's red rev.
+- THE SHEET, HAND-SET and HELD: `Dusk Knight - the pale line beside a body on a rim with and without the edges
+  listing computer HELD - 2224x1036.png` (made by dev/edge-pair-sheet.py, which PROVED before it wrote: 81
+  pixels of the place differ between no listing and as built). Looked at by me at 70 percent whole and the
+  enlarged cell as built at 100 percent of the sheet (300 percent of the game).
+- WHAT A FRESH EYE WOULD FAULT ON IT (kit/FAULTS.md). At true size: nothing I can point to; the line reads the
+  same in the three cells. At 300 percent: visible seam or edge, the pale line between the two hounds is thinner
+  and duller for a stretch, then whole again. A slight fault, met wherever a body stands on a live rim.
+
+A SECOND THING SEEN IN THE SAME STILLS, NOT CURED, NOT MINE TO CURE (STATED, the same probe).
+- With the cut ends square the picture still differs from the picture with no edges' listing in 198 pixels
+  (elites) and 350 (plain hounds), all but 7 of them OUTSIDE every box the view says, up to 40 px and more from
+  the nearest: the listing's lines lie over what of a body's picture reaches beyond its box (a paw, a tail, the
+  shadow under it). This is the row of MARKS 109's NOT DONE "why off and built differ with no weapon over the
+  worst lay": that and the darkening above are the whole of it. kit/FAULTS.md: parts pass through each other
+  (a line over a paw). The box is the view's.
+
+MEASURED on this tree (the code of this head; the proof and this report since).
+- The quick LIST of the marks, alone and niced, nothing beside it: 189 files, 3295 passed / 0 failed / 0 skipped,
+  218.5 s. tsc 0, alone. Build 0, alone.
+- The whole `npm test` is NOT RUN. Stored rides NOT PLAYED. No film. No real GPU. Free space 8.2 GB.
+
+TAKES: 0 made, 0 kept.
+
+NOT DONE (new rows; the lists of MARKS 109, 108 and 107 stand under it).
+- The cure (the fading box): waits on the scene builder's sha of the shape.
+- The fault of the pale line on a lane, a cone, a ring, a holed mark, and on the upright phone (the red clause
+  holds six shapes; the stills are of one band).
+- Why the fade adds fewer indices with elites.
+- The lines over what reaches beyond a body's box: counted, not cured, nobody asked.
+
+
+
+## MARKS 109: THE WORST RIM ON THE PAGE: THE INDICES AND THE TIME OF THE VIEW'S DRAWING, SQUARE AND FADED; THE PIECE BEHIND A WALKING HOUND (Dec 7, 2026; written 5:11 AM MT, clock read)
+
+The lead's mail of 4:48 AM MT (MARKS 108 000507c8 RECEIVED): "(b) THE COST: YES, count the indices on a dev lay of
+the Quakes band with its square view, as you pick. AND WITH IT, WANTED IN THE SAME ROW: the time of one step of
+the views drawing of that mark, square and faded, at 6 bodies and at 24 along the rim (your machine, software
+card, said so) ... Build no cure. ... say in one line what that shape would make of the 3,926 ... THE FRESH EYE
+LINE, the piece that grows behind a hound at steps 9 to 11 and reads as a dark bar he drags: tell me in your next
+mail whether it is the box of the body alone or the box of his health mark too, and how long the bar is at its
+longest in px on the computer".
+
+Branch `agent/world-marks-edge-walk`, over MARKS 108 000507c8 (not rewritten). No code of the game is changed:
+dev files, one proof, this report. No cure is built.
+
+WHAT IT HOLDS, a rev a thing.
+- 7bc544e85 dev: `dev/edge-lay.ts`, the word `worst` (the Quake Stomp's band, kit card B3 by name, laid live about
+  the place; the knight in its gap; plain hounds along its outer outline, or over its band in six rows);
+  `dev/edges-game.ts`, the views `square` and `faded`; `dev/edge-cost.mjs`, the tool; `dev/edge-still.mjs
+  --worst`; `dev/edge-walk-strip.py --from --zoom` and the longest piece a step.
+- this rev: one sheet under assets-src/marks/proof/, and this report.
+
+THE ROW (MEASURED by dev/edge-cost.mjs, one run alone and niced, 30 pictures a view with the first left out; a
+tool's run on this machine, no test holds a time). HAND-SET lay, HELD window. Drawn in software (SwiftShader,
+Chromium 159): the GPU is UNKNOWN. ONE mark in the picture. The time is the median of the VIEW'S DRAWING ALONE
+(the scene's draw: the list made and laid, the parts handed; nothing asked of the card), by the tool's clock on
+its own side; each time holds one call into the page (median 0.64 ms computer, 0.82 ms phone), not taken off. A
+step of the game is 16.7 ms (`sim_step_hz`).
+PROVED by the tool in every case: the page's read of the boxes is the painter's (the picture `faded` is the
+picture as built, pixel for pixel); and the pictures `square` and built differ.
+
+| window | bodies asked (drawn in the window) | indices: no edges / whole / square / faded | the view's drawing, ms: no edges / whole / square / faded |
+|---|---|---|---|
+| computer 1920x1080 | nobody | 9,450 / 12,546 / 12,636 / 13,080 | 2.50 / 2.95 / 2.75 / 4.37 |
+| computer | 6 along the rim (4) | 9,498 / 12,594 / 12,990 / 15,084 | 2.46 / 3.04 / 3.45 / 5.15 |
+| computer | 24 along the rim (14) | 9,618 / 12,714 / 14,097 / 19,836 | 2.88 / 2.68 / 4.26 / 8.16 |
+| computer | 150, cap_phone, over the band (132) | 11,034 / 14,130 / 14,910 / 19,551 | 4.22 / 6.62 / 7.23 / 17.42 |
+| computer | 300, cap_computer, over the band (266) | 12,642 / 15,738 / 14,391 / 18,942 | 3.73 / 3.31 / 10.04 / 27.70 |
+| upright phone 1179x2556 | nobody | 9,342 / 12,438 / 12,540 / 12,984 | 1.86 / 1.90 / 2.26 / 3.41 |
+| upright phone | 6 along the rim (4) | 9,390 / 12,486 / 12,921 / 15,042 | 1.94 / 1.87 / 2.29 / 3.62 |
+| upright phone | 24 along the rim (18) | 9,558 / 12,654 / 14,433 / 21,561 | 1.96 / 1.91 / 3.28 / 7.06 |
+| upright phone | 150, cap_phone, over the band (138) | 10,998 / 14,094 / 14,304 / 18,120 | 1.94 / 2.23 / 5.24 / 18.74 |
+| upright phone | 300, cap_computer, over the band (278) | 12,678 / 15,774 / 14,208 / 18,369 | 2.48 / 2.79 / 8.52 / 27.89 |
+
+- Draws: 4 in every case and every view. The fade adds no draw.
+- THE BAND IS LARGER THAN THE WINDOW: of 24 bodies along the rim 14 stand in the computer's window and 18 in the
+  phone's (of 6, 4 in both); a body outside the window is not drawn and cuts nothing. So the row is what a window
+  can show of this mark, and the test's 3,926 parts (24 bodies, all cutting) is not reached in either window.
+- THE 95TH AND THE WORST of the view's drawing, faded: 24 along the rim, computer 32.09 and 44.74 ms, phone 25.09
+  and 26.61; cap_computer over the band, computer 47.60 and 62.34, phone 70.13 and 84.04. Square: 24 along,
+  computer 9.85 and 28.47, phone 4.44 and 4.48; cap_computer over the band, computer 19.58 and 26.37, phone 14.81
+  and 18.92. The spread of these on a machine that draws in software beside the page is wide (the view with no
+  edges has a worst of 7 to 43 ms): the medians are the figure, the worsts are said and not leaned on.
+- THE WHOLE PICTURE to the card's end is 292 to 352 ms a picture on the computer and 415 to 498 ms on the phone
+  in every view (the software card's work): the fade cannot be told in it (24 along the rim, computer: square
+  296.2 ms, faded 291.9).
+- WHAT THE ROW SAYS. On this machine the faded cut of ONE such mark costs, over the picture with no edges'
+  listing: 2.7 ms at 6 along the rim, 5.3 ms at 24, 13 ms under cap_phone and 24 ms under cap_computer (computer
+  window); the square cut 1.0, 1.4, 3.0 and 6.3 ms. Under cap_computer on this band the faded edges alone are
+  longer than a step of the game on this machine. How a player's machine stands to this one is UNKNOWN.
+- NOT IN THE ROW: more than one mark at once; health marks on the bodies (plain hounds wear none); a real GPU; a
+  phone; the game itself (the lay is HAND-SET).
+
+THE ONE LINE ON WHAT THE NEW SHAPE WOULD MAKE OF THE 3,926 (STATED: a probe of mine, since removed, with the
+test's own boxes; no test holds it). Of the 3,926 parts at 24 bodies, 502 are at full strength (the lines beyond
+the fade's length) and 3,424 are the three steps (1,713 with one step, 2,600 with two). With one fading box a
+cut end a line the three steps become 96 parts (24 bodies, two ends, two lines): about 600 parts, UNDER the
+square cut's 1,030, because the full line then stops farther from each box where the arc is laid as short
+pieces. At 6 bodies: 272 and 24, about 300, against 256 square and 1,200 faded.
+
+THE PIECE BEHIND A WALKING HOUND (steps 9 to 11 of the strip of MARKS 108).
+- It is the box of THE BODY ALONE. The walkers are plain hounds and wear no health mark; the view's list at those
+  steps holds four boxes of bodies and one health mark, the knight's, which touches neither piece (STATED, read
+  from the stills' facts: at step 11 the upper piece's left side is the right side of the middle hound's box,
+  x 894 px, and its top is the foot of the upper hound's box, y 618 px).
+- HOW LONG (MEASURED by dev/edge-walk-strip.py, corner to corner of the piece's box, computer): 34 px at step 9,
+  39 px at step 10, 40 px at step 11 (0.37 L). The lower piece is 34 and 39 px at steps 9 and 10 and has joined
+  the line at step 11; the upper is 29, 34 and 40 px.
+- THE SHEET, HAND-SET and HELD, for the lead's look: `Dusk Knight - the piece of edge that grows behind a walking
+  hound steps 8 to 11 at 300 percent computer HELD - 3738x3242.png` (the same stills as MARKS 108, each pixel
+  three by three, nothing smoothed; made by the same script, which proved before it wrote that the steps differ
+  and each has an edge). Looked at by me at 100 percent of the sheet, that is 300 percent of the game.
+- WHAT A FRESH EYE WOULD FAULT ON IT (kit/FAULTS.md). visible seam or edge: each piece begins on a straight
+  side of a box, a step of the dark line's full breadth in the white of the cut, a tail's length behind the
+  hound. one thing reads as another: at 300 percent I read the pieces as the rim coming back behind the body,
+  not as a bar; at true size, in the strip of MARKS 108, the lower one reads for two steps as a short dark bar
+  under the hound's tail. flicker or pop: none in these steps (px that are edge for one step alone at steps 8, 9, 10: 2, 3, 1; the last
+  step has no step after it).
+
+MEASURED on this tree (the rev before this report; one proof and this report since).
+- The quick LIST of the marks, alone and niced, nothing beside it: 189 files, 3295 passed / 0 failed / 0 skipped,
+  214.2 s. tsc 0, alone. Build 0, alone.
+- The whole `npm test` is NOT RUN. Stored rides NOT PLAYED. No film. No real GPU. Free space 8.3 GB.
+
+TAKES: 0 made, 0 kept.
+
+NOT DONE (new rows; the lists of MARKS 108 and 107 stand under it).
+- The same row with every one of 24 bodies in the window (no window of the game holds the band).
+- The row with health marks on the bodies, with two marks at once, on a real GPU.
+- A test that holds the count with one fading box an end (the shape is not built).
+
+
+
+## MARKS 108: A CROWD WALKING ACROSS A RIM, STEP BY STEP (THE STRIP OWED), THE ONE LINE ON THE MESH, AND THE WORST RIM IN PARTS (Dec 7, 2026; written 4:46 AM MT, clock read)
+
+The lead's mail of 4:25 AM MT (MARKS 107 08dbfbb7 TAKEN): "OWED WITH YOUR NEXT SHA, for my look, because a still
+cannot show it: one strip of 12 steps of the clock of the game, true size, computer and upright phone, of a crowd
+WALKING across a rim, with the count of the pixels of the edge that change from one step to the next (the measure
+of rule 10 of 029), so I can see whether the short pieces of dark edge between two bodies flicker as the boxes
+move." And: "if your mesh can carry the strength at each corner, ONE part whose strength runs from full to nothing
+is fewer parts than three steps ...; say in one line whether it can". And: "on the worst rim of the game (name it:
+the largest mark with the cap of bodies standing on it) count the parts and the indices with and without the fade
+and send the row; I rule on that row."
+
+Branch `agent/world-marks-edge-walk`, begun on the handed 08dbfbb7 (MARKS 107), which is not rewritten. Origin
+main stood at 82bb6099 (T55) when this was written; main is not merged in. No code of the game is changed in this
+sha: dev files, one test file, two proofs, this report.
+
+WHAT IT HOLDS, a rev a thing.
+- 3003e5fd4 dev: `dev/edge-lay.ts`, the word `walk` (a step): three plain hounds walk across the outline of the
+  hound's live disk at the data's walking speed (`speed_walk` times `knight_ride_speed_L_s`, by name, a step of
+  `sim_step_hz`), crossing it at the middle of twelve steps; the cut of the Greatsword lies over them, its look
+  held at one step of its own time, so that what changes from a step to the next is the bodies and the lines
+  alone. `dev/edges-game.ts`: the page's views of the game's own edges' listing, `off` (the item not laid) and
+  `whole` (laid with nobody's box). `dev/edge-still.mjs --walk N`: three stills a step. `dev/edge-walk-strip.py`:
+  the strip.
+- 07d642c6c `tests/world/marks/edge-fade-worst.test.ts`, 8 clauses: the worst rim in parts, held part for part.
+- this rev: the two strips under assets-src/marks/proof/, and this report.
+
+THE STRIPS (both HAND-SET by dev/edge-lay.ts and HELD: the window does not move). 144 stills (2 floors, 2 windows,
+12 steps, each as built, `off` and `whole`), drawn in software (SwiftShader): the GPU is UNKNOWN.
+- `Dusk Knight - edge lines as a crowd walks across the rim step by step computer HELD - 3786x1310.png`
+- `Dusk Knight - edge lines as a crowd walks across the rim step by step upright phone HELD - 4554x1470.png`
+Each floor two rows, a column a step: above the picture as built at true size; under it THE EDGE read from the
+drawn pictures (every pixel in which the picture as built differs from the same step with the edges' listing not
+laid), black where it stood at the step before, red where it came, blue where it went.
+
+MEASURED by the script before it wrote each strip (it stops if two neighbouring steps are one picture or a step
+has no edge): all twelve steps differ, each has an edge. Both floors gave the same counts of the edge.
+- computer (106.7 px to one L, a cell of 307x239 px): the edge holds 124 to 885 px a step; from a step to the
+  next 138 113 101 95 83 79 87 127 178 131 316 of them change; pieces a step 9 8 7 6 5 5 6 6 7 6 6 4, of them 40
+  px or fewer 5 5 6 4 3 3 4 4 4 3 3 2; px that are edge for ONE step alone (steps 1 to 10): 0 1 46 11 19 9 1 2 3
+  1; px bare for one step alone: 0 51 9 0 0 8 6 0 2 1.
+- upright phone (a cell of 371x289 px): 173 to 1298 px a step; 214 164 167 128 123 129 124 196 232 210 471
+  change; pieces 16 15 13 13 11 11 13 13 13 13 12 10, short 12 11 10 11 9 9 11 10 10 10 9 8; edge for one step
+  alone: 0 0 68 14 36 20 2 1 1 1; bare for one step alone: 0 75 16 0 1 10 9 1 1 1.
+- The edge shows in these counts only where a weapon's look lies under it (elsewhere the edges' listing lies part
+  for part on the mark's own lines and no pixel differs), so the counts are of the stretch under the cut's look.
+- The column "the edge uncut" of the strip's head (15 to 190 px a step on the computer) is no still reference: the
+  uncut lines show over the bodies, and the bodies move.
+
+WHAT THE STRIP SHOWS, AND WHY (looked at by me at 100 percent, both windows, both floors).
+- The pieces of dark edge between two bodies SLIDE: an end moves with its body's box, three to four px a step, and
+  a piece shrinks to nothing over three to five steps and grows again behind the body. No piece comes whole and
+  goes whole.
+- ONE POP, and its cause is read (STATED from FACTS.json of the stills, the view's own boxes): at step 3 the box of
+  the middle hound is another box (its top 640.6 px at step 2, 643.9 at step 3, 641.0 at step 4, its right side
+  917.3, 913.6, 911.5; its height 59.7, 52.7, 51.9), because the hound's walking picture changes its frame there
+  and the box is the picture's. The top of the box steps 3 px back against the walk for one step: a sliver of
+  about 46 px (computer) and 68 px (phone) of dark edge is there for that one step, and 51 and 75 px are bare
+  for the one step before. The same happens at each change of a walking picture's frame (steps 4 to 6 hold 9 to
+  19 px and 14 to 36 px of it).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md).
+- flicker or pop: the sliver above, where a body's walking picture changes its frame. At true size it is a block of about 3 by 15 px under a white cut; I could not tell it in the row of
+  stills without the row under it. A film would say whether an eye catches it; none is made (no film is
+  committed, and no ride without the lead's word).
+- visible seam or edge: a piece between two bodies ends on the straight side of a box and not on the body's
+  outline (step 0, the dark block in the white of the cut, a body's breadth from the hound). This is the fault the
+  lead named as staying ("the dark edge ends in the open beside a body").
+- one thing reads as another: at steps 9 to 11 the piece that grows behind a hound reads for a moment as a dark
+  bar the hound drags, until it joins the line.
+- A thing seen and not a fault of the lines: at step 11 the edge shows as a thin line through a hound's shadow on
+  the rim (the shadow darkens the mark's own line; the edges' listing lies above it and is not darkened; a shadow
+  is in no list of boxes).
+PICK: nothing is cured here, and my pick is to leave it until a film of the game says an eye catches it. The box
+that steps is the view's (`coverBox`, the box of the picture's frame), so a cure at its root is the scene's: one
+box for a walking body that holds across its frames. Not asked, not built.
+
+THE ONE LINE ON THE MESH. NO, as the door stands (STATED, read): `WorldSink.add` hands one colour and one strength
+a part (src/contracts/world.ts l.933), the view lays a part as one Graphics with one `tint` and one `alpha`
+(src/scenes/level/view.ts l.1192 to l.1193), and the unit shapes are flat white. It could with ONE new unit shape
+of the scene's (a box whose strength runs from full to nothing along its length): then one part a line a cut end,
+its end square to the line; on the fade's 0.27 L of a rim of 1.77 L a straight box stands about 0.005 L off the
+arc. That is a door of the scene's and a row of kit/REQUESTS.md (the lead's pen). Not asked, not built.
+
+THE WORST RIM, IN PARTS (MEASURED by tests/world/marks/edge-fade-worst.test.ts, which holds each count part for
+part). A part is one shape handed to the sink, and the view lays each as one Graphics (view.ts l.1186 to l.1193).
+- PICK, the mark: the tell of the Quake Stomp, kit card B3 (src/data/kit-cards.json, B3, Tell: "the band from 1 L
+  out to the ring wall ... with one gap 70 degrees wide"; Strike `to_L` 6). Its outer arc alone (about 33 L with
+  the outset) is longer than the whole outline of the next, the Skylord's lane of 12 L (S1, about 31 L with the
+  outset; both by my arithmetic, STATED). The lords' cards
+  (boss-cards.json, attack-cards.json) were searched by their words for a length in L and name none longer: that
+  search is STATED, no test holds it.
+- PICK, the cap: the settings' six by name. PICK, standing on it, two ways: along the outer outline (each body
+  across both lines), and over the band (six rows from the inner outline to the outer). A body's box is the
+  test's own (0.5 by 0.7 L); no health mark is counted.
+
+| bodies | where | whole lines | cut square | cut with the fade |
+|---|---|---|---|---|
+| nobody | | 16 | 16 | 16 |
+| 150 (cap_phone) | along the outer outline | | 62 | 346 |
+| 150 (cap_phone) | over the band | | 1020 | 2268 |
+| 220 (cap_ipad, cap_event_phone) | along | | 58 | 300 |
+| 220 | over the band | | 104 | 1063 |
+| 300 (cap_computer, cap_event_ipad) | along | | 58 | 302 |
+| 300 | over the band | | 128 | 1137 |
+| 450 (cap_event_computer) | along | | 62 | 356 |
+| 450 | over the band | | 108 | 1328 |
+| 24, THE DEAREST of every count from 1 to 450 along the outer outline | along | | 1030 | 3926 |
+
+- What the row says: a cap of bodies shoulder to shoulder closes the line and is CHEAP (the boxes join and little
+  line is left); the dear case is two dozen bodies spaced along the rim, each cutting its own piece: about 43
+  parts a body with the square cut and about 164 with the fade, on ONE mark. With the fade the lines of that one
+  mark are 3,926 Graphics of the view, where the whole lines are 16.
+- Why a cut is dear at all (STATED, read in paint.ts and box-fade.ts): a line that is an arc cannot be cut by a
+  box in unit shapes, so near a box the arc is laid as short straight pieces; the fade lays that stretch once more
+  a step.
+- THE INDICES of this row are NOT COUNTED: the dev page has no lay of the Quake's band with a crowd on it and no
+  view of the square cut. Both are dev work of mine and are my next row.
+- The dearest clause runs 9.6 s alone and niced under its limit of READ_LIMIT_MS (60,000 ms).
+
+MEASURED on this tree (the rev before this report; dev files, one test, two proofs and this report since).
+- The quick LIST of the marks (tests/world/marks, the scene's and the sim's tests that read the marks or a dev
+  page, tests/no-clock.test.ts, tests/engine-math.test.ts), alone and niced, nothing beside it: 189 files, 3295
+  passed / 0 failed / 0 skipped, 225.5 s.
+- tsc 0, alone. Build 0, alone.
+- The whole `npm test` is NOT RUN (the lead's rule of Dec 6, 3:36 AM MT). No ride was recorded or played: stored
+  rides NOT PLAYED. No film. No real GPU.
+- Free space 8.3 GB.
+
+TAKES: 0 made, 0 kept.
+
+NOT DONE (new rows; the list of MARKS 107 stands under it).
+- The indices of the worst rim with and without the fade (above).
+- A film or a strip of the GAME ITSELF of a crowd crossing a rim (no ride without the lead's word).
+- The pop where a walking picture changes its frame: named, not cured.
+- The same strip on a lane, a cone, a ring; with elite bodies and their health marks walking.
+
+
+
+## MARKS 107: THE FADE AT A CUT END OF A MARK'S EDGE LINES, AND THE LIST OF BOXES (EVERY BODY, EVERY HEALTH MARK), ONE SHA OVER THE SCENE'S 2fce0e33 (Dec 7, 2026; written 4:04 AM MT, clock read)
+
+The lead's order of 3:12 AM MT, two rows for the round after: "(1) THE FADE: where a line of a mark is cut at a
+box (the knight, the maker) it ends square today, a stump. The cut ends in a fade over a short length, the length
+named where your other lengths are named ... red first, with one sheet ... (2) THE LIST OF BOXES: both lines are
+to be left out of the box of EVERY body laid in the picture and of every health mark ... your cut then reads a
+list of boxes where it reads two today, each end with the fade of (1). ... Say the cost in parts at each cut and
+in a crowd. ONE sha at the end, over the main that lands."
+
+Branch `agent/world-marks-edge-fade`, begun over MARKS 106 bf0bb8a8, then over the scene builder's
+2fce0e337c5d42e6568a8b815d0a05f39b7b1a8c (fetched by its full sha with 9.6 GB free; merged with no conflict; no
+file of the marks was in the merge). Origin main stood at 82bb6099 (T55) when this was written: T56 had not
+landed, so this sha is NOT over the main that lands; a merge of that main is a new sha, made on the lead's word.
+
+WHAT IT HOLDS, a rev a thing.
+- d9d3246e8 RED of row (1): `tests/world/marks/edge-fade.test.ts`, MEASURED 21 failed / 2 passed; numbers.ts,
+  the PICK `EDGE_FADE`.
+- fc2ae9bf2 CURE of row (1): `src/world/marks/box-fade.ts` (the layings of a line near a list of boxes: the whole
+  line beyond the fade's length, then one laying a step at that step's strength, nothing in a box); paint.ts,
+  edgesOf lays by it. One clause of edges.test.ts changed and said in the commit (cut pieces at the whole
+  strength OR a step's).
+- feb1d4b87 the cost in parts held by a test (`tests/world/marks/edge-fade-cost.test.ts`, 14 clauses); paint.ts,
+  `edgesLess(it, sink, boxes, steps)`, the lines less a list of any length.
+- 8b0846212 the dev lay `edge`, its stills and its sheet (HAND-SET, HELD).
+- cea4a513f the merge of the scene's 2fce0e33 (the view answers `coverBox`).
+- 0d4d29bb7 and 18ffe9076 RED of row (2): eleven clauses more in edge-fade.test.ts, MEASURED 10 failed / 23
+  passed, and the eleventh alone 1 failed.
+- e052a7db9 CURE of row (2): edgesOf walks `sink.coverBox` from 0 to the first null, each answer read at once,
+  and lays less every box; a sink with no coverBox lays NOTHING of an item with edges (the contract's sentence).
+- e14125b9f one line of the scene builder's test, LENT by him by name (3:49 AM MT): the sink of
+  tests/scenes/level/mark-edges-painted.test.ts says coverBox.
+- fd6e20a16 the dev lay's crowd, the sheet script's crowd way, and the two sheets under assets-src/marks/proof/.
+- d67092e4c one row of tests/sim/cards/outside-rides.list.ts, LENT by the cards' and chests' builder by name
+  (3:58 AM MT): the dev lay places the rider by hand.
+- this rev: this section.
+
+PICKS (each at its place in the code with its way back; no line of the plan names a fade of a mark's line).
+1. `EDGE_FADE.inLines` 3: the fade's length is three breadths of the two lines together (0.27 L at the plain
+   widths; it grows with the highlighted attacks and with a window that widens the lines). numbers.ts.
+2. `EDGE_FADE.steps` 3, the strengths 3/4, 2/4, 1/4 toward the box: a seam's shape is flat (WorldSink.add: one
+   colour, one strength), so a fade is steps.
+3. WHERE: outside the box alone, measured straight out from the box's sides (its corners stay square).
+4. Within a step the dark edge still reaches under the pale one (darkWide), as in the whole line.
+5. The pale line above the bodies (lineOf, addendum 029) is NOT faded: it ends square at the maker's box as ruled
+   (QUESTION (a) of the mail).
+6. A box of the door whose numbers are no numbers: NOTHING of the item, as either other box.
+7. `EDGE_FADE.mostBoxes` 4096: a door that never says null ends the walk there and NOTHING is laid; a guard, no
+   number of the game.
+8. A box that reaches no line of the mark, grown by the fade's length, is dropped before the cut.
+
+MEASURED (each alone on this machine, niced; nothing beside it).
+- 4:03 AM MT, on the tree of d67092e4c: the marks' list with tests/scenes/level/mark-edges-painted,
+  mark-edges-view and cover-box beside it: 188 files; 3286 passed / 0 failed / 0 skipped; 224.86 s
+  (out/work/marks/run/list-107b.log). tsc 0.
+- 3:58 AM MT, on the tree of fd6e20a16 (no file of src/ moved after it): the build, exit 0.
+- The same list at 3:57 AM MT on fd6e20a16: 3284 passed / 1 failed (outside-rides.test.ts l.155, the dev lay
+  with no row), cured by the lent row.
+- NOT RUN: the whole npm test (the lead's ruling of Dec 6, 3:36 AM MT); the scene's quick list at both views; a
+  ride of the game; a film. Stored rides: NOT PLAYED. Free space 9.2 GB.
+
+THE COST.
+In parts (a part is one shape handed to the sink; a cut piece of a line becomes about eight). The ceilings are
+MEASURED, held by edge-fade-cost.test.ts on six shapes; the ranges are a probe's and STATED
+(out/work/marks/run/edge-fade-cost-probe-kept.txt).
+
+| a mark's two lines | square cut (before), parts | with the fade, parts | ceiling the test holds (square / faded) |
+| --- | --- | --- | --- |
+| no box, or boxes far from every line | 2 to 16 | the same, part for part | equal |
+| one body across the outline | 27 to 52 | 130 to 282 | 80 / 320 |
+| six bodies across it | 82 to 270 | 366 to 1226 | 300 / 1400 |
+| six bodies and their six health marks | 144 to 386 | 406 to 1476 | 430 / 1700 |
+| twelve bodies | 66 to 490 | 210 to 2024 | 560 / 2300 |
+
+So a cut costs about 100 to 230 parts more with the fade than square (about ten parts a line a step a
+crossing), and a crowd of twelve on one mark's rim about 2000 parts, STATED 0.9 to 2.5 ms a mark in node on this
+machine. A box that reaches no line costs four compares and no part.
+On the card, MEASURED by the stills' script (software drawing, the GPU UNKNOWN): 12 draws before and after in
+every still. The fade at the knight's and the maker's box: about 600 indices more (the computer, dark floor:
+9855 to 10461). The list of boxes with six elite hounds and their health marks on the rim (14 boxes in the
+view's list): 177 to 225 indices more than the two boxes with the fade (the computer, dark floor: 12405 to
+12582; the upright phone: 12300 to 12525).
+
+THE TWO SHEETS (both HELD, both HAND-SET by dev/edge-lay.ts, both proved by the script before it wrote: a pair
+with no pixel changed stops it).
+- "Dusk Knight - edge lines at the knights and the makers box before and after the fade HELD - 2676x2256.png":
+  BEFORE paint.ts of bf0bb8a8, AFTER the tree of 8b084621 (the fade; before the list). MEASURED: the computer,
+  pale and dark alike, 467 px changed in the knight's cell, 485 in the maker's, 698 in the whole still, the
+  farthest 43.0 px (0.403 L) from the nearer box; the upright phone 667 / 693 / 1014, the farthest 52.3 px
+  (0.407 L). The farthest lies beyond the fade's 0.27 L because the slices of a line the cut meets beyond it
+  are laid again as straight pieces (STATED).
+- "Dusk Knight - edge lines over a crowd and its health marks before and after the list of boxes HELD -
+  3412x2786.png": BEFORE paint.ts of 8b084621 on the last tree, AFTER the last tree. MEASURED: the computer 804
+  and 777 px changed in the two cells, 4098 in the whole still, the farthest 30.2 px (0.284 L) from the nearest
+  box; the upright phone 1183 / 1144 / 5929, the farthest 39.8 px (0.310 L).
+I looked at both at 100 percent of the sheet (its cells at 300 percent and at true size).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md).
+- Visible seam or edge: at 300 percent the three steps of the fade read as three blocks, not as one soft end;
+  at true size they read as a short soft end.
+- One thing reads as another: where foes stand shoulder to shoulder on a rim, the rim over them is the pale line
+  alone (the other listing's, addendum 029) and the dark edge shows only on the floor between them, so the rim
+  reads thinner along a crowd than beside it.
+- Visible seam or edge: a box is a rectangle about a picture, wider than the body in it, so the dark edge ends
+  in the open beside a body and not at its outline.
+- Does not match the approved picture: no approved picture shows a fade of a mark's line.
+- The weapon's look in both sheets is one cut of the Greatsword laid by hand; no other weapon was looked at.
+
+NOT DONE.
+- The fade and the list in the game itself: a still or a film of a ride (the sheets are a dev lay's).
+- The fade on a lane, a cone, a ring and a holed mark looked at on a sheet (the tests hold them; no eye did).
+- The fade of the pale line above the bodies (lineOf).
+- The cheaper build of the fade (a step laid as whole shapes along the line, one part a step, its ends square
+  to the line and not to the box).
+- A crowd denser than six on one rim on the card, and the cost in a real GPU.
+- This sha over the main that lands (T56 had not landed).
+- All rows of MARKS 106's list stand.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026; 5,674 working minutes at 4:04 AM MT, Dec 7.
+
+
+## MARKS 106: THE BRIAR SNAG'S FADE CURED TWICE AND WIRED, ONE SHA OVER THE SCENE'S c97c7aa1; BEFORE AND AFTER ON ONE SHEET (Dec 7, 2026; written 2:55 AM MT, clock read)
+
+The lead's ruling of 2:33 AM MT on MARKS 105: the three keys read as a fade and the plan line is held; "YOUR TWO
+OWN FAULTS ARE RIGHT, cure both in the laying: (1) the pieces shrink IN PLACE, each on the radius it stood at, so
+the ring does not read as drawing in on the knight; (2) key 3 flat and dull, no pale core, so the scraps do not
+read as small gems or pickups. Picks (a) to (d) stand. ... lay it again and wire it as ONE sha over the scenes
+c97c7aa1 (the head that holds MARKS 103 and O1898), red first, before and after on one sheet at true size, the
+computer and the upright phone; for the round after."
+
+Branch `agent/world-marks-snag-fade-wired`, over the scene builder's c97c7aa18a990f8d47bdd5030c63e1ed2dbf8ecb
+(fetched by its full sha with 9.7 GB free).
+
+WHAT IT HOLDS, a rev a thing.
+- f3435ea4e the merge of MARKS 105 0a589105 over c97c7aa1; two conflicts closed by hand, both in my own files
+  (one import line of paint.ts; this report).
+- 3d7cd2897 RED: `tests/world/marks/fade-keys.test.ts`, 11 clauses, MEASURED 4 failed, 7 passed.
+- CURE 1 (in place): a key of `FADE` carries no radius of its own; `fadeKey` lays every piece's middle on the
+  live line's. MEASURED 3 failed, 8 passed. One line of another clause changed with it and is said in the
+  commit: "inside the footprint" became "no further out than the live cue" (the live cue's own boxes reach
+  0.4516 L on a radius of 0.45 L).
+- CURE 2 (flat and dull): a key says whether it keeps its pale core; the last does not. MEASURED 1 failed, 10 passed.
+- WIRED: `FADE.inGame` is true. MEASURED fade-keys.test.ts and the scene's snag-fade.test.ts, 18 passed.
+- 1f89f44dc the dev lay's wired way, `snag-still.mjs --ticks --wired`, `snag-sheet.py pair`.
+- this rev: the two sheets under `assets-src/marks/proof/` and this section.
+
+PICK (1, new; at `FADE`, src/world/marks/numbers.ts): the dull colour of the last key is the cue's own dark edge
+colour, at full strength as every key; no colour is added (the lead: "flat and dull, no pale core"). The four
+picks of MARKS 105 stand as ruled.
+
+MEASURED (each alone on this machine, niced, on the tree of 1f89f44dc; this rev adds two pictures and this file).
+- The marks list with the scene's tests/scenes/level/snag-fade.test.ts beside it: 181 files; 3205 passed /
+  0 failed / 0 skipped; 141.77 s (out/work/marks/run/fade-wired-list.log).
+- tests/scenes/level whole, because the wiring changes what the game's row lays: 196 files; 993 passed /
+  0 failed / 3 skipped (the skips are the scene's own); 465.17 s (fade-wired-scenes.log).
+- tsc --noEmit: exit 0, no line. npm run build: exit 0.
+- The sheets, by the script on the drawn pictures before it wrote (snag-sheet.py pair), a window each:
+  every two cells of a row differ and each key differs before and after (46 pairs a window); each AFTER key,
+  drawn with NOTHING handed (the scene's own listing, the game's own row), is equal px for px to the same tick
+  handed by hand, and the first tick after the fade to the bare floor; the paint falls from state to state
+  (computer 2844, 2155, 1144, 432; upright phone 4143, 3139, 1656, 643); IN PLACE: the nearest changed px to
+  the snag's middle, in its radius, live 0.60, keys 0.60, 0.67, 0.67 (before the cure 0.46, 0.51, 0.48); the
+  farthest 1.01, 1.00, 0.94, 0.92 (before 0.86, 0.78, 0.73); DULL: the last key holds 0 px of the cue's pale
+  colour (before 77 on the computer, 114 on the upright phone). The count is of an exact colour, read from
+  the live still (the two most frequent colours of its changed px: #30343c and #dedfdd).
+- Free space 9.3 GB.
+
+HELD, and why: no Briar Snag stands in a land that can be played (no pack of land 2 stands under
+public/assets), so the sheet is a dev page: the snag is laid by hand by the fields the land rule lays it by, on
+land 1's floor, and taken off the state by hand as the rules take it off. From there nothing is handed: the
+scene lists the fade and the game's row lays it. Drawn in software (SwiftShader); the GPU is UNKNOWN.
+
+NOT RUN: the whole npm test (the lead, 3:36 AM MT Dec 6). Stored rides: NOT PLAYED. No film.
+
+WHAT A FRESH EYE WOULD FAULT ON THE AFTER ROWS (looked at: the computer sheet whole at about 41 percent; the
+upright phone's AFTER row on the darkest place at 100 percent of the sheet, its cells at 300 and at true size).
+- Motion that stutters: key 1 is the live cue less an eighth at each tip and nothing else; at true size the
+  first 0.10 s of the fade can read as no change, so the fade reads as two steps and not three. UNKNOWN on a still.
+- One thing reads as another: the last key's flat dark lozenges can read as small holes or shadows on the
+  ground; on the darkest floor they are near the floor's own dark and hard to see (which a harmless end may be).
+- Flat or plastic material: hard flat shapes on a painted floor, as the live cue is.
+- Does not match the approved picture: UNKNOWN, there is none of this fade.
+
+A CORRECTION OF MARKS 105's MAIL (said to the lead and to the scene builder at 2:13 AM MT): the row I named
+there, "the edges laid whole where no box reaches the line", was withdrawn: STATED (a probe over MARKS 103, in
+no sha) the edges' listing lays the same count of parts with the knight's box far off or small at the middle
+as with no box (a ring 4, a ring with its gap 16, a disk 2, a cone 12, a lane with square ends 16, with round
+ends 8). The parts the scene builder counted are the two lines laid once more, as the ruling orders.
+
+NOT DONE: the Hex-Cross Root Glyph's fade (game-plan/ENEMIES-elites.md l.143; the scene lists it on in no
+head); a strip or a film of the game through a snag's fade (no land with a snag can be played); the same on
+land 2's floor; the edge sheets of MARKS 104 remade on c97c7aa1.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
+
+
+## MARKS 105: O1883, THE THREE KEYS OF THE BRIAR SNAG'S HARMLESS FADE, HELD SHEETS, NOTHING WIRED (Dec 7, 2026; written 2:10 AM MT, clock read)
+
+The row: the mapper's O1883 (11:37 PM MT Dec 6: "the snag's harmless fade is drawn, not ruled; you draw the three
+fade keys"), built as the lead ordered marks on Dec 5, 3:56 AM MT: red first, on a dev lay that hands the word by
+hand, a sheet to the lead first, wired after his look. Branch `agent/world-marks-snag-fade`, over main
+82bb60995024b81c7349015be89c2c66b506280a (round T55).
+
+WHAT IT HOLDS, a rev a thing.
+- 080295a1a RED: `tests/world/marks/fade-keys.test.ts`, MEASURED 9 failed of 9.
+- 13f2392c0 the painter: `FADE` in `src/world/marks/numbers.ts`; `fadeKeyOf`, `fadeByHand` and `fadeKey` in
+  `src/world/marks/paint.ts`; a tenth clause of the test (no piece of a key is a block), red on the first numbers
+  (1 failed, 9 passed), green on these: MEASURED 10 passed of 10.
+- 180fa775f the dev lay: `src/world/marks/dev/snag-lay.ts`, `snag-hand.ts`, `snag-still.mjs`, `snag-sheet.py`;
+  `dev/pack.ts` and `dev/pack-state.ts` learn the lay `snag` and the fade handed by hand.
+- this rev: the two sheets under `assets-src/marks/proof/` and this section.
+
+NOTHING IS WIRED. `FADE.inGame` is false: the game's row lays a patch in its fade as it stood live. On main
+nothing hands `keptUntil` to a patch; the scene builder's O1898 (his head c97c7aa18a990f8d47bdd5030c63e1ed2dbf8ecb,
+read by gh api, not merged here) does, with `endAt` the rules' end tick and `keptUntil` the first tick listed no
+more. The flip of the one flag waits on the lead's look and rides with O1898, never before it.
+
+THE LOOK (PICKS, mine until ruled; each marked at `FADE` in numbers.ts).
+- Three keys, each worn a third of the fade, a step and no tween (game-plan/ENEMIES-behaviours.md l.543 "0.30 s
+  harmless fade; tips unhook, fold and become flat leaf scraps", l.544 "3 / 1 / 3 overlay keys"). The count is
+  read from the data card by the test, the fade's length from the item's own two ticks.
+- Key 1, tips unhook: each arc has let go of the rim and lost a quarter of its length. Key 2, fold: shorter,
+  its line two thirds as broad. Key 3, flat leaf scraps: a slender lozenge along the circle, its line half as broad.
+- Full strength on every key: the fade is told by shape, as every neutral cue (no strength under 1).
+- Only a neutral patch on a whole circle with the plain broken rim fades by keys; every other shape is as it was.
+- A snag dropped before its end gets no fade: the scene's pick (O1898), followed.
+
+MEASURED (alone on this machine, niced, on the tree of 180fa775f; this rev adds two pictures and this file).
+- The marks list (tests/world/marks and the eight files beside it, with tests/engine-math.test.ts and
+  tests/no-clock.test.ts): 174 files; 3007 passed / 0 failed / 0 skipped; 134.37 s. Log out/work/marks/run/fade-list.log.
+- tsc --noEmit: exit 0, no line. npm run build: exit 0.
+- The sheets, by the script before it wrote (snag-sheet.py, refuse_equal): every two cells of a row differ, 20
+  pairs a window; the px that are not the bare floor's fall from state to state: computer 2844, 2153, 1147, 441;
+  upright phone 4143, 3145, 1656, 629. The farthest changed px lies at 1.01, 0.86, 0.78, 0.73 of the snag's radius.
+- Free space 9.5 GB.
+
+NOT RUN: the whole npm test (the lead, 3:36 AM MT Dec 6). Stored rides: NOT PLAYED. No film. The game itself: the
+sheets are HELD, a dev page with the fade handed by hand, drawn in software (SwiftShader); the GPU is UNKNOWN.
+
+WHAT A FRESH EYE WOULD FAULT (looked at: the computer sheet whole at about 55 percent, its cells so at about 165
+percent; the upright phone's first three cells at 300 percent and their true-size cells at 100 percent).
+- One thing reads as another: over the three keys the pieces also stand a little nearer the middle (1.01 to 0.73
+  of the radius), so at true size the fade can read as the ring drawing in and not as briars letting go.
+- One thing reads as another: key 3's lozenges read as small gems or arrowheads more than as leaf scraps; at
+  true size on the computer each is some 6 px long, three dark specks.
+- Flat or plastic material: hard two-colour shapes on a painted floor, as the live cue is; nothing of a briar in them.
+- Does not match the approved picture: UNKNOWN, there is no approved picture of this fade; the floor is land 1's
+  (no pack of land 2, the snag's land, stands under public/assets).
+- Flicker or pop, motion that stutters: UNKNOWN on a still; three steps of 0.10 s each are a pop by design.
+
+NOT DONE: the Hex-Cross Root Glyph's fade (game-plan/ENEMIES-elites.md l.143; the scene lists it on in no head);
+a strip of the game through a snag's fade (waits on O1898 in a head and on the flag); the same on land 2's floor.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
+
+## MARKS 103: THE CURE OF MY FIVE TEST FILES THAT THE SCENE'S FLIP OF THE EDGES SHOWED RED: A FILTER WHERE THE ROWS ARE COUNTED, TESTS ALONE, NO PAINTER TOUCHED (Dec 7, 2026; written 1:14 AM MT, clock read)
+
+The scene builder's mail of 1:08 AM MT: his flip of MARK_EDGES_LISTED stands on
+6f15268ce6fbb39a4208d8197a5517712f691e4b (agent/scene-t55; over MARKS 101 6fd18d0c and over main
+82bb60995024b81c7349015be89c2c66b506280a, T55 landed), not handed to the lead yet "for one cause that is
+yours": five files of tests/world/marks are red on it. He asked the cure over 6f15268c and my full sha, to
+merge it under and hand ONE sha (the lead's order of Dec 6, 11:22 PM MT: "his flip and your painter ride ONE
+round, neither alone"). So this sha stands over a sha of the scene's that the lead does not hold yet: said
+in the mail.
+
+Branch `agent/world-marks-edges-cure`, one commit over 6f15268c (fetched by its full sha, 14 GB free).
+
+THE CAUSE. Each of the five makes `new SceneModel()` and counts the model's rows of a hazard. With the
+switch on, the model lists every mark that hurts once more as its `edges` (src/scenes/level/kinds.ts,
+DrawItem.edges), so a count of one finds two.
+
+THE RED THAT STANDS (red first; MEASURED on 6f15268c untouched, the five files alone, niced, 1:09 AM MT; log
+out/work/marks/run/cure-red.log): 5 files failed; 44 failed, 20 passed, 0 skipped (64). By file: box-row 36,
+cross-swoop 3, sweep-beam-wired 3, teeth-wired 1, tick-cover 1. The same counts as the scene builder's.
+
+THE CURE, MY PICK of his two: the filter `it.edges !== true` where the rows are counted, not
+`model.markEdges = false`. Why: the five then read the game's own listing with the switch ON, as the player
+gets it, and say by name what they leave out; a model switched off would test a listing the game no longer
+makes. What the edges themselves paint is held by tests/world/marks/edges.test.ts (MARKS 100) and by the
+scene's tests/scenes/level/mark-edges-painted.test.ts.
+ - tests/world/marks/box-row.test.ts: the filter of `rows` (one row of a hazard on the ground).
+ - tests/world/marks/cross-swoop.test.ts: the filter in `lanes()`.
+ - tests/world/marks/teeth-wired.test.ts: the filter of `items`.
+ - tests/world/marks/sweep-beam-wired.test.ts: the filter of `items` (the ground's one row at each alpha).
+ - tests/world/marks/tick-cover.test.ts: the helper `twice` took the edges' listing for the pale line above
+   the bodies, since that row says `line` too: it now asks `line === true && edges !== true`; the RED
+   CONTROL filters the edges out and stands on the mark and its pale line, `[false, true]`, as before.
+No file of src/ is touched: `src/world/marks/dev/tick-cover.ts` counts `item.line !== true`, and an edges
+row says `line`, so the dev measure already left it out (read, not changed).
+
+MEASURED on the cured tree, each alone and niced, nothing beside it:
+ - the five files: 5 passed; 64 passed, 0 failed, 0 skipped (1:10 AM MT; cure-green.log).
+ - the quick list (tests/world/marks and the others of my list, with tests/no-clock.test.ts and
+   tests/engine-math.test.ts): 179 files passed; 3,186 passed, 0 failed, 0 skipped; 167.15 s (1:10 to
+   1:13 AM MT; cure-list.log).
+ - tsc --noEmit: clean (1:13 AM MT). npm run build: built (1:14 AM MT).
+NOT RUN: the whole npm test (the lead's order of Dec 6, 3:36 AM MT); the scene builder's quick list of 508
+files (his); no browser, no film, no still. Stored rides: NOT PLAYED. Takes: 0 made, 0 kept. Free: 14 GB.
+
+THE LEAD'S ASK of 1:13 AM MT (the edge and the line over the LOOKS of the listed weapons, the fill under;
+row O1895): nothing of MARKS 101 stands against it. The painter lays an item that says `edges` as the dark
+outer and the pale inner line alone, no fill and no front, wherever the scene lists it: the order is the
+list's. Two things it does that the scene builder must know when he asks me for the edge and the line there:
+the lines are left out inside the maker's box and the knight's box (the order of Dec 6, 10:03 PM MT), so a
+weapon's look that stands inside the knight's box gets no line over it; and where the sink has no riderBox,
+nothing of an edges item is laid (the contract builder's word of Dec 6, 11:13 PM MT).
+
+NOT DONE (carried): `--expect none` of edges-game-sheet.py on the flip, the acceptance strip (a Greatsword
+cut over V1's fan, the lines equal with and without the weapon) and the lead's sheet (a boss's mark and a
+lord's mark after the hit, computer and upright phone, the game itself): they wait until the lead has the
+joined sha (the scene builder: "Film only when the lead has the sha"). The boxes of the drawn picture: the
+view's doors LevelView.riderBox(), laidBox(id), shake() stand; window.game is the app's, so where my probe
+cannot hold the view the boxes are laid by hand and the sheet says HELD-BY-HAND. The rest of the list as in
+MARKS 101 and MARKS 102.
+
+Start 2:32 AM MT Dec 3. Working minutes: 5,504 at 1:14 AM MT Dec 7.
+
+
+## MARKS 101: THE SECOND T55 HEAD UNDER MARKS 95 AND UNDER THE MARKS' EDGES: TWO MERGES THAT CLOSED BY THEMSELVES, EACH MEASURED ON ITS OWN TREE, ALL GREEN (Dec 6, 2026; written 11:40 PM MT, clock read)
+
+The lead's order of 11:33 PM MT: "where your sha holds 9909ab68 merged under, merge the second head under
+in its place at your next hand-in, ONE sha"; and of 11:08 PM MT: "lay MARKS 95 over it and tell me whether
+the merge stands." The second head: trial/t55 657fe2408c68602f7e04ca25c07482bc87446e52 (tree 8af647f6, as
+he named it; fetched by its full sha, 14 GB free).
+
+TWO MERGES, so that the spent look can ride without the edges if the scene's flip is not in the same round
+(the lead, 11:22 PM MT: "his flip and your painter ride ONE round, neither alone"):
+A. 41deb6612244d169e0a0d8ff53a529c2a2c300f7 on `agent/world-marks-spent-wired`: MARKS 95 ef5cc1fc with
+   657fe240 merged under. THE MERGE STANDS: it closed by itself and touches NO file of my piece; the six
+   paths it brings are the six the lead named (judged/README.md, judged/la1-10-all-seed-20261203-ipad.json,
+   pipeline/PICTURE-MEMORY.page.json, pipeline/PICTURE-MEMORY.tsv, tests/sim/cards/outside-rides.list.ts,
+   work/reports/sandbox_prober.md). No report rev on it: its report is this section.
+B. 47c1d37122f06454f044279347df26d459da4e7a on `agent/world-marks-edges`: MARKS 100 ce1821a9 with A merged
+   under (one merge of the second head for both). It closed by itself and touches no file of my piece.
+   Over it this section alone.
+
+MEASURED (each alone on this machine, niced, nothing beside it):
+- A 41deb661: THE LIST 11:33:44 to 11:36:02 PM MT: 175 files; 3,028 passed, 0 failed, 0 skipped; 135.62 s.
+  tsc to 11:36:12 PM, exit 0. The build to 11:36:26 PM, exit 0.
+- B 47c1d371: THE LIST 11:36:38 to 11:39:01 PM MT: 179 files; 3,186 passed, 0 failed, 0 skipped; 141.39 s.
+  tsc to 11:39:11 PM, exit 0. The build to 11:39:26 PM, exit 0.
+- the red of MARKS 95 to 100 (tests/sim/cards/outside-rides.test.ts, the missing row) is cured by the
+  second head: MEASURED green in both lists.
+NOT RUN: the whole npm test (the ruling of 3:36 AM MT); any picture of the game; a real GPU (UNKNOWN).
+
+DOES A STORED RIDE MOVE: by my piece, STATED no, as MARKS 95 and MARKS 100 say; no stored ride was made
+anew by me. The second head itself brings one judged ride recorded anew (the LA1.10 iPad's): not mine.
+
+THE STRIP OF THE EDGES IS NOT FILMED. My pick of 11:32 PM MT (the scene's 3b36797c under mine, his
+switch turned by hand) was said YES by the lead at 11:33 PM MT, and FALLS: the scene builder's mail of
+11:32 PM MT says 3b36797c holds the listing with NO `riderBox` on the sink, and my painter lays NOTHING of
+an edges' item on such a sink (the contract's sentence). I read his tree and it is so: no `riderBox` in
+src/scenes/level/. The local scratch merge (scratch/edges-film) is in no sha handed and is not pushed; no
+file of his was edited. The strip and the sheet wait for his flip, which he names to me by its full sha.
+His answer to my question (STATED by him, not run): the view's lineSink cuts an item with `line` by the
+solids that stood before it in the picture, never by a box; an edges' item goes through it too.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 5,410 at 11:40 PM MT. Free space 14 GB.
+
+NOT DONE (carried): the strip and the sheet of the edges (wait for the scene's flip); the snag's three
+fade keys (OWED O1883, moved to me by the lead's ruling of 11:17 PM MT as the mapper mailed it at 11:37
+PM MT; waits on the scene builder's ending or endAt, O1898); the rim px's ONE green sha; the rows of
+MARKS 99 and MARKS 100.
+
+
+## MARKS 100: THE MARKS' EDGES OVER THE WEAPONS' EFFECTS: THE PAINTER READS `edges`, RED FIRST, OVER MARKS 95 WITH THE CONTRACT'S WORD MERGED UNDER; THE SWITCH IS OFF, NO PICTURE MOVES (Dec 6, 2026; written 11:31 PM MT, clock read)
+
+The lead's row of 10:03 PM MT ("THE MARKS EDGES OVER WEAPON EFFECTS ... of that item paint the dark outer
+and the pale inner line alone, no fill, no front, less the makers box and the knights box (never over the
+rider, never whole over the lords own body). Red first"); the contract builder named the word at 11:13 PM
+MT; the lead said YES to my pick at 11:22 PM MT ("build on it by my word").
+Branch `agent/world-marks-edges`, from MARKS 95's ef5cc1fc (not rewritten). MARKS 96 to 99 are sheets and
+a RED branch that ride in no round: they stand on `agent/world-marks-upright-strip` (f9b863a1) with their
+own sections of this report, and are not under this head.
+
+THE REVS, in order:
+1. 0d644275 the merge of the contract's 6da2950b8c7aaf48bb48eabd4a687a2d3e60b74f (fetched by its full sha,
+   14 GB free). It closed by itself. It touches NO file of src/world/marks/ nor of tests/world/marks/
+   (16 files of src/contracts/, src/sim/contract/, tests/sim/contract/, tests/sim/integration/).
+2. 2a0fa880 RED: tests/world/marks/edges.test.ts, before the painter. MEASURED alone 11:25 PM MT: 123
+   tests, 21 passed, 102 failed, 0 skipped. The 21 that passed hold what must not move (the first listing
+   and the pale line as they were) or are true of nothing laid.
+3. 7af4a59d RED: one clause more in it (one object of the sink for both boxes).
+4. f068564d the painter. MEASURED alone 11:26 PM MT: the file 123 passed, 0 failed, 0 skipped.
+
+WHAT THE PAINTER DOES (src/world/marks/paint.ts):
+- `hazard` reads `edges` BEFORE `line` (the contract's sentence).
+- `edgesOf`: the mark's two edge lines and nothing else: the dark outer edge and the pale inner edge,
+  the last two strokes of the first listing a second time. They are now laid in ONE place (`edgeLines`),
+  which the mark that hurts, the lingering patch, the spent strike and the edges' listing all end in: so
+  the lines over a weapon's shape are the lines under it, by the same code. Cut by the mark's hole, its
+  walls and its share of a cast as the first listing is. No wash, fill, front, fuse, shadow nor notch.
+- NEVER OVER THE RIDER: a sink without `riderBox`, NOTHING of the item; a box, the lines less that box.
+- OFF THE MAKER'S BODY: an item with a `maker` asks `laidBox`, and the lines are laid less that box too.
+- each box is read at once, before the next asking, and not kept (one object for both is held by a test).
+- the rows `warning` and the entry by hand, and the facing blade (facing.ts), lay nothing of an item
+  with `edges`; the row's guard (index.ts) lays no plain rim in the place of an edges' item that threw.
+
+PICKS (5), each marked in paint.ts at `edgesOf` (the contract, src/contracts/world.ts WorldItem.edges and
+WorldSink.riderBox: "null from either: no picture laid there, yours to say"; ENEMIES-lords.md l.31 names
+no such case):
+1. `riderBox()` null (no picture of the knight laid): the lines whole.
+2. a maker and a sink without `laidBox`: NOTHING (the pale line's rule 4, addendum 029); `laidBox` null
+   (the maker gone): the lines whole.
+3. a box whose numbers are no numbers, either one: NOTHING; a box of no width or no height cuts nothing.
+4. THE ACCENT of a strike's first tick is worn as the first listing wears it (the dark edge laid pale,
+   where the flashing is on). This listing lies over the first: a dark edge here would paint the accent
+   out of every picture once the switch is on. A spent strike wears none.
+5. a hole's two sides are an edge of the mark: laid in the strip's thin line as the first listing lays
+   them last, cut by the walls and the two boxes.
+
+WHAT THE TEST HOLDS (tests/world/marks/edges.test.ts, 123 tests; no picture read; six shapes: a ring, a
+ring with its gap, a disk, a cone, a lane with square ends, a lane with round ends):
+- in its tell, in its strike, on the strike's first tick: the parts are the LAST parts of the first
+  listing, part for part, as many as the same mark spent lays (the two lines alone); no wash asked;
+- `edges` before `line`; its pale parts are the pale line's own; spent; the flashing off; the palettes
+  and the attacks highlighted; a patch alone and a patch of a cast;
+- the knight's box: no word, nothing; null, whole; across the lines, nothing of either line inside and
+  the same lines outside (place by place); the mark whole inside, nothing; no-number boxes;
+- the maker's box the same, and both boxes at once;
+- a hole, a ring wall, a hole with the knight's box; a throw of either word; a look with no shape;
+  numbers that are no numbers; the row warning.
+
+MEASURED on f068564d (each alone on this machine, niced, nothing beside it):
+- THE LIST 11:27:09 to 11:29:41 PM MT: 179 files; 3,184 passed, 1 failed, 0 skipped; 151.34 s. The red:
+  tests/sim/cards/outside-rides.test.ts, "a file of the walk that makes a sim outside the players' way
+  ... is listed": the T55 trial head's own (death-white.mjs with no row), NOT MINE, ruled so by the lead
+  at 10:46 PM MT, cured by fe30b362 in the second T55 head. tests/sim/contract/world-mark-edges.test.ts
+  (the contract's 15) is in the list and green.
+- tsc 11:29:46 to 11:29:57 PM MT: exit 0.
+- the build 11:30:01 to 11:30:15 PM MT: exit 0 (dist/ 987 files).
+NOT RUN: the whole npm test (the ruling of 3:36 AM MT); any picture, still or film of the game (the
+scene's switch MARK_EDGES_LISTED is off and its listing is not under this head); a real GPU (UNKNOWN).
+
+DOES A STORED RIDE MOVE: STATED no. No item says `edges` under this head (the scene's listing, his
+3b36797c, is not merged here), so `edgesOf` is never reached; the three painters that lay the two lines
+call the same two strokes as before through `edgeLines`, and every test of the marks that reads those
+parts is green in the list. No stored ride was made anew.
+
+THE ACCEPTANCE IS NOT DONE: "a strip of the game through a Greatsword cut over V1s fan with the switch
+on, the lines equal with and without the weapon", and the lead's sheet of 11:22 PM MT ("one boss mark and
+one lords mark after the hit, computer and upright phone, true size, the game itself"). Both need the
+scene's listing and `riderBox` in view.ts over this head with the switch on: his flip, red first, in a
+sha with this one under it (the lead, 11:22 PM MT).
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 5,401 at 11:31 PM MT. Free space 14 GB.
+
+NOT DONE (carried, no order now): the strip and the sheet above; what the edges look like where the
+knight's box crosses a thin lane (NOT SEEN: no still); the edges of a bent bolt and of a bolt's one
+outline (MARKS 72/82, not in main); the second T55 head under MARKS 95 when it is named; the rim px's ONE
+green sha; and every row of MARKS 99's list on the sheets' branch.
+
+
+## MARKS 95: THE SPENT LOOK OVER THE T55 TRIAL HEAD, ONE SHA; THE THREE STRIPS OF THE GAME ON IT; NO SHELL IS LAID IN A CHAIN (Dec 6, 2026; written 10:42 PM MT, clock read)
+
+The lead's mails of 10:12 PM MT (a dry merge of 7241521b over the cut 83d12456 and the two strips on it; a
+strip of the game of a chain hit on its first mark, "the Giant Gargoyle Hounds Pounce Chain of LA1.2") and of
+10:31 PM MT (the T55 trial head `trial/t55` 9909ab68e4cf39ee658bd6d89d853088275ffc59, tree af3f8ad4: "merge
+this head under it ... run your own list, and mail me ONE sha with: whether the merge touched a file of your
+piece, your measures with their hours, and whether a stored ride moves").
+
+THE SHAS, on `agent/world-marks-spent-wired` (MARKS 94 was 7241521b, handed; nothing of it is rewritten):
+- 362438001aa600340c3fa31530845c7586d3becd: the sheet's script proves a film with no word too (a dev tool).
+- 5f1fb44c6c945de501b6b6a1c05e8d32b30705ec: THE MERGE of the trial head 9909ab68 (fetched by its full sha,
+  14,332 MB free before). No conflict. THE MERGE TOUCHES NO FILE OF MY PIECE (MEASURED: of the 855 paths
+  that differ from 36243800, none under src/world/marks/, tests/world/marks/, assets-src/marks/, nor my
+  report). The scene builder's lent line of tests/world/marks/rim.test.ts (l.120) stands as he wrote it.
+  My piece over the trial head is 9 paths: paint.ts, numbers.ts, spent.test.ts, spent-lords.test.ts,
+  line-join.test.ts, dev/spent-game-sheet.py, two proofs, this report.
+- ec6781bb01dfe6fcda83236c633133d251e5e111: three proofs alone, no code.
+- the sha of this report on top: this file alone.
+
+MEASURED (each alone on this machine, niced, nothing beside it; the whole npm test NOT RUN, by the rule):
+- the marks' list on ec6781bb, 10:39 to 10:41 PM MT: 175 files; 3,026 passed / 1 failed / 0 skipped. THE RED
+  IS THE TRIAL HEAD'S OWN: `tests/sim/cards/outside-rides.test.ts` > "the walk against the one list" > "a file
+  of the walk that makes a sim outside the players' way, or sets a state by hand, is listed":
+  `assets-src/rider/death-white.mjs` (commit 30302ca54, O1801) has no row in
+  tests/sim/cards/outside-rides.list.ts (the list is SIGNS A's). MEASURED on 9909ab68 alone, detached, 10:35
+  PM MT: that file 1 failed / 46 passed. The same red stood on the cut 83d12456 (10:16 PM MT, alone: 1 / 46).
+  The same list on the merge 5f1fb44c, 10:33 to 10:35 PM MT: the same counts, the same red.
+- tsc on 5f1fb44c, 10:36 PM MT: exit 0. The build on 5f1fb44c, 10:36 PM MT: exit 0.
+- THE DRY MERGE over the cut (local, `scratch/spent-t55-dry`, never pushed, no hand-in): list 10:13 to 10:16
+  PM MT 3,026 / 1 / 0 (the same red), tsc 0, build 0.
+- Free space: 14,101 MB at 10:41 PM MT.
+
+WHETHER A STORED RIDE MOVES: NO, STATED by the diff (no file of src/sim, src/data, src/core, src/scenes; a
+painter's two files, tests, a dev tool, proofs). No stored ride was made anew and none was run beyond the
+list above.
+
+THE STRIPS OF THE GAME ON THE MERGED TREE (5f1fb44c; NOT HELD: the game's own camera and shake), each made by
+`src/world/marks/dev/spent-game-sheet.py`, which PROVES before it writes:
+- V1 Gate Sweep through a hit (LA1.10, window wide): 6 stills, neighbours differ by 146,968 to 147,847 px;
+  the first spent step is strike-08 and the health falls on it (100 to 72.568); no step before says spent,
+  every mark from it on says spent. MEASURED.
+- F1 Boreal Sweep through a hit (LA5.10): 11 stills, neighbours differ by 31,658 to 196,666 px; the first
+  spent step is strike-15 and the health falls on it (100 to 60.335). MEASURED.
+- The tiles of both are px for px those of the dry merge over the cut (0 px differ below the notes: MEASURED
+  by a diff of the two sheets). Against MARKS 94's sheets (the scratch join with LORD 65): F1's tiles the
+  same; V1's differ by 178 to 345 px a tile, the glint of two gems and lone px, the mark the same (LOOKED at
+  100%).
+- LOOKED AT: V1's sheet whole at 100% in two halves; F1's whole at 42% and its first two tiles at 100%; the
+  chain's whole at 85% and its middle row at 100%.
+- What a fresh eye would fault (kit/FAULTS.md): F1, empty or unfinished area: from the hit on nothing shows
+  where the beam turns, two lines round bare ground for 30 steps (the shell as ruled; the lord and the
+  ground of LA5 are stand-ins). V1: the blade's white arc crosses the shell's line at strike-12 and -16
+  (one thing over another, no fault of the mark). The chain: three lanes laid over one another read as one
+  slab (one thing reads as another), and at c-035 two lanes that nearly coincide show a doubled lower edge
+  (visible seam or edge); the giant's body passes through the rider (parts pass through each other; not the
+  marks').
+
+THE CHAIN: NO SHELL IS LAID IN A CHAIN OF THE GAME TODAY. The asked picture (the shells of the later lanes
+beside a chain that hits nobody) cannot be made of the game:
+- STATED (a scratch probe of mine, /tmp/g2_hit.mjs, the lords builder's probe with the waiting changed to a
+  giant's `own.attack === 'pounce'`, and a rider that keeps the middle of card G2's When, read by name from
+  src/data/kit-cards.json, then rides into the first lane and stands; in no sha): LA1.2, the first fight,
+  the Pounce Chain told at tick 566, three lanes on the floor at once; the health falls THREE times, 100 to
+  89.7 (c-006), to 79.4 (c-036), to 69.1 (c-066); no lane ever says a word of `seen` (75 steps); the lane
+  that hits leaves the lists on its hit; the later lanes keep their fill and hurt.
+- BY READING (STATED): the word 'hurting' is written by two makers alone, src/sim/boss/lords/cards.ts l.105
+  (the fans that print the swept cone: V1, V5, W2) and src/sim/boss/lords/sovereign.ts l.85 (F1);
+  src/sim/boss/lords/frame.ts l.885: "Today no card lays more than one hazard of this kind". A giant's lunge
+  (src/sim/boss/index.ts l.1703) says no word and carries no group: card G2 is "Hit each". The rider's rule
+  (src/sim/rider/words.ts l.50 to l.53) spends a hazard with no word by its phase, so it leaves the lists.
+- SO: the case of my question of MARKS 94 (a tell laid under a spent group wears the shell) is held by my
+  test (tests/world/marks/spent.test.ts, the `warning` clause) and met by NO card of the game today. It
+  stands as a working value for the day a card lays a second seen hazard; there is nothing of it for Brandon
+  to see or refuse in the game now.
+- The sheet says so: `Dusk Knight - marks giant Pounce Chain in the game through three hits no shell NOT HELD
+  - 1180x1403.png`; PROVED by the script's new law (`--hit none --hits c-006,c-036,c-066`): 9 stills,
+  neighbours differ by 27,570 to 136,355 px; no mark of the whole film says a word of being seen; the health
+  falls on c-006, c-036, c-066 and on no other step. The script's two refusals of the new law were tried by
+  hand (a hit not among the steps; a film whose marks say the word): each refused, no sheet. No test holds
+  the script.
+- NOT RUN: a chain that hits nobody (the rider riding off each lane's side; the probe can, `miss`): with no
+  shell there is nothing to set beside it.
+
+PROOFS (assets-src/marks/proof/, each under 3 MB):
+- `Dusk Knight - marks spent look in the game V1 through a hit on the T55 trial head NOT HELD - 1240x952.png` (1,865,723 B)
+- `Dusk Knight - marks spent look in the game F1 through a hit on the T55 trial head NOT HELD - 3010x2126.png` (439,545 B)
+- `Dusk Knight - marks giant Pounce Chain in the game through three hits no shell NOT HELD - 1180x1403.png` (2,348,014 B)
+
+PICKS: none new. Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 5,352 working minutes at 10:42 PM MT.
+
+NOT DONE (carried, no order): the edge lines over weapon effects (waits for the contract's word); a strip on
+the upright phone; strips of a ring, a lane and a bolt of the game through a hit (no maker of theirs says
+the word today, see above); the seam of a listless spent bolt (waits for BOLT_ONE); the read of the rim px
+(proof and test); and the rows of MARKS 94's list.
+
+QUESTION: F1 after its hit shows two lines and no beam for 30 steps. My pick: leave it, as ruled (the shell,
+nothing inside); a spent beam's own line inside the shell only on the lead's word after his look of F1.
+
+
+## MARKS 94: THE SPENT LOOK WIRED: THE ROW HAZARD READS THE WORD AND LAYS THE SHELL; THE STRIP OF THE GAME THROUGH A HIT (Dec 6, 2026; written 10:11 PM MT, clock read)
+
+The lead's order of 9:50 PM MT: "THE SPENT LOOK WIRED ... the marks read the word and paint the shell, red
+first, as ONE sha over the T55 head for the round after T55, in every mark that can turn spent (ring, lane,
+fan, the beams fan, the bent bolt) ... ACCEPTANCE: a strip of the GAME, not set by hand, V1 through a hit and
+F1 through a hit at true size". Branch `agent/world-marks-spent-wired`, over 450f94c2 (my piece in T55: main
+6315bbcc with MARKS 85 and 86). THE T55 HEAD IS NOT PUSHED at this writing: this is not yet the one sha over
+it; the merge and the measure on the merged tree follow when the lead names the head.
+
+### The revs, in order
+
+1. c35216ad2c997f2293201dd56192b70273f2146c, RED: `tests/world/marks/spent.test.ts` (8 clauses, 4 red) and
+   `tests/world/marks/spent-lords.test.ts` (5 clauses, 4 red) on the painter of 450f94c2. MEASURED: 8 failed,
+   5 passed; tsc 0. Both files were first written on the dev lay with a lever off (MARKS 83 to 85, heads in
+   no main); here they ask the game's row alone.
+2. 724c11cfc769be499bec417eb0b45067d3131120, the painter. `paint.ts`: `spentAsked` (the item's `seen` is the
+   contract's word; any other is no word), `paintSpent` (the mark's own card: the dark line and the pale line
+   as `paintDanger` lays them, the dark one reaching under the pale one to its middle as MARKS 86 rules;
+   nothing inside; no wash, no front, no fill, no fuse, no shadow, no notch, no accent; nothing read of `t`,
+   of the time or of `part`), `dangerOf` and `lineOf` read the word, `printed` keeps a spent beam's fan on
+   the print its tell wore, wherever the beam's line stands and where none is handed. `numbers.ts`, `SPENT`:
+   the word alone. NO LEVER and no painting by hand: `SPENT.inGame` and `spentByHand` of the dev heads are in
+   no code here. The rows `hazard` and `warning` (an event's mark is a danger mark) both; a mark that hurts
+   nobody (entry, solid, neutral) and a lingering patch are painted as before the word.
+   One clause added to spent.test.ts AFTER the red, said plainly: the row `warning`.
+3. 659389497 (short), the strip's tool `src/world/marks/dev/spent-game-sheet.py`, the two sheets, and the
+   clause of a spent mark back in `tests/world/marks/line-join.test.ts` (left out when MARKS 86 was laid on
+   this main; asked now through `hazard`; 8 clauses).
+
+THE TURN IS HARD, in one step (the lead's look of MARKS 84: "(a) the turn hard, in one step, no fade: YES"):
+the item of the tick before the hit is laid as the strike that hurts, part for part; the item with the word
+is the shell whole; a clause of spent.test.ts holds it.
+
+### MEASURED (each alone, niced, nothing beside it on this machine)
+
+- The two files after the painter: 14 passed, 0 failed.
+- Mutations of the painter, each run against the two files (14 clauses), each RED: the word never read (8);
+  any word is the word (1); a patch is spent too (1); the line's print not the spent one (1); the mark's
+  print not the spent one (1); a spent mark laid as one that hurts (8); no pale line (6); the dark line not
+  reaching under the pale (6); a spent beam's print only where the beam's line holds (1). And against
+  line-join.test.ts: the spent dark line laid narrow, 16 of 94 red.
+- The marks' list on 724c11cf, 9:58 to 10:01 PM MT: 172 files, 2,988 passed, 0 failed, 0 skipped; tsc 0;
+  build 0. Free space 14,916 MB.
+- The marks' list on 659389497, 10:07 to 10:10 PM MT: 172 files, 3,004 passed, 0 failed, 0 skipped; tsc 0; build 0. Free space 14,762 MB.
+- NOT RUN: the whole npm test (the lead's rule of 3:36 AM MT). The real GPU: UNKNOWN.
+
+### The strip of the game (the acceptance), and what it stands on
+
+The scene's writing of `WorldItem.seen` (ae9e1bda00fde911d0548aedab0b79ff3b5014cd) and the lords' rule (LORD
+65, 0899d9626e17d7b95719fd678410fb76ee733920) are in no main I hold, and the T55 head is not pushed. Both are
+pushed heads over main 6315bbcc, so the strip was made on A SCRATCH JOIN, local, never pushed, no hand-in:
+724c11cf, then the scene's head, then LORD 65, merged in that order with no conflict (free space read first:
+14,915 MB; each fetched by its full sha). This is the join the lords builder filmed on, with the marks on
+top. IT IS NOT THE T55 HEAD: the strip is made again on the pushed head when it is named.
+
+The stills are the lords builder's filming probe's (his mail L1 of 9:53 PM MT; the probe is in no sha, his
+scratch; I changed nothing in it and wrote none): from the tree's root,
+`OUT=out/work/marks/spent-game/v1 node /tmp/v1_hit.mjs wide LA1.10 -1 none` and
+`CARD=F1 OUT=out/work/marks/spent-game/f1 node /tmp/v1_hit.mjs wide LA5.10 -1 none`. The game's capture mode
+(`?mode=capture&window=wide&scene=game`), the rider stands; a PNG of the whole canvas a step and a JSON of
+each step's tick, the rider's health and each mark's phase and `seen`. The probe's own figures are STATED.
+NOT HELD: the game's own camera and shake (nearly every px of V1's crop differs from step to step); the
+sheets say so.
+
+The sheets (`src/world/marks/dev/spent-game-sheet.py`, true size, a crop and no scaling), under
+`assets-src/marks/proof/`:
+- `Dusk Knight - marks spent look in the game V1 through a hit NOT HELD - 1240x952.png` (1,866,890 B):
+  strike-07 (the step before), strike-08 (THE HIT), strike-12, strike-16, strike-20 (the strike's last),
+  after-21 (the mark gone).
+- `Dusk Knight - marks spent look in the game F1 through a hit NOT HELD - 3010x2126.png` (441,257 B):
+  strike-14, strike-15 (THE HIT), 19, 23, 27, 31, 35, 39, 43, strike-44 (the strike's last), after-45.
+
+MEASURED by the script before it wrote each sheet: V1, 6 stills, neighbours differ by 146,968, 146,651,
+147,708, 146,783 and 147,847 px; the first step whose mark says 'spent' is strike-08 and the rider's health
+falls on it (100.000 to 72.568); no step before it says spent, every mark from it on says spent. F1, 11
+stills, neighbours differ by 196,666, 31,658, 51,157, 44,168, 37,232, 53,904, 43,345, 38,842, 36,614 and
+39,296 px; the first spent step is strike-15 (100.000 to 60.335); the same two laws.
+
+LOOKED AT: the V1 sheet whole at 100 percent; the F1 sheet whole at about 43 percent, its tiles strike-14,
+strike-15 and strike-23 at 100 percent, and the fan's left corner of strike-23 at 400 percent. What I see:
+on the step of the hit the red wash, the kept part and (F1) the beam are gone at once and the fan's outline
+stands, the dark line outside and the pale line inside, with no gap between the two; it stands to the
+strike's last step and is gone on the step after. F1's outline is the print (the fan with its round
+corners), the same on every step.
+
+What a fresh eye would fault (kit/FAULTS.md):
+- parts pass through each other: on V1's strike-12 and strike-16 the Greatsword's cut is drawn over the
+  fan's right edge line (the lead's row of 10:03 PM MT, the marks' edges over weapon effects; not built).
+- one thing reads as another: on F1's pale ice the pale line is thin and close to the floor's lightness; the
+  shell reads there as one dark outline. On V1's grass both lines read.
+- flicker or pop: the turn is one step, as ruled; on the step of the hit the rider flashes white and the
+  camera shakes (the game's, not the marks').
+- empty or unfinished area: F1's lord is the scene's stand-in body.
+
+### A spent item still in its tell, and the plan's line (the lead's word of 5:56 PM MT)
+
+The painter lays the shell for an item that says the word in its tell too (the working value). The plan's
+lines, read: game-plan/ENEMIES-behaviours.md l.37, "Cancel an unlaunched strike when the enemy dies or a
+required warning is hidden": a tell whose attacker is gone is cleared at once by the rules, so the painter
+is handed no item of it and the plan wins with no line of mine. game-plan/ENEMIES-animation.md l.81: "in a
+chain each mark clears at the end of its own strike ... a mark still in its tell shows its fill". A mark
+laid under a spent group that says 'spent' in its tell (src/sim/contract/seen.ts l.25) shows NO fill under
+the working value. QUESTION to the lead, with my pick (below).
+
+### Left out here, and why
+
+- The three clauses of a bent bolt as ONE outline, and the closed end (boltOver): `bolt-one.ts` (MARKS 72,
+  82) is in no main. A piece of a bent bolt is the lane with round ends it is in this main: spent, its own
+  outline whole, whatever boltPath, boltTold and boltOver say (a clause holds it). The seam where two spent
+  pieces meet waits for the one line (the lead, 9:50 PM MT, (b)).
+- The dev tools of the hand-set sheets (dev/spent-hand.ts, dev/spent-still.mjs, dev/spent-sheet.py and their
+  lines of dev/pack.ts, dev/pack-state.ts, dev/sweep-hand.ts): they hand the word by hand through
+  `spentByHand` and stand on dev/bolt-hand.ts, which is in no main. The game hands the word now.
+
+### What I cannot reach before the T55 head is pushed
+
+The one sha over the T55 head (the merge, the list, tsc and the build on the merged tree) and the strip on
+that head. Everything else of the order is built and measured on 450f94c2.
+
+### PICKS
+
+1. No lever: the word alone turns the look (numbers.ts, SPENT; the lead's order of 9:50 PM MT wires it; to
+   undo, the two readings of `spentAsked` in paint.ts).
+2. The row `warning` reads the word as `hazard` does where its item is a danger mark (paint.ts, `warning`:
+   "the mark of an event of the level ... is painted as one"); a mark that hurts nobody does not.
+3. A spent tell wears the shell (the lead's working value of 5:56 PM MT), against a strict reading of
+   ENEMIES-animation.md l.81.
+4. The strip's steps: the strike's last step and the step after it are added to "every fourth step".
+
+### NOT DONE
+
+The one sha over the T55 head; the strip on it; a strip on the upright phone; a strip of a ring, a lane and
+a bent bolt of the game through a hit (the tests hold them, no still); the seam of a listless spent bolt;
+the lead's row of 10:03 PM MT (the edge lines over weapon effects: waits for the contract's word). The rows
+carried from MARKS 93 stand as listed there (the read of the rim px next after this).
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 5,321 working minutes at this writing.
+
+
 ## MARKS 89: MARKS 85 AND MARKS 86 LAID AGAIN ON THE MAIN OF ROUND T54, ONE SHA FOR T55 (Dec 6, 2026; written 8:27 PM MT, clock read)
 
 The lead's order of 8:19 PM MT: "lay MARKS 85 2bf2618c and MARKS 86 987b870fa6f946bfaf62c18a8dacd8187915de75 on

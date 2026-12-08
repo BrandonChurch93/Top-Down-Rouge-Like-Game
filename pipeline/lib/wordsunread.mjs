@@ -12,9 +12,36 @@
 //   none     no file names it.
 // It is a reading of the files' letters and nothing more: "named" is not "shown on a screen", and a key built in
 // a way no pattern here sees is listed under none though it is read. The list is for a person to order from.
+//
+// A COMMENT IS NO READER. A file of the game's code is read without its comments (pipeline/lib/nocomment.mjs), so
+// a key or a setting that only a comment names takes the next way that holds, and the comment is told beside it
+// (`comment`: the files of the code whose comments name it whole). A file whose marks do not close is read whole.
+import { HAS_COMMENTS, withoutComments } from './nocomment.mjs';
 
 export const HOW = Object.freeze({ code: 'code', carried: 'carried', pattern: 'pattern', parts: 'parts', template: 'template', pieces: 'pieces', data: 'data', record: 'record', none: 'none' });
 const KINDS = ['code', 'carried', 'data'];
+/**
+ * The files as the two readers read them: a file of the game's code without its comments, its text as it is kept
+ * beside it (`whole`); every other file as it is.
+ */
+function bare(files) {
+  return files.map((f) => {
+    if (f.kind !== 'code' || !HAS_COMMENTS.test(f.path)) return f;
+    const r = withoutComments(f.text);
+    return r.told ? { ...f, text: r.text, whole: f.text } : f;
+  });
+}
+/** The files of the game's code whose marks do not close for the reader of comments: each is read whole, comments and all. */
+export function notTold(files) {
+  return files.filter((f) => f.kind === 'code' && HAS_COMMENTS.test(f.path) && !withoutComments(f.text).told).map((f) => f.path);
+}
+/** Beside a name the code does not name: the files of the code whose comments name it, up to three. */
+function said(out, name, files, stands) {
+  if (out[name].how === HOW.code) return;
+  const where = files.filter((f) => f.whole !== undefined && f.whole.includes(name) && stands(f.whole, name)).map((f) => f.path);
+  if (where.length) out[name].comment = where.slice(0, 3);
+}
+
 /** A letter that can stand in a part of a key. */
 const PART = /[A-Za-z0-9_]/;
 
@@ -56,10 +83,12 @@ const shown = (p) => `${p.start}<...>${p.end}`;
  * @param keys the keys of the text
  * @param files [{ path, text, kind }], kind one of code, carried, data
  * @param words the words of each key, by key; given, a key whose words stand in a file of the data is carried on
- * @returns {Record<string, { how: string, where: string[], by?: string }>} by key; `where` holds up to three paths
+ * @returns {Record<string, { how: string, where: string[], by?: string, comment?: string[] }>} by key; `where` holds up to three paths;
+ *   `comment` the files of the code whose comments name a key that no line of the code names
  */
-export function howRead(keys, files, words = {}) {
-  for (const f of files) if (!KINDS.includes(f.kind)) throw new Error(`${f.path}: the kind "${f.kind}" is none of ${KINDS.join(', ')}`);
+export function howRead(keys, given, words = {}) {
+  for (const f of given) if (!KINDS.includes(f.kind)) throw new Error(`${f.path}: the kind "${f.kind}" is none of ${KINDS.join(', ')}`);
+  const files = bare(given);
   const of = (kind) => files.filter((f) => f.kind === kind);
   const patterns = new Map(files.filter((f) => f.kind !== 'carried').map((f) => [f.path, patternsOf(f.text)]));
   const whole = (key, list) => list.filter((f) => f.text.includes(key) && standsWhole(f.text, key)).map((f) => f.path);
@@ -88,6 +117,7 @@ export function howRead(keys, files, words = {}) {
     }
     out[key] = { how: HOW.none, where: [] };
   }
+  for (const key of keys) said(out, key, files, standsWhole);
   return out;
 }
 
@@ -149,10 +179,12 @@ const quoted = (text, word) => text.includes(`'${word}'`) || text.includes(`"${w
  * @param names the names of the settings
  * @param files [{ path, text, kind }], kind one of code, carried, data
  * @param record given, says of a path of the data whether it is the plan's record and no view of the game
- * @returns {Record<string, { how: string, where: string[], by?: string }>} by name; `where` holds up to three paths
+ * @returns {Record<string, { how: string, where: string[], by?: string, comment?: string[] }>} by name; `where` holds up to three paths;
+ *   `comment` the files of the code whose comments name a setting that no line of the code names
  */
-export function howNamed(names, files, { record } = {}) {
-  for (const f of files) if (!KINDS.includes(f.kind)) throw new Error(`${f.path}: the kind "${f.kind}" is none of ${KINDS.join(', ')}`);
+export function howNamed(names, given, { record } = {}) {
+  for (const f of given) if (!KINDS.includes(f.kind)) throw new Error(`${f.path}: the kind "${f.kind}" is none of ${KINDS.join(', ')}`);
+  const files = bare(given);
   const of = (kind) => files.filter((f) => f.kind === kind);
   const stands = (name, list) => list.filter((f) => f.text.includes(name) && standsAsName(f.text, name)).map((f) => f.path);
   const templates = of('code').map((f) => [f.path, templatesOf(f.text)]).filter(([, list]) => list.length);
@@ -183,6 +215,7 @@ export function howNamed(names, files, { record } = {}) {
     if (where.length) { out[name] = { how: HOW.record, where: where.slice(0, 3) }; continue; }
     out[name] = { how: HOW.none, where: [] };
   }
+  for (const name of names) said(out, name, files, standsAsName);
   return out;
 }
 

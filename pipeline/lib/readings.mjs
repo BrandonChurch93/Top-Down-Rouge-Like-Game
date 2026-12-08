@@ -38,6 +38,19 @@ export const WORD_KINDS = [
   { kind: 'asked', onALine: false, title: 'not found, asked of its owner' },
 ];
 
+/**
+ * The kinds of a reading of the OFFERS (pipeline/data-unread.read.tsv: the views and the exports of the data that
+ * no file of the game takes). A row names a view as `views.<name>` and an export by its name.
+ */
+export const OFFER_KINDS = [
+  { kind: 'read', onALine: true, title: 'read by the game by a way of its own, past this door' },
+  { kind: 'outside', onALine: true, title: "the model's, a test's or a tool's alone" },
+  { kind: 'typed', onALine: true, title: "typed in the game's code, where the data gives it" },
+  { kind: 'pick', onALine: true, title: 'not read, by a marked pick' },
+  { kind: 'unbuilt', onALine: false, title: 'not built' },
+  { kind: 'asked', onALine: false, title: 'not found, asked of its owner' },
+];
+
 export const STANDS = { yes: 'stands', moved: 'moved', gone: 'gone', there: 'there', noSetting: 'no setting' };
 
 const CELLS = ['kind', 'file', 'line', 'words', 'by', 'note'];

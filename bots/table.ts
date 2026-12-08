@@ -42,6 +42,37 @@ export interface TableInput {
   note?: string;
 }
 
+/**
+ * What every table of the riders that counts harm says of the rider's eyes (the lead's ruling of Dec 6, 2026,
+ * 3:56 PM MT, on the shield shove: "every table of yours that counts harm says in one line that the test
+ * rider is blind to a wind-up with no mark"). No rule and no number moves by it; a rider that draws for such
+ * a tell is a row of the balance pass of Phase 3.
+ */
+export const BLIND_NOTE = "The harm these rows count is that of a test rider who is blind to a wind-up with no mark: he steers by a mark on the ground and by a shot alone, so a strike whose only warning is the body's wind-up (game-plan/ENEMIES-behaviours.md l.168, \"No ground mark for a regular\") lands on him where a player who reads the wind-up rides clear (the lead's ruling of Dec 6, 2026, 3:56 PM MT; a rider that draws for such a tell is a row of the balance pass of Phase 3).";
+
+/** The role of the boss whose bolts the rider rides back into (the riders' finding RIDERS-AT): the data's own word of a fight's row. */
+export const STEERING_ROLE = 'Marksman';
+
+/** One fight of a level as the data's row holds it: what steeringNote reads. */
+export interface FightRow { atS: number; row: { role?: string; cardName?: string; who: string } }
+
+/**
+ * What a table that holds a Marksman's fight says more (the lead's ruling of Dec 6, 2026, 5:29 PM MT: "every
+ * table with a Marksman ... carries one line that it counts harm of his steering"): the fights of that role
+ * among the levels given, each with its level and its clock, or null where none of them holds one.
+ */
+export function steeringNote(levels: readonly { id: string; fights: readonly FightRow[] }[]): string | null {
+  const held = levels.flatMap((level) => level.fights.filter((fight) => fight.row.role === STEERING_ROLE).map((fight) => `${level.id} at ${clockText(fight.atS)} (${fight.row.cardName ?? fight.row.who})`));
+  if (held.length === 0) return null;
+  return `These rows count harm of the rider's own steering in the fight of a ${STEERING_ROLE}: ${held.join(', ')}. He leaves the lane of a bolt he read and rides back across it before it flies, since his cost of a place counts a read mark with no clock (the riders' finding RIDERS-AT, work/reports/riders_builder.md; the lead's ruling of Dec 6, 2026, 5:29 PM MT). A clock in that cost is a row of its own, not in the rider of these rows.`;
+}
+
+/** The lines on harm a table of these levels carries under its head: the blind line always, the steering line where a level holds such a fight. */
+export function harmNotes(levels: readonly { id: string; fights: readonly FightRow[] }[]): string[] {
+  const steering = steeringNote(levels);
+  return steering === null ? [BLIND_NOTE] : [BLIND_NOTE, steering];
+}
+
 /** The riders' reading of a measure: the number, its 95% interval, the runs it is of and the runs played. */
 export interface Reading {
   value: number | null;

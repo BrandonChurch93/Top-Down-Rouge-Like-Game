@@ -44,3 +44,15 @@ Every strength, share and count of layers of the trials is in `src/world/effects
 ## Found while making it
 
 Where the rules cut a side's capsule to a disc (a side too short for the row: the first ticks at the wall, or the short side beside a gap far to one side) the item's two places are one and say no way out from the gap. ASKED of the scene's builder: `value` 1 or -1 on the item: the way out = (-sin, cos) of `angle` times `value`.
+
+## The band as built (Dec 6, 2026, after the lead's ruling of 4:51 PM MT: look B, grown)
+
+The game's own line is `src/world/effects/muster.ts` (`musterBand`, named by `installEffects` for `burst`, `muster.band`, `live`). The proof sets it beside the sheet's look B grown and the two marks alone, on the same stand-in row; no take, and no page of the sheet is made again.
+
+From the repo's root, main d76bc4f5 merged in the tree, the pack of T53's first head:
+
+    node src/world/effects/dev/still.mjs --windows wide --level 1.5 --zoom 0.75 --out out/work/mu_g --muster 300 --musterway 1.3 --mustergap 1.2 --mustershares 0.06,0.3,0.45 --mustershows none,mark,Bg,game --packed out/work/pack_t53/assets
+    node src/world/effects/dev/still.mjs --windows wide --level 1.1 --zoom 0.75 --out out/work/mu_gd --muster 300 --musterway 1.3 --mustergap 1.2 --mustershares 0.3 --mustershows none,mark,Bg,game --packed out/work/pack_t53/assets
+    python3 assets-src/fx-muster/muster_built.py d76bc4f5fa369c3bba11f42389b0def180772ee1 <read-through.mjs of the marks painter's 8be4552e> "the palest paving=out/work/mu_g:level 1.5" "the darkest floor=out/work/mu_gd:level 1.1"
+
+`game` hands the item the scene will list to the painter the register answers for the scene's own words (`lookFor`), in the page, where the packs are entered. The measures are `muster_sheet.py`'s own (`measure`, `read_through`), read from the drawn stills; `proof/muster-built-measures.json` holds them and each still's sha256. The stills are not kept.

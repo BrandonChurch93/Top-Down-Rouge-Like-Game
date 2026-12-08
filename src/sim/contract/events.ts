@@ -125,7 +125,22 @@ export type SimEventBody =
    * burning (the Fire death, BALANCE-build.md l.92); absent when it did not.
    */
   | { type: 'enemyKilled'; id: number; body: DataId; form: EnemyForm; weapon: DataId | null; credit: boolean; helper?: boolean; burning?: boolean; pos: Vec }
-  | { type: 'riderHit'; class: DamageClass; raw: number; taken: number; attack: string; from: number }
+  /**
+   * `from`: the id of the enemy that struck; -1 when none (RiderHit.from).
+   * O199 (ASKS N3, the scene builder's ask; the lead's yes of Dec 6, 2026, 9:00 PM MT): `pos` is the place
+   * the hit came from, on the state's ground, as the hit handed to rider.hurt names it (RiderHit.pos): the
+   * place of the body whose touch it was; for a mark or a shot, hitPlace(shape, x, y) of hits.ts, the one
+   * reading, at his place on the tick it lands. Absent where the hit names none: a reader then reads
+   * `from` as before. The plan: his flinch is "away from the attacker" (BALANCE-feel.md l.252); the kit's
+   * request for the rider's item says of its angle "or from the hit's place" (REQUESTS.md l.25, R9).
+   * An event is no part of the state: the key moves no hash. riderHitPosStrays(event) of hits.ts names a
+   * place that is none (no pair of finite numbers); the bed asks it of every event of every ride.
+   * PICK (BALANCE-feel.md l.252 says "the attacker" and names no place for a hit with no body): the place
+   * is where the hurt came from on the ground, not the body that owns it, so a shot throws him away
+   * from itself and a lane to its side, whoever laid it and whether that body still stands. To
+   * undo: the sender hands the owner's place where one stands; no reader changes.
+   */
+  | { type: 'riderHit'; class: DamageClass; raw: number; taken: number; attack: string; from: number; pos?: Vec }
   | { type: 'riderHealed'; amount: number; source: string }
   /** Contract 3 (V5; SOUND.md, P002): `size` is a gem's tier by gem_tier_breaks, 0 the small one; absent on a thing that is no gem. */
   | { type: 'pickupCollected'; kind: string; amount: number; pos: Vec; size?: number }
