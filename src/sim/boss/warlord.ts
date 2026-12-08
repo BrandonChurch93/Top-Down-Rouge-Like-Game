@@ -974,8 +974,40 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * the march are long, to the nearest whole guard (the left side's count rounded, the right side the
    * rest), and each side's guards stand evenly over their own floor, half a space of theirs from the
    * aisle's edge and half a space from the wall: so all six show where the row is widest, and no guard
-   * stands in the aisle. To undo: one space for both sides (the line's length by six), counted outward
-   * from each edge of the aisle, where a side's last guard may stand in the wall at every place of the march.
+   * stands in the aisle. These are a guard's WIDE place and its side, which it keeps (none crosses the
+   * gap). To undo: one space for both sides (the line's length by six), counted outward from each edge of
+   * the aisle, where a side's last guard may stand in the wall at every place of the march.
+   * THE GUARDS IN THE TELL (the lead's rulings of Dec 7, 2026, on the sheet of the row, where two of the
+   * six showed at the start wall; 1:23 AM MT: "In the tell the six stand evenly on the chord the row has
+   * at the start wall, outside the gap, none in the gap and none through the wall; as the row marches they
+   * spread without a jump to the even spacing of l.524; at the far side those beyond the round wall do not
+   * show, as l.524 says. The hurt, the band, the gap and the mark do not move by it: the guards are a
+   * picture"; and 1:35 AM MT, way (B), on the measure that six on the chord with none in the gap and no
+   * jump leave a side of the march with no guard: "l.524 to the letter: evenly on the widest row, a guard
+   * with no floor on the chord not shown until the wall lets it"; the head of the seat's words of 1:34 AM
+   * MT: "the sides as on 0c9cf86c; in the tell each side's guards stand evenly on that side's floor of the
+   * chord at the start wall, none in the gap, none through the wall, a side with no floor on the chord
+   * shows none until the wall lets it; no jump from the tell's last tick through the march"). So a guard
+   * of a side with floor on the chord forms there (`start`) and moves to its wide place as the row
+   * marches; a guard of a side with no floor there stands at its wide place from the first tick and shows
+   * where the wall lets it, as before the ruling.
+   * PICK (the rulings' "the chord the row has at the start wall", "none in the gap and none through the
+   * wall" name no measure of a body): the chord of the row's middle line as it stands whole at the start
+   * wall (the pick of the line, below), read for the middle of the WIDEST of the land's guard looks, its
+   * whole body inside the round wall; on it a side's floor runs from the aisle's edge and that radius
+   * more (the whole body outside the gap; no nearer than the chord's other end) to the chord's end, and
+   * the side's guards stand evenly on it from end to end, the first body at the aisle's edge and the last
+   * at the wall, one alone in its middle. So whichever look stands at a place, no body lies in the gap or
+   * through the wall; on a short floor the guards lie over one another. To undo: `widest` is nothing (the
+   * ground points alone), or each look's own radius.
+   * PICK (the ruling's "as the row marches they spread without a jump" names no pace of the spread): by
+   * the share the row's line has grown longer between the walls since it formed, from the chord at the
+   * start wall (the ground's, l.522 "reaches from wall to wall of the ring wherever it stands") to the
+   * ring's whole width at its middle; from the middle to the far wall the wide places stand as they did
+   * before the ruling, and the round wall cuts the row short (l.524). A place moves on a straight line of
+   * that share, so a side's guards are evenly spaced on every tick, and no body leaves the round wall
+   * before the middle: the line's length grows fastest at the wall. To undo: `share` below is one from
+   * the strike's first tick (a jump at the tell's end).
    * PICK (l.524 "the land's guard looks" names no order): the kinds in turn along the row from the march's
    * left end to its right, in the order of GUARDS, so each stands twice among six. To undo: `p` below.
    * PICK (l.522 "along the wall behind the Warlord", "1.2 L deep from front to back"; l.524 names no line
@@ -1000,10 +1032,26 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     if (mine <= 0) return [];
     const edge = ring.r - floors[k]!;
     const space = floors[k]! / mine;
+    // The row's middle line along the march: where it forms at the start wall, and where it stands now.
+    const formed = m.deepL - ring.r - m.deepL / 2;
     const along = Math.max(front, m.deepL - ring.r) - m.deepL / 2;
+    // This side's floor on the chord at the start wall, for the middle of the widest body: from the
+    // aisle's edge and its radius more, no nearer than the chord's other end, to the chord's end.
+    let widest = 0;
+    for (const look of looks) widest = Math.max(widest, look.radius);
+    const reach = Math.sqrt(Math.max(0, (ring.r - widest) * (ring.r - widest) - formed * formed));
+    const nearest = Math.max(edge + widest, -reach);
+    const chord = Math.max(0, reach - nearest);
+    // How far the guards of the chord have spread: as the row's line has grown longer between the walls.
+    const span = (at: number): number => (at < 0 ? Math.sqrt(Math.max(0, ring.r * ring.r - at * at)) : ring.r);
+    const grown = ring.r - span(formed);
+    const share = grown > 0 ? Math.min(1, Math.max(0, (span(along) - span(formed)) / grown)) : 1;
     const figures: HazardFigure[] = [];
     for (let turn = 0; turn < mine; turn++) {
-      const out = edge + (turn + 1 / 2) * space;
+      const wide = edge + (turn + 1 / 2) * space;
+      const start = chord <= 0 ? wide : mine > 1 ? nearest + (turn * chord) / (mine - 1) : nearest + chord / 2;
+      // From the ring's middle on the wide place itself, to the last bit as before the ruling.
+      const out = share < 1 ? start + (wide - start) * share : wide;
       // The place's turn along the whole row, from the march's left end.
       const p = k === 0 ? left - 1 - turn : left + turn;
       const look = looks[p % looks.length]!;

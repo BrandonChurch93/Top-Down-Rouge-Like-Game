@@ -1136,6 +1136,178 @@ My line to the lead stamped 3:04 AM MT said the rider and field builder had his 
 gone to `/root/riders_builder` (the test riders' builder, who wrote nothing and said so at 3:06 AM MT). Sent
 again to `/root/rider_field_builder` at 3:06:19 AM MT, the lead told at 3:07 AM MT.
 
+## J2b: THE GUARDS OF THE MUSTER LINE'S TELL, WAY (B), OVER THE LANDED MAIN d84a114e (round T57): main merged under 60fc5684 in ONE sha, measured anew (the lead's words of Dec 7, 2026, 2:13 and 4:57 PM MT by J2; written 5:10 PM MT)
+
+Signed J2b. The row itself is the block under this one (way (B), its picks, its cases): nothing of it is
+changed here. This block says the join alone. A MOVER of ONE stored ride on main c1274b26
+(`judged/la1-10-all-seed-20261203-ipad`, first at checkpoint 63 of 187); on THIS tree the whole replay is
+NOT RUN at the writing of this block (T57 recorded the rides anew): its result goes by mail to J2.
+
+| Commit | What |
+|---|---|
+| `60fc5684bc1f7aa833973a4150810302f4b6909e` | the row as handed in over main c1274b26 (the block under this one) |
+| `75c59110381c82c4eede7167345e418cd1d8da19` | the merge: main `d84a114ef638213131950148c2f37b699f84ab89` (round T57 landed) under it |
+| the commit of this block | `work/reports/boss_roles_builder.md` alone |
+
+- **The merge** (never rebased, never forced; fetched by its full sha with 5,420 MB free and the sparse
+  list at 10). ONE conflict, in this report alone: J2's block of O297 and mine stood at the same place;
+  both are kept whole. `src/sim/boss/warlord.ts` joined by itself: my hunks are `figuresOf` and the comment
+  over it (four hunks, l.954 to l.1031 of the joined file), main's are the header, `writeGuards`,
+  `sendGuards` and the rest of O297; `tend` (l.1454) is not mine.
+- **Against main d84a114e the head moves** (MEASURED, `git diff --stat`): `src/sim/boss/warlord.ts` (54
+  lines of the stat), `tests/sim/boss/warlord-muster-figures.test.ts` (256) and this report.
+  `src/data/MANIFEST.json` NOT moved. The lockfile is main's (sha256 beginning b88af435931a0ee8).
+
+### MEASURED on the merge 75c59110 (each alone, niced 15; clocks from the chain's own log)
+
+| Step | Command | Clock (MT) | Exit | Counts |
+|---|---|---|---|---|
+| types | `npx tsc --noEmit -p .` | 4:58:58 to 4:59:16 PM | 0 | no line |
+| the figures test alone | `npx vitest run tests/sim/boss/warlord-muster-figures.test.ts` | 4:59:16 to 4:59:22 PM | 0 | 1 passed of 1 |
+| the bosses' folder | `npx vitest run tests/sim/boss` | 4:59:22 to 5:09:10 PM | 0 | 294 files (289 passed, 5 skipped); 4,886 passed, 40 skipped, 12 todo |
+| the build | `npm run build` | 5:09:10 to 5:09:40 PM | 0 | dist 996 files, 158,165,978 B; 6 replays in dist |
+
+- **The figures test's counts on the merge are those of 063bbbc9 to the digit**: 12 Muster Lines, 855 ticks
+  of tell, 2,475 live, 17,186 figures (4,317 in the tell), 57 joins, 17,117 steps, the farthest 0.612 of the
+  body's own radius, 2,020 spread, 2,585 on the chord, 8 waiting, 10 pairs over one another, 1,122 lists
+  equal to 0c9cf86c's rule; evenly apart on 999, 1,586 and 1,067 sides.
+- **The disk**: 5,237 MB free at 5:09 PM MT (`df -m`).
+
+### NOT RUN (at the writing of this block)
+
+- The whole replay and the quick list on this tree: they run after this commit, on it, and go by mail.
+  Which stored rides move over d84a114e, and where first: UNKNOWN until then.
+- The whole `npm test`, `npm run verify`, `tests/scenes`, the bots' folder, a browser or a device.
+- No ride stored; `node tools/picks.mjs` not run; `work/PICKS.md` not touched.
+- No join with J2's own head (his scratch join is his).
+
+## J2b: W4 MUSTER LINE, THE GUARDS IN THE TELL, WAY (B), OVER THE LANDED MAIN c1274b26: a side's guards stand on its floor of the start wall's chord and spread without a jump (the lead's rulings of Dec 7, 2026, 1:23, 1:35 and 2:32 AM MT and his word of 7:18 AM MT; written 1:02 PM MT)
+
+Signed J2b. A MOVER of ONE stored ride: `judged/la1-10-all-seed-20261203-ipad`, first at checkpoint 63 of 187
+(livePlay, step 19272, world tick 18743); its end is the stored end. The other sixteen play equal. Before
+round T56 recorded the rides anew the same row moved the same ride first at checkpoint 66 of 191 (step 19297,
+world tick 18793). Nothing stored by me. `src/data/MANIFEST.json` NOT moved.
+
+The row came by J2 at 1:23 AM MT on the sheet of the row of 7:22 PM MT (two of the six showed in the tell).
+The lead's ruling (A) of 1:23 AM MT ("the six stand evenly on the chord the row has at the start wall") was
+built, measured and withdrawn; way (B), the pick of J2 of 1:34 AM MT, was ruled at 1:35 AM MT and, with the
+heap as built, at 2:32 AM MT: "(B) WITH THE HEAP AS BUILT ... YES as a working rule of mine."
+
+### What moves
+
+| Commit | What |
+|---|---|
+| `f87334907bfa7bcf065fa4f2175fec58c5e336be` | RED of ruling (A): `tests/sim/boss/warlord-muster-figures.test.ts` (kept under the others, never rewritten) |
+| `2d2b172971bab3587619d40ba4efd8b418e6dcbd` | RED amended to way (B), a commit of its own: the same test file |
+| `063bbbc921d58eb0920d9679eecf6f286c507a94` | the cure: `src/sim/boss/warlord.ts`, `figuresOf` alone; the test's head with the measured cases |
+| `34270add3ee625f2753df4d52341a2f5da99b052` | the test alone: "the same space apart" on every tick (J2's word of 1:44 AM MT); no red of its own |
+| `36200023f9cd0cc6d3d7253e60fbfda06e60340f` | the merge: main `c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9` (round T56 landed) under the four; no conflict |
+| the commit of this block | `work/reports/boss_roles_builder.md` alone |
+
+Against main c1274b26 the head moves two paths of the game (MEASURED, `git diff --stat`: 2 files changed,
+284 insertions, 26 deletions): `src/sim/boss/warlord.ts` (54 lines of the stat) and
+`tests/sim/boss/warlord-muster-figures.test.ts` (256), and this report. The merge moved neither of the two.
+
+- **What the rules say now** (`figuresOf`, nothing else of `warlord.ts`; `writeGuards`, `sendGuards`, `tend`
+  and the header comment l.31 to l.45 are not touched). The six are shared between the two sides of the gap
+  as on 0c9cf86c (as the two floors of the widest row are long). IN THE TELL a side that has floor on the
+  chord of the line the row forms on at the start wall (for the middle of the widest guard's body: the body
+  whole inside the round wall and whole outside the gap) shows ALL its guards, evenly on that floor from end
+  to end, one alone in its middle. A side with no floor there has its guards at their places of the widest
+  row, where none shows until the wall lets its whole body in (l.524 "those beyond the wall do not show").
+- **IN THE STRIKE** the guards of the chord spread as the row's line grows longer between the walls, to
+  their places of the widest row, which they reach at the ring's middle. FROM THE RING'S MIDDLE TO THE FAR
+  WALL every list is the list 0c9cf86c's rule gives, figure by figure (held by the test against that rule
+  written out again, `ruleBefore`).
+- **For the picture alone**: the hurt, the band, the gap and the mark are not moved (the lead's word). No
+  number of the game is typed: the chord is reckoned from the ring's radius, the card's depth and gap and
+  the looks' own radii.
+- **The faint guards at the tell's first step** are the scene builder's row (J2's word of 2:37 AM MT):
+  nothing of this block.
+
+### PICKS
+
+1. **NO JUMP has a measure** (the ruling and l.522, l.524 name none): from one tick to the next a figure's
+   ground point moves by less than the radius of its own body, the tell's last tick to the strike's first
+   among them, and a figure that has shown and gone beyond the wall does not come back (`NO_JUMP`, a
+   condition of the test). To undo: another share there.
+2. **The chord is read for the widest of the land's guards** (one chord for both sides and all three looks,
+   so that the guards of a side stand evenly whatever each wears). To undo: each look's own radius, and the
+   spaces of a side then differ.
+3. **How far they have spread** is the share by which the row's line has grown from the chord at the start
+   wall to the ring's whole width (not the share of the march's time), so the bodies stay inside the wall
+   as it opens. To undo: `share` in `figuresOf`.
+4. **The heap stands** (the lead's working rule of 2:32 AM MT; said here because the plan gives no count):
+   where the gap lies near the chord's middle a side's guards lie over one another in the tell.
+
+### MEASURED
+
+Every figure below is MEASURED by me on the tree named, each run alone, niced 15, the lockfile's sha256
+beginning b88af435931a0ee8; the clocks are read from the chain's own log (`TZ=America/Boise date`).
+
+- **The reds, before the cure.** (A) on f8733490: `npx vitest run
+  tests/sim/boss/warlord-muster-figures.test.ts`, 1:30:25 to 1:30:29 AM MT, 1 failed of 1: "tick 367 (the
+  tell): the six stand, side 1 0, side -1 2: expected 2 to be 6". (B) on 2d2b1729: the same command, 1:40:24
+  to 1:40:27 AM MT, 1 failed of 1: "side -1 has 2.8057594168985167 L of floor on the chord at the start
+  wall, its guards show: expected 2 to be 5".
+- **The test's own counts, the same on 063bbbc9 and on the merge 36200023** (the file alone on the merge,
+  1:00:12 to 1:00:16 PM MT, 1 passed of 1): 12 Muster Lines, 855 ticks of tell, 2,475 live, 17,186
+  figures (4,317 in the tell), at most 6 at once, all six on 1,614 ticks, 57 joins, 17,117 steps from tick
+  to tick, the farthest 0.612 of the body's own radius, 2,020 spread, 2,585 on the chord, 8 waiting, 10
+  pairs over one another, 1,122 lists equal to 0c9cf86c's rule; evenly apart on 999 sides of the tell,
+  1,586 of the first half, 1,067 of the second.
+- **The twelve Muster Lines, how many show in the tell**: 6 of 6 where the gap's middle lies 5.12 and
+  -4.98 L aside (0.68 L apart); 5 of 6 at 2.50 and -2.50 (four times, 0.70 L apart) and at 3.89 (0.85); 4
+  of 6 at 1.91 and -1.93 (0.74 and 0.75). THE HEAPS: 6 of 6 at -0.12 (three on 0.43 L of floor, three on
+  0.18 L) and at 0.27 (three on 0.03 L, three on 0.58 L); 3 of 6 at 0.46 (three on 0.77 L, the other side
+  has no floor).
+- **Lands 1 to 8, a copy of the test with the land asked (never committed, removed after)**: on 34270add,
+  3:53:06 to 3:53:37 AM MT, and again on the merge 36200023, 1:00:16 to 1:00:48 PM MT: 8 of 8 exit 0, 12
+  Muster Lines each; pairs over one another 10 in lands 1 and 2, 8 in lands 3 to 8, both times.
+- **THE CHAIN ON THE MERGE 36200023** (status clean at the start 11:16:35 AM MT and at the end 12:59:22
+  PM MT):
+
+| Step | Command | Clock (MT) | Exit | Counts |
+|---|---|---|---|---|
+| types | `npx tsc --noEmit -p .` | 11:16:35 to 11:16:56 AM | 0 | no line |
+| the bosses' folder | `npx vitest run tests/sim/boss` | 11:16:56 to 11:26:44 AM | 0 | 290 files (286 passed, 4 skipped); 4,805 passed, 37 skipped, 12 todo |
+| the quick list | `npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts` | 11:26:44 to 11:37:43 AM | 0 | 177 files passed; 1,739 passed, 37 skipped, 4 todo |
+| the build | `npm run build` | 11:37:43 to 11:38:12 AM | 0 | dist 996 files, 157,868,260 B; 6 replays in dist |
+| the replay | `npm run replay` (`node tools/replay.mjs --twice --all-rates`) | 11:38:12 AM to 12:59:21 PM | 1 | 16 of 17 equal |
+
+- **THE ONE MOVER on the merge**: `judged/la1-10-all-seed-20261203-ipad` (61,083 steps, 187 checkpoints):
+  "checkpoint 63 of 187: recorded livePlay at step 19272 (world tick 18743) hash 2d853edc43a91df6, played
+  livePlay at step 19272 (world tick 18743) hash 2c89f863f61cff3c". Two plays give 187 equal checkpoints.
+  The end is the stored end: clear at tick 59721, 2,238 gold banked, level 46, 10,976 kills, and the played
+  end hash fdf5d08b2f59bba4 is the hash of the stored ride's last checkpoint. The three rates fail on the
+  same checkpoint and end on the same hash. The next stored checkpoint is the Warchief's death at world
+  tick 19263. Whether any checkpoint after 63 differs: UNKNOWN (the tool names the first alone; not
+  probed).
+- **The other sixteen** play equal at every checkpoint, the end, twice and at 30, 60 and 120 pictures a
+  second; among them the five rides of LA1.5 that moved before T56 recorded them anew.
+- **THE CHAIN BEFORE THE MERGE, on 34270add** (2:38:22 to 3:52:20 AM MT): tsc exit 0; the bosses' folder
+  exit 0, 287 files (283 passed, 4 skipped), 4,720 passed, 37 skipped, 12 todo; the quick list exit 0, 171
+  files, 1,666 passed, 37 skipped, 4 todo; the build exit 0, 987 files, 151,857,687 B; the replay exit 1,
+  10 of 16 equal: the six that 0c9cf86c itself moved, LA1.10's iPad ride first at checkpoint 66 of 191
+  (step 19297, world tick 18793, recorded 698a68b76199b52c, played af10159b30dd5bde where 0c9cf86c played
+  c92404c10d3af460) and the five of LA1.5 by the Powder Ring's row, not by this one.
+- **The sheet of way (B)** (nine panes, 2840 by 3540, 2,780,010 B, made on 063bbbc9, pane 1 at world tick
+  52327 of seed 20261202 in LA1.9; not committed) went to J2 at 1:50 AM MT and its script and ticks to the
+  scene builder at 2:39 AM MT.
+- **Owed from Dec 6**: the sixteen files asked on trial/t54 aa73b7e9 ran with no red (16 files, 279
+  tests, 6:59:56 to 7:12:38 PM MT; mailed to the lead at 7:12 PM MT).
+- **The disk**: 5,420 MB free at 1:01 PM MT (`df -m`); the sparse list holds 10 lines.
+
+### NOT RUN
+
+- The whole `npm test` (the lead's word of 3:36 AM MT), `npm run verify`, the bots' folder but for
+  `tests/bots/replays.test.ts`, `tests/scenes`, the browser, a phone or a tablet.
+- No stored ride recorded and none probed past its first differing checkpoint.
+- No join with J2's head 9bdcbc22 (no fetch of it; the lead's word of 7:59 AM MT). A probe of
+  `warlord.ts` alone by `git merge-file` on three texts is said in the mail to J2, STATED of a probe.
+- The heap's other way and way (C) are not built.
+- `node tools/picks.mjs` not run; `work/PICKS.md` not touched.
+- This head stands over main c1274b26 alone: nothing of T57's first cut d95c206c is in it.
 
 ## J2: O297, THE WRITER'S PART: the Warlord writes `Enemy.goTo`, `Enemy.harmlessUntil` and `Enemy.pausedUntil` on its guards; a sent guard is held at its next step (the lead's words of Dec 7, 2026, 1:13 and 1:23 AM MT; written written 2:53 AM MT)
 
