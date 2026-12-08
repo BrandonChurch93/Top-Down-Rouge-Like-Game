@@ -55,6 +55,12 @@
       // The rooms of the other words that reach into the margin: their ink is not this word's.
       const others = texts.filter((t) => t.n !== n).map((t) => t.it.rect).filter((r) => r.x < x1 && r.x + r.width > x0 && r.y < y1 && r.y + r.height > y0);
       const own = it.rect;
+      // A WORD LAID OVER OTHER WORDS (a tooltip over the rows it tells of): where its room reaches past the thing it stands on (the last thing drawn
+      // before it that holds the middle of its room), the ink of a word drawn before that thing, in that word's own room, is not this word's.
+      let on = -1;
+      for (let q = n - 1; q >= 0 && on < 0; q -= 1) { const c = items[q]; if (c.kind !== 'text' && (c.alpha ?? 1) > 0 && c.rect.x <= own.x + own.width / 2 && c.rect.x + c.rect.width >= own.x + own.width / 2 && c.rect.y <= own.y + own.height / 2 && c.rect.y + c.rect.height >= own.y + own.height / 2) on = q; }
+      const under = on < 0 ? [] : texts.filter((t) => t.n < on).map((t) => t.it.rect).filter((r) => r.x < own.x + own.width && r.x + r.width > own.x && r.y < own.y + own.height && r.y + r.height > own.y);
+      const off = (x, y) => on >= 0 && !(x >= items[on].rect.x && x < items[on].rect.x + items[on].rect.width && y >= items[on].rect.y && y < items[on].rect.y + items[on].rect.height) && under.some((r) => x >= r.x && x < r.x + r.width && y >= r.y && y < r.y + r.height);
       // UNDER A SHADE (a filled shape that is no piece, part seen through, drawn after the word over its whole room): what is left of the light of the
       // word and of its ground is one less the shade's cover, of each shade in turn; the levels the measure asks of a letter and of a step of the paint
       // are that much lower, so the word is read as it would be with no shade.
@@ -73,6 +79,7 @@
       const d = new Uint8Array((x1 - x0) * (y1 - y0)), cls = new Uint8Array((x1 - x0) * (y1 - y0));
       for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) {
         if (!inOwn(x + 0.5, y + 0.5) && others.some((r) => x + 0.5 >= r.x && x + 0.5 < r.x + r.width && y + 0.5 >= r.y && y + 0.5 < r.y + r.height)) continue;
+        if (under.length > 0 && off(x + 0.5, y + 0.5)) continue;
         const p = (y * W + x) * 4;
         const dd = Math.max(Math.abs(a[p] - b[p]), Math.abs(a[p + 1] - b[p + 1]), Math.abs(a[p + 2] - b[p + 2]));
         if (dd <= thr) continue;
@@ -100,10 +107,13 @@
       for (let y = iy0; y <= iy1; y += 1) { let c = 0; for (let x = ix0; x <= ix1; x += 1) { const q = (y - y0) * (x1 - x0) + (x - x0); if (cls[q] === k + 1 && d[q] >= cut) c += 1; } perRow.set(y, c); }
       const fullest = Math.max(...perRow.values());
       let cap = iy0, base = iy1;
-      for (let y = iy0; y <= iy1; y += 1) if (perRow.get(y) >= fullest * CAP_SHARE) { cap = y; break; }
-      // The line the letters stand on is the LAST line's: where the ink is of several lines (taller than a line and a half of its size), the fullest row is taken
-      // of the last line alone (a short last line under a long one has no row with that share of the long one's ink, and the block would end a line early).
+      // The capitals' top is the FIRST line's and the line the letters stand on is the LAST line's: where the ink is of several lines (taller than a line and a
+      // half of its size), the fullest row is taken of that line alone (a short line beside a long one has no row with that share of the long one's ink: the
+      // block would begin at the small letters of its first line, or end a line early).
       const several = iy1 - iy0 + 1 > it.sizePx * LINES_FROM;
+      let first = fullest;
+      if (several) { first = 0; for (let y = iy0; y <= iy1 && y < iy0 + it.sizePx; y += 1) first = Math.max(first, perRow.get(y)); }
+      for (let y = iy0; y <= iy1; y += 1) if (perRow.get(y) >= first * CAP_SHARE) { cap = y; break; }
       let last = fullest;
       if (several) { last = 0; for (let y = iy1; y >= iy0 && y > iy1 - it.sizePx; y -= 1) last = Math.max(last, perRow.get(y)); }
       for (let y = iy1; y >= iy0; y -= 1) if (perRow.get(y) >= last * BASE_SHARE) { base = y; break; }
