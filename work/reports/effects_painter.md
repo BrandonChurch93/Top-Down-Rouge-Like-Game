@@ -1,5 +1,141 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 4:39 PM MT: Q7 CRANK GLINT rev 2: the giants' painter's a127eb80 (the level layer's turn cut again) merged under rev 1
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE TREE SAID BACK: branch agent/world-effects-crank-level, a new branch cut at rev 1's 76dbae4c (the handed sha is not moved). Under it by the merge 25e3ded5: the giants' painter's a127eb807b6e3f82a4851014733b0da5e8df24c0 (his mail of 4:36 PM: measured code ae60bb00 over 2a449e4b; the head adds his report and three sheets). Merge, no rebase; it went by itself, no file of mine and his in one place.
+
+MEASURED on 25e3ded5: tsc exit 0; my list and his new tests/world/bodies/big/crank-shaft.test.ts beside it: 46 files, 778 passed, 0 failed, 0 skipped, 6 expected failures (the same six as rev 1); build exit 0 (dist removed). src/data/MANIFEST.json does not move (no file of src/data differs from main d84a114e). No ride stored.
+
+MEASURED by git diff: src/world/bodies/big/layers.json and layered.ts are byte for byte as at 2a449e4b, so the knuckle the glint reads is not moved. Between rev 1 and this tree nothing under src/, tests/ or public/ differs but his two new files (src/world/bodies/big/dev/crank-level-sheet.py, tests/world/bodies/big/crank-shaft.test.ts). No code of mine is changed.
+
+NO PICTURE DRAWN ANEW, and why: his six pictures of the level turn change in assets-src alone; the game's pack is Q1's and does not move in this sha, so the page draws what it drew for rev 1's strip. STATED, not measured on a still: once Q1 packs his new pictures, the glint's place stays (the book is the same) and the handle under it is drawn anew; a look then is owed by me if the lead wants one.
+
+DISK: 2,257 MB free after the fetch of a127eb80 by its full sha, 2,251 MB after the merge (the merge fetched the blobs of his changed files of my sparse set: one git call without GIT_NO_LAZY_FETCH, beside no run).
+
+NOT DONE, as rev 1: the wiring (asked of the giants' painter and of the lead; the giants' painter's pick of 4:36 PM is to write the line and drop my `.fails` in ONE sha of his over this head, on the lead's word); no picture of the stronger form or a steep aim down with the glint; iPad and sideways phone not drawn.
+
+## Dec 7, 2026, 4:30 PM MT: Q7 CRANK GLINT rev 1: THE BUILT FORM C (O1461), over the giants' painter's 2a449e4b, red first
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE TREE SAID BACK: branch agent/world-effects-crank; under it main T57 d84a114e, my 0e8c114d (the hoof-dust's row), the crank film's branch, and the giants' painter's 2a449e4b merged under by 18f8ab42 (merge, no rebase). RED 86f687e7acd8a9166f30f22e39e76a8fd467b9cc (the test file alone; it fails whole: no module of the glint). GREEN code 6fed8117a1eca00a754e4612353898906f478a8b. This commit over it adds a look's script, its strip, its measures and this report: no code of the game.
+
+WHAT IT HOLDS
+- src/world/effects/crank.ts: `crankGlint(frames, body)`, a painter over the BODY's own item. It reads the item's `spin` (src/contracts/world.ts, WorldItem.spin), the place from the giants' painter's `knuckleOf(body, item, now, frames)` (src/world/bodies/big/layered.ts) and nothing else; no point picked by eye. The form C as ruled 3:58 PM: the steady small glint and the twinkles over it, the piece `fx-steel/glint` of the shared pack, never laid larger than the pack holds it. Under Flashing reduced and off: the steady glint alone, as paint, no light laid. The window is `quarrel.crank_wind_s`, the twinkle's pace `chest_flashes_most_per_s`, both by name. NO TAKE.
+- tests/world/effects/crank-glint.test.ts: 11 clauses (10 pass, 1 expected failure: the wiring, below). Six changes of the painter by hand each turned a clause red and were undone (light under Flashing off; no cap at the pack's size; the place moved a thousandth of a L; a twinkle under Flashing off; thrice the cap of flashes; the window not read).
+- src/world/effects/dev/dev.ts and still.mjs: the way `built` of the page (`--crankbuilt`): the game's own painter laid as the Quarrelmaster's line would lay it, after the body's painter, on the body's own item.
+- assets-src/fx-crank/crank_built_look.py, proof/crank-built-look-measures.json, and the strip proof/"Dusk Knight - The Quarrelmasters crank glint by the built painter beside the films draft C and the game as it is, Flashing on and off, computer and upright phone at true size, a look on the dev page - main d84a114e - 978x1732.png" (2,104,416 B).
+
+MEASURED on 6fed8117: tsc exit 0; my list (tests/world/effects, tests/engine-math.test.ts, tests/no-clock.test.ts): 45 files, 774 passed, 0 failed, 0 skipped, 6 expected failures; build exit 0 (dist removed). src/data/MANIFEST.json does not move (no file of src/data differs from main d84a114e). No ride stored.
+
+MEASURED BY THE LOOK'S SCRIPT, on the drawn pictures (the film's own ride: level 1.4, the Longbow first, seed 20261202, ticks 16264 to 16339, computer 1920x1080 and upright phone 1179x2556; the stills drawn by the code of 6fed8117 before it was committed, byte for byte the same but for one key's name in the still job's JSON):
+- The first cut is the whole window's picture in its box, pixel for pixel.
+- On the 16 ticks his item says no spin the built way IS the game as it is, pixel for pixel, under Flashing on and off. On the 60 ticks it says a spin the built way draws a glint, and every px it changes lies within the piece's own reach of the middle of its light (23.7 px of 31.7 on the computer, 28.7 of 37.8 on the upright phone).
+- THE OFFSET, the built glint from the film's draft C (0 wanted): 0.067 px at the most on the computer under Flashing on and 0.093 under off; 0.068 and 0.096 on the upright phone. The two pictures are not equal pixel for pixel: up to 223 px differ on the computer (313 on the phone), by 55 of 765 at the most (51 on the phone): the page's point picked by eye and the book's knuckle stand a tenth of a px apart, and a star of 13 px shows it.
+- The draft lays its glint on every tick the built way does: no tick of this window shows a layer of a steep aim down, so the knuckle of that layer is held by the test alone, not seen in a picture.
+- Said, not held: on 58 of the 60 ticks the glint under Flashing off changes no px more strongly than under on.
+- The strip's cells of the built way are proved to differ from the game as it is before it is written.
+
+WHAT A FRESH EYE WOULD FAULT on the strip, by the kinds of kit/FAULTS.md:
+- empty or unfinished area: under Flashing off the glint is faint from the start and hardly seen in the window's last quarter (ticks 16321 and 16329, both windows): the sign of the window is weak there. It is the form the lead looked at (3:58 PM: "stays as a faint one under Flashing off"); said so it is not taken for a miss.
+- one thing reads as another: at tick 16329 on the computer the knight's own hit spark burns a few px from where the glint dies; the eye goes to the spark.
+- flicker or pop: not read from a strip.
+
+PICKS (2)
+1. THE STRONGER FORM: the ruling of 6:53 AM says "on the stronger form the glint lies on the wheel at its side" (the card's l.48). The stronger form's layer as painted holds a handle and NO wheel (seen by me on assets-src/body-la1-brigand-quarrelmaster/layers/dreadbow.png). The glint lies on the knuckle the book tells for that layer (src/world/effects/crank.ts, head; src/world/bodies/big/layers.json, stronger.level.knuckleL). A wheel would be a take of the giants' painter's.
+2. THE WIRING: the register holds one painter for a kind, a look and a form (src/world/index.ts l.43: "A second naming replaces the first"), and the Quarrelmaster's is the giants' painter's line (src/world/bodies/big/index.ts l.173). My pick: that line calls `crankGlint(frames, quarrelmasterOnce())` after its own painter; one line of his, asked of him by mail. The other way: the scene lists a twin of the body's item for a line of mine (a row of kit/REQUESTS.md, and the glint then lies over every body). Until one is done NOTHING OF THIS IS DRAWN BY THE GAME; the test's last clause holds that as an expected failure and turns red the day the line calls it.
+
+NOT DONE: the wiring (above); no picture of the stronger form or of a steep aim down with the glint; the dev draft (src/world/effects/dev/crank.ts) stands beside the built painter until the wiring lands, then it can go; the iPad and the sideways phone not drawn.
+
+ALSO, BY MAIL OF THE SCENE BUILDER (4:22 PM; the lead's ruling of 4:20 PM as he says it): the keg's shadow becomes an item of its own under the bodies (kind burst, look keg_lob, form `shadow`). I said YES to the item, the word and the painter's split, and that he writes the few lines in src/world/effects/kegs.ts in his one sha, red first; I asked that kegLob keeps laying both by default, that `alone` stays, that dev/ is not touched, and named kegSet as the same build. I read his sha when he names it.
+
+DISK: 2,275 MB free before the fetch of 2a449e4b by its full sha and 2,266 MB after the merge (the merge fetched the blobs of his changed files of my sparse set: the one git call without GIT_NO_LAZY_FETCH, beside no run). The look's stills are removed.
+
+## Dec 7, 2026, 4:11 PM MT: A LOOK: the hoof-dust's kick drawn by the GAME ITSELF through the scene's own item (closes my NOT DONE of 2:48 PM; nothing built, rides in no round)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+WHAT IT IS. The 2:48 PM hand-in said the dev page was not opened on the joined tree. This look opens it: the same ride (level 1.5, seed 20261202, ticks 13676 to 13805, reins let go at 13766) drawn twice per window, once with the six fx-hoof frames in the pack and once with the landed pack that has none, on the computer (1920x1080) and the upright phone (1179x2556). Script: assets-src/fx-hoof/kick_scene_look.py. Measures: assets-src/fx-hoof/proof/kick-scene-look-measures.json. Strip: assets-src/fx-hoof/proof/"Dusk Knight - The Badgers hoof-dust drawn by the game itself through the scenes own item, beside the same tree with no frame of it, one kick picture by picture, computer and upright phone at true size, a look - main d84a114e - 1336x1250.png" (2,053,824 B).
+
+MEASURED (by the script, on the stills themselves, both windows alike unless said):
+- The two rides are one: on every tick the page lays no kick, the game with the frames IS the game without them, pixel for pixel.
+- The game with the frames draws a kick on 48 ticks; the page's stand-in lays one on the same 48 (strides told at 13685, 13710, 13736, 13762, twelve pictures each). No kick on any other tick.
+- The box of the px the stand-in changes, laid over the game's own kick, parts from the box of the game's own kick by 2 px at the most on the computer and 1 px on the upright phone (2 px left as the hold: the same piece on the same place).
+- The built film's own proofs (kick_built_film.py, run on these stills with the game's own kick as the built way): the cut equals the whole picture; the knight is inside the cut on every tick; no px differs further from the root than the piece reaches (0.0 px past it); the growth and the going hold on the drawn pictures; he is counted standing from tick 13770 and the last kick is gone from 13774; the stride tick 13788 fell with no kick (the rules: not told, not rode, standing 19 ticks).
+- Said, not held: the stand-in changes at the most 27 px (computer) and 46 px (upright phone) that the game's own kick did not.
+- The strip: its two rows of each window are proved to differ on every cell shown (735 to 1,356 px on the computer, 1,048 to 1,947 px on the upright phone), read from the drawn stills.
+
+TWO HOLDS OF MINE THAT DIED AND WERE WRONG, NOT THE GAME. (1) That a whole kick with the stand-in laid over it is the game alone pixel for pixel: 278 of 735 px differ on the first tick, because the piece's part see-through px are laid twice. (2) That every px the stand-in changes is a px the game's own kick changed: dust the colour of the earth under it moves no px laid once and moves it laid twice. Both are written in the script's head.
+
+NO FAULT OF THE GAME FOUND. What a fresh eye would fault on the strip, by the kinds of kit/FAULTS.md:
+- one thing reads as another: the level's own pale curls painted on the floor and the kick's dust are near one colour on this floor; where a kick falls on a curl it is hard to tell them apart (the computer's pictures 10 and 12).
+- empty or unfinished area: none seen. flicker or pop: not read from a strip; the built film of 2:48 PM is the measure of that.
+- the going (pictures 10 and 12) is faint at true size on the computer; that is the kick as ruled, said so it is not taken for a miss.
+
+MY SLIPS, said plainly. (a) STATED from my notes of this session, not measured again: the computer's pair ran wholly on tree 0e8c114d; the upright phone's pages were loaded on 0e8c114d and I then switched the branch under the running server to the crank scratch, which holds 0e8c114d merged and differs from it in three dev files of the crank draft only. (b) The pack with the frames was a scratch graft, not the packer's whole pack: public/assets copied to a temp folder plus the six fx-hoof frames cut from the packer's own sheet (my sparse clone's packer lacks 292 frames of two big bodies), the same px a L; both scratch packs are removed. So this look proves the painter and the scene's item on the joined tree; it does not prove Q1's pack, which is his to measure.
+
+RAN: the look's script alone (python3, no tsc, no test, no build: no code of the game moves in this commit). The stills (about 500 MB) are removed after this commit.
+
+## Dec 7, 2026, 3:40 PM MT: THE OWED ROW OF THE HOOF-DUST'S TAKE IN ASSETS.md (one commit over 5d7d1b52; handed to the sheets builder and the lead), and the crank film MAILED
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE FAULT, MINE: the hoof-dust's one take (`assets-src/fx-hoof/original/t1_hoof_kick.png`, Dec 7, 10:11 AM MT) was committed with its recipe and NO row in `ASSETS.md` (the ledger's rule: "A row is added by the agent that keeps the picture, in the same commit as the picture and its recipe"). It stayed unseen because no pack held the six frames until the sheets builder packed land 1 over 5d7d1b52 (his mail of 3:37 PM MT, STATED: `tests/doorways/rights.test.ts` red, 1 failed: "its original assets-src/fx-hoof/original/t1_hoof_kick.png has no row in ASSETS.md").
+
+THE CURE: 0e8c114d0a138ea91fa81eac8c6eb499a8eba070, branch `agent/world-effects-hoof-row`, ONE commit over 5d7d1b52839e3e330b9241347c7823545cec071a, ONE path: `ASSETS.md`, one line at the end of the table Pictures (l.1125), in the shape of the keg's row (l.897); the row says it was added late. Pushed 3:40 PM MT; the trailer check clean. MANIFEST not moved; no ride.
+
+MEASURED:
+- by the ledger's own reader (`tools/marks.mjs`, `rowsOf` and `check`, given `ASSETS.md` and `assets-src/fx-hoof/` alone): the path has its row at l.1125; block `caBX`, 23,588 bytes; model `gpt-image-2.6-flare`; the row names it; no fault. The row's first cell names that one file alone under the kept folders, so it speaks for no other picture.
+- the whole `npm run marks` DOES NOT RUN in this sparse clone (it reads every owner's originals; the first it lacks ends it). Not a measure of mine.
+- on that tree, 3:39 PM MT: 47 files, 837 passed, 0 failed, 0 skipped, 5 expected fail (`tests/doorways/rights.test.ts`, `tests/data/assets-rows.test.ts`, `tests/tools/marks.test.ts`, `tests/world/effects/`, the quick list). No code moved; tsc and build not run anew.
+- of my 24 parts with a `part.json`, the 27 originals their frames name each have a row now (a script over `rowsOf`); none other is owed.
+- NOT MEASURED BY ME: the sheets builder's red itself gone: my tree holds no pack with the six frames, so `rights.test.ts` was green here before the row too. His to measure over his pack.
+
+ASKED OF THE LEAD (the mail sent at 3:40 PM MT by the clock; my mail to the sheets builder wrote "3:41 PM MT (clock read)", a minute ahead of the clock I had read: my slip, nothing sent is rewritten): whether 0e8c114d takes 5d7d1b52's place for the scene builder's merge or rides under the pack alone; my pick: it takes its place.
+
+THE CRANK FILM: mailed to the lead at 3:25 PM MT with the film and the strip (sha 17a2ff1f of this branch: the report's line of ONE RIDE made to say the script's own boxes, 32.8 and 38.9 px, 9.5 and 10.8 px; no code moved since 6c68f6fa). This branch now holds 0e8c114d merged under it (ASSETS.md alone). Nothing wired for the crank before the lead's word on the film.
+
+WHAT I CHECK FROM NOW ON: a take kept gets its row in the commit that keeps it; before any hand-in of a part, the script over `rowsOf` above.
+
+## Dec 7, 2026, 3:23 PM MT: THE CRANK GLINT, THE FILM OF OFFER C BESIDE ONE OTHER FORM, before any build (a scratch, branch agent/world-effects-crank-film; nothing wired)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE RULING (the lead, 6:53 AM MT, (f)): "one film of C before any build ... a real fight with the knights hits landing on him inside the window ...; computer and upright phone at true size; Flashing on, then off. (3) beside C ONE other form of your pick that no hit of the game wears ... Nothing wired for the crank before my word on the film." And 1:49 PM: "the cranks film of C goes on." And 2:56 PM: "Take your own next row and name it in your next mail": THIS ROW, O1461, the crank's glint.
+
+WHAT THE SCRATCH HOLDS (over 5d7d1b52, which holds main d84a114e with the scene's `spin` and the giants' handle turning through the whole window)
+- `src/world/effects/dev/crank.ts`: the form G, THE GRIP'S GLEAM (my PICK of the one other form): no star; three rounds of paint, pale brass, on the handle's grip in the picture of the turn the body shows; steady, dying over the window's last share; the same under every word of `flashing`. Its shares are PICKS of the look in CRANK_GLINT (`bead` and those beside it); no number of the game typed.
+- `src/world/effects/dev/dev.ts`: the draft now reads the window off his item (`item.spin`, src/contracts/world.ts l.370 to l.382) and no longer off the rules; the rules' count is kept beside it in what the page says. The grip's place in each picture of the turn handed in by the still job. The log of a fight's ticks with his health (`crankAll`), read and never written.
+- `src/world/effects/dev/still.mjs`: `--crank film:<from>:<count> --crankbox x,y,w,h`: seven pictures a tick cut from the window at their own size; the grip's place in each picture of the turn and its breadth read from assets-src/body-la1-brigand-quarrelmaster/layers.json as turn-crank.py moves it (never typed).
+- `assets-src/fx-crank/crank_glint_film.py`, `proof/crank-glint-film-measures.json`, the strip under proof/, `faults/crank-glint-film.txt`. The film is in out/work/mail (mailed, not committed).
+
+THE RIDE (MEASURED on the rules' state, read by the page)
+- With the page's own first weapon NO hit of the knight's landed inside any window: 14 windows of the fight to tick 21000 on both the computer and the upright phone, his health fell on 97 ticks of the fight and on none inside a window (the knight stood 2.5 to 10 L off).
+- With the Longbow as the first weapon (`--starter longbow`, the dev page's own door): 11 windows to tick 21000, hits inside 8 of them. THE FILM'S: ticks 16272 to 16331, one WHOLE window of 60 ticks. His health falls on the window's ticks 3 (20), 38 (14), 55 (20) on the computer and 3 (20), 24 (18), 55 (30) on the upright phone, with smaller falls of 0.12 to 0.14 between (a lasting harm's). The two windows are two rides of the page and differ in their hits.
+- `item.spin` equals the rules' count on all 60 ticks of the window and is absent on the 16 ticks about it, in both windows.
+
+MEASURED BY THE SCRIPT before the film was written (76 ticks a window, both windows; it stops if one fails)
+- THE CUT: the first cut is the whole window's picture in its box, pixel for pixel.
+- ONE RIDE: C and G are the game as it is outside their own box (C within 32.8 px of the knuckle on the computer, 38.9 on the phone; G within 9.5 px of the grip, 10.8 on the phone) and whole on every tick the crank does not spin; the same under Flashing off.
+- THEY DIFFER: C from the game as it is on every tick of the window (109 to 376 px on the computer, 147 to 540 on the phone); G (124 to 135; 185 to 194); C from G.
+- THE PLACE: the offset measured, 0 wanted: C's middle 1.01 px at the most from the knuckle's px the page said (0.90 on the phone); G's middle 0.39 px from the grip's (0.59); G's middle 1.22 px at the most from the nearest px of the handle AS DRAWN (1.48), the twin's handle half a turn on.
+- THE SIZE: C's light 42 x 32 px at the most (50 x 39), the piece's file 123 x 98; G 13 x 13 px (16 x 16).
+- FLASHING OFF: C lays the steady glint alone, as paint (greatest change 31 to 506 of 765; under ON 559 between twinkles, 732 on one); G changes the same px by the same on 56 of 60 ticks (54 on the phone; on the others the game's own picture under it differs: the scene's flash of a struck body, 8 ticks after each hit under ON, none under off).
+- THE FILM: 1350x426, 17.40 s, 2,831,315 B, 60 pictures a second; Flashing on, then off; under each the window twice at true speed, then once at a quarter. Panes: computer the game as it is, C, G; upright phone C, G. Read back, its px at the forms stand 13 to 15 of 255 off the stills' (worst 19): SOFT. A first making with the phone's panes standing still (416x738 each) stood 17 to 20 off and was not kept; the phone's panes now RIDE WITH HIM (said in the film's own words).
+- THE STRIP: 1136x1452, 2,381,915 B: the same pictures unsoftened at the window's ticks 2, 9, 16, 29, 39, 49, 57.
+
+MEASURED on this tree (start 3:21:38 PM, end 3:22:49 PM): tsc exit 0; vitest (tests/engine-math.test.ts, tests/no-clock.test.ts, tests/world/effects/) 44 files, 764 passed, 0 failed, 0 skipped, 5 expected fail; node tools/build.mjs exit 0. src/data/MANIFEST.json not moved. No ride stored. No test of mine covers the dev page's draft (it is not of the game).
+
+WHAT A FRESH EYE WOULD FAULT (whole in assets-src/fx-crank/faults/crank-glint-film.txt): C: its twinkle and a hit's burst stand on him together on the window's first ticks (one thing reads as another); weak as paint under Flashing off. G: 13 px, no pulse, lost where the bow lies across his body (small, unfinished); it hops some 6 px with the handle's four pictures thirty times a second (flicker: UNKNOWN to me, I cannot watch a film run). The film: soft; silent (the ratchet is not mine). NOT SHOWN: a window an opening ends, the stronger form, the aim-down layer, the iPad, the sideways phone, Flashing reduced.
+
+PICKS (2): `src/world/effects/dev/crank.ts` CRANK_GLINT `bead` and the five beside it (the look of G; game-plan/boss-cards/LA1-borderland-keep.md l.65 names "a glint on the gear" and no look); `assets-src/fx-crank/crank_glint_film.py` the film's picks (LEAD, TAIL, the panes, AT, the phone's pane riding).
+QUESTIONS, each with my pick, nothing built on any: (a) C or G: my pick C. (b) A second film of a window an opening ends: my pick no, not before the word on this one.
+THE DISK: 1,928 MB free at the start; 1,067 MB at the least (the film's stills, 757 MB, removed after the film); 2,298 MB now. No fetch.
+NOT DONE: nothing wired; the film not watched running by me; the trip 5c34df2c not merged over main (not asked yet).
+TAKES: none new (37 in all).
+
 ## Dec 7, 2026, 2:48 PM MT: THE SCENE BUILDER'S JOIN bc2d23c7 OF MY FOUR FILES READ: YES; and ONE test of mine restated on it (branch agent/world-effects-hoof-order, one child of bc2d23c7)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
