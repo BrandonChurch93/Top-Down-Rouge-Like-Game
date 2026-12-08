@@ -40,7 +40,11 @@ export type StacksReader = (state: State, enemyId: number) => Stacks;
 /**
  * A STAND-IN for the weapons builder's reader of the statuses of one enemy with the stacks of Chill (ordered
  * of him by the lead on Dec 8, 2026, 3:31 AM MT; the contract tells what a body shows, Enemy.shown, and no
- * stack): no stack is known, so a Chill that shows carries one pip. To undo: his reader in this one line.
+ * stack): no stack is known, so a Chill that shows carries one pip.
+ * HIS READER IS WRITTEN AND NOT IN THIS BASE (the keeper's row O2020; `statusRow(enemy, tick)` of
+ * src/sim/weapons/frame, which gives `{ stand, chill }`; his mail of Dec 8, 2026, 4:37 AM MT, his head
+ * b7b9d739d on agent/weapons-o2008). To undo, once it has landed, this one line:
+ *   (state, id) => { const body = enemyById(state, id); return body === undefined ? {} : { chill: statusRow(body, state.clock.tick).chill }; }
  */
 export const stacksOf: StacksReader = () => ({});
 
