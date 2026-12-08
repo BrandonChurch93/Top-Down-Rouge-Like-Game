@@ -38,9 +38,14 @@
 // Gone, with the joined head: two todos of tests/sim/boss/beat and one of tests/sim/boss/run-stop. The owners
 // of the five are READ from the commits that wrote the places and confirmed by no owner yet.
 //
+// ADDED (Dec 7, 2026, the cards and chests' builder, over the apps' builder's a015b1f7, by the list's own rule
+// above, "TO ADD A SKIP: add its row here in the same hand-in"): 1 place new, a fails of tests/app/chest-show/
+// words (a known failure by the lead's ruling of 6:36 PM MT: Flashing turned on in mid lock).
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
+  { file: 'tests/app/chest-show/words.test.ts', how: 'it.fails', name: 'Flashing turned on in mid lock: the steps since the flash are the steps since one the player told (KNOWN FAILURE, the lead\\\'s ruling of Dec 7, 2026, 6:36 PM MT)', owner: 'cards_chests_builder', lifts: 'the mend of the schedule of the show ruled by the lead on Dec 7, 2026, 6:36 PM MT (src/app/chest-show/index.ts: the ask keeps the step Flashing was turned on at), owed in the next sha of the cards and chests builder; no row of the mappers list yet' },
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'keeps no picture on the disk unless a folder is named, and then each as it was given, under the names the folder had before', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
