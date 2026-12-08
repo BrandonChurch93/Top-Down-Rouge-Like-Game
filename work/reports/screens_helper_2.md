@@ -4,6 +4,53 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## KIT 112 UNDER THE LOCK ROW (Dec 7, 2026, 10:45 PM MT, clock read)
+
+The lead's word of Dec 7, 10:06 PM ("lay KIT 112 (07a3155bc6a9ecb6399baf12708e173564d04b33) under your row now, by
+full sha, no rebase, no force, and run chest-parchment once on the result, with your list after it; mail the one
+sha and the three reds by name again as they then stand").
+
+THE MERGE: 75a33032d685a1494dcb05daf4ec8a0304434ec3, over the lock row e1bacb55acf3883ee37955736deaadd6b0f465b5;
+KIT 112 fetched by its full sha (6.4 GB free before it), a child of KIT 111, five commits, no conflict, eleven
+paths, all the kit's (assets-src/ui-kit, pipeline/art/ui_kit.mjs, public/assets/ui/kit/register.json,
+public/assets/ui/pack.json, tests/world/kit/ui_kit.floors.test.ts, his report). No file of mine moved.
+
+MEASURED on the tree of 75a33032 (Dec 7, 10:06 PM to 10:44 PM):
+- `tests/ui/binders/chest-parchment.test.ts`, once, alone: 1 file, 3 passed, 0 failed.
+- The list (as in the section under this one): 355 files: 349 passed, 5 failed, 1 skipped; 4263 tests: 4229
+  passed, 6 failed, 23 expected fail, 5 skipped; 2083 s. One file and three tests more than on the lock row:
+  the kit's new tests/world/kit/ui_kit.floors.test.ts (3 passed).
+- THE SIX REDS, BY NAME:
+  THREE AS ON THE LOCK ROW, none in a file of mine:
+  1. tests/tools/parts-screens.test.ts "the committed table is what is read here" (the chest's row: 156 carried
+     files made here, 144 in the committed table).
+  2. tests/ui/boss-name-wide.test.ts "the table of the clear room is the carry's: by window the least room a
+     carried plate of one line keeps between its sample's end and its inner rim, and every such plate is the
+     rule's width to half a unit".
+  3. tests/ui/boss-name-wide.test.ts "a wider name stands on two lines on a plate as wide as the bar and one
+     line higher, on every window".
+  THREE TIME LIMITS OF ONE STALL, not reds of the tree:
+  4. tests/app/chest-ground.test.ts "phoneSideways: on a ride, every step of a chest from its landing to its
+     summary lays the chest's ground alone; Pause over the ride lays live play's": "Test timed out in 240000ms".
+  5. tests/ui/bar-kinds.test.ts "phoneSideways: a level with the Twins: the app tells each kind's number before
+     its fight and at no step of a fight, by the rule's own steps": "Test timed out in 240000ms".
+  6. tests/ui/carry-screen.test.ts "every copy equals its source (skipped where neither research/ nor the commit
+     is on hand)": "Test timed out in 120000ms".
+  The three files were in flight together and each took about 273 s (274823, 272745, 273712 ms) where on the
+  lock row's list each took about 20 s (20701, 19525, 18883 ms). RUN AGAIN AT ONCE, the three files alone on the
+  same tree: 3 files, 33 passed, 0 failed, 23 s. WHY the machine stood still for those minutes: UNKNOWN (nothing
+  of mine ran beside the list). The whole list was not run a second time.
+- Every file of tests/world/kit passed (44 files), tests/world/kit/ui_kit.test.ts (29) and ui_kit.lay.test.ts
+  (40) among them.
+- `npx tsc --noEmit -p .` 0; `node tools/plan-values.mjs --check` 0; `npm run build` 0 (dist 997 files,
+  154917252 bytes); `node src/ui/carry-layouts.mjs --check` 0 (1080 layouts, 0 copies differ).
+- No whole `npm test` (the lead's rule of the disk). Free disk 6.4 GB.
+
+KIT 113 (db650dbdc4078a73e8d0ac3d890b999e9a371334, named by the kit builder at 10:11 PM as a child of KIT 112
+with the same register) is NOT merged here: the lead named KIT 112.
+
+MANIFEST not moved by me. PICKS: none new.
+
 ## THE LOCK ROW OVER KIT 111, THE LOCK'S NAME WRITTEN WHOLE (Dec 7, 2026, 9:55 PM MT, clock read)
 
 The lead's word of Dec 7, 9:13 PM ("lay the lock row over KIT 111 47a91497697640e229a99741638134bf044febec with
