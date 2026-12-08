@@ -50,6 +50,8 @@ let barShare: number | undefined;
 /** The way of the bar's row (dev/status-bar.ts, BAR_ROW_WAYS); none: the row as it is laid now. */
 let barWay: string | undefined;
 let barOrder: string | undefined;
+/** Whether each mark of the bar's row stands a whole number of pixels from its place alone (dev/status-bar.ts, `whole`; MARKS 153). */
+let barWhole = false;
 /** The row of the body `id`: with its stacks, written by hand (status-lay.ts), where pips are asked. */
 const layRow = (sink: WorldSink, shown: readonly string[], x: number, foot: number, size: number, id: number): number => (way === 'shaded' ? layShadedRow(sink, shown, x, foot, size)
   : pips === null ? layStatusRow(sink, shown, x, foot, size, 1, way === 'picture') : layStatusRow(sink, shown, x, foot, size, 1, way === 'picture', statusStacksOf(id), pips, pipLook));
@@ -148,11 +150,11 @@ const overKnight: WorldPainter = (it, sink) => {
     const of = state;
     const body = of.enemies.find((e) => barAtTopShows(of, e.id));
     if (!body) return;
-    const laid = layBarRow(sink, of.view, body.shown ?? [], pips === null ? {} : statusStacksOf(body.id), way === 'picture', pipLook, barChip, barStrip, barShare, barWay, barOrder);
+    const laid = layBarRow(sink, of.view, body.shown ?? [], pips === null ? {} : statusStacksOf(body.id), way === 'picture', pipLook, barChip, barStrip, barShare, barWay, barOrder, barWhole);
     if (laid.bar) bars++;
     count(laid.marks);
     // Where the row was laid, said back for a sheet (MARKS 152): each mark's place across in px of the picture, by barRowPlaces's own reckoning.
-    places = barRowPlaces(sink, of.view, body.shown ?? [], barChip, barWay, way === 'picture', barOrder, pips === null ? {} : statusStacksOf(body.id), pipLook).map((m) => ({ look: m.look, px: (sink.widthPx ?? 0) / 2 + (m.x - of.view.x) / (sink.pixelL ?? 1) }));
+    places = barRowPlaces(sink, of.view, body.shown ?? [], barChip, barWay, way === 'picture', barOrder, pips === null ? {} : statusStacksOf(body.id), pipLook, barWhole).map((m) => ({ look: m.look, px: (sink.widthPx ?? 0) / 2 + (m.x - of.view.x) / (sink.pixelL ?? 1) }));
   } catch { /* a bar that cannot be laid is left out: the picture stands */ }
 };
 let bars = 0;
@@ -160,7 +162,7 @@ let bars = 0;
 let places: { look: string; px: number }[] = [];
 
 /** From now on lay the rows of this state's bodies (`null`: the game as built). To be called once the door was. */
-export function statusOver(of: State | null, as: StatusWay = 'built', withPips: StatusPipWay | null = null, ofLook: StatusPipLook = STATUS_PIP.look, ofChip?: string, withStrip: boolean | string = false, atShare?: number, rowWay?: string, rowOrder?: string): void {
+export function statusOver(of: State | null, as: StatusWay = 'built', withPips: StatusPipWay | null = null, ofLook: StatusPipLook = STATUS_PIP.look, ofChip?: string, withStrip: boolean | string = false, atShare?: number, rowWay?: string, rowOrder?: string, rowWhole = false): void {
   state = of;
   way = as;
   pips = withPips;
@@ -170,6 +172,7 @@ export function statusOver(of: State | null, as: StatusWay = 'built', withPips: 
   barShare = atShare;
   barWay = rowWay;
   barOrder = rowOrder;
+  barWhole = rowWhole;
   if (of === null) return;
   for (const e of of.enemies) {
     const look = bodyLook(e.body).id;

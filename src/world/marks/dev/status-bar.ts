@@ -257,10 +257,22 @@ export function barRowLift(look: StatusMarkLook, pictured = false): number {
  * `order` (BAR_ROW_ORDERS by name; MARKS 149): the marks in that order, each at the place of its number in
  * it; with `kept` a mark's place is its number among the five in that order.
  * `stacks`, `pip` (MARKS 150): the stacks handed and the pips' look, for what is drawn of the first mark of `flush`.
+ * `whole` (MARKS 153, an offer): each mark a whole number of pixels from where it stands as a row of one.
  */
 export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, shown: readonly string[], chip?: string, way?: string, pictured = false, order?: string, stacks: StatusStacks = {}, pip?: StatusPipLook, whole = false): { look: StatusMarkLook; x: number }[] {
-  // RED (MARKS 153): `whole` is taken and not yet heeded.
-  void whole;
+  const laid = barRowPlain(sink, view, shown, chip, way, pictured, order, stacks, pip);
+  const pixelL = sink.pixelL ?? 0;
+  if (!whole || !(pixelL > 0)) return laid;
+  // `whole` (MARKS 153): each mark the nearest whole number of pixels from where it stands as a row of one,
+  // so that what is drawn of it is what is drawn of it alone, set aside. A row of one is not moved.
+  return laid.map((m) => {
+    const own = barRowPlain(sink, view, [m.look], chip, way, pictured, order, stacks, pip)[0]!.x;
+    return { look: m.look, x: own + Math.round((m.x - own) / pixelL) * pixelL };
+  });
+}
+
+/** The places of a row as they are reckoned, on no pixel: barRowPlaces without `whole`. */
+function barRowPlain(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, shown: readonly string[], chip?: string, way?: string, pictured = false, order?: string, stacks: StatusStacks = {}, pip?: StatusPipLook): { look: StatusMarkLook; x: number }[] {
   const place = barRowPlace(sink, view, chip);
   if (place === null) return [];
   const row = barRowInOrder(shown, order);

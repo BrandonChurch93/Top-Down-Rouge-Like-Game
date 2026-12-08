@@ -271,6 +271,8 @@ export interface Asked {
   barWay?: 'close' | 'kept' | 'left' | 'edge' | 'flush' | 'even' | 'level';
   /** With `bar`: an order of the row drawer's own by name (dev/status-bar.ts, BAR_ROW_ORDERS; MARKS 149, an offer): `calm`, Rot, Burn, Bleed, Chill, Shock; left out or `contract`, the row's own order. */
   barOrder?: 'contract' | 'calm';
+  /** With `bar` and a way of the row: each mark a whole number of pixels from where it stands as a row of one (dev/status-bar.ts, barRowPlaces, `whole`; MARKS 153, an offer). */
+  barWhole?: boolean;
   /**
    * Of the lay `status` alone: the view the still's ride starts at, a row of the list `field_zoom_start_choices`
    * handed as the ride's own (RunStart.fieldZoomStart): `closest`, the least row (a mark is drawn largest);
