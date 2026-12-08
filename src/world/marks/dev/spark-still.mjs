@@ -37,7 +37,8 @@ const floorOf = (id, name = id, place = null) => {
   return { id: name, floor: id, land: m[1], level: Number(m[2]), place };
 };
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/spark';
-const PAGE = '/src/world/marks/dev/pack.html';
+// `--point-one`: the page at one pixel a point in every window, as it stood before MARKS 132 (pack.ts, `?point=one`), for a proof alone.
+const PAGE = '/src/world/marks/dev/pack.html' + (a['point-one'] === true || a['point-one'] === 'true' ? '?point=one' : '');
 const SET = typeof a.set === 'string' ? a.set : 'sheet';
 if (!['sheet', 'floor'].includes(SET)) { console.error(`spark still: there is no set "${SET}": sheet, floor`); process.exit(1); }
 if (SET === 'sheet' && typeof a.places !== 'string') { console.error('spark still: the set sheet asks --places <PLACES.json>'); process.exit(1); }
