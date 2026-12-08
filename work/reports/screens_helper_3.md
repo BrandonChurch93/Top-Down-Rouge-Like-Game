@@ -2,6 +2,45 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 7, 2026, 6:37 PM MT: THE CURE OF THE WORDS IN THEIR BOXES (the lead's orders of 1:00 and 1:05 PM MT; Brandon's first point of Dec 5: "Pretty much everything is misaligned inside of its container")
+
+HEAD: see the mail. STANDS ON trial/t58-cut1 4b557790d5103bb5955f4bfdff0d945d3be4b9aa (the round of the tougher foes, over main d84a114ef638213131950148c2f37b699f84ab89), merged under it, never rebased. The whole run's figures stand in the hand-in mail (this entry is committed before that run).
+
+THE RULE (the lead, 1:00 PM): "every word judged on a container stands with the middle of its capitals body within 2 px of the middle of the painted face of its container, up and down and across, in the four windows at Text 100 percent; where a plate carries two lines, the lines taken together."
+
+COMMITS, red first:
+- da988bb8d RED: the check the repo keeps. tests/ui/words-middle.mjs (the judge), words-middle-inpage.js (reads the page), words-middle-looks.json (52 looks, the four windows), words-middle-page-check.mjs (run after `npm run build`: `node tests/ui/words-middle-page-check.mjs [--window=<name>|all] [--only=<screen>[/<moment>]] [--rows=<file>] [--crops=<folder>]`, last line `words-middle: PASS|FAIL`), words-middle.test.ts (the judge's own clauses on made cases, in vitest). The ONE lent line of src/app/game.ts (the lead's lend (5)): l.447, `if (driven) Object.defineProperty(globalThis, '__composed', ...)`, a door of the driven page alone; no line that the game at play runs. No test holds a list of doors (searched tests/ and tools/ for the door's name and its like: none).
+- e573395b9, 6f91f83b9, c501ee8e9, b0305bd38: the cure and the judge's last reading (a word the composer tells on several lines is a block). src/ui/strip-words.ts `capsOnPlates` and src/ui/compose.ts (both lent), tests/ui/words-by-capitals.test.ts (10 clauses on made plates).
+
+THE COUNT, by ONE judge on ONE base, MEASURED 6:12 to 6:18 PM MT by the page check on a build of each code: 428 words judged in 52 looks. BEFORE (the base's src/ui/strip-words.ts and compose.ts in the tree): 180 off (computer 43 of 93, iPad 50 of 110, upright phone 49 of 110, sideways phone 38 of 115). AFTER: 0 off. Word by word: 200 nearer the middle, 227 the same, 1 further and within the rule (OUTFITTER on header.plate, sideways phone, 0 to -1 px).
+
+THE CURE BY RULE, in the place that lays a word:
+- (A) a word the pass "capitals on plates" does not mark is marked and laid by its capitals in its own box; a block of lines by the top of its first capitals and its last baseline (the box moved by whole points). A word of one line in a box one line high, set at its top or foot, takes the mark too.
+- (B) the lift for a tail is capped at 2 px (`TAIL_LIFT_MOST_PX`), and no further than keeps the middle of the capitals within 2 px of the middle of its plate or of the plate's lit flat face (the check's readings). A word given its mark by (A) that holds a tail, alone on a plate of the kit, is lifted by the same rule; the words of one row share the lift.
+- (C) a word that shares its plate with a picture stands in the middle of the room the picture leaves; a word alone on a thing, over the middle of its face, stands on that middle where its box does not.
+- DELETE SAVE (the lead's (D)): cured by (A), no row left of it.
+
+FIVE FAULTS OF THE CURE FOUND BY MY OWN WHOLE RUN OF 5:15 TO 5:40 PM MT (17 reds in 13 files on 6f91f83b9; none was handed in) AND MENDED:
+1. A banner's words (tail-plates.json `stacks.left`) stay as the file lays them: a Dread name of two lines stood 3 px onto the kind word on the computer (first ten minutes).
+2. A thing that holds the whole window is no container: the clock "10:00" had moved 16.75 px.
+3. A notice over its bar is left: it is laid by its ink already.
+4. The clip of a cut word moves with the word.
+5. A stat's plate whose figures carry pictures and which is not laid as cells stays as main lays it (the pause's "Hits taken" at Text 125 on the upright phone: the picture stood 8 px onto the label). A stat's plate with no picture (the bestiary's three) takes the rule.
+Also: a key cap whose word is given its mark stands on its legend's line (buy_confirm's Q and E stood 2 to 5 px under their legends).
+
+MY OWN CLAUSES THAT THE RULINGS REPLACE (no expect of another owner's test is moved):
+- tests/ui/caps-on-plates.test.ts: (i) "a heading with no plate is not marked" and (iii) "two words on one plate keep the file's own lines" now COUNT such words (ruling (A): 24,438 and 377) and leave them to words-by-capitals and words-middle. The clause of the 2 clear rows admits a word lifted as far as the cap gives and LISTS it by plate (ruling (B)). "NOTHING WORSE THAN MAIN ... hangs no lower than on main's line" is replaced by the clause of the TAILS ON THE RIM (the lead's one bound of (B)): listed by plate and Text size, each one at the Text size as carried, none lifted further than the cap; and the words that stand lower than on the unmarked line are counted (1,007; on the base 0).
+- tests/ui/boss-name-wide.test.ts "a name of one line ... 2 clear rows": admits a name lifted as far as the cap gives and lists it: 6,009 of 15,972 layings of every name in every carried file, all "its tail 1 clear" (sideways phone at 48 and 46.5 px, upright phone at 48 px).
+- tests/ui/tall-kinds.test.ts "the tall ribbon is not too low": the same, 46 of 91 names with a tail in 27 files (1 clear: 11, 0 clear: 27, -2 clear: 8, those at Text 150 on the computer).
+- tests/ui/key-legend-line.test.ts: a legend may carry the mark; its line is then read by its capitals.
+
+WHAT RULING (B) COSTS, MEASURED by tests/ui/caps-on-plates.test.ts on both codes (6:20 and 6:22 PM MT): TAILS ON A RIM at the foot of their plate, in every carried file at every Text size: base 60 (chip 49, section.pill 11, all at Text 150); cure 465: at Text as carried 6, at Text 125 207, at Text 150 252; by plate badge 2, chip 183, key.wide 3, pill.dark 8, pill.dark.plain 144, section.pill 106, stepper.plate 19. THE SIX AT TEXT 100: "Damage by weapon" on section.pill, sideways phone, defeat (boss_ring, standard, weapon_revealed) and victory (first_clear, unopened_chests, weapon_revealed): lifted 1 px, the tail 1 row on the gold line (the plate stands at y 400.5, 70.5 px high, letters of 48 px). Mailed to the lead at 6:32 PM MT at once with a sheet of three states (a fault of the first ten minutes). RULED by the lead at 6:33 PM MT: my pick, YES: a FAULT named with its crop, not lifted further; the cap of 2 px and the bound of 1:05 PM stand; the check stays green; the kit's row (section.pill too low for its letters on the sideways phone: 70.5 px high for letters of 48 px) is written by the lead into kit/REQUESTS.md. THE CROP (mailed with the hand-in, not committed): `Dusk Knight - FAULT a tail on the rim, Damage by weapon on section.pill, defeat standard, sideways phone, Text 100, true size, the cure over 4b557790 over main d84a114e.png`, 580 x 92 px at true size, cut from the still of `node tests/world/kit/stills.mjs --source --windows phoneSideways defeat/defeat_standard`: the tails of g, y and p end 1 row on the gold line at the plate's foot. THE OTHER WAY, tried and taken out again (STATED): a row whose tail would stand on the rim takes the whole cap of 2 px: 424 on a rim, none at Text 100; the check then reads that word 2.5 px too high (1 of 428 off).
+Tails short of 2 clear rows of the lit face after the capped lift (the kit's rows, D2), by plate: badge 6, chip 272, key.wide 75, pill.dark 10, pill.dark.plain 336, pill.pale 113, plate.boss_name 60, section.pill 151, section.strip.iron.tall 56, stepper.plate 146. Mailed to the kit builder as rows, no patch.
+
+NOT IN THIS SHA (the lead's (5)), and what I would measure next: the words under a shade first (they are the ones a player reads at a pause and a confirm, on every run, and the judge needs only to read the composed list under the shade instead of the paint); then the 104 and 11 where the readings disagree; then the other Text sizes (the tails on a rim above show that 125 and 150 are where the plates are too low); the 2,620 words in panels of several lines last. ACROSS is not judged by the check (NOT DONE): it reads up and down alone.
+
+KNOWN, NOT CURED (the lead, 5:04 PM): LEVEL CLEAR under a Dread name of two lines on the upright phone ends 33 px under the strip (3 names), as under plain bosses on main (src/ui/hud-top.ts l.165). PROBE 2 (the pointed plate KIT 106): not cut in.
+
 ## Dec 7, 2026, 4:25 PM MT: THE ONE NAME UNDER THE STRIP, CURED BY THE LEAD'S RULING (a): one line at the floor of text between the plate's inner rims
 
 HEAD: see the mail. A child of 175136fc021947438a5bfd1bc16997839a9df4ad (the name rows, taken for the round of the tougher foes).
