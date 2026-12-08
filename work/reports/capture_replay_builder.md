@@ -7,6 +7,31 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## ROUND T59: THE ONE RIDE ANEW ON THE TRIAL HEAD (sha 0d4535829fd5695ed93201d97221621ef1363eaa); written Dec 8, 2026, 5:05 AM MT (sandbox clock by `TZ=America/Boise date`)
+
+Ordered by the lead Dec 8, 4:17 AM MT. Head on trial 271d88f1ac4af04052634cacaabe3998104f5d39 (refs/heads/trial/t59, tree b121b8d511db5ba0c6657cf5af7e0dcad8ea8119), fetched by its full sha after he named it. Handed in 4:31 AM, TAKEN by the lead 4:35 AM.
+
+- THE SHA. 0d4535829fd5695ed93201d97221621ef1363eaa on branch agent/capture-t59: one commit over 271d88f1, no merge, tree 8e21bf1dd4319a0cf15562a01e98f5e1d3857d94 (MEASURED). It moves ONE path: `judged/la1-5-none-seed-20261202-wide.json` (MEASURED, `git diff --name-status 271d88f1 HEAD`). src/data/MANIFEST.json does not move (MEASURED). No README line, no view of config/showcase.json, no tool, no test.
+- HOW. The ride's own stored inputs were played on a clean tree of the head by tools/lib/replay-run.mjs (`openRules`, `playFile`), by a scratch script in out/work/t59 (git-ignored, not in the sha), and the file was written again with the played checkpoints. The switch of the 2D canvas was NOT in tools/browser.mjs (checked out again before the fetch), and the play launches no browser (MEASURED: the file of the head as it stands). The file before its checkpoints is byte for byte as it stood (MEASURED, the two texts compared up to `"checkpoints":[`): format 1, seed 20261202, data set facc23d8…f39b, buildCommit 4b557790d, the start, cap row computer, 5024 inputs, 43117 steps. PICK (the lead's mail of 4:17 AM: "the input lines equal, the checkpoints alone made anew"): buildCommit stays 4b557790d, the commit the inputs were ridden on; the checkpoints are of 271d88f1. Undone by one field.
+- WHAT MOVED (MEASURED). 6 of 107 checkpoints, numbers 96 to 101, each in its sum alone; the step, the world tick and the name of each stand:
+  - 96 bossDeath, step 40578, tick 39856: 738950526d900b83 -> 197437a7ac226de8 (the same two sums floor reader 1 measured, STATED by the lead)
+  - 97 beforeHand, step 40578, tick 39856: 738950526d900b83 -> 197437a7ac226de8
+  - 98 afterPick, step 40599, tick 39857: df4332b696b644b0 -> 0ee417baca4d7dd5
+  - 99 beforeChest, step 40636, tick 39894: 3f320cbd3d6769f0 -> 846279bb92285c8d
+  - 100 afterRecipe, step 40678, tick 39894: 7f883d78e170dbcc -> 869a15f207c38875
+  - 101 afterCollect, step 40699, tick 39895: e682a9e8137ae8da -> 6986dff45e256059
+  - 1 to 95 and 102 to 107 stand. The end stands: 43117 steps, death at tick 42293, banked gold 436, run level 16, 656 kills. NO RIDE'S END CHANGES.
+  - The cause is STATED by the lead and the boss roles builder (his cure a9a26762: what a boss made goes on the step it dies); I did not read the cure.
+  - File sha256 43715f0ef0ccaeb219e5d71c67531e4faa1c5bef977fcd42169f2f6f6cac0204 (was f904a2d0995ec82fc1900f9534c83a0618ee91f9d232e6f0e2b0013eb0e2dca5), both taken from the file in its place.
+- RUNS ON THE SHA, each ALONE on my machine, nothing beside it (MEASURED):
+  - `node tools/replay.mjs judged/la1-5-none-seed-20261202-wide.json`, 4:29:50 to 4:30:59 AM: PASS, 107 of 107 checkpoints equal, the end equal, end hash cec832cbfd19b2ae.
+  - `node tools/judged.mjs --check`, 4:31:35 to 4:45:33 AM (838 s, dist built anew from this tree first): PASS, exit 0: 37 views found again at their seconds in their replays; 6 of 6 views of a screen; 1 of 1 clips of a route.
+  - `npx vitest run tests/capture`, 4:45:33 to 5:03:18 AM (1,065 s): 31 of 31 files, 578 of 578 tests, 0 failed, 0 skipped; tests/capture/players-ride.test.ts 33 of 33 (1,060 s), all 21 rides.
+  - The form: the trailer once as the last line; `git diff --cached --name-status` read before the commit (the one M).
+- NOT RUN on the sha by me: tsc, npm run replay whole, gate, playproof, tests/sim, the whole npm test.
+- A GREEN OWED FROM THE LIST BELOW: tests/capture WITH the word on main 17fae168 ended 31 of 31 files, 578 tests, 1,035.90 s (3:55:40 to 4:12:56 AM, alone, no browser launched by them; MEASURED). The mail of 4:11 AM named it "30 of 31, last not ended".
+- THE CURE OF THE WORD (the lost-context red), where it stood when this order came, all STATED (a probe of mine, no test holds it): the 398 pixels that differ in the wide twin are the lesson caption "Hold to ride" (a pixi Text with a soft shadow, a stroke and a gradient fill). After the context returns the lost page draws its three texts again on the one pool canvas with the same 75 calls, and the first text's canvas comes out one level apart in the alpha of 1,098 part-clear pixels (largest step 2). The same 48 calls of that text played by hand on a fresh canvas, on the same canvas again, and on a cleared one give the first sum every time, in both pages. So neither a used canvas nor the order of the calls is the cause; what the page has that my replay lacks is still open. Work goes on.
+
 ## THE MEASURE BEFORE THE WORD (`--disable-accelerated-2d-canvas` in the software launch of tools/browser.mjs): THE LIST; written Dec 8, 2026, 4:11 AM MT (sandbox clock by `TZ=America/Boise date`)
 
 Ordered by the lead Dec 8, 1:46 AM MT, point 3. Scratch tree: main 17fae1689f179d3a9914e6574024154ef6e00274 with the tables commit 03130800 over it (bots/out alone), the word laid UNCOMMITTED as the last entry of SOFTWARE_ARGS (tools/browser.mjs l.26), nothing of it pushed. Every run below was ALONE on my machine (4 cores, Chromium 1255 headless, SwiftShader, Node v20.20.2), one after another; a wrapper named by SHOWCASE_BROWSER wrote a line for every browser launched, so "launched a browser" is MEASURED, not read. Free disk 1,870 MB at the end (under 3 GB, said; it fell to 1,244 MB while tests/world/kit/ui_kit.lay.test.ts held its 779 MB of stills, which it clears itself).
