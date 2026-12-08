@@ -1,5 +1,244 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 92: THE WAY-OUT CHECK READS A GUARD'S BLOW TO COME (Q1) AND THE BOSS'S OWN MARKS, NO EXCEPTION (Q2), AND SPARES THE MARK THE KNIGHT IS CAUGHT IN (D). ONE MORE STORED RIDE MOVES (la7-5-all-seed-0). THE READER IS NOT MERGED: THE CALL IS READ GUARDED. WITH D, A GUARD'S BLOW TO COME TURNED NO LOCK OF THE 42 RIDES MEASURED
+
+WRITTEN 10:18 PM MT, Dec 7, 2026 (the clock read). THE HEAD: agent/boss-39, this report over 20e03db364013901ee0ad2072a3503fa68c07b86, ONE sha over J 89
+23262336638d341b4b1e949656dd607ecc883f9a: 9fc91524 (the merge of J 91 6b089cb7 under it, the lead's order of
+7:14 PM MT), 51adb204 (RED: the tests alone), 20e03db3 (the code: src/sim/boss/index.ts). Never rebased, never
+forced. Against J 89 the branch moves src/sim/boss/index.ts, tests/sim/boss/wayout-others.test.ts,
+tests/sim/boss/wayout-caught-fights.test.ts (new) and this report, and holds J 91's two files
+(src/sim/boss/bombardier-la1.ts, tests/sim/boss/hold-still-reader.test.ts) as taken. No file of another
+builder moves. src/data/MANIFEST.json: NOT MOVED. No stored ride written. Every figure marked MEASURED was
+run on 20e03db3's tree; every figure marked STATED (scratch) is of a scratch copy that is not committed
+(/tmp/q12/scr, the same index.ts with a switch laid that asks every lock in four readings: main, J 89, S, D).
+
+THREE THINGS THAT COME FIRST:
+1. WITH D, THE READER TURNS NOTHING ON THE RIDES MEASURED (STATED, scratch reader). The lead's condition (3) of
+   8:06 PM quotes my figures of the bed under S: 12 swaps to the plain attack in 73 locks, own hits 74 to 67,
+   harm 958.0 to 871.2. Under D those are gone: the bed's 16 rides hold the same locks, askings, plain
+   attacks, rests, own hits and own harm with the reader as without it and as on J 89, to the last figure.
+   The cause: the 16 locks of the still knight that S refuses (13 on S's own ride) are all a knight under a
+   guard's blow that is 1 to 9 steps from live (Shield Shove 15, Hook 1); no ride clears it; by condition (5)
+   he is caught in it and the new tell closes no way of his. The same on land 1's 26 rides: D with the
+   scratch reader equals D without it in every figure; S with it refuses 40 locks of the still knight, 38 of them by the reader. So Q1
+   as ruled with D is built and held by clauses, and on these 42 rides it changes no fight. A riding knight
+   met a blow to come at 21 locks of the bed and 16 of land 1 and none shut his way.
+   TO UNDO, if the 12 swaps are wanted back: D for the boss's own marks alone (one condition more in
+   `held`), a guard's blow to come read as S reads it. My pick: as built, by the reason of the ruling (the
+   guard hits him whatever the Warlord tells; his reach after it is whole, condition (7)).
+2. MY COUNT OF 7:51 PM IS SET RIGHT. "At most 3 steps live" for a bolt of the Tracking Burst holds in land 7
+   alone, where the bolt flies in pieces. In every other land a bolt flies the card's strike time, 15 steps
+   (0.25 s). boss_reach_margin_s is 0.3 s, 18 steps: the margin covers the gap in every land, by 3 steps. Both
+   bounds are held by the clause of condition (2). It does not come back for an uncovered gap; it is said
+   here because the figure the ruling quotes was mine and was too narrow.
+3. THE READER IS NOT MERGED. No sha of the enemies' reader was named to me. The call is read guarded
+   (index.ts l.1314), against a local text of the type that equals the contract's at d1bf5200 (read by gh
+   api, not fetched: modules.ts l.146 ToldBlow, l.781 toldBlows). With the enemies' module of this tree no
+   blow to come is read: on this sha alone Q1 moves no ride. Every figure "with the reader" below is of a
+   SCRATCH reader of mine in a scratch copy, STATED. Not counted: how often a SHOT entry turns a lock, and one
+   ownerId standing more than once (D's ask): they wait for the real reader.
+
+WHAT IT HOLDS (src/sim/boss/index.ts; line numbers read on 20e03db3):
+- blowsOf (l.1292) reads every hazard on the field that hurts on a tick after the lock and up to the strike
+  and is not spent, not seen and hurting no more, and has no `effect`: another body's (J 89), and now THE
+  BOSS'S OWN (Q2): owner 'boss', his own or a part's, and the giant's inherited move that the enemies' module
+  lays under his id. Live: from now. Told: from liveAt (PICK l.1254, the strict side). NO EXCEPTION (the
+  ruling of 8:06 PM): a hazard its role writes anew each tick is read where it lies at the lock (PICK
+  l.1268). No line of the roles builder's files moves.
+- A GUARD'S BLOW TO COME (Q1): the list of `ctx.modules.enemies.toldBlows(state, ctx)`, asked guarded
+  (l.1314), each entry read as a hazard in its tell is, by its shape, liveAt and endAt; an entry whose
+  ownerId is the fight's own body is left out; every entry is read, so one body may stand in it more than
+  once.
+- THE MARK HE IS CAUGHT IN (D; `held`, l.1114; PICK l.1093): a blow that lies over him at the lock and hurts
+  then, or lies over him and is yet to hurt where no ride clears it before it does (Blow.far, farFrom
+  l.1208: the nearest clear ground as the crow flies against the strides he has; no solid, wall or other
+  blow read there, so he is counted caught only where the open floor would not save him). It refuses neither
+  his wait in it nor his ride out of it up to the tick his circle is first clear; from then it refuses as
+  every other does; its ground is no place all along. A told mark with a hole or a clip is never one he is
+  caught in (the strict side).
+- KNOWN GAP, in the code at l.1274 (condition (1)), and HIT SAFETY at l.1107 (condition (7)).
+- the comment EVERY MARK LIVE THEN (l.1014) says the three kinds; J 89's two PICKs "the boss's own earlier
+  marks are not read" are gone.
+
+THE LEAD'S CONDITIONS:
+(1) THE KNOWN GAP NAMES THE KIND AND STANDS BESIDE THE MARGIN: index.ts l.1274 to l.1286. The kind: the
+    Tracking Burst (marksman.ts l.561, the piece of a bent bolt; l.587, a whole bolt's). Live, such a hazard
+    is the piece of that tick, read to its end; the ground it flies on to is not read. The bound: 15 steps
+    (the card's strike time, 0.25 s); in land 7, 3 steps (replays/la7-5-all-seed-0.json: 7 locks with a bolt
+    in flight, 2 to 3 steps left; STATED, scratch of 7:51 PM). Beside it boss_reach_margin_s 0.3 s, 18
+    steps. THE MARGIN COVERS IT in every land.
+(2) ONE CLAUSE HOLDS THE BOUND: tests/sim/boss/wayout-others.test.ts l.579, "the known gap". It rides every
+    Marksman of the data with a still knight, not the stored ride (a test of mine may not hang on a stored
+    ride that this very sha moves): a bolt that hurts has at most the ticks of M2's strike time left, those
+    are fewer than the ticks of boss_reach_margin_s, and on LA7.5 at most 3. A role that lets a bolt fly
+    longer than its card, or a margin shortened under the card's strike time, goes red. MEASURED: green in
+    the whole run below.
+(3) THE STORED RIDES THAT MOVE: under (8) below.
+(4) A ROUND OF ITS OWN WITH A RECORDING: the lead's; I stored no ride.
+(5) D ONLY FOR A SHAPE OVER HIM AT THE LOCK THAT HE CANNOT CLEAR: wayout-others.test.ts, the describe at
+    l.411. l.431 a told mark too near in time: aimed at. l.439 a guard's blow to come likewise. l.445 live
+    ground under him through the strike. l.453 THE PLACE IS CLEAR OF THAT MARK TOO: one too wide for his
+    reach, told or live, answers none. l.464 A TOLD MARK HE CAN CLEAR IS READ AS BEFORE: held in it past its
+    live tick by a band he must wait out, none. l.486 a holed one never. l.496 ONCE FIRST CLEAR IT REFUSES
+    AGAIN: a ring whose far side lies across his one way out, none. l.530 only a blow that lies over HIM: one
+    that hurts on the end of the shove's way out of the body and not over him refuses that way.
+(6) RED FIRST, one clause each (tests/sim/boss/wayout-caught-fights.test.ts, real fights of the data, a
+    knight who stands still, three loops): l.60 the Marksman: every Tracking Burst shows the card's count of
+    lines, none cancelled. l.90 the Bombardier, each land whose Keg Lob lays rings: every volley throws the
+    card's count of kegs. l.127 the Breaker of the land of the Cracked Step Plates: tells begin while he
+    stands in the live crack, the Charge among them, and no rest is laid in an attack's place. The other
+    way: wayout-others.test.ts l.453 and l.464, above.
+(7) HIT SAFETY. D reads no safety: the place must be clear of every shape by its shape, the old mark among
+    them. ONE LINE: a hit of the old mark neither slows nor pushes nor holds the knight (BALANCE-feel.md
+    l.252, rider_hit_push_L 0.00 L, "no hit moves the knight", "The rider keeps 100% steering control on
+    every frame of a hit"; src/sim/rider/index.ts, land(), sets only the three clocks of safety, grace and
+    contact: STATED, read). So the reach after the hit is the reach reckoned and no KNOWN GAP is named. Held
+    by wayout-others.test.ts l.546, which reads rider_hit_push_L as nothing.
+(8) WHAT D TURNS AGAINST S AND AGAINST MAIN: the tables below. roles.test.ts, bombardier-la2.test.ts and
+    tests/sound/owed.test.ts STAND UNMOVED (git diff 23262336 20e03db3 --stat names none of them) and are
+    green on D (MEASURED, the whole run below). On S they were red (list run of 8:08 PM on the S build:
+    roles.test.ts 2, bombardier-la2.test.ts 1, owed.test.ts 1, breaker-la6.test.ts 7, m9.test.ts 2).
+
+RED FIRST (MEASURED): the two test files of 51adb204 (wayout-others.test.ts, wayout-caught-fights.test.ts)
+laid over three builds of src/sim/boss/index.ts in turn, `nice npx vitest run` of the two, read 10:03 PM to
+10:04 PM MT:
+- on J 89 with J 91 (9fc91524's index.ts): 14 failed | 30 passed (44). The 14 are Q1, Q2 and the caught
+  clauses. The three clauses of the fights are GREEN there: J 89 reads no mark of the boss's own, so the
+  still knight is told every line, as on main.
+- on the S build (Q1 and Q2 with no D; /tmp/q12/index.v2.ts, never committed): 9 failed | 35 passed (44):
+  the three clauses of the fights (the Marksman's line, the Bombardier's keg, the Breaker's rest) and six of
+  the caught clauses. So the three of condition (6) are red against the reading the ruling mends, not
+  against a commit of the branch; said so that nobody looks for that red in the history.
+- on 20e03db3: 44 passed (44).
+
+MEASURED ON 20e03db3 (one run at a time, niced):
+- tsc --noEmit: 0 (in the run below).
+- `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/capture/players-ride.test.ts`, 9:46 PM to 10:01 PM MT, ended whole (no failure for space; free disk
+  after it 5,314 MB): Test Files 1 failed | 294 passed | 5 skipped (300); Tests 3 failed | 5102 passed | 40
+  skipped | 12 todo (5157); 924.23 s. THE 3 REDS ARE THE THREE STORED RIDES THAT MOVE, in
+  tests/capture/players-ride.test.ts, and nothing else. roles.test.ts, bombardier-la2.test.ts,
+  breaker-la6.test.ts, m9.test.ts and tests/sound/owed.test.ts are green.
+- `nice npm run build`: passes, read 9:45 PM MT (dist/ holds 996 files; paths not relative 0).
+- `node tools/plan-values.mjs --check`: equal, read 10:04 PM MT.
+- THE WHOLE `npm test` WAS NOT RUN (the lead's word of Dec 6: no owner runs it before handing in).
+- the trailer check over main d84a114e: no line with an empty middle field.
+- the still knight's lattice, `STILL_KNIGHT=all nice npx vitest run tests/sim/boss/still-knight-lands.test.ts
+  -t "LA8|control"`, 10:04 PM to 10:07 PM MT: 5 passed | 17 skipped (22), 193.15 s; tells without their
+  counted way out 0 in every reading printed.
+- free disk 5,314 MB (read 10:01 PM MT).
+
+THE STORED RIDES (tests/capture/players-ride.test.ts, MEASURED in the whole run; the locks STATED, scratch):
+- replays/la7-5-all-seed-0.json: NEW WITH J 92. Checkpoint 45 of 130 (step 15482) is the first that
+  differs; 44 equal; the end differs. Fight 0, the Marksman. The first lock whose answer differs from
+  main's is step 13306: the same yes, another place kept in the bag (the Fall Back caltrops' ground is no
+  place); so too 13336, 13996, 14026. THE FIRST LOCK TURNED is step 14893: the Fan is refused under the
+  live Fall Back caltrops and the Tracking Burst is told in its place. From there the stored inputs steer a
+  fight that is not the one recorded. On main's own ride D refuses two locks, steps 14893 and 15556 (the
+  two I named at 7:51 PM), both the Fall Back caltrops.
+- replays/la1-5-all-seed-0.json (checkpoint 91 of 137, step 28899) and
+  judged/la1-5-none-seed-20261202-wide.json (checkpoint 89 of 107, step 36418): AS ON J 89, no lock of
+  theirs is turned by J 92 (the place kept differs from main's at step 28579, and at 34045, 36013, 37962,
+  equal on J 89 and on D).
+- the other 14 are equal to the last checkpoint.
+
+THE 17 STORED RIDES, the stored inputs ridden in each reading, NO READER (STATED, scratch; main's reading
+gives 17 of 17 equal, which is the proof that the switch is main's):
+  reading | rides that move | locks | askings | first asking refused | then another told | no way at all | rests | own hits | own harm
+  main    | 0               | 579   | 587     | 7                    | 7                 | 0             | 0     | 49       | 846.4
+  S       | 3               | 566   | 579     | 16                   | 11                | 5             | 2     | 52       | 735.6
+  D       | 3               | 556   | 565     | 8                    | 8                 | 0             | 0     | 52       | 735.6
+  main's 7 are main's own (no room for the first aim; the giant's hook 4, the quake 3). D adds one (14893).
+  S's 5 with no way, all on la7-5: three lines of a Tracking Burst not told (steps 15418, 16849, 17020) and
+  two rests laid (15967, 16003). At the same state D refuses 2 locks that main tells (14893, 15556) and
+  tells 3 that S refuses (15418, 16119, 16149 on D's ride). After la7-5 moves its figures are of no
+  player's ride.
+  WITH THE SCRATCH READER, D (STATED; not the real reader): 556 locks, a blow to come read beside 34 of them,
+  NO LOCK TURNED by it (first asking refused 8, as without), rests 0, own hits 52, own harm 735.6. But SIX
+  rides move, three more than without: judged/la1-1-none-seed-20261202-ipad.json (checkpoint 58 of 115,
+  step 26139), -phone-sideways.json (58 of 115, step 26125), -phone-upright.json (47 of 111, step 20740).
+  In those three no asking is answered otherwise; the PLACE the check keeps in the fight's bag (BossOwn.way)
+  is another one where a blow to come lies over the place main found, and the bag is in the hash. So when
+  the real reader is merged, expect stored rides of land 1 to move by the kept place alone. One ownerId
+  twice in the list: 0, but the scratch reader lays one entry a body, so this counts nothing of D's rays.
+
+LAND 1, 26 RIDES (the 13 fights of LA1.1 to LA1.5, each ridden by the bed's rider and by a knight who
+stands still; seed 20261202; half the level's length of fight; the knight kept at full health; STATED,
+scratch):
+  reading          | knight | locks | askings | first refused | then another told | no way at all | rests | own hits | own harm
+  main             | rides  | 1243  | 1493    | 120           | 120               | 0             | 0     | 241      | 3744.5
+  S, no reader     | rides  | 1251  | 1505    | 134           | 124               | 10            | 0     | 246      | 3848.0
+  D, no reader     | rides  | 1250  | 1504    | 125           | 124               | 1             | 0     | 240      | 3733.6
+  D, scratch reader| rides  | 1250  | 1504    | 125           | 124               | 1             | 0     | 240      | 3733.6
+  main             | still  | 1025  | 1063    | 38            | 38                | 0             | 0     | 990      | 14905.3
+  S, no reader     | still  | 1027  | 1065    | 40            | 38                | 2             | 0     | 988      | 14884.1
+  D, no reader     | still  | 1025  | 1063    | 38            | 38                | 0             | 0     | 990      | 14905.3
+  D, scratch reader| still  | 1025  | 1063    | 38            | 38                | 0             | 0     | 990      | 14905.3
+  S, scratch reader| still  | 1046  | 1084    | 78            | 38                | 40            | 0     | 968      | 14704.9
+  For the still knight D equals main in every figure. For the rider D's one lock with no way: LA1.4, the
+  Marksman, a line of a Tracking Burst not told while an earlier line is live and another told (he can
+  clear them, so he is not caught: Q2 as ruled). S's 10: that line, and 9 kegs of the Keg Lob (LA1.3 three,
+  LA1.5 six). S's 2 of the still knight: the third line of a burst (LA1.2, LA1.4). S with the scratch
+  reader, the still knight's 40: the giant of LA1.1 10, the Bombardier of LA1.5 28, the two lines. The
+  reader stood beside 16 locks of the rider and 70 of the still knight under D and turned none.
+
+THE BED'S 16 RIDES (lands 1 and 3, both forms, seeds 20261202 and 20261203, both knights, 18,000 ticks of
+fight each; the roles builder's warlord.ts and bombardier.ts of e3cb384d laid in the scratch copy; STATED):
+  reading           | knight | locks | askings | first refused | plain attack in its place | rests | own hits | own harm
+  J 89 (before)     | rides  | 89    | 113     | 24            | 0                         | 0     | 79       | 1071.2
+  D, no reader      | rides  | 89    | 113     | 24            | 0                         | 0     | 79       | 1071.2
+  D, scratch reader | rides  | 89    | 113     | 24            | 0                         | 0     | 79       | 1071.2
+  S, scratch reader | rides  | 89    | 113     | 24            | 0                         | 0     | 79       | 1071.2
+  J 89 (before)     | still  | 68    | 68      | 0             | 0                         | 0     | 74       | 958.0
+  D, no reader      | still  | 68    | 68      | 0             | 0                         | 0     | 74       | 958.0
+  D, scratch reader | still  | 68    | 68      | 0             | 0                         | 0     | 74       | 958.0
+  S, scratch reader | still  | 73    | 194     | 13            | 12                        | 0     | 67       | 871.2
+  The rider's 24 are the Warlord's own (the Muster Line told at a second aim), in every reading. Under D
+  with the scratch reader a blow to come stood beside 21 locks of the rider and 54 of the still knight.
+
+PICKS (GIT_NO_LAZY_FETCH=1 node tools/picks.mjs --check, MEASURED: 10 picks of src/sim/boss/index.ts in the
+code and not in work/PICKS.md, 2 in the file and no more in the code; J 89's are among the 10). NEW WITH
+J 92, three:
+- l.1093: the blow he is caught in refuses neither his wait nor his ride out of it (D; the ruling of 8:19
+  PM). To undo: keep of `held` only those that hurt on the lock's own tick.
+- l.1254: a mark of the boss's own that is told and not live yet at the lock is read too, from the tick it
+  goes live. To undo: read of his own only those whose phase is 'live'.
+- l.1268: a hazard of his that its maker writes anew while it is live is read where it lies at the lock
+  (the exception dropped, the ruling of 8:06 PM). To undo: leave such a hazard out.
+GONE: J 89's two "the boss's own earlier marks are not read" (then l.1019 and l.1163).
+
+MUTANTS (MEASURED): python3 /tmp/q12/mutants.py, 10:02 PM to 10:03 PM MT, each mutant of index.ts
+against wayout-others.test.ts, the file set back after (cmp equal, tree clean). 20 OF 21 TURN A CLAUSE RED:
+N1 none of the boss's own read; N2 the giant's inherited move not read; N3 a part's mark not read; N4 of his
+own only the live; N5 of his own an effect read; N6 no blow to come read; N7 the boss's own entry read; N8 a
+blow to come read as live from the lock; N9 read with no end; N10 the first entry alone; N11 one that first
+hurts after the strike read; D1 every told blow over him is one he is caught in; D2 caught only in what
+hurts at the lock (S); D3 never refuses again once clear; D4 the ground of what he is caught in is a place;
+D5 a place at a circle's middle has no way clear; D6 a holed told mark may be one he is caught in; D7 the
+ride out not spared; D8 the wait not spared; D9 caught though he stands clear of it.
+SURVIVES: D10 (farFrom, l.1208: where no clear ground is found the answer is nothing, so he is not counted
+caught; the mutant answers that no ride clears it). No clause builds a shape with no clear ground found on
+its edges. Said, not mended.
+
+NOT DONE:
+- the merge of the contract's sha d1bf5200 and of the enemies' reader under this one: no word to merge was
+  given me, and the reader's sha was not named. When it is: the local text of the type (index.ts l.1235,
+  l.1236) and the cast at l.1314 give way to the contract's `ToldBlow` and `toldBlows?.()`, the OWED note
+  (l.1231) goes, wayout-others.test.ts l.340 (a fixture's enemies with no such call) is looked at again, and
+  every figure "with the reader" is measured anew with the real one, the SHOT entries counted.
+- the 17 stored rides, the bed and land 1 with the REAL reader: not ridden (it is not on this tree).
+- a bolt in flight is not read on to the ring wall (the KNOWN GAP; the margin covers it).
+- a row on the march is read where it stands (met at no lock of the rides measured).
+- no ride stored, no MANIFEST moved, no recording: the round's.
+
+QUESTIONS, each with my pick:
+- Q1. With D the guards' blows turn no lock on the 42 rides (first thing above). Keep D for every blow he
+  is caught in, a guard's among them? MY PICK: yes, as ruled and built. The other way is one condition.
+- Q2. The KNOWN GAP of the bolt in flight (15 steps under an 18-step margin): leave it? MY PICK: yes; the
+  mend, if wanted later, is to read a flying bolt's rest of line on to the ring wall, a piece of its own.
+- Q3. Merge A's d1bf5200 under mine now, or once with the reader? MY PICK: once, when the reader's sha is
+  named, so that this sha stays over J 89 and main alone.
+
 ## J 89: READING C, THE WAY-OUT CHECK READS THE SHAPES OF OTHER BODIES BY THE TICKS THEY HURT; WITH IT THE KEPT-TURN TEST OF THE SIGN OF AN ID (J 90 NOT BUILT). 2 OF MAIN'S 17 STORED RIDES MOVE; ON THE 16 RIDES OF THE BED NOTHING MOVES, BECAUSE A GUARD'S CUT-IN AND SHIELD SHOVE LAY NO SHAPE BEFORE THEIR STRIKE (Dec 7, 2026, 3:10 PM MT)
 
 THE HEAD: agent/boss-39, this report over 7a69c1079f92c5c0074e5cb1a211411f4f0c8bb1, which is: d0a801a7 (the
