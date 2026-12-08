@@ -1777,9 +1777,39 @@ export function wingOpenSteps(): number {
   return Math.ceil(to);
 }
 
-/** True for a weapon's shape that lies on the ground (GROUND_SHAPE_LOOKS). */
-export function isGroundShape(look: string): boolean {
-  return GROUND_SHAPE_LOOKS.includes(look);
+/** The Cathedral of Dawn: the look of its shapes, the fusion's id (src/sim/weapons/cathedral_of_dawn.ts). */
+export const CATHEDRAL_LOOK = 'cathedral_of_dawn';
+
+/**
+ * The knight's weapons' shapes that lie on the ground by their look AND the kind of their shape, where the
+ * look alone does not say it (GROUND_SHAPE_LOOKS holds the looks that lie on the ground whatever their
+ * shape). Written as SHAPES_UNDER_THE_KNIGHT is.
+ * THE CATHEDRAL OF DAWN'S SMOKE (the keeper's row O2110; the lead's order of Dec 8, 2026, 12:09 PM MT, term
+ * (a): "known apart by what the rules say, the look and the kind of the shape, as SHAPES_UNDER_THE_KNIGHT
+ * pairs them ..., by no guess from a size or a place"): the fusion says its smoke as a circle that goes with
+ * the knight and every beam of its star, and every tell of one, as a box (cathedral_of_dawn.ts: `show(f,
+ * 'smoke', circle)`, `flash(f, 'beam…', shapeBox)`, `show(f, 'tell…', shapeBox)`), all by the one look. The
+ * circle lies with the ground looks: under the bodies, in the ground looks' one layer under their one cap
+ * (game-plan/BALANCE-weapons.md l.1211, "never draw above this opacity anywhere"), by their stand-in (term
+ * (d)), and inside a danger mark as they lie; never in the Censer's smoke's own layer (isSmokeLook is the
+ * Censer's alone; kit/addenda/049, rule 3). The boxes stay over the bodies as they were (term (b)).
+ * tests/scenes/level/cathedral-ground.test.ts reads the kinds from the rules' own shapes. To undo: an empty
+ * list.
+ */
+export const SHAPES_ON_THE_GROUND: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  [CATHEDRAL_LOOK, 'circle'],
+];
+
+/**
+ * True for a weapon's shape that lies on the ground: by its look alone (GROUND_SHAPE_LOOKS), or by its look
+ * and the kind of its shape (SHAPES_ON_THE_GROUND). The kind is the rules' own (WeaponShape.shape.kind), as
+ * the item keeps it (DrawItem.shape); asked without one, a look of the pairs is no ground look.
+ */
+export function isGroundShape(look: string, kind?: string): boolean {
+  if (GROUND_SHAPE_LOOKS.includes(look)) return true;
+  if (kind === undefined) return false;
+  for (const [l, k] of SHAPES_ON_THE_GROUND) if (l === look && k === kind) return true;
+  return false;
 }
 
 /**

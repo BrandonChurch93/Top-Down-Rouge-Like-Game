@@ -6096,11 +6096,12 @@ type ShapeLayer = (typeof SHAPE_LAYER)[keyof typeof SHAPE_LAYER];
  * The place of a weapon's shape of that look and that kind of geometry: on the ground under every body
  * (kinds.ts, GROUND_SHAPE_LOOKS), under the knight and over the enemies (SHAPES_UNDER_THE_KNIGHT, R124), or
  * over the bodies, the knight and the shots as every other shape is. A ground look is on the ground whatever
- * its geometry, as before R124. The kind is the rules' own (WeaponShape.shape.kind), as the item keeps it
- * for a kept shape.
+ * its geometry, as before R124; the Cathedral of Dawn's smoke by its look and its circle (kinds.ts,
+ * SHAPES_ON_THE_GROUND; row O2110), its beams' boxes over the bodies as before. The kind is the rules' own
+ * (WeaponShape.shape.kind), as the item keeps it for a kept shape.
  */
 function shapeLayer(look: string, kind: string | undefined): ShapeLayer {
-  if (isGroundShape(look)) return SHAPE_LAYER.ground;
+  if (isGroundShape(look, kind)) return SHAPE_LAYER.ground;
   // On the ground under the danger marks (kinds.ts, SHAPES_UNDER_THE_MARKS): the Pyre Nova's ring.
   if (isShapeUnderTheMarks(look, kind)) return SHAPE_LAYER.underMarks;
   return isShapeUnderTheKnight(look, kind) ? SHAPE_LAYER.underKnight : SHAPE_LAYER.over;
