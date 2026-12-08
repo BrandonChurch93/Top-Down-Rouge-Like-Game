@@ -17,9 +17,12 @@
 //      row's ink (the seal's left end to the title's last ink) has its middle on the plate's.
 //  (2) THE PRICE: the amount's ink has its middle in the middle of the room the plate's pictures leave it: from
 //      the rule after the coin to the pill's inner rim at the right (src/ui/part-edges.json `flat_ends`).
+//  (3) ONCE: the hands that set a row (src/ui/binders/g2/row-ink.ts), called again on what the binder bound, move
+//      nothing.
 // No word and no number of the game is typed.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { each } from '../../../src/ui/bind';
+import { layHead, layPrice } from '../../../src/ui/binders/g2/row-ink';
 import { BINDERS } from '../../../src/ui/bound';
 import type { Item } from '../../../src/ui/compose';
 import type { LayoutElement } from '../../../src/ui/layouts';
@@ -54,6 +57,8 @@ const prices: Read[] = [];
 /** Files whose head is no such row as the file lays it (the title between Back and the wallet, a head with no seal), by screen: counted, not judged. */
 const other = new Map<string, number>();
 const lost: string[] = [];
+/** Files where the hand that sets a row, called once more on what the binder bound, moved a thing again. */
+const twice: string[] = [];
 
 const inSight = (elements: LayoutElement[], name: string): LayoutElement | undefined => [...each(elements)].find((el) => el.name === name && el.hidden !== true && el.box !== undefined);
 /** The drawn things of one piece: those that grow fainter when the piece does. */
@@ -83,6 +88,9 @@ beforeAll(async () => {
       const place = `${screen}/${of.name}`;
       const elements = boundOf(BINDERS[screen]!, screen, of);
       let plain: Item[] | null = null;
+      // Called once more on a copy of what the binder bound, the hands move nothing: a row set by its ink is set.
+      const again = structuredClone(elements);
+      if (layHead(again, of.file).length + layPrice(again, of.file).length > 0) twice.push(place);
       const whole = (): Item[] => (plain ??= composed({ ...of.file, elements }));
       // (1) The head, where the file's own boxes lay the seal and the title as one row on the plate's middle.
       const [plate0, seal0, title0] = [PLATE, SEAL, TITLE].map((name) => inSight(of.file.elements, name));
@@ -131,6 +139,11 @@ describe('a picture and a word laid as one row on a plate stand on it by their i
     expect(families.length).toBeGreaterThan(1);
     for (const family of families) expect(most(heads, family), family).toBeLessThanOrEqual(MARK_PX);
     expect([...other.values()].reduce((sum, n) => sum + n, 0)).toBeGreaterThan(0);
+  }, ROW_MS);
+
+  it('(3) once: the hands that set a row, called again on what a binder bound, move nothing', () => {
+    expect(twice.slice(0, SHOWN)).toEqual([]);
+    expect(heads.length + prices.length).toBeGreaterThan([].length);
   }, ROW_MS);
 
   it('(2) the price: the amount\'s ink has its middle in the middle of the room between the rule after its coin and the pill\'s inner rim', () => {
