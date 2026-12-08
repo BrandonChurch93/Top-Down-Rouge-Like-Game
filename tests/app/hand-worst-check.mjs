@@ -99,8 +99,12 @@ const stagesOf = (slots) => slots.reduce((reached, slot) => {
 }, {});
 /** The tag of a card whose pick leaves a weapon ready to evolve, as the page writes it (game-plan/GAME-PLAN-text.md l.143). */
 const READY_WORD = readJson('src/data/text.json').strings['run.card.badge_evolve_ready'];
-/** The lines the hands laid are judged by: the prober's own, as the worst hand was judged until now. */
-const CEILING = LINES;
+/**
+ * THE CEILING of the worst hand and of the hands of a build that carries (the lead's ruling of Dec 8, 2026,
+ * 2:30 AM MT: "held as a ceiling at its measured worst (25 textures; its texts under 100; in script 0)"): the
+ * prober's lines with the textures' at the ruling's figure, the check's own, typed here once.
+ */
+const CEILING = Object.freeze({ ...LINES, texturesMost: 25, where: 'the lead\'s ruling of Dec 8, 2026, 2:30 AM MT; game-plan/BALANCE-feel.md l.412' });
 const windows = Object.entries(cfg.windows).filter(([name, w]) => typeof w === 'object' && (ONE === null || name === ONE)).map(([name]) => name);
 if (windows.length === 0) { console.log(`hand-worst: no window ${ONE} in the window rule`); process.exit(1); }
 
