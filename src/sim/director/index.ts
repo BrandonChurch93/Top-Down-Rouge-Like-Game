@@ -1131,6 +1131,13 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   // stampede's warning and flies it (the enemies' crow.ts). A sweep that may not start waits for the next
   // safe tick (ENEMIES-behaviours.md l.648) and holds no other event back.
   const sweep = sweepBody(data, level);
+  // PICK (BALANCE.md l.321 to l.332 give each kind its first time and its period, the gold runner his times,
+  // `ev_min_gap_s` and `ev_boss_clear_s`, and no order among events that wait on the gap; work/OWED.md O1946;
+  // the lead's yes of Dec 8, 2026, 12:30 AM MT): of the kinds due on a tick the first that may start is told,
+  // in the order of EVENT_KINDS (stampede, ring, ambush), and the gold runner is sent only on a tick none of
+  // the three is told (below). So a kind that came due after a runner's time goes before him where both wait
+  // on one gap. To undo: order the due kinds and the runner by the time each came due (own.next and
+  // goldTimesS), first due first.
   const due = gapOver && !bossNear ? EVENT_KINDS.filter((k) => now >= own.next[k]!) : [];
   let told = false;
   for (const kind of due) {
