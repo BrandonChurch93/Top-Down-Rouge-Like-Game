@@ -148,7 +148,10 @@ export interface ToldBlow {
   ownerId: number;
   /**
    * The very shape that hazard will be laid with (`Hazard.shape` on its first live tick), by the origin and
-   * the bearing the tell locked.
+   * the bearing the tell locked. Two are wider than the hazard's shape after the move of that tick (the
+   * enemies' word of Dec 7, 2026, 7:38 PM MT): a LANE (the Cut-in) is the card's whole lane as it is laid,
+   * which the travel trims to the box behind the body on the same tick; a SHOT is the whole ground one
+   * ray's shot crosses from its release to the end of its travel.
    */
   shape: HazardShape;
   /** The very `Hazard.liveAt` that hazard will be laid with: the tick the tell ends. */
@@ -742,6 +745,13 @@ export interface EnemiesModule {
    * that on this tick stands in the tell of a card whose strike will lay a hurting hazard that is NOT in
    * `state.hazards` yet (a card that lays no mark in its tell: a regular's Hook, Cut-in, Shield Shove).
    * Each answer is the very hazard the strike will lay: its maker, its shape, its `liveAt` and its `endAt`.
+   * THE CARDS IN IT, as the enemies name them (their word of Dec 7, 2026, 7:38 PM MT): the Hook, the Cut-in
+   * and the Shield Shove (of a regular, a helper and an event's body); the Plunderer's Back Kick and the
+   * Splitter's Shell Snap, of a body they lay no mark for; the Skirmisher's Single Bolt and the Toad's Acid
+   * Glob, of every tier (a shot is laid at its release). A shot is ONE ENTRY A RAY, so one `ownerId` may
+   * stand more than once in the list. No hand's card of the enemies' fails to say its shape; the elites'
+   * hands say no entry (every hurting hazard of theirs is laid in the phase 'tell': read by the enemies'
+   * builder, by a search alone).
    * WHO IS NOT IN IT, with no entry and never an empty place in the list: a body that moves, strikes or
    * recovers; a body in the tell of a card that lays its mark (its hazard stands in `state.hazards` in the
    * phase 'tell' and is read there: an entry would count it twice); a tell that lays nothing that hurts (a
@@ -751,14 +761,17 @@ export interface EnemiesModule {
    *      step;
    *  (b) "Freeze on a regular or elite pauses the body and its clocks, including warning fill and attack
    *      poses": a body frozen in its tell KEEPS its entry, the shape by the locked origin and bearing,
-   *      `liveAt` and `endAt` as the strike will then be laid where the module can say them on that step
-   *      (the thaw's time counted in), else the timers as they stand. Which of the two the enemies give is
-   *      theirs to say, and is written here when they have said it: a reader that takes a frozen body's
-   *      blow as live earlier than it can be refuses a way out that is open, one that takes it as live
-   *      later than it will be passes a way that is shut;
+   *      `liveAt` and `endAt` AS THE STRIKE WILL THEN BE LAID, the thaw counted in (the enemies' word of
+   *      7:38 PM MT): the tell's end as it stands plus the held ticks still to come by `Enemy.stunUntil`,
+   *      counted from after the enemies' move of the tick it is asked on (asked before that move a held
+   *      body reads one tick early). It holds while no later hand moves `stunUntil`: a second hold makes
+   *      the blow later than said, a hold cut short sooner. Why it matters: a reader that takes a frozen
+   *      body's blow as live earlier than it can be refuses a way out that is open, one that takes it as
+   *      live later than it will be passes a way that is shut;
    *  (c) "A normal flinch does not cancel or aim a strike", "Root stops a regular or elite's travel, not
    *      its tell": a flinch, a hit or a root changes no entry. A body stunned or pushed in its tell
-   *      answers what the strike would lay from where it stands now, with the timers as they are now.
+   *      answers what the strike would lay from where it stands now, with the timers as they are now
+   *      (the enemies: no push moves these bodies through such a tell).
    * Reads only: it writes nothing of the state, lays nothing, draws from no stream, and answers the same
    * asked twice on one tick. The boss asks it in its own step, after `enemies.move` of that tick, and
    * leaves out an entry whose `ownerId` is the fight's own body.
