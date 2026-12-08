@@ -8,6 +8,12 @@ import { buildModules } from '../../../src/sim/index';
 import { statusMarkSizeL, statusRowOf } from '../../../src/world/marks/status';
 import { CHASE_CASTS, STATUS_CHASE, chaseChanges, chaseEased, chaseMarkBoxes, chaseMeasure, chaseModules, chaseMoves, chaseRowMoves, chaseRows, chaseRun, chaseShares, chaseShown, chaseSteer, layStatusChase, type ChaseRow, type ChaseStep } from '../../../src/world/marks/dev/status-chase';
 import { statusHuddles, type HuddleRow } from '../../../src/world/marks/dev/status-huddle';
+import { packState } from '../../../src/world/marks/dev/pack-state';
+import { statusDrawnAt, statusOver, statusRowsLaid } from '../../../src/world/marks/dev/status-hand';
+import { pointOfWindow } from '../../../src/world/marks/dev/window-point';
+import { shareOf } from '../../../src/scenes/level/model';
+import { bodyLook } from '../../../src/scenes/level/kinds';
+import { ANY, register, unregister } from '../../../src/world/index';
 import { READ_LIMIT_MS, RIDE_LIMIT_MS } from './limits';
 
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
@@ -384,5 +390,85 @@ describe('dev: the chase for a film of the rows in motion (MARKS 164)', () => {
     expect(m.hidden).toEqual({ least: 0, most: 0, mean: 0 });
     expect(chaseMeasure([], 2, 1, 1).steps).toBe(0);
     expect(chaseMeasure([], 2, 1, 1).joinsASecond).toBe(0);
+  });
+
+  it('the page\'s chase (pack-state.ts): asked with `chase` the state is the chase\'s own at its first tick, its places the window\'s, the knight\'s and every hound\'s; asked without marks no hound shows a word; on another land or level it stops', () => {
+    const ask = { land: 'LA1', level: 1, lay: 'status', pack: 'free', marks: 'live', still: true, view: 'widest', chase: 'differ' } as const;
+    const laid = packState(ask, UPRIGHT);
+    expect(laid.state).toBe(chaseRun()!.state);
+    expect(chaseRun()!.cast).toBe('differ');
+    expect(laid.tick).toBe(0);
+    expect(laid.state.enemies.length).toBe(C.hounds);
+    expect(laid.at.length).toBe(2 + C.hounds);
+    expect(laid.at[1]).toEqual({ x: laid.state.rider.pos.x, y: laid.state.rider.pos.y });
+    expect(laid.state.enemies.filter((e) => (e.shown ?? []).length > 0).length).toBe((C.hounds / 3) * 2);
+    const bare = packState({ ...ask, marks: 'none' }, UPRIGHT);
+    expect(bare.state.enemies.every((e) => (e.shown ?? []).length === 0)).toBe(true);
+    expect(() => packState({ ...ask, land: 'LA2' }, UPRIGHT)).toThrow(/fixture's own floor/);
+    expect(() => packState({ ...ask, level: 2 }, UPRIGHT)).toThrow(/fixture's own floor/);
+  });
+
+  it('WHAT THE FILM SAYS, on the upright phone, cast by cast, from every step: as drawn now no row joins or parts and none moves farther in a step than a hound does; as one row the rows join and part more often than there are hounds, a row moves more than a whole mark in one step and more than ten times a hound\'s own move, and a row hops in more than a tenth of the steps; with the least cure no drawn row moves more than a quarter of a mark, as many rows are lost from over their bodies, and a body\'s words still go more than a mark in one step', { timeout: RIDE_MS }, () => {
+    const W = 1179;
+    const H = 2556;
+    // The hound's picture is not loaded in a test: its painter here is the test's own, which draws nothing. Every
+    // row's foot then stands the same length from its body, so which rows lie on each other is as on the page.
+    const look = bodyLook(C.body).id;
+    register('enemy', look, ANY, () => {});
+    try {
+    for (const cast of CHASE_CASTS) {
+      const { state } = packState({ land: 'LA1', level: 1, lay: 'status', pack: 'free', marks: 'live', still: true, view: 'widest', statusWay: 'picture', pips: 'corner', pipLook: 'blue', chase: cast }, W / H);
+      const run = chaseRun()!;
+      statusOver(state, 'picture', 'corner', 'blue');
+      const film: Record<'now' | 'joined' | 'eased', ChaseStep[]> = { now: [], joined: [], eased: [] };
+      let eased: ChaseRow[] = [];
+      let mark = 0;
+      for (let i = 0; i < STEPS; i++) {
+        if (i > 0) run.step();
+        const k = Math.max(W / state.view.w, H / state.view.h);
+        const sink = { pointL: pointOfWindow(W, H) / k };
+        const a = shareOf(state, 0.5);
+        statusDrawnAt(a);
+        const now = statusRowsLaid(state, sink, false);
+        const joined = statusRowsLaid(state, sink, true);
+        const size = joined[0]?.size ?? now[0]?.size ?? 0;
+        eased = i === 0 ? joined : chaseEased(eased, joined, size * C.ease);
+        mark = Math.max(mark, size * k);
+        const bodies = state.enemies.map((e) => ({ id: e.id, x: (e.prev.x + (e.pos.x - e.prev.x) * a) * k, y: (e.prev.y + (e.pos.y - e.prev.y) * a) * k, box: null }));
+        const px = (rows: ChaseRow[]) => rows.map((r) => ({ ...r, x: r.x * k, foot: r.foot * k, size: r.size * k }));
+        film.now.push({ rows: px(now), bodies, view: { x: 0, y: 0 } });
+        film.joined.push({ rows: px(joined), bodies, view: { x: 0, y: 0 } });
+        film.eased.push({ rows: px(eased), bodies, view: { x: 0, y: 0 } });
+      }
+      statusOver(null);
+      expect(mark, cast).toBeGreaterThan(0);
+      const hop = mark * C.hop;
+      const now = chaseMeasure(film.now, HZ, hop, mark, true, 'blue');
+      const joined = chaseMeasure(film.joined, HZ, hop, mark, true, 'blue');
+      const cured = chaseMeasure(film.eased, HZ, hop, mark, true, 'blue');
+      expect(now.steps, cast).toBe(STEPS);
+      // As drawn now.
+      expect(now.joins + now.partings, cast).toBe(0);
+      expect(now.ground.most, cast).toBeCloseTo(now.body.ground, 6);
+      expect(now.ground.most, cast).toBeLessThan(hop);
+      expect(now.ground.steps, cast).toBe(0);
+      expect(now.drawn.lost, cast).toBe(0);
+      // As one row.
+      expect(joined.joins, cast).toBeGreaterThan(C.hounds);
+      expect(joined.partings, cast).toBeGreaterThan(C.hounds);
+      expect(joined.ground.most, cast).toBeGreaterThan(mark);
+      expect(joined.ground.most, cast).toBeGreaterThan(10 * joined.body.ground);
+      expect(joined.ground.steps, cast).toBeGreaterThan(STEPS / 10);
+      expect(joined.drawn.lost, cast).toBeGreaterThan(0);
+      // With the least cure.
+      expect(cured.drawn.most, cast).toBeLessThanOrEqual(hop * (1 + 1e-9));
+      expect(cured.drawn.steps, cast).toBe(0);
+      expect(cured.drawn.lost, cast).toBe(joined.drawn.lost);
+      expect(cured.joins, cast).toBe(joined.joins);
+      expect(cured.ground.most, cast).toBeGreaterThan(mark);
+    }
+    } finally {
+      unregister('enemy', look, ANY);
+    }
   });
 });

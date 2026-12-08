@@ -43,7 +43,7 @@ import { teethCardOf } from './teeth-lay';
 import { sparkOver, sparksHanded } from './spark-hand';
 import { shareOf } from '../../../scenes/level/model';
 import { statusDrawnAt, statusHanded, statusOver, statusRowsHanded, statusRowsLaid } from './status-hand';
-import { CHASE_CASTS, STATUS_CHASE, chaseChanges, chaseEased, chaseMeasure, chaseMoves, chaseRun, type ChaseBody, type ChaseMeasure, type ChaseRow, type ChaseStep } from './status-chase';
+import { CHASE_CASTS, STATUS_CHASE, chaseChanges, chaseEased, chaseMarkBoxes, chaseMeasure, chaseMoves, chaseRun, type ChaseBody, type ChaseMeasure, type ChaseRow, type ChaseStep } from './status-chase';
 import { STATUS_CLOSE, STATUS_LAY, STATUS_WALK, type CloseGroup, type CloseList } from './status-lay';
 import { STATUS_MARK, statusMarkSizeL } from '../status';
 import { pointAsked, statusSizeOnScreenL } from './window-point';
@@ -448,9 +448,10 @@ const packDev = {
   /**
    * The chase's state shown a way from now on, with no step: `now`, `joined`, `eased`, `small` (CHASE_WAYS),
    * or `bare`, no row. Gives the rows that way lays in this step, in pixels of the picture (x across, the
-   * foot down, a mark's size), each with its bodies' ids; a tool reads the picture against them.
+   * foot down, a mark's size), each with its bodies' ids and the box of each of its marks; a tool reads the
+   * picture against them.
    */
-  chaseWay(way: string): { ids: readonly number[]; bearer: number; shown: readonly string[]; x: number; foot: number; size: number }[] {
+  chaseWay(way: string): { ids: readonly number[]; bearer: number; shown: readonly string[]; x: number; foot: number; size: number; boxes: { x0: number; y0: number; x1: number; y1: number }[] }[] {
     const run = chaseRun();
     if (!chased || !run || shown !== run.state) throw new Error('No chase is loaded: call packDev.load with `chase` first');
     if (way === 'bare') { handStatus(chased.asked, run.state, { none: true }); return []; }
@@ -459,7 +460,10 @@ const packDev = {
     if (way === 'eased') statusRowsHanded(chased.eased);
     const last = chased.steps[way as ChaseWay];
     const step = last[last.length - 1]!;
-    return step.rows.map((r) => ({ ids: r.ids, bearer: r.bearer, shown: r.shown, x: width / 2 + r.x - step.view.x, foot: height / 2 + r.foot - step.view.y, size: r.size }));
+    const ox = width / 2 - step.view.x;
+    const oy = height / 2 - step.view.y;
+    const picture = chased.asked.statusWay === 'picture';
+    return step.rows.map((r) => ({ ids: r.ids, bearer: r.bearer, shown: r.shown, x: r.x + ox, foot: r.foot + oy, size: r.size, boxes: chaseMarkBoxes(r, picture, chased!.asked.pipLook).map((b) => ({ x0: b.x0 + ox, y0: b.y0 + oy, x1: b.x1 + ox, y1: b.y1 + oy })) }));
   },
   /**
    * The measures of the chase so far in a way (status-chase.ts, chaseMeasure), in pixels of the picture; a

@@ -9,7 +9,8 @@
 // round the first joining (after the first step); where none joined, round the film's middle.
 // PASS TWO steps the same chase again from its first tick and writes stills, each a cut of the picture that
 // holds all the bodies and rows reached: at every `--every`th step the ways now and joined (`long-`), at
-// every step of the hop second the ways now, joined and eased (`hop-`), and once a second the way bare.
+// every step of the hop second the ways now, joined and eased (`hop-`), and the way bare once a second and
+// at every sixth step of the hop second and the hop's own two steps.
 // Of every still of a way the rows the code laid are written beside it in the cut's own pixels (FACTS.json).
 // With --measure-only pass two is left out. On this page no weapon fires, the knight takes no harm, the
 // director brings nobody, and the words are laid and ended by hand (status-chase.ts, STATUS_CHASE).
@@ -116,14 +117,15 @@ try {
         const bytes = pngBytes(await page.evaluate((c) => window.packDev.pngCut(c.x, c.y, c.w, c.h), cut));
         const file = `${OUT}/${CAST}-${name}-${kind}-${String(step).padStart(3, '0')}-${way}.png`;
         writeFileSync(at(file), bytes);
-        facts.stills.push({ file, kind, step, way, rows: rows.map((r) => ({ ...r, x: r.x - cut.x, foot: r.foot - cut.y })), handedRows: handed.rows, handedMarks: handed.marks, huddles: handed.huddles.length });
+        facts.stills.push({ file, kind, step, way, rows: rows.map((r) => ({ ...r, x: r.x - cut.x, foot: r.foot - cut.y, boxes: r.boxes.map((b) => [b.x0 - cut.x, b.y0 - cut.y, b.x1 - cut.x, b.y1 - cut.y]) })), handedRows: handed.rows, handedMarks: handed.marks, huddles: handed.huddles.length });
       };
       for (let step = 0; step < STEPS; step++) {
         if (step > 0) await page.evaluate(() => window.packDev.chaseStep(1));
         const inHop = step >= hopFrom && step < hopFrom + chase.hz;
         if (step % EVERY === 0) for (const way of SIZE ? ['small'] : ['now', 'joined']) await shoot('long', step, way);
         if (inHop && !SIZE) for (const way of ['now', 'joined', 'eased']) await shoot('hop', step, way);
-        if (step % chase.hz === 0) await shoot('bare', step, 'bare');
+        // Bare: once a second, and in the hop second at every sixth step and at the hop's own two.
+        if (step % chase.hz === 0 || (inHop && !SIZE && ((step - hopFrom) % 6 === 0 || step === hopStep || step === hopStep - 1))) await shoot('bare', step, 'bare');
       }
       facts.stillSeconds = (Date.now() - t1) / 1000;
       console.log(`  ${facts.stills.length} stills in ${facts.stillSeconds.toFixed(1)} s`);
