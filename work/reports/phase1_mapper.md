@@ -1,5 +1,21 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Rev 184 prepared with twenty-three mails: four more laid, one row more closed on a run of mine (12:23 PM MT, Dec 8, 2026)
+
+- MEASURED: the prepared list (not pushed, not handed in) lays twenty-three mails: thirteen of the lead's, nine of the scene's builder's, one of the rider and field's builder's. By its own count: 1,090 rows open of 2,111 ids; 36 closed; eleven new (O2101 to O2111); 17 under another wait. The whole making was proved dry with twenty mails at 12:09 PM MT and with twenty-two at 12:22 PM MT; with twenty-three it is NOT YET PROVED.
+- A SLIP OF MY TEXT, found by me: the dry making of 12:22 PM MT said NINE new rows in two places where it held ten. Set right in the script before this note; nothing of it was pushed or handed in.
+- LAID SINCE THE NOTE BELOW: the lead's mails of 11:57 AM, 12:09 PM and 12:15 PM MT and the rider and field's builder's of 12:09 PM MT.
+- CLOSED, ROW O1880 (the rider sends the place of a hit): its owner's mail says it built by 7e84529b. MEASURED by me: that sha is under main c367cc51 (by ancestry) and moves `src/sim/rider/index.ts` alone; `tests/sim/rider/hit-pos.test.ts` stands on main and holds it; run alone on the tree of main, niced, nothing beside it, at 12:10 PM MT: 1 file, 7 tests passed, 0 failed. My sweep had not read it: the test names the row it was a part of.
+- NEW ROW O2110, by the lead: the smoke of the Cathedral of Dawn is on no ground list of the scene, so it lies over the bodies under no cap; the cure is ordered of the scene's builder. MEASURED by me on main: line 1681 of `src/scenes/level/kinds.ts` lists four looks and none is the Cathedral's id of the data. That it is drawn over the bodies is NOT MEASURED, by the lead and by me.
+- NEW ROW O2111, by the lead: the field's own measure of who lies in a barrier gives way to the contract's `liesInSolid`; the rider and field's builder's, the round after this one. MEASURED on main: `src/sim/field/barriers.ts` does not name it; `src/sim/contract/solids.ts` holds it.
+- ROW O2102 (the knight's most at the pick): built and taken (a953535b), waits on its landing; the contract's builder's run on a throwaway union rides on it, by the lead.
+- ROW O1835: the contract's sentence is taken (e2194ae9); MY PICK: the row waits on the lead for his order of the painting.
+- ROW O2107 (the scene's showing of the Censer's smoke): by a finding of its owner his cap alone does not show the new setting. MEASURED by me on main: lines 153 and 309 of `src/world/effects/index.ts` hand `weapon_ground_alpha_max` to the Censer's smoke. MY PICK: the row waits on the effects' painter's next sha, and it is the row that holds the stills on the two together.
+- HEADS REPLACED, each STATED by the lead and not in my clone (a failed check, not a no): a1e435a4 (O2068, the other blocks ruled yes), 7b2298f8 (O1036, O2105), e2194ae9 (O1990, O2065, O2104, O1835), a953535b (O2102).
+- MEASURED at 12:14 PM MT by `git ls-remote`: main is c367cc5158ffb162fb0c11c1d3a884822a9460e4 still and no branch `trial/t6*` stands on origin.
+- NOT DONE: the hand-in of rev 184 (at the cut); my own list on its sha; the owners' mails after it.
+- FREE DISK: 1324 MB at 12:23 PM MT (MEASURED by df).
+
 ## Rev 184 prepared with nineteen mails; A SLIP OF MINE with my clone, told here whole (11:58 AM MT, Dec 8, 2026)
 
 - A SLIP OF MINE, MEASURED: between 11:46 AM and 11:47 AM MT (two reads of the clock) I typed `git cat-file -e` on five shas the lead had just named without `GIT_NO_LAZY_FETCH=1`. My clone is a partial one, so git fetched what it lacked: four packs, about 51 MB with their indexes, holding 38 commits and 257 trees my clone did not hold (counted from the new packs' indexes against the older ones, the types by `git cat-file --batch-check` under the guard). Free disk fell from 1,397 MB to 1,335 MB (df before and after).
