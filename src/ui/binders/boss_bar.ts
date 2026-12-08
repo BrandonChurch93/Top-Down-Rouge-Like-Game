@@ -10,6 +10,7 @@ import type { Binder } from '../bind';
 import type { RunUi } from '../flow';
 import type { LayoutElement } from '../layouts';
 import { fadeShare, fadeTo, plainHud } from '../run-moments';
+import { bindStatusRow } from '../status-row-bar';
 import type { RunUiFacts } from '../run-moments';
 import { bossName, fightOf, fightsOf, hudKeys } from './boss_warning';
 import { FADES, STAYS } from './found_banner';
@@ -62,7 +63,7 @@ function followFill(mark: LayoutElement | null, sample: number | undefined, now:
 }
 const startsWith = (elements: LayoutElement[], name: string): LayoutElement | null => [...each(elements)].find((el) => el.name.startsWith(name)) ?? null;
 
-export const bind: Binder = (elements, { state, ui }) => {
+export const bind: Binder = (elements, { state, ui, file }) => {
   // The name stands in the middle of its box, which is the middle of its plate: where the composed box holds
   // two lines (the iPad, the upright phone) and begins above the plate, a name of one line set at the box's
   // top would sit on the plate's top edge. A screen opened from outside at a fixed moment is its file as
@@ -117,6 +118,8 @@ export const bind: Binder = (elements, { state, ui }) => {
   if (phasesOf(state.boss, fight) <= 1) {
     for (const el of each(elements)) if (el.name.startsWith('phase notch')) el.hidden = true;
   }
+  // The row of status marks under the bar (O2008): the room of five while the boss stands, and the marks its body shows.
+  bindStatusRow(elements, file, state, fight);
   // The sample's hit number on the field is the painting's, not the run's: the composer draws it on no screen
   // (src/ui/compose.ts `SAMPLE_HIT`).
 };
