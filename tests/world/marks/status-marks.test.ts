@@ -8,12 +8,15 @@
 //   src/sim/contract/types.ts, SHOWN_STATUSES: "the order the scene draws them in".
 // A mark is read as the true shapes of its parts (raster.ts), on a grid of the test's own: `GRID` places
 // across a mark's box, which is no size of the game.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { SHOWN_STATUSES } from '../../../src/sim/contract/types';
 import { MARK_ROWS } from '../../../src/world/marks/index';
 import { STATUS_MARK, STATUS_MARK_LOOKS, isStatusMark, layStatusMark, layStatusRow, statusMarkParts, statusMarkSizeL, statusRowFoot, statusRowOf } from '../../../src/world/marks/status';
 import { inPart, recorder, type Part } from './raster';
+import { READ_LIMIT_MS } from './limits';
+
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
 /** The time one clause may take, in milliseconds: a named number of this file's own. */
 const LIMIT_MS = 20000;

@@ -1,0 +1,98 @@
+// The stills of the five status marks over foes, from the marks' dev page of a pack (dev/pack.html, the lay
+// `status`: dev/status-lay.ts and dev/status-hand.ts; work/OWED.md O1755):
+//   node src/world/marks/dev/status-still.mjs --windows wide,phoneUpright --floors LA1.1
+// For each floor (a level's id) and window two stills of the same bodies on the same tick, HELD (the page's
+// `still`: the player's Screen shake handed as none), as <floor>-<window>-<shot>.png:
+//   bare          the bodies with no word: the picture as the game draws them today
+//   marks         each body with the rules' word of what it shows, written by hand, and its row laid by hand
+// HAND-SET, every one: no weapon struck and no status runs; the scene lists no such mark. The page is served
+// by the pinned Vite from the source, with no build: nothing here is in dist/. The PNGs go to
+// out/work/marks/status/ (git ignores it), with FACTS.json beside them: for each still the window, the
+// pixels to one L, the places on the screen of the grid's middle, the knight and every body, the words each
+// body shows, and how many rows and marks the page laid.
+import { createHash } from 'node:crypto';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { createServer } from 'vite';
+import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
+import { launch, pngBytes } from '../../../../tools/browser.mjs';
+
+const a = args();
+const cfg = config();
+const names = typeof a.windows === 'string' ? a.windows.split(',') : ['wide'];
+for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`status still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
+const floors = (typeof a.floors === 'string' ? a.floors.split(',') : ['LA1.1']).map((id) => {
+  const m = /^(LA\d+)\.(\d+)$/.exec(id);
+  if (!m) { console.error(`status still: "${id}" is no level id (as in LA1.1)`); process.exit(1); }
+  return { id, land: m[1], level: Number(m[2]) };
+});
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/status';
+const PAGE = '/src/world/marks/dev/pack.html';
+
+const server = await createServer({
+  configFile: false, root: ROOT, logLevel: 'error',
+  server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
+  optimizeDeps: { entries: ['src/world/marks/dev/pack.html'] },
+  cacheDir: at('out/work/marks/.vite-pack'),
+});
+await server.listen();
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
+let failed = false;
+
+try {
+  mkdirSync(at(OUT), { recursive: true });
+  const facts = [];
+  for (const name of names) {
+    const { width, height } = cfg.windows[name];
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const outside = [];
+    const errors = [];
+    // Nothing is asked of another site: a request that is not to this server is refused and counted.
+    await page.route('**/*', (route) => {
+      const url = route.request().url();
+      if (url.startsWith(base) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+      outside.push(url);
+      return route.abort();
+    });
+    page.on('pageerror', (e) => errors.push(String(e.message ?? e)));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.goto(base + PAGE);
+    await page.waitForFunction(() => Boolean(window.packDev), null, { timeout: 120000 }).catch(() => { throw new Error(`the pack page did not start: ${errors.join(' | ') || 'no error was given'}`); });
+    const world = await page.evaluate(() => ({ shared: window.packDev.shared, land: window.packDev.land, faults: window.packDev.faults() }));
+    if (!world.shared || !world.land) throw new Error(`the packs do not stand (shared ${world.shared}, la1 ${world.land}): ${world.faults.join(' | ')}`);
+    const lay = await page.evaluate(() => window.packDev.statusLay());
+    for (const floor of floors) {
+      for (const shot of ['bare', 'marks']) {
+        const before = await page.evaluate(() => window.packDev.statusHanded());
+        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'marks' ? 'live' : 'none', still: true };
+        const loaded = await page.evaluate((q) => window.packDev.load(q), asked);
+        const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
+        const file = `${OUT}/${floor.id}-${name}-${shot}.png`;
+        writeFileSync(at(file), bytes);
+        const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
+        const after = await page.evaluate(() => window.packDev.statusHanded());
+        const handed = { rows: after.rows - before.rows, marks: after.marks - before.marks };
+        // The page lays a row over every body with a word in each picture it draws (a load draws more than
+        // one, and not every body stands in the first one's view), and none where no word stands.
+        if (shot === 'bare' ? handed.rows !== 0 : handed.rows < lay.bodies.length) throw new Error(`${file}: the page laid ${handed.rows} rows`);
+        facts.push({ file, floor: floor.id, window: name, width, height, shot, held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay, sha });
+        console.log(`status still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${handed.rows} rows and ${handed.marks} marks by hand, ${bytes.length} bytes, sha256 ${sha}`);
+      }
+    }
+    const faults = await page.evaluate(() => window.packDev.faults());
+    if (faults.length) { failed = true; console.error(`status still: faults of the world's door: ${faults.join(' | ')}`); }
+    if (outside.length) { failed = true; console.error(`status still: ${outside.length} requests to another site were refused: ${outside.slice(0, 3).join(', ')}`); }
+    if (errors.length) { failed = true; console.error(`status still: errors of the page: ${errors.join(' | ')}`); }
+    await context.close();
+  }
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ browser: version, drawing, stills: facts }, null, 1) + '\n');
+  console.log(`status still: browser ${version}, drawn in ${drawing}; ${facts.length} stills in ${OUT}/`);
+} catch (e) {
+  failed = true;
+  console.error(`status still: ${e.message ?? e}`);
+} finally {
+  await browser.close();
+  await server.close();
+}
+process.exit(failed ? 1 : 0);

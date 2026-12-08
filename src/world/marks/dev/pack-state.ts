@@ -24,6 +24,7 @@ import { layTeeth, teethCardOf } from './teeth-lay';
 import { heapOf, layPops, sparkCard } from './spark-lay';
 import { laySnag, snagCard } from './snag-lay';
 import { layEdge } from './edge-lay';
+import { layStatus } from './status-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -95,7 +96,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'snag' | 'edge';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'snag' | 'edge' | 'status';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -235,6 +236,11 @@ export interface Asked {
    * its end, and the scene lists the fade itself (its row O1898).
    */
   fade?: number;
+  // The lay `status` (dev/status-lay.ts: bodies of the pack in a grid about the knight, each with the rules'
+  // word of what it shows written by hand; the window looks at the grid's middle; no mark of danger) reads
+  // `marks` alone: 'none', the same bodies with no word; `pack` is not read (the bodies always stand, free).
+  // Read by the page and not the state (dev/status-hand.ts): the rows of the five status marks are laid by
+  // hand over each body; the scene lists none.
   /** Of the lay `edge` alone (dev/edge-lay.ts): false, no cut of the Greatsword is laid over the mark; left out, one is. */
   cut?: boolean;
   /** Of the lay `edge` alone (dev/edge-lay.ts): so many elite hounds more on the mark's outline, each with his health mark; left out, none. */
@@ -613,6 +619,12 @@ export function packState(asked: Asked, aspect: number): PackState {
     const laid = layEdge(state, mid, tick, (x, y, elite) => placeHound(state, x, y, elite ? 'elite' : 'regular'), { marks: asked.marks !== 'none', cut: asked.cut !== false, since: Math.max(0, Math.round(asked.step ?? 0)), crowd: asked.crowd, ...(asked.walk !== undefined ? { walk: asked.walk } : {}), ...(asked.closing === true ? { closing: true, ...(asked.closingWay !== undefined ? { closingWay: asked.closingWay } : {}) } : {}), ...(asked.worst !== undefined ? { worst: asked.worst, over: asked.over === true, elite: asked.elite === true } : {}) });
     // The knight's feet, the hound's, then the disk's middle: the sheet reads the picture there.
     return { state, tick: tick + (asked.closing === true ? Math.round(asked.walk ?? 0) : Math.max(0, Math.round(asked.walk ?? 0))), at: [mid, laid.maker, laid.middle, ...laid.crowd] };
+  } else if (asked.lay === 'status') {
+    const laid = layStatus(state, asked.marks !== 'none', (x, y, kind) => kind === 'boar' ? placeBoar(state, x, y) : placeHound(state, x, y, kind === 'elite' ? 'elite' : 'regular'));
+    state.view.x = laid.middle.x;
+    state.view.y = laid.middle.y;
+    // The grid's middle, the knight's place, then every body's: the sheet reads the picture there.
+    return { state, tick, at: [laid.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...laid.bodies] };
   } else if (asked.lay === 'snag') {
     const card = snagCard();
     const mid = asked.place ?? { x: 0, y: 0 };

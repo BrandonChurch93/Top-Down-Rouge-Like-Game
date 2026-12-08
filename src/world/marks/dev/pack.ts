@@ -41,6 +41,9 @@ import type { SweepWhich } from './sweep-lay';
 import { teethHanded, teethOver } from './teeth-hand';
 import { teethCardOf } from './teeth-lay';
 import { sparkOver, sparksHanded } from './spark-hand';
+import { statusHanded, statusOver } from './status-hand';
+import { STATUS_LAY } from './status-lay';
+import { STATUS_MARK, statusMarkSizeL } from '../status';
 import { sparkCard } from './spark-lay';
 import { fadeKeyLaid, fadeOver, fadesHanded } from './snag-hand';
 import { snagCard } from './snag-lay';
@@ -98,6 +101,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   scene.setReduceMotion(asked.lay === 'teeth' && asked.wired === true && asked.reduce === true);
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
+  // The five status marks by hand (dev/status-hand.ts): asked of the lay `status` alone.
+  statusOver(asked.lay === 'status' ? state : null);
   // The snag's fade by hand (dev/snag-hand.ts): asked of the lay `snag` alone, with `fade`.
   // `wired`: nothing is handed; the scene lists the fade itself (below, after the state was shown).
   const snagWired = asked.lay === 'snag' && asked.wired === true && asked.fade !== undefined;
@@ -227,6 +232,12 @@ const packDev = {
   },
   /** How many sparks the page laid in a cure since it began (dev/spark-hand.ts). */
   sparksHanded,
+  /** How many rows of status marks, and how many marks, the page laid since it began (dev/status-hand.ts). */
+  statusHanded,
+  /** Of the lay `status` (dev/status-lay.ts): each body's words, in the lay's order; the mark's size in L by the data's names with no floor of the screen, and the row's gap as a share of it. */
+  statusLay(): { bodies: { shown: readonly string[]; kind: string }[]; sizeL: number; gap: number } {
+    return { bodies: STATUS_LAY.bodies.map((b) => ({ shown: b.shown, kind: 'elite' in b && b.elite ? 'elite' : 'boar' in b && b.boar ? 'boar' : 'hound' })), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap };
+  },
   /** Of the lay `spark` (dev/spark-lay.ts): the pop's radius in L, the rules' ticks in a second, how many a link's delay and a pop's strike last. */
   sparkCard(): { name: string; radius: number; hz: number; delay: number; strike: number } {
     const card = sparkCard();

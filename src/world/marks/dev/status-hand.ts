@@ -1,0 +1,95 @@
+// THE FIVE STATUS MARKS BY HAND, for the marks' dev page of a pack (dev/pack.ts, the lay `status`): the
+// sheet of Bleed, Burn, Chill, Rot and Shock over a foe (work/OWED.md O1755; the lead's ruling of Dec 6,
+// 2026, 4:37 AM MT: the five status marks to the marks' painter; his order of Dec 5, 2026, 3:56 AM MT:
+// "red first on a dev lay that hands the word by hand, a sheet each ... TO ME FIRST").
+//
+// NOTHING OF THE GAME IS CHANGED AND NOTHING IS WIRED: the scene lists no item for these five (src/scenes/
+// level/kinds.ts, STATUS_MARKS: slowed, stunned, gold; frozen; rallied). This page's painter stands about
+// the painter of each body of the state it is handed and, once that body has laid, lays the short row of
+// the marks the body's own word names (the rules' `Enemy.shown`, src/sim/contract/types.ts, E14: the lay
+// writes it by hand, as the weapons do in play) through the same sink: over that body and under every body
+// listed after it. Where the game will list them is the lead's to rule; this is the page's own order.
+//
+// The row's foot stands over the head of the body's own pictures (WorldSink.laidBox, asked after the body
+// has laid; status.ts, statusRowFoot).
+// A BODY THAT WEARS A HEALTH MARK (the scene's rule, read here: kinds.ts, FORMS_WITH_HEALTH and
+// barAtTopShows; model.ts lists the health marks "over every body and under the rider") gets its row when
+// its health mark is laid, the row's foot over the mark's top (field.ts, healthTopL): the row and the mark
+// never lie on each other, and the row lies over every body as the mark does. In the game it is the scene
+// that knows where a body's health mark stands: the page's stand-in for what the scene would say.
+// A throw here never stops the picture: the body, or its health mark, is laid first and the row is caught.
+import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
+import { FORMS_WITH_HEALTH, barAtTopShows, bodyLook } from '../../../scenes/level/kinds';
+import type { State } from '../../../sim/contract/index';
+import { ANY, lookFor, register } from '../../index';
+import { healthTopL } from '../field';
+import { STATUS_MARK, layStatusRow, statusMarkSizeL, statusRowFoot, statusRowOf } from '../status';
+
+let state: State | null = null;
+let rows = 0;
+let marks = 0;
+const about = new Map<WorldPainter, WorldPainter>();
+const put = new Set<WorldPainter>();
+let health: WorldPainter | null = null;
+
+/** Whether the scene lists a health mark for this body (its own rule, read: kinds.ts). */
+function wearsMark(of: State, id: number, form: string): boolean {
+  return (FORMS_WITH_HEALTH as readonly string[]).includes(form) && !barAtTopShows(of, id);
+}
+
+function count(laid: number): void {
+  if (laid > 0) { rows++; marks += laid; }
+}
+
+/** The painter put about a body's own: the body as built, then its row. */
+function aboutBody(painter: WorldPainter): WorldPainter {
+  const stands = about.get(painter);
+  if (stands) return stands;
+  const withRow = (it: WorldItem, sink: WorldSink): void => {
+    painter(it, sink);
+    if (state === null) return;
+    try {
+      const body = state.enemies.find((e) => e.id === it.id);
+      if (!body || !body.shown || statusRowOf(body.shown).length === 0 || wearsMark(state, body.id, body.form)) return;
+      const size = statusMarkSizeL(sink);
+      count(layStatusRow(sink, body.shown, it.x, statusRowFoot(sink, it.id, it.y, it.size, size), size));
+    } catch { /* a row that cannot be laid is left out: the picture stands */ }
+  };
+  // The seam's own word of a painter (src/contracts/world.ts, WorldPainter.dimInMark) is kept.
+  const over: WorldPainter = painter.dimInMark ? Object.assign(withRow, { dimInMark: true as const }) : withRow;
+  about.set(painter, over);
+  put.add(over);
+  return over;
+}
+
+/** The painter put about the health marks': the mark as built, then its body's row over its top. */
+const overHealth: WorldPainter = (it, sink) => {
+  if (health === null) return;
+  health(it, sink);
+  if (state === null) return;
+  try {
+    const body = state.enemies.find((e) => e.id === it.id);
+    if (!body || !body.shown || statusRowOf(body.shown).length === 0) return;
+    const size = statusMarkSizeL(sink);
+    count(layStatusRow(sink, body.shown, it.x, it.y - healthTopL(it.size) - size * STATUS_MARK.gap, size));
+  } catch { /* a row that cannot be laid is left out: the picture stands */ }
+};
+
+/** From now on lay the rows of this state's bodies (`null`: the game as built). To be called once the door was. */
+export function statusOver(of: State | null): void {
+  state = of;
+  if (of === null) return;
+  for (const e of of.enemies) {
+    const look = bodyLook(e.body).id;
+    const body = lookFor('enemy', look, e.form);
+    if (body !== null && !put.has(body)) register('enemy', look, e.form, aboutBody(body));
+  }
+  const bar = lookFor('health', ANY, ANY);
+  if (bar !== null && bar !== overHealth) {
+    health = bar;
+    register('health', ANY, ANY, overHealth);
+  }
+}
+
+/** How many rows, and how many marks in them, the page laid since it began. */
+export const statusHanded = (): { rows: number; marks: number } => ({ rows, marks });

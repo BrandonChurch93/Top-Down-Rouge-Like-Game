@@ -4,7 +4,102 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
-## MARKS 123: THE SHEETS OF MARKS 122 OVER THE CUT OF TRIAL T58, BOTH WINDOWS, HELD: WHAT THE TRIAL RIDES BESIDE THE CANDIDATE (Dec 7, 2026; written 5:33 PM MT, clock read)
+## MARKS 124: THE FIVE STATUS MARKS OVER A FOE (BLEED, BURN, CHILL, ROT, SHOCK), BY CODE, RED TO GREEN, ON A DEV LAY THAT HANDS THE WORD BY HAND; TWO SHEETS, HELD; DEV ALONE, NOTHING WIRED (Dec 7, 2026; written 6:01 PM MT, clock read)
+
+The row is work/OWED.md O1755 (l.2721) and kit/PROGRESS.md item 298: the lead's ruling of Dec 6, 4:37 AM MT
+gives the five status marks to the marks' painter. The effects painter (5:29 PM MT) holds none of them and
+makes no take; the kit builder (5:12 PM MT) passed the kit's wording on. I named the row as my next in the
+mail of MARKS 123 (the lead's word of Dec 6, 8:56 AM MT) and build on my pick: BY CODE, no take (the task:
+"YOU GENERATE NO PICTURE"; Dec 5, 3:56 AM MT: "No takes are needed for marks by code; none without my word").
+Branch agent/world-marks-status, cut from f9cd0d39 (MARKS 123). It rides no round: the lead looks first.
+
+What the plan and the kit say (read, STATED by them): references/kit/KIT-PARTS.md l.282: "Bleed (a falling
+drop), Burn (a flame), Chill (a snowflake), Shock (a spark), Rot (a cracked spore) ... Each in its element's
+hue and bold enough for the small size over a foe; not the element icon made small. Told apart by shape. No
+icon for Smite or Freeze"; game-plan/GAME-PLAN-systems.md l.173 to l.178 and l.182: "Icons sit in a short row
+above the foe and under a boss's bar. Each is told apart by its shape, never by colour alone";
+kit/PROGRESS.md item 198: "ST1 (bare shapes) with ST2's four-pointed star for Shock is in use by name ...
+the mark's size is named by the data (status_icon_L ...)"; game-plan/BALANCE-feel.md l.451 (the floor in
+points).
+
+- rev 1, a539eef4, RED: tests/world/marks/status-marks.test.ts, 13 clauses, and tests/world/marks/raster.ts
+  reads the unit lozenge. MEASURED red: 1 file failed, no test run (the module was missing).
+- rev 2, 0db5eabe, GREEN: src/world/marks/status.ts. Each mark is laid of the sink's unit shapes (disc, box,
+  tri, diamond) with a dark rim: bleed 5 parts, burn 10, chill 19, rot 19, shock 6 (MEASURED by
+  dev/status-parts.ts). statusMarkSizeL reads `status_icon_L` and `status_icon_min_pt` by name; layStatusRow
+  lays the five of a body's words in the order of the rules' SHOWN_STATUSES, side by side; statusRowFoot sets
+  the row over the head of the body's own pictures (WorldSink.laidBox), else over its place.
+  THE TEST'S OWN LAW WAS MOVED ONCE, AND IT IS SAID IN THE TEST: "covered" (the least of its box a mark
+  covers) stood at 0.3 in the red rev and is 0.25: a four-pointed star as broad as its points leave it
+  covers 0.26 of its box. Nothing else of the red rev's laws moved; the shapes were moved to them.
+- rev 3 (this sha): the dev lay `status` (dev/status-lay.ts, dev/pack-state.ts, dev/pack.ts), the hand
+  (dev/status-hand.ts), the still maker (dev/status-still.mjs), the sheet's script (dev/status-sheet.py), the
+  test's named limit (READ_LIMIT_MS: limits.test.ts was red without it, MEASURED, 1 failed of 3,456, cured),
+  the two sheets and this section.
+
+THE DEV LAY (HAND-SET, HELD): twelve bodies of the pack stand still in a grid about the knight; each
+carries the rules' own word of what it shows (Enemy.shown) written by hand; no weapon struck, no status runs.
+The page's painter stands about each body's painter and lays the row once the body has laid. A BODY THAT
+WEARS A HEALTH MARK gets its row when its health mark is laid, the row's foot over the mark's top
+(field.ts, healthTopL): the first still had the elite's health mark lying ON his row (seen by me, cured in
+the hand; in the game it is the scene that knows where a health mark stands). A throw in the hand is caught
+after the body is laid: the picture stands.
+
+THE SHEETS (assets-src/marks/proof/, each said HELD and DEV ALONE on it):
+- Dusk Knight - the five status marks over a foe by code, computer, HELD - 1360x2048.png (1,734,604 bytes)
+- Dusk Knight - the five status marks over a foe by code, upright phone, HELD - 1528x2308.png (2,266,950 bytes)
+Each: the reference reduced (the effects painter's ST1 and ST2 of Dec 3: generated, made for a pick, never
+picked; not mine and no part of the game); each mark alone cut from the DRAWN still at true size, each pixel
+4 by 4, and the same in grey; the bodies at true size (a plain hound, an elite with his health mark, the
+knight, a boar, a row of all five, three hounds in a clump).
+MEASURED by the script before it wrote (it stops otherwise): the still with the marks and the still of the
+same 12 bodies without differ in 17,185 pixels (computer) and 24,949 (upright phone), every one in a body's
+row, 0 outside, and every row changed pixels (the least 480 and 689). READ BACK FROM THE DRAWN STILL (the
+script draws no mark): a mark's box by the data's names is 0.40 L = 42.7 px on the computer and 51.4 px on
+the upright phone; drawn, broad by high: bleed 23x43, burn 36x42, chill 40x42, rot 37x37, shock 32x38 px
+(computer); 27x51, 43x51, 49x51, 45x45, 41x47 px (upright phone).
+LOOKED AT by me: both sheets in crops at true size (100 percent), the computer's whole but for the paper
+right of the bodies, the upright phone's from its marks alone down. NOT looked at: the head of the phone's
+sheet at true size (the same words and reference as the computer's).
+
+MEASURED on this tree before the commit, each alone, niced, nothing beside it, 8.7 GB free: the LIST 199
+files, 3,456 passed / 0 failed / 0 skipped, 202 s; tsc exit 0; build exit 0. Drawn in software (SwiftShader):
+the GPU stays UNKNOWN. NOT RUN: the whole npm test; any ride; any film; the danger-colour check of the five
+colours (its tool lies in research/, not in this checkout).
+
+PICKS (each to undo in one place):
+1. By code, no take (the task; Dec 5, 3:56 AM MT). ST1's shapes with ST2's star (kit/PROGRESS.md item 198).
+2. The five colours are read off ST1 by eye and a pixel read, named in STATUS_MARK (status.ts l.50 on):
+   paint, no number of the game. Bleed is the silver of ST1, not red (the effects' recipe, STATED by it).
+3. The rim's share of the mark (STATUS_MARK.rim, paint), the gap between two marks a tenth of a mark (the
+   effects' recipe: 0.04 L of 0.40 L), the row over a body with no picture by `above` of its radius.
+4. The row's order is the rules' draw order (SHOWN_STATUSES): bleed, burn, chill, rot, shock.
+5. The row of a body with a health mark stands over the mark, not under it (GAME-PLAN-systems.md l.182 says
+   "above the foe and under a boss's bar": a boss's bar is the large one at the top; no line places the row
+   by an elite's own mark).
+6. The page lays a row right after its body (plain bodies) or with its health mark: where the game lists
+   them is the lead's to rule.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds), seen at true size:
+- flat or plastic material: flat fills and hard stepped edges beside painted bodies; no shade but one light
+  part a mark. The reference is shaded and glossy.
+- one thing reads as another: the silver drop reads as water (the effects painter named it of ST1 too); Rot,
+  olive on LA1's grass, reads as a leaf or a tuft, and in grey its body is the floor's grey: the rim and the
+  crack alone hold it; the four-pointed star reads as a glint (the gold carrier's glint is the effects').
+- one thing reads as another, in a crowd: in the clump of three the rows run into one row; whose mark is
+  whose is not told.
+- does not match the approved picture: none is approved; ST1 and ST2 are references never picked.
+- a row of five is about three bodies broad over a hound (MEASURED on the sheet by eye, not by a test).
+
+NOT DONE: the plan's "stack pips" of Chill (GAME-PLAN-systems.md l.175; no word of the contract says a
+stack's count); the row "under a boss's bar"; a body that cannot be aimed at (faint: the parts of a mark
+would show through each other); the rows on a pale floor and in other lands; the row beside a number or an
+aura; a film; the game itself (nothing is wired: the scene lists no item for the five).
+ASKED OF THE LEAD for kit/REQUESTS.md (his pen), one line, in the mail.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,511 at 6:01 PM MT.
+
+
+## MARKS 123: THE SHEETS OF MARKS 122 OVER THE CUT OF TRIAL T58, BOTH WINDOWS, HELD: WHAT THE TRIAL RIDES BESIDE THE CANDIDATE (Dec 7, 2026; written 5:32 PM MT, clock read; this stamp said 5:33 PM until MARKS 124 mended it: the clock had read 5:32)
 
 The lead's word of 5:18 PM MT: "MARKS 122 stands as the candidate for the round after, once your sheet of
 the merged tree is in and I have looked at it at true size ... Build it on the cut 4b557790 so that it shows
