@@ -63,9 +63,15 @@ export function numbered(el: AheadElement): boolean {
  * To undo: lay the file itself ahead (src/app/game.ts `handAhead`).
  */
 export function aheadFile<E extends AheadElement, F extends { elements: E[] }>(file: F, pressed: (el: E) => boolean): F {
-  // RED FIRST: as the page stood, the file itself is laid ahead, its sample numbers with it.
-  void pressed;
-  return file;
+  const copy = structuredClone(file);
+  const walk = (list: AheadElement[]): void => {
+    for (const el of list) {
+      if (numbered(el) && !pressed(el as E)) el.hidden = true;
+      else if (el.children !== undefined) walk(el.children);
+    }
+  };
+  walk(copy.elements);
+  return copy;
 }
 
 /** What the page tells of the picture it is about to show. */
