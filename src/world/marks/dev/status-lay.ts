@@ -11,6 +11,7 @@ import { settingNumber } from '../../../data/index';
 import { SHOWN_STATUSES } from '../../../sim/contract/index';
 import type { BossFight, Enemy, ShownStatus, State, Vec } from '../../../sim/contract/index';
 import type { StatusStacks } from '../status';
+import { STATUS_MARK_LOOKS } from '../status-words';
 
 /**
  * The lay's own, no number of the game: the grid's pitch in L (three columns stand in an upright phone's
@@ -101,6 +102,32 @@ export function layStatus(state: State, words: boolean, place: (x: number, y: nu
   const first = cell(0, 0);
   const last = cell(cols - 1, rows - 1);
   return { middle: { x: (first.x + last.x) / 2, y: (first.y + last.y) / 2 }, bodies };
+}
+
+/**
+ * PLAIN HOUNDS AT THE PLACES HANDED, each with ONE word (MARKS 166, the sheet of the size over a plain foe;
+ * the lead's order of Dec 8, 2026, 10:53 AM MT: "the five words side by side over hounds on the grass and on
+ * the paving by your dev pages hand"): the place of each in L from where the window looks, which is where it
+ * looks at the twelve bodies (layStatus: the grid's middle), so that a still of the bare ground of that lay
+ * tells where the paving lies; the words in the row's order, one a hound, in turn. Chill carries the lay's own
+ * one stack where pips are asked (the rules give a chilled body one at least). The lay's own, no number of the game.
+ */
+export const STATUS_SPOTS = { stacks: { chill: 1 } } as const satisfies { stacks: StatusStacks };
+export function layStatusSpots(state: State, words: boolean, place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy, spots: readonly Vec[], stacks = false): { middle: Vec; bodies: Vec[] } {
+  handed.clear();
+  const p = STATUS_LAY.pitch;
+  // The grid's middle of layStatus: its first and its last cell (three columns, four rows).
+  const middle: Vec = { x: state.rider.pos.x + (1 - STATUS_LAY.knight.col) * p.x, y: state.rider.pos.y + (1.5 - STATUS_LAY.knight.row) * p.y };
+  const bodies: Vec[] = [];
+  spots.forEach((spot, i) => {
+    const at = { x: middle.x + spot.x, y: middle.y + spot.y };
+    const word = STATUS_MARK_LOOKS[i % STATUS_MARK_LOOKS.length]!;
+    const body = place(at.x, at.y, 'hound');
+    if (words) body.shown = [word];
+    if (words && stacks && word === 'chill') handed.set(body.id, STATUS_SPOTS.stacks);
+    bodies.push(at);
+  });
+  return { middle, bodies };
 }
 
 /**

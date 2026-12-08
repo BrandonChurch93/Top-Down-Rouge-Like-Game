@@ -25,7 +25,7 @@ import { heapOf, layPops, sparkCard } from './spark-lay';
 import { laySnag, snagCard } from './snag-lay';
 import { layEdge } from './edge-lay';
 import { chaseModules, layStatusChase, type ChaseCast } from './status-chase';
-import { STATUS_BAR, layStatus, layStatusClose, layStatusWalk } from './status-lay';
+import { STATUS_BAR, layStatus, layStatusClose, layStatusSpots, layStatusWalk } from './status-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -281,7 +281,9 @@ export interface Asked {
   /** Of the lay `status` (dev/status-huddle.ts; MARKS 163, an offer): true, the rows that would lie on each other laid as one row, each word once. */
   huddle?: boolean;
   /** Of the lay `status` (dev/status-hand.ts, sizeOverFoe; MARKS 163, an offer): `chip`, the marks over plain foes at the chip's size where that is the lesser. */
-  foeSize?: 'chip';
+  foeSize?: 'chip' | 'chip-half-more' | 'chip-twice';
+  /** Of the lay `status` alone (dev/status-lay.ts, layStatusSpots; MARKS 166): in place of the twelve bodies a plain hound at each of these places, in L from where the window looks at the twelve, each with one of the five words in turn; an empty list, the bare ground. `foeSize` then also `chip-half-more` and `chip-twice` (dev/status-hand.ts, FOE_SIZE_TIMES). */
+  spots?: readonly { readonly x: number; readonly y: number }[];
   /**
    * Of the lay `status` alone (dev/status-chase.ts; MARKS 164): in place of the twelve bodies THE CHASE of this
    * cast at its first tick: twelve hounds moved by the rules' own step after the knight. The page steps it on
@@ -707,6 +709,13 @@ export function packState(asked: Asked, aspect: number): PackState {
       state.view.x = near.middle.x;
       state.view.y = near.middle.y;
       return { state, tick, at: [near.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...near.bodies] };
+    }
+    if (asked.spots !== undefined) {
+      // Plain hounds at the places handed (dev/status-lay.ts, layStatusSpots): where the window looks, the knight's place, then every body's.
+      const spots = layStatusSpots(state, asked.marks !== 'none', body, asked.spots, asked.pips !== undefined);
+      state.view.x = spots.middle.x;
+      state.view.y = spots.middle.y;
+      return { state, tick, at: [spots.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...spots.bodies] };
     }
     const laid = layStatus(state, asked.marks !== 'none', body, asked.pips !== undefined, asked.bar, asked.barShown);
     if (asked.bar !== undefined && asked.barFoes !== true) laid.middle.y -= STATUS_BAR.up;

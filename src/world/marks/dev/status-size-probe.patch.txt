@@ -1,0 +1,57 @@
+diff --git a/src/world/marks/status-item.ts b/src/world/marks/status-item.ts
+index 57a78c649f..b0070a9ec6 100644
+--- a/src/world/marks/status-item.ts
++++ b/src/world/marks/status-item.ts
+@@ -21,7 +21,7 @@
+ // NO ONE ROW FOR A HUDDLE (the same order; MARKS 164 measured that such a row hops): each item is laid alone,
+ // from the item alone. No clock, no random number, no memory.
+ import type { WorldPainter, WorldSink } from '../../contracts/world';
+-import { FLAG, frameInfo } from '../index';
++import { FLAG, frameInfo, lookFor, register } from '../index';
+ import { UNTARGETABLE_STRENGTH } from './field';
+ import { isStatusMark, layStatusRow, statusChipSizeL, statusFrame, statusMarkSizeL, statusRowFootOver } from './status';
+ import { STATUS_MARK_LOOKS, type StatusMarkLook } from './status-words';
+@@ -83,9 +83,34 @@ export function statusItemSizeL(sink: Pick<WorldSink, 'pointL'>, form: string):
+   const mark = statusMarkSizeL(sink);
+   if ((STATUS_ITEM.whole as readonly string[]).includes(form)) return mark;
+   const chip = statusChipSizeL(sink);
++  const times = probe().times;
++  if (times === 'own') return mark;
++  if (typeof times === 'number') return chip * times;
+   return chip > 0 && chip < mark ? chip : mark;
+ }
+ 
++// THROWAWAY HOOK OF THE SHEET OF THE SIZES (MARKS 166; dev/status-ride-still.mjs, --sizes): NEVER COMMITTED.
++// `times`: over a plain foe the chip's size times this, or `own`, the mark's own; `only`: the row of this
++// body alone; `off`: no row. __marksBodies: the painters of these bodies (look, form) set to nothing, or back.
++type Probe = { times?: number | 'own'; only?: number; off?: boolean };
++const probe = (): Probe => (globalThis as unknown as { __marksProbe?: Probe }).__marksProbe ?? {};
++const keptBodies = new Map<string, WorldPainter>();
++(globalThis as unknown as { __marksBodies: (pairs: readonly (readonly [string, string])[], on: boolean) => number }).__marksBodies = (pairs, on) => {
++  let n = 0;
++  for (const [look, form] of pairs) {
++    const key = `${look}|${form}`;
++    if (!on) {
++      if (keptBodies.has(key)) continue;
++      const p = lookFor('enemy', look, form);
++      if (p) { keptBodies.set(key, p); register('enemy', look, form, () => {}); n++; }
++    } else {
++      const p = keptBodies.get(key);
++      if (p) { register('enemy', look, form, p); keptBodies.delete(key); n++; }
++    }
++  }
++  return n;
++};
++
+ /** Whether the register holds the picture of every word: a row is of ONE make, its rooms those of that make. */
+ function pictured(words: readonly StatusMarkLook[]): boolean {
+   for (const word of words) {
+@@ -110,6 +135,8 @@ function pictured(words: readonly StatusMarkLook[]): boolean {
+ export const statusItem: WorldPainter = (it, sink) => {
+   const words = statusItemWords(it.look);
+   if (words.length === 0) return;
++  const pr = probe();
++  if (pr.off === true || (pr.only !== undefined && it.id !== pr.only)) return;
+   const size = statusItemSizeL(sink, it.form);
+   const alpha = (it.flags & FLAG.untargetable) !== 0 ? UNTARGETABLE_STRENGTH : 1;
+   layStatusRow(sink, words, it.x, statusRowFootOver(it.y, 0, size), size, alpha, typeof sink.picture === 'function' && pictured(words), { chill: it.value });

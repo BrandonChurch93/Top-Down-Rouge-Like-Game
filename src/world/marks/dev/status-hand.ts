@@ -27,8 +27,8 @@ import { drawnTopOver } from '../../../scenes/level/measure';
 import type { Enemy, State } from '../../../sim/contract/index';
 import { ANY, lookFor, register, unregister } from '../../index';
 import { healthTopL } from '../field';
-import { STATUS_MARK, STATUS_PIP, layStatusRow, statusMarkSizeL, statusRowFootOver, statusRowOf, statusRowStands, type StatusPipLook, type StatusPipWay, type StatusStacks } from '../status';
-import { STATUS_ITEM_LOOKS, statusItemSizeL } from '../status-item';
+import { STATUS_MARK, STATUS_PIP, layStatusRow, statusChipSizeL, statusMarkSizeL, statusRowFootOver, statusRowOf, statusRowStands, type StatusPipLook, type StatusPipWay, type StatusStacks } from '../status';
+import { STATUS_ITEM, STATUS_ITEM_LOOKS, statusItemSizeL } from '../status-item';
 import { barRowPlaces, layBarRow } from './status-bar';
 import { layFoeRow } from './status-foe-row';
 import { chaseRows, type ChaseRow } from './status-chase';
@@ -73,7 +73,15 @@ const layRow = (sink: WorldSink, shown: readonly string[], x: number, foot: numb
  * own. Where the mark already stands at the plan's floor on the screen (`status_icon_min_pt`, under the
  * chip's points) it is the lesser, and the offer changes nothing.
  */
+/**
+ * THE SIZES OF THE SHEET OF THE SIZE OVER A PLAIN FOE (MARKS 166; the lead's order of Dec 8, 2026, 10:53 AM MT:
+ * "a plain foes mark at 16, 24 and 32 px"): the sheet's own, no number of the game: the chip's size (by name)
+ * times this, fixed on the screen as the chip is. Over a plain foe alone (status-item.ts, STATUS_ITEM.whole).
+ */
+export const FOE_SIZE_TIMES: Readonly<Record<string, number>> = { 'chip-half-more': 1.5, 'chip-twice': 2 };
 function sizeOverFoe(sink: Pick<WorldSink, 'pointL'>, form: string, plain: string | undefined = foeSize): number {
+  const times = plain === undefined ? undefined : FOE_SIZE_TIMES[plain];
+  if (times !== undefined) return (STATUS_ITEM.whole as readonly string[]).includes(form) ? statusMarkSizeL(sink) : statusChipSizeL(sink) * times;
   // The game's own rule since MARKS 165 (status-item.ts, statusItemSizeL), so that the page and the game cannot part.
   return plain === 'chip' ? statusItemSizeL(sink, form) : statusMarkSizeL(sink);
 }

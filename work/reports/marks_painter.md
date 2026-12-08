@@ -13,7 +13,7 @@ A SECOND LINE, of MARKS 133 (the lead's look of Dec 7, 9:35 PM MT picked the way
 
 A THIRD LINE, of MARKS 137 (the lead's word of Dec 7, 10:06 PM MT: "the row of the game stays a line for the builder of the UI after my look"; NOT to be copied before that look): marks_painter asks of the UI's builder (src/ui/, the boss bar): under the bar at the top, the row of the status marks of the body whose health that bar shows (Enemy.shown of the fight's body; the scene's rule barAtTopShows says which body), each a chip of `hud_status_chip_pt` points (game-plan/BALANCE-feel.md l.162), the row centred under the bar's middle, its top a gap under the bar's lower edge (`STATUS_MARK.gap` of a chip on the dev page: my pick, the plan says "under a boss's bar" and no more: game-plan/GAME-PLAN-systems.md l.182), in the row's one order (`statusRowOrder`). The world's side is built and held by tests/world/marks/status-bar-row.test.ts: `statusRowStands(barAtTop, healthMark)` says 'under-bar' for that body, so the scene lays no row over it; `statusChipSizeL(sink)` and `statusRowFootUnder(bottom, size)` give the size and the foot to `layStatusRow`, if the row is drawn by the world's painter; if the UI draws it itself, it needs the five frames `status-mark/<look>` of the pack (NOT ORDERED YET, the lead's word of 8:26 PM MT). Which of the two draws it is the lead's to rule.
 
-A FOURTH LINE, of MARKS 165 (Dec 8, 2026; the first line above is ANSWERED by the scene builder's e74a2ea8): marks_painter asks of the scene builder (src/scenes/level/): while the Revive prompt hides the health marks, the item of the kind `status` of a body that bears a health mark keeps as its `y` the top that hidden mark would have (not the body's own top), so that its row does not hop by its own height as the prompt opens and closes (MEASURED at MARKS 165: 33 px on the computer, 39 to 40 px on the upright phone); second choice: no item of the kind while the health marks are hidden.
+A FOURTH LINE, of MARKS 165 (Dec 8, 2026): RULED AND ANSWERED (the lead, 10:53 AM and 11:17 AM MT, Dec 8): my second choice: NO item of the kind `status` over any body while the Revive prompt is up, every row again at the step it closes; the scene builder's 0d794b8eaff4d3ca1473c1d3e5bf9a020001381b on agent/scene-dead. Nothing is asked by this line any more.
 
 ## NEW WORDING OF THE TWO ROWS OF ASSETS.md (the pen is the lead's; his word of Dec 7, 7:07 PM MT)
 
@@ -22,6 +22,92 @@ Of each row the FIRST cell alone changes; every other cell stays as it stands on
 l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool's file, untouched; sha256 `3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db`): the status marks' reference ST1, the bare shapes. The drop, the flame, the flake and the spore are CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/bleed.png`, `burn.png`, `chill.png` and `rot.png` (scaled down, never up; no new generated picture): WORKING pictures before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
+
+
+## MARKS 166: THE SIZE OF A STATUS MARK OVER A PLAIN FOE ON THE COMPUTER, a sheet in two files for Brandon's choice, nothing of the game built; MY PICK 24 px; and my fault of MARKS 165 that a gem lies over a row WITHDRAWN: the row lies over the gem (11:35 AM MT, Dec 8, 2026; 7,565 working minutes)
+
+The lead's order of Dec 8, 10:53 AM MT, item (4) ("ONE SHEET, NOTHING BUILT, for a choice that is Brandons ... a plain foes mark at 16, 24 and 32 px ..."), my pick of the forecast (four sizes: the three, fixed on the screen, and the plan's own 0.4 L as the view draws it), which the lead let stand at 11:17 AM MT, and his addition of 11:17 AM MT (name the step and the place where a gem lay over a row, with a cut; the knight's fire the same; by which painter and where in the list).
+
+A LAPSE OF MINE: the forecast mail of about 10:57 AM carried the stamp "10:59 AM, clock read" and I had NOT read the clock for it. Every stamp of this section is from a clock read.
+
+NO CODE OF THE GAME CHANGED. MARKS 165 stays 7d8dbe2691687b879b280d49fe049ea9e79df68c. This sha adds dev tools, two proofs and this report:
+- `src/world/marks/dev/status-ride-still.mjs`: a mode `--sizes ... --clip ... [--each] [--bodies]`: of one tick of a ride the SAME step drawn again and again (no row; every row at each size; each body's row alone; no body; no row again). It needs a build with a hook that is in no sha: the hook is kept as a text, `dev/status-size-probe.patch.txt`, applied to nothing.
+- `src/world/marks/dev/status-size-still.mjs`, and in `dev/status-lay.ts` (layStatusSpots), `dev/status-hand.ts` (the sheet's two steps between), `dev/pack-state.ts` (`spots`, `foeSize`): the dev page lays a plain hound at each place asked, each with one of the five words, HELD.
+- `src/world/marks/dev/status-size-sheet.py`, `status-size-faults.txt`: the sheet, its proofs and my words on it.
+
+MEASURED on this tree, alone on the machine, niced, the LIST: Test Files 232 passed (232); Tests 3724 passed (3724); 0 failed, 0 skipped; 207.35s; exit 0. tsc exit 0. Build exit 0. MANIFEST against main c367cc51: 0 lines differ. The whole npm test: NOT RUN. Stored rides: NOT PLAYED. Free space 5635 MB.
+
+HOW THE STILLS WERE MADE
+- (a) THE RIDE: a THROWAWAY UNION, never pushed, its branch deleted: 7d8dbe2691 with the scene's e74a2ea8 and the throwaway hook. Level LA1.1, starter spiked_flail, seed 1, the stick untouched, kept alive by the rules' test switch; ticks 5799 and 7469; the computer's window; LIVE, NOT HELD. Drawn in software (SwiftShader); a real GPU is UNKNOWN.
+- (b) THE FIVE WORDS: the dev page, HELD, hand-set: five hounds on grass and five on paving of LA1.1, each with one word, by code and from the pictures cut from the references, at the view a ride starts in (106.7 px to one L).
+- PROVED by the script before it wrote a sheet (it ends 1 else; exit 0), from the DRAWN pictures: each step of the ride drawn twice with no row is one picture (0 pixels differ); every size differs from no row and from every other size; the marks grow with the size; on the page every still is HELD, over EVERY one of the ten hounds a mark is drawn in each make and size, code differs from picture, and the five named for the grass stand on grass and the five for the paving on paving (read from the still of the hounds alone).
+
+A FINDING THE ORDER DID NOT ASK: at the view a ride starts in the plan's 0.4 L is 42.7 px, not 32; in the two ticks of the ride it is 40.9 and 39.7 px. In a ride the choice is 16 px against about 40. The sheet says so in its heading.
+
+MEASURED (a figure of my own probe: STATED until a test holds it), each plain foe's mark told from a drawing of its row alone, in the part of the stage drawn for the tick:
+
+| tick | size asked | marks as drawn, px high | plain foes' marks that show a pixel | the marks' pixels | of them where another mark also lies | of them UNDER another mark | pixels the foes' painters drew | of them under a mark |
+|---|---|---|---|---|---|---|---|---|
+| 5799 | 16 px | 13 | 4 of 6 | 337 | 0.0% | 0.0% | 36,472 | 1.1% |
+| 5799 | 24 px | 18 | 5 of 6 | 751 | 0.0% | 0.0% | 36,472 | 1.4% |
+| 5799 | 32 px | 25 | 5 of 6 | 1,428 | 0.0% | 0.0% | 36,472 | 1.8% |
+| 5799 | 40.9 px (the mark own, the plan) | 32 | 5 of 6 | 2,358 | 0.0% | 0.0% | 36,472 | 2.0% |
+| 7469 | 16 px | 14 | 14 of 17 | 1,729 | 0.0% | 0.0% | 53,949 | 2.2% |
+| 7469 | 24 px | 21 | 14 of 17 | 3,865 | 0.0% | 0.0% | 53,949 | 4.6% |
+| 7469 | 32 px | 28 | 16 of 17 | 6,978 | 0.0% | 0.0% | 53,949 | 8.1% |
+| 7469 | 39.7 px (the mark own, the plan) | 34 | 16 of 17 | 10,802 | 0.0% | 0.0% | 53,949 | 12.6% |
+
+NO MARK LAY ON ANOTHER at any size in either tick. Why (my reading): the nearest two plain foes whose marks show stand 52 px (tick 5799) and 47.3 px (tick 7469) apart, more than the mark's breadth at every size, and every row of this ride is ONE word (Rot). By the sum alone, NOT DRAWN: a row of two words reaches the neighbour's place in the pack at 24 px and over, a row of three at 16 px. One mark of tick 7469 is cut by the edge of the part drawn at the mark's own size (it counts with the pixels it shows).
+
+THE FIVE WORDS, the mark as drawn, broad x high in px (the same on grass and on paving, asserted by this script):
+
+| make | size asked | bleed | burn | chill | rot | shock |
+|---|---|---|---|---|---|---|
+| by code | 16 px | 8x15 | 13x16 | 15x15 | 14x14 | 12x13 |
+| by code | 24 px | 12x23 | 20x23 | 22x24 | 20x21 | 18x20 |
+| by code | 32 px | 18x31 | 26x31 | 30x32 | 28x28 | 24x28 |
+| by code | 42.7 px | 22x42 | 36x43 | 40x42 | 38x37 | 34x37 |
+| from the picture | 16 px | 8x13 | 13x16 | 15x15 | 14x14 | 13x14 |
+| from the picture | 24 px | 13x19 | 20x24 | 22x24 | 20x21 | 20x21 |
+| from the picture | 32 px | 18x26 | 26x32 | 29x32 | 26x28 | 26x28 |
+| from the picture | 42.7 px | 23x35 | 34x43 | 39x42 | 36x37 | 34x37 |
+
+BY MY OWN EYE (each cut and tile at its own pixels, in crops; the last two blocks of the second sheet show the tiles with the colour taken away)
+- THE LEAST SIZE AT WHICH EACH IS TOLD BY ITS SHAPE ALONE: BY CODE: Bleed 24 px (at 16 px a sliver, no drop); Burn 24 px (the three tongues); Chill 24 px (the six arms; at 16 px a white lump); Shock 16 px (the four points just read: the only one of the five at that size); Rot is told APART from the other four at 24 px by its broad lumpy outline and told as a thing of its own only at 32 px, where the crack reads. FROM THE PICTURES: Bleed 24 px; Burn 24 px (the curl of the flame); Chill 24 px; Shock 16 px; Rot 24 px as a round ball apart from the rest, its crack at 32 px. The same on the grass and on the paving, and the same with the colour taken away (the last two blocks). So: all five are told apart by shape alone at 24 px and not at 16 px; each is also named by its shape at 32 px.
+- TAKEN FOR ONE ANOTHER: AT 16 px, the colour taken away: Bleed, Burn and Rot are three small dark-rimmed spots and are taken for one another; Chill and Shock are two white specks and are taken for one another, most on the paving. AT 16 px with its colour: Rot for the grass; Bleed for Shock (two slim pale things with a point). AT 24 px: none of the five for another; Rot by code for a leaf of the ground, Rot from the picture for a seed. AT 32 px and at the mark's own size: none.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md, the kinds)
+- The ride: Blurry where it should be sharp: at 16 px the Rot mark by code has lost its inner shape, a green dot with a dark rim. One thing reads as another: at 16 px on the grass the dots read as tufts of the ground, not as marks of the hounds (tick 7469: the marks of the first rank stand on bare grass); at 24 px the dark rim and the lumpy outline lift each mark from the grass and it reads as a thing laid on the pack; at every size a mark stands on the hound of the rank behind and reads as that hound's, and the larger the mark the more of that hound it hides: at 32 px each mark hides a good part of a head or a back, at the mark's own size the pack reads as a field of green lumps with hounds under it. Parts pass through each other: no mark lies on another at any of the four sizes in either tick (rows of one word; the hounds of the pack 47.3 px apart); the knight's own item and the fire where he stands hide the rows of the foes inside his outline (no fault by the ruling of 10:53 AM); NO gem lies over a row: the row lies over the gem (the last block: my fault of MARKS 165 was a misreading and is withdrawn). Empty or unfinished area: the marks are code, a stand-in, beside painted bodies. NOT LOOKED AT: the stage outside the cuts (each cut and each enlarged part was looked at whole, in crops at its own pixels); one status alone came, Rot: no row of two or three words, no Chill with its pip, no Bleed, no Shock in a ride; no motion (stills); the phones and the iPad (the order names the computer alone).
+- The five words: Blurry where it should be sharp: at 16 px each of the five has lost its inner drawing in both makes: the drop is a sliver 8 px broad, the flame a spot with a point, the snowflake a white lump, Rot a dot, the spark a small diamond; the pip of Chill (the blue dot at its foot) is a crumb of a few pixels there. One thing reads as another: at 16 px Rot on the grass reads as a tuft of the grass in both makes (the picture's is a green ball: no better than the code's dot); on the paving the white snowflake and the pale spark are weak against the pale stone, held by their dark rim alone; Rot by code is an outline without a meaning until its crack reads at 32 px: at 24 px a lumpy leaf; the drop is silver in both makes and a fresh eye reads water, not blood, at every size: no fault of the size, and ruled (it stays in Steel's silver: references/kit/KIT-PARTS.md l.282, by the lead's word of 11:17 AM). Empty or unfinished area: by code the marks are flat, a stand-in, beside painted hounds; the pictures are cut from the references by the page and are no frames of the game. NOT LOOKED AT: a row of two or three words; the words Frozen, Smite, Slow and Root (the order names the five); motion; any body but the hound; the phones and the iPad; a real GPU.
+
+MY PICK: 24 px OVER A PLAIN FOE ON THE COMPUTER (the chip's size and half of it again): the least size at which my eye tells all five apart by shape alone, in both makes, on grass and on paving. What it costs in the pack of tick 7469: 4.6% of the foes' pixels lie under a mark, where 16 px takes 2.2%, 32 px 8.1% and the mark's own size 12.6%; no mark lay on another at any size (rows of one word). By the sum alone a row of two words reaches the neighbour's place in that pack at 24 px as at 32 px: NOT DRAWN, to be seen in the ride of the frames (Chill, Bleed, Shock, a row of three). The frames will not cure 16 px: the picture's Rot is a green ball there as the code's is a green dot. 24 px is this sheet's own figure: taken, it needs a name in src/data, and nothing changes on the phones or the iPad. My second: 32 px, if naming each word matters more than seeing the hounds under it.
+
+ASKED AT 11:17 AM: A GEM AND A ROW; THE KNIGHT'S FIRE AND A ROW (a cut of each on the first sheet)
+- MY FAULT OF MARKS 165, "a gem lies over part of the elite's mark" (computer, iPad, phone sideways), WAS A MISREADING AND IS WITHDRAWN. The computer, tick 5799: the elite's mark drawn alone is 862 pixels and a plain foe's whole mark of the same size in the same still is 862: no pixel of it is under the gem, which stands beside it and touches it. The iPad, tick 5756 (the stills of MARKS 165): 105 pixels of a gem's blue in the still without rows lie where the elite's mark is drawn, and 0 of them are still blue with the rows: THE ROW LIES OVER THE GEM, as the scene builder says. By my eye it is the gem itself, at rest with its shadow, no ring of a take. The phone sideways I did not measure again: by eye the gem stands beside the mark there too.
+- THE KNIGHT'S FIRE: the computer, tick 7469: the plain marked foes whose mark shows in part or not at all at the mark's own size stand at the knight (64 px from his place, 20 of 814 pixels; 52 px from his place, 336 of 814 pixels; 12 px from his place, 0 of 814 pixels; 55 px from his place, 10 of 814 pixels). They lie under the knight's own item (rider and horse, listed after the rows) and the fire drawn where he stands; which of the two hides which pixel was NOT READ (no drawing without the knight was made), and no mark was seen under a fire away from the knight in these two ticks. My words of MARKS 165, "the knight's fire and flail hide rows whole", said more than I had read.
+- BY WHICH PAINTER AND WHERE IN THE LIST (STATED: read in the code, not measured): one item of the kind `status` a body, listed by the scene's model (src/scenes/level/model.ts of e74a2ea8: after every health mark, before the rings of a take and the rider), drawn by the marks' painter statusItem (src/world/marks/status-item.ts, registered for the kind through the marks' guard), in the picture's own layer in the list's order; not in the ground looks' layer.
+
+RULED SINCE MARKS 165 (the lead, 10:53 AM and 11:17 AM MT)
+- No status row over any body while the Revive prompt is up (my second choice): the scene builder's 0d794b8eaff4d3ca1473c1d3e5bf9a020001381b on agent/scene-dead. The FOURTH LINE at the head of this report is answered by it.
+- The frames status-mark/<look> are in the sheets builder's f6e47e8d74736bd96b0f5b68f87438a9e119a8ff on agent/world-sheets-marks. The Bleed drop stays in Steel's silver.
+- The gems are listed before every body (the scene builder): agreed by the measure above.
+
+PICKS
+1. Four sizes, not three: 16 px, 24 px, 32 px fixed on the screen and the plan's own as the view draws it (the lead's order names three; my forecast said four with the reason; let stand 11:17 AM).
+2. The sheet in TWO files: one would be over the 3 MB of a proof.
+3. The tiles without colour on the second sheet (the plan's line: told by shape, never by colour alone; game-plan/GAME-PLAN-systems.md l.182 as the lead cites it).
+4. "The hounds' pixels under a mark" is read as: of the pixels every foe's painter drew in the part of the stage (a drawing with the bodies' painters set to nothing against one with them), the share that a row changed.
+
+NOT DONE
+- NEXT, as ordered at 11:17 AM (row O2099): on a throwaway union with 0d794b8e and f6e47e8d: the register read in the place of the stand-in; the three steps under the Revive prompt again, computer and upright phone (a report only); the stills of MARKS 165 again with the pictures; one more ride showing Chill with its pips, Bleed, Shock and a row of three words.
+- No row of two or three words, no Chill, Bleed or Shock in a RIDE yet: the overlap of broader rows is a sum, NOT DRAWN.
+- The computer alone: the phones and the iPad are not on this sheet (the order).
+- A real GPU: UNKNOWN. The whole npm test: NOT RUN. Stored rides: NOT PLAYED. No motion judged (stills). No drawing without the knight.
+- The two sheets were looked at whole, in crops at their own pixels; after the last change of their words the pictures were not looked at again (the script writes the same files byte for byte: cmp).
+
+PROOFS (assets-src/marks/proof/, each under 3 MB)
+- `Dusk Knight - size of a status mark over a plain foe, the five words, computer - 1242x4712.png` (2,842,215 bytes)
+- `Dusk Knight - size of a status mark over a plain foe, the ride, computer, throwaway union - 1742x3336.png` (1,349,289 bytes)
 
 
 ## MARKS 165: THE PAINTER OF THE ROW OF STATUS MARKS OVER A FOE, registered: one item of the kind status, 31 looks, the size by the working rule, by code until the frames come; stills of a real ride in the four windows and through the Revive prompt, on a throwaway union with the scene's piece; THE ROW OF A BODY WITH A HEALTH MARK HOPS as the prompt opens and closes (10:43 AM MT, Dec 8, 2026; 7,513 working minutes; takes 0 made, 0 kept)
