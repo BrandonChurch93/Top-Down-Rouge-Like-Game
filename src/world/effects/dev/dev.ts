@@ -81,7 +81,6 @@ import { hoofDust, hoofKickAt, hoofRingLong, hoofRingWide } from './hoof';
 import type { HoofDustWay, HoofStride } from './hoof';
 import { strideFallsOn, strideTicks } from '../hoof';
 import { crankGlint, crankGlintFacts } from './crank';
-import { crankGlint as builtCrankGlint } from '../crank';
 import type { CrankGlintWay, CrankSpin } from './crank';
 import { CRANK_WIND_KEY, crankSpins } from '../../../sim/boss/marksman-la1';
 import { MARKSMAN_KEY } from '../../../sim/boss/marksman';
@@ -121,7 +120,7 @@ import { deadFuseFacts, deadFuseLifeTicks } from '../index';
 import { swingPaintedForL, wingArcDeg } from '../index';
 import type { GreatLook } from './great';
 import { frameOf, poseAt, tellKeys } from '../../bodies/clip';
-import { codeMotionOfRegular, regularClipTable, stepHz } from '../../bodies/plan';
+import { codeMotionOfRegular, paintedAs, regularClipTable, stepHz } from '../../bodies/plan';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -692,8 +691,14 @@ const crankTicks: CrankTick[] = [];
 const crankAll: CrankTick[] = [];
 let crankWatchedAt = -1;
 let crankWay: CrankGlintWay | 'built' | null = null;
-/** The game's own painter of the glint (../crank.ts), made once for the page's book. */
-let crankBuilt: WorldPainter | null = null;
+/**
+ * The body with the hook off: his layered painter as the game's own line makes it (src/world/bodies/big/index.ts, LINES), but for his body's `over`
+ * (the giants' painter's bd602b0d: the Quarrelmaster's body names the game's glint there, and the game's own line lays it). A STAND-IN OF THE PAGE: the game
+ * as it was before the wiring, under which a sheet's draft and the measure's twin stand as they stood. Made once for the page's book, and drawing as a body
+ * of his item's form as the game's line does (src/world/bodies/big/index.ts, installBig: paintedAs; the hit of a boss is the capped pulse with Flashing on
+ * too: without it the stand-in flashed him whole white on the three ticks after a hit and the game's line did not, MEASURED on the stills of this cure).
+ */
+let crankBare: WorldPainter | null = null;
 let crankTwin = false;
 let crankPoints: CrankPoints | null = null;
 let crankInner: WorldPainter | null = null;
@@ -728,10 +733,13 @@ const turnedBy = (x: number, y: number, a: number): [number, number] => [x * Mat
 function crankWrap(item: WorldItem, sink: WorldSink): void {
   const body = (crankBody ??= quarrelmasterBody(QUARRELMASTER_PART));
   if (crankTwin) {
-    layeredPainter({ ...body, lay: (pose, at, aim, now) => { const laid = body.lay(pose, at, aim, now); return laid.bow ? { ...laid, bow: { ...laid.bow, turn: laid.bow.turn + CRANK_TWIN_TURN } } : laid; } }, frameInfo)(item, sink);
+    paintedAs(item.form, layeredPainter({ ...body, over: undefined, lay: (pose, at, aim, now) => { const laid = body.lay(pose, at, aim, now); return laid.bow ? { ...laid, bow: { ...laid.bow, turn: laid.bow.turn + CRANK_TWIN_TURN } } : laid; } }, frameInfo))(item, sink);
     return;
   }
-  crankInner?.(item, sink);
+  // 'built': THE GAME'S OWN LINE of his body and nothing of the page after it: since the wiring (the lead's ruling of Dec 7, 2026, 4:57 PM MT, way B) that
+  // line lays the game's glint (../crank.ts) by the body's hook, once. Every other way: the body with the hook off (crankBare), and the page's draft after it.
+  if (crankWay === 'built') crankInner?.(item, sink);
+  else (crankBare ??= paintedAs(item.form, layeredPainter({ ...body, over: undefined }, frameInfo)))(item, sink);
   const st = need().state, fight = st.boss;
   if (!fight || fight.enemyId !== item.id) return;
   const c = crankNow(st), l = body.layers, now = sink.now ?? st.clock.tick;
@@ -765,10 +773,7 @@ function crankWrap(item: WorldItem, sink: WorldSink): void {
   // the window off the item, as a painter of the game would; the rules' own count is kept beside it in what the page says, for a film's proof that the two agree.
   const saidSpin = item.spin;
   const spin: CrankSpin | null = saidSpin !== undefined && saidSpin > 0 && place ? { x: place.x, y: place.y, scale, spent: Math.max(0, whole - saidSpin), whole, perSecond: ticksOf(1), mostPerS: settingNumber('chest_flashes_most_per_s'), grip: grip ?? undefined } : null;
-  // 'built': THE GAME'S OWN PAINTER of the glint (../crank.ts), laid as the Quarrelmaster's line would lay it: after the body's painter, on the body's own item,
-  // on the knuckle the layers' book tells and on no point of this page. Until that line calls it, this is the one place it is drawn.
-  if (crankWay === 'built') (crankBuilt ??= builtCrankGlint(frameInfo, body))(item, sink);
-  else if (spin && crankWay) crankGlint(frameInfo, crankWay, spin, sink);
+  if (spin && crankWay && crankWay !== 'built') crankGlint(frameInfo, crankWay, spin, sink);
   crankSaid = {
     id: item.id, x: item.x, y: item.y, size: item.size, facing: item.facing, state: at.state ?? null, clip: pose.clip, key: pose.key, bodyKey: laid.body, frame, turn: laid.bow ? laid.bow.turn : null,
     rad: laid.bow ? laid.bow.rad : null, scale, knuckle: place, grip, spinSaid: saidSpin ?? null, rules: c, wholeTicks: whole, spentTicks: spin ? spin.spent : null, laid: spin && crankWay ? crankWay : null, glint: spin ? crankGlintFacts(frameInfo, spin) : null,
@@ -2617,7 +2622,8 @@ const effectsDev = {
   },
   /**
    * THE CRANK'S GLINT OF A SHEET (see `crankWrap`): the offer the page lays on the Quarrelmaster's crank while the rules spin it, from the next picture on;
-   * null: none (the game as it is). `points`: the knuckle's place on the weapon from its anchor, in L of the picture's own space as painted (the plain form's
+   * null: none (the body with the hook off: the game as it was before the wiring, see `crankBare`); `built`: the game's own line of his body, which lays the
+   * game's glint itself (the page lays nothing after it). `points`: the knuckle's place on the weapon from its anchor, in L of the picture's own space as painted (the plain form's
    * and the stronger form's), read by the still job from the body's source files. `twin`: the measure's twin (the handle half a turn on, no glint).
    */
   crankGlintAs(way: CrankGlintWay | 'built' | null, points: CrankPoints | null = null, twin = false): { look: string; form: string } {

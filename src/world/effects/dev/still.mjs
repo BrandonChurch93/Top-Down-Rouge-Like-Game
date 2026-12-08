@@ -1425,6 +1425,8 @@ try {
   }
   // THE QUARRELMASTER'S CRANK GLINT, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (the lead's order of Dec 7, 2026, 5:57 AM MT; dev.ts, watchCrank, crankWrap; dev/crank.ts).
   // --crank scan:<to> rides to that tick and writes every tick the rules' crank spun or had ticks left (crank-scan-<window>.json).
+  // SINCE THE WIRING (the giants' painter's bd602b0d) the game's own line lays the glint: `bare` in all that follows is the body with the hook off (dev.ts,
+  // crankBare: the game as it was before the wiring), a stand-in of the page; the game itself is `built` (and `game` under --crankbuilt).
   // --crank 14000[,..] makes five stills of each tick of one ride: `bare` (this main: no glint), the sheet's offers `A`, `B`, `C`, and `twin` (the measure's
   // twin: the handle half a turn on, no glint); with --crankcalm also `bareoff` and `off` (this main, and the offer C, under the player's `flashing` off). The knuckle's place on the weapon
   // is read here from the bodies' painter's own files (the keys' canvas px of layers.json and layers/index.json, the px of a L from the made pivot of
@@ -1447,9 +1449,14 @@ try {
       return out;
     };
     const breadthOf = (c) => { const xs = c.grip.map((q) => q[0]), ys = c.grip.map((q) => q[1]); return Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) / pxL; };
-    points.grips = { ...gripsOf(lay.crank, idx.bow.pivot, made.crankTurn), ...(points.stronger && made.stronger ? gripsOf(lay.dreadCrank, idx.dreadBow.pivot, made.stronger.crankTurn) : {}) };
-    points.gripBreadthL = breadthOf(lay.crank);
-    if (points.stronger) points.strongerGripBreadthL = breadthOf(lay.dreadCrank);
+    // The form G was ruled out (the lead, Dec 7, 2026, 3:58 PM MT: "G reads as a pale bead") and the giants' painter's a127eb80 cut the handle again by other
+    // words (the grip's middle is no longer said: `joint` and the outlines are). Where the source says no grip's middle the page is handed no grips and lays
+    // no G: the film of G is the tree 17a2ff1f's and is not made again on this one.
+    if (lay.crank.gripMiddle) {
+      points.grips = { ...gripsOf(lay.crank, idx.bow.pivot, made.crankTurn), ...(points.stronger && made.stronger && lay.dreadCrank.gripMiddle ? gripsOf(lay.dreadCrank, idx.dreadBow.pivot, made.stronger.crankTurn) : {}) };
+      points.gripBreadthL = breadthOf(lay.crank);
+      if (points.stronger) points.strongerGripBreadthL = breadthOf(lay.dreadCrank);
+    }
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
@@ -1475,9 +1482,11 @@ try {
         const before = await w.page.evaluate(() => window.effectsDev.crankLog());
         let hpWas = before.all.length ? before.all[before.all.length - 1].hp : null;
         const said = [];
-        // --crankbuilt: THE BUILT GLINT BESIDE THE FILM'S DRAFT: in place of `G` and `twin`, the picture `built` (the game's own painter, ../crank.ts, laid by the
-        // page after the body's painter) and `builtoff` under the player's `flashing` off; a proof script holds `built` against `C` on the px.
-        const WHATS = a.crankbuilt ? ['C', 'built', 'bare', 'Coff', 'builtoff', 'bareoff'] : ['C', 'G', 'twin', 'bare', 'Coff', 'Goff', 'bareoff'];
+        // --crankbuilt: THE BUILT GLINT BESIDE THE FILM'S DRAFT: in place of `G` and `twin`, the pictures `built` (the page's way `built`: the game's own line of
+        // his body, which lays the glint by the body's hook since the giants' painter's bd602b0d), `game` (the page's wrap taken off: the game itself, by no hand
+        // of the page) and `builtoff`, `gameoff` under the player's `flashing` off. `bare` is then the body with the hook off: the game as it was before the
+        // wiring, a stand-in of the page. A proof script holds `built` against `game` and against `C` on the px.
+        const WHATS = a.crankbuilt ? ['C', 'built', 'bare', 'game', 'Coff', 'builtoff', 'bareoff', 'gameoff'] : ['C', 'G', 'twin', 'bare', 'Coff', 'Goff', 'bareoff'];
         for (let i = 0; i < count && got.end === 'reached'; i++) {
           got = await w.page.evaluate(() => window.effectsDev.rideOn(1));
           const shot = await w.page.evaluate(([b, pts, prove, whats]) => {
@@ -1485,7 +1494,7 @@ try {
             for (const o of whats) {
               const off = o.endsWith('off'), way = o === 'bare' || o === 'bareoff' || o === 'twin' ? null : o.startsWith('built') ? 'built' : o.slice(0, 1);
               d.sceneMotion(false, off ? 'off' : null);
-              d.crankGlintAs(way, pts, o === 'twin');
+              if (o.startsWith('game')) d.crankOff(); else d.crankGlintAs(way, pts, o === 'twin');
               if (b) out[o] = d.pngCut(1, b[0], b[1], b[2], b[3]); else d.show(1);
               if (o === 'C' || o === 'G' || o === 'bare' || o === 'built') out.seen[o] = d.crankSeen();
               if (b && prove && o === 'C') out.wholeC = d.png(1);
