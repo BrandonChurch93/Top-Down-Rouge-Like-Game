@@ -4,6 +4,101 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE SUMMARY'S PARCHMENT AS TALL AS ITS WORDS (Dec 7, 2026, 9:01 PM MT, clock read)
+
+The lead's row of Dec 7, 8:06 PM ("the summarys parchment is yours, as a row red first ... The cure is your
+pick (the parchment as tall as its words want, or the words set in its middle)"). Branch
+`agent/screens-2-chest-show`, over aeb08e578613a0d78f8c73a007a282da7105d3b4 (main d84a114e under it).
+
+A CORRECTION OF MY MAIL OF 7:58 PM. I wrote there that the cure lay in a moment's script. It does not. The
+summary's files (`chest_summary_no_redraw`, `chest_war_chest`, `chest_overflow`, `chest_summary`) are the
+planning's own, carried by src/ui/carry-layouts.mjs from research/round7/compose/layouts/chest; no script
+under pipeline/compose/moments makes them. The fault was in MY binder, and the cure is there. No carried file,
+no script, no layout, no picture and no CARRY row moved.
+
+THE FAULT (READ in the files, then SEEN on the stills). A file lays the cards of a row one size, as high as its
+SAMPLE's fullest card asks (five lines). A rank of the game brings two to four lines. `layCard` only ever made
+a card higher, never lower, so the parchment stood half bare under the lines.
+
+THE CURE, PICK: the parchment as tall as its words want, by rows (the lead's word above; RULES.md l.113, rule
+24: "with no empty parchment"; l.100, rule 11: "cards of one set are one size"). In `src/ui/binders/chest.ts`:
+
+- `layCard` says what a card's lines ask LESS than its parchment holds (a figure under nought) and takes
+  nothing itself.
+- `evenFields` says what a card's picture field gave for the others' sake (room its own lines did not ask).
+- `stackCards` makes each row as high as its fullest card asks, lower as well as higher: that card ends the
+  file's own room under its last line; the cards of a row stay one size and keep their top; what stands under
+  them in a window, and the overflow's note on the page, go by what changed.
+
+No number of the game is typed; the room under the last line is the file's own (`formOf`).
+
+| sha | what |
+|---|---|
+| d757344952133803de53b92b9d43d9b346ce5d1f | RED: tests/ui/binders/chest-parchment.test.ts, three cases, each red on aeb08e57 (the fullest card of a row kept 19 to 35 units bare where the file keeps 4 to 6). |
+| 0ce64163ae224ab5f4d818cdb07ac6cf8f0f0830 | GREEN: the binder as above. |
+
+WHAT THE TEST HOLDS. Every rank the data can pay (the weapons' rank cards and the relics' ranks with a tag),
+the same on every card, on every carried file of the chest whose cards stand on a parchment; the same with
+places of unlike ranks; and the first chest of a first ride in the files of its moment. In each: the cards of
+a row are one height, the fullest keeps under its last line no more than the file keeps, and no line ends
+under its parchment. A row of a window that scrolls is counted and not measured (LR494 (2)(h) makes its rows
+higher till the window's foot is a whole row's foot).
+
+MEASURED on 0ce64163's tree (the report alone lies over it):
+
+- The list (tests/ui, the two tools tests, tests/world/kit, the app's chest, flow, results, reveal, mount and
+  defeat tests, tests/doorways/mount-won-hold, tests/sim/cards, tests/sim/chests): 343 files: 339 passed, 3
+  failed, 1 skipped; 4137 tests: 4107 passed, 3 failed, 22 expected fail, 5 skipped.
+- The three reds are the standing ones, by name, one test each: tests/tools/parts-screens.test.ts ("the
+  committed table is what is read here"); tests/world/kit/ui_kit.test.ts ("holds what lies in
+  public/assets/ui/"); tests/world/kit/ui_kit.lay.test.ts (row (g), the seal's wax on the sideways phone).
+  None is of this row; the first two wait on the join by the lead's ruling of 12:10 AM.
+- Six more files of tests/app that bind the chest and are not in the list (chest-lesson, run-screens,
+  card-fit, card-share, no-dead-control, teach-flow): 6 files, 93 tests, all passed.
+- tsc --noEmit: exit 0. plan-values --check: exit 0. npm run build: exit 0. carry-layouts --check: 1080
+  layouts, 0 copies differ. No test of mine or of another had to be changed.
+- The whole `npm test` was NOT run (the disk rule).
+
+THE STILLS (STATED: the figures are my probe's, read from what the page drew; no test holds them). Made on the
+dev page (mode=capture, a ride of seed 1 to its first chest, the places laid by will), the kit's script run
+locally and both made files put back; nothing of it committed. Before is aeb08e57, after is this tree.
+
+| window, chest, Text | cards high, before | after | bare under the last line, before | after |
+|---|---|---|---|---|
+| wide, three, 100 | 382 px | 324 | 64 to 92 px | 6 to 34 |
+| iPad, three, 100 | 579 | 499 | 128 to 168 | 48 to 88 |
+| upright, three, 100 | 600 and 786 | 600 and 646 | 12 to 198 | 12 to 58 |
+| wide, five, 125 | 564 | 457 | 148 to 220 | 41 to 113 |
+| iPad, five, 125 | 792 | 595 | 205 to 305 | 8 to 108 |
+| upright, three, 150 | 622 and 764 | 552 and 622 | 82 to 153 | 12 |
+
+The first figure of a pair is the fullest card's, which is now the file's own room; the second is the card of
+fewest lines in a row of one size. One sheet goes with the mail (parchment-before-after.jpg, 4000 x 3317,
+eight stills, no two alike by sha256 of their pixels, 1.8 MB; not committed): iPad five at 125, wide five at
+125, upright three at 150, wide three at 100.
+
+SEEN ON THE STILLS, FOR THE LEAD'S LOOK:
+
+1. On wide and iPad at Text 100 the cards now end higher, so the open chest's lid shows behind the middle
+   card where the card hid it before (wide: the cards cover 85 px of the chest's 355, before 143). The chest
+   is where it was; the rule of the chest leaving once is unchanged.
+2. On wide and iPad with five cards the room the cards gave back stands bare between them and COLLECT (the
+   chest has left by then). The cards keep their top. PICK; the other way is the cards set in the middle of
+   that room.
+3. On the upright phone at 150 the window shows more of the list (the third card's head comes in).
+
+NOT DONE:
+
+- A card of fewer lines beside a fuller one of its row still stands partly bare (rule 11: one size).
+- The picture's field is not given back its painted share where the cards got lower.
+- A window that scrolls still makes its rows higher by LR494 (2)(h).
+- The cures of ROW 3 (Victory) and of ROW 1 (a) to (d) wait on the lead's look.
+- The lock row waits on the lead naming the kit builder's child.
+
+A MEND OF THE SHEETS OF 7:58 PM (mailed 8:30 PM). MEASURED: three of the eight (row1-ipad, row1-phoneSideways,
+row1-phoneUpright) did not open in the reading tool, which refuses a picture over 67108864 bytes decoded, four
+a pixel. Each was sent again in two parts from the same stills. Every sheet's script now holds that limit.
+
 ## THE TREASURE SHOW'S LOOK, WIRED (Dec 7, 2026, 6:54 PM MT, clock read)
 
 The lead's ruling of Dec 6, 10:49 PM ("YES, WIRE IT, as a working look that is Brandons to refuse") and his
