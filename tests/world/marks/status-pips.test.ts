@@ -14,7 +14,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
 import {
-  STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PIP, STATUS_PIP_WAYS, layStatusPips, layStatusRow, statusFrame, statusMarkBox, statusMarkParts,
+  STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PIP, STATUS_PIP_WAYS, layStatusPips, layStatusRow, statusRowPlaces, statusFrame, statusMarkBox, statusMarkParts,
   statusPipCount, statusPipFit, statusPipMost, statusPipParts, statusRowOf,
 } from '../../../src/world/marks/status';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
@@ -158,8 +158,7 @@ describe('Chill\'s stack pips: a row with stacks', () => {
         const before = row.slice(0, row.indexOf('chill') + 1).reduce((sum, look) => sum + statusMarkParts(look).length, 0);
         expect(now.parts.slice(0, before)).toEqual(was.parts.slice(0, before));
         expect(now.parts.slice(before + pips.length)).toEqual(was.parts.slice(before));
-        const pitch = SIZE * (1 + STATUS_MARK.gap);
-        const cx = AT.x - (pitch * (row.length - 1)) / 2 + pitch * row.indexOf('chill');
+        const cx = statusRowPlaces(SHOWN, AT.x, SIZE)[row.indexOf('chill')]!.x;
         const cy = AT.y - SIZE / 2;
         now.parts.slice(before, before + pips.length).forEach((p, i) => {
           expect(p.shape).toBe('disc');
@@ -198,9 +197,8 @@ describe('Chill\'s stack pips: a row with stacks', () => {
       // The order of the laying: the pictures before Chill's, Chill's, its pips, then the rest.
       const at = k.order.indexOf(statusFrame('chill'));
       expect(k.order.slice(at + 1, at + 1 + pips.length)).toEqual(pips.map(() => 'shape'));
-      const pitch = SIZE * (1 + STATUS_MARK.gap);
       const row = statusRowOf(SHOWN);
-      const cx = AT.x - (pitch * (row.length - 1)) / 2 + pitch * row.indexOf('chill');
+      const cx = statusRowPlaces(SHOWN, AT.x, SIZE, true)[row.indexOf('chill')]!.x;
       k.parts.forEach((p, i) => expect(p.x).toBeCloseTo(cx + pips[i]!.x * SIZE, 12));
     });
   }

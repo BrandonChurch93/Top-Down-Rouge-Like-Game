@@ -12,7 +12,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { SHOWN_STATUSES } from '../../../src/sim/contract/types';
 import { MARK_ROWS } from '../../../src/world/marks/index';
-import { STATUS_MARK, STATUS_MARK_LOOKS, isStatusMark, layStatusMark, layStatusRow, statusMarkParts, statusMarkSizeL, statusRowFoot, statusRowOf } from '../../../src/world/marks/status';
+import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PIP, isStatusMark, layStatusMark, layStatusRow, statusMarkParts, statusMarkSizeL, statusRowFoot, statusRowOf, statusRowPlaces, statusRowRoom } from '../../../src/world/marks/status';
 import { inPart, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
@@ -230,7 +230,7 @@ describe('the short row above a foe', () => {
     expect(statusRowOf([...SHOWN_STATUSES].reverse())).toEqual([...STATUS_MARK_LOOKS]);
   });
 
-  it('stands side by side over the body\'s middle with its foot where it is told, the gap between two', { timeout: LIMIT_MS }, () => {
+  it('stands side by side over the body\'s middle with its foot where it is told, each mark whole at its place of the row (statusRowPlaces; the row of `step` a step and the gap from middle to middle)', { timeout: LIMIT_MS }, () => {
     const foot = -4;
     for (let n = 1; n <= STATUS_MARK_LOOKS.length; n++) {
       const shown = STATUS_MARK_LOOKS.slice(0, n);
@@ -251,8 +251,15 @@ describe('the short row above a foe', () => {
         });
       }
       expect(from).toBe(parts.length);
-      expect((middles[0]! + middles[n - 1]!) / 2).toBeCloseTo(AT.x, 12);
-      for (let i = 1; i < n; i++) expect(middles[i]! - middles[i - 1]!).toBeCloseTo(SIZE * (1 + STATUS_MARK.gap), 12);
+      // Since MARKS 160 the row is `even`: the rooms of the row with their middle over the body (tests/world/marks/status-row-even.test.ts holds the rule).
+      const places = statusRowPlaces(shown, AT.x, SIZE);
+      middles.forEach((x, i) => expect(x).toBeCloseTo(places[i]!.x, 12));
+      const ends = [places[0]!.x + statusRowRoom(shown[0]!).x0 * SIZE, places[n - 1]!.x + statusRowRoom(shown[n - 1]!).x1 * SIZE];
+      expect((ends[0]! + ends[1]!) / 2).toBeCloseTo(AT.x, 12);
+      // The row of `step`, kept by name: its middles' middle over the body, a step and the gap from middle to middle.
+      const step = statusRowPlaces(shown, AT.x, SIZE, false, STATUS_PIP.look, 'step').map((m) => m.x);
+      expect((step[0]! + step[n - 1]!) / 2).toBeCloseTo(AT.x, 12);
+      for (let i = 1; i < n; i++) expect(step[i]! - step[i - 1]!).toBeCloseTo(SIZE * (1 + STATUS_MARK.gap), 12);
       // No part of the row lies under its foot.
       for (const p of parts) for (let k = 0; k < 64; k++) {
         const a = (Math.PI * 2 * k) / 64;

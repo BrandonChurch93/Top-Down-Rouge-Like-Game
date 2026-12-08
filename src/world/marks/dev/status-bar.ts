@@ -154,7 +154,7 @@ export function barStripPaint(tone?: string): { colour: number; alpha: number } 
  * Dec 7, 2026, 11:26 PM MT). THE FAULT IT IS OFFERED FOR (MARKS 142, read back from drawn stills): the row
  * is laid about the bar's middle with no place kept for a mark that is off, so when a mark ends every mark
  * that stays jumps half a step sideways and none lands where a mark stood.
- * `close`: the row as it is laid now (src/world/marks/status.ts, layStatusRow), over a foe and under the bar.
+ * `close`: the row of `step` (src/world/marks/status.ts, layStatusRow), as it was laid over a foe and under the bar before MARKS 160.
  * `kept`: under the bar each of the five has a place of its own, where it stands in the row of five; a mark
  * that is off leaves its place empty and no mark ever moves. The row is then always five places broad.
  * `left` (MARKS 147, a third offer, after the sheet of MARKS 146 showed what kept places cost bare: a hole
@@ -337,11 +337,11 @@ export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'w
     sink.add('box', under.x, under.y, under.w, under.h, 0, paint.colour, paint.alpha);
   }
   const sorted = order !== undefined && order !== 'contract' && Object.hasOwn(BAR_ROW_ORDERS, order);
-  if (!kept && !sorted) return { bar: true, marks: layStatusRow(sink, shown, place.x, place.foot, place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look) };
-  // Kept places, the row from a kept left end or from the bar's, and a row in an order of the drawer's own: each mark a row of one about its own place, laid by the game's own rule of a row.
+  if (!kept && !sorted) return { bar: true, marks: layStatusRow(sink, shown, place.x, place.foot, place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look, 'step') };
+  // Kept places, the row from a kept left end or from the bar's, and a row in an order of the drawer's own: each mark a row of one about its own place, laid by the game's own rule of a row (`step`: the mark's middle at its place).
   let marks = 0;
   // A sink that lays no picture lays the marks by code: the row is then set by the code's boxes.
   const drawn = pictured && sink.picture !== undefined;
-  for (const m of barRowPlaces(sink, view, shown, chip, way, drawn, order, stacks, pip, whole)) marks += layStatusRow(sink, [m.look], m.x, place.foot - (way === 'level' ? barRowLift(m.look, drawn) * place.size : 0), place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look);
+  for (const m of barRowPlaces(sink, view, shown, chip, way, drawn, order, stacks, pip, whole)) marks += layStatusRow(sink, [m.look], m.x, place.foot - (way === 'level' ? barRowLift(m.look, drawn) * place.size : 0), place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look, 'step');
   return { bar: true, marks };
 }

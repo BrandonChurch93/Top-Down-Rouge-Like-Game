@@ -516,11 +516,23 @@ export function statusRowGap(pictured = false): number {
  * The middle across of each mark of `shown` in a row about x, in the row's order, each `size` long, in a way
  * (STATUS_ROW_WAYS; none, or a word that is none: the working way). `pictured`: the rooms from the pictures.
  */
-export function statusRowPlaces(shown: readonly string[], x: number, size: number, _pictured = false, _pip: StatusPipLook = STATUS_PIP.look, _way: StatusRowWay = STATUS_ROW.way): { look: StatusMarkLook; x: number }[] {
+export function statusRowPlaces(shown: readonly string[], x: number, size: number, pictured = false, pip: StatusPipLook = STATUS_PIP.look, way: StatusRowWay = STATUS_ROW.way): { look: StatusMarkLook; x: number }[] {
   const row = statusRowOf(shown);
-  const pitch = size * (1 + STATUS_MARK.gap);
-  const first = x - (pitch * (row.length - 1)) / 2;
-  return row.map((look, i) => ({ look, x: first + pitch * i }));
+  if (way === 'step') {
+    const pitch = size * (1 + STATUS_MARK.gap);
+    const first = x - (pitch * (row.length - 1)) / 2;
+    return row.map((look, i) => ({ look, x: first + pitch * i }));
+  }
+  const gap = statusRowGap(pictured);
+  const rooms = row.map((look) => statusRowRoom(look, pictured, pip));
+  // The rooms and the one length between two of them, in shares of the size: half of it to each side of x.
+  const broad = rooms.reduce((sum, room) => sum + room.x1 - room.x0, 0) + gap * Math.max(0, row.length - 1);
+  let from = x - (broad * size) / 2;
+  return row.map((look, i) => {
+    const at = from - rooms[i]!.x0 * size;
+    from = at + (rooms[i]!.x1 + gap) * size;
+    return { look, x: at };
+  });
 }
 
 /**

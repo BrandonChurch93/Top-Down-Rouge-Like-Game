@@ -54,12 +54,12 @@ if ((a.pips === true || a.pips === 'true') && WALK === 0) for (const way of PIP_
 // --pictures `pictures-pips-corner-look-<look>`); not with --walk.
 const PIP_LOOKS = ['plain', 'wide', 'blue'];
 if ((a['pip-looks'] === true || a['pip-looks'] === 'true') && WALK === 0) for (const look of PIP_LOOKS) { SHOTS.push(`marks-pips-corner-look-${look}`); if (PICTURES) SHOTS.push(`pictures-pips-corner-look-${look}`); }
-// --foe-ways: a list of the offered ways of the row over a foe (dev/status-foe-row.ts, FOE_ROW_WAYS: even, foot;
-// MARKS 159): for each the still of the working pips in their working look (corner, blue) with the rows over
+// --foe-ways: a list of the ways of the row over a foe by hand (dev/status-foe-row.ts, FOE_ROW_WAYS: step, even,
+// foot; MARKS 159; since MARKS 160 the game's own row is `even` and `step` is the row before): for each the still of the working pips in their working look (corner, blue) with the rows over
 // the foes in that way, `<side>-pips-corner-look-blue-foe-<way>`, from the pictures with --pictures and by
 // code without; the game's own row is the still without the last word (--pip-looks). Not with --walk.
 const FOE_WAYS = typeof a['foe-ways'] === 'string' ? a['foe-ways'].split(',') : [];
-for (const w of FOE_WAYS) if (!['even', 'foot'].includes(w)) { console.error(`status still: --foe-ways is a list of even and foot, not "${w}"`); process.exit(1); }
+for (const w of FOE_WAYS) if (!['step', 'even', 'foot'].includes(w)) { console.error(`status still: --foe-ways is a list of step, even and foot, not "${w}"`); process.exit(1); }
 if (WALK === 0) for (const w of FOE_WAYS) SHOTS.push(`${PICTURES ? 'pictures' : 'marks'}-pips-corner-look-blue-foe-${w}`);
 // --bar: the row under a boss's bar (MARKS 137; dev/status-bar.ts, a STAND-IN of the bar): for each count asked
 // (--bar-rows, a list; left out 0,1,3,5) the still `marks-bar-<n>` (and with --pictures `pictures-bar-<n>`): one

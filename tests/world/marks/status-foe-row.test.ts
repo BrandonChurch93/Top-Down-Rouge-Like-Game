@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { barEvenGap, barMarkBox, barMarkRoom } from '../../../src/world/marks/dev/status-bar';
 import { FOE_ROW_WAYS, foeRowDrop, foeRowPlaces, layFoeRow } from '../../../src/world/marks/dev/status-foe-row';
-import { STATUS_MARK_LOOKS, STATUS_PIP, layStatusRow, statusMarkSizeL, type StatusStacks } from '../../../src/world/marks/status';
+import { STATUS_MARK_LOOKS, STATUS_PIP, STATUS_ROW, layStatusRow, statusMarkSizeL, type StatusStacks } from '../../../src/world/marks/status';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { READ_LIMIT_MS } from './limits';
 
@@ -48,12 +48,13 @@ afterEach(() => { if (held) drop(held); held = null; });
 function holdCut(): void { held = JSON.parse(readFileSync(join(ROOT, LIST), 'utf8')) as PackJson; hold(held); }
 
 describe('dev: the row over a foe with the gaps even, and with the feet level (MARKS 159)', () => {
-  it('the ways are three by name; with none, with `step` and with a word that is none the row is the game\'s own, part for part, by code and from the pictures, with and without stacks and pips', { timeout: LIMIT_MS }, () => {
+  it('the ways are three by name; with none and with a word that is none the row is the game\'s own, and with `step` and `even` the game\'s row in that way of its own (MARKS 160), part for part, by code and from the pictures, with and without stacks and pips', { timeout: LIMIT_MS }, () => {
     expect([...FOE_ROW_WAYS]).toEqual(['step', 'even', 'foot']);
     holdCut();
-    for (const way of [undefined, 'step', 'no such way']) for (const pictured of [false, true]) for (const stacks of HANDED) for (const pips of [null, STATUS_PIP.way]) for (const shown of rows()) {
+    for (const way of [undefined, 'step', 'even', 'no such way']) for (const pictured of [false, true]) for (const stacks of HANDED) for (const pips of [null, STATUS_PIP.way]) for (const shown of rows()) {
       const game = keeper();
-      const n = pips === null ? layStatusRow(game.sink, shown, AT.x, AT.foot, SIZE, 1, pictured) : layStatusRow(game.sink, shown, AT.x, AT.foot, SIZE, 1, pictured, stacks, pips, STATUS_PIP.look);
+      const row = way === 'step' || way === 'even' ? way : STATUS_ROW.way;
+      const n = pips === null ? layStatusRow(game.sink, shown, AT.x, AT.foot, SIZE, 1, pictured, {}, STATUS_PIP.way, STATUS_PIP.look, row) : layStatusRow(game.sink, shown, AT.x, AT.foot, SIZE, 1, pictured, stacks, pips, STATUS_PIP.look, row);
       const dev = keeper();
       expect(layFoeRow(dev.sink, shown, AT.x, AT.foot, SIZE, way, pictured, stacks, pips), `${way}, ${pictured}, ${stacks.chill}, ${pips}, ${shown.join(' ')}`).toBe(n);
       expect(dev.laid, `${way}, ${pictured}, ${stacks.chill}, ${pips}, ${shown.join(' ')}`).toEqual(game.laid);
@@ -119,7 +120,7 @@ describe('dev: the row over a foe with the gaps even, and with the feet level (M
     }
   });
 
-  it('`even` and `foot` lay each mark as the game lays a row of one about its place, part for part, and give the marks laid; no mark but Chill is laid another as Chill\'s stacks grow; a row of none and a size of none lay nothing', { timeout: LIMIT_MS }, () => {
+  it('`even` and `foot` lay each mark as the game lays a row of one of `step` (the mark\'s middle at its place) about its place, part for part, and give the marks laid; no mark but Chill is laid another as Chill\'s stacks grow; a row of none and a size of none lay nothing', { timeout: LIMIT_MS }, () => {
     holdCut();
     for (const way of ['even', 'foot']) for (const pictured of [false, true]) for (const pips of [null, STATUS_PIP.way]) for (const shown of rows()) {
       const others: Kept[][] = [];
@@ -129,8 +130,8 @@ describe('dev: the row over a foe with the gaps even, and with the feet level (M
         const each: Kept[][] = [];
         for (const m of foeRowPlaces(shown, AT.x, SIZE, way, pictured)) {
           const from = game.laid.length;
-          if (pips === null) layStatusRow(game.sink, [m.look], m.x, AT.foot + m.drop, SIZE, 1, pictured);
-          else layStatusRow(game.sink, [m.look], m.x, AT.foot + m.drop, SIZE, 1, pictured, stacks, pips, STATUS_PIP.look);
+          if (pips === null) layStatusRow(game.sink, [m.look], m.x, AT.foot + m.drop, SIZE, 1, pictured, {}, STATUS_PIP.way, STATUS_PIP.look, 'step');
+          else layStatusRow(game.sink, [m.look], m.x, AT.foot + m.drop, SIZE, 1, pictured, stacks, pips, STATUS_PIP.look, 'step');
           if (m.look !== 'chill') each.push(...[game.laid.slice(from)]);
         }
         const dev = keeper();

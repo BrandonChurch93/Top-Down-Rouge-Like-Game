@@ -135,19 +135,20 @@ describe('the game\'s own row over a foe is laid with the gaps even (MARKS 160)'
     }
   });
 
-  it('no mark but Chill is laid another as Chill\'s stacks grow, in every row, by code and from the pictures', { timeout: LIMIT_MS }, () => {
+  it('no mark but Chill is laid another as Chill\'s stacks grow: of the row laid whole, what is not Chill\'s own is the same with no stack, with one and with two, in every row, by code and from the pictures', { timeout: LIMIT_MS }, () => {
     holdCut();
     for (const pictured of [false, true]) for (const shown of rows()) {
       const others: Kept[][] = [];
       for (const stacks of HANDED) {
-        const each: Kept[] = [];
-        for (const m of statusRowPlaces(shown, AT.x, SIZE, pictured)) {
-          if (m.look === 'chill') continue;
-          const one = keeper();
-          layStatusRow(one.sink, [m.look], m.x, AT.foot, SIZE, 1, pictured, stacks, STATUS_PIP.way, STATUS_PIP.look, 'step');
-          each.push(...one.laid);
-        }
-        others.push(each);
+        const whole = keeper();
+        layStatusRow(whole.sink, shown, AT.x, AT.foot, SIZE, 1, pictured, stacks);
+        // Chill's own, with these stacks: a row of one of `step` at its place of the row.
+        const chill = keeper();
+        for (const m of statusRowPlaces(shown, AT.x, SIZE, pictured)) if (m.look === 'chill') layStatusRow(chill.sink, [m.look], m.x, AT.foot, SIZE, 1, pictured, stacks, STATUS_PIP.way, STATUS_PIP.look, 'step');
+        const own = new Set(chill.laid.map((part) => JSON.stringify(part)));
+        const rest = whole.laid.filter((part) => !own.has(JSON.stringify(part)));
+        expect(rest.length, `${pictured}, ${stacks.chill}, ${shown.join(' ')}`).toBe(whole.laid.length - chill.laid.length);
+        others.push(rest);
       }
       for (const o of others) expect(o, `${pictured}, ${shown.join(' ')}`).toEqual(others[0]);
     }
