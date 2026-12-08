@@ -9,6 +9,95 @@ Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minute
 marks_painter asks of the scene builder: one item of the kind status a living body for the five of Enemy.shown (bleed, burn, chill, rot, shock), its look the words, its place the row's foot clear of the body as drawn and of its health mark, listed where the lead rules.
 
 
+## MARKS 127: A BODY ON A LANE'S END, ROUND AND SQUARE, BEFORE AND AFTER: FOUR SHEETS; A SLIP OF MY FIRST LAY MENDED; DEV ALONE (Dec 7, 2026; written 7:03 PM MT, clock read)
+
+The row I carried from MARKS 121 and 122 ("a still of a body on a lane's round end before and after") and
+named as my next in the mail of MARKS 126. No file of the game is touched: dev tools, four sheets, this report.
+
+THE SLIP, MINE. The first lay (dev/edge-lay.ts, LANE_END_LAY, committed in 2b6bfb27) ran the end's outline
+through the knight's picture and stood the hound on it, as the disk's lay does. An end of a lane is no broader
+than a body (the Cut-in's lane painted grown is about 1.46 L broad; a hound's box 0.79 L): the knight's box
+and the hounds' took the whole round between them, NOTHING of the end was laid in either tree, and the stills
+showed no end at all. MEASURED on those stills by my probe (STATED: no test holds a still): 0 stray pixels at
+all 12 steps, both ends, both windows, both trees; the two trees differed in ONE device row of 92 to 97
+pixels on the lane's lower straight side and nowhere else. The sheet script refused them ("the two folders
+hold the same count at every step: no sheet is written"), which is what it is for. My mail of MARKS 126 said
+"its stills made and not compared": true, and the stills were worth nothing. They are thrown away.
+
+THE LAY AS IT STANDS (LANE_END_LAY, `knightOff`): the end's outmost place lies a share of the Greatsword's
+reach left of the knight, so the cut's look covers the end and his box does not; the hound that made the
+lane stands in its midst, clear of both lines; ONE plain hound (the middle walker of the disk's three) walks
+in over the end on his own radius of it, 12 steps of the clock of the game. HAND-SET, every part; HELD.
+`round`: the footprint of a Bolt line; `square`: no footprint's word, square ends with four round corners.
+
+BEFORE: this tree with src/world/marks/edge-fade.ts as of e161af19 (MARKS 118, the painter the cut of the
+tougher foes rides), swapped in for the stills and restored after (git status clean of it). AFTER: this tree
+(the painter of MARKS 122: the lap of MARKS 117 and the ring law of MARKS 120).
+
+MEASURED by the sheet's script on the stills before it wrote (it stops if the two folders are not one scene,
+if a step shown is one picture in both, or if the counts are the same). Stray pixel: the listing less the
+boxes paints it and the listing of the whole lines changes nothing there.
+
+| end, window | stray BEFORE over 12 steps (a step) | stray AFTER | the price: pixels AFTER differs in, no stray (a step) |
+|---|---|---|---|
+| round, computer | 81 (2 to 13), 39 by more than a quarter of the scale | 0 | 1,592 (48 to 206) |
+| round, upright phone | 131 (5 to 20), 57 | 0 | 2,152 (67 to 303) |
+| square, computer | 13 (0 to 6), 2 | 0 | 738 (46 to 67) |
+| square, upright phone | 26 (0 to 7), 6 | 0 | 655 (35 to 63) |
+
+So the ring law holds on a lane's end in the stills as the clauses of MARKS 121 hold it by the reader
+(tests/world/marks/edge-fade-ring-pixels.test.ts: a lane with round ends, a lane with square ends).
+
+A FINDING FOR THE LEAD, ON HIS KEEP OF 3:58 PM (MARKS 117, "the dark and the pale of a cut straight piece
+need not share a side to less than a quarter of a device pixel"). I said a quarter of a device pixel. IN THE
+STILLS IT IS A WHOLE DEVICE PIXEL LINE where the lap falls across a pixel's middle: between the pale line and
+the dark one, one row or one column along a straight side shows the weapon's look over the ground's line
+and not the line. On the square end ALL of the price is that: 738 pixels on the computer, each of them the
+picture with the listing not laid, none moved by more than a quarter of the scale; 655 on the upright phone,
+105 of them by more than a quarter. On the first lay it was the one row of 92 to 97 pixels (STATED, my probe:
+the strongest step 98 of 255 on the computer, 55 on the phone). It lies only where a weapon's look covers a
+straight side of a mark that some box cuts; a side under no weapon's look shows nothing (the ground's line
+lies under it in the same colours). LOOKED AT: at 200 percent I do not see it; at 800 percent it is a faint
+pale streak one pixel broad in the dark line's inner side. My pick: KEEP stands. It is said because the
+ruling was made on my word of a quarter, and a quarter is not what a still shows.
+
+THE SHEETS (assets-src/marks/proof/, each said HELD; TRUE SIZE; a row a step: the picture before, its map,
+the picture after, its map):
+  Dusk Knight - a body on a lanes round end before and after, computer, HELD - 900x1532.png (steps 4 to 7)
+  Dusk Knight - a body on a lanes round end before and after, upright phone, HELD - 900x1660.png (steps 4 to 7)
+  Dusk Knight - a body on a lanes square end before and after, computer, HELD - 900x1508.png (steps 0, 3, 10, 11)
+  Dusk Knight - a body on a lanes square end before and after, upright phone, HELD - 900x1660.png (steps 0, 3, 10, 11)
+The square end's steps are those at which the tree before strays at all (at steps 4 to 9 it counts none).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+- on the sheets: the pictures before and after are one picture to the eye at true size; the difference
+  stands on the maps alone (single pixels). The cells are small in a broad sheet: empty area, the sheet's own.
+- in the picture, both trees: the hound's hind part and tail lie over the lines beyond his box (logged by
+  the lead on Dec 7, 6:08 AM as seen, not mine); the line fades to nothing a little before the body.
+- visible seam or edge: the pixel line of the finding above, at 800 percent alone (my look).
+
+LOOKED AT at true size (100 percent, crops no taller than 1000 px): the round end on the computer whole;
+of the other three every row of cells; the head of the square end on the computer. NOT LOOKED AT: the heads
+of the two phone sheets and of the round end's last making (the same words, the script's).
+
+THE TOOLS (dev alone): dev/edge-lay.ts (the lay); dev/edge-still.mjs (one walker on a lane's end);
+dev/edge-stray-sheet.py (the lane's words; a least breadth of a column and a title that wraps: on the first
+making the headings of a narrow cell ran into one another and the title was shrunk past reading).
+
+THROWN AWAY (mine, under out/, no file of the repo, none another seat reads): the first lay's four folders
+of stills; out/work/marks/ways/arc-118, arc-merged, arc-cut, arc-cut-merged (the stills of MARKS 123, whose
+sheets the lead has looked at). Free space 8.6 GB at the run.
+
+MEASURED on this tree (Dec 7, 6:59 to 7:02 PM MT, each alone and niced, nothing beside them): the quick list
+199 files, 3,456 passed, 0 failed, 0 skipped, 188 s; tsc 0; build 0. NOT RUN: the whole npm test.
+TAKES 0 made, 0 kept. PICKS: none of the game (the lay's own numbers are named in LANE_END_LAY).
+
+NOT DONE: the stills on a real GPU (UNKNOWN) and a phone's own screen; a lane's end with a crowd, with
+elites, on a pale floor; the lane of a bent bolt; a film; the game itself (a lane with a body on its end in
+a ride: no ride without the lead's word). The sub-section of MARKS 126 below, "the lane's round end, SET
+DOWN", is answered by this section.
+
+
 ## MARKS 126: THE FIVE STATUS MARKS THREE WAYS, LIKE FOR LIKE, FOR A PICK OF THE LOOK: FOUR SHEETS; DEV ALONE, NOTHING BUILT INTO THE GAME, NO TAKE (Dec 7, 2026; written 6:35 PM MT, clock read)
 
 The lead's order of 6:16 PM MT, in the place of the still on a lane's round end: "a sheet laid by a script,
