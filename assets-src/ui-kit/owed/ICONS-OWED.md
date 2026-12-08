@@ -9,10 +9,10 @@ builder's and stands until the lead says no.
 ## What was counted (MEASURED by the script on this tree)
 
 - The mapper's list `parts/ICONS.json`: 78 icons, 32 of them with no row of the register.
-- The register as shipped, `public/assets/ui/kit/register.json`: 241 parts, 7 drawn by code, 0 lacking.
-- The carried layouts, `src/ui/layouts`: 3435 files, 380101 elements, 177 names asked as a part or an icon, 0 of them with no row of the register (held at none: so whatever its name, no carried layout asks a picture the kit does not draw).
+- The register as shipped, `public/assets/ui/kit/register.json`: 242 parts, 7 drawn by code, 0 lacking.
+- The carried layouts, `src/ui/layouts`: 3447 files, 381268 elements, 177 names asked as a part or an icon, 0 of them with no row of the register (held at none: so whatever its name, no carried layout asks a picture the kit does not draw).
 - The layouts of the packs, `src/packs/layouts`: 384 files, 17164 elements, 63 names asked.
-- The code under `src`: 10 words in quotes that begin `icon.`.
+- The code under `src`: 11 words in quotes that begin `icon.`.
 
 ## The 32 icons
 
@@ -22,7 +22,7 @@ as the screens are carried today.
 
 | the list's icon | the plan's words | the names looked for | asked by the carried layouts | asked by the layouts of the packs | named by the code | in the data's glyphs | what stands in its place today | pick | why |
 |---|---|---|---|---|---|---|---|---|---|
-| `currency.coin_stack` | coin stack | `icon.coin_stack` | 0 | 0 | 0 | `coin_stack` read as `coin` | the Gold card of a hand lays the items' picture `pickup_gold`, a heap of coins (24 elements on 1 screen); every other place lays the one coin (8215 elements on 41 screens) | **drawn by another row** | KIT-PARTS.md l.217 gives the coin stack to the Gold card; that card carries the items' picture pickup_gold (public/assets/items/pickup_gold.webp, looked at: a heap of coins), not a kit icon. The data's glyphs read `coin_stack` as `coin`. |
+| `currency.coin_stack` | coin stack | `icon.coin_stack` | 0 | 0 | 0 | `coin_stack` read as `coin` | the Gold card of a hand lays the items' picture `pickup_gold`, a heap of coins (24 elements on 1 screen); every other place lays the one coin (8239 elements on 41 screens) | **drawn by another row** | KIT-PARTS.md l.217 gives the coin stack to the Gold card; that card carries the items' picture pickup_gold (public/assets/items/pickup_gold.webp, looked at: a heap of coins), not a kit icon. The data's glyphs read `coin_stack` as `coin`. |
 | `stats.16` | Critical chance | `icon.stat.crit`, `icon.stat.critical_chance`, `icon.crit` | 0 | 0 | 0 | none | the Pause's row of Critical chance is words and a figure, no icon (12 elements on 1 screen) | **not laid** | Its one place is the Pause's list of stats, which is laid as words and figures. |
 | `stats.17` | Chest luck | `icon.stat.chest_luck`, `icon.stat.luck`, `icon.chest_luck` | 0 | 0 | 0 | none | the Pause's row of Chest luck is words and a figure, no icon (12 elements on 1 screen) | **not laid** | As Critical chance. |
 | `status_marks.bleed` | Bleed (a falling drop) | `icon.status.bleed`, `icon.bleed` | 0 | 0 | 0 | none | nothing | **another painter's** | Ruled by the lead (Dec 6, 2026, 4:37 AM MT, on the mapper's pick): the five status marks go to the marks' painter through the kit's builder. They are no part of a screen: a mark stands over a foe in a ride. src/world/effects/status.ts says of them that they "wait for Brandon's pick of their reference (assets-src/fx-status/)". |
@@ -40,7 +40,7 @@ as the screens are carried today.
 | `marks.cross` | cross | `icon.cross` | 0 | 0 | 0 | a glyph by strokes `cross`, asked by no layout | the one X of the screens is the Close button's (162 elements on 4 screens) | **drawn by another row** | No carried layout lays a cross that is not Close. |
 | `marks.found_mark` | found mark | `icon.found`, `icon.found_mark` | 0 | 0 | 0 | a glyph by strokes `found`, asked by no layout | the banner of a found weapon is a plate and words (12 elements on 1 screen) | **not laid** | No carried layout lays a found mark. |
 | `marks.chain_link` | chain link | `icon.chain`, `icon.chain_link` | 0 | 0 | 0 | a glyph by strokes `chain`, asked by no layout | nothing | **not laid** | No carried layout lays a chain link. |
-| `marks.star` | star | `icon.star` | 0 | 0 | 0 | a glyph by strokes `star`, asked by no layout | the stars of the screens are the seal's (4337 elements on 44 screens); and the level's star of the stats (72 elements on 2 screens) | **drawn by another row** | No carried layout lays a star that is not one of these. |
+| `marks.star` | star | `icon.star` | 0 | 0 | 0 | a glyph by strokes `star`, asked by no layout | the stars of the screens are the seal's (4361 elements on 44 screens); and the level's star of the stats (72 elements on 2 screens) | **drawn by another row** | No carried layout lays a star that is not one of these. |
 | `marks.chest_mark` | chest mark (a small closed chest) | `icon.chest_mark`, `icon.chest` | 0 | 0 | 0 | none | the HUD's chest mark is a picture of the art cache on the plate marker.chest (12 elements on 1 screen) | **drawn by another row** | As carried. |
 | `menu_icons.sound` | Sound | `icon.sound` | 0 | 0 | 0 | none | the tab is worded, no icon (416 elements on 4 screens) | **not laid** | KIT-PARTS.md l.286: a menu icon is "Used on a tab only where word and icon both fit (LR244 (2))"; the carried Settings lay every tab as a word alone. |
 | `menu_icons.display` | Display | `icon.display` | 0 | 0 | 0 | none | the tab is worded, no icon (416 elements on 4 screens) | **not laid** | KIT-PARTS.md l.286: a menu icon is "Used on a tab only where word and icon both fit (LR244 (2))"; the carried Settings lay every tab as a word alone. |
