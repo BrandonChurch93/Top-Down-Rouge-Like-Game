@@ -23,7 +23,7 @@ the mean luminance and how cold the pixels are (the mean of blue less red, of 25
 Writes assets-src/body-ice/proof/phial-measures.json (tests/world/bodies/ice-phial.test.ts holds it) and a sheet a window.
 The sizes below are the sheet's own, none a number of the game.
 """
-import hashlib, importlib.util, json, os, sys
+import hashlib, importlib.util, json, os, subprocess, sys
 import numpy as np
 from PIL import Image
 
@@ -57,6 +57,9 @@ WAYS = {
 }
 FLOORS = {'palest': 'THE PALEST FLOOR under a held body', 'darkest': 'THE DARKEST FLOOR under a held body'}
 CASES = ['wide', 'phoneUpright', 'phoneSideways']
+# THE MEASURE'S OWN RIDES (the lead's ruling of Dec 7, 2026, 5:54 AM MT): rides made for this measure, no judged view and
+# no ride of the gate; the record holds each by its sum, so a ride made anew is red in the test until measured again
+OWN_RIDES = 'src/world/bodies/dev/rides'
 
 
 def lum(a):
@@ -69,26 +72,50 @@ def sha(path):
     return hashlib.sha256(open(path, 'rb').read()).hexdigest()
 
 
+def of_tree(commit, path):
+    """Whether `path` is a file of `commit` and the file on disk is that file, byte for byte (git's own sum of each)."""
+    held = subprocess.run(['git', 'rev-parse', '--verify', '-q', f'{commit}:{path}'], cwd=ROOT, capture_output=True, text=True)
+    here = subprocess.run(['git', 'hash-object', path], cwd=ROOT, capture_output=True, text=True)
+    return held.returncode == 0 and here.returncode == 0 and held.stdout.strip() == here.stdout.strip()
+
+
 def main():
     said = json.load(open(os.path.join(OUT, 'PHIAL.json')))
     M = {'tree': said['tree'], 'into': said['into'], 'browser': said['browser'], 'drawing': said['drawing'], 'page': said['page'], 'picturesTimed': said['picturesTimed'],
          'sources': {f: sha(os.path.join(ROOT, f)) for f in SOURCES}, 'cutL': CUT_L, 'cases': {},
          # the cases the stored rides of this tree do not give (ice-phial.mjs says each: no ride of that window touches a Phial)
          'notHad': said.get('notHad', {})}
-    # THE HEAVIEST REAL CASE NOW, AND THE HEAVIEST EVER MEASURED (the lead's ruling of Dec 7, 2026, 4:54 AM MT, clause 2):
-    # the second is a kept copy of an older record (phial-heaviest.json), said as not made anew and not of this tree
+    M['ownRides'] = {}
+    for f in sorted(os.listdir(os.path.join(ROOT, OWN_RIDES))):
+        if f.endswith('.json'):
+            M['ownRides'][f'{OWN_RIDES}/{f}'] = {'sha256': sha(os.path.join(ROOT, OWN_RIDES, f)), 'bytes': os.path.getsize(os.path.join(ROOT, OWN_RIDES, f))}
+    # THE HEAVIEST REAL CASE NOW, AND THE HEAVIEST EVER MEASURED (the lead's rulings of Dec 7, 2026, 4:54 AM MT, clause 2,
+    # and 11:53 AM MT): the first is of this run (madeAnew: it is a case of this run's PHIAL.json) and of this tree
+    # (ofThisTree: its ride is a file of the commit the run was made on, asked of git, and the sum of that file there is
+    # the sum of the file played); the second is a kept copy of an older record (phial-heaviest.json), said as not made
+    # anew and not of this tree
     ever = json.load(open(os.path.join(HERE, 'phial-heaviest.json')))
     real = {n: c for n, c in said['cases'].items() if n in CASES}
     top = max(real, key=lambda n: real[n]['held']['inView'])
     M['heaviest'] = {
-        'now': {'case': top, 'heldInView': real[top]['held']['inView'], 'inView': real[top]['inView'], 'ride': real[top]['ride'], 'freeze': real[top]['freeze']},
+        'now': {'madeAnew': top in said['cases'], 'ofThisTree': of_tree(said['tree'][:40], real[top]['ride']), 'case': top, 'window': real[top]['window'],
+                'heldInView': real[top]['held']['inView'], 'inView': real[top]['inView'], 'ride': real[top]['ride'], 'freeze': real[top]['freeze']},
         'everMeasured': {'madeAnew': False, 'ofThisTree': False, 'heldInView': ever['case']['held']['inView'], 'inView': ever['case']['inView'], 'window': ever['case']['window'],
                          'ride': ever['case']['ride'], 'freeze': ever['case']['freeze'], 'recordTree': ever['recordTree'], 'from': ever['from'], 'statedByTheLead': ever['statedByTheLead']},
     }
     M['heaviest']['weakerThanEverMeasured'] = M['heaviest']['now']['heldInView'] < M['heaviest']['everMeasured']['heldInView']
-    heaviest_line = (f"THE HEAVIEST REAL FREEZE OF THIS TREE'S RIDES holds {M['heaviest']['now']['heldInView']} bodies in view ({top}). THE HEAVIEST EVER MEASURED held {M['heaviest']['everMeasured']['heldInView']} in view "
+    # BY WHICH COUNT (the lead's ruling of Dec 7, 2026, 12:39 PM MT): the heaviest case is the heaviest by the bodies held
+    # IN VIEW, as the heaviest ever measured is counted; the real case that holds the most IN ALL is named beside it
+    # with both its counts (a Freeze holds bodies a little outside the view too)
+    M['heaviest']['countedBy'] = 'held in view'
+    all_top = max(real, key=lambda n: real[n]['held']['all'])
+    M['heaviest']['mostHeldInAll'] = {'case': all_top, 'window': real[all_top]['window'], 'heldInAll': real[all_top]['held']['all'], 'heldInView': real[all_top]['held']['inView'],
+                                      'inView': real[all_top]['inView'], 'ride': real[all_top]['ride']}
+    heaviest_line = (f"THE HEAVIEST REAL FREEZE OF THIS TREE'S RIDES, counted by the bodies held IN VIEW, holds {M['heaviest']['now']['heldInView']} ({S.WINDOWS[real[top]['window']]})"
+                     + ('' if all_top == top else f"; the {S.WINDOWS[real[all_top]['window']]}'s holds more IN ALL ({real[all_top]['held']['all']}) and {'fewer' if real[all_top]['held']['inView'] < real[top]['held']['inView'] else 'as many'} in view ({real[all_top]['held']['inView']})")
+                     + f". THE HEAVIEST EVER MEASURED held {M['heaviest']['everMeasured']['heldInView']} in view "
                      f"({S.WINDOWS[ever['case']['window']]}; {ever['case']['freeze']}), on an older data set: NOT made anew, NOT a figure of this tree. "
-                     + ('This measure is WEAKER than it was: it has lost its heaviest case, and its heaviest case here is not the worst of the game.' if M['heaviest']['weakerThanEverMeasured'] else 'This tree holds a case as heavy.'))
+                     + ('This measure is WEAKER than it was: its heaviest case here is not the worst of the game.' if M['heaviest']['weakerThanEverMeasured'] else 'This tree holds a case as heavy.'))
     os.makedirs(PROOF, exist_ok=True)
     for f in os.listdir(PROOF):
         if f.startswith(STEM):

@@ -9,6 +9,9 @@ import { STEER_GRID, addHazard, solidCapsule, solidCircle, wayForward } from '..
 import type { AnyShape, Enemy, Hazard, InputBody, ReplayFile, Shape, SimEvent, WeaponShape } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
 import { HEAD_OFF_KEY, headOff } from '../../../sim/boss/runner-la1';
+import { holdStill } from '../../../sim/boss/bombardier-la1';
+import { HOOF_KICK, strideFallsOn, strideTicks } from '../../../world/effects/hoof';
+import { lobTold, rides, stoodTicks } from '../hoof-dust';
 import { fieldNumbersPt } from '../../../app/field-numbers';
 import { hudTopShareOf } from '../../../ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../ui/window-rule';
@@ -18,9 +21,9 @@ import { createLevelScene } from '../index';
 import { dimFacts, GROUND_LAYER, setGroundCapped, setInMarkDim } from '../view';
 import { CAP_SHOWN, CAP_TURN } from '../ground-cap';
 import type { LevelView } from '../view';
-import { install as installWorld, lookFor, register, unregister } from '../../../world/index';
+import { ANY, install as installWorld, lookFor, register, unregister } from '../../../world/index';
 import type { WorldPainter } from '../../../contracts/world';
-import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, isGroundShape, shotLiftL } from '../kinds';
+import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, RING_HOOF_DUST, isGroundShape, shotLiftL } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
 import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FORMS_WITH_HEALTH, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
 import type { DrawItem } from '../kinds';
@@ -34,7 +37,7 @@ import { MOUNT_BAR_ID, mountBar } from '../mount-bar';
 import type { LaidBox } from '../measure';
 import { rowOf } from '../table';
 import { PHASE_1_BODIES, capScene, demoScene, devMarkTicks, placeBody } from './demo-state';
-import { rideUntil } from './ride';
+import { rideInputs, rideUntil } from './ride';
 import { atRing } from './ring-reach';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -815,9 +818,12 @@ function loadLineWall(row: string): Record<string, number | boolean> {
  * (src/world/index.ts, install: the painters named, the shared pack and the level's land's loaded), from
  * the site's own folder of packs. Gives what stood, the loads that failed, and which ground looks a
  * painter answers for now.
+ * `from`: another folder of packs, for a SCRATCH pack of the page's own (dev/hoof-step.mjs --scratch: this
+ * tree's parts packed anew into out/work/, where the game's committed pack holds no frame of a part yet).
+ * Absent: the game's own folder, as the app enters it.
  */
-async function enterWorld(level: string): Promise<{ shared: boolean; land: boolean; faults: readonly string[]; painted: string[] }> {
-  const door = installWorld('/assets/');
+async function enterWorld(level: string, from = '/assets/'): Promise<{ shared: boolean; land: boolean; faults: readonly string[]; painted: string[] }> {
+  const door = installWorld(from);
   const shared = await door.ready;
   const land = await door.enter(level);
   return { shared, land, faults: door.faults(), painted: GROUND_SHAPE_LOOKS.filter((look) => lookFor('shape', look, 'base') !== null) };
@@ -1686,6 +1692,124 @@ function foxRide(row: string, seed: number, hudTopShare: number, places: number,
   };
 }
 
+/** The role of the Badger's fight, as the data's rows of a level name it. */
+const BOMBARDIER_ROLE = 'Bombardier';
+
+/** The kicks of the Badger's hoof dust the scene lists at the tick's own picture, and what stands beside them (hoofRide, hoofStep). */
+function hoofNow(state: State): Record<string, number | string | boolean> {
+  const list = (scene as unknown as { model: { list(state: State, alpha: number): readonly DrawItem[] } }).model.list(state, 0);
+  const kicks = list.filter((it) => it.kind === 'ring' && it.look === RING_HOOF_DUST);
+  const newest = kicks.length > 0 ? kicks[kicks.length - 1]! : null;
+  const perL = Math.max(width / state.view.w, height / state.view.h);
+  const fight = state.boss;
+  const still = fight ? stoodTicks(fight) : null;
+  return {
+    tick: state.clock.tick, stage: fight ? fight.stage : 'none', told: lobTold(state), stride: strideFallsOn(state.clock.tick), keepsHoldStill: still !== null, still: still ?? -1,
+    rides: rides(state), kicks: kicks.length, bornNow: kicks.some((k) => k.stateSince === state.clock.tick),
+    newestSince: newest ? newest.stateSince ?? -1 : -1, newestT: newest ? newest.t : -1, newestFacing: newest ? newest.facing : 0,
+    newestX: newest ? width / 2 + (newest.x - state.view.x) * perL : NaN, newestY: newest ? height / 2 + (newest.y - state.view.y) * perL : NaN,
+    knightX: width / 2 + (state.rider.pos.x - state.view.x) * perL, knightY: height / 2 + (state.rider.pos.y - state.view.y) * perL,
+    // The share of the stride by which the effects' painter has thinned the kick to nothing (his HOOF_KICK.goneBy):
+    // the item is listed for the whole stride, as he asked, and from that share on he lays nothing of it.
+    lifeTicks: strideTicks(), paintGoneBy: HOOF_KICK.goneBy, zoom: state.view.zoom, pxPerL: perL,
+  };
+}
+
+/**
+ * THE RIDE OF THE DUST (the lead's row of Dec 7, 2026, 12:39 PM MT: "the line of the painter for your dev page:
+ * a single step of the ride of the dust"; kinds.ts, RING_HOOF_DUST): a run of the real rules on the level of
+ * the Badger's fight (the land of the signature, src/sim/boss/bombardier-la1.ts, holdStill; its Bombardier
+ * that is no stronger form), the fights before it marked done and the wave's clock put one tick before it
+ * (foxRide's recipe), the knight kept alive, ridden by the dev rider to the first tick on which the scene
+ * lists a kick of the hoof dust born on that tick; or `most` steps. hoofStep rides it on, a tick a call.
+ * A page's ride for a still: nothing of it is the game's.
+ */
+function hoofRide(row: string, seed: number, hudTopShare: number, most: number): Record<string, number | string | boolean> {
+  const land = levels.find((l) => l.number === holdStill().land);
+  const lv = land?.levels.find((l) => l.fights.some((f) => f.role === BOMBARDIER_ROLE && !f.strongerForm));
+  if (!land || !lv) throw new Error('hoofRide: the data holds no fight of the Badger');
+  const fightAt = lv.fights.findIndex((f) => f.role === BOMBARDIER_ROLE && !f.strongerForm);
+  const level = `LA${land.number}.${lv.level}` as ReturnType<typeof firstRideStart>['level'];
+  replayInputs = null;
+  run = createSim({ ...firstRideStart(), level, firstRun: false, view: viewOf(width / height, undefined, hudTopShare), keptAlive: true }, seed, capRow(row), buildModules());
+  const sim = run;
+  const state = sim.state;
+  state.fightsDone = lv.fights.map((_, i) => i).filter((i) => i < fightAt);
+  state.clock.wave = ticksOf(sim.data.level(level).fights[fightAt]!.atS) - 1;
+  scene.reset();
+  shown = state;
+  const out = rideUntil(sim, settingNumber('sim_step_hz'), most, () => hoofNow(state)['bornNow'] === true, (st, events) => scene.tick(st, events));
+  return { found: out.end === 'reached', end: out.end, steps: out.steps, level, ...hoofNow(state) };
+}
+
+/**
+ * A SINGLE STEP OF THE RIDE OF THE DUST: one more tick of the ride in hand (the rules stepped, the scene
+ * ticked with the step's events), the knight ridden by the dev rider, or, with `stand`, with his stick let
+ * go (LA1 l.95, "with no input he stands still"); and what the scene lists of the dust at the tick's own
+ * picture (hoofNow). The picture is not drawn here: `show` or `png` after it.
+ */
+function hoofStep(stand = false): Record<string, number | string | boolean> {
+  if (!run) throw new Error('hoofStep: no run is started (hoofRide first)');
+  const sim = run;
+  if (sim.state.run.end === null) {
+    const inputs: InputBody[] = stand && sim.state.run.overlay === null ? [{ type: 'steer', x: 0, y: 0 }] : rideInputs(sim.state, settingNumber('sim_step_hz'));
+    const report = sim.step(inputs);
+    scene.tick(sim.state, report.events);
+  }
+  return { over: sim.state.run.end !== null, stood: stand, ...hoofNow(sim.state) };
+}
+
+/**
+ * THE PROOF THAT THE DUST IS IN THE PICTURE (the sheets' rule: read back from the DRAWN picture, never from
+ * the state): the picture of the ride in hand at alpha 1 is read from the graphics card twice, as the scene
+ * stands and with its kicks of the hoof dust held aside for that one picture (the page's own doing, put back
+ * before it answers: the rules never see it), and the pixels that differ are counted, with the box they lie
+ * in. No kick listed: nothing is drawn of it and the count is -1.
+ * `standIn`: the same proof with the painter's line of the look taken off the register for the two pictures
+ * and named again after (the page's own doing), so that what is laid is the scene's own stand-in (table.ts):
+ * the proof that the list reaches the picture on a tree whose pack holds no frame of the kick, where the
+ * painter lays nothing. `painted` says whether a painter answered the look for the pictures read.
+ */
+function hoofProof(standIn = false): { differ: number; x0: number; y0: number; x1: number; y1: number; painted: boolean } {
+  need();
+  const line = standIn ? lookFor('ring', RING_HOOF_DUST, '') : null;
+  if (line) unregister('ring', RING_HOOF_DUST, ANY);
+  try {
+    return { ...hoofDiffer(), painted: lookFor('ring', RING_HOOF_DUST, '') !== null };
+  } finally {
+    if (line) register('ring', RING_HOOF_DUST, ANY, line);
+  }
+}
+
+function hoofDiffer(): { differ: number; x0: number; y0: number; x1: number; y1: number } {
+  const model = (scene as unknown as { model: { effects: { kind: string; look: string }[] } }).model;
+  const isKick = (fx: { kind: string; look: string }): boolean => fx.kind === 'ring' && fx.look === RING_HOOF_DUST;
+  if (!model.effects.some(isKick)) return { differ: -1, x0: 0, y0: 0, x1: 0, y1: 0 };
+  const read = (): Uint8Array => {
+    sceneDev.show(1, 'none');
+    const px = new Uint8Array(width * height * 4);
+    stage.gl.readPixels(0, 0, width, height, stage.gl.RGBA, stage.gl.UNSIGNED_BYTE, px);
+    return px;
+  };
+  const withDust = read();
+  const kept = model.effects;
+  model.effects = kept.filter((fx) => !isKick(fx));
+  const without = read();
+  model.effects = kept;
+  const out = { differ: 0, x0: width, y0: height, x1: -1, y1: -1 };
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      if (withDust[i] === without[i] && withDust[i + 1] === without[i + 1] && withDust[i + 2] === without[i + 2]) continue;
+      // The graphics card counts the rows from the bottom.
+      const row = height - 1 - y;
+      out.differ++;
+      out.x0 = Math.min(out.x0, x); out.x1 = Math.max(out.x1, x); out.y0 = Math.min(out.y0, row); out.y1 = Math.max(out.y1, row);
+    }
+  }
+  return out;
+}
+
 /**
  * THE PROOF THAT THE TRAIL IS IN THE PICTURE (the sheets' rule: read back from the DRAWN picture, never from
  * the state): the picture of the ride in hand at alpha 1 is read from the graphics card twice, as the state
@@ -2401,6 +2525,9 @@ const sceneDev = {
   aimRide,
   foxRide,
   foxTrailProof,
+  hoofRide,
+  hoofStep,
+  hoofProof,
   ashRide,
   ashStep,
   ashNow,

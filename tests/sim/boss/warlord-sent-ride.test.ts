@@ -17,12 +17,15 @@
 // and his health is filled before every tick (whether he lives among the guards is not asked).
 // In land 4 one thing more, said where it is done: an Outrider of the standing fork is felled between two
 // steps by the enemies' own `kill`, as a weapon's kill is (the bed's kiter fells none in the fork's window).
+// The harmless touch is read by the rider's step where a body's touch is tested against him (`harmlessAt` in
+// takeHits of src/sim/rider/index.ts, since the main of round T56); the one ride of the knight who rides to
+// the bank the guards are sent to is said where it is done.
 // Nothing else of the game is written. No number of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
 import { WARLORD_KEY, warlordOwn } from '../../../src/sim/boss/warlord';
 import { OUTRIDER_FORK_KEY, forkOwn } from '../../../src/sim/boss/warlord-la4';
-import { harmlessAt, pausedAt, sentStrays, sentTo, ticksOf } from '../../../src/sim/contract/index';
-import type { BossFight, Enemy, State, Vec } from '../../../src/sim/contract/index';
+import { STEER_GRID, harmlessAt, pausedAt, sentStrays, sentTo, ticksOf } from '../../../src/sim/contract/index';
+import type { BossFight, Enemy, InputBody, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
 import { fightOf } from './role-helpers';
@@ -39,6 +42,8 @@ const far = (a: Vec, b: Vec) => Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y
 
 /** A length under which two places are one to this file's reading: a slack of the test, no number of the game. */
 const HAIR = 1e-6;
+/** The knight's hurt circle, in L: the circle a body's touch is tested against (src/sim/rider/index.ts, takeHits). */
+const hurtR = data.number('rider_hurt_radius_L');
 
 /** The sendings a ride of land 3 is ridden through: a count of the test, no number of the game. */
 const SENDINGS = 2;
@@ -57,7 +62,7 @@ function guardsOf(state: State, fight: BossFight): Enemy[] {
 }
 
 /** A ridden fight of the land's Warlord, stepped until `seen` says it has seen enough or a level's length of fight is over. */
-function rideIn(land: number, strong: boolean, seed: number, seen: (state: State, fight: BossFight, kill: (id: number) => void) => boolean): void {
+function rideIn(land: number, strong: boolean, seed: number, seen: (state: State, fight: BossFight, kill: (id: number) => void, events: readonly SimEvent[]) => boolean, way: (state: State, fight: BossFight) => Vec | null = () => null): void {
   const where = fightOf('Warlord', strong, land);
   const row = data.level(where.level);
   const who = where.fight;
@@ -74,14 +79,28 @@ function rideIn(land: number, strong: boolean, seed: number, seen: (state: State
   for (let steps = 0; state.run.end === null && fought < cap && steps < 4 * cap; steps++) {
     state.rider.hp = state.rider.maxHp;
     const tick = state.clock.tick;
-    const events = sim.step(rider.inputs(state)).events;
+    // `way`: a place the knight of this ride rides to instead of the bed's kiter's way, while it names one
+    // and no hand or chest waits for his answer (the bed's rider answers those).
+    const fighting = state.boss !== null && state.boss.fight === who && state.boss.stage === 'fight' && state.boss.own[WARLORD_KEY] !== undefined;
+    const to = fighting && state.run.overlay === null ? way(state, state.boss!) : null;
+    const events = sim.step(to === null ? rider.inputs(state) : steerTo(state, to)).events;
     if (events.some((e) => e.type === 'bossKilled' && e.fight === who)) return;
     const fight = state.boss;
     if (fight === null || fight.fight !== who || fight.stage !== 'fight' || fight.own[WARLORD_KEY] === undefined) continue;
     if (state.clock.tick === tick) continue;
     fought += 1;
-    if (seen(state, fight, kill)) return;
+    if (seen(state, fight, kill, events)) return;
   }
+}
+
+/**
+ * The knight's input of a tick on which he rides straight at a place at full tilt, or, the place within
+ * his hurt circle, stands (a steer of no tilt).
+ */
+function steerTo(state: State, to: Vec): InputBody[] {
+  const d = far(to, state.rider.pos);
+  if (d <= hurtR) return [{ type: 'steer', x: 0, y: 0 }];
+  return [{ type: 'steer', x: Math.round(((to.x - state.rider.pos.x) / d) * STEER_GRID) + 0, y: Math.round(((to.y - state.rider.pos.y) / d) * STEER_GRID) + 0 }];
 }
 
 /** One sending of a ride: from the first tick the Warlord's bag named a place for its guards to the last. */
@@ -112,17 +131,28 @@ interface Sending {
   strays: string[];
   /** On the first tick after it: the living guards that still carried `goTo` or `harmlessUntil`. */
   kept: number;
+  /**
+   * Guard by tick of the sending on which the guard's body stood over the knight's hurt circle, where the
+   * rider's step tests a body's touch (src/sim/rider/index.ts, takeHits: the two radii).
+   */
+  inReach: number;
+  /** The knight's hits by a sent guard's touch on a tick of the sending: the tick and the guard. */
+  touches: { tick: number; from: number }[];
 }
 
-/** The sendings of a ride of land 3, as the state stood after each tick. */
-function sendingsOf(strong: boolean, seed: number): Sending[] {
+/**
+ * The sendings of a ride of land 3, as the state stood after each tick. `atBank`: the knight of the ride
+ * rides to the place the guards are sent to and stands on it while a sending names one (the bed's kiter
+ * else, who keeps away from every body).
+ */
+function sendingsOf(strong: boolean, seed: number, atBank = false): Sending[] {
   const out: Sending[] = [];
   let now: Sending | null = null;
   /** Where each guard stood after the tick before, for which place, and whether it walked. */
   let before = new Map<number, { at: Vec; to: Vec; walked: boolean }>();
   /** Where every body of the field stood after the tick before. */
   let stood = new Map<number, Vec>();
-  rideIn(3, strong, seed, (state, fight) => {
+  rideIn(3, strong, seed, (state, fight, _kill, events) => {
     const tick = state.clock.tick;
     const to = warlordOwn(fight).guardsTo;
     const guards = guardsOf(state, fight);
@@ -140,7 +170,7 @@ function sendingsOf(strong: boolean, seed: number): Sending[] {
       now = null;
       return out.length >= SENDINGS;
     }
-    if (now === null) now = { from: tick, to: tick, places: [], guardTicks: 0, unsaid: 0, touching: 0, begun: [], nearer: 0, still: 0, farther: 0, crowded: 0, onPlace: [], strays: [], kept: 0 };
+    if (now === null) now = { from: tick, to: tick, places: [], guardTicks: 0, unsaid: 0, touching: 0, begun: [], nearer: 0, still: 0, farther: 0, crowded: 0, onPlace: [], strays: [], kept: 0, inReach: 0, touches: [] };
     now.to = tick;
     if (!now.places.some((p) => p.x === to.x && p.y === to.y)) now.places.push({ x: to.x, y: to.y });
     const after = new Map<number, { at: Vec; to: Vec; walked: boolean }>();
@@ -158,6 +188,7 @@ function sendingsOf(strong: boolean, seed: number): Sending[] {
       const place = sentTo(e);
       if (place === undefined || place.x !== to.x || place.y !== to.y) now.unsaid += 1;
       if (!harmlessAt(e, tick)) now.touching += 1;
+      if (e.contact && far(e.pos, state.rider.pos) <= e.radius + hurtR) now.inReach += 1;
       // The first tick's own step ran before the word was written: a tell of that tick is no tell of the sending.
       if (e.act?.state === 'tell' && e.act.since > now.from && !now.begun.some((b) => b.id === e.id && b.since === e.act!.since)) now.begun.push({ id: e.id, since: e.act.since });
       const was = before.get(e.id);
@@ -171,11 +202,14 @@ function sendingsOf(strong: boolean, seed: number): Sending[] {
       if (e.pos.x === to.x && e.pos.y === to.y && !now.onPlace.includes(e.id)) now.onPlace.push(e.id);
       after.set(e.id, { at: { x: e.pos.x, y: e.pos.y }, to: { x: to.x, y: to.y }, walked: walks(e) });
     }
+    for (const ev of events) {
+      if (ev.type === 'riderHit' && ev.attack === 'contact' && guards.some((e) => e.id === ev.from)) now.touches.push({ tick, from: ev.from });
+    }
     before = after;
     stood = new Map(bodies.map((x) => [x.id, { x: x.pos.x, y: x.pos.y }]));
     for (const line of sentStrays(state.enemies)) if (!now.strays.includes(line)) now.strays.push(line);
     return false;
-  });
+  }, atBank ? (_state, fight) => warlordOwn(fight).guardsTo : undefined);
   return out;
 }
 
@@ -298,7 +332,24 @@ describe('the guards the Bell Captain sends to a bank, in a ridden game of land 
     }, REAL_RIDE_MS);
   }
 
-  it.todo('a sent guard\'s touch lands no hit on the knight in the real loop ("harmless while moving", LA3-blighted-mire.md l.141): the word is written (Enemy.harmlessUntil, held above on every tick), and waits for its reader where a body\'s touch is tested against the rider (harmlessAt in the rider\'s step 10, src/sim/rider/, not a file of this seat)');
+  // "harmless while moving" (LA3-blighted-mire.md l.141), in the real loop: the word was written and held
+  // above on every tick; since the main of round T56 (c1274b26) the rider's step reads it where a body's
+  // touch is tested against him (harmlessAt, src/sim/rider/index.ts, takeHits).
+  it('a sent guard\'s touch lands no hit on the knight in the real loop ("harmless while moving", LA3-blighted-mire.md l.141): the knight who rides to the bank the guards are sent to and stands on it has guards standing over his hurt circle in every ride\'s sendings, and no touch of a guard hurts him from a sending\'s first tick to its last; nor the bed\'s kiter', () => {
+    for (const atBank of [true, false]) {
+      for (const r of RIDES) {
+        const got = sendingsOf(r.strong, r.seed, atBank);
+        expect(got).toHaveLength(SENDINGS);
+        const who = `${r.name}, ${atBank ? 'the knight at the bank' : 'the kiter'}`;
+        for (const s of got) expect(s.touches, `${who}, the sending from tick ${s.from} to ${s.to}`).toEqual([]);
+        const inReach = got.reduce((n, s) => n + s.inReach, 0);
+        // The check is no empty one: on ticks of the sendings a sent guard's body stood over the hurt
+        // circle of the knight at the bank, where a touch is tested, and dealt nothing.
+        if (atBank) expect(inReach, who).toBeGreaterThan(0);
+        console.log(`A SENT GUARD'S TOUCH, ${who}: ${got.length} sendings, ${got.reduce((n, s) => n + s.guardTicks, 0)} guard-ticks; a guard stood over his hurt circle on ${inReach} of them; ${got.reduce((n, s) => n + s.touches.length, 0)} touches hurt him`);
+      }
+    }
+  }, REAL_RIDE_MS);
 });
 
 describe('the guards the Sand Khan\'s snapped tether pauses, in a ridden game of land 4 (LA4-scorched-wastes.md l.158; OWED O297)', () => {

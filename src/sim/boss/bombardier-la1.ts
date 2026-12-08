@@ -68,6 +68,17 @@ export function holdStillOwn(fight: BossFight): HoldStillOwn {
   return signOwn<HoldStillOwn>(fight, HOLD_STILL_KEY);
 }
 
+/**
+ * The same state for one who asks of ANY fight (the picture, for the hoof-dust of l.93): null where the fight
+ * keeps no Hold Still (another boss's fight, or the role with no signature handed in), where `holdStillOwn`
+ * throws. A reader alone: it lays nothing under the key and writes nothing
+ * (tests/sim/boss/hold-still-reader.test.ts). The lead's order of Dec 7, 2026, 2:41 PM MT.
+ */
+export function holdStillKept(fight: BossFight): HoldStillOwn | null {
+  const own = fight.own[HOLD_STILL_KEY];
+  return own === undefined ? null : (own as unknown as HoldStillOwn);
+}
+
 /** Has the rider stood still for the last `badger.still_s` (l.94)? */
 function stoodStill(ctx: Ctx, fight: BossFight): boolean {
   return holdStillOwn(fight).still >= ctx.ticks(ctx.data.number('badger.still_s'));

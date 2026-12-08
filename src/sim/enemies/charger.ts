@@ -27,9 +27,9 @@ function headingOf(e: Enemy): string {
   return tierOf(e) === 'elite' ? TURNBACK : RAM;
 }
 
-/** The lane of a leg on this level: its length and the seconds of its travel (l.212: the tougher tier's is the regular's). */
-export function legOf(state: State, ctx: Ctx, e: Enemy, leg: number): { len: number; seconds: number; tell: number } {
-  if (tierOf(e) !== 'elite') return { len: tierNum(state, ctx, RAM, 'laneLength_L'), seconds: tierNum(state, ctx, RAM, 'strike_s'), tell: num(RAM, 'tell_s') };
+/** The lane of a leg of a body: its length and the seconds of its travel (l.212: the tougher tier's is a tougher regular's). */
+export function legOf(_state: State, _ctx: Ctx, e: Enemy, leg: number): { len: number; seconds: number; tell: number } {
+  if (tierOf(e) !== 'elite') return { len: tierNum(e, RAM, 'laneLength_L'), seconds: tierNum(e, RAM, 'strike_s'), tell: num(RAM, 'tell_s') };
   return leg === 0
     ? { len: num(TURNBACK, 'laneLength_L'), seconds: num(TURNBACK, 'strike_s'), tell: num(TURNBACK, 'tell_s') }
     : { len: num(TURNBACK, 'returnLength_L'), seconds: num(TURNBACK, 'returnStrike_s'), tell: num(TURNBACK, 'returnTell_s') };

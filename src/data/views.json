@@ -7307,7 +7307,8 @@
           "reach_L": 0.75,
           "recovery_s": 0.32,
           "strike_s": 0.1,
-          "tell_s": 0.7
+          "tell_s": 0.7,
+          "tougher_cooldown_s": 1.85
         },
         "strikeClass": "Graze"
       },
@@ -7365,7 +7366,8 @@
       "recovery_s",
       "secondFanTurn_deg",
       "strike_s",
-      "tell_s"
+      "tell_s",
+      "tougher_cooldown_s"
     ],
     "order": [
       "Hook, Swarmer",
@@ -12076,6 +12078,12 @@
       "readFromProse": true,
       "unit": "L",
       "value": 0.85
+    },
+    "flanker_tougher_tier_lead_time_s": {
+      "raw": "Tougher tier Light to Medium, lead time 0.52 s with the same cap",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.52
     },
     "flash_hit_pulse_s": {
       "raw": "0.05 s local warm-white hit pulse",

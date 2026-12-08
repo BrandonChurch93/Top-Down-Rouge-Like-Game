@@ -1,0 +1,186 @@
+{
+ "take": "original/t1_hoof_kick.png",
+ "sha256": "ff204836363a00ad9e586323e3dd736de9f96f4966dde8edc6a81feb47c21de6",
+ "size": [
+  1536,
+  1024
+ ],
+ "haze_alpha": 11,
+ "haze_px_left_out": 43997,
+ "pieces": [
+  {
+   "name": "kick-1-young",
+   "file": "pieces/kick-1-young.png",
+   "box_in_the_take": [
+    146,
+    167,
+    393,
+    363
+   ],
+   "size": [
+    247,
+    196
+   ],
+   "painted_px": 28138,
+   "root": [
+    187,
+    181
+   ],
+   "root_share": [
+    0.7571,
+    0.9235
+   ],
+   "mean_colour": [
+    136,
+    101,
+    68
+   ],
+   "bytes": 61681
+  },
+  {
+   "name": "kick-2-young",
+   "file": "pieces/kick-2-young.png",
+   "box_in_the_take": [
+    635,
+    166,
+    910,
+    365
+   ],
+   "size": [
+    275,
+    199
+   ],
+   "painted_px": 33112,
+   "root": [
+    204,
+    189
+   ],
+   "root_share": [
+    0.7418,
+    0.9497
+   ],
+   "mean_colour": [
+    135,
+    100,
+    66
+   ],
+   "bytes": 71058
+  },
+  {
+   "name": "kick-3-young",
+   "file": "pieces/kick-3-young.png",
+   "box_in_the_take": [
+    1134,
+    139,
+    1435,
+    384
+   ],
+   "size": [
+    301,
+    245
+   ],
+   "painted_px": 38939,
+   "root": [
+    225,
+    214
+   ],
+   "root_share": [
+    0.7475,
+    0.8735
+   ],
+   "mean_colour": [
+    137,
+    102,
+    68
+   ],
+   "bytes": 83486
+  },
+  {
+   "name": "kick-1-late",
+   "file": "pieces/kick-1-late.png",
+   "box_in_the_take": [
+    57,
+    640,
+    434,
+    884
+   ],
+   "size": [
+    377,
+    244
+   ],
+   "painted_px": 50365,
+   "root": [
+    288,
+    232
+   ],
+   "root_share": [
+    0.7639,
+    0.9508
+   ],
+   "mean_colour": [
+    145,
+    108,
+    72
+   ],
+   "bytes": 105974
+  },
+  {
+   "name": "kick-2-late",
+   "file": "pieces/kick-2-late.png",
+   "box_in_the_take": [
+    557,
+    619,
+    956,
+    895
+   ],
+   "size": [
+    399,
+    276
+   ],
+   "painted_px": 59344,
+   "root": [
+    306,
+    259
+   ],
+   "root_share": [
+    0.7669,
+    0.9384
+   ],
+   "mean_colour": [
+    154,
+    116,
+    77
+   ],
+   "bytes": 119121
+  },
+  {
+   "name": "kick-3-late",
+   "file": "pieces/kick-3-late.png",
+   "box_in_the_take": [
+    1070,
+    613,
+    1500,
+    901
+   ],
+   "size": [
+    430,
+    288
+   ],
+   "painted_px": 65207,
+   "root": [
+    323,
+    275
+   ],
+   "root_share": [
+    0.7512,
+    0.9549
+   ],
+   "mean_colour": [
+    150,
+    112,
+    74
+   ],
+   "bytes": 131363
+  }
+ ]
+}

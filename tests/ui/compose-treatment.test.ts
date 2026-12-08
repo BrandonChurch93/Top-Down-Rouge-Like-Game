@@ -7,7 +7,8 @@
 // disabled label colour by the tool, whatever its style". Every name and colour here is read from styles.json.
 import { describe, expect, it } from 'vitest';
 import styles from '../../src/data/ui/styles.json';
-import { compose, DEAD_STATE, DIM_STATES, LINE_HEIGHT, PAINTED_DEAD, parsePaint } from '../../src/ui/compose';
+import tailPlates from '../../src/ui/tail-plates.json';
+import { compose, DEAD_STATE, DIM_STATES, LINE_HEIGHT, PAINTED_DEAD, parsePaint, textFloor } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
@@ -210,7 +211,8 @@ describe('a word names its treatment', () => {
   // l.134 and l.270)"; (b) "`unit?: number` (px of one layout unit) on the text item" for a treatment's shadow.
   it('a word tells the px of one unit of its layout, and its line\'s height: the file\'s, or the record\'s default where the file gives none', () => {
     const near = (a: number, b: number): boolean => Math.abs(a - b) < 1e-6 * Math.max(1, Math.abs(a), Math.abs(b));
-    let drawn = 0, byDefault = 0, given = 0, aGiven: number | null = null;
+    let drawn = 0, byDefault = 0, given = 0, smaller = 0, aGiven: number | null = null;
+    const NAMES = new Set(Object.keys((tailPlates as unknown as { names: Record<string, string> }).names));
     for (const screen of screenFolders()) for (const { file, name } of layoutsOf(screen)) {
       // What the file's words ask: their sizes at the file's text size, and the line heights it gives.
       const sizes: number[] = [], heights = new Set<number>();
@@ -221,11 +223,20 @@ describe('a word names its treatment', () => {
         if (el.line_height === undefined) bare += 1;
         else { heights.add(el.line_height); if (el.line_height !== LINE_HEIGHT) aGiven ??= el.line_height; }
       }
-      for (const word of wordsOf(composed(file))) {
+      // A BOSS'S NAME SET SMALLER TO STAND ON ONE LINE (G3, by the lead's order of Dec 7, 2026, 10:39 AM MT: "a boss name too wide for its plate is set
+      // smaller on ONE line, down to the floor of the text size and no further"; his yes to this clause of 9:17 AM MT; src/ui/strip-words.ts `namePlates`): a word on a plate that src/ui/tail-plates.json names under `names` may stand under a size
+      // its file asks, never under the family's floor of text (`textFloor`). Every other word stands at a size its file asks, as before.
+      const items = composed(file);
+      const namePlates = items.filter((item) => item.kind !== 'text' && item.piece !== undefined && NAMES.has(item.piece.part)).map((item) => item.rect);
+      const onNamePlate = (word: Word): boolean => namePlates.some((r) => word.rect.x >= r.x && word.rect.y >= r.y && word.rect.x + word.rect.width <= r.x + r.width && word.rect.y + word.rect.height <= r.y + r.height);
+      for (const word of wordsOf(items)) {
         drawn += 1;
         const where = `${screen}/${name} "${word.text}"`;
         expect(word.unit !== undefined && Number.isFinite(word.unit) && word.unit > 0, `${where}: a unit, ${word.unit}`).toBe(true);
-        expect(sizes.some((size) => near(size * word.unit!, word.sizePx)), `${where}: ${word.sizePx} px is a size the file asks, times its unit ${word.unit}`).toBe(true);
+        const asked = sizes.some((size) => near(size * word.unit!, word.sizePx));
+        const setSmaller = !asked && onNamePlate(word) && sizes.some((size) => word.sizePx < size * word.unit!) && word.sizePx >= textFloor(file.shape as Family) * word.unit!;
+        if (setSmaller) smaller += 1;
+        expect(asked || setSmaller, `${where}: ${word.sizePx} px is a size the file asks, times its unit ${word.unit}`).toBe(true);
         if (heights.has(word.lineHeight)) given += 1;
         else {
           expect(word.lineHeight, `${where}: a line height the file does not give is the default`).toBe(LINE_HEIGHT);
@@ -234,7 +245,7 @@ describe('a word names its treatment', () => {
         }
       }
     }
-    console.log(`compose-treatment: ${drawn} words drawn, each with its unit; ${given} on a line height their file gives, ${byDefault} on the default ${LINE_HEIGHT}`);
+    console.log(`compose-treatment: ${drawn} words drawn, each with its unit; ${given} on a line height their file gives, ${byDefault} on the default ${LINE_HEIGHT}; a boss's names set smaller on their plate: ${smaller}`);
     expect(byDefault).toBeGreaterThan(0);
     expect(given).toBeGreaterThan(0);
     // One word, made from a carried one: with no `line_height` the default, with one its own; its size is its unit times the size asked.
