@@ -444,20 +444,26 @@ describe('card W4, Muster Line (the stronger form; l.519 to l.528)', () => {
     // Beside the aisle, the card's depth from its edge: a place on the row on each side of the gap.
     const left = gap + gapL() / 2 + deepL();
     const right = gap - gapL() / 2 - deepL();
-    // The row is cut at the ring's wall (l.524 "those beyond the wall do not show"; the lead's ruling of
-    // BUILD-36, 3): a place of the row is asked to hurt where it stands on the floor, half the band's depth
-    // or more inside the wall (the STAND-IN's round end touches the wall from inside, its two corners
-    // short), and a place beyond the wall is asked not to hurt.
+    // TURNED by the lead's ruling of Dec 8, 2026, 6:12 AM MT, (a) and (b) (l.522 "reaches from wall to wall
+    // of the ring wherever it stands"), which changes his word under BUILD-36, 3 ("cut at the wall"): the
+    // row stands whole at the wall behind the Warlord until the march's front has come the card's depth
+    // from it, then marches (before: it grew out of that wall); and it hurts on its middle line wherever
+    // that line lies inside the wall (before: the STAND-IN's round end touched the wall from inside and a
+    // place was asked only half the band's depth or more inside it). A place at the row's front or back is
+    // still asked to hurt where it stands half the band's depth or more inside the wall (the STAND-IN's
+    // end is round, its two corners short), and a place beyond the wall on the middle line not to hurt.
     let stood = 0;
+    let reached = 0;
     for (let k = 1; k <= march; k++) {
       expect(own(f).phase).toBe('strike');
-      const front = -ring.r + (2 * ring.r * k) / march;
-      // The band along the march: from its back to its front, cut at the wall behind the Warlord.
-      const back = Math.max(front - deepL(), -ring.r);
+      // The band along the march: its front no nearer the wall behind the Warlord than the card's depth.
+      const front = Math.max(-ring.r + (2 * ring.r * k) / march, deepL() - ring.r);
+      const back = front - deepL();
       const mid = (front + back) / 2;
       const half = (front - back) / 2;
       const onFloor = (across: number) => Math.hypot(mid, across) <= ring.r - half;
-      const beyond = (across: number) => Math.hypot(mid, across) > ring.r;
+      const within = (across: number) => Math.hypot(mid, across) <= ring.r - NEAR;
+      const beyond = (across: number) => Math.hypot(mid, across) > ring.r + NEAR;
       // The gap: clear on its middle and just inside its two edges, wherever the row is.
       expect(hurts(hs, place(f, aim, mid, gap))).toBe(false);
       expect(hurts(hs, place(f, aim, mid, gap + gapL() / 2 - NEAR))).toBe(false);
@@ -473,6 +479,15 @@ describe('card W4, Muster Line (the stronger form; l.519 to l.528)', () => {
         expect(inside(hs[1]!.shape, place(f, aim, mid, right))).toBe(true);
         expect(hurts(hs, place(f, aim, back + NEAR, right))).toBe(true);
       }
+      // On its middle line the row reaches the wall.
+      if (within(left)) {
+        reached += 1;
+        expect(inside(hs[0]!.shape, place(f, aim, mid, left))).toBe(true);
+      }
+      if (within(right)) {
+        reached += 1;
+        expect(inside(hs[1]!.shape, place(f, aim, mid, right))).toBe(true);
+      }
       if (beyond(left)) expect(hurts(hs, place(f, aim, mid, left))).toBe(false);
       if (beyond(right)) expect(hurts(hs, place(f, aim, mid, right))).toBe(false);
       expect(hurts(hs, place(f, aim, front + NEAR, left))).toBe(false);
@@ -481,6 +496,8 @@ describe('card W4, Muster Line (the stronger form; l.519 to l.528)', () => {
     }
     // Both places stood on the floor for the greater part of the march: the checks above were asked.
     expect(stood).toBeGreaterThan(march);
+    // And on some step a place lay on the row's middle line nearer the wall than that: the wall's reach was asked.
+    expect(reached).toBeGreaterThan(stood);
     // It fades at the far wall; the recovery follows, the card's time long, and the banner is planted.
     for (const h of hs) expect(h.phase).toBe('spent');
     expect(own(f).phase).toBe('recovery');
