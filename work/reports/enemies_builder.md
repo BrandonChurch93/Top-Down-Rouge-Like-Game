@@ -1,5 +1,49 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 8, 2026, 3:02 AM MT (clock read). D RIDES: the walls' stored ride at the other view (the lead's ruling of 2:30 AM): 3accb35f455ed6819250063dc3817297ebe4de5a
+
+ONE commit over 345994f19d99ecff3c96c5108b8c49b1d1ce459e (taken by the lead at 2:30 AM), test only, ONE path:
+tests/sim/director/walls-ride.test.ts. No path of src/, no data, no ride.
+
+WHAT IT HOLDS
+- The test "the walls' seam: an Open Field does not move > WALLS: the stored ride replays/la1-1-death.json of
+  LA1.1 plays equal at every checkpoint and at its end" reads the sha256 of src/data/settings.json on disk
+  and the one the MANIFEST names (files['settings.json']). Equal: the ride is held whole, as before. Not
+  equal (a measure at the other view turns settings.json on disk and leaves the MANIFEST): the test prints
+  "WALLS: replays/la1-1-death.json: NOT JUDGED: the settings on disk are not the file the MANIFEST names (a
+  measure at another view), so the ride is of another data set" and is counted as SKIPPED with that reason,
+  never as a pass (vitest's skip of the running test).
+- PICK mark in the test's comment, with the lead's words of 2:30 AM and the way to undo (the block).
+
+THE CAUSE (read first, row (iv)): T58's stored rides are of the data's view 0.75 and carry no
+start.fieldZoomStart, so a ride starts at the view the settings name; the start is hashed whole, so the test
+cannot name a view for it; the loop's refusal reads the MANIFEST's hash of the data, which a turned
+settings.json does not move. So at 1.00 the ride differs from tick 0.
+
+RED FIRST (MEASURED): the test at 1.00 on dc3dc89e, in the whole own list (1:16 to 2:23 AM, "0 of 41
+checkpoints equal, the end NOT equal"), and alone on main 17fae168 at 2:24 AM, red the same way.
+
+MEASURED alone on exactly 3accb35f (2:34:59 to 3:01:30 AM MT, nothing beside it; /tmp/zz126/h-*.txt):
+- tsc --noEmit: exit 0.
+- own list (tests/sim/enemies tests/sim/director) at 0.75: 231 files passed, 6340 passed, 0 failed,
+  1 skipped, 1 todo (757.83 s); the ride: "41 of 41 checkpoints equal, the end equal".
+- own list at 1.00: 231 files passed, 6337 passed, 0 failed, 2 skipped, 1 todo (783.52 s); the ride: the
+  NOT JUDGED line above. The second skip is this one, NEW at 1.00 only, by the ruling.
+- npm run build: exit 0 (built in 10.82 s).
+A RUN THROWN AWAY: the measure started 2:28:28 AM on the first cut of this mend (9b558567, local only, never
+pushed; it said NOT JUDGED and returned, which counts as a pass) was stopped at 2:33:39 AM when the ruling
+came ("never as a pass"); the commit was made anew as 3accb35f before any push and measured from nought.
+
+NOT RUN on 3accb35f: tests/sim/boss, the stored rides (tools/replay.mjs), the neighbours' lists, the whole
+npm test. A test-only change of one file of mine; their measures stand on dc3dc89e (the entry below).
+
+MANIFEST: not moved. Stored rides: none moves, none stored. PICKS in src: 214 in 25 files, as before (this
+PICK is in a test).
+
+NOT TOUCHED, by the ruling: the test's older branch (the loop REFUSES a ride of another data set by name:
+it prints REFUSED ... NOT JUDGED and returns, a pass) stands as on main; every other test that plays a
+stored ride (other owners') is not changed: one low line to the keeper, UNKNOWN until measured.
+
 ## Dec 8, 2026, 2:26 AM MT (clock read). D GOLD: the lost runner closed (the lead's ruling of 1:05 AM): dc3dc89ec3cad0ef67c65b3920e72c78d4aeb3f7
 
 TWO commits over a4cd90a5 (taken by the lead at 1:05 AM), on agent/enemies-told, never rebased:
