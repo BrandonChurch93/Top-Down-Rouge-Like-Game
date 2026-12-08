@@ -749,7 +749,7 @@ export interface GroupLines { lines: readonly string[]; starts: readonly number[
  * height, and a block's capitals are its first line's, its foot its last line's baseline). A word on one line is
  * the composer's, by its capitals, as every such word.
  * THE PICTURES OVER THE WORDS: a word not set left, on more lines than one, every picture ending over its box,
- * stands by its ink in the middle of the room the pictures leave on the lit flat face (the ruling (C)); across it
+ * stands by its ink in the middle of the room the pictures leave on the painted face (the ruling (C)); across it
  * and its pictures stay where the file lays them.
  * Left as laid: a plate with no picture or with any other piece on it (the strip's pills: a kit piece and a
  * figure), with more words than one, a word not set left on one line or beside its pictures, a picture that does
@@ -783,7 +783,7 @@ function plateGroupsIn(screen: string, elements: readonly LayoutElement[], lines
       // THE PICTURES OVER THE WORDS (the lead's ruling (C) of Dec 7, 2026, 1:05 PM MT: "a word that shares its plate with a picture stands in the middle of the room the
       // picture leaves; that room is its container"; his yes of Dec 8, 2026, 11:17 AM MT): a word on more lines than one, set in the middle of its box, every picture
       // ending over its box, stands by its ink (its first line's capitals' top to its last line's baseline) in the middle of the room from the foot of the lowest
-      // picture the window draws (else the first row of the lit flat face) to the last row of that face. Across it stays where the file lays it, as its pictures do.
+      // picture the window draws (else the first row of the painted face) to the last row of that face. Across it stays where the file lays it, as its pictures do.
       // Left as laid: a word on one line (the composer's, by its capitals), a word that names a place in its box, a picture that does not end over the word, a room
       // lower than the ink, lines not known.
       const lines = linesOf(word.kid);
@@ -791,7 +791,9 @@ function plateGroupsIn(screen: string, elements: readonly LayoutElement[], lines
       if (lines === null || high === null || lines.lines.length < HALF || word.kid.valign === 'top' || word.kid.valign === 'bottom') return;
       if (pictures.some((k) => k.kid.picture === undefined || k.kid.part !== undefined || k.box[1] + k.box[3] > word.box[1])) return;
       const scale = own[3] / row.size[1];
-      const [faceTop, faceFoot] = row.flat ?? [0, 0];
+      // The room's far edges are the PAINTED face's (`face`; else the lit flat face's): the check reads a word under a picture by the paint (tests/ui/words-middle.mjs), and
+      // the painter stands a baseline on a whole unit (3 px on a phone), so that by the flat face (a row of this plate's own, 2.7 px as drawn) the line stayed a unit high.
+      const [faceTop, faceFoot] = row.face !== undefined ? [row.face[1], row.face[3]] : row.flat ?? [0, 0];
       const roomTop = Math.max(own[1] + faceTop * scale, ...pictures.filter((k) => drawnOf(k.kid)).map((k) => k.box[1] + k.box[3]));
       const roomFoot = own[1] + own[3] - faceFoot * scale;
       const base = baseUnder(lines.line, { rise: Math.round(LINE.rise * lines.size), fall: Math.round(LINE.fall * lines.size), unit: 1 });
