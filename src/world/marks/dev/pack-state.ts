@@ -261,6 +261,8 @@ export interface Asked {
   barFoes?: boolean;
   /** With `bar`: the offer of a chip's size under the bar (dev/status-bar.ts, BAR_CHIPS; MARKS 139, a sheet Brandon chooses from); left out, the plan's. */
   barChip?: 'plan' | 'between' | 'foe';
+  /** With `bar`: true, the offered dark strip under the bar's row (dev/status-bar.ts, barStripBox; MARKS 140, one sheet); left out, none. */
+  barStrip?: boolean;
   /**
    * Of the lay `status` alone: the view the still's ride starts at, a row of the list `field_zoom_start_choices`
    * handed as the ride's own (RunStart.fieldZoomStart): `closest`, the least row (a mark is drawn largest);

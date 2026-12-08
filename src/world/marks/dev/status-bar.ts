@@ -18,7 +18,7 @@ import ipad from '../../../ui/layouts/boss_bar/bar_giant_ipad.json';
 import sideways from '../../../ui/layouts/boss_bar/bar_giant_sideways_phone.json';
 import upright from '../../../ui/layouts/boss_bar/bar_giant_upright_phone.json';
 import { FAMILIES, referenceSize, type Family } from '../../../ui/window-rule';
-import { STATUS_PIP, layStatusRow, statusChipSizeL, statusMarkSizeL, statusRowFootUnder, type StatusPipLook, type StatusStacks } from '../status';
+import { STATUS_MARK, STATUS_PIP, layStatusRow, statusChipSizeL, statusMarkSizeL, statusRowFootUnder, statusRowOf, type StatusPipLook, type StatusStacks } from '../status';
 
 /** What this page reads of a layout of the UI: an element's name, its box in points (left, top, breadth, height) and, of a bar's fill, its share. */
 interface Laid { readonly name?: string; readonly box?: readonly number[]; readonly amount?: number; readonly children?: readonly Laid[] }
@@ -30,8 +30,8 @@ const LAYOUTS: Record<Family, { readonly elements: readonly Laid[] }> = {
 };
 /** The names the UI's layout gives the two parts read (src/ui/layouts/boss_bar/bar_giant_*.json). */
 const NAMED = { bar: 'boss health bar', plate: 'boss name plate' } as const;
-/** The stand-in's own paints, no number of the game: the dark of a track and of the plate with their strengths, and the red of a fill. */
-const PAINT = { track: 0x0c0906, trackAlpha: 0.85, plate: 0x0c0906, plateAlpha: 0.62, fill: 0xc8262a } as const;
+/** The stand-in's own paints, no number of the game: the dark of a track and of the plate with their strengths, the red of a fill, and the dark of the offered strip under the row (the track's own). */
+const PAINT = { track: 0x0c0906, trackAlpha: 0.85, plate: 0x0c0906, plateAlpha: 0.62, fill: 0xc8262a, strip: 0x0c0906, stripAlpha: 0.85 } as const;
 
 /** A box of the screen in device pixels: its left, its top, its breadth and its height. */
 export interface PxBox { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
@@ -102,14 +102,29 @@ export function barRowPlace(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx
 
 /**
  * THE OFFER OF A DARK STRIP UNDER THE ROW (MARKS 140; the lead's word of Dec 7, 2026, 10:27 PM MT: "one offer
- * of a dark strip under the row of the bar, one sheet, dev alone"). A STUB, red first: no strip yet.
+ * of a dark strip under the row of the bar, one sheet, dev alone"). Offered for two faults seen by eye: on a
+ * pale ground the drop reads as an empty outline and the star and the flake are held by their outlines alone
+ * (MARKS 138); with a foe under the bar the row reads as that foe's own (MARKS 139).
+ * The strip's box in L of the field at this picture, its middle and its measures: it hangs from the bar's
+ * lower edge under the bar's middle and is `STATUS_MARK.gap` of a chip broader than the row on either side
+ * and as much longer under its foot. None (null) for a row of none and where no bar stands.
+ * A part of the STAND-IN, in the stand-in's own dark: what a strip of the game would be is the UI's.
  */
-export function barStripBox(_sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, _view: { readonly x: number; readonly y: number }, _shown: readonly string[], _chip?: string): { x: number; y: number; w: number; h: number } | null {
-  return null;
+export function barStripBox(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, shown: readonly string[], chip?: string): { x: number; y: number; w: number; h: number } | null {
+  const place = barRowPlace(sink, view, chip);
+  const marks = statusRowOf(shown).length;
+  if (place === null || marks === 0) return null;
+  const gap = place.size * STATUS_MARK.gap;
+  const h = place.foot + gap - place.bottom;
+  return { x: place.x, y: place.bottom + h / 2, w: place.size * (1 + STATUS_MARK.gap) * (marks - 1) + place.size + gap * 2, h };
 }
 
-/** Lays the stand-in's bar and, under it, the row of `shown`. Gives whether the bar was laid and the marks of the row. */
-export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, _strip = false): { bar: boolean; marks: number } {
+/**
+ * Lays the stand-in's bar and, under it, the row of `shown`; with `strip`, the dark strip (barStripBox) under
+ * the row first, so that every mark lies over it and none is dimmed. Gives whether the bar was laid and the
+ * marks of the row.
+ */
+export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip = false): { bar: boolean; marks: number } {
   const on = screenOf(sink);
   const place = barRowPlace(sink, view, chip);
   if (on === null || place === null) return { bar: false, marks: 0 };
@@ -117,5 +132,7 @@ export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'w
   box(on.stand.plate, PAINT.plate, PAINT.plateAlpha);
   box(on.stand.bar, PAINT.track, PAINT.trackAlpha);
   box(on.stand.fill, PAINT.fill, 1);
+  const under = strip === true ? barStripBox(sink, view, shown, chip) : null;
+  if (under !== null) sink.add('box', under.x, under.y, under.w, under.h, 0, PAINT.strip, PAINT.stripAlpha);
   return { bar: true, marks: layStatusRow(sink, shown, place.x, place.foot, place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look) };
 }
