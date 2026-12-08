@@ -356,6 +356,27 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let composed: Composed | null = null;
   /** True while the screen showing waits for its layout: the controls laid are the screen before's. */
   let stale = false;
+  /**
+   * A RESULTS SCREEN THAT STOOD RISING WHEN THE PAGE BEGAN TO WAIT IS LAID AT REST (O1928, the prober's side
+   * finding: "a press made while Defeat still rises freezes the half-risen panel for the way back"; the lead's
+   * ruling of Dec 6, 2026, 5:42 PM MT: "Defeat stands WHOLE over ONE picture of its field of the size of the
+   * canvas from the press until the menu is laid ... Victory goes the same way"; his order of Dec 8, 2:30 AM MT).
+   * A press is taken from the screen's first picture (kit/addenda/043, rule 7), and while the page waits it
+   * composes no more (`stale`): the shares of the last composing stood. `risen`: the screen composed last is a
+   * results screen whose rise was not whole; it lays the same screen with no rise (the binder's rest, rule 4:
+   * "no fact, the screen at rest"). Called at the first picture on which the page waits, once.
+   * `wholeFor`: the run whose results screen was laid at rest so: laid again (a land that did not load, the
+   * way back from its view), it stands at rest and never goes back ("never back and never past rest", rule 10).
+   * PICK (the ruling names the way back to the menu; the same freeze stands at every wait under a rising
+   * results screen, as while the land of a Retry or a Next is asked for): every wait lays it at rest. To undo:
+   * ask `core.state() === null` where `risen` is called.
+   */
+  /** The run's facts with no rise: the results screen's rest (src/ui/binders/results.ts `resultsRiseOf`: no word, the screen at rest). */
+  const atRest = <T extends object>(facts: T): T => ({ ...facts, resultsRise: null });
+  /** What the key of a results screen laid at rest ends in: the key of no screen's composing. */
+  const AT_REST = ' at rest';
+  let risen: (() => void) | null = null;
+  let wholeFor: unknown = null;
   const controlsNow = (): Composed['controls'] => (stale || composed === null ? [] : composed.controls);
   let composedKey = '';
   /** What the plate was last painted for (the window, the Text size, the kit's pictures, the device, what is still awaited). */
@@ -771,8 +792,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     composed = next;
   }
 
-  /** Compose the screen that stands, when its layout is loaded; ask for the layout when it is not. */
+  /** The screen that stands is laid (`layScreen`); where the page waits under a results screen that was rising, that screen is laid at rest, once (`risen`). */
   function refresh(): void {
+    if (wholeFor !== null && core.state() !== wholeFor) wholeFor = null;
+    layScreen();
+    if (stale && risen !== null && !core.halted()) { const rest = risen; risen = null; rest(); }
+  }
+
+  /** Compose the screen that stands, when its layout is loaded; ask for the layout when it is not. */
+  function layScreen(): void {
     // The land has answered (the ride begins, or the view of a land that did not load stands): the mark is over.
     if (taken !== null && !core.asking()) taken = null;
     if (core.halted()) { layPlate(); return; }
@@ -864,7 +892,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const owedBefore = widthsOwed() !== null;
     // The caps of the Banish prompt's buttons are said by the device and the ring as they stand at this laying.
     tellPromptCaps();
-    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view(), core.flashing());
+    // The results screen of a run that was laid at rest in a wait stands at rest (`wholeFor`).
+    const facts = state !== null && state === wholeFor ? atRest(core.ui()) : core.ui();
+    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, facts, !core.fixed(), sibling, core.view(), core.flashing());
     // The Title's painting and its rider (R132; src/app/title-art.ts): laid where the kit's register holds their
     // rows, on the five screens whose files hold their placeholders, outside a ride alone (the kit holds no
     // painting inside one, and over a ride the placeholder is left out as before, src/ui/compose.ts `overScene`);
@@ -952,6 +982,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     composed = next;
     laidAs = scrollOf;
     laidNow = { laid, family: lay.family };
+    // A results screen composed with its rise not whole: how it is laid at rest if the page comes to wait under it (`risen`).
+    risen = null;
+    if (!plated && !core.fixed() && state !== null && ((facts as RunUiFacts).resultsRise ?? null) !== null) {
+      const [resting, view, flashing, review, over] = [atRest(facts), core.view(), core.flashing(), core.review, core.state() !== null];
+      risen = () => {
+        let rest = bound(screen.id, whole, state, resting, true, sibling, view, flashing);
+        if (review !== null) rest = review.lay(rest, screen, sibling);
+        composed = compose(rest, lay, { overScene: over, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+        // The key of no screen: the screen that comes is composed as any other.
+        composedKey = `${key}${AT_REST}`;
+        laidNow = { laid: rest, family: lay.family };
+        wholeFor = state;
+      };
+    }
     // The mark of a press on this screen (src/ui/press-taken.ts `MARKED`: the Title's RIDE) is asked for ahead
     // while the rest comes: the first press of a new player finds its bar and its held-down state come.
     if (early() && !plated) {
