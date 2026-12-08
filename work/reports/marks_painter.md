@@ -18,6 +18,90 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 132: THE MARKS' DEV PAGE HANDS ITS WINDOW'S POINT BY THE GAME'S OWN RULE; THE TWO PHONE SHEETS OF THE WIDEST VIEW AND THE GREY SHEET REMADE; A CLAIM OF MINE MEASURED FALSE; DEV ALONE (Dec 7, 2026; written 8:53 PM MT, clock read)
+
+THE TREE: MEASURED on `05adf0e2f184c132f97eee2051358b8d8130b658` (agent/world-marks-status, over main
+d84a114e), alone on my machine, niced: the list of 202 files, 3,477 passed / 0 failed / 0 skipped
+(180.53 s, 8:48 to 8:51 PM MT; one file and five clauses more than MARKS 131, and one clause more in
+`limits.test.ts`, which holds one clause for each test file of the folder); `tsc --noEmit` exit 0; `npm run build`
+exit 0. The whole `npm test` NOT RUN. Free space 8,176 MB. Red first: `5f42ffa8` (3 of 5 red, run alone: an
+iPad's point 1 where the game's rule says 2; `dev/pack.ts` hands no point; in no judged view does the floor
+of a status mark bind at one pixel a point). No code of the game changed. Nothing rides a round.
+
+### The fault and the cure
+
+The game hands the scene the device pixels to a point of its window by its own rule (`src/app/game.ts`
+l.685: `scene.resize(win.width, win.height, win.deviceScale, ...)`; `src/ui/window-rule.ts` l.48 to 52,
+`referenceWindow`: the family whose reference window has the window's pixels, `px_per_pt` of rules.json).
+My dev page (`src/world/marks/dev/pack.ts`) called `scene.resize(width, height)` and handed none: an iPad's
+or a phone's window was drawn at one pixel a point.
+THE CURE: `dev/window-point.ts`, `pointOfWindow(width, height)`: the game's own rule asked for the page's
+pixels; no table of mine; one pixel for a window that is none of the reference shapes. `dev/pack.ts` hands
+it. A still's facts now say the point (`pxPerPt`) and the size a status mark was DRAWN at
+(`statusSizeOnScreenL`; the size with no floor stays beside it as `sizeNoFloorL`). The two sheet scripts
+read a mark's box back from the DRAWN row of five (the pitch of its five runs of changed columns) and write
+no sheet where it stands more than a pixel from the facts: the slip of my table could not pass them now.
+
+### What changed in the pictures (MEASURED, by the sha256 of each still against the still before)
+
+30 stills taken again on this tree: the computer at the widest view (3), and the iPad and the two phones
+at the setting's, the closest and the widest view (27). 26 ARE THE SAME BYTES as before. FOUR DIFFER: the
+upright and the sideways phone at the widest view, with marks by code and from pictures. There a mark's
+box is 42.0 px (the floor, `status_icon_min_pt` at three pixels a point; read back from the drawn row:
+42.0 px) where the page drew 38.6 px.
+A CLAIM OF MINE, MEASURED FALSE: in my low mail of 8:44 PM I wrote (as STATED) that the phone and iPad
+sheets of B show the scene's health mark over an elite thinner than a device would. The stills with no
+marks are the same bytes with the point handed: the health mark on these stills does not change. Struck.
+A STAMP OF MINE NOT FROM THE CLOCK: that same mail said "8:46 PM MT"; the clock, read after it was sent,
+said 8:44 PM. My slip.
+
+### The sheets remade (three), HELD, proved by their scripts before they were written
+
+| sheet | a mark's box | A from bare, px (least row) | B from bare, px (least row) | outside rows | A from B, px (least row) | islands A / B of 22 | least gap A / B |
+|---|---|---|---|---|---|---|---|
+| upright phone, the widest view | 42.0 px (3 px a point; read back 42.0) | 16,661 (462) | 18,815 (532) | 0 | 19,589 (573) | 22 / 22 | 8.1 / 10.0 px |
+| sideways phone, the widest view | 42.0 px (3 px a point; read back 42.0) | 16,719 (462) | 18,791 (522) | 0 | 19,568 (564) | 22 / 22 | 8.1 / 9.4 px |
+
+- `assets-src/marks/proof/Dusk Knight - the status marks from pictures beside the marks by code, grass,
+  upright phone, the widest view, HELD - 1574x2802.png` (975,238 bytes), in place of `... - 1574x2750.png`.
+- `assets-src/marks/proof/Dusk Knight - the status marks from pictures beside the marks by code, grass,
+  sideways phone, the widest view, HELD - 1580x2809.png` (974,447 bytes), in place of `... - 1580x2746.png`.
+- `assets-src/marks/proof/Dusk Knight - the row of all five status marks in grey, by code beside from
+  pictures, told apart by shape, HELD - 2282x2187.png` (369,791 bytes), in place of `... - 2282x2169.png`:
+  its middle row is the upright phone at the widest view at 42.0 px. In grey A from B there: 4,322 px.
+  My line of MARKS 131, point 4, stands as it was: I read the row again at 42.0 px.
+The other twelve sheets of B stand: their stills are the same bytes.
+
+LOOKED AT at true size in crops: the upright phone's sheet (its head, the true-size rows, the row of five
+enlarged, the elite, the left of the clump); the sideways phone's true-size rows (left 1000 px); the grey
+sheet's middle row. NOT LOOKED AT: the sideways phone's enlarged rows and its list; the upright phone's
+list at the foot. The marks at 42.0 px keep their gaps (least 8.1 px in A, 9.4 px in B); none lies on its
+neighbour in the clump. The faults are those of the list of the widest view (blurry where it should be
+sharp: B softer than A; one thing reads as another: the star a glint, the spore a ball, the drop a bead).
+
+### What this says of my older sheets (STATED, not drawn again)
+
+Every sheet of `dev/pack.html` taken in an iPad's or a phone's window before this rev was drawn at one
+pixel a point. Of what my module lays, a size in points is read by the status marks (the floor above) and
+by the widths of the line a mark is drawn with where they are named in points (`dev/rim.ts` and
+`dev/spark-hand.ts` hand `sink.pointL` to `widths`). Which of those older sheets would differ I have NOT
+measured. The computer's sheets are untouched (one pixel a point there). `dev/cut.ts` l.29 hands no point
+either: NOT MENDED here.
+
+### PICKS
+
+- The point of a window that is none of the reference shapes: one pixel (as the page always drew it), so a
+  dev window of any size still draws (src/ui/window-rule.ts l.48 to 56 throws there; the lead's ruling "a
+  throw in a painter must never stop the picture").
+- The read-back's leave: one pixel between the box by the facts and the box by the drawn row's pitch (the
+  sheet's own number; the slip it guards against was 3.4 px).
+
+### NOT DONE
+
+`dev/cut.ts` hands no point; the older sheets of the iPad and the phones not drawn again; the field
+numbers' sizes in points are not handed to the dev page (`fieldNumbersPt`, as src/app/game.ts hands them:
+no lay of mine shows a number); and all that MARKS 131 and 130 list. Stored rides: NOT PLAYED.
+
 ## MARKS 131: THE WALK AT THE WIDEST VIEW READ BACK FOR SHIMMER; THE ROW OF FIVE IN GREY; THE SOURCE OF THE HEALTH MARK'S LAW NAMED; A FIGURE OF MY TABLE MENDED; DEV ALONE (Dec 7, 2026; written 8:40 PM MT, clock read)
 
 THE TREE: MEASURED on `2a19bb9648a2696ea6e82f5aa0c22b0a491c34b2` (agent/world-marks-status, over main
@@ -48,8 +132,8 @@ script reckons, `PX_A_POINT`); the dev stills are taken in a window of the phone
 point (`status-still.mjs`: deviceScaleFactor 1), where the floor does not bind. So the two phone sheets of
 the widest view, and the phone's row of the grey sheet, show the marks about a tenth SMALLER than a phone
 would: the harder case, not the kinder. The closest view and the setting's view are not touched (the floor
-does not bind there on any window). The table's two rows are mended below. NOT DONE: the phones' stills at
-three pixels a point (a row of my own, named NEXT).
+does not bind there on any window). The table's two rows are mended below. MENDED AT MARKS 132 (above): the
+dev page now hands the window's point and the two sheets are remade at 42.0 px.
 
 ### 3. Does B shimmer as its foe walks, at the widest view? (the row I promised for 9:15 PM)
 
