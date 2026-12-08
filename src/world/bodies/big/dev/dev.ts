@@ -28,6 +28,11 @@
 //                 the Houndmaster);
 //   elite()       what the rules say of the picked elite now (src/sim/enemies/index.ts, `ai`), in fight()'s words;
 //   strip(...)    one body alone on a flat ground, drawn by the same painter through a sink of the page's own.
+//   wind(card, stronger)  the moments of the Crank Wind's window for a strip: one a tick the window has run, from
+//                 the first tick of the named card's recovery on into the rest, each with the count the rules would
+//                 say on that tick (`spin`) and, where asked, the stronger form's picture. A strip of them shows the
+//                 PAINTER and what the body lays over its own item (the glint), with no rules and no scene: no claim
+//                 of what the game shows at play;
 //   painted()     the last item of the shown body the scene handed its painter (its flags, its hit's tick), the
 //                 word of `flashing` the sink carried, and under `rules` the key its code named for it (`key`,
 //                 and `over`, the rider's key of a body of two layers) with the word and the speed it was told
@@ -59,6 +64,8 @@ import { partKeys } from '../plan';
 import { proseNumber } from '../../../../data/views';
 import { RING_WALL } from '../../../floors/look';
 import { CRANK_WIND_KEY, crankSpins, crankWindOwn } from '../../../../sim/boss/marksman-la1';
+import { crankWindTicks } from '../../../effects/crank';
+import { STRONGER_PICTURE } from '../big';
 import type { PartName } from '../plan';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -76,6 +83,12 @@ const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART)
   giantBody(GIANT_ACOLYTE_PART), flankerGiantBody(GIANT_WHEEL_PART), chargerGiantBody(GIANT_LANCER_PART)];
 /** A body in layers (../layered.ts): its painter is the layers' own, and its item needs the aim. */
 const layered = (b: BigBody): b is LayeredBody => 'layers' in b;
+/** A body in layers less what it lays over its own item (LayeredBody.over). */
+function bareOf(b: LayeredBody): LayeredBody {
+  const c: { over?: unknown } = { ...b };
+  delete c.over;
+  return c as LayeredBody;
+}
 /** The painter of a big body: the layers' own where the body stands in layers. */
 const painterOf = (b: BigBody, moment: (item: WorldItem) => BigMoment): WorldPainter => (layered(b) ? layeredPainter(b, frameInfo, moment) : b.part === WARCHIEF_PART ? warchiefPainter(b, standardBody(STANDARD_PART), frameInfo, moment) : bigPainter(b, frameInfo, moment));
 let GIANT: BigBody = ALL[0]!;
@@ -477,6 +490,36 @@ export interface StripMoment {
   angle?: number;
   /** The sink says a window this many device px wide and the length of one device pixel of the strip (R11, R47), as the scene's sink does; none: the sink says neither, as before. */
   widthPx?: number;
+  /** A body in layers is drawn WITHOUT what it lays over its own item (LayeredBody.over: the Quarrelmaster's crank glint): the same picture less that, for a measure. */
+  bare?: boolean;
+}
+
+/**
+ * The Crank Wind's window as a strip's moments (the Quarrelmaster; game-plan/boss-cards/LA1-borderland-keep.md l.65:
+ * "after every Fan Volley the crank handle spins by itself ... for `quarrel.crank_wind_s`"): one moment a tick the
+ * window has run, from the first tick of the named card's recovery (the rules begin the window there,
+ * src/sim/boss/marksman-la1.ts) through that recovery and on into the rest, as the window runs on. Each says the
+ * count the rules would say on that tick (`spin`: the window's ticks, read of the data by the effects' own reader,
+ * less the ticks run) and, where the stronger form is asked, the contract's picture of it (../big.ts, STRONGER_PICTURE). The window's length, the
+ * recovery's and the rest's are the body's and the data's; nothing here is typed.
+ */
+function wind(card: string, stronger = false): StripMoment[] {
+  const a = GIANT.clips.attacks.find((x) => x.names.includes(card));
+  if (ELITE || !a) throw new Error(`The body shown has no attack "${card}"`);
+  /** A tick far from 0, the page's own (as `moments`). */
+  const base = 100000, whole = crankWindTicks(), out: StripMoment[] = [];
+  for (let s = 0; s < whole; s++) {
+    const inRecovery = s < a.recovery.ticks;
+    out.push({
+      at: {
+        ...(inRecovery ? { state: 'recovery', until: base + a.recovery.ticks, card: a.names[0], stateSince: base } : { state: 'rest', until: base + Math.max(whole, a.recovery.ticks + 1), stateSince: base + a.recovery.ticks }),
+        spin: whole - s,
+        ...(stronger ? { picture: STRONGER_PICTURE } : {}),
+      },
+      now: base + s, label: `wind ${s}`,
+    });
+  }
+  return out;
 }
 
 /** Every key of a named elite at the middle of its time, clip by clip. */
@@ -530,7 +573,7 @@ function moments(): StripMoment[] {
  * Draw the moments in rows of `perRow` at `px` pixels a L, enlarged `zoom` times (nearest pixel, so the game's
  * own pixels show), on a ground of one colour. Gives the PNG's data address, its size and the frames laid.
  */
-async function strip(list: StripMoment[], px: number, zoom: number, ground: number, perRow: number, facing: 1 | -1 = 1): Promise<{ url: string; width: number; height: number; frames: string[]; cellW: number; cellH: number }> {
+async function strip(list: StripMoment[], px: number, zoom: number, ground: number, perRow: number, facing: 1 | -1 = 1): Promise<{ url: string; width: number; height: number; frames: string[]; cellW: number; cellH: number; cells: string[][] }> {
   // The room a figure gets, in L, and where its feet stand in it: the reach of the body's own frames about their
   // foot point, as the pack holds them, with a margin of the page's own.
   const MARGIN = 0.15;
@@ -553,13 +596,15 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
   app.renderer.background.color = ground;
   row.removeChildren().forEach((c) => c.destroy());
   const frames: string[] = [];
+  /** Every picture laid for each moment, in the order laid: the body's frames, its edges, and what it lays over its item. */
+  const cells: string[][] = list.map(() => []);
   list.forEach((m, i) => {
     const sink: WorldSink = {
       now: m.now,
       ...(m.flashing === undefined ? {} : { flashing: m.flashing }),
       ...(m.widthPx === undefined ? {} : { pixelL: 1 / px, widthPx: m.widthPx }),
       add: () => { /* a painted body lays no shape */ },
-      picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5) => {
+      picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5, add = false) => {
         const t = frame(name);
         if (!t) return;
         const s = new Sprite(t);
@@ -569,7 +614,10 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
         s.rotation = rot;
         s.tint = tint;
         s.alpha = alpha;
+        // a picture laid as light (the contract's `add`: the crank's glint under Flashing on) is added to what lies under it
+        if (add) s.blendMode = 'add';
         row.addChild(s);
+        cells[i]!.push(name);
         if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('/rim-') && !name.includes('shadow')) frames.push(name);
       },
       // A key's shape in one colour (the contract's `shapeOf`; ../shape.ts): the packs hold no flash frame of the big
@@ -598,10 +646,17 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
     };
     const item = { kind: 'enemy', id: 0, x: ((i % perRow) + 0.5) * CELL_W, y: (Math.floor(i / perRow) + FOOT) * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: shown.id, form: LINE.form, t: 0, value: 1, flags: (m.flash ? FLAG.flash : 0) | (m.veteran ? ((FLAG as { readonly veteran?: number }).veteran ?? 0) : 0) } as WorldItem;
     if (ELITE) elitePainter(ELITE, frameInfo, () => ({ id: 0, ...m.at }))(item, sink);
-    else painterOf(GIANT, () => ({ id: 0, open: false, ...m.at }))(m.angle === undefined ? item : { ...item, angle: m.angle }, sink);
+    else {
+      // A moment that says a count of the crank's spin: the item says the moment's own words too, as the scene's item
+      // would, so that what the body lays over its own item (LayeredBody.over) reads the same moment as its painter.
+      const aimed = m.angle === undefined ? item : { ...item, angle: m.angle };
+      const said = m.at.spin === undefined ? aimed : ({ ...aimed, ...m.at, id: 0 } as WorldItem);
+      const moment = (): BigMoment => ({ id: 0, open: false, ...m.at });
+      (m.bare && layered(GIANT) ? layeredPainter(bareOf(GIANT), frameInfo, moment) : painterOf(GIANT, moment))(said, sink);
+    }
   });
   app.renderer.render(app.stage);
-  const cell = { cellW: CELL_W * px * zoom, cellH: CELL_H * px * zoom };
+  const cell = { cellW: CELL_W * px * zoom, cellH: CELL_H * px * zoom, cells };
   if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, frames, ...cell };
   const big = document.createElement('canvas');
   big.width = w * zoom; big.height = h * zoom;
@@ -612,7 +667,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, elite, where, strip, moments, pick, info, painted, flashing, calm, statuses, beside, besideEnter, hold, wall,
+  load, says, fight, elite, where, strip, moments, wind, pick, info, painted, flashing, calm, statuses, beside, besideEnter, hold, wall,
   /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
   giant: info(),
 };
