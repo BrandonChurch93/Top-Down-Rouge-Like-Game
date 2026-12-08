@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 169, a plain rev between landings: the moved reports read anew (11:58 PM MT, Dec 7, 2026): HANDED IN
+
+- THE SHA: `agent/phase2-map` 584acd5d56e5ef79633303ff820db83965acc8ea, pushed 11:57 PM MT, Dec 7 (clock read), and handed in by mail to the lead in that minute. One commit over the thirteenth cut of `work/LAND1.md` 2ce93540, `work/OWED.md` alone (MEASURED by `git diff --name-only`); no merge: main is d84a114e still (MEASURED by `git ls-remote` at 11:57 PM MT). The trailer check clean. `src/data/MANIFEST.json` not moved by me; no stored ride moved or recorded.
+- WHAT IT HOLDS: one whole fetch, ended 11:41 PM MT, Dec 7; the 24 files of `work/reports/` that T56 and T57 moved on main, the newest dated section of each alone, from main's own file (row O1685 names the heading line of each); the lead's mail and the giants' painter's mail of 11:33 PM MT.
+- COUNTS (MEASURED by the script that wrote the file): 1,049 open rows of 1,978 ids. Waits: nothing 416, the lead 272, another owner 200, not owed 67, Brandon 66, UNKNOWN 26, the data 2. 24 new rows (O1955 to O1978), 3 closed, 1 under another wait (O1942, nothing to the lead: its owner's part is built in a76a7956, which is on no main).
+- CLOSED, each on a named test of main d84a114e, by the lead's rule of 9:25 PM MT, Dec 6; the tests not run by me: O1851 (`tests/sim/boss/bombardier-la6.test.ts` l.859), O1864 (`tests/sim/rider/harmless-sent.test.ts` l.194), O1887 (`tests/ui/banish-caps.test.ts` l.47).
+- A FAULT OF MINE, said in section 6 of the file: those three rows stood open in rev 168 though main already held their tests; the sweep by RULE G2 reads a row's own words, and theirs named no round and no sha. Whether other rows stand so is UNKNOWN.
+- A FAULT OF THE MAKING, mended before the commit: the first store of this rev set O1970 into the list of rows named at play and not marked; the store was made again from the patch as it stands, and O1970 bears no mark and is in no list of section 1.1 but its one sentence (MEASURED: the two stores differ in that row and that list alone).
+- THE FIRST TEN MINUTES: 37 marked rows, none closed, none marked anew. O1970 (a boss's name on two lines under the top strip; `tests/ui/bar-in-strip.test.ts` l.124, `it.fails`) may belong: UNKNOWN to me; the lead told in one line in the hand-in; my pick, no mark until he says.
+- MEASURED on 584acd5d, nothing beside it on my machine: `npm run parts -- --check` exit 0 (built 248, stand-in 2,061, fallback 1); `tests/tools/parts*.test.ts` 7 files, 54 passed, 0 failed, 0 skipped. The whole npm test, tsc and the build: NOT RUN, by the lead's order.
+- MAILED ONCE, low, after the hand-in, each owner its new row that waits on nothing: floors (O1959), giants (O1961), knight (O1964), effects (O1967), contract (O1971), boss roles (O1973), cards and chests (O1974), apps (O1975).
+- NOT DONE: the older sections of the moved reports are not read; nothing of T58 is read or run (its trial was begun again as `trial/t58` 8f656aa9, by the lead's mail of 11:33 PM MT, STATED); the fourteenth cut of `work/LAND1.md` waits on the next landing. PICKS: 0 new.
+- OPEN WITH THE LEAD, my picks standing: rev 168 Q1 (O902) and Q2 (O1948); rev 167 Q1 (O866) and Q2 (O1938); rev 152 Q1 to Q5 and Q7; rev 153 Q1 to Q4; the mark of O1928; his one mail of the rows he owes me.
+- Free disk 1767 MB (MEASURED by `df` at 11:58 PM MT; under 3 GB, no new tree; I stop and mail under 1,200 MB by the lead's word of 10:40 PM MT, Dec 7).
+
 ## LAND1, the thirteenth cut, handed in as 2ce93540; rev 169 in the making (11:33 PM MT, Dec 7, 2026): THE CUT IS A HAND-IN, THE REV IS NOT
 
 - THE SHA: `agent/phase2-map` 2ce93540f3cebe4ab08d200809f31d951a97791b, pushed 11:25 PM MT, Dec 7, and handed in by mail in that minute. One commit over rev 168 76d4f6d1, `work/LAND1.md` alone, 29 lines added (MEASURED by `git diff --stat`). The trailer check clean. `src/data/MANIFEST.json` not moved by me; no stored ride moved or recorded.
