@@ -1,6 +1,12 @@
 {
  "_note": "Made by pipeline/compose/panel_rules.py from the planning's module research/round7/compose/screens/land_view.py (level_panel) and its library; never edited by hand. Lengths in the layout's unit.",
  "edge": 0.75,
+ "found": {
+  "fit": "contain",
+  "more": 2,
+  "plate": "node.badge",
+  "share": 0.72
+ },
  "gap_most": 2,
  "give": [
   "upright_phone",

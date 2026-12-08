@@ -25,6 +25,14 @@ style names, by the library's own `_face_y`), `ink.layers` (by its `_layers`), t
 each shape's pixels to a unit (`px`). Three figures `_text_ink` holds in two lines of code under no name are
 read from those lines (PARTS_AT, PIXEL_AT), and the script stops where a line no longer says so.
 
+THE FOUND WEAPON ONCE REVEALED (the lead's order of Dec 8, 2026, 11:41 AM MT, on game-plan/LEAD-RULINGS.md
+l.541, LR418): no carried file holds a revealed weapon (the planning's moment of it was never drawn), so the
+game's binder lays the seal's badge and the named row as the module's own `badge()` and `_found()` lay them:
+the kit's plate, the weapon's picture in its middle at a share of the plate, the badge directly before the
+widest line of the words. The plate's name, the share, the fit and the room added to the widest line stand in
+three lines of code under no name; they are read from those lines (PICTURE_AT, PLATE_AT, WIDEST_AT) into
+`found`, and the script stops where a line no longer says so.
+
 Needs what pipeline/compose/lay.py needs (the planning's composer checked out; no picture is cut: the cache
 folder is only named). Nothing is written under research/.
 """
@@ -40,6 +48,19 @@ THIRD_AT = re.compile(r"y - a < \(b - a\) / (\d+) - ")                          
 # The two lines of dk/widgets.py _text_ink() that hold a figure under no name.
 PARTS_AT = re.compile(r"lh = math\.floor\(size \* k\.get\('line_height', [\d.]+\) \* (\d+) \+ 1e-9\) / (\d+)")          # a line's height stands on this part of a unit
 PIXEL_AT = re.compile(r"up = lambda v: \(math\.ceil\(v \* size \* S\.k - 1e-6\) \+ \((\d+) if v > ([\d.]+) else 0\)\) / S\.k")   # the device's pixels more a letter's ink may take, where it has any
+# The lines of badge() and of _found() that hold a figure under no name (LR418: the weapon's own icon, the named row).
+PICTURE_AT = re.compile(r"pic = picture\(box\.centre\(r05\(box\.w \* ([\d.]+)\), r05\(box\.h \* ([\d.]+)\)\), art\.path\(weapon\), fit='(\w+)'")   # the picture's share of its plate, and how it lies
+PLATE_AT = re.compile(r"return part\(box, '([\w.]+)', name=name, children=\[pic\]\)")                                             # the plate of a weapon's own picture
+WIDEST_AT = re.compile(r"aw = min\(tw, math\.ceil\(max\(x for _, x in _drawn\(S, words_, 'body', tw, 'bold'\)\)\) \+ (\d+)\)")       # the room added to the widest line drawn
+
+
+def found(mod):
+    """What badge() and _found() lay a revealed weapon with: the plate, the picture's share and fit, the room over the widest line."""
+    picture = PICTURE_AT.search(inspect.getsource(mod.badge)); plate = PLATE_AT.search(inspect.getsource(mod.badge))
+    widest = WIDEST_AT.search(inspect.getsource(mod._found))
+    if not picture or picture.group(1) != picture.group(2) or not plate or not widest:
+        raise SystemExit('panel_rules.py: badge() or _found() no longer holds the line of the picture, of its plate or of the widest line: read it again')
+    return {'plate': plate.group(1), 'share': float(picture.group(1)), 'fit': picture.group(3), 'more': int(widest.group(1))}
 
 
 def ink(w, strings):
@@ -101,6 +122,7 @@ def table():
         'edge': mod.EDGE, 'gap_most': mod.GAP_MOST, 'rule_most': mod.RULE_MOST, 'shown_part': int(third.group(1)),
         'give': list(mod.GAP_GIVE), 'share': [s.strip().strip("'\"") for s in share.group(1).split(',') if s.strip()],
         'ink': ink(w, strings),
+        'found': found(mod),
         'shapes': out,
     }
 

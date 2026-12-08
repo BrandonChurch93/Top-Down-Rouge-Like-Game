@@ -43,8 +43,18 @@ type Room = Pick<LayoutFile, 'shape' | 'text_scale'>;
 interface Figures { gap: number; pip: number; pad: number; tap: number; head: number; most: number[]; as_rows: boolean; px: number }
 /** What the planning's library reads a line's ink with (pipeline/compose/panel_rules.py `ink`). */
 interface Ink { parts: number; pixel: number; pixel_over: number; rise: number; fall: number; signs: Record<string, Record<string, number[] | undefined> | undefined>; layers: Record<string, number[] | undefined> }
-const RULES = table as unknown as { ink: Ink; edge: number; gap_most: number; rule_most: number; shown_part: number; give: string[]; share: string[]; shapes: Record<string, Record<string, Figures | undefined> | undefined> };
+/** What the planning's module lays a revealed weapon with (pipeline/compose/panel_rules.py `found`): its `badge()` and `_found()`. */
+export interface FoundRules { plate: string; share: number; fit: string; more: number }
+const RULES = table as unknown as { found: FoundRules; ink: Ink; edge: number; gap_most: number; rule_most: number; shown_part: number; give: string[]; share: string[]; shapes: Record<string, Record<string, Figures | undefined> | undefined> };
 const INK = RULES.ink;
+/**
+ * THE FOUND WEAPON ONCE REVEALED (game-plan/LEAD-RULINGS.md l.541, LR418), as the planning's module lays it: the
+ * plate of the weapon's own picture, the picture's share of the plate and how it lies in it, and the room the
+ * module adds to the widest line of the named row before it sets the badge (the made table's `found`).
+ */
+export const FOUND_RULES: Readonly<FoundRules> = RULES.found;
+/** The small pad of a file's shape at its Text size: what stands between the found row's badge and its words (the module's `S.pad_s`). Null where the table holds no such file. */
+export const smallPad = (file: Room): number | null => RULES.shapes[file.shape]?.[String(file.text_scale)]?.pad ?? null;
 const STYLES = (styles as unknown as { styles: Record<string, { weight?: number } | undefined> }).styles;
 
 const [Y, H] = [1, 3] as const;
@@ -75,7 +85,7 @@ const moved = (el: Boxed, to: number): void => { el.box = el.box.map((n, i) => (
 const downHalf = (n: number): number => Math.floor(n * HALF + HAIR) / HALF;
 const upHalf = (n: number): number => Math.ceil(n * HALF - HAIR) / HALF;
 /** To the nearest half unit, a tie to the even one: as the planning's tool sets a box (its `r05`). */
-function nearHalf(n: number): number {
+export function nearHalf(n: number): number {
   const twice = n * HALF;
   const low = Math.floor(twice);
   const part = twice - low;

@@ -10,16 +10,18 @@ import { landRuleNameKey, levels, planTable, rosters, settingNumber, strings, vi
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
-import { LINE_HEIGHT, growOwnWords, needOf } from '../own-words';
+import { composedPicture } from '../item-art';
+import { linesTold } from '../line-break';
+import { LINE_HEIGHT, growOwnWords, needOf, saidBy, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
-import { words } from '../words';
+import { nameOf, words } from '../words';
 import { fightName } from './boss_warning';
 import type { Step } from '../road';
 import type { Kept } from './g2/account';
 import { LANDS_KEPT, clearsOf, levelName, openLevel } from './g2/account';
 import { OPENS } from './g2/deeds';
 import findBadges from './g2/find-badges.json';
-import { panelRules } from './g2/level-panel';
+import { FOUND_RULES, nearHalf, panelRules, smallPad } from './g2/level-panel';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 
@@ -123,6 +125,42 @@ function findBadge(level: string): string | undefined {
 /** A seal's find badge: a badge of a seal that bears an icon of the table (a lord's badge bears none). */
 const isFindBadge = (el: LayoutElement): boolean => / badge$/.test(el.name) && el.icon !== undefined && FIND_ICONS.has(el.icon);
 
+/** The words of the found weapon's row once the weapon is revealed (game-plan/GAME-PLAN-text.md l.431), and their blank. */
+const FOUND_NAMED = 'menu.land.found_named';
+const FOUND_BLANK = 'weapon';
+/**
+ * The found weapon of a level where the account has revealed it, else undefined (game-plan/LEAD-RULINGS.md
+ * l.541, LR418: "Once the weapon of a level is revealed, the dark shape on that level's seal becomes the
+ * weapon's own icon and stays, bought or not"). Which level finds which weapon is the rules' schedule; what is
+ * revealed is the view's fact (`LandView.revealed`), whatever the level's state. Bought or not: the view holds
+ * no word of what is bought, and nothing here asks.
+ */
+function revealedOn(level: string, revealed: readonly string[]): string | undefined {
+  const lent = REVEAL_SCHEDULE.find((r) => r.level === level);
+  return lent !== undefined && revealed.includes(lent.weapon) ? lent.weapon : undefined;
+}
+/**
+ * A FIND BADGE WITH THE WEAPON'S OWN ICON (LR418). No carried file holds one (the planning's moment of a
+ * revealed weapon was never drawn), so the badge is laid as the planning's own module lays it
+ * (research/round7/compose/screens/land_view.py `badge`: "its dark shape until the weapon is revealed, M41;
+ * then its own picture on the kit's gold plate"): the dark shape is taken off, the badge becomes the kit's
+ * plate where the shape stood, as large, and the weapon's own picture lies whole in its middle at the module's
+ * share of the plate. The plate's name, the share and the fit are the made table's (./g2/level-panel.json
+ * `found`, by pipeline/compose/panel_rules.py). PICK (LR418 says "the weapon's own icon", not on what): the
+ * module's plate. To undo: leave `part` off the badge here.
+ */
+function ownIcon(badge: LayoutElement, weapon: string): void {
+  if (badge.box === undefined) return;
+  const [x, y, w, h] = badge.box as [number, number, number, number];
+  const side = nearHalf(h * FOUND_RULES.share);
+  delete badge.icon;
+  delete badge.icon_h;
+  // The plate is round: as wide as the shape was high, about the shape's own middle.
+  badge.box = [x + (w - h) / 2, y, h, h];
+  badge.part = FOUND_RULES.plate;
+  badge.children = [{ name: `found weapon (${weapon})`, box: [(h - side) / 2, (h - side) / 2, side, side], picture: composedPicture(weapon), fit: FOUND_RULES.fit }];
+}
+
 type Loose = LayoutElement & Record<string, unknown>;
 const sealNo = (el: LayoutElement): number | null => { const m = el.name.match(/^seal (\d+)$/); return m ? Number(m[1]) : null; };
 const centre = (el: LayoutElement): [number, number] => [el.box![0]! + el.box![2]! / 2, el.box![1]! + el.box![3]! / 2];
@@ -146,9 +184,10 @@ function about(el: LayoutElement, to: LayoutElement): LayoutElement['box'] {
  * each seal takes the look of a sample seal of its state (cleared before the frontier, current on it, locked
  * past it), keeping its own place, number and badge; the ring goes to the selected seal and the knight to
  * the frontier; the way is travelled up to the frontier; a locked seal lies under a fog patch. A seal bears
- * the find badge `badgeAt` gives its level, and none where it gives none.
+ * the find badge `badgeAt` gives its level, and none where it gives none; where `shownAt` gives the level a
+ * weapon (one the account has revealed), the badge bears that weapon's own icon (`ownIcon`, LR418).
  */
-function bindLane(elements: LayoutElement[], selected: number, frontier: number, badgeAt: (level: number) => string | undefined): void {
+function bindLane(elements: LayoutElement[], selected: number, frontier: number, badgeAt: (level: number) => string | undefined, shownAt: (level: number) => string | undefined = () => undefined): void {
   const seals = new Map<number, LayoutElement>();
   for (const el of elements) { const n = sealNo(el); if (n !== null) seals.set(n, el); }
   const sample = new Map<string, { n: number; el: LayoutElement }>();
@@ -182,6 +221,8 @@ function bindLane(elements: LayoutElement[], selected: number, frontier: number,
       }
       badge.name = `seal ${n} badge`;
       badge.icon = icon;
+      const shown = shownAt(n);
+      if (shown !== undefined) ownIcon(badge, shown);
       seal.children = [...rest, badge];
     }
   }
@@ -243,7 +284,7 @@ function bindLane(elements: LayoutElement[], selected: number, frontier: number,
 }
 
 /** Lay a level of the data over a copy of a file of the Land view: the wallet as written, the panel of the level, the lane with the level to win next. */
-function lay(elements: LayoutElement[], level: LevelData, wallet: string, frontier: number): void {
+function lay(elements: LayoutElement[], level: LevelData, wallet: string, frontier: number, revealed: readonly string[] = []): void {
   const land = levels.find((l) => l.number === level.land);
   if (land !== undefined) setVars(elements, 'menu.map.land_name', { land_caps: land.name.toUpperCase() });
   setText(named(elements, 'wallet'), wallet);
@@ -278,12 +319,20 @@ function lay(elements: LayoutElement[], level: LevelData, wallet: string, fronti
   // other; its badge is the badge the lane lays on that level's seal (l.430 "with the seal's badge"; the lead's
   // word of Dec 8, 2026, 4:39 AM MT: "YES, and it is the plans own word"): the find badge of the level, which
   // `bindLane` lays on the seal. The files compose one badge on the row, their sample level's.
+  // ONCE THE WEAPON IS REVEALED (game-plan/LEAD-RULINGS.md l.541, LR418: "In the Level Panel
+  // `menu.land.found_hint` gives way to `Found here: {weapon}`"; GAME-PLAN-text.md l.431): the row says the
+  // named words with the weapon's shown name, and its badge is the seal's still: the weapon's own icon.
   const holds = REVEAL_SCHEDULE.some((r) => r.level === level.id);
   const badge = findBadge(level.id);
+  const shown = revealedOn(level.id, revealed);
   for (const el of each(elements)) {
     if (!inFound(el)) continue;
     if (!holds) el.hidden = true;
-    else if (isFoundBadge(el) && el.icon !== undefined && badge !== undefined) el.icon = badge;
+    else if (isFoundBadge(el)) {
+      if (el.icon !== undefined && badge !== undefined) el.icon = badge;
+      if (shown !== undefined) ownIcon(el, shown);
+    }
+    else if (shown !== undefined) { el.text_key = FOUND_NAMED; el.vars = { [FOUND_BLANK]: nameOf(shown) }; }
   }
 
   // The bosses, in the level's order, each with the wave clock of its warning; a row the level does not fill is left out.
@@ -297,7 +346,7 @@ function lay(elements: LayoutElement[], level: LevelData, wallet: string, fronti
   }
   setVars(elements, 'menu.land.length', { clock: clockText(level.lengthS * stepHz()) });
   setVars(elements, 'menu.land.first_clear_value', { amount: count(firstClearReward(level)) });
-  bindLane(elements, level.level, frontier, (n) => (land?.code === undefined ? undefined : findBadge(levelName(land.code, n))));
+  bindLane(elements, level.level, frontier, (n) => (land?.code === undefined ? undefined : findBadge(levelName(land.code, n))), (n) => (land?.code === undefined ? undefined : revealedOn(levelName(land.code, n), revealed)));
 }
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
@@ -323,7 +372,7 @@ export interface LandView {
    * Dec 8, 2026, 8:57 AM MT: "the fact whether a found weapon is revealed ... handed to the Land view"), for
    * the seal's icon of LR418 (game-plan/LEAD-RULINGS.md l.541) and the row `menu.land.found_named`
    * (game-plan/GAME-PLAN-text.md l.431). The fact alone: which level finds which weapon is the rules'
-   * (src/sim/cards `REVEAL_SCHEDULE`), and this file binds nothing to it yet.
+   * (src/sim/cards `REVEAL_SCHEDULE`); `lay` binds the seal's icon and the row to it (`revealedOn`).
    * PICK (LEAD-RULINGS.md l.541 says what the seal shows, not how the view names it): the key stands only
    * where the account has revealed a weapon; not named, none, as `Kept.revealed` itself. A view of an account
    * with none revealed is so the view it was. Read by `revealedIn`. Undone by naming the key always.
@@ -375,7 +424,7 @@ export const START = 'menu.land.start';
 
 /** Lay a view over a copy of a file of the Land view. */
 export function show(elements: LayoutElement[], view: LandView): void {
-  lay(elements, buildData().level(levelName(view.land, view.level) as LevelData['id']), count(view.gold), frontierOf(view));
+  lay(elements, buildData().level(levelName(view.land, view.level) as LevelData['id']), count(view.gold), frontierOf(view), revealedIn(view));
 }
 
 /** The pane of the level panel's rows (a `clip: "y"` box of the file: it scrolls by its `content_h`). */
@@ -448,6 +497,37 @@ function closeBlock(pane: LayoutElement, of: (el: LayoutElement) => boolean): vo
 }
 
 /**
+ * THE NAMED ROW LAID TO ITS OWN WORDS (LR418). The files compose the row for the hint; `Found here: {weapon}`
+ * is another length for each weapon, so the row is laid as the planning's module lays it (land_view.py
+ * `_found`: "The badge and the words stand centred together"): the line takes the lines of its own words as
+ * the record's tool breaks them and the row is as high as they are or as its badge, whichever is more; the
+ * badge stands in the row's middle directly before the widest line drawn (the module's small pad between; the
+ * room it adds to that line is the made table's), never left of where the row begins; what stands under the
+ * row moves by what the row grew or closed. Only the named row: the hint's row is the file's own. Nothing is
+ * measured until the table of widths has come.
+ */
+function ownFound(pane: LayoutElement, file: BindContext['file']): void {
+  const line = kids(pane).find((k) => k.name === 'found weapon line');
+  const badge = kids(pane).find(isFoundBadge);
+  const pad = smallPad(file);
+  if (line?.box === undefined || badge?.box === undefined || line.hidden === true || line.text_key !== FOUND_NAMED || pad === null) return;
+  const said = saidBy(line);
+  const need = needOf(line, file, said);
+  if (need === null) return;
+  const [x, top, wide, was] = line.box as [number, number, number, number];
+  const side = badge.box[3]!;
+  const tall = Math.max(side, rowTall(need.lines * lineOf(line, file)));
+  const widest = Math.max(...(linesTold(line, file, said) ?? [said]).map((one) => wordWidth(line, file, one) ?? wide));
+  const room = Math.min(wide, Math.ceil(widest) + FOUND_RULES.more);
+  if (need.lines > 1) line.lines = need.lines; else delete line.lines;
+  // What stands under the row is told by the row's foot as the file laid it, before the row is laid anew.
+  const foot = Math.max(top + was, footOf(badge));
+  line.box = [x, top, wide, tall];
+  badge.box = [Math.max(x - side - pad, nearHalf(x + wide / 2 - room / 2 - pad - side)), nearHalf(top + tall / 2 - side / 2), side, side];
+  if (tall !== was) moveAfter(pane, null, foot, tall - was);
+}
+
+/**
  * A boss row is as high as its own name (the files' note P2C-72 (a)): the lines its words take in the row's
  * width and the room the file gives a row over them; a row the level does not fill takes no room, its clock's
  * line neither. What stands after a row moves by what the row grew or closed; a clock beside its name stays at
@@ -478,7 +558,7 @@ function ownRows(pane: LayoutElement, file: BindContext['file'], spare: number |
  * - The featured event takes the lines of its own words (the file marks it `own_words`; src/ui/own-words.ts:
  *   what stands under it moves down). The land rule's event with its rule's name is longer than the event the
  *   files were composed for (the mapper's row O1867). It only grows.
- * - `closeBlock` of the event and of the found weapon's row, `ownRows` above.
+ * - `closeBlock` of the event and of the found weapon's row, `ownFound` of the named row, `ownRows` above.
  * - THE WINDOW AND THE PANEL BY THE PLAN'S OWN RULES on the rows so laid (./g2/level-panel.ts `panelRules`; the
  *   lead's order of Dec 8, 2026, 10:03 AM MT, LR502 (4)): the upright phone's panel as high as its rows, the
  *   edges and the rule rows give, the spare is shared at the rules, and where the rows scroll the window rests
@@ -494,6 +574,7 @@ function ownPane(elements: LayoutElement[], file: BindContext['file'], spare: nu
   // From the foot up: a block is closed while what stands over it is still where the file composed it.
   closeBlock(pane, inEvent);
   closeBlock(pane, inFound);
+  ownFound(pane, file);
   ownRows(pane, file, spare);
   // The window and the panel by the plan's own rules on the rows as laid (./g2/level-panel.ts; LR502 (4)).
   if (spare !== null) panelRules(elements, file);
