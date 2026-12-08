@@ -2,6 +2,14 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## Dec 7, 2026, 10:20 PM MT: the mend c02e349c TAKEN; one row asked of my list by the marks' painter, answered
+
+- STATED (the lead's mail of 7:46 PM MT): c02e349c8e52b57b1e845b59bf9e82f2b910927b TAKEN for the round after, in the place of 906f729f; my two picks ride as working picks until he rules them; tests/tools/parts-screens.test.ts stays his at the laying.
+- THE MARKS' PAINTER (Q6), 10:18 PM MT, asks one row in tests/sim/cards/outside-rides.list.ts for src/world/marks/dev/status-lay.ts (his tip b36c20ed17, in no round), sets ['boss']. READ: tests/sim/cards/outside-rides.test.ts l.159 and l.168 hold a row against the walk both ways, so the row over main alone is red and his rev without the row is red (the second MEASURED by him, not by me). READ through gh api, no fetch: his file's l.88 `state.boss = fight;`. NOT RUN by me: the test on his tip.
+- MY PICK, asked of the lead 10:19 PM MT: the pen of that list lent to him for that one row in the sha that holds his rev, handed through the lead. Waits on the lead's yes.
+- The second screens helper's row (the chest summary's parchment; pipeline/compose/moments and the carried layouts): no file of mine; I mend nothing there (said to him).
+- OPEN as before: (c) on the second screens helper's head; (a) on O1865.
+
 ## Dec 7, 2026, 7:40 PM MT: THE MEND of the show's schedule (Flashing turned on in mid show), hand-in c02e349c8e52b57b1e845b59bf9e82f2b910927b
 
 - HAND-IN: c02e349c8e52b57b1e845b59bf9e82f2b910927b on origin agent/signs-a-flash-mend, ONE commit over 906f729fbb16ecadb27f7c49af220990c8dd8ae7 (the head the lead named, 7:14 PM MT). Mailed to the lead 7:39 PM MT.
