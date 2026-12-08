@@ -241,6 +241,8 @@ export interface Asked {
   // `marks` alone: 'none', the same bodies with no word; `pack` is not read (the bodies always stand, free).
   // Read by the page and not the state (dev/status-hand.ts): the rows of the five status marks are laid by
   // hand over each body; the scene lists none.
+  /** Of the lay `status` alone, read by the page (dev/status-hand.ts): `shaded`, the rows in the offer's way (dev/status-shaded.ts); left out, as built. */
+  statusWay?: 'shaded';
   /** Of the lay `edge` alone (dev/edge-lay.ts): false, no cut of the Greatsword is laid over the mark; left out, one is. */
   cut?: boolean;
   /** Of the lay `edge` alone (dev/edge-lay.ts): so many elite hounds more on the mark's outline, each with his health mark; left out, none. */
@@ -266,6 +268,8 @@ export interface Asked {
    */
   closing?: boolean;
   closingWay?: 'down' | 'up' | 'across' | 'side';
+  /** Of the lay `edge` alone (dev/edge-lay.ts, LANE_END_LAY): a lane's end in place of the disk, round (a Bolt line's footprint) or square with round corners; the hound, the crowd and the walkers stand and walk as on the disk. */
+  laneEnd?: 'round' | 'square';
   /**
    * Of the lay `sweep`, a card with no disk alone, for the measure of a step's time (dev/sweep-cost.mjs) and
    * no picture of the game: the cone is laid this many times about one apex, each a quarter turn on from the
@@ -616,7 +620,7 @@ export function packState(asked: Asked, aspect: number): PackState {
     const mid = asked.place ?? { x: 0, y: 0 };
     state.view.x = mid.x;
     state.view.y = mid.y;
-    const laid = layEdge(state, mid, tick, (x, y, elite) => placeHound(state, x, y, elite ? 'elite' : 'regular'), { marks: asked.marks !== 'none', cut: asked.cut !== false, since: Math.max(0, Math.round(asked.step ?? 0)), crowd: asked.crowd, ...(asked.walk !== undefined ? { walk: asked.walk } : {}), ...(asked.closing === true ? { closing: true, ...(asked.closingWay !== undefined ? { closingWay: asked.closingWay } : {}) } : {}), ...(asked.worst !== undefined ? { worst: asked.worst, over: asked.over === true, elite: asked.elite === true } : {}) });
+    const laid = layEdge(state, mid, tick, (x, y, elite) => placeHound(state, x, y, elite ? 'elite' : 'regular'), { marks: asked.marks !== 'none', cut: asked.cut !== false, since: Math.max(0, Math.round(asked.step ?? 0)), crowd: asked.crowd, ...(asked.walk !== undefined ? { walk: asked.walk } : {}), ...(asked.laneEnd === 'round' || asked.laneEnd === 'square' ? { lane: asked.laneEnd } : {}), ...(asked.closing === true ? { closing: true, ...(asked.closingWay !== undefined ? { closingWay: asked.closingWay } : {}) } : {}), ...(asked.worst !== undefined ? { worst: asked.worst, over: asked.over === true, elite: asked.elite === true } : {}) });
     // The knight's feet, the hound's, then the disk's middle: the sheet reads the picture there.
     return { state, tick: tick + (asked.closing === true ? Math.round(asked.walk ?? 0) : Math.max(0, Math.round(asked.walk ?? 0))), at: [mid, laid.maker, laid.middle, ...laid.crowd] };
   } else if (asked.lay === 'status') {

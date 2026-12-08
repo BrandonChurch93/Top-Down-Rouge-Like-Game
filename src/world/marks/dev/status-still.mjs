@@ -1,10 +1,12 @@
 // The stills of the five status marks over foes, from the marks' dev page of a pack (dev/pack.html, the lay
 // `status`: dev/status-lay.ts and dev/status-hand.ts; work/OWED.md O1755):
-//   node src/world/marks/dev/status-still.mjs --windows wide,phoneUpright --floors LA1.1
+//   node src/world/marks/dev/status-still.mjs --windows wide,phoneUpright --floors LA1.1 [--shaded]
 // For each floor (a level's id) and window two stills of the same bodies on the same tick, HELD (the page's
 // `still`: the player's Screen shake handed as none), as <floor>-<window>-<shot>.png:
 //   bare          the bodies with no word: the picture as the game draws them today
 //   marks         each body with the rules' word of what it shows, written by hand, and its row laid by hand
+//   shaded        with --shaded alone: as `marks`, the rows in the offer's way (dev/status-shaded.ts: a second
+//                 tone, a shade and a light; dev alone)
 // HAND-SET, every one: no weapon struck and no status runs; the scene lists no such mark. The page is served
 // by the pinned Vite from the source, with no build: nothing here is in dist/. The PNGs go to
 // out/work/marks/status/ (git ignores it), with FACTS.json beside them: for each still the window, the
@@ -25,6 +27,7 @@ const floors = (typeof a.floors === 'string' ? a.floors.split(',') : ['LA1.1']).
   if (!m) { console.error(`status still: "${id}" is no level id (as in LA1.1)`); process.exit(1); }
   return { id, land: m[1], level: Number(m[2]) };
 });
+const SHOTS = a.shaded === true || a.shaded === 'true' ? ['bare', 'marks', 'shaded'] : ['bare', 'marks'];
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/status';
 const PAGE = '/src/world/marks/dev/pack.html';
 
@@ -63,9 +66,9 @@ try {
     if (!world.shared || !world.land) throw new Error(`the packs do not stand (shared ${world.shared}, la1 ${world.land}): ${world.faults.join(' | ')}`);
     const lay = await page.evaluate(() => window.packDev.statusLay());
     for (const floor of floors) {
-      for (const shot of ['bare', 'marks']) {
+      for (const shot of SHOTS) {
         const before = await page.evaluate(() => window.packDev.statusHanded());
-        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'marks' ? 'live' : 'none', still: true };
+        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(shot === 'shaded' ? { statusWay: 'shaded' } : {}) };
         const loaded = await page.evaluate((q) => window.packDev.load(q), asked);
         const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
         const file = `${OUT}/${floor.id}-${name}-${shot}.png`;

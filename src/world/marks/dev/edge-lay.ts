@@ -24,6 +24,7 @@ import { enemyCardNumber } from '../../../data/enemy-card-measures';
 import { addHazard } from '../../../sim/contract/index';
 import type { Enemy, State, Vec } from '../../../sim/contract/index';
 import { paintNumbers } from '../numbers';
+import { laneCardOf } from './lane-lay';
 
 /**
  * The lay's own, no number of the game: the disk's radius in L; how far up the knight's picture the outline
@@ -38,6 +39,19 @@ export const EDGE_LAY = { radius: 1.3, up: 0.3, makerTurn: 0.16, liveFor: 12, on
 // of EVERY body laid in the picture and of every health mark"): `crowd` more hounds, elite ones (an elite
 // wears a health mark), stand on the same outline, the first `crowdFrom` of a turn beyond the maker and each
 // `crowdStep` on, at most `crowdMost` (the outline holds no more beside the knight). The lay's own.
+
+// A LANE'S ROUND END (the row of MARKS 121 and 122: "a still of a body on a lane's round end before and
+// after"): with `lane`, no disk: a lane as broad as the Pack Flanker's Cut-in (its card's breadth, read by
+// name: dev/lane-lay.ts, laneCardOf; painted grown by the plan's outset, as every mark is), from middle to
+// middle of its ends `laneLong` of that breadth long, lies level with the screen, its right end's middle
+// where the disk's would be: that end's outline runs through the knight's picture, the hound that made it stands on it and the walkers walk in over it,
+// each on his own radius of the end, as on the disk. `round`: the hazard says the footprint of a Bolt line
+// (paint.ts, ROUND_SHAPE: the one footprint whose lane is round at both ends); `square`: it says none, so
+// its ends are square and its four corners round (paint.ts, laneCard). Laid LIVE: it is NOT the Cut-in's
+// own mark (that one is printed with chevrons and a front), nobody charges and no bolt flies. HAND-SET,
+// every part. The lay's own.
+export const LANE_END_LAY = { laneLong: 4, footprint: 'boltLine' } as const;
+export type LaneEnd = 'round' | 'square';
 
 const DEG = Math.PI / 180;
 const TURN = Math.PI * 2;
@@ -185,12 +199,14 @@ export interface EdgeLaid { middle: Vec; maker: Vec; outline: number; cut: { rad
  * the hound at a place and gives him back. `cut` false: no weapon's look (the lines lie on themselves).
  * `since`: how many ticks of the cut's own time are run at the still.
  */
-export function layEdge(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, ask: { marks: boolean; cut: boolean; since: number; crowd?: number; walk?: number; worst?: number; over?: boolean; elite?: boolean; closing?: boolean; closingWay?: ClosingWay }): EdgeLaid {
+export function layEdge(state: State, place: Vec, tick: number, body: (x: number, y: number, elite?: boolean) => Enemy, ask: { marks: boolean; cut: boolean; since: number; crowd?: number; walk?: number; worst?: number; over?: boolean; elite?: boolean; closing?: boolean; closingWay?: ClosingWay; lane?: LaneEnd }): EdgeLaid {
   if (ask.closing === true) return layClosing(state, place, tick, body, Math.round(ask.walk ?? 0), ask.cut, ask.since, ask.closingWay ?? 'down');
   if (ask.worst !== undefined) return layWorst(state, place, tick, body, Math.max(0, Math.round(ask.worst)), ask.over === true, ask.elite === true);
   state.rider.pos = { ...place };
   state.rider.prev = { ...place };
-  const outline = EDGE_LAY.radius + paintNumbers().outsetL;
+  // The radius of the disk, or of the lane (half the Cut-in's breadth).
+  const radius0 = ask.lane !== undefined ? laneCardOf('charge').wideL / 2 : EDGE_LAY.radius;
+  const outline = radius0 + paintNumbers().outsetL;
   // The disk's middle: left of the knight by the outline's radius, the outline through his picture.
   const middle = { x: place.x - outline, y: place.y - EDGE_LAY.up };
   const a = -EDGE_LAY.makerTurn * TURN;
@@ -204,9 +220,12 @@ export function layEdge(state: State, place: Vec, tick: number, body: (x: number
     crowd.push(at);
   }
   if (ask.marks) {
+    const lane = ask.lane === undefined ? null : { kind: 'capsule', x0: middle.x - radius0 * 2 * LANE_END_LAY.laneLong, y0: middle.y, x1: middle.x, y1: middle.y, r: radius0 } as const;
     addHazard(state, {
       ownerId: hound.id, owner: 'enemies', attack: 'edge lay disk', class: 'Hit', phase: 'live',
-      shape: { kind: 'circle', x: middle.x, y: middle.y, r: EDGE_LAY.radius }, liveAt: tick - EDGE_LAY.liveFor, endAt: tick + EDGE_LAY.on, once: false, own: {},
+      shape: lane ?? { kind: 'circle', x: middle.x, y: middle.y, r: EDGE_LAY.radius },
+      liveAt: tick - EDGE_LAY.liveFor, endAt: tick + EDGE_LAY.on, once: false, own: {},
+      ...(lane !== null && ask.lane === 'round' ? { mark: { kind: LANE_END_LAY.footprint, shape: lane, from: tick - EDGE_LAY.liveFor } } : {}),
     });
   }
   // The walkers: each on his own radius of the disk, inward, crossing the outline at the middle of the walk.

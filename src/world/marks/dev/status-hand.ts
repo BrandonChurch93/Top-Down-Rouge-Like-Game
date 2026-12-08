@@ -24,8 +24,13 @@ import type { State } from '../../../sim/contract/index';
 import { ANY, lookFor, register } from '../../index';
 import { healthTopL } from '../field';
 import { STATUS_MARK, layStatusRow, statusMarkSizeL, statusRowFoot, statusRowOf } from '../status';
+import { layShadedRow } from './status-shaded';
 
 let state: State | null = null;
+/** The way the rows are laid: as built (status.ts), or the offer with a shade and a light (dev/status-shaded.ts), asked by name. */
+export type StatusWay = 'built' | 'shaded';
+let way: StatusWay = 'built';
+const layRow = (sink: WorldSink, shown: readonly string[], x: number, foot: number, size: number): number => (way === 'shaded' ? layShadedRow(sink, shown, x, foot, size) : layStatusRow(sink, shown, x, foot, size));
 let rows = 0;
 let marks = 0;
 const about = new Map<WorldPainter, WorldPainter>();
@@ -52,7 +57,7 @@ function aboutBody(painter: WorldPainter): WorldPainter {
       const body = state.enemies.find((e) => e.id === it.id);
       if (!body || !body.shown || statusRowOf(body.shown).length === 0 || wearsMark(state, body.id, body.form)) return;
       const size = statusMarkSizeL(sink);
-      count(layStatusRow(sink, body.shown, it.x, statusRowFoot(sink, it.id, it.y, it.size, size), size));
+      count(layRow(sink, body.shown, it.x, statusRowFoot(sink, it.id, it.y, it.size, size), size));
     } catch { /* a row that cannot be laid is left out: the picture stands */ }
   };
   // The seam's own word of a painter (src/contracts/world.ts, WorldPainter.dimInMark) is kept.
@@ -71,13 +76,14 @@ const overHealth: WorldPainter = (it, sink) => {
     const body = state.enemies.find((e) => e.id === it.id);
     if (!body || !body.shown || statusRowOf(body.shown).length === 0) return;
     const size = statusMarkSizeL(sink);
-    count(layStatusRow(sink, body.shown, it.x, it.y - healthTopL(it.size) - size * STATUS_MARK.gap, size));
+    count(layRow(sink, body.shown, it.x, it.y - healthTopL(it.size) - size * STATUS_MARK.gap, size));
   } catch { /* a row that cannot be laid is left out: the picture stands */ }
 };
 
 /** From now on lay the rows of this state's bodies (`null`: the game as built). To be called once the door was. */
-export function statusOver(of: State | null): void {
+export function statusOver(of: State | null, as: StatusWay = 'built'): void {
   state = of;
+  way = as;
   if (of === null) return;
   for (const e of of.enemies) {
     const look = bodyLook(e.body).id;
