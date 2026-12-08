@@ -21,6 +21,8 @@ const { browser } = await launch({});
 let bad = 0;
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`page-check: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
 const out = at('out', 'work', 'screens');
+/** The two settings of the danger marks, by the plan's names (game-plan/GAME-PLAN-settings.md, the master table). */
+const MARK_SETTINGS = ['danger_mark_palette', 'highlight_enemy_attacks'];
 // The packs of the painted world the built site holds (a folder of dist/assets with a pack.json); none: stand-ins.
 const packsAt = at('dist', 'assets');
 const packs = existsSync(packsAt) ? readdirSync(packsAt).filter((d) => existsSync(`${packsAt}/${d}/pack.json`)) : [];
@@ -150,7 +152,12 @@ try {
       }
       return rows;
     });
-    say(doors.length > 0 && doors.every((d) => d.values > 1 && d.seen.length === d.values), `${name}: the five display doors, each with a row of more values than one: ${JSON.stringify(doors.map((d) => [d.setting, d.member, d.values]))}`);
+    say(doors.length > 0 && doors.every((d) => d.values > 1 && d.seen.length === d.values), `${name}: the five display doors and the two of the danger marks, each with a row of more values than one: ${JSON.stringify(doors.map((d) => [d.setting, d.member, d.values]))}`);
+    // THE TWO OF THE DANGER MARKS (the lead's row of Dec 7, 2026, 12:28 AM MT: "the players danger_mark_palette and
+    // highlight_enemy_attacks reach no door to the scene"): they are among the doors, and the level's own scene,
+    // which has both members, took the stored word of each before the first picture.
+    const marks = MARK_SETTINGS.map((setting) => doors.find((d) => d.setting === setting) ?? null);
+    say(marks.every((d) => d !== null && d.atBoot !== null && d.atBoot === d.stored), `${name}: the scene took the player's ${MARK_SETTINGS.join(' and ')} at boot: ${JSON.stringify(marks.map((d) => d && [d.setting, d.member, d.atBoot, d.stored]))}`);
     for (const door of doors) {
       const told = door.atBoot === door.stored && door.seen.every(([, stored, got]) => got === stored) && new Set(door.seen.map(([, , got]) => got)).size === door.seen.length;
       const bare = door.atBoot === null && door.seen.every(([, , got]) => got === null);

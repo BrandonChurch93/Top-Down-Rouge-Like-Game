@@ -1,0 +1,57 @@
+{
+ "title": "The true wing with the dark edge and a shade, LOOK 2: {window} at the closer start ({px} px a L), {which} floor of land 1 ({floor})",
+ "pageIntro": [
+  "Nothing cut, nothing wired. Each cell: true size at the left, the same still at 300 percent beside it. Facing left is the rig mirrored whole about his place. The words, what was measured and the faults are on the page of words."
+ ],
+ "wordsTitle": "The true wing with the rig's dark edge and a shade, LOOK 2: the words of the four pages and of the film",
+ "intro": [
+  "WORKING PICTURES, not approved, bound in no row. A LOOK: nothing is cut and nothing is wired; the wings are layers laid by a script (assets-src/mount-destrier/wing-edge-look.py) over the painter's own lay of the rig, not by the game. The order: the lead's ruling of Dec 6, 2026, 11:45 PM MT, on the first sheet (4632f9c2): the dark edge and a shade; folded, opening, spread, both ways, true size and 300 percent, the palest and the darkest floor; the near wing clear of the horse's jaw at the gallop by its root marks; one film of the beat at the gallop at true speed.",
+  "NO NEW TAKE. The two takes of the first sheet serve (original/t1_wing.png, original/t2_wing.png). What the script lays on them, each a PICK for the look: the take's soft glow cut away at its paint; the rig's dark line round each wing ({dark}, {edgeL} wide, half of it inside the wing's contour: {edgePxWide} px on the wide screen, {edgePxPhone} px on the upright phone); a shade of the wing's own form, up to {form} percent toward a warm brown at its lower feathers; under the near wing a soft shade of its shape on the horse alone, {castDownL} L down, at {castShare} percent; the far wing dimmed whole by up to {far} percent, as a thing on the far side. The spread of stage 2 is drawn at {spreadShare} percent of the take, which is kept whole for stage 3 (the lead's yes to pick 1).",
+  "THE ROOT MARKS. A wing rides the horse's withers of src/world/rider/rig.json on every key, so one mark serves the six keys of the gallop and one the halt; {markedKeys} of the horse's {horseKeys} keys are served here (not the second key of the halt, not the two of the rear). At the gallop the near wing's root stands lower and further back than on the first sheet and the wing is turned 20 degrees down, so that it lies down the shoulder and the forearm and off the head.",
+  "THE FILM (not committed; with the mail): {filmSeconds} s at {filmFps} pictures a second, {filmSize}, the wide screen at true size and at 300 percent on the palest and the darkest floor. One whole period of the sweep, the plan's {filmEvery} s (game-plan/SOUND.md, row X023), with the beat from {filmBegins} s for the cue's own {filmBeat} s: opening, spread, opening over a quarter, a half and a quarter of it (my pick; no line of the plan times the picture). The gallop steps its keys at {filmRate} a second with the mane, the tail and the cape as src/world/rider/index.ts steps them. {filmFolded} pictures folded, {filmOpening} opening, {filmSpread} spread. STATED: laid by the script, not by the game; the floor does not run under him."
+ ],
+ "states": {
+  "folded": "FOLDED (stage 2 at rest)",
+  "opening": "OPENING (key 1 of the beat)",
+  "spread": "SPREAD (key 2, the top of the beat)"
+ },
+ "foot": [
+  [
+   "MEASURED by the script on the layers of these stills, both windows (proof/wing-edge-look.json)",
+   [
+    "CLEAR OF THE HORSE'S HEAD AT THE GALLOP: on all {gallopKeys} keys, folded, opening and spread, {onHead} pixels of the near wing lie on the head (the horse's own paint within {headHalf} L of the line from its poll to its muzzle; that width is told by eye, STATED). The least room between the wing's paint and the head is {headGapLeast} L, the most {headGapMost} L. The script stops if a pixel lies on it; the film's {filmPoses} poses are held to the same.",
+    "CLEAR OF THE RIDER: the wing changes {riderChanged} pixels where the rider lets nothing through. Behind the rider lie at most {nearBehind} percent of the near wing's paint and {farBehind} percent of the far wing's.",
+    "CLEAR OF THE HEALTH MARK: {onMark} pixels of a wing or of the ring lie on it.",
+    "THE FAR WING ENDS BEFORE THE LANCE'S POINT by at least {lanceGapLeast} L (the lance's point of rig.json; the gold head itself is not marked, so how far before the gold it ends is told by eye on the stills).",
+    "THE STAGES APART: the near wing's paint covers {foldedArea} square L folded, {openingArea} opening, {spreadArea} spread at stage 2."
+   ]
+  ],
+  [
+   "THE LEAD'S FOUR FAULTS OF THE FIRST SHEET, as I read them on this one at true size",
+   [
+    "The folded wing read as a pale cloth on the chest: with the dark line and the shade it reads as a small feathered thing at the shoulder; whether a fresh eye says wing or saddle-flap at true size I cannot settle alone. At the gallop it now hangs down the forearm, where it reads more as a wing than on the chest.",
+    "The opening read as a fringe: the dark line closes its outline and the shade parts its two rows of feathers at 300 percent; at true size the rows are still below what the window can show.",
+    "The far wing read as feathers on the lance: it is darker now and reads as behind the neck, but it still stands above the neck and the lance crosses it. It is the weakest part of the sheet.",
+    "The wings were flat, no shade under them: the near wing now has its own shade and casts one on the horse; the cast shade is narrow and is seen at 300 percent more than at true size."
+   ]
+  ],
+  [
+   "FAULTS a fresh eye would name, by the kinds of kit/FAULTS.md",
+   [
+    "ONE THING READS AS ANOTHER: the far wing, as above. The ring at true size is a few pale pixels at the lance's shaft.",
+    "PARTS PASS THROUGH EACH OTHER: at the gallop the near wing lies over the near foreleg on the keys where the leg reaches forward; the hooves stay in sight, the forearm does not. Fire's place of the plan is the lower legs: the wing must not reach them when both are worn, and that is not shown here.",
+    "FLICKER OR POP (the film; told from its timing and from one picture of it, for I cannot watch it move): the beat steps between three pictures, so the wing jumps at each step, and the opening stands for some ten pictures of sixty each way.",
+    "MOTION THAT STUTTERS OR FLOATS (the film, told the same way): the wing is one stiff picture riding the withers; it does not trail or bounce with the stride.",
+    "DOES NOT MATCH THE APPROVED PICTURE: MU6-5 holds the folded wing forward and down along the shoulder; at the gallop this sheet turns it further down to stay off the head.",
+    "NOT JUDGED: a real screen; the iPad and the sideways phone; the wings with Frost, Steel or Fire worn; stage 3."
+   ]
+  ],
+  [
+   "WHAT IS NOT DONE, and my picks for the cut",
+   [
+    "Nothing is cut into keys, part.json, the rig or the game. No take was made. The second key of the halt and the two of the rear carry no mark.",
+    "MY PICKS for your ruling: (1) the dark line and the shade are cut into the wing's keys as the rig's other keys carry theirs; (2) at the gallop the wing lies down the forearm as shown, one mark from the withers; (3) the far wing: your yes of 11:45 PM keeps it, and it is kept here, dimmed; as I read these stills it is still the weakest part, so I ask it again: my pick is to drop it at stage 2 and keep it for stage 3, where both wings are raised and it has room to read; (4) the beat a quarter, a half, a quarter of the cue's length."
+   ]
+  ]
+ ]
+}

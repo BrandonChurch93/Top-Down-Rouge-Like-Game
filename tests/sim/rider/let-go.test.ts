@@ -22,6 +22,21 @@
 //      so the look back moves no hash of a standing state;
 //  (j) a let-go whose last steps flipped no side leaves him the side he has, also one a telling left him
 //      (tests/sim/rider/face-told.test.ts, R102 (e): "he keeps the side he has until he rides sideways past it").
+//
+// THE SIDE AT THE LET-GO, SAID WHOLE (the lead's ruling of Dec 7, 2026, 3:58 AM MT, over kit/addenda/046 rule 5
+// and its line 41, "not reached, left until seen"; seen by the contract builder on the real loop,
+// tests/sim/integration/let-go-ride.test.ts: after a ride straight up or down and a sideways roll, 4 of 16
+// lifts kept the roll's side): "Each kept step remembers the side his PICTURE showed at its end and the side
+// told on it if any; at the let-go his picture is the one of the step looked back at, with any telling since
+// laid over it; a side told that stands rules after it, as now."
+//  (k) THE CASE SEEN: a ride straight up or down from a standstill and a sideways roll of no more than
+//      rider_stop_s steps at the lift: his picture shows the side he stood with, whichever it was;
+//  (l) he rode to a side once, a telling left him the other, he rides straight on: a roll at the lift toward
+//      the side he once rode to leaves his picture the side the telling left him;
+//  (m) the same ride, a roll toward the side the telling left him: nothing turns;
+//  (n) THE STILL KNIGHT: he who never rode keeps the side he stood with; nothing told, nothing turns;
+//  (o) a telling since is laid over it: a side told and taken away inside his last steps is the side he keeps,
+//      with a roll after it and with none.
 // No number of the game is typed: the times are settings, the directions sums of the steering's own grid.
 import { describe, expect, it, vi } from 'vitest';
 import { hypot } from '../../../src/core/math';
@@ -256,5 +271,156 @@ describe('the let-go: the way he keeps is the one he had rider_stop_s before his
         expect(dirOf(f), `${n} steps down`).toEqual(wayOf(up));
       });
     }
+  });
+});
+
+describe('the side at the let-go, said whole: his picture is the one of the step looked back at, with any telling since laid over it (the lead\'s ruling of Dec 7, 2026, 3:58 AM MT)', () => {
+  /** The steerings straight up and straight down. */
+  const STRAIGHT = STEERS.filter((s) => s.x === 0);
+  /** The steerings whose sideways part passes facing_flip_deadzone: the rolls of a thumb as it lifts. */
+  const ROLLS = STEERS.filter((s) => sideOf(s) !== undefined);
+  /** One whole sideways steering to each side. */
+  const SIDEWAYS = ([1, -1] as const).map((side) => STEERS.find((s) => s.y === 0 && sideOf(s) === side)!);
+  const facingOf = (f: Fixture): Rider['facing'] => f.state.rider.facing;
+  const turned = (f: Fixture): unknown[] => f.ctx.takeEvents().filter((e) => e.type === 'riderTurned');
+
+  it('the steerings of these clauses: straight up and down, a roll to each side, a whole sideways ride to each side', () => {
+    expect(STRAIGHT.map((s) => Math.sign(s.y)).sort()).toEqual([-1, 1]);
+    expect([...new Set(ROLLS.map((s) => sideOf(s)))].sort()).toEqual([-1, 1]);
+    expect(SIDEWAYS.map((s) => sideOf(s))).toEqual([1, -1]);
+  });
+
+  it('(k) THE CASE SEEN: a ride straight up or down from a standstill and a sideways roll at the lift: his picture shows the side he stood with', () => {
+    // The side he stood with: the start's, or one he rode to before and stood on for longer than any look back.
+    for (const before of [undefined, ...SIDEWAYS]) {
+      for (const straight of STRAIGHT) {
+        for (const roll of ROLLS) {
+          for (const n of SHORT) {
+            const f = fixture();
+            if (before !== undefined) {
+              hold(f, before, WHILE);
+              hold(f, REST, WHILE);
+              expect(facingOf(f)).toBe(sideOf(before));
+            }
+            const stood = facingOf(f);
+            const what = `stood ${stood}; ${said(straight, roll, n)}`;
+            hold(f, straight, WHILE, () => expect(facingOf(f), what).toBe(stood));
+            // While he is steered the side flips where the sideways input passes facing_flip_deadzone, as ever.
+            hold(f, roll, n, () => expect(facingOf(f), what).toBe(sideOf(roll)));
+            hold(f, REST, WHILE, () => {
+              expect(facingOf(f), what).toBe(stood);
+              expect(dirOf(f), what).toEqual(wayOf(straight));
+            });
+          }
+        }
+      }
+    }
+  });
+
+  /** He rides to a side, then straight on with the other side told; the telling is taken away as he rides. */
+  function leftBy(sideways: Vec, straight: Vec): { f: Fixture; rode: Rider['facing']; left: Rider['facing'] } {
+    const f = fixture();
+    const rode = sideOf(sideways)!;
+    const left = -rode as Rider['facing'];
+    hold(f, sideways, WHILE);
+    expect(facingOf(f)).toBe(rode);
+    f.state.rider.faceTold = left;
+    hold(f, straight, WHILE);
+    delete f.state.rider.faceTold;
+    hold(f, straight, WHILE, () => expect(facingOf(f)).toBe(left));
+    return { f, rode, left };
+  }
+
+  it('(l) he rode to a side once, a telling left him the other, he rides straight on: a roll toward the side he once rode to leaves his picture the side the telling left him', () => {
+    let held = 0;
+    for (const sideways of SIDEWAYS) {
+      for (const straight of STRAIGHT) {
+        for (const roll of ROLLS.filter((s) => sideOf(s) === sideOf(sideways))) {
+          for (const n of SHORT) {
+            const { f, rode, left } = leftBy(sideways, straight);
+            const what = `rode ${rode}, left ${left}; ${said(straight, roll, n)}`;
+            hold(f, roll, n, () => expect(facingOf(f), what).toBe(rode));
+            hold(f, REST, WHILE, () => {
+              expect(facingOf(f), what).toBe(left);
+              expect(dirOf(f), what).toEqual(wayOf(straight));
+            });
+            held += 1;
+          }
+        }
+      }
+    }
+    expect(held).toBeGreaterThan(0);
+  });
+
+  it('(m) the same ride, a roll toward the side the telling left him: nothing turns', () => {
+    let held = 0;
+    for (const sideways of SIDEWAYS) {
+      for (const straight of STRAIGHT) {
+        for (const roll of ROLLS.filter((s) => sideOf(s) !== sideOf(sideways))) {
+          for (const n of SHORT) {
+            const { f, left } = leftBy(sideways, straight);
+            const what = `left ${left}; ${said(straight, roll, n)}`;
+            f.ctx.takeEvents();
+            hold(f, roll, n, () => expect(facingOf(f), what).toBe(left));
+            hold(f, REST, WHILE, () => {
+              expect(facingOf(f), what).toBe(left);
+              expect(dirOf(f), what).toEqual(wayOf(straight));
+            });
+            expect(turned(f), what).toEqual([]);
+            held += 1;
+          }
+        }
+      }
+    }
+    expect(held).toBeGreaterThan(0);
+  });
+
+  it('(n) THE STILL KNIGHT: he who never rode keeps the side he stood with; nothing told, nothing turns', () => {
+    for (const side of [1, -1] as const) {
+      const f = fixture();
+      // The side he stands with, as a start or a carry leaves it him: the state's own key, written by no ride.
+      f.state.rider.facing = side;
+      const way = dirOf(f);
+      expect('faceTold' in f.state.rider).toBe(false);
+      hold(f, REST, WHILE + WHILE, () => {
+        expect(facingOf(f)).toBe(side);
+        expect(dirOf(f)).toEqual(way);
+        // The let-go's memory holds nothing of one who never rode.
+        expect(f.state.rider.own['rode']).toBeUndefined();
+      });
+      expect(turned(f)).toEqual([]);
+    }
+  });
+
+  it('(o) a telling since is laid over it: a side told and taken away inside his last steps is the side he keeps, with a roll after it and with none', () => {
+    let held = 0;
+    for (const sideways of SIDEWAYS) {
+      const rode = sideOf(sideways)!;
+      const told = -rode as Rider['facing'];
+      const roll = ROLLS.find((s) => sideOf(s) === rode)!;
+      for (const straight of STRAIGHT) {
+        // `tells` steps with the side told, then `after` steps with none: all of them inside the look back.
+        for (const tells of SHORT) {
+          for (let after = 0; tells + after <= STOP; after++) {
+            for (const last of [roll, straight]) {
+              const f = fixture();
+              const what = `rode ${rode}; told ${told} for ${tells} steps, then ${last === roll ? 'a roll' : 'straight on'} for ${after}`;
+              hold(f, sideways, WHILE);
+              hold(f, straight, WHILE, () => expect(facingOf(f), what).toBe(rode));
+              f.state.rider.faceTold = told;
+              hold(f, straight, tells, () => expect(facingOf(f), what).toBe(told));
+              delete f.state.rider.faceTold;
+              hold(f, last, after);
+              hold(f, REST, WHILE, () => {
+                expect(facingOf(f), what).toBe(told);
+                expect(dirOf(f), what).toEqual(wayOf(straight));
+              });
+              held += 1;
+            }
+          }
+        }
+      }
+    }
+    expect(held).toBeGreaterThan(0);
   });
 });

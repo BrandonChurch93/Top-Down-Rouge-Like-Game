@@ -311,16 +311,43 @@ export function boundOf(state, tests) {
   };
 }
 
+/** The print's line of the tests ("Tests  10 passed | 4 skipped | 2 todo (16)"), or undefined. @param {unknown} out */
+const testsLine = (out) => String(out ?? '').split('\n').find((l) => /^\s*Tests\s+\d/.test(l) || /^\s*Tests\s+.*\(\d+\)\s*$/.test(l));
+/** How many of a word the print's line of the tests counts ("4 skipped"), 0 where it names none. */
+const ofThePrint = (line, word) => { const m = new RegExp(`(\\d+) ${word}\\b`).exec(line); return m ? Number(m[1]) : 0; };
+
 /**
  * What a run's print counts of the tests that did not run ("Tests  10 passed | 4 skipped | 2 todo (16)"),
- * for a phase whose run writes no report by name; null where the print holds no such line.
- * @param {string} out @returns {{ skipped: number, todo: number } | null}
+ * for a phase whose run writes no report by name, and of the tests that failed as marked (below); null
+ * where the print holds no such line.
+ * @param {string} out @returns {{ skipped: number, todo: number, asMarked: number } | null}
  */
 export function printCounts(out) {
-  const line = String(out ?? '').split('\n').find((l) => /^\s*Tests\s+\d/.test(l) || /^\s*Tests\s+.*\(\d+\)\s*$/.test(l));
+  const line = testsLine(out);
   if (line === undefined) return null;
-  const of = (word) => { const m = new RegExp(`(\\d+) ${word}\\b`).exec(line); return m ? Number(m[1]) : 0; };
-  return { skipped: of('skipped'), todo: of('todo') };
+  return { skipped: ofThePrint(line, 'skipped'), todo: ofThePrint(line, 'todo'), asMarked: ofThePrint(line, 'expected fail') };
+}
+
+/**
+ * Why a count of the print and a count of the report by name differ (the lead's order of Dec 6, 2026,
+ * 11:19 PM MT: M1 said 30630 passed where the gate's own report held 30,665). The runner's print leaves out
+ * of its "passed" each test marked it.fails that failed as marked and names it apart ("35 expected fail");
+ * its report by name counts each as passed. No test is lost between the two: the line says both.
+ */
+export const AS_MARKED = 'it.fails; the report by name counts them passed';
+
+/**
+ * The counts of a run's print as the line M1 says them, after the seconds: ", 30630 tests passed, 35 failed
+ * as marked (...)" and, of a red run, ", 2 failed". The passed are read where the print names them first
+ * and the failed wherever it names them, as the line always read; empty where the print holds no such line.
+ * @param {unknown} out the run's print @returns {string}
+ */
+export function printWords(out) {
+  const text = String(out ?? '');
+  const passed = text.match(/Tests\s+(\d+) passed/);
+  const failed = text.match(/Tests\s+.*?(\d+) failed/);
+  const marked = printCounts(text)?.asMarked ?? 0;
+  return `${passed ? `, ${passed[1]} tests passed` : ''}${marked ? `, ${marked} failed as marked (${AS_MARKED})` : ''}${failed ? `, ${failed[1]} failed` : ''}`;
 }
 
 /**

@@ -1,9 +1,11 @@
 // The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
-import { catalogue, dataTableIds, enemyCards, fusions, hitFlashMostPerS as planHitFlashMostPerS, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
-import type { FlashingWord } from '../../data/index';
+import { catalogue, dataTableIds, enemyCards, soundCues, fusions, hitFlashMostPerS as planHitFlashMostPerS, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
+import type { FlashingWord, SoundCueId } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES, stepSeconds, ticksOf } from '../../sim/contract/index';
+import { stepHz } from '../../sim/contract/ticks';
+import riderRig from '../../world/rider/rig.json';
 import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, NeutralMarkKind, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
@@ -102,6 +104,15 @@ export interface DrawItem {
    */
   turnFrom: number | undefined;
   hitAt: number | undefined;
+  /**
+   * kind rider: THE TICK OF HIS LAST WING SWEEP (the lead's row of Dec 7, 2026, 5:29 AM MT, (2): "the riders
+   * item says the tick of the last weaponFired of mutation_holy"; the knight's painter's name, a tick as
+   * `hitAt` is): the tick of the last sweep of the Wings of Light (WING_LOOK, below: what a sweep is),
+   * earlier by the gate's ticks the world has stood since it (model.ts, the wing's clock), so that a
+   * painter's `sink.now` less it is the sweep's age on the scene's own clock, the one its light is listed
+   * by. Undefined before the first sweep and on every other kind. Told under every word of Flashing.
+   */
+  sweepAt: number | undefined;
   deadAt: number | undefined;
   /**
    * A solid prop a lord's ring cleared (kit/addenda/009-a-lords-ring.md): the tick it was cleared. With it
@@ -213,6 +224,13 @@ export interface DrawItem {
    */
   pose: EnemyPose | undefined;
   poseSince: number | undefined;
+  /**
+   * kind enemy: THE TICKS ITS CRANK STILL SPINS (src/contracts/world.ts, WorldItem.spin; the lead's row of
+   * Dec 7, 2026, 6:56 AM MT): on the fight's own living body, the rules' count of the Crank Wind on every
+   * tick the rules say the crank spins (crank-wind.ts, crankSpinOf). A count of the rules' ticks, no tick
+   * of a clock. Undefined where it does not spin, on every other body and on every other kind.
+   */
+  spin: number | undefined;
   /** kind shape: the kind of its geometry (src/contracts/world.ts, WorldItem.shape; kit/REQUESTS.md R24). */
   shape: string | undefined;
   /** kinds hazard and warning: the kind of the printed footprint it is drawn from (src/contracts/world.ts, WorldItem.mark). */
@@ -324,6 +342,13 @@ export interface DrawItem {
    * first. Undefined on the first listing and on every other kind; there is no false.
    */
   line: true | undefined;
+  /**
+   * kind shape: OUTSIDE THE CAP. True on a shape of a ground look (GROUND_SHAPE_LOOKS) that is NOT laid in
+   * the ground looks' one capped layer (view.ts, isGroundLook): the light of the wing sweep (WING_LOOK,
+   * below), which the lead's row of Dec 7, 2026, 5:29 AM MT lists "in the layer under the marks, outside
+   * the cap". The scene's own word: no painter reads it. Undefined on every other item; there is no false.
+   */
+  noCap: true | undefined;
   /**
    * kind hazard: THE EDGES OVER THE WEAPONS' SHAPES (the lead's rulings of Dec 6, 2026, 9:57 and 10:03 PM MT,
    * on game-plan/ENEMIES-lords.md l.31: "draw marks above weapon effects, never over the rider"; the fault:
@@ -523,10 +548,10 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
-    pose: undefined, poseSince: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
+    pose: undefined, poseSince: undefined, spin: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
   };
 }
 
@@ -1189,6 +1214,51 @@ export const SHOW_RUNS_OUT_WHEN: ShowRunsOut = SHOW_RUNS_OUT.spent;
 export const RUNE_STONES_LOOK = 'rune_stones';
 export const RUNE_STONES_BOUNCE = 'bounce' satisfies WeaponBeat;
 export const RING_STONE_BOUNCE = 'stoneBounce';
+
+/**
+ * THE OGRE'S SHUFFLE DUST (the effects' painter's row of Dec 7, 2026, 7:10 AM MT, by the lead's rulings of
+ * 5:57 AM and 6:47 AM MT: "under the marks and under the bodies"; card game-plan/boss-cards/
+ * LA1-borderland-keep.md l.37: "It turns to face the rider on heavy shuffle steps, one step for every 30
+ * degrees ... every step kicks a puff of dust"):
+ * "on each tick the rules say the event `bossBeat` with moment `B016` for the fight's body ..., the scene
+ * says ONE item of that step and keeps it for the life of that cue (the cue B016's `length_s` of the sound
+ * list in src/data, in ticks; no number typed), then drops it. The item says: (1) x, y: his ground point ON
+ * THE STEP'S TICK, never moved after ...; (2) r: his body radius; (3) his bearing to the rider on that tick;
+ * (4) way: the sign of his turn on that tick (+1 as the angle grows, the rules' own sign) ...; (5) from: the
+ * step's tick ... More than one lives at once ...: each its own item. Under Reduce Motion and with Flashing
+ * off: the same item, unchanged ... The item's kind and the look's name are yours".
+ * THE ITEM: kind `ring`, look `shuffleDust`, a look of its own on the kind and in no list of the effects'
+ * (as RING_STONE_BOUNCE is; a painter is named for it by ('ring', RING_SHUFFLE_DUST)): `x`, `y` his place
+ * of the step's tick; `size` his radius; `angle` his bearing to the rider on that tick, as atan2(dy, dx) on
+ * the state's ground; `facing` the sign of his turn on that tick, 1 as the angle grows (clockwise as the
+ * player sees it, the word's own sense on a shape), -1 the other way; `stateSince` the step's tick; `t` the
+ * share of its life gone; `id` its own; `flags` 0, under Reduce motion too.
+ * The cue is named by its id of the plan's sound list, as the rules name the moment (src/sim/boss/
+ * breaker-la1.ts, `sayMoment(ctx, boss, 'B016')`): an id, no measure, held a cue of the data by its type.
+ * PICKS, each with what undoes it:
+ *  (a) THE SIGN. The event tells no way and the scene reads no bag for it: the sign is reckoned from the
+ *      places of the state, his bearing to the rider on the step's tick less the bearing of their places of
+ *      the tick before (Enemy.prev, Rider.prev), brought into the half turn; no turn at all reads 1. The
+ *      rules count the same turn tick by tick and step when its sum reaches the stride, so the tick's turn
+ *      has the step's sign (tests/scenes/level/shuffle-dust.test.ts holds the two equal on a real ride). A
+ *      need of the contract stands (the report): the step's way as a word of the event. To undo: model.ts,
+ *      onEvent, bossBeat.
+ *  (b) WHOSE STEP: any body the rules say the moment for (the data pairs the cue with the Ogre alone); a
+ *      body that is not on the field on that tick lays none.
+ *  (c) THE CLOCK: the gate's count, as every mark of the scene's own ages (Effect.born): where the world
+ *      stands the puff settles on. `stateSince` is the rules' tick of the step, as the stone's bounce says its.
+ *  (d) THE ORDER among what lies there: after the Level Up ring and before the knight's weapons' shapes
+ *      that lie under the marks (the Pyre Nova's ring, the wing's light): his fire over the dust. To undo:
+ *      move the one line of model.ts, list.
+ *  (e) THE STAND-IN, where no painter is named: the stone bounce's own, a harmless ring of dashes in a
+ *      spark's white. No new colour and no new length.
+ */
+export const RING_SHUFFLE_DUST = 'shuffleDust';
+export const SHUFFLE_STEP_CUE = 'B016' satisfies SoundCueId;
+/** How many ticks a puff of the shuffle dust is listed: the length of the step's cue in the data's sound list. */
+export function shuffleDustTicks(): number {
+  return ticksOf(Number(soundCues[SHUFFLE_STEP_CUE].length_s));
+}
 /**
  * WHETHER `angle` TELLS A WAY, in `size2` of a ring of the look `stoneBounce` (src/contracts/world.ts, the
  * sentence at that look: "`size2` 1 where `angle` is told, `size2` 0 and `angle` 0 where it is not. So a
@@ -1616,6 +1686,65 @@ export function shapeCases(): [string, string][] {
 /** The looks of a weapon's hit line (the kind `trace`): the number of its slot, as the model writes it. */
 export function traceLooks(): string[] {
   return Array.from({ length: settingNumbers('slot_counts')[0]! }, (_, slot) => String(slot));
+}
+
+/**
+ * THE WING SWEEP (the lead's two rows of Dec 7, 2026, 5:29 AM MT, ruled on the effects' painter's film, offer
+ * A: "the light rides and turns with the knight while the wing is open"):
+ *  (1) "the two boxes of the look mutation_holy are listed on after they leave the rules list, not for
+ *      SHAPE_KEPT_S but to the step the knights wing begins to close: the steps of the riders cue of the wing
+ *      less its closing share, read by name from the riders rig wing ..., counted from the tick of the rules
+ *      event weaponFired whose weapon is mutation_holy, on the scenes own clock as a short show; on each step
+ *      each box is listed anew as the rules would lay it on that step: at the knights shown place, across his
+ *      way of that step, as CHARGE_BLOCK follows him; stateSince the sweeps tick; t the share of that life
+ *      gone; in the layer under the marks, outside the cap."
+ *  (2) "the riders item says the tick of the last weaponFired of mutation_holy" (DrawItem.sweepAt).
+ *  "Under Reduced and Off nothing of this is listed (the paint whole, no light laid: his words)."
+ * The look is the Holy line's id as the rules name its shapes (src/sim/weapons/frame.ts, mutationId), made
+ * of the word the rider's rig knows the line by; the shape is the kind of the wings' geometry
+ * (src/sim/weapons/mutation.ts, holy: `shapeBox`, a box a side for one tick).
+ *
+ * PICKS, each with what undoes it (no plan line names the light: game-plan/BALANCE-build.md l.159 gives the
+ * wings their rule alone):
+ *  (a) WHAT A SWEEP IS. The rules fire `weaponFired` of this line at the Radiant Glory's flash too
+ *      (mutation.ts, holy, the third stage), which lays circles and opens no wing. A sweep is that event on
+ *      a tick on which the rules list a BOX of the look begun on that tick. To undo: model.ts, wingSwept.
+ *  (b) THE LIFE, in whole steps: the first whole step the knight's painter lays the closing picture on
+ *      (wingOpenSteps, below). The light is listed on every step before it and on none from it on; `until`
+ *      is that step, so `t` is the contract's own share (now less `stateSince` over `until` less
+ *      `stateSince`), 0 on the sweep's tick and under 1 on its last picture.
+ *  (c) THE CLOCK: the gate's count, as the flash of the Charge's block is aged (model.ts, shapes): where the
+ *      world stands the light runs out, and its ticks and the rider's `sweepAt` are earlier by what the
+ *      world has stood since the sweep, so that light and wing run out together. To undo (the light and the
+ *      wing then stand with the world and go on from where they stood): model.ts, wingOff, return 0.
+ *  (d) UNDER REDUCED AND OFF the two boxes are listed as before the row: on their tick and the scene's short
+ *      kept time, where the rules laid them, in the ground looks' capped layer. `sweepAt` is told all the
+ *      same: what the knight's wing does under those words is its painter's (sink.flashing).
+ *  (e) THE LAYER: where the Pyre Nova's ring lies (SHAPES_UNDER_THE_MARKS), after it. The look stays a
+ *      ground look (GROUND_SHAPE_LOOKS) for every other reading; its item says `noCap`.
+ */
+export const WING_LOOK = `${MUTATION_HEAD}${riderRig.wing.word}`;
+export const WING_SHAPE = 'box' satisfies AnyShape['kind'];
+/** True for a weapon's shape of the wing sweep: a box of the Holy line (WING_LOOK, WING_SHAPE). */
+export function isWingBox(look: string, shape: string | undefined): boolean {
+  return look === WING_LOOK && shape === WING_SHAPE;
+}
+
+/**
+ * How many steps the knight's wing is open after a sweep, read by name from the rider's rig
+ * (src/world/rider/rig.json, `wing`: `cueS`, the cue's length in seconds, and `beat`, its states each with
+ * its share of the cue; the knight's painter's words of Dec 7, 2026, 5:43 AM MT: "the cue's steps times (1
+ * less the share of the LAST entry of `wing.beat`) ... the painter lays the closing picture from the first
+ * whole step after it"): the first whole step the closing picture is laid on, summed as the painter sums
+ * it (src/world/rider/index.ts, wingState: a state lasts while the steps since the sweep are under the
+ * running sum of share times cue). No number of the game: the painter's rig, read, never typed.
+ */
+export function wingOpenSteps(): number {
+  const cue = riderRig.wing.cueS * stepHz();
+  const beat = riderRig.wing.beat as [state: string, share: number][];
+  let to = 0;
+  for (let i = 0; i < beat.length - 1; i++) to += beat[i]![1] * cue;
+  return Math.ceil(to);
 }
 
 /** True for a weapon's shape that lies on the ground (GROUND_SHAPE_LOOKS). */
