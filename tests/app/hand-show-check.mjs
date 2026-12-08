@@ -22,13 +22,16 @@
 //   4. the hand at rest is not one still picture: two stills through the page's own door, some pictures apart,
 //      differ (the rays turn and the halo breathes; the field under the hand stands);
 //   5. after the choice, off the hand, none of the four is in the picture and no part holds a light;
-//   6. the page threw nothing.
+//   6. the page threw nothing;
+//   7. the page lays the family of the window it is opened in (the window as its device opens it,
+//      tests/app/true-window.mjs), so a line of the upright phone is a line of the upright phone's hand.
 // Last line: `hand-show: PASS` or `hand-show: FAIL`; exit code 0 only on PASS.
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { config } from '../../tools/lib.mjs';
+import { trueWindow } from './true-window.mjs';
 
 // The check's own patience, in ms (no number of the game): each wait's far limit, and the rest between two askings.
 const PATIENCE_MS = 240000;
@@ -137,6 +140,9 @@ try {
   const title = await until('the Title', () => !!window.game && window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === 'menu.title.ride'));
   const began = title && await page.evaluate(() => window.game.pressControl('menu.title.ride'));
   say(began === true, `${name}: RIDE pressed on the Title of a fresh save`);
+  // The window is the judged one AS ITS DEVICE OPENS IT (tests/app/true-window.mjs): the family the page lays is the window's own.
+  const laidFamily = title ? await page.evaluate(() => window.game.layout().family) : null;
+  say(laidFamily === trueWindow(name).family, `${name}: the page lays the family of the window, ${trueWindow(name).family} (it lays ${laidFamily})`);
 
   // The first hand, to its rest; two stills of it, some pictures apart.
   const rested = began === true && await atRest();

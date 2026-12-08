@@ -30,6 +30,8 @@
 //      `Kit.bring`), and are counted and said; that no picture is made of them in the stretch is lines 2 and 3.
 //      The line read "no file of the menus is asked" before, and went red in ride 1 of all four windows with
 //      K1's cb0ebfaa (the asking told from the first picture on which the ride may step).
+//   5. the page lays the family of the window it is opened in (the window as its device opens it,
+//      tests/app/true-window.mjs), so a line of the upright phone is a line of the upright phone's menus.
 // Last line: `pointer-ride: PASS` or `pointer-ride: FAIL`; exit code 0 only on PASS.
 import { readFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
@@ -37,6 +39,7 @@ import { at, config } from '../../tools/lib.mjs';
 import { LEDGER, MENUS, TALLY_SCRIPT, landCodes } from '../../src/app/doorways/picture-memory.mjs';
 import { heldTogether, ofLands, ownSizes } from '../doorways/held-together.mjs';
 import { liveScreens } from '../doorways/live-screens.mjs';
+import { trueWindow } from './true-window.mjs';
 
 // The check's own patience, in ms (no number of the game): each wait's far limit, and the rest between two askings.
 const PATIENCE_MS = 240000;
@@ -175,6 +178,9 @@ try {
     // The Title stands on a fresh save: a rest later the first land's list has been asked.
     const titled = await until(() => { const g = window.game; return !!g && String(g.laid ? g.laid() : g.screen().id).startsWith('title/') && g.controls().some((b) => b.id === 'menu.title.ride' && b.enabled !== false); });
     await page.waitForTimeout(REST_MS);
+    // The window is the judged one AS ITS DEVICE OPENS IT (tests/app/true-window.mjs): the family the page lays is the window's own.
+    const laidFamily = titled ? await page.evaluate(() => window.game.layout().family) : null;
+    say(laidFamily === trueWindow(name).family, `${name}: the page lays the family of the window, ${trueWindow(name).family} (it lays ${laidFamily})`);
     say(titled && ofLand.includes('pack.json'), `${name}: a rest after the Title stood the first land's list is asked of the net (assets/${FIRST_PACK}/: ${ofLand.length} files asked${ofLand.length ? `, ${ofLand.slice(0, 3).join(', ')}` : ''})`);
 
     for (let ride = 1; ride <= Math.min(rides, INTO.length); ride++) {
