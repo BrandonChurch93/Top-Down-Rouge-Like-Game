@@ -19,24 +19,42 @@
  */
 import type { WorldSink } from '../../../contracts/world';
 import { STATUS_MARK, STATUS_PIP, layStatusRow, statusRowOf, type StatusMarkLook, type StatusPipLook, type StatusPipWay, type StatusStacks } from '../status';
+import { barEvenGap, barMarkBox, barMarkRoom } from './status-bar';
 
 export const FOE_ROW_WAYS = ['step', 'even', 'foot'] as const;
 export type FoeRowWay = (typeof FOE_ROW_WAYS)[number];
 
-/** How far a mark is set down in a row with the feet level, in shares of its size. */
-export function foeRowDrop(_look: StatusMarkLook, _pictured = false): number {
-  return 0;
+/**
+ * How far a mark is set down in a row with the feet level, in shares of its size: so that the foot of what
+ * is drawn of it stands at the row's foot (a mark stands on the middle of its square, and its box reaches as
+ * far down from there as it is low). A mark's own: it changes neither with the row nor with its stacks.
+ */
+export function foeRowDrop(look: StatusMarkLook, pictured = false): number {
+  return 1 / 2 - barMarkBox(look, pictured).y1;
 }
 
 /**
  * The middle across of each mark of `shown` over a body at `x`, in the row's order, each `size` long, and how
  * far it is set down, in a way (FOE_ROW_WAYS by name). `pictured`: the rooms from the pictures.
  */
-export function foeRowPlaces(shown: readonly string[], x: number, size: number, _way?: string, _pictured = false, _pip?: StatusPipLook): { look: StatusMarkLook; x: number; drop: number }[] {
+export function foeRowPlaces(shown: readonly string[], x: number, size: number, way?: string, pictured = false, pip?: StatusPipLook): { look: StatusMarkLook; x: number; drop: number }[] {
   const row = statusRowOf(shown);
-  const pitch = size * (1 + STATUS_MARK.gap);
-  const first = x - (pitch * (row.length - 1)) / 2;
-  return row.map((look, i) => ({ look, x: first + pitch * i, drop: 0 }));
+  if (way !== 'even' && way !== 'foot') {
+    // The game's own row (status.ts, layStatusRow): a step from middle to middle, the middles' middle over the body.
+    const pitch = size * (1 + STATUS_MARK.gap);
+    const first = x - (pitch * (row.length - 1)) / 2;
+    return row.map((look, i) => ({ look, x: first + pitch * i, drop: 0 }));
+  }
+  const gap = barEvenGap(pictured);
+  const rooms = row.map((look) => barMarkRoom(look, pictured, pip));
+  // The rooms and the one length between two of them, in shares of the size: half of it to each side of the body.
+  const broad = rooms.reduce((sum, room) => sum + room.x1 - room.x0, 0) + gap * Math.max(0, row.length - 1);
+  let from = x - (broad * size) / 2;
+  return row.map((look, i) => {
+    const at = from - rooms[i]!.x0 * size;
+    from = at + (rooms[i]!.x1 + gap) * size;
+    return { look, x: at, drop: way === 'foot' ? foeRowDrop(look, pictured) * size : 0 };
+  });
 }
 
 /**
@@ -44,6 +62,13 @@ export function foeRowPlaces(shown: readonly string[], x: number, size: number, 
  * place, laid by the game's own rule of a row. `pips`: the way of Chill's pips, or none for a row without.
  * Gives the marks laid.
  */
-export function layFoeRow(sink: Pick<WorldSink, 'add'> & Partial<Pick<WorldSink, 'picture'>>, shown: readonly string[], x: number, foot: number, size: number, _way?: string, pictured = false, stacks: StatusStacks = {}, pips: StatusPipWay | null = STATUS_PIP.way, pip: StatusPipLook = STATUS_PIP.look): number {
-  return pips === null ? layStatusRow(sink, shown, x, foot, size, 1, pictured) : layStatusRow(sink, shown, x, foot, size, 1, pictured, stacks, pips, pip);
+export function layFoeRow(sink: Pick<WorldSink, 'add'> & Partial<Pick<WorldSink, 'picture'>>, shown: readonly string[], x: number, foot: number, size: number, way?: string, pictured = false, stacks: StatusStacks = {}, pips: StatusPipWay | null = STATUS_PIP.way, pip: StatusPipLook = STATUS_PIP.look): number {
+  const lay = (of: readonly string[], cx: number, at: number): number => (pips === null ? layStatusRow(sink, of, cx, at, size, 1, pictured) : layStatusRow(sink, of, cx, at, size, 1, pictured, stacks, pips, pip));
+  if (way !== 'even' && way !== 'foot') return lay(shown, x, foot);
+  if (!(size > 0)) return 0;
+  // A sink that lays no picture lays the marks by code: the row is then set by the code's boxes.
+  const drawn = pictured && sink.picture !== undefined;
+  let marks = 0;
+  for (const m of foeRowPlaces(shown, x, size, way, drawn, pip)) marks += lay([m.look], m.x, foot + m.drop);
+  return marks;
 }
