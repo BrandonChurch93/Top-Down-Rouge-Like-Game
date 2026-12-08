@@ -18,8 +18,7 @@ import ipad from '../../../ui/layouts/boss_bar/bar_giant_ipad.json';
 import sideways from '../../../ui/layouts/boss_bar/bar_giant_sideways_phone.json';
 import upright from '../../../ui/layouts/boss_bar/bar_giant_upright_phone.json';
 import { FAMILIES, referenceSize, type Family } from '../../../ui/window-rule';
-import { frameInfo } from '../../index';
-import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PIP, layStatusRow, statusChipSizeL, statusFrame, statusMarkBox, statusMarkSizeL, statusPictureBox, statusPipCount, statusPipMost, statusPipParts, statusRowFootUnder, statusRowOf, type StatusBox, type StatusMarkLook, type StatusPipLook, type StatusStacks } from '../status';
+import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PIP, layStatusRow, statusChipSizeL, statusMarkSizeL, statusPipCount, statusRowBox, statusRowGap, statusRowFootUnder, statusRowOf, statusRowRoom, type StatusBox, type StatusMarkLook, type StatusPipLook, type StatusStacks } from '../status';
 
 /** What this page reads of a layout of the UI: an element's name, its box in points (left, top, breadth, height) and, of a bar's fill, its share. */
 interface Laid { readonly name?: string; readonly box?: readonly number[]; readonly amount?: number; readonly children?: readonly Laid[] }
@@ -223,16 +222,8 @@ export function barRowInOrder(shown: readonly string[], order?: string): StatusM
  * the look `pip` (MARKS 150: the fault of `flush` as handed in MARKS 149, the first pip left of the bar).
  */
 export function barMarkBox(look: StatusMarkLook, pictured = false, count = 0, pip: StatusPipLook = STATUS_PIP.look): StatusBox {
-  const f = pictured ? frameInfo(statusFrame(look)) : undefined;
-  const mark = f && f.w > 0 && f.h > 0 ? statusPictureBox(look, f.w, f.h) : statusMarkBox(look);
-  // The pips of the way the bar's row lays (a round each: its radius each way) stand in the corners of the
-  // mark's box by code, so beside a picture narrower than that box (MARKS 150).
-  let { x0, y0, x1, y1 } = mark;
-  for (const p of statusPipParts(look, count, STATUS_PIP.way, pip)) {
-    const r = Math.max(Math.abs(p.sx), Math.abs(p.sy));
-    x0 = Math.min(x0, p.x - r); x1 = Math.max(x1, p.x + r); y0 = Math.min(y0, p.y - r); y1 = Math.max(y1, p.y + r);
-  }
-  return x0 === mark.x0 && x1 === mark.x1 && y0 === mark.y0 && y1 === mark.y1 ? mark : { x0, y0, x1, y1 };
+  // The game's own since MARKS 160 (status.ts, statusRowBox): the row over a foe is laid by it.
+  return statusRowBox(look, pictured, count, pip);
 }
 /**
  * THE ROOM OF A MARK IN A ROW OF EVEN GAPS (MARKS 151): the box about what is drawn of it and the most pips
@@ -240,7 +231,7 @@ export function barMarkBox(look: StatusMarkLook, pictured = false, count = 0, pi
  * moves as Chill's stacks grow.
  */
 export function barMarkRoom(look: StatusMarkLook, pictured = false, pip: StatusPipLook = STATUS_PIP.look): StatusBox {
-  return barMarkBox(look, pictured, statusPipMost(look), pip);
+  return statusRowRoom(look, pictured, pip);
 }
 /**
  * THE ONE LENGTH BETWEEN THE ROOMS OF TWO NEIGHBOURS IN A ROW OF EVEN GAPS (MARKS 151), in shares of the
@@ -249,9 +240,7 @@ export function barMarkRoom(look: StatusMarkLook, pictured = false, pip: StatusP
  * as it is laid now; no length is typed.
  */
 export function barEvenGap(pictured = false): number {
-  let least = Infinity;
-  for (const a of STATUS_MARK_LOOKS) for (const b of STATUS_MARK_LOOKS) if (a !== b) least = Math.min(least, 1 + STATUS_MARK.gap - barMarkRoom(a, pictured).x1 + barMarkRoom(b, pictured).x0);
-  return least;
+  return statusRowGap(pictured);
 }
 /**
  * HOW FAR A MARK IS LIFTED IN A ROW WITH THE TOPS LEVEL (MARKS 151), in shares of the chip: so that the top of
