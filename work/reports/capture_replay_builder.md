@@ -7,7 +7,7 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
-## ROUND T59: THE ONE RIDE ANEW ON THE TRIAL HEAD (sha 0d4535829fd5695ed93201d97221621ef1363eaa); written Dec 8, 2026, 5:05 AM MT (sandbox clock by `TZ=America/Boise date`)
+## ROUND T59: THE ONE RIDE ANEW ON THE TRIAL HEAD (sha 0d4535829fd5695ed93201d97221621ef1363eaa); written Dec 8, 2026, 5:04 AM MT (sandbox clock by `TZ=America/Boise date`)
 
 Ordered by the lead Dec 8, 4:17 AM MT. Head on trial 271d88f1ac4af04052634cacaabe3998104f5d39 (refs/heads/trial/t59, tree b121b8d511db5ba0c6657cf5af7e0dcad8ea8119), fetched by its full sha after he named it. Handed in 4:31 AM, TAKEN by the lead 4:35 AM.
 
