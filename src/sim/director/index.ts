@@ -1112,6 +1112,20 @@ function closeWindows(state: State, ctx: Ctx, now: number): void {
   }
 }
 
+/**
+ * True on a step from which no later step is left before the level's end: an event told now puts the next
+ * tick the gap is over (BALANCE.md l.330, "no two within ev_min_gap_s") inside the clear seconds before the
+ * warning of the level's last boss ("none in ev_boss_clear_s before a boss warning"), or past it. Only the
+ * last boss's window is asked: after an earlier fight the wave clock runs on and a time that waited comes.
+ * The second of that next tick is reckoned as runEvents will reckon it then, from the wave clock's ticks.
+ */
+function lastStep(state: State, ctx: Ctx, level: LevelData): boolean {
+  const end = level.fights.find((f) => f.last);
+  if (!end) return false;
+  const then = (state.clock.wave + ctx.ticks(ctx.data.number('ev_min_gap_s'))) / ctx.data.stepHz;
+  return end.atS - then <= ctx.data.number('ev_boss_clear_s');
+}
+
 /** The events: a kind that is due starts its warning; a warning that is over lands its bodies. */
 function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   const own = ownOf(state);
@@ -1138,8 +1152,23 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   // the three is told (below). So a kind that came due after a runner's time goes before him where both wait
   // on one gap. To undo: order the due kinds and the runner by the time each came due (own.next and
   // goldTimesS), first due first.
-  const due = gapOver && !bossNear ? EVENT_KINDS.filter((k) => now >= own.next[k]!) : [];
-  let told = false;
+  // The one place the order turns (the lead's ruling of Dec 8, 2026, 1:05 AM MT: "the runner goes before the
+  // kinds on the one step from which no later gap-over step is left before the clear window that would take
+  // him away; the lord level by the same rule; everywhere else the order by kind stands"; BALANCE.md l.328
+  // gives the runner named times, l.325 to l.327 give a kind a first time and a period: "A kind that slips
+  // by one gap loses nothing; a runner that never comes is a named thing of the plan not given").
+  // PICK (the ruling names the step and not what a runner with no place on it does): the order is the
+  // mirror of the one above. On the last step (lastStep, below) the runner is asked first; where he comes,
+  // no kind is told on that step; where he does not (none is owed, the one before him is on the field, or
+  // he has no place inside walls on this tick), the kinds are asked as ever, and he is not asked a second
+  // time on the tick. To undo: hold the kinds back on a last step for as long as a runner is owed.
+  const last = gapOver && !bossNear && lastStep(state, ctx, level);
+  let told = last && sendGold(state, ctx, level);
+  if (told) {
+    own.lastEvent = state.clock.wave;
+    ctx.emit({ type: 'eventStarted', kind: GOLD_EVENT });
+  }
+  const due = gapOver && !bossNear && !told ? EVENT_KINDS.filter((k) => now >= own.next[k]!) : [];
   for (const kind of due) {
     if (kind === 'stampede' && sweep !== null) {
       const formed = formSweep(state, ctx, sweep);
@@ -1196,7 +1225,7 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
     told = true;
     break;
   }
-  if (!told && gapOver && !bossNear && sendGold(state, ctx, level)) {
+  if (!told && !last && gapOver && !bossNear && sendGold(state, ctx, level)) {
     own.lastEvent = state.clock.wave;
     ctx.emit({ type: 'eventStarted', kind: GOLD_EVENT });
   }
