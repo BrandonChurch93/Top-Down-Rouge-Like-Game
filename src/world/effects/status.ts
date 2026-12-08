@@ -11,7 +11,8 @@
 // No new picture (the lead: "No generated picture for it: the marks you hold and code"): the ring is the
 // Iron Bulwark's wave made small and tinted (assets-src/fx-bulwark/), the stars and the glint are the small
 // lights of assets-src/fx-rings/. The five painted marks of a status (bleed, burn, chill, shock, rot) are
-// another thing and wait for Brandon's pick of their reference (assets-src/fx-status/).
+// another thing and the marks painter's (the lead's ruling of Dec 6, 2026, 4:37 AM MT, row O1755; references/kit/KIT-PARTS.md l.282); two
+// references of them, never picked, lie in assets-src/fx-status/ for whoever reads them.
 //
 // Every painter is a function of its item and of the sink's `now`: no clock of the wall, no random number,
 // no memory. It reads the state's facts off the item and changes nothing.

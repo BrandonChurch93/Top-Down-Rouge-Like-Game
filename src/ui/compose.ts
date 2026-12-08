@@ -1046,6 +1046,18 @@ function crosses(part: Rect, box: Rect): boolean {
   return out && on;
 }
 
+/**
+ * THE CHEST'S SHOW STANDS ON ITS OWN GROUND (kit/addenda/045-the-chests-show-on-a-darker-ground.md, rule 1: "On
+ * every moment of the chest's show, from the chest landing to the close of its summary, and under a lesson laid
+ * over it, the ground between the field and the show is black at `chest_show_ground_black`"; rule 4: "the page
+ * answering the layouts' `"dim": "play"` with the chest's value on a chest moment"). The carried files of the
+ * chest's screen say live play's ground; where the ground is laid, the styles' row of the chest is taken in its
+ * place (src/data/ui/styles.json `dim_layer_chest`, made by the data from the setting: no strength is typed
+ * here). Level up, Evolve and Pause are other screens and keep the word their files carry (rule 2). It is done
+ * here and not on the file: a screen opened from outside is its file as it stands (src/ui/bound.ts).
+ */
+export const CHEST_GROUND = { screen: 'chest', says: 'play', lays: 'chest' } as const;
+
 export function compose(carried: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
   // A plate that holds a name and its kind word lays them by the rooms its row of the register names, on the
   // taller plate where the name needs two lines (the lead's order of Dec 5, 2026, 7:55 PM MT; `platedWords`):
@@ -1254,7 +1266,10 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     let own: Piece | null = null;
 
     if (el.dim !== undefined && el.dim !== false) {
-      const key = el.dim === true ? 'dim_layer' : `dim_layer_${el.dim}`;
+      // The chest's show stands on its own ground (`CHEST_GROUND`): a file of the chest's screen that says live
+      // play's ground is answered with the chest's row, bound or opened from outside; the file is not changed.
+      const ground = el.dim === CHEST_GROUND.says && carried.screen_id === CHEST_GROUND.screen ? CHEST_GROUND.lays : el.dim;
+      const key = ground === true ? 'dim_layer' : `dim_layer_${ground}`;
       const row = st[key] as { color: string } | undefined;
       if (!row) throw new Error(`The layout asks for the dim layer "${key}", which styles.json does not hold.`);
       // A layer told the light its ground keeps (`light`, a binder's word on a frame of a moment) is its style's

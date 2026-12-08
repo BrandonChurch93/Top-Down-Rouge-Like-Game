@@ -424,6 +424,84 @@ describe('Flashing (rule 11)', () => {
         expect(lit.nows).toEqual(on.nows.slice(at));
       }
     });
+
+    // The lead's ruling of Dec 7, 2026, 6:36 PM MT ("the ask keeps the step Flashing was turned on at"): the app
+    // reads the steps since the newest flash from the schedule of the ask as it stands (src/app/core.ts,
+    // `showAsk`), so that list must hold what was told and no flash of before the turn.
+    it(`${part.word} of ${count}, Flashing turned on at any step: the schedule of the ask lists the flashes the player told and none before that step`, () => {
+      const off = ride(opening(count, part, { flashing: false }));
+      const steps = off.nows.length - 1;
+      expect(begin(opening(count, part), DATA).ask.flashingAt ?? null).toBeNull();
+      for (let at = 1; at <= steps; at++) {
+        const turned = moved(off.before[at]!, CALM);
+        expect(turned.ask.flashingAt).toBe(at);
+        expect(moved(turned, CALM)).toBe(turned);
+        const lit = rideOn(turned);
+        const told: number[] = [];
+        lit.nows.forEach((now, n) => {
+          if (now.flash) told.push(now.step);
+          expect(scheduleOf(lit.asks[n]!).flashes.filter((f) => f <= now.step), `turned on at step ${at}, on step ${now.step}`).toEqual(told);
+        });
+      }
+      // Told before the first asking, the part begins with it: the list is whole.
+      const first = moved(begin(opening(count, part, { flashing: false }), DATA), CALM);
+      expect(first.ask.flashingAt ?? null).toBeNull();
+      expect(scheduleOf(first.ask)).toEqual(scheduleOf(begin(opening(count, part), DATA).ask));
+    });
+
+    // The lead's ruling of Dec 7, 2026, 7:14 PM MT: "after Flashing is turned off in a show, the afterglow of an
+    // earlier flash does NOT come back when Flashing is turned on again; what comes after starts from the next
+    // flash told."
+    it(`${part.word} of ${count}, Flashing turned off after a flash and on again: the flash of before does not come back to the list, and what is told goes on as if it had never been off`, () => {
+      const on = ride(opening(count, part));
+      const dark: Tell = (p) => moved(p, { ...CALM, flashing: false });
+      const bright: Tell = (p) => moved(p, CALM);
+      const last = on.nows.length - 1;
+      let held = 0;
+      for (const flash of on.nows.filter((now) => now.flash).map((now) => now.step)) {
+        // Off on the step after the flash, on again on the step after that: its afterglow would still stand.
+        const off = flash + 1, again = flash + 1 + 1;
+        if (again >= last) continue;
+        const r = rideOn(on.before[off]!, { [off]: [dark], [again]: [bright] });
+        expect(r.nows[0]!.flash).toBe(false);
+        expect(r.nows.slice(again - off)).toEqual(on.nows.slice(again));
+        const told: number[] = [];
+        r.nows.forEach((now, n) => {
+          if (now.step < again) { expect(scheduleOf(r.asks[n]!).flashes, `off on step ${now.step}`).toEqual([]); return; }
+          if (now.flash) told.push(now.step);
+          expect(scheduleOf(r.asks[n]!).flashes.filter((f) => f <= now.step), `off at ${off}, on again at ${again}, on step ${now.step}`).toEqual(told);
+        });
+        held += 1;
+      }
+      expect(held).toBeGreaterThan(0);
+    });
+
+    it(`${part.word} of ${count}, Flashing turned off and on twice: the step kept is the one it was last turned on at, so a flash told between the two does not come back either`, () => {
+      const on = ride(opening(count, part));
+      const dark: Tell = (p) => moved(p, { ...CALM, flashing: false });
+      const bright: Tell = (p) => moved(p, CALM);
+      const last = on.nows.length - 1;
+      // The first time: off on the first step a telling moves the ask of, on again on the step after it.
+      const first = 1, second = first + 1;
+      let held = 0;
+      for (const flash of on.nows.filter((now) => now.flash).map((now) => now.step)) {
+        const off = flash + 1, again = flash + 1 + 1;
+        if (flash <= second || again >= last) continue;
+        const r = rideOn(on.before[first]!, { [first]: [dark], [second]: [bright], [off]: [dark], [again]: [bright] });
+        const told: number[] = [];
+        r.nows.forEach((now, n) => {
+          const ask = r.asks[n]!;
+          if (now.step >= second && now.step < off) expect(ask.flashingAt, `on step ${now.step}`).toBe(second);
+          if (now.step === flash) expect(now.flash, `the flash of step ${flash} was told`).toBe(true);
+          if (now.step < again) return;
+          expect(ask.flashingAt, `on step ${now.step}`).toBe(again);
+          if (now.flash) told.push(now.step);
+          expect(scheduleOf(ask).flashes.filter((f) => f <= now.step), `on again at ${again}, on step ${now.step}`).toEqual(told);
+        });
+        held += 1;
+      }
+      expect(held).toBeGreaterThan(0);
+    });
   }
 });
 

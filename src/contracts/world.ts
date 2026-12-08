@@ -190,6 +190,7 @@ export interface WorldItem {
    * while the bodies' painter names its ice for that form alone. rider: a word of RiderItemForm, ''
    * on the knight's own item and `safetyRing` on the ring of his safety. solid, the look `barrier`: '',
    * `foot` or `falling` (see `lanedAt`). Else '' or a damage class.
+   * burst, the look `keg_lob`: '' on the keg in the air, `shadow` on its shadow under the bodies (kegs.ts).
    */
   readonly form: string;
   /** A share from 0 to 1: how far a tell has run, how much of a mark's life is spent. */

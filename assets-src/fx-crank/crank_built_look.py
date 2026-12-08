@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """THE QUARRELMASTER'S CRANK GLINT, THE BUILT PAINTER BESIDE THE FILM'S DRAFT: a LOOK, read from the drawn pictures.
 
+PROOF OF A LOOK MADE, KEPT AS IT WAS; IT DOES NOT RUN ON THIS TREE: the dev draft C it holds the built glint against (src/world/effects/dev/crank.ts) is gone
+by the lead's ruling of Dec 7, 2026, 6:10 PM MT ("THE OFFERS ARE CLOSED"). MEASURED on 6fed8117a1eca00a754e4612353898906f478a8b (its measures' file says so);
+the pictures it reads were drawn last by 5cf21056ec819af72e9488b927bc7ffaa70e67c5 (STATED: not run again there). The look that stands in its place on this
+tree: crank_wired_look.py.
+
 The lead's ruling of Dec 7, 2026, 3:58 PM MT: "(1) C, your pick ... (2) Built, the glint takes the place of the handles knuckle from the layers book and from
 no point picked by eye on your page". The built painter (src/world/effects/crank.ts) is in no line of the game yet (the Quarrelmaster's line is the giants'
 painter's), so the dev page lays it as that line would: after the body's painter, on the body's own item (dev.ts, crankWrap, the way `built`). The standing

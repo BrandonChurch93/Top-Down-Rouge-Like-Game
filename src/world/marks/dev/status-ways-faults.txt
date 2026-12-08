@@ -1,0 +1,11 @@
+A, flat or plastic material: one flat tone and one lit dot a mark; beside the painted bodies they read as stickers laid on the picture.
+A, visible seam or edge: every slanted side is a stair at true size (nothing smooths the code's shapes).
+A, one thing reads as another: the drop reads as water, and on the pale ground as an empty outline (its silver is that floor's colour); Rot reads as a leaf or a splat on grass; the star reads as a glint, not a spark.
+B, blurry where it should be sharp: reduced one in five to one in eight, its edges are soft and the spore's knobs and the flame's inner lights are specks; smoothed by this script: how the game's drawer would land such a picture at this size was NOT TRIED.
+B, visible seam or edge: its dark outline is thin and soft, and on the dark ground it is lost (the marks stand by their own light there); the star's outline is the badge's ground cut by a ring, uneven at its points.
+B, parts pass through each other: filling their box, two marks of a row all but touch, and in the clump the flame lies on the spore; a row over a health mark stands a hair above it.
+B, one thing reads as another: the star is the broadest thing of the row and reads as a compass star; the spore reads as a green ball. B is a generated picture, never picked, cut by a script: nothing of it is fit to ride as it stands.
+C, flat or plastic material: three flat tones in bands with the same stairs as A; the gain shows on the drop, the flame and the star and hardly on the spore.
+C, one thing reads as another: the flake's arms are split lengthwise into light and shade, so it reads greyer and busier than A's and less as ice; the shade on thin parts reads as a second outline.
+C, visible seam or edge: the lit patch of the drop's belly and of the flame's foot is a hard round; the spore's shade breaks into crumbs between its knobs.
+ALL THREE, does not match the approved picture: none is approved; no mark here is wired, and none was seen in motion, on a real GPU or on a phone's screen (the phone's window is drawn on this machine).

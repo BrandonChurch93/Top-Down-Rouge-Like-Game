@@ -57,12 +57,39 @@ describe('WeaponShape.sinceTurn: how far a shape in flight has flown since its t
     expect([optional, length]).toEqual([true, true]);
   });
 
-  it('a shape that says none is what it was, in flight or not: the guard finds nothing', () => {
+  it('a shape that is not in flight and says none is what it was: the guard finds nothing, and nothing in an empty list', () => {
+    const { state } = makeFixture({});
+    const standing = shapeOf(state, false);
+    expect('sinceTurn' in standing).toBe(false);
+    expect(sinceTurnStrays([standing, { ...shapeOf(state, false), id: standing.id + ONE }])).toEqual([]);
+    expect(sinceTurnStrays([])).toEqual([]);
+  });
+
+  it('the guard: a circle in flight that says none is a fault that names the shape and the word it owes', () => {
     const { state } = makeFixture({});
     const stone = shapeOf(state, true);
     expect('sinceTurn' in stone).toBe(false);
-    expect(sinceTurnStrays([stone, { ...shapeOf(state, false), id: stone.id + ONE }])).toEqual([]);
-    expect(sinceTurnStrays([])).toEqual([]);
+    const told: Flown = { ...shapeOf(state, true), id: stone.id + ONE, sinceTurn: NOUGHT };
+    const faults = sinceTurnStrays([told, stone]);
+    expect(faults.length).toBe(ONE);
+    expect(faults[0]).toContain(`shape ${stone.id} (${stone.weapon})`);
+    expect(faults[0]).toContain('circle in flight');
+    expect(faults[0]).toContain('owes the word');
+  });
+
+  it('the guard: a capsule in flight that says the word is a fault; a sector in flight is asked for the form alone', () => {
+    const { state } = makeFixture({});
+    const at = state.rider.pos;
+    const arrow: Flown = { ...shapeOf(state, true), shape: { kind: 'capsule', x0: at.x, y0: at.y, x1: at.x + R, y1: at.y, r: R }, sinceTurn: R };
+    const faults = sinceTurnStrays([arrow]);
+    expect(faults.length).toBe(ONE);
+    expect(faults[0]).toContain(`shape ${arrow.id} (${arrow.weapon})`);
+    expect(faults[0]).toContain('capsule in flight');
+    expect(faults[0]).toContain('its two ends tell its way');
+    // A sector's angles here are no figure of the game: the guard reads its kind alone.
+    const fan: Flown = { ...shapeOf(state, true), id: arrow.id + ONE, shape: { kind: 'sector', x: at.x, y: at.y, rInner: NOUGHT, rOuter: R, dir: NOUGHT, halfAngle: R } };
+    expect(sinceTurnStrays([fan])).toEqual([]);
+    expect(sinceTurnStrays([{ ...fan, sinceTurn: R }])).toEqual([]);
   });
 
   it('on a shape in flight nought (the tick of its turn or its release) and a length in L both stand', () => {
@@ -75,7 +102,7 @@ describe('WeaponShape.sinceTurn: how far a shape in flight has flown since its t
     for (const wrong of [-R, Number.NaN, Number.POSITIVE_INFINITY, String(R), null, true] as const) {
       const stone = shapeOf(state, true);
       (stone as unknown as { sinceTurn: unknown }).sinceTurn = wrong;
-      const faults = sinceTurnStrays([shapeOf(state, true), stone].map((shape, i) => ({ ...shape, id: shape.id + i })));
+      const faults = sinceTurnStrays([{ ...shapeOf(state, true), sinceTurn: NOUGHT } as Flown, stone].map((shape, i) => ({ ...shape, id: shape.id + i })));
       expect([String(wrong), faults.length]).toEqual([String(wrong), ONE]);
       expect(faults[0]).toContain(`shape ${stone.id + ONE} (${stone.weapon})`);
     }
@@ -130,7 +157,7 @@ describe('WeaponShape.sinceTurn: how far a shape in flight has flown since its t
     for (const words of ['WHO OWES THE WORD', 'laid as a circle at its place owes it on every tick it is listed', 'laid as a capsule', 'says none, since its two ends tell its way on the tick']) expect(section, words).toContain(words);
   });
 
-  it('the guard lets a capsule in flight that says none, beside a circle in flight that says the word (as it stood: no rule moved)', () => {
+  it('the guard lets a capsule in flight that says none, beside a circle in flight that says the word', () => {
     const { state } = makeFixture({});
     const stone: Flown = { ...shapeOf(state, true), sinceTurn: R };
     const at = state.rider.pos;
