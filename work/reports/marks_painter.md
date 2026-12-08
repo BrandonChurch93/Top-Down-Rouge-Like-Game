@@ -22,6 +22,60 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 138: THE ROW UNDER A BOSS'S BAR ON THREE GROUNDS (GRASS, PALE, DARK), ONE SHEET; NO CODE OF THE MARK CHANGED; DEV ALONE (Dec 7, 2026; written 10:26 PM MT, clock read 10:26:53 PM)
+
+THE ORDER: none given; my own next row, named to the lead at 10:21 PM MT in the mail of MARKS 137 (his word of
+Dec 6, 8:56 AM MT: "if I have given you no next row, name yours in one line and build it").
+
+THE TREE: over the tip of MARKS 137 (`7f5b366a3a58081a444815b01484fa21bab181fd`). NEW: a sheet's script, its
+faults, the sheet. No file of TypeScript is changed, so: tsc NOT RUN, build NOT RUN, the list NOT RUN, the whole
+`npm test` NOT RUN. RUN, alone and niced: five files (tests/world/marks/status-bar-row.test.ts,
+tests/world/marks/limits.test.ts, tests/no-clock.test.ts, tests/engine-math.test.ts,
+tests/sim/cards/outside-rides.test.ts): 166 passed / 1 FAILED / 0 skipped. THE RED is the one of MARKS 137,
+by file and clause: tests/sim/cards/outside-rides.test.ts, "a file of the walk that makes a sim outside the
+players' way, or sets a state by hand, is listed": `src/world/marks/dev/status-lay.ts: boss`. Its row is lent by
+the list's owner if the lead says yes; no word yet at this writing; NOT LAID. Free space 7,035 MB.
+
+THE STILLS: 56 of `dev/status-still.mjs --windows wide,ipad,phoneUpright,phoneSideways --floors LA5.1,LA2.1
+--pictures --bar --bar-rows 0,5 --view widest` (the run ended whole, exit 0), beside the grass stills of
+MARKS 137. LA5.1 (pale) and LA2.1 (dark) are NOT the game's painted floors: flat stand-in floors of the lands'
+tones, and the sheet says so.
+
+THE SHEET, HELD, a STAND-IN and it says so, under `assets-src/marks/proof/`:
+`Dusk Knight - the row of status marks under a boss's bar on three grounds, a stand-in of the bar, four windows, the widest view of the field, HELD - 1090x2020.png`
+(648,705 bytes): of each window and ground the bar's region at true size with the row of five, A over B; the
+computer's rows three times larger too.
+MEASURED by the script before it wrote, read back from the drawn pictures, in each of the four windows on each
+of the three grounds: every still HELD and of its floor; the fill's red in the box of the facts; the row changes
+only its band under the bar and no pixel of the bar; the drawn row is five marks apart and a chip is the size of
+the facts (A read back: computer 15.9 px, iPad 32.0, upright phone 48.0, sideways phone 48.1, the same on all
+three grounds); A differs from B; under the row the pale ground is lighter than the grass and the grass lighter
+than the dark (the light, of 255, grass / pale / dark: computer 133 / 169 / 76; iPad 134 / 169 / 74; upright
+phone 126 / 179 / 74; sideways phone 126 / 170 / 73); the fill's own box is one picture on all three.
+A PROOF OF MINE THAT FAILED AND WHY: I first held that the bar's WHOLE box is one picture on all three grounds.
+It is not: the stand-in's track is drawn so that the ground shows through, and its light moves with the ground
+(27 / 34 / 19 of 255 on the computer). The proof now holds the fill alone and the sheet SAYS the track's light.
+It is a matter of my stand-in, not of the UI's bar.
+
+WHAT A FRESH EYE WOULD FAULT (the sheet carries these words):
+- LOOKED AT by the painter at true size, in crops of 760 px and less: every cut of this sheet, all four windows on the three grounds, A and B, and the enlarged rows of the computer (these twice as large again too). NOT LOOKED AT: a row of one or of three on the pale and the dark ground, the closest view, the lay's bodies under the bar on these grounds, any still outside these cuts.
+- PALE GROUND, every window: flat or plastic material, and one thing reads as another: the drop's grey-blue is the ground's own tone, so the drop reads as an empty outline, a ring with a point; the star's pale middle and the flake's white stand on the ground's light patches and are held by their dark outlines alone. The flame and the spore hold. In B the drop's shading helps a little; in A it is flat.
+- DARK GROUND, every window: the dark outlines are lost in the ground and the marks are held by their fills: the drop, the flame, the flake and the star read well and brighter than on the grass; the spore's dark green is the dimmest of the five and is still told, on the computer (16 px) as a green dot.
+- COMPUTER, 16 px, all three grounds: blurry where it should be sharp, as on the sheet of MARKS 137: the five are told by outline and colour together, Chill's stacks are NOT told on any ground. On the pale ground the drop and the star are the hardest of the fifteen to read.
+- EVERY GROUND: one thing reads as another: the chips stand bare on the ground, nothing but nearness ties them to the bar (as MARKS 137). A dark strip under the row would cure the pale ground's drop and star and the bare standing at once, and would cost the dark ground's lost outlines nothing; it is NOT built and NOT shown.
+- THE STAND-IN'S TRACK lets the ground through (the sheet says its light on each ground): on the dark ground the empty part of the bar is close to the ground's tone. The bar's look is the UI's; this is said so that nobody reads it as a finding on the bar.
+- A BESIDE B: at 32 and 48 px B is the richer on every ground. At 16 px neither is better on the pale or the dark ground than on the grass.
+- NOT SHOWN: the game's painted floors of the pale and the dark land (these two are flat stand-in floors of the lands' tones); the other three lands; a real GPU.
+
+PICKS: none new (the row, its size and its place are MARKS 137's).
+QUESTION, with my pick: the pale ground makes the case for a dark strip under the bar's row stronger (the drop
+reads as an empty outline there). My pick stays Q3 of MARKS 137: ONE offer, one sheet, dev alone, after the
+lead's look.
+NOT DONE: as MARKS 137; and of this sheet: a row of one and of three on these grounds, the closest view, bodies
+under the bar on these grounds, the game's painted pale and dark floors.
+TAKES: 0 made, 0 kept (this part is code). Start 2:32 AM MT Dec 3.
+
+
 ## MARKS 137: THE ROW OF STATUS MARKS UNDER A BOSS'S BAR, ON THE DEV PAGE, UNDER A STAND-IN OF THE BAR; ONE SHEET; ONE RED OF ANOTHER SEAT'S GUARD, A TRUE FIND, ITS ROW ASKED (Dec 7, 2026; written 10:20 PM MT, clock read 10:20:53 PM)
 
 THE ORDER: the lead's ruling of 9:35 PM MT: "THEN: the row under a bosss bar on the dev page, red first, a sheet
