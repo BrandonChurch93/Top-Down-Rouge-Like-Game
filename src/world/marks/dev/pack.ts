@@ -13,7 +13,7 @@
 // the very state these stills draw (dev/rides-cover.mjs --dense). It reads no clock and is handed none (the measure times its calls from its own side).
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
-import { kitCardDurationS, kitCardNumber, levels, settingNumber } from '../../../data/index';
+import { kitCardDurationS, kitCardNumber, levels, proseNumber, settingNumber } from '../../../data/index';
 import type { State } from '../../../sim/contract/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import { enter, install } from '../../index';
@@ -427,9 +427,9 @@ const packDev = {
     if (!shown) throw new Error('Nothing is loaded: call packDev.load first');
     return shown.enemies.map((e) => ({ id: e.id, x: e.pos.x, y: e.pos.y }));
   },
-  /** Of the chase (dev/status-chase.ts; MARKS 164): its casts, how many hounds, its seconds, the rules' steps in a second, the least cure's share of a mark a step and the share over which a move is a hop, its steering and each cast's words and turns. */
-  statusChase(): { casts: readonly string[]; hounds: number; seconds: number; hz: number; ease: number; hop: number; steer: typeof STATUS_CHASE.steer; words: typeof STATUS_CHASE.casts; ways: readonly string[] } {
-    return { casts: CHASE_CASTS, hounds: STATUS_CHASE.hounds, seconds: STATUS_CHASE.seconds, hz: settingNumber('sim_step_hz'), ease: STATUS_CHASE.ease, hop: STATUS_CHASE.hop, steer: STATUS_CHASE.steer, words: STATUS_CHASE.casts, ways: CHASE_WAYS };
+  /** Of the chase (dev/status-chase.ts; MARKS 164): its casts, how many hounds, its seconds, the rules' steps in a second, the least cure's share of a mark a step and the share over which a move is a hop, its steering and each cast's words and turns; and the three sizes a mark over a foe is reckoned from, as the data holds them: the mark's own in L, the floor and the chip in points. */
+  statusChase(): { casts: readonly string[]; hounds: number; seconds: number; hz: number; ease: number; hop: number; steer: typeof STATUS_CHASE.steer; words: typeof STATUS_CHASE.casts; ways: readonly string[]; iconL: number; floorPt: number; chipPt: number } {
+    return { casts: CHASE_CASTS, hounds: STATUS_CHASE.hounds, seconds: STATUS_CHASE.seconds, hz: settingNumber('sim_step_hz'), ease: STATUS_CHASE.ease, hop: STATUS_CHASE.hop, steer: STATUS_CHASE.steer, words: STATUS_CHASE.casts, ways: CHASE_WAYS, iconL: proseNumber('status_icon_L'), floorPt: settingNumber('status_icon_min_pt'), chipPt: settingNumber('hud_status_chip_pt') };
   },
   /**
    * The chase last loaded, `n` steps of the rules' clock on: each step by the rules' own step (the knight's

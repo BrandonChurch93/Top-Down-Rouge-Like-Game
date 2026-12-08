@@ -277,6 +277,12 @@ describe('dev: the chase for a film of the rows in motion (MARKS 164)', () => {
     expect(C.ease).toBeGreaterThan(0);
     expect(C.ease).toBeLessThanOrEqual(C.hop);
     expect(C.ease).toBe(C.hop);
+    // A move of the length itself is no hop, to within the rounding of a sum (0.1 + 0.2 is a hair over 0.3).
+    expect(0.1 + 0.2).toBeGreaterThan(0.3);
+    expect(chaseRowMoves([row([1], 0, 0)], [row([1], 0.1 + 0.2, 0)], 0.3).hops).toBe(0);
+    expect(chaseMoves([row([1], 0, 0)], [row([1], 0.1 + 0.2, 0)], 0.3).hops).toBe(0);
+    expect(chaseRowMoves([row([1], 0, 0)], [row([1], 0.31, 0)], 0.3).hops).toBe(1);
+    expect(chaseMoves([row([1], 0, 0)], [row([1], 0.31, 0)], 0.3).hops).toBe(1);
   });
 
   it('the least cure of a hop: a row goes from where its bearer\'s row stood the step before towards where it would stand, never farther than the length asked in one step; a row whose bearer bore none before stands where it would', () => {

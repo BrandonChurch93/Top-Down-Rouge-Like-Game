@@ -190,6 +190,9 @@ export function chaseChanges(before: readonly ChaseRow[], after: readonly ChaseR
   return { joins, partings };
 }
 
+/** A move of the length asked itself is no hop: the length is taken a hair longer, for the rounding of a sum. */
+const HAIR = 1 + 1e-9;
+
 /**
  * How far the row that holds a body's words moved from one step to the next, body by body (those that bear a
  * row in both): the greatest, whose it was, and how many moved more than `over`. `shift`: what is taken from
@@ -208,7 +211,7 @@ export function chaseMoves(before: readonly ChaseRow[], after: readonly ChaseRow
       if (!b) continue;
       rows++;
       const far = Math.hypot(r.x - b.x - shift.x, r.foot - b.foot - shift.y);
-      if (far > over) hops++;
+      if (far > over * HAIR) hops++;
       if (far > most) { most = far; whose = id; }
     }
   }
@@ -235,7 +238,7 @@ export function chaseRowMoves(before: readonly ChaseRow[], after: readonly Chase
     if (!b) continue;
     rows++;
     const far = Math.hypot(r.x - b.x - shift.x, r.foot - b.foot - shift.y);
-    if (far > over) hops++;
+    if (far > over * HAIR) hops++;
     if (far > most) { most = far; whose = r.bearer; }
   }
   let lost = 0;

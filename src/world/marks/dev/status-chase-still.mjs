@@ -27,6 +27,8 @@ const EVERY = Math.max(1, Math.round(Number(a.every ?? 4)));
 const ONLY = a['measure-only'] === true || a['measure-only'] === 'true';
 // --foe-size chip: the plain foe's marks at the chip's size where that is the lesser, in every way (the computer).
 const SIZE = a['foe-size'] === 'chip' ? 'chip' : null;
+// --view closest|widest: the field zoom's start (dev/pack-state.ts, Asked.view); left out, widest.
+const VIEW = a.view === 'closest' ? 'closest' : 'widest';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/chase';
 const PAGE = '/src/world/marks/dev/pack.html';
 
@@ -65,7 +67,7 @@ try {
     const chase = await page.evaluate(() => window.packDev.statusChase());
     if (!chase.casts.includes(CAST)) throw new Error(`the chase has no cast "${CAST}": ${chase.casts.join(', ')}`);
     const STEPS = Math.round(chase.seconds * chase.hz);
-    const asked = { land: 'LA1', level: 1, lay: 'status', pack: 'free', marks: 'live', still: true, view: 'widest', statusWay: 'picture', pips: 'corner', pipLook: 'blue', chase: CAST, ...(SIZE ? { foeSize: SIZE } : {}) };
+    const asked = { land: 'LA1', level: 1, lay: 'status', pack: 'free', marks: 'live', still: true, view: VIEW, statusWay: 'picture', pips: 'corner', pipLook: 'blue', chase: CAST, ...(SIZE ? { foeSize: SIZE } : {}) };
 
     // PASS ONE: the measures of every step.
     const t0 = Date.now();
@@ -91,13 +93,16 @@ try {
     const y1 = Math.min(even(height), even(Math.max(...reach.map((r) => r.y1)) + rim + 1));
     const cut = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
     const facts = {
-      tool: 'status-chase-still', cast: CAST, window: name, width, height, browser: version, drawing, foeSize: SIZE,
-      chase, steps: STEPS, every: EVERY, pxPerL: loaded.pxPerL ?? null, loaded: { enemies: loaded.enemies, land: loaded.land },
+      tool: 'status-chase-still', cast: CAST, window: name, view: VIEW, width, height, browser: version, drawing, foeSize: SIZE,
+      chase, steps: STEPS, every: EVERY, pxPerL: loaded.pxPerL ?? null, pxPerPt: loaded.pxPerPt ?? null,
+      // WHICH SIZE GOVERNS in this window, in pixels: the mark's own (the data's L), the floor and the chip (the data's points); the mark as it is laid, and the lesser of it and the chip.
+      sizes: { own: chase.iconL * loaded.pxPerL, floor: chase.floorPt * loaded.pxPerPt, chip: chase.chipPt * loaded.pxPerPt, laid: loaded.statusSizeL * loaded.pxPerL, plain: Math.min(loaded.statusSizeL * loaded.pxPerL, chase.chipPt * loaded.pxPerPt) }, loaded: { enemies: loaded.enemies, land: loaded.land },
       hop: { step: hopStep, by: hopBy, from: hopFrom, steps: chase.hz }, cut, steppedSeconds: stepped,
       measured: Object.fromEntries(Object.entries(measured).map(([w, m]) => [w, { measure: m.measure, mark: m.mark, scale: m.scale, reach: m.reach }])),
       series: Object.fromEntries(Object.entries(measured).map(([w, m]) => [w, m.series])),
       stills: [], outside: outside.length, errors: [],
     };
+    console.log(`${CAST} ${name} ${VIEW}: sizes own ${facts.sizes.own.toFixed(2)} floor ${facts.sizes.floor.toFixed(2)} chip ${facts.sizes.chip.toFixed(2)} laid ${facts.sizes.laid.toFixed(2)} plain ${facts.sizes.plain.toFixed(2)} px (${loaded.pxPerL.toFixed(2)} px an L, ${loaded.pxPerPt} px a point)`);
     console.log(`${CAST} ${name}: ${STEPS} steps in ${stepped.toFixed(1)} s; hop second from step ${hopFrom} (step ${hopStep}: ${hopBy}); cut ${cut.w}x${cut.h} at ${cut.x},${cut.y}`);
     for (const way of chase.ways) { const m = measured[way].measure; console.log(`  ${way}: joins ${m.joins} partings ${m.partings} rows ${m.rows.least}..${m.rows.most} ground ${m.ground.most.toFixed(2)} px at ${m.ground.step} (${m.ground.steps} steps over) drawn ${m.drawn.most.toFixed(2)} px at ${m.drawn.step} (${m.drawn.steps} steps over, ${m.drawn.lost} lost) screen ${m.screen.most.toFixed(2)} px at ${m.screen.step} (${m.screen.steps} steps over) body ${m.body.ground.toFixed(2)}/${m.body.screen.toFixed(2)} under ${(m.under.mean * 100).toFixed(1)}% over ${(m.over.mean * 100).toFixed(1)}% mark ${measured[way].mark.toFixed(2)} px`); }
 
@@ -125,7 +130,7 @@ try {
     }
     facts.errors = errors;
     facts.outside = outside.length;
-    writeFileSync(at(`${OUT}/${CAST}-${name}${SIZE ? '-chip' : ''}-FACTS.json`), JSON.stringify(facts, null, 1));
+    writeFileSync(at(`${OUT}/${CAST}-${name}${VIEW === 'closest' ? '-closest' : ''}${SIZE ? '-chip' : ''}-FACTS.json`), JSON.stringify(facts, null, 1));
     if (errors.length > 0 || outside.length > 0) { failed = true; console.error(`status chase: ${errors.length} errors, ${outside.length} asked outside: ${errors.slice(0, 3).join(' | ')}`); }
     await context.close();
   }
