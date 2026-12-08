@@ -11,7 +11,9 @@
 // of the row as the game lays it now, the row's middle under the bar's middle (layStatusRow): the place of
 // the i-th of n marks is i less half of n less one, in steps of the row. A BODY THAT IS NOT THERE (null)
 // takes its marks with it: they are counted apart and are no ends, and what it shows when it is back began
-// while it was away: no change either. It types no number of the game.
+// while it was away: no change either. BESIDE IT (MARKS 147), A MOVE OF A ROW GROWN FROM A KEPT LEFT END (dev/
+// status-bar.ts, BAR_ROW_WAYS, `left`): a moment at which a mark that stays has another number in the row,
+// counted from its left end. With kept places no mark ever moves. It types no number of the game.
 import { statusRowOf, type StatusMarkLook } from '../status';
 
 export interface RowChange { tick: number; look: StatusMarkLook; kind: 'begins' | 'ends' }
@@ -24,6 +26,8 @@ export interface RowTold {
   /** The ticks with one change or more, and those of them at which a mark that stays is laid elsewhere. */
   moments: number;
   moves: number;
+  /** The moments at which a mark that stays has another number in the row counted from its left end (a row grown from a kept left end). */
+  movesLeft: number;
   /** The most marks the row held at once. */
   most: number;
   /** The fewest ticks between two moments that follow each other, and the two ticks; null with fewer than two moments. */
@@ -42,7 +46,7 @@ function placesOf(row: readonly StatusMarkLook[]): Map<StatusMarkLook, number> {
 }
 
 export function rowWatch(): { see(tick: number, shown: readonly string[] | null): void; told(): RowTold } {
-  const told: RowTold = { ticks: 0, shownTicks: 0, begins: 0, ends: 0, moments: 0, moves: 0, most: 0, shortest: null, gaps: [], goneWithBody: 0, changes: [] };
+  const told: RowTold = { ticks: 0, shownTicks: 0, begins: 0, ends: 0, moments: 0, moves: 0, movesLeft: 0, most: 0, shortest: null, gaps: [], goneWithBody: 0, changes: [] };
   /** The row of the tick seen before; null before the first and while the body is away. */
   let before: StatusMarkLook[] | null = null;
   let lastMoment: number | null = null;
@@ -69,6 +73,7 @@ export function rowWatch(): { see(tick: number, shown: readonly string[] | null)
           const from = placesOf(was);
           const to = placesOf(row);
           if (row.some((look) => from.has(look) && from.get(look) !== to.get(look))) told.moves += 1;
+          if (row.some((look) => was.includes(look) && was.indexOf(look) !== row.indexOf(look))) told.movesLeft += 1;
           if (lastMoment !== null) {
             const ticks = tick - lastMoment;
             told.gaps.push(ticks);

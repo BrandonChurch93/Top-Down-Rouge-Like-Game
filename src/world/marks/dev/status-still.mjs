@@ -92,7 +92,11 @@ if ((a.bar === true || a.bar === 'true') && (a['bar-strip-ring'] === true || a['
 if ((a.bar === true || a.bar === 'true') && (a['bar-low'] === true || a['bar-low'] === 'true') && WALK === 0) for (const shot of SHOTS.filter((s) => /-bar-\d/.test(s))) SHOTS.push(`${shot}-low`);
 // --bar-kept: beside each still of a row under the bar that bears a mark the same still with a place kept for
 // each of the five (dev/status-bar.ts, BAR_ROW_WAYS, `kept`; MARKS 143, an offer): `…-kept`.
-if ((a.bar === true || a.bar === 'true') && (a['bar-kept'] === true || a['bar-kept'] === 'true') && WALK === 0) for (const shot of SHOTS.filter((s) => /-bar-[1-5]/.test(s))) SHOTS.push(`${shot}-kept`);
+const ROWED = (a.bar === true || a.bar === 'true') && WALK === 0 ? SHOTS.filter((s) => /-bar-[1-5]/.test(s)) : [];
+if (a['bar-kept'] === true || a['bar-kept'] === 'true') for (const shot of ROWED) SHOTS.push(`${shot}-kept`);
+// --bar-left: beside each still of a row under the bar that bears a mark the same still with the row grown from
+// the left end of the five places (dev/status-bar.ts, BAR_ROW_WAYS, `left`; MARKS 147, a third offer): `…-left`.
+if (a['bar-left'] === true || a['bar-left'] === 'true') for (const shot of ROWED) SHOTS.push(`${shot}-left`);
 // With --bar-foes the stills of the same view with no fight and the same pips (`marks-pips-corner`, `pictures-pips-corner`) are made too, where --pips did not: a sheet's script proves the others against them.
 if ((a.bar === true || a.bar === 'true') && (a['bar-foes'] === true || a['bar-foes'] === 'true') && WALK === 0) for (const shot of ['marks-pips-corner', ...(PICTURES ? ['pictures-pips-corner'] : [])]) if (!SHOTS.includes(shot)) SHOTS.push(shot);
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/status';
@@ -143,13 +147,13 @@ try {
         const before = await page.evaluate(() => window.packDev.statusHanded());
         const pips = /-pips-([a-z]+)/.exec(shot)?.[1] ?? null;
         const pipLook = /-look-([a-z]+)$/.exec(shot)?.[1] ?? (/-bar-\d/.test(shot) ? BAR_PIP : null);
-        const barRow = /-bar-(\d)(-foes)?(-chip-[a-z]+)?(-strip(-ring)?)?(-low)?(-kept)?$/.exec(shot)?.[1] ?? null;
-        const barFoes = /-bar-\d-foes(-chip-[a-z]+)?(-strip(-ring)?)?(-low)?(-kept)?$/.test(shot);
-        const barChip = /-chip-([a-z]+)(-strip(-ring)?)?(-low)?(-kept)?$/.exec(shot)?.[1] ?? null;
-        const barStrip = /-bar-\d(-foes)?(-chip-[a-z]+)?-strip(-ring)?(-low)?(-kept)?$/.test(shot);
-        const barStripTone = !barStrip ? null : /-strip-ring(-low)?(-kept)?$/.test(shot) ? 'ring' : 'track';
-        const barLow = /-bar-\d.*-low(-kept)?$/.test(shot);
-        const barWay = /-bar-\d.*-kept$/.test(shot) ? 'kept' : null;
+        const barRow = /-bar-(\d)(-foes)?(-chip-[a-z]+)?(-strip(-ring)?)?(-low)?(-kept|-left)?$/.exec(shot)?.[1] ?? null;
+        const barFoes = /-bar-\d-foes(-chip-[a-z]+)?(-strip(-ring)?)?(-low)?(-kept|-left)?$/.test(shot);
+        const barChip = /-chip-([a-z]+)(-strip(-ring)?)?(-low)?(-kept|-left)?$/.exec(shot)?.[1] ?? null;
+        const barStrip = /-bar-\d(-foes)?(-chip-[a-z]+)?-strip(-ring)?(-low)?(-kept|-left)?$/.test(shot);
+        const barStripTone = !barStrip ? null : /-strip-ring(-low)?(-kept|-left)?$/.test(shot) ? 'ring' : 'track';
+        const barLow = /-bar-\d.*-low(-kept|-left)?$/.test(shot);
+        const barWay = /-bar-\d.*-(kept|left)$/.exec(shot)?.[1] ?? null;
         const barShown = /-shown-([a-z+]+)-bar-/.exec(shot)?.[1]?.split('+') ?? null;
         const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot.startsWith('pictures') ? { statusWay: 'picture' } : {}), ...(pips ? { pips } : {}), ...(pipLook ? { pipLook } : {}), ...(barRow === null ? {} : { bar: Number(barRow), pips: 'corner', ...(barFoes ? { barFoes: true } : {}), ...(barChip ? { barChip } : {}), ...(barStrip ? { barStrip: barStripTone === 'ring' ? 'ring' : true } : {}), ...(barLow ? { barLow: true } : {}), ...(barWay ? { barWay } : {}), ...(barShown ? { barShown } : {}) }) };
         const loaded = await page.evaluate((q) => window.packDev.load(q), asked);

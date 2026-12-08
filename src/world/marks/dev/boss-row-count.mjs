@@ -4,7 +4,13 @@
 // changes, with the rides named").
 //
 //   node src/world/marks/dev/boss-row-count.mjs [--rides <file>,<file>] [--out <file.json>]
+//   node src/world/marks/dev/boss-row-count.mjs --recount <file.json> [--out <file.json>]
 //
+// --recount (MARKS 147): NO RIDE IS PLAYED: the changes a count's file holds, fight by fight, are handed to
+// the counter again as the rows they make (a row of none before the first), and each fight gets the moves
+// of a row grown from a kept left end (`movesLeft`) beside those of the row as now. A fight whose changes do
+// not give back the begins, the ends, the moments and the moves its file says stops the tool: so the new
+// figure stands on the very rows the first count saw.
 // Each ride (every file of replays/ and judged/ where none is named) is played headless on the rules of
 // this tree, READ ONLY, from its whole stored start with its stored inputs (tools/lib/replay-run.mjs; a
 // replay the rules or the data have left is refused, as tools/replay.mjs refuses it). No picture is drawn
@@ -42,6 +48,37 @@ try {
   const hz = data.stepHz;
   if (!(hz > 0)) throw new Error('boss row count: the data name no step rate');
   const secs = (ticks) => (ticks / hz).toFixed(2);
+  if (typeof a.recount === 'string') {
+    const stored = JSON.parse(fs.readFileSync(at(a.recount), 'utf8'));
+    if (stored.stepHz !== hz) throw new Error(`boss row count: ${a.recount} was counted at ${stored.stepHz} steps a second, the data name ${hz}`);
+    const tot = { fights: 0, moments: 0, moves: 0, movesLeft: 0 };
+    for (const ride of stored.rides) for (const f of ride.fights) {
+      const watch = rowWatch();
+      const row = new Set();
+      const first = f.changes.length ? f.changes[0].tick : 0;
+      watch.see(first - 1, []);
+      for (let i = 0; i < f.changes.length;) {
+        const tick = f.changes[i].tick;
+        for (; i < f.changes.length && f.changes[i].tick === tick; i++) {
+          const c = f.changes[i];
+          if ((c.kind === 'begins') === row.has(c.look)) throw new Error(`boss row count: ${ride.ride} fight ${f.fight}: at tick ${tick} ${c.look} ${c.kind} twice`);
+          if (c.kind === 'begins') row.add(c.look); else row.delete(c.look);
+        }
+        watch.see(tick, [...row]);
+      }
+      const t = watch.told();
+      for (const key of ['begins', 'ends', 'moments', 'moves']) if (t[key] !== f[key]) throw new Error(`boss row count: ${ride.ride} fight ${f.fight}: the changes give ${t[key]} ${key}, the file says ${f[key]}`);
+      f.movesLeft = t.movesLeft;
+      if (f.ticks > 0) { tot.fights += 1; tot.moments += t.moments; tot.moves += t.moves; tot.movesLeft += t.movesLeft; }
+      console.log(`  ${ride.ride} fight ${f.fight} (${f.card}): ${t.moments} moments; a mark that stays moves at ${t.moves} as now, at ${t.movesLeft} in a row grown from a kept left end, at 0 with kept places`);
+    }
+    console.log(`boss row count: RECOUNT of ${a.recount}, no ride played: ${stored.rides.length} rides, ${tot.fights} fights whose body stood, ${tot.moments} moments; a mark that stays moves at ${tot.moves} as now, at ${tot.movesLeft} in a row grown from a kept left end, at 0 with kept places. Every fight's changes gave back its begins, ends, moments and moves.`);
+    if (typeof a.out === 'string') {
+      fs.mkdirSync(path.dirname(at(a.out)), { recursive: true });
+      fs.writeFileSync(at(a.out), JSON.stringify(stored, null, 1));
+      console.log(`boss row count: ${a.out}: ${fs.statSync(at(a.out)).size} B`);
+    }
+  } else {
   const files = typeof a.rides === 'string' ? a.rides.split(',')
     : [REPLAY_DIR, JUDGED_DIR].flatMap((dir) => fs.readdirSync(at(dir)).filter((n) => n.endsWith('.json')).sort().map((n) => `${dir}/${n}`));
   const out = [];
@@ -88,7 +125,7 @@ try {
       for (const c of t.changes) f.looks.add(c.look);
       const row = {
         fight: f.fight + 1, card: f.card, last: f.last, stronger: f.stronger, phases: f.phases, firstTick: f.firstTick, lastTick: f.lastTick,
-        ticks: t.ticks, shownTicks: t.shownTicks, begins: t.begins, ends: t.ends, moments: t.moments, moves: t.moves, most: t.most,
+        ticks: t.ticks, shownTicks: t.shownTicks, begins: t.begins, ends: t.ends, moments: t.moments, moves: t.moves, movesLeft: t.movesLeft, most: t.most,
         shortest: t.shortest, middleGap: middle(t.gaps), goneWithBody: t.goneWithBody, left: t.begins - t.ends - t.goneWithBody, laid: f.laid, looks: [...f.looks].sort(), changes: t.changes,
       };
       // A MARK THAT ENDS AND BEGINS AGAIN: the ticks it was off, each time, by the changes in their order.
@@ -105,7 +142,7 @@ try {
       const whole = t.ticks > 0 ? `${t.ticks} ticks with its body (${secs(t.ticks)} s), a mark in the row on ${t.shownTicks} of them (${(100 * t.shownTicks / t.ticks).toFixed(1)} in 100)` : 'its body never stood';
       console.log(`  fight ${row.fight} (${f.card}${f.stronger ? ', the stronger form' : ''}${f.phases > 1 ? `, ${f.phases} phases` : ''}): ${whole}; `
         + `${t.begins} begin, ${t.ends} end (${t.begins + t.ends} changes at ${t.moments} moments), the most marks at once ${t.most}${row.looks.length ? ` (${row.looks.join(', ')})` : ''}; `
-        + `${t.moves} moments move a mark that stays; `
+        + `${t.moves} moments move a mark that stays (${t.movesLeft} in a row grown from a kept left end); `
         + (t.shortest ? `the shortest time between two moments ${t.shortest.ticks} ticks (${secs(t.shortest.ticks)} s, ticks ${t.shortest.from} and ${t.shortest.to}), the middle one ${secs(middle(t.gaps))} s` : 'no two moments')
         + `; ${offs.length} times a mark that had ended began again, ${row.blinks} of them within ${BLINK_S} s${briefest ? ` (the briefest ${briefest.look}, off ${briefest.ticks} ticks, back at tick ${briefest.at})` : ''}`
         + `; ${t.goneWithBody} marks gone with the body, ${row.left} still shown at the ride's last step`
@@ -126,6 +163,7 @@ try {
     fs.mkdirSync(path.dirname(at(a.out)), { recursive: true });
     fs.writeFileSync(at(a.out), JSON.stringify({ stepHz: hz, rides: out }, null, 1));
     console.log(`boss row count: ${a.out}: ${fs.statSync(at(a.out)).size} B`);
+  }
   }
 } finally {
   await rules.close();
