@@ -1,3 +1,399 @@
+## O2098, THE REPORT OF (3b): WHAT THE PAGE ITSELF HOLDS IN THE GRAPHICS MEMORY THROUGH A WHOLE RIDE ON THE IPAD, BY KIND AND HOLDER, AND ONE OFFER. NO BUILD. (Dec 8, 2026, 10:52 AM MT, clock read)
+
+A report alone over ef02ba825a (the sha TAKEN for T60 is not moved: this rev changes this file and nothing else; no merge). src/data/MANIFEST.json: NOT MOVED.
+
+RED FIRST: 9,600,000 B IS NOT HELD BY ANY CURE I CAN OFFER CLEAN. The lowest line of the offer below is about 15,300,000 B at the five marks measured (from 19,255,328 B), and with the lead's arithmetic that leaves the peak at about 302.7 MB, STILL OVER the 300 MB line. Why: 5,500,000 B of the page's own is the Level Up hand laid ahead of its opening (the cure of the hand's long first picture, the 25 ceiling), and it stands the whole ride.
+
+YOUR READING OF WHAT THE PEAK COUNTS IS RIGHT (READ): pipeline/PICTURE-MEMORY.page.json `windows.ipad.ride` is 11,128,852 B and pipeline/PICTURE-MEMORY.tsv l.417 counts it in the peak of 298.5 MB ("the page's own textures and LA1 by its heaviest level LA1.10"); that figure is taken in a ride just begun. Two things beside it: (1) the ride I measured is the judged ride of LA1.1, the peak's land is LA1.10; the page's own in a whole ride of LA1.10 is UNKNOWN. (2) I read five marks of the ride, not every step: the highest between two marks is UNKNOWN.
+
+HOW MEASURED: a probe of mine in no commit (/tmp/words/words.mjs), 10:26 to 10:48 AM MT, niced; the judged ride judged/la1-1-none-seed-20261202-ipad.json played back by its own inputs on the iPad window (2048x1536), a picture every 20 steps, on a build of ef02ba825a with ONE line added for the reading (a door on `globalThis` in src/ui/paint.ts that lists the words on the painter's stage, those kept off it and the idle ones of the library's pool; in no commit). Every texture is followed from its making to its letting go; "the ledger's count" is `madeByThePage` of tests/doorways/page-made.mjs, the ledger's own method. Beside the probe I ran three short files of vitest: the probe measures bytes, not time. 0 page faults.
+
+| what, by kind and holder | minute 5 (step 18,000, the giant's warning stands) | the level-clear bar (step 47,300) |
+|---|---|---|
+| THE LEDGER'S COUNT of the page's own | 18,436,112 B, 97 textures | 19,255,328 B, 91 textures |
+| words on the stage (the HUD, the bar, the warning) | 15 textures, 2,539,520 B | 15 textures, 1,638,400 B |
+| words of the hand laid ahead, kept off the stage | 38 textures, 5,537,792 B | 37 textures, 5,472,256 B |
+| words idle in the library's pool | 27 textures, 4,112,384 B | 23 textures, 6,848,512 B |
+| working targets of filters and masks, idle in the pool between two pictures | 7 textures, 1,658,880 B | 9 textures, 1,994,752 B |
+| other textures of no picture file, in use (glows, a kept picture, the smallest) | 10 textures, 2,162,704 B | 7 textures, 1,114,144 B |
+| counted by the ledger's tally and in no texture of my list | 2,424,832 B | 2,187,264 B |
+
+Each column sums to its first row (MEASURED). The other marks, the ledger's count: step 180: 8,654,856 B (57 textures); minute 1: 15,175,688 B (88); minute 10: 15,159,328 B (85).
+
+WHAT HOLDS EACH AND WHAT LETS IT GO (READ in src/ui/paint.ts unless said):
+- WORDS ON THE STAGE: the painter's own words of the screen that stands; a word that is destroyed gives its texture to the library's pool. A word is three textures where it is drawn in three layers ("05:00" three times, "GIANT BOAR RAIDER" three times at 1024x128: 1,572,864 B at minute 5).
+- THE HAND LAID AHEAD (`ScreenPainter.ahead`, `aheadIdle`): 38 textures, the same from step 180 to the end of the ride (the four tools' lines, the cards' names and lines, LEVEL UP). They lie in no pool; they are let go on the caller's word alone (the ride's end, a turn of the holding). No ceiling in bytes; tests/app/hand-worst-check.mjs holds the textures made at a hand's opening at 25.
+- WORDS IDLE IN THE POOL: the library's `TexturePool`, which never lets go by itself. My ceiling `IDLE_WORDS_BYTES` = 8,000,000 B (a PICK of mine, the painter's own number): at each screen laid, once the idle words weigh more than it, ALL of them are let go (`spillWords`); all idle textures go at a turn of the kit's holding (`spillAll`). At the bar the heaviest idle ones are the Treasure show's title in three layers at 1024x256 (3,145,728 B) and three at 1024x128 (1,572,864 B): six textures, 4,718,592 B, left by words shown once.
+- THE FILTERS' WORKING TARGETS: taken from the same pool and given back each picture (two of 2048x64, two of 512x128 and smaller; every one was bound since the mark before, but one of 128x128). They are in use every picture: letting them go would make them anew every picture. Whose filters (the painter's colour and blur under a part, l.1854, l.1863, l.2570; the scene's own): NOT TRACED one by one.
+- IN USE, NO PICTURE FILE: the glows and washes of the painter, 256x256 each (`GLOW_SIDE`): 2 at most marks, 6 while the giant's warning stands, 2 again after (let go with their part); one target of 384x384 made in the first minute and filled again 356 times by the bar (whose: UNKNOWN; the scene keeps a picture of its own, src/scenes/level/view.ts l.820, READ only); the smallest ones.
+- IN NO TEXTURE OF MY LIST: READ, the tally counts render buffers beside textures. At minute 1 the sum fits to the byte two buffers of 256x256x4 and one of 384x384x4 with one of 384x384x1; at the other marks I have no such fit: which buffers, UNKNOWN.
+
+THE ONE OFFER: lower `IDLE_WORDS_BYTES` from 8,000,000 to 1,000,000 B (one number of the painter's own, in src/ui/paint.ts; tests/ui/paint-words.test.ts reads it and types none).
+- THE LINE IT HOLDS, by arithmetic on the marks measured (a FORECAST, not measured): minute 5: 15,323,728 B; the bar: 13,406,816 B; minute 10: 12,309,088 B; minute 1: 11,260,488 B. The highest of the five: about 15,300,000 B, where 19,255,328 B stands today. With no idle word at all the floor at minute 5 is 14,323,728 B.
+- ITS COST: a word whose size has no idle texture is given a texture made anew in the picture it first shows. The HUD's counts change inside their own size and keep theirs; the titles shown once (the Treasure show's, a giant's name) are made anew each time they come, the Treasure show's three of 1024x256 at a chest's opening. In ms: UNKNOWN until measured (tests/app/hand-worst-check.mjs, the chest's show check, tests/app/ride-memory-check.mjs). The hand laid ahead is not touched: the hand's first picture stays as it is.
+- TO BUILD IT: red first on tests/ui/paint-words.test.ts and the played check of the ride's memory, the one number, the chain: about 2 hours with the quick list (56 minutes of it), after the Level Up rest.
+WHAT WOULD REACH 9,600,000 B AND IS NOT OFFERED: letting the hand laid ahead go between two hands (5,500,000 B) brings back the long first picture of the hand that it cured; the three layers of a word and the library's rounding of a word's texture up to a power of two (a line of 300 px lies on 512x128) are the library's and the kit's forms, not mine to redraw.
+
+## O2049: THE LAND VIEW IS HANDED WHICH FOUND WEAPONS THE ACCOUNT HAS REVEALED (`LandView.revealed`, read by `revealedIn`). ONE sha over 169cf2bb, red first. (Dec 8, 2026, 10:24 AM MT, clock read)
+
+src/data/MANIFEST.json: NOT MOVED. No layout, no kit file, no number of the game. Main c367cc51 is not merged in (ff4d1634 lies under this branch since 420e1ca6; c367cc51 is ff4d1634 and work/PICKS.md).
+
+RED 783b752d20 (tests/ui/land-revealed.test.ts alone, tsc 0): 4 of 5 fail, MEASURED before the cure (`npx vitest run tests/ui/land-revealed.test.ts`). GREEN, this sha: 7 of 7 pass, MEASURED after the chain on the same tree.
+What the green rev changes in the red rev's test, said plainly: the test reads the key itself (the red rev read it through a cast, the type had no such key); the row "an account that names none" now holds the PICK below (read as none, and no key on the view); two rows are new (the view's list is its own; a level picked keeps the flags).
+
+THE FACT. `viewOf(account, was)` (src/ui/binders/land_view.ts, mine) lays `account.revealed` on the view as `revealed`, a list of its own, of the account as it stands NOW (a view that was hands on its land and its pick, never its flags). `account().revealed` is written by the core at the step the loan's card is presented (src/app/core.ts `revealLoan`; tests/app/reveal-flag.test.ts) and reaches the view by the road the gold and the levels won take: no line of core.ts, of roads.ts or of the account's files was needed. On the page (the test's last row): Title, Level Select, the Land view by their own presses on a core whose account has revealed the first land's lent weapons: the view holds them, after a level picked too.
+NOTHING IS BOUND TO IT: no seal's icon, no row `menu.land.found_named`. Those are the second screens helper's (LR418, game-plan/LEAD-RULINGS.md l.541; GAME-PLAN-text.md l.431); which level finds which weapon is the rules' (src/sim/cards `REVEAL_SCHEDULE`).
+
+PICK (marked in the file; LEAD-RULINGS.md l.541 says what the seal shows, not how the view names the fact): THE KEY STANDS ONLY WHERE A WEAPON IS REVEALED; not named means none, as `Kept.revealed` itself is optional (src/ui/binders/g2/account.ts). WHY: the second screens helper's tests build the view by hand without the key and hold `viewOf` to the whole view of an account with nothing revealed (tests/ui/binders/land_view-road.test.ts l.50, l.130, l.133); a key always named would have turned his file red and his literals out of type, and I move no line of his. A reader asks `revealedIn(view)` and never meets the missing key. UNDONE by naming the key always, with his YES for those three lines.
+
+MEASURED on this tree, alone, niced, one at a time (9:27 to 10:23 AM MT; nothing beside them but reads of files and drafts in /tmp):
+- `npx tsc --noEmit`: 0.
+- the quick list (`npx vitest run tests/*.test.ts tests/ui tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts`): 668 files passed, 1 skipped, of 669; 6,570 tests passed, 6 expected fail, 43 skipped, 5 todo; 3,331 s. No red file.
+- `npm run build`: 0. dist identity edfccf529019614587ceec32a31e1927acc0fd4090bb51809f1ae504cd5f3120.
+- `npm run hostcheck -- --no-build`: PASS.
+- beside these, before the chain: tests/ui/binders/land_view*.test.ts, tests/ui/level-lock-blank.test.ts, tests/app/reveal-flag.test.ts with the new file: 8 files, 52 tests passed.
+Free disk: 1,121 MB at the start, 966 MB after the build (the old dist stood hard-linked in my scratch), 1,140 MB after I freed that scratch in /tmp.
+NOT RUN: npm test whole, the whole page check, tests/doorways, the played checks (ride-memory, hand-worst, hand-page, programs), replay, tests/capture, page, sound, packs, world, data. This rev touches no boot, no fetch of the kit, no painter and no layout.
+UNKNOWN: how the row and the icon will read the fact once bound (not built).
+
+## THE FIRST 62 STEPS OF LA1.10 (O2009; the lead's 8:08 AM (2) and 8:57 AM (5)): NO PICTURE THERE IS LONG BY WHAT IT DECODES OR SENDS. THE LONG PICTURE IS AN ORDINARY PICTURE THE SOFTWARE CARD NEEDED TWICE ITS USUAL TIME TO DRAW. NO CURE BUILT. (Dec 8, 2026, 9:24 AM MT, clock read)
+
+A report alone over ed9327448e (the sha TAKEN for T60 is not moved: no merge, no code). Every figure below is MEASURED on the builds named, by probes of mine in no commit (/tmp/st/stall.mjs, trace.mjs, cost.mjs), one at a time, niced, nothing beside them; software drawing (SwiftShader, 4 cores). A DEVICE: UNKNOWN.
+
+HOW LA1.10 WAS BEGUN: as the sheets builder's probe begins it (staged-probe.mjs of his branch, read by gh api): the built page as the game, `window.game.startRun({ ...ride.start, level: 'LA1.10' }, seed, ride.capRow, '')` with the start of the judged ride of the window and the config's seed. A tool's `startRun` waits for no land (src/app/game.ts, the PICK at `pressControl`); a player's press does (R119). Three builds by turns, six turns each, 12 s of ride after the press: `head` 420e1ca6 (the one sha's code), `new` ff4d1634 (T59), `old` 17fae168 (T58).
+
+1. THE PAUSE OF THE STALL IN LA1.10, 36 runs (turns 8:34 to 8:42 AM MT, logs /tmp/st/turn3-*.log):
+| window | head | new (T59) | old (T58) |
+|---|---|---|---|
+| computer, told in 12 s | 6 of 6 (steps 177, 159, 147, 104, 100, 80) | 3 of 6 (163, 127, 109) | 4 of 6 (105, 43, 7, 166) |
+| upright phone, told in 12 s | 4 of 6 (91, 7, 44, 25) | 5 of 6 (31, 79, 92, 110, 44) | 4 of 6 (8, 8, 73, 49) |
+| OF THEM AT STEP 62 OR BEFORE | 3 of 12 | 2 of 12 | 5 of 12 |
+No build is parted from another, as in LA1.1 (the report below). The tree of T58 pauses in the first 62 steps as often as the two after it.
+
+2. WHAT THE PAGE DID IN THE PICTURE BEFORE EACH OF THOSE TEN EARLY STALLS (steps 7, 7, 8, 8, 25, 31, 43, 44, 44, 49): textures made 0, uploads 0, dots sent 0, programs 0, shaders 0, texts written 0, in ALL TEN; the page's own script 16 to 56 ms; 5 to 9 draws; no file came in (the last picture decoded, `createImageBitmap`, ended 3.9 to 4.8 s after the load, before the first step, in every run); the only long tasks the browser named near it are the land's first picture (before the first step) and the building of the Pause's own screen (after the stall was read). THE PICTURE THAT IS LONG DECODES NOTHING AND SENDS NOTHING.
+
+3. WHAT DOES SEND SOMETHING IN THE FIRST 62 STEPS, AND IS NOT LONG BY THE CLOCK OF THE RIDE:
+- THE LAND'S FIRST PICTURE, at step 0: 144 to 161 textures, 52.6 to 55.8 million dots sent in ONE picture, the page's script 646 to 898 ms in it, and the picture after it 633 to 883 ms long. Both stand before the clock begins: the loop draws the land's first picture with no step and waits for the card (src/app/game.ts `loop`, `onePicture`, `wait: finish(stage)`; game-plan/BALANCE-feel.md l.412 is of a field that runs). MEASURED: no Pause at step 0 to 2 in any of the 36 runs. This is the tool's `startRun`, which waits for no land; a player's press waits at the door and the land is sent under the dark (R119). NOT MEASURED by me: the same count by a player's own press road into LA1.10 (the play copy's review door).
+- AT STEP 61 OR 62: one picture makes 5 textures (163,840 dots) and writes 3 texts; script 34 to 68 ms; the picture 233 to 317 ms. Not long.
+
+4. WHERE THE TIME OF THE LONG PICTURE IS (the browser's own trace of its threads, 18 runs; this is my (b) of the report below, which the lead's mail of 8:57 AM did NOT order: it was run before that mail came, 8:43 to 8:53 AM, and is told because it names the cause):
+- In the gap before the long picture the card's thread (the GPU process, `CrGpuMain`) is busy the WHOLE gap inside ONE call: 816 of 817 ms (phone, step 25), 781 of 783 (phone, step 44), 550 of 567 (computer, T58, step 58), 497 of 500 (computer, T58, step 32); on the head's computer, step 26, a call of 756 ms before the picture of 783. The call: `SkiaOutputSurfaceImplOnGpu::SwapBuffers` > `FramebufferVk::readPixelsImpl` (`CPU Readback`) > `ContextVk::finishImpl`: the headless browser reads each finished picture back from the software card and waits until the card has drawn it. The page's thread is busy 27 to 157 ms of the same gap (and those are mostly the Pause's own screen, built after the stall was read).
+- EVERY picture of the ride is one such call: 231 to 331 ms on the computer, 318 to 406 ms on the upright phone. The long one is about TWICE a usual one (506, 512, 564, 756 on the computer; 778, 801 on the phone).
+- THE MACHINE in the long call (/proc/stat and /proc/<pid>/stat read every 20 and 40 ms on the trace's clock): its four cores busy 234 of 239 hundredths of a second, 226 of them the browser's own processes, node 5, stolen 0 (in another long one 291 of 313, stolen 15). In the sixteen usual pictures before it: busy 101 to 124 of 104 to 137. So the cores were not taken by another program: the card itself worked twice as long on that picture.
+
+5. WHAT THE CARD NEEDS FOR THE PAGE'S OWN PICTURE, picture by picture (cost.mjs: after each picture the probe reads one dot back, so the page waits for the card; the stall's Pause switched off by the store's own setting so that the ride runs on; turns 8:53 to 9:01 AM):
+| build, window, level | pictures | median | nine in ten under | most |
+|---|---|---|---|---|
+| head, computer 1920x1080, LA1.10, 6 runs | 414 | 259 ms | 331 | 425 |
+| old (T58), computer, LA1.10, 3 runs | 208 | 249 ms | 309 | 389 |
+| head, computer, LA1.1 by the Title's Ride, 3 runs | 208 | 256 ms | 324 | 462 |
+| head, upright phone 1179x2556, LA1.10, 4 runs | 242 | 361 ms | 447 | 753 (the hand's first picture, step 355) |
+- By step: the median of every twelve steps from 12 to 143 is 234 to 264 ms on the computer and 325 to 368 on the phone: NO STRETCH OF THE FIRST 62 STEPS COSTS MORE THAN ANOTHER. The pictures of 1.4 times the median or more fall at steps 72, 150, 258, 276, 306, 324, 396 (head) and 30, 78, 96, 354, 408, 414 (T58): tied to no step.
+- By what a picture asks for: 5 to 7 draws, 1,968 to 3,936 corners, two targets bound (one of 303x52, the screen), three clears. Pictures that ask for the very same (5 draws, 1,968 corners) cost 222 to 331 ms.
+- With the page waiting for the card after each picture, NO picture of 500 ms came on the computer in 12 runs (830 pictures; the longest 483); on the phone 12 came in 4 runs (500 to 783 ms), where the usual picture is already 0.36 s.
+
+THE CAUSE NAMED: on this machine the card is software and needs a quarter of a second (computer) to over a third (upright phone) for ONE ordinary picture of a ride, half to three quarters of the plan's stall line of 0.50 s (game-plan/BALANCE-feel.md l.412), in LA1.1 and LA1.10 alike and on T58 as on the head; now and then one takes it up to twice as long (in these runs the 5th to the 53rd picture after the first step), at no fixed step, with nothing decoded, sent, compiled or fetched by the page in it. In the first 62 steps of LA1.10 that picture is no special one. WHY one such call takes twice: UNKNOWN (the cores are held by the browser's own processes for its whole length; the trace does not look inside the software card).
+THE FILE AND ITS OWNER: none of the game's. No line of src/ makes that picture long; the stall rule (src/app/core.ts `frame`, mine) does what l.412 says.
+WHAT IS NOT MEASURED AND CANNOT BE HERE: a real card. A card that draws the same picture in a sixtieth of a second has thirty times the room. The lead asks Brandon (his mail of 8:57 AM (3c)).
+MY PICK, UNCHANGED AND RULED YES AT 8:57 AM: no cure in the game. NEXT ON THIS ROW, ORDERED (3a): one sha in which the checks that ride by the clock under software drawing say the count of stalls beside their result.
+BESIDE, FOR THE SHEETS BUILDER'S COUNT (5 of 16 with the stages on, 1 of 3 off, 2 of 19 on T58): mine by turns on three builds do not part them (3, 2 and 5 of 12); his probe's own words say the same of his machine ("its ordinary picture is near the stall line already").
+
+### THE PAGE'S OWN TEXTURES ON THE iPad AT MINUTES 1, 5 AND 10 OF ONE RIDE (O2098; the lead's 8:57 AM (1)): THE GROWTH STOPS. IT SWINGS BETWEEN 15.2 AND 19.3 MB AND DOES NOT CLIMB.
+MEASURED 9:04 to 9:23 AM MT on the build of 420e1ca6 (dist 0ef617a9...), alone, niced, by a probe of mine in no commit (/tmp/mem/long.mjs): the driven page as tests/app/ride-memory-check.mjs opens it (the iPad window 2048x1536, one dot a point, the prober's count `TALLY_SCRIPT` and his reading `madeByThePage`), the tree's own stored ride judged/la1-1-none-seed-20261202-ipad.json (LA1.1, 48,197 steps, ends clear at step 47,352) begun by `startRun` and played back by its own inputs (`playback`, `queueInputs`), a picture every 20 steps (2,408 pictures). No ride stored by me. Faults of the page: 0. The ride stood where the file says at the end (the level-clear bar at step 47,300).
+| step | minute | the page's own | textures | new since the mark before, still held | let go since |
+|---|---|---|---|---|---|
+| 180 | 0.05 | 8,654,856 B | 57 | | |
+| 3,600 | 1 | 15,175,688 B | 88 | 31 (5,783,552 B) | 0 |
+| 18,000 | 5 | 18,436,112 B | 97 | 9 (2,097,160 B) | 0 |
+| 36,000 | 10 | 15,159,328 B | 85 | 32 (4,530,192 B) | 44 (7,798,784 B) |
+| 47,300 | 13.14 | 19,255,328 B | 91 | 38 (9,125,888 B) | 32 (4,800,512 B) |
+- WHAT GROWS IN THE FIRST MINUTE: the words of the hands and of the HUD as they first come (a texture a wording: the cards' names and lines, e.g. 1024x128 "Curses the nearest foe, ...", 512x128 "Spiked Flail"), one 384x384 and one 2048x64 the page fills itself. AFTER IT the page lets go as it makes: 76 textures (12,599,296 B) let go between minutes 5 and 13, 70 made. The most read: 19,255,328 B, at the level-clear bar (three 1024x256 of the banner's letters among the new).
+- NOT THE SAME FIGURE AS THE CHECK'S: at step 180 this ride holds 8,654,856 B where the check's own (the Title's Ride pressed, three pictures) holds 9,441,288 B on the iPad: this ride is begun by the tool's `startRun` and played back (a ride played back shows no lesson, src/app/core.ts `setPlayback`). The line of 9.6 is the check's, three pictures in, and is MET there (the lead's ruling of 8:57 AM).
+- NOT MEASURED: the other three windows over a whole ride; a ride of another level; the ledger's whole (the prober's played rows judge it under the lead's 290 MB).
+
+### ONE LINE EACH, ASKED AT 8:57 AM
+- O2092, "the rule 27 I number": NO FILE holds it. 27 is the number of the lead's ruling in my own working list of his mails, his words as I keep them: "the Level Up cards FACE is open until he chooses from pictures... Build nothing of the cards face"; its stamp is UNKNOWN to me now (the list keeps the words). The tree tells the same wait in kit/PROGRESS.md l.3214 ("TWO THINGS WAIT FOR HIS EYE ... (1) LEVEL UP, THE OPTIONS", by the statuses 75 and 76 of Dec 5 and 6). WHOSE THE FACE IS, by my reading: its rule is kit/addenda/037-level-up-is-a-moment.md point 4 (the lead's pen); its laying is the composer's layout (pipeline/compose/layouts, the second screens helper's, carried to src/ui/layouts/level_up); its drawn parts are the kit's (the kit builder, the sheets' painter for assets-src/ui-kit); mine is the binding alone (src/ui/binders/level_up.ts fills what is laid and draws no form).
+- O2049: the file IS MINE (src/ui/binders/land_view.ts `viewOf`; the account's `revealed` already stands in the second screens helper's `Kept`, src/ui/binders/g2/account.ts, and `viewOf` lets it go). The test is drafted (tests/ui/land-revealed.test.ts), red first, ONE sha.
+- THE LEVEL UP REST NEEDS ONE FETCH, SAID BEFORE IT: the sheets builder's eb97721281 is ONE commit over ff4d1634 (MEASURED by gh api compare: ahead 1, behind 0, 10 files, four of them proofs outside my sparse paths). Free NOW 1,122 MB (df), under the floor of 1,200 before a fetch. What would free space: my scratch in /tmp is 223 MB in all and 152 of it are hard links of dist; letting go all the rest frees about 70 MB at the most (to about 1,190), still under. ASKED: YES to this one fetch at 1,122 MB. Until the word: the rule of the rest and its failing test are built on what I hold, the two lines after.
+
+## THE MEMORY CURE (O2025) OVER THE APP PIECE b8df4412, WITH THE TESTED HEAD OF T59 ff4d1634 MERGED UNDER IT; THE STALL'S PAUSE PARTED FROM THE MACHINE (O2066); WHOSE LINE THE 25 IS (O2067) (the lead's orders of Dec 8, 4:35 AM, 4:40 AM and 6:57 AM MT) (Dec 8, 2026, 6:38 AM to 8:31 AM MT; clock read at 8:31 AM)
+
+src/data/MANIFEST.json DOES NOT MOVE; NO STORED RIDE MOVES; no file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit moves (MEASURED over the tested head this sha holds: `git diff --stat ff4d16342d..HEAD -- src/data src/sim src/core bots replays judged src/ui/layouts assets-src pipeline | wc -l`: 0; `npm run replay` NOT RUN). No ride was stored by me.
+
+RED ON THIS HEAD, SAID FIRST: NONE. Every check and test of the list below ended green on 420e1ca6f9 in one chain, alone.
+SAID BESIDE IT, NOT A RED AND NOT HIDDEN: (1) THE LINE OF 9.6 MB HOLDS WHERE THE PROBER'S CHECK READS IT (a ride begun, three pictures in) AND NOT LATER IN THE RIDE ON THE iPAD: before the first hand the page's own stand at 10,883,080 B there (12,570,632 before the cure); the growth after the third picture is the same 1,441,792 B before and after the cure (three textures of the HUD's words as its numbers change), so it is not the hand made ahead. Not measured on main without the painting ahead: UNKNOWN whether main grows the same. NOT BUILT; yours to rule whether the line means the whole ride. (2) The evolve hand on the iPad and the worst hand on the upright phone stand ON the ceiling of 25, with no room.
+
+THE HEAD: this report's own commit (its full sha by mail) on origin agent/screens-t58-one, this file alone over 420e1ca6f9fdd56e065ef3912730aadb979947b7 (tree 7cfdf59a94673987520628aa43e3fad522af3e26), a merge closed with the trailer of a3bed84953 (mine, over the app piece b8df4412) and ff4d16342d550742bcc851db4d60902becab0d8a (the tested head of T59, which main c367cc51 is with work/PICKS.md more), never rebased, never forced. MEASURED: `git merge-base --is-ancestor` says yes for ff4d1634, for 93c9250e and for 17fae168; the trailer check over `17fae1689f..HEAD`: 0 lines with an empty middle field (354 commits at the merge; read again over this report's commit before the push). Main c367cc51 itself is NOT merged (your 7:28 AM: "with ff4d1634 or this main under it").
+src/app/game.ts AS THE ROUND HOLDS IT: the chest show's guests and moves first, then `handAhead()`, then the kit's telling straight before `painter.show` (tests/ui/hand-switch.test.ts green). Three places met in the merge, both sides kept: the imports; the results screen's rest (O1928) beside the calm frame's fade (the fade's own `controlsNow` kept); and where the screen is bound, the facts a fade gives (`fade.ui`) are the ones laid at rest. src/ui/paint.ts is byte for byte the tested head's (`git diff 93c9250e94 -- src/ui/paint.ts`: 0 lines): the lines of 93c9250e stand.
+A TRAP OF THE PARTIAL CLONE, FOR THE OTHERS: the first `git merge` died in its checkout ("remote error: upload-pack: not our ref 166511e9...", a blob the merge itself had just written, asked of the remote), leaving 104 files gone from the working tree and no merge begun. `GIT_NO_LAZY_FETCH=1 git restore -- .` gave them back (0 changed, HEAD unmoved); the same merge run again went through (git 2.53.0).
+
+RED FIRST, EACH A REV OF ITS OWN:
+| the row | red | cure | what the cure is |
+|---|---|---|---|
+| O2025: the page's own textures in a ride over 9.6 MB | 29c7942c9d: tests/app/ride-memory-check.mjs (the prober's own reading, tests/doorways/page-made.mjs, three pictures into a ride, four windows) and tests/app/hand-ahead-file.test.ts; MEASURED: exit 1, 5 PASS 3 FAIL: wide 6,680,584; ipad 11,128,840; phoneUpright 10,780,680; phoneSideways 9,748,488 B of 9,600,000; the test 1 failed, 7 passed | 4c551f1e9e | src/app/hand-ahead.ts `aheadFile`: the hand's file is laid ahead WITHOUT ITS SAMPLE NUMBERS: in a copy, every word that hangs on a number is hidden, so no canvas is made for a word the cards overwrite in any case. src/app/game.ts `handAhead` composes that copy. |
+| the first cure took the rank words with the numbers | 15f7667376: MEASURED on 4c551f1e9e, `node tests/app/hand-worst-check.mjs`: exit 1, 25 PASS 2 FAIL: the evolve hand 25, 26, 25, 23 textures of 25; the test asks that the page keep a card's rank words (1 failed, 9 passed) | a3bed84953 | the page names what stays though it hangs on a number: a control's own word and a card's rank words (`RANK_WORDS`, one place for their name, src/ui/hand-moment.ts, read by the hand's binder too). |
+
+YOUR PICK OF THE WAY, AS BUILT, AND ITS PROOF BEFORE BUILDING: kept, the words the hand lays as they were made and the two grounds; let go, the sample numbers. The probe first (a scratch build that hid EVERY word with values): ipad 8,650,760 and phoneUpright 7,962,632 B, but the upright phone's first hand then made 22 textures of the prober's 20 (the 22 by my note of 6:45 AM, the line of that run not kept: STATED; the two byte figures are in /tmp/mem/try-ipad.log and try-phoneUpright.log) (the foot "Evolves with ..." and its inked icon's filter texture were no longer made ahead). Hence the narrower rule.
+PICKS (marked in src/app/hand-ahead.ts; the plan names no word of the hand as kept or not, game-plan/STORES.md l.175 names the ledger alone): (1) a number is a value that is a number or a word holding a figure; a word that hangs on a thing's NAME alone stays (a card's foot, with its inked icon); (2) what the page names stays though it hangs on a number: a control's own word (a tool and its count) and a card's rank words; (3) a word that hangs on no value stays. To undo: `aheadFile` returns the file it is given.
+
+THE MEMORY, THE PAGE'S OWN TEXTURES, BYTES (MEASURED alone; before on 352dc770, after on this head; my probe /tmp/mem/probe2.mjs, in no commit, and tests/app/ride-memory-check.mjs):
+| | computer | iPad | upright phone | sideways phone |
+|---|---|---|---|---|
+| the Title, before and after | 2,491,464 | 7,865,416 | 4,878,408 | 4,719,688 |
+| a ride begun, 3 pictures in (the line: 9,600,000), before | 6,680,584 | 11,128,840 | 10,780,680 | 9,748,488 |
+| the same, after | 5,763,080 | 9,441,288 | 8,896,520 | 8,241,160 |
+| textures the page holds there, before to after | 92 to 70 | 82 to 60 | 79 to 58 | 69 to 55 |
+| before the first hand, before | 7,483,400 | 12,570,632 | 11,272,200 | 10,665,992 |
+| the same, after | 6,565,896 | 10,883,080 | 9,388,040 | 9,158,664 |
+| the first hand open, 2 pictures, before | 8,597,512 | 15,192,072 | 14,581,768 | 13,062,152 |
+| the same, after | 7,680,008 | 13,504,520 | 12,697,608 | 11,554,824 |
+THE PROBER'S OWN CHECK on this head: `node tests/doorways/picture-memory-check.mjs` (never `--write`): exit 0, 120 PASS; "5763092 bytes measured, 6680596 in the row, -917504 apart" (computer), ipad 9441300 against 11128852, upright phone 8896520 against 10780680, sideways 8241160 against 9748488. So his rows of pipeline/PICTURE-MEMORY.page.json now stand 0.9 to 1.9 MB over what is measured: HIS to record again, no fault (the check judges "no more").
+
+THE HANDS, TEXTURES MADE IN THE OPENING PICTURE (MEASURED on this head, computer, iPad, upright phone, sideways phone): the dealt hand 20, 18, 20, 18 of the prober's 20 (`node tests/doorways/hand-paint-check.mjs`: exit 0, 10 PASS); `node tests/app/hand-worst-check.mjs`: exit 0, 27 PASS: the worst hand 24, 23, 25, 23 of 25; the raised 20, 19, 21, 19; the evolve 24, 25, 24, 22; the fusion 21, 20, 20, 18; nothing made in the picture after any of them.
+THE FIRST HAND'S OPENING PICTURE, AS AT 3:01 AM (a driven page, ms, three runs; before on 352dc770 at 6:28 AM, after on this head at 7:24 AM): computer 455.7, 643.2, 448.0 before; 524.4, 456.2, 448.5 after (the picture after it 442.0, 488.7, 421.6; then 494.2, 410.8, 428.1). Upright phone 871.9, 797.7, 834.1 before; 840.1, 783.8, 778.5 after (after it 741.7, 756.3, 757.7; then 737.9, 742.3, 798.8). The hitch is not back.
+
+### WHOSE LINE THE 25 IS (O2067)
+
+YOURS, and no one else's. READ: tests/app/hand-worst-check.mjs l.107 `CEILING = { ...LINES, texturesMost: 25, where: 'the lead's ruling of Dec 8, 2026, 2:30 AM MT; game-plan/BALANCE-feel.md l.412' }`: the figure is your ruling's ("worst hand a ceiling row (25)"), typed once, there. The prober's line is 20 (tests/doorways/hand-paint.mjs `LINES.texturesMost`) and judges the DEALT hand alone, of the judged ride. No plan line names 25: BALANCE-feel.md l.412 names the stall of 0.50 s, not a count. The 25 was set at the worst measured (the upright phone's worst hand), so it has no room: the upright phone stands ON it, and since a3bed84953 the iPad's evolve hand too.
+
+### THE STALL'S PAUSE PARTED FROM THE MACHINE (O2066)
+
+THE ANSWER: ON MY MACHINE NO BUILD IS PARTED FROM ANOTHER, AND THE LONG PICTURE IS ONE IN WHICH THE PAGE MAKES NOTHING. The count of 6:28 AM (3 of 3 on my head against 1 of 3 on main) does not stand as a difference: old main alone went from 1 of 6 to 5 of 6 between two rounds a few minutes apart (8:18 and 8:24 AM).
+HOW (MEASURED 8:18 to 8:28 AM MT, alone, niced, nothing beside it; a probe of mine in no commit, /tmp/st/stall.mjs: a cold page by the clock, mode=live, software drawing (SwiftShader), Ride pressed, every picture read from requestAnimationFrame to requestAnimationFrame until a Pause stands or 12 s; for each picture what the page made since the one before, how long the page's own script of it ran, the files that came in, the long tasks the browser names). The builds BY TURNS, one run each a turn, six turns: `head` this sha (dist 0ef617a9...), `new` the tested head ff4d1634 (7a00bb22...), `old` main 17fae168 (856badfa...); then a second round with `no ahead` in the place of `new`: this head with the one call of `handAhead()` switched off, a scratch build in no commit (dbee2334...). The third and fourth builds are my addition to your two.
+| the stall's Pause told, computer | head | new (ff4d1634) | old main 17fae168 | head with no painting ahead |
+|---|---|---|---|---|
+| round 1 (8:18 to 8:22 AM), six turns | 4 of 6 (steps 33, 50, 197, 39) | 6 of 6 (55, 229, 111, 110, 104, 43) | 1 of 6 (106) | not built yet |
+| round 2 (8:24 to 8:28 AM), six turns | 5 of 6 (43, 25, 26, 61, 213) | not run | 5 of 6 (178, 195, 45, 125, 215) | 4 of 6 (21, 26, 31, 122) |
+| both | 9 of 12 | 6 of 6 | 6 of 12 | 4 of 6 |
+THE UPRIGHT PHONE (8:22 to 8:24 AM, three turns): head 2 of 3, new 3 of 3, old 3 of 3.
+THE PICTURE THAT TRIPS IT: an ordinary picture of the field under the first lesson (screen teach_captions, moment teach_ride), at no fixed step (21 to 229). In the picture before each of the 25 stalls on the computer the page made NO texture, compiled NO shader, linked NO program, in 21 of 25 sent nothing to the card at all and wrote no word (in 3 it wrote three words of the HUD as enemies came, 98,304 dots; in 1 it sent one texture of 8,192 dots); it drew 5 to 16 times; its own script ran 13 to 79 ms (once 149); no file came in during the window before any stall; the browser named no long task in it (the only one named is the Pause screen's own making AFTER the stall: 36 textures, 201 words). The stall told was 517 to 683 ms.
+WHY IT TRIPS: on this machine the software drawer needs about a quarter of a second for EVERY picture of a ride on the computer: the median picture is 250 to 300 ms in all 36 runs of the four builds, with the page's own script at 17 to 32 ms of it (the upright phone 350 to 417 ms where more than one picture was read). So the ride runs here at four pictures a second, and a picture twice the usual length is a stall by BALANCE-feel.md l.412. Where the other 230 ms go I did NOT measure (outside the page's script: the drawer or the machine): UNKNOWN. A device: UNKNOWN.
+MY PICK OF A CURE: NONE in the game, and none built. Nothing the page makes is in the long picture, the painting ahead switched off changes nothing I can see (4 of 6), and the plan's rule stands as written. What I would do, on your word: (a) the checks that ride by the clock under software drawing say the count of stalls beside their result and judge the rules, not the machine's quarter second (tests/app/hand-page-check.mjs `--stall` went red once on 4c551f1e for it and green on this head); (b) a trace of the browser's own threads over one long gap, to name the 230 ms; (c) the same measure once on a real card (`--gpu`), where the picture is not a quarter second. Your 8:08 AM (2), the first 62 ticks of LA1.10: NOT in this sha, measured straight after this hand-in with the same probe, before any cure.
+
+### THE PROOFS ON 420e1ca6f9 (MEASURED 7:16 to 8:16 AM MT, one chain, alone, niced; logs /tmp/mem/merged)
+
+tsc 0. `npm run build` exit 0 (dist identity 0ef617a98583655e764eb057b5fc2c4a57c6a7f7660ed4c676ca404279f90f8c, 997 files). `npm run hostcheck -- --no-build`: PASS. vitest (tests/app/hand-ahead-file, hand-ahead, chest-calm-fade; tests/ui/paint-ahead, paint-words, paint-warm, cross-fade, hand-switch; tests/no-clock): 9 files, 78 passed. `node tests/app/ride-memory-check.mjs`: exit 0, 9 PASS. `node tests/doorways/hand-paint-check.mjs`: exit 0, 10 PASS. `node tests/app/hand-worst-check.mjs`: exit 0, 27 PASS. `node tests/app/hand-page-check.mjs`: exit 0, 11 PASS; `--stall`: exit 0, 12 PASS. `node tests/app/way-back-check.mjs` (O1928, after the merge met its lines): exit 0, 41 PASS. `node tests/app/chest-show-check.mjs` (the show that came in with the merge): exit 0, 10 PASS. `node tests/ui/programs-page-check.mjs --window=wide` (O2033): exit 0, 9 PASS, 39,304 steps, 912 s. `node tests/doorways/picture-memory-check.mjs`: exit 0, 120 PASS. The working tree clean after it (0 changed). No browser died.
+NOT RUN on this head, by your narrowing of 4:40 AM ("NOT the whole chain again") and said so: the quick list; the whole page check (769 PASS on 352dc770, not on this head); the rest of tests/doorways; the banish panel's six runs; the whole `npm test`; `npm run replay`; tests/capture, page, sound, packs, world, data; the other windows of the programs check, of hand-show, pointer-ride, rest-slow, finger. The merge with the tested head is therefore proven here by tsc, the build and the checks named, not by the whole list. UNKNOWN: every time on a real device.
+THE DISK: 1,195 MB free at 7:00 AM; my own scratch in /tmp freed (old folders and stills of earlier rounds): 1,246 MB before the fetch of trial/t59; 1,137 MB after it and the merge; 1,113 MB now (three builds kept in /tmp/st as hard links for the measure of LA1.10). No gc, no repack, no prune. Memory 7,152 MB available at 8:28 AM.
+
+OWED, UNCHANGED BUT FOR THESE: O2025 closes at this sha's landing. O2066 and O2067 answered above. O2033 landed with T59 (93c9250e under ff4d1634). The prober's rows of pipeline/PICTURE-MEMORY.page.json to be recorded again by him. The first 62 ticks of LA1.10 (your 8:08 AM (2)): next. The page's word of rest waiting for the four buttons (your 8:08 AM (1)), the sheets' two lines, the Restart hold, the self-pause after the Treasure show: on your word, nothing of them here. G3's `lay` in BindContext; Continue's press handing the saved state to `enter`; O921: as before. A thought NOT BUILT: a ride begins with Reroll 1 where the file's sample says Reroll 2, so three words of the tools are made ahead and never used (393 KB on the iPad) and three made at every first hand: binding the tools' counts ahead would give them back.
+
+## THE ONE SHA OVER MAIN 17fae168 OF T58: f5bfcd63 AND 2f321ad6 MERGED UNDER IT, THEN O1928 (A PRESS WHILE DEFEAT RISES), THE PAINTING AHEAD IN NO PICTURE THAT MAKES A STEP, THE WORST HAND A GREEN CEILING ROW WITH W3, AND THE TOP BARS' LAYOUTS A PICTURE BEHIND THE TITLE; EACH RED FIRST (the lead's orders of Dec 8, 2:30 AM and 3:31 AM MT) (Dec 8, 2026, 2:35 AM to 6:36 AM MT; clock read at 6:36 AM)
+
+src/data/MANIFEST.json DOES NOT MOVE; NO STORED RIDE MOVES; no file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit moves (MEASURED: `git diff --stat 17fae1689f..HEAD -- src/data src/sim src/core bots replays judged src/ui/layouts assets-src | wc -l`: 0 (no line); `npm run replay` NOT RUN). NO FILE OF THE BOSS'S BAR MOVES (the lead's 3:07 AM and 3:31 AM lines, O2008: `git diff --name-only 17fae1689f..HEAD | rg "boss_bar|hud-top|edge-marker"` gives nothing). THE SHA DOES NOT TOUCH THE SELF-PAUSE AFTER THE TREASURE SHOW (the lead's 2:35 AM row).
+
+RED ON THIS HEAD, SAID FIRST: NONE. No test, check or build of the list below ended red on 352dc77000. One step was thrown away for a stop of mine and run again (the lost-context check, named under the proofs).
+
+THE HEAD: this report's own commit (its full sha by mail) on origin agent/screens-t58-one, this file alone over 352dc77000dd2c21fef08e937e0bfc0890abc15f (tree fcb28d29e34e69b23acdb846c57c381a2240e757), which holds main 17fae1689f179d3a9914e6574024154ef6e00274 with f5bfcd63 (merge f1f7c1f71a) and 2f321ad6 (merge 2fdf4d833a) under it, each merge closed with the trailer, never rebased, never forced, and eight revs of mine over them. It takes the place of f5bfcd63 and of 2f321ad6.
+
+RED FIRST, A REV OF ITS OWN, IN THE ORDER'S ORDER:
+| the row | red | cure | what the cure is |
+|---|---|---|---|
+| (5) O1928, FOR THE KEEPER TO CLOSE: a press while Defeat rises froze the half-risen panel for the way back | f52a5d20ea: tests/app/way-back-check.mjs, a second visit of each end and window presses MAIN MENU in the task of the first painted picture on which the results screen stands rising; MEASURED `--window=ipad --end=defeat`: exit 1, 0 of 30 pictures of the wait stand as at rest | 58f088abcf | src/app/game.ts: the first picture of a wait under a rising results screen lays the same screen at the binder's rest, once (`refresh` wraps `layScreen`; `risen`, `wholeFor`, `atRest`); MEASURED both ends on ipad and phoneUpright: exit 0, 40 PASS, 0 FAIL, 30 of 30 pictures of the wait with the panel as at rest; a still SEEN (the Defeat panel whole over the held field), kept in no commit |
+| (1) the painting ahead is laid in no picture that makes a step | 185c9a0d7d: the rule taken out of the page as it stood (new src/app/hand-ahead.ts, pure) and tests/app/hand-ahead.test.ts over the loop's own order (src/app/frame-clock.ts); MEASURED 4 failed, 2 passed of 6 | e1ef966cfd | a picture the loop's clock gave a frame makes nothing ahead, but under the hand (there it falls as main has it); the window is seen outside a ride too, so the land's first picture can make it; src/app/game.ts says `clocked` in the loop's `step` and lets it go in `idle`; a door `aheadLaid()` and line 7 of tests/app/hand-page-check.mjs hold it on the built page. MEASURED: 6 of 6 |
+| (2) the worst hand a row of its own, green, held at its ceiling; W3 in the same check | de8b4c1c53: tests/app/hand-worst-check.mjs with the three hands of a build that carries, all judged by the prober's line of 20; MEASURED wide: exit 1, the worst hand 24 of 20, the evolve hand 24 of 20 | f74c3a6f90 | the check's own ceiling (`CEILING`: the prober's lines with the textures' at 25, typed once, the ruling's figure); the dealt hand SAID beside them and judged by the prober's check alone; a door `shownTexts()` in src/app/game.ts (it reads what is composed) |
+| THE ORDER OF 3:31 AM: the layouts of the top bars of other families and Text sizes before the Title | cb3d951f53: tests/app/page-check.mjs, parts, a new line by the page's own stamps; MEASURED 3 runs of 3: exit 1, the 22 files asked for 36 to 45 ms BEFORE the first picture that began with the first screen laid | 352dc77000 | src/app/game.ts: the laying of the first screen owes them (`barsOwed`) and the next picture the page paints asks; MEASURED 3 runs of 3: exit 0, 9 PASS, the 22 files asked for 4.5 to 8.2 ms AFTER that picture |
+
+### THE ORDER OF 3:31 AM: THE CAUSE, AND WHICH COMMIT
+
+WHAT THE PAGE DID (READ in src/app/game.ts `kitHolds`, and MEASURED by the new line): in the ONE task that lays the first screen it told the kit to fetch its rest (a gang of 6 files) and, straight after, asked for every layout of the top bars of every family and Text size (24 scripts, 1,376,465 bytes; this window's own 2 were asked for before). So 22 files of other windows were on their way before the Title's first picture was painted. WHICH COMMIT: mine, 60f5c1850c (the kit in two parts, the page's side, Dec 6), not a commit of T58: no line of src/app, of the kit's fetch or of the check moved in T58 (MEASURED: `git diff --stat d84a114ef6 17fae1689f -- src/packs src/app tests/app tools vite.config.ts`: tools/judged.mjs and tools/lib/git-hold.mjs alone).
+WHY IT WAS GREEN HERE AND RED THERE: the older line counts a bar's file as asked "before the Title stood" where the watcher had heard of no file of the kit's rest when it heard of the bar. On my machine it heard the kit first every time (MEASURED alone: main 17fae168's own build 3 runs of 3 green, my head 4 of 4, and 3 of 3 beside a load on every core); on the capture builder's it heard the bars first (his mail of 3:49 AM: red 3 runs of 3, nothing beside them, 4 cores, the same NOTE lines as mine: 9 files, 10 held back). WHICH OF THE TWO HIS MACHINE HEARS FIRST, AND WHY, IS UNKNOWN: I did not see his red. HIS MACHINE WITH THE CURE: green 2 runs of 2 (the capture builder's mail of 3:56 AM MT; STATED by him, not seen by me).
+WHAT A PLAYER PAID: the 22 files (1,258,591 bytes by the two figures of the check) were asked for beside the kit's rest and the land, in the task before the Title's first picture; they did not hold the Title's own files back (the Title stood on its 9 files in both machines' runs). Now the Title is painted first and they are asked in the next picture. A ride's press asks for them itself and waits, as before; a driven page asks at its start, as before.
+PICK (marked in src/app/game.ts at `barsOwed`; the ruling of Dec 6, 12:48 AM MT, (3), says they come behind the first screen and names no moment): the picture after the one that laid it. To undo: ask in `kitHolds` again. NOT BUILT, a thought only: asking them after the kit's rest has come, so they never share the line with a ride's rows.
+
+### (5) O1928
+
+The press is taken from the results screen's first picture (kit/addenda/043, rule 7). While the page waits for the screen that comes it composes no more, so the shares of the last composing stood: the half-risen panel of Defeat or Victory over the held picture of its field. PICK (marked in src/app/game.ts): EVERY wait under a rising results screen lays it at rest, not the way back to the menu alone (the ruling names the way back). To undo: ask `core.state() === null` where `risen` is called.
+
+### (1) THE PAINTING AHEAD, AND THE MEASURE AGAIN
+
+THE RULE (src/app/hand-ahead.ts): in a ride that is on, the painting ahead is made at the first picture the clock gave no frame, the window having stood for a picture: the pictures of the wait for the land, the land's first picture. A picture the clock gave a frame makes nothing, but under the hand. Not spread over several pictures.
+PICKS (marked in src/app/hand-ahead.ts; the plan names no moment): (1) a window being dragged makes nothing ahead until it has stood for one picture; (2) a screen opened with a fixed state and a ride that has ended make nothing; (3) a picture under the Pause or a chest is a picture the clock gave a frame and makes nothing: the ruling names the hand alone; (4) A DRIVEN PAGE HAS NO CLOCK: its steps are made between its pictures, none of its pictures makes a step and none is judged for a stall, so there the painting ahead is made at the first picture drawn in a ride. With a driven page's steps told as the clock's the prober's check stood at 24, 22, 24, 21 textures of 20 (MEASURED 2:55 AM MT), which the ruling keeps at 20. To undo: say `clocked` in `stepOnce` and let it go at the end of `draw`.
+
+THE MEASURE AGAIN, ON THE LAST COMMIT OF CODE BESIDE MAIN (MEASURED 6:28 to 6:34 AM MT, alone and niced, nothing beside it; this head's build, dist identity e8e24422238da5acdf22322b85f47dc173ba53130bd774dea755641acf1b25a7, then main 17fae168's own build, 856badfaa951f4a7599dc72a487e7d328d06b9522c132f8162f7184b059851a5, then this head's built again to the same identity; three runs each; scripts of mine in no commit; the measure of 3:01 AM on e1ef966c is superseded by this one).
+| A DRIVEN PAGE (it has no clock: PICK 4), ms, three runs | this head, computer | main, computer | this head, upright phone | main, upright phone |
+|---|---|---|---|---|
+| the ride's first picture (here a driven page makes the hand ahead) | 1516.5, 1564.4, 1795.8 | 1115.5, 967.2, 840.4 | 1996.0, 2084.7, 1995.8 | 1160.8, 1201.2, 1087.7 |
+| the ride's second picture | 259.9, 264.2, 291.0 | 245.8, 277.5, 233.2 | 336.7, 429.8, 327.2 | 349.3, 399.5, 401.0 |
+| the first hand opens (step 471; 474 on the phone) | 455.7, 643.2, 448.0 | 556.9, 537.2, 541.5 | 871.9, 797.7, 834.1 | 879.7, 919.3, 1022.0 |
+| the picture after it | 442.0, 488.7, 421.6 | 561.2, 421.6, 403.0 | 741.7, 756.3, 757.7 | 856.9, 767.7, 815.4 |
+
+| THE LOOP'S OWN CLOCK (the Title's Ride pressed, no step driven), three runs | this head, computer | main, computer | this head, upright phone | main, upright phone |
+|---|---|---|---|---|
+| where the hand was made ahead (the door `aheadLaid()`) | step 0, the clock gave no frame, 3 of 3 | no door | step 0, the clock gave no frame, 3 of 3 | no door |
+| pictures that made 10 textures or wrote 20 texts AFTER the first step, the Pause's own opening left out | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 |
+| the longest picture after the first step, ms | 650, 583, 600 | 500, 450, 633 | 717, 650, 817 | 533, 850, 767 |
+| the longest picture up to the first step, ms | 550, 583, 467 | 517, 483, 650 | 667, 567, 683 | 617, 567, 667 |
+| the ride paused itself for a stalled picture (src/app/core.ts, the stall's Pause as built) | 3 of 3 (steps 240, 26, 157) | 1 of 3 (step 226) | 3 of 3 (steps 109, 134, 38) | 3 of 3 (steps 26, 32, 91) |
+
+HOW TO READ IT. (a) THE ORDER'S ROW HOLDS: on the loop's own clock the hand is made ahead in a picture at step 0 to which the clock gave no frame, in 6 runs of 6, and no picture after the first step makes a burst of textures or texts but the Pause's own opening, which main makes too. (b) A driven page pays for it in its first picture (about 400 to 950 ms more on the computer, about 800 to 1000 ms more on the phone), a picture that makes no step and that no player sees (PICK 4). (c) THE FIRST HAND: the computer's three runs do not part the two builds (448.0 to 643.2 against 537.2 to 556.9; one run of mine is the slowest of the six); on the upright phone this head is the lower in each of the three (797.7 to 871.9 against 879.7 to 1022.0). THREE RUNS ARE THREE RUNS: I claim no more than that. (d) THE STALL'S PAUSE: on this machine (a software card) the picture before the longest one took 233 to 483 ms in the twelve runs, and the stall's Pause was told at 533 ms and over and not at 500 ms, so the stall is at this machine's edge; where a run ended in the stall's Pause the longest picture after the first step IS that Pause's opening (36 textures and 201 texts on the computer, 34 or 37 and 187 on the phone). On the computer it came in 3 runs of 3 on this head and 1 of 3 on main: FROM THREE RUNS I CANNOT SAY WHETHER THAT IS THIS HEAD OR THE MACHINE; the picture before each stall made 0 textures and wrote 0 to 3 texts on this head, so the painting ahead is not in it. UNKNOWN on a real device.
+
+### (2) THE WORST HAND AT ITS CEILING, AND W3
+
+`node tests/app/hand-worst-check.mjs [--window=<name>] [--hand=a,b,c]`. NO ROW OF W3 STANDS OVER 25; TWO STAND ON IT (the worst and the evolve hand on the upright phone, 25 of 25): the margin there is none.
+| MEASURED on the last commit of code, the hand's first picture: textures made; texts written; in script | wide | ipad | phoneUpright | phoneSideways | judged by |
+|---|---|---|---|---|---|
+| the dealt hand (the prober's check, 9 PASS) | 20; 66; 0 | 18; 64; 0 | 20; 64; 0 | 18; 63; 0 | the prober's line: 20 |
+| the worst hand (blight_curse, rime_glaive, storm_falcons) | 24; 81; 0 | 23; 80; 0 | 25; 79; 0 | 23; 78; 0 | the ceiling: 25 |
+| the raised hand | 20; 61; 0 | 19; 58; 0 | 21; 58; 0 | 19; 57; 0 | the ceiling: 25 |
+| the evolve hand (Evolve Ready on 3 of 3 cards) | 24; 74; 0 | 24; 73; 0 | 25; 72; 0 | 23; 69; 0 | the ceiling: 25 |
+| the fusion hand (Evolve Ready on 0 of 3 cards) | 19; 63; 0 | 19; 62; 0 | 20; 61; 0 | 17; 59; 0 | the ceiling: 25 |
+Texts are judged at 100 and in script at 0 in every row; the picture after each hand makes 0 textures, 0 layings and 0 texts in every window. The check: exit 0, 26 PASS, 0 FAIL.
+
+THE THREE HANDS OF W3, AND HOW THEY ARE READ (PICK W3, marked in the check's header): a hand deals no card of an evolved or a fused weapon (READ: src/sim/contract/types.ts `HandCard`: weapon, relic, heal, gold; src/sim/cards/hand.ts `isRankTarget`: a slot of the base form alone); evolutions and fusions are the chest's. So "an evolution's card" is read as the card that raises a weapon to the rank cap on a build that carries its relic (the card shows `Evolve Ready`, game-plan/GAME-PLAN-text.md l.143; the check holds the tag on 3 of 3 cards), and "a fusion's card" as the card that raises a fusion's second parent to the cap beside the first at it (the card says no tag of it, src/sim/cards/told.ts, which the check holds: 0 of 3). "A carried item's rank-up line": every weapon and relic of the data (30) raised at every rank from 2 to the cap (120 cards) is laid once as a first card on a hand that stands, and the three that made the page write the most letters are the raised hand. THE BUILD IS LAID BY THE CHECK, not dealt: slots as the rules lay them beside the ride's own, for the two pictures before the hand, taken back for the one step the rules make, laid again before the hand's first picture; the rules never step a build of the check's. The chest's own cards (an evolution's, a fusion's reveal) are NOT in this check: the chest's show is another screen.
+
+### PROOFS, ALL MEASURED ON THE LAST COMMIT OF CODE (352dc77000dd2c21fef08e937e0bfc0890abc15f (tree fcb28d29e34e69b23acdb846c57c381a2240e757); the report's commit moves this file alone), ONE CHAIN, ALONE ON THE MACHINE (nothing beside it in either part; I edited nothing in the clone while it ran), IN TWO PARTS ON THE SAME TREE AND THE SAME BUILD (dist identity e8e24422238da5acdf22322b85f47dc173ba53130bd774dea755641acf1b25a7, 996 files, MEASURED equal at the start of each part): 3:48:39 to 5:06:06 AM MT, where I stopped it inside the lost-context check for the lead's order of 5:02 AM (the programs red; that one step is thrown away, started 5:05:13, stopped 5:06:06), and 5:30:09 to 6:27:24 AM MT after the programs cure was handed in (the clone stood on the trial's head between the two, with no fetch on the way back; dist built again and its identity read). Free disk at the end 1,199 MB, memory available 7,165 MB.
+| the proof | MEASURED |
+|---|---|
+| `npx tsc --noEmit` | exit 0 |
+| `npm run build` | exit 0; 996 files |
+| `npm run hostcheck -- --no-build` | exit 0, PASS: no outside address, every loaded path relative and in the site, no size line failed |
+| the quick list (`npx vitest run tests/*.test.ts tests/ui tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts`) | exit 0; 649 files passed, 1 skipped (650); 6352 tests passed, 6 expected fail, 45 skipped, 5 todo (6408); 3186.57 s |
+| `node tests/app/banish-panel-check.mjs`, six runs: wide by keys and by a controller, ipad by keys and by a controller, phoneUpright by keys, phoneSideways by keys | each exit 0, 22 PASS, 0 FAIL, 2 NOTE |
+| `node tests/doorways/hand-paint-check.mjs` (the prober's; I touch the boot) | exit 0, 9 PASS; textures 20, 18, 20, 18 of 20; texts 66, 64, 64, 63 of 100; draws 22 of 30, 26 of 42, 28 of 46, 24 of 38 |
+| the stand-in check | exit 0, 54 PASS |
+| the lost-context check (second part) | exit 0, 29 PASS |
+| THE WHOLE PAGE CHECK, `node tests/app/page-check.mjs` (5:31:22 to 6:12:26 AM) | exit 0, 769 PASS, 0 FAIL, 2 NOTE |
+| carry-layouts `--check` | exit 0; 1068 layouts, 21754133 bytes |
+| `node tests/app/way-back-check.mjs` | exit 0, 40 PASS, 4 NOTE |
+| `node tests/app/hand-page-check.mjs`, and with `--stall` | exit 0, 10 PASS, 1 NOTE; exit 0, 11 PASS, 1 NOTE |
+| the title-chunk check | exit 0, 6 PASS |
+| the finger's check, wide and ipad | each exit 0, 23 PASS, 1 NOTE |
+| hand-rest-slow, wide | exit 0, 9 PASS, 1 NOTE |
+| hand-show, wide | exit 0, 13 PASS, 2 NOTE |
+| pointer-ride, wide | exit 0, 12 PASS |
+| `node tests/app/hand-worst-check.mjs`, four windows | exit 0, 26 PASS, 0 FAIL |
+
+A CHAIN THROWN AWAY, both times named: one begun at 3:16 AM on f74c3a6f90 was stopped by me at 3:38 AM inside the quick list (tsc 0, build, hostcheck PASS had run) for the lead's order of 3:31 AM, since its cure moves src/app/game.ts; nothing of it is quoted here.
+
+MOVED OVER MAIN (MEASURED: `git diff --name-only 17fae1689f 352dc77000 | wc -l`: 21, all mine): src/app/core.ts, src/app/game.ts, src/app/hand-ahead.ts (new), src/ui/binders/level_up.ts, src/ui/cap-lines.ts, src/ui/flow.ts, src/ui/paint.ts, src/ui/run-moments.ts; tests/app/banish-panel-check.mjs, hand-ahead.test.ts (new), hand-page-check.mjs, hand-show-check.mjs, hand-worst-check.mjs, page-check.mjs, pointer-ride-check.mjs, prompt-caps.test.ts, way-back-check.mjs; tests/ui/banish-caps-bind.test.ts, banish-caps-form.test.ts, paint-ahead.test.ts; this report. No line of G2's, G3's, K1's or E's files, and no layout.
+THE LEAD'S JOIN OF T59 (his 3:31 AM, (1)): the order he kept in src/app/game.ts (the chest's show block, then my comment and `handAhead()`, then the telling and `painter.show`) is right; this sha does not hold c02e349c, so the same clash meets it and closes the same way.
+
+### THE TWO THAT ARE NOT IN THIS SHA, AND WHERE THEY STAND
+
+O2033, THE PROGRAMS RED OF THE TRIAL (the lead's order of 5:02 AM): handed in apart, 93c9250e94f8c935388b252cb6250b97eea120cb on agent/screens-t59-programs over 271d88f1, taken into the round on trial (his mail of 5:35 AM). THIS SHA DOES NOT HOLD IT: `warmPicture` in src/ui/paint.ts here holds no Mesh; `node tests/ui/programs-page-check.mjs` NOT RUN on this sha.
+O2025, THE MEMORY THE HAND MADE AHEAD COSTS (the lead's order of 4:35 AM, the split ruled 4:40 AM): NOT IN THIS SHA; it comes as a sha of its own over this one, red first. THE FIGURES BEFORE, MEASURED on this sha's build 6:27 to 6:28 AM MT by a probe of mine (in no commit; a fresh page, the Title, then the ride; the prober's window settings; its figure three pictures into the ride stands within 12 B of the prober's own in each window):
+| the window | the page's own textures in the ride, B | words kept off the stage | of them the first hand drew as made | not drawn, still held |
+|---|---|---|---|---|
+| wide | 6,680,584 | 75, 4.69 MB | 32, 2.20 MB | 43, 2.49 MB |
+| ipad | 11,128,840 | 62, 7.31 MB | 25, 3.49 MB | 37, 3.82 MB |
+| phoneUpright | 10,780,680 | 57, 7.59 MB | 22, 3.38 MB | 35, 4.21 MB |
+| phoneSideways | 9,748,488 | 49, 6.95 MB | 21, 3.34 MB | 28, 3.60 MB |
+READ: the words not drawn are the hand's file's own sample words (a card's stats, feet, rank words, names, a description, the HUD's samples), which no card rewrites: a kept word is taken only where its letters match. THE CURE'S WAY (the lead's YES of 4:40 AM): make ahead only the words the hand lays as they were made and the two grounds.
+
+PICKS OF THIS SHA, EACH MARKED: O1928's (every wait under a rising results screen); the four of src/app/hand-ahead.ts; W3's reading of the two cards; `barsOwed` (the picture after). THE FOUR OF THE CAPS stand as ruled (2 a working pick).
+NOT RUN: the whole `npm test`; `npm run replay`; tests/capture, tests/page, tests/sound, tests/packs, tests/world (but the one file of the quick list), tests/data; hand-show, pointer-ride, rest-slow and the finger's check in the windows not named above; the Banish panel by a controller on the phones.
+UNKNOWN: every time of (1) on a real device (the machine is headless Chromium on a software card); which ask the capture builder's machine hears first and why; whether the stall's Pause comes oftener on this head than on main in a live ride (3 of 3 against 1 of 3 on the computer, 3 of 3 against 3 of 3 on the phone: three runs on a software card do not say).
+NOT BUILT, WAITING FOR THE LEAD'S WORD (a sha of its own): the sheets builder's two lines (`tend`; `enter(level, shown, state)`), the hold at the Pause's Restart with the clock begun anew at the answer, the self-pause after the Treasure show.
+
+OWED BY ME, UNCHANGED: the sheet chest-ground.png `lands` pair retaken at the first step after the strike has settled; the second chest's ride in tests/app/chest-show-shares.test.ts; G2's finding on tests/world/kit/ui_kit.lay.test.ts row (g); Android Back (O1976); the HUD above the dim (LR487 point 35); hand-page, way-back, title-chunk and page-check on the true windows; the stale comment in src/app/inputs/intents.ts (O1977, on order); the touch stick's PICK; the stored rides' limit; K1's kit bitmaps; O1929 to O1931, O1836, O1829, O1857, O1844, O654, KIT 82/81, O1803, row 372, chevron 041, R021, the mapper's rows; table 28's C3, P1, T1; the stand-in type TakesMarks out once scenes c97c7aa1 is on main; the chest's lock-in not wired before T52; the ribbons; the cards' face not built. NEW IN THE LIST: O921 (the app lays no square while the scene names the going: not built; the mapper's mail of 3:49 AM); G3's ask of 5:38 AM (`lay` handed in BindContext, so that his stand-in `referenceLayout` in src/ui/status-row-bar.ts can go: not built); Continue's press handing the saved state to `enter`.
+
+## THE BANISH PANEL'S CAPS BINDER OVER THE LANDED PIECES, AND THE TWO MEASURES OWED (THE RIDE'S SECOND PICTURE; THE WORST HAND); EACH RED FIRST, ONE SHA OVER MAIN d84a114e OF T57 (the lead's order of Dec 7, 9:45 PM MT) (Dec 7, 2026, 9:45 PM to 12:51 AM Dec 8 MT; clock read at 12:51 AM Dec 8)
+
+src/data/MANIFEST.json DOES NOT MOVE; NO STORED RIDE MOVES; no file of src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json or assets-src/ui-kit moves (MEASURED: `git diff --stat d84a114ef6..HEAD -- src/data src/sim src/core bots replays judged src/ui/layouts assets-src | wc -l`: 0 (no line); `npm run replay` NOT RUN).
+
+RED ON THIS HEAD, SAID FIRST (two files, both known before this head and neither made by it; every other file of the chain below exits 0):
+- tests/app/hand-worst-check.mjs, exit 1 BY ITS FINDING: it is the row the lead owed me ("a row in your check with the worst hand the game can deal ... red or not is a finding, nothing built for it unasked"). On this head: the worst hand (knight_lance, blight_curse, rime_glaive) makes 48, 47, 47, 42 textures of 20 and writes 233, 218, 201, 201 texts of 100 in its first picture (wide, ipad, phoneUpright, phoneSideways), 2, 2, 4, 2 of them worked out in script of 0, because this head paints as main does; on O1894's cure it is 24, 23, 25, 23 textures of 20 and inside the other lines (OWED 2 below). It is a check by hand (a .mjs file), in no list of `npm test`.
+- tests/doorways/hand-paint-check.mjs (K1's), exit 1, 3 FAIL of 9, the same figures as on main d84a114e (in script 2, 2, 4, 2 of 0; textures 46, 45, 46, 41 of 20; texts 226, 211, 195, 194 of 100): the named red of main, O1894. Its cure is 9467f312bc under my hand-in f5bfcd63 (taken for the round after) and is NOT in this sha, which is made over main alone as a piece of its own.
+
+THE HEAD: this report's own commit (its full sha by mail) on origin agent/screens-t57-caps, this file alone over a53ac7c71f0abfe0c7dda6526ad94273273ebfd2 (tree 80265bb2438e79e110376d1eb0ef69b310140636), seven revs and this file over main d84a114ef638213131950148c2f37b699f84ab89 (no merge was needed: main has not moved under it; MEASURED at 12:51 AM: `git ls-remote origin refs/heads/main` says d84a114e; never rebased, never forced). THIS HEAD HOLDS NEITHER THE TREASURE SHOW (a015b1f7) NOR O1894'S CURE AND THE TRUE WINDOWS (f5bfcd63), both taken for the round after: where they land together the clashes I know of are this file's top (closed keeping all) and nothing else that I measured (NOT MEASURED: a trial merge; src/app/game.ts is moved by all three, in other places).
+
+### OWED 1: THE TIME OF THE RIDE'S SECOND PICTURE (the one O1894's cure moved the cost to)
+
+MEASURED on this machine (headless Chromium, the software card, no GPU), every probe run alone, the page's own clock round one drawing, the true windows, three runs each. "Cure" is a build of 9467f312bc (dist 58167ae8ba36a8d11f07dc4f9f16a4d8df896af65b5ccb03d3eb931b0c948b93); "main" a build of d84a114e (dist 68cc7730b410746b88b529b4f228ed831a736bfcc7cb906ba0c091b0a810f0a1). The probes are mine and in no commit (/tmp/t2 on my machine).
+
+| the picture, on the driven page (`?mode=capture`) | the computer, ms | the upright phone, ms |
+|---|---|---|
+| the ride's second picture, cure | 780.3, 824.9, 868.1 | 1,313.1, 1,248.6, 1,227.8 |
+| the same picture, main | 228.6, 302.7, 228.9 | 339.3, 344.8, 369.7 |
+| a plain picture of the ride (the third to the sixth), both trees | about 220 to 345 | about 315 to 390 |
+| the picture the first hand opens in, cure | 482.9, 481.9, 442.3 | 777.2, 889.3, 794.9 |
+| the same, main | 569.6, 542.4, 552.8 | 885.0, 845.9, 912.0 |
+| the picture after it, cure | 404.3, 406.1, 403.6 | 719.7, 705.7, 801.0 |
+| the picture after it, main | 416.6, 436.6, 412.1 | 779.2, 715.1, 730.6 |
+
+OVER WHAT THE PLAN ALLOWS A PICTURE, IN ONE LINE: yes on this machine: the cure's second picture is over the plan's 0.50 s of a stalled frame (game-plan/BALANCE-feel.md l.412: "Any single frame stall longer than `0.50 s` ... triggers `pause_on_focus_loss = on`") in both windows on the driven page, where main's is not; the other line, game-plan/STORES.md l.209 ("95 of every 100 pictures within 16.7 ms", a PROPOSAL, on the weakest phone), this machine cannot judge: every plain picture is 13 to 23 times that here.
+
+WHERE THE COST FALLS ON THE PAGE THAT RUNS BY ITS CLOCK (`?mode=live`; MEASURED, 6 runs of 6, both windows): with the cure the hand's words are made in a picture drawn BEFORE the ride's clock begins, 8 to 10 pictures before the first picture that makes a step (the computer: 126 textures and 271 texts in that one picture; the phone: 111 to 170 textures, 234 texts; main's same picture 36 to 37 textures and 68 texts, the phone 31 to 32 and 60). So on the live page no step waits on it; the "second picture" is where the driven page puts it, because that page draws no picture before its first step. A Pause the page lays on itself for a stalled picture happens on this machine ON BOTH TREES and is not the cure's: phone main 3 runs of 3 (at steps 1, 14, 19), phone cure 3 of 3 (56, 121, 145), computer main 2 of 3 (14, 199), computer cure 1 of 3 (146). UNKNOWN: the time on a real device with a card.
+
+PROPOSAL (nothing built for it): keep the painting ahead in the pictures drawn before the ride's clock begins, where the live page already has it, and never lay it in a picture that makes a step (the driven page and a run resumed at a hand would then take it at the hand, as main does); or spread it over several pictures, a few words a picture.
+
+A SIDE FINDING ON THE CURE'S TREE (MEASURED): where no picture of the ride was drawn before the hand (a driven page that draws nothing; UNKNOWN whether a run resumed at a hand is such a one), the painting ahead falls in the hand's SECOND picture: 143 texts, 39 textures; it stands under a hand, so no Pause can come of it. One card changed afterwards writes 10 texts and 2 textures.
+
+### OWED 2: THE WORST HAND THE GAME CAN DEAL, A ROW OF ITS OWN
+
+`node tests/app/hand-worst-check.mjs [--window=<name>] [--hand=a,b,c]` (new, a946e23d1a; it imports K1's tests/doorways/hand-paint.mjs and writes nothing in it; the true windows). What it does: the hand's size is read from src/data/settings.json (`hand_size`); every weapon's Base and every relic of the data (30) is laid NEW at rank 1 as the first card of a hand and scored by the letters the page writes for it; the cards of the most letters make the worst hand; the hand is drawn until a picture writes nothing, and the first picture's textures, texts and script are held to K1's own lines (20 textures, 100 texts, 0 script). Exit 1 where a line is crossed: A FINDING.
+
+| MEASURED, the worst hand's first picture | wide | ipad | phoneUpright | phoneSideways | K1's line |
+|---|---|---|---|---|---|
+| ON THE CURE 9467f312bc: textures made | 24 | 23 | 25 | 23 | 20: OVER |
+| texts written | 81 | 80 | 79 | 78 | 100 |
+| in script | 0 | 0 | 0 | 0 | 0 |
+| the dealt hand of the same ride: textures; texts | 20; 66 | 18; 64 | 20; 64 | 18; 63 | |
+| ON MAIN d84a114e: textures made | 48 | 47 | 47 | 42 | 20: OVER, as the dealt hand is (46, 45, 46, 41) |
+| texts written | 233 | 218 | 201 | 201 | 100: OVER, as the dealt hand is (226, 211, 195, 194) |
+| ON THIS HEAD (main's painting; the chain below): textures; texts; in script | 48; 233; 2 | 47; 218; 2 | 47; 201; 4 | 42; 201; 2 | OVER on all three, as main |
+
+The worst hand found: on main knight_lance (136 letters), blight_curse (128), rime_glaive (123); on the cure blight_curse (128), rime_glaive (123), storm_falcons (119), knight_lance 118 there (the letters written depend on what the page holds already). With main's worst hand named on the cure (`--hand=knight_lance,blight_curse,rime_glaive`): textures 23, 21, 22, 20; texts 75, 73, 72, 72.
+THE FINDING: with O1894's cure the worst hand is 3 to 5 textures over K1's line of 20 in every window, the dealt hand on it or under; its texts and its script are inside. Nothing is built for it.
+PICKS OF THE CHECK (marked in its header): (W1) "the most cards" is the hand's size of the data, every card an item; (W2) "the longest words" is read as the most letters the page writes for a card; (W3) new items at rank 1 alone: a carried item's rank-up line, an evolution's and a fusion's card were NOT TRIED.
+
+### THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS
+
+RED FIRST, A REV OF ITS OWN, IN ORDER:
+| the row | red | cure | what the cure is |
+|---|---|---|---|
+| a live ride lays the build's file, the one that holds the caps | d9433717eb: tests/ui/banish-caps-form.test.ts, 3 red of 4 (MEASURED: `formMoment is not a function`) | c1d4ffa4e5 | src/ui/flow.ts `formMoment`: the build's file of a moment (`<moment>_not_approved`) for the Banish prompt where the shape holds one at the Text size, the moment's own for every other screen; src/app/game.ts `refresh` lays a LIVE ride's screen from it; a screen opened with its fixed state keeps the planning's file; the moment the flow names stays the planning's (PICK 1) |
+| the caps by the device and the ring | 2018f7babd: tests/ui/banish-caps-bind.test.ts, 2 red of 6 (MEASURED: with no fact `CANCEL cap keys` stood; with the ring on BANISH no cap of the confirm) | 3d10c8224a | `RunFacts.promptCaps` (src/ui/run-moments.ts): the device whose caps are drawn and the control the ring stands on; src/app/core.ts `promptCaps` keeps it only while the prompt stands; src/app/game.ts `tellPromptCaps` says it at each laying of a screen; src/ui/binders/level_up.ts `bindCaps` shows of each pair the one cap the ruling asks, or none |
+| the same on the built page | | 0aab30a3d5 | tests/app/banish-panel-check.mjs, proof 8, by a new door of the page, `window.game.capsShown()` (it changes nothing) |
+| the core's keeping | | a53ac7c71f | tests/app/prompt-caps.test.ts (2 tests): a hold of what 3d10c8224a built, not red first |
+
+WHAT STANDS (the lead's ruling of Dec 6, 10:23 PM MT: "CANCEL the cap of Back always, BANISH the cap of the confirm key only in focus"; "by the finger no cap is drawn"; his order of 9:45 PM: "Esc on CANCEL and Enter on BANISH with keys; with a controller the buttons the game binds for Back and for confirm"):
+- the keys lead: Esc on CANCEL wherever the ring stands; Enter on BANISH only while the ring is on BANISH;
+- a controller leads: B on CANCEL, A on BANISH under the ring;
+- a finger pressed last: no cap; the word stands in the middle of the whole plate (the button gives up the room its file kept for a cap);
+- a mouse pressed last: Esc on CANCEL alone (PICK 2);
+- the two phones: their built files hold no caps (G2's pieces: "none by a finger"), nothing is drawn, and the built file is the planning's own there (MEASURED: `banish_new` at 100%, the built file and the planning's differ in no line on either phone).
+THE BINDER WORKS OUT NO RULE AND SETS NO NUMBER: it shows or hides G2's pieces by their names and takes away a button's `pad` where no cap stands. Beside a cap shown the word's room ends at the cap by the composing's own rule (src/ui/strip-words.ts `capRooms`, G3's): MEASURED on a scratch of mine, the word's middle is the same with the composer's `pad` laid and without it (the computer: 753.6 by the keys' cap, 767.5 by the controller's), so no `pad` is written and G2 is asked nothing. SEEN by me on stills of the built page (the computer by keys and by a controller, the iPad by keys; the stills are in no commit).
+
+PICKS (each marked `PICK` in its comment with the plan's file and line):
+1. src/ui/flow.ts `formMoment` (game-plan/SCREENS-run.md l.1051 names the keys and no file): the flow's moment stays `banish_new` / `banish_carried`, the page alone lays the built file, in a live ride. Easiest to undo: the screen's name out of one list.
+2. src/app/game.ts `tellPromptCaps` (SCREENS-run.md l.1050; the ruling names the keys, the controller and the finger, not the mouse): under a mouse the keyboard's cap of Back on CANCEL, no cap of the confirm (a mouse has no ring for Enter to act on).
+3. the same function: a page that has heard no device at all (driven by its doors, a still) is read as a finger's in a window of touch and as a mouse's in any other.
+4. src/ui/binders/level_up.ts `bindCaps` (game-plan/GAME-PLAN-settings.md l.309: "controller `A` Confirm and `B` Back stay fixed in menus"; l.303 names neither Back nor the confirm among the keys that can be remapped): the letters on the caps are the files' own (Esc, Enter, B, A); none is set by the binder. The app tells no make of controller apart, so a PlayStation's or a Nintendo's controller shows A and B too: NOT BUILT, and no line asks it here.
+WHAT CHANGES FOR ANOTHER OWNER, SAID ONCE: a picture of the LIVE Banish prompt on the computer or the iPad now shows the built file (the panel wider by the caps' room, the caps); a picture taken through a fixed open (`openScreen`) is the planning's as before. NOT MEASURED: whether a stored picture of the capture or the judged folders is of the live prompt (tests/capture is not in my list).
+
+### PROOFS, ALL MEASURED ON THIS HEAD'S TREE (a53ac7c71f0abfe0c7dda6526ad94273273ebfd2 (tree 80265bb2438e79e110376d1eb0ef69b310140636); the report's commit moves this file alone), ONE CHAIN, ALONE ON THE MACHINE (nothing beside it; I edited nothing in the clone while it ran), 10:47 PM Dec 7 to 12:49 AM Dec 8 MT
+| the proof | MEASURED |
+|---|---|
+| `npx tsc --noEmit` | exit 0 |
+| `npm run build` | exit 0; dist c246bf32218f11acbd3be29ff069e2a9343aeaea835584ec4320f15843f13334, 996 files; 0 outside addresses that could be loaded |
+| `npm run hostcheck -- --no-build` | PASS |
+| the quick list (`npx vitest run tests/*.test.ts tests/ui tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts`) | exit 0: 642 files passed, 1 skipped (643); 6,301 tests passed, 7 expected fail, 45 skipped, 5 todo; 3,112.93 s. It holds my new files (tests/ui/banish-caps-form, banish-caps-bind, tests/app/prompt-caps) and G2's tests/ui/banish-caps.test.ts and G3's tests/ui/hand-switch.test.ts |
+| `node tests/app/banish-panel-check.mjs` on the true windows: wide by keys, wide by pad, ipad by keys, ipad by pad, phoneUpright by keys, phoneSideways by keys | exit 0 each, 22 PASS 0 FAIL each (the caps: proof 8, five lines a run; on the two phones "lays no caps: none is asked" and none stood) |
+| THE WHOLE PAGE CHECK, `node tests/app/page-check.mjs` | exit 0: 768 PASS, 0 FAIL ("all passed") |
+| tests/doorways, run because src/app/game.ts moves: `stand-in-check.mjs` | exit 0: 54 PASS |
+| `lost-context-check.mjs` | exit 0: 29 PASS |
+| `hand-paint-check.mjs` (K1's) | exit 1: 6 PASS, 3 FAIL: THE NAMED RED OF MAIN (O1894), as on d84a114e: in script 2, 2, 4, 2 of 0; textures 46, 45, 46, 41 of 20; texts 226, 211, 195, 194 of 100 |
+| `node src/ui/carry-layouts.mjs --check` | exit 0: 1,068 layouts, 21,754,133 bytes |
+| `way-back-check.mjs` | exit 0: 28 PASS |
+| `hand-page-check.mjs`, and with `--stall` | exit 0: 9 PASS; 10 PASS |
+| `title-chunk-check.mjs` (src/app/game.ts takes one more name of src/ui/cap-lines.ts) | exit 0: 6 PASS |
+| `hand-finger-check.mjs --window=wide`, `--window=ipad` | exit 0: 23 PASS each |
+| `hand-rest-slow-check.mjs --window=wide` | exit 0: 9 PASS |
+| `hand-show-check.mjs --window=wide`, `pointer-ride-check.mjs --window=wide` | exit 0: 12 PASS; 11 PASS |
+| `node tests/app/hand-worst-check.mjs` | exit 1 BY ITS FINDING: 4 PASS, 3 FAIL (the row of OWED 2 on this head) |
+| free space after the chain; memory | 1,532 MB free of the disk (my floor is 1,500 MB: no stills are kept); 7,160 MB of memory available |
+| the trailer check before the push (the lead's command of rule 3, over d84a114ef6..HEAD, the lines with an empty middle field counted) | 0 |
+| no word of the clock or of chance in src/ (tests/no-clock.test.ts) | in the quick list, passed |
+
+MOVED OVER MAIN (MEASURED: `git diff --name-only d84a114ef6 a53ac7c71f | wc -l`: 11, all mine): src/app/core.ts, src/app/game.ts, src/ui/binders/level_up.ts, src/ui/cap-lines.ts (one word exported), src/ui/flow.ts, src/ui/run-moments.ts; tests/app/banish-panel-check.mjs, tests/app/hand-worst-check.mjs, tests/app/prompt-caps.test.ts, tests/ui/banish-caps-bind.test.ts, tests/ui/banish-caps-form.test.ts. No line of G2's files, of his test or of a layout is touched.
+
+NOT RUN: the whole `npm test`; `npm run replay`; tests/capture, tests/page, tests/sound, tests/packs, tests/world (but the one file of the quick list), tests/data; hand-show, pointer-ride, rest-slow and the finger's check in the windows not named above; the Banish panel by a controller on the phones.
+UNKNOWN: the times of OWED 1 on a real device; whether Brandon wants a cap under a mouse (PICK 2); the caps of another make of controller.
+
+OWED BY ME, UNCHANGED: the sheet chest-ground.png `lands` pair retaken at the first step after the strike has settled; the second chest's ride in tests/app/chest-show-shares.test.ts; G2's finding on tests/world/kit/ui_kit.lay.test.ts row (g); Android Back; the HUD above the dim (LR487 point 35); hand-page, way-back, title-chunk and page-check on the true windows; the stale comment in src/app/inputs/intents.ts (on order); the touch stick's PICK; the stored rides' limit; K1's kit bitmaps; O1928 to O1931, O1836, O1829, O1857, O1844, O654, KIT 82/81, O1803, row 372, chevron 041, R021, the mapper's rows; table 28's C3, P1, T1; the stand-in type TakesMarks out once scenes c97c7aa1 is on main; the chest's lock-in not wired before T52; the ribbons; the cards' face not built (rule 27).
+
 ## THE TREASURE SHOW (with addendum 045) OVER THE LANDED MAIN d84a114e OF ROUND T57 (the lead's order of Dec 7, 2026, 2:13 PM MT: "merge this main under it in ONE new sha, measured anew"), ONE SHA, MEASURED ANEW
 
 Written Dec 7, 2026, 6:08 PM MT (the clock read).
