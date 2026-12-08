@@ -4,6 +4,7 @@
 // data. See src/ui/bind.ts for a binder's shape.
 import { buildData, firstRideStart } from '../../sim/contract/index';
 import type { LevelData } from '../../sim/contract/index';
+import { REVEAL_SCHEDULE } from '../../sim/cards/pool';
 import { stepHz } from '../../sim/contract/ticks';
 import { landRuleNameKey, levels, planTable, rosters, settingNumber, strings, views } from '../../data/index';
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars } from '../bind';
@@ -97,6 +98,10 @@ export function firstClearReward(level: LevelData): number {
   const factor = 1 + settingNumber('land_gold_step') * (level.land - 1);
   return Math.floor(settingNumber(lord ? 'lord_first_clear_bonus' : 'first_clear_bonus') * factor);
 }
+
+/** The found weapon's row of the level panel: its line and its badge (the files of the locked moment hold them). */
+const isFoundBadge = (el: LayoutElement): boolean => el.name === 'found weapon badge';
+const inFound = (el: LayoutElement): boolean => isFoundBadge(el) || el.name === 'found weapon line';
 
 type Loose = LayoutElement & Record<string, unknown>;
 const sealNo = (el: LayoutElement): number | null => { const m = el.name.match(/^seal (\d+)$/); return m ? Number(m[1]) : null; };
@@ -220,6 +225,20 @@ function lay(elements: LayoutElement[], level: LevelData, wallet: string, fronti
     else if (featured === null && /^featured head/.test(el.name)) el.hidden = true;
   }
 
+  // The found weapon's row (game-plan/GAME-PLAN-text.md l.430: "A found weapon is told by this row with the
+  // seal's badge ... on every level that holds one"; the lead's order of Dec 8, 2026, 3:07 AM MT): it stands
+  // on a level the rules' reveal schedule lends a weapon on (src/sim/cards/pool.ts, exact-rules E1) and on no
+  // other; its badge is the badge the lane lays on that level's seal, where it lays one.
+  // PICK (l.430 "with the seal's badge"; the files compose one badge, their sample level's): the seal's icon
+  // is laid on the row's badge; a seal that bears none leaves the file's. To undo: drop the line of `icon`.
+  const holds = REVEAL_SCHEDULE.some((r) => r.level === level.id);
+  const seal = [...each(elements)].find((el) => el.name === `seal ${level.level} badge`);
+  for (const el of each(elements)) {
+    if (!inFound(el)) continue;
+    if (!holds) el.hidden = true;
+    else if (isFoundBadge(el) && el.icon !== undefined && seal?.icon !== undefined) el.icon = seal.icon;
+  }
+
   // The bosses, in the level's order, each with the wave clock of its warning; a row the level does not fill is left out.
   for (const el of each(elements)) {
     const m = el.name.match(/^boss (\d+)( clock)?$/);
@@ -323,15 +342,16 @@ function moveAfter(pane: LayoutElement, row: number | null, foot: number, by: nu
 }
 
 /**
- * A level with no event shows no block of it: its head and its words are hidden (`lay`), the rule that parts
- * the block from the next is hidden with them, and what stands under moves up to where the block began, so no
- * two rules stand with nothing between and no rule begins the rows.
+ * A block the level does not have takes no room: where every box of it is hidden (`lay`: a level with no
+ * event shows no block of it, a level that holds no weapon to find no row of one), the rule that parts the
+ * block from the next is hidden with them, and what stands under moves up to where the block began, so no two
+ * rules stand with nothing between and no rule begins the rows.
  */
-function closeEvent(pane: LayoutElement): void {
-  const block = kids(pane).filter((k) => k.box !== undefined && inEvent(k));
+function closeBlock(pane: LayoutElement, of: (el: LayoutElement) => boolean): void {
+  const block = kids(pane).filter((k) => k.box !== undefined && of(k));
   if (block.length === 0 || block.some((k) => k.hidden !== true)) return;
   const [top, foot] = [Math.min(...block.map(topOf)), Math.max(...block.map(footOf))];
-  const rule = kids(pane).filter((k) => k.name === RULE && k.box !== undefined && topOf(k) >= foot).sort((a, b) => topOf(a) - topOf(b))[0];
+  const rule = kids(pane).filter((k) => k.name === RULE && k.box !== undefined && k.hidden !== true && topOf(k) >= foot).sort((a, b) => topOf(a) - topOf(b))[0];
   if (rule === undefined) return;
   const next = Math.min(...kids(pane).filter((k) => k.box !== undefined && k.hidden !== true && topOf(k) >= footOf(rule)).map(topOf));
   if (!Number.isFinite(next)) return;
@@ -370,7 +390,7 @@ function ownRows(pane: LayoutElement, file: BindContext['file'], spare: number |
  * - The featured event takes the lines of its own words (the file marks it `own_words`; src/ui/own-words.ts:
  *   what stands under it moves down). The land rule's event with its rule's name is longer than the event the
  *   files were composed for (the mapper's row O1867). It only grows.
- * - `closeEvent`, `ownRows` above.
+ * - `closeBlock` of the event and of the found weapon's row, `ownRows` above.
  * - The pane ends where its rows end, or at its own foot where they end higher: as every file is composed
  *   (`content_h` is the greater of the two in each).
  * Nothing is measured until the table of widths has come; the page lays the screen again when it has
@@ -380,7 +400,9 @@ function ownPane(elements: LayoutElement[], file: BindContext['file'], spare: nu
   growOwnWords(elements, file, isEvent);
   const pane = named(elements, ROWS) as Pane | null;
   if (pane === null || pane.box === undefined) return;
-  closeEvent(pane);
+  // From the foot up: a block is closed while what stands over it is still where the file composed it.
+  closeBlock(pane, inEvent);
+  closeBlock(pane, inFound);
   ownRows(pane, file, spare);
   if (typeof pane.content_h === 'number') pane.content_h = Math.max(pane.box[3]!, endOf(pane));
 }

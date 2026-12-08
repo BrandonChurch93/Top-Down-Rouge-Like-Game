@@ -71,6 +71,21 @@ const footOf = (el: LayoutElement): number => el.box![TOP]! + el.box![TALL]!;
 const isBossRow = (el: LayoutElement): boolean => /^boss \d+/.test(el.name);
 const overBosses = (pane: Pane, el: LayoutElement): boolean => el.box !== undefined && !isBossRow(el) && el.box[TOP]! < Math.min(...kids(pane).filter((k) => isBossRow(k) && k.box !== undefined).map((k) => k.box![TOP]!));
 
+/**
+ * How far a pane's rows stand higher where its found weapon's row does not stand (a level that holds no weapon
+ * to find shows none and its room closes: tests/ui/binders/land_view-found.test.ts holds the rule): from where
+ * the first box under the row's rule stood to where the row began. Nothing where the row stands or the pane
+ * holds none. Read off a pane as `show` leaves it: the row hidden, its room not yet closed.
+ */
+const isFound = (el: LayoutElement): boolean => /^found weapon /.test(el.name);
+function closedOver(pane: Pane): number {
+  const row = kids(pane).filter((k) => isFound(k) && k.box !== undefined);
+  if (row.length === NONE || row.some((k) => k.hidden !== true)) return NONE;
+  const [top, foot] = [Math.min(...row.map((k) => k.box![TOP]!)), Math.max(...row.map(footOf))];
+  const rule = kids(pane).filter((k) => k.name === 'block rule' && k.box![TOP]! >= foot).sort((x, y) => x.box![TOP]! - y.box![TOP]!)[NONE]!;
+  return Math.min(...kids(pane).filter((k) => k.box !== undefined && k.hidden !== true && k !== rule && k.box[TOP]! >= footOf(rule)).map((k) => k.box![TOP]!)) - top;
+}
+
 describe('the land rule\'s name on the level panel', () => {
   // The table of widths is a chunk of its own (src/ui/own-words.ts): nothing is measured until it has come.
   beforeAll(async () => { await widths(); });
@@ -115,7 +130,7 @@ describe('the land rule\'s name on the level panel', () => {
 
   it('as the page lays it, the event with every rule\'s name holds in its box in every window at every Text size: it takes the lines of its own words, and what stands between it and the bosses moves down by what it grew', () => {
     const misses: string[] = [];
-    let grown = NONE;
+    let [grown, closed] = [NONE, NONE];
     let seen = NONE;
     for (const of of FILES) {
       if (named(of.file.elements, 'featured event') === null) continue;
@@ -137,14 +152,17 @@ describe('the land rule\'s name on the level panel', () => {
           if (by > NONE) grown += ONE;
           // Its own place is kept; every box of the pane between it and the bosses stands that much lower, what
           // stands over it where it was. The boss rows and all under them are composed to the level's own names:
-          // their places and the pane's end are held by tests/ui/binders/land_view-rows.test.ts.
-          expect(el.box!.slice(NONE, TALL), what).toEqual(was.box!.slice(NONE, TALL));
+          // their places and the pane's end are held by tests/ui/binders/land_view-rows.test.ts. Where the
+          // found weapon's row does not stand, all of it stands higher by the room that row closed.
           const [pane, paneWas] = [paneOf(made), paneOf(plain)];
+          const up = closedOver(paneWas);
+          if (up > NONE) closed += ONE;
+          expect(el.box!.slice(NONE, TALL), what).toEqual(was.box!.slice(NONE, TALL).map((n, i) => (i === TOP ? n - up : n)));
           kids(pane).forEach((k, at) => {
             const before = kids(paneWas)[at]!;
-            if (k === el || k.box === undefined || !overBosses(paneWas, before)) return;
+            if (k === el || k.box === undefined || k.hidden === true || !overBosses(paneWas, before)) return;
             const under = before.box![TOP]! >= footOf(was);
-            expect(k.box[TOP], `${what}: ${k.name}`).toBeCloseTo(before.box![TOP]! + (under ? by : NONE));
+            expect(k.box[TOP], `${what}: ${k.name}`).toBeCloseTo(before.box![TOP]! - up + (under ? by : NONE));
             expect(k.box[TALL], `${what}: ${k.name}`).toBeCloseTo(before.box![TALL]!);
           });
           expect(pane.box, `${what}: the pane's own box`).toEqual(paneWas.box);
@@ -156,6 +174,9 @@ describe('the land rule\'s name on the level panel', () => {
     // The rule is met: some window gives the event less room than its words take on one line.
     expect(grown).toBeGreaterThan(NONE);
     expect(grown).toBeLessThan(seen);
+    // Some panel holds a found weapon's row its level does not show, and some holds none.
+    expect(closed).toBeGreaterThan(NONE);
+    expect(closed).toBeLessThan(seen);
   });
 
   it('as the page lays it, a level that shows another event stands down to its bosses as it stood without the rule of own words: its event and all over the bosses keep their boxes', () => {
@@ -170,8 +191,10 @@ describe('the land rule\'s name on the level panel', () => {
           if (featuredKey(lv) === EVENT || featuredKey(lv) === null) continue;
           seen += ONE;
           const [pane, paneWas] = [paneOf(paged(of, code, lv.level)), paneOf(shown(of.file.elements, code, lv.level))];
-          const over = (p: Pane): unknown => JSON.parse(JSON.stringify(kids(p).filter((_k, at) => overBosses(paneWas, kids(paneWas)[at]!))));
-          expect(over(pane), `${of.name}, ${code} level ${lv.level}`).toEqual(over(paneWas));
+          // What the page shows over the bosses, each box higher by the room a found weapon's row closed.
+          const kept = kids(paneWas).map((k, at) => overBosses(paneWas, k) && kids(pane)[at]!.hidden !== true);
+          const over = (p: Pane, up: number): unknown => JSON.parse(JSON.stringify(kids(p).filter((_k, at) => kept[at]).map((k) => ({ ...k, box: k.box!.map((n, i) => (i === TOP ? n - up : n)) }))));
+          expect(over(pane, NONE), `${of.name}, ${code} level ${lv.level}`).toEqual(over(paneWas, closedOver(paneWas)));
         }
       }
     }
