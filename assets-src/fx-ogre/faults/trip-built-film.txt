@@ -1,0 +1,46 @@
+THE OGRE'S THREE QUICK STEPS OF WRONG FOOT AS BUILT (the kick with the dark edge, thrown to 1.2 of his radius to his near side, laid by its
+anchor) BESIDE THE GAME AS IT IS: WHAT A FRESH EYE WOULD FAULT (by the kinds of kit/FAULTS.md; no number given: the comparison sets do not exist yet)
+The film (mailed, not committed): Dusk Knight - The Ogres three quick steps of Wrong Foot BUILT, the kick with the dark edge thrown to 1.2 radii to
+the near side, beside the game as it is, computer and upright phone at true size - main c1274b26 - 1738x598.mp4 (2,792,124 B, 7.30 s).
+The strip: proof/Dusk Knight - The Ogres three quick steps of Wrong Foot BUILT picture by picture, the game as it is over the kick with the dark
+edge thrown to 1.2 radii to the near side, computer and upright phone at true size - main c1274b26 - 2448x728.png (2,061,504 B).
+Looked at by the painter Dec 7, 2026, 1:46 to 1:48 PM MT (clock read): the strip whole in two halves at true size; NOT in motion.
+BUILT is the game's own painter of the build 123e9c19; the game as it is is the painter of 36397b64 (taken for round T57).
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE FAULTS THE LEAD NAMED, WHICH STAY (12:39 PM MT): SEEN AGAIN
+ 1. FLAT OR PLASTIC MATERIAL: "an even grey edge softer than the outline of the bodies". Seen on every picture of the phone: an even grey band
+    round the cream cloud, softer than the dark outline of his boots beside it.
+ 2. ONE THING READS AS ANOTHER: "like the pale swirls of the floor on a still". Seen: on the phone at step 3 (10 ticks after) the cloud stands
+    beside a pale curl of the floor of its own size and colour; on the computer at step 1 (10 ticks after) and step 3 (2 ticks after) likewise.
+
+WHAT THE CUT OF THE THROW CHANGES, SEEN AND MEASURED (proof/trip-built-film-measures.json)
+ 3. SEEN: the cloud now lies against the ring at his feet (phone: it touches the ring's lower edge on the first pictures of each step; computer:
+    a boot's breadth to his lower right), no longer a body's breadth off. MEASURED: the middle of what it changes lies at the most 1.50 of his
+    radius from his ground point on the computer and 1.39 on the phone (the offer: 1.96 and 1.77); that middle is weighed over every puff seen at
+    once and taken from where he stands on that tick, and he walks on, so it is more than the 1.2 of one throw.
+ 4. PARTS PASS THROUGH EACH OTHER (new with the shorter throw). On the phone the cloud's top lies UNDER the ring at his feet for the first ticks of
+    a step (step 1, 2 ticks after): the ring is drawn over it, by the ruled place. On the computer's first step the knight's white sweep covers
+    half of it (2 and 6 ticks after), and on the phone at step 3 (2 ticks after) the bolt on the ground lies across it: both as ruled, said so it
+    is known.
+ 5. THE HEIGHT. MEASURED: its highest px lies at the most 0.26 of his radius above his ground point on the computer and 0.11 on the phone (the
+    game as it is: 0.60 and 0.74; the offer: 0.33 and 0.04). On the phone it is HIGHER than the offer was there (0.11 against 0.04), since the
+    throw is shorter; it is under the measure the test holds (the worse of the two windows, 0.33). It lies at his boots, not at his hip.
+
+OTHER THINGS A FRESH EYE WOULD FAULT
+ 6. ONE THING READS AS ANOTHER. At step 2 and step 3 two clouds are seen at once, the older thinning under or beside the newer (computer, step 2,
+    2 and 6 ticks after: two clouds one over the other at his lower right; phone, step 3, 6 and 10 ticks after: a tall double cloud). It reads as
+    one larger cloud, or as a trail, not as two beats, on a still. Whether the three are counted at a glance is for the eye in motion (the row of
+    work/OWED.md stays open).
+ 7. MOTION THAT STUTTERS OR FLOATS (not seen in motion: read off the strip). The cloud stays where the step fell while he walks on; on the phone
+    the camera rides with the knight, so the floor and the clouds slide under the pane.
+ 8. EMPTY OR UNFINISHED AREA: none seen. FLICKER OR POP: not judged on stills; the piece comes in over a sixth of the life after the first third,
+    the cloud is whole for half the life and thins evenly after.
+
+THE GAME AS IT IS: a faint pale smear at his feet, on the computer's first step hidden under the knight's white sweep, on the phone a grey haze at
+his heel as high as his hip (0.74 of his radius above his ground point); hardly found without the twin.
+
+THE FILM ITSELF
+ 9. BLURRY WHERE IT SHOULD BE SHARP: the film's px at the puff differ from the stills' by 6.4 to 7.6 of 255 on the mean (worst picture 8.9): the
+    stills of the strip are the sharp record, the film is for the beat.
+10. The film is played at true speed twice and at a quarter once; the damage numbers and the knight's sweep in the panes are the game's own.
