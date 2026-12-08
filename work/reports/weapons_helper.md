@@ -2,6 +2,42 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE CINDER HATCHETS' CAP TEST: ITS NAMED TIME LIMIT, AND THE FOLDER AND THE QUICK LIST ON 79b3c791 (Dec 7, 2026, 5:05 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. NO src, no ride moves, none stored by me. ONE commit over
+79b3c7911747ecb5c651a8fc1fd0fb29de448789 (TAKEN 4:05 PM), two paths: the test file (+3, -1) and this section.
+
+WHAT THE COMMIT ADDS (the weapons builder's note of 4:04 PM, the lead's word of 4:05 PM: "if the rule of a limit
+for a new test applies to it by its letter, add the line in your next commit and say so"): I read the rule as
+applying by its letter (T37's rule 1, "a test's limit is a named number of its own"; the new test is a new test
+and stood on vitest's default). The new test now has `CAP_BED_MS` (60,000 ms, a rule of the tests and no number
+of the game) as its own limit, by the test's own second argument. No expect moved, no other test touched.
+
+MEASURED ON 79b3c791 ITSELF, the chain alone on my machine (beside the first folder run I read report files with
+rg and sed at 4:05 PM and 4:12 PM, no other run; nothing beside the other two), each `nice npx vitest run ...
+--reporter=json`:
+- the whole weapons folder (`tests/sim/weapons`) at the data's view 0.75, 4:03:28 to 4:23:33 PM: 118 files, 3,435
+  tests, 3,434 passed, 1 skipped, 0 failed, exit 0.
+- the quick list (tests/sim/contract tests/sim/integration tests/sim/loop tests/sound tests/engine-math.test.ts
+  tests/no-clock.test.ts tests/bots/replays.test.ts tests/sim/rider/walls-clip.test.ts), 4:23:33 to 4:44:33 PM:
+  205 files, 1,995 tests, 1,954 passed, 37 skipped, 4 todo, 0 failed, exit 0.
+- the whole weapons folder at field_zoom_start 1.00 (laid in the working tree, put back at 5:04:16 PM, never
+  committed), 4:44:33 to 5:04:16 PM: 118 files, 3,435 tests, 3,434 passed, 1 skipped, 0 failed, exit 0.
+  Against 4d503a59's tree (section below): one test more at each view, the new one; nothing else moved.
+
+MEASURED ON THIS COMMIT'S TREE LESS THIS SECTION, 5:04 to 5:05 PM:
+- red again with the cap line cut: `npx vitest run tests/sim/weapons/cinder_hatchets.test.ts`, 40 tests, 1 failed
+  (the new one, "expected 2 to be 1"), 39 passed; the line put back: 40 of 40; at 1.00: 40 of 40.
+- `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0 (dist removed after).
+- main by `git ls-remote origin main` at 5:05 PM: d84a114ef638213131950148c2f37b699f84ab89, already under it.
+
+NOT RUN on this commit: the whole folder and the quick list (MEASURED on 79b3c791, above; this commit gives one
+test a time limit and changes no other line of code or test), players-ride, tests/scenes, tests/world, the whole
+npm test.
+
+PICKS: `CAP_BED_MS` = 60,000 ms is my pick of a test's rule (the value the folder's other one-bed limits carry:
+plays.test.ts `LIMIT`, facing_door.test.ts `FILE_MS`); no number of the game.
+
 ## THE CINDER HATCHETS: A TEST HOLDS THE QUIVER'S CAP ON ONE FOE, ONE COMMIT OVER 4d503a59 (Dec 7, 2026, 4:01 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. NO src IN THIS COMMIT, so no ride moves: the diff is one test added

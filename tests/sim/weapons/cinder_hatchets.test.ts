@@ -274,7 +274,9 @@ describe('the Cinder Hatchets: Quiver and Fletching', () => {
   // than the cap meet, laid between the first and the last of those on a line through the knight, so near him
   // that each of them holds it and no other hatchet of the volley does; and a lone body far out on the line of
   // the last of them, which that hatchet alone meets.
-  it('Quiver\'s cap on one foe: a body more extra hatchets of one volley meet than quiver_extra_same_target_cap takes the cap of them, and the hatchet that passes it by still strikes a body it alone meets', () => {
+  /** One bed and one volley take a moment of the machine, not of the game: this test's own time limit, in milliseconds. */
+  const CAP_BED_MS = 60_000;
+  it('Quiver\'s cap on one foe: a body more extra hatchets of one volley meet than quiver_extra_same_target_cap takes the cap of them, and the hatchet that passes it by still strikes a body it alone meets', { timeout: CAP_BED_MS }, () => {
     const fx = weaponFixture(ID, r.rank, r.form);
     relics(fx, ['relic_quiver']);
     const extra = fx.state.build.derived.extraCount;
