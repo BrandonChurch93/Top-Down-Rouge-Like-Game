@@ -82,8 +82,8 @@ pixel is not caught at true size.
 THE SHEET: none mailed and none committed. At 24 px a sheet of places and steps would be twice the same picture
 (the script refuses it). The sheet that shows the difference is of 16 px on the computer, and a sheet of 16 px
 goes only by the lead's word (3:44 AM): it is made, HELD, proved, 918x3098, and lies uncommitted in
-out/work/marks/b/bar/s154-plan/. LOOKED AT by me: its head and its last two rows at true size; its two middle
-rows not.
+out/work/marks/b/bar/s154-plan/. LOOKED AT by me at true size: its head, and its last two rows (Chill, Rot,
+Shock; the row of five) but for the top of the first band of the third. NOT LOOKED AT: its first two rows.
 
 WHAT A FRESH EYE WOULD FAULT (the painter's eye on that sheet; kinds of kit/FAULTS.md):
 - visible seam or edge: at 16 px a gap of 4 px between Burn and Chill beside gaps of 3, in all three rows of
