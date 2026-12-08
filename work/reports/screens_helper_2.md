@@ -34,7 +34,7 @@ No number of the game is typed; the room under the last line is the file's own (
 
 | sha | what |
 |---|---|
-| d757344952133803de53b92b9d43d9b346ce5d1f | RED: tests/ui/binders/chest-parchment.test.ts, three cases, each red on aeb08e57 (the fullest card of a row kept 19 to 35 units bare where the file keeps 4 to 6). |
+| d757344952133803de53b92b9d43d9b346ce5d1f | RED: tests/ui/binders/chest-parchment.test.ts, three cases, each red on aeb08e57 (read in its output: a fullest card kept 28.50 units bare where the file keeps 4.00, another 34.50 where it keeps 5.50). |
 | 0ce64163ae224ab5f4d818cdb07ac6cf8f0f0830 | GREEN: the binder as above. |
 
 WHAT THE TEST HOLDS. Every rank the data can pay (the weapons' rank cards and the relics' ranks with a tag),
