@@ -1,5 +1,159 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 95: THE LOCKS OF REAL RIDES OF LAND 1 (addendum 007, rule 9; the keeper's row O108 with the boss's half of O94 and O190; the lead's yes of 12:17 AM MT), OVER MAIN 17fae168 MERGED UNDER IT
+
+WRITTEN 2:09 AM, Dec 8, 2026 MT (the clock read). THE HEAD: agent/boss-39, this commit over
+52a6d03ba1a10c91cd770766a8fac84e8f11288a (main 17fae1689f179d3a9914e6574024154ef6e00274, round T58, merged
+under d5b1c2eb2b8de84c73634b76f13f5f1ba8543ba2, the test's first writing over J 94's 57d3823d). Over J 94 the
+head moves, of mine: ONE new file, tests/sim/boss/ring-locks-rides.test.ts (377 lines), and this report. ONE
+THING OUTSIDE MY FOLDERS: tests/tools/skips.list.ts, one row and three lines of its head, as that file's own
+rule orders ("TO ADD A SKIP: add its row here in the same hand-in"); without it `node tools/skips.mjs
+--check` said "NEW WITHOUT A ROW" (MEASURED). No line of src/ moved by me (`git diff --quiet HEAD -- src`
+equal after the mutants, MEASURED); src/data/MANIFEST.json does not move; no ride stored; nothing sent to A.
+THE MERGE moved nothing under src/sim, src/data, src/core, tests/sim or tests/sound (`git diff --quiet HEAD^1
+HEAD -- src/sim src/data src/core tests/sim tests/sound` equal, MEASURED): what main brought is the stored
+rides, the judged set, tests/capture, tests/tools, tests/world and the tools.
+
+### WHAT IS RIDDEN, AND ITS ONE DIFFERENCE FROM A PLAYER'S RIDE
+
+A level of land 1 in the real loop with the registry's own modules (buildModules), by the bed's own kiter
+(EveryTickRider), from the level's first tick to the tick the ring of one fight locks. Two things are the
+test's hand: the knight's health is set whole before every step (he is to reach the fight), and the fights of
+the level before the one ridden to are NOT FOUGHT: where the loop asks the boss module for the warning of an
+earlier fight, the test's module writes that fight into state.fightsDone and begins none. The waves and the
+clock run as they do; no ring before this one has held him. A lord's fight is not ridden (its ring is the
+lords' builder's). The rider is one rider, and it hugs walls: read the counts of "the walls yield" with that.
+
+### WHAT IS HELD AT EVERY LOCK (each number read by name)
+
+- Rule 5, kept always: his whole body inside the ring's wall.
+- Rule 5, kept next, both ways: the ring lies whole inside the map's walls (at its band's outer edge) where a
+  spot inside the walls holds his whole body, and only there.
+- Rule 5, "and then by the least that holds him": where the walls yield, his body's edge is on the ring's wall
+  and the ring's middle lies on the straight way from him to the nearest spot inside the walls; and the walls
+  yield only after the 2 L has.
+- Rule 5, kept after those, both ways: the 2 L is kept where a spot inside the walls gives it, and only
+  there; on a field with no wall, always.
+- Rule 4: a lock that leaves a prop making a pocket at its wall, where the walls did not force the spot, had
+  no spot free of pockets in the slide's reach: a lattice of the test's own (20 spots to the L, the test's
+  number) finds none either.
+- Rule 2, "the shortest way to the nearest spot": where the lock left no pocket and the walls did not force
+  its spot, the same lattice finds no free spot nearer the knight (not held for a Runner's ring, which a shut
+  gate sends farther).
+- Rule 2: the ring stays round the knight where no prop makes a pocket there (and, with walls, the ring round
+  him lies whole inside), and slides only where one does (not a Runner's).
+Where a spot inside the walls lies is the test's own arithmetic, not the code's.
+
+WITH EVERY npm test (5 tests, about 68 s): the data clause; the soonest first fight of each field shape
+(LA1.4 Marksman on the Open Field, LA1.3 Breaker in the Walled Courtyard, LA1.5 Bombardier on the Bridge) and
+LA1.7's first fight (Skylord, Open Field), which the measure found to slide off a prop; the bed's first seed.
+THE MEASURE, asked for by RING_LOCK_RIDES=1 (RING_LOCK_SEEDS, RING_LOCK_SEEDS_ON): every fight of land 1 that
+is no lord's, 27 a seed.
+
+### RED FIRST (four mutants of src/sim/boss/index.ts, one at a time, each set back; logs /tmp/q12/mut5-M*.log)
+
+Each: `nice npx vitest run tests/sim/boss/ring-locks-rides.test.ts`, MEASURED, ended before 1:15 AM.
+- M1, ringSpot where the walls yield hands back the nearest spot inside the walls and not the least that
+  holds him: 2 failed | 3 passed | 28 skipped; LA1.3 and LA1.5, "his whole body inside the ring".
+- M2, lockSpot hands no walls on: 2 failed | 3 passed | 28 skipped; LA1.3 and LA1.5, "no spot inside the
+  walls gives the 2 L".
+- M3, ringSpot takes the farthest free spot of its list and not the nearest: 1 failed | 4 passed | 28
+  skipped; LA1.7, "the ring slid 4.000000000000003 L, and the lattice finds a spot free of pockets nearer
+  the knight".
+- M4, RING_SLIDES_OFF_PROPS false: 1 failed | 4 passed | 28 skipped; LA1.7, the ring did not slide.
+After them index.ts compared equal to the copy kept before (`cmp`), and `git diff --quiet HEAD -- src` equal.
+NOT SHOWN RED: the rule 4 clause (the lattice at a lock with a pocket left) met no always-run lock; it ran
+green at the three locks of the measure it applies to, and no mutant was run against it.
+
+### MEASURED ON THIS TREE (52a6d03b with the file and the row as committed here; all niced)
+
+- The file as it runs with every npm test: `nice npx vitest run tests/sim/boss/ring-locks-rides.test.ts`: 5
+  passed | 28 skipped (33), 68.31 s (/tmp/q12/always-2.log).
+- THE MEASURE, three processes side by side, 1:15 AM to 1:42 AM, ended whole (MEASDONE 0 each, no ENOSPC):
+  `RING_LOCK_RIDES=1 RING_LOCK_SEEDS_ON={0,1,2} nice npx vitest run tests/sim/boss/ring-locks-rides.test.ts
+  -t "MEASURE"`: each 28 passed | 5 skipped (33); 1515.34 s, 1520.10 s, 1608.69 s; seeds 20261202, 20261203,
+  20261204; 81 locks, every clause above green at each (/tmp/q12/locks5-s0.log, -s1.log, -s2.log).
+- The list, one run alone, 1:42 AM to 2:03 AM, ended whole (LISTDONE, no ENOSPC; /tmp/q12/list-7.log):
+  `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/sim/contract/enemies-told-blows.test.ts tests/sim/enemies/told-blows.test.ts
+  tests/capture/players-ride.test.ts tests/tools/skips.test.ts`: Test Files 1 failed | 304 passed | 5 skipped
+  (310); Tests 7 failed | 5270 passed | 68 skipped | 10 todo (5355); 1222.98 s. The 7 reds are all in
+  tests/capture/players-ride.test.ts and are named below.
+- `nice npm run build`: exit 0, dist 996 files. `node tools/plan-values.mjs --check`: equal.
+  `node tools/skips.mjs --check`: PASS, 136 places, 136 rows. `nice npx tsc --noEmit`: exit 0.
+- `node tools/picks.mjs --check`: red as a branch's is: src/sim/boss/index.ts 10 in the code and not in the
+  file, 2 in the file and gone (as J 94), src/sim/enemies/skirmisher.ts 1 (the enemies' reader under this
+  head). No PICK is new with J 95.
+- The lattice: `STILL_KNIGHT=all nice npx vitest run tests/sim/boss/still-knight-lands.test.ts -t
+  "LA8|control"`: 5 passed | 17 skipped (22), 192.92 s.
+- Free disk 5,118 MB (`df -m /tmp`, 2:08 AM). The trailer check over main 17fae168: said in the mail, run
+  before the push.
+- NOT RUN: the whole npm test (the lead's order of Dec 6).
+
+### THE STORED RIDES THAT MOVE WITH THIS HEAD (7 of the 21 stored; none stored by me)
+
+Each "plays again otherwise than its checkpoints" (the list's run, MEASURED); the first checkpoint that
+differs:
+- replays/la1-5-all-seed-0.json: checkpoint 91 of 137, step 28899.
+- replays/la7-5-all-seed-0.json: checkpoint 45 of 130, step 15482; and two view inputs the bar's rule no
+  longer gives (steps 17263 and 32465), and the end differs.
+- judged/la1-1-none-seed-20261202-ipad.json: checkpoint 58 of 115, step 26139.
+- judged/la1-1-none-seed-20261202-phone-sideways.json: checkpoint 58 of 115, step 26125.
+- judged/la1-1-none-seed-20261202-phone-upright.json: checkpoint 47 of 111, step 20740.
+- judged/la1-5-none-seed-20261202-wide.json: checkpoint 89 of 107, step 36418.
+- judged/la1-8-none-seed-20261207-ipad.json: checkpoint 33 of 40, step 13528.
+STATED, not measured: that they move by the real reader of J 92 to J 94 (the way-out check reads the enemies'
+toldBlows) and by nothing of J 95, which moves no line of src/. Over J 94's run (26 reds, the rides of the old
+data set) the rides main recorded anew leave these 7.
+
+### RULE 9'S LINES (MEASURED: printed by the test; the sums over the three seeds are my arithmetic, by a script over the printed lines, /tmp/q12/sum5.py)
+
+By seed, as printed:
+- seed 20261202: Open Field 12 locks, slid 6 (farthest 1.781 L), pocket at the locked wall 0, round the knight
+  6, largest gap 2.303 L. Walled Courtyard 9, slid 8 (8.640 L), pocket at the locked wall 1 (no spot free 1,
+  walls yield 0), round the knight 4; both kept 5, the 2 L yields 1, the walls yield 3; gap 1.873 L. Bridge 6,
+  slid 6 (5.640 L), pocket 1 (0, 1), round 3; 0, 0, 6; gap 0.000 L.
+- seed 20261203: Open Field 12, slid 7 (1.655 L), pocket 0, round 7, gap 0.067 L. Walled Courtyard 9, slid 9
+  (8.640 L), pocket 5 (0, 5), round 6; 2, 1, 6; gap 0.067 L. Bridge 6, slid 6 (5.640 L), pocket 1 (0, 1),
+  round 2; 2, 2, 2; gap 0.055 L.
+- seed 20261204: Open Field 12, slid 7 (1.462 L), pocket 0, round 7, gap 2.597 L. Walled Courtyard 9, slid 9
+  (8.640 L), pocket 3 (2, 1), round 2; 4, 4, 1; gap 2.868 L. Bridge 6, slid 6 (5.640 L), pocket 2 (0, 2),
+  round 2; 1, 0, 5; gap 0.023 L.
+The sums (81 locks):
+- THE LOCKS THAT FIND NO SPOT FREE OF POCKETS, BY FIELD SHAPE (rule 4; the ring whole inside the walls): Open
+  Field 0 of 36; Walled Courtyard 3 of 27; Bridge 0 of 18. The three: LA1.6 fight 3 (Warlord), seed 20261202
+  (both kept, slid 2.803 L); LA1.3 fight 3 (Bombardier), seed 20261204 (both kept, slid 3.593 L); LA1.9 fight
+  3 (Warlord), seed 20261204 (the 2 L yields, slid 5.608 L); one prop each. At each the test's lattice found
+  no free spot in reach.
+- A pocket left where the walls yield (rule 5 takes the one spot that holds him; no prop moves it): Walled
+  Courtyard 6 of 27, Bridge 4 of 18.
+- THE WALLED FIELDS BY RULE 5'S CASES: Walled Courtyard 27: both kept 11, the 2 L yields 6, the walls yield
+  10. Bridge 18: both kept 3, the 2 L yields 2, the walls yield 13.
+- The slide: Open Field 20 of 36 slid, each with a prop round the knight and none at the locked wall; Walled
+  Courtyard 26 of 27; Bridge 18 of 18. The Runner's ring is 9 L, every other 6 L.
+- THE LARGEST GAP AT A LOCK BETWEEN THE FAINT RING AS SHOWN AND THE LOCKED RING: 2.868 L (LA1.9 fight 1,
+  Bombardier, Walled Courtyard, seed 20261204); over 1 L at 7 of the 81 locks (Open Field 3, Walled Courtyard
+  4, Bridge 0). It is the shown ring (BossFight.ringShown) against the ring's middle on the lock's tick; the
+  glide is the lead's pick of Dec 3 (index.ts, the shown ring), and the test holds no bound on it.
+
+### NOT DONE
+
+- The six rides with rule 1 alone and with rules 1 and 2 (rule 9's first measure): not run anew. The switch
+  stands (RING_SLIDES_OFF_PROPS, index.ts l.329) and no ride of this file turns it. What stood of it is the old
+  scratch measure further down this report: STATED.
+- One rider only; lords not ridden; three seeds; lands 2 to 8 not ridden.
+- The lattice of rule 4 is 20 spots to the L: a free spot narrower than that would not be found.
+- No mutant against the rule 4 clause.
+- The rides main stores are not recorded anew over this head (not mine to store).
+
+### A'S THREE THINGS (A's mail of 12:25 AM, by the lead's yes of 12:23 AM): MY CHOICE
+
+None now. A's e97a6487 is not under main 17fae168 (the stub of this tree still notes nobody as passing,
+src/sim/contract/stubs.ts l.85, READ; the sha is not in my clone), and nobody builds on a trial's branch.
+When e97a6487 stands under main I do all three in ONE sha: (1) the two copies of tests/sim/boss/helpers.ts
+taken out, (2) fieldStep calls the stub's field.cleanUp, (3) the option `field: true` of bossFixture with a
+test for each guarded call.
+
 ## J 94: THE REAL READER MOVES A MUSTER LINE'S AISLE: ONE CLAUSE MORE IN THE SAME TEST, RED FIRST, MET AND NOT LAID (the lead's order of 11:56 PM MT, (a)); MY FIVE ROWS OF THE KEEPER'S REV 168 READ (b)
 
 WRITTEN 12:15 AM, Dec 8, 2026 MT (the clock read). THE HEAD: agent/boss-39, this report over

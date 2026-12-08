@@ -33,6 +33,8 @@
 //    on a field with no wall it is kept always (rules 2 and 4 search "in the slide's reach");
 //  - rule 4: a lock that leaves a prop making a pocket at its wall, where the walls did not force the spot,
 //    had no spot free of pockets in the slide's reach: a lattice of the test's own finds none either;
+//  - rule 2, "the shortest way to the nearest spot": where the lock left no pocket and the walls did not
+//    force its spot, the same lattice finds no spot free of pockets nearer the knight (not a Runner's);
 //  - rule 2: the ring stays round the knight where no prop makes a pocket at its wall there (and, on a
 //    walled field, the ring round him lies whole inside the walls), and slides only where one does. Not held
 //    for a Runner's ring, which a shut gate slides as well (work/manager/BUILD-57.md l.10).
@@ -45,7 +47,8 @@
 // cases of rule 5, and the largest gap on the lock's tick between the faint ring as shown and the locked
 // ring.
 //
-// With every `npm test`: the soonest first fight of each field shape of land 1, one seed. THE MEASURE, asked
+// With every `npm test`: the soonest first fight of each field shape of land 1, and one first fight the
+// measure found to slide off a prop on a field with no wall, the bed's first seed. THE MEASURE, asked
 // for by RING_LOCK_RIDES=1: every fight of land 1 that is no lord's, RING_LOCK_SEEDS seeds (one where the
 // word is not given) beginning RING_LOCK_SEEDS_ON after the bed's first (at it where not given), a ride for
 // each: many minutes.
@@ -85,6 +88,12 @@ const EPS_L = 1 / 1_000_000;
 /** The grain of the spots looked at where a lock found none free of pockets: the test's own, so many to an L. */
 const SPOTS_TO_THE_L = 20;
 
+/**
+ * A level whose first fight locks a ring that slides off a prop on the bed's first seed: found by the
+ * measure below (the test's own pick of a ride, as a seed is; no number of the game).
+ */
+const SLIDES_OFF_A_PROP: LevelId = 'LA1.7';
+
 const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
 
 /** A fight of the land that is no lord's: its level, its place in the level, what it is, the second its warning begins. */
@@ -122,15 +131,19 @@ interface Lock {
   bounds: Bounds | undefined;
 }
 
-/** The props of a list that make a pocket at a ring's wall (addendum 007, rule 2): the wall crosses it, or it stands inside nearer the wall than way_out_clear_L. A map's wall is no prop. */
-function pockets(solids: readonly Solid[], c: Vec, r: number): number {
+/**
+ * The props of a list that make a pocket at a ring's wall (addendum 007, rule 2): the wall crosses it, or it
+ * stands inside nearer the wall than way_out_clear_L. A map's wall is no prop. `width` is the arithmetic's
+ * width a prop on the very edge is forgiven by; with none, a spot is free only where it is free outright.
+ */
+function pockets(solids: readonly Solid[], c: Vec, r: number, width: number = EPS_L): number {
   let count = [].length;
   for (const s of solids) {
     if (s.class === 'wall' || s.class === 'gate') continue;
-    if (solidGap(s.shape, c.x, c.y) >= r - EPS_L) continue;
+    if (solidGap(s.shape, c.x, c.y) >= r - width) continue;
     const ends: Vec[] = s.shape.kind === 'circle' ? [{ x: s.shape.x, y: s.shape.y }] : [{ x: s.shape.x - s.shape.hx, y: s.shape.y - s.shape.hy }, { x: s.shape.x + s.shape.hx, y: s.shape.y + s.shape.hy }];
     const far = Math.max(...ends.map((e) => away(e, c) + s.shape.r));
-    if (far <= r - CLEAR + EPS_L) continue;
+    if (far <= r - CLEAR + width) continue;
     count += 1;
   }
   return count;
@@ -221,6 +234,13 @@ function hold(lock: Lock): void {
     expect(free.length, `${what}: a pocket was left at the locked wall, and the lattice finds a spot free of pockets in reach${free.length > [].length ? `, the first at (${free[[].length]!.x}, ${free[[].length]!.y})` : ''}`).toBe([].length);
   }
   const runner = of.kind === 'Runner';
+  // Rule 2: "the ring slides the shortest way to the nearest spot where no prop makes a pocket": where the
+  // lock left none and the walls did not force its spot, the lattice finds no free spot nearer the knight.
+  // Not held for a Runner's ring, which a shut gate sends farther (work/manager/BUILD-57.md l.10).
+  if (!runner && lock.pockets === [].length && lock.whole && lock.slid > EPS_L) {
+    const nearer = freeSpots(lock).filter((spot) => away(spot, knight) < lock.slid - EPS_L);
+    expect(nearer.length, `${what}: the ring slid ${lock.slid} L, and the lattice finds a spot free of pockets nearer the knight${nearer.length > [].length ? `, the first at (${nearer[[].length]!.x}, ${nearer[[].length]!.y})` : ''}`).toBe([].length);
+  }
   if (lock.toRoom === null) {
     // No wall: the 2 L is kept at every spot the search may take.
     expect(lock.kept, `${what}: the 2 L kept on a field with no wall`).toBe(true);
@@ -260,7 +280,7 @@ function freeSpots(lock: Lock): Vec[] {
     const spot = { x: knight.x + i / SPOTS_TO_THE_L, y: knight.y + k / SPOTS_TO_THE_L };
     if (away(spot, knight) > reach) continue;
     if (lock.bounds !== undefined && toRoom(lock.bounds, spot, ring.r) > [].length) continue;
-    if (pockets(lock.near, spot, ring.r) === [].length) out.push(spot);
+    if (pockets(lock.near, spot, ring.r, [].length) === [].length) out.push(spot);
   }
   return out;
 }
@@ -318,6 +338,22 @@ describe('addendum 007, rules 2, 4 and 5 at the locks of real rides of land 1 (t
       hold(lock);
     });
   }
+});
+
+describe('addendum 007, rule 2 at the lock of a real ride: a prop makes a pocket round the knight, and the ring slides the shortest way off it', () => {
+  const f = FIGHTS.find((x) => x.level === SLIDES_OFF_A_PROP && x.fight === [].length)!;
+
+  it(`the lock of ${f.level} fight ${f.fight + 1} (${f.kind}), ridden to from the level's first tick`, () => {
+    const lock = rideToLock(f, BED_SEEDS[[].length]!);
+    console.log(`READING lock of a ride: ${lineOf(lock)}`);
+    // The ride is the one the header names: no wall, and a prop that makes a pocket at a ring round him.
+    expect(lock.toRoom, 'a field with no wall').toBeNull();
+    expect(lock.pocketsRound, 'a prop makes a pocket at the wall of a ring round the knight').toBeGreaterThan([].length);
+    // Rule 2: the ring slid, to a spot where no prop makes a pocket; hold() measures that it is the nearest.
+    expect(lock.slid).toBeGreaterThan(EPS_L);
+    expect(lock.pockets, 'no prop makes a pocket at the locked wall').toBe([].length);
+    hold(lock);
+  });
 });
 
 describe.skipIf(!ASKED)('MEASURE: addendum 007, rule 9, the locks of real rides of land 1, every fight that is no lord\'s', () => {
