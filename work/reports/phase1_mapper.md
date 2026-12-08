@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Rev 186 in the making; a fault of my own tool, mended (2:21 PM MT, Dec 8, 2026)
+
+- STATED (the lead's mail to me of 2:06 PM MT, Dec 8, saved word for word): rev 185, 30023b66ac3269fa5e0b8aad4fffd0154b41f3ec, is taken and stands on line 7 of his list in the place of rev 184; his things 71 to 75 are for rev 186; his answer on the two things rev 185 could not place comes in a later mail.
+- IN THE MAKING: rev 186 with things 71 to 75: one new row (the knight's own lights hide a lord's body at his warning, to Brandon, no owner named) and four things on standing rows (O1693, O2009 and O2120, O2109 and O2105). Not pushed yet; no figure of it is measured yet.
+- A FAULT OF MINE, in my own tool and not in the list: at 1:58 PM MT, to free disk, I deleted old scratch stores of my list tool under /tmp (revs up to 175, none of them in git and none inside .git). The tool that draws the figures of a rev reads the stores of revs 148 to 175 again, so it broke. MENDED: the 28 stores are built anew from the store of rev 176 and from each rev's pushed `work/OWED.md` in git. MEASURED: the tool run anew for rev 185 on the mended stores gives a result byte for byte the same as the one rev 185 was written from (by `cmp`, exit 0). No pushed text moved. I delete no store again.
+- MEASURED: free disk 1377 MB at 2:21 PM MT (by `df -m /`).
+- NOT RUN: the whole npm test, by the lead's rule.
+
 ## After rev 185: the owners' mails sent (1:59 PM MT, Dec 8, 2026)
 
 - DONE: seven owners mailed once, low, each at most ten lines, each its rows of rev 185 (30023b66ac3269fa5e0b8aad4fffd0154b41f3ec) that wait on nothing, with the rows moved beside them: the second screens' helper (O2074, O2115; O2041 moved), the marks' painter (O2124; O2112, O2118, O2119, O2123 on the landing), the effects' painter (O2121; O1036 moved), the scene's builder (O2107, O1693, O2110), the capture's builder (O2120; O2036 moved), the bodies' builder (O1995), the contract's builder (none waits on nothing; O1940 and O2122 on the landing).
