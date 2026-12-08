@@ -4,7 +4,7 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
-## MARKS 125: THE FIVE STATUS MARKS ON A PALE AND ON A DARK GROUND, COMPUTER, HELD: TWO SHEETS; DEV ALONE (Dec 7, 2026; written 6:06 PM MT, clock read)
+## MARKS 125: THE FIVE STATUS MARKS ON A PALE AND ON A DARK GROUND, COMPUTER, HELD: TWO SHEETS; DEV ALONE (Dec 7, 2026; written 6:04 PM MT, clock read)
 
 The row I named in the mail of MARKS 124 ("the stills on a pale floor" for these five). Over 69c2f212 this
 sha moves ONE dev script (dev/status-sheet.py: --floor of another level, said on the sheet and in its name),
@@ -33,7 +33,10 @@ two pictures and this section: no code of the game, no test.
 - NOT RUN on this sha: the LIST, tsc, the build, the whole npm test (the game's code and the tests are those
   of 69c2f212, measured there). NOT DONE: the upright phone's sheets of the two grounds (the stills are made,
   out/work/marks/status-floors/, not committed); LA6.1's sheet; a painted floor of another land.
-Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,516 at 6:06 PM MT.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,514 at 6:04 PM MT.
+TWO STAMPS MENDED (6:05 PM MT, clock read): this section's heading and its minutes said 6:06 PM and 6,516
+in the sha 131c19d2: typed ahead of the clock, which read 6:04:42 PM. The mail of MARKS 124 says 6:02 PM:
+the clock was last read at 6:01:39 PM before it, not at its sending.
 
 
 ## MARKS 124: THE FIVE STATUS MARKS OVER A FOE (BLEED, BURN, CHILL, ROT, SHOCK), BY CODE, RED TO GREEN, ON A DEV LAY THAT HANDS THE WORD BY HAND; TWO SHEETS, HELD; DEV ALONE, NOTHING WIRED (Dec 7, 2026; written 6:01 PM MT, clock read)
