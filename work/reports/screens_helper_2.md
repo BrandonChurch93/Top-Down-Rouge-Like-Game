@@ -13,7 +13,7 @@ plate of the seal ..." NOT APPROVED: Brandon has seen none.
 
 THE CODE: 75847dd82f6e7b50baa73378e5a023a5bee362fa on `agent/screens-2-chest-show`, over e6be53ab52143c1a8406f165e1d023733fba7dfc
 (TAKEN); under it the RED 8be7704510adbb2ba70b61f4d08719372db5c16f. The hand-in sha is the commit of this report over
-it (no file of src/ or tests/ differs from 75847dd8). Two files moved: src/ui/binders/land_view.ts (11 lines added in
+it (no file of src/ or tests/ differs from 75847dd8). Two files moved: src/ui/binders/land_view.ts (10 lines added in
 `bindLane`) and the new tests/ui/binders/land_view-ring.test.ts. src/data/MANIFEST.json not moved; no ride moved, none
 stored; no carry, no `asked_by`, no skipIf, no made table moved.
 
