@@ -65,11 +65,27 @@ function screenOf(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heigh
   return stand === null ? null : { w, h, pixelL, stand };
 }
 
+/**
+ * THE OFFERS OF A CHIP'S SIZE UNDER THE BAR, for a sheet Brandon chooses from by eye (MARKS 139; the lead's
+ * order of Dec 7, 2026, 10:27 PM MT: "the row of five under the stand-in bar in look B with the two stacks of
+ * Chill, at 16 px as the plan says, at 24 px and at 32 px (the size of a mark over a foe there)"): `plan`, the
+ * plan's chip (`hud_status_chip_pt`); `foe`, the size of a mark over a foe in this picture; `between`, the
+ * middle of the two. Each by name: no size is typed here. DEV ALONE: nothing of the game asks an offer.
+ */
+export const BAR_CHIPS = ['plan', 'between', 'foe'] as const;
+export type BarChip = (typeof BAR_CHIPS)[number];
+
+/** A chip's size in L at an offer; none asked, or a word that is none: the plan's. A STUB (the red of MARKS 139): the word is taken and not read. */
+export function barChipSizeL(sink: Pick<WorldSink, 'pointL'>, chip?: string): number {
+  void chip;
+  return statusChipSizeL(sink);
+}
+
 /** Where the row stands under the stand-in's bar, in L of the field at this picture: its middle, its foot and a mark's size. */
-export function barRowPlace(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }): { x: number; foot: number; size: number; bottom: number } | null {
+export function barRowPlace(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, chip?: string): { x: number; foot: number; size: number; bottom: number } | null {
   const on = screenOf(sink);
   if (on === null) return null;
-  const size = statusChipSizeL(sink);
+  const size = barChipSizeL(sink, chip);
   if (!(size > 0)) return null;
   // The place of the field the window shows at a pixel: the window looks at `view` with its middle.
   const bottom = view.y + (on.stand.bar.y + on.stand.bar.h - on.h / 2) * on.pixelL;
@@ -77,9 +93,9 @@ export function barRowPlace(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx
 }
 
 /** Lays the stand-in's bar and, under it, the row of `shown`. Gives whether the bar was laid and the marks of the row. */
-export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook): { bar: boolean; marks: number } {
+export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string): { bar: boolean; marks: number } {
   const on = screenOf(sink);
-  const place = barRowPlace(sink, view);
+  const place = barRowPlace(sink, view, chip);
   if (on === null || place === null) return { bar: false, marks: 0 };
   const box = (b: PxBox, colour: number, alpha: number): void => sink.add('box', view.x + (b.x + b.w / 2 - on.w / 2) * on.pixelL, view.y + (b.y + b.h / 2 - on.h / 2) * on.pixelL, b.w * on.pixelL, b.h * on.pixelL, 0, colour, alpha);
   box(on.stand.plate, PAINT.plate, PAINT.plateAlpha);
