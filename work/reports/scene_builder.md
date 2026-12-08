@@ -4,6 +4,51 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## O1734'S SIXTH SCREEN, THE DOOR FOR THE LOST-CONTROLLER PROMPT: setFieldHalted (the lead's order of Dec 8, 10:09 AM MT; written Dec 8, 10:43 AM MT by my clock)
+
+THE HAND-IN: 00a7628488c9480acd3fb8a60f9ce1898a1d3dd9 on scene-dead (pushed as agent/scene-dead), ONE sha over
+78457b6d. Under it 20bb5de6 (RED). The commit over it holds this file alone.
+- 20bb5de6, RED: tests/scenes/level/numbers-halted.test.ts, new, 5 clauses, each red by its own assertion (the
+  scene had no door; the test asked it of a scene that had none).
+- 00a76284: src/scenes/level/model.ts, src/scenes/level/view.ts (the door and its reader); the test calls the
+  door outright.
+
+THE DOOR: LevelView.setFieldHalted(on: boolean), which hands the word to SceneModel.setFieldHalted. Its reader:
+fieldHalted(), on both. True at the step a screen of the app's own opens that halts the field, false at the step
+it closes. The state is neither read nor written.
+- At the call with true every number of the field is gone, in a picture asked at once with no tick (the app
+  takes no step of the rules under its prompt).
+- While it stands a step's own hits list no number.
+- Nothing comes back when the field goes on; a new number runs whole.
+- Every other mark runs its own length, and every item that is no number is the same as on a scene never told.
+- The same word told twice changes nothing; false told to a scene never told changes nothing.
+
+MEASURED (10:23 to 10:43 AM MT):
+- RED first: 5 of 5 failed by their own assertion on 20bb5de6; 5 pass on 00a76284.
+- THE BITE, by two edits put back: without the drop at the call, "nothing comes back" is red (a number listed
+  at once when the field goes on, no tick between); without the door's word in tick, "a step's own hits" is red.
+- tsc 0. My list with the weapons' status_row test beside it: 261 files passed; 1,935 passed, 5 expected fail,
+  3 skipped; 691 s.
+- src/data/MANIFEST.json does not move over main c367cc51. No ride stored.
+
+NO PICTURE, NO JUDGED VIEW AND NO STORED RIDE MOVES: nothing calls the door yet, and untold it is false
+(STATED by the code; MEASURED so far as my list holds them, all green).
+
+PICK, with its undo in the code: the word stands through reset(), as the app's other words do (setSinceEnd). No
+line names a new run begun under the prompt. Undo: reset() puts it down, one line.
+
+NOT MEASURED:
+- Whether a number stands under the lost-controller prompt today: the apps builder's failing test on the flow is
+  that proof, by the lead's order. No ride of the app was run by me.
+- The door on a real ride: the test is on the scene's demo state, as ordered.
+
+THE ONE SENTENCE TO THE APPS BUILDER (mailed 10:43 AM MT): "The door is LevelView.setFieldHalted(on: boolean)
+(src/scenes/level/view.ts; its reader fieldHalted()): call it with true at the step RunUi.controllerLost goes
+up over live play and with false at the step it goes down; it stands through reset(), so a run begun anew
+needs your false."
+
+WHAT IS LEFT OF O1734: the app's one call, the apps builder's, in a later sha of his.
+
 ## O443, A LOOK AND NO BUILD: THE HOUND'S WIND-UP, THE CAPTAIN'S RALLY AND HEAVY CLEAVE ON TODAY'S TREE (the lead's yes of Dec 8, 10:09 AM MT; written Dec 8, 10:21 AM MT by my clock)
 
 ON e74a2ea8 (the tree of 408eda52; no file of the game moved). This commit holds this file alone.
