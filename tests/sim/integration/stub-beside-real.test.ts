@@ -94,6 +94,37 @@
 //    real rider, below nought ("the routine refuses nothing": the offer is the check, src/sim/rider/index.ts,
 //    rise). No caller asks it so; said, not cured.
 //
+// RIDER.MOVE AND RIDER.DEATH (the real ones: src/sim/rider/index.ts, move, death).
+//  - NAMED: the stub's knight never moves and never dies. With a steer held the real knight leaves his place in
+//    a step; at nought the real rider ends the run by death, or lays the prompt of the revive where a charge
+//    is left; on the stub the run goes on at nought and nothing is asked. A test that rides the stub rider
+//    past the knight's death rides a run the game does not have.
+//
+// THE WEAPONS (the real ones: src/sim/weapons/index.ts, fire, rebuild, readyRecipes, block).
+//  - THE SAME: at the start no recipe is ready, and a hit asked of the block is not blocked.
+//  - NAMED: the stub fires nothing and makes no figure of the build again; the real knight's first weapon lays
+//    a shape and tells `weaponFired`, and the real weapons write the build's figures back from the build.
+//
+// FIELD.INIT, FIELD.COLLECT AND FIELD.DROP (the real ones: src/sim/field/index.ts).
+//  - NAMED: the stub's field holds no solid at the start, takes no gem the knight stands on and lays nothing
+//    for a killed body; the real field lays the solids of the view, takes the gem and tells it, and lays a
+//    regular body's gem. A test of a pickup or of a solid lays the real field.
+//
+// RIDER.REGEN (the real one: src/sim/rider/index.ts, regen).
+//  - NAMED: the stub mends nothing by time; the real rider mends a knight below his health in step 11.
+//
+// DIRECTOR.SPAWN (the real one: src/sim/director/index.ts, spawn).
+//  - NAMED: the stub lays nobody; the real director lays the level's first bodies, each told. A stubbed bed is
+//    an empty field until a test lays a body by hand.
+//
+// THE DOORS THAT ANSWER NOTHING ON THE STUB (the overlays' inputs, rider.rewardsClosed, the boss's step and rest,
+// the director's withdrawing and going on, weapons.freeze, field.hitProp and clearSolids).
+//  - THE SAME: with no overlay open an input moves nothing; with no fight the boss's step and rest move
+//    nothing; with no elite the director withdraws nobody; a hit on a prop that does not stand answers false
+//    and a clearing where no solid stands clears none.
+//  - NAMED: on the stub a prompt once laid is never answered (the real rider closes the revive's and makes the
+//    rise); the closing of the rewards gives no safety; the director notes no going on; a freeze holds nobody.
+//
 // ENEMIES.DAMAGE AND ENEMIES.CLEANUP (the real ones: src/sim/enemies/index.ts, damage, cleanUp).
 //  - THE SAME: in step 15 a body that is gone is taken off the list.
 //  - NAMED: a hit deals nothing and kills nobody on the stub; on the real enemies it takes health, and a hit
@@ -124,10 +155,11 @@
 // THE DOORS (THE READ, F5, E4, W1, R1): every door the real module holds and the stub does not is NAMED below
 // with what a caller that reads it guarded sees on the stub; a door of a real module nobody named is red
 // here, and so is a door of a stub that its real module does not hold.
-// NOT YET SET SIDE BY SIDE (each a row to come, none promised here): the rider's move, takeHits, regen, death,
-// overlayInput and rewardsClosed; the weapons' doors that both hold; the director's four;
-// the boss's move, damage and rest; the field's collect, drop, hitProp and clearSolids; the overlays' inputs of
-// the cards and the chests.
+// NOT SET SIDE BY SIDE, and why (none promised here): rider.takeHits (a touch needs a body in contact or a
+// hazard, which the real enemies make in their own step: tests/sim/integration rides it on the real modules);
+// weapons.applyRecipe and the answers of an open hand or chest (no recipe is ready and no hand is owed on a
+// fresh bed: the stub lays neither overlay); boss.damage and a fight's own step (the stub makes no fight); a
+// prop hit and a solid cleared (the stub's field holds none).
 // No number of the game is typed: the lengths are the knight's own body and the share is a setting of the
 // plan. This file is not about the view: its beds are laid at a view of 1 by name (ZOOM_NONE).
 import { describe, expect, it } from 'vitest';
@@ -973,6 +1005,300 @@ describe('the rider: the stub beside the real rider', () => {
       expect({ share: stub!.share, safe: stub!.safe }).toEqual({ share: NONE, safe: false });
     });
   }
+});
+
+/** The same on a fresh bed: the knight at nought with `charges` of the revive, and step 12 asked once. */
+function fallen(modules: Modules, charges: number): { phase: string; overlay: string | null; route: string | null; prompted: number } {
+  const f = ridden(modules);
+  f.state.rider.hp = NONE;
+  f.state.rider.reviveLeft = charges;
+  const from = f.ctx.events.length;
+  f.modules.rider.death(f.state, f.ctx);
+  return {
+    phase: f.state.run.phase, overlay: f.state.run.overlay?.kind ?? null, route: f.state.run.end?.route ?? null,
+    prompted: f.ctx.events.slice(from).filter((event) => event.type === 'revivePrompt').length,
+  };
+}
+
+describe('rider.move and rider.death: the stub beside the real rider', () => {
+  it('named, a step with a steer held: the real knight leaves his place, the stub\'s knight stands', () => {
+    const [stub, real] = BEDS.map((b) => {
+      const start = { ...bed(b.modules()).state.rider.pos };
+      const now = ridden(b.modules()).state.rider.pos;
+      return now.x !== start.x || now.y !== start.y;
+    });
+    expect(real!).toBe(true);
+    expect(stub!).toBe(false);
+  });
+
+  it('named, the knight at nought with no charge of the revive: the real rider ends the run by death; on the stub the run goes on', () => {
+    const [stub, real] = BEDS.map((b) => fallen(b.modules(), NONE));
+    expect(real!).toEqual({ phase: 'defeat', overlay: null, route: 'death', prompted: NONE });
+    expect(stub!).toEqual({ phase: 'live', overlay: null, route: null, prompted: NONE });
+  });
+
+  it('named, the knight at nought with a charge of the revive: the real rider lays the prompt and tells it once; on the stub nothing is asked', () => {
+    const [stub, real] = BEDS.map((b) => fallen(b.modules(), ONE));
+    expect(real!).toEqual({ phase: 'live', overlay: 'revive', route: null, prompted: ONE });
+    expect(stub!).toEqual({ phase: 'live', overlay: null, route: null, prompted: NONE });
+  });
+});
+
+/** Steps a test of this file waits at the most for a thing to come: a settling's length, a bound and no number of the game's play. */
+const WAIT_STEPS = (f: Fixture): number => f.ctx.ticks(A_WHILE_S);
+
+/** The same on a fresh bed: the weapons' step asked tick by tick until a shape is laid, the wait's bound at the most. */
+function fired(modules: Modules): { shapes: number; told: number; ready: number } {
+  const f = bed(modules);
+  const ready = f.modules.weapons.readyRecipes(f.state, f.ctx).length;
+  const from = f.ctx.events.length;
+  const bound = WAIT_STEPS(f);
+  for (let step = NONE; step < bound && f.state.shapes.length === NONE; step += ONE) {
+    f.state.clock.tick += ONE;
+    f.modules.weapons.fire(f.state, f.ctx);
+  }
+  return { shapes: f.state.shapes.length, told: f.ctx.events.slice(from).filter((event) => event.type === 'weaponFired').length, ready };
+}
+
+/** The same on a fresh bed: the knight's reach for pickups set to nought by hand, and the weapons asked to make the build's figures again. */
+function rebuilt(modules: Modules): { before: number; after: number } {
+  const f = bed(modules);
+  const before = f.state.build.derived.pickupRadius;
+  f.state.build.derived.pickupRadius = NONE;
+  f.modules.weapons.rebuild(f.state, f.ctx);
+  return { before, after: f.state.build.derived.pickupRadius };
+}
+
+describe('the weapons: the stub beside the real weapons', () => {
+  it('at the start no recipe is ready, on both', () => {
+    const [stub, real] = BEDS.map((b) => fired(b.modules()));
+    expect(real!.ready).toBe(NONE);
+    expect(stub!.ready).toBe(real!.ready);
+  });
+
+  it('named, the weapons\' step: the real knight\'s first weapon lays a shape and tells it within a settling\'s length; the stub fires nothing', () => {
+    const [stub, real] = BEDS.map((b) => fired(b.modules()));
+    expect(real!.shapes).toBeGreaterThan(NONE);
+    expect(real!.told).toBeGreaterThan(NONE);
+    expect({ shapes: stub!.shapes, told: stub!.told }).toEqual({ shapes: NONE, told: NONE });
+  });
+
+  it('named, the build\'s figures made again: the real weapons write the knight\'s reach back from the build; the stub leaves what stands', () => {
+    const [stub, real] = BEDS.map((b) => rebuilt(b.modules()));
+    expect(real!.before).toBeGreaterThan(NONE);
+    expect(real!.after).toBe(real!.before);
+    expect(stub!.before).toBe(real!.before);
+    expect(stub!.after).toBe(NONE);
+  });
+
+  it('a hit asked of the block at the start, the knight holding no blocker: not blocked, on both', () => {
+    const [stub, real] = BEDS.map((b) => {
+      const f = ridden(b.modules());
+      return f.modules.weapons.block?.(f.state, f.ctx, { class: LIGHTEST, raw: f.state.rider.maxHp * SHARE, attack: 'a test', from: NOBODY, contact: false }) ?? null;
+    });
+    expect(real!).toBe(false);
+    expect(stub!).toBe(real!);
+  });
+});
+
+/** A regular body as the real enemies make one, to the knight's right: made on a real bed, to be laid by hand on either. */
+function aRegular(): Enemy {
+  const made = bed(buildModules());
+  const near = made.state.rider.pos;
+  return structuredClone(made.modules.enemies.spawn(made.state, made.ctx, { body: aBody(made), form: 'regular', pos: { x: near.x + OFF * BODY, y: near.y }, hpMult: SHARE, hp: null, slot: NO_SLOT }));
+}
+
+/** A gem as the real field lays one: made on a real bed, to be laid by hand on either. */
+function aGem(): { id: number; pos: Vec; xp: number; tier: number } {
+  const f = bed(buildModules());
+  const at = f.state.rider.pos;
+  f.modules.field.place(f.state, f.ctx, { kind: 'gem', pos: { x: at.x + OFF * OFF * BODY, y: at.y }, xp: settingNumber('xp_elite') });
+  return structuredClone(f.state.field.gems[NONE]!);
+}
+
+/** The same on a fresh bed: that gem laid by hand where the knight stands, and step 9 asked once. */
+function gathered(modules: Modules): { left: number; told: number } {
+  const f = bed(modules);
+  f.state.field.gems.push({ ...aGem(), pos: { ...f.state.rider.pos } });
+  const from = f.ctx.events.length;
+  f.modules.field.collect(f.state, f.ctx);
+  return { left: f.state.field.gems.length, told: f.ctx.events.slice(from).filter((event) => event.type === 'pickupCollected').length };
+}
+
+/** The same on a fresh bed: a regular body as the real enemies make it, laid by hand in the list, and the field asked for what it leaves at a kill. */
+function leftBehind(modules: Modules): number {
+  const body = aRegular();
+  const f = bed(modules);
+  f.state.enemies.push(body);
+  f.modules.field.drop(f.state, f.ctx, body, true);
+  return f.state.field.gems.length;
+}
+
+describe('field.init, field.collect and field.drop: the stub beside the real field', () => {
+  it('named, the field at the start: the real field lays the solids of the view; the stub\'s field holds none', () => {
+    const [stub, real] = BEDS.map((b) => (bed(b.modules()).state.field.solids ?? []).length);
+    expect(real!).toBeGreaterThan(NONE);
+    expect(stub!).toBe(NONE);
+  });
+
+  it('named, a gem where the knight stands: the real field takes it and tells it once; the stub takes nothing', () => {
+    const [stub, real] = BEDS.map((b) => gathered(b.modules()));
+    expect(real!).toEqual({ left: NONE, told: ONE });
+    expect(stub!).toEqual({ left: ONE, told: NONE });
+  });
+
+  it('named, what a killed regular body leaves: the real field lays its gem; the stub lays nothing', () => {
+    const [stub, real] = BEDS.map((b) => leftBehind(b.modules()));
+    expect(real!).toBe(ONE);
+    expect(stub!).toBe(NONE);
+  });
+});
+
+/** The same on a fresh bed: the knight at a share of his health with a mending by time above nought, and step 11 asked once. */
+function mended(modules: Modules): number {
+  const f = bed(modules);
+  const r = f.state.rider;
+  r.hp = r.maxHp * SHARE;
+  const before = r.hp;
+  // A figure of this file and no number of the game: any mending above nought, set where the build's figures stand.
+  f.state.build.derived.regenPerS = ONE;
+  f.modules.rider.regen(f.state, f.ctx);
+  return r.hp - before;
+}
+
+describe('rider.regen: the stub beside the real rider', () => {
+  it('named, a knight below his health with a mending by time: the real rider mends him in the step; the stub mends nothing', () => {
+    const [stub, real] = BEDS.map((b) => mended(b.modules()));
+    expect(real!).toBeGreaterThan(NONE);
+    expect(stub!).toBe(NONE);
+  });
+});
+
+/** The same on a fresh bed: the director's step asked tick by tick, the world's clock and the waves' going on together, until a body stands, the wait's bound at the most. */
+function peopled(modules: Modules): { bodies: number; told: number } {
+  const f = bed(modules);
+  const from = f.ctx.events.length;
+  const bound = WAIT_STEPS(f);
+  for (let step = NONE; step < bound && f.state.enemies.length === NONE; step += ONE) {
+    f.state.clock.tick += ONE;
+    f.state.clock.wave += ONE;
+    f.modules.director.spawn(f.state, f.ctx);
+  }
+  return { bodies: f.state.enemies.length, told: f.ctx.events.slice(from).filter((event) => event.type === 'enemySpawned').length };
+}
+
+describe('director.spawn: the stub beside the real director', () => {
+  it('named, the director\'s step: the real director lays the level\'s first bodies within a settling\'s length and each is told; the stub lays nobody', () => {
+    const [stub, real] = BEDS.map((b) => peopled(b.modules()));
+    expect(real!.bodies).toBeGreaterThan(NONE);
+    expect(real!.told).toBe(real!.bodies);
+    expect(stub!).toEqual({ bodies: NONE, told: NONE });
+  });
+});
+
+/** Whether `act` leaves the whole state and the list of what was told as they stood. */
+function unmoved(f: Fixture, act: () => void): boolean {
+  const state = JSON.stringify(f.state);
+  const told = f.ctx.events.length;
+  act();
+  return JSON.stringify(f.state) === state && f.ctx.events.length === told;
+}
+
+/** The same on a fresh bed: the prompt of the revive laid by hand over a knight at nought with one charge, and Rise again answered. */
+function answered(modules: Modules): { overlay: string | null; rises: number; charges: number } {
+  const f = ridden(modules);
+  f.state.rider.hp = NONE;
+  f.state.rider.reviveLeft = ONE;
+  f.state.run.overlay = { kind: 'revive', inputFrom: f.state.run.gateTick };
+  f.modules.rider.overlayInput(f.state, f.ctx, { type: 'prompt', prompt: 'revive', rise: true, tick: f.state.run.gateTick });
+  return { overlay: f.state.run.overlay?.kind ?? null, rises: f.state.stats.rises, charges: f.state.rider.reviveLeft };
+}
+
+/** The same on a fresh bed: a regular body of the real enemies' making laid by hand in the list and frozen through the weapons' door. */
+function frozen(modules: Modules): boolean {
+  const f = bed(modules);
+  const body = aRegular();
+  f.state.enemies.push(body);
+  return unmoved(f, () => f.modules.weapons.freeze?.(f.state, f.ctx, body.id, A_WHILE_S, SHARE, A_WHILE_S, 'a test'));
+}
+
+describe('the doors that answer nothing on the stub: the stub beside the real modules', () => {
+  it('with no overlay open, a confirm handed to the rider, the cards and the chests moves nothing, on both', () => {
+    const [stub, real] = BEDS.map((b) => {
+      const f = bed(b.modules());
+      const input = { type: 'confirm', tick: f.state.run.gateTick } as const;
+      return unmoved(f, () => {
+        f.modules.rider.overlayInput(f.state, f.ctx, input);
+        f.modules.cards.overlayInput(f.state, f.ctx, input);
+        f.modules.chests.overlayInput(f.state, f.ctx, input);
+      });
+    });
+    expect(real!).toBe(true);
+    expect(stub!).toBe(real!);
+  });
+
+  it('named, the prompt of the revive answered with Rise again: the real rider closes it and makes the rise; on the stub the prompt stands and no rise is made', () => {
+    const [stub, real] = BEDS.map((b) => answered(b.modules()));
+    expect(real!).toEqual({ overlay: null, rises: ONE, charges: NONE });
+    expect(stub!).toEqual({ overlay: 'revive', rises: NONE, charges: ONE });
+  });
+
+  it('named, the rewards closed: the real rider gives the knight a safety; the stub gives none', () => {
+    const [stub, real] = BEDS.map((b) => {
+      const f = ridden(b.modules());
+      f.state.rider.safetyUntil = f.state.clock.tick;
+      f.modules.rider.rewardsClosed(f.state, f.ctx);
+      return f.state.rider.safetyUntil - f.state.clock.tick;
+    });
+    expect(real!).toBeGreaterThan(NONE);
+    expect(stub!).toBe(NONE);
+  });
+
+  it('with no fight standing, the boss\'s step and its rest move nothing, on both', () => {
+    const [stub, real] = BEDS.map((b) => {
+      const f = bed(b.modules());
+      return unmoved(f, () => {
+        f.modules.boss.move(f.state, f.ctx);
+        f.modules.boss.rest?.(f.state, f.ctx, A_WHILE_S);
+      });
+    });
+    expect(real!).toBe(true);
+    expect(stub!).toBe(real!);
+  });
+
+  it('with no elite on the field, the director\'s withdrawing moves nothing, on both', () => {
+    const [stub, real] = BEDS.map((b) => {
+      const f = bed(b.modules());
+      return unmoved(f, () => f.modules.director.withdrawElites(f.state, f.ctx));
+    });
+    expect(real!).toBe(true);
+    expect(stub!).toBe(real!);
+  });
+
+  it('named, the director told to go on after a fight: the real director notes when its spawns go on; the stub notes nothing', () => {
+    const [stub, real] = BEDS.map((b) => {
+      const f = bed(b.modules());
+      return unmoved(f, () => f.modules.director.resume(f.state, f.ctx));
+    });
+    expect(real!).toBe(false);
+    expect(stub!).toBe(true);
+  });
+
+  it('named, a body frozen through the weapons\' door: the real weapons hold it; the stub leaves it as it was', () => {
+    const [stub, real] = BEDS.map((b) => frozen(b.modules()));
+    expect(real!).toBe(false);
+    expect(stub!).toBe(true);
+  });
+
+  it('a hit on a prop that does not stand answers false, and a clearing where no solid stands clears none, on both', () => {
+    const [stub, real] = BEDS.map((b) => {
+      const f = bed(b.modules());
+      const at = f.state.rider.pos;
+      return { hit: f.modules.field.hitProp?.(f.state, f.ctx, NOBODY, 'a test') ?? null, cleared: f.modules.field.clearSolids?.(f.state, f.ctx, at.x, at.y, BODY).length ?? null };
+    });
+    expect(real!).toEqual({ hit: false, cleared: NONE });
+    expect(stub!).toEqual(real!);
+  });
 });
 
 /** The same on a fresh bed: a body of the data to the knight's right, hit for `times` its own health by no weapon. */
