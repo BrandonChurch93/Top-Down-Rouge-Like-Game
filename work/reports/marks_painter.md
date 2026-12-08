@@ -22,6 +22,157 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 149: THE ROW UNDER A BOSS'S BAR FLUSH AT THE BAR'S OWN LEFT END, RED FIRST ON THE DEV PAGE; ONE COLUMN MORE IN THE DRAWER'S OWN ORDER ROT, BURN, BLEED, CHILL, SHOCK; THE PROBE OF THE ORDER NOW A TEST ON MAIN'S RIDES (801 MOMENTS); TWO READINGS; A LOOK IN NO ROUND, DEV ALONE (Dec 8, 2026; written 2:25 AM MT, clock read 2:25:01 AM)
+
+MEASURED on the tree of acdac44d (the last commit of code; the commit of this report adds the three proofs
+and this file alone), each run ALONE on my machine and niced, nothing beside it:
+- THE LIST: 218 files, 3,586 passed / 0 failed / 0 skipped, 190.14 s (out/work/marks/run/m149-list.log, exit 0).
+- tsc --noEmit: exit 0. npm run build: exit 0 (m149-build.log).
+- The tool's check of the pins (node src/world/marks/dev/boss-row-count.mjs --pins
+  tests/world/marks/boss-row-rides.json): 21 rides named, 21 the tree's files sha for sha, 0 not, 0 of the
+  tree unnamed, exit 0. It plays no ride.
+- THE WHOLE npm test: NOT RUN (the rule of the owners). NOT PLAYED: no ride was played in this rev (the count
+  is the play of MARKS 148 on c66016f2, main 17fae168 merged under; its figures are held by the test below).
+- Free space 3,797 MB at this writing (under 4 GB: no fetch was made in this rev).
+- Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
+THE ORDER: the lead's mail of 1:54 AM MT: "(a) THE BARS OWN LEFT END IS THE WORKING WAY in every window ...
+(b) YES, flush to the pixel: the first marks bare edge comes off the rows start; red first on the dev page ...
+add ONE column to the held sheet, the bars own left end with the ROW DRAWERS OWN ORDER Rot, Burn, Bleed,
+Chill, Shock (a sort in the drawer on the dev page alone), and turn the probe into a test of the tool on mains
+rides as they are now (the 801 moments), so the figures are MEASURED ... ALSO ASKED, one line each, no build".
+
+THE HAND-IN IS ONE SHA OVER MAIN 17fae1689f179d3a9914e6574024154ef6e00274 (main was not fetched again: no
+mail names a newer main). Over MARKS 148 (55bf05a6): aefbfde8 RED, 65d3d89e GREEN (flush); d3b5ff8e RED,
+19496551 GREEN (the order and the rides' test); acdac44d (the sheet's script and the faults); and the commit
+of this report with the proofs. Against MARKS 148 it moves only src/world/marks/dev/, tests/world/marks/,
+assets-src/marks/proof/ and this report. src/data/MANIFEST.json: NOT MOVED. STORED RIDES: none moves; none
+stored. The contract (types.ts l.696) is not touched. NOTHING IS WIRED; nothing of the game reads any of it.
+
+WHAT IS IN IT
+- aefbfde8 RED (5 files run: 114 passed / 8 failed), 65d3d89e GREEN (122 / 0): a fifth way by name, `flush`
+  (dev/status-bar.ts, BAR_ROW_WAYS): the left edge of what is DRAWN of the first mark is the bar's left edge;
+  the others a step apart; no strip. The box a mark is drawn in is its picture's fitted box where the register
+  holds its frame and pictures are asked, else the box of the mark by code (barMarkBox).
+  tests/world/marks/status-bar-flush.test.ts, 5 clauses: the ways are five by name and `flush` lays as many
+  marks; the box a mark is drawn in; the first mark's drawn left edge is the bar's whatever the row, by code and
+  from the pictures; a staying mark moves at the very changes it moves with `edge`; no strip goes with it.
+- d3b5ff8e RED (6 files run: 124 passed / 7 failed), 19496551 GREEN (23 files run: 291 / 0):
+  BAR_ROW_ORDERS = contract (the row's own) and `calm` (Rot, Burn, Bleed, Chill, Shock), barRowInOrder, the
+  order handed through barRowPlaces and layBarRow (a sort in the drawer of the dev page alone);
+  dev/row-changes.ts movesInOrder(changes, order, first); dev/status-still.mjs --bar-order <name> (a shot of
+  every way again in that order); dev/boss-row-count.mjs writes each ride's sha256, --of "<words>" and
+  --pins <file>. tests/world/marks/status-bar-order.test.ts (4 clauses), two clauses more in
+  status-row-changes.test.ts, tests/world/marks/boss-row-rides.test.ts (3 clauses) over the record
+  tests/world/marks/boss-row-rides.json (124,833 B, the tool's own writing).
+  MY MISTAKE, said in the commit: the last line of one clause of the walk was wrong in my test at RED and was
+  changed at GREEN ("the reversed order moves fewer"); the code was not bent to it.
+- acdac44d: dev/status-bar-flush-sheet.py and dev/status-bar-flush-faults.txt (the sheets below).
+
+THE ORDER, MEASURED BY THE TEST (boss-row-rides.test.ts hands every fight's changes to the counter again and
+asks the tool's own figures back; then counts the orders): 21 rides (2 with no fight:
+replays/la1-1-death-revive.json, replays/la1-1-death.json), 708,441 steps, 34 fights, 801 moments (446 a
+mark begins, 376 a mark ends), 567 moments move a staying mark in the row as now (about the bar's middle),
+and from a left end:
+  the contract's order (Bleed, Burn, Chill, Rot, Shock)                 139
+  the offered order (Rot, Burn, Bleed, Chill, Shock)                      64
+  the kinds that change most last (Burn, Rot, Chill, Bleed, Shock)       166
+  the fewest of all 120 orders (Rot, Bleed, Burn, Chill, Shock; alone)    61
+  the most (an order with Shock first)                                   517
+Changes by mark: Bleed 245, Burn 16, Chill 152, Rot 49, Shock 360. THE OFFERED ORDER IS NOT THE FEWEST: it is
+the third fewest. The "46" of my probe was on the 690 moments of the rides before round T58; on main's rides
+as they are it is 64.
+WHAT THE TEST DOES NOT DO, and why: it plays no ride and reads no ride file. A play of the 21 rides is about
+13 minutes (too long for a list every owner runs), and a clause on the rides' sha256 would go red at every
+re-recording of a ride by its owner, a red that is no fault of the marks. So the record is pinned by sha256 in
+its own file and the PINS are the tool's check, run by hand at the hand-in (above, 21 of 21). If a ride of
+main is recorded anew the figures are of the old ride until the tool counts again (--recount --out): STATED.
+
+THE THREE SHEETS (assets-src/marks/proof/, all HELD, look B, the grass, a plain stand-in of the bar, the row
+handed by hand, the bar's left half at true size; 34 stills each):
+- the computer, the middle chip, 1167x1918, 600,638 B
+- the iPad, the plan's chip, 1470x2102, 823,866 B
+- the upright phone, the plan's chip, 1206x2446, 980,239 B
+Columns: A the row as it was laid at the bar's own left end in MARKS 148 (`edge`) | B `flush`, the working
+way | C `flush` in the offered order. Rows by a rule from the count's file: each of the five alone, the five
+rows of two marks and more the rides stand in after most moments, the row of five; each row says after how
+many of the 801 moments the rides stand so (Bleed 143, Bleed+Burn+Rot 115, Bleed+Rot 115,
+Bleed+Burn+Rot+Shock 101, Bleed+Rot+Shock 61, Bleed+Chill 44, Rot 30, Chill 22, Shock 8, Burn 3, five 1).
+The stills were made on the drawing code of 19496551 (acdac44d adds the sheet's script alone).
+PROVED BY THE SCRIPT BEFORE IT WROTE, read back from the DRAWN pictures (MEASURED; log
+out/work/marks/run/m149-sheets.log): every still HELD, of one bar, no strip; each row as many marks apart as
+its words, every pixel of it under the bar and within its breadth; which mark stands where, told from its own
+pixels against the stills of the five alone (least clear tell 2.1 / 1.8 / 3.1 times nearer its own than the
+next); the first drawn pixel of B and C in the pixel that holds the bar's left edge, A further in; the marks
+a step apart; B and C ONE picture pixel for pixel in the 6 rows where the two orders agree and two in the
+other 5; a mark that keeps its place between two rows is one picture in both (A 26, B 26, C 23 pairs).
+READ BACK, the first drawn pixel in from the bar's left edge: A the computer +1.5, +2.5, +5.5 px by the first
+mark; the iPad +2, +3, +7; the upright phone +2, +4, +5, +11. B and C: -0.5 px on the computer (the bar's edge
+stands at x 647.5, so the pixel that holds it), +0 on the iPad and the phone. The step 26.4 / 35.2 / 52.8 px.
+The order read from the picture: A and B Bleed, Burn, Chill, Rot, Shock; C Rot, Burn, Bleed, Chill, Shock.
+A MISTAKE OF THE MAKING, mended before a sheet was mailed: the first tell of a mark, by its mean colour, did
+not hold (the marks of look B are pale; 1.5 to 1.7 times); it was replaced by the likeness of each mark's
+changed pixels against the stills of the five alone.
+
+LOOKED AT BY ME at true size, of the final sheets, in cuts of 980 px: the computer whole but the right
+187 px of its upper half (the right end of column C of the single rows) and its last 18 px; the iPad whole
+but the right 490 px of its last 202 px (the right part of the faults); the upright phone: columns A and B
+whole and the first 124 px of column C, the left 980 px of the faults, and of the right 226 px the row of
+five and the faults. NOT LOOKED AT on the final sheets: those parts of the computer and the iPad; on the
+phone the right 226 px (the rest of column C) of the rows above the row of five.
+
+WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (my eye, not measured; the same words stand on
+the sheets):
+- B cures (visible seam or edge): in A the first drawn pixel stood in from the bar's edge by another breadth
+  for another first mark, Bleed's narrow drop the farthest; in B every row begins at the bar's corner, with
+  one mark as with five. Plainest on the upright phone (Bleed 11 px in, in A).
+- B costs (motion that stutters or floats; STATED, these are stills, the dev test holds the rule): when the
+  first mark goes or a new first comes, the staying marks move by a whole step and by the difference of the
+  two firsts' bare edges, not by a clean step.
+- Both (visible seam or edge): the marks keep their own breadths inside their chips: Bleed's narrow drop
+  leaves a wider bare gap beside it than the round Rot, at the row's start in B and inside the row in C; and
+  the marks' tops stand at different depths under the bar (the drop and the star lower than the flame and the
+  flake), so the row's upper line is not level against the bar's straight foot. SEEN, NOT BUILT.
+- C costs (one thing reads as another): the row over a foe keeps the contract's order, so the same marks
+  stand in one order over a foe and in another under the bar.
+- (does not match the approved picture): UNKNOWN, no approved picture shows a row under the bar.
+- Chill's two blue pips show in the row of five alone; the third pip is not mended (the lead's word).
+
+PICKS
+- PICK 1: B (`flush`) the working way, as ruled (the lead's mail of 1:54 AM, (a) and (b)).
+- PICK 2: C only together with the same order over a foe, one order of the view everywhere; the plan names
+  one row in two places and no order (game-plan/GAME-PLAN-systems.md l.182 "Icons sit in a short row above the
+  foe and under a boss's bar"). Then the offered order as well as the fewest: 64 against 61 is three moments
+  in 34 fights, and UNKNOWN on other rides. If one order everywhere is not wanted: keep the contract's under
+  the bar.
+- PICK 3: the test plays no ride (above), the pins are the tool's check by hand.
+
+THE TWO READINGS (STATED: read in the code, nothing built, nothing measured)
+1. The row under the real bar would be drawn by src/ui/binders/boss_bar.ts, the binder of the screen
+   `boss_bar`: it sets the name and the fill of the composed layouts src/ui/layouts/boss_bar/bar_*.json, which
+   hold no element for status icons; which bar stands is src/ui/flow.ts (standingBar). Whose: kit/PROGRESS.md
+   l.829 says the binder was written by "the rider and field agent" for the app's agent, so it is the
+   Builder team's, under src/ui/ (not mine, rule 47). The plan: game-plan/GAME-PLAN-systems.md l.556 "Boss
+   bar | Name, big health bar, status icons".
+2. The upright phone, the dread bar: its box [178, 175.5, 199, 36] pt ends at 211.5 pt; a row of the plan's
+   chip reaches about 17.5 pt under a bar (52.5 px at 3 px a point, read on the dev stills), so to about
+   229 pt. The first boss's lesson plate (src/ui/layouts/teach_captions/teach_first_boss_upright_phone.json,
+   box [22.5, 237, 348, 50.5]) begins at 237 pt: the row CLEARS it by about 8 pt by this reading. The edge
+   markers do NOT clear it as built: src/ui/edge-marker.ts clearOfHud sets a top marker under the HUD's shown
+   parts by the inset `edge_marker_inset_below_top_hud_L` (about 9.6 pt at the widest view on the phone, less
+   than the row's 17.5 pt) and knows no row that is not a part of the layout; the row must be a part of the
+   HUD's layout (and the HUD's top grow by it) for a top marker to clear it.
+
+NOT DONE: the game's row under the bar (the UI's; nothing wired); the order is not ruled; the chip's size on
+the computer is Brandon's; motion and film; the pale ground and the sideways phone on these sheets; Chill's
+pips in a counted row; the twins' bar, a lord's phases, the dread bar's taller box drawn; the slots left of
+the bar on the upright phone; the marks' uneven tops and breadths under the bar; the third pip; FOOT, UNDER,
+the plain and the wide pips and way C of the looks stay until Brandon's pick; the pack and the scene's item
+(NOT ORDERED); a real GPU (UNKNOWN: the stills are SwiftShader's, chromium 159.0.8154.6).
+NOT RUN: the whole npm test; a play of the rides; any run on another machine or a real GPU.
+MY NEXT ROW, if none is given: the marks' tops level under the bar and the bare gaps even (each mark set by
+its drawn box, not by its chip), red first on the dev page, a held sheet a window; dev alone.
+
 ## MARKS 148: WHERE THE ROW UNDER A BOSS'S BAR BEGINS: A FOURTH WAY, FROM THE BAR'S OWN LEFT END, RED FIRST ON THE DEV PAGE; A SHEET A WINDOW; THE PLAN NAMES NO ORDER; THE BAR IS AS WIDE FOR EVERY BOSS; MAIN 17fae168 MERGED UNDER IN ONE SHA; A LOOK IN NO ROUND, DEV ALONE (Dec 8, 2026; written 1:47 AM MT, clock read 1:47:52 AM)
 
 MEASURED on the tree of ff14c911 (the last commit of code; the commit of this report adds the three proofs
