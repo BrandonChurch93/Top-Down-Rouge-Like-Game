@@ -2,17 +2,37 @@
 
 Made by `node pipeline/art/ui_kit.base_table.mjs` from the kit as built and the carried layouts; never edited by hand. MEASURED on the files; the times a screen stands in a ride are PICKS of the script (its `WHEN`, with their places). A picture costs its width times its height times 4 bytes while it is loaded; MB is 1,000,000 bytes, as in the picture ledger.
 
-THE BASE OF THE KIT: 127 files, 60,791,388 B (60.8 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
+THE BASE OF THE KIT: 122 files, 56,787,812 B (56.8 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
 
 | When it is first needed in a ride | Files | Bytes loaded | MB |
 |---|---:|---:|---:|
-| LIVE: the ride goes on under it | 52 | 14,682,324 | 14.7 |
-| OPENS OUT OF PLAY: in one step, the ride standing still under it | 68 | 43,389,576 | 43.4 |
+| LIVE: the ride goes on under it | 49 | 12,782,492 | 12.8 |
+| OPENS OUT OF PLAY: in one step, the ride standing still under it | 66 | 41,285,832 | 41.3 |
 | FROM AN OPEN PAUSE only | 1 | 1,241,280 | 1.2 |
 | THE RIDE'S END only | 0 | 0 | 0.0 |
 | OUTSIDE A RIDE ALONE: no moment of a ride names it | 6 | 1,478,208 | 1.5 |
 
 OF WHAT OPENS OUT OF PLAY, named by the chest's three alone (evolve_fuse_choice, evolution, fusion), which open only from a chest that already stands: 5 files, 1,537,200 B (1.5 MB).
+
+## What a ride's screen names or waits for and the ride lets go
+
+KIT 107 (the lead's ruling of Dec 7, 2026, 1:33 PM MT: "A: YES, by the hold menus, your pick: rows and files stay"). 5 files, 3,619,612 B loaded, 868,741 B as fetched: held for the menus, so let go at a land's load, though a carried layout of a ride names the row or a ride's screen waits for it. Why none is drawn, each by its own proof: `pipeline/art/ui_kit.mjs` (`NOT_DRAWN_YET`, each row with its proof; `src/ui/tail-plates.json`, the composer's table of tall kinds) and `tests/world/kit/ui_kit.let_go.test.ts`.
+
+MEASURED here by the game's own composer on every carried layout in every window of its family (the windows below): of the 117 pictures of the pack that are not of a run, none is drawn on a carried layout that stands in a ride which has let it go; this script and its --check stop where one is. NOT SEEN by this measure: a picture a painter lays by code at a ride's own moment from the game's state, which no carried layout holds (so banner.danger.tall, which the composer lays for a boss's name of two lines and no carried sample asks for, is of a run by its row, not by this table).
+
+| File | px | Bytes loaded | Bytes as fetched | Rows | Named by the carried layouts of | Waited for by | Why it is not drawn | Carried layouts the composer draws it on |
+|---|---|---:|---:|---|---|---|---|---:|
+| `kit/icon.chevrons.danger.png` | 134 x 102 | 54,672 | 11,729 | icon.chevrons.danger |  | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | no code of the game draws it yet (`NOT_DRAWN_YET`) | 0 |
+| `kit/icon.guide_arrow.elite.png` | 112 x 112 | 50,176 | 10,207 | icon.guide_arrow.elite |  | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | no code of the game draws it yet (`NOT_DRAWN_YET`) | 0 |
+| `kit/light.ray.not_approved.png` | 147 x 1024 | 602,112 | 153,042 | light.ray.not_approved |  | chest | no code of the game draws it yet (`NOT_DRAWN_YET`) | 0 |
+| `kit/plate.boss_name.tall.png` | 1809 x 195 | 1,411,020 | 268,115 | plate.boss_name.tall |  | hud | no code of the game draws it yet (`NOT_DRAWN_YET`) | 0 |
+| `kit/section.strip.iron.webp` | 1896 x 198 | 1,501,632 | 425,648 | section.strip, section.strip.iron | chest, teach_captions |  | the composer lays it as its tall kind on those screens (`src/ui/tail-plates.json`) | 0 |
+
+WHERE THE PAGE DRAWS NO PICTURE YET (a stand-in by code in a carried layout of a ride, in whose box the measure lays the picture that will stand there): 1 picture the ride has let go. Nothing of this is drawn today, so it is no fault of this table; the one who binds the picture there says so to the kit first, and its hold is worked out anew.
+
+| File | Hold | Carried layouts of a ride whose stand-in it will take the place of |
+|---|---|---|
+| `kit/well.art.chosen.png` | menus | 12: buy_confirm/focus_trap_computer, buy_confirm/focus_trap_computer_t125, buy_confirm/focus_trap_computer_t150, buy_confirm/focus_trap_ipad, ... |
 
 ## The widest draw
 
@@ -30,15 +50,16 @@ MEASURED by the game's own composer and its own rule of laying a picture (`pipel
 
 The widest draw of a file is its own width times the largest scale it is drawn at (px of the screen for one px of the file). A whole picture: its drawn size over its own. A frame or a plate, whose middle is stretched by design: the scale of its corners and caps. A floor, laid at its own scale and cropped: that scale, and how much of the file is ever shown. `stand-in`: the page draws a stand-in still, and the picture is laid in the stand-in's box. `role`: the page draws no picture for the role yet, and the picture is laid by the record's rule. The px a file has over its widest draw is its width less that: under 0, the file is drawn larger than it is cut.
 
-CUT WIDER THAN ANY USE: 21 files, 10,577,760 B loaded (10.6 MB). REASONED from the measure, nothing cut: each at its widest draw would load 9,183,592 B, 1,394,168 B less (1.4 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 50 files.
+CUT WIDER THAN ANY USE: 21 files, 10,193,796 B loaded (10.2 MB). REASONED from the measure, nothing cut: each at its widest draw would load 8,517,648 B, 1,676,148 B less (1.7 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 50 files.
 
-DRAWN LARGER THAN CUT in some window: 52 files; in a judged window: 32. AT ITS OWN SIZE: 39. NOT DRAWN by the page: 15.
+DRAWN LARGER THAN CUT in some window: 52 files; in a judged window: 32. AT ITS OWN SIZE: 39. NOT DRAWN by the page: 10.
 
 The largest free trims, by the bytes a cut to the widest draw would give back:
 
 | File | px | Widest draw | px over | Bytes loaded | At its widest draw | Given back |
 |---|---|---:|---:|---:|---:|---:|
 | `kit/bar.escape.track.rim.png` | 1651 x 104 | 1207 | 444 | 686,816 | 366,928 | 319,888 |
+| `kit/plate.boss_name.png` | 1021 x 147 | 737 | 284 | 600,348 | 312,488 | 287,860 |
 | `kit/bar.boss.track.png` | 2048 x 94 | 1656 | 392 | 770,048 | 503,424 | 266,624 |
 | `kit/bar.boss.track.rim.png` | 2048 x 94 | 1656 | 392 | 770,048 | 503,424 | 266,624 |
 | `kit/bar.health.track.png` | 943 x 130 | 755 | 188 | 490,360 | 314,080 | 176,280 |
@@ -49,7 +70,6 @@ The largest free trims, by the bytes a cut to the widest draw would give back:
 | `kit/plate.row.webp` | 748 x 176 | 730 | 18 | 526,592 | 502,240 | 24,352 |
 | `kit/bar.boss.track.well.under.png` | 160 x 94 | 130 | 30 | 60,160 | 39,520 | 20,640 |
 | `kit/chest.front.open.png` | 816 x 674 | 815 | 1 | 2,199,936 | 2,193,980 | 5,956 |
-| `kit/plate.boss_name.png` | 1674 x 147 | 1664 | 10 | 984,312 | 978,432 | 5,880 |
 | `kit/stepper.plate.webp` | 1146 x 132 | 1140 | 6 | 605,088 | 601,920 | 3,168 |
 | `kit/panel.crest.png` | 350 x 98 | 347 | 3 | 137,200 | 134,636 | 2,564 |
 | `kit/card.frame.dark.png` | 99 x 98 | 97 | 2 | 38,808 | 37,248 | 1,560 |
@@ -122,10 +142,8 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 
 | File | px | Bytes loaded | Widest draw, px wide (scale; window; layout) | In the four judged windows alone | px the file has over its widest draw | Live | Opens out of play | From an open Pause | The ride's end | Why held, where no moment of a ride names it |
 |---|---|---:|---|---:|---:|---|---|---|---|---|
-| `kit/plate.boss_name.tall.png` | 1809 x 195 | 1,411,020 | not drawn by the page |  |  | hud (awaited) |  |  |  |  |
 | `kit/bar.boss.dread.png` | 1875 x 152 | 1,140,000 | 2098 (1.118; 3840 x 2160; boss_bar/bar_dread_computer) | 1333 | -223 | boss_bar |  |  |  |  |
 | `kit/bar.boss.dread.well.png` | 1875 x 152 | 1,140,000 | 2098 (1.118; 3840 x 2160; boss_bar/bar_dread_computer) | 1333 | -223 | boss_bar |  |  |  |  |
-| `kit/plate.boss_name.png` | 1674 x 147 | 984,312 | 1664 (0.994; 1290 x 2796; boss_bar/bar_dread_upright_phone) | 1521 | 10 | boss_bar, hud |  |  |  |  |
 | `kit/plate.notice.png` | 1391 x 139 | 773,396 | 1524 (1.095; 1290 x 2796; boss_bar/bar_runner_got_away_upright_phone) | 1392 | -133 | boss_bar, found_banner, land_rules |  |  |  |  |
 | `kit/bar.boss.track.png` | 2048 x 94 | 770,048 | 1656 (0.809; 3840 x 2160; boss_bar/bar_giant_computer) | 1046 | 392 | boss_bar, hud |  |  | defeat |  |
 | `kit/bar.boss.track.rim.png` | 2048 x 94 | 770,048 | 1656 (0.809; 3840 x 2160; boss_bar/bar_giant_computer) | 1046 | 392 | boss_bar, hud |  |  | defeat |  |
@@ -133,6 +151,7 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/bar.escape.track.rim.png` | 1651 x 104 | 686,816 | 1207 (0.731; 3840 x 2160; boss_bar/bar_runner_paused_computer) | 762 | 444 | boss_bar |  |  |  |  |
 | `kit/banner.danger.tall.png` | 715 x 240 | 686,400 | not drawn by the page |  |  | boss_warning (awaited) |  |  |  |  |
 | `kit/plate.lesson.png` | 1189 x 133 | 632,548 | 1302 (1.095; 1290 x 2796; resume_panel/boss_note_upright_phone) | 1190 | -113 | teach_captions | teach_captions |  |  |  |
+| `kit/plate.boss_name.png` | 1021 x 147 | 600,348 | 737 (0.721; 3840 x 2160; boss_bar/bar_dread_computer) | 521 | 284 | boss_bar, hud |  |  |  |  |
 | `kit/bar.health.track.png` | 943 x 130 | 490,360 | 755 (0.800; 3840 x 2160; banish_confirm/banish_carried_computer) | 523 | 188 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm, settings |  |  |
 | `kit/bar.health.track.rim.png` | 943 x 130 | 490,360 | 755 (0.800; 3840 x 2160; banish_confirm/banish_carried_computer) | 523 | 188 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm, settings |  |  |
 | `kit/banner.danger.png` | 715 x 153 | 437,580 | 1159 (1.621; 3840 x 2160; boss_warning/warning_boss_computer) | 744 | -444 | boss_warning, teach_captions |  |  |  |  |
@@ -152,8 +171,6 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/timer.flourish.png` | 200 x 99 | 79,200 | 283 (1.414; 3840 x 2160; teach_captions/teach_ride_computer_t150) | 176 | -83 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, revive_prompt, teach_captions | credits, settings |  |  |
 | `kit/bar.boss.track.well.under.png` | 160 x 94 | 60,160 | 130 (0.809; 3840 x 2160; boss_bar/bar_giant_computer) | 82 | 30 | boss_bar, hud |  |  | defeat |  |
 | `kit/marker.chest.png` | 156 x 90 | 56,160 | 194 (1.244; 3840 x 2160; hud/hud_chest_arrow_computer) | 156 | -38 | hud |  |  |  |  |
-| `kit/icon.chevrons.danger.png` | 134 x 102 | 54,672 | not drawn by the page |  |  | boss_bar (awaited), boss_warning (awaited), found_banner (awaited), hud (awaited), land_rules (awaited), post_revive (awaited) |  |  |  |  |
-| `kit/icon.guide_arrow.elite.png` | 112 x 112 | 50,176 | not drawn by the page |  |  | boss_bar (awaited), boss_warning (awaited), found_banner (awaited), hud (awaited), land_rules (awaited), post_revive (awaited) |  |  |  |  |
 | `kit/icon.coin.png` | 127 x 92 | 46,736 | 169 (1.326; 3840 x 2160; abandon_confirm/abandon_and_ride_computer_t150) | 127 | -42 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm, settings | buy_confirm, defeat, refund_confirm, upgrades, victory |  |
 | `kit/icon.boss_skull.png` | 99 x 109 | 43,164 | 124 (1.252; 2556 x 1179; defeat/defeat_standard_sideways_phone_t150) | 124 | -25 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm, settings | defeat, victory |  |
 | `kit/key.square.webp` | 102 x 100 | 40,800 | 102 (1.000; 3840 x 2160; abandon_confirm/abandon_and_ride_computer_t150) | 89 | 0 | teach_captions | banish_confirm, level_up, pause, save_notices, teach_captions | end_run_confirm, leave_prompt, remap_keys, restart_confirm, save_notices, settings | buy_confirm |  |
@@ -184,7 +201,6 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/section.strip.iron.tall.webp` | 1896 x 230 | 1,744,320 | 1905 (1.004; 2556 x 1179; chest/chest_peak_three_sideways_phone_t150) | 1905 | -9 |  | chest (awaited) |  |  |  |
 | `kit/button.disabled.png` | 2048 x 210 | 1,720,320 | 3160 (1.543; 3840 x 2160; title/first_ride_other_tab_not_approved_computer) | 2517 | -1112 |  | banish_confirm, level_up | save_notices, settings | buy_confirm, upgrades |  |
 | `kit/banner.save.png` | 1337 x 285 | 1,524,180 | 1972 (1.474; 1290 x 2796; main_menu/cannot_save_not_approved_upright_phone_t150) | 1802 | -635 |  | save_notices | save_notices, settings |  |  |
-| `kit/section.strip.iron.webp` | 1896 x 198 | 1,501,632 | not drawn by the page |  |  |  | chest, teach_captions |  |  |  |
 | `kit/header.plate.png` | 1390 x 240 | 1,334,400 | 1732 (1.246; 3840 x 2160; chest/chest_burst_computer) | 1390 | -342 |  | banish_confirm, chest, evolution, evolve_fuse_choice, fusion, level_up, teach_captions |  | mount_won |  |
 | `kit/well.art.png` | 564 x 540 | 1,218,240 | 1030 (1.826; 3840 x 2160; codex_bestiary/land_filter_selected_computer_t125) | 930 | -466 |  | banish_confirm, chest (awaited), controller_lost, level_up, pause, teach_captions | end_run_confirm, leave_prompt, restart_confirm | buy_confirm |  |
 | `kit/button.gold.png` | 842 x 300 | 1,010,400 | 910 (1.080; 3840 x 2160; kit_swatch/swatch_computer) | 725 | -68 |  | banish_confirm, chest, controller_lost, evolution, fusion, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm | buy_confirm, defeat, mount_won, refund_confirm, upgrades, victory |  |
@@ -194,7 +210,6 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/plate.note.png` | 1066 x 150 | 639,600 | 3068 (2.878; 1290 x 2796; import_save/focus_cancel_upright_phone_t150) | 2804 | -2002 |  | chest |  | refund_confirm |  |
 | `kit/card.frame.evolved.webp` | 410 x 382 | 626,480 | 410 (1.000; 1290 x 2796; evolution/evolution_m3_upright_phone) | 375 | 0 |  | evolution, fusion |  |  |  |
 | `kit/stepper.plate.webp` | 1146 x 132 | 605,088 | 1140 (0.995; 1290 x 2796; save_notices/controller_lost_menu_upright_phone) | 1042 | 6 |  | save_notices | settings |  |  |
-| `kit/light.ray.not_approved.png` | 147 x 1024 | 602,112 | not drawn by the page |  |  |  | chest (awaited) |  |  |  |
 | `kit/pill.dark.plain.h160.png` | 847 x 160 | 542,080 | 2503 (2.954; 1290 x 2796; fusion/fusion_m4_upright_phone_t150) | 2287 | -1656 |  | evolution, fusion |  |  |  |
 | `kit/plate.row.webp` | 748 x 176 | 526,592 | 730 (0.976; 1290 x 2796; buy_confirm/single_purchase_upright_phone) | 668 | 18 |  | controller_lost, pause, save_notices | end_run_confirm, leave_prompt, remap_keys, restart_confirm, save_notices, settings | buy_confirm, defeat, refund_confirm, upgrades, victory |  |
 | `kit/pill.dark.riveted.png` | 821 x 156 | 512,304 | 976 (1.189; 2752 x 2064; buy_confirm/focus_trap_ipad) | 837 | -155 |  | chest, teach_captions |  | buy_confirm, defeat, victory |  |

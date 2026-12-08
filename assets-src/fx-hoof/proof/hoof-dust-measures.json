@@ -1,0 +1,545 @@
+{
+ "main": "c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9",
+ "head": "78e4bcd95c8ef75ce41376d19164c7b59a918a16",
+ "picks": {
+  "FOUND": 8,
+  "FAR_lengths": 1.5,
+  "SLACK": 2,
+  "CUT_L": [
+   3.0,
+   2.4
+  ]
+ },
+ "horseLongL": 0.9555,
+ "ruledWide": 1.6,
+ "windows": {
+  "wide": {
+   "riding": [
+    {
+     "tick": 12917,
+     "strideTick": 12913,
+     "age": 4,
+     "pxPerL": 80,
+     "still": 0,
+     "told": true,
+     "lifeTicks": 25,
+     "offers": {
+      "P": {
+       "differPx": 492,
+       "litPx": 387,
+       "mostOf765": 155,
+       "widePx": 33,
+       "highPx": 23,
+       "mayBeWidePx": 46.1,
+       "pageSaysWidePx": 36.33,
+       "strideFellPx": [
+        1246.75,
+        217.24
+       ],
+       "knightRadiusPx": 28.8,
+       "seenMiddleOffStridePx": [
+        -4.8,
+        -5.2
+       ]
+      },
+      "O": {
+       "differPx": 509,
+       "litPx": 458,
+       "mostOf765": 189,
+       "widePx": 35,
+       "highPx": 25,
+       "mayBeWidePx": 46.1,
+       "pageSaysWidePx": 36.33,
+       "strideFellPx": [
+        1246.75,
+        217.24
+       ],
+       "knightRadiusPx": 28.8,
+       "seenMiddleOffStridePx": [
+        -0.8,
+        -2.2
+       ]
+      },
+      "K": {
+       "differPx": 1289,
+       "litPx": 1225,
+       "mostOf765": 265,
+       "widePx": 61,
+       "highPx": 32,
+       "mayBeWidePx": 76.4,
+       "pageSaysWidePx": 60.26,
+       "strideFellPx": [
+        1246.75,
+        217.24
+       ],
+       "knightRadiusPx": 28.8,
+       "seenMiddleOffStridePx": [
+        -0.8,
+        -1.7
+       ]
+      },
+      "Kg": {
+       "differPx": 1523,
+       "litPx": 1455,
+       "mostOf765": 204,
+       "widePx": 61,
+       "highPx": 32,
+       "mayBeWidePx": 76.4,
+       "pageSaysWidePx": 60.26,
+       "strideFellPx": [
+        1246.75,
+        217.24
+       ],
+       "knightRadiusPx": 28.8,
+       "seenMiddleOffStridePx": [
+        -0.8,
+        -1.7
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13740,
+     "strideTick": 13736,
+     "age": 4,
+     "pxPerL": 80,
+     "still": 0,
+     "told": true,
+     "lifeTicks": 25,
+     "offers": {
+      "P": {
+       "differPx": 513,
+       "litPx": 432,
+       "mostOf765": 234,
+       "widePx": 32,
+       "highPx": 23,
+       "mayBeWidePx": 46.1,
+       "pageSaysWidePx": 36.33,
+       "strideFellPx": [
+        1037.38,
+        1010.11
+       ],
+       "knightRadiusPx": 28.8,
+       "seenMiddleOffStridePx": [
+        4.1,
+        -2.1
+       ]
+      },
+      "O": {
+       "differPx": 574,
+       "litPx": 525,
+       "mostOf765": 213,
+       "widePx": 35,
+       "highPx": 27,
+       "mayBeWidePx": 46.1,
+       "pageSaysWidePx": 36.33,
+       "strideFellPx": [
+        1037.38,
+        1010.11
+       ],
+       "knightRadiusPx": 28.8,
+       "seenMiddleOffStridePx": [
+        -0.4,
+        -2.1
+       ]
+      },
+      "K": {
+       "differPx": 1366,
+       "litPx": 1265,
+       "mostOf765": 280,
+       "widePx": 61,
+       "highPx": 44,
+       "mayBeWidePx": 76.4,
+       "pageSaysWidePx": 60.26,
+       "strideFellPx": [
+        1037.38,
+        1010.11
+       ],
+       "knightRadiusPx": 28.8,
+       "seenMiddleOffStridePx": [
+        -0.4,
+        2.4
+       ]
+      },
+      "Kg": {
+       "differPx": 1582,
+       "litPx": 1478,
+       "mostOf765": 204,
+       "widePx": 61,
+       "highPx": 43,
+       "mayBeWidePx": 76.4,
+       "pageSaysWidePx": 60.26,
+       "strideFellPx": [
+        1037.38,
+        1010.11
+       ],
+       "knightRadiusPx": 28.8,
+       "seenMiddleOffStridePx": [
+        -0.4,
+        2.9
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13748,
+     "strideTick": 13736,
+     "age": 12,
+     "pxPerL": 80,
+     "still": 0,
+     "told": true,
+     "lifeTicks": 25,
+     "offers": {
+      "P": {
+       "differPx": 717,
+       "litPx": 557,
+       "mostOf765": 112,
+       "widePx": 38,
+       "highPx": 24,
+       "mayBeWidePx": 46.1,
+       "pageSaysWidePx": 42.34,
+       "strideFellPx": [
+        1037.38,
+        1010.11
+       ],
+       "knightRadiusPx": 28.8,
+       "seenMiddleOffStridePx": [
+        10.1,
+        -5.6
+       ]
+      },
+      "O": {
+       "differPx": 547,
+       "litPx": 431,
+       "mostOf765": 140,
+       "widePx": 39,
+       "highPx": 28,
+       "mayBeWidePx": 46.1,
+       "pageSaysWidePx": 42.34,
+       "strideFellPx": [
+        1037.38,
+        1010.11
+       ],
+       "knightRadiusPx": 28.8,
+       "seenMiddleOffStridePx": [
+        0.6,
+        -4.6
+       ]
+      },
+      "K": {
+       "differPx": 2403,
+       "litPx": 2282,
+       "mostOf765": 296,
+       "widePx": 71,
+       "highPx": 62,
+       "mayBeWidePx": 76.4,
+       "pageSaysWidePx": 70.24,
+       "strideFellPx": [
+        1037.38,
+        1010.11
+       ],
+       "knightRadiusPx": 28.8,
+       "seenMiddleOffStridePx": [
+        -0.4,
+        -4.6
+       ]
+      },
+      "Kg": {
+       "differPx": 2750,
+       "litPx": 2632,
+       "mostOf765": 204,
+       "widePx": 71,
+       "highPx": 62,
+       "mayBeWidePx": 76.4,
+       "pageSaysWidePx": 70.24,
+       "strideFellPx": [
+        1037.38,
+        1010.11
+       ],
+       "knightRadiusPx": 28.8,
+       "seenMiddleOffStridePx": [
+        -0.4,
+        -4.6
+       ]
+      }
+     }
+    }
+   ],
+   "stopped": {
+    "tick": 13766,
+    "strideTickWhileHeStood": 13762,
+    "still": 18,
+    "told": true,
+    "everyOfferEqualsTheGameAsItIs": true
+   }
+  },
+  "phoneUpright": {
+   "riding": [
+    {
+     "tick": 12917,
+     "strideTick": 12913,
+     "age": 4,
+     "pxPerL": 96.44169222903548,
+     "still": 0,
+     "told": true,
+     "lifeTicks": 25,
+     "offers": {
+      "P": {
+       "differPx": 445,
+       "litPx": 241,
+       "mostOf765": 141,
+       "widePx": 40,
+       "highPx": 28,
+       "mayBeWidePx": 55.6,
+       "pageSaysWidePx": 43.79,
+       "strideFellPx": [
+        569.13,
+        1296.57
+       ],
+       "knightRadiusPx": 34.72,
+       "seenMiddleOffStridePx": [
+        -5.6,
+        -6.1
+       ]
+      },
+      "O": {
+       "differPx": 498,
+       "litPx": 315,
+       "mostOf765": 116,
+       "widePx": 42,
+       "highPx": 30,
+       "mayBeWidePx": 55.6,
+       "pageSaysWidePx": 43.79,
+       "strideFellPx": [
+        569.13,
+        1296.57
+       ],
+       "knightRadiusPx": 34.72,
+       "seenMiddleOffStridePx": [
+        -0.6,
+        -2.1
+       ]
+      },
+      "K": {
+       "differPx": 1680,
+       "litPx": 1456,
+       "mostOf765": 276,
+       "widePx": 73,
+       "highPx": 40,
+       "mayBeWidePx": 92.2,
+       "pageSaysWidePx": 72.64,
+       "strideFellPx": [
+        569.13,
+        1296.57
+       ],
+       "knightRadiusPx": 34.72,
+       "seenMiddleOffStridePx": [
+        -1.1,
+        -1.1
+       ]
+      },
+      "Kg": {
+       "differPx": 1997,
+       "litPx": 1702,
+       "mostOf765": 204,
+       "widePx": 73,
+       "highPx": 40,
+       "mayBeWidePx": 92.2,
+       "pageSaysWidePx": 72.64,
+       "strideFellPx": [
+        569.13,
+        1296.57
+       ],
+       "knightRadiusPx": 34.72,
+       "seenMiddleOffStridePx": [
+        -1.1,
+        -1.1
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13740,
+     "strideTick": 13736,
+     "age": 4,
+     "pxPerL": 96.44169222903548,
+     "still": 0,
+     "told": true,
+     "lifeTicks": 25,
+     "offers": {
+      "P": {
+       "differPx": 742,
+       "litPx": 630,
+       "mostOf765": 238,
+       "widePx": 39,
+       "highPx": 29,
+       "mayBeWidePx": 55.6,
+       "pageSaysWidePx": 43.79,
+       "strideFellPx": [
+        641.9,
+        2257.48
+       ],
+       "knightRadiusPx": 34.72,
+       "seenMiddleOffStridePx": [
+        5.1,
+        -2.5
+       ]
+      },
+      "O": {
+       "differPx": 836,
+       "litPx": 763,
+       "mostOf765": 218,
+       "widePx": 42,
+       "highPx": 33,
+       "mayBeWidePx": 55.6,
+       "pageSaysWidePx": 43.79,
+       "strideFellPx": [
+        641.9,
+        2257.48
+       ],
+       "knightRadiusPx": 34.72,
+       "seenMiddleOffStridePx": [
+        -0.4,
+        -2.5
+       ]
+      },
+      "K": {
+       "differPx": 1989,
+       "litPx": 1842,
+       "mostOf765": 287,
+       "widePx": 74,
+       "highPx": 53,
+       "mayBeWidePx": 92.2,
+       "pageSaysWidePx": 72.64,
+       "strideFellPx": [
+        641.9,
+        2257.48
+       ],
+       "knightRadiusPx": 34.72,
+       "seenMiddleOffStridePx": [
+        -0.4,
+        3.5
+       ]
+      },
+      "Kg": {
+       "differPx": 2301,
+       "litPx": 2145,
+       "mostOf765": 204,
+       "widePx": 74,
+       "highPx": 53,
+       "mayBeWidePx": 92.2,
+       "pageSaysWidePx": 72.64,
+       "strideFellPx": [
+        641.9,
+        2257.48
+       ],
+       "knightRadiusPx": 34.72,
+       "seenMiddleOffStridePx": [
+        -0.4,
+        3.5
+       ]
+      }
+     }
+    },
+    {
+     "tick": 13748,
+     "strideTick": 13736,
+     "age": 12,
+     "pxPerL": 96.44169222903548,
+     "still": 0,
+     "told": true,
+     "lifeTicks": 25,
+     "offers": {
+      "P": {
+       "differPx": 1036,
+       "litPx": 807,
+       "mostOf765": 119,
+       "widePx": 46,
+       "highPx": 28,
+       "mayBeWidePx": 55.6,
+       "pageSaysWidePx": 51.04,
+       "strideFellPx": [
+        679.13,
+        2257.48
+       ],
+       "knightRadiusPx": 34.72,
+       "seenMiddleOffStridePx": [
+        12.4,
+        -7.0
+       ]
+      },
+      "O": {
+       "differPx": 771,
+       "litPx": 634,
+       "mostOf765": 153,
+       "widePx": 46,
+       "highPx": 34,
+       "mayBeWidePx": 55.6,
+       "pageSaysWidePx": 51.04,
+       "strideFellPx": [
+        679.13,
+        2257.48
+       ],
+       "knightRadiusPx": 34.72,
+       "seenMiddleOffStridePx": [
+        1.4,
+        -5.0
+       ]
+      },
+      "K": {
+       "differPx": 3482,
+       "litPx": 3301,
+       "mostOf765": 283,
+       "widePx": 85,
+       "highPx": 75,
+       "mayBeWidePx": 92.2,
+       "pageSaysWidePx": 84.67,
+       "strideFellPx": [
+        679.13,
+        2257.48
+       ],
+       "knightRadiusPx": 34.72,
+       "seenMiddleOffStridePx": [
+        -0.1,
+        -5.5
+       ]
+      },
+      "Kg": {
+       "differPx": 3976,
+       "litPx": 3801,
+       "mostOf765": 204,
+       "widePx": 85,
+       "highPx": 75,
+       "mayBeWidePx": 92.2,
+       "pageSaysWidePx": 84.67,
+       "strideFellPx": [
+        679.13,
+        2257.48
+       ],
+       "knightRadiusPx": 34.72,
+       "seenMiddleOffStridePx": [
+        -0.1,
+        -5.5
+       ]
+      }
+     }
+    }
+   ],
+   "stopped": {
+    "tick": 13766,
+    "strideTickWhileHeStood": 13762,
+    "still": 18,
+    "told": true,
+    "everyOfferEqualsTheGameAsItIs": true
+   }
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The Badgers hoof-dust, the ruled puff beside one small ring and two offers of a cure, riding and stopped, computer and upright phone at true size, a draft on the dev page - main c1274b26 - 1499x2386.png",
+  "bytes": 1150292,
+  "px": [
+   1499,
+   2386
+  ]
+ }
+}

@@ -213,15 +213,26 @@ describe('a regular\'s tougher form (the plan\'s tier from the setting tier2_fro
     groups: { ...land.groups, 'first-tougher': { parts: ['first-tougher'], sheets: [3], memoryBytes: BYTES } },
   } as unknown as PackJson;
 
-  it('names the form in the level\'s list: the form regular in the picture 2 from that level on, the picture 1 before it', () => {
-    expect(needsOf(BEFORE)).toContainEqual({ look: FIRST, form: 'regular', picture: 1 });
-    expect(needsOf(FROM)).toContainEqual({ look: FIRST, form: 'regular', picture: 2 });
-    expect(needsOf(FROM)!.some((n) => n.look === FIRST && n.form === 'regular' && n.picture === 1)).toBe(false);
+  // The lead's ruling of Dec 7, 2026, 9:40 AM MT: the tougher forms arrive ONE ROLE AT A TIME beside plain ones
+  // (game-plan/ENEMIES-behaviours.md l.717 to l.719), so a level from the tier on lists BOTH pictures.
+  it('names the form in the level\'s list: the picture 1 alone before that level, BOTH pictures of a regular from it on, the first before the tougher', () => {
+    const pictures = (level: string): (number | null)[] => needsOf(level)!.filter((n) => n.look === FIRST && n.form === 'regular').map((n) => n.picture);
+    expect(pictures(BEFORE)).toEqual([1]);
+    expect(pictures(FROM)).toEqual([1, 2]);
   });
 
-  it('loads the tougher form\'s group and not the plain one\'s from that level on, and the plain one\'s where none is painted', () => {
+  it('names both pictures of EVERY regular of the game\'s own levels from the tier on, and one before it', () => {
+    for (const row of levels.find((l) => l.code === LAND)!.levels) {
+      const needs = needsOf(`${LAND}.${row.level}`)!.filter((n) => n.form === 'regular');
+      for (const look of new Set(needs.map((n) => n.look))) {
+        expect(needs.filter((n) => n.look === look).map((n) => n.picture), `${LAND}.${row.level} ${look}`).toEqual(row.level >= from ? [1, 2] : [1]);
+      }
+    }
+  });
+
+  it('loads the plain form\'s group AND the tougher form\'s from that level on, the plain one\'s alone before it and where none is painted', () => {
     expect(groupsOf(tough, BEFORE)).toEqual(['first', 'later']);
-    expect(groupsOf(tough, FROM)).toEqual(['later', 'first-tougher']);
+    expect(groupsOf(tough, FROM)).toEqual(['first', 'later', 'first-tougher']);
     // none painted: the painter draws the body's first picture, so the level loads it
     expect(groupsOf(land as unknown as PackJson, FROM)).toEqual(['first', 'later']);
   });
@@ -276,7 +287,9 @@ describe('the table of what each level loads (pipeline/art/LEVELS.tsv)', () => {
     expect(readFileSync(join(ROOT, LEVELS_FILE), 'utf8'), 'Run: node pipeline/art/dev/levels.mjs --write').toBe(tableOf(packs, levels, groupsOf, shown));
   });
 
-  it('reads the bodies a level can show as the director bears them: a row a body and form, the further picture for a regular of the tougher tier alone', () => {
+  // The lead's rulings of Dec 7, 2026, 9:40 AM and 3:07 PM MT: on a level of the tougher tier the scene's list
+  // says BOTH pictures of a regular, the first then the further; `shownOf` reads the same.
+  it('reads the bodies a level can show as the director bears them: a row a body and form, and for a regular of the tougher tier two rows, the first picture then the further', () => {
     const shown = shownOf({ sim: { levelBodies }, contract: { buildData, parseLevelId }, kinds: { bodyLook, FURTHER_PICTURE, tougherFromLevel } });
     const data = buildData();
     const from = tougherFromLevel();
@@ -285,8 +298,12 @@ describe('the table of what each level loads (pipeline/art/LEVELS.tsv)', () => {
         const level = `${land.code}.${row.level}`;
         const bodies = levelBodies(data, data.level(level as Parameters<typeof data.level>[0]));
         const rows = shown(level) as { look: string; form: string; picture: number | undefined }[];
-        expect(rows.map((r) => `${r.look} ${r.form}`), level).toEqual(bodies.map((b) => `${bodyLook(b.body).id} ${b.form}`));
-        for (const r of rows) expect(r.picture, `${level} ${r.look} ${r.form}`).toBe(r.form === 'regular' && row.level >= from ? FURTHER_PICTURE : undefined);
+        const both = (form: string): boolean => form === 'regular' && row.level >= from;
+        expect(rows.map((r) => `${r.look} ${r.form} ${r.picture ?? 1}`), level).toEqual(bodies.flatMap((b) => {
+          const id = `${bodyLook(b.body).id} ${b.form}`;
+          return both(b.form) ? [`${id} 1`, `${id} ${FURTHER_PICTURE}`] : [`${id} 1`];
+        }));
+        for (const r of rows) if (!both(r.form)) expect(r.picture, `${level} ${r.look} ${r.form}`).toBeUndefined();
       }
     }
   });

@@ -20,10 +20,14 @@
 //     (`stateSince`, the hole kept as it last stood) those clumps rise by the keys from that tick.
 //   - Where the pack holds none of the part's frames: a plain flat row by shapes (look.ts), so that a solid
 //     that stops a body is never unseen.
-// THE FALLEN BLOCK (look.ts, FALLEN_BLOCK; the walls' part): one picture over the plan's contact shadow, as every
-// solid of this painter (solids.ts), its ground pivot on the place the rules hold: whole, and cracked from the
-// tick a lane first ended at it (`lanedAt`, the contract's word; without it the block
-// stays whole). Gone (the scene's kept item, flat under every mark and body): a heap with its middle on the
+// THE FALLEN BLOCK (look.ts, FALLEN_BLOCK; the walls' part): one picture, its ground pivot on the place the rules
+// hold: whole, and cracked from the tick a lane first ended at it (`lanedAt`, the contract's word; without it the
+// block stays whole). ITS CONTACT SHADOW, the plan's, as wide as every solid's (look.ts, SOLID_SHADOW), is NOT the
+// standing item's: a standing block is listed among the bodies, over every danger mark, and a shadow laid there
+// dims a mark that crosses it. It is the FOOT's (the scene's item of the form `foot`, listed for every live barrier
+// after the ground and before the marks), flat with the ground under every mark and every body (the lead's ruling
+// of Dec 7, 2026, 3:00 PM MT, (5): "the grounds painter lays those shadows flat with the ground and the solids
+// painters lay none"; his word of 3:02 PM MT: the block alone, by its foot, with no new word of the scene). Gone (the scene's kept item, flat under every mark and body): a heap with its middle on the
 // place, by the share of the show that is spent, no shadow. WHILE IT FALLS (the item of the form and state
 // `falling`, laid by a painter of its own over every body): the whole block coming down over its place by the
 // share of the fall the scene hands, whole from its first tick; never a block that stands. ITS SHADOW is not
@@ -166,9 +170,7 @@ function blockOf(item: WorldItem, sink: WorldSink): void {
     sink.picture(frame, item.x, item.y, f.wL, f.hL, 0, WHITE, alpha, f.ax, f.ay);
     return;
   }
-  // The tick a lane first ended at the block, where the scene hands it (the contract's word `lanedAt`, src/contracts/world.ts).
-  const laned = item.lanedAt;
-  const frame = named(FALLEN_BLOCK.part, laned !== undefined && now >= laned ? FALLEN_BLOCK.cracked : FALLEN_BLOCK.whole);
+  const frame = lyingFrame(item, now);
   const f = frameInfo(frame);
   if (!f) {
     // No picture of it in the pack: a plain round over the solid, in the plain wall's colours.
@@ -177,8 +179,14 @@ function blockOf(item: WorldItem, sink: WorldSink): void {
     sink.add('disc', item.x, item.y, item.size * (1 - p.edgeShare), item.size * (1 - p.edgeShare), 0, p.colour, 1);
     return;
   }
-  shadowOf(sink, item.x, item.y, item.size + item.size, SOLID_SHADOW.wide);
+  // No shadow here: it is the foot's, under every mark (paintRaisedFoot).
   sink.picture(frame, item.x, item.y, f.wL, f.hL, 0, WHITE, 1, f.ax, f.ay);
+}
+
+/** The picture of a block that lies: whole, and cracked from the tick a lane first ended at it, where the scene hands it (the contract's word `lanedAt`, src/contracts/world.ts). */
+function lyingFrame(item: WorldItem, now: number): string {
+  const laned = item.lanedAt;
+  return named(FALLEN_BLOCK.part, laned !== undefined && now >= laned ? FALLEN_BLOCK.cracked : FALLEN_BLOCK.whole);
 }
 
 /** A raised solid that has a spine is a row; one with none is round (the scene's words: `x2`, `y2` its half spine, 0 and 0 round). */
@@ -221,12 +229,18 @@ export const paintRaised: WorldPainter = (item: WorldItem, sink: WorldSink): voi
  * `foot` and the state `falling`, round): the lying block's own contact shadow at its place, in width and in
  * darkness from the look's share at the tell's first tick evenly to the whole at the landing, by the share of
  * that stretch the scene hands (`t`, held to 0 and 1) and by nothing else, so that nothing jumps at the tick
- * the block lands. A block that lies has no foot (its heaps are its kept item).
+ * the block lands. And THE LYING BLOCK'S SHADOW (the round foot of a live barrier that does not fall): the same
+ * contact shadow, whole, for as long as the block lies, where the pack holds the block's picture (with none the
+ * plain round is laid with no shadow, as it was). A block that is gone has no foot (its heaps are its kept item).
  */
 export const paintRaisedFoot: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
   if (item.brokenAt !== undefined) return;
   if (!long(item)) {
-    if (item.form !== RAISED.foot || item.state !== RAISED.falling) return;
+    if (item.form !== RAISED.foot) return;
+    if (item.state !== RAISED.falling) {
+      if (frameInfo(lyingFrame(item, sink.now ?? 0))) shadowOf(sink, item.x, item.y, item.size + item.size, SOLID_SHADOW.wide);
+      return;
+    }
     const from = FALLEN_BLOCK.fall.shadowFrom;
     const grown = from + (1 - from) * Math.min(1, Math.max(0, item.t));
     shadowOf(sink, item.x, item.y, (item.size + item.size) * grown, SOLID_SHADOW.wide, 0, grown);

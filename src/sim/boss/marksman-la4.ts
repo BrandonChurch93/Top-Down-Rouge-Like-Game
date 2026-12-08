@@ -75,8 +75,11 @@ export type Mirror = {
   y: number;
   nx: number;
   ny: number;
-  /** The barrier that stands for it; -1 with none. */
-  solid: number;
+  /**
+   * The barrier that stands for it; absent with none (a barrier's id of the real field is under zero,
+   * src/sim/field/barriers.ts, nextId; so no number says none: the lead's ruling of Dec 7, 2026, 1:43 PM MT).
+   */
+  solid?: number;
 };
 
 /** The third shot as it locked on a mirror: which mirror, the middle of its face, and the first half's hazard (the sighting runs while that line is in its tell). */
@@ -143,13 +146,14 @@ function stand(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
   const own = mirrorOwn(fight);
   const width = ctx.data.number('sunarcher.mirror_width_L');
   const thick = ctx.data.number('sunarcher.mirror_thick_L');
-  own.mirrors = placesOf(ctx, fight).map((p) => ({
-    ...p,
+  own.mirrors = placesOf(ctx, fight).map((p) => {
     // Its length lies across the way its face looks.
-    solid: ctx.modules.field.raise?.(state, ctx, {
+    const laid = ctx.modules.field.raise?.(state, ctx, {
       shape: solidCapsule(p.x, p.y, width, thick, atan2(p.ny, p.nx) + PI / 2), until: Number.MAX_SAFE_INTEGER, owner: 'boss', ownerId: body.id, passUntilClear: true,
-    }) ?? -1,
-  }));
+    });
+    // A field that lays none holds no mirror: the id is whatever number the field gave, of either sign.
+    return laid === undefined ? { ...p } : { ...p, solid: laid };
+  });
 }
 
 /**
@@ -170,7 +174,7 @@ function bent(state: State, ctx: Ctx, fight: BossFight, body: Enemy, kitLine: Bo
   let best: { mirror: number; lines: Bolt[]; away: number } | null = null;
   own.mirrors.forEach((m, k) => {
     // A mirror that stands no more reflects nothing.
-    if (m.solid < 0) return;
+    if (m.solid === undefined) return;
     const face = faceOf(m, thick);
     const dx = face.x - body.pos.x;
     const dy = face.y - body.pos.y;
@@ -285,8 +289,8 @@ export function sunMirrorFlank(): Signature<MarksmanSeams> {
         own.sight = null;
         if (why !== 'died') return;
         for (const m of own.mirrors) {
-          if (m.solid >= 0) ctx.modules.field.lower?.(state, ctx, m.solid);
-          m.solid = -1;
+          if (m.solid !== undefined) ctx.modules.field.lower?.(state, ctx, m.solid);
+          delete m.solid;
         }
       },
 

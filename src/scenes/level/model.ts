@@ -13,7 +13,7 @@ import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, Ha
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, PATCH_FADE_LISTED, SHOW_RUNS_OUT, SHOW_RUNS_OUT_WHEN, deathBurstTicks, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
-  STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
+  STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
 import { hazardLookParts } from './kinds';
@@ -37,7 +37,8 @@ import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
 import { BEAT_STRIKE, KEG_KIND, KEG_LOB, KEG_ROLL, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
-import { AURA_BAR_GAP_L, AURA_MARK, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { hoofDustBorn } from './hoof-dust';
+import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
@@ -47,7 +48,7 @@ import type { GroundRect, HiddenDanger } from './hidden-mark';
 import { aimAngle, angleOfWay } from './aim';
 import { markUnder } from './mark-under';
 import { wallCut } from './wall-clip';
-import { BARRIER_FOOT_FORM, BARRIER_PASSING, WALL_FOOT_FORM } from './wall-foot';
+import { BARRIER_FOOT_FORM, BARRIER_PASSING, STONE_FOOT_CLASSES, STONE_FOOT_FORM, WALL_FOOT_FORM } from './wall-foot';
 import { crankSpinOf } from './crank-wind';
 import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, musterSide, musterWay } from './muster-band';
@@ -60,6 +61,7 @@ import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './ro
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
 import { aimAt } from '../../world/rider/index';
+import { strideTicks } from '../../world/effects/hoof';
 import { MOUNT_BAR_ID, MOUNT_BAR_LOOK, mountBar, mountBarAtStart, mountBarWay } from './mount-bar';
 import { bodyTopL } from '../../world/bodies/top';
 import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarLift, healthBarTop } from './standin-style';
@@ -129,6 +131,8 @@ interface Effect {
   since?: number;
   /** A puff of the shuffle dust (kinds.ts, RING_SHUFFLE_DUST): the sign of the body's turn on the step's tick, 1 as the angle grows. Absent on every other mark. */
   way?: 1 | -1;
+  /** A kick of the Badger's hoof dust (kinds.ts, RING_HOOF_DUST): the facing the knight's own item says on the stride's tick. Absent on every other mark. */
+  faced?: 1 | -1;
   /**
    * A number whose body is on the field (O1633; the lead's ruling of Dec 5, 2026, 12:21 PM MT: "while its
    * body lives a numbers foot starts at the pills top over the BODYS own place, never the blows"): the body's
@@ -561,6 +565,8 @@ export class SceneModel {
   private readonly wingLife = wingOpenSteps();
   /** How many ticks a puff of the shuffle dust is listed (kinds.ts, shuffleDustTicks). */
   private readonly dustLife = shuffleDustTicks();
+  /** How many ticks a kick of the Badger's hoof dust is listed: one stride of the gallop (kinds.ts, RING_HOOF_DUST; the effects' painter's strideTicks). */
+  private readonly hoofLife = strideTicks();
   /** The words of the mount's mutation in the knight's item (mount-look.ts; kit/REQUESTS.md R120). */
   private readonly mountLook = new MountLook();
   /** The moment of the picture being listed, in ticks of the rules and the share between two (list). */
@@ -701,6 +707,8 @@ export class SceneModel {
   private readonly barBodies = new Map<number, DrawItem>();
   /** The parts laid by their bosses in the picture being listed (list, partsUnder): by a part's id, the body that holds it. */
   private readonly heldParts = new Map<number, Enemy>();
+  /** Whether a painter of its own answers for the foot of each class of STONE_FOOT_CLASSES, in its order: asked at each picture (list). */
+  private readonly stoneFeet: boolean[] = STONE_FOOT_CLASSES.map(() => false);
   /** The solids that stand in the picture being listed (kinds.ts, STANDING_SOLIDS): laid among the bodies, by their anchors. */
   private readonly standing: Standing[] = [];
   /** The records `standing` is filled from, kept from picture to picture: none is made anew. */
@@ -819,8 +827,6 @@ export class SceneModel {
   private landCode = '';
   /** Whether the run's level is one from which the land's named elites are veterans (veteranBit). */
   private veterans = false;
-  /** The level is one of the tougher tier of its land's regulars (kinds.ts, tougherFromLevel). */
-  private tougher = false;
 
   private readonly life = {
     flash: ticksOf(hitFlashS()),
@@ -1261,7 +1267,9 @@ export class SceneModel {
   /** After each tick of the rules, with the events of that tick. */
   tick(state: State, events: readonly SimEvent[]): void {
     const now = state.clock.tick;
-    if (now !== this.worldTickSeen) {
+    // True on the first telling of a tick of the rules: a held world tells the same tick again.
+    const worldNew = now !== this.worldTickSeen;
+    if (worldNew) {
       // What the world stood since the scene first saw its last tick: the gate's ticks that went by, less the
       // world's own (the gate counts one for each step, the world one for each step it is not held in).
       if (this.worldTickSeen >= 0) this.stoodBefore += Math.max(0, state.run.gateTick - this.gateAtWorldTick - (now - this.worldTickSeen));
@@ -1340,6 +1348,16 @@ export class SceneModel {
       this.ringDiedAt = -1;
     }
     for (const e of events) this.onEvent(state, e);
+    // The Badger's hoof dust (kinds.ts, RING_HOOF_DUST; hoof-dust.ts): one kick where the stride fell, for one
+    // stride of the gallop. Its place, its size and its facing are the knight's own of this tick and are
+    // never moved after. Asked once of a tick of the rules: a tick the scene is told again while the world
+    // stands (worldNew) kicks nothing more.
+    if (worldNew && hoofDustBorn(state)) {
+      const r = state.rider;
+      const fx = this.add('ring', RING_HOOF_DUST, flashTick, this.hoofLife, r.pos.x, r.pos.y, 0, 0, this.riderR, 0, 0, false);
+      fx.since = now;
+      fx.faced = r.facing;
+    }
     // The rings of the kegs and of the Great Barrel as they stand after this tick (kegs.ts): what a strike
     // said of one that is gone by then is drawn from. One that left is forgotten after the events above.
     for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
@@ -2442,7 +2460,6 @@ export class SceneModel {
       const ref = parseLevelId(id);
       this.landCode = landCodeOf(ref.land);
       this.veterans = ref.level >= veteranFromLevel();
-      this.tougher = ref.level >= tougherFromLevel();
       this.landId = id;
     }
     return this.landCode;
@@ -2950,20 +2967,29 @@ export class SceneModel {
   /**
    * The picture of a body inside its Bestiary entry (src/contracts/world.ts, WorldItem.picture; OWED O722):
    * undefined = the first.
-   *  - A regular on a level of its land from the setting `tier2_from_level` on (game-plan/BALANCE.md l.958;
-   *    the rules give the tier by the level's number alone, src/sim/enemies/reads.ts): the further picture.
-   *    PICK (src/contracts/world.ts says "a regular" and names no other body; the plan's line of the
-   *    tougher forms, game-plan/GAME-PLAN-systems.md l.521, names no form either): the form `regular`
-   *    alone; an elite, a named elite, a giant, a helper, an event's body, a child and a part say nothing.
-   *    To undo: one more form in the test of this line.
+   *  - A body that carries the word of its tougher form (src/sim/contract/types.ts, Enemy.tougher: "true on
+   *    a body that came in its tougher form ... Absent = plain ... Read bare by the enemies' rules, the
+   *    scene and the bodies' pictures: `enemy.tougher === true`"): the further picture. `tougher` is that
+   *    word, read by the caller: off the state's own body while it lives, and off the scene's record of a
+   *    body that is on the state's list no more (bodies.ts, DeadBody, BlastBody, AshBody; gate-leaving.ts,
+   *    GateLeaver), which keeps the word it lived with.
+   *    THE LEAD'S ORDER of Dec 7, 2026, 9:40 AM MT (made the first row at 2:56 PM MT). Before it the scene
+   *    said the further picture of every regular on a level of its land from `tier2_from_level` on, by the
+   *    level's number; but the tougher forms "arrive by the clock, one learned role at a time beside plain
+   *    ones" (SpawnRequest.tougher), so a plain body of such a level wore the tougher picture.
+   *    PICK (the contract: "The enemies' rule says which bodies take it (a body of the waves, of an event,
+   *    of a file, the gold runner, the flock, a tougher Splitter's child; no elite, giant, boss, helper or
+   *    part)"): the word is read bare and NO FORM IS ASKED here, so the scene keeps no second list of who
+   *    may be tougher; a body of an event and a child that carry the word say the further picture as a
+   *    regular does. A painter that has no further picture of a body draws its first (src/contracts/
+   *    world.ts). To undo: `tougher && form === 'regular'` in the first line below.
    *  - A lord's body (the fight's own, the fight's role the lord's): the fight's phase from the second on
-   *    (BossFight.phase; absent = the first).
+   *    (BossFight.phase; absent = the first). No boss takes the word, so the two never meet.
    * NOT DONE: a boss that is no lord in its stronger form (BossFight.stronger, the contract's key, which
    * is not on main yet).
    */
-  private pictureOf(state: State, form: string, id: number, fight: BossFight | null): number | undefined {
-    this.landOf(state);
-    if (form === 'regular') return this.tougher ? FURTHER_PICTURE : undefined;
+  private pictureOf(tougher: boolean, id: number, fight: BossFight | null): number | undefined {
+    if (tougher) return FURTHER_PICTURE;
     if (fight && fight.enemyId === id && fight.role === LORD_ROLE) {
       const phase = fight.phase;
       return phase !== undefined && phase > FIRST_PICTURE ? phase : undefined;
@@ -3133,6 +3159,47 @@ export class SceneModel {
     // the ground, as the floor's paint: under a solid that lies flat, a prop, a boss's ring, a lord's props
     // and every splash. To undo: move this one line down.
     if (state.field.bounds !== undefined) this.mapWalls(state.field.bounds, state.view, cam.x, cam.y, halfW + reach, halfH + reach, WALL_FOOT_FORM);
+    // The feet of the standing stones (wall-foot.ts, STONE_FOOT_FORM; the lead's order of Dec 7, 2026, 3:47
+    // PM MT: "each standing solid of the classes small, medium, long that the picture reaches is listed once
+    // more with the form foot, after the ground and before the danger marks, where a painter of its own
+    // answers for (solid, class, foot); its cleared share handed as on the standing item"): the same habit,
+    // class by class. With no painter of a class's foot the list holds no foot of that class, and the picture
+    // is as it was. The stone above stays where it is: among the bodies by its ground anchor, or, cleared,
+    // flat among the solids below.
+    // PICK (the order names the two ends and no place among the feet): after the feet of the map's walls and
+    // before the feet of the raised barriers, in the order of the field's list. To undo: move this block.
+    // PICK ("its cleared share handed as on the standing item"; a stone a lord's ring cleared stands no more
+    // and is listed flat for its show, with `clearedAt` and `t`, below): the foot is listed as long as the
+    // stone's own item is, standing or leaving, and through the show it says the same `clearedAt` and the
+    // same `t`, so that its painter can let the foot go with the stone. To undo: `cleared !== undefined`
+    // skips the stone here.
+    const stones = state.field.solids;
+    if (stones !== undefined && stones.length > 0) {
+      let feet = 0;
+      for (let k = 0; k < STONE_FOOT_CLASSES.length; k++) {
+        const cls = STONE_FOOT_CLASSES[k]!;
+        const footPainter = lookFor('solid', cls, STONE_FOOT_FORM);
+        this.stoneFeet[k] = footPainter !== null && footPainter !== lookFor('solid', cls, '');
+        if (this.stoneFeet[k]) feet++;
+      }
+      if (feet > 0) {
+        for (const so of stones) {
+          const k = (STONE_FOOT_CLASSES as readonly string[]).indexOf(so.class);
+          if (k < 0 || !this.stoneFeet[k]) continue;
+          const sh = so.shape;
+          const cleared = clearedAtOf(so);
+          if (cleared !== undefined && now + a - cleared >= CLEARED_SHOW_TICKS) continue;
+          const half = sh.kind === 'capsule' ? Math.hypot(sh.hx, sh.hy) : 0;
+          if (!seen(sh.x, sh.y, half + sh.r)) continue;
+          const it = this.solidItem(so, undefined);
+          it.form = STONE_FOOT_FORM;
+          if (cleared !== undefined) {
+            it.clearedAt = cleared;
+            it.t = clamp01((now + a - cleared) / CLEARED_SHOW_TICKS);
+          }
+        }
+      }
+    }
     // The feet of the raised barriers (wall-foot.ts, BARRIER_FOOT_FORM; the lead's mail of Dec 5, 2026, 9:03
     // AM MT, (4): the band under a pike row "lies flat under every body"): the same habit, each live barrier
     // the picture reaches listed once more with the foot's form, here, where a painter of its own answers for
@@ -3409,6 +3476,11 @@ export class SceneModel {
     // AM MT: "under the marks and under the bodies"): here, where the step fell, over the floor and before
     // the first mark's fill. PICK (d) there: over the Level Up ring, under the knight's weapons' shapes.
     for (const fx of this.effects) if (isShuffleDust(fx)) this.effect(fx, flashNow, a, rx, ry);
+    // The Badger's hoof dust (kinds.ts, RING_HOOF_DUST; the lead's row of Dec 7, 2026, 12:39 PM MT: "listed
+    // under the danger marks and the bodies, over the floor, as shuffleDust"): here, with it. PICK (the row
+    // names no order between the two dusts, and no fight of the plan holds both): after the Ogre's, each in
+    // the order it was born. To undo: move this one line.
+    for (const fx of this.effects) if (isHoofDust(fx)) this.effect(fx, flashNow, a, rx, ry);
     // The knight's weapons' shapes that lie on the ground under the marks (kinds.ts, SHAPES_UNDER_THE_MARKS: the
     // Pyre Nova's ring; the effects' painter's ask of Dec 6, 2026, 2:18 AM MT): after the floor and what lies
     // flat on it, before the first mark's fill, so under every hazard's fill, every body and the knight.
@@ -3529,7 +3601,8 @@ export class SceneModel {
       it.facing = g.facing;
       it.angle = Math.atan2(g.dy, g.dx);
       it.flags = FLAG.leaving | this.veteranBit(state, g.form);
-      it.picture = this.pictureOf(state, g.form, g.id, fight);
+      // An elite takes no word of the tougher form (Enemy.tougher: "no elite"), and the record of his going keeps none.
+      it.picture = this.pictureOf(false, g.id, fight);
     };
     for (let k = 0; k < this.goings.length; k++) {
       const g = this.goings[k]!;
@@ -3565,7 +3638,7 @@ export class SceneModel {
       it.speed = g.speed;
       it.since = g.since >= 0 ? g.since : undefined;
       it.flags = FLAG.leaving | (g.gold ? FLAG.carriesGold : 0) | this.veteranBit(state, g.form);
-      it.picture = this.pictureOf(state, g.form, g.id, fight);
+      it.picture = this.pictureOf(g.tougher, g.id, fight);
       it.t = g.far > 0 ? clamp01(lerp(g.goneBefore, g.gone, a) / g.far) : 1;
       it.thins = it.t;
     }
@@ -3597,7 +3670,7 @@ export class SceneModel {
       if (d.air) it.state = DEAD_ALOFT;
       // A part that died with its boss says how it stood (T51; bodies.ts, partsFell).
       it.stand = d.stand;
-      it.picture = this.pictureOf(state, d.form, d.id, fight);
+      it.picture = this.pictureOf(d.tougher, d.id, fight);
       const flashed = this.flashAt.get(d.id);
       if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
     };
@@ -3634,7 +3707,7 @@ export class SceneModel {
       it.card = b.card;
       it.angle = b.aim;
       it.flags |= this.veteranBit(state, b.form);
-      it.picture = this.pictureOf(state, b.form, b.id, fight);
+      it.picture = this.pictureOf(b.tougher, b.id, fight);
     };
     const blastBodies = this.moments.blasts;
     for (let k = 0; k < blastBodies.length; k++) {
@@ -3666,7 +3739,7 @@ export class SceneModel {
       it.hitAt = b.hitAt;
       it.ash = clamp01((now + a - b.at) / (b.until - b.at));
       it.flags |= this.veteranBit(state, b.form);
-      it.picture = this.pictureOf(state, b.form, b.id, fight);
+      it.picture = this.pictureOf(b.tougher, b.id, fight);
     };
     const ashBodies = this.moments.ashes;
     for (let k = 0; k < ashBodies.length; k++) {
@@ -3917,7 +3990,7 @@ export class SceneModel {
       if (e.carriesGold) it.flags |= FLAG.carriesGold;
       if (fight && fight.open && fight.enemyId === e.id) it.flags |= FLAG.open;
       it.flags |= this.veteranBit(state, e.form);
-      it.picture = this.pictureOf(state, e.form, e.id, fight);
+      it.picture = this.pictureOf(e.tougher === true, e.id, fight);
       // WHERE A BOSS'S BODY IS (the lead's row of Dec 5, 2026, 6:57 PM MT, on the bodies' builder's ask: "a
       // boss's item says where its body is (the body's own word: air, out, or nothing for the ground) and
       // the step that word began"): the owner's word as it stands, and the scene's memory of its first tick.
@@ -4409,7 +4482,7 @@ export class SceneModel {
     }
 
     // The scene's own marks, in the order they began; the numbers last, on top of all.
-    for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
+    for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
     // None under a screen that halts the field (numbersCut), in a state the scene was not ticked with too.
     const cutNumbers = numbersCut(state);
     for (const fx of this.effects) {
@@ -5359,8 +5432,9 @@ export class SceneModel {
     it.value = fx.value;
     // The player's word on motion, on the marks a painter moves (the effects' painter's ask of Dec 3, 2026,
     // 2:43 PM MT: "set the bit on every `ring` item while the option is on (also `spark` and `burst`)").
-    // But the shuffle dust (kinds.ts, RING_SHUFFLE_DUST: "Under Reduce Motion ...: the same item, unchanged").
-    it.flags = this.reduceMotion && STILLED.includes(fx.kind) && !isShuffleDust(fx) ? fx.flags | FLAG.reduceMotion : fx.flags;
+    // But the shuffle dust (kinds.ts, RING_SHUFFLE_DUST: "Under Reduce Motion ...: the same item, unchanged"),
+    // and the Badger's hoof dust (kinds.ts, RING_HOOF_DUST: the effects' painter's word, "`flags` 0").
+    it.flags = this.reduceMotion && STILLED.includes(fx.kind) && !isShuffleDust(fx) && !isHoofDust(fx) ? fx.flags | FLAG.reduceMotion : fx.flags;
     // A number: how far it starts over its body. A spark: the radius of the body it struck (onEvent, enemyHit).
     // The ring of a stone's bounce: whether its `angle` tells a way (kinds.ts, WAY_TOLD), and the bounce's tick.
     it.size2 = fx.kind === 'number' ? numberLift(fx.overLook, fx.overForm, fx.overR) : fx.kind === 'spark' ? fx.overR : fx.wayTold === undefined ? 0 : fx.wayTold ? WAY_TOLD : WAY_NOT_TOLD;
@@ -5368,6 +5442,7 @@ export class SceneModel {
     it.form = fx.form;
     it.angle = fx.angle;
     if (fx.way !== undefined) it.facing = fx.way;
+    if (fx.faced !== undefined) it.facing = fx.faced;
     if (fx.line !== undefined) it.state = fx.line;
     return it;
   }
@@ -5827,6 +5902,11 @@ function shapeLayer(look: string, kind: string | undefined): ShapeLayer {
 /** True for a puff of the Ogre's shuffle dust (kinds.ts, RING_SHUFFLE_DUST): listed on the ground under the marks (list). */
 function isShuffleDust(fx: { kind: string; look: string }): boolean {
   return fx.kind === 'ring' && fx.look === RING_SHUFFLE_DUST;
+}
+
+/** True for a kick of the Badger's hoof dust (kinds.ts, RING_HOOF_DUST): listed on the ground under the marks, with the shuffle dust (list). */
+function isHoofDust(fx: { kind: string; look: string }): boolean {
+  return fx.kind === 'ring' && fx.look === RING_HOOF_DUST;
 }
 
 /** An angle brought into the half turn each way, as the rules bring a turn (src/sim/boss/breaker-la1.ts, wrap). */

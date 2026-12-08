@@ -1,0 +1,136 @@
+KIT 105 (kit_builder). Written 11:20 AM MT, Dec 7, 2026 by the clock, of outputs kept as they came (/tmp/k105/red1.txt, red2.txt, kit_red.log, others_red.log). Working runs, not alone: the stills ran beside the second and third.
+
+=== 1. THE TRIM'S MEASURE MADE AGAIN DROPS THE CHEST'S RIBBON (not of this cut; cured by KEPT_UNDRAWN of pipeline/art/ui_kit.trim.mjs) ===
+KIT 105, before the cure, 10:49 AM MT, Dec 7, 2026. `node pipeline/art/ui_kit.trim.mjs` on the tree with the name plate cut in (main c1274b26 under it) wrote assets-src/ui-kit/trim/asked.json with 53 rows where 54 stood: the row kit/section.strip.iron.webp was dropped (no layout of main c1274b26 draws that file any more: MEASURED by drawsOf, draws.get('kit/section.strip.iron.webp') undefined; the chest's ribbons are all the tall one), trim/make.py then deleted trim/section.strip.iron.webp, and:
+
+$ python3 assets-src/ui-kit/tall/make.py --check
+    base = trim[row['of']]
+           ~~~~^^^^^^^^^^^
+KeyError: 'kit/section.strip.iron.webp'
+
+=== 2. THE PART EDGES BEFORE THE HELPER'S OWN SCRIPT WROTE THE ROW (cured by python3 tests/ui/fit/part-edges.py, no hand in it) ===
+KIT 105, before the row is written, 10:52 AM MT, Dec 7, 2026: python3 tests/ui/fit/part-edges.py --check on the tree with the plate cut in
+part-edges: src/ui/part-edges.json is not what the pictures give; run tests/ui/fit/part-edges.py
+exit 1
+
+=== 3. MY TWO TESTS, npx vitest run tests/world/kit on the tree with the cut and before their cure (38 files: 2 failed, 36 passed; 303 tests: 2 failed, 285 passed, 16 expected fail; 748.85 s) ===
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.face_inset.test.ts > the flat face of a plate up and down, the word face_inset (KIT 65) > asks the tall name plate of a boss as well, and at one width its flat face is higher than the short plate's
+AssertionError: expected 0.0619126589275843 to be greater than 0.10969637610186092
+ ❯ tests/world/kit/ui_kit.face_inset.test.ts:162:36
+    160|       return (row.size[1] - top - bottom) / row.size[0];
+    161|     };
+    162|     expect(share(TALL_NAME_PLATE)).toBeGreaterThan(share(NAME_PLATE));
+       |                                    ^
+    163|   });
+    164|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/world/kit/ui_kit.test.ts > the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause > lays a piece made from a kept take under the name it is bound to, and traces it to the take, the tool's file as it came
+AssertionError: expected [ 'art.defeat.knight', …(47) ] to deeply equal [ 'art.defeat.knight', …(46) ]
+
+- Expected
++ Received
+
+@@ -32,10 +32,11 @@
+    "picture.mount_ninth",
+    "picture.mount_sabre_cat",
+    "picture.mount_war_bear",
+    "picture.mount_war_wolf",
+    "picture.mount_wingless_drake",
++   "plate.boss_name",
+    "plate.boss_name.tall",
+    "portrait.knight",
+    "portrait.mount_aurochs",
+    "portrait.mount_destrier",
+    "portrait.mount_giant_boar",
+
+ ❯ tests/world/kit/ui_kit.test.ts:570:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 36 passed (38)
+      Tests  2 failed | 285 passed | 16 expected fail (303)
+   Start at  17:53:12
+   Duration  748.85s (tests 76%, import 22%, transform 1%)
+
+
+=== 4. THE THIRD SCREENS HELPER'S TEST tests/ui/boss-name-wide.test.ts, NOT CURED BY ME (his table src/ui/name-plates.json and his test; 21 files of the first list: 1 failed, 19 passed, 1 skipped) ===
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/ui/boss-name-wide.test.ts > a boss's name and its plate: the plate runs with the name, and a name too wide for the bar stands on two lines > the table of the clear room is the carry's: by window the least room a carried plate of one line keeps between its sample's end and its inner rim, and every such plate is the rule's width to half a unit
+AssertionError: expected { computer: 11.7, ipad: 8.5, …(2) } to deeply equal { computer: 22.6, ipad: 16, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "computer": 22.6,
+-   "ipad": 16,
+-   "sideways_phone": 13.7,
+-   "upright_phone": 13.7,
++   "computer": 11.7,
++   "ipad": 8.5,
++   "sideways_phone": 8.5,
++   "upright_phone": 8.5,
+  }
+
+ ❯ tests/ui/boss-name-wide.test.ts:207:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/ui/boss-name-wide.test.ts > a boss's name and its plate: the plate runs with the name, and a name too wide for the bar stands on two lines > a wider name stands on two lines on a plate as wide as the bar and one line higher, on every window
+AssertionError: expected 1 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 1
+
+ ❯ tests/ui/boss-name-wide.test.ts:231:51
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 19 passed | 1 skipped (21)
+      Tests  2 failed | 264 passed | 3 skipped (269)
+   Start at  18:08:53
+   Duration  82.29s (tests 84%, transform 8%, import 7%)
+
+
+=== 5. MY OWN NEW TEST AGAINST MY OWN RULE, in the run alone on 364a5ab2 (npx vitest run tests/world/kit: 39 files, 1 failed, 38 passed; 309 tests: 1 failed, 292 passed, 16 expected fail; 663.91 s): the test of KEPT_UNDRAWN composed every layout (98.6 s beside the folder's files) under a limit of its own; cured by making it a test that reads files, the measure held by the trim's --check ===
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.test.ts > the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause > every suite of the kit's other test files names the same limit, and no test of them one of its own
+AssertionError: ui_kit.lit.test.ts: describe('a trimmed picture that no layout draws and another picture of the kit is made of keeps its row (KEPT_UNDRAWN, KIT 105)', { timeout: MEASURES_MS }, () => {: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/world/kit/ui_kit.test.ts:862:103
+    860|       const suites = text.split('\n').filter((l) => /^\s*describe(\.\w…
+    861|       expect(suites.length, name).toBeGreaterThan(0);
+    862|       for (const l of suites) expect(l.endsWith(', { timeout: READS_MS…
+       |                                                                                                       ^
+    863|       // a test outside every suite would stand on the runner's limit
+    864|       expect(text.split('\n').filter((l) => /^(it|test)(\.\w+)?\(/.tes…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 38 passed (39)
+      Tests  1 failed | 292 passed | 16 expected fail (309)
+   Start at  18:49:15
+   Duration  663.91s (tests 81%, import 19%)
+
+exit 1
