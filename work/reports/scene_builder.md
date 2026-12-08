@@ -4,6 +4,152 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE SCENE LISTS A FIGHT'S NEUTRAL GROUNDS, O1835 (the lead's order of Dec 8, 10:53 AM MT, point 4; written Dec 8, 11:26 AM MT by my clock)
+
+THE HAND-IN: 221b211eace55c62f104df79194896195c8b85ad on scene-dead (pushed as agent/scene-dead), ONE sha over
+0d794b8e. Under it e84bc2ea (RED). The commit over it holds this file alone.
+- e84bc2ea, RED: tests/scenes/level/fight-grounds.test.ts, new, 2 clauses, both red by their own assertion.
+- 221b211e: src/scenes/level/model.ts, the reader (fightGrounds) and its one call; the test rides on until a
+  crossed seam is gone and asks that the named painter is handed the item once.
+
+WHAT IT HOLDS: for each ground of the fight (the contract's groundsOf(fight), read only, nothing written), in the
+fight's order, ONE warning whose look is the ground's kind ('seam' the first): id the ground's; shape the word of
+its geometry (circle x, y, size; capsule x, y and x2, y2 its two ends in the rules' order, size its radius,
+nought a line; ring size the outer radius, size2 the inner; sector as the ring with angle its way and arc its
+half angle); since, until, state and stateSince the ground's own in ticks of the rules; value its side (1 or -1,
+0 where none is told); of flags Reduce motion's bit alone; no form, no t. Gone in the list of the step its owner
+takes it out.
+LISTED ONLY WHERE A PAINTER IS NAMED FOR THE LOOK BY A LINE OF ITS OWN (as the facing mark is asked). The marks'
+catch-all for a warning answers an unknown look with a plain circle, and that would be a stand-in look. So on
+this tree nothing is listed: no painter has a line for 'seam'.
+
+MEASURED (11:11 to 11:25 AM MT):
+- RED first on e84bc2ea: 2 of 2 red by their own assertion ("LA2.2 Breaker, seed 20261202, tick 864, alpha 0:
+  one item a ground: expected +0 to be 1"). On 221b211e: 2 pass.
+- The real ride (every real module, the bed's rider, kept alive, the clock put one tick before the Breaker's
+  fight of land 2), a painter named for the look by the test's hand: 180 ticks with the seam, 540 items listed
+  at three alphas, each field equal to the ground's own, its first state and 'crossed' both seen; 1,592 ticks
+  without a ground and none listed. With the marks' painters as they stand and no line for the look: 0 listed.
+- By the test's hand: a circle, a ring and a sector at once in the fight's order; Reduce motion on and off; a
+  look no painter answers left out; each gone at once when taken out.
+- BITES, two edits put back: without the own-line guard "no painter of the look, no item: expected 180 to be
+  +0"; without the side in value "its side: expected +0 to be -1".
+- tsc 0. My list with the weapons' status_row test beside it: 263 files passed; 1,941 passed, 5 expected fail,
+  3 skipped; 694 s.
+- src/data/MANIFEST.json does not move over main c367cc51. No ride stored; no file under replays moves.
+
+PICKS, each with its undo:
+- The grounds are listed with the Fox's trail, the first things over the floor and under every danger mark.
+  Undo: move the one line of the call in list().
+- No item where no painter has a line of its own for the look. Undo: drop the one guard in fightGrounds; the
+  marks' catch-all then paints a plain circle.
+- value carries the side. Undo: one line.
+
+NOT MEASURED / NOT DONE:
+- The order clause has no bite against one move: with the call laid after the wall marks the test stayed green.
+  The place in the list is STATED by the code, not held by the test.
+- No stored ride and no judged view moves: STATED by the code (nothing is listed on this tree); MEASURED so far
+  as my list holds them, all green.
+- No cut at a map's wall or at the ring's fence; the seam is locked on clear floor by its card.
+- The painting is the marks painter's, by the lead's order. His door: a line of his own for the look, as the
+  facing blade has (register('warning', 'seam', ...) or a row in MARK_ROWS). From that step the seam is listed.
+
+
+## NO STATUS ROW UNDER THE REVIVE PROMPT (the lead's ruling and order of Dec 8, 10:53 AM MT; written Dec 8, 11:10 AM MT by my clock)
+
+THE HAND-IN: 4d4e6ea10e575efa7d3cd1a0ee37d57f5968036b on scene-dead (pushed as agent/scene-dead), ONE sha over
+c2ad9ebf. Under it 454b5baa (RED). The commit over it holds this file alone.
+- 454b5baa, RED: tests/scenes/level/no-status-row-under-revive.test.ts, new, 4 clauses, 2 red by their own
+  assertion and its 2 controls green; tests/scenes/level/status-row.test.ts, the one clause that held my pick of
+  9:42 AM turned to the ruling, red.
+- 4d4e6ea1: src/scenes/level/model.ts, one line and its comment: the word that hides the health marks under the
+  Revive prompt (barsHidden) ends the rows' loop too.
+
+WHAT IT HOLDS: while the rules' overlay is of the kind revive no row of status marks is listed, for a plain foe
+or for a body with a health mark, from the prompt's first picture on (no tick between). At the step it closes
+every row is listed again as it stood the step before the prompt: the same foot over its body, the row of a body
+with a health mark over its mark. Under a Level up hand and under a chest the rows stay. Nothing else of the
+list moves. MY PICK OF 9:42 AM FALLS (the row over the body's own top under the prompt); my other picks of that
+hand-in stand.
+
+MEASURED (10:55 to 11:10 AM MT):
+- RED first on 454b5baa: 3 red by their own assertion ("no row on the prompt's first picture: expected [ 1, 3 ]
+  to deeply equal []"), 14 green beside them in the two files. On 4d4e6ea1 the two files and
+  no-bar-under-revive.test.ts: 22 pass.
+- The three steps, in every window of the plan (PHASE_1_WINDOWS): a row the step before; none on the prompt's
+  first picture and at each of three steps under it; at the step it closes each row's foot over its body, its
+  place and its value equal to the step before, number for number.
+- tsc 0. My list with the weapons' status_row test beside it: 262 files passed; 1,939 passed, 5 expected fail,
+  3 skipped; 702 s.
+- src/data/MANIFEST.json does not move over main c367cc51. No ride stored.
+
+NO STORED RIDE AND NO JUDGED VIEW MOVES (STATED by the code: no painter of the game answers a row's look on this
+tree, so no row is listed in any of them; MEASURED so far as my list holds them, all green).
+
+NOT MEASURED: the three steps on a real ride with the marks' painter's pictures (his, on a throwaway union, by
+the lead's word). The test lays the prompt by its own hand on the demo state, as no-bar-under-revive.test.ts does.
+
+THE CLAUSE FOR src/contracts/world.ts, at `value`, the contract builder's to lay (sent to him and to the lead):
+the sentence's end "it is listed after every health mark and only where a painter answers the look." becomes
+"it is listed after every health mark and only where a painter answers the look, and none is listed while the
+Revive prompt is up (the rules' overlay of the kind `revive`; the lead's ruling of Dec 8, 2026, 10:53 AM MT)."
+
+THE LEAD'S QUESTION (5), where the health marks and the rows stand against the gems and the pickups: in my list
+every gem, coin, pickup and chest lies BEFORE every body, so under every body, every body's status mark, every
+health mark and every row. MEASURED on the demo state's list with a row on every body (141 items): gems at the
+places 17 to 19, coins 20 to 22, pickups 23 to 26, chests 27 to 30, bodies from 31, health marks 91 to 94, rows
+95 to 128, the rider 129. STATED by the code: the view lays the list in its order and sorts nothing. By which
+word: the contract's order of the kinds (src/contracts/world.ts, WorldKind: "in the order of their layers from
+the ground up", gem, coin, pickup, chest before enemy); no ruling moved them. What IS listed over every enemy and
+its marks, under the knight: the ring of a take, a gem's and a pickup's (the lead's ruling of Dec 4, 2:15 AM MT).
+So a whole gem over a status mark is not by my list's order. His sheet of tick 5799 is not looked at by me:
+whether he saw a take's ring, or a gem in a painter's layer, is UNKNOWN.
+
+## O1734'S SIXTH SCREEN, THE DOOR FOR THE LOST-CONTROLLER PROMPT: setFieldHalted (the lead's order of Dec 8, 10:09 AM MT; written Dec 8, 10:43 AM MT by my clock)
+
+THE HAND-IN: 00a7628488c9480acd3fb8a60f9ce1898a1d3dd9 on scene-dead (pushed as agent/scene-dead), ONE sha over
+78457b6d. Under it 20bb5de6 (RED). The commit over it holds this file alone.
+- 20bb5de6, RED: tests/scenes/level/numbers-halted.test.ts, new, 5 clauses, each red by its own assertion (the
+  scene had no door; the test asked it of a scene that had none).
+- 00a76284: src/scenes/level/model.ts, src/scenes/level/view.ts (the door and its reader); the test calls the
+  door outright.
+
+THE DOOR: LevelView.setFieldHalted(on: boolean), which hands the word to SceneModel.setFieldHalted. Its reader:
+fieldHalted(), on both. True at the step a screen of the app's own opens that halts the field, false at the step
+it closes. The state is neither read nor written.
+- At the call with true every number of the field is gone, in a picture asked at once with no tick (the app
+  takes no step of the rules under its prompt).
+- While it stands a step's own hits list no number.
+- Nothing comes back when the field goes on; a new number runs whole.
+- Every other mark runs its own length, and every item that is no number is the same as on a scene never told.
+- The same word told twice changes nothing; false told to a scene never told changes nothing.
+
+MEASURED (10:23 to 10:43 AM MT):
+- RED first: 5 of 5 failed by their own assertion on 20bb5de6; 5 pass on 00a76284.
+- THE BITE, by two edits put back: without the drop at the call, "nothing comes back" is red (a number listed
+  at once when the field goes on, no tick between); without the door's word in tick, "a step's own hits" is red.
+- tsc 0. My list with the weapons' status_row test beside it: 261 files passed; 1,935 passed, 5 expected fail,
+  3 skipped; 691 s.
+- src/data/MANIFEST.json does not move over main c367cc51. No ride stored.
+
+NO PICTURE, NO JUDGED VIEW AND NO STORED RIDE MOVES: nothing calls the door yet, and untold it is false
+(STATED by the code; MEASURED so far as my list holds them, all green).
+
+PICK, with its undo in the code: the word stands through reset(), as the app's other words do (setSinceEnd). No
+line names a new run begun under the prompt. Undo: reset() puts it down, one line.
+
+NOT MEASURED:
+- Whether a number stands under the lost-controller prompt today: the apps builder's failing test on the flow is
+  that proof, by the lead's order. No ride of the app was run by me.
+- The door on a real ride: the test is on the scene's demo state, as ordered.
+
+THE ONE SENTENCE TO THE APPS BUILDER (mailed with this hand-in): "The door is LevelView.setFieldHalted(on: boolean)
+(src/scenes/level/view.ts; its reader fieldHalted()): call it with true at the step RunUi.controllerLost goes
+up over live play and with false at the step it goes down; it stands through reset(), so a run begun anew
+needs your false."
+
+WHAT IS LEFT OF O1734: the app's one call, the apps builder's, in a later sha of his.
+
 ## O443, A LOOK AND NO BUILD: THE HOUND'S WIND-UP, THE CAPTAIN'S RALLY AND HEAVY CLEAVE ON TODAY'S TREE (the lead's yes of Dec 8, 10:09 AM MT; written Dec 8, 10:21 AM MT by my clock)
 
 ON e74a2ea8 (the tree of 408eda52; no file of the game moved). This commit holds this file alone.
