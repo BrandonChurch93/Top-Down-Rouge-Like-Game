@@ -111,7 +111,7 @@ describe('Standing Stone: wired (LA7-gloaming-glade.md l.52)', () => {
     expect(sign?.name).toBe('Standing Stone');
     expect(sign?.key).toBe(STANDING_STONE_KEY);
     const f = boggart();
-    expect(s(f).solid).toBe(-1);
+    expect(s(f).solid).toBeUndefined();
     expect(barriers(f)).toHaveLength(0);
   });
 
@@ -174,7 +174,7 @@ describe('Standing Stone: the stone the Smash plants (l.48, l.53)', () => {
     smashLocked(f);
     untilPhase(f, 'strike', 'smash');
     expect(barriers(f)).toHaveLength(0);
-    expect(s(f).solid).toBe(-1);
+    expect(s(f).solid).toBeUndefined();
     expect(glints(f)).toEqual([]);
   });
 
@@ -196,7 +196,7 @@ describe('Standing Stone: the stone the Smash plants (l.48, l.53)', () => {
     expect([...seen]).toEqual(['strike/smash', 'recovery/smash', 'rest/smash', 'tell/quake', 'strike/quake', 'recovery/quake', 'opening/quake']);
     // The new loop begins with the stone in its hand.
     expect(barriers(f)).toHaveLength(0);
-    expect(s(f).solid).toBe(-1);
+    expect(s(f).solid).toBeUndefined();
     // And the next Smash plants it anew.
     untilPhase(f, 'strike', 'smash');
     expect(barriers(f)).toHaveLength(1);
@@ -211,7 +211,7 @@ describe('Standing Stone: the stone the Smash plants (l.48, l.53)', () => {
     // No Smash in the loop's second place (the test takes it off the floor): the Quake plants nothing.
     untilPhase(f, 'strike', 'smash');
     f.state.field.barriers = [];
-    s(f).solid = -1;
+    delete s(f).solid;
     untilPhase(f, 'recovery', 'quake');
     expect(barriers(f)).toHaveLength(0);
   });
@@ -252,7 +252,7 @@ describe('Standing Stone: the stone the Smash plants (l.48, l.53)', () => {
     expect(barriers(f)).toHaveLength(1);
     expect(hit(f, bossBody(f).hp * 2).killed).toBe(true);
     expect(barriers(f)).toHaveLength(0);
-    expect(s(f).solid).toBe(-1);
+    expect(s(f).solid).toBeUndefined();
   });
 });
 
@@ -351,7 +351,7 @@ describe('Standing Stone: the Twin Charge of the stronger form (l.50)', () => {
     const st = stone(f).shape;
     if (!withStone) {
       f.state.field.barriers = [];
-      s(f).solid = -1;
+      delete s(f).solid;
     }
     lock(f, 'quake', 'twin', { x: ring.x - ring.r / 2, y: st.y }, { x: st.x + half(f) + f.data.number('boss_safe_gap_L'), y: st.y });
   }
@@ -866,7 +866,7 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     const ring = f.state.boss!.ring!;
     const st = planted(f);
     f.state.field.barriers = [];
-    s(f).solid = -1;
+    delete s(f).solid;
     quake(f, { x: ring.x, y: ring.y }, behind(st, ring, halfL(f)));
     wholeBand(f);
   });
@@ -1017,7 +1017,7 @@ describe('Standing Stone: the tantrum (l.54, l.55, l.57)', () => {
     expect(barriers(f)).toHaveLength(1);
     until(f, () => own(f).loop === 1, 'the next loop');
     expect(barriers(f)).toHaveLength(0);
-    expect(s(f)).toEqual({ armed: false, x: s(f).x, y: s(f).y, solid: -1, lee: null, mark: -1, passed: false, tantrum: false });
+    expect(s(f)).toEqual({ armed: false, x: s(f).x, y: s(f).y, lee: null, mark: -1, passed: false, tantrum: false });
   });
 
   it('a knight outside the strip as the band passes: no tantrum, and the opening follows the recovery', () => {
@@ -1137,7 +1137,7 @@ describe('Standing Stone: a Rise again in a Quake with a strip (ENEMIES-bosses.m
 
   /** What the signature holds with no stone, no strip and no tantrum owed: the place of the last stone is kept, read by nothing. */
   function bare(f: BossFixture) {
-    return { armed: false, x: s(f).x, y: s(f).y, solid: -1, lee: null, mark: -1, passed: false, tantrum: false };
+    return { armed: false, x: s(f).x, y: s(f).y, lee: null, mark: -1, passed: false, tantrum: false };
   }
 
   /**

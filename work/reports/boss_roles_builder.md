@@ -146,6 +146,111 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: THE SIGN OF A BARRIER'S ID: in five signatures none is no number; five tests on the REAL field, red first (the lead's order of Dec 7, 2026, 1:43 PM MT, his words of 1:47 and 2:13 PM; written 3:32 PM MT)
+
+Branch `agent/boss-sign`, over the landed main `d84a114ef638213131950148c2f37b699f84ab89` (round T57).
+Commits: `5a37e9ad` the RED (the new test alone, over `e12425d6`), `276ed3db` the cure,
+`a6fd265066bb332c71a4b85d9213a3063af254ac` main merged under (no conflict; main differs from `e12425d6` by
+`work/PICKS.md` alone, READ by `git diff --name-status`), then this report alone. Nothing of J2's other work
+(agent/boss-2) is under it. `src/data/MANIFEST.json` not moved.
+
+**The fault (the contract builder's finding).** The real field's barrier ids fall from minus one
+(`src/sim/field/barriers.ts`, `nextId`); the stub of the boss tests counted up from one. Five signatures
+held minus one for "none" and read the sign (`solid >= 0`, `solid < 0`), so on the real field every such read
+said none.
+
+**The red, MEASURED on `5a37e9ad`, the file alone, 1:57:00 to 1:57:08 PM: 1 file failed, 5 of 5 tests failed.**
+`tests/sim/boss/barrier-id-real-field.test.ts`: the real loop, `buildModules()` and no stub, the bed's kiter
+kept alive, the boss felled through `BossModule.damage`; the fights found in the data by role and land; seed
+`BED_SEEDS[0]`; the file's limit `REAL_RIDE_MS` = 240,000 ms.
+
+| Signature (level) | What a player saw before (the red's own print) | After the cure (MEASURED, the same file) |
+| --- | --- | --- |
+| LA3 Bellside Sinkhole (LA3.3) | the disk -1 stood at the end of the step the Colossus was felled in | 0 stand |
+| LA7 Standing Stone (LA7.2) | three stones stood at once (-1, -2, -3), all three after its death | three planted, the most at once 1, 0 after its death |
+| LA8 Loose Drum (LA8.3) | the knight rode into the drum's side and none rolled; seven lay in the ride | the drum -1 rolled on the knight's push; a lying drum is off at the Titan's death |
+| LA2 Thorn Stakes (LA2.1) | the two stakes stood at the end of the step the Huntmistress was felled in | 0 stand |
+| LA4 Sun-Mirror Flank (LA4.3) | no shot was bent on a mirror in the whole ride | a shot bent (STATED: 46 in a whole ride of 1:56 PM, before the test was made to stop at the first); 0 mirrors after his death |
+
+**The cure (`276ed3db`).** `solid?: number`, the key absent with none, as `skylord.ts` holds it; the state
+stays plain data. `breaker-la3.ts` (the type, `none()`, the raise, `over`); `breaker-la7.ts` (the type,
+`none()`, `hauled`, the planting, the tell, the lee's shelter, the solids told to the frame);
+`breaker-la8.ts` (`Drum.solid`, the push lowers by the barrier's own id, `struck` no longer reads the id's
+sign, the lying drums told, `over`); `marksman-la2.ts` (`Stake.solid`, the sprouts, the raise, the end);
+`marksman-la4.ts` (`Mirror.solid`, the raise, `bent`, the end).
+
+**Boss tests turned** (each off the stub's sign or the minus one for none and on to "no number"; no check
+taken away): `breaker-la7.test.ts` nine lines (four `toBe(-1)` to `toBeUndefined()`, three `solid = -1` to
+`delete`, two bags without the key); `breaker-la8.test.ts` four (one `toBe(-1)`, two pushed drums without the
+key, one `toBeGreaterThanOrEqual(0)` to `toBeDefined()`); `marksman-la4.test.ts` two (l.211 `id >= 0` to
+`id !== undefined`; the mirrors after his end hold no key); `marksman-la2.test.ts` one (the stakes after her
+end hold no key).
+
+**Other reads of a sign, or of minus one as none, in `src/sim/boss` (READ; named, NOT cured: not of the five).**
+- `bombardier-la5.ts` l.176 holds `-1` where the field has no `raise`, and l.208 lowers every spike's id
+  unread. The real field always answers a number, so the minus one is never held there. PICK of mine if
+  asked: the absent key, as the five.
+- `lords/frame.ts` l.903 `BODY_AS_SOLID = -1`, with the comment "a prop's is 0 or more": the same number as
+  the real field's first barrier. READ: nothing in the file reads that id back (the name stands on two lines).
+- `index.ts` (J's; he said it to me at 2:04 PM and cures it on his branch): `own.roundOf` holds `-1` for
+  none and is compared with a solid's id; `BODY_AS_SOLID`, `RAISED_AS_SOLID`, `KNIGHT_AS_SOLID` are -1, -2, -3
+  (l.958 to l.965).
+- SOUND by my read: every other `-1` for none and `< 0` read of the folder is of a hazard's id or an enemy's
+  id (both count up from 1, `src/sim/contract/state.ts` l.349), of a tick, of a loop or of an index:
+  `breaker-la7.ts` `mark`, `breaker-la8.ts` `brokeAt`, `marksman-la4.ts` `offered`, `bombardier.ts` `roll.id`,
+  `bombardier-la8.ts` `haul.id`, `warlord.ts` `standard` and `clapper`, `lords/frame.ts` `reserved`,
+  `skylord.ts` l.345 (a block's own number) and its `hazard`, `preview`, `stop`, `secondStop`.
+
+**MEASURED on `a6fd2650` (this report's parent; the report adds this file alone), each alone, niced 15, one
+after another in one chain, nothing beside it on the machine; I polled the logs and wrote nothing.**
+
+| What | From, to (PM MT, Dec 7) | Result |
+| --- | --- | --- |
+| `npx tsc --noEmit -p .` | 2:21:48 to 2:22:02 | exit 0 |
+| `npx vitest run tests/sim/boss` | 2:22:02 to 2:31:42 | exit 0; 295 files: 290 passed, 5 skipped; 4,891 tests passed, 40 skipped, 12 todo |
+| the quick list (contract, integration, loop, sound, engine-math, no-clock, bots/replays, rider/walls-clip) | 2:31:42 to 2:53:21 | exit 0; 205 files passed; 1,954 passed, 37 skipped, 4 todo |
+| `npx vitest run tests/sim/enemies` | 2:53:21 to 2:57:40 | exit 0; 185 files passed; 5,634 passed, 1 skipped, 1 todo |
+| `npm run build` | 2:57:40 to 2:58:11 | exit 0; 996 files, 158,165,881 B |
+| `node tools/replay.mjs` on this tree | 2:58:11 to 3:14:07 | exit 0: 17 of 17 stored rides equal at every checkpoint and at the end |
+| the same on main `d84a114e`, detached | 3:14:07 to 3:30:15 | exit 0: 17 of 17 |
+
+**The stored rides: none moves.** The pair, ride by ride, by the end hash: 17 of 17 the same on the cure's
+tree and on main, and each equal to its stored recording. By what I know it: no stored ride reaches a fight
+of the five signatures (READ of `src/data/levels.json`: the fights of LA1.1, LA1.5 and LA1.10 are of land 1, whose Breaker has
+none of the five; LA7.5 holds a Marksman, a Runner and a Bombardier, no Breaker, and the Marksman of land 7
+is not of the five), and MEASURED by the two runs above.
+The boss builder's note 1 (a ride that reaches such a fight moves at its bossWarning by the dropped key)
+stands for any ride recorded later on those lands; none is stored today. No ride was stored by me; the
+capture builder was not told, since none moves.
+
+**The other half.** The contract builder's stub (ids falling from minus one): his scratch join of his
+`7b1eaa90` (main `d84a114e` under it) and my `276ed3db`, MEASURED by him 2:20:42 to 2:30:54 PM:
+`tests/sim/boss` with his `barrier-id-sign.test.ts`, 291 files passed, 5 skipped, 4,893 tests passed; his half
+alone turns nine boss files red by the sign (92 tests), all green with mine. My own scratch (his `stubs.ts`
+of `90209d80` laid uncommitted over the cure, taken off again), the 13 files of his first red list and my new
+one, 1:59:16 to 1:59:44 PM: 14 files, 286 tests passed. The boss builder read the diff `276ed3db` and said
+YES at 2:04 PM (read, not run).
+
+**Thrown away or cut off, named.** The first chain, on `276ed3db` over `e12425d6`: tsc 2:00:32 to 2:00:45 PM
+exit 0; the folder 2:00:45 to 2:10:32 PM, 295 files (290 passed, 5 skipped), 4,891 passed, 40 skipped, 12
+todo; the quick list begun 2:10:32 PM and stopped by me at 2:19:36 PM, unfinished, when main landed: measured
+anew above.
+
+**PICKS.** None new of the game. Of the tests: a boss is felled by one hit through the boss module's own
+door, of twice its health; the knight is kept alive; the drum is pushed by a steering of the test's own
+(to its roll line, then straight into its side).
+
+**NOT DONE.** A Rise again of the Huntmistress with her stakes standing, and of the Colossus with the disk,
+on the real field (the stub tests hold both). The
+drum's break on the Titan and its stagger on the real field. The strong forms.
+
+**NOT RUN.** The whole `npm test`, `npm run verify`, `npm run bots`, the replay twice or at all rates, the
+folders outside the lists above.
+
+**Slips.** My two mails of "2:01 PM" (to the contract builder and to J) were stamped from a clock read at
+2:00:32 PM, a minute ahead. Disk: 1,218 MB free at the chain's end with the build's `dist` standing; I took
+`dist` off (ignored by git): 1,371 MB free.
+
 ## J2: O297, THE WRITER'S PART: the Warlord writes `Enemy.goTo`, `Enemy.harmlessUntil` and `Enemy.pausedUntil` on its guards; a sent guard is held at its next step (the lead's words of Dec 7, 2026, 1:13 and 1:23 AM MT; written written 2:53 AM MT)
 
 Signed J2. ONE sha for the round after the movers round (T56). It stands over the seat's `0c9cf86c93cd319b3c2eae414397e31423ddc764`
