@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { SHOWN_STATUSES, STEER_GRID, makeFixture, stubModules, viewOf } from '../../../src/sim/contract/index';
 import { buildModules } from '../../../src/sim/index';
 import { statusMarkSizeL, statusRowOf } from '../../../src/world/marks/status';
-import { CHASE_CASTS, STATUS_CHASE, chaseChanges, chaseEased, chaseMarkBoxes, chaseMeasure, chaseModules, chaseMoves, chaseRows, chaseRun, chaseShares, chaseShown, chaseSteer, layStatusChase, type ChaseRow, type ChaseStep } from '../../../src/world/marks/dev/status-chase';
+import { CHASE_CASTS, STATUS_CHASE, chaseChanges, chaseEased, chaseMarkBoxes, chaseMeasure, chaseModules, chaseMoves, chaseRowMoves, chaseRows, chaseRun, chaseShares, chaseShown, chaseSteer, layStatusChase, type ChaseRow, type ChaseStep } from '../../../src/world/marks/dev/status-chase';
 import { statusHuddles, type HuddleRow } from '../../../src/world/marks/dev/status-huddle';
 import { READ_LIMIT_MS, RIDE_LIMIT_MS } from './limits';
 
@@ -245,6 +245,37 @@ describe('dev: the chase for a film of the rows in motion (MARKS 164)', () => {
     expect(chaseMoves([row([1], 0, 0)], [row([1], 0, 0), row([9], 50, 50)], 1)).toEqual({ most: 0, id: -1, hops: 0, rows: 1 });
   });
 
+  it('a DRAWN row\'s move in one step: of each row, from where the row of its bearer stood the step before; and the rows LOST: a row whose bearer still shows a word and bears no row after (it is gone from over its body at once)', () => {
+    const before = [row([1], 0, 0), row([2], 5, 0), row([3], 10, 0)];
+    const after = [row([1, 2], 3, 4), row([3], 10.5, 0)];
+    // The joined row is body 2's (the helper's bearer is the last): from (5, 0) to (3, 4), the root of 20. Body 1's row is lost.
+    const m = chaseRowMoves(before, after, 1);
+    expect(m.most).toBeCloseTo(Math.sqrt(20), 9);
+    expect(m.id).toBe(2);
+    expect(m.hops).toBe(1);
+    expect(m.rows).toBe(2);
+    expect(m.lost).toBe(1);
+    // A parting: both rows come from where the joined row stood; none is lost.
+    const parted = chaseRowMoves(after, before, 1);
+    expect(parted.rows).toBe(3);
+    expect(parted.lost).toBe(0);
+    expect(parted.most).toBeCloseTo(5, 9);
+    expect(parted.id).toBe(1);
+    // The window's own move is taken from each; a row whose bearer bore none before is not counted, nor is one lost whose body shows no word any more.
+    expect(chaseRowMoves(before, after, 1, { x: -2, y: 4 }).most).toBeCloseTo(0.5 + 2, 9);
+    expect(chaseRowMoves([row([1], 0, 0)], [row([9], 50, 50)], 1)).toEqual({ most: 0, id: -1, hops: 0, rows: 0, lost: 0 });
+    // The least cure moves no drawn row farther than its length, where the body's words may go farther (chaseMoves).
+    const eased = chaseEased(before, after, 1);
+    expect(chaseRowMoves(before, eased, 0).most).toBeLessThanOrEqual(1 + 1e-9);
+    expect(chaseMoves(before, eased, 0).most).toBeGreaterThan(1);
+  });
+
+  it('the least cure is no hop of its own: its length a step is not over the length counted as a hop', () => {
+    expect(C.ease).toBeGreaterThan(0);
+    expect(C.ease).toBeLessThanOrEqual(C.hop);
+    expect(C.ease).toBe(C.hop);
+  });
+
   it('the least cure of a hop: a row goes from where its bearer\'s row stood the step before towards where it would stand, never farther than the length asked in one step; a row whose bearer bore none before stands where it would', () => {
     const before = [row([1], 0, 0), row([2], 5, 0)];
     const target = [row([1, 2], 3, 4), row([3], 10, 0)];
@@ -336,6 +367,9 @@ describe('dev: the chase for a film of the rows in motion (MARKS 164)', () => {
     // A body's own greatest move: 1 over the ground; on the screen body 2 goes 2 against the window in a step.
     expect(m.body.ground).toBe(1);
     expect(m.body.screen).toBe(2);
+    // The drawn rows (by their bearers; the helper's bearer is the last id): at the join body 2's row from 39 to 20
+    // and body 1's is lost; at the parting body 1's from 20 to 3 and body 2's from 20 to 37.
+    expect(m.drawn).toEqual({ most: 19, step: 2, steps: 2, rows: 3, lost: 1 });
     expect(m.under).toEqual({ least: 0, most: 0, mean: 0 });
     expect(m.over).toEqual({ least: 0, most: 0, mean: 0 });
     expect(m.hidden).toEqual({ least: 0, most: 0, mean: 0 });

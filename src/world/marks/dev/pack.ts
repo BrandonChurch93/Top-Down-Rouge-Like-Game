@@ -41,7 +41,9 @@ import type { SweepWhich } from './sweep-lay';
 import { teethHanded, teethOver } from './teeth-hand';
 import { teethCardOf } from './teeth-lay';
 import { sparkOver, sparksHanded } from './spark-hand';
-import { statusHanded, statusOver } from './status-hand';
+import { shareOf } from '../../../scenes/level/model';
+import { statusDrawnAt, statusHanded, statusOver, statusRowsHanded, statusRowsLaid } from './status-hand';
+import { CHASE_CASTS, STATUS_CHASE, chaseChanges, chaseEased, chaseMeasure, chaseMoves, chaseRun, type ChaseBody, type ChaseMeasure, type ChaseRow, type ChaseStep } from './status-chase';
 import { STATUS_CLOSE, STATUS_LAY, STATUS_WALK, type CloseGroup, type CloseList } from './status-lay';
 import { STATUS_MARK, statusMarkSizeL } from '../status';
 import { pointAsked, statusSizeOnScreenL } from './window-point';
@@ -78,6 +80,61 @@ const land = await door.enter('LA1');
 /** How the cure's line is asked: with the mark's maker or as if nobody made it, and what is shown in its place. */
 interface LineAsk { maker?: boolean; show?: RimShow }
 
+/** The share the page draws a state with (scene.draw's, in `png`): where between its last place and its place a body stands in the picture. */
+const DRAWN = 0.5;
+/**
+ * The five status marks by hand (dev/status-hand.ts), as this ask says; `more` (MARKS 164, the chase): the
+ * same ask with the rows of a huddle as one row or not, with the size over a plain foe or the mark's own
+ * (null), or with no row at all (`none`).
+ */
+function handStatus(asked: Asked, state: State, more: { huddle?: boolean; foeSize?: Asked['foeSize'] | null; none?: boolean } = {}): void {
+  const size = more.foeSize === undefined ? asked.foeSize : more.foeSize ?? undefined;
+  statusOver(asked.lay === 'status' && more.none !== true ? state : null, asked.statusWay === 'shaded' ? 'shaded' : asked.statusWay === 'picture' ? 'picture' : 'built', asked.pips ?? null, asked.pipLook, asked.barChip, asked.barStrip ?? false, asked.barLow === true ? BAR_LOW : undefined, asked.barWay, asked.barOrder, asked.barWhole ?? false, asked.foeWay, more.huddle ?? asked.huddle === true, size);
+  // The rows of a huddle are reckoned from where the picture draws the bodies (status-hand.ts, statusDrawnAt).
+  statusDrawnAt(shareOf(state, DRAWN));
+}
+
+/**
+ * THE CHASE UNDER WAY (dev/status-chase.ts; MARKS 164): the ask it was loaded with, and every step of it so
+ * far as each way lays it, in pixels of the picture over the ground (a length in L times the pixels of one
+ * L at that step), for the film's measures. The ways: `now`, each body its own row; `joined`, the rows of a
+ * huddle as one row (the offer (b)); `eased`, that with the least cure of a hop; `small`, each body its own
+ * row at the chip's size where that is the lesser.
+ */
+const CHASE_WAYS = ['now', 'joined', 'eased', 'small'] as const;
+type ChaseWay = (typeof CHASE_WAYS)[number];
+let chased: { asked: Asked; steps: Record<ChaseWay, ChaseStep[]>; eased: ChaseRow[]; mark: number; small: number; scales: number[] } | null = null;
+/** The rows of the chase's state as a way lays them, in L, by code (status-hand.ts, statusRowsLaid); `eased` from the rows it laid the step before. */
+function chaseLaid(state: State, pointL: number): Record<ChaseWay, ChaseRow[]> {
+  const sink = { pointL };
+  const joined = statusRowsLaid(state, sink, true);
+  const size = joined[0]?.size ?? 0;
+  const eased = chased === null || chased.steps.eased.length === 0 ? joined : chaseEased(chased.eased, joined, size * STATUS_CHASE.ease);
+  return { now: statusRowsLaid(state, sink, false), joined, eased, small: statusRowsLaid(state, sink, false, 'chip') };
+}
+/** One step of the chase written down, after the scene saw it: drawn once for the boxes of the bodies' pictures (no card's work). */
+function chaseRecord(): void {
+  const run = chaseRun();
+  if (!chased || !run || shown !== run.state) throw new Error('No chase is loaded: call packDev.load with `chase` first');
+  const state = run.state;
+  scene.draw(state, DRAWN);
+  const cam = (scene as unknown as { model?: { camera?: { x: number; y: number; w: number; h: number } } }).model?.camera;
+  if (!cam || !(cam.w > 0) || !(cam.h > 0)) throw new Error('The chase: the scene says no camera of the picture drawn');
+  const k = Math.max(width / cam.w, height / cam.h);
+  const laid = chaseLaid(state, POINT / k);
+  chased.eased = laid.eased;
+  chased.scales.push(k);
+  chased.mark = (laid.now[0]?.size ?? 0) * k;
+  chased.small = (laid.small[0]?.size ?? 0) * k;
+  const a = shareOf(state, DRAWN);
+  const view = scene as unknown as { laidBox(id: number): { x0: number; y0: number; x1: number; y1: number } | null };
+  const bodies: ChaseBody[] = state.enemies.map((e) => {
+    const b = view.laidBox(e.id);
+    return { id: e.id, x: (e.prev.x + (e.pos.x - e.prev.x) * a) * k, y: (e.prev.y + (e.pos.y - e.prev.y) * a) * k, box: b ? { x0: b.x0 * k, y0: b.y0 * k, x1: b.x1 * k, y1: b.y1 * k } : null };
+  });
+  for (const way of CHASE_WAYS) chased.steps[way].push({ rows: laid[way].map((r) => ({ ...r, x: r.x * k, foot: r.foot * k, size: r.size * k })), bodies, view: { x: cam.x * k, y: cam.y * k } });
+}
+
 /**
  * `line`: the cure's sheet alone (dev/rim-over.ts): each danger mark's rim laid again over the bodies, the
  * pale edge alone or the rim whole; null or absent, the picture as the game draws it.
@@ -109,7 +166,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
   // The five status marks by hand (dev/status-hand.ts): asked of the lay `status` alone.
-  statusOver(asked.lay === 'status' ? state : null, asked.statusWay === 'shaded' ? 'shaded' : asked.statusWay === 'picture' ? 'picture' : 'built', asked.pips ?? null, asked.pipLook, asked.barChip, asked.barStrip ?? false, asked.barLow === true ? BAR_LOW : undefined, asked.barWay, asked.barOrder, asked.barWhole ?? false, asked.foeWay, asked.huddle === true, asked.foeSize);
+  handStatus(asked, state);
+  chased = null;
   // The snag's fade by hand (dev/snag-hand.ts): asked of the lay `snag` alone, with `fade`.
   // `wired`: nothing is handed; the scene lists the fade itself (below, after the state was shown).
   const snagWired = asked.lay === 'snag' && asked.wired === true && asked.fade !== undefined;
@@ -144,6 +202,11 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
     scene.tick(state, []);
   }
   shown = state;
+  if (asked.lay === 'status' && asked.chase !== undefined) {
+    // The chase's first step, written down as every later one is (chaseStep).
+    chased = { asked, steps: { now: [], joined: [], eased: [], small: [] }, eased: [], mark: 0, small: 0, scales: [] };
+    chaseRecord();
+  }
   const px = Math.max(width / v.w, height / v.h);
   return {
     land: asked.land, enemies: state.enemies.length, hazards: state.hazards.length,
@@ -364,6 +427,71 @@ const packDev = {
     if (!shown) throw new Error('Nothing is loaded: call packDev.load first');
     return shown.enemies.map((e) => ({ id: e.id, x: e.pos.x, y: e.pos.y }));
   },
+  /** Of the chase (dev/status-chase.ts; MARKS 164): its casts, how many hounds, its seconds, the rules' steps in a second, the least cure's share of a mark a step and the share over which a move is a hop, its steering and each cast's words and turns. */
+  statusChase(): { casts: readonly string[]; hounds: number; seconds: number; hz: number; ease: number; hop: number; steer: typeof STATUS_CHASE.steer; words: typeof STATUS_CHASE.casts; ways: readonly string[] } {
+    return { casts: CHASE_CASTS, hounds: STATUS_CHASE.hounds, seconds: STATUS_CHASE.seconds, hz: settingNumber('sim_step_hz'), ease: STATUS_CHASE.ease, hop: STATUS_CHASE.hop, steer: STATUS_CHASE.steer, words: STATUS_CHASE.casts, ways: CHASE_WAYS };
+  },
+  /**
+   * The chase last loaded, `n` steps of the rules' clock on: each step by the rules' own step (the knight's
+   * steering and the cast's words as the film has them), then the scene's tick with the step's events, as the
+   * game does a step; each is written down for the measures. Gives the state's tick.
+   */
+  chaseStep(n = 1): number {
+    const run = chaseRun();
+    if (!chased || !run || shown !== run.state) throw new Error('No chase is loaded: call packDev.load with `chase` first');
+    for (let i = 0; i < n; i++) {
+      scene.tick(run.state, run.step());
+      chaseRecord();
+    }
+    return run.state.clock.tick;
+  },
+  /**
+   * The chase's state shown a way from now on, with no step: `now`, `joined`, `eased`, `small` (CHASE_WAYS),
+   * or `bare`, no row. Gives the rows that way lays in this step, in pixels of the picture (x across, the
+   * foot down, a mark's size), each with its bodies' ids; a tool reads the picture against them.
+   */
+  chaseWay(way: string): { ids: readonly number[]; bearer: number; shown: readonly string[]; x: number; foot: number; size: number }[] {
+    const run = chaseRun();
+    if (!chased || !run || shown !== run.state) throw new Error('No chase is loaded: call packDev.load with `chase` first');
+    if (way === 'bare') { handStatus(chased.asked, run.state, { none: true }); return []; }
+    if (!(CHASE_WAYS as readonly string[]).includes(way)) throw new Error(`The chase has no way "${way}": the ways are ${CHASE_WAYS.join(', ')} and bare`);
+    handStatus(chased.asked, run.state, { huddle: way === 'joined', foeSize: way === 'small' ? 'chip' : null });
+    if (way === 'eased') statusRowsHanded(chased.eased);
+    const last = chased.steps[way as ChaseWay];
+    const step = last[last.length - 1]!;
+    return step.rows.map((r) => ({ ids: r.ids, bearer: r.bearer, shown: r.shown, x: width / 2 + r.x - step.view.x, foot: height / 2 + r.foot - step.view.y, size: r.size }));
+  },
+  /**
+   * The measures of the chase so far in a way (status-chase.ts, chaseMeasure), in pixels of the picture; a
+   * mark's size in them; and step by step: the rows laid, the joins and the partings, and the greatest move of
+   * a row on the screen; the least and the most pixels of one L over the steps; and the box of the screen the
+   * bodies' pictures and the rows reached (rows by a wide guess of their length). `cell`: the shares' grid in pixels.
+   */
+  chaseMeasured(way: string, cell = 1): { measure: ChaseMeasure; mark: number; scale: { least: number; most: number }; reach: { x0: number; y0: number; x1: number; y1: number }; series: { rows: number[]; joins: number[]; partings: number[]; move: number[] } } {
+    if (!chased) throw new Error('No chase is loaded: call packDev.load with `chase` first');
+    if (!(CHASE_WAYS as readonly string[]).includes(way)) throw new Error(`The chase has no way "${way}": the ways are ${CHASE_WAYS.join(', ')}`);
+    const steps = chased.steps[way as ChaseWay];
+    const mark = way === 'small' ? chased.small : chased.mark;
+    const picture = chased.asked.statusWay === 'picture';
+    const series = { rows: steps.map((s) => s.rows.length), joins: [0], partings: [0], move: [0] };
+    for (let i = 1; i < steps.length; i++) {
+      const was = steps[i - 1]!;
+      const now = steps[i]!;
+      const c = chaseChanges(was.rows, now.rows);
+      series.joins.push(c.joins);
+      series.partings.push(c.partings);
+      series.move.push(chaseMoves(was.rows, now.rows, mark * STATUS_CHASE.hop, { x: now.view.x - was.view.x, y: now.view.y - was.view.y }).most);
+    }
+    // Where on the screen the bodies' pictures and the rows reached over the steps (a film's cut holds it).
+    const reach = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+    for (const s of steps) {
+      const ox = width / 2 - s.view.x;
+      const oy = height / 2 - s.view.y;
+      for (const b of s.bodies) if (b.box) { reach.x0 = Math.min(reach.x0, b.box.x0 + ox); reach.y0 = Math.min(reach.y0, b.box.y0 + oy); reach.x1 = Math.max(reach.x1, b.box.x1 + ox); reach.y1 = Math.max(reach.y1, b.box.y1 + oy); }
+      for (const r of s.rows) { reach.x0 = Math.min(reach.x0, r.x + ox - 3 * r.size); reach.y0 = Math.min(reach.y0, r.foot + oy - 2 * r.size); reach.x1 = Math.max(reach.x1, r.x + ox + 3 * r.size); reach.y1 = Math.max(reach.y1, r.foot + oy + r.size); }
+    }
+    return { measure: chaseMeasure(steps, settingNumber('sim_step_hz'), mark * STATUS_CHASE.hop, cell, picture, chased.asked.pipLook), mark, scale: { least: Math.min(...chased.scales), most: Math.max(...chased.scales) }, reach, series };
+  },
   /** Nothing: what a call into the page costs by itself. */
   nothing(): number { return 0; },
   /** One picture, as a PNG data address: drawn and read in one call, before the browser lets the canvas go. */
@@ -373,6 +501,20 @@ const packDev = {
     stage.renderer.render(top);
     finish(stage);
     return canvas.toDataURL('image/png');
+  },
+  /** A cut of one picture (MARKS 164, a film's stills): drawn as `png` draws it, then the box asked alone, in device pixels, as a PNG data address. */
+  pngCut(x: number, y: number, w: number, h: number): string {
+    if (!shown) throw new Error('Nothing is loaded: call packDev.load first');
+    scene.draw(shown, DRAWN);
+    stage.renderer.render(top);
+    finish(stage);
+    const cut = document.createElement('canvas');
+    cut.width = w;
+    cut.height = h;
+    const pen = cut.getContext('2d');
+    if (!pen) throw new Error('The page got no pen for a cut');
+    pen.drawImage(canvas, x, y, w, h, 0, 0, w, h);
+    return cut.toDataURL('image/png');
   },
 };
 

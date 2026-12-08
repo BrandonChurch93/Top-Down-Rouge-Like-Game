@@ -24,6 +24,7 @@ import { layTeeth, teethCardOf } from './teeth-lay';
 import { heapOf, layPops, sparkCard } from './spark-lay';
 import { laySnag, snagCard } from './snag-lay';
 import { layEdge } from './edge-lay';
+import { layStatusChase, type ChaseCast } from './status-chase';
 import { STATUS_BAR, layStatus, layStatusClose, layStatusWalk } from './status-lay';
 
 /**
@@ -281,6 +282,12 @@ export interface Asked {
   huddle?: boolean;
   /** Of the lay `status` (dev/status-hand.ts, sizeOverFoe; MARKS 163, an offer): `chip`, the marks over plain foes at the chip's size where that is the lesser. */
   foeSize?: 'chip';
+  /**
+   * Of the lay `status` alone (dev/status-chase.ts; MARKS 164): in place of the twelve bodies THE CHASE of this
+   * cast at its first tick: twelve hounds moved by the rules' own step after the knight. The page steps it on
+   * (pack.ts, chaseStep). Laid on the fixture's own floor: another land or level asked stops the page.
+   */
+  chase?: ChaseCast;
   /** With `close`: the words of the body of this place in the lay's list alone; left out, of every body. */
   only?: number;
   /**
@@ -425,6 +432,14 @@ export function packState(asked: Asked, aspect: number): PackState {
   // The lay `status` may ask for a row of the field zoom's start list: the least or the greatest, as the data holds it.
   const rows = asked.lay === 'status' && asked.view !== undefined ? fieldZoomChoices(buildData()) : [];
   const zoomed = rows.length ? { fieldZoomStart: asked.view === 'closest' ? Math.min(...rows) : Math.max(...rows) } : {};
+  if (asked.lay === 'status' && asked.chase !== undefined) {
+    // THE CHASE (dev/status-chase.ts): a state of its own, made with the modules that move it, at its first tick.
+    const run = layStatusChase({ view: viewOf(aspect), ...zoomed }, asked.chase, asked.marks !== 'none');
+    const stands = parseLevelId(run.state.meta.start.level);
+    if (landCodeOf(stands.land) !== asked.land || (asked.level !== undefined && asked.level !== stands.level)) throw new Error(`The chase is laid on the fixture's own floor (${landCodeOf(stands.land)}, level ${stands.level}): it was asked on ${asked.land}${asked.level === undefined ? '' : `, level ${asked.level}`}`);
+    // Where the window looks, the knight's place, then every hound's.
+    return { state: run.state, tick: run.state.clock.tick, at: [{ x: run.state.view.x, y: run.state.view.y }, { x: run.state.rider.pos.x, y: run.state.rider.pos.y }, ...run.state.enemies.map((e) => ({ x: e.pos.x, y: e.pos.y }))] };
+  }
   const { state, data } = makeFixture({ start: { view: viewOf(aspect), ...zoomed } });
   const start = state.meta.start;
   start.level = start.level.replace(landCodeOf(parseLevelId(start.level).land), asked.land) as typeof start.level;

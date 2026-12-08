@@ -212,6 +212,15 @@ export function chaseMoves(before: readonly ChaseRow[], after: readonly ChaseRow
 }
 
 /**
+ * How far each DRAWN row moved from one step to the next: a row of after from where the row of its BEARER
+ * stood before (the least cure moves a row so). `lost`: the rows of before whose bearer still shows a word
+ * after and bears no row of its own there. A stub until it is built.
+ */
+export function chaseRowMoves(_before: readonly ChaseRow[], _after: readonly ChaseRow[], _over: number, _shift: { x: number; y: number } = { x: 0, y: 0 }): { most: number; id: number; hops: number; rows: number; lost: number } {
+  return { most: 0, id: -1, hops: 0, rows: 0, lost: 0 };
+}
+
+/**
  * THE LEAST CURE OF A HOP: every row goes from where the row of its bearer stood the step before towards
  * where it would stand now, and never farther than `cap` in one step. A row whose bearer bore none before
  * stands where it would. It costs a memory of the step before (`before`: the rows as they were LAID then).
@@ -298,6 +307,8 @@ export interface ChaseMeasure {
   /** The greatest move of a row's place in ONE step: over the ground, and on the screen (less the window's own move); the step it ends in; in how many steps a row moved more than `hop`, and how many rows did so in all. */
   ground: { most: number; step: number; steps: number; rows: number };
   screen: { most: number; step: number; steps: number; rows: number };
+  /** The same of the DRAWN rows over the ground (chaseRowMoves: a row from where its bearer's row stood), and how many rows were lost from over their bodies in all. */
+  drawn: { most: number; step: number; steps: number; rows: number; lost: number };
   /** The greatest move of a body's own place in one step, over the ground and on the screen. */
   body: { ground: number; screen: number };
   /** Of the marks' boxes the share under another row's mark and the share over a body's picture box; of the bodies' picture boxes the share hidden by a mark. */
@@ -345,6 +356,6 @@ export function chaseMeasure(steps: readonly ChaseStep[], hz: number, hop: numbe
   const seconds = hz > 0 ? Math.max(0, steps.length - 1) / hz : 0;
   return {
     steps: steps.length, seconds, joins, partings, joinsASecond: seconds > 0 ? joins / seconds : 0, partingsASecond: seconds > 0 ? partings / seconds : 0,
-    rows: range(steps.map((s) => s.rows.length)), ground, screen, body, under: range(under), over: range(over), hidden: range(hidden),
+    rows: range(steps.map((s) => s.rows.length)), ground, screen, drawn: { most: 0, step: -1, steps: 0, rows: 0, lost: 0 }, body, under: range(under), over: range(over), hidden: range(hidden),
   };
 }

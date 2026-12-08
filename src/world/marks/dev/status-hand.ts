@@ -30,6 +30,7 @@ import { healthTopL } from '../field';
 import { STATUS_MARK, STATUS_PIP, layStatusRow, statusChipSizeL, statusMarkSizeL, statusRowFootOver, statusRowOf, statusRowStands, type StatusPipLook, type StatusPipWay, type StatusStacks } from '../status';
 import { barRowPlaces, layBarRow } from './status-bar';
 import { layFoeRow } from './status-foe-row';
+import { chaseRows, type ChaseRow } from './status-chase';
 import { huddleRowSpan, statusHuddles, type HuddleRow } from './status-huddle';
 import { statusStacksOf } from './status-lay';
 import { layShadedRow } from './status-shaded';
@@ -71,11 +72,27 @@ const layRow = (sink: WorldSink, shown: readonly string[], x: number, foot: numb
  * own. Where the mark already stands at the plan's floor on the screen (`status_icon_min_pt`, under the
  * chip's points) it is the lesser, and the offer changes nothing.
  */
-function sizeOverFoe(sink: WorldSink, form: string): number {
+function sizeOverFoe(sink: Pick<WorldSink, 'pointL'>, form: string, plain: string | undefined = foeSize): number {
   const mark = statusMarkSizeL(sink);
-  if (foeSize !== 'chip' || form !== 'regular') return mark;
+  if (plain !== 'chip' || form !== 'regular') return mark;
   const chip = statusChipSizeL(sink);
   return chip > 0 ? Math.min(mark, chip) : mark;
+}
+/**
+ * WHERE BETWEEN ITS LAST PLACE AND ITS PLACE THE PICTURE DRAWS A BODY (MARKS 164): the share the page draws
+ * with (the scene places every body between its `prev` and its `pos` by it, model.ts, `list`). The rows of a
+ * huddle are reckoned from where the bodies are DRAWN: with the rules' places for the others and the drawn
+ * place for the body in hand, two bodies of a pack in motion would not agree on their huddle. 1: at `pos`,
+ * as a HELD picture has them (there `prev` is `pos`, and the share changes nothing).
+ */
+let drawnAt = 1;
+export function statusDrawnAt(share: number): void {
+  drawnAt = Number.isFinite(share) ? Math.min(1, Math.max(0, share)) : 1;
+}
+/** Rows handed whole (MARKS 164, the least cure of a hop: dev/status-chase.ts, chaseEased): each is laid after its bearer where it says, and no other row over a body is laid. None: the page's own rows. */
+let handedRows: readonly ChaseRow[] | null = null;
+export function statusRowsHanded(rows: readonly ChaseRow[] | null): void {
+  handedRows = rows;
 }
 let rows = 0;
 let marks = 0;
@@ -132,20 +149,35 @@ const plains = new Map<WorldPainter, WorldPainter>();
  * huddle): every living body whose row stands over it and whose marks are of this size. The body being drawn
  * with the place of its item; the others where the rules have them (a HELD picture: the same).
  */
-function rowsAlone(of: State, sink: WorldSink, size: number, it: WorldItem, painter: WorldPainter): HuddleRow[] {
+function rowsAlone(of: State, sink: Pick<WorldSink, 'pointL'>, size: number, it: WorldItem | null, painter: WorldPainter | null, plain: string | undefined = foeSize): HuddleRow[] {
   const rows: HuddleRow[] = [];
   for (const e of of.enemies as readonly Enemy[]) {
-    if (!e.shown || statusRowOf(e.shown).length === 0 || rowStands(of, e.id, e.form) !== 'over-body' || sizeOverFoe(sink, e.form) !== size) continue;
-    if (e.id === it.id) {
+    if (!e.shown || statusRowOf(e.shown).length === 0 || rowStands(of, e.id, e.form) !== 'over-body' || sizeOverFoe(sink, e.form, plain) !== size) continue;
+    if (it !== null && painter !== null && e.id === it.id) {
       rows.push({ id: e.id, shown: e.shown, x: it.x, foot: statusRowFootOver(it.y, restTop(painter, it.look, it.form, it.size), size), stacks: statusStacksOf(e.id) });
       continue;
     }
     const look = bodyLook(e.body).id;
     const put = lookFor('enemy', look, e.form);
     if (put === null) continue;
-    rows.push({ id: e.id, shown: e.shown, x: e.pos.x, foot: statusRowFootOver(e.pos.y, restTop(plains.get(put) ?? put, look, e.form, e.radius), size), stacks: statusStacksOf(e.id) });
+    // Where the picture draws it: between its last place and its place, by the share the page draws with.
+    const x = e.prev.x + (e.pos.x - e.prev.x) * drawnAt;
+    const y = e.prev.y + (e.pos.y - e.prev.y) * drawnAt;
+    rows.push({ id: e.id, shown: e.shown, x, foot: statusRowFootOver(y, restTop(plains.get(put) ?? put, look, e.form, e.radius), size), stacks: statusStacksOf(e.id) });
   }
   return rows;
+}
+
+/**
+ * THE ROWS OVER THE BODIES OF THIS STATE AS THE PAGE LAYS THEM, BY CODE (MARKS 164, for a film's measures: no
+ * picture is drawn for it): each body's own (`joined` false: as drawn now) or the rows of a huddle as one row
+ * (`joined`: the offer, dev/status-huddle.ts), at the size the page lays a body's marks at (`plain`: the
+ * offer of a size over a plain foe, as `foeSize`; none, the mark's own). Where each body is drawn (drawnAt).
+ */
+export function statusRowsLaid(of: State, sink: Pick<WorldSink, 'pointL'>, joined: boolean, plain?: string): ChaseRow[] {
+  const sizes = new Set<number>();
+  for (const e of of.enemies as readonly Enemy[]) if (e.shown && statusRowOf(e.shown).length > 0 && rowStands(of, e.id, e.form) === 'over-body') sizes.add(sizeOverFoe(sink, e.form, plain));
+  return [...sizes].flatMap((size) => chaseRows(rowsAlone(of, sink, size, null, null, plain), size, joined, way === 'picture', pipLook));
 }
 
 /** The painter put about a body's own: the body as built, then its row. */
@@ -158,6 +190,11 @@ function aboutBody(painter: WorldPainter): WorldPainter {
     try {
       const body = state.enemies.find((e) => e.id === it.id);
       if (!body || !body.shown || statusRowOf(body.shown).length === 0 || rowStands(state, body.id, body.form) !== 'over-body') return;
+      if (handedRows !== null) {
+        // Rows handed whole: those this body bears, where they say.
+        for (const r of handedRows) if (r.bearer === body.id) count(layRow(sink, r.shown, r.x, r.foot, r.size, {}));
+        return;
+      }
       const size = sizeOverFoe(sink, body.form);
       if (huddle) {
         // THE OFFER: the rows that would lie on each other as one row, drawn after the huddle's bearer.
@@ -235,6 +272,7 @@ export function statusOver(of: State | null, as: StatusWay = 'built', withPips: 
   barWhole = rowWhole;
   foeWay = rowOverFoe;
   huddle = asHuddle;
+  handedRows = null;
   huddled.clear();
   foeSize = sizeOverPlain;
   if (of === null) return;
