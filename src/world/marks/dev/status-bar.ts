@@ -100,8 +100,16 @@ export function barRowPlace(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx
   return { x: view.x + (on.stand.bar.x + on.stand.bar.w / 2 - on.w / 2) * on.pixelL, foot: statusRowFootUnder(bottom, size), size, bottom };
 }
 
+/**
+ * THE OFFER OF A DARK STRIP UNDER THE ROW (MARKS 140; the lead's word of Dec 7, 2026, 10:27 PM MT: "one offer
+ * of a dark strip under the row of the bar, one sheet, dev alone"). A STUB, red first: no strip yet.
+ */
+export function barStripBox(_sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, _view: { readonly x: number; readonly y: number }, _shown: readonly string[], _chip?: string): { x: number; y: number; w: number; h: number } | null {
+  return null;
+}
+
 /** Lays the stand-in's bar and, under it, the row of `shown`. Gives whether the bar was laid and the marks of the row. */
-export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string): { bar: boolean; marks: number } {
+export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, _strip = false): { bar: boolean; marks: number } {
   const on = screenOf(sink);
   const place = barRowPlace(sink, view, chip);
   if (on === null || place === null) return { bar: false, marks: 0 };
