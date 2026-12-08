@@ -24,6 +24,16 @@
 // The ceilings are this test's own, set over what it counted on the day (the report, MARKS 107 for the
 // square cut and the steps, MARKS 111 for the fading box): a cut that grows past one is a red to look at,
 // not a law of the game. The sizes and places are the test's own.
+//
+// THE PRICE OF THE CURE OF LAW 3 ON A RING (Dec 7, 2026; edge-fade.ts, "ON THE RING'S OWN CORNERS";
+// the lead's word of 4:09 PM MT: "sectors on the rings own corners and the straight runs on its own sides"):
+// a fade on a ring is a run a step of the ring's corners now, and a run that does not end in nothing is two
+// parts (the flat box under its fading one), so the faded cut of a ring grew. The ceilings were raised over
+// the new counts, both said here, the greatest of the eight shapes, before -> after (a scratch copy of
+// these clauses printed them on both trees): one body 34 -> 44 (ceiling 40 -> 50), six 78 -> 204 (100 ->
+// 220), six with their health marks 94 -> 220 (110 -> 240), twelve 104 -> 240 (140 -> 260); beside, six
+// 148 -> 322 (200 -> 340), twelve 280 -> 612 (320 -> 640). The square cut is as it was, and where the
+// square cut takes something the faded one is still no more parts than it (the clause below).
 import { describe, expect, it, vi } from 'vitest';
 import type { LaidBox, WorldItem, WorldSink } from '../../../src/contracts/world';
 import { cardOf, paintNumbers } from '../../../src/world/marks/index';
@@ -47,14 +57,14 @@ const FIRST = 0.3;
 // How far off the outline the nearest corner of a body beside it may come (L), and the most parts one
 // mark's two lines may be with so many bodies beside its outline.
 const BESIDE_OFF = 0.06;
-const MOST_BESIDE = { six: 200, twelve: 320 } as const;
+const MOST_BESIDE = { six: 340, twelve: 640 } as const;
 // The most parts one mark's two lines may be, by how many bodies stand across its outline: with the cut
 // square at each box, and with the fade laid by the fading box.
 const MOST = {
-  one: { square: 80, faded: 40 },
-  six: { square: 300, faded: 100 },
-  sixBars: { square: 430, faded: 110 },
-  twelve: { square: 560, faded: 140 },
+  one: { square: 80, faded: 50 },
+  six: { square: 300, faded: 220 },
+  sixBars: { square: 430, faded: 240 },
+  twelve: { square: 560, faded: 260 },
 } as const;
 
 const N = paintNumbers();

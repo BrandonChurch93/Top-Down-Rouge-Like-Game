@@ -72,24 +72,32 @@ export function iconIn(seat: Rect, share: number, shape: number): Rect {
 
 /**
  * Where a word `width` wide starts across: where its own room lays it by its `align` while that is no nearer
- * the plate's left end than `from`; else by its `align` in the room between `from` and its room's end, and no
- * nearer than `from` however wide it is (it hangs out at its far end, never over the rule).
+ * the plate's left end than `from`; else by its `align` in the room between `from` and `to`, and no nearer than
+ * `from` however wide it is (it hangs out at its far end, never over the rule).
+ * `to`: WHERE THE ROOM AFTER THE RULE ENDS (the lead's order of Dec 8, 2026, 12:16 AM MT: "the ink's middle of a
+ * pushed word, and of the line under it, on the middle of the room between rule plus gap and the end of the
+ * plate's face"): the inner rim of the plate's face, told by the painter. The word's own room ends at the plate's
+ * OUTER end, so a pushed word stood right of the middle of what the eye takes for its room: LEVEL SELECT on the
+ * sideways phone's Main Menu 9.4 px, its last letter on the plate's rivet. Not told: the room's own end.
+ * `lean`: how far the middle of the word's INK stands right of the middle of its `width` (its first letter's
+ * empty margin less its last's, halved); a pushed word set in the middle is set by its ink.
  */
-export function wordFrom(room: Rect, from: number, width: number, align: 'left' | 'center' | 'right'): number {
+export function wordFrom(room: Rect, from: number, width: number, align: 'left' | 'center' | 'right', to: number = room.x + room.width, lean: number = 0): number {
   const lies = (start: number, length: number): number => (align === 'left' ? start : align === 'right' ? start + length - width : start + (length - width) / 2);
   const own = lies(room.x, room.width);
-  return own >= from ? own : Math.max(from, lies(from, room.x + room.width - from));
+  return own >= from ? own : Math.max(from, lies(from, to - from) - (align === 'center' ? lean : 0));
 }
 
 /**
  * Where a line of a seated plate starts across when the plate's lines are moved together: its own place moved by
  * `lead` (the most any line of the plate is pushed by the rule), so the lines stand over one another as the
- * layout lays them, and no further than its own room lets it (it ends at its room's end, never outside). Where
- * it would then still stand nearer than `from` (it is wider than the room after the rule), it is laid as a word
- * is (`wordFrom`). A `lead` of nothing is a word's own laying.
+ * layout lays them, and no further than the room after the rule lets it (it ends at `to`, never outside: the
+ * end of the plate's face, or its own room's end where that is not told). Where it would then still stand
+ * nearer than `from` (it is wider than the room after the rule), it is laid as a word is (`wordFrom`). A `lead`
+ * of nothing is a word's own laying.
  */
-export function lineFrom(room: Rect, from: number, width: number, align: 'left' | 'center' | 'right', lead: number): number {
+export function lineFrom(room: Rect, from: number, width: number, align: 'left' | 'center' | 'right', lead: number, to: number = room.x + room.width, lean: number = 0): number {
   const own = align === 'left' ? room.x : align === 'right' ? room.x + room.width - width : room.x + (room.width - width) / 2;
-  const moved = Math.min(own + lead, room.x + room.width - width);
-  return lead > 0 && moved >= from && moved >= own ? moved : wordFrom(room, from, width, align);
+  const moved = Math.min(own + lead, to - width);
+  return lead > 0 && moved >= from && moved >= own ? moved : wordFrom(room, from, width, align, to, lean);
 }

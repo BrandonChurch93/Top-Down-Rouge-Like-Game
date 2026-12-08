@@ -283,7 +283,7 @@ The slices are the slicing record's own numbers (game-plan/LEAD-RULINGS.md l.638
 
 ## Where the pictures come from
 
-STATED by the planning record (`references/kit/parts/README.md`; `kit/06-ASSETS.md` l.310 and l.368): the kit's parts were made with the picture generator in rounds 6 and 7 of the planning, by the reference chat's painters, and cut by its cutter; `slot.hud.final` was made by code from `slot.hud.slot` (README l.336). Which tool and which model made each: UNKNOWN, not read by me. Passed in: UNKNOWN for the same reason; the kit they belong to is `UI17-1`. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+STATED by the planning record (`references/kit/parts/README.md`; `kit/06-ASSETS.md` l.310 and l.368): the kit's parts were made with the picture generator in rounds 6 and 7 of the planning, by the reference chat's painters, and cut by its cutter; `slot.hud.final` was made by code from `slot.hud.slot` (README l.336). Which tool and which model made each: UNKNOWN, not read by me. Passed in: UNKNOWN for the same reason; the kit they belong to is `UI17-1`. Generated pictures are in the game by Partner's ruling of Dec 4, 2026 (the hold on whether they may ship ended with it; the rest of Decision 132 stands). Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
 MEASURED on the 49 files: none carries content credentials. The 38 PNG files hold no `caBX` chunk; in the 11 WebP files the bytes `caBX`, `C2PA` and `c2pa` do not stand. `tools/marks.mjs` reads a PNG only, so it prints the 11 WebP as not read.
 

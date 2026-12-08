@@ -1,0 +1,252 @@
+{
+ "code": "a76a795694533beff8ace4d230b92bdbc7ca52a1",
+ "main": "d84a114ef638213131950148c2f37b699f84ab89",
+ "pack": "this tree's own dry pack (pipeline/art/pack.mjs run over this tree into memory; its la1/pack.json and la1-10.webp laid into public/assets/la1 for the build alone and taken out after: the committed pack of this main does not hold the six new frames, the sheets builder packs them)",
+ "times": 3,
+ "said": {
+  "wide": [
+   "la1-4-none-seed-20261202-wide.json is step for step la1-4-expected-seed-20261202-wide.json in every window of the Crank Wind: named once"
+  ],
+  "phoneUpright": [
+   "la1-4-none-seed-20261202-phone-upright.json is step for step la1-4-expected-seed-20261202-phone-upright.json in every window of the Crank Wind: named once"
+  ]
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - Quarrelmaster crank aim down in the game computer - 2220x1144.jpg",
+   "window": "wide",
+   "width": 2220,
+   "height": 1144,
+   "bytes": 965726,
+   "sha256": "526afaf4e667e510f2711067955e169b72bc094672b2069f5ff5ee6db7340084",
+   "candidates": [
+    {
+     "replay": "la1-4-all-seed-20261202-wide.json",
+     "from": 13578,
+     "ran": 8,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "floor": 19.78
+    },
+    {
+     "replay": "la1-4-all-seed-20261202-wide.json",
+     "from": 15878,
+     "ran": 16,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "floor": 21.21
+    },
+    {
+     "replay": "la1-4-expected-seed-20261202-wide.json",
+     "from": 18037,
+     "ran": 17,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "floor": 23.77
+    },
+    {
+     "replay": "la1-4-expected-seed-20261202-wide.json",
+     "from": 15741,
+     "ran": 10,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "floor": 25.22
+    }
+   ],
+   "stills": [
+    {
+     "file": "la1-4-expected-seed-20261202-wide-s15741-wide.png",
+     "sha256": "00bdf58b6c971442a95a659a038f139fd9160715521dbfdd4d5fb385df432c9a",
+     "tick": 0,
+     "step": 15741,
+     "frame": "bowdown-1",
+     "word": "recovery"
+    },
+    {
+     "file": "la1-4-expected-seed-20261202-wide-s15743-wide.png",
+     "sha256": "1bb786f77003b0be6722ab825cfc80fb91636b4b973c749528bb63841a480e2c",
+     "tick": 2,
+     "step": 15743,
+     "frame": "bowdown-2",
+     "word": "recovery"
+    },
+    {
+     "file": "la1-4-expected-seed-20261202-wide-s15745-wide.png",
+     "sha256": "17f5b491334678be25c2e3081834b39b2a8859140a3861d974f0f7eb26ddb3fc",
+     "tick": 4,
+     "step": 15745,
+     "frame": "bowdown-3",
+     "word": "recovery"
+    },
+    {
+     "file": "la1-4-expected-seed-20261202-wide-s15747-wide.png",
+     "sha256": "00dc2b7087957a4d9a3187f7d3fd46763aa0592368df3c396e231a7406d0d797",
+     "tick": 6,
+     "step": 15747,
+     "frame": "bowdown-4",
+     "word": "recovery"
+    },
+    {
+     "file": "la1-4-all-seed-20261202-wide-s13578-wide.png",
+     "sha256": "54a32f8e200afb65cd87724a5658ea7186582be8dd7514312d693899a557c29a",
+     "tick": 0,
+     "step": 13578,
+     "frame": "bowdown-1",
+     "word": "recovery"
+    },
+    {
+     "file": "la1-4-all-seed-20261202-wide-s13580-wide.png",
+     "sha256": "e90e1b1bad38d4c1e1e2adfae644d8cc02f18b166cbf05aab7b2a0fcd09e1cc3",
+     "tick": 2,
+     "step": 13580,
+     "frame": "bowdown-2",
+     "word": "recovery"
+    },
+    {
+     "file": "la1-4-all-seed-20261202-wide-s13582-wide.png",
+     "sha256": "d59b97124bc2020a6195cfa87ef9f8b1dcc1b4e0b29f82d9ad4d73d7e447110a",
+     "tick": 4,
+     "step": 13582,
+     "frame": "bowdown-3",
+     "word": "recovery"
+    },
+    {
+     "file": "la1-4-all-seed-20261202-wide-s13584-wide.png",
+     "sha256": "6b53caf4ebddf3348a3bea927eba1b42398bb6f8798932341061943a88bc9b88",
+     "tick": 6,
+     "step": 13584,
+     "frame": "bowdown-4",
+     "word": "recovery"
+    }
+   ]
+  },
+  {
+   "file": "Dusk Knight - Quarrelmaster crank aim down in the game upright phone - 3260x1460.jpg",
+   "window": "phoneUpright",
+   "width": 3260,
+   "height": 1460,
+   "bytes": 1523091,
+   "sha256": "fa10189d1edfa33b9f1362e9396e65ba7e708cd37605e6423bbb7a49455b4d61",
+   "candidates": [
+    {
+     "replay": "la1-4-all-seed-20261202-phone-upright.json",
+     "from": 13728,
+     "ran": 36,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "floor": 19.86
+    },
+    {
+     "replay": "la1-4-all-seed-20261202-phone-upright.json",
+     "from": 14433,
+     "ran": 21,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "floor": 22.02
+    },
+    {
+     "replay": "la1-4-all-seed-20261202-phone-upright.json",
+     "from": 17511,
+     "ran": 36,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "floor": 22.09
+    }
+   ],
+   "stills": [
+    {
+     "file": "la1-4-all-seed-20261202-phone-upright-s17511-phoneUpright.png",
+     "sha256": "efda00f2a89f7d9013428d96f853832ac1663c16d167fbc88b5add99211fa4e6",
+     "tick": 0,
+     "step": 17511,
+     "frame": "bowdown-1",
+     "word": "recovery"
+    },
+    {
+     "file": "la1-4-all-seed-20261202-phone-upright-s17513-phoneUpright.png",
+     "sha256": "58b3358baa36d35d8b7be7e42b59efd83284869055057c099a831ac753e93b79",
+     "tick": 2,
+     "step": 17513,
+     "frame": "bowdown-2",
+     "word": "recovery"
+    },
+    {
+     "file": "la1-4-all-seed-20261202-phone-upright-s17515-phoneUpright.png",
+     "sha256": "dc6a5be80dbe90c0ee2465efaa3196f51b3ba80b43579ebccdd2374c3e555e89",
+     "tick": 4,
+     "step": 17515,
+     "frame": "bowdown-3",
+     "word": "recovery"
+    },
+    {
+     "file": "la1-4-all-seed-20261202-phone-upright-s17517-phoneUpright.png",
+     "sha256": "94a8ac342e39944e6fa9cb27c36288c6c472d2f7daeb7c3c595bb22115d35b5d",
+     "tick": 6,
+     "step": 17517,
+     "frame": "bowdown-4",
+     "word": "recovery"
+    },
+    {
+     "file": "la1-4-all-seed-20261202-phone-upright-s13728-phoneUpright.png",
+     "sha256": "72025c75aed2f443bb5800d5ab07aee7887507d9789d5cb0e4005cd3174a689b",
+     "tick": 0,
+     "step": 13728,
+     "frame": "bowdown-1",
+     "word": "recovery"
+    },
+    {
+     "file": "la1-4-all-seed-20261202-phone-upright-s13730-phoneUpright.png",
+     "sha256": "3679716f1d5e63dba4927a383ea4afafa16f8c5d854a85c18533fe66285dc43f",
+     "tick": 2,
+     "step": 13730,
+     "frame": "bowdown-2",
+     "word": "recovery"
+    },
+    {
+     "file": "la1-4-all-seed-20261202-phone-upright-s13732-phoneUpright.png",
+     "sha256": "a78d38879bbaafd3fa730ccccddb5734fbff2b4babe1d2ed286c1991e71b680b",
+     "tick": 4,
+     "step": 13732,
+     "frame": "bowdown-3",
+     "word": "recovery"
+    },
+    {
+     "file": "la1-4-all-seed-20261202-phone-upright-s13734-phoneUpright.png",
+     "sha256": "213f076e1b24c25b375be94b4c3d5b8e5e31f68d97014311232d0a7bd96a3e94",
+     "tick": 6,
+     "step": 13734,
+     "frame": "bowdown-4",
+     "word": "recovery"
+    }
+   ]
+  }
+ ]
+}

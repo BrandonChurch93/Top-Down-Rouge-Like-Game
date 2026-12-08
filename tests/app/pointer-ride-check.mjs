@@ -6,7 +6,8 @@
 // menu stands (R119, src/app/core.ts `atPress`, src/app/game.ts `asksLand`), and what the page holds between
 // that press and the ride's first step was held by no check.
 // The built page of a visitor (mode=live, a fresh save) in the four windows, every press made by the pointer
-// on the middle of the control as the page lays it. Two rides: the first from the Title the page opens on,
+// on the middle of the control as the page lays it (a finger's tap where the window's device is touched, the
+// mouse's click where it is not). Two rides: the first from the Title the page opens on,
 // pressed as soon as RIDE stands (the rest of the kit is still coming); the second through the menus (Level
 // select, Enter, Start, Ride out) on a whole kit. At every frame the page paints a row is kept, as the
 // stand-in check keeps it (the page's own count, TALLY_SCRIPT of src/app/doorways/picture-memory.mjs; the
@@ -30,6 +31,8 @@
 //      `Kit.bring`), and are counted and said; that no picture is made of them in the stretch is lines 2 and 3.
 //      The line read "no file of the menus is asked" before, and went red in ride 1 of all four windows with
 //      K1's cb0ebfaa (the asking told from the first picture on which the ride may step).
+//   5. the page lays the family of the window it is opened in (the window as its device opens it,
+//      tests/app/true-window.mjs), so a line of the upright phone is a line of the upright phone's menus.
 // Last line: `pointer-ride: PASS` or `pointer-ride: FAIL`; exit code 0 only on PASS.
 import { readFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
@@ -37,6 +40,7 @@ import { at, config } from '../../tools/lib.mjs';
 import { LEDGER, MENUS, TALLY_SCRIPT, landCodes } from '../../src/app/doorways/picture-memory.mjs';
 import { heldTogether, ofLands, ownSizes } from '../doorways/held-together.mjs';
 import { liveScreens } from '../doorways/live-screens.mjs';
+import { trueWindow } from './true-window.mjs';
 
 // The check's own patience, in ms (no number of the game): each wait's far limit, and the rest between two askings.
 const PATIENCE_MS = 240000;
@@ -94,7 +98,9 @@ try {
   const ofMenus = (address) => { const path = decodeURIComponent(new URL(address).pathname); return menus.some((r) => path.endsWith(`/${r.file}`)); };
 
   for (const [name, win] of menusOwn.length > 0 && landOwn.length > 0 ? Object.entries(config().windows).filter(([n, w]) => typeof w === 'object' && (only === null || n === only)) : []) {
-    const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+    // The window as its device opens it: the points, the px a point and the touch of its family (tests/app/true-window.mjs).
+    const device = trueWindow(name);
+    const context = await browser.newContext(device.context);
     await context.addInitScript(TALLY_SCRIPT);
     await context.addInitScript(BOTH_SCRIPT);
     const page = await context.newPage();
@@ -146,7 +152,11 @@ try {
         return { x: r.left + r.width * (k.x + k.width / 2) / canvas.width, y: r.top + r.height * (k.y + k.height / 2) / canvas.height };
       }, id);
       if (where === null) return false;
-      await page.mouse.click(where.x, where.y);
+      // PICK (the lead's YES of Dec 6, 2026, 5:52 AM MT says "presses RIDE by the pointer as a player does" and
+      // names no device): where the window's device is touched the player's pointer is a finger, so the press is
+      // a tap; else the mouse's click. To undo: the mouse's click everywhere, as before.
+      if (device.context.hasTouch) await page.touchscreen.tap(where.x, where.y);
+      else await page.mouse.click(where.x, where.y);
       return true;
     };
     /** A road is walked by the pointer: each press waits for its screen laid with the control on it; a screen further down the road laid already is taken as reached. */
@@ -175,6 +185,9 @@ try {
     // The Title stands on a fresh save: a rest later the first land's list has been asked.
     const titled = await until(() => { const g = window.game; return !!g && String(g.laid ? g.laid() : g.screen().id).startsWith('title/') && g.controls().some((b) => b.id === 'menu.title.ride' && b.enabled !== false); });
     await page.waitForTimeout(REST_MS);
+    // The window is the judged one AS ITS DEVICE OPENS IT (tests/app/true-window.mjs): the family the page lays is the window's own.
+    const laidFamily = titled ? await page.evaluate(() => window.game.layout().family) : null;
+    say(laidFamily === trueWindow(name).family, `${name}: the page lays the family of the window, ${trueWindow(name).family} (it lays ${laidFamily})`);
     say(titled && ofLand.includes('pack.json'), `${name}: a rest after the Title stood the first land's list is asked of the net (assets/${FIRST_PACK}/: ${ofLand.length} files asked${ofLand.length ? `, ${ofLand.slice(0, 3).join(', ')}` : ''})`);
 
     for (let ride = 1; ride <= Math.min(rides, INTO.length); ride++) {

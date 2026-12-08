@@ -2,6 +2,63 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 8, 2026, 2:10 AM MT: THE RIVET ENDS THE ROOM AT EVERY TEXT SIZE (the lead's ruling of 1:54 AM, (b); branch `agent/screens-3-seatroom`, over 6fffc0396)
+
+THE RULING: (a) the room a rivet ends at Text 150 stands as built; (b) "THE RIVET ENDS THE ROOM AT EVERY TEXT SIZE on a plate whose face bears a picture in the rows of the word (ruling (C) at 100, 125 and 150 alike, one rule and no case by size)"; (c) the lines under at Text 150 stay as they are.
+
+WHAT IS BUILT (src/ui/paint.ts only):
+- `roomAfter`: the case "where the ink, set in the room's middle, would end on the rivet" is gone. Where a thing is painted on the face in a line's rows and the room to it holds the line at its size, the room ends there, at every Text size.
+- `seatUnder`'s `clearTo`: A THING PAINTED ON THE FACE IS TOLD FROM THE PLATE'S OWN SHAPE. The second button's plate and the dead one's have a cut corner: their face narrows to its top and its foot in the rows of a word's capitals, and nothing is painted there. Read a row at a time, a row holds a painted thing where the face ends further in than in a row above it AND in a row below it, by more than the seat's own rule is thick (the table's reading has a grain of 1 to 2 px; the rivet stands 13 to 27 px in). The shape is read past the ends the plate is drawn in slices by (`paintedClear` with no cut): inside those `faceAt` tells the whole face's end for a row whose own end lies in the stretched run, and that made a cut corner read as a picture at Text 150 on the dead plate (found in the red, mended before the cure).
+- WHY NOT EVERY NARROWING: read plainly ("the face is clear in every row of the capitals"), the second button's word moved 5.5 px left at Text 100 and 7.7 at Text 125 for a cut corner the eye does not take as the room's end; that breaks the words rule of 1:00 PM on a plate with no picture. So it is not built.
+
+RED FIRST: cf53c361d holds the clauses alone; on 6fffc0396's src tests/ui/seat-moments.test.ts: 2 failed of 8, 32 faults (the 16 gold files of Text 100 and 125, the word 16.57 px and the line under it 16.23 px from the room's middle). 059c2f480 the cure: tsc 0; seat.test.ts + seat-moments.test.ts 68 passed, 0 failed (MEASURED 2:07 AM).
+
+THE WALK OF EVERY SEATED BUTTON AGAIN (tests/ui/seat-moments.test.ts, 378 carried files of abandon_confirm, main_menu, resume_panel, save_notices; four windows; Text 100, 125, 150; the painter's own figures):
+- 438 buttons seated in 219 files; 75 words pushed by the rule, all LEVEL SELECT on the sideways phone (gold 24 files, second2 33, disabled 18).
+- All 75 stand in their room: the ink's middle at most 0.50 px from the room's; 50 lines under them at most 0.45 px.
+- The 24 on gold stand in the room the rivet ends (8 at each Text size); the 51 on second2 and disabled in the room to the face's end, as in 6fffc0396.
+- The most moved from where the room to the box's end laid it: 28.2 px (gold, Text 150). On gold at Text 100 and 125 the word stands 16 px further left than in 6fffc0396 (x418 from x434), 16.8 px clear on each side by reckoning (room 404.2 to 1044.0, ink 606.2).
+- None made smaller. None on a rivet. THE LEAST CLEAR GROUND: 7.9 px (gold, Text 150, main_menu/cannot_save_not_approved_sideways_phone_t150.json); in 6fffc0396 it was 0.3 px (gold, Text 100 and 125).
+- 0 words that the room to the rivet does not hold though the room to the face's end does (a clause holds it at none; the day one comes the clause is red and the case goes to the lead).
+- KNOWN, as main, by ruling (c): the 25 lines under at Text 150 made smaller by their own room.
+
+WHICH IS WHICH (the lead's question of 1:54 AM): 0.3 px was the walk's figure on 6fffc0396 for gold at Text 100 and 125, from the ink's end to where the TABLE tells the face clear of the rivet (its shade counted); 2 to 3 px was the same T read by eye on the still, to the rivet's lit rim. One case, two readings.
+
+LOOKED AT (stills of 059c2f480 over main 17fae168, sideways phone, true size, /tmp/b/ax/seat2): Main Menu early_locked at Text 100, 125 and 150 on gold. At 100 and 125 the T ends well before the upper rivet and the line under stands under its word; at 150 the T ends about 8 px before it and the line under fills its room as on main.
+
+## Dec 8, 2026, 1:13 AM MT: THE SEAT'S ROOM AFTER THE RULE ENDS AT THE FACE'S INNER RIM (the lead's order of 12:16 AM; branch `agent/screens-3-seatroom`, over main 17fae168)
+
+THE FAULT (found 12:10 AM in my across measure at Text 100): on the sideways phone's Main Menu, LEVEL SELECT stood hard right on its plate, its last letter on the gold plate's upper right rivet.
+
+THE CAUSE, BY MEASURE (STATED by my reckoning from the register and the table; MEASURED by the kit builder on painted stills, 12:24 AM, to 0.1 px): the plate's box is x177..1095 (918 by 180). The seat's rule ends at 373.6, the gap after it is 30.6, so the room after the rule begins at 404.2 (`from`). The word (609 px of letters, 605 of ink) is set in the middle of its own room, which is the whole plate; its own start is before `from`, so `wordFrom` laid it in the middle between `from` and ITS ROOM'S END, the plate's OUTER end 1095: middle 749.6. What is drawn: the face's inner rim at 1076.4 (src/ui/part-edges.json `flat_ends`). The middle of 404.2..1076.4 is 740.3: the word stood 9.3 px right of it (the line under it the same), and its ink ended 9.7 px on the rivet, which begins at 1044 in the capitals' rows. The lead's "14 unexplained" are half of the rule's edge and gap (his room began at the rule's edge 376; the ordered room begins at rule plus gap).
+src/ui/part-edges.json differs between d84a114e and abe00ddf9 only in `plate.boss_name`: it does not bear on this fault.
+
+THE CURE (src/ui/seat.ts, src/ui/paint.ts; both mine by the lead's record of Dec 5, 4:27 PM):
+- `wordFrom(room, from, width, align, to, lean)`, `lineFrom(..., to, lean)`: the end of the room after the rule is told (`to`), and how far the middle of the word's ink stands right of the middle of its letters (`lean`); a pushed word set in the middle is set by its ink. Not told: as before.
+- `ScreenPainter.seatUnder` reads the inner rim of the plate's face (`faceEnds`) and how far the face is clear in a word's rows, a row at a time (`paintedClear(...).faceAt`: a rivet stands in a few of a word's rows and the middle one of them does not tell it).
+- `roomAfter`: the room of a line is rule plus gap to the face's inner rim, never past its own room. A line that room does not hold at its size, and every line on a plate the table tells no face of, is laid as before (nothing is made smaller). NO INK ON A RIVET: where the ink, set in that room's middle, would end on what is painted on the face in its rows, the room ends where the face is clear in them (PICK, the lead's ruling (C) of Dec 7: a word stands in the middle of the room a picture on its plate leaves).
+- `rowsAfter`: the rows of the body of a line's capitals as the painter puts it (one sum for where it is put and for the rivet's reading).
+- A line the layout lays within a hair of its word's middle (the line under LEVEL SELECT is laid 0.75 px aside) stands on the room's middle by its ink.
+
+RED FIRST: 6fdc9a98e holds the clauses alone; on main d84a114e's src tests/ui/seat.test.ts + seat-moments.test.ts: 7 failed, 60 passed (MEASURED 12:52 AM). e3bd8de6c the cure: tsc 0; seat.test.ts, seat-moments.test.ts, seated-caps.test.ts, beside-ink.test.ts: 4 files, 76 passed, 0 failed (MEASURED 1:08 AM).
+
+THE MEASURE OVER EVERY SEATED BUTTON (tests/ui/seat-moments.test.ts, the walk of every carried file of abandon_confirm, main_menu, resume_panel, save_notices: 378 files, four windows, Text 100, 125 and 150; the painter's own figures with the plan's typeface widths; MEASURED 1:08 AM):
+- 438 buttons seated in 219 files. 75 words are pushed by the rule, all LEVEL SELECT on the sideways phone: on button.gold 24 files, button.second2 33, button.disabled 18. On the computer, the iPad and the upright phone no word is pushed and none moves.
+- All 75 stand in the room after the rule: the ink's middle at most 0.50 px from the room's (the painter puts a word on a whole px); 50 lines under them at most 0.45 px.
+- Moved from where main lays them: at Text 100 and 125 about 10 px left on gold and disabled, about 7 on second2; at Text 150 on gold 28.2 px (the most), where 8 files stand in the room the rivet leaves.
+- None made smaller (0 words made smaller by the seat, as on main). None on a rivet: the least ground to one 0.3 px (gold, Text 100 and 125). On main: 24 on a rivet, by 9.7 px at Text 100 and 20.1 at Text 150.
+- KNOWN, NOT CURED, as main: at Text 150 the 25 lines under those words are made smaller by their OWN room after the rule on main already (94.3 to 99.8 percent) and fill it from the rule's gap to its end; their middle stands 2.0 (disabled), 6.1 (gold) and 8.4 px (second2) left of their word's room's. To set them on it they would have to leave their carried room or be made smaller still: neither is mine to do without the lead's word.
+
+LOOKED AT (stills of f7ac86ce3 over main 17fae168, sideways phone, at true size, /tmp/b/ax/seat): Main Menu early_locked at Text 100 (the T ends 2 to 3 px before the rivet's rim: clear, and close) and at Text 150 (about 10 px clear); view_victory (second2) at both sizes.
+
+NOT DONE: the kit builder's row (k) on the painted still is his (tests/world/kit/ui_kit.lay.test.ts on his branch, not on main); stored layouts are not made anew.
+
+## Dec 8, 2026, 12:50 AM MT: THE WHOLE MEASURE AT TEXT 100 AND 125, ACROSS (branch `wip/words-middle`, not handed in; all figures STATED until a test holds them)
+
+- Text 100, up and down (on abe00ddf9, 9:49 to 10:43 PM Dec 7, and again 11:56 PM to 12:50 AM with the mended readings): 1,618 looks open; 12,466 words judged; 3 off, one thing: land_view's seal "4" on the upright phone, 2.3 px low (its owner's, G2).
+- Text 100, ACROSS (judge of 32ed3760e on wip/words-middle): 11,569 words judged, 80 off in 13 things: the seat (this entry's cure); header.bar WORLD MAP on the iPad and the sideways phone (seal and title as one row, 3.5 px left); CODEX on the sideways phone 2.6; big words on button.gold on the upright phone 2.5 left (side bearings); pill.dark.riveted 2.2 on the iPad; plate.stat LEVEL 2.2 on the upright phone; Redraw (1) with its picture 2.5 on the iPad; land_view "4" 5 left (G2's); "Borderland Keep • Level 10" on the sideways second2 (the line under a seated word, read against the whole face: a reading to mend).
+- Text 125 (10:48 to 11:55 PM Dec 7): 12,518 judged, 107 off in four things: the computer's upgrades value under its pips 7.2 high (96 rows, one thing); the upright phone's settings rows whose name wraps to two lines (12.5 and 9); found_banner's plate.notice of three lines 4.5 to 5.5 on the iPad and both phones; land_view "4".
+
 ## Dec 7, 2026, 4:25 PM MT: THE ONE NAME UNDER THE STRIP, CURED BY THE LEAD'S RULING (a): one line at the floor of text between the plate's inner rims
 
 HEAD: see the mail. A child of 175136fc021947438a5bfd1bc16997839a9df4ad (the name rows, taken for the round of the tougher foes).
