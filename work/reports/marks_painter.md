@@ -22,6 +22,117 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 158: THE ROW OVER A FOE AS THE GAME LAYS IT, READ BACK FROM THE DRAWN PICTURES: ONE HELD SHEET, THE COMPUTER AND THE UPRIGHT PHONE; THE BITE OF THE TIMES_SQUARE CLAUSE SHOWN; IN NO ROUND, DEV ALONE (written 5:11 AM MT, Dec 8, 2026, clock read)
+
+Ordered by the lead (4:35 AM), the size corrected by me before I built (4:54 AM: a mark over a foe is not the
+16 px chip of the bar; game-plan/BALANCE-feel.md l.161, 0.40 L and not under 14 pt) and said YES (4:56 AM: "at
+the size the game lays it, the widest view, look B with the blue pips, held, the computer and the upright
+phone, one sheet at true size and enlarged, your faults under it, nothing built into the game").
+
+THE QUESTION: under a boss's bar a mark stood between two pixels (MARKS 153, 154). Over a foe too, and is it
+softer for it?
+THE ANSWER: it stands between two pixels nearly everywhere, and it is not softer for it by any measure I have
+or at true size by my eye. What does change with the place is the PIPS (drawn without smoothing), and the
+row over a foe still has the uneven gaps and the ragged tops that the working way mended under the bar.
+
+WHAT IT HOLDS (no code of the game, no test; the dev page's lay is not changed):
+- dev/status-foe-row-sheet.py (new): reads two stills a window, `bare` and `pictures-pips-corner-look-blue`,
+  proves and measures from the drawn pixels, writes one sheet. It pastes no mark.
+- dev/status-foe-row-faults.txt (new): my faults, laid under the sheet.
+- assets-src/marks/proof/: the sheet, 1280x3726, 2,026,606 bytes, HELD said on it and in its name.
+- The stills: status-still.mjs --windows wide,phoneUpright --floors LA1.1 --pictures --pip-looks --view widest
+  (m158-stills.log, 18 stills, exit 0); 4 of them read.
+
+PROVED BY THE SCRIPT BEFORE IT WROTE, MEASURED from the drawn pictures (m158-sheet.log, exit 0):
+- 4 stills, every one HELD; in each window the two stills are one picture pixel for pixel but for the marks
+  (the computer 11,101 pixels differ, the upright phone 19,207, every one in the place of a mark);
+- each of the 12 rows is as many marks apart as its words (22 marks a window), bare columns between two
+  neighbours; the tallest drawn mark is as many pixel rows high as the lay's size says: 32 on the computer
+  (80 px to one L), 42 on the upright phone (the floor of 14 pt at 3 px a point; 96.44 px to one L);
+- each mark of a row of two and more is told by the colours of its own pixels against the marks that stand
+  alone, in one order (the least clear 2.5 and 2.6 times nearer its own than the next);
+- the middle of what is drawn of each mark that bears no pip stands within 0.60 px (the computer) and 0.56 px
+  (the phone) of its place by the lay's numbers; so the places worked from the page's facts are the places
+  drawn, to within a pixel. The share of a pixel itself is the lay's number, not read off the picture.
+- where a mark alone is set beside the same mark in a row (five pairs, the computer) the two cuts differ,
+  and the two outlines are not one in any of the five.
+
+MEASURED BESIDES (proves nothing; the sheet's own measure):
+- THE PLACES: the step from middle to middle is 35.2 px on the computer and 46.2 px on the phone. Of the 22
+  marks 7 stand on a whole pixel on the computer and 15 between two, the furthest 0.40 px off; on the phone
+  none stands on a whole pixel, the furthest 0.50 px off (no body stands on one there).
+- THE EDGES INSIDE a mark (the brightness steps from pixel to pixel over the mark's pixels 2 px and more inside
+  its outline), against the same mark where it stands nearest a whole pixel: 0.97 to 1.03 on the computer, 0.96
+  to 1.03 on the phone, over 16 marks each. On the computer 7 of the 16 stand above 1.00 and 5 below (my count off the log's lines): I read that as no
+  softening that this measure can find, not as proof that there is none. The lowest, 0.96, is the star alone on the phone,
+  half a pixel off.
+- THE BREADTH of one mark from place to place: the drop 18 px alone and 17 in a row, the spore 26 and 27, the
+  flake with one pip 29 and 30 (the computer); the drop 23 and 22, the star 35 and 34 (the phone).
+- THE BARE ROOM between neighbours in the row of five: 14, 6, 7, 9 px on the computer; 18, 8, 10, 12 px on the
+  phone. THE TOPS under the tallest: 3, 0, 1, 2, 2 px and 3, 0, 0, 2, 2 px.
+
+LOOKED AT by me at true size, in cuts of 1,000 px, over three makings of the sheet (the cuts made level
+between the first and the second; the faults' words changed between the second and the last; that the cuts
+of the second and the last are the same pixels is NOT measured):
+- of the LAST making: the computer's rows of two, of three and of five and the phone's first line (the left
+  1,000 px); the phone's lines of one and of two and its row of five (the right 1,000 px); the faults, whole.
+- of the SECOND: the head and the computer's first line, the phone's lines and its rows of three and five
+  (the left 1,000 px); the five pairs, whole.
+- of the FIRST only: the right-most 280 px of the head and of the computer's lines.
+
+WHAT A FRESH EYE WOULD FAULT (by the kinds of kit/FAULTS.md; the same lines stand under the sheet):
+- Blurry where it should be sharp: NOT FOUND at true size. Five times larger the dark outline of the drop and
+  of the flame is a shade heavier on one side in the row, and the drop is a pixel narrower.
+- Flicker or pop, NOT SHOWN (nothing moves): the same mark is a pixel broader or narrower from place to place,
+  so over a foe that walks its outline may stir by a pixel. THE PIPS change more: on the computer a pip is a
+  square block where its mark stands on a whole pixel and a rounder, lopsided blob where it stands between
+  two; on the phone they are round. The pips are not mended, as ruled; the ruling was made of the row under
+  a bar, which does not walk. This is the one finding I would not have named before the sheet.
+- Empty or unfinished area; visible seam or edge: the room between the marks is uneven (beside the narrow
+  drop about twice the room between the others) and the tops and feet are not level: the faults of way A
+  under the bar. A row that begins with the drop looks pushed to the right of its foe by a few pixels.
+- One thing reads as another: where two foes stand close their rows run on into one another with no more
+  room than between two marks of one row. The single pip of Chill stands half beyond the flake's lower left
+  arm and reads as a thing beside it. The drop is silver, as the plan names it, and reads as water (said
+  before).
+- Parts near each other: over the elite the row stands a few pixels over its small health mark, the pips
+  lowest. They do not touch.
+- NOT ON THE SHEET: a pale ground, the nearest view, the iPad, the sideways phone, motion.
+
+THE BITE OF THE TIMES_SQUARE CLAUSE (the lead's bound of 4:56 AM on MARKS 157), MEASURED, the file run alone:
+- the faded laying made FOUR times as dear by hand: 11 passed / 0 failed (m158-bite-times.log). It does NOT
+  bite there.
+- made EIGHT times as dear: the clause is red, faded 24.39 ms against a bound of 19.36 (twice the square's
+  9.68); 10 passed / 1 failed (m158-bite-times8.log). Put back each time; the file as committed in f9851949.
+- WHY, STATED (a probe of mine, no test holds it): over the band with the largest cap of bodies the faded
+  laying is the CHEAPER of the two today, 2.82 ms against the square's 7.95 (450 boxes). So the clause lets
+  the faded laying grow to between four and eight times its cost before it speaks. It is a slack guard. The
+  dearest crowd along the outline is held by the two OVER_SQUARE_MS clauses, which bite at four times.
+- My fault of MARKS 157 stands as written there: the least time is a gentler measure than the middle; a
+  slowness in some runs alone passes.
+
+MEASURED on the tree of this section's code (the commit before this report holds the script, the faults and
+the sheet; the commit with this report adds the report alone), each run ALONE on my machine and niced:
+- THE LIST: 223 files, 3,618 passed / 0 failed / 0 skipped, 204.49 s (m158-list.log, exit 0). The counts of
+  MARKS 157: no test is new.
+- tsc --noEmit: exit 0. npm run build: exit 0 (m158-build.log).
+- NOT RUN: the whole npm test (the lead's rule). NOT PLAYED: nothing was played; no ride was run or stored.
+- src/data/MANIFEST.json does not move (no difference from main 17fae168). No stored ride moves.
+- Free space: 5,966 MB at the writing.
+- NO RED FIRST, and why: nothing was built that a test could hold red: a sheet's script and its words. The
+  script stops without a sheet where a proof fails (seen once in the making: its first way of telling a mark,
+  by one mean colour, took the flake with two pips for the drop and wrote no sheet; mended to the shares of
+  coarse colours).
+- THE GPU: UNKNOWN. Every still was drawn in software (SwiftShader, chromium 159.0.8154.6). Whether a real
+  one smooths a picture between two pixels the same way is not known from this sheet.
+
+Start 2:32 AM MT Dec 3; working minutes 7,181 at this writing. Takes 0 made, 0 kept.
+
+NOT DONE (carried): nothing is wired; the game's row under the bar (ordered of screens_helper_3; I build
+nothing in src/ui); a pale ground; motion and film; the pips not mended (ruled); the chip's size on the
+computer is Brandon's; FOOT, UNDER, the plain and wide pips and the ways not picked stay until his pick; the
+pack and the scene item (not ordered of me); a real GPU UNKNOWN.
+
 ## MARKS 157: THE TIME GUARD OF THE WORST RIM MEASURES ITS TWO LAYINGS IN TURN AND COUNTS THE LEAST TIME OF EACH, RED FIRST (THE CURE OF A TIME RED MET THREE TIMES IN A LIST); IN NO ROUND, TESTS ALONE (written 4:50 AM MT, Dec 8, 2026, clock read)
 
 Named by me, a row of my own (the lead's rule: with no next row, name yours and build it). No code of the game
