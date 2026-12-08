@@ -24,6 +24,38 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 174: THE IPAD SHEET'S TOOL NAMES ITS SHEET BY THE SIZES IT READ; THE NAME TYPED THEM. A SEARCH OF THE DEV FOLDER (3:08 PM MT, Dec 8, 2026; 7,778 working minutes)
+
+MY OWN ROW, named in the hand-in of MARKS 173 at 3:00 PM MT (the lead's standing word: "if I have given you no next row, name yours in one line and build it"). ONE sha over 4e9a0d2817613b26839e7dc68ce3cc424be218e5 (MARKS 173); main not merged. FOR THE ROUND AFTER, with MARKS 173.
+
+THE SEARCH (a throwaway script of mine, /tmp/m174/search.py, in no sha; its output out/work/marks/run/m174-search.log; every figure of it STATED, a probe's): of each number the marks' code reads by name from src/data (settingNumber or proseNumber in src/world/marks/*.ts, with `hud_status_chip_pt` and `status_icon_L`) whose name ends in a unit (L, pt, px, pct, s, deg), the figure followed by its unit in any line of the 199 tools of src/world/marks/dev (.py, .mjs, .ts). FOUND: 9 names, 48 lines: `boss_arena_band_L` (0.4 L): 7; `facing_blade_near_L` (0.52 L): 5; `front_surround_min_px` (2 px): 1; `reduce_motion_mark_step1_pct` (0 pct): 2; `reduce_motion_mark_step2_pct` (50 pct): 2; `reduce_motion_mark_step3_pct` (90 pct): 2; `spawn_ring_margin_L` (0.75 L): 2; `status_icon_L` (0.4 L): 7; `status_icon_plain_min_px` (24 px): 20.
+WHAT THEY ARE, read by me line for line:
+- QUOTES OF THE PLAN OR OF A RULING, each with its file and line, in the sheets of the chevrons, the gust and its settling, and in comments of lane-lay.ts, pack-places.ts and sweep-lay.ts: the plan's own words set on a sheet beside what was built. NOT CURED, my pick: a quote says what the plan said on the day of the sheet, and those sheets are taken; a quote made from today's data would say another thing than the plan said.
+- THE SAME FIGURE OF ANOTHER THING, most of them inside such quotes: the gust's front "0.4 L deep" (a card's depth, found under the names of the arena's band and of the status mark's own size, which have the same length); a lane "0.52 L wide" and a cone and a stripe of 0.75 L (cards' sizes, found under the names of the facing blade and of the spawn ring); "within 2 px" of the trail's reading (a tool's own measure); the 24 px of the offers for the row under a boss's bar (status-bar-*.py: a size of the OFFERS, the lead's word of Dec 7, 11:04 PM MT, "24 px first", not the plain size over a foe, which is of Dec 8). NOT CURED: no figure of the game by that name.
+- NONE of the live tools of the status marks over a foe (status-frames-sheet.py, status-ipad-sheet.py, status-size-sheet.py, status-ride-sheet.py, status-huddle-sheet.py, their .mjs) types a figure the search knows. THE SEARCH DOES NOT SEE a figure made of two (the chip's points times the window's pixels a point): that is the one fault below, found by reading.
+
+THE FAULT, mine, of MARKS 169: `src/world/marks/dev/status-ipad-sheet.py` typed the two sizes in the NAME of its sheet's file ("status mark on the iPad 32 beside 48 - throwaway union") while its title laid them in from what it read; its head quoted the order's two figures beside the words "types neither". A change of the chip's size or of the iPad's pixels a point would have left a sheet whose name says other sizes than its title. In no build: a tool's file name alone.
+
+THE CURE, a line a thing:
+- `src/world/marks/dev/status-ipad-sheet.py`: the name is laid from the same two sizes as the title ({lesser} beside {greater}); the head's quote of the order says "[the two sizes said below]" in the place of the two figures, and says the name is read too.
+- `tests/world/marks/status-item.test.ts`: a block "MARKS 174" of 3 clauses: the search finds two typed sizes side by side (the first the chip's size in a judged window's pixels, made from the data and the game's window rule, typed nowhere) and passes over sizes laid in from what was read; no tool of the status marks in the dev folder (status-*.py, .mjs, .ts) types two such sizes side by side in any line; the iPad sheet's tool lays its sheet once, with both sizes twice in that line (title and name).
+
+RED FIRST (out/work/marks/run/m174-red.log, the test against the tool of MARKS 173): Tests 2 failed | 33 passed (35); exit 1: two lines of the tool (the head's quote and the name), and the name laid in neither size.
+AFTER (out/work/marks/run/m174-after.log): Tests 35 passed (35); exit 0.
+
+MEASURED on the final tree, the run ALONE on this machine and niced (nothing beside it):
+- the LIST (the same files as in MARKS 171 to 173; out/work/marks/run/m174-list.log): Test Files 235 passed (235); Tests 3757 passed (3757); Duration 219.55s; exit 0.
+- tsc: tsc exit 0. build: exit 0 (out/work/marks/run/m174-build.log; dist thrown away). src/data differs from 038d371f in 0 files. src/world/marks/status-item.ts untouched (blob 0f9827cd2f9d996bbeacd11543d43c3210b03997).
+- THE TOOL WRITES THE SAME SHEET UNDER THE SAME NAME: the tool of MARKS 173 and the tool of this sha, each run on the kept stills of MARKS 169 into a throwaway folder (exit 0 each): one file each, the name `Dusk Knight - status mark on the iPad 32 beside 48 - throwaway union - 1132x2516.png`, the two files byte for byte one (1,285,724 bytes), the facts they wrote byte for byte one. NOT LOOKED AT by me: neither (they are one file, and its pictures are those of the sheet of MARKS 169). They are no proof and are in no sha. The proof of MARKS 169 in assets-src/marks/proof/ is not remade: it was made before MARKS 170 changed a word of the sheet's first line, and stands as mailed.
+
+NOTHING OF THE GAME CHANGED. No sheet made for a look, no picture, no proof. NOT RUN: the whole npm test. NOT PLAYED: the stored rides.
+
+NOT DONE (carried): Brandon's word on the iPad's size (32 stands) and on the name's value; the sweep edge's free square end (my pick mailed 2:08 PM MT: the inner end carried back to under the rim's pale line at the round corner; nothing built before the lead's word); the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a); waits on the lead's order of the pack cut).
+
+Free space at the writing: 4245 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
 ## MARKS 173: THE FRAMES' SHEET TOOL READS THE MARK'S OWN SIZE FROM THE DATA; ITS WORDS TYPED IT (1:42 PM MT, Dec 8, 2026; 7,692 working minutes)
 
 MY OWN ROW, named in the hand-in of MARKS 172 (the lead's standing word: "if I have given you no next row, name yours in one line and build it"). ONE sha over ec2545eecca35013b32ea8216a7cc18a69702d6d (MARKS 172); main not merged. FOR THE ROUND AFTER by my pick: ec2545ee is my sha of the round whose cut line is 3:00 PM MT, so that the round list does not move again for a tool's word.

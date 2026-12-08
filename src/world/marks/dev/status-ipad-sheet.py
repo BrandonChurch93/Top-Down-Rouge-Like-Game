@@ -2,13 +2,14 @@
 """
 MARKS 169: THE SIZE OF A STATUS MARK OVER A PLAIN FOE ON THE IPAD, FOR A CHOICE THAT IS BRANDON'S (the lead's
 order of Dec 8, 2026, 12:35 PM MT: "WITH IT ONE SHEET, nothing more built: the iPad alone, your flail rides two
-moments (steps 5756 and 7463), the row over plain foes at 32 beside 48, each at true size with one row
+moments (steps 5756 and 7463), the row over plain foes at [the two sizes said below], each at true size with one row
 enlarged, and the share of marks under anothers if your tool gives it. The iPads size goes to Brandon with
 that sheet; until his word 32 stands").
 
 The two sizes are the chip's size of the HUD by its name (the size the rule of MARKS 169 gives on the iPad)
 and that size half as large again (the size the rule of MARKS 167 gave there): in the iPad's pixels the
-figures of the order; this script reads them from the data and from the stills and types neither.
+figures of the order; this script reads them from the data and from the stills and types neither, in the
+sheet's title and in its file's name alike (MARKS 174: the name held them typed).
 
 FROM dev/status-ride-still.mjs --sizes 1,1.5 --each --bodies (a throwaway build: the union with the scene's
 piece and the sheets' frames, and the hook of dev/status-size-probe.patch.txt, never committed). Of each tick
@@ -254,7 +255,7 @@ def main():
                 tail.append((False, line.strip()))
     else:
         tail.append((False, "NOT LOOKED AT YET."))
-    path = S.lay_sheet(f"Dusk Knight: a status mark over a plain foe on the iPad, {lesser} px beside {greater} px (MARKS 169)", lines, blocks, tail, args.out, "status mark on the iPad 32 beside 48 - throwaway union")
+    path = S.lay_sheet(f"Dusk Knight: a status mark over a plain foe on the iPad, {lesser} px beside {greater} px (MARKS 169)", lines, blocks, tail, args.out, f"status mark on the iPad {lesser} beside {greater} - throwaway union")
     if os.path.getsize(path) >= 3_000_000:
         stop(f"{path} is {os.path.getsize(path)} bytes: over the 3 MB of a proof")
     if args.facts:
