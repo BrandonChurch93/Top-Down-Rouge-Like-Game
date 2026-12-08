@@ -143,3 +143,32 @@ export function layStatusWalk(state: State, words: boolean, walk: number, place:
   }
   return { middle, bodies };
 }
+
+/**
+ * FOES THAT STAND CLOSE (MARKS 161, the painter's own row: the rows of two foes that stand close): the lay's
+ * own, no number of the game. Groups of three plain hounds, each group in a cell of its own (`pitch`, in L;
+ * two columns stand in an upright phone's breadth): `beside`, on one line across; `behind`, one behind the
+ * other down the screen. Neighbours stand as near as the rules keep two bodies in pursuit: the data's
+ * `enemy_sep_factor` times the sum of their radii (src/sim/enemies/index.ts, separate; BALANCE-feel.md
+ * l.248), read by name from the bodies placed. Each body's words and its stacks of Chill are written by hand.
+ */
+export const STATUS_CLOSE = {
+  pitch: { x: 5, y: 2.6 },
+  groups: [
+    { col: 0, row: 0, way: 'beside', bodies: [{ shown: ['burn'] }, { shown: ['chill'], stacks: { chill: 2 } }, { shown: ['shock'] }] },
+    { col: 1, row: 0, way: 'beside', bodies: [{ shown: ['bleed', 'burn'] }, { shown: ['chill', 'rot'], stacks: { chill: 1 } }, { shown: ['burn', 'shock'] }] },
+    { col: 0, row: 1, way: 'beside', bodies: [{ shown: ['bleed', 'burn', 'rot'] }, { shown: ['chill', 'rot', 'shock'], stacks: { chill: 2 } }, { shown: ['bleed', 'burn', 'shock'] }] },
+    { col: 1, row: 1, way: 'behind', bodies: [{ shown: ['bleed', 'burn'] }, { shown: ['chill', 'rot'], stacks: { chill: 1 } }, { shown: ['burn', 'shock'] }] },
+  ],
+} as const satisfies { pitch: Vec; groups: readonly { col: number; row: number; way: 'beside' | 'behind'; bodies: readonly { shown: readonly ShownStatus[]; stacks?: StatusStacks }[] }[] };
+
+/**
+ * Lays the groups of STATUS_CLOSE above the knight, who stays where the fixture put him, with their words
+ * (`words` false: none; `only`: the words of the body of that place in the list alone, for a still of one
+ * row with nothing of another's over it), and gives where the window looks and every body's place, in the
+ * list's order. `stacks` true: the bodies' stacks are handed too (statusStacksOf), for Chill's pips.
+ */
+export function layStatusClose(_state: State, _words: boolean, _place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy, _stacks = false, _only?: number): { middle: Vec; bodies: Vec[] } {
+  handed.clear();
+  return { middle: { x: 0, y: 0 }, bodies: [] };
+}

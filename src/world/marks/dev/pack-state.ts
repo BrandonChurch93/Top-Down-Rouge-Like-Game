@@ -24,7 +24,7 @@ import { layTeeth, teethCardOf } from './teeth-lay';
 import { heapOf, layPops, sparkCard } from './spark-lay';
 import { laySnag, snagCard } from './snag-lay';
 import { layEdge } from './edge-lay';
-import { STATUS_BAR, layStatus, layStatusWalk } from './status-lay';
+import { STATUS_BAR, layStatus, layStatusClose, layStatusWalk } from './status-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -275,6 +275,10 @@ export interface Asked {
   barWhole?: boolean | string;
   /** Of the lay `status`: the way of the rows over the foes (dev/status-foe-row.ts, FOE_ROW_WAYS; MARKS 159, two offers): `even`, one length between the rooms and the row's middle over the body; `foot`, that with the feet level; left out or `step`, the game's own row. */
   foeWay?: 'step' | 'even' | 'foot';
+  /** Of the lay `status` alone (dev/status-lay.ts, STATUS_CLOSE; MARKS 161): true, in place of the twelve bodies the groups of foes that stand as near as the rules keep them. */
+  close?: boolean;
+  /** With `close`: the words of the body of this place in the lay's list alone; left out, of every body. */
+  only?: number;
   /**
    * Of the lay `status` alone: the view the still's ride starts at, a row of the list `field_zoom_start_choices`
    * handed as the ride's own (RunStart.fieldZoomStart): `closest`, the least row (a mark is drawn largest);
@@ -676,6 +680,13 @@ export function packState(asked: Asked, aspect: number): PackState {
       state.view.y = walked.middle.y;
       // Where the window looks, the knight's place, then every walker's.
       return { state, tick: tick + walk, at: [walked.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...walked.bodies] };
+    }
+    if (asked.close === true) {
+      // Foes that stand close (dev/status-lay.ts, STATUS_CLOSE): where the window looks, the knight's place, then every body's.
+      const near = layStatusClose(state, asked.marks !== 'none', body, asked.pips !== undefined, asked.only);
+      state.view.x = near.middle.x;
+      state.view.y = near.middle.y;
+      return { state, tick, at: [near.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...near.bodies] };
     }
     const laid = layStatus(state, asked.marks !== 'none', body, asked.pips !== undefined, asked.bar, asked.barShown);
     if (asked.bar !== undefined && asked.barFoes !== true) laid.middle.y -= STATUS_BAR.up;
