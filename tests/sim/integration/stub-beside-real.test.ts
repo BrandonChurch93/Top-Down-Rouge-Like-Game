@@ -1493,6 +1493,7 @@ const ABSENT: Readonly<Record<keyof Modules, Readonly<Record<string, string>>>> 
     landRuleStart: 'no land rule has a say (THE READ, E4)',
     landRuleCarry: 'no land rule has a say (THE READ, E4)',
     landRuleEnded: 'no land rule has a say (THE READ, E4)',
+    toldBlows: 'no body of the stub tells a blow: absent is an empty list (src/sim/contract/modules.ts, EnemiesModule.toldBlows; tests/sim/contract/enemies-told-blows.test.ts holds it)',
   },
   director: {},
   boss: {},
