@@ -42,7 +42,7 @@ import { teethHanded, teethOver } from './teeth-hand';
 import { teethCardOf } from './teeth-lay';
 import { sparkOver, sparksHanded } from './spark-hand';
 import { statusHanded, statusOver } from './status-hand';
-import { STATUS_LAY } from './status-lay';
+import { STATUS_LAY, STATUS_WALK } from './status-lay';
 import { STATUS_MARK, statusMarkSizeL } from '../status';
 import { sparkCard } from './spark-lay';
 import { fadeKeyLaid, fadeOver, fadesHanded } from './snag-hand';
@@ -245,6 +245,10 @@ const packDev = {
    */
   statusCut: (): Promise<boolean> => enter(STATUS_CUT.pack, STATUS_CUT.base),
   /** Of the lay `status` (dev/status-lay.ts): each body's words, in the lay's order; the mark's size in L by the data's names with no floor of the screen, and the row's gap as a share of it. */
+  /** The walk of the lay `status` (dev/status-lay.ts, STATUS_WALK): its walkers, as `statusLay` gives the bodies, and how many steps it is laid over. */
+  statusWalk(): { bodies: { shown: readonly string[]; kind: string }[]; sizeL: number; gap: number; over: number } {
+    return { bodies: STATUS_WALK.walkers.map((b) => ({ shown: b.shown, kind: 'elite' in b && b.elite ? 'elite' : 'hound' })), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap, over: STATUS_WALK.over };
+  },
   statusLay(): { bodies: { shown: readonly string[]; kind: string }[]; sizeL: number; gap: number } {
     return { bodies: STATUS_LAY.bodies.map((b) => ({ shown: b.shown, kind: 'elite' in b && b.elite ? 'elite' : 'boar' in b && b.boar ? 'boar' : 'hound' })), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap };
   },

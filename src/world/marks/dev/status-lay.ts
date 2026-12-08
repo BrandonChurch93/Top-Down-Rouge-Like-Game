@@ -7,6 +7,7 @@
 // bodies carry no word: the picture the sheet's script proves the other against.
 //
 // A dev tool: no file of the game reads it. It types no number of the game: the lay's own are named here.
+import { settingNumber } from '../../../data/index';
 import type { Enemy, ShownStatus, State, Vec } from '../../../sim/contract/index';
 
 /**
@@ -55,4 +56,44 @@ export function layStatus(state: State, words: boolean, place: (x: number, y: nu
   const first = cell(0, 0);
   const last = cell(cols - 1, rows - 1);
   return { middle: { x: (first.x + last.x) / 2, y: (first.y + last.y) / 2 }, bodies };
+}
+
+/**
+ * THE WALK, for one short film of a foe walking with a mark on (the lead's order of Dec 7, 2026, 7:03 PM MT,
+ * item 4): the lay's own, no number of the game. `over`: how many steps of the rules' clock the walk is laid
+ * over; `up`: how far above the knight the window looks, in L (he stands under the picture's part that the
+ * film cuts out); the walkers, each `ahead` L before the walk's own place on one line: a plain hound with one
+ * mark, and behind him an elite with a row of three over its health mark. They walk level across the screen,
+ * from the left, at the data's walking speed; the middle between them passes the window's middle at the
+ * middle of the walk.
+ */
+export const STATUS_WALK = {
+  over: 110,
+  up: 3.2,
+  walkers: [
+    { ahead: 1.5, shown: ['burn'] },
+    { ahead: -1.5, shown: ['chill', 'shock', 'rot'], elite: true },
+  ],
+} as const satisfies { over: number; up: number; walkers: readonly { ahead: number; shown: readonly ShownStatus[]; elite?: boolean }[] };
+
+/**
+ * Lays the walkers at the step `walk` of their walk (the state's clock is to be so many ticks on), with
+ * their words (`words` false: none): each where the walking speed has brought him, his last place a step
+ * behind, his speed the walk's. Gives where the window looks and every walker's place, in the list's order.
+ */
+export function layStatusWalk(state: State, words: boolean, walk: number, place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy): { middle: Vec; bodies: Vec[] } {
+  const hz = settingNumber('sim_step_hz');
+  const step = (settingNumber('speed_walk') * settingNumber('knight_ride_speed_L_s')) / hz;
+  const middle = { x: state.rider.pos.x, y: state.rider.pos.y - STATUS_WALK.up };
+  const y = middle.y;
+  const bodies: Vec[] = [];
+  for (const b of STATUS_WALK.walkers) {
+    const x = middle.x + step * (walk - (STATUS_WALK.over - 1) / 2) + b.ahead;
+    const body = place(x, y, 'elite' in b && b.elite ? 'elite' : 'hound');
+    body.prev = { x: x - step, y };
+    body.vel = { x: step * hz, y: 0 };
+    if (words) body.shown = [...b.shown];
+    bodies.push({ x, y });
+  }
+  return { middle, bodies };
 }

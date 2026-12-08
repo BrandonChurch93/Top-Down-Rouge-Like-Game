@@ -9,6 +9,9 @@
 //                 tone, a shade and a light; dev alone)
 //   pictures      with --pictures alone: as `marks`, each mark from its picture (the look B: status.ts,
 //                 layStatusPicture), the cut entered by the page's hand-set door (pack.ts, statusCut)
+// --walk N [--walk-from F]: in place of the twelve bodies the walk of two foes with their marks on (dev/
+// status-lay.ts, STATUS_WALK), N steps of the rules' clock from the step F (left out, 0), each step the stills
+// `marks` (and `pictures`), named <floor>-<window>-walk-<step>-<shot>.png, for a film; no still `bare`.
 // HAND-SET, every one: no weapon struck and no status runs; the scene lists no such mark. The page is served
 // by the pinned Vite from the source, with no build: nothing here is in dist/. The PNGs go to
 // out/work/marks/status/ (git ignores it), with FACTS.json beside them: for each still the window, the
@@ -30,7 +33,10 @@ const floors = (typeof a.floors === 'string' ? a.floors.split(',') : ['LA1.1']).
   return { id, land: m[1], level: Number(m[2]) };
 });
 const PICTURES = a.pictures === true || a.pictures === 'true';
-const SHOTS = ['bare', 'marks', ...(a.shaded === true || a.shaded === 'true' ? ['shaded'] : []), ...(PICTURES ? ['pictures'] : [])];
+const WALK = Math.max(0, Math.round(Number(a.walk ?? 0)));
+const WALK_FROM = Math.max(0, Math.round(Number(a['walk-from'] ?? 0)));
+const STEPS = WALK > 0 ? Array.from({ length: WALK }, (_, k) => WALK_FROM + k) : [null];
+const SHOTS = WALK > 0 ? ['marks', ...(PICTURES ? ['pictures'] : [])] : ['bare', 'marks', ...(a.shaded === true || a.shaded === 'true' ? ['shaded'] : []), ...(PICTURES ? ['pictures'] : [])];
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/status';
 const PAGE = '/src/world/marks/dev/pack.html';
 
@@ -67,16 +73,16 @@ try {
     await page.waitForFunction(() => Boolean(window.packDev), null, { timeout: 120000 }).catch(() => { throw new Error(`the pack page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const world = await page.evaluate(() => ({ shared: window.packDev.shared, land: window.packDev.land, faults: window.packDev.faults() }));
     if (!world.shared || !world.land) throw new Error(`the packs do not stand (shared ${world.shared}, la1 ${world.land}): ${world.faults.join(' | ')}`);
-    const lay = await page.evaluate(() => window.packDev.statusLay());
+    const lay = await page.evaluate((walk) => walk ? window.packDev.statusWalk() : window.packDev.statusLay(), WALK > 0);
     // The pictures' hand-set door: the cut's list entered by the world's own loader, before a picture is asked of it.
     if (PICTURES && !(await page.evaluate(() => window.packDev.statusCut()))) throw new Error('the status marks\' cut (assets-src/marks/status/pack.json) did not stand: run node src/world/marks/dev/status-cut.mjs');
     for (const floor of floors) {
-      for (const shot of SHOTS) {
+      for (const step of STEPS) for (const shot of SHOTS) {
         const before = await page.evaluate(() => window.packDev.statusHanded());
-        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot === 'pictures' ? { statusWay: 'picture' } : {}) };
+        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot === 'pictures' ? { statusWay: 'picture' } : {}) };
         const loaded = await page.evaluate((q) => window.packDev.load(q), asked);
         const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
-        const file = `${OUT}/${floor.id}-${name}-${shot}.png`;
+        const file = `${OUT}/${floor.id}-${name}-${step === null ? '' : `walk-${String(step).padStart(3, '0')}-`}${shot}.png`;
         writeFileSync(at(file), bytes);
         const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
         const after = await page.evaluate(() => window.packDev.statusHanded());
@@ -84,7 +90,7 @@ try {
         // The page lays a row over every body with a word in each picture it draws (a load draws more than
         // one, and not every body stands in the first one's view), and none where no word stands.
         if (shot === 'bare' ? handed.rows !== 0 : handed.rows < lay.bodies.length) throw new Error(`${file}: the page laid ${handed.rows} rows`);
-        facts.push({ file, floor: floor.id, window: name, width, height, shot, held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay, sha });
+        facts.push({ file, floor: floor.id, window: name, width, height, shot, step, held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay, sha });
         console.log(`status still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${handed.rows} rows and ${handed.marks} marks by hand, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }

@@ -24,7 +24,7 @@ import { layTeeth, teethCardOf } from './teeth-lay';
 import { heapOf, layPops, sparkCard } from './spark-lay';
 import { laySnag, snagCard } from './snag-lay';
 import { layEdge } from './edge-lay';
-import { layStatus } from './status-lay';
+import { layStatus, layStatusWalk } from './status-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -250,6 +250,8 @@ export interface Asked {
   /**
    * Of the lay `edge` alone (dev/edge-lay.ts): the step of a walk of plain hounds across the mark's outline under
    * the cut's look; the state's clock is so many ticks on and the cut's own time is held. Left out, no walkers.
+   * Of the lay `status` (dev/status-lay.ts, STATUS_WALK): the step of the walk of two foes with their marks on,
+   * for a film; the state's clock is so many ticks on. Left out, the twelve bodies stand.
    */
   walk?: number;
   /**
@@ -624,7 +626,17 @@ export function packState(asked: Asked, aspect: number): PackState {
     // The knight's feet, the hound's, then the disk's middle: the sheet reads the picture there.
     return { state, tick: tick + (asked.closing === true ? Math.round(asked.walk ?? 0) : Math.max(0, Math.round(asked.walk ?? 0))), at: [mid, laid.maker, laid.middle, ...laid.crowd] };
   } else if (asked.lay === 'status') {
-    const laid = layStatus(state, asked.marks !== 'none', (x, y, kind) => kind === 'boar' ? placeBoar(state, x, y) : placeHound(state, x, y, kind === 'elite' ? 'elite' : 'regular'));
+    const body = (x: number, y: number, kind: 'hound' | 'elite' | 'boar'): Enemy => kind === 'boar' ? placeBoar(state, x, y) : placeHound(state, x, y, kind === 'elite' ? 'elite' : 'regular');
+    if (asked.walk !== undefined) {
+      // The walk for a film (dev/status-lay.ts, STATUS_WALK): the step asked, the state's clock so many ticks on.
+      const walk = Math.max(0, Math.round(asked.walk));
+      const walked = layStatusWalk(state, asked.marks !== 'none', walk, body);
+      state.view.x = walked.middle.x;
+      state.view.y = walked.middle.y;
+      // Where the window looks, the knight's place, then every walker's.
+      return { state, tick: tick + walk, at: [walked.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...walked.bodies] };
+    }
+    const laid = layStatus(state, asked.marks !== 'none', body);
     state.view.x = laid.middle.x;
     state.view.y = laid.middle.y;
     // The grid's middle, the knight's place, then every body's: the sheet reads the picture there.
