@@ -4,6 +4,43 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 122: MARKS 117, 119, 120, 121 WITH THE LANDED MAIN OF T57 MERGED UNDER THEM, ONE SHA, MEASURED ANEW (Dec 7, 2026; written 5:11 PM MT, clock read)
+
+The lead's words: 3:58 PM MT on MARKS 117 ("when you hand it for a round it comes as ONE sha with the landed
+main merged under it"); 5:04 PM MT on MARKS 120, after his look at both sheets ("No no from me: Q1 KEEP and
+Q2 KEEP stand as your picks ... it stays dev alone until you bring main under it and say so"). His look, in
+his words: both sheets whole, reduced to about six tenths, not at true size.
+
+WHAT IT IS. Branch agent/world-marks-ring-law (a branch of its own: the handed shas of
+agent/world-marks-slivers stand as they were). The merge 69633c46aed98bd264283ce2037b6d4a7116b640: MARKS
+118 e161af19e297d84c5cb86f74e59f775afea13a65 (the landed main d84a114ef638213131950148c2f37b699f84ab89 with
+MARKS 115 over it, taken for the round of the tougher foes) merged under MARKS 121 7b12a99371093261e4f848bd547d290088e0549a.
+No fetch was made (the sha stood in this clone); main on the remote was d84a114e at 5:05 PM (git ls-remote).
+One conflict, closed by hand: this report (both sides kept). Against MARKS 118 the tree differs in 16
+files, all of the marks' own (src/world/marks, tests/world/marks, assets-src/marks/proof, this report);
+against MARKS 121 in no file of src/world/marks or tests/world/marks.
+
+WHAT RIDES IN IT OVER MARKS 118: MARKS 117 (the lap across on a straight piece; KEEP ruled 3:58 PM), MARKS
+119 (law 3, the test), MARKS 120 (the cure of law 3 on a ring; Q1 and Q2 KEEP, 5:04 PM), MARKS 121 (law 3
+on a lane's rounds, a test alone). Their prices and named faults are in their sections below, unchanged.
+
+MEASURED on 69633c46aed98bd264283ce2037b6d4a7116b640, each run alone, niced, nothing beside it:
+- the quick list (the command of MARKS 115's section): 198 files, 3,442 passed / 0 failed / 0 skipped
+  (184 s). MARKS 118: 196 files, 3,394 passed: 2 files and 48 clauses more, all of the marks' own.
+- tsc exit 0; build exit 0. Free space 9.7 GB.
+- the trailer check over d84a114e..HEAD: 40 commits, none without the trailer, the merge included.
+- NOT RUN: the whole npm test (the lead's rule of 3:36 AM MT Dec 6); any ride; any film; no still was
+  made on the merged tree (the sheets of MARKS 120 are of e1d9393a, before the merge: the game's files of
+  the marks are the same, the scene's are main's: a still of the merged tree is NOT DONE).
+
+THE ONE LINE FOR kit/REQUESTS.md (the lead's pen; the cheaper way of MARKS 120's Q1, not built, not
+needed by this sha): "marks_painter asks of the scene builder: the scene's shape `fade` takes the strength
+of its weak end too, so a fading run that does not end in nothing is ONE part, not a flat box under a
+fading one (MARKS 120: about half the parts of a cut ring's fade back)."
+
+NOT DONE: a still of the merged tree; the rows of MARKS 120's and 121's lists; all older rows.
+TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,461 at the writing. PICKS: 0 new.
+
 ## MARKS 121: LAW 3 HELD ON A LANE'S ROUND ENDS AND ROUND CORNERS; A TEST ALONE; DEV ALONE (Dec 7, 2026; written 5:05 PM MT, clock read)
 
 The row I named in the mail of MARKS 120 ("the clause of law 3 for a lane's round ends, red first if it
