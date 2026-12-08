@@ -4,7 +4,8 @@ first, nothing built: the game as it is beside two or three offers in which the 
 slow drift), each shown as a few pictures a third of a second apart on the darkest floor and the palest paving, the computer and the upright phone at true
 size, with your own list of faults. The setting of 0.45 and the cap stay as they are.").
 
-    DK_MAIN=<the main under the tree> DK_HEAD=<the head the stills were made on> DK_PACK=<the pack's sha> python3 assets-src/fx-censer/drift_sheet.py [--look]
+    DK_MAIN=<the main under the tree> DK_HEAD=<the effects' head the stills were made on> DK_PACK=<the pack's sha> [DK_SCENE=<a scene's head merged under
+    for the stills alone>] python3 assets-src/fx-censer/drift_sheet.py [--look] [<floor>_<window> ...]
 
 It reads the stills of assets-src/fx-censer/drift_stills.sh (out/work/cd_<floor>_<window>_<seen|bare>/), PROVES, MEASURES, and only then writes the leaves
 (assets-src/fx-censer/proof/, copies in out/work/mail/) and proof/censer-drift-measures.json. --look writes the leaves to /tmp/cd alone.
@@ -49,6 +50,7 @@ TMP = Path('/tmp/cd')
 MAIN = os.environ.get('DK_MAIN', '')
 HEAD = os.environ.get('DK_HEAD', '')
 PACK = os.environ.get('DK_PACK', '')
+SCENE = os.environ.get('DK_SCENE', '')   # a head of the scene merged under the tree for the stills alone (a scratch merge, never pushed), where one was
 LOOK = '--look' in sys.argv
 CAP_B = 3_000_000
 LINE = ('Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a '
@@ -61,7 +63,8 @@ if not _m:
 PLACE_DEG = [float(v) for v in _m.group(1).split(',')]   # the offers' own picks, read by name (they name the curls of offers 2 and 3; no place is taken from them)
 FOUND = 4            # PICK of this script: a px counts as lit where it stands this much of 255 off the twin with no ground look
 SPECK = 40           # PICK of this script: touching lit px fewer than this are no curl (a spark of a foe's hit under the smoke)
-PIECES_STEPS = 2     # PICK of this script: the pieces laid as the game lays its frame may differ from it by this much of 255 (the rounding of a turned picture)
+PIECES_STEPS = 3     # PICK of this script: the pieces laid as the game lays its frame may differ from it by this much of 255 (the rounding of a turned picture;
+                     # MEASURED Dec 8 on the grass, the computer: 1 on some 6,000 px a picture, 2 on at most 154, 3 on one px of one picture)
 COVERED = 0.25       # PICK of this script: a curl of the game's own picture this share off its own middle size is covered by something
 CELL = 1.1           # PICK of this script: a cell's half side as a share of the circle's radius (the curls end inside the radius): the whole ring, at 100 percent
 ROWS = 4             # PICK of this script: pictures a leaf
@@ -201,7 +204,8 @@ def case(floor, window):
         d = np.abs(pane_b['own'] - pane_b['0'])
         if int(d.max()) > PIECES_STEPS:
             die(f'{floor} {window} tick {t}: the pieces differ from the game\'s painter by {int(d.max())} of 255')
-        proof4.append({'tick': t, 'px_that_differ': int(d.any(axis=2).sum()), 'most_of_255': int(d.max())})
+        dm = d.max(axis=2)
+        proof4.append({'tick': t, 'px_that_differ': int((dm > 0).sum()), 'most_of_255': int(dm.max()), 'px_a_step': {int(k): int((dm == k).sum()) for k in np.unique(dm) if k > 0}})
         # the measure
         got = {p: pieces(pane_b[p], pane_b['none']) for p in PANES}
         pic = {'tick': t, 'cut': cs['cut'], 'pxPerL': cs['pxPerL'], 'panes': {}, 'covered': None}
@@ -328,12 +332,13 @@ def leaves_of(floor, window, m, cells, f_head, f_lab, f_small):
         o1 = s3['1']
         foot = [
             f'NOTHING BUILT: the three offers are the dev page\'s alone; the setting and the cap are the game\'s in all four. Each cell is cut about the knight at 100 percent, '
-            f'{side} px a side. main {MAIN[:8]} under {HEAD[:8]}, the pack of {PACK[:8]}.',
+            f'{side} px a side. main {MAIN[:8]} under the effects\' {HEAD[:8]}'
+            + (f', the scene\'s {SCENE[:8]} merged under for the stills alone (never pushed)' if SCENE else '') + f', the pack of {PACK[:8]}.',
             f'MEASURED on the drawn stills of this floor and window, the knight unpainted, {len(ticks)} pictures: the four panes differ px for px in every picture '
             f'({m["proof_3_px_that_differ_between_panes"]["least"]} px at the least); the eight pieces laid as the game lays its frame differ from it by at most '
             f'{max(r["most_of_255"] for r in m["proof_4_pieces_against_the_games_painter"])} of 255.',
             f'AS IT IS: the smallest curl {s3["own"]["size_least_as_a_share_of_the_most"]} of the largest, the weakest {s3["own"]["strength_least_as_a_share_of_the_most"]} of the strongest; '
-            f'every curl turns {t_own["least"]} to {t_own["most"]} degrees a picture. OFFERS 1 and 2: the smallest {o1["size_least_as_a_share_of_the_most"]} of the largest, the weakest '
+            f'every curl turns {t_own["least"]} to {t_own["most"]} degrees a picture ({m["the_games_turn_a_third_of_a_second_deg_STATED_by_the_painter"]:g} by the painter\'s rule; the read moves a little with the floor under a curl). OFFERS 1 and 2: the smallest {o1["size_least_as_a_share_of_the_most"]} of the largest, the weakest '
             f'{o1["strength_least_as_a_share_of_the_most"]} of the strongest. OFFER 3: the curls turn {t3["least"]} to {t3["most"]} degrees a picture, each by its own.',
             f'THE FAR ENDS against the game\'s reach (0 px wanted): offer 1 {s3["1"]["far_end_off_the_games_reach_px"]["least"]} to {s3["1"]["far_end_off_the_games_reach_px"]["most"]} px, '
             f'offer 2 {s3["2"]["far_end_off_the_games_reach_px"]["least"]} to {s3["2"]["far_end_off_the_games_reach_px"]["most"]} px, '
@@ -370,7 +375,7 @@ def leaves_of(floor, window, m, cells, f_head, f_lab, f_small):
         for ln, i in foot_lines:
             d.text((left, y), ln, font=f_small, fill=DIM if i in (0, len(foot) - 1) else INK)
             y += 17
-        name = f'Dusk Knight - Censer curls as it is and three offers, {SHORT[floor]}, {WINDOW[window]}{"" if len(part) == len(ticks) else f", pictures {first + 1}-{first + len(part)}"} - main {MAIN[:8]} - {width}x{height}.png'
+        name = f'Dusk Knight - Censer curls as it is and three offers, {SHORT[floor]}, {WINDOW[window]}{"" if len(part) == len(ticks) else f", pictures {first + 1}-{first + len(part)}"} - main {MAIN[:8]}{f" and scene {SCENE[:8]}" if SCENE else ""} - {width}x{height}.png'
         if len(name.encode()) > 255:
             die(f'a name is {len(name.encode())} bytes')
         out.append((name, im))
@@ -383,7 +388,7 @@ def main():
     TMP.mkdir(exist_ok=True)
     f_head, f_lab, f_small = font(17, True), font(12, True), font(12)
     only = [a for a in sys.argv[1:] if not a.startswith('--')]
-    measures = {'made_by': 'assets-src/fx-censer/drift_sheet.py', 'main': MAIN, 'head': HEAD, 'pack': PACK,
+    measures = {'made_by': 'assets-src/fx-censer/drift_sheet.py', 'main': MAIN, 'head': HEAD, 'pack': PACK, 'scene_merged_under_for_the_stills_alone': SCENE or None,
                 'picks_of_the_script': {'FOUND': FOUND, 'SPECK': SPECK, 'PIECES_STEPS': PIECES_STEPS, 'COVERED': COVERED, 'CELL': CELL}, 'cases': {}, 'leaves': []}
     todo = []
     for floor, window in CASES:

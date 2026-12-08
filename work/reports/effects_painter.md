@@ -1,5 +1,69 @@
 # effects_painter: report (newest on top)
 
+## Dec 8, 2026, 3:09 PM MT: THE CENSER'S CURLS, "A WREATH THAT TURNS AND NOT SMOKE THAT DRIFTS": ONE SHEET OF FOUR LEAVES, THE GAME AS IT IS BESIDE THREE OFFERS. NOTHING BUILT. NO TAKE. NO RIDE STORED. NOTHING OF THE GAME MOVED.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE LEAD, Dec 8, 2026, 2:32 PM MT, written down: "(2) A NEW ROW, YOURS, AFTER THIS ROUND ...: on the grass of level 1 the eight curls, all alike, evenly spaced and turning together, read as a wreath that turns and not as smoke that drifts (the scene builders doubt and mine). ONE sheet first, nothing built: the game as it is beside two or three offers in which the curls differ (in size, in strength, in where they stand on the ring, or by a slow drift), each shown as a few pictures a third of a second apart on the darkest floor and the palest paving, the computer and the upright phone at true size, with your own list of faults. The setting of 0.45 and the cap stay as they are." The mapper's row: O2127.
+
+THE TREE. The tools: agent/world-effects-o1036, main c367cc5158ffb162fb0c11c1d3a884822a9460e4 under 57d67d2eb9dfe10e59c51339a465b3ed639ad722 (taken, rides the round) under 6c46adc8 (the wing's film) under 3f32fe764728d0f7088b62b907f8d503ba1e35ae and 2a00839fc9c9547f1750f8cc82db5c8069d3d59a (this sheet's tools) and the commit of this entry (the leaves). THE STILLS were made on a scratch merge, NEVER PUSHED (scratch/censer-drift), of the scene's f617278a9316b2bd44c1ef000e617f15e8232944 (what the round lands of rule 6; db3f672f is that and a report) under 2a00839f, with the pack of 6c46e03242bfd073b368810b3f3f91ab2664ab8e and a stand-in copy of it holding the eight pieces. WHY: on main c367cc51 alone the scene shows the Censer's smoke in the ground looks' one layer, held at the other cap (MEASURED on a first set of stills, thrown away: curls laid at 0.82 and 0.92 of the game's strength read as the game's own, one at 0.88 as 0.99, and one at 0.70 as 0.87); "the game as it is" after this round is the smoke at its own setting, and that is what the lead and the scene builder looked at. Main had not moved at the making (read by ls-remote: c367cc51). The leaves' names say both.
+
+WHAT THE LEAVES ARE. Four leaves, a floor in a window each: the darkest floor (the grass, level 1.1) and the palest paving (level 1.5), the computer (1920x1080) and the upright phone (1179x2556). On each, four panes side by side and four pictures top to bottom, 20 ticks apart (a third of a second: sim_step_hz read by name), every cell cut about the knight at 100 percent (330 px a side on the computer, 398 on the phone). Seed 20261202, the dev page's rider carrying the Censer alone (--starter censer, zoom 0.75), rank one. The grass at ticks 240 to 300, the paving at 640 to 700.
+- AS IT IS: the scene's listing laid by the game's own painter (open.ts, censerSmoke): one picture of eight curls, turned whole.
+- OFFER 1: the eight curls each laid by itself, unlike in size (shares 1, 0.7, 0.78, 0.94, 0.66, 0.86, 1, 0.74 of the painted size) and in strength (1, 0.82, 0.7, 0.92, 0.76, 1, 0.72, 0.88 of the game's; never over it). A curl laid smaller is shrunk toward its far end, so the reach is drawn where the game draws it.
+- OFFER 2: that, and each curl moved round the ring by 0, -5, 4, -2, 6, -6, 0, 4 degrees: twos that stand close, wider clear between them.
+- OFFER 3: that, and a slow drift: the ring turns at a quarter of the game's turn, each curl sways round the ring by a beat of its own (to 9 degrees, never into its neighbour) and swells and thins by another beat (to 0.85 of its size and 0.72 of its strength). All by the tick of the rules.
+All are PICKS of src/world/effects/dev/drift.ts (CENSER_DRIFT), the dev page's alone; no number of the game is typed. A first set of picks (sizes to 0.58, strengths to 0.6, thin 0.55) was thrown away on a look: the weakest curls were all but unseen on the grass.
+
+HOW MADE (what I ran).
+- assets-src/fx-censer/drift_pack.py out/work/pa_pack out/work/cd_pack: the eight curls cut out of the pack's own frame fx-censer/curls into a stand-in copy of the pack (hard links, one sheet more), each frame's anchor at the curl's far end; what it measured of each curl in assets-src/fx-censer/drift-curls.json. Nothing of public/assets or packs.json is touched or committed.
+- bash assets-src/fx-censer/drift_stills.sh out/work/cd_pack: a case is two rides of the same ticks, SEEN (as a player sees it: own, offers 1 to 3) and BARE (the knight painted by nothing, for the measure: own, the pieces laid as the game lays its frame, offers 1 to 3, and a twin with no ground look). One ride at a time, eight rides, free disk read before each.
+- DK_MAIN=c367cc51... DK_HEAD=2a00839f... DK_PACK=6c46e032... DK_SCENE=f617278a... python3 assets-src/fx-censer/drift_sheet.py: proves, measures, then writes the leaves and assets-src/fx-censer/proof/censer-drift-measures.json.
+- The door of the dev page (dev.ts, censerDrift) lays an offer in the place of the game's painter and says what the game's painter says (the word of a listed look): without it the scene laid the offers in the ground looks' layer, 18 of 255 under the game's smoke beside them (seen on the scratch tree, cured in 2a00839f).
+
+PROVED by the script before a leaf was written, in all 16 pictures:
+1. the two rides are one ride (the knight's place and every body in view equal).
+2. a cell is the game's picture: the cut of the game's own pane is, px for px, its own px of the whole picture the page painted.
+3. the four panes are four pictures: no two equal px for px; the px that differ between two panes are 11,036 at the least and 41,472 at the most.
+4. the pieces are the game's paint: with the knight unpainted, the eight curls laid one by one as the game lays its frame differ from the game's painter by at most 2 of 255 in 15 pictures and by 3 of 255 on one px of one picture (the grass, the computer, tick 300); 5,316 to 8,467 px a picture differ at all, nearly all by 1.
+
+MEASURED on the drawn stills (the bare ride against its twin with no ground look; a px counts as lit at 4 of 255 or more; nothing read from the state the offers were laid into). Eight separate curls in every pane of every picture; no picture covered.
+| | as it is | offer 1 | offer 2 | offer 3 |
+|---|---|---|---|---|
+| smallest curl as a share of the largest (px lit), grass / paving | 0.85 / 0.86 | 0.41 / 0.41 | 0.41 / 0.41 | 0.35 / 0.48 |
+| weakest curl as a share of the strongest (mean step off the floor), grass / paving | 0.95 / 0.92 | 0.68 / 0.71 | 0.68 / 0.71 | 0.54 / 0.65 |
+| clear floor between two neighbours, least to most, degrees | 4.2 to 13.5 | 10.7 to 22.8 | 5.4 to 31.9 | 7.0 to 30.6 |
+| each curl's turn in a third of a second, degrees (7.5 by the painter's rule), grass | 7.2 to 7.8 | 7.2 to 7.9 | 6.9 to 7.8 | 0.1 to 4.1 |
+| the same on the paving (the read moves with the stones under a curl) | 5.7 to 8.7 | 6.3 to 8.4 | 6.3 to 8.1 | 0.2 to 4.4 |
+| px lit of the whole ring, the grass on the computer | 22,139 to 22,400 | 15,651 to 15,915 | 15,711 to 15,912 | 12,691 to 12,861 |
+| the far ends against the game's reach, px (0 wanted) | the measure | -0.9 to 0.4 | -1.6 to 1.0 | -0.8 to 1.2 |
+- THE SIZES AND STRENGTHS CLAIMED ARE THE ONES DRAWN: offer 1 on the grass, each curl's lit px as a share of the game's same curl 1.0, 0.49, 0.6, 0.88, 0.43, 0.74, 0.99, 0.54 (the squares of the size picks are 1, 0.49, 0.61, 0.88, 0.44, 0.74, 1, 0.55); its strength as a share of the game's 1.0, 0.83, 0.71, 0.92, 0.76, 1.0, 0.73, 0.88 (picks 1, 0.82, 0.7, 0.92, 0.76, 1, 0.72, 0.88).
+- THE PLACES CLAIMED ARE THE ONES DRAWN: offer 1's far ends stand 0.0 to 1.0 degrees from the game's (0 wanted); offer 2's on the grass, the computer, 0.0, -4.3, 4.1, -1.6, 6.1, -6.2, -0.1, 3.3 degrees (wanted 0, -5, 4, -2, 6, -6, 0, 4): within 0.7 degrees there and within 1.7 over the four cases (the far end is one px, and a weak curl's faint tip falls under the threshold).
+- THE RING'S MIDDLE, fitted through the far ends of the game's own picture, stands 0.985 to 0.987 of the circle's radius out, and within 0.9 px of the knight's ground point as the page said it in 12 pictures. In the 4 of the paving on the phone it stands 8.3 to 9.3 px above the place the page said: there the camera stands at the field's edge and he crosses the window at 8.2 to 8.5 px a tick, so the page's word of his place is a tick off the picture. The picture itself is whole: his health bar stands 0.19 L under the fitted middle there as in the other three cases (a one-off read of the red bar, not in the script; one picture's read fouled by his cape). UNKNOWN which of the two is the tick off; it changes nothing a player sees. It is why no place of this sheet is taken from the state.
+
+THROWN AWAY ON THE WAY: the first stills (main c367cc51's scene alone, the smoke under the other cap); the paving at ticks 220 to 280 (he rides beside the south wall, which stands over the lower half of the ring: 5 and 6 pieces in the game's own picture, caught by the script as covered).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds; my own list, no number given).
+- AS IT IS. ONE THING READS AS ANOTHER: eight curls of one family of shape, near one size (0.85) and one strength (0.95), stood round a circle and turning as one (every curl 7.5 degrees a third of a second): a wreath, a wheel of ornament laid on the floor, in a still and more so in motion. FLAT OR PLASTIC MATERIAL: each curl is a clean inked comma with one even edge; smoke has no edge that even. On the pale paving the curls over a pale stone go weak and the wreath reads as a ring of paisley marks.
+- OFFER 1. In one still it is less a wreath (no two neighbours alike). ONE THING READS AS ANOTHER stays in motion: the eight still turn as one wheel (MEASURED 7.2 to 7.9 degrees each). EMPTY OR UNFINISHED AREA: the small curls leave up to 22.8 degrees of bare floor, and the ring's lit px fall to 0.71 of the game's: the reach, which the smoke draws, is told by less.
+- OFFER 2. The twos that stand close read as clumps and the 31.9 degrees between them as a curl gone missing: EMPTY OR UNFINISHED AREA more than offer 1. Still one wheel in motion.
+- OFFER 3. The nearest to smoke of the four: no common turn (0.1 to 4.4 degrees, each by its own). EMPTY OR UNFINISHED AREA is its fault: at the thin end of its beat a weak curl stands at 0.54 of the game's strength and is all but unseen on the pale paving; the ring's lit px are 0.54 to 0.57 of the game's, the reach told worst of the four. FLICKER OR POP and MOTION THAT FLOATS: UNKNOWN from stills; a curl that swells and thins may read as a pulse. A film must show it before anything is built.
+- ALL FOUR: the eight shapes stay one family (commas of one hand): size, strength and place do not cure that; only curls of unlike shape would, and that is a take.
+- NOT A FAULT OF THIS ROW, seen on every leaf: he stands over the upper curls at this camera, so a player sees five or six of the eight.
+
+MY PICK, and what a build would be. Offer 3's motion (the slow turn and each curl's own sway) with offer 1's sizes, but the strengths held up: no curl under some 0.85 of the game's, and no thinning of strength by the beat (the swell in size alone), so the reach stays told on the paving. First a film of it beside the game as it is, both floors, the computer, a few seconds (as the wing's), and nothing built before the lead's look. A build after a yes: the eight pieces cut by script out of the take there is (no new take) and packed by the sheets builder; the painter in open.ts lays eight for one (mine); every stored view that holds the Censer's smoke moves and is named for the capture builder; the setting of 0.45 and the cap as they are.
+
+QUESTIONS, each with my pick.
+1. Which way on: my pick as above, by a film first; nothing built on it.
+2. Curls of unlike shape (a new take of the eight) if the film still reads as ornament: my pick NOT NOW; no take without the lead's line.
+3. The leaves made anew on the landed main: my pick NO, unless the round lands the smoke other than f617278a has it.
+
+NOT DONE: no film; nothing built; nothing of the game moved; no take; no ride stored. The evolved row and the iPad and the sideways phone are on no leaf (the order names the computer and the upright phone). The Keg's shadow on the dev page still waits on the scene's f617278a landing (it changes src/world/effects/kegs.ts). The wing: nothing built, the lead's look owed.
+
+MEASURED on this tree (the tools at 2a00839f and the sheet's script as committed here): npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts: 51 files, 51 passed; 822 passed, 0 failed, 0 skipped, 5 expected fail. npx tsc --noEmit -p .: 0. node tools/build.mjs: 0 (dist removed). The whole npm test not run. src/data/MANIFEST.json NOT MOVED by this work (it stands as in 57d67d2e).
+
+TAKES: none new; 37 in all since Dec 3. Free disk at the end: 2,282 MB (never under 1,872 on the way). The scratch merge is local and never pushed.
+
 ## Dec 8, 2026, 2:12 PM MT: THE WING'S FILM OF THREE PANES (the ruling of 1:16 PM), FOUR FILMS AND TWO LEAVES, ONE COMMIT OVER 0848df55. NOTHING BUILT. NO TAKE. NO RIDE STORED. NOTHING OF THE GAME MOVED. IT RIDES IN NO ROUND. THE PUFF'S COUNT ON THE NAMED PACK WRITTEN DOWN.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
