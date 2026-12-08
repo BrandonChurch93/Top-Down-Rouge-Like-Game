@@ -12,6 +12,53 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## O2047, THE PACK OF LAND 1 ANEW WITH THE POWDER-BADGER'S KEG LAID IN THE FIRST TWO KEYS OF HIS DEATH: agent/world-sheets-keg (the SECOND sha; over eb97721281f31a366b330d738cdc228e2e0750fe: f90c0063, the merge of the giants painter's 40b04d26b259d95d01be77c6a4a9e42db289d184, never rebased; 8664283f, THE PACK; and one commit of this file; the lead's order of 6:57 AM MT Dec 8; written 9:04 AM MT Dec 8, clock read; 7691 working minutes; free 7943 MB)
+
+### What it holds, a line a thing
+
+- **THE MERGE** f90c0063: 40b04d26 under my eb977212, no clash (`git merge --no-ff`, "Automatic merge went well"); 178 paths of the giants painter and the scene builder come with it, none of my folders.
+- **THE PACK** 8664283f, by `npm run art`: `public/assets/la1/la1-26.webp` (2048x1236 to 2048x1244; 1,909,040 to 1,911,414 B in the file; 10,125,312 to 10,190,848 B once loaded, 65,536 B more) and `public/assets/la1/pack.json`. MEASURED: of public/assets these two files moved and no other; 34 sheets before and after; 2,125 frames before and after; the 90 frames of body-la1-powder-badger lie anew on that one sheet; the four sources that changed are his keys/death-1.png, keys/death-2.png, edge/death-1.png, edge/death-2.png. `death-1` is 130x185 before and 157x185 now (the keg laid beside him), `edge-death-1` 131x187 to 159x187; `death-2` and `edge-death-2` keep their size, their pixels changed.
+- `pipeline/art/LEVELS.tsv` and `pipeline/PICTURE-MEMORY.tsv` made anew (`node pipeline/art/dev/levels.mjs --write`, `node src/app/doorways/picture-memory.mjs`): Land 1 whole 199,908,496 to 199,974,032 B (199.9 to 200.0 MB); the levels that load the Badger (LA1.3, LA1.5, LA1.7, LA1.9) 65,536 B more each; LA1.10, the land's heaviest, NOT MOVED (135,978,128 B). `pipeline/art/STAGES.tsv` not moved. `node pipeline/assets-rows.mjs --write`: 1,080 rows, nothing to write.
+- **THE LEDGER'S PEAK: 298,456,529 B = 298.5 MB of 300, the same to the byte as before the pack** (the Badger's sheet is in no level that makes the peak). It stands over the 297 line as it did on ff4d1634, by the lead's one round's exception; this pack adds nothing to it.
+- `src/data/MANIFEST.json` not moved; no stored ride moved or stored by me (the rides that draw the Badger dying are the capture builder's, O2063); `src/world/sheets/packs.json` not moved.
+
+### THE FAULTS OF pack --check, named
+
+- BEFORE the pack, on the merged tree f90c0063: exit 1, 4 faults, all four "the source ... has changed since the pack; run npm run art": assets-src/body-la1-powder-badger/keys/death-1.png, keys/death-2.png, edge/death-1.png, edge/death-2.png. The 22 other faults of the giants painter's own head (his measure) are not on this tree: his head lies over round T58, mine over T59.
+- AFTER: exit 0: 74 parts, 6 packs, 47 sheets, 3,238 frames, 60,281,600 bytes, whole; items 56 pictures, 3,474,018 bytes, whole; the menus' 2 pictures, 879,436 bytes, whole.
+
+### RED FIRST, as it was
+
+7:49 to 7:51 AM MT, on the merged tree before the pack: tests/world/sheets, tests/packs, tests/world/floors, tests/world/effects: 92 files, 2 failed, 90 passed; tests 2 failed, 1,444 passed, 5 expected fail: `held.test.ts` and `passed.test.ts` (the check's four faults). After the pack, 7:55 to 7:57 AM: 92 files, 92 passed; 1,446 tests passed, 5 expected fail.
+
+### MEASURED on 8664283f (7:57 to 9:03 AM MT; Chromium 156.0.8078.48 at /opt/pplx-chromium/chrome, software drawing by SwiftShader, for every check that rode on a browser)
+
+| what | result |
+|---|---|
+| `tsc --noEmit -p .` | 0 |
+| `node pipeline/art/pack.mjs --check` | 0, whole (above) |
+| the ledger's peak, `measure()` | 298,456,529 B |
+| build to /dev/shm | 0 |
+| boot mark check, three runs | 0, 58 PASS each |
+| THE FIRST LOAD'S BYTES (the same in all three runs) | wide 60 files 10,407,745 B; iPad 60 files 10,351,924 B; upright phone 60 files 10,237,627 B; sideways phone 60 files 10,311,217 B (730 B more in each window than on eb977212) |
+| bitmaps-check; lost-context-check stills | 0, PASS; 0, PASS |
+| my list by vitest (the same folders as for eb977212) | 799 files: 795 passed, 3 failed, 1 skipped; 10,353 tests: 10,277 passed, 3 failed, 14 expected fail, 58 skipped, 1 todo; 2,051.5 s |
+| of it: held.test.ts, passed.test.ts, tests/world/bodies/big/packed.test.ts (6 tests), big/badger-keg.test.ts (6 tests), big/badger.test.ts (21 tests), tests/doorways/rights.test.ts, tests/no-clock.test.ts | green |
+| THE PLAYED CHECK, `node tests/doorways/picture-memory-check.mjs`, no --write (8:37 to 9:02 AM) | 0: 119 PASS, 0 FAIL. iPad: the ride of LA1.10 246.6 MB in all and at its peak; the lord's Victory by Retry 248.9 MB, under 290; beside its land a ride holds 121.3 MB |
+| the stages' probe, one run each (dev build 0) | hand, computer window: sent at `rest`, 961.6 ms; last resort: most in one picture 1, the longest sending picture 705.1 ms on the computer window (274.0, 248.9, 705.1, 12.0) and 479.8 ms on the upright phone; retry: first step 1,379.4 ms after the press |
+
+THE THREE REDS OF THE LIST, each with its owner:
+
+1. `tests/world/bodies/outline-judge.test.ts`, 1 test: "baked after the judge's run; run the judge again: expected [ 'enemy_la1_powder_badger.boss' ] to deeply equal []". THE BODIES BUILDER'S (the judge, O2062): it is the red this pack is meant to leave until the judge runs over it.
+2. `tests/sim/cards/outside-rides.test.ts`, 1 test: "src/world/bodies/big/dev/flinch-count.mjs: place: a ride outside the players' way with no row in tests/sim/cards/outside-rides.list.ts". THE GIANTS PAINTER'S file (it came with 40b04d26; his head lies over T58, where that walk did not yet stand); the list is the cards and chests builder's. NOT MINE TO WRITE: no row was ordered of me here.
+3. `tests/world/bodies/tougher-states.test.ts`, 1 test: "the two sheets it names lie beside it". OF MY CLONE, not of the tree: the two proof pictures were not written out. With them written out, run alone after the measure: 1 file, 15 tests passed.
+
+The last resort's 705.1 ms on the computer window is one picture of one run (the sheets one a picture, 1 in each); on eb977212 the same was 248.5 and 487.5 ms in two runs. One run is no measure of a change: STATED, the machine's noise by my reading.
+
+### NOT RUN
+
+`npm test` whole; `npm run kit`; the probe's other cases and windows (they are eb977212's, above); no device. The judge and the page's rows of the picture memory are not mine (the bodies builder, the prober).
+
 ## STAGED LOADING ON LA1.10, THE SENDING AT REST AND THE LAST RESORT ONE A PICTURE: agent/world-sheets-rest, ONE commit over the head on trial ff4d16342d550742bcc851db4d60902becab0d8a (the lead's ruling of 2:35 AM MT Dec 8, (2) and (3); "as one sha over this cure", 4:56 AM; "merge trial/t59 ff4d1634 under your hand-in", 6:10 AM; written 7:44 AM MT Dec 8, clock read; 7611 working minutes; free 8,410 MB)
 
 **IT STILL CHANGES NOTHING A PLAYER MEETS.** The page calls no `tend` and hands no third thing to `enter` until the screens app builder's two lines land (the lead's ruling of 2:35 AM, (4)). This sha changes the door's rule for the moment of sending, its test, its probe and its dev build, PACK.md and this file. `src/data/MANIFEST.json` is not moved, no stored ride is moved, `public/assets/` and `src/world/sheets/packs.json` are not touched (`pack --check` whole, below), `pipeline/PICTURE-MEMORY.tsv` is the head's own (the prober's rows 62c7a0ce), not made again by me.
