@@ -42,7 +42,7 @@ NOT MEASURED:
   that proof, by the lead's order. No ride of the app was run by me.
 - The door on a real ride: the test is on the scene's demo state, as ordered.
 
-THE ONE SENTENCE TO THE APPS BUILDER (mailed 10:43 AM MT): "The door is LevelView.setFieldHalted(on: boolean)
+THE ONE SENTENCE TO THE APPS BUILDER (mailed with this hand-in): "The door is LevelView.setFieldHalted(on: boolean)
 (src/scenes/level/view.ts; its reader fieldHalted()): call it with true at the step RunUi.controllerLost goes
 up over live play and with false at the step it goes down; it stands through reset(), so a run begun anew
 needs your false."
