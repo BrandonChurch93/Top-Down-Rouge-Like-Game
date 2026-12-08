@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## T58 landed: main 17fae168 merged into both branches; rev 170, the landing rev, in the making (1:20 AM MT, Dec 8, 2026)
+
+- BY THE LEAD'S LANDING NOTICE of 1:04 AM MT, Dec 8 (STATED): origin main is 17fae1689f179d3a9914e6574024154ef6e00274, round T58, over d84a114e. MEASURED at my whole fetch, ended 1:05 AM MT: main is that sha, one commit of two parents, d84a114e and 9c5862c8; 9c5862c8 is one commit over the tested head `trial/t58` 8f656aa9; the landed tree differs from that head in `work/PICKS.md` alone (by `git diff --name-only`).
+- MY TWO MERGES, never rebased, never forced, each with its trailer, pushed 1:06 AM MT, Dec 8 (clock read): `agent/phase2-map` 24230965642319f756854ffa8571a8822a443333, main under rev 169 584acd5d, differs from main in `work/LAND1.md` and `work/OWED.md` alone; `agent/parts` fd55dac91fa7899f77c11702f4201c9291fd3b56, differs from main in this report alone (MEASURED by `git diff --name-only --no-renames`).
+- `src/data/MANIFEST.json` moves on my branches by the merge alone: it is main's, moved by the trial with three files more of `src/data/` (MEASURED by `git diff --name-only d84a114e 17fae168 -- src/data`, four paths). No commit of mine touches it. The stored rides that move on my branches are main's, by the merge alone (6 of `replays/`, 15 of `judged/`, MEASURED by the same diff); none is stored, recorded or played by me.
+- MEASURED on fd55dac9, 1:05 to 1:06 AM MT, nothing beside it on my machine: `npm run parts -- --check` exit 0 (built 248, stand-in 2,061, fallback 1); `tests/tools/parts*.test.ts` 7 files, 54 passed, 0 failed, 0 skipped. The whole npm test, tsc and the build: NOT RUN, by the lead's order.
+- FREE DISK: 1,744 MB at 1:14 AM MT (MEASURED by `df`); no new clone and no new tree.
+- NOT DONE at this stamp: rev 170 of `work/OWED.md` (the sweep by RULE G2, seven mails of 11:59 PM to 1:04 AM MT and the landing commit's message), its hand-in by its full sha; the fourteenth cut of `work/LAND1.md`; the reading anew of the 14 files of `work/reports/` that T58 moved on main.
+
 ## OWED rev 169, a plain rev between landings: the moved reports read anew (11:58 PM MT, Dec 7, 2026): HANDED IN
 
 - THE SHA: `agent/phase2-map` 584acd5d56e5ef79633303ff820db83965acc8ea, pushed 11:57 PM MT, Dec 7 (clock read), and handed in by mail to the lead in that minute. One commit over the thirteenth cut of `work/LAND1.md` 2ce93540, `work/OWED.md` alone (MEASURED by `git diff --name-only`); no merge: main is d84a114e still (MEASURED by `git ls-remote` at 11:57 PM MT). The trailer check clean. `src/data/MANIFEST.json` not moved by me; no stored ride moved or recorded.
