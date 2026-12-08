@@ -1,5 +1,135 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 93: THE REAL READER TURNS A LOCK IN ONE TEST FIGHT (the lead's order of 11:19 PM MT, (1)), AND THE STORED RIDES TO RECORD ANEW FOR THIS ROUND, BY PATH (2)
+
+WRITTEN 11:54 PM, Dec 7, 2026 MT (the clock read). THE HEAD: agent/boss-39, this report over
+8f313942367992ef903db20e17ea34f4eb8d70ab (the test), which stands over ccfab739a1f18287bd8fadc706dc99cfd26264c9
+(J 92 with the real reader, as handed). Over ccfab739 the head holds ONE new file,
+tests/sim/boss/wayout-real-reader.test.ts, and this report. No line of src/ moved (`git diff --quiet ccfab739
+HEAD -- src` says equal, MEASURED); nothing under src/data touched; no ride stored; nothing sent to A.
+
+### (1) THE TEST FIGHT: IT CAN BE BUILT BY THE RULES AS THEY STAND, AND IT WAS MET, NOT LAID
+
+tests/sim/boss/wayout-real-reader.test.ts, 167 lines, one clause.
+
+- WHAT IS RIDDEN: the first plain Warlord of the data (LA1.6), in the real loop with the registry's own modules
+  (buildModules, untouched: the real enemies, whose toldBlows is the contract's reader), by the bed's own
+  rider (EveryTickRider), as the roles' builder's bed rides it. The seed is the bed's first and 20 on. Nothing
+  is laid on the reader and nothing answers for it; no body is moved by the test.
+- THE TWIN: the same fight, seed and rider, stepped side by side, with the one call `toldBlows` taken off its
+  enemies' module, which the contract lets a module leave out. It is the fight as it was before the reader.
+- WHAT IS HELD: the two fights are the same step by step (the knight, every body, every hazard, the role's
+  own bag) up to one tick. On that tick the twin tells the Scimitar Reave, its cone on the field, a way out
+  found; the real fight found no way out (bossOwn(fight).way is null) and tells the plain attack, the Call to
+  Arms, in the Reave's place (ENEMIES-bosses.md l.145), no cone on the field. And the reader, asked by the
+  test of the real enemies on the real state, says a blow of a living guard of this Warlord's that is yet to
+  hurt; that guard stands in the tell of its card; no shape of it stands in state.hazards.
+- WHY THE FRAME'S BAG IS NOT COMPARED: it keeps the place the last check found (way), which a blow to come
+  moves with no lock turned; a clause that compared it would call the kept place alone a turn.
+
+MEASURED:
+- `nice npx vitest run tests/sim/boss/wayout-real-reader.test.ts`: 1 passed (1), 11:38 PM.
+- RED FIRST, by the mutant that takes the reader out (index.ts l.1311, the list read as NO_TOLD): 1 failed (1),
+  "the real fight and its twin never differed in 18000 ticks of the fight: the reader turned no lock", 11:39 PM
+  (/tmp/q12/mut-real-2.log); index.ts set back and compared equal to HEAD.
+
+STATED (a probe of mine printed from the clause, and the scratch copy; no test holds these figures):
+- The lock: tick 3168 of the ride, 2,987 ticks into the fight, the Warlord's loop 6. The guard: a Heavy
+  Shieldbearer in the tell of its Shield Shove (a fan). The blow hurts from 9 ticks after the lock to 18
+  after; the Reave would strike 54 after; the knight's reach is 2.4 L.
+- WHY NO WAY: the knight's hurt circle lies over the Shove's fan; the nearest ground clear of it is 0.348 L
+  away, which he can ride in the 9 ticks, so he is not caught in it and it is read as every other shape: he
+  may not wait in it while it hurts, and no stride of a ride may be struck by it. The check then finds no
+  place. With the growth of the places switched off (scratch) the answer is the same: the lock is turned by
+  the ticks of the way, not by the forbidden ground. Which rides it tried and where each was struck I did
+  not print: UNKNOWN.
+- THE LIMIT IT SHOWS (known, strict side): the check knows one wait where he stands and then one straight
+  ride. A way of two legs (out of the fan, wait it out, then out of the cone) is not searched. Whether such a
+  way stood at this lock is UNKNOWN. The cost where one does: a Reave less told, the plain attack in its
+  place; never a blow with no way out.
+- THE CLAUSE IS OF A RIDE THAT WAS MET: a change of the enemies, the rider or the role that moves this ride
+  may leave it with no such lock; the clause then says so in its first line. The mend is a new search.
+
+### THE SEARCH THAT FOUND IT (STATED: scratch /tmp/q12/scr5, the switches of J 92 laid on a copy of the tree)
+
+240 rides: the bed's four Warlords (LA1.6 and LA3.4 plain, LA1.9 and LA3.8 stronger), each ridden and stood
+still, over the 30 seeds from the bed's first and 2 on (/tmp/q12/search-1.jsonl).
+
+- 2,327 locks, 2,787 askings. A blow to come stood beside 1,080 locks, one entry at each (Shield Shove 801,
+  Cut-in 223, Hook 56); every entry read by its ticks. SHOT entries 0. One ownerId twice 0.
+- THE FIRST ASKING TURNED AT 19 LOCKS (the answer with the list is not the answer without it):
+  16 Muster Lines whose first aisle was refused and a later aisle taken (8 by a Cut-in, 8 by a Shield Shove);
+  3 Scimitar Reaves with no way at all, the plain attack played (2 by a Shield Shove, both in the test's
+  ride, LA1.6 seed 20261222; 1 by a Cut-in, LA1.9 stronger, seed 20261231).
+- All 19 in land 1: LA1.6 ridden 2 of 126 locks; LA1.9 stronger ridden 9 of 731, still 8 of 600. None in
+  land 3 (LA3.8 stronger: 870 locks, a blow beside 411, all with the knight standing still). LA1.6 with the
+  knight standing still and LA3.4 asked at no lock in these rides.
+- The kept place moved at 944 locks.
+- THIS CORRECTS WHAT I SAID AT 11:17 PM for the status to Brandon: on the 59 rides measured then the reader
+  turned no lock (0 of 196); on these 240 it turns the first asking at 19 of 1,080 locks with a blow beside
+  them, and takes a Reave away at 3.
+
+### (2) THE STORED RIDES TO RECORD ANEW FOR THIS ROUND, BY PATH (for the keeper of the recordings)
+
+STATED (scratch: each stored ride's own inputs played on this base, the reading of this head against the
+reading of main on the same base; /tmp/q12/st5-main-0.json, st5-D-1.json, cmp5.py). None is made by me.
+
+FIRST, THE BASE: on 72622092's data set (facc23d8) ALL 17 stored rides are refused before a step is played
+(made on 136ea754; MEASURED, tests/capture/players-ride.test.ts, 26 failed of 29 on this head and the same 26
+with my paths set back). All 17 are owed anew at the cut of the round by the base alone. Of them, these 6
+would differ from a recording made on that base without my rule:
+
+| path | reason | first checkpoint that differs | the end |
+|---|---|---|---|
+| replays/la7-5-all-seed-0.json | A LOCK TURNED (lock at step 14893: the first asking refused, the second passed) | 45, step 15482 | another ride after it: no end within the recorded steps |
+| replays/la1-5-all-seed-0.json | the kept place alone (lock at step 28579) | 91 of 137, step 28899 | the same |
+| judged/la1-5-none-seed-20261202-wide.json | the kept place alone (locks at steps 34045, 36013, 37962) | 89 of 107, step 36418 | the same |
+| judged/la1-1-none-seed-20261202-ipad.json | the kept place alone, BY THE READER (a Swarmer's Hook at the lock of step 26023) | 58 of 115, step 26139 | the same |
+| judged/la1-1-none-seed-20261202-phone-sideways.json | the kept place alone, BY THE READER (a Swarmer's Hook at the lock of step 26098) | 58 of 115, step 26125 | the same |
+| judged/la1-1-none-seed-20261202-phone-upright.json | the kept place alone, BY THE READER (a Swarmer's Hook at the lock of step 20708) | 47 of 111, step 20740 | the same |
+
+The 11 that play the same under both readings, checkpoint by checkpoint and to the same end (owed anew by the
+base alone): replays/la1-1-all-seed-0.json, replays/la1-1-death-revive.json, replays/la1-1-death.json,
+replays/la1-1-none-seed-0.json, judged/la1-1-none-seed-20261202-wide.json,
+judged/la1-1-none-seed-20261203-phone-upright.json, judged/la1-1-none-seed-20261203-wide.json,
+judged/la1-10-all-seed-20261203-ipad.json, judged/la1-5-none-seed-20261202-ipad.json,
+judged/la1-5-none-seed-20261202-phone-sideways.json, judged/la1-5-none-seed-20261202-phone-upright.json.
+
+A WORD FOR THE KEEPER: replays/la7-5-all-seed-0.json is the one whose inputs no longer fit the fight after
+checkpoint 45 (the knight of the recording steers at a fight that went another way): it wants a new ride,
+not the old inputs played again. The other five keep their inputs and their ends; only the hashes from the
+named checkpoint on are new.
+
+### MEASURED ON THIS HEAD (the tree of 8f313942, /tmp/wedge/tree4)
+
+- tsc --noEmit: exit 0 (11:38 PM).
+- The list, `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract/enemy-hit-kind.test.ts
+  tests/sim/contract/enemies-told-blows.test.ts tests/sim/enemies/told-blows.test.ts
+  tests/capture/players-ride.test.ts`, 11:39 to 11:50 PM, ended whole (LISTDONE, no ENOSPC; /tmp/q12/list-5.log):
+  Test Files 1 failed | 302 passed | 5 skipped (308); Tests 26 failed | 5217 passed | 46 skipped | 10 todo
+  (5299); 661.58 s. Over the run of ccfab739's code: one file and one test more, both passed. The 26 reds are
+  the same 26, all in tests/capture/players-ride.test.ts (29 tests | 26 failed): the stored rides refused by
+  the data set of the base, and the guard clauses built on them.
+- `nice npm run build`: exit 0, dist 996 files (11:51 PM). `node tools/plan-values.mjs --check`: equal.
+- The lattice, `STILL_KNIGHT=all nice npx vitest run tests/sim/boss/still-knight-lands.test.ts -t "LA8|control"`:
+  5 passed | 17 skipped (22), 191.33 s (11:51 to 11:54 PM).
+- The trailer check over d84a114e: 310 commits before this report's own, 0 with an empty field.
+- Free disk: 5,135 MB (11:54 PM).
+- NOT RUN: the whole npm test (the lead's rule of Dec 6); the mutants of wayout-others.test.ts again (no line
+  of src/sim/boss/index.ts or of that test moved since a30d5dc6, where 20 of 21 were red).
+
+### PICKS, NOT DONE, QUESTIONS
+
+- PICKS: none new. `node tools/picks.mjs --check`: src/sim/boss/index.ts holds 10 picks not in work/PICKS.md
+  (l.1002, l.1093, l.1117, l.1124, l.1145, l.1247, l.1251, l.1258, l.1261, l.1280) and 2 of the file are gone
+  (l.992, l.1004), as at ccfab739.
+- NOT DONE: no clause holds a Muster Line whose first aisle the reader moves (met 16 times in the search,
+  STATED); no clause holds a SHOT entry or a body twice in a real fight (none met in 299 rides); the two-leg
+  way is not searched (above); the known gap of a bolt in flight stands; no stored ride made anew; no
+  MANIFEST moved; nothing sent to A.
+- QUESTIONS: none. (The two-leg way: my pick is to leave it, the strict side, until a player's ride shows a
+  Reave withheld that he could have left.)
+
 ## J 92 WITH THE REAL READER (the lead's order of 10:27 PM MT): THE READER 72622092 IS MERGED ONCE UNDER THE TIP, THE CHECK READS THE CONTRACT'S toldBlows, EVERY FIGURE IS MEASURED ANEW. THE REAL READER TURNS NO LOCK ON 59 RIDES; NO SHOT ENTRY AND NO BODY TWICE STOOD AT ANY LOCK. src/data/MANIFEST.json MOVES BY THE MERGE ALONE, AND BY IT EVERY STORED RIDE IS REFUSED
 
 WRITTEN 11:16 PM MT, Dec 7, 2026 (the clock read). THE HEAD: agent/boss-39, this report over
