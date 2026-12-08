@@ -1,5 +1,101 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 94: THE REAL READER MOVES A MUSTER LINE'S AISLE: ONE CLAUSE MORE IN THE SAME TEST, RED FIRST, MET AND NOT LAID (the lead's order of 11:56 PM MT, (a)); MY FIVE ROWS OF THE KEEPER'S REV 168 READ (b)
+
+WRITTEN 12:15 AM, Dec 8, 2026 MT (the clock read). THE HEAD: agent/boss-39, this report over
+0dffcb816d82db63e7dc4a1fbd8419b32dd9d3c7 (the clause), which stands over
+c19402d2722ba87c1c50a3086600a27e1e519996 (J 93, as handed). Over c19402d2 the head moves ONE file,
+tests/sim/boss/wayout-real-reader.test.ts (245 lines now, two clauses), and this report. No line of src/ moved
+(`git diff --quiet ccfab739 HEAD -- src` says equal, MEASURED); nothing under src/data touched; no ride
+stored; nothing sent to A.
+
+### (a) THE CLAUSE: IT WAS MET AT ONCE, WITHIN THE HOUR
+
+- WHAT IS RIDDEN: the first stronger Warlord of the data (LA1.9), in the real loop with the registry's own
+  modules, by the bed's own rider, beside its twin with the one call `toldBlows` taken off the enemies'
+  module: as clause 1, on another seed (the bed's first and 15 on). Nothing is laid on the reader.
+- HOW THE ASKINGS ARE SEEN: the test watches the frame's own hand, FRAME.wayOut, through which every role
+  asks the way-out check. The watch hands each asking on to the hand as it stands and answers nothing
+  itself; it writes down the state asked for, the shapes laid and whether a way was found, and is taken off
+  again in a `finally`. Only the askings of the last step are kept.
+- WHAT IS HELD: the two fights are the same step by step up to one tick. On that tick both Warlords tell the
+  Muster Line, each with a way out found. The twin asked once and was given its aisle. The real fight's
+  first asking laid the same shapes as the twin's one and was REFUSED; exactly one asking of the real fight
+  passes, it is the last, and its shapes are another aisle. The role's own bag says another gap
+  (warlordOwn(fight).gap) and the sides on the field differ. And the reader, asked by the test of the real
+  enemies on the real state, says a blow of a living guard of this Warlord's that is yet to hurt, the guard
+  in the tell of its card (the helper `warned`, shared with clause 1).
+- THE FILE'S FRAME: `ride(strong, seedsOn, askings)` rides either Warlord; the two seeds stand as two named
+  numbers of the file (20 and 15 seeds after the bed's first), no number of the game.
+
+MEASURED:
+- `nice npx vitest run tests/sim/boss/wayout-real-reader.test.ts`: 2 passed (2), twice before the
+  commit of 11:59 PM: once as committed, once with a probe line laid in for that run alone and taken out
+  again (the file compared equal to the copy kept before it).
+- RED FIRST, by the mutant that takes the reader out (index.ts l.1311, the list read as NO_TOLD): 2 failed
+  (2), both "the real fight and its twin never differed in 18000 ticks of the fight: the reader turned no
+  lock" (/tmp/q12/mut-real-3.log, ended by 11:59 PM, the clock read after it); index.ts set back, `git diff --quiet HEAD -- src` equal.
+- `nice npx tsc --noEmit`: exit 0 (12:16 AM, on the head's tree with this report unstaged).
+- The list, one run alone, niced, on 0dffcb81: `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+  tests/sim/contract/enemy-hit-kind.test.ts tests/sim/contract/enemies-told-blows.test.ts
+  tests/sim/enemies/told-blows.test.ts tests/capture/players-ride.test.ts`, 11:59 PM to 12:10 AM, ended whole
+  (LISTDONE, no ENOSPC; /tmp/q12/list-6.log): Test Files 1 failed | 302 passed | 5 skipped (308); Tests 26
+  failed | 5218 passed | 46 skipped | 10 todo (5300); 668.01 s. Over J 93's run: one test more, passed. The
+  26 reds are the same 26, all in tests/capture/players-ride.test.ts: the stored rides refused by the data
+  set of the base.
+- `nice npm run build`: exit 0, dist 996 files (12:11 AM). `node tools/plan-values.mjs --check`: equal.
+- The lattice, `STILL_KNIGHT=all nice npx vitest run tests/sim/boss/still-knight-lands.test.ts -t
+  "LA8|control"`: 5 passed | 17 skipped (22), 194.01 s (12:11 to 12:14 AM).
+- Free disk: 5,129 MB (12:14 AM).
+- NOT RUN: the whole npm test (the lead's rule of Dec 6).
+
+STATED (the probe line of the run named above, printed from the clause; no test holds these figures):
+- The lock: LA1.9, seed 20261217, tick 4683 of the ride, 4,502 ticks into the fight, the Warlord's loop 5.
+  Two askings on that tick in the real fight: the first refused, the second given. The guard: a Pack Flanker
+  in the tell of its Cut-in (a capsule), which hurts from 22 ticks after the lock to 38 after.
+- The gap the role keeps: 0.177 in the real fight, -4.823 in the twin, 5.000 apart in the role's own
+  measure across the line (its unit I did not read back from the role's file, and where that lies on the
+  screen I did not draw: UNKNOWN).
+- By the search of J 93 (scratch) this is the commoner turn: 16 of the 19 locks the reader turned in 240
+  rides were Muster Lines that took another aisle; 3 were Reaves withheld.
+
+### (b) THE KEEPER'S LIST, REV 168 (76d4f6d1, work/OWED.md read by gh api with no fetch): MY ROWS THAT WAIT ON NOTHING
+
+The list names five (its section 2.1): O1512, O1826, O1827, O1849, O1885. Four are BUILT AND ON MAIN
+d84a114e; the keeper has not read them yet (his own words on O1885: "not read by me in this rev").
+- O1885 (a giant's lunge a solid cuts under its mark's width): J 78, ec7f8de3, under main (MEASURED by
+  `git merge-base --is-ancestor`).
+- O1849 (my readers that fill a hole) with O1300 (land 7's Quake as one mark with its hole): J 80, 2cab1048
+  and 4a744fbb, under main (MEASURED the same way).
+- O1826 (land 8's drum on a still knight held by a test): J 81, and J 83's two clauses; in main's log
+  (MEASURED: `git log d84a114e` names 321c4565 and dd64b495).
+- O1827 (a Breaker's Charge a solid stops ends on the solid's rim): J 82, 31db536f, and J 84 (the Twin's
+  second run); in main's log (MEASURED the same way); tests/sim/boss/run-stop.test.ts on main holds no todo
+  (MEASURED by `git show d84a114e:tests/sim/boss/run-stop.test.ts | grep todo`: no line).
+- O1512's REST STANDS: whether a stored ride carries a land's rule at a giant's inherited attack. It is a
+  read of rides that the base's data set refuses today and that are owed anew; I leave it until they are
+  recorded.
+
+THE NEXT ROW I TAKE, LAND 1 FIRST: O108 (with the boss's half of O94 and O190): addendum 007, rule 9, on
+REAL RIDES of land 1: "the locks that find no spot free of pockets, counted by field shape; on the walled
+fields, the locks counted by the cases of rule 5". What stands today is J 44's lattice of the knight's
+places on the Walled Courtyard and the Bridge (this report, J 44), not locks of rides. It is a measure,
+held by a test; it moves no rule of the game. The row's wait in the list (the riders' RIDE T28) is long
+past.
+
+### PICKS, NOT DONE, QUESTIONS
+
+- PICKS: none new. `node tools/picks.mjs --check` (12:16 AM): src/sim/boss/index.ts holds 10 picks not in
+  work/PICKS.md (l.1002, l.1093, l.1117, l.1124, l.1145, l.1247, l.1251, l.1258, l.1261, l.1280) and 2 of the
+  file are gone (l.992, l.1004), as at J 93.
+- NOT DONE: no clause holds a SHOT entry or a body twice in a real fight (none met); the two-leg way is not
+  searched (ruled: left, a known limit); the known gap of a bolt in flight stands; no stored ride made anew;
+  no MANIFEST moved; nothing sent to A.
+- ONE THING OF LAND 1 THAT IS NO ROW OF THE LIST: tests/sim/boss/giant-last-resort.test.ts l.238 is a todo,
+  "pinned with a lane shorter than one tick of the lunge, it still attacks the knight who stands still". A
+  cure would be a rule of the game; I build nothing of it without the lead's word.
+- QUESTIONS: none.
+
 ## J 93: THE REAL READER TURNS A LOCK IN ONE TEST FIGHT (the lead's order of 11:19 PM MT, (1)), AND THE STORED RIDES TO RECORD ANEW FOR THIS ROUND, BY PATH (2)
 
 WRITTEN 11:54 PM, Dec 7, 2026 MT (the clock read). THE HEAD: agent/boss-39, this report over
