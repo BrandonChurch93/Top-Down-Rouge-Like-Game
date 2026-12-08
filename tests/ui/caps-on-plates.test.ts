@@ -602,7 +602,7 @@ describe('a word is set up and down by its capitals only where it stands alone i
       of.count += 1;
       if (rows > of.deep) { of.deep = rows; of.at = f; }
     }
-    console.log(`caps-on-plates: TAILS ON THE RIM (ruling (B), a fault of the kit's row): ${onRim.length}${[...plates.entries()].sort().map(([key, of]) => `\n  ${key}: ${of.count}, the deepest ${of.at}`).join('')}`);
+    console.log(`caps-on-plates: TAILS ON THE RIM (ruling (B), a fault of the kit's row): ${onRim.length}${[...plates.entries()].sort().map(([key, of]) => `\n  ${key}: ${of.count}, the deepest ${of.at}`).join('')}\n  AT THE TEXT SIZE AS CARRIED, each: ${onRim.filter((f) => !/_t\d+\.json/.test(f)).join('; ') || 'none'}`);
     console.log(`caps-on-plates: words short of 2 clear rows that stand lower than on main's line (ruling (B)): ${lower.length}${lower.slice(0, SHOWN).map((f) => `\n  ${f}`).join('')}`);
     expect(onRim.filter((f) => !/\(lift [0-9.]+\)$/.test(f))).toEqual([]);
     expect(onRim.map((f) => Number(/\(lift ([0-9.]+)\)$/.exec(f)?.[1])).filter((lift) => lift > TAIL_LIFT_MOST_PX)).toEqual([]);
