@@ -24,6 +24,32 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 173: THE FRAMES' SHEET TOOL READS THE MARK'S OWN SIZE FROM THE DATA; ITS WORDS TYPED IT (1:42 PM MT, Dec 8, 2026; 7,692 working minutes)
+
+MY OWN ROW, named in the hand-in of MARKS 172 (the lead's standing word: "if I have given you no next row, name yours in one line and build it"). ONE sha over ec2545eecca35013b32ea8216a7cc18a69702d6d (MARKS 172); main not merged. FOR THE ROUND AFTER by my pick: ec2545ee is my sha of the round whose cut line is 3:00 PM MT, so that the round list does not move again for a tool's word.
+
+THE FAULT, mine, of MARKS 167: `src/world/marks/dev/status-frames-sheet.py` typed the mark's own size in a sheet's line ("the plan's 0.40 L with its floor"), the last figure of the game typed in that tool's words; the game reads it by its name (src/world/marks/status.ts: proseNumber('status_icon_L')). A change of the plan's size would have left the sheet saying the old one. In no build: a tool's words alone.
+
+THE CURE, a line a thing:
+- `src/world/marks/dev/status-frames-sheet.py`: prose(name) reads a number of the plan's prose from src/data/views.json by its name; the line says it so. As it says now, read from the tool: "the plan's 0.40 L with its floor": the same words as before, from the data.
+- `tests/world/marks/status-item.test.ts`: a block "MARKS 173" of 3 clauses: the search finds the size said in L with a nought more or none and passes over another length (the figure made from the data, typed nowhere); no tool of the status marks in the dev folder (status-*.py, .mjs, .ts) types the mark's own size in L in any line; the frames' tool asks its reader for the name and reads views.json. The other tools of the dev folder are not searched: the gust's sheets say a card's depth of the same length, another thing.
+
+RED FIRST (out/work/marks/run/m173-red.log, the test against the tool of MARKS 172): Tests 2 failed | 30 passed (32); exit 1: the one line of the tool, and the tool asked the data for nothing of that name.
+AFTER (out/work/marks/run/m173-after.log): Tests 32 passed (32); exit 0.
+
+MEASURED on the final tree, the run ALONE on this machine and niced (nothing beside it):
+- the LIST (the same files as in MARKS 171 and 172; out/work/marks/run/m173-list.log): Test Files 235 passed (235); Tests 3754 passed (3754); Duration 209.60s; exit 0.
+- tsc: tsc exit 0. build: exit 0 (out/work/marks/run/m173-build.log; dist thrown away). src/data differs from 038d371f in 0 files. src/world/marks/status-item.ts untouched (blob 0f9827cd2f9d996bbeacd11543d43c3210b03997).
+- THE TOOL STILL RUNS: on the kept stills of MARKS 167 into a throwaway folder: exit 0, 5 sheets written and thrown away. NOT LOOKED AT by me: none of them (the line's words are the same as before, read from the tool above). They are no proof and are in no sha.
+
+NOTHING OF THE GAME CHANGED. No sheet made for a look, no picture, no proof. NOT RUN: the whole npm test. NOT PLAYED: the stored rides.
+
+NOT DONE (carried): Brandon's word on the iPad's size (32 stands) and on the name's value; the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a); waits on the lead's order of the pack cut).
+
+Free space at the writing: 4250 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
 ## MARKS 172: THE FRAMES' SHEET TOOL SAYS THE SIZE OVER A PLAIN FOE BY THE RULE THAT STANDS, ITS TWO SIZES READ FROM THE DATA; IT SAID "24 POINTS", THE RULE REFUSED (1:35 PM MT, Dec 8, 2026; 7,685 working minutes)
 
 MY OWN ROW, named in the hand-in of MARKS 171; the lead's word of Dec 8, 2026, 1:30 PM MT: "MARKS 172 (the sheet tools words say the rule of 169 with the size read from the data, a failing test first, ONE sha over 8edbf7f4, no sheet): YES". ONE sha over 8edbf7f4f00d1434213e34588c2063f58321042a (MARKS 171); main not merged.

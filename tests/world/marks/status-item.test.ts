@@ -475,3 +475,31 @@ describe('MARKS 172: a sheet tool of the marks says the size over a plain foe by
     expect(text.includes('"settings.json"')).toBe(true);
   });
 });
+
+describe('MARKS 173: a sheet tool of the status marks says the mark\'s own size from the data, typed in no line', () => {
+  const DEV = 'src/world/marks/dev';
+  /** The mark's own size said as so many L, with or without noughts after it. Made from the data. */
+  const inL = (): RegExp => new RegExp(`(?<![\\w.])${String(proseNumber('status_icon_L')).replace('.', '\\.')}0*\\s*L\\b`);
+
+  it('the search finds the size said in L, with a nought more or none, and passes over another length', () => {
+    const n = String(proseNumber('status_icon_L'));
+    expect(inL().test(`the plan's ${n}0 L with its floor`)).toBe(true);
+    expect(inL().test(`a mark of ${n} L`)).toBe(true);
+    expect(inL().test(`1${n} L; ${n}5 L; ${n} px; x${n} L`)).toBe(false);
+  });
+
+  it('no tool of the status marks in the dev folder types the mark\'s own size in L', () => {
+    const dir = join(ROOT, DEV);
+    const tools = readdirSync(dir).filter((f) => /^status-.*\.(py|mjs|ts)$/.test(f)).sort();
+    expect(tools.length).toBeGreaterThan(1);
+    const says: string[] = [];
+    for (const f of tools) readFileSync(join(dir, f), 'utf8').split('\n').forEach((line, i) => { if (inL().test(line)) says.push(`${f} l.${i + 1}`); });
+    expect(says).toEqual([]);
+  });
+
+  it('the tool of the frames\' sheets asks the data for it by its name', () => {
+    const text = readFileSync(join(ROOT, DEV, 'status-frames-sheet.py'), 'utf8');
+    expect(/prose\((['"])status_icon_L\1\)/.test(text)).toBe(true);
+    expect(text.includes('"views.json"')).toBe(true);
+  });
+});
