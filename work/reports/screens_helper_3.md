@@ -2,6 +2,72 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 8, 2026, 5:11 AM MT: O2008, THE ROW OF STATUS MARKS UNDER A BOSS'S BAR (branch `agent/screens-3-status`, over the round on trial `trial/t59` 271d88f1a)
+
+THE RULINGS: the lead's of Dec 8, 3:31 AM MT ((1) one place for every kind, flush at the left end of the bar under the foot of the block of the kind, the room of five one unseen element; (2) the strip grows by the row for every kind while the bar of a boss shows, a mark or none; (4) the lay of column C of MARKS 151: gaps even, tops level, the contract's order, grown from the left end, no kept places, no strip, whole pixels; Chill's pips by code, blue, as many as its stacks) and of 3:44 AM MT (the size is the plan's number in every window; ONE number in ONE place for each window).
+
+WHAT IS BUILT
+- `src/ui/status-row.ts` (new, pure, in whole device pixels of a window): `layRow(left, foot, chip, shown, stacks, shapes)` gives the marks and the room of five; `rowElements` turns them to layout elements (the room: a name, a box, a pin and nothing drawn; a mark: the kit's part `icon.status.<kind>`; a pip: two rounds, the dark outline and the blue middle). THE SIZE: `CHIP_UNITS`, one line a family, each `hud_status_chip_pt` by name; 24 on the computer is a change of the line `computer:` and of no other (the stills at 24 were made so, in a scratch build).
+- `src/ui/status-row-bar.ts` (new): `barStatuses` (what the bodies of the bar show, none that is gone, nothing while no boss stands) and `bindStatusRow` (the row's left end is the left end of the file's `boss health bar`; its top stands the gap under the foot of the block of the fight's KIND, the number `hudTopShare` tells the camera, so it stands in one place through the kind's moments).
+- By the lead's lend of 3:31 AM: `src/ui/binders/boss_bar.ts` (one import, one call, `file` taken from the context) and `src/ui/hud-top.ts` (one import; `hudTopShare` ends at the row's foot for every kind; `hudRowShare` is not touched).
+- Tests: `tests/ui/status-row.test.ts` (22 clauses) and `tests/ui/status-row-bar.test.ts` (23), red first (7be950370: 44 failed, 1 passed).
+
+THE STAND-INS, each said in the code where it stands
+1. THE READER OF THE STACKS (`stacksOf`, status-row-bar.ts): the contract tells what a body shows (`Enemy.shown`) and no stack, and the weapons builder's reader (O2020) is not in: no stack is told, so a Chill that shows carries ONE pip. To undo: his reader in that one line.
+2. THE FIVE PARTS (KIT 117, O2019): the register of the base holds no `icon.status.*`; a mark whose part the register does not hold is laid as a square of the chip and drawn as the kit's plain stand-in face. With the five rows in, each is laid within a pixel of the painter's `statusPictureBox` (a clause holds it once they are registered).
+3. THE WINDOW OF A FILE (`referenceLayout`): a binder is handed its file and not its window (`BindContext`, the app builder's), so the row is laid in the family's reference window: whole pixels in the four judged windows, within a pixel of whole in a window of another size. To undo: `lay` from the context once it carries the window (asked of the app builder).
+
+PICKS (each with its line)
+- ONE SCALE FOR THE FIVE: the longest side of any of the five pictures is the chip (the painter's "a mark is fitted into its chip, never stretched to it", MARKS 151); within a pixel of his fitted boxes.
+- THE ONE LENGTH between two neighbours is what a row of chips leaves between its two broadest marks, in whole pixels (4 / 7 / 11 / 11 px at a chip of 16 / 32 / 48 / 48).
+- THE TWINS (ENEMIES-bosses.md l.98, one bar): a mark shows while either body bears the status; the pips are the most stacks either bears.
+- THE CHIP DOES NOT GROW WITH THE TEXT SIZE (it is a picture; the strip told to the camera is the same at the three Text sizes, as before).
+- THE LOOK'S SHARES (gap .1, pip .07, rim .06, the blue and the outline) are said again in src/ui and held to the painter's `STATUS_MARK` and `STATUS_PIP` by a clause, not read from his module: it reads the painted world's register (Pixi), and hud-top.ts is pure.
+- "THE BAR IN THE TOP STRIP" of the stills is read as the fifth kind, `dread` (the bar in its band).
+
+THE STRIP WITH THE ROW (MEASURED, printed by tests/ui/status-row-bar.test.ts; px of the window's height, the reference insets counted)
+| window | chip | giant (bar) | dread | lord (captioned) | runner | twin |
+|---|---|---|---|---|---|---|
+| wide 1080 | 16 | 207.5 to 225 (19.2% to 20.8%) | 254.5 to 272 (23.6 to 25.2) | 267 to 285 (24.7 to 26.4) | 260 to 278 (24.1 to 25.7) | 265.5 to 283 (24.6 to 26.2) |
+| iPad 1536 | 32 | 316 to 351 (20.6 to 22.9) | 375 to 410 (24.4 to 26.7) | 413 to 448 (26.9 to 29.2) | 404 to 439 (26.3 to 28.6) | 412 to 447 (26.8 to 29.1) |
+| upright phone 2556 | 48 | 574.5 to 627 (22.5 to 24.5) | 634.5 to 687 (24.8 to 26.9) | 609 to 662 (23.8 to 25.9) | 600 to 653 (23.5 to 25.5) | 612 to 665 (23.9 to 26.0) |
+| sideways phone 1179 | 48 | 283.5 to 336 (24.0 to 28.5) | 343.5 to 396 (29.1 to 33.6) | 370.5 to 423 (31.4 to 35.9) | 361.5 to 414 (30.7 to 35.1) | 373.5 to 426 (31.7 to 36.1) |
+The strip is told for the whole of a ride (the camera is told the block of the level's first kind of bar at the start, `hudTopShare(lay, text, first)`), so the growth is in every ride from its first step, a boss or none.
+
+A STORED RIDE AND ITS HASH (MEASURED, `node tools/replay.mjs`, the 6 of replays/ and the 15 of judged/, 4:09 to 4:28 AM MT)
+- 20 of 21 end on their own hash at every checkpoint. A stored ride carries its view in its start (`start.view.hudTop`: 2.59375 on the computer, the block's foot) and is played from its own file, so no hash of a stored ride moves by O2008.
+- 1 of 21 FAILS, and it is not of O2008: `judged/la1-5-none-seed-20261202-wide.json: checkpoint 96 of 107: recorded bossDeath at step 40578 (world tick 39856) hash 738950526d900b83, played bossDeath at step 40578 (world tick 39856) hash 197437a7ac226de8`. MEASURED again alone with the base's own src/ui/hud-top.ts in the tree: the same red, the same two hashes. It is the base's (trial/t59 271d88f1a).
+- BUT NO STORED RIDE IS A RIDE OF THE PAGE ANY MORE: the page now tells the camera the row's foot (2.8125 on the computer for a giant, not 2.59375), so a ride recorded now begins with another view. `tests/capture/players-ride.test.ts` says it: 27 failed, 6 passed with O2008 ("There is no window \"null\" in the config.": no window of the config gives the stored view). The one recording is to be made anew, as the ruling of 3:31 AM (2) foresaw.
+
+THE OTHER OWNERS' TESTS THAT READ THE STRIP (108 test files name hud-top, hudTopShare or a stored ride; the list was begun whole at 4:30 AM and STOPPED at 4:52 AM: 14 files had ended in 22 minutes; the rest is NOT RUN here, see NOT DONE)
+- ENDED, green with O2008: tests/sim/rider/camera-ring-top, tests/scenes/level/warning-seen, number-stack, bar-over-body, aura-clear-of-bar, tests/capture/chest-wait, barrier-rides, judged-ride, tests/bots/bar-view, tests/sim/director/walls-ride, tests/ui/words-made, hand-pictures-played, ride-list.
+- RED with O2008: tests/capture/players-ride.test.ts, 27 failed, 6 passed (alone again, 4:52 AM: the same). With the base's own hud-top.ts in the tree, alone: 1 failed, 32 passed (the base's one: "judged/la1-5-none-seed-20261202-wide.json passes the guard, played whole", the ride that fails `replay` too). So 26 of the 27 are of the growth, the capture builder's to cure by the new recording.
+- tests/ui and tests/app whole: in the whole run of the hand-in (its reds are in the mail, word for word).
+
+THE STILLS (in /tmp of my sandbox and mailed; none committed): THE TOOL'S TRIAL, not a moment of a stored ride. A fight of each kind is ridden in the built page to the boss standing (`barKindFights`, tick 271), then the tool SETS `Enemy.shown` on the bar's bodies and draws; the game's own binder lays the row. A scratch build, the tree untouched (a scratch vite config): the register gains the five rows of KIT 117 as the kit builder named them (the painter's five files of the base, assets-src/marks/status/, byte for byte, kind piece), and the stand-in reader reads the stacks the tool tells. Each sheet is made by a script that first PROVES every two stills of a row differ (the pixels that differ lie in the room of five and nowhere else: the computer's giant, 163 pixels with one mark, 603 with five, 12 between one pip and two). Base: trial/t59 271d88f1a (later than the 9:28 PM main).
+- `O2008-wide-plan-size.png`, `O2008-ipad-plan-size.png`, `O2008-phoneUpright-plan-size.png`, `O2008-phoneSideways-plan-size.png`: a row a kind (giant, Dread giant, lord, Runner, Twins), a column a set (one: Chill with 1 pip; three: Bleed, Chill with 2 pips, Shock; five with 1 pip; five with 2 pips), true size.
+- `O2008-wide-plan-size-beside-24.png`: the computer at the plan's 16 beside 24 (the one line `computer:` changed in the scratch build). At 24 the WHOLE picture differs from 16, a mark or none (109,982 pixels with no mark on the giant): the strip is 9 px deeper and the camera sets the field lower. The growth follows the size that is built.
+
+WHAT A FRESH EYE WOULD FAULT (seen in my own stills)
+1. ON THE COMPUTER AT 16 THE MARKS ARE TOO SMALL TO READ: 9 to 14 px broad under a bar 38 px high and 625 long; a pip is 4 px across with a blue middle of 2 by 2. One pip and two are told apart only by looking for them. At 24 the five read as pictures and a pip is 5 px with a blue 3 by 3: still small, but seen.
+2. UNDER A LORD, A RUNNER AND THE TWINS THE ROW IS NOT AT THE BAR: it stands under the foot of the kind's block, so under the height of the phase plate, the gate's clock or the Twins' line, at the left where nothing of the block stands above it (the lord's phase plate hangs at the right). It reads as loose marks on the field, not as the bar's. It is the place ruled (one rule for all); under a lord the row would fit beside the phase plate with no growth of the strip.
+3. NO STRIP BEHIND THE MARKS, as ruled: on the grass they hold; over a banner, the ring's line or a palisade they lose their edge (the sideways phone's giant: Shock on a blue banner; the upright phone's Twins: the row on the ring's line).
+4. THE STRIP'S COST ON THE SIDEWAYS PHONE: 53 px of 1179 more for every kind, in every ride, a status weapon carried or not: a lord's strip goes from 31.4% to 35.9% of the window's height, the Twins' to 36.1%.
+5. THE ROOM OF FIVE IS RARELY FULL, and the camera pays for it from the first step of every ride.
+6. THE FIRST MARK STANDS AT THE TIP OF THE BAR'S POINTED END (the left end of the bar's box), not under the end of its red: under a Dread giant it stands under the band's slant.
+7. THE KNIGHT CAN STAND UNDER THE ROW in a ring fight, as under the bar (the sideways phone's lord, tick 271: his helmet is at the row's height).
+
+NOT DONE
+- The reader of the stacks is not wired (stand-in 1); the five parts are not in the register of this base (stand-in 2): a body's marks show as stand-in squares and Chill with one pip until both land. The row must land WITH KIT 117 and the weapons builder's b7b9d739d, and then the one line of `stacksOf`.
+- The window is not handed to a binder (stand-in 3).
+- NOT RUN: of the 108 files that read the strip or a stored ride, the 94 that had not ended at 4:52 AM, less those of tests/ui and tests/app (in the whole run): the rest of tests/sim (30 named), tests/scenes (18), tests/capture (8, of which 4 ended), tests/bots (5, 1 ended), tests/world (9), tests/tools (5), tests/doorways (1), tests/config.test.ts. The list is /tmp/b/o2008/dep-tests.txt of my sandbox, made by `rg -l "hudTopShare|hud-top'|hudRowShare|bossBarFile|stripBottomPx|replays/|committedReplays|stored ride" tests`.
+- No recording: one, by the capture builder, after the movers are joined.
+- The other Text sizes of the words rule and ACROSS wait behind this (the standing order).
+
+QUESTIONS, each with my pick
+1. The reader: merge b7b9d739d into this branch and wire it now, or one line after it lands? PICK: after it lands, a sha of mine of one line and one clause.
+2. The window for a binder (`lay` in BindContext, the app builder's): asked of him; until then the stand-in.
+
 ## Dec 8, 2026, 2:10 AM MT: THE RIVET ENDS THE ROOM AT EVERY TEXT SIZE (the lead's ruling of 1:54 AM, (b); branch `agent/screens-3-seatroom`, over 6fffc0396)
 
 THE RULING: (a) the room a rivet ends at Text 150 stands as built; (b) "THE RIVET ENDS THE ROOM AT EVERY TEXT SIZE on a plate whose face bears a picture in the rows of the word (ruling (C) at 100, 125 and 150 alike, one rule and no case by size)"; (c) the lines under at Text 150 stay as they are.
