@@ -50,7 +50,7 @@ MEASURED by the game's own composer and its own rule of laying a picture (`pipel
 
 The widest draw of a file is its own width times the largest scale it is drawn at (px of the screen for one px of the file). A whole picture: its drawn size over its own. A frame or a plate, whose middle is stretched by design: the scale of its corners and caps. A floor, laid at its own scale and cropped: that scale, and how much of the file is ever shown. `stand-in`: the page draws a stand-in still, and the picture is laid in the stand-in's box. `role`: the page draws no picture for the role yet, and the picture is laid by the record's rule. The px a file has over its widest draw is its width less that: under 0, the file is drawn larger than it is cut.
 
-CUT WIDER THAN ANY USE: 21 files, 10,193,796 B loaded (10.2 MB). REASONED from the measure, nothing cut: each at its widest draw would load 8,801,980 B, 1,391,816 B less (1.4 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 50 files.
+CUT WIDER THAN ANY USE: 21 files, 10,193,796 B loaded (10.2 MB). REASONED from the measure, nothing cut: each at its widest draw would load 8,517,648 B, 1,676,148 B less (1.7 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 50 files.
 
 DRAWN LARGER THAN CUT in some window: 52 files; in a judged window: 32. AT ITS OWN SIZE: 39. NOT DRAWN by the page: 10.
 
@@ -59,6 +59,7 @@ The largest free trims, by the bytes a cut to the widest draw would give back:
 | File | px | Widest draw | px over | Bytes loaded | At its widest draw | Given back |
 |---|---|---:|---:|---:|---:|---:|
 | `kit/bar.escape.track.rim.png` | 1651 x 104 | 1207 | 444 | 686,816 | 366,928 | 319,888 |
+| `kit/plate.boss_name.png` | 1021 x 147 | 737 | 284 | 600,348 | 312,488 | 287,860 |
 | `kit/bar.boss.track.png` | 2048 x 94 | 1656 | 392 | 770,048 | 503,424 | 266,624 |
 | `kit/bar.boss.track.rim.png` | 2048 x 94 | 1656 | 392 | 770,048 | 503,424 | 266,624 |
 | `kit/bar.health.track.png` | 943 x 130 | 755 | 188 | 490,360 | 314,080 | 176,280 |
@@ -69,7 +70,6 @@ The largest free trims, by the bytes a cut to the widest draw would give back:
 | `kit/plate.row.webp` | 748 x 176 | 730 | 18 | 526,592 | 502,240 | 24,352 |
 | `kit/bar.boss.track.well.under.png` | 160 x 94 | 130 | 30 | 60,160 | 39,520 | 20,640 |
 | `kit/chest.front.open.png` | 816 x 674 | 815 | 1 | 2,199,936 | 2,193,980 | 5,956 |
-| `kit/plate.boss_name.png` | 1021 x 147 | 1015 | 6 | 600,348 | 596,820 | 3,528 |
 | `kit/stepper.plate.webp` | 1146 x 132 | 1140 | 6 | 605,088 | 601,920 | 3,168 |
 | `kit/panel.crest.png` | 350 x 98 | 347 | 3 | 137,200 | 134,636 | 2,564 |
 | `kit/card.frame.dark.png` | 99 x 98 | 97 | 2 | 38,808 | 37,248 | 1,560 |
@@ -151,7 +151,7 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/bar.escape.track.rim.png` | 1651 x 104 | 686,816 | 1207 (0.731; 3840 x 2160; boss_bar/bar_runner_paused_computer) | 762 | 444 | boss_bar |  |  |  |  |
 | `kit/banner.danger.tall.png` | 715 x 240 | 686,400 | not drawn by the page |  |  | boss_warning (awaited) |  |  |  |  |
 | `kit/plate.lesson.png` | 1189 x 133 | 632,548 | 1302 (1.095; 1290 x 2796; resume_panel/boss_note_upright_phone) | 1190 | -113 | teach_captions | teach_captions |  |  |  |
-| `kit/plate.boss_name.png` | 1021 x 147 | 600,348 | 1015 (0.994; 1290 x 2796; boss_bar/bar_giant_upright_phone) | 928 | 6 | boss_bar, hud |  |  |  |  |
+| `kit/plate.boss_name.png` | 1021 x 147 | 600,348 | 737 (0.721; 3840 x 2160; boss_bar/bar_dread_computer) | 521 | 284 | boss_bar, hud |  |  |  |  |
 | `kit/bar.health.track.png` | 943 x 130 | 490,360 | 755 (0.800; 3840 x 2160; banish_confirm/banish_carried_computer) | 523 | 188 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm, settings |  |  |
 | `kit/bar.health.track.rim.png` | 943 x 130 | 490,360 | 755 (0.800; 3840 x 2160; banish_confirm/banish_carried_computer) | 523 | 188 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm, settings |  |  |
 | `kit/banner.danger.png` | 715 x 153 | 437,580 | 1159 (1.621; 3840 x 2160; boss_warning/warning_boss_computer) | 744 | -444 | boss_warning, teach_captions |  |  |  |  |
