@@ -1,5 +1,69 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 8, 2026, 3:40 AM MT (clock read). D HOLES: row O1850, the enemies' readers that fill a hazard's hole; the walls' refused ride a skip: 545fc8542a686ad6e61d4e274a9875f79d73fcbf
+
+ONE commit over b0e1e727 (taken by the lead at 3:07 AM), four paths, all mine: src/sim/enemies/index.ts,
+src/sim/enemies/landrule.ts, tests/sim/enemies/holed.test.ts, tests/sim/director/walls-ride.test.ts.
+NO RULE'S LINE MOVES: every src line of the commit is a comment (MEASURED by the diff: no added or removed
+src line that is not a `//` line).
+
+THE ROW (work/OWED.md rev 170, O1850): "each reader turned to test the hole, or named with its why", the
+enemies' builder's lines "src/sim/enemies/landrule.ts l.138, l.145, l.212; elites/play.ts l.290, l.1222;
+index.ts l.235. Seen: a foe holds a mark back where its site meets the strip."
+
+MY FOUR READERS, each NAMED at its line, each stays FILLED (wholeOf):
+1. landrule.ts, siteFree, the footprint asked for. Why: no rule of this folder lays a footprint with a hole
+   (MEASURED by grep: no shapeHoled and no kind 'holed' under src/sim/enemies); were one asked, filled holds
+   a follow-up back and never costs a safe place (ENEMIES-behaviours.md l.519, "use the plain parent result").
+   Held by the test of before: "a holed footprint asked for is read by its whole shape".
+2. landrule.ts, siteFree, the shape it is read against. Why, by what the shape is: a mark of an attack in
+   its tell (l.519, "or obscure another mark"): its hole is the floor the mark shows clear, the one place it
+   leaves safe, so an effect laid there stands on the way out and paints over what the mark shows: filled is
+   the rule's own reading; a rule's effect that stands, a site at rest, a wall to be: filled holds a site
+   back and no more. Held by one test of before (a wall to be) and TWO NEW (a mark in its tell; a rule's
+   effect, in its tell and live).
+3. landrule.ts, restSite. Why: l.523, "any intersection of shapes counts as the same site": the rest is of
+   where the shape reaches. Held by the test of before.
+4. index.ts, landsAt (the place of a strike's beat). Why: a place for the sound, nothing a player stands
+   on; a hole moves no middle, as the contract's clip.ts and hits.ts and the boss's beats.ts have it. Held
+   by ONE NEW test: a Rookery Gargoyle's Dive, its landing given a hole of no width before its strike; the
+   beat lands where the whole landing's does, and not at the hole's middle.
+
+THE ROW'S "SEEN" DOES NOT HAPPEN, MEASURED by ONE NEW test: the first hole on main is the Quake's strip
+(src/sim/boss/index.ts, quakeMark: the boss's own, a class that hurts, no effect). siteFree reads another
+owner's hazard only where it is a solid to be or standing, so a boss's holed mark bars no site, in its hole
+or on its band, in its tell or live. That reading stood with no mark; it is now a PICK at its line
+(landrule.ts: l.519's "or obscure another mark" names no owner; the enemies' own marks alone; to undo: read
+every owner's mark in its tell there). Whether a body of the field ever lays a rule's effect beside a
+boss's mark is NOT MEASURED (the plan, l.517: "Drop pending or live land effects on an arena boundary or
+stage end"; "arena helpers keep the plain attack unless the fight explicitly calls for the land variant").
+
+NOT MINE, not touched: elites/play.ts l.290, l.1222 (the elites' builder's). SEEN beside the row, not
+touched, no hole reaches it on main: sapper.ts l.201 reads a blast's middle only where the shape is a
+circle or a ring, and takes the body's place otherwise, so a holed blast's beat would be said from the body.
+
+MUTANTS, MEASURED 3:11 to 3:12 AM (tests/sim/enemies/holed.test.ts alone, each undone after): the other
+shape tests the hole: 3 failed; every owner's mark is read: 1 failed; the beat lands at the hole's middle:
+1 failed; the rest keeps the holed shape: 1 failed. 4 of 4 red.
+
+THE WALLS' OLDER BRANCH (the lead's yes of 3:07 AM): where the loop refuses the stored ride by name
+(ReplayDataSetError) the test prints "WALLS: replays/la1-1-death.json: NOT JUDGED: REFUSED as a ride of
+another data set (...)" and is a skip with that reason, never a pass. MEASURED once at 3:10 AM by a scratch
+turn of the ride's dataHash (undone at once by git checkout, never committed): 1 skipped with that line;
+at the data's own view after it: 41 of 41 checkpoints equal.
+
+MEASURED alone on exactly 545fc854 (3:13:05 to 3:39:27 AM MT, nothing beside it; /tmp/zz126/h-*.txt):
+- tsc --noEmit: exit 0.
+- own list at 0.75: 231 files passed, 6344 passed, 0 failed, 1 skipped, 1 todo (762.19 s).
+- own list at 1.00: 231 files passed, 6341 passed, 0 failed, 2 skipped, 1 todo (772.05 s).
+- npm run build: exit 0 (built in 11.30 s).
+NOT RUN on it: tests/sim/boss, the stored rides, the neighbours' lists, the whole npm test: the src lines
+are comments alone; their measures stand on dc3dc89e.
+
+MANIFEST: not moved. Stored rides: none moves, none stored. No new skip at the data's own view; the skip at
+1.00 is the one named at 3:02 AM; the refused branch's skip shows only on a tree whose rides are of another
+data set. PICKS: 216 lines in 25 files (214 before: one new PICK mark, and one line that points to it).
+
 ## Dec 8, 2026, 3:02 AM MT (clock read). D RIDES: the walls' stored ride at the other view (the lead's ruling of 2:30 AM): 3accb35f455ed6819250063dc3817297ebe4de5a
 
 ONE commit over 345994f19d99ecff3c96c5108b8c49b1d1ce459e (taken by the lead at 2:30 AM), test only, ONE path:
