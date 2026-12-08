@@ -18,6 +18,116 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 130: A SLIP OF MINE MENDED: THE STATUS MARKS ARE CUT FOR THE CLOSEST VIEW A RIDE MAY START AT; THE SHEETS AND THE FILM REMADE FROM THE NEW CUT; THE CLOSEST AND THE WIDEST VIEW ON SHEETS OF THEIR OWN; DEV ALONE (Dec 7, 2026; written 8:18 PM MT, clock read)
+
+Branch `agent/world-marks-status`. Red 2ea0d0811458118f72e46ad17c40ee8287dc7305 (one clause), green
+2b3b5641766ea857925be463690bce2fd346bb76 with the five pictures in 33416da4f9a769f79047560ed0aeaa018976f66b
+(the sparse checkout left them out of the first commit; no code between the two). NOTHING IS HANDED FOR A
+ROUND. Mailed to the lead about 8:22 PM MT (6,652 working minutes since the start of 2:32 AM MT, Dec 3).
+
+MEASURED on the tree of 2b3b5641 before its commit, each run alone on this machine and niced: the list of
+201 files, 3,471 passed, 0 failed, 0 skipped, 184.24 s; tsc 0; build 0. The whole npm test NOT RUN. Free
+space 7.3 GB (read before and after: 7,346 MB; the shared disk's low of 7:58 to 8:02 PM fell in no run of
+mine that this rev rests on: the cut's five files were read back against the sha256 of their list, and the
+list of tests, tsc and the build ran after 8:12 PM). Takes: 0 made, 0 kept.
+
+THE SLIP, MINE. The cut of MARKS 128 and its clause read the closest view as the setting `field_zoom_start`
+alone. A ride may carry a row of the list `field_zoom_start_choices` in its place (RunStart.fieldZoomStart;
+kit/addenda/032; the working copy's review door), and the least row is closer than the setting. There the
+iPad draws a mark's box at 58.83 px, where I had cut for 52.55 px: B would have been drawn UP by about a
+ninth, against the lead's order (2) and pipeline/art/PACK.md l.89 ("never up"). My mail of 7:59 PM gave the
+old pixels and bytes; I said so to the lead at 8:02 PM before anything was passed on.
+
+THE CURE. The clause (tests/world/marks/status-pictures.test.ts, "is cut at no fewer pixels than the closest
+view of any window draws it") and the cut (dev/status-cut.mjs) read the setting AND every row of the list,
+by name. Red first: "bleed: its pixels across: expected 29 to be greater than or equal to 31.77". The five
+were cut anew from the same two references (sha256 checked, no new picture).
+
+THE CUT AS IT STANDS (these replace the figures of MARKS 128 below):
+- the largest box of a mark in the four windows: 58.83 px, the iPad at the least row of the list;
+  the computer 47.76 px, the phones 57.58 px there. The film's wide window is still NOT SET.
+- the pixels: bleed 32x48, burn 48x59, chill 53x58, rot 50x52, shock 48x51.
+- the bytes: 23,402 as files (the five PNG), 49,960 once loaded (four bytes a pixel, no smaller copies).
+- each is 5.5 to 6.9 times smaller than its source island; nothing is drawn larger than it was cut.
+
+THE DEV PAGE: the lay of the status marks may start its ride at the least or the greatest row of the list
+(`Asked.view`: `closest`, `widest`; `dev/status-still.mjs --view`), handed as the ride's own start, so the
+view is the rules' own and no number is typed.
+
+### The sheets, all remade from the new cut (15) and the film
+
+PROVED by `dev/status-pictures-sheet.py` on the stills before it wrote each (as under MARKS 128). MEASURED:
+
+| sheet (grass but where said) | a mark's box | A from bare, px (least row) | B from bare, px (least row) | outside rows | A from B, px (least row) | islands A / B of 22 | least gap A / B |
+|---|---|---|---|---|---|---|---|
+| computer, the setting's view | 42.7 px | 17,211 (480) | 19,432 (549) | 0 | 20,200 (577) | 22 / 22 | 8.1 / 10.0 px |
+| iPad, the setting's view | 52.6 px | 26,109 (722) | 29,446 (824) | 0 | 30,643 (877) | 22 / 22 | 10.2 / 12.3 px |
+| upright phone, the setting's view | 51.4 px | 24,955 (687) | 28,169 (787) | 0 | 29,300 (845) | 22 / 22 | 10.0 / 12.0 px |
+| sideways phone, the setting's view | 51.4 px | 25,016 (690) | 28,297 (803) | 0 | 29,404 (844) | 22 / 22 | 9.2 / 12.0 px |
+| computer, the closest view | 47.8 px | 21,551 (598) | 24,275 (688) | 0 | 25,272 (721) | 22 / 22 | 9.0 / 11.0 px |
+| iPad, the closest view | 58.8 px | 32,694 (904) | 36,802 (1,048) | 0 | 38,317 (1,080) | 22 / 22 | 11.4 / 14.0 px |
+| upright phone, the closest view | 57.6 px | 31,298 (872) | 35,434 (1,014) | 0 | 36,834 (1,087) | 22 / 22 | 10.7 / 13.3 px |
+| sideways phone, the closest view | 57.6 px | 28,693 (547) | 32,313 (407) | 0 | 33,643 (553) | 22 / 22 | 11.0 / 13.1 px |
+| computer, the widest view | 32.0 px | 9,678 (270) | 10,866 (311) | 0 | 11,321 (329) | 22 / 22 | 6.0 / 7.1 px |
+| iPad, the widest view | 39.4 px | 14,680 (404) | 16,558 (472) | 0 | 17,247 (498) | 22 / 22 | 8.0 / 9.0 px |
+| upright phone, the widest view | 42.0 px | 14,055 (390) | 15,853 (451) | 0 | 16,499 (474) | 22 / 22 | 7.2 / 9.0 px |
+| sideways phone, the widest view | 42.0 px | 14,014 (390) | 15,856 (438) | 0 | 16,502 (482) | 22 / 22 | 7.1 / 9.0 px |
+| a pale ground, computer, the setting's view | 42.7 px | 17,211 (480) | 19,492 (555) | 0 | 20,235 (579) | 22 / 22 | 8.1 / 10.0 px |
+| a dark ground, computer, the setting's view | 42.7 px | 17,211 (480) | 19,296 (544) | 0 | 20,014 (571) | 22 / 22 | 8.1 / 10.0 px |
+
+The mark's box: the cut's own figures for each window and view (the plan's size in L, or the floor in
+points on the phones at the widest view). "The widest view" is the widest of the FIELD, the greatest row of
+the list; a ring fight's view is wider yet and is on no sheet.
+
+THE FILM, remade from the new cut: 12,722,510 bytes, H.264, 970 pictures at 60 a second, 16.2 s; NOT
+committed. PROVED: no two neighbour steps one picture; A and B differ in every step (the least 1,033 px) and
+nowhere away from the rows. READ BACK: the hound's row wanders 0.7 px to the side and 0.0 px up and down,
+the elite's 0.5 px and 0.0 px. Its sheet of steps: 1060x2250.
+
+### What a fresh eye would fault in the new sheets (beyond the list under MARKS 128, which stands)
+
+- BLURRY WHERE IT SHOULD BE SHARP: the cut being larger, the computer now draws each picture at a smaller
+  share of it (0.73 at the setting's view, 0.54 at the widest; before 0.81 and 0.61), with no smaller copy.
+  At the widest view on the computer B is at its softest; in the enlarged row I see no stair and no broken
+  line, the flake's arms and the spore's crack hold. WHETHER IT SHIMMERS AS A BODY WALKS AT THAT VIEW IS NOT
+  SHOWN: no film at that view.
+- ONE THING READS AS ANOTHER: at the widest view the star is the weakest of the five (arms a pixel or two
+  broad, a small glint); the spore's knobs are a mottle; the drop is a bead of water.
+- VISIBLE SEAM OR EDGE: at the widest view B's dark line is about a pixel broad, A's two.
+- A FAULT OF THE LAY, NOT OF A MARK: the twelve bodies are laid for the setting's view; at the closest view
+  the top rows stand at the window's top edge, and on the sideways phone the tops of those rows are CUT BY
+  THE WINDOW, in A and in B alike (its least row above: 547 and 407 px, where the other windows hold 598 and
+  more). The sheet says so. The marks of the other rows are whole.
+
+### What I looked at, and what not
+
+LOOKED AT at true size, in cuts of at most 1,000 px: the computer's widest view (the true-size rows whole,
+the enlarged row, the elite and the head of the clump, the faults list); the upright phone's widest view
+(the true-size rows); the sideways phone's closest view (whole, reduced, and the elite, the boar and the
+clump at true size); the iPad's closest view (the second and third line of bodies and the clump); the
+film's sheet of steps (its head and steps 1 to 45). NOT LOOKED AT at true size after the recut: the four
+sheets of the setting's view, the pale and the dark sheet (their makings from the old cut were looked at;
+the figures above are of the new), the iPad's and the sideways phone's widest view, the computer's and the
+upright phone's closest view. THE FILM WAS NOT WATCHED RUNNING: I cannot play it.
+
+### Questions, each with my pick (built on unless the lead says no)
+
+- Q1 the film's wide window is not set (config/showcase.json, `film`: every value null): KEEP the cut at
+  58.83 px until the film's addendum. STATED, held by no test: a film of 3840x2160 at the least row would
+  want about 95.5 px (twice the computer's 47.76); the references hold it (islands 281 to 364 px high).
+- Q2 the lay at the closest view on the sideways phone (rows cut by the window): a fault of my dev lay,
+  LEAVE IT; a game's row near the window's edge is the scene's to rule when it lists the item.
+
+### NOT DONE (added to the list under MARKS 128)
+
+A film at the widest view; a ring fight's view; the pale and the dark ground at the closest and the widest
+view; smaller copies of the pictures (the sheets builder's pack).
+
+### What I did not run
+
+The whole npm test. Any ride (NOT PLAYED). The game with a status mark in it. tests outside the list.
+
+
 ## MARKS 128 AND 129: THE FIVE STATUS MARKS FROM THEIR PICTURES (B) BESIDE THE MARKS BY CODE (A), DRAWN BY THE MARKS' OWN PAINTER; THE ROW NO LONGER HOPS WITH A STRIDE; SIX SHEETS, ONE FILM AND ITS SHEET OF STEPS; DEV ALONE (Dec 7, 2026; written 7:58 PM MT, clock read)
 
 The lead's order of 7:03 PM with his rulings of 7:07 PM. Branch `agent/world-marks-status`, tip of the code
@@ -49,6 +159,9 @@ file and the one clause tests/world/marks/limits.test.ts holds for every file of
   scene does (`dev/status-hand.ts`, restTop); the faults lists of the sheets and of the film.
 
 ### The cut (order 1 and 2)
+
+(THE SIZE, THE PIXELS AND THE BYTES BELOW ARE REPLACED BY MARKS 130 above: the cut was too small for a ride
+that starts at the least row of the field zoom's list.)
 
 `node src/world/marks/dev/status-cut.mjs` reads the two rows of ASSETS.md for the two sha256, checks each file
 before it cuts and stops with "Nothing was cut" if one differs. HELD by a clause: the two references are
