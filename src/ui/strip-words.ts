@@ -14,6 +14,7 @@
 // and is marked to be set by its ink (`ink`); the composer lays the copy (src/ui/compose.ts) and the painter
 // sets a marked word by `inkPlace` (src/ui/paint.ts). No Pixi here: plain data and sums.
 import ink from './face-ink.json';
+import frameFaces from './frame-faces.json';
 import edges from './part-edges.json';
 import namePlateRooms from './name-plates.json';
 import tailPlates from './tail-plates.json';
@@ -1342,6 +1343,22 @@ export function faceRows(drawn: Drawn, box: Rect, ground: boolean = false): { to
   return { top: Math.max(box.y, drawn.y) + topIn * sy, foot: Math.min(box.y + box.height, drawn.y + high) - footIn * sy };
 }
 
+/** The frames' faces, in each picture's own pixels (src/ui/frame-faces.json, made by tests/ui/frame-faces.py from the kit's pictures). */
+const FRAMES = (frameFaces as unknown as { parts: Record<string, { size: [number, number]; top: number; foot: number }> }).parts;
+
+/**
+ * The PAINTED FACE of a frame as the part is laid on `box`, up and down (src/ui/frame-faces.json): from the first row
+ * under its top band to the last row over its foot band, in the window's pixels; null where the part is not laid in
+ * slices or the table does not tell it. A frame's band is drawn at the scale of its corners, however high its box.
+ */
+export function frameRows(drawn: Drawn, box: Rect): { top: number; foot: number } | null {
+  if (!('part' in drawn) || drawn.kind !== 'slices') return null;
+  const row = FRAMES[drawn.part];
+  if (row === undefined) return null;
+  const { scale, y, height } = drawn as { scale: number; y: number; height: number };
+  return { top: Math.max(box.y, y) + row.top * scale, foot: Math.min(box.y + box.height, y + height * scale) - row.foot * scale };
+}
+
 /**
  * The LIT FLAT FACE of a plate as the part is laid on `box`, ACROSS, at the rows where a word stands
  * (src/ui/part-edges.json `flat_ends`: where the shade its rim throws on the face ends; `face` where the table
@@ -1964,6 +1981,41 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     const dy = (room.top + room.foot) / HALF - mid.y;
     if (panel || (!shared && blocks.has(word)) || room.foot - room.top < caps || Math.abs(dy) >= caps / HALF) continue;
     if (dy !== 0) shift(word, dy);
+  }
+  // THE WORDS OF A ROW OVER ITS SLIDER STAND TOGETHER IN THE MIDDLE OF THE ROOM THE SLIDER LEAVES (the same ruling (C); the rule of 1:00 PM: "where a plate carries two
+  // lines, the lines taken together"). MEASURED on the built page of a1e435a4, Dec 8, 2026 (upright phone, Settings): a row's label and its value over the knob of the
+  // row's slider stood HIGH between the row's painted top and the knob, 13.2 px at Text 100 and up to 35.2 px at Text 150 (a label on two lines 37 px under the top, 107
+  // over its own slider). THE ROW: a frame whose painted face the kit tells (`frame`), no plate. THE SLIDER: the one piece on the row beside the parts of a bar, its
+  // middle on one of them (the knob on its track). THE WORDS: every word that stands on the row, each laid by its capitals or a block laid by its ink, all wholly over
+  // the knob's top. Their ink taken together, the highest capitals' top to the lowest baseline, is moved, every word alike, so that its middle stands on the middle
+  // between the frame's painted top and the knob's top. Left as laid: a row with another piece on it, a word beside the slider or under it, a room lower than the ink.
+  for (const on of count.keys()) {
+    const row = items[on]!;
+    if (row.kind === 'text' || isPlate(row)) continue;
+    const face = kit.frame?.(row) ?? null;
+    if (face === null) continue;
+    const onRow = (r: Rect): boolean => { const at = midOf(r); return at.x >= row.rect.x && at.x <= row.rect.x + row.rect.width && at.y >= row.rect.y && at.y <= row.rect.y + row.rect.height; };
+    const pieces = items.filter((p, i) => i > on && p.kind !== 'text' && p.piece !== undefined && p.alpha > 0 && onRow(p.rect));
+    const isBar = (p: Item): boolean => p.kind !== 'text' && p.piece !== undefined && BAR_PARTS.some((bar) => p.piece!.part.startsWith(bar));
+    const knobs = pieces.filter((p) => !isBar(p));
+    const knob = knobs[0];
+    if (knob === undefined || knobs.length !== 1) continue;
+    const at = midOf(knob.rect);
+    if (!pieces.some((p) => isBar(p) && at.x >= p.rect.x && at.x <= p.rect.x + p.rect.width && at.y >= p.rect.y && at.y <= p.rect.y + p.rect.height)) continue;
+    const knobTop = (kit.rows?.(knob) ?? { top: knob.rect.y }).top;
+    const words = items.filter((it, i): it is Text => it.kind === 'text' && it.alpha > 0 && stands[i] === on);
+    let [top, base] = [Infinity, -Infinity];
+    let told = words.length > 0;
+    for (const word of words) {
+      const block = blocks.get(word);
+      const high = block?.ink ?? (word.caps === true || back.has(word) ? capsOf(word.sizePx, word.weight) : null);
+      if (high === null || asLaid.has(word) || (block === undefined && (word.told?.length ?? 1) > 1)) { told = false; break; }
+      const mid = midOf(word.rect).y - (block?.over ?? 0);
+      [top, base] = [Math.min(top, mid - high / HALF), Math.max(base, mid + high / HALF)];
+    }
+    if (!told || base > knobTop + TAIL_CLEAR_PX || knobTop - face.top < base - top) continue;
+    const dy = (face.top + knobTop) / HALF - (top + base) / HALF;
+    if (dy !== 0) for (const word of words) shift(word, dy);
   }
   // THE LIFT FOR A TAIL, OF A WORD GIVEN ITS MARK BACK (the lead's ruling (B) of Dec 7, 2026, 1:05 PM MT: "the lift for a tail is capped at 2 px. One plate one line stays ... A tail
   // that then keeps fewer than 2 clear rows to the last row of the lit face is LISTED as a row of the kit ..., not lifted further"): such a word of one line that holds a tail, the
