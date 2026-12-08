@@ -261,8 +261,11 @@ describe('dev: the chase for a film of the rows in motion (MARKS 164)', () => {
     expect(parted.lost).toBe(0);
     expect(parted.most).toBeCloseTo(5, 9);
     expect(parted.id).toBe(1);
-    // The window's own move is taken from each; a row whose bearer bore none before is not counted, nor is one lost whose body shows no word any more.
-    expect(chaseRowMoves(before, after, 1, { x: -2, y: 4 }).most).toBeCloseTo(0.5 + 2, 9);
+    // The window went (-2, 4) as the joined row did: that row stands still on the screen, and body 3's goes (2.5, -4) across it.
+    const onScreen = chaseRowMoves(before, after, 1, { x: -2, y: 4 });
+    expect(onScreen.most).toBeCloseTo(Math.hypot(2.5, 4), 9);
+    expect(onScreen.id).toBe(3);
+    // A row whose bearer bore none before is not counted, nor is one lost whose body shows no word any more.
     expect(chaseRowMoves([row([1], 0, 0)], [row([9], 50, 50)], 1)).toEqual({ most: 0, id: -1, hops: 0, rows: 0, lost: 0 });
     // The least cure moves no drawn row farther than its length, where the body's words may go farther (chaseMoves).
     const eased = chaseEased(before, after, 1);

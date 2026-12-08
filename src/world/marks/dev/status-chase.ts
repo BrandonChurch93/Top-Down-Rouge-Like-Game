@@ -61,8 +61,12 @@ export const STATUS_CHASE = {
     differ: { words: [['burn'], ['burn', 'shock'], []], turns: [] },
     turn: { words: [['burn']], turns: [{ at: 4, word: 'shock', on: [0], of: 2, laid: true }, { at: 8, word: 'burn', on: [0, 1], of: 2, laid: false }] },
   },
-  /** THE LEAST CURE OF A HOP (`eased`): the most a row's place moves in one step of the rules' clock, as a share of a mark. */
-  ease: 0.2,
+  /**
+   * THE LEAST CURE OF A HOP (`eased`): the most a row's place moves in one step of the rules' clock, as a share
+   * of a mark: the length counted as a hop, so the cure is none of its own, and (MEASURED on the upright phone,
+   * 10.5 px against 9.04 px) more than a hound's own greatest move in a step, so a row keeps up with its body.
+   */
+  ease: 0.25,
   /** A move is counted as a hop where it is more than this share of a mark in one step (the lead's measure: "more than a quarter of a mark"). */
   hop: 0.25,
 } as const satisfies { casts: Record<ChaseCast, { words: readonly (readonly ShownStatus[])[]; turns: readonly ChaseTurn[] }> } & Record<string, unknown>;
@@ -214,10 +218,29 @@ export function chaseMoves(before: readonly ChaseRow[], after: readonly ChaseRow
 /**
  * How far each DRAWN row moved from one step to the next: a row of after from where the row of its BEARER
  * stood before (the least cure moves a row so). `lost`: the rows of before whose bearer still shows a word
- * after and bears no row of its own there. A stub until it is built.
+ * after and bears no row of its own there. `rows`: the rows of after whose bearer was in a row before.
  */
-export function chaseRowMoves(_before: readonly ChaseRow[], _after: readonly ChaseRow[], _over: number, _shift: { x: number; y: number } = { x: 0, y: 0 }): { most: number; id: number; hops: number; rows: number; lost: number } {
-  return { most: 0, id: -1, hops: 0, rows: 0, lost: 0 };
+export function chaseRowMoves(before: readonly ChaseRow[], after: readonly ChaseRow[], over: number, shift: { x: number; y: number } = { x: 0, y: 0 }): { most: number; id: number; hops: number; rows: number; lost: number } {
+  const was = new Map<number, ChaseRow>();
+  for (const r of before) for (const id of r.ids) was.set(id, r);
+  const shows = new Set<number>();
+  const bears = new Set<number>();
+  for (const r of after) { bears.add(r.bearer); for (const id of r.ids) shows.add(id); }
+  let most = 0;
+  let whose = -1;
+  let hops = 0;
+  let rows = 0;
+  for (const r of after) {
+    const b = was.get(r.bearer);
+    if (!b) continue;
+    rows++;
+    const far = Math.hypot(r.x - b.x - shift.x, r.foot - b.foot - shift.y);
+    if (far > over) hops++;
+    if (far > most) { most = far; whose = r.bearer; }
+  }
+  let lost = 0;
+  for (const r of before) if (shows.has(r.bearer) && !bears.has(r.bearer)) lost++;
+  return { most, id: whose, hops, rows, lost };
 }
 
 /**
@@ -327,6 +350,7 @@ export function chaseMeasure(steps: readonly ChaseStep[], hz: number, hop: numbe
   const ground = { most: 0, step: -1, steps: 0, rows: 0 };
   const screen = { most: 0, step: -1, steps: 0, rows: 0 };
   const body = { ground: 0, screen: 0 };
+  const drawn = { most: 0, step: -1, steps: 0, rows: 0, lost: 0 };
   const under: number[] = [];
   const over: number[] = [];
   const hidden: number[] = [];
@@ -346,6 +370,10 @@ export function chaseMeasure(steps: readonly ChaseStep[], hz: number, hop: numbe
     const v = chaseMoves(was.rows, now.rows, hop, shift);
     if (v.most > screen.most) { screen.most = v.most; screen.step = i; }
     if (v.hops > 0) { screen.steps++; screen.rows += v.hops; }
+    const d = chaseRowMoves(was.rows, now.rows, hop);
+    if (d.most > drawn.most) { drawn.most = d.most; drawn.step = i; }
+    if (d.hops > 0) { drawn.steps++; drawn.rows += d.hops; }
+    drawn.lost += d.lost;
     for (const b of now.bodies) {
       const a = was.bodies.find((k) => k.id === b.id);
       if (!a) continue;
@@ -356,6 +384,6 @@ export function chaseMeasure(steps: readonly ChaseStep[], hz: number, hop: numbe
   const seconds = hz > 0 ? Math.max(0, steps.length - 1) / hz : 0;
   return {
     steps: steps.length, seconds, joins, partings, joinsASecond: seconds > 0 ? joins / seconds : 0, partingsASecond: seconds > 0 ? partings / seconds : 0,
-    rows: range(steps.map((s) => s.rows.length)), ground, screen, drawn: { most: 0, step: -1, steps: 0, rows: 0, lost: 0 }, body, under: range(under), over: range(over), hidden: range(hidden),
+    rows: range(steps.map((s) => s.rows.length)), ground, screen, drawn, body, under: range(under), over: range(over), hidden: range(hidden),
   };
 }

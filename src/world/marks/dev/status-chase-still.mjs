@@ -99,7 +99,7 @@ try {
       stills: [], outside: outside.length, errors: [],
     };
     console.log(`${CAST} ${name}: ${STEPS} steps in ${stepped.toFixed(1)} s; hop second from step ${hopFrom} (step ${hopStep}: ${hopBy}); cut ${cut.w}x${cut.h} at ${cut.x},${cut.y}`);
-    for (const way of chase.ways) { const m = measured[way].measure; console.log(`  ${way}: joins ${m.joins} partings ${m.partings} rows ${m.rows.least}..${m.rows.most} ground ${m.ground.most.toFixed(2)} px at ${m.ground.step} (${m.ground.steps} steps over) screen ${m.screen.most.toFixed(2)} px at ${m.screen.step} (${m.screen.steps} steps over) body ${m.body.ground.toFixed(2)}/${m.body.screen.toFixed(2)} under ${(m.under.mean * 100).toFixed(1)}% over ${(m.over.mean * 100).toFixed(1)}% mark ${measured[way].mark.toFixed(2)} px`); }
+    for (const way of chase.ways) { const m = measured[way].measure; console.log(`  ${way}: joins ${m.joins} partings ${m.partings} rows ${m.rows.least}..${m.rows.most} ground ${m.ground.most.toFixed(2)} px at ${m.ground.step} (${m.ground.steps} steps over) drawn ${m.drawn.most.toFixed(2)} px at ${m.drawn.step} (${m.drawn.steps} steps over, ${m.drawn.lost} lost) screen ${m.screen.most.toFixed(2)} px at ${m.screen.step} (${m.screen.steps} steps over) body ${m.body.ground.toFixed(2)}/${m.body.screen.toFixed(2)} under ${(m.under.mean * 100).toFixed(1)}% over ${(m.over.mean * 100).toFixed(1)}% mark ${measured[way].mark.toFixed(2)} px`); }
 
     // PASS TWO: the stills.
     if (!ONLY) {
