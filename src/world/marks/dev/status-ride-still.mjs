@@ -195,7 +195,7 @@ try {
         const p = px(e.pos);
         return {
           id: e.id, body: e.body, form: e.form, shown: WORDS.filter((s) => (e.shown ?? []).includes(s)),
-          px: { x: Math.round(p.x), y: Math.round(p.y) }, radiusPx: Math.round(e.radius * perL),
+          px: { x: Math.round(p.x), y: Math.round(p.y) }, at: { x: Math.round(p.x * 100) / 100, y: Math.round(p.y * 100) / 100 }, radiusPx: Math.round(e.radius * perL),
           inside: p.x >= 0 && p.x < stage.width && p.y >= 0 && p.y < stage.height,
           // How far it stands from the knight, in its own radii (the tool's read: a row over a body that stands on the knight reads as the knight's).
           apart: Math.round((Math.hypot(e.pos.x - st.rider.pos.x, e.pos.y - st.rider.pos.y) / e.radius) * 10) / 10,
