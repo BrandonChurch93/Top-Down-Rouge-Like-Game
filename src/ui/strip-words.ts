@@ -1940,6 +1940,12 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     const [plateTop, plateFoot] = [plate.rect.y, plate.rect.y + plate.rect.height];
     const room = { top: face?.top ?? plateTop, foot: face?.foot ?? plateFoot };
     let shared = false;
+    // A PLATE OF THE KIT UNDER THE WORD, ON A THING WHOSE FACE THE TABLE DOES NOT TELL, MAKES THE THING A PANEL OF ROWS (a row of the settings, its label over its stepper;
+    // the check sets such a row aside: "on a container that holds a plate beside the word"): a label and its control, no word and its picture, and the far rim such a
+    // thing is given is a picture's own, which a stepper and the arrow inside it do not share. MEASURED on the built page of a1e435a4, Dec 8, 2026 (upright phone, Text
+    // 150): "Touch stick placement" on two lines stood 29.8 px low, its last line on its stepper. Such a word is left as laid. A plate OVER the word (the tag of a card,
+    // the pill of a section) leaves the word its room as before.
+    let panel = false;
     for (let i = on + 1; i < items.length; i += 1) {
       const p = items[i]!;
       if (p.kind === 'text' || p.piece === undefined || p.alpha <= 0 || BAR_PARTS.some((bar) => p.piece!.part.startsWith(bar))) continue;
@@ -1948,12 +1954,13 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
       if (at.x < plate.rect.x || at.x > plate.rect.x + plate.rect.width || at.y < plate.rect.y - TAIL_CLEAR_PX || at.y > plate.rect.y + plate.rect.height + TAIL_CLEAR_PX) continue;
       if (p.rect.x >= left + wide || p.rect.x + p.rect.width <= left) continue;
       const rows = kit.rows?.(p) ?? { top: p.rect.y, foot: p.rect.y + p.rect.height };
+      if (face === null && isPlate(p) && rows.top >= base - TAIL_CLEAR_PX) { panel = true; break; }
       // A thing whose face the table does not tell (a round of the map) keeps at its far side the rim the picture keeps at its own.
       if (rows.top >= (isPlate(p) ? base : line) - TAIL_CLEAR_PX) { room.foot = Math.min(room.foot, rows.top); if (face === null) room.top = Math.max(room.top, plateTop + plateFoot - rows.foot); shared = true; }
       else if (rows.foot <= top + TAIL_CLEAR_PX) { room.top = Math.max(room.top, rows.foot); if (face === null) room.foot = Math.min(room.foot, plateFoot - (rows.top - plateTop)); shared = true; }
     }
     const dy = (room.top + room.foot) / HALF - mid.y;
-    if ((!shared && blocks.has(word)) || room.foot - room.top < caps || Math.abs(dy) >= caps / HALF) continue;
+    if (panel || (!shared && blocks.has(word)) || room.foot - room.top < caps || Math.abs(dy) >= caps / HALF) continue;
     if (dy !== 0) shift(word, dy);
   }
   // THE LIFT FOR A TAIL, OF A WORD GIVEN ITS MARK BACK (the lead's ruling (B) of Dec 7, 2026, 1:05 PM MT: "the lift for a tail is capped at 2 px. One plate one line stays ... A tail
