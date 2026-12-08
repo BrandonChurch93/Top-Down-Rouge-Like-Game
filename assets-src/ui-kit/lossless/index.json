@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 12112003,
-  "bytes": 8591314,
+  "from_bytes": 12020019,
+  "bytes": 8524972,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -1187,16 +1187,16 @@
         87
       ]
     },
-    "kit/well.art.chosen.png": {
-      "ships": "kit/well.art.chosen.webp",
-      "file": "lossless/kit/well.art.chosen.webp",
-      "from_sha256": "507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358",
-      "from_bytes": 231712,
-      "sha256": "bf0bab281091eb5be94b599b647d2844d9a520e19352d05acefc64acd7192ea5",
-      "bytes": 166010,
+    "kit/well.art.chosen.lock.png": {
+      "ships": "kit/well.art.chosen.lock.webp",
+      "file": "lossless/kit/well.art.chosen.lock.webp",
+      "from_sha256": "dffa4bf6440855035df46f599c0db143c9af2fe0580d85d76835cbf361824105",
+      "from_bytes": 139728,
+      "sha256": "4772a411b42494bde64d5d346d06b4285baadaff29531624ea9b86346b5b93db",
+      "bytes": 99668,
       "size": [
-        564,
-        540
+        400,
+        383
       ]
     },
     "kit/well.art.locked.png": {

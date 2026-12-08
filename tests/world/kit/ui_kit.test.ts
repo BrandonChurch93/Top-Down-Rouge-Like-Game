@@ -570,16 +570,18 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     const LIT = ['plate.boss_name'];
     // KIT 101: the treasure show's four working pieces, each from a kept take: the coin's two views, the ray of light, the chest half open (ui_kit.treasure.test.ts).
     const TREASURE = ['chest.front.half.not_approved', 'coin.edge.not_approved', 'coin.face.not_approved', 'light.ray.not_approved'];
+    // KIT 110: the cut of a chosen tile for the chest's locks is one more, the kit's own picture of a chosen tile under a name of its own; its `take` is that picture (ui_kit.lock.test.ts).
+    const LOCK = ['well.art.chosen.lock'];
     const PORTRAITS = Object.keys(PLACED as Record<string, unknown>);
     const TITLE = ['art.title.computer', 'art.title.ipad', 'art.title.rider', 'art.title.sideways_phone', 'art.title.upright_phone'];
     const PICKED = [...CUT, 'art.title.rider', ...PORTRAITS];
-    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, ...TALLER, ...LIT, ...TREASURE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.guide_arrow.elite', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS].sort());
+    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, ...TALLER, ...LIT, ...LOCK, ...TREASURE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.guide_arrow.elite', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS].sort());
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {
       const take = `${SRC}/${b.take}`;
-      // The take lies with the tool's files, and is the file the kit holds. A mirrored piece's is a picture of the kit, and so are a restyled one's and a taller one's.
-      expect(b.take, name).toMatch(PICKED.includes(name) ? /^original\/picked\// : MIRRORED.includes(name) || RESTYLED.includes(name) || TALLER.includes(name) || LIT.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
+      // The take lies with the tool's files, and is the file the kit holds. A mirrored piece's is a picture of the kit, and so are a restyled one's, a taller one's and the lock's cut's.
+      expect(b.take, name).toMatch(PICKED.includes(name) ? /^original\/picked\// : MIRRORED.includes(name) || RESTYLED.includes(name) || TALLER.includes(name) || LIT.includes(name) || LOCK.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
       expect(sha(readFileSync(join(ROOT, take))), name).toBe(kit[name]!.take_sha256);
       // The game's file is the piece, byte for byte; its original, in the register and in the pack, is the take.
       const row = register.parts[name]!;

@@ -160,6 +160,18 @@
       "status": "not approved",
       "why": "KIT 24. The locked state of the picture's field as nine slices (the lead's word of Dec 4, 2026, 7:47 AM MT: \"The states of the field (chosen, locked) after it\"): the kit's own redrawn well.art.locked (references/kit/parts/redraw/well.art.locked.png, one fixed shape, not judged), the same file, laid as a FRAME WITH ITS OWN CENTRE: the rim iron, the ground darker than the field's. The carried layouts stand in for it on a tile whose rim is drawn by code (`STAND-IN for `well.art.locked` on a tile whose rim is drawn by code (the kit's locked tile is painted in one shape)`). The padlock stays the layout's (`icon.padlock`, laid by code): the picture holds the rim and the ground only. A tile both chosen and locked has no picture of the kit and none is offered here. Nothing is generated and no pixel is made: the picture ships once, under the kit's own tile, and this row says whose it is (`copy_of`). `slice` and `slice_pt` are the field's own (30, 37, 30, 37 at 6: the three redrawn tiles are one shape, the rim's inner line and the cut corners MEASURED at the same px on each, held by a test), so a tile that changes its state does not move its rim. Named as the kit names its tiles (`well.art`, `well.art.chosen`, `well.art.locked`: a name each, no `state` of the layout): a layout's `state: locked` on `well.art.field` is still the styles' own (a filter and the padlock by code, src/data/ui/styles.json `states`), another thing than this picture. NOT APPROVED as a frame (the picture itself is the kit's, not judged). Offered ahead of the layouts (ui_kit.mjs, OFFERED)."
     },
+    "well.art.chosen.lock": {
+      "piece": "lock/well.art.chosen.lock.png",
+      "take": "original/redraw/well.art.chosen.png",
+      "well": [
+        10,
+        13,
+        10,
+        13
+      ],
+      "status": "not approved",
+      "why": "KIT 110 (the scratch and its sheet: KIT 94). THE CHOSEN TILE OF THE CHEST'S LOCKS: a WORKING PICTURE, NOT APPROVED, and no new painting: the kit's own picture of a chosen tile (original/redraw/well.art.chosen.png, the record's, not judged), cut once to the widest a tile of the carried moment chest_lock_in is drawn. The lead's order of Dec 7, 2026, 6:21 PM MT: \"THE LOCK (O1923) was ruled Dec 6: the row well.art.chosen.lock lands WITH the carry of chest_lock_in, after my look at one sheet both ways in the four windows\"; his ruling of 6:25 PM MT: \"ONE sha over 9b4a108d with a015b1f7 merged in, the SAFE state: well.art.chosen held for a ride and a PNG again, the row well.art.chosen.lock beside it and not drawn yet\"; his ruling of 6:29 PM MT: \"The rule of Dec 5, 1:53 AM stands: the row is cut 400 x 383, the widest it is drawn in any window the game is shown or recorded in\". WHY A ROW OF ITS OWN: the twelve carried layouts chest/chest_lock_in_* name well.art.chosen, the menus' picture of 564 x 540, on three tiles each, on a screen of a ride; held through a ride that picture loads 1,218,240 B for tiles drawn at 270 x 258 at most in a judged window. The piece (lock/well.art.chosen.lock.png, made by lock/make.py) is that picture byte for byte under its own name; the trim cuts it once (pipeline/art/ui_kit.trim.mjs CUT_TO, the composer's measure, not typed). Its well is the large picture's, reduced with it. NOT DRAWN YET (pipeline/art/ui_kit.mjs NOT_DRAWN_YET): the chest's binder gives a tile this name in a piece of the second screens helper over this rev; until then the layouts' own name is drawn, the large picture rides and this row is of the menus."
+    },
     "art.title.computer": {
       "piece": "title/art.title.wide.webp",
       "take": "original/takes/title_wide_t1.png",
