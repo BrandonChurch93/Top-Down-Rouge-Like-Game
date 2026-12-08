@@ -145,6 +145,8 @@ The hash (`hashState`) covers the whole state but `log`; an object by its keys i
 
 `stubs.ts` holds a stub of every module: it does nothing but keep the state valid (a spawned body is in the list, a queue asked to open is taken off, a boss warning is over at once and the last marks Clear, so a run of stubs reaches Victory). No stub draws a random number.
 
+**A stub beside its real module.** A test of one module rides the others as stubs, so where a stub answers otherwise than the real module a fault is green on the stub and wrong in the game. `tests/sim/integration/stub-beside-real.test.ts` sets the two side by side, call by call: each field of an answer is the same on both or named there with its reason. `enemies.spawn` so far: the stub gives the body's number, name, form, owner and place as asked, its clocks and flags, copies `SpawnRequest.parent` to `Enemy.parent` and tells `enemySpawned`, as the real one; it reads no body of the data, so it says no role, no class and no size, gives the ask's multiplier as the health, bears a name the data does not hold, moves no body to a free place and draws no stream. A test that needs a body's size or health lays the real enemies.
+
 A test of your module:
 
 ```ts
@@ -876,6 +878,18 @@ The bed's reader (`tests/sim/integration/events-held.ts`, `heldFaults`) follows:
 - Optional; absent is 0. The stub holds none.
 - Held by `tests/sim/contract/enemies-promised.test.ts` (3 tests; red first by tsc: 5 lines with no such word). The clauses of the count itself (the tell, the birth, the drop) are the enemies' to hold, on their own casts; the director's two caps are the director's.
 - Who does what: the enemies fill it; the director moves its stand-in to it, red first, once the word is on a main.
+
+### A blow that is told and not yet laid: `EnemiesModule.toldBlows` (Dec 7, 2026, 7:36 PM MT; the lead's order of 7:19 PM MT on his ruling of 7:14 PM MT; the signature as the boss builder read it by mail at 7:19 PM MT)
+
+The boss's way-out check counts a guard's blow to come from the first frame of its tell (`ENEMIES-behaviours.md` l.37 and l.39, `ENEMIES-bosses.md` l.144 and l.485). A regular's card that lays no mark in its tell (a Hook, a Cut-in, a Shield Shove) lays its hazard only when the tell ends, so a check that reads `state.hazards` alone does not see it. The word says it before it is laid, so the boss reads no bag of a body's `ai`.
+
+- `toldBlows?(state: State, ctx: Ctx): readonly ToldBlow[]` on `EnemiesModule` and `ToldBlow { ownerId, shape, liveAt, endAt }` (`modules.ts`): for each body of the enemies' (not gone, no part) that stands in the tell of a card whose strike will lay a hurting hazard not yet in `state.hazards`, the very hazard that strike will lay: its maker (`Hazard.ownerId`), its shape, its `liveAt` and its `endAt`.
+- Not in it: a body that moves, strikes or recovers; a body whose card lays its mark in the tell (that hazard stands in the list in the phase `tell`, and an entry would count it twice); a tell that lays nothing that hurts. No such body: an empty list.
+- What befalls a body in its tell (`ENEMIES-behaviours.md` l.28): one that dies has no entry from that step; one that is frozen keeps its entry, with `liveAt` and `endAt` as the strike will then be laid, the thaw counted in by `Enemy.stunUntil` from after the enemies' move of the tick it is asked on (the enemies' word of 7:38 PM MT; it holds while no later hand moves `stunUntil`); a flinch, a hit or a root changes no entry.
+- The cards in it, as the enemies name them: the Hook, the Cut-in, the Shield Shove; the Plunderer's Back Kick and the Splitter's Shell Snap of a body they lay no mark for; the Skirmisher's Single Bolt and the Toad's Acid Glob. Two shapes are wider than the hazard's after the move of its first live tick: a lane (the Cut-in) is the card's whole lane as laid; a shot is one entry a ray, the whole ground the ray's shot crosses, so one `ownerId` may stand more than once.
+- Reads only; draws no stream; asked twice on one tick it answers the same. Optional; absent is an empty list. The stub holds none.
+- Held by `tests/sim/contract/enemies-told-blows.test.ts` (4 tests; red first by tsc: 7 lines with no such word). The clauses of the list itself (who is in it, the three of l.28, each against the hazard that is laid in the end) are the enemies' to hold on their own cards; the reading of it in the way-out check is the boss's.
+- Who does what: the enemies fill it; the boss reads it guarded (`blowsOf`), leaving out an entry whose `ownerId` is the fight's own body.
 
 ### A told facing side: the input `face`, `Rider.faceTold` (Dec 4, 2026, 11:49 AM MT; R101, the lead's order of 9:56 AM MT; the screens' builder's yes of 11:39 AM MT to the shape and the names)
 

@@ -144,14 +144,24 @@ export const stubEnemies: EnemiesModule = {
     if (state.enemies.some((e) => e.gone)) state.enemies = state.enemies.filter((e) => !e.gone);
     if (state.hazards.some((h) => h.phase === 'spent')) state.hazards = state.hazards.filter((h) => h.phase !== 'spent');
   },
-  spawn(state, _ctx, request) {
+  // The stub beside the real spawn (src/sim/enemies/index.ts, spawn; tests/sim/integration/
+  // stub-beside-real.test.ts holds the two side by side). THE SAME as the real one: the body's number, name,
+  // form, owner and place as asked, its clocks and flags, who summoned it (SpawnRequest.parent, copied to
+  // Enemy.parent where one is asked) and the word of its birth (`enemySpawned`). NOT FILLED, for the stub
+  // reads no body of the data: no role, no class, no size, the lightest contact, the ask's multiplier as the
+  // health, an empty bag. It bears a name the data does not hold, moves no body to a free place and draws
+  // no stream. A test that needs a body's size or health lays the real enemies.
+  spawn(state, ctx, request) {
     const hp = request.hp ?? request.hpMult;
-    return addEnemy(state, {
+    const e = addEnemy(state, {
       body: request.body, role: '', hpClass: '', form: request.form, owner: 'enemies',
       pos: { ...request.pos }, prev: { ...request.pos }, vel: { x: 0, y: 0 }, radius: 0, hurtRadius: 0,
       hp, maxHp: hp, spawnTick: state.clock.tick, onScreenTick: -1, targetable: true, contact: false, contactClass: 'Graze',
       slowMult: 1, stunUntil: 0, carriesGold: false, gone: false, status: {}, ai: {},
     });
+    if (request.parent !== undefined) e.parent = request.parent;
+    ctx.emit({ type: 'enemySpawned', id: e.id, body: e.body, form: e.form, pos: { x: e.pos.x, y: e.pos.y } });
+    return e;
   },
   damage: () => ({ dealt: 0, killed: false }),
   kill(state, _ctx, enemyId) {
