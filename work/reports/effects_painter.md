@@ -1,6 +1,6 @@
 # effects_painter: report (newest on top)
 
-## Dec 8, 2026, 10:52 AM MT: THE CENSER'S CURLS WITH A SOFTER LINE, ONE SHEET BEFORE ANY BUILD OR TAKE (the keeper's row O1036; nothing built, no take). THIS SHA IS ONE COMMIT OVER a083ec27
+## Dec 8, 2026, 10:52 AM MT: THE CENSER'S CURLS WITH A SOFTER LINE, ONE SHEET BEFORE ANY BUILD OR TAKE (the keeper's row O1036; nothing built, no take). THIS SHA IS TWO COMMITS OVER a083ec27 (the second mends two sizes in this entry, nothing else)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
@@ -13,7 +13,7 @@ THE LEAD, Dec 8, 2026, 10:35 AM MT, written down: "YOUR SHEET OF 10:31 AM IS LOO
 My forecast, mailed 10:37 AM: this sheet by 12:45 PM.
 
 WHAT WAS MADE (four sheets of the one order, a floor and a window each, because eight cuts of both windows on one sheet pass a proof's 3,000,000 B; all in assets-src/fx-censer/proof/ and out/work/mail):
-- the darkest floor (level 1.1), the computer, 1354x1456, 737,304 B; the darkest floor, the upright phone, 1618x1306, 729,658 B; the palest paving (level 1.5), the computer, 1354x1456, 777,940 B; the palest paving, the upright phone, 1618x1325, 762,371 B.
+- the darkest floor (level 1.1), the computer, 1354x1456, 737,304 B; the darkest floor, the upright phone, 1618x1325, 729,658 B; the palest paving (level 1.5), the computer, 1354x1456, 777,940 B; the palest paving, the upright phone, 1618x1306, 762,371 B.
 - on each: four columns (TODAY'S LINE, the game's own still | THE LINE AT 66 PERCENT | AT 33 PERCENT | NO LINE, the edge thinned) by two rows (the cap as built, 0.35 | 0.45 by the dev page's hand). Every cut at 100 percent. The computer's cuts hold the Censer's whole circle; the upright phone's hold the circle's upper part with the knight.
 - THE TREE: main c367cc51 under the effects' head a083ec27 (no file of src/ is changed by this commit); seed 20261202; the page's own rider with the Censer alone (`--starter censer --meet 200`), tick 165, between two beats and before he meets the bodies; the closer view (`--zoom 0.75`).
 
