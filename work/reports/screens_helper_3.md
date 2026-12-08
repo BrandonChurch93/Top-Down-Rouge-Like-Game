@@ -2,6 +2,30 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 8, 2026, 5:40 AM MT: THE WORDS RULE, ACROSS: THE JUDGE IS BUILT AND FINDS FOUR WORDS (branch `agent/screens-3-card`, over main 17fae168 with the seat's rev 2 50624b49e merged; the lead's standing order of 7:43 PM Dec 7: "the other Text sizes; ACROSS after those")
+
+WHAT THIS REV HOLDS OVER abe00ddf9 (tests and the check's own code only; no file of src/ moves but by the two merges)
+- 8c43cfee5 RED, 17b607a92: a word laid over other words is read by its own ink, and the capitals of a block on its first line's rows (an error of the READING on the sideways phone's settings/save_from_pause_reason, 30 px low by the check; not a fault of the game).
+- 34505ad12 RED (sixteen clauses on made looks), 32ed3760e: ACROSS is judged: a word's own picture read by its ink; the places a word set in the middle may stand (the middle of the face; of the room beside a picture of the plate; of its row); words side by side under a picture each for itself. The page check gains its clause (5) and the flags `--text` and `--keep`.
+- 8ba765db9, 4645c5122: main 17fae168 (round T58) and the seat's rev 2 (50624b49e) merged under it.
+- c2e2656b9 RED (5 failed, 46 passed), 5638a6007 (51 passed): the judge knows the seat's room across: a seated word its own room would lay before the rule's gap is read against the room the seat leaves, to the rivet where one is painted in its rows.
+
+MEASURED by the page check on 5638a6007 (this head less its two report commits; `node tests/ui/words-middle-page-check.mjs`, the four windows, Text 100, 3:08 AM MT Dec 8): 18 clauses PASS, 2 FAIL, both clause (5) ACROSS, four words in all, each more than 2 px off in EVERY place such a word may stand:
+- iPad, world_map/focus_land: "WORLD MAP" on header.bar (104 px, beside 2 of the plate): 3.5 px too far LEFT.
+- iPad, buy_confirm/found_weapon_over_loadout: "400" on pill.dark.riveted (76 px, beside 2 of the plate): 2.2 px too far LEFT.
+- sideways phone, codex_armoury/early: "CODEX" on header.bar (60 px, beside 4 of the plate): 2.6 px too far RIGHT.
+- sideways phone, world_map/fog_lifting: "WORLD MAP" on header.bar (84 px, beside 2 of the plate): 3.7 px too far LEFT.
+The computer and the upright phone: 0 off across in the check's looks. Up and down: 0 off in the four windows (clause (3)).
+These four are faults of the GAME on main, found by a judge that is new; none is made by this rev. The check's exit is 1 until they are cured.
+
+STATED (the whole measures of 12:50 AM, the entry below; before the judge knew the seat's room): Text 100 ACROSS 80 off in 13 things; Text 125 107 off in four things. NOT MEASURED AGAIN whole on this head; Text 150 NOT MEASURED.
+
+NOT DONE: the cure of the four (QUESTIONS); the whole measure across again on this head; Text 150; the things of the 12:50 AM list that the check's looks do not hold (button.gold's big words on the upright phone, plate.stat LEVEL, Redraw (1), the settings rows of two lines and found_banner at Text 125).
+
+QUESTIONS, each with my pick
+1. WORLD MAP on header.bar (iPad, sideways phone): the seal and the title are laid as ONE row whose middle is the face's, so the title alone stands 3.5 px left of every middle it could have. Is the pair judged as one thing? PICK: yes, a picture and its word laid as one row are judged together, as two lines of a plate are ("the lines taken together"); then no cure is owed and the judge learns it.
+2. "400" on pill.dark.riveted (iPad) and CODEX on header.bar (sideways phone): true offs of 2.2 and 2.6 px. PICK: cure in the layout's binder where the box is the layout's own (mine), and one line to the kit builder where the face's inner rim is his (points 4 to 6 of the word-in-box rule).
+
 ## Dec 8, 2026, 3:16 AM MT: A READING, NOTHING BUILT: THE ROW OF STATUS MARKS UNDER A BOSS'S BAR (row O2008; the lead's order of 3:07 AM)
 
 READ (not run, but where a line says MEASURED): game-plan/GAME-PLAN-systems.md l.182, l.556; src/ui/layouts/boss_bar (40 moments in the four families); src/ui/binders/boss_bar.ts; src/ui/hud-top.ts; src/ui/edge-marker.ts l.517; src/app/game.ts l.912; src/sim/contract/types.ts l.693 to l.697, l.804, l.875; src/sim/weapons/frame.ts l.916, l.1547 to l.1564; the marks' painter's page at ba2b78a4 (src/world/marks/status.ts, dev/status-bar.ts, dev/status-lay.ts); public/assets/ui/kit/register.json.
