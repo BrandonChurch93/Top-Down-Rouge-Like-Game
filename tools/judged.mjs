@@ -64,8 +64,16 @@ const SECOND_PLACES = 3;
 export const MIDDLE_OF_LAND = 'middleOfFirstLand';
 /** The word of a plan's `level` for the level of the first land that ends with the land's lord. */
 export const LORD_OF_LAND = 'lordOfFirstLand';
+/**
+ * The word of a plan's `level` for the lowest level of the first land whose first boss is the land's Warlord in
+ * his plain form (the lead's ruling of Dec 7, 2026, 1:33 PM MT; game-plan/ENEMIES-bosses.md l.919 and l.921: one
+ * level of the land opens with the Warlord, a later one with his stronger form).
+ */
+export const WARLORD_OF_LAND = 'plainWarlordFirstOfFirstLand';
+/** The role of the boss the word WARLORD_OF_LAND asks for, as the data's rows of a level's fights name it (`row.role`). A name, no number. */
+export const WARLORD_ROLE = 'Warlord';
 /** The words a plan may name a level by. */
-export const LEVEL_WORDS = [MIDDLE_OF_LAND, LORD_OF_LAND];
+export const LEVEL_WORDS = [MIDDLE_OF_LAND, LORD_OF_LAND, WARLORD_OF_LAND];
 
 /**
  * Which rider rides each unit's views, which rule finds each view, and how long each clip is.
@@ -174,27 +182,35 @@ export const PLAN = {
     rider: 'none',
     views: {
       still1: 'lastBossMidFight', still2: 'lastHand', still3: 'chestSummary', still4: 'results', clip: 'chestIntoEvolution',
-      // THE DEFEAT INSIDE A RING WAITS (the lead's word of Dec 7, 2026, 2:54 AM MT, "C": "Seed 20261202 stays in
-      // every window; the four views of Defeat in a ring (screens-run still5 to still8) WAIT this round, waitsOn
-      // written back in the config ... made by your way A in the round after"): on the movers' join f53f743e the
-      // rider who has bought nothing passes the Powder-Badger's fight of the middle level on seed 20261202 (wide)
-      // and dies later outside a ring, so the seed's ride lacks the view, and by the rule of the one seed the
-      // seed would be passed over in every window. still5 to still8 (`defeatInRing`, one a window) and still9
-      // and still10 (the same rule with the list turned, on the two phones) are out of the plan; the config says
-      // on what each waits. To undo: write the six back here, each `defeatInRing`, and in `level` below, each
-      // MIDDLE_OF_LAND, and set `screens-run` again; way A is to let them ride apart (`apart`), each from the
-      // first later seed whose ride of the level in its window ends in a ring.
-      // STILL WAITING IN THE ROUND AFTER T56 (the lead's rulings of Dec 7, 2026, 9:35 AM and 10:40 AM MT: "T57
-      // goes without way A ... the code of way A and its tests on doubles stay"): on the joined head c7b52d26
-      // the search of way A found the wide's ride at seed 20261206 and none for the iPad in the fifteen seeds
-      // 20261203 to 20261217 (eleven deaths outside a ring, four Clears; MEASURED Dec 7, 2026, 9:30 to 10:42 AM
-      // MT by `--set all --tries 20`, stopped by the lead's word). The search (`apart`, with what a ride that
-      // was let go lacked remembered so that a turned still rides no ride twice) stays in the command.
+      // THE DEFEAT INSIDE A RING, BY WAY A (the lead's words of Dec 7, 2026: 2:54 AM MT, "Seed 20261202 stays in
+      // every window; the four views of Defeat in a ring (screens-run still5 to still8) WAIT this round ... made
+      // by your way A in the round after"; 12:39 PM MT, "the pick of the boss builder ... taken by me as the
+      // working pick: level 8 of Land 1, its first boss, the Warlord at 3:30, rider none"). The six (still5 to
+      // still8, one a window; still9 and still10, the same rule with the list turned, on the two phones) ride
+      // APART (`apart` below), each from the first seed after the one seed whose ride of the level in its window
+      // ends in a ring, as the unit's own rider; the one seed stays in every window. A turned still's ride is
+      // its window's plain still's: the same level, rider, window and rule. The level is named by a word and no
+      // number (`level`, WARLORD_OF_LAND, the lead's ruling of 1:33 PM MT: the lowest level of the first land
+      // whose first boss is the land's Warlord in his plain form; no fall to another level where none is).
+      // WHY NOT THE MIDDLE LEVEL: there the search found the wide's ride at seed 20261206 and none for the iPad
+      // in the fifteen seeds 20261203 to 20261217 (eleven deaths outside a ring, four Clears; MEASURED Dec 7,
+      // 2026, 9:30 to 10:42 AM MT on the joined head c7b52d26 by `--set all --tries 20`, stopped by the lead's
+      // word; T57 went without the six).
+      // PICK (the words name way A and no more): a seed AFTER the one seed, as for every view that rides apart,
+      // also where the one seed's own ride ends in a ring; to undo, let the search begin at the one seed.
+      // PICK (the lead's word of 12:39 PM names "the working pick"; kit/07-QUALITY-BAR.md gives the Defeat in a
+      // ring no level): the level by the Warlord's role in the data's rows; to undo, name another word in
+      // `level` below. To undo way A: take the six out of `views`, `level` and `apart`, write their `waitsOn`
+      // back in the config and set `screens-run` again.
+      still5: 'defeatInRing', still6: 'defeatInRing', still7: 'defeatInRing', still8: 'defeatInRing', still9: 'defeatInRing', still10: 'defeatInRing',
       still11: 'knightThrown', still12: 'knightThrown', still13: 'knightThrown', still14: 'knightThrown',
     },
     level: {
+      still5: WARLORD_OF_LAND, still6: WARLORD_OF_LAND, still7: WARLORD_OF_LAND, still8: WARLORD_OF_LAND, still9: WARLORD_OF_LAND, still10: WARLORD_OF_LAND,
       still11: MIDDLE_OF_LAND, still12: MIDDLE_OF_LAND, still13: MIDDLE_OF_LAND, still14: MIDDLE_OF_LAND,
     },
+    apart: { still5: { rider: 'none' }, still6: { rider: 'none' }, still7: { rider: 'none' }, still8: { rider: 'none' }, still9: { rider: 'none' }, still10: { rider: 'none' } },
+    apartSaid: 'the lead\'s words of Dec 7, 2026, 2:54 AM MT ("Seed 20261202 stays in every window": the Defeat inside a ring by way A) and 12:39 PM MT (on the level whose first boss is the Warlord)',
     clipSeconds: 20,
     ruled: {
       clip: {
@@ -226,14 +242,20 @@ export const PLAN = {
  * The level a planned view rides: the data's first level, a new save's first Ride, unless the plan gives the
  * view a word (`level`). MIDDLE_OF_LAND is, of the levels of the first level's land in the data's order, the
  * middle one, the earlier of the two where the count is even. LORD_OF_LAND is the first of them that ends
- * with a lord, as `lordOf` reads a level (the riders' own reading: bots/command.ts, levelFactsOf). No level
- * is typed: a word the plan does not know is refused, and so is a land that does not hold the first level.
+ * with a lord, as `lordOf` reads a level (the riders' own reading: bots/command.ts, levelFactsOf).
+ * WARLORD_OF_LAND is the first of them, the land's lowest, whose first fight is the Warlord's in his plain
+ * form, as `firstBossOf` reads a level's first fight from the data's rows: its role (WARLORD_ROLE) and its
+ * flag of the stronger form (`row.strongerForm`; the data gives the two forms one role and one card, and
+ * tells them apart by the flag alone). A land with no such level is refused in a plain sentence, with no fall
+ * to another level, and so is a Warlord's row that does not say its form. No level is typed: a word the plan
+ * does not know is refused, and so is a land that does not hold the first level.
  * @param {string | undefined} word the plan's word for the view, or none
  * @param {string} first the data's first level
  * @param {string[]} land the levels of the first level's land, in the data's order
  * @param {(level: string) => boolean} [lordOf] whether a level ends with a lord; asked for LORD_OF_LAND alone
+ * @param {(level: string) => { role?: string, strongerForm?: boolean } | null} [firstBossOf] the row of a level's first fight, or null where it has none; asked for WARLORD_OF_LAND alone
  */
-export function levelOfWord(word, first, land, lordOf) {
+export function levelOfWord(word, first, land, lordOf, firstBossOf) {
   if (word === undefined) return first;
   if (!LEVEL_WORDS.includes(word)) throw new Error(`The plan names a level by the word "${word}", and the words there are for a level beyond the first are ${LEVEL_WORDS.join(', ')}.`);
   if (!Array.isArray(land) || !land.includes(first)) throw new Error(`The levels of the first land (${Array.isArray(land) ? land.join(', ') : 'none'}) do not hold the data's first level ${first}.`);
@@ -243,8 +265,26 @@ export function levelOfWord(word, first, land, lordOf) {
     if (lords === undefined) throw new Error(`No level of the first land (${land.join(', ')}) ends with a lord.`);
     return lords;
   }
+  if (word === WARLORD_OF_LAND) {
+    if (typeof firstBossOf !== 'function') throw new Error(`The word "${WARLORD_OF_LAND}" is asked with no reader of a level's first boss.`);
+    const his = land.find((level) => {
+      const row = firstBossOf(level);
+      if (row === null || row === undefined || row.role !== WARLORD_ROLE) return false;
+      if (typeof row.strongerForm !== 'boolean') throw new Error(`The first fight of the level ${level} is the ${WARLORD_ROLE}'s, and its row does not say whether he stands in his stronger form.`);
+      return row.strongerForm === false;
+    });
+    if (his === undefined) throw new Error(`No level of the first land (${land.join(', ')}) begins its fights with the ${WARLORD_ROLE} in his plain form.`);
+    return his;
+  }
   return land[Math.floor((land.length - 1) / 2)];
 }
+
+/**
+ * The reader of a level's first fight that WARLORD_OF_LAND is asked with: the fight's row as the data holds it
+ * (its `role`, its `strongerForm`), or null for a level with no fight.
+ * @param {{ level(id: string): { fights: { row: object }[] } }} data the rules' data
+ */
+export const firstBossRowOf = (data) => (level) => data.level(level).fights[0]?.row ?? null;
 
 /** The plan's word for the level of a unit's view, or undefined where it rides the data's first. */
 export const levelWordOf = (unit, view) => PLAN[unit]?.level?.[view];
@@ -606,7 +646,7 @@ async function ride(units, cfg, rules, ask) {
   const level = rules.sim.firstRideStart(rules.data).level;
   const bots = await rules.load(BOTS);
   const land = landOf(rules.data, bots.everyLevel, level);
-  const levelOf = (unit, view) => levelOfWord(levelWordOf(unit, view), level, land, (l) => bots.levelFactsOf(l, rules.data).lord);
+  const levelOf = (unit, view) => levelOfWord(levelWordOf(unit, view), level, land, (l) => bots.levelFactsOf(l, rules.data).lord, firstBossRowOf(rules.data));
   const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
   const measures = { ...(await traceMeasures(rules)), ...(await flashMeasures(rules)), picture: await pictureMeasures(rules), chestShow: await chestShowOf(rules) };
   // What the rule of the knight thrown is asked with: the death moment and the call of his flight, of the data and the rig.
