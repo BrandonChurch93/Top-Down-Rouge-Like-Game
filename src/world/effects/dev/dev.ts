@@ -758,7 +758,16 @@ function watchCrank(st: State): void {
   }
   if (c && body && (c.left > 0 || c.spins)) { const last = crankAll[crankAll.length - 1]!; crankTicks.push(last); }
 }
-function crankWrap(item: WorldItem, sink: WorldSink): void {
+/**
+ * `crankStronger(true)`: A STAND-IN OF THE PAGE'S OWN, nothing of the game (the lead's ruling of Dec 7, 2026, 8:06 PM MT: "a stand-in on your dev page alone ... in no
+ * round"; that the game draws the stronger form with the plain picture is a finding he takes to the pack and the scene himself: "build nothing for it"). While it is
+ * on, the page's wrap hands his item on with the stronger form's picture asked (STRONGER_PICTURE, the word the scene would say), to the game's own line, to the body
+ * with the hook off and to the twin alike; the state and the scene's own item are never written. It shows the stronger form only where the book holds its frames
+ * (a scratch copy of the pack: still.mjs, --strongerpart). With the wrap off (crankOff) the game is drawn as it is.
+ */
+let crankStrong = false;
+function crankWrap(scenes: WorldItem, sink: WorldSink): void {
+  const item: WorldItem = crankStrong ? ({ ...scenes, picture: STRONGER_PICTURE } as WorldItem) : scenes;
   const body = (crankBody ??= quarrelmasterBody(QUARRELMASTER_PART));
   if (crankTwin) {
     paintedAs(item.form, layeredPainter({ ...body, over: undefined, lay: (pose, at, aim, now) => { const laid = body.lay(pose, at, aim, now); return laid.bow ? { ...laid, bow: { ...laid.bow, turn: laid.bow.turn + CRANK_TWIN_TURN } } : laid; } }, frameInfo))(item, sink);
@@ -2656,6 +2665,8 @@ const effectsDev = {
     crankWay = way; crankTwin = twin === true; crankSaid = null;
     return crankLook ?? { look: '', form: '' };
   },
+  /** THE STAND-IN of the stronger form under the page's wrap (see `crankStrong`), from the next picture on; off: the wrap hands the scene's own item on. */
+  crankStronger(on: boolean): void { crankStrong = on === true; },
   /** The game's own painter of his body back: the game itself, by no hand of the page. */
   crankOff(): void {
     if (crankInner && crankLook) register('enemy', crankLook.look, crankLook.form, crankInner);

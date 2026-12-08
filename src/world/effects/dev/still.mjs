@@ -31,6 +31,8 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
@@ -100,6 +102,48 @@ if (typeof a.packed === 'string') {
       writeFileSync(file, JSON.stringify(json));
       console.log(`effects still: ${index.pieces.length} scratch pieces of ${folder} listed in the copied pack ${pack} as ${part}/<name> (in no pack of the game)`);
     }
+  }
+  // --strongerpart <part>: A STAND-IN OF THE PAGE'S OWN, in no pack of the game (the lead's ruling of Dec 7, 2026, 8:06 PM MT: "a stand-in on your dev page alone ...
+  // in no round"; "build nothing for it"). A body's stronger form stands in assets-src/<part>/further.json and in no pack (the lead's ruling of Dec 5, 2026, 8:48 PM MT:
+  // nothing a player cannot see is packed). Here the part WHOLE (part.json and further.json read as one by the giants' painter's own reader,
+  // src/world/bodies/big/whole-part.mjs) is packed BY THE GAME'S OWN PACKER from a scratch folder under --out that holds this one part alone, and the frames of the
+  // stronger form (isStrongerFrame's rule: `dread...`, `edge-dread...`) are listed in the COPIED pack of this run on the scratch pack's sheets, laid beside it. PROVED
+  // HERE before anything is listed: the scratch pack is of the game pack's own px a L, and every frame the game's pack holds of this part has the same size and
+  // anchor in the scratch pack (so the scratch is the packer's own word for the frames beside them). Only the copy under --out is written; public/assets is never touched.
+  if (typeof a.strongerpart === 'string') {
+    const { wholePart } = await import(pathToFileURL(at('src/world/bodies/big/whole-part.mjs')).href);
+    const name = a.strongerpart, part = wholePart(name), src = `${OUT}/stronger-src`, made = `${OUT}/stronger-pack`;
+    rmSync(at(src), { recursive: true, force: true }); rmSync(at(made), { recursive: true, force: true });
+    const files = new Set();
+    for (const f of part.frames) { files.add(f.file); for (const x of [].concat(f.from ?? [])) files.add(x); }
+    for (const f of files) { mkdirSync(dirname(at(`${src}/${name}/${f}`)), { recursive: true }); cpSync(at(`assets-src/${name}/${f}`), at(`${src}/${name}/${f}`)); }
+    writeFileSync(at(`${src}/${name}/part.json`), JSON.stringify(part));
+    const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', src, '--out', made, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
+    if (packed.status !== 0) { process.stderr.write(packed.stdout + packed.stderr); process.exit(1); }
+    const file = at(`${OUT}/assets/${part.pack}/pack.json`);
+    const json = JSON.parse(readFileSync(file, 'utf8')), scratch = JSON.parse(readFileSync(at(`${made}/${part.pack}/pack.json`), 'utf8'));
+    if (scratch.pxPerL !== json.pxPerL) { console.error(`effects still: --strongerpart: the scratch pack is of ${scratch.pxPerL} px a L, the game's of ${json.pxPerL}`); process.exit(1); }
+    const own = Object.keys(json.frames).filter((k) => k.startsWith(`${name}/`));
+    const off = own.filter((k) => !scratch.frames[k] || ['w', 'h', 'wL', 'hL', 'ax', 'ay'].some((q) => scratch.frames[k][q] !== json.frames[k][q]));
+    if (!own.length || off.length) { console.error(`effects still: --strongerpart: ${off.length} of the ${own.length} frames the game's pack holds of ${name} are not the scratch pack's by size and anchor (first: ${off[0]})`); process.exit(1); }
+    const stronger = Object.keys(scratch.frames).filter((k) => { const n = k.slice(name.length + 1); return k.startsWith(`${name}/`) && (n.startsWith('dread') || n.startsWith('edge-dread')); });
+    const clash = stronger.filter((k) => json.frames[k]);
+    if (!stronger.length || clash.length) { console.error(`effects still: --strongerpart: ${stronger.length} frames of the stronger form in the scratch pack, ${clash.length} of them already in the game's pack`); process.exit(1); }
+    const placeOf = new Map();
+    for (const k of stronger) {
+      const f = scratch.frames[k];
+      if (!placeOf.has(f.sheet)) {
+        const sh = scratch.sheets[f.sheet], bytes = readFileSync(at(`${made}/${part.pack}/${sh.file}`)), as = `stand-in-${name}-${sh.file}`;
+        writeFileSync(at(`${OUT}/assets/${part.pack}/${as}`), bytes);
+        json.sheets.push({ file: as, width: sh.width, height: sh.height, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') });
+        placeOf.set(f.sheet, json.sheets.length - 1);
+      }
+      json.frames[k] = { ...f, sheet: placeOf.get(f.sheet) };
+    }
+    writeFileSync(file, JSON.stringify(json));
+    writeFileSync(at(`${OUT}/stronger-part.json`), JSON.stringify({ part: name, pack: part.pack, by: 'a stand-in of the dev page, in no pack of the game: the part whole (part.json and further.json) packed by the game\'s own packer from a scratch folder that holds this part alone; the stronger form\'s frames listed in the copied pack of this run', pxPerL: scratch.pxPerL, framesOfTheGamesPackTheSameInTheScratchBySizeAndAnchor: own.length, framesListed: stronger.map((k) => k.slice(name.length + 1)).sort(), sheets: placeOf.size }));
+    rmSync(at(src), { recursive: true, force: true }); rmSync(at(made), { recursive: true, force: true });
+    console.log(`effects still: --strongerpart: ${stronger.length} frames of the stronger form of ${name} listed in the copied pack ${part.pack} (a stand-in, in no pack of the game); the ${own.length} frames the game's pack holds are the scratch pack's by size and anchor`);
   }
 } else {
   const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', `${OUT}/assets`, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
@@ -1476,6 +1520,10 @@ try {
         const box = typeof a.crankbox === 'string' ? a.crankbox.split(',').map(Number) : null;
         const dir = `${OUT}/crankfilm-${name}`;
         if (box) { rmSync(at(dir), { recursive: true, force: true }); mkdirSync(at(dir), { recursive: true }); }
+        // --crankstronger: THE STAND-IN (with --strongerpart): the page's wrap hands his item on with the stronger form's picture asked (dev.ts, crankStronger), so
+        // `built`, `bare`, `twin` and their calm ones show the stronger form; `game` and its calm ones stay the game itself with the wrap off (the plain picture).
+        const standIn = !!a.crankstronger;
+        await w.page.evaluate(([on]) => window.effectsDev.crankStronger(on), [standIn]);
         let got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [from - 1]);
         const before = await w.page.evaluate(() => window.effectsDev.crankLog());
         let hpWas = before.all.length ? before.all[before.all.length - 1].hp : null;
@@ -1511,9 +1559,9 @@ try {
             knucklePx: sb.knucklePx, feetPx: sb.feetPx, knight: { px: shot.knight.px, py: shot.knight.py } });
           if (last) hpWas = last.hp;
         }
-        await w.page.evaluate(() => { window.effectsDev.sceneMotion(false, null); window.effectsDev.crankOff(); });
+        await w.page.evaluate(() => { window.effectsDev.sceneMotion(false, null); window.effectsDev.crankOff(); window.effectsDev.crankStronger(false); });
         if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: the film's ride ended (${got.end})`); }
-        writeFileSync(at(`${dir}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, starter: typeof a.starter === 'string' ? a.starter : null, from, box, whats: WHATS, wholeOfFirst: box ? 'whole-game-0000.png' : null, pxPerL: got.pxPerL, perSecond: got.hz ?? null, wholeTicks: before.wholeTicks, by, pictures: said }));
+        writeFileSync(at(`${dir}.json`), JSON.stringify({ standIn: standIn ? 'A STAND-IN OF THE DEV PAGE, not the game: under the page\'s wrap (built, bare, twin and their calm ones) his item is handed on with the stronger form\'s picture asked, and the copied pack of this run lists the stronger form\'s frames (--strongerpart); game and its calm ones are the game itself, which asks and holds the plain picture' : null, strongerPart: typeof a.strongerpart === 'string' ? a.strongerpart : null, window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, starter: typeof a.starter === 'string' ? a.starter : null, from, box, whats: WHATS, wholeOfFirst: box ? 'whole-game-0000.png' : null, pxPerL: got.pxPerL, perSecond: got.hz ?? null, wholeTicks: before.wholeTicks, by, pictures: said }));
         console.log(`effects still: ${dir}: ${said.length} ticks from ${from}${box ? ', ' + WHATS.length + ' pictures a tick, cut to ' + box.join(',') : ', facts alone'}`);
         await w.context.close();
         continue;
