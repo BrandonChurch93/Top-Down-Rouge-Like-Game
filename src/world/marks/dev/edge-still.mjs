@@ -95,7 +95,8 @@ try {
       if (!['down', 'up', 'across', 'side', 'under', 'square', 'beside'].includes(closingWay)) throw new Error(`edge still: --closing-way ${closingWay} is no way of the closing lay`);
       for (let w = closingFrom; w < closingFrom + closing; w++) for (const show of closingShows) closings.push([`closing-${w < 0 ? 'm' : ''}${String(Math.abs(w)).padStart(2, '0')}${show ? `-${show}` : ''}`, { step: steps[0], closing: true, closingWay, walk: w }, show]);
       const shots = closing > 0 ? closings : worst >= 0 ? worsts : walk > 0 ? walked : crowd > 0 ? [['crowd', { step: steps[0], crowd }]] : [...steps.map((t) => [steps.length > 1 ? `cut-${t}` : 'cut', { step: t }]), ['nocut', { cut: false }]];
-      const bodies = closing > 0 ? 1 : 1 + (walk > 0 ? 3 : crowd);
+      // On a lane's end one walker (dev/edge-lay.ts, LANE_END_LAY); on the disk three.
+      const bodies = closing > 0 ? 1 : 1 + (walk > 0 ? (laneEnd ? 1 : 3) : crowd);
       for (const [shot, ask, show = null] of shots) {
         const asked = { land: floor.land, level: floor.level, lay: 'edge', pack: 'none', marks: 'live', still: true, place: floor.place, ...ask };
         const loaded = await page.evaluate((q) => window.packDev.load(q), asked);

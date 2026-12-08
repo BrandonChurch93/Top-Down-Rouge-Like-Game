@@ -7,6 +7,8 @@
 #       [--title "..."]
 # The two folders may be stills of a walk too (dev/edge-still.mjs --walk N, EDGE_LAY: MARKS 120, a cut ring
 # before and after law 3); the sheet says the lay the stills name.
+# Or of the walk over a lane's end (--walk N --lane-end round|square, LANE_END_LAY: the row of MARKS 121 and
+# 122, "a still of a body on a lane's round end before and after").
 # HELD and HAND-SET as the strip's stills are (dev/edge-walk-strip.py, dev/edge-lay.ts, CLOSING_LAY).
 #
 # WHAT IS READ FROM THE DRAWN PICTURES, never from the state. A STRAY PIXEL of a step: a pixel in which the
@@ -53,6 +55,10 @@ GAP = 8
 EDGE = 18
 STRONG = 0.25
 RING = 4
+# The sheet's own: the least breadth of a column in px (a narrow cell, a lane's end, keeps its headings
+# readable and apart) and the least size of the title's letters (a longer title is wrapped, not made smaller).
+LEAST_COLUMN = 210
+LEAST_TITLE = 16
 # The place close up: its breadth and height in px of the picture.
 CLOSE = (72, 40)
 INK = (20, 20, 24)
@@ -310,7 +316,8 @@ def main():
             d.rectangle(((x - RING) * a.zoom, (y - RING) * a.zoom, (x + RING + 1) * a.zoom - 1, (y + RING + 1) * a.zoom - 1), outline=MARK)
         return out
     f_title, f_text, f_small, f_head = font(22, True), font(15), font(12), font(15, True)
-    width = EDGE * 2 + cw * 4 + GAP * 3
+    pitch = max(cw, LEAST_COLUMN) + GAP
+    width = EDGE * 2 + pitch * 4 - GAP
     probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     way = first.get("way") or "down"
     line = lambda name, each, new, strong: (
@@ -318,7 +325,11 @@ def main():
         f"NEW against the step before: {sum(new)} over {len(new)} steps (most {max(new)}); differing by more than a quarter of the scale: {sum(strong)}.")
     # The lay the stills say: a walk of dev/edge-still.mjs --walk N (EDGE_LAY), else the closing lay and its way.
     lay = (f"HAND-SET (dev/edge-lay.ts, EDGE_LAY): a hound's danger disk, the knight and the hound on its outline, one cut of the Greatsword held at one step of its own time, three plain hounds walking in over the outline, {len(steps)} steps of the clock of the game. "
-           if first.get("way") is None and first.get("walk") is not None else
+           if first.get("way") is None and first.get("walk") is not None and not first.get("laneEnd") else
+           (f"HAND-SET (dev/edge-lay.ts, LANE_END_LAY): a lane as broad as the Pack Flanker's Cut-in, painted grown as every mark is, its right end clear of the knight, "
+            + ("ROUND at both ends (the footprint of a Bolt line)" if first.get("laneEnd") == "round" else "SQUARE at both ends, its four corners round (no footprint's word)")
+            + f"; laid live, nobody charges and no bolt flies; the hound that made it in its midst, clear of its lines; one cut of the Greatsword held at one step of its own time; ONE plain hound walking in over the end, {len(steps)} steps of the clock of the game. ")
+           if first.get("laneEnd") else
            f"HAND-SET (dev/edge-lay.ts, CLOSING_LAY): a disk with a notch, the knight in the notch, one cut of the Greatsword held at one step of its own time, one plain hound walking the way `{way}`. ")
     notes = [
         f"HELD: the window does not move. {lay}"
@@ -333,30 +344,36 @@ def main():
     ]
     wrapped = [wrap(probe, n, f_text, width - EDGE * 2) for n in notes]
     title = f"Dusk Knight - {a.title or 'the single pixels along a cut side of a marks edge lines, before and after'}, {WINDOWS.get(a.window, a.window)}, HELD"
-    while probe.textlength(title, font=f_title) > width - EDGE * 2:
+    while probe.textlength(title, font=f_title) > width - EDGE * 2 and f_title.size > LEAST_TITLE:
         f_title = font(f_title.size - 1, True)
-    head_h = 46 + sum(len(x) * 20 + 6 for x in wrapped) + 8 + 22
+    titles = wrap(probe, title, f_title, width - EDGE * 2)
+    heads = [wrap(probe, word, f_head, pitch - GAP) for word in ("BEFORE", "BEFORE: the stray pixels (red)", "AFTER", "AFTER: the stray pixels (red), the price (blue)")]
+    heads_h = max(len(h) for h in heads) * 20 + 2
+    top = 12 + len(titles) * (f_title.size + 6) + 6
+    head_h = top + sum(len(x) * 20 + 6 for x in wrapped) + 8 + heads_h
     row_h = 18 + ch + GAP
     height = head_h + row_h * len(shown) + EDGE
     sheet = Image.new("RGB", (width, height), PAPER)
     d = ImageDraw.Draw(sheet)
-    d.text((EDGE, 12), title, font=f_title, fill=INK)
-    y = 46
+    for k, l in enumerate(titles):
+        d.text((EDGE, 12 + k * (f_title.size + 6)), l, font=f_title, fill=INK)
+    y = top
     for x in wrapped:
         for l in x:
             d.text((EDGE, y), l, font=f_text, fill=INK)
             y += 20
         y += 6
-    y = head_h - 22
-    for i, word in enumerate(("BEFORE", "BEFORE: the stray pixels (red)", "AFTER", "AFTER: the stray pixels (red), the price (blue)")):
-        d.text((EDGE + i * (cw + GAP), y), word, font=f_head, fill=INK)
+    y = head_h - heads_h
+    for i, lines in enumerate(heads):
+        for k, l in enumerate(lines):
+            d.text((EDGE + i * pitch, y + k * 20), l, font=f_head, fill=INK)
     y = head_h
     for t in shown:
         i = steps.index(t)
         d.text((EDGE, y), f"step {t}: {each0[i]} stray pixels before, {each1[i]} after", font=f_small, fill=INK)
         cells = (picture(before, t), chart(before, m0, t), picture(after, t), chart(after, m1, t))
         for k, im in enumerate(cells):
-            sheet.paste(im, (EDGE + k * (cw + GAP), y + 18))
+            sheet.paste(im, (EDGE + k * pitch, y + 18))
         y += row_h
     out = a.out.replace("WxH", f"{width}x{height}")
     sheet.save(out, optimize=True)

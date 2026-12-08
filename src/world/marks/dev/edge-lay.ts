@@ -43,14 +43,20 @@ export const EDGE_LAY = { radius: 1.3, up: 0.3, makerTurn: 0.16, liveFor: 12, on
 // A LANE'S ROUND END (the row of MARKS 121 and 122: "a still of a body on a lane's round end before and
 // after"): with `lane`, no disk: a lane as broad as the Pack Flanker's Cut-in (its card's breadth, read by
 // name: dev/lane-lay.ts, laneCardOf; painted grown by the plan's outset, as every mark is), from middle to
-// middle of its ends `laneLong` of that breadth long, lies level with the screen, its right end's middle
-// where the disk's would be: that end's outline runs through the knight's picture, the hound that made it stands on it and the walkers walk in over it,
-// each on his own radius of the end, as on the disk. `round`: the hazard says the footprint of a Bolt line
+// middle of its ends `laneLong` of that breadth long, lies level with the screen, its right end toward the
+// knight. THE END STANDS CLEAR OF THE KNIGHT AND OF ITS MAKER (the first lay of Dec 7, 2026 ran the end's
+// outline through the knight's picture and stood the hound on it, as the disk's: an end of a lane is no
+// broader than a body, the knight's box and the hounds' took the whole round between them, nothing of it
+// was laid and the stills showed no end at all: MEASURED on those stills, thrown away): the end's outmost
+// place lies `knightOff` of the Greatsword's reach left of the knight, so the cut's look covers the end and
+// his box does not; the hound that made the lane stands in its midst, halfway along, clear of both lines;
+// and ONE plain hound, the middle walker of the disk's three, walks in over the end on his own radius of
+// it. `round`: the hazard says the footprint of a Bolt line
 // (paint.ts, ROUND_SHAPE: the one footprint whose lane is round at both ends); `square`: it says none, so
 // its ends are square and its four corners round (paint.ts, laneCard). Laid LIVE: it is NOT the Cut-in's
 // own mark (that one is printed with chevrons and a front), nobody charges and no bolt flies. HAND-SET,
 // every part. The lay's own.
-export const LANE_END_LAY = { laneLong: 4, footprint: 'boltLine' } as const;
+export const LANE_END_LAY = { laneLong: 4, footprint: 'boltLine', knightOff: 0.6 } as const;
 export type LaneEnd = 'round' | 'square';
 
 const DEG = Math.PI / 180;
@@ -207,10 +213,13 @@ export function layEdge(state: State, place: Vec, tick: number, body: (x: number
   // The radius of the disk, or of the lane (half the Cut-in's breadth).
   const radius0 = ask.lane !== undefined ? laneCardOf('charge').wideL / 2 : EDGE_LAY.radius;
   const outline = radius0 + paintNumbers().outsetL;
-  // The disk's middle: left of the knight by the outline's radius, the outline through his picture.
-  const middle = { x: place.x - outline, y: place.y - EDGE_LAY.up };
+  // The disk's middle: left of the knight by the outline's radius, the outline through his picture. A lane's
+  // end: further left by a share of the Greatsword's reach, clear of his box (LANE_END_LAY).
+  const off = ask.lane !== undefined ? settingNumbers('w_greatsword_radius_L')[0]! * LANE_END_LAY.knightOff : 0;
+  const middle = { x: place.x - outline - off, y: place.y - EDGE_LAY.up };
   const a = -EDGE_LAY.makerTurn * TURN;
-  const maker = { x: middle.x + Math.cos(a) * outline, y: middle.y + Math.sin(a) * outline };
+  // The maker on the disk's outline; a lane's in its midst, halfway along.
+  const maker = ask.lane !== undefined ? { x: middle.x - radius0 * LANE_END_LAY.laneLong, y: middle.y } : { x: middle.x + Math.cos(a) * outline, y: middle.y + Math.sin(a) * outline };
   const hound = body(maker.x, maker.y);
   const crowd: Vec[] = [];
   for (let k = 0; k < Math.min(EDGE_LAY.crowdMost, Math.max(0, Math.round(ask.crowd ?? 0))); k++) {
@@ -234,7 +243,9 @@ export function layEdge(state: State, place: Vec, tick: number, body: (x: number
   if (walk !== undefined) {
     const hz = settingNumber('sim_step_hz');
     const step = (settingNumber('speed_walk') * settingNumber('knight_ride_speed_L_s')) / hz;
-    EDGE_LAY.walkTurns.forEach((turn, k) => {
+    // On a lane's end the middle walker alone (LANE_END_LAY).
+    const turns: readonly number[] = ask.lane !== undefined ? [EDGE_LAY.walkTurns[Math.floor(EDGE_LAY.walkTurns.length / 2)]!] : EDGE_LAY.walkTurns;
+    turns.forEach((turn, k) => {
       const t = turn * TURN;
       const out = { x: Math.cos(t), y: Math.sin(t) };
       const r = outline + step * ((EDGE_LAY.walkOver - 1) / 2 - walk);
@@ -242,7 +253,7 @@ export function layEdge(state: State, place: Vec, tick: number, body: (x: number
       walker.prev = { x: middle.x + out.x * (r + step), y: middle.y + out.y * (r + step) };
       walker.vel = { x: -out.x * step * hz, y: -out.y * step * hz };
       crowd.push({ x: middle.x + out.x * outline, y: middle.y + out.y * outline });
-      if (k === Math.floor(EDGE_LAY.walkTurns.length / 2)) aim = { x: middle.x + out.x * outline, y: middle.y + out.y * outline };
+      if (k === Math.floor(turns.length / 2)) aim = { x: middle.x + out.x * outline, y: middle.y + out.y * outline };
     });
   }
   // One side cut of the Greatsword's first rank, as the weapon says it (greatsword.ts, show): its middle at
