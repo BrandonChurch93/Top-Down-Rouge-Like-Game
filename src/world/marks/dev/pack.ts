@@ -45,6 +45,9 @@ import { statusHanded, statusOver } from './status-hand';
 import { STATUS_LAY, STATUS_WALK } from './status-lay';
 import { STATUS_MARK, statusMarkSizeL } from '../status';
 import { pointAsked, statusSizeOnScreenL } from './window-point';
+import { barOfWindow } from './status-bar';
+import type { BarStandIn } from './status-bar';
+import { statusChipSizeL } from '../status';
 import { sparkCard } from './spark-lay';
 import { fadeKeyLaid, fadeOver, fadesHanded } from './snag-hand';
 import { snagCard } from './snag-lay';
@@ -82,7 +85,7 @@ interface LineAsk { maker?: boolean; show?: RimShow }
  * `how`: `maker` false lays the line as if nobody made the mark (whole); `show` lays the maker's box or the
  * picture bare of the maker in the line's place (a sheet's proof). Left out: the line, less its maker.
  */
-function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { land: string; enemies: number; hazards: number; makers: number; pxPerL: number; pxPerPt: number; statusSizeL: number; packs: { x: number; y: number }[] } {
+function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { land: string; enemies: number; hazards: number; makers: number; pxPerL: number; pxPerPt: number; statusSizeL: number; bar: BarStandIn | null; chipSizeL: number; packs: { x: number; y: number }[] } {
   const { state, tick, at } = packState(asked, width / height);
   rimOver(line, how.maker === false ? null : (mark) => makerIn(state, mark), how.show ?? 'line');
   // The patches' cast by hand and the sheet's offer of stripes (dev/patch-cast.ts): asked of the lay `patch` alone.
@@ -150,6 +153,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
     pxPerL: px,
     // The point handed to the scene, and the size a status mark is drawn at in this picture (dev/window-point.ts).
     pxPerPt: POINT, statusSizeL: statusSizeOnScreenL(POINT, px),
+    // The stand-in of a boss's bar this window gets (dev/status-bar.ts; its boxes in device pixels) where a fight was asked, and a chip's size in L.
+    bar: asked.lay === 'status' && asked.bar !== undefined ? barOfWindow(width, height) : null, chipSizeL: statusChipSizeL({ pointL: px > 0 ? POINT / px : 0 }),
     packs: at.map((c) => ({ x: width / 2 + (c.x - v.x) * px, y: height / 2 + (c.y - v.y) * px })),
   };
 }

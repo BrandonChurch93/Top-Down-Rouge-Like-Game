@@ -24,7 +24,7 @@ import { layTeeth, teethCardOf } from './teeth-lay';
 import { heapOf, layPops, sparkCard } from './spark-lay';
 import { laySnag, snagCard } from './snag-lay';
 import { layEdge } from './edge-lay';
-import { layStatus, layStatusWalk } from './status-lay';
+import { STATUS_BAR, layStatus, layStatusWalk } from './status-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -251,6 +251,14 @@ export interface Asked {
   pips?: 'foot' | 'corner' | 'under';
   /** Of the lay `status` with `pips`: the pips' look (status.ts, STATUS_PIP_LOOKS; MARKS 136: two offers for the pale ground); left out, the working one. */
   pipLook?: 'plain' | 'wide' | 'blue';
+  /**
+   * Of the lay `status` alone (MARKS 137, the row under a boss's bar): one body of the lay is named the body
+   * of a fight by hand (dev/status-lay.ts, STATUS_BAR) and shows so many words, 0 to five; the page lays a
+   * stand-in of the bar at the top and that body's row under it (dev/status-bar.ts). Left out: no fight.
+   */
+  bar?: number;
+  /** With `bar`: true, the window looks at the grid's middle as without a bar, so that bodies stand under the bar; left out, it looks higher (STATUS_BAR.up) and the row is seen on bare ground. */
+  barFoes?: boolean;
   /**
    * Of the lay `status` alone: the view the still's ride starts at, a row of the list `field_zoom_start_choices`
    * handed as the ride's own (RunStart.fieldZoomStart): `closest`, the least row (a mark is drawn largest);
@@ -653,7 +661,8 @@ export function packState(asked: Asked, aspect: number): PackState {
       // Where the window looks, the knight's place, then every walker's.
       return { state, tick: tick + walk, at: [walked.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...walked.bodies] };
     }
-    const laid = layStatus(state, asked.marks !== 'none', body, asked.pips !== undefined);
+    const laid = layStatus(state, asked.marks !== 'none', body, asked.pips !== undefined, asked.bar);
+    if (asked.bar !== undefined && asked.barFoes !== true) laid.middle.y -= STATUS_BAR.up;
     state.view.x = laid.middle.x;
     state.view.y = laid.middle.y;
     // The grid's middle, the knight's place, then every body's: the sheet reads the picture there.

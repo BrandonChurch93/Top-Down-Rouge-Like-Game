@@ -13,8 +13,25 @@
 //
 // A dev tool: no file of the game reads it. It types no number of the game: the stand-in's paints are its own.
 import type { WorldSink } from '../../../contracts/world';
-import type { Family } from '../../../ui/window-rule';
-import type { StatusPipLook, StatusStacks } from '../status';
+import computer from '../../../ui/layouts/boss_bar/bar_giant_computer.json';
+import ipad from '../../../ui/layouts/boss_bar/bar_giant_ipad.json';
+import sideways from '../../../ui/layouts/boss_bar/bar_giant_sideways_phone.json';
+import upright from '../../../ui/layouts/boss_bar/bar_giant_upright_phone.json';
+import { FAMILIES, referenceSize, type Family } from '../../../ui/window-rule';
+import { STATUS_PIP, layStatusRow, statusChipSizeL, statusRowFootUnder, type StatusPipLook, type StatusStacks } from '../status';
+
+/** What this page reads of a layout of the UI: an element's name, its box in points (left, top, breadth, height) and, of a bar's fill, its share. */
+interface Laid { readonly name?: string; readonly box?: readonly number[]; readonly amount?: number; readonly children?: readonly Laid[] }
+const LAYOUTS: Record<Family, { readonly elements: readonly Laid[] }> = {
+  computer: computer as unknown as { elements: Laid[] },
+  ipad: ipad as unknown as { elements: Laid[] },
+  upright_phone: upright as unknown as { elements: Laid[] },
+  sideways_phone: sideways as unknown as { elements: Laid[] },
+};
+/** The names the UI's layout gives the two parts read (src/ui/layouts/boss_bar/bar_giant_*.json). */
+const NAMED = { bar: 'boss health bar', plate: 'boss name plate' } as const;
+/** The stand-in's own paints, no number of the game: the dark of a track and of the plate with their strengths, and the red of a fill. */
+const PAINT = { track: 0x0c0906, trackAlpha: 0.85, plate: 0x0c0906, plateAlpha: 0.62, fill: 0xc8262a } as const;
 
 /** A box of the screen in device pixels: its left, its top, its breadth and its height. */
 export interface PxBox { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
@@ -23,18 +40,50 @@ export interface BarStandIn { readonly family: Family; readonly pxPerPt: number;
 
 /** The stand-in's bar in a window of these pixels: none (null) where the window is no reference shape. */
 export function barOfWindow(width: number, height: number): BarStandIn | null {
-  void width; void height;
+  for (const family of FAMILIES) {
+    const ref = referenceSize(family);
+    if (!(ref.pxPerPt > 0) || ref.width * ref.pxPerPt !== width || ref.height * ref.pxPerPt !== height) continue;
+    const of = (name: string): Laid | undefined => LAYOUTS[family].elements.find((e) => e.name === name);
+    const bar = of(NAMED.bar);
+    const plate = of(NAMED.plate);
+    const share = bar?.children?.find((c) => typeof c.amount === 'number')?.amount;
+    if (!bar?.box || bar.box.length < 4 || !plate?.box || plate.box.length < 4 || share === undefined) return null;
+    const px = (b: readonly number[]): PxBox => ({ x: b[0]! * ref.pxPerPt, y: b[1]! * ref.pxPerPt, w: b[2]! * ref.pxPerPt, h: b[3]! * ref.pxPerPt });
+    const whole = px(bar.box);
+    return { family, pxPerPt: ref.pxPerPt, plate: px(plate.box), bar: whole, fill: { ...whole, w: whole.w * Math.min(1, Math.max(0, share)) } };
+  }
   return null;
+}
+
+/** The screen this page lays on, where the sink says one: its pixels, the length of a pixel in L, and its stand-in bar. */
+function screenOf(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>): { w: number; h: number; pixelL: number; stand: BarStandIn } | null {
+  const w = sink.widthPx ?? 0;
+  const h = sink.heightPx ?? 0;
+  const pixelL = sink.pixelL ?? 0;
+  if (!(w > 0) || !(h > 0) || !(pixelL > 0) || !(sink.pointL && sink.pointL > 0)) return null;
+  const stand = barOfWindow(w, h);
+  return stand === null ? null : { w, h, pixelL, stand };
 }
 
 /** Where the row stands under the stand-in's bar, in L of the field at this picture: its middle, its foot and a mark's size. */
 export function barRowPlace(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }): { x: number; foot: number; size: number; bottom: number } | null {
-  void sink; void view;
-  return null;
+  const on = screenOf(sink);
+  if (on === null) return null;
+  const size = statusChipSizeL(sink);
+  if (!(size > 0)) return null;
+  // The place of the field the window shows at a pixel: the window looks at `view` with its middle.
+  const bottom = view.y + (on.stand.bar.y + on.stand.bar.h - on.h / 2) * on.pixelL;
+  return { x: view.x + (on.stand.bar.x + on.stand.bar.w / 2 - on.w / 2) * on.pixelL, foot: statusRowFootUnder(bottom, size), size, bottom };
 }
 
 /** Lays the stand-in's bar and, under it, the row of `shown`. Gives whether the bar was laid and the marks of the row. */
 export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook): { bar: boolean; marks: number } {
-  void sink; void view; void shown; void stacks; void pictured; void pip;
-  return { bar: false, marks: 0 };
+  const on = screenOf(sink);
+  const place = barRowPlace(sink, view);
+  if (on === null || place === null) return { bar: false, marks: 0 };
+  const box = (b: PxBox, colour: number, alpha: number): void => sink.add('box', view.x + (b.x + b.w / 2 - on.w / 2) * on.pixelL, view.y + (b.y + b.h / 2 - on.h / 2) * on.pixelL, b.w * on.pixelL, b.h * on.pixelL, 0, colour, alpha);
+  box(on.stand.plate, PAINT.plate, PAINT.plateAlpha);
+  box(on.stand.bar, PAINT.track, PAINT.trackAlpha);
+  box(on.stand.fill, PAINT.fill, 1);
+  return { bar: true, marks: layStatusRow(sink, shown, place.x, place.foot, place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look) };
 }

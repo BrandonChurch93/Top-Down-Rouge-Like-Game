@@ -494,8 +494,7 @@ export function layStatusRow(sink: Pick<WorldSink, 'add'> & Partial<Pick<WorldSi
  */
 export type StatusRowStands = 'under-bar' | 'over-mark' | 'over-body';
 export function statusRowStands(barAtTop: boolean, healthMark: boolean): StatusRowStands {
-  void barAtTop; void healthMark;
-  return 'over-body';
+  return barAtTop ? 'under-bar' : healthMark ? 'over-mark' : 'over-body';
 }
 
 /**
@@ -505,8 +504,8 @@ export function statusRowStands(barAtTop: boolean, healthMark: boolean): StatusR
  * field, and not the size of a mark over a foe (statusMarkSizeL). No point handed: none (0), no row.
  */
 export function statusChipSizeL(sink: Pick<WorldSink, 'pointL'>): number {
-  void sink;
-  return 0;
+  const point = sink.pointL && sink.pointL > 0 ? sink.pointL : 0;
+  return settingNumber('hud_status_chip_pt') * point;
 }
 
 /**
@@ -516,8 +515,7 @@ export function statusChipSizeL(sink: Pick<WorldSink, 'pointL'>): number {
  * row is the gap between the bar and its row.
  */
 export function statusRowFootUnder(bottom: number, size: number): number {
-  void size;
-  return bottom;
+  return bottom + size * STATUS_MARK.gap + size;
 }
 
 /**

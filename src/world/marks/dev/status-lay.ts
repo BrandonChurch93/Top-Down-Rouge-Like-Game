@@ -8,7 +8,7 @@
 //
 // A dev tool: no file of the game reads it. It types no number of the game: the lay's own are named here.
 import { settingNumber } from '../../../data/index';
-import type { Enemy, ShownStatus, State, Vec } from '../../../sim/contract/index';
+import type { BossFight, Enemy, ShownStatus, State, Vec } from '../../../sim/contract/index';
 import type { StatusStacks } from '../status';
 
 /**
@@ -38,6 +38,24 @@ export const STATUS_LAY = {
   ],
 } as const satisfies { pitch: Vec; knight: { col: number; row: number }; bodies: readonly { col: number; row: number; shown: readonly ShownStatus[]; elite?: boolean; boar?: boolean; stacks?: StatusStacks }[] };
 
+/**
+ * THE BODY WHOSE HEALTH THE BAR AT THE TOP SHOWS, BY HAND (MARKS 137, the row under a boss's bar): the lay's
+ * own, no number of the game. `body`: which of STATUS_LAY's bodies is named the fight's (the elite); `card`:
+ * the fight's card, as the lay of the gust names it (dev/gust-lay.ts); `order`: the words it shows, of which
+ * the page asks the first so many (1: Chill alone; 3; 5: all); `stacks`: its stacks of Chill; `up`: how far
+ * above the grid's middle the window looks, in L, so that no body of the grid stands under the bar and the row
+ * is seen on bare ground (not with `barFoes`: the window looks at the middle, bodies under the bar). A STAND-IN: an
+ * elite hound is no boss, and no fight of the rules runs: the fight is written so that the scene's own rule
+ * (src/scenes/level/kinds.ts, barAtTopShows) says the bar at the top shows this body.
+ */
+export const STATUS_BAR = {
+  body: 6,
+  card: 'Skull-Banner Warchief',
+  order: ['chill', 'shock', 'rot', 'bleed', 'burn'],
+  stacks: { chill: 2 },
+  up: 2.4,
+} as const satisfies { body: number; card: string; order: readonly ShownStatus[]; stacks: StatusStacks; up: number };
+
 /** The stacks handed by hand at the last lay, by the body's id: none where the page was asked for no pips. */
 const handed = new Map<number, StatusStacks>();
 /** The stacks the last lay wrote for this body (none: an empty list). */
@@ -47,8 +65,10 @@ export const statusStacksOf = (id: number): StatusStacks => handed.get(id) ?? {}
  * Lays the bodies about the knight, who stays where the fixture put him, with their words (`words` false:
  * none), and gives the grid's middle (where the window looks) and every body's place, in the list's order.
  * `stacks` true: the bodies' stacks are handed too (statusStacksOf), for Chill's pips.
+ * `bar` (a count, 0 to five): the body STATUS_BAR names is the body of a fight written by hand, so that the
+ * bar at the top shows its health, and it shows the first `bar` words of STATUS_BAR.order (0: none).
  */
-export function layStatus(state: State, words: boolean, place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy, stacks = false): { middle: Vec; bodies: Vec[] } {
+export function layStatus(state: State, words: boolean, place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy, stacks = false, bar?: number): { middle: Vec; bodies: Vec[] } {
   handed.clear();
   const p = STATUS_LAY.pitch;
   const cols = 3;
@@ -63,6 +83,12 @@ export function layStatus(state: State, words: boolean, place: (x: number, y: nu
     const body = place(at.x, at.y, 'elite' in b && b.elite ? 'elite' : 'boar' in b && b.boar ? 'boar' : 'hound');
     if (words) body.shown = [...b.shown];
     if (words && stacks && 'stacks' in b) handed.set(body.id, b.stacks);
+    if (bar !== undefined && bodies.length === STATUS_BAR.body) {
+      const fight: BossFight = { fight: 0, last: false, card: STATUS_BAR.card, enemyId: body.id, stage: 'fight', warningUntil: 0, ring: null, open: false, openUntil: 0, own: {} };
+      state.boss = fight;
+      if (words) body.shown = STATUS_BAR.order.slice(0, Math.max(0, Math.round(bar)));
+      if (words && stacks) handed.set(body.id, STATUS_BAR.stacks);
+    }
     bodies.push(at);
   }
   const first = cell(0, 0);

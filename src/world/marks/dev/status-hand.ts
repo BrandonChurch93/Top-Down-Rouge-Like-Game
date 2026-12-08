@@ -27,7 +27,8 @@ import { drawnTopOver } from '../../../scenes/level/measure';
 import type { State } from '../../../sim/contract/index';
 import { ANY, lookFor, register } from '../../index';
 import { healthTopL } from '../field';
-import { STATUS_MARK, STATUS_PIP, layStatusRow, statusMarkSizeL, statusRowFootOver, statusRowOf, type StatusPipLook, type StatusPipWay } from '../status';
+import { STATUS_MARK, STATUS_PIP, layStatusRow, statusMarkSizeL, statusRowFootOver, statusRowOf, statusRowStands, type StatusPipLook, type StatusPipWay } from '../status';
+import { layBarRow } from './status-bar';
 import { statusStacksOf } from './status-lay';
 import { layShadedRow } from './status-shaded';
 
@@ -81,6 +82,8 @@ function restTop(painter: WorldPainter, look: string, form: string, r: number): 
 function wearsMark(of: State, id: number, form: string): boolean {
   return (FORMS_WITH_HEALTH as readonly string[]).includes(form) && !barAtTopShows(of, id);
 }
+/** Where this body's row stands (status.ts, statusRowStands), by the scene's two rules, read. */
+const rowStands = (of: State, id: number, form: string): ReturnType<typeof statusRowStands> => statusRowStands(barAtTopShows(of, id), wearsMark(of, id, form));
 
 function count(laid: number): void {
   if (laid > 0) { rows++; marks += laid; }
@@ -95,7 +98,7 @@ function aboutBody(painter: WorldPainter): WorldPainter {
     if (state === null) return;
     try {
       const body = state.enemies.find((e) => e.id === it.id);
-      if (!body || !body.shown || statusRowOf(body.shown).length === 0 || wearsMark(state, body.id, body.form)) return;
+      if (!body || !body.shown || statusRowOf(body.shown).length === 0 || rowStands(state, body.id, body.form) !== 'over-body') return;
       const size = statusMarkSizeL(sink);
       count(layRow(sink, body.shown, it.x, statusRowFootOver(it.y, restTop(painter, it.look, it.form, it.size), size), size, body.id));
     } catch { /* a row that cannot be laid is left out: the picture stands */ }
@@ -120,6 +123,29 @@ const overHealth: WorldPainter = (it, sink) => {
   } catch { /* a row that cannot be laid is left out: the picture stands */ }
 };
 
+/**
+ * The painter put about the knight's (MARKS 137): the knight as built, then, where a fight stands whose body
+ * the bar at the top shows, the STAND-IN of that bar and the body's row under it (dev/status-bar.ts), laid
+ * last so that it lies over the field as the HUD does. The knight is listed over every body and every health
+ * mark (model.ts); what the scene lists over him (a shot, a number) would lie over the stand-in: the lay
+ * `status` holds none. A fight of more bodies than one (BossFight.enemyIds): the first alone, the page's own.
+ */
+let knight: WorldPainter | null = null;
+const overKnight: WorldPainter = (it, sink) => {
+  if (knight === null) return;
+  knight(it, sink);
+  if (state === null || state.boss === null) return;
+  try {
+    const of = state;
+    const body = of.enemies.find((e) => barAtTopShows(of, e.id));
+    if (!body) return;
+    const laid = layBarRow(sink, of.view, body.shown ?? [], pips === null ? {} : statusStacksOf(body.id), way === 'picture', pipLook);
+    if (laid.bar) bars++;
+    count(laid.marks);
+  } catch { /* a bar that cannot be laid is left out: the picture stands */ }
+};
+let bars = 0;
+
 /** From now on lay the rows of this state's bodies (`null`: the game as built). To be called once the door was. */
 export function statusOver(of: State | null, as: StatusWay = 'built', withPips: StatusPipWay | null = null, ofLook: StatusPipLook = STATUS_PIP.look): void {
   state = of;
@@ -137,7 +163,13 @@ export function statusOver(of: State | null, as: StatusWay = 'built', withPips: 
     health = bar;
     register('health', ANY, ANY, overHealth);
   }
+  // Asked of a state with a fight alone: a page that lays no bar wraps no knight (dev/rim-over.ts wraps him too).
+  const rider = of.boss === null ? null : lookFor('rider', ANY, ANY);
+  if (rider !== null && rider !== overKnight) {
+    knight = rider;
+    register('rider', ANY, ANY, overKnight);
+  }
 }
 
 /** How many rows, and how many marks in them, the page laid since it began. */
-export const statusHanded = (): { rows: number; marks: number } => ({ rows, marks });
+export const statusHanded = (): { rows: number; marks: number; bars: number } => ({ rows, marks, bars });

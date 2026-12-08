@@ -54,6 +54,17 @@ if ((a.pips === true || a.pips === 'true') && WALK === 0) for (const way of PIP_
 // --pictures `pictures-pips-corner-look-<look>`); not with --walk.
 const PIP_LOOKS = ['plain', 'wide', 'blue'];
 if ((a['pip-looks'] === true || a['pip-looks'] === 'true') && WALK === 0) for (const look of PIP_LOOKS) { SHOTS.push(`marks-pips-corner-look-${look}`); if (PICTURES) SHOTS.push(`pictures-pips-corner-look-${look}`); }
+// --bar: the row under a boss's bar (MARKS 137; dev/status-bar.ts, a STAND-IN of the bar): for each count asked
+// (--bar-rows, a list; left out 0,1,3,5) the still `marks-bar-<n>` (and with --pictures `pictures-bar-<n>`): one
+// body of the lay is named a fight's by hand (dev/status-lay.ts, STATUS_BAR) and shows n words; Chill's pips in
+// the working way. 0: the bar with no row, the picture a sheet's script proves the others against. Not with --walk.
+const BAR_ROWS = String(a['bar-rows'] ?? '0,1,3,5').split(',').map((n) => Math.round(Number(n))).filter((n) => n >= 0 && n <= 5);
+if ((a.bar === true || a.bar === 'true') && WALK === 0) for (const n of BAR_ROWS) { SHOTS.push(`marks-bar-${n}`); if (PICTURES) SHOTS.push(`pictures-bar-${n}`); }
+// --bar-foes: beside these the same stills with the window looking at the grid's middle (`…-bar-<n>-foes`):
+// bodies of the grid stand under the bar, their own rows beside the bar's.
+if ((a.bar === true || a.bar === 'true') && (a['bar-foes'] === true || a['bar-foes'] === 'true') && WALK === 0) for (const n of BAR_ROWS) { SHOTS.push(`marks-bar-${n}-foes`); if (PICTURES) SHOTS.push(`pictures-bar-${n}-foes`); }
+// With --bar-foes the stills of the same view with no fight and the same pips (`marks-pips-corner`, `pictures-pips-corner`) are made too, where --pips did not: a sheet's script proves the others against them.
+if ((a.bar === true || a.bar === 'true') && (a['bar-foes'] === true || a['bar-foes'] === 'true') && WALK === 0) for (const shot of ['marks-pips-corner', ...(PICTURES ? ['pictures-pips-corner'] : [])]) if (!SHOTS.includes(shot)) SHOTS.push(shot);
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/status';
 // `--point-one`: the page at one pixel a point in every window, as it stood before MARKS 132 (pack.ts, `?point=one`), for a proof alone.
 const PAGE = '/src/world/marks/dev/pack.html' + (a['point-one'] === true || a['point-one'] === 'true' ? '?point=one' : '');
@@ -99,18 +110,24 @@ try {
         const before = await page.evaluate(() => window.packDev.statusHanded());
         const pips = /-pips-([a-z]+)/.exec(shot)?.[1] ?? null;
         const pipLook = /-look-([a-z]+)$/.exec(shot)?.[1] ?? null;
-        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot.startsWith('pictures') ? { statusWay: 'picture' } : {}), ...(pips ? { pips } : {}), ...(pipLook ? { pipLook } : {}) };
+        const barRow = /-bar-(\d)(-foes)?$/.exec(shot)?.[1] ?? null;
+        const barFoes = /-bar-\d-foes$/.test(shot);
+        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot.startsWith('pictures') ? { statusWay: 'picture' } : {}), ...(pips ? { pips } : {}), ...(pipLook ? { pipLook } : {}), ...(barRow === null ? {} : { bar: Number(barRow), pips: 'corner', ...(barFoes ? { barFoes: true } : {}) }) };
         const loaded = await page.evaluate((q) => window.packDev.load(q), asked);
         const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
         const file = `${OUT}/${floor.id}-${name}-${VIEW ? `${VIEW}-` : ''}${step === null ? '' : `walk-${String(step).padStart(3, '0')}-`}${shot}.png`;
         writeFileSync(at(file), bytes);
         const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
         const after = await page.evaluate(() => window.packDev.statusHanded());
-        const handed = { rows: after.rows - before.rows, marks: after.marks - before.marks };
+        const handed = { rows: after.rows - before.rows, marks: after.marks - before.marks, bars: after.bars - before.bars };
+        // A fight was asked: the stand-in of its bar was laid in every picture drawn.
+        if (barRow !== null && handed.bars < 1) throw new Error(`${file}: the page laid no stand-in of the bar`);
+        if (barRow === null && handed.bars !== 0) throw new Error(`${file}: the page laid ${handed.bars} bars where none was asked`);
         // The page lays a row over every body with a word in each picture it draws (a load draws more than
         // one, and not every body stands in the first one's view), and none where no word stands.
-        if (shot === 'bare' ? handed.rows !== 0 : handed.rows < lay.bodies.length) throw new Error(`${file}: the page laid ${handed.rows} rows`);
-        facts.push({ file, floor: floor.id, window: name, width, height, shot, pips, pipLook, step, view: VIEW ?? 'start', held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, pxPerPt: loaded.pxPerPt, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay: { ...lay, sizeL: loaded.statusSizeL, sizeNoFloorL: lay.sizeL }, sha });
+        // A still of the bar on bare ground looks higher than the grid's middle: not every body stands in its view, so its rows are not counted.
+        if (barRow !== null && !barFoes ? false : shot === 'bare' ? handed.rows !== 0 : handed.rows < lay.bodies.length - (barRow === null ? 0 : 1)) throw new Error(`${file}: the page laid ${handed.rows} rows`);
+        facts.push({ file, floor: floor.id, window: name, width, height, shot, pips, pipLook, barRow: barRow === null ? null : Number(barRow), barFoes, bar: loaded.bar, chipSizeL: loaded.chipSizeL, step, view: VIEW ?? 'start', held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, pxPerPt: loaded.pxPerPt, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay: { ...lay, sizeL: loaded.statusSizeL, sizeNoFloorL: lay.sizeL }, sha });
         console.log(`status still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${handed.rows} rows and ${handed.marks} marks by hand, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }
