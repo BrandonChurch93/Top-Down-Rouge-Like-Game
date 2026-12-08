@@ -22,6 +22,140 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 151: THE ROW UNDER A BOSS'S BAR WITH THE GAPS EVEN, AND WITH THE GAPS EVEN AND THE TOPS LEVEL, RED FIRST ON THE DEV PAGE; THREE HELD SHEETS; A LOOK IN NO ROUND, DEV ALONE (written 3:05 AM MT, Dec 8, 2026, clock read)
+
+The lead's YES of 2:35 AM MT ("the marks tops level and the gaps even under the bar, red first on your page, a
+held sheet a window; with it say in one line whether the same levelling would change the marks over a foe")
+and his word of 2:47 AM MT (two lines asked in this report, no build for them).
+
+MEASURED on the tree of 7b86a757 (the last commit of code under test; 06586fec adds the sheets' script, the
+faults and the proofs, the commit of this report this file alone), each run ALONE on my machine and niced,
+nothing beside it:
+- THE LIST: 219 files, 3,599 passed / 0 failed / 0 skipped, 193.76 s (out/work/marks/run/m151-list.log, exit 0).
+  Ten more than MARKS 150: the 9 clauses of the new file and one of tests/world/marks/limits.test.ts, which
+  holds a clause for each file that names a time limit.
+- tsc --noEmit: exit 0. npm run build: exit 0 (m151-build.log).
+- RED 7e7dc8fb: 15 files, 71 passed / 13 failed (the 9 new clauses and the four older clauses that name the
+  ways); tsc 0. GREEN 7b86a757: the quick list, 24 files, 304 passed / 0 failed / 0 skipped; tsc 0.
+- NOT RUN: the whole npm test. NOT PLAYED: no stored ride. src/data/MANIFEST.json does not move; no stored
+  ride moves. Free space 4,009 MB at 3:04 AM MT. Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 7,055
+  working minutes at this writing.
+- ONE sha over main 17fae168 (not merged again); MARKS 150 ba2b78a4 is under it.
+
+WHAT IT HOLDS (dev alone: src/world/marks/status.ts is not touched, the row over a foe is not touched,
+nothing is wired, nothing in src/ui):
+- dev/status-bar.ts, BAR_ROW_WAYS: two ways more after `flush`.
+  `even`: the row of `flush` with ONE LENGTH of bare room between the ROOMS of two neighbours.
+  `level`: `even`, and each mark lifted so that the top of what is drawn of it stands at the top of its chip,
+  the row's own gap under the bar's foot.
+- barMarkRoom(look, pictured, pip): the box about what is drawn of a mark and the MOST pips it may carry.
+  PICK: one breadth for a mark whatever stacks it bears, so that no mark of a row moves as Chill's stacks
+  grow (a clause holds it).
+- barEvenGap(pictured): the least room the chip's row leaves between the rooms of two different marks of the
+  five, in shares of the chip. PICK: no two marks stand nearer than the nearest two do now, and no row grows
+  longer; no length is typed (the plan names a row, not its gaps: GAME-PLAN-systems.md l.182).
+- barRowLift(look, pictured): how far a mark is lifted, its own, the same in every row.
+- barRowPlaces and layBarRow lay the two ways; no strip goes with either.
+- dev/status-still.mjs: --bar-even, --bar-level. dev/pack-state.ts: the two names.
+- tests/world/marks/status-bar-level.test.ts, 9 clauses, each red under the stubs first: the ways are seven;
+  the room of a mark; the one length; the places of even and of level (the first drawn edge at the bar's left
+  edge, one length between rooms, whatever the row, the stacks and the order; the row of five ends within the
+  bar and sooner than flush); level from the pictures (every picture's top at its chip's top; even leaves a
+  mark where flush has it up and down); level by code; a staying mark moves at the very changes it moves with
+  flush; no mark moves as Chill's stacks grow; no strip.
+- dev/status-bar-level-sheet.py, dev/status-bar-level-faults.txt: the sheets.
+
+THE THREE SHEETS, HELD (assets-src/marks/proof/; each says on itself that it is held), columns A flush (the
+working way) | B the gaps even | C the gaps even and the tops level, the bar's left half at true size, 13
+rows: the five alone, the five rows of two and more the rides stand in after most moments, the row of five
+(Chill bearing 2 stacks), and the lay's own rows Chill and Chill, Rot, Shock (Chill bearing 2 stacks):
+- `Dusk Knight - the row under a boss's bar flush, with the gaps even, and with the gaps even and the tops
+  level, the computer, the middle chip, look B, the grass, a stand-in of the bar, HELD - 1167x2134.png`
+  (645,719 bytes); the same name with `the iPad, the plan's chip` `1470x2318` (898,329 bytes) and with
+  `the upright phone, the plan's chip` `1206x2710` (1,073,059 bytes).
+PROVED by the script before it wrote, READ BACK FROM THE DRAWN PICTURES, MEASURED (m151-sheets.log), 40
+stills a window, made on the tree of 7b86a757:
+- every still HELD, one bar, no strip, no order asked; each row as many marks apart as its words, under the
+  bar and within its breadth; each mark told by its own pixels (the least clear 2.1, 1.9 and 2.5 times);
+- the first drawn pixel of a row is ONE pixel in A, B and C: the pixel that holds the bar's left edge, but on
+  the computer in the two rows where Chill is first and bears pips, where it is the next (see the fault);
+- THE BARE ROOM between two drawn neighbours, over all rows, in px: the computer A 5 to 11, B and C 4 to 6;
+  the iPad A 6 to 14, B and C 6 to 8; the phone A 9 to 21, B and C 9 to 11 (one length within the allowance
+  of 2.2, 2.6 and 3.4 px in B and C, not in A);
+- THE TOPS, whole bare pixel rows under the bar: the computer A and B 2 to 4, C 2 to 2; the iPad A and B 3 to
+  6, C 3 to 3; the phone A and B 4 to 9, C 4 to 4 (one line within 1 px in C, not in A nor B);
+- THE FEET, pixel rows under the bar: the computer A and B 24 to 26, C 21 to 26; the iPad A and B 32 to 35, C
+  29 to 35; the phone A and B 48 to 52, C 43 to 52: IN C THE FEET ARE LESS LEVEL THAN BEFORE;
+- every mark of B on the pixel rows it stands on in A; every mark of C in the columns it stands in in B;
+- THE STILLS DIFFER where they should: A and B ONE picture, pixel for pixel, in the 6 rows of one mark and
+  two in the 7 rows of more; B and C two pictures in 13 rows of 13.
+LOOKED AT BY ME at true size, in crops of 1000 px: the computer's sheet whole but the right ends of the
+faults' lines; the iPad's head, its rows Bleed to Bleed, Burn, Rot, Shock in A and B, its rows Bleed to Bleed,
+Rot, Shock in B and C, the lay's two rows and the faults in B and C; the phone's head, its rows Bleed, Burn
+and Chill in A and B, its rows Rot to Bleed, Burn, Rot in B and C, and its rows Bleed, Rot, Shock to the last
+with the faults in all three columns. NOT looked at whole: the iPad's row of five (seen in part), its lay's
+two rows in A, its row Bleed, Burn, Rot, Shock in C; the phone's column A in the rows Rot to Bleed, Burn, Rot
+and its column C in the first three rows (the marks seen, the cuts' right ends not).
+
+WHAT A FRESH EYE WOULD FAULT (by my eye; the kinds of kit/FAULTS.md; on the sheets too):
+- A: the bare room beside the narrow drop is about twice the room between the others, and the tops stand at
+  different depths under the bar's straight foot (empty or unfinished area).
+- B and C: every two marks stand as near as the nearest two of A; the row is shorter and closer set. Whether
+  five so close read as one cluster is the look's to say (one thing reads as another).
+- C: the fault moves from the tops to the feet: the drop, the shortest mark, hangs with its foot highest
+  (visible seam or edge: the row's lower edge is ragged). MEASURED above.
+- B and C keep room beside Chill for the pips it does not bear: beside a Chill with no stack the room is a
+  pixel or two more than between the others (empty or unfinished area).
+- THE COMPUTER, a pip one pixel in (visible seam or edge): see the fault of mine below.
+- THE PIPS READ AS SQUARES at the small chips (one thing reads as another): see the line asked below.
+- HELD: how the row changes as marks begin and end is not shown; the tests hold where a staying mark moves.
+MY PICK OF THE THREE, by eye, his to refuse: C under the bar (the eye measures the row against the bar's
+straight foot, and the ragged feet lie over grass); B if the ragged feet are refused.
+
+A FAULT OF MINE, SAID PLAINLY: the sheet of MARKS 150 held the iPad and the upright phone alone, where the
+bar's edge stands on a whole pixel. ON THE COMPUTER the stand-in's left edge stands on a half pixel (x 647.5)
+and the drawer smooths no pip: MEASURED on this round's stills, the bar's first drawn column is 647 and, with
+Chill the first and bearing pips, the first pip's first column is 648, one pixel in, in A, B and C alike.
+STATED, by reckoning, not measured (the stills of 149's tree are thrown away): before the mending of 150 that
+pip began in column 647. So on the computer the mending of 150 moved the pip a pixel in from a place that was
+level. NOT MENDED: the lay sets places in L and knows no pixel; whether the game's own bar stands on a half
+pixel is UNKNOWN to me (it is not built). Named for the builder of the row in src/ui.
+
+THE LINES ASKED:
+1. WOULD THE SAME LEVELLING CHANGE THE MARKS OVER A FOE (STATED, not built, nothing over a foe is touched):
+   yes, the row over a foe is laid by the same rule (each mark on the middle of its chip, a chip's step apart;
+   status.ts layStatusRow, MARKS 139, taken), so even gaps and level tops would move its marks too; but that
+   row stands on a foot over a head, with no straight edge above it, so the line to level by there would be
+   the feet, which this lay leaves within 2 to 4 px of level under the bar (column A; not measured over a foe).
+2. THE IPAD'S FIRST PIP, FLAT ON TOP (the lead, 2:47 AM): IT IS THE SIZE OF THE CHIP, NOT THE ORDER OF DRAWING.
+   MEASURED by a probe of this round's stills (STATED until a test holds it): the pip is drawn AFTER and OVER
+   the picture in all three windows (against the still of the same row with no stack, what differs is a whole
+   dark ring with its blue middle, lying over the flake's outline). The drawer smooths no pip, so its blue
+   middle is whole pixels: 3 by 3 on the computer (radius 1.7 px), 4 by 4 less a corner on the iPad (2.2 px),
+   a round 7 px high on the phone (3.4 px). On the iPad the dark ring's top runs into the dark outline of the
+   flake's lower arm, so the eye reads a flat top. IT IS A FAULT, named above: one thing reads as another (a
+   round reads as a small square) on the computer and the iPad. The mend is not in my folders alone (how a
+   round is drawn is the drawer's); no build, as ordered.
+3. THE "THIRD PIP" AND THE KEEPER: it has NO row that I can read: I never sent the keeper a line of it, and
+   work/OWED.md in my tree is rev 165 (1:25 AM Dec 7), older than the finding (MARKS 137). PICK: one low line
+   to the keeper with this hand-in, so that it has one.
+
+PICKS (5): the one length is the least room of the chip's row (GAME-PLAN-systems.md l.182 names the row, no
+gap); a mark's room holds the most pips it may carry; level is by the TOPS at the chip's top under the bar;
+C of the three by my eye; the low line of the third pip to the keeper.
+
+NOT DONE: the game's row under the bar (the lead's to order in src/ui; I build nothing there); nothing wired;
+the half pixel on the computer; the pips' squares; the third pip (not mended, as ruled); the order `calm`
+(an offer, nothing more built); motion, how the row changes; a pale ground, the sideways phone; Chill's pips
+in a counted row; whether Chill ever stands without a stack (the lead's to read); the chip's size on the
+computer (Brandon's); FOOT, UNDER, the plain and wide pips and way C of the pips stay until Brandon's pick; the
+pack and the scene item (not ordered); a real GPU (UNKNOWN: every still drawn in software, SwiftShader).
+
+NEXT ROW (my pick, if none is given): THE MOVES. A test first and one held sheet: over the 801 moments of the
+rides of main, how often and how far a staying mark moves under the bar as marks begin and end, in A, B and C
+side by side, so that the tidier row is weighed against the stir it costs.
+
+
 ## MARKS 150: A FAULT OF MINE IN THE FLUSH ROW AS HANDED IN MARKS 149, MENDED RED FIRST: CHILL'S FIRST PIP STOOD LEFT OF THE BAR'S EDGE; ONE HELD SHEET BEFORE AND AFTER; A LOOK IN NO ROUND, DEV ALONE (Dec 8, 2026; written 2:43 AM MT, clock read 2:43 AM)
 
 MEASURED on the tree of 4dc8d08f (the last commit of code; the commit of this report adds the proof and this
