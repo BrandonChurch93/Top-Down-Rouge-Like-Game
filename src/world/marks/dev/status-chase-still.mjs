@@ -2,6 +2,7 @@
 // the rules' own step through its seconds, in a window by name.
 //
 //   node src/world/marks/dev/status-chase-still.mjs --cast same [--windows phoneUpright] [--out DIR] [--every 4]
+//       [--view closest] [--pair small] [--measure-only]
 //
 // PASS ONE draws nothing to a file: every step is stepped and written down by the page (pack.ts, chaseStep),
 // and the measures of each way are read (chaseMeasured). The HOP SECOND: the steps of one second round the
@@ -26,8 +27,11 @@ for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object'
 const CAST = typeof a.cast === 'string' ? a.cast : 'same';
 const EVERY = Math.max(1, Math.round(Number(a.every ?? 4)));
 const ONLY = a['measure-only'] === true || a['measure-only'] === 'true';
-// --foe-size chip: the plain foe's marks at the chip's size where that is the lesser, in every way (the computer).
-const SIZE = a['foe-size'] === 'chip' ? 'chip' : null;
+// --pair small: the long stills are of the ways now and small (each body its own row at the mark's size, and
+// at the chip's size where that is the lesser: the computer), and no still of the hop second is made.
+const SMALL = a.pair === 'small';
+if (a.pair !== undefined && !SMALL) { console.error('status chase: --pair is small or left out'); process.exit(1); }
+const PAIR = SMALL ? ['now', 'small'] : ['now', 'joined'];
 // --view closest|widest: the field zoom's start (dev/pack-state.ts, Asked.view); left out, widest.
 const VIEW = a.view === 'closest' ? 'closest' : 'widest';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/chase';
@@ -68,7 +72,7 @@ try {
     const chase = await page.evaluate(() => window.packDev.statusChase());
     if (!chase.casts.includes(CAST)) throw new Error(`the chase has no cast "${CAST}": ${chase.casts.join(', ')}`);
     const STEPS = Math.round(chase.seconds * chase.hz);
-    const asked = { land: 'LA1', level: 1, lay: 'status', pack: 'free', marks: 'live', still: true, view: VIEW, statusWay: 'picture', pips: 'corner', pipLook: 'blue', chase: CAST, ...(SIZE ? { foeSize: SIZE } : {}) };
+    const asked = { land: 'LA1', level: 1, lay: 'status', pack: 'free', marks: 'live', still: true, view: VIEW, statusWay: 'picture', pips: 'corner', pipLook: 'blue', chase: CAST };
 
     // PASS ONE: the measures of every step.
     const t0 = Date.now();
@@ -94,7 +98,7 @@ try {
     const y1 = Math.min(even(height), even(Math.max(...reach.map((r) => r.y1)) + rim + 1));
     const cut = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
     const facts = {
-      tool: 'status-chase-still', cast: CAST, window: name, view: VIEW, width, height, browser: version, drawing, foeSize: SIZE,
+      tool: 'status-chase-still', cast: CAST, window: name, view: VIEW, width, height, browser: version, drawing, pair: PAIR,
       chase, steps: STEPS, every: EVERY, pxPerL: loaded.pxPerL ?? null, pxPerPt: loaded.pxPerPt ?? null,
       // WHICH SIZE GOVERNS in this window, in pixels: the mark's own (the data's L), the floor and the chip (the data's points); the mark as it is laid, and the lesser of it and the chip.
       sizes: { own: chase.iconL * loaded.pxPerL, floor: chase.floorPt * loaded.pxPerPt, chip: chase.chipPt * loaded.pxPerPt, laid: loaded.statusSizeL * loaded.pxPerL, plain: Math.min(loaded.statusSizeL * loaded.pxPerL, chase.chipPt * loaded.pxPerPt) }, loaded: { enemies: loaded.enemies, land: loaded.land },
@@ -114,25 +118,28 @@ try {
       const shoot = async (kind, step, way) => {
         const rows = await page.evaluate((w) => window.packDev.chaseWay(w), way);
         const handed = await page.evaluate(() => window.packDev.statusHanded());
+        // The boxes of the bodies' pictures of this step, in the cut: the film's read-back holds a mark with no trace against them.
+        const seen = await page.evaluate(() => window.packDev.chasePictures());
+        const inCut = (b) => [b.x0 - cut.x, b.y0 - cut.y, b.x1 - cut.x, b.y1 - cut.y];
         const bytes = pngBytes(await page.evaluate((c) => window.packDev.pngCut(c.x, c.y, c.w, c.h), cut));
         const file = `${OUT}/${CAST}-${name}-${kind}-${String(step).padStart(3, '0')}-${way}.png`;
         writeFileSync(at(file), bytes);
-        facts.stills.push({ file, kind, step, way, rows: rows.map((r) => ({ ...r, x: r.x - cut.x, foot: r.foot - cut.y, boxes: r.boxes.map((b) => [b.x0 - cut.x, b.y0 - cut.y, b.x1 - cut.x, b.y1 - cut.y]) })), handedRows: handed.rows, handedMarks: handed.marks, huddles: handed.huddles.length });
+        facts.stills.push({ file, kind, step, way, rows: rows.map((r) => ({ ...r, x: r.x - cut.x, foot: r.foot - cut.y, boxes: r.boxes.map((b) => [b.x0 - cut.x, b.y0 - cut.y, b.x1 - cut.x, b.y1 - cut.y]) })), handedRows: handed.rows, handedMarks: handed.marks, huddles: handed.huddles.length, rider: seen.rider ? inCut(seen.rider) : null, pictures: seen.bodies.map((b) => ({ id: b.id, box: inCut(b) })) });
       };
       for (let step = 0; step < STEPS; step++) {
         if (step > 0) await page.evaluate(() => window.packDev.chaseStep(1));
         const inHop = step >= hopFrom && step < hopFrom + chase.hz;
-        if (step % EVERY === 0) for (const way of SIZE ? ['small'] : ['now', 'joined']) await shoot('long', step, way);
-        if (inHop && !SIZE) for (const way of ['now', 'joined', 'eased']) await shoot('hop', step, way);
+        if (step % EVERY === 0) for (const way of PAIR) await shoot('long', step, way);
+        if (inHop && !SMALL) for (const way of ['now', 'joined', 'eased']) await shoot('hop', step, way);
         // Bare: once a second, and in the hop second at every sixth step and at the hop's own two.
-        if (step % chase.hz === 0 || (inHop && !SIZE && ((step - hopFrom) % 6 === 0 || step === hopStep || step === hopStep - 1))) await shoot('bare', step, 'bare');
+        if (step % chase.hz === 0 || (inHop && !SMALL && ((step - hopFrom) % 6 === 0 || step === hopStep || step === hopStep - 1))) await shoot('bare', step, 'bare');
       }
       facts.stillSeconds = (Date.now() - t1) / 1000;
       console.log(`  ${facts.stills.length} stills in ${facts.stillSeconds.toFixed(1)} s`);
     }
     facts.errors = errors;
     facts.outside = outside.length;
-    writeFileSync(at(`${OUT}/${CAST}-${name}${VIEW === 'closest' ? '-closest' : ''}${SIZE ? '-chip' : ''}-FACTS.json`), JSON.stringify(facts, null, 1));
+    writeFileSync(at(`${OUT}/${CAST}-${name}${VIEW === 'closest' ? '-closest' : ''}${SMALL ? '-small' : ''}-FACTS.json`), JSON.stringify(facts, null, 1));
     if (errors.length > 0 || outside.length > 0) { failed = true; console.error(`status chase: ${errors.length} errors, ${outside.length} asked outside: ${errors.slice(0, 3).join(' | ')}`); }
     await context.close();
   }

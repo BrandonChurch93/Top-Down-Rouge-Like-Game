@@ -103,7 +103,7 @@ function handStatus(asked: Asked, state: State, more: { huddle?: boolean; foeSiz
  */
 const CHASE_WAYS = ['now', 'joined', 'eased', 'small'] as const;
 type ChaseWay = (typeof CHASE_WAYS)[number];
-let chased: { asked: Asked; steps: Record<ChaseWay, ChaseStep[]>; eased: ChaseRow[]; mark: number; small: number; scales: number[] } | null = null;
+let chased: { asked: Asked; steps: Record<ChaseWay, ChaseStep[]>; eased: ChaseRow[]; mark: number; small: number; scales: number[]; rider: { x0: number; y0: number; x1: number; y1: number } | null } | null = null;
 /** The rows of the chase's state as a way lays them, in L, by code (status-hand.ts, statusRowsLaid); `eased` from the rows it laid the step before. */
 function chaseLaid(state: State, pointL: number): Record<ChaseWay, ChaseRow[]> {
   const sink = { pointL };
@@ -112,11 +112,13 @@ function chaseLaid(state: State, pointL: number): Record<ChaseWay, ChaseRow[]> {
   const eased = chased === null || chased.steps.eased.length === 0 ? joined : chaseEased(chased.eased, joined, size * STATUS_CHASE.ease);
   return { now: statusRowsLaid(state, sink, false), joined, eased, small: statusRowsLaid(state, sink, false, 'chip') };
 }
-/** One step of the chase written down, after the scene saw it: drawn once for the boxes of the bodies' pictures (no card's work). */
+/** One step of the chase written down, after the scene saw it: drawn once, with no row, for the boxes of the bodies' pictures (no card's work). After it no row is handed until chaseWay hands a way. */
 function chaseRecord(): void {
   const run = chaseRun();
   if (!chased || !run || shown !== run.state) throw new Error('No chase is loaded: call packDev.load with `chase` first');
   const state = run.state;
+  // With no row handed: a body's painter on this page lays its row too, and the box of its picture would hold it.
+  handStatus(chased.asked, state, { none: true });
   scene.draw(state, DRAWN);
   const cam = (scene as unknown as { model?: { camera?: { x: number; y: number; w: number; h: number } } }).model?.camera;
   if (!cam || !(cam.w > 0) || !(cam.h > 0)) throw new Error('The chase: the scene says no camera of the picture drawn');
@@ -127,7 +129,9 @@ function chaseRecord(): void {
   chased.mark = (laid.now[0]?.size ?? 0) * k;
   chased.small = (laid.small[0]?.size ?? 0) * k;
   const a = shareOf(state, DRAWN);
-  const view = scene as unknown as { laidBox(id: number): { x0: number; y0: number; x1: number; y1: number } | null };
+  const view = scene as unknown as { riderBox(): { x0: number; y0: number; x1: number; y1: number } | null; laidBox(id: number): { x0: number; y0: number; x1: number; y1: number } | null };
+  const rider = view.riderBox();
+  chased.rider = rider ? { x0: rider.x0 * k, y0: rider.y0 * k, x1: rider.x1 * k, y1: rider.y1 * k } : null;
   const bodies: ChaseBody[] = state.enemies.map((e) => {
     const b = view.laidBox(e.id);
     return { id: e.id, x: (e.prev.x + (e.pos.x - e.prev.x) * a) * k, y: (e.prev.y + (e.pos.y - e.prev.y) * a) * k, box: b ? { x0: b.x0 * k, y0: b.y0 * k, x1: b.x1 * k, y1: b.y1 * k } : null };
@@ -204,7 +208,7 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   shown = state;
   if (asked.lay === 'status' && asked.chase !== undefined) {
     // The chase's first step, written down as every later one is (chaseStep).
-    chased = { asked, steps: { now: [], joined: [], eased: [], small: [] }, eased: [], mark: 0, small: 0, scales: [] };
+    chased = { asked, steps: { now: [], joined: [], eased: [], small: [] }, eased: [], mark: 0, small: 0, scales: [], rider: null };
     chaseRecord();
   }
   const px = Math.max(width / v.w, height / v.h);
@@ -464,6 +468,23 @@ const packDev = {
     const oy = height / 2 - step.view.y;
     const picture = chased.asked.statusWay === 'picture';
     return step.rows.map((r) => ({ ids: r.ids, bearer: r.bearer, shown: r.shown, x: r.x + ox, foot: r.foot + oy, size: r.size, boxes: chaseMarkBoxes(r, picture, chased!.asked.pipLook).map((b) => ({ x0: b.x0 + ox, y0: b.y0 + oy, x1: b.x1 + ox, y1: b.y1 + oy })) }));
+  },
+  /**
+   * The boxes of the pictures of the chase's last step, in pixels of the picture: the knight's (null where the
+   * view says none) and each hound's by his id. A tool's read-back holds a mark that left no trace in the
+   * picture against them: it must lie under a picture of another body.
+   */
+  chasePictures(): { rider: { x0: number; y0: number; x1: number; y1: number } | null; bodies: { id: number; x0: number; y0: number; x1: number; y1: number }[] } {
+    const run = chaseRun();
+    if (!chased || !run || shown !== run.state) throw new Error('No chase is loaded: call packDev.load with `chase` first');
+    const last = chased.steps.now;
+    const step = last[last.length - 1]!;
+    const ox = width / 2 - step.view.x;
+    const oy = height / 2 - step.view.y;
+    const r = chased.rider;
+    const bodies: { id: number; x0: number; y0: number; x1: number; y1: number }[] = [];
+    for (const b of step.bodies) if (b.box) bodies.push({ id: b.id, x0: b.box.x0 + ox, y0: b.box.y0 + oy, x1: b.box.x1 + ox, y1: b.box.y1 + oy });
+    return { rider: r ? { x0: r.x0 + ox, y0: r.y0 + oy, x1: r.x1 + ox, y1: r.y1 + oy } : null, bodies };
   },
   /**
    * The measures of the chase so far in a way (status-chase.ts, chaseMeasure), in pixels of the picture; a

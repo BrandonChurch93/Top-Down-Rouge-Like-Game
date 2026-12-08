@@ -42,7 +42,8 @@ MARKED = (150, 20, 20)
 # the hop strip the least, grown to hold both ends of the hop and HOP_ROOM marks about them), the steps of the
 # hop strip counted from the hop's own (fewer where the strip weighs too much), and the most a strip may weigh (bytes). The read-back's: how far about a mark's box its
 # picture may reach, as a share of a mark, the least share of a box that must differ from the bare still,
-# and the greatest share of the boxes read that may hold less (marks under a picture in front).
+# the greatest share of the boxes read that may hold less (marks under a picture in front), and how many
+# of those a sheet names (the log names all).
 PAD = 10
 HOP_PANEL = (620, 760)
 HOLD = 30
@@ -57,7 +58,8 @@ LONG_CUT = (520, 380)
 MOST = 2_900_000
 REACH = 0.5
 LEAST = 0.02
-HIDDEN = 0.03
+HIDDEN = 0.05
+NAMED = 4
 WINDOWS = {"wide": "computer", "ipad": "iPad", "phoneUpright": "upright phone", "phoneSideways": "sideways phone"}
 CASTS = {
     "same": ("i", "the same two words on each hound (Burn and Shock)"),
@@ -175,9 +177,18 @@ def main():
                                 continue
                             held = diff[by0:by1, bx0:bx1].mean()
                             if held < LEAST:
-                                # A mark under a picture drawn in front of it (the knight's or a hound's nearer the viewer): counted, and a fault of the proof where they are many.
+                                # A mark that left no trace: it must lie whole in the boxes of the pictures of the knight and of the hounds but its own bearer
+                                # (a mark under a picture drawn in front of it), else it is a fault; counted, and a fault of the proof where they are many.
                                 counts["hidden"] += 1
                                 hidden.append(f"{kind} step {s} {way}: body {r['bearer']}")
+                                under = np.zeros((by1 - by0, bx1 - bx0), dtype=bool)
+                                own = {r["bearer"]}
+                                still = rec[(kind, s, way)]
+                                for pb in ([still["rider"]] if still.get("rider") else []) + [p["box"] for p in still.get("pictures", []) if p["id"] not in own]:
+                                    px0, py0, px1, py1 = int(np.floor(pb[0])) - bx0, int(np.floor(pb[1])) - by0, int(np.ceil(pb[2])) - bx0, int(np.ceil(pb[3])) - by0
+                                    under[max(0, py0):max(0, py1), max(0, px0):max(0, px1)] = True
+                                if not under.all():
+                                    faults.append(f"{kind} step {s} {way}: the mark of body {r['bearer']} left no trace in the picture and {int((~under).sum())} px of its box lie under no other body's picture")
                     out = diff & ~near
                     if out.any():
                         faults.append(f"{kind} step {s} {way}: {int(out.sum())} px differ from the bare still away from every mark's box")
@@ -209,7 +220,7 @@ def main():
         f"PROVED from the drawn pictures of {cast} on the {name}: {counts['next']} pairs of neighbouring drawn steps, none one picture; "
         f"now and joined one picture in each of the {counts['one']} drawn steps where the code joins no row and different in each of the {counts['joinedDiffer']} where it joins one; "
         f"eased and joined one picture in {counts['easedOne']} steps where they stand in one place, different in {counts['easedDiffer']} where a row stands a pixel or more apart ({counts['easedUnjudged']} steps under a pixel apart not judged); "
-        f"READ BACK against the bare still in {counts['read']} stills: every difference lies within {REACH} of a mark of the {counts['boxes']} boxes the code laid (the farthest {reach_most:.0f} px from a box), and every box holds one but {counts['hidden']} (a mark under a picture drawn in front of it: {'; '.join(hidden) if hidden else 'none'})."
+        f"READ BACK against the bare still in {counts['read']} stills: every difference lies within {REACH} of a mark of the {counts['boxes']} boxes the code laid (the farthest {reach_most:.0f} px from a box), and every box holds one but {counts['hidden']}, each of them whole inside the picture boxes of the knight and of hounds other than its bearer (a mark under a picture drawn in front of it{': ' + '; '.join(hidden[:NAMED]) if hidden else ''}{f'; and {len(hidden) - NAMED} more, named in the log' if len(hidden) > NAMED else ''})."
     )
     if faults:
         if q.faults:
@@ -217,6 +228,8 @@ def main():
                 f.write("\n".join(faults) + "\n")
         sys.exit(f"status chase film: NOT PROVED, {len(faults)} faults; the first: " + " | ".join(faults[:4]))
     print("status chase film: " + proved)
+    if len(hidden) > NAMED:
+        print("status chase film: the marks under a picture in front, all: " + "; ".join(hidden))
 
     os.makedirs(q.film_dir, exist_ok=True)
     roman, words = CASTS[cast]
