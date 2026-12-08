@@ -2,7 +2,10 @@
 # plan, game-plan/GAME-PLAN-systems.md l.175: "To be drawn: a snowflake with stack pips for Chill"), from the
 # stills of dev/status-still.mjs --pictures --pips [--view widest]:
 #   python3 -B src/world/marks/dev/status-pips-sheet.py --row <FACTS.json>:<window>:<view> --out-dir <folder>
-#       [--faults <txt>]
+#       [--floor LA5.1 --ground "the pale ground"] [--faults <txt>]
+# --floor: the level whose stills are read (left out, LA1.1, the painted grass); --ground: that ground in
+# words, for the sheet's head and name. A floor that is not land 1's is drawn by this dev page as the scene
+# codes it (flat): it stands for a ground of that light, no more, and the sheet says so.
 # Of the row asked, each body that shows Chill (its stacks WRITTEN BY HAND on the dev lay: no word of the
 # rules says a body's stacks), cut from the eight stills: with no pips and in the ways `foot`, `corner` and
 # `under`, by code and from the pictures; the body's whole row at true size, and the mark of Chill with half
@@ -81,13 +84,15 @@ def main():
     ap.add_argument("--row", required=True, help="<FACTS.json>:<window>:<view>")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--faults")
+    ap.add_argument("--floor", default="LA1.1")
+    ap.add_argument("--ground", default="grass")
     q = ap.parse_args()
     path, window, view = q.row.rsplit(":", 2)
     if window not in WINDOWS or view not in VIEWS:
         sys.exit(f"pips sheet: {q.row} names no window or no view")
     facts = json.load(open(path))
     drawing = facts.get("drawing", "UNKNOWN")
-    stills = {s["shot"]: s for s in facts["stills"] if s["window"] == window and s["floor"] == "LA1.1" and s.get("view", "start") == view and s.get("step") is None}
+    stills = {s["shot"]: s for s in facts["stills"] if s["window"] == window and s["floor"] == q.floor and s.get("view", "start") == view and s.get("step") is None}
     shots = ["bare"] + [f"{look}{'' if way is None else '-pips-' + way}" for look in ("marks", "pictures") for way in (None,) + WAYS]
     if not set(shots) <= set(stills):
         sys.exit(f"pips sheet: {path} holds no nine stills of {window} at the view {view} (asked: --pictures --pips)")
@@ -197,7 +202,7 @@ def main():
     width = max(PAD * 4 + cellw * 4, 1300)
     faults = [ln.strip() for ln in open(q.faults).read().splitlines() if ln.strip()] if q.faults else []
     words = [
-        f"{WINDOWS[window]} {W}x{H}, {VIEWS[view]}: a mark's box {size:.1f} px ({f.get('pxPerPt', 1):g} px a point). Each body of the dev lay that shows Chill, its stacks WRITTEN BY HAND (no word of the rules says a body's stacks yet). "
+        f"{WINDOWS[window]} {W}x{H}, {VIEWS[view]}, on {q.ground}: a mark's box {size:.1f} px ({f.get('pxPerPt', 1):g} px a point). Each body of the dev lay that shows Chill, its stacks WRITTEN BY HAND (no word of the rules says a body's stacks yet). "
         "From the left: NO PIPS (the mark as it is today), then the three ways: FOOT (a row of pips on the middle of the mark's foot, the flake whole), CORNER (the pips in the mark's lower corners, from the left, the flake whole), "
         "UNDER (the flake made smaller over its pips, nothing overlaps). One pip a stack; never more than the stacks before a foe Freezes, less one (status_chill_stacks_to_freeze, read by name). The pips are laid BY CODE over A and over B alike, "
         "within the mark's own box, so the row keeps its gaps.",
@@ -205,7 +210,9 @@ def main():
         f"The game's own drawer drew every still; this script pastes no mark. Working pictures, not approved. Drawn in {drawing}: the GPU is UNKNOWN.",
         proved,
     ]
-    lines = [(ln, fb, 30) for ln in wrap("Dusk Knight: Chill's stack pips, three ways for a pick, A (by code) and B (from the pictures), HELD", fb, width - PAD * 4)]
+    if not q.floor.startswith("LA1."):
+        words.insert(1, f"THE FLOOR IS NOT THE GAME'S PAINTED ONE: this dev page enters the painted pack of land 1 alone, and the floor of {q.floor} is drawn here as the scene codes it (flat). It stands for a ground of that light, no more.")
+    lines = [(ln, fb, 30) for ln in wrap(f"Dusk Knight: Chill's stack pips, three ways for a pick, A (by code) and B (from the pictures), on {q.ground}, HELD", fb, width - PAD * 4)]
     lines += [(ln, fs, 20) for w in words for ln in wrap(w, fs, width - PAD * 4)]
     fault_lines = [ln for w in (["WHAT THE PAINTER SAYS, and what a fresh eye would fault (by the kinds of kit/FAULTS.md; no picture gets a number):"] + faults) for ln in wrap(w, fs, width - PAD * 4)] if faults else []
     height = PAD * 2 + sum(s for _, _, s in lines) + 8 + len(fault_lines) * 20 + PAD + 24
@@ -246,7 +253,7 @@ def main():
         y += 20
     sheet = sheet.crop((0, 0, width, min(height, y + PAD)))
     os.makedirs(q.out_dir, exist_ok=True)
-    out = os.path.join(q.out_dir, f"Dusk Knight - Chill's stack pips, three ways, by code beside from pictures, {WINDOWS[window]}, {VIEWS[view].replace('the view a ride starts at', 'the view of the setting')}, HELD - {sheet.size[0]}x{sheet.size[1]}.png")
+    out = os.path.join(q.out_dir, f"Dusk Knight - Chill's stack pips, three ways, by code beside from pictures, {WINDOWS[window]}, {VIEWS[view].replace('the view a ride starts at', 'the view of the setting')}{'' if q.ground == 'grass' else ', ' + q.ground}, HELD - {sheet.size[0]}x{sheet.size[1]}.png")
     sheet.save(out, optimize=True)
     weight = os.path.getsize(out)
     if weight >= MOST:

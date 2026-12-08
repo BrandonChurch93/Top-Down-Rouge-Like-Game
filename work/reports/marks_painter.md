@@ -20,6 +20,43 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 134: CHILL'S PIPS ON THE PALE AND THE DARK GROUND AND ON THE IPAD: THREE SHEETS MORE; NO CODE OF THE MARK CHANGED (Dec 7, 2026; written 9:16 PM MT, clock read)
+
+THE TREE: as MARKS 133 (the list of 203 files, 3,496 passed / 0 failed / 0 skipped, MEASURED on `97dfae38`);
+since then only `dev/status-pips-sheet.py` (two words more: `--floor`, `--ground`), a new
+`dev/status-pips-faults-grounds.txt`, this report and three proofs changed. Run again on this tree, alone:
+`tests/no-clock.test.ts`, `tests/world/marks/limits.test.ts`, `tests/world/marks/status-pips.test.ts`, 3 files,
+112 passed / 0 failed / 0 skipped. The list, tsc and the build NOT RUN again (no file they read changed). The
+whole `npm test` NOT RUN. Free space 7,867 MB.
+
+WHAT: the row I named in my mail of 9:13 PM MT. Stills by `dev/status-still.mjs --pips` of the computer and
+the iPad at the widest view on LA5.1 (pale) and LA2.1 (dark), 36, and of the iPad on LA1.1 at the view of the
+setting, 9; each run ended whole (exit 0). Three sheets, HELD, under `assets-src/marks/proof/`:
+- `Dusk Knight - Chill's stack pips, three ways, by code beside from pictures, computer, the widest view of the field, the pale ground, HELD - 1560x3808.png`
+- `Dusk Knight - Chill's stack pips, three ways, by code beside from pictures, computer, the widest view of the field, the dark ground, HELD - 1560x3808.png`
+- `Dusk Knight - Chill's stack pips, three ways, by code beside from pictures, iPad, the view of the setting, HELD - 2460x5120.png`
+MEASURED by the script before it wrote each, read back from the drawn pictures, as in MARKS 133 (a mark's box
+read back 31.9, 31.9 and 52.5 px; px that differ, A foot / corner / under then B: pale 181 / 271 / 1,950 and
+325 / 320 / 2,713; dark 181 / 271 / 1,950 and 325 / 319 / 2,687; iPad 489 / 747 / 5,216 and 867 / 864 / 7,286).
+The pale and the dark floor are NOT the game's painted ones (this page draws them flat); the sheets say so.
+THE THREE SHEETS OF MARKS 133 ARE NOT REMADE: the script as it stands now writes "on grass" into their head,
+so a remake has other bytes (MEASURED: three sha256 differ); what else differs is NOT MEASURED.
+
+BY MY EYE (kit/FAULTS.md; the lines stand on the sheets):
+- PALE GROUND: one thing reads as another: a pip's pale middle is close to the ground's tone; in every way
+  the pip reads as a dark ring, an empty one. The ground on which a count is hardest to read.
+- DARK GROUND: the pip's rim is lost in the ground, the pip reads as a pale dot: the plainest of the three.
+- IPAD (52.6 px): the pips are plain rounds; FOOT's one pip still a knob on the arm; CORNER's one still lopsided.
+My pick stays CORNER. A MEND I WOULD OFFER after the lead's pick, not built: a pip's middle in Chill's
+lightest tone or a wider pale middle, for the pale ground.
+LOOKED AT by me, in crops of 1,000 px and less, on the sheets as first made (before the faults' lines were
+laid under them; the same stills): pale, the one stack in `corner` and `under`, A and B; dark, the row of
+five in `corner` and `under`, A and B; iPad, the one stack with no pips and in `foot`, A, and the head of B.
+NOT LOOKED AT: the rest of the three sheets; the iPad on the pale and the dark ground (stills made, no
+sheet); the sideways phone; the closest view.
+NOT DONE: as MARKS 133. Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3. Working minutes: 6,706 at 9:16 PM MT.
+
+
 ## MARKS 133: CHILL'S STACK PIPS, BY CODE, THREE WAYS FOR THE LEAD'S PICK, RED FIRST, ON THE DEV LAY ALONE; THREE SHEETS (Dec 7, 2026; written 9:12 PM MT, clock read)
 
 THE TREE: MEASURED on `97dfae38eb96e552e917b4bd73fc49576f5e0c49` (agent/world-marks-status, over main
