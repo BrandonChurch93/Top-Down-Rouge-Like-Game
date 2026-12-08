@@ -681,8 +681,12 @@ function withHoofDust(st: State): State {
  * with the hook off and the handle half a turn on; where it and the hook-off picture differ is the handle's own sweep AS DRAWN, against which a look's
  * script reads the glint's place. The knuckle the page says is the game's own word (../../bodies/big/layered.ts, knuckleOf), never reckoned here.
  */
-/** `hp`, `bx`, `by`: the fight's body after the step (a film's scan: the tick his health fell, a hit of the knight's landed); `rx`, `ry` the knight; `view` the rules' view (x, y, w, h). Read, never written. */
-interface CrankTick { tick: number; left: number; spins: boolean; phase: string; attack: string; hp: number; bx: number; by: number; rx: number; ry: number; view: number[] }
+/**
+ * `hp`, `bx`, `by`: the fight's body after the step (a film's scan: the tick his health fell, a hit of the knight's landed); `rx`, `ry` the knight; `aim`: his
+ * aim as the scene reads it for his item's `angle` (src/scenes/level/model.ts: the rules' own way, Enemy.act.dir, as atan2(y, x); null where it has no
+ * length), so a scan finds the ticks of a steep aim down with no picture drawn; `view` the rules' view (x, y, w, h). Read, never written.
+ */
+interface CrankTick { tick: number; left: number; spins: boolean; phase: string; attack: string; hp: number; bx: number; by: number; rx: number; ry: number; aim: number | null; view: number[] }
 const CRANK_TWIN_TURN = 0.5;
 const crankTicks: CrankTick[] = [];
 /** Every tick of the fight (see `watchCrank`): for a film's scan alone. */
@@ -722,7 +726,8 @@ function watchCrank(st: State): void {
   const body = st.boss ? st.enemies.find((e) => e.id === st.boss!.enemyId) : undefined;
   if (c && body) {
     const v = st.view;
-    crankAll.push({ tick: now, ...c, hp: body.hp, bx: body.pos.x, by: body.pos.y, rx: st.rider.pos.x, ry: st.rider.pos.y, view: [v.x, v.y, v.w, v.h] });
+    const dir = body.act ? body.act.dir : null;
+    crankAll.push({ tick: now, ...c, hp: body.hp, bx: body.pos.x, by: body.pos.y, rx: st.rider.pos.x, ry: st.rider.pos.y, aim: dir && (dir.x !== 0 || dir.y !== 0) ? Math.atan2(dir.y, dir.x) : null, view: [v.x, v.y, v.w, v.h] });
   }
   if (c && body && (c.left > 0 || c.spins)) { const last = crankAll[crankAll.length - 1]!; crankTicks.push(last); }
 }
