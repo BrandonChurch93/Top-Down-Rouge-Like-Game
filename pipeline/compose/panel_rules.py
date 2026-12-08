@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""panel_rules.py: the figures of the planning's own rules for the Level Panel's rows, as a table the game reads.
+
+    python3 -B pipeline/compose/panel_rules.py            writes src/ui/binders/g2/level-panel.json
+    python3 -B pipeline/compose/panel_rules.py --check    writes nothing; exit 1 if the file on hand differs
+
+WHY (the lead's order of Dec 8, 2026, 10:03 AM MT, on game-plan/LEAD-RULINGS.md l.661, LR502 (4)): the planning's
+module (research/round7/compose/screens/land_view.py, level_panel) lays the panel's rows for ONE sample level of
+each moment: the give of the window's two edges, the give of the rule rows, the share of the spare height, the
+panel of the upright phone as high as its rows and the rest of a list that scrolls. The game lays every level of
+every land into those files, so the same rules run in its binder (src/ui/binders/land_view.ts) when the rows are
+laid, on the figures the module itself counts with. NOTHING IS TYPED HERE BUT THE NAMES: every figure is read
+from the planning's library and module as they stand (dk.shapes for each shape at each Text size, the module's
+own EDGE, GAP_MOST, RULE_MOST and GAP_GIVE, its plan() and the library's panel()).
+
+Two figures the module holds in a line of code and under no name; they are read here from that line and the
+script stops where the line no longer says so (SHARE_AT, THIRD_AT).
+
+Needs what pipeline/compose/lay.py needs (the planning's composer checked out; no picture is cut: the cache
+folder is only named). Nothing is written under research/.
+"""
+import importlib, inspect, json, os, re, sys
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+OUT = os.path.join(REPO, 'src', 'ui', 'binders', 'g2', 'level-panel.json')
+SAVE = 'A'                                     # the save of the moments carried (pipeline/compose/moments/land_view.py BASE)
+# The two lines of level_panel() that hold a figure under no name.
+SHARE_AT = re.compile(r"if S\.name in \(([^)]*)\) and spare > 0 and rules:")           # P2C-87 (c): the shapes whose spare height is shared
+THIRD_AT = re.compile(r"y - a < \(b - a\) / (\d+) - ")                                  # P2C-147 (j): a thing shows a third or more, or nothing
+
+
+def table():
+    sys.path.insert(0, HERE)
+    import lay
+    lay._stage(os.path.join(REPO, lay.PLANNING), os.path.join('/tmp', 'dk-compose-cache', 'real'))
+    from dk import shapes
+    from dk import widgets as w
+    mod = importlib.import_module('screens.land_view')
+    src = inspect.getsource(mod.level_panel)
+    share = SHARE_AT.search(src); third = THIRD_AT.search(src)
+    if not share or not third: raise SystemExit('panel_rules.py: level_panel() no longer holds the line of the shared spare or of the third: read it again')
+    sv = mod.SAVES[SAVE]; K = mod.K; out = {}
+    for sn in shapes.NAMES:
+        out[sn] = {}
+        for sc in lay.TAGS:
+            S = shapes.get(sn, sc)
+            most = mod.plan(S, mod.land_title(sv['land']), sv['wallet'])['panel']
+            probe = w.panel(S, most, head=K('menu.land.level', level=sv['open']), small=True, among=(K('menu.land.level', level=len(mod.LANDS[sv['land']]['levels'])),))
+            out[sn][f'{sc:g}'] = {
+                'gap': S.gap,                              # the air of a rule row; the gap over the fixed foot
+                'pip': S.pip,                              # a rule's diamond
+                'pad': S.pad_s,                            # the floor of a rule row that gives (with the diamond and half its air)
+                'tap': S.tap,                              # the least window
+                'head': probe.inner.y - most.y,            # from the panel's top to its inside, under the head's rule
+                'most': [most.y, most.h],                  # the most the panel may take: its top and its height
+                'as_rows': bool(S.is_upright),             # the panel is as high as its rows (Part 2, `land_view 5`)
+            }
+    return {
+        '_note': 'Made by pipeline/compose/panel_rules.py from the planning\'s module research/round7/compose/screens/land_view.py (level_panel) and its library; never edited by hand. Lengths in the layout\'s unit.',
+        'edge': mod.EDGE, 'gap_most': mod.GAP_MOST, 'rule_most': mod.RULE_MOST, 'shown_part': int(third.group(1)),
+        'give': list(mod.GAP_GIVE), 'share': [s.strip().strip("'\"") for s in share.group(1).split(',') if s.strip()],
+        'shapes': out,
+    }
+
+
+def main(argv=None):
+    text = json.dumps(table(), indent=1, sort_keys=True, ensure_ascii=False) + '\n'
+    if '--check' in (argv or sys.argv[1:]):
+        same = os.path.exists(OUT) and open(OUT, encoding='utf-8').read() == text
+        print('panel_rules.py: the file on hand is what the planning\'s module gives' if same else 'panel_rules.py: src/ui/binders/g2/level-panel.json is not what the planning\'s module gives; run the script and commit the file')
+        return 0 if same else 1
+    with open(OUT, 'w', encoding='utf-8') as f: f.write(text)
+    print(f'panel_rules.py: wrote {os.path.relpath(OUT, REPO)}')
+    return 0
+
+
+if __name__ == '__main__': sys.exit(main())

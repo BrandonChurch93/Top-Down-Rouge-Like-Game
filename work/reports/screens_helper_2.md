@@ -4,6 +4,140 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE LEVEL PANEL BY THE PLAN'S OWN RULES, LR502 (4): THE RED TEST AND ITS COUNTS (10:16 AM MT, Dec 8, 2026, clock read)
+
+The lead's order of Dec 8, 10:03 AM: "a test that lays the panel by your binder for every level of the game, the
+three states, the four windows and the three Text sizes, and holds the sentences of LR502 (4) ... FIRST mail me
+the counts of what fails (by sentence, window, Text size, state) with a forecast, BEFORE the cure." This section
+is the counts; NOTHING IS CURED YET and the head is RED on purpose. NOT APPROVED: Brandon has seen none of it.
+
+WHAT STANDS OVER 07e75adabfed85149286550994d40e7ece73256e (one RED commit, this report in it):
+- `tests/ui/binders/land_view-panel.test.ts` (new), 6 tests. MEASURED alone: 1 passed, 5 failed.
+- `pipeline/compose/panel_rules.py` (new): the maker of the table under it, with `--check`; it reads the
+  planning's own module and shapes (EDGE, GAP_MOST, RULE_MOST, GAP_GIVE, the shapes that share, and per window and
+  Text size the gap, the diamond, the pad, the head's height, the most the panel may be). MEASURED: made and
+  `--check` exit 0. It needs `research/round7/compose` checked out; no test runs it (STATED).
+- `src/ui/binders/g2/level-panel.json` (new, made): those figures, so neither the test nor the binder types one.
+
+WHAT THE TEST READS (MEASURED by its own line): 2,784 panels = (80 levels x 3 states - 8, a land's first level
+is never locked) x 12 (4 windows x 3 Text sizes), each laid by `bind` on the file its moment names. The 60 files
+AS COMPOSED hold every sentence by this reading but 3 counted apart (see WHOLE): so the reading is the
+planning's, not a stricter one of mine.
+
+THE SENTENCES AND WHAT FAILS (MEASURED, panels of 2,784; a panel may fail several):
+- WHOLE (an open level's panel holds whole at 100% on the upright phone, the iPad, the computer; the lord's
+  level left out): 36 fail (iPad 35, upright phone 1; to win 27, won 9). COUNTED APART, 21 more that the plan's
+  gives cannot hold (see the QUESTION).
+- GIVES (the edges give, then the rule rows, and nothing scrolls): 285 scroll where the gives would hold them
+  (iPad 109, computer 84, upright 79, sideways 13; Text 100: 168, 125: 82, 150: 35; locked 143, won 73, to win 69).
+- UPRIGHT (as high as its rows up to the room under the route, foot fixed): 93 (Text 100: 90, 125: 3; won 72,
+  to win 18, locked 3). The foot is fixed everywhere; the fault is the window higher than its rows.
+- SPARE (iPad and computer, shared at the rules, each at most three times its least, the rest over START): 442
+  (computer 338, iPad 104; Text 100: 227, 125: 187, 150: 28; won 240, locked 125, to win 77). The plan's sentence
+  says "at 100%"; the planning's module shares at every Text size where nothing scrolls, and the test holds what
+  the module does (STATED by its code, l.939-946 of screens/land_view.py).
+- REST (where the rows scroll, whole or not at all at the window's foot and top): 1,701 (iPad 547, sideways 461,
+  upright 436, computer 257; Text 100: 370, 125: 494, 150: 837; locked 701, won 553, to win 447).
+
+EVERY COUNT, by sentence, window with its Text size, state (MEASURED, the test's own lines):
+- GIVES computer_t125 locked: 24
+- GIVES computer_t125 to win: 24
+- GIVES computer_t125 won: 1
+- GIVES computer_t150 locked: 3
+- GIVES computer_t150 to win: 7
+- GIVES computer_t150 won: 25
+- GIVES ipad locked: 52
+- GIVES ipad to win: 32
+- GIVES ipad won: 9
+- GIVES ipad_t125 locked: 1
+- GIVES ipad_t125 to win: 2
+- GIVES ipad_t125 won: 13
+- GIVES sideways_phone to win: 2
+- GIVES sideways_phone won: 10
+- GIVES sideways_phone_t125 won: 1
+- GIVES upright_phone locked: 62
+- GIVES upright_phone to win: 1
+- GIVES upright_phone_t125 locked: 1
+- GIVES upright_phone_t125 to win: 1
+- GIVES upright_phone_t125 won: 14
+- REST computer_t125 locked: 43
+- REST computer_t125 to win: 30
+- REST computer_t125 won: 1
+- REST computer_t150 locked: 113
+- REST computer_t150 to win: 65
+- REST computer_t150 won: 5
+- REST ipad locked: 69
+- REST ipad to win: 49
+- REST ipad won: 19
+- REST ipad_t125 locked: 72
+- REST ipad_t125 to win: 35
+- REST ipad_t125 won: 70
+- REST ipad_t150 locked: 95
+- REST ipad_t150 to win: 30
+- REST ipad_t150 won: 108
+- REST sideways_phone locked: 82
+- REST sideways_phone to win: 51
+- REST sideways_phone won: 37
+- REST sideways_phone_t125 locked: 35
+- REST sideways_phone_t125 to win: 60
+- REST sideways_phone_t125 won: 39
+- REST sideways_phone_t150 locked: 28
+- REST sideways_phone_t150 to win: 28
+- REST sideways_phone_t150 won: 101
+- REST upright_phone locked: 62
+- REST upright_phone to win: 1
+- REST upright_phone_t125 locked: 21
+- REST upright_phone_t125 to win: 21
+- REST upright_phone_t125 won: 67
+- REST upright_phone_t150 locked: 81
+- REST upright_phone_t150 to win: 77
+- REST upright_phone_t150 won: 106
+- SPARE computer locked: 64
+- SPARE computer won: 70
+- SPARE computer_t125 locked: 46
+- SPARE computer_t125 to win: 54
+- SPARE computer_t125 won: 76
+- SPARE computer_t150 locked: 5
+- SPARE computer_t150 to win: 6
+- SPARE computer_t150 won: 17
+- SPARE ipad locked: 9
+- SPARE ipad to win: 17
+- SPARE ipad won: 67
+- SPARE ipad_t125 locked: 1
+- SPARE ipad_t125 won: 10
+- UPRIGHT upright_phone locked: 2
+- UPRIGHT upright_phone to win: 17
+- UPRIGHT upright_phone won: 71
+- UPRIGHT upright_phone_t125 locked: 1
+- UPRIGHT upright_phone_t125 to win: 1
+- UPRIGHT upright_phone_t125 won: 1
+- WHOLE ipad to win (beyond the gives): 11
+- WHOLE ipad to win: 26
+- WHOLE ipad won (beyond the gives): 2
+- WHOLE ipad won: 9
+- WHOLE upright_phone to win (beyond the gives): 8
+- WHOLE upright_phone to win: 1
+
+THE QUESTION (WHOLE, the 21 counted apart): the rows of these ask more than both edges (6 pt each) and the rule
+rows (each keeping its diamond and half its air) can give, so no rule of the plan holds them whole at 100%:
+- the 8 levels that hold a weapon, to win: 8 on the iPad, 8 on the upright phone; LA1 levels 5 and 8 won, iPad: 2;
+- LA2 level 8, LA3 level 7, LA4 level 8 to win, iPad: 3 (rows end at 415 in a window of 349).
+The planning's own composer scrolls three of its files the same way (level_open_found_not_approved on the iPad
+and the upright phone, level_cleared_found_not_approved on the iPad). MY PICK: they scroll, by the REST rule, as
+the planning's files do; the test counts them apart and prints them. The other way costs a new rule of the plan
+(a smaller size or a row left out), which is not mine to make.
+
+THE READING'S LIMITS (STATED): the letters' ink is read by the face's own figures (`src/ui/face-ink.json`, the
+breaker's own lines, the last line's hang), not by each glyph and the device's pixel as the planning's
+`ink_lines` does; a text counts as cut only where an edge stands deeper than one unit in its ink. With that slack
+the 60 composed files pass; without it 4 of them failed by this reading alone.
+
+MY PICK FOR THE CURE, with its cost: the plan's rules RUN IN THE BINDER when the rows are laid (a port of the
+planning's `level_panel` window rules to `land_view.ts`, about 250 lines, its figures from the made table), not
+more composed files. More files would be a file for every level, state, window and Text size (2,784 against 60)
+and a second source of the rows beside the binder; the port's cost is that a change of the planning's rules must
+be made twice, held by this test's calibration on the files as composed.
+
 ## A LEVEL WON TELLS ITS FEATURED EVENT, LR129 (Dec 8, 2026, 9:27 AM MT, clock read)
 
 The lead's ruling of Dec 8, 7:49 AM on my point 11: "a cleared level without its FEATURED EVENT row is A FAULT
