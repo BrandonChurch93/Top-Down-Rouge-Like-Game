@@ -1,18 +1,19 @@
 diff --git a/src/world/marks/status-item.ts b/src/world/marks/status-item.ts
 --- a/src/world/marks/status-item.ts
 +++ b/src/world/marks/status-item.ts
-@@ -20,8 +20,8 @@
+@@ -20,9 +20,9 @@
  //
  // NO ONE ROW FOR A HUDDLE (the same order; MARKS 164 measured that such a row hops): each item is laid alone,
  // from the item alone. No clock, no random number, no memory.
 -import type { WorldPainter, WorldSink } from '../../contracts/world';
--import { FLAG, frameInfo } from '../index';
 +import type { WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
+ import { settingNumber } from '../../data/index';
+-import { FLAG, frameInfo } from '../index';
 +import { FLAG, frameInfo, lookFor, register } from '../index';
  import { UNTARGETABLE_STRENGTH } from './field';
  import { isStatusMark, layStatusRow, statusChipSizeL, statusFrame, statusMarkSizeL, statusRowFootOver } from './status';
  import { STATUS_MARK_LOOKS, type StatusMarkLook } from './status-words';
-@@ -99,14 +99,45 @@
+@@ -101,14 +101,45 @@
  export function statusItemSizeL(sink: Pick<WorldSink, 'pointL' | 'pixelL'>, form: string): number {
    const mark = statusMarkSizeL(sink);
    if ((STATUS_ITEM.whole as readonly string[]).includes(form)) return mark;
@@ -58,7 +59,7 @@ diff --git a/src/world/marks/status-item.ts b/src/world/marks/status-item.ts
    for (const word of words) {
      const f = frameInfo(statusFrame(word));
      if (!f || !(f.w > 0) || !(f.h > 0)) return false;
-@@ -129,6 +160,8 @@
+@@ -131,6 +162,8 @@
  export const statusItem: WorldPainter = (it, sink) => {
    const words = statusItemWords(it.look);
    if (words.length === 0) return;

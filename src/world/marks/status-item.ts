@@ -21,6 +21,7 @@
 // NO ONE ROW FOR A HUDDLE (the same order; MARKS 164 measured that such a row hops): each item is laid alone,
 // from the item alone. No clock, no random number, no memory.
 import type { WorldPainter, WorldSink } from '../../contracts/world';
+import { settingNumber } from '../../data/index';
 import { FLAG, frameInfo } from '../index';
 import { UNTARGETABLE_STRENGTH } from './field';
 import { isStatusMark, layStatusRow, statusChipSizeL, statusFrame, statusMarkSizeL, statusRowFootOver } from './status';
@@ -70,12 +71,13 @@ export function statusItemWords(look: string): StatusMarkLook[] {
  * computer is the working size from now, in the place of 16 ... build O2099 with the size read from ONE place
  * of yours so that the name replaces it by one line"; and of 12:35 PM: "the plain size in PIXELS OF THE
  * SCREEN (the sinks pixelL), 24 ... a painted mark in fewer than 24 pixels of the screen is not known apart").
- * THE ONE LINE the name of src/data replaces (his addendum 050) is the `return` below:
- * `return settingNumber('<the name>');`. A WORKING SIZE: it stands until Brandon's word. No other line of the
- * marks holds this figure.
+ * SINCE MARKS 171 the figure is the data's, by its name `status_icon_plain_min_px` (kit/addenda/050, a length
+ * in pixels of the screen; the lead's order of Dec 8, 2026, 1:21 PM MT): the `return` below is the one line
+ * that reads it, read at each call and never at the module's load. A WORKING SIZE: it stands until Brandon's
+ * word, and a change of it is a change of the data alone. No line of code of the marks types this figure.
  */
 export function statusPlainSizePx(): number {
-  return 24;
+  return settingNumber('status_icon_plain_min_px');
 }
 
 /**

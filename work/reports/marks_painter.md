@@ -24,6 +24,38 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 171: THE PLAIN SIZE OF A STATUS MARK IS READ FROM THE DATA BY ITS NAME status_icon_plain_min_px; THE FIGURE IS TYPED IN NO LINE OF CODE OF THE PAINTER NOR OF ITS TESTS (1:28 PM MT, Dec 8, 2026; 7,678 working minutes)
+
+The lead's order of Dec 8, 2026, 1:21 PM MT: "THE DATA SHA STANDS: 038d371f0ba8599bd76abb93d2eb246c026c2a1f ... MARKS 171 BEGINS NOW, by your pick (a) to (d): take 038d371f under your line by a merge, no rebase; the red test first; then the one line that reads the name; ONE sha over 60bcdb76 and that merge." His word of 1:13 PM on my question: "your pick (a) to (d) stands; my words were too wide and yours are right, the other 24s are not this size."
+
+THE MERGE: 62676aaf9fb19ab715799f900a05cbf8adb54b59 (parents 60bcdb76, MARKS 170, and 038d371f, the data builder's; clean, no conflict; the trailer on it). src/data at the head differs from src/data at 038d371f in 0 files: the data is the data builder's, untouched. The name as his sha holds it (src/data/settings.json, read): kind number, raw "24 px", value 24.
+
+WHY THE ORDER'S FIRST WORDS COULD NOT BE BUILT AS WRITTEN ("a test that the figure 24 stands in no line of the marks"; said to the lead before building, his answer above): the figure stands in the marks as other things than this size: `firstTurn: 1 / 24` of status.ts (a share of a turn of Shock's knobs), `WIPE_HALVINGS = 24` of paint.ts, comments of numbers.ts that quote mark_paint.py and a count of frames, the comment of status-item.ts that quotes the rulings, inks and paddings of the sheet tools under dev/. They stay.
+
+WHAT IT HOLDS, a line a thing:
+- `src/world/marks/status-item.ts`: l.80 `return settingNumber('status_icon_plain_min_px');` in the place of the typed figure, and l.24 the import of settingNumber from '../../data/index'. The name is read at each call, never at the module's load. The comment over the function says so. Nothing else of the painter moved (blob 0f9827cd2f9d996bbeacd11543d43c3210b03997).
+- `tests/world/marks/status-item.test.ts`: the ruled plain size is read by the name (it was typed once); one title no longer says the figure; a new block "MARKS 171" of 5 clauses: (0) the search itself finds a figure typed as a number of its own and passes over a longer number, a name and a comment; (a) statusPlainSizePx() is the setting of the name; (b) the painter's code, its comments struck out, reads the name once and types the figure in no line; (c) the code of status-item.test.ts and of status-foe-size.test.ts types it in no line; (d) the name is read in ONE file of src/world/marks outside dev/. The figure searched for is made from the data: the test types it nowhere.
+- `src/world/marks/dev/status-size-probe.patch.txt`: the throwaway hook's patch made again by diff against the painter as it stands (the import moved its lines); the same lines added and taken away; `git apply --check` 0. The hook is in no sha.
+
+RED FIRST (out/work/marks/run/m171-red.log; the test against the merge with the painter of MARKS 170): Tests 2 failed | 24 passed (26); exit 1. The reds: (b) the painter read the name 0 times, and (d) no file of the marks held the name. (a) passed by the figures being equal, which is why (b) and (d) are the clauses that hold the line.
+AFTER (out/work/marks/run/m171-after.log; status-item, status-foe-size and the data builder's tests/data/status-mark-plain-size.test.ts): Tests 36 passed (36); exit 0.
+
+MEASURED on the final tree, the run ALONE on this machine and niced (nothing beside it):
+- the LIST (the folder tests/world/marks and the files that ride the marks, with tests/engine-math.test.ts and tests/no-clock.test.ts, and ONE FILE MORE than in MARKS 170, the data builder's tests/data/status-mark-plain-size.test.ts, since my line now reads his name; out/work/marks/run/m171-list.log): Test Files 235 passed (235); Tests 3748 passed (3748); Duration 219.40s; exit 0.
+- tsc: tsc exit 0. build: exit 0 (out/work/marks/run/m171-build.log; dist thrown away).
+
+WHAT A PLAYER SEES: nothing new. The size over a plain foe is what MARKS 169 drew (the computer the plain pixels, the iPad the chip's size, the phones the mark's own); every clause of MARKS 169 stands unchanged on the name's read. A change of the size is from now a change of the data alone.
+
+STATED, not measured by me: the data builder's figures of his data set. UNKNOWN: a real iPad, a real GPU (no still was made in this row).
+
+NOT RUN: the whole npm test (the lead's rule), the other tests of tests/data. NOT PLAYED: the stored rides. No sheet, no picture, no proof.
+
+NOT DONE (carried): Brandon's word on the iPad's size (32 stands) and on the computer's (the name's value is the working size); the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a), not ordered: it rides with the frames when the lead orders the pack cut again); the words of older sheet tools under dev/ that say the figure in a sheet's line (status-frames-sheet.py: sheets that were made, not the game).
+
+Free space at the writing: 4252 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
 ## MARKS 170: THE PIXELS A POINT OF THE JUDGED WINDOWS ARE READ FROM THE GAME'S OWN WINDOW RULE IN THE MARKS' TESTS AND TOOLS, NO LONGER TYPED (1:05 PM MT, Dec 8, 2026; 7,655 working minutes)
 
 MY OWN ROW, named in the hand-in of MARKS 169 ("MY NEXT ROW, unless you say no"; the lead's standing word: "if I have given you no next row, name yours in one line and build it"). The lead's YES came at 1:04 PM MT, Dec 8 (his (6)), while the final tree was being measured: "If the games own rule gives another figure than the typed one for any window, mail me at once and change no clause before my answer". NO FIGURE DIFFERS: for each of the four judged windows the game's rule gives the figure that was typed (wide 1, ipad 2, phoneUpright 3, phoneSideways 3), read from the pack.json the cut tool wrote by the rule, which is byte for byte the committed one. No clause of MARKS 169 was changed: the two tests differ from ef5ac8c0 in the table's making and one import alone. ONE sha over ef5ac8c09fa5c0df585a506663e77bed08210e2a (MARKS 169); main not merged into a handed sha.

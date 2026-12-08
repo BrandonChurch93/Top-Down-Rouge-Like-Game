@@ -20,11 +20,12 @@
 // computer the greater of 16 and 24 is 24; iPad the greater of 32 and 24 is 32, as it stood; phones the
 // greater of 48 and 24 is 48, so the marks own where that is less, as it stood. ... No pixel handed: the
 // chips size alone. No point handed: the marks own, as now. Elites and giants: the marks own, as now").
-// statusPlainSizePx() is the ONE place of the 24 until the name of src/data stands (his addendum 050); here
-// the figure is typed once, as the ruling's, to hold the place to it.
+// SINCE MARKS 171 the plain size is the data's by its name `status_icon_plain_min_px` (the lead's addendum 050,
+// the data builder's sha 038d371f; the lead's order of Dec 8, 2026, 1:21 PM MT): statusPlainSizePx() reads it,
+// and neither the painter's code nor this test types the figure (the last block below holds both to it).
 //
-// No other number of the game is typed here: the sizes are read by name, the windows from config/showcase.json.
-import { readFileSync } from 'node:fs';
+// No number of the game is typed here: the sizes are read by name, the windows from config/showcase.json.
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
@@ -59,8 +60,10 @@ const AT = { x: 7, y: -3 };
 const RADIUS = 0.5;
 /** How near two lengths in L are one length. */
 const NEAR = 1e-9;
-/** The lead's rulings of Dec 8, 2026, 11:41 AM and 12:35 PM MT: the plain size of a mark over a plain foe, in pixels of the screen. */
-const RULED_PLAIN_PX = 24;
+/** The name of the plain size of a mark over a plain foe, in pixels of the screen (kit/addenda/050; the lead's rulings of Dec 8, 2026, 11:41 AM and 12:35 PM MT). */
+const PLAIN_NAME = 'status_icon_plain_min_px';
+/** The plain size, read by its name (typed here until MARKS 171). */
+const RULED_PLAIN_PX = settingNumber(PLAIN_NAME);
 
 let held: PackJson | null = null;
 afterEach(() => { if (held) drop(held); held = null; });
@@ -194,7 +197,7 @@ describe('MARKS 169: the size over a plain foe, by the lead\'s ruling of Dec 8, 
     }
   });
 
-  it('THE COMPUTER, at its widest view and at every closer one: a plain foe\'s mark is the ruled 24 of its pixels, more than a chip of the HUD and less than an elite\'s', () => {
+  it('THE COMPUTER, at its widest view and at every closer one: a plain foe\'s mark is the ruled plain size in its pixels, more than a chip of the HUD and less than an elite\'s', () => {
     const mine = views().filter((v) => v.name === 'wide');
     expect(mine.length).toBeGreaterThan(1);
     for (const v of mine) {
@@ -402,5 +405,44 @@ describe('MARKS 165: what the painter lays', () => {
     } finally {
       warn.mockRestore();
     }
+  });
+});
+
+describe('MARKS 171: the plain size is the data\'s by its name; the figure is typed in no line of code of the painter nor of its tests', () => {
+  /** A file's text with its comments struck out: every block comment, and every line comment that begins a line or follows a space. */
+  const code = (file: string): string => readFileSync(join(ROOT, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');
+  /** The figure of the name as a number of its own in a text: not a part of a longer number or of a name. Made from the data, typed nowhere. */
+  const figure = (): RegExp => new RegExp(`(?<![\\w.])${String(settingNumber(PLAIN_NAME))}(?![\\w.])`);
+  const PAINTER = 'src/world/marks/status-item.ts';
+
+  it('the search finds a figure typed as a number of its own and passes over a longer number, a name and a comment', () => {
+    const n = String(settingNumber(PLAIN_NAME));
+    expect(figure().test(`return ${n};`)).toBe(true);
+    expect(figure().test(`size = (${n})`)).toBe(true);
+    expect(figure().test(`x${n} = 0.${n}; y = ${n}0; z = 1${n}; w = ${n}.5`)).toBe(false);
+    expect(' a(); // b\n/* c */ d();'.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1')).toBe(' a(); \n d();');
+  });
+
+  it('statusPlainSizePx() is the setting of that name, a length of more than no pixel', () => {
+    expect(statusPlainSizePx()).toBe(settingNumber(PLAIN_NAME));
+    expect(statusPlainSizePx()).toBeGreaterThan(0);
+  });
+
+  it('the painter\'s code reads the name once and types the figure in no line', () => {
+    const text = code(PAINTER);
+    expect(text.split(`settingNumber('${PLAIN_NAME}')`).length - 1).toBe(1);
+    expect(text.split('\n').filter((line) => figure().test(line))).toEqual([]);
+  });
+
+  it('the tests of the plain size type the figure in no line of code', () => {
+    for (const file of ['tests/world/marks/status-item.test.ts', 'tests/world/marks/status-foe-size.test.ts']) {
+      expect(code(file).split('\n').filter((line) => figure().test(line)), file).toEqual([]);
+    }
+  });
+
+  it('the name is read in ONE file of the marks outside dev/: statusPlainSizePx is the one door to the plain size', () => {
+    const dir = join(ROOT, 'src/world/marks');
+    const holders = readdirSync(dir).filter((f) => f.endsWith('.ts') && readFileSync(join(dir, f), 'utf8').includes(PLAIN_NAME));
+    expect(holders).toEqual(['status-item.ts']);
   });
 });
