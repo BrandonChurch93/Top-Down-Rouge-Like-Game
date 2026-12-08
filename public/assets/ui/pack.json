@@ -3,7 +3,7 @@
   "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face's licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.",
   "sources": {
     "assets-src/ui-kit/made/part.json": "69e336d3e2badcd5cb1fce27999519bac3e309e386e35bc4d19f318baa8d04d5",
-    "assets-src/ui-kit/kit.json": "bde546a4f384e34fa0211f3a8d6a8db158267c289383e0f51ffb2551c9f6927f"
+    "assets-src/ui-kit/kit.json": "f6583654a282e10c375d44d0372285956729a49c097abaa86218da5ff24ea0d2"
   },
   "originals": {
     "assets-src/ui-kit/fonts/Vollkorn-OFL.txt": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3",
@@ -1491,8 +1491,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 301428,
-      "sha256": "b0c1195c85808147b2ed16a39619f68c340e37f3061bad595ee591ec4a2b6bae"
+      "bytes": 304438,
+      "sha256": "3d39e16b53b52ee4f13ff60d95e37e69be88dfe8eaf534ad8fd0a12c9b6821ab"
     },
     {
       "file": "kit/ring.medallion.webp",
@@ -1651,10 +1651,16 @@
       "hold": "over"
     },
     {
-      "file": "kit/well.art.chosen.webp",
-      "bytes": 166010,
-      "sha256": "bf0bab281091eb5be94b599b647d2844d9a520e19352d05acefc64acd7192ea5",
+      "file": "kit/well.art.chosen.lock.webp",
+      "bytes": 99668,
+      "sha256": "4772a411b42494bde64d5d346d06b4285baadaff29531624ea9b86346b5b93db",
       "hold": "menus"
+    },
+    {
+      "file": "kit/well.art.chosen.png",
+      "bytes": 231712,
+      "sha256": "507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358",
+      "hold": "run"
     },
     {
       "file": "kit/well.art.locked.webp",
@@ -4065,8 +4071,18 @@
         "assets-src/ui-kit/original/tooltip.plate.webp"
       ]
     },
-    "well.art.chosen/whole": {
+    "well.art.chosen.lock/whole": {
       "sheet": 240,
+      "x": 0,
+      "y": 0,
+      "w": 400,
+      "h": 383,
+      "from": [
+        "assets-src/ui-kit/original/redraw/well.art.chosen.png"
+      ]
+    },
+    "well.art.chosen/whole": {
+      "sheet": 241,
       "x": 0,
       "y": 0,
       "w": 564,
@@ -4076,7 +4092,7 @@
       ]
     },
     "well.art.locked/whole": {
-      "sheet": 241,
+      "sheet": 242,
       "x": 0,
       "y": 0,
       "w": 564,
@@ -4086,7 +4102,7 @@
       ]
     },
     "well.art/whole": {
-      "sheet": 242,
+      "sheet": 243,
       "x": 0,
       "y": 0,
       "w": 564,

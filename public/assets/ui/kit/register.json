@@ -6343,7 +6343,7 @@
         "scale": 0.55965020034512,
         "widest": {
           "window": "1290 x 2796",
-          "layout": "boss_bar/bar_dread_upright_phone",
+          "layout": "boss_bar/bar_giant_upright_phone",
           "how": "composed"
         },
         "before": {
@@ -8349,7 +8349,7 @@
       "hold": "run"
     },
     "well.art.chosen": {
-      "file": "kit/well.art.chosen.webp",
+      "file": "kit/well.art.chosen.png",
       "size": [
         564,
         540
@@ -8370,6 +8370,7 @@
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/well.art.chosen.png",
       "asked_by": [
+        "chest",
         "abandon_confirm",
         "buy_confirm",
         "codex_armoury",
@@ -8377,6 +8378,57 @@
         "loadout",
         "outfitter",
         "stable"
+      ],
+      "hold": "run"
+    },
+    "well.art.chosen.lock": {
+      "file": "kit/well.art.chosen.lock.webp",
+      "size": [
+        400,
+        383
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 383
+      },
+      "kind": "piece",
+      "well": [
+        7,
+        9,
+        7,
+        9
+      ],
+      "status": "not approved",
+      "bound": "KIT 110 (the scratch and its sheet: KIT 94). THE CHOSEN TILE OF THE CHEST'S LOCKS: a WORKING PICTURE, NOT APPROVED, and no new painting: the kit's own picture of a chosen tile (original/redraw/well.art.chosen.png, the record's, not judged), cut once to the widest a tile of the carried moment chest_lock_in is drawn. The lead's order of Dec 7, 2026, 6:21 PM MT: \"THE LOCK (O1923) was ruled Dec 6: the row well.art.chosen.lock lands WITH the carry of chest_lock_in, after my look at one sheet both ways in the four windows\"; his ruling of 6:25 PM MT: \"ONE sha over 9b4a108d with a015b1f7 merged in, the SAFE state: well.art.chosen held for a ride and a PNG again, the row well.art.chosen.lock beside it and not drawn yet\"; his ruling of 6:29 PM MT: \"The rule of Dec 5, 1:53 AM stands: the row is cut 400 x 383, the widest it is drawn in any window the game is shown or recorded in\". WHY A ROW OF ITS OWN: the twelve carried layouts chest/chest_lock_in_* name well.art.chosen, the menus' picture of 564 x 540, on three tiles each, on a screen of a ride; held through a ride that picture loads 1,218,240 B for tiles drawn at 270 x 258 at most in a judged window. The piece (lock/well.art.chosen.lock.png, made by lock/make.py) is that picture byte for byte under its own name; the trim cuts it once (pipeline/art/ui_kit.trim.mjs CUT_TO, the composer's measure, not typed). Its well is the large picture's, reduced with it. NOT DRAWN YET (pipeline/art/ui_kit.mjs NOT_DRAWN_YET): the chest's binder gives a tile this name in a piece of the second screens helper over this rev; until then the layouts' own name is drawn, the large picture rides and this row is of the menus.",
+      "take": "original/redraw/well.art.chosen.png",
+      "trimmed": {
+        "from": [
+          564,
+          540
+        ],
+        "of": "assets-src/ui-kit/lock/well.art.chosen.lock.png",
+        "scale": 0.7092198581560284,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "chest/chest_lock_in_computer",
+          "how": "composed"
+        },
+        "before": {
+          "well": [
+            10,
+            13,
+            10,
+            13
+          ]
+        },
+        "says": "made of 564 x 540 px at 400 x 383: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
+      "from": "assets-src/ui-kit/original/redraw/well.art.chosen.png",
+      "asked_by": [],
+      "awaited_by": [
+        "chest"
       ],
       "hold": "menus"
     },
@@ -8419,7 +8471,7 @@
       "hold": "run"
     },
     "well.art.field.chosen": {
-      "file": "kit/well.art.chosen.webp",
+      "file": "kit/well.art.chosen.png",
       "size": [
         564,
         540
@@ -8451,7 +8503,7 @@
         "outfitter",
         "store"
       ],
-      "hold": "menus"
+      "hold": "run"
     },
     "well.art.field.locked": {
       "file": "kit/well.art.locked.webp",
