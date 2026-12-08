@@ -479,9 +479,15 @@ const clear = (dir, cell, text) => {
   // The bar is painted beside the seal where the still, half a seal left and right of the wax on the bar's middle row, is no ground of the screen's edge.
   const row = Math.round((bar[1] + bar[3]) / 2), half = Math.round((wax[2] - wax[0]) / 2);
   const edge = at(r.bare, wax[0] - half, Math.max(0, Math.floor(bar[1]) - 2));
-  const painted = [wax[0] - half, wax[2] + half].some((x) => apart(at(r.bare, x, row), edge) > STEP);
+  // KIT 110: the bar is paint where it stands off the ground by more than INK, the figure a letter is paint by, and
+  // no longer by STEP, a rim's figure. The chest's own ground (the apps builder's show a015b1f7, src/ui/compose.ts
+  // CHEST_GROUND) dims the ride under the chest's page and moves nothing: the bar's fill stood 36 levels off the
+  // ground (MEASURED on that tree), under STEP, and the row read "not painted: clear" with 28 px of the seal still
+  // on the bar: BLINDED, not cured (the second screens helper's find, Dec 7, 2026, 6:55 PM MT). The levels are said.
+  const steps = [wax[0] - half, wax[2] + half].map((x) => apart(at(r.bare, x, row), edge));
+  const painted = steps.some((step) => step > INK);
   const foot = Math.ceil(bar[3]);
-  return { off: painted ? wax[1] - foot : 0, least: true, says: `seal's wax y${wax[1]}..${wax[3]}, the experience bar's box y${round1(bar[1])}..${round1(bar[3])}, ${painted ? 'painted beside the seal' : 'not painted beside the seal'}: ${painted ? `${foot - wax[1]} px of the seal on the bar` : 'clear'}` };
+  return { off: painted ? wax[1] - foot : 0, least: true, says: `seal's wax y${wax[1]}..${wax[3]}, the experience bar's box y${round1(bar[1])}..${round1(bar[3])}, ${steps.join(' and ')} levels off the ground left and right of the seal (paint over ${INK}), ${painted ? 'painted beside the seal' : 'not painted beside the seal'}: ${painted ? `${foot - wax[1]} px of the seal on the bar` : 'clear'}` };
 };
 
 /**
