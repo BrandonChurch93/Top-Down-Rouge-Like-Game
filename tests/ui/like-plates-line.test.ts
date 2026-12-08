@@ -47,7 +47,8 @@ beforeAll(async () => {
         if (caps === null) return;
         const lift = word.lift ?? 0;
         if (lift > 0) lifted += 1;
-        const key = [plate.piece!.part, plate.rect.height, word.rect.y - plate.rect.y, word.rect.height, size, word.weight].join(' ');
+        // A tilted plate is no like plate of an upright one (the lead's word of Dec 6, 2026, 6:44 PM MT: "the middle card of the fan is no row with its tilted neighbours, its name by its middle").
+        const key = [plate.piece!.part, plate.rect.height, word.rect.y - plate.rect.y, word.rect.height, size, word.weight, plate.turn ?? 0].join(' ');
         const group = like.get(key) ?? { file: `${screen}/${name}`, part: plate.piece!.part, words: [] };
         like.set(key, group);
         // The baseline's row under the plate's top, as the painter rounds it.

@@ -1,5 +1,5 @@
 {
- "tree": "7ee7ca4363574bbe724ea42f9cec8212d246df6a, no uncommitted file of src/ or assets-src/",
+ "tree": "8d92b4960774b37b81f33b91523ff60b945ee965, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "page": "Vite's dev server, not the built site",
@@ -12,7 +12,8 @@
  "within": 600,
  "tries": 40,
  "boxL": 1.6,
- "nearWhiteFrom": 230,
+ "hitColour": "#FFF4DE",
+ "blownFromL": 90,
  "seenOver": 15,
  "cases": [
   {
@@ -35,7 +36,7 @@
    "stills": {
     "held": {
      "file": "heldhit-body-la1-brigand-crossbowman-wide-on-held.png",
-     "sha256": "4d9b46effe6e55a90561b279466f84811425a58239ccf0771e143f8a8015e8b3",
+     "sha256": "782954b1bb0f872a8edcf074c30773aa4076e4b6cec18eefae6dba0a9dfb99df",
      "tick": 30655,
      "box": [
       649,
@@ -43,12 +44,12 @@
       128,
       128
      ],
-     "meanL": 52.5,
-     "nearWhitePct": 1.1
+     "meanL": 52.3,
+     "blownPct": 4.0
     },
     "hit": {
      "file": "heldhit-body-la1-brigand-crossbowman-wide-on-hit.png",
-     "sha256": "3433677b4504a5a7fef68382cfeefb0aae6f5b25e8b799e712412a85342fa199",
+     "sha256": "f1c01f17c5953077623f751dc09476b5d6ece0bd3505b73d9720ce83e3eef8ef",
      "tick": 30652,
      "box": [
       652,
@@ -56,12 +57,12 @@
       128,
       128
      ],
-     "meanL": 71.8,
-     "nearWhitePct": 27.0
+     "meanL": 70.8,
+     "blownPct": 28.5
     },
     "withheld": {
      "file": "heldhit-body-la1-brigand-crossbowman-wide-on-withheld.png",
-     "sha256": "724d9e5edd32cd0b2152a3f04f559949cacc52c4c1060f17bdb2c09fe611cc18",
+     "sha256": "f0981d3a9c4209acd694404594d3ce3edebf5af585154e1083aa2610727ae627",
      "tick": 30652,
      "box": [
       652,
@@ -69,17 +70,17 @@
       128,
       128
      ],
-     "meanL": 49.9,
-     "nearWhitePct": 0.8
+     "meanL": 49.8,
+     "blownPct": 2.3
     }
    },
    "flashLaidPx": {
-    "differ": 1682,
-    "seen": 1455
+    "differ": 1675,
+    "seen": 1446
    },
    "hitBesideHeldPx": {
-    "differ": 16354,
-    "seen": 10448
+    "differ": 16361,
+    "seen": 10282
    }
   },
   {
@@ -102,7 +103,7 @@
    "stills": {
     "held": {
      "file": "heldhit-body-la1-brigand-crossbowman-wide-reduced-held.png",
-     "sha256": "c260dc3e60b4ad29f40af9c76445413f5a8f78e59473b12b3b5b7774de5fb08f",
+     "sha256": "2632715d0bfebf4316c7b28d3d93c64241b6869f7be326a903875767813dc73a",
      "tick": 30655,
      "box": [
       649,
@@ -110,12 +111,12 @@
       128,
       128
      ],
-     "meanL": 49.5,
-     "nearWhitePct": 0.1
+     "meanL": 49.3,
+     "blownPct": 0.7
     },
     "hit": {
      "file": "heldhit-body-la1-brigand-crossbowman-wide-reduced-hit.png",
-     "sha256": "922c1ce354cc126d2e7b3001da856065cf75703bfd6aa054ceb4b52b05c6ce34",
+     "sha256": "46daa574521b27e357bf47552afb60d6bd08a30f315db7bab729412a810fe08e",
      "tick": 30652,
      "box": [
       652,
@@ -123,12 +124,12 @@
       128,
       128
      ],
-     "meanL": 56.5,
-     "nearWhitePct": 0.0
+     "meanL": 56.0,
+     "blownPct": 0.1
     },
     "withheld": {
      "file": "heldhit-body-la1-brigand-crossbowman-wide-reduced-withheld.png",
-     "sha256": "8a7a9d8904639bf98e77052940db7804dbd246a567869e1d8cf501a0f4d017b7",
+     "sha256": "1c847c4370d76f609726c1d40bcdca16f9a641d032cf2ac8c94db7823ecaf5fe",
      "tick": 30652,
      "box": [
       652,
@@ -136,28 +137,28 @@
       128,
       128
      ],
-     "meanL": 47.9,
-     "nearWhitePct": 0.0
+     "meanL": 47.8,
+     "blownPct": 0.1
     }
    },
    "flashLaidPx": {
-    "differ": 1625,
-    "seen": 1401
+    "differ": 1615,
+    "seen": 1398
    },
    "hitBesideHeldPx": {
     "differ": 16377,
-    "seen": 10438
+    "seen": 10255
    }
   },
   {
    "window": "phoneUpright",
    "word": "on",
    "hit": {
-    "tick": 30491,
+    "tick": 30443,
     "id": 1750,
-    "key": "recovery-1",
+    "key": "windup-1",
     "weapon": "longbow",
-    "until": 30536,
+    "until": 30488,
     "flash": true,
     "tried": 1,
     "pxPerL": 96.44169222903548
@@ -167,64 +168,77 @@
     "white"
    ],
    "stills": {
-    "held": {
-     "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-on-held.png",
-     "sha256": "ca02f9858a18583a4c26e1fd5131130854d49a5a6f55ff6ea5fd2b522ad2c541",
-     "tick": 30494,
+    "free": {
+     "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-on-free.png",
+     "sha256": "3d07735c04fb5cfdcbb195349e393e0571f868e2e2a9e322db32f77905d3c935",
+     "tick": 30489,
      "box": [
-      447,
-      694,
+      415,
+      699,
       154,
       154
      ],
-     "meanL": 62.1,
-     "nearWhitePct": 5.0
+     "meanL": 42.2,
+     "blownPct": 1.1
+    },
+    "held": {
+     "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-on-held.png",
+     "sha256": "c106932381041692c5375936838675bfedf4e5d0bd7bf4163f8ba0e39fe2ee84",
+     "tick": 30446,
+     "box": [
+      167,
+      818,
+      154,
+      154
+     ],
+     "meanL": 53.7,
+     "blownPct": 8.1
     },
     "hit": {
      "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-on-hit.png",
-     "sha256": "7d11456224e6b55f4c19e5228daa07c443cd68bc882d03c7a97737ba426cc1e2",
-     "tick": 30491,
+     "sha256": "5604957a6566b871a2770e8a8b87485885f5b6c40ea71483683d99610ce5c964",
+     "tick": 30443,
      "box": [
-      428,
-      697,
+      152,
+      831,
       154,
       154
      ],
-     "meanL": 79.2,
-     "nearWhitePct": 37.4
+     "meanL": 68.0,
+     "blownPct": 30.3
     },
     "withheld": {
      "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-on-withheld.png",
-     "sha256": "c9758e29b39073114171514c20480b9c1b1bd1aff526e16c84281688a56394ef",
-     "tick": 30491,
+     "sha256": "ee809c414182d930ffd15ead0a0b644c896575e6c05487fbab70c78540b08680",
+     "tick": 30443,
      "box": [
-      428,
-      697,
+      152,
+      831,
       154,
       154
      ],
-     "meanL": 56.7,
-     "nearWhitePct": 4.8
+     "meanL": 49.2,
+     "blownPct": 4.7
     }
    },
    "flashLaidPx": {
-    "differ": 4141,
-    "seen": 3670
+    "differ": 2517,
+    "seen": 2200
    },
    "hitBesideHeldPx": {
-    "differ": 23605,
-    "seen": 17596
+    "differ": 23671,
+    "seen": 16347
    }
   },
   {
    "window": "phoneUpright",
    "word": "reduced",
    "hit": {
-    "tick": 30491,
+    "tick": 30443,
     "id": 1750,
-    "key": "recovery-1",
+    "key": "windup-1",
     "weapon": "longbow",
-    "until": 30536,
+    "until": 30488,
     "flash": true,
     "tried": 1,
     "pxPerL": 96.44169222903548
@@ -234,55 +248,68 @@
     "white"
    ],
    "stills": {
+    "free": {
+     "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-reduced-free.png",
+     "sha256": "b3740d2106e47befe45ef2b7e426bf0bdab84375ea38f05cbc2ff6ab469ee969",
+     "tick": 30489,
+     "box": [
+      415,
+      699,
+      154,
+      154
+     ],
+     "meanL": 42.2,
+     "blownPct": 1.1
+    },
     "held": {
      "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-reduced-held.png",
-     "sha256": "a921e767f783d5eff827e35c54277854af51eccbbc367e50e692c09b3fde6a08",
-     "tick": 30494,
+     "sha256": "74319a53173f85f4629e336f71f7404cfcc6084ec3c2cccbd8f8baa88ab3415d",
+     "tick": 30446,
      "box": [
-      447,
-      694,
+      167,
+      818,
+      154,
+      154
+     ],
+     "meanL": 49.9,
+     "blownPct": 2.7
+    },
+    "hit": {
+     "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-reduced-hit.png",
+     "sha256": "c3a06c78a4a4223dc890ead31e8af115edcd70b6af87609f4eeb27b39198c5e1",
+     "tick": 30443,
+     "box": [
+      152,
+      831,
       154,
       154
      ],
      "meanL": 54.2,
-     "nearWhitePct": 0.4
-    },
-    "hit": {
-     "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-reduced-hit.png",
-     "sha256": "d034a4a9edbe62e70638e34f55ae1fca2fb161748ecb51fd7ad74de469968110",
-     "tick": 30491,
-     "box": [
-      428,
-      697,
-      154,
-      154
-     ],
-     "meanL": 59.9,
-     "nearWhitePct": 0.8
+     "blownPct": 1.6
     },
     "withheld": {
      "file": "heldhit-body-la1-brigand-crossbowman-phoneUpright-reduced-withheld.png",
-     "sha256": "5964f3f722363131f2a6a9d72c9846edef3350251a199f38376a5d6dec3e7556",
-     "tick": 30491,
+     "sha256": "36ff147d403b400155a3dcf13943bee0058a1bc1067cbcd067716985aa40c16e",
+     "tick": 30443,
      "box": [
-      428,
-      697,
+      152,
+      831,
       154,
       154
      ],
-     "meanL": 50.5,
-     "nearWhitePct": 0.7
+     "meanL": 46.5,
+     "blownPct": 1.3
     }
    },
    "flashLaidPx": {
-    "differ": 4108,
-    "seen": 3513
+    "differ": 2411,
+    "seen": 2160
    },
    "hitBesideHeldPx": {
-    "differ": 23705,
-    "seen": 17703
+    "differ": 23703,
+    "seen": 16400
    }
   }
  ],
- "sheet": "Dusk Knight - A hit on a Brigand Crossbowman the ice holds, the body free, held, hit, and the hit with its flash held back by the page, Flashing on and reduced, computer and upright phone, main d76bc4f5 - 2386x2642.jpg"
+ "sheet": "Dusk Knight - A hit on a Brigand Crossbowman the ice holds, the body free, held, hit, and the hit with its flash held back by the page, Flashing on and reduced, computer and upright phone, main 6315bbcc - 2608x2738.jpg"
 }

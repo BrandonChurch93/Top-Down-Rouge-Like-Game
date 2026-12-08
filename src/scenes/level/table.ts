@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { BARRIER, FLAG, FLASHING, ITEM_KINDS, ashColour, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, RING_STONE_BOUNCE, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import { BARRIER, FLAG, FLASHING, ITEM_KINDS, ashColour, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, RING_SHUFFLE_DUST, RING_STONE_BOUNCE, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
 import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -13,7 +13,7 @@ import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from '
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 // On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
 import { figurePale } from './row-figures';
-import { SHAPE_REACH, gateWidthL, shotLiftL, shotShadow } from './kinds';
+import { SHAPE_REACH, gateWidthL, hitFlashColour, shotLiftL, shotShadow } from './kinds';
 import { FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, rampOver, rampUnder } from './give-way';
 import type { GivePart, GiveWay } from './give-way';
 import { isBarrierFoot, isWallFoot } from './wall-foot';
@@ -22,6 +22,9 @@ import { isBarrierFoot, isWallFoot } from './wall-foot';
 export const STATIC_SHAPES = [
   'disc', 'discBig', 'half', 'edge', 'edgeThin', 'dash', 'arena', 'box', 'tri', 'diamond', 'tile0', 'tile1', 'tile2',
   'd0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9',
+  // The fading box (shapes.ts): a box whose strength falls evenly from the whole at its near end (x = -1/2)
+  // to nothing at its far end (x = +1/2). For a painter's faded end, ONE part; no stand-in of the scene lays it.
+  'fade',
 ] as const;
 /**
  * The line shapes that are no closed line: a ring of separated segments (shapes.ts, dashesOf). A harmless
@@ -68,6 +71,21 @@ export interface PartSink {
    * mark's maker. Absent: the one who lays cannot say.
    */
   laidBox?: WorldSink['laidBox'];
+  /**
+   * The box on the ground about every picture laid so far in this picture for the knight's own item
+   * (src/contracts/world.ts, WorldSink.riderBox): the marks' painter asks it for a mark's `edges`, which are
+   * never laid over the rider, and lays nothing of them where the word is absent. The view's sink carries it
+   * (view.ts); a sink made over it reads it through. Absent: the one who lays cannot say.
+   */
+  riderBox?: WorldSink['riderBox'];
+  /**
+   * The box about the pictures laid so far in this picture for the i-th item of the kind `enemy` or `health`
+   * (src/contracts/world.ts, WorldSink.coverBox): the marks' painter walks it for a mark's `edges`, which are
+   * left out of every body's box and every health mark's, and lays nothing of them where the word is absent.
+   * The view's sink carries it (view.ts); a sink made over it reads it through. Absent: the one who lays
+   * cannot say.
+   */
+  coverBox?: WorldSink['coverBox'];
 }
 
 /**
@@ -336,6 +354,8 @@ function enemy(it: DrawItem, s: PartSink): void {
   const gentle = hit && s.flashing === FLASHING.reduced;
   const flash = hit && !gentle && s.flashing !== FLASHING.off;
   const a = (it.flags & FLAG.untargetable ? ALPHA.untargetable : 1) * (gentle ? ALPHA.hitTint : 1);
+  // The pulse's colour is the data's (kit/addenda/047, rule 2: read, not typed).
+  const pulse = hitFlashColour();
   const r = it.size;
   if (it.windPart) {
     // The second item of a winding body (model.ts): its striking part alone, over the rider. On a dark rim,
@@ -351,7 +371,7 @@ function enemy(it: DrawItem, s: PartSink): void {
     const long = r * RATIO.windPartLong * share, wide = r * RATIO.windPartWide * share;
     const turn = Math.atan2(it.windY, it.windX);
     s.add('tri', px, py, long + 2 * r * RATIO.rim, wide + 2 * r * RATIO.rim, turn, COLOUR.rim, a);
-    s.add('tri', px, py, long, wide, turn, flash ? COLOUR.flash : COLOUR.tell.Hit, a);
+    s.add('tri', px, py, long, wide, turn, flash ? pulse : COLOUR.tell.Hit, a);
     return;
   }
   shadow(it, s, r);
@@ -373,7 +393,7 @@ function enemy(it: DrawItem, s: PartSink): void {
     it.y = y + it.windY * by;
     it.size = r * (1 + RATIO.windSwell * Math.abs(w));
   }
-  SILHOUETTE[look.silhouette](it, s, look, flash ? COLOUR.flash : look.colour, flash ? COLOUR.flash : look.accent, a);
+  SILHOUETTE[look.silhouette](it, s, look, flash ? pulse : look.colour, flash ? pulse : look.accent, a);
   if (w !== 0) {
     it.x = x;
     it.y = y;
@@ -448,9 +468,9 @@ function rider(it: DrawItem, s: PartSink): void {
   const f = it.facing;
   const a = it.flags & FLAG.down ? ALPHA.down : 1;
   const flash = (it.flags & FLAG.flash) !== 0;
-  const horse = flash ? COLOUR.flash : COLOUR.horse;
-  const dark = flash ? COLOUR.flash : COLOUR.horseDark;
-  const steel = flash ? COLOUR.flash : COLOUR.knight;
+  const horse = flash ? COLOUR.riderFlash : COLOUR.horse;
+  const dark = flash ? COLOUR.riderFlash : COLOUR.horseDark;
+  const steel = flash ? COLOUR.riderFlash : COLOUR.knight;
   shadow(it, s, half);
   // The ground ring under him: where the player's eye goes first in a crowd.
   // Separated dashes, as every harmless thing's ring (LEAD-RULINGS.md l.377, LR290 (1), (2); the lead's ruling
@@ -506,7 +526,7 @@ function rider(it: DrawItem, s: PartSink): void {
   const seatX = it.x - f * half * 0.3;
   rim(s, seatX, it.y - r * 1.15, r * 0.6, r * 0.8, r * 0.6, a);
   rim(s, seatX + f * r * 0.08, it.y - r * 2.1, r * 0.45, r * 0.45, r * 0.6, a);
-  s.add('tri', seatX - f * r * 0.85, it.y - r * 1.05, -f * r * 1.3, r * 1.2, 0, flash ? COLOUR.flash : COLOUR.cape, a);
+  s.add('tri', seatX - f * r * 0.85, it.y - r * 1.05, -f * r * 1.3, r * 1.2, 0, flash ? COLOUR.riderFlash : COLOUR.cape, a);
   s.add('disc', seatX, it.y - r * 1.15, r * 0.6, r * 0.8, 0, steel, a);
   s.add('disc', seatX + f * r * 0.08, it.y - r * 2.1, r * 0.45, r * 0.45, 0, steel, a);
   s.add('box', it.x + f * half * 0.75, it.y - r * 0.85, half * 2.4, r * 0.14, -f * 0.1, COLOUR.lance, a);
@@ -609,11 +629,23 @@ function hazardLine(it: DrawItem, s: PartSink): void {
   if (!row) throw new Error(`The scene has no row for the hazard look "${it.look}" (hazard ${it.id})`);
   if (!lineStands(it, s)) return;
   if (it.cut) return;
+  // THE EDGES over the weapons' shapes (kinds.ts, DrawItem.edges): the two edge lines and nothing else, the
+  // dark outer one on the mark's own edge and the pale inner one right inside it, each as wide as the
+  // stand-in's line. PICK (the stand-in has no dark line of a mark: the painted marks have, src/world/marks):
+  // the stand-in's rim colour, at the pale line's strength. The shapes are the line's (hazardLine, above):
+  // a sector and a lane with round ends lay none. The knight's box is not asked: a stand-in's sink has no
+  // word for it (the NEED of DrawItem.edges).
+  const edges = it.edges === true;
   if (row.shape === 'circle' || row.shape === 'ring') {
-    markLine(s, 'edgeThin', it.x, it.y, it.size, COLOUR.warning, ALPHA.warningEdge);
+    if (edges) markLine(s, 'edgeThin', it.x, it.y, it.size, COLOUR.rim, ALPHA.warningEdge);
+    markLine(s, 'edgeThin', it.x, it.y, edges ? it.size * (1 - LINE_SHARE.edgeThin) : it.size, COLOUR.warning, ALPHA.warningEdge);
   } else if (row.shape === 'capsule' && it.size2 > 0) {
     const line = Math.max(it.size * RATIO.warningEdge, lineFloorL(s));
-    rectEdge(s, (it.x + it.x2) / 2, (it.y + it.y2) / 2, it.size2, it.size, it.angle, line, COLOUR.warning, ALPHA.warningEdge, false);
+    const x = (it.x + it.x2) / 2;
+    const y = (it.y + it.y2) / 2;
+    if (edges) rectEdge(s, x, y, it.size2, it.size, it.angle, line, COLOUR.rim, ALPHA.warningEdge, false);
+    const inset = edges ? line : 0;
+    rectEdge(s, x, y, it.size2 - inset, it.size - inset, it.angle, line, COLOUR.warning, ALPHA.warningEdge, false);
   }
 }
 
@@ -1234,7 +1266,8 @@ function ring(it: DrawItem, s: PartSink): void {
   if (it.look === RING_GOING || it.look === RING_COMING) return goingCue(it, s);
   // A Rune Stone's bounce (kinds.ts, RING_STONE_BOUNCE): a harmless ring of dashes in a spark's own white.
   // PICK (the effects' painter's ask names the item and no stand-in): no new colour and no new length.
-  if (it.look === RING_STONE_BOUNCE) {
+  // The Ogre's shuffle dust (kinds.ts, RING_SHUFFLE_DUST, PICK (e)): the same stand-in.
+  if (it.look === RING_STONE_BOUNCE || it.look === RING_SHUFFLE_DUST) {
     const r = it.size * (RATIO.ringFrom + (RATIO.ringTo - RATIO.ringFrom) * it.t);
     s.add('dash', it.x, it.y, r, r, 0, COLOUR.spark, 1 - it.t);
     return;
@@ -1693,7 +1726,7 @@ export function casesOf(kind: ItemKind, land?: string): [string, string][] {
     case 'trace': return pairs(traceLooks(), ['']);
     case 'spark': return pairs(SPARK_LOOKS, ['']);
     case 'burst': return bodyCases(land, everyForm);
-    case 'ring': return [...pairs(RING_LOOKS, ['']), ...pairs([RING_STONE_BOUNCE], ['']), ...pairs([RING_GOING, RING_COMING], ELITE_FORMS)];
+    case 'ring': return [...pairs(RING_LOOKS, ['']), ...pairs([RING_STONE_BOUNCE, RING_SHUFFLE_DUST], ['']), ...pairs([RING_GOING, RING_COMING], ELITE_FORMS)];
     case 'number': return [['', '']];
   }
 }

@@ -28,6 +28,13 @@ interface Glaive {
   share: number; extra: boolean; shot: number;
   /** The tick it was thrown, and its own number for the scene (frame.ts, nameOf). */
   born: number; n: number;
+  /**
+   * The place its way last turned: the knight's place at the throw until it turns back, then the place of the
+   * turn. The near end of the word its shape says (src/sim/contract/types.ts, WeaponShape.sinceTurn: "the
+   * length of the straight way from the place it last turned (the place it was released, where it has never
+   * turned) to its place on this tick").
+   */
+  tx: number; ty: number;
 }
 
 /** Throw the glaives of one attack. */
@@ -58,6 +65,7 @@ function loose(f: Fire, glaives: Glaive[]): void {
       radius: sized(f, num('w_glaive_radius_L')), chill: rowFlag(f, 'chill'),
       share: i < own ? 1 : f.d.more['quiverHitShare'] ?? 1, extra: i >= own, shot: ownNumber(f.own, 'attackNo', 0),
       born: f.now, n: nameOf(f),
+      tx: at.x, ty: at.y,
     });
   }
 }
@@ -152,6 +160,20 @@ function tick(f: Fire): void {
         // The turn: the back leg has its own list (l.527, "once per leg").
         g.back = true;
         g.taken = [];
+        // WHAT A TURN IS FOR A GLAIVE (the lead's pick of Dec 7, 2026, 8:42 AM MT; BALANCE-weapons.md l.527
+        // names the way out and back and no trace): "the turn is the far end alone, where the back leg begins,
+        // and a face where the glaive turns back if the file has one; the small bends of the back leg toward a
+        // riding knight are NOT turns", since a word set to nought at every bend would take the trace away on
+        // the whole way back. Here the glaive stands on its far end, or on the wall's face (above): the place
+        // of its turn. To undo: write the place in the back leg's bend above, at every tick its way moves.
+        // PICK (the lead's line has "nought on the tick of the release and of the turn"; the contract's own
+        // sentence has the length of the straight way from the place of the turn, nought where it STANDS on
+        // it): a glaive flies on within the tick of its throw and of its turn, so on those ticks its shape
+        // says the piece flown since (one step from the hand; under one step from the turn, nought where the
+        // throw ran out with the step), as a Rune Stone at an edge does (rune_stones.ts). To undo: say nought
+        // at `show` below on the tick `born` and on the tick this line runs.
+        g.tx = g.x;
+        g.ty = g.y;
       }
     }
     // The beat `catch` (src/sim/contract/events.ts, WEAPON_BEATS; game-plan/BALANCE-weapons.md l.527): the
@@ -159,7 +181,7 @@ function tick(f: Fire): void {
     if (home) beat(f, 'catch', at);
     else if (stopped) ended.push(g);
     else {
-      show(f, `glaive${g.n}`, { kind: 'circle', x: g.x, y: g.y, r: g.radius }, { from: g.born, until: f.now, flight: true });
+      show(f, `glaive${g.n}`, { kind: 'circle', x: g.x, y: g.y, r: g.radius }, { from: g.born, until: f.now, flight: true, sinceTurn: hypot(g.x - g.tx, g.y - g.ty) });
       live.push(g);
     }
   }

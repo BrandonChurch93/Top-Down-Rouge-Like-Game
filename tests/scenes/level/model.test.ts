@@ -3,7 +3,7 @@ import { planTable, proseNumber, settingNumber, settingNumbers } from '../../../
 import { ZOOM_NONE, addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { DamageClass, SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, FLASHING, HAZARD_SHAPES, ITEM_KINDS, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers, isKnight } from '../../../src/scenes/level/kinds';
+import { BOSS_HIT_FORMS, ENEMY_FORMS, deathBurstTicks, FLAG, FLASHING, HAZARD_SHAPES, ITEM_KINDS, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem, HitFacts, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
@@ -163,7 +163,7 @@ describe('the model of a level\'s scene', () => {
     const e = dev.state.enemies[0]!;
     const tick = dev.state.clock.tick;
     model.tick(dev.state, [{ type: 'enemyKilled', tick, id: e.id, body: e.body, form: e.form, weapon: null, credit: true, pos: { ...e.pos } }]);
-    const life = ticksOf(LIFE_S.burst);
+    const life = deathBurstTicks();
     const burst = (alpha: number) => model.list(dev.state, alpha).find((it) => it.kind === 'burst');
     expect(burst(0)).toMatchObject({ x: e.pos.x, y: e.pos.y, size: e.radius, t: 0 });
     expect(burst(0.5)!.t).toBeCloseTo(0.5 / life, 12);
@@ -752,12 +752,13 @@ describe('the model of a level\'s scene', () => {
     let ticks = 0;
     while (step([]) > 0) expect(++ticks).toBeLessThan(decay * decay);
     expect(model.shake).toEqual({ x: 0, y: 0, roll: 0, amplitudeL: 0 });
-    // A boss's crush turning live: the high end of the slams, which the ceiling holds.
+    // A boss's crush turning live shakes nothing of its own (the lead's ruling of Dec 6, 2026, 9:55 PM MT;
+    // strike-shake.test.ts): the amounts are of a HIT (game-plan/SOUND.md l.259, row M012).
     const crush = addHazard(state, { ownerId: -1, owner: 'boss', attack: 'a test crush', class: 'Crushing', phase: 'tell', shape: { kind: 'circle', x: 0, y: 0, r: body.radius }, liveAt: state.clock.tick + 1, endAt: state.clock.tick + decay, once: false, raw: 1, own: {} });
     expect(step([])).toBe(0);
     crush.phase = 'live';
-    expect(step([])).toBeCloseTo(n.slamMaxL * n.share);
-    expect(step([])).toBeLessThan(n.slamMaxL * n.share);
+    expect(step([])).toBe(0);
+    expect(step([])).toBe(0);
     // A hit on the knight shakes by its class, whoever deals it: a Graze and a Hit the rider's amount, a Heavy
     // the slams' low end, a Crushing their high end; a lighter one after a heavier one lowers nothing.
     state.hazards.splice(state.hazards.indexOf(crush), 1);

@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { visibleArea } from '../../../src/core/window';
-import { settingNumber } from '../../../src/data/index';
+import { settingNumber, settingWord } from '../../../src/data/index';
 import { FLAG } from '../../../src/world/index';
 import { PAINTED } from '../../../src/world/bodies/index';
 import { FLASHING_OFF, FLASHING_REDUCED, lineColour, reducedHitTint } from '../../../src/world/bodies/plan';
@@ -26,7 +26,8 @@ import type { Picture } from './png';
 const LIMIT_MS = 60000;
 /** The ruling's cap: under reduced a hit moves the body by no more than this share of on's pulse. */
 const CAP = 1 / 2;
-const WHITE = 0xffffff;
+/** The colour of a hit's pulse: the setting HitFlash_rgb of the data as 0xRRGGBB (kit/addenda/047-a-hits-pulse-is-warm-white.md), read by its name here and not from the painter. */
+const PULSE = parseInt(settingWord('HitFlash_rgb').slice(1), 16);
 const FULL = 255;
 /** A body pixel is the body's own where its key is at least half there. */
 const OWN = FULL / 2;
@@ -112,12 +113,12 @@ describe('a hit under Flashing reduced: a capped pulse in on\'s colour, seen on 
 
   it('is laid by both painters as the body\'s own shape in on\'s colour, over and not added, at no more than half of on\'s opacity', () => {
     const tint = reducedHitTint();
-    expect(tint.rgb).toBe(WHITE);
+    expect(tint.rgb).toBe(PULSE);
     expect(tint.alpha).toBeGreaterThan(0);
     expect(tint.alpha).toBeLessThanOrEqual(CAP);
     for (const b of BODIES) {
       const on = hitOf(b.paint, b.look, b.form, undefined), reduced = hitOf(b.paint, b.look, b.form, FLASHING_REDUCED);
-      expect(on, b.name).toMatchObject({ tint: WHITE, alpha: 1 });
+      expect(on, b.name).toMatchObject({ tint: PULSE, alpha: 1 });
       expect(reduced, b.name).toMatchObject({ tint: on!.tint, alpha: tint.alpha, add: false });
       expect(reduced!.frame, b.name).toBe(on!.frame);
       expect(reduced!.alpha, b.name).toBeLessThanOrEqual(CAP * on!.alpha);

@@ -12,7 +12,7 @@ import { BOSS_OWNER, PART_FORM, STEP_GUARD, playRun } from '../../bots/play';
 import { makeMind } from '../../bots/policy';
 import { riderStart } from '../../bots/riders';
 import { inside, median } from '../../bots/stats';
-import { printTable, readingOf, show, verdictOf } from '../../bots/table';
+import { BLIND_NOTE, harmNotes, printTable, readingOf, show, verdictOf } from '../../bots/table';
 import type { TableInput } from '../../bots/table';
 import { weaponIdsByName } from '../../bots/command';
 import { DoubleSim, appRule } from './doubles';
@@ -459,6 +459,9 @@ describe('the command', () => {
     expect(runCommand(parseArgs(['--level', LEVEL_ID, '--seeds', '1', '--rider', 'none']), stubbed, io().made, 'abc').text).toContain('STAND-IN RULES');
     // What took health is listed by the minute it landed in.
     expect(result.text).toContain('### What the riders lose health to, minute by minute');
+    // A table that counts harm says what its rider is blind to (the lead's ruling of Dec 6, 2026, 3:56 PM MT), and the harm of his steering where the level holds such a fight, as bots/table.ts words it.
+    for (const line of harmNotes([{ id: LEVEL_ID, fights: data.level(LEVEL_ID).fights }])) expect(result.text).toContain(line);
+    expect(result.text).toContain(BLIND_NOTE);
   }, LOOP_MS);
 
   it('gives the gate one line for each ride, and compares two tables with the commits apart', () => {

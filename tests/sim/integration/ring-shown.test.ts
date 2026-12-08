@@ -6,7 +6,7 @@ import { settingNumber } from '../../../src/data/index';
 import { buildModules, createSim, ticksOf } from '../../../src/sim/index';
 import type { State } from '../../../src/sim/index';
 import { BED_SEEDS, data, start } from './bed';
-import { RING_BAND_L, newRingFacts, newRingWatch, shownSpot, watchRing } from './ring';
+import { RING_BAND_L, dueTicks, glideLength, heldSide, newRingFacts, newRingWatch, shownSpot, slideMost, watchRing } from './ring';
 import type { RingFacts } from './ring';
 import { rideLimit } from './limits';
 
@@ -45,6 +45,18 @@ function watched(state: State, ticks = 1, before?: State): RingFacts {
   for (let n = 0; n < ticks; n += 1) watchRing(facts, watch, state, true);
   return facts;
 }
+
+/** The watch over a ride of made states: the ease's ticks on the first of them, then a world tick on each in turn. */
+function ridden(states: State[]): RingFacts {
+  const facts = newRingFacts();
+  const watch = newRingWatch();
+  for (let n = 0; n < EASE; n += 1) watchRing(facts, watch, states[0]!, true);
+  for (const state of states) watchRing(facts, watch, state, true);
+  return facts;
+}
+
+/** The same made state, `times` world ticks of it. */
+const held = (state: State, times: number): State[] => Array.from({ length: times }, () => state);
 
 const HERE: Spot = { x: 0, y: 0 };
 const east = (far: number): Spot => ({ x: far, y: 0 });
@@ -131,5 +143,247 @@ describe('the bed\'s ring watch and the ring as drawn', () => {
     watchRing(early, newRingWatch(), after, true);
     expect([early.locks, early.watched]).toEqual([1, 0]);
     expect(early.gapAtLock).toBeCloseTo(APART);
+  });
+});
+
+// kit/addenda/048-the-camera-keeps-the-knight-through-a-warning.md, rules 1 and 3: the watch's own reckoning
+// of the camera on its way to a ring and at rest on it, on made views; no rule of the game is held here.
+describe('the bed\'s ring watch and the camera\'s aim (addendum 048)', () => {
+  /** No tick, and one tick, of a count. */
+  const NONE = 0;
+  const ONCE = 1;
+  /** The lock's own tick, which still shows the warning's aim. */
+  const LOCK_TICK = 1;
+  /** The glide's length a tick for the ring laid here, and how many of them the made ways are long. */
+  const GLIDE = glideLength(R);
+  const STEPS = 3;
+  /** A warning with the knight at HERE, the faint ring off him at `ring`, the view's middle at `view`. */
+  const warning = (ring: Spot, view: Spot): State => {
+    const state = laid({ locked: false, ring, own: ring, view });
+    state.rider.pos = { x: HERE.x, y: HERE.y };
+    return state;
+  };
+  /** A locked ring at HERE with the view's middle at `view` and the knight at `knight`. */
+  const locked = (view: Spot, knight: Spot = HERE): State => {
+    const state = laid({ locked: true, ring: HERE, own: HERE, view });
+    state.rider.pos = { x: knight.x, y: knight.y };
+    return state;
+  };
+  /** A gap of the made ways: STEPS glides less half of one, so that its ticks are STEPS whichever way the last bit rounds. */
+  const GAP = STEPS * GLIDE - GLIDE / 2;
+
+  it('through a warning it measures the view against the knight: a view on him counts nothing, the old clause\'s view on the faint ring is counted off him', () => {
+    const kept = watched(warning(east(APART), HERE)).coming;
+    expect([kept.warnTicks, kept.walledTicks, kept.knightOffTicks, kept.knightOutTicks]).toEqual([ONCE, NONE, NONE, NONE]);
+    expect([kept.firstKnightOff, kept.firstKnightOut]).toEqual(['', '']);
+
+    // The red control: the camera aimed at the would-be spot, as rule 6 of addendum 007 had it.
+    const old = watched(warning(east(APART), east(APART))).coming;
+    expect([old.warnTicks, old.knightOffTicks, old.knightOutTicks]).toEqual([ONCE, ONCE, NONE]);
+    expect(old.knightOffMost).toBeCloseTo(APART);
+    expect(old.firstKnightOff).not.toBe('');
+  });
+
+  it('through a warning it counts a knight outside the HUD-clear rectangle', () => {
+    // The view's half is OUTER + APART: its middle twice that to the east leaves the knight west of its edge.
+    const out = watched(warning(east(APART), east((OUTER + APART) + (OUTER + APART)))).coming;
+    expect([out.warnTicks, out.knightOutTicks]).toEqual([ONCE, ONCE]);
+    expect(out.firstKnightOut).not.toBe('');
+  });
+
+  // BALANCE-feel.md l.175, the hold at a map's edge, as the watch reckons it side to side (heldSide). The
+  // made view's half is OUTER + APART; the west wall is laid so that the view may stand no farther west than
+  // APART east of HERE, and the east wall far off.
+  const HALF = OUTER + APART;
+  const OVER = settingNumber('camera_wall_overscan_L');
+  const WEST = APART - HALF + OVER;
+  const WALLS = { x0: WEST, y0: null, x1: WEST + HALF + HALF + HALF + HALF, y1: null };
+
+  it('the hold at a map\'s edge, the watch\'s own sum: no wall and no hold, a place inside is kept, one past a wall stands the overscan past it, a window wider than the map and both overscans stands on its middle', () => {
+    const w = HALF + HALF;
+    expect(heldSide(undefined, w, WEST)).toBe(WEST);
+    expect(heldSide({ x0: null, y0: WEST, x1: null, y1: -WEST }, w, WEST)).toBe(WEST);
+    expect(heldSide(WALLS, w, APART + APART)).toBe(APART + APART);
+    expect(heldSide(WALLS, w, HERE.x)).toBeCloseTo(APART);
+    expect(heldSide(WALLS, w, WALLS.x1)).toBeCloseTo(WALLS.x1 + OVER - HALF);
+    // A map narrower than the window less both overscans: the middle line, the rider's logged pick.
+    const narrow = { x0: -APART, y0: null, x1: APART, y1: null };
+    expect(w).toBeGreaterThan(APART + APART + OVER + OVER);
+    expect(heldSide(narrow, w, APART)).toBe(HERE.x);
+  });
+
+  it('on a walled map it measures the view against the knight held at the map\'s edge: the held middle counts nothing, the knight\'s own place past the hold is counted off', () => {
+    const kept = warning(HERE, east(APART));
+    kept.field.bounds = WALLS;
+    const coming = watched(kept).coming;
+    expect([coming.warnTicks, coming.walledTicks, coming.knightOffTicks, coming.knightOutTicks]).toEqual([ONCE, ONCE, NONE, NONE]);
+    expect(coming.heldTicks).toBe(ONCE);
+
+    // The red control: the view on the knight's own place, which the hold does not let it take.
+    const past = warning(HERE, HERE);
+    past.field.bounds = WALLS;
+    const off = watched(past).coming;
+    expect([off.warnTicks, off.walledTicks, off.knightOffTicks]).toEqual([ONCE, ONCE, ONCE]);
+    expect(off.knightOffMost).toBeCloseTo(APART);
+    expect(off.firstKnightOff).not.toBe('');
+
+    // Inside the walls, where the hold moves nothing, the view on the knight counts nothing and no held tick.
+    const inside = warning(HERE, HERE);
+    inside.field.bounds = { x0: -(HALF + HALF), y0: null, x1: HALF + HALF, y1: null };
+    const free = watched(inside).coming;
+    expect([free.warnTicks, free.walledTicks, free.knightOffTicks]).toEqual([ONCE, ONCE, NONE]);
+    expect(free.heldTicks).toBe(NONE);
+    expect(free.firstHeld).toBe('');
+    // The first tick the hold is met on is said, with the knight's place and the stretch.
+    expect(coming.firstHeld).not.toBe('');
+
+    // The red control of a tick the hold does not meet: there the stretch is the knight's own place, and a
+    // view off him is counted off as on a map with no wall.
+    const loose = warning(HERE, east(APART));
+    loose.field.bounds = { x0: -(HALF + HALF), y0: null, x1: HALF + HALF, y1: null };
+    const strayed = watched(loose).coming;
+    expect([strayed.warnTicks, strayed.walledTicks, strayed.heldTicks, strayed.knightOffTicks]).toEqual([ONCE, ONCE, NONE, ONCE]);
+    expect(strayed.knightOffMost).toBeCloseTo(APART);
+  });
+
+  it('at rest on a walled map it measures the view against the locked centre held at the map\'s edge: the held middle is no fault, the centre\'s own place past the hold is', () => {
+    const kept = locked(east(APART));
+    kept.field.bounds = WALLS;
+    const rest = watched(kept).rest;
+    expect([rest.ticks, rest.sideOffTicks, rest.cutTicks]).toEqual([ONCE, NONE, NONE]);
+    expect(rest.heldTicks).toBe(ONCE);
+    expect(rest.heldMost).toBeCloseTo(APART);
+
+    // The red control: the view on the centre itself, farther west than the hold lets it stand.
+    const past = locked(HERE);
+    past.field.bounds = WALLS;
+    const off = watched(past).rest;
+    expect([off.ticks, off.sideOffTicks]).toEqual([ONCE, ONCE]);
+    expect(off.sideOffMost).toBeCloseTo(APART);
+    expect(off.heldTicks).toBe(ONCE);
+  });
+
+  it('through a warning it measures the drawn ring against the knight: off him by a whole slide is no fault, farther is counted', () => {
+    const slide = slideMost(R);
+    const near = watched(warning(east(slide), HERE)).coming;
+    expect([near.warnTicks, near.drawnTicks, near.drawnFarTicks]).toEqual([ONCE, ONCE, NONE]);
+    expect(near.drawnOffMost).toBeCloseTo(slide);
+    expect(near.firstDrawnFar).toBe('');
+
+    // The red control: the drawn ring a glide's length farther from the knight than a whole slide.
+    const far = watched(warning(east(slide + GLIDE), HERE)).coming;
+    expect([far.drawnTicks, far.drawnFarTicks]).toEqual([ONCE, ONCE]);
+    expect(far.drawnOffMost).toBeCloseTo(slide + GLIDE);
+    expect(far.firstDrawnFar).not.toBe('');
+
+    // A fight that carries no shown spot (a lord's, addendum 048, rule 5) is not measured.
+    const bare = laid({ locked: false, ring: east(slide + GLIDE), view: HERE });
+    bare.rider.pos = { x: HERE.x, y: HERE.y };
+    const none = watched(bare).coming;
+    expect([none.warnTicks, none.drawnTicks, none.drawnFarTicks]).toEqual([ONCE, NONE, NONE]);
+  });
+
+  it('the ticks a gap takes are its whole glides and one more for the rest of it, none where there is no gap', () => {
+    const NO_ROUNDING = 0;
+    expect(dueTicks(NONE, R, NO_ROUNDING)).toBe(NONE);
+    expect(dueTicks(GAP, R, NO_ROUNDING)).toBe(STEPS);
+    expect(dueTicks(GLIDE / 2, R, NO_ROUNDING)).toBe(ONCE);
+    // A gap under the rounding handed in is none.
+    expect(dueTicks(GLIDE / 2, R, GLIDE)).toBe(NONE);
+  });
+
+  it('from the lock it measures the view\'s way to the locked centre: a glide\'s length a tick is no fault, a longer step is counted, and so is a step away', () => {
+    const from = east(GAP);
+    const way = [warning(from, HERE), locked(from, from)];
+    for (let n = STEPS - ONCE; n > NONE; n -= 1) way.push(locked(east(GAP - (STEPS - n) * GLIDE), from));
+    way.push(locked(HERE, from));
+    const glided = ridden(way);
+    expect([glided.coming.aimFastTicks, glided.coming.aimGrewTicks]).toEqual([NONE, NONE]);
+    expect([glided.coming.firstAimFast, glided.coming.firstAimGrew]).toEqual(['', '']);
+    expect(glided.coming.aimStepMost).toBeCloseTo(GLIDE);
+    expect([glided.coming.gapLocks, glided.coming.dueMost]).toEqual([ONCE, STEPS]);
+    expect(glided.coming.aimGapAtLock).toBeCloseTo(GAP);
+    // The lock's own tick and the glides before the last are the way; the tick the gap is spent on is the rest's first.
+    expect([glided.coming.wayTicks, glided.rest.ticks, glided.rest.sideOffTicks]).toEqual([LOCK_TICK + STEPS - ONCE, ONCE, NONE]);
+
+    // The red control: the view on the locked centre a tick after the lock, the whole way in one step.
+    const jumped = ridden([warning(from, HERE), locked(from, from), locked(HERE, from)]).coming;
+    expect([jumped.aimFastTicks, jumped.aimGrewTicks]).toEqual([ONCE, NONE]);
+    expect(jumped.aimStepMost).toBeCloseTo(GAP);
+    expect(jumped.firstAimFast).not.toBe('');
+
+    // The red control: the view a glide's length farther off the centre than on the lock's tick.
+    const away = ridden([warning(from, HERE), locked(from, from), locked(east(GAP + GLIDE), from)]).coming;
+    expect([away.aimFastTicks, away.aimGrewTicks]).toEqual([NONE, ONCE]);
+    expect(away.firstAimGrew).not.toBe('');
+  });
+
+  it('from the lock it measures the view\'s whole step in a tick, up and down as well: a way straight down of a glide\'s length a tick is no fault, the whole way in one step is counted though side to side nothing shows, and a tick the zoom moved in is not judged', () => {
+    const south = (far: number): Spot => ({ x: HERE.x, y: far });
+    const from = south(GAP);
+    const way = [warning(from, HERE), locked(from, from)];
+    for (let n = STEPS - ONCE; n > NONE; n -= 1) way.push(locked(south(GAP - (STEPS - n) * GLIDE), from));
+    way.push(locked(HERE, from));
+    const glided = ridden(way).coming;
+    expect([glided.moveFastTicks, glided.firstMoveFast, glided.moveUnjudged]).toEqual([NONE, '', NONE]);
+    expect(glided.moveMost).toBeCloseTo(GLIDE);
+    expect(glided.aimStepMost).toBeCloseTo(NONE);
+
+    // The red control: the view on the locked centre a tick after the lock, the whole way down in one step.
+    const jumped = ridden([warning(from, HERE), locked(from, from), locked(HERE, from)]).coming;
+    expect([jumped.moveFastTicks, jumped.aimFastTicks]).toEqual([ONCE, NONE]);
+    expect(jumped.moveMost).toBeCloseTo(GAP);
+    expect(jumped.firstMoveFast).not.toBe('');
+
+    // The same jump in a tick the zoom moved in: the hold and the strip move with the zoom, and the tick is counted apart.
+    const zoomed = locked(HERE, from);
+    zoomed.view = { ...zoomed.view, zoom: zoomed.view.zoom + zoomed.view.zoom };
+    const apart = ridden([warning(from, HERE), locked(from, from), zoomed]).coming;
+    expect([apart.moveFastTicks, apart.moveUnjudged]).toEqual([NONE, ONCE]);
+  });
+
+  it('the rest begins on the tick the gap is spent: a view off the centre is on its way before it and a fault of the rest from it', () => {
+    const off = east(GAP);
+    const before = warning(off, HERE);
+    // The lock's own tick and the ticks before the gap is spent: no tick of the rest.
+    const due = ridden([before, ...held(locked(off, off), LOCK_TICK + STEPS - ONCE)]);
+    expect([due.coming.wayTicks, due.rest.ticks, due.rest.sideOffTicks]).toEqual([LOCK_TICK + STEPS - ONCE, NONE, NONE]);
+
+    // One tick more: the rest's first, and the view still off the centre is counted in it.
+    const late = ridden([before, ...held(locked(off, off), LOCK_TICK + STEPS)]);
+    expect([late.coming.wayTicks, late.rest.ticks, late.rest.sideOffTicks, late.rest.cutTicks]).toEqual([LOCK_TICK + STEPS - ONCE, ONCE, ONCE, NONE]);
+    expect(late.rest.sideOffMost).toBeCloseTo(GAP);
+    expect(late.rest.firstSideOff).not.toBe('');
+
+    // The view on the centre by then: a tick of the rest with nothing off, and the ring whole by the view's spare room.
+    const rested = ridden([before, ...held(locked(off, off), LOCK_TICK + STEPS - ONCE), locked(HERE, off)]);
+    expect([rested.rest.ticks, rested.rest.sideOffTicks, rested.rest.cutTicks, rested.rest.lowerPastTicks]).toEqual([ONCE, NONE, NONE, ONCE]);
+    expect(rested.rest.slackLeast).toBeCloseTo(APART);
+    expect(rested.rest.belowMost).toBeCloseTo(APART);
+  });
+
+  it('a ring that locks on the knight has no gap to spend: its own tick is the rest\'s first', () => {
+    const facts = ridden([warning(HERE, HERE), locked(HERE), locked(HERE)]);
+    expect([facts.coming.gapLocks, facts.coming.dueMost, facts.coming.wayTicks, facts.rest.ticks]).toEqual([NONE, NONE, NONE, LOCK_TICK + ONCE]);
+    // The red control: the view off such a ring's centre on the lock's own tick is a fault of the rest.
+    const off = ridden([warning(HERE, HERE), locked(east(APART))]);
+    expect([off.rest.ticks, off.rest.sideOffTicks]).toEqual([ONCE, ONCE]);
+  });
+
+  it('at rest the ring measured is the locked wall, not the drawn ring: a view left on a drawn ring that still stands off the wall cuts the wall', () => {
+    const far = east(APART + APART);
+    const stuck = laid({ locked: true, ring: HERE, own: far, view: far });
+    stuck.rider.pos = { x: HERE.x, y: HERE.y };
+    const facts = ridden([warning(far, far), stuck]);
+    // The flat count, on the drawn ring, sees nothing cut; the rest's, on the wall, sees it cut by the spare room's length.
+    expect([facts.cutTicks, facts.rest.ticks, facts.rest.cutTicks]).toEqual([NONE, ONCE, ONCE]);
+    expect(facts.rest.slackLeast).toBeCloseTo(-APART);
+    expect(facts.rest.firstCut).not.toBe('');
+  });
+
+  it('a ring first seen locked on the knight has no way to go: its tick past the ease is the rest\'s', () => {
+    const facts = watched(locked(HERE));
+    expect([facts.rest.ticks, facts.coming.wayTicks]).toEqual([ONCE, NONE]);
+    expect([facts.coming.warnTicks, facts.coming.aimFastTicks, facts.coming.aimGrewTicks]).toEqual([NONE, NONE, NONE]);
   });
 });

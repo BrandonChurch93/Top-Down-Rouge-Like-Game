@@ -11,6 +11,7 @@ import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
 import type { BigClips, BigMoment, BigPose } from './big';
 import { bigMomentOf, bigPoseAt } from './big';
+import { hitPulseRgb } from './plan';
 import { layShape } from './shape';
 
 export interface BigBody {
@@ -45,7 +46,7 @@ export type Behind = (item: WorldItem, sink: WorldSink, pose: BigPose, scale: nu
  * `behind`, where given, lays what the body holds behind it.
  */
 export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned), behind?: Behind): WorldPainter {
-  const look = edgeAndShadow(), tint = reducedHitTint();
+  const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb();
   return (item: WorldItem, sink: WorldSink): void => {
     const at = moment(item), now = sink.now ?? 0;
     const asked = body.poseAt ? body.poseAt(at, now) : bigPoseAt(body.clips, at, now);
@@ -77,8 +78,9 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
       const rim = frames(`${body.part}/edge-${over.frame}`);
       if (rim) sink.picture(`${body.part}/edge-${over.frame}`, ox, oy, rim.wL * scale * item.facing, rim.hL * scale * tall, rot, WHITE, alpha, rim.ax, rim.ay);
     }
-    // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the white
-    // shape; under the player's `flashing` (sink.flashing) `reduced` the bodies' tint in its place, for the
+    // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the key's whole
+    // shape in the pulse's colour (./plan.ts, hitPulseRgb: the data's `HitFlash_rgb`, addendum 047, typed nowhere
+    // here); under the player's `flashing` (sink.flashing) `reduced` the bodies' tint in its place, for the
     // tint's own time from the hit where the moment gives the hit's tick, else for the flag's length; under
     // `off` nothing, whatever the flag says. The shape is the key's own, made at the draw where the sink has the
     // word (shape.ts, layShape; the contract's WorldSink.shapeOf): no second picture of the key is asked of the sheets.
@@ -86,8 +88,8 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
       const hit = hitLookOf(sink.flashing);
       const shown = hit === 'white' || (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks));
       if (shown) {
-        layShape(sink, frames, body.part, pose.frame, f, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], item.x, item.y, rot, hit === 'tint' ? tint.rgb : WHITE, hit === 'tint' ? alpha * tint.alpha : alpha);
-        if (over && top) layShape(sink, frames, body.part, over.frame, top, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], ox, oy, rot, hit === 'tint' ? tint.rgb : WHITE, hit === 'tint' ? alpha * tint.alpha : alpha);
+        layShape(sink, frames, body.part, pose.frame, f, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], item.x, item.y, rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
+        if (over && top) layShape(sink, frames, body.part, over.frame, top, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], ox, oy, rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
       }
     }
     // A stunned body tells the box of the key it stands in (src/world/bodies/ice.ts, noteBody), so that the

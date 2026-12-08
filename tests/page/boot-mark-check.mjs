@@ -184,8 +184,15 @@ for (const name of ['wide', 'ipad', 'phoneUpright', 'phoneSideways']) {
   //            three windows of a page whose fill moved rightly. A still is judged by its painted pixels, so the
   //            later moment is the first that can paint one more.)
   // The fill's every move is kept from the first moment on, for the measure of its longest stand.
+  // (The first moment waits for the mark itself while the page is still read: the built page names its script
+  //  in its head, above the mark, and a page that came in two parts answered the question between them, with
+  //  no mark to watch yet; the moves were then never kept and the row of the share said "0 shares from none% to
+  //  none%" of a page whose fill moved rightly. MEASURED, Dec 6, by 11:28 PM MT, on a built page sent in two
+  //  parts 600 ms apart: the question without the wait said yes after 211 ms with no mark read and kept no
+  //  move to the Title; with the wait it said yes after 645 ms with the mark read and kept 25. A page with no
+  //  mark at all still reaches the moment, once it is read whole.)
   const MOMENTS = [
-    ['page', () => { if (document.querySelector('script[type="module"]') === null) return false; const i = document.querySelector('#boot i'); if (i && !window.__bootFills) { window.__bootFills = [{ t: performance.now(), w: i.style.width }]; new MutationObserver(() => window.__bootFills.push({ t: performance.now(), w: i.style.width })).observe(i, { attributes: true, attributeFilter: ['style'] }); } return true; }],
+    ['page', () => { if (document.querySelector('script[type="module"]') === null) return false; const i = document.querySelector('#boot i'); if (i === null && document.readyState === 'loading') return false; if (i && !window.__bootFills) { window.__bootFills = [{ t: performance.now(), w: i.style.width }]; new MutationObserver(() => window.__bootFills.push({ t: performance.now(), w: i.style.width })).observe(i, { attributes: true, attributeFilter: ['style'] }); } return true; }],
     ['scripts', (own, files) => { const come = performance.getEntriesByType('resource').map((e) => e.name); return come.length > files && own.every((f) => come.some((c) => c.endsWith(`/${f}`))); }],
     ['a file', (_own, files, wide) => performance.getEntriesByType('resource').length > files && (document.querySelector('#boot i')?.getBoundingClientRect().width ?? 0) >= wide + 1],
   ];

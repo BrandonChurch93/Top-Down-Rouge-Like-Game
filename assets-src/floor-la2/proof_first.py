@@ -94,7 +94,8 @@ def bodies_on(size, pxl, at):
     for part, key, (dx, dy) in BODIES:
         man = json.load(open(os.path.join(ROOT, 'assets-src', part, 'part.json')))
         own = man['size']['px'] / man['size']['L']
-        for name in (key, f'edge-{key}'):
+        # a part whose edge is BAKED (part.json `edge`, since the landing of round T53) holds key and outline in one frame
+        for name in ((key,) if man.get('edge') == 'baked' else (key, f'edge-{key}')):
             f = next(f for f in man['frames'] if f['name'] == name)
             rigdraw._frames[f'{part}/{name}'] = (os.path.join(ROOT, 'assets-src', part, f['file']), f.get('anchor') or man['anchor'], own)
             rigdraw.layer(canvas, at, pxl, f'{part}/{name}', (dx, dy))
@@ -117,8 +118,9 @@ def edge_and_ground(tile_rgb):
     edge = []
     for part, key, _ in BODIES:
         man = json.load(open(os.path.join(ROOT, 'assets-src', part, 'part.json')))
-        f = next(f for f in man['frames'] if f['name'] == f'edge-{key}')
-        a = np.asarray(Image.open(os.path.join(ROOT, 'assets-src', part, f['file'])).convert('RGBA'))
+        if man.get('edge') == 'baked': file = next(f for f in man['frames'] if f['name'] == key)['of'][1]      # the outline alone, of which the frame is baked
+        else: file = next(f for f in man['frames'] if f['name'] == f'edge-{key}')['file']
+        a = np.asarray(Image.open(os.path.join(ROOT, 'assets-src', part, file)).convert('RGBA'))
         edge.append(a[a[..., 3] > 200][:, :3])
     e = lum(np.concatenate(edge))
     g = lum(np.asarray(tile_rgb).reshape(-1, 3))

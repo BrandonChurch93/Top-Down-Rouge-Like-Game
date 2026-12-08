@@ -9,7 +9,7 @@
 // Nothing is typed of the game: the windows are the config's, the moments are the files of src/ui/layouts/.
 // Not a test: the proof sheets of assets-src/ui-kit/proof/ are composed from these (proof_screens.py).
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { createServer } from 'vite';
 import { at, config, ROOT } from '../../../tools/lib.mjs';
 import { ensureBuilt, launch, openPage, pngBytes, serveDist } from '../../../tools/browser.mjs';
@@ -215,6 +215,15 @@ async function serveWhole() {
           res.setHeader('Content-Type', KINDS[from.slice(from.lastIndexOf('.'))] ?? 'application/octet-stream');
           res.end(readFileSync(at(from)));
         });
+      },
+      // (`--other`: a file of src/ that the other head's folder holds AND THIS TREE DOES NOT (a table the other head
+      // adds) is found by the name it would have in this tree, so that `load` below answers it.)
+      resolveId(source, importer) {
+        if (OTHER === null || !importer || !source.startsWith('.')) return null;
+        const file = join(dirname(importer.split('?')[0]), source);
+        const src = `${at('src')}/`;
+        if (!file.startsWith(src) || existsSync(file)) return null;
+        return existsSync(join(OTHER, 'src', file.slice(src.length))) ? file : null;
       },
       // (`--other`: a file of src/ that the other head's folder holds is read from there.)
       load(id) {

@@ -1,0 +1,411 @@
+{
+ "note": "Marks of THE WING CUT (assets-src/mount-destrier/wingcut.py, called by assets-src/rider/build-rig.py): the near wing of the Holy line's stage 2 (Wings of Light) as one frame a state and a horse key. Ruled by the lead on the second look (wing-edge-look.py, 9aa0714d), Dec 7, 2026, 12:28 AM MT: the dark line and the shade cut into the wing's pictures; at the gallop the wing lies down the forearm, one mark from the withers (CHANGED by his ruling of Dec 7, 3:18 AM MT on the look of the forelegs, foreleg-look.py, a6aaa26d: BACK, gallop and halt alike: `mirror` turns each piece left to right about its root and the marks of `gait` lay it back along the flank; `forelegs.below` are the elbow lines of that look, in the key's own pixels, against which the cut measures that no paint of the wing lies on the forelegs); the far wing dropped at stage 2; the beat a quarter, a half, a quarter of the cue's length. Every value here is a PICK of the painter, taken over from that look (wing-marks.json, wing-edge-marks.json) and told by eye on the cut's own grid (STATED); the plan's own names (`edge_dark_rgb`, `edge_dark_L`, `edge_dark_inside_L`, the cue's length) are read by name and are not here. CHANGED by his ruling of Dec 7, 2026, 4:25 AM MT on the look of the folded wing told from a saddle cloth (wing-cloth-look.py, c99875a6): `CUT ALL THREE`: `from` names the piece of the take a state is cut from where it is not its own (the folded wing is the half-open piece, drawn smaller by `share` and turned by `turnDeg`, so that its lower edge is feather tips apart and not one hem); `form.share` is taken down (PALE: the wing ends in no gold hem); `cast` is darker, wider and further under the wing (LINE), and CAPPED by `cast.floor` (his rule: `no darker than the darkest tone the horse already wears on his flank under the cloth`): the tone is MEASURED by the cut on the key `floor.key`, on the horse's own paint within `floor.underL` under the hem of the cloth behind the saddle (`floor.alongL` along the back from the withers), dark lines thinner than `floor.lineL` wiped, the `floor.share` lowest of it; `cloth` is how the cut tells the cloth's red and gold on a key (colour bounds, PICKS by eye) and `star` how it tells the star of the cloth behind the saddle (gold, `star.insideL` inside the cloth's rim, `star.alongL` along the back), so that the cut counts how much of the star each wing covers.",
+ "take": "original/t1_wing.png",
+ "mirror": true,
+ "takePxPerL": 950,
+ "pieces": [
+  "folded",
+  "opening",
+  "spread"
+ ],
+ "from": {
+  "folded": "opening"
+ },
+ "root": {
+  "folded": [
+   66,
+   385
+  ],
+  "opening": [
+   530,
+   386
+  ],
+  "spread": [
+   1032,
+   380
+  ]
+ },
+ "share": {
+  "folded": 0.8,
+  "opening": 1,
+  "spread": 0.85
+ },
+ "turnDeg": {
+  "folded": 4,
+  "opening": -4,
+  "spread": -7
+ },
+ "piecePadPx": 16,
+ "glowCutPx": 1.5,
+ "form": {
+  "share": 0.18,
+  "curve": 1.4,
+  "rgb": [
+   0.62,
+   0.47,
+   0.36
+  ]
+ },
+ "cast": {
+  "underL": [
+   0.02,
+   0.05
+  ],
+  "share": 0.9,
+  "softL": 0.02,
+  "floor": {
+   "key": "halt-1",
+   "underL": 0.05,
+   "alongL": [
+    0.1,
+    0.5
+   ],
+   "lineL": 0.02,
+   "share": 0.05
+  }
+ },
+ "gait": {
+  "halt": {
+   "fromWithersL": [
+    0.03,
+    0.164
+   ],
+   "turnDeg": -10
+  },
+  "gallop": {
+   "fromWithersL": [
+    -0.02,
+    0.17
+   ],
+   "turnDeg": -6
+  },
+  "rear": {
+   "as": "halt"
+  }
+ },
+ "nudgeL": {
+  "halt-2": [
+   -0.03,
+   0.06
+  ]
+ },
+ "head": {
+  "halfWideL": 0.1
+ },
+ "forelegs": {
+  "below": {
+   "gallop-1": [
+    [
+     186,
+     153
+    ],
+    [
+     168,
+     172
+    ],
+    [
+     170,
+     200
+    ],
+    [
+     210,
+     215
+    ],
+    [
+     315,
+     215
+    ],
+    [
+     315,
+     126
+    ],
+    [
+     262,
+     126
+    ],
+    [
+     234,
+     134
+    ]
+   ],
+   "gallop-2": [
+    [
+     178,
+     150
+    ],
+    [
+     160,
+     168
+    ],
+    [
+     160,
+     198
+    ],
+    [
+     200,
+     215
+    ],
+    [
+     300,
+     215
+    ],
+    [
+     300,
+     122
+    ],
+    [
+     266,
+     122
+    ],
+    [
+     241,
+     128
+    ]
+   ],
+   "gallop-3": [
+    [
+     276,
+     157
+    ],
+    [
+     320,
+     139
+    ],
+    [
+     346,
+     122
+    ],
+    [
+     452,
+     122
+    ],
+    [
+     452,
+     266
+    ],
+    [
+     276,
+     266
+    ]
+   ],
+   "gallop-4": [
+    [
+     238,
+     166
+    ],
+    [
+     288,
+     150
+    ],
+    [
+     326,
+     136
+    ],
+    [
+     416,
+     136
+    ],
+    [
+     416,
+     294
+    ],
+    [
+     238,
+     294
+    ]
+   ],
+   "gallop-5": [
+    [
+     176,
+     175
+    ],
+    [
+     215,
+     178
+    ],
+    [
+     264,
+     166
+    ],
+    [
+     300,
+     166
+    ],
+    [
+     300,
+     311
+    ],
+    [
+     120,
+     311
+    ],
+    [
+     140,
+     205
+    ]
+   ],
+   "gallop-6": [
+    [
+     176,
+     170
+    ],
+    [
+     160,
+     192
+    ],
+    [
+     160,
+     215
+    ],
+    [
+     205,
+     232
+    ],
+    [
+     300,
+     240
+    ],
+    [
+     300,
+     140
+    ],
+    [
+     264,
+     140
+    ],
+    [
+     246,
+     150
+    ]
+   ]
+  }
+ },
+ "canvasPadPx": 140,
+ "frameRoomPx": 2,
+ "game": {
+  "word": "holy",
+  "fromStage": 2,
+  "cue": "X023",
+  "beat": [
+   [
+    "opening",
+    0.25
+   ],
+   [
+    "spread",
+    0.5
+   ],
+   [
+    "opening",
+    0.25
+   ]
+  ],
+  "rest": "folded"
+ },
+ "proof": {
+  "note": "THE SHEET OF THE GAME'S OWN STILLS (wing-game.sh, wing-game-proof.py): a sheet's picks, no number of the game. `step`: the step of the ride the stills begin at (no foe on the field yet). `boxL`: the cut round him, in L from his place on the ground. `closeBoxL`: the cut of the enlarged row. `times`: how much the enlarged row is enlarged. `reachL`: no pixel may differ from the still without the wing further than this from his place. `windows`: the windows of the sheet, by their names in assets-src/rider/proof/closer-built.json. `sheetBoxL`: the cut of the sheet's true-size cells (tighter than `boxL`, so that ten stand in a row).",
+  "step": 2,
+  "boxL": [
+   -1.45,
+   -1.75,
+   1.55,
+   0.55
+  ],
+  "closeBoxL": [
+   -0.85,
+   -1.06,
+   0.55,
+   0.12
+  ],
+  "times": 3,
+  "reachL": 1.5,
+  "windows": [
+   "wide",
+   "ipad",
+   "phoneUpright",
+   "phoneSideways"
+  ],
+  "sheetBoxL": [
+   -1.15,
+   -1.45,
+   0.95,
+   0.35
+  ]
+ },
+ "farLook": {
+  "note": "A LOOK'S PICKS (wing-far-look.py), no number of the game: the wing laid BACK beside the far wing of stage 3, which is cut nowhere. `ways`: `forward`, the far wing where the second look laid it (the marks of wing-edge-marks.json, `far`, read by name); `back`, mirrored about its root and raised over the croup: where its root stands from the withers of rig.json in L, a gait, and its turn in degrees clockwise. `window`, `boxL`: the window and the cut round him, in L from his place. `keys`, `states`: what is laid. `times`: how much the sheet's enlarged cells are enlarged. `closeBoxL`, `closeCells`: the cut of the enlarged cells and which cells are enlarged.",
+  "ways": {
+   "forward": {
+    "asTheSecondLook": true
+   },
+   "back": {
+    "mirror": true,
+    "fromWithersL": {
+     "halt": [
+      -0.08,
+      0.02
+     ],
+     "gallop": [
+      -0.08,
+      0.03
+     ]
+    },
+    "turnDeg": {
+     "halt": 5,
+     "gallop": 0
+    }
+   }
+  },
+  "window": "wide",
+  "boxL": [
+   -1.3,
+   -1.6,
+   1.3,
+   0.45
+  ],
+  "keys": [
+   "halt-1",
+   "gallop-1"
+  ],
+  "states": [
+   "spread"
+  ],
+  "times": 3,
+  "closeBoxL": [
+   -0.85,
+   -1.3,
+   0.45,
+   0.05
+  ],
+  "closeCells": [
+   [
+    "halt-1",
+    "back"
+   ],
+   [
+    "gallop-1",
+    "back"
+   ]
+  ]
+ },
+ "cloth": {
+  "gold": {
+   "rMin": 150,
+   "gMin": 100,
+   "bMax": 215,
+   "rOverB": 40
+  },
+  "red": {
+   "rMin": 105,
+   "rOverG": 55,
+   "rOverB": 55,
+   "gMax": 140
+  },
+  "closePx": 3,
+  "openPx": 2
+ },
+ "star": {
+  "insideL": 0.045,
+  "alongL": 0.2
+ }
+}

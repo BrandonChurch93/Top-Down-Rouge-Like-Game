@@ -13,7 +13,7 @@
 // readings are taken from that one ride.
 import { describe, expect, it } from 'vitest';
 import * as simIndex from '../../src/sim/index';
-import { wholeOf } from '../../src/sim/contract/index';
+import { thingOf, wholeOf } from '../../src/sim/contract/index';
 import type { AnyShape, LevelId } from '../../src/sim/contract/index';
 import * as hudTop from '../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../src/ui/window-rule';
@@ -164,7 +164,8 @@ function rideFirstFight(seed: number): Fight {
         flown++;
       }
       if (h.phase === 'live') s.live = true;
-      s.reacted = mind.marks.get(h.id) ?? s.reacted;
+      // His draw is kept under the drawn thing (bots/policy.ts, see): a hazard that says no thing is its own.
+      s.reacted = mind.marks.get(thingOf(h)) ?? s.reacted;
     }
     const report = run.step(told === null ? inputs : [...inputs, told]);
     for (const h of state.hazards) {

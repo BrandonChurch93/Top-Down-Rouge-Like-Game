@@ -59,10 +59,11 @@ const TURN = Math.PI * 2;
 const near = (a: number, b: number, eps = 1e-9): boolean => Math.abs(a - b) <= eps;
 
 describe('the Rune Stones in the weapons\' register', () => {
-  it('has one line, named by the weapon\'s id of the data; the plan does not list it among the effects held down inside a danger mark (BALANCE-weapons.md l.1208)', () => {
+  it('has one line, named by the weapon\'s id of the data; the plan does not list it among the effects held down inside a danger mark (BALANCE-weapons.md l.1208), and the code\'s list holds it all the same, by a working pick of the lead (his ruling of Dec 7, 2026, 1:13 AM MT, on the sheet of row O1895: the same line opens "Enemy danger marks must stay readable over every weapon effect")', () => {
     expect(Object.keys(weapons)).toContain(STONE_LOOK);
     expect(weaponLines(book).filter((l) => l.look === STONE_LOOK).length).toBe(1);
-    expect(DIM_IN_MARK).not.toContain(STONE_LOOK);
+    expect(DIM_IN_MARK).toContain(STONE_LOOK);
+    expect(weaponLines(book).find((l) => l.look === STONE_LOOK)!.painter.dimInMark).toBe(true);
   });
 
   it('the part is cut for the stone\'s hit radius of the data, by the measured circle of the left stone\'s paint, and the pack makes both frames of it', () => {

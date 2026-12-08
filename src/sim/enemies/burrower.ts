@@ -3,8 +3,9 @@
 // Break (the elite, a second strip turned crosswise).
 // "If terrain blocks the strip, clip it before the tell" (l.467; l.478): a strip ends at a map's wall
 // (stripSpan), what hurts and what is painted both.
-// NOT BUILT: the dirt ripple of the trace (a picture);
-// "recheck visibility and route" of the second site (l.477: the way out rule, l.39, is not built).
+// "Recheck ... route" of the second site (l.477) asks Keep a way out (l.39; Host.room, hasRoom below).
+// NOT BUILT: the dirt ripple of the trace (a picture); the second site's "visibility" (l.477) beyond the
+// site's own test (open).
 import { CLOCKWISE, addHazard, clipWalls, firstHit } from '../contract/index';
 import type { AnyShape, Ctx, Enemy, JsonObject, Shape, State, Vec } from '../contract/index';
 import { cos, sin } from '../../core/math';

@@ -14,6 +14,7 @@ import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { laidBoxOf } from '../../../src/scenes/level/measure';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -86,7 +87,7 @@ describe('the health bar under the mount: its place, its length, and the two way
     expect(new Set(lengths.map((l) => l.toFixed(9))).size, 'one length at every health').toBe(1);
   }, TEST_MS);
 
-  it('under: listed before every enemy\'s body; over: after every enemy\'s body and health mark, and before the knight\'s own item', () => {
+  it('under: listed before every enemy\'s body; over: after every enemy\'s body and health mark, and right after the knight\'s own item (bar-over-knight.test.ts)', () => {
     const under = listed('under').items;
     const firstBody = under.findIndex(isBody);
     expect(firstBody).toBeGreaterThan(0);
@@ -95,10 +96,10 @@ describe('the health bar under the mount: its place, its length, and the two way
     const at = over.findIndex((it) => it.kind === 'health' && it.id === MOUNT_BAR_ID);
     let lastBody = -1;
     let knight = -1;
-    over.forEach((it, i) => { if (isBody(it)) lastBody = i; if (it.kind === 'rider') knight = i; });
+    over.forEach((it, i) => { if (isBody(it)) lastBody = i; if (isKnight(it)) knight = i; });
     expect(lastBody).toBeGreaterThan(0);
     expect(at).toBeGreaterThan(lastBody);
-    expect(at).toBeLessThan(knight);
+    expect(at).toBe(knight + 1);
     // Nothing else of the list moves for it.
     const bare = listed('none').items;
     for (const items of [under, over]) expect(items.filter((it) => !(it.kind === 'health' && it.id === MOUNT_BAR_ID))).toEqual(bare);

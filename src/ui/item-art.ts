@@ -2,7 +2,7 @@
 // name (pipeline/art/PACK.md, "The single pictures: the item icons (OWED O798)": "`public/assets/items/<id>.webp`,
 // the address a screen's layout names as `art/cache/<id>.webp` (the binding is the screens' own rev)"). The ids
 // are the data's own; no list of them is typed here.
-import { fusions, relics, weapons } from '../data/index';
+import { dataTable, dataTableIds, fusions, relics, weapons } from '../data/index';
 import type { HandCard } from '../sim/contract/index';
 import type { LayoutElement } from './layouts';
 
@@ -61,6 +61,46 @@ export function itemOf(picture: string): string | null {
   if (single(stem)) return stem;
   const id = stem.replace(CUT, '');
   return id !== stem && single(id) ? id : null;
+}
+
+/**
+ * The pictures of the mount's mutation stages: two single files a stage (public/assets/mutations/pack.json,
+ * `note`: "two a mutation stage (`<id>.webp` the stall's, `<id>_cue.webp` the cue's)"). The stages are the
+ * data's (the mutations' table, game-plan/BALANCE-build.md l.146 to l.163); a layout names a stage's picture as
+ * it names an item's, `art/cache/<id>.webp`.
+ */
+export const MUTATIONS_AT = 'assets/mutations/';
+/** The tail of the cue's file: the planning's cut of the stage's picture, made as a file of its own. */
+const CUE = '_cue';
+/** Every stage of every mutation line. */
+export const MUTATION_IDS: ReadonlySet<string> = new Set(dataTableIds('mutations').flatMap((line) => (dataTable('mutations').rows[line].stages ?? []).map((stage) => stage.id)));
+/** The address of a stage's whole picture (the Stable's stall). */
+export const stallAddress = (id: string): string => `${MUTATIONS_AT}${id}${KIND}`;
+/** The address of a stage's cue (the mount's cue on the card of a change). */
+export const cueAddress = (id: string): string => `${MUTATIONS_AT}${id}${CUE}${KIND}`;
+
+/** The stage a layout's picture names (any cut of it: `CUT`), or null where it names none. */
+export function mutationOf(picture: string): string | null {
+  if (!picture.startsWith(COMPOSED_AT) || !picture.endsWith(KIND)) return null;
+  const stem = picture.slice(COMPOSED_AT.length, picture.length - KIND.length);
+  if (MUTATION_IDS.has(stem)) return stem;
+  const id = stem.replace(CUT, '');
+  return id !== stem && MUTATION_IDS.has(id) ? id : null;
+}
+
+/**
+ * The address of the single picture an element shows whole in its box, or null where it shows none. An item's
+ * picture is its one file; NOT BUILT: a `crop` of an item's picture (two places of the carried layouts) is
+ * counted in the pixels of the planning's own file, which the site does not hold, so such a place tells none. A
+ * stage of the mount's mutations is its stall's file where the layout shows it whole and its cue's where the
+ * layout cuts the cue out of it: the cue's file IS that cut, made as a file of its own, so it is shown whole.
+ */
+export function artAddress(el: { picture?: string; crop?: unknown }): string | null {
+  if (el.picture === undefined) return null;
+  const id = el.crop === undefined ? itemOf(el.picture) : null;
+  if (id !== null) return itemAddress(id);
+  const stage = mutationOf(el.picture);
+  return stage === null ? null : el.crop === undefined ? stallAddress(stage) : cueAddress(stage);
 }
 
 /** The picture a layout names for an item. */

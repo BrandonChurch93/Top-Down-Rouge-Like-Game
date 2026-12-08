@@ -1,0 +1,15 @@
+diff --git a/src/world/effects/greatsword.ts b/src/world/effects/greatsword.ts
+index a54c2994b..fdc9b8243 100644
+--- a/src/world/effects/greatsword.ts
++++ b/src/world/effects/greatsword.ts
+@@ -110,7 +110,9 @@ export function greatswordCut(book: FrameBook, settings: SettingsOf, arcsDeg: re
+     const half = (arc * DEG) / 2;
+     const rot = round ? item.angle + sense * (swept >= 1 ? t * TURN - half : half) : item.angle;
+     const light = alpha > 1 ? 1 : alpha;
+-    sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, tint, light * shares.body, f.ax, f.ay, false);
++    // TRIAL (committed nowhere): an offer beyond the order, the COLOUR changes: where the light is not laid the wings' paint whole (the ground layer's cap holds it) in a deeper gold, one under reduced and one under off, for a sheet
++    const deep = shares === SWING ? tint : sink.flashing === 'reduced' ? 0xf2b632 : sink.flashing === 'off' ? 0xd9980f : tint;
++    sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, deep, light * (deep === tint ? shares.body : 1), f.ax, f.ay, false);
+     // the light, added: a bright strike flare by the plan, not laid under `flashing` reduced or off (flare.ts); the paint above is laid whole under every word
+     if (flareLaid(sink)) sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, tint, light * shares.glow, f.ax, f.ay, true);
+   };

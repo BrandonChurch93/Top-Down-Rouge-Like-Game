@@ -11,9 +11,9 @@ import type { BarKind, BarRule } from './bar-view';
 import type { LevelFacts, RiderName } from './plan';
 import { playRun } from './play';
 import type { RunRecord, SimLike } from './play';
-import { RIDER_NOTE, makeMind } from './policy';
+import { RIDER_NOTE, RIDES_WITH, makeMind } from './policy';
 import { riderStart } from './riders';
-import { holdsElites, printTable, show, withoutElites } from './table';
+import { harmNotes, holdsElites, printTable, show, withoutElites } from './table';
 import type { RiderRuns, TableInput } from './table';
 
 /** The folder of the replay files: under out/work/, which git ignores. */
@@ -435,7 +435,7 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit: 
         }
         try {
           const run: SimLike = createSim(structuredClone(start), seed, CAP_ROW, sim.buildModules(), { data, buildCommit });
-          const mind = makeMind({ data, seed, score, recipes, modelWay, lord: level.lord });
+          const mind = makeMind({ ...RIDES_WITH, data, seed, score, recipes, modelWay, lord: level.lord });
           const tell = barView.teller();
           record = playRun(run, mind, { data, aliveAtS, tell });
           records.push(record);
@@ -472,7 +472,8 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit: 
   const sameNote = same.length === 0 ? '' : ` The start of ${same.join(' and of ')} equals that of a rider played before it (on a new save the expected rider holds no rank, as the model's own cell reads): its rows are of the same runs, played once.`;
   const viewNote = `The window: ${show(view.w)} by ${show(view.h)} L (the ${WINDOW_NAME} window of ${SHOWCASE_FILE}), its top HUD strip ${show(share * 100, '%')} of the height (${strip.from}; the plan's share is ${show(hud.value * 100, '%')}, ${hud.file} l.${hud.line}), so hudTop ${show(view.hudTop ?? 0)} L in the start.`;
   const unlocked = unlockNote(args.unlock);
-  const note = `${unlocked ? `${unlocked}\n\n` : ''}${RIDER_NOTE}\n\n${viewNote}\n\n${PENDING_NOTE}\n\n` + (standIns.length === 0
+  const harm = harmNotes([{ id: args.level, fights: data.level(args.level).fights }]).join('\n\n');
+  const note = `${unlocked ? `${unlocked}\n\n` : ''}${RIDER_NOTE}\n\n${harm}\n\n${viewNote}\n\n${PENDING_NOTE}\n\n` + (standIns.length === 0
     ? `The rules under the riders: every module of src/sim/ is the real one.${rules ? ` ${rules}` : ''}${sameNote}`
     : `STAND-IN RULES: ${standIns.length} of the ${sim.MODULE_NAMES.length} modules of src/sim/ are the contract's stubs in this build (${standIns.join(', ')}). The riders' readings below are of those stand-ins, not of the game, and no row of them says anything of the balance.`);
   const input: TableInput = {

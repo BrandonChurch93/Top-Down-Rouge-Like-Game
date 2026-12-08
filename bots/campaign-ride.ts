@@ -12,7 +12,7 @@
 // model's campaign row, which every level has. No lever is named here and no number of the plan moves by it.
 // No clock of the machine is read here; the command reads the wall time outside.
 import { levelId } from '../src/sim/contract/index';
-import type { LevelId, RunStart, SimData, ViewSize } from '../src/sim/contract/index';
+import type { LevelId, RunStart, SimData, State, ViewSize } from '../src/sim/contract/index';
 import { barViewOf } from './bar-view';
 import type { Teller } from './bar-view';
 import { CAP_ROW, GATE_SEEDS, REPLAY_FOLDER, levelFactsOf, startWindow, weaponIdsByName } from './command';
@@ -22,16 +22,28 @@ import type { CampaignRule, CardScore, Cited, LevelFacts, ModelCampaign, TargetR
 import { readTargetsMore } from './bands';
 import { playRun } from './play';
 import type { SimLike } from './play';
-import { makeMind } from './policy';
+import { RIDES_WITH, makeMind } from './policy';
 import { campaign, ownsRevive, ranksBought, riderStart } from './riders';
 import type { Campaign, CampaignRide } from './riders';
 import { median, rateInterval, readLr93 } from './stats';
-import { show } from './table';
+import { harmNotes, show } from './table';
 
 /** Where the campaign's record and the shares of an attempt are written: under out/, never committed. */
 export const CAMPAIGN_FOLDER = `${REPLAY_FOLDER}/campaign`;
 export const CAMPAIGN_RECORD = `${CAMPAIGN_FOLDER}/campaign.json`;
-export const CAMPAIGN_USAGE = 'Usage: node bots/campaign.mjs [--land N] [--to LA1.4] [--seeds N] [--jobs N] [--out FILE]';
+export const CAMPAIGN_USAGE = 'Usage: node bots/campaign.mjs [--land N] [--to LA1.4] [--seeds N] [--jobs N] [--out FILE] [--keep YYYY-MM-DD]';
+/** The folder of the records that are kept in the repo (the lead's ruling of Dec 7, 2026, 1:23 AM MT): records, not fixtures; no test and no code reads one. */
+export const KEPT_FOLDER = 'bots/records';
+/** How many letters of a hash a name or a head prints (git's own short form of a commit in this repo's tables). */
+const SHORT = 8;
+/**
+ * The name of a campaign's record kept in the repo: the land, the first letters of the data set (as many as
+ * the tables' heads print of a commit) and the day, which is a word of the command and is never read from the
+ * machine.
+ */
+export function keptRecordOf(land: number, dataHash: string, day: string): string {
+  return `${KEPT_FOLDER}/campaign-la${land}-${dataHash.slice(0, SHORT)}-${day}.json`;
+}
 
 /** One attempt asked of a command that plays a share of its rides (the command starts such commands itself). */
 export interface AttemptAsk {
@@ -50,6 +62,8 @@ export interface CampaignArgs {
   seeds: number;
   out: string | null;
   jobs: number | null;
+  /** `--keep YYYY-MM-DD`: the record is written under bots/records/ as well, by the name of keptRecordOf with this day; null: under out/ alone. */
+  keep: string | null;
   /** `--play LEVEL --attempt K --banked G [--rode-before] --part I/N`: one share of one attempt, to a file. */
   play: AttemptAsk | null;
   part: { index: number; of: number } | null;
@@ -59,7 +73,7 @@ export function parseCampaignArgs(argv: readonly string[]): CampaignArgs {
   // PICK (the plan names no count of seeds for a ride of the riders; the model's campaign rides 40 an attempt,
   // balance_model.py, `def campaign`): an attempt rides the gate's count (bots/command.ts, GATE_SEEDS) unless
   // --seeds names another; the table's head says the count. To undo: the default here.
-  const args: CampaignArgs = { land: null, to: null, seeds: GATE_SEEDS, out: null, jobs: null, play: null, part: null };
+  const args: CampaignArgs = { land: null, to: null, seeds: GATE_SEEDS, out: null, jobs: null, keep: null, play: null, part: null };
   let attempt: number | null = null;
   let banked: number | null = null;
   let rodeBefore = false;
@@ -86,6 +100,11 @@ export function parseCampaignArgs(argv: readonly string[]): CampaignArgs {
     else if (word === '--seeds') args.seeds = whole(1);
     else if (word === '--jobs') args.jobs = whole(1);
     else if (word === '--out') args.out = value();
+    else if (word === '--keep') {
+      const v = value();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new Error(`--keep takes a day such as 2026-12-07, not "${v}". ${CAMPAIGN_USAGE}`);
+      args.keep = v;
+    }
     else if (word === '--play') level = levelWord();
     else if (word === '--attempt') attempt = whole(0);
     else if (word === '--banked') {
@@ -185,6 +204,16 @@ export interface AttemptRide extends CampaignRide {
   fights: FightSight[];
 }
 
+/**
+ * Says of each fight that began since he last said so what he holds now: that is what he came to it with. A
+ * fight is said once, and what he gains after it began is not written back into its sight. A ride that falls
+ * before the first fight says none (tests/bots/campaign.test.ts tests what a sight holds on a laid state, so
+ * that no test holds as a figure that one live ride comes to a fight).
+ */
+export function sightFights(fights: FightSight[], state: Pick<State, 'stats' | 'xp' | 'build'>): void {
+  while (fights.length < state.stats.bossStartTicks.length) fights.push({ level: state.xp.level, kills: state.stats.kills, weapons: state.build.weapons.map((w) => ({ item: w.item, rank: w.rank })) });
+}
+
 /** The start of the expected rider on a level with this much banked, under a view the caller took at the app's door. */
 function startUnder(setup: CampaignSetup, level: LevelId, banked: number, rodeBefore: boolean, view: ViewSize): RunStart {
   return riderStart('expected', { level, view, modelWay: false, data: setup.data, banked, buyOrder: setup.order.value, rodeBefore });
@@ -214,7 +243,7 @@ export function playAttempt(setup: CampaignSetup, ask: AttemptAsk, part: { index
     if (part !== null && i % part.of !== part.index) return;
     try {
       const run: SimLike = setup.sim.createSim!(structuredClone(start), seed, CAP_ROW, setup.sim.buildModules(), { data: setup.data, buildCommit: setup.buildCommit });
-      const mind = makeMind({ data: setup.data, seed, score: setup.score, recipes: setup.recipes, modelWay: false, lord });
+      const mind = makeMind({ ...RIDES_WITH, data: setup.data, seed, score: setup.score, recipes: setup.recipes, modelWay: false, lord });
       const tell = teller();
       const fights: FightSight[] = [];
       const record = playRun(run, mind, {
@@ -222,7 +251,7 @@ export function playAttempt(setup: CampaignSetup, ask: AttemptAsk, part: { index
         aliveAtS: [],
         tell: (state) => {
           // A fight began since the last step: what he holds now is what he came to it with.
-          while (fights.length < state.stats.bossStartTicks.length) fights.push({ level: state.xp.level, kills: state.stats.kills, weapons: state.build.weapons.map((w) => ({ item: w.item, rank: w.rank })) });
+          sightFights(fights, state);
           return tell(state);
         },
       });
@@ -296,6 +325,7 @@ export function campaignText(setup: CampaignSetup, result: CampaignResult, rules
     '',
     `Data set ${data.hash}, build ${setup.buildCommit}. ${rules}`,
     '',
+    ...harmNotes(setup.levels.map((id) => ({ id, fights: data.level(id).fights }))).flatMap((line) => [line, '']),
     `The model's campaign row of the land, the corrected copy (${model.file} l.${model.line}, ${model.value.seeds} seeds an attempt): ${model.value.ranksOnArrival} ranks on arrival, ${show(model.value.goldByLandEnd)} gold banked by the land's end; the plan's file (${plan.file} l.${plan.line}): ${plan.value.ranksOnArrival} ranks, ${show(plan.value.goldByLandEnd)} gold. The word of a row is LR93's, by the share itself; the 95% interval beside a share says how much ${setup.args.seeds} rides can show. No lever is named here.`,
     '',
     bar(['Level', 'Gold banked on arrival', 'Ranks on arrival', 'Revive', 'First attempt: clears', "The model's first attempt, corrected copy", "The plan's line, expected rider", 'Word', 'Attempts ridden', 'Share still stuck', 'At each fight of the first attempt: level, weapons held, kills (medians of the rides that came to it)']),

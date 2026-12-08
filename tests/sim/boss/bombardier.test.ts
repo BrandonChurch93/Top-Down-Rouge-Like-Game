@@ -140,13 +140,34 @@ function stage(f: F, body: Vec, rider: Vec): void {
   rideTo(f, rider);
 }
 
-/** Play on, the rider in the middle, to the last tick before the loop's place `step` begins (its attack would start on the next). */
+/** The Powder Ring's place in the loop of either form (l.366, l.406): read off the loop's own order. */
+const RING_AT = (['lob', 'roll', 'ring', 'barrel'] as BombardierAttack[]).indexOf('ring');
+/**
+ * THE WALK IN (the row O1807; the lead's ruling of Dec 6, 2026, 4:52 PM MT; bombardier.ts, `walksIn`): with
+ * the ring locked, before a Powder Ring's tell it walks toward the ring's middle until it stands no farther
+ * from it than the ring's radius less the card's length to its kegs. How far outside that place it stands,
+ * in L: nought or less where it tells from where it stands. The whole of it is held in
+ * bombardier-ring-wall.test.ts; here the tests that come to a Powder Ring count with it.
+ */
+const outOfReach = (f: F): number => (f.fight.ring!.locked ? far(f.body.pos, middle(f)) - (f.fight.ring!.r - f.kit.ring.awayL) : 0);
+/** The ticks of that walk from where it stands, a whole stride of Walk a tick: the test's own reckoning. */
+const walkInTicks = (f: F): number => Math.max(0, Math.ceil(outOfReach(f) / (walk(f) / f.data.stepHz)));
+/** True before a tick in which it walks in: the rest before the Powder Ring, its own time over, too far out. */
+const walksInNext = (f: F): boolean => {
+  const o = own(f);
+  return o.phase === 'rest' && o.step === RING_AT - 1 && f.state.clock.tick + 1 >= o.until && outOfReach(f) > 0;
+};
+
+/**
+ * Play on, the rider in the middle, to the last tick before the loop's place `step` begins (its attack would
+ * start on the next). Before the Powder Ring's place that is the last tick of the walk in, where it walks.
+ */
 function before(f: F, step: number, loop = 0): void {
   until(f, () => {
     const o = own(f);
     if (o.loop === loop) {
       if (step === 0 && o.phase === 'start') return true;
-      if (o.phase === 'rest' && o.step === step - 1 && f.state.clock.tick + 1 >= o.until) return true;
+      if (o.phase === 'rest' && o.step === step - 1 && f.state.clock.tick + 1 >= o.until && !(step === RING_AT && walksInNext(f))) return true;
     }
     if (step === 0 && o.loop === loop - 1 && o.phase === 'opening' && f.state.clock.tick + 1 >= o.until) return true;
     park(f);
@@ -210,6 +231,10 @@ describe('the Bombardier\'s loop (l.366)', () => {
   it('plain: Keg Lob, rest, Fuse Roll, rest, Powder Ring, opening; the first loop\'s tells are longer by the extra, its wind-up is not', () => {
     const f = fixture();
     const t = (s: number) => f.ctx.ticks(s);
+    // It stands by the wall, as the frame lays it, and this kit rides nowhere: before its first Powder Ring it
+    // walks in (O1807), and the rest before the ring is longer by the walk.
+    const walkIn = walkInTicks(f);
+    expect(walkIn).toBeGreaterThan(0);
     const log = phaseLog(f, () => {
       park(f);
       return own(f).loop >= 1;
@@ -227,13 +252,16 @@ describe('the Bombardier\'s loop (l.366)', () => {
       // The keg rolls its lane at Run and bursts at the end, one tick.
       { phase: 'strike', attack: 'roll', loop: 0, ticks: travel + 1 },
       { phase: 'recovery', attack: 'roll', loop: 0, ticks: t(kitCardDurationS('Bo2', 'Recovery')) },
-      { phase: 'rest', attack: '', loop: 0, ticks: restTicks(f) },
+      // The land's rest, and the walk in going on in it (O1807).
+      { phase: 'rest', attack: '', loop: 0, ticks: restTicks(f) + walkIn },
       { phase: 'tell', attack: 'ring', loop: 0, ticks: t(n(f, 'bombardier.ring.tell_s') + extra(f)) },
       { phase: 'strike', attack: 'ring', loop: 0, ticks: strikeTicks(f, kitCardDurationS('Bo3', 'Strike')) },
       // "Recovery: straight into the opening" (l.400).
       { phase: 'opening', attack: '', loop: 0, ticks: t(n(f, 'boss_opening_s')) },
     ]);
     expect(own(f).blasted).toBe(0);
+    // It stands where it walked to: the second loop's rests are the land's own, each one.
+    expect(walkInTicks(f)).toBe(0);
     // From the second loop its tells are plain.
     const second = phaseLog(f, () => {
       park(f);
@@ -245,6 +273,7 @@ describe('the Bombardier\'s loop (l.366)', () => {
       { phase: 'tell', attack: 'roll', loop: 1, ticks: t(n(f, 'bombardier.roll.tell_s')) },
       { phase: 'tell', attack: 'ring', loop: 1, ticks: t(n(f, 'bombardier.ring.tell_s')) },
     ]);
+    expect(second.filter((l) => l.phase === 'rest').map((l) => l.ticks)).toEqual([restTicks(f), restTicks(f)]);
   });
 
   it('the stronger form: the Great Barrel after the Powder Ring and a rest, before the opening (l.406)', () => {
@@ -298,11 +327,16 @@ describe('the Bombardier\'s loop (l.366)', () => {
     tick(f);
     expect(own(f).loop).toBe(1);
     expect(f.calls.helpers).toHaveLength(cap);
-    // One has died: the next loop calls one, and no more than the cap stand.
+    // One has died: the next loop calls one for each that died, and no more than the cap stand. (Since the
+    // walk in, O1807, it stands nearer the ring's middle after its first Powder Ring, and the Fuse Roll of
+    // this loop, bowled from there at a rider in the middle, bursts by the far wall, where a helper stands:
+    // the dead are counted on the last tick before the loop, the one this test takes among them.)
     helpersOf(f)[0]!.gone = true;
     before(f, 0, 2);
+    const dead = cap - helpersOf(f).length;
+    expect(dead).toBeGreaterThanOrEqual(1);
     tick(f);
-    expect(f.calls.helpers).toHaveLength(cap + 1);
+    expect(f.calls.helpers).toHaveLength(cap + dead);
     expect(helpersOf(f)).toHaveLength(cap);
   });
 });
@@ -1197,14 +1231,35 @@ describe('"Its blasts hurt its own side" (l.362)', () => {
 describe('how it moves (l.362)', () => {
   it('stands through its rests where its kit holds none of the lengths of its ride, and inside the ring wall always', () => {
     const f = fixture();
-    const stood = { ...f.body.pos };
+    // By the wall, as the frame lays it, it stands through every rest but the walk in before its Powder Ring
+    // (O1807; bombardier-ring-wall.test.ts): on a tick of that walk it comes a stride nearer the ring's
+    // middle, and on every other tick of the loop it stands where it stood.
+    let stood = { ...f.body.pos };
+    let walkedIn = 0;
     until(f, () => {
       // The rider rides at it, nearer each rest.
       if (own(f).phase === 'rest') rideTo(f, at(f.body.pos, bearing(f.body.pos, middle(f)), 1));
       else park(f);
+      if (far(f.body.pos, stood) > 0) {
+        expect(own(f)).toMatchObject({ phase: 'rest', step: RING_AT - 1 });
+        expect(f.state.clock.tick).toBeGreaterThanOrEqual(own(f).until);
+        expect(far(f.body.pos, stood)).toBeCloseTo(walk(f) / f.data.stepHz, 9);
+        near(f.body.pos, at(stood, bearing(stood, middle(f)), far(f.body.pos, stood)));
+        walkedIn += 1;
+        stood = { ...f.body.pos };
+      }
       expect(f.body.pos).toEqual(stood);
+      expect(far(f.body.pos, middle(f))).toBeLessThanOrEqual(f.fight.ring!.r - f.body.radius + NEAR / 1000);
       return own(f).loop >= 1;
     }, 'a loop');
+    expect(walkedIn).toBeGreaterThan(0);
+    // Where it stands near enough it walks nowhere: a loop more, and it has not moved.
+    until(f, () => {
+      if (own(f).phase === 'rest') rideTo(f, at(f.body.pos, bearing(f.body.pos, middle(f)), 1));
+      else park(f);
+      expect(f.body.pos).toEqual(stood);
+      return own(f).loop >= 2;
+    }, 'a loop more');
   });
 
   it('"keeps 3 to 4 L away at Walk": farther than the band\'s far end it walks in at the rider in its rests, no nearer than that end; there it stands; it walks in no other phase', () => {
@@ -1214,15 +1269,24 @@ describe('how it moves (l.362)', () => {
     // The case: the rider in the ring's middle, the Bombardier by the wall, farther from him than the far end.
     expect(far(f.body.pos, middle(f))).toBeGreaterThan(to);
     let walked = 0;
+    // The strides of the walk in before a Powder Ring (O1807; bombardier-ring-wall.test.ts): not the band's.
+    let drawnIn = 0;
     const play = (stop: () => boolean, what: string): void => {
       until(f, () => {
         if (stop()) return true;
         park(f);
         const was = { ...f.body.pos };
         const before = far(was, middle(f));
+        const drawn = walksInNext(f);
         tick(f);
         const moved = far(f.body.pos, was);
-        if (own(f).phase === 'rest') {
+        if (drawn) {
+          // The walk in: a whole stride of Walk at the ring's middle, where the rider stands.
+          expect(own(f).phase).toBe('rest');
+          expect(moved).toBeCloseTo(stride, 9);
+          near(f.body.pos, at(was, bearing(was, middle(f)), moved));
+          drawnIn += 1;
+        } else if (own(f).phase === 'rest') {
           // One stride of Walk at the rider, or what is left to the far end.
           expect(moved).toBeCloseTo(Math.max(0, Math.min(stride, before - to)), 9);
           if (moved > 0) {
@@ -1236,11 +1300,29 @@ describe('how it moves (l.362)', () => {
     play(() => far(f.body.pos, middle(f)) <= to + NEAR / 1000, 'the far end of the band');
     expect(walked).toBeGreaterThan(0);
     expect(far(f.body.pos, middle(f))).toBeCloseTo(to, 9);
-    // Inside the band it stands: a whole loop more, and it has not moved.
-    const stood = { ...f.body.pos };
+    expect(drawnIn).toBe(0);
+    // Inside the band it stands, but for the walk in before its Powder Ring where the band's far end lies
+    // farther out than the plus may be told from: to the end of this loop it moves by that walk alone.
     const loop = own(f).loop;
+    const strides = walked;
+    const wantIn = walkInTicks(f);
+    const whence = far(f.body.pos, middle(f));
+    play(() => own(f).loop > loop, 'the loop\'s end');
+    expect(walked).toBe(strides);
+    // (`play` looks at every second tick, so it sees a part of the walk's strides; the whole walk is told by
+    // where it stands: so many whole strides nearer, and less than a stride nearer than it had to come.)
+    expect(drawnIn).toBeGreaterThan(0);
+    expect(drawnIn).toBeLessThanOrEqual(wantIn);
+    expect(far(f.body.pos, middle(f))).toBeCloseTo(whence - wantIn * stride, 9);
+    expect(outOfReach(f)).toBeLessThanOrEqual(0);
+    expect(outOfReach(f)).toBeGreaterThan(-stride);
+    // A whole loop more, and it has not moved: it stands in the band and near enough for the plus.
+    const stood = { ...f.body.pos };
+    const drew = drawnIn;
+    expect(far(stood, middle(f))).toBeGreaterThanOrEqual(from);
     play(() => own(f).loop > loop + 1, 'a loop more');
     near(f.body.pos, stood);
+    expect(drawnIn).toBe(drew);
   });
 
   it('nearer than the band\'s near end and outside the nearer length it backs off at Walk, straight from the rider, no farther than that end', () => {

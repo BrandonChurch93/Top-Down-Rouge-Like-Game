@@ -11,14 +11,17 @@ import { describe, expect, it } from 'vitest';
 import * as simIndex from '../../src/sim/index';
 import { levelId } from '../../src/sim/contract/index';
 import type { LevelId } from '../../src/sim/contract/index';
-import { CAMPAIGN_USAGE, attemptSeeds, attemptStart, campaignSetup, campaignText, clearRowOf, ofLandMean, parseCampaignArgs, playAttempt, rideCampaign, shareWords } from '../../bots/campaign-ride';
+import { CAMPAIGN_USAGE, KEPT_FOLDER, attemptSeeds, attemptStart, campaignSetup, campaignText, clearRowOf, keptRecordOf, ofLandMean, parseCampaignArgs, playAttempt, rideCampaign, shareWords } from '../../bots/campaign-ride';
 import type { AttemptAsk, AttemptRide, CampaignArgs } from '../../bots/campaign-ride';
+import { sightFights } from '../../bots/campaign-ride';
+import type { FightSight } from '../../bots/campaign-ride';
+import { makeFixture } from '../../src/sim/contract/index';
 import { GATE_SEEDS, levelFactsOf } from '../../bots/command';
 import type { CommandIo, SimApi } from '../../bots/command';
 import { CORRECTED_OUTPUT_FILE, MODEL_OUTPUT_FILE, modelLevelColumn, readBuyOrder, readCampaignRule, readModelCampaign, readModelSeeds } from '../../bots/plan';
 import { expectedRanks, ownsRevive, rankPrice } from '../../bots/riders';
 import { rateInterval, readLr93 } from '../../bots/stats';
-import { show } from '../../bots/table';
+import { harmNotes, show } from '../../bots/table';
 import { appRule } from './doubles';
 import { balanceText, correctedOutputText, data, modelOutputText, modelText, read } from './files';
 import { LOOP_MS, PACK_MS } from './limits';
@@ -45,7 +48,20 @@ const rowOf = (text: string, level: LevelId): string => text.split('\n').find((l
 
 describe('the words of the campaign command', () => {
   it('rides the first land with the gate\'s count of seeds when no word is given', () => {
-    expect(parseCampaignArgs([])).toMatchObject({ land: null, to: null, seeds: GATE_SEEDS, out: null, jobs: null, play: null, part: null });
+    expect(parseCampaignArgs([])).toMatchObject({ land: null, to: null, seeds: GATE_SEEDS, out: null, jobs: null, keep: null, play: null, part: null });
+  }, PACK_MS);
+
+  it('keeps the record under bots/records/ only when a day is named, by the land, the data set and that day', () => {
+    const day = '2026-12-07';
+    expect(parseCampaignArgs(['--keep', day]).keep).toBe(day);
+    expect(() => parseCampaignArgs(['--keep', 'today'])).toThrow(/--keep takes a day/);
+    const name = keptRecordOf(setupOf().land, data.hash, day);
+    expect(name.startsWith(`${KEPT_FOLDER}/campaign-la${setupOf().land}-`)).toBe(true);
+    expect(name.endsWith(`-${day}.json`)).toBe(true);
+    const dataWord = name.slice(`${KEPT_FOLDER}/campaign-la${setupOf().land}-`.length, -`-${day}.json`.length);
+    expect(dataWord.length).toBeGreaterThan(0);
+    expect(data.hash.startsWith(dataWord)).toBe(true);
+    expect(name).toBe(name.toLowerCase());
   }, PACK_MS);
 
   it('refuses a word it does not know, and a share of an attempt named by halves', () => {
@@ -112,6 +128,10 @@ describe('the table of a campaign', () => {
     expect(asked[0]).toEqual({ level: LEVELS[0], attempt: 0, banked: 0, rodeBefore: false });
     expect(asked.slice(1).every((a) => a.rodeBefore)).toBe(true);
     const text = campaignText(setup, result, '');
+    // The table counts deaths: it says what its rider is blind to, and the harm of his steering in each fight of the land that holds it (bots/table.ts, harmNotes).
+    const notes = harmNotes(LEVELS.map((id) => ({ id, fights: data.level(id).fights })));
+    expect(notes.length).toBeGreaterThan(1);
+    for (const line of notes) expect(text.split('\n')).toContain(line);
     const corrected = readModelCampaign(correctedOutputText, CORRECTED_OUTPUT_FILE, land.number).value;
     const plan = readModelCampaign(modelOutputText, MODEL_OUTPUT_FILE, land.number).value;
     LEVELS.forEach((id, i) => {
@@ -190,6 +210,31 @@ describe('an attempt of the campaign through the real loop', () => {
     expect(attemptStart(setup, LEVELS[0]!, 0, false).start.firstRun).toBe(true);
   }, PACK_MS);
 
+  it('says of each fight begun since he last said so what he holds now, once', () => {
+    // A laid state, so that what a sight holds is tested whether or not a live ride comes to a fight.
+    const state = makeFixture({}).state;
+    // The laid state holds no weapon until the weapons module lays his starter: it is laid here, at a rank the state itself holds (a sight copies the rank; which rank is no matter).
+    state.build.weapons.push({ item: state.meta.start.loadout.starter, rank: state.xp.level, form: 'base', since: state.clock.tick, own: {} });
+    const held = () => ({ level: state.xp.level, kills: state.stats.kills, weapons: state.build.weapons.map((w) => ({ item: w.item, rank: w.rank })) });
+    const sights: FightSight[] = [];
+    sightFights(sights, state);
+    expect(sights).toEqual([]);
+    state.stats.bossStartTicks.push(state.clock.tick);
+    const first = held();
+    expect(first.weapons.length).toBeGreaterThan(0);
+    sightFights(sights, state);
+    expect(sights).toEqual([first]);
+    // What he gains after a fight began is not written back into its sight, and a fight is said once.
+    state.stats.kills += state.build.weapons.length;
+    state.xp.level += state.build.weapons.length;
+    sightFights(sights, state);
+    expect(sights).toEqual([first]);
+    state.stats.bossStartTicks.push(state.clock.tick);
+    sightFights(sights, state);
+    expect(sights).toEqual([first, held()]);
+    expect(sights[1]!.kills).toBeGreaterThan(first.kills);
+  }, PACK_MS);
+
   it('rides a share of an attempt and says what the rider held when each fight began', () => {
     const setup = campaignSetup(parseCampaignArgs(['--seeds', '2', '--to', LEVELS[0]!]), sim, io, 'test', appRule());
     // One share of two: the one ride whose place in the attempt falls to it.
@@ -199,7 +244,13 @@ describe('an attempt of the campaign through the real loop', () => {
     const fights = levelFactsOf(LEVELS[0]!, data).fights;
     expect(one.fights.length).toBeLessThanOrEqual(fights);
     if (one.cleared) expect(one.fights).toHaveLength(fights);
-    expect(one.fights.length).toBeGreaterThan(0);
+    // How many fights he says is read from the ride's own wave clock, not held as a figure of one live ride
+    // (the round T56 moved this ride: he falls in the wave before the first fight; the lead's order of Dec 7,
+    // 2026, 2:26 AM MT). The wave clock is held at a fight's time from its warning to its end: a fight whose
+    // time the clock passed began, one whose time it never reached did not, and one it stands at may have.
+    const times = data.level(LEVELS[0]!).fights.map((f) => f.atS);
+    expect(one.fights.length).toBeGreaterThanOrEqual(times.filter((at) => at < one.waveS).length);
+    expect(one.fights.length).toBeLessThanOrEqual(times.filter((at) => at <= one.waveS).length);
     one.fights.forEach((sight, i) => {
       expect(sight.weapons.length).toBeGreaterThan(0);
       expect(sight.kills).toBeGreaterThanOrEqual(i === 0 ? 0 : one.fights[i - 1]!.kills);

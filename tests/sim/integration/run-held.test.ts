@@ -5,8 +5,15 @@
 // addendum 018 does not fit the HUD-clear rectangle by its height at the cap is held all the same; the zoom
 // stands at the cap, side to side the view stands on the ring's centre, and up and down it moves with the
 // knight's place across the floor. The kiter rides a whole run on the real modules in such a window, and
-// from the ease's end to the fight's end the bed holds the addendum's rules 1 and 3 on every tick and of
-// rule 2 that the view moved, by no more than what the frame lacks.
+// from the camera's rest on the locked ring to the fight's end the bed holds the addendum's rules 1 and 3 on
+// every tick and of rule 2 that the view moved, by no more than what the frame lacks.
+// Where the watch begins (kit/addenda/048-the-camera-keeps-the-knight-through-a-warning.md, rule 9; the
+// lead's order of Dec 7, 2026, 2:23 AM MT: "the watch of the rules of addendum 019 begins where the aim
+// rests on the locked centre, not in the warning"): through the warning the camera is aimed at the knight
+// and from the lock it goes to the locked centre by the glide's length a tick (its rules 1 and 3), so the
+// stand on the ring is a rule from the rest alone (./ring.ts, RingRest and dueTicks), on the locked wall.
+// The zoom is no part of the aim and is held from the ease's end as before. The way itself is held by the
+// two clauses of ./ring-aim.ts.
 // PICK: "a held window" is read as the showcase's wide window under the bar with a row of words, the window
 // the addendum's own fact measures (kit/addenda/019-a-standard-ring-held-at-the-cap.md l.12: "The ring needs
 // 1.2595 against the cap 1.25"); it is held with the knight's room in the data and without it. To undo:
@@ -20,6 +27,7 @@ import { hudTopShareOf } from '../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { BED_SEEDS, EveryTickRider, data, start } from './bed';
 import { RING_BAND_L, frameZoom, knightRoom } from './ring';
+import { aimClauses } from './ring-aim';
 import { bedSuite } from './suite';
 import { rideLimit } from './limits';
 
@@ -59,11 +67,14 @@ bedSuite({
       expect(run().file.start.view.hudTop).toBe(VIEW.hudTop);
     });
 
-    it('the run meets a ring fight of the standard ring and rides it past the ease\'s end', () => {
+    it('the run meets a ring fight of the standard ring and rides it past the ease\'s end and into the camera\'s rest', () => {
       expect(run().facts.boss.ringsLocked).toBeGreaterThan(0);
       expect(run().facts.ring.watched).toBeGreaterThan(0);
+      expect(run().facts.ring.rest.ticks).toBeGreaterThan(0);
       expect(run().facts.ring.ringR).toBe(R);
     });
+
+    aimClauses(run);
 
     it('rule 1: from the ease\'s end to the fight\'s end the zoom stands at the cap', () => {
       const ring = run().facts.ring;
@@ -71,40 +82,42 @@ bedSuite({
       expect(ring.zoomMost).toBe(CAP);
     });
 
-    it('rule 1: side to side the view stands on the ring\'s centre in every watched tick', () => {
-      const ring = run().facts.ring;
-      expect(ring.sideOffMost).toBe(0);
-      expect(ring.sideOffTicks).toBe(0);
+    it('rule 1: side to side the view stands on the ring\'s centre in every tick of the rest', () => {
+      const rest = run().facts.ring.rest;
+      expect(rest.firstSideOff).toBe('');
+      expect(rest.sideOffMost).toBe(0);
+      expect(rest.sideOffTicks).toBe(0);
     });
 
-    it('rule 3: the lower edge of the HUD-clear rectangle never passes the ring\'s lowest point', () => {
-      const ring = run().facts.ring;
-      expect(ring.firstLowerPast).toBe('');
-      expect(ring.lowerPastTicks).toBe(0);
+    it('rule 3: in the rest the lower edge of the HUD-clear rectangle never passes the ring\'s lowest point', () => {
+      const rest = run().facts.ring.rest;
+      expect(rest.firstLowerPast).toBe('');
+      expect(rest.lowerPastTicks).toBe(0);
     });
 
-    it('rule 3: its upper edge never passes the knight\'s room above the ring\'s highest point', () => {
-      const ring = run().facts.ring;
-      expect(ring.firstUpperPast).toBe('');
-      expect(ring.upperPastTicks).toBe(0);
+    it('rule 3: in the rest its upper edge never passes the knight\'s room above the ring\'s highest point', () => {
+      const rest = run().facts.ring.rest;
+      expect(rest.firstUpperPast).toBe('');
+      expect(rest.upperPastTicks).toBe(0);
     });
 
-    it('rule 2: the view moved with the knight\'s place across the floor, and by no more than what the frame lacks', () => {
+    it('rule 2: in the rest the view moved with the knight\'s place across the floor, and by no more than what the frame lacks', () => {
       const ring = run().facts.ring;
-      console.log(`  the stand in the held window: the ground above the ring's highest point from ${ring.aboveLeast} to ${ring.aboveMost} L (the room ${ROOM} L), the lower edge from ${ring.belowLeast} to ${ring.belowMost} L past its lowest point (the frame lacks ${LACK} L)`);
-      expect(ring.aboveMost - ring.aboveLeast).toBeGreaterThan(ring.roundingMost);
-      expect(ring.aboveMost - ring.aboveLeast).toBeLessThanOrEqual(LACK + ring.roundingMost);
-      expect(ring.belowLeast).toBeGreaterThanOrEqual(-LACK - ring.roundingMost);
+      const rest = ring.rest;
+      console.log(`  the stand in the held window, in the ${rest.ticks} ticks of the rest: the ground above the ring's highest point from ${rest.aboveLeast} to ${rest.aboveMost} L (the room ${ROOM} L), the lower edge from ${rest.belowLeast} to ${rest.belowMost} L past its lowest point (the frame lacks ${LACK} L)`);
+      expect(rest.aboveMost - rest.aboveLeast).toBeGreaterThan(ring.roundingMost);
+      expect(rest.aboveMost - rest.aboveLeast).toBeLessThanOrEqual(LACK + ring.roundingMost);
+      expect(rest.belowLeast).toBeGreaterThanOrEqual(-LACK - ring.roundingMost);
     });
 
-    // The red control in the ride itself: the bed's two wide runs ask the outer ring whole in every watched
-    // tick (run-wide.test.ts, run-wide-block.test.ts), which is right where the frame fits. Here it does not,
-    // and the same count says so: the ring is cut, by no more than what the frame lacks.
-    it('the control: what the wide runs ask of a window that fits is not given here, the outer ring is cut in a watched tick, and never by more than the frame lacks', () => {
+    // The red control in the ride itself: the bed's two wide runs ask the outer ring whole in every tick of
+    // the rest (run-wide.test.ts, run-wide-block.test.ts), which is right where the frame fits. Here it does
+    // not, and the same count says so: the ring is cut, by no more than what the frame lacks.
+    it('the control: what the wide runs ask of a window that fits is not given here, the outer ring is cut in a tick of the rest, and never by more than the frame lacks', () => {
       const ring = run().facts.ring;
-      expect(ring.cutTicks).toBeGreaterThan(0);
-      expect(ring.firstCut).not.toBe('');
-      expect(ring.slackLeast).toBeGreaterThanOrEqual(-LACK - ring.roundingMost);
+      expect(ring.rest.cutTicks).toBeGreaterThan(0);
+      expect(ring.rest.firstCut).not.toBe('');
+      expect(ring.rest.slackLeast).toBeGreaterThanOrEqual(-LACK - ring.roundingMost);
     });
   },
 });

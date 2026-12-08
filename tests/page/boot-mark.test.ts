@@ -571,6 +571,7 @@ describe('the build of a small made page', () => {
   /** The made page: a mark as index.html types it, an entry over a file it imports and one it asks for later, which asks for one more that no first line loads; a kit of one face and three pictures. */
   const MADE = mkdtempSync(join(tmpdir(), 'dusk-knight-boot-list-'));
   const BUILT = join(MADE, 'dist');
+  const BUILT_TWO = join(MADE, 'dist-two');
   const KIT = join(MADE, 'public', 'assets', 'ui');
   const typedMark = markOf(text(PAGE))!;
   let page = '';
@@ -600,8 +601,50 @@ describe('the build of a small made page', () => {
     delete env.NODE_ENV;
     await run(process.execPath, ['--input-type=module', '-e', script], { cwd: ROOT, env, encoding: 'utf8', maxBuffer: 1 << 24 });
     page = readFileSync(join(BUILT, PAGE), 'utf8');
+    // The same made page built with a second page beside it, as the proof build of `npm run packs` has the packs page (src/packs/build/build.mjs: two inputs).
+    writeFileSync(join(MADE, 'packs.html'), '<!doctype html><html><head><title>packs</title></head><body><script type="module" src="./packs.js"></script></body></html>\n');
+    writeFileSync(join(MADE, 'packs.js'), 'import { leaf } from \'./leaf.js\';\nimport { store } from \'./store.js\';\ndocument.title = leaf + store;\n');
+    writeFileSync(join(MADE, 'store.js'), 'export const store = \'a store the packs page alone loads\';\n');
+    const two = script.replace(JSON.stringify(BUILT), JSON.stringify(BUILT_TWO)).replace('emptyOutDir: true', `emptyOutDir: true, rollupOptions: { input: { index: ${JSON.stringify(join(MADE, PAGE))}, packs: ${JSON.stringify(join(MADE, 'packs.html'))} } }`);
+    expect(two).toContain('rollupOptions');
+    expect(two).toContain(JSON.stringify(BUILT_TWO));
+    await run(process.execPath, ['--input-type=module', '-e', two], { cwd: ROOT, env, encoding: 'utf8', maxBuffer: 1 << 24 });
   }, BUILD_MS);
   afterAll(() => rmSync(MADE, { recursive: true, force: true }));
+
+  it('built with a second page beside it, the list is made for the games page\'s entry and the second page gets none', () => {
+    const games = readFileSync(join(BUILT_TWO, PAGE), 'utf8');
+    const other = readFileSync(join(BUILT_TWO, 'packs.html'), 'utf8');
+    const word = new RegExp(`<div id="${MARK}"[^>]* ${LIST_WORD}='([^']*)'`).exec(games)?.[1];
+    expect(word, 'the games page of the build of two carries the list').toBeDefined();
+    const list = listOf(word!.replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
+    expect(list).not.toBeNull();
+    expect(list!.page).toBe(statSync(join(BUILT_TWO, PAGE)).size);
+    const names = Object.keys(list!.first);
+    const scripts = readdirSync(join(BUILT_TWO, 'assets')).filter((f) => f.endsWith('.js')).map((f) => `assets/${f}`);
+    const holding = (words: string): string[] => scripts.filter((f) => readFileSync(join(BUILT_TWO, f), 'utf8').includes(words));
+    for (const name of names.filter((n) => n.endsWith('.js'))) expect(list!.first[name], name).toBe(statSync(join(BUILT_TWO, name)).size);
+    // the build did hold two entries: the second page names a script of its own that the games page does not
+    const scriptsOf = (html: string): string[] => [...html.matchAll(/<script\b[^>]*src="\.\/([^"]+\.js)"/gi)].map((m) => m[1]!);
+    expect(scriptsOf(other)).toHaveLength(1);
+    expect(scriptsOf(games)).toHaveLength(1);
+    expect(scriptsOf(other)[0]).not.toBe(scriptsOf(games)[0]);
+    // the games page's entry is in the list, the second page's is not, nor what the second page alone loads
+    expect(names).toContain(scriptsOf(games)[0]);
+    expect(names).not.toContain(scriptsOf(other)[0]);
+    const store = holding('a store the packs page alone loads');
+    expect(store.length).toBeGreaterThan(0);
+    for (const name of store) expect(names).not.toContain(name);
+    // what the games page asks for later is in it; what that one asks for when it runs is not: as in the build of one
+    const layout = holding('a layout no first line loads');
+    expect(layout).toHaveLength(1);
+    expect(names).not.toContain(layout[0]);
+    expect(names).toContain('assets/ui/fonts/face.ttf');
+    expect(list!.beyond).toBe(540);
+    // the second page has no mark and is given no list
+    expect(other).not.toContain(LIST_WORD);
+    expect(other).not.toContain(`id="${MARK}"`);
+  }, READ_MS);
 
   it('the plugin works at the build alone, and vite.config.ts takes it', () => {
     // not in the dev server and not under the test runner: both serve
@@ -648,4 +691,92 @@ describe('the build of a small made page', () => {
     expect(page).toContain(`<i style="width:${bootShare(list!.page, whole) * 100}%"></i>`);
     expect(bootShare(list!.page, whole)).toBeGreaterThan(0);
   }, READ_MS);
+});
+
+describe('the plugin at the end of a build of one page and of two (the proof build has the games page and the packs page)', () => {
+  /**
+   * The plugin's own step when every file is written, asked with a made-up bundle laid in a folder: the files as
+   * a bundler writes them, the games page naming its own entry by a script, a kit of one face and one picture.
+   * The lead's order of Dec 7, 2026, 4:56 AM MT: `npm run packs` builds index.html and the packs page together,
+   * the plugin threw "the build has 2 entries", and the proof build had been red since the plugin came.
+   */
+  const DIR = mkdtempSync(join(tmpdir(), 'dusk-knight-boot-two-'));
+  const PUBLIC = join(DIR, 'public');
+  const typedMark = markOf(text(PAGE))!;
+  type Made = { type: 'chunk'; fileName: string; code: string; imports: string[]; dynamicImports: string[]; isEntry: boolean } | { type: 'asset'; fileName: string; source: string };
+  const chunk = (fileName: string, code: string, imports: string[] = [], dynamicImports: string[] = [], isEntry = false): Made => ({ type: 'chunk', fileName, code, imports, dynamicImports, isEntry });
+  const pageOf = (entry: string): string => `<!doctype html><html><head><title>made</title></head><body>${typedMark}<script type="module" crossorigin src="./${entry}"></script></body></html>\n`;
+  const ONE: Record<string, Made> = {
+    'assets/index.js': chunk('assets/index.js', 'e'.repeat(40), ['assets/shared.js'], ['assets/game.js'], true),
+    'assets/shared.js': chunk('assets/shared.js', 's'.repeat(30)),
+    'assets/game.js': chunk('assets/game.js', 'g'.repeat(900), ['assets/shared.js']),
+    'index.html': { type: 'asset', fileName: 'index.html', source: pageOf('assets/index.js') },
+  };
+  const PACKS_PAGE = '<!doctype html><html><head><title>packs</title></head><body><script type="module" crossorigin src="./assets/packs.js"></script></body></html>\n';
+  const TWO: Record<string, Made> = {
+    'assets/packs.js': chunk('assets/packs.js', 'p'.repeat(60), ['assets/shared.js', 'assets/store.js'], [], true),
+    ...ONE,
+    'assets/store.js': chunk('assets/store.js', 'b'.repeat(700)),
+    'packs.html': { type: 'asset', fileName: 'packs.html', source: PACKS_PAGE },
+  };
+  /** The bundle's files written into a folder of their own, as at the end of a build. */
+  const lay = (name: string, bundle: Record<string, Made>): string => {
+    const out = join(DIR, name);
+    mkdirSync(join(out, 'assets'), { recursive: true });
+    for (const file of Object.values(bundle)) writeFileSync(join(out, file.fileName), file.type === 'chunk' ? file.code : file.source);
+    return out;
+  };
+  /** The plugin's step on that folder; gives the games page as it lies after. */
+  const end = (out: string, bundle: Record<string, Made>): string => {
+    const plugin = bootList() as unknown as { configResolved(config: { publicDir: string }): void; writeBundle(options: { dir?: string }, bundle: Record<string, Made>): void };
+    plugin.configResolved({ publicDir: PUBLIC });
+    plugin.writeBundle({ dir: out }, bundle);
+    return readFileSync(join(out, PAGE), 'utf8');
+  };
+  /** The games page as the list's own makers make it from its entry: what the build of one page writes. */
+  const byTheMakers = (bundle: Record<string, Made>): string => listInto(pageOf('assets/index.js'), { ...firstOf(bundle['assets/index.js'] as never, bundle as never), ...faceOf(PUBLIC) }, beyondOf(PUBLIC));
+  const namesOf = (page: string): string[] => {
+    const word = new RegExp(`<div id="${MARK}"[^>]* ${LIST_WORD}='([^']*)'`).exec(page)?.[1];
+    return Object.keys(listOf(word!.replace(/&#39;/g, "'").replace(/&amp;/g, '&'))!.first);
+  };
+  beforeAll(() => {
+    mkdirSync(join(PUBLIC, 'assets', 'ui', 'kit'), { recursive: true });
+    mkdirSync(join(PUBLIC, 'assets', 'ui', 'fonts'), { recursive: true });
+    writeFileSync(join(PUBLIC, 'assets', 'ui', 'fonts', 'face.ttf'), 'f'.repeat(77));
+    writeFileSync(join(PUBLIC, 'assets', 'ui', 'kit', 'wide.webp'), 'w'.repeat(500));
+    writeFileSync(join(PUBLIC, 'assets', 'ui', 'kit', 'register.json'), JSON.stringify({ fonts: { display: { file: 'fonts/face.ttf' } }, parts: { 'art.wide': { file: 'kit/wide.webp', asked_by: [FIRST] } } }));
+  });
+  afterAll(() => rmSync(DIR, { recursive: true, force: true }));
+
+  it('a build of one page: the page is written as the list\'s makers make it from the one entry, byte for byte', () => {
+    const made = end(lay('one', ONE), ONE);
+    expect(made).toBe(byTheMakers(ONE));
+    expect(namesOf(made)).toEqual(['assets/shared.js', 'assets/index.js', 'assets/game.js', 'assets/ui/fonts/face.ttf']);
+  });
+
+  it('a build of two pages: the list is made for the entry index.html names, byte for byte the page of the build of one; the other page is not touched and gets no list', () => {
+    const out = lay('two', TWO);
+    const made = end(out, TWO);
+    expect(made).toBe(byTheMakers(TWO));
+    // the games page of the proof build is the games page of the showcase build where its files are the same
+    expect(made).toBe(end(lay('one-again', ONE), ONE));
+    // nothing of the other page's own is in the list: not its entry, not what its entry alone imports
+    expect(namesOf(made)).not.toContain('assets/packs.js');
+    expect(namesOf(made)).not.toContain('assets/store.js');
+    // the other page lies as the bundler wrote it: it has no mark to fill, so it is given no list
+    expect(readFileSync(join(out, 'packs.html'), 'utf8')).toBe(PACKS_PAGE);
+  });
+
+  it('whichever entry the bundler names first, the list is the games page\'s', () => {
+    const turned = Object.fromEntries(Object.entries(TWO).reverse());
+    expect(end(lay('turned', turned), turned)).toBe(byTheMakers(TWO));
+  });
+
+  it('stops the build where the page\'s entry cannot be told: no entry, or two entries of which index.html names none', () => {
+    const none: Record<string, Made> = { 'assets/shared.js': ONE['assets/shared.js']!, 'index.html': ONE['index.html']! };
+    expect(() => end(lay('none', none), none)).toThrow(/0 entries/);
+    const lost: Record<string, Made> = { ...TWO, 'index.html': { type: 'asset', fileName: 'index.html', source: pageOf('assets/other.js') } };
+    expect(() => end(lay('lost', lost), lost)).toThrow(/index\.html names 0 of/);
+    expect(() => { const plugin = bootList() as unknown as { writeBundle(options: { dir?: string }, bundle: Record<string, Made>): void }; plugin.writeBundle({}, ONE); }).toThrow(/no folder/);
+  });
 });

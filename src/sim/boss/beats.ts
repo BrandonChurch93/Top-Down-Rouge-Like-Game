@@ -217,9 +217,9 @@ function markOf(h: Hazard): number {
 
 /**
  * The look at the marks: what changed since the last one is said, and the memory is set to what stands.
- * `silent` are hazards that are pieces of another's mark (the Quake's band, laid as pieces until a hazard's
- * shape may hold a hole): they say nothing of their own. `hit` is what `hazardEnded` says of a mark found
- * gone at this look.
+ * `silent` are hazards that are pieces of another's mark and say nothing of their own. The frame names
+ * none (index.ts, sayFight: the Quake's band was laid as pieces until a hazard's shape might hold a hole, and
+ * is one hazard now). `hit` is what `hazardEnded` says of a mark found gone at this look.
  *
  * A mark laid as several hazards (PIECE_OF) is ONE mark here: it stands while any of its hazards stands, it
  * is live from the look that finds the first of them live, and its beats are said under the first of its
@@ -262,6 +262,8 @@ export function sayMarks(state: State, ctx: Ctx, mem: BeatsOwn, silent: readonly
     const cls = classOf(h);
     mem.last = { attack: h.attack, class: cls };
     ctx.emit({
+      // The mark's place, for the sound: the shape is read WHOLE, by name (the contract's 3C, wholeOf; row
+      // O1849). A place is asked, not whether a spot of it hurts: a band with a hole sounds from its middle.
       type: 'attackBeat', id: who.id, hazard: h.id, body: who.body, attack: h.attack, class: cls, beat, pos: placeOf(wholeOf(h.shape)),
       // "On a 'tell' whose sender knows it" (events.ts): the hazard holds the tick its strike goes live.
       ...(beat === 'tell' || beat === 'preview' ? { liveAt: h.liveAt } : {}),

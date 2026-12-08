@@ -11,7 +11,7 @@
 // pending or live land effects on an arena boundary or stage end, not merely because their source gets hit").
 import { addHazard, clipWalls, firstHit, solidGap, wholeOf } from '../contract/index';
 import type { AnyShape, Ctx, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../contract/index';
-import { eliteAttackNumber, enemyCardNumber } from '../../data/index';
+import { eliteAttackNumber, enemyCardNumber, landRuleAttackNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { measure, rosterBody } from './bodies';
 import type { Host } from './frame';
@@ -258,16 +258,14 @@ function layEffect(state: State, ctx: Ctx, host: Host, e: Enemy, cap: SettingNam
   return layRule(state, ctx, host, e, cap, [init])?.[0] ?? null;
 }
 
-/** The snag's disk: "0.90 L diameter" (l.540), the first length of its Tell. */
+/** The snag's disk: "0.90 L diameter" (l.540), the diameter the data's view of the land rules names for the card. */
 export function snagRadius(): number {
-  const across = measure(cardOf(SNAGS), 'Tell', 'L', 0);
-  if (across === null) throw new Error(`The card "${SNAGS}" names no length in its Tell`);
-  return across / 2;
+  return landRuleAttackNumber(SNAGS, 'diameter_L') / 2;
 }
 
-/** The snag's times in seconds: its tell (l.540), its live time (l.542) and the rest of its site (l.523). */
+/** The snag's times in seconds: its tell (l.540) and its live time (l.542), the view's by their keys, and the rest of its site (l.523). */
 export function snagTimes(): { tell: number; live: number; rest: number } {
-  return { tell: enemyCardNumber(SNAGS, 'Tell', 'time_s'), live: enemyCardNumber(SNAGS, 'Strike', 'time_s'), rest: eliteAttackNumber(SHARED, 'snagSiteRest_s') };
+  return { tell: landRuleAttackNumber(SNAGS, 'tell_s'), live: landRuleAttackNumber(SNAGS, 'live_s'), rest: eliteAttackNumber(SHARED, 'snagSiteRest_s') };
 }
 
 /**

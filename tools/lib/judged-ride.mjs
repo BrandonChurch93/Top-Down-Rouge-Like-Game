@@ -59,7 +59,9 @@ export async function windowStart(rules, cfg, name) {
  * @param {{ read: (file: string) => string }} io
  * `keptAlive` is the contract's switch of a test (RunStart.keptAlive, src/sim/contract/types.ts): off unless
  * asked, and a ride that has it says so in its file's start.
- * @param {{ level: string, rider: string, seed: number, start: { view: object, capRow: string, viewOfKind: (kind?: string) => object, hudTop: object }, firstRun?: boolean, buildCommit?: string, keptAlive?: boolean }} ask
+ * `waitsFirstChest` is the judged rider's (the lead's order of Dec 6, 2026, 9:35 PM MT): the rider waits through
+ * the show of the first chest of the ride (waitingRun, below); off unless asked, so every other ride is as it was.
+ * @param {{ level: string, rider: string, seed: number, start: { view: object, capRow: string, viewOfKind: (kind?: string) => object, hudTop: object }, firstRun?: boolean, buildCommit?: string, keptAlive?: boolean, waitsFirstChest?: boolean }} ask
  */
 export async function recordRide(rules, io, ask) {
   const bots = await rules.load(BOTS);
@@ -73,11 +75,169 @@ export async function recordRide(rules, io, ask) {
   if (ask.firstRun) start.firstRun = true;
   if (ask.keptAlive) start.keptAlive = true;
   const run = sim.createSim(structuredClone(start), ask.seed, ask.start.capRow, sim.buildModules(), { data, buildCommit: ask.buildCommit ?? '' });
-  const mind = bots.makeMind({ data, seed: ask.seed, score, recipes, modelWay: false, lord: bots.levelFactsOf(ask.level, data).lord });
+  // The switches every rider of bots/ rides with (bots/policy.ts, RIDES_WITH), as its own makers spread them
+  // (the lead's ruling of Dec 7, 2026, 5:54 AM MT: "the makers whose rides are STORED or SHOWN take RIDES_WITH
+  // too ... tools/lib/judged-ride.mjs is yours: spread it into its makeMind"): a judged ride and a kept ride
+  // are the rider's that the riders' tables and stored rides are made by. To undo: drop the spread.
+  if (bots.RIDES_WITH === null || typeof bots.RIDES_WITH !== 'object') throw new Error(`${BOTS} gives no RIDES_WITH (bots/policy.ts: the switches every rider of bots/ rides with), and a recorded ride is made with them.`);
+  const mind = bots.makeMind({ ...bots.RIDES_WITH, data, seed: ask.seed, score, recipes, modelWay: false, lord: bots.levelFactsOf(ask.level, data).lord });
   const tell = barView.teller();
-  const replay = bots.playRun(run, mind, { data, aliveAtS: [], ...(tell ? { tell } : {}) }).replay;
+  const ridden = ask.waitsFirstChest ? waitingRun(run, await chestShowOf(rules)) : run;
+  const replay = bots.playRun(ridden, mind, { data, aliveAtS: [], ...(tell ? { tell } : {}) }).replay;
   if (replay.end === null || replay.end === undefined) throw new Error(`the ride of ${ask.level} (rider ${ask.rider}, seed ${ask.seed}) reached no end`);
   return replay;
+}
+
+/** The app's player of a chest's show (kit/addenda/030): begun at a chest's opening, asked once each counted step. */
+export const CHEST_SHOW_PLAYER = 'src/app/chest-show/player.ts';
+/** The game's data of that show: the lengths of its moments, read from the data's rows. */
+export const CHEST_SHOW_DATA = 'src/app/chest-show/data.ts';
+/** The rules' one reader of a player's option as it stands in a state (optionOn). */
+export const OPTIONS_READER = 'src/sim/contract/state.ts';
+
+/**
+ * The app's show of a chest that opens, for a ride with no app (waitingRun): `begin(state, chest)` is the
+ * app's player begun as src/app/core.ts begins it at `chestOpened` (chestShowStep), `asked(player, state)` one
+ * counted step asked as the app asks it (showAsk: the settings told first, as they stand). No step of the show
+ * is typed here: the lengths are the schedule's, from the data.
+ * What a rider's show does not read, each a PICK (the lead's order of Dec 6, 2026, 9:35 PM MT names the wait
+ * and no setting of it; to undo, hand the word in):
+ *  - Flashing is told as not on. It is the one word of the three that the rules do not hold (the app reads it
+ *    from its settings' row), and the schedule's length does not read it: it moves the lights alone
+ *    (src/app/chest-show/index.ts, `lights`; tests/capture/chest-wait.test.ts holds that no step moves).
+ *  - The chest's gold is told as none: the player counts a figure from it and no step.
+ * @param {{ data: object, load: (file: string) => Promise<object> }} rules tools/lib/replay-run.mjs, openRules()
+ */
+export async function chestShowOf(rules) {
+  const player = await rules.load(CHEST_SHOW_PLAYER);
+  const made = await rules.load(CHEST_SHOW_DATA);
+  const reader = await rules.load(OPTIONS_READER);
+  for (const [file, module, name] of [[CHEST_SHOW_PLAYER, player, 'begin'], [CHEST_SHOW_PLAYER, player, 'asked'], [CHEST_SHOW_PLAYER, player, 'moved'], [CHEST_SHOW_DATA, made, 'showData'], [OPTIONS_READER, reader, 'optionOn']]) {
+    if (typeof module?.[name] !== 'function') throw new Error(`${file} gives no ${name}: the show of a chest cannot be counted for a ride that waits through it.`);
+  }
+  const data = made.showData();
+  const settings = (state) => ({ quickChests: reader.optionOn(state, rules.data, 'quickChests'), reduceMotion: reader.optionOn(state, rules.data, 'reduceMotion'), flashing: false });
+  return {
+    /** The player of the show of a chest that stands on its reveal: the rules' word at the touch says Quick Chests is off. */
+    begin: (state, chest) => player.begin({ places: chest.count, ready: chest.choices.length > 0, chosen: 'none', gold: 0, ...settings(state), quickChests: false }, data),
+    /** One counted step: `{ player, now }`, as the app's player answers it. */
+    asked: (held, state) => player.asked(held.step === 0 ? held : player.moved(held, settings(state)), data),
+    /**
+     * How many steps the show of that chest counts before it owes the rules its skip, with the settings as
+     * they stand in the state: the player begun and asked to its end, which its schedule's length bounds.
+     * Null where its end owes the rules nothing.
+     */
+    steps(state, chest) {
+      let held = this.begin(state, chest);
+      for (;;) {
+        const answer = player.asked(held, data);
+        if (answer.now.end !== null) return answer.now.end.by === 'skip' ? answer.now.step : null;
+        // The player counts one step an asking and tells its end once: one that does neither would be asked for ever.
+        if (answer.player.over || answer.player.step <= held.step) throw new Error(`${CHEST_SHOW_PLAYER}: the show of a chest of ${chest.count} places tells no end (asked at step ${held.step}).`);
+        held = answer.player;
+      }
+    },
+    /**
+     * The moments of the show of that chest, as the app's player answers them step by step to its end, with
+     * the settings as they stand in the state: `moments`, each `{ name, place, first, steps }` by the app's
+     * own name of it, and `of`, the step the end is told on (the show's whole length). For the still of a
+     * chest opening (tools/lib/judged-find.mjs, chestOpening): the peak is found by its name, no step typed.
+     */
+    moments(state, chest) {
+      let held = this.begin(state, chest);
+      const moments = [];
+      for (;;) {
+        const answer = player.asked(held, data);
+        const at = answer.now.moment;
+        if (at !== null) {
+          // The player says how many steps of the moment went before this one: none on a moment's first step.
+          if (at.step === 0 || moments.length === 0) moments.push({ name: at.name, place: at.place, first: answer.now.step, steps: 1 });
+          else moments.at(-1).steps += 1;
+        }
+        if (answer.now.end !== null) return { moments, of: answer.now.step };
+        // As in `steps`: a player that neither counts on nor tells its end would be asked for ever.
+        if (answer.player.over || answer.player.step <= held.step) throw new Error(`${CHEST_SHOW_PLAYER}: the show of a chest of ${chest.count} places tells no end (asked at step ${held.step}).`);
+        held = answer.player;
+      }
+    },
+  };
+}
+
+/** The inputs that end a chest's reveal in the rules (src/sim/chests/index.ts, overlayInput): a Skip, a confirm, any answer of a prompt. */
+const ENDS_REVEAL = ['skip', 'confirm', 'prompt'];
+
+/**
+ * A run whose rider WAITS THROUGH THE SHOW OF THE FIRST CHEST OF THE RIDE (the lead's order of Dec 6, 2026,
+ * 9:35 PM MT: "the judged rider WAITS THROUGH THE SHOW OF THE FIRST CHEST of each ride (he presses Collect 20
+ * steps after the chest opens today, so no judged ride shows the lid, the burst or the peak) ...; at later
+ * chests he presses as today"). It is the rules' run with one thing done to what `step` is handed, and
+ * everything else of it is the run's own.
+ * On a live ride nobody presses to end the show: the app counts it and sends the rules one `skip` on the step
+ * it ends, when the rules' guard is over (src/app/core.ts, showCount and `skipOwed`; the cards and chests
+ * builder's line of Dec 6, 2026, 9:38 PM MT); on a tape played back the app sends none, the tape's own skip
+ * ends it. A ride under Node has no app, so this plays the app's part for that one chest, by the app's own
+ * player (`show`, chestShowOf): begun on the call the chest opens in, asked once before each later call,
+ * never under Pause; while the chest stands on its reveal no press of the rider's reaches the rules; on the
+ * call the player tells its end, and on every later one while the reveal still stands, the `skip` goes with
+ * the rider's inputs once the guard is over. From the step the rules leave the reveal the rider presses as he
+ * does today, on that chest and on every later one.
+ * PICK (the order names "the show of the first chest"; kit/addenda/030 gives a chest a second part after a
+ * choice, and the order does not say whether the rider waits through that too): the wait is the part begun at
+ * the chest's opening, the one that holds the lid, the burst and the peak the order names; the choice and
+ * what follows it are the rider's as today. To undo: begin the player again at a `chestChoice`, as the app does.
+ * PICK (the order says "the first chest"; a first chest that opens with no reveal, by Quick Chests, has no
+ * show): it is still the first, so no chest of such a ride is waited on.
+ * @template R
+ * @param {R} run the rules' run (sim.createSim): its `state`, and its `step(inputs)`
+ * @param {{ begin: (state: object, chest: object) => object, asked: (player: object, state: object) => { player: object, now: { end: { by: string } | null } } }} show chestShowOf()
+ * @returns {R & { waitsFirstChest: true }}
+ */
+export function waitingRun(run, show) {
+  /** The id of the ride's first chest once it opened; null before. */
+  let first = null;
+  /** The app's player of its show while the chest stands on its reveal; null before it and after. */
+  let player = null;
+  /** True from the call the show's end is told on: the skip is owed to the rules until they take it. */
+  let owed = false;
+  const chestOf = (state) => (state.run.overlay !== null && state.run.overlay.kind === 'chest' ? state.run.overlay : null);
+  const step = (inputs) => {
+    const state = run.state;
+    const before = chestOf(state);
+    let sent = inputs;
+    if (player !== null && before !== null && before.chestId === first && before.stage === 'reveal') {
+      // The app's count before the rules' step (showCount): none under Pause, and none after the end was told.
+      if (state.run.pause === null && !owed) {
+        const answer = show.asked(player, state);
+        player = answer.player;
+        if (answer.now.end !== null && answer.now.end.by === 'skip') owed = true;
+      }
+      sent = inputs.filter((input) => !ENDS_REVEAL.includes(input.type));
+      if (owed && state.run.pause === null && state.run.gateTick >= before.inputFrom) sent = [...sent, { type: 'skip' }];
+    }
+    const report = run.step(sent);
+    const after = chestOf(run.state);
+    if (first === null && after !== null) {
+      first = after.chestId;
+      // The show's step 0 is asked on the step of the opening (chestShowStep).
+      if (after.stage === 'reveal') {
+        const answer = show.asked(show.begin(run.state, after), run.state);
+        player = answer.player;
+        if (answer.now.end !== null && answer.now.end.by === 'skip') owed = true;
+      }
+    } else if (player !== null && (after === null || after.chestId !== first || after.stage !== 'reveal')) {
+      player = null;
+      owed = false;
+    }
+    return report;
+  };
+  return new Proxy(run, {
+    get(target, key) {
+      if (key === 'step') return step;
+      if (key === 'waitsFirstChest') return true;
+      const value = Reflect.get(target, key);
+      return typeof value === 'function' ? value.bind(target) : value;
+    },
+  });
 }
 
 /** The rider's file that holds the way-out reading (rev B WAY OUT: tellWayOut for the hands, wayOutCounts for a reader). */
@@ -184,17 +344,94 @@ export function traceOf(rules, replay, measures = {}) {
   let dying = [];
   // For the white of a hit on the fight's own body (fightStruck): the world tick of its last hit.
   let struck = null;
+  // For the wait through the first chest's show (firstChestFault): what the ride's first chest was and how long its reveal stood.
+  let firstChest = null;
+  // For the still of a chest opening (judged-find.mjs, chestOpening): the moments of that chest's show, counted once as it opens.
+  let firstShow = null;
   for (let step = 0; step < replay.steps; step++) {
     if (measures.picture) for (const e of run.state.enemies) radii.set(e.id, e.radius);
+    const before = { gate: run.state.run.gateTick, paused: run.state.run.pause !== null };
     const told = run.step(inputs.get(step) ?? []);
+    if (measures.chestShow) {
+      const opens = firstChest === null;
+      firstChest = firstChestSeen(firstChest, run.state, step + 1, before, measures.chestShow);
+      if (opens && firstChest !== null && firstChest.reveal) firstShow = measures.chestShow.moments(run.state, run.state.run.overlay);
+    }
     if (measures.picture) {
       dying = dyingOf(dying, told.events, run.state.clock.tick, radii, measures.picture);
       for (const e of told.events) if (e.type === ENEMY_KILLED) radii.delete(e.id);
     }
     struck = fightStruck(struck, told.events, run.state);
-    trace.push(factsOf(run.state, step + 1, measures, told.events, dying, struck));
+    const facts = factsOf(run.state, step + 1, measures, told.events, dying, struck);
+    const show = firstChestShowAt(firstChest, firstShow, run.state, step + 1);
+    if (show !== null) facts.show = show;
+    trace.push(facts);
   }
-  return { trace, hash: run.hash(), end: run.state.run.end === null ? null : { ...run.state.run.end }, state: run.state };
+  return { trace, hash: run.hash(), end: run.state.run.end === null ? null : { ...run.state.run.end }, state: run.state, firstChest };
+}
+
+/**
+ * The first chest of a ride as it is played again, kept from step to step (traceOf, where `measures.chestShow`
+ * is chestShowOf()): `step` the step it opens on, `places` its count, `reveal` whether it opened on its reveal,
+ * `due` how many steps after the opening a ride that waits leaves the reveal (the later of the app's show's
+ * end and the rules' guard, as waitingRun sends the skip; null where the chest has no reveal or its show owes
+ * no skip), `held` how many of the reveal's steps went by under Pause (the app counts none of its show there,
+ * and waitingRun none), `stood` how many steps after the opening, those under Pause apart, the rules did leave
+ * it (null while it stands).
+ * @param {{ id: number, step: number, places: number, reveal: boolean, due: number | null, held: number, stood: number | null } | null} seen what was kept before this step
+ * @param {object} state the state after the step
+ * @param {number} step the step's number, counted from 1
+ * @param {{ gate: number, paused: boolean }} before the gate's tick (state.run.gateTick) and whether Pause stood, before the step
+ * @param {{ steps: (state: object, chest: object) => number | null }} show chestShowOf()
+ * @returns {{ id: number, step: number, places: number, reveal: boolean, due: number | null, held: number, stood: number | null } | null}
+ */
+export function firstChestSeen(seen, state, step, before, show) {
+  const open = state.run.overlay;
+  const chest = open !== null && open.kind === 'chest' ? open : null;
+  if (seen === null) {
+    if (chest === null) return null;
+    const reveal = chest.stage === 'reveal';
+    const counts = reveal ? show.steps(state, chest) : null;
+    return { id: chest.chestId, step, places: chest.count, reveal, due: counts === null ? null : Math.max(counts, chest.inputFrom - before.gate), held: 0, stood: null };
+  }
+  if (seen.stood !== null || !seen.reveal) return seen;
+  const held = seen.held + (before.paused ? 1 : 0);
+  if (chest !== null && chest.chestId === seen.id && chest.stage === 'reveal') return held === seen.held ? seen : { ...seen, held };
+  return { ...seen, held, stood: step - seen.step - held };
+}
+
+/**
+ * Where the app's show of the ride's first chest stands in the picture of a step, or null where it shows none
+ * of it: before that chest, once the rules have left its reveal, under a later chest, and past the show's
+ * last step while the reveal still stands for the rules' guard. The show's step is counted as the app counts
+ * it (src/app/core.ts, chestShowStep and showCount; waitingRun above): 0 on the step the chest opens, one
+ * more each later step, none under Pause. The settings are read as they stood at the opening (a setting
+ * moved in mid show is not followed here; no judged rider moves one).
+ * @param {ReturnType<typeof firstChestSeen>} seen the first chest as kept after this step
+ * @param {{ moments: { name: string, place: number | null, first: number, steps: number }[], of: number } | null} show chestShowOf().moments() of that chest
+ * @param {object} state the state after the step
+ * @param {number} step the step's number, counted from 1
+ * @returns {{ moment: string, place: number | null, step: number, of: number } | null}
+ */
+export function firstChestShowAt(seen, show, state, step) {
+  if (seen === null || show === null || !seen.reveal || seen.stood !== null) return null;
+  const open = state.run.overlay;
+  if (open === null || open.kind !== 'chest' || open.chestId !== seen.id || open.stage !== 'reveal') return null;
+  const at = step - seen.step - seen.held;
+  const moment = show.moments.find((m) => at >= m.first && at < m.first + m.steps);
+  return moment === undefined ? null : { moment: moment.name, place: moment.place, step: at, of: show.of };
+}
+
+/**
+ * What a ride lacks of the wait through its first chest's show, in words, or null where it lacks nothing: a
+ * ride with no chest, one whose first chest has no reveal or no show that owes a skip, one that ends on the
+ * reveal, and one whose reveal stood as long as a ride that waits leaves it standing.
+ * @param {ReturnType<typeof firstChestSeen> | undefined} seen traceOf(...).firstChest
+ * @returns {string | null}
+ */
+export function firstChestFault(seen) {
+  if (seen === null || seen === undefined || seen.due === null || seen.stood === null || seen.stood === seen.due) return null;
+  return `the first chest of the ride (it opens on step ${seen.step}, ${seen.places} place${seen.places === 1 ? '' : 's'}) stood on its reveal for ${seen.stood} steps, and a rider who waits through its show leaves it standing ${seen.due}: the ride is not a judged rider's (recordRide, waitsFirstChest)`;
 }
 
 /**
@@ -613,11 +850,15 @@ export function raiseBook() {
 
 /**
  * The raises of a replay: the file played once from its start (the rules refuse a file of another data set
- * or format by name), every step noted in a book. Gives the raises, the hash of the last state and the end.
+ * or format by name), every step noted in a book. Gives the raises, the hash of the last state and the end;
+ * and, in the same play, with the app's show of a chest handed in (`chestShow`, chestShowOf()), what became
+ * of the ride's first chest (`firstChest`, as traceOf reads it by firstChestSeen; null with no show handed
+ * in or no chest in the ride), so that a kept ride is not played once more for it.
  * @param {{ sim: object, data: object }} rules
  * @param {object} replay
+ * @param {{ chestShow?: { steps: (state: object, chest: object) => number | null } }} [measures]
  */
-export function raisesOf(rules, replay) {
+export function raisesOf(rules, replay, measures = {}) {
   const { sim, data } = rules;
   sim.refuseReplay(replay, data);
   const inputs = new Map();
@@ -629,11 +870,14 @@ export function raisesOf(rules, replay) {
   const run = sim.createSim(structuredClone(replay.start), replay.seed, replay.capRow, sim.buildModules(), { data, buildCommit: replay.buildCommit ?? '' });
   const book = raiseBook();
   book.note(run.state, 0);
+  let firstChest = null;
   for (let step = 0; step < replay.steps; step++) {
+    const before = { gate: run.state.run.gateTick, paused: run.state.run.pause !== null };
     run.step(inputs.get(step) ?? []);
     book.note(run.state, step + 1);
+    if (measures.chestShow) firstChest = firstChestSeen(firstChest, run.state, step + 1, before, measures.chestShow);
   }
-  return { raises: book.raises, hash: run.hash(), end: run.state.run.end === null ? null : { ...run.state.run.end }, state: run.state };
+  return { raises: book.raises, hash: run.hash(), end: run.state.run.end === null ? null : { ...run.state.run.end }, state: run.state, firstChest };
 }
 
 /**

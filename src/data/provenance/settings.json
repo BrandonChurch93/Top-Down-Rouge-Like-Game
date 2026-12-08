@@ -38,6 +38,17 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "HitFlash_rgb": {
+    "file": "kit/addenda/047-a-hits-pulse-is-warm-white.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 19
+    }
+  },
   "LandRule.BriarSnagsCap": {
     "file": "game-plan/ENEMIES-behaviours.md",
     "line": 527,

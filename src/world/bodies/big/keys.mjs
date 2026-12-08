@@ -22,6 +22,7 @@ export const PARTS = [
   'body-la1-brigand-quarrelmaster', 'body-la1-powder-badger', 'body-la1-skull-banner-warchief', 'body-la1-warchief-standard',
   'body-la1-fox-plunder-rider',
   'body-la7-giant-redcap-cutthroat', 'body-la7-giant-gloam-hound', 'body-la7-giant-blackthorn-knight',
+  'body-la8-giant-marble-acolyte', 'body-la8-giant-brazen-eye-wheel', 'body-la8-giant-dawn-lancer',
 ];
 
 export function read(root = ROOT) {

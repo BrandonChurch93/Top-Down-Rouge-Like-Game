@@ -14,7 +14,8 @@ import { COMMITTED, wellOf, type Piece } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { linesFallen } from '../../src/ui/line-break';
 import { lineMeasure, widths } from '../../src/ui/own-words';
-import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
+import rules from '../../src/data/ui/rules.json';
+import { designBox, layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family, Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 
@@ -114,6 +115,29 @@ export function oneLineWidth(item: Word, el: LayoutElement): number {
   const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
   if (measure === null) throw new Error(`no measure of the style ${el.style}`);
   return measure(item.text, item.sizePx);
+}
+
+/**
+ * THE ROOM of a plate that grows with its name, in the file's units (the planner's module
+ * research/round7/compose/screens/boss_warning.py `room`): its width about the window's middle, inside the design
+ * box, clear by the shape's least gap (src/data/ui/rules.json `gap_min`) of every piece of the file's top row pinned
+ * to a side of the window that stands in the rows the plate takes at its tallest (`tall`, the file's units).
+ */
+export function roomAbout(file: LayoutFile, plate: LayoutElement, tall: number): number {
+  const family = file.shape as Family;
+  const wide = referenceSize(family).width;
+  const design = designBox(family);
+  const gap = (rules.shapes as unknown as Record<Family, { gap_min: number }>)[family].gap_min;
+  const [, top] = plate.box as [number, number, number, number];
+  let reach = Math.max(design.x, wide - design.x - design.width);
+  for (const el of file.elements) {
+    if (el === plate || el.box === undefined || el.pin === undefined || el.pin === plate.pin) continue;
+    const [x, y, w, h] = el.box as [number, number, number, number];
+    if (y >= top + tall || y + h <= top) continue;
+    const from = el.pin.includes('left') ? x + w : el.pin.includes('right') ? wide - x : 0;
+    if (from > 0) reach = Math.max(reach, from + gap);
+  }
+  return wide - (reach + reach);
 }
 
 /** The clear room between two boxes, in px: nothing where they meet. */

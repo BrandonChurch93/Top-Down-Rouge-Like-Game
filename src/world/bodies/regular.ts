@@ -355,12 +355,12 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       one(`nohead-${key}`, gx, iy, WHITE, alpha);
       one(`head-${key}`, gx, iy, WHITE, alpha, shift[0], shift[1]);
     }
-    // The hit: the white shape; under the player's `flashing` (sink.flashing, the scene's) `reduced` the
+    // The hit: the body's shape in the pulse's colour (plan.ts, hitPulseRgb, the setting HitFlash_rgb), whole; under the player's `flashing` (sink.flashing, the scene's) `reduced` the
     // same shape as a capped pulse in its place (on's colour at a capped opacity, laid over, not added), and
     // `off` nothing (plan.ts, hitLookOf, reducedHitTint).
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
-      if (hit === 'white') lay('flash-', gx, iy, WHITE, alpha);
+      if (hit === 'white') lay('flash-', gx, iy, tint.rgb, alpha);
       else if (hit === 'tint') {
         // the tint's own time from the hit, where the item gives the hit's tick; else the flag's length
         const since = item.hitAt;

@@ -19,7 +19,7 @@ import { start } from '../integration/bed';
 import { runWhile, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 import { levelTicks, made, step } from './made_loop';
-import { BODY, TRIGGER, WAYS, half, hitsOn, jawsOf, spanOf, stand, steer, stillAt, watch } from './wall_bed';
+import { BODY, TRIGGER, WAYS, half, hitsOn, jawsOf, spanOf, stand, steer, stillAt, turnsHisBack, watch } from './wall_bed';
 
 /** A ring as a test lays it: its middle and the radius of its wall's inner face. */
 export interface Ring { x: number; y: number; r: number }
@@ -112,9 +112,8 @@ export function dropsInRing(weapon: { id: DataId; rank: number; form: CheckRow['
   };
   step(m, steer(way.x, way.y));
   stands();
-  // He turns his back to the wall and lets the reins go.
-  step(m, steer(-way.x, -way.y));
-  step(m, steer(0, 0));
+  // He turns his back to the wall and lets the reins go (wall_bed.ts, turnsHisBack: a tap from a standstill).
+  turnsHisBack(m, way, turn);
   stands();
   const ring = locked();
   if (ring === null) throw new Error('the ring did not stand locked through the ride');

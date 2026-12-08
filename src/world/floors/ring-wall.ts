@@ -51,7 +51,7 @@
 //      Dec 6, 2026, 12:49 AM MT, on the forty-seventh sheet, where the stakes ran through things of the map:
 //      "a solid that cannot break (a pillar, a stone, a wall of the map) keeps its place, and there, alone,
 //      the pieces of the ring are not laid over its foot: that last is yours, by the list of the scene").
-//      THE LIST (behind the seam until the contract holds the word and the scene fills it, as the gates were):
+//      THE LIST (the contract's word since its e05eb983, `WorldItem.solids` on this kind alone; the scene fills it):
 //      `solids` on the wall's item, each a standing solid's own five numbers (its middle `x`, `y`, its radius
 //      `size`, its half spine `x2`, `y2`; 0, 0: round). Which of them stand in the band the wall reads itself,
 //      by the field's own word for it (src/sim/field/index.ts, THE BAND OF A RING IS CLEAR: from the ring's
@@ -72,14 +72,11 @@ import { LANDS } from './index';
 import { PACK } from './layout';
 import { RING_GATE, RING_WALL } from './look';
 
-/** The kind of the wall's item, as asked of the contract (its round T48): until it holds the word, named here. */
-export const RING_WALL_KIND = 'arenaWall' as WorldKind;
+/** The kind of the wall's item: the contract's own word. */
+export const RING_WALL_KIND: WorldKind = 'arenaWall';
 
-/** A gate of the ring as the rules list it. */
-interface Gate { readonly dir: number; readonly open: boolean }
-
-/** A solid of the map that cannot break, as the scene lists it on the wall's item: its own item's five numbers (see 7). */
-interface Stood { readonly x: number; readonly y: number; readonly size: number; readonly x2: number; readonly y2: number }
+/** A solid of the map that cannot break, as the scene lists it on the wall's item: the contract's own form, its item's five numbers (see 7). */
+type Stood = NonNullable<WorldItem['solids']>[number];
 
 const TURN = Math.PI * 2;
 const WHITE = 0xffffff;
@@ -172,7 +169,7 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
   const count = Math.max(1, Math.round(whole / (wide * RING_WALL.pitchShare)));
 
   // The gates: which stands at the top and which at the bottom, read off each one's own angle.
-  const gates = (item as WorldItem & { readonly gates?: readonly Gate[] }).gates ?? [];
+  const gates = item.gates ?? [];
   const barred = frameInfo(named(F.barred));
   const openLeft = frameInfo(named(F.openLeft));
   const openRight = frameInfo(named(F.openRight));
@@ -182,7 +179,7 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
   const post = barred === null ? 0 : (barred.wL - RING_GATE.widthL) / 2;
   const free = RING_GATE.widthL / 2 + post + wide * RING_WALL.gateGap;
   // The solids of the map that stand in the band (see 7): any part of the foot between the ring's radius and the band's outer reach.
-  const listed = (item as WorldItem & { readonly solids?: readonly Stood[] }).solids;
+  const listed = item.solids;
   const stood = listed === undefined ? [] : listed.filter((s) => {
     const far = Math.max(Math.hypot(s.x - s.x2 - cx, s.y - s.y2 - cy), Math.hypot(s.x + s.x2 - cx, s.y + s.y2 - cy)) + s.size;
     return far > r && toStretch(cx, cy, s.x - s.x2, s.y - s.y2, s.x + s.x2, s.y + s.y2) - s.size < r + bandL;

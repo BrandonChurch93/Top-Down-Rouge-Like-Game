@@ -81,6 +81,29 @@ export const RECUT = ['button.seat', 'icon.close', 'icon.guide_arrow', 'icon.qui
  */
 export const RECUT_AS = { 'icon.guide_arrow.elite': 'marker.chest' };
 /**
+ * A PIECE THAT NO LAYOUT LAYS, SHIPPED AT A SIZE THIS TABLE NAMES (`CUT_TO`, KIT 101). The treasure show's four
+ * working pieces are laid by the chest's show by code (ui_kit.mjs `LAID_BY_CODE`), so the measure finds no draw of
+ * them; whole, as they are cut from their takes, they would load about ten megabytes through every ride. Each is
+ * reduced once by the plan of a whole picture, as the trimmed pictures are (trim/make.py), its piece left whole.
+ * `as` with `across`: as wide as that share of the part `as` AS IT SHIPS (that part's cut at its widest draw of
+ * every window the game is shown or recorded in), taken on this piece's width; `long`: its longer side that many px.
+ * The half-open chest: the open chest's own canvas at the open chest's own scale (`across` 1), so that the two
+ * ship on one canvas and a box that lays the one whole lays the other on the same px (the lead's word of Dec 6,
+ * 2026, 11:15 PM MT: "one foot and one body width through shut, half open and open").
+ * The coin's two views: an eighth of the open chest (the second screens helper's word of 10:57 PM MT, STATED by
+ * him: "a coin across at most about an eighth of the chest's drawn width ... face and edge alike"), so that a coin
+ * drawn at that share of the chest is never drawn larger than it is cut.
+ * The ray: 1024 px long (the same mail: "a ray is soft, so it may be stretched ... my pick 1024 long as made and
+ * stretched"). PICKS of the second screens helper for his show, taken as he said them; figures of the pipeline, a
+ * share of a file and px of a file: no size of the game. tests/world/kit/ui_kit.treasure.test.ts holds the cuts.
+ */
+export const CUT_TO = {
+  'chest.front.half.not_approved': { as: 'chest.front.open', across: 1 },
+  'coin.edge.not_approved': { as: 'chest.front.open', across: 1 / 8 },
+  'coin.face.not_approved': { as: 'chest.front.open', across: 1 / 8 },
+  'light.ray.not_approved': { long: 1024 },
+};
+/**
  * The pictures painted again larger, each with its kept take (the tool's file, untouched, under original/takes/;
  * the words of each call, the model and the measures of each take: assets-src/ui-kit/RECIPE.md, KIT 34).
  */
@@ -265,7 +288,35 @@ export async function planOfKit(root = ROOT) {
   for (const file of Object.keys(SHORT)) if (!of.has(file) || !draws.get(file)) throw new Error(`${file}: named with a short run (SHORT), and the kit ships no picture of that name that the page draws`);
   const rows = {};
   const left = [];
+  /** file to the name and the cut of a piece CUT_TO names */
+  const cutTo = new Map();
+  for (const [name, to] of Object.entries(CUT_TO)) {
+    if (!parts[name]) throw new Error(`${name}: a piece cut to a named size (CUT_TO), and the kit holds no row of that name`);
+    cutTo.set(parts[name].file, [name, to]);
+  }
   for (const [file, f] of [...of].sort(([a], [b]) => (a < b ? -1 : 1))) {
+    // A piece no layout lays, shipped at the size CUT_TO names (see there): the plan of a whole picture at that scale.
+    if (cutTo.has(file)) {
+      const [name, to] = cutTo.get(file);
+      const from = made.sources.get(file);
+      const bytes = made.files.get(file);
+      const [W, H] = sizeOf(bytes, file);
+      let scale, widest;
+      if (to.as !== undefined) {
+        const beside = parts[to.as];
+        const d = beside ? draws.get(beside.file) : undefined;
+        if (!beside || !d) throw new Error(`${name}: a piece cut to a share of ${to.as} as it ships, and the page draws none of that name`);
+        scale = (sizeOf(made.files.get(beside.file), beside.file)[0] * d.all.scale * to.across) / W;
+        widest = { window: d.all.window, layout: d.all.layout, how: d.all.how };
+      } else {
+        scale = to.long / Math.max(W, H);
+        widest = { how: 'laid by code and stretched: no layout draws it' };
+      }
+      const plan = planOf(W, H, f.rows, scale);
+      if (plan === null) continue;
+      rows[file] = { of: from, of_sha256: sha256(bytes), from: [W, H], scale, to, widest, by: plan.by, x: plan.x, y: plan.y, size: plan.size, rows: plan.rows };
+      continue;
+    }
     if ((f.hold !== BASE && !BESIDE_THE_BASE.includes(file)) || recutFiles.has(file) || maskOf.has(file) || Object.hasOwn(redrawn, file)) continue;
     const d = draws.get(file);
     if (!d) continue;

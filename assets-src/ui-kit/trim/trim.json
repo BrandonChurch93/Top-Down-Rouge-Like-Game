@@ -835,6 +835,54 @@
       "file": "trim/chest.front.closed.png",
       "sha256": "527e37b976dad82cfcb7fa773b375977f4ed957c56ac4303db6e26def55318db"
     },
+    "kit/chest.front.half.not_approved.png": {
+      "of": "assets-src/ui-kit/pieces/chest.front.half.not_approved.png",
+      "of_sha256": "63a0ef361e5b11e891177600889eb239f7e4326442c2775a2cc317ff5592b0d0",
+      "from": [
+        1098,
+        906
+      ],
+      "scale": 0.7428256070640177,
+      "to": {
+        "as": "chest.front.open",
+        "across": 1
+      },
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "chest/chest_burst_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          1098,
+          816
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          906,
+          674
+        ]
+      ],
+      "size": [
+        816,
+        674
+      ],
+      "rows": {
+        "chest.front.half.not_approved": {}
+      },
+      "file": "trim/chest.front.half.not_approved.png",
+      "sha256": "3e46da37a677a823af3de9bc9cdfabf52b9dbbfcdcd30933d1e7c40881773d5f"
+    },
     "kit/chest.front.open.png": {
       "of": "assets-src/ui-kit/pieces/chest.front.open.png",
       "of_sha256": "c3ec68cc6718c31ce5652df15ae3ef0bd5fb4e8ac2beaf9751834651fa90fe09",
@@ -878,6 +926,102 @@
       },
       "file": "trim/chest.front.open.png",
       "sha256": "bb79b77032b60b4ee0671f3d7ec35bf514c6c27315a7c3f512e0c928e06c7abc"
+    },
+    "kit/coin.edge.not_approved.png": {
+      "of": "assets-src/ui-kit/pieces/coin.edge.not_approved.png",
+      "of_sha256": "24f32ce0fe85b20c46ed36a51d8b0bd57604b3ef2cd58f8e8ba9d34272a3715e",
+      "from": [
+        802,
+        806
+      ],
+      "scale": 0.1271232101864544,
+      "to": {
+        "as": "chest.front.open",
+        "across": 0.125
+      },
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "chest/chest_burst_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          802,
+          103
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          806,
+          103
+        ]
+      ],
+      "size": [
+        103,
+        103
+      ],
+      "rows": {
+        "coin.edge.not_approved": {}
+      },
+      "file": "trim/coin.edge.not_approved.png",
+      "sha256": "b438f176fe60d73410b3484bf60129d18f6bbb839cf0f922c04ef91c1cfb8535"
+    },
+    "kit/coin.face.not_approved.png": {
+      "of": "assets-src/ui-kit/pieces/coin.face.not_approved.png",
+      "of_sha256": "c176f759faa2b1be3957b58b9444166771292162ef9dc6b602e7301bc3eba852",
+      "from": [
+        802,
+        806
+      ],
+      "scale": 0.1271232101864544,
+      "to": {
+        "as": "chest.front.open",
+        "across": 0.125
+      },
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "chest/chest_burst_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          802,
+          103
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          806,
+          103
+        ]
+      ],
+      "size": [
+        103,
+        103
+      ],
+      "rows": {
+        "coin.face.not_approved": {}
+      },
+      "file": "trim/coin.face.not_approved.png",
+      "sha256": "dc72fc42721c7480fccfe5551c49518349c6cd4ef1a28c25c8bde51bfc25387b"
     },
     "kit/divider.arm.png": {
       "of": "assets-src/ui-kit/pieces/divider.arm.png",
@@ -1525,6 +1669,51 @@
       },
       "file": "trim/knob.round.png",
       "sha256": "2e0c7bc0a1c7715c0354c3a467c13fce974ece107b5a98668abee301fb5b7335"
+    },
+    "kit/light.ray.not_approved.png": {
+      "of": "assets-src/ui-kit/pieces/light.ray.not_approved.png",
+      "of_sha256": "6e0f99ae16ca6af90665b6c8fd3916d3feedff86919f5d70389e705d61c0d2a4",
+      "from": [
+        208,
+        1451
+      ],
+      "scale": 0.7057201929703653,
+      "to": {
+        "long": 1024
+      },
+      "widest": {
+        "how": "laid by code and stretched: no layout draws it"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          208,
+          147
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          1451,
+          1024
+        ]
+      ],
+      "size": [
+        147,
+        1024
+      ],
+      "rows": {
+        "light.ray.not_approved": {}
+      },
+      "file": "trim/light.ray.not_approved.png",
+      "sha256": "adcced88f3f2664d6c2a675d5a082025079c457bcef4f5b15a934bbae07b894b"
     },
     "kit/node.badge.webp": {
       "of": "assets-src/ui-kit/original/node.badge.badge.webp",

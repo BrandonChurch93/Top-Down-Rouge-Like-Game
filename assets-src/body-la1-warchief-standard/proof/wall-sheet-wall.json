@@ -1,0 +1,182 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Warchief's standard tipped at the wall of his ring and heaved up again, THE DEV PAGE HANDS THE WALL'S WORDS, no claim at play, computer and upright phone at 100 percent, main d76bc4f5 - 3910x1937.jpg",
+ "bytes": 2696055,
+ "sha256": "15e412be7a62578242780ab5fa5b603c9801fd306bc2864a0472b0799da56e1b",
+ "main": "main d76bc4f5",
+ "tree": "TREE: a5459c4c9f5928fa69ac0dbca17e189d7fd0541c, with 4 uncommitted file(s) of src/ or assets-src/",
+ "claimAtPlay": false,
+ "rows": [
+  {
+   "window": "wide",
+   "level": "LA1.6",
+   "rider": "all",
+   "seed": 20261202,
+   "steps": 43319,
+   "end": {
+    "route": "clear",
+    "tick": 42429,
+    "bankedGold": 1269,
+    "runLevel": 32,
+    "kills": 3789
+   },
+   "clip": {
+    "from": 41814,
+    "to": 41993,
+    "frames": 180,
+    "moment": [
+     "raise",
+     "",
+     "0"
+    ],
+    "fight": 2,
+    "box": {
+     "w": 640,
+     "h": 480,
+     "left": 420,
+     "above": 260
+    }
+   },
+   "cells": [
+    {
+     "frame": 20,
+     "step": 41834,
+     "words": [
+      "frame 20, step 41834: he shows move-2 (rest)",
+      "HANDED: planted"
+     ]
+    },
+    {
+     "frame": 25,
+     "step": 41839,
+     "words": [
+      "frame 25, step 41839: he shows heave-1 (raise)",
+      "HANDED: lie, until, fall 1, room 0.8"
+     ]
+    },
+    {
+     "frame": 31,
+     "step": 41845,
+     "words": [
+      "frame 31, step 41845: he shows heave-1 (raise)",
+      "HANDED: lie, until, fall 1, room 0.8"
+     ]
+    },
+    {
+     "frame": 77,
+     "step": 41891,
+     "words": [
+      "frame 77, step 41891: he shows heave-1 (raise)",
+      "HANDED: lie, until, fall 1, room 0.8"
+     ]
+    },
+    {
+     "frame": 146,
+     "step": 41960,
+     "words": [
+      "frame 146, step 41960: he shows heave-1 (raise)",
+      "HANDED: lie, until, fall 1, room 0.8"
+     ]
+    },
+    {
+     "frame": 156,
+     "step": 41970,
+     "words": [
+      "frame 156, step 41970: he shows heave-2 (raise)",
+      "HANDED: lie, until, fall 1, room 0.8"
+     ]
+    }
+   ],
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "pack": "public/assets",
+   "factsSha256": "f5d8b28417f29f18436791aac17436f7eb0204227815cde5d51aa08177e9d69b",
+   "stillFactsSha256": "3d9b3c2a6c048405664f549ad7d2adab20e7b1b2c9c4b9c26574d9a3a26c7972"
+  },
+  {
+   "window": "phoneUpright",
+   "level": "LA1.6",
+   "rider": "all",
+   "seed": 20261202,
+   "steps": 43009,
+   "end": {
+    "route": "clear",
+    "tick": 42039,
+    "bankedGold": 1312,
+    "runLevel": 34,
+    "kills": 4692
+   },
+   "clip": {
+    "from": 42353,
+    "to": 42532,
+    "frames": 180,
+    "moment": [
+     "raise",
+     "",
+     "0"
+    ],
+    "fight": 2,
+    "box": {
+     "w": 640,
+     "h": 640,
+     "left": 330,
+     "above": 340
+    }
+   },
+   "cells": [
+    {
+     "frame": 20,
+     "step": 42373,
+     "words": [
+      "frame 20, step 42373: he shows call-rec-2 (recovery)",
+      "HANDED: planted"
+     ]
+    },
+    {
+     "frame": 24,
+     "step": 42377,
+     "words": [
+      "frame 24, step 42377: he shows lunge-1 (toBanner)",
+      "HANDED: lie, fall -1, room 0.8"
+     ]
+    },
+    {
+     "frame": 31,
+     "step": 42384,
+     "words": [
+      "frame 31, step 42384: he shows lunge-1 (toBanner)",
+      "HANDED: lie, fall -1, room 0.8"
+     ]
+    },
+    {
+     "frame": 100,
+     "step": 42453,
+     "words": [
+      "frame 100, step 42453: he shows heave-1 (raise)",
+      "HANDED: lie, until, fall -1, room 0.8"
+     ]
+    },
+    {
+     "frame": 142,
+     "step": 42495,
+     "words": [
+      "frame 142, step 42495: he shows heave-1 (raise)",
+      "HANDED: lie, until, fall -1, room 0.8"
+     ]
+    },
+    {
+     "frame": 154,
+     "step": 42507,
+     "words": [
+      "frame 154, step 42507: he shows heave-2 (raise)",
+      "HANDED: lie, until, fall -1, room 0.8"
+     ]
+    }
+   ],
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "pack": "public/assets",
+   "factsSha256": "4e1bafca8274d53c3fcaf6b229d18314ec947a0c89491a8d8ccdbb6f60982bae",
+   "stillFactsSha256": "a3e390d176f0412cf3baa7e7f41e0dde3d0df808fc5081b854cbab299f2faa6e"
+  }
+ ]
+}

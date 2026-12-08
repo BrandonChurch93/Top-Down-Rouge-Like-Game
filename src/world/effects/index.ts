@@ -14,6 +14,7 @@ import type { BehaviourAttackCard, EnemyAttackCard } from '../../data/index';
 import { settingWord } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { KEEP } from '../floors/look';
+import { eliteClipTable, regularClipTable } from '../bodies/plan';
 import { greatswordCut } from './greatsword';
 import { BELL_PART_SETTING, BULWARK_PART_SETTING, CENSER, CENSER_PART_SETTING, CURSE_PART_SETTING, FIREBALL_PART_SETTING, HORN_PART_SETTING, bellBolt, bulwarkWave, censerSmoke, curseVine, fireballBlast, fireballFlight, hornGust } from './open';
 import type { DeathFacts, EffectSettings, FrameBook } from './steel';
@@ -21,6 +22,7 @@ import { RINGS_PART_SETTING, RING_LOOKS, ringLight } from './rings';
 import type { RingLook } from './rings';
 import { SMITE, smiteSpark } from './smite';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_FRAMES, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
+import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterBand } from './muster';
 import { greatswordReach, lanceBand } from './reach';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
 import { WINGS, frostBreath, mutationShapeLines, pushStreak, rotBurst, sporePuff, steelPulse, stormSparks, trailFire } from './mutations';
@@ -43,7 +45,8 @@ import { shotPainter } from './shots';
 import { pyreRing } from './pyre';
 import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
 import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
-import { STONE_PART_SETTING, runeStone } from './stones';
+import { SHUFFLE_DUST_LOOK, shuffleDust } from './ogre';
+import { STONE_BOUNCE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from './stones';
 import { unbrokenWave } from './unbroken';
 import { lightLeft, shapeLines } from './weapons';
 import type { ShapeFacts, ShapeLine } from './weapons';
@@ -228,9 +231,26 @@ export function dustKept(quality: string): number {
 export const STONE: ReadonlySet<string> = new Set([
   'enemy_la1_gargoyle_hound', 'enemy_la1_giant_gargoyle_hound', 'enemy_la1_rookery_gargoyle', 'enemy_la1_battlement_gargoyle',
 ]);
-/** What a death's painter is told of the bodies. */
+/**
+ * The share of a death's shown burst the death itself takes: the shortest death of the plan's Clip table
+ * (game-plan/ENEMIES-behaviours.md l.629, the row Death: a regular's and an elite's) against the life the scene
+ * shows a death's burst for, the plan's Steel fade (`steel_blood_fade_s`, l.63; src/scenes/level/kinds.ts,
+ * deathBurstTicks). Each read by its name; 1 where the fade is no longer than the death.
+ * PICK (src/scenes/level/kinds.ts l.2073, deathBurstTicks; game-plan/ENEMIES-behaviours.md l.63): the setting is
+ * read here by the name the scene reads, not imported from the scene, which itself builds on this folder; a test
+ * holds the two equal (tests/world/effects/flashes.test.ts). To undo: this function.
+ * PICK (game-plan/ENEMIES-behaviours.md l.629; O1056, "last no longer than the death"): the SHORTEST death for
+ * every form, as the burst lived before Dec 7, 2026 (one life for every death, the scene's word), so that the
+ * cut, the fan and the rot stand tick for tick as they were approved. To undo: read the form's own row.
+ */
+export function deathClipShare(): number {
+  const life = ticksOf(settingNumber('steel_blood_fade_s'));
+  const death = Math.min(ticksOf(regularClipTable().deathS), ticksOf(eliteClipTable().deathS));
+  return life > death && death > 0 ? death / life : 1;
+}
+/** What a death's painter is told of the bodies, and of the life the scene shows the burst for. */
 export function deathFacts(): DeathFacts {
-  return { dry: STONE, upToL: packedUpToL() };
+  return { dry: STONE, upToL: packedUpToL(), clipShare: deathClipShare() };
 }
 
 /**
@@ -250,7 +270,7 @@ export const bodyBoxOf: BodyBoxOf = (look, form) => {
  */
 export function deathPainter(book: FrameBook, boxOf: BodyBoxOf = bodyBoxOf): WorldPainter {
   const death = steelDeath(book, effects, paintedForL(), deathFacts());
-  const rot = rotBurst(book, effects, boxOf);
+  const rot = rotBurst(book, effects, boxOf, deathClipShare());
   return (item, sink): void => { death(item, sink); rot(item, sink); };
 }
 
@@ -289,7 +309,7 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     curse: (s) => curseVine(book, s, settingNumber(CURSE_PART_SETTING)),
     unbrokenWave: (s) => unbrokenWave(book, s, settingNumber(BULWARK_PART_SETTING), proseNumber('w_bulwark_wave_from_L')),
     pyre: (s) => pyreRing(book, s, trailBandL(), settingNumber(FIREBALL_PART_SETTING)),
-    stone: () => runeStone(book, settingNumber(STONE_PART_SETTING), ticksOf(1)),
+    stone: () => runeStone(book, settingNumber(STONE_PART_SETTING), ticksOf(1), planShadow, (sink) => effects(sink).brightness),
     hatchet: () => cinderHatchet(book, settingNumber(HATCHET_PART_SETTING), ticksOf(1), settingNumber('w_hatchets_speed_L_s') / ticksOf(1)),
     glaive: () => rimeGlaive(book, settingNumber(GLAIVE_PART_SETTING), ticksOf(1), glaiveStepL()),
   }, effects, shapeFacts());
@@ -523,6 +543,15 @@ export function installEffects(register: Sheets = world as Sheets): number {
   paint(PACK, 'trace', any, any, noTrace);
   // The field's small lights.
   for (const look of RING_LOOKS) paint(PACK, 'ring', look, any, ringPainter(look, frameInfo));
+  // The flash of a Rune Stone's bounce and the tick of its new way (stones.ts, stoneBounce): the scene's ring of a look of
+  // its own, none of RING_LOOKS (src/scenes/level/kinds.ts l.1034 to l.1037: "a painter is named for it by ('ring',
+  // RING_STONE_BOUNCE)"). The bell's own frames of the shared pack, cut for the bell's radius.
+  paint(PACK, 'ring', STONE_BOUNCE_LOOK, any, stoneBounce(frameInfo, settingNumber(STONE_PART_SETTING), settingNumber(BELL_PART_SETTING), (sink) => effects(sink).brightness));
+  // The dust of one shuffle step of the Ogre (ogre.ts, shuffleDust; the lead's order of Dec 7, 2026, 8:42 AM MT, the look T as ruled 7:55 AM):
+  // the scene's ring of a look of its own, none of RING_LOOKS (src/scenes/level/kinds.ts, RING_SHUFFLE_DUST: "a painter is named for it by
+  // ('ring', RING_SHUFFLE_DUST)"), from the scene's DUST rev 1 on; on a tree before it no item carries the look and the line answers nothing.
+  // The steel part's two kept dust pieces of the shared pack: no new frame.
+  paint(PACK, 'ring', SHUFFLE_DUST_LOOK, any, shuffleDust(frameInfo));
   // The Powder-Badger's kegs (kegs.ts; the lead's rulings of Dec 5, 2026, 8:21, 9:10 and 9:29 AM MT; the kind and the
   // four looks are the scene builder's words of 10:12 AM, from the scene's T49 on: on a tree before it no item carries
   // them and the lines answer nothing). PICK: the lines are named for the pack every land shares although the kegs'
@@ -547,6 +576,12 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // and the lines answer nothing. Named for the pack every land shares, as the kegs' lines are and for the same
   // reason; where a land's pack holds no puff the burst lays nothing, where it holds no barrel the keg stands in.
   for (const look of GREAT_LOOKS) paint(PACK, GREAT_KIND, look, any, greatPainter(look, frameInfo, greatFacts, effects) as WorldPainter);
+  // The pale band of the Muster Line (muster.ts; the lead's ruling of Dec 6, 2026, 4:51 PM MT: look B, grown). The kind, the look and the form
+  // are the scene builder's words of 4:15 PM MT: on a tree before the scene lists the row no item carries them and the line answers nothing.
+  // Named in the form `live` alone, the form the scene lists. NOTE for the scene: the death's line of every look above answers this look too, so
+  // `lookFor` is never null for it; the band's own line is known by these exported words, or by a painter other than that of a look no one names.
+  // It stands at the end of the run of lines on the kind `burst` (tests/world/effects/steel.test.ts holds the order of the lines).
+  paint(PACK, MUSTER_BAND_KIND as WorldKind, MUSTER_BAND_LOOK, MUSTER_BAND_FORM, musterBand());
   // The three marks of a body the scene laid by its own code (R62). The kind is a word of the contract from
   // SCENE 29 on; on a tree before it no item of the kind is listed and the lines answer nothing.
   for (const look of STATUS_LOOKS) paint(PACK, STATUS_KIND as WorldKind, look, any, statusPainter(look, frameInfo));
@@ -565,7 +600,8 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Built in your own part with what the scene hands a shot today"): the scene's bright head and tail stood in
   // for it (src/scenes/level/STAND-INS.md), and are laid no more for a shot this line answers.
   paint(PACK, 'shot', any, any, shotPainter(frameInfo));
-  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + KEG_LOOKS.length + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1;
+  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + 1 + 1 + KEG_LOOKS.length + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
 }
 
 export { PART };
+export { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK };

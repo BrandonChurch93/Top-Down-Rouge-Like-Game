@@ -3,8 +3,8 @@
 // your loader: no fetch and one painting at any hand of a stored ride ... a picture a hand asks that is not on
 // the list is still fetched as today; the test is what catches a list too narrow").
 //
-// WHAT IT PLAYS: every stored ride of replays/ (today la1-1-all-seed-0, la1-1-none-seed-0, la1-1-none-seed-3;
-// read from the folder, none typed), each by the app's own core from its file, a step a picture, in the iPad's
+// WHAT IT PLAYS: every stored ride of replays/ (read from the folder, none named here and none typed), each by
+// the app's own core from its file, a step a picture, in the iPad's
 // window (`DK_RIDE_LIST_WINDOWS=all` plays the four). A file of another data set is refused and a ride not
 // played whole is no measure, as in tests/ui/words-made.test.ts.
 //
@@ -43,7 +43,7 @@ import { COMMITTED, type Hold } from '../../src/ui/kit-register';
 import type { Kit, KitIo } from '../../src/ui/paint';
 import showcase from '../../config/showcase.json';
 import { WINDOW_NAMES, composed, makeCore } from '../app/helpers';
-import { RIDES_LOOP_MS } from './fit/patience';
+import { ridePatience } from './fit/patience';
 
 /** The word of a ride, as the register's rows and the app's door both say it. */
 const RUN = 'run' satisfies Hold;
@@ -63,6 +63,16 @@ const STORED = resolve(process.cwd(), 'replays');
 const RIDES = readdirSync(STORED).filter((name) => name.endsWith('.json')).sort();
 /** The control: the test tells the list itself, every item's picture. */
 const CONTROL = process.env.DK_RIDE_LIST === 'every';
+
+/** The ms of a second, for the line that says how long a ride took. */
+const MS_A_SECOND = 1000;
+/**
+ * THE TIME LIMIT OF A RIDE'S CASES IS SIZED BY THE RIDE (the lead's orders of Dec 7, 2026, 4:44 and 4:50 AM MT;
+ * tests/ui/fit/patience.ts `ridePatience` holds the one number a step and the one function of the steps). The
+ * steps are the file's own word `steps`, read where the cases are declared: the files are small. The cases of a
+ * ride all wait for its one playing, so each stands on the ride's limit.
+ */
+const rideMs = (file: string): number => ridePatience((JSON.parse(readFileSync(resolve(STORED, file), 'utf8')) as { steps: number }).steps);
 
 describe('the pictures a stored ride fetches after it was told (the played check of the ride\'s list)', () => {
   type Pixi = typeof import('pixi.js');
@@ -171,28 +181,31 @@ describe('the pictures a stored ride fetches after it was told (the played check
 
   for (const window of WINDOWS) {
     for (const file of RIDES) {
+      const RIDE_MS = rideMs(file);
       describe(`${file} in the window ${window}`, () => {
         it('is of this tree\'s data and is played whole', async () => {
+          const began = Date.now();
           const c = await ridden(file, window);
+          console.log(`ride-list: ${file}, ${window}: played in ${((Date.now() - began) / MS_A_SECOND).toFixed(1)} s, ${((Date.now() - began) / c.steps).toFixed(2)} ms a step; its limit ${RIDE_MS} ms`);
           const few = (list: readonly string[]): string => (list.length === 0 ? 'none' : `${list.length} (${list.join('; ')})`);
           console.log(`ride-list: ${file}, ${window}${CONTROL ? ' (THE CONTROL: the list told by the test, every item\'s picture)' : ''}: data ${c.fileData}, ${c.pictures} pictures of the file's ${c.steps} steps; the telling asked the network for ${c.toldAll} pictures, ${c.toldSingles} of them single; the ride stood in ${c.stood} pictures (${c.openings} openings), went in ${c.went}, was over in ${c.over}; fetched while it stood: ${few(c.fetchedStanding)}; standing pictures painted twice: ${few(c.paintedTwice)}; fetched while it went: ${few(c.fetchedGoing)}; the loader's count of late asks: ${c.late === null ? 'not counted by this loader' : few(c.late)}; the single pictures its screens showed before its end: ${few([...c.shown].sort())}`);
           expect(c.fileData).toBe(c.coreData);
           expect(c.pictures).toBe(c.steps);
           expect(c.openings).toBeGreaterThan(0);
           expect(c.shown.size).toBeGreaterThan(0);
-        }, RIDES_LOOP_MS);
+        }, RIDE_MS);
         it('fetches no picture while it stands (a hand, a chest, a change)', async () => {
           expect((await ridden(file, window)).fetchedStanding).toEqual([]);
-        }, RIDES_LOOP_MS);
+        }, RIDE_MS);
         it('paints a standing picture once', async () => {
           expect((await ridden(file, window)).paintedTwice).toEqual([]);
-        }, RIDES_LOOP_MS);
+        }, RIDE_MS);
         it('fetches no picture while it goes', async () => {
           expect((await ridden(file, window)).fetchedGoing).toEqual([]);
-        }, RIDES_LOOP_MS);
+        }, RIDE_MS);
         it('the loader counted no late ask', async () => {
           expect((await ridden(file, window)).late).toEqual([]);
-        }, RIDES_LOOP_MS);
+        }, RIDE_MS);
       });
     }
   }

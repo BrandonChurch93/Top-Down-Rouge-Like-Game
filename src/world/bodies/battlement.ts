@@ -418,7 +418,7 @@ export function battlementPainter(frames: FrameBook): WorldPainter {
     if ((item.flags & FLAG.flash) !== 0) {
       const hitLook = hitLookOf(sink.flashing);
       const shown = hitLook === 'white' || (hitLook === 'tint' && (item.hitAt === undefined || now - item.hitAt < tint.ticks));
-      if (shown) layShape(sink, frames, BATTLEMENT.part, p.frame, f, (q) => [q.wL * scale * item.facing, q.hL * scale * tall], item.x, y, rot, hitLook === 'tint' ? tint.rgb : WHITE, hitLook === 'tint' ? p.alpha * tint.alpha : p.alpha);
+      if (shown) layShape(sink, frames, BATTLEMENT.part, p.frame, f, (q) => [q.wL * scale * item.facing, q.hL * scale * tall], item.x, y, rot, tint.rgb, hitLook === 'tint' ? p.alpha * tint.alpha : p.alpha);
     }
     if ((item.flags & FLAG.stunned) !== 0) {
       const [cx, cy, w, hgt] = boxOf(f, { ...item, y }, scale, tall);

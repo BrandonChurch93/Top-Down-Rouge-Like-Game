@@ -46,7 +46,10 @@ STEM = "Dusk Knight - A boss when hit, the capped pulse as built with Flashing o
 STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 # what the measure stands on of the bodies' own: a change of it after the measure makes its test red (the flag and its rest are the scene's)
 SOURCES = ['src/world/bodies/plan.ts', 'src/world/bodies/index.ts', 'src/world/bodies/big/index.ts']
-WHITE = 250        # a pixel is white where each of its three colours is this or more, of 255
+# a pixel is white (blown out) where its L* is this or more: a measure by lightness (the lead's ruling of Dec 6, 2026,
+# 10:52 PM MT). Before the wiring of addendum 047 it was white where each of its three colours was 250 or more of 255,
+# which a warm white whose blue is 222 never is.
+BLOWN_L = 90
 SEEN = 0.01        # the boss stands white in a frame where this share of his box is white
 CELL_RADII = 2     # a frame at 100 percent: this many of the boss's radii to each side of his ground point,
 CELL_UP, CELL_DOWN = 3, 0.5   # this many over it (he stands up from it) and this many under it
@@ -66,6 +69,16 @@ WORDS_OF = ('reduced', 'off')
 
 def sha(path):
     return hashlib.sha256(open(path, 'rb').read()).hexdigest()
+
+
+def lstar(a):
+    """L* of CIE L*a*b* of each pixel."""
+    y = lum(a)
+    return np.where(y > 216 / 24389, 116 * np.cbrt(y) - 16, y * 24389 / 27)
+
+
+def hexa(rgb):
+    return f'#{rgb:06X}'
 
 
 def lum(a):
@@ -99,6 +112,13 @@ def under(parts, gap=GAP):
     return out
 
 
+def short_said(flag):
+    """The flashes shorter than the longest, in words for the legend: where each stands."""
+    if not flag['short']:
+        return ''
+    return ' (shorter: ' + '; '.join(f"{r['steps']} at step {r['from']}, {r['where']}" for r in flag['short']) + ')'
+
+
 def main():
     said = json.load(open(os.path.join(OUT, 'BOSS-FLASH.json')))
     views = json.load(open(os.path.join(ROOT, 'src', 'data', 'views.json')))['prose']
@@ -119,7 +139,9 @@ def main():
     flags = [s['flag'] == '1' for s in said['ways']['white']['stills']]
     if not any(flags):
         sys.exit('STOPPED: the scene flags no step of the thickest second')
-    plain = {way: [pics[way][i].min(axis=2) >= WHITE for i in range(hz)] for way in WAYS}
+    if said.get('pulse') is None:
+        sys.exit('STOPPED: the stills name no colour of the hit: made by a tool of before the wiring of addendum 047')
+    plain = {way: [lstar(pics[way][i]) >= BLOWN_L for i in range(hz)] for way in WAYS}
     laid = {way: [plain[way][i] & ~plain['off'][i] for i in range(hz)] for way in WAYS}   # the flash's white: not the level's own
     white = {way: [float(laid[way][i].mean()) for i in range(hz)] for way in WAYS}
     level = [float(plain['off'][i].mean()) for i in range(hz)]
@@ -160,6 +182,11 @@ def main():
         shape = laid['white'][i]
         for way in WAYS:
             spread[way].append(float(lum(pics[way][i])[shape].std()))
+    # THE COLOUR OF THE WHOLE SHAPE, MEASURED: the commonest colour of the lever's blown out pixels in the flagged frames
+    whole = np.concatenate([pics['white'][i][laid['white'][i]] for i in range(hz) if flags[i]])
+    seen, counts = np.unique(whole, axis=0, return_counts=True)
+    most = seen[int(counts.argmax())]
+    whole_rgb, whole_share = (int(most[0]) << 16) | (int(most[1]) << 8) | int(most[2]), round(float(counts.max() / counts.sum()), 4)
     for way in WAYS:
         w = said['ways'][way]
         facts[way] = {
@@ -210,8 +237,9 @@ def main():
     b, w, r, o = facts['built'], facts['white'], facts['reduced'], facts['off']
     lines = [
         f"THE REAL LEVEL (the lead's row of Dec 6, 2026, 2:14 PM MT, and ruling of 3:36 PM MT): land 1 as the game draws it, the stored ride {said['fight']['ride']} played step for step, {said['window']} {said['width']}x{said['height']} at {box['pxPerL']:.2f} px a L, the word of Flashing handed to the scene as the app hands it. FOUND BY THE RULES ALONE: the boss hit most is {fight['body']} (id {fight['id']}): {fight['hits']} hits not guarded from step {fight['first']} to {fight['last']} ({(fight['last'] - fight['first']) / hz:.1f} s, {fight['hits'] / ((fight['last'] - fight['first']) / hz):.2f} a second); its thickest second begins at step {first} and holds {fight['thick']['hits']} hits.",
-        f"THE FLAG, MEASURED (the scene's, unchanged): a hit is flagged on {flag['flagged']} of the fight's {flag['steps']} steps ({100 * flag['share']:.1f} percent): {flag['flashes']} flashes, each {flag['flashStepsLeast']} to {flag['flashStepsMost']} steps long, never begun less than {flag['startToStartLeast']} steps after the last; the fullest second holds {flag['fullestSecond']['flagged']} flagged steps of {hz}. THE PLAN: `HitFlash` lasts {views['HitFlash_s']['value']} s (game-plan/GAME-PLAN-settings.md l.97; ENEMIES-animation.md l.87 and l.112), {round(views['HitFlash_s']['value'] * hz)} steps of the rules' {hz} a second; no line of it says whether a new hit starts it again.",
+        f"THE FLAG, MEASURED (the scene's, unchanged): a hit is flagged on {flag['flagged']} of the fight's {flag['steps']} steps ({100 * flag['share']:.1f} percent): {flag['flashes']} flashes, each whole one {flag['wholeFlashStepsLeast']} to {flag['flashStepsMost']} steps long{short_said(flag)}, never begun less than {flag['startToStartLeast']} steps after the last; the fullest second holds {flag['fullestSecond']['flagged']} flagged steps of {hz}. THE PLAN: `HitFlash` lasts {views['HitFlash_s']['value']} s (game-plan/GAME-PLAN-settings.md l.97; ENEMIES-animation.md l.87 and l.112), {round(views['HitFlash_s']['value'] * hz)} steps of the rules' {hz} a second; no line of it says whether a new hit starts it again.",
         f"BUILT ON THE LEAD'S RULING, a working value Brandon may change: on a body of the form boss alone (a lord's body carries that form too), with Flashing on, the capped pulse Flashing `reduced` has; a regular and an elite keep the whole white of the plan. MEASURED on the {hz} stills of the thickest second: AS BUILT the boss is a whole white shape in {b['secondFramesWhite']} frames and his picture is read in each of the {b['secondFlagged']} flagged ones; AS IT STOOD he was a whole white shape in exactly those {w['secondFramesWhite']}, white over up to {100 * w['whiteShareMost']:.1f} percent of his box. The two ways are one picture in every frame without a flag. UNDER REDUCED AND OFF, which the ruling does not touch, he is a whole white shape in {r['secondFramesWhite']} and {o['secondFramesWhite']} frames; reduced is on's picture as built in {r['framesAsBuilt']} of the {hz} frames, off in {o['framesAsBuilt']}.",
+        f"THE COLOURS READ (kit/addenda/047-a-hits-pulse-is-warm-white.md): the capped pulse is laid in {hexa(said['pulse'])}, the setting HitFlash_rgb as the page's painters hand it (src/world/bodies/plan.ts, hitPulseRgb, reducedHitTint). The whole shape of the lever is the lord's own painter's lay (src/world/bodies/lord.ts, the giants' painter's file): MEASURED, its commonest colour in the flagged frames is {hexa(whole_rgb)} ({100 * whole_share:.1f} percent of its blown out pixels). WHITE, HERE: a pixel whose L* is at least {BLOWN_L}, a measure by lightness (before the wiring: each of its three colours at least 250 of 255, which a warm white whose blue is 222 never is).",
         "WHAT A FRESH EYE WOULD FAULT as built, by the kinds of kit/FAULTS.md (the painter's word, no measure): `flicker or pop`, milder: a pale wash comes and goes on him as often as the white did, three frames at a time. In these frames the knight on his horse stands over the boss, so part of his shape is hidden by the knight in both ways alike.",
         (f"A WHITE THAT IS NOT THE BOSS'S: in the steps {first + min(i for i in range(hz) if level[i] >= SEEN)} to {first + max(i for i in range(hz) if level[i] >= SEEN)} a white sweep of the knight's blow crosses the box (at most {100 * max(level):.1f} percent of it white, with Flashing off too). It is counted out of every way: a pixel is the flash's white where it is white in the frame and not white in the frame of Flashing off at the same step."
          if any(x >= SEEN for x in level) else "No other white of the level reaches 1 percent of the box in this second; a pixel is the flash's white where it is white in the frame and not white in the frame of Flashing off at the same step."),
@@ -230,9 +258,10 @@ def main():
         'sources': {f: sha(os.path.join(ROOT, f)) for f in SOURCES},
         'ride': fight['ride'], 'window': said['window'], 'width': said['width'], 'height': said['height'], 'pxPerL': round(box['pxPerL'], 4), 'stepHz': hz,
         'boss': {'id': fight['id'], 'body': fight['body'], 'hits': fight['hits'], 'guardedHits': fight['guardedHits'], 'first': fight['first'], 'last': fight['last'], 'thickFrom': first, 'thickHits': fight['thick']['hits']},
-        'flag': {k: flag[k] for k in ('steps', 'flagged', 'plain', 'notListed', 'flashes', 'flashStepsLeast', 'flashStepsMost', 'startToStartLeast')} | {'share': round(flag['share'], 4), 'fullestSecond': flag['fullestSecond']['flagged']},
+        'flag': {k: flag[k] for k in ('steps', 'flagged', 'plain', 'notListed', 'flashes', 'flashStepsLeast', 'flashStepsMost', 'wholeFlashStepsLeast', 'short', 'startToStartLeast')} | {'share': round(flag['share'], 4), 'fullestSecond': flag['fullestSecond']['flagged']},
         'plan': {'HitFlash_s': views['HitFlash_s']['value'], 'flash_vignette_pulse_max_per_s': views['flash_vignette_pulse_max_per_s']['value']},
-        'white': WHITE, 'seen': SEEN,
+        'blownFromL': BLOWN_L, 'seen': SEEN,
+        'colours': {'cappedPulse': hexa(said['pulse']), 'wholeShapeMeasured': hexa(whole_rgb), 'wholeShapeShare': whole_share},
         'whiteNotOfTheFlash': {'what': 'white in the frame of Flashing off at the same step: the level\'s own, counted out of every way',
                                'shareMost': round(max(level), 4), 'steps': [first + i for i in range(hz) if level[i] >= SEEN]},
         'theSecond': {way: said['ways'][way]['theSecond'] for way in WAYS}, 'ways': facts, 'sheet': file,

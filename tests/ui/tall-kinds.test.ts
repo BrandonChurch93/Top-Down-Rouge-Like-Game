@@ -21,14 +21,31 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { COMMITTED } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import edges from '../../src/ui/part-edges.json';
+import ink from '../../src/ui/face-ink.json';
 import { capsOf, litRows, TAIL_CLEAR_PX, tailOf, tallKinds, tailRow } from '../../src/ui/strip-words';
 import tailPlates from '../../src/ui/tail-plates.json';
 import { referenceSize } from '../../src/ui/window-rule';
+import { itemName } from '../../src/ui/binders/chest';
+import { entries } from '../../src/ui/binders/codex_armoury';
 import { composed, holds, ready, WHOLE_PX } from './warning-walk';
 
 /** The limit of each test here, its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT): carried files are read and composed. */
 const TALL_MS = 240_000;
 const HALF = 2;
+/** How many faults a red names. */
+const SHOWN = 8;
+/** How far the ink of a name of more lines than one may stand off the middle of its plate's lit flat face, in px of the window (the lead's rule of a word in its box, Dec 6, 2026, 1:50 AM MT: "to 2 px"; his word of 6:44 PM MT on the kit builder's pick 4: "the bound on a phone stays 2 px"). */
+const MIDDLE_PX = 2;
+/** The face's rise and fall, as the painter lays a line by them. */
+const LINE = ink as unknown as { rise: number; fall: number };
+let paint: typeof import('../../src/ui/paint');
+/** A name on more lines than one on a tall ribbon, fed to a carried file: the clear rows of the lit flat face over its first line's capitals, under its last line's letters, and under its last line's tail (none: a last line with no tail). */
+interface Block { file: string; text: string; over: number; below: number; under: number | null; /** Whether the word's box stands as the file and the tall kind lay it: its middle row on the plate's, or on the middle row of the plate's lit flat face, to half a unit of the layout. */ kept: boolean }
+const blocks: Block[] = [];
+/** A hair of a sum's rounding. */
+const HAIR = 1e-6;
+/** The plates whose lit face fades to its foot (src/ui/tail-plates.json `fades`): a clear row of such a face is a row wholly on it. */
+const FADES = new Set((tailPlates as unknown as { fades: string[] }).fades);
 const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
 const TALL = (tailPlates as unknown as { tall: Record<string, Record<string, string>> }).tall;
 const PARTS = COMMITTED.parts as Record<string, { size: [number, number] }>;
@@ -56,6 +73,7 @@ const drawn: { file: string; kept: number; tall: number; laid: number; heights: 
 
 beforeAll(async () => {
   await ready();
+  paint = await import('../../src/ui/paint');
   for (const screen of readdirSync(LAYOUTS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort()) {
     const dir = new URL(`${screen}/`, LAYOUTS);
     for (const name of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
@@ -119,7 +137,10 @@ beforeAll(async () => {
         const edge = EDGES[plate.piece!.part];
         if (edge?.flat === undefined) { names.push({ file: `${screen}/${name}`, text: `no flat face of ${plate.piece!.part} in the table`, over: -Infinity, below: -Infinity, under: null }); continue; }
         const scale = plate.rect.height / edge.size[1];
-        const lit = litRows({ top: plate.rect.y + edge.flat[0] * scale, foot: plate.rect.y + plate.rect.height - edge.flat[1] * scale });
+        // THE FACE OF A TALL RIBBON FADES TO ITS FOOT (src/ui/tail-plates.json `fades`; the lead's word of 6:44 PM MT: "a clear row is a whole row of the still"): its last row is the last one wholly on it.
+        const foot = plate.rect.y + plate.rect.height - edge.flat[1] * scale;
+        const rows = litRows({ top: plate.rect.y + edge.flat[0] * scale, foot });
+        const lit = FADES.has(plate.piece!.part) ? { first: rows.first, last: Math.floor(foot + HAIR) - WHOLE_PX } : rows;
         for (const word of items) {
           if (word.kind !== 'text' || word.alpha <= 0 || word.lines !== 1 || !holds(plate.rect, word.rect)) continue;
           const size = word.sizePx * (word.fit ?? 1);
@@ -128,6 +149,54 @@ beforeAll(async () => {
           if (caps === null || word.caps !== true) { names.push({ file: `${screen}/${name}`, text: `${word.text}: not set by its capitals`, over: -Infinity, below: -Infinity, under: null }); continue; }
           const base = Math.round(word.rect.y + word.rect.height / HALF + caps / HALF) - (word.lift ?? 0);
           names.push({ file: `${screen}/${name}`, text: word.text, over: base - Math.round(caps) - lit.first, below: lit.last - base, under: tail === null ? null : lit.last - tailRow(base, tail) });
+        }
+      }
+    }
+  }
+}, TALL_MS);
+
+// EVERY NAME A CHEST CAN SHOW (the weapons, their evolved forms, the relics and the fusions, each by the chest's own name of it) ON THE NAME'S RIBBON, where the file gives the
+// name more lines than one: the names that fall on more lines than one there.
+beforeAll(() => {
+  const names = [...new Set(entries().map(itemName))];
+  for (const screen of readdirSync(LAYOUTS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort()) {
+    const dir = new URL(`${screen}/`, LAYOUTS);
+    for (const name of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
+      const raw = readFileSync(new URL(name, dir), 'utf8');
+      const file = JSON.parse(raw) as LayoutFile;
+      if (TALL[file.screen_id] === undefined) continue;
+      const many = (els: LayoutElement[]): boolean => els.some((el) => (el.name_id !== undefined && (el.lines ?? 1) > 1) || many(el.children ?? []));
+      if (!many(file.elements)) continue;
+      for (const said of names) {
+        const fed = JSON.parse(raw) as LayoutFile;
+        const feed = (els: LayoutElement[]): void => { for (const el of els) { if (el.name_id !== undefined && (el.lines ?? 1) > 1) { delete el.name_id; el.text = said; } feed(el.children ?? []); } };
+        feed(fed.elements);
+        const items = composed(fed);
+        const seen = new Set<object>();
+        for (const plate of items) {
+          if (plate.kind === 'text' || plate.piece === undefined || !Object.values(TALL[file.screen_id]!).includes(plate.piece.part)) continue;
+          const edge = EDGES[plate.piece.part];
+          if (edge?.flat === undefined) continue;
+          const scale = plate.rect.height / edge.size[1];
+          const foot = plate.rect.y + plate.rect.height - edge.flat[1] * scale;
+          const rows = litRows({ top: plate.rect.y + edge.flat[0] * scale, foot });
+          const lit = FADES.has(plate.piece.part) ? { first: rows.first, last: Math.floor(foot + HAIR) - WHOLE_PX } : rows;
+          for (const word of items) {
+            if (word.kind !== 'text' || word.alpha <= 0 || word.text !== said || (word.told ?? []).length < HALF || !holds(plate.rect, word.rect)) continue;
+            const caps = capsOf(word.sizePx, word.weight);
+            if (caps === null) continue;
+            // As the painter lays the lines' block: in the middle of the word's box, its first baseline on a whole point.
+            const unit = word.unit ?? 1;
+            const line = word.sizePx * Math.max(word.lineHeight, 1);
+            const box = paint.lineBox(line, word.told!.length, { ascent: 0, content: line }, { rise: Math.round((LINE.rise * word.sizePx) / unit), fall: Math.round((LINE.fall * word.sizePx) / unit), unit });
+            const first = paint.wordPlace(word.rect, 'center', 'middle', 0, box, 1).y + Math.round(box.top + box.base!);
+            const last = first + Math.round(line * (word.told!.length - 1));
+            const tail = tailOf(word.told![word.told!.length - 1]!, word.sizePx, word.weight);
+            const mid = word.rect.y + word.rect.height / HALF;
+            if (seen.has(word)) continue;
+            seen.add(word);
+            blocks.push({ file: `${screen}/${name}`, text: said, over: first - Math.round(caps) - lit.first, below: lit.last - last + WHOLE_PX, under: tail === null ? null : lit.last - tailRow(last, tail), kept: Math.min(Math.abs(mid - (plate.rect.y + plate.rect.height / HALF)), Math.abs(mid - (plate.rect.y + edge.flat[0] * scale + foot) / HALF)) <= unit / HALF });
+          }
         }
       }
     }
@@ -195,6 +264,24 @@ describe.skipIf(Object.keys(TALL).length === 0)('a plate the table names a tall 
       .filter((el) => (el.after[1] + el.after[3] / HALF) - (plate.after[1] + plate.after[3] / HALF) !== (el.before[1] + el.before[3] / HALF) - (plate.before[1] + plate.before[3] / HALF) || el.after[3] !== el.before[3])
       .map((el) => `${plate.file}: ${el.name} on ${plate.name}: [${el.before.join(', ')}] is laid [${el.after.join(', ')}]`));
     expect(off).toEqual([]);
+  }, TALL_MS);
+
+  it('A NAME ON TWO LINES WHOSE LAST LINE HOLDS NO TAIL STANDS BY ITS MIDDLE (the lead\'s word of 6:44 PM MT on the kit builder\'s pick 2: "a name of two lines whose last line has no tail, by its middle"; the first line\'s tail hangs into the gap of the lines): every name a chest can show that falls so on a tall ribbon has its ink, from its first line\'s capitals to its last line\'s letters, no farther than 2 px off the middle of the lit flat face', () => {
+    const plain = blocks.filter((b) => b.under === null);
+    const off = plain.filter((b) => Math.abs(b.below - b.over) / HALF > MIDDLE_PX);
+    console.log(`tall-kinds: names a chest can show on more lines than one on a tall ribbon, their last line with no tail: ${plain.length} layings, ${new Set(plain.map((b) => b.text)).size} names; farther than ${MIDDLE_PX} px off the middle: ${off.length}; the farthest ${Math.max(0, ...plain.map((b) => Math.abs(b.below - b.over) / HALF))} px`);
+    expect(plain.length).toBeGreaterThan(0);
+    expect({ count: off.length, first: off.slice(0, SHOWN).map((b) => `${b.file}: ${b.text}: ${b.over} rows over, ${b.below} under`) }).toEqual({ count: 0, first: [] });
+  }, TALL_MS);
+
+  it('a name on two lines whose last line holds a tail is left on the line the file lays it on (the pick names the last line with no tail alone): its box stands in the middle of its plate, or of the plate\'s lit flat face', () => {
+    const tailed = blocks.filter((b) => b.under !== null);
+    const moved = tailed.filter((b) => !b.kept);
+    const near = tailed.filter((b) => b.under! < TAIL_CLEAR_PX);
+    // Told, not judged here: where such a tail keeps fewer than 2 clear rows the ribbon is too low for two lines with a tail, a row of the kit's.
+    console.log(`tall-kinds: names a chest can show on more lines than one on a tall ribbon, a tail in their last line: ${tailed.length} layings, ${new Set(tailed.map((b) => b.text)).size} names; moved off the file's line: ${moved.length}; under ${TAIL_CLEAR_PX} clear rows under the tail (the kit's rows): ${near.length} layings in ${[...new Set(near.map((b) => b.file))].join(', ') || 'no file'}, the least ${Math.min(Infinity, ...tailed.map((b) => b.under!))}`);
+    expect(tailed.length).toBeGreaterThan(0);
+    expect({ count: moved.length, first: moved.slice(0, SHOWN).map((b) => `${b.file}: ${b.text}: ${b.over} rows over its capitals, ${b.under} clear under its tail`) }).toEqual({ count: 0, first: [] });
   }, TALL_MS);
 
   it('the tall ribbon is not too low for its letters: a name of one line on an upright one keeps 2 rows of the lit flat face clear over its capitals and, where it has a tail, 2 under the tail', () => {

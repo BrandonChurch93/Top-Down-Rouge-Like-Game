@@ -18,7 +18,7 @@ import type { AnyShape, BossFight, Bounds, State } from '../../../src/sim/contra
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { markOutsetL } from '../../../src/scenes/level/in-mark';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
-import { SceneModel } from '../../../src/scenes/level/model';
+import { modelLessEdges } from './less-edges';
 import { PHASE_1_WINDOWS, aspectOf } from './run';
 
 /** The limit of a test of this file, in milliseconds: it reads no pack and rides no loop (the lead's rule of Dec 4, 2026, 1:22 AM MT). */
@@ -54,7 +54,7 @@ function bed(window: (typeof PHASE_1_WINDOWS)[number]): Bed {
   delete state.field.bounds;
   fight.stage = 'fight';
   fight.ring = { x: fight.ring.x, y: fight.ring.y, r: fight.ring.r, locked: true };
-  const model = new SceneModel();
+  const model = modelLessEdges();
   return {
     state, fight, ring: { x: fight.ring.x, y: fight.ring.y, r: fight.ring.r },
     list: (alpha = 0) => {

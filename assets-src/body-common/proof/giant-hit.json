@@ -1,0 +1,116 @@
+{
+ "tree": "8d92b4960774b37b81f33b91523ff60b945ee965, no uncommitted file of src/ or assets-src/",
+ "browser": "159.0.8154.6",
+ "seed": 20261202,
+ "colours": {
+  "plain": "#FFFFFF",
+  "pulse": "#FFF4DE",
+  "ringLight": "#F2EBDD",
+  "edgeIvory": "#E7E6E1"
+ },
+ "capped": {
+  "rgb": 16774366,
+  "alpha": 0.35,
+  "ticks": 3
+ },
+ "blownFromL": 90,
+ "seenOver": 15,
+ "window": "wide",
+ "body": "giant",
+ "bodyPx": 21627,
+ "each": 3,
+ "floors": {
+  "darkest": {
+   "none": {
+    "blownPct": 0.1,
+    "meanL": 28.8,
+    "meanB": 13.2,
+    "meanRgb": [
+     91,
+     63,
+     49
+    ]
+   },
+   "before": {
+    "blownPct": 0.5,
+    "meanL": 53.9,
+    "meanB": 7.7,
+    "meanRgb": [
+     144,
+     126,
+     117
+    ]
+   },
+   "after": {
+    "blownPct": 0.4,
+    "meanL": 52.7,
+    "meanB": 12.3,
+    "meanRgb": [
+     144,
+     123,
+     106
+    ]
+   },
+   "beforeFromAfterPx": {
+    "differ": 21577,
+    "seen": 0,
+    "mostOf255": 12
+   },
+   "onFromReducedPx": {
+    "differ": 0,
+    "seen": 0
+   },
+   "hitLaysBefore": 1,
+   "hitLaysAfter": 1,
+   "pxPerL": 106.66666666666667
+  },
+  "palest": {
+   "none": {
+    "blownPct": 0.1,
+    "meanL": 28.9,
+    "meanB": 13.2,
+    "meanRgb": [
+     91,
+     63,
+     49
+    ]
+   },
+   "before": {
+    "blownPct": 0.5,
+    "meanL": 54.0,
+    "meanB": 7.7,
+    "meanRgb": [
+     144,
+     126,
+     117
+    ]
+   },
+   "after": {
+    "blownPct": 0.4,
+    "meanL": 52.7,
+    "meanB": 12.3,
+    "meanRgb": [
+     144,
+     123,
+     106
+    ]
+   },
+   "beforeFromAfterPx": {
+    "differ": 21541,
+    "seen": 0,
+    "mostOf255": 12
+   },
+   "onFromReducedPx": {
+    "differ": 0,
+    "seen": 0
+   },
+   "hitLaysBefore": 1,
+   "hitLaysAfter": 1,
+   "pxPerL": 106.66666666666667
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The Giant Boar Raider at a hit, before and after the hit's colour was wired, the capped pulse with Flashing on, each pixel 3 times, main 6315bbcc - 1678x1861.jpg",
+  "bytes": 1035904
+ }
+}

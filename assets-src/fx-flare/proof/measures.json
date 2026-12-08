@@ -1,0 +1,1325 @@
+{
+ "main": "6315bbcc97e4cf4e9a13a6d21c09ab17534590d8",
+ "found": 8,
+ "close": 140,
+ "cases": {
+  "holy p wide": {
+   "tick": 964,
+   "laidAtTick": 960,
+   "share": 0,
+   "pxPerL": 106.65,
+   "placePx": 10969,
+   "measured": {
+    "widePx": 82,
+    "highPx": 359,
+    "middleOffKnightPx": [
+     -15.0,
+     -1.5
+    ]
+   },
+   "listedPx": [
+    117.3,
+    354.1
+   ],
+   "floorLum": 141.9,
+   "floorUneven": 19.1,
+   "lighterThanOnAtMost": {
+    "red": 0.9,
+    "off": 0.9
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "reducedAgainstOffPxDiffer": 0,
+   "words": {
+    "on": {
+     "offMean": 17.1,
+     "offMost": 48.6,
+     "foundShare": 0.554,
+     "differPx": 10969,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 2.7,
+       "foundShare": 0.081
+      },
+      {
+       "tick": 962,
+       "offMean": 10.1,
+       "foundShare": 0.339
+      },
+      {
+       "tick": 963,
+       "offMean": 9.1,
+       "foundShare": 0.294
+      },
+      {
+       "tick": 964,
+       "offMean": 17.1,
+       "foundShare": 0.554
+      },
+      {
+       "tick": 965,
+       "offMean": 8.4,
+       "foundShare": 0.283
+      },
+      {
+       "tick": 966,
+       "offMean": 13.5,
+       "foundShare": 0.479
+      }
+     ]
+    },
+    "red": {
+     "offMean": 5.4,
+     "offMost": 19.7,
+     "foundShare": 0.28,
+     "differPx": 9476,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 0.8,
+       "foundShare": 0.046
+      },
+      {
+       "tick": 962,
+       "offMean": 3.2,
+       "foundShare": 0.171
+      },
+      {
+       "tick": 963,
+       "offMean": 2.8,
+       "foundShare": 0.141
+      },
+      {
+       "tick": 964,
+       "offMean": 5.4,
+       "foundShare": 0.28
+      },
+      {
+       "tick": 965,
+       "offMean": 2.2,
+       "foundShare": 0.099
+      },
+      {
+       "tick": 966,
+       "offMean": 2.4,
+       "foundShare": 0.026
+      }
+     ]
+    },
+    "off": {
+     "offMean": 5.4,
+     "offMost": 19.7,
+     "foundShare": 0.28,
+     "differPx": 9476,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 0.8,
+       "foundShare": 0.046
+      },
+      {
+       "tick": 962,
+       "offMean": 3.2,
+       "foundShare": 0.171
+      },
+      {
+       "tick": 963,
+       "offMean": 2.8,
+       "foundShare": 0.141
+      },
+      {
+       "tick": 964,
+       "offMean": 5.4,
+       "foundShare": 0.28
+      },
+      {
+       "tick": 965,
+       "offMean": 2.2,
+       "foundShare": 0.099
+      },
+      {
+       "tick": 966,
+       "offMean": 2.4,
+       "foundShare": 0.026
+      }
+     ]
+    }
+   },
+   "pieceOnStill": [
+    801,
+    401,
+    1101,
+    840
+   ],
+   "closeOnStill": [
+    852,
+    660,
+    992,
+    800
+   ],
+   "reducedEqualsOffInThePiece": {
+    "trueSize": true,
+    "close": true
+   }
+  },
+  "holy p phoneUpright": {
+   "tick": 964,
+   "laidAtTick": 960,
+   "share": 0,
+   "pxPerL": 128.59,
+   "placePx": 15635,
+   "measured": {
+    "widePx": 100,
+    "highPx": 433,
+    "middleOffKnightPx": [
+     21.0,
+     -1.5
+    ]
+   },
+   "listedPx": [
+    141.4,
+    426.9
+   ],
+   "floorLum": 140.9,
+   "floorUneven": 19.6,
+   "lighterThanOnAtMost": {
+    "red": 7.3,
+    "off": 7.3
+   },
+   "lighterThanOnPx": {
+    "red": 5,
+    "off": 5
+   },
+   "reducedAgainstOffPxDiffer": 0,
+   "words": {
+    "on": {
+     "offMean": 17.1,
+     "offMost": 49.0,
+     "foundShare": 0.559,
+     "differPx": 15635,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 2.8,
+       "foundShare": 0.086
+      },
+      {
+       "tick": 962,
+       "offMean": 10.3,
+       "foundShare": 0.346
+      },
+      {
+       "tick": 963,
+       "offMean": 11.2,
+       "foundShare": 0.367
+      },
+      {
+       "tick": 964,
+       "offMean": 17.1,
+       "foundShare": 0.559
+      },
+      {
+       "tick": 965,
+       "offMean": 8.0,
+       "foundShare": 0.278
+      },
+      {
+       "tick": 966,
+       "offMean": 13.4,
+       "foundShare": 0.486
+      }
+     ]
+    },
+    "red": {
+     "offMean": 5.4,
+     "offMost": 20.5,
+     "foundShare": 0.279,
+     "differPx": 13550,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 0.8,
+       "foundShare": 0.047
+      },
+      {
+       "tick": 962,
+       "offMean": 3.3,
+       "foundShare": 0.174
+      },
+      {
+       "tick": 963,
+       "offMean": 3.4,
+       "foundShare": 0.174
+      },
+      {
+       "tick": 964,
+       "offMean": 5.4,
+       "foundShare": 0.279
+      },
+      {
+       "tick": 965,
+       "offMean": 2.1,
+       "foundShare": 0.089
+      },
+      {
+       "tick": 966,
+       "offMean": 2.4,
+       "foundShare": 0.031
+      }
+     ]
+    },
+    "off": {
+     "offMean": 5.4,
+     "offMost": 20.5,
+     "foundShare": 0.279,
+     "differPx": 13550,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 0.8,
+       "foundShare": 0.047
+      },
+      {
+       "tick": 962,
+       "offMean": 3.3,
+       "foundShare": 0.174
+      },
+      {
+       "tick": 963,
+       "offMean": 3.4,
+       "foundShare": 0.174
+      },
+      {
+       "tick": 964,
+       "offMean": 5.4,
+       "foundShare": 0.279
+      },
+      {
+       "tick": 965,
+       "offMean": 2.1,
+       "foundShare": 0.089
+      },
+      {
+       "tick": 966,
+       "offMean": 2.4,
+       "foundShare": 0.031
+      }
+     ]
+    }
+   },
+   "pieceOnStill": [
+    449,
+    1719,
+    749,
+    2232
+   ],
+   "closeOnStill": [
+    509,
+    2040,
+    649,
+    2180
+   ],
+   "reducedEqualsOffInThePiece": {
+    "trueSize": true,
+    "close": true
+   }
+  },
+  "holy d wide": {
+   "tick": 965,
+   "laidAtTick": 960,
+   "share": 0,
+   "pxPerL": 106.67,
+   "placePx": 11175,
+   "measured": {
+    "widePx": 82,
+    "highPx": 358,
+    "middleOffKnightPx": [
+     -4.0,
+     -5.0
+    ]
+   },
+   "listedPx": [
+    117.3,
+    354.1
+   ],
+   "floorLum": 119.8,
+   "floorUneven": 20.6,
+   "lighterThanOnAtMost": {
+    "red": 0.7,
+    "off": 0.7
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "reducedAgainstOffPxDiffer": 0,
+   "words": {
+    "on": {
+     "offMean": 19.8,
+     "offMost": 54.1,
+     "foundShare": 0.605,
+     "differPx": 11175,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 3.8,
+       "foundShare": 0.111
+      },
+      {
+       "tick": 962,
+       "offMean": 9.2,
+       "foundShare": 0.275
+      },
+      {
+       "tick": 963,
+       "offMean": 19.4,
+       "foundShare": 0.567
+      },
+      {
+       "tick": 964,
+       "offMean": 13.9,
+       "foundShare": 0.413
+      },
+      {
+       "tick": 965,
+       "offMean": 19.8,
+       "foundShare": 0.605
+      },
+      {
+       "tick": 966,
+       "offMean": 12.3,
+       "foundShare": 0.411
+      }
+     ]
+    },
+    "red": {
+     "offMean": 5.6,
+     "offMost": 18.8,
+     "foundShare": 0.312,
+     "differPx": 9549,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 1.3,
+       "foundShare": 0.074
+      },
+      {
+       "tick": 962,
+       "offMean": 3.2,
+       "foundShare": 0.177
+      },
+      {
+       "tick": 963,
+       "offMean": 6.8,
+       "foundShare": 0.377
+      },
+      {
+       "tick": 964,
+       "offMean": 4.8,
+       "foundShare": 0.275
+      },
+      {
+       "tick": 965,
+       "offMean": 5.6,
+       "foundShare": 0.312
+      },
+      {
+       "tick": 966,
+       "offMean": 2.3,
+       "foundShare": 0.069
+      }
+     ]
+    },
+    "off": {
+     "offMean": 5.6,
+     "offMost": 18.8,
+     "foundShare": 0.312,
+     "differPx": 9549,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 1.3,
+       "foundShare": 0.074
+      },
+      {
+       "tick": 962,
+       "offMean": 3.2,
+       "foundShare": 0.177
+      },
+      {
+       "tick": 963,
+       "offMean": 6.8,
+       "foundShare": 0.377
+      },
+      {
+       "tick": 964,
+       "offMean": 4.8,
+       "foundShare": 0.275
+      },
+      {
+       "tick": 965,
+       "offMean": 5.6,
+       "foundShare": 0.312
+      },
+      {
+       "tick": 966,
+       "offMean": 2.3,
+       "foundShare": 0.069
+      }
+     ]
+    }
+   },
+   "pieceOnStill": [
+    807,
+    363,
+    1107,
+    801
+   ],
+   "closeOnStill": [
+    858,
+    621,
+    998,
+    761
+   ],
+   "reducedEqualsOffInThePiece": {
+    "trueSize": false,
+    "close": true
+   }
+  },
+  "holy d phoneUpright": {
+   "tick": 964,
+   "laidAtTick": 960,
+   "share": 0,
+   "pxPerL": 128.59,
+   "placePx": 16157,
+   "measured": {
+    "widePx": 98,
+    "highPx": 432,
+    "middleOffKnightPx": [
+     18.0,
+     2.0
+    ]
+   },
+   "listedPx": [
+    141.4,
+    426.9
+   ],
+   "floorLum": 119.4,
+   "floorUneven": 19.1,
+   "lighterThanOnAtMost": {
+    "red": 0.9,
+    "off": 0.9
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "reducedAgainstOffPxDiffer": 0,
+   "words": {
+    "on": {
+     "offMean": 20.9,
+     "offMost": 55.1,
+     "foundShare": 0.6,
+     "differPx": 16157,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 3.7,
+       "foundShare": 0.098
+      },
+      {
+       "tick": 962,
+       "offMean": 12.2,
+       "foundShare": 0.38
+      },
+      {
+       "tick": 963,
+       "offMean": 13.7,
+       "foundShare": 0.389
+      },
+      {
+       "tick": 964,
+       "offMean": 20.9,
+       "foundShare": 0.6
+      },
+      {
+       "tick": 965,
+       "offMean": 11.4,
+       "foundShare": 0.338
+      },
+      {
+       "tick": 966,
+       "offMean": 17.1,
+       "foundShare": 0.545
+      }
+     ]
+    },
+    "red": {
+     "offMean": 7.3,
+     "offMost": 24.4,
+     "foundShare": 0.41,
+     "differPx": 14086,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 1.2,
+       "foundShare": 0.071
+      },
+      {
+       "tick": 962,
+       "offMean": 4.3,
+       "foundShare": 0.239
+      },
+      {
+       "tick": 963,
+       "offMean": 4.7,
+       "foundShare": 0.278
+      },
+      {
+       "tick": 964,
+       "offMean": 7.3,
+       "foundShare": 0.41
+      },
+      {
+       "tick": 965,
+       "offMean": 3.2,
+       "foundShare": 0.188
+      },
+      {
+       "tick": 966,
+       "offMean": 3.3,
+       "foundShare": 0.113
+      }
+     ]
+    },
+    "off": {
+     "offMean": 7.3,
+     "offMost": 24.4,
+     "foundShare": 0.41,
+     "differPx": 14086,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 1.2,
+       "foundShare": 0.071
+      },
+      {
+       "tick": 962,
+       "offMean": 4.3,
+       "foundShare": 0.239
+      },
+      {
+       "tick": 963,
+       "offMean": 4.7,
+       "foundShare": 0.278
+      },
+      {
+       "tick": 964,
+       "offMean": 7.3,
+       "foundShare": 0.41
+      },
+      {
+       "tick": 965,
+       "offMean": 3.2,
+       "foundShare": 0.188
+      },
+      {
+       "tick": 966,
+       "offMean": 3.3,
+       "foundShare": 0.113
+      }
+     ]
+    }
+   },
+   "pieceOnStill": [
+    447,
+    946,
+    747,
+    1458
+   ],
+   "closeOnStill": [
+    506,
+    1267,
+    646,
+    1407
+   ],
+   "reducedEqualsOffInThePiece": {
+    "trueSize": true,
+    "close": true
+   }
+  },
+  "storm p wide": {
+   "tick": 966,
+   "laidAtTick": 960,
+   "share": 0,
+   "pxPerL": 106.65,
+   "placePx": 30662,
+   "measured": {
+    "widePx": 231,
+    "highPx": 233,
+    "middleOffKnightPx": [
+     -16.5,
+     -1.5
+    ]
+   },
+   "listedPx": [
+    245.3,
+    245.3
+   ],
+   "floorLum": 95.6,
+   "floorUneven": 54.2,
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "reducedAgainstOffPxDiffer": 0,
+   "words": {
+    "on": {
+     "offMean": 53.3,
+     "offMost": 220.0,
+     "foundShare": 0.723,
+     "differPx": 30662,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 35.9,
+       "foundShare": 0.455
+      },
+      {
+       "tick": 962,
+       "offMean": 41.4,
+       "foundShare": 0.548
+      },
+      {
+       "tick": 963,
+       "offMean": 42.8,
+       "foundShare": 0.537
+      },
+      {
+       "tick": 964,
+       "offMean": 49.2,
+       "foundShare": 0.653
+      },
+      {
+       "tick": 965,
+       "offMean": 49.2,
+       "foundShare": 0.61
+      },
+      {
+       "tick": 966,
+       "offMean": 53.3,
+       "foundShare": 0.723
+      }
+     ]
+    },
+    "red": {
+     "offMean": 12.3,
+     "offMost": 66.2,
+     "foundShare": 0.424,
+     "differPx": 30055,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 8.7,
+       "foundShare": 0.286
+      },
+      {
+       "tick": 962,
+       "offMean": 10.0,
+       "foundShare": 0.339
+      },
+      {
+       "tick": 963,
+       "offMean": 10.4,
+       "foundShare": 0.34
+      },
+      {
+       "tick": 964,
+       "offMean": 11.9,
+       "foundShare": 0.401
+      },
+      {
+       "tick": 965,
+       "offMean": 11.8,
+       "foundShare": 0.385
+      },
+      {
+       "tick": 966,
+       "offMean": 12.3,
+       "foundShare": 0.424
+      }
+     ]
+    },
+    "off": {
+     "offMean": 12.3,
+     "offMost": 66.2,
+     "foundShare": 0.424,
+     "differPx": 30055,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 8.7,
+       "foundShare": 0.286
+      },
+      {
+       "tick": 962,
+       "offMean": 10.0,
+       "foundShare": 0.339
+      },
+      {
+       "tick": 963,
+       "offMean": 10.4,
+       "foundShare": 0.34
+      },
+      {
+       "tick": 964,
+       "offMean": 11.9,
+       "foundShare": 0.401
+      },
+      {
+       "tick": 965,
+       "offMean": 11.8,
+       "foundShare": 0.385
+      },
+      {
+       "tick": 966,
+       "offMean": 12.3,
+       "foundShare": 0.424
+      }
+     ]
+    }
+   },
+   "pieceOnStill": [
+    794,
+    464,
+    1105,
+    777
+   ],
+   "closeOnStill": [
+    877,
+    545,
+    1017,
+    685
+   ],
+   "reducedEqualsOffInThePiece": {
+    "trueSize": true,
+    "close": true
+   }
+  },
+  "storm p phoneUpright": {
+   "tick": 965,
+   "laidAtTick": 960,
+   "share": 0,
+   "pxPerL": 128.59,
+   "placePx": 42805,
+   "measured": {
+    "widePx": 276,
+    "highPx": 278,
+    "middleOffKnightPx": [
+     -9.0,
+     -4.0
+    ]
+   },
+   "listedPx": [
+    295.8,
+    295.8
+   ],
+   "floorLum": 97.5,
+   "floorUneven": 56.3,
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "reducedAgainstOffPxDiffer": 0,
+   "words": {
+    "on": {
+     "offMean": 53.3,
+     "offMost": 221.0,
+     "foundShare": 0.721,
+     "differPx": 42805,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 35.9,
+       "foundShare": 0.504
+      },
+      {
+       "tick": 962,
+       "offMean": 37.7,
+       "foundShare": 0.485
+      },
+      {
+       "tick": 963,
+       "offMean": 44.6,
+       "foundShare": 0.62
+      },
+      {
+       "tick": 964,
+       "offMean": 44.5,
+       "foundShare": 0.574
+      },
+      {
+       "tick": 965,
+       "offMean": 53.3,
+       "foundShare": 0.721
+      },
+      {
+       "tick": 966,
+       "offMean": 48.6,
+       "foundShare": 0.647
+      }
+     ]
+    },
+    "red": {
+     "offMean": 12.6,
+     "offMost": 70.6,
+     "foundShare": 0.447,
+     "differPx": 42034,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 8.9,
+       "foundShare": 0.32
+      },
+      {
+       "tick": 962,
+       "offMean": 9.4,
+       "foundShare": 0.324
+      },
+      {
+       "tick": 963,
+       "offMean": 11.0,
+       "foundShare": 0.393
+      },
+      {
+       "tick": 964,
+       "offMean": 11.1,
+       "foundShare": 0.379
+      },
+      {
+       "tick": 965,
+       "offMean": 12.6,
+       "foundShare": 0.447
+      },
+      {
+       "tick": 966,
+       "offMean": 11.3,
+       "foundShare": 0.404
+      }
+     ]
+    },
+    "off": {
+     "offMean": 12.6,
+     "offMost": 70.6,
+     "foundShare": 0.447,
+     "differPx": 42034,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 8.9,
+       "foundShare": 0.32
+      },
+      {
+       "tick": 962,
+       "offMean": 9.4,
+       "foundShare": 0.324
+      },
+      {
+       "tick": 963,
+       "offMean": 11.0,
+       "foundShare": 0.393
+      },
+      {
+       "tick": 964,
+       "offMean": 11.1,
+       "foundShare": 0.379
+      },
+      {
+       "tick": 965,
+       "offMean": 12.6,
+       "foundShare": 0.447
+      },
+      {
+       "tick": 966,
+       "offMean": 11.3,
+       "foundShare": 0.404
+      }
+     ]
+    }
+   },
+   "pieceOnStill": [
+    409,
+    1793,
+    765,
+    2151
+   ],
+   "closeOnStill": [
+    510,
+    1886,
+    650,
+    2026
+   ],
+   "reducedEqualsOffInThePiece": {
+    "trueSize": true,
+    "close": true
+   }
+  },
+  "storm d wide": {
+   "tick": 964,
+   "laidAtTick": 960,
+   "share": 0,
+   "pxPerL": 106.67,
+   "placePx": 27968,
+   "measured": {
+    "widePx": 225,
+    "highPx": 226,
+    "middleOffKnightPx": [
+     7.5,
+     11.0
+    ]
+   },
+   "listedPx": [
+    245.3,
+    245.3
+   ],
+   "floorLum": 86.7,
+   "floorUneven": 51.2,
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "reducedAgainstOffPxDiffer": 0,
+   "words": {
+    "on": {
+     "offMean": 56.7,
+     "offMost": 224.6,
+     "foundShare": 0.72,
+     "differPx": 27968,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 39.4,
+       "foundShare": 0.487
+      },
+      {
+       "tick": 962,
+       "offMean": 47.8,
+       "foundShare": 0.607
+      },
+      {
+       "tick": 963,
+       "offMean": 47.4,
+       "foundShare": 0.579
+      },
+      {
+       "tick": 964,
+       "offMean": 56.7,
+       "foundShare": 0.72
+      },
+      {
+       "tick": 965,
+       "offMean": 40.1,
+       "foundShare": 0.534
+      },
+      {
+       "tick": 966,
+       "offMean": 40.2,
+       "foundShare": 0.637
+      }
+     ]
+    },
+    "red": {
+     "offMean": 13.4,
+     "offMost": 72.0,
+     "foundShare": 0.42,
+     "differPx": 27471,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 9.3,
+       "foundShare": 0.288
+      },
+      {
+       "tick": 962,
+       "offMean": 11.2,
+       "foundShare": 0.351
+      },
+      {
+       "tick": 963,
+       "offMean": 11.1,
+       "foundShare": 0.345
+      },
+      {
+       "tick": 964,
+       "offMean": 13.4,
+       "foundShare": 0.42
+      },
+      {
+       "tick": 965,
+       "offMean": 11.5,
+       "foundShare": 0.402
+      },
+      {
+       "tick": 966,
+       "offMean": 11.9,
+       "foundShare": 0.449
+      }
+     ]
+    },
+    "off": {
+     "offMean": 13.4,
+     "offMost": 72.0,
+     "foundShare": 0.42,
+     "differPx": 27471,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 9.3,
+       "foundShare": 0.288
+      },
+      {
+       "tick": 962,
+       "offMean": 11.2,
+       "foundShare": 0.351
+      },
+      {
+       "tick": 963,
+       "offMean": 11.1,
+       "foundShare": 0.345
+      },
+      {
+       "tick": 964,
+       "offMean": 13.4,
+       "foundShare": 0.42
+      },
+      {
+       "tick": 965,
+       "offMean": 12.9,
+       "foundShare": 0.403
+      },
+      {
+       "tick": 966,
+       "offMean": 13.7,
+       "foundShare": 0.458
+      }
+     ]
+    }
+   },
+   "pieceOnStill": [
+    808,
+    435,
+    1113,
+    741
+   ],
+   "closeOnStill": [
+    890,
+    515,
+    1030,
+    655
+   ],
+   "reducedEqualsOffInThePiece": {
+    "trueSize": true,
+    "close": true
+   }
+  },
+  "storm d phoneUpright": {
+   "tick": 966,
+   "laidAtTick": 960,
+   "share": 0,
+   "pxPerL": 128.59,
+   "placePx": 44562,
+   "measured": {
+    "widePx": 279,
+    "highPx": 281,
+    "middleOffKnightPx": [
+     15.5,
+     1.5
+    ]
+   },
+   "listedPx": [
+    295.8,
+    295.8
+   ],
+   "floorLum": 87.7,
+   "floorUneven": 49.4,
+   "lighterThanOnAtMost": {
+    "red": 0.0,
+    "off": 0.0
+   },
+   "lighterThanOnPx": {
+    "red": 0,
+    "off": 0
+   },
+   "reducedAgainstOffPxDiffer": 0,
+   "words": {
+    "on": {
+     "offMean": 54.9,
+     "offMost": 221.9,
+     "foundShare": 0.73,
+     "differPx": 44562,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 36.2,
+       "foundShare": 0.463
+      },
+      {
+       "tick": 962,
+       "offMean": 43.1,
+       "foundShare": 0.551
+      },
+      {
+       "tick": 963,
+       "offMean": 43.9,
+       "foundShare": 0.554
+      },
+      {
+       "tick": 964,
+       "offMean": 51.2,
+       "foundShare": 0.656
+      },
+      {
+       "tick": 965,
+       "offMean": 50.0,
+       "foundShare": 0.609
+      },
+      {
+       "tick": 966,
+       "offMean": 54.9,
+       "foundShare": 0.73
+      }
+     ]
+    },
+    "red": {
+     "offMean": 12.3,
+     "offMost": 66.7,
+     "foundShare": 0.405,
+     "differPx": 43792,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 8.6,
+       "foundShare": 0.279
+      },
+      {
+       "tick": 962,
+       "offMean": 10.2,
+       "foundShare": 0.324
+      },
+      {
+       "tick": 963,
+       "offMean": 10.3,
+       "foundShare": 0.335
+      },
+      {
+       "tick": 964,
+       "offMean": 12.1,
+       "foundShare": 0.382
+      },
+      {
+       "tick": 965,
+       "offMean": 11.5,
+       "foundShare": 0.369
+      },
+      {
+       "tick": 966,
+       "offMean": 12.3,
+       "foundShare": 0.405
+      }
+     ]
+    },
+    "off": {
+     "offMean": 12.3,
+     "offMost": 66.7,
+     "foundShare": 0.405,
+     "differPx": 43792,
+     "bySteps": [
+      {
+       "tick": 961,
+       "offMean": 8.6,
+       "foundShare": 0.279
+      },
+      {
+       "tick": 962,
+       "offMean": 10.2,
+       "foundShare": 0.324
+      },
+      {
+       "tick": 963,
+       "offMean": 10.3,
+       "foundShare": 0.335
+      },
+      {
+       "tick": 964,
+       "offMean": 12.1,
+       "foundShare": 0.382
+      },
+      {
+       "tick": 965,
+       "offMean": 11.5,
+       "foundShare": 0.369
+      },
+      {
+       "tick": 966,
+       "offMean": 12.3,
+       "foundShare": 0.405
+      }
+     ]
+    }
+   },
+   "pieceOnStill": [
+    415,
+    1021,
+    774,
+    1382
+   ],
+   "closeOnStill": [
+    536,
+    1112,
+    676,
+    1252
+   ],
+   "reducedEqualsOffInThePiece": {
+    "trueSize": true,
+    "close": true
+   }
+  }
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - The holy line's wings under Flashing, the built rule, on, reduced and off, the palest paving, computer and upright phone at true size and 300 percent, a stand-in - main 6315bbcc - 1332x3114.png",
+   "bytes": 1217656,
+   "leastDiffer": 9476
+  },
+  {
+   "file": "Dusk Knight - The holy line's wings under Flashing, the built rule, on, reduced and off, the darkest floor, computer and upright phone at true size and 300 percent, a stand-in - main 6315bbcc - 1332x3073.png",
+   "bytes": 1183217,
+   "leastDiffer": 11175
+  },
+  {
+   "file": "Dusk Knight - The storm line's sparks under Flashing, the built rule, on, reduced and off, the palest paving, computer and upright phone at true size and 300 percent, a stand-in - main 6315bbcc - 1332x2774.png",
+   "bytes": 1481934,
+   "leastDiffer": 30055
+  },
+  {
+   "file": "Dusk Knight - The storm line's sparks under Flashing, the built rule, on, reduced and off, the darkest floor, computer and upright phone at true size and 300 percent, a stand-in - main 6315bbcc - 1332x2770.png",
+   "bytes": 1455838,
+   "leastDiffer": 27471
+  }
+ ]
+}
