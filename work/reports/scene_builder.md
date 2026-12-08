@@ -4,6 +4,98 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE CENSER'S SMOKE OUTSIDE A MARK HAS A CAP OF ITS OWN (the lead's orders of Dec 8, 11:17 AM, 11:31 AM, 11:41 AM, 11:57 AM and 12:09 PM MT; addenda 022 and 049; written Dec 8, 1:07 PM MT by my clock)
+
+THE HAND-IN: f617278a9316b2bd44c1ef000e617f15e8232944 on scene-dead (pushed as agent/scene-dead), ONE sha. The
+commit over it holds this file alone. Under it, in order over 5fd05df5 (taken):
+- c40caf23, my merge of the data sha e71b5045 (addendum 049's setting).
+- 62a342ad, RED: tests/scenes/level/censer-cap.test.ts, new.
+- ab889984, my merge of the effects painter's 7b2298f8 (the lead's order of 12:09 PM MT), no rebase. It stands
+  between the RED and the build. It brings his line as it stands, and with it the Muster Line's row of the boss
+  roles builder (src/sim/boss/warlord.ts and its tests), which his line holds.
+- f617278a, the build: src/scenes/level/view.ts, kinds.ts, ground-cap.ts, ground-step.ts; dev/dev.ts,
+  dev/ground-cap.mjs, dev/smoke-cap.mjs (new); tests/scenes/level/censer-cap.test.ts, no-wait.test.ts, run.ts.
+
+WHAT IT HOLDS: a listed look of the Censer (look censer, base and Thurible; its painter says the word of R88) is
+laid in a layer of its own, each part at what it asks over censer_smoke_alpha_max_outside_mark, drawn into a
+second texture. The ground looks' texture is drawn INTO the smoke's at the share of the two settings, and the
+smoke's texture is shown once at its setting's floor on a screen's channel (114 of 255). Not the divisor.
+
+RULE 4 OF 022, HOW IT IS HELD: the nest. The others alone stand at or under weapon_ground_alpha_max, the smoke
+alone at or under its setting, the two together never over the smoke's setting (so under 0.55).
+By the test "RULE 4, the smoke and another ground look, no mark".
+RULE 2 OF 022, HOW IT IS HELD: inside a mark as painted the smoke's second laying lies in the ground looks' OWN
+layer with the others, and nothing of the smoke's layer lies there. So together at or under
+weapon_ground_alpha_max, and the smoke at or under its setting times effect_in_mark_alpha.
+By the test "RULE 2, under a mark".
+RULE 3 OF 049: every other ground look keeps the one cap in every place.
+THE CATHEDRAL OF DAWN: its smoke's look is cathedral_of_dawn, not the Censer's. It is never laid in the smoke's
+layer and no second texture stands for it, with a mark and without. By the test "RULE 3 of addendum 049, the
+Cathedral of Dawn". THE OTHER HALF IS NOT HELD HERE AND IS A FAULT ON MAIN: that look is on no ground list
+(kinds.ts, GROUND_SHAPE_LOOKS), so it lies under no cap at all. Its cure is ordered as a piece of its own, last
+in my order (12:09 PM MT; the keeper's row O2110).
+
+MEASURED (12:09 PM to 1:07 PM MT), on f617278a:
+- RED first on 62a342ad: 5 of 7 red by their own assertions (run at 11:56 AM MT; not run again). On f617278a:
+  8 of 8 pass. The test moved after the RED, said plainly: one assertion of mine was wrong (it asked the others'
+  picture under a smoke to be weaker than their own strength; in the nest it is drawn at the share, and the two
+  strengths together are asked instead); the Cathedral's clause is new; the clause of rule 2 now asks the
+  smoke's own share and every part of it.
+- ON THE PIXELS, node src/scenes/level/dev/smoke-cap.mjs, the four windows, two painters that ask the WHOLE over
+  the whole window, read in whole steps of 255, every pixel the same in each cell:
+  smoke alone, no mark 114 (bound 114); another alone 89 (89); both 114 (114); both under a mark: inside 89
+  (89), outside 114; smoke alone under a mark: inside 45 (45); another alone under a mark 89 inside and out.
+  On a mark's edge at most 114. RED CONTROL, the cap off: 255. Passed in all four.
+- A FAULT SHOWN BY THAT MEASURE AND CURED IN THE SAME SHA: with R88's share as it is the smoke alone inside a
+  mark read 46 of 255, and 0.18 is 45.9. So the smoke's share inside a mark is brought down to a whole step
+  (kinds.ts, smokeInMarkShare: 0.3934 where the setting is 0.40). After it: 45.
+- With the game's painters, node src/scenes/level/dev/ground-cap.mjs --windows wide,phoneUpright (a ride's
+  Censer and Holy line over each other, no mark): greatest 0.4314 (110 of 255), no pixel over the cap; the
+  control with the cap off 1.0. Passed.
+- THE COST, node tests/doorways/draw-cost-check.mjs --ride <a scratch ride> --beside <the merge ab889984 built
+  without the cap>, the check's own window (the iPad's, 2048 by 1536, the most pixels of the four), 3 runs a
+  side, drawn in software. The hundred: LA1.1, seed 6, the Censer on loan, steps 7391 to 7490, 19 to 40 bodies;
+  the Censer and the Fire line stand in all 100, a danger mark in 98.
+  Draw calls a frame: 43.57 with the cap, 42.57 without (one more; 2.3 in a hundred).
+  The frame's time at the 95th of 100: 619.9 ms with the cap (630.0, 619.9, 576.6), 586.5 ms without (591.2,
+  568.1, 586.5): 5.7 in a hundred more. The mean of the three: 608.8 against 581.9 ms.
+  The check: PASS, nothing worse by more than a tenth. "Beside" is the merge and not main: main's data set
+  refuses the ride.
+- A TEST OF MINE THAT MOVED: no-wait.test.ts rides with the packs entered and the Censer carried, so its first
+  ground look now lies in the smoke's layer. It failed once ("showed no ground look"). It now asks of the
+  smoke's picture and texture what it asks of the ground looks'. No expect loosened.
+- tsc 0. My list with the weapons' status_row test beside it: 265 files passed; 1,958 passed, 5 expected fail,
+  3 skipped; 701 s.
+- src/data/MANIFEST.json moves over main c367cc51, by the data sha e71b5045 alone; f617278a does not move it.
+  No ride stored; no file under replays or judged moves. The cost's ride is scratch, in out/work, not stored.
+- Free disk 1,430 MB.
+
+PICKS, each with its undo:
+- Outside a mark the smoke lies OVER the other ground looks, whatever the list's order. Undo: a third texture.
+- The picture before a cut keeps the one cap. Undo: the `layer === this.world` of `smokes` in view.ts, lay.
+- The second cap stands only for a listed painter of the Censer, with the dim and the cap on. A smoke with no
+  painter, or one that does not say the word, keeps the ground looks' cap. Undo: the same line.
+- Inside a mark a part of the smoke that asks over the setting is held to the setting before its share, so
+  0.18 holds whatever a painter asks. Undo: the Math.min in view.ts, endRun.
+- The smoke's share inside a mark brought down to a whole step. Undo: smokeInMarkShare gives R88's share; the
+  pixels then read 46 of 255.
+
+NOT MEASURED, NOT DONE:
+- THE STILLS at the four windows on the palest and the darkest floor of land 1, outside a mark and under one:
+  not made. They wait on the sheets builder's pack (the lead's word of 12:09 PM MT) and are the second, small
+  piece. One look by me, wide, the demo page's floor: the smoke stands about the knight, no seam seen. It
+  shows the curls of today's pack (main's), not the paler ones of 4dffe63f.
+- Which window is the slowest by time: not measured. The cost is on the iPad's alone, in software; no card, no
+  device.
+- Where a smoke stands, the other ground looks reach the screen through two textures. Flat parts read 89 as
+  before; a soft edge of theirs was not held against main pixel by pixel.
+
+OFFERED FOR src/contracts/world.ts, at dimInMark (the contract builder lays it, I do not): "On the painter of
+the Censer's look the word also says that outside a mark the scene shows its smoke up to
+censer_smoke_alpha_max_outside_mark (kit/addenda/049); every other listed ground look, and a Censer's painter
+that does not say it, up to weapon_ground_alpha_max."
+
+
 ## THE SCENE LISTS A FIGHT'S NEUTRAL GROUNDS, O1835 (the lead's order of Dec 8, 10:53 AM MT, point 4; written Dec 8, 11:26 AM MT by my clock)
 
 THE HAND-IN: 221b211eace55c62f104df79194896195c8b85ad on scene-dead (pushed as agent/scene-dead), ONE sha over
