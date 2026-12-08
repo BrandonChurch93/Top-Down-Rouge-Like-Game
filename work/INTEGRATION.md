@@ -1954,3 +1954,10 @@ The boss tests ride `tests/sim/boss/helpers.ts` `bossFixture`: the contract's st
 - BOSS.WARNING (2 tests). THE SAME: the fight that was due is due no more and `bossWarning` is told once with its number. NAMED: the real boss makes the fight and parks the clock on the warning; on the stub no fight stands, and the fight is told killed and written done on the same call.
 - CARDS.LEGALRANKS AND CARDS.GRANT (2 tests). NAMED: the stub's knight holds no weapon at the start (the real modules lay his first one), the stub names no rank and grants nothing; the real cards name his first weapon and raise it by one at a grant.
 - NOT YET SET SIDE BY SIDE, named in the file's head: the rider's move, takeHits, regen, death, overlayInput and rewardsClosed; the weapons' doors that both hold; the director's four; the boss's move, damage and rest; the field's collect, drop, hitProp and clearSolids; the overlays' inputs of the cards and the chests.
+
+### The bit `open` on a dead body's item: one sentence of the picture seam (`agent/door-cover`; the lead's order of Dec 8, 2026, 3:41 AM MT; the scene builder's sentence of 4:03 AM MT, his sha `8993eec9`)
+
+- WHAT: `src/contracts/world.ts`, at `state`, the paragraph of a dead body: the scene builder's sentence, word for word. A dead body's item says the bit `open` of `flags` where its fight was open on it at the last tick the scene saw it alive (the fight's own body: a giant, a boss, a lord); it says no word of `state` for it. A comment alone: no field is new, no type moves, no hash moves.
+- RED FIRST (`a52425cf`, the test alone): `tests/sim/contract/world-dead-open.test.ts`, alone, 4:05:46 to 4:05:49 AM MT, exit 1: 2 failed of 3, the two that ask the sentence; the third (the bit is one of the contract's own list, held by tsc) green.
+- AFTER THE SENTENCE (alone, 4:06:42 to 4:06:49 AM MT, exit 0): the file 3 of 3, with the 34 files `tests/sim/contract/world-*.test.ts`, picks, engine-math and no-clock: 37 files, 200 passed.
+- NOT HELD HERE: what the scene lays on the dead item (`src/scenes/level/bodies.ts`, DeadBody.open; `model.ts`, layDead). It is the scene builder's, on his head, with his tests.

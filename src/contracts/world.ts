@@ -351,7 +351,9 @@ export interface WorldItem {
    * On a dead body (an item with `deadAt`; the scene's ask of Dec 5, 2026, 6:06 PM MT, the lead's row of
    * 6:00 PM MT): `state` 'aloft' where its owner said the body aloft (Enemy.pose 'air') at the last tick
    * the scene saw it alive, with no `stateSince`, `until` or `card`; a body that died on the ground says no
-   * state, as before. The word is the scene's own (src/scenes/level/bodies.ts, DEAD_ALOFT).
+   * state, as before. The word is the scene's own (src/scenes/level/bodies.ts, DEAD_ALOFT). A dead body's
+   * item says the bit `open` of `flags` where its fight was open on it at the last tick the scene saw it
+   * alive (the fight's own body: a giant, a boss, a lord); it says no word of `state` for it.
    */
   readonly state?: string | undefined;
   readonly stateSince?: number | undefined;
