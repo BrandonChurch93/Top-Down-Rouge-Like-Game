@@ -21,6 +21,10 @@
 # but for the few that lie under a picture drawn in front of them (the knight's, a nearer hound's): those are
 # counted and named, and are a fault of the proof where they are more than a named share of the boxes.
 # Else nothing is written. The numbers here are the films' own and none is a number of the game.
+# THE PAIR SMALL (the tool's --pair small; the computer): the long film and its strip alone, as drawn now
+# beside the same rows at the chip's size; no hop second (nothing joins). Proved: no two drawn steps next to
+# each other one picture; now and small differ in every drawn step where a row is laid at another size and
+# are one picture where none is; and the same read-back.
 import argparse
 import json
 import os
@@ -106,6 +110,9 @@ def main():
     cw, ch = facts["cut"]["w"], facts["cut"]["h"]
     hop = facts["hop"]
     mark = facts["measured"]["now"]["mark"]
+    small = facts.get("pair") == ["now", "small"]
+    pair = ("now", "small") if small else ("now", "joined")
+    mark_small = facts["measured"]["small"]["mark"] if small else mark
     rec = {(s["kind"], s["step"], s["way"]): s for s in facts["stills"]}
     cache = {}
 
@@ -125,28 +132,38 @@ def main():
     long_steps = sorted(s for (k, s, w) in rec if k == "long" and w == "now")
     hop_steps = sorted(s for (k, s, w) in rec if k == "hop" and w == "now")
     bare_steps = sorted(s for (k, s, w) in rec if k == "bare")
-    if long_steps != list(range(0, steps, every)) or hop_steps != list(range(hop["from"], hop["from"] + hop["steps"])):
+    if long_steps != list(range(0, steps, every)) or hop_steps != ([] if small else list(range(hop["from"], hop["from"] + hop["steps"]))):
         sys.exit("status chase film: the stills are not the steps the facts name")
 
     # THE PROOFS.
     faults = []
-    counts = {"next": 0, "one": 0, "joinedDiffer": 0, "easedOne": 0, "easedDiffer": 0, "easedUnjudged": 0, "read": 0, "boxes": 0, "hidden": 0}
+    counts = {"next": 0, "one": 0, "joinedDiffer": 0, "easedOne": 0, "easedDiffer": 0, "easedUnjudged": 0, "read": 0, "boxes": 0, "hidden": 0, "smallOne": 0, "smallDiffer": 0}
     hidden = []
     reach_most = 0.0
-    for kind, list_, ways in (("long", long_steps, ("now", "joined")), ("hop", hop_steps, ("now", "joined", "eased"))):
+    for kind, list_, ways in (("long", long_steps, pair), ("hop", hop_steps, ("now", "joined", "eased"))):
         for i, s in enumerate(list_):
             for way in ways:
                 if i > 0:
                     counts["next"] += 1
                     if np.array_equal(pic(kind, s, way), pic(kind, list_[i - 1], way)):
                         faults.append(f"{kind} {way}: steps {list_[i - 1]} and {s} are one picture")
-            joins = any(len(r["ids"]) > 1 for r in rec[(kind, s, "joined")]["rows"])
-            same = np.array_equal(pic(kind, s, "now"), pic(kind, s, "joined"))
-            if joins and same:
-                faults.append(f"{kind} step {s}: the code joins a row and the pictures of now and joined are one")
-            if not joins and not same:
-                faults.append(f"{kind} step {s}: the code joins no row and the pictures of now and joined differ")
-            counts["joinedDiffer" if joins else "one"] += 1
+            if small:
+                # The pair small: the pictures differ where a row is laid at another size, and are one where none is.
+                sized = [round(r["size"], 6) for r in rec[(kind, s, "now")]["rows"]] != [round(r["size"], 6) for r in rec[(kind, s, "small")]["rows"]]
+                same = np.array_equal(pic(kind, s, "now"), pic(kind, s, "small"))
+                if sized and same:
+                    faults.append(f"{kind} step {s}: the code lays a row at the chip's size and the pictures of now and small are one")
+                if not sized and not same:
+                    faults.append(f"{kind} step {s}: the code lays every row at one size and the pictures of now and small differ")
+                counts["smallDiffer" if sized else "smallOne"] += 1
+            else:
+                joins = any(len(r["ids"]) > 1 for r in rec[(kind, s, "joined")]["rows"])
+                same = np.array_equal(pic(kind, s, "now"), pic(kind, s, "joined"))
+                if joins and same:
+                    faults.append(f"{kind} step {s}: the code joins a row and the pictures of now and joined are one")
+                if not joins and not same:
+                    faults.append(f"{kind} step {s}: the code joins no row and the pictures of now and joined differ")
+                counts["joinedDiffer" if joins else "one"] += 1
             if "eased" in ways:
                 a, b = places(kind, s, "eased"), places(kind, s, "joined")
                 far = max((max(abs(x[1] - y[1]), abs(x[2] - y[2])) for x, y in zip(a, b)), default=0) if [x[0] for x in a] == [y[0] for y in b] else 1e9
@@ -167,7 +184,7 @@ def main():
                 for way in ways:
                     diff = np.any(pic(kind, s, way) != bare, axis=2)
                     near = np.zeros_like(diff)
-                    grow = int(np.ceil(REACH * mark))
+                    grow = int(np.ceil(REACH * (mark_small if way == "small" else mark)))
                     for r in rec[(kind, s, way)]["rows"]:
                         for x0, y0, x1, y1 in r["boxes"]:
                             counts["boxes"] += 1
@@ -218,9 +235,12 @@ def main():
         faults.append(f"{counts['hidden']} of the {counts['boxes']} boxes read hold no difference from the bare still: more than {HIDDEN} of them ({'; '.join(hidden[:6])})")
     proved = (
         f"PROVED from the drawn pictures of {cast} on the {name}: {counts['next']} pairs of neighbouring drawn steps, none one picture; "
-        f"now and joined one picture in each of the {counts['one']} drawn steps where the code joins no row and different in each of the {counts['joinedDiffer']} where it joins one; "
-        f"eased and joined one picture in {counts['easedOne']} steps where they stand in one place, different in {counts['easedDiffer']} where a row stands a pixel or more apart ({counts['easedUnjudged']} steps under a pixel apart not judged); "
+        + (f"now and the chip's size different pictures in each of the {counts['smallDiffer']} drawn steps where the code lays a row at the chip's size, and one picture in the {counts['smallOne']} where it lays none so; " if small else
+           f"now and joined one picture in each of the {counts['one']} drawn steps where the code joins no row and different in each of the {counts['joinedDiffer']} where it joins one; "
+           f"eased and joined one picture in {counts['easedOne']} steps where they stand in one place, different in {counts['easedDiffer']} where a row stands a pixel or more apart ({counts['easedUnjudged']} steps under a pixel apart not judged); ")
+        + (
         f"READ BACK against the bare still in {counts['read']} stills: every difference lies within {REACH} of a mark of the {counts['boxes']} boxes the code laid (the farthest {reach_most:.0f} px from a box), and every box holds one but {counts['hidden']}, each of them whole inside the picture boxes of the knight and of hounds other than its bearer (a mark under a picture drawn in front of it{': ' + '; '.join(hidden[:NAMED]) if hidden else ''}{f'; and {len(hidden) - NAMED} more, named in the log' if len(hidden) > NAMED else ''})."
+        )
     )
     if faults:
         if q.faults:
@@ -264,7 +284,7 @@ def main():
     f_head, f_small, f_tag, f_foot = font(26, True), font(19), font(20, True), font(24, True)
     FW = even(2 * cw + 3 * PAD)
     lines = [
-        f"Dusk Knight: status rows over 12 moving hounds, cast ({roman}): {words}. LEFT as drawn now, RIGHT the rows of a huddle as ONE row (offer b).",
+        f"Dusk Knight: status rows over 12 moving hounds, cast ({roman}): {words}. LEFT as drawn now, RIGHT " + (f"the same rows AT THE CHIP'S SIZE ({mark_small:.0f} px)." if small else "the rows of a huddle as ONE row (offer b)."),
         f"{viewer} {moved}",
         f"The {name} {W}x{H}, a cut of {cw}x{ch} px at true size; a mark {mark:.0f} px. {rate} pictures a second: every {every}th step of the game's clock ({hz} a second), true speed. {drawn}",
     ]
@@ -277,7 +297,7 @@ def main():
         im = Image.new("RGB", (FW, FH), PAPER)
         d = ImageDraw.Draw(im)
         head(d, lines, fonts, FW - 2 * PAD)
-        for j, way in enumerate(("now", "joined")):
+        for j, way in enumerate(pair):
             x = PAD + j * (cw + PAD)
             im.paste(Image.fromarray(pic("long", s, way)), (x, HEAD))
             tag(d, x, HEAD, f"{WAYS[way]}   rows {len(rec[('long', s, way)]['rows'])}", f_tag)
@@ -285,7 +305,7 @@ def main():
         return im
 
     films = not q.strips_only
-    long_name = f"Dusk Knight - status rows in motion, cast {roman} ({cast}), {name}, as now beside one row, no weapon fires and words by hand, {rate} pictures a second - {FW}x{FH}.mp4"
+    long_name = f"Dusk Knight - status rows in motion, cast {roman} ({cast}), {name}, as now beside {"the chip's size" if small else 'one row'}, no weapon fires and words by hand, {rate} pictures a second - {FW}x{FH}.mp4"
     if films:
         enc = encoder(os.path.join(q.film_dir, long_name), (FW, FH), rate)
         for s in long_steps:
@@ -298,7 +318,7 @@ def main():
     # THE HOP FILM: a panel about the place of the greatest move, from the rows of the hop's own two steps.
     h = hop["step"]
     before = {i: r for r in rec[("hop", h - 1, "joined")]["rows"] for i in r["ids"]} if ("hop", h - 1, "joined") in rec else {}
-    after = {i: r for r in rec[("hop", h, "joined")]["rows"] for i in r["ids"]}
+    after = {i: r for r in rec[("hop", h, "joined")]["rows"] for i in r["ids"]} if ("hop", h, "joined") in rec else {}
     best = None
     for i, r in after.items():
         b = before.get(i)
@@ -308,7 +328,7 @@ def main():
         if best is None or far > best[0]:
             best = (far, i, b, r)
     if best is None:
-        rows = rec[("hop", h, "joined")]["rows"]
+        rows = rec[("hop", h, "joined")]["rows"] if ("hop", h, "joined") in rec else []
         cx = float(np.mean([r["x"] for r in rows])) if rows else cw / 2
         cy = float(np.mean([r["foot"] for r in rows])) if rows else ch / 2
         hop_far, hop_body = 0.0, -1
@@ -322,59 +342,60 @@ def main():
         y = int(min(max(0, round(my - hh / 2)), ch - hh))
         return x, y, w, hh
 
-    px, py, pw, ph = box(HOP_PANEL, cx, cy)
-    ways3 = ("now", "joined", "eased")
-    FW2 = even(3 * pw + 4 * PAD)
-    f_head2, f_small2, f_tag2 = font(22, True), font(16), font(15, True)
-    lines2 = [
-        f"Dusk Knight: status rows over 12 moving hounds, cast ({roman}), the ONE SECOND round the greatest move of a joined row in one step, drawn at EVERY step of the game's clock.",
-        f"{viewer} {moved}",
-        f"The {name} {W}x{H}, a cut of {pw}x{ph} px at true size; a mark {mark:.0f} px. Steps {hop_steps[0]} to {hop_steps[-1]} ({hop['by']}). At step {h} the row that holds hound {hop_body}'s words goes {hop_far:.0f} px on the screen in one step; a hound's own greatest move in a step is {m['now']['measure']['body']['ground']:.1f} px over the ground. {drawn}",
-    ]
-    fonts2 = [f_head2, f_small2, f_small2]
-    HEAD2 = head_height(lines2, fonts2, FW2 - 2 * PAD)
-    FH2 = even(HEAD2 + ph + FOOT + 1)
-    short = {"now": "AS DRAWN NOW", "joined": "ONE ROW (b)", "eased": "ONE ROW, eased (the least cure)"}
+    if not small:
+        px, py, pw, ph = box(HOP_PANEL, cx, cy)
+        ways3 = ("now", "joined", "eased")
+        FW2 = even(3 * pw + 4 * PAD)
+        f_head2, f_small2, f_tag2 = font(22, True), font(16), font(15, True)
+        lines2 = [
+            f"Dusk Knight: status rows over 12 moving hounds, cast ({roman}), the ONE SECOND round the greatest move of a joined row in one step, drawn at EVERY step of the game's clock.",
+            f"{viewer} {moved}",
+            f"The {name} {W}x{H}, a cut of {pw}x{ph} px at true size; a mark {mark:.0f} px. Steps {hop_steps[0]} to {hop_steps[-1]} ({hop['by']}). At step {h} the row that holds hound {hop_body}'s words goes {hop_far:.0f} px on the screen in one step; a hound's own greatest move in a step is {m['now']['measure']['body']['ground']:.1f} px over the ground. {drawn}",
+        ]
+        fonts2 = [f_head2, f_small2, f_small2]
+        HEAD2 = head_height(lines2, fonts2, FW2 - 2 * PAD)
+        FH2 = even(HEAD2 + ph + FOOT + 1)
+        short = {"now": "AS DRAWN NOW", "joined": "ONE ROW (b)", "eased": "ONE ROW, eased (the least cure)"}
 
-    def hop_frame(s, word):
-        im = Image.new("RGB", (FW2, FH2), PAPER)
-        d = ImageDraw.Draw(im)
-        head(d, lines2, fonts2, FW2 - 2 * PAD)
-        for j, way in enumerate(ways3):
-            x = PAD + j * (pw + PAD)
-            im.paste(Image.fromarray(pic("hop", s, way)[py:py + ph, px:px + pw]), (x, HEAD2))
-            tag(d, x, HEAD2, f"{short[way]}   rows {len(rec[('hop', s, way)]['rows'])}", f_tag2)
-        d.text((PAD, HEAD2 + ph + 8), f"{word}   step {s}", font=f_foot, fill=INK)
-        if s == h:
-            d.text((FW2 - PAD - f_foot.getlength("THE GREATEST MOVE IS IN THIS STEP"), HEAD2 + ph + 8), "THE GREATEST MOVE IS IN THIS STEP", font=f_foot, fill=MARKED)
-        return im.tobytes()
+        def hop_frame(s, word):
+            im = Image.new("RGB", (FW2, FH2), PAPER)
+            d = ImageDraw.Draw(im)
+            head(d, lines2, fonts2, FW2 - 2 * PAD)
+            for j, way in enumerate(ways3):
+                x = PAD + j * (pw + PAD)
+                im.paste(Image.fromarray(pic("hop", s, way)[py:py + ph, px:px + pw]), (x, HEAD2))
+                tag(d, x, HEAD2, f"{short[way]}   rows {len(rec[('hop', s, way)]['rows'])}", f_tag2)
+            d.text((PAD, HEAD2 + ph + 8), f"{word}   step {s}", font=f_foot, fill=INK)
+            if s == h:
+                d.text((FW2 - PAD - f_foot.getlength("THE GREATEST MOVE IS IN THIS STEP"), HEAD2 + ph + 8), "THE GREATEST MOVE IS IN THIS STEP", font=f_foot, fill=MARKED)
+            return im.tobytes()
 
-    slow_rate = hz // QUARTER
-    hop_name = f"Dusk Knight - status rows in motion, cast {roman} ({cast}), {name}, the hop second at every step, now and one row and eased, {hz} pictures a second three times then a quarter speed ({slow_rate} a second) - {FW2}x{FH2}.mp4"
-    if films:
-        enc = encoder(os.path.join(q.film_dir, hop_name), (FW2, FH2), hz)
-        true = [hop_frame(s, f"TRUE SPEED, {hz} pictures a second") for s in hop_steps]
-        for _ in range(TRUE_RUNS):
+        slow_rate = hz // QUARTER
+        hop_name = f"Dusk Knight - status rows in motion, cast {roman} ({cast}), {name}, the hop second at every step, now and one row and eased, {hz} pictures a second three times then a quarter speed ({slow_rate} a second) - {FW2}x{FH2}.mp4"
+        if films:
+            enc = encoder(os.path.join(q.film_dir, hop_name), (FW2, FH2), hz)
+            true = [hop_frame(s, f"TRUE SPEED, {hz} pictures a second") for s in hop_steps]
+            for _ in range(TRUE_RUNS):
+                for _ in range(HOLD):
+                    enc.stdin.write(true[0])
+                for raw in true:
+                    enc.stdin.write(raw)
+                for _ in range(REST):
+                    enc.stdin.write(true[-1])
+            del true
+            slow = [hop_frame(s, f"A QUARTER OF THE SPEED, {slow_rate} pictures a second") for s in hop_steps]
             for _ in range(HOLD):
-                enc.stdin.write(true[0])
-            for raw in true:
-                enc.stdin.write(raw)
+                enc.stdin.write(slow[0])
+            for raw in slow:
+                for _ in range(QUARTER):
+                    enc.stdin.write(raw)
             for _ in range(REST):
-                enc.stdin.write(true[-1])
-        del true
-        slow = [hop_frame(s, f"A QUARTER OF THE SPEED, {slow_rate} pictures a second") for s in hop_steps]
-        for _ in range(HOLD):
-            enc.stdin.write(slow[0])
-        for raw in slow:
-            for _ in range(QUARTER):
-                enc.stdin.write(raw)
-        for _ in range(REST):
-            enc.stdin.write(slow[-1])
-        del slow
-        enc.stdin.close()
-        if enc.wait() != 0:
-            sys.exit("status chase film: ffmpeg failed on the hop film")
-        written.append(os.path.join(q.film_dir, hop_name))
+                enc.stdin.write(slow[-1])
+            del slow
+            enc.stdin.close()
+            if enc.wait() != 0:
+                sys.exit("status chase film: ffmpeg failed on the hop film")
+            written.append(os.path.join(q.film_dir, hop_name))
 
     # THE STRIPS, at true size.
     if q.proof_dir:
@@ -422,19 +443,21 @@ def main():
                 else:
                     sys.exit("status chase film: a strip does not fit under its weight")
 
-        strip_tag = {"now": "NOW", "joined": "ONE ROW (b)", "eased": "ONE ROW, EASED"}
-        # The hop strip's still holds both ends of the hop and room about them.
-        hop_w = HOP_CUT[0] if best is None else max(HOP_CUT[0], int(abs(best[3]["x"] - best[2]["x"]) + HOP_ROOM * mark))
-        hop_h = HOP_CUT[1] if best is None else max(HOP_CUT[1], int(abs(best[3]["foot"] - best[2]["foot"]) + HOP_ROOM * mark))
-        col_lists = [[h + k for k in ks if (h + k) in hop_steps] for ks in HOP_COLS]
-        written.append(strip(
-            f"Dusk Knight: status rows in motion, cast ({roman}), the {name}: the hop second, the step before the greatest move, its own step ({h}, in red) and later ones, at true size. NOT HELD, DEV PAGE ALONE.",
-            [f"{viewer} {moved}",
-             f"Cast ({roman}): {words}. Step {h} holds the greatest move of a joined row in one step: {hop_far:.0f} px on the screen, beside a hound's own {m['now']['measure']['body']['ground']:.1f} px over the ground. A mark {mark:.0f} px. {drawn}",
-             proved],
-            col_lists, [("hop", w) for w in ways3], (hop_w, hop_h), lambda s: (cx, cy - mark / 2), "the hop second, strip", hop_h))
+        strip_tag = {"now": "NOW", "joined": "ONE ROW (b)", "eased": "ONE ROW, EASED", "small": "AT THE CHIP'S SIZE"}
+        if not small:
+            # The hop strip's still holds both ends of the hop and room about them.
+            hop_w = HOP_CUT[0] if best is None else max(HOP_CUT[0], int(abs(best[3]["x"] - best[2]["x"]) + HOP_ROOM * mark))
+            hop_h = HOP_CUT[1] if best is None else max(HOP_CUT[1], int(abs(best[3]["foot"] - best[2]["foot"]) + HOP_ROOM * mark))
+            col_lists = [[h + k for k in ks if (h + k) in hop_steps] for ks in HOP_COLS]
+            written.append(strip(
+                f"Dusk Knight: status rows in motion, cast ({roman}), the {name}: the hop second, the step before the greatest move, its own step ({h}, in red) and later ones, at true size. NOT HELD, DEV PAGE ALONE.",
+                [f"{viewer} {moved}",
+                 f"Cast ({roman}): {words}. Step {h} holds the greatest move of a joined row in one step: {hop_far:.0f} px on the screen, beside a hound's own {m['now']['measure']['body']['ground']:.1f} px over the ground. A mark {mark:.0f} px. {drawn}",
+                 proved],
+                col_lists, [("hop", w) for w in ways3], (hop_w, hop_h), lambda s: (cx, cy - mark / 2), "the hop second, strip", hop_h))
         # The long film's strip: the step with the fewest joined rows, the step with the most after the first quarter, and the drawn step nearest the hop.
-        rows_of = {s: len(rec[("long", s, "joined")]["rows"]) for s in long_steps}
+        # (Of the pair small no still of the joined rows is made: the rows the code counted in pass one, step by step.)
+        rows_of = {s: (facts["series"]["joined"]["rows"][s] if small else len(rec[("long", s, "joined")]["rows"])) for s in long_steps}
         late = [s for s in long_steps if s >= steps // 4]
         closed = min(late, key=lambda s: (rows_of[s], s))
         parted = max(late, key=lambda s: (rows_of[s], -s))
@@ -448,8 +471,9 @@ def main():
         written.append(strip(
             f"Dusk Knight: status rows in motion, cast ({roman}), the {name}: stills of the long film at true size. NOT HELD, DEV PAGE ALONE.",
             [f"{viewer} {moved}",
-             f"Cast ({roman}): {words}. Above as drawn now, below the rows of a huddle as one row (offer b). The steps: the fewest joined rows, the most, and the drawn step nearest the hop. A mark {mark:.0f} px. {drawn}"],
-            col_lists, [("long", "now"), ("long", "joined")], LONG_CUT, pack, "stills of the long film, strip", 200))
+             (f"Cast ({roman}): {words}. Above as drawn now (a mark {mark:.0f} px), below the same rows at the chip's size ({mark_small:.0f} px; the working rule for a plain foe). The steps: the pack closest together, the pack most parted, and the drawn step nearest step {h} (where a joined row would move farthest; nothing is joined here). {drawn}" if small else
+              f"Cast ({roman}): {words}. Above as drawn now, below the rows of a huddle as one row (offer b). The steps: the fewest joined rows, the most, and the drawn step nearest the hop. A mark {mark:.0f} px. {drawn}")] + ([proved] if small else []),
+            col_lists, [("long", w) for w in pair], LONG_CUT, pack, ("stills of the film at the chip's size, strip" if small else "stills of the long film, strip"), 200))
     for path in written:
         print(f"status chase film: wrote {os.path.relpath(path, ROOT) if path.startswith(ROOT) else path} ({os.path.getsize(path)} bytes)")
 
