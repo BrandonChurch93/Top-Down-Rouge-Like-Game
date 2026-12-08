@@ -1,5 +1,60 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 8, 2026, 12:47 AM MT (clock read). D EVENTS: the PICK mark of O1946, a comment alone: dd36ab44a631109b63b0f57057b35b1558f2ee58; and the lead's question by reading: CAN A GOLD RUNNER NEVER COME? YES, in one narrow case
+
+ONE commit over 23631ecb (D WORDS, taken by the lead at 12:30 AM), on agent/enemies-told. It moves one
+file, src/sim/director/index.ts, by seven lines of comment in runEvents: the PICK mark the lead ordered at
+12:30 AM ("YOUR PICK YES. The order by kind stands as built, with the PICK mark in your next sha"). No line
+of code moves (MEASURED: the diff holds added comment lines alone).
+
+MEASURED, alone on dd36ab44 (12:33:47 to 12:47:01 AM MT, niced, nothing beside it): tsc exit 0; own list
+(tests/sim/enemies + tests/sim/director) at 0.75: 230 files passed, 6336 passed, 0 failed, 1 skipped,
+1 todo (746.83 s); build exit 0 (built in 15.27 s).
+NOT RUN on it, since no line of code moves: the own list at 1.00, tests/sim/boss, the neighbours, main's 17
+rides, the whole npm test. Their measures stand on 66f49834, the entry below. MANIFEST not moved; no ride
+stored; no ride's hash moves; no new skip, todo or expected fail. PICKS: 213 lines in 25 files (one new:
+src/sim/director/index.ts, runEvents). Files outside my folders: none.
+
+THE LEAD'S QUESTION ("ONE LINE BY READING, no ride run for it: can a gold runner who waits behind the three
+kinds come so late that the 20 s before the last boss warning, or the end of the level, take him away?").
+All of it is STATED: read in runEvents and sendGold and counted by hand on the data's numbers; no ride run.
+
+What the code does. On a tick the wave's clock runs, with the gap over (ev_min_gap_s, 20 s since the last
+event) and no boss near (ev_boss_clear_s, the 20 s before a fight that is not done): the due kinds are
+asked in the order stampede, ring, ambush, and the first that may start is told; a kind with no room or no
+place is passed and "holds no other event back". Only on a tick none of the three is told is the runner
+sent, if his time is due and the runner before him is off the field. A kind that is told takes its next
+time from its DUE time (next + every), not from the tick it started on. A runner's time that waits has no
+end of its own. The level's last fight stands at the level's length (600 s; 900 s on the lord's level), so
+after the clear window before it no event starts.
+
+With nothing held back (every kind starts on its first tick), counted by hand:
+- a 10 minute level, fights at 300 and 600: stampede 120; RUNNER 140 (due 135); stampede 210; ring 240;
+  stampede 300, ambush 320; stampede 390, ring 410, ambush 430; stampede 480; RUNNER 500 (due 480); ring
+  540, ambush 560. He comes 80 s before the clear window (580).
+- a 10 minute level, fights at 210, 420 and 600: the same two times, 140 and 500.
+- the lord's level, fights at 300, 600, 900: RUNNER 180 (due 180), 510 (due 510), and the third, due 675:
+  stampede 660, ambush 680, ring 700 (due 690), RUNNER 720. That is the data builder's measure (720.0), and
+  it leaves him 160 s before the clear window (880).
+
+THE CASE in which he never comes. The last runner of a 10 minute level (due 480) has at most five ticks
+with the gap over before the clear window at 580 (20 s apart once kinds start). Three are the kinds' own
+(stampede 480, ring 540, ambush 540). If the ring and the ambush were BOTH held back from before 8:00 (no
+room under the event's cap, or no place inside the walls of a level with walls) and both become free in
+about the 40 s after 8:00, each starts twice: once for the time it owed and once for 540, since its next
+time is counted from its due time. Then the five ticks are stampede, ring, ambush, ring, ambush; the clear
+window follows, then the last boss, and the runner of 8:00 never comes in that level. If the kinds stay
+held, he comes (they hold nobody back); if they come free earlier, they are spent before 8:00. On the
+lord's level the third runner has ten such ticks and the kinds' own take five or six, so it needs four or
+five owed starts in 200 s: narrower still. The first runner (135) cannot be taken: only the stampede is
+due before him.
+
+MY PICK: it stands as built for now: the case needs two kinds held for a minute or more and freed in one
+narrow window, and what the player loses is one runner's gold. If the lead wants it closed, the cure that
+moves fewest rides (STATED, not measured): the runner goes before the kinds on the one tick from which no
+later tick with the gap over is left before the last fight's clear window (now + ev_min_gap_s reaches it).
+It moves no ride in which he came earlier than that tick. A sha of its own, red first, on the lead's word.
+
 ## Dec 8, 2026, 12:25 AM MT (clock read). D WORDS (row R6): the enemies and the director ask the shared words of the contract: 66f49834bdc805d2cf9c54218870843f0fc1c0e8
 
 ONE commit over 7a979019 (D TOLD rev 2, taken by the lead at 11:04 PM), on the same branch
