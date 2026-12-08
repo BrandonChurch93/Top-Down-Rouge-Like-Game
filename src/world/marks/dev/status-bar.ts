@@ -258,7 +258,9 @@ export function barRowLift(look: StatusMarkLook, pictured = false): number {
  * it; with `kept` a mark's place is its number among the five in that order.
  * `stacks`, `pip` (MARKS 150): the stacks handed and the pips' look, for what is drawn of the first mark of `flush`.
  */
-export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, shown: readonly string[], chip?: string, way?: string, pictured = false, order?: string, stacks: StatusStacks = {}, pip?: StatusPipLook): { look: StatusMarkLook; x: number }[] {
+export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, shown: readonly string[], chip?: string, way?: string, pictured = false, order?: string, stacks: StatusStacks = {}, pip?: StatusPipLook, whole = false): { look: StatusMarkLook; x: number }[] {
+  // RED (MARKS 153): `whole` is taken and not yet heeded.
+  void whole;
   const place = barRowPlace(sink, view, chip);
   if (place === null) return [];
   const row = barRowInOrder(shown, order);
@@ -298,7 +300,7 @@ export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthP
  * or `contract`: the row as it is.
  * Gives whether the bar was laid and the marks of the row.
  */
-export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip: boolean | string = false, share?: number, way?: string, order?: string): { bar: boolean; marks: number } {
+export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip: boolean | string = false, share?: number, way?: string, order?: string, whole = false): { bar: boolean; marks: number } {
   const on = screenOf(sink, share);
   const place = barRowPlace(sink, view, chip);
   if (on === null || place === null) return { bar: false, marks: 0 };
@@ -320,6 +322,6 @@ export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'w
   let marks = 0;
   // A sink that lays no picture lays the marks by code: the row is then set by the code's boxes.
   const drawn = pictured && sink.picture !== undefined;
-  for (const m of barRowPlaces(sink, view, shown, chip, way, drawn, order, stacks, pip)) marks += layStatusRow(sink, [m.look], m.x, place.foot - (way === 'level' ? barRowLift(m.look, drawn) * place.size : 0), place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look);
+  for (const m of barRowPlaces(sink, view, shown, chip, way, drawn, order, stacks, pip, whole)) marks += layStatusRow(sink, [m.look], m.x, place.foot - (way === 'level' ? barRowLift(m.look, drawn) * place.size : 0), place.size, 1, pictured, stacks, STATUS_PIP.way, pip ?? STATUS_PIP.look);
   return { bar: true, marks };
 }
