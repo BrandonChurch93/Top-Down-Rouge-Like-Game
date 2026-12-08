@@ -24,6 +24,31 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 177: A PROBE, NO CODE: THE LONE PIXELS OF MARKS 175 LIE ON THE EDGE'S OWN TWO BORDERS AND NOWHERE ELSE; THE LINE STANDS WHERE IT STOOD TO LESS THAN A TENTH OF A PIXEL (4:24 PM MT, Dec 8, 2026; 7,854 working minutes)
+
+MY OWN ROW, named to the lead in the hand-in of MARKS 176 at 4:21 PM MT ("that open thing, as a probe ... reported with figures; a sha only if it finds a fault"). IT FOUND NO FAULT. THIS SHA IS OF THE REPORT ALONE, said plainly against my own words: the block needs a sha to be kept. ONE sha over 9a708192c674f57cbaf9cf53ac9cc79ae8e205bb (MARKS 176); main not merged; nothing of the game, of the tests or of the tools changed.
+NOT AS NAMED, said plainly: I named "the old and the new box of one tick drawn on the dev page"; I did NOT draw them. I measured the 64 pairs of stills of MARKS 175 that lie in out/ (before: the painter of f41f1925; after: 94e07e6a; four windows, V1 and V5, eight moments; drawn in software). A throwaway script of mine, /tmp/m177/probe.py, in no sha; its output out/work/marks/run/m177-probe.log. Every figure below is STATED, a probe's: no test holds it.
+
+WHAT WAS OPEN (MARKS 175): farther than 0.8 L from the apex 448 pixels differ between before and after, lone ones along the edge's line; why, I had only STATED.
+
+HOW IT WAS MEASURED: in each still the edge's pale pixels beyond 0.8 L from the apex (their exact colour, read from the picture) are fitted with one straight line, before and after apart; each far pixel that differs is then placed by how far its centre lies from the line's middle, and by what it was and what it became (the pale line, its dark surround, or another colour).
+- 54 of 64 stills fitted, 401 of the 448 pixels. NOT MEASURED: 10 stills, 47 pixels: the 8 at 90 hundredths (the edge is fading there and wears no exact colour) and ipad V5 filled-50 and wide V5 filled-06 (too few pale pixels in the open to fit).
+- AT THE PALE LINE'S BORDER: 188 pixels changed between pale and dark (86 pale to dark, 102 dark to pale), their centres 0.0141 to 0.0154 L from the line's middle, a band 0.0012 L broad (by my reading of the painter's widths earlier today the pale line is 0.03 L broad, its border 0.015 L from the middle, and its surround 0.031 L more, 0.046 L: figures NOT read again for this row, set here beside the measure, not under it).
+- THE REST, 213 pixels, changed to or from a colour that is neither (97 dark to another colour, 108 another to dark, 8 between two other colours). Of them 208 lie AT THE SURROUND'S OUTER BORDER, 0.0437 to 0.0466 L from the middle, the median 0.0460, a band 0.0029 L broad;
+- and 5 lie at the pale line's border (0.0148 to 0.0152 L), where a colour is not exact (a body's shade over the line, by my reading: NOT LOOKED AT).
+- NOWHERE ELSE: 188 and 208 and 5 make the 401. And about as many pixels went each way at each border: the line grew neither broader nor thinner.
+- THE FITTED LINE, before against after: turned by 0.0877 px at its end at the most, moved across by 0.0235 px at the most.
+
+WHAT IT SAYS: the line of MARKS 175 stands where the line of MARKS 174 stood, to less than a tenth of a pixel by this fit; the pixels that differ are border pixels whose centres lie so near a border that they fell to its other side. WHY they fell (STATED, my reading, still NOT PROVED): the box is drawn from a new beginning and the drawing rounds its corners to its own fine grid, so a slanted border shifts by a fraction of a pixel; how large that fraction is, the fit cannot say. UNKNOWN on a real phone or a real GPU: these stills are drawn in software. NO FAULT TO CURE by my judgment: nothing a player could see; said so that the lead can overrule.
+
+NOT LOOKED AT: any picture for this row (figures alone). NOT RUN: any test (no file of the game, of the tests or of the tools moved since the LIST of MARKS 176: 235 files, 3787 tests, exit 0); the whole npm test. NOT PLAYED: the stored rides.
+
+NOT DONE (carried): Brandon's word on the iPad's size (32 stands) and on the name's value; the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a); waits on the lead's order of the pack cut); the grey floor and the ring in the Warden's place on the dev page's LA2 (seen at MARKS 176, UNKNOWN, mailed).
+
+Free space at the writing: 3087 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
 ## MARKS 176: THE SAME FAULT SOUGHT ON THE CONE WITH THE HOLE: NONE FOUND, NO CURE; A CLAUSE THAT MEASURES IT STAYS. THE RULING ON MARKS 175 IS WRITTEN INTO THE HEADS (4:20 PM MT, Dec 8, 2026; 7,850 working minutes)
 
 THE RULING ON MARKS 175 (the lead, MP7, 4:11 PM MT, Dec 8, on his look at the held sheet whole and at two pairs at true size): "(a) YES: the edge is the whole chord of the painted fan and its inner end lies under the rims pale line at the round corner about the apex. (b) YES: on a cone wider than a quarter turn the line carried back ends at the other sides painted line. TAKEN AS BUILT: 94e07e6ac73d73bd17763cc027f66c7bfaac5d67 rides the round after in the place of f41f1925". The block of MARKS 175 below says "NOT YET RULED": it stands as mailed; this line is the newer.
