@@ -42,9 +42,10 @@ const agreed = (list) => (Math.max(...list) < 0 || Math.min(...list) > 0 ? least
 export function judge(look, register, edges, faces = /** @type {Record<string, { caps: number }> | null} */ (null)) {
   // THE BODY OF THE CAPITALS: of a word on one line, no more rows over its line than a capital of its size and weight stands on (src/ui/face-ink.json `caps`, and the row
   // over them that holds their ink too). A stem of a small letter, the flag of a figure and an accent stand over the capitals and are not counted, as a tail under the line is not.
+  // A word the composer tells on several lines is a block: its body runs from its first capitals to its last line, as read.
   const capOf = (k, t) => {
     const face = faces?.[String(t.weight)];
-    return face === undefined || face === null ? k.cap : Math.max(k.cap, k.base - (Math.round(face.caps * t.sizePx * (t.fit ?? 1)) + 1));
+    return face === undefined || face === null || (t.told?.length ?? 1) > 1 ? k.cap : Math.max(k.cap, k.base - (Math.round(face.caps * t.sizePx * (t.fit ?? 1)) + 1));
   };
   const { items, inks, w: W, h: H } = look;
   const kindOf = (it) => {
