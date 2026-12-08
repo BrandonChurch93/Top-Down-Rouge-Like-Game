@@ -3701,8 +3701,10 @@ export class SceneModel {
       // its painter lets it fall from its flight, and one with no word died on the ground.
       if (d.air) it.state = DEAD_ALOFT;
       // A big body that died in its opening says so (bodies.ts, DeadBody.open: the lead's order of Dec 8, 2026,
-      // 3:31 AM MT): the bit its living item said at its last living tick, so that its painter does not stand
-      // it up to die. The word of `state` is not laid: on a dead item it says 'aloft' alone (above).
+      // 3:31 AM MT): the bit, where its living item said the bit AND the word of the opening at its last
+      // living tick (his order of 4:45 AM MT: a death in an open recovery or a wall stun lays none), so that
+      // its painter does not stand it up to die. The word of `state` is not laid: on a dead item it says
+      // 'aloft' alone (above).
       // To undo: this one line.
       if (d.open) it.flags |= FLAG.open;
       // A part that died with its boss says how it stood (T51; bodies.ts, partsFell).
