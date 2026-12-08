@@ -1,0 +1,17 @@
+{
+  "_note": "Made by tests/ui/binders/frame-face.py from the pictures of public/assets/ui/kit; do not edit by hand. A row a frame of the kit: file, size and sha256 of the picture it was read from; face: [top, foot], how many rows of the picture, from its top and from its foot, are rim and not the painted face.",
+  "parts": {
+    "plate.row": {
+      "file": "kit/plate.row.webp",
+      "size": [
+        748,
+        176
+      ],
+      "sha256": "ec7ee98c57eddb935e4eeb4deb2d334c5ea00ca5c9bd2fc0769a48470fcbc1ed",
+      "face": [
+        10,
+        10
+      ]
+    }
+  }
+}
