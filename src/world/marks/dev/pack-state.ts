@@ -267,8 +267,8 @@ export interface Asked {
   barStrip?: boolean | 'track' | 'ring';
   /** With `bar`: true, the stand-in's bar at its named low share of health (dev/status-bar.ts, BAR_LOW; MARKS 141), the fill ending to the left of the row; left out, the share the UI's layout names. */
   barLow?: boolean;
-  /** With `bar`: the way of the bar's row (dev/status-bar.ts, BAR_ROW_WAYS; MARKS 143, an offer): `kept`, a place kept for each of the five; `left` (MARKS 147), the row grown from the left end of the five; `edge` (MARKS 148), the row grown from the bar's own left end; left out or `close`, the row as it is laid now. */
-  barWay?: 'close' | 'kept' | 'left' | 'edge';
+  /** With `bar`: the way of the bar's row (dev/status-bar.ts, BAR_ROW_WAYS; MARKS 143, an offer): `kept`, a place kept for each of the five; `left` (MARKS 147), the row grown from the left end of the five; `edge` (MARKS 148), the row grown from the bar's own left end; `flush` (MARKS 149), that row with what is drawn of its first mark at the bar's left edge; left out or `close`, the row as it is laid now. */
+  barWay?: 'close' | 'kept' | 'left' | 'edge' | 'flush';
   /**
    * Of the lay `status` alone: the view the still's ride starts at, a row of the list `field_zoom_start_choices`
    * handed as the ride's own (RunStart.fieldZoomStart): `closest`, the least row (a mark is drawn largest);
