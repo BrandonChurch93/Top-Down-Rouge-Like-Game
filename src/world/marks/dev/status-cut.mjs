@@ -38,12 +38,9 @@ const REFS = {
   st1: { repo: 'assets-src/fx-status/original/st1_marks_bare.png', looks: ['bleed', 'burn', 'chill', 'rot'] },
   st2: { repo: 'assets-src/fx-status/original/st2_marks_badge.png', looks: ['shock'] },
 };
-/**
- * The device pixels to one point of each judged window: this script's own (STATED: the computer 1, the iPad
- * 2, the phones 3; config/showcase.json names the windows' pixels alone). tests/world/marks/
- * status-pictures.test.ts holds the same table.
- */
-const PX_A_POINT = { wide: 1, ipad: 2, phoneUpright: 3, phoneSideways: 3 };
+// The device pixels to one point of a judged window are the game's own (MARKS 170, before it a table typed
+// here): the device scale its window rule gives a window of those pixels (src/ui/window-rule.ts,
+// referenceWindow), which the app hands the scene. A window that is none of the rule's shapes stops the cut.
 /** The list's own name: the folder it lies in, as a pack's is. */
 const PACK = 'status';
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -73,19 +70,22 @@ try {
   const status = await ts.load('src/world/marks/status.ts');
   const data = await ts.load('src/data/index.ts');
   const { visibleArea } = await ts.load('src/core/window.ts');
+  const { referenceWindow } = await ts.load('src/ui/window-rule.ts');
   const rule = { areaL2: data.settingNumber('view_area_L2'), minAspect: data.settingNumber('view_min_aspect'), maxAspect: data.settingNumber('view_max_aspect') };
   const windows = [];
   let boxPx = 0;
   for (const [name, w] of Object.entries(config().windows)) {
     if (typeof w !== 'object' || !w.width || !w.height) continue;
-    if (!(PX_A_POINT[name] > 0)) stop(`the window ${name} of config/showcase.json has no pixels a point named here`);
+    let pxAPoint = 0;
+    try { pxAPoint = referenceWindow(name, { width: w.width, height: w.height }).deviceScale; } catch (e) { stop(`the window ${name} of config/showcase.json: ${e instanceof Error ? e.message : e}`); }
+    if (!(pxAPoint > 0)) stop(`the window ${name} of config/showcase.json has no pixels a point by the game's window rule`);
     const at100 = visibleArea(w.width, w.height, rule).pxPerL;
     const views = [...new Set([data.settingNumber('field_zoom_start'), ...data.settingNumbers('field_zoom_start_choices'), 1])].sort((p, q) => p - q).map((zoom) => {
       const pxPerL = at100 / zoom;
-      return { zoom, pxPerL, markPx: status.statusMarkSizeL({ pointL: PX_A_POINT[name] / pxPerL }) * pxPerL };
+      return { zoom, pxPerL, markPx: status.statusMarkSizeL({ pointL: pxAPoint / pxPerL }) * pxPerL };
     });
     for (const v of views) boxPx = Math.max(boxPx, v.markPx);
-    windows.push({ name, width: w.width, height: w.height, pxAPoint: PX_A_POINT[name], views });
+    windows.push({ name, width: w.width, height: w.height, pxAPoint, views });
   }
   if (!(boxPx > 0)) stop('no window was read');
   const boxes = {};
