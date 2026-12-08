@@ -2,11 +2,11 @@
 
 Made by `node pipeline/art/ui_kit.base_table.mjs` from the kit as built and the carried layouts; never edited by hand. MEASURED on the files; the times a screen stands in a ride are PICKS of the script (its `WHEN`, with their places). A picture costs its width times its height times 4 bytes while it is loaded; MB is 1,000,000 bytes, as in the picture ledger.
 
-THE BASE OF THE KIT: 123 files, 57,400,612 B (57.4 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
+THE BASE OF THE KIT: 128 files, 57,450,572 B (57.5 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
 
 | When it is first needed in a ride | Files | Bytes loaded | MB |
 |---|---:|---:|---:|
-| LIVE: the ride goes on under it | 49 | 12,782,492 | 12.8 |
+| LIVE: the ride goes on under it | 54 | 12,832,452 | 12.8 |
 | OPENS OUT OF PLAY: in one step, the ride standing still under it | 67 | 41,898,632 | 41.9 |
 | FROM AN OPEN PAUSE only | 1 | 1,241,280 | 1.2 |
 | THE RIDE'S END only | 0 | 0 | 0.0 |
@@ -53,7 +53,7 @@ The widest draw of a file is its own width times the largest scale it is drawn a
 
 CUT WIDER THAN ANY USE: 21 files, 10,193,796 B loaded (10.2 MB). REASONED from the measure, nothing cut: each at its widest draw would load 8,517,648 B, 1,676,148 B less (1.7 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 50 files.
 
-DRAWN LARGER THAN CUT in some window: 52 files; in a judged window: 32. AT ITS OWN SIZE: 39. NOT DRAWN by the page: 11.
+DRAWN LARGER THAN CUT in some window: 52 files; in a judged window: 32. AT ITS OWN SIZE: 39. NOT DRAWN by the page: 16.
 
 The largest free trims, by the bytes a cut to the widest draw would give back:
 
@@ -185,10 +185,15 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/pips.diamond.empty.png` | 58 x 60 | 13,920 | 58 (1.000; 3840 x 2160; banish_confirm/banish_carried_computer) | 44 | 0 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm, settings |  |  |
 | `kit/pips.diamond.filled.png` | 58 x 60 | 13,920 | 58 (1.000; 3840 x 2160; banish_confirm/banish_carried_computer) | 44 | 0 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, save_notices, teach_captions | credits, end_run_confirm, leave_prompt, remap_keys, restart_confirm, save_notices, settings | buy_confirm, defeat, mount_won, refund_confirm, upgrades |  |
 | `kit/divider.star.png` | 56 x 60 | 13,440 | 56 (0.985; 1290 x 2796; chest/chest_overflow_upright_phone; stand-in) | 51 | 0 | boss_warning (awaited) | chest (awaited) |  |  |  |
+| `kit/icon.status.chill.png` | 53 x 58 | 12,296 | not drawn by the page |  |  | boss_bar (awaited) |  |  |  |  |
+| `kit/icon.status.burn.png` | 48 x 59 | 11,328 | not drawn by the page |  |  | boss_bar (awaited) |  |  |  |  |
 | `kit/pips.star.filled.png` | 54 x 51 | 11,016 | 54 (1.000; 3840 x 2160; boss_bar/bar_level_clear_computer) | 39 | 0 | boss_bar, hud, land_rules | chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up | credits, settings |  |  |
 | `kit/icon.chevrons.png` | 60 x 44 | 10,560 | 70 (1.165; 2752 x 2064; boss_bar/bar_runner_escaping_ipad) | 52 | -10 | boss_bar |  |  |  |  |
+| `kit/icon.status.rot.png` | 50 x 52 | 10,400 | not drawn by the page |  |  | boss_bar (awaited) |  |  |  |  |
+| `kit/icon.status.shock.png` | 48 x 51 | 9,792 | not drawn by the page |  |  | boss_bar (awaited) |  |  |  |  |
 | `kit/bar.boss.notch.webp` | 19 x 104 | 7,904 | 19 (1.000; 3840 x 2160; boss_bar/bar_level_clear_computer) | 12 | 0 | boss_bar, hud |  |  |  |  |
 | `kit/bar.boss.twin.png` | 20 x 98 | 7,840 | 20 (1.000; 3840 x 2160; boss_bar/bar_twin_computer) | 15 | 0 | boss_bar |  |  |  |  |
+| `kit/icon.status.bleed.png` | 32 x 48 | 6,144 | not drawn by the page |  |  | boss_bar (awaited) |  |  |  |  |
 | `kit/icon.guide_arrow.png` | 39 x 39 | 6,084 | 39 (1.000; 3840 x 2160; boss_warning/warning_boss_computer) | 33 | 0 | boss_warning, hud, teach_captions |  |  |  |  |
 | `kit/plate.lesson.stud.png` | 18 x 18 | 1,296 | 20 (1.094; 1290 x 2796; resume_panel/boss_note_upright_phone) | 18 | -2 | teach_captions | teach_captions |  |  |  |
 | `kit/plate.notice.stud.png` | 9 x 9 | 324 | 10 (1.094; 1290 x 2796; boss_bar/bar_runner_got_away_upright_phone) | 9 | -1 | boss_bar, found_banner, land_rules |  |  |  |  |
