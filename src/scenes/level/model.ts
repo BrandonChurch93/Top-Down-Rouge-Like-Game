@@ -4269,11 +4269,18 @@ export class SceneModel {
     // WHERE IN THE LIST. PICK (the order names no place; the plan's "above the foe"): after every health mark
     // and before the rings of a take and the rider, so that no body and no other body's bar hides a row, and
     // none hides the knight. To undo: the loop moves.
-    // PICKS (the order says "a living body" and no more; each is one condition, easy to undo):
-    //  - none for a body under ground, where no body shows (as the ice: the mapper's row O1217);
-    //  - while the Revive prompt hides the health marks, a body that has one bears its row over its body's
-    //    own top: the picture lists no mark for the row to stand on. To undo: `barsHidden` ends this loop too.
+    // NONE AT ALL WHILE THE REVIVE PROMPT IS UP (the lead's ruling of Dec 8, 2026, 10:53 AM MT, on the marks'
+    // painter's stills of a real ride: "NO STATUS ROW IS LISTED FOR ANY BODY WHILE THE REVIVE PROMPT IS UP,
+    // plain foe or body with a health mark, by the word that hides the bars ... Every row is listed again at
+    // the step the prompt closes, the row of a body with a health mark over its mark as before"): what
+    // stands by the fallen knight reads as his. The same word as the health marks', read on every picture,
+    // nothing kept; the world stands under the prompt, so a row comes back with the foot it had. Before the
+    // ruling a body with a health mark bore its row over its body's own top under the prompt (the scene's
+    // pick of 9:42 AM MT), and the row came down its mark's height in one step and went up again.
+    // PICK (the order says "a living body" and no more; one condition, easy to undo): none for a body under
+    // ground, where no body shows (as the ice: the mapper's row O1217).
     for (const e of bodies) {
+      if (barsHidden) break;
       const row = statusRowLook(e.shown);
       if (row === '' || e.pose === POSE_UNDER || barAtTopShows(state, e.id)) continue;
       if (lookFor('status', row, e.form) === null) continue;
