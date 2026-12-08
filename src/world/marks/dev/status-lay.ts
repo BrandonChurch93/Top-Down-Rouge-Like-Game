@@ -168,7 +168,33 @@ export const STATUS_CLOSE = {
  * row with nothing of another's over it), and gives where the window looks and every body's place, in the
  * list's order. `stacks` true: the bodies' stacks are handed too (statusStacksOf), for Chill's pips.
  */
-export function layStatusClose(_state: State, _words: boolean, _place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy, _stacks = false, _only?: number): { middle: Vec; bodies: Vec[] } {
+export function layStatusClose(state: State, words: boolean, place: (x: number, y: number, kind: 'hound' | 'elite' | 'boar') => Enemy, stacks = false, only?: number): { middle: Vec; bodies: Vec[] } {
   handed.clear();
-  return { middle: { x: 0, y: 0 }, bodies: [] };
+  const p = STATUS_CLOSE.pitch;
+  const rows = Math.max(...STATUS_CLOSE.groups.map((g) => g.row)) + 1;
+  const factor = settingNumber('enemy_sep_factor');
+  const bodies: Vec[] = [];
+  for (const g of STATUS_CLOSE.groups) {
+    // The group's first body in its cell, the cells above the knight; each next as near its last as the rules keep the two.
+    let at: Vec = { x: state.rider.pos.x + g.col * p.x, y: state.rider.pos.y + (g.row - rows - 1) * p.y };
+    let last: Enemy | null = null;
+    for (const b of g.bodies) {
+      const body = place(at.x, at.y, 'hound');
+      if (last !== null) {
+        const kept = factor * (last.radius + body.radius);
+        at = g.way === 'beside' ? { x: at.x + kept, y: at.y } : { x: at.x, y: at.y + kept };
+        body.pos = { ...at };
+        body.prev = { ...at };
+      }
+      if (words && (only === undefined || only === bodies.length)) {
+        body.shown = [...b.shown];
+        if (stacks && 'stacks' in b) handed.set(body.id, b.stacks);
+      }
+      bodies.push(at);
+      last = body;
+    }
+  }
+  const xs = bodies.map((b) => b.x);
+  const ys = bodies.map((b) => b.y);
+  return { middle: { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2 }, bodies };
 }
