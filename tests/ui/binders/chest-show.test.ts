@@ -443,7 +443,8 @@ describe('the chest\'s show', () => {
           layLockWell(kept, cutNone);
           expect(kept, name).toEqual(plain);
           // A tile that wears no frame yet, and a piece of another name, are not renamed.
-          const { part: _bare, ...bare } = structuredClone(plain);
+          const { part: _bare, ...rest } = structuredClone(plain);
+          const bare: LayoutElement = rest;
           layLockWell(bare, cutAll);
           expect(bare.part, name).toBeUndefined();
         }

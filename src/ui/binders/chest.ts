@@ -957,9 +957,30 @@ function bindShowItems(elements: LayoutElement[], overlay: ChestOverlay, rewards
   const stand = spread(elements, places, rewards.length);
   stand.forEach((place, i) => {
     showItem(place.art, rewards[i]!.item);
-    if (place.art !== place.el && (of[i] ?? i) >= locked) delete place.el.part;
+    if (place.art === place.el) return;
+    if ((of[i] ?? i) >= locked) delete place.el.part;
+    else layLockWell(place.el, isCut);
   });
   return { framed, stand: stand.map((place) => place.el) };
+}
+
+/** The well the lock's tiles are composed with: the picture the kit holds for the menus. */
+const CHOSEN_WELL = 'well.art.chosen';
+/**
+ * THE LOCK'S OWN CUT OF THE WELL (the lead's row of Dec 7, 2026, 6:25 PM MT, the kit builder's line for
+ * kit/REQUESTS.md: "where the show draws chest_lock_in, a tile whose part is well.art.chosen is given the name
+ * well.art.chosen.lock where the register holds that row, the name exported"): the twelve files of the lock lay
+ * the menus' large picture of the well inside a ride, and the kit holds a small cut for that place.
+ */
+export const LOCK_WELL = `${CHOSEN_WELL}.lock`;
+
+/**
+ * A framed tile of the lock's file is given the small cut's NAME and nothing else, where the kit has cut it: its
+ * box, its band and its picture stand, and where the register holds no such row the tile wears the well its file
+ * names, as before. A tile with no frame yet, and a piece of any other name, are left as they are.
+ */
+export function layLockWell(tile: LayoutElement, cut: (part: string) => boolean): void {
+  if (tile.part === CHOSEN_WELL && cut(LOCK_WELL)) tile.part = LOCK_WELL;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
