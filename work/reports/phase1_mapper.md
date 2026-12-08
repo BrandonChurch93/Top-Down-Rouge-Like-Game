@@ -1,5 +1,19 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 174 e3b0b0ed8a62c52dde9301964efd0addcc4b65a9 (4:34 AM MT, Dec 8, 2026): HANDED IN by mail to the lead at 4:34 AM MT
+
+- THE SHA: `agent/phase2-map` e3b0b0ed8a62c52dde9301964efd0addcc4b65a9, one commit over rev 173 a1319607, main 17fae168 under it (MEASURED by ancestry, exit 0). It changes `work/OWED.md` alone; `src/data/MANIFEST.json` does not move against main (MEASURED by `git diff --quiet`, exit 0); no file of `replays/` or `judged/` differs from main (MEASURED, 0 names); no ride stored.
+- COUNTS (MEASURED by the script that wrote the file): 1,062 open rows of 2,024 ids; nothing 411, the lead 294, another owner 188, not owed 72, Brandon 68, UNKNOWN 27, the data 2, CONTRACT 3 0, CONTRACT 4 0. Closed 12, new 3, under another wait 8.
+- CLOSED 12, each on a named test of main 17fae168 read by me at its lines: O1868, O1527, O1560, O1528, O1192, O1155, O1421, O649, O642, O1863 (the enemies' builder's, by his mail of 3:43 AM MT and his report on main l.428 to l.451), O224 (the scaffold's todo is a test now), O606 (the effects' painter's test names the taken-out look nowhere).
+- NEW 3: O2022 (two readers of the elites' file fill a hazard's hole; under the elites' builder, my PICK), O2023 (four shas that fell out of T58 and T59, the lead's, by his mail of 4:21 AM MT; MEASURED: each is in my clone and under no main), O2024 (the Powder-Badger's keg in his keys of death, the giants' painter's, by the same mail).
+- UNDER ANOTHER WAIT 8: O481, O695 (not owed, by the owner's word); O1164 (nothing, the riders' builder's); O1380 (the data's builder); O1441, O1788, O1850, O2017 (the lead: a ruling, or the landing of a sha handed in).
+- THE MARK OF THE FIRST TEN MINUTES: 45 open rows; laid on O2017 by the lead's line of 4:21 AM MT; not on O2018 nor on O2014, by his lines.
+- PICKS (7, each in the row it names): O2022 as a new row under the elites' builder; O1882 to the sample mapper; O1514 to the lords' builder; O1441 under the lead; O606 closed on the test's own lines; the lead's (e) of 4:21 AM MT laid on O2003 and in no second row; O481 and O695 not owed.
+- MEASURED on e3b0b0ed, alone on the machine: `npm run parts -- --check` exit 0 (built 248, stand-in 2,061, fallback 1); `tests/tools/parts*.test.ts` 7 files, 54 passed, 0 failed, 0 skipped. NOT RUN: the whole npm test, tsc, the build (a rev of the list alone). Free disk 1,393 MB at 4:34 AM MT.
+- NOT DONE: of the narrower cut (O2010), 5 rows unread (O328, O381, O783, O1319, O1758) and the 225 other rows that name only shas on main. Not in my clone, so placed by no ancestry: 8993eec9, c05ecf7d, e66f8992, 88ffbab1, 87bab175, 271d88f1.
+- FAULT, mine: the 12 closed rows stood open while tests of main held them. QUESTION to the lead with my pick: whether his ruling of 12:28 AM MT closed the Toad's pool's place of the land on O575; pick: no.
+- STATED, a figure of my own run until a test holds it: the list's maker took about seven minutes.
+
 ## OWED rev 174 made once and held back for the lead's mail of 4:21 AM MT (4:24 AM MT, Dec 8, 2026): NOT HANDED IN
 
 - THE LIST WAS MADE at 4:21 AM MT with the mails to 4:06 AM MT in it and is NOT committed: the lead's mail of 4:21 AM MT came as it ended and rules against one mark it laid (row O2018), so it is made anew with that mail in it. The block under this one, of 4:03 AM MT, stands but for what this one says.
