@@ -1,5 +1,54 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 8:14 PM MT: A LOOK AND A COUNT: the Ogre's three quick puffs in a REAL WRONG FOOT, computer and upright phone (the lead's row of 6:47 AM (d), named NEXT at 7:02 PM and 8:06 PM; no hand-in, rides in no round)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+Branch agent/world-effects-crank-steep: THE SCRATCH JOIN still, never a hand-in (the second pack 8dfcc4aa over the round's sha 1e9f8e59 over main d84a114e). The stills were drawn on the tree of b7dbc501 (the count's dev tools). NOTHING BUILT INTO THE GAME for this count.
+- MEASURED on the tree of this commit: tsc 0 (on b7dbc501; this commit adds no .ts); my list (tests/world/effects, tests/engine-math.test.ts, tests/no-clock.test.ts, the three crank tests of tests/world/bodies/big) 49 files, 794 passed / 0 failed / 0 skipped, 5 expected failures; build 0. The whole npm test NOT run.
+- NO TAKE. Takes 37 in all, none new.
+- THE KICK COUNTED IS THE BUILT ONE OF 1e9f8e59, taken for the round after and NOT ON MAIN YET: so "after the row lands" is not met by main; the count is of the tree that will land.
+
+HOW A REAL WRONG FOOT WAS GOT (no stored ride, none stored by me)
+- The page's own rider on level 1.3, seed 20261202, the real Siege-Breaker Ogre of the rules, kept alive by the contract's test switch; from tick 12800 the page steers the rider round the fight's body (dev.ts, round; ROUND_L 1.5 is a PICK of the dev page, by the card game-plan/boss-cards/LA1-borderland-keep.md l.39).
+- The trip is the RULES' OWN (beat B017, heard by the page), the three steps the rules' own (beat B016). Computer: trip on tick 13249, steps on 13232, 13241, 13249. Upright phone: trip 13226, steps 13209, 13218, 13226. 9 and 8 ticks apart; the rules' window is 60 ticks (read from src/data by name). All three turn one way; the third step and the trip fall on ONE tick. The scene listed ONE ring a step.
+- Other real trips heard (not drawn): computer from tick 15400 at 15590 and 16591; phone from 12800 also at 14044. On the phone from 15400 none: the rider was pressed at the field's edge.
+
+THE COUNT (MEASURED by assets-src/fx-ogre/trip_count.py on the stills themselves; it breaks where a hold fails; the measures in assets-src/fx-ogre/proof/trip-count-measures.json)
+- EVERY HOLD STANDS in both windows: the game is not its twin (the same tick, the dust painted by nothing) on every tick a puff lives; each puff drawn alone IS the game where one is listed; game IS twin outside 4 radii; the cut is the window's own px.
+- EACH PUFF FOUND ALONE on 23 of the 24 ticks it is listed (on the last tick of its life it is gone).
+- THE BREADTH WITHIN HIS BOOTS: computer broadest 60, 60, 59 px against 76.8 px; phone 72, 70, 71 px against 92.6 px (the boots' share read from ogre.ts).
+- THREE LISTED AT ONCE on 7 ticks in each window (the life, 24 ticks, read from src/data).
+- NONE WHOLLY INSIDE ANOTHER. BUT THEY RUN TOGETHER: where two following puffs stand at once and both are young (17 ticks a window) their middles lie 0.05 to 0.49 of his radius apart on the computer (2.2 to 23.3 px), 0.09 to 0.64 on the phone (5.1 to 37.1 px); 34 to 86 of 100 px of the newer lies on the older (computer), 47 to 85 (phone).
+- A count of pale cores was tried and dropped: one soft puff alone breaks into three by it.
+
+WHAT A FRESH EYE WOULD FAULT (seen by me on the stills at true size and enlarged; kinds of kit/FAULTS.md; no number given)
+- ONE THING READS AS ANOTHER: the three puffs read as ONE pale cloud at his boots that is fed three times, not as three puffs. A fresh eye does NOT count three on a still. By measure the count stands; by eye it does not.
+- The two named faults that stay are seen here too: the even grey edge softer than the bodies' outline; the puff like the floor's pale swirls on a still (on these floors the swirls lie right beside it).
+- NOT SEEN IN MOTION: no film made (in motion three pulses a sixth of a second apart may be felt though the stills run together: UNKNOWN).
+
+THE CAUSE (RECKONED by the script from the items' own words by the painter's rule and shares of ogre.ts; not measured on a still)
+- He WALKS toward the rider between the steps (0.36 L and 0.19 L on the computer, 0.36 L and 0.23 L on the phone) while he turns, and the throw to his near side turns with him: the three throws land on nearly one place of the ground. Computer 0.02 L and 0.18 L apart, phone 0.06 L and 0.15 L apart; a puff is up to 0.75 L broad.
+
+MY PICK (nothing built): the row of 6:47 AM (d) stays OPEN by my pen in work/OWED.md (the mapper's file, not written by me). ONE sheet first, on the lead's word alone, of one offer by which the three are told apart in a real Wrong Foot: each puff's place stepped on round him by the step's own turn from the first step's ground, not thrown anew from his moving ground. No new take.
+
+THE SHEETS (assets-src/fx-ogre/proof/; looked at by me whole and by parts: no text clipped or overlapping)
+- Dusk Knight - The Ogres three quick puffs counted in a real Wrong Foot, the game beside its twin, computer at true size and the place enlarged, a look - tree b7dbc501 over main d84a114e - 1880x984.png
+- Dusk Knight - The Ogres three quick puffs counted in a real Wrong Foot, the game beside its twin, upright phone at true size and the place enlarged, a look - tree b7dbc501 over main d84a114e - 1970x1132.png
+- Six ticks a sheet: 4 ticks after step one and two, 2, 6, 10 and 16 after step three; three rows: no dust, the game, the game's dust place enlarged 2 times each px a square.
+
+THE STILLS' ORDERS (the flags as my notes hold them and as the stills' own facts say; the typed line was kept in no log; the folders removed after the sheets)
+- node src/world/effects/dev/still.mjs --windows wide --level 1.3 --zoom 0.75 --packed public/assets --round 12800 --dustride 13228:48 --dustages all --dustonly --dustbox 9 --out out/work/tr_w
+- the phone the same with --windows phoneUpright --dustride 13205:48 --out out/work/tr_p
+- DK_MAIN=d84a114ef638213131950148c2f37b699f84ab89 DK_HEAD=b7dbc50138f3585a7753418ceff81d1314e17a08 DK_JOIN="..." python3 -u assets-src/fx-ogre/trip_count.py
+- PICKS of the script, in its head: FOUND 8, FAR 4.0 radii, WHOLE 0.75, SLACK 2, CUT 3.0 L, NEAR 1.5 L, ENLARGE 2, the six ticks shown.
+
+THE DISK: at 7:58 PM my whole-window stills (1,960 MB) filled the disk to 12 MB free and my still job died; I removed only my own out/work/tr_* folders and told the lead at 8:02 PM. THE CURE, built: --dustbox cuts each still to a square about the fight's body (693 MB for the two windows in place of 1,960 MB and more); free space is read before each still job.
+
+RULED 8:06 PM, received: (1) the stronger form: a stand-in on my dev page alone, after this count, in no round; nothing built for the game; (2) the one-step end: nothing built; (3) the recipes: l.5 of the 15 files mended alike (in 6ce55695), to be named in my next hand-in.
+
+NOT DONE: the stronger form's stand-in on my dev page (next); no film of the Wrong Foot; iPad and sideways phone not drawn; the dev stand-in withOgreDust still stands on the page.
+
 ## Dec 7, 2026, 7:51 PM MT: A LOOK: the crank glint at a STEEP AIM DOWN and in the STRONGER FORM'S FIGHT, Flashing on, reduced and off, computer and upright phone, true size and enlarged; the last part of the window (the lead's row of 7:02 PM; no hand-in, rides in no round)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
