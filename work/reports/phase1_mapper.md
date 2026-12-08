@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Rev 184 prepared with thirteen mails: the scene's mail of 11:11 AM MT and the lead's of 11:17 AM MT laid (11:25 AM MT, Dec 8, 2026)
+
+- MEASURED: the prepared list (not pushed, not handed in) lays thirteen mails, seven of the lead's and six of the scene's builder's. By its own count: 1,089 rows open of 2,108 ids; 34 closed; eight new (O2101 to O2108); 16 under another wait. Its script is green through the making of the facts; the whole making with these figures is running dry as I write and is NOT YET PROVED. The making with twelve mails was proved dry at 11:14 AM MT.
+- THE SCENE'S MAIL OF 11:11 AM MT: his part of the ruling on the status row under the Revive prompt is handed in; row O2104 waits on the contract's builder for the clause (MY PICK: the row stays one row under the scene's builder).
+- THE LEAD'S MAIL OF 11:17 AM MT, as laid: four takes and one more, each sha not in my clone, a failed check and not a no (the sheets' builder's f6e47e8d, row O2100 to the lead's landing; the effects' painter's cab98333, row O1036; the apps' builder's da0180ed, row O2098 to the lead, its one offer held; the scene's 0d794b8e on rows O1734, O443, O2044, O2055 and O2104; the third screens' helper's 05f4fe9f, row O2068).
+- THE CENSER'S SOFTER LINE, RULED: row O1036 held the effects' painter alone and no open row held the others (searched by its words). MY PICK: three new rows, the pack (O2105, the sheets' builder, after the painter's piece), the setting by the lead's addendum 049 (O2106, the data's builder, ordered), the scene's showing (O2107, the scene's builder, after the data's sha). I count three other owners in the lead's line and read the fourth as the lead himself; that is a question for him, with this pick.
+- ADDENDUM 049: written by the lead, STATED. MEASURED by `git ls-tree` on main c367cc51: `kit/addenda/` holds addendum 048 and no file of an addendum 049. Rows O1980 and O1685 say so.
+- A NEW ROW, O2108: the sheets' builder's report on what the ledger's peak counts that a played ride does not hold at one time. MY PICK: the lead's line reads as a report that is in, so the row waits on him; if the report is still owed, the row is the sheets' builder's own. A question for the lead, with this pick.
+- LAID ON OLD ROWS AND AS NO NEW ROW: the sheet of the marks' painter with one size more (O2099, O2080); the blocks of the third helper's cure that are not yet ruled (O2068, MY PICK); the place of the apps' half in his order (O1734). No row for the finding of gems over rows, by the lead's word.
+- MEASURED at 11:25 AM MT by `git ls-remote`: main is c367cc5158ffb162fb0c11c1d3a884822a9460e4 still and no branch `trial/t6*` stands on origin.
+- NOT DONE: the hand-in of rev 184 (at the cut); my own list on its sha; the owners' mails after it.
+- FREE DISK: 1398 MB at 11:25 AM MT (MEASURED by df).
+
 ## Rev 184 is whole in the prepared list and its chain is proved dry; it is handed in at the cut of T60 (11:11 AM MT, Dec 8, 2026)
 
 - MEASURED: the whole chain of rev 184 was made dry at 11:03 AM MT, every check of its script green: 1,085 rows open of 2,104 ids; 34 closed in the rev (three on the lead's word or as stale by him, 31 by my sweep); four new (O2101 to O2104); 14 under another wait. Rev 183 held 1,115 open: 1,115 and 4 less 34 is 1,085. Not pushed, not handed in: by the lead's mail of 9:20 AM MT one rev is owed when the round is cut.
