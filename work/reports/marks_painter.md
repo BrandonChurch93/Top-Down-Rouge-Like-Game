@@ -22,7 +22,7 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
-## MARKS 143: AN OFFER OF KEPT PLACES FOR THE ROW UNDER A BOSS'S BAR, BESIDE THE ROW AS NOW, AS A MARK ENDS; ONE SHEET; A LOOK IN NO ROUND, DEV ALONE (Dec 7, 2026; written 11:36 PM MT, clock read 11:36 PM)
+## MARKS 143: AN OFFER OF KEPT PLACES FOR THE ROW UNDER A BOSS'S BAR, BESIDE THE ROW AS NOW, AS A MARK ENDS; ONE SHEET; A LOOK IN NO ROUND, DEV ALONE (Dec 7, 2026; written 11:37 PM MT, clock read 11:37:10 PM)
 
 THE ORDER: my own row, named to the lead at 11:26 PM MT; the lead, 11:33 PM MT: "MARKS 143 YES as you name it:
 the offer (a), kept places under the bar, beside the row as now, 24 and 16 px, grass and pale ground, dev
@@ -85,7 +85,7 @@ NOT DONE: motion; a row of one and of two drawn; a frame or a ghost for an empty
 one end; the strip with kept places drawn; the dark ground, the tablet and the phones; the game's row under the
 bar (the UI's); the pack and the scene item (not ordered); the third pip (not mended); a real GPU (UNKNOWN);
 the whole `npm test`.
-Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,846 at 11:36 PM MT.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,847 at 11:37 PM MT.
 
 ## MARKS 142: THE BARE ROW UNDER A BOSS'S BAR AS A MARK ENDS (FIVE, FOUR, THREE): EVERY MARK THAT STAYS JUMPS HALF A STEP SIDEWAYS; ONE SHEET, NO CODE CHANGED; A LOOK IN NO ROUND, DEV ALONE (Dec 7, 2026; written 11:26 PM MT, clock read 11:26 PM)
 
