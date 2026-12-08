@@ -3336,8 +3336,11 @@ const effectsDev = {
       return { offer, frames: 0, turnTicks, tickTicks, most };
     }
     const drift = censerDriftPainter(frameInfo, effects, settingNumber(CENSER_PART_SETTING), turnTicks, tickTicks, most, curls, offer);
-    // as the game's line (weapons.ts): the circle alone, and only while the rules list it
-    register('shape', CENSER_LOOK, ANY, (item, sink) => { if (item.shape === 'circle' && item.endAt === undefined) drift(item, sink); });
+    // as the game's line (weapons.ts): the circle alone, and only while the rules list it; and SAYING WHAT THE GAME'S PAINTER SAYS (WorldPainter.dimInMark,
+    // the word of a listed look): the scene lays a smoke in its own layer, at the Censer's own setting, only where its painter says that word (view.ts,
+    // SMOKE_LAYER), and without it the offers would stand in the ground looks' layer, under the other cap, weaker than the game's smoke beside them.
+    const laid: WorldPainter = (item, sink) => { if (item.shape === 'circle' && item.endAt === undefined) drift(item, sink); };
+    register('shape', CENSER_LOOK, ANY, censerGame ? Object.assign(laid, censerGame) : laid);
     return { offer, frames: curls.filter((c) => frameInfo(c.frame) !== null).length, turnTicks, tickTicks, most };
   },
   /** For a sheet's measure alone: the knight's picture painted by nothing from here on, so that a still with him and a still without tell which pixels are his. */
