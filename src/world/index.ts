@@ -339,7 +339,7 @@ function tendStage(pack: string, st: Staging, state: State): readonly Texture[] 
   // 11:40 PM MT, (3): "does the 0.50 s stall rule raise the Pause over it or after it ... Nothing is bent before
   // my word"; game-plan/BALANCE-feel.md l.412, the stall): the picture after a long one is a stalled frame, and
   // under a Pause that stands the page tells the rules so all the same; a Resume pressed during the long picture
-  // is then taken back by it (STATED by src/world/sheets/dev/staged-probe.mjs, case=pause). So no work of the
+  // is then taken back by it (STATED by tests/world/sheets/dev/staged-probe.mjs, case=pause). So no work of the
   // stages is done under the Pause: a ride that meets no hand, chest or prompt goes by the last resort.
   const stands = state.run.overlay !== null;
   const lordHere = state.boss !== null && state.boss.fight === st.plan.last;
@@ -637,7 +637,7 @@ export interface WorldDoor {
    * level again: Retry, Restart): the ride's own state, and `null` at the press, where no state stands yet;
    * the answer is waited for before the ride's first step, AND THE PAGE'S CLOCK BEGINS ANEW AT THE ANSWER
    * (the picture the answer's sheets are sent in is a first picture of src/app/frame-clock.ts: drawn with no
-   * step, the card waited for; STATED by src/world/sheets/dev/staged-probe.mjs case=retry: where the answer
+   * step, the card waited for; STATED by tests/world/sheets/dev/staged-probe.mjs case=retry: where the answer
    * came between two pictures and the clock ran on, the sending fell on a stepped picture and the stall rule
    * raised the Pause). A staged level (LA1.10) is then loaded in the
    * stage that state stands in, and the same level again is brought to it: nothing is asked where it stands

@@ -165,6 +165,10 @@ export const ROWS: readonly Row[] = [
     reason: 'The dev page of the map walls: a first ride\'s start with the level changed and viewOf of the canvas\'s shape and the composed strip\'s share; no view of a bar\'s kind, no bar told.',
   },
   {
+    file: 'tests/world/sheets/dev/staged-probe.mjs', owner: 'the sheets\' builder (Q1)', sets: ['fights', 'wave'],
+    reason: 'The measure of the stages of LA1.10 on a built page, in a browser: a ride begun by the page\'s own game.startRun with a judged ride\'s start, then the two middle fights written into fightsDone and the wave\'s clock moved to the last resort\'s hour and to the lord\'s, so the turn is met in a minute; for its screens it writes one hand owed, lays one chest at the knight\'s feet or raises the revive prompt. It times pictures and stores no ride.',
+  },
+  {
     file: 'tools/playproof.mjs', owner: 'the capture\'s builder (I)', sets: ['start'],
     reason: 'handRider alone: a first ride\'s start as the rules give it, ridden by a hand-made rider that plays only with --fake or --hand-rider (its PICK). The proof\'s own rides are made through windowStart and recordRide.',
   },

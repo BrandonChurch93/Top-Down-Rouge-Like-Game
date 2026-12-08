@@ -1,13 +1,15 @@
+// (Under tests/, not src/, by the lead's order of Dec 8, 2026, 4:35 AM MT: this check times its own work by the
+// machine's clock, and no file of src/ reads one, tests/no-clock.test.ts.)
 // A MEASURE OF THIS MACHINE, no clause of the game: THE STAGES OF LA1.10 ON A BUILT PAGE (the lead's orders of
 // Dec 7, 2026, 11:40 PM MT, (3) and (4), and 11:43 PM, (i)). The page is the dev build of
-// src/world/sheets/dev/staged.vite.config.mjs: the game's own build with the app's two lines of the stages put
+// tests/world/sheets/dev/staged.vite.config.mjs: the game's own build with the app's two lines of the stages put
 // in as the contract says them. It is opened as the game (no word in the address), a ride of LA1.10 is begun by
 // the page's own `game.startRun` with the start of a judged ride of that window (the level alone renamed), seed
 // of the config. THE PROBE'S OWN HAND ON THE STATE, said in every row: the two middle fights are written into
 // `fightsDone` (a ride "after the Ogre": the one stored ride that passes his death is a driven drive, which has no stages); `case=prompt` raises the revive
 // prompt by writing the contract's own overlay; `case=resort` moves the wave clock to the last resort's hour.
 //
-//   DIST=/dev/shm/staged SHOWCASE_BROWSER=/opt/pplx-chromium/chrome node src/world/sheets/dev/staged-probe.mjs \
+//   DIST=/dev/shm/staged SHOWCASE_BROWSER=/opt/pplx-chromium/chrome node tests/world/sheets/dev/staged-probe.mjs \
 //     window=<wide|phoneUpright|ipad|phoneSideways> case=<pause|prompt|hand|chest|retry|resort> [switch=on|off] [line=on|off] [leave=all|one] [runs=1] [json=FILE] [strip=DIR]
 //
 //   case=pause    the Pause is raised by Escape. (The door does no work under the Pause since the lead's ruling of

@@ -1,7 +1,9 @@
 // A DEV BUILD FOR A MEASURE, OUTSIDE THE BUILD OF THE PAGE (the lead's answer 4 of Dec 7, 2026, 11:33 PM MT:
-// "under src/world/sheets/dev/, dev alone, outside the build of the page"): the game's own build with THE APP'S
+// "under src/world/sheets/dev/, dev alone, outside the build of the page"; MOVED here with its probe by the lead's
+// order of Dec 8, 2026, 4:35 AM MT: the probe times its own work, and no file of src/ reads a clock of the
+// machine, tests/no-clock.test.ts): the game's own build with THE APP'S
 // TWO LINES OF THE STAGES put in as Vite reads the files, and a door for the probe beside them
-// (src/world/sheets/dev/staged-probe.mjs). NOTHING OF THE TREE IS EDITED, and `npm run build` never reads this file.
+// (tests/world/sheets/dev/staged-probe.mjs). NOTHING OF THE TREE IS EDITED, and `npm run build` never reads this file.
 // The two lines are the screens app builder's to place, by the lead's order (the contract: src/world/index.ts,
 // WorldDoor.enter and WorldDoor.tend); here they stand as the contract says them, so that the door is measured
 // on a built page before they land:
@@ -13,7 +15,7 @@
 //   src/app/game.ts    `paint`: `world.tendDoor(state)` where the world is shown, before `scene.draw`.
 //   src/world/index.ts `globalThis.__staged`: what stands, the stages' plan, `holdLeaving` (read by the probe).
 //
-//   env -u NODE_ENV node node_modules/vite/bin/vite.js build --config src/world/sheets/dev/staged.vite.config.mjs --outDir /dev/shm/staged --emptyOutDir --logLevel error
+//   env -u NODE_ENV node node_modules/vite/bin/vite.js build --config tests/world/sheets/dev/staged.vite.config.mjs --outDir /dev/shm/staged --emptyOutDir --logLevel error
 import { fileURLToPath } from 'node:url';
 import { loadConfigFromFile, mergeConfig } from 'vite';
 
