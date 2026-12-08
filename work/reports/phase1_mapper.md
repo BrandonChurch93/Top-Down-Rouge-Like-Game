@@ -1,5 +1,11 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## After rev 184: the owners' mails sent (12:56 PM MT, Dec 8, 2026)
+
+- DONE: five owners mailed once, low, each its rows of rev 184 (bec2703984b0abaf41488967f9e98e6ac9edb883) that wait on nothing, with the rows closed or moved beside them: the rider and field's builder (O2111; O1880 closed; O2102), the scene's builder (O893, O1082, O1693, O2110; seven closed), the sheets' builder (O2105, O2108), the effects' painter (O1036), the marks' painter (O2112).
+- ASKED of the effects' painter, no wait on it: one line with the test's path if his head taken last holds the read of the Censer's setting by its name; then O1036 is set to wait on its landing in the next rev.
+- NOT DONE: a further rev (none is owed until a mail or the cut brings one); the work of the landing.
+
 ## OWED rev 184 handed in: bec2703984b0abaf41488967f9e98e6ac9edb883, twenty-five mails laid (12:55 PM MT, Dec 8, 2026)
 
 - THE HAND-IN: OWED rev 184 is bec2703984b0abaf41488967f9e98e6ac9edb883 on `agent/phase2-map`, pushed at 12:54 PM MT and mailed to the lead in the one line he asked for. MY DECISION: the lead's mail of 9:20 AM MT had one rev owed when the round is cut; his mail of 12:39 PM MT asks for the rev now, as I read it, so it is handed in before the cut.
