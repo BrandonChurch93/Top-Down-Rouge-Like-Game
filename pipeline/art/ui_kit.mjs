@@ -416,6 +416,14 @@ export const LAID_BY_CODE = {
   // its name in a box of that shape on whole pixels, all five at ONE scale"). Drawn in a ride: held for a run, and no row of
   // NOT_DRAWN_YET. tests/world/kit/ui_kit.status.test.ts holds the rows.
   ...Object.fromEntries(['bleed', 'burn', 'chill', 'rot', 'shock'].map((look) => [`icon.status.${look}`, { screens: ['boss_bar'], by: 'src/ui/status-row.ts, the row of a boss\'s statuses under its bar (the third screens helper\'s, O2008); the lead\'s order of Dec 8, 2026, 3:31 AM MT' }])),
+  // KIT 118: the six land badges of the found weapons of LA2 to LA7, NOT APPROVED (the lead's order of Dec 8, 2026, 4:39 AM MT:
+  // "SIX LAND BADGES for the Land views lane ... a found weapon stands at the third level of LA2 through LA7, in this order: Iron
+  // Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons ... he mends the lane by the schedule and builds
+  // against THESE NAMES, ruled now"). Each is the kit's own coin of the flame badge with the dark shape of the weapon's own shipped
+  // icon on it (assets-src/ui-kit/badges/make.py). No carried layout names one (they name the two that stand on seals 5 and 8
+  // and stay byte for byte): the Land view's binder lays them by code. Of the menus, let go at a land's load like the two.
+  // tests/world/kit/ui_kit.land_badges.test.ts holds the rows.
+  ...Object.fromEntries(['snare', 'mire', 'hatchet', 'glaive', 'ray', 'falcon'].map((badge) => [`icon.land_badge.${badge}`, { screens: ['land_view'], by: 'the Land view\'s binder, the seal of the level where a land\'s weapon is found (the second screens helper\'s lane, O2028 and O2029); the lead\'s order of Dec 8, 2026, 4:39 AM MT' }])),
 };
 /**
  * THE ROOMS OF THE WORDS LAID ON A PLATE (KIT 47; the lead's order of Dec 5, 2026, 7:55 PM MT: "its record names

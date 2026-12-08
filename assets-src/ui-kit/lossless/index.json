@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 12112003,
-  "bytes": 8591314,
+  "from_bytes": 12170423,
+  "bytes": 8636126,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -479,6 +479,18 @@
         117
       ]
     },
+    "kit/icon.land_badge.falcon.png": {
+      "ships": "kit/icon.land_badge.falcon.webp",
+      "file": "lossless/kit/icon.land_badge.falcon.webp",
+      "from_sha256": "1cdd0b7a1d5b80bacc654250b9443e6c212ebbf4b7abadeccf36cb4baad2a994",
+      "from_bytes": 9939,
+      "sha256": "172f16d08d000cc0a1fa9cccd613691b93a54afb55573cc088e1f3a9d0bede2d",
+      "bytes": 7570,
+      "size": [
+        71,
+        72
+      ]
+    },
     "kit/icon.land_badge.flame.png": {
       "ships": "kit/icon.land_badge.flame.webp",
       "file": "lossless/kit/icon.land_badge.flame.webp",
@@ -486,6 +498,66 @@
       "from_bytes": 11680,
       "sha256": "f9ddef4abbb8e73319dad09fcd269cde0a16882f157f7f5e5ac6bc1d9f4a6a35",
       "bytes": 9194,
+      "size": [
+        71,
+        72
+      ]
+    },
+    "kit/icon.land_badge.glaive.png": {
+      "ships": "kit/icon.land_badge.glaive.webp",
+      "file": "lossless/kit/icon.land_badge.glaive.webp",
+      "from_sha256": "49c92b6e7d87d4cf1b7cb4af09db7e8c76d0e148bc6b06d46481958b758ad55f",
+      "from_bytes": 9786,
+      "sha256": "62c55aa4ae0e99d9cc9c705ee3d47ede297b970f48136cef87e16cee6bdfc84b",
+      "bytes": 7454,
+      "size": [
+        71,
+        72
+      ]
+    },
+    "kit/icon.land_badge.hatchet.png": {
+      "ships": "kit/icon.land_badge.hatchet.webp",
+      "file": "lossless/kit/icon.land_badge.hatchet.webp",
+      "from_sha256": "1e937bf876c9ff2e466d6c32565797c15e602cd663c9fd0cf20920b3f8e0f3c6",
+      "from_bytes": 9794,
+      "sha256": "6e94f9acae5d6de99f86d593a3b83d8ed3a72ba04b39455f16fd3902fb46a1ff",
+      "bytes": 7506,
+      "size": [
+        71,
+        72
+      ]
+    },
+    "kit/icon.land_badge.mire.png": {
+      "ships": "kit/icon.land_badge.mire.webp",
+      "file": "lossless/kit/icon.land_badge.mire.webp",
+      "from_sha256": "b4b33aacfe18278db43b9fd0134b18f00b2217811e8a093f0867058e1624d4b9",
+      "from_bytes": 9284,
+      "sha256": "370238b45e08d2c1ed456a4893e29e1e114a7f9184f736b15ceace978c6f652d",
+      "bytes": 7264,
+      "size": [
+        71,
+        72
+      ]
+    },
+    "kit/icon.land_badge.ray.png": {
+      "ships": "kit/icon.land_badge.ray.webp",
+      "file": "lossless/kit/icon.land_badge.ray.webp",
+      "from_sha256": "cdb95ceac58b871e5c45cff03a72d3c20dd813b33d3a5d1734b6af8c1fbe4001",
+      "from_bytes": 9609,
+      "sha256": "add54c455e3a898a7486bcddc006fa26be7237efabeeea26214f428803671fe6",
+      "bytes": 7366,
+      "size": [
+        71,
+        72
+      ]
+    },
+    "kit/icon.land_badge.snare.png": {
+      "ships": "kit/icon.land_badge.snare.webp",
+      "file": "lossless/kit/icon.land_badge.snare.webp",
+      "from_sha256": "2e6e1724062dad2246e59b8586f50f97c82ce6b8f3ed42b0ac82a79715eb0fd8",
+      "from_bytes": 10008,
+      "sha256": "703b8bdf9ea8ab89714e2970772baa55ba74c402fd7b9699ea850562a50afddd",
+      "bytes": 7652,
       "size": [
         71,
         72
