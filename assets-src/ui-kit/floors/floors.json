@@ -92,7 +92,7 @@
       "band_px": 74,
       "floor_inset_pt": 4.4,
       "from": "record",
-      "left": "Not moved (KIT 112): its edge is a soft glow, so its outline is no hard line and the measure counts the glow's own px; its floor is the dark iron, and its screens are evolution and fusion, which the kit's stills tool does not draw: NOT LOOKED AT on a still. The row's status is `fault` already and its picture is owed again; the floor is measured anew with that picture."
+      "left": "Not moved (KIT 112): its edge is a soft glow, so its outline is no hard line and the measure counts the glow's own px; its floor is the dark iron, and its screens are evolution and fusion. LOOKED AT by the kit builder alone (KIT 113, Dec 7, 2026; the sentence of KIT 112 that the kit's stills tool does not draw these screens was wrong) on stills of evolution_m3 and fusion_m3, the computer at 600 percent and of evolution_m3 the upright phone at 300: nothing of the floor seen outside the frame. The row's status is `fault` already and its picture is owed again; the floor is measured anew with that picture."
     },
     "card.frame.gold": {
       "of": "original/redraw/card.frame.gold.frame.png",
@@ -129,7 +129,7 @@
       "band_px": null,
       "floor_inset_pt": 2.8,
       "from": "record",
-      "left": "Not moved (KIT 112): its middle is painted, so its flat fill lies under the face and is seen only in the cut corners, a near-black on dark panels of a menu (import_save): NOT LOOKED AT on a still. Its row names no band, so a reader takes the floor's inset for the band (src/ui/kit-register.ts `frameIn`): the number is not moved without the composer's keeper."
+      "left": "Not moved (KIT 112): its middle is painted, so its flat fill lies under the face and is seen only in the cut corners, a near-black on dark panels of a menu (import_save). LOOKED AT by the kit builder alone (KIT 113, Dec 7, 2026) on stills of import_save/paste_empty, the computer at 600 percent and the upright phone at 1000: nothing of the floor seen outside the frame. Its row names no band, so a reader takes the floor's inset for the band (src/ui/kit-register.ts `frameIn`): the number is not moved without the composer's keeper."
     },
     "panel.frame": {
       "of": "original/panel.frame.frame.webp",
