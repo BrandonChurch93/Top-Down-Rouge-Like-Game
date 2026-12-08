@@ -18,7 +18,7 @@ import ipad from '../../../ui/layouts/boss_bar/bar_giant_ipad.json';
 import sideways from '../../../ui/layouts/boss_bar/bar_giant_sideways_phone.json';
 import upright from '../../../ui/layouts/boss_bar/bar_giant_upright_phone.json';
 import { FAMILIES, referenceSize, type Family } from '../../../ui/window-rule';
-import { STATUS_MARK, STATUS_PIP, layStatusRow, statusChipSizeL, statusMarkSizeL, statusRowFootUnder, statusRowOf, type StatusPipLook, type StatusStacks } from '../status';
+import { STATUS_MARK, STATUS_PIP, layStatusRow, statusChipSizeL, statusMarkSizeL, statusRowFootUnder, statusRowOf, type StatusMarkLook, type StatusPipLook, type StatusStacks } from '../status';
 
 /** What this page reads of a layout of the UI: an element's name, its box in points (left, top, breadth, height) and, of a bar's fill, its share. */
 interface Laid { readonly name?: string; readonly box?: readonly number[]; readonly amount?: number; readonly children?: readonly Laid[] }
@@ -150,12 +150,28 @@ export function barStripPaint(tone?: string): { colour: number; alpha: number } 
 }
 
 /**
+ * THE WAYS OF THE ROW UNDER THE BAR (MARKS 143; an offer, dev alone). A STUB, red first: both ways are the
+ * row as it is laid now.
+ */
+export const BAR_ROW_WAYS = ['close', 'kept'] as const;
+export type BarRowWay = (typeof BAR_ROW_WAYS)[number];
+/** The middle, in L of the field, of each mark of `shown` under the bar, in the row's order; none where no bar stands. */
+export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, shown: readonly string[], chip?: string, _way?: string): { look: StatusMarkLook; x: number }[] {
+  const place = barRowPlace(sink, view, chip);
+  if (place === null) return [];
+  const row = statusRowOf(shown);
+  const pitch = place.size * (1 + STATUS_MARK.gap);
+  const first = place.x - (pitch * (row.length - 1)) / 2;
+  return row.map((look, i) => ({ look, x: first + pitch * i }));
+}
+
+/**
  * Lays the stand-in's bar and, under it, the row of `shown`; with `strip` (a yes, or a tone of BAR_STRIPS by
  * name; a yes is the track's), the dark strip (barStripBox) under the row first, so that every mark lies over
  * it and none is dimmed; with `share`, the fill at that share of
  * the bar's breadth (barOfWindow). Gives whether the bar was laid and the marks of the row.
  */
-export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip: boolean | string = false, share?: number): { bar: boolean; marks: number } {
+export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip: boolean | string = false, share?: number, _way?: string): { bar: boolean; marks: number } {
   const on = screenOf(sink, share);
   const place = barRowPlace(sink, view, chip);
   if (on === null || place === null) return { bar: false, marks: 0 };
