@@ -404,8 +404,9 @@ export const LAID_BY_CODE = {
   // moment chest_lock_in, NOT APPROVED (the lead's order of Dec 7, 2026, 6:21 PM MT: "the row well.art.chosen.lock lands WITH the
   // carry of chest_lock_in"; his rulings of 6:25 and 6:29 PM MT). The carried layouts name the large picture; the chest's binder
   // gives a tile this name where the register holds the row (the kit builder's line for kit/REQUESTS.md of 6:26 PM MT, ordered
-  // by the lead of the second screens helper at 6:25 PM MT "as a piece over your sha"). Until that piece lands nothing draws
-  // the row; it is held for a ride all the same (KIT 111, see NOT_DRAWN_YET). tests/world/kit/ui_kit.lock.test.ts holds the row.
+  // by the lead of the second screens helper at 6:25 PM MT "as a piece over your sha"). It is held for a ride from the rev
+  // that brought the row (KIT 111, see NOT_DRAWN_YET). KIT 116: that piece is in (50290fbc), so a ride holds this cut ALONE
+  // and the large picture is of the screens outside a ride again (see LAID_AS). tests/world/kit/ui_kit.lock.test.ts holds the row.
   'well.art.chosen.lock': { screens: ['chest'], what: 'part', by: 'src/ui/binders/chest.ts, where the show draws chest_lock_in: a tile whose part is well.art.chosen is given this name where the register holds the row; the lead\'s order of Dec 7, 2026, 6:21 PM MT and his ruling of 6:25 PM MT' },
 };
 /**
@@ -681,6 +682,53 @@ export const NOT_DRAWN_YET = {
   // `LOCK_WELL`, the second screens helper's), which nothing here sees. A ROW A PAINTER DRAWS BY THE REGISTER'S WORD ALONE IS
   // NEVER SET ON THIS LIST: it is held as its waiter holds it from the rev that brings the row.
 };
+/**
+ * KIT 116, (3) LAID BY A BINDER UNDER ANOTHER ROW'S NAME, typed, each with its proof (the lead's ruling of Dec 8, 2026,
+ * 1:59 AM MT, after his look at KIT 110's sheet: "the large picture goes back to the screens outside a ride and a ride
+ * holds the cut alone"). Where the carried layouts of ONE moment of a screen name a part and the screen's binder gives
+ * every such element another row's name before the composer sees it, the picture that screen holds there is the other
+ * row's, not the named part's: as with a tall kind (1), the part is still ASKED by the screen (`asked_by`: the files
+ * lay it) and HELD as it is drawn. The swap is read here as the binder makes it: the element names the part itself
+ * with no state of its own, and the register holds the other row (the binder's own condition: "where the register
+ * holds that row"). A file of the screen outside the moment that names the part holds it for a ride as before, and so
+ * does every other screen of a ride (the safe side).
+ * WHAT HOLDS A ROW OF THIS LIST TRUE: `laidAsFaults` (the other row is in the register, a row laid by code on that
+ * screen and so held as the screen holds it, not on NOT_DRAWN_YET; the binder's file names both rows whole between
+ * quotes), and tests/world/kit/ui_kit.lock.test.ts, which runs the game's own binder on every carried file of the
+ * moment at every count of places and every count of places locked and finds the part on no element that is shown
+ * and in no piece the composer lays. NOT SEEN BY ANY OF THIS: a painter that draws the carried file of the moment in
+ * a ride without its binder; none does today (the chest's show is drawn through `bind` alone).
+ */
+export const LAID_AS = [
+  {
+    part: 'well.art.chosen', screen: 'chest', moment: 'chest_lock_in', as: 'well.art.chosen.lock', code: 'src/ui/binders/chest.ts',
+    by: 'the lead\'s ruling of Dec 8, 2026, 1:59 AM MT ("the large picture goes back to the screens outside a ride and a ride holds the cut alone"), on the second screens helper\'s piece 50290fbc (`LOCK_WELL`, `layLockWell`)',
+    proof: 'src/ui/binders/chest.ts `bindShowItems`: a place of the show that has not begun to lock loses its part, and a locked one is given `LOCK_WELL` by `layLockWell` where the register holds that row; tests/ui/binders/chest-show.test.ts holds it on the tiles and tests/world/kit/ui_kit.lock.test.ts on every element and every composed piece',
+  },
+];
+/** The row of LAID_AS an element of a carried file is drawn by, if any: the other row's name where the register holds it. */
+export function laidAs(parts, screen, moment, e) {
+  if (typeof e.part !== 'string' || e.state !== undefined) return undefined;
+  const swap = LAID_AS.find((l) => l.part === e.part && l.screen === screen && l.moment === moment);
+  return swap !== undefined && parts[swap.as] ? swap.as : undefined;
+}
+/** Why the list LAID_AS is no longer true, a line a fault (see the list). */
+export function laidAsFaults(root, parts) {
+  const faults = [];
+  for (const { part, screen, moment, as, code } of LAID_AS) {
+    const at = `LAID_AS (${part} on ${screen}/${moment})`;
+    if (!parts[part]) faults.push(`${at}: the register does not hold ${part}`);
+    if (!parts[as]) { faults.push(`${at}: the register does not hold ${as}: take the row off the list`); continue; }
+    if (!(LAID_BY_CODE[as]?.screens ?? []).includes(screen)) faults.push(`${at}: ${as} is no row laid by code on ${screen} (LAID_BY_CODE), so nothing holds it as that screen does`);
+    if (Object.hasOwn(NOT_DRAWN_YET, as)) faults.push(`${at}: ${as} stands on NOT_DRAWN_YET and is let go at a land's load`);
+    if (parts[as].file === parts[part]?.file) faults.push(`${at}: ${as} lays the file of ${part} itself`);
+    const path = join(root, code);
+    if (!existsSync(path)) { faults.push(`${at}: ${code} is not there`); continue; }
+    const text = readFileSync(path, 'utf8');
+    for (const name of [part, as]) if (!['\'', '"', '`'].some((q) => text.includes(`${q}${name}${q}`))) faults.push(`${at}: ${code} does not name ${name} whole between quotes`);
+  }
+  return faults;
+}
 /** The composer's table of tall kinds, by screen: the kept part (with its state after a space) to its tall part; none where the tree holds no such table. */
 export function tallKindsOf(root) {
   const path = join(root, TALL_TABLE);
@@ -1568,7 +1616,10 @@ export function holdsOf(root, parts) {
           // as the file lays it and HELD as the composer draws it: the tall kind's picture, not the kept one's.
           const tallName = name === e.part && Array.isArray(e.box) && e.box[2] > 0 && e.box[3] > 0 && e.hidden !== true ? kinds?.[typeof state === 'string' ? `${name} ${state}` : name] : undefined;
           if (tallName !== undefined && !parts[tallName]) faults.push(`${TALL_TABLE} names the tall kind ${tallName} on ${screen}, which the register does not hold`);
-          const drawn = tallName !== undefined && parts[tallName] && row.size?.[1] > 0 ? parts[tallName] : row;
+          // KIT 116: a part the screen's binder lays under another row's name on this moment (LAID_AS) is ASKED as the
+          // file lays it and HELD as the binder gives it to the composer: the other row's picture, not the named one's.
+          const asName = name === e.part && row === parts[name] ? laidAs(parts, screen, moment, e) : undefined;
+          const drawn = asName !== undefined ? parts[asName] : tallName !== undefined && parts[tallName] && row.size?.[1] > 0 ? parts[tallName] : row;
           for (const file of [...picturesOf(row), floor?.file]) {
             if (!file) continue;
             const list = askedBy.get(file) ?? [];
@@ -2138,7 +2189,7 @@ export function build(root = ROOT, given = {}) {
   }
   // The hold of every picture, on every row of it (see HOLDS).
   const held = holdsOf(root, parts);
-  faults.push(...held.faults, ...letGoFaults(parts, held.askedBy));
+  faults.push(...held.faults, ...letGoFaults(parts, held.askedBy), ...laidAsFaults(root, parts));
   for (const row of Object.values(parts)) if (row.file) row.hold = held.holds.get(row.file);
   // THE PICTURES LET GO SHIP AS LOSSLESS WEBP (LOSSLESS): the file made of the PNG as it is cut here, in its place and
   // under its own name on every row. It is the last step of the WHOLE build alone. `given.lossless === false` is the

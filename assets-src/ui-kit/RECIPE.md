@@ -2,6 +2,22 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 116: A RIDE HOLDS THE LOCK'S CUT ALONE, THE LARGE PICTURE OF A CHOSEN TILE IS OF THE SCREENS OUTSIDE A RIDE AGAIN (written 2:49 AM MT by the clock, Dec 8, 2026); nothing generated, no take, no model, no call of a picture tool, no pixel of a picture changed
+
+The lead, Dec 8, 2026, 1:59 AM MT, after his look at KIT 110's sheet: "(a) YES, column 2 reads as column 1. (b) YOUR PICK: the cut by the rule, 400 x 383, is kept; the cut of 270 x 258 is dropped and stays bound in no row. THE SECOND CHILD: YES, after KIT 115 and over it, ONE sha, red first: the large picture goes back to the screens outside a ride and a ride holds the cut alone".
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 116 the large picture of a chosen tile is held through a ride though the chest's binder lays every tile of the locks under the cut's name, before the cure.txt` (tests/world/kit/ui_kit.lock.test.ts as it will stand: 1 failed, 4 passed).
+
+WHAT IS MADE, by code alone, in this order:
+
+1. `pipeline/art/ui_kit.mjs`: the list `LAID_AS` (a part the binder of ONE moment of a screen lays under another row's name: `well.art.chosen` on chest/chest_lock_in as `well.art.chosen.lock`, by src/ui/binders/chest.ts), `laidAs`, `laidAsFaults`; `holdsOf` holds such an element by the other row's picture, as it holds a tall kind's. The screen still asks the large picture (`asked_by`). `pipeline/art/ui_kit.base_table.mjs`: its line that no ride draws a picture it has let go composes a file as it lies, with no binder; it reads the same list and says so in the table.
+2. `node pipeline/art/ui_kit.mjs --take`, `node pipeline/art/ui_kit.trim.mjs --check`, `python3 assets-src/ui-kit/trim/make.py --check`: kit.json and the cuts do not move.
+3. `node pipeline/art/ui_kit.lossless.mjs`: `lossless/kit/well.art.chosen.webp` comes back (166,010 B, px for px its PNG, the file KIT 108 made): 100 files, 12,112,003 B as PNG, 8,591,314 B as WebP.
+4. `node pipeline/art/ui_kit.mjs`: the pack, a commit of its own: `kit/well.art.chosen.webp` (166,010 B) in the place of `kit/well.art.chosen.png` (231,712 B); the register's row says the hold `menus`.
+5. `node pipeline/art/ui_kit.base_table.mjs`, a commit of its own; `python3 assets-src/ui-kit/owed/make.py --check`, `python3 tests/ui/fit/part-edges.py --check`, `node pipeline/assets-rows.mjs --check`: whole with no make.
+
+WHAT THE LIST STANDS ON: tests/world/kit/ui_kit.lock.test.ts runs the game's own binder on every carried file of the moment, at every count of places the data names and every count of them locked: the large picture's name is on no element that is shown and in no piece the composer lays. TO UNDO: the row of `LAID_AS`, then steps 3 to 5.
+
 ## KIT 112: THE FLOOR STAYS UNDER ITS FRAME, card.frame.default (written 8:58 PM MT by the clock, Dec 7, 2026); nothing generated, no take, no model, no call of a picture tool, no pixel of a shipped picture changed; NOT APPROVED, the lead's look owed
 
 The sheets builder, Dec 7, 2026, 7:45 PM MT (SEEN at the film's wide window): tan squares outside the four corner notches of a card of the Level up hand. The lead, 8:07 PM MT: "The tan squares at the films window after the child, as you say."
