@@ -20,7 +20,7 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
-## MARKS 136: TWO OFFERS FOR A PIP ON PALE GROUND (WIDE, BLUE) BESIDE THE WORKING PIP, ONE SHEET ON THREE GROUNDS; DEV ALONE (Dec 7, 2026; written 9:54 PM MT, clock read)
+## MARKS 136: TWO OFFERS FOR A PIP ON PALE GROUND (WIDE, BLUE) BESIDE THE WORKING PIP, ONE SHEET ON THREE GROUNDS; DEV ALONE (Dec 7, 2026; written 9:53 PM MT, clock read 9:53:57)
 
 THE ORDER: the lead's ruling of 9:35 PM MT: "Q3 YES on CORNER alone: at most two offers for the pip on pale
 ground (a wider pale middle; a Frost-blue middle), ONE sheet on the three grounds at true size, to me first,
@@ -92,7 +92,7 @@ from MARKS 134's list. Stored rides: NOT PLAYED. Whole `npm test`: NOT RUN.
 NEXT, as ordered: the row under a boss's bar on the dev page, red first, a sheet first (the bar itself is the
 UI's: MARKS 135's last note; on my page it is a stand-in and the sheet says so).
 
-Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 6,744 working minutes at 9:54 PM MT.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 6,743 working minutes at 9:53 PM MT.
 
 ## MARKS 135: WHAT THE DEV PAGE'S OLD POINT DID TO THE OLDER SHEETS OF THE DANGER MARKS: NOTHING AT THE VIEW THEY WERE DRAWN AT (Dec 7, 2026; written 9:39 PM MT, clock read)
 
