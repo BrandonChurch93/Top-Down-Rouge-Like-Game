@@ -1,5 +1,98 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 8, 2026, 2:26 AM MT (clock read). D GOLD: the lost runner closed (the lead's ruling of 1:05 AM): dc3dc89ec3cad0ef67c65b3920e72c78d4aeb3f7
+
+TWO commits over a4cd90a5 (taken by the lead at 1:05 AM), on agent/enemies-told, never rebased:
+- eb713228b6: main 17fae1689f179d3a9914e6574024154ef6e00274 (round T58) merged under mine, no clash, the
+  trailer on it.
+- dc3dc89ec3cad0ef67c65b3920e72c78d4aeb3f7: the cure and its test, two paths:
+  src/sim/director/index.ts and tests/sim/director/gold-last-step.test.ts (new, 4 tests).
+
+THE RULE AS BUILT (the lead: "the runner goes before the kinds on the one step from which no later gap-over
+step is left before the clear window that would take him away; the lord level by the same rule; everywhere
+else the order by kind stands"). lastStep(state, ctx, level): true when an event told now puts the next
+tick the gap is over (the wave clock's ticks plus ev_min_gap_s) inside ev_boss_clear_s before the warning of
+the level's LAST boss, or past it. On such a tick, with the gap over and no boss near, the runner is asked
+first; where he comes, no kind is told on that tick. Only the last boss's window is asked: after an earlier
+fight the wave clock runs on and a time that waited comes.
+PICK (one new, marked in runEvents): the ruling names the step and not what a runner with no place on it
+does. Built as the mirror of the old order: where he does not come on a last step (none is owed, the runner
+before him is still on the field, or he has no place inside walls on that tick), the kinds are asked as
+ever, and he is not asked a second time on the tick (so the draws of the place stream are as many as
+before). To undo: hold the kinds back on a last step for as long as a runner is owed.
+
+RED FIRST (MEASURED 1:14 AM MT on the src before the cure, /tmp/zz126/gold/red.txt): 2 of 4 red, each at the
+clause meant: the ten minute case "expected +0 to be 1" (no runner said before the window); the lord's case
+"expected [ 'stampede', 'ring' ] to deeply equal [ 'stampede', 'goldRunner' ]". With the cure: 4 of 4.
+The four tests:
+1. the data holds a ten minute level on an Open Field and a lord's level, each with a gold runner and a
+   stampede that is no flock (found by the data, none typed);
+2. the ten minute case as the lead named it: the stampede on its clock at his last time, the ring and the
+   ambush owed from before it and held back by no room under the event's cap to the tick before his time,
+   free from it on. Said in order: stampede at his time, ring, ambush, ring, then HE on the step whose next
+   would lie in the window (the ambush waits and loses one gap);
+3. the lord's level by the same rule: he and the kinds with no place inside walls until two gaps before the
+   window, then the walls open: a kind on the first step, he on the last;
+4. the guard of "everywhere else": on a step from which a later one is left, a kind due with him is told
+   first and he comes one gap later. (Green before the cure and after: it holds the order of O1946.)
+
+TWO CORRECTIONS OF MY MAIL OF 12:47 AM (both STATED there, by hand count; now by a probe model of the event
+clock in seconds, /tmp/zz126/gold/model.mjs, not committed, so still STATED; the tests above hold one case
+of each level):
+(a) the ten minute level, the windows. By ROOM (which holds all three kinds, the stampede too): he is lost
+    where the three are held from before the ring's and the ambush's last times and come free in the 20 s
+    BEFORE his last time or on its very tick (460 s to 480 s), not in the 40 s after: held past his time he
+    comes on it, since no kind is told. By NO PLACE inside walls for the ring and the ambush alone, the
+    stampede told at 8:00: free in the 20 s after his time (480 s to 500 s), the ambush up to 40 s after.
+    Test 2 lays the one moment both readings share: free on the tick of his time.
+(b) the lord's level. I wrote "narrower: four or five owed starts". Wrong: the kinds ALONE cannot take him
+    there. Each kind owes one start at most (a held kind's window closes at its next time and its clock
+    moves one turn), so from 675 s to the window at 880 s there are at most 8 starts (3 owed, 5 that fall
+    due) for 10 steps. He is lost there only where he waits himself into the last gaps: the runner before
+    him still on the field (he leaves by gold_runner_escape_s or a gate, so a long stay is unlikely), or no
+    place for him inside walls. Test 3 lays the second (walls with no place for anyone, opened two gaps
+    before the window): without the cure the ring took the last step.
+WHAT THE CURE DOES NOT CLOSE (STATED, outside the ruling): a runner who is not ready on any last step (the
+runner before him on the field to the window, or no place for him to the window) still does not come.
+
+MEASURED, alone on dc3dc89e (1:16:09 to 2:23:14 AM MT, niced, one thing at a time, nothing beside it):
+- tsc: exit 0.
+- own list (tests/sim/enemies + tests/sim/director) at 0.75: 231 files passed, 6340 passed, 0 failed,
+  1 skipped, 1 todo (758.76 s).
+- tests/sim/boss at 0.75: 300 files (295 passed, 5 skipped), 4988 passed, 0 failed, 40 skipped, 10 todo.
+- own list at 1.00: 231 files, 230 passed, 1 FAILED; 6337 passed, 1 failed, 1 skipped, 1 todo (the red
+  below).
+- tests/sim/boss at 1.00: 300 files (295 passed, 5 skipped), 4988 passed, 0 failed, 40 skipped, 10 todo.
+- build: exit 0 (built in 22.24 s).
+- main's stored rides on dc3dc89e at the data's view (node tools/replay.mjs replays/*.json judged/*.json,
+  2:06 to 2:23 AM): "PASS 21 of 21 replays equal at every checkpoint and at the end". NO STORED RIDE MOVES.
+NOT RUN: the whole npm test; the neighbours (tests/sim/contract, integration, sound, ui, scenes, bots,
+capture, weapons); any bot ride of a whole level.
+
+THE ONE RED, at 1.00 only, word for word:
+"FAIL tests/sim/director/walls-ride.test.ts > the walls' seam: an Open Field does not move > WALLS: the
+stored ride replays/la1-1-death.json of LA1.1 plays equal at every checkpoint and at its end";
+"WALLS: replays/la1-1-death.json: 0 of 41 checkpoints equal, the end NOT equal"; the first difference at
+index 0, why rideStart, tick 0 (recorded hash 414b6b63df60b801, played 4edd285c00b07788).
+READ TO ITS CAUSE: it is main's, not the cure's. MEASURED 2:24 AM on main 17fae168 itself (detached, the
+same one test at 1.00): red the same way, "0 of 41 checkpoints equal". The ride was stored anew in T58 at
+the data's view (0.75) and carries no row of its own (start.fieldZoomStart absent: "the setting stands"),
+so on a tree whose settings.json is turned to 1.00 it starts at another view and differs from tick 0.
+Until T58 the file was of the old data set, the loop refused it and the test said NOT JUDGED, at both
+views; the measure's edit of settings.json is not seen by the loop's refusal, since the data's hash is the
+MANIFEST's. The start is hashed whole, so the ride cannot be played at a named view either.
+MY PICK, as a sha of its own over this one (test only, tests/sim/director/walls-ride.test.ts): where
+src/data/settings.json on disk is not the file the MANIFEST names (its sha256), the stored ride is of
+another data set and is said NOT JUDGED, as one the loop refuses; at the data's own view it is held whole
+as now. Every other test that plays a stored ride will meet the same at a measure at 1.00 (STATED, not run).
+
+MANIFEST: not moved. Rides: none stored, none moves (21 of 21). No new skip, todo or expected fail in
+dc3dc89e. PICKS: 214 lines in 25 files (one new). Files outside my folders: none. Lands with: nothing
+else; it stands over main 17fae168 with a4cd90a5 under it.
+NOT DONE: R4 and R5 (wait on the boss builder's sha); R7 (the tier, after this); the mapper's row O1850
+(the readers of a hazard's hole, mail of 1:36 AM, not read yet); the 37 older rows of OWED rev 168.
+Free disk 3,233 MB.
+
 ## Dec 8, 2026, 12:47 AM MT (clock read). D EVENTS: the PICK mark of O1946, a comment alone: dd36ab44a631109b63b0f57057b35b1558f2ee58; and the lead's question by reading: CAN A GOLD RUNNER NEVER COME? YES, in one narrow case
 
 ONE commit over 23631ecb (D WORDS, taken by the lead at 12:30 AM), on agent/enemies-told. It moves one
