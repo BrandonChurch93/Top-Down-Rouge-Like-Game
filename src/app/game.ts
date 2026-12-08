@@ -1124,10 +1124,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     // The ring stands the style's offset off the control's edge, in the window's units (src/app/focus-ring.ts).
     const ring = on === undefined ? null : ringAt(on.drawn, core.layout().pxPerUnit);
+    // What every hand shows is made before the first (`handAhead`); before the kit is told what is coming: the telling stands straight before the showing (tests/ui/hand-switch.test.ts).
+    handAhead();
     // The kit hears what the interface is about to show of the ride's single pictures (src/ui/paint.ts `Kit.shows`), once a picture drawn.
     { const now = core.state(); kit.shows?.(now === null ? [] : comingPictures(now)); }
-    // What every hand shows is made before the first (`handAhead`).
-    handAhead();
     painter.show(composed, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
     // The moment's paint of this picture, told its frame (src/app/hand-show.ts); none off the hand: the four stand empty.
     const state = core.state();
