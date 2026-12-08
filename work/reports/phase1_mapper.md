@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## LAND1 cut 15 f5100b000a0f1e296f0ddb741442c07af07c4875 (8:21 AM MT, Dec 8, 2026): HANDED IN 8:12 AM MT, TAKEN for T60 by the lead's mail of 8:15 AM MT; rev 182 of the list in the making
+
+- THE SHA: `agent/phase2-map` f5100b000a0f1e296f0ddb741442c07af07c4875, pushed 8:12 AM MT, one commit over rev 181 1caf4f60, `work/LAND1.md` alone. MEASURED: main c367cc51 is under it; against main it differs in `work/LAND1.md` and `work/OWED.md` alone (`git diff --name-only --no-renames`); `src/data/MANIFEST.json` does not move; no file of `replays/` or `judged/` moves; the trailer check shows no empty field.
+- WHAT THE CUT SAYS, MEASURED by the script that wrote it, on main c367cc51 against main 17fae168: every body of Land 1 is painted in the pack of the land and none waits, on both mains; the pack's looks stand equal in count on both mains and one look moved, a boss's, longer by three frames; `parts/PARTS.json`, `pipeline/parts.mjs` and the big bodies' index are the same blobs on both mains; my own list reads built 248, stand-in 2,061, fallback 1.
+- STATED by the lead's mail of 8:15 AM MT: f5100b00 is TAKEN for T60 in the place of rev 180; his form checks are clean; O2000 is closed with his yes; the mark of O2072 stays none; my line on the disk is taken, nothing to cure.
+- NOT RUN: the whole `npm test`, tsc and the build on this sha (a rev of two papers; by the lead's word no whole run for a rev of the list alone).
+- IN THE MAKING: rev 182 of `work/OWED.md`, one commit over f5100b00: the lead's mail of 8:15 AM MT laid, and the thirteen reports that moved with T59 and the contract's builder's journal read anew on main c367cc51, the newest section of each alone. NOT DONE as this is written; it comes by its full sha.
+- FREE DISK: 1,465 MB at 8:19 AM MT (MEASURED by df).
+
 ## OWED rev 181 1caf4f605956fcfe84b298b19b073a479f8830ea, THE LANDING REV OF T59 (8:11 AM MT, Dec 8, 2026): HANDED IN by mail to the lead
 
 - THE SHA: `agent/phase2-map` 1caf4f605956fcfe84b298b19b073a479f8830ea, pushed 8:09 AM MT, one commit over my merge e21d2ca2 (rev 180 464e1e15 and main c367cc51). MEASURED: main c367cc51 is under it (ancestry, exit 0); it differs from main in `work/OWED.md` alone (`git diff --name-only --no-renames`); `src/data/MANIFEST.json` does not move against main (`git diff --quiet`, exit 0); no file of `replays/` or `judged/` differs from main (0 names); no ride stored by me. The trailer check before the push: no line with an empty middle field, of 10.
