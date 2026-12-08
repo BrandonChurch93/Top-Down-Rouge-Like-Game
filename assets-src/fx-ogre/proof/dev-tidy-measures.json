@@ -1,0 +1,65 @@
+{
+ "duststand-wide-t13080-a10-game.png": {
+  "w": 1920,
+  "h": 1080,
+  "equal_old_new": true,
+  "px_differ_from_twin": 2070,
+  "box": [
+   1148,
+   814,
+   1209,
+   857
+  ]
+ },
+ "duststand-wide-t13080-a10-twin.png": {
+  "w": 1920,
+  "h": 1080,
+  "equal_old_new": true
+ },
+ "duststand-wide-t13080-a4-game.png": {
+  "w": 1920,
+  "h": 1080,
+  "equal_old_new": true,
+  "px_differ_from_twin": 2080,
+  "box": [
+   1148,
+   809,
+   1206,
+   855
+  ]
+ },
+ "duststand-wide-t13080-a4-twin.png": {
+  "w": 1920,
+  "h": 1080,
+  "equal_old_new": true
+ },
+ "duststand-wide.json": {
+  "equal_old_new": true
+ },
+ "hoof-scan-wide.json": {
+  "equal_old_new": true
+ },
+ "dust-wide-t15438-game.png": {
+  "w": 1920,
+  "h": 1080,
+  "equal_old_new": true,
+  "px_differ_from_twin": 1930,
+  "box": [
+   702,
+   552,
+   760,
+   597
+  ]
+ },
+ "dust-wide-t15438-twin.png": {
+  "w": 1920,
+  "h": 1080,
+  "equal_old_new": true
+ },
+ "dust-wide.json": {
+  "equal_old_new": true
+ },
+ "ogre-scan-wide.json": {
+  "equal_old_new": true
+ }
+}

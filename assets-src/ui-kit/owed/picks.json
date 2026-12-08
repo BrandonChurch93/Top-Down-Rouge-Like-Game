@@ -1,0 +1,139 @@
+{
+  "what": "Row O1755 of work/OWED.md: the 32 icons the kit's own list names (references/kit/kit_parts.json, icons; references/kit/KIT-PARTS.md l.280 to l.287) and no row of the kit's register draws (parts/ICONS.json, `row` null). For each: `names`, the names a layout would ask it by (the composer's `icon.<name>`, research/round7/compose/SCHEMA.md section 5, and the glyph's name of src/data/ui/icons.json); `stands`, what a carried layout lays where the plan would have the icon, each line a count the script makes and holds above none (`screen`; of an element its `name` as a pattern, its `part`, `icon`, `text_key` or `flip` as they stand, `picture` as a part of the file's name, `icon_or_part` as either, `part_prefix` as the head of its part; `no_icon`: not one of the elements counted carries an icon); `pick`, the kit builder's pick, one of `drawn by another row`, `not laid`, `another painter's`; `why`, in words. Written by hand; the counts and the table are made by assets-src/ui-kit/owed/make.py. No number of the game is typed here.",
+  "picks": {
+    "currency.coin_stack": {
+      "names": ["icon.coin_stack"],
+      "stands": [
+        { "say": "the Gold card of a hand lays the items' picture `pickup_gold`, a heap of coins", "screen": "level_up", "picture": "pickup_gold" },
+        { "say": "every other place lays the one coin", "icon_or_part": "icon.coin" }
+      ],
+      "pick": "drawn by another row",
+      "why": "KIT-PARTS.md l.217 gives the coin stack to the Gold card; that card carries the items' picture pickup_gold (public/assets/items/pickup_gold.webp, looked at: a heap of coins), not a kit icon. The data's glyphs read `coin_stack` as `coin`."
+    },
+    "stats.16": {
+      "names": ["icon.stat.crit", "icon.stat.critical_chance", "icon.crit"],
+      "stands": [
+        { "say": "the Pause's row of Critical chance is words and a figure, no icon", "screen": "pause", "text_key": "run.pause.stat_crit", "no_icon": true }
+      ],
+      "pick": "not laid",
+      "why": "Its one place is the Pause's list of stats, which is laid as words and figures."
+    },
+    "stats.17": {
+      "names": ["icon.stat.chest_luck", "icon.stat.luck", "icon.chest_luck"],
+      "stands": [
+        { "say": "the Pause's row of Chest luck is words and a figure, no icon", "screen": "pause", "text_key": "run.pause.stat_chest_luck", "no_icon": true }
+      ],
+      "pick": "not laid",
+      "why": "As Critical chance."
+    },
+    "status_marks.bleed": { "names": ["icon.status.bleed", "icon.bleed"], "stands": [], "pick": "another painter's", "why": "STATUS" },
+    "status_marks.burn": { "names": ["icon.status.burn", "icon.burn"], "stands": [], "pick": "another painter's", "why": "STATUS" },
+    "status_marks.chill": { "names": ["icon.status.chill", "icon.chill"], "stands": [], "pick": "another painter's", "why": "STATUS" },
+    "status_marks.shock": { "names": ["icon.status.shock", "icon.shock"], "stands": [], "pick": "another painter's", "why": "STATUS" },
+    "status_marks.rot": { "names": ["icon.status.rot", "icon.rot"], "stands": [], "pick": "another painter's", "why": "STATUS" },
+    "roast_haunch.roast_haunch": {
+      "names": ["icon.roast_haunch", "icon.haunch"],
+      "stands": [
+        { "say": "the Heal card of a hand lays the items' picture `pickup_heal`", "screen": "level_up", "picture": "pickup_heal" }
+      ],
+      "pick": "another painter's",
+      "why": "HAUNCH"
+    },
+    "button_icons.info_mark": { "names": ["icon.info", "icon.info_mark"], "stands": [], "pick": "not laid", "why": "No carried layout lays an info mark. The data holds a glyph `info` by strokes for the day one does." },
+    "button_icons.stats": {
+      "names": ["icon.stats"],
+      "stands": [ { "say": "the tab STATS is a worded tab, no icon", "name": "^tab STATS$", "part": "tab", "no_icon": true } ],
+      "pick": "not laid",
+      "why": "A worded control carries no icon (KIT-PARTS.md, the line under the icons' table: \"A worded button in a menu carries no icon\")."
+    },
+    "button_icons.redraw": {
+      "names": ["icon.redraw"],
+      "stands": [ { "say": "the chest's Redraw lays the reroll's light icon", "screen": "chest", "name": "^Redraw \\(", "icon": "icon.reroll.light" } ],
+      "pick": "drawn by another row",
+      "why": "The carried chest draws Redraw with the reroll's icon, and the data's glyphs read `redraw` as `reroll`. As drawn stays the rule."
+    },
+    "button_icons.refund": {
+      "names": ["icon.refund"],
+      "stands": [ { "say": "REFUND is a worded button, no icon", "name": "^REFUND$", "text_key": "menu.upgrades.refund", "no_icon": true } ],
+      "pick": "not laid",
+      "why": "A worded button in a menu carries no icon."
+    },
+    "button_icons.turn_right": {
+      "names": ["icon.turn_right"],
+      "stands": [ { "say": "the right turn is the left turn's picture, mirrored", "name": "^Turn right arrow$", "part": "icon.turn_left", "flip": "h" } ],
+      "pick": "drawn by another row",
+      "why": "One drawing, mirrored by the layout's own word `flip`."
+    },
+    "button_icons.retry": {
+      "names": ["icon.retry"],
+      "stands": [ { "say": "RETRY of the Defeat and the Victory is a worded button, no icon", "name": "^RETRY$", "text_key": "run.result.retry", "no_icon": true } ],
+      "pick": "not laid",
+      "why": "KIT-PARTS.md says Retry carries its icon before the word in a run; the carried Defeat and Victory lay the word alone. As drawn stays the rule; the data's glyphs read `retry` as `restart`, a row the kit has."
+    },
+    "marks.cross": {
+      "names": ["icon.cross"],
+      "stands": [ { "say": "the one X of the screens is the Close button's", "icon_or_part": "icon.close" } ],
+      "pick": "drawn by another row",
+      "why": "No carried layout lays a cross that is not Close."
+    },
+    "marks.found_mark": { "names": ["icon.found", "icon.found_mark"], "stands": [ { "say": "the banner of a found weapon is a plate and words", "screen": "found_banner", "part": "plate.notice" } ], "pick": "not laid", "why": "No carried layout lays a found mark." },
+    "marks.chain_link": { "names": ["icon.chain", "icon.chain_link"], "stands": [], "pick": "not laid", "why": "No carried layout lays a chain link." },
+    "marks.star": {
+      "names": ["icon.star"],
+      "stands": [
+        { "say": "the stars of the screens are the seal's", "part_prefix": "seal.star" },
+        { "say": "and the level's star of the stats", "icon_or_part": "icon.stat.level" }
+      ],
+      "pick": "drawn by another row",
+      "why": "No carried layout lays a star that is not one of these."
+    },
+    "marks.chest_mark": {
+      "names": ["icon.chest_mark", "icon.chest"],
+      "stands": [ { "say": "the HUD's chest mark is a picture of the art cache on the plate marker.chest", "screen": "hud", "name": "^chest mark$", "picture": "chest_ordinary" } ],
+      "pick": "drawn by another row",
+      "why": "As carried."
+    },
+    "menu_icons.sound": { "names": ["icon.sound"], "stands": [ { "say": "the tab is worded, no icon", "name": "^tab Sound$", "part": "tab", "no_icon": true } ], "pick": "not laid", "why": "TAB" },
+    "menu_icons.display": { "names": ["icon.display"], "stands": [ { "say": "the tab is worded, no icon", "name": "^tab Display$", "part": "tab", "no_icon": true } ], "pick": "not laid", "why": "TAB" },
+    "menu_icons.danger_marks": { "names": ["icon.danger_marks"], "stands": [ { "say": "the tab is worded, no icon", "name": "^tab Danger Marks$", "part": "tab", "no_icon": true } ], "pick": "not laid", "why": "TAB" },
+    "menu_icons.controls": { "names": ["icon.controls"], "stands": [ { "say": "the tab is worded, no icon", "name": "^tab Controls$", "part": "tab", "no_icon": true } ], "pick": "not laid", "why": "TAB" },
+    "menu_icons.gameplay": { "names": ["icon.gameplay"], "stands": [ { "say": "the tab is worded, no icon", "name": "^tab Gameplay$", "part": "tab", "no_icon": true } ], "pick": "not laid", "why": "TAB" },
+    "menu_icons.save": { "names": ["icon.save"], "stands": [ { "say": "the tab is worded, no icon", "name": "^tab Save$", "part": "tab", "no_icon": true } ], "pick": "not laid", "why": "TAB" },
+    "menu_icons.store": {
+      "names": ["icon.store"],
+      "stands": [ { "say": "the door STORE lays the coin", "name": "^door STORE$", "icon": "icon.coin" } ],
+      "pick": "drawn by another row",
+      "why": "As carried."
+    },
+    "menu_icons.outfitter": {
+      "names": ["icon.outfitter"],
+      "stands": [ { "say": "OUTFITTER is a worded button, no icon", "name": "^OUTFITTER$", "text_key": "menu.loadout.outfitter", "no_icon": true } ],
+      "pick": "not laid",
+      "why": "A worded button in a menu carries no icon."
+    },
+    "input_icons.finger_press": {
+      "names": ["icon.finger_press", "icon.finger", "icon.lesson.finger"],
+      "stands": [ { "say": "the touch lesson lays a ring and a pushed knob, shapes of the layout", "screen": "teach_captions", "name": "^touch icon: " } ],
+      "pick": "drawn by another row",
+      "why": "The carried lesson of a touch screen shows the stick a thumb makes, by the layout's own shapes, no picture."
+    },
+    "input_icons.wasd_cluster": {
+      "names": ["icon.wasd", "icon.wasd_cluster", "icon.lesson.wasd"],
+      "stands": [ { "say": "the keys' lesson lays four key caps of the kit, W A S D", "screen": "teach_captions", "name": "^key cap [WASD]$", "part": "key.square" } ],
+      "pick": "drawn by another row",
+      "why": "As carried: the kit's key cap, four times."
+    },
+    "input_icons.arrow_cluster": { "names": ["icon.arrows", "icon.arrow_cluster", "icon.lesson.arrows"], "stands": [], "pick": "not laid", "why": "No carried lesson shows the arrow keys." },
+    "input_icons.left_stick": {
+      "names": ["icon.left_stick", "icon.stick", "icon.lesson.stick"],
+      "stands": [ { "say": "the controller's lesson lays the kit's stick cap with its L", "screen": "teach_captions", "name": "^controller icon: left stick$", "part": "cap.stick" } ],
+      "pick": "drawn by another row",
+      "why": "As carried (KIT 101: the cap stays as painted)."
+    }
+  },
+  "whys": {
+    "STATUS": "Ruled by the lead (Dec 6, 2026, 4:37 AM MT, on the mapper's pick): the five status marks go to the marks' painter through the kit's builder. They are no part of a screen: a mark stands over a foe in a ride. src/world/effects/status.ts says of them that they \"wait for Brandon's pick of their reference (assets-src/fx-status/)\".",
+    "HAUNCH": "Ruled by the lead (the same mail): the Roast Haunch goes to the painter of the 54 item pictures. The Heal card's picture today, public/assets/items/pickup_heal.webp, is cut from the planning's PA4 and is, looked at, the red heart vial; KIT-PARTS.md l.283 says of it \"The PA4 heart vial is withdrawn (G21; MEASURED by the lead: 4.69% of its pixels within dE76 20 of the danger colours)\" and asks \"warm brown meat on a bone, no red\".",
+    "TAB": "KIT-PARTS.md l.286: a menu icon is \"Used on a tab only where word and icon both fit (LR244 (2))\"; the carried Settings lay every tab as a word alone."
+  }
+}

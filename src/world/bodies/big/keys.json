@@ -372,12 +372,12 @@
     "open": 2,
     "brace": 1,
     "bow": 4,
-    "bowdown": 1,
+    "bowdown": 4,
     "hood": 1,
     "dreaddeath": 3,
     "dreadopen": 2,
     "dreadbow": 4,
-    "dreadbowdown": 1
+    "dreadbowdown": 4
    }
   },
   "body-la1-powder-badger": {

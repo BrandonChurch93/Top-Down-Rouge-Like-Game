@@ -9,6 +9,7 @@
 // card, his speed) and the one word more this request asks of the scene: the ticks the rules still count
 // (`crankWindOwn(fight).left` where `crankSpins(fight)` is true, absent otherwise). Every number is read: the
 // window from the rules' state, the pace from the body's own recovery, the frames from the layers' file.
+import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
@@ -200,6 +201,17 @@ describe('the door reads the word off the scene\'s item', () => {
     expect(bigMomentOf(item({ [WORD]: whole }), FLAG.open, FLAG.stunned).spin).toBe(whole);
     for (const none of [undefined, 0, -1, 'spin', Number.NaN, true]) expect(bigMomentOf(item({ [WORD]: none }), FLAG.open, FLAG.stunned).spin).toBeUndefined();
     expect(bigMomentOf(item({}), FLAG.open, FLAG.stunned).spin).toBeUndefined();
+  }, 120_000);
+
+  it('reads the count as the contract\'s own word: the door holds no cast of it', () => {
+    // the contract holds the word (src/contracts/world.ts, `spin`), so an item that carries it is a WorldItem as it
+    // stands, and the door (src/world/bodies/big/big.ts, bigMomentOf) reads `item.spin` with no cast of the name
+    const it: WorldItem = { ...item({}), spin: windowRows(0).whole };
+    expect(bigMomentOf(it, FLAG.open, FLAG.stunned).spin).toBe(it.spin);
+    expect(readFileSync(join(ROOT, 'src/contracts/world.ts'), 'utf8')).toMatch(/readonly spin\?: number \| undefined;/);
+    const door = readFileSync(join(ROOT, 'src/world/bodies/big/big.ts'), 'utf8');
+    expect(door).not.toMatch(/spin\?: unknown/);
+    expect(door).toMatch(/item\.spin/);
   }, 120_000);
 
   it('lays the handle\'s pictures in their order through the window from the item alone, at rest and walking', () => {
