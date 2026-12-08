@@ -1,5 +1,12 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Rev 184 prepared with twenty-three mails: the whole making proved dry (12:32 PM MT, Dec 8, 2026)
+
+- MEASURED: the whole making of the list with twenty-three mails ran dry to its end at 12:31 PM MT, exit 0, every check of its script green: 1,090 rows open of 2,111 ids; 36 closed; eleven new (O2101 to O2111); 17 under another wait. Open rows by what they wait on: nothing 385, the lead 347, another owner 184, not owed 72, Brandon 71, UNKNOWN 29, the data 2. Nothing of it is pushed or handed in.
+- MEASURED at 12:31 PM MT by `git ls-remote`: main is c367cc5158ffb162fb0c11c1d3a884822a9460e4 still and no branch `trial/t6*` stands on origin. The one rev is owed at the cut, by the lead's mail of 9:20 AM MT; I hold it until then and lay each mail that comes.
+- NOT DONE: the hand-in of rev 184 (at the cut); my own list on its sha; the owners' mails after it.
+- FREE DISK: 1323 MB at 12:32 PM MT (MEASURED by df).
+
 ## Rev 184 prepared with twenty-three mails: four more laid, one row more closed on a run of mine (12:23 PM MT, Dec 8, 2026)
 
 - MEASURED: the prepared list (not pushed, not handed in) lays twenty-three mails: thirteen of the lead's, nine of the scene's builder's, one of the rider and field's builder's. By its own count: 1,090 rows open of 2,111 ids; 36 closed; eleven new (O2101 to O2111); 17 under another wait. The whole making was proved dry with twenty mails at 12:09 PM MT and with twenty-two at 12:22 PM MT; with twenty-three it is NOT YET PROVED.
