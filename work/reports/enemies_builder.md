@@ -1,5 +1,105 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 8, 2026, 4:44 AM MT (clock read). D ROWS: the Splitter's count is the data's; no cue asks a beat no card of mine says; my older rows read to their cause
+
+By the lead's yes of 3:48 AM MT ("your older rows of work/OWED.md that wait on nothing, each read against
+the tree to its cause, and ONE sha of what can be closed with a test"). Code commit
+f5536d9f55104709b719965bba4e2b18eeb38777 over 7400b1ad (which is e66f8992 and one report commit); the commit
+over it holds this file alone. main 17fae168 is under it, merged, never rebased.
+
+WHAT IT HOLDS (three paths, all mine)
+- src/sim/enemies/splitter.ts, childCount: the count of a Split's children is the data's view of the body's
+  own roster lines (`rosterChild(body).count`, views.rosterChildren) in the place of the rule's own read of
+  the roster's line by a pattern. The comment there said it: "A stand-in until the data names the count on
+  the body"; the data names it now. For a body the view names no child for: the plan's lesser count
+  (ENEMIES-behaviours.md l.340, "Two children unless the roster names three"). The twin of O1868.
+- tests/sim/enemies/splitter-count.test.ts, 4 tests: every Splitter of the rosters has the view's count and
+  both counts are met; with every roster line emptied the bodies of the greater count still have it; in play
+  such a body killed over the emptied lines lays that many birth circles; a body with no child in the view
+  has the lesser count. RED FIRST, MEASURED: 2 of the 4 red on the tree before the mend ("Bramble Pod:
+  expected 2 to be 3"), and again with splitter.ts put back after it.
+- tests/sim/enemies/beats-asked.test.ts, 2 tests (row O450, the beats 'preview', 'lock', 'end'): no line of
+  the sound's triggers asks one of those three of a body of the rosters or of the data's word for any body;
+  the contract's sentence is "'lock' and 'end' are sent only by a card whose cue needs them" (events.ts
+  l.14). The day the sound list names such a cue the test is red and the sender is owed. A guard, no mend:
+  shown to read by a mutant (with 'recovery' struck from the beats said, red: "A059 * recovery").
+
+NO PLAY MOVES, MEASURED: the first test of splitter-count is green before and after the mend (the same count
+for each of the 7 Splitters of the rosters); the data's builder's tests on the same clause
+(tests/data/splitter-children-every-land.test.ts, roster-children.test.ts) 18 passed; the stored rides
+"PASS 21 of 21 replays equal at every checkpoint and at the end".
+
+MEASURED alone on f5536d9f (3:56:57 to 4:40:04 AM MT, niced, nothing beside it; /tmp/zz126/k-*.txt)
+- tsc: exit 0.
+- own list (tests/sim/enemies, tests/sim/director) at 0.75: 233 files passed; 6350 passed, 0 failed,
+  1 skipped, 1 todo (744.98 s). Six more than on 545fc854: the six new tests.
+- own list at 1.00: 233 files passed; 6347 passed, 0 failed, 2 skipped, 1 todo (775.18 s). The second skip
+  is the walls' stored ride, NOT JUDGED at a view that is not the data's, as before.
+- build: exit 0 (built in 10.03 s).
+- the two tests of tests/data named above: 2 files, 18 passed.
+- the stored rides (tools/replay.mjs, replays/ and judged/, at the data's view): PASS 21 of 21.
+NOT RUN: tests/sim/boss, the other neighbours, the whole `npm test`. MANIFEST: not moved. No ride's hash
+moves, none stored. No new skip, todo or expected fail. PICKS: 216 lines in 25 files, none new. Files outside
+my folders: none. Lands with: nothing; it stands in the place of e66f8992 (it holds it).
+
+SEEN, NOT TOUCHED (another owner's): the header of tests/data/splitter-children-every-land.test.ts says the
+game reads the body's lines itself ("apart from the game's own reading of it"); after this sha the game
+reads the same view, so that sentence is stale and the test is no longer a second reading.
+
+A QUESTION, MY PICK: NOT BUILT. O559's rest, ENEMIES-behaviours.md l.595: "The reservation prevents a new
+same-kind tell until this attempt cancels or the true tell starts". STATED by read (index.ts, the count
+`active` and hand.ts inProgress read `st !== 'move'`; a body in a land rule's step stands at 'move'): a
+body in the Fae Glamour's step holds the land's place and is NOT counted under its behaviour's own cap. So
+through the step (GlamourStep) another body of the kind may begin its tell; the stepping body then finds
+its cap full at the step's end, begins nothing and gives its place back. The cap is never passed; the
+reservation is not kept. To build it: count a stepping body under the card it stepped for (index.ts) and
+in inProgress (hand.ts), and not against itself on the tick its step ends. It changes play on LA7 (one
+stored ride is of LA7) and its tests stand beside the land rules' builder's glamour tests. My pick: it
+waits for the lead's word; no figure of how often it happens is measured.
+
+MY OLDER ROWS, READ AGAINST THE TREE (the keeper's list of 4:35 AM MT, rev 174, and the rest of rev 170).
+STATED by read of the named lines unless said.
+- O32, the lane: a body's lane ends at a solid: tests/sim/enemies/lanes.test.ts l.168 ("BUILD-26 point 2c:
+  a solid ends the travel and starts Recovery, with no second impact"; a prop and a barrier); a stampede's
+  lane at a map's wall: tests/sim/director/walls.test.ts l.600 ("the lane's mark ends at the wall").
+- O33: "A regular reveal teaches one pool": held of the Skirmisher's own attacks alone, as skirmisher.ts
+  l.10 to l.13 says: tests/sim/enemies/toad.test.ts l.167 (an early level's cap of one) and l.255 (the pool
+  holds the place of the cap of a lesson to its last live tick). No rule holds ANOTHER role's attack back
+  for it: not built, said there. The recheck at the lock: tests/sim/enemies/wayout.test.ts l.521 ("a Toad
+  asks for its glob's lane, and for its pool where the glob stops, before the ring: with none there is no
+  pool").
+- O575, the Toad's pool's place of the land: tests/sim/enemies/budget.test.ts l.107, the row of the Venom
+  Toad ("the place is its from the first tick of the tell to the last tick its attack can hurt"); the rule
+  is settlePlace of index.ts (l.269 of the plan quoted there).
+- O651: the ring clipped: tests/sim/enemies/pools-walls.test.ts l.55; the safe gap:
+  skirmisher-safe-gap.test.ts; the sand puff: NOT OWED of a rule (a picture; no event of the contract names
+  it); a ridge that rises on a body or a shot: ridges.ts is the lords' builder's file now, the row's part
+  goes with it; the beats: beats-asked.test.ts (this sha); hazardEnded: tests/sim/enemies/hazard-ended.test.ts;
+  `Hand.settle`: no such word in frame.ts, a hand keeps its place by Hand.keeps and Hand.places; the veteran's
+  word: tests/sim/director/veteran-word.test.ts; root and push in a travel: flier-root-push, crow-root-push,
+  burrower-root-push, burrower-push; two lesson beats: tests/sim/director/lesson-two-beats.test.ts; the
+  site barred by a solid: tests/sim/enemies/site-solid.test.ts; Briar Snags through landRuleAttackNumber:
+  landrule.ts reads it (O1882); the leech's contact: RULED closed by the lead (O575, Dec 7, 12:28 AM MT).
+- O711's three NOT DONE: the land rules' rev 9 is on main with the rest of that builder's work;
+  `landRuleMet` is built (ENEMIES 24; index.ts sends it once a run); the site barred by a `solid` hazard:
+  site-solid.test.ts. The budget itself: tests/sim/director/file-budget.test.ts.
+- O827, A CORRECTION OF MY LINE OF DEC 7: I answered it with the cards' Keep a way out (index.ts, askWay),
+  which is not what the row asks. The SAFE of the minute's SLOTS (l.645 "no safe eligible body", l.661 "if
+  it has a safe exit", l.667 "subject to the safe gap") is NOT BUILT as an asking of the rider's way out: it
+  stands as the PICK of src/sim/director/plan-of-level.ts l.381 ("the plan gives no test of 'safe' a slot
+  could be asked"), the lead's to read. Held as picked: tests/sim/director/minute-rows.test.ts l.133. l.648's
+  "wait for the next safe tick": tests/sim/director/walls.test.ts l.280 and l.713, crossing.test.ts l.222.
+- O42: built: the director hands `heading` in its spawn request (director/index.ts, request, l.955 to
+  l.958; contract 3, E1). O430: its first half is two readings no state of the game tells apart (the entry of
+  ENEMIES 5 says why); its second: tests/sim/director/lesson-two-beats.test.ts. O450: the beats as above;
+  hazardEnded, the veteran's word and landRuleMet built. O685: `planted` of index.ts holds the tell and the
+  strike (tests/sim/enemies/tell-planted.test.ts). O780: the Burrower's strip is still a capsule laid and
+  read by burrower.ts alone; the table's own test is on main (tests/sim/integration/box-readers.test.ts, not
+  mine, not run here). O826: the three marks through the scene's door are the scene's to measure. O1116:
+  86a146eb is under main (MEASURED by git merge-base). O34: the Summoner's "inner screen edge" is stepInView
+  of summoner.ts; the Charger's blind corner stays open (the state holds no sight line). O35's rest: the
+  tier's working picks, the lead's to read.
+
 ## Dec 8, 2026, 3:44 AM MT (clock read). No rev: a correction of mine, R7, and three old rows read (O969, O1344, O1868)
 
 A SLIP OF MINE, said: my mail to the lead of "3:43 AM MT (clock read)" (the correction of R7) carried a
