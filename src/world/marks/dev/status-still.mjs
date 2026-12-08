@@ -82,6 +82,9 @@ if ((a.bar === true || a.bar === 'true') && (a['bar-strip-ring'] === true || a['
 // --bar-low: beside each still of the bar the same still with the stand-in's bar at its named low share of
 // health (dev/status-bar.ts, BAR_LOW; MARKS 141), the fill ending to the left of the row: `…-low`.
 if ((a.bar === true || a.bar === 'true') && (a['bar-low'] === true || a['bar-low'] === 'true') && WALK === 0) for (const shot of SHOTS.filter((s) => /-bar-\d/.test(s))) SHOTS.push(`${shot}-low`);
+// --bar-kept: beside each still of a row under the bar that bears a mark the same still with a place kept for
+// each of the five (dev/status-bar.ts, BAR_ROW_WAYS, `kept`; MARKS 143, an offer): `…-kept`.
+if ((a.bar === true || a.bar === 'true') && (a['bar-kept'] === true || a['bar-kept'] === 'true') && WALK === 0) for (const shot of SHOTS.filter((s) => /-bar-[1-5]/.test(s))) SHOTS.push(`${shot}-kept`);
 // With --bar-foes the stills of the same view with no fight and the same pips (`marks-pips-corner`, `pictures-pips-corner`) are made too, where --pips did not: a sheet's script proves the others against them.
 if ((a.bar === true || a.bar === 'true') && (a['bar-foes'] === true || a['bar-foes'] === 'true') && WALK === 0) for (const shot of ['marks-pips-corner', ...(PICTURES ? ['pictures-pips-corner'] : [])]) if (!SHOTS.includes(shot)) SHOTS.push(shot);
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/status';
@@ -129,13 +132,14 @@ try {
         const before = await page.evaluate(() => window.packDev.statusHanded());
         const pips = /-pips-([a-z]+)/.exec(shot)?.[1] ?? null;
         const pipLook = /-look-([a-z]+)$/.exec(shot)?.[1] ?? (/-bar-\d/.test(shot) ? BAR_PIP : null);
-        const barRow = /-bar-(\d)(-foes)?(-chip-[a-z]+)?(-strip(-ring)?)?(-low)?$/.exec(shot)?.[1] ?? null;
-        const barFoes = /-bar-\d-foes(-chip-[a-z]+)?(-strip(-ring)?)?(-low)?$/.test(shot);
-        const barChip = /-chip-([a-z]+)(-strip(-ring)?)?(-low)?$/.exec(shot)?.[1] ?? null;
-        const barStrip = /-bar-\d(-foes)?(-chip-[a-z]+)?-strip(-ring)?(-low)?$/.test(shot);
-        const barStripTone = !barStrip ? null : /-strip-ring(-low)?$/.test(shot) ? 'ring' : 'track';
-        const barLow = /-bar-\d.*-low$/.test(shot);
-        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot.startsWith('pictures') ? { statusWay: 'picture' } : {}), ...(pips ? { pips } : {}), ...(pipLook ? { pipLook } : {}), ...(barRow === null ? {} : { bar: Number(barRow), pips: 'corner', ...(barFoes ? { barFoes: true } : {}), ...(barChip ? { barChip } : {}), ...(barStrip ? { barStrip: barStripTone === 'ring' ? 'ring' : true } : {}), ...(barLow ? { barLow: true } : {}) }) };
+        const barRow = /-bar-(\d)(-foes)?(-chip-[a-z]+)?(-strip(-ring)?)?(-low)?(-kept)?$/.exec(shot)?.[1] ?? null;
+        const barFoes = /-bar-\d-foes(-chip-[a-z]+)?(-strip(-ring)?)?(-low)?(-kept)?$/.test(shot);
+        const barChip = /-chip-([a-z]+)(-strip(-ring)?)?(-low)?(-kept)?$/.exec(shot)?.[1] ?? null;
+        const barStrip = /-bar-\d(-foes)?(-chip-[a-z]+)?-strip(-ring)?(-low)?(-kept)?$/.test(shot);
+        const barStripTone = !barStrip ? null : /-strip-ring(-low)?(-kept)?$/.test(shot) ? 'ring' : 'track';
+        const barLow = /-bar-\d.*-low(-kept)?$/.test(shot);
+        const barWay = /-bar-\d.*-kept$/.test(shot) ? 'kept' : null;
+        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot.startsWith('pictures') ? { statusWay: 'picture' } : {}), ...(pips ? { pips } : {}), ...(pipLook ? { pipLook } : {}), ...(barRow === null ? {} : { bar: Number(barRow), pips: 'corner', ...(barFoes ? { barFoes: true } : {}), ...(barChip ? { barChip } : {}), ...(barStrip ? { barStrip: barStripTone === 'ring' ? 'ring' : true } : {}), ...(barLow ? { barLow: true } : {}), ...(barWay ? { barWay } : {}) }) };
         const loaded = await page.evaluate((q) => window.packDev.load(q), asked);
         const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
         const file = `${OUT}/${floor.id}-${name}-${VIEW ? `${VIEW}-` : ''}${step === null ? '' : `walk-${String(step).padStart(3, '0')}-`}${shot}.png`;
@@ -150,7 +154,7 @@ try {
         // one, and not every body stands in the first one's view), and none where no word stands.
         // A still of the bar on bare ground looks higher than the grid's middle: not every body stands in its view, so its rows are not counted.
         if (barRow !== null && !barFoes ? false : shot === 'bare' ? handed.rows !== 0 : handed.rows < lay.bodies.length - (barRow === null ? 0 : 1)) throw new Error(`${file}: the page laid ${handed.rows} rows`);
-        facts.push({ file, floor: floor.id, window: name, width, height, shot, pips, pipLook, barRow: barRow === null ? null : Number(barRow), barFoes, barChip, barStrip, barStripTone, barLow, bar: loaded.bar, chipSizeL: loaded.chipSizeL, step, view: VIEW ?? 'start', held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, pxPerPt: loaded.pxPerPt, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay: { ...lay, sizeL: loaded.statusSizeL, sizeNoFloorL: lay.sizeL }, sha });
+        facts.push({ file, floor: floor.id, window: name, width, height, shot, pips, pipLook, barRow: barRow === null ? null : Number(barRow), barFoes, barChip, barStrip, barStripTone, barLow, barWay, bar: loaded.bar, chipSizeL: loaded.chipSizeL, step, view: VIEW ?? 'start', held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, pxPerPt: loaded.pxPerPt, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay: { ...lay, sizeL: loaded.statusSizeL, sizeNoFloorL: lay.sizeL }, sha });
         console.log(`status still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${handed.rows} rows and ${handed.marks} marks by hand, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }
