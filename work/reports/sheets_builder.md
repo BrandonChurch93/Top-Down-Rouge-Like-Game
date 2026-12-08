@@ -12,6 +12,168 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE CENSER'S PALER CURLS IN THE PACK, WITH THE INKED FRAME BESIDE THEM: agent/world-sheets-censer, ONE sha over f6e47e8d74736bd96b0f5b68f87438a9e119a8ff (the lead's order (A) of 11:17 AM MT Dec 8 and his word of 11:41 AM and 12:09 PM; the effects painter's 4dffe63fdc1a6744c0b627cee22dcbe45b6d18f8 merged under it; 29748a8bc is the commit of the pack, the one the whole measure ran on; then one commit of this file and one proof picture; written 1:24 PM MT Dec 8, clock read; 7951 working minutes since the start, 12:53 AM MT Dec 3; free 7,853 MB)
+
+### What it holds, a line a thing
+
+- The merge of the effects painter's 4dffe63f (his 13 commits; no file of his changed by me). MEASURED before the lay: `assets-src/fx-censer/pieces/curls.png` sha256 5eeddd6f…d89001 and `pieces/curls-inked.png` sha256 24385e40…f15014, the two his mail of 11:37 AM names; the second is byte for byte the `pieces/curls.png` of f6e47e8d.
+- The pack laid by `node pipeline/art/pack.mjs` (my script alone): `public/assets/common/common-0.webp` and `public/assets/common/pack.json`. No other file of public/assets moved (the sha256 of every file before and after: two lines differ, those two). `src/world/sheets/packs.json`, pipeline/art/LEVELS.tsv and ASSETS.md did not change under their own scripts.
+- `pipeline/PICTURE-MEMORY.tsv` made anew by `node src/app/doorways/picture-memory.mjs`.
+- No code of mine, no test of mine. One proof picture: `pipeline/art/proof/Dusk Knight - The Censer curls as packed, the old beside the paler and the inked, true size - 1098x770.png`.
+
+### The pack, before and after (MEASURED)
+
+| what | f6e47e8d | this sha |
+|---|---|---|
+| common-0.webp, the one sheet of `common` | 2048x1932, 15,826,944 B loaded, the file 4,274,016 B | 2048x1976, 16,187,392 B loaded, the file 4,317,618 B |
+| common/pack.json | 124,323 B | 124,705 B |
+| frames of `common` | 306 | 307 |
+| `pack --check` | 0, whole: 3,243 frames, 60,300,426 bytes | 0, whole: 75 parts, 6 packs, 47 sheets, 3,244 frames, 60,344,028 bytes |
+| THE PICTURE MEMORY, the ledger's peak (`measure()`) | 298,522,065 B | 298,882,513 B of 300,000,000 (360,448 B more) |
+
+- THE COST OF `curls-inked` IN MY WHOLE TREE: 360,448 B, 44 rows of 2,048 px. MEASURED two ways: the sheet as laid (1932 to 1976 rows), and the packer's own `tightest()` over the frames of this pack with and without the frame: with it 2048x1976, without it 2048x1932, the sheet of today. The painter's 327,680 B (40 rows) was of his sparse tree.
+- THE FRAMES, PIXEL FOR PIXEL (read from the two sheets, each frame with its 2 px border): of the 307 frames, 305 are the same to the last bit as on f6e47e8d; `fx-censer/curls` differs on 20,717 of its 111,222 px (the paled line, the painter's piece); `fx-censer/curls-inked` is new, and it is the same to the last bit as `fx-censer/curls` of f6e47e8d's sheet, border and all. Both frames 334x333 px, 3.3915 x 3.37875 L, anchor 0.5, 0.499371, as the old frame.
+- A THING TO KNOW: 293 of the 306 old frames lie at ANOTHER PLACE of the sheet (the packer lays the sheet whole; their pixels are the same). The lead's ruling of 12:09 PM takes the rounding of the sampling of a moved frame as today's for the inked frame. What a drawn still differs by for the other moved frames: NOT MEASURED by me.
+- THE 297 LINE: on my tree the ledger stands at 298.9 MB, as it stood at 298.5 MB before; the lead judges his line on the joined head (his word of 9:08 AM), not here.
+
+### RED FIRST, as it was (11:41 to 11:50 AM MT)
+
+- Before the lay: `pack --check` exit 1, 4 faults on fx-censer (the frame curls-inked "named by the manifest and is not in the pack" among them). tests/world/sheets, tests/packs, tests/world/floors, tests/world/effects: 93 files, 2 failed (held.test.ts, passed.test.ts), 91 passed; 2 tests failed, 1,454 passed, 5 expected fail.
+- After the lay: the same four folders 93 files, 93 passed; 1,456 tests passed, 5 expected fail. `pack --check` 0, whole.
+
+### MEASURED on 29748a8bc (11:51 AM to 1:23 PM MT; Chromium 156.0.8078.48 at /opt/pplx-chromium/chrome, software drawing by SwiftShader, for every check that rode on a browser)
+
+| what | result |
+|---|---|
+| `tsc --noEmit -p .` | 0 |
+| `node pipeline/art/pack.mjs --check` | 0, whole |
+| build to /dev/shm | 0 |
+| boot mark check, three runs | 0, 58 PASS each |
+| THE FIRST LOAD'S BYTES (the bar's whole, the same in all three runs) | wide 60 files 10,407,713 B; iPad 60 files 10,351,892 B; upright phone 60 files 10,237,595 B; sideways phone 60 files 10,311,185 B: 32 B fewer in each window than on f6e47e8d. Which file gives the 32 B: NOT READ (the merge brought the painter's code; common/pack.json grew by 382 B, so it is not that file alone) |
+| bitmaps-check | RED ONCE, GREEN ALONE: in the whole measure exit 1 in the wide window, "Target page, context or browser has been closed" after the Defeat screen; run again alone 1:22 to 1:23 PM: exit 0, 20 PASS, as on f6e47e8d. Why the browser closed that once: UNKNOWN |
+| lost-context-check stills | 0, PASS |
+| the list of tests (below) | 1,196 files: 1,188 passed, 2 failed, 6 skipped; 18,060 tests: 17,935 passed, 2 failed, 14 expected fail, 98 skipped, 11 todo; 3,470.7 s |
+| the played check (`tests/doorways/picture-memory-check.mjs`), four windows | exit 1: 115 PASS, 4 FAIL (below) |
+| the played check on the iPad at level 10 | the ride of LA1.10 247.0 MB; through the lord's Victory by Retry and by Continue 249.3 MB; the change by Retry 248.5 MB; every line "under the tripwire of 290 MB" PASS. The ride of LA1.10 in the other windows: wide 242.6, upright phone 246.6, sideways phone 245.6 MB |
+
+The list: tests/page tests/doorways (rights.test.ts in it) tests/world/sheets tests/world/marks tests/world/bodies tests/world/rider tests/world/effects tests/world/floors tests/scenes/level (no-wait, level-looks, picture) tests/app tests/tools tests/ui tests/packs tests/data tests/core tests/sim/boss tests/sim/cards/outside-rides.test.ts and the single files config, engine-math, mode, no-clock, rng, scene, time, window.
+
+ON THE HEAD WITH THIS FILE AND THE PROOF PICTURE (1:25 to 1:30 PM MT): tests/doorways/rights.test.ts, tests/tools, tests/data: 155 files, 155 passed; 1,521 tests passed; 347.0 s.
+
+### THE REDS, each with its owner
+
+1. THE PLAYED CHECK, 4 lines, one in each window: "the heavy ride holds no tenth of a MB more beside its land than the ledger's row says ... 425984 apart; pipeline/PICTURE-MEMORY.page.json, `played`; the mend is --write and the ledger made again". CAUSE, MEASURED by the sum: 425,984 B = 65,536 B (the status marks of f6e47e8d, 8 rows of the sheet, then under the check's tenth of a MB) + 360,448 B (the 44 rows of this pack). The sheet of `common` is held in every ride, so every ride holds that much more than the rides the prober recorded. OWNER OF THE MEND: the prober, whose file page.json is; the lead's word of 11:17 AM is that the prober records it again on the joined head. I did not write page.json ("Record no stored rides yourselves").
+2. tests/world/bodies/outline-judge.test.ts: "baked after the judge's run; run the judge again: enemy_la1_powder_badger.boss". The bodies builder's (O2062), red on f6e47e8d the same.
+3. tests/sim/cards/outside-rides.test.ts: `src/world/bodies/big/dev/flinch-count.mjs` has no row in the list. The giants painter's file, the cards and chests builder's list; red on f6e47e8d the same.
+
+### THE PAINTER'S LATER sha, read by the list of paths
+
+57d67d2eb9dfe10e59c51339a465b3ed639ad722 is 4 commits over 4dffe63f and none behind (`gh api .../compare`). Of the paths that differ, those under assets-src/fx-censer are RECIPE.md, soft_line_puff.py and three files under proof/; no piece, no part.json, no file of public/assets, pipeline/art, src/world/sheets nor ASSETS.md. So the pack of this sha is the pack of his later sha too. NOT RUN: a lay on 57d67d2e itself.
+
+### MY FAULT OF THIS PIECE, named
+
+My forecast of 12:55 PM passed and I mailed no line; the lead had to ask at 1:13 PM. The list of tests took 3,471 s where the one before took 2,243 s, and I had put no slack for it. One false start of my measure script (a cut line of the list) was caught and killed before any figure was read.
+
+### What I did not run
+
+`npm test` whole (the list above stands in its place); the staged probes (hand, resort, retry: no line of the loader changed); a still of the game with the new frames (the painter's and the scene builder's); a lay on the joined head; the played check after a new record of page.json (the prober's).
+
+## THE LEDGER'S PEAK AGAINST THE PLAYED PEAK (the lead's order of 11:17 AM MT Dec 8: a report, no build, no pack, no code; written 11:33 AM MT Dec 8, on f6e47e8d74736bd96b0f5b68f87438a9e119a8ff)
+
+What it is read from. `pipeline/PICTURE-MEMORY.tsv` of f6e47e8d (the ledger, to the byte). The played check's own record of my whole measure of this morning on 23407867 (`out/work/picture-memory/peak.json`, 119 PASS 0 FAIL, Chromium 156.0.8078.48 `/opt/pplx-chromium/chrome`, SwiftShader; f6e47e8d differs from 23407867 by two rows of ASSETS.md and this file alone): of each moment it keeps the bytes held and, of the moments at a ride's start, how many textures of each size are held, which I laid against the ledger's rows by size, the check's own way. Three dry computations of this hour, named in (4). No test was run for this report and nothing was packed.
+
+### In five lines
+
+1. THE LEDGER'S 298,522,065 B IS THE SUM OF SIX THINGS, AND NO MOMENT OF PLAY HOLDS THE SIX AT ONCE. It is a ceiling by its own rule (`src/app/doorways/picture-memory.mjs` l.40 to l.41: "so the ledger counts each in a group of its own that stands, whole, beside the heavier of the menus and each land: the worst case"; your ruling of Dec 4, 8:33 PM MT: "the sum stays the ceiling").
+2. The highest ONE moment measured is 248,919,484 B (the iPad, the ride of LA1.10 before the lord's Victory): 49,602,581 B under the ledger. The table of (1) sums to that difference to the byte.
+3. Of the 49,602,581 B, 18,552,053 B are no textures at all (the kept bytes of fetched files), 22,249,704 B are the 40 pictures marked `over`, none of which a going ride holds, and 11,192,876 B are 32 of the 74 pictures marked `asked` that the ride measured does not hold; against them the page made 2,392,052 B MORE of its own textures at that moment than the ledger's row says.
+4. THE PLAN'S LINE, in my reading, is on what is held at one time, which is the played peak; the ledger is its written account. Quoted in (3).
+5. THE ONE OFFER: the sheets laid tighter, 8,410,752 B off the ledger's peak and off every ride of LA1.10 alike (DRY, by the packer's own lay; (4)), no frame changed; 3 hours of mine (FORECAST); 0 B on the first load.
+
+### (1) What the ledger counts in its peak that a played ride does not hold at one time
+
+The ledger's peak, term by term (MEASURED, the ledger's own rows; they sum to 298,522,065):
+
+| Term of the peak | Files | Bytes |
+| --- | --- | --- |
+| the base (hold `run`, or none): `assets/common/common-0.webp` 15,826,944 and 118 pictures of the kit | 119 | 72,967,588 |
+| the pictures marked `over` (the kit's, for the screens over a ride) | 40 | 22,249,704 |
+| the pictures marked `asked` (`assets/items/` 56, `assets/mutations/` 18) | 74 | 37,645,740 |
+| the kept bytes of the let-go files, as fetched (menus 12,607,595; over 2,293,694; asked 3,650,764) | 210 | 18,552,053 |
+| the page's own textures in a ride, the heaviest window (the iPad) | | 11,128,852 |
+| LA1 by its heaviest level, LA1.10 | 26 of 34 | 135,978,128 |
+
+The played peak it is laid against: 248,919,484 B, the iPad, in the ride of LA1.10 that the lord's Victory by Retry and by Continue were ridden from (the check's line: "through the lord's Victory by Retry ... held in all 248.9 MB"). Of it 135,978,128 B are the land's own sheets (26 textures of its 26 files, to the byte) and 112,941,356 B stand beside the land.
+
+THE DIFFERENCE, 49,602,581 B:
+
+| What the ledger counts and that moment does not hold | Files | Bytes | Label |
+| --- | --- | --- | --- |
+| The kept bytes of fetched files: bytes of `.webp` and `.png` files as they came over the line, held by the page so that no file is asked twice. They are no textures and are in no count of the played check (its own line: "298.5 MB, of which 18.6 MB are kept files and no textures") | 210 | 18,552,053 | MEASURED |
+| The pictures marked `over`, whole: a going ride holds NONE of them (0 textures of their own sizes at the ride's start in all four windows; the check: "let go by the kit when the ride begins"). Named below | 40 | 22,249,704 | MEASURED at the ride's start; at the peak's own moment by the sum alone |
+| The pictures marked `asked` that the ride does not hold: 12 of the 24 item pictures of 432 by 432 (8,957,952), `pickup_gold` 506,304, `pickup_heal` 622,080, the 18 cue pictures of `assets/mutations/` (1,106,540). The ride holds 42 of the 74, 26,452,864 B | 32 | 11,192,876 | MEASURED at the start of a ride of LA1.1 with no mutation, the four windows alike; STATED for the lord's ride (the record keeps no list of sizes for it) |
+| LESS what the page made of its own textures beyond the ledger's row: 13,520,904 B at that moment against the row's 11,128,852 | | -2,392,052 | the two rows above and this one together are MEASURED (31,050,528); their split is STATED, from the start of the ride |
+| THE SUM | | 49,602,581 | 298,522,065 less 248,919,484, to the byte |
+
+The 40 marked `over` (all `assets/ui/kit/`, the kit builder's): frame.page.corners.t2 4,800,000; frame.page.rails.t1 4,796,800; cap.trigger.wide 2,596,440; panel.parchment.frame 2,076,480; header.bar 1,177,632; tooltip 953,304; plate.name.mount 872,256; ring.medallion 616,500; pennant.victory 614,640; section.strip.gold 373,248; plate.wallet 365,040; flourish.rule 341,280; cap.small 321,152; art.defeat.knight.sword 318,160; art.defeat.knight 250,920; pips.square.empty 225,616; pips.square.filled 224,672; tooltip.pointer 207,452; panel.parchment.ornament 139,968; six of icon.element.* 138,384 each; icon.stat.hourglass 40,680; icon.stat.level 35,496; and 13 small icons (icon.single.*, icon.stat.*) of 4,464 to 8,640 B, 71,664 B together.
+
+What else the record says of it (MEASURED, the same run):
+
+- The base is held WHOLE in a ride: 119 of its 119 files by size, 72,967,588 B, in every window. Nothing of the base is counted that a ride does not hold.
+- The land is held to the byte: LA1.10 135,978,128 B, 26 textures of 26 files, in every window.
+- The page's own row is true of the ride's START and no later: at the start the iPad holds 11,128,852 B beyond the files' pictures, the row to the byte (83 textures of no file's size, 10,604,564 B, and 524,288 B more in the count). The same page held 13.5 MB in the lord's ride (the line above) and, by the app builder's measure you named, 19,255,328 B late in a whole ride of LA1.1 (HIS figure, not run by me).
+- THE THREE OTHER WINDOWS' PEAKS YOU NAMED ARE OF LA1.1, NOT OF LA1.10: 195,933,652 B upright, 192,443,852 B sideways, 181,040,600 B wide are the heavy ride of LA1.1 (69,389,456 B of land) on its heaviest screen. On LA1.10 at the ride's start the same run holds 246,212,028 B upright, 245,278,140 B sideways, 242,210,236 B wide, 246,658,492 B the iPad. Only the iPad rode the lord's level to its Victory.
+- The heaviest screens over a ride (the heavy ride of LA1.1, what stands beside the land): the iPad 116,807,996 B in the going ride, 121,342,272 B on End-run confirm (reached through Pause, Settings and the Leave prompt), 108,593,056 B on Defeat; the upright phone 126,544,196 B on the Leave prompt, the highest of the four. So the screens over a ride add 4,534,276 B on the iPad at the most, pictures marked `over` and words together, where the ledger counts 22,249,704 B of `over` alone.
+
+### (2) Is the ledger's sum true of some moment of play? NO
+
+Three of its six terms cannot stand whole beside a land, by the kit's own rules, and the record shows it:
+
+1. The kept bytes are never picture memory: 18,552,053 B.
+2. The 40 pictures marked `over` are never held together beside a land: they are let go at a land's load and each is loaded for the screen that names it. The most a stack of screens added over the going ride is 4.5 MB on the iPad (above).
+3. The 74 pictures marked `asked` are held in a ride only as far as "that ride can show" them: 42 in the ride measured. A ride under a mutation would hold its cue pictures too (NOT MEASURED: the stored rides are of mutation `none`); none holds the 74.
+
+The two other choices of the sum CAN meet: the heaviest window's page row (the iPad) and the heaviest level (LA1.10) are one ride.
+
+THE HEAVIEST MOMENT OF PLAY I CAN NAME: End-run confirm (the upright phone: the Leave prompt), reached through Pause and Settings, late in a ride of LA1.10. It was not measured as one moment. By arithmetic of two measures (the ledger's own `played` line does the same for the iPad): the iPad 121,342,272 + 135,978,128 = 257,320,400 B (the ledger's "257.3 MB of the tripwire of 290"); the upright phone 126,544,196 + 135,978,128 = 262,522,324 B. With the app builder's late page textures in the place of the start's (19,255,328 for 11,128,852, his figure for the iPad, 8,126,476 B more) the iPad's would read 265,446,876 B: BY ARITHMETIC, NOT MEASURED. That is 33 MB under the ledger's sum of today and 41 MB under the 306.6 MB it would write with his figure.
+
+### (3) Which of the two the plan's line means, in my reading
+
+The line, game-plan/STORES.md l.175, whole: "Sprite sheets are 4096 px a side at most, loaded per land and released. A written ledger of picture memory, with a danger line at about 300 MB. Why: one developer measured iOS ending the graphics process at about 300 MB (STATED, [Anderson Mancini](https://andersonmancini.dev/blog/endurance-racing-iphone-gpu-memory)). Proved by: the ledger file, and the peak shown on the measurement's results screen."
+
+MY READING: THE LINE IS ON WHAT IS HELD AT ONE TIME, THE PLAYED PEAK. Its reason is a process ended ("iOS ending the graphics process at about 300 MB"), and a process is ended for what it holds at a moment, never for a sum of things held at different moments. The sentence names two proofs: "the ledger file" is the written account, kept so that a picture's cost is seen before it is played; "the peak shown on the measurement's results screen" is a measured peak, and a peak is of a moment. The words "loaded per land and released" say the same: the plan itself counts on pictures NOT standing together. So a ledger faithful to the line sums the heaviest moment that can stand; ours sums more, by your rulings, to be safe: the worst case of three groups and the kept bytes (rulings of Dec 3, 3:30 PM and Dec 4, 12:37 PM and 8:33 PM MT). That is stricter than the plan by 36 MB to 50 MB today (against 262.5 MB, the heaviest moment by arithmetic, and 248.9 MB, the heaviest one measured). Read the other way, by the letter ("A written ledger ..., with a danger line": the line is the ledger's), the ledger is still a ledger "of picture memory", and the kept bytes are not that.
+
+TWO THINGS THE LINE'S REASON COUNTS AND NEITHER OF OUR TWO FIGURES DOES (UNKNOWN in bytes, measured by no check of ours): the canvas's own buffers (the check: "the canvas itself, 2048 by 1536, is not in the count"; 12,582,912 B for each buffer of that size the browser keeps), and what stands beside a texture while a picture is handed to the card (the picture read out, up to a sheet's own size, 16,547,840 B for the largest of LA1). So the played count is not the whole of what iOS would count either, and the room between it and 300 is the room for those.
+
+### (4) THE ONE OFFER: the sheets laid tighter, two rules of the lay changed, no frame changed
+
+WHAT. (a) A sheet's width free in steps of 4 px, in the place of the powers of two alone (`tightest()` of `pipeline/art/lib/image.mjs` l.369: "every way of LAYS at every width of a power of two"). (b) The border around a frame ONE pixel, what a draw reads (`FILTER_REACH` of `pipeline/art/pack.mjs`), in the place of twice that (`PAD = 2 * FILTER_REACH`, your ruling of Dec 5, 1:50 PM MT, on my pick). Every frame keeps its pixels and its size; only where it lies on its sheet moves, and the empty pixels between frames are fewer.
+
+WHAT IT SHEDS, DRY (MEASURED this hour by the packer's own `layBy()` over the frames' sizes of f6e47e8d's `pack.json`, each sheet keeping the frames it holds today; laid by today's rules the same computation gives the 33 sheets of `la1` that hold more than one frame and the one of `common` at the very size they lie at, the 34th of `la1` being one frame alone; nothing written):
+
+| The lay | LA1.10 | `common` | The ledger's peak | Land 1 whole |
+| --- | --- | --- | --- | --- |
+| today | 135,978,128 | 15,826,944 | 298,522,065 | 199,974,032 |
+| (a) alone, widths in steps of 4 px | -4,525,440 | -119,424 | -4,644,864 | -7,686,720 |
+| (b) alone, a border of 1 px | -2,797,568 | -393,216 | -3,190,784 | -4,313,088 |
+| (a) and (b), THE OFFER | -7,825,024 | -585,728 | -8,410,752, to 290,111,313 | -12,560,768 |
+
+Neither rule alone sheds the 6,000,000 B; together they shed more than their sum. It is real memory, not a way of counting: every ride of LA1.10 holds 8,410,752 B less in every window, the played peak with it. BY ARITHMETIC on the dry figure: with the app builder's cure at 15,300,000 B (his forecast, your figure) the ledger would read 294,282,461 B; with no cure 298,237,789 B. THE BUILT FIGURE MAY DIFFER FROM THE DRY ONE in two ways I can name: a sheet is made a row taller where its size is another pack's sheet's (the rule that the played check tells a sheet by its size), and with the border changed the packer may put other frames together on a sheet than today. The figure that counts is the hand-in's.
+
+NO PIXEL OF THE SCREEN MOVED, AND HOW IT WOULD BE PROVED. For (a) it is certain: a frame's pixels and border are what they are, only its place moves. For (b): the game loads every sheet with linear filtering and no mipmaps (`src/world/sheets/load.ts`; tests/world/sheets/border.test.ts holds the load to it) and the canvas is made with `antialias: false` (src/core/renderer.ts l.25), so a draw reads one pixel past a frame's edge and no further, and that pixel is the frame's own edge at a border of 1 as at 2 (PACK.md, The border, "WHY 2 IS ENOUGH": the same reasoning took 4 to 2 on Dec 5 and the seam proof showed no pixel moved). I would hold it by three things, failing test first: every frame of every pack read from the new sheet against the old, 0 pixels apart; the seam proof of PACK.md made again at 1 beside 2; and stills of the four windows at the same steps of a stored ride, byte for byte before and after. IF ONE PIXEL OF A STILL DIFFERS, (b) IS NOT HANDED IN: the border stays at 2, the sha holds (a) alone, 4,644,864 B dry, short of your 6,000,000, and I say so at once.
+
+ITS COST IN MY HOURS: 3 hours to a handed sha (FORECAST): the two rules with their tests 45 minutes, the pack and the tables made anew 20 minutes (the finer widths make the lay itself about 4 minutes longer for land 1), the proofs 25 minutes, the whole measure 75 minutes, the report and the hand-in 15 minutes.
+
+ITS COST IN THE FIRST LOAD'S BYTES: 0 B. No file it changes is in the first load. MEASURED by the boot check of this morning (three runs, four windows): the first load stood at 10,407,745 / 10,351,924 / 10,237,627 / 10,311,217 B on a805d062 and on 23407867 alike, while `common-0.webp` grew by 18,826 B and `common/pack.json` by 2,162 B between the two; so neither is in it. STATED, a probe of mine of this hour, one run (the build of 23407867 in /dev/shm, Chromium 156.0.8078.48, SwiftShader): when the Title stands the page has asked 82 files, 71 scripts, one font, one icon and 9 pictures of the kit, and none under `assets/common/`, `assets/la1/` or `assets/items/`, no `pack.json`. What a land's own load weighs on the line after it (the sheets' files, lossless, and `la1/pack.json`, 1,001,746 B today) is UNKNOWN until it is packed.
+
+WHAT THE BUILD WOULD MOVE BESIDE THE SHEETS: every sheet file and `pack.json` of the six packs (la1, la4, la5, la7, la8, common; the four small lands NOT dry-measured), `pipeline/art/LEVELS.tsv`, `pipeline/art/STAGES.tsv`, `pipeline/PICTURE-MEMORY.tsv`, PACK.md, the tests of the lay and the border. `common` stands beside the land in the played rows of `pipeline/PICTURE-MEMORY.page.json`, so the prober would record that file again. No source picture, no data, no stored ride.
+
+LOOKED FOR AND NOT FOUND (MEASURED this hour on the shipped sheets, read pixel by pixel): frames that repeat another frame of their own group, 2 of 2,125 in `la1` (78,408 B, three feet of `walls-la1`) and 0 of 306 in `common`; frames that are another frame mirrored, 0. Nothing is to be shed there.
+
+### What I ran and did not run
+
+RAN (11:20 to 11:33 AM MT Dec 8, on f6e47e8d, tree clean): the dry lay four times over `la1` and `common` (`layBy()` and `tightest()` of the packer, imported; the script at /tmp/lp on my machine, 40 lines, it goes into `pipeline/art/dev/` with the build if you order it); the two pixel reads of the shipped sheets (Python, Pillow); the probe of the first load, one run. NOT RUN: no test, no tsc, no build, no pack, no ledger; the played check was not run again (its record of 10:42 AM is read); a ride under a mutation; the lord's ride with a list of sizes; the four small lands' dry lay; anything on the joined head with the app builder's cure.
+
 ## THE FIVE STATUS MARKS IN THE PACK EVERY LAND LOADS, PIXEL FOR PIXEL: agent/world-sheets-marks, ONE sha over a805d062eed06d5a994c9719b385716764300ae6 (23407867, the pack and its code, the commit the whole measure ran on; then one commit of ASSETS.md's two rows and this file; the lead's order of 8:57 AM MT Dec 8 and his rulings of 9:18, 9:34 and 10:28 AM MT; written 10:51 AM MT Dec 8, clock read; 7798 working minutes since the start, 12:53 AM MT Dec 3; free 7,930 MB)
 
 ### What it holds, a line a thing
