@@ -146,6 +146,51 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2b: THE GUARDS OF THE MUSTER LINE'S TELL, WAY (B), OVER THE LANDED MAIN d84a114e (round T57): main merged under 60fc5684 in ONE sha, measured anew (the lead's words of Dec 7, 2026, 2:13 and 4:57 PM MT by J2; written 5:10 PM MT)
+
+Signed J2b. The row itself is the block under this one (way (B), its picks, its cases): nothing of it is
+changed here. This block says the join alone. A MOVER of ONE stored ride on main c1274b26
+(`judged/la1-10-all-seed-20261203-ipad`, first at checkpoint 63 of 187); on THIS tree the whole replay is
+NOT RUN at the writing of this block (T57 recorded the rides anew): its result goes by mail to J2.
+
+| Commit | What |
+|---|---|
+| `60fc5684bc1f7aa833973a4150810302f4b6909e` | the row as handed in over main c1274b26 (the block under this one) |
+| `75c59110381c82c4eede7167345e418cd1d8da19` | the merge: main `d84a114ef638213131950148c2f37b699f84ab89` (round T57 landed) under it |
+| the commit of this block | `work/reports/boss_roles_builder.md` alone |
+
+- **The merge** (never rebased, never forced; fetched by its full sha with 5,420 MB free and the sparse
+  list at 10). ONE conflict, in this report alone: J2's block of O297 and mine stood at the same place;
+  both are kept whole. `src/sim/boss/warlord.ts` joined by itself: my hunks are `figuresOf` and the comment
+  over it (four hunks, l.954 to l.1031 of the joined file), main's are the header, `writeGuards`,
+  `sendGuards` and the rest of O297; `tend` (l.1454) is not mine.
+- **Against main d84a114e the head moves** (MEASURED, `git diff --stat`): `src/sim/boss/warlord.ts` (54
+  lines of the stat), `tests/sim/boss/warlord-muster-figures.test.ts` (256) and this report.
+  `src/data/MANIFEST.json` NOT moved. The lockfile is main's (sha256 beginning b88af435931a0ee8).
+
+### MEASURED on the merge 75c59110 (each alone, niced 15; clocks from the chain's own log)
+
+| Step | Command | Clock (MT) | Exit | Counts |
+|---|---|---|---|---|
+| types | `npx tsc --noEmit -p .` | 4:58:58 to 4:59:16 PM | 0 | no line |
+| the figures test alone | `npx vitest run tests/sim/boss/warlord-muster-figures.test.ts` | 4:59:16 to 4:59:22 PM | 0 | 1 passed of 1 |
+| the bosses' folder | `npx vitest run tests/sim/boss` | 4:59:22 to 5:09:10 PM | 0 | 294 files (289 passed, 5 skipped); 4,886 passed, 40 skipped, 12 todo |
+| the build | `npm run build` | 5:09:10 to 5:09:40 PM | 0 | dist 996 files, 158,165,978 B; 6 replays in dist |
+
+- **The figures test's counts on the merge are those of 063bbbc9 to the digit**: 12 Muster Lines, 855 ticks
+  of tell, 2,475 live, 17,186 figures (4,317 in the tell), 57 joins, 17,117 steps, the farthest 0.612 of the
+  body's own radius, 2,020 spread, 2,585 on the chord, 8 waiting, 10 pairs over one another, 1,122 lists
+  equal to 0c9cf86c's rule; evenly apart on 999, 1,586 and 1,067 sides.
+- **The disk**: 5,237 MB free at 5:09 PM MT (`df -m`).
+
+### NOT RUN (at the writing of this block)
+
+- The whole replay and the quick list on this tree: they run after this commit, on it, and go by mail.
+  Which stored rides move over d84a114e, and where first: UNKNOWN until then.
+- The whole `npm test`, `npm run verify`, `tests/scenes`, the bots' folder, a browser or a device.
+- No ride stored; `node tools/picks.mjs` not run; `work/PICKS.md` not touched.
+- No join with J2's own head (his scratch join is his).
+
 ## J2b: W4 MUSTER LINE, THE GUARDS IN THE TELL, WAY (B), OVER THE LANDED MAIN c1274b26: a side's guards stand on its floor of the start wall's chord and spread without a jump (the lead's rulings of Dec 7, 2026, 1:23, 1:35 and 2:32 AM MT and his word of 7:18 AM MT; written 1:02 PM MT)
 
 Signed J2b. A MOVER of ONE stored ride: `judged/la1-10-all-seed-20261203-ipad`, first at checkpoint 63 of 187
