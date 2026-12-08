@@ -127,6 +127,11 @@ export interface AppGame extends Game {
    */
   aheadLaid(): { step: number; clocked: boolean; hand: boolean }[];
   /**
+   * The words of the screen as it stands composed now, text by text (those that are drawn at all). A door for the
+   * checks (tests/app/hand-worst-check.mjs: the tag a card shows): it reads what is laid and changes nothing.
+   */
+  shownTexts(): string[];
+  /**
    * The key caps drawn on the controls of the screen laid, each by its control's id and the cap's part of the
    * kit (src/ui/tail-plates.json `caps`: a key of the keyboard, a button of the controller). A door for the
    * checks (tests/app/banish-panel-check.mjs): it changes nothing.
@@ -1925,6 +1930,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     kitParts: () => ({ twoParts, whole: kit.whole?.() ?? true, ...(kit.tally?.() ?? { asked: 0, come: 0 }), first: firstLaid, faced: kit.faced?.() ?? true }),
     laid: () => (composed === null ? null : laidAs),
     aheadLaid: () => aheadLaid.map((made) => ({ ...made })),
+    shownTexts: () => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'text' && item.alpha > 0 ? [item.text] : []))),
     drawn: (part) => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'rect' && item.piece?.part === part ? [{ y: item.rect.y, alpha: item.alpha }] : []))),
     capsShown() {
       refresh();
