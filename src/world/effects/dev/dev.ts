@@ -102,7 +102,7 @@ import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../gl
 import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
 import { REACH, REACH_STATE, greatswordReach, tellFill } from '../reach';
 import { lightLeft, listed } from '../weapons';
-import { SHUFFLE_DUST_LOOK, shuffleBoot, shuffleDust } from '../ogre';
+import { SHUFFLE_DUST, SHUFFLE_DUST_FRAMES, SHUFFLE_DUST_LOOK, shuffleBoot, shuffleDust } from '../ogre';
 import { shuffleDustTicks } from '../../../scenes/level/kinds';
 import { STONE_BOUNCE_LOOK, STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from '../stones';
 import { pyreRing } from '../pyre';
@@ -118,7 +118,7 @@ import { deadFuseFacts, deadFuseLifeTicks } from '../index';
 import { swingPaintedForL, wingArcDeg } from '../index';
 import type { GreatLook } from './great';
 import { frameOf, poseAt, tellKeys } from '../../bodies/clip';
-import { codeMotionOfRegular, paintedAs, regularClipTable, stepHz } from '../../bodies/plan';
+import { codeMotionOfRegular, edgeAndShadow, paintedAs, regularClipTable, stepHz } from '../../bodies/plan';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -601,6 +601,87 @@ function watchSteps(st: State, events: readonly unknown[]): void {
     turn = Math.atan2(Math.sin(turn), Math.cos(turn));
     stepsSeen.push({ tick: now, id: body.id, body: String(e.body ?? ''), x: body.pos.x, y: body.pos.y, r: body.radius, bearing, way: Math.sign(turn), state: String((body as unknown as { act?: { state?: string } }).act?.state ?? ''), rider: { x: st.rider.pos.x, y: st.rider.pos.y } });
   }
+}
+/**
+ * THE THREE QUICK PUFFS TOLD APART, TWO OFFERS OF A SHEET (the lead's order of Dec 7, 2026, 8:17 PM MT: "ONE sheet first, nothing built, no new take ... (i) your
+ * offer, each puff set on round him by the steps own turn from the first steps ground ... ONE second offer of your pick in the same sheet that parts them by size
+ * or by time, not by a new picture"). NOTHING OF THE GAME: the game's painter (../ogre.ts) is not edited; these stand on the page's stills alone.
+ *   'i'    the game's own painter, each puff's item handed on with the ground point of the FIRST step of its run (the steps the page heard: the same body, the
+ *          same way, within the rules' own window of a Wrong Foot from the first, read by name), so that each is thrown from one place by its own step's bearing.
+ *   'ii'   the same, and each puff no broader than the gap between two neighbours a step apart at the throw's end: the breadth's share of his radius reckoned
+ *          from the data's turn step (read by name) and the painter's own throw; nothing typed. Laid by a copy of the painter's rule that takes the breadth.
+ *   'same' that copy at the game's own breadth with the item as the scene hands it: a still's proof that the copy IS the game's painter px for px.
+ */
+type ShuffleOffer = 'i' | 'ii' | 'same';
+const shuffleQuickTicks = (): number => ticksOf(settingNumber('ogre.wrongfoot_window_s'));
+const shuffleGapShare = (): number => 2 * SHUFFLE_DUST.to * Math.sin(((settingNumber('ogre.turn_step_deg') * Math.PI) / 180) / 2);
+/** Each step's ground point AS THE SCENE LISTED ITS ITEM (kept by the step's tick while the page reads the listed puffs: shuffleDustSaid, shuffleOfferSaid), so that an offer's first ground is the scene's own word and not the page's hearing of it. */
+const shuffleGroundSeen = new Map<number, { x: number; y: number }>();
+const shuffleGroundKeep = (items: readonly WorldItem[]): void => { for (const it of items) if (it.stateSince !== undefined && !shuffleGroundSeen.has(it.stateSince)) shuffleGroundSeen.set(it.stateSince, { x: it.x, y: it.y }); };
+/** The first step of the run the item's step belongs to, as the page heard the steps (its ground the scene's own word where the page read its item); null where the page did not hear the item's step. */
+function shuffleRunFirst(item: WorldItem): StepSeen | null {
+  const i = stepsSeen.findIndex((s) => s.tick === item.stateSince);
+  if (i < 0) return null;
+  const me = stepsSeen[i]!, quick = shuffleQuickTicks();
+  let first = me;
+  for (let j = i - 1; j >= 0; j--) {
+    const s = stepsSeen[j]!;
+    if (s.id !== me.id || s.way !== me.way || me.tick - s.tick > quick) break;
+    first = s;
+  }
+  const said = shuffleGroundSeen.get(first.tick);
+  return said ? { ...first, x: said.x, y: said.y } : first;
+}
+/** A COPY of the game's painter of the shuffle dust (../ogre.ts, shuffleDust) that takes the breadth's share of his radius; every other share is read from the game's own SHUFFLE_DUST. For a sheet's offer alone; `shuffleOfferShot(.., 'same')` proves it the game's px for px at the game's breadth. */
+function shuffleDustSized(wideShare: number): WorldPainter {
+  const D = SHUFFLE_DUST;
+  const c01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const mixed = (a: number, b: number, t: number): number => a + (b - a) * t;
+  return (item: WorldItem, sink: WorldSink): void => {
+    const t = c01(item.t), r = item.size;
+    if (!(r > 0) || t >= 1) return;
+    const boot = shuffleBoot(item.x, item.y, r, item.angle, item.facing);
+    const mirror = item.facing < 0;
+    const far = c01(t / D.by), gone = 1 - (1 - far) * (1 - far);
+    const side = mixed(D.side, D.to, gone);
+    const strength = t < D.hold ? 1 : (1 - t) / (1 - D.hold);
+    const thick = 1 - c01(t / D.thickTo);
+    const wide = r * wideShare * mixed(D.born, 1, gone);
+    const pieceIn = c01((t - D.pieceFrom) / (D.pieceBy - D.pieceFrom));
+    const edge = edgeAndShadow();
+    const out = (edge.darkInsideL + edge.darkOutsideL) * D.edgeOut;
+    const live: { name: string; share: number; sx: number; h: number; ax: number; ay: number }[] = [];
+    let reach = 0;
+    for (const [name, share] of [[SHUFFLE_DUST_FRAMES[0]!, thick], [SHUFFLE_DUST_FRAMES[1]!, 1 - thick]] as const) {
+      const f = frameInfo(name);
+      if (!f || !(share > 0)) continue;
+      const w = Math.min(wide, f.wL), h = (w * f.hL) / f.wL;
+      live.push({ name, share, sx: mirror ? -w : w, h, ax: f.ax, ay: f.ay });
+      reach = Math.max(reach, f.ay * h + out);
+    }
+    const ox = item.x + boot.wx * r * side;
+    const oy = Math.max(item.y + Math.abs(boot.wy) * r * side * D.flat, item.y - r * D.top + reach);
+    for (const p of live) {
+      if (sink.shapeOf) {
+        for (let i = 0; i < D.edgeCopies; i++) {
+          const a = (i / D.edgeCopies) * Math.PI * 2;
+          sink.shapeOf(p.name, ox + Math.cos(a) * out, oy + Math.sin(a) * out, p.sx, p.h, 0, edge.darkRgb, D.edgeAlpha * p.share * strength, p.ax, p.ay);
+        }
+        for (let i = 0; i < D.paleTimes; i++) sink.shapeOf(p.name, ox, oy, p.sx, p.h, 0, D.pale, D.paleAlpha * p.share * strength, p.ax, p.ay);
+      }
+      if (pieceIn > 0) sink.picture(p.name, ox, oy, p.sx, p.h, 0, 0xffffff, D.piece * p.share * strength * pieceIn, p.ax, p.ay);
+    }
+  };
+}
+/** The painter of an offer (see ShuffleOffer); `id`: that puff alone, the others painted by nothing. */
+function shuffleOfferPainter(way: ShuffleOffer | null, id?: number): WorldPainter {
+  const game = shuffleDust(frameInfo);
+  const by = way === 'same' ? shuffleDustSized(SHUFFLE_DUST.wide) : way === 'ii' ? shuffleDustSized(shuffleGapShare()) : game;
+  return (item, sink) => {
+    if (id !== undefined && item.id !== id) return;
+    const first = way === 'i' || way === 'ii' ? shuffleRunFirst(item) : null;
+    by(first ? { ...item, x: first.x, y: first.y } : item, sink);
+  };
 }
 /**
  * THE SHUFFLE DUST OF A SHEET (dev/ogre.ts; nothing of the game): each step the page heard is shown to the scene's DRAW as a twin on the ground under the danger
@@ -1887,6 +1968,7 @@ const effectsDev = {
     const st = need().state;
     const cam = (scene as unknown as { model: { camera: { w: number; h: number } } }).model.camera;
     const k = Math.max(width / cam.w, height / cam.h);
+    shuffleGroundKeep((scene as unknown as { model: { out: WorldItem[] } }).model.out.filter((it) => it.kind === 'ring' && it.look === SHUFFLE_DUST_LOOK));
     return (scene as unknown as { model: { out: WorldItem[] } }).model.out.filter((it) => it.kind === 'ring' && it.look === SHUFFLE_DUST_LOOK).map((it) => {
       const boot = shuffleBoot(it.x, it.y, it.size, it.angle, it.facing);
       const [atPx, bootPx] = effectsDev.pointsDrawn([{ x: it.x, y: it.y }, { x: boot.x, y: boot.y }]);
@@ -1938,6 +2020,32 @@ const effectsDev = {
     register('ring', SHUFFLE_DUST_LOOK, ANY, shuffleDust(frameInfo));
     effectsDev.show(share);
     return url;
+  },
+  /**
+   * ONE PICTURE OF AN OFFER OF THE SHEET OF THE THREE PUFFS (see ShuffleOffer; nothing of the game): the same picture once more with the look `shuffleDust` painted
+   * by the offer (`way` null: by the game's own painter; 'none': by nothing), `id`: that puff alone, `nobody`: the fight's body left out of the copy the scene
+   * draws (what of a puff lies behind him is told by the two). Then the game's own painter named again, the body back, and the picture drawn as the game.
+   */
+  shuffleOfferShot(share: number, way: ShuffleOffer | 'none' | null, box?: readonly number[], id?: number, nobody = false): string {
+    register('ring', SHUFFLE_DUST_LOOK, ANY, way === 'none' ? () => { /* nothing */ } : shuffleOfferPainter(way, id));
+    ogreNobody = nobody === true;
+    const url = box ? effectsDev.pngCut(share, box[0]!, box[1]!, box[2]!, box[3]!) : effectsDev.png(share);
+    ogreNobody = false;
+    register('ring', SHUFFLE_DUST_LOOK, ANY, shuffleDust(frameInfo));
+    effectsDev.show(share);
+    return url;
+  },
+  /** The words of the offers for the puffs listed in the picture just drawn: each puff's step, the first step of its run as the page heard it and where that ground point falls in THIS picture, the rules' window read by name, the breadth's share of offer 'ii' and of the game. Read only. */
+  shuffleOfferSaid(): { quickTicks: number; turnStepDeg: number; gapShare: number; gameShare: number; puffs: { id: number; stepTick: number; firstTick: number | null; firstX: number | null; firstY: number | null; firstGroundIsTheScenesWord: boolean; firstPx: { px: number; py: number } | null; firstBootPx: { px: number; py: number } | null }[] } {
+    shuffleGroundKeep((scene as unknown as { model: { out: WorldItem[] } }).model.out.filter((it) => it.kind === 'ring' && it.look === SHUFFLE_DUST_LOOK));
+    const puffs = (scene as unknown as { model: { out: WorldItem[] } }).model.out.filter((it) => it.kind === 'ring' && it.look === SHUFFLE_DUST_LOOK).map((it) => {
+      const first = shuffleRunFirst(it);
+      if (!first) return { id: it.id, stepTick: it.stateSince ?? -1, firstTick: null, firstX: null, firstY: null, firstGroundIsTheScenesWord: false, firstPx: null, firstBootPx: null };
+      const boot = shuffleBoot(first.x, first.y, it.size, it.angle, it.facing);
+      const [firstPx, firstBootPx] = effectsDev.pointsDrawn([{ x: first.x, y: first.y }, { x: boot.x, y: boot.y }]);
+      return { id: it.id, stepTick: it.stateSince ?? -1, firstTick: first.tick, firstX: first.x, firstY: first.y, firstGroundIsTheScenesWord: shuffleGroundSeen.has(first.tick), firstPx: firstPx!, firstBootPx: firstBootPx! };
+    });
+    return { quickTicks: shuffleQuickTicks(), turnStepDeg: settingNumber('ogre.turn_step_deg'), gapShare: shuffleGapShare(), gameShare: SHUFFLE_DUST.wide, puffs };
   },
   /**
    * The knight's item as the scene lists it in the picture just drawn, for the question "what draws his pale outline" (the knight's painter lays the hurt's

@@ -1060,6 +1060,7 @@ try {
     const boxL = typeof a.dustbox === 'string' ? Number(a.dustbox) : 0;
     const everyAge = a.dustages === 'all';
     const ages = everyAge ? [] : String(a.dustages ?? '4').split(',').map(Number);
+    const onlyTicks = typeof a.dustticks === 'string' ? new Set(a.dustticks.split(',').map(Number)) : null;
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
@@ -1071,6 +1072,8 @@ try {
         const said = await w.page.evaluate(() => { window.effectsDev.show(1); return window.effectsDev.shuffleDustSaid(); });
         for (const it of said) if (!steps.has(it.id)) steps.set(it.id, { id: it.id, stepTick: it.stateSince, firstListedAtTick: got.tick, x: it.x, y: it.y, size: it.size, angle: it.angle, facing: it.facing });
         if (!(everyAge ? said.length > 0 : said.some((it) => ages.includes(it.age)))) continue;
+        // --dustticks 13236,13245: of those, only the ticks named are pictured (the ride still reads the listed puffs on every tick, so the page knows each step's ground as the scene worded it)
+        if (onlyTicks && !onlyTicks.has(got.tick)) continue;
         if (boxL > 0 && !box) {
           const at = await w.page.evaluate(() => { window.effectsDev.show(1); const boss = window.effectsDev.stepsLog().boss; return { boss, whole: window.effectsDev.png(1), body: boss ? window.effectsDev.bodies().find((b) => b.id === boss.id) ?? null : null }; });
           if (!at.body) { failed = true; console.error(`effects still: ${name}: tick ${got.tick}: the fight's body is not in the picture, so no box is cut`); break; }
@@ -1082,7 +1085,23 @@ try {
         const file = save(`dust-${name}-t${got.tick}-game.png`, shot.url), twin = save(`dust-${name}-t${got.tick}-twin.png`, shot.twin);
         const only = {};
         if (a.dustonly) for (const it of shot.dust) only[it.id] = save(`dust-${name}-t${got.tick}-only${it.id}.png`, await w.page.evaluate(([id, b]) => window.effectsDev.shuffleDustOnly(1, id, b ?? undefined), [it.id, box]));
-        facts.push({ ...(a.dustonly ? { only } : {}), ...(box ? { box } : {}), window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, tick: got.tick, pxPerL: got.pxPerL, file, twin, dust: shot.dust, unpainted: shot.unpainted, knight: shot.knight, inView: shot.inView });
+        // --dustoffers: THE THREE PUFFS TOLD APART, the two offers of a sheet (dev.ts, ShuffleOffer; nothing of the game). For the game's own painter and for each offer:
+        // the picture with all the puffs, each puff ALONE, and each puff alone WITH THE FIGHT'S BODY LEFT OUT (what of a puff lies behind him is told by the two); the
+        // twin with the body left out; and `same`, the page's copy of the painter at the game's own breadth, which a script holds to the game px for px.
+        let offers = null;
+        if (a.dustoffers) {
+          const shotOf = (way, id, nobody) => w.page.evaluate(([y, b, i, n]) => window.effectsDev.shuffleOfferShot(1, y, b ?? undefined, i ?? undefined, n), [way, box, id ?? null, nobody === true]);
+          offers = { said: await w.page.evaluate(() => { window.effectsDev.show(1); return window.effectsDev.shuffleOfferSaid(); }), ways: {}, same: save(`dust-${name}-t${got.tick}-same.png`, await shotOf('same')), nobody: save(`dust-${name}-t${got.tick}-nobody.png`, await shotOf('none', null, true)) };
+          for (const [word, way] of [['game', null], ['i', 'i'], ['ii', 'ii']]) {
+            const o = { all: save(`dust-${name}-t${got.tick}-${word}-all.png`, await shotOf(way)), only: {}, bare: {} };
+            for (const it of shot.dust) {
+              o.only[it.id] = save(`dust-${name}-t${got.tick}-${word}-only${it.id}.png`, await shotOf(way, it.id));
+              o.bare[it.id] = save(`dust-${name}-t${got.tick}-${word}-bare${it.id}.png`, await shotOf(way, it.id, true));
+            }
+            offers.ways[word] = o;
+          }
+        }
+        facts.push({ ...(offers ? { offers } : {}), ...(a.dustonly ? { only } : {}), ...(box ? { box } : {}), window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, tick: got.tick, pxPerL: got.pxPerL, file, twin, dust: shot.dust, unpainted: shot.unpainted, knight: shot.knight, inView: shot.inView });
         console.log(`effects still: ${file}  ages ${shot.dust.map((d) => d.age).join(',')}`);
       }
       const heard = await w.page.evaluate(() => window.effectsDev.stepsLog());
