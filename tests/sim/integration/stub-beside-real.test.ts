@@ -105,13 +105,29 @@
 //    push to be made (its share by enemies.pushShare, a door the stub does not hold) and the body leaves its
 //    place in the step. A test of a push or of a body's way lays the real enemies.
 //
+// CHESTS.OPEN (the real one: src/sim/chests/index.ts, open).
+//  - THE SAME: a touched chest that is opened is marked opened, is touched no more and leaves the touched list.
+//  - NAMED: the real chests lay the chest's overlay, count the chest and tell `chestOpened`; the stub lays no
+//    overlay, counts none and tells nothing: on the stub the run goes on as if no chest had been touched.
+//
+// BOSS.WARNING (the real one: src/sim/boss/index.ts, warning, behind the lords' frame).
+//  - THE SAME: the fight that was due is due no more, and `bossWarning` is told once with its number.
+//  - NAMED: the real boss makes the fight and parks the clock on the warning; the stub makes none: the fight is
+//    told killed and written done on the same call (and the clock is held `cleared` where the fight is the
+//    level's last). A test of a fight lays the real boss.
+//
+// CARDS.LEGALRANKS AND CARDS.GRANT (the real ones: src/sim/cards/index.ts).
+//  - NAMED: THE STUB'S KNIGHT HOLDS NO WEAPON at the start (the real modules lay his first one; the stubs lay
+//    none), the stub names no rank as legal and grants nothing; the real cards name the knight's first weapon
+//    at the start and raise it by one at a grant. A test of a build lays the real cards and the real weapons.
+//
 // THE DOORS (THE READ, F5, E4, W1, R1): every door the real module holds and the stub does not is NAMED below
 // with what a caller that reads it guarded sees on the stub; a door of a real module nobody named is red
 // here, and so is a door of a stub that its real module does not hold.
 // NOT YET SET SIDE BY SIDE (each a row to come, none promised here): the rider's move, takeHits, regen, death,
-// overlayInput and rewardsClosed; the weapons' doors that both hold; the director's four and the boss's five;
-// the field's collect, drop, hitProp and clearSolids; cards.overlayInput, legalRanks and grant; chests.open
-// and overlayInput.
+// overlayInput and rewardsClosed; the weapons' doors that both hold; the director's four;
+// the boss's move, damage and rest; the field's collect, drop, hitProp and clearSolids; the overlays' inputs of
+// the cards and the chests.
 // No number of the game is typed: the lengths are the knight's own body and the share is a setting of the
 // plan. This file is not about the view: its beds are laid at a view of 1 by name (ZOOM_NONE).
 import { describe, expect, it } from 'vitest';
@@ -1021,6 +1037,98 @@ describe('enemies.push and enemies.move: the stub beside the real enemies', () =
     const [stub, real] = BEDS.map((b) => pushed(b.modules()));
     expect(real!.moved).toBe(true);
     expect(stub!.moved).toBe(false);
+  });
+});
+
+/** The same on a fresh bed: a chest of `source` dropped by the knight, marked touched, and opened through the chests' door. */
+function opened(modules: Modules, source: ChestSource): { opened: boolean; touched: boolean; listed: boolean; overlay: string | null; counted: number; told: number } {
+  const f = bed(modules);
+  const at = f.state.rider.pos;
+  const chest = f.modules.chests.drop(f.state, f.ctx, { x: at.x + OFF * BODY, y: at.y }, source);
+  chest.touched = true;
+  f.state.field.touchedChests.push(chest.id);
+  const from = f.ctx.events.length;
+  f.modules.chests.open(f.state, f.ctx, chest.id);
+  return {
+    opened: chest.opened, touched: chest.touched, listed: f.state.field.touchedChests.includes(chest.id), overlay: f.state.run.overlay?.kind ?? null,
+    counted: f.state.stats.chests, told: f.ctx.events.slice(from).filter((event) => event.type === 'chestOpened').length,
+  };
+}
+
+describe('chests.open: the stub beside the real chests', () => {
+  for (const source of SOURCES) {
+    it(`a touched chest of ${source}, opened: marked opened, no longer touched and off the touched list, on both`, () => {
+      const [stub, real] = BEDS.map((b) => opened(b.modules(), source));
+      expect({ opened: real!.opened, touched: real!.touched, listed: real!.listed }).toEqual({ opened: true, touched: false, listed: false });
+      expect({ opened: stub!.opened, touched: stub!.touched, listed: stub!.listed }).toEqual({ opened: real!.opened, touched: real!.touched, listed: real!.listed });
+    });
+
+    it(`named, a chest of ${source} opened: the real chests lay the chest's overlay, count it and tell it once; the stub lays none, counts none and tells nothing`, () => {
+      const [stub, real] = BEDS.map((b) => opened(b.modules(), source));
+      expect({ overlay: real!.overlay, counted: real!.counted, told: real!.told }).toEqual({ overlay: 'chest', counted: ONE, told: ONE });
+      expect({ overlay: stub!.overlay, counted: stub!.counted, told: stub!.told }).toEqual({ overlay: null, counted: NONE, told: NONE });
+    });
+  }
+});
+
+/** The same on a fresh bed: the level's first fight is due and the boss's warning is asked once. */
+function warned(modules: Modules): { due: number | null; told: number[]; killed: number; done: boolean; held: string; fight: boolean } {
+  const f = bed(modules);
+  f.state.due.bossWarning = NONE;
+  const from = f.ctx.events.length;
+  f.modules.boss.warning(f.state, f.ctx);
+  const since = f.ctx.events.slice(from);
+  return {
+    due: f.state.due.bossWarning,
+    told: since.filter((event): event is Extract<SimEvent, { type: 'bossWarning' }> => event.type === 'bossWarning').map((event) => event.fight),
+    killed: since.filter((event) => event.type === 'bossKilled').length,
+    done: f.state.fightsDone.includes(NONE), held: f.state.clock.held, fight: f.state.boss !== null,
+  };
+}
+
+describe('boss.warning: the stub beside the real boss', () => {
+  it('a fight that is due: it is due no more and its warning is told once with its number, on both', () => {
+    const [stub, real] = BEDS.map((b) => warned(b.modules()));
+    expect({ due: real!.due, told: real!.told }).toEqual({ due: null, told: [NONE] });
+    expect({ due: stub!.due, told: stub!.told }).toEqual({ due: real!.due, told: real!.told });
+  });
+
+  it('named, what stands after the warning is asked: the real boss holds a fight and parks the clock on the warning; the stub holds none, and the fight is killed and done at once', () => {
+    const [stub, real] = BEDS.map((b) => warned(b.modules()));
+    expect({ fight: real!.fight, held: real!.held, killed: real!.killed, done: real!.done }).toEqual({ fight: true, held: 'warning', killed: NONE, done: false });
+    expect({ fight: stub!.fight, killed: stub!.killed, done: stub!.done }).toEqual({ fight: false, killed: ONE, done: true });
+    expect(stub!.held).not.toBe('warning');
+  });
+});
+
+/** The weapon the real knight holds at the start: the real modules lay it, the stub's lay none. */
+function firstWeapon(): string {
+  return bed(buildModules()).state.build.weapons[NONE]!.item;
+}
+
+/** The same on a fresh bed: the weapons held, whether the cards name `item` as a rank that may be given, and its rank before and after a grant of it. */
+function ranked(modules: Modules, item: string): { held: number; named: boolean; names: number; before: number | null; after: number | null } {
+  const f = bed(modules);
+  const rank = (): number | null => f.state.build.weapons.find((slot) => slot.item === item)?.rank ?? null;
+  const held = f.state.build.weapons.length;
+  const legal = f.modules.cards.legalRanks(f.state, f.ctx);
+  const before = rank();
+  f.modules.cards.grant(f.state, f.ctx, item);
+  return { held, named: legal.includes(item), names: legal.length, before, after: rank() };
+}
+
+describe('cards.legalRanks and cards.grant: the stub beside the real cards', () => {
+  it('named, the start: the real knight holds a weapon and the real cards name it as a rank that may be given; the stub\'s knight holds none and the stub names none', () => {
+    const [stub, real] = BEDS.map((b) => ranked(b.modules(), firstWeapon()));
+    expect(real!.held).toBeGreaterThan(NONE);
+    expect(real!.named).toBe(true);
+    expect({ held: stub!.held, named: stub!.named, names: stub!.names }).toEqual({ held: NONE, named: false, names: NONE });
+  });
+
+  it('named, a rank of that weapon granted: the real cards raise it by one; on the stub nothing is laid in the build', () => {
+    const [stub, real] = BEDS.map((b) => ranked(b.modules(), firstWeapon()));
+    expect(real!.after! - real!.before!).toBe(ONE);
+    expect({ before: stub!.before, after: stub!.after }).toEqual({ before: null, after: null });
   });
 });
 
