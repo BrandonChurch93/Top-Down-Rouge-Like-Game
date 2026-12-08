@@ -35,7 +35,7 @@ import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
-import { BEAT_STRIKE, KEG_KIND, KEG_LOB, KEG_ROLL, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
+import { BEAT_STRIKE, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
 import { hoofDustBorn } from './hoof-dust';
 import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
@@ -2732,6 +2732,29 @@ export class SceneModel {
     return -1;
   }
 
+  /**
+   * The keg in the air over each told ring of the Keg Lob (kegs.ts), listed where its painter answers: from
+   * where his body stood when the ring was first seen to the ring's middle. `form`: none for the keg's own
+   * item, KEG_SHADOW_FORM for its shadow; the two say the same but the form.
+   */
+  private kegLobs(state: State, now: number, a: number, form: string): void {
+    if (lookFor(KEG_KIND, KEG_LOB, '') === null) return;
+    for (const h of state.hazards) {
+      if (h.phase !== 'tell' || h.shape.kind !== 'circle' || !isLobRing(h)) continue;
+      const began = h.tellAt ?? this.hazardSeen.get(h.id) ?? now;
+      const kept = this.kegRings.get(h.id);
+      const it = this.item(KEG_KIND, h.id, h.shape.x, h.shape.y, h.shape.r);
+      it.look = KEG_LOB;
+      it.form = form;
+      it.x2 = kept ? kept.fromX : h.shape.x;
+      it.y2 = kept ? kept.fromY : h.shape.y;
+      it.t = h.liveAt > began ? clamp01((now + a - began) / (h.liveAt - began)) : 0;
+      it.stateSince = began;
+      it.until = h.liveAt;
+      if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
+    }
+  }
+
   /** A solid of the field as an item: its place, its foot, its class, and a wall's half spine. */
   private solidItem(so: Solid, bounds: Bounds | undefined): DrawItem {
     const sh = so.shape;
@@ -3514,6 +3537,15 @@ export class SceneModel {
     // 3:19 PM MT): over every mark's fill, the gust's too, and under every body.
     if (fight) this.musterBands(state, now, a);
 
+    // THE SHADOW OF EACH KEG IN THE AIR (kegs.ts, KEG_SHADOW_FORM; the lead's ruling of Dec 7, 2026, 4:20 PM
+    // MT: "the keg's shadow an item of its own, laid under the bodies with the ring, and the keg in the air
+    // over them"; the effects' painter's yes of 4:24 PM MT: "over the danger marks, under every body"): the
+    // keg's item listed once more with the form of the shadow, saying what the keg's item says.
+    // PICK (the two words name the marks below it and the bodies over it, and no place among the things of
+    // the ground): right over the last of the marks, the gust's and the Muster Line's row too, and under the
+    // knight's weapons' shapes on the ground. To undo: move this one call.
+    this.kegLobs(state, now, a, KEG_SHADOW_FORM);
+
     // The knight's weapons' shapes that lie on the ground (kit/REQUESTS.md R60; the lead's ruling of Dec 3,
     // 2026, 9:02 AM MT: "those two looks before the bodies"; kinds.ts, GROUND_SHAPE_LOOKS): under every body,
     // so that a body standing on a trail is not tinted by it.
@@ -3669,8 +3701,10 @@ export class SceneModel {
       // its painter lets it fall from its flight, and one with no word died on the ground.
       if (d.air) it.state = DEAD_ALOFT;
       // A big body that died in its opening says so (bodies.ts, DeadBody.open: the lead's order of Dec 8, 2026,
-      // 3:31 AM MT): the bit its living item said at its last living tick, so that its painter does not stand
-      // it up to die. The word of `state` is not laid: on a dead item it says 'aloft' alone (above).
+      // 3:31 AM MT): the bit, where its living item said the bit AND the word of the opening at its last
+      // living tick (his order of 4:45 AM MT: a death in an open recovery or a wall stun lays none), so that
+      // its painter does not stand it up to die. The word of `state` is not laid: on a dead item it says
+      // 'aloft' alone (above).
       // To undo: this one line.
       if (d.open) it.flags |= FLAG.open;
       // A part that died with its boss says how it stood (T51; bodies.ts, partsFell).
@@ -4470,21 +4504,8 @@ export class SceneModel {
 
     // THE KEG IN THE AIR over each told ring of the Keg Lob (kegs.ts): from where his body stood when the
     // ring was first seen to the ring's middle, over every body, where its painter answers.
-    if (lookFor(KEG_KIND, KEG_LOB, '') !== null) {
-      for (const h of state.hazards) {
-        if (h.phase !== 'tell' || h.shape.kind !== 'circle' || !isLobRing(h)) continue;
-        const began = h.tellAt ?? this.hazardSeen.get(h.id) ?? now;
-        const kept = this.kegRings.get(h.id);
-        const it = this.item(KEG_KIND, h.id, h.shape.x, h.shape.y, h.shape.r);
-        it.look = KEG_LOB;
-        it.x2 = kept ? kept.fromX : h.shape.x;
-        it.y2 = kept ? kept.fromY : h.shape.y;
-        it.t = h.liveAt > began ? clamp01((now + a - began) / (h.liveAt - began)) : 0;
-        it.stateSince = began;
-        it.until = h.liveAt;
-        if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
-      }
-    }
+    // Its shadow is an item of its own, under the bodies (kegLobs, above the ground shapes).
+    this.kegLobs(state, now, a, '');
 
     // The scene's own marks, in the order they began; the numbers last, on top of all.
     for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
