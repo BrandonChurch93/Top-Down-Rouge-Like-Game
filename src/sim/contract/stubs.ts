@@ -9,7 +9,7 @@
 import type {
   BossModule, CardsModule, ChestsModule, Ctx, DirectorModule, EnemiesModule, FieldModule, Modules, RiderModule, WeaponsModule,
 } from './modules';
-import { addEnemy, barrierEnd, enemyById, noteDeparture, takeId } from './state';
+import { addEnemy, barrierEnd, enemyById, sharedStatus, takeId } from './state';
 import { solidGap } from './solids';
 import { PROP_CLASSES } from './types';
 import type { Barrier, EndRoute, RunPhase, Solid, State } from './types';
@@ -167,12 +167,14 @@ export const stubEnemies: EnemiesModule = {
   // The stub beside the real kill and remove (src/sim/enemies/index.ts; tests/sim/integration/
   // stub-beside-real.test.ts holds the two side by side; THE READ, E2 and E3). THE SAME as the real ones: a
   // body already gone is left as it is; a kill leaves it no health, counts in stats.kills and in the minute's
-  // kills, writes the record of its leaving with the credit of a kill (noteDeparture) and tells
-  // `enemyKilled`; a removal writes the record with no credit and tells no kill. NOT DONE, for the stub
-  // holds no hand and reads no body of the data: no drop of a gem, a coin or a chest, no card of a death (a
-  // split, a fuse), no timers kept for a withdrawn elite; and it takes a part ('part') off the field as any
-  // body, where the real enemies leave a part of their own to its holder. A test that needs one of these
-  // lays the real enemies and the real field.
+  // kills and tells `enemyKilled`; a removal tells no kill. NOT DONE, for the stub holds no hand and reads
+  // no body of the data: no drop of a gem, a coin or a chest, no card of a death (a split, a fuse), no
+  // timers kept for a withdrawn elite; it takes a part ('part') off the field as any body, where the real
+  // enemies leave a part of their own to its holder; and it WRITES NO RECORD of the leaving
+  // (state.departed), which the real ones write: a module that takes a body off through the stub notes it
+  // itself where none is noted (the boss does: src/sim/boss/index.ts, its record of a body that left; its
+  // tests/sim/boss/death.test.ts lays the real ones' note over the stub by hand). A test that needs one of
+  // these lays the real enemies and the real field.
   kill(state, ctx, enemyId, weapon) {
     const e = enemyById(state, enemyId);
     if (!e || e.gone) return;
@@ -182,17 +184,14 @@ export const stubEnemies: EnemiesModule = {
     const minute = state.clock.minute;
     while (state.stats.killsByMinute.length <= minute) state.stats.killsByMinute.push(0);
     state.stats.killsByMinute[minute]! += 1;
-    const left = noteDeparture(state, e, true, weapon);
     ctx.emit({
-      type: 'enemyKilled', id: e.id, body: e.body, form: e.form, weapon, credit: true, helper: left.helper,
-      ...(left.burning === true ? { burning: true } : {}), pos: { x: e.pos.x, y: e.pos.y },
+      type: 'enemyKilled', id: e.id, body: e.body, form: e.form, weapon, credit: true, helper: e.form === 'helper',
+      ...(sharedStatus(e).burning === true ? { burning: true } : {}), pos: { x: e.pos.x, y: e.pos.y },
     });
   },
   remove(state, _ctx, enemyId) {
     const e = enemyById(state, enemyId);
-    if (!e || e.gone) return;
-    e.gone = true;
-    noteDeparture(state, e, false, null);
+    if (e) e.gone = true;
   },
   push: nothing,
 };
