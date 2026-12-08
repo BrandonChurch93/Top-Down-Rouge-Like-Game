@@ -12,6 +12,77 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE ROAST HAUNCH AS THE HEAL CARD'S PICTURE: agent/world-sheets-haunch 4ee5ee4a5f7a57a418c0802d72a5a89d796e0b89 (ONE commit over the second pack 8dfcc4aa; handed by mail Dec 7, the stamp in the mail from a clock read; this section written 8:55 PM MT, clock read; 6962 working minutes; free 10,375 MB)
+
+The lead's order of 7:02 PM MT and rulings of 7:14 and 7:43 PM MT. The sheet went by mail at 7:39 PM (six pictures); the lead's look at them rules whether this sha is TAKEN. Forecast given at 7:43 PM: about 80 minutes; the commit was made at 8:54 PM (its own stamp), about 72 minutes after the word, after the whole measure and one small run again.
+
+**What it holds, a line a thing**
+
+- `assets-src/items/recipe.json`: `pickup_heal` is cut from `original/pickup_sheet_t1.png`, box `[46,178,485,404]`, join 6, with `from` (`assets-src/props-la1/original/pickup_sheet_t1.png`) and `sha256` (0349b5b8...1c91). PICK, where it is cut: `pipeline/art/items.mjs` by this recipe, the id kept (`references/kit/KIT-PARTS.md` l.283: one drawing is the pickup on the field and the Heal card's picture; the lead's YES of 7:14 PM). No layout moves: 36 layouts of level_up name `art/cache/pickup_heal.webp`.
+- `assets-src/items/original/pickup_sheet_t1.png`: a byte copy of the floors builder's take, 1,011,423 B, MEASURED the same sha256 as its source. No new generated picture, no pixel repainted; the cut is the isolate rule. His row of ASSETS.md and his folder are untouched.
+- `assets-src/items/original/Rouge lite Game - Round 3 PA4 - Clean - 1672x941.png` leaves (1,145,764 B): the red heart vial was its one cut.
+- `public/assets/items/pickup_heal.webp` 432x360, 39,508 B, sha256 d58db2aa...cd00 (was 283x375, 41,798 B) and `public/assets/items/pack.json`, by `npm run art`. MEASURED: of public/assets these two files moved and no other.
+- `pipeline/PICTURE-MEMORY.tsv` by `node src/app/doorways/picture-memory.mjs`: the one asked row and the sums that follow from it.
+- `src/ui/item-ink.json` (lent for this one sha) by `python3 tests/ui/binders/item-ink.py`, no hand edit: ONE row moved, `pickup_heal` (size, sha256, aslant `[210.0,195.0,206.0,186.0]`, was `[146.5,188.5,140.5,187.5]`); `--check` exit 0. No other row moved.
+- `ASSETS.md`: the one row of the PA4 copy gives its place to the row of the byte copy (the pen lent for that one row, 7:43 PM). Its text stands below for the lead's pen. `node pipeline/assets-rows.mjs`: 1,078 rows, 0 twice.
+- `tests/world/sheets/items.test.ts`, red first (3 failed, 20 passed before the recipe moved): Gold by the index and no item cut from the vial's path; the Heal cut from the very take the field's `pickup_food` is cut from, one joined piece, 0 pixels cleared, a tight box, scaled down and never up; no red by the plan's danger window (GAME-PLAN-settings l.121, read by its words), with a red control.
+- `assets-src/items/RECIPE.md`, `pipeline/art/PACK.md` ("THE HEAL CARD'S PICTURE IS THE ROAST HAUNCH"), `assets-src/items/proof_haunch.py` and six pictures under `assets-src/items/proof/`.
+- OWED: row O1755 is the row this answers; I wrote no line of work/OWED.md (the lead's ruling of 7:14 PM).
+
+**The cut, MEASURED**
+
+- Source 2138x736; the haunch is the sheet's first cut-out. The box tight at alpha over 8 is 485x404 (the 490x413 of my forecast held a halo of alpha 1 to 8; the test found no paint on that box's foot and I tightened it). 1 joined piece kept, 0 px cleared, scaled down to 432x360.
+- Red: 0 % of the scaled cut in the danger window, by the test. STATED (my probe, no test holds it): 0.0 % on the shipped WebP by the floors' own danger measure; the vial it replaces 4.68 %.
+- Items: 56 files, 3,474,018 B (2,290 fewer); held as pictures 36,539,200 B (197,580 more).
+- In the well of `level_up/hand_fallback_only`, MEASURED on stills before and after: wide 159x152 (the haunch 159x132); iPad 268x256 (268x223); upright phone 289x276 (289.5x241); sideways phone 250x240 (250.5x209). At the film's wide window 3840x2160 the well is 318x304, STATED by the layout (the haunch 318x265).
+
+**Picture memory before and after (the ledger, MEASURED by picture-memory.mjs)**
+
+- Peak 286,304,150 B before, 286,499,440 B after: 195,290 B more; 286.5 MB of 300, under the 297.0 line. The asked sum 37.4 to 37.6 MB.
+- The ledger's forecast line of LA1 (a forecast, not a measure): 294.3 to 295.2 MB, with the flash made at the draw 288.8 to 289.7 MB.
+- Played, in the browser: beside the land wide 105.9 MB, iPad 111.9 MB, upright phone 116.9 MB, sideways phone 114.0 MB; the iPad's peak through the lord's Victory 241.4 MB of 290; the iPad's heavy ride at the most 181,282,128 B.
+
+**The whole measure, on this tree before the commit (7:43:34 to 8:50:59 PM MT), browser Chromium 156.0.8078.48, software (SwiftShader), every build to /dev/shm**
+
+- tsc 0; `pack --check` 0 (74 parts, 6 packs, 47 sheets, 3,238 frames, 59,096,396 B; items 56 pictures); build 0.
+- boot-mark-check: 58 PASS three times (runs 2, 3 and 4). Run 1 ended at 2 PASS with exit 1 on a browser fault, "browserContext.newPage: Protocol error (Target.createTarget): Failed to open a new tab", no assertion of the check; run again as the rule says.
+- First load: wide 60 files, 10,483,667 B; iPad 10,427,846 B; upright phone 10,313,549 B; sideways phone 10,387,139 B. Each is 8 B less than on 8dfcc4aa: the one row of item-ink.json in the page's script is shorter.
+- bitmaps-check 21 PASS; lost-context 30 PASS.
+- The list (the folders of my measure plus ALL of tests/tools and tests/ui; 2,310 s): 648 files: 641 passed, 6 failed, 1 skipped; tests 8,920 passed, 18 failed, 14 expected fail, 61 skipped, 1 todo.
+- After the last word of PACK.md moved: tests/world/sheets, tests/data/assets-rows.test.ts, tests/ui/binders/item-ink.test.ts, tests/ui/supplies-art.test.ts: 23 files, 240 passed, 0 failed.
+- The played check: 113 PASS, 2 FAIL.
+
+**The reds, each with its owner; none names a file of mine and none reads a file this diff touches**
+
+- tests/world/bodies/outline-judge.test.ts (1): "baked after the judge's run; run the judge again", enemy_la1_brigand_quarrelmaster.boss. The bodies builder's judge run. Red on 8dfcc4aa too (MEASURED there).
+- tests/tools/git-reads.test.ts (1): src/world/bodies/dev/tougher-level.mjs and src/world/bodies/big/dev/crank-level-sheet.py have no row in GIT_READERS. The tools builder's cures 93d6b213 and 5cd91b0e are not in this tree. Red on 8dfcc4aa too (MEASURED there).
+- tests/tools/skips.test.ts (2): `tests/sim/boss/warlord.test.ts` l.1009 `it.todo` has no row in the kept list of skips. The tools builder's list, the boss's owner's todo.
+- tests/ui/ride-list.test.ts (6), tests/ui/words-made.test.ts (6), tests/ui/hand-pictures-played.test.ts (2): stored rides of the window ipad made on data set 136ea754...6ab7; the tree's is facc23d8...f39b. The rides' keeper's; this diff touches no file of src/data.
+- The played check's 2 FAIL: the same iPad stored ride (judged/la1-1-none-seed-20261202-ipad.json) refused for the data set, by Next and by Retry. The same two as on 8dfcc4aa.
+
+**NOT RUN**
+
+- The whole `npm test`.
+- tests/ui whole and tests/tools/skips.test.ts on 8dfcc4aa itself: that those 16 reds stand there too is read from what they say (each names a file this diff does not touch), not from a run.
+- Nothing after the commit: the commit's tree is the tree measured (git status clean but for the proof pictures of other parts, which I write out for the tests and take away before a commit).
+
+**The six pictures (assets-src/items/proof/; mailed 7:39 PM)**
+
+- `Dusk Knight - Heal card in a Level Up hand before and after - wide at true size - 1944x732.png`
+- `Dusk Knight - Heal card in a Level Up hand before and after - ipad at true size - 2072x1092.png`
+- `Dusk Knight - Heal card in a Level Up hand before and after - phoneUpright at true size - 1509x1772.png`
+- `Dusk Knight - Heal card in a Level Up hand before and after - phoneSideways at true size - 2580x1724.png`
+- `Dusk Knight - Heal card with the Roast Haunch at the films wide window 3840x2160 at true size - 1565x682.png`
+- `Dusk Knight - Heal card beside the Roast Haunch pickup on the field at true size - 2510x1407.png`
+
+Their AFTER label reads "the working tree over 8dfcc4aa, nothing committed": true of the minute they were made; the shipped picture did not move after (sha256 d58db2aa...cd00 in the stills' tree and in the commit). A finding beside the order, sent low to the kit builder at 7:45 PM: at 3840x2160 tan squares show outside the card border's corner notches; his part, not of this sha.
+
+**The row of ASSETS.md, whole, for the lead's pen**
+
+```
+| `assets-src/items/original/pickup_sheet_t1.png` (generated by a machine; a byte copy, untouched, of the floors builder's take `assets-src/props-la1/original/pickup_sheet_t1.png`, whose own row stands above in this ledger; sha256 `0349b5b857f81185a928df5b681d522a8977f240732beed70a1f7e7ba8101c91`; WORKING PICK, NOT APPROVED: no word of Brandon's on this picture; the Heal card's picture `pickup_heal`, the Roast Haunch, is made from it by `pipeline/art/items.mjs` (the lead's order of Dec 7, 2026, 7:02 PM MT; `references/kit/KIT-PARTS.md` l.283: one drawing is the pickup on the field and the Heal card's picture): the sheet's first cut-out, cut to its box by the planning's own rule, nothing repainted, scaled down; it stands in the place of the copy of `references/drafts/round-3/clean/Rouge lite Game - Round 3 PA4 - Clean - 1672x941.png`, the red heart vial, which left `assets-src/items/original/` with this row; OWED O1755) | none passed in for this copy: nothing was generated for it. What the take was given, STATED by its own row: working `references/working/Dusk Knight - Working - Chests and pickups LA1 - take 1 - 1536x1024.png`; key `SC1` (`references/approved/Dusk Knight - Approved - SC1 - Finished game view Borderland Keep - 1672x941.png`) | none of this copy: no take was made. The take's own words, whole: `assets-src/props-la1/RECIPE.md` (prompt of the pickups' sheet, take 1; also `assets-src/props-la1/prompts/`); the recipe of the cut: `assets-src/items/RECIPE.md` | NOT made for this copy. STATED by the take's own row: `generate_image`, generated; model `gpt_image_2_6_flare` named in the call; the file's own block says `gpt-image-2.6-flare`; take 1 of 1 | Dec 3, 2026, 3:10 AM (the take, STATED by its own row); copied Dec 7, 2026 | row 2 of Terms of the tools (OpenAI) | UNKNOWN, asked of Brandon on Dec 3, 2026 | sheets_builder (Q1), a copy; the take is floors_builder's (Q2) |
+```
+
 ## THE SECOND PACK OF LAND 1, THE QUARRELMASTER'S TURNED CRANK: agent/world-sheets-crank 8dfcc4aa7e5ea494206edc4d6c5d91445dd22b93 (handed by mail 6:54 PM MT Dec 7, clock read; 6841 working minutes; free 10560 MB)
 
 THE ORDER: the lead, 5:59 PM MT Dec 7: ONE sha over the cut of the round on trial, trial/t58-cut1 4b557790d5103bb5955f4bfdff0d945d3be4b9aa (it holds the first pack c9caa83d and main d84a114e), with the giants painter's 752ce989099d5164c24d8b61aed28548e367abc4 laid under the pack. Ruled 6:33 PM MT: handed in as it is, with the reds of other owners named, no new sha under it.
