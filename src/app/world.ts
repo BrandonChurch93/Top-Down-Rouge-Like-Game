@@ -144,7 +144,7 @@ export const installOfWorld = (): Install => (base) => {
   const missing = (level: string): readonly string[] =>
     [...new Set([SHARED, packOf(level)])].filter((pack) => !entered(pack) && door.faults().some((line) => line.startsWith(`${pack}: `)));
   // `ready` is read when it is asked for, never here: a read of it asks the door for the shared pack (`WorldDoor.common`).
-  return { get ready() { return door.ready; }, enter: (level, shown) => door.enter(level, shown), leave: (level) => door.leave(level), faults: () => door.faults(), missing, ...(door.common === undefined ? {} : { common: () => door.common!() }), ...(door.warm === undefined ? {} : { warm: (level: string, shown?: readonly ShownBody[]) => door.warm!(level, shown) }) };
+  return { get ready() { return door.ready; }, enter: (level, shown, ...ride) => door.enter(level, shown, ...ride), ...(door.tend === undefined ? {} : { tend: (level: string, state: State, atRest?: boolean) => door.tend!(level, state, atRest) }), leave: (level) => door.leave(level), faults: () => door.faults(), missing, ...(door.common === undefined ? {} : { common: () => door.common!() }), ...(door.warm === undefined ? {} : { warm: (level: string, shown?: readonly ShownBody[]) => door.warm!(level, shown) }) };
 };
 
 /** The part of a scene that takes the player's graphics quality (the level's view; absent on a scene that has none). */
@@ -251,6 +251,13 @@ export class WorldBoot {
   private ridden: string | null = null;
   /** The land that stands was sent to the card (`lay`): once a load. */
   private laid = false;
+  /**
+   * A LEVEL THAT STANDS IS BROUGHT TO ITS RIDE (`begin`, `renewing`): the door's answer to the ride's own state
+   * is awaited; null where none is.
+   */
+  private renewed: Promise<void> | null = null;
+  /** That answer has come and no picture has passed since (`pictured`): the page's clock is to begin anew. */
+  private anew = false;
 
   /**
    * Boot: the one install, once. `looks`: the bodies a level can show, handed to the door at each `begin`
@@ -333,7 +340,12 @@ export class WorldBoot {
   /** Every sheet the door names for the level, in the door's order; a sheet that cannot be sent goes to the card at its first drawing, as before. */
   private send(level: string): void {
     if (this.toCard === null) return;
-    for (const sheet of this.door.sheets?.(level) ?? []) {
+    this.sendEach(this.door.sheets?.(level) ?? []);
+  }
+  /** Each sheet to the card, in the order given; the door is told of each one sent where the page says so (`tells`). */
+  private sendEach(sheets: readonly Texture[]): void {
+    if (this.toCard === null) return;
+    for (const sheet of sheets) {
       try { this.toCard(sheet); } catch { continue; /* the library lays it in the frame that first draws it: not told, it keeps its picture */ }
       if (this.tells) { try { this.door.carded?.(sheet); } catch { /* the door's word says it never throws; a door that does all the same stops nothing */ } }
     }
@@ -402,25 +414,79 @@ export class WorldBoot {
    * A level begins. The same level again (Retry, Restart) keeps its pictures; another level leaves the one
    * before first. The promise answers when the scene may be shown: true painted, false on stand-ins.
    */
-  // RED FIRST (tests/app/world-tend.test.ts): the words are here so the test compiles; nothing of them is built.
-  renewing(): boolean { return false; }
-  pictured(): void {}
-  tend(_state: State, _atRest: boolean): void {}
-  begin(level: string, _ride: State | null = null): Promise<boolean> {
+  begin(level: string, ride: State | null = null): Promise<boolean> {
     this.ridden = level;
-    const mine = this.enter(level);
+    // THE LEVEL STANDS ALREADY (it was asked for at the press, or it is the same level again: Retry, Restart):
+    // the played game enters the door again with the ride's own state (`renew`).
+    const stood = this.tells && ride !== null && this.level === level && this.waiting !== null;
+    const mine = this.enter(level, ride);
+    if (stood) this.renew(level, ride);
     // A land asked for at the press that has answered already goes to the card now, or when the kit has answered (`lay`).
     this.lay();
     return mine;
   }
+  /**
+   * THE SAME LEVEL, ENTERED AGAIN WITH ITS RIDE'S STATE (the stages of a level, `WorldDoor.enter`: "the same
+   * level again is brought to it: nothing is asked where it stands already"; the sheets builder's word of Dec 8,
+   * 2026, 12:56 AM MT: "enter twice with no leave (null at the press, state at the beginning)" is held by his
+   * door). Until the door answers no step is taken and the door is not tended (`renewing`); THE FIELD STAYS
+   * DRAWN (this is no `entering`: the land stands, and its ride's first picture draws none of the sheets that
+   * are away). AT THE ANSWER THE PAGE'S CLOCK BEGINS ANEW: one picture more passes with no step (`pictured`),
+   * so the picture after it is a first picture of src/app/frame-clock.ts (drawn with no step, the card waited
+   * for), and what the answer brought is sent in it, before the ride's clock begins; also where the answer came
+   * between two pictures (STATED by the sheets builder's probe, case=retry: where the clock ran on, the sending
+   * fell on a stepped picture and the stall rule raised the Pause).
+   * A door that throws or rejects here (its word says it never does) holds nothing: the ride goes on.
+   */
+  private renew(level: string, ride: State): void {
+    let asked: Promise<boolean>;
+    try { asked = this.door.enter(level, this.looks(level), ride); } catch { return; }
+    const mine: Promise<void> = asked.then(() => undefined, () => undefined).then(() => {
+      if (this.renewed !== mine) return;
+      this.renewed = null;
+      this.anew = true;
+    });
+    this.renewed = mine;
+  }
+  /**
+   * A level that stands is being brought to its ride, or was and no picture has passed since: the page takes
+   * no step and does not tend the door, and keeps the field drawn.
+   */
+  renewing(): boolean { return this.renewed !== null || this.anew; }
+  /**
+   * A picture has passed (the page's loop says so after each one it paints): where the door has answered a level
+   * brought to its ride, the hold ends with this picture, which took no step (`renewing` was read before it).
+   */
+  pictured(): void { if (this.renewed === null) this.anew = false; }
+
+  /**
+   * ONCE A PICTURE OF A RIDE (`WorldDoor.tend`), by the page that holds the renderer, after the picture's steps
+   * and before the scene is drawn: the sheets the door gives back are sent to the card in this picture, in the
+   * door's order, and the door is told of each one sent, as for the sheets of a level's beginning (`send`).
+   * The played game alone (`card`), a land that went to the card (`lay`), and not while the level is brought to
+   * its ride (`renewing`: the door's contract, "hold the steps and tend until it answers"). A door without the
+   * word, a page without a renderer, Node: nothing. A door that throws (its word says it never does) stops
+   * nothing: nothing is sent in that picture.
+   */
+  tend(state: State, atRest: boolean): void {
+    if (!this.tells || this.toCard === null || this.level === null || !this.laid || this.renewing() || this.door.tend === undefined) return;
+    let due: readonly Texture[];
+    try { due = this.door.tend(this.level, state, atRest); } catch { return; }
+    this.sendEach(due);
+  }
+
   /** The door is asked for a level's land, by a ride that begins (`begin`) or by a press (`ask`); the same level again asks nothing. */
-  private enter(level: string): Promise<boolean> {
+  private enter(level: string, ride: State | null = null): Promise<boolean> {
     if (this.level === level && this.waiting !== null) return this.waiting;
     if (this.level !== null) this.door.leave(this.level);
     this.level = level;
     this.stands = false;
     this.laid = false;
-    const mine: Promise<boolean> = this.door.enter(level, this.looks(level)).then((painted) => {
+    this.renewed = null;
+    this.anew = false;
+    // The played game hands the ride's state, and null at the press; the driven drive hands no third word at all.
+    const asked = this.tells ? this.door.enter(level, this.looks(level), ride) : this.door.enter(level, this.looks(level));
+    const mine: Promise<boolean> = asked.then((painted) => {
       // An answer that comes after the level was left, or after another began, is no answer for what shows.
       if (this.waiting !== mine) return false;
       this.stands = painted;
@@ -495,6 +561,8 @@ export class WorldBoot {
     this.toldAhead = false;
     this.ridden = null;
     this.laid = false;
+    this.renewed = null;
+    this.anew = false;
   }
 
   /** The level whose land is entered or asked for; null between levels. */

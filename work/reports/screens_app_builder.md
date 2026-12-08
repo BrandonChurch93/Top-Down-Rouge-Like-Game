@@ -1,3 +1,47 @@
+## O2079, THE LEVEL UP REST, AND THE PAGE'S TWO LINES FOR THE STAGES: the page hands the ride's state to the world's door, tends it once a picture, and says its word of rest only where the cards AND the four buttons stand whole. ONE sha, red first. (Dec 8, 2026, 12:27 PM MT, clock read)
+
+src/data/MANIFEST.json: NOT MOVED. No layout, no kit file, no number of the game. This sha holds the sheets builder's eb97721281 by a merge (the lead's YES of 9:29 AM MT; his four proofs are kept out of my checkout by a line of my sparse file). Main c367cc51 is not merged in.
+
+WHAT THIS TURNS ON, said first: THE STAGES OF A LEVEL ARE NOW LIVE IN THE PLAYED GAME. Until this sha the page handed the door no ride, so every level loaded whole; from this sha a staged level (LA1.10) loads in its stage and turns under a hand, the Treasure show or a prompt.
+
+RED af14e832ab (the two test files with the words they need to compile, tsc 0): 15 of 26 tests fail, MEASURED (`npx vitest run tests/app/rest-word.test.ts tests/app/world-tend.test.ts`). The red rev's word of rest is the one the sheets builder's dev build said (a hand whose moment is `rest`), so the test is red on the word his strips were taken with. GREEN, this sha: 26 of 26.
+
+THE THREE THINGS (src/app/rest-word.ts new, src/app/world.ts, src/app/game.ts; all mine):
+1. THE RIDE'S STATE GOES TO THE DOOR. `WorldBoot.begin(level, ride)`: the played game hands the ride's own state at every beginning of a ride and `null` at the press (`ask`); the driven drive and a page without a renderer hand two words, as before (tests/app/world-looks.test.ts stands).
+2. THE SAME LEVEL AGAIN (Retry, Restart; a land asked for at the press, then begun) is entered again with the state, with no leave. Until the door answers AND one picture more has passed, the page takes no step and does not tend (`renewing`, `pictured`); the field stays drawn. The picture after is a first picture of src/app/frame-clock.ts: no step, the card waited for. So the page's clock begins anew at the answer, as the contract says.
+3. ONCE A PICTURE (`paint`, after the steps, before the scene is drawn, only where the field is shown) the door is tended with the state and the page's word; what it gives back is sent to the card in that picture, in its order, and told (`carded`).
+THE WORD (`restNow`): a hand: its moment at rest, every card's light and rise whole, none falling, no swap, no flight, the tools' light whole, the rules' gate open, AND THE SAME IN THE PICTURE BEFORE; the Treasure show past its reveal with no show of the page's over it; a prompt at once; never under the Pause nor under the lost controller's prompt; never with no screen.
+
+MEASURED on the page's core (tests/app/rest-word.test.ts, wide): the first picture the moment calls `rest` is the first one laid with Reroll, Hold, Banish and Skip whole; the picture before it holds them at a part of their light with the cards risen. The word is not said in that first picture and is said in the one after.
+
+PICKS (each marked in its file; none loosens the plan):
+- ONE PICTURE MORE under a hand (pipeline/art/PACK.md l.260 to l.268 and the ruling of 8:08 AM give "full strength", no count of pictures). Why: said at the first whole picture, the glass holds the picture before it through the long one, the buttons dim (the sheets builder's strips, STATED). Undone by `before` always true.
+- The Treasure show and a prompt wait no picture more (the ruling names the hand alone).
+- NEVER under the lost controller's prompt (the ruling names the Pause; the prompt is the page's own layer and takes the same press back).
+- THE FIELD STAYS DRAWN while a level is brought to its ride again (no hidden scene, no hole): the hold is of the steps and the tending alone.
+- A QUESTION I HELD, WITH MY PICK: Continue's press hands `null` like every press, so a saved ride that stands after the last stage's turn loads its first stage at the press and is brought to its stage at the beginning (awaited before its first step). Right, and it fetches the middle groups once for nothing. My pick: leave it; handing the saved state at the press is a later rev. I build on it unless you say no.
+
+MEASURED ON THIS TREE (the chain ran ALONE, 10:57 AM to 12:24 PM MT, nothing beside it; free disk 1,133 MB at its start, 1,129 MB at its end; no fetch in it):
+- `npx tsc --noEmit`: 0.
+- The quick list (`npx vitest run tests/*.test.ts tests/ui tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts`): 670 files passed, 1 skipped; 6,596 tests passed, 6 expected fail, 43 skipped, 5 todo; 3,320 s. No red file.
+- `npm run build`: 0. `npm run hostcheck -- --no-build`: PASS. The identity of dist: d8adcc7c2ebd796565244dffc4eb261b86cf9ae8ac118ebf006e8cd4e67b9804.
+- `npx vitest run tests/doorways`: 22 files, 157 tests passed, 3 expected fail (the boot and the kit's fetch are touched by whoever turns the stages on: run as ruled).
+- `node tests/doorways/picture-memory-check.mjs`: PASS, 120 lines of PASS, none of FAIL, the heavy ride measured in 4 of the 4 windows.
+- `node tests/app/ride-memory-check.mjs`: PASS (the page's own textures in a ride, bytes: wide 5,763,080; ipad 9,441,288; phoneUpright 8,896,520; phoneSideways 8,241,160).
+- `node tests/app/hand-worst-check.mjs`: PASS (27). `node tests/doorways/hand-paint-check.mjs`: PASS (10; textures made, layings and texts written in the picture after: 0 of 0 in the four windows). `node tests/app/hand-page-check.mjs`: PASS (11; its NOTE: the page paused itself on a stalled picture and was resumed 1 time, software drawing).
+
+THE GLASS, MEASURED by a probe of mine in no commit (`/tmp/rest/glass.mjs`, after the chain, alone; this sha's build as the played game, software drawing, LA1.10 begun, the two middle fights written as over and one hand owed by the probe's hand, the browser's own pictures taken by its screencast, the sending read from the card as a sheet laid on it):
+- wide (1920 x 1080): the first picture read at rest with the tools whole stood 3,156.4 ms after the hand; the first sheet was laid in the picture after it (3,528.6 ms; a second at 4,275.6 ms), and that picture was the long one, 781.9 ms. The browser's picture at 3,170.7 ms shows Reroll, Hold, Banish and Skip dim; the one at 3,537.4 ms, inside the long picture, shows the four whole (SEEN by me, both).
+- ipad (2048 x 1536), twice: at rest 7,346.9 ms, first sheet 7,917.1 ms in the picture after, the long picture 1,158.6 ms; and 10,344.4 ms, 10,873.8 ms, 1,267 ms. The browser's pictures inside the long one (8,471.1 ms; 10,879.8 ms) show the four buttons whole (SEEN).
+- So under software drawing the glass holds the four buttons whole through the long picture, in the two windows looked at. NOT looked at: the two phones, the Treasure show, a prompt, Retry.
+- SEEN ONCE, UNKNOWN WHY: in the first of the two ipad rides the page paused itself twice on a stalled picture (the probe resumed it as the checks do) and one picture after the hand stood read a Pause; I kept no row of it and the second ride had none. Not traced (O2009: no more tracing).
+
+NOT RUN: the whole `npm test`; the whole page check (tests/app/page-check.mjs); a replay; tests/capture, tests/page, tests/sound, tests/packs, tests/world (but its one file of the quick list), tests/data, tests/bots (but its one file); every other played check (way-back, chest-show, hand-show, hand-finger, hand-rest-slow, hidden-page, pointer-ride, banish-panel, programs-page, title-chunk, lost-context, stand-in, draw-cost). No device.
+
+TO THE SHEETS BUILDER (mailed): his dev build's two swaps in my files (tests/world/sheets/dev/staged.vite.config.mjs) no longer fit: the lines are real now. His probe with its strips on this sha stays the fuller measure (his hooks name what was sent; mine reads the card).
+UNKNOWN: the glass on the two phones, under the Treasure show, a prompt and Retry; the long picture's length on a real card and whether the stall's Pause rises there; a device.
+STILL OWED: the Treasure show's own pause note; O2086, O2088 to O2091; the stalls in the checks (3a); my half of O1734.
+
 ## O2098, THE REPORT OF (3b): WHAT THE PAGE ITSELF HOLDS IN THE GRAPHICS MEMORY THROUGH A WHOLE RIDE ON THE IPAD, BY KIND AND HOLDER, AND ONE OFFER. NO BUILD. (Dec 8, 2026, 10:52 AM MT, clock read)
 
 A report alone over ef02ba825a (the sha TAKEN for T60 is not moved: this rev changes this file and nothing else; no merge). src/data/MANIFEST.json: NOT MOVED.

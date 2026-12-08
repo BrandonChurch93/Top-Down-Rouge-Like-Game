@@ -49,6 +49,7 @@ import type { PadLike } from './inputs/gamepad';
 import { LiftChoice } from './lift-choice';
 import { frameClock, onePicture } from './frame-clock';
 import { aheadFile, createHandAhead } from './hand-ahead';
+import { restNow } from './rest-word';
 import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
 import { underCatch } from './ride-fault';
@@ -704,7 +705,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     keptFor = null;
     void forms.hold(core.layout().family, core.store.textSizePct(), true);
     formsOwed = forms.state(core.layout().family, core.store.textSizePct()) !== 'held';
-    const entered = world.begin(core.state()!.meta.start.level);
+    // The ride's own state goes to the world's door with its level (the stages of a level, src/app/world.ts `begin`).
+    const entered = world.begin(core.state()!.meta.start.level, core.state());
     pending.add(entered);
     void entered.finally(() => pending.delete(entered));
   };
@@ -1121,6 +1123,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
   }
 
+  /** The standing screen was laid at its full strength in the picture painted before this one (src/app/rest-word.ts `restNow`). */
+  let wholeBefore = false;
   function paint(alpha: number): void {
     if (!stage) return;
     if (barsOwed) { barsOwed = false; void everyBar(); }
@@ -1145,6 +1149,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // (After a lost card's return the world waits for the land's sheets to be loaded again: `world.returning`.)
     const shown = state !== null && !world.entering() && !world.returning();
     scene.root.visible = shown;
+    // ONCE A PICTURE OF A RIDE, after its steps and before the scene is drawn: the world's door is tended with
+    // the page's word that the standing screen rests (src/app/rest-word.ts; src/app/world.ts `tend`: the sheets
+    // it gives back go to the card in this picture). A picture the field is not shown in rests nothing.
+    const rest = shown ? restNow(state, { ui: core.ui() }, wholeBefore) : null;
+    wholeBefore = rest !== null && rest.whole;
+    if (rest !== null) world.tend(state!, rest.atRest);
     if (shown) scene.draw(state, alpha);
     showScreen();
   }
@@ -1813,12 +1823,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The frame runs under a catch (O1168; src/app/ride-fault.ts): a throw in a ride is told in the console, the
     // page is halted, and this loop is not asked again: "the loop stops for good" (the lead, Dec 4, 2026, 9:11 PM MT).
     const ran = underCatch({ riding, tell: (fault) => { console.error(fault); }, halt: rideStopped }, () => {
-      if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !formsOwed && !core.holding(), {
+      // A level that stands and is brought to its ride (Retry, Restart; a land asked for at the press) takes no
+      // step until the door has answered and one picture more has passed (src/app/world.ts `renewing`,
+      // `pictured`): the picture after it is the clock's first, and the field stays drawn meanwhile.
+      if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !world.renewing() && !formsOwed && !core.holding(), {
         // The controller is read once per step; the accumulator says how many steps this picture runs.
         // (The finger's rest on the open hand is told by the clock before the steps: `core.handRested`.)
         step: (frameS) => { clocked = true; steerAll(); tellHandFocus(); tellRest(t); return core.frame(frameS); },
         idle: () => { clocked = false; pollPad(); },
-        paint,
+        // A picture has passed: where the door's answer to a level brought to its ride has come, its hold ends with this one.
+        paint: (alpha) => { paint(alpha); world.pictured(); },
         wait: () => { if (stage) finish(stage); },
       });
     });
