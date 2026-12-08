@@ -1,5 +1,15 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 187 in work, not committed: five rows found held on main, the lead's mail of 3:11 PM MT kept for the same rev (3:13 PM MT, Dec 8, 2026)
+
+- NOTHING IS HANDED IN BY THIS BLOCK. Rev 186 (ff41414508cea57c0ee7a908c1b81b6894c02839) is my newest hand-in; by the lead's mail of 3:11 PM MT it is read as received and is not on line 7 of the round (STATED by him).
+- A FAULT OF MY LIST, FOUND: five rows stood open while main held their things, the five I named in each rev as not measured because my tree cannot run their test files. O1747 was shown me by the bodies' builder's mail of 2:44 PM MT. The other four (O1121, O1362, O1438, O1461) I read on main c367cc5158ffb162fb0c11c1d3a884822a9460e4 by `git show` after it: MEASURED by that read, each has a test on main that names it by its id (`tests/world/floors/walls.test.ts` for the first two, `tests/world/bodies/tougher.test.ts`, `tests/world/effects/crank-glint.test.ts`) and commits under main whose subjects name it or its thing. NOT RUN by me: any of those tests.
+- MY PICK: all five are closed in rev 187 on the lead's rule of 9:25 PM MT, Dec 6 (the test of main that holds the row's thing is named), read and not run; his to open again.
+- MEASURED by the list's own script, on the rows as they stand before the lead's mail of 3:11 PM MT is laid: 1,104 open rows of 2,130 ids; none new; 5 closed; 3 under another wait (O1693, O1995, O2129). These counts will move when that mail is laid.
+- MAILS HELD FOR REV 187, each saved word for word: the bodies' builder's of 2:44 PM MT, the scene's builder's of 2:46 PM MT and his second (received 2:50 PM MT), the second screens' helper's of 2:50 PM MT, and the lead's of 3:11 PM MT (things 83 to 90). MY PICK: the lead's mail goes into the same rev, one rev and not two, since nothing of rev 187 is committed.
+- Free disk 1,346 MB (MEASURED by `df`). No fetch made; `trial/t60` is not fetched by me.
+- NOT RUN: the whole npm test, tsc, the build. NOT DONE: rev 187 itself (the lead's eight things are not yet written into its script); my own list on its sha; the owners' mails that follow it.
+
 ## OWED rev 186 handed in: ff41414508cea57c0ee7a908c1b81b6894c02839, things 71 to 82 laid (2:50 PM MT, Dec 8, 2026)
 
 - THE HAND-IN: OWED rev 186 is ff41414508cea57c0ee7a908c1b81b6894c02839 on `agent/phase2-map`, pushed at 2:48 PM MT and mailed to the lead in the one line he asked for. It is not asked onto line 7 of his list of the round, which by his mail of 2:32 PM MT does not move again this round.
