@@ -129,6 +129,10 @@ export const ROWS: readonly Row[] = [
     reason: 'The measure of how much of a mark the bodies cover: its stored rides are played from their whole starts; its --dense state is pack-state.ts\'s, with the tick and the wave\'s clock written for the scene\'s model.',
   },
   {
+    file: 'src/world/marks/dev/status-lay.ts', owner: 'the marks\' painter (Q6)', sets: ['boss'],
+    reason: 'The lay of the sheets of the status marks: for the sheet of the row under a boss\'s bar (the lead\'s order of Dec 7, 2026, 9:35 PM MT) it writes a fight by hand that names one elite hound of the lay, so that the scene\'s own rule (barAtTopShows) says the bar at the top shows that body. No boss stands and no fight of the rules runs; the stills that hang on it are HAND-SET and their sheet says so.',
+  },
+  {
     file: 'src/world/marks/dev/trail-lay.ts', owner: 'the marks\' painter (Q6)', sets: ['boss', 'place'],
     reason: 'The lay of the sheet of the Fox\'s dust trail: it lays the Runner\'s fight and its path by hand and places the rider on it.',
   },
