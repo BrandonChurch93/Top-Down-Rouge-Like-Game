@@ -32,7 +32,13 @@ const CHIP = 'hud_status_chip_pt';
  * (pt on the touch families, px on the computer), the plan's number in every family. The strip's growth, the
  * room and every mark follow this line.
  */
-export const chipUnits = (_family: Family): number => settingNumber(CHIP);
+const CHIP_UNITS: Record<Family, () => number> = {
+  computer: () => settingNumber(CHIP), // THE ONE LINE of the computer: 24 there is a change of this line and of no other
+  ipad: () => settingNumber(CHIP),
+  upright_phone: () => settingNumber(CHIP),
+  sideways_phone: () => settingNumber(CHIP),
+};
+export const chipUnits = (family: Family): number => CHIP_UNITS[family]();
 /** The chip in whole device pixels of a window. */
 export const chipPx = (lay: WindowLayout): number => Math.round(chipUnits(lay.family) * lay.pxPerUnit);
 
