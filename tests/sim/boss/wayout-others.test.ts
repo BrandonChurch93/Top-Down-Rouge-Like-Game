@@ -14,7 +14,9 @@
 //   A BLOW TO COME (Q1; ENEMIES-behaviours.md l.37, ENEMIES-bosses.md l.485): a guard in the tell of a card
 //     that lays no mark has no shape on the field before its strike; the enemies' module says the shape, the
 //     tick it goes live and the tick it ends, and the check reads it as a hazard in its tell. The call is
-//     OWED by the contract (working name `toldBlows`): the test lays it on the fixture's enemies as a stub.
+//     the contract's (EnemiesModule.toldBlows, ToldBlow; src/sim/contract/modules.ts), and the contract's to
+//     leave out: the fixture's enemies are the contract's stubs, which have none, and the test lays its own
+//     list on them.
 //   HIS OWN (Q2; l.144 "every mark live then"): a hazard of owner 'boss', his or a part's, and the giant's
 //     inherited move, which the enemies' module lays under his id.
 //   CAUGHT (the lead's ruling of Dec 7, 2026, 8:19 PM MT, his conditions (5) to (7); l.144 "Every tell leaves
@@ -37,7 +39,7 @@ import { describe, expect, it } from 'vitest';
 import { kitCard, kitCardNumber, levels } from '../../../src/data/index';
 import { FRAME } from '../../../src/sim/boss/index';
 import { NO_MAKER, addHazard } from '../../../src/sim/contract/index';
-import type { BossFight, Ctx, Hazard, HazardShape, LevelId, Shape, State, Vec } from '../../../src/sim/contract/index';
+import type { BossFight, Ctx, Hazard, HazardShape, LevelId, Shape, State, ToldBlow, Vec } from '../../../src/sim/contract/index';
 import { at, bossFixture, enter, tick } from './helpers';
 import type { BossFixture } from './helpers';
 
@@ -106,13 +108,10 @@ function blow(s: Scene, shape: HazardShape, from: number, to: number, more: Part
   });
 }
 
-/** What the enemies' module says of a blow to come (the call owed by the contract; src/sim/boss/index.ts, ToldBlow). */
-interface Told { ownerId: number; shape: HazardShape; liveAt: number; endAt: number }
-
 /** Lays the reader on the fixture's enemies: it answers the list handed, and counts its askings. */
-function tells(s: Scene, list: () => readonly Told[]): { asked: number } {
+function tells(s: Scene, list: () => readonly ToldBlow[]): { asked: number } {
   const seen = { asked: [].length };
-  (s.f.ctx.modules.enemies as { toldBlows?: (state: State, ctx: Ctx) => readonly Told[] }).toldBlows = (state, ctx) => {
+  s.f.ctx.modules.enemies.toldBlows = (state: State, ctx: Ctx): readonly ToldBlow[] => {
     expect(state).toBe(s.f.state);
     expect(ctx).toBe(s.f.ctx);
     seen.asked += 1;
@@ -337,7 +336,7 @@ describe("a guard's blow to come counts from the first frame of its tell (the le
     tells(none, () => []);
     expect(none.asked()).toBe(true);
     const without = scene();
-    expect((without.f.ctx.modules.enemies as { toldBlows?: unknown }).toldBlows).toBeUndefined();
+    expect(without.f.ctx.modules.enemies.toldBlows).toBeUndefined();
     expect(without.asked()).toBe(true);
   });
 
@@ -380,8 +379,8 @@ describe("a guard's blow to come counts from the first frame of its tell (the le
 
   it('every entry of the list is read, and one body may stand in it more than once (a shot is one entry a ray): the second entry of the same body shuts the way the first leaves', () => {
     const s = scene();
-    const harmless: Told = { ownerId: guard(s), shape: beyond(s), liveAt: s.strike + 1, endAt: s.strike + 2 };
-    const shuts: Told = { ownerId: guard(s), shape: beyond(s), liveAt: s.strike - 1, endAt: s.strike + 1 };
+    const harmless: ToldBlow = { ownerId: guard(s), shape: beyond(s), liveAt: s.strike + 1, endAt: s.strike + 2 };
+    const shuts: ToldBlow = { ownerId: guard(s), shape: beyond(s), liveAt: s.strike - 1, endAt: s.strike + 1 };
     tells(s, () => [harmless, shuts]);
     expect(s.asked()).toBe(false);
     const first = scene();
@@ -393,7 +392,7 @@ describe("a guard's blow to come counts from the first frame of its tell (the le
     // The band hurts from the lock and ends in time; the blow to come lies over the place he waits at while it does.
     const first = scene();
     const comes = Math.ceil((first.hurt * 2) / first.stride) + FEW;
-    const wait = (of: Scene): Told => ({ ownerId: guard(of), shape: { kind: 'circle', x: of.knight.x, y: of.knight.y, r: of.hurt }, liveAt: of.now + comes, endAt: of.now + comes + FEW });
+    const wait = (of: Scene): ToldBlow => ({ ownerId: guard(of), shape: { kind: 'circle', x: of.knight.x, y: of.knight.y, r: of.hurt }, liveAt: of.now + comes, endAt: of.now + comes + FEW });
     const both = scene();
     expect(comes + FEW * 2).toBeLessThan(both.spare - FEW);
     blow(both, band(both), both.now, both.now + both.spare - FEW);

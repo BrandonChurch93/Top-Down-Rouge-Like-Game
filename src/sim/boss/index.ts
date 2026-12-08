@@ -10,7 +10,7 @@ import { atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, clippedAt, enemyById, firstHit, hitGuarded, hitKindTold, hitOrigin, isHoled, moveRound, noteDeparture, placeFree, seenSpent, shapeBox, shapeHoled, solidCircle, solidGap, solidNormal, solidsOf, touchesHoled, wholeOf } from '../contract/index';
 import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardShape, LaidShape, LandRuleStart, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardShape, LaidShape, LandRuleStart, Shape, Solid, SolidHit, SolidShape, State, Tick, ToldBlow, Vec } from '../contract/index';
 import { beatsBegin, kitCodeOf, kitNameOf, sayAct, sayChain, sayMarks, sayMoment } from './beats';
 import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
@@ -1183,6 +1183,7 @@ interface Blow {
   mark: (fromDamage: number) => Kept;
 }
 const NO_BLOWS: readonly Blow[] = Object.freeze([]);
+const NO_TOLD: readonly ToldBlow[] = Object.freeze([]);
 
 function hurtsAt(blow: Blow, tick: Tick): boolean {
   return blow.from <= tick && tick < blow.to;
@@ -1203,7 +1204,10 @@ interface Timed {
 /**
  * How far the nearest place that counts for a mark lies from a place: nothing where the place counts. The
  * nearest is the foot of the place on an edge or a corner, as placeOf finds it. Where none is found the
- * answer is nothing: the strict side of its one use (wayOutOf, `held`).
+ * answer is nothing: the strict side of its one use (wayOutOf, `held`). No shape that comes here (blowsOf:
+ * shapeMark of a shape with no hole) has none: each has an edge that counts along its whole length, the
+ * outer circle of a round mark, a band, a fan or a piece, a side of a lane or a capsule, and every place has
+ * a foot on it. So that last word is a guard for a shape yet to be written, and no test can reach it.
  */
 function farFrom(kept: Kept, at: Vec): number {
   if (kept.counts(at)) return 0;
@@ -1223,17 +1227,6 @@ function farFrom(kept: Kept, at: Vec): number {
   return Math.max(0, best);
 }
 
-/**
- * What the enemies' module answers for a blow to come (the lead's rulings of Dec 7, 2026, 7:14 PM and 7:19 PM
- * MT; the one text of 7:19 PM MT sent to the contract's and the enemies' builders): for a body in the tell of
- * a card whose strike lays a hazard that is not on the field yet, its maker's id and the very shape, liveAt
- * and endAt that hazard will be laid with.
- * OWED (the contract, one optional call on EnemiesModule, working name `toldBlows`; ordered of its owners by
- * the lead, Dec 7, 2026, 7:19 PM MT): until the contract carries it the call is read guarded, as shoveWay is;
- * with an enemies' module that has none, no blow to come is read, as before.
- */
-interface ToldBlow { ownerId: number; shape: HazardShape; liveAt: Tick; endAt: Tick }
-type ToldBlowsOf = (state: State, ctx: Ctx) => readonly ToldBlow[];
 
 /**
  * The shapes that hurt on a tick after the lock and up to the strike and are not the mark the check is
@@ -1311,13 +1304,14 @@ function blowsOf(state: State, ctx: Ctx, fight: BossFight, tellS: number): Blow[
     if (h.phase === 'spent' || seenSpent(h) || h.effect !== undefined) continue;
     read(h.shape, h.phase === 'live' ? now : h.liveAt, h.endAt, h.clip === undefined ? null : h);
   }
-  const toldBlows = (ctx.modules.enemies as { toldBlows?: ToldBlowsOf }).toldBlows;
-  if (toldBlows !== undefined) {
-    for (const told of toldBlows(state, ctx)) {
-      // The boss's own body tells through its kit or its role, whose marks are handed to the check.
-      if (told.ownerId === fight.enemyId) continue;
-      read(told.shape, told.liveAt, told.endAt, null);
-    }
+  // The blows to come (the contract's EnemiesModule.toldBlows, src/sim/contract/modules.ts: "The boss asks it
+  // in its own step, after `enemies.move` of that tick, and leaves out an entry whose `ownerId` is the
+  // fight's own body"). The call is the contract's to leave out: an enemies' module that has none says no
+  // blow to come. Every entry is read: a body may stand in the list more than once (a shot is one entry a ray).
+  for (const told of ctx.modules.enemies.toldBlows?.(state, ctx) ?? NO_TOLD) {
+    // The boss's own body tells through its kit or its role, whose marks are handed to the check.
+    if (told.ownerId === fight.enemyId) continue;
+    read(told.shape, told.liveAt, told.endAt, null);
   }
   return out;
 }
