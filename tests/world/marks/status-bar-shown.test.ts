@@ -10,7 +10,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { SHOWN_STATUSES } from '../../../src/sim/contract/index';
 import type { Enemy, State } from '../../../src/sim/contract/index';
 import { packState, type Asked } from '../../../src/world/marks/dev/pack-state';
-import { STATUS_BAR, STATUS_LAY } from '../../../src/world/marks/dev/status-lay';
+import { STATUS_BAR, STATUS_LAY, statusStacksOf } from '../../../src/world/marks/dev/status-lay';
 import { READ_LIMIT_MS } from './limits';
 
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
@@ -58,5 +58,20 @@ describe('the dev lay of a boss\'s row shows the words it is handed (MARKS 146)'
     const none = packState(ask({ barShown: ['bleed', 'burn'] }), WIDE).state;
     expect(none.boss).toBeNull();
     expect(none.enemies.map((e) => e.shown)).toEqual(STATUS_LAY.bodies.map((b) => [...b.shown]));
+  });
+
+  it('words handed bring no stacks of the lay\'s own: a row of a count holds none, so its Chill bears no pip', () => {
+    // The lay's own row hands its stacks of Chill where pips are asked.
+    const own = packState(ask({ bar: 1, pips: 'corner' }), WIDE).state;
+    const ownStacks = { ...statusStacksOf(fightBody(own)!.id) };
+    const ownOthers = own.enemies.filter((e) => e.id !== own.boss?.enemyId).map((e) => ({ ...statusStacksOf(e.id) }));
+    expect(ownStacks).toEqual(STATUS_BAR.stacks);
+    // Words handed: Chill is shown and no stack is handed with it; the other bodies keep theirs.
+    const handed = packState(ask({ bar: 1, pips: 'corner', barShown: ['chill', 'rot'] }), WIDE).state;
+    expect(fightBody(handed)?.shown).toEqual(['chill', 'rot']);
+    expect(statusStacksOf(fightBody(handed)!.id)).toEqual({});
+    const kept = handed.enemies.filter((e) => e.id !== handed.boss?.enemyId).map((e) => ({ ...statusStacksOf(e.id) }));
+    expect(kept).toEqual(ownOthers);
+    expect(kept.some((s) => Object.keys(s).length > 0)).toBe(true);
   });
 });
