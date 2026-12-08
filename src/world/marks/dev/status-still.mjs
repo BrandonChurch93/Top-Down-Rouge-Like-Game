@@ -113,7 +113,12 @@ if (a['bar-level'] === true || a['bar-level'] === 'true') for (const shot of ROW
 if (typeof a['bar-order'] === 'string') for (const shot of SHOTS.filter((s) => /-bar-[1-5].*(-kept|-left|-edge|-flush|-even|-level)$/.test(s))) SHOTS.push(`${shot}-order-${a['bar-order']}`);
 // --bar-whole: beside each still with a way of the row the same still with each mark a whole number of pixels
 // from where it stands as a row of one (dev/status-bar.ts, barRowPlaces, `whole`; MARKS 153, an offer): `…-whole`.
-if (a['bar-whole'] === true || a['bar-whole'] === 'true') for (const shot of SHOTS.filter((s) => /-bar-[1-5].*(-kept|-left|-edge|-flush|-even|-level)(-order-[a-z]+)?$/.test(s))) SHOTS.push(`${shot}-whole`);
+{
+  const wayed = SHOTS.filter((s) => /-bar-[1-5].*(-kept|-left|-edge|-flush|-even|-level)(-order-[a-z]+)?$/.test(s));
+  if (a['bar-whole'] === true || a['bar-whole'] === 'true') for (const shot of wayed) SHOTS.push(`${shot}-whole`);
+  // --bar-steps: the same with the step from each mark to the next a whole number of pixels (`steps`; MARKS 154, an offer): `…-steps`.
+  if (a['bar-steps'] === true || a['bar-steps'] === 'true') for (const shot of wayed) SHOTS.push(`${shot}-steps`);
+}
 // With --bar-foes the stills of the same view with no fight and the same pips (`marks-pips-corner`, `pictures-pips-corner`) are made too, where --pips did not: a sheet's script proves the others against them.
 if ((a.bar === true || a.bar === 'true') && (a['bar-foes'] === true || a['bar-foes'] === 'true') && WALK === 0) for (const shot of ['marks-pips-corner', ...(PICTURES ? ['pictures-pips-corner'] : [])]) if (!SHOTS.includes(shot)) SHOTS.push(shot);
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/status';
@@ -164,17 +169,17 @@ try {
         const before = await page.evaluate(() => window.packDev.statusHanded());
         const pips = /-pips-([a-z]+)/.exec(shot)?.[1] ?? null;
         const pipLook = /-look-([a-z]+)$/.exec(shot)?.[1] ?? (/-bar-\d/.test(shot) ? BAR_PIP : null);
-        const barRow = /-bar-(\d)(-foes)?(-chip-[a-z]+)?(-strip(-ring)?)?(-low)?(-kept|-left|-edge|-flush|-even|-level)?(-order-[a-z]+)?(-whole)?$/.exec(shot)?.[1] ?? null;
-        const barFoes = /-bar-\d-foes(-chip-[a-z]+)?(-strip(-ring)?)?(-low)?(-kept|-left|-edge|-flush|-even|-level)?(-order-[a-z]+)?(-whole)?$/.test(shot);
-        const barChip = /-chip-([a-z]+)(-strip(-ring)?)?(-low)?(-kept|-left|-edge|-flush|-even|-level)?(-order-[a-z]+)?(-whole)?$/.exec(shot)?.[1] ?? null;
-        const barStrip = /-bar-\d(-foes)?(-chip-[a-z]+)?-strip(-ring)?(-low)?(-kept|-left|-edge|-flush|-even|-level)?(-order-[a-z]+)?(-whole)?$/.test(shot);
-        const barStripTone = !barStrip ? null : /-strip-ring(-low)?(-kept|-left|-edge|-flush|-even|-level)?(-order-[a-z]+)?(-whole)?$/.test(shot) ? 'ring' : 'track';
-        const barLow = /-bar-\d.*-low(-kept|-left|-edge|-flush|-even|-level)?(-order-[a-z]+)?(-whole)?$/.test(shot);
-        const barWay = /-bar-\d.*-(kept|left|edge|flush|even|level)(-order-[a-z]+)?(-whole)?$/.exec(shot)?.[1] ?? null;
-        const barOrder = /-bar-\d.*-order-([a-z]+)(-whole)?$/.exec(shot)?.[1] ?? null;
-        const barWhole = /-bar-\d.*-whole$/.test(shot);
+        const barRow = /-bar-(\d)(-foes)?(-chip-[a-z]+)?(-strip(-ring)?)?(-low)?(-kept|-left|-edge|-flush|-even|-level)?(-order-[a-z]+)?(-whole|-steps)?$/.exec(shot)?.[1] ?? null;
+        const barFoes = /-bar-\d-foes(-chip-[a-z]+)?(-strip(-ring)?)?(-low)?(-kept|-left|-edge|-flush|-even|-level)?(-order-[a-z]+)?(-whole|-steps)?$/.test(shot);
+        const barChip = /-chip-([a-z]+)(-strip(-ring)?)?(-low)?(-kept|-left|-edge|-flush|-even|-level)?(-order-[a-z]+)?(-whole|-steps)?$/.exec(shot)?.[1] ?? null;
+        const barStrip = /-bar-\d(-foes)?(-chip-[a-z]+)?-strip(-ring)?(-low)?(-kept|-left|-edge|-flush|-even|-level)?(-order-[a-z]+)?(-whole|-steps)?$/.test(shot);
+        const barStripTone = !barStrip ? null : /-strip-ring(-low)?(-kept|-left|-edge|-flush|-even|-level)?(-order-[a-z]+)?(-whole|-steps)?$/.test(shot) ? 'ring' : 'track';
+        const barLow = /-bar-\d.*-low(-kept|-left|-edge|-flush|-even|-level)?(-order-[a-z]+)?(-whole|-steps)?$/.test(shot);
+        const barWay = /-bar-\d.*-(kept|left|edge|flush|even|level)(-order-[a-z]+)?(-whole|-steps)?$/.exec(shot)?.[1] ?? null;
+        const barOrder = /-bar-\d.*-order-([a-z]+)(-whole|-steps)?$/.exec(shot)?.[1] ?? null;
+        const barWhole = /-bar-\d.*-whole$/.test(shot) ? true : /-bar-\d.*-steps$/.test(shot) ? 'steps' : false;
         const barShown = /-shown-([a-z+]+)-bar-/.exec(shot)?.[1]?.split('+') ?? null;
-        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot.startsWith('pictures') ? { statusWay: 'picture' } : {}), ...(pips ? { pips } : {}), ...(pipLook ? { pipLook } : {}), ...(barRow === null ? {} : { bar: Number(barRow), pips: 'corner', ...(barFoes ? { barFoes: true } : {}), ...(barChip ? { barChip } : {}), ...(barStrip ? { barStrip: barStripTone === 'ring' ? 'ring' : true } : {}), ...(barLow ? { barLow: true } : {}), ...(barWay ? { barWay } : {}), ...(barOrder ? { barOrder } : {}), ...(barWhole ? { barWhole: true } : {}), ...(barShown ? { barShown } : {}) }) };
+        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot.startsWith('pictures') ? { statusWay: 'picture' } : {}), ...(pips ? { pips } : {}), ...(pipLook ? { pipLook } : {}), ...(barRow === null ? {} : { bar: Number(barRow), pips: 'corner', ...(barFoes ? { barFoes: true } : {}), ...(barChip ? { barChip } : {}), ...(barStrip ? { barStrip: barStripTone === 'ring' ? 'ring' : true } : {}), ...(barLow ? { barLow: true } : {}), ...(barWay ? { barWay } : {}), ...(barOrder ? { barOrder } : {}), ...(barWhole ? { barWhole } : {}), ...(barShown ? { barShown } : {}) }) };
         const loaded = await page.evaluate((q) => window.packDev.load(q), asked);
         const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
         const file = `${OUT}/${floor.id}-${name}-${VIEW ? `${VIEW}-` : ''}${step === null ? '' : `walk-${String(step).padStart(3, '0')}-`}${shot}.png`;

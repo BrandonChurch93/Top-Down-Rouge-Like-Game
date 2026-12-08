@@ -189,8 +189,16 @@ export function barStripPaint(tone?: string): { colour: number; alpha: number } 
  */
 export const BAR_ROW_WAYS = ['close', 'kept', 'left', 'edge', 'flush', 'even', 'level'] as const;
 export type BarRowWay = (typeof BAR_ROW_WAYS)[number];
-/** STUB (MARKS 154 RED): the words of `whole`, none yet. */
-export const BAR_ROW_WHOLES: readonly string[] = [];
+/**
+ * THE WORDS OF `whole` (barRowPlaces, layBarRow), offers both, dev alone:
+ * `places` (MARKS 153; a yes is this word): each mark the nearest whole number of pixels from where it stands
+ * as a row of one, each by itself: a gap between two neighbours may be a pixel off the way's.
+ * `steps` (MARKS 154): the step from each mark to the next the nearest whole number of pixels to the way's
+ * own: every gap within half a pixel of the way's, and a mark as far from its place in the way as half a
+ * pixel for each mark before it, at the most.
+ */
+export const BAR_ROW_WHOLES = ['places', 'steps'] as const;
+export type BarRowWhole = (typeof BAR_ROW_WHOLES)[number];
 /**
  * AN ORDER OF THE ROW DRAWER'S OWN, BY NAME (MARKS 149, an offer on this page alone; the lead's order of Dec
  * 8, 2026, 1:54 AM MT: "a sort in the drawer on the dev page alone"; "it is a thing of the view"): `contract`,
@@ -259,18 +267,26 @@ export function barRowLift(look: StatusMarkLook, pictured = false): number {
  * `order` (BAR_ROW_ORDERS by name; MARKS 149): the marks in that order, each at the place of its number in
  * it; with `kept` a mark's place is its number among the five in that order.
  * `stacks`, `pip` (MARKS 150): the stacks handed and the pips' look, for what is drawn of the first mark of `flush`.
- * `whole` (MARKS 153, an offer): each mark a whole number of pixels from where it stands as a row of one.
+ * `whole` (a yes, or a word of BAR_ROW_WHOLES; MARKS 153 and 154, offers): each mark a whole number of
+ * pixels from where it stands as a row of one.
  */
 export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, shown: readonly string[], chip?: string, way?: string, pictured = false, order?: string, stacks: StatusStacks = {}, pip?: StatusPipLook, whole: boolean | string = false): { look: StatusMarkLook; x: number }[] {
   const laid = barRowPlain(sink, view, shown, chip, way, pictured, order, stacks, pip);
   const pixelL = sink.pixelL ?? 0;
-  // STUB (MARKS 154 RED): the words of BAR_ROW_WHOLES are not read yet: a yes alone is `whole`.
-  if (whole !== true || !(pixelL > 0)) return laid;
-  // `whole` (MARKS 153): each mark the nearest whole number of pixels from where it stands as a row of one,
-  // so that what is drawn of it is what is drawn of it alone, set aside. A row of one is not moved.
-  return laid.map((m) => {
+  const how = whole === true ? BAR_ROW_WHOLES[0] : BAR_ROW_WHOLES.find((name) => name === whole);
+  if (how === undefined || !(pixelL > 0)) return laid;
+  // Each mark a whole number of pixels from where it stands as a row of one, so that what is drawn of it is
+  // what is drawn of it alone, set aside. `places` (MARKS 153): the nearest such place, each mark by itself.
+  // `steps` (MARKS 154): the nearest such STEP from the mark before it, so that no gap is more than half a
+  // pixel off the way's. A row of one is not moved.
+  let before = 0;
+  let at = 0;
+  return laid.map((m, i) => {
     const own = barRowPlain(sink, view, [m.look], chip, way, pictured, order, stacks, pip)[0]!.x;
-    return { look: m.look, x: own + Math.round((m.x - own) / pixelL) * pixelL };
+    const off = (m.x - own) / pixelL;
+    at = how === 'steps' && i > 0 ? at + Math.round(off - before) : Math.round(off);
+    before = off;
+    return { look: m.look, x: own + at * pixelL };
   });
 }
 
