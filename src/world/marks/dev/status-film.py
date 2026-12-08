@@ -51,6 +51,8 @@ SHARES = (0, 0.2, 0.4, 0.6, 0.8, 1)
 ROOM = {"left": 115, "right": 60, "up": 205, "down": 45}
 MOST = 3_000_000
 ABOUT = {"side": 1.0, "up": 2.25, "down": 0.05}
+# The view the walk's ride starts at, as the names and the heads say it.
+VIEWS = {"start": "", "closest": ", the closest view", "widest": ", the widest view"}
 WINDOWS = {"wide": "computer", "ipad": "iPad", "phoneUpright": "upright phone", "phoneSideways": "sideways phone"}
 
 
@@ -83,9 +85,10 @@ def main():
     ap.add_argument("--film", required=True)
     ap.add_argument("--sheet-dir")
     ap.add_argument("--faults")
+    ap.add_argument("--view", default="start", choices=sorted(VIEWS), help="the view the walk's ride starts at (dev/status-still.mjs --view)")
     q = ap.parse_args()
     facts = json.load(open(q.facts))
-    mine = [s for s in facts["stills"] if s["window"] == q.window and s["floor"] == q.floor and s.get("step") is not None]
+    mine = [s for s in facts["stills"] if s["window"] == q.window and s["floor"] == q.floor and s.get("step") is not None and s.get("view", "start") == q.view and s["shot"] in ("marks", "pictures")]
     steps = sorted({s["step"] for s in mine})
     by = {(s["step"], s["shot"]): s for s in mine}
     if len(steps) < 2 or any((t, shot) not in by for t in steps for shot in ("marks", "pictures")) or steps != list(range(steps[0], steps[0] + len(steps))):
@@ -148,7 +151,7 @@ def main():
     print("status film: " + proved)
 
     f_head, f_small, f_tag, f_foot = font(24, True), font(15), font(16, True), font(22, True)
-    head1 = f"Dusk Knight: a foe walking with a status mark on, B (from the pictures) beside A (by code), {name} {W}x{H}, HELD, DEV ALONE"
+    head1 = f"Dusk Knight: a foe walking with a status mark on, B (from the pictures) beside A (by code), {name} {W}x{H}{VIEWS[q.view]}, HELD, DEV ALONE"
     head2 = (f"Both drawn by the game's own drawer on the marks' dev page; the rows handed by hand; working pictures, not approved. A mark's box {size:.1f} px. "
              f"Drawn in {facts.get('drawing', 'UNKNOWN')}: the GPU is UNKNOWN. One picture a step of the rules' clock ({rate} a second).")
 
@@ -219,7 +222,7 @@ def main():
             "The row's foot stands over the ONE top of its body, the highest it is drawn as it walks and as it stands (MARKS 129), and over the elite's health mark.",
             proved,
         ]
-        lines = [(ln, fb, 30) for ln in wrap(f"Dusk Knight: a foe walking with a status mark on, steps of the film, on grass, {name} {W}x{H}, HELD", fb, width - PAD * 4)]
+        lines = [(ln, fb, 30) for ln in wrap(f"Dusk Knight: a foe walking with a status mark on, steps of the film, on grass, {name} {W}x{H}{VIEWS[q.view]}, HELD", fb, width - PAD * 4)]
         lines += [(ln, fs, 20) for words in said for ln in wrap(words, fs, width - PAD * 4)]
         fault_lines = [ln for words in (["WHAT A FRESH EYE WOULD FAULT (the painter's own list, by the kinds of kit/FAULTS.md; no picture gets a number):"] + faults) for ln in wrap(words, fs, width - PAD * 4)] if faults else []
         height = PAD * 2 + sum(s for _, _, s in lines) + 8 + len(cells) * (ch + 22 + PAD) + len(fault_lines) * 20 + PAD
@@ -240,7 +243,7 @@ def main():
             d.text((PAD * 2, y), ln, font=fs, fill=INK)
             y += 20
         os.makedirs(q.sheet_dir, exist_ok=True)
-        out = os.path.join(q.sheet_dir, f"Dusk Knight - a foe walking with a status mark on, steps of the film, grass, {name}, HELD - {sheet.size[0]}x{sheet.size[1]}.png")
+        out = os.path.join(q.sheet_dir, f"Dusk Knight - a foe walking with a status mark on, steps of the film, grass, {name}{VIEWS[q.view]}, HELD - {sheet.size[0]}x{sheet.size[1]}.png")
         sheet.save(out, optimize=True)
         weight = os.path.getsize(out)
         if weight >= MOST:

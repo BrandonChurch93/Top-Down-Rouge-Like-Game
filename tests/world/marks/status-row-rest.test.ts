@@ -3,9 +3,10 @@
 // (dev/status-film.py, MARKS 128; a probe's figure, STATED): the row's foot stood on the box of the pictures
 // laid for the body IN THAT STEP (statusRowFoot, WorldSink.laidBox), and that box's top rises and sinks with
 // every stride: the mark hopped over the foe, by code and from its picture alike.
-// THE LAW, the lead's of the health mark (Dec 6, 2026, 12:57 AM MT, point 3, as src/scenes/level/model.ts
-// quotes it at healthLift: "the bar sits a few pixels over the top of his drawn body at every view", and the
-// mark "does not bob with his stride"), taken for the row (PICK: no line of the plan places the row but
+// THE LAW, the lead's of the health mark (Dec 6, 2026, 12:57 AM MT, point 3, in work/lead/ledger-dec5-e.txt
+// l.105 and kit/PROGRESS.md, Decision 295: "the bar sits a few pixels over the top of his drawn body at every
+// view"; that the mark does not bob with a stride is the scene's own wording of what it built on it, at
+// src/scenes/level/model.ts, healthLift), taken for the row (PICK: no line of the plan places the row but
 // game-plan/GAME-PLAN-systems.md l.182, "Icons sit in a short row above the enemy"): the row's foot stands
 // its own gap over ONE top of the body, the highest he is drawn as he walks and as he stands, the same in
 // every step. Who knows that top is the scene (its restTopOf); the module is handed it.

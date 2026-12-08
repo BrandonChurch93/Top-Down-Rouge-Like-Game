@@ -40,7 +40,9 @@ if (a.view !== undefined && VIEW === null) { console.error('status still: --view
 const WALK = Math.max(0, Math.round(Number(a.walk ?? 0)));
 const WALK_FROM = Math.max(0, Math.round(Number(a['walk-from'] ?? 0)));
 const STEPS = WALK > 0 ? Array.from({ length: WALK }, (_, k) => WALK_FROM + k) : [null];
-const SHOTS = WALK > 0 ? ['marks', ...(PICTURES ? ['pictures'] : [])] : ['bare', 'marks', ...(a.shaded === true || a.shaded === 'true' ? ['shaded'] : []), ...(PICTURES ? ['pictures'] : [])];
+// --walk-bare: the walk's stills also without marks (`bare`), for a read-back of the marks' own pixels.
+const WALK_BARE = a['walk-bare'] === true || a['walk-bare'] === 'true';
+const SHOTS = WALK > 0 ? [...(WALK_BARE ? ['bare'] : []), 'marks', ...(PICTURES ? ['pictures'] : [])] : ['bare', 'marks', ...(a.shaded === true || a.shaded === 'true' ? ['shaded'] : []), ...(PICTURES ? ['pictures'] : [])];
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/status';
 const PAGE = '/src/world/marks/dev/pack.html';
 
