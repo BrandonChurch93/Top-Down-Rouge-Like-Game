@@ -57,8 +57,10 @@ type Side = State['rider']['facing'];
 const NONE = 0;
 const ONCE = 1;
 const TWO = ONCE + ONCE;
-/** The two sides a telling can name, as the state writes them. */
-const SIDES: readonly Side[] = [ONCE, -ONCE];
+/** The two sides a telling can name, as the state writes them: names of the state, no number of the game. */
+const RIGHT: Side = 1;
+const LEFT: Side = -1;
+const SIDES: readonly Side[] = [RIGHT, LEFT];
 /** The look back of the rule, in his steps (the addendum's one setting). */
 const STOP = ticksOf(settingNumber('rider_stop_s'));
 /** The steps he rides before the turn: twice his time to full ride and to a halt. */
