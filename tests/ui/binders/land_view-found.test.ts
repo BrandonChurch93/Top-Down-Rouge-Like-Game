@@ -17,7 +17,9 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { REVEAL_SCHEDULE } from '../../../src/sim/cards/pool';
-import { bind, momentOf, screens } from '../../../src/ui/binders/land_view';
+import { buildData } from '../../../src/sim/contract/index';
+import type { LevelData } from '../../../src/sim/contract/index';
+import { bind, featuredKey, momentOf, screens } from '../../../src/ui/binders/land_view';
 import type { LandView } from '../../../src/ui/binders/land_view';
 import { levelName } from '../../../src/ui/binders/g2/account';
 import type { LayoutElement } from '../../../src/ui/layouts';
@@ -215,10 +217,10 @@ describe('the found weapon row of the land panel', () => {
     expect([...shownBy.values()].some((icons) => icons.size > ONE)).toBe(true);
   });
 
-  it('(b) every level that holds a weapon is shown on files that hold the row, locked, open or cleared, in every window at every Text size; an open or a cleared level that holds none is shown on files that hold none', () => {
+  it('(b) every level that holds a weapon is shown on files that hold the row, locked, open or cleared, in every window at every Text size; an open level that holds none, and a level won that holds none and has no featured event, is shown on files that hold none', () => {
     const misses: string[] = [];
     const sizes = new Set(FILES.map((of) => `${of.family}${of.size}`));
-    let [held, bare] = [NONE, NONE];
+    let [held, bare, told] = [NONE, NONE, NONE];
     for (const land of levels) {
       const all = land.levels.map((l) => l.level);
       for (const level of all) {
@@ -231,13 +233,17 @@ describe('the found weapon row of the land panel', () => {
           const what = `${land.code} level ${level} ${stand}, ${moment}`;
           if (new Set(files.map((of) => `${of.family}${of.size}`)).size !== sizes.size) misses.push(`${what}: ${files.length} carried files, not one of each window and Text size`);
           if (holds) { held += ONE; if (!files.every(holdsRow) || files.length === NONE) misses.push(`${what}: its files hold no row`); }
+          // A level won that has a featured event is shown on the files of a level won that holds a weapon, its found
+          // row taken off (the lead's ruling of Dec 8, 2026, 7:49 AM MT, LR129; held by land_view-event.test.ts).
+          else if (stand === 'cleared' && featuredKey(buildData().level(levelName(land.code!, level) as LevelData['id'])) !== null) told += ONE;
           else if (stand !== 'locked') { bare += ONE; if (files.some(holdsRow)) misses.push(`${what}: its files hold the row of a level that holds a weapon`); }
         }
       }
     }
     expect(held).toBeGreaterThan(NONE);
     expect(bare).toBeGreaterThan(NONE);
-    expect(misses.length, `${misses.length} faults on ${held} stands of a level that holds a weapon and ${bare} of an open or cleared level that holds none; the first: ${misses[NONE]}`).toBe(NONE);
+    expect(told).toBeGreaterThan(NONE);
+    expect(misses.length, `${misses.length} faults on ${held} stands of a level that holds a weapon and ${bare} of an open level, or of a level won that has no featured event, that holds none; the first: ${misses[NONE]}`).toBe(NONE);
   });
 
   it('(b) on an open and on a cleared level that holds one the row stands as its file composed it, with the hint\'s words and its rule under it, over everything but the line of a level won; START stands', () => {

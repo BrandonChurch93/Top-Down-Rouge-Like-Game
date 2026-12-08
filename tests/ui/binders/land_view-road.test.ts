@@ -2,11 +2,12 @@
 // START. Every expectation is read from the data or from the layouts as carried: a composed moment is a view.
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
-import { levelId } from '../../../src/sim/contract/index';
+import { buildData, levelId } from '../../../src/sim/contract/index';
+import type { LevelData } from '../../../src/sim/contract/index';
 import { each, kids, named } from '../../../src/ui/bind';
 import { BINDERS } from '../../../src/ui/bound';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { LOCK, START, bind, frontierOf, isOpenLevel, momentOf, press, screens, sealControl, show, viewOf } from '../../../src/ui/binders/land_view';
+import { LOCK, START, bind, featuredKey, frontierOf, isOpenLevel, momentOf, press, screens, sealControl, show, viewOf } from '../../../src/ui/binders/land_view';
 import type { LandView } from '../../../src/ui/binders/land_view';
 import { emptyKept, levelName } from '../../../src/ui/binders/g2/account';
 import { OPENS } from '../../../src/ui/binders/g2/deeds';
@@ -131,7 +132,10 @@ describe('the road of the Land view', () => {
     const locked = { ...won, level: third };
     expect(press(won, sealControl(third))).toEqual({ kind: 'stay', view: locked });
     expect(momentOf(won)).toBe('level_open');
-    expect(momentOf({ ...won, level: first })).toBe('level_cleared');
+    // A level won that has a featured event stands on the build's file of a level won, which holds the event's
+    // row (the lead's ruling of Dec 8, 2026, 7:49 AM MT, LR129; tests/ui/binders/land_view-event.test.ts).
+    expect(featuredKey(buildData().level(levelName(won.land, first) as LevelData['id']))).not.toBeNull();
+    expect(momentOf({ ...won, level: first })).toBe('level_cleared_found_not_approved');
     expect(momentOf(locked)).toBe('level_locked');
     expect(press(locked, START)).toBeNull();
     // The composed moment of a locked level holds the lock line and no START; the other two hold START and no lock line.

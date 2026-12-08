@@ -327,6 +327,8 @@ export function frontierOf(view: Pick<LandView, 'land' | 'cleared'>): number {
   return all.find((n) => !view.cleared.includes(n)) ?? all.length + 1;
 }
 export const isOpenLevel = (view: LandView, level: number): boolean => levelsOf(view.land).includes(level) && (view.open === true || level <= frontierOf(view));
+/** Whether the level a view shows has a featured event (`featuredKey`: the plan's own table). */
+const featuredOn = (view: LandView): boolean => featuredKey(buildData().level(levelName(view.land, view.level) as LevelData['id'])) !== null;
 /** The composed moments of the Land view: the three of the planning, and the build's two of a level that holds a weapon. */
 export type LandMoment = 'level_cleared' | 'level_open' | 'level_locked' | 'level_cleared_found_not_approved' | 'level_open_found_not_approved';
 /**
@@ -339,7 +341,13 @@ export function momentOf(view: LandView): LandMoment {
   // level the build composed its own (pipeline/compose/moments/land_view.py, not approved; the lead's ruling
   // of Dec 8, 2026, 5:56 AM MT). Which level holds one is the rules' reveal schedule (exact-rules E1).
   const holds = REVEAL_SCHEDULE.some((r) => r.level === levelName(view.land, view.level));
-  if (view.cleared.includes(view.level)) return holds ? 'level_cleared_found_not_approved' : 'level_cleared';
+  // A level won tells its featured event as a level to win does (game-plan/LEAD-RULINGS.md l.186, LR129: the row
+  // stands on every level but two of the first land, won or not; GAME-PLAN-systems.md l.547). The planning's
+  // files of a level won hold no row of the event; the build's file of a level won that holds a weapon does,
+  // so a level won that has an event is shown on it too, its found row taken off and the room closed where it
+  // holds none (`lay`). A level won that has neither stays on the planning's composed case (LR502 (1)). The
+  // lead's ruling of Dec 8, 2026, 7:49 AM MT; not approved.
+  if (view.cleared.includes(view.level)) return holds || featuredOn(view) ? 'level_cleared_found_not_approved' : 'level_cleared';
   if (!isOpenLevel(view, view.level)) return 'level_locked';
   return holds ? 'level_open_found_not_approved' : 'level_open';
 }
