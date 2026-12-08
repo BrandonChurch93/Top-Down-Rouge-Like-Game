@@ -297,9 +297,13 @@ describe('the walls\' seam: an Open Field does not move', () => {
       check = checkReplay(shortest.file, buildModules());
     } catch (error) {
       // A tree that carries a data rev holds rides of another data set until the lead stores them anew: the
-      // loop refuses such a file by name, and this test cannot judge it. It says so and holds nothing.
+      // loop refuses such a file by name, and this test cannot judge it. It says so by name with its reason
+      // and is counted as skipped, never as a pass (the lead, Dec 8, 2026, 3:07 AM MT: "turned to the same
+      // skip with its reason").
       if (!(error instanceof ReplayDataSetError)) throw error;
-      console.log(`WALLS: replays/${shortest.name}: REFUSED as a ride of another data set, NOT JUDGED here (${error.message.slice(0, 120)})`);
+      const why = `WALLS: replays/${shortest.name}: NOT JUDGED: REFUSED as a ride of another data set (${error.message.slice(0, 120)})`;
+      console.log(why);
+      skip(why);
       return;
     }
     console.log(`WALLS: replays/${shortest.name}: ${check.matched} of ${check.checkpoints} checkpoints equal, the end ${check.endEqual ? 'equal' : 'NOT equal'}`);
