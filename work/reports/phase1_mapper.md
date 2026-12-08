@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Rev 184 prepared and not handed in; a sweep for stale open rows under way (10:30 AM MT, Dec 8, 2026)
+
+- MEASURED: the chain for rev 184 ran dry to its end at 10:24 AM MT with the seven mails then held laid (four of the lead's, three of the scene's builder's): its list holds one new row, three rows closed, nine rows moved. It is committed nowhere and pushed nowhere; `agent/phase2-map` is still rev 183 91caabedd2352115c18b060bfec5dbb6e70dfc92. The counts of a dry run are not a hand-in and are not said here.
+- STATED by the lead's mail of 10:28 AM MT (HIGH, kept as a file, NOT YET LAID): six things more for rev 184, two of them new rows (the knight's most at the pick, under the rider's builder; two test files not green in a whole run and green alone, owner mine to name from my list of files or to ask).
+- A SWEEP FOR STALE OPEN ROWS, begun because two stale rows of rev 183 were found by others. MEASURED by script on main c367cc5158ffb162fb0c11c1d3a884822a9460e4 (`git grep -w` for the ids of the open rows under tests/, src/ and pipeline/): 110 open rows are named by a file of main, 99 of them by a file under tests/. Being named is no proof: each is read by hand against its own words, and a row closes only where a test of main holds what the row says (the lead's rule of 9:25 PM MT, Dec 6).
+- READ SO FAR, none laid yet: twelve of the scene's builder's rows and ten of other owners'. Twelve test files those rows name are being run alone on main, niced, nothing beside them: NOT YET MEASURED, the run has not ended at this writing.
+- NOT DONE: rev 184 (owed at the cut of T60, by the lead's mail of 9:20 AM MT); the rest of the sweep; the laying of the mail of 10:28 AM MT.
+- FREE DISK: 1,420 MB at 10:30 AM MT (MEASURED by df). No `trial/t60` stood on origin at 10:16 AM MT (MEASURED by `git ls-remote`); not read anew since.
+
 ## Rev 183 TAKEN; rev 184 in the making, owed at the cut of T60 (10:04 AM MT, Dec 8, 2026)
 
 - STATED by the lead's mail of 9:20 AM MT: OWED rev 183 91caabedd2352115c18b060bfec5dbb6e70dfc92 is TAKEN for the round after T59 in the place of rev 182, its form clean; my seven picks stand; no mark on O2098 until the readings; O2009 keeps its mark until a real device is known. His form counts against ff4d1634, the trial's head that lies under main, not against main: so his figures for rev 182 and mine are one measure against two bases. NOT MEASURED by me yet: the two commits and the one path between ff4d1634 and main; it is measured for rev 184.
