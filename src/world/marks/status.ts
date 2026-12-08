@@ -362,19 +362,24 @@ export type StatusStacks = Partial<Record<string, number>>;
  * A PIP'S LOOKS (MARKS 136; the lead's ruling of Dec 7, 2026, 9:35 PM MT: "at most two offers for the pip on
  * pale ground (a wider pale middle; a Frost-blue middle) ... dev alone"). On pale ground a pip's pale middle
  * is close to the ground's tone and the pip reads as an empty dark ring (MARKS 134).
- * `plain`: the working pip, laid where no look is asked. `wide`: its middle `wideR` in radius, the same tone.
- * `blue`: the plain pip's size, its middle in `blue`. Two leave the code after the lead's look.
+ * `plain`: the pip as it was first, its middle of the mark's own tone. `wide`: its middle `wideR` in radius,
+ * the same tone. `blue`: the plain pip's size, its middle in `blue`.
+ * THE WORKING PIP IS THE BLUE ONE, laid where no look is asked (the lead's ruling of Dec 7, 2026, 10:36 PM MT:
+ * "BLUE is the working pip ... at true size on the pale ground the plain and the wide pip run into the flake
+ * and the blue one stands apart"). A working pick, Brandon's to refuse: the blue is no name of the plan. The
+ * two not picked leave the code after his pick of the look, not before.
  * PICKS of the look: `wideR`, a share of the mark's size; `blue`, the hue of the shade of the reference's
  * flake (assets-src/fx-status/original/st1_marks_bare.png), stronger and darker, so that it stands apart from
  * the flake's own pale tones and from a pale ground. No name of the plan or the data says a Frost blue.
  */
 export const STATUS_PIP_LOOKS = ['plain', 'wide', 'blue'] as const;
 export type StatusPipLook = (typeof STATUS_PIP_LOOKS)[number];
-export const STATUS_PIP = { r: 0.07, room: 0.03, way: 'corner', look: 'plain', wideR: 0.1, blue: 0x0b8bda } as const satisfies { r: number; room: number; way: StatusPipWay; look: StatusPipLook; wideR: number; blue: number };
+export const STATUS_PIP = { r: 0.07, room: 0.03, way: 'corner', look: 'blue', wideR: 0.1, blue: 0x0b8bda } as const satisfies { r: number; room: number; way: StatusPipWay; look: StatusPipLook; wideR: number; blue: number };
 
-/** A pip's own radius and its middle's tone in a look; a word that is no look is the plain one. */
+/** A pip's own radius and its middle's tone in a look; a word that is no look is the working one. */
 function pipOf(look: StatusMarkLook, pip: StatusPipLook): { r: number; colour: number } {
-  return { r: pip === 'wide' ? STATUS_PIP.wideR : STATUS_PIP.r, colour: pip === 'blue' ? STATUS_PIP.blue : STATUS_MARK[look].mid };
+  const as: StatusPipLook = (STATUS_PIP_LOOKS as readonly unknown[]).includes(pip) ? pip : STATUS_PIP.look;
+  return { r: as === 'wide' ? STATUS_PIP.wideR : STATUS_PIP.r, colour: as === 'blue' ? STATUS_PIP.blue : STATUS_MARK[look].mid };
 }
 
 /** The most pips a mark of this look may carry: Chill's, one fewer than the stacks at which a foe Freezes; no other mark carries one. */

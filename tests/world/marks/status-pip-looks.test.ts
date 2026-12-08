@@ -4,9 +4,10 @@
 // pale ground: "weak" (his ruling of Dec 7, 2026, 9:35 PM MT, which orders "at most two offers for the pip
 // on pale ground (a wider pale middle; a Frost-blue middle), ONE sheet on the three grounds at true size, to
 // me first, dev alone").
-// WHAT IS BUILT: a pip's look, asked by name beside its way: `plain` (the working pip, laid where none is
-// asked: nothing of a row changes), `wide` (a wider pale middle), `blue` (a Frost-blue middle). Nothing of
-// the game asks a look; two leave the code after the lead's look.
+// WHAT IS BUILT: a pip's look, asked by name beside its way: `plain` (the pip as it was first), `wide` (a
+// wider pale middle), `blue` (a Frost-blue middle). MARKS 139: THE BLUE ONE IS THE WORKING PIP, laid where
+// none is asked (the lead's ruling of Dec 7, 2026, 10:36 PM MT); a working pick, Brandon's to refuse. Nothing
+// of the game asks a look; the two not picked leave the code after his pick of the look.
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import {
