@@ -12,6 +12,92 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## STAGED LOADING ON LA1.10, THE SENDING AT REST AND THE LAST RESORT ONE A PICTURE: agent/world-sheets-rest, ONE commit over the head on trial ff4d16342d550742bcc851db4d60902becab0d8a (the lead's ruling of 2:35 AM MT Dec 8, (2) and (3); "as one sha over this cure", 4:56 AM; "merge trial/t59 ff4d1634 under your hand-in", 6:10 AM; written 7:44 AM MT Dec 8, clock read; 7611 working minutes; free 8,410 MB)
+
+**IT STILL CHANGES NOTHING A PLAYER MEETS.** The page calls no `tend` and hands no third thing to `enter` until the screens app builder's two lines land (the lead's ruling of 2:35 AM, (4)). This sha changes the door's rule for the moment of sending, its test, its probe and its dev build, PACK.md and this file. `src/data/MANIFEST.json` is not moved, no stored ride is moved, `public/assets/` and `src/world/sheets/packs.json` are not touched (`pack --check` whole, below), `pipeline/PICTURE-MEMORY.tsv` is the head's own (the prober's rows 62c7a0ce), not made again by me.
+
+**HOW THE BASE CAME TO BE ff4d1634, said as it was.** The work was typed over the cure 0f799e40 and measured there from 4:55 AM. Its played check was red with 8 rows; I mailed them at 6:05 AM as "a fault of the head". That was wrong: my base lacked the prober's rows 62c7a0ce (the lead's answer of 6:10 AM). The measure was stopped at 6:15 AM, ff4d1634 was joined by a fast-forward (0f799e40 and 62c7a0ce are both its ancestors, `git merge-base --is-ancestor`; no file of my folders differs between 0f799e40 and ff4d1634, `git diff --stat`), and THE WHOLE MEASURE WAS RUN ANEW ON THE MERGED TREE from 6:21 AM. Every figure below marked MEASURED is of that run; the figures of the run on 0f799e40 are named STATED where they are told.
+
+### What it holds, a line a thing
+
+- **(2) THE SENDING WAITS UNTIL THE SCREEN STANDS AT REST** (`src/world/index.ts`, `tendStage`): `tend(level, state, atRest)` takes the page's word as its third thing: a Level Up hand whose input has opened, the Treasure show past its reveal, a prompt at once. Under a screen that does not rest the door sends nothing; a screen that fell before it rested sent nothing, and the sheets wait for the next screen or go by the last resort. False and absent are the same.
+- **PICK, the picture AFTER the first at rest** (the ruling's words, 2:35 AM (2): "the sending waits until the screen stands at rest"; `src/world/index.ts`, the comment over `const shown = st.rested`). What stands on the glass through a long picture is the picture drawn before it. Sent in the very first picture the page calls at rest, the sheets held the LAST FRAME OF THE SCREEN'S FILM on the glass through the long picture (STATED by the first measure's strips on 753d03b3: a hand's third card half faded in, the reveal's last frame with its Skip). So the first picture at rest is drawn and shown, and the sheets go in the next: the picture that stands still is the rested screen. A prompt rests from its first picture and sends in its second.
+- **(3) THE LAST RESORT, ONE SHEET A PICTURE** (the same function): on a running field, inside the warning's length before the lord's hour, the sheets are given back one a picture as they are decoded; what is not yet sent at the warning's first step, or with the lord at the gate, goes in that one picture (the net: no picture of him is ever missing). No work of the last resort is done while the Pause stands; it goes on at the Resume.
+- **THE TEST** (`tests/world/sheets/staged.test.ts`, 38 tests): the rows of rest (nothing under an entrance, a reveal; the picture after; a screen that falls before it rests; a prompt's second picture) and of the last resort ("no one picture of the last resort sends more than one sheet", the Pause, the lord at the gate).
+- **THE PROBE AND ITS DEV BUILD** (`tests/world/sheets/dev/staged-probe.mjs`, `staged.vite.config.mjs`; no part of the game's build): the dev build hands the page's word (the hand's moment `rest`, the chest's stage past `reveal`, a prompt true); the probe names the moment and the stage of the picture the sheets were sent in, and for the last resort every sending, the most in one picture and the length of every sending picture.
+- **PACK.md**, "The stages": the moment at rest, the picture after, the last resort one a picture, no work under the Pause, the contract `tend(level, state, atRest)` for the screens app builder's two lines.
+
+### RED FIRST, as it was
+
+- 2:39 AM MT Dec 8, on 753d03b3's source: the new rows written first, `staged.test.ts` 7 failed, 27 passed (34); one new row passed at the red already. After the code 3 failed, all three faults of my test's own lines, mended: 34 passed at 2:40 AM.
+- 4:11 AM MT (the picture after the first at rest): 7 failed, 31 passed (38); the new row of the prompt's second picture passed at the red already. After the code 1 failed, an older row whose last line told the old way; mended to two pictures: 38 passed at 4:13 AM.
+
+### MEASURED on the merged tree (ff4d1634 with this commit's five files; begun 6:21 AM MT Dec 8; Chromium 156.0.8078.48 at /opt/pplx-chromium/chrome, software drawing by SwiftShader, for every check that rode on a browser)
+
+| what | result |
+|---|---|
+| `tsc --noEmit -p .` | 0 |
+| my list by vitest (tests/page, tests/doorways with rights.test.ts, tests/world/sheets, bodies, rider, effects, floors, the root tests with tests/no-clock.test.ts, tests/data, tests/core, tests/sim/cards/outside-rides.test.ts and the rest of the list in /tmp/sj/measure.sh) | 796 files: 795 passed, 0 failed, 1 skipped; 10,248 tests: 10,175 passed, 0 failed, 14 expected fail, 58 skipped, 1 todo; 2,118.7 s |
+| `node pipeline/art/pack.mjs --check` | 0: 74 parts, 6 packs, 47 sheets, 3,238 frames, 60,279,226 bytes, whole; items 56 pictures, 3,474,018 bytes, whole; the menus' 2 pictures, 879,436 bytes, whole |
+| the ledger's peak (`src/app/doorways/picture-memory.mjs`, `measure()`) | 298,456,529 B = 298.5 MB of 300; NOT MOVED BY THIS SHA (no packed file changed); it stands over the 297 line by the lead's one round's exception (his mail of 6:10 AM), the cost being the first hand made ahead |
+| build to /dev/shm | 0 |
+| boot mark check, three runs | 0, 58 PASS each |
+| THE FIRST LOAD'S BYTES (the same in all three runs) | wide 60 files 10,407,015 B; iPad 60 files 10,351,194 B; upright phone 60 files 10,236,897 B; sideways phone 60 files 10,310,487 B |
+| `tests/world/sheets/bitmaps-check.mjs` | 0, PASS |
+| `tests/doorways/lost-context-check.mjs stills` | 0, PASS |
+| THE PLAYED CHECK, `node tests/doorways/picture-memory-check.mjs`, no --write (7:03 to 7:28 AM) | 0: 119 PASS, 0 FAIL. iPad: the ride of LA1.10 holds 246.6 MB in all and 246.6 MB at its peak; the peak through the lord's Victory by Retry 248.9 MB, under 290; beside its land a ride holds 121.3 MB |
+| the dev build of the probe to /dev/shm/staged | 0 |
+
+The four reds of my list on 0f799e40 (shuffle-dust, closer-line, tougher-states, mutation-pictures: 16 tests) were OF MY CLONE, not of the tree: proof files not written out and one blob of research/ not fetched. With them written out and fetched the four files are green in the list above.
+
+### (2) AT REST, MEASURED by the probe on the merged tree (LA1.10, seed 20261202; lengths are of this software machine, where an ordinary picture of the fight is 370 to 470 ms; they are no device's)
+
+| screen, window | runs that stood | the picture the sheets went in | its length | the Pause over it |
+|---|---|---|---|---|
+| Level Up hand, computer window | 2 of 3 | the hand's moment `rest`, 3 sheets in one picture | 853.9 ms; 456.0 ms (the strip's run) | never |
+| Level Up hand, upright phone | 4 of 7 | `rest`, 3 in one | 981.8, 924.4 (strip), 1,003.1, 1,057.9 ms | never |
+| Treasure show, computer window | 2 of 3 | the show's stage `summary`, 3 in one | 794.1 ms; 739.8 ms (strip) | never |
+| Treasure show, upright phone | 2 of 2 | `summary`, 3 in one | 912.6 ms; 1,010.4 ms (strip) | never |
+| the revive prompt, computer window | 1 of 1 | its second picture, 3 in one | 755.3 ms | never |
+
+- WITH THE STAGES OFF (`line=off`, the level loaded whole, nothing sent) the hand's longest picture on the upright phone was 928.0 and 981.4 ms (2 runs that stood of 3): the long picture under a hand is the hand's own on this machine, with the stages or without. STATED before on 753d03b3 (817 to 840 ms on the computer window), MEASURED again here on the phone.
+- The retry (computer window, `line=on`): the first step 976.1 ms after the press, 1 picture with the land waited for, the first stage stood and sent at 957.2 ms.
+- WHERE THE LONG PICTURE FALLS, SEEN in the four strips (pipeline/art/proof/): under the Treasure show the picture that stands on the glass through the long one is the summary with its COLLECT, whole (both windows). Under the hand it is the three cards whole, BUT THE FOUR BUTTONS UNDER THEM (Reroll, Hold, Banish, Skip) ARE STILL DIM in it and whole in the picture after: at the hand's moment `rest` the buttons' own lighting still runs. STATED from the strips; I did not read the page's code of that lighting. The door does what the ruling says (input opened); the page's word of rest is the screens app builder's to give in his two lines, and it can wait for the buttons too (QUESTION 1 of the mail).
+
+### (3) THE LAST RESORT, MEASURED (the stall Pause's switch off, so that the machine's own Pause does not cut the run; 2 runs a window)
+
+| window | most sheets in one picture | the sending pictures, ms | the picture of leaving | all sent after the hour | around the lord's standing | sent with the lord |
+|---|---|---|---|---|---|---|
+| computer window, run 1 | 1 | 246.6, 248.5, 231.6, 226.6 | 286.2 ms | 1,166.3 ms | 371.3 ms | 0 |
+| computer window, run 2 | 1 | 35.8, 487.5, 11.4, 227.6 | 528.7 ms | 1,098.4 ms | 398.4 ms | 0 |
+| upright phone, run 1 | 1 | 334.9, 401.7, 377.6, 330.2 | 395.6 ms | 1,517.1 ms | 389.0 ms | 0 |
+| upright phone, run 2 | 1 | 357.5, 403.5, 387.7, 368.5 | 386.9 ms | 1,602.9 ms | 382.9 ms | 0 |
+
+BEFORE (753d03b3, the section below: all in one picture at the warning's first step): 560 to 672 ms on the computer window, 760 to 779 ms on the upright phone. AFTER: the longest sending picture 248.5 and 487.5 ms on the computer window, 401.7 and 403.5 ms on the phone, the length of an ordinary picture of this machine or near it; every sheet stood 1.1 to 1.6 s after the hour, inside the warning's length (180 ticks), and nothing was left to send when the lord stood.
+
+### FOUND, not of the stages: THE GAME PAUSES ITSELF EARLY IN A RIDE ON THIS MACHINE
+
+In 5 of 16 runs of the probe with the stages on, and in 1 of 3 with the stages OFF, the game paused itself (the stall Pause; `selfPause` 0.55 to 0.73 s) at tick 3 to 62 of LA1.10, before the screen the probe waited for could stand; the run then stood under the Pause's menu. On 0f799e40 it was 4 of 12. On 753d03b3 with the first cut of this work (round T58's tree) it was 2 of 19 (counted from that measure's records, both on the upright phone). The counts are small; that it is more often on this head is NOT shown. It is this software machine's (its ordinary picture is near the stall line already); whether a device meets it is UNKNOWN. It is the kin of the pause found after the Treasure show (the lead's ruling of 2:35 AM, (4)); my reading, not measured: the first hand made ahead in a ride (the cost the lead named at 6:10 AM) lengthens an early picture over the stall line here.
+
+### SAID AS IT WAS
+
+- A lazy fetch of mine ran BESIDE the measure from 6:21 to about 6:32 AM, against my own rule: a loop that wrote out the proof files of the head was not stopped by my `pkill` and went on fetching blobs while tsc, pack --check, the build, the boot marks, bitmaps, lost-context and the first minutes of the list ran. None of those is a measure of time; all passed; the played check and every probe ran after it had ended.
+- The disk: that loop wrote out all 2,509 proof files of the head (assets-src 5.5 GB) and their blobs into .git; free fell from 9,892 MB to 5,136 MB. The written-out files are removed before the commit by my rule; the blobs stay (no gc, by the rule).
+
+### NOT RUN
+
+- `npm test` whole: my list above only. `npm run kit`: never mine.
+- The last resort with the stall Pause's switch ON on the merged tree (it ran on 753d03b3 only; noisy there by the machine's own Pauses). The iPad and the sideways phone in the probe (the played check rides all four windows; the probe rode the computer window and the upright phone).
+- No device, no hardware drawing: every length above is software drawing.
+- `node src/app/doorways/picture-memory.mjs` to write the TSV: not run, no packed file changed; the TSV is the head's.
+
+### Proof pictures (pipeline/art/proof/; the four older strips of df335070 stay beside them as the BEFORE)
+
+- `Dusk Knight - staged loading, sent at rest under a Level Up hand, computer window - 6784x592.png`
+- `Dusk Knight - staged loading, sent at rest under a Level Up hand, upright phone - 2162x812.png`
+- `Dusk Knight - staged loading, sent past the reveal of the Treasure show, computer window - 6784x592.png`
+- `Dusk Knight - staged loading, sent past the reveal of the Treasure show, upright phone - 2162x812.png`
+
 ## THE CURE OF TWO REDS ON THE HEAD ON TRIAL: THE STAGES' PROBE AND ITS DEV BUILD LEAVE src/ (agent/world-sheets-cure, ONE commit over 271d88f1ac4af04052634cacaabe3998104f5d39; the lead's order of 4:35 AM MT Dec 8; written 4:52 AM MT, clock read)
 
 **The fault was mine.** c08f1d57 (staged loading) laid a probe that times its own work, and the dev build beside it, under `src/world/sheets/dev/`. `tests/no-clock.test.ts` searches every file of `src/` for a clock of the machine; `tests/sim/cards/outside-rides.test.ts` walks every `dev` folder for a ride outside the player's way. Neither test was in the list I measured before the hand-in of 753d03b3 (my list names its folders; NOT the whole `npm test`, as that hand-in said). Both were red on the head on trial for that one reason.
