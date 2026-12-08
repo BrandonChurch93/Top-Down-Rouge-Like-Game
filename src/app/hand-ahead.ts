@@ -55,18 +55,21 @@ export function numbered(el: AheadElement): boolean {
  * card's own name and tags stay: the hand takes it as made when it deals that thing, and it carries the foot's
  * inked picture, whose texture the hand takes too. MEASURED with every sample hidden (the built page, Dec 8,
  * 2026): the first hand of the judged ride made 2 textures more on the upright phone (that foot and that
- * picture's), which the prober's line of 20 does not hold. (2) A CONTROL's own word stays though it hangs on a
- * number (`pressed`: a tool and its count): a tool's count at a ride's first hand is the count the ride began
- * with where none was spent or bought. (3) A word that hangs on no value stays (the title, a helper, a key).
+ * picture's), which the prober's line of 20 does not hold. (2) WHAT THE PAGE NAMES stays though it hangs on a
+ * number (`kept`, src/app/game.ts `handAhead`): a CONTROL's own word (a tool and its count: a tool's count at
+ * a ride's first hand is the count the ride began with where none was spent or bought) and a card's RANK
+ * WORDS (four in all to a rank's cap, so a hand that raises takes them as made. MEASURED without them, the
+ * worst-hand check, Dec 8, 2026: the evolve hand made 26 textures of 25 on the iPad). (3) A word that hangs
+ * on no value stays (the title, a helper, a key).
  * MEASURED with all kept (the computer's window, a probe of the card's own calls): of 75 textures of words
  * kept off the stage, 4.69 MB, the first hand drew 32 as made, 2.20 MB; 43, 2.49 MB, lay idle.
  * To undo: lay the file itself ahead (src/app/game.ts `handAhead`).
  */
-export function aheadFile<E extends AheadElement, F extends { elements: E[] }>(file: F, pressed: (el: E) => boolean): F {
+export function aheadFile<F extends { elements: AheadElement[] }>(file: F, kept: (el: F['elements'][number]) => boolean): F {
   const copy = structuredClone(file);
   const walk = (list: AheadElement[]): void => {
     for (const el of list) {
-      if (numbered(el) && !pressed(el as E)) el.hidden = true;
+      if (numbered(el) && !kept(el)) el.hidden = true;
       else if (el.children !== undefined) walk(el.children);
     }
   };

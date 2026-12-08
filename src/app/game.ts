@@ -71,7 +71,7 @@ import { stickDrawn, stickRest } from './stick-look';
 import { handShowFrame } from './hand-show';
 import { levelUpShow, levelUpShown } from './level-up-show';
 import type { LevelUpPart, LevelUpShowLayers } from './level-up-show';
-import { HAND_DEPTHS } from '../ui/hand-moment';
+import { HAND_DEPTHS, RANK_WORDS } from '../ui/hand-moment';
 import type { RunUiFacts } from '../ui/run-moments';
 import type { StickCircle } from './stick-look';
 import { TapWatch } from './inputs/tap';
@@ -1184,8 +1184,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Asked for where it is not held (src/app/forms.ts): made ahead at the picture after it has come.
     const file = forms.get(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, pct);
     if (file === null) return;
-    // Without its sample numbers (src/app/hand-ahead.ts `aheadFile`): a word that hangs on a number is made when the hand opens, with the hand's own.
-    const ahead = compose(aheadFile(file, takesPress), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
+    // Without its sample numbers (src/app/hand-ahead.ts `aheadFile`): a word that hangs on a number is made when the hand opens, with the hand's own;
+    // a control's own word and a card's rank words stay.
+    const ahead = compose(aheadFile(file, (el) => takesPress(el) || RANK_WORDS.test(el.name)), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
     // The widths' table was asked for and has not come: the words would be laid as they are not at the hand. Again at the next picture.
     if (widthsOwed() !== null) return;
     aheadRule.made(told);
