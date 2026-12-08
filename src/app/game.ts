@@ -48,6 +48,7 @@ import { PAD, PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
 import { LiftChoice } from './lift-choice';
 import { frameClock, onePicture } from './frame-clock';
+import { createHandAhead } from './hand-ahead';
 import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
 import { underCatch } from './ride-fault';
@@ -1131,28 +1132,30 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * land's first picture, which the plan's line leaves out)"; game-plan/BALANCE-feel.md l.412, a stall is a
    * frame's whole length). In a ride that is on, the hand's file as carried (its standard moment, bound to no
    * hand: the words of every hand, the titles, the tools, the keys, and its fading grounds) is laid ahead by
-   * the painter and drawn once (src/ui/paint.ts `ScreenPainter.ahead`), at the first picture drawn after the
-   * file has come and the window has stood for a picture; again when the window, the Text size or the face
-   * changes; and let go when no ride is on. What a hand's own cards say is made when the hand opens, as before.
+   * the painter and drawn once (src/ui/paint.ts `ScreenPainter.ahead`), at the picture the rule names
+   * (src/app/hand-ahead.ts: after the file has come and the window has stood for a picture; again when the
+   * window, the Text size or the face changes); and let go when no ride is on. What a hand's own cards say is made when the hand opens, as before.
    * PICKS (the plan names no moment for it but the row's "the land's first picture"): (1) the standard moment's
    * file stands for every moment of the hand (they share the words kept); (2) a window that is being dragged
    * makes nothing ahead until it has stood for one picture; (3) a screen opened with a fixed state (a door of
    * the review) and a ride that has ended make nothing ahead.
    */
-  let aheadFor: readonly [unknown, number, string] | null = null;
-  let aheadSaw: unknown = null;
+  const aheadRule = createHandAhead();
+  /**
+   * This picture took a frame from the ride's clock: the rules are stepped in it (said by the loop at each
+   * picture, by its `step` or its `idle`). A driven page has no clock: its steps are made by `advance`, between
+   * its pictures, and none of its pictures makes one; there this stays false.
+   */
+  let clocked = false;
   function handAhead(): void {
     const state = core.state();
-    if (state === null || state.run.end !== null || core.fixed()) {
-      if (aheadFor !== null) { aheadFor = null; painter.ahead(null); }
-      aheadSaw = null;
-      return;
-    }
     const lay = core.layout();
     const pct = textPct();
-    const face = kit.face();
-    if (aheadFor !== null && aheadFor[0] === lay && aheadFor[1] === pct && aheadFor[2] === face) return;
-    if (aheadSaw !== lay) { aheadSaw = lay; return; }
+    // What the picture about to be shown is, told to the rule (src/app/hand-ahead.ts): it says what is done.
+    const told = { ride: state !== null && state.run.end === null && !core.fixed(), lay, pct, face: kit.face(), clocked, hand: core.screen().id === HAND_SCREEN };
+    const deed = aheadRule.next(told);
+    if (deed === 'drop') { painter.ahead(null); return; }
+    if (deed !== 'make') return;
     if (!hasLayout(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, pct)) return;
     // Asked for where it is not held (src/app/forms.ts): made ahead at the picture after it has come.
     const file = forms.get(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, pct);
@@ -1160,7 +1163,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const ahead = compose(file, lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
     // The widths' table was asked for and has not come: the words would be laid as they are not at the hand. Again at the next picture.
     if (widthsOwed() !== null) return;
-    aheadFor = [lay, pct, face];
+    aheadRule.made(told);
     painter.ahead(ahead, () => stage!.renderer.render(root));
   }
 
@@ -1735,8 +1738,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !formsOwed && !core.holding(), {
         // The controller is read once per step; the accumulator says how many steps this picture runs.
         // (The finger's rest on the open hand is told by the clock before the steps: `core.handRested`.)
-        step: (frameS) => { steerAll(); tellHandFocus(); tellRest(t); return core.frame(frameS); },
-        idle: pollPad,
+        step: (frameS) => { clocked = true; steerAll(); tellHandFocus(); tellRest(t); return core.frame(frameS); },
+        idle: () => { clocked = false; pollPad(); },
         paint,
         wait: () => { if (stage) finish(stage); },
       });
