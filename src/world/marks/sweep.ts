@@ -24,8 +24,20 @@
 // about the apex across the card's angle, and SLIDES out to the painted far side, at ONE speed measured at
 // the card's reach: each slide takes the share `under` of the whole way `2 under + (the card's angle) r`
 // (V1: about a fifteenth of the tell each). PICK (no line says how an edge crosses a strip beside the angle).
-// While it slides it is the chord of the painted outline beside the side; while it turns it runs from the
+// While it slides it is the chord of the painted outline beside the side; while it turns it runs through the
 // apex out to under the rim's pale line.
+// THE EDGE'S INNER END (MARKS 175, Dec 8, 2026). THE FAULT: on a cone with no hole the line ended SQUARE IN THE
+// OPEN, a free end of a pale line in its dark surround inside the fan, short of the rim: at the apex while it
+// turned, and while it slid on the back line of the fan's middle. PICK (mine, mailed 2:08 PM MT; the lead's
+// word of 3:12 PM MT: "GO ON as you wrote ... my ruling on the pick itself comes with that look"; no line of
+// the plan says where the bright edge ends, and GAME-PLAN-settings.md l.137 has every pale line "inside the
+// two edge lines"): the edge is the WHOLE CHORD of the painted fan along its line. Its inner end is carried
+// back along the line to under the rim's pale line, as its far end lies: at the round corner about the apex;
+// and on a fan wider than a quarter turn, where the line carried back leaves the fan beside a side (the first
+// and the last part of the turn, and the slide beside it), at that side's painted line (`carried`, below).
+// The line's place, its direction, its far end and the fill are not touched: the part carried back lies over
+// the round apex and the strips as they stand, filled or not. A cone with a hole is not touched: its inner
+// end lay under the hole's own pale line. To undo: `carried` and its two calls in sweepFront.
 //
 // WHAT IT LAYS, in that order, after the cone's wash and before its two edges:
 //   THE FILL (where asked): the core's colour at the core's whole strength, once on every place the edge
@@ -207,6 +219,25 @@ function strip(core: Lay, x: number, y: number, r: number, hole: number, half: n
   if (back > NOTHING) core('sector', x, y, under, under, s.line + way * (HALF + back), back, 0);
 }
 
+/**
+ * How far behind the apex a line leaves the painted fan of a cone with no hole: where it stands `under`
+ * outside the card, under the middle of the rim's pale line (the head of this file, THE EDGE'S INNER END).
+ * The line stands `off` outside one side and beside it (0: it runs through the apex) and makes the angle
+ * `to` with the OTHER side, the one it nears behind the apex. Where that side lies no more than a quarter turn
+ * from the line, or the line reaches the round corner about the apex first: at that corner. Else at the other
+ * side's painted line, `under` outside it; and on a fan so near a half turn that the line runs beside that
+ * side past its whole reach, at the round corner of its far end.
+ */
+function carried(r: number, under: number, off: number, to: number): number {
+  const round = Math.sqrt(Math.max(0, under * under - off * off));
+  const c = Math.cos(to);
+  const s = Math.sin(to);
+  if (!(c < 0) || round * -c <= off * s) return round;
+  const beside = s > NOTHING ? (under + off * c) / s : Infinity;
+  if (-beside * c - off * s <= r) return beside;
+  return -r * c + Math.sqrt(Math.max(0, under * under - (off + r * s) * (off + r * s)));
+}
+
 /** The hole of a cone as the sweep reads it: the card's where it stays open under the paint (shapes.ts, wedgeBuild), else none. */
 function holeOf(card: Extract<Card, { kind: 'wedge' }>, under: number): number {
   return card.hole - under > NOTHING && card.hole < card.r ? card.hole : 0;
@@ -307,12 +338,13 @@ export function sweepFront(card: Extract<Card, { kind: 'wedge' }>, p: number, co
     if (!(strength > NOTHING)) return true;
     if (strength < 1 - NOTHING) ({ dark: edgeDark, pale: edgePale } = faded(strength));
   }
-  // The edge: beside a side, the chord of the painted outline there; turning, from the apex (or from under
-  // the hole's own pale line) to under the rim.
+  // The edge: beside a side, the chord of the painted outline there; turning, from under the rim's pale line
+  // behind the apex (or from under the hole's own pale line) to under the rim (THE EDGE'S INNER END, the head
+  // of this file).
   const hole = holeOf(card, under);
   let side: Side;
   let off = 0;
-  let near = hole > 0 ? hole - under : 0;
+  let near = hole > 0 ? hole - under : -carried(r, under, 0, Math.max(st.span, 2 * half - st.span));
   let far = r + under;
   if (st.lam > 0 || st.mu > 0) {
     const way = st.lam > 0 ? -ask.turn : ask.turn;
@@ -320,7 +352,7 @@ export function sweepFront(card: Extract<Card, { kind: 'wedge' }>, p: number, co
     side = sideOf(line, line + way * HALF);
     off = st.lam > 0 ? st.lam : st.mu;
     const round = Math.sqrt(Math.max(0, under * under - off * off));
-    near = hole > 0 ? hole - round : -Math.min(round, half < HALF ? off / Math.tan(half) : 0);
+    near = hole > 0 ? hole - round : -carried(r, under, off, 2 * half);
     far = r + round;
   } else {
     const head = dir - ask.turn * half + ask.turn * st.span;
