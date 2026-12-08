@@ -112,3 +112,115 @@ export function wingOffer(book: FrameBook, settings: SettingsOf, riderBodyL: num
     }
   };
 }
+
+// THE LIGHT BEGUN AT THE WING AND THINNING OUTWARD, ONE OFFER FOR A SHEET: NOTHING OF IT IN THE GAME (the lead's
+// rulings of Dec 7, 2026, 5:29 AM MT, (b): "ONE sheet first of the light begun at the wing and thinning outward,
+// by paint alone, at the gallop and standing, both ways, palest and darkest floor, computer and upright phone at
+// true size; nothing built before I have looked", and 9:17 AM MT: "the ONE offer no longer than the horse goes
+// into the sheet ruled 5:29 AM (b), marked as your pick ... say in the sheet ... whether the light should wait
+// for the wing or the wing should open sooner; the hit itself stays on the sweeps tick"). The game's painter
+// (mutations.ts, wingsOf) is not touched; the dev page names this one for the look where a still's job asks.
+//
+// WHAT IT READS: the box the scene lists for the sweep (x, y its middle, x2, y2 the middle of its far short
+// side; his place is its near end), the share `t` of the listing's life gone (the life ends on the step his wing
+// begins to close), the way he faces, and BY NAME from the pack's book the knight painter's own frames: where
+// his spread wing is drawn about his place (`wingFrame`: its middle is THE ROOT) and how long his horse is drawn
+// (`horseFrame`: its width is THE MOST a feather of light reaches from the root). No number of the game is
+// typed. A feather is the steel line's streak (the part fx-pulse: a bundle of strokes that comes to a point at
+// one end) in the holy line's gold, its BROAD end on the root and its point outward: so the light is strongest
+// at the wing and thins to nothing outward, by the piece's own shape and by the feathers lying over each other
+// at the root. A fan of them to each side of his way, swept toward his rear as a wing is.
+// THE BEAT, MY PICK (the sheet says it): the light OPENS WITH THE WING. On the sweep's tick (the hit) it stands
+// short at the root; it is whole on the step his wing is spread (`openShare` of the life, read from his rig's
+// beat by the page); from there it thins evenly to nothing on the closing step, as the built light does.
+export const WING_ROOTED = {
+  /** The knight painter's frames the root and the reach are read from, by name. */
+  wingFrame: 'mount-destrier/wing-spread-horse-gallop-1',
+  horseFrame: 'mount-destrier/horse-gallop-1',
+  /**
+   * The longest feather's line as a share of the horse's drawn length: no longer than the horse (the ruling of 9:17 AM). PICK: under 1, since a plume's
+   * paint runs a little past its point and the standing wing is drawn a little off the gallop's (MEASURED on the stills of the first run at 1: the light
+   * seen up to 116 px from the middle of the drawn wing against the horse's 108.6 px on the computer); the sheet's script measures it anew on every still.
+   */
+  reach: 0.92,
+  /** The fan's middle is swept this far toward his rear from straight across his way, in degrees. */
+  sweep: 24,
+  /** Each feather: its turn from the fan's middle in degrees (toward the rear first) and its length as a share of the longest. UNLIKE lengths, as the pinions of the earlier offer. */
+  turn: [34, 17, 0, -17, -32],
+  long: [0.58, 0.84, 1, 0.78, 0.5],
+  /** A feather's height at its broad end, as a share of the piece's own height by its length. */
+  thick: 1.15,
+  /** On the sweep's tick the feathers are this share of their length and the fan this share of its spread. */
+  foldLong: 0.42, foldTurn: 0.5,
+  /** Under each feather a broad faint one (`softWide` of its height at `softShare` of its strength); the feather itself at `coreShare`. */
+  softWide: 1.9, softShare: 0.2, coreShare: 0.45,
+  /** Paint and added light under `flashing` on. */
+  body: 0.34, glow: 0.5,
+  /**
+   * THE BODY OF A WING OF LIGHT: under the feathers a few plumes, each the Greatsword's cut (the piece the game's own
+   * wings are laid from, mutations.ts wingsOf; its middle key) laid as ONE picture, its soft broad end on the root
+   * and its point outward. `plumeFrom`, `plumeTo`: the broad end's middle and the point as shares of the frame,
+   * PICKS set on the frame's own picture near the two ends of its paint's long line (assets-src/fx-flare/wing_rooted_sheet.py, `plume`, reads that
+   * line anew from the game's pack and says how far the two picks lie from it). `plumeTurn`, `plumeLong`:
+   * as `turn` and `long`. `plumeBody`, `plumeGlow`: paint and added light.
+   */
+  plume: 'fx-greatsword/cut-110-2',
+  plumeFrom: [0.378, 0.083], plumeTo: [0.785, 0.961],
+  plumeTurn: [24, -2, -26], plumeLong: [0.8, 1, 0.66],
+  plumeBody: 0.3, plumeGlow: 0.42,
+} as const;
+
+/** `facing`: the way he faces (1 right, -1 left). `t`: the share of the listing's life gone. `openShare`: the share of that life at which his wing is spread. `paintAlone`: the paint's share where the added light is not laid. */
+export function wingRooted(book: FrameBook, settings: SettingsOf): (item: WorldItem, sink: WorldSink, facing: number, t: number, openShare: number, paintAlone: number) => { rootX: number; rootY: number; reach: number } | null {
+  return (item, sink, facing, t, openShare, paintAlone) => {
+    if (item.shape !== 'box' || !(t >= 0) || t >= 1) return null;
+    const W = WING_ROOTED;
+    const f = book(`${PULSE_PART}/streak`), wing = book(W.wingFrame), horse = book(W.horseFrame);
+    if (!f || !(f.wL > 0) || !wing || !horse) return null;
+    const hx = item.x2 - item.x, hy = item.y2 - item.y;
+    const halfLong = Math.hypot(hx, hy);
+    if (!(halfLong > 0)) return null;
+    const ux = hx / halfLong, uy = hy / halfLong;
+    const fx = facing >= 0 ? 1 : -1;
+    // his place: the box's near end. The root: the middle of his spread wing as its frame is drawn about his place (a picture stands up from his place: y up the window)
+    const px = item.x - hx, py = item.y - hy;
+    const rootX = px + fx * (0.5 - wing.ax) * wing.wL, rootY = py + (0.5 - wing.ay) * wing.hL;
+    const reach = horse.wL * W.reach;
+    const open = openShare > 0 ? clamp01(t / openShare) : 1;
+    const ease = 1 - (1 - open) * (1 - open);
+    const left = t <= openShare ? 1 : clamp01(1 - (t - openShare) / (1 - openShare));
+    const alpha = left * Math.min(1, settings(sink).brightness);
+    if (alpha <= 0) return null;
+    const light = flareLaid(sink);
+    // toward his rear, on the ground: against the way he faces
+    const rearX = -fx, rearY = 0;
+    const lay = (len: number, high: number, way: number, share: number): void => {
+      // the piece comes to its point at its left end and is anchored at its right end: the broad end on the root, the point outward
+      sink.picture(`${PULSE_PART}/streak`, rootX, rootY, len, high, way + Math.PI, WINGS.tint, alpha * share * (light ? W.body : paintAlone), 1, f.ay, false);
+      if (light) sink.picture(`${PULSE_PART}/streak`, rootX, rootY, len, high, way + Math.PI, WINGS.tint, alpha * share * W.glow, 1, f.ay, true);
+    };
+    // the box's way turned toward his rear by `turn`
+    const wayOf = (turn: number): number => Math.atan2(uy * Math.cos(turn) + rearY * Math.sin(turn), ux * Math.cos(turn) + rearX * Math.sin(turn));
+    const unfold = W.foldLong + (1 - W.foldLong) * ease, spread = W.foldTurn + (1 - W.foldTurn) * ease;
+    const plume = book(W.plume);
+    if (plume && plume.wL > 0 && plume.hL > 0) {
+      // the piece's own long line, from its broad end to its point, in the frame's own L
+      const vx = (W.plumeTo[0] - W.plumeFrom[0]) * plume.wL, vy = (W.plumeTo[1] - W.plumeFrom[1]) * plume.hL;
+      const nat = Math.hypot(vx, vy), own = Math.atan2(vy, vx);
+      for (let i = 0; i < W.plumeTurn.length; i++) {
+        const way = wayOf((W.sweep + (W.plumeTurn[i] ?? 0) * spread) * DEG);
+        const k = (reach * (W.plumeLong[i] ?? 1) * unfold) / nat;
+        sink.picture(W.plume, rootX, rootY, plume.wL * k, plume.hL * k, way - own, WINGS.tint, alpha * (light ? W.plumeBody : paintAlone), W.plumeFrom[0], W.plumeFrom[1], false);
+        if (light) sink.picture(W.plume, rootX, rootY, plume.wL * k, plume.hL * k, way - own, WINGS.tint, alpha * W.plumeGlow, W.plumeFrom[0], W.plumeFrom[1], true);
+      }
+    }
+    for (let i = 0; i < W.turn.length; i++) {
+      const way = wayOf((W.sweep + (W.turn[i] ?? 0) * spread) * DEG);
+      const len = reach * (W.long[i] ?? 1) * unfold;
+      const high = f.hL * (len / f.wL) * W.thick;
+      lay(len, high * W.softWide, way, W.softShare);
+      lay(len, high, way, W.coreShare);
+    }
+    return { rootX, rootY, reach };
+  };
+}

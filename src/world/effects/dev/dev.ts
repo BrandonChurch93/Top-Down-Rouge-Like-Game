@@ -48,7 +48,8 @@ import { flareLaid } from '../flare';
 import { installRider } from '../../rider/index';
 import { sparkTrial } from './sparks';
 import type { SparkFoe, SparkWords } from './sparks';
-import { wingOffer } from './wings';
+import { WING_ROOTED as WING_ROOTED_FRAMES, wingOffer, wingRooted } from './wings';
+import riderRigOfWing from '../../rider/rig.json';
 import { REDUCE_MOTION, RING_LOOKS } from '../rings';
 import { PENNANT as PENNANT_WORDS, RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS, rallyPennant } from '../status';
 import { STRIKE, SWING_KIND } from '../swing';
@@ -835,6 +836,8 @@ type WingWords = { dx: number; dy: number; hx: number; hy: number; w: number; fa
 const wingTwins = new Map<number, WingWords>();
 let wingWay: { paint: number; light: number; shape: 'game' | 'offer'; paintAlone: number } = { paint: 1, light: 1, shape: 'game', paintAlone: 1 };
 const wingOfferPainter = wingOffer(frameInfo, effects, settingNumber('rider_body_radius_L'));
+/** What the sheet's offer of the light begun at the wing last laid (dev/wings.ts, wingRooted; `wingsRooted` below): its root on the ground in L and its longest feather. */
+let wingRootedSaid: { x: number; y: number; reach: number } | null = null;
 /** A sink that lays the paint and the added light each at a share of what its painter lays. */
 function wingSink(sink: WorldSink, paint: number, light: number): WorldSink {
   if (paint === 1 && light === 1) return sink;
@@ -3327,6 +3330,28 @@ const effectsDev = {
     });
     const f = wayForward(need().state);
     return { way, at, spread, out, keptSteps: ticksOf(SHAPE_KEPT_S), second: WING_LAST.second, wayForward: { x: f.x, y: f.y } };
+  },
+  /**
+   * THE LIGHT BEGUN AT THE WING, ONE OFFER OF A SHEET (dev/wings.ts, wingRooted), nothing of it in the game: from here on the look of the Holy line's sweep is
+   * painted by the offer in the place of the game's own painter, on the very item the SCENE lists (its box, its `t`). The way he faces is read from the state
+   * (the item of a box says none: a build would ask it of the scene). `openShare`: the share of the listing's life at which his wing is spread, read from the
+   * knight painter's rig (`wing.beat`: the first part's share of the first two, the listing ending where the third begins). Answers what it holds and reads.
+   */
+  wingsRooted(): { openShare: number; wingFrame: string; horseFrame: string; root: { x: number; y: number } | null; reachL: number | null; facing: number } {
+    const beat = (riderRigOfWing as unknown as { wing: { beat: [string, number][] } }).wing.beat;
+    const openShare = (beat[0]?.[1] ?? 0) / Math.max(1e-9, (beat[0]?.[1] ?? 0) + (beat[1]?.[1] ?? 0));
+    const rooted = wingRooted(frameInfo, effects);
+    register('shape', MUTATION_HOLY, ANY, (item, sink) => {
+      const said = rooted(item, sink, need().state.rider.facing, item.t, openShare, 1);
+      if (said) wingRootedSaid = { x: said.rootX, y: said.rootY, reach: said.reach };
+    });
+    return { openShare, wingFrame: WING_ROOTED_FRAMES.wingFrame, horseFrame: WING_ROOTED_FRAMES.horseFrame, root: null, reachL: null, facing: need().state.rider.facing };
+  },
+  /** What the offer of `wingsRooted` last laid: its root in px of the drawn window and in L from his place, and the longest feather in L and px; or null. */
+  wingsRootedSeen(): { px: number; py: number; dxL: number; dyL: number; reachL: number; reachPx: number; facing: number } | null {
+    if (!wingRootedSaid) return null;
+    const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
+    return { px: width / 2 + (wingRootedSaid.x - v.x) * k, py: height / 2 + (wingRootedSaid.y - v.y) * k, dxL: wingRootedSaid.x - st.rider.pos.x, dyL: wingRootedSaid.y - st.rider.pos.y, reachL: wingRootedSaid.reach, reachPx: wingRootedSaid.reach * k, facing: st.rider.facing };
   },
   /**
    * THE KNIGHT'S WING PLAYING ITS BEAT, FOR A SCRATCH FILM ALONE (the lead's order of Dec 7, 2026, 3:45 AM MT), nothing of it in the game: the rider's
