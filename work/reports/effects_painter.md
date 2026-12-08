@@ -1,5 +1,47 @@
 # effects_painter: report (newest on top)
 
+## Dec 7, 2026, 9:29 PM MT: A HAND-IN: THE OGRE'S AND THE HOOF'S SHEET DRAFTS OFF MY DEV PAGE, AND THE NOTE AT WINGS MENDED (ONE commit over 4fe90fa9; row 1 of my mail of 9:20 PM); and that mail of my open rows written here
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE TREE SAID BACK: branch `agent/world-effects-dev-tidy`, ONE commit over 4fe90fa9409eb4e1a6cdd7b7bbc81e88fec7427d (the recipes' hand-in, itself one commit over the round's 1e9f8e59). Main is not merged in (a handed sha is not merged into). `src/data/MANIFEST.json` NOT moved. No stored ride moves (no line of the game's drawing moves; no ride stored by me).
+
+WHAT IT HOLDS, a line a thing:
+- GONE: `src/world/effects/dev/ogre.ts` (the Ogre's draft painter: the offers A, B, C, R, S, T, W) and `src/world/effects/dev/hoof.ts` (the hoof's draft painter: the offers P, O, Q, R, U, K, F, H and the stand-in B). Nothing of the game read either (MEASURED: `rg` over src/, tests/: the two were read by dev.ts and by each other alone; the hoof's P and R were laid by the Ogre's painter, which is why the two go together).
+- `src/world/effects/dev/dev.ts`: the page's ways that laid them are gone (`withOgreDust`, `ogreDustAs`, `ogreStepHere`, the left-out body of a film's measure, `withHoofDust`, `hoofDustAs`); the copy of the state the scene draws is now `withShuffleStand(withWingLast(withTellAhead(withReachTwins(state))))`. KEPT: the steps and the strides the page hears (`stepsLog`, `stridesLog`: a look's way to its ticks), the game's own rings read back (`shuffleDustSaid`, `shuffleDustTwin`), and the stand-in step that lays THE GAME'S painter on another floor (`withShuffleStand`, `shuffleStandHere`). A note at each place says where the drafts went.
+- `src/world/effects/dev/still.mjs`: the doors `--ogre <ticks>`, `--ogrefilm`, `--hoof <ticks>`, `--hooffilm` are gone; `--ogre scan:`, `--hoof scan:`, `--dustride`, `--duststand` stay.
+- `src/world/effects/mutations.ts`, the comment at `WINGS` alone: it said the upper wing lies over the knight; the scene lists the sweep under every body in both of its listings (src/scenes/level/kinds.ts, WING_LOOK, PICKS (d) and (e)). The paint's share (`body`) is NOT touched: it stands as built, by no ruling since.
+- `assets-src/fx-ogre/proof/dev-tidy-measures.json`: the measure below.
+
+WHY BOTH, said plainly: my mail of 9:20 PM named the Ogre's drafts alone. The hoof's draft painter stood on the Ogre's (its ways P and R), so the Ogre's file could not go while the hoof's stood. The hoof's offers are closed as the Ogre's are: the kick is built (the lead's ruling of 11:53 AM), the scene hands its item, and my look of 4:11 PM shows the game drawing it through that item. MY PICK: both; to undo, `git revert` of this one commit.
+
+THE LAST TREE THE OLD SCRIPTS RUN ON (the sheets and films stay as proof; no sheet is made again):
+- 4fe90fa9 (and every tree of mine before it that holds the door): `assets-src/fx-ogre/ogre_dust_sheet.py`, `ogre_dust_strength_sheet.py`, `ogre_dust_warm_sheet.py` (`--ogre <ticks>`), `ogre_dust_film.py` (`--ogrefilm`); `assets-src/fx-hoof/hoof_dust_sheet.py`, `kick_sheet.py` (`--hoof <ticks>`), `hoof_dust_film.py`, `kick_film.py`, `kick_built_film.py`, `kick_scene_look.py` (`--hooffilm`).
+- 973924e6 (the scratch join, never a hand-in): `assets-src/fx-ogre/trip_offers.py` and the two sheets of 8:57 PM (its tools `shuffleOfferShot`, `--dustoffers` live on that branch alone and were never in a handed tree).
+- STILL RUN ON THIS TREE: `assets-src/fx-ogre/shuffle_dust_game_sheet.py` (`--dustride`, `--duststand`).
+
+MEASURED on this tree alone (9:24 to 9:25 PM MT; nothing beside a still job):
+- `npx tsc --noEmit -p .`: exit 0 (unused names are an error in this tree's settings, so nothing the drafts alone read is left behind).
+- my list (`tests/world/effects`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`, the three crank tests of `tests/world/bodies/big/`): 49 files, 794 passed / 0 failed / 0 skipped, 5 expected failures (the same five as before: two wait on Brandon's pick under field_zoom_start, two on the scene, one is a control). The whole `npm test` NOT run, by the rule.
+- `node tools/build.mjs`: exit 0; `dist` removed after.
+- `node --check src/world/effects/dev/still.mjs`: exit 0.
+- THE PAGE DRAWS WHAT IT DREW (the one line of the page that every picture passes through moved, so it is measured on the DRAWN px): the kept doors run on 4fe90fa9 and on this tree, the computer's window 1920x1080, seed 20261202: `--level 1.5 --duststand 13080 --dustoff -2.6,0.6 --dustages 4,10 --hoof scan:13700` and `--level 1.3 --dustride 15380:60 --dustages 4,10 --ogre scan:15400`. The 6 stills are equal pixel for pixel between the two trees (0 px differ on each), and the 4 fact files are equal (36 strides and 5 Keg Lob rings to tick 13700; 3 shuffle steps to tick 15400, the Ogre standing from tick 12780). On this tree each `game` still differs from its twin, so the dust is laid: the stand-in step 2,080 px (4 ticks old) and 2,070 px (10 ticks old), the game's own ring at tick 15438 1,930 px. The upright phone NOT run (the code of the page is the same for every window). Stills removed after; the numbers are in the proof file.
+
+NOT DONE: no sheet (none is owed: nothing drawn moved). The two expected failures that wait on the scene and the two that wait on Brandon stand.
+TAKES: 37 in all, none new.
+DISK: 2,031 MB free at 9:29 PM MT.
+
+MY MAIL OF 9:20 PM MT, THE ROWS STILL OPEN (the lead's order of 9:13 PM: "one mail with your rows still open, a pick each and a forecast; begin the first of them unless I say no"), as sent:
+- ROW 1: this hand-in (forecast was 10:20 PM).
+- ROW 2, waits on the scene builder's 6014d002 landing: my dev page's kegs in the air get the shadow as a second item. Forecast: 40 minutes from the landing.
+- ROW 3, waits on the paler wing's cut being in: ONE sheet of the light begun at the wing and thinning outward, by paint alone, with my one offer no longer than the horse and my word on whether the light waits for the wing (rulings of 5:29 AM and 9:17 AM). Forecast: 2 hours from the cut.
+- ROW 4, waits on the lead's look at the two gallop films of 12:05 AM: the small sparks; my pick NOT wired.
+- ROW 5, waits on the lead's look at the Greatsword's film; the RIM stays the working value until Brandon has seen it move.
+- ROW 6, waits on the scene: the standing Great Barrel on a tick of the tell (`tests/world/effects/great-order.test.ts` l.92) and the Camp Looter's stray coin (`strays-order.test.ts` l.82).
+- ROW 7, waits on Brandon: a start under field_zoom_start (`hatchets.test.ts` l.198, `glaive.test.ts` l.183).
+- SEEN FOR THE LEDGER (work/OWED.md on main d84a114e is rev 165 of 1:25 AM; I have NOT rechecked its 22 rows under my name one by one): O1465 (the Gargoyle's falling block in the air) and O1466 (the crack on the fallen block) are painted by the floors' painter in this tree (`src/world/floors/raised.ts`: `paintRaisedFalling`; the cracked picture from the item's `lanedAt`). My pick: closed on me. I have pictured neither: that the two read well in the game is UNKNOWN to me.
+- PHASE 3, not begun, as ruled: the glaive's arc; the chips stay flat; the evolved forms.
+
 ## Dec 7, 2026, 9:17 PM MT: A HAND-IN: THE RECIPES' LINE 5 MENDED IN 15 FILES, ONE sha over the round's sha 1e9f8e59 (the lead's rulings of 8:06 PM (3) and 9:13 PM); and the rulings of 9:13 PM written down
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
