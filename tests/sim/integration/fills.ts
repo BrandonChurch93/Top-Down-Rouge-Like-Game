@@ -145,6 +145,7 @@ export function fillFaults(events: readonly SimEvent[], state: State, worldTick:
   const barriers = state.field.barriers ?? [];
   if (barriers.length > 0) {
     bump(facts.written, 'field.barriers');
+    if (barriers.some((barrier) => barrier.until === Number.MAX_SAFE_INTEGER)) bump(facts.written, NO_END_FACT);
     const ids = new Set<number>();
     for (const barrier of barriers) {
       if (barrier.class !== 'barrier') faults.push(`the barrier ${barrier.id} is of the class ${String(barrier.class)}`);
