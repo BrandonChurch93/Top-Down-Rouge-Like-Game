@@ -16,7 +16,7 @@ import { createStage, finish } from '../../../core/renderer';
 import { kitCardDurationS, kitCardNumber, levels, settingNumber } from '../../../data/index';
 import type { State } from '../../../sim/contract/index';
 import { createLevelScene } from '../../../scenes/level/index';
-import { install } from '../../index';
+import { enter, install } from '../../index';
 import { packState, sweepHead, sweepLine } from './pack-state';
 import type { Asked } from './pack-state';
 import type { CapName } from './pack-places';
@@ -102,7 +102,7 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
   // The five status marks by hand (dev/status-hand.ts): asked of the lay `status` alone.
-  statusOver(asked.lay === 'status' ? state : null, asked.statusWay === 'shaded' ? 'shaded' : 'built');
+  statusOver(asked.lay === 'status' ? state : null, asked.statusWay === 'shaded' ? 'shaded' : asked.statusWay === 'picture' ? 'picture' : 'built');
   // The snag's fade by hand (dev/snag-hand.ts): asked of the lay `snag` alone, with `fade`.
   // `wired`: nothing is handed; the scene lists the fade itself (below, after the state was shown).
   const snagWired = asked.lay === 'snag' && asked.wired === true && asked.fade !== undefined;
@@ -161,6 +161,9 @@ const calls = { draws: 0, indices: 0 };
   const dai = g.drawArraysInstanced.bind(g);
   g.drawArraysInstanced = (m, f, c, n) => { calls.draws++; calls.indices += c * n; dai(m, f, c, n); };
 }
+
+/** Where the status marks' cut lies, as the page's server gives it: the folder and the list's name. */
+const STATUS_CUT = { base: '/assets-src/marks/', pack: 'status' } as const;
 
 const packDev = {
   width, height, shared, land,
@@ -234,6 +237,13 @@ const packDev = {
   sparksHanded,
   /** How many rows of status marks, and how many marks, the page laid since it began (dev/status-hand.ts). */
   statusHanded,
+  /**
+   * THE HAND-SET DOOR OF THE STATUS MARKS' PICTURES (the lead's ruling of Dec 7, 2026, 7:07 PM MT: "you draw
+   * B on your dev page by a hand-set door"): the cut's own list (assets-src/marks/status/pack.json, made by
+   * dev/status-cut.mjs) entered through the world's own loader and register, as a pack of the game is, from
+   * the source folder and not from /assets/. No pack of the game holds the five. True once its frames stand.
+   */
+  statusCut: (): Promise<boolean> => enter(STATUS_CUT.pack, STATUS_CUT.base),
   /** Of the lay `status` (dev/status-lay.ts): each body's words, in the lay's order; the mark's size in L by the data's names with no floor of the screen, and the row's gap as a share of it. */
   statusLay(): { bodies: { shown: readonly string[]; kind: string }[]; sizeL: number; gap: number } {
     return { bodies: STATUS_LAY.bodies.map((b) => ({ shown: b.shown, kind: 'elite' in b && b.elite ? 'elite' : 'boar' in b && b.boar ? 'boar' : 'hound' })), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap };

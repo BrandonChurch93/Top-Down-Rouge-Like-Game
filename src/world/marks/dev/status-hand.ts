@@ -27,10 +27,11 @@ import { STATUS_MARK, layStatusRow, statusMarkSizeL, statusRowFoot, statusRowOf 
 import { layShadedRow } from './status-shaded';
 
 let state: State | null = null;
-/** The way the rows are laid: as built (status.ts), or the offer with a shade and a light (dev/status-shaded.ts), asked by name. */
-export type StatusWay = 'built' | 'shaded';
+/** The way the rows are laid: as built by code (status.ts, the look A), the offer with a shade and a light (dev/status-shaded.ts, dropped by the lead on Dec 7, 2026, 7:03 PM MT), or from the pictures (the look B), asked by name. */
+export type StatusWay = 'built' | 'shaded' | 'picture';
 let way: StatusWay = 'built';
-const layRow = (sink: WorldSink, shown: readonly string[], x: number, foot: number, size: number): number => (way === 'shaded' ? layShadedRow(sink, shown, x, foot, size) : layStatusRow(sink, shown, x, foot, size));
+/** `picture`: the row from the pictures (status.ts, layStatusRow with its word), where the page entered the cut (pack.ts, statusCut). */
+const layRow = (sink: WorldSink, shown: readonly string[], x: number, foot: number, size: number): number => (way === 'shaded' ? layShadedRow(sink, shown, x, foot, size) : layStatusRow(sink, shown, x, foot, size, 1, way === 'picture'));
 let rows = 0;
 let marks = 0;
 const about = new Map<WorldPainter, WorldPainter>();

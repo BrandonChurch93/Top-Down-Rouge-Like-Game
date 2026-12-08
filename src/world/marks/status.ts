@@ -19,11 +19,20 @@
 // outline all round, one flat tone of the element within and one lighter touch. Its colours are read off
 // ST1 (PICKS, each named below): the outline, the middle tone and the light of each mark.
 //
+// THE PICTURES (the look B; the lead's ruling of Dec 7, 2026, 7:03 PM MT: "the look of B is the aim ... A
+// stands as working marks until B is built and looked at"; his order: "Your own module draws them from the
+// pictures where it draws A today; A stays in the code until B is taken"): the five cut by a script from
+// those two sheets (dev/status-cut.mjs; assets-src/marks/status/), each a frame of the register by its
+// name. `layStatusPicture` lays a mark's picture fitted into the painted box of the mark by code, so a row
+// keeps the room the code's marks leave; where the register holds no such frame it lays the mark by code.
+// DEV ALONE: no pack of the game holds the five, and the row is laid by code unless it is asked otherwise.
+//
 // A mark is a list of unit parts in a box one long and one high about its middle (x to the right, y down),
 // laid at any place and size: a function of its look alone. No clock, no random number, no memory but the
 // five lists, which are worked once.
 import type { WorldShape, WorldSink } from '../../contracts/world';
 import { proseNumber, settingNumber } from '../../data/index';
+import { frameInfo } from '../index';
 
 /** The five, in the order the rules show them (src/sim/contract/types.ts, SHOWN_STATUSES), which is the row's. */
 export const STATUS_MARK_LOOKS = ['bleed', 'burn', 'chill', 'rot', 'shock'] as const;
@@ -235,6 +244,98 @@ export function layStatusMark(sink: Pick<WorldSink, 'add'>, look: string, x: num
 }
 
 /**
+ * THE PICTURES' NAMES: the part the five frames lie in, a frame a look (`<part>/<look>`). A PICK of this
+ * file until the sheets' builder packs them "in the pack he picks" (the lead's ruling of Dec 7, 2026,
+ * 7:03 PM MT): his part's name is written here then, and nowhere else.
+ */
+export const STATUS_PICTURE = { part: 'status-mark' } as const;
+
+/** The name of a look's frame in the register. */
+export const statusFrame = (look: string): string => `${STATUS_PICTURE.part}/${look}`;
+
+/** A box in shares of a mark's size about its middle (x to the right, y down). */
+export interface StatusBox { readonly x0: number; readonly y0: number; readonly x1: number; readonly y1: number }
+
+/** The corners of the unit shapes with straight sides, as the scene draws them (a disc has none). */
+const CORNERS: Partial<Record<WorldShape, readonly (readonly [number, number])[]>> = {
+  box: [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]],
+  tri: [[0.5, 0], [-0.5, -0.5], [-0.5, 0.5]],
+  diamond: [[LOZENGE, 0], [-LOZENGE, 0], [0, 0.5], [0, -0.5]],
+};
+
+const boxes = new Map<StatusMarkLook, StatusBox>();
+
+/**
+ * The painted box of the mark by code: the box about all its parts, outline and all. A row's marks stand a
+ * pitch apart, so the room between two neighbours is what their two boxes leave of it.
+ */
+export function statusMarkBox(look: StatusMarkLook): StatusBox {
+  const known = boxes.get(look);
+  if (known) return known;
+  let x0 = Infinity;
+  let y0 = Infinity;
+  let x1 = -Infinity;
+  let y1 = -Infinity;
+  for (const p of statusMarkParts(look)) {
+    const corners = CORNERS[p.shape];
+    if (!corners) {
+      // A round (every disc of the five is one): its radius each way.
+      const r = Math.max(Math.abs(p.sx), Math.abs(p.sy));
+      x0 = Math.min(x0, p.x - r); x1 = Math.max(x1, p.x + r); y0 = Math.min(y0, p.y - r); y1 = Math.max(y1, p.y + r);
+      continue;
+    }
+    const c = Math.cos(p.rot);
+    const s = Math.sin(p.rot);
+    for (const [u, v] of corners) {
+      const x = p.x + u * p.sx * c - v * p.sy * s;
+      const y = p.y + u * p.sx * s + v * p.sy * c;
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+  }
+  const box: StatusBox = { x0, y0, x1, y1 };
+  boxes.set(look, box);
+  return box;
+}
+
+/**
+ * Where a picture `wide` by `high` (its pixels, or any two numbers of its shape) lies in a mark: the
+ * largest box of that shape within the painted box of the mark by code, on that box's middle. So a picture
+ * never stands nearer to its neighbour in a row than the code's mark does. A picture of no breadth or no
+ * height gets no box: the middle alone.
+ */
+export function statusPictureBox(look: StatusMarkLook, wide: number, high: number): StatusBox {
+  const box = statusMarkBox(look);
+  const mx = (box.x0 + box.x1) / 2;
+  const my = (box.y0 + box.y1) / 2;
+  if (!(wide > 0) || !(high > 0)) return { x0: mx, y0: my, x1: mx, y1: my };
+  const kx = (box.x1 - box.x0) / wide;
+  const ky = (box.y1 - box.y0) / high;
+  // The side that fills the box is the box's own, to the last digit; the other as the shape gives.
+  const across = kx <= ky ? box.x1 - box.x0 : wide * ky;
+  const down = kx <= ky ? high * kx : box.y1 - box.y0;
+  return { x0: mx - across / 2, y0: my - down / 2, x1: mx + across / 2, y1: my + down / 2 };
+}
+
+/**
+ * Lays one mark FROM ITS PICTURE with the mark's middle at x, y, `size` long and high (in L): the frame of
+ * its look, whole, in its fitted box (statusPictureBox, by the frame's own pixels), unturned and untinted.
+ * The size and the place are this module's and not the pack's (`lay` of the sheets is not asked): a mark's
+ * size is the plan's with a floor on the screen, no length of the ground, and its fit is the row's law.
+ * Where the register holds no such frame the mark by code is laid: a status is never left unsaid for a
+ * pack that did not come. Gives the parts laid: 1 for a picture, the code's count, none for a word that is
+ * not one of the five and for a size or a strength that is none.
+ */
+export function layStatusPicture(sink: Pick<WorldSink, 'add' | 'picture'>, look: string, x: number, y: number, size: number, alpha = 1): number {
+  if (!isStatusMark(look) || !(size > 0) || !(alpha > 0)) return 0;
+  const name = statusFrame(look);
+  const f = frameInfo(name);
+  if (!f || !(f.w > 0) || !(f.h > 0)) return layStatusMark(sink, look, x, y, size, alpha);
+  const fit = statusPictureBox(look, f.w, f.h);
+  sink.picture(name, x + ((fit.x0 + fit.x1) / 2) * size, y + ((fit.y0 + fit.y1) / 2) * size, (fit.x1 - fit.x0) * size, (fit.y1 - fit.y0) * size, 0, 0xffffff, alpha, 0.5, 0.5);
+  return 1;
+}
+
+/**
  * The size of a mark in this picture, in L: the plan's size, and never under its floor on the screen
  * (game-plan/BALANCE-feel.md l.161), both read by name. A list drawn for no screen holds no floor.
  */
@@ -251,14 +352,19 @@ export function statusRowOf(shown: readonly string[]): StatusMarkLook[] {
 /**
  * Lays the short row of a body's marks: the five of `shown` in the row's order, side by side with `gap`
  * between them, the row's middle over x and its foot at `foot`, each `size` long and high. Gives the
- * marks laid.
+ * marks laid. `pictured` (dev alone until the lead's look): each mark from its picture where the register
+ * holds it and the sink lays pictures (layStatusPicture); absent or false, by code, as before the word.
  */
-export function layStatusRow(sink: Pick<WorldSink, 'add'>, shown: readonly string[], x: number, foot: number, size: number, alpha = 1): number {
+export function layStatusRow(sink: Pick<WorldSink, 'add'> & Partial<Pick<WorldSink, 'picture'>>, shown: readonly string[], x: number, foot: number, size: number, alpha = 1, pictured = false): number {
   const row = statusRowOf(shown);
   if (row.length === 0 || !(size > 0)) return 0;
   const pitch = size * (1 + STATUS_MARK.gap);
   const first = x - (pitch * (row.length - 1)) / 2;
-  row.forEach((look, i) => layStatusMark(sink, look, first + pitch * i, foot - size / 2, size, alpha));
+  const picture = pictured ? sink.picture : undefined;
+  row.forEach((look, i) => {
+    if (picture) layStatusPicture({ add: sink.add.bind(sink), picture: picture.bind(sink) }, look, first + pitch * i, foot - size / 2, size, alpha);
+    else layStatusMark(sink, look, first + pitch * i, foot - size / 2, size, alpha);
+  });
   return row.length;
 }
 

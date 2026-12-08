@@ -16,7 +16,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { WorldSink } from '../../../src/contracts/world';
 import { visibleArea } from '../../../src/core/window';
-import { proseNumber, settingNumber } from '../../../src/data/index';
+import { settingNumber } from '../../../src/data/index';
 import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PICTURE, layStatusMark, layStatusPicture, layStatusRow, statusFrame, statusMarkBox, statusMarkParts, statusMarkSizeL, statusPictureBox } from '../../../src/world/marks/status';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { inPart, recorder, type Part } from './raster';
@@ -45,6 +45,7 @@ const SIZE = 2;
 const AT = { x: 7, y: -3 };
 const GRID = 240;
 const ROOM = 0.25;
+const POINT = 3;
 
 const list = (): PackJson => JSON.parse(readFileSync(join(ROOT, LIST), 'utf8')) as PackJson;
 
@@ -148,15 +149,14 @@ describe('the five status marks from the pictures: the lay', () => {
         x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
       }
       const box = statusMarkBox(look);
-      // Never smaller than the paint; a turned part's corner may stand a little outside the paint of a round one.
+      // Never smaller than the paint; a sharp point's tip is thinner than a place of the grid, so the paint
+      // read may end up to POINT places short of the box.
       for (const [said, read, out] of [[box.x0, x0, -1], [box.x1, x1, 1], [box.y0, y0, -1], [box.y1, y1, 1]] as const) {
         expect((said - read) * out, `${look}: the box holds the paint`).toBeGreaterThanOrEqual(-step);
-        expect((said - read) * out, `${look}: the box is the paint's`).toBeLessThanOrEqual(step * 2);
+        expect((said - read) * out, `${look}: the box is the paint's`).toBeLessThanOrEqual(step * POINT);
       }
-      expect(box.x0).toBeGreaterThanOrEqual(-0.5 - 1e-9);
-      expect(box.x1).toBeLessThanOrEqual(0.5 + 1e-9);
-      expect(box.y0).toBeGreaterThanOrEqual(-0.5 - 1e-9);
-      expect(box.y1).toBeLessThanOrEqual(0.5 + 1e-9);
+      // It lies in the mark's own box, but for an outline's sharp point, which may stand out of it by less than the rim.
+      for (const side of [-box.x0, box.x1, -box.y0, box.y1]) expect(side, `${look}: in its own box`).toBeLessThanOrEqual(0.5 + STATUS_MARK.rim);
     }
   });
 

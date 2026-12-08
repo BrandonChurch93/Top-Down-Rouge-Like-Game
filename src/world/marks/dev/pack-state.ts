@@ -242,7 +242,7 @@ export interface Asked {
   // Read by the page and not the state (dev/status-hand.ts): the rows of the five status marks are laid by
   // hand over each body; the scene lists none.
   /** Of the lay `status` alone, read by the page (dev/status-hand.ts): `shaded`, the rows in the offer's way (dev/status-shaded.ts); left out, as built. */
-  statusWay?: 'shaded';
+  statusWay?: 'shaded' | 'picture';
   /** Of the lay `edge` alone (dev/edge-lay.ts): false, no cut of the Greatsword is laid over the mark; left out, one is. */
   cut?: boolean;
   /** Of the lay `edge` alone (dev/edge-lay.ts): so many elite hounds more on the mark's outline, each with his health mark; left out, none. */
