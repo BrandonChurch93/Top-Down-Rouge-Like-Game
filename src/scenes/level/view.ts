@@ -613,6 +613,23 @@ export class LevelView implements LevelScene {
     this.model.setSinceEnd(steps);
   }
 
+  /**
+   * A screen of the app's own that halts the field stands (true) or stands no more (false): the
+   * lost-controller prompt over live play, which the state carries no word of (the lead's order of Dec 8,
+   * 2026, 10:09 AM MT, row O1734's sixth screen). The app tells it at the step the prompt opens and at the
+   * step it closes; the field's own numbers are gone at the call and none is listed while it stands, as
+   * under a screen of the rules (model.ts, setFieldHalted and numbersCut). Nothing of the state is read or
+   * written by it; the same word told again changes nothing; it stands through reset().
+   */
+  setFieldHalted(on: boolean): void {
+    this.model.setFieldHalted(on);
+  }
+
+  /** Whether a screen of the app's own that halts the field is told to stand (setFieldHalted): for a test of the app's that opens its prompt and reads it on the field. */
+  fieldHalted(): boolean {
+    return this.model.fieldHalted();
+  }
+
   /** The word of the Damage numbers in force (setDamageNumbers; the setting's start where none was handed): for a test that sets it in Settings and reads it on the field. */
   fieldDamageNumbers(): string {
     return this.model.damageNumbers();
