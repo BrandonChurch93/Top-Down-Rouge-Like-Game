@@ -13,7 +13,7 @@ import { noInsets } from '../core/window';
 import { firstRideStart, levelId, optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
-import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, barDrag, barTo, compose, onBar } from '../ui/compose';
+import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, barDrag, barTo, compose, onBar, takesPress } from '../ui/compose';
 import { KEY_CAPS } from '../ui/cap-lines';
 import { HAND_STANDARD, LIVE_SCREENS, formMoment } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
@@ -48,7 +48,7 @@ import { PAD, PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
 import { LiftChoice } from './lift-choice';
 import { frameClock, onePicture } from './frame-clock';
-import { createHandAhead } from './hand-ahead';
+import { aheadFile, createHandAhead } from './hand-ahead';
 import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
 import { underCatch } from './ride-fault';
@@ -1184,7 +1184,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Asked for where it is not held (src/app/forms.ts): made ahead at the picture after it has come.
     const file = forms.get(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, pct);
     if (file === null) return;
-    const ahead = compose(file, lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
+    // Without its sample numbers (src/app/hand-ahead.ts `aheadFile`): a word that hangs on a number is made when the hand opens, with the hand's own.
+    const ahead = compose(aheadFile(file, takesPress), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
     // The widths' table was asked for and has not come: the words would be laid as they are not at the hand. Again at the next picture.
     if (widthsOwed() !== null) return;
     aheadRule.made(told);

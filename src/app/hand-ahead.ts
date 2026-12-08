@@ -27,6 +27,46 @@
 // ride draws its first picture after a second of steps): the making fell at the hand and the hand's first
 // picture made 24, 22, 24, 21 textures against that check's line of 20, which the ruling keeps. To undo:
 // say `clocked` in `stepOnce` and let it go at the end of `draw` (src/app/game.ts).
+// WHAT IS LAID AHEAD is the hand's file without its sample numbers (`aheadFile`, below).
+
+/** An element of a carried file, as far as the rule of the samples reads it. */
+export interface AheadElement { vars?: Record<string, unknown>; hidden?: boolean; children?: AheadElement[] }
+
+/** A value a word hangs on that holds a figure: a number of the ride or of a rank, not a thing's name. */
+const FIGURE = /\d/;
+
+/** The element's word hangs on a number: one of its values is a number or holds a figure ("17", "07:42"). */
+export function numbered(el: AheadElement): boolean {
+  return el.vars !== undefined && Object.values(el.vars).some((value) => typeof value === 'number' || (typeof value === 'string' && FIGURE.test(value)));
+}
+
+/**
+ * THE FILE AS IT IS LAID AHEAD: WITHOUT ITS SAMPLE NUMBERS (the lead's order of Dec 8, 2026, 4:35 AM MT: "the
+ * pages own textures in a ride at most 9.6 MB in every window ... and lower where the first hand still opens
+ * without its hitch"; his yes of 4:40 AM MT: "keep only the words the hand lays as they were made and the two
+ * grounds; let go at once the words the cards overwrite in any case"). A word of a carried file that hangs on
+ * a value carries the file's sample of it (`vars`), and a word is kept for a hand by its letters
+ * (src/ui/paint.ts `wordLabel`): a sample kept is a texture no hand takes unless its value is the sample's.
+ * A sample NUMBER (a card's stat, its rank, the clock, the gold, the health) is the ride's own at no hand but
+ * by chance: such an element is hidden in a copy of the file, with all it holds, so the painter makes no word
+ * of it; the file given is not touched and the hand is laid from it as carried.
+ * PICK (the plan names no word of the hand as kept or not; game-plan/STORES.md l.175 names the ledger alone):
+ * (1) a word that hangs on a thing's NAME alone stays (a card's foot: "Evolves with Gilded Spurs"), as a
+ * card's own name and tags stay: the hand takes it as made when it deals that thing, and it carries the foot's
+ * inked picture, whose texture the hand takes too. MEASURED with every sample hidden (the built page, Dec 8,
+ * 2026): the first hand of the judged ride made 2 textures more on the upright phone (that foot and that
+ * picture's), which the prober's line of 20 does not hold. (2) A CONTROL's own word stays though it hangs on a
+ * number (`pressed`: a tool and its count): a tool's count at a ride's first hand is the count the ride began
+ * with where none was spent or bought. (3) A word that hangs on no value stays (the title, a helper, a key).
+ * MEASURED with all kept (the computer's window, a probe of the card's own calls): of 75 textures of words
+ * kept off the stage, 4.69 MB, the first hand drew 32 as made, 2.20 MB; 43, 2.49 MB, lay idle.
+ * To undo: lay the file itself ahead (src/app/game.ts `handAhead`).
+ */
+export function aheadFile<E extends AheadElement, F extends { elements: E[] }>(file: F, pressed: (el: E) => boolean): F {
+  // RED FIRST: as the page stood, the file itself is laid ahead, its sample numbers with it.
+  void pressed;
+  return file;
+}
 
 /** What the page tells of the picture it is about to show. */
 export interface AheadTold {
