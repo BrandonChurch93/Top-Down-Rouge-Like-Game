@@ -179,6 +179,12 @@ export function barStripPaint(tone?: string): { colour: number; alpha: number } 
  */
 export const BAR_ROW_WAYS = ['close', 'kept', 'left', 'edge', 'flush'] as const;
 export type BarRowWay = (typeof BAR_ROW_WAYS)[number];
+/** MARKS 149, not built yet: the orders of the bar's row by name. */
+export const BAR_ROW_ORDERS: Readonly<Record<'contract' | 'calm', readonly StatusMarkLook[]>> = { contract: STATUS_MARK_LOOKS, calm: STATUS_MARK_LOOKS };
+/** MARKS 149, not built yet: the marks of the row in an order. */
+export function barRowInOrder(shown: readonly string[], _order?: string): StatusMarkLook[] {
+  return statusRowOf(shown);
+}
 /**
  * The box a mark is drawn in, in shares of its size about its middle: its picture's fitted box where
  * pictures are asked and the register holds its frame (as layStatusPicture lays it), else the box of the
@@ -192,7 +198,7 @@ export function barMarkBox(look: StatusMarkLook, pictured = false): StatusBox {
  * The middle, in L of the field, of each mark of `shown` under the bar, in the row's order, in a way (none,
  * or a word that is none: `close`); none where no bar stands. The step from mark to mark is layStatusRow's.
  */
-export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, shown: readonly string[], chip?: string, way?: string, pictured = false): { look: StatusMarkLook; x: number }[] {
+export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'>, view: { readonly x: number; readonly y: number }, shown: readonly string[], chip?: string, way?: string, pictured = false, _order?: string): { look: StatusMarkLook; x: number }[] {
   const place = barRowPlace(sink, view, chip);
   if (place === null) return [];
   const row = statusRowOf(shown);
@@ -218,7 +224,7 @@ export function barRowPlaces(sink: Pick<WorldSink, 'pointL' | 'pixelL' | 'widthP
  * with what is drawn of the first mark at the bar's left edge (by code, or from the pictures with `pictured`).
  * Gives whether the bar was laid and the marks of the row.
  */
-export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip: boolean | string = false, share?: number, way?: string): { bar: boolean; marks: number } {
+export function layBarRow(sink: Pick<WorldSink, 'add' | 'pointL' | 'pixelL' | 'widthPx' | 'heightPx'> & Partial<Pick<WorldSink, 'picture'>>, view: { readonly x: number; readonly y: number }, shown: readonly string[], stacks: StatusStacks = {}, pictured = false, pip?: StatusPipLook, chip?: string, strip: boolean | string = false, share?: number, way?: string, _order?: string): { bar: boolean; marks: number } {
   const on = screenOf(sink, share);
   const place = barRowPlace(sink, view, chip);
   if (on === null || place === null) return { bar: false, marks: 0 };

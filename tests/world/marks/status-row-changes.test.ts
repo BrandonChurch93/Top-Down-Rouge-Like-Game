@@ -12,7 +12,7 @@
 // (layStatusRow): the fault of MARKS 142. What a body shows beside the five (a slow, a root) is no mark of
 // the row and no change.
 import { describe, expect, it, vi } from 'vitest';
-import { rowWatch } from '../../../src/world/marks/dev/row-changes';
+import { movesInOrder, rowWatch, type RowChange } from '../../../src/world/marks/dev/row-changes';
 import { STATUS_MARK_LOOKS } from '../../../src/world/marks/status';
 import { READ_LIMIT_MS } from './limits';
 
@@ -98,5 +98,43 @@ describe('the counter of a boss\'s row (MARKS 145)', () => {
     // The body back (a boss that leaves and comes again): what it shows then began while it was away.
     const back = seen([[CHILL], null, [CHILL, ROT], [ROT]]);
     expect(back).toMatchObject({ ticks: 3, begins: 0, ends: 1, moments: 1, goneWithBody: 1 });
+  });
+});
+
+describe('the moves of a row grown from a left end in another order (MARKS 149)', () => {
+  /** The moves, in an order, of these rows seen a tick each: the watch's changes and the row it first saw. */
+  const moved = (rows: readonly (readonly string[])[], order: readonly string[]): number => movesInOrder(seen(rows).changes, order, rows[0]);
+
+  it('counts the moments at which a mark that stays has another number in the row, the row\'s marks in the order handed', () => {
+    // Bleed comes and goes beside Chill: first of the contract's order, it moves Chill both times; last of another, it moves none.
+    const beside = [[CHILL], [BLEED, CHILL], [CHILL]];
+    expect(moved(beside, STATUS_MARK_LOOKS)).toBe(2);
+    expect(moved(beside, [CHILL, BLEED, BURN, ROT, SHOCK])).toBe(0);
+    // Shock, the last of the contract's order, moves none there and both others where it stands first.
+    const last = [[BLEED, ROT], [BLEED, ROT, SHOCK], [BLEED, ROT], [BLEED, ROT, SHOCK]];
+    expect(moved(last, STATUS_MARK_LOOKS)).toBe(0);
+    expect(moved(last, [SHOCK, BLEED, BURN, CHILL, ROT])).toBe(3);
+    // A tick with several changes is one moment; one that leaves every staying mark its number is none.
+    expect(moved([[BLEED, CHILL], [BURN, CHILL]], STATUS_MARK_LOOKS)).toBe(0);
+    expect(moved([[BLEED, CHILL], [BURN, CHILL]], [BLEED, CHILL, BURN, ROT, SHOCK])).toBe(1);
+    expect(seen([[BLEED, CHILL], [BURN, CHILL]]).changes.length).toBe(2);
+    // No row first seen is an empty one: a mark that never changes is then no mark of the row.
+    const changes: RowChange[] = seen(beside).changes;
+    expect(movesInOrder(changes, STATUS_MARK_LOOKS)).toBe(0);
+    expect(movesInOrder([], STATUS_MARK_LOOKS, [CHILL])).toBe(0);
+  });
+
+  it('in the contract\'s order it is the watch\'s own count from a kept left end, on a walk through every row of the five by one mark at a time, there and back', () => {
+    // Every row once, each next row one mark other than the last (a walk by the bits of a counter).
+    const rows: string[][] = [];
+    const n = STATUS_MARK_LOOKS.length;
+    for (let i = 0; i < 1 << n; i += 1) rows.push(STATUS_MARK_LOOKS.filter((_, b) => ((i ^ (i >> 1)) >> b) & 1));
+    const walk = [...rows, ...[...rows].reverse().slice(1)];
+    const told = seen(walk);
+    expect(told.moments).toBe(walk.length - 1);
+    expect(told.movesLeft).toBeGreaterThan(0);
+    expect(moved(walk, STATUS_MARK_LOOKS)).toBe(told.movesLeft);
+    // Another order gives another count on the same walk: the clause bites.
+    expect(moved(walk, [BLEED, BURN, CHILL, SHOCK, ROT])).not.toBe(told.movesLeft);
   });
 });

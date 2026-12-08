@@ -5,7 +5,13 @@
 //
 //   node src/world/marks/dev/boss-row-count.mjs [--rides <file>,<file>] [--out <file.json>]
 //   node src/world/marks/dev/boss-row-count.mjs --recount <file.json> [--out <file.json>]
+//   node src/world/marks/dev/boss-row-count.mjs --pins <file.json>
 //
+// --of "<words>" (MARKS 149): the words say what a written file is a count of (`of`). A ride's line in a
+// written file bears the sha256 of the ride's file (`sha256`): as it was read where the ride is played;
+// with --recount, where a line has none, as the file stands on the disk at the recount, and the tool says so.
+// --pins (MARKS 149): NO RIDE IS PLAYED: says of a count's file whether each ride it names is still the
+// tree's file, sha for sha, and which rides of replays/ and judged/ it does not name; ends 1 where any is not.
 // --recount (MARKS 147): NO RIDE IS PLAYED: the changes a count's file holds, fight by fight, are handed to
 // the counter again as the rows they make (a row of none before the first), and each fight gets the moves
 // of a row grown from a kept left end (`movesLeft`) beside those of the row as now. A fight whose changes do
@@ -25,6 +31,7 @@
 // body the bar is of alone); the stacks of a mark (the pips); the warning before the body stands; whether
 // the body was in the window. The time is the world's ticks over the data's step rate.
 // It types no number of the game.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { args, at } from '../../../../tools/lib.mjs';
@@ -39,6 +46,24 @@ const middle = (list) => {
   return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
 };
 
+/** The sha256 of a ride's file as it stands on the disk; null where it is not there. */
+const shaOf = (ride) => (fs.existsSync(at(ride)) ? createHash('sha256').update(fs.readFileSync(at(ride))).digest('hex') : null);
+/** Every ride of the tree: each file of replays/ and judged/. */
+const ridesOfTree = () => [REPLAY_DIR, JUDGED_DIR].flatMap((dir) => fs.readdirSync(at(dir)).filter((n) => n.endsWith('.json')).sort().map((n) => `${dir}/${n}`));
+if (typeof a.pins === 'string') {
+  const stored = JSON.parse(fs.readFileSync(at(a.pins), 'utf8'));
+  let off = 0;
+  for (const ride of stored.rides) {
+    const now = shaOf(ride.ride);
+    if (now !== ride.sha256) { off += 1; console.log(`  ${ride.ride}: ${now === null ? 'NOT THERE' : 'ANOTHER FILE'} (the count's ${String(ride.sha256).slice(0, 16)}, the tree's ${now === null ? 'none' : now.slice(0, 16)})`); }
+  }
+  const unnamed = ridesOfTree().filter((name) => !stored.rides.some((r) => r.ride === name));
+  for (const name of unnamed) console.log(`  ${name}: a ride of the tree the count does not name`);
+  console.log(`boss row count: PINS of ${a.pins}${stored.of ? ` (${stored.of})` : ''}, no ride played: ${stored.rides.length} rides named, ${stored.rides.length - off} of them the tree's files sha for sha, ${off} not; ${unnamed.length} rides of the tree not named.`);
+  process.exit(off + unnamed.length > 0 ? 1 : 0);
+}
+const said = typeof a.of === 'string' ? { of: a.of } : {};
+
 const rules = await openRules();
 try {
   const { sim, data } = rules;
@@ -52,6 +77,9 @@ try {
     const stored = JSON.parse(fs.readFileSync(at(a.recount), 'utf8'));
     if (stored.stepHz !== hz) throw new Error(`boss row count: ${a.recount} was counted at ${stored.stepHz} steps a second, the data name ${hz}`);
     const tot = { fights: 0, moments: 0, moves: 0, movesLeft: 0 };
+    let pinned = 0;
+    for (const ride of stored.rides) if (typeof ride.sha256 !== 'string') { const now = shaOf(ride.ride); if (now === null) throw new Error(`boss row count: ${ride.ride} is not there to be pinned`); ride.sha256 = now; pinned += 1; }
+    if (pinned > 0) console.log(`boss row count: ${pinned} rides PINNED NOW by the sha256 of their files as they stand on the disk at this recount, not as they were read at the play`);
     for (const ride of stored.rides) for (const f of ride.fights) {
       const watch = rowWatch();
       const row = new Set();
@@ -75,14 +103,15 @@ try {
     console.log(`boss row count: RECOUNT of ${a.recount}, no ride played: ${stored.rides.length} rides, ${tot.fights} fights whose body stood, ${tot.moments} moments; a mark that stays moves at ${tot.moves} as now, at ${tot.movesLeft} in a row grown from a kept left end, at 0 with kept places. Every fight's changes gave back its begins, ends, moments and moves.`);
     if (typeof a.out === 'string') {
       fs.mkdirSync(path.dirname(at(a.out)), { recursive: true });
-      fs.writeFileSync(at(a.out), JSON.stringify(stored, null, 1));
+      const { of: was, ...rest } = stored;
+      fs.writeFileSync(at(a.out), JSON.stringify({ ...(was ? { of: was } : {}), ...said, ...rest, rides: stored.rides.map(({ ride, sha256, ...more }) => ({ ride, sha256, ...more })) }, null, 1));
       console.log(`boss row count: ${a.out}: ${fs.statSync(at(a.out)).size} B`);
     }
   } else {
-  const files = typeof a.rides === 'string' ? a.rides.split(',')
-    : [REPLAY_DIR, JUDGED_DIR].flatMap((dir) => fs.readdirSync(at(dir)).filter((n) => n.endsWith('.json')).sort().map((n) => `${dir}/${n}`));
+  const files = typeof a.rides === 'string' ? a.rides.split(',') : ridesOfTree();
   const out = [];
   for (const name of files) {
+    const sha256 = shaOf(name);
     const { replay } = readReplay(name);
     sim.refuseReplay(replay, data);
     const inputs = new Map();
@@ -148,7 +177,7 @@ try {
         + `; ${t.goneWithBody} marks gone with the body, ${row.left} still shown at the ride's last step`
         + `; the rules' own statusLaid events on that body, of the five: ${f.laid}${f.laid === t.begins ? ' (as many as begin)' : ' (NOT as many as begin)'}`);
     }
-    out.push({ ride: name, steps: replay.steps, fights: rows });
+    out.push({ ride: name, sha256, steps: replay.steps, fights: rows });
   }
   const all = out.flatMap((r) => r.fights.map((f) => ({ ride: r.ride, ...f }))).filter((f) => f.ticks > 0);
   const withRow = all.filter((f) => f.begins + f.ends > 0);
@@ -161,7 +190,7 @@ try {
     + `. The step rate ${hz} a second.`);
   if (typeof a.out === 'string') {
     fs.mkdirSync(path.dirname(at(a.out)), { recursive: true });
-    fs.writeFileSync(at(a.out), JSON.stringify({ stepHz: hz, rides: out }, null, 1));
+    fs.writeFileSync(at(a.out), JSON.stringify({ ...said, stepHz: hz, rides: out }, null, 1));
     console.log(`boss row count: ${a.out}: ${fs.statSync(at(a.out)).size} B`);
   }
   }

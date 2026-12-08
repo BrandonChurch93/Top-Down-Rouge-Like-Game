@@ -87,3 +87,8 @@ export function rowWatch(): { see(tick: number, shown: readonly string[] | null)
     told: () => told,
   };
 }
+
+/** MARKS 149, not built yet: the moments that move a staying mark in a row grown from a left end, in an order. */
+export function movesInOrder(_changes: readonly RowChange[], _order: readonly string[], _first: readonly string[] = []): number {
+  return 0;
+}
