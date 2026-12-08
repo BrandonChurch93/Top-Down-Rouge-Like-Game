@@ -30,7 +30,7 @@ import { healthTopL } from '../field';
 import { STATUS_MARK, STATUS_PIP, layStatusRow, statusChipSizeL, statusMarkSizeL, statusRowFootOver, statusRowOf, statusRowStands, type StatusPipLook, type StatusPipWay, type StatusStacks } from '../status';
 import { barRowPlaces, layBarRow } from './status-bar';
 import { layFoeRow } from './status-foe-row';
-import { statusHuddles, type HuddleRow } from './status-huddle';
+import { huddleRowSpan, statusHuddles, type HuddleRow } from './status-huddle';
 import { statusStacksOf } from './status-lay';
 import { layShadedRow } from './status-shaded';
 
@@ -122,6 +122,9 @@ function count(laid: number): void {
   if (laid > 0) { rows++; marks += laid; }
 }
 
+/** The rows of huddles laid since the page was last told what to lay, by their bearer: the bodies of each, its words, its place and size in L, its edges across. */
+export interface HuddleLaid { ids: readonly number[]; bearer: number; shown: readonly string[]; x: number; foot: number; size: number; x0: number; x1: number }
+const huddled = new Map<number, HuddleLaid>();
 /** The body's own painter, by the painter put about it. */
 const plains = new Map<WorldPainter, WorldPainter>();
 /**
@@ -158,8 +161,13 @@ function aboutBody(painter: WorldPainter): WorldPainter {
       const size = sizeOverFoe(sink, body.form);
       if (huddle) {
         // THE OFFER: the rows that would lie on each other as one row, drawn after the huddle's bearer.
-        const mine = statusHuddles(rowsAlone(state, sink, size, it, painter), size, way === 'picture' && sink.picture !== undefined, pipLook).find((h) => h.ids.includes(body.id));
-        if (mine && mine.bearer === body.id) count(layRow(sink, mine.shown, mine.x, mine.foot, size, mine.stacks));
+        const pictured = way === 'picture' && sink.picture !== undefined;
+        const mine = statusHuddles(rowsAlone(state, sink, size, it, painter), size, pictured, pipLook).find((h) => h.ids.includes(body.id));
+        if (mine && mine.bearer === body.id) {
+          count(layRow(sink, mine.shown, mine.x, mine.foot, size, mine.stacks));
+          const span = huddleRowSpan(mine.shown, mine.x, size, pictured, pipLook);
+          if (span !== null) huddled.set(mine.bearer, { ids: mine.ids, bearer: mine.bearer, shown: statusRowOf(mine.shown), x: mine.x, foot: mine.foot, size, x0: span.x0, x1: span.x1 });
+        }
         return;
       }
       count(layRow(sink, body.shown, it.x, statusRowFootOver(it.y, restTop(painter, it.look, it.form, it.size), size), size, statusStacksOf(body.id)));
@@ -227,6 +235,7 @@ export function statusOver(of: State | null, as: StatusWay = 'built', withPips: 
   barWhole = rowWhole;
   foeWay = rowOverFoe;
   huddle = asHuddle;
+  huddled.clear();
   foeSize = sizeOverPlain;
   if (of === null) return;
   for (const e of of.enemies) {
@@ -248,4 +257,4 @@ export function statusOver(of: State | null, as: StatusWay = 'built', withPips: 
 }
 
 /** How many rows, and how many marks in them, the page laid since it began; and where the row under a bar was last laid. */
-export const statusHanded = (): { rows: number; marks: number; bars: number; places: { look: string; px: number }[] } => ({ rows, marks, bars, places });
+export const statusHanded = (): { rows: number; marks: number; bars: number; places: { look: string; px: number }[]; huddles: HuddleLaid[] } => ({ rows, marks, bars, places, huddles: [...huddled.values()] });
