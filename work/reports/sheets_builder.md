@@ -12,6 +12,99 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## A FORECAST, NOTHING PACKED: LAND 1 LEVEL BY LEVEL WITH FOUR THINGS LAID ON, ALONE AND TOGETHER (the lead's order of 9:13 PM MT Dec 7; on 4ee5ee4a5f7a57a418c0802d72a5a89d796e0b89; written 9:21 PM MT, clock read; 6988 working minutes; free 10,373 MB)
+
+No sha, no file of the tree moved (git status clean on 4ee5ee4a before and after), nothing written under public/assets.
+
+**How the table is made (what I ran)**
+
+- The ledger's own measure: `measure()` of `src/app/doorways/picture-memory.mjs`, read by a scratch script: peak 286,499,440 B with LA1 by its heaviest level LA1.10 (131,066,000 B). Beside a land the ledger counts 155,433,440 B. A level's peak is that and what the level loads.
+- What a level loads: `needsOf` and `groupsOf` of `src/world/sheets/levels.ts` with the scene's list as `pipeline/art/dev/levels.mjs` reads it (`shownOf`), on `public/assets/la1/pack.json`. MEASURED: the ten sums are the ten rows of `pipeline/art/LEVELS.tsv`.
+- The fights of a level, their order and which come back stronger: `row.fights` of the data (`at_s`, `strongerForm`), the same as game-plan/ENEMIES-bosses.md l.910 to l.921.
+- (1): a DRY PACK, `node pipeline/art/pack.mjs --src out/work/haunch-fc/src --out /dev/shm/fc-out` (exit 0, 8 scratch parts, 394 frames, 46 s; both folders removed after): for each part with a further.json, its frames as a part of their own (a group of its own, the look's further picture) and, beside it, part.json and further.json as one (as `src/world/bodies/big/whole-part.mjs` reads them).
+- (3): `public/assets/la1/pack.json` of my local d56c596b62d18eca2ef41c7731e6faaef4997e61, read by `git show`.
+- The scratch scripts lie in /tmp/fc/ and are in no tree. Every figure below but the dry pack's is STATED: a sum of a scratch script on measured bytes, no test holds it. NOT RUN: no test, no build, no played ride.
+
+**The four**
+
+- (1) THE STRONGER FORMS' FRAMES, laid as a group of their own at the levels where the plan marks the boss + (LA1.5 to LA1.10). MEASURED by the dry pack:
+
+| boss | frames in further.json | as a group of their own | or joined to the plain group |
+|---|---|---|---|
+| Brigand Quarrelmaster | 26 (13 keys, 13 edges) | 2,555,904 B (1024x624) | +2,654,208 B |
+| Powder-Badger | 28 (14, 14) | 3,457,024 B (512x1688) | +3,014,656 B |
+| Skull-Banner Warchief | 18 (9, 9) | 5,783,552 B (1024x1412) | +5,496,832 B |
+| his standard | 8 (4, 4) | 1,110,016 B (256x1084) | +753,664 B |
+| Siege-Breaker Ogre | 0: no further.json; 5 takes in original/t2_* not cut into keys | FORECAST 3.38 to 5.32 MB | |
+| Battlement Gargoyle | 0: no further.json; 1 take (t2_ref) | FORECAST 3.46 to 5.45 MB | |
+| Fox Plunder-Rider | 0: no further.json; 2 takes (t2_boar, t2_move) | FORECAST 4.01 to 6.31 MB | |
+
+  80 frames and 12,906,496 B are cut. The FORECAST of the three uncut is a model, not a measure: the least and the most share of its plain group that a cut boss's further frames take (34.1 % the Badger, 53.8 % the Quarrelmaster), on the uncut boss's plain group. The frames of further.json are the entry, the added attack and what else the painter cut (the Quarrelmaster's death, open, bow), NOT a whole second body; a whole repaint of a boss would cost its plain group again (4.75 to 12.57 MB a boss) and is UNKNOWN to me as a plan. Joined to the plain group the frames would also load on the levels where the boss comes plain.
+- (2) ALL TEN TOUGHER PAINTED (forecast (a)): on LA1.6 to LA1.10 each of the eight regulars with no tougher picture (Boar Raider, Gargoyle Hound, Ogre-Knight, Siege Sapper, Battering Rammer, Rookery Gargoyle, Carrion Crow Swarm, Camp Looter) gets one at its plain group's bytes: 6,216,704 B.
+- (3) THE CLOSER CUT d56c596b (forecast (b)): the ten plain regulars 7,523,328 B today, 12,435,456 B there (+4,912,128 B; the Boar Raider and the Gargoyle Hound do not move). With (2), the eight unpainted at the closer sizes: 10,158,080 B. AT LEAST: the two painted tougher pictures are not cut closer in d56c596b; at their plain's closer sizes they would add about 1.0 MB more (STATED).
+- (4) CURE (ii). Letting a fight's group go when its fight ends, with everything still asked at the level's start, MOVES NO PEAK: the level's start holds it all (the column "today"). The column (4) is the STAGED level: a fight's groups are asked when the fight before it has ended and its groups are gone (the first at the level's start), so one fight's groups are held at a time. With (1) the stronger frames ride in their fight's group and go with it.
+
+**THE TABLE: the ledger's peak, MB, with the level loaded; (1) here is the cut bosses alone**
+
+| level | today | 1 | 2 | 3 | 4 | 1+2 | 1+3 | 1+4 | 2+3 | 2+4 | 3+4 | 1+2+3 | 1+2+4 | 1+3+4 | 2+3+4 | 1+2+3+4 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| LA1.1 | 224.8 | 224.8 | 224.8 | 224.8 | 215.9 | 224.8 | 224.8 | 215.9 | 224.8 | 215.9 | 215.9 | 224.8 | 215.9 | 215.9 | 215.9 | 215.9 |
+| LA1.2 | 234.5 | 234.5 | 234.5 | 236.1 | 229.8 | 234.5 | 236.1 | 229.8 | 236.1 | 229.8 | 231.3 | 236.1 | 229.8 | 231.3 | 231.3 | 231.3 |
+| LA1.3 | 254.8 | 254.8 | 254.8 | 258.3 | 234.8 | 254.8 | 258.3 | 234.8 | 258.3 | 234.8 | 238.3 | 258.3 | 234.8 | 238.3 | 238.3 | 238.3 |
+| LA1.4 | 248.8 | 248.8 | 248.8 | 253.2 | 234.4 | 248.8 | 253.2 | 234.4 | 253.2 | 234.4 | 238.8 | 253.2 | 234.4 | 238.8 | 238.8 | 238.8 |
+| LA1.5 | 254.6 | 254.6 | 254.6 | 259.2 | 234.6 | 254.6 | 259.2 | 234.6 | 259.2 | 234.6 | 239.2 | 259.2 | 234.6 | 239.2 | 239.2 | 239.2 |
+| LA1.6 | 256.4 | 258.9 | 262.6 | 261.3 | 239.9 | 265.1 | 263.8 | 239.9 | 271.4 | 246.1 | 244.8 | 274.0 | 246.1 | 244.8 | 254.9 | 254.9 |
+| LA1.7 | 259.3 | 262.7 | 265.5 | 264.2 | 239.0 | 269.0 | 267.7 | 240.9 | 274.4 | 245.3 | 243.9 | 277.8 | 247.1 | 245.8 | 254.1 | 256.0 |
+| LA1.8 | 254.5 | 257.1 | 260.7 | 259.4 | 239.9 | 263.3 | 262.0 | 239.9 | 269.6 | 246.1 | 244.8 | 272.2 | 246.1 | 244.8 | 254.9 | 254.9 |
+| LA1.9 | 260.1 | 270.5 | 266.3 | 265.0 | 239.9 | 276.7 | 275.4 | 246.8 | 275.2 | 246.1 | 244.8 | 285.6 | 253.0 | 251.7 | 254.9 | 261.8 |
+| LA1.10 | 286.5 | 293.4 | 292.7 | 291.4 | 264.0 | 299.6 | 298.3 | 264.0 | 301.6 | 270.2 | 268.9 | 308.5 | 270.2 | 268.9 | 279.1 | 279.1 |
+| the most | 286.5 | 293.4 | 292.7 | 291.4 | 264.0 | 299.6 | 298.3 | 264.0 | 301.6 | 270.2 | 268.9 | 308.5 | 270.2 | 268.9 | 279.1 | 279.1 |
+| under 297.0 | yes | yes | yes | yes | yes | NO | NO | yes | NO | yes | yes | NO | yes | yes | yes | yes |
+
+**The columns with (1), with the three uncut bosses forecast too (least to most), the levels where a boss comes back stronger**
+
+| level | 1 | 1+2 | 1+3 | 1+4 | 1+2+3 | 1+2+4 | 1+3+4 | 1+2+3+4 |
+|---|---|---|---|---|---|---|---|---|
+| LA1.5 | 258.0 to 259.9 | 258.0 to 259.9 | 262.6 to 264.5 | 237.7 to 239.7 | 262.6 to 264.5 | 237.7 to 239.7 | 242.3 to 244.2 | 242.3 to 244.2 |
+| LA1.6 | 258.9 | 265.1 | 263.8 | 239.9 | 274.0 | 246.1 | 244.8 | 254.9 |
+| LA1.7 | 270.2 to 274.5 | 276.4 to 280.7 | 275.1 to 279.4 | 243.0 to 245.3 | 285.3 to 289.6 | 249.3 to 251.6 | 248.0 to 250.3 | 258.1 to 260.4 |
+| LA1.8 | 260.5 to 262.4 | 266.7 to 268.6 | 265.4 to 267.3 | 240.6 to 242.5 | 275.5 to 277.5 | 246.8 to 248.7 | 245.5 to 247.4 | 255.6 to 257.6 |
+| LA1.9 | 273.9 to 275.9 | 280.2 to 282.1 | 278.8 to 280.8 | 246.8 | 289.0 to 291.0 | 253.0 | 251.7 | 261.8 |
+| LA1.10 | 296.8 to 298.7 | 303.0 to 304.9 | 301.7 to 303.6 | 264.0 | 311.8 to 313.8 | 270.2 | 268.9 | 279.1 |
+| under 297.0 | NO at the most | NO | NO | yes | NO | yes | yes | yes |
+
+**What stands behind it: the fights and the rest of each level today**
+
+| level | the fights in their order, MB each as packed today | the rest of the level, MB | regulars | of them with no tougher picture |
+|---|---|---|---|---|
+| LA1.1 | Giant Boar Raider 8.91, Siege-Breaker Ogre 9.90 | 50.58 | 2 | no tougher tier |
+| LA1.2 | Giant Gargoyle Hound 6.36, Brigand Quarrelmaster 4.75 | 67.97 | 4 | no tougher tier |
+| LA1.3 | Siege-Breaker Ogre 9.90, Fox Plunder-Rider 11.73, Powder-Badger 10.13 | 67.61 | 6 | no tougher tier |
+| LA1.4 | Brigand Quarrelmaster 4.75, Giant Battering Rammer 9.67, Battlement Gargoyle 10.13 | 68.80 | 8 | no tougher tier |
+| LA1.5 | Powder-Badger 10.13, Battlement Gargoyle 10.13, Siege-Breaker Ogre+ 9.90 | 69.01 | 9 | no tougher tier |
+| LA1.6 | Fox Plunder-Rider 11.73, Brigand Quarrelmaster+ 4.75, Skull-Banner Warchief 12.57 | 71.87 | 10 | 8 |
+| LA1.7 | Battlement Gargoyle+ 10.13, Fox Plunder-Rider+ 11.73, Powder-Badger+ 10.13 | 71.87 | 10 | 8 |
+| LA1.8 | Skull-Banner Warchief 12.57, Siege-Breaker Ogre+ 9.90, Brigand Quarrelmaster+ 4.75 | 71.87 | 10 | 8 |
+| LA1.9 | Powder-Badger+ 10.13, Battlement Gargoyle+ 10.13, Skull-Banner Warchief+ 12.57 | 71.87 | 10 | 8 |
+| LA1.10 | Skull-Banner Warchief+ 12.57, Siege-Breaker Ogre+ 9.90, Castellan Vane 33.12 | 75.48 | 10 | 8 |
+
+**Every combination that stays under 297.0 MB at every level**
+
+- Without (4): today (286.5), (2) alone (292.7), (3) alone (291.4). (1) alone stands at 293.4 with what is cut today and at 296.8 to 298.7 once the Ogre's stronger frames are cut: NOT safely under. No two of (1), (2), (3) fit together: 1+2 299.6, 1+3 298.3, 2+3 301.6 (forecast (c)), 1+2+3 308.5, each before the uncut three.
+- With (4): every one of the eight: (4) 264.0, 1+4 264.0, 2+4 270.2, 3+4 268.9, 1+2+4 270.2, 1+3+4 268.9, 2+3+4 279.1, all four 279.1 MB, the uncut three forecast in. The peak stays LA1.10 and the lord's 33.12 MB is the fight held, so the stronger frames cost nothing at the peak.
+- The same at LA1.10 in a NARROW form of (4): the lord's group alone asked late (when the second middle fight has ended), the two middle fights' groups let go at their ends: 264.0 MB (265.6 with (1) at the most forecast of the Ogre, where the two middle fights together, 34.69 MB, pass the lord's 33.12).
+
+**UNKNOWN, each to be measured before any landing (a dry sum opens no landing)**
+
+- The wait when a fight's group is asked in mid ride (the lord's: 33.12 MB of pictures, 4,640,642 B of file) and where the ride stands meanwhile: work of the scene and the door, not mine alone.
+- Whether two fights can stand at once (a boss alive when the next one's time comes): the director's to say; where they can, the staged peak holds both.
+- Whether the door keeps the fetched files of a group it lets go, as the kit keeps the menus': if so at LA1.10 about 4.2 MB more with (4) alone (268.2 MB), about 5.2 MB and the Ogre's file more with all four (about 284 to 285 MB). Still under.
+- The iPad's played peak under each (today 241.4 MB of 290 through the lord's Victory): not played.
+
+**MY PICK and its reason**
+
+(4) FIRST, in its narrow form on LA1.10: it is the one of the four that takes bytes away, 22.5 MB at the one level that stands 26 MB over every other, and with it every combination stands under 297.0 with at least 17.9 MB of room; without it only ONE of (2) and (3) can ever ride and (1) cannot be finished. Over it, in this order: (3) d56c596b (the sha stands, and every level shows it from the first minute), then (1) (the three cut bosses and the standard close a gap against the boss cards; the Ogre, the Gargoyle and the Fox as they are cut), then (2) as the eight are painted (it costs nothing until they are). So: (ii) YES; d56c596b YES over it; (c) YES only over (ii), NO without it (301.6 MB). If (ii) is not built now: d56c596b alone (291.4 MB), and (1), (2) and (c) wait.
+
 ## THE ROAST HAUNCH AS THE HEAL CARD'S PICTURE: agent/world-sheets-haunch 4ee5ee4a5f7a57a418c0802d72a5a89d796e0b89 (ONE commit over the second pack 8dfcc4aa; handed by mail Dec 7, the stamp in the mail from a clock read; this section written 8:55 PM MT, clock read; 6962 working minutes; free 10,375 MB)
 
 The lead's order of 7:02 PM MT and rulings of 7:14 and 7:43 PM MT. The sheet went by mail at 7:39 PM (six pictures); the lead's look at them rules whether this sha is TAKEN. Forecast given at 7:43 PM: about 80 minutes; the commit was made at 8:54 PM (its own stamp), about 72 minutes after the word, after the whole measure and one small run again.
