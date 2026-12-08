@@ -14,7 +14,7 @@ import { firstRideStart, levelId, optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
 import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, barDrag, barTo, compose, onBar } from '../ui/compose';
-import { LIVE_SCREENS } from '../ui/flow';
+import { HAND_STANDARD, LIVE_SCREENS } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
@@ -1064,6 +1064,45 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     stills.dropped += 1;
   }
 
+  /**
+   * THE HAND'S WORDS AND GROUNDS, MADE BEFORE THE HAND (O1894; the row of the hand's first picture,
+   * tests/doorways/hand-paint.mjs: "what a hand needs of such is made before the ride's clock begins (the
+   * land's first picture, which the plan's line leaves out)"; game-plan/BALANCE-feel.md l.412, a stall is a
+   * frame's whole length). In a ride that is on, the hand's file as carried (its standard moment, bound to no
+   * hand: the words of every hand, the titles, the tools, the keys, and its fading grounds) is laid ahead by
+   * the painter and drawn once (src/ui/paint.ts `ScreenPainter.ahead`), at the first picture drawn after the
+   * file has come and the window has stood for a picture; again when the window, the Text size or the face
+   * changes; and let go when no ride is on. What a hand's own cards say is made when the hand opens, as before.
+   * PICKS (the plan names no moment for it but the row's "the land's first picture"): (1) the standard moment's
+   * file stands for every moment of the hand (they share the words kept); (2) a window that is being dragged
+   * makes nothing ahead until it has stood for one picture; (3) a screen opened with a fixed state (a door of
+   * the review) and a ride that has ended make nothing ahead.
+   */
+  let aheadFor: readonly [unknown, number, string] | null = null;
+  let aheadSaw: unknown = null;
+  function handAhead(): void {
+    const state = core.state();
+    if (state === null || state.run.end !== null || core.fixed()) {
+      if (aheadFor !== null) { aheadFor = null; painter.ahead(null); }
+      aheadSaw = null;
+      return;
+    }
+    const lay = core.layout();
+    const pct = textPct();
+    const face = kit.face();
+    if (aheadFor !== null && aheadFor[0] === lay && aheadFor[1] === pct && aheadFor[2] === face) return;
+    if (aheadSaw !== lay) { aheadSaw = lay; return; }
+    if (!hasLayout(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, pct)) return;
+    // Asked for where it is not held (src/app/forms.ts): made ahead at the picture after it has come.
+    const file = forms.get(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, pct);
+    if (file === null) return;
+    const ahead = compose(file, lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
+    // The widths' table was asked for and has not come: the words would be laid as they are not at the hand. Again at the next picture.
+    if (widthsOwed() !== null) return;
+    aheadFor = [lay, pct, face];
+    painter.ahead(ahead, () => stage!.renderer.render(root));
+  }
+
   /** The composed screen and the ring of the keys' focus, drawn on the card. */
   function showScreen(): void {
     if (!stage) return;
@@ -1085,6 +1124,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     // The ring stands the style's offset off the control's edge, in the window's units (src/app/focus-ring.ts).
     const ring = on === undefined ? null : ringAt(on.drawn, core.layout().pxPerUnit);
+    // What every hand shows is made before the first (`handAhead`); before the kit is told what is coming: the telling stands straight before the showing (tests/ui/hand-switch.test.ts).
+    handAhead();
     // The kit hears what the interface is about to show of the ride's single pictures (src/ui/paint.ts `Kit.shows`), once a picture drawn.
     { const now = core.state(); kit.shows?.(now === null ? [] : comingPictures(now)); }
     painter.show(composed, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);

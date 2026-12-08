@@ -65,6 +65,9 @@ export const freshRunUi = (): RunUi => ({ handMode: 'pick', pauseTab: 'build', c
 
 const at = (id: string, moment: string | null = id): ScreenNow => ({ id, moment });
 
+/** The hand as it opens with tools to use and nothing held: the screen and moment of a level's first showing (`screenOf`), named for what is made ahead of it (src/app/game.ts `handAhead`). */
+export const HAND_STANDARD: { id: string; moment: string } = { id: 'level_up', moment: 'hand_standard' };
+
 /**
  * The screens of live play: the HUD, and each screen that is the HUD with a thing of its own over it. The
  * rider is steered on them and Pause is theirs.
@@ -229,7 +232,7 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     if (overlay.cards.some((c) => c.held)) return at('level_up', 'hand_held_card');
     const c = state.charges;
     if (c.reroll <= 0 && c.banish <= 0 && c.hold <= 0) return at('level_up', 'hand_tools_used_up');
-    return at('level_up', 'hand_standard');
+    return at(HAND_STANDARD.id, HAND_STANDARD.moment);
   }
   if (overlay !== null && overlay.kind === 'chest') {
     // The chest's show (kit/addenda/030): while the app counts one, the composed file of the part that stands
