@@ -27,9 +27,11 @@
 //      kit/REQUESTS.md: "where the show draws chest_lock_in, a tile whose part is well.art.chosen is given the name
 //      well.art.chosen.lock where the register holds that row, the name exported"): a framed tile of the lock's
 //      file is named by the kit's small cut where the kit has cut it, and by the file's own well where it has not;
-//      its box and all else stand, and nothing but such a tile is renamed.
+//      its box and all else stand, and nothing but such a tile is renamed. The cut's name stands whole in the
+//      binder's code, so the kit's watches, which read the code for whole names, see who draws it.
 // No number of the game is typed: every count, rank and item is read from src/data.
 import '../fit/limit-loop';
+import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { rankCards, relics, settingNumber, settings } from '../../../src/data/index';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
@@ -456,6 +458,15 @@ describe('the chest\'s show', () => {
     }
     expect(tiles).toBeGreaterThan(0);
   }, G2_READS_FILES_MS * (FIRST + FIRST));
+
+  it('the lock\'s cut is named whole where the binder writes it, so a watch that reads the code for whole names sees it', () => {
+    // The kit's watches see a name only where it is written whole (pipeline/art/ui_kit.mjs: "NOT SEEN BY ANY OF
+    // THIS: a name a painter builds from pieces at a ride's own moment"; the lead's word of Dec 7, 2026, 9:13 PM
+    // MT: "YES your pick: the name of the lock written whole in chest.ts, in the sha of the lock row").
+    const code = readFileSync(new URL('../../../src/ui/binders/chest.ts', import.meta.url), 'utf8');
+    const whole = ['\'', '"', '`'].some((mark) => code.includes(`${mark}${LOCK_WELL}${mark}`));
+    expect(whole, `${LOCK_WELL} stands whole between quotes in src/ui/binders/chest.ts`).toBe(true);
+  });
 
   it('a chest with a change ready shows no item before the choice', () => {
     const told: string[] = [];
