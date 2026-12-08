@@ -285,7 +285,8 @@ describe('contract 3: the box, the forms and the closed lists', () => {
     ctx.emit({ type: 'weaponFired', slot: 0, weapon: state.meta.start.loadout.starter, form: 'base', beat: 'end', pos, last: true });
     ctx.emit({ type: 'ringFell', fight: 0 });
     const events = ctx.takeEvents();
-    expect(events.map((x) => x.type)).toEqual(['enemyHit', 'attackBeat', 'hazardEnded', 'weaponFired', 'ringFell']);
+    // The stub tells the body's birth first, as the real enemies do (tests/sim/integration/stub-beside-real.test.ts).
+    expect(events.map((x) => x.type)).toEqual(['enemySpawned', 'enemyHit', 'attackBeat', 'hazardEnded', 'weaponFired', 'ringFell']);
     expect(events.every((x) => x.tick === state.clock.tick)).toBe(true);
     for (const x of events) expect(EVENT_TYPES).toContain(x.type);
   });
