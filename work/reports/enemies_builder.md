@@ -81,7 +81,8 @@ STATED by read of the named lines unless said.
   site barred by a solid: tests/sim/enemies/site-solid.test.ts; Briar Snags through landRuleAttackNumber:
   landrule.ts reads it (O1882); the leech's contact: RULED closed by the lead (O575, Dec 7, 12:28 AM MT).
 - O711's three NOT DONE: the land rules' rev 9 is on main with the rest of that builder's work;
-  `landRuleMet` is built (ENEMIES 24; index.ts sends it once a run); the site barred by a `solid` hazard:
+  `landRuleMet` is built (the director says it once a run: src/sim/director/index.ts l.1748 and
+  rule-met.ts; tests/sim/director/rule-met.test.ts); the site barred by a `solid` hazard:
   site-solid.test.ts. The budget itself: tests/sim/director/file-budget.test.ts.
 - O827, A CORRECTION OF MY LINE OF DEC 7: I answered it with the cards' Keep a way out (index.ts, askWay),
   which is not what the row asks. The SAFE of the minute's SLOTS (l.645 "no safe eligible body", l.661 "if
