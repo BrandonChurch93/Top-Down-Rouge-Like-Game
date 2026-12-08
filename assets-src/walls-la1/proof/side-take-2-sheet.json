@@ -1,0 +1,748 @@
+{
+ "made": "python3 assets-src/walls-la1/proof_side_take2.py out/work/floors/side2/today-left out/work/floors/side2/offer-left out/work/floors/side2/today-right out/work/floors/side2/offer-right out/work/floors/side2/knight \"main c1274b26\"",
+ "dry": false,
+ "the_tree_of_the_stills": "07ed1a8c91808bfcfb303ba5e426cd91f6541caa",
+ "the_tree_of_this_script": "8f27a3024b800d7515acc7ab9912dcebd876617f",
+ "main": "main c1274b26",
+ "GROW_px": 3,
+ "PLACE_px": 16,
+ "the_offer": {
+  "what": "the side walls' gate bay as take 2 painted it, laid into the kept left run and, turned over left to right, into the kept right run, by script; nothing of the game is cut; nothing past the face line is laid",
+  "take": "Dusk Knight - Working - Side gate LA1 bars standing - take 2 - 941x1671.png",
+  "take_sha256": "816eb109e179eef03e1b2b868ccab020d4169d7d9dfa6ef24f2c990cae9b12c1",
+  "bay_rows_px": [
+   1674,
+   1873
+  ],
+  "kept_iron_rows_px": [
+   1676,
+   1870
+  ],
+  "the_take_lies_nearest_shifted_by_px": [
+   8,
+   0
+  ],
+  "the_take_lies_apart_of_255": {
+   "there": 17.74,
+   "unshifted": 50.09,
+   "the_next_nearest_shift": 22.53
+  },
+  "px_of_the_take_past_the_face_line_in_the_bays_rows_not_laid": 0,
+  "the_kept_right_bay_apart_from_the_kept_left_bay_of_255": 5.12,
+  "frames_added": 0,
+  "picks": {
+   "CROP": [
+    1560,
+    1990
+   ],
+   "CANVAS": [
+    242,
+    430
+   ],
+   "OFFSET": 33,
+   "RIM": 2,
+   "SHIFT_2": 12,
+   "EDGE": 14
+  },
+  "run_left": {
+   "px_that_differ_in_the_whole_run": 19308,
+   "columns_that_differ": [
+    4,
+    103
+   ],
+   "rows_that_differ": [
+    1674,
+    1872
+   ],
+   "turned_over": false
+  },
+  "run_right": {
+   "px_that_differ_in_the_whole_run": 20696,
+   "columns_that_differ": [
+    7,
+    110
+   ],
+   "rows_that_differ": [
+    1674,
+    1872
+   ],
+   "turned_over": true
+  },
+  "files": {
+   "run_left.png": "69aec47d3fc754ea02d39b514a6ada67affa150bd038b7957fdc4ba1839c5bf0",
+   "run_left_1.png": "295bf429ff0fd96cc27daa2088bce1921a455032f9fba027b6b98dc37af923e8",
+   "run_left_2.png": "b029be1e26c3607917e420296705c52406c8545951412b02cf6a28dec6bb0238",
+   "run_right.png": "41dc48a8bedfb168881ad0637023adf551397a7c74ddd98d34d89969f0706def",
+   "run_right_1.png": "b81ca0ee7309ad7c5efc11f1625abac1644ef4e8769b350127226dbf9e4b2476",
+   "run_right_2.png": "686229e7821977650e76e4b863d7f9897112e9058b2c3a774b0aa920d4340c52"
+  }
+ },
+ "where_the_gates_shade_falls_on_the_files": {
+  "left, today": {
+   "the_post_columns_of_the_wall": [
+    56,
+    59
+   ],
+   "paving_toward_the_field_of_255": 74.0,
+   "paving_away_from_the_field_of_255": 123.4,
+   "the_darker_side_is": "toward the field"
+  },
+  "left, the take": {
+   "the_post_columns_of_the_wall": [
+    50,
+    59
+   ],
+   "paving_toward_the_field_of_255": 86.9,
+   "paving_away_from_the_field_of_255": 129.5,
+   "the_darker_side_is": "toward the field"
+  },
+  "right, today": {
+   "the_post_columns_of_the_wall": [
+    56,
+    59
+   ],
+   "paving_toward_the_field_of_255": 121.9,
+   "paving_away_from_the_field_of_255": 72.6,
+   "the_darker_side_is": "away from the field"
+  },
+  "right, the take turned over": {
+   "the_post_columns_of_the_wall": [
+    44,
+    53
+   ],
+   "paving_toward_the_field_of_255": 86.9,
+   "paving_away_from_the_field_of_255": 129.5,
+   "the_darker_side_is": "toward the field"
+  }
+ },
+ "the_left_bays_light_on_the_files": {
+  "away_from_the_field_kept_of_255": 99.2,
+  "away_from_the_field_take_of_255": 114.8,
+  "the_last_six_columns_before_the_walls_dark_edge_kept_of_255": 99.7,
+  "the_last_six_columns_before_the_walls_dark_edge_take_of_255": 125.9
+ },
+ "windows": [
+  {
+   "wall": "left",
+   "window": "ipad",
+   "today": "out/work/floors/side2/today-left/walls-ipad-side-in-the-game.png",
+   "sha256_today": "94e659ab82a95a3ab7ce6152013963c9c119522e03a09f6446fd2c87004a5703",
+   "offer": "out/work/floors/side2/offer-left/walls-ipad-side-in-the-game.png",
+   "sha256_offer": "9a2b8d3b17d0853507bfd898c8b544b8fd2afbeed93db48cf5d235dc5c2e66ee",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 220,
+   "bodies": 9,
+   "rider": {
+    "x": -14.522666666666636,
+    "y": 0
+   },
+   "view": {
+    "x": -11.705771365940052,
+    "y": -0.46765371804359734,
+    "w": 15.588457268119896,
+    "h": 11.691342951089922
+   },
+   "px_a_L": 131.379,
+   "the_bays_box_px": [
+    63,
+    682,
+    201,
+    955
+   ],
+   "the_face_line_px": 197.1,
+   "the_walls_outer_side_px": 58.4,
+   "px_that_differ": 34265,
+   "they_lie_in_px": [
+    66,
+    685,
+    198,
+    952
+   ],
+   "where_the_facts_view_puts_the_bay_px": [
+    58.4,
+    696.8,
+    197.1,
+    962.1
+   ],
+   "the_drawn_bay_stands_off_px": [
+    4.3,
+    -10.9
+   ],
+   "iron_today": {
+    "px": 1826,
+    "wide_px": 16,
+    "tall_px": 261
+   },
+   "iron_offer": {
+    "px": 4935,
+    "wide_px": 61,
+    "tall_px": 264
+   }
+  },
+  {
+   "wall": "left",
+   "window": "wide",
+   "today": "out/work/floors/side2/today-left/walls-wide-side-in-the-game.png",
+   "sha256_today": "84b9597faacdf8d64384f44df0d37fde9f9c3737770103654499a819ff85807c",
+   "offer": "out/work/floors/side2/offer-left/walls-wide-side-in-the-game.png",
+   "sha256_offer": "b2e44e8fa452a967f25feef5269a6a4a95ba14fb406f7ce5461c3ae233d5a0a5",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 220,
+   "bodies": 9,
+   "rider": {
+    "x": -14.527999999999968,
+    "y": 0
+   },
+   "view": {
+    "x": -10.5,
+    "y": -0.40500000000000025,
+    "w": 18,
+    "h": 10.125
+   },
+   "px_a_L": 106.667,
+   "the_bays_box_px": [
+    52,
+    469,
+    163,
+    692
+   ],
+   "the_face_line_px": 160.0,
+   "the_walls_outer_side_px": 47.4,
+   "px_that_differ": 22604,
+   "they_lie_in_px": [
+    55,
+    472,
+    160,
+    689
+   ],
+   "where_the_facts_view_puts_the_bay_px": [
+    47.4,
+    475.5,
+    160.0,
+    690.9
+   ],
+   "the_drawn_bay_stands_off_px": [
+    3.8,
+    -2.7
+   ],
+   "iron_today": {
+    "px": 1071,
+    "wide_px": 12,
+    "tall_px": 212
+   },
+   "iron_offer": {
+    "px": 3186,
+    "wide_px": 49,
+    "tall_px": 214
+   }
+  },
+  {
+   "wall": "left",
+   "window": "phoneUpright",
+   "today": "out/work/floors/side2/today-left/walls-phoneUpright-side-in-the-game.png",
+   "sha256_today": "1b822149849914c0aafc878aeb064e621e5dcd161d7543b7db85bc505053eade",
+   "offer": "out/work/floors/side2/offer-left/walls-phoneUpright-side-in-the-game.png",
+   "sha256_offer": "5a24b20969c8d5261435fd8c61b8dd25a40c2923cbcccbb49483efee6ed238b0",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 220,
+   "bodies": 9,
+   "rider": {
+    "x": -14.522666666666636,
+    "y": 0
+   },
+   "view": {
+    "x": -14.578191609056141,
+    "y": 0.5963188603474716,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "px_a_L": 128.589,
+   "the_bays_box_px": [
+    19,
+    1066,
+    153,
+    1333
+   ],
+   "the_face_line_px": 149.5,
+   "the_walls_outer_side_px": 13.8,
+   "px_that_differ": 32817,
+   "they_lie_in_px": [
+    22,
+    1069,
+    150,
+    1330
+   ],
+   "where_the_facts_view_puts_the_bay_px": [
+    13.8,
+    1071.5,
+    149.5,
+    1331.2
+   ],
+   "the_drawn_bay_stands_off_px": [
+    4.4,
+    -1.8
+   ],
+   "iron_today": {
+    "px": 1615,
+    "wide_px": 14,
+    "tall_px": 256
+   },
+   "iron_offer": {
+    "px": 4794,
+    "wide_px": 59,
+    "tall_px": 258
+   }
+  },
+  {
+   "wall": "left",
+   "window": "phoneSideways",
+   "today": "out/work/floors/side2/today-left/walls-phoneSideways-side-in-the-game.png",
+   "sha256_today": "f6123766cfce9d0f3ccf2082a7a299c1d3a324c1d4b28206fee10884ea6d2df0",
+   "offer": "out/work/floors/side2/offer-left/walls-phoneSideways-side-in-the-game.png",
+   "sha256_offer": "2910858423322e54a2ea9a826770f308533eff76cfee13c21c6e0eacb17e48b2",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 220,
+   "bodies": 9,
+   "rider": {
+    "x": -14.527999999999968,
+    "y": 0
+   },
+   "view": {
+    "x": -9.561352327542146,
+    "y": -0.36675009720900853,
+    "w": 19.87729534491571,
+    "h": 9.168752430225204
+   },
+   "px_a_L": 128.589,
+   "the_bays_box_px": [
+    62,
+    503,
+    196,
+    770
+   ],
+   "the_face_line_px": 192.9,
+   "the_walls_outer_side_px": 57.2,
+   "px_that_differ": 32880,
+   "they_lie_in_px": [
+    65,
+    506,
+    193,
+    767
+   ],
+   "where_the_facts_view_puts_the_bay_px": [
+    57.2,
+    506.8,
+    192.9,
+    766.5
+   ],
+   "the_drawn_bay_stands_off_px": [
+    4.0,
+    -0.2
+   ],
+   "iron_today": {
+    "px": 1660,
+    "wide_px": 14,
+    "tall_px": 255
+   },
+   "iron_offer": {
+    "px": 4709,
+    "wide_px": 59,
+    "tall_px": 258
+   }
+  },
+  {
+   "wall": "right",
+   "window": "ipad",
+   "today": "out/work/floors/side2/today-right/walls-ipad-right-side-in-the-game.png",
+   "sha256_today": "7dc361bc5dcf82eec732c2b0fdd666a413c2ed4dee6175e2868b4381fea8825b",
+   "offer": "out/work/floors/side2/offer-right/walls-ipad-right-side-in-the-game.png",
+   "sha256_offer": "4f015c226b28d7eb6e827dfbcd86923ab370c5420c8b1f0d502a8b9bc24da382",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 220,
+   "bodies": 10,
+   "rider": {
+    "x": 14.522666666666636,
+    "y": 0
+   },
+   "view": {
+    "x": 11.705771365940052,
+    "y": -0.46765371804359734,
+    "w": 15.588457268119896,
+    "h": 11.691342951089922
+   },
+   "px_a_L": 131.379,
+   "the_bays_box_px": [
+    1848,
+    693,
+    1993,
+    965
+   ],
+   "the_face_line_px": 1850.9,
+   "the_walls_outer_side_px": 1989.6,
+   "px_that_differ": 36919,
+   "they_lie_in_px": [
+    1851,
+    696,
+    1990,
+    962
+   ],
+   "where_the_facts_view_puts_the_bay_px": [
+    1850.9,
+    696.8,
+    1989.6,
+    962.1
+   ],
+   "the_drawn_bay_stands_off_px": [
+    0.2,
+    -0.4
+   ],
+   "iron_today": {
+    "px": 1884,
+    "wide_px": 15,
+    "tall_px": 260
+   },
+   "iron_offer": {
+    "px": 5004,
+    "wide_px": 60,
+    "tall_px": 263
+   }
+  },
+  {
+   "wall": "right",
+   "window": "wide",
+   "today": "out/work/floors/side2/today-right/walls-wide-right-side-in-the-game.png",
+   "sha256_today": "17022d4e0c06e2a473e0613a3824c5ebf858b6c4bdb40e4441c18a868b470a2b",
+   "offer": "out/work/floors/side2/offer-right/walls-wide-right-side-in-the-game.png",
+   "sha256_offer": "c710a66532b33349d24f999208428d4cccbc3b95432cc0e1e0bc8150a1651751",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 220,
+   "bodies": 10,
+   "rider": {
+    "x": 14.527999999999968,
+    "y": 0
+   },
+   "view": {
+    "x": 10.5,
+    "y": -0.40500000000000025,
+    "w": 18,
+    "h": 10.125
+   },
+   "px_a_L": 106.667,
+   "the_bays_box_px": [
+    1757,
+    471,
+    1876,
+    694
+   ],
+   "the_face_line_px": 1760.0,
+   "the_walls_outer_side_px": 1872.6,
+   "px_that_differ": 24348,
+   "they_lie_in_px": [
+    1760,
+    474,
+    1873,
+    691
+   ],
+   "where_the_facts_view_puts_the_bay_px": [
+    1760.0,
+    475.5,
+    1872.6,
+    690.9
+   ],
+   "the_drawn_bay_stands_off_px": [
+    0.2,
+    -0.7
+   ],
+   "iron_today": {
+    "px": 1208,
+    "wide_px": 12,
+    "tall_px": 212
+   },
+   "iron_offer": {
+    "px": 3208,
+    "wide_px": 49,
+    "tall_px": 214
+   }
+  },
+  {
+   "wall": "right",
+   "window": "phoneUpright",
+   "today": "out/work/floors/side2/today-right/walls-phoneUpright-right-side-in-the-game.png",
+   "sha256_today": "3831af825fb5874731b76523ed8d2cf3ea16140599bf836882fe3a4cf4de970c",
+   "offer": "out/work/floors/side2/offer-right/walls-phoneUpright-right-side-in-the-game.png",
+   "sha256_offer": "3b69ff9dbd16f0d10567e80c7096ba80c046234fa6e43951dbbb6ba0f744c268",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 220,
+   "bodies": 9,
+   "rider": {
+    "x": 14.533333333333301,
+    "y": 0
+   },
+   "view": {
+    "x": 14.588884751322853,
+    "y": 0.5963188603474716,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "px_a_L": 128.589,
+   "the_bays_box_px": [
+    1025,
+    1068,
+    1167,
+    1335
+   ],
+   "the_face_line_px": 1028.1,
+   "the_walls_outer_side_px": 1163.9,
+   "px_that_differ": 35496,
+   "they_lie_in_px": [
+    1028,
+    1071,
+    1164,
+    1332
+   ],
+   "where_the_facts_view_puts_the_bay_px": [
+    1028.1,
+    1071.5,
+    1163.9,
+    1331.2
+   ],
+   "the_drawn_bay_stands_off_px": [
+    0.0,
+    0.2
+   ],
+   "iron_today": {
+    "px": 1661,
+    "wide_px": 14,
+    "tall_px": 255
+   },
+   "iron_offer": {
+    "px": 4755,
+    "wide_px": 59,
+    "tall_px": 258
+   }
+  },
+  {
+   "wall": "right",
+   "window": "phoneSideways",
+   "today": "out/work/floors/side2/today-right/walls-phoneSideways-right-side-in-the-game.png",
+   "sha256_today": "5075f0410cee6103a44a67da4f739de6839ef35ca0d2069c6df5c80dd5a49bb3",
+   "offer": "out/work/floors/side2/offer-right/walls-phoneSideways-right-side-in-the-game.png",
+   "sha256_offer": "c99a44c1dba893ef77c7fd909cbb7d7496fa77b65a79758200362fe6f38e68fb",
+   "seed": 20261202,
+   "level": "LA1.3",
+   "tick": 220,
+   "bodies": 10,
+   "rider": {
+    "x": 14.533333333333301,
+    "y": 0
+   },
+   "view": {
+    "x": 9.561352327542146,
+    "y": -0.36675009720900853,
+    "w": 19.87729534491571,
+    "h": 9.168752430225204
+   },
+   "px_a_L": 128.589,
+   "the_bays_box_px": [
+    2360,
+    503,
+    2502,
+    770
+   ],
+   "the_face_line_px": 2363.1,
+   "the_walls_outer_side_px": 2498.8,
+   "px_that_differ": 35492,
+   "they_lie_in_px": [
+    2363,
+    506,
+    2499,
+    767
+   ],
+   "where_the_facts_view_puts_the_bay_px": [
+    2363.1,
+    506.8,
+    2498.8,
+    766.5
+   ],
+   "the_drawn_bay_stands_off_px": [
+    0.0,
+    -0.2
+   ],
+   "iron_today": {
+    "px": 1667,
+    "wide_px": 14,
+    "tall_px": 255
+   },
+   "iron_offer": {
+    "px": 4706,
+    "wide_px": 59,
+    "tall_px": 258
+   }
+  }
+ ],
+ "the_knight_by_the_gate": {
+  "still": "out/work/floors/side2/knight/walls-ipad-side-in-the-game.png",
+  "sha256": "22535c02c41113bd4c4a8eadf814d142699f1b48ff309dea43a026ecf1ea684d",
+  "tick": 249,
+  "bodies": 11,
+  "rider": {
+   "x": -16.455999999999964,
+   "y": 0
+  },
+  "the_knight_stands_from_the_face_line_L": 1.544,
+  "above_the_bays_middle_L": -0.0,
+  "iron_by_the_bay": {
+   "px": 4839,
+   "wide_px": 60,
+   "tall_px": 263
+  },
+  "made": "node tests/world/floors/dev/walls-still.mjs --windows ipad --in 1.3,2.4 --near 0.3 --seconds 40 --seed 20261202 --side --own-view --offer out/work/floors/side2-offer --packed"
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The side gate's second and last take, today beside the take laid in by script, both side walls, LA1.3, page 1 of 2, the iPad, the computer and the take as it came, main c1274b26 - 1882x5100.jpg",
+   "bytes": 2832563,
+   "quality": 92,
+   "size": [
+    1882,
+    5100
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The side gate's second and last take, today beside the take laid in by script, both side walls, LA1.3, page 2 of 2, both phones and the knight beside the gate, main c1274b26 - 1590x2574.jpg",
+   "bytes": 1195648,
+   "quality": 92,
+   "size": [
+    1590,
+    2574
+   ]
+  }
+ ],
+ "the_panels_cuts": [
+  {
+   "wall": "left",
+   "window": "ipad",
+   "zoom": 1,
+   "cut_px": [
+    25,
+    588,
+    406,
+    1048
+   ]
+  },
+  {
+   "wall": "right",
+   "window": "ipad",
+   "zoom": 1,
+   "cut_px": [
+    1646,
+    599,
+    2027,
+    1059
+   ]
+  },
+  {
+   "wall": "left",
+   "window": "wide",
+   "zoom": 1,
+   "cut_px": [
+    21,
+    394,
+    330,
+    767
+   ]
+  },
+  {
+   "wall": "right",
+   "window": "wide",
+   "zoom": 1,
+   "cut_px": [
+    1594,
+    396,
+    1903,
+    769
+   ]
+  },
+  {
+   "wall": "left",
+   "window": "ipad",
+   "zoom": 2,
+   "cut_px": [
+    47,
+    654,
+    270,
+    982
+   ]
+  },
+  {
+   "wall": "right",
+   "window": "ipad",
+   "zoom": 2,
+   "cut_px": [
+    1782,
+    665,
+    2005,
+    993
+   ]
+  },
+  {
+   "the_knight_by_the_gate_cut_px": [
+    6,
+    593,
+    610,
+    1066
+   ]
+  },
+  {
+   "wall": "left",
+   "window": "phoneUpright",
+   "zoom": 1,
+   "cut_px": [
+    0,
+    974,
+    373,
+    1424
+   ]
+  },
+  {
+   "wall": "right",
+   "window": "phoneUpright",
+   "zoom": 1,
+   "cut_px": [
+    806,
+    976,
+    1179,
+    1426
+   ]
+  },
+  {
+   "wall": "left",
+   "window": "phoneSideways",
+   "zoom": 1,
+   "cut_px": [
+    25,
+    412,
+    398,
+    862
+   ]
+  },
+  {
+   "wall": "right",
+   "window": "phoneSideways",
+   "zoom": 1,
+   "cut_px": [
+    2162,
+    412,
+    2535,
+    862
+   ]
+  }
+ ]
+}
