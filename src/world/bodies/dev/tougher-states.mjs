@@ -13,7 +13,7 @@
 // THE NOTE (dev.ts, statesOf, rideThroughStates): from the first tick a level holds a regular with a further picture
 // the scene is asked its list on EVERY tick, three times, under the player's Flashing on, reduced and off; each draw
 // of such a body is noted by the word of its body and the state its item says (flash, hit, held, heldFlash, dying,
-// dyingHeld, leaving, other), with the `picture` it carried and the part of every frame and made shape laid, and
+// dyingHeld, spent, leaving, other), with the `picture` it carried and the part of every frame and made shape laid, and
 // the draws that went `wrong` (a picture that is not the word's, or a frame of the other picture's part) are counted.
 // THE STILLS: the first ride keeps, for each state the sheet shows, the tick a body in it stands well inside the view
 // with the fewest others near it and, of equals, farthest from the knight (the

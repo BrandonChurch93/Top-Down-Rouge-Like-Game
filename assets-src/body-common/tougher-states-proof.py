@@ -15,6 +15,8 @@ The script STOPS, and writes nothing, where
   - a measure was not made on a clean tree, or the windows are not of one tree, seed, ride and starter,
   - a draw went wrong: a body with the word carried another picture than the further or laid a frame of the first
     part (IT FELL TO THE FIRST PICTURE), or one without the word carried a picture or laid a frame of the further part,
+  - a body that should have been drawn laid nothing, or a dead body whose own death is spent laid a frame (the page
+    names the spent apart: `spent`),
   - a draw's item named a body whose word the page did not know,
   - the level before the setting's drew a body with the word,
   - no look was met both with the word and without it, well inside the view, under a hit, in the ice or dying (the
@@ -52,10 +54,10 @@ SHEETS = [
 # the states the sheet shows, in its order: each by the first look, in the bodies' order, with a still of both words in that window
 SHEET = ['flash', 'held', 'dying']
 FLASHINGS = ['on', 'reduced', 'off']
-TAGS = ['flash', 'hit', 'held', 'heldFlash', 'dying', 'dyingHeld', 'leaving', 'other']
+TAGS = ['flash', 'hit', 'held', 'heldFlash', 'dying', 'dyingHeld', 'spent', 'leaving', 'other']
 # the states the order names, as an item says them: under Flashing off the scene sets no flag of a hit, so a hit is its hit clip there
 ORDERED = [('on', 'flash'), ('reduced', 'flash'), ('off', 'hit'), ('on', 'held'), ('on', 'dying')]
-TAG_WORDS = {'flash': 'under a hit (the flag)', 'hit': 'in its hit clip, no flag', 'held': 'held in the ice', 'heldFlash': 'held and hit', 'dying': 'dying', 'dyingHeld': 'dying inside a Freeze', 'leaving': 'going off', 'other': 'none of these'}
+TAG_WORDS = {'flash': 'under a hit (the flag)', 'hit': 'in its hit clip, no flag', 'held': 'held in the ice', 'heldFlash': 'held and hit', 'dying': 'dying', 'dyingHeld': 'dying inside a Freeze', 'spent': 'dead, its own death spent', 'leaving': 'going off', 'other': 'none of these'}
 LARGE = 3          # the enlarged cell: each pixel of the still this many times, no smoothing
 MIDDLE = 3 / 4     # and it holds the middle of the still, three of its four radii to each side (the sheet's 3 MB)
 PAD, GAP = 10, 16
@@ -86,7 +88,12 @@ def gate(where, look, n, word, awaited):
                 stop(f"{at}: {t['wrong']} of {t['draws']} draw(s) went wrong, frames by part {t['parts']}, pictures {t['pictures']}; the first named: {n['wrongAt'][:3]}")
             if t['draws'] and list(t['pictures']) != [picture]:
                 stop(f"{at}: pictures {t['pictures']}: {picture} alone was awaited")
-            if t['draws'] > t['nothing'] and not t['parts'].get(mine, 0):
+            if tag == 'spent':
+                if t['nothing'] != t['draws'] or t['parts']:
+                    stop(f"{at}: {t['draws'] - t['nothing']} of {t['draws']} draw(s) laid a frame, by part {t['parts']}: a body whose own death is spent lays nothing")
+            elif t['nothing']:
+                stop(f"{at}: {t['nothing']} of {t['draws']} draw(s) laid no frame of either part: a body that should have been drawn was not")
+            elif t['draws'] and not t['parts'].get(mine, 0):
                 stop(f"{at}: {t['draws']} draw(s) and no frame of {mine}")
     if not awaited and draws:
         stop(f"{where}: {look}: {draws} draw(s) of a body {'with' if word == 'tougher' else 'without'} the word, none was awaited")
