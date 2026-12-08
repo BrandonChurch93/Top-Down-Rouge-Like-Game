@@ -52,6 +52,8 @@ export const STALL_WATCH = `(() => {
     const row = { lengthMs: last === null ? 0 : t - last, ownMs: own };
     own = 0;
     last = t;
+    // The picture that just ended, for a check whose own watch looks after this one in the same picture.
+    S.now = row;
     try {
       const g = window.game;
       const state = g && g.state ? g.state() : null;
