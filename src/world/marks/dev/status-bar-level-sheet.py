@@ -1,11 +1,12 @@
 # THE ROW UNDER A BOSS'S BAR WITH THE GAPS EVEN AND THE TOPS LEVEL: A SHEET A WINDOW, THE BAR'S LEFT HALF AT
 # TRUE SIZE, HELD, three columns side by side (MARKS 151; the lead's word of Dec 8, 2026, 2:35 AM MT: "the
 # marks tops level and the gaps even under the bar, red first on your page, a held sheet a window"):
-#   A  FLUSH (`flush`), the working way: what is drawn of the first mark at the bar's left edge, the marks a
+#   A  FLUSH (`flush`), the way before: what is drawn of the first mark at the bar's left edge, the marks a
 #      chip's step apart by their middles, each on the middle of its chip;
 #   B  THE GAPS EVEN (`even`): A with one length between the rooms of two neighbours;
 #   C  THE GAPS EVEN AND THE TOPS LEVEL (`level`): B with each mark lifted so that its top stands at the top of
-#      its chip.
+#      its chip. THE WORKING WAY since the lead's ruling of Dec 8, 2026, 3:31 AM MT, point 1 (MARKS 156: the
+#      words of this sheet said A was, as it was when the sheet was first made).
 # THE ROWS are the count's (dev/boss-row-count.mjs --out; tests/world/marks/boss-row-rides.json), taken by the
 # rule of the sheet of MARKS 149 (dev/status-bar-flush-sheet.py, rows_of), not typed here: each of the five
 # alone; of the rows of two marks and more the MULTI the rides stand in after most moments; and the row of
@@ -319,13 +320,13 @@ def main():
     broad = PAD + LABEL + len(COLS) * (cut_w + GUTTER) - GUTTER + PAD
     fb_, fs, ft, fl = S.font(13, True), S.font(12), S.font(16, True), S.font(12, True)
     said = {
-        "A": "A  FLUSH, the working way: the marks a chip's step apart by their middles, each on the middle of its chip",
+        "A": "A  FLUSH, the way before: the marks a chip's step apart by their middles, each on the middle of its chip",
         "B": "B  THE GAPS EVEN: one length between the rooms of two neighbours. An offer.",
-        "C": "C  THE GAPS EVEN AND THE TOPS LEVEL: B, each mark lifted to the top of its chip. An offer.",
+        "C": "C  THE GAPS EVEN AND THE TOPS LEVEL: B, each mark lifted to the top of its chip. The working way.",
     }
     head = [
         (ft, f"THE ROW UNDER A BOSS'S BAR WITH THE GAPS EVEN AND THE TOPS LEVEL: {WINDOWS[a.window]}, {CHIPS[a.chip]} ({chip:.0f} px), look B, the grass, THE BAR'S LEFT HALF AT TRUE SIZE. HELD."),
-        (fs, f"Every picture is a cut of a still the game's own drawer drew on the dev page, HELD (no time passes), the row handed by hand: a stand-in of the bar, with no strip, nothing of it in the game. The two ticks over a cut are the bar's left end and its middle. A: the working way, what is drawn of the first mark at the bar's left edge. B: the same row with one length of bare room between two neighbours. C: B with each mark lifted so that its top stands at the top of its chip. The order is the contract's in all three: {names}."),
+        (fs, f"Every picture is a cut of a still the game's own drawer drew on the dev page, HELD (no time passes), the row handed by hand: a stand-in of the bar, with no strip, nothing of it in the game. The two ticks over a cut are the bar's left end and its middle. A: the way before, what is drawn of the first mark at the bar's left edge. B: the same row with one length of bare room between two neighbours. C, the working way: B with each mark lifted so that its top stands at the top of its chip. The order is the contract's in all three: {names}."),
         (fs, f"THE ROWS are the count's own, by the rule of the sheet of MARKS 149: each of the five alone, the {F.MULTI} rows of two marks and more that the rides of main stand in after most moments, and the row of five; then the lay's own rows of {' and '.join(str(n) for n in LAY)}. In the row of five and in the lay's own rows Chill bears {stacks} stacks, by hand (the pips); the rows handed bear none. Beside a row of the count: after how many of its {moments} moments the rides stand in it."),
         (fs, f"READ BACK from the drawn pictures: the bar is {b['w']:.0f} px broad, {b['w'] / pt:.0f} points of this window ({f0['width']} px, {pt} px a point), its left edge at x {left} px, its foot at y {bottom} px. THE FIRST DRAWN PIXEL of a row is the pixel that holds the bar's left edge{late_said}. THE BARE ROOM between two drawn neighbours, over all rows: A {min(gaps['A'])} to {max(gaps['A'])} px; B {min(gaps['B'])} to {max(gaps['B'])} px; C {min(gaps['C'])} to {max(gaps['C'])} px. THE TOPS, in whole bare pixel rows under the bar: A {min(tops['A'])} to {max(tops['A'])}; B {min(tops['B'])} to {max(tops['B'])}; C {min(tops['C'])} to {max(tops['C'])}. THE FEET, so many pixel rows under the bar: A {min(feet['A'])} to {max(feet['A'])}; B {min(feet['B'])} to {max(feet['B'])}; C {min(feet['C'])} to {max(feet['C'])}: in C the feet are less level than before."),
         (fs, f"PROVED by the script before it wrote: {len(keys)} stills, every one HELD, of one bar, with no strip and in no order asked; each row as many marks apart as its words, every pixel of it under the bar and within the bar's breadth; which mark stands where told from its own pixels against the stills of the five alone (the least clear {least[0]:.1f} times nearer its own than the next); the first drawn pixel of a row one pixel in A, B and C, the pixel that holds the bar's left edge{' in all but ' + str(len(late)) + ' rows, there the next' if late else ' in every row'}; the bare room between two neighbours one length within {allow:.1f} px in B and in C and not in A; every mark of B on the pixel rows it stands on in A, every mark of C in the columns it stands in in B; the tops one line within {TOP_PX} px in C and not in A nor in B; A and B ONE picture, pixel for pixel, in the {len(rows) - multi} rows of one mark and two in the {multi} rows of more; B and C two pictures in {two_bc} rows of {len(rows)}, among them all {up_rows} that hold a mark lifted by a pixel row or more."),
