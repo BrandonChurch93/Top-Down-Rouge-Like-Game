@@ -5,7 +5,7 @@ import { summonerRaiseCount } from '../../../src/data/index';
 import type { Enemy, Hazard, Vec } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/bodies';
 import { keysOf } from '../../../src/sim/enemies/hand';
-import { classOf, num } from '../../../src/sim/enemies/reads';
+import { classOf, markTougher, num } from '../../../src/sim/enemies/reads';
 import { castCap, castCount, castSpots, inSummonGrace, isSummon, liveAdds, liveAddsCap, summoner, summonerCard, swarmBody } from '../../../src/sim/enemies/summoner';
 import { makeHandBed } from './handbed';
 import type { HandBed } from './handbed';
@@ -96,11 +96,11 @@ describe('Raise, Summoner', () => {
     }
   });
 
-  it('stands its strike and its recovery, then cools down from the recovery\'s end, sooner on a tougher level', () => {
+  it('stands its strike and its recovery, then cools down from the recovery\'s end, sooner for a tougher body', () => {
     for (const tough of [false, true]) {
       const { bed, e } = bedWith(HEXER, 'regular', RAISE);
-      const { state, ctx, data } = bed;
-      if (tough) state.meta.level = { ...state.meta.level, level: data.number('tier2_from_level') };
+      const { state, ctx } = bed;
+      if (tough) markTougher(e);
       const k = keysOf(e);
       bed.step(1 + ctx.ticks(num(RAISE, 'tell_s')));
       expect(k.st).toBe('strike');

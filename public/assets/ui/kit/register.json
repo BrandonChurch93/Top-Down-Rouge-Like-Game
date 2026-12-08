@@ -3525,7 +3525,7 @@
         "found_banner",
         "land_rules"
       ],
-      "hold": "run"
+      "hold": "menus"
     },
     "icon.close": {
       "file": "kit/icon.close.png",
@@ -4001,7 +4001,7 @@
         "found_banner",
         "land_rules"
       ],
-      "hold": "run"
+      "hold": "menus"
     },
     "icon.hits_taken": {
       "file": "kit/icon.hits_taken.png",
@@ -5200,7 +5200,7 @@
       "awaited_by": [
         "chest"
       ],
-      "hold": "run"
+      "hold": "menus"
     },
     "marker.chest": {
       "file": "kit/marker.chest.png",
@@ -6424,7 +6424,7 @@
       "awaited_by": [
         "hud"
       ],
-      "hold": "run"
+      "hold": "menus"
     },
     "plate.lesson": {
       "file": "kit/plate.lesson.png",
@@ -7519,7 +7519,7 @@
         "victory",
         "defeat"
       ],
-      "hold": "run"
+      "hold": "menus"
     },
     "section.strip.gold": {
       "file": "kit/section.strip.gold.png",
@@ -7623,7 +7623,7 @@
         "says": "made of 2048 x 214 px at 1896 x 198: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/section.strip.iron.webp",
-      "hold": "run"
+      "hold": "menus"
     },
     "section.strip.iron.tall": {
       "file": "kit/section.strip.iron.tall.webp",

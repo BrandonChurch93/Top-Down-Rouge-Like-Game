@@ -100,6 +100,7 @@ function windowsOf(root, W) {
  * (of the surest kind of measure there is for it, HOW); `windows` holds the same for each window by its name,
  * `rect` is the box of the element that draws it there, in px of the window, where the page gives it a place, and
  * `places` every layout that gives it a place (its largest there), by the window's name and the layout's.
+ * `layouts`: every layout that draws it in any window, place or none, to the surest kind of measure there (KIT 107).
  * `plates`: every place a composed page draws a plate not turned ({ part, window, kind, layout, rect, scale: a px of the picture drawn as so many of the window, run: the px of the picture left between its caps }).
  * `noRun`: every place a composed page draws a plate with no run left between its caps ({ part, file, window, kind, layout, rect: the element's box in px of the window }).
  */
@@ -134,6 +135,9 @@ export async function drawsOf(root, made) {
       if (more(d.windows[win.name] ?? null)) d.windows[win.name] = at;
       // Every layout that gives it a place, by window: the largest of each.
       if (rect) { const key = `${win.name}\n${layout}`; const was = (d.places ??= {})[key]; if (was === undefined || scale > was.scale) d.places[key] = at; }
+      // KIT 107: every layout that draws it at all, with the surest kind of measure there (a place or none): read by the base table's
+      // line that no ride's screen draws a picture the ride has let go.
+      { const was = (d.layouts ??= {})[layout]; if (was === undefined || HOW.indexOf(how) < HOW.indexOf(was)) d.layouts[layout] = how; }
       if (shown) d.shown = [Math.max(d.shown?.[0] ?? 0, shown[0]), Math.max(d.shown?.[1] ?? 0, shown[1])];
       draws.set(file, d);
     };
