@@ -75,6 +75,23 @@ describe('the counter of a boss\'s row (MARKS 145)', () => {
     expect(seen([[SHOCK, BLEED], [BLEED, SHOCK]])).toMatchObject({ moments: 0, moves: 0 });
   });
 
+  it('counts beside it the moves of a row grown from a kept left end: a mark that stays moves only where a mark to its left comes or goes', () => {
+    // A lone mark that comes or goes moves nobody, in either row.
+    expect(seen([[], [CHILL], []])).toMatchObject({ moments: 2, moves: 0, movesLeft: 0 });
+    // The last of the row comes and goes: the row about its middle moves the one that stays, the row from the left does not.
+    expect(seen([[CHILL], [CHILL, SHOCK], [CHILL]])).toMatchObject({ moments: 2, moves: 2, movesLeft: 0 });
+    expect(seen([[BLEED, BURN, CHILL], [BLEED, BURN, CHILL, SHOCK], [BLEED, BURN, CHILL], [BLEED, BURN, CHILL, SHOCK]])).toMatchObject({ moments: 3, moves: 3, movesLeft: 0 });
+    // The first of the row comes and goes: both move the one that stays.
+    expect(seen([[CHILL], [BLEED, CHILL], [CHILL]])).toMatchObject({ moments: 2, moves: 2, movesLeft: 2 });
+    // One comes as another ends on the same tick, both to the left of the one that stays: it keeps its number in the row.
+    expect(seen([[BLEED, CHILL], [BURN, CHILL]])).toMatchObject({ moments: 1, moves: 0, movesLeft: 0 });
+    // One ends to its left as one comes to its right: it goes from the second of two to the first of two.
+    expect(seen([[BLEED, CHILL], [CHILL, SHOCK]])).toMatchObject({ moments: 1, moves: 1, movesLeft: 1 });
+    // A mark in the middle ends: about the middle every other moves, from the left only those to its right.
+    expect(seen([[BLEED, CHILL, SHOCK], [BLEED, SHOCK]])).toMatchObject({ moments: 1, moves: 1, movesLeft: 1 });
+    expect(seen([[BLEED, CHILL], [BLEED]])).toMatchObject({ moments: 1, moves: 1, movesLeft: 0 });
+  });
+
   it('counts the marks a body takes with it apart, as no end of a mark', () => {
     const gone = seen([[], [CHILL], [CHILL, ROT], null, null]);
     expect(gone).toMatchObject({ ticks: 3, begins: 2, ends: 0, moments: 2, goneWithBody: 2 });
