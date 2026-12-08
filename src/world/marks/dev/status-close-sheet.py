@@ -93,6 +93,9 @@ def window_of(folder, stills, name):
     for s in shots:
         if not s.get("held") or not s.get("close"):
             stop(f"{name}: {s['shot']} is not a HELD still of the lay of foes that stand close")
+    same = bool(shots[0].get("closeSame"))
+    if any(bool(s.get("closeSame")) != same for s in shots):
+        stop(f"{name}: stills of both lists of the lay")
     by = {s["shot"]: s for s in shots}
     if "bare" not in by or ALL not in by:
         stop(f"{name}: the still bare or the still of every row is not there")
@@ -168,7 +171,9 @@ def window_of(folder, stills, name):
         x1 = max(max(b["box"][2] for b in of), max(int(np.ceil(b["laid"]["x1"])) for b in of if b["laid"]))
         y1 = max(max(b["box"][3] for b in of), max(int(np.ceil(b["laid"]["y1"])) for b in of if b["laid"]))
         own_n = sum(m["own"] for _, m in marks)
-        groups.append({"group": g, "way": of[0]["way"], "each": len(of[0]["marks"]), "bodies": of, "marks": len(marks),
+        if same and any([m["look"] for m in b["marks"]] != [m["look"] for m in of[0]["marks"]] for b in of):
+            stop(f"{name}: the group {g} is of the list of the same words and its bodies carry other words")
+        groups.append({"group": g, "way": of[0]["way"], "each": len(of[0]["marks"]), "same": same, "looks": [m["look"] for m in of[0]["marks"]], "bodies": of, "marks": len(marks),
                        "whole": sum(1 for s in shares if s == 0), "part": sum(1 for s in shares if 0 < s < HALF), "half": sum(1 for s in shares if s >= HALF),
                        "worst": {"foe": marks[worst][0], "look": marks[worst][1]["look"], "share": shares[worst]},
                        "under": sum(m["under"] for _, m in marks) / own_n, "over": sum(m["over"] for _, m in marks) / own_n,
@@ -177,7 +182,7 @@ def window_of(folder, stills, name):
     for mask in under:
         hidden |= mask
     of0 = [b for b in bodies if b["group"] == groups[0]["group"]]
-    return {"name": name, "width": first["width"], "height": first["height"], "per_l": per_l, "size": lay["sizeL"] * per_l, "per_pt": first["pxPerPt"], "stills": len(shots), "differs": int(differs.sum()),
+    return {"name": name, "same": same, "width": first["width"], "height": first["height"], "per_l": per_l, "size": lay["sizeL"] * per_l, "per_pt": first["pxPerPt"], "stills": len(shots), "differs": int(differs.sum()),
             "apart": of0[1]["x"] - of0[0]["x"], "body": (of0[0]["laid"]["x1"] - of0[0]["laid"]["x0"]) if of0[0]["laid"] else None,
             "every": every.astype(np.uint8), "hidden": hidden, "groups": groups,
             "box": (max(0, min(g["box"][0] for g in groups) - PAD), max(0, min(g["box"][1] for g in groups) - PAD), min(broad, max(g["box"][2] for g in groups) + PAD), min(high, max(g["box"][3] for g in groups) + PAD))}
@@ -190,7 +195,7 @@ def cut(pic, box, larger=1):
 
 def said_group(g):
     foe = ("first", "second", "third")
-    line = (f"{WAYS[g['way']].upper()}, {'ONE MARK' if g['each'] == 1 else ('TWO' if g['each'] == 2 else 'THREE') + ' MARKS'} EACH ({g['marks']} marks): {g['whole']} drawn as alone, "
+    line = (f"{WAYS[g['way']].upper()}, {'ONE MARK' if g['each'] == 1 else ('TWO' if g['each'] == 2 else 'THREE') + ' MARKS'} EACH{', THE SAME ON EACH (' + ', '.join(SAID[l] for l in g['looks']) + ')' if g['same'] else ''} ({g['marks']} marks): {g['whole']} drawn as alone, "
             f"{g['part']} in part under another's, {g['half']} by half and more.")
     worst = g["worst"]
     more = (f"The worst: {SAID[worst['look']]} of the {foe[worst['foe']]} foe, {worst['share'] * 100:.0f}% of its pixels under another's mark. " if worst["share"] > 0 else "No mark under another's. ")
@@ -212,16 +217,20 @@ def main():
     folder = os.path.dirname(os.path.abspath(a.facts))
     wins = [window_of(folder, facts["stills"], n) for n in names]
     faults = [l.strip() for l in open(a.faults, encoding="utf-8") if l.strip()] if a.faults else []
+    same = wins[0]["same"]
+    if any(w["same"] != same for w in wins):
+        stop("the windows are of two lists of the lay")
+    count = {4: "four", 6: "six"}.get(len(wins[0]["groups"]), str(len(wins[0]["groups"])))
     ft, fb, fs = font(15, True), font(12, True), font(12)
     inner = BROAD - 2 * PAD
     head = [
-        (ft, "THE ROWS OF FOES THAT STAND CLOSE. HELD, the widest view, look B, the blue pips, the grass. DEV PAGE ALONE: NOTHING OF THE MARKS IS WIRED INTO THE GAME"),
-        (fs, "Each still the game's own drawer drew on the dev page, HELD (no time passes): groups of three plain hounds with their words handed by hand (no weapon struck), "
+        (ft, "THE ROWS OF FOES THAT STAND CLOSE" + (" AND CARRY THE SAME WORDS, as where one weapon has struck a huddle" if same else "") + ". HELD, the widest view, look B, the blue pips, the grass. DEV PAGE ALONE: NOTHING OF THE MARKS IS WIRED INTO THE GAME"),
+        (fs, "Each still the game's own drawer drew on the dev page, HELD (no time passes): groups of three plain hounds with their words handed by hand (no weapon struck)" + (", every hound of a group with the words of its neighbours" if same else "") + ", "
              "neighbours as near as the rules keep two bodies in pursuit (the data's enemy_sep_factor times the sum of their radii; src/sim/enemies/index.ts, separate). "
              "The rows are the game's own row over a foe (src/world/marks/status.ts, layStatusRow; EVEN since MARKS 160), each drawn right after its own body, so the row of a "
              "body drawn later lies over the row of one drawn before. In what order the game will draw the rows of two bodies is the scene's: UNKNOWN, nothing is wired."),
-        (fs, "For each window: the four groups at true size, then each group enlarged (" + ", ".join(f"{LARGER[w['per_pt']]} times on {WINDOWS[w['name']]}" for w in wins) + ") twice: AS DRAWN, and the same with every pixel of a mark that lies UNDER "
-             "ANOTHER FOE'S MARK painted magenta (the mark under it is not seen there). A number after Chill in the lay is its stacks (the pips)."),
+        (fs, f"For each window: the {count} groups at true size, then each group enlarged (" + ", ".join(f"{LARGER[w['per_pt']]} times on {WINDOWS[w['name']]}" for w in wins) + ") twice: AS DRAWN, and the same with every pixel of a mark that lies UNDER "
+             "ANOTHER FOE'S MARK painted magenta (the mark under it is not seen there). A number after Chill in the lay is its stacks (the pips)." + (" Where a mark lies on its like, what is seen is the mark of the body drawn later." if same else "")),
         (fs, "PROVED before it wrote, from the drawn pictures: " + "; ".join(f"{WINDOWS[w['name']]} {w['stills']} stills, every one HELD, the still of every row {w['differs']:,} pixels "
              "from the bare still" for w in wins) + "; every row alone is not the bare still, is drawn over its own body and nowhere else and stands as many marks apart as its "
              "words; the still of every row differs from the bare still nowhere but where a row alone does. UNDER ANOTHER'S MARK is read pixel by pixel: drawn otherwise than "
@@ -291,7 +300,7 @@ def main():
         for l in fault_lines:
             d.text((PAD, y), l, font=fs, fill=INK)
             y += 16
-    name = f"Dusk Knight - the rows of foes that stand close, as drawn and with the marks under another's painted, {' and '.join(WINDOWS[w['name']] for w in wins)}, the widest view, look B, the blue pips, HELD - {sheet.width}x{sheet.height}.png"
+    name = f"Dusk Knight - the rows of foes that stand close{' and carry the same words' if same else ''}, as drawn and with the marks under another's painted, {' and '.join(WINDOWS[w['name']] for w in wins)}, the widest view, look B, the blue pips, HELD - {sheet.width}x{sheet.height}.png"
     if len(name.encode()) > 250:
         stop(f"the sheet's name is {len(name.encode())} bytes long")
     os.makedirs(a.out_dir, exist_ok=True)

@@ -260,9 +260,10 @@ const packDev = {
   statusWalk(): { bodies: { shown: readonly string[]; kind: string }[]; sizeL: number; gap: number; over: number } {
     return { bodies: STATUS_WALK.walkers.map((b) => ({ shown: b.shown, kind: 'elite' in b && b.elite ? 'elite' : 'hound' })), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap, over: STATUS_WALK.over };
   },
-  /** The foes that stand close of the lay `status` (dev/status-lay.ts, STATUS_CLOSE; MARKS 161): its bodies as `statusLay` gives them, each with its group and the group's way. */
-  statusClose(): { bodies: { shown: readonly string[]; kind: string; stacks: Record<string, number>; group: number; way: string }[]; sizeL: number; gap: number } {
-    return { bodies: STATUS_CLOSE.groups.flatMap((g, group) => g.bodies.map((b) => ({ shown: b.shown, kind: 'hound', stacks: 'stacks' in b ? { ...b.stacks } : {}, group, way: g.way }))), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap };
+  /** The foes that stand close of the lay `status` (dev/status-lay.ts, STATUS_CLOSE; MARKS 161): its bodies as `statusLay` gives them, each with its group and the group's way; `same` true (MARKS 162), those of its list `same`. */
+  statusClose(same = false): { bodies: { shown: readonly string[]; kind: string; stacks: Record<string, number>; group: number; way: string }[]; sizeL: number; gap: number } {
+    const groups: readonly { way: string; bodies: readonly { shown: readonly string[]; stacks?: Record<string, number> }[] }[] = same ? STATUS_CLOSE.same : STATUS_CLOSE.groups;
+    return { bodies: groups.flatMap((g, group) => g.bodies.map((b) => ({ shown: b.shown, kind: 'hound', stacks: b.stacks !== undefined ? { ...b.stacks } : {}, group, way: g.way }))), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap };
   },
   statusLay(): { bodies: { shown: readonly string[]; kind: string; stacks: Record<string, number> }[]; sizeL: number; gap: number } {
     return { bodies: STATUS_LAY.bodies.map((b) => ({ shown: b.shown, kind: 'elite' in b && b.elite ? 'elite' : 'boar' in b && b.boar ? 'boar' : 'hound', stacks: 'stacks' in b ? { ...b.stacks } : {} })), sizeL: statusMarkSizeL({ pointL: 0 }), gap: STATUS_MARK.gap };
