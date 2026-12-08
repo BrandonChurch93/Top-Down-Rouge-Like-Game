@@ -1,16 +1,19 @@
-// THE QUARRELMASTER'S FLINCH IN THE OPENING AND HIS DEATH FROM THE WINDED POSE, TWO LOOKS
-// (src/world/bodies/big/quarrelmaster.ts: FLINCH_IN_THE_OPENING, openingFlinch; DEATH_FROM_THE_KNEE,
-// deathFromTheKnee; the lead's orders of Dec 8, 2026, 1:56 AM MT, "(a) AS A LOOK FIRST, in his own file for him
-// alone, nothing wired into a round before my look", and 2:21 AM MT, "ONE MORE ROW of that same sheet and nothing
-// built into the game"). Measured here: that the game is as it was while the two words are false (the winded key
-// stands through a hit; a death in the opening shows the upright flinch key through the hitstop and falls from
-// its first key), and what each look's own function names where it is asked.
+// THE QUARRELMASTER HIT AND KILLED IN HIS OPENING (src/world/bodies/big/quarrelmaster.ts).
+// HIT IN IT: the game as it is, RULED by the lead on Dec 8, 2026, 3:31 AM MT on the look's sheets: "THE FLINCH IN
+// THE OPENING: THE GAME AS IT IS ... the winded key recoiled by code keeps him down. FLINCH_IN_THE_OPENING and
+// its lines come OUT of your file: a refused look does not sleep in the code of the game." Measured here: he
+// keeps the winded key and no bow through every tick of an opening he is hit in.
+// KILLED IN IT: a look that sleeps (DEATH_FROM_THE_KNEE, deathFromTheKnee; the same mail: "THE WAY OF THE LOOK,
+// YES, TO BE BUILT ... the lines of the death sleep on your branch until the word of the scene stands").
+// Measured here: that the game is as it was while the word is false (the upright flinch key through the hitstop,
+// the fall from its first key), and what the look's own function names where it is asked.
 // Every number is read by name from the body's clips; a tick typed here is a tick of the test's own asking.
 import { describe, expect, it } from 'vitest';
 import { bigPoseAt } from '../../../../src/world/bodies/big/big';
 import type { BigMoment } from '../../../../src/world/bodies/big/big';
 import { layeredPoseAt } from '../../../../src/world/bodies/big/layered';
-import { DEATH_FROM_THE_KNEE, FLINCH_IN_THE_OPENING, deathFromTheKnee, openingFlinch, quarrelmasterBody } from '../../../../src/world/bodies/big/quarrelmaster';
+import * as quarrelmaster from '../../../../src/world/bodies/big/quarrelmaster';
+import { DEATH_FROM_THE_KNEE, deathFromTheKnee, quarrelmasterBody } from '../../../../src/world/bodies/big/quarrelmaster';
 
 const body = quarrelmasterBody();
 const clips = body.clips;
@@ -22,8 +25,8 @@ const HITS = [0, Math.floor(LONG / 2), LONG - FLINCH];
 const shows = (m: BigMoment, now: number) => body.lay(layeredPoseAt(body, m, now), body.momentOf ? body.momentOf(m) : m, 0, now);
 
 describe('the Quarrelmaster hit in his opening, as the game is', () => {
-  it('is the game of before: the word of the look is false', () => {
-    expect(FLINCH_IN_THE_OPENING).toBe(false);
+  it('holds no look of a flinch in the opening: the refused look is out of his file', () => {
+    expect(Object.keys(quarrelmaster).filter((name) => /flinch/i.test(name))).toEqual([]);
   });
 
   it('keeps the winded key and no bow through every tick of an opening he is hit in', () => {
@@ -38,50 +41,6 @@ describe('the Quarrelmaster hit in his opening, as the game is', () => {
         expect(s.body.startsWith('open-'), `hit at ${hitAt}, tick ${now}: ${s.body}`).toBe(true);
         expect(s.bow).toBeUndefined();
       }
-    }
-  });
-});
-
-describe('the look of his flinch in the opening (openingFlinch), asked by no body of the game', () => {
-  const flinch = openingFlinch(clips);
-
-  it('names the three poses of the flinch in their order over the flinch\'s length from the hit, each as long as the clip gives it, and nothing before or after', () => {
-    for (const hitAt of HITS) {
-      const keys: number[] = [];
-      for (let now = 0; now < LONG; now++) {
-        const pose = flinch(opening({ hitAt }), now);
-        if (now < hitAt || now >= hitAt + FLINCH) { expect(pose, `hit at ${hitAt}, tick ${now}`).toBeUndefined(); continue; }
-        expect(pose?.clip, `hit at ${hitAt}, tick ${now}`).toBe('flinch');
-        expect(pose?.t).toBe(now - hitAt);
-        keys.push(pose!.key);
-      }
-      expect(keys.length).toBe(FLINCH);
-      expect([...new Set(keys)]).toEqual(clips.flinch.starts.map((_, i) => i));
-      expect([...keys].sort((a, b) => a - b)).toEqual(keys);
-      // a pose begins on the first whole tick at or after its start in the clip (the clip's starts need not be whole)
-      clips.flinch.starts.forEach((start, i) => expect(keys.indexOf(i), `pose ${i + 1}`).toBe(Math.ceil(start)));
-    }
-  });
-
-  it('is laid as his flinch is laid: the hood jerked back first, then his standing key, the bow in each', () => {
-    const hitAt = HITS[1]!, bodies: string[] = [];
-    for (let now = hitAt; now < hitAt + FLINCH; now++) {
-      const m = opening({ hitAt }), pose = flinch(m, now)!;
-      const s = body.lay(pose, body.momentOf ? body.momentOf(m) : m, 0, now);
-      expect(s.bow, `tick ${now}`).toBeDefined();
-      if (bodies[bodies.length - 1] !== s.body) bodies.push(s.body);
-    }
-    expect(bodies).toEqual(['flinch-1', 'rest-1']);
-  });
-
-  it('names nothing with no hit, in a second hit\'s own count alone, and in no state but the opening', () => {
-    for (let now = 0; now < LONG; now++) expect(flinch(opening(), now)).toBeUndefined();
-    // a hit that follows a hit begins the three again from its own tick
-    const first = HITS[1]!, second = first + 1;
-    expect(flinch(opening({ hitAt: second }), second)?.t).toBe(0);
-    expect(flinch(opening({ hitAt: second }), second)?.key).toBe(0);
-    for (const state of ['rest', 'tell', 'strike', 'recovery', 'entry', 'start', 'beat', 'jam', undefined]) {
-      for (let now = 0; now < FLINCH; now++) expect(flinch(at({ state, stateSince: 0, until: LONG, hitAt: 0 }), now), `${state}, tick ${now}`).toBeUndefined();
     }
   });
 });

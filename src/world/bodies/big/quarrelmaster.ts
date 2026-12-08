@@ -243,44 +243,16 @@ function jamPose(clips: BigClips, quick: number): (at: BigMoment, now: number) =
 }
 
 /**
- * THE FLINCH IN THE OPENING: A LOOK, NOT THE GAME'S. ORDERED by the lead on Dec 8, 2026, 1:56 AM MT: "(a), THE
- * OPENING, IS THE PLANS WAY ... (a) AS A LOOK FIRST, in his own file for him alone, nothing wired into a round
- * before my look." The plan (game-plan/ENEMIES-bosses.md): l.142, of the opening, "A heavy hit staggers it (a
- * short flinch) but it is never knocked back far"; l.228, "Flinch: `boss_flinch_s` ... over its three keys, on
- * the body's own layer only"; l.1261, the decision D15, "Bosses resist knockback; a heavy hit in an opening
- * staggers", decided "Stagger only in openings". TODAY (./big.ts, the PICK above the flinch's branch of `posed`)
- * the opening keeps its own key and a hit shows as the code's recoil of that key and the flash; the three
- * flinch poses show only in a rest in which he stands, and the rules walk him in his rest.
- * WHILE THIS IS false THE GAME IS AS IT WAS: `openingFlinch` is asked nothing. The look's build sets it true in
- * the working tree alone and says so on its sheet. To undo the whole: this word, `openingFlinch` and its line
- * in `quarrelmasterBody`.
- */
-export const FLINCH_IN_THE_OPENING: boolean = false;
-
-/**
- * His flinch's three poses in the opening: from the tick of a hit no guard halved (`hitAt`) for the flinch's
- * length, the pose `bigPoseAt` gives a body that stands at rest and was hit (the baked keys' own law: ./big.ts),
- * so that `layOf` lays it as it lays a flinch (l.54: "1, the hood jerks back; 2, the crossbow dips; 3, it
- * steadies"). Before the hit and from the flinch's end: undefined, and the winded pose stands. A body the rules
- * hold is asked with no hit (./layered.ts, layeredPoseAt), so a Freeze keeps the winded key. WHAT A HIT IS is
- * the scene's (src/scenes/level/model.ts, the event enemyHit: every hit no guard halved that is no tick of a
- * status): no measure of a heavy one is read here, the plan giving none.
- */
-export function openingFlinch(clips: BigClips): (at: BigMoment, now: number) => BigPose | undefined {
-  return (at, now) => {
-    if (at.state !== OPENING || at.hitAt === undefined) return undefined;
-    const since = now - at.hitAt;
-    if (since < 0 || since >= clips.flinch.ticks) return undefined;
-    return bigPoseAt(clips, { ...at, state: 'rest', until: undefined, open: false, speed: 0 }, now);
-  };
-}
-
-/**
  * HIS DEATH FROM THE WINDED POSE: A LOOK, NOT THE GAME'S. ORDERED by the lead on Dec 8, 2026, 2:21 AM MT: "ONE
  * MORE ROW of that same sheet and nothing built into the game: his death from the winded pose TWO WAYS, step by
  * step: as the game draws it today (winded, flinch-1 upright through the hitstop, then the three poses of the
  * fall), and with the winded pose kept through the hitstop, recoiled as the opening already recoils it, and the
  * fall begun from his knee, with no upright picture between."
+ * RULED by the lead on Dec 8, 2026, 3:31 AM MT, on the look's sheets: "HIS DEATH IN THE OPENING: THE WAY OF THE
+ * LOOK, YES, TO BE BUILT ... The bow tipping is NOT painted now ... the lines of the death sleep on your branch
+ * until the word of the scene stands." (The look of his flinch in the opening, which stood beside this one, was
+ * refused by the same mail, "THE GAME AS IT IS", and is out of this file: hit in his opening he keeps the winded
+ * key, recoiled by code, ./big.ts.)
  * TODAY the dead item says no word of the state it died in (src/scenes/level/model.ts, layDead: the place, the
  * facing, a speed of 0, `since`, `hitAt`, `deadAt`), so through the hitstop the clips name what a body standing
  * at rest and hit shows, the upright flinch-1, and the fall begins on its first key, death-1, which stands.
@@ -335,12 +307,11 @@ function momentOf(at: BigMoment): BigMoment {
   return { ...at, since: undefined };
 }
 
-/** The poses of his own: the jam; and, in a look's build alone (FLINCH_IN_THE_OPENING, DEATH_FROM_THE_KNEE), the flinch in the opening and the winded key through the hitstop of a death in it. */
+/** The poses of his own: the jam; and, in a look's build alone (DEATH_FROM_THE_KNEE), the winded key through the hitstop of a death in his opening. */
 function ownPoseOf(clips: BigClips, knee: ReturnType<typeof deathFromTheKnee> | undefined): (at: BigMoment, now: number) => BigPose | undefined {
   const jam = jamPose(clips, ticksOf(settingNumber('boss_flinch_s')));
-  const flinch = FLINCH_IN_THE_OPENING ? openingFlinch(clips) : undefined;
-  if (!flinch && !knee) return jam;
-  return (at, now) => knee?.own(at, now) ?? jam(at, now) ?? flinch?.(at, now);
+  if (!knee) return jam;
+  return (at, now) => knee.own(at, now) ?? jam(at, now);
 }
 
 /** His body of a part: the clips of his poses on the times of the kit of his land. */
