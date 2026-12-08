@@ -1,4 +1,4 @@
-// KIT 110: THE CHOSEN TILE OF THE CHEST'S LOCKS (chest_lock_in), THE SAFE STATE.
+// KIT 110 and KIT 111: THE CHOSEN TILE OF THE CHEST'S LOCKS (chest_lock_in), THE SAFE STATE, AND ITS CUT HELD FOR A RIDE.
 //
 // The lead's order of Dec 7, 2026, 6:21 PM MT: "THE LOCK (O1923) was ruled Dec 6: the row well.art.chosen.lock lands
 // WITH the carry of chest_lock_in"; his ruling of 6:25 PM MT: "ONE sha over 9b4a108d with a015b1f7 merged in, the
@@ -14,6 +14,15 @@
 // once to the widest draw of a tile of the locks, which no code draws yet (pipeline/art/ui_kit.mjs
 // `NOT_DRAWN_YET`): the chest's binder writes its name in a rev after this one, and only then does the cut ride
 // and the large picture go back to the menus.
+//
+// KIT 111, THE CUT IS HELD FOR A RIDE BEFORE THE BINDER'S PIECE JOINS. The second screens helper's binder (built
+// ahead, aeb08e57: src/ui/binders/chest.ts `LOCK_WELL`, `layLockWell`) gives a locked tile the cut's name WHERE THE
+// REGISTER HOLDS THE ROW, and builds that name from pieces. The kit's watches see a name only where it is written
+// whole (pipeline/art/ui_kit.mjs: "NOT SEEN BY ANY OF THIS: a name a painter builds from pieces at a ride's own
+// moment"), so over KIT 110 alone his piece would draw on a ride's screen a picture let go at the land's load, and
+// no check or test of the kit would go red. So the row stands OFF the list of the undrawn before his piece can
+// join: it is held as its waiter holds it, for a ride, and ships as it is cut. The large picture rides beside it
+// while the carried layouts name it; it goes back to the menus in a rev after the lead's look.
 //
 // No size of the game is typed here: the tiles' boxes are read from the carried files, the px a unit from
 // src/data/ui/rules.json, the cut from the trim's plan (assets-src/ui-kit/trim/asked.json, which
@@ -74,7 +83,7 @@ const tiles = (): { layout: string; px: [number, number] }[] => {
   return out;
 };
 
-describe('the chosen tile of the chest\'s locks: the large picture rides while the layouts name it, its cut stands beside it and is not drawn yet', { timeout: READS_MS }, () => {
+describe('the chosen tile of the chest\'s locks: the large picture rides while the layouts name it, its cut stands beside it and is held for a ride before the binder\'s piece joins', { timeout: READS_MS }, () => {
   it('builds with no fault; the carried layouts of the locks name the menus\' picture on a screen of a ride, so it is held through a ride and ships as it is cut, a PNG', () => {
     expect(cut.faults).toEqual([]);
     expect(ships.faults).toEqual([]);
@@ -86,7 +95,7 @@ describe('the chosen tile of the chest\'s locks: the large picture rides while t
     expect(parts[LARGE]!.file.endsWith('.png')).toBe(true);
   });
 
-  it('holds a row of the cut: a piece of its own file from the kit\'s own picture, not approved, its well the large picture\'s, laid by the chest\'s binder and by no layout, not drawn yet and let go at a land\'s load', () => {
+  it('holds a row of the cut: a piece of its own file from the kit\'s own picture, not approved, its well the large picture\'s, laid by the chest\'s binder and by no layout, off the list of the undrawn and held through a ride as its waiter holds it', () => {
     const row = parts[LOCK]!;
     expect(row, `the register's row ${LOCK}`).toBeDefined();
     expect(row.kind).toBe(parts[LARGE]!.kind);
@@ -101,10 +110,13 @@ describe('the chosen tile of the chest\'s locks: the large picture rides while t
     expect(laid.screens).toEqual([SCREEN]);
     expect(row.asked_by ?? []).toEqual([]);
     expect(row.awaited_by ?? []).toEqual([SCREEN]);
-    expect(Object.hasOwn(NOT_DRAWN_YET as Record<string, unknown>, LOCK), `NOT_DRAWN_YET: ${LOCK}`).toBe(true);
-    expect(row.hold).toBe(MENUS);
-    // One let go at a land's load ships as the lossless WebP of its cut (KIT 108).
-    expect(ships.register.parts[LOCK]!.file).toBe(row.file.replace(/\.png$/, '.webp'));
+    // KIT 111: a painter may draw it as soon as the register holds it, so it is never let go at a land's load.
+    expect(Object.hasOwn(NOT_DRAWN_YET as Record<string, unknown>, LOCK), `NOT_DRAWN_YET: ${LOCK}`).toBe(false);
+    expect(row.hold).toBe(RUN);
+    expect(row.hold).not.toBe(MENUS);
+    // One held for a ride ships as it is cut, a PNG (KIT 108 turns only the pictures let go into WebP).
+    expect(ships.register.parts[LOCK]!.file).toBe(row.file);
+    expect(row.file.endsWith('.png')).toBe(true);
   });
 
   it('cuts it once, from the large picture\'s own px, to the widest draw of a tile of the locks: no smaller than any tile of a judged window, smaller than the large picture, its sides and its well in the large picture\'s proportion', () => {
