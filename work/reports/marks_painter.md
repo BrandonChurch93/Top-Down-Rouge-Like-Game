@@ -22,6 +22,78 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 140: ONE OFFER OF A DARK STRIP UNDER THE ROW OF A BOSS'S BAR, AT 16 AND 24 PX, ON THE GRASS AND THE PALE GROUND, ONE SHEET; DEV ALONE (Dec 7, 2026; written 10:59 PM MT, clock read 10:59 PM)
+
+THE ORDERS: the lead, 10:27 PM MT: "Q3 YES: one offer of a dark strip under the row of the bar, one sheet, dev
+alone." 10:36 PM MT: "the sheet of the strip shows the pale ground beside the grass." 10:50 PM MT: "the dark
+strip at 16 AND at 24, one sheet, on the grass with the pale ground beside it, because I recommend 24 to
+Brandon." The second size cost a few minutes (the stills' script already took the offers of a size).
+
+WHAT WAS BUILT, red first, three commits over c462f087 (MARKS 139, TAKEN for the round after):
+- `1fe03523` RED, `7d479b15` GREEN: `dev/status-bar.ts`: `barStripBox` (the strip
+  hangs from the bar's lower edge under the bar's middle; `STATUS_MARK.gap` of a chip broader than the row on
+  either side and as much longer under its foot; none for a row of none and where no bar stands) and
+  `layBarRow`'s word `strip`: ONE box of the stand-in's own dark (the track's), laid after the bar's three
+  boxes and before the row, so every mark lies over it. No number of the game is typed. The page's word
+  `Asked.barStrip`, the hand (`statusOver`), the stills' `--bar-strip` (also at each offer of `--bar-chips`).
+  `tests/world/marks/status-bar-strip.test.ts`, 5 clauses (red: 2 passed / 3 failed / 0).
+- `0a4b203a`: `dev/status-bar-strip-sheet.py`, `dev/status-bar-strip-faults.txt`.
+Nothing of the game asks a strip: no picture of the game changes.
+
+MEASURED on the tree of `0a4b203a`, each alone and niced, nothing beside it on the machine:
+the list, 208 files, 3,531 passed / 0 failed / 0 skipped, 183.97 s; tsc --noEmit exit 0; npm run build exit 0.
+Free space 6,819 MB before the list. NOT RUN: the whole `npm test`; the stored rides (NOT PLAYED).
+The stills (50, exit 0) and the sheet (exit 0) were made on that tree's code.
+
+THE SHEET, HELD, a stand-in, by hand, dev alone:
+`assets-src/marks/proof/Dusk Knight - one offer of a dark strip under the row of a boss's bar, the computer, look B, the grass and the pale ground, at 16 and 24 px, a stand-in of the bar, HELD - 1090x2496.png` (1,191,687 bytes).
+MEASURED by the script from the drawn stills before it wrote, on each of the two grounds and at each of the two
+sizes: every still HELD; the fill's red in the box of the facts; the still with the strip differs from the
+still without it only in the strip's box, on bare ground and with bodies under the bar; the box read back is
+the rule's within 1.5 px (16 px: x 915 to 1005, y 208 to 227; 24 px: x 893 to 1027, y 208 to 236); no pixel
+of the bar changes; every pixel the strip changes on bare ground is darker; the row is five marks apart, a
+chip 16.1 and 24.0 px; every pixel of the row lies on the strip; more than half of the row's pixels keep their
+tone under the strip within 2 levels of 255 (467 of 634 and 1,063 of 1,414 on the grass; 458 of 634 and 1,029
+of 1,416 on the pale ground): NO MARK IS DIMMED; the pale ground is the paler under the bar (168 against 131).
+STATED (the sheet's own arithmetic, held by no test): the mean lightness of the ground in the strip's box, 132
+without and 28 with on the grass, 168 and 34 on the pale ground; the counts above.
+A FIND ON THE WAY: a picture's body (look B) is not wholly opaque: under the strip about six tenths of the
+row's pixels move by one or two levels of 255. My first proof asked "pixel for pixel the same" and counted
+only 78 of 634; the proof now says "within 2 levels" and says so on the sheet. STATED, by my probe on the pale
+ground at 24 px: per mark, 69 to 79 in 100 of its pixels keep their tone; the rest are its soft edge.
+
+WHAT A FRESH EYE WOULD FAULT (by eye, not measured; the kinds of kit/FAULTS.md; the same words stand on the sheet):
+- CURED by the strip: the row reads as a part of the bar, not as the row of a foe under it; on the pale ground
+  the drop is no empty outline; all five look the same on both grounds.
+- Flat material: the marks' dark outlines run into the strip and are lost; each mark is held by its fill alone;
+  the spore and the drop are the dimmest; the drop at 16 px is a small grey speck. The strip is a flat box.
+- Parts pass through each other: with a foe under the bar's middle the strip hides more of his head and of his
+  own marks than the bare row did, the more the larger the chip.
+- One thing reads as another: the strip is the dark of the track; where the bar has lost health over the row
+  (NOT SHOWN) the two would read as one dark shape.
+- Visible edge: the strip hangs from the bar as a tab narrower than the bar.
+- The pips: at 16 px two blue specks, count not told; at 24 px two told. The third pip: not read as one by me
+  at 24 px on the strip; not mended.
+LOOKED AT by me: the whole sheet at true size in crops of at most 1000 px. NOT LOOKED AT: the 50 stills one by
+one outside the sheet's cuts.
+
+PICKS (working, the lead's to refuse):
+1. The strip's measure is the row's own: `STATUS_MARK.gap` of a chip about the row on its three free sides,
+   its top the bar's lower edge (game-plan/GAME-PLAN-systems.md l.182 names the row "under a boss's bar" and
+   no strip; the lead's word of 10:27 PM MT names "a dark strip under the row").
+2. Its paint is the stand-in's track (tone and strength): no name of the plan or the data; the look of a
+   strip of the game is the UI's.
+3. A row of none bears no strip.
+4. "No mark is dimmed" is proved as "more than half of the row's pixels keep their tone within 2 levels".
+MY LEANING, by eye: the strip earns its place at 24 px (it settles whose row it is and cures the pale ground);
+its tone should differ from the track's so that it does not run into a bar that has lost health. The UI's to build.
+
+NOT DONE: a bar at low health over the strip, a row of one and of three (my next row, MARKS 141, one sheet);
+the dark ground, the tablet and the phones with the strip; a closer view; a twin fight's bar and a lord's
+phases; the game's row under the bar (the UI's: the THIRD LINE at this report's head); the pack and the scene
+item (not ordered); a real GPU (UNKNOWN); the whole `npm test`.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,809 at 10:59 PM MT.
+
 ## MARKS 139: THREE SIZES OF A CHIP UNDER A BOSS'S BAR ON THE COMPUTER (THE PLAN'S, THE MIDDLE, A FOE'S), ONE SHEET, AN OFFER; THE BLUE PIP MADE THE WORKING PIP; DEV ALONE (Dec 7, 2026; written 10:47 PM MT, clock read 10:47:35 PM)
 
 THE ORDERS: the lead, 10:27 PM MT: "ONE SHEET MORE, an offer, dev alone, nothing built into the game: the
