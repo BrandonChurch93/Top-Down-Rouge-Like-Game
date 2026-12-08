@@ -45,6 +45,19 @@
 // largest Text size the carried layouts of the moment name (lay_measure.mjs, AT_TEXT): eight cells. The cure is the
 // composer's: the strip at the register's `words_tall` times its word (tests/world/kit/ui_kit.words_tall.test.ts).
 //
+// (k), KIT 114: the lead's order of Dec 8, 2026, 12:12 AM MT, on the third screens helper's finding (the Main Menu
+// on the phone held sideways: LEVEL SELECT hard right in the room after the seat's rule, its last T on the rivet),
+// and his ruling of 12:16 AM MT: the cure in src/ui/seat.ts is the helper's; the kit's is this row, "the ink's
+// middle on the middle of the room from the rule's gap to the face's painted end within 2 px (2 px taken for a
+// painted still), no ink on a rivet; an expected fail that fails FOR ITS OWN REASON". Two cells, the gold plate
+// (main_menu/early_locked) and the greyed one (main_menu/second_tab); lay_measure.mjs, `seated`. THE ORDER NAMES
+// THE PAUSE for the greyed plate: the carried layouts of the Pause lay no LEVEL SELECT and no seated button, and
+// the greyed LEVEL SELECT is the Main Menu's in a second tab (and the same box under save_notices).
+// KIT 117 (the lead's yes of Dec 8, 2026, 4:01 AM MT): the measure is mended in three things it took wrongly (the
+// room on gold to the rivet and not to the face's end, by his ruling of 1:54 AM MT; the greyed face read to the end
+// of its flat; the rule read at Text 150), so that the row turns for the right reason the day the helper's cure is
+// in: lay_measure.mjs, `seated`, THE MEND. Until then it fails on this tree's painter for its own reason.
+//
 // A BROWSER STANDS BEHIND THIS FILE. Before its tests the stills tool (tests/world/kit/stills.mjs --source) draws
 // the rows' moments in the four windows at Text 100, with their words and without (--wordless), and the level
 // plate once more with a level of one figure (--lay, the tool's trial); the page is served from the source, so no
@@ -128,6 +141,8 @@ const TODAY: Record<string, string> = {
   // (x): MEASURED Dec 6, 2026, 11:15 AM MT, on agent/world-kit 30c07055, which holds T52's first joined head 797e7172.
   x: 'the face is 3 rows too low on the computer and 4 on the sideways phone, for each of the four words (1 and 2 rows of the capital over the face\'s top, 2 clear under a tail\'s room); on the iPad and on the upright phone, where the pill is the plain dark one, it holds (3 or 4 rows clear over, 2 under)',
   g: 'on the phone held sideways 28 px of the seal stand on the painted experience bar',
+  // (k): MEASURED Dec 8, 2026, 12:21 AM MT, on a child of agent/world-kit-boss-plate db650dbd, which holds main d84a114e.
+  k: 'on the phone held sideways the ink of LEVEL SELECT stands 25.4 px right of its room\'s middle on the gold plate (the room x404.2..1044, to the rivet in the word\'s rows; ink x447..1051) and 12.4 on the greyed one (the room to the end of the face\'s flat, x1070), the line under it 25.9 and 12.4; the ink\'s middle is that of the room to the plate\'s BOX\'s end, x1095, to 0.1 px; on the gold plate 8 px of the ink\'s box stand on the upper right rivet (it begins at x1044); the greyed plate paints no rivet, 2 px of ground to its cut corner. KIT 117 mended the measure (the room to the rivet, the flat\'s end, the rule read at Text 150): on the third screens helper\'s stills of 50624b49 both cells hold at Text 100 and 125, the word 0.6 px from the room\'s middle at the most',
 };
 
 // THE ROWS A RULE HAS CURED. When a rule of the composer lands and every cell of a row holds, the row's expected
