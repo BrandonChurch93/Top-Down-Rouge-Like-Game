@@ -2,49 +2,49 @@
  "pack": "status",
  "packer": 1,
  "format": "png",
- "pxPerL": 131.37926125559486,
+ "pxPerL": 147.06633722641214,
  "note": "DEV ALONE: the five status marks cut by src/world/marks/dev/status-cut.mjs from the two references of Dec 3, 2026 (generated pictures, their rows in ASSETS.md; working pictures, not approved). No pack of the game holds them; a dev page enters this list by hand. The sheets builder packs them in the pack he picks after the lead has looked.",
  "sheets": [
   {
    "file": "bleed.png",
-   "width": 29,
-   "height": 43,
-   "bytes": 2431,
-   "sha256": "587955f4dc07bcc16020ae6056b746dffa6e40d623ed4f9254cbb842e4e55758"
+   "width": 32,
+   "height": 48,
+   "bytes": 2845,
+   "sha256": "e02e41f16fd02a252d682a34c38de2c381f88b8c549b4640f2620ab1bc615ab1"
   },
   {
    "file": "burn.png",
-   "width": 43,
-   "height": 53,
-   "bytes": 4019,
-   "sha256": "0e667b1c5e131229e64fd33a3ff1b49c1686e21a26334fccea8e114f25227d26"
+   "width": 48,
+   "height": 59,
+   "bytes": 4772,
+   "sha256": "fe7dfaa16afb9878d16600aa9782ba9c4ffd083b18b9c8ddf46616414f4bfcb8"
   },
   {
    "file": "chill.png",
-   "width": 47,
-   "height": 52,
-   "bytes": 5431,
-   "sha256": "1553e9fa030348d086e16b54dec66f44745debd1955a0e15432c76b8bc66567b"
+   "width": 53,
+   "height": 58,
+   "bytes": 6668,
+   "sha256": "597587afda8cc89e6901c394098f6c47a320f68017bb99cc1c23657b0119aa76"
   },
   {
    "file": "rot.png",
-   "width": 45,
-   "height": 46,
-   "bytes": 4950,
-   "sha256": "802bfa28110a0a22bd13f1f637e9bbd721ec45691a09b90b0ea348d11d54c492"
+   "width": 50,
+   "height": 52,
+   "bytes": 6042,
+   "sha256": "775b935325e67bd5d1b55b35e47ee4ec7537369cd0c5e80a495ea2b3fe4111e8"
   },
   {
    "file": "shock.png",
-   "width": 43,
-   "height": 45,
-   "bytes": 2608,
-   "sha256": "1e0e891c072c91efbfde442363c8177f832b09d7e9305da269f196e78cfa5d34"
+   "width": 48,
+   "height": 51,
+   "bytes": 3075,
+   "sha256": "dd0cd74aba07c7deb410e60c737750c40073f327c5fc535d3e8b5bac599de84f"
   }
  ],
  "parts": {
   "status-mark": {
    "sizeL": 0.4,
-   "pxPerL": 131.37926125559486
+   "pxPerL": 147.06633722641214
   }
  },
  "frames": {
@@ -52,10 +52,10 @@
    "sheet": 0,
    "x": 0,
    "y": 0,
-   "w": 29,
-   "h": 43,
+   "w": 32,
+   "h": 48,
    "wL": 0.21600000000000003,
-   "hL": 0.3202758620689656,
+   "hL": 0.32400000000000007,
    "ax": 0.5,
    "ay": 0.5,
    "from": [
@@ -66,9 +66,9 @@
    "sheet": 1,
    "x": 0,
    "y": 0,
-   "w": 43,
-   "h": 53,
-   "wL": 0.32378822090833237,
+   "w": 48,
+   "h": 59,
+   "wL": 0.3246816058300345,
    "hL": 0.39908780716608405,
    "ax": 0.5,
    "ay": 0.5,
@@ -80,9 +80,9 @@
    "sheet": 2,
    "x": 0,
    "y": 0,
-   "w": 47,
-   "h": 52,
-   "wL": 0.3543076923076923,
+   "w": 53,
+   "h": 58,
+   "wL": 0.3582068965517241,
    "hL": 0.392,
    "ax": 0.5,
    "ay": 0.5,
@@ -94,9 +94,9 @@
    "sheet": 3,
    "x": 0,
    "y": 0,
-   "w": 45,
-   "h": 46,
-   "wL": 0.340260846172216,
+   "w": 50,
+   "h": 52,
+   "wL": 0.3344444214513234,
    "hL": 0.34782219830937633,
    "ax": 0.5,
    "ay": 0.5,
@@ -108,10 +108,10 @@
    "sheet": 4,
    "x": 0,
    "y": 0,
-   "w": 43,
-   "h": 45,
+   "w": 48,
+   "h": 51,
    "wL": 0.32564723311531907,
-   "hL": 0.3407936160509153,
+   "hL": 0.34600018518502645,
    "ax": 0.5,
    "ay": 0.5,
    "from": [
@@ -125,9 +125,9 @@
   "3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db": "assets-src/fx-status/original/st1_marks_bare.png",
   "68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6": "assets-src/fx-status/original/st2_marks_badge.png"
  },
- "memoryBytes": 39900,
+ "memoryBytes": 49960,
  "cut": {
-  "boxPx": 52.551704502237946,
+  "boxPx": 58.82653489056486,
   "windows": [
    {
     "name": "wide",
@@ -136,9 +136,19 @@
     "pxAPoint": 1,
     "views": [
      {
+      "zoom": 0.67,
+      "pxPerL": 119.40298507462686,
+      "markPx": 47.76119402985074
+     },
+     {
       "zoom": 0.75,
       "pxPerL": 106.66666666666667,
       "markPx": 42.66666666666667
+     },
+     {
+      "zoom": 0.83,
+      "pxPerL": 96.3855421686747,
+      "markPx": 38.55421686746988
      },
      {
       "zoom": 1,
@@ -154,9 +164,19 @@
     "pxAPoint": 2,
     "views": [
      {
+      "zoom": 0.67,
+      "pxPerL": 147.06633722641214,
+      "markPx": 58.82653489056486
+     },
+     {
       "zoom": 0.75,
       "pxPerL": 131.37926125559486,
       "markPx": 52.551704502237946
+     },
+     {
+      "zoom": 0.83,
+      "pxPerL": 118.71619992975438,
+      "markPx": 47.48647997190176
      },
      {
       "zoom": 1,
@@ -172,9 +192,19 @@
     "pxAPoint": 3,
     "views": [
      {
+      "zoom": 0.67,
+      "pxPerL": 143.94282422244098,
+      "markPx": 57.57712968897639
+     },
+     {
       "zoom": 0.75,
       "pxPerL": 128.5889229720473,
       "markPx": 51.435569188818924
+     },
+     {
+      "zoom": 0.83,
+      "pxPerL": 116.19480991450057,
+      "markPx": 46.47792396580023
      },
      {
       "zoom": 1,
@@ -190,9 +220,19 @@
     "pxAPoint": 3,
     "views": [
      {
+      "zoom": 0.67,
+      "pxPerL": 143.94282422244098,
+      "markPx": 57.57712968897639
+     },
+     {
       "zoom": 0.75,
       "pxPerL": 128.5889229720473,
       "markPx": 51.435569188818924
+     },
+     {
+      "zoom": 0.83,
+      "pxPerL": 116.19480991450057,
+      "markPx": 46.47792396580023
      },
      {
       "zoom": 1,
@@ -205,10 +245,10 @@
   "filmWideWindow": "not set: config/showcase.json, film, every value null; the four judged windows alone were read",
   "marks": {
    "bleed": {
-    "pixels": "29x43",
+    "pixels": "32x48",
     "drawnAtMostPx": [
-     28.378,
-     42.078
+     31.766,
+     47.649
     ],
     "sourceBox": [
      109,
@@ -216,14 +256,14 @@
      220,
      329
     ],
-    "timesSmallerThanItsSource": 7.651,
-    "bytesOnceLoaded": 4988
+    "timesSmallerThanItsSource": 6.854,
+    "bytesOnceLoaded": 6144
    },
    "burn": {
-    "pixels": "43x53",
+    "pixels": "48x59",
     "drawnAtMostPx": [
-     42.539,
-     52.432
+     47.75,
+     58.692
     ],
     "sourceBox": [
      491,
@@ -231,14 +271,14 @@
      283,
      351
     ],
-    "timesSmallerThanItsSource": 6.623,
-    "bytesOnceLoaded": 9116
+    "timesSmallerThanItsSource": 5.949,
+    "bytesOnceLoaded": 11328
    },
    "chill": {
-    "pixels": "47x52",
+    "pixels": "53x58",
     "drawnAtMostPx": [
-     46.549,
-     51.501
+     52.68,
+     57.65
     ],
     "sourceBox": [
      918,
@@ -246,14 +286,14 @@
      329,
      364
     ],
-    "timesSmallerThanItsSource": 7,
-    "bytesOnceLoaded": 9776
+    "timesSmallerThanItsSource": 6.276,
+    "bytesOnceLoaded": 12296
    },
    "rot": {
-    "pixels": "45x46",
+    "pixels": "50x52",
     "drawnAtMostPx": [
-     44.703,
-     45.697
+     49.186,
+     51.153
     ],
     "sourceBox": [
      1804,
@@ -261,14 +301,14 @@
      293,
      301
     ],
-    "timesSmallerThanItsSource": 6.543,
-    "bytesOnceLoaded": 8280
+    "timesSmallerThanItsSource": 5.788,
+    "bytesOnceLoaded": 10400
    },
    "shock": {
-    "pixels": "43x45",
+    "pixels": "48x51",
     "drawnAtMostPx": [
-     42.783,
-     44.773
+     47.892,
+     50.885
     ],
     "sourceBox": [
      1384,
@@ -276,11 +316,11 @@
      269,
      281
     ],
-    "timesSmallerThanItsSource": 6.244,
-    "bytesOnceLoaded": 7740
+    "timesSmallerThanItsSource": 5.51,
+    "bytesOnceLoaded": 9792
    }
   },
-  "outlineDrawnPx": 2.136,
+  "outlineDrawnPx": 2.391,
   "outlineTone": [
    1,
    0,

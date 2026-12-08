@@ -33,6 +33,10 @@ const floors = (typeof a.floors === 'string' ? a.floors.split(',') : ['LA1.1']).
   return { id, land: m[1], level: Number(m[2]) };
 });
 const PICTURES = a.pictures === true || a.pictures === 'true';
+// --view closest|widest: the still's ride starts at the least or the greatest row of the data's list of the
+// field zoom's start (dev/pack-state.ts, Asked.view); left out, at the setting. The word goes into the name.
+const VIEW = a.view === 'closest' || a.view === 'widest' ? a.view : null;
+if (a.view !== undefined && VIEW === null) { console.error('status still: --view is closest or widest'); process.exit(1); }
 const WALK = Math.max(0, Math.round(Number(a.walk ?? 0)));
 const WALK_FROM = Math.max(0, Math.round(Number(a['walk-from'] ?? 0)));
 const STEPS = WALK > 0 ? Array.from({ length: WALK }, (_, k) => WALK_FROM + k) : [null];
@@ -79,10 +83,10 @@ try {
     for (const floor of floors) {
       for (const step of STEPS) for (const shot of SHOTS) {
         const before = await page.evaluate(() => window.packDev.statusHanded());
-        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot === 'pictures' ? { statusWay: 'picture' } : {}) };
+        const asked = { land: floor.land, level: floor.level, lay: 'status', pack: 'free', marks: shot === 'bare' ? 'none' : 'live', still: true, ...(VIEW ? { view: VIEW } : {}), ...(step === null ? {} : { walk: step }), ...(shot === 'shaded' ? { statusWay: 'shaded' } : shot === 'pictures' ? { statusWay: 'picture' } : {}) };
         const loaded = await page.evaluate((q) => window.packDev.load(q), asked);
         const bytes = pngBytes(await page.evaluate(() => window.packDev.png()));
-        const file = `${OUT}/${floor.id}-${name}-${step === null ? '' : `walk-${String(step).padStart(3, '0')}-`}${shot}.png`;
+        const file = `${OUT}/${floor.id}-${name}-${VIEW ? `${VIEW}-` : ''}${step === null ? '' : `walk-${String(step).padStart(3, '0')}-`}${shot}.png`;
         writeFileSync(at(file), bytes);
         const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
         const after = await page.evaluate(() => window.packDev.statusHanded());
@@ -90,7 +94,7 @@ try {
         // The page lays a row over every body with a word in each picture it draws (a load draws more than
         // one, and not every body stands in the first one's view), and none where no word stands.
         if (shot === 'bare' ? handed.rows !== 0 : handed.rows < lay.bodies.length) throw new Error(`${file}: the page laid ${handed.rows} rows`);
-        facts.push({ file, floor: floor.id, window: name, width, height, shot, step, held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay, sha });
+        facts.push({ file, floor: floor.id, window: name, width, height, shot, step, view: VIEW ?? 'start', held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay, sha });
         console.log(`status still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${handed.rows} rows and ${handed.marks} marks by hand, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }

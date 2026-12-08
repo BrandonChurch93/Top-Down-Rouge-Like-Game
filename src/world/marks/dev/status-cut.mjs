@@ -13,7 +13,10 @@
 //   2. Asks the marks' own module (src/world/marks/status.ts, loaded from the source) for the painted box
 //      of each mark by code and for a mark's size, and the data by name for the windows' view: the largest
 //      a mark's box is drawn in device pixels in a window of config/showcase.json, from the field's closest
-//      view (`field_zoom_start`) to 1.00. No number of the game is typed here.
+//      view to 1.00. The closest is the least a ride may start at: the setting `field_zoom_start` or a row of
+//      `field_zoom_start_choices`, which a ride may carry in its place (RunStart.fieldZoomStart), whichever
+//      is the less (MARKS 130: the setting alone was read, and the cut was too small for the least row).
+//      No number of the game is typed here.
 //      THE FILM'S WIDE WINDOW is not set (config/showcase.json, `film`: every value null "until Project
 //      Planner settles the film"): the judged windows alone are read, and the script says so.
 //   3. Has dev/status-cut.py cut the five (its head says how) into the out folder, a PNG a look.
@@ -77,7 +80,7 @@ try {
     if (typeof w !== 'object' || !w.width || !w.height) continue;
     if (!(PX_A_POINT[name] > 0)) stop(`the window ${name} of config/showcase.json has no pixels a point named here`);
     const at100 = visibleArea(w.width, w.height, rule).pxPerL;
-    const views = [data.settingNumber('field_zoom_start'), 1].map((zoom) => {
+    const views = [...new Set([data.settingNumber('field_zoom_start'), ...data.settingNumbers('field_zoom_start_choices'), 1])].sort((p, q) => p - q).map((zoom) => {
       const pxPerL = at100 / zoom;
       return { zoom, pxPerL, markPx: status.statusMarkSizeL({ pointL: PX_A_POINT[name] / pxPerL }) * pxPerL };
     });

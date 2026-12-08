@@ -3,7 +3,7 @@
 // (dev/rides-cover.mjs --dense) reads the same state under Node and holds its geometry against the page's
 // drawn stills. It reads no clock and types no number of the game.
 import { levels, settingNumber } from '../../../data/index';
-import { addEnemy, addHazard, levelId, makeFixture, parseLevelId, shapeBox, shapeHoled, viewOf } from '../../../sim/contract/index';
+import { addEnemy, addHazard, buildData, fieldZoomChoices, levelId, makeFixture, parseLevelId, shapeBox, shapeHoled, viewOf } from '../../../sim/contract/index';
 import type { AnyShape, DamageClass, Enemy, EnemyForm, HazardShape, State } from '../../../sim/contract/index';
 import { landCodeOf } from '../../../scenes/level/lands';
 import { PACK, barPlaces, denseCone, densePlaces, holedPlaces, holedStrip, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
@@ -243,6 +243,12 @@ export interface Asked {
   // hand over each body; the scene lists none.
   /** Of the lay `status` alone, read by the page (dev/status-hand.ts): `shaded`, the rows in the offer's way (dev/status-shaded.ts); left out, as built. */
   statusWay?: 'shaded' | 'picture';
+  /**
+   * Of the lay `status` alone: the view the still's ride starts at, a row of the list `field_zoom_start_choices`
+   * handed as the ride's own (RunStart.fieldZoomStart): `closest`, the least row (a mark is drawn largest);
+   * `widest`, the greatest (a mark is drawn smallest in the field). Left out, the setting `field_zoom_start`.
+   */
+  view?: 'closest' | 'widest';
   /** Of the lay `edge` alone (dev/edge-lay.ts): false, no cut of the Greatsword is laid over the mark; left out, one is. */
   cut?: boolean;
   /** Of the lay `edge` alone (dev/edge-lay.ts): so many elite hounds more on the mark's outline, each with his health mark; left out, none. */
@@ -376,7 +382,10 @@ export interface PackState { state: State; tick: number; at: { x: number; y: num
 /** The state of a still: `aspect` is the window's width over its height. */
 export function packState(asked: Asked, aspect: number): PackState {
   if (!levels.some((l) => l.code === asked.land)) throw new Error(`There is no land "${asked.land}": the lands are ${levels.map((l) => l.code).join(', ')}`);
-  const { state, data } = makeFixture({ start: { view: viewOf(aspect) } });
+  // The lay `status` may ask for a row of the field zoom's start list: the least or the greatest, as the data holds it.
+  const rows = asked.lay === 'status' && asked.view !== undefined ? fieldZoomChoices(buildData()) : [];
+  const zoomed = rows.length ? { fieldZoomStart: asked.view === 'closest' ? Math.min(...rows) : Math.max(...rows) } : {};
+  const { state, data } = makeFixture({ start: { view: viewOf(aspect), ...zoomed } });
   const start = state.meta.start;
   start.level = start.level.replace(landCodeOf(parseLevelId(start.level).land), asked.land) as typeof start.level;
   if (asked.level !== undefined) {

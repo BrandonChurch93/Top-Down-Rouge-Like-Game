@@ -86,6 +86,14 @@ def islands(d):
     return len(kept), least
 
 
+# The view the stills' ride starts at: its words in the head, in the text, and in the sheet's name.
+VIEWS = {
+    "start": ("the view a ride starts at", "the view a ride starts at by the setting field_zoom_start", ""),
+    "closest": ("the closest view a ride may start at", "the closest view a ride may start at, the least row of field_zoom_start_choices, where a mark is drawn largest", ", the closest view"),
+    "widest": ("the widest view of the field", "the widest view of the field, the greatest row of field_zoom_start_choices, where a mark is drawn smallest (a ring fight's wider view is not shown)", ", the widest view"),
+}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--facts", required=True)
@@ -95,14 +103,15 @@ def main():
     ap.add_argument("--ground-words", help="the ground in words, for the sheet's head (left out: --ground)")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--faults")
+    ap.add_argument("--view", default="start", choices=sorted(VIEWS), help="the view the stills' ride starts at (dev/status-still.mjs --view)")
     q = ap.parse_args()
     if q.window not in WINDOWS:
         sys.exit(f"pictures sheet: there is no window {q.window}: {', '.join(WINDOWS)}")
     facts = json.load(open(q.facts))
     cut = json.load(open(PACK))["cut"]
-    stills = {s["shot"]: s for s in facts["stills"] if s["window"] == q.window and s["floor"] == q.floor}
+    stills = {s["shot"]: s for s in facts["stills"] if s["window"] == q.window and s["floor"] == q.floor and s.get("view", "start") == q.view}
     if set(stills) != {"bare", "marks", "pictures"}:
-        sys.exit(f"pictures sheet: the facts hold no three stills (bare, marks, pictures) of {q.floor} in {q.window}")
+        sys.exit(f"pictures sheet: the facts hold no three stills (bare, marks, pictures) of {q.floor} in {q.window} at the view {q.view}")
     if not all(s.get("held") is True for s in stills.values()):
         sys.exit("pictures sheet: a still is not HELD")
     f = stills["marks"]
@@ -210,16 +219,16 @@ def main():
     name = WINDOWS[q.window]
     other = q.floor != "LA1.1"
     part = size / cut["boxPx"]
-    head = f"Dusk Knight: the five status marks FROM THEIR PICTURES (B) beside the marks by code (A), both drawn by the game's own drawer, on {q.ground_words or q.ground}, {name} {W}x{H}, HELD"
+    head = f"Dusk Knight: the five status marks FROM THEIR PICTURES (B) beside the marks by code (A), both drawn by the game's own drawer, on {q.ground_words or q.ground}, {name} {W}x{H}, {VIEWS[q.view][0]}, HELD"
     said = [
         "B IS DRAWN BY THE GAME'S OWN DRAWER, NOT PASTED: one picture a mark, laid by the marks' own module (src/world/marks/status.ts, layStatusPicture) through the sink's picture door, where the same module lays A by code. "
         "DEV ALONE: nothing of the game draws a status mark; the rows are handed by hand on the marks' dev page, and the cut is entered there by a hand-set door (the world's own loader). HELD: the page's still. "
         f"The same twelve bodies on the same tick in both. Drawn in {facts.get('drawing', 'UNKNOWN')}: the GPU is UNKNOWN.",
         "WORKING PICTURES, NOT APPROVED, IN NO PACK OF THE GAME: cut by script (dev/status-cut.mjs) from the two references of Dec 3 (generated, never picked), each sha256 checked before the cut; NO new generated picture. "
         "The drop, the flame, the flake and the spore from the bare shapes; the star from its badge, its dark line laid by the script.",
-        f"SIZE: a mark's box is {lay['sizeL']:.2f} L = {size:.1f} px here, this window's closest view. Each picture is fitted into the hull that its mark by code paints, so a row keeps A's gaps. "
+        f"SIZE: a mark's box is {lay['sizeL']:.2f} L = {size:.1f} px here: {VIEWS[q.view][1]}. Each picture is fitted into the hull that its mark by code paints, so a row keeps A's gaps. "
         "The pictures hold, broad by high: " + ", ".join(f"{look} {cut['marks'][look]['pixels']}" for look in LOOKS)
-        + f" px (cut for the largest box of the four windows, {cut['boxPx']:.2f} px); here each is drawn at {part:.2f} of its own pixels by the drawer, with no smaller copy kept. "
+        + f" px (cut for the largest box that any of the four windows draws at the closest view a ride may start at, {cut['boxPx']:.2f} px); here each is drawn at {part:.2f} of its own pixels by the drawer, with no smaller copy kept. "
         "A row's foot stands over the ONE top of its body, the highest it is drawn as it walks and as it stands (MARKS 129: the row does not hop with the stride), so over a hound that stands it lies a few pixels higher than his head.",
         f"PROVED by this script before it wrote, pixel by pixel: A differs from the still of the same bodies with no marks in {counts['marks'][0]} px and B in {counts['pictures'][0]} px, each in every body's row "
         f"(the least {counts['marks'][1]} and {counts['pictures'][1]}) and 0 outside the rows; A and B differ in {pair[0]} px and in every row (the least {pair[1]}). "
@@ -281,7 +290,7 @@ def main():
         d.text((EDGE, y), ln, font=fs, fill=INK)
         y += 21
     os.makedirs(q.out_dir, exist_ok=True)
-    out = os.path.join(q.out_dir, f"Dusk Knight - the status marks from pictures beside the marks by code, {q.ground}, {name}, HELD - {sheet.size[0]}x{sheet.size[1]}.png")
+    out = os.path.join(q.out_dir, f"Dusk Knight - the status marks from pictures beside the marks by code, {q.ground}, {name}{VIEWS[q.view][2]}, HELD - {sheet.size[0]}x{sheet.size[1]}.png")
     sheet.save(out, optimize=True)
     weight = os.path.getsize(out)
     if weight >= MOST:
