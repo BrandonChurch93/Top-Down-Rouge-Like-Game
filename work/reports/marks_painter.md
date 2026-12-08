@@ -22,6 +22,72 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 139: THREE SIZES OF A CHIP UNDER A BOSS'S BAR ON THE COMPUTER (THE PLAN'S, THE MIDDLE, A FOE'S), ONE SHEET, AN OFFER; THE BLUE PIP MADE THE WORKING PIP; DEV ALONE (Dec 7, 2026; written 10:47 PM MT, clock read 10:47:35 PM)
+
+THE ORDERS: the lead, 10:27 PM MT: "ONE SHEET MORE, an offer, dev alone, nothing built into the game: the
+computer alone, the row of five under the stand-in bar in look B with the two stacks of Chill, at 16 px as the
+plan says, at 24 px and at 32 px (the size of a mark over a foe there), true size and enlarged, with a foe
+under the bar." And 10:36 PM MT: "THE PIP ... RULED: BLUE is the working pip (your pick) ... A working pick,
+his to refuse."
+
+WHAT WAS BUILT, each red first, five commits over dddde22f (the head TAKEN for the round after):
+- `072540e8` RED, `279a3b91` GREEN: the three offers on the dev page. `dev/status-bar.ts`: `BAR_CHIPS`
+  (`plan`, `between`, `foe`) and `barChipSizeL`: `plan` is the plan's chip (`statusChipSizeL`), `foe` the size
+  of a mark over a foe in the picture (`statusMarkSizeL`), `between` the middle of the two. No size is typed.
+  `tests/world/marks/status-bar-chip.test.ts`, 5 clauses (red: 1 passed / 4 failed / 0).
+- `a2f7a94f` RED, `56faa0d9` GREEN: the blue pip is the working pip. `status.ts`: `STATUS_PIP.look` is `blue`;
+  a word that is no look lays the working pip. Red: status-pip-looks and status-pips, 20 passed / 5 failed / 0.
+  The plain and the wide pip, FOOT, UNDER and way C stay in the code until Brandon's pick of the look.
+  Nothing of the game lays a pip or asks a look: no picture of the game changes.
+- `ab26719f`: `dev/status-bar-chips-sheet.py`, `dev/status-bar-chips-faults.txt`; `dev/status-still.mjs`
+  takes `--bar-chips` and `--bar-pip` and says both in the facts.
+
+MEASURED on the tree of `ab26719f`, each alone and niced, nothing beside it on the machine:
+the list, 207 files, 3,525 passed / 0 failed / 0 skipped, 189.03 s; tsc --noEmit exit 0; npm run build exit 0.
+Free space 6,962 MB before the list. NOT RUN: the whole `npm test`; the stored rides (NOT PLAYED).
+The stills (19, exit 0) and the sheet (exit 0) were made again on that tree's code after the blue pip went in.
+
+THE SHEET, HELD, a stand-in, by hand, dev alone:
+`assets-src/marks/proof/Dusk Knight - three offers of the size of a status chip under a boss's bar, the computer, look B, a stand-in of the bar, the widest view of the field, HELD - 1090x2115.png` (1,880,026 bytes).
+MEASURED by the script from the drawn stills before it wrote: every still HELD; the fill's red in the box of
+the facts; at each offer the row changes only the band of a row of that size under the bar and no pixel of the
+bar, on bare ground and with bodies under the bar; the drawn row is five marks apart; a chip read back is
+16.1, 24.0 and 31.9 px (the facts 16.0, 24.0, 32.0); the three sizes rise and the three stills differ; the
+plan's offer is pixel for pixel the page's row with no offer asked. A row of five takes 14, 21 and 28 in 100
+of the bar's breadth. Pixels of the pip's own blue in the row: 7, 18 and 30.
+STATED (the sheet's own arithmetic, held by no test): the shares of the bar's breadth; the count of blue pixels.
+
+WHAT A FRESH EYE WOULD FAULT (by eye, not measured; the kinds of kit/FAULTS.md; the same words stand on the sheet):
+- 16 px, blurry where it should be sharp: five are told as five and by their tone, no shape is read, the spore
+  is a dark blot. One thing reads as another: the two blue pips are two specks; their count is not told.
+- 24 px: every picture is told by its shape and the two pips stand apart as two.
+- 32 px: the clearest. One thing reads as another: the row is the size of a foe's own marks, so with a foe
+  under the bar it reads as that foe's row; nothing says that it belongs to the bar.
+- Every size, a foe under the bar, parts pass through each other: the row lies on the head of the hound under
+  the bar's middle and over his own marks; the marks of the hounds under the bar's ends are cut by the bar.
+  The larger the chip, the more of the body it covers. The bar's place is the UI's.
+- Flat material: the blue pips lie flat beside the painted flake (the lead's fault; at every size).
+- The third pip (MARKS 137): with the blue pip the pale round end of the flake's lower arm between the two
+  blue ones is not read as a pip by me at 24 and 32 px; at 16 px nothing there is told. Not mended, as ruled.
+LOOKED AT by me: the whole sheet at true size in crops of at most 1000 px. NOT LOOKED AT: the 19 stills one by
+one outside the sheet's cuts.
+
+PICKS (working, the lead's to refuse):
+1. The middle size is the mean of the plan's chip and a foe's mark (24 px on the computer): the lead's order
+   names 24 px; game-plan/BALANCE-feel.md l.162 names the plan's alone.
+2. `foe` is the mark over a foe AT THE VIEW OF THE PICTURE (32 px at the widest view; 47.8 px at the closest,
+   STATED from MARKS 137): a chip of the screen would not grow with the view. If Brandon takes a larger chip
+   it is a number of points for the plan (16, 24 or 32 points on the computer), the lead's and the mapper's pen.
+3. The blue pip in every still of this sheet, as the working pip (the ruling of 10:36 PM MT).
+MY LEANING, by eye: 24 px. It is the smallest at which the pictures and the two pips are told, and it does not
+read as a foe's own row.
+
+NOT DONE: the dark strip under the row (next, MARKS 140); the tablet and the phones at other sizes; a pale and
+a dark ground at 24 and 32 px; one stack, three stacks; a closer view; a twin fight's bar and a lord's phases;
+the game's row under the bar (the UI's: the THIRD LINE at this report's head); the pack and the scene item
+(not ordered); a real GPU (UNKNOWN); the whole `npm test`.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,797 at 10:47 PM MT.
+
 ## MARKS 137, THE GUARD'S ROW: LAID, THE RED OF MARKS 137 AND 138 IS CURED (Dec 7, 2026; written 10:32 PM MT, clock read 10:32:10 PM)
 
 THE LEAVE: the lead, 10:27 PM MT: "the pen of tests/sim/cards/outside-rides.list.ts is LENT TO YOU BY NAME for
