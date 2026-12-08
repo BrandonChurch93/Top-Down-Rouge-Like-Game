@@ -12,6 +12,68 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE PACK OF LAND 1 FOR THE ROUND OF THE TOUGHER FOES: agent/world-sheets-both c9caa83d9d43792a5671af6b0945a98b3fa076c7 (handed by mail 5:06 PM MT Dec 7, clock read; 6731 working minutes at 5:04 PM; free 10,648 MB)
+
+THE ORDER: the lead, 3:00 PM MT Dec 7: ONE pack of land 1 over the landed main d84a114ef638213131950148c2f37b699f84ab89 with the hoof dust's line 5d7d1b52 and the floors builder's pillars cut 8915e724 merged under it, and the list of both pictures of a regular (ruled 9:40 AM MT) in the same sha. The lead at 3:47 and 4:18 PM MT: the three cures of other owners laid under it in ONE new sha in place of c04f4633.
+
+WHAT THE SHA HOLDS, first parent from main (87 commits over main, none without the trailer; no merge clashed):
+
+| Commit | What |
+|---|---|
+| 9508609a | `needsOf` (src/world/sheets/levels.ts) names BOTH pictures of a regular on a level from `tier2_from_level` on, the first then the further; tests/world/sheets/groups.test.ts; LEVELS.tsv; PACK.md; the TSV. Red first on main: 3 failed, 26 passed |
+| e904cc2f | merge of 5d7d1b52 (the scene's bc2d23c7 and the effects painter's cure of his test) |
+| a3b347b4 | merge of 8915e724 (the two tufts, the pillars' repeat) |
+| c04f4633 | THE PACK: `npm run art`; `shownOf` of pipeline/art/dev/levels.mjs says a regular of the tougher tier twice, first then further (red first 1 failed, 28 passed); LEVELS.tsv and PICTURE-MEMORY.tsv made anew; PACK.md |
+| 58a66a56 | merge of the effects painter's 0e8c114d: the row of `assets-src/fx-hoof/original/t1_hoof_kick.png` (ASSETS.md alone) |
+| d7cffe52 | merge of the floors builder's 544586b4: his 467aee7d (the fallen block's shadow, src/world/floors/raised.ts, with main merged under) and the row of `assets-src/floor-la1/original/floor_tufts_t2.png` |
+| 7ca77f5b | merge of the floors builder's db72ec09 over 544586b4: two rows of the side gate's working takes (ASSETS.md alone, in no pack) |
+| c9caa83d | merge of the knight painter's a0c7bd9e: tests/world/rider/bodies-tougher.test.ts takes the HIGHEST picture a level names |
+
+THE PACK, MEASURED (pack.json and LEVELS.tsv of the sha):
+
+| | Main d84a114e | c9caa83d |
+|---|---|---|
+| Frames of land 1 | 2,111 | 2,119 (six of fx-hoof, the two tufts flowers_violet_b and stones_e; all eight on the base sheet la1-0) |
+| Sheets of land 1 | 34 | 34 |
+| Bytes once loaded | 194,832,528 | 194,603,152 (-229,376) |
+| la1-0.webp | 2048x2032, 4,836,808 B | 2048x2020, 4,896,356 B |
+| la1-1.webp | 2048x1232, 2,356,984 B | 2048x1216, 2,355,764 B |
+| LA1.10, the heaviest level (LEVELS.tsv) | 130,754,704 B | 131,066,000 B (+311,296: both pictures of the Crossbowman and the Herald, +540,672; the base, -229,376) |
+| The card's peak (`measure()`) | (not measured anew by me today on main) | 289,438,985 B: 7,561,015 B under the landing line of 297.0 MB, 10,561,015 B under 300 MB |
+
+LEVELS.tsv, land 1, bytes a level loads: LA1.1 69,389,456; LA1.2 78,683,280; LA1.3 99,357,840; LA1.4 92,947,600; LA1.5 99,154,064; LA1.6 100,534,416; LA1.7 103,852,176; LA1.8 98,699,408; LA1.9 104,695,952; LA1.10 131,066,000. The other three files of public/assets that differ from main are la1/la1-0.webp, la1/la1-1.webp and la1/pack.json; no other pack moved. Between c04f4633 and c9caa83d nothing under public/, pipeline/ or src/world/sheets/ differs (git diff --stat, nothing printed).
+
+THE WHOLE MEASURE ON c9caa83d's OWN TREE (4:21:03 to 5:02:58 PM MT; browser Chromium 156.0.8078.48, software, for the boot, bitmaps, lost-context and played checks; builds to /dev/shm/after, nothing on disk):
+
+| Check | Result |
+|---|---|
+| tsc --noEmit | exit 0 |
+| pack --check | exit 0: 74 parts, 6 packs, 47 sheets, 3,232 frames, 59,016,156 bytes, whole; items 56 pictures whole; pictures 2 whole |
+| vite build | exit 0 |
+| boot-mark-check, three times | 58 PASS each; the first load: wide 60 files 10,464,043 B, iPad 60 files 10,408,222 B, upright phone 60 files 10,293,925 B, sideways phone 60 files 10,367,515 B |
+| bitmaps-check | 21 PASS lines, PASS |
+| lost-context-check stills | 30 PASS lines, PASS |
+| My list (tests/page, tests/doorways, tests/world/sheets, bodies, rider, effects, floors, tests/data/assets-rows.test.ts, tests/scenes/level no-wait, level-looks, picture, tests/app, tests/tools/git-reads.test.ts, tests/packs) | 354 files, 354 passed, 0 failed; tests 5,409 passed, 0 failed, 8 expected fail, 53 skipped, 1 todo |
+| of it tests/world/floors | 18 files, all green (365 tests named by the file lines); floor.test.ts 32 tests green |
+| of it held.test.ts, passed.test.ts (tests/world/sheets) | green, 3 tests each |
+| of it rights.test.ts 5, bodies-tougher.test.ts 22, groups.test.ts 29, level-looks.test.ts 3 | green |
+| picture-memory-check (the played check) | 119 PASS, 0 FAIL |
+| assets-rows | 1,076 rows, 0 more than once |
+
+THE PLAYED ROWS, MEASURED WITH THE PACK (not summed), beside the land, at the highest count of the heavy ride's moments: wide 109,875,124 B (pause); iPad 115,896,248 B (end_run_confirm); upright phone 120,901,548 B (leave_prompt); sideways phone 117,985,188 B (end_run_confirm): each 0 bytes apart from its row of pipeline/PICTURE-MEMORY.page.json, so the prober's rows stand and no stored ride moved. The iPad's highest played: 245.4 MB of 290 (the change by Retry and the lord's Victory, LA1.10 held: 131.1 MB of the land's 194.6 MB); held in all on the heavy ride 185.3 MB on the iPad.
+
+RED FIRST, IN ORDER: (1) on main, the list of both pictures: 3 failed, 26 passed (groups.test.ts). (2) on the merged tree a3b347b4, before the pack (tests/world/sheets, tests/packs, tests/world/floors, tests/world/effects; 88 files): 8 failed, 1,377 passed, 5 expected fail; three of the pack's kind (floor.test.ts "flowers_violet_b: expected undefined to be defined", held.test.ts, passed.test.ts) and five ENOENT for proof files my sparse tree had not written out (no fault of the tree). (3) on c04f4633, the whole list: 353 files, 2 failed; tests 3 failed, 5,405 passed: rights.test.ts (two rows owed in ASSETS.md, of the floors builder and the effects painter, which the pack brought to light by naming the takes) and bodies-tougher.test.ts twice (the knight painter's l.71 took the first need). Each owner cured his own in one commit; I wrote no row and no line of theirs. On c04f4633 the played check was 119 PASS, 0 FAIL too.
+
+MANIFEST AND RIDES: `git diff --stat d84a114e c9caa83d -- src/data/MANIFEST.json judged pipeline/PICTURE-MEMORY.page.json` prints nothing. No stored ride was recorded or moved by me.
+
+THE KIT'S NARROWER BOSS NAME PLATE (4c81cd18, not in this sha): it changes `public/assets/ui/kit/plate.boss_name.png` from 1674x147 to 1021x147 (read by gh from 4c81cd18), so row 329 of pipeline/PICTURE-MEMORY.tsv (base, 984,312 B) becomes 600,348 B, 383,964 B less, and the TSV's sums and peak are made anew at that join (the peak by sum 289,055,021 B: STATED, a dry sum); LEVELS.tsv is not touched by it.
+
+THE GIANTS PAINTER'S SIX CRANK FRAMES (e978c443, not in this sha): a second pack of land 1 costs about 60 minutes over this one (the merge and `npm run art` about 10, the whole measure 42, the push and the mail). By the pack no MANIFEST and no ride moves. STATED from LEVELS.tsv and his figures: the Quarrelmaster's group is listed on LA1.2, 4, 6 and 8 and not on LA1.10, so his 393,216 B more lift LA1.6 to 100,927,632 B, under LA1.10's 131,066,000 B: the card's peak and the played rows would not move; the land once loaded would stand at 194,996,368 B.
+
+NOT RUN: `npm test` whole (my own list alone, as ordered); `npm run kit`; the film checks; no proof picture was made (no look of the game changes but the hoof dust and the two tufts, which their owners have shown). The first measure on d7cffe52 (4:04 PM) was stopped by me at the list when the third cure came; its tsc, check, card, build, boot, bitmaps and lost-context stood as on c9caa83d.
+
+STILL OWED BY THE LEAD, not of this round: forecast (c), cure (ii) (a staged level 10), d56c596b (eight regulars at the closer cut), the Ogre-Knight's keys e178e078, the cue branch e69388be (my pick: drop). The draft branch agent/world-sheets-both-draft e1b73cbf is superseded by this sha.
+
 ## THE HOOF DUST IN LAND 1'S PACK, DRY (the lead's asks of 2:21 and 2:41 PM MT Dec 7; mailed 2:51 PM MT, clock read)
 
 Main is d84a114ef638213131950148c2f37b699f84ab89 (round T57 landed 2:13 PM MT; tree 2e0fbcbe, read back). The scene's hand-in bc2d23c719a57caa657e42c37589134c5622e188 (over that main) brings `assets-src/fx-hoof/` (part.json: pack `la1`, six frames kick-1/2/3 young and late, size 247 px); `pack --check` on it names the six as not in the pack (14 faults). The floors builder's 8915e72425f6f53b7816bc9fc46268bff1794642 (over his 670593e1, main c1274b26 under it) holds the two tufts and the pillars' repeat.
