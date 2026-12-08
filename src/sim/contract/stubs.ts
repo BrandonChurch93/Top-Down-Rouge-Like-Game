@@ -10,8 +10,8 @@ import type {
   BossModule, CardsModule, ChestsModule, Ctx, DirectorModule, EnemiesModule, FieldModule, Modules, RiderModule, WeaponsModule,
 } from './modules';
 import { addEnemy, barrierEnd, enemyById, sharedStatus, takeId } from './state';
-import { solidGap } from './solids';
-import { PROP_CLASSES } from './types';
+import { liesInSolid, solidGap } from './solids';
+import { PROP_CLASSES, RIDER_PASSING } from './types';
 import type { Barrier, EndRoute, RunPhase, Solid, State } from './types';
 
 function nothing(): void {}
@@ -66,13 +66,28 @@ export const stubField: FieldModule = {
     if (state.clock.tick >= state.run.settleUntil) endOf(state, ctx, 'clear', 'victory');
   },
   collect: nothing,
-  /** Contract 3 (S1): a barrier is taken off at its `until`. */
+  /**
+   * Contract 3 (S1): a barrier is taken off at its `until`; of a barrier that is passed until clear, a body
+   * that is gone or once clear of it, and the knight once clear of it, pass it no longer (as the real
+   * field's step 15: src/sim/field/barriers.ts, barriersStep; by the contract's one measure, liesInSolid).
+   */
   cleanUp(state, ctx) {
     const barriers = state.field.barriers;
-    if (barriers === undefined || !barriers.some((b) => b.until <= state.clock.tick)) return;
-    // T49: each one taken off is told once, as spent.
-    for (const b of barriers) if (b.until <= state.clock.tick) ctx.emit(barrierEnd(b, 'spent'));
-    state.field.barriers = barriers.filter((b) => b.until > state.clock.tick);
+    if (barriers === undefined || barriers.length === 0) return;
+    if (barriers.some((b) => b.until <= state.clock.tick)) {
+      // T49: each one taken off is told once, as spent.
+      for (const b of barriers) if (b.until <= state.clock.tick) ctx.emit(barrierEnd(b, 'spent'));
+      state.field.barriers = barriers.filter((b) => b.until > state.clock.tick);
+    }
+    const body = ctx.data.number('rider_body_radius_L');
+    for (const b of state.field.barriers ?? []) {
+      if (b.passing === undefined || b.passing.length === 0) continue;
+      b.passing = b.passing.filter((who) => {
+        if (who === RIDER_PASSING) return liesInSolid(b.shape, state.rider.pos.x, state.rider.pos.y, body);
+        const e = state.enemies.find((x) => x.id === who);
+        return e !== undefined && !e.gone && liesInSolid(b.shape, e.pos.x, e.pos.y, e.radius);
+      });
+    }
   },
   drop: nothing,
   place: nothing,
@@ -82,13 +97,17 @@ export const stubField: FieldModule = {
   },
   hitProp: () => false,
   /**
-   * Contract 3 (S1): the barrier is laid as asked; nothing under it is moved and nobody is noted as passing.
+   * Contract 3 (S1): the barrier is laid as asked; nothing under it is moved. WHO PASSES is noted as the
+   * real field notes it (src/sim/field/barriers.ts, raiseBarrier; THE READ, F2; tests/sim/integration/
+   * stub-beside-real.test.ts): a barrier laid `passUntilClear` holds `passing` always, the bodies that lie
+   * in it in the list's order and then the knight, an empty list where nobody does (liesInSolid: over it
+   * by more than a rounding); cleanUp takes out who is gone or once clear.
    * Its id is as the real field's (types.ts, Barrier, THE SIGN OF THE ID; the lead's ruling of Dec 7, 2026,
    * 1:43 PM MT): under zero, the first of a level -1 and each later one lower by one. Until that day the
    * stub's ids rose from 1, and a module that read `id >= 0` as "there is one" was green on the stub and
    * wrong on the real field. tests/sim/integration/barrier-id-sign.test.ts holds the two fields together.
    */
-  raise(state, _ctx, ask) {
+  raise(state, ctx, ask) {
     const laid = state.field.own[STUB_BARRIERS];
     const count = (typeof laid === 'number' ? laid : 0) + 1;
     state.field.own[STUB_BARRIERS] = count;
@@ -97,6 +116,12 @@ export const stubField: FieldModule = {
     const barrier: Barrier = { id, class: 'barrier', shape: { ...ask.shape }, until: ask.until, owner: ask.owner, from: state.clock.tick };
     if (ask.ownerId !== undefined) barrier.ownerId = ask.ownerId;
     if (ask.passUntilClear !== undefined) barrier.passUntilClear = ask.passUntilClear;
+    if (ask.passUntilClear) {
+      const passing: number[] = [];
+      for (const e of state.enemies) if (!e.gone && liesInSolid(barrier.shape, e.pos.x, e.pos.y, e.radius)) passing.push(e.id);
+      if (liesInSolid(barrier.shape, state.rider.pos.x, state.rider.pos.y, ctx.data.number('rider_body_radius_L'))) passing.push(RIDER_PASSING);
+      barrier.passing = passing;
+    }
     if (ask.stopsShots !== undefined) barrier.stopsShots = ask.stopsShots;
     if (ask.what !== undefined) barrier.what = ask.what;
     (state.field.barriers ??= []).push(barrier);
