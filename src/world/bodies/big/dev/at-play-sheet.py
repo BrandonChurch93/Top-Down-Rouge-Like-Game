@@ -24,6 +24,8 @@ Two calls. The frames of a clip are thrown away between them (a whole frame of t
         the rules' row is not used): the step and the rules' tick, what the rules said (the fight's word alive; how
         many ticks it is dead), the key the body's code named for that step in the rules (dev/flinch-count.mjs: the
         count, NOT read from the picture), and whether a blow was sent on it and begins a flash, or a status's tick.
+        Where the record holds a count of the body's crank for the step (`crank`: the scene's own reading of the
+        rules), the cell says the ticks left of it and the bow's picture the body's code names with it.
 
 The box: the part's farthest side and highest top of src/world/bodies/big/tops.json at the clip's most pixels a
 L, and this sheet's margins (a frame is cut with wider ones than a cell is laid with). The sheet and its record go to assets-src/<part>/proof/. MEASURED and written in the
@@ -141,7 +143,9 @@ def words(c, r):
         return [first, f"DEAD {r['dead']} ticks: {r['key']}", f"strength {r['alpha']:g}; {c['pxAL']:.1f} px a L" + ('; LEVEL UP HAND' if c.get('hand') else '')]
     key = r['key'] + (f" ({r['clip']})" if r.get('clip') and not r['key'].startswith(r['clip']) else '')
     hit = ('A BLOW SENT: A FLASH BEGINS' if r['flash'] else 'A BLOW SENT, inside the rest between two flashes') if r['hit'] else "a status's tick sent: no blow" if r['status'] else 'a guarded hit sent' if r['guarded'] else 'no hit sent'
-    return [first, f"{r['word']}: {key}", hit + ('; HELD' if r['held'] else '')]
+    # a step the scene hands the item a count of its crank on: the count, and the bow's picture the body's code names with it
+    crank = f"; crank {r['crank']['left']} left: {r['crank']['picture']}" if r.get('crank') else ''
+    return [first, f"{r['word']}: {key}{crank}", hit + ('; HELD' if r['held'] else '')]
 
 
 def lay(steps, look, cuts_dir, main, part, body, what, pack, seen, specs):
@@ -183,7 +187,7 @@ def lay(steps, look, cuts_dir, main, part, body, what, pack, seen, specs):
                 sys.exit(f'{name}: step {s}: the record holds another tick than the cut was made by')
         bands.append((said, cells, [words(by[s], rules[s]) for s in picked], cuts))
         record.append({'name': name, 'row': said, 'steps': picked, 'cell': list(cells[0].size), 'feetInTheCell': [half, up], 'mostPxAL': cuts['mostPxAL'], 'clip': cuts['clip'], 'everySteps': cuts['everySteps'],
-                       'cells': [{**{k: v for k, v in by[s].items() if k != 'rules'}, 'rules': {k: rules[s][k] for k in ('tick', 'word', 'key', 'clip', 'hit', 'flash', 'status', 'guarded', 'held', 'speed', 'dead', 'alpha') if k in rules[s]}} for s in picked], 'neighbours': pairs, 'neighboursThatAreOnePicture': sum(1 for p in pairs if p['pxThatDiffer'] == 0)})
+                       'cells': [{**{k: v for k, v in by[s].items() if k != 'rules'}, 'rules': {k: rules[s][k] for k in ('tick', 'word', 'key', 'clip', 'crank', 'hit', 'flash', 'status', 'guarded', 'held', 'speed', 'dead', 'alpha') if k in rules[s]}} for s in picked], 'neighbours': pairs, 'neighboursThatAreOnePicture': sum(1 for p in pairs if p['pxThatDiffer'] == 0)})
         print(f"{name}: {len(cells)} cells; neighbours that are one picture: {record[-1]['neighboursThatAreOnePicture']} of {len(pairs)}")
     col = max(c.width for _, cells, _, _ in bands for c in cells) * TIMES + GAP
     width = GAP + max(len(cells) for _, cells, _, _ in bands) * col
@@ -205,10 +209,10 @@ def lay(steps, look, cuts_dir, main, part, body, what, pack, seen, specs):
     win = json.load(open(os.path.join(ROOT, 'config', 'showcase.json')))['windows'][c['window']]
     lines = [f"{body} AT PLAY IN THE GAME ITSELF, {win['name']} ({c['width']}x{c['height']}), each pixel {TIMES} times; a cell is the body's own box of one frame, nothing laid over it, the interface not drawn. One row a moment, left to right in time.",
              f"THE GAME'S OWN FRAMES: the ride {os.path.basename(first['ride'])} ({first['level'] + ', ' if first['level'] else ''}seed {first['seed']}, {first['rideSteps']} steps, recorded in this window's own shape), played again by tools/view.mjs, unedited, "
-             f"in the build of {v['commit']}{' with uncommitted files (a dev tool of this folder; no file of the build)' if v['dirty'] else ', no uncommitted file'}; Flashing {c['flashingTold']}; drawn in {v['drawing']}. No dev page draws a pixel of it.",
+             f"in the build of {v['commit']}{' with uncommitted files (dev tools of this folder; of the build none but what the line THE PACK names)' if v['dirty'] else ', no uncommitted file'}; Flashing {c['flashingTold']}; drawn in {v['drawing']}. No dev page draws a pixel of it.",
              f'THE PACK: {pack}',
              f"UNDER EACH CELL, from the rules alone (src/world/bodies/big/dev/flinch-count.mjs --steps; NOT read from the picture): the step and the rules' tick; the fight's word and the key the body's code names at the share {ride['share']:g} of that tick (the capture draws the state as it is, the share 1: src/capture/game-interface.ts, gamePng) "
-             f"(a dead body: the ticks since it died, the key and the strength its death's pose names); whether a blow of it was sent on that step (a hit no guard halved and no tick of a status) and whether it begins a flash by the scene's rest between two flashes. The rules' tick stands still while a Level Up hand is open (said under the cell: LEVEL UP HAND).",
+             f"(a dead body: the ticks since it died, the key and the strength its death's pose names); where the scene hands the body a count of its crank, the ticks left of it and the bow's picture the code names with it; whether a blow of it was sent on that step (a hit no guard halved and no tick of a status) and whether it begins a flash by the scene's rest between two flashes. The rules' tick stands still while a Level Up hand is open (said under the cell: LEVEL UP HAND).",
              seen,
              f'This tree was made from main {main}.']
     title = f'Dusk Knight - WORK IN PROGRESS - {body}: {what} at play in the game itself, {win["name"]}'

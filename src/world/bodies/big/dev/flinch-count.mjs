@@ -15,7 +15,15 @@
 //                                               With --share 1 the keys are those of the capture's pictures: it draws
 //                                               the state as it is (src/capture/game-interface.ts, gamePng, `alpha` 1).
 //                                               A sheet tool finds the game's own frames of a moment by these steps
-//                                               (dev/at-play-sheet.py)
+//                                               (dev/at-play-sheet.py). ON A STEP THE SCENE HANDS THE ITEM A COUNT OF
+//                                               ITS CRANK (src/scenes/level/crank-wind.ts, crankSpinOf: the scene's own
+//                                               reading of the fight's bag, asked here as the scene asks it) the row
+//                                               holds `crank` too: the count, and the picture of the bow the body's code
+//                                               names with that count handed (./layered.ts, bowAt) at the rules' aim for
+//                                               a body that looks the aim's way (as dev/crank-strip.mjs takes it: the
+//                                               scene's facing with its dead zone is the scene's, so the LAYER named may
+//                                               be the other near straight up or down; the place of the turn is the
+//                                               count's alone). A row of a step with no count holds no `crank`.
 //   --ground                                    also, for each fight, what its body's own feet feel of the map (`ground` in
 //                                               the JSON, a line in the print): the map's shape (src/sim/field/maps.ts,
 //                                               mapShape) and whether the field wrote walls of the map (state.field.bounds);
@@ -102,6 +110,18 @@ try {
   for (const [file, make] of MAKERS) { const b = (await rules.load(file))[make](); BODIES.set(b.id, b); }
   const riderR = data.number('rider_body_radius_L');
   const layered = await rules.load('src/world/bodies/big/layered.ts');
+  // --steps: the count of a crank that still spins, as the scene hands it to the item (its own function)
+  const crankWind = STEPS !== null ? await rules.load('src/scenes/level/crank-wind.ts') : null;
+  /** The bow's picture a body of two layers names with the scene's count handed: undefined where the scene says none or the body lays no bow. */
+  const crankOf = (body, m, fight, act, now) => {
+    const spin = crankWind.crankSpinOf(fight);
+    if (spin === undefined || typeof body.lay !== 'function' || !body.layers) return undefined;
+    const dir = act?.dir ?? { x: 0, y: 0 }, angle = dir.x !== 0 || dir.y !== 0 ? Math.atan2(dir.y, dir.x) : 0;
+    const told = { ...m, spin }, laid = body.lay(layered.layeredPoseAt(body, told, now), told, layered.aimOf(angle, Math.cos(angle) < 0 ? -1 : 1, layered.aimMarginRad()), now);
+    if (!laid.bow) return undefined;
+    const bow = layered.bowAt(body.layers, laid.bow.rad, laid.bow.turn, laid.bow.of);
+    return { left: spin, picture: bow.frame, steep: bow.steep };
+  };
   // --ground: the map's shape, the bosses' footing and the contract's gap to a solid, each its owner's own call
   const maps = GROUND ? await rules.load('src/sim/field/maps.ts') : null;
   const role = GROUND ? await rules.load('src/sim/boss/role.ts') : null;
@@ -243,8 +263,8 @@ try {
         cur.heldBefore = { word, step: s, key: shown };
       }
       if (cur.rows) {
-        const v = st.view;
-        cur.rows.push({ step: s, tick: now, word: word ?? null, speed: r4(speed), held: stunned, key: shown, clip: pose.clip ?? null, hit: sent.some((ev) => ev.type === 'enemyHit' && ev.guarded !== true && ev.kind !== 'status' && ev.id === e.id), flash: began.has(e.id), status: sent.some((ev) => ev.type === 'enemyHit' && ev.kind === 'status' && ev.id === e.id), guarded: sent.some((ev) => ev.type === 'enemyHit' && ev.guarded === true && ev.id === e.id), view: { w: r4(v.w), h: r4(v.h), x: r4(v.x), y: r4(v.y) }, body: cur.pos, rider: { x: r4(st.rider.pos.x), y: r4(st.rider.pos.y) } });
+        const v = st.view, crank = crankOf(cur.body, m, fight, act, now + SHARE);
+        cur.rows.push({ step: s, tick: now, word: word ?? null, ...(crank ? { crank } : {}), speed: r4(speed), held: stunned, key: shown, clip: pose.clip ?? null, hit: sent.some((ev) => ev.type === 'enemyHit' && ev.guarded !== true && ev.kind !== 'status' && ev.id === e.id), flash: began.has(e.id), status: sent.some((ev) => ev.type === 'enemyHit' && ev.kind === 'status' && ev.id === e.id), guarded: sent.some((ev) => ev.type === 'enemyHit' && ev.guarded === true && ev.id === e.id), view: { w: r4(v.w), h: r4(v.h), x: r4(v.x), y: r4(v.y) }, body: cur.pos, rider: { x: r4(st.rider.pos.x), y: r4(st.rider.pos.y) } });
       }
       if (clipOf(pose.frame) === 'flinch' && pose.clip !== undefined && pose.clip !== 'flinch') {
         // a pose of the body's own that stands on a flinch key (the Quarrelmaster's jam, quarrelmaster.ts, jamPose:
