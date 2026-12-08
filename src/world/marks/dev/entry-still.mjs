@@ -35,7 +35,8 @@ const names = typeof a.windows === 'string' ? a.windows.split(',') : ['wide'];
 for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`entry still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
 const lands = typeof a.lands === 'string' ? a.lands.split(',') : ['LA1'];
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/entry';
-const PAGE = '/src/world/marks/dev/pack.html';
+// `--point-one`: the page at one pixel a point in every window, as it stood before MARKS 132 (pack.ts, `?point=one`), for a proof alone.
+const PAGE = '/src/world/marks/dev/pack.html' + (a['point-one'] === true || a['point-one'] === 'true' ? '?point=one' : '');
 // The shots: the asking of the page for each.
 const SHOTS = [];
 for (const [call, short] of [['arms', 'arms'], ['rookery', 'rook']]) {

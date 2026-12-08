@@ -31,8 +31,7 @@ export function pointOfWindow(width: number, height: number): number {
  * the game's point (MARKS 135). Any other word of `point` is no word.
  */
 export function pointAsked(search: string, width: number, height: number): number {
-  void search;
-  return pointOfWindow(width, height);
+  return new URLSearchParams(search).get('point') === 'one' ? 1 : pointOfWindow(width, height);
 }
 
 /**

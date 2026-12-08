@@ -44,7 +44,7 @@ import { sparkOver, sparksHanded } from './spark-hand';
 import { statusHanded, statusOver } from './status-hand';
 import { STATUS_LAY, STATUS_WALK } from './status-lay';
 import { STATUS_MARK, statusMarkSizeL } from '../status';
-import { pointOfWindow, statusSizeOnScreenL } from './window-point';
+import { pointAsked, statusSizeOnScreenL } from './window-point';
 import { sparkCard } from './spark-lay';
 import { fadeKeyLaid, fadeOver, fadesHanded } from './snag-hand';
 import { snagCard } from './snag-lay';
@@ -58,8 +58,9 @@ const top = new Container();
 const scene = createLevelScene();
 top.addChild(scene.root);
 // The point of this window, by the game's own rule (dev/window-point.ts; MARKS 132: none was handed, and an
-// iPad's or a phone's window was drawn at one pixel a point).
-const POINT = pointOfWindow(width, height);
+// iPad's or a phone's window was drawn at one pixel a point). With the word `point=one` in the page's address,
+// hand-set and for a proof alone, one pixel in every window: the page as it stood before (MARKS 135).
+const POINT = pointAsked(window.location.search, width, height);
 scene.resize(width, height, POINT);
 // The Screen shake of a picture asked `still` (dev/cut.ts): none. A dev page's own setting.
 const STILL = 0;

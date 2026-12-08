@@ -50,7 +50,8 @@ const SHOTS = WALK > 0 ? [...(WALK_BARE ? ['bare'] : []), 'marks', ...(PICTURES 
 const PIP_WAYS = ['foot', 'corner', 'under'];
 if ((a.pips === true || a.pips === 'true') && WALK === 0) for (const way of PIP_WAYS) { SHOTS.push(`marks-pips-${way}`); if (PICTURES) SHOTS.push(`pictures-pips-${way}`); }
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/marks/status';
-const PAGE = '/src/world/marks/dev/pack.html';
+// `--point-one`: the page at one pixel a point in every window, as it stood before MARKS 132 (pack.ts, `?point=one`), for a proof alone.
+const PAGE = '/src/world/marks/dev/pack.html' + (a['point-one'] === true || a['point-one'] === 'true' ? '?point=one' : '');
 
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',
