@@ -152,6 +152,13 @@ export function layStatusWalk(state: State, words: boolean, walk: number, place:
  * `enemy_sep_factor` times the sum of their radii (src/sim/enemies/index.ts, separate; BALANCE-feel.md
  * l.248), read by name from the bodies placed. Each body's words and its stacks of Chill are written by hand.
  */
+export const CLOSE_LISTS = ['groups', 'same', 'huddle'] as const;
+export type CloseList = (typeof CLOSE_LISTS)[number];
+export interface CloseGroup { readonly col: number; readonly row: number; readonly way: 'beside' | 'behind' | 'block'; readonly across?: number; readonly bodies: readonly { readonly shown: readonly ShownStatus[]; readonly stacks?: StatusStacks }[] }
+/** `count` bodies that each carry these words. */
+function closeBodies(count: number, shown: readonly ShownStatus[]): { shown: readonly ShownStatus[] }[] {
+  return Array.from({ length: count }, () => ({ shown }));
+}
 export const STATUS_CLOSE = {
   pitch: { x: 5, y: 2.6 },
   groups: [
@@ -170,7 +177,16 @@ export const STATUS_CLOSE = {
     { col: 0, row: 2, way: 'behind', bodies: [{ shown: ['burn'] }, { shown: ['burn'] }, { shown: ['burn'] }] },
     { col: 1, row: 2, way: 'behind', bodies: [{ shown: ['burn', 'shock'] }, { shown: ['burn', 'shock'] }, { shown: ['burn', 'shock'] }] },
   ],
-} as const satisfies { pitch: Vec } & Record<'groups' | 'same', readonly { col: number; row: number; way: 'beside' | 'behind'; bodies: readonly { shown: readonly ShownStatus[]; stacks?: StatusStacks }[] }[]>;
+  // A HUDDLE OF THREE AND OF TWELVE WITH THE SAME WORDS (MARKS 163; the lead's order of Dec 8, 2026, 6:57 AM
+  // MT: "the SAME words on a huddle of three and of twelve hounds"): `block`, ranks of `across` bodies side by
+  // side, rank behind rank, neighbours across and down as near as the rules keep two.
+  huddle: [
+    { col: 0, row: 0, way: 'beside', bodies: closeBodies(3, ['burn', 'shock']) },
+    { col: 1, row: 0, way: 'block', across: 4, bodies: closeBodies(12, ['burn']) },
+    { col: 0, row: 1, way: 'block', across: 4, bodies: closeBodies(12, ['burn', 'shock']) },
+    { col: 1, row: 1, way: 'block', across: 4, bodies: closeBodies(12, ['bleed', 'burn', 'shock']) },
+  ],
+} as const satisfies { pitch: Vec } & Record<CloseList, readonly CloseGroup[]>;
 
 /**
  * Lays the groups of STATUS_CLOSE above the knight, who stays where the fixture put him, with their words
