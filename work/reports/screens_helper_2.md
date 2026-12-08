@@ -4,6 +4,170 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE LEVEL PANEL BY THE PLAN'S OWN RULES, LR502 (4): THE CURE (Dec 8, 2026, 11:34 AM MT, clock read)
+
+The lead's order of Dec 8, 10:03 AM MT ("ONE piece, ONE sha over 07e75ada, failing test first") and his terms of
+10:28 AM MT on my pick. The RED and its counts are the section under this one. NOT APPROVED: Brandon has seen none.
+
+THE CODE: bcf6038ce4151dfe81ea871cbdb3fdf8c3f42c6d on `agent/screens-2-chest-show`, over 07e75adabfed85149286550994d40e7ece73256e (TAKEN); the RED
+6c3bd6db stands in the chain under it. THE HAND-IN is the commit of this report on top of it (no other file), its
+full sha by mail. `src/data/MANIFEST.json` NOT MOVED. No ride moved, none stored.
+
+WHAT IT HOLDS
+- `src/ui/binders/g2/level-panel.ts` (new): `panelRules`, the planning's own rules of the panel's window
+  (research/round7/compose/screens/land_view.py `level_panel`, l.896 to l.1120) run on the rows of the level the
+  binder lays: (1) every rule row at its least, (2) the upright phone's panel as high as its rows up to its most,
+  its foot fixed, (3) the gives: the foot edge, the top edge, then the rule rows in equal parts, (4) the spare
+  shared at the rules on the iPad and the computer, (5) where the rows scroll, the rest: the edges, the gaps in
+  half units, a tail of bare ground at the list's end, and last the window's foot moved up.
+- `src/ui/binders/land_view.ts`: `ownPane` calls it once the rows hold the level's own words. Until the widths'
+  table has come the pane ends where its rows end, as before. AND a boss row of more lines than one is as high as
+  the planning's module makes it (`rowTall`, the module's l.781): until now the lines were rounded before the
+  room was added and a name of two lines stood half a unit low in some windows (the computer at Text 125: 91.5
+  for 92). That is the half unit I named as standing before this order; it is cured here because term (b)
+  cannot hold without it.
+- `pipeline/compose/panel_rules.py` (lent) and the made `src/ui/binders/g2/level-panel.json`: besides the rules'
+  figures, what the planning's library reads a line's ink with (`ink`: every sign of the plan's words and names
+  at each weight a style names, by the library's own `_face_y`; the layers by its `_layers`; the face's rise and
+  fall; and per window the device's pixels to a unit, `px`). Three figures `_text_ink` holds in two lines of code
+  under no name (the 64 parts of a line's height, the one pixel more, its threshold) are read from those lines
+  and the script stops where a line no longer says so, as it does for the two of `level_panel`.
+- `tests/ui/binders/land_view-panel.test.ts`: 8 tests (6 were RED-first; 2 new for the terms, below).
+- `tests/ui/binders/g2-kit.ts`: `rulesClosed`, a pane with its rule rows closed. Four older tests of mine
+  (`land_view-rows`, `-event`, `-found`, `-rule`) held the file's own rule rows and the file's own window; they
+  now read the rows with the rule rows closed, the page's and the file's alike, and hold the pane's place across
+  only. What they no longer hold (a rule row's height, the window's place and height) is held by the panel test
+  for every level and by the port for the 60 files. `land_view-rows`: the pane ends where its rows end, or at its
+  own foot, or less than its highest row past them (the tail of bare ground the plan allows at the list's end).
+- `tests/tools/skips.list.ts`: ONE row (outside my folders; named to the lead by mail before it was touched).
+
+THE LEAD'S FOUR TERMS
+(a) EVERY FIGURE FROM THE MADE TABLE, NONE TYPED; THE MAKER'S --check AMONG THE TESTS. What the binder still
+    types, ALL NAMED HERE so that you may rule them figures: the half unit (`HALF`, 2 to a unit), three
+    tolerances of the arithmetic (`HAIR` 0.01, its square, `GRAIN` 1e-6: guards against a float's
+    noise), the memo's size (`KEPT_MOST`, 4,096 answers; no figure of the game), and in land_view.ts
+    `ROW_UP` 0.249, the module's l.781 nudge that rounds a row's height UP to the half unit. MY PICK: they are
+    arithmetic and stay typed; the port test holds them (a change of one in the module shows as a difference on
+    the 60 files). If you rule `ROW_UP` a figure, the maker reads it from that line as it reads the three of
+    `_text_ink`: a small piece. The
+    test `the made table of the rules' figures is what the planning's module gives now` runs
+    `python3 -B pipeline/compose/panel_rules.py --check`; it is an `it.skipIf` where python3 does not answer with
+    the planning's composer checked out and Pillow, uharfbuzz and fontTools, with its row in the kept list.
+    MEASURED here: it ran and passed; `node tools/skips.mjs --check` exit 0 (138 rows).
+(b) THE PORT HELD TO THE 60 COMPOSED FILES. The test `the binder lays each of the files, for the level it was
+    composed for, as the planning's composer laid it` reads the level from the file itself (the land its title
+    names, the seal its ring stands on, the state its moment names), lays it by `bind`, and compares the panel,
+    the window, the fixed foot, the lock, every row and rule (all four of a box), the rows hidden and the list's
+    length. THE ALLOWANCE, one named number: `PORT_ALLOWANCE`, NOTHING. THE GREATEST DIFFERENCE, MEASURED by the
+    test's own line: 0, on 60 of 60 files. (My probe of 10:25 AM, STATED then: 24 of 60 exact, up to 33.5 units
+    off on one. The causes were two: my reading of the ink by the face's figures with a unit of slack, and the
+    half unit of a two-line boss row. Both are gone: the ink is read the library's way from the made table.)
+(c) EVERY FILE IN MY OWN FOLDERS: yes, but `tests/tools/skips.list.ts` (one row, named before) and
+    `pipeline/compose/panel_rules.py` (lent).
+(d) WHAT THE MADE TABLE WEIGHS IN THE BUILT PAGE, MEASURED on the build of bcf6038c (`npm run build`, exit 0):
+    the table stands ONCE, as one literal of 6,431 bytes (1,622 gzipped alone) in the chunk `data~game-*.js`.
+    Against the build I held of the tree before this piece (made 8:49 AM MT; STATED to be 07e75ada's, I did not
+    rebuild it): two chunks of 594 moved and no other. `data~game` 459,973 to 466,409 bytes (+6,436: the table and
+    its binding); `game` 567,066 to 574,472 (+7,406: the binder's code). All the page's js: 59,172,808 to
+    59,186,650 bytes, +13,842. The file itself: 7,757 bytes minified, of which `ink` 6,193.
+
+YOUR TWO WORKING READINGS, AS THEY STAND NOW
+- THE INK: no longer by src/ui/face-ink.json with a unit of slack in the BINDER: it is the library's own reading
+  (`_text_ink`: each baseline on a whole unit, each sign's own ink, the layers, the device's pixel and one more),
+  from the made table. The TEST's five sentences keep their own reading by face-ink.json with one unit of slack
+  (a second reading, not the binder's); the 60 files as composed and all 2,784 panels hold by it.
+- SPARE is held at every Text size where nothing scrolls, as the planning's module does (its l.939 to l.946),
+  though the sentence says "at 100%".
+
+THE 21 OPEN PANELS AT TEXT 100 THAT THE PLAN'S GIVES CANNOT HOLD WHOLE (the lead's ruling of 10:28 AM: a working
+rule, they scroll by the REST rule; a row for the keeper). MEASURED by the test, which counts them apart and
+prints each: the list's length and its window as the binder lays them, in the layout's units, and what scrolls.
+
+| level | state | window | the list | its window | scrolls by |
+|---|---|---|---|---|---|
+| LA1 level 5 | to win | iPad | 449.5 | 349 | 100.5 |
+| LA1 level 5 | to win | upright phone | 318 | 246.5 | 71.5 |
+| LA1 level 5 | won | iPad | 388.5 | 349 | 39.5 |
+| LA1 level 8 | to win | iPad | 444 | 349 | 95 |
+| LA1 level 8 | to win | upright phone | 320 | 248.5 | 71.5 |
+| LA1 level 8 | won | iPad | 402.5 | 356 | 46.5 |
+| LA2 level 3 | to win | iPad | 425 | 349 | 76 |
+| LA2 level 3 | to win | upright phone | 320 | 248.5 | 71.5 |
+| LA2 level 8 | to win | iPad | 425 | 349 | 76 |
+| LA3 level 3 | to win | iPad | 425 | 349 | 76 |
+| LA3 level 3 | to win | upright phone | 320 | 248.5 | 71.5 |
+| LA3 level 7 | to win | iPad | 425 | 349 | 76 |
+| LA4 level 3 | to win | iPad | 425 | 349 | 76 |
+| LA4 level 3 | to win | upright phone | 320 | 248.5 | 71.5 |
+| LA4 level 8 | to win | iPad | 425 | 349 | 76 |
+| LA5 level 3 | to win | iPad | 425 | 349 | 76 |
+| LA5 level 3 | to win | upright phone | 320 | 248.5 | 71.5 |
+| LA6 level 3 | to win | iPad | 425 | 349 | 76 |
+| LA6 level 3 | to win | upright phone | 320 | 248.5 | 71.5 |
+| LA7 level 3 | to win | iPad | 425 | 349 | 76 |
+| LA7 level 3 | to win | upright phone | 320 | 248.5 | 71.5 |
+By kind: 8 levels to win, on the iPad and on the upright phone alike (16: LA1 level 5, LA1 level 8 and level 3
+of LA2 to LA7); LA2 level 8, LA3 level 7 and LA4 level 8 to win, on the iPad only (3); LA1 level 5 and LA1 level 8
+won, on the iPad (2). THREE OF THE 21 ARE THE PLANNING'S OWN COMPOSED FILES: `level_open_found_not_approved_ipad`
+(the list 449.5 in a window of 349), `..._upright_phone` (318 in 246.5) and `level_cleared_found_not_approved_ipad`
+(388.5 in 349): its composer scrolls them itself, the test prints them "as composed", and the port lays them the
+same. So the plan's sentence stands against its own figures in its own files too: the keeper's row.
+
+MEASURED ON bcf6038c (this machine, one job at a time)
+- The panel test alone: 8 tests, 8 passed. Its lines: 2,784 panels laid; WHOLE 0 (21 counted apart), GIVES 0,
+  UPRIGHT 0, SPARE 0, REST 0; the port 60 files, greatest difference 0.
+- `npx vitest run tests/ui/binders/land_view`: 9 files, 60 tests, 60 passed.
+- THE LIST (my folders' tests and the app's and the tools' that read them; one run, 2,384 s): 374 files: 370
+  passed, 3 failed, 1 skipped; 4,512 tests: 4,483 passed, 3 failed, 21 expected fail, 5 skipped. (372 files at
+  4e1bddac; the two more are the panel test and `tests/tools/skips.test.ts`, which I added to the list because
+  the kept list of skips moved: 14 tests, passed.)
+- THE THREE REDS, BY NAME, none mine, the standing ones of the kit's made files (counted to the cut by the lead's
+  word of 7:28 AM): `tests/tools/parts-screens.test.ts` (the committed table is what is read here),
+  `tests/world/kit/ui_kit.owed.test.ts` (is whole by its own script), `tests/world/kit/ui_kit.lay.test.ts` row (k).
+  The one file skipped: `tests/ui/boxed-plates.test.ts` (as before).
+- `npx tsc --noEmit -p .` exit 0. `node tools/plan-values.mjs --check` exit 0. `npm run build` exit 0.
+  `node src/ui/carry-layouts.mjs --check` exit 0. `node tools/skips.mjs --check` exit 0.
+  `python3 -B pipeline/compose/panel_rules.py --check` exit 0.
+- The whole `npm test` was NOT run (the lead's disk rule). Free disk after: 4.8 GB.
+
+THE SHEETS (scratch, not committed; each under 3 MB; made by /tmp/one/sheet-panel.py, which PROVES each pair of
+stills differs inside the cut shown and that no two stills are alike). BEFORE = the binder `land_view.ts` of
+07e75ada on today's tree; AFTER = bcf6038c; both from the game's own page by the road's own walk.
+Four cases a window: Land 1 level 4 WON (the moment `land_view/level_cleared_found_not_approved`, the build's
+file for a level won that tells its featured event), Land 4 level 7 to win, Land 1 level 2 LOCKED, Land 4 level
+7 to win at Text 125. 32 stills; no fault of the page in any (`faults` empty in each still's facts).
+- /tmp/one/sheets/panel-phoneUpright.jpg (2,479,694 bytes): the four pairs differ (1,048,259; 238,871;
+  1,217,225; 8 px inside the cut). Level 4 won: the panel is as high as its rows, the bare room over START is
+  gone. Level 7: holds whole with its reward. Locked level 2: shorter, the lock line in its place. Text 125:
+  scrolls as before; 8 px moved.
+- /tmp/one/sheets/panel-ipad.jpg (2,110,095 bytes): the four pairs differ (131,388; 152,120; 74,708; 153,033
+  px). Level 7: the reward that the fold cut now stands whole, nothing scrolls. Level 4 won and locked level 2:
+  the spare height shared at the rules. Text 125: scrolls, a whole line of words at the window's foot.
+- /tmp/one/sheets/panel-wide.jpg (1,521,544 bytes): three pairs differ (69,791; 38,126; 109,166 px). Text 125:
+  the reward that was cut stands whole and nothing scrolls. LAND 4 LEVEL 7 AT TEXT 100 IS ALIKE TO THE PIXEL
+  before and after: it held whole already; the sheet says so on the cell and shows no change.
+- /tmp/one/sheets/panel-phoneSideways.jpg (2,045,955 bytes): three pairs differ (83,707; 72,547; 34,580 px):
+  the window's foot and the rule rows by the REST rule. LAND 4 LEVEL 7 AT TEXT 125 IS ALIKE TO THE PIXEL, said
+  on the cell.
+WHAT I SAW AND DID NOT TOUCH (not of this order): on the sideways phone the locked level 2 breaks "Brigand
+Quarrelmaster" in two lines though the line looks to have room beside the time; it is so before and after.
+
+LIMITS, SAID
+- The plan's sentence names "the best lord bar with its line". No carried file of the Land view holds that row
+  (STATED: none of the 60 files names it), so the binder does not read it; the planning's module has the rule
+  (BAR_WHOLE) and the port will need it the day the row is carried.
+- Where a file's sample rows are ALL of more lines than one, the room over a one-line name is read from them
+  and may stand up to half a unit off the module's; no carried file is so (STATED by the port: 0 on 60).
+- `panelRules` keeps its answers by the rows it is given (a map of at most 4,096); the page lays the screen again
+  and again and the search is counted once a level.
+- The apps builder's ef02ba825a4aba1b267a381cfb9c5ff39c8769da (O2049, taken) also edits
+  `src/ui/binders/land_view.ts` (`LandView.revealed`, `revealedIn`). I did not merge it (not ordered): a clash
+  at the join is possible in that one file; his lines are in `show`/the view, mine in `ownRows`/`ownPane`.
+- NOT DONE: `menu.land.found_named` and the seal's icon of LR418 (a piece of its own after this, by the lead).
+
+PICKS (2, both said by mail before): the rules run in the binder, not more files (the lead: YES on four terms);
+the 21 scroll by the REST rule and are counted apart (the lead: YES, a working rule).
+
 ## THE LEVEL PANEL BY THE PLAN'S OWN RULES, LR502 (4): THE RED TEST AND ITS COUNTS (10:16 AM MT, Dec 8, 2026, clock read)
 
 The lead's order of Dec 8, 10:03 AM: "a test that lays the panel by your binder for every level of the game, the
