@@ -43,6 +43,8 @@ TIMES = {"row": 4, "cell": 3}
 BROAD = 1560
 MOST = 3_000_000
 ISLAND = {"least": 12, "about": 160}
+# How far the box read back from the drawn row may stand from the box the still's facts say, in px (the sheet's own).
+SIZE_OFF = 1.0
 WINDOWS = {"wide": "computer", "ipad": "iPad", "phoneUpright": "upright phone", "phoneSideways": "sideways phone"}
 LOOKS = ("bleed", "burn", "chill", "rot", "shock")
 PACK = "assets-src/marks/status/pack.json"
@@ -92,6 +94,22 @@ VIEWS = {
     "closest": ("the closest view a ride may start at", "the closest view a ride may start at, the least row of field_zoom_start_choices, where a mark is drawn largest", ", the closest view"),
     "widest": ("the widest view of the field", "the widest view of the field, the greatest row of field_zoom_start_choices, where a mark is drawn smallest (a ring fight's wider view is not shown)", ", the widest view"),
 }
+
+
+def drawn_size(part, gap):
+    """A mark's box READ BACK FROM THE DRAWN ROW OF FIVE (A, by code): the columns in which a pixel changed form
+    five runs; the way from the middle of the first to the middle of the last, over four, is the row's pitch,
+    and the pitch over (1 + gap) is the box. None where the row is not five runs apart."""
+    runs, start = [], None
+    for x, on in enumerate(list(part.any(axis=0)) + [False]):
+        if on and start is None:
+            start = x
+        elif not on and start is not None:
+            runs.append((start, x))
+            start = None
+    if len(runs) != 5:
+        return None
+    return ((runs[4][0] + runs[4][1]) / 2 - (runs[0][0] + runs[0][1]) / 2) / 4 / (1 + gap)
 
 
 def main():
@@ -153,6 +171,14 @@ def main():
             sys.exit(f"pictures sheet: in the still `{way}` {int(rest.sum())} pixels differ OUTSIDE every body's row: not the same bodies; no sheet is written")
         counts[way] = (int(d.sum()), min(each))
         isles[way] = islands(d)
+    # THE SIZE, READ BACK FROM THE DRAWN PICTURE (MARKS 132: the facts said a size the page had not drawn).
+    k5 = next((i for i, body in enumerate(lay["bodies"]) if len(body["shown"]) == 5), None)
+    if k5 is None:
+        sys.exit("pictures sheet: the lay holds no body with all five")
+    b5 = search[k5]
+    drawn = drawn_size(differ(arr["marks"], arr["bare"])[b5[1]:b5[3], b5[0]:b5[2]], lay["gap"])
+    if drawn is None or abs(drawn - size) > SIZE_OFF:
+        sys.exit(f"pictures sheet: the still's facts say a mark's box of {size:.1f} px; read back from the drawn row of five it is {'not five marks apart' if drawn is None else f'{drawn:.1f} px'}: no sheet is written")
     if isles["pictures"][0] < total:
         sys.exit(f"pictures sheet: B holds {isles['pictures'][0]} separate marks where {total} were laid: a mark lies on its neighbour; no sheet is written")
     d = differ(arr["marks"], arr["pictures"])
@@ -190,7 +216,6 @@ def main():
     cells_w = max(p[0] + (m[2] - m[0]) * 2 + GAP for p, m in zip(places, merged))
 
     # ENLARGED: the row of the body that shows all five; the elite with its row over its health mark; the clump.
-    k5 = next((i for i, body in enumerate(lay["bodies"]) if len(body["shown"]) == 5), None)
     ke = next((i for i, body in enumerate(lay["bodies"]) if body["kind"] == "elite"), None)
     clump = max(merged, key=lambda m: len(m[4]))
     if k5 is None or ke is None or len(clump[4]) < 2:
@@ -226,7 +251,7 @@ def main():
         f"The same twelve bodies on the same tick in both. Drawn in {facts.get('drawing', 'UNKNOWN')}: the GPU is UNKNOWN.",
         "WORKING PICTURES, NOT APPROVED, IN NO PACK OF THE GAME: cut by script (dev/status-cut.mjs) from the two references of Dec 3 (generated, never picked), each sha256 checked before the cut; NO new generated picture. "
         "The drop, the flame, the flake and the spore from the bare shapes; the star from its badge, its dark line laid by the script.",
-        f"SIZE: a mark's box is {lay['sizeL']:.2f} L = {size:.1f} px here: {VIEWS[q.view][1]}. Each picture is fitted into the hull that its mark by code paints, so a row keeps A's gaps. "
+        f"SIZE: a mark's box is {lay['sizeL']:.2f} L = {size:.1f} px here ({f.get('pxPerPt', 1):g} px a point; READ BACK from the drawn row of five: {drawn:.1f} px): {VIEWS[q.view][1]}. Each picture is fitted into the hull that its mark by code paints, so a row keeps A's gaps. "
         "The pictures hold, broad by high: " + ", ".join(f"{look} {cut['marks'][look]['pixels']}" for look in LOOKS)
         + f" px (cut for the largest box that any of the four windows draws at the closest view a ride may start at, {cut['boxPx']:.2f} px); here each is drawn at {part:.2f} of its own pixels by the drawer, with no smaller copy kept. "
         "A row's foot stands over the ONE top of its body, the highest it is drawn as it walks and as it stands (MARKS 129: the row does not hop with the stride), so over a hound that stands it lies a few pixels higher than his head.",

@@ -96,7 +96,7 @@ try {
         // The page lays a row over every body with a word in each picture it draws (a load draws more than
         // one, and not every body stands in the first one's view), and none where no word stands.
         if (shot === 'bare' ? handed.rows !== 0 : handed.rows < lay.bodies.length) throw new Error(`${file}: the page laid ${handed.rows} rows`);
-        facts.push({ file, floor: floor.id, window: name, width, height, shot, step, view: VIEW ?? 'start', held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay, sha });
+        facts.push({ file, floor: floor.id, window: name, width, height, shot, step, view: VIEW ?? 'start', held: true, enemies: loaded.enemies, handed, pxPerL: loaded.pxPerL, pxPerPt: loaded.pxPerPt, middle: loaded.packs[0], knight: loaded.packs[1], bodies: loaded.packs.slice(2), lay: { ...lay, sizeL: loaded.statusSizeL, sizeNoFloorL: lay.sizeL }, sha });
         console.log(`status still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${handed.rows} rows and ${handed.marks} marks by hand, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }

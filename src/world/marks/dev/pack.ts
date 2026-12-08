@@ -44,6 +44,7 @@ import { sparkOver, sparksHanded } from './spark-hand';
 import { statusHanded, statusOver } from './status-hand';
 import { STATUS_LAY, STATUS_WALK } from './status-lay';
 import { STATUS_MARK, statusMarkSizeL } from '../status';
+import { pointOfWindow, statusSizeOnScreenL } from './window-point';
 import { sparkCard } from './spark-lay';
 import { fadeKeyLaid, fadeOver, fadesHanded } from './snag-hand';
 import { snagCard } from './snag-lay';
@@ -56,7 +57,10 @@ const stage = await createStage(canvas, width, height);
 const top = new Container();
 const scene = createLevelScene();
 top.addChild(scene.root);
-scene.resize(width, height);
+// The point of this window, by the game's own rule (dev/window-point.ts; MARKS 132: none was handed, and an
+// iPad's or a phone's window was drawn at one pixel a point).
+const POINT = pointOfWindow(width, height);
+scene.resize(width, height, POINT);
 // The Screen shake of a picture asked `still` (dev/cut.ts): none. A dev page's own setting.
 const STILL = 0;
 let shown: State | null = null;
@@ -77,7 +81,7 @@ interface LineAsk { maker?: boolean; show?: RimShow }
  * `how`: `maker` false lays the line as if nobody made the mark (whole); `show` lays the maker's box or the
  * picture bare of the maker in the line's place (a sheet's proof). Left out: the line, less its maker.
  */
-function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { land: string; enemies: number; hazards: number; makers: number; pxPerL: number; packs: { x: number; y: number }[] } {
+function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { land: string; enemies: number; hazards: number; makers: number; pxPerL: number; pxPerPt: number; statusSizeL: number; packs: { x: number; y: number }[] } {
   const { state, tick, at } = packState(asked, width / height);
   rimOver(line, how.maker === false ? null : (mark) => makerIn(state, mark), how.show ?? 'line');
   // The patches' cast by hand and the sheet's offer of stripes (dev/patch-cast.ts): asked of the lay `patch` alone.
@@ -143,6 +147,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
     // The marks a body of this state made (the rules' word, Hazard.ownerId), by dev/maker.ts.
     makers: state.hazards.filter((h) => h.owner === 'enemies' && state.enemies.some((e) => e.id === h.ownerId)).length,
     pxPerL: px,
+    // The point handed to the scene, and the size a status mark is drawn at in this picture (dev/window-point.ts).
+    pxPerPt: POINT, statusSizeL: statusSizeOnScreenL(POINT, px),
     packs: at.map((c) => ({ x: width / 2 + (c.x - v.x) * px, y: height / 2 + (c.y - v.y) * px })),
   };
 }

@@ -31,6 +31,8 @@ ZOOM = 4
 ROOM = 6
 ABOUT = {"side": 0.3, "up": 2.25, "down": 0.05}
 MOST = 3_000_000
+# How far the box read back from the drawn row may stand from the box the still's facts say, in px.
+SIZE_OFF = 1.0
 WINDOWS = {"wide": "computer", "ipad": "iPad", "phoneUpright": "upright phone", "phoneSideways": "sideways phone"}
 VIEWS = {"start": "the view a ride starts at", "closest": "the closest view a ride may start at", "widest": "the widest view of the field"}
 
@@ -54,6 +56,22 @@ def wrap(words, fnt, broad):
 def grey(a):
     g = np.rint(a[:, :, 0] * 0.299 + a[:, :, 1] * 0.587 + a[:, :, 2] * 0.114).astype(np.uint8)
     return np.stack([g, g, g], axis=2)
+
+
+def drawn_size(part, gap):
+    """A mark's box READ BACK FROM THE DRAWN ROW OF FIVE (A, by code): the columns in which a pixel changed form
+    five runs; the way from the middle of the first to the middle of the last, over four, is the row's pitch,
+    and the pitch over (1 + gap) is the box. None where the row is not five runs apart."""
+    runs, start = [], None
+    for x, on in enumerate(list(part.any(axis=0)) + [False]):
+        if on and start is None:
+            start = x
+        elif not on and start is not None:
+            runs.append((start, x))
+            start = None
+    if len(runs) != 5:
+        return None
+    return ((runs[4][0] + runs[4][1]) / 2 - (runs[0][0] + runs[0][1]) / 2) / 4 / (1 + gap)
 
 
 def main():
@@ -92,6 +110,9 @@ def main():
         masks = {way: own(way) for way in ("marks", "pictures")}
         if not masks["marks"].any() or not masks["pictures"].any():
             sys.exit(f"grey sheet: {window}, {view}: a still is the still with no marks over the body with all five: no sheet is written")
+        drawn = drawn_size(masks["marks"], lay["gap"])
+        if drawn is None or abs(drawn - size) > SIZE_OFF:
+            sys.exit(f"grey sheet: {window}, {view}: the still's facts say a mark's box of {size:.1f} px; read back from the drawn row of five it is {'not five marks apart' if drawn is None else f'{drawn:.1f} px'}: no sheet is written")
         ys, xs = np.nonzero(masks["marks"] | masks["pictures"])
         box = (sx0 + int(xs.min()) - ROOM, sy0 + int(ys.min()) - ROOM, sx0 + int(xs.max()) + 1 + ROOM, sy0 + int(ys.max()) + 1 + ROOM)
         cuts = {way: pics[way][box[1]:box[3], box[0]:box[2]] for way in pics}
@@ -109,7 +130,7 @@ def main():
             s[m] = INK
             shapes[way] = s
         differ = int((np.abs(greys["marks"].astype(np.int16) - greys["pictures"].astype(np.int16)).max(axis=2) > 0).sum())
-        blocks.append({"window": window, "view": view, "size": size, "W": W, "H": H, "greys": greys, "shapes": shapes, "differ": differ})
+        blocks.append({"window": window, "view": view, "size": size, "drawn": drawn, "point": f.get("pxPerPt", 1), "W": W, "H": H, "greys": greys, "shapes": shapes, "differ": differ})
 
     proved = "PROVED by this script before it wrote: in each cut A and B each differ from the still of the same body with no marks, and A differs from B, in colour and in grey (in grey, " + "; ".join(
         f"{WINDOWS[b['window']]}, {VIEWS[b['view']]}: {b['differ']} px" for b in blocks) + ")."
@@ -140,7 +161,7 @@ def main():
     y += 8
     for b in blocks:
         h, w = b["greys"]["marks"].shape[:2]
-        d.text((PAD * 2, y), f"{WINDOWS[b['window']]} {b['W']}x{b['H']}, {VIEWS[b['view']]}: a mark's box {b['size']:.1f} px", font=fb, fill=INK)
+        d.text((PAD * 2, y), f"{WINDOWS[b['window']]} {b['W']}x{b['H']}, {VIEWS[b['view']]}: a mark's box {b['size']:.1f} px ({b['point']:g} px a point; read back from the drawn row {b['drawn']:.1f} px)", font=fb, fill=INK)
         y += 30
         for tag, pics, k in (("AT TRUE SIZE, in grey", b["greys"], 1), (f"IN GREY, each pixel {ZOOM} by {ZOOM}, nothing smoothed", b["greys"], ZOOM), (f"THE OUTLINES ALONE, each pixel {ZOOM} by {ZOOM}", b["shapes"], ZOOM)):
             d.text((PAD * 2, y), tag + ": from the left A, B", font=fl, fill=INK)
