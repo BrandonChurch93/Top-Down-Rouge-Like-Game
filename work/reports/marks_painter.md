@@ -4,6 +4,51 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## MARKS 123: THE SHEETS OF MARKS 122 OVER THE CUT OF TRIAL T58, BOTH WINDOWS, HELD: WHAT THE TRIAL RIDES BESIDE THE CANDIDATE (Dec 7, 2026; written 5:33 PM MT, clock read)
+
+The lead's word of 5:18 PM MT: "MARKS 122 stands as the candidate for the round after, once your sheet of
+the merged tree is in and I have looked at it at true size ... Build it on the cut 4b557790 so that it shows
+what the trial will ride." Two pictures and this section alone over 8a0cabe1: no code moved.
+
+- BEFORE: the cut itself, 4b557790d5103bb5955f4bfdff0d945d3be4b9aa (fetched by its full sha with 9.5 GB
+  free; MARKS 118 e161af19 and main d84a114e are in it: git merge-base, MEASURED), checked out detached.
+- AFTER: a357382531a6e746c6b443da6aa73f1965291a16, branch agent/world-marks-ring-on-cut: 8a0cabe1 merged
+  over the cut, no conflict. It is the tree of the sheet's AFTER side alone: no hand-in, rides no round.
+  Over the cut it moves 3 files of src/world/marks, 5 of tests/world/marks, 9 proofs and this report; my two
+  folders are the same in it as in 8a0cabe1 (git diff, MEASURED).
+- MEASURED on a3573825, each alone, niced, nothing beside it: the LIST 198 files, 3,444 passed / 0 failed /
+  0 skipped, 197 s; tsc exit 0; build exit 0. NOT RUN: the whole npm test; any ride; any film.
+- The stills: dev/edge-still.mjs --walk 12 (EDGE_LAY, HELD), both windows, on each tree. The script
+  dev/edge-stray-sheet.py PROVED before it wrote: ONE SCENE (the picture with the listing not laid and the
+  picture with the lines uncut the same in both folders at all 12 steps); the steps shown differ as built
+  (computer 92, 43, 228 px; upright phone 138, 73, 323 px); the counts differ.
+- MEASURED by it: stray pixels on the cut, computer 431 over 12 steps (33 to 41 a step), upright phone 807
+  (65 to 71); with MARKS 122 over it 0 and 0. The price 506 and 653 pixels (60 / 62 the picture with the
+  lines uncut, 134 / 157 the picture with the listing not laid, 84 / 75 over a quarter of the scale). The
+  figures of the sheets over main (rev 2) to the pixel: the cut changes nothing of this picture's lines.
+- assets-src/marks/proof/Dusk Knight - marks 122 over the cut of trial t58, the single pixels where the
+  lines of a cut ring are laid, before and after, computer, HELD - 1632x1726.png (916,433 bytes); the same,
+  upright phone, HELD - 1936x1891.png (1,168,545 bytes).
+- LOOKED AT at true size, in four tiles a sheet (each under 1000 px): both sheets whole on their first
+  writing (its title named the window twice: remade, the stills the same); of the remade the title of both
+  and the computer's right upper and left lower tiles. NOT LOOKED AT again: the phone's four tiles and two
+  of the computer's as remade. The maps read by pixel on the remade: red (214, 40, 40) on the BEFORE map
+  alone, 3,401 and 6,040 px with the squares; none on the AFTER map; blue 254 and 328 px, on the AFTER map
+  alone. The squares that show dark in a reader are red by the pixel read.
+- A fresh eye (kit/FAULTS.md): the two pictures of a step read as one; no kind named anew. Carried, not of
+  this cure: the pale line over a hound where the dark stops at his box (ruled LEAVE IT). Software drawer:
+  the GPU is UNKNOWN.
+
+THE FIVE STATUS MARKS (row O1755): CORRECTED. My line of 5:19 PM said "mine or the effects painter's is the
+lead's word". Read 5:31 PM MT after the effects painter's mail of 5:29 PM: work/OWED.md l.2721 and
+kit/PROGRESS.md item 298 hold the lead's ruling of 4:37 AM MT Dec 6 (STATED there): "the 5 status marks
+through him to the marks' painter". They are MINE. The look in use by name (kit/PROGRESS.md item 198):
+ST1's bare shapes with ST2's four-pointed star for Shock; the size by name `status_icon_L` (DV19); no mark
+for root, frozen, smite. My package generates no picture, so my pick: the five by CODE in src/world/marks,
+red first on a dev lay, the sheet to the lead first, nothing wired. That is my next row.
+
+NOT DONE: the five status marks; the rows of MARKS 120's and 121's lists; all older rows.
+
 ## MARKS 122: MARKS 117, 119, 120, 121 WITH THE LANDED MAIN OF T57 MERGED UNDER THEM, ONE SHA, MEASURED ANEW (Dec 7, 2026; written 5:11 PM MT, clock read)
 
 The lead's words: 3:58 PM MT on MARKS 117 ("when you hand it for a round it comes as ONE sha with the landed
@@ -57,7 +102,7 @@ needed by this sha): "marks_painter asks of the scene builder: the scene's shape
 of its weak end too, so a fading run that does not end in nothing is ONE part, not a flat box under a
 fading one (MARKS 120: about half the parts of a cut ring's fade back)."
 
-NOT DONE: the rows of MARKS 120's and 121's lists; all older rows. LOGGED, no order to me: the kit builder's pass-on of 5:12 PM MT (row O1755, the five status marks over a foe): mine or the effects painter's is the lead's word.
+NOT DONE: the rows of MARKS 120's and 121's lists; all older rows. LOGGED: the kit builder's pass-on of 5:12 PM MT (row O1755, the five status marks over a foe); whose they are: see MARKS 123 above (mine, by the lead's ruling of 4:37 AM MT Dec 6).
 TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,461 at the writing. PICKS: 0 new.
 
 ## MARKS 121: LAW 3 HELD ON A LANE'S ROUND ENDS AND ROUND CORNERS; A TEST ALONE; DEV ALONE (Dec 7, 2026; written 5:05 PM MT, clock read)
