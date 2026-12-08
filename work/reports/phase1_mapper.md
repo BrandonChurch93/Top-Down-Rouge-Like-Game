@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Rev 184 is whole in the prepared list and its chain is proved dry; it is handed in at the cut of T60 (11:11 AM MT, Dec 8, 2026)
+
+- MEASURED: the whole chain of rev 184 was made dry at 11:03 AM MT, every check of its script green: 1,085 rows open of 2,104 ids; 34 closed in the rev (three on the lead's word or as stale by him, 31 by my sweep); four new (O2101 to O2104); 14 under another wait. Rev 183 held 1,115 open: 1,115 and 4 less 34 is 1,085. Not pushed, not handed in: by the lead's mail of 9:20 AM MT one rev is owed when the round is cut.
+- MEASURED at 11:03 AM MT by `git ls-remote`: main is c367cc5158ffb162fb0c11c1d3a884822a9460e4 still, `agent/phase2-map` is rev 183, 91caabedd2352115c18b060bfec5dbb6e70dfc92, and no branch `trial/t6*` stands on origin.
+- A FIGURE OF MINE CORRECTED: the note of 10:45 AM MT said 99 open rows are named by a test file of main. I cannot make that figure again. By the script as it stands: 110 rows open in rev 183 are named by their id in a file of main, 101 of them in a file under `tests/` (MEASURED by `git grep`, on the kept list of hits). The prepared list says the two measured figures and not the 99.
+- A WORD OF MINE MADE EXACT: three of the 31 rows the sweep closes (O1677, O1678, O1886) close on a line of main read by me, by `git show` or `git grep`, and not on a test run; each row says which, and the row of the sweep (O2010) says so too.
+- NOT DONE: the hand-in of rev 184 (at the cut); my own list on its sha; the owners' mails of the rows that newly wait on nothing (O2075, O2102, O2104, O893), after the hand-in.
+- FREE DISK: 1399 MB at 11:11 AM MT (MEASURED by df).
+
 ## Rev 184 prepared with eleven mails; the sweep's three runs are laid: 31 rows closed, 3 narrowed (10:57 AM MT, Dec 8, 2026)
 
 - MEASURED: the prepared list for rev 184 (not pushed, not handed in) lays the eleven mails held: six of the lead's (9:20, 9:29, 10:03, 10:09, 10:28 and 10:53 AM MT) and five of the scene's builder's (9:16, 9:42, 10:05, 10:44 and 10:46 AM MT). By its own count: 1,085 rows open of 2,104; four new rows, 34 closed, 14 under another wait. The figures move until the cut.
