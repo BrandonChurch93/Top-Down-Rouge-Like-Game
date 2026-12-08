@@ -2,6 +2,32 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 8, 2026, 8:10 AM MT: O2068 CODEX CURED ON THE ROAD, AND THE WORDS RULE MEASURED WHOLE AT TEXT 150 (branch `agent/screens-3-card`, over WORDS-MIDDLE rev 3 8fc9c6cf7 with the round T59 as tested, ff4d16342, merged under it; the lead's yes of 6:57 AM: "you cure CODEX in your own file, red first, an own sha, after text size 150 whole")
+
+WHAT THIS REV HOLDS OVER 8fc9c6cf7
+- 7595c5e0b RED (tests/ui/head-room.test.ts: 4 failed, 4 passed, with a helper that moves nothing), fbce23989 (8 passed): `src/ui/head-room.ts`, new and mine. `headRoom` reads the room of a short header's title: from the end of the last thing drawn before it on the header's plate to the plate's inner rim (src/ui/part-edges.json, the rim at the plate's height). `titleInRoom` lays the title's box in the middle of that room, in whole units. The three Codex binders call it first. A header with a thing after its title (iPad, upright phone) is left as laid.
+- The four expects of my own Codex tests that held a binder to the carried file hold it to the carried file with the title so laid (`asCarried`, tests/ui/binders/screens3_helpers.ts).
+- ffe8ddd2c: the round T59 as tested (ff4d16342) merged under it (no fetch: the head was held).
+- 1e1707db1: the page check's look of the Codex on the sideways phone is the road's (codex_armoury/later_reveal_recipe, `live`), there for the chips as before and for the header's plate.
+
+THE FIGURES (file units; 1 px a unit on the computer, 3 on the phone)
+- MEASURED by the test's table: computer, the three Text sizes: title x 275 to 276 (room 264 to 542.56). Sideways phone Text 100: 175 to 174 (room 167 to 252.94). Sideways phone Text 125 and 150: 123 to 121 (room 113 to 200.94). 123 carried files hold the short header, 125 a header with a thing after the title.
+- MEASURED on the built page of ffe8ddd2c (tests/ui/words-middle-page-check.mjs, Codex looks, 8:02 to 8:06 AM): as the road shows it, CODEX stands 0 px off across in its room on the sideways phone (4 looks) and on the computer (3 looks) at Text 100, 125 and 150. Before: 2.6 px right at Text 100, 5.6 px at 125 and 150.
+- MEASURED with the repo's own table on the sideways phone (8:09 AM): clause (5) names one word, WORLD MAP 3.7 px left (screens_helper_2's row O2069); CODEX is no longer named. Clauses (1) to (4) pass, 38 of 38 kinds judged.
+- PICK (the words rule, the lead's ruling (C); LR515): one rule for every short header in whole units, so the computer's title moves 1 px (it stood 1.28 px left of its room's middle, inside the rule) with the phone's.
+
+WHAT IS NOT CURED, SAID PLAINLY
+- A FIXED MOMENT (Game.openScreen: the carried file drawn with no binder, the door of the proofs) keeps the carried place: the 18 fixed Codex looks of the sideways phone still read 2.6 px right (Text 100) and 5.6 px (125, 150). The layouts stay byte for byte the carry's, so that cure is not in a file of mine. A player meets the road, not a fixed moment.
+
+A FINDING ABOUT THE CHECK ITSELF (STATED: read from the inks, not held by a test)
+- The page check shows another screen between a look's two pictures so that each is laid anew. With a table of Codex looks alone the screen between was a Codex screen too, and the words both screens show in one place (CODEX, an unselected tab) were read with no ink and so not judged: 44 words of 333 on the sideways phone. With a screen of another kind first in the table they are read. The repo's own table takes its two screens between from its first looks; a word a look shares with them in one place can go unread the same way. NOT DONE: a clause that counts the unread words of a look and says them.
+
+TEXT 150, THE WHOLE TABLE (1,618 looks, four windows, on 8fc9c6cf7, 6:47 to 7:51 AM; tsc and a few single test files ran beside it for some minutes, it is a measure and not a test run)
+- UP AND DOWN: 12,004 words judged, 114 off in 19 kinds. By screen: upgrades 72 and refund_confirm 2 (upright phone, the price on a stacked row, 4 px high), settings 17 and save_notices 1 (upright phone, a row of two lines: 14.7 to 35.2 px), main_menu 6 (iPad, 2.5 px), land_view 6 (the locked node's figure, 2.3 to 3 px), found_banner 3 (the notice's three lines, 4.5 to 7.5 px high), defeat 3 and victory 1 (sideways phone, 2 to 3 px), buy_confirm 2, fusion 1 (upright phone, fusion_m4, the long line on pill.dark.plain.h160 34.2 px low).
+- ACROSS: 11,042 judged, 95 off in 16 kinds. By screen: world_map 26 (3.5 and 3.7 px left, as at Text 100), the three Codex screens 22 (5.6 px right; cured on the road by this rev), main_menu 24 (the save's line on the buttons, 4.5 to 8.5 px), land_view 6 (5 px), buy_confirm 5 and chest 3 and defeat 4 (the figure on pill.dark.riveted on the iPad 2.2 px left; two stats on the sideways phone 3.3 and 5.3 px), title 4 and credits 1 (upright phone, the word of the gold button 2.5 px left).
+- MINE of these: the Codex title (cured), found_banner's notice (3), fusion_m4's long line (1), the gold button of credits (1; the same 2.5 px as the Title's button, a word on a kit button: the kit builder's rule if it is the button's).
+- Tools and keeps are scratch (/tmp/b/wm), not in the repo.
+
 ## Dec 8, 2026, 5:40 AM MT: THE WORDS RULE, ACROSS: THE JUDGE IS BUILT AND FINDS FOUR WORDS (branch `agent/screens-3-card`, over main 17fae168 with the seat's rev 2 50624b49e merged; the lead's standing order of 7:43 PM Dec 7: "the other Text sizes; ACROSS after those")
 
 WHAT THIS REV HOLDS OVER abe00ddf9 (tests and the check's own code only; no file of src/ moves but by the two merges)
