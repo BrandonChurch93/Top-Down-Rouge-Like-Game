@@ -10,6 +10,7 @@ import { asksOver } from '../ui/kit-register';
 import type { Hold, KitRegister } from '../ui/kit-register';
 import { levelLooks } from '../scenes/level/level-looks';
 import type { State } from '../sim/contract/index';
+import type { RunUi } from '../ui/flow';
 import * as world from '../world/index';
 
 /**
@@ -171,6 +172,17 @@ export interface TakesSinceEnd { setSinceEnd?(steps: number | null): void }
  */
 export function tellSinceEnd(scene: TakesSinceEnd, steps: number | null): void {
   scene.setSinceEnd?.(steps);
+}
+/**
+ * The part of a scene that takes the word that a screen of the app's own halts the field (the level's view,
+ * src/scenes/level/view.ts `setFieldHalted`; the scene builder's mail of Dec 8, 2026, 10:44 AM MT: "call it with
+ * true at the step RunUi.controllerLost goes up over live play and with false at the step it goes down; it
+ * stands through reset(), so a run begun anew needs your false"). Absent on a scene that has none.
+ */
+export interface TakesFieldHalted { setFieldHalted?(on: boolean): void }
+/** RED FIRST (O1734, the sixth screen): the teller tells nothing yet. */
+export function tellFieldHalted(_scene: TakesFieldHalted, _state: State | null, _ui: Pick<RunUi, 'controllerLost'>): void {
+  /* red first */
 }
 /**
  * The part of a scene that takes the player's Guide arrows (the level's view, `setGuideArrows`; the scene agent's
