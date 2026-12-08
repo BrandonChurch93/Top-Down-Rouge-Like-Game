@@ -3525,7 +3525,7 @@
         "found_banner",
         "land_rules"
       ],
-      "hold": "run"
+      "hold": "menus"
     },
     "icon.close": {
       "file": "kit/icon.close.png",
@@ -4001,7 +4001,7 @@
         "found_banner",
         "land_rules"
       ],
-      "hold": "run"
+      "hold": "menus"
     },
     "icon.hits_taken": {
       "file": "kit/icon.hits_taken.png",
@@ -5200,7 +5200,7 @@
       "awaited_by": [
         "chest"
       ],
-      "hold": "run"
+      "hold": "menus"
     },
     "marker.chest": {
       "file": "kit/marker.chest.png",
@@ -6293,37 +6293,54 @@
     "plate.boss_name": {
       "file": "kit/plate.boss_name.png",
       "size": [
-        1674,
+        1021,
         147
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1674,
+        "w": 1021,
         "h": 147
       },
       "kind": "plate",
       "caps": [
-        70,
-        70
+        43,
+        43
       ],
-      "run": 1534,
+      "run": 935,
       "clear_from": [
-        69,
-        69
+        42,
+        42
       ],
-      "status": "not judged",
+      "status": "not approved",
+      "bound": "KIT 105. THE NAME PLATE OF THE BOSS'S BAR WITH A LARGER LIT FACE, CUT IN: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 7, 2026, 9:17 AM MT, an offer on a sheet: the plate with a larger lit share at the same outer height; his ruling of 10:39 AM MT after his look at the sheet of KIT 104, aedb268d: \"YES, height 261 as offered: cut it in as ONE sha over the main c1274b26 (it takes the kept plates place, with its row of the part edges), for the round after T57. Still a working picture, NOT approved. The studs 39.1 percent smaller and the double rim stay named in your report as faults that stay\"). No tool's take and nothing generated, painted or stretched: the kept plate (its `take` here, the record's own picture under original/, which stays as it came and is what the row held before, `record_row`) with rows of its own flat face laid in by assets-src/ui-kit/lit/make.py by the numbers of lit/cut.json (height 261); every px is a px of the same column of the kept plate, so its ends, its run and the columns of its studs are the kept plate's (`caps` here as the record's row has them; `run` and `clear_from` carried from the record's row by pipeline/art/ui_kit.mjs, CUT_ANEW_KEEPS). Laid at the same outer height it shows its rims, its ends and its studs 39.1 percent smaller than the kept plate and its rim reads double: FAULTS THAT STAY, by the same ruling. The two-line plate `plate.boss_name.tall` stays made of the kept plate. No layout is touched.",
+      "take": "original/redraw/plate.boss_name.png",
+      "record_row": {
+        "kind": "plate",
+        "status": "not judged",
+        "caps": [
+          75,
+          75
+        ],
+        "size": [
+          1809,
+          159
+        ],
+        "source": "references/kit/parts/redraw/plate.boss_name.png",
+        "original": "original/redraw/plate.boss_name.png",
+        "sha256": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8"
+      },
       "face_inset": [
-        39,
-        38
+        17,
+        18
       ],
       "trimmed": {
         "from": [
           1809,
-          159
+          261
         ],
-        "of": "assets-src/ui-kit/original/redraw/plate.boss_name.png",
-        "scale": 0.9186710835853856,
+        "of": "assets-src/ui-kit/lit/plate.boss_name.lit.not_approved.png",
+        "scale": 0.55965020034512,
         "widest": {
           "window": "1290 x 2796",
           "layout": "boss_bar/bar_dread_upright_phone",
@@ -6340,7 +6357,7 @@
             74
           ]
         },
-        "says": "made of 1809 x 159 px at 1674 x 147: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 1809 x 261 px at 1021 x 147: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/redraw/plate.boss_name.png",
       "asked_by": [
@@ -6407,7 +6424,7 @@
       "awaited_by": [
         "hud"
       ],
-      "hold": "run"
+      "hold": "menus"
     },
     "plate.lesson": {
       "file": "kit/plate.lesson.png",
@@ -7502,7 +7519,7 @@
         "victory",
         "defeat"
       ],
-      "hold": "run"
+      "hold": "menus"
     },
     "section.strip.gold": {
       "file": "kit/section.strip.gold.png",
@@ -7606,7 +7623,7 @@
         "says": "made of 2048 x 214 px at 1896 x 198: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/section.strip.iron.webp",
-      "hold": "run"
+      "hold": "menus"
     },
     "section.strip.iron.tall": {
       "file": "kit/section.strip.iron.tall.webp",

@@ -5,6 +5,8 @@ import { pickWord, proseNumber, proseNumbers, settingNumber } from '../../data/i
 const READS = {
   flank_near_L: () => proseNumber('flank_near_L'),
   flanker_lead_time_s: () => proseNumber('flanker_lead_time_s'),
+  // "Tougher tier Light to Medium, lead time 0.52 s with the same cap" (ENEMIES-behaviours.md l.137).
+  flanker_tougher_lead_time_s: () => proseNumber('flanker_tougher_tier_lead_time_s'),
   flanker_lead_cap_L: () => proseNumber('flanker_lead_cap_L'),
   flanker_side_offset_L: () => proseNumber('flanker_side_offset_L'),
   // "From 0.70 to 1.60 L": the least range first, the greatest second.

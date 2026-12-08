@@ -1,0 +1,25 @@
+{
+ "note": "KIT 104, an offer; cut in by KIT 105 as the kit's row plate.boss_name (binds.json): the row of the kit's trial of the painter (tests/world/kit/stills.mjs --trial) by which the sheet of KIT 104 was made, the picture whole, before its trim. A WORKING PICTURE, NOT APPROVED. Written by lit/make.py.",
+ "parts": {
+  "plate.boss_name.lit.not_approved": {
+   "file": "trial/plate.boss_name.lit.not_approved.png",
+   "size": [
+    1809,
+    261
+   ],
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1809,
+    "h": 261
+   },
+   "kind": "plate",
+   "caps": [
+    75,
+    75
+   ],
+   "status": "not approved",
+   "from": "assets-src/ui-kit/lit/plate.boss_name.lit.not_approved.png"
+  }
+ }
+}

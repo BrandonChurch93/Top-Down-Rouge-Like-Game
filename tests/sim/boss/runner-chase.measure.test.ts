@@ -59,7 +59,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { levelFactsOf, weaponIdsByName } from '../../../bots/command';
 import { BUILD_FILE, MODEL_FILE, SYSTEMS_FILE, readCardScore, readRecipes } from '../../../bots/plan';
-import { decide, makeMind } from '../../../bots/policy';
+import { RIDES_WITH, decide, makeMind } from '../../../bots/policy';
 import { riderStart } from '../../../bots/riders';
 import { hypot } from '../../../src/core/math';
 import { levels } from '../../../src/data/index';
@@ -179,7 +179,10 @@ function ride(want: Want, seed: number, who: RiderName): Ride {
   const begin: RunStart = { ...riderStart('all', { level: want.level, view: firstRideStart(data).view, modelWay: false, data }), keptAlive: true };
   const sim = createSim(structuredClone(begin), seed, 'computer', buildModules());
   const state = sim.state;
-  const mind = makeMind({ data, seed, ...plan(), modelWay: false, lord: levelFactsOf(want.level, data).lord });
+  // The rider as every file of bots/ makes him (RIDES_WITH of bots/policy.ts, the lead's ruling of Dec 7, 2026,
+  // 5:54 AM MT): this measure asks what the Runner's chase does to the rider the tables ride, so it rides with
+  // whatever they ride with and needs him at no boss's body of its own.
+  const mind = makeMind({ ...RIDES_WITH, data, seed, ...plan(), modelWay: false, lord: levelFactsOf(want.level, data).lord });
   const cap = CAP_LENGTHS * ticksOf(sim.data.level(want.level).lengthS);
   const out: Ride = {
     ended: 'not met', from: -1, level: 0, ticks: 0, bar: 0, ran: 0, left: 1, apart: [], hits: 0, took: 0, low: 1, steps: 0,

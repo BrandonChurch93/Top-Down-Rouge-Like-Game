@@ -465,6 +465,18 @@
         ],
         "status": "not approved",
         "why": "KIT 71. THE TALL CHEST RIBBON: a WORKING PICTURE, NOT APPROVED (the lead's row of Dec 6, 2026, 10:17 AM MT: \"EVERY CHEST RIBBON IS TOO LOW FOR A NAME WITH A TAIL ... THE FACE GROWS, THE WORD DOES NOT SHRINK: a tall kind of the chest ribbon whose flat face holds capitals + tail + 2 clear rows on both sides in the four windows at Text 100 and 150\"; his word of 10:42 AM MT: \"Q1 THE TALL CHEST RIBBON WHOLE: YES, build it now, the kept ribbon staying until the third helper has wired every place ... lay the rows un-mirrored from another stretch of the same ribbon ... no wiring before I have looked. Q2 the name section.strip.iron.tall, a working picture NOT APPROVED, bound like plate.boss_name.tall: YES\"). No tool's take and nothing generated, painted, blended, stretched or mirrored: the kept ribbon as the kit ships it (`trim/section.strip.iron.webp`, 1896 x 198, the trimmed copy of its `take` here, the kit's own picture under original/, which stays as it came) made 32 rows higher by assets-src/ui-kit/tall/ribbon.py (run by tall/make.py): every px is one px of the kept ribbon moved whole rows down and whole columns along, the pieces joined along the cut on which they differ least; the head and the foot are the kept ribbon's own where they stood, both studs stand with their shade as far from the middle row as they stood, and the rows laid in are the field of another stretch of the same ribbon; its caps are the kept ribbon's (held by the make). No layout names it and no code lays it yet: the kept ribbon stays in every place until the third screens helper has wired it, and nothing is wired before the lead has looked (his word above). It is to be laid in the place of `section.strip.iron` at the kept ribbon's own scale (its box as high as the kept ribbon's box times 230 over 198), so rim and studs are alike (pipeline/art/ui_kit.mjs `LAID_BY_CODE`)."
-      }
+      },
+    "plate.boss_name": {
+      "piece": "lit/plate.boss_name.lit.not_approved.png",
+      "take": "original/redraw/plate.boss_name.png",
+      "kind": "plate",
+      "caps": [
+        75,
+        75
+      ],
+      "cut_anew_of_the_record": true,
+      "status": "not approved",
+      "why": "KIT 105. THE NAME PLATE OF THE BOSS'S BAR WITH A LARGER LIT FACE, CUT IN: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 7, 2026, 9:17 AM MT, an offer on a sheet: the plate with a larger lit share at the same outer height; his ruling of 10:39 AM MT after his look at the sheet of KIT 104, aedb268d: \"YES, height 261 as offered: cut it in as ONE sha over the main c1274b26 (it takes the kept plates place, with its row of the part edges), for the round after T57. Still a working picture, NOT approved. The studs 39.1 percent smaller and the double rim stay named in your report as faults that stay\"). No tool's take and nothing generated, painted or stretched: the kept plate (its `take` here, the record's own picture under original/, which stays as it came and is what the row held before, `record_row`) with rows of its own flat face laid in by assets-src/ui-kit/lit/make.py by the numbers of lit/cut.json (height 261); every px is a px of the same column of the kept plate, so its ends, its run and the columns of its studs are the kept plate's (`caps` here as the record's row has them; `run` and `clear_from` carried from the record's row by pipeline/art/ui_kit.mjs, CUT_ANEW_KEEPS). Laid at the same outer height it shows its rims, its ends and its studs 39.1 percent smaller than the kept plate and its rim reads double: FAULTS THAT STAY, by the same ruling. The two-line plate `plate.boss_name.tall` stays made of the kept plate. No layout is touched."
+    }
   }
 }

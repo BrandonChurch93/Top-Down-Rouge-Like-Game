@@ -1,0 +1,11 @@
+{
+ "note": "KIT 104, an offer; CUT IN BY KIT 105 (the lead's ruling of Dec 7, 2026, 10:39 AM MT: \"YES, height 261 as offered: cut it in\") as the kit's row plate.boss_name (binds.json, `cut_anew_of_the_record`), a working picture, NOT APPROVED. Written by hand; read by `python3 assets-src/ui-kit/lit/make.py`, which holds every number to the take. `of` the kept plate; `moved_of` the row of tall/words.json whose walk lays rows in over and under the studs; `high` the rows of the offer; `within` the levels (of 255) of the face's own light at which a shade ends; `line` the rows of the black line under the upper rim and over the lower gold line, which stay as painted; `keep` the darkest rows of each shade that stay between the studs; `stair` the first column (from each end) where the shade begins to leave, up to `far` of the walk.",
+ "of": "plate.boss_name",
+ "moved_of": "plate.boss_name.tall",
+ "name": "plate.boss_name.lit.not_approved",
+ "high": 261,
+ "within": 1,
+ "line": [5, 1],
+ "keep": 0,
+ "stair": 76
+}
