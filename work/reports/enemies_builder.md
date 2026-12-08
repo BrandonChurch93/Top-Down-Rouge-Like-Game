@@ -1,5 +1,88 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 7, 2026, 10:59 PM MT (clock read). D TOLD rev 2: the elites and the real loop read by tests (rows R1, R2, R3 of my mail of 9:15 PM): badbdbf1a2f9d0c41f33c6cfa01f359c95822d20
+
+ONE commit over 72622092 (the D TOLD the lead took at 9:13 PM), tests alone: tests/sim/enemies/driver.ts
+and tests/sim/enemies/told-blows.test.ts. No file of src/ moved. Main is not merged anew: main stood at
+d84a114e when I last read it and the line is the cut 4b557790 with the contract's d1bf5200 under it, as
+before. Never rebased.
+
+A CORRECTION of my hand-in of 9:09 PM. I wrote "Elites: no entry". That is wrong as worded for eight
+bodies. The elite of a body whose regular shoots is played by the same hand as the regular (my
+skirmisher.ts, not the folder elites/), and that hand says its blows: the Fan Shot of the elite brigand
+crossbowman, thorn archer, sun cult archer, rime javelineer, cinder acolyte, will-o-wisp and choir cantor,
+and the Acid Glob of the elite venom toad. By design: their aiming line is a hazard in its tell that is
+spent at the tell's end (liveAt = endAt, it never hurts), and the shots are laid live at the release, so
+without an entry they would hurt unsaid. Every other elite has no entry, and every hurting hazard of it
+first stands in its tell. The contract's text names "the Skirmisher's Single Bolt and the Toad's Acid
+Glob, of every tier" and says "the elites' hands say no entry": the first lacks the card's name Fan Shot,
+the second is true of the folder elites/ only. Said to the contract builder in one low line; the text is
+his.
+
+WHAT IT HOLDS:
+
+- R1, the elites (the lead: "UNKNOWN until a test reads it"). A new describe in told-blows.test.ts: every
+  (body, form) pair the director's elite slots name on any level of any land (48, read from the data, none
+  typed), each put beside the rider on its own level for a watch of the test's own (WATCH_S), with a
+  reader that holds state.hazards and the call from tick to tick. Held for each: (1) no hurting hazard of
+  the enemies' first stands live without a tell of its own or an entry of the tick before (same maker,
+  liveAt, endAt, and of a capsule a shape that holds it); (2) the elite attacked in the watch, so the
+  clause is not empty; (3) it has entries exactly where a hurting shape of its own first stood live with
+  no tell; (4) such an elite is played by the hand of its body's regular. And one test that the slots name
+  elites of every land.
+- The real loop, one clause one test: the ride of the real loop is now a memo read by two tests. "the
+  call changes no state" (as before), and new: "on that ride of the real loop nothing of the enemies'
+  hurts unsaid". Both carry LEVEL_RIDE_LIMIT_MS of the director's driver (the ride takes about 105 s alone).
+- The bed of the enemies' tests (driver.ts, makeBed) takes a level by name as a third, optional
+  parameter. No caller moved.
+- R2, the stun: closed by search, no test added. MEASURED by rg: src/sim/weapons holds no word of a stun
+  but `stunUntil`; its two writers (frame.ts, freezeFrom and freeze) both write
+  `e.stunUntil = Math.max(e.stunUntil, until)`, the word my test of (b) writes. There is no second clock.
+- R3: tests/sim/boss whole at the view 1.00 on this sha, once (below).
+
+MEASURED, alone on badbdbf1 (9:58:24 PM to 10:58:18 PM MT, niced, one at a time, nothing beside it but
+my own waiting; tree clean at each start but the untracked node_modules link, and the settings.json edit
+of the 1.00 block, put back by the script):
+
+- tsc --noEmit: exit 0.
+- own list (tests/sim/enemies + tests/sim/director) at 0.75: 228 files passed; 6328 passed, 0 failed,
+  1 skipped, 1 todo (736.51 s). Fifty more than on 1c1e8845 (6278): the 49 of the elites and the one new
+  clause of the real loop.
+- own list at 1.00: 228 files passed; 6326 passed, 0 failed, 1 skipped, 1 todo (761.80 s).
+- tests/sim/boss whole at 0.75: 300 files (295 passed, 5 skipped); 4978 passed, 0 failed, 46 skipped,
+  10 todo (574.51 s).
+- tests/sim/boss whole at 1.00 (R3): 300 files (295 passed, 5 skipped); 4978 passed, 0 failed,
+  46 skipped, 10 todo (558.51 s).
+- build: exit 0 (built in 15.19 s).
+- neighbours (the same 127 files as on 1c1e8845): 3 files failed, 38 tests failed, 1056 passed,
+  1 skipped (900.06 s). THE KNOWN RED of the cut, the same 38 rows by name as on 1c1e8845 and as on the cut
+  alone (the sorted list of FAIL lines is equal byte for byte to that of 8:01 PM): players-ride 26,
+  ride-list 6, words-made 6. Word for word: "refused (ReplayDataSetError): This replay was made on the
+  data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; the data set here is
+  facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b. It is refused and not played."
+- The skip and the todo of my list are the old ones (elites/glamour-pair, mark-none); none is new.
+
+RED FIRST (MEASURED, each change put back, src/sim/enemies/index.ts read equal to the committed file
+afterwards): no entry for a hand's body that is not a regular: 8 of the elites' tests red; an entry for a
+card that lays its own mark: 25 red of 96; no entry for the Cut-in: the new clause of the real loop red
+(18 faults).
+
+STATED (probes of mine, held by no test; files in /tmp only, never committed): a census on the real
+loop, level 1 and level 9 of all 8 lands, whole levels: no hurting hazard of the enemies' first live with
+neither tell nor entry; the one row "live, no entry" is the sun priestess's Solar Standard, which does
+not hurt. Seen there with entries, times equal: Hook, Cut-in, Single Bolt, Acid Glob, Fan Shot. NOT met
+in those rides: Shield Shove, Back Kick, Shell Snap; those three are held by the unit tests alone.
+
+NOT RUN: the whole `npm test` (only the lists above); main's 17 rides on this sha (no file of src/ moved
+since they were measured equal on main + my five files); nothing with the boss builder's reader (R4).
+MANIFEST: not moved. No ride stored, no ride's hash moves (tests alone). No new skip, todo or expected
+fail. PICKS: 212 lines in 25 files, as before; this sha adds none. Files outside my folders: none.
+Lands with: 72622092 (it is over it and takes its place).
+
+OPEN: R4 (the bed's rides with the boss's reader, when he names his sha), R5 (the shot's working pick,
+after his count), R6 (the director's words read through the contract, a sha of its own), R7 (the tier
+waits). Free disk 3,343 MB.
+
 ## Dec 7, 2026, 9:09 PM MT (clock read). THE BLOWS TO COME: the body of EnemiesModule.toldBlows, ONE commit over the cut with the contract's word merged under it: 1c1e8845f34b525ddda462346ad7505e03f27db7
 
 The lead's order of 7:19 PM MT, its correction of 7:20 PM and his rulings of 7:25 PM (on the boss builder's
