@@ -179,13 +179,14 @@ export function layStatusClose(state: State, words: boolean, place: (x: number, 
     let at: Vec = { x: state.rider.pos.x + g.col * p.x, y: state.rider.pos.y + (g.row - rows - 1) * p.y };
     let last: Enemy | null = null;
     for (const b of g.bodies) {
-      const body = place(at.x, at.y, 'hound');
       if (last !== null) {
-        const kept = factor * (last.radius + body.radius);
+        // Every body of a close group is a plain hound, so the next one's radius is the last one's; the
+        // page's placer puts each body down once and nothing moves it after (the test reads the two radii
+        // of the bodies placed).
+        const kept = factor * (last.radius + last.radius);
         at = g.way === 'beside' ? { x: at.x + kept, y: at.y } : { x: at.x, y: at.y + kept };
-        body.pos = { ...at };
-        body.prev = { ...at };
       }
+      const body = place(at.x, at.y, 'hound');
       if (words && (only === undefined || only === bodies.length)) {
         body.shown = [...b.shown];
         if (stacks && 'stacks' in b) handed.set(body.id, b.stacks);
