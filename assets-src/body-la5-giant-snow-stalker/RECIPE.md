@@ -349,3 +349,5 @@ MEASURED, the paint's height of each key as a share of open-2: death-1 1.09, dea
 MY EYE (STATED, the cells at true size): in its opening it lies flat, the head on the ground; death-1 is half up on its legs, the jaws open; death-2 lies, the head up; death-3 lies still. From death-2 it does not push up; THE DOUBT: the rise of death-1 is small (the lowest of these sheets) and may read as a last heave, not as a standing up.
 
 MY PICK: death-2, with that doubt. Not named before the lead's look.
+
+NOT NAMED, 4:49 AM MT of Dec 8, 2026, by the lead's ruling of 4:21 AM MT on this sheet (his words): "NOT NAMED: ... the Snow Stalker (death-1 reads as a last heave, 1.09; named, its fall is three near-alike lying keys)". "Both are working picks". No key is named for this body in any code: killed in its opening it keeps the opening's key through the freeze (the scene's bit, from 8993eec9) and falls from death-1, as every death. HELD BY `tests/world/bodies/big/death-in-opening.test.ts`.

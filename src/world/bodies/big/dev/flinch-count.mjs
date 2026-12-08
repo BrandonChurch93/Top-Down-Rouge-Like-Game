@@ -56,7 +56,9 @@
 //   - THE DYING: the body's last step alive, then its death's hitstop as the scene lays a dead body (layDead:
 //     speed 0, the last hit's tick, `deadAt`, no state; and the bit of the hold where it died inside a Freeze,
 //     the rules having shown it frozen on its last tick alive, src/scenes/level/bodies.ts, DeadBody.frozen: so
-//     its hitstop stands in the held key as in the game): the ticks of the hitstop that name a flinch key.
+//     its hitstop stands in the held key as in the game; and, since the scene builder's 8993eec9 of Dec 8, 2026,
+//     the bit `open` where its fight was open on it at its last step alive, DeadBody.open: so its hitstop and
+//     its fall are asked as the game asks them): the ticks of the hitstop that name a flinch key.
 // What it does NOT say: whether the body stood inside the window on a step (the page's record says that), and
 // the part of a tick the scene draws between two steps (--share). Of a body of two layers (./layered.ts, the
 // Quarrelmaster) the key counted is its body's layer as `lay` names it; the dev page's record holds another word
@@ -153,13 +155,14 @@ try {
     if (drawn) { let before = null; for (const r of drawn.rows) { if (r.key !== null && (before === null || r.now !== before)) { drawnBy.set(r.step, r.key); drawnNow.set(r.step, r.now); } before = r.now; } }
     const close = () => {
       if (cur === null) return;
-      // THE DYING: the scene lays a dead body with speed 0, its last hit's tick and the tick it died, and no state
+      // THE DYING: the scene lays a dead body with speed 0, its last hit's tick and the tick it died, no state, and
+      // the bit `open` where it died in its opening (model.ts, layDead)
       const dead = cur.died;
       const dying = { ticks: 0, flinch: 0, keys: {} };
       if (dead !== null && cur.body) {
         const hitstop = cur.body.clips.times.deathHitstop;
         for (let n = dead.at; n < dead.at + hitstop; n++) {
-          const frame = poseOf(cur.body, { id: cur.id, open: false, since: dead.since, hitAt: dead.hitAt, speed: 0, deadAt: dead.at, held: dead.frozen && !FREE }, n).frame;
+          const frame = poseOf(cur.body, { id: cur.id, open: dead.open, since: dead.since, hitAt: dead.hitAt, speed: 0, deadAt: dead.at, held: dead.frozen && !FREE }, n).frame;
           dying.ticks += 1; dying.keys[frame] = (dying.keys[frame] ?? 0) + 1;
           if (clipOf(frame) === 'flinch') dying.flinch += 1;
         }
@@ -169,8 +172,8 @@ try {
         for (const cls of g.inside.values()) byClass[cls] = (byClass[cls] ?? 0) + 1;
         return { map: g.map, theFieldWroteWallsOfTheMap: g.theFieldWroteWallsOfTheMap, stepsAliveWithARing: g.steps, solidsOfTheFootingInsideTheRingsWall: g.inside.size, byClass, leastClearGroundToASolidL: g.least === null ? null : r4(g.least), atStep: g.leastStep, ofClass: g.leastClass, stepsASolidIsWithinTheFeelers: g.withinTheFeelers, stepsItsEdgeIsOnOrInASolid: g.touching, leastClearGroundToAWallOfTheMapL: g.leastToAWallOfTheMap === null ? null : r4(g.leastToAWallOfTheMap) };
       })();
-      fights.push({ ...(ground ? { ground } : {}), id: cur.id, look: cur.look, counted: cur.body !== null, fromStep: cur.from, toStep: cur.to, died: dead === null ? null : { tick: dead.at, theRulesClockAfterTheStep: dead.clock, lastHitTicksBefore: dead.hitAt === undefined ? null : dead.at - dead.hitAt, insideAFreeze: dead.frozen }, dying, words: cur.words, ...(cur.rows ? { rows: cur.rows } : {}) });
-      if (cur.rows && dead !== null && cur.body) tail = { rows: cur.rows, body: cur.body, at: dead.at, pos: cur.pos, m: { id: cur.id, open: false, since: dead.since, hitAt: dead.hitAt, speed: 0, deadAt: dead.at, held: dead.frozen && !FREE }, until: dead.at + big.deathTicks(cur.body.clips) + AFTER };
+      fights.push({ ...(ground ? { ground } : {}), id: cur.id, look: cur.look, counted: cur.body !== null, fromStep: cur.from, toStep: cur.to, died: dead === null ? null : { tick: dead.at, theRulesClockAfterTheStep: dead.clock, lastHitTicksBefore: dead.hitAt === undefined ? null : dead.at - dead.hitAt, insideAFreeze: dead.frozen, inItsOpening: dead.open, theWordOfItsLastStepAlive: dead.lastWord, theKeyOfItsLastStepAlive: dead.lastKey }, dying, words: cur.words, ...(cur.rows ? { rows: cur.rows } : {}) });
+      if (cur.rows && dead !== null && cur.body) tail = { rows: cur.rows, body: cur.body, at: dead.at, pos: cur.pos, m: { id: cur.id, open: dead.open, since: dead.since, hitAt: dead.hitAt, speed: 0, deadAt: dead.at, held: dead.frozen && !FREE }, until: dead.at + big.deathTicks(cur.body.clips) + AFTER };
       cur = null;
     };
     for (let s = 1; s <= replay.steps; s++) {
@@ -199,7 +202,7 @@ try {
         // MENDED Dec 7, 2026: before, the tick was the rules' clock after the step, where the event says no other
         const kill = sent.find((ev) => ev.type === 'enemyKilled' && ev.id === cur.id);
         if (kill && kill.pos) cur.pos = { x: r4(kill.pos.x), y: r4(kill.pos.y) };
-        cur.died = killed || spent ? { at: kill && typeof kill.tick === 'number' ? kill.tick : now, clock: now, hitAt: hitAt.get(cur.id), since: cur.since, frozen: cur.frozen } : null;
+        cur.died = killed || spent ? { at: kill && typeof kill.tick === 'number' ? kill.tick : now, clock: now, hitAt: hitAt.get(cur.id), since: cur.since, frozen: cur.frozen, open: cur.open, lastWord: cur.lastWord ?? null, lastKey: cur.lastKey ?? null } : null;
         cur.ends = sent.filter((ev) => /died|killed|defeat|escap|clear/i.test(ev.type)).map((ev) => ev.type);
         close();
       }
@@ -212,12 +215,15 @@ try {
       if (!alive || fight === null) continue;
       if (cur === null) {
         const look = kinds.bodyLook(e.body).id;
-        cur = { id: e.id, look, body: BODIES.get(look) ?? null, words: {}, from: s, to: s, died: null, since: undefined, frozen: false, ...(STEPS !== null && look === STEPS ? { rows: [] } : {}) };
+        cur = { id: e.id, look, body: BODIES.get(look) ?? null, words: {}, from: s, to: s, died: null, since: undefined, frozen: false, open: false, ...(STEPS !== null && look === STEPS ? { rows: [] } : {}) };
       }
       cur.to = s;
       cur.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       // (what the scene remembers of it for its death: the rules showed it frozen on this tick, bodies.ts)
       cur.frozen = e.shown !== undefined && e.shown.includes(kinds.STATUS_FROZEN);
+      // whether its fight is open on it at this living step: what the scene keeps for its death (src/scenes/level/bodies.ts,
+      // Memo.open: `fight.open && fight.enemyId === e.id`; here `e` is the fight's own body by the line that found it)
+      cur.open = fight.open === true;
       cur.pos = { x: r4(e.pos.x), y: r4(e.pos.y) };
       if (GROUND && fight.ring) {
         const ring = fight.ring, foot = role.footingOf(st);
@@ -254,6 +260,9 @@ try {
       w.steps += 1;
       if (speed <= 0) w.stood += 1;
       const shown = pose.over ? `${pose.frame} + ${pose.over.frame}` : pose.frame;
+      // its last step alive, kept for its death: the fight's word and the key its code named (a body open in a
+      // recovery shows the recovery's key, and its dead item says the bit open all the same)
+      cur.lastWord = word ?? null; cur.lastKey = shown;
       if (stunned) {
         w.held += 1;
         // the key moved on from the held step before it (same word), or is another at a later share of this tick
@@ -298,7 +307,7 @@ try {
         console.log(`    ${word}: ${w.steps} steps; speed 0 in ${w.stood}; held by the rules in ${w.held}${w.held ? ` (the key changed from the held step before in ${w.heldKeyChanges}, is another at the share ${SECOND_SHARE} in ${w.heldKeyShakes})` : ''}; a flinch key in ${w.flinch}${w.flinch ? ` (${Object.entries(w.flinchKeys).map(([k, n]) => `${k} ${n}`).join(', ')}; held ${w.flinchHeld}; meeting the rider's body ${w.flinchMeetsTheRider}; standing, neither ${w.flinchNeither}; MOVING ${w.flinchWhileMoving}; first at steps ${w.firstFlinchSteps.join(', ')}${w.firstNeither ? `; the first standing, neither: step ${w.firstNeither.step}, ${w.firstNeither.roomToTheRiderL.toFixed(3)} L of room to the rider's body, ${w.firstNeither.fromTheRingsMiddleL === null ? 'no ring' : `${w.firstNeither.fromTheRingsMiddleL.toFixed(3)} L from the ring's middle`}` : ''})` : ''}`);
         if (w.ownPoseOnAFlinchKey) console.log(`      of them a pose of its own stands on a flinch key, and is no flinch: ${Object.entries(w.ownPoseOnAFlinchKey).map(([k, n]) => `${k} ${n}`).join(', ')}`);
       }
-      console.log(f.died === null ? '    the dying: it did not die in this ride' : `    the dying: died at tick ${f.died.tick}${f.died.insideAFreeze ? ' INSIDE A FREEZE (its hitstop is asked held, as the scene lays it)' : ''}, its last hit ${f.died.lastHitTicksBefore === null ? 'none' : `${f.died.lastHitTicksBefore} ticks before`}; the hitstop's ${f.dying.ticks} ticks name ${Object.entries(f.dying.keys).map(([k, n]) => `${k} ${n}`).join(', ')}: a flinch key in ${f.dying.flinch}`);
+      console.log(f.died === null ? '    the dying: it did not die in this ride' : `    the dying: died at tick ${f.died.tick}${f.died.insideAFreeze ? ' INSIDE A FREEZE (its hitstop is asked held, as the scene lays it)' : ''}${f.died.inItsOpening ? ' IN ITS OPENING (its dead moment says the bit open, as the scene lays it)' : ''}, its last step alive said ${f.died.theWordOfItsLastStepAlive ?? 'no word'} and named ${f.died.theKeyOfItsLastStepAlive ?? 'no key'}, its last hit ${f.died.lastHitTicksBefore === null ? 'none' : `${f.died.lastHitTicksBefore} ticks before`}; the hitstop's ${f.dying.ticks} ticks name ${Object.entries(f.dying.keys).map(([k, n]) => `${k} ${n}`).join(', ')}: a flinch key in ${f.dying.flinch}`);
     }
     for (const f of fights) if (f.ground) console.log(`  ${f.look}: the ground: ${f.ground.map}, ${f.ground.theFieldWroteWallsOfTheMap ? 'walls of the map written' : 'no wall of the map'}; ${f.ground.stepsAliveWithARing} steps alive with a ring; solids of its footing inside the ring's wall: ${f.ground.solidsOfTheFootingInsideTheRingsWall}${f.ground.solidsOfTheFootingInsideTheRingsWall ? ` (${Object.entries(f.ground.byClass).map(([k, n]) => `${k} ${n}`).join(', ')})` : ''}; a solid within the feelers in ${f.ground.stepsASolidIsWithinTheFeelers} steps, its edge on or in one in ${f.ground.stepsItsEdgeIsOnOrInASolid}; the least clear ground to one ${f.ground.leastClearGroundToASolidL === null ? 'none listed' : `${f.ground.leastClearGroundToASolidL} L (step ${f.ground.atStep}, ${f.ground.ofClass})`}; to a wall of the map ${f.ground.leastClearGroundToAWallOfTheMapL === null ? 'none' : `${f.ground.leastClearGroundToAWallOfTheMapL} L`}`);
     for (const f of fights) if (f.rows) console.log(`  ${f.look}: ${f.rows.length} rows of its steps written (${f.rows.filter((r) => r.dead === undefined).length} alive, ${f.rows.filter((r) => r.dead !== undefined).length} of its dead body), a blow sent in ${f.rows.filter((r) => r.hit).length} (a flash begins in ${f.rows.filter((r) => r.flash).length}), a tick of a status in ${f.rows.filter((r) => r.status).length}`);

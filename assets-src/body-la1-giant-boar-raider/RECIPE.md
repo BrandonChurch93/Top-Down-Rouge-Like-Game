@@ -510,3 +510,5 @@ MEASURED, the paint's height of each key as a share of open-1: death-1 1.13, dea
 MY EYE (STATED, the cells at true size): in his opening he stoops low on bent legs, leaning on the cleaver; death-1 stands thrown back, the cleaver flung; death-2 is down on his knees behind the shield. From death-2 he does not rise.
 
 MY PICK: death-2. Not named before the lead's look.
+
+NOT NAMED, 4:49 AM MT of Dec 8, 2026, by the lead's ruling of 4:21 AM MT on this sheet (his words): "NOT NAMED: the Giant Boar Raider (in his opening he stands on his feet, stooped; death-1 reads as the blow throwing him upright and back; named, the first giant a player meets would hold one key for two of the three shares of his fall)". "Both are working picks". No key is named for this body in any code: killed in its opening it keeps the opening's key through the freeze (the scene's bit, from 8993eec9) and falls from death-1, as every death. HELD BY `tests/world/bodies/big/death-in-opening.test.ts`.
