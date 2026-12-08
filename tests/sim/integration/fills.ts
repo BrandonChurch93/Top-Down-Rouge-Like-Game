@@ -145,6 +145,16 @@ export function fillFaults(events: readonly SimEvent[], state: State, worldTick:
       if (ids.has(barrier.id) || solids.some((s) => s.id === barrier.id)) faults.push(`the barrier ${barrier.id} shares its id`);
       ids.add(barrier.id);
       if (!whole(barrier.until) || (worldTick && barrier.until <= tick)) faults.push(`the barrier ${barrier.id} stands after the tick ${tick} with its until at ${barrier.until}`);
+      // S2 (row O1991; the lead's yes of Dec 8, 2026, 4:35 AM MT): a barrier with no end, its `until` the
+      // greatest whole number, is lowered by its maker's own hand and at no tick of the field's (S1 above
+      // never sees it). Once the body its `ownerId` names is listed no more, nobody is left to lower it.
+      // Asked on every tick, the settling too: no step of the settling takes a barrier off.
+      // PICK (game-plan/ENEMIES-bosses.md l.161, "When a boss dies, everything it made is cleared at once",
+      // names no tick for a body that is listed no more, and game-plan/boss-cards/LA7-gloaming-glade.md
+      // l.54 and l.56 name no tick the stone leaves the floor): the watch reads "no end" as that greatest
+      // number and "its maker gone" as no body of that id in the list, the last moment the plan can mean;
+      // a maker dead and still listed is not asked for. To undo: the one line below.
+      if (barrier.until === Number.MAX_SAFE_INTEGER && barrier.ownerId !== undefined && !state.enemies.some((e) => e.id === barrier.ownerId)) faults.push(`the barrier ${barrier.id} has no end and its maker, the body ${barrier.ownerId}, is no longer listed`);
     }
   }
 
