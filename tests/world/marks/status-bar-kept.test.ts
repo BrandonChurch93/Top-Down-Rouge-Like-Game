@@ -59,8 +59,8 @@ function rowParts(w: { name: string; width: number; height: number }, shown: rea
 }
 
 describe('dev: the offer of kept places for the row under the bar', () => {
-  it('the ways are four by name (the third, `left`, is held by status-bar-left.test.ts, the fourth, `edge`, by status-bar-edge.test.ts); no way asked, `close` or a word that is none lay the row as it was, part for part, and the count of the marks; a row of none lays the bar alone in either way', { timeout: LIMIT_MS }, () => {
-    expect([...BAR_ROW_WAYS]).toEqual(['close', 'kept', 'left', 'edge']);
+  it('the ways are five by name (the third, `left`, is held by status-bar-left.test.ts, the fourth, `edge`, by status-bar-edge.test.ts, the fifth, `flush`, by status-bar-flush.test.ts); no way asked, `close` or a word that is none lay the row as it was, part for part, and the count of the marks; a row of none lays the bar alone in either way', { timeout: LIMIT_MS }, () => {
+    expect([...BAR_ROW_WAYS]).toEqual(['close', 'kept', 'left', 'edge', 'flush']);
     for (const w of windows()) for (const shown of rows()) {
       const was = screen(w);
       const laid = layBarRow(was.sink, VIEW, shown, STACKS, false, undefined, 'plan', false);
