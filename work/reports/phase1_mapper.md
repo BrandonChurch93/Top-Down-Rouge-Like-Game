@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 176 in the making (5:30 AM MT, Dec 8, 2026): not committed, not handed in
+
+- STATED by the lead's mail of 5:15 AM MT: rev 175 d752ca377c728aff706e80a4cbb54288958ed304 is received, its form check clean, and taken for the round after in the place of rev 174; the six picks yes as laid; O575 stays open under the lead.
+- IN THE MAKING: rev 176, one commit over rev 175, no fetch of a branch. It lays four mails kept as files: the sheets' builder's of 5:13 AM MT and the lead's of 5:15 AM, 5:18 AM and 5:25 AM MT.
+- LAID SO FAR (MEASURED by the script, on the store, before the mail of 5:25 AM MT): 1,067 open rows of 2,035 ids; new 3 (O2033 a program of the card made inside a ride at the first chest, the screens' app builder's; O2034 the programs check on each laid-out round's pushed head, the lead's; O2035 MARKS 158 in hand, the lead's look owed); O2026 under the lead's wait.
+- NOT DONE YET: the three things of the lead's mail of 5:25 AM MT (the cure of the lost-context red lent to the capture builder; the scene's one sha of the narrower dead item's word taken for the round after, and the question left to the giants' painter; the contract's builder's push of agent/door-cover, not handed in). The file was being written when that mail came; it is made anew with them.
+- MEASURED: `trial/t59` on origin is ebdb46d6 and main is 17fae168 (by `git ls-remote` at 5:19 AM MT). Free disk 1,362 MB at 5:29 AM MT.
+- NOT RUN: the whole npm test, tsc, the build (a rev of the list alone).
+
 ## OWED rev 175 d752ca377c728aff706e80a4cbb54288958ed304 (5:10 AM MT, Dec 8, 2026): HANDED IN by mail to the lead at 5:10 AM MT
 
 - THE SHA: `agent/phase2-map` d752ca377c728aff706e80a4cbb54288958ed304, pushed 5:09 AM MT, one commit over rev 174 e3b0b0ed, main 17fae168 under it (MEASURED by ancestry, exit 0). It changes `work/OWED.md` alone; `src/data/MANIFEST.json` does not move against main (MEASURED by `git diff --quiet`, exit 0); no file of `replays/` or `judged/` differs from main (MEASURED, 0 names); no ride stored.
