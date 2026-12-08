@@ -170,6 +170,11 @@ export function groupsOf(json: Pick<PackJson, 'groups' | 'looks'>, level: string
   if (!json.groups) return null;
   const needs = needsOf(level);
   if (needs === null) return null;
+  return groupsFor(json, needs, shown);
+}
+
+/** The groups of a pack that hold a look some need names or a shown body draws from, in the pack's order of its looks (`groupsOf`'s words). */
+function groupsFor(json: Pick<PackJson, 'groups' | 'looks'>, needs: readonly Need[], shown: readonly Shown[] | null): string[] {
   const parts = new Set<string>();
   for (const look of json.looks) {
     if (look.kind !== BODY_KIND) continue;
@@ -183,6 +188,70 @@ export function groupsOf(json: Pick<PackJson, 'groups' | 'looks'>, level: string
     if (group !== null && !out.includes(group)) out.push(group);
   }
   return out;
+}
+
+/**
+ * THE LEVELS THAT LOAD IN STAGES (the lead's rulings of Dec 7, 2026, 9:35 PM and 11:33 PM MT: "STAGED
+ * LOADING: YES ..., in your narrow form, on LA1.10 alone"). A level's name, not a number of the game: the
+ * ruling's own word. Every other level loads its whole list at its start, as before.
+ */
+export const STAGED: readonly string[] = ['LA1.10'];
+/** The settings that name the length of the warning before a fight (game-plan/ENEMIES-lords.md l.26; ENEMIES-bosses.md, The warning): a lord's, and every other boss's. */
+const LORD_WARNING = 'lord_entry_warning_s';
+const BOSS_WARNING = 'boss_warning_s';
+
+/**
+ * How a staged level's groups stand on the card, by its fights (src/data/levels.json, read by name). No two
+ * fights stand at once (game-plan/ENEMIES-bosses.md l.117; GAME-PLAN-exact-rules.md l.81, F2: the wave clock
+ * stops from a warning to the boss's death, and a fight falls due by the wave clock alone), so the bodies of
+ * the fights before the last and the body of the last are never drawn together:
+ *   `early`  the groups that hold the bodies of the fights before the last and nothing else the level shows:
+ *            on the card from the level's start until the last of those fights is over;
+ *   `late`   the groups that hold the body of the last fight and nothing else the level shows: fetched at
+ *            the level's start and kept packed, on the card once the early ones have left;
+ *   `last`   the index of the last fight in the level's list (the state's `fightsDone` and `boss.fight` say it);
+ *   `atS`    the time of the wave clock the last fight falls due at, in seconds, as the data names it;
+ *   `leadS`  the length of that fight's warning, in seconds, by its setting: the last resort begins one such
+ *            length before `atS` (the lead's ruling of Dec 7, 2026, 11:40 PM MT, (2)).
+ * A group that anything else of the level needs (a regular of the same sheet, a slot's body) is in neither:
+ * it stands the whole level. Null for a level that is not staged, a pack without groups, a level with one
+ * fight or with no time for its last, and where one of the two lists would be empty: the level then loads whole.
+ */
+export interface Stages { readonly early: readonly string[]; readonly late: readonly string[]; readonly last: number; readonly atS: number; readonly leadS: number }
+
+export function stagesOf(json: Pick<PackJson, 'groups' | 'looks'>, level: string, shown: readonly Shown[] | null = null): Stages | null {
+  if (!STAGED.includes(level) || !json.groups) return null;
+  const at = levelOf(level);
+  const needs = needsOf(level);
+  const whole = groupsOf(json, level, shown);
+  if (at === null || needs === null || whole === null) return null;
+  const land = levels.find((l) => l.code === at.code);
+  const fights = land?.levels.find((l) => l.level === at.level)?.fights ?? [];
+  const last = fights.length - 1;
+  if (!land || last < 1) return null;
+  const lookOf = (fight: (typeof fights)[number]): string | null => {
+    const name = fight.lord === true ? land.lord?.name : fight.cardName ?? fight.body;
+    return name === undefined ? null : idOf(at.code, name);
+  };
+  const final = fights[last]!;
+  const lateLook = lookOf(final);
+  const atS = final.at_s;
+  if (lateLook === null || atS === null) return null;
+  const earlyLooks = new Set<string>();
+  for (const fight of fights.slice(0, last)) { const look = lookOf(fight); if (look !== null && look !== lateLook) earlyLooks.add(look); }
+  // what the level loads without the fights of these looks: a fight's need names every form of its look, and
+  // a shown body of the look is the fight's own unless another need names that very form
+  const without = (looks: ReadonlySet<string>): string[] => groupsFor(
+    json,
+    needs.filter((n) => !(n.form === null && looks.has(n.look))),
+    (shown ?? []).filter((b) => !looks.has(b.look) || needs.some((n) => n.look === b.look && n.form === b.form)),
+  );
+  const besideLate = without(new Set([lateLook]));
+  const late = whole.filter((g) => !besideLate.includes(g));
+  const besideEarly = without(earlyLooks);
+  const early = whole.filter((g) => !besideEarly.includes(g) && !late.includes(g));
+  if (late.length === 0 || early.length === 0) return null;
+  return { early, late, last, atS, leadS: settingNumber(final.lord === true ? LORD_WARNING : BOSS_WARNING) };
 }
 
 /** The level that follows a level in its own land (`LA1.1` gives `LA1.2`); null after a land's last and for a name that is no level. */
