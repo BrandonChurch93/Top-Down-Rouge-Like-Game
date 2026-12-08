@@ -85,7 +85,8 @@ describe('Chill\'s stack pips: the pips of one mark', () => {
         const parts = statusPipParts('chill', n, way);
         expect(parts.length, `${n} stacks`).toBe(n * 2);
         const under = parts.filter((p) => p.colour === STATUS_MARK.outline);
-        const over = parts.filter((p) => p.colour === STATUS_MARK.chill.mid);
+        // The middle of the working pip (the blue one: tests/world/marks/status-pip-looks.test.ts holds which).
+        const over = parts.filter((p) => p.colour === STATUS_PIP.blue);
         expect([under.length, over.length]).toEqual([n, n]);
         for (const p of parts) {
           expect(p.shape).toBe('disc');

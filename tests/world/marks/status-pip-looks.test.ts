@@ -33,15 +33,21 @@ function pips(count: number, way: (typeof STATUS_PIP_WAYS)[number], pip?: Status
   return { rims: parts.slice(0, parts.length / 2), mids: parts.slice(parts.length / 2) };
 }
 
-describe('a pip\'s looks: the working one and two offers for the pale ground', () => {
-  it('names its looks, and the look laid where none is asked is the plain one: the pips as they were, part for part', { timeout: LIMIT_MS }, () => {
+describe('a pip\'s looks: the working one and the two not picked', () => {
+  // The lead's ruling of Dec 7, 2026, 10:36 PM MT: "BLUE is the working pip". The plain and the wide pip stay in the code until Brandon's pick of the look.
+  it('names its looks, and the look laid where none is asked is the blue one, part for part; the plain pip is still the pip as it was', { timeout: LIMIT_MS }, () => {
     expect([...STATUS_PIP_LOOKS]).toEqual(['plain', 'wide', 'blue']);
-    expect(STATUS_PIP.look).toBe('plain');
+    expect(STATUS_PIP.look).toBe('blue');
     for (const way of STATUS_PIP_WAYS) for (let n = 1; n <= most(); n++) {
-      expect(statusPipParts('chill', n, way, 'plain'), `${way}, ${n}`).toEqual(statusPipParts('chill', n, way));
-      expect(statusPipFit('chill', n, way, 'plain'), `${way}, ${n}`).toEqual(statusPipFit('chill', n, way));
-      // The plain pip: its middle of the mark's own tone and of the pip's radius.
+      expect(statusPipParts('chill', n, way, 'blue'), `${way}, ${n}`).toEqual(statusPipParts('chill', n, way));
+      expect(statusPipFit('chill', n, way, 'blue'), `${way}, ${n}`).toEqual(statusPipFit('chill', n, way));
+      // The working pip: its middle of the pip's own blue and of the pip's radius.
       for (const m of pips(n, way).mids) {
+        expect(m.colour).toBe(STATUS_PIP.blue);
+        expect(m.sx).toBeCloseTo(STATUS_PIP.r, 9);
+      }
+      // The plain pip, asked by name: its middle of the mark's own tone and of the pip's radius.
+      for (const m of pips(n, way, 'plain').mids) {
         expect(m.colour).toBe(STATUS_MARK.chill.mid);
         expect(m.sx).toBeCloseTo(STATUS_PIP.r, 9);
       }
@@ -112,7 +118,7 @@ describe('a pip\'s looks: the working one and two offers for the pale ground', (
     }
   });
 
-  it('a row and a mark\'s pips hand the look on: asked, the offer is laid; not asked, the row as it was', { timeout: LIMIT_MS }, () => {
+  it('a row and a mark\'s pips hand the look on: asked, that look is laid; not asked, the working one', { timeout: LIMIT_MS }, () => {
     const shown = ['bleed', 'chill', 'shock'];
     const row = (pip?: StatusPipLook) => {
       const { sink, parts } = recorder();
@@ -120,9 +126,10 @@ describe('a pip\'s looks: the working one and two offers for the pale ground', (
       else layStatusRow(sink, shown, AT.x, AT.y, SIZE, 1, false, { chill: most() }, STATUS_PIP.way, pip);
       return parts;
     };
-    const plain = row();
-    expect(row('plain')).toEqual(plain);
+    const plain = row('plain');
     const blue = row('blue');
+    expect(row()).toEqual(blue);
+    expect(row()).not.toEqual(plain);
     expect(blue.length).toBe(plain.length);
     expect(blue.filter((p) => p.colour === STATUS_PIP.blue).length).toBe(most());
     expect(plain.filter((p) => p.colour === STATUS_PIP.blue).length).toBe(0);
@@ -142,11 +149,12 @@ describe('a pip\'s looks: the working one and two offers for the pale ground', (
     }
   });
 
-  it('a word that is no look lays the plain pip and never throws', { timeout: LIMIT_MS }, () => {
+  it('a word that is no look lays the working pip and never throws', { timeout: LIMIT_MS }, () => {
     for (const none of ['', 'gold', 'WIDE', undefined, null, 3]) {
       const pip = none as unknown as StatusPipLook;
       expect(() => statusPipParts('chill', 1, STATUS_PIP.way, pip)).not.toThrow();
       expect(statusPipParts('chill', 1, STATUS_PIP.way, pip), String(none)).toEqual(statusPipParts('chill', 1, STATUS_PIP.way));
+      expect(statusPipParts('chill', 1, STATUS_PIP.way, pip), String(none)).toEqual(statusPipParts('chill', 1, STATUS_PIP.way, STATUS_PIP.look));
       expect(statusPipFit('chill', 1, 'under', pip), String(none)).toEqual(statusPipFit('chill', 1, 'under'));
     }
   });
