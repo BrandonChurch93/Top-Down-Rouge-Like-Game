@@ -50,6 +50,8 @@ const MADE: KitRegister = read.register;
 /** The same register with no seat in it: an older pack. */
 const NO_SEAT: KitRegister = readRegister({ version: 1, fonts: {}, parts: Object.fromEntries(Object.entries(rows(WORD)).filter(([name]) => name !== SEAT)) }).register;
 const BOX: Rect = { x: 100, y: 60, width: 600, height: 80 };
+/** A room cut in four: a quarter of a made plate's height, of a made word's spare room. */
+const QUARTERS = 4;
 const H = BOX.height;
 const mid = (r: Rect): { x: number; y: number } => ({ x: r.x + r.width / 2, y: r.y + r.height / 2 });
 const right = (r: Rect): number => r.x + r.width;
@@ -775,8 +777,9 @@ describe('the seat: what the painter draws', () => {
   it('the line under a pushed word goes with it to that room: the two share its middle, and neither ends past the face\'s end', () => {
     const register = facedRegister();
     const narrow: Rect = { ...BOX, width: 260 };
-    const top: Rect = { ...narrow, height: narrow.height / 2 };
-    const low: Rect = { ...narrow, y: narrow.y + narrow.height / 2, height: narrow.height / 2 };
+    // The two in the plate's middle rows, where nothing is painted on the made plate's face (its corners are; the clause after this one).
+    const top: Rect = { ...narrow, y: narrow.y + narrow.height / QUARTERS, height: narrow.height / QUARTERS };
+    const low: Rect = { ...narrow, y: narrow.y + narrow.height / 2, height: narrow.height / QUARTERS };
     const { from } = seatIn(narrow, seatOf(register)!, HAIR_PX);
     const to = faceEnd(register, narrow);
     for (const first of [true, false]) {
@@ -792,6 +795,71 @@ describe('the seat: what the painter draws', () => {
       expect(line.x + SIZE.width, String(first)).toBeLessThanOrEqual(to);
       painter.destroy();
     }
+  });
+
+  it('THE LINES OF A PLATE STAND IN ONE ROOM: a thing painted on the face in the rows of the line under ends the room of the word over it too, and the two share the middle of the room it leaves', () => {
+    const register = facedRegister();
+    const narrow: Rect = { ...BOX, width: 260 };
+    // The line under in the plate's lower half: its rows reach those where the made plate's face is painted on (its corner), the word's do not.
+    const top: Rect = { ...narrow, height: narrow.height / 2 };
+    const low: Rect = { ...narrow, y: narrow.y + narrow.height / 2, height: narrow.height / 2 };
+    const { from } = seatIn(narrow, seatOf(register)!, HAIR_PX);
+    const to = faceEnd(register, narrow);
+    for (const first of [true, false]) {
+      const pair = [word(beside(), { rect: top }), lower(low)];
+      const painter = shown(register, [plate(FACED, narrow), ...(first ? pair : pair.reverse())]);
+      const text = kids(painter).find((kid) => kid.label === TEXT)!;
+      const line = kids(painter).find((kid) => kid.label === UNDER)!;
+      const lineInk = wordInk(UNDER, (word() as Item & { kind: 'text' }).sizePx, (word() as Item & { kind: 'text' }).weight);
+      const lineLean = lineInk === null ? 0 : (lineInk.left - lineInk.right) / 2;
+      const [wordMid, lineMid] = [text.x + SIZE.width / 2 + leanOf(), line.x + SIZE.width / 2 + lineLean];
+      // One middle for the two, and it is the middle of a room that ends before the face's end: more than a px left of the middle of the room to that end.
+      expect(Math.abs(wordMid - lineMid), String(first)).toBeLessThanOrEqual(1);
+      expect(wordMid, String(first)).toBeLessThan((from + to) / 2 - 1);
+      expect(lineMid, String(first)).toBeLessThan((from + to) / 2 - 1);
+      expect(text.x, String(first)).toBeGreaterThanOrEqual(from);
+      expect(line.x, String(first)).toBeGreaterThanOrEqual(from);
+      painter.destroy();
+    }
+  });
+
+  it('THE ROOM IS THE PLATE\'S, NOT THE LINE\'S OWN: a pushed word whose own room ends before the face\'s end is set in the middle of the room between the rule and the face\'s end all the same', () => {
+    const register = facedRegister();
+    const narrow: Rect = { ...BOX, width: 260 };
+    const { from } = seatIn(narrow, seatOf(register)!, HAIR_PX);
+    const to = faceEnd(register, narrow);
+    const spare = to - from - SIZE.width;
+    expect(spare).toBeGreaterThan(QUARTERS * QUARTERS);
+    // Its own room, about the plate's middle, ends a quarter of the spare room before the face's end: set in the middle of the room to the face's end, the word ends inside it.
+    const short = right(narrow) - (to - spare / QUARTERS);
+    const own: Rect = { ...narrow, x: narrow.x + short, width: narrow.width - 2 * short };
+    expect(own.x + (own.width - SIZE.width) / 2).toBeLessThan(from);
+    expect(right(own) - from).toBeGreaterThan(SIZE.width);
+    const painter = shown(register, [plate(FACED, narrow), word(beside(), { rect: own })]);
+    const text = kids(painter).find((kid) => kid.label === TEXT)!;
+    expect(text.x).toBe(Math.round(from + (to - from - SIZE.width) / 2 - leanOf()));
+    expect(text.x).not.toBe(Math.round(wordFrom(own, from, SIZE.width, 'center', right(own), leanOf())));
+    expect(text.x + SIZE.width).toBeLessThanOrEqual(right(own));
+    painter.destroy();
+  });
+
+  it('and no further right than its own room ends: where the middle of that room would lay its last letter past its own room, it ends at its own room\'s end', () => {
+    const register = facedRegister();
+    const narrow: Rect = { ...BOX, width: 260 };
+    const { from } = seatIn(narrow, seatOf(register)!, HAIR_PX);
+    const to = faceEnd(register, narrow);
+    const spare = to - from - SIZE.width;
+    // Its own room ends three quarters of the spare room before the face's end: the middle of the room to that end would lay it a quarter of the spare room past its own.
+    const short = right(narrow) - (to - (spare * (QUARTERS - 1)) / QUARTERS);
+    const own: Rect = { ...narrow, x: narrow.x + short, width: narrow.width - 2 * short };
+    expect(own.x + (own.width - SIZE.width) / 2).toBeLessThan(from);
+    expect(right(own) - from).toBeGreaterThan(SIZE.width);
+    expect(from + (to - from - SIZE.width) / 2 - leanOf() + SIZE.width).toBeGreaterThan(right(own) + 1);
+    const painter = shown(register, [plate(FACED, narrow), word(beside(), { rect: own })]);
+    const text = kids(painter).find((kid) => kid.label === TEXT)!;
+    expect(Math.abs(text.x + SIZE.width - right(own))).toBeLessThanOrEqual(1);
+    expect(text.x).toBeGreaterThanOrEqual(from);
+    painter.destroy();
   });
 
   it('a word clear of the rule on a plate with a face stays where its own room lays it', () => {

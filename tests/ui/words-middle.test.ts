@@ -443,6 +443,50 @@ describe('the verdict of a word the kit seats, across', () => {
     expect(rows.map((r) => [r.judgedAcross, 'seat' in r.places, 'face' in r.places])).toEqual([[true, false, true]]);
   }, LIMIT_MS);
 
+  // THE LINES OF A SEATED PLATE ARE MOVED TOGETHER (src/ui/seat.ts `lineFrom`, src/ui/paint.ts `stackOn`): where the rule pushes the LINE under the word (the
+  // wider of the two) and not the word, the word goes with the line, so it stands in the seat's room as a pushed word does and has that one place.
+  const SHORT = 100;
+  /** The check writes a reading to a tenth of a pixel. */
+  const TENTH = 0.1;
+  const [UP, LOW] = [SBOX.y + SBOX.height / 2 - BODY - 4, SBOX.y + SBOX.height / 2 + 4];
+  /** A seated word of `SHORT` letters (its own room lays it clear of the gap) and under it a line with no picture, `letters` wide, both in rooms as wide as the plate, the two on one middle `mid`; `stud`: a thing painted on the face in the word's rows from there on. */
+  const pairAt = (mid: number, letters = LETTERS, stud?: number) => {
+    const upper = word('ABC', UP, UP + BODY, 0, mid - SHORT / 2 - 20, SHORT + 40);
+    const under = word('DEF', LOW, LOW + BODY, 0, mid - letters / 2 - 20, letters + 40);
+    const ground = [RULE, SBOX.y, Math.floor(END), SBOX.y + SBOX.height - 1];
+    const whole = { x: SBOX.x, width: SBOX.width };
+    return [
+      piece(ON, SBOX),
+      { item: { ...upper.item, rect: { ...upper.item.rect, ...whole }, icon: { piece: { part: ITS_ICON }, h: 20, gap: 10, side: 'left', alpha: 1 } }, ink: { ...upper.ink, face: ground, icon: [laid.seat.x, laid.seat.x + laid.seat.width], ...(stud !== undefined ? { stud } : {}) } },
+      { item: { ...under.item, rect: { ...under.item.rect, ...whole } }, ink: { ...under.ink, face: ground } },
+    ];
+  };
+  const verdictOf = (things: Parameters<typeof look>[0], text: string) => rowsOf(things).rows.filter((r) => r.text === text).map((r) => [r.judgedAcross, r.offAcross, r.across, r.place]);
+
+  it('a seated word clear of the gap over a line the rule pushes goes with the line: in the middle of the room between the rule\'s gap and the end of the face it is right, in the seat\'s place', () => {
+    expect(SBOX.x + SBOX.width / 2 - SHORT / 2).toBeGreaterThan(laid.from);
+    expect(SBOX.x + SBOX.width / 2 - LETTERS / 2).toBeLessThan(laid.from);
+    expect(verdictOf(pairAt((laid.from + END) / 2), 'ABC')).toEqual([[true, false, 0, 'seat']]);
+  }, LIMIT_MS);
+
+  it('such a word more than the rule allows left of that middle is off across, by as much, though it stands in the middle of the room the socket leaves', () => {
+    const by = (laid.from - (laid.seat.x + laid.seat.width)) / 2;
+    expect(by).toBeGreaterThan(OFF);
+    const [row] = rowsOf(pairAt((laid.from + END) / 2 - by)).rows.filter((r) => r.text === 'ABC');
+    expect([row!.judgedAcross, row!.offAcross, row!.place]).toEqual([true, true, 'seat']);
+    expect(Math.abs(row!.across + by)).toBeLessThanOrEqual(TENTH);
+  }, LIMIT_MS);
+
+  it('where the page reads a thing painted on the face in the rows of such a word, the room of the two ends there', () => {
+    const stud = END - 40;
+    expect(verdictOf(pairAt((laid.from + stud) / 2, LETTERS - 30, stud), 'ABC')).toEqual([[true, false, 0, 'seat']]);
+  }, LIMIT_MS);
+
+  it('a seated word clear of the gap over a line that is clear of it too has no such place', () => {
+    const rows = rowsOf(pairAt(SBOX.x + SBOX.width / 2, SHORT)).rows.filter((r) => r.text === 'ABC') as (Row & { places: Record<string, number> })[];
+    expect(rows.map((r) => [r.judgedAcross, 'seat' in r.places, 'face' in r.places])).toEqual([[true, false, true]]);
+  }, LIMIT_MS);
+
   it('a word with an icon that is none of the seat\'s has no such place', () => {
     const rows = rowsOf(seatedAt((laid.from + END) / 2 - LETTERS / 2, undefined, PICTURE)).rows as (Row & { places: Record<string, number> })[];
     expect(rows.map((r) => 'seat' in r.places)).toEqual([false]);
