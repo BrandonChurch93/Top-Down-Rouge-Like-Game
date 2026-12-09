@@ -240,6 +240,17 @@ describe('two words, one over the other, alone on one button', () => {
     expect(far, few(far)).toEqual([]);
   }, STACKS_MS);
 
+  // RULING (B) OF THE WORDS RULE (the lead, Dec 7, 2026): the lift for a tail is capped at 2 px. The block rose a point at a time for its tail as long as it then stood
+  // less than 3.0 rows high (the older bound, THE WORD HOLDS): on the sideways phone a point is 3 px, and the menu's gold button of two lines rose 3 px, 2.1 px over the
+  // middle of its face by this reckoning (row O2130, the third piece; MEASURED on the built page with every line on its own row: 2.5 px over, off).
+  it('NO BLOCK STANDS MORE THAN 2 PX OVER THE MIDDLE FOR ITS TAIL (ruling (B): the lift for a tail is capped at 2 px)', () => {
+    const tailed = stacks.filter((s) => s.clear !== null);
+    const over = tailed.filter((s) => s.off < -MIDDLE_PX - HAIR);
+    console.log(`stacked-words: blocks whose lower word holds a tail, more than ${MIDDLE_PX} px over the middle: ${over.length}${over.length === 0 ? '' : `; the farthest ${Math.max(...over.map((s) => -s.off)).toFixed(2)} px; ${[...new Set(over.map((s) => `${s.file.split('/')[0]} ${s.part} (a point ${s.unit} px)`))].join(', ')}`}`);
+    expect(tailed.length).toBeGreaterThan(0);
+    expect(over, few(over)).toEqual([]);
+  }, STACKS_MS);
+
   it('a tail of the lower word keeps 2 clear rows of the face, but on a plate too short for two lines and a tail (a point higher the block would stand 3.0 rows high or more, or over the face): listed', () => {
     const short = stacks.filter((s) => s.clear !== null && s.clear < TAIL_CLEAR_PX);
     // Too short: lifted a point at a time until the tail keeps its rows, the block would stand so high.
