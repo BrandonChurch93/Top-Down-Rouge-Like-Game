@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 8:33 AM MT, Dec 9: OWED rev 211 under way, nothing handed in yet
+
+- SCOPE: three builders' mails to me, each kept as a file: the enemies' builder's of 8:00 AM MT (six rows of his), the rider and field's builder's of 8:19 AM MT, the weapons' builder's of 8:19 AM MT. No mail of the lead's since his of 7:56 AM MT; rev 210 (4f880fc0) is handed in and taken by no mail I hold yet.
+- THE STORE OF THE REV, not a page yet and not pushed (MEASURED by my script): 1173 open of 2303 ids; 0 new; 2 closed (O42, O711); 4 under another wait (O450 and O2271 and O2298 from nothing to the lead; O430 from nothing to not owed, MY PICK on its owner's reading, as O481).
+- CLOSED ON NAMED TESTS OF MAIN OR A SHA UNDER MAIN, each named by the enemies' builder, read by me on main 988badfc by `git show` and run by me: O42 (`tests/sim/director/crossing.test.ts`), O711 (540acfa4 is in my clone and under main by ancestry; 7aa22b5f is a merge whose second parent it is).
+- MEASURED, one run of ten files of tests at 8:21 AM MT (clock read before and after), niced, alone on my machine, on this tree, whose `src` and `tests/sim` equal main 988badfc by `git diff --name-only`: 10 files passed, 164 tests passed, 0 failed, 0 skipped. No whole npm test, no tsc, no build: NOT RUN.
+- A LINE OF HIS THAT IS NOT AS MAIN HAS IT (he says his line numbers are of his own tree): `src/sim/enemies/index.ts` writes the request's heading to the facing at l.2441 and l.2442 on main, not l.2445.
+- HEADS, `git ls-remote` at 8:19 AM MT, no fetch: main 988badfc still; `agent/rider-field-carrier-natural` e767e7c6 and `agent/weapons-longbow-clauses` c42150a4 as their owners' mails name; `agent/scene-dead` moved to 291224cb with no mail to me that names it (no row). None of the three is in my clone: a failed check, never a no.
+- A MAIL OF MINE MADE STALE: my mail of 8:18 AM MT to the weapons' builder said O2298 waits on nothing; by his mail of 8:19 AM MT he had handed it in at 8:03 AM MT, a thing no mail I held said.
+- DISK: 1,232 MB free at 8:29 AM MT (MEASURED by `df`); no new tree.
+
 ## 8:18 AM MT, Dec 9: OWED rev 210 handed in, 4f880fc09e5e660b1449128ffd8c1ec49533359a
 
 - THE REV: `agent/phase2-map` 4f880fc09e5e660b1449128ffd8c1ec49533359a, one commit over rev 209 37433520, `work/OWED.md` alone; written 8:09 AM MT, pushed 8:16 AM MT, handed in by mail at 8:17 AM MT, Dec 9 (each a clock read). `src/data/MANIFEST.json` does not move; no stored ride moves under it and none is stored.
