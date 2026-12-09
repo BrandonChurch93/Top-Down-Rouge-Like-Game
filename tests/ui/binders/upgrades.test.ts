@@ -14,7 +14,7 @@ import { words } from '../../../src/ui/words';
 import * as road from '../../../src/ui/binders/upgrades';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { OPENS } from '../../../src/ui/binders/g2/deeds';
-import { g2Patience, pressable, unanswered, G2_READS_FILES_MS } from './g2-kit';
+import { g2Patience, pressable, stackLaid, unanswered, G2_READS_FILES_MS } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -91,7 +91,8 @@ describe('the binder of Upgrades', () => {
     for (const { name, moment, file } of every()) {
       const view = viewOn(file.elements);
       const elements = shown(file, view);
-      expect(uncontrolled(elements), name).toEqual(file.elements);
+      // Every box is the file's but that of a price under its pips (tests/ui/binders/g2-kit.ts `stackLaid`).
+      expect(uncontrolled(elements), name).toEqual(stackLaid(file.elements));
       expect([...each(file.elements)].some((el) => el.control !== undefined)).toBe(false);
       // What is pressed: each row picks its kind or single, BUY buys, REFUND asks.
       expect(rowsOf(elements).map((r) => r.row.control)).toEqual([...KINDS.map((k) => k.id), ...SINGLES].map(rowControl));

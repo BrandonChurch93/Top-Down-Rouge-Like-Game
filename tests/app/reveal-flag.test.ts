@@ -22,7 +22,7 @@ import { ITEMS } from '../../src/ui/binders/store';
 import type { StoreView } from '../../src/ui/binders/store';
 import { count } from '../../src/ui/bind';
 import { nameOf, words } from '../../src/ui/words';
-import { composed, makeCore, SEED, stepTo, windowOf } from './helpers';
+import { composed, makeCore, SEED, stepTo, windowOf, toDefeat } from './helpers';
 
 const LAND = LANDS_KEPT[0]!.code;
 /** The first level of the first land that lends a found weapon, by the reveal schedule. */
@@ -54,19 +54,14 @@ function rideNext(core: Core): void {
   press(core, RIDE_OUT);
   expect(String(core.state()!.meta.start.level)).toBe(String(LENT.level));
 }
-/** Take the hand's first card when the hand takes presses, then end the run by Pause's own prompts (Leave, End the run, its confirm). */
+/** Take the hand's first card when the hand takes presses, then end the run by a real death (./helpers `toDefeat`). */
 function endAfterHand(core: Core): void {
   const hand = core.state()!.run.overlay!;
   while (core.state()!.run.gateTick < hand.inputFrom) core.step();
   expect(core.act('card:0')).toBe('input');
   stepTo(core, 'hud');
-  expect(core.act('pause')).toBe('input');
-  core.step();
-  for (const id of ['run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) {
-    expect(core.act(id), id).toBe('input');
-    core.step();
-  }
-  expect(core.state()!.run.end?.route).toBe('endRun');
+  toDefeat(core);
+  expect(core.state()!.run.end?.route).toBe('death');
   stepTo(core, 'defeat');
 }
 const says = (core: Core, text: string): boolean => composed(core).items.some((item) => item.kind === 'text' && item.text === text);

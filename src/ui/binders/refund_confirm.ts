@@ -8,6 +8,7 @@ import type { LayoutElement } from '../layouts';
 import { newSaveView as newForge, show as showForge, spent, viewOf as forgeOf } from './upgrades';
 import type { ForgeView } from './upgrades';
 import type { Step } from '../road';
+import { cleared } from './g2/prompt-clear';
 import { headed } from './g2/row-ink';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
@@ -51,8 +52,8 @@ export function show(elements: LayoutElement[], view: RefundView): void {
 export function newSaveView(): RefundView { return { forge: newForge(), savedRun: false }; }
 
 const laid: Binder = (elements, ctx) => show(elements, viewIn<RefundView>(ctx) ?? newSaveView());
-/** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), and the head's row set by its ink (./g2/row-ink.ts). */
-export const bind: Binder = headed(walleted(laid));
+/** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), the head's row set by its ink (./g2/row-ink.ts), and the prompt set clear of the head of the panel dimmed under it (./g2/prompt-clear.ts). */
+export const bind: Binder = cleared(headed(walleted(laid)));
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 

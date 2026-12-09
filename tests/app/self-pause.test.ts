@@ -15,7 +15,7 @@ import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { frameStallPauseS } from '../../src/data/index';
 import { flagWords } from '../../src/ui/settings-rows';
-import { makeCore, quietField, SEED, toHand } from './helpers';
+import { makeCore, quietField, SEED, toHand, toDefeat } from './helpers';
 
 const SWITCH = 'pause_on_focus_loss';
 const [ON, OFF] = flagWords();
@@ -120,7 +120,7 @@ describe('a pause that no long frame laid carries no cause', () => {
     const core = riding(ON!);
     core.frame(stall());
     expect(cause(core)).not.toBeNull();
-    for (const id of ['run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { core.act(id); core.step(); }
+    toDefeat(core);
     expect(core.state()!.run.end).not.toBeNull();
     expect(cause(core)).toBeNull();
   });

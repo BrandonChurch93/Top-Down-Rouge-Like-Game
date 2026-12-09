@@ -34,6 +34,11 @@
 //      none of the table.
 //   4. UNDER THE CARDS, AND NONE ADDED: the chest is drawn before every card of its file; a file that holds no
 //      chest is given none (the ruling's (i)).
+// THE PEAK IS RULED ANEW (the lead's ruling of Dec 9, 2026, 10:08 AM MT, s2l (5), which turns the two above for
+// the peak: "Landing and opening keep the landing size. At the peak the chest stands by the files own box, and
+// none where the file holds none"): clauses 1 and 2 hold every file of a showing but its peak; the peak is held
+// by tests/ui/binders/chest-peak-own-box.test.ts (its file's box, whole and clear, or not drawn). Clause 3 reads
+// the peak as before: nothing covers a chest in its file's box, so the half and the whole say the same there.
 // No number of the game is typed: the counts are the data's, the sizes the kit's register's and the files'.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -153,7 +158,7 @@ function pairGap(file: LayoutFile | null): number | null {
   return box(lower)[Y]! >= bottom(upper) - NEAR ? box(lower)[Y]! - bottom(upper) : null;
 }
 
-interface Laid { at: string; moment: string; file: LayoutFile; elements: LayoutElement[]; rows: LayoutElement[] }
+interface Laid { at: string; moment: string; file: LayoutFile; elements: LayoutElement[]; rows: LayoutElement[]; peak: boolean }
 interface Show { at: string; family: string; size: string; count: number; lands: Laid | null; files: Laid[]; gap: number }
 let shows: Show[] = [];
 
@@ -175,7 +180,7 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
           const elements = structuredClone(c.file.elements);
           const rows = rewardRows(elements);
           bind(elements, { screen: SCREEN, state: structuredClone(state), ui: freshRunUi(), file: c.file, sibling: fileOf });
-          return { at: `${c.name}, a chest of ${n}`, moment: c.moment, file: c.file, elements, rows };
+          return { at: `${c.name}, a chest of ${n}`, moment: c.moment, file: c.file, elements, rows, peak: c.moment === showMoment('peak', overlay) };
         };
         const files = [...moments, ...ends].flatMap((moment) => own.filter((c) => c.moment === moment)).map(lay);
         out.push({ at: `${family}${size}, a chest of ${n}`, family, size, count: n, lands: files.find((f) => f.moment === showMoment(LANDS, overlay)) ?? null, files, gap: pairGap(fileOf(PAIR_FILE)) ?? 0 });
@@ -198,13 +203,13 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
     expect(faults, faults.slice(0, 8).join('\n')).toEqual([]);
   }, G2_READS_FILES_MS);
 
-  it('ONE WIDTH, ONE PLACE: a chest that is drawn is as wide as the landing\'s and stands where it stands across, its box of its piece\'s own shape', () => {
+  it('ONE WIDTH, ONE PLACE: on every file but the peak a chest that is drawn is as wide as the landing\'s and stands where it stands across, its box of its piece\'s own shape', () => {
     const faults: string[] = [];
     let drawn = 0;
     for (const show of shows) {
       const lands = show.lands === null ? undefined : chestsOf(show.lands.elements)[0]?.el;
       if (lands === undefined) continue;
-      for (const f of show.files) for (const { el, part } of chestsOf(f.elements)) {
+      for (const f of show.files.filter((file) => !file.peak)) for (const { el, part } of chestsOf(f.elements)) {
         if (el.hidden === true) continue;
         drawn++;
         const [wide, high] = COMMITTED.parts[part]!.size;
@@ -218,11 +223,11 @@ describe('ONE CHEST, ONE SIZE: the landing\'s width and one foot line from the l
     expect(faults, faults.slice(0, 8).join('\n')).toEqual([]);
   }, G2_READS_FILES_MS);
 
-  it('ONE FOOT: the chests of one window at one Text size stand on one foot line, whatever the chest holds, and a button under the chest stands the pair\'s gap clear of it', () => {
+  it('ONE FOOT: off the peak the chests of one window at one Text size stand on one foot line, whatever the chest holds, and a button under the chest stands the pair\'s gap clear of it', () => {
     const faults: string[] = [];
     const lines = new Map<string, { f: Laid; el: LayoutElement }>();
     for (const show of shows) {
-      const feet = show.files.flatMap((f) => chestsOf(f.elements).filter((c) => c.el.hidden !== true).map((c) => ({ f, el: c.el })));
+      const feet = show.files.filter((file) => !file.peak).flatMap((f) => chestsOf(f.elements).filter((c) => c.el.hidden !== true).map((c) => ({ f, el: c.el })));
       const key = `${show.family}${show.size}`;
       for (const foot of feet) {
         const first = lines.get(key) ?? foot;
