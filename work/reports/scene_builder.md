@@ -4,6 +4,78 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE REGISTER OF THE LOOK SAMPLE: NINE LINES OF THE SCENE'S LIST ARE FALLBACKS (row O2353; the lead's sc44 of Dec 9, 1:51 PM MT, sc45 of 2:08 PM, sc46 of 2:26 PM); O2342; THE TWO CAMERA FIGURES (written Dec 9, 3:06 PM MT by my clock)
+
+The head of the code is 1339bb2eb1f66c987499974c13f71d33f1ac0be8: the merge efd12356046 (the marks' painter's
+1236f5a5eb551bf4750d7b75e19c66c9302408a8 under 27fdbee68e088e0fca67281cf2bf86c82460a786, no rebase), the red
+test c06134569ff and the cure. Main 988badfcc1f3260a6bc346f61221a67cef699955 is under all.
+src/data/MANIFEST.json does not move. No ride is stored. No stored ride and no stored picture moves (the cure
+changes words of a list and states of the register; no line of the drawing).
+
+THE CURE, three files.
+- src/scenes/level/standins.ts: FALLBACKS names ten ids (the ground and nine); FALLBACKS_NO_PACK, new, names
+  three of them; the nine lines' words say FALLBACK_WORD and who lays the part.
+- src/scenes/level/STAND-INS.md: made from standInsMarkdown().
+- parts/PARTS.json: by `npm run parts -- --state scene_stand_in:<id>=fallback` for the nine ids, the tool's own
+  command, nothing typed by hand. By state: built 248, stand-in 2052, fallback 10 (before: 248, 2061, 1).
+  `npm run parts -- --check`: PASS, exit 0.
+
+ONE LINE A PART (the proof: tests/scenes/level/fallbacks.test.ts; for the three marks also
+tests/world/marks/sample-standins.test.ts, the marks' painter's).
+- level.hazard: fallback; laid by src/world/marks with no pack; in FALLBACKS_NO_PACK.
+- level.warning: fallback; the same.
+- level.arena: fallback; the same.
+- level.weapon.spark: fallback; laid by src/world/effects wherever the shared pack stands.
+- level.guard.spark: fallback; the same.
+- level.burst: fallback; the same.
+- level.ring: fallback; the same.
+- level.number: fallback; laid by the field's digits (src/world/marks, installField) with the shared pack.
+- level.rider: fallback; laid by src/world/rider with the shared pack.
+- level.enemy.flash: stays a stand-in (sc45). It has left the list of LA1.1 on this head: its cases are the
+  bodies of the level and the three status looks; held by tests/scenes/level/seam.test.ts l.302 to l.326 (the
+  scene's list is the level's) and tests/scenes/level/status.test.ts l.246 to l.262.
+- level.enemy, level.enemy.form, level.elite.going: stand-ins; off the list of LA1.1 on this head by
+  e8983df547ec57d3b5512c92bc007349396c8f95 and 3165548fb2047c35b7b49ac84a3b80dab9e157f2 (under 27fdbee6, not
+  under main 988badfc). NOT MEASURED: which of the two alone is enough.
+- level.weapon.trace: stays; the one id the built page of 27fdbee6 names at LA1.1 (judged wide tape of seed
+  20261202, steps 660 and 9000).
+
+PICKS.
+- The three marks are fallbacks, not built (sc45 said built; sc46: "the tool wins"). Reason:
+  tests/tools/parts-rule.test.ts l.267 to l.270 counts no line of the scene built (MEASURED: with the three
+  built that test fails, 1 of 6,503). They are named apart in FALLBACKS_NO_PACK. UNDO: that list and its
+  heading of STAND-INS.md gone.
+- level.shot and level.enemy.health leave the list by the same measure and are left as they are: they are not
+  in the nine. The test names them (NOT_YET_SAID). UNDO: nothing to undo; when their owner asks, the two ids
+  move from that line of the test to FALLBACKS.
+
+MEASURED.
+- RED (c06134569ff): tests/scenes/level/fallbacks.test.ts, 2 of 4 fail. tsc on it: exit 0.
+- CURE (1339bb2eb1f): the 4 pass.
+- tests/scenes/level, tests/world/marks, tests/world/sheets, tests/world/effects,
+  tests/app/guide-arrows-scene.test.ts, tests/tools, tests/sim/cards: 476 files, 6,493 passed, 0 failed, 5 expected fail, 4 skipped, exit 0.
+  `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+NOT RUN: the whole npm test; a ride; a still (nothing of the drawing moves).
+
+O2342 (the Comet Flail's ball and the loose things): NO FAULT OF ORDER, NO BUILD. READ: model.ts lists gems,
+coins, pickups and chests at l.3811 to l.3828 and a shape of the layer `over` at l.4685. MEASURED (scratch
+flail.mjs, replays/la7-5-all-seed-0.json, wide): the ball listed after every loose thing on 14,025 of 14,025
+steps. SEEN: 4 stills (steps 32377, 33008, 34219, 35476), the ball over the coin or gem in 4 of 4. The gem seen
+on the effects' painter's leaf is under the ball and shows through it: the ball is held to
+`effect_in_mark_alpha` inside a mark (game-plan/BALANCE-weapons.md l.1208 to l.1210).
+
+THE TWO CAMERA FIGURES of the bodies' builder (Castellan Vane, LA1.10). The view's zoom and place are the
+rules' (src/sim/rider/index.ts l.214 to l.301; model.ts l.1435 reads them).
+- (1) He enters from above the top: as game-plan/BALANCE-feel.md l.136 and ENEMIES-lords.md l.26 to l.27 say.
+  MEASURED (scratch lord.mjs, judged/la1-10-all-seed-20261203-ipad.json): his foot above the top on 20 of 4,244
+  steps wide, 45 sideways phone, 0 iPad, 0 upright. PICK: no fault of the scene, no build. UNDO: nothing.
+- (2) On the iPad his top is 14 px under the window's top: the rules keep room above the ring for the knight's
+  picture alone (src/sim/rider/index.ts l.248 to l.255). Beyond my piece: to the lead.
+
+THE POOLS (sc46 (3), game-plan/BALANCE-weapons.md l.395): READ: no pool of the scene is sized by it. The item
+pool and the parts' pools grow by need (model.ts l.3232 to l.3235, l.5767 to l.5775).
+
+
 ## openIds: THE SECOND BODIES OF A FIGHT THAT STAND OPEN SAY THE BIT `open` (row O954, O2343; the lead's order sc43 of Dec 9, 12:29 PM MT); AND THE PASS OVER replays/la7-5-all-seed-0 (sc42 (b)) (written Dec 9, 1:34 PM MT by my clock)
 
 The head of the code is 8754b6c0010e164a5b8d93c7b341e957b06645ab: the red test c47730147c4 and the cure, over
