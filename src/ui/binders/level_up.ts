@@ -645,6 +645,12 @@ const lapsBox = (a: number[], b: number[]): boolean => a[X]! < rightOf(b) && b[X
  * the banner (the words, the piece they stand on, all that lies on it) is laid in the middle of what the two
  * held together. Every length is the file's own box; where the file lays the counter under the words (the
  * phone held sideways) nothing moves.
+ * WHERE THE WORDS STAND ON NO PLATE (the upright phone) THE BANNER IS THE WORDS ALONE: nothing lies on them, and
+ * what only laps their own box stays where its file lays it. Before, the rule under the head, which the file
+ * lays in the panel's middle, lapped the words' box by its top and was carried with them, right of the middle
+ * by what they moved (the weapons helper's find of Dec 9, 2026, 3:18 PM MT; the screens and app builder's yes
+ * of 3:19 PM: "a thing that only laps the words where they stand on no plate is not carried, the words alone
+ * move there"; tests/ui/level-title-middle.test.ts holds it).
  * PICK (game-plan/SCREENS-run.md l.14, "`1 of 3` queue counter", and game-plan/GAME-PLAN-text.md l.138 name the
  * counter and no place of the words without it): the middle of the two together. Easiest to undo: this call.
  */
@@ -657,9 +663,10 @@ function bannerToMiddle(elements: LayoutElement[]): void {
   if (!(words.box[Y]! < footOf(counter) && counter[Y]! < footOf(words.box))) return;
   const boxed = at.list.filter((el) => el.box !== undefined && el !== at.el && !holdsBox(el.box, counter));
   const plates = boxed.filter((el) => el !== words && el.part !== undefined && holdsBox(el.box!, words.box!)).sort((a, b) => a.box![WIDTH]! * a.box![HEIGHT]! - b.box![WIDTH]! * b.box![HEIGHT]!);
-  const base = (plates[0] ?? words).box!;
+  const plate = plates[0];
+  const base = (plate ?? words).box!;
   const by = (Math.min(base[X]!, counter[X]!) + Math.max(rightOf(base), rightOf(counter))) / HALVES - (base[X]! + base[WIDTH]! / HALVES);
-  for (const el of boxed.filter((it) => it === words || lapsBox(it.box!, base))) el.box = el.box!.map((v, i) => (i === X ? v + by : v));
+  for (const el of boxed.filter((it) => it === words || (plate !== undefined && lapsBox(it.box!, base)))) el.box = el.box!.map((v, i) => (i === X ? v + by : v));
 }
 function bindHand(elements: LayoutElement[], { state, file, ui, flashing }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
   bindHud(elements, state);
