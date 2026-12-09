@@ -3729,6 +3729,39 @@ function shareBar(state: State, fight: BossFight, body: Enemy): void {
   if (told === undefined || told.length !== ids.length || told.some((id, i) => id !== ids[i])) fight.enemyIds = ids;
 }
 
+/**
+ * The contract's BossFight.openIds (types.ts: "The bodies of the fight that stand open in their own stagger,
+ * each by its Enemy id, in id order ... Written by the boss module while such a body stands open and taken
+ * away when none does: absent = none, never an empty list. `open` stays the loop's opening and the body of
+ * `enemyId`; this list is the bodies open BESIDE it, and a body may stand in it while `open` is false. The
+ * scene flags each body in it as it flags `enemyId` while `open` is true"; the plan:
+ * game-plan/boss-cards/LA6-ashen-citadel.md l.81 "drops the struck warden into a 1.5 s open stagger", l.82
+ * "earn a 1.5 s open punish window on the stunned warden"): every second body of the one bar that carries
+ * the role's word OPEN_WORD, written at the tick's end from what the tick left. The first body is never in
+ * it: its opening is `open`.
+ * PICK (types.ts, BossFight.openIds, "in their own stagger" and "the bodies open BESIDE it"; the plan's l.81
+ * names the struck warden's stagger and not a second body that stands open through the loop's opening with
+ * the first, as the Hammer Warden does by the signature's word): the list is every second body a hit on which
+ * takes the opening's bonus (`damage`, the part's own word), whichever opened it, so that the scene flags
+ * exactly the bodies that pay it. To undo: leave out a body whose word the loop's opening wrote (the role
+ * would have to say which, by a second word).
+ * A lord's fight is the lords' own (lords/frame.ts), as with `enemyIds`: its key is not taken off here.
+ */
+function tellOpen(state: State, fight: BossFight): void {
+  let ids: number[] | null = null;
+  for (const part of partsOf(state, fight)) {
+    if (part.id === fight.enemyId || !sharesBar(part) || part.ai[OPEN_WORD] !== true) continue;
+    (ids ??= []).push(part.id);
+  }
+  if (ids === null) {
+    if (fight.openIds !== undefined && bossOwn(fight).beats !== undefined) delete fight.openIds;
+    return;
+  }
+  ids.sort((p, q) => p - q);
+  const told = fight.openIds;
+  if (told === undefined || told.length !== ids.length || told.some((id, i) => id !== ids[i])) fight.openIds = ids;
+}
+
 function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number, guarded = false): void {
   if (dealt <= 0) return;
   ctx.emit({
@@ -4373,6 +4406,8 @@ const unsaid: BossModule = {
     // blast is the role's to take: bombardier.ts, selfBlast).
     const first = state.boss && state.boss.stage === 'fight' ? enemyById(state, state.boss.enemyId) : undefined;
     if (state.boss && first && !first.gone) shareBar(state, state.boss, first);
+    // The second bodies that stand open beside the first (the contract's BossFight.openIds), from what the tick left.
+    if (state.boss) tellOpen(state, state.boss);
     // What the fight shows is written last, from what the tick left (showFight).
     if (state.boss) showFight(state, ctx, state.boss);
   },
