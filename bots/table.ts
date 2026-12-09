@@ -114,6 +114,8 @@ export function readingOf(measure: Measure, records: readonly RunRecord[], level
     case 'chests': return medianReading(clears.map((r) => r.chests), played, 'clears');
     case 'bossMiddleS': return medianReading(present(records.map((r) => r.bossKillS[0] ?? null)), played, 'runs that won it');
     case 'bossLastS': return medianReading(present(records.map((r) => r.bossKillS[level.fights - 1] ?? null)), played, 'runs that won it');
+    // The lord's fight is the last of his level (bots/plan.ts, rowHolds: the row of the last boss is not that level's).
+    case 'lordS': return medianReading(present(records.map((r) => r.bossKillS[level.fights - 1] ?? null)), played, 'runs that won it');
     case 'firstCardS': return medianReading(present(records.map((r) => r.firstCardS)), played, 'runs with a card');
     case 'firstChestS': return medianReading(present(records.map((r) => r.firstChestS)), played, 'runs with a chest');
     case 'fullBuild': {
