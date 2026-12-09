@@ -2,7 +2,7 @@
 
 Newest on top. Every claim is MEASURED (run by me, on the tree named), STATED (read, not run) or UNKNOWN.
 
-## THE LAND'S HEAD GREEN BY RULE R47, Dec 9, 2026, 4:05 PM MT: D1 and D2 carried as expected fails, each with its row
+## THE LAND'S HEAD GREEN BY RULE R47, Dec 9, 2026, 4:03 PM MT: D1 and D2 carried as expected fails, each with its row
 
 The lead's ld6d of 3:42 PM MT: "RULE R47 for every land (ruled 3:41 PM): a land head rides a round only green.
 Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan lines; whose cure it is): what it
