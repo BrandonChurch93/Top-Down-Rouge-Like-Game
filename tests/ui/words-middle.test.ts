@@ -18,8 +18,11 @@ const edges = JSON.parse(readFileSync(at('src', 'ui', 'part-edges.json'), 'utf8'
 const faces = JSON.parse(readFileSync(at('src', 'ui', 'face-ink.json'), 'utf8')).weights as Record<string, { caps: number }>;
 const config = JSON.parse(readFileSync(at('config', 'showcase.json'), 'utf8')) as { windows: Record<string, unknown> };
 const table = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-looks.json'), 'utf8')) as { looks: Record<string, { screen: string; moment: string; live?: boolean; kinds: string[]; under?: string[] }[]> };
+/** The table of the groups: the lines and the picture that one hand lays as one stack or one pair on one plate (tests/ui/words-middle-groups.json). */
+interface GroupRow { screen: string; on: string; with: string; as: string; laid_by: string; file: string; drawn_from: { icon?: string; role?: string } }
+const together = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-groups.json'), 'utf8')) as { groups: GroupRow[] };
 
-interface Row { text: string; part: string; judged: boolean; off: boolean; down: number; block: boolean; stacked: boolean; shade: boolean; judgedAcross: boolean; offAcross: boolean; across: number; place: string }
+interface Row { text: string; part: string; judged: boolean; off: boolean; down: number; block: boolean; stacked: boolean; shade: boolean; judgedAcross: boolean; offAcross: boolean; across: number; place: string; group?: { as: string; with: string[] } | null }
 /** A plate of the kit whose table holds a level face from its top to its foot (no deeper shade over or under), and a picture of the kit. */
 const PLATE = Object.keys(register).find((part) => register[part]!.kind === 'plate' && edges[part] !== undefined && (edges[part]!.flat ?? [edges[part]!.face?.[1], edges[part]!.face?.[3]])[0] === (edges[part]!.flat ?? [edges[part]!.face?.[1], edges[part]!.face?.[3]])[1])!;
 const PICTURE = Object.keys(register).find((part) => part.startsWith('icon.'))!;
@@ -341,6 +344,115 @@ describe('the verdict of a word on a frame the kit names a plate', () => {
     const { rows, aside } = rowsOf([piece(OTHER, tall), onTall(word('ABC', middle - BODY / 2, middle + BODY / 2))]);
     expect(rows.filter((r) => r.judged)).toEqual([]);
     expect(asideOf(aside)).toBe(1);
+  }, LIMIT_MS);
+});
+
+// THE LINES AND THEIR PICTURE AS ONE GROUP (the lead's ruling of Dec 9, 2026, 6:47 AM MT on QUESTION 1 of row O2142: "The lines and a picture that stands over
+// them, or beside one of them and taller, are ONE GROUP, and the group is what stands in the middle"; "(a) a group is formed only where one binder lays the
+// picture and the lines as one stack or one pair on ONE plate; nearness alone makes no group; (b) the table names each group as a group, so a reader sees which
+// words are judged so; (c) the judge reads every group ONE way; (d) what the group reading still leaves off stays off in the table, not set aside, no tolerance
+// moved"). The table is tests/ui/words-middle-groups.json; the judge is handed its rows for the look's screen (`together`). Before, by the letter of the rule,
+// the lines under a picture were read in the room the picture leaves, and the lines beside a taller picture against the whole face, the picture not counted.
+describe('the verdict of the lines and their picture as one group', () => {
+  const NAMED = Object.keys(register).find((part) => register[part]!.kind === 'frame' && part.startsWith('plate.'))!;
+  const ANOTHER = Object.keys(register).filter((part) => part.startsWith('icon.'))[1]!;
+  const high = { ...BOX, height: 200 };
+  const middle = high.y + high.height / 2;
+  const whole = [high.x, high.y, high.x + high.width - 1, high.y + high.height - 1];
+  const onHigh = (made: ReturnType<typeof word>, face = whole) => ({ item: made.item, ink: { ...made.ink, face } });
+  type Named = { on: string; with: string; as: string }[];
+  const STACK: Named = [{ on: NAMED, with: PICTURE, as: 'stack' }];
+  const PAIR: Named = [{ on: NAMED, with: PICTURE, as: 'pair' }];
+  const judgedOf = (things: Parameters<typeof look>[0], named: Named): Row[] => (judge(look(things), register, edges, null, [], named) as { rows: Row[] }).rows.filter((r) => r.judged && r.block);
+  const TALL = 40;
+  const GAP = 6;
+  const BETWEEN = 4;
+  /** A picture over two lines, its head at `head`; the group runs `STACK_HIGH` rows, to the last line. */
+  const STACK_HIGH = TALL + GAP + BODY + BETWEEN + BODY;
+  const stack = (head: number, face = whole, picture = PICTURE) => {
+    const first = head + TALL + GAP;
+    return [piece(picture, { x: 280, y: head, width: 40, height: TALL }), onHigh(word('ABC', first, first + BODY), face), onHigh(word('DEF', first + BODY + BETWEEN, first + BODY + BETWEEN + BODY), face)];
+  };
+  /** A line over a line that has a taller picture beside it, the first line's capitals at `head`; the group runs `PAIR_HIGH` rows, to the picture's foot. */
+  const PAIR_HIGH = BODY + GAP + TALL;
+  const pair = (head: number, face = whole, at = { x: 400, width: 60 }, tall = TALL) => {
+    const top = head + BODY + GAP;
+    const second = top + (TALL - BODY) / 2;
+    return [piece(PICTURE, { ...at, y: top - (tall - TALL) / 2, height: tall }), onHigh(word('ABC', head, head + BODY, 0, 120, 200), face), onHigh(word('DEF', second, second + BODY, 0, 300, 100), face)];
+  };
+
+  it('a picture over two lines that the table names one stack on the plate: the group, from the picture\'s head to the last line, in the middle of the face is not off, and its row names it a group', () => {
+    const rows = judgedOf([piece(NAMED, high), ...stack(middle - STACK_HIGH / 2)], STACK);
+    expect(rows.map((r) => [r.off, r.down, r.group?.as, r.group?.with])).toEqual([[false, 0, 'stack', [PICTURE]]]);
+  }, LIMIT_MS);
+
+  it('such a stack more than the rule allows over the middle is off, by as much, and is not set aside; as far as the rule allows, and no further, it is not off', () => {
+    const by = OFF + 1;
+    expect(judgedOf([piece(NAMED, high), ...stack(middle - STACK_HIGH / 2 - by)], STACK).map((r) => [r.off, r.down, r.group?.as])).toEqual([[true, -by, 'stack']]);
+    expect(judgedOf([piece(NAMED, high), ...stack(middle - STACK_HIGH / 2 - OFF)], STACK).map((r) => [r.off, r.down, r.group?.as])).toEqual([[false, -OFF, 'stack']]);
+  }, LIMIT_MS);
+
+  it('a line over a line with a taller picture beside it that the table names one pair on the plate: the group, from the first capitals to the picture\'s foot, in the middle of the face is not off; more than the rule allows under it, it is off by as much', () => {
+    expect(judgedOf([piece(NAMED, high), ...pair(middle - PAIR_HIGH / 2)], PAIR).map((r) => [r.off, r.down, r.group?.as, r.group?.with])).toEqual([[false, 0, 'pair', [PICTURE]]]);
+    const by = OFF + 1;
+    expect(judgedOf([piece(NAMED, high), ...pair(middle - PAIR_HIGH / 2 + by)], PAIR).map((r) => [r.off, r.down, r.group?.as])).toEqual([[true, by, 'pair']]);
+  }, LIMIT_MS);
+
+  it('nearness alone makes no group: the same picture and lines that no row of the table names for the plate are read as before, by the letter', () => {
+    const things = { stack: [piece(NAMED, high), ...stack(middle - STACK_HIGH / 2)], pair: [piece(NAMED, high), ...pair(middle - PAIR_HIGH / 2)] };
+    const letter = { stack: judgedOf(things.stack, []), pair: judgedOf(things.pair, []) };
+    // By the letter: the lines under the picture in the room it leaves, the lines beside the picture against the whole face; both off, neither a group.
+    expect(letter.stack.map((r) => [r.stacked, r.off, r.group ?? null])).toEqual([[true, true, null]]);
+    expect(letter.pair.map((r) => [r.stacked, r.off, r.group ?? null])).toEqual([[false, true, null]]);
+    const others: Named[] = [
+      [{ on: NAMED, with: ANOTHER, as: 'stack' }, { on: NAMED, with: ANOTHER, as: 'pair' }],
+      [{ on: PLATE, with: PICTURE, as: 'stack' }, { on: PLATE, with: PICTURE, as: 'pair' }],
+    ];
+    for (const named of others) for (const kind of ['stack', 'pair'] as const) {
+      expect(judgedOf(things[kind], named).map((r) => [r.off, r.down, r.group ?? null]), `${kind} ${JSON.stringify(named)}`).toEqual(letter[kind].map((r) => [r.off, r.down, null]));
+    }
+    // A picture the table names a stack that stands beside a line, and one it names a pair that stands over the lines, are not laid as the table says: no group.
+    expect(judgedOf(things.pair, STACK).map((r) => [r.down, r.group ?? null])).toEqual(letter.pair.map((r) => [r.down, null]));
+    expect(judgedOf(things.stack, PAIR).map((r) => [r.down, r.group ?? null])).toEqual(letter.stack.map((r) => [r.down, null]));
+  }, LIMIT_MS);
+
+  it('a picture the table names a pair makes none where its middle stands off the plate, where it stands on the rows of two lines, and where it is no taller than its line', () => {
+    const head = middle - PAIR_HIGH / 2;
+    const letter = judgedOf([piece(NAMED, high), ...pair(head)], []).map((r) => [r.down, null]);
+    const off = { x: high.x + high.width - 20, width: 60 };
+    expect(judgedOf([piece(NAMED, high), ...pair(head, whole, off)], PAIR).map((r) => [r.down, r.group ?? null]), 'off the plate').toEqual(letter);
+    expect(judgedOf([piece(NAMED, high), ...pair(head, whole, undefined, TALL * 3)], PAIR).map((r) => [r.down, r.group ?? null]), 'on two lines').toEqual(letter);
+    expect(judgedOf([piece(NAMED, high), ...pair(head, whole, undefined, BODY)], PAIR).map((r) => [r.down, r.group ?? null]), 'no taller').toEqual(letter);
+  }, LIMIT_MS);
+
+  it('every group is read ONE way, a stack as a pair: its body against the face by the paint and by the box, off only where both say so in one direction, its figure the least', () => {
+    // A face whose paint begins `rim` rows under the box's top: its middle by the paint stands half of that under its middle by the box.
+    const rim = 6;
+    const face = [high.x, high.y + rim, high.x + high.width - 1, high.y + high.height - 1];
+    const far = OFF + 2;
+    for (const [named, lay, tall] of [[STACK, stack, STACK_HIGH], [PAIR, pair, PAIR_HIGH]] as const) {
+      const read = (bodyMiddle: number) => judgedOf([piece(NAMED, high), ...lay(bodyMiddle - tall / 2, face)], named).map((r) => [r.off, r.down]);
+      // On the middle by the box (over it by the paint), on the middle by the paint (under it by the box): the readings do not agree that it is off.
+      expect(read(middle), named[0]!.as).toEqual([[false, 0]]);
+      expect(read(middle + rim / 2), named[0]!.as).toEqual([[false, 0]]);
+      // Over both, and under both: off by the lesser.
+      expect(read(middle - far), named[0]!.as).toEqual([[true, -far]]);
+      expect(read(middle + rim / 2 + far), named[0]!.as).toEqual([[true, far]]);
+    }
+  }, LIMIT_MS);
+
+  it('where the page\'s walk up from the first line stops at the group\'s own picture, the plate\'s edge stands for the face\'s: a stack under the middle is off, by as much', () => {
+    const by = OFF + 1;
+    const head = middle - STACK_HIGH / 2 + by;
+    const under = [high.x, head + TALL, high.x + high.width - 1, high.y + high.height - 1];
+    expect(judgedOf([piece(NAMED, high), ...stack(head, under)], STACK).map((r) => [r.off, r.down])).toEqual([[true, by]]);
+  }, LIMIT_MS);
+
+  it('ONE line under a picture the table names is no group: it is read in the room the picture leaves, as before (the ruling (C))', () => {
+    const picture = { x: 280, y: high.y + 20, width: 40, height: TALL };
+    const room = (picture.y + TALL + high.y + high.height) / 2;
+    const { rows } = judge(look([piece(NAMED, high), piece(PICTURE, picture), onHigh(word('ABC', room - BODY / 2, room + BODY / 2))]), register, edges, null, [], STACK) as { rows: Row[] };
+    expect(rows.filter((r) => r.judged).map((r) => [r.stacked, r.off, r.down, r.group ?? null])).toEqual([[true, false, 0, null]]);
   }, LIMIT_MS);
 });
 
@@ -767,6 +879,54 @@ describe('the looks of the page check of the words on their containers', () => {
     for (const [name, looks] of Object.entries(table.looks)) {
       const keys = looks.map((one) => `${one.screen}/${one.moment}/${one.live === true}`);
       expect(new Set(keys).size, name).toBe(keys.length);
+    }
+  }, LIMIT_MS);
+});
+
+// THE TABLE OF THE GROUPS (tests/ui/words-middle-groups.json), held to the kit and to the carried files: "a group is formed only where one binder lays the picture
+// and the lines as one stack or one pair on ONE plate" (the lead's ruling of Dec 9, 2026, 6:47 AM MT, (a)).
+describe('the table of the groups of the page check of the words on their containers', () => {
+  interface El { box?: number[]; part?: string; icon?: string; role?: string; text_key?: string; text?: string; children?: El[] }
+  interface Laid { el: El; x: number; y: number; w: number; h: number }
+  /** The elements of a carried file, each with its box in the file's own points from the file's corner. */
+  const laid = (els: El[], ox = 0, oy = 0): Laid[] => els.flatMap((el) => {
+    const [x, y, w, h] = (el.box ?? [0, 0, 0, 0]) as [number, number, number, number];
+    return [{ el, x: ox + x, y: oy + y, w, h }, ...laid(el.children ?? [], ox + x, oy + y)];
+  });
+  const WAYS = ['stack', 'pair'];
+
+  it('names, in every row, a screen with carried layouts, a frame the kit names a plate, a part of the kit that is no plate, a way the two are laid, and who lays them; no group twice', () => {
+    expect(together.groups.length).toBeGreaterThan(0);
+    for (const row of together.groups) {
+      const said = `${row.screen} ${row.on} ${row.with}`;
+      expect(existsSync(at('src', 'ui', 'layouts', row.screen)), said).toBe(true);
+      expect([register[row.on]?.kind, row.on.startsWith('plate.')], said).toEqual(['frame', true]);
+      expect(register[row.with]?.kind !== undefined && register[row.with]!.kind !== 'plate' && register[row.with]!.kind !== 'frame', said).toBe(true);
+      expect(WAYS.includes(row.as), said).toBe(true);
+      expect(row.laid_by.length, said).toBeGreaterThan(0);
+    }
+    const keys = together.groups.map((row) => `${row.screen} ${row.on} ${row.with} ${row.as}`);
+    expect(new Set(keys).size).toBe(keys.length);
+  }, LIMIT_MS);
+
+  it('names, in every row, a carried file of its screen that lays the picture and two lines or more on ONE plate of the row\'s part, as the row says: a stack or a pair', () => {
+    for (const row of together.groups) {
+      const said = `${row.screen} ${row.on} ${row.with}: ${row.file}`;
+      expect(row.file.startsWith(`${row.screen}/`), said).toBe(true);
+      expect(existsSync(at('src', 'ui', 'layouts', row.file)), said).toBe(true);
+      const all = laid((JSON.parse(readFileSync(at('src', 'ui', 'layouts', row.file), 'utf8')) as { elements: El[] }).elements);
+      const isPicture = (a: Laid): boolean => (row.drawn_from.icon !== undefined && a.el.icon === row.drawn_from.icon) || (row.drawn_from.role !== undefined && a.el.role === row.drawn_from.role);
+      const so = all.filter((plate) => plate.el.part === row.on).some((plate) => {
+        const on = all.filter((a) => a !== plate && a.x + a.w / 2 >= plate.x && a.x + a.w / 2 <= plate.x + plate.w && a.y + a.h / 2 >= plate.y && a.y + a.h / 2 <= plate.y + plate.h);
+        const lines = on.filter((a) => a.el.text_key !== undefined || a.el.text !== undefined);
+        if (lines.length < 2) return false;
+        return on.filter(isPicture).some((p) => {
+          if (row.as === 'stack') return lines.every((l) => p.x < l.x + l.w && p.x + p.w > l.x && (p.y + p.h <= l.y || p.y >= l.y + l.h));
+          const beside = lines.filter((l) => p.y < l.y + l.h && p.y + p.h > l.y);
+          return beside.length === 1 && (p.x >= beside[0]!.x + beside[0]!.w || p.x + p.w <= beside[0]!.x);
+        });
+      });
+      expect(so, said).toBe(true);
     }
   }, LIMIT_MS);
 });
