@@ -214,7 +214,10 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       // A picture over or under the word on the same container (a lock under a number, a seal over a name): the two share it.
       // Under a shade, only what is drawn before the shade: what is drawn after lies on the shade.
       const upto = Math.min(...ws.map(([, , shaded]) => (shaded >= 0 ? shaded : items.length)));
-      const stack = block ? [] : picturesOver(j, upto, x0, x1, y0, y1, cr);
+      // THE LINES TOGETHER UNDER OR OVER A PICTURE, ON A FRAME THE KIT NAMES A PLATE (row O2142: a padlock over the two lines of a locked mount's row): the picture
+      // leaves its room to the lines as it does to one word (ruling (C)), and the lines taken together are read in that room. On every other plate the lines
+      // together are read on the whole face, as before.
+      const stack = block && !named(c) ? [] : picturesOver(j, upto, x0, x1, y0, y1, cr);
       const overs = stack.map((p) => `${partOf(p)} ${[p.rect.x, p.rect.y, p.rect.width, p.rect.height].join(' ')}`);
       const stacked = stack.length > 0;
       // A plate of the kit beside the word on the container (a banner's lines over its button) makes it a panel of several rows, not a word and a picture.
