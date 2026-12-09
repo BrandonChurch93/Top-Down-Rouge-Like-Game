@@ -4,7 +4,7 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
-## ROW O2138: WHERE THE CAP FINDS NO RECTANGLE THE GROUND LOOKS' BOX IS NOT SHOWN; AND THE MEASURE ON A RIDE AS PLAYED (the lead's ruling of Dec 8, 4:11 PM MT and the asks of 8:33 PM and 8:52 PM MT; written Dec 8, 9:12 PM MT by my clock)
+## ROW O2138: WHERE THE CAP FINDS NO RECTANGLE THE GROUND LOOKS' BOX IS NOT SHOWN; AND THE MEASURE ON A RIDE AS PLAYED (the lead's ruling of Dec 8, 4:11 PM MT and the asks of 8:33 PM and 8:52 PM MT; written Dec 8, 9:11 PM MT by my clock)
 
 THE HAND-IN: 03144b5b21d85b1180491aa9bd41a2c4e563ec28 on scene-o2138 (pushed as agent/scene-dead), ONE sha: my tip
 267d283f (the main 8c47a60e of round T60, and 4cdf79fe which the lead took at 8:33 PM MT) merged under my
