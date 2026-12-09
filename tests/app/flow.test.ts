@@ -284,9 +284,14 @@ describe('Pause and its prompts', () => {
     expect(core.screen()).toEqual({ id: 'defeat', moment: 'defeat_standard' });
     expect(core.step(), 'the loop takes no step after the end').toBe(false);
   });
-  it('Restart asks, and on its confirm the same start begins again', () => {
+  // The lead's ruling of Dec 9, 2026, 12:32 AM MT: "a Restart ends a run and begins a later one. Its start is the
+  // start of the ride before but for three things: firstRun is false; the view is the view of the window as it
+  // stands at the confirm ...; the cap row is the row of the window as it stands." The window is not changed
+  // here, so the view is the ride's before; tests/app/restart-begins.test.ts turns the window in the ride.
+  it('Restart asks, and on its confirm the start of the ride before begins again as a later run: the same start but for firstRun, which is false', () => {
     const core = paused();
-    const start = JSON.stringify(core.state()!.meta.start);
+    const before = structuredClone(core.state()!.meta.start);
+    expect(before.firstRun, 'the Title\'s Ride on a fresh profile begins a first run').toBe(true);
     core.act('run.pause.restart');
     core.step();
     expect(core.screen()).toEqual({ id: 'restart_confirm', moment: 'restart_confirm' });
@@ -298,7 +303,7 @@ describe('Pause and its prompts', () => {
     core.act('run.pause.restart_btn');
     core.step();
     expect(RIDING).toContain(core.screen().id);
-    expect(JSON.stringify(core.state()!.meta.start)).toBe(start);
+    expect(core.state()!.meta.start).toEqual({ ...before, firstRun: false });
     expect(core.state()!.clock.tick).toBeLessThanOrEqual(1);
   });
   it('a lost controller is the app\'s own layer over whatever shows', () => {

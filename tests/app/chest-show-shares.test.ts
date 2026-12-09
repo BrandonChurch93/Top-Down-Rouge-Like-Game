@@ -27,8 +27,11 @@ vi.setConfig({ testTimeout: RIDES_REAL_LOOP_MS });
 const DATA = showData();
 const FIRST = 1;
 
-/** The rules of the game with a chest dropped under the rider at the first tick. */
-function modulesOf(source: 'elite' | 'war'): () => Modules {
+/** One chest more, asked for by a test: dropped under the rider on the next step of the rules, once. */
+interface Again { asked: boolean }
+
+/** The rules of the game with a chest dropped under the rider at the first tick, and one more on the step a test asks for it. */
+function modulesOf(source: 'elite' | 'war', again?: Again): () => Modules {
   return () => {
     const base = buildModules();
     return {
@@ -37,7 +40,9 @@ function modulesOf(source: 'elite' | 'war'): () => Modules {
         ...base.enemies,
         init() {},
         move(state: State, ctx: Ctx) {
-          if (state.clock.tick === FIRST) ctx.modules.chests.drop(state, ctx, { ...state.rider.pos }, source);
+          const more = again?.asked === true;
+          if (more) again.asked = false;
+          if (state.clock.tick === FIRST || more) ctx.modules.chests.drop(state, ctx, { ...state.rider.pos }, source);
         },
       },
     };
@@ -54,8 +59,8 @@ function given(core: Core): Record<string, unknown> | null {
 }
 
 interface Ride { core: Core; step(): SimEvent[] }
-function ride(source: 'elite' | 'war', set?: (core: Core) => void): Ride {
-  const core = makeCore(undefined, undefined, modulesOf(source));
+function ride(source: 'elite' | 'war', set?: (core: Core) => void, again?: Again): Ride {
+  const core = makeCore(undefined, undefined, modulesOf(source, again));
   set?.(core);
   const events: SimEvent[][] = [];
   core.onStep = (_state, now) => { events.push([...now]); };
@@ -67,6 +72,17 @@ function until(r: Ride, type: SimEvent['type']): void {
   throw new Error(`No ${type} in ${handLimit()} steps`);
 }
 const chest = (core: Core): ChestOverlay => chestOf(core.state()!)!;
+/** The player's own control that takes what the chest gave (src/data/ui/controls.json). */
+const COLLECT = 'run.chest.collect';
+/** The chest that stands open is collected by the player's control, on the first step the app takes the press. */
+function collect(r: Ride): void {
+  for (let n = 0; n < handLimit(); n++) {
+    const took = r.core.act(COLLECT) === 'input';
+    r.step();
+    if (took) return;
+  }
+  throw new Error(`Collect was not taken in ${handLimit()} steps`);
+}
 /** Flashing as it stands: true for the row's first word alone. */
 function flashing(core: Core): boolean {
   const row = settingRow('flashing');
@@ -134,6 +150,32 @@ describe('the show\'s count as the look\'s drawer reads it (ui.chestShow: step, 
       expect(said.findIndex((at) => at.sinceFlash !== null)).toBe(said.findIndex((at) => at.part === 'lock'));
     });
   }
+
+  it('a second chest of the same ride: its show is counted from its own first step, no step and no flash of the first chest left in it', () => {
+    const again: Again = { asked: false };
+    const r = ride('elite', undefined, again);
+    until(r, 'chestOpened');
+    const first = along(r);
+    expect(first.told).toEqual(first.said);
+    const opened = chest(r.core).chestId;
+    collect(r);
+    expect(chestOf(r.core.state()!)).toBeNull();
+    expect(given(r.core)).toBeNull();
+    // The second chest, under the rider as the first was.
+    again.asked = true;
+    until(r, 'chestOpened');
+    expect(chest(r.core).chestId).not.toBe(opened);
+    const second = along(r);
+    expect(second.told).toEqual(second.said);
+    // The ride is the one the test means: the second show moved through its locks, from its own beginning.
+    const [start] = second.said;
+    expect(start).toBeDefined();
+    expect(start!.step).toBe(first.said[0]!.step);
+    expect(start!.sinceFlash).toBeNull();
+    expect(second.said.some((at) => at.part === 'lock' && at.sinceFlash === 0 && at.step === 0)).toBe(true);
+    expect(second.said.findIndex((at) => at.sinceFlash !== null)).toBe(second.said.findIndex((at) => at.part === 'lock'));
+    expect(second.said.every((at) => at.count === chest(r.core).count && !at.steady)).toBe(true);
+  });
 
   it('with Flashing calm no flash is named on any step, whatever the chest', () => {
     for (const word of calmFlashing()) {
