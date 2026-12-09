@@ -8,8 +8,16 @@
 //    only: game-plan/BALANCE-weapons.md l.1208, "Enemy danger marks must stay readable over every weapon
 //    effect", and l.1210, "the mark itself is never dimmed". So every item of the kind `hazard` of this
 //    picture counts, whatever its phase; the model lists none that is spent.
-//  - Not an item of the kind `warning` (an event's mark, an entry mark): it "never hurts ... and it is no
-//    danger mark" (src/sim/contract/types.ts l.761 to l.764).
+//  - Not an item of the kind `warning` (an entry mark, a hazard with an effect, a notice): it "never hurts
+//    ... and it is no danger mark" (src/sim/contract/types.ts l.761 to l.764). BUT ONE (row O2126; the lead's
+//    ruling of Dec 8, 2026, 2:32 PM MT: "AN EVENTS WARNING THINS THE LISTED LOOKS AS A DANGER MARK DOES. The
+//    plan calls the lane a danger mark: game-plan/BALANCE-feel.md l.127 ... and game-plan/BALANCE.md l.325
+//    ... so game-plan/BALANCE-weapons.md l.1210 holds inside it, by the mark as painted (R87), and nothing
+//    else changes: the mark itself is never dimmed"; "an events warning that marks ground where the knight
+//    will be hurt counts; one that hurts nobody does not"; his ruling of 2:55 PM MT: "ALL THREE COUNT, the
+//    lane, the ring and the landing ring"): a warning of an event of the level, painted in the danger family,
+//    whose event is of EVENT_WARNINGS_THINNING (isThinningMark). It counts for the dim and for `sink.inMark`
+//    alone; `sink.markOver` and its list are as they were (markOver; the lead's yes of 2:55 PM MT).
 //  - A danger mark is answered AS PAINTED (kit/REQUESTS.md R87; the lead's ruling of Dec 4, 2026, 4:18 AM MT:
 //    "by the mark AS PAINTED: the card's shape grown outward by mark_paint_outset_L on every side, a true
 //    offset with round corners"; game-plan/BALANCE-feel.md l.189; game-plan/BALANCE-weapons.md l.1210, "inside
@@ -22,8 +30,9 @@
 //    item of the kind `shot`, which is an enemy's alone (model.ts, isShot: a hazard of the state).
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settingNumber } from '../../data/index';
-import { hazardLookParts, shotLiftL } from './kinds';
-import type { DrawItem } from './kinds';
+import type { EventKind } from '../../sim/director/index';
+import { WARNING_DANGER_LOOKS, hazardLookParts, shotLiftL } from './kinds';
+import type { DrawItem, HazardShape } from './kinds';
 import { inCut } from './wall-clip';
 import { paintNumbers } from '../../world/marks/numbers';
 import { squareEnded } from '../../world/marks/paint';
@@ -36,6 +45,52 @@ export function shotClearL(): number {
 /** How far a danger mark is painted beyond its card's shape, in L (game-plan/BALANCE-feel.md l.189). */
 export function markOutsetL(): number {
   return settingNumber('mark_paint_outset_L');
+}
+
+/**
+ * The events of a level whose warning thins the listed looks as a danger mark does (row O2126, the header):
+ * the director's own words of them (src/sim/director/index.ts, EVENT_KINDS, written on each warning it lays
+ * as `own.event`: markEvent), which the model says on the warning's item (kinds.ts, DrawItem.event).
+ * ALL THREE (the lead's ruling of Dec 8, 2026, 2:55 PM MT: "ALL THREE COUNT, the lane, the ring and the
+ * landing ring; your named list holds the three from the start ... THE BOUNDS: by the mark as painted ... so
+ * the band of the ring and not the ground inside it, and the landing ring as it is drawn; the gold runners
+ * sign at the edge is no danger mark ... and does not count; nothing of the marks themselves is dimmed"):
+ *  - 'stampede': the Stampede's lane (game-plan/BALANCE.md l.325; game-plan/BALANCE-feel.md l.127);
+ *  - 'ring': the Ring, whole or in its arcs between the walls (BALANCE.md l.326: its open gap must be read);
+ *  - 'ambush': a Landing ring (BALANCE.md l.327 and l.340: "always show their 1.0 s landing ring first").
+ * The gold runner's event lays no warning on the ground and has no word here (director, GOLD_EVENT).
+ * To undo a kind: its word out of this list. To undo the row: empty it.
+ */
+export const EVENT_WARNINGS_THINNING: readonly EventKind[] = ['stampede', 'ring', 'ambush'];
+
+/**
+ * True for an item of the kind `warning` that thins the listed looks as a danger mark does (row O2126): an
+ * event's warning, by what the rules say of it and by nothing of its size or its place. Its look is a shape
+ * of the danger family (kinds.ts, WARNING_DANGER_LOOKS: model.ts lists under one a hazard that deals nothing
+ * and has NO effect, and never an entry mark, a solid's tell or a hazard with an effect), and the event it
+ * warns of is of EVENT_WARNINGS_THINNING. A warning is never listed a second time (kinds.ts, DrawItem.line:
+ * the marks' painter lays nothing for one that says the word), and one that said it would be none.
+ */
+export function isEventMark(it: DrawItem): boolean {
+  return it.kind === 'warning' && it.line !== true && it.edges !== true && it.event !== undefined
+    && (EVENT_WARNINGS_THINNING as readonly string[]).includes(it.event) && WARNING_DANGER_LOOKS.includes(it.look);
+}
+
+/**
+ * True for an item of a list inside whose paint the listed looks are held down (inMark; view.ts, the dim's
+ * bit): a danger mark, said once (its second item, kinds.ts, DrawItem.line, is the mark the first already
+ * said), or an event's warning that counts as one (isEventMark). Not a missile: its round is its own.
+ */
+export function isThinningMark(it: DrawItem): boolean {
+  return (it.kind === 'hazard' && it.line !== true) || isEventMark(it);
+}
+
+/**
+ * The shape of a mark's card: the first half of a hazard's look, and a warning's look itself, which is its
+ * shape where it is of the danger family (kinds.ts, warningLook).
+ */
+function cardShape(it: DrawItem): HazardShape {
+  return it.kind === 'warning' ? (it.look as HazardShape) : hazardLookParts(it.look).shape;
 }
 
 /** The least turn between two directions, in radians, from 0 to pi (as src/sim/rider/geometry.ts reads a sector). */
@@ -116,9 +171,10 @@ function toRectangle(px: number, py: number, mx: number, my: number, way: number
  *    reaches `size` beyond each end, along the line of the two ends: src/world/marks/shapes.ts, laneFrame);
  *    with round ends the capsule.
  *  - A sector: inside its angle as a ring's piece; outside it, to the nearer of its two straight sides.
+ *  - An event's ring with an open gap: the sector that is all of the band but the gap.
  */
 function toCard(it: DrawItem, x: number, y: number): number {
-  const shape = hazardLookParts(it.look).shape;
+  const shape = cardShape(it);
   if (shape === 'capsule') {
     if (!paintedSquare(it.mark)) return Math.max(0, toStretch(x, y, it.x, it.y, it.x2, it.y2) - it.size);
     const len = hypot(it.x2 - it.x, it.y2 - it.y);
@@ -132,11 +188,18 @@ function toCard(it: DrawItem, x: number, y: number): number {
   const d = hypot(dx, dy);
   const inner = shape === 'circle' ? 0 : it.size2;
   const radial = d > it.size ? d - it.size : d < inner ? inner - d : 0;
-  if (shape !== 'sector' || d === 0 || it.arc >= Math.PI) return radial;
-  const off = turnBetween(atan2(dy, dx), it.angle);
-  if (off <= it.arc) return radial;
-  // Outside the angle: the nearer straight side, from the hole's rim to the outer rim, `off - arc` away by turn.
-  const turn = off - it.arc;
+  // An event's ring with its open gap (model.ts, hazard: `angle` the gap's bearing, `arc` half its arc): the
+  // card is the marks' painter's, a wedge of the band that faces away from the gap (src/world/marks/paint.ts,
+  // CARD_OF.ring), so the gap is smaller by the outset on each side as every safe wedge is (R87).
+  const gapped = shape === 'ring' && it.kind === 'warning' && it.arc > 0;
+  if ((shape !== 'sector' && !gapped) || d === 0) return radial;
+  const way = gapped ? it.angle + Math.PI : it.angle;
+  const half = gapped ? Math.PI - it.arc : it.arc;
+  if (half >= Math.PI) return radial;
+  const off = turnBetween(atan2(dy, dx), way);
+  if (off <= half) return radial;
+  // Outside the angle: the nearer straight side, from the hole's rim to the outer rim, `off - half` away by turn.
+  const turn = off - half;
   return toStretch(d * cos(turn), d * sin(turn), inner, 0, it.size, 0);
 }
 
@@ -170,7 +233,7 @@ export function paintGapL(it: DrawItem, x: number, y: number, outset: number = m
 
 /** inPaintedMark's second half, for a place already known to lie within `outset` of the card: the cut and the hole. */
 function inPaintLeft(it: DrawItem, x: number, y: number, outset: number): boolean {
-  const shape = hazardLookParts(it.look).shape;
+  const shape = cardShape(it);
   if (it.cut && (shape === 'circle' || shape === 'ring' || shape === 'sector') && !inCutGrown(it.cut, it.x, it.y, x, y, it.size, outset)) return false;
   const hole = it.hole;
   if (hole && hole.size > outset && hole.size2 > outset) {
@@ -196,8 +259,8 @@ function inCutGrown(cut: NonNullable<DrawItem['cut']>, cx: number, cy: number, x
 const RIM_HAIR = 1e-9;
 
 /**
- * Whether (x, y) lies inside a danger mark of the list as it is painted (inPaintedMark), or within `clearL`
- * of a drawn enemy missile of it.
+ * Whether (x, y) lies inside a danger mark of the list as it is painted (inPaintedMark), an event's warning
+ * that counts as one with them (isThinningMark; row O2126), or within `clearL` of a drawn enemy missile of it.
  * PICK (game-plan/BALANCE-feel.md l.206, "within `shot_clear_radius_L = 0.45 L` of the drawn missile": from
  * its middle or from its rim is not said): from the place the missile is drawn at, the item's own place,
  * its size not added.
@@ -206,9 +269,7 @@ export function inMark(list: readonly DrawItem[], x: number, y: number, clearL: 
   const outset = markOutsetL();
   const lift = shotLiftL();
   for (const it of list) {
-    if (it.kind === 'hazard') {
-      // A mark's second item (kinds.ts, DrawItem.line) is the mark the first already said.
-      if (it.line === true) continue;
+    if (isThinningMark(it)) {
       if (inPaintedMark(it, x, y, outset)) return true;
     } else if (it.kind === 'shot') {
       // About the DRAWN missile (game-plan/BALANCE-feel.md l.206): the item says its ground point, and it is
@@ -341,6 +402,10 @@ export function boxInPaintedMark(it: DrawItem, x0: number, y0: number, x1: numbe
  * 2026, 3:33 PM MT, for the ice of a held body; `sink.markOver`): every item of the kind `hazard`, from its
  * tell until it is gone, as inMark counts them. NOT a drawn missile (the kind `shot`) and NOT a warning: the
  * ask names neither. A list of the picture's hazards alone (hazardsOf) costs the count of its marks.
+ * PICK (row O2126; the ruling names the listed looks of game-plan/BALANCE-weapons.md l.1210 and says
+ * "nothing else changes"): an event's warning that thins the listed looks (isEventMark) is NOT counted here
+ * either, so the ice of a held body and the War Banner answer of the Stampede's lane what they answered.
+ * To undo: `isThinningMark(it)` in place of the two words of the kind and the line, here and in hazardsOf.
  */
 export function markOver(list: readonly DrawItem[], x0: number, y0: number, x1: number, y1: number, outset: number = markOutsetL()): boolean {
   const cx = (x0 + x1) / 2;

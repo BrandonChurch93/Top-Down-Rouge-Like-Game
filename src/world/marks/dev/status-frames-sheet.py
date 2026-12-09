@@ -68,6 +68,15 @@ def setting(name):
     return got["value"]
 
 
+def prose(name):
+    """A number the data reads from the plan's prose, by its name (src/data/views.json, `prose`)."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "data", "views.json")
+    got = json.load(open(path, encoding="utf8")).get("prose", {}).get(name)
+    if not isinstance(got, dict) or not isinstance(got.get("value"), (int, float)):
+        stop(f"the name {name} is no number of the prose of src/data/views.json")
+    return got["value"]
+
+
 def size_words():
     """The size of a mark over a plain foe as the rule that stands says it (the lead's ruling of Dec 8, 2026,
     12:35 PM MT; MARKS 169), its two sizes read from the data by their names and typed nowhere here (MARKS 172:
@@ -411,7 +420,7 @@ def main():
         "THE STILLS OF MARKS 165 AGAIN, THE ROWS NOW OF THE PAINTED PICTURES (the lead's order of Dec 8, 2026, 11:17 AM MT: \"the register read in the place of the stand-in ... the stills again with the pictures\"). "
         "The marks' painter asks the register for the frame of each word (status-mark/<word>) and lays the picture where it holds all of a row's; the sheets' builder put the five into the pack every land loads.",
         f"{live} {ride_words(first)[0].upper()}{ride_words(first)[1:]}, the stick untouched: every status of this ride is the flail's Rot.",
-        f"THE SIZE: {size_words()}; over an elite the mark's own, the plan's 0.40 L with its floor.",
+        f"THE SIZE: {size_words()}; over an elite the mark's own, the plan's {prose('status_icon_L'):.2f} L with its floor.",
         union + " " + soft,
         "PROVED by this script before the sheet was written, from the DRAWN pictures: each of the eight steps drawn twice as it ships is one picture (0 px differ); in each, rows are drawn (the picture differs from the picture without rows) "
         "and the rows as they ship differ from the rows by code, the stand-in: the register's pictures are what is drawn.",
