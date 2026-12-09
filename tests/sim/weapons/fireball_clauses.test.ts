@@ -24,19 +24,19 @@
 //     speed; Area scales blast radius and child offset; Projectile count as above; Projectile speed shortens the
 //     lob; pierce and Duration do nothing; Critical hits per blast per foe. Big targets: no push on giants,
 //     bosses, lords".
-//   l.67: "`aim_reach_densest_L` = 6.0 (L): the densest-group search reaches spots whose centre is within this
+//   l.70: "`aim_reach_densest_L` = 6.0 (L): the densest-group search reaches spots whose centre is within this
 //     distance."
-//   l.70: "`aim_densest_grid_L` = 0.5 (L): the densest-group search tests spots on this grid round the knight
+//   l.72: "`aim_densest_grid_L` = 0.5 (L): the densest-group search tests spots on this grid round the knight
 //     and picks the spot whose attack radius holds the most foe centres; ties go to the nearer spot".
-//   l.71: "`aim_hold_when_empty` = yes ... keeps its cooldown full and fires on the first frame a foe enters
+//   l.75: "`aim_hold_when_empty` = yes ... keeps its cooldown full and fires on the first frame a foe enters
 //     reach."
 // game-plan/BALANCE-build.md l.35 ("period = max(cooldown_min_s, row_period / (1 + p_attack_speed + Hourglass))"),
 //   l.81 ("A source's status basis is its local hit after rider/rank bonuses, including an added shot's
 //   coefficient, but before crit"), l.86 (Burn: "One stack ... Preserve the strongest unexpired snapshot").
 //
 // TWO READINGS OF THE PLAN'S OWN LINES, each named where it is held and each undone by its one test:
-//   l.358 says "Densest group within 6.0 L" and l.67 says the search "reaches spots whose centre is within this
-//     distance": read by l.67, the line that gives the setting its meaning. A foe past the reach that a spot at
+//   l.358 says "Densest group within 6.0 L" and l.70 says the search "reaches spots whose centre is within this
+//     distance": read by l.70, the line that gives the setting its meaning. A foe past the reach that a spot at
 //     the reach's edge holds is cast at.
 //   l.348 names the bodies alive of a row before evolving with no Quiver ("1 ball in flight and 1 blast") and of
 //     the evolved row with it ("8 with Quiver +3"), and no count for a row before evolving with the Quiver:
@@ -388,7 +388,7 @@ for (const r of rows) {
     });
   });
 
-  describe(`the Fireball's aim, ${r.label} (BALANCE-weapons.md l.67, l.70, l.71, l.358)`, () => {
+  describe(`the Fireball's aim, ${r.label} (BALANCE-weapons.md l.70, l.72, l.75, l.358)`, () => {
     for (const build of [NONE, AREA]) {
       it(`with ${build.name}, the group is counted by the blast's own radius (l.358, "using the blast radius"): a pair ${PAIR} radii apart is one group of two, and the first cast goes to it past a lone foe that is nearer`, () => {
         const b = bed(r, build);
@@ -403,7 +403,7 @@ for (const r of rows) {
       });
     }
 
-    it('the search reaches spots within the reach (l.67), not foes: a foe past the reach that a spot at the reach\'s edge holds is cast at; a foe a hair further, that no spot in reach holds, is not, and the Fireball holds', () => {
+    it('the search reaches spots within the reach (l.70), not foes: a foe past the reach that a spot at the reach\'s edge holds is cast at; a foe a hair further, that no spot in reach holds, is not, and the Fireball holds', () => {
       // The furthest spot of the grid along the way that is in reach.
       const edge = Math.floor(reach / grid) * grid;
       const held = bed(r);
@@ -420,7 +420,7 @@ for (const r of rows) {
       expect(past.fx.hits.length).toBe(0);
     });
 
-    it('it holds when empty, the cooldown full (l.71): after a wait of a cooldown and a half with a foe just out of every spot\'s hold, the cast starts on the tick the foe comes in, and the blast lands a cast and a lob later', () => {
+    it('it holds when empty, the cooldown full (l.75): after a wait of a cooldown and a half with a foe just out of every spot\'s hold, the cast starts on the tick the foe comes in, and the blast lands a cast and a lob later', () => {
       const b = bed(r);
       const edge = Math.floor(reach / grid) * grid;
       const target = foe(b, edge + b.radius * (1 + HAIR));
