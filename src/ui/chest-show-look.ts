@@ -64,6 +64,8 @@ export interface ChestShowShares {
  */
 export const CHEST_SHOW_DEPTHS = {
   chest: 'chest.show.chest',
+  /** A mark of no paint at a peak: where the chest stood on the parts before it, the landing's box (the binder lays it). */
+  from: 'chest.show.from',
   under: 'chest.show.under',
   mid: 'chest.show.mid',
   over: 'chest.show.over',
@@ -77,6 +79,8 @@ export interface ChestShowItem { place: number; rect: Rect }
 /** What the screen laid of the show, in the window's own pixels. A file that holds no chest has none. */
 export interface ChestShowPlaces {
   chest: Rect | null;
+  /** At a peak: where the chest stood on the parts before it (the landing's box); absent or null where none is named. */
+  from?: Rect | null;
   items: ChestShowItem[];
   coin: Rect | null;
   /** The window as drawn. */
@@ -171,6 +175,8 @@ export const LOOK = {
   peak: {
     /** A beat of the strobe dies over this share of the peak. */
     beat: 0.125,
+    /** The chest is drawn from the landing's size to its peak's box over this first share of the peak. */
+    draw: 0.25,
     /** The wheel of rays: its spokes, and how far it turns through the peak (radians). */
     spokes: 14, turn: 0.7,
     /** The rain of coins under the wheel. */
