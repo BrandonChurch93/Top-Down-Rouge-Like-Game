@@ -1,3 +1,46 @@
+## THE CURE OF THE RE-HIT GATE OF THE MORNING STAR OF RUIN: THE GATE IS A BALL'S OWN (the lead's order of 3:57 AM MT Dec 9, confirmed 4:21 AM; OWED O2237)
+
+Written at 05:19:08 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED.
+THREE STORED RIDES MOVE BY IT, ALL OF judged/, NONE OF replays/ (named under (b)): by the lead's ruling this sha rides only in a round that stores the rides anew.
+
+- THE SHA MEASURED: 7205a489fa639a55f87ed3b7c1a94dc302b9d20c, ONE commit over 889d53bed717868673d9a30c3b61d9de8af24d2c (the Flail sweep and its record, taken by the lead at 4:21 AM); main 988badfcc1f3260a6bc346f61221a67cef699955 under it (merged under, never rebased, never forced).
+- FILES: src/sim/weapons/spiked_flail.ts (the cure, in `swing`), tests/sim/weapons/spiked_flail_clauses.test.ts (138 tests to 182). src/sim/weapons/comet_flail.ts: NOT TOUCHED (MEASURED by name, `git diff --name-only --no-renames` of the two shas: the two files above alone).
+- THE FAULT (ruled): `swing` kept ONE gate a foe for every ball. Under Attack speed the two balls of the Evolved row pass a foe sooner after each other than `weapon_rehit_gate_s`, so every second pass was shut out (BALANCE-weapons.md l.84, l.266).
+- THE CURE: each ball keeps a gate of its own in the weapon's state (`gate` for the first ball, `gate1` for the second). The first ball's keeps the name the one gate had, so the state of a weapon of one ball is bit for bit as it was. No number added; no setting read that was not read before.
+
+RED FIRST (MEASURED, 04:34:29 to 04:34:33 MT, the new tests on the code of 889d53be, tsc clean): 5 failed, 177 passed of 182, every red on the Evolved row:
+- "with the most Attack speed a foe on the chain takes one hit a ball a shortened circle" (the clause I left out of the sweep, now written for every row with no condition): expected 4 to be 8.
+- "the hits of a foe on the chain come a ball's pass apart", under the most Attack speed, and under the most Attack speed and Area: expected 4 to be 8.
+- "under the most Attack speed a big target in reach takes one hit a ball a pass (l.266)", a body of the boss's hurt radius and of the lord's: expected 6 to be 8.
+With the cure: 182 of 182.
+THE NEW TESTS (44): a premise (the data reaches the case: on some row a ball passes sooner after the last ball than the gate; no ball's own circle is shorter than the gate); a row, the one clause above with its condition taken off (it ran on five rows, now on six); a row, three builds of "a ball's pass apart", two sizes of big target under the most Attack speed, "the gate is still a gate" for each ball (a foe a ball rests on is hit once a gate's time); for the rows of one ball, the gate's state as it was before the cure (AS BUILT, said in the test: the name `gate`, the foe's id against the tick it may be hit again).
+TEETH (a PROBE of mine, STATED: 10 wrong lines laid on the cured file, the new file run on each, not run alone): one gate for all balls 5 red; the first ball's gate under another name 5 red; the second ball never gated 10; the second ball's gate never let go 9; no gate let go 55; no gate read 61; the gate one tick long 12, one tick short 12; the ball's number folded to one gate 5. NOT HELD: the two balls' gates under each other's names (182 green): the state alone differs, no hit; no clause of the plan names it.
+
+(a) THE ROWS OF ONE BALL, RANKS 1 TO 5, THE SAME BEFORE AND AFTER: MEASURED by a scratch test of mine (committed nowhere, removed) run on 889d53be and on the cure: 12 still bodies round the knight at three distances, 8 circles, each row under no gain, the most Attack speed, the most Area, and the most of all three. For each: the count of hits, the sum, a hash of every hit as it was sent, with its tick and a hash of the weapon's own state. Ranks 1 to 5: 20 lines of 20 equal to the letter. The Evolved row with no Attack speed (2 lines): hits and their hash equal (386 hits), the state alone differs (it holds `gate1`). The Evolved row with Attack speed (2 lines): 196 hits before, 388 after. These figures are a probe's (STATED) but for what the tests above hold.
+(c) THE COMET FLAIL: file not touched; the same scratch test, 4 lines (the four builds), equal to the letter; its tests in the folder green (below).
+
+(b) THE STORED RIDES REPLAYED (MEASURED, `node tools/replay.mjs`, alone, 04:41:13 to 04:57:11 MT, exit 1): 18 of 21 equal at every checkpoint and at the end.
+- THE BASE: my chain already moved three rides of replays/ by the burst cure (la1-1-all-seed-0, la1-1-none-seed-0, la1-5-all-seed-0). So I recorded the six of replays/ anew ON 889d53be (`node bots/run.mjs --record replays`, alone, 04:21:16 to 04:31:20, exit 0, 6 of 6; a scratch recording, committed nowhere, replays/ put back) and laid those three scratch files for the replay; the other three of replays/ and all of judged/ were replayed as stored.
+- replays/, all six EQUAL under the cure: la1-1-death, la1-1-death-revive, la7-5-all-seed-0 against the STORED files; la1-1-all-seed-0, la1-1-none-seed-0, la1-5-all-seed-0 against the scratch files of 889d53be. The gate cure moves no ride of replays/.
+- judged/, 12 of 15 EQUAL. THE THREE THAT MOVE, the only three of the 21 stored files that take the Morning Star of Ruin (MEASURED by a search of the files for the chest's choice):
+  - judged/la1-1-none-seed-20261203-phone-upright.json: the Morning Star taken at tick 25,454; moves at checkpoint 81 of 121 (afterCollect, step 25,476, world tick 24,550); the play reaches no end in the file's steps (stored end: clear at tick 38,384).
+  - judged/la1-1-none-seed-20261203-wide.json: taken at tick 25,793; moves at checkpoint 83 of 121 (afterCollect, step 25,815, world tick 24,869); no end reached (stored: clear at tick 38,570).
+  - judged/la1-10-all-seed-20261203-ipad.json: taken at tick 20,371; moves at checkpoint 74 of 191 (afterCollect, step 20,393, world tick 19,719); no end reached (stored: clear at tick 60,674).
+  Each moves at its first checkpoint after the Morning Star is taken (the state then holds the second ball's gate), and plays on to another ride than the stored one. These three were equal on my chain before this sha (the record of the burst cure, below: "All 15 of judged/ ... equal"). They are the same three that later take the Comet Flail.
+- NOT DONE: no ride stored anew by me (the pen of the stored rides is not mine); nothing of replays/ or judged/ is in my commits.
+
+MEASURED on 7205a489 (tree clean before and after; free 2,291 MB after). BESIDE THE RUN, said: while it ran I read its times file, the replay's log and record, this report and the three judged files (rg, sed, node reading JSON); no test, no build, no git write.
+- the 26 files that name the Flail (tests/sim/weapons 16, tests/data 3, tests/world/effects 3, tests/sim/cards, contract, enemies, integration 1 each) as the data stands (0.75): 26 files, 799 of 799, exit 0 (04:36:44 to 04:38:39); with the ONE line 1.00 laid at l.2758 of src/data/settings.json and put back: 799 of 799, exit 0 (04:38:39 to 04:40:28).
+- npx tsc --noEmit exit 0 (04:40:28 to 04:40:44); node tools/plan-values.mjs --check exit 0; npm run build exit 0 (04:40:44 to 04:41:12).
+- npx vitest run tests/sim/weapons: 126 files, 3,985 passed, 1 skipped, exit 0 (04:57:11 to 05:17:59). (3,941 before, and the 44 new.)
+NOT RUN: the whole npm test (the whole vitest list); the folder at 1.00; the test files outside tests/sim/weapons that read a stored ride (59 by my list of the burst cure): those that replay one of the three judged rides above will be red on this sha until the three are stored anew, WHICH ONES IS UNKNOWN; npm run bots beyond the scratch recording; the play proof; the page.
+
+READINGS (no PICK of a number; each easy to undo):
+- The gate's key: a gate a ball (the lead's "keyed by ball and foe"), the first under the old name. The other way (one gate, keys of ball and foe joined) would have changed the state of a weapon of one ball or needed a second form of key.
+- A foe that a ball rests on is hit by that ball once a gate's time, as before; the plan's l.84 says no more of it.
+
+FOR THE KEEPER: O2237 answered by this sha; it waits on the lead's call of the round that stores the rides anew (three judged rides).
+
 ## TESTS ALONE: THE CLAUSES OF THE SPIKED FLAIL THAT NO TEST OF THE FOLDER HELD, AND THE LEAD'S TWO RULINGS ON SUNDERLANCE HELD BY CLAUSES (the lead's mail of 3:31 AM MT Dec 9, points 4 and 5)
 
 Written at 04:19:22 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED.
