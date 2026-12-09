@@ -4,6 +4,107 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE 22 BODIES BY FORM: THE TRACE, AND THE FORMS NARROWED TO WHAT THE DATA AND THE MAKERS SAY (the lead's ruling of Dec 9, 3:57 AM MT, point (2); his YES to the four picks at 5:46 AM MT; written Dec 9, 6:19 AM MT by my clock)
+
+The head of the code is 3165548fb2047c35b7b49ac84a3b80dab9e157f2: the red test 1c44f09f41b and the cure
+3165548fb20, over my 2ca477cea6053ed55a2eeb8f20fe7837be8db88d (taken 5:46 AM), with main
+988badfcc1f3260a6bc346f61221a67cef699955 under all (main had not moved; no rebase, no force).
+src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (MEASURED: `git diff
+--name-only 2ca477ce HEAD -- src/data/MANIFEST.json replays public` names no file). No file of the rules
+is touched: the five files are src/scenes/level/kinds.ts, level-looks.ts, table.ts and two tests of
+tests/scenes/level.
+
+THE TRUE LIST FOR THE BODIES BUILDER, LAND 1: EMPTY. Of the 22 pairs of body and form with no painter's
+line in land 1, no rule of land 1 can put one on the field.
+
+### The trace (READ, by file and line; mailed 5:39 AM MT)
+
+THE MAKERS OF A BODY. Every body is made by addEnemy (src/sim/contract/state.ts l.402). Its callers:
+src/sim/enemies/index.ts l.2424 (the form is the request's), src/sim/boss/index.ts l.620 (l.625: giant or
+boss), src/sim/boss/role.ts l.1502 (addPart; l.1503: part), src/sim/boss/lords/frame.ts l.706 (l.714: boss).
+The requests: src/sim/director/index.ts l.969 (from l.995 and l.1790 an elite slot's form; l.1318, l.1600,
+l.1691 regular; l.1357, l.1551, l.1567 event), src/sim/boss/index.ts l.2726 and lords/frame.ts l.584
+(helper), src/sim/enemies/index.ts l.1951 (spawnChild), src/sim/enemies/elites/play.ts l.831 (part).
+
+(a) `child` OF THE TEN REGULARS: none, in any land. No line of src/sim writes the form. spawnChild
+(enemies/index.ts l.1900) takes its form from childForm (l.1808): `helper` where the parent is a helper,
+else `regular`. Its three callers: summoner.ts l.191 (the raise), splitter.ts l.181 (the split),
+elites/play.ts l.922 (a named elite's summon). The word is read once (weapons/mutation.ts l.297) and typed
+(contract/types.ts l.681).
+
+(b) `elite` OF THE SIX: none. eliteSlotBodies (src/sim/director/plan.ts l.29) reads
+game-plan/ENEMIES-behaviours.md l.678 (the letters by level) and l.686 to l.688 (the bodies by letter):
+four letters beside the two named; for LA1 A Boar Raider, B Gargoyle Hound, C Ogre-Knight, D Brigand
+Crossbowman. MEASURED by eliteSlots (plan-of-level.ts l.567) over LA1.1 to LA1.10: boar_raider (levels 1
+to 5, 10), gargoyle_hound (1, 3 to 10), ogre_knight (2, 6 to 10), brigand_crossbowman (2 to 9); no other.
+siege_sapper, warhorn_herald, battering_rammer, rookery_gargoyle, carrion_crow_swarm and camp_looter have
+no letter.
+
+(c) `part` OF THE BOSSES: land 1 has seven boss and lord bodies. One bears a part and it is painted
+already: the Warchief's standard (src/sim/boss/warlord-la1.ts l.92 gives the seam `standard`; warlord.ts
+l.1549 makes it). The other callers of addPart: warlord.ts l.1630 (seam `clapper`, given by warlord-la3.ts
+l.196 alone), bombardier.ts l.754 (seam `twin`, bombardier-la6.ts l.247 alone), skylord.ts l.1276 (seam
+`landed`, skylord-la6.ts l.119 and skylord-la7.ts l.157). breaker.ts, marksman.ts, runner.ts and
+boss/lords/ call it nowhere. So siege_breaker_ogre, brigand_quarrelmaster, powder_badger,
+battlement_gargoyle, fox_plunder_rider and castellan_vane bear no part in land 1.
+
+### What is built (the four picks, each with its undo where it stands)
+
+1. `child` off the Regular's row, all lands (kinds.ts, FORMS_OF_KIND). A body sent in the form all the
+   same is drawn as before (PLAIN_FORMS is not touched). Undo: the word back on the row.
+2. `elite` on a Regular only where an elite slot of its land names it (kinds.ts, landBodies, slottedOf,
+   by the director's eliteSlotBodies over every level of the land). Undo: the filter's line.
+3. `part` on a Boss or Lord of land 1 only where its role's maker bears one (kinds.ts, PART_BEARERS:
+   LA1, the Warlord). Lands 2 to 8 keep the wide reading. Undo: the land's row off the table.
+4. At a level, `elite` of a body is asked only where that level's own slot names it (level-looks.ts,
+   levelEliteLooks; table.ts, bodyCases). Undo: `slotted` out of bodyCases.
+regular, helper and event are as they were.
+
+### The test (tests/scenes/level/forms-narrow.test.ts, 9 cases)
+
+It reads the director's slots, and reads the files of src/sim for who writes a form and who calls
+addPart. RED on 1c44f09f41b: 4 of 8 fail (MEASURED): an elite no slot names (LA1: 10 listed, 4 slotted);
+an elite at a level whose slot does not name it (LA1.2: 4 asked, 3 slotted); `child`, written by no line
+(80 pairs listed); a part of the first land no maker bears (7 listed, 1 borne). GREEN on 3165548fb20: 9
+pass. One case was added with the cure for the lead's condition of 5:46 AM ("it fails the day a maker
+writes child or a new caller of addPart stands in land 1"): a form a line writes that no body is listed
+in is named; a boss of the first land a maker bears a part for that the list lacks is named. The red
+commit's test did not compile under tsc (a land's code may be absent by its type); mended in the cure.
+NOT HELD by this test: a part made by another hand than addPart (the elites' plant, elites/play.ts l.831;
+no named elite of land 1 has a card with a `prop`). The reading of the files is by text and errs wide: a
+line it cannot place counts as a maker.
+tests/scenes/level/level-list.test.ts is brought to pick 4 (one case reworded, its want read from the
+director's eliteSlots).
+
+### Measured on 3165548fb20
+
+- `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets tests/app/guide-arrows-scene.test.ts`:
+  367 files, 4,422 passed, 3 skipped, 0 failed (MEASURED). `npx tsc --noEmit -p .`: exit 0 (MEASURED).
+- `npm run build`: exit 0 (MEASURED, on the cure's own tree).
+- THE OPEN CASES BY THE PACKS' LISTS, no picture (MEASURED, out/work/scene/rows/why2.mjs): the land's
+  list of level.enemy falls from 69 cases to 47, and none of them is without a painter's line (before:
+  22). With a level in hand, level.enemy, level.enemy.flash, level.enemy.form and level.elite.going have
+  no open case at any of LA1.1 to LA1.10 (before, level.enemy: 3, 6, 12, 15, 18, 19, 20, 19, 19, 19).
+  level.weapon.trace: 15 at every level, as before (the effects painter's, ordered).
+- THE BUILT PAGE (MEASURED, three rides at step 5500: LA1.1 wide, LA1.5 wide, LA1.10 ipad): the list of
+  stand-ins holds ONE id at each, level.weapon.trace (before: three, five, five); faults 0.
+
+### Found, not mine, not built (mailed 5:39 AM; the lead's word of 5:46 AM)
+
+- The contract's text (src/sim/contract/types.ts l.656 to l.660) says a summoned body is `child`; the
+  rules bear it as `regular` or `helper`. The lead READ the pay (isSummon, paysNothing) and found no fault
+  of play; a row to the contract builder.
+- LA8: the Chime Caller plants a part (elites/cards.ts l.1433, play.ts l.831) and the scene's row for a
+  Named elite holds no `part`. A row of land 8 for the keeper.
+
+### Not run, not done
+
+The whole `npm test`; other windows and other levels on the built page; a device; a graphics card. The
+stills of the three rides were not looked at: the narrowing draws nothing. No ride was stored. Lands 2 to
+8 are not traced for parts. (B) and the hold of the cue as one exported function come next, each as
+ordered.
+
+
 ## THE GOLD CUE OF AN ELITE COMING ON STANDS ON THE PLAN'S BORDER (the lead's ruling of Dec 9, 4:55 AM MT, part (A); written Dec 9, 5:32 AM MT by my clock)
 
 The head of the code is 2cf75d126794d80dcada0a1a5aa8b0b8e5929668: the red test c02e98368c5 and the cure
