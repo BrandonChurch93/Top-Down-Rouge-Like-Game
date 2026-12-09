@@ -37,8 +37,19 @@ const [X, W] = [0, 2] as const;
 /** The tick at which the notice is gone: rule PN's stay and the fade after it, from the level's start. */
 export const keptEndsAt = (): number => ticksOf(settingNumber(STAYS)) + ticksOf(settingNumber(FADES));
 
-/** What the Restart that began this ride kept; null where the ride began otherwise. */
-const keptOf = (ui: RunUi): number | null => (ui as RunUiFacts).restartKept ?? null;
+/**
+ * WHETHER WHAT A RESTART KEPT IS SAID AT ALL (the lead's ruling of Dec 9, 2026, 8:56 AM MT, sa16 (3): "NO
+ * notice where nothing was kept. The line exists to answer a gold box that would read 0 a moment later (the
+ * plan: SCREENS-run.md l.89 rule PN and l.1100, GAME-PLAN-text.md l.282, row LR367); where the figure is 0
+ * there is nothing to answer and the plate says a thing that reads as a fault").
+ */
+export const keptWorthSaying = (banked: number): boolean => banked > 0;
+
+/** What the Restart that began this ride kept, where it kept a thing; null where it kept nothing or the ride began otherwise. */
+const keptOf = (ui: RunUi): number | null => {
+  const kept = (ui as RunUiFacts).restartKept ?? null;
+  return kept !== null && keptWorthSaying(kept) ? kept : null;
+};
 
 /**
  * The moment that shows now, or null: the notice stands over the plain HUD of a ride a Restart began, from the

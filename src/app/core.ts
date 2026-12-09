@@ -23,7 +23,7 @@ import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
 import { hasLayout, layoutMoments } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
-import { keptEndsAt } from '../ui/kept-notice';
+import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
 import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
 import type { RunUiFacts } from '../ui/run-moments';
 import { barMemoAtStart, barOwedNow, viewInputOf, windowView } from '../ui/hud-top';
@@ -2063,9 +2063,13 @@ export function createCore(options: CoreOptions): Core {
       review?.atStart(start);
       begin(start, seed, capRowOfWindow());
       // The line of what the Restart kept stands as the new ride opens, before the level's Found banner
-      // (RunFacts.restartKept, RunFacts.foundFrom; src/ui/kept-notice.ts; SCREENS-run.md l.1100).
-      ui.restartKept = banked;
-      ui.foundFrom = keptEndsAt();
+      // (RunFacts.restartKept, RunFacts.foundFrom; src/ui/kept-notice.ts; SCREENS-run.md l.1100). Where nothing
+      // was kept there is no notice and the Found banner counts from the level's start (the lead's ruling of
+      // Dec 9, 2026, 8:56 AM MT: `keptWorthSaying`).
+      if (keptWorthSaying(banked)) {
+        ui.restartKept = banked;
+        ui.foundFrom = keptEndsAt();
+      }
       keepRide();
     } else if (route === 'leave') leaveRun();
   }

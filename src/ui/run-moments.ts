@@ -115,7 +115,7 @@ export interface RunFacts {
    * game-plan/SCREENS-run.md l.1100; game-plan/GAME-PLAN-exact-rules.md l.114, "show retained amount briefly"):
    * the gold the rules banked for the ride the Restart ended (their event `runEnded { bankedGold }`), kept by
    * the app for the passing notice of the new ride (src/ui/kept-notice.ts). Null or absent: the ride began
-   * otherwise, and no notice stands.
+   * otherwise or the Restart kept nothing (the lead's ruling of Dec 9, 2026, 8:56 AM MT), and no notice stands.
    */
   restartKept?: number | null;
   /**
