@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 5:56 PM MT, Dec 8: OWED rev 192 in the making
+
+- STATED (the lead's mail of 5:52 PM MT): rev 191 0219b4ae is read; it does not go into T60 and comes with the first cut of the round after; my five picks of it stand; thing 113, eleven items, with one new row asked of me (the page names its build by the sum of `config/showcase.json`; owner the lead, wait the lead, not for this round, not marked for the first ten minutes).
+- STATED (the third screens' helper's low mail of 5:40 PM MT): one line of the nine of O2132, the Codex's head across on the sideways phone, needs no cure by his reading.
+- MEASURED by `git ls-remote` at 5:53 PM MT, no fetch: main c367cc51 still; `trial/t60f` 5e30cdf8; my branch rev 191 0219b4ae.
+- IN THE MAKING: rev 192, one commit over rev 191, laying both mails. MEASURED by the list's script on the store not yet pushed: 1,117 open rows of 2,148 ids; 2 new (O2147, O2148), 0 closed, 1 under another wait (O2146, UNKNOWN to the lead); the cut holds 246 rows as in rev 191. Not pushed, not handed in.
+- Free disk 1,240 MB at 5:55 PM MT (MEASURED by `df`). NOT RUN: the whole npm test, tsc, the build.
+
 ## 5:42 PM MT, Dec 8: OWED rev 191 handed in
 
 - HAND-IN: rev 191 is 0219b4ae582c4d2cd33e9414400fedd01d5c20cc on `agent/phase2-map`, written 5:33 PM MT, pushed 5:41 PM MT, mailed to the lead at 5:41 PM MT (each a clock read). MEASURED by `git rev-list --parents` and `git diff --name-only`: one parent, rev 190 de9ccf64d3015fb9786754e5c405842328de1db4; one path, `work/OWED.md`. `src/data/MANIFEST.json` does not move; no stored ride moves.
