@@ -71,6 +71,10 @@
 // places new, both of tests/lands/la6/: the expected fails D1 (the giants of the land tell no Cinder Fall) and
 // D2 (level 4 meets its two new roles in the roster's order). The owner of the cure takes each row out in the
 // sha of the cure.
+// ADDED (Dec 9, 2026, the Land 7 team, core_math_builder, with its piece 2 on agent/land-7; the lead's rule R47
+// of 3:41 PM MT: a difference of a land is an expected fail with its row here, the owner the owner of the cure):
+// 1 place new, the fails EXPECTED FAIL D1 of tests/lands/la7/first-meetings.test.ts (the order of level 4's two
+// lessons). The enemies builder takes the mark and this row out in the sha of the cure.
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
@@ -91,6 +95,7 @@ export const KEPT = [
   { file: 'tests/lands/la3/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D3 (game-plan/ENEMIES-behaviours.md l.703, l.709, l.646; the cure is enemies_builder\'s, the director): level %i (\\"%s\\"): the director\'s lessons are the cell\'s, in the cell\'s order', owner: 'enemies_builder', lifts: 'the enemies builder\'s cure of the order of a level\'s two lessons (src/sim/director/plan-of-level.ts, lessonRoles; game-plan/ENEMIES-behaviours.md l.703, l.709): Land 3\'s difference D3, work/reports/land-3.md; the keeper\'s row of it (mailed to /root/phase1_mapper Dec 9, 2026; its number is not in OWED rev 219, the newest pushed)' },
   { file: 'tests/lands/la3/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D3 (game-plan/ENEMIES-behaviours.md l.703, l.709, l.646; the cure is enemies_builder\'s, the director): level %i (\\"%s\\") in the real loop: the first role of the cell arrives before the second', owner: 'enemies_builder', lifts: 'the enemies builder\'s cure of the order of a level\'s two lessons (src/sim/director/plan-of-level.ts, lessonRoles; game-plan/ENEMIES-behaviours.md l.703, l.709): Land 3\'s difference D3, work/reports/land-3.md; the keeper\'s row of it (mailed to /root/phase1_mapper Dec 9, 2026; its number is not in OWED rev 219, the newest pushed)' },
   { file: 'tests/lands/la6/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D2 (game-plan/ENEMIES-behaviours.md l.703, l.711, l.646; the cure is enemies_builder\'s, the director): ${holds}', owner: 'enemies_builder', lifts: 'O2359 (work/OWED.md): level 4 of a land meets its two new roles in the order of the plan\'s cell' },
+  { file: 'tests/lands/la7/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D1 (game-plan/ENEMIES-behaviours.md l.703, l.713, l.646; the cure is enemies_builder\\\'s, the director): on every level of the table the lessons come in the cell\\\'s order', owner: 'enemies_builder', lifts: 'O2359, the keeper\'s row of the order of a level\'s two lessons (the Land 7 team\'s ROW A; the number is the keeper\'s word of Dec 9, 2026, 3:48 PM MT): the cure of src/sim/director/plan-of-level.ts, lessonRoles; the same difference as Land 2\'s D2' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },
