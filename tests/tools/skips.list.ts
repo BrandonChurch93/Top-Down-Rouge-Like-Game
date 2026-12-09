@@ -71,6 +71,10 @@
 // ADDED (Dec 9, 2026, the Land 5 team, the lead's R47): 1 place new, D4 of tests/lands/la5, the spike cluster
 // of Ice-Spike Box-In that says no `what` (tests/lands/la5/spike-cluster-what); the cure is that team's own.
 //
+// LIFTED (Dec 9, 2026, the Land 5 team, with the cure of D3 in src/sim/boss/lords/sovereign.ts over the boss
+// builder's head of round B; the keeper's row O2260, its half of Land 5): the fails of
+// tests/lands/la5/low-diamonds-chevrons is gone, and its row is out. No place of tests/lands/la5 is left here.
+//
 // LIFTED (Dec 9, 2026, the Land 5 team, with the cure of D4 in src/sim/boss/bombardier-la5.ts over the boss
 // builder's head of round B): the fails of tests/lands/la5/spike-cluster-what is gone, and its row is out.
 //
@@ -219,5 +223,4 @@ export const KEPT = [
   { file: 'tests/world/rider/double-turn.test.ts', how: 'ctx.skip', name: 'if (given(step(model, state)) === undefined) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if ((item.flags & bit) === 0) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if (item.endAt === undefined) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
-  { file: 'tests/lands/la5/low-diamonds-chevrons.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D3 (game-plan/ENEMIES-lords.md l.420; the cure is the Land 5 team\\\'s, lords_builder): each of the two cuts of the tell carries the mark of the kind chevrons', owner: 'lords_builder', lifts: 'O2260' },
 ];

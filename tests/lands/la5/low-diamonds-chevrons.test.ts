@@ -8,17 +8,16 @@
 // own card words chevrons: ENEMIES-lords.md l.142 (W1 Antler Rush) and l.420 (F4 Low Diamonds) YES, owner
 // of the word the lords builder, each waits on its lands turn". Land 5's turn is this piece.
 //
-// The build: the two cuts of F4 are laid with no mark of their own, so they print as a plain lane.
+// The build as it stood (held red at b9dffb18): the two cuts of F4 were laid with the word 'lane', so they
+// printed as a plain lane.
 // THE CURE IS THE LAND 5 TEAM'S OWN (src/sim/boss/lords/sovereign.ts), with one line of the contract's
 // builder: the writers of 'chevrons' named in src/sim/contract/types.ts gain that file.
 //
-// CARRIED AS AN EXPECTED FAIL (the lead's rule R47 by his mail ld5a of Dec 9, 2026, 3:42 PM MT: "a land head
-// rides a round only green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan
-// lines; whose cure it is): what it holds ...; each place has its row in tests/tools/skips.list.ts in the
-// same sha ... The owner of the cure takes mark and row out in the sha of the cure"). It fails for its own
-// reason: it asserts what the plan asks. TO LIFT IT: write `it` for `it.fails`, take EXPECTED FAIL and its
-// brackets out of the name, and take its row out of the kept list; once the cure holds, vitest reds the
-// expected fail until that is done.
+// CURED (Dec 9, 2026, the Land 5 team, over the boss builder's head named for round B, fac5da5b, merged under
+// its line by the lead's ld5b): the two cuts are laid with the word 'chevrons' (src/sim/boss/lords/
+// sovereign.ts, lowDiamonds). The clause below is a plain test again and its row is out of the kept list
+// (the lead's R47). The line of the contract that names the word's writers is the contract's builder's to
+// grow by that file (asked of him in one line).
 //
 // The fight is the lords' own fixture (tests/sim/boss/lords/helpers.ts), as the card's own tests lay it
 // (tests/sim/boss/lords/sovereign-cards.test.ts, "F4 Low Diamonds"). No number of the game is typed.
@@ -33,7 +32,7 @@ const CARD = 'Low Diamonds';
 const WORD = 'chevrons';
 
 describe('Land 5: F4 Low Diamonds prints chevrons (ENEMIES-lords.md l.420; the keeper\'s row O2260)', () => {
-  it.fails('EXPECTED FAIL D3 (game-plan/ENEMIES-lords.md l.420; the cure is the Land 5 team\'s, lords_builder): each of the two cuts of the tell carries the mark of the kind chevrons', () => {
+  it('each of the two cuts of the tell carries the mark of the kind chevrons', () => {
     const f = lordFixture({ land: LAND, rider: false });
     enter(f);
     toTell(f, 'F4', () => rideTo(f, f.state.boss!.ring!));
