@@ -331,10 +331,15 @@ describe('the view\'s turns of the wash\'s gate (R28)', () => {
    */
   function drawn(scene: InstanceType<ViewModule['LevelView']>, px: Pixels, r: ReturnType<typeof renderer>): { open: boolean; depth: number; laid: boolean }[] {
     const out: { open: boolean; depth: number; laid: boolean }[] = [];
-    for (const c of (scene.root.children[0] as Container).children as Container[]) {
+    const kids = (scene.root.children[0] as Container).children as Container[];
+    // As asked: what the dim lays about its bit in the picture's own layer is no part of the list either (row
+    // O2162, the clause widened: the line of a weapon's stand-in is laid twice in a picture that holds a mark).
+    const asked = new Set(asAsked(kids));
+    for (const c of kids) {
       // The ground cap's own turns and its picture (ground-cap.ts) are no parts of the list and no turns of the gate.
       if (!c.visible || ofTheCap(c)) continue;
       if (c.label === WASH_TURN) (c as unknown as { render(renderer: unknown): void }).render(r.it);
+      else if (!asked.has(c)) continue;
       // The ground looks' layer (view.ts, GROUND_LAYER; R70) is no part: its parts are drawn in its place.
       // As asked: what the dim lays about its bit there is no part of the list (row O2162; run.ts, asAsked).
       else if (c.label === viewModule.GROUND_LAYER) for (const g of asAsked(c.children as Container[])) { if (g.visible) out.push({ open: px.testsOn > 0, depth: px.rangeNow[0]!, laid: px.fragment(0) }); }
@@ -577,8 +582,12 @@ describe('the view\'s turns of the wash\'s gate (R28)', () => {
           let k = -1;
           let before: { wash: boolean; item: number } | undefined;
           let turned = false;
+          // As asked: what the dim lays about its bit is no part of the list (run.ts, asAsked); a turn of the
+          // gate there is a turn still.
+          const asked = new Set(asAsked(kids));
           for (const c of kids) {
             if (c.label === WASH_TURN) { turned = true; continue; }
+            if (!asked.has(c)) continue;
             // The ground looks' layer holds no wash of a patch here: its parts are passed by, one for one.
             const n = c.label === viewModule.GROUND_LAYER ? (c.children as Container[]).filter((g) => g.visible).length : 1;
             for (let j = 0; j < n; j++) {

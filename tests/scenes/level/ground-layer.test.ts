@@ -153,11 +153,16 @@ describe('the ground looks as one layer at the most opacity of a ground effect (
       expect(MOST * alone).toBeLessThan(alone - SLACK);
     }
     // The counts of the dev page hold the layer's parts with the picture's own, and what the dim lays in the
-    // layer about its bit: its turns, the marks for the bit, the stand-ins' second laying (row O2162).
+    // layer about its bit: its turns, the marks for the bit, the stand-ins' second laying (row O2162); and
+    // what it lays so in the picture's own layer, for the lines of the weapons' stand-ins (the clause widened).
     const want = expected(dev.state, dev.events, 0);
     const layer = layersOf(scene)[0]!;
-    const dims = (layer.children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN && !ofTheCap(c)).length - shown(layer).length;
-    expect(dims).toBeGreaterThan(want.ground.length);
+    const all = (box: Container): number => (box.children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN && c.label !== viewModule.GROUND_LAYER && !ofTheCap(c)).length;
+    const inLayer = all(layer) - shown(layer).length;
+    expect(inLayer).toBeGreaterThan(want.ground.length);
+    const inOwn = all(boxOf(scene)) - shown(boxOf(scene)).length;
+    expect(inOwn).toBeGreaterThan(0);
+    const dims = inLayer + inOwn;
     expect(scene.counts().parts).toBe(want.before.length + want.ground.length + want.after.length + dims);
     scene.destroy();
   });
