@@ -1179,7 +1179,7 @@ const LID_PART: ShowPart = 'lid';
 /**
  * WHERE THE SHOW'S PAINT LIES (src/ui/chest-show-look.ts `CHEST_SHOW_DEPTHS`; the composer tells each depth's
  * place and box, src/ui/compose.ts `Depth`): the chest's own piece; a mark straight over it, under the heading
- * and the items (where the file holds no chest: under the first item); each item by the chest's place it
+ * and the items (where the file holds no chest: where a chest would lie, under the heading); each item by the chest's place it
  * stands for, with all it holds; the gold counter, and its coin; a mark straight over the counter, under Skip
  * and the lesson's plate, so no light lies on a button's words. `stand` and `cards` are in the rewards' order.
  */
@@ -1200,8 +1200,18 @@ function layShowDepths(elements: LayoutElement[], chest: LayoutElement | null, s
     chest.depth = D.chest;
     elements.splice(elements.indexOf(chest) + 1, 0, mark(D.under));
   } else {
+    // NO CHEST IS DRAWN FROM THIS FILE (the lead's ruling of Dec 9, 2026, 7:28 AM MT: "where a peak holds no
+    // chest, the light of the chest does not lie over the head; the banner, its seal and its word read as at
+    // Text 100"). PICK (his: "whether no light is drawn there or a light is kept under the head behind the
+    // cards is yours to pick"): THE LIGHT IS KEPT, and its mark stands where every file that holds a chest lays
+    // its chest: under the whole of the chest's own page, which is what the file lays over the layer that dims
+    // the run and is not pinned (the head first, then the items). A file with no such layer keeps the mark
+    // under its first item.
+    const dim = elements.findIndex((el) => el.dim !== undefined && el.dim !== false);
+    const page = dim < 0 ? -1 : elements.findIndex((el, i) => i > dim && el.pin === undefined && el.hidden !== true);
     const first = items.map(top).filter((i) => i >= 0).sort((a, b) => a - b)[0];
-    elements.splice(first ?? Math.max(0, elements.findIndex((el) => el.depth === D.mid)), 0, mark(D.under));
+    const under = [page, first ?? -1].filter((i) => i >= 0).sort((a, b) => a - b)[0];
+    elements.splice(under ?? Math.max(0, elements.findIndex((el) => el.depth === D.mid)), 0, mark(D.under));
   }
 }
 
