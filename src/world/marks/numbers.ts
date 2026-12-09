@@ -1537,3 +1537,64 @@ export function diveDescentTicks(): number {
   }
   return diveDescent;
 }
+
+// THE TICKS OF A SHOCKWAVE RING, WAY A (shock.ts; paint.ts, ticksOf). MARKS 194.
+// THE PLAN: game-plan/ENEMIES-bosses.md l.280, card B3 Quake Stomp of the Siege-Breaker Ogre, the boss of the
+// look sample's level ("Shockwave ring (FX6-8, way A, LR217) drawn as its full path: the band from 1 L out to
+// the ring wall ... with one gap 70 degrees wide ... Short ticks run outward along the band"; LR217, a
+// PROPOSAL: "`ticks` is way A (FX6-2, FX6-6, FX6-8) ... B3 Quake Stomp is FX6-8"); game-plan/
+// ENEMIES-behaviours.md l.46 ("Way A moves small indicators ... Both keep the full danger footprint visible
+// and fixed from the start"), l.52 ("Boss or lord Shockwave ring | A/B: tick or radial fill, FX6-8/9, as the
+// fight card specifies | The preview shows which way the damaging band will travel and when it will start.
+// The fixed footprint includes the entire path and leaves any safe wedge unfilled"); game-plan/
+// GAME-PLAN-settings.md l.136 (the fixture: "a shockwave's ticks or radial fill ... A glyph's own size (a
+// chevron's arms, a tick's length) and every line weight are not scaled"), l.137 ("Every pale line is
+// `Bright interior motion` at full strength, with the dark surround ... All of it lies inside the two edge
+// lines"), l.103 (Reduce Motion). The fixture: research/round6/tools/mark_paint.py l.300 to l.305 (on the
+// band of 1 to 6 L with its gap of 70 degrees, "for a in range(317, 591, 24)": a tick every 24 degrees, the
+// first 12 degrees inside the band's side, each a short line along the radius on ONE circle that grows).
+// THE APPROVED PICTURES (references/approved/APPROVED.tsv l.104 to l.106, FX6-8_m1 to m3, "Danger mark, boss
+// shockwave way A"): a filled round about the Ogre with a pale ARROWHEAD at each of two places of its rim and
+// the rim open at two; no hole about the Ogre and no gap of 70 degrees. They are older than the card's band
+// and gap (LR29, LR471 (6)) and show neither.
+// PICK 78 (mine by Rule 24 (1), a look inside my files; MINE UNTIL RULED and NOTHING IS WIRED: no builder
+//   writes the word, and it is no word of the contract's list, src/sim/contract/types.ts, DANGER_MARK_KINDS,
+//   whose PICK of T53 says "No word is added for the dress of a tell (the plan's FX6-8 ...)". Until a maker
+//   writes it the Quake's tell wears way B's radial fill, as today):
+//   `word`: the word of an item's `mark` that asks the ticks in the TELL of a ring: a round mark (whole or
+//     with a hole), a ring with a gap, an arc of a ring. LR217's own word of the way. In the strike, on a
+//     lane, on a cone (no hole and no wider than a half turn) and on a ring too small for the run: what the
+//     mark wears without the word.
+//   WHERE THE FOOTPRINT IS FROM: the card (the band, the hole, the gap), fixed and whole from the first step,
+//     with its wash and its two edge lines unbroken: the gap is the way out (l.280), and a break in the rim,
+//     as the pictures have two, would read as a second one.
+//   THE TICK: the pictures' arrowhead and not the fixture's line, at the size the lead ruled for the game's
+//     tick on the Flier's Dive (DIVE.headLongL, DIVE.headAcrossL; his rulings of Dec 9, 2026, 8:42 AM MT),
+//     in the same round dark surround, pointing OUTWARD, the way the band will travel. Why: an arrowhead says
+//     the way in a still too (Reduce Motion stands it at three steps; a short line on a circle says no way),
+//     it is the glyph Brandon approved for this mark, and the game then has ONE tick.
+//   `stepDeg`: the fixture's 24 degrees between two ticks. On a ring with a gap or an arc: as many as the
+//     band's angle holds (never fewer than one), the row CENTRED in it (the fixture's stands 12 degrees from
+//     the one side and 14 from the other: 13 and 13 here), so none stands in the gap. On a whole ring: evenly
+//     round, one at 12 o'clock.
+//   THE RUN (as PICK 59 has a lane's chevrons; the fixture's is a sheet's three stages, "f = .10 + .80 * t"):
+//     the ticks' circle grows evenly with the tell from where they first stand whole (clear of the hole's two
+//     edge lines, of one another and of the band's two sides) to where each point's surround touches the
+//     CARD's own edge at release, the last ground the band hurts: "when it will start" (l.52), and all of it
+//     inside the two edge lines at every share (l.137). NOT to the painted rim, the outset beyond the card's
+//     edge: the Quake's band runs "out to the ring wall" (l.280), its painted rim lies under the wall's
+//     palisade, and a tick run to it was hidden before the tell ended (MEASURED on the sheet's first stills,
+//     Dec 9, 2026, 2:28 PM MT, land 1, both windows).
+//   `leastRunHeads`: a ring wears them only where that run is at least so many of a tick's own length.
+//   REDUCE MOTION (l.103): the circle stands at the chevrons' three steps of the run (chevronStep) and at its
+//     end at release.
+//   NOT BUILT: a tick that runs INWARD (the lords' five cards of this class, game-plan/ENEMIES-lords.md l.228,
+//     l.261, l.439, l.450, l.495), and a second word for it.
+// To undo: this block, shock.ts, and the lines of paint.ts that name `ticks`.
+export const SHOCK_TICKS = {
+  word: 'ticks',
+  stepDeg: 24,
+  headLongL: DIVE.headLongL,
+  headAcrossL: DIVE.headAcrossL,
+  leastRunHeads: 1,
+} as const;
