@@ -17,7 +17,7 @@ import { bind, screens } from '../../../src/ui/binders/evolve_fuse_choice';
 import { CHANGE_LIGHT, LIGHT, layLights, lightBehind } from '../../../src/ui/change-light';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { READS_FILES_MS, RIDES_LOOP_MS } from '../fit/patience';
-import { WINDOWS, boundBy, everyFile, inWindow, momentsOf } from './screens3_helpers';
+import { WINDOWS, boundBy, everyFile, familyOf, fileOf, inWindow, momentsOf } from './screens3_helpers';
 
 const SCREEN = screens[0];
 const FIRST = 1;
@@ -174,6 +174,23 @@ describe('the light behind the new weapon on the choice of a change', () => {
           }
           seen += 1;
         }
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, RIDES_LOOP_MS);
+
+  it('IN THE FOUR WINDOWS EVERY PICTURE A CARD SHOWS IS DRAWN: the new weapon\'s own file, whole in its box, in every window as often as the bound file\'s cards show a picture (a cut counted in the planning\'s picture, which the site does not hold, would leave a bare plate)', () => {
+    const state = atChoice();
+    let seen = 0;
+    for (const window of WINDOWS) {
+      for (const moment of momentsOf(SCREEN)) {
+        const page = inWindow(bind, SCREEN, moment, window, state);
+        if (page === null) continue;
+        const shown = cardsOf(boundBy(bind, SCREEN, fileOf(SCREEN, moment, familyOf(window)), state)).flatMap((card) => pictures(card));
+        const drawn = page.items.filter((item) => item.kind !== 'text' && item.art !== undefined && RECIPES.some((r) => item.art!.address.includes(`/${r.into}.`)));
+        expect(drawn.length, `${window} ${moment}: pictures drawn of ${shown.length} on show`).toBe(shown.length);
+        for (const { picture } of shown) expect(picture.crop, `${window} ${moment}: ${picture.name} is not cut`).toBeUndefined();
+        seen += shown.length;
       }
     }
     expect(seen).toBeGreaterThan(0);
