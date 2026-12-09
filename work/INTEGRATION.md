@@ -2462,3 +2462,44 @@ The boss tests ride `tests/sim/boss/helpers.ts` `bossFixture`: the contract's st
 - IN A LIST (MEASURED, dk-pair, alone, niced, 1:42:42 to 1:42:59 PM MT, exit 0): 112 files, 851 tests: `tests/sim/contract` whole, `tests/tools/picks.test.ts`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`.
 - NO CODE OF THE RULES AND NO HASH MOVES: a type's optional field and a comment.
 - NOT HELD: that the scene writes it as the sentence says; what a painter draws by it.
+
+### What a body that pays nothing leaves at a field clearing (row O2307; `tests/sim/integration/hounds-cleared-ride.test.ts`, `summons-cleared-ride.test.ts`, `children-cleared-ride.test.ts`; the lead's ruling of Dec 9, 2026, 12:24 PM MT)
+
+- THE PLAN: `game-plan/ENEMIES-elites.md` l.69 (a Houndmaster's hounds), `game-plan/ENEMIES-behaviours.md` l.369 with `game-plan/BALANCE-build.md` l.126 and l.130 (a Summoner's raised bodies), `game-plan/ENEMIES-behaviours.md` l.343 and l.59 (Small Children); `game-plan/ENEMIES-bosses.md` l.67, the clearing in a boss's warning. THE LEAD'S RULING: a body that pays nothing at its own end leaves nothing at a field clearing.
+- THE FINDING, MINE, BY A FAILING TEST FIRST IN EACH OF THREE DOORS (MEASURED, dk-pair on `c24d3336`, each file alone, niced, 12:23:56 to 12:28:43 PM MT Dec 9, each exit 1): hounds 3 of 12 failing (LA1.2, both bed seeds: 2 of 5 and 1 of 3 cleared hounds left a gem, one a coin beside it); summons 3 of 10 (LA6.6: 27 of 27 a gem, 1 a coin; LA8.6: 18 of 18); children 2 of 10 (LA2.3: 5 of 5; LA3.3: 3 of 3). Where (STATED, read): the clearing line of `src/sim/enemies/index.ts` handed every body but a part to `field.drop` and did not ask its own `paysNothing`.
+- THE CURE, THE ENEMIES' BUILDER'S (the lead's en8), under this head by a merge of his `d4f13ee6`: his `e1a0654e`, one question more at that line.
+- THE TESTS: each rides a level's real loop on the bed with the kiter (`EveryTickRider`) to halfway between the first fight and the second, and holds by TWO WATCHES that no such body left a gem, a coin or a chest: (a) what `state.field` gained at the place of the body's Departure on the Departure's own step; (b) a listener laid over `Modules.field.drop`, which calls the real function and counts what the field gained at each call for such a body. A clause of each file first holds that the ride HAS such bodies alive at the warning and that the clearing took them on the screen, so no clause passes on an empty field.
+- My reading, where the plan gives no word: a Small Child is told in a test as a body with a parent, no part of a boss, whose parent stood before with the same body word and is gone. To undo: read the roster's own word for a child where a later rev lays one.
+- GREEN OVER THE CURE (MEASURED, dk-pair on the merge, the three files and the coin's file in one run, niced, alone, 2:17:25 to 2:21:46 PM MT Dec 9, exit 0): 4 files, 38 of 38.
+- RED BY A THROWAWAY (MEASURED, 2:22:56 to 2:27:06 PM MT, exit 1; the question taken out of the clearing line and the coin's line of the birth taken out, both restored at once): 10 failed of 38: children 2, hounds 3, summons 3, the coin's file 2.
+- THE FIRST WATCH WAS WRONG AND IS SAID: my first probe compared a gem's place with the body's place of the step before and saw none; the Departure's own place and the listener are the right watches.
+- NOT HELD: an elite's summons at a clearing; a lord's clearing; "by the arena boundary"; LA2.4 to LA2.10, LA4.4 and LA7.5 hold no raised body alive at a first warning with this rider and these seeds.
+
+### A summoned body shows no coin (row O2270; `tests/sim/integration/summon-coin-ride.test.ts`; my finding of Dec 9, 2026, the lead's order en1 to the enemies' builder)
+
+- THE PLAN: `game-plan/ENEMIES-behaviours.md` l.369; `game-plan/BALANCE-build.md` l.130. THE FINDING: on the real loop a summoned body kept `carriesGold` and so showed a coin it never paid.
+- THE CURE, THE ENEMIES' BUILDER'S, under this head by the same merge: his `57deb8fa`, the flag cleared after the birth, the birth's draw on the coins' stream left as it was.
+- THE TEST: the level where the plain Summoner is first met, the bed's seeds and its fighter, the level's whole length: summoned bodies arrived, bodies of the waves that carry a coin too, and no summoned body carries one. GREEN and RED BY A THROWAWAY: in the two runs of the section above (6 of 6; 2 failed of 6).
+- NOT HELD: the field's marks of a carrier of food or of a tactical item on a summoned body; an elite's summons.
+
+### The half second of a held elite's return (row O1940, waiting on O2306; one clause more in `tests/sim/integration/houndmaster-withdrawal-ride.test.ts`; the lead's ruling of Dec 9, 2026, 8:58 AM MT)
+
+- THE PLAN: `game-plan/ENEMIES-elites.md` l.69, "Returns 0.50 s after a middle boss" (`elite_return_gap_s`). THE FINDING, MINE (the probe of 8:19 to 8:22 AM MT, LA1.6, seed 20261203): he was born one step after the fight was over.
+- THE CURE, THE ENEMIES' BUILDER'S, under this head by the same merge: his `3ad9e850` (`src/sim/director/index.ts`, resume).
+- THE CLAUSE: he is born the return's gap, in steps by the setting, after the step the fight is over on (the first step the watcher sees no fight). GREEN (MEASURED, dk-pair, alone, niced, 2:27:32 to 2:28:36 PM MT, exit 0): 20 of 20. RED BY A THROWAWAY (MEASURED, 2:28:51 to 2:29:56 PM MT, exit 1; the gap taken out of resume, restored at once): 1 failed of 20, this clause.
+- NOT HELD: the order and the gap of two elites held at once (the director's own test holds it on a fixture).
+
+### The kiter's sweep of the middle levels (row O1991; throwaway rides, no file in the tree)
+
+- WHAT WAS RIDDEN (MEASURED by a probe on `c24d3336`, dk-pair, niced, alone, Dec 9, 2026; STATED until a test holds it): the bed's guards with the kiter (`EveryTickRider`) to 40 s past the first fight. First seed: levels 1 and 10 of lands 2 to 8 and five more (14 rides, before 12:22 PM MT); levels 2 to 9 of lands 2 to 8 (56 rides, 12:30:50 to 1:05:16 PM MT). Second seed: levels 2 to 9 of lands 2 to 8 (56 rides, 1:05:48 to 1:40:14 PM MT). Faults of the bed's guards: 0 in all 126 rides.
+- NOT HELD: past 40 s after the first fight; land 1's middle levels beyond the files that ride them.
+
+### The words on `BossFight.openIds` and on the maker of `dive` set right (the lead's ct25 of Dec 9, 2026, 12:29 PM MT, and his ct28 of 12:37 PM MT; comments alone)
+
+- `BossFight.openIds` (`src/sim/contract/types.ts`; `src/sim/contract/README.md`): written by the boss module since the boss builder's `29f34c81` (`src/sim/boss/index.ts`, tellOpen; held for the rules round and NOT under this head: these words land with or after it). THE BOSS BUILDER'S PICK, WITH THE LEAD'S YES: the list names every second body on which a hit takes the bonus of an opening, whichever opened it: its own stagger, or the loop's opening with the first (the Hammer Warden). The plan names the struck warden alone (`game-plan/boss-cards/LA6-ashen-citadel.md` l.81, l.82). The first body is never in it. The contract's words said "in their own stagger" and "written by no module yet"; both now say what is so.
+- `dive`: the line of who writes it was written by the enemies' builder by the lead's lend (his `63039533`; `kind: 'dive'` in `src/sim/enemies/flier.ts`, startDive); the two older phrases above it ("its maker will be", "no maker writes it yet") now say what is so. Lent to him in the same way, by my yes of 2:01 PM MT: the one line of who writes `patch`, when his lands' files stand.
+- NO CODE AND NO HASH MOVES by these words; the number of lines of `types.ts` stands (2,398).
+
+### Rule 24 (the lead, Dec 9, 2026, 1:08 PM MT): where my record is
+
+- My reading: this journal stays my record; `work/reports/contract_builder.md` points here and lists the picks made under the rule, each with its reason.

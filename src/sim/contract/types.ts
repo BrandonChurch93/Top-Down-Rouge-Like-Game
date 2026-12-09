@@ -1258,10 +1258,10 @@ export type HazardShape = AnyShape | HoledShape;
  *    the way of the tell and nothing of how the ring lands. Its maker writes it on the ring of a Dive, and
  *    on each of the two rings of an Echo Dive (l.452, "Each has turning ticks around its own fixed rim"). A
  *    Landing ring of way B keeps the word it has (l.51). The word is a family of its own (markFamilyOf of
- *    marks.ts), as 'fuse' is; its maker will be startDive of src/sim/enemies/flier.ts.
+ *    marks.ts), as 'fuse' is; its maker is startDive of src/sim/enemies/flier.ts.
  * PICK (the order names the word and no place in the list): right behind 'ring.front', the ring's kin
  * together; 'chevrons' stays the list's last word, where tests of two owners read it. To undo: take the
- * word out; no maker writes it yet.
+ * word out, and its maker's line with it.
  * WRITER of 'dive': `kind: 'dive'` in src/sim/enemies/flier.ts.
  */
 export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'sweep.beam', 'sweep.head', 'sweep.against.head', 'cone.front', 'lane', 'ring', 'ring.front', 'dive', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
@@ -2172,13 +2172,13 @@ export interface BossFight {
    */
   enemyIds?: number[];
   /**
-   * The bodies of the fight that stand open in their own stagger, each by its Enemy id, in id order (the
-   * lead's yes of Dec 4, 2026, 1:29 AM MT; game-plan/boss-cards/LA6-ashen-citadel.md l.82, "earn a 1.5 s open
-   * punish window on the stunned warden"; l.240, "stuns the struck warden open", `warden.crossfire_open_s`;
-   * ENEMIES-bosses.md l.98, the twins' one bar). Written by the boss module while such a body stands open
-   * and taken away when none does: absent = none, never an empty list. `open` stays the loop's opening and
-   * the body of `enemyId`; this list is the bodies open BESIDE it, and a body may stand in it while `open`
-   * is false. The scene flags each body in it as it flags `enemyId` while `open` is true.
+   * The second bodies of the fight on which a hit takes an opening's bonus, each by its Enemy id, in id
+   * order: every body of the one bar but the first that stands open, WHICHEVER OPENED IT, its own stagger or
+   * the loop's opening with the first (the boss builder's pick, the lead's yes of Dec 9, 2026, 12:29 PM MT;
+   * game-plan/boss-cards/LA6-ashen-citadel.md l.81 and l.82 name the struck warden alone; l.240,
+   * `warden.crossfire_open_s`; ENEMIES-bosses.md l.98, the one bar). Written by the boss module (tellOpen)
+   * at the tick's end: absent = none, never an empty list. `open` stays the loop's opening and the body of
+   * `enemyId`, which is never in this list. The scene flags each body in it as it flags `enemyId` in `open`.
    */
   openIds?: number[];
   /**
