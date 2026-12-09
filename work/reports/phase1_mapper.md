@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 12:55 AM MT, Dec 9: OWED rev 201 in the making; nothing handed in since the cut
+
+- NOT A HAND-IN. Rev 201 is a plain rev over the cut af0a5b77 (which holds rev 200 f58a6c6b); it is not committed and not pushed at this writing.
+- KEPT AS FILES, to be laid in it (each STATED by its writer): the lead's things 136 (12:32 AM MT), 137 (12:38 AM MT) and 138 (12:53 AM MT), Dec 9; the contract's builder's mail of 12:30 AM MT, the third screens' helper's of 12:35 AM MT and the capture's builder's of 12:36 AM MT.
+- MEASURED by the script of the rev on the first two things alone, before thing 138 came: 1,092 open of 2,199; no row closed, two moved from nothing to the lead (O2185, O2189); the marks of the first ten minutes would stand on 43 rows (two new, at a Restart of a first ride). These counts are NOT those of the rev that will be handed in: thing 138 names more rows and takes one of mine away (the pill of the Chest), and the script is run anew.
+- MEASURED on main 988badfc for thing 138 (by reading the files in my tree, which are main's): `pipeline/words-unread.read.tsv` holds no line with `restart_kept`, so the notice after a Restart is a new row and not one of the list of 35 words.
+- NOT RUN: the whole npm test, tsc, the build; my own list is run on the rev's own commit when it stands. Free disk 1,338 MB at 12:52 AM MT (MEASURED by `df -m`).
+
 ## 12:30 AM MT, Dec 9: the seventeenth cut of LAND1 handed in, over OWED rev 200
 
 - HAND-IN (mailed to the lead at 12:30 AM MT, Dec 9): the cut is af0a5b77af28afdcffcdfd474a7e8deddbb47eed on `agent/phase2-map`, pushed 12:30 AM MT: one commit over rev 200 f58a6c6b, `work/LAND1.md` alone, 29 lines added (MEASURED by `git show --stat`); the head differs from main 988badfc in `work/LAND1.md` and `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` not moved; no stored ride recorded or moved.
