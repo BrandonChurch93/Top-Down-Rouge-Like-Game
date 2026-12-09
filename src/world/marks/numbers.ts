@@ -1598,3 +1598,80 @@ export const SHOCK_TICKS = {
   headAcrossL: DIVE.headAcrossL,
   leastRunHeads: 1,
 } as const;
+
+// THE FISSURE'S CRACK AND ITS PALE HEAD (fissure.ts; row A3 of my count of lands 2 to 8, the keeper's O2238).
+// THE PLAN: game-plan/ENEMIES-behaviours.md l.467 (Erupt, Burrower): "Tell: Fissure strip, 0.95 s. An
+// outward-travelling bright fault runs along its long axis from the seam inside a fixed rectangular
+// footprint"; l.54: "lengthwise sweep for Fissure ... Fissure runs along the fixed 1.90 x 0.65 L strip with a
+// separate pale head"; game-plan/GAME-PLAN-settings.md l.134: "Art that stands for the danger itself (a
+// pool's liquid, a fissure's cracks, fire) fills the painted footprint"; l.136: "The fixtures are those of
+// `research/round6/tools/mark_paint.py` ... a Fissure's crack and pale head ... Where the front is along its
+// way is the same share of the painted footprint's length ... as the fixture's is of the card's; an angle is
+// not changed. What the fixture keeps at a set distance from the shape's edge keeps that distance, in L,
+// from the painted outline. A glyph's own size ... and every line weight are not scaled"; l.137: "a
+// Fissure's crack and a patch's stripes are `Core stroke` at 0.82 strength. Every pale line is `Bright
+// interior motion` at full strength, with the dark surround ... All of it lies inside the two edge lines";
+// l.103 (Reduce Motion): "a steady positional step at 0%, 50% and 90% of the authored tell".
+// THE FIXTURE (mark_paint.py, FX8-3, on a card of 1.90 x 0.65 L about its middle, x along and y down the
+// screen): a crack through seven places, 3 px wide (the pale line's own width), that does not move; a pale
+// slash from (shift - .05, .09) to (shift + .04, -.10), "shift = -.83 + 1.65 * f", "f = .10 + .80 * t".
+// NO APPROVED PICTURE shows a Fissure (references/approved/keys.json ends at FX7-2). The working picture of
+// round 5 (references/drafts/round-5, FX8-3) shows a PALE crack that grows from the seam; the settings' line
+// names the fixture of round 6, whose crack is whole from the first frame and whose head alone travels.
+// PICK 81 (mine by Rule 24 (1), a look inside my files and a gap of the plan inside them; a WORKING PICTURE
+//   under the lead's GUARD of Dec 9, 2026: not called finished, not judged):
+//   `word`: the contract's own (src/sim/contract/types.ts, DANGER_MARK_KINDS), written by its makers on the
+//     Burrower's Erupt and Double Break (src/sim/enemies/burrower.ts), the elites' strips
+//     (src/sim/enemies/elites/play.ts) and the Horned Warden's branches (src/sim/boss/lords/warden.ts).
+//   `inGame`: THE ONE FLAG. True: a lane's tell that says the word wears the crack and the head IN PLACE of
+//     way B's band and its glow, in the game from this sha on (no line of this folder named the word before:
+//     a Fissure wore the band every lane wears). False: the band as before, and nothing asks the form.
+//   THE FIXTURE OVER THE WORKING PICTURE: where the two part, the settings' line stands (l.136 names the
+//     fixture; the round-5 picture is not approved): the crack is the danger's art, fixed and whole, in the
+//     core's colour; the one thing that moves is the pale head.
+//   `cardLongL`: the fixture's card, 1.90 L long, the length its numbers are shares of.
+//   `crack`: the fixture's seven places. `endsL`: what the fixture keeps between the crack's two ends and the
+//     card's two ends (0.95 - 0.86 and 0.95 - 0.81): kept, in L, from the painted outline's two ends, on a
+//     strip of any length, and never less than the two edge lines' breadth and half the crack's own line
+//     (l.137: "All of it lies inside the two edge lines"; the fixture's 0.09 L is the two lines' own
+//     breadth, and its first stretch leans: at 0.09 L its flat end's corner lay 0.0056 L under the pale
+//     edge line, MEASURED by the test's first run; so the first end stands at 0.105 L, the far at 0.14 L). Between
+//     them the places are spread as the fixture has them, and ACROSS by the same ratio as along, so that no
+//     angle of the crack is changed (l.136); on a strip too narrow for that, as far across as its two edge
+//     lines leave. The crack's line is as wide as a pale line (the fixture's 3 px), in `Core stroke` at the
+//     plan's 0.82 by its name (PaintNumbers.stripeStrength, as a patch's stripes, PICK 36: a line between
+//     plain gaps, not a fill). At each bend the outer corner is filled flat, so the line is whole and no
+//     place but the bend's inner corner wears its colour twice.
+//   `head`: the fixture's slash by its two ends about its place `shift`: its own size, not scaled, and its
+//     lean to the strip's way kept on a strip of any way; on the strip's middle line.
+//   THE HEAD'S RUN (as PICK 59 has a lane's chevrons and PICK 78 a ring's ticks; the fixture's own,
+//     "f = .10 + .80 * t", is a sheet's three stages and ends short of the far end at release):
+//     FROM the place the fixture's head has on its card at the tell's first frame, `startL` from the CARD's
+//     first end (0.95 + shift at f = .10: 0.285 L), which on a Burrower's strip is the seam within 0.065 L
+//     (l.466: the strip starts 0.35 L behind the seam; l.467: "from the seam"). The first end is the end the
+//     strip's maker writes first (READ: burrower.ts, stripBox, the end behind the seam; warden.ts, laneBox
+//     from the knot; elites/play.ts, a strip's line from its origin). NOT the same share of the PAINTED
+//     length (l.136): that place lies 0.39 L behind the seam, under the body that comes up there.
+//     TO where the head's surround touches the far end's pale edge line, AT RELEASE, evenly with the tell:
+//     the game's one law of way A ("when it reaches the far end", the Bolt's track Brandon chose; the
+//     chevrons; the ticks), and the working picture's moment 3 (the fault whole at release).
+//   `leastRunHeads`: a strip wears the form only where that run is at least so many of the head's own length.
+//   REDUCE MOTION (l.103): the head stands at the data's three steps of the run (chevronStep).
+//   WHERE A STRIP CANNOT HOLD IT (the run too short; the run is the card's own length within 0.001 L at
+//     the test's point size, MEASURED, so: a strip a wall cut to under 0.21 L): way B's band, as every lane.
+//   THE STRIKE: as every lane's, the whole footprint filled.
+//   A LIMIT, NOT CURED (beyond my piece): a strip a wall cut SHORTER THAN IT IS WIDE is written with its
+//     length across its travel (src/sim/enemies/hand.ts, cardBox: "the same rectangle either way"), and no
+//     word of the item says the way of travel: its crack and its head then lie across it, as way B's band
+//     did before this sha.
+// To undo: `inGame` false; or this block, fissure.ts, and the lines of paint.ts that name `fissure`.
+export const FISSURE = {
+  word: 'fissure',
+  inGame: true,
+  cardLongL: 1.9,
+  crack: [[-0.86, 0], [-0.61, -0.1], [-0.34, 0.11], [-0.05, -0.07], [0.2, 0.06], [0.53, -0.09], [0.81, 0.03]] as readonly (readonly [number, number])[],
+  endsL: [0.09, 0.14] as readonly [number, number],
+  head: [[-0.05, 0.09], [0.04, -0.1]] as readonly [readonly [number, number], readonly [number, number]],
+  startL: 0.285,
+  leastRunHeads: 1,
+} as const;
