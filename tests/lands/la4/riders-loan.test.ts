@@ -14,11 +14,10 @@
 // weapon only with it: the riders' rides of the level are of a build no player of that level has.
 // No number of the game is typed: the land is found by its code, the reveal level is the level of the land
 // that the cards' own schedule (loanAt) lends on, and the weapon is that schedule's.
-// CARRIED AS AN EXPECTED FAIL (the lead's rule R47 of Dec 9, 2026, 3:41 PM MT: "a land head rides a round only
-// green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan lines; whose cure it is):
-// what it holds"; its row stands in tests/tools/skips.list.ts). The clause asserts what the plan asks and fails
-// FOR ITS OWN REASON; no expect is loosened. THE OWNER OF THE CURE takes the mark and the row out in the sha of
-// the cure: write `it` for `it.fails`; vitest reds the expected fail once the cure has made the clause hold.
+// D2 WAS CARRIED AS AN EXPECTED FAIL for one commit (the lead's rule R47) and IS CURED: the riders builder's
+// 6b83ebfc776b1153c629f098d7b5b259f7ceba24 (riderStart lays RunStart.loan by loanAt as src/app/core.ts does) is
+// merged under the land's line, so the clause is a plain test again and its row is out of
+// tests/tools/skips.list.ts, in this same sha. No expect moved.
 import { describe, expect, it, vi } from 'vitest';
 import { riderStart } from '../../../bots/riders';
 import { loanAt } from '../../../src/sim/cards/index';
@@ -49,7 +48,7 @@ function reveal(): { level: LevelId; weapon: DataId } {
 describe(`${LAND}: the riders' start of the reveal level lends the level's found weapon (GAME-PLAN-exact-rules.md l.67, l.69, l.75)`, () => {
   const { level, weapon } = reveal();
 
-  it.fails('EXPECTED FAIL D2 (game-plan/GAME-PLAN-exact-rules.md l.67, l.69, l.75; the cure is of the riders builder, bots/riders.ts): the start of the rider with nothing bought on the reveal level of the land holds the loan of the weapon found there', () => {
+  it('D2, cured (game-plan/GAME-PLAN-exact-rules.md l.67, l.69, l.75): the start of the rider with nothing bought on the reveal level of the land holds the loan of the weapon found there', () => {
     const start = riderStart('none', { level, view: base.view, modelWay: false, data });
     expect(loanAt(level, start.poolUnlocks)).toBe(weapon);
     expect(start.loan, `${level}: the riders' start holds the loan ${String(start.loan)}, the schedule lends ${String(weapon)}`).toBe(weapon);
