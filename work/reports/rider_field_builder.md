@@ -1,3 +1,54 @@
+## Dec 8, 2026, 10:33 PM MT: WHO LIES IN A BARRIER, ONE COPY OF THE SUM: THE FIELD READS THE CONTRACT'S liesInSolid (the lead's yes of 10:23 PM), ONE SHA OVER 19795882
+
+Branch `agent/rider-field-one-measure`, made from my hand-in 197958823034e60137bedce1122c187f5d324b28 (a chest
+under a raise; main 8c47a60e under it), as the lead said: "over THIS sha, a guard first, ONE sha, barriers.ts
+and its test alone". MANIFEST not moved (the paths that differ from 19795882: src/sim/field/barriers.ts,
+tests/sim/field/barrier-one-measure.test.ts, this report; MEASURED `git diff --name-status`). Never rebased,
+never forced. No ride stored. No file outside my folders. Free disk 2959 MB (MEASURED `df -m`, 10:33 PM;
+under 4 GB, over 1,500 MB).
+
+THE COMMITS over 19795882
+1. THE GUARD FIRST (red): tests/sim/field/barrier-one-measure.test.ts, three clauses. MEASURED before the
+   cure: 2 failed, 1 passed.
+   (1) the guard, on the file's own text without its comments: barriers.ts takes liesInSolid from the
+       contract's index and calls it (red before);
+   (2) the guard: its code holds no copy of the sum, the machine's own step of a number (EPSILON) stands
+       nowhere in it (red before);
+   (3) the one measure at work on the real field: bodies laid beside a row from clear of it to deep in it
+       and round its round end's rim (a half turn in ten thousand parts, some under nought by a last digit and
+       yet not in it); a raise with passUntilClear notes as passing those the contract's liesInSolid says lie
+       in it and no other, the knight on a rim place and the knight deep in it too; step 15 keeps them by the
+       same measure. Green before the cure and after it, and meant so: the sum is the same, the copy goes.
+2. 21df9c08ca64518c1de1b3c988a71e235382f045, THE CURE: src/sim/field/barriers.ts, `within` is one line,
+   `return liesInSolid(b.shape, x, y, radius);`, with liesInSolid taken beside solidGap from
+   '../contract/index'. Its fault, its PICK and its undoing stay in its comment, with four lines that say
+   where the sum stands now. No other line of barriers.ts moves.
+3. this entry.
+
+THE TESTS BITE (MEASURED): the cure taken out is clauses (1) and (2) red (the red commit); a `within` that
+also takes who is under it by the bare gap (the fault of Dec 5 again) is clause (3) red; put back, the file
+compared equal.
+STATED by reading the two side by side on main 8c47a60e: liesInSolid (src/sim/contract/solids.ts l.258) is
+size = |x| + |y| + shape.r + r and solidGap < -(EPSILON (1 + size)(1 + size)), the lines `within` had, letter
+for letter but for the names. So no body's pass moves and no ride moves. STATED; the measures below hold it
+for the rider's and the field's own rides, the stored rides were NOT played.
+NOT TOUCHED, and said so that it is not taken as done: tests/sim/field/barrier-edge.test.ts keeps a helper
+`rounding` of its own with the same sum (it measures the bed's places, clause (1) there). MY PICK: it
+stays, since it is the test's own figure of how near the rim a place is, not a measure of who passes; if the
+lead or the contract builder wants it to read liesInSolid, it is a line of mine to move.
+
+MEASURED, alone on exactly 21df9c08ca64518c1de1b3c988a71e235382f045, the last sha that moves a file of src or
+tests (beside the run only readings of its log and of the clock), `/tmp/o-box/g4.sh`, 10:19:54 to 10:33:20 PM:
+`npx tsc --noEmit` exit 0; `npx vitest run tests/sim/rider tests/sim/field`: 104 files passed, 2104 passed,
+1 expected fail (tests/sim/rider/way-out-door.test.ts l.143), 0 failed, 0 skipped; `npx vitest run
+tests/sim/chests tests/sim/integration/stub-beside-real.test.ts tests/sim/contract`: 118 files passed, 1005
+passed, 0 failed, 0 skipped; `npm run build` exit 0.
+NOT RUN: npm test whole; the stored rides; tests/sim whole (the boss, the enemies and the lords raise
+barriers on the real field: their folders were not run); bots and every table; the play proof; nothing on
+the hand-in sha itself, which is 21df9c08 with this report alone over it.
+UNKNOWN: nothing I know of beyond the NOT RUN.
+LANDS WITH: 19795882 (it is under it). FILES OUTSIDE MY FOLDERS: none. PICKS: none new.
+
 ## Dec 8, 2026, 10:16 PM MT: A CHEST NOT YET OPENED UNDER A RAISED BARRIER IS MOVED CLEAR (the lead's ruling and order of 9:43 PM), ONE SHA OVER MAIN 8c47a60e
 
 Branch `agent/rider-field-chest-under-raise`, made from main 8c47a60e7bf0c8662b0ecb8d8a61f4b473061a6d (T60; my

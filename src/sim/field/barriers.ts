@@ -5,7 +5,7 @@
 // state.field.barriers: at the raise, at the lowering, and in step 15 of each tick (barriersStep).
 // The contract's reader of the solids (solidsOf) and the field's solidsNear (solids.ts) give the live
 // barriers with the level's solids, so every body that a solid stops is stopped by a barrier too.
-import { RIDER_PASSING, barrierEnd, solidGap } from '../contract/index';
+import { RIDER_PASSING, barrierEnd, liesInSolid, solidGap } from '../contract/index';
 import type { Barrier, BarrierAsk, BarrierLowerHow, Ctx, State } from '../contract/index';
 import { freePlace } from './solids';
 
@@ -47,10 +47,13 @@ function under(b: Barrier, x: number, y: number, radius: number): boolean {
  * more to the bit on a round end, where the place is a sum of a square root's parts. The gems, the coins,
  * the pickups and the props keep `under` (the law of freePlace: what is under a barrier is moved). To undo:
  * the two callers below read `under` again.
+ * ONE COPY (the contract builder's offer of Dec 8, 2026, 12:23 AM MT; the lead's yes of 12:15 PM MT): the sum
+ * itself stands in the contract (src/sim/contract/solids.ts, liesInSolid), where the stub field reads it
+ * too; these lines were its first writing and hold no copy of it now
+ * (tests/sim/field/barrier-one-measure.test.ts guards that). The fault, the pick and its undoing stay here.
  */
 function within(b: Barrier, x: number, y: number, radius: number): boolean {
-  const size = Math.abs(x) + Math.abs(y) + b.shape.r + radius;
-  return solidGap(b.shape, x, y, radius) < -(Number.EPSILON * (1 + size) * (1 + size));
+  return liesInSolid(b.shape, x, y, radius);
 }
 
 /**
