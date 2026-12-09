@@ -39,9 +39,10 @@ On the other 40 entries the two orders are the same. The director's side (`src/s
 
 **PICKS** (mine, marked here):
 
+- PICK: the view gives the entry's order and names no lesson. Why: l.646 makes Lesson A "the first new regular role" of the entry, "Pack Flanker on level 1, because minute zero teaches Swarmer"; which role minute zero has taught is read from the minute pattern's first row, and the director does that already (`lessonRoles`, src/sim/director/plan-of-level.ts l.233). A WORD OF MY OWN MENDED: the first push of this piece (d53f04d1, 3:06 PM MT, not handed in) said in two comments of `src/data/views.ts` and in the README that the first role is Lesson A and the second Lesson B; that is not so on level 1. The comments and the README say it rightly from the next commit; no value of the view moved and the data set hash is the same (MEASURED, `npm run data` 3:08:02 to 3:08:41 PM: exit 0, 294 of 294, 0 differ); `src/data/MANIFEST.json` moved with `views.ts`. The own list was run again alone over the mended words, 3:08:50 to 3:14:51 PM: `data:check` 0, plan-values 0, `tsc` 0, 127 files, 861 passed, 0 failed, 0 skipped, build 0.
 - PICK: one view of its own beside `minutePattern`, not a new key inside it: the hard rule keeps the shape of an entry already there.
 - PICK: the land is named by its code as the table writes it (`LA2`), not by its number: the rule of the plan's own name.
-- PICK: an event's cell gives `roles: []` and `event: { name, role }`. Why: l.646 says an event-only lesson fills no regular slot, so a reader that takes `roles[0]` for Lesson A gets none on LA1.5, as the plan has it.
+- PICK: an event's cell gives `roles: []` and `event: { name, role }`. Why: l.646 says an event-only lesson fills no regular slot, so a reader that takes its lessons from `roles` gets none on LA1.5, as the plan has it.
 - PICK: the form "<name> local event (<role>)" is read by a pattern in the reader; the words "local event" stay in `raw` and are no key.
 - PICK: `firstMeeting` gives null past the last column (levels 7 to 10 meet no new regular role) and stops for a land of no row.
 - PICK: the reader stops the build where the table and the rosters name different roles for a level. Today they agree on all 48 entries.

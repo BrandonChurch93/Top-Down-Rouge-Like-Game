@@ -287,7 +287,7 @@ export type RosterChildBody =${union([...views.rosterChildren.order])};
 export interface RosterChild { land: number; body: RosterChildBody; child: string; count: number; words: string; twistWords: string | null }
 /** A land that has a row in the plan's table of first meetings (views.firstMeetings), by its code. */
 export type FirstMeetingLand =${union([...views.firstMeetings.order])};
-/** The first-meeting entry of a level of a land: the cell's own words (raw), its regular roles in the order the words give them (the first is the minute pattern's Lesson A, the second its Lesson B), and, where the cell is an event of the land, the event's name and the role its bodies bear (then roles is empty: an event fills no regular slot). */
+/** The first-meeting entry of a level of a land: the cell's own words (raw), its regular roles in the order the words give them (the minute pattern's Lesson A is the first of them that is new, Lesson B the second: on level 1 minute zero teaches the first, so Lesson A is the one after it, by the clause Lesson slots), and, where the cell is an event of the land, the event's name and the role its bodies bear (then roles is empty: an event fills no regular slot). */
 export interface FirstMeeting { level: number; raw: string; roles: MinuteRole[]; event: { name: string; role: MinuteRole } | null }
 /** A roster body that raises bodies by the card Raise (views.rosterRaises). */
 export type RosterRaiseBody =${union([...views.rosterRaises.order])};
@@ -778,7 +778,7 @@ export function firstMeeting(land: string, level: number): FirstMeeting | null {
   if (!e) throw new Error('the table of first meetings has no row for the land ' + land);
   return e.levels.find((l) => l.level === level) ?? null;
 }
-/** The regular roles a level of a land first shows, in the order the plan writes them (the first is Lesson A, the second Lesson B); empty where the entry is an event alone or the table has no column for the level. */
+/** The regular roles a level of a land first shows, in the order the plan writes them (the lessons of the minute pattern follow this order, less a role minute zero teaches); empty where the entry is an event alone or the table has no column for the level. */
 export function firstMeetingRoles(land: string, level: number): MinuteRole[] {
   return firstMeeting(land, level)?.roles ?? [];
 }
