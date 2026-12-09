@@ -3,6 +3,64 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## The kiter's rides of LA2.2 to LA2.10, D6, four signatures held on the rides (4:33 PM MT Dec 9, clock read)
+
+ONE COMMIT over 34eeaf9c: tests/lands/la2/ (6 new files, signs.ts, level.ts, ride.ts), 5 rows and a header
+note of tests/tools/skips.list.ts (the lead's rule R47), this file. None of src/.
+
+1. THE DISTANCE RIDER ON EVERY LEVEL (the lead's yes ld2a, point 4). MEASURED 4:01 to 4:10 PM by a probe and
+   again 4:13 to 4:29 PM in the tests:
+   - RIDDEN TO THE END by the kiter: LA2.1, LA2.2, LA2.3, LA2.5, LA2.7, LA2.9 (a test file each,
+     `landLevel(place, carried, 'kiter')`, the seven clauses of every level).
+   - NOT RIDDEN TO THE END BY THE KITER (he rides to the cap; nothing of him is tuned here): LA2.4 (no kill
+     on the Giant Heavy), LA2.6 (the cap falls after the Wolfmother Thane's death), LA2.8 (the third fight),
+     LA2.10 (the first fight). LA2.6 has a file all the same (`landLevel(SIXTH, ..., 'kiter', false)`: with
+     `ends` false the three clauses of the level's end are not made and the title says "to the cap, not to
+     its end"), for the land's rule and the Thane's signature are ridden before the cap. LA2.4, LA2.8 and
+     LA2.10 have no kiter file: a finding of the rider, not of the land (the fighter clears all ten).
+2. D6, NEW (keeper's row O2392): THE SITE'S REST IS NOT KEPT BETWEEN THE WITCH'S GLYPH AND A SNAG.
+   game-plan/ENEMIES-behaviours.md l.523 and ENEMIES-elites.md l.143. MEASURED on the kiter's LA2.6: Briar
+   Snags of enemy_la2_thorn_archer laid on ticks 34305 and 34309 on the site of the Crossed Hex-Wands of
+   enemy_la2_elder_briar_witch (laid 34130, live to 34286), sooner than the site's rest after its end. An
+   expected fail in level-6-kiter with its row. THE CURE IS MINE AS THE ELITES BUILDER (the enemies builder,
+   4:14 PM: "The rest of a site is laid by the one who lays the effect: one call of restSite ... where the
+   glyph is laid, in src/sim/enemies/elites/play.ts"), after his cure of D3 is named and merged under this
+   line. NOT DONE in this commit.
+3. THE WATCHER writes down the bosses' grounds too (`seen.grounds`, from `state.boss.grounds`: fight, id,
+   kind, shape, since, until, each state with its tick).
+4. FOUR SIGNATURES HELD ON THE RIDES (signs.ts carries the shared reading; every number by its name from
+   the data, the card or the boss's kit; plan lines of game-plan/boss-cards/LA2-blackwood-weald.md):
+   - BACKDRAFT BLOOM (l.85 to l.91), level-3-kiter: MEASURED 6 lobs, 6 whole with the last ring burst in the
+     fight, a cloud each, 180 ticks from the impact; 4 of 6 clouds seen to their last tick. HOLDS.
+   - BARE-WING VOLLEY (l.112 to l.117), level-7-kiter: MEASURED 14 volleys of 6 lines, 1 told with the first
+     loop's extra (66 ticks), the others 54; live 18 ticks. HOLDS.
+   - CROSSED GRAFT (l.31 to l.36), level-7-kiter: MEASURED 11 seams, 1 with the first loop's extra (96
+     ticks), the others 84; 1 crossed, 0 crossed back. HOLDS as far as ridden; the opening of the crossed
+     roots is NOT RIDDEN.
+   - BROKEN HUNT COUNT (l.139 to l.144), level-6-kiter: MEASURED 9 lanes in 9 counts, each a helper wolf's
+     plain Cut-in lane, a Hit, told 54 ticks, live 16. HOLDS as far as ridden. NOT RIDDEN: the second wolf of
+     a count, the first loop's extra (her first lane was laid in her second loop: a probe of mine, STATED
+     until a test holds it), the hit on her hand, the blanked count, the opening.
+   - BRAMBLE CUTOFF (l.166 to l.171, the Hart): NOT RIDDEN (no bramble stood on any kiter ride; the kiter
+     does not reach the Hart's fights that draw it). THORN STAKES was held at 4:00 PM (below).
+5. THE ROWS: 5 new (D4 of level-5, 7, 9-kiter, lifts O2385; D3 of level-6-kiter, O2384; D6 of level-6-kiter,
+   O2392, owner elites_builder). The rows of D1 to D4 that stood are untouched (the enemies builder flips
+   them in his cure sha). MEASURED `node tools/skips.mjs --check` exit 0, 156 rows, PASS;
+   tests/tools/skips.test.ts 14 passed.
+
+MEASURED (niced, three files at a time, each file its own vitest run; the 14 files not changed after it in
+the run of 4:13 to 4:29 PM, level-3, 6, 7-kiter again 4:29 to 4:32 PM after their signature tests were
+written): tests/lands/la2/ 17 files, 17 exit 0; 129 tests, 111 passed, 18 expected fails, 0 failed, 0
+skipped. tsc --noEmit exit 0. Changed after the long run and not ridden again by the 14: one word of
+level.ts (the owner of D6 in DIFFERENCES, read by no test), under tsc.
+NOT RUN: the whole npm test, npm run build, the riders' expected file, the app's rides.
+
+LAND 8'S FINDING IN MY ELITES FOLDER (the Judicator of the Gate, ENEMIES-elites.md l.521, l.525): TAKEN.
+MEASURED red 2 of 2 in a bed of my own at 4:16 PM (the Star-Turn's marks stand on no tick after the Cross
+has landed). The cause, read: the veteran's Star-Turn is laid under the Cross's own group in
+src/sim/enemies/elites/cards.ts, and the contract's H2 spends a mark laid under a group that has landed.
+Its cure is a sha of its own after this one.
+
 ## The kiter's ride of LA2.1, D5, the rows of the kept list, the watcher's mend (4:00 PM MT Dec 9, clock read)
 
 FOUR THINGS IN ONE COMMIT over 3587cc70 (tests/lands/la2/, 13 rows of tests/tools/skips.list.ts by the lead's

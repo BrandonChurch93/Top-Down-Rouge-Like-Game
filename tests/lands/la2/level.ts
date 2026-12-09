@@ -14,6 +14,8 @@
 //   the live phase before the same footprint may host another instance (any intersection of shapes counts
 //   as the same site)"; game-plan/ENEMIES-elites.md l.143, the glyph: "obeying `LandRule.SiteRest` 1.50 s").
 //   The rest is read from the data by its name.
+//   D6: the kiter's ride of the sixth level shows a snag laid on the site of the Witch's glyph sooner than
+//   the rest after the glyph's end; carried there as an expected fail.
 // - D3, NO SLOWING PATCH IS LAID OVER ANOTHER (ENEMIES-behaviours.md l.519: "Newly placed rule effects may
 //   not overlap another pending or live rule footprint, or obscure another mark"; ENEMIES-elites.md l.143,
 //   the glyph: "obeying `LandRule.SiteRest` 1.50 s, no overlap ... 1.16 L to a solid or another patch").
@@ -34,8 +36,8 @@
 // the owner of the cure; lifts: the row of the keeper)"; tools/skips.mjs knows a place by its file, its call
 // and its written title, so a title made here by a name would be one place for every level). A level's file
 // hands landLevel the `it.fails` of the differences of the land's rule its own ride shows today (`carried`,
-// for D3 and D4) and writes its own `it.fails` for a difference of its own (D1, D2, D5); on a level whose
-// ride does not show D3 or D4 that clause is a plain test, made here. An expected fail fails FOR ITS OWN
+// for D3, D4 and D6) and writes its own `it.fails` for a difference of its own (D1, D2, D5); on a level whose
+// ride does not show one of them that clause is a plain test, made here. An expected fail fails FOR ITS OWN
 // REASON: it asserts what the plan asks.
 // TO FLIP ONE (the owner of the cure, in the sha of the cure): take the difference's entry out of the level
 // file's `carried`, or write `it` for its `it.fails` and take EXPECTED FAIL and its bracket off the title;
@@ -74,7 +76,7 @@ const pairOf = (a: Patch, b: Patch): string =>
   `${b.attack} of ${String(b.makerBody)} (${String(b.makerForm)}) laid on tick ${b.tick} over ${a.attack} of ${String(a.makerBody)} (${String(a.makerForm)}) laid on tick ${a.tick}, live to tick ${a.endAt}`;
 
 /** The differences of the plan and the game this land's rides found, by their codes in work/reports/land-2.md. */
-export type Difference = 'D1' | 'D2' | 'D3' | 'D4' | 'D5';
+export type Difference = 'D1' | 'D2' | 'D3' | 'D4' | 'D5' | 'D6';
 
 /** Each difference's lines of the plan (files under game-plan/) and the owner of the folder its cure is made in. */
 export const DIFFERENCES: Record<Difference, { plan: string; owner: string }> = {
@@ -82,11 +84,13 @@ export const DIFFERENCES: Record<Difference, { plan: string; owner: string }> = 
   D2: { plan: 'ENEMIES-behaviours.md l.703, l.708, l.646', owner: 'enemies_builder (the director), on the data\'s view of pipeline_builder' },
   D3: { plan: 'ENEMIES-behaviours.md l.519, ENEMIES-elites.md l.143', owner: 'enemies_builder' },
   D4: { plan: 'ENEMIES-behaviours.md l.517, l.544', owner: 'enemies_builder' },
+  D6: { plan: 'ENEMIES-behaviours.md l.523, ENEMIES-elites.md l.143', owner: 'elites_builder' },
   D5: { plan: 'boss-cards/LA2-blackwood-weald.md l.59, l.60, and the contract\'s T49, src/sim/contract/types.ts l.1848 to l.1859', owner: 'the land\'s team (src/sim/boss/marksman-la2.ts, lent by the boss builder), after his round B head is merged under its line' },
 };
 
 /** The clauses of the land's rule a level's ride may carry as expected fails, each by its words. */
 export const HOLDS = {
+  D6: 'the land\'s rule, the site\'s rest: a slowing patch laid on the site of one that stood before it is laid no sooner than the site\'s rest after the first one\'s end',
   D3: 'the land\'s rule, D3: no slowing patch is laid where another slowing patch still waits or stands',
   D4: 'the land\'s rule, D4: no slowing patch laid before the field\'s clearing of a fight\'s warning waits or stands past it',
 } as const;
@@ -123,12 +127,20 @@ export function rideOf(place: number, rider: LandRider = 'fighter'): LandRide {
 
 /**
  * The tests of a ride of one level of the data's second land, by its place in the land's list.
- * `carried`: the differences of the land's rule (D3, D4) this level's ride shows today, each with the
- * level file's own `it.fails` that carries it until its owner's cure. `rider`: the bed's fighter, or the bed's kiter (ride.ts) for the
- * ride that draws what a body keeps for a rider at a distance; the clauses are the same for both.
+ * `carried`: the differences of the land's rule (D3, D4, D6) this level's ride shows today, each with the
+ * level file's own `it.fails` that carries it until its owner's cure. `rider`: the bed's fighter, or the
+ * bed's kiter (ride.ts) for the ride that draws what a body keeps for a rider at a distance; the clauses are
+ * the same for both. `ends`: false for a ride of the kiter that is MEASURED not to end its level before the
+ * cap (he turns from every body, so on some levels he kills too little): the three clauses of the level's
+ * end are then not made, and the bed's guards and the land's rule are held on the ride to the cap. The
+ * level's end is held on the fighter's ride of every level, always.
  */
-export function landLevel(place: number, carried: Carried = {}, rider: LandRider = 'fighter'): void {
+export function landLevel(place: number, carried: Carried = {}, rider: LandRider = 'fighter', ends = true): void {
   const level = levelAt(place);
+  /** A clause of the level's end: asked of a rider who ends the level, and of no other (`ends`). */
+  const ended = (holds: string, held: () => void): void => {
+    if (ends) it(holds, held, BED_MS);
+  };
   /** The test of a clause of the land's rule: the level file's expected fail where its ride shows the difference, else a plain test. */
   const clause = (d: keyof typeof HOLDS, held: () => void): void => {
     const carry = carried[d];
@@ -136,43 +148,43 @@ export function landLevel(place: number, carried: Carried = {}, rider: LandRider
     else carry(held);
   };
 
-  describe(`the ${rider}'s ride of ${level.id}: the whole level on the real modules, kept alive, a view of 1`, () => {
+  describe(`the ${rider}'s ride of ${level.id}: ${ends ? 'the whole level' : 'the level to the cap, not to its end,'} on the real modules, kept alive, a view of 1`, () => {
     let ride: LandRide;
 
     beforeAll(() => {
       ride = rideOf(place, rider);
     }, BED_MS);
 
-    it('the ride ends by a Clear before the cap', () => {
+    ended('the ride ends by a Clear before the cap', () => {
       const { run, cap } = ride;
       expect(run.capped, run.faults.join('\n')).toBe(false);
       expect(run.steps).toBeLessThan(cap);
       expect(run.file.end?.route).toBe('clear');
       expect(run.file.steps).toBe(run.steps);
-    }, BED_MS);
+    });
 
-    it('every fight of the level\'s own row began, and each ended by a kill or by the escape of a boss whose card is a Runner\'s: each end after its start, each start after the end before it', () => {
+    ended('every fight of the level\'s own row began, and each ended by a kill or by the escape of a boss whose card is a Runner\'s: each end after its start, each start after the end before it', () => {
       const boss = ride.run.facts.boss;
       expect(level.fights.length).toBeGreaterThan(NONE);
       expect(fightEnds(level.fights.map((f) => f.row), boss)).toEqual([]);
       expect(boss.killed + boss.escapes.length).toBe(level.fights.length);
       expect(boss.killTicks.length).toBe(level.fights.length);
       expect(boss.escapes.length).toBe(ride.run.facts.events['bossEscaped'] ?? NONE);
-    }, BED_MS);
+    });
 
-    it('every chest the ride opened it collected, and every recipe chosen at a chest was made, one for one', () => {
+    ended('every chest the ride opened it collected, and every recipe chosen at a chest was made, one for one', () => {
       const facts = ride.run.facts;
       const made = (facts.events['evolved'] ?? NONE) + (facts.events['fused'] ?? NONE);
       expect(chestEnds(facts.chests, made)).toEqual([]);
       expect(facts.chests.chosen + facts.chests.notNow).toBe(facts.events['chestChoice'] ?? NONE);
-    }, BED_MS);
+    });
 
     it('the bed\'s guards find no fault at any tick of the ride', () => {
       expect(ride.run.faults, `${level.id}: ${ride.run.faultCount} faults`).toEqual([]);
       expect(ride.run.faultCount).toBe(NONE);
     }, BED_MS);
 
-    it('the land\'s rule, the site\'s rest: a slowing patch laid on the site of one that stood before it is laid no sooner than the site\'s rest after the first one\'s end', () => {
+    clause('D6', () => {
       const all = ride.seen.hazards.filter((h) => h.effect === 'slow');
       const patches = patchesOf(ride);
       expect(patches.length, 'every slowing patch is a circle').toBe(all.length);
@@ -193,7 +205,7 @@ export function landLevel(place: number, carried: Carried = {}, rider: LandRider
       }
       console.log(`  ${level.id}: ${patches.length} slowing patches; ${same} pairs on one site, one after the other's end; the least wait ${least} ticks, the site's rest ${rest} ticks`);
       expect(early).toEqual([]);
-    }, BED_MS);
+    });
 
     clause('D3', () => {
       const patches = patchesOf(ride);

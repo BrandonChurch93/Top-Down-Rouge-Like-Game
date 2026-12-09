@@ -119,6 +119,23 @@ export interface SeenBarrier {
   stage: string | null;
 }
 
+/** A neutral ground of a fight's signature (the contract's BossFight.grounds, FightGround) as the watcher saw it. */
+export interface SeenGround {
+  /** The fight's place in the level's list, and the ground's id among that fight's grounds. */
+  fight: number;
+  id: number;
+  kind: string;
+  shape: unknown;
+  /** The ground's own word of its first and last tick, and the first and the last tick the watcher saw it on. */
+  since: number;
+  until: number;
+  tick: number;
+  lastTick: number;
+  /** Its states in the order they were first seen, each with the tick; a ground that said none has none. */
+  states: { state: string; tick: number }[];
+  side: number | null;
+}
+
 /** A hand as the watcher first saw it open. */
 export interface SeenHand {
   handNo: number;
@@ -133,6 +150,8 @@ export interface Seen {
   hands: SeenHand[];
   /** The raised solids, in the order they were first seen. */
   barriers: SeenBarrier[];
+  /** The neutral grounds of the fights' signatures, in the order they were first seen. */
+  grounds: SeenGround[];
   /** For each effect word: the most hazards of it standing at once (tell or live), and the tick. */
   mostAtOnce: Record<string, { count: number; tick: number }>;
   /** The gate ticks the watcher was asked on. */
@@ -151,7 +170,8 @@ export class Watcher implements BedRider {
   private readonly hazardById = new Map<number, SeenHazard>();
   private readonly handNos = new Set<number>();
   private readonly barrierById = new Map<number, SeenBarrier>();
-  readonly seen: Seen = { bodies: [], hazards: [], hands: [], barriers: [], mostAtOnce: {}, asked: NONE };
+  private readonly groundByKey = new Map<string, SeenGround>();
+  readonly seen: Seen = { bodies: [], hazards: [], hands: [], barriers: [], grounds: [], mostAtOnce: {}, asked: NONE };
 
   inputs(state: State): InputBody[] {
     this.read(state);
@@ -185,6 +205,19 @@ export class Watcher implements BedRider {
         seen.barriers.push(was);
       }
       was.lastTick = tick;
+    }
+    for (const g of state.boss?.grounds ?? []) {
+      // A ground is one thing while its fight, its id and its first tick are the same: an id is given anew.
+      const key = `${state.boss!.fight} ${g.id} ${g.since}`;
+      let was = this.groundByKey.get(key);
+      if (was === undefined) {
+        was = { fight: state.boss!.fight, id: g.id, kind: g.kind, shape: JSON.parse(JSON.stringify(g.shape)) as unknown, since: g.since, until: g.until, tick, lastTick: tick, states: [], side: g.side ?? null };
+        this.groundByKey.set(key, was);
+        seen.grounds.push(was);
+      }
+      was.lastTick = tick;
+      was.until = g.until;
+      if (g.state !== undefined && !was.states.some((s) => s.state === g.state)) was.states.push({ state: g.state, tick });
     }
     const standing: Record<string, number> = {};
     for (const h of state.hazards) {
