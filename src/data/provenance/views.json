@@ -19259,6 +19259,62 @@
       }
     }
   },
+  "relicTagFills": {
+    "column": "Fills",
+    "file": "game-plan/GAME-PLAN-text.md",
+    "how": "the cell \"Fills\" of each tag's row: the setting in code marks, then \"step\" (the part of the setting whose steps from rank to rank are the cell's figure at the ranks it names, every rank where it names none), \"change from the rank before (new / old - 1)\" (whole hundredths, held equal to the cell's figures) or the setting alone (a tag with no blank)",
+    "line": 948,
+    "tags": {
+      "card.relic.barding.armour": {
+        "line": 953
+      },
+      "card.relic.fletching.pierce": {
+        "line": 967
+      },
+      "card.relic.fletching.proj_speed": {
+        "line": 966
+      },
+      "card.relic.gamblers_bones.chests": {
+        "line": 975
+      },
+      "card.relic.gamblers_bones.crit": {
+        "line": 974
+      },
+      "card.relic.gilded_spurs.mount_speed": {
+        "line": 955
+      },
+      "card.relic.grimoire.area": {
+        "line": 962
+      },
+      "card.relic.hourglass.attack_speed": {
+        "line": 960
+      },
+      "card.relic.lodestone.pickup": {
+        "line": 972
+      },
+      "card.relic.quiver.extra_damage": {
+        "line": 957
+      },
+      "card.relic.quiver.projectiles": {
+        "line": 958
+      },
+      "card.relic.reliquary.duration": {
+        "line": 964
+      },
+      "card.relic.scholars_crown.experience": {
+        "line": 977
+      },
+      "card.relic.trolls_heart.health": {
+        "line": 969
+      },
+      "card.relic.trolls_heart.mend": {
+        "line": 970
+      },
+      "card.relic.whetstone.damage": {
+        "line": 951
+      }
+    }
+  },
   "roleCaps": {
     "file": "game-plan/ENEMIES-behaviours.md",
     "how": "the numbers of two sentences of the plan, each standing once in the file: a number word at <w>, figures at <n>; the names are the rows' of the where table",

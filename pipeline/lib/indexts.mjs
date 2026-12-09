@@ -350,6 +350,8 @@ export type ComposeDefaultKey =${union([...views.composeDefaults.order])};
 export interface ComposeDefault { value: number; raw: string; alsoRaw: string }
 /** The text keys of a relic's card in the order of the plan's rows: its description, then its tag lines. */
 export interface RelicCardLines { desc: TextKey; lines: TextKey[] }
+/** What a stat tag of a relic's card is filled with, by the cell Fills of its row: the setting, how it is read (the step from the rank before, the change new / old - 1 in whole hundredths, or named alone for a tag with no blank), the blank, the part of the setting the tag takes (found by the cell's own figure) and the figure of every rank (0 where the tag is left off). */
+export interface RelicTagFill { relic: RelicId; setting: SettingName; how: 'step' | 'change' | 'named'; blank: string | null; part: number | null; steps: number[] | null; raw: string }
 export interface Views {
   bossTimes: { setting: SettingName; rows: TimesByLevels[] };
   eliteTimes: { setting: SettingName; rows: TimesByLevels[] };
@@ -399,6 +401,8 @@ export interface Views {
   landMults: { lands: number[]; order: LandMultName[]; earlyLands: { from: number; to: number; value: number }; mults: Record<LandMultName, LandMult> };
   courtyardPillars: { ofSetting: SettingName; centre: CourtyardPoint; order: CourtyardPillarRing[]; rings: Record<CourtyardPillarRing, CourtyardRing> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
+  /** What each tag line of a relic's card is filled with (game-plan/GAME-PLAN-text.md, the column Fills of the relic cards). */
+  relicTagFills: { textFile: string; order: RelicId[]; ranks: number; tags: Record<string, RelicTagFill> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   composeDefaults: { order: ComposeDefaultKey[]; defaults: Record<ComposeDefaultKey, ComposeDefault> };
   rosterChildren: { order: RosterChildBody[]; bodies: Record<RosterChildBody, RosterChild> };
@@ -761,6 +765,13 @@ export function kitNumber(code: string, field: string, name: string): number {
   const v = (views.kitNumbers.cards as Record<string, KitNumbers | undefined>)[code]?.numbers[(field + '.' + name) as KitNumberKey];
   if (v === undefined) throw new Error('the view of the numbers of the kit cards holds no ' + name + ' in ' + field + ' of the card ' + code);
   return v;
+}
+/** The figure a tag line of a relic's card shows at a rank, by the plan's own cell Fills: 0 where the tag is left off that card, null for a tag with no blank (it shows as it is). It stops for a key that is no tag of a relic and for a rank the relics do not hold. */
+export function relicTagStep(key: string, rank: number): number | null {
+  const tag = (views.relicTagFills.tags as Record<string, RelicTagFill | undefined>)[key];
+  if (!tag) throw new Error('the relics hold no tag line named ' + key);
+  if (!Number.isInteger(rank) || rank < 1 || rank > views.relicTagFills.ranks) throw new Error('the relics hold no rank ' + rank + ' (the tag ' + key + ')');
+  return tag.steps === null ? null : tag.steps[rank - 1]!;
 }
 /** The text keys of a relic's tag lines in the order of the plan's rows (text.json's own keys come out by the alphabet). A fresh list. */
 export function relicCardLineKeys(id: RelicId): TextKey[] {

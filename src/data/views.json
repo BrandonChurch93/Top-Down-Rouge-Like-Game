@@ -14328,6 +14328,260 @@
     },
     "textFile": "game-plan/GAME-PLAN-text.md"
   },
+  "relicTagFills": {
+    "order": [
+      "relic_whetstone",
+      "relic_barding",
+      "relic_gilded_spurs",
+      "relic_quiver",
+      "relic_hourglass",
+      "relic_grimoire",
+      "relic_reliquary",
+      "relic_fletching",
+      "relic_trolls_heart",
+      "relic_lodestone",
+      "relic_gamblers_bones",
+      "relic_scholars_crown"
+    ],
+    "ranks": 5,
+    "tags": {
+      "card.relic.barding.armour": {
+        "blank": "n",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_barding` step, n = 1 at start values",
+        "relic": "relic_barding",
+        "setting": "relic_barding",
+        "steps": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "card.relic.fletching.pierce": {
+        "blank": "n",
+        "how": "step",
+        "part": 1,
+        "raw": "`relic_fletching` step, n = 1 at ranks 1, 3 and 5 at start values",
+        "relic": "relic_fletching",
+        "setting": "relic_fletching",
+        "steps": [
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "card.relic.fletching.proj_speed": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_fletching` step, pct = 12 at start values",
+        "relic": "relic_fletching",
+        "setting": "relic_fletching",
+        "steps": [
+          12,
+          12,
+          12,
+          12,
+          12
+        ]
+      },
+      "card.relic.gamblers_bones.chests": {
+        "blank": null,
+        "how": "named",
+        "part": null,
+        "raw": "`gamblers_bones_chest_shift`",
+        "relic": "relic_gamblers_bones",
+        "setting": "gamblers_bones_chest_shift",
+        "steps": null
+      },
+      "card.relic.gamblers_bones.crit": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_gamblers_bones` step, pct = 2 at start values",
+        "relic": "relic_gamblers_bones",
+        "setting": "relic_gamblers_bones",
+        "steps": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "card.relic.gilded_spurs.mount_speed": {
+        "blank": "s",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_gilded_spurs` step, s = 2.5 at start values",
+        "relic": "relic_gilded_spurs",
+        "setting": "relic_gilded_spurs",
+        "steps": [
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ]
+      },
+      "card.relic.grimoire.area": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_grimoire` step, pct = 8 at start values",
+        "relic": "relic_grimoire",
+        "setting": "relic_grimoire",
+        "steps": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      "card.relic.hourglass.attack_speed": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_hourglass` step, pct = 6 at start values",
+        "relic": "relic_hourglass",
+        "setting": "relic_hourglass",
+        "steps": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "card.relic.lodestone.pickup": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_lodestone` step, pct = 20 at start values",
+        "relic": "relic_lodestone",
+        "setting": "relic_lodestone",
+        "steps": [
+          20,
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      "card.relic.quiver.extra_damage": {
+        "blank": "pct",
+        "how": "change",
+        "part": null,
+        "raw": "`quiver_extra_hit_share` change from the rank before (new / old - 1): pct = 10 at rank 2, 9 at rank 4 (`BALANCE-build.md`)",
+        "relic": "relic_quiver",
+        "setting": "quiver_extra_hit_share",
+        "steps": [
+          0,
+          10,
+          0,
+          9,
+          0
+        ]
+      },
+      "card.relic.quiver.projectiles": {
+        "blank": "n",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_quiver` step, n = 1 at ranks 1, 3 and 5 at start values",
+        "relic": "relic_quiver",
+        "setting": "relic_quiver",
+        "steps": [
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "card.relic.reliquary.duration": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_reliquary` step, pct = 10 at start values",
+        "relic": "relic_reliquary",
+        "setting": "relic_reliquary",
+        "steps": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "card.relic.scholars_crown.experience": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_scholars_crown` step, pct = 5 at start values",
+        "relic": "relic_scholars_crown",
+        "setting": "relic_scholars_crown",
+        "steps": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "card.relic.trolls_heart.health": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_trolls_heart` step, pct = 10 at start values",
+        "relic": "relic_trolls_heart",
+        "setting": "relic_trolls_heart",
+        "steps": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "card.relic.trolls_heart.mend": {
+        "blank": "s",
+        "how": "step",
+        "part": 1,
+        "raw": "`relic_trolls_heart` step, s = 0.1 at start values. A no-break space (U+00A0) stands before health, so the figure and its unit stay on one line (the lead's mails of 9:43 PM and 10:22 PM MT, Dec 1, 2026): copy this row, do not retype it",
+        "relic": "relic_trolls_heart",
+        "setting": "relic_trolls_heart",
+        "steps": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "card.relic.whetstone.damage": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_whetstone` step, pct = 8 at start values",
+        "relic": "relic_whetstone",
+        "setting": "relic_whetstone",
+        "steps": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "textFile": "game-plan/GAME-PLAN-text.md"
+  },
   "roleCaps": {
     "capstoneBlockRoles": 4,
     "capstoneLevels": {

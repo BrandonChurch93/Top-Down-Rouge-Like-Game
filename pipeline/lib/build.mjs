@@ -45,6 +45,7 @@ import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
 import { readFirstMeetings, FirstMeetingsError } from './firstmeetings.mjs';
 import { readTougherStart, TougherStartError } from './tougherstart.mjs';
 import { readOneBarBosses, OneBarBossesError } from './onebarbosses.mjs';
+import { readRelicTagFills, RelicTagFillsError } from './relictagfills.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
 import { readHitFlashMost, HitFlashMostError } from './hitflashmost.mjs';
@@ -365,6 +366,13 @@ export function buildData(root, opt = {}) {
     views.values.relicCardLines = cardLines.value;
     views.provenance.relicCardLines = cardLines.provenance;
     views.counts.views++;
+    // What each tag of a relic's card is filled with: the cell "Fills" of its row (views.relicTagFills).
+    try {
+      const fills = readRelicTagFills(cardLines.value, words.strings, words.provenance, textMd.md.lines, settings);
+      views.values.relicTagFills = fills.value;
+      views.provenance.relicTagFills = fills.provenance;
+      views.counts.views++;
+    } catch (e) { if (e instanceof RelicTagFillsError) throw new BuildError(e.message); throw e; }
     const sizesWhere = 'pipeline/field-numbers.where.tsv';
     const record = new Map();
     const sizes = readFieldNumberSizes((p) => { if (!record.has(p)) record.set(p, readRecord(p)); return record.get(p); }, Object.keys(ui.rules.shapes ?? {}),
