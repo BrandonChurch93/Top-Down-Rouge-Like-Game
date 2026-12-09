@@ -73,6 +73,8 @@ export interface ShapePainters {
   glaive(): WorldPainter;
   /** The Storm Falcons' dive, its strike and the Eagles' lightning (falcons.ts): it reads what is left of its shapes itself. */
   falcon(settings: SettingsOf): WorldPainter;
+  /** The Saint's Ray's beam (ray.ts): it reads what is left of its shape itself. */
+  ray(settings: SettingsOf): WorldPainter;
 }
 
 /** One line of the register: a weapon's id of the data and the painter of its shapes, in every form. */
@@ -258,12 +260,14 @@ function curseOf(vine: WorldPainter, facts: ShapeFacts): WorldPainter {
  * since the scene knows a painter by look and form and dims all that it lays, the Eagles' bird, trace and strike
  * are held down with their lightning. To hold the lightning alone down the scene would have to tell a painter's
  * items apart (asked of the lead for kit/REQUESTS.md). To undo: take `forms` off the line.
- * OF THE PLAN'S LIST NOT HERE TODAY: the Saint's Ray, the Plague Mire and five of the six fusions
+ * AND THE SAINT'S RAY, the same line's "Saint's Ray", since Dec 9, 2026 (ray.ts): WHOLE, both forms, as the plan's
+ * words name it with nothing in brackets.
+ * OF THE PLAN'S LIST NOT HERE TODAY: the Plague Mire and five of the six fusions
  * (Stormward Snares, Frostfire Maelstrom, The Wild Hunt, Cathedral of Dawn, Comet Flail): this folder names no line
  * of the register for their looks yet (shapeLines, below), and the list holds only looks it paints; each joins on
  * the day its painter is named.
  */
-export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones'];
+export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones', 'saints_ray'];
 
 /**
  * The form of the Storm Falcons whose painter says the word of a look held down inside a danger mark and near a
@@ -341,6 +345,10 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // The evolved form is laid by a painter of its own, the same look, that says the word of a look held down
     // inside a danger mark (DIM_IN_MARK's note): two painters, since `listed` writes the word on the one it is given.
     { look: 'storm_falcons', painter: notTell(only('circle', of.falcon(settings))), forms: { [FALCON_HELD_FORM]: listed(notTell(only('circle', of.falcon(settings)))) } },
+    // THE SAINT'S RAY (game-plan/BALANCE-weapons.md l.843; the lead's order of Dec 9, 2026, 3:57 AM MT): a box a
+    // beam from the knight, relaid every tick of its full circle; evolved, two boxes, two beams (ray.ts).
+    // (the beam where it will appear, a box in the phase `tell` through the wind-up, is not drawn: notTell)
+    { look: 'saints_ray', painter: notTell(only('box', of.ray(settings))) },
     // THE UNBROKEN CHARGE (the fusion of the Lance and the Bulwark; the mapper's row O961; the lead's rulings of
     // Dec 5, 2026, 2:05 AM MT on the look's sheet): a capsule a thrust, THE LANCE'S OWN, untinted; a circle the
     // wave, its front run out by the painter with the warm ring inside it (unbroken.ts); a wind-up lays nothing.

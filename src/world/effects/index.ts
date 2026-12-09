@@ -48,6 +48,7 @@ import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
 import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
 import { SHUFFLE_DUST_LOOK, shuffleDust } from './ogre';
+import { saintsRay } from './ray';
 import { STONE_BOUNCE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from './stones';
 import { unbrokenWave } from './unbroken';
 import { lightLeft, shapeLines } from './weapons';
@@ -300,8 +301,9 @@ export function shapeFacts(): ShapeFacts {
  * looked; until then the game draws that look as it did before the painter was written.
  * AND THE STORM FALCONS, since Dec 9, 2026 (the lead, 3:57 AM MT, of the looks of the weapons that had no line:
  * "Each new look goes on the list of looks that wait on my look and rides in no round before it").
+ * AND THE SAINT'S RAY, by the same order, since the same day (ray.ts).
  */
-export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova', 'storm_falcons'];
+export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova', 'storm_falcons', 'saints_ray'];
 export function weaponLines(book: FrameBook): ShapeLine[] {
   return shapeLines({
     greatsword: (s) => greatswordCut(book, s, arcsOfTheData(), swingPaintedForL()),
@@ -327,6 +329,7 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
       partRadiusL: settingNumber(FALCON_PART_SETTING), hitTicks: ticksOf(settingNumber('w_falcons_hit_s')), bellRadiusL: settingNumber(BELL_PART_SETTING),
       sky: bellBolt(book, s, settingNumber(BELL_PART_SETTING)), crown: stormSparks(book, s),
     }),
+    ray: (s) => saintsRay(s),
   }, effects, shapeFacts());
 }
 

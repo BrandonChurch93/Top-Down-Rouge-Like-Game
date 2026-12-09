@@ -28,6 +28,8 @@
  * frame of a pack, no added light. This file reads no clock and keeps no memory.
  */
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { eased } from './hatchets';
+import { ringLeft } from './pyre';
 import type { SettingsOf } from './steel';
 
 export const RAY_LOOK = 'saints_ray';
@@ -68,7 +70,62 @@ export const RAY = {
   after: { steps: 3, ofTurn: 1 / 16, alpha: 0.07 },
 } as const;
 
-/** The painter of the beam. NOT BUILT YET: the tests of tests/world/effects/ray.test.ts are written first. */
-export function saintsRay(_settings: SettingsOf): WorldPainter {
-  return (_item: WorldItem, _sink: WorldSink): void => undefined;
+const TURN = Math.PI * 2;
+/**
+ * The way the beam turns: clockwise as the player sees it, which on a ground whose y grows down is the way the
+ * angle grows (src/sim/contract/ground.ts, CLOCKWISE; the rules lay each tick's box that much further on).
+ */
+const CLOCKWISE = 1;
+const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
+
+/**
+ * The painter of the beam: one box of the rules, one beam. It reads the item and the sink and nothing else.
+ * `settings`: the player's settings an effect answers to (the beam is light and nothing else: every part of it
+ * is laid at the player's Effect brightness, BALANCE-weapons.md l.1209).
+ */
+export function saintsRay(settings: SettingsOf): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (item.x2 === undefined || item.y2 === undefined) return;
+    const half = item.size ?? 0;
+    // the knight's end of the box, and the box's whole length along its way
+    const rx = 2 * item.x - item.x2, ry = 2 * item.y - item.y2;
+    const length = Math.hypot(item.x2 - rx, item.y2 - ry);
+    if (!(half > 0) || !(length > 0)) return;
+    const left = ringLeft(item, sink);
+    if (left <= 0) return;
+    const way = item.angle ?? Math.atan2(item.y2 - ry, item.x2 - rx);
+    const c = Math.cos(way), s = Math.sin(way);
+    // The ticks of the full circle are the box's own life; the turn that is done counts the tick it appeared
+    // on (the rules list the beam where it stands at the END of the tick's turn).
+    const from = item.stateSince ?? sink.now ?? 0;
+    const life = Math.max(1, (item.until ?? from) - from + 1);
+    const done = clamp01(((item.endAt ?? sink.now ?? from) - from + 1) / life);
+    // kindling on its first ticks; closing once the rules let it go
+    const lit = RAY.kindle.from + (1 - RAY.kindle.from) * eased(RAY.kindle.ofTurn > 0 ? done / RAY.kindle.ofTurn : 1);
+    const open = item.endAt === undefined ? lit : RAY.kindle.from + (1 - RAY.kindle.from) * left;
+    const strength = settings(sink).brightness * (item.endAt === undefined ? lit : left);
+
+    // BEHIND THE BEAM: the ground it has crossed, back against its turn, never wider than it has turned.
+    const span = Math.min(TURN * RAY.after.ofTurn, TURN * done);
+    if (span > 0 && strength > 0) {
+      for (let k = RAY.after.steps; k >= 1; k--) {
+        const halfAngle = (span * k) / RAY.after.steps / 2;
+        sink.add('sector', rx, ry, length, length, way - CLOCKWISE * halfAngle, RAY_COLOURS.gold, RAY.after.alpha * strength, halfAngle, RAY.root);
+      }
+    }
+
+    // THE BEAM: the gold layers from the widest, then the pale core; each rises from the knight, runs whole, and falls to the tip.
+    const rise = length * RAY.root, fall = length * RAY.tip, body = length - rise - fall;
+    const lay = (wide: number, alpha: number, colour: number): void => {
+      const w = 2 * half * wide * open, a = alpha * strength;
+      if (!(w > 0) || !(a > 0)) return;
+      const on = (mid: number): [number, number] => [rx + c * mid, ry + s * mid];
+      const [ax, ay] = on(rise / 2), [bx, by] = on(rise + body / 2), [tx, ty] = on(length - fall / 2);
+      sink.add('fade', ax, ay, -rise, w, way, colour, a);
+      sink.add('box', bx, by, body, w, way, colour, a);
+      sink.add('fade', tx, ty, fall, w, way, colour, a);
+    };
+    for (const g of RAY.glow) lay(g.wide, g.alpha, RAY_COLOURS.gold);
+    lay(RAY.core.wide, RAY.core.alpha, RAY_COLOURS.pale);
+  };
 }

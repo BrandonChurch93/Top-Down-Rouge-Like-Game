@@ -201,7 +201,7 @@ describe('the beam', () => {
   it('GOES OUT ("the beam goes out", SOUND.md l.326): let go by the rules it stands where it ended and closes, narrower and fainter over the time the scene lists it on, never wider nor stronger, and nothing after', () => {
     const endAt = FROM + LIFE - 1;
     const kept = (now: number): Laid => lay(beam(LIFE, { endAt, keptUntil: endAt + KEPT }), now);
-    let wide = 2 * HALF, strong = RAY.core.alpha;
+    let wide = 2 * HALF, strong: number = RAY.core.alpha;
     for (let k = 1; k <= KEPT; k++) {
       const s = strips(kept(endAt + k));
       expect(s.length, `kept ${k}`).toBeGreaterThan(0);

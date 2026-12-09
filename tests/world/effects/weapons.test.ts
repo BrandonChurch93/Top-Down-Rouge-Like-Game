@@ -54,9 +54,11 @@ describe('the lines of the weapons', () => {
     expect(f.curseLifeTicks).toBeGreaterThan(ticksOf(settingNumber('w_curse_jump_gap_s')));
     expect(f.fireballLobShare).toBeCloseTo(settingNumber('w_fireball_lob_s') / (settingNumber('w_fireball_lob_s') + settingNumber('w_fireball_windup_s')), 12);
   });
-  it('over a book with no frame every line lays nothing and throws nothing', () => {
+  it('over a book with no frame every line lays nothing and throws nothing; but the Saint\'s Ray, which is laid by code alone and asks no frame (ray.ts; tests/world/effects/ray.test.ts holds that it lays no picture)', () => {
     const none: FrameBook = () => null;
+    const coded = ['saints_ray'];
     for (const l of weaponLines(none)) {
+      if (coded.includes(l.look)) continue;
       for (const shape of ['circle', 'capsule', 'sector', 'ring', 'box']) {
         l.painter(item({ look: l.look, shape, x2: 3, size: 1, arc: 1, state: 'live', stateSince: 0, until: 9 }), { now: 4, add: () => { throw new Error('no stand-in shape'); }, picture: () => { throw new Error('laid a picture without a frame'); } });
       }
