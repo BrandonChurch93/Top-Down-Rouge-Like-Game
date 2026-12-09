@@ -1,0 +1,138 @@
+// Two cells "Overrides" of the land's boss cards in a ride of Land 8: the Gold-Seam Titan's Quake of four gaps
+// and the Smoke-Chain Bearer's Lattice on the compass points
+// (game-plan/boss-cards/LA8-dawnreach-terrace.md l.52, the Quake Stomp's Mark: "Shockwave ring FX6-8 with four
+// gaps of 40 degrees, one on each compass point from its feet ..., lined up with the floor's stars", and its
+// Overrides: "`breaker.quake.gaps` = four, 40 degrees each, on the compass points (replaces the one turning
+// gap)"; l.108, the Lattice's Mark: "Four Landing rings in the kit's plus shape, turned to the compass points",
+// and its Overrides: "`bombardier.powder_ring.orientation` = compass (north, east, south, west, not his
+// facing)"; l.15: "the four compass points and the four between them", "north being the top of the screen").
+//
+// MEASURED Dec 9, 2026, in a ride of LA8.8 by the test rider (tests/lands/la8/ride.ts, the riders' first seed):
+// each of the Titan's six Quakes was told as ONE mark, a sector of half angle 145 degrees whose middle lay on
+// no compass point (the kit's band with its one gap of 70 degrees, ENEMIES-bosses.md l.280); each of the
+// Bearer's Lattices laid its four rings 2.5 L from him on his line to the rider and across it (turned 6, 23
+// and 17 degrees off the compass points in the first three). No file of src/sim/ reads either name of the data
+// (`cardOverride`, src/data/views.ts); the data holds both.
+//
+// Who cures: the Lattice is the land's own (src/sim/boss/bombardier-la8.ts, by the frame's seam `rings`,
+// src/sim/boss/bombardier.ts); the Quake needs a seam the Breaker's frame does not hold (src/sim/boss/breaker.ts,
+// BreakerSeams: `shelter` leaves one strip unfilled and no more), which is its owner's.
+// No number of the game is typed here: the level is the land's first that holds a fight of both cards, by the
+// data; a compass point is a quarter of a turn from the next, and the points between lie half a quarter on.
+import { describe, expect, it, vi } from 'vitest';
+import { cardOverride, levels } from '../../../src/data/index';
+import { levelId, makeFixture } from '../../../src/sim/contract/index';
+import type { HazardShape, LevelData } from '../../../src/sim/contract/index';
+import { rideWatched } from './ride';
+
+/**
+ * The time limit of one test of this file, in the machine's milliseconds: a limit of the test's own and no
+ * number of the game (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the
+ * real loop"). PICK (no line of the plan): twice the least the rule names, as the riders' TWO_RIDES_MS
+ * (tests/bots/limits.ts): the test rides a whole level of a late land.
+ */
+const RIDE_MS = 480_000;
+vi.setConfig({ testTimeout: RIDE_MS });
+
+/** The land of this folder, by its code in the plan's tables. */
+const LAND = 'LA8';
+/** The two bosses: the card's name (its headings, l.36 and l.92), the data id, the kit card and the kit's name of the attack (ENEMIES-bosses.md l.277 "Card B3: Quake Stomp", l.394 "Card Bo3: Powder Ring"). */
+const TITAN = { card: 'Gold-Seam Titan', id: 'enemy_la8_gold_seam_titan', kit: 'B3', attack: 'Quake Stomp', name: 'breaker.quake.gaps' };
+const BEARER = { card: 'Smoke-Chain Bearer', id: 'enemy_la8_smoke_chain_bearer', kit: 'Bo3', attack: 'Powder Ring', name: 'bombardier.powder_ring.orientation' };
+
+/** A quarter of a turn: from one compass point to the next. Geometry, no number of the game. */
+const QUARTER = Math.PI / 2;
+/** The four compass points as bearings (the contract's angle, atan2(y, x)), and the four between them. */
+const POINTS = [0, 1, 2, 3].map((n) => n * QUARTER);
+const BETWEEN = POINTS.map((a) => a + QUARTER / 2);
+/** An angle brought into the half turn each side of nought. */
+const wrap = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
+
+const { data } = makeFixture();
+const mine: LevelData[] = levels
+  .flatMap((land) => land.levels.map((l) => data.level(levelId({ land: land.number, level: l.level }))))
+  .filter((l) => l.landCode === LAND);
+/** The land's first level with a fight of each of the two. */
+const level = mine
+  .filter((l) => [TITAN, BEARER].every((b) => l.fights.some((f) => f.card === b.card)))
+  .reduce((a, b) => (b.level < a.level ? b : a));
+
+/** A tell as it was said: its step, where the boss stood, and the shapes of the marks its beats named. */
+interface Told { tick: number; x: number; y: number; shapes: HazardShape[] }
+
+/** True where a mark of a band round a middle fills the bearing; a kind this test cannot read is named, not passed. */
+function fills(shape: HazardShape, bearing: number): boolean {
+  if (shape.kind === 'ring') return true;
+  if (shape.kind === 'sector') return Math.abs(wrap(bearing - shape.dir)) <= shape.halfAngle;
+  throw new Error('the Quake is told by a mark of the kind ' + shape.kind + ', which this test does not read');
+}
+
+describe('Land 8: the Overrides of the Titan\'s Quake and the Bearer\'s Lattice in a ride of the land\'s first level with both', () => {
+  const quakes: Told[] = [];
+  const lattices: Told[] = [];
+  let thrown: unknown = undefined;
+
+  it('the data holds both cells, and the level is ridden to its end with a Quake and a Lattice told in it', () => {
+    expect(cardOverride(TITAN.id, TITAN.kit, TITAN.name)).not.toBeNull();
+    expect(cardOverride(BEARER.id, BEARER.kit, BEARER.name)).not.toBeNull();
+    const ride = rideWatched(level.id, (events, state) => {
+      const fight = state.boss;
+      if (!fight) return;
+      const boss = state.enemies.find((b) => b.id === fight.enemyId);
+      if (!boss) return;
+      for (const [who, into] of [[TITAN, quakes], [BEARER, lattices]] as const) {
+        if (fight.card !== who.card) continue;
+        const shapes: HazardShape[] = [];
+        for (const e of events) {
+          if (e.type !== 'attackBeat' || e.id !== fight.enemyId || e.attack !== who.attack || e.beat !== 'tell') continue;
+          const mark = state.hazards.find((h) => h.id === e.hazard);
+          if (mark) shapes.push(JSON.parse(JSON.stringify(mark.shape)) as HazardShape);
+        }
+        if (shapes.length > 0) into.push({ tick: state.clock.tick, x: boss.pos.x, y: boss.pos.y, shapes });
+      }
+    });
+    thrown = ride.thrown;
+    expect(thrown).toBeNull();
+    expect(quakes.length).toBeGreaterThan(0);
+    expect(lattices.length).toBeGreaterThan(0);
+  });
+
+  it('every Quake of the Titan leaves each of the four compass points from its feet unfilled (l.52, "four gaps ..., one on each compass point")', () => {
+    expect(thrown).toBeNull();
+    const filled = quakes.flatMap((q) => POINTS.filter((p) => q.shapes.some((s) => fills(s, p))).map((p) => `tick ${q.tick}: the point at ${p / QUARTER} quarters is filled`));
+    expect(filled).toEqual([]);
+  });
+
+  it('every Quake of the Titan fills each of the four bearings between two compass points (l.52, "four gaps of 40 degrees": the band stands between them)', () => {
+    expect(thrown).toBeNull();
+    const open = quakes.flatMap((q) => BETWEEN.filter((p) => !q.shapes.some((s) => fills(s, p))).map((p) => `tick ${q.tick}: the bearing at ${p / QUARTER} quarters is open`));
+    expect(open).toEqual([]);
+  });
+
+  it('every ring of the Bearer\'s Lattice lies on a compass point from him (l.108, "turned to the compass points", "not his facing")', () => {
+    expect(thrown).toBeNull();
+    const off: string[] = [];
+    for (const l of lattices) {
+      const rings = l.shapes.flatMap((s) => (s.kind === 'circle' ? [s] : []));
+      if (rings.length !== l.shapes.length) off.push(`tick ${l.tick}: a mark that is no ring`);
+      // The middle of the plus is the middle of its rings (the frame may draw the plus in from the wall).
+      const mx = rings.reduce((sum, s) => sum + s.x, 0) / rings.length;
+      const my = rings.reduce((sum, s) => sum + s.y, 0) / rings.length;
+      for (const s of rings) {
+        const far = Math.hypot(s.x - mx, s.y - my);
+        const bearing = Math.atan2(s.y - my, s.x - mx);
+        const point = Math.round(bearing / QUARTER) * QUARTER;
+        // The ring's middle beside the place of the same length on the nearest compass point.
+        const dx = s.x - (mx + far * Math.cos(point));
+        const dy = s.y - (my + far * Math.sin(point));
+        try {
+          expect(dx).toBeCloseTo(0);
+          expect(dy).toBeCloseTo(0);
+        } catch {
+          off.push(`tick ${l.tick}: a ring ${far.toFixed(2)} L from the middle, ${((bearing - point) * 180 / Math.PI).toFixed(1)} degrees off the nearest compass point`);
+        }
+      }
+    }
+    expect(off).toEqual([]);
+  });
+});
