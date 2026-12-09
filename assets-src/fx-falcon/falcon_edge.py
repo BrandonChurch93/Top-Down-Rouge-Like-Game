@@ -8,8 +8,9 @@ green set: the falcon beside a mark and inside it, the three columns as above").
 
 The three columns are THREE BUILDS OF THE GAME'S OWN PAGE on a scratch that is never pushed (the look's name
 off the list of looks that wait), each with its own scratch lay of the look's frames
-(assets-src/fx-falcon/sheet_pack.mjs --edge band|soft|none; the soft light's two pieces by
-`python3 assets-src/fx-eagle/cut.py --trial`), each stepped through the same rides at the same steps by
+(assets-src/fx-falcon/sheet_pack.mjs --edge band|soft|none; since the lead's pick of 8:56 AM MT the soft
+light is the part's own two pieces and the band is made by `python3 assets-src/fx-eagle/cut.py --band`; when
+the leaf was made, on 0da53a32, it was the other way about: the band committed, the soft light by --trial), each stepped through the same rides at the same steps by
 assets-src/fx-pyre/pyre_views.mjs (the red and green set by its --palette red_green).
 
   python3 assets-src/fx-falcon/falcon_edge.py crop <col> [<run>]   cuts <out>/<col>/<level>/s<step>.png down to the dive's own

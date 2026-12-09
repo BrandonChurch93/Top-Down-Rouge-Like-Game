@@ -17,15 +17,23 @@ What it does, and nothing else:
   2. the part's size: the eagle is a larger bird than the falcon (game-plan/GAME-PLAN-catalogue.md l.191, the
      Storm Eagles): its farthest solid paint stands WIDER of the circle that hits (`w_falcons_strike_radius_L`),
      where the falcon's stands inside it;
-  3. THE EDGE (the lead's lean of Dec 9, 2026, 6:30 AM MT: "on the computer the bird keeps through its flight
-     the pale blue edge it wears at the strike on the phone leaf, so that it is told from a hound"): a band of
-     one colour about the bird's solid outline: whole for EDGE of the part's radius outside the outline, then
-     falling evenly to nothing over SOFT of it; UNDER of it inside the outline, so that no gap shows between the
-     bird and its edge, and nothing within. The colour is MEASURED, not typed: the middle colour of the
-     brightest paint (alpha of BRIGHT or over) of the storm's own crackle: the Thunder Bell's strike
-     (assets-src/fx-bell/pieces/strike.png) for the falcon, the Eagles' own (assets-src/fx-eaglebolt/pieces/
-     strike.png) for the eagle. The falcon's edge is made at THIS part's pixels a radius (its outline scaled by
-     the two parts' sizes), so that the two edges ride in one part.
+  3. THE EDGE, A SOFT LIGHT (the lead's lean of Dec 9, 2026, 6:30 AM MT: "on the computer the bird keeps through
+     its flight the pale blue edge it wears at the strike on the phone leaf, so that it is told from a hound";
+     his ruling of 7:56 AM: "it is to read as a light on the bird and not as a line round it: no solid band,
+     the fall-off begun at the outline, the dark outline of the picture left to carry the form"; HIS PICK of
+     8:56 AM, from the leaf of rev 3: "THE SOFT LIGHT, on both birds, as you tried it"): one colour about the
+     bird's solid outline, whole NOWHERE: at its most (PEAK of whole) ON the outline, falling from there to
+     nothing over REACH of the part's radius by the square of what is left of the way; UNDER of the radius
+     inside the outline it falls evenly to nothing, so that no gap shows between the bird and its light, and
+     nothing lies within. The colour is MEASURED, not typed: the middle colour of the brightest paint (alpha of
+     BRIGHT or over) of the storm's own crackle: the Thunder Bell's strike (assets-src/fx-bell/pieces/
+     strike.png) for the falcon, the Eagles' own (assets-src/fx-eaglebolt/pieces/strike.png) for the eagle. The
+     falcon's edge is made at THIS part's pixels a radius (its outline scaled by the two parts' sizes), so that
+     the two edges ride in one part.
+     --band: THE BAND OF REV 2 (whole for EDGE of the radius outside the outline, then falling evenly over
+     SOFT), the look the lead set aside, written to out/work/falcon/edge-band/ (kept by no commit) and not
+     among the pieces: so that the leaf of rev 3 (assets-src/fx-falcon/falcon_edge.py; sheet_pack.mjs --edge
+     band) can be made again. pieces/index.json and part.json are not written by it.
 No colour of the bird is repainted and the bird is not scaled.
 """
 import hashlib
@@ -50,11 +58,12 @@ RIM = 0.04     # the falcon's own: the farthest solid paint stands this share of
 WIDER = 1.3    # PICK: the eagle's farthest solid paint stands this many times the circle that hits (the falcon's: once)
 BEAK = 0.02    # the falcon's own: the beak is the solid paint in this share of the picture's width at its right edge
 TOP = 16       # PICK: rows over which paint cut by the tool's upper edge thins to nothing
-EDGE = 0.07    # PICK: the edge is whole for this share of the part's radius outside the bird's outline
-SOFT = 0.12    # PICK: and falls to nothing over this share more
+EDGE = 0.07    # REV 2's band alone (--band): whole for this share of the part's radius outside the bird's outline
+SOFT = 0.12    # ... and falling to nothing over this share more
+REACH = EDGE + SOFT  # PICK: the soft light reaches this share of the part's radius outside the outline (as far as the band did)
 UNDER = 0.03   # PICK: and lies this share under the outline
 BRIGHT = 250   # PICK: the crackle's paint that counts as its brightest
-PEAK = 0.85    # REV 3, the trial: the soft light's most, on the outline itself
+PEAK = 0.85    # PICK (the leaf of rev 3, picked by the lead): the soft light's most, on the outline itself
 
 
 def sha(path):
@@ -70,9 +79,9 @@ def crackle_colour(path):
 
 
 def edge_of(alpha, radius_px, colour):
-    """The band about the solid outline of `alpha` (0 to 255), on a canvas grown by the band's reach on every
+    """REV 2's, set aside (--band). The band about the solid outline of `alpha` (0 to 255), on a canvas grown by the band's reach on every
     side. Returns (pixels, pad)."""
-    pad = int(math.ceil((EDGE + SOFT) * radius_px)) + 2
+    pad = int(math.ceil(REACH * radius_px)) + 2
     a = np.pad(alpha, pad)
     solid = a >= SOLID
     out_d = ndimage.distance_transform_edt(~solid)
@@ -87,18 +96,18 @@ def edge_of(alpha, radius_px, colour):
 
 
 def soft_of(alpha, radius_px, colour):
-    """REV 3, A TRIAL FOR THE LEAD'S PICK (his ruling of Dec 9, 2026, 7:56 AM MT, (4): "it is to read as a light on
-    the bird and not as a line round it: no solid band, the fall-off begun at the outline, the dark outline of
-    the picture left to carry the form"): the edge as a SOFT LIGHT. No band is whole anywhere: the light is at
-    its most (PEAK) ON the outline and falls from there to nothing over the same reach the band had (EDGE + SOFT
-    of the part's radius), by the square of what is left of the way. On the same canvas as the band, so the
-    frame's anchor is the band's. Returns (pixels, pad)."""
-    pad = int(math.ceil((EDGE + SOFT) * radius_px)) + 2
+    """THE EDGE AS BUILT, A SOFT LIGHT (the lead's ruling of Dec 9, 2026, 7:56 AM MT, (4): "it is to read as a
+    light on the bird and not as a line round it: no solid band, the fall-off begun at the outline, the dark
+    outline of the picture left to carry the form"; his pick of 8:56 AM). Whole nowhere: at its most (PEAK) ON
+    the outline, falling from there to nothing over REACH of the part's radius by the square of what is left of
+    the way; UNDER of it inside the outline, falling evenly. On a canvas grown by the reach on every side.
+    Returns (pixels, pad)."""
+    pad = int(math.ceil(REACH * radius_px)) + 2
     a = np.pad(alpha, pad)
     solid = a >= SOLID
     out_d = ndimage.distance_transform_edt(~solid)
     in_d = ndimage.distance_transform_edt(solid)
-    light = PEAK * np.clip(1 - out_d / ((EDGE + SOFT) * radius_px), 0, 1) ** 2
+    light = PEAK * np.clip(1 - out_d / (REACH * radius_px), 0, 1) ** 2
     light[solid] = PEAK * np.clip(1 - in_d[solid] / (UNDER * radius_px), 0, 1)
     px = np.zeros(a.shape + (4,), np.uint8)
     px[:, :, 0], px[:, :, 1], px[:, :, 2] = colour
@@ -138,7 +147,7 @@ def main():
     # the eagle's edge, in the Eagles' own crackle's colour
     own_crackle = ROOT / 'assets-src/fx-eaglebolt/pieces/strike.png'
     violet, violet_n = crackle_colour(own_crackle)
-    rim, pad = edge_of(out[:, :, 3], part_px, violet)
+    rim, pad = soft_of(out[:, :, 3], part_px, violet)
     Image.fromarray(rim, 'RGBA').save(HERE / 'pieces/rim.png', optimize=True)
 
     # the falcon's edge, in the Thunder Bell's crackle's colour, at this part's pixels a radius
@@ -152,23 +161,20 @@ def main():
     fw, fh = max(1, round(falcon.size[0] * k)), max(1, round(falcon.size[1] * k))
     falpha = np.array(falcon.getchannel('A').resize((fw, fh), Image.LANCZOS))
     blue, blue_n = crackle_colour(ROOT / 'assets-src/fx-bell/pieces/strike.png')
-    frim, fpad = edge_of(falpha, part_px, blue)
+    frim, fpad = soft_of(falpha, part_px, blue)
     Image.fromarray(frim, 'RGBA').save(HERE / 'pieces/falcon-rim.png', optimize=True)
     fax, fay = fframe['anchor'][0] * fw / falcon.size[0] + fpad, fframe['anchor'][1] * fh / falcon.size[1] + fpad
 
-    if '--trial' in sys.argv:
-        # the two edges as the soft light, in out/work/falcon/edge/ (kept by no commit) and not among the pieces: for a
-        # scratch pack of a sheet (assets-src/fx-falcon/sheet_pack.mjs --edge soft); pieces/index.json and part.json are not written
-        trial = ROOT / 'out/work/falcon/edge'
-        trial.mkdir(parents=True, exist_ok=True)
-        srim, spad = soft_of(out[:, :, 3], part_px, violet)
-        sfrim, sfpad = soft_of(falpha, part_px, blue)
-        if spad != pad or sfpad != fpad or srim.shape != rim.shape or sfrim.shape != frim.shape:
-            raise SystemExit('cut.py: the soft light does not stand on the band\'s canvas')
-        Image.fromarray(srim, 'RGBA').save(trial / 'rim.png', optimize=True)
-        Image.fromarray(sfrim, 'RGBA').save(trial / 'falcon-rim.png', optimize=True)
-        print(json.dumps({'trial': 'the edge as a soft light', 'peak': PEAK, 'reach': EDGE + SOFT, 'rim': sha(trial / 'rim.png'), 'falcon-rim': sha(trial / 'falcon-rim.png')}))
-        return
+    if '--band' in sys.argv:
+        band = ROOT / 'out/work/falcon/edge-band'
+        band.mkdir(parents=True, exist_ok=True)
+        brim, bpad = edge_of(out[:, :, 3], part_px, violet)
+        bfrim, bfpad = edge_of(falpha, part_px, blue)
+        if bpad != pad or bfpad != fpad or brim.shape != rim.shape or bfrim.shape != frim.shape:
+            raise SystemExit('cut.py: the band does not stand on the soft light\'s canvas')
+        Image.fromarray(brim, 'RGBA').save(band / 'rim.png', optimize=True)
+        Image.fromarray(bfrim, 'RGBA').save(band / 'falcon-rim.png', optimize=True)
+        print(json.dumps({'band': 'the edge of rev 2, set aside', 'whole': EDGE, 'soft': SOFT, 'rim': sha(band / 'rim.png'), 'falcon-rim': sha(band / 'falcon-rim.png')}))
 
     hexof = lambda c: '0x' + ''.join(f'{v:02x}' for v in c)
     index = {
@@ -184,7 +190,7 @@ def main():
         'ownRad': round(own, 6),
         'ownSays': 'the turn of the line from the middle of the paint to the beak in the picture, radians clockwise on the screen from the picture\'s right',
         'edge': {
-            'whole': EDGE, 'soft': SOFT, 'under': UNDER, 'bright': BRIGHT,
+            'look': 'a soft light: at its most on the outline, whole nowhere', 'peak': PEAK, 'reach': REACH, 'under': UNDER, 'bright': BRIGHT,
             'rim': {'file': 'pieces/rim.png', 'fileSha256': sha(HERE / 'pieces/rim.png'), 'frame': [int(rim.shape[1]), int(rim.shape[0])], 'pad': pad,
                     'anchorPx': [round(mx + pad, 1), round(my + pad, 1)], 'colour': hexof(violet), 'colourOf': 'assets-src/fx-eaglebolt/pieces/strike.png', 'colourOfPx': violet_n},
             'falcon-rim': {'file': 'pieces/falcon-rim.png', 'fileSha256': sha(HERE / 'pieces/falcon-rim.png'), 'frame': [int(frim.shape[1]), int(frim.shape[0])], 'pad': fpad,

@@ -119,7 +119,11 @@ export const FALCONS = {
   awayR: 1.5,
   /** PICK: the Eagles' bolt from the sky stands at this share of the size the pack holds the Thunder Bell's at (a share of a dive's hit, l.780; never larger than its file). */
   boltScale: 0.75,
-  /** REV 2. PICK: the bird's pale edge is laid at this share of the bird's own strength. */
+  /**
+   * REV 2. PICK: the bird's pale edge is laid at this share of the bird's own strength. REV 3 (the lead's pick of
+   * Dec 9, 2026, 8:56 AM MT, "THE SOFT LIGHT, on both birds"): the edge's picture is a soft light, whole nowhere
+   * (assets-src/fx-eagle/cut.py, PEAK); this share is as it was on the leaf he picked from.
+   */
   edge: 0.9,
   /** REV 2. PICK: a wide faint halo under the trace's line: its width in strike radii, and its share of the line's strength. */
   haloWide: 0.6,

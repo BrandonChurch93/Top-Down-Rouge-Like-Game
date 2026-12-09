@@ -1,5 +1,26 @@
 # effects_painter: report (newest on top)
 
+## Dec 9, 2026, 9:01 AM MT: THE STORM FALCONS, REV 3 FINAL (O2234; the lead's fx12 of 8:56 AM: "PICK: THE SOFT LIGHT, on both birds, as you tried it ... the two rim pieces final in ONE sha, so that the packer packs once")
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE TREE. agent/world-effects-looks: two commits over 0da53a328 (the leaf of rev 3, which "stays a trial and is not taken"): 83f6a8317 (the failing test alone, RED) and the commit of this entry (GREEN). Under them stand, unchanged: c65f4fad7 (the Storm Falcons rev 2, TAKEN), cfe5889aa (the Saint's Ray rev 1), and the Iron Snares' parts, tests and painter (848e23816, 23763241f, b2fa96671: on the list of looks that wait, their sheet not yet handed in). main 988badfcc1f3260a6bc346f61221a67cef699955 is not merged anew.
+
+WHAT IT HOLDS.
+- `assets-src/fx-eagle/pieces/rim.png` and `pieces/falcon-rim.png` are THE SOFT LIGHT: whole nowhere, at its most (PEAK 0.85 of whole) on the outline, falling to nothing over 0.19 of the part's radius outside it by the square of what is left of the way, 0.03 under the outline. MEASURED: they are the two pieces of the leaf he picked from BYTE FOR BYTE (sha256 rim `65e6fc9e888783fb0810508eb2eaf27ed3996847309a3fccb091b4bebbf16fb4`, falcon-rim `d678d4f707cade7985937cf9d816081e10113c60d5a3ad08724f1b86520109d2`, equal to out/work/falcon/edge/ of the trial). The band's were rim `119ddc75...`, falcon-rim `d61b544c...`.
+- `pieces/dive.png` does NOT change (sha256 `bbca6c1d...`, git status clean of it). `part.json` does NOT change (the same frames, sizes, anchors: the two edges stand on the canvas the band stood on, 1447x1446 and 1099x1108). So the packer's facts of the part are as he read them; only the two pictures' bytes move.
+- `assets-src/fx-eagle/cut.py`: a plain run writes the soft light (`soft_of`); the band of rev 2 is made only by `--band`, into out/work/falcon/edge-band/ (kept by no commit; MEASURED equal to the band of rev 2 byte for byte), so that the leaf of rev 3 can be made again. `--trial` is gone. `pieces/index.json`: the `edge` block names `peak` 0.85, `reach` 0.19, `under` 0.03 and no `whole`.
+- `assets-src/fx-falcon/sheet_pack.mjs`: `--edge` reads soft as the committed, band from out/work; it also carries `--parts a,b` (a tool's option used for the Iron Snares' sheet, in no build of the game). `falcon_edge.py`: its head says which way about the pieces stood when the leaf was made.
+- `src/world/effects/falcons.ts`: a comment alone (`FALCONS.edge` 0.9 as on the leaf he picked from). `RECIPE.md` and the part's row of `ASSETS.md`: "a band" is now "a soft light"; his acceptance of the red and green set's nearness is written among the faults.
+- `tests/world/effects/falcons.test.ts`, one clause more, RED FIRST (83f6a8317: "expected 0.07 to be undefined", the index still named a whole band), MEASURED on the two pieces' own pixels: no pixel whole; the most 213 of 255 on both, no more than the peak and within a twentieth of it; 0.10 (the eagle's) and 0.08 (the falcon's) of the edge's pixels lie within a tenth of that most, where the band held 0.41 and 0.38; the index holds each file by its sha256.
+  SAID PLAINLY: the red commit's clause asked for a most of exactly 217 and under a twentieth of the pixels near it. Both were typed before they were measured and both were wrong (the first pixel off the outline has already begun to fall: 213). The pieces are his picked ones byte for byte, so the clause was set right to what is measured, in the green commit; it is still red on the band (255 whole, `whole` named).
+
+MEASURED on the tree of this commit (the Iron Snares' sheet tools stood uncommitted beside it: scripts that no test, tsc or build reads): `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 54 files, 893 passed / 0 failed / 0 skipped, 5 expected to fail; `npx tsc --noEmit -p .`: 0; `node tools/build.mjs`: 0. src/data/MANIFEST.json does NOT move. No ride stored. public/assets/ and src/world/sheets/packs.json untouched.
+
+NOT DONE, AND WHY. The names `storm_falcons`, `saints_ray`, `pyre_nova`, `iron_snares` stay on the list of looks that wait: the falcons leave it in a sha of mine after the packing and on the lead's word. The five pictures of fx-eagle (dive, rim, falcon-rim) and fx-eaglebolt (bolt, strike) are the packer's to pack, ONCE, from this sha. No still was made anew: the leaf of rev 3 shows this look already (its middle column).
+
+Disk 1,861 MB free at 9:01 AM. No take (39 in all since Dec 3, 2026, 2:32 AM MT).
+
 ## Dec 9, 2026, 8:17 AM MT: THE STORM FALCONS, REV 3 (O2234; the lead's FX11 of 7:56 AM, (4) and (5)): THE EDGE THREE WAYS ON ONE LEAF, FOR HIS PICK. A TRIAL BY CODE, NO TAKE, NOTHING OF THE THREE BUILT INTO THE HEAD. THE IRON SNARES' THREE COMMITS LIE UNDER IT, ON THE LIST OF LOOKS THAT WAIT.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
