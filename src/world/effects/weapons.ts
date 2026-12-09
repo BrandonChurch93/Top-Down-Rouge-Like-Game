@@ -75,6 +75,8 @@ export interface ShapePainters {
   falcon(settings: SettingsOf): WorldPainter;
   /** The Saint's Ray's beam (ray.ts): it reads what is left of its shape itself. */
   ray(settings: SettingsOf): WorldPainter;
+  /** The Iron Snares' trap, its snap and the Maw's bites and pull (snares.ts): it reads what is left of its shape itself. */
+  snare(settings: SettingsOf): WorldPainter;
 }
 
 /** One line of the register: a weapon's id of the data and the painter of its shapes, in every form. */
@@ -349,6 +351,12 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // beam from the knight, relaid every tick of its full circle; evolved, two boxes, two beams (ray.ts).
     // (the beam where it will appear, a box in the phase `tell` through the wind-up, is not drawn: notTell)
     { look: 'saints_ray', painter: notTell(only('box', of.ray(settings))) },
+    // THE IRON SNARES (game-plan/BALANCE-weapons.md l.603; the lead's order of Dec 9, 2026, 3:57 AM MT): a circle a
+    // snare, waiting (a tell until it arms, armed after) and sprung; evolved, the Maw of the Pit (snares.ts).
+    // PICK: NOT notTell. The circle in the phase `tell` is the trap as it lands, the weapon's own iron and no
+    // shape on the floor before a blow; the painter lays the trap on it. Not in the plan's list of what a danger
+    // mark holds down (l.1208); a ground effect, held under the plan's cap by its own painter (l.1211).
+    { look: 'iron_snares', painter: only('circle', of.snare(settings)) },
     // THE UNBROKEN CHARGE (the fusion of the Lance and the Bulwark; the mapper's row O961; the lead's rulings of
     // Dec 5, 2026, 2:05 AM MT on the look's sheet): a capsule a thrust, THE LANCE'S OWN, untinted; a circle the
     // wave, its front run out by the painter with the warm ring inside it (unbroken.ts); a wind-up lays nothing.

@@ -99,10 +99,15 @@ const line = (b: FrameBook = book) => {
 const lay = (it: WorldItem, now: number, over: Partial<WorldSink> = {}, b: FrameBook = book): Laid => { const s = sink(now, over); line(b).painter(it, s.sink); return s.laid; };
 const near = (a: number, b: number, eps = 1e-9): boolean => Math.abs(a - b) <= eps;
 const PALETTES = ['default', 'red_green', 'blue_yellow'];
-/** The radius the paint of a picture stands inside, as it is laid: its part's own, by the share it is drawn at. */
+/**
+ * The radius the paint of a picture stands inside, as it is laid: the farthest paint of any strength from the
+ * frame's anchor as its cut MEASURED it (pieces/index.json, farthestPaintPx, a share of the part's radius), by
+ * the share of its frame the picture is drawn at.
+ */
 const radiusOf = (p: Pic): number => {
   const whole = FRAMES.get(p.frame)!;
-  return (p.frame === MAW_FRAME ? JAWS : TRIGGER) * Math.max(Math.abs(p.sx) / whole.wL, Math.abs(p.sy) / whole.hL);
+  const [r, cut] = p.frame === MAW_FRAME ? [JAWS, mawCut] : [TRIGGER, snareCut];
+  return ((r * cut.farthestPaintPx) / cut.partRadiusPx) * Math.max(Math.abs(p.sx) / whole.wL, Math.abs(p.sy) / whole.hL);
 };
 /**
  * How strongly the floor at a place is painted over by all that was laid, the parts over each other as a screen
@@ -330,7 +335,8 @@ describe('the Maw of the Pit', () => {
       const l = lay(maw(), SPRUNG + k);
       const strokes = l.parts.filter((p) => p.shape === 'fade');
       expect(strokes.length, `${k}`).toBeGreaterThan(0);
-      expect(reach({ pics: [], parts: strokes }), `${k}`).toBeLessThanOrEqual(PULL_R + 1e-9);
+      // a stroke's far end, on its own line, stands inside the pull's radius
+      expect(Math.max(...strokes.map((p) => Math.hypot(p.x - AT.x, p.y - AT.y) + Math.abs(p.sx) / 2)), `${k}`).toBeLessThanOrEqual(PULL_R + 1e-9);
       const head = Math.min(...strokes.map((p) => Math.hypot(p.x - AT.x, p.y - AT.y) - Math.abs(p.sx) / 2));
       expect(head, `${k}`).toBeGreaterThanOrEqual(JAWS - 1e-9);
       expect(head, `${k}`).toBeLessThan(last);
