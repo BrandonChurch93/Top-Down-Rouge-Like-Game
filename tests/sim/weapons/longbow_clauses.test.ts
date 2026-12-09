@@ -30,9 +30,12 @@
 // words): the arrow leaves on the tick the draw is over and flies its first stretch on that same tick; it
 // hits along its whole path of a tick; a prop in its path is given to the field and spends none of its hits.
 //
-// NOT HELD HERE, the plan silent or its line not kept, each named in the report of this sha: l.302 under
-// Attack speed (the test of l.302 below stands on no gain of the build); a shot whose target has left the
-// reach by the release.
+// TWO RULINGS OF THE LEAD HELD HERE (his mail of 7:36 AM MT, Dec 9, 2026):
+//   l.302 is the count with no gain of Attack speed: "THE ROWS HOLD AND l.302 GIVES WAY ... no cap is built".
+//     Under Attack speed the arrows alive are as many as the rows give: the test of it reckons the count from
+//     the row's speed, the range and the scaled cooldown, and says the count in its name.
+//   A target that has left the reach by the release: "no arrow leaves and the cooldown is spent, as built: the
+//     draw was made."
 //
 // The beds stand on the view of 1 BY NAME (helper.ts, weaponFixture: BED_VIEW; most_build.ts, builtMost). The
 // tests of the view's margin lay the view by hand, narrower than the aim's reach, and say so; no other test
@@ -80,6 +83,7 @@ const AREA: Build = { name: 'the most Area a build holds', most: ['area'], relic
 const QUIVER: Build = { name: 'the Quiver at its last rank', most: [], relics: ['relic_quiver'] };
 const FLETCHING: Build = { name: 'Fletching at its last rank', most: [], relics: ['relic_fletching'] };
 const RELIQUARY: Build = { name: 'the Reliquary at its last rank', most: [], relics: ['relic_reliquary'] };
+const SPEED_QUIVER: Build = { name: 'the most Attack speed a build holds and the Quiver at its last rank', most: ['speed'], relics: ['relic_quiver'] };
 
 interface Bed {
   fx: WeaponFixture;
@@ -168,6 +172,14 @@ function turned(a: number, c: number): number {
 /** The ticks an arrow that meets nothing flies at the most: its range over its stretch of a tick, and one for the rounding. */
 const flightTicks = (b: Bed): number => Math.ceil(range / b.step) + 1;
 
+/** The ticks an arrow that meets nothing is in flight: its range over its stretch of a tick, a whole count of ticks. */
+const aloftTicks = (b: Bed): number => Math.ceil(range / b.step);
+/**
+ * The shots whose arrows are in flight at once, AS THE ROWS GIVE IT: a shot leaves every scaled cooldown and its
+ * arrows fly `aloftTicks`, so as many shots are aloft as cooldowns begin inside one flight.
+ */
+const shotsAloft = (b: Bed): number => Math.ceil(aloftTicks(b) / b.gap);
+
 /** Runs the bed to the end of the tick the first shot's arrows leave on (a foe stands in reach from the first tick). */
 function released(b: Bed): Flight[] {
   run(b.fx, b.draw + 1);
@@ -187,6 +199,10 @@ describe('the premise of these tests: the data and the test\'s own counts agree'
       expect(b.gap).toBeGreaterThan(b.draw);
     });
   }
+  it('under the most Attack speed the rows outrun l.302: on some row more shots than one are in flight at once, and with no gain on none', () => {
+    expect(rows.some((r) => shotsAloft(bed(r, SPEED)) > 1)).toBe(true);
+    for (const r of rows) expect(shotsAloft(bed(r)), r.label).toBe(1);
+  });
   it('the most Attack speed, the most Area, the Quiver, Fletching and the Reliquary each give a build more than none', () => {
     const r = rows[0]!;
     const none = bed(r).fx.state.build.derived;
@@ -352,6 +368,33 @@ for (const r of rows) {
       for (let n = 0; n < b.draw; n++) {
         run(b.fx, 1);
         expect(flying(b), `tick ${n} of the draw`).toEqual([]);
+      }
+      run(b.fx, 1);
+      expect(flying(b).length).toBe(b.arrows);
+    });
+
+    it('a target that has left the reach by the release: no arrow leaves and the cooldown is spent (as built, the lead\'s ruling of 7:36 AM MT Dec 9, 2026): though it is back in reach on the next tick, the next arrow leaves a whole cooldown and a draw after the first shot began', () => {
+      const b = bed(r);
+      // The premise: the draw is over more than a tick before the next shot begins.
+      expect(b.gap).toBeGreaterThan(b.draw + 1);
+      const target = foe(b, reach * (1 - HAIR));
+      const home = { ...target.pos };
+      const o = off(b, reach * (1 + HAIR));
+      // The shot begins on the first tick, the foe in reach.
+      run(b.fx, 1);
+      // The test moves it a hair past the reach for the rest of the draw and the tick of the release.
+      target.prev = { ...target.pos };
+      target.pos = { x: b.fx.state.rider.pos.x + o.x, y: b.fx.state.rider.pos.y + o.y };
+      for (let n = 1; n <= b.draw; n++) {
+        run(b.fx, 1);
+        expect(flying(b), `tick ${n}`).toEqual([]);
+      }
+      // Back in reach from the tick after the release.
+      target.prev = { ...target.pos };
+      target.pos = home;
+      for (let n = b.draw + 1; n < b.gap + b.draw; n++) {
+        run(b.fx, 1);
+        expect(flying(b), `tick ${n}`).toEqual([]);
       }
       run(b.fx, 1);
       expect(flying(b).length).toBe(b.arrows);
@@ -654,6 +697,22 @@ for (const r of rows) {
       }
       expect(most).toBe(b.own);
     });
+
+    for (const build of [SPEED, SPEED_QUIVER]) {
+      const at = bed(r, build);
+      it(`with ${build.name}, the arrows alive at once are as many as the rows give (the lead's ruling on l.302: the rows hold, no cap is built): ${at.arrows * shotsAloft(at)}, ${at.arrows} a shot and ${shotsAloft(at)} shot(s) in flight (a shot every ${at.gap} ticks, an arrow's range ${aloftTicks(at)} ticks)`, () => {
+        const b = bed(r, build);
+        foe(b, reach * NEAR);
+        let most = 0;
+        // Watched from the first shot until one shot more than fly at once has left and flown out.
+        const ticks = b.draw + (WATCH + shotsAloft(b)) * b.gap + aloftTicks(b);
+        for (let n = 0; n < ticks; n++) {
+          run(b.fx, 1);
+          most = Math.max(most, flying(b).length);
+        }
+        expect(most).toBe(b.arrows * shotsAloft(b));
+      });
+    }
 
     it('with the Quiver at its last rank a shot is the row\'s arrows and the Quiver\'s: on one foe the row\'s own deal the full hit, and of the Quiver\'s as many as `quiver_extra_same_target_cap` deal the Quiver\'s share', () => {
       const b = bed(r, QUIVER);
