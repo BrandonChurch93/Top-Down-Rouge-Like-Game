@@ -44,6 +44,8 @@ import { planShadow } from './stones';
 import type { StoneShadow } from './stones';
 
 export const FALCON_LOOK = 'storm_falcons';
+/** The form whose painter says the word of a look held down inside a danger mark: the Eagles (weapons.ts, where the line is named). */
+export { FALCON_HELD_FORM } from './weapons';
 export const FALCON_PART = 'fx-falcon';
 /** The radius the part is cut for (assets-src/fx-falcon/part.json, size.setting). */
 export const FALCON_PART_SETTING = 'w_falcons_strike_radius_L';

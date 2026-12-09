@@ -551,7 +551,11 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // and what his mutations leave on the ground and in the air (kit/03-METHOD.md l.103), on their shapes.
   // A look that waits on the lead's look is not handed over (WAITS_ON_A_LOOK).
   const lines = [...weaponLines(frameInfo), ...mutationLines(frameInfo)].filter((l) => !WAITS_ON_A_LOOK.includes(l.look));
-  for (const l of lines) paint(PACK, 'shape', l.look, any, l.painter);
+  for (const l of lines) {
+    paint(PACK, 'shape', l.look, any, l.painter);
+    // a form with a painter of its own (ShapeLine.forms): the register finds it before the look's
+    for (const [form, painter] of Object.entries(l.forms ?? {})) paint(PACK, 'shape', l.look, form, painter);
+  }
   // The scene's line from the knight to each hit stood "for every weapon's swing, shot and area, which the
   // frozen contract gives the scene no way to see" (src/scenes/level/STAND-INS.md l.25). The scene sees them
   // now and each is painted on its shape, so the line is laid no more.
