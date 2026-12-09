@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 3:28 AM MT, Dec 9: rev 204 widened to thirteen mails; its page in the making (a note for the half-hour push, no hand-in)
+
+- NOT A HAND-IN. CHANGE OF MY PICK of 3:11 AM MT: the scope of rev 204 was set at the lead's mail of 3:08 AM MT; his mail of 3:17 AM MT (things 165 to 167) names itself for rev 204, so the rev is opened once more and lays it, with the marks' painter's mails of 3:12 AM and 3:18 AM MT and the weapons' builder's of 3:16 AM MT: thirteen mails, twelve kept as files and quoted, one (the lead's of 2:35 AM MT) told from my notes. The scope ends at the marks' painter's of 3:18 AM MT.
+- THE STORE OF THE REV, MEASURED by its script at 3:25 AM MT, not yet a page and not pushed: 1111 open rows of 2227 ids; 4 closed (O260, O591, O2208, O2211); 6 new (O2222 to O2227); 15 under another wait. By wait: the lead 378, nothing 369, another owner 183, Brandon 77, not owed 73, UNKNOWN 29, the data 2.
+- O591, MY PICK: closed on the lead's ruling of 3:17 AM MT (its wait met as built, no cure) with tests of main named. MEASURED by me on main 988badfc: a5b800cd and c2f193ae lie under it by ancestry (exit 0 each); `src/world/marks/paint.ts` l.155, l.1484, l.1504 and `src/world/marks/numbers.ts` l.1008, l.1149, l.1151 hold what the lead names; `tests/world/marks/looks.test.ts` l.428 and l.824 and `tests/world/marks/lane-whole.test.ts` l.193 and l.213 stand there by name. NOT RUN by me. The line of looks the lead leaves open is a new row, O2227, waiting on the floor pictures of land 4.
+- THE HEADS, MEASURED again at 3:18 AM MT by `git ls-remote origin`, no fetch: `agent/weapons-lance-clauses` 09987770 (new; mailed to the lead, not yet taken, STATED by its owner); `agent/scene-dead` c541b9ec and `agent/door-cover` e184712d, each moved since 3:08 AM MT. None is in my clone.
+- KEPT FOR REV 205, each a file, not laid in rev 204: the third screens' helper's mail of 3:22 AM MT (O2197 handed in, O2142 taken up), the contract's builder's of 3:24 AM MT (O1940; it names e184712d) and the field's builder's of 3:25 AM MT (O2219, O2221).
+- CAUGHT in the making by an assert of the chain, before any page: one line of the chain's maker expected the parent line of the rev before in its old numbering; set right in the maker, nothing of the page touched.
+- FREE DISK, MEASURED at 3:28 AM MT: 1340 MB.
+- NOT RUN: the whole `npm test`, tsc, the build; my own list on rev 204, which has no commit yet.
+
 ## 3:11 AM MT, Dec 9: rev 204 in the making; a fault of mine said; two stamps set right
 
 - NOT A HAND-IN: rev 204 of `work/OWED.md` is being made over rev 203 bc6a7a11, which the lead took at 2:52 AM MT (STATED, his mail). It lays nine mails: the lead's of 2:35 AM, 2:52 AM, 2:59 AM and 3:08 AM MT, the second screens' helper's of 2:35 AM, the scene's builder's of 2:44 AM and 2:54 AM, and the marks' painter's of 2:52 AM and 3:01 AM MT. The scope closes at the lead's of 3:08 AM MT, MY PICK; what comes after goes into rev 205.
