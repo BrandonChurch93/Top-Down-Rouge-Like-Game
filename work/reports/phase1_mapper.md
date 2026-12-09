@@ -1,5 +1,11 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 7:56 PM MT, Dec 8: rev 194 in the making: three more mails laid in its body; the disk; no hand-in yet
+
+- STATED until the rev stands: the body of rev 194 is written and is being run against its own checks; it lays the lead's things 116, 117 and 118, the scene's builder's mail of 7:39 PM and the contract's builder's mail of 7:47 PM.
+- MEASURED: free disk fell to 1,295 MB at about 7:47 PM, under the lead's line of 1,300 MB, and stood at 1,488 MB at 7:48 PM after I packed my own old scratch files under /tmp; nothing inside .git touched, no gc, no repack. The cause is mine: one git call on a sha not in my clone, made without the no-lazy-fetch setting, so the clone fetched that commit and its history. Said to the lead in one line at 7:48 PM.
+- NOT DONE: the rev itself, the sixteenth cut of LAND1, the read anew of the moved reports. NOT RUN: the whole npm test, tsc, the build.
+
 ## 7:36 PM MT, Dec 8: rev 194 in the making: the sweep read, the body being written; no hand-in yet
 
 - MEASURED: every open row that names a sha landed with T60 is read against main 8c47a60e by ancestry and by the test files its commits move (by `git diff-tree` and `git ls-tree`); no test is run by me.
