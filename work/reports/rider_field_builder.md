@@ -1,3 +1,141 @@
+## Dec 9, 2026, 8:46 AM MT: THE RING'S PART OF THE CAMERA (the lead's order rf10 of 6:02 AM, its first part; OWED O2242, with C21, C22, C23), TESTS ALONE, over 1453838a
+
+Branch `agent/rider-field-first-ten-sweep`, one commit of tests over my taken hand-in
+1453838a4126048d6a9671c1ca78e625eb7ec228: b1ad232ceb1db4c53825205f17f83f739a230494 (main 988badfcc1f3260a6bc346f61221a67cef699955, T61, lies
+under it by the merge 1a8a04e5; never rebased, never forced). The paths of mine that move:
+tests/sim/rider/camera-ring-clauses.test.ts (new) and this report. NO FILE UNDER src MOVED, no MANIFEST, no
+stored ride, no PICK new. Free disk 2571 MB (MEASURED `df -m`, 8:46 AM).
+(rf11, the carrier's cure, is NOT under this piece: it stands on its own branch, held, the entry below.)
+
+THE METHOD is the sweep's: one exact change at a time laid over src/sim/rider/index.ts, the camera's tests
+run against it, the file put back ("src clean: true" at each batch's end, MEASURED), each survivor read
+beside the plan's line, one test for each clause no test held, each seen red on its throwaway change in the
+real tree. The tool, the lists and the logs are probes of mine outside the repo (/tmp/o-box/sw: g, gsurv).
+NO CLAUSE OF THE PLAN WAS FOUND RED BY ITSELF. No fault a player would meet in the first ten minutes was seen.
+
+BATCH G (MEASURED, 6:06:23 to 7:04:29 AM, niced): 92 changes over the ring's part of the camera (ringFit,
+which fight has a ring, the weights, the aim, the ease, the stands, the lead, the top stop, the rectangle)
+against the camera's 21 files (camera-clear-hold, camera-foot-ease, camera-held, camera-knight-clear,
+camera-lead-cap, camera-ring-top, camera-shown, camera-tray, camera-walls, camera-warning-aim, camera,
+field-zoom-first-ring, field-zoom-ridden, field-zoom-ring-sum, field-zoom-ring, field-zoom-start,
+prev-at-rest, ring; integration settle-camera, ring-frame, ring-shown): 77 red, 15 green; none skipped or
+hung, no file failed to load. Beside it: tries and probes in a side copy on this machine (which reads no
+file of the tree) and, from 7:05 AM, the red and the commit of rf11; so a red of G stands, and a green of
+G is asked again alone, below.
+THE 15 SURVIVORS AGAIN (MEASURED, 8:19:52 to 8:32:43 AM, alone, niced, the real tree) against the camera's 23
+files (the 21, camera-tray-windows and field-zoom) and the new file, 24 files, 1,050 tests a run:
+ 5 red, 10 green; every red in the new file alone, the 23 older files green on all 15; src clean: true.
+ - red: G09 (2 tests), G12 (2), G20 (1), G22 (1), G67 (1);
+ - green: G15, G33, G34, G48, G49, G63, G78, G79, G87, G90.
+ Beside it: nothing but the writing of this entry's text.
+
+DOES A LINE OF THE PLAN HOLD IT, change by change (G01 to G92; "red" names the files that caught it):
+ - G01 to G08, the fit. The band on each side (BALANCE-feel.md l.132, "0.40 L outer stake/wall band on each
+   side"), the HUD-clear rectangle and not the window (l.176, "fits inside the HUD-clear rectangle"), the
+   need by both sides, no zoom in under 1.00 (l.136, "eases the camera out"), the two caps (l.136, l.448;
+   l.176, the upright phone's 1.00), the knight's room in the zoom (kit/addenda/018, rule 1). A LINE HOLDS
+   EACH; all 8 red (camera-clear-hold, camera-held, camera, camera-knight-clear).
+ - G09, the zoom with boss_camera_fit off. A LINE HOLDS IT (l.136, l.446). GREEN: A TEST WRITTEN.
+ - G10, G11, G13, G14, G16 to G19, the cap and the held ring (l.136; kit/addenda/019, rules 1 and 4; the
+   room less the band and his body, 018 rule 1). A LINE HOLDS EACH; all 8 red (camera-held and others).
+ - G12, held though the width misses. A LINE HOLDS IT (019 rule 4, "a miss by the window's width stay[s]
+   with line 176 as written"). GREEN: A TEST WRITTEN.
+ - G15, held with boss_camera_fit off. NO LINE: the plan names no held ring with the flag off (the reading
+   is my PICK in the code, and the flag is on in the data). Green; no test.
+ - G20, G21, G22, which fight has a ring view. A LINE HOLDS EACH (work/CAMERA.md, the rule, 6; the
+   manager's rulings of 8:40 PM MT, point 5, "however it ends"). G21 red (camera). G20 (a dead boss still
+   in the state) and G22 (the level's end, the clock held `cleared`) GREEN: A TEST WRITTEN FOR EACH.
+ - G23 to G35, the weights (019 rule 1, a held ring stood on; 018 rule 1, a ring that fits with the room
+   above; l.176, the upright phone's follow, the blend 0.65 to 0.35, the fitting axis clamped). A LINE HOLDS
+   EACH. 11 red. G33 (the fitting axis up and down blended) and G34 (the missing axis across locked) green,
+   no test: they show only where a ring misses by the width while the height fits, and that is in no
+   window. A window wider than tall has its height no more than its width and the strip takes from the
+   height alone, so a miss by the width is a miss by the height too; a window taller than wide follows him
+   (l.176). And a miss by the width at all is in no window wider than tall at the plan's area: by l.41 to
+   l.44 its width is at least sqrt(view_area_L2), 18 L, and the widest ring's outer span over the cap is
+   18.8 / 1.25, 15.04 L (STATED, the plan's own figures of l.132, l.136, l.443). The plan has no line for a
+   wide window that misses on both axes.
+ - G36 to G46, the aim through a warning (the lead's ruling of Dec 6, 10:05 PM MT; kit/addenda/007, rule
+   6; ENEMIES-bosses.md l.78). A LINE HOLDS EACH; all 11 red (camera-warning-aim, camera-shown,
+   camera-foot-ease, camera).
+ - G47 to G60, the ease (CAMERA.md rules 3, 6 and 7; Reduce motion, the manager's point 7). A LINE HOLDS
+   EACH but two; 12 red. G48 and G49 (a new weight alone, the zoom unchanged, starts no ease) green, no test
+   YET: a weight changes with the zoom unchanged only when a ring's rim changes in a fight, and on that the
+   plan is silent (QUESTION 3).
+ - G61 to G69, the stands (019 rule 2; 018 rules 1 to 3). A LINE HOLDS EACH. 7 red. G63 (the stand goes on
+   past the two places) green, no test: the ring's hold of the same step keeps him inside the floor, so the
+   stand is never asked past either place; no ride reaches it. G67 (the whole room though the zoom gives
+   less) GREEN: A TEST WRITTEN (018 rule 2; it shows on the plan's iPad with a lord's ring).
+ - G70, G71, G72 = C21, C22, C23, the lead in a ring (l.173, "Lead drops to 0.0 L inside a fitted boss
+   ring"; the lead's ruling of Dec 5, 12:45 PM MT; kit/addenda/033, rule 3). A LINE HOLDS EACH; all 3 RED,
+   by tests/sim/rider/field-zoom-first-ring.test.ts alone (G70 6 tests, G71 6, G72 4). No new test: they
+   are held. What the plan does not say of the lead in a ring is QUESTION 1.
+ - G73 to G81, the top stop on the upright phone (the lead's rulings of Dec 6, 2:25, 3:29 and 3:58 PM MT;
+   a lever, on as a working value; the plan has no line). 7 red (camera-ring-top). G78 (the release a tick
+   late) and G79 (the release a straight line) green, no test: they show in the ease alone.
+ - G82 to G92, the rectangle (CAMERA.md rule 4; l.176, "never letting the knight get closer than 3.0 L to
+   the edge"). A LINE HOLDS EACH. 9 red. G87 (no keeping from the edges across) and G90 (the keeping across
+   with no ease) green, no test: the keeping across is read only on a blended axis across, which is in no
+   window (as G33 and G34).
+ SO: 92 changes; 77 red in the tests that stood; 5 green with a line of the plan and a test written now
+ (G09, G12, G20, G22, G67); 10 green with no test, one line each above (G15, G33, G34, G48, G49, G63, G78,
+ G79, G87, G90).
+
+THE NEW TESTS (10: 3 beds and 7 clauses), tests/sim/rider/camera-ring-clauses.test.ts, each clause seen red
+in the real tree in the run above; the limit is the folder's named TEST_LIMIT_MS (ride-limit.ts):
+ (1) boss_camera_fit (l.136, l.446): the bed (the made data has the flag on, and under it some window of the
+     plan zooms out for some ring); with the flag off no ring zooms the camera out in any window of the
+     plan; with the flag off a warning and a fight ridden show the window's own sides on every tick. Red on
+     G09 (2).
+ (2) a miss by the window's width is no held ring (019 rule 4), in two windows worked from the ring's span,
+     the band and the caps (none of the plan's: no window of the plan misses by its width): the ring is not
+     held, though the frame misses by the height at the cap. Red on G12 (2).
+ (3) the way back starts when the fight ends, however it ends (CAMERA.md rule 6; the manager's point 5):
+     the bed; a fight whose stage is `dead` while it still stands in the state goes back as a cleared one
+     does, tick for tick, and stands at 1.00 after boss_camera_ease_s (red on G20); the level's end, the
+     clock held `cleared`, by the settling's own ticks (rider.settleCamera), the same way back (red on G22).
+ (4) a ring that fits where the cap stops the zoom short of the box (018 rule 2): the bed (the plan's
+     windows hold such a ring); the lock stands at the cap, the outer ring's lower edge on the lower edge of
+     the HUD-clear rectangle, and above the ring lies what room the cap leaves, less than the room asked.
+     Red on G67 (1).
+
+QUESTIONS FOR THE LEAD (no pick of mine, by the order; what is built is said, the figures of a probe of mine
+in the side copy, STATED, held by no test):
+ Q1. HOW FAR THE VIEW LEADS IN A RING THAT DOES NOT FIT. BALANCE-feel.md l.173: "Lead drops to 0.0 L inside a
+     fitted boss ring or when Reduce motion is active"; l.176 names the blend as "0.65 knight position, 0.35
+     ring centre" and says nothing of the lead; for the upright phone it says "normal knight follow". BUILT
+     (src/sim/rider/index.ts l.626 to l.637, l.698 to l.699): on a locked axis no lead; on the upright phone
+     the whole lead; on a blended axis the lead is taken off by the ring's weight where the view aims and
+     again where the rectangle is laid, so 0.65 x 0.65 of the field's lead shows. Is the lead on a blended
+     axis 0 (the blend is of his position), 0.65 of the field's (the blend is of the field's view), or as
+     built?
+ Q2. AT THE RING'S WALL IN A BLEND. l.176 gives the blend and the 3.0 L from the edge and no stop at the
+     ring's wall; l.405 gives markers for what is off screen. BUILT: nothing stops the view at the ring's
+     wall; with him at the wall the ground past it is shown on his side and the far wall is out of view.
+     Is ground past the wall to be shown, or does the view stop at the outer ring where it can?
+ Q3. A RIM THAT CHANGES IN A FIGHT. ENEMIES-lords.md l.377 ("The phase changes the rim from 8 L to 6.25 L"),
+     l.409, l.411; the plan says nothing of the camera there. BUILT: the rule is read anew each tick with the
+     rim as it stands (ring.r). By the probe: computer 16:9, the zoom stays at the cap, the 6.25 L rim fits,
+     and the view goes from the blend to the lock over boss_camera_ease_s (2.73 L, at most 0.06 L a tick, no
+     jump); iPad, the zoom goes from 1.25 to 1.223 and the view to the lock (2.9 L, at most 0.11 L a tick);
+     sideways phone, nothing moves; upright phone, the view moves 0.29 L (the top stop). While the wall
+     creeps in tick by tick the ease starts anew each tick, so the view waits until the wall stands and then
+     eases. Is that the camera wanted at a rim that closes (and one that opens again, "a harmless rim
+     reset", l.411)? G48 and G49 get their test when this is ruled.
+
+MEASURED ON b1ad232ceb1db4c53825205f17f83f739a230494, niced, alone:
+ - 8:19 AM: `npx vitest run tests/sim/rider/camera-ring-clauses.test.ts` on the src as taken: 10 of 10 passed.
+ - the gate, 8:33:22 to 8:46:33 AM: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/rider
+   tests/sim/field`: 114 files passed, 0 failed; 2,278 tests = 2,277 passed + 1 expected fail, 0 failed, 0
+   skipped; 773.85 s. Beside it: one push of the branch at its start, the reading of files and the writing
+   of the next batches' lists (text, and a count of their finds by node); no test.
+
+NOT RUN: the whole `npm test`, `npm run build`, the bots, the play proof (not asked, the order), every test
+outside tests/sim/rider and tests/sim/field.
+UNKNOWN: what a player sees at a rim that changes, on a whole ride of the Sovereign's fight (the figures of
+Q3 are of a probe on a bare bed, STATED).
+NEXT (O2269): the unswept rider parts, the ones a first ride meets in its first ten minutes first.
+
 ## Dec 9, 2026, 5:59 AM MT: THE THREE FILES OF WALLS, barriers.ts, maps.ts, solids.ts OF src/sim/field (the lead's order of 2:16 AM, its last part, and his yes of 4:37 AM; OWED O2221, its last part), TESTS ALONE, over c2542e52
 
 Branch `agent/rider-field-first-ten-sweep`, one commit of tests over my taken hand-in
