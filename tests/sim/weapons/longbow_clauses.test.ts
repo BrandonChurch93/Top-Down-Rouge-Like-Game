@@ -21,8 +21,8 @@
 //   l.312: "Aim: Nearest within 7.0 L; holds when nothing is in reach. Stats: everything counts: Damage, Attack
 //     speed, Area (arrow size only, not range), Projectile count (Quiver), Projectile speed and pierce
 //     (Fletching), Critical hits; Duration does nothing. Big targets: full damage plus the evolved bonus."
-//   l.66: "`aim_reach_nearest_L` = 7.0 (L): reach for Nearest ..., measured centre to centre."
-//   l.69: "`aim_view_margin_L` = 1.0 (L): a foe is a target only while its centre is inside the view plus this
+//   l.68: "`aim_reach_nearest_L` = 7.0 (L): reach for Nearest ..., measured centre to centre."
+//   l.71: "`aim_view_margin_L` = 1.0 (L): a foe is a target only while its centre is inside the view plus this
 //     margin".
 // game-plan/BALANCE-build.md l.35 ("period = max(cooldown_min_s, row_period / (1 + p_attack_speed + Hourglass))").
 //
@@ -327,7 +327,7 @@ for (const r of rows) {
     }
   });
 
-  describe(`the Longbow's aim, ${r.label} (BALANCE-weapons.md l.66, l.69, l.287, l.300, l.312)`, () => {
+  describe(`the Longbow's aim, ${r.label} (BALANCE-weapons.md l.68, l.71, l.287, l.300, l.312)`, () => {
     it('a foe a hair inside the reach is shot at; with a foe a hair past it the bow holds', () => {
       const inside = bed(r);
       foe(inside, reach * (1 - HAIR));
@@ -487,7 +487,7 @@ for (const r of rows) {
 
     // THESE TWO TESTS ARE ABOUT THE VIEW and lay it by hand: a view as wide and as high as the aim's reach, so
     // that a foe can stand in reach and outside the view and its margin. They stand on no start value of the data.
-    it('a foe in reach whose centre is outside the view and its margin is no target (l.69): with it alone the bow holds', () => {
+    it('a foe in reach whose centre is outside the view and its margin is no target (l.71): with it alone the bow holds', () => {
       const b = bed(r);
       b.fx.state.view.w = reach;
       b.fx.state.view.h = reach;
@@ -502,7 +502,7 @@ for (const r of rows) {
       }
     });
 
-    it('a foe in reach outside the view and its margin starts no shot and spends no cooldown (l.69): when it comes into view after a wait, the shot starts on that tick and the arrow leaves a draw later', () => {
+    it('a foe in reach outside the view and its margin starts no shot and spends no cooldown (l.71): when it comes into view after a wait, the shot starts on that tick and the arrow leaves a draw later', () => {
       const b = bed(r);
       b.fx.state.view.w = reach;
       b.fx.state.view.h = reach;
@@ -524,7 +524,7 @@ for (const r of rows) {
       expect(flying(b).length).toBe(b.arrows);
     });
 
-    it('a foe in reach outside the view and its margin draws no arrow (l.69): with a foe in view further off, every arrow leaves at the one in view', () => {
+    it('a foe in reach outside the view and its margin draws no arrow (l.71): with a foe in view further off, every arrow leaves at the one in view', () => {
       const b = bed(r, QUIVER);
       b.fx.state.view.w = reach;
       b.fx.state.view.h = reach;
