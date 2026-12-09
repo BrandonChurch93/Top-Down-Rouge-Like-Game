@@ -1,5 +1,12 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 9:29 AM MT, Dec 9: note, OWED rev 212 is being written; its scope is eight mails
+
+- REV 212, NOT DONE, nothing committed yet: its scope is eight mails and ends, FIRM, at the lead's mail of 9:11 AM MT (his things 302 to 328); what comes later is rev 213's. The eighth mail is the lead's of 9:11 AM MT; the seven before it are named in the note of 9:08 AM MT below. Each is kept as a file.
+- STATED until the page stands (the figures of my own script on the store of the rev, held by no test): 1178 rows open of 2310; 7 new rows, 5 rows moved, 2 rows closed. The page itself is being generated since 9:28 AM MT.
+- MEASURED: nothing new since the note below. The whole `npm test`, `tsc` and the build: NOT RUN.
+- Free disk, MEASURED by `df` at 9:29 AM MT: 1,230 MB. No new tree.
+
 ## 9:08 AM MT, Dec 9: note, OWED rev 212 under way; rev 211 is taken
 
 - STATED by the lead's mail of 8:56 AM MT (his things 302 to 315): rev 211 2613ca4d is taken for the round after T61 in the place of rev 210.
