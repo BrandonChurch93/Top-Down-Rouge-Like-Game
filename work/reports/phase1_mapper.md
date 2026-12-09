@@ -1,5 +1,26 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 6:27 PM MT, Dec 8: OWED rev 193 handed in
+
+- HAND-IN: rev 193 is b90983dc4d2a15e4514bcee42cb2eeb98188b8b2 on `agent/phase2-map`, written 6:18 PM MT, pushed 6:26 PM MT, mailed to the lead at 6:26 PM MT (each a clock read). MEASURED by `git log` and `git diff --no-renames --name-status`: one parent, rev 192 bb233b479e8823321e7ef53382ba471862345998; one path, `work/OWED.md`. The trailer stands once; the trailer check before the push reads no empty field. `src/data/MANIFEST.json` is not moved; no stored ride is moved. It is not for T60 (STATED, the lead's mail of 6:05 PM MT).
+- WHAT IT HOLDS: the lead's thing 114 (6:05 PM MT, six items) and thing 115 (6:11 PM MT, a to e), both "no row asked". Nothing of either that I could not place.
+- MEASURED by the list's own script on the pushed store: 1,117 open rows of 2,148 ids; 0 new, 0 closed, 0 under another wait. By wait: the lead 386, nothing 372, another owner 183, Brandon 73, not owed 72, UNKNOWN 29, the data 2.
+- WHERE EACH THING LIES (all STATED by the lead's two mails; none of it measured by me, the final head 5e30cdf8 is not in my clone):
+  - thing 114 items 1 and 2 (two quarters of the whole test green on the final head), item 6 (his status to Brandon), and thing 115 a to d (the third quarter, the whole test green in four quarters each by its reader alone, the five commands of the stores step, the landing waiting on his own checks): on the round's row O1685.
+  - item 3 (the programs check passes on the final head's build on the same one stored ride): on O2141, which stays open, not proven.
+  - item 4 (7faa1b4a taken for the first cut of the round after T60): on O2144, which stays the lead's, the taking made and the piece not landed; and on O2130.
+  - item 5 (his look at the corrected sheet; not ruled; his leaning said): on O2148 and O2136.
+  - thing 115 e (the fault of his landing script, mended): on O2147.
+- MEASURED on b90983dc, my own list alone: `npm run parts -- --check` exit 0; `npx vitest run tests/tools/parts`: 7 files, 54 passed, 0 failed, 0 skipped. NOT RUN: the whole npm test, tsc, the build, by the lead's order. Free disk 1,213 MB at 6:26 PM MT (MEASURED by `df`).
+- MEASURED by `git ls-remote` at 6:12 PM and 6:25 PM MT, no fetch: main c367cc51 still; `trial/t60f` 5e30cdf8, `trial/t60` 5264aa07, `trial/t60p` 8d3a343f. T60 has not landed.
+- MY PICKS (none marked with a plan line: each is a placing in the list, said on its row, the lead's to undo by one line):
+  - no new row for what 7faa1b4a leaves open by its owner's word (one dimmed row of the settings at the larger text size): O2130 holds it already from the lead's mail of 4:55 PM MT.
+  - the gold damage figure under the marks in the lord's picture: told on O2148 and O2136, no row of its own.
+  - O2148 stays the third screens' helper's, waiting on the lead's ruling; whose the cure is, the ruling will say.
+  - thing 115 e is told on O2147 as a fact of the lead's script; UNKNOWN whether it is that row's second line.
+  - where item 5 says O2132 for the plume fault, it is laid as O2148 (the lead's thing 116 of 6:20 PM MT says the same).
+- NOT DONE: the lead's thing 116 of 6:20 PM MT (his receipt of rev 192, taken for the first cut of the round after T60 in place of rev 191; my picks of it stand; the source of the measure of item 8; a fault of his picks script mended; his checks of the final head so far) came after the stamp of rev 193 and goes into rev 194, with the landing's sweep if T60 lands first (his forecast about 7:00 PM MT, STATED). Still owed by the lead: thing 64 and the four strips (rev 185).
+
 ## 6:12 PM MT, Dec 8: OWED rev 192 handed in
 
 - HAND-IN: rev 192 is bb233b479e8823321e7ef53382ba471862345998 on `agent/phase2-map`, written 6:03 PM MT, pushed 6:10 PM MT, mailed to the lead at 6:11 PM MT (each a clock read). MEASURED by `git rev-list --parents` and `git diff --name-only`: one parent, rev 191 0219b4ae582c4d2cd33e9414400fedd01d5c20cc; one path, `work/OWED.md`. `src/data/MANIFEST.json` does not move; no stored ride moves.
