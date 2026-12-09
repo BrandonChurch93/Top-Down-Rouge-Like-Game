@@ -1,5 +1,12 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 11:43 AM MT, Dec 9: OWED rev 215 in the making (a note)
+
+- NOT DONE, not pushed, not handed in: rev 215 of `work/OWED.md`, one commit over rev 214 (`513f2cbc`). Its scope: three mails, the lead's k184 of 11:14 AM MT (his things 360 to 381), the rider and field's builder's of 11:20 AM MT, the lead's k185 of 11:27 AM MT (his things 382 to 389).
+- MEASURED on my store outside the trees, by its script at 11:43 AM MT, before the page is made: 1204 open of 2340 ids; the lead 467, nothing 367, another owner 184, Brandon 80, not owed 75, UNKNOWN 29, the data 2; 11 new (O2330 to O2340), 15 moved, 1 closed (O2317, on the lead's word in k184). A figure of the page itself: none yet.
+- The heads of origin were read by `git ls-remote`, no fetch, at 11:31 AM MT. One head moved with no mail to me that names its sha: `agent/world-effects-looks` at 3db70819. Nothing is laid on it.
+- The whole `npm test`, `tsc` and the build: NOT RUN. No ride stored. `src/data/MANIFEST.json` not moved.
+
 ## 11:30 AM MT, Dec 9: OWED rev 214 handed in
 
 - REV 214: `513f2cbcb23f0e7b6561d48c74a26e991e00ff06` on `agent/phase2-map`, one commit over rev 213 (`3e35a0c0`), `work/OWED.md` alone; written 11:21 AM MT, pushed 11:29 AM MT, handed in to the lead by mail at 11:30 AM MT (each a clock read). `src/data/MANIFEST.json` not moved; no ride stored, none moved.
