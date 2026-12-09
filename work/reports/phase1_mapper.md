@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 10:52 AM MT, Dec 9: OWED rev 213 handed in
+
+- REV 213: `3e35a0c0508f4ca9eecb499a1a00aa6a8f07eb5f` on `agent/phase2-map`, one commit over rev 212 (`15b9b39b`), `work/OWED.md` alone; pushed 10:50 AM MT, handed in to the lead by mail at 10:51 AM MT. `src/data/MANIFEST.json` not moved; no ride stored, none moved.
+- SCOPE: six mails, ending at the lead's of 10:17 AM MT (his things 329 to 346), MY PICK. The lead's k183 of 10:31 AM MT (things 347 to 359) and the second screens' helper's hand-in mail of 10:49 AM MT go into rev 214: NOT DONE.
+- MEASURED on the page: 1189 open of 2324 ids; the lead 444, nothing 372, another owner 187, Brandon 80, not owed 75, UNKNOWN 29, the data 2. 14 new (O2311 to O2324), 10 moved from nothing to the lead (O2263, O2279, O2280, O2281, O2282, O2291, O2300, O2301, O2305, O2309), 3 closed (O450 on the lead's word; O1825 on the four giant test files of main, read and run by me; O1845, its three parts ruled, MY PICK). The mark of the first ten minutes stands on 46 open rows.
+- PICKS, each on its row of `work/OWED.md`: O2305 under the lead by my reading; O2314 one row for the lead's two lines; O2316 a row of its own; O2319 without the mark; O2323 placed under the scene; O2324 under the lead until his question reaches the capture's builder; no row for the lead's facts 332 and 341 nor for a giant whose land's rule turns the move.
+- COULD NOT PLACE: four heads of origin that had moved at my reading of 10:18 AM MT with no mail to me: `agent/screens-t58-one` 424d7141, `agent/screens-3-rows` 248a639d, `agent/world-effects-looks` b63d5e6d, `agent/capture` and `agent/capture-guard` 7bc2fdc6. Nothing is laid on them.
+- MEASURED on 3e35a0c0, niced, alone on this machine, 10:50 AM MT: `npm run parts -- --check` PASS; `npx vitest run tests/tools/parts`: 7 files, 54 passed, 0 failed, 0 skipped. The whole `npm test`, `tsc` and the build: NOT RUN.
+- MAILS: one to the lead (the hand-in, 12 lines); eleven low mails, one to each owner whose rows moved, at most 10 lines each, no answer owed. At 10:33 AM MT one line to the lead on his thing 354: row O2130 holds the Main Menu's two-line button, no new row, MY PICK.
+- Free disk, MEASURED by `df` at 10:50 AM MT: 1,230 MB. No new tree.
+
 ## 10:28 AM MT, Dec 9: note, OWED rev 213 under way, its scope widened to six mails
 
 - REV 213, NOT DONE, nothing committed: its scope is six mails now, the four of the note below and two more: the boss' builder's of 10:14 AM MT and the lead's of 10:17 AM MT (his things 342 to 346). Each is kept as a file. Widened and not split, MY PICK: the lead's mail of 10:17 AM MT sets right a thing of his mail of 10:08 AM MT (row O2095), and a rev that laid the first without the second would lay a fault known to be one.
