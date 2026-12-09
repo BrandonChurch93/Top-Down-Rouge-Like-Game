@@ -347,6 +347,22 @@ for (const r of rows) {
       expect(Math.max(...log.map((t) => t.rings.length))).toBe(b.count);
     });
 
+    it(`the weapon's own list of its rings (as built: pyre_nova.ts l.14, l.79), the most Attack speed a build holds: over ${WATCH} periods the list holds at most the row's count of rings, and 0 rings after the last tick of each attack's last ring`, () => {
+      const b = bed(r, SPEED);
+      const ends = Array.from({ length: WATCH }, (_, attack) => liveOf(b, attack, b.count - 1) + b.span - 1);
+      const held: number[] = [];
+      const after: number[] = [];
+      for (let i = 0; i < WATCH * b.gap; i++) {
+        const n = b.fx.state.clock.tick;
+        run(b.fx, 1);
+        const size = (b.fx.slot.own['rings'] as unknown[]).length;
+        held.push(size);
+        if (ends.includes(n)) after.push(size);
+      }
+      expect(Math.max(...held)).toBe(b.count);
+      expect(after).toEqual(ends.map(() => 0));
+    });
+
     it(`l.438 \`w_pyre_radius_cap_L\`, with Area at \`area_mult_cap\` and the window at 1.00x laid wide by hand: the ring's last tick stands on ${rowSetting('w_pyre_radius_L', r) * settingNumber('area_mult_cap') > cap ? 'the cap, under the Area\'s length' : 'the Area\'s length (on this row it does not reach the cap)'}; a body one hair of a step inside it is hit on that tick, a body one hair past it 0 times`, () => {
       const fx = weaponFixture(ID, r.rank, r.form);
       const most = settingNumber('area_mult_cap');
@@ -576,6 +592,20 @@ for (const r of rows) {
         expect([h.enemyId, h.tick, h.kind, h.crit, twin.crit]).toEqual([twin.enemyId, twin.tick, twin.kind, true, false]);
         expect(h.amount).toBeCloseTo(twin.amount * settingNumber('crit_damage_mult'), DIGITS);
       });
+    });
+
+    it(`l.450, Critical hits per foe: with the build's crit chance at half the whole, among the hits of ${WATCH} attacks on ${WAYS.length} bodies at one distance there is a tick on which one body's hit is a crit and another's is not; each crit is the plain hit by \`crit_damage_mult\``, () => {
+      const b = bed(r);
+      b.fx.state.build.derived.critChancePct = PERCENT * HALF;
+      const bodies = WAYS.map((way) => foe(b, way, clearAt(b, b.last * HALF)));
+      ride(b, (WATCH - 1) * b.gap + whole(b));
+      const hits = bodies.flatMap((e) => hitsOn(b, e));
+      expect(hits.length).toBe(WATCH * b.count * WAYS.length);
+      const ticks = [...new Set(hits.map((h) => h.tick))];
+      expect(ticks.length).toBe(WATCH * b.count);
+      const mixed = ticks.filter((t) => new Set(hits.filter((h) => h.tick === t).map((h) => h.crit)).size > 1);
+      expect(mixed.length).toBeGreaterThan(0);
+      for (const h of hits) expect(h.amount).toBeCloseTo(b.damage * (h.crit ? settingNumber('crit_damage_mult') : 1), DIGITS);
     });
 
     for (const build of [QUIVER, FLETCHING, RELIQUARY]) {
