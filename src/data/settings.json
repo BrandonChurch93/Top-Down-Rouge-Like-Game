@@ -385,12 +385,39 @@
     "unitInValue": "s",
     "value": 1.5
   },
+  "bolt_lit_surround": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "on",
+    "value": "on"
+  },
   "bolt_lit_surround_L": {
     "kind": "number",
     "parsed": true,
     "raw": "0.025 L",
     "unitInValue": "L",
     "value": 0.025
+  },
+  "bolt_tie_paint": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "grouped",
+    "value": "grouped"
+  },
+  "bolt_track_ghost_strength": {
+    "kind": "map",
+    "parsed": true,
+    "raw": "0.50 on LA1, LA2, LA3, LA4, LA6, LA7 and LA8, and 0.65 on LA5",
+    "value": {
+      "LA1": 0.5,
+      "LA2": 0.5,
+      "LA3": 0.5,
+      "LA4": 0.5,
+      "LA5": 0.65,
+      "LA6": 0.5,
+      "LA7": 0.5,
+      "LA8": 0.5
+    }
   },
   "bombardier.barrel.tell_s": {
     "kind": "number",

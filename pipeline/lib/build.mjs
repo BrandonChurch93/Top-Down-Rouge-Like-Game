@@ -54,7 +54,7 @@ import { readLawfulCards, checkLawfulCards } from './lawfulcards.mjs';
 import { withBehaviourLines, BehaviourLineError, BEHAVIOUR_FIELD } from './behaviourlines.mjs';
 import { readLineBreakRules, LineBreakRuleError } from './linebreakrules.mjs';
 import { readOwnTables } from './owntables.mjs';
-import { readProseSettings } from './prosesettings.mjs';
+import { readProseSettings, holdLandsOfProseSettings, ProseSettingError } from './prosesettings.mjs';
 import { readAddendaSettings } from './addenda.mjs';
 import { readAddendaWords, AddendumWordError } from './addendawords.mjs';
 import { readAttackCards } from './attackcards.mjs';
@@ -227,6 +227,9 @@ export function buildData(root, opt = {}) {
   const wherePath = 'pipeline/first-run.where.tsv';
   const firstRun = readFirstRun(mds, planDir, settings, { path: wherePath, text: fs.readFileSync(path.join(root, wherePath), 'utf8') });
   for (const n of firstRun.notParsed) notParsed.push(n);
+  // A setting of the plan's words that is a value a land (a row of pipeline/settings.prose.tsv with <lands>) names
+  // every land of the rosters once and no other: held here, where the rosters are read.
+  try { holdLandsOfProseSettings(proseSettings.provenance, settings, firstRun.rosterLands.map((land) => land.code)); } catch (e) { if (e instanceof ProseSettingError) throw new BuildError(e.message); throw e; }
   const levels = readLevels(firstRun.byPath, planDir, firstRun.rosterLands, settings);
   for (const n of levels.notParsed) notParsed.push(n);
   const catalogue = readCatalogue(firstRun.byPath, planDir, settings);

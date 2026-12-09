@@ -91,6 +91,16 @@ export function settingWord(name: SettingName): string {
   return s.value as string;
 }
 
+/** A setting that is a value a land (the plan writes one number for some lands and another for others): the number of the land of this code, as the rosters write a land's code. A setting that is no such map, and a land it holds no number for, is a fault by name and never a number. */
+export function settingOfLand(name: SettingName, land: string): number {
+  const s = settings[name];
+  if (!s || s.kind !== 'map' || typeof s.value !== 'object' || s.value === null) fail(name, 'a value a land');
+  const byLand = s.value as Record<string, unknown>;
+  const n = Object.hasOwn(byLand, land) ? byLand[land] : undefined;
+  if (typeof n !== 'number') fail(name, 'a number of the land ' + land);
+  return n as number;
+}
+
 /** A setting of a table with several value columns (Rank 1 to Rank 5, Land 4 to Land 8). */
 export function settingColumns(name: SettingName): Record<string, unknown> {
   const s = settings[name];
