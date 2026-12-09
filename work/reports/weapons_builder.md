@@ -47,6 +47,63 @@ THE LEAD'S ORDER OF 3:31 AM, POINT (4), "say which did": NO test of the folder h
 
 NOT DONE: the cure of the fault above (ordered at 3:57 AM as its own sha over this one: begun after this record); O1060 held by the lead's order; O158 waits on O154 and O156; the next weapon of the plan's list (Weapon 4, the Longbow) is not begun.
 
+## TESTS ALONE: THE CLAUSES OF WEAPON 6 (src/sim/weapons/cinder_hatchets.ts; game-plan/BALANCE-weapons.md l.375 to l.421), EACH HELD BY A TEST (the lead's order of 11:14 AM MT Dec 9, wb19 point 5; the keeper's row O2339)
+
+Written at 12:45:56 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED.
+
+- THE SHA MEASURED: 07c7362c2b00f83171045d52bcbeea246854cd20, ONE commit over 748e4bd8e54ea698795faf69918de82b72513dcb (the lead took it at 11:14 AM for the round after); main 988badfcc1f3260a6bc346f61221a67cef699955 under it (merged under, never rebased, never forced). This record is one commit more, of this file alone.
+- FILE (tests alone, no line of src): tests/sim/weapons/cinder_hatchets_clauses.test.ts (new, 269 tests; its own limit by name, FILE_MS 120,000 ms; beds at the view of 1 by name, BED_VIEW of helper.ts and builtMost of most_build.ts; every loop a count of ticks or rows; no number of the game typed).
+- No stored ride moves by it (STATED: no path under src/ changes).
+- WORDING (the lead's rule of 11:44 AM, wb22): this record names file, line and count. The test file's header and test names stand in the plan's words and were not rewritten for the rule (no change of what is tested); they are rewritten on the lead's word.
+
+MEASURED on 07c7362c (tree clean before and after; free 2,270 MB after). BESIDE THE RUN, said: while it ran I wrote one text file under /tmp and read this report with rg and sed; no test, no build, no git write, no other process of mine.
+- 57 files (the 56 that name the weapon or ride every weapon, and the new file) as the data stands (0.75): 57 files, 3,327 passed and 3 expected fail of 3,330, exit 0 (12:19:19 to 12:21:25); with the ONE line 1.00 laid at l.2758 of src/data/settings.json and put back: 57 files, 3,325 passed and 3 expected fail of 3,328, exit 0 (12:21:26 to 12:23:33); the new file 269 of 269 on both; the 2 tests fewer at 1.00 are of tests/sim/enemies/elites/cards-window.test.ts (1,579 tests at 0.75, 1,577 at 1.00; not my file, a count that follows the view).
+- npx tsc --noEmit exit 0 (12:23:33 to 12:23:49); node tools/plan-values.mjs --check exit 0; npm run build exit 0 (12:23:49 to 12:24:16).
+- npx vitest run tests/sim/weapons: 129 files, 4,730 passed, 1 skipped, exit 0 (12:24:17 to 12:45:21).
+NOT RUN: the whole npm test (the whole vitest list), the folder at 1.00, npm run bots, node tools/replay.mjs, the play proof, the page.
+
+HOW THE CLAUSES WERE FOUND (PROBES of mine, STATED: run beside nothing of a measure, their counts held by no test). 123 one-line changes of src/sim/weapons/cinder_hatchets.ts, each run and put back (the tree read clean after each sweep):
+- s1 (11:22:25 to 11:33:38), 9 files that name the weapon (base 227 passed, 1 expected fail): 78 changes red, 45 green.
+- s2 (11:33:38 to 11:53:54), the 45 on 28 more files (the 37 together: base 1,157 passed, 2 expected fail): 2 red, 43 green.
+- s4 (12:05:51 to 12:18:56), the 43 on 14 more files (base 262 passed): 4 red (speed_no_fletch, speed_rate, reads_no_speed, reads_duration, 2 tests each), 39 green on all 51 files.
+- s3 (11:58:00 to 12:04:02), all 123 on the new file alone: 106 red, 17 green.
+- NOT RUN in the sweeps: tests/sim/weapons/cinder_hatchets.real.test.ts, tests/sim/integration/roll-strike-ride.test.ts, tests/sim/integration/forward-lift-ride.test.ts, tests/world/kit/ui_kit.test.ts, tests/ui/binders/land_view-ring.test.ts, tests/sim/enemies/elites/cards-window.test.ts, tests/sim/enemies/elites/made_7e_grid.test.ts, and the 15 files whose word "cinder" names a foe and not the weapon.
+
+THE 29 CHANGES GREEN ON ALL 51 FILES AND RED ON THE NEW FILE NOW (name of the change in /tmp/reads/hx/s3.json; red tests of 269; the plan line the test cites):
+- BALANCE-weapons.md l.391 with BALANCE-build.md l.37: range_area 14, range_speed 12, go_overshoots 12, end_never 15, shot_always_zero 6.
+- l.390: speed_double 55, speed_area 12 (speed_no_fletch 24 and speed_rate 36 also red here; s4 found them held by 2 older tests).
+- l.392 and l.405: hit_area 121, show_small 18.
+- l.383 to l.388 and BALANCE-build.md l.38: pierces_never 6, pierces_fletch_only 6, hits_no_stop 12, cap_any_volley 6, cap_ends 6.
+- the order of one tick (as built): met_end_only 18, met_unsorted 6, met_far_first 12; props_none 6.
+- the facts of contract 2 on a hit (src/sim/contract/modules.ts, EnemyHit): hit_from_end 6, hit_from_knight 6, hit_no_pierces 6.
+- BALANCE-build.md l.81: burn_row_damage 8.
+- l.379, l.388, l.393 (the evolved row): burst_unsized 2, burst_double 5, burst_flash_small 2, burst_no_props 1, burst_unsorted 1, burst_no_quiver_share 1, burst_from_knight 1.
+
+THE 10 CHANGES STILL GREEN ON ALL 52 FILES, and why (NOT HELD):
+- spacing_lone_zero, fan_lone_off: no row of `w_hatchets_count` is 1 (l.383 to l.388); no behaviour changes.
+- fan_right_first: the same set of ways in another order; no behaviour changes.
+- burst_burn_always: only the evolved row has the burst and its `w_hatchets_burn` is Yes; no behaviour changes.
+- scale_one, scale_raw_cooldown (BALANCE-weapons.md l.79, `weapon_anim_scale_rule`): the period is never under `w_hatchets_anim_s` on any row with the most Attack speed (probe below); no behaviour changes.
+- quiver_keep_all: the list only grows; no behaviour changes within the rides tried.
+- quiver_keep_this_only: NOT HELD and a behaviour does change: it needs a body moved between two volleys in flight under the most Attack speed. BALANCE-build.md l.24 is read as per volley, as built.
+- pierces_always, pierces_row_only: every row's `w_hatchets_pierce` is 1 or more; no behaviour changes.
+Green on the new file alone and red in the older files (so held): burst_no_burn, barrier_ignored, barrier_no_end, wall_ignored, wall_no_end (tests/sim/weapons/cinder_hatchets.test.ts, tests/sim/weapons/cinder_hatchets_wall.test.ts); reads_no_speed, reads_duration (tests/sim/weapons/reads.test.ts).
+
+A PROBE FOR l.395 AND l.79 (STATED; a test of mine not committed; each row with the most Attack speed, no Quiver): the build's rate 1.450 on every row; the period 0.6897 s (Rank 1, 2, 3), 0.5517 s (Rank 4), 0.5655 s (Rank 5), 0.5517 s (Evolved) against `w_hatchets_anim_s` 0.25; ticks between volleys 42, 42, 42, 34, 34, 34; ticks of one flight 36 on every row; capsules of the weapon on the field at once, the most over 6 periods: 3, 4, 4, 8, 10, 12 against the row's count 3, 4, 4, 4, 5, 6.
+
+GAPS OF THE PLAN, each to the lead first, nothing cured:
+- GAP 1 (BALANCE-weapons.md l.395 against l.379, l.388, l.393 and SOUND.md l.290): l.395 names "up to 3 bursts". The other four lines give one burst for each hatchet of the evolved row that has hit. As built: up to 6 on one tick on the evolved row, 9 with the Quiver. The new file holds the count AS THE ROWS GIVE IT, computed from the data, and names l.395 in the test's title. Easiest to undo: one test.
+- GAP 2 (l.395, the count in flight): l.395 counts one volley. With the most Attack speed Rank 4, Rank 5 and Evolved have a period shorter than the flight (34 ticks against 36), so two volleys are in flight at once (the probe above: 8, 10, 12). Held as computed from the data.
+- NOT HELD (l.405, "at least 1" for a lone body at the distance the line names): on a row of an even count a body with no size dead ahead lies between two lines: the nearest lines pass 0.26 L off it against a radius of 0.25 L (my reckoning, STATED), so a body's own size of about 0.012 L or more is needed; the data's sizes of bodies were not read for it. The older test of tests/sim/weapons/cinder_hatchets.test.ts holds the mean over the fan. l.407 IS held for the evolved row by the new file.
+
+A FINDING ON AN OLDER TEST OF MINE (not changed): the test "Area scales the hatchet and not its range" of tests/sim/weapons/cinder_hatchets.test.ts did not hold the range (range_area stayed green on all 51 files): it reads no place past the range's end. The new file holds it (14 red).
+
+STALE PLAN LINE NUMBERS IN src (the keeper's row O2340; no line of src is in this sha, so they wait for my next sha that holds src): src/sim/weapons/frame.ts l.165 and src/sim/weapons/storm_falcons.ts l.193 cite BALANCE-weapons.md l.71 where the words stand on l.75; src/sim/weapons/frame.ts l.156 cites l.76 where `weapon_anim_scale_rule` stands on l.79; src/sim/weapons/cinder_hatchets.ts l.67 cites l.392 where the words stand on l.393, and l.71 cites l.393 where they stand on l.394.
+
+READINGS THE NEW FILE TAKES (each the code's own, named where it is held; easy to undo by its one test): the burst is on the tick the hatchet ends, at the place of the body it hit last (the PICK of cinder_hatchets.ts on l.393 against l.379); the burst lays the row's Burn (the PICK on l.394); a hatchet is shown from the tick it left; the hits of one tick and of one burst go nearest first; a prop on a line or in a burst is given to the field and spends no hit. No new PICK.
+
+NOT DONE: the 10 changes above; the l.405 clause above; the stale line numbers (they need src); the sweep's 7 slow files and the whole npm test.
+
 ## THE FIREBALL'S CLAUSES: THREE PLAN LINE NUMBERS SET RIGHT (found by the lead, wb18 of 10:08 AM MT Dec 9: "On main the line is l.70 ... you wrote l.67")
 
 Written at 11:00:49 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. A FAULT OF MINE: in tests/sim/weapons/fireball_clauses.test.ts of 73111141 three settings of game-plan/BALANCE-weapons.md were cited at the wrong lines, the words quoted right: aim_reach_densest_L is l.70 (I wrote l.67), aim_densest_grid_L l.72 (l.70), aim_hold_when_empty l.75 (l.71). The section below this one, written before the finding, still says l.67 in its READING B: read l.70 there.
