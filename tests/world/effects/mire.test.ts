@@ -411,10 +411,11 @@ describe('the rules of the plan on every state of both forms', () => {
     }
   });
   // The bubbles lie OVER the pool's picture, and a pool may lie over a pool (l.953): outside the scene's one
-  // capped layer the two together stand over the cap. OWED BY THE SCENE (asked of the scene builder on Dec 9,
-  // 2026, 7:39 AM MT, a copy to the lead; his answer of 7:45 AM: it comes as a sha of his own): `plague_mire`
-  // among the ground looks. When it stands there this clause turns green and its word `fails` comes off.
-  it.fails('OWED BY THE SCENE: the look is listed among the scene\'s ground looks, in the one layer that is shown at the plan\'s most (src/scenes/level/kinds.ts, GROUND_SHAPE_LOOKS), so that a bubble over its pool and a pool over a pool never pass the cap', () => {
+  // capped layer the two together stand over the cap. Asked of the scene builder on Dec 9, 2026, 7:39 AM MT, a
+  // copy to the lead: `plague_mire` among the ground looks. HANDED by the scene as
+  // 3bf2b9b0d8ae6c51614387bf1b18ec425ff4c0c7 and merged under this head by the lead's word of 12:24 PM MT: the
+  // word `fails` is off and the clause is a plain one.
+  it('HANDED BY THE SCENE: the look is listed among the scene\'s ground looks, in the one layer that is shown at the plan\'s most (src/scenes/level/kinds.ts, GROUND_SHAPE_LOOKS), so that a bubble over its pool and a pool over a pool never pass the cap', () => {
     const text = readFileSync(join(ROOT, 'src/scenes/level/kinds.ts'), 'utf8');
     const list = /GROUND_SHAPE_LOOKS[^=]*=\s*\[([^\]]*)\]/.exec(text)?.[1] ?? '';
     expect(list).toContain(`'${MIRE_LOOK}'`);
