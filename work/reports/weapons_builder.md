@@ -47,6 +47,14 @@ THE LEAD'S ORDER OF 3:31 AM, POINT (4), "say which did": NO test of the folder h
 
 NOT DONE: the cure of the fault above (ordered at 3:57 AM as its own sha over this one: begun after this record); O1060 held by the lead's order; O158 waits on O154 and O156; the next weapon of the plan's list (Weapon 4, the Longbow) is not begun.
 
+## THE FIREBALL'S CLAUSES: THREE PLAN LINE NUMBERS SET RIGHT (found by the lead, wb18 of 10:08 AM MT Dec 9: "On main the line is l.70 ... you wrote l.67")
+
+Written at 11:00:49 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. A FAULT OF MINE: in tests/sim/weapons/fireball_clauses.test.ts of 73111141 three settings of game-plan/BALANCE-weapons.md were cited at the wrong lines, the words quoted right: aim_reach_densest_L is l.70 (I wrote l.67), aim_densest_grid_L l.72 (l.70), aim_hold_when_empty l.75 (l.71). The section below this one, written before the finding, still says l.67 in its READING B: read l.70 there.
+- THE SHA: 19c191e06379bb8e3418957947adcd2f75d67b06, ONE commit over 83dcaac4f412b340326273373b0b5ded1e6afd61 (taken by the lead 10:08 AM); one path, the test file; ten numbers in its header and three titles, no test's body (MEASURED by reading the diff).
+- MEASURED on 19c191e0 (11:00:05 to 11:00:28, nothing beside it): the file alone as the data stands (0.75): 193 of 193; with the ONE line 1.00 laid at l.2758 and put back: 193 of 193; npx tsc --noEmit exit 0; node tools/plan-values.mjs --check exit 0.
+- NOT RUN on it: the 53 other files of the sweep's list, npm run build, the folder, the whole npm test, bots, replay (STATED: comments and titles alone; all of them were measured on 73111141, the record below).
+- EVERY OTHER PLAN LINE of the two headers (the Fireball's and the Longbow's) checked by a search of the plan for the words quoted (a probe of mine, STATED): the line numbers of the rest are right. The Longbow's two (l.66, l.69 for l.68, l.71) are set right on the line of the Longbow's hold (fcbd0611).
+
 ## TESTS ALONE: THE CLAUSES OF THE FIREBALL'S PLAN LINES, EACH HELD BY A TEST (the lead's order of 7:36 AM MT Dec 9, wb16: "the same sweep of Weapon 5, the Fireball")
 
 Written at 09:36:45 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. This section stands below the first one for the reason the Longbow's does.
