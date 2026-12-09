@@ -654,9 +654,9 @@ export type DamageClass = 'Graze' | 'Hit' | 'Heavy' | 'Crushing';
 /**
  * Contract 3 adds two words.
  *  - 'child' (E2; ENEMIES-behaviours.md l.343, l.366, l.369; ENEMIES-elites.md l.24, l.74): a body another
- *    body summoned, counted against its caster's own cap (LiveAdds), not as a boss's helper. NO MODULE
- *    WRITES THE WORD: it is born 'regular', a helper's child 'helper', is told by Enemy.parent, and pays
- *    nothing by the enemies' own rule. PICK (work/CONTRACT-3-ASKS.md, E2, D's question; exact-rules l.99,
+ *    body summoned, counted against its caster's own cap (LiveAdds), not as a boss's helper. NO MODULE BEARS
+ *    THE FORM TODAY, and it is not owed as a form (the lead's ruling of Dec 9, 2026, 8:42 AM MT). Such a body is known by Enemy.parent and by the keys of the module that pays: paysNothing (src/sim/enemies/index.ts)
+ *    reads the form 'helper', isSummon and small; src/sim/enemies/elites/play.ts sets the summon key on an elite's summon. PICK (work/CONTRACT-3-ASKS.md, E2, D's question; exact-rules l.99,
  *    G4): a child the rider kills is a true kill in the tallies (KillKind 'kill'). To undo: killKind (state.ts).
  *  - 'part' (B15; boss-cards/LA1-borderland-keep.md l.148, l.149; ENEMIES-bosses.md l.107): a boss's part
  *    that is a target and is neither the boss nor a helper (the Warchief's planted standard). It is owner
