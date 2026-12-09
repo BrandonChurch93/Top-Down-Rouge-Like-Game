@@ -1,3 +1,52 @@
+## TESTS ALONE: THE CLAUSES OF THE SPIKED FLAIL THAT NO TEST OF THE FOLDER HELD, AND THE LEAD'S TWO RULINGS ON SUNDERLANCE HELD BY CLAUSES (the lead's mail of 3:31 AM MT Dec 9, points 4 and 5)
+
+Written at 04:19:22 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED.
+
+- THE SHA MEASURED: 29d227889bad0a0e74ca2291cc34764eccfcc6ef, ONE commit over 0998777093449e0e3cf1611d391a1689c2222a51 (the Lance sweep and its record, taken by the lead at 3:31 AM); main 988badfcc1f3260a6bc346f61221a67cef699955 under it (merged under, never rebased, never forced).
+- FILES (tests alone, no line of the rules): tests/sim/weapons/spiked_flail_clauses.test.ts (new, 138 tests; its own limit by name, 120,000 ms; beds at the view of 1 by name; two tests of the radial hold lay the window at 1.00x by hand and say so), tests/sim/weapons/knight_lance_clauses.test.ts (5 tests added, 224 to 229).
+- No stored ride moves by it (STATED: no path under src/ changes).
+
+MEASURED on 29d22788 (tree clean before and after; free 2,293 MB after). BESIDE THE RUN, said: while it ran I wrote one text file under /tmp and read this report with sed; no test, no build, no git write, no other process of mine.
+- the three files (spiked_flail_clauses, spiked_flail.test, knight_lance_clauses) as the data stands (0.75): 3 files, 386 of 386, exit 0 (03:57:56 to 03:58:00); with the ONE line 1.00 laid at l.2758 of src/data/settings.json and put back: 386 of 386, exit 0 (03:58:00 to 03:58:04).
+- npx tsc --noEmit exit 0 (03:58:04 to 03:58:19); node tools/plan-values.mjs --check exit 0; npm run build exit 0 (03:58:19 to 03:58:48).
+- npx vitest run tests/sim/weapons: 126 files, 3,941 passed, 1 skipped, exit 0 (03:58:48 to 04:18:59).
+NOT RUN: the whole npm test (the whole vitest list), the folder at 1.00, npm run bots, node tools/replay.mjs, the play proof, the page.
+
+HOW THE CLAUSES WERE FOUND (a PROBE of mine, STATED: not run alone, its counts held by no test): src/sim/weapons/spiked_flail.ts changed a line at a time (48 changes, 3 more for the teeth), 22 test files that name the Flail run on each (599 tests). A change that left every test green is a clause no test held: 17 of the 48. NOT RUN against the changes: the three slow files that name the Flail (tests/sim/integration/forward-lift-ride.test.ts, tests/sim/weapons/comet_flail_quiver_spots.test.ts, tests/sim/weapons/fireball_quiver_spots.test.ts); STATED by reading: the first says it does not hold the Flail's first place, the other two ride the Quiver's ball, and the third never carries the Flail.
+
+THE CLAUSES NOW HELD, each with the wrong line it stayed green on before (0 red of 599) and the tests of the new file red on that line now (probe, of 138):
+- l.126 "the ball starts on the facing when the weapon is taken": started a quarter turn aside: 96 red (before 0; started behind it and started at angle 0 were held before by other tests).
+- l.126 "when the weapon is TAKEN": a ball that turns with the knight when he turns: 6 red (a wrong line of my own making; no test of the 22 turns him).
+- l.126 "Follows the knight: Yes": the chain hung from where he stood the tick before: 6 red (my own wrong line).
+- l.266 "Attack speed shortens the circle" (BALANCE-build.md l.35): the row's period unscaled: 11 red. Before: 0.
+- l.266 "Area scales chain and ball" (BALANCE-build.md l.36): the chain unscaled: 12 red; the chain scaled with no hold to the window's short side: 12 red. Before: 0 each.
+- The ball's whole path of a tick hits (as built): only the tick's end place tested: 12 red. Before: 0.
+- The hit's origin, the ball's place at the tick's start (the PICK of spiked_flail.ts l.49): from the tick's end: 6 red. Before: 0.
+- A prop in the ball's reach is given to the field: half the reach: 6 red. Before: 0.
+- The beat pass (SOUND.md l.281, l.283): never said: 18 red; said every tick: 18; said as the ball passes behind: 12; passes the side: 13; said at the knight's place: 12; the front taken as the facing at the take: 6 (my own wrong line). Before: 0 each.
+- The shown ball (the scene's): half the radius: 12 red; the tick's start place: 84; one id for both balls: 6. Before: 0 each.
+- l.266 "a boss in reach takes one hit per ball pass": written new (a body of the boss's and of the lord's hurt radius where the ball touches it longest); the gate halved: 10 red (gate changes were held before by other tests).
+
+NOT HELD, and why:
+- THE FAULT below (Evolved, one hit a ball a pass under the most Attack speed): red on the real code, not written in; the cure is ordered as its own sha (the lead, 3:57 AM).
+- `after % TURN` taken off, and Rot laid twice a hit: no behaviour changes (the same angle; the same mark renewed). No test.
+- "Projectile count does nothing (two balls stay two)", "Duration, Projectile speed and pierce do nothing": STATED held by tests/sim/weapons/reads.test.ts (what a weapon reads, by a measure); no clause of mine.
+
+READINGS THE TESTS TAKE (each the code's own; easy to undo by its one test):
+- The shown ball is the ball's place at the END of the tick's turn: on the tick the weapon is taken it is one tick's turn past the facing.
+- The beat pass is said on the tick a ball's turn crosses the knight's facing of that tick, at the ball's place at the tick's end; none is said at the take.
+- The hit's origin is the ball's place at the tick's start (the PICK already listed, spiked_flail.ts l.49).
+- "Where the ball touches it longest": a body whose centre is sqrt(chain^2 - (ball radius + hurt radius)^2) from the knight (my reckoning; the test says its premise).
+- The lord's size is laid on a body of the form boss (the contract has no form lord).
+
+A FAULT OF THE CODE AGAINST THE PLAN (mailed 03:49:46 MT; RULED by the lead at 3:57 AM: "YOUR READING IS THE PLANS ... THE CURE IS ORDERED: the gate keyed by ball and foe"): the Morning Star of Ruin loses half its hits under Attack speed. STATED (a probe, one scratch test, removed): a still foe on the chain, 8 circles: no Attack speed 16 hits of 16, 22.61 a second; the most (rate 1.45) 8 of 16, 16.38 a second. spiked_flail.ts l.28 to l.47 keeps one re-hit gate a foe for both balls; BALANCE-weapons.md l.84 gives the gate to "a weapon shape". NOT CURED in this sha.
+
+A WRONG LINE NUMBER OF MINE, set right here: my mail of 03:49 cited BALANCE-weapons.md l.264 for "Attack speed shortens the circle ... a boss in reach takes one hit per ball pass". Those words are l.266 (l.264 is the Evolved rank add: "two balls, damage 13 each"). The lead's ruling reads both lines by their right numbers.
+
+THE LEAD'S ORDER OF 3:31 AM, POINT (4), "say which did": NO test of the folder held either ruling before this sha (a probe of mine: the burst's radius unscaled by Area and Smite laid on the burst both left knight_lance_clauses.test.ts and sunderlance_burst.test.ts green; no test laid a body beside Sunderlance's line under Area). Now held in tests/sim/weapons/knight_lance_clauses.test.ts, the readings quoted at the clauses: GAP 1 the width of the line (2 tests), GAP 1 the radius of the burst (2 tests), GAP 2 no Smite on the burst (1 test); red on the wrong lines (probe): the line's width unscaled on Sunderlance alone: 2 red; the burst's radius unscaled: 2; Smite on the burst: 1.
+
+NOT DONE: the cure of the fault above (ordered at 3:57 AM as its own sha over this one: begun after this record); O1060 held by the lead's order; O158 waits on O154 and O156; the next weapon of the plan's list (Weapon 4, the Longbow) is not begun.
+
 ## TESTS ALONE: THE CLAUSES OF THE KNIGHT'S LANCE THAT NO TEST OF THE FOLDER HELD (the lead's mails of 12:32 AM and 1:35 AM MT Dec 9, point 4)
 
 Written at 03:16:21 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED.
