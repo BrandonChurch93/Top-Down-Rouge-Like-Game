@@ -26,7 +26,7 @@ import { WashGate, WASH_TURN } from './wash';
 import { DIM_MODES, DIM_TURN, turnDim } from './dim';
 import type { DimMode } from './dim';
 import { hazardsOf, inMark, isThinningMark, markOutsetL, markOver, shotClearL } from './in-mark';
-import { FlatPicture } from './flat-picture';
+import { FlatPicture, contextsTold } from './flat-picture';
 import { GroundCap, SMOKE_SHOWN, SMOKE_TURN } from './ground-cap';
 import { GrownBoxes, LaidBoxes } from './laid-box';
 import { StoodPictures, standsWhole } from './stood-cut';
@@ -512,10 +512,17 @@ export class LevelView implements LevelScene {
    * at all, so this one lies on the canvas's first pixel and changes it by nothing). It stands in the
    * pictures drawn before a ride's first step alone (reset shows it, tick hides it): a filter is a pass of
    * its own in every picture it stands in, so it is not left standing as the flat picture is.
-   * NOT CURED BY IT (a row of the report): after a lost drawing context inside a ride the cap's program is
-   * made again at the next ground look.
+   * AFTER A LOST DRAWING CONTEXT (row O1452; it was "NOT CURED" here: the cap's program was made again at
+   * the next ground look of a picture before a cut, inside the ride): the card forgets the program with its
+   * context, and the engine tells the scene's pipe of every context made or made again (flat-picture.ts,
+   * contextsTold). Where the count grew since the last picture laid, the pixel is shown again, until the
+   * next step. The game holds its steps after a lost context until a press (src/app/game.ts, loop), so the
+   * pictures it draws meanwhile make the program before the ride goes on; a drive that is not told and
+   * steps on (the driven drive) has it made in the one picture of its next step.
    */
   private readonly warmCap = new Container();
+  /** The count of contexts the pipe was told of when the last picture was laid (contextsTold). */
+  private contextsSeen = contextsTold();
   /** The one texture the ground looks of the tick's own picture are drawn into, and its three nodes (ground-cap.ts). */
   private readonly groundCap = new GroundCap();
   /** The second texture, of the Censer's smoke outside a mark (SMOKE_LAYER). */
@@ -862,6 +869,12 @@ export class LevelView implements LevelScene {
 
   draw(state: State, alpha: number): void {
     if (this.width === 0) throw new Error('The scene was asked for a picture before resize() gave it the canvas');
+    // A context made again since the last picture: the cap's program is gone with the old one (warmCap).
+    const contexts = contextsTold();
+    if (contexts !== this.contextsSeen) {
+      this.contextsSeen = contexts;
+      this.warmCap.visible = true;
+    }
     // The shapes made for their numbers are let go only while no picture before a cut holds them, and only
     // the ones the last picture did not ask for.
     if (this.dynamic.size > DYNAMIC_SHAPES_KEPT && this.ghostOf < 0) this.dropUnaskedShapes();
