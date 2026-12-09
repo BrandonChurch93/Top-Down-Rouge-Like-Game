@@ -1757,8 +1757,17 @@ export function edgeMarkerInsetsL(): { sides: number; underStrip: number } {
  * in your one capped layer"): outside that layer the puff over a smoke stood over the cap of
  * game-plan/BALANCE-weapons.md l.1211 ("never draw above this opacity anywhere"). It is then listed under
  * the bodies and the knight, as every look of this list is.
+ * The Iron Snares' snare and the Plague Mire's pool with them (the effects' painter's ask of Dec 9, 2026,
+ * 7:43 AM MT: "two looks listed with the ground looks by the look alone ... each lists one kind of shape and
+ * no other, both forms ... SO THAT each lies under the bodies in the ground looks' one capped layer"). The
+ * plan's line of the cap names both (game-plan/BALANCE-weapons.md l.1211: "ground effects (Censer smoke,
+ * Plague Mire pools, snares, Fireball scorch) never draw above this opacity anywhere"). The rules say each
+ * by one circle and nothing else, in the plain form and the evolved (src/sim/weapons/iron_snares.ts,
+ * `snare<n>`; src/sim/weapons/plague_mire.ts, `pool<n>`; tests/scenes/level/ground-snares-pools.test.ts
+ * reads them off the weapons). NOT of this list: the fusion `stormward_snares` (his words: "NOT IN THIS ASK").
+ * The two stand at the END of the list: the tests take its first looks by their place.
  */
-export const GROUND_SHAPE_LOOKS: readonly string[] = ['mutation_fire', 'censer', 'mutation_holy', 'mutation_blight'];
+export const GROUND_SHAPE_LOOKS: readonly string[] = ['mutation_fire', 'censer', 'mutation_holy', 'mutation_blight', 'iron_snares', 'plague_mire'];
 
 /** The head of a mutation line's id as the rules name its shapes and its damage (src/sim/weapons/frame.ts, mutationId). */
 const MUTATION_HEAD = 'mutation_';
