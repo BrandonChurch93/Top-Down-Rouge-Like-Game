@@ -564,22 +564,28 @@ const isWord = (el: LayoutElement): boolean => el.text !== undefined || el.text_
  * wider or narrower. A plate with no icon of its own, or one the register tells no inner edges of, is as carried.
  */
 export function statWords<F extends { elements: LayoutElement[] }>(file: F, clearOf: (part: LayoutElement, box: Rect) => Clear | null, sidesOf: (word: LayoutElement) => { left: number; right: number } | null): F {
-  const laid = statsIn(file.elements, clearOf, sidesOf);
+  const laid = statsIn(file.elements, clearOf, sidesOf, false);
   return laid === null ? file : { ...file, elements: laid };
 }
+/** The parts of a unit a word moved inside a list stands on: a power of two, so that the sums of the list that cuts it are exact. */
+const LIST_GRID = 1024;
 /**
  * AT ANY DEPTH: where the results do not fit their window the files lay the stats' plates inside the list that
  * scrolls (seven files of Victory and Defeat at Text 125 and 150 on the phones), and there the words stood as
  * the files laid them, up to 3 points left of the room's middle (the lead's order of Dec 8, 2026, 9:26 PM MT:
- * the across of the Defeat plate.stat on the sideways phone at Text 150).
+ * the across of the Defeat plate.stat on the sideways phone at Text 150). INSIDE A LIST (`inside`) the words are
+ * moved ACROSS ONLY (the same order: "the UP AND DOWN of that plate [...] STAYS"): each keeps the row its file
+ * lays it on. And each stands on a length the composer's sums hold exactly (`LIST_GRID` parts of a unit, far
+ * under a pixel): the list cuts every word whose box it finds, by its sums, wider than what is in sight, and a
+ * hair lost in a sum (317.9999999999998 of 318) cut a word that was whole.
  */
-function statsIn(elements: readonly LayoutElement[], clearOf: (part: LayoutElement, box: Rect) => Clear | null, sidesOf: (word: LayoutElement) => { left: number; right: number } | null): LayoutElement[] | null {
+function statsIn(elements: readonly LayoutElement[], clearOf: (part: LayoutElement, box: Rect) => Clear | null, sidesOf: (word: LayoutElement) => { left: number; right: number } | null, inside: boolean): LayoutElement[] | null {
   let laid: LayoutElement[] | null = null;
   elements.forEach((plate, at) => {
     const own = boxOf(plate);
     const kids = plate.children;
     if (kids !== undefined && plate.part !== STAT_PLATE) {
-      const under = statsIn(kids, clearOf, sidesOf);
+      const under = statsIn(kids, clearOf, sidesOf, true);
       if (under !== null) { laid ??= elements.slice(); laid[at] = { ...plate, children: under }; }
       return;
     }
@@ -597,7 +603,7 @@ function statsIn(elements: readonly LayoutElement[], clearOf: (part: LayoutEleme
     const dx = (start + end) / HALF - (from + to) / HALF;
     const oneRow = words.every((w) => words.every((other) => rowsMeet(w.box, other.box)));
     const moved = kids.slice();
-    for (const w of words) moved[w.index] = { ...w.kid, box: [w.box[0] + dx, oneRow ? (own[3] - w.box[3]) / HALF : w.box[1], w.box[2], w.box[3]] };
+    for (const w of words) moved[w.index] = { ...w.kid, box: inside ? [Math.round((w.box[0] + dx) * LIST_GRID) / LIST_GRID, w.box[1], w.box[2], w.box[3]] : [w.box[0] + dx, oneRow ? (own[3] - w.box[3]) / HALF : w.box[1], w.box[2], w.box[3]] };
     laid ??= elements.slice();
     laid[at] = { ...plate, children: moved };
   });
