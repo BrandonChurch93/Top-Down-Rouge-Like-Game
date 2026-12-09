@@ -93,7 +93,7 @@ describe("the model's output", () => {
     const seeds = readModelSeeds(modelText).value.seeds;
     const outLines = modelOutputText.split('\n');
     for (const rider of RIDER_NAMES) {
-      const cell = model.cells[rider];
+      const cell = model.cells![rider];
       expect(cell.seeds).toBe(seeds);
       expect(outLines[cell.line - 1]).toMatch(new RegExp(`^\\| ${level.land} \\| ${level.level} \\| ${rider} \\|`));
     }
@@ -105,9 +105,9 @@ describe("the model's output", () => {
 
   it('reads the lines by minute as long as the level', () => {
     const minutes = level.lengthS / 60;
-    expect(model.levelByMinute.value.length).toBe(minutes + 1);
-    expect(model.killsByMinute.value.length).toBe(minutes);
-    const kills = model.killsByMinute.value;
+    expect(model.levelByMinute!.value.length).toBe(minutes + 1);
+    expect(model.killsByMinute!.value.length).toBe(minutes);
+    const kills = model.killsByMinute!.value;
     for (let i = 1; i < kills.length; i++) expect(kills[i]!).toBeGreaterThanOrEqual(kills[i - 1]!);
   }, PACK_MS);
 
@@ -142,7 +142,7 @@ describe("the model's output", () => {
   }, PACK_MS);
 
   it('takes the middle boss as the first fight and the last boss as the last the level has', () => {
-    const cell = model.cells.expected.cells[Object.keys(model.cells.expected.cells).find((h) => h.startsWith('Boss kill s'))!]!;
+    const cell = model.cells!.expected.cells[Object.keys(model.cells!.expected.cells).find((h) => h.startsWith('Boss kill s'))!]!;
     const parts = cell.split(',').map((p) => Number(p));
     expect(modelReading(model, 'bossMiddleS', 'expected', level).value).toBe(parts[0]);
     expect(modelReading(model, 'bossLastS', 'expected', level).value).toBe(parts[level.fights - 1]);
@@ -151,7 +151,7 @@ describe("the model's output", () => {
   it('reads the gold of a clear and of a defeat, and a dash as no reading', () => {
     const none = modelGold(model, 'none');
     expect(none.clear).toBeGreaterThan(none.defeat!);
-    expect(modelGold(model, 'expected')).toEqual({ ...none, line: model.cells.expected.line });
+    expect(modelGold(model, 'expected')).toEqual({ ...none, line: model.cells!.expected.line });
     const all = modelGold(model, 'all');
     expect(all.clear).toBeGreaterThan(none.clear!);
     expect(all.defeat).toBeNull();
