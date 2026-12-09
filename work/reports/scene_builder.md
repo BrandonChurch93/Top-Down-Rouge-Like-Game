@@ -4,6 +4,73 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## ROW O2126: AN EVENT'S WARNING THINS THE LISTED LOOKS AS A DANGER MARK DOES (the lead's rulings of Dec 8, 2:32 PM and 2:55 PM MT, and the notice of 7:14 PM MT; written Dec 8, 7:39 PM MT by my clock)
+
+THE HAND-IN: c88f091f37d793a96eac15b87e8649e380bbf45f on scene-dead (pushed as agent/scene-dead), ONE sha: the
+landed main 8c47a60e7bf0c8662b0ecb8d8a61f4b473061a6d (round T60) merged under my ee51c78803f (merged, not rebased,
+not forced; no clash). The commit over it holds this file alone. Under ee51c788 lies the failing test first,
+2c857587920 (13 cases failed by their own assertions, 8 held).
+
+WHAT IT DOES. The director's three warnings deal nothing and have no maker, so the scene lists them as the kind
+`warning`, and the dim and `sink.inMark` counted the kind `hazard` alone. Now the model says the event's own word
+on such a warning (kinds.ts, DrawItem.event), in-mark.ts holds the named list EVENT_WARNINGS_THINNING and counts a
+warning of it as a mark, by the mark as painted, and view.ts lays it for the dim's bit. The warning itself is never
+dimmed. `sink.markOver` and hazardsOf stay as they were (the lead's yes of 2:55 PM MT).
+To undo: an empty EVENT_WARNINGS_THINNING.
+
+WHICH KINDS OF WARNING THE SCENE LISTS BESIDES hazard, AND WHICH COUNT (STATED, read from model.ts):
+1. An event's warning (a hazard that deals nothing and has no effect), three: the Stampede's lane (`stampede`),
+   the Ring whole or in its arcs (`ring`), a Landing ring (`ambush`). ALL THREE COUNT.
+2. The entry marks of a boss's call and the `spot` circle (the look `entry`). Not counted.
+3. The tell of a thing that will stand solid (`solid`). Not counted.
+4. A hazard with another effect (`neutral`: the War Banner's outline, a Splitter's birth, the Summoner's cue, a
+   Dead Fuse, a rally, the slow patches). Not counted.
+5. A lord's props. Not counted.
+6. The neutral grounds of a fight (row O1835). Not counted.
+7. The Fox's dust trail (`trail`). Not counted.
+8. The Rallying Roar's gust (`gust`). Not counted.
+9. The knight's facing mark. Not counted.
+The gold runner's event lays no warning on the ground (the lead's word of 2:55 PM MT: his sign does not count).
+
+MEASURED on c88f091f (7:04 to 7:38 PM MT):
+- tsc --noEmit: exit 0. My list: 268 files passed, 1,991 passed, 5 expected fail, 3 skipped, exit 0 (693 s).
+  tests/scenes/level/event-mark-thins.test.ts alone: 27 passed.
+- src/data/MANIFEST.json does not move. No stored ride and no judged ride moves (git diff --name-only 8c47a60e
+  HEAD over src/data/MANIFEST.json, replays and judged: 0 lines). No ride stored. The files that differ from the
+  main: in-mark.ts, kinds.ts, model.ts, view.ts of src/scenes/level, the test, and this file.
+- THE SHEET (in out/, not stored; mailed): before beside after on the Stampede still of step 13041, computer
+  1920x1080, level 1 of land 1, the Censer's smoke across the lane. Before is the built page of the main
+  8c47a60e, after the built page of c88f091f. 19,735 px differ, most on one channel by (57,63,59) of 255, in the
+  box (775,385) to (1006,756). Every one lies within the lane's paint (1.469 L of its middle line) and within
+  the Censer's smoke (2.109 L of its centre). The shapes on the step: the Censer's circle, live, and the
+  Greatsword's sector in its tell.
+- THE RIDE OF THE STILL IS NOT THE OLD FILE. The page refuses a ride of another data set, and the main changed
+  the data. So my bot's ride (computer, level 1 of land 1, seed 20261202, the Censer) was written anew by the
+  rules of the main: the same start, seed and 3,502 inputs, 22,000 steps, the checkpoints' ticks equal, the same
+  lane in its tell at step 13041 with the same shape and the knight in the same place. MY PICK; to undo: a ride
+  the bot plays anew.
+- WHICH STORED VIEWS MOVE: FOUR, the same four as before the round, asked anew of the rides as the main stored
+  them again. 85 views are named, 37 on a stored ride (31 stills, 6 clips), on 15 rides; the other 6 stored
+  rides hold no view. A view moves if at a step of it an event's warning is listed and a weapon's listed shape
+  touches its paint:
+  - sample.still4 (upright phone, LA1.1, seed 20261202, step 26687): the Stampede's lane; Lance and Censer.
+  - rider.clip (computer, LA1.1, seed 20261202, steps 42318 to 43518): a Landing ring; 35 steps of 60 warned.
+  - arsenal.clip (computer, the same ride, steps 0 to 44117): all three events; 454 steps of 990 warned.
+  - screens-run.clip (computer, the same ride, steps 42286 to 43486): a Landing ring; 35 steps of 60 warned.
+  No recording of a view is stored in git, so no stored file moves; the pictures move when taken anew.
+  UNKNOWN: the scan asks the weapons' listed looks alone; a mutation's listed looks are not asked.
+  STATED: no file of the rules or the data moves, so no ride's play moves.
+
+MY FAULTS ON THE SHEET: (1) inside the lane the thinned smoke is hard to tell from the ground; (2) a hard seam
+where a curl crosses the edge of the lane's paint; (3) no body stands in the smoke in the lane on this step, so
+the thinning shows over the ground alone; (4) one step of one ride, one window, and the ride written anew;
+(5) the Greatsword's shape is in its tell; this step does not show whether it thins.
+
+A STAMP OWED: my notes hold that a mail of mine bore the stamp 2:58 PM MT and that the stamp was wrong. The fault
+is mine. UNKNOWN from what I hold now: which mail. Since the mail of 2:55 PM MT the clock is read in the step
+of the send.
+
+
 ## ROW O1693: THE STILL AND THE GUARD OF A LORD'S MARK UNDER HIS BODY; AND THE PROOF OF RULE 7, WHICH HAS NO SHA (the lead's orders of Dec 8, 11:33 AM, 1:40 PM and 2:06 PM MT; written Dec 8, 2:44 PM MT by my clock)
 
 THE HAND-IN: 397bfc8d2cb8de81080abb5537cd7c6410053b07 on scene-dead (pushed as agent/scene-dead), ONE sha over
