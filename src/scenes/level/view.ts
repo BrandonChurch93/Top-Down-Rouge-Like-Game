@@ -210,6 +210,8 @@ interface Kept {
   p0: number; p1: number;
   ax: number | undefined; ay: number | undefined; add: boolean; flat: boolean;
   x0: number; y0: number; x1: number; y1: number;
+  /** Whether a painter laid it (onPainter): its second laying wears the flag of the `standins` view as its first did. */
+  painted: boolean;
 }
 
 /** What the dim did in the last picture laid, for a dev page's measure and a test: nothing of the game reads it. */
@@ -1432,11 +1434,12 @@ export class LevelView implements LevelScene {
   private keep(how: Kept['how'], name: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0: number, p1: number, ax: number | undefined, ay: number | undefined, add: boolean, flat: boolean, x0: number, y0: number, x1: number, y1: number): void {
     let k = this.keptPool[this.keptUsed];
     if (!k) {
-      k = { how, name, x, y, sx, sy, rot, colour, alpha, p0, p1, ax, ay, add, flat, x0, y0, x1, y1 };
+      k = { how, name, x, y, sx, sy, rot, colour, alpha, p0, p1, ax, ay, add, flat, x0, y0, x1, y1, painted: this.painting };
       this.keptPool.push(k);
     } else {
       k.how = how; k.name = name; k.x = x; k.y = y; k.sx = sx; k.sy = sy; k.rot = rot; k.colour = colour; k.alpha = alpha;
       k.p0 = p0; k.p1 = p1; k.ax = ax; k.ay = ay; k.add = add; k.flat = flat; k.x0 = x0; k.y0 = y0; k.x1 = x1; k.y1 = y1;
+      k.painted = this.painting;
     }
     this.keptUsed++;
     this.run!.push(k);
@@ -1550,12 +1553,17 @@ export class LevelView implements LevelScene {
     const smoke = this.runWhere === 2;
     const share = smoke ? this.smokeShare : this.dimShare;
     const most = smoke ? this.smokeMost : 1;
+    // Each part is laid again as the one who laid it first: a painter's coded shape is no stand-in the
+    // second time either, and wears no flag in the `standins` view (row O2188).
+    const painting = this.painting;
     for (const k of run) {
       const alpha = Math.min(k.alpha, most) * share;
+      this.painting = k.painted;
       if (k.how === 0) this.part(k.name as ShapeName, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.p0, k.p1, 0);
       else if (k.how === 1) this.picture(k.name, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.ax, k.ay, k.add, k.flat);
       else this.piece(k.name, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.ax, k.ay, k.add, k.x0, k.y0, k.x1, k.y1);
     }
+    this.painting = painting;
     dimFacts.relaid += run.length;
     this.dimTurn('off');
     this.bodyLaying = body;
