@@ -1,5 +1,11 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 1:58 AM MT, Dec 9: OWED rev 202 still in hand, not handed in (a note for the push clock)
+
+- STATED (the lead's mails to me of 1:48 AM and 1:52 AM MT, Dec 9, his things 144 and 145; the scene's builder's mail of 1:50 AM MT): three more mails came while rev 202 was being laid and are laid in it, so the rev holds eight mails. The lead's thing 146, of 1:54 AM MT, came after the scope was closed and is laid in rev 203, MY PICK.
+- MEASURED: the heads of origin read by `git ls-remote` at 1:49 AM MT, no fetch; main is 988badfc still. The store of rev 202 as built at this note: 1106 open of 2214 rows, ten new, eight moved; these counts are not final until the rev's own page is written and checked.
+- NOT DONE: rev 202 itself (its page, its commit, its own list, its hand-in); nothing of it is pushed.
+
 ## 1:38 AM MT, Dec 9: OWED rev 202 in hand, not handed in (a note for the push clock)
 
 - STATED (the lead's mails to me of 1:13 AM, 1:24 AM, 1:35 AM and 1:36 AM MT, Dec 9, his things 140 to 143; the screens app's builder's mail of 1:26 AM MT): rev 201 60526a93 is taken; four more facts came in while rev 202 was being laid, and all are laid in the one rev.
