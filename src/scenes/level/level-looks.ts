@@ -80,3 +80,32 @@ export function levelBodyLooks(level: string): ReadonlySet<string> | null {
   loaded.set(level, looks);
   return looks;
 }
+
+/** The form the rules give a body by a level's own elite slot and by nothing else (the director's arriveElite). */
+const SLOT_FORM = 'elite';
+
+/** The bodies each level asked for fields as elites, by its name. */
+const slotted = new Map<string, ReadonlySet<string> | null>();
+
+/**
+ * THE BODIES A LEVEL CAN FIELD AS ELITES, by their looks (the lead's ruling of Dec 9, 2026, 5:07 AM MT: the
+ * residue of (1), a form the level cannot show still asked, "rides with (2)"): the rows of the form `elite`
+ * in the list the scene hands the door (levelLooks, above: the director's levelBodies, the level's own elite
+ * slots). The rules send a body in that form from the level's slot alone (src/sim/director/index.ts,
+ * arriveElite and the return of a held elite, each by eliteSlots of the level in hand), so a Regular that
+ * is an elite on another level of the land is none here.
+ * Null where the name is no level of a land the data holds, or where levelLooks cannot read the level: the
+ * asker then takes every body in the forms of its land.
+ */
+export function levelEliteLooks(level: string): ReadonlySet<string> | null {
+  const known = slotted.get(level);
+  if (known !== undefined) return known;
+  let looks: Set<string> | null = null;
+  if (levelBodyLooks(level) !== null) {
+    try {
+      looks = new Set(levelLooks(level).filter((body) => body.form === SLOT_FORM).map((body) => body.look));
+    } catch { looks = null; }
+  }
+  slotted.set(level, looks);
+  return looks;
+}
