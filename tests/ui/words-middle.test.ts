@@ -384,6 +384,16 @@ describe('the verdict of a word beside a picture over a word', () => {
     expect(rows.map((r) => [r.text, r.judged, r.stacked, r.off])).toEqual([['ABC', true, false, false], ['DEF', true, true, false]]);
   }, LIMIT_MS);
 
+  it('a word beside a plate of the kit that stands under another word (a value beside its slider, the label over the slider) is no word beside a picture: on a frame the kit names a plate the row is a panel, and neither is judged', () => {
+    const named = Object.keys(register).find((part) => register[part]!.kind === 'frame' && part.startsWith('plate.'))!;
+    const label = onTall(word('ABC', tall.y + 8, tall.y + 8 + BODY, 0, 110, 140));
+    const slider = { x: 110, y: tall.y + 70, width: 160, height: 16 };
+    const value = onTall(word('DEF', slider.y + 1, slider.y + 1 + BODY, 0, 340, 140));
+    const { rows, aside } = rowsOf([piece(named, tall), piece(PLATE, slider), label, value]);
+    expect(rows.filter((r) => r.judged).map((r) => [r.text, r.down])).toEqual([]);
+    expect(asideOf(aside)).toBeGreaterThanOrEqual(2);
+  }, LIMIT_MS);
+
   it('with no picture over either, two words that share no row are two lines of the plate, judged together as before', () => {
     const rows = rowsOf([piece(PLATE, tall), left(), right()]).rows;
     expect(rows.filter((r) => r.judged).map((r) => r.block)).toEqual([true]);
