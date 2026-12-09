@@ -17,6 +17,10 @@
 // A kind enters by ONE LINE of RULED (pipeline/parts.mjs) that names its table; an icon's picture builds the
 // icon alone (never the weapon, the relic or the effect of the same id). Every kind with no line is said in the
 // count's printed head, by name and number, so that no reader takes a silent kind for built.
+// THE WEAPONS (the lead's word of Dec 9, 2026, 2:26 PM MT, on the ask of the look sample's keeper: "the kind
+// weapon has no picture of its own and is built when its effect and its icon are built"): a weapon is built by
+// the two lines of this register that are its effect on the field and its icon, each by its own rule, and by
+// neither alone. The evolved forms, the fusions and the relics have no such word and stay with no rule.
 // Everything is read from the game's own code and the committed packs, never typed. A state moves by
 // `npm run parts -- --state` alone; this file says the line.
 import { execFileSync } from 'node:child_process';
@@ -161,7 +165,21 @@ function icon(id: string): Says {
   return kitRow(`${head}${less && name.startsWith(less) ? name.slice(less.length) : name}`);
 }
 
-const RULES: Record<string, (id: string) => Says> = { mount, weapon_effect: weaponEffect, kit_piece: kitRow, icon };
+/** The class of the icons that holds a weapon's own: the first word of the icon's id, read from the register beside the data's weapons, never typed. */
+const weaponIds = new Set(live.filter((p) => p.kind === 'weapon').map((p) => p.id));
+const weaponIconClasses = [...new Set(live.filter((p) => p.kind === 'icon' && weaponIds.has(p.id.slice(p.id.indexOf('.') + 1))).map((p) => p.id.slice(0, p.id.indexOf('.'))))];
+const iconOfWeapon = (id: string): string => `${weaponIconClasses[0] ?? 'no_class'}.${id}`;
+
+/** A weapon: no picture of its own. Built when its effect on the field and its icon are, each by its own rule. */
+function weapon(id: string): Says {
+  const effect = weaponEffect(id);
+  if (!effect.built) return no(`its effect on the field is not built (weapon_effect:${id}: ${effect.why})`);
+  const picture = icon(iconOfWeapon(id));
+  if (!picture.built) return no(`its icon is not built (icon:${iconOfWeapon(id)}: ${picture.why})`);
+  return yes;
+}
+
+const RULES: Record<string, (id: string) => Says> = { mount, weapon_effect: weaponEffect, kit_piece: kitRow, icon, weapon };
 const mine = live.filter((p) => p.kind in RULES);
 const says = new Map(mine.map((p) => [`${p.kind}:${p.id}`, RULES[p.kind]!(p.id)]));
 
@@ -189,11 +207,48 @@ describe('the parts register and the one rule', () => {
     expect(wrong, `counted built against the rule. Run: ${stateCommand(wrong.map((w) => w.split(' ')[0]), 'stand-in')}`).toEqual([]);
   });
 
-  it('an icon\'s picture builds the icon alone: no weapon, evolved form, fusion or relic is built by it', () => {
-    const items = live.filter((p) => ['weapon', 'evolved_form', 'fusion', 'relic'].includes(p.kind));
+  it('an icon\'s picture builds the icon alone: no evolved form, fusion or relic is built by it, and no weapon without its effect on the field', () => {
+    const items = live.filter((p) => ['evolved_form', 'fusion', 'relic'].includes(p.kind));
     expect(items.length).toBeGreaterThan(0);
     expect(items.filter((p) => p.state === 'built').map((p) => `${p.kind}:${p.id}`)).toEqual([]);
-    expect(Object.keys(RULES)).not.toContain('weapon');
+    for (const kind of ['evolved_form', 'fusion', 'relic']) expect(Object.keys(RULES)).not.toContain(kind);
+    // a weapon whose icon is in the site and whose effect is not built is no built weapon, and says which leg lacks
+    const weapons = live.filter((p) => p.kind === 'weapon');
+    for (const p of weapons.filter((w) => icon(iconOfWeapon(w.id)).built && !weaponEffect(w.id).built)) {
+      expect(weapon(p.id).built, p.id).toBe(false);
+      expect(weapon(p.id).why, p.id).toContain(`weapon_effect:${p.id}`);
+      expect(p.state, p.id).toBe('stand-in');
+    }
+  });
+
+  // The lead's word of Dec 9, 2026, 2:26 PM MT: "the kind weapon has no picture of its own and is built when its
+  // effect and its icon are built; a line of RULED in pipeline/parts.mjs with its test".
+  it('a weapon has no picture of its own: it is built when its effect on the field and its icon are built, and by neither alone', () => {
+    const line = (RULED as { kind: string; table: string; test: string }[]).find((r) => r.kind === 'weapon');
+    expect(line, 'RULED of pipeline/parts.mjs has a line of the kind weapon').toBeDefined();
+    expect(line!.table).toContain('no picture of its own');
+    expect(line!.table).toContain('weapon_effect');
+    expect(line!.table).toContain('icon');
+    expect((notRuled(register) as { kind: string }[]).map((s) => s.kind)).not.toContain('weapon');
+    // the weapons' icons stand in one class of the kit, and each weapon has its effect and its icon as lines of the register
+    expect(weaponIconClasses.length, `the icons of the weapons stand in one class (${weaponIconClasses.join(', ')})`).toBe(1);
+    const weapons = live.filter((p) => p.kind === 'weapon');
+    expect(weapons.length).toBeGreaterThan(0);
+    const stateOf = new Map(live.map((p) => [`${p.kind}:${p.id}`, p.state]));
+    for (const p of weapons) {
+      expect(stateOf.has(`weapon_effect:${p.id}`), `${p.id} has its effect as a line`).toBe(true);
+      expect(stateOf.has(`icon:${iconOfWeapon(p.id)}`), `${p.id} has its icon as a line`).toBe(true);
+      // the rule is the two legs, each by its own rule: both, and neither alone
+      expect(weapon(p.id).built, p.id).toBe(weaponEffect(p.id).built && icon(iconOfWeapon(p.id)).built);
+      // and the register counts it so: a weapon is built exactly when both its lines are counted built
+      expect(p.state === 'built', `weapon:${p.id} beside its effect (${stateOf.get(`weapon_effect:${p.id}`)}) and its icon (${stateOf.get(`icon:${iconOfWeapon(p.id)}`)})`)
+        .toBe(stateOf.get(`weapon_effect:${p.id}`) === 'built' && stateOf.get(`icon:${iconOfWeapon(p.id)}`) === 'built');
+    }
+    // a weapon the data does not name has neither leg
+    expect(weapon('no_such_weapon').built).toBe(false);
+    // the printed head names the kind among the ruled
+    const printed = execFileSync('node', ['pipeline/parts.mjs', '--count'], { cwd: root, encoding: 'utf8' }).split('\n');
+    expect(printed.find((l) => l.includes('parts: RULED')) ?? '').toMatch(/\bweapon\b(?!_)/);
   });
 
   it('the icons\' map holds one line an icon of each class it maps, by the kit\'s own words, and every row it names is a row of the register', () => {
