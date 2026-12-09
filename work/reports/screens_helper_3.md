@@ -2,6 +2,34 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 9, 2026, 12:56 PM MT: THE TITLE OF A SHORT HEADER OF THE CODEX STANDS IN ITS ROOM IN THE LOOK NO BINDER LAYS TOO (row O2130, piece 2; the lead's yes of 12:33 PM; branch `agent/screens-3-rows`, over 20e698f7a, main 988badfcc)
+
+WHAT WAS OWED FROM THE ENTRY BELOW
+- THE WHOLE RUN OF 20e698f7a (piece 1; the entry below was committed before it): MEASURED alone, niced, 12:00:42 to 12:30:27 PM: plan-values 0, tsc 0, build 0, skips PASS (none added); my own 10 files, 182 passed; tests/ui + tests/app in ONE run, 403 files: 402 passed, 0 failed, 1 skipped (5,094 passed, 5 expected fail, 6 skipped, 1 todo); tests/tools 35 files, 692 passed. 1,626 MB free. Handed in 12:30 PM; taken by the lead 12:33 PM for the round after in the place of 1183f709.
+- The lead's YES (12:24 PM) to my pick on Settings (the toggle's row is the rest of piece 1); his YES (12:33 PM) to the dim row "Screen shake + 0 (Reduce Motion)" as its own line after piece 3, shown failing first.
+
+WHAT PIECE 2 WAS (MEASURED on the built page of 20e698f7a, sideways phone, the three screens of the Codex at Text 100, 125 and 150, 12:31 to 12:38 PM)
+- AS THE ROAD SHOWS IT, "CODEX" on header.bar read 0.0 across at every size: the cure of Dec 8 (O2068, src/ui/head-room.ts `titleInRoom`, called by the three binders) holds.
+- IN THE LOOK NO BINDER LAYS (the carried file alone, composed; the check's table shows each moment so too; no player meets it): +2.6 px at Text 100 and +5.6 px at Text 125 and 150, in 18 looks a size (Achievements 4, Armoury 5, Bestiary 9). That was the whole of what the table listed off for this piece.
+
+THE CURE (the lead's order of 11:14 AM: "fixed and by the road alike")
+- src/ui/head-room.ts: `headTitles(file)`, the composer's first pass: a file of one of the three screens of the Codex (`HEAD_SCREENS`, by the ids the files carry) is told again with its title in the middle of its room; the file given is not changed; a file whose binder laid the title already comes back as it is, so the road's look does not move. `titleInRoom` does what it did (its reckoning shared in `placeIn`).
+- src/ui/compose.ts (lent): one import and one line (`slotsClear(headTitles(carried))`).
+- WHY BY THE SCREENS' IDS (PICK; the words rule, ruling (C); my row): the World Map's files carry a header of the same two names, and `headRoom` would move its title 45 units on the computer, 15 on the iPad and 11.5 on the sideways phone (MEASURED by a probe over the 3,471 carried files, deleted): its header is another shape, its title is the second helper's (row O2069), and nothing of his moves by this.
+
+THE TESTS (tests/ui/head-room.test.ts, a new describe of three; RED 1645f94f7: 2 failed, 9 passed; with the cure 11 passed)
+- composed with no binder, the title stands where the look its binder lays stands it (123 files; before: 3 px right of it at Text 100 and 6 px at Text 125 and 150 on the sideways phone, 1 px left of it on the computer);
+- it is the rule of the screens of the Codex: the same header in a file of another screen is composed as that file lays it;
+- a long header (the iPad, the upright phone: 125 files) is composed with its title as the file lays it.
+
+SCOPE, MEASURED by a probe over the 3,471 carried files as composed (60,208 words; deleted; STATED until a test holds it: the test above holds the 248 files of the Codex): 123 words move, each the title "CODEX", across only: sideways phone -3 px (Text 100) and -6 px (Text 125, 150), 54 files; computer +1 px, 69 files. No other word of any screen moves. Pieces were not compared by this probe (the pass changes one word's box and nothing else).
+
+ON THE BUILT PAGE AFTER, MEASURED (12:43 to 12:55 PM, the three screens, fixed looks and the road's, Text 100, 125, 150): sideways phone: "CODEX" 0.0 across in every look, fixed and the road's alike, and the nine checks PASS (0 words off on the three screens); computer: +0.2 in every look, the nine checks PASS.
+
+MEASURED before the whole run: tsc 0; tests/ui/head-room.test.ts, tests/ui/own-words.test.ts and the six files of the Codex's binders: 8 files, 163 passed; build 0. The whole run's figures stand in the next entry and in the mail.
+
+NOT DONE: piece 3 of O2130 (the Main Menu's button of two lines); the dim row's reading. No sheet of this piece: it changes no look a player meets.
+
 ## Dec 9, 2026, 12:00 PM MT: THE LABEL OF A ROW OVER ITS SWITCH STANDS SO THAT THE GROUP IS IN THE MIDDLE OF THE ROW'S FACE (row O2130, piece 1; the lead's yes of 11:27 AM; branch `agent/screens-3-rows`, over 230a272bf, main 988badfcc)
 
 WHAT WAS OWED FROM THE ENTRY BELOW
