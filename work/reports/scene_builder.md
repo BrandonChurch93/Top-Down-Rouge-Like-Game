@@ -4,6 +4,48 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## openIds: THE SECOND BODIES OF A FIGHT THAT STAND OPEN SAY THE BIT `open` (row O954, O2343; the lead's order sc43 of Dec 9, 12:29 PM MT); AND THE PASS OVER replays/la7-5-all-seed-0 (sc42 (b)) (written Dec 9, 1:34 PM MT by my clock)
+
+The head of the code is 8754b6c0010e164a5b8d93c7b341e957b06645ab: the red test c47730147c4 and the cure, over
+467fea402e99518a96eb839e8a8410b8d4a7eb3b (flinchAt, handed in 1:04 PM, not yet taken), main
+988badfcc1f3260a6bc346f61221a67cef699955 under all. src/data/MANIFEST.json does not move. No ride is stored.
+No stored ride and no stored picture moves (MEASURED: `git grep openIds -- src` names src/sim/contract/types.ts
+l.2165 and its README alone outside the scene; no file writes the key on this tree).
+
+THE CURE, one file, src/scenes/level/model.ts (the living body's item, after l.4248): FLAG.open on each body
+the fight's `openIds` names, whatever the fight's `open` says (src/sim/contract/types.ts l.2156 to l.2165).
+The key absent: nothing changes.
+PICK: the dead item of a second body says no bit, as before. Reason: DeadBody.open is the word of a death in
+the stand open, read from the first body's said state (bodies.ts l.646 to l.649; dead-open.test.ts); the order
+names the living flag. UNDO: the list read in bodies.ts where `m.open` is set.
+
+MEASURED.
+- RED (c47730147c4): tests/scenes/level/open-ids.test.ts, new, 6 cases, the key set by the test's hand on the
+  demo scene's fight: 4 fail, 2 pass (the control with the key absent; no fight). tsc on it: exit 0.
+- CURE (8754b6c0010): the 6 pass; with dead-open.test.ts 22 of 22.
+- The five paths of the scene's measure: 421 files, 5,246 passed, 0 failed, 5 expected fail, 3 skipped, exit 0.
+  `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+NOT RUN: the whole npm test; a ride. NO SHEET: no fight on this tree writes the key, and public/assets holds no
+pack of land 6 (la1, la4, la5, la7, la8), so no still of the Twin Forge-Wardens can be made here.
+
+THE PASS OVER replays/la7-5-all-seed-0.json (sc42 (b); 46,401 steps played whole under node on the wide window,
+read at every step; scratch out/work/scene/rows/la7.mjs, la7b.mjs, la7c.mjs; 5 stills of the built page of
+ec1a69f1, software drawing, state untouched, out/work/scene/la7/SHEET-la7.png). One line a row.
+- O760: the ride holds a fight of the role `boss` on 9,675 steps and no lord: lordProps gives a prop on 0
+  steps, BossFight.figures stands on 0, ring.next on 0, a warning of a prop is listed 0 times. It shows
+  nothing of the row.
+- O825: no lord. The same listing shows on an enemy's boltLine (Armillary Ring-Volley, 68 marks, `once` true):
+  in the tell 3,876 mark-steps, each listed as 3 `hazard` items (fill, line, line with edges); live 2,640
+  mark-steps, each those 3 and 1 `shot`, 2,640 of 2,640. SEEN at step 28082: the lanes filled, the shot at the
+  maker's end. A lord's own: not shown.
+- O781: 9 boxes (Glamour Spear-Vault, mark `chevrons`): in the tell 2.1 L half long, 0.3 L half wide; live,
+  the rules' box is 0.075 to 0.425 L half long, shorter than wide on 28 mark-steps (3 or 4 a box), and the
+  scene lists the mark's whole lane on 28 of 28 (size2 2.1). Shapes of the kind `holed`: 0. SEEN at steps
+  10280 and 10306: a lane with flat ends and round corners.
+- O407: the stand-ins `level.hazard` and `level.warning` are live on 0 of 5 stills (14 stand-ins live there,
+  neither among them); every mark in the stills is the marks' painter's. It shows nothing of the row.
+
+
 ## flinchAt: THE ITEM OF A BOSS AND OF A LORD CARRIES THE TICK OF THE HIT THAT BEGAN THE FLINCH IN COURSE (the lead's order sc42 of Dec 9, 12:24 PM MT; written Dec 9, 1:03 PM MT by my clock)
 
 The head of the code is ec1a69f18068ec2b6bc69b4058c79f58cf62a5af: the red test e3eb9f2807b and the cure, over
