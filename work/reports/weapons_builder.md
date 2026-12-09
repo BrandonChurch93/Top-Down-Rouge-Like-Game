@@ -1,3 +1,92 @@
+## TESTS ALONE: FOUR CLAUSES OF THE GREATSWORD, THE STARTER, THAT NO TEST OF THE FOLDER HELD (my pick, by the lead's mail of 10:46 PM MT, Dec 8, 2026: "your pick among your rows that wait on nothing")
+
+Written at 00:05:51 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED.
+
+- THE SHA MEASURED: 005bff294dc276cc2573cb5db50704715c73e1ab, a merge of two parents: 409ed9140a89938b89aca96be131796f0a6f8f07 (the tests, over e1679bf6094ea74df09d933f5774567a7d3bc3b9, taken by the lead for the round after T61) and main 988badfcc1f3260a6bc346f61221a67cef699955 (round T61), merged under, never rebased, never forced. The head of the branch is this report's commit over it.
+- FILES of this piece: tests/sim/weapons/greatsword_clauses.test.ts (new, 44 tests) and this report. NO FILE UNDER src MOVED. No stored ride moved or recorded. No PICK taken. No test of any agent changed.
+- WHY THIS PICK: my rows that wait on nothing are handed in (O16, O1947) or ruled not-now (O2175); O1060 is held by the lead and was not touched. Every ride begins with the Greatsword, so a clause of it that no test holds is the cheapest place for a later change to break the first ten minutes unseen.
+- NO TEST WENT RED BY ITSELF: src/sim/weapons/greatsword.ts does what the four clauses say on this tree. No cure was owed. No fault of the plan or of the data was found.
+
+### MEASURED on 005bff29, each run alone on my machine (nothing beside it; the tree clean before and after; free disk 2,327 MB after)
+
+| run | command | result | start to end (MT) |
+|---|---|---|---|
+| the new file and greatsword.test.ts, as the data stands (0.75) | `npx vitest run tests/sim/weapons/greatsword_clauses.test.ts tests/sim/weapons/greatsword.test.ts` | 2 files, 64 of 64 passed (44 the new file's, 20 the old one's) | 23:43:14 to 23:43:19 |
+| the same, the ONE line 1.00 laid over src/data/settings.json l.2758 (found anew) and put back | the same | 2 files, 64 of 64 passed | 23:43:19 to 23:43:23 |
+| types | `npx tsc --noEmit` | exit 0, nothing printed | 23:43:24 to 23:43:41 |
+| the plan's values | `node tools/plan-values.mjs --check` | exit 0 | 23:43:41 |
+| the build | `npm run build` | exit 0 (dist/ 1008 files) | 23:43:41 to 23:44:16 |
+| my folder, as the data stands (0.75) | `npx vitest run tests/sim/weapons` | 123 files, 3,549 passed, 1 skipped (before, on 8962aeb9: 122 files, 3,505 passed, 1 skipped; the 44 are the new file's) | 23:44:16 to 00:04:31 |
+
+A RUN THROWN AWAY, said as the rule asks: the same script on 409ed914 (before the merge) began at 23:29:24; its two file runs, tsc, plan-values and the build ended with exit 0 by 23:30:14; its folder run, begun at 23:30:14, was stopped by me at about 23:42:31 (the clock read at the stop), unfinished, because the lead's mail of 11:39 PM put main 988badfc under the piece and a handed sha holds no unmeasured code. No figure of it is used above.
+
+### WHAT THE TESTS HOLD (every expected number read from the data or computed from settings; beds on the view of 1 by name, BED_VIEW; every loop a count of ticks; the file's time limit a named 120,000 ms)
+
+The build of each test is the game's own `rebuild`: every rank the forge sells of the one upgrade and its relic at the rank cap. A row each means the five ranks and the evolved row of the check, six.
+
+- (1) THE SCALE OF A SHORT ATTACK, 13 tests. The plan: BALANCE-weapons.md l.79 (`weapon_anim_scale_rule`), l.124 (the cuts' times, the evolved circle's own end); BALANCE-build.md l.35 (the period).
+  - One premise: with the most attack speed a build can hold, the evolved row's period is shorter than its attack. Red the day the data no longer reaches the rule.
+  - A row each (6): over two attacks, tick by tick, every cut is told from the attack's start or the end of the cut before it and live for its window, each time multiplied by period over end where the period is the shorter.
+  - A row each (6): a foe on each side takes its cut on the first tick of the window so scaled, attack after attack a period apart; on the evolved row the circle hits both again inside the same period.
+- (2) THE EDGES OF THE TWO SIDE CUTS, 13 tests. The plan: BALANCE-weapons.md l.120, l.124, l.160.
+  - One premise: the plan's two lines agree (cut 1 crosses the front by half `w_greatsword_overlap_deg`, and stops as far short of its arc on its own side).
+  - A row each (6): the left cut lies from (arc minus the crossing) on his left to the crossing on his right, the right cut its mirror, each round the knight to the row's radius.
+  - A row each (6): a foe just inside an edge is cut and one just outside is not; in the crossing the left cut takes the foe and the right cut passes it by; just past the crossing the right cut is the first to reach.
+- (3) AREA SCALES THE RADIUS, NOT THE ARC, 12 tests. The plan: BALANCE-weapons.md l.172; BALANCE-build.md l.36 (the cap by the view's base with it).
+  - A row each (6): with the most Area each side cut reaches the grown radius between the same two edges as with none.
+  - A row each (6): a foe between the row's radius and the grown one is cut with the most Area and not with none; one as far just outside the arc's edge is cut by no side cut.
+- (4) THE BLEED OF A CUT, 6 tests. The plan: BALANCE-weapons.md l.161; BALANCE-build.md l.34, l.85.
+  - A row each (6): with the most Damage, one cut lays the setting's stacks; each pays its share of the hit's basis (the row's damage times the build's) every status tick until the row's timer ends, the last at the expiry; the mark is gone after.
+
+### EACH NEW TEST SEEN RED, on a throwaway change put back before the commit (the tree clean after each batch, the batch's own last line)
+
+MEASURED before the commit, on the uncommitted file over e1679bf6 (the batches ended 23:28:18, 23:28:52, 23:28:57, 23:29:00 by the stamps of their logs). The union of the red names over these batches is 44 of 44, counted from the logs. MEASURED: the committed file equals the working file (`cmp`), whose last write is 23:26:59 by its own stamp, before the first batch began.
+
+| throwaway change | red of 44 |
+|---|---|
+| greatsword.ts: the attack's end always `w_greatsword_anim_s` (never the circle's own) | 2 |
+| the scale laid 1 | 6 |
+| the scale from the cooldown without the attack rate | 6 |
+| a cut's first live tick unscaled | 6 |
+| a cut's window unscaled | 6 |
+| the wait before the next cut unscaled | 3 |
+| the crossing the whole overlap, not half | 18 |
+| the crossing nothing | 24 |
+| the lesser edge without the crossing (the growing side; the other side) | 12; 24 |
+| the greater edge without the crossing (each side) | 18; 18 |
+| the radius without Area | 12 |
+| the arc times the build's Area | 12 |
+| the Bleed on the row's damage, not the hit's basis | 6 |
+| the Bleed one second longer | 6 |
+| one stack more | 6 |
+| no Bleed | 6 |
+| a cut's first live tick one tick late | 36 |
+| the wait before the next cut one tick long | 6 |
+| the right cut first | 30 |
+| the circle shares the side cuts' list of foes already hit | 2 |
+| no "one side cut a foe" guard | 18 |
+| frame.ts: the period without the attack rate | 12 |
+| src/data/settings.json: `w_greatsword_cooldown_s_evolved` laid 2.3 | 1 (the premise of the scale) |
+| src/data/settings.json: `w_greatsword_overlap_deg` laid 30 | 19 (the premise of the edges and its tests) |
+
+Three changes stay green in the new file and are not owed a test, STATED by reading:
+- the arc passed through `radial`: its cap holds the arc where it is; the true change (the arc times the build's Area) is the red row above.
+- the hit given no `from`: frame.ts `guardFacts` takes the rider's place when it is absent, the same point.
+- the facing read at the tell only: the data's times lay no cut over the one before, so the two readings never differ.
+
+### HOW THE CLAUSES WERE FOUND (a probe; every figure of it is STATED until a test holds it)
+
+- The method: a script lays one exact change over src/sim/weapons/greatsword.ts, runs a list of test files, puts the file back and writes how many went red. 55 changes against the 20 files of my folder that name the Greatsword (932 tests; 22:50:01 to 23:03:39 by the log's stamps): 24 stayed green. Two of those against 80 other fast files of the folder (2,460 tests each; I stopped it after two as too slow): both stayed green. Twelve against eight more files (stats, reads, revision, whole_run, plays, shape_show, shape_hits, relic_held; ended 23:21:26): the radius without Area and the four `reads` entries are caught by reads.test.ts (that the key is read, not what it does), the props by revision.test.ts; six stayed green. The half-radius of the props against revision.test.ts, run after: 1 red of 26.
+- NEVER RUN AGAINST A CHANGE: the 22 files of the folder that ride the real loop (30 s and more each). A survivor of the sweep may be held by one of them: UNKNOWN.
+- THE REACH OF THE SCALE, by a throwaway log line in frame.ts `animScale`, put back: over every weapon and fusion with a check row, plain and at the most attack rate (1.45), the period is shorter than the attack's end only on the Greatsword: Rank 4 (0.6207 s against 0.65), Rank 5 (0.5862 against 0.65), Evolved (0.7931 against 1.05, from a rate of about 1.095 up). Held by a test now: only that the evolved row reaches the rule at the most attack speed (the premise), and that the three rows' times are scaled as the rule says. The other figures stay STATED.
+- STATED by reading: the Censer, the Plague Mire, the Spiked Flail, the Cathedral of Dawn and the Comet Flail never call `animScale`; the Mire's guard (O1947) is the test that says when one of them is owed it.
+
+### NOT RUN, NOT DONE
+
+- NOT RUN on this sha: the whole `npm test` (the folders of the other agents: tests/sim/integration and the rest moved under by main 988badfc are not measured by me on this sha), my folder with the line 1.00 laid, the replays, `npm run bots`, the play proof, the page in a browser. None was asked.
+- UNKNOWN: whether any test outside tests/sim/weapons moves; none can by this piece's files (a test of my folder and a report alone), STATED.
+- NOT DONE: O1060 (held by the lead, untouched); O158 (waits on O154 and O156); the same sweep of the other weapons.
+
 ## TESTS ALONE: THE FIRE TRAIL UNDER THE REAR HOOF POINT (O16), THE GUARD OF THE MIRE'S UNREAD w_mire_anim_s (O1947), THE COMET'S STEP 60 NAMED (the lead's order of 10:02 PM MT, Dec 8, 2026)
 
 Written at 22:28:08 MT, Dec 8, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED.
