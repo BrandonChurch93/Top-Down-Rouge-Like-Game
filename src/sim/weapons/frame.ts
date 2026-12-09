@@ -305,6 +305,13 @@ export interface Shown {
    * listed; absent, the shape says no such word, as before it.
    */
   sinceTurn?: number;
+  /**
+   * Which of the weapon's shapes it is, where the weapon lays two of one kind (src/sim/contract/types.ts,
+   * WeaponShape.what; the lead's order wb26 of Dec 9, 2026): the weapon's own word, the same on every tick the
+   * shape is listed. Absent, the shape holds no key (the contract's guard, shapeWhatStrays, which also names
+   * a word of no letter: "a shape that says no word holds no key"). No rule reads it.
+   */
+  what?: string;
 }
 
 /** The shapes said in this call of fire, in the order they were said: the weapons in slot order, then the lines. */
@@ -322,6 +329,7 @@ export function show(f: Fire, name: string, shape: AnyShape, at: Shown): void {
   };
   if (at.flight) out.flight = true;
   if (at.sinceTurn !== undefined) out.sinceTurn = at.sinceTurn;
+  if (at.what !== undefined) out.what = at.what;
   said.push({ key: `${f.id}|${name}`, shape: out });
 }
 
