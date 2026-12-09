@@ -4,6 +4,69 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE HOOK OF tests/ui/binders/land_view-found.test.ts CARRIES ITS OWN TIME LIMIT (Dec 9, 2026, 3:44 AM MT, clock read)
+
+The lead's order of Dec 9, 3:31 AM MT: "give the hook its own limit, as files of that weight carry theirs (the figure
+is your pick; say it and why in the record). The test file and your record alone; no file of src; ONE commit over your
+taken 79f7ed32 with main 988badfc under it". The cause, MEASURED by the third helper on his head 3463cb00 (tests/ui
+and tests/app in one run): the file's `beforeAll` took 10,129 ms on vitest's own limit of 10,000 ms, the one red of
+his run, its nine tests skipped.
+NOT APPROVED: Brandon has seen none.
+
+THE CODE: this commit, over 79f7ed32c83f57e9f3714fa5a4dd8bfd2c3c2705, main 988badfcc1f3260a6bc346f61221a67cef699955
+under it. Two files: tests/ui/binders/land_view-found.test.ts (the hook closes with the named limit and a comment says
+why; 7 lines in, 1 out) and this record. No file of src; src/data/MANIFEST.json not moved; no ride, carry, `asked_by`
+or skipIf moved.
+
+### PICK: the limit is `G2_READS_FILES_MS` (tests/ui/binders/g2-kit.ts), as the second argument of the `beforeAll`
+
+Why the figure: it is the named limit of a test of my folder that reads carried files (the lead's rule 1 of Dec 4,
+2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried file or decodes pictures; none stands on
+vitest's own"), and the hook reads the same files as the file's tests and no more. Why this form: the hooks of
+tests/ui/binders/land_view-rows.test.ts and land_view-panel.test.ts, the two heavier files of the same screen, carry
+the same name in the same place. No number is typed in the test file.
+
+### MEASURED (Dec 9, 3:32 to 3:43 AM MT, on the tree of this commit but for this record)
+
+The hook's time is read by a scratch reporter outside the repo (/tmp/one/hook/hook-reporter.mjs): from the suite's own
+start to the start of its first test, as the runner stamps them.
+
+| run | tests of the file | the hook | the file |
+|---|---|---|---|
+| the file alone, BEFORE (79f7ed32) | 9 of 9 passed | 7,772 ms | 7,898 ms |
+| the file alone, AFTER | 9 of 9 passed | 7,411 ms | 7,517 ms |
+| tests/ui/binders whole in one run, BEFORE | 9 of 9 passed | 8,936 ms | 9,099 ms |
+| tests/ui/binders whole in one run, AFTER | 9 of 9 passed | 9,184 ms | 9,295 ms |
+
+- tests/ui/binders whole, AFTER: 107 files: 107 passed, 0 failed; 856 tests: 851 passed, 0 failed, 5 expected fail;
+  215.54 s by vitest's own line. BEFORE: the same counts, 212.83 s.
+- `npx tsc --noEmit -p .` exit 0. NOT RUN: the whole `npm test`, the build, my longer list (no file of src moved).
+- RED FIRST, by a scratch copy of the file (written, run, removed; a wait of 10,500 ms set before the hook's first
+  line, the copy's one difference): on 79f7ed32 the copy fails, "HookTimeoutError: Hook timed out in 10000ms", 9
+  tests skipped; with the limit the copy passes, 9 of 9, its hook 17,805 ms. So the limit is the hook's and is past
+  vitest's own. A red held in the repo is NOT built: a brink of time is not held by a test without a typed time and
+  a loaded machine.
+- So the brink is on my machine too: in tests/ui/binders alone the hook stands at 8.9 to 9.2 s of 10 s.
+
+### CAN THE HOOK BE MADE CHEAPER AT NO LOSS? Not that I see; NOT BUILT
+
+MEASURED by a scratch copy with a clock in the hook (removed): of 7,475 ms the table of widths takes 19 ms, 1,056
+binds take 6,983 ms (6.6 ms a bind: a copy of the file and the binder's own laying of the panel), the reading of the
+panes 411 ms. The binds are 864 of the locked moment (its 12 files on each of 72 locked levels) and 192 of an open
+and a cleared level that holds a weapon. Each bind is a case the tests read, so fewer binds prove less. The one
+thing to gain is to SPLIT the time, not to lessen it: bind inside each test under the test's own limit, or bind the
+files a test needs and no more. It moves time, saves none, and I do not offer it.
+
+### A FINDING, with my pick: three more hooks of my folder stand on vitest's own limit and are not light
+
+MEASURED in the same run of tests/ui/binders: 20 files of the folder hold a `beforeAll` with no limit of its own. Of
+them four take over a second: land_view-ring.test.ts 5,573 ms, land_view-named.test.ts 4,375 ms,
+upgrades-stack.test.ts 3,240 ms (new in 79f7ed32), results-ring-wide.test.ts 1,259 ms; the other 16 under a second.
+None failed in any run I know of. The ring's hook stands over half of vitest's limit in the run of the folder alone;
+how it stands in a whole run of tests/ui and tests/app: UNKNOWN, not measured by me.
+MY PICK: the same named limit on those four in one sha of their own, tests alone, on the lead's word (the order of
+3:31 AM names this file alone, so nothing of it is built here).
+
 ## O2129, A PRICE UNDER ITS PIPS STANDS IN THE MIDDLE OF THE ROOM THE PIPS LEAVE IT (Dec 9, 2026, 2:14 AM MT, clock read)
 
 The lead's row of Dec 8, 2:32 PM MT: "on the upright phone the prices of Upgrades on plate.row stand 4 px high in all
