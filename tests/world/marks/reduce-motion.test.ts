@@ -68,7 +68,11 @@ describe('the bit `reduceMotion` on a row of the marks', () => {
   // paint.ts; it went red, as it should, when a lane's teeth learnt the same step, teeth.test.ts, the
   // mapper's row O1474): read in three places of paint.ts, the third where a lane's tell is asked whether
   // it wears teeth (teethOf).
-  it('the bit is named once and read by the lane\'s chevrons, a cone\'s swept edge and a lane\'s teeth alone', () => {
+  // RESTATED Dec 9, 2026, 9:11 AM MT (before: "and a lane's teeth alone", the bit named four times in
+  // paint.ts; it went red, as it should, when the turning pair of a Flier's Dive learnt the same step,
+  // dive.test.ts, the lead's order of 8:42 AM MT; the step itself is PICK 77, not yet ruled): read in four
+  // places of paint.ts, the fourth where a round mark's tell is asked whether it wears the Dive's pair (diveOf).
+  it('the bit is named once and read by the lane\'s chevrons, a cone\'s swept edge, a lane\'s teeth and a Dive\'s turning pair alone', () => {
     const dir = new URL('../../../src/world/marks/', import.meta.url);
     const files = readdirSync(dir).filter((f) => f.endsWith('.ts'));
     expect(files.length).toBeGreaterThan(3);
@@ -77,7 +81,7 @@ describe('the bit `reduceMotion` on a row of the marks', () => {
       const text = readFileSync(new URL(f, dir), 'utf8');
       const named = count(text, 'REDUCE_MOTION_BIT');
       if (f === 'numbers.ts') expect(named, f).toBe(1);
-      else if (f === 'paint.ts') expect(named, f).toBe(4);
+      else if (f === 'paint.ts') expect(named, f).toBe(5);
       else {
         expect(named, f).toBe(0);
         expect(text, f).not.toContain('reduceMotion');
