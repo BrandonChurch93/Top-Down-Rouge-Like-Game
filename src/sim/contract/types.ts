@@ -1109,7 +1109,7 @@ export type HazardShape = AnyShape | HoledShape;
  * Each is written by its hazard's maker, and the hash moves with it (a mark is state). Who writes a word
  * is said in ONE form, a writer and not every writer, and read against the tree by
  * tests/sim/contract/writers-named.test.ts (T53):
- * WRITER of 'patch': `kind: 'patch'` in src/sim/enemies/skirmisher.ts, src/sim/enemies/landrule.ts.
+ * WRITER of 'patch': `kind: 'patch'` in src/sim/enemies/skirmisher.ts, src/sim/enemies/lands/la2.ts, src/sim/enemies/lands/la3.ts.
  * WRITER of 'fuse': `kind: 'fuse'` in src/sim/boss/bombardier.ts.
  * PICK (ENEMIES-bosses.md l.409 and the patches' cards name the looks and no list of them; R71 above leaves
  * "a danger word on it is not ruled here" for a hazard with an effect): both words stand in THIS list, at
