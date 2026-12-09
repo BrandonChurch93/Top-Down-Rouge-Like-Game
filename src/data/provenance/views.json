@@ -12199,6 +12199,38 @@
     "where": "pipeline/elite-move-sounds.where.tsv",
     "words": "a playback rate of 0.89, about"
   },
+  "eliteSummons": {
+    "cards": {
+      "Briar Ring Call, Elder Briar Witch": {
+        "cardLine": 149,
+        "line": 154
+      },
+      "Cinder Muster, Brimstone Warlock": {
+        "cardLine": 413,
+        "line": 418
+      },
+      "Drift Summon, Blizzard Caller": {
+        "cardLine": 347,
+        "line": 352
+      },
+      "Drowned Toll, Coven Mire-Witch": {
+        "cardLine": 204,
+        "line": 209
+      },
+      "Fairy Ring Snare, Armillary Countess": {
+        "cardLine": 470,
+        "line": 475
+      },
+      "Kennel Call, Houndmaster": {
+        "cardLine": 72,
+        "line": 77
+      }
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "how": "the Strike line of each card that says \"the clamped batch (<n> to <n> <body>)\": the child is the body of the rosters whose name opens the words after the counts (held to the caster's land; the caster is the heading's words after its last comma); the class is the line's one word the settings hold a health for, the gait the one word of a speed the line says with \"speed\" after it, else its one word of a speed",
+    "label": "Strike",
+    "line": 77
+  },
   "eliteTimes": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text, each list held against the row of the table that gives the same times as clocks; the levels are that row's",

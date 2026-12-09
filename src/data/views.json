@@ -6711,6 +6711,78 @@
     "rate": 0.89,
     "trigger": "attackBeat"
   },
+  "eliteSummons": {
+    "cards": {
+      "Briar Ring Call, Elder Briar Witch": {
+        "batchFrom": 1,
+        "batchTo": 3,
+        "caster": "Elder Briar Witch",
+        "child": "Briar Thrall",
+        "childClass": "Fodder",
+        "childGait": "Walk",
+        "land": "LA2",
+        "words": "1 to 3 Briar Thralls"
+      },
+      "Cinder Muster, Brimstone Warlock": {
+        "batchFrom": 1,
+        "batchTo": 3,
+        "caster": "Brimstone Warlock",
+        "child": "Ash Thrall",
+        "childClass": "Fodder",
+        "childGait": "Walk",
+        "land": "LA6",
+        "words": "1 to 3 Ash Thralls matching the marked circles"
+      },
+      "Drift Summon, Blizzard Caller": {
+        "batchFrom": 1,
+        "batchTo": 3,
+        "caster": "Blizzard Caller",
+        "child": "Frost Draugr",
+        "childClass": "Fodder",
+        "childGait": "Walk",
+        "land": "LA5",
+        "words": "1 to 3 Frost Draugr matching the marked circles"
+      },
+      "Drowned Toll, Coven Mire-Witch": {
+        "batchFrom": 0,
+        "batchTo": 3,
+        "caster": "Coven Mire-Witch",
+        "child": "Bog Drowned",
+        "childClass": "Fodder",
+        "childGait": "Walk",
+        "land": "LA3",
+        "words": "0 to 3 Bog Drowned matching the marked circles"
+      },
+      "Fairy Ring Snare, Armillary Countess": {
+        "batchFrom": 1,
+        "batchTo": 3,
+        "caster": "Armillary Countess",
+        "child": "Redcap Cutthroat",
+        "childClass": "Fodder",
+        "childGait": "Walk",
+        "land": "LA7",
+        "words": "1 to 3 Redcap Cutthroats matching the marked circles"
+      },
+      "Kennel Call, Houndmaster": {
+        "batchFrom": 1,
+        "batchTo": 3,
+        "caster": "Houndmaster",
+        "child": "Gargoyle Hound",
+        "childClass": "Fodder",
+        "childGait": "Run",
+        "land": "LA1",
+        "words": "1 to 3 Gargoyle Hounds"
+      }
+    },
+    "order": [
+      "Kennel Call, Houndmaster",
+      "Briar Ring Call, Elder Briar Witch",
+      "Drowned Toll, Coven Mire-Witch",
+      "Drift Summon, Blizzard Caller",
+      "Cinder Muster, Brimstone Warlock",
+      "Fairy Ring Snare, Armillary Countess"
+    ]
+  },
   "eliteTimes": {
     "rows": [
       {

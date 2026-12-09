@@ -2,6 +2,35 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 9, 2026, 4:59 PM MT: what a summoning card of an elite raises, a view (`views.eliteSummons`) and its reader `eliteSummon`. THE DATA SET MOVES: `b5a3eee472226b521233fa78e714a934b5c36a62e0e19ffc77afe0acbd36b7e0` to `32b2b4b78cd5bf26c64592d823ca5c45fa2c77d6793aaa39f53c8d555dffe631`.
+
+**Why.** The fourth of the places the block of 4:15 PM MT names: `src/sim/enemies/elites/words.ts` (l.3 "no view of the data names these words, so they stand here, alone, until one does"; `eliteChildClass` l.20 and `eliteChildGait` l.41, each a marked pick with "To undo: a key of the data's view"). The plan says the word on the card's own Strike line (`game-plan/ENEMIES-elites.md` l.77 "as the clamped batch (1 to 3 Gargoyle Hounds) bursts out", "Kennel Call raises Fodder Gargoyle Hounds at Run speed"; l.21 "Raise rules (Fodder, Walk, 0.60 s `ChildGrace` ..."). The child's NAME and the two counts of the batch stand in no view either: the six names stand typed in `src/sim/enemies/elites/cards.ts` (l.773, l.894, l.962, l.1188, l.1259, l.1306, MEASURED by reading at 4:59 PM MT).
+
+**What it holds.**
+- `pipeline/lib/elitesummons.mjs` (`readEliteSummons`, `EliteSummonsError`, `LABEL`, `SAYS`), wired in `pipeline/lib/build.mjs` before `oneBarBosses`. For each card whose Strike line says "the clamped batch (": `caster`, `land`, `child`, `batchFrom`, `batchTo`, `childClass`, `childGait`, `words` (the brackets as written), with `order` (the plan's order). Its record: the file, the Strike line and the heading's line of each card, how it was read.
+- Six cards (MEASURED): Kennel Call, Houndmaster (LA1, Gargoyle Hound, 1 to 3, Fodder, Run); Briar Ring Call, Elder Briar Witch (LA2, Briar Thrall, 1 to 3, Fodder, Walk); Drowned Toll, Coven Mire-Witch (LA3, Bog Drowned, 0 to 3, Fodder, Walk); Drift Summon, Blizzard Caller (LA5, Frost Draugr, 1 to 3, Fodder, Walk); Cinder Muster, Brimstone Warlock (LA6, Ash Thrall, 1 to 3, Fodder, Walk); Fairy Ring Snare, Armillary Countess (LA7, Redcap Cutthroat, 1 to 3, Fodder, Walk).
+- The reader `eliteSummon(heading)` of `src/data/views.ts` (type `EliteSummon`), null for a card that raises nothing. Made by `pipeline/lib/indexts.mjs`.
+- `tests/data/elite-summons.test.ts` (4 tests), `pipeline/tests/elitesummons.test.mjs` (2 tests), the view's name in the list of `pipeline/tests/views.test.mjs`, one row at the end of `pipeline/data-unread.read.tsv`, one section of `pipeline/README.md`.
+
+**MEASURED.**
+- RED FIRST: `tests/data/elite-summons.test.ts` 4:47:20 to 4:47:23 PM MT, the whole file failed (the view absent); green 4:49:22 PM MT. These three times are from my working record of the hour; the output of that red run was not kept. The pipeline test was written after the reader and was NOT red first.
+- THE ELITES' OWN READS AGREE: `eliteChildClass` and `eliteChildGait` of `src/sim/enemies/elites/words.ts` give the same class and the same gait as the view on 6 of 6 cards (a scratch test, run again at 4:59 PM MT, removed).
+- PERTURBED: the reader, 24 changes: 23 red at first; the one green (the longest of two names taken, turned to the shortest) got a case of its own and is red now, 24 of 24. The test of the game's side, 22 changes: 21 red; the one green is no fault of the test (the cards are found by the word "batch" in the place of "the clamped batch (": the Strike lines that hold the one are the six that hold the other, 6 and 6 by count).
+- `npm run data` 4:52:52 PM MT: 0 settings differ, 306 of 306 of the pipeline's tests, data set `32b2b4b78cd5bf26c64592d823ca5c45fa2c77d6793aaa39f53c8d555dffe631`. Settings 1,362, `src/data/settings.json` did not move.
+- OWN LIST, alone on this machine: 4:53:25 to 4:59:02 PM MT. `npm run data:check` 0, `node tools/plan-values.mjs --check` 0, `npx tsc --noEmit` 0, `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts` 133 files, 880 passed, 0 failed, 0 skipped (4:53:42 to 4:58:31 PM MT), `npm run build` 0.
+
+**PICKS.**
+- A view and not settings: the plan gives these as a card's words, and a word no line of the plan gives as a setting stays out of `settings.json`.
+- The child is the longest body of the rosters whose name opens the words after the two counts, a plural "s" allowed after it. Why: the plan writes "Gargoyle Hounds" and "Bog Drowned"; the name is held to the rosters and never typed.
+- The class and the gait are read as the elites read them (the one capitalised word the settings hold a health for; the word of a speed said with " speed" after it, else the one word of a speed), so the move changes no card. To undo: change the reader, the two tests hold it.
+- The card's word stands over the roster's class: the Gargoyle Hound is Light in the roster of LA1 and Fodder as the Houndmaster's child (l.77, "Deliberate named-elite exception").
+- The caster and the child are held to ONE land. No card of the plan breaks it; a card that did would stop the build by name, and the rule is then the lead's to lift.
+
+**NOT DONE.**
+- The elites are not moved onto `eliteSummon` (their folder, their sha): `src/sim/enemies/elites/words.ts` reads the line itself and `cards.ts` types the six names. Nothing breaks while they wait: the two reads agree.
+- The whole `npm test` was not run (the rule: no owner runs it before handing in). No ride was touched; the stored rides name an older data set, as before.
+- STATED, not mine to renew: the texts that name an older data set (the two READMEs, `bots/out`, `work/OWED.md`).
+
 ## Dec 9, 2026, 4:45 PM MT: what a stat tag of a relic's card is filled with, a view (`views.relicTagFills`) and its reader `relicTagStep`. THE DATA SET MOVES: `f90d2ed4b4abe9fe4bba9b27c0ba2c2f39fd445cbbcc1399e9a09ec8912c0415` to `b5a3eee472226b521233fa78e714a934b5c36a62e0e19ffc77afe0acbd36b7e0`. And why "which bodies fly" is NOT built.
 
 **Why.** The third of the places the block of 4:15 PM MT names: `src/ui/card-lines.ts` `relicTags` ("names the setting of each tag, the data holds no column for it": where a setting holds several values a rank, the cards take for a blank `{pct}` the first value whose unit is a percentage, for any other blank the first left). The plan's own column says more than that pick uses: `game-plan/GAME-PLAN-text.md` "13. Relic cards", the column "Fills" (header l.948), for example l.967 "`relic_fletching` step, n = 1 at ranks 1, 3 and 5 at start values" and l.957 "`quiver_extra_hit_share` change from the rank before (new / old - 1): pct = 10 at rank 2, 9 at rank 4".

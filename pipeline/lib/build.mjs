@@ -46,6 +46,7 @@ import { readFirstMeetings, FirstMeetingsError } from './firstmeetings.mjs';
 import { readTougherStart, TougherStartError } from './tougherstart.mjs';
 import { readOneBarBosses, OneBarBossesError } from './onebarbosses.mjs';
 import { readRelicTagFills, RelicTagFillsError } from './relictagfills.mjs';
+import { readEliteSummons, EliteSummonsError } from './elitesummons.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
 import { readHitFlashMost, HitFlashMostError } from './hitflashmost.mjs';
@@ -504,6 +505,14 @@ export function buildData(root, opt = {}) {
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
   } catch (e) { if (e instanceof TougherStartError) throw new BuildError(e.message); throw e; }
+  // What a summoning card of an elite raises: the brackets and the words of its Strike line (views.eliteSummons).
+  try {
+    const r = readEliteSummons(enemyCards.values.cards, enemyCards.provenance.cards, firstRun.rosters.values, settings);
+    views.values.eliteSummons = r.value;
+    views.provenance.eliteSummons = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof EliteSummonsError) throw new BuildError(e.message); throw e; }
   // The bosses that share one bar: the one bullet of "What the HUD shows" (views.oneBarBosses).
   try {
     const bossesFile = `${planDir}/ENEMIES-bosses.md`, md = firstRun.byPath.get(bossesFile);
