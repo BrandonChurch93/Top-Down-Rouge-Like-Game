@@ -21,3 +21,16 @@ Written Dec 9, 2026, 5:20 AM MT (the machine's clock). NO TAKE was made for this
 ## How to make it again
 
 `python3 assets-src/fx-falcon/cut.py` (Python 3 with numpy, Pillow, scipy), then the pack (`npm run pack`, the sheets' builder's alone to commit).
+
+## The sheet of the look in the game (Dec 9, 2026, 6:15 AM MT; the lead's order of 3:57 AM MT)
+
+`proof/Dusk Knight - Storm Falcons in the game, base and evolved, <floor>, <window> - main 988badfc - 3390x3354.jpg`, four leaves (the darkest floor and the palest paving, the computer and the upright phone; a row a dive: base and evolved, alone, in a crowd, in a foe's danger mark; six steps of the dive a row), `proof/falcons-in-game.measures.json` (every cell's step, tick, ride, sha256 and what was measured on it) and `proof/moments/` (the dives the sheet shows, as the picker named them). Made on the working head over main 988badfc; the cells are the window's own pixels, never scaled.
+
+How it is made again, nothing of it committed outside this folder:
+
+1. `node assets-src/fx-falcon/falcon_ride.mjs --level LA1.1|LA1.5 --window wide|phoneUpright` (seed 20261202; the Storm Falcons as the starting weapon; for LA1.5 on the computer `--kept`, the contract's switch of a test, since the plain ride dies at step 28,821 before the weapon evolves): a replay and a scan of every dive under `out/work/falcon/rides`.
+2. `python3 assets-src/fx-falcon/falcon_moments.py <scan> > out/work/falcon/moments/<level>-<window>.json`: the dives shown (the picks are at the head of the script).
+3. Two builds of the game's page, the stills cut from each by `python3 assets-src/fx-falcon/falcon_stills.py <moments...> --out out/work/falcon/cells/with|without`: WITH on a scratch that is never pushed (the look's name off `WAITS_ON_A_LOOK` in src/world/effects/index.ts, and `node assets-src/fx-falcon/sheet_pack.mjs`, which lays the part's one frame in the working tree's common pack by the packer's own hands; `--undo` takes it out again), WITHOUT on the head as it is.
+4. `python3 assets-src/fx-falcon/falcon_sheet.py out/work/falcon/cells --main 988badfc --out assets-src/fx-falcon/proof`: the proofs, then the leaves. It breaks if two cells are equal, if a cell equals its twin, if a still did not stand at the ride's step, or if more than a tenth of a window's pictures are faint or covered.
+
+MEASURED by the script on the day: 144 cells, none equal to another pixel for pixel, each unlike its twin without the look (the fewest pixels that differ: 1,726); the middle of the look's paint in the circle that hits against the rules' place lifted by the flight's height (0 wanted): in flight worst 10.45 px, mean 4.83 px over 44 pictures (the trace behind the bird is in the measure); the strike, base, worst 4.80 px, mean 2.20 px over 36; the strike under the lightning, evolved, worst 8.08 px, mean 2.98 px over 36; 4 of 120 pictures faint and not read for the place (each the 2nd step of a flight, where the bird is still coming in), none covered by a body or the interface.
