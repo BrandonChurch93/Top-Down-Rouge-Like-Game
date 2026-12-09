@@ -102,7 +102,7 @@ const OTHER_LAND = { land: levels[1]!.number, level: levels[1]!.levels[0]!.level
 /** The first boss time of a level, on the wave clock, in ticks. */
 const bossAt = (level: number): number => ticksOf(bossTimesS(level)[0]!);
 
-/** A ride ended by End the run, laid as a first defeat on the first level at the first boss time. */
+/** A ride ended by a death (`toDefeat` of tests/app/helpers.ts), laid as a first defeat on the first level at the first boss time. */
 function fallen(): { state: State; ui: Ui } {
   const core = makeCore(WINDOW_NAMES[0]!);
   core.act('menu.title.ride');

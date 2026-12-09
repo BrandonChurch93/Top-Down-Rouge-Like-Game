@@ -23,7 +23,7 @@ import type { State } from '../../../src/sim/contract/index';
 import { layoutsOf } from '../fit/walk';
 import { composedOf } from './g2-kit';
 
-/** A ride ended by End the run: a state with its end and its receipt, for the binder. */
+/** A ride ended by a death (`toDefeat` of tests/app/helpers.ts): a state with its end and its receipt, for the binder. */
 function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui']> } {
   const core = makeCore(WINDOW_NAMES[0]!);
   core.act('menu.title.ride');

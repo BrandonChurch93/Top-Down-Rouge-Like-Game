@@ -61,7 +61,7 @@ function figure(el: LayoutElement, file: LayoutFile, digits: number): number {
   return Number(wide === DIGITS[0] ? DIGITS[1] + wide.repeat(digits - 1) : wide.repeat(digits));
 }
 
-/** A ride ended by End the run: a state with its end, for the binder. */
+/** A ride ended by a death (`toDefeat` of tests/app/helpers.ts): a state with its end, for the binder. */
 function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui']> } {
   const core = makeCore(WINDOW_NAMES[0]!);
   core.act('menu.title.ride');
