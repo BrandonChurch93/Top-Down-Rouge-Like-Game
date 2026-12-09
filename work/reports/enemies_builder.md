@@ -1,5 +1,91 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 9, 2026, 10:44 AM MT (clock read 10:42). en5 (row O2306): the first held elite returns elite_return_gap_s after a middle boss ends
+
+By the lead's order en5 of Dec 9, 8:58 AM MT (ruled a fault of the code against the plan; found by the
+contract builder's probe on LA1.6, seed 20261203: the fight over at step 14,789, the held Houndmaster on the
+field at step 14,790). Code commit 3ad9e850a5128050dcadee454ff8f043fdc7f553, ONE commit over the held
+0785a1c1d5feeedec475746bc433b6086a2fd970 on the branch agent/enemies-return; the commit over it holds this
+file alone. Nothing merged, nothing rebased. HELD for the rules' round: stored rides move.
+
+WHAT IT HOLDS (three paths, all mine)
+- src/sim/director/index.ts, `resume`: the bar of the returns (`returnAt`) is the tick of the call plus the
+  ticks of `elite_return_gap_s`, read from the data; it was the tick of the call, so the first held elite
+  stood on the field on the director's next tick. The later ones a gap apart each, as before (l.1796, not
+  touched). ENEMIES-elites.md l.69 ("Returns 0.50 s after a middle boss"), l.19; ENEMIES-bosses.md l.71.
+- tests/sim/director/elite-return-gap.test.ts, 4 tests, WRITTEN FIRST, all 4 red without the cure (MEASURED
+  9:28 AM: "expected [ 1 ] to deeply equal [ 30 ]", "expected [ 1, 31 ] to deeply equal [ 30, 60 ]", and
+  "no return before the gap is over"):
+  1. the director's bed, one held: nobody returns before the gap is over; it stands on the field from the
+     gap's ticks after the call;
+  2. the director's bed, two held: the first the gap after the call, the second a gap after it, in the
+     order they left;
+  3. the REAL LOOP (every module the game's own), a middle boss SLAIN with an elite held (LA1.1): the
+     elite's first tick on the field is the gap's ticks after the tick the boss's module called `resume`;
+  4. the real loop, a RUNNER WHO GOT AWAY with an elite held (LA1.7, the event bossEscaped, no bossKilled):
+     the same.
+- tests/sim/director/run.test.ts, one expect of mine moved: the first return is asked a gap after the boss's
+  death, where it asked the director's next tick (red without the cure, MEASURED 9:31 AM: "expected 1 to be
+  30").
+THE RUNNER WHO GOT AWAY IS COVERED AS THE SLAIN BOSS IS: the boss's module calls the one word `resume` for
+both (src/sim/boss/index.ts l.3544 in `leave`, l.3689 at the kill), and test 4 rides the escape.
+
+MEASURED alone on 3ad9e850, nothing beside it but one clock read and one df (10:13 AM, for a line owed to
+the lead), niced, 9:33:52 to 10:39:27 AM MT:
+- tsc --noEmit: exit 0.
+- my list (tests/sim/enemies, tests/sim/director) at 0.75: 235 files, 6359 passed, 0 failed, 1 skipped, 1 todo.
+- my list at 1.00: 235 files, 6356 passed, 0 failed, 2 skipped, 1 todo.
+- npm run build: exit 0.
+- the other owners' tests that name an elite's return, a held elite or `resume` (7 files: tests/app/
+  elite-cue, tests/data/first-level-end-in-play, tests/data/three-fight-level-in-play, tests/sim/boss/death,
+  tests/sim/boss/elites-t0, tests/sim/boss/lords/elites-t0, tests/sim/integration/stub-beside-real): 7
+  passed, 203 tests passed, 0 failed. (tests/sim/enemies/elites/field-cleared is in my list's run: green.)
+- the stored rides by tools/replay.mjs: 6 of 21 equal, 15 MOVE. This sha holds the coin's cure too (it
+  stands over 0785a1c1), which alone moved three.
+  The 15 (first moved checkpoint):
+  - replays/la1-1-all-seed-0.json: 64 of 124, bossDeath, step 19499;
+  - replays/la1-1-none-seed-0.json: 56 of 119, bossDeath, step 21559;
+  - replays/la1-5-all-seed-0.json: 48 of 137, bossDeath, step 14754 (on 0785a1c1: 84, step 25516);
+  - replays/la7-5-all-seed-0.json: 19 of 130, beforeHand, step 5822 (the coin's, as on 0785a1c1; its end
+    hash now moves too: 5609524843be985a);
+  - judged/la1-1-none-seed-20261202-ipad.json: 59 of 115, bossDeath, step 26670;
+  - judged/la1-1-none-seed-20261202-phone-sideways.json: 59 of 115, bossDeath, step 26644;
+  - judged/la1-1-none-seed-20261202-phone-upright.json: 57 of 111, bossDeath, step 26357;
+  - judged/la1-1-none-seed-20261202-wide.json: 57 of 114, bossDeath, step 26371;
+  - judged/la1-1-none-seed-20261203-phone-upright.json: 57 of 121, bossDeath, step 19871;
+  - judged/la1-1-none-seed-20261203-wide.json: 57 of 121, bossDeath, step 19951;
+  - judged/la1-10-all-seed-20261203-ipad.json: 64 of 191, bossDeath, step 19758;
+  - judged/la1-5-none-seed-20261202-ipad.json: 44 of 61, bossDeath, step 20437;
+  - judged/la1-5-none-seed-20261202-phone-upright.json: 45 of 61, bossDeath, step 20325;
+  - judged/la1-5-none-seed-20261202-wide.json: 48 of 107, bossDeath, step 20058;
+  - judged/la1-8-none-seed-20261204-phone-sideways.json: 30 of 40, livePlay, step 11136 (the coin's, as on
+    0785a1c1; its end hash 91592a2dd497c1e1 is still main's).
+  The 6 equal: replays/la1-1-death-revive.json, replays/la1-1-death.json,
+  judged/la1-5-none-seed-20261202-phone-sideways.json, judged/la1-8-none-seed-20261203-wide.json,
+  judged/la1-8-none-seed-20261206-phone-upright.json, judged/la1-8-none-seed-20261207-ipad.json.
+  Twelve first move AT the checkpoint bossDeath itself: the director's own bar is part of the state hashed
+  there (STATED, a reading of the list, held by no test).
+- the 48 test files that read a stored ride: 43 passed, 4 FAILED (18 tests), 1 skipped (tests/sim/boss/
+  marks-in-window.measure.test.ts, which runs only when asked). KNOWN REDS, all on a stored ride that moves,
+  word for word:
+  - tests/capture/players-ride.test.ts, 15 tests "<ride> passes the guard, played whole", the 15 rides above
+    ("expected [ Array(1) ] to deeply equal []" 11 times, "expected [ …(2) ] to deeply equal []" 4 times);
+  - tests/ui/ride-list.test.ts "la1-1-none-seed-0.json in the window ipad > is of this tree's data and is
+    played whole": "expected 38126 to be 42146";
+  - tests/ui/words-made.test.ts "la1-1-none-seed-0.json in the window ipad: the words new on the stage, a
+    picture": "expected 38126 to be 42146";
+  - tests/scenes/level/numbers-cut.test.ts "on the stored ride of land 1: no number is listed at any step
+    under the Level Up hand or a chest, and both opened over numbers": "chest choice: expected 0 to be
+    greater than 0".
+  That each is green once the rides are made anew is UNKNOWN until they are.
+NOT RUN: the whole npm test (the other owners' lists, but for the 7 files and the 48 above).
+src/data/MANIFEST.json: not moved. No ride stored: the 15 are the capture builder's to make anew, once,
+after the movers are joined. tests/sound/owed.json: not moved (no sender added or moved).
+New skip, todo or expected fail: none. PICKS: none new (216 marks in 25 files of mine).
+MUST LAND TOGETHER WITH: the recording anew of the 15 rides; the contract builder's one red clause of
+LA1.6 that he keeps outside the tree. It carries 0785a1c1 under it.
+OUTSIDE MY FOLDERS: this file alone.
+
 ## Dec 9, 2026, 7:41 AM MT (clock read 7:40:37). en1 (row O2270): a body born of another body carries no coin
 
 By the lead's order en1 of Dec 9, 6:18 AM MT (found by the contract builder on LA2.4). Code commit
