@@ -14,8 +14,9 @@
 //                              (a Level Up hand in it is held 2.5 s by the recorder and the clip plays longer
 //                              by the held pictures: tools/views.mjs, HAND_HELD; the line and the record say so)
 //   --no-still                 the clip alone
-//   --scroll end               the still with the list under the window's middle turned to its end, as a
-//                              player's mouse wheel turns it; the list is turned back after the still
+//   --scroll end               the still with the screen's list turned to its end, as a player's mouse
+//                              wheel turns it, where the hand finds it (the window's middle first: tools/lib/
+//                              game-page.mjs, WHEEL_PLACES); the list is turned back after the still
 //   --after-end <calls>        the still that many calls of the loop after the ride's last step, inside the
 //                              death moment and before the end's screen stands (the place must be the ride's
 //                              last step, and the ride must end by a death): the knight's fall, call by call

@@ -142,8 +142,8 @@ export function judgedRows(cfg, env) {
 const cell = (text) => String(text).replace(/\|/g, '/').replace(/\s*\n\s*/g, ' ').trim();
 const code = (text) => `\`${text}\``;
 
-/** What a row says of a still whose list is turned: by what, where, and how far (tools/lib/game-page.mjs, turnToEnd). */
-export const scrollWords = (word) => `The list under the window's middle is turned to its ${word} by the wheel, as a player turns it.`;
+/** What a row says of a still whose list is turned: by what and how far; where the wheel was turned is in the still's own record (tools/lib/game-page.mjs, turnToEnd). */
+export const scrollWords = (word) => `The screen's list is turned to its ${word} by the wheel, as a player turns it.`;
 /** What a row says of a still some calls of the loop after the ride's last step: the death moment, before the end's screen stands. */
 export const afterEndWords = (calls) => `The still is ${calls} ${calls === 1 ? 'call' : 'calls'} of the loop after the ride's last step, in the death moment, before the end's screen stands.`;
 /**
