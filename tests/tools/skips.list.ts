@@ -64,6 +64,9 @@
 // LIFTED (Dec 9, 2026, the Land 5 team, with the cure of D1 in src/sim/enemies/shards.ts): the fails of
 // tests/lands/la5/giant-shards is gone: the Giant Snow Stalker casts the shards, and its row is out of this list.
 //
+// LIFTED (Dec 9, 2026, the Land 5 team, over the riders' builder's cure of D2, 6b83ebfc, merged under its line):
+// the fails of tests/lands/la5/find is gone: a rider of the tables starts the level of the find with its loan.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -205,6 +208,5 @@ export const KEPT = [
   { file: 'tests/world/rider/double-turn.test.ts', how: 'ctx.skip', name: 'if (given(step(model, state)) === undefined) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if ((item.flags & bit) === 0) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if (item.endAt === undefined) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
-  { file: 'tests/lands/la5/find.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D2 (game-plan/GAME-PLAN-exact-rules.md l.67, l.75; the cure is riders_builder\\\'s): the rider %s of the tables starts the level of the find with its loan, as a Ride of the app does', owner: 'riders_builder', lifts: 'the keeper\'s row for LAND 5 R2 (D2); number not yet given' },
   { file: 'tests/lands/la5/low-diamonds-chevrons.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D3 (game-plan/ENEMIES-lords.md l.420; the cure is the Land 5 team\\\'s, lords_builder): each of the two cuts of the tell carries the mark of the kind chevrons', owner: 'lords_builder', lifts: 'O2260' },
 ];

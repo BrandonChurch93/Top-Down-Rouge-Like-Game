@@ -37,7 +37,7 @@ my probe of one kept-alive ride a level on the real loop saw the body born and i
 ### The three giants (behaviour: src/sim/boss/index.ts, the boss builder's; cards: boss-cards/LA5-frostpeak-pass.md l.170 to l.211)
 
 17. `enemy_la5_giant_frost_draugr` [built]: LA5.1 at 5:00; rode: Giant Hook, G1 Warcry Rally, up to 6 Frost Draugr helpers, no shards (MEASURED green: tests/lands/la5/giant-shards.test.ts). Needs: nothing of behaviour I found.
-18. `enemy_la5_giant_snow_stalker` [built]: LA5.2 at 5:00; rode: Giant Cut-in. DIFFERENCE D1, CURED: it cast no Shatter Shards (MEASURED red at b9dffb18); the rule's file now names the giant that carries it (`SHARD_GIANTS`) and casts at the end the boss says for its inherited Giant Cut-in (MEASURED green: tests/lands/la5/giant-shards.test.ts, a plain test again; tests/sim/enemies/shards.giant.test.ts). Needs: a picture later. Whether G2 Pounce Chain played in my ride is UNKNOWN: the events name every lunge Giant Cut-in.
+18. `enemy_la5_giant_snow_stalker` [built]: LA5.2 at 5:00; rode: Giant Cut-in. DIFFERENCE D1, CURED: it cast no Shatter Shards (MEASURED red at b9dffb18); the rule's file now names the giant that carries it (`SHARD_GIANTS`) and casts at the end the boss says for its inherited Giant Cut-in (MEASURED green: tests/lands/la5/giant-shards.test.ts, a plain test again; tests/sim/enemies/shards.giant.test.ts). Needs: a picture later. CORRECTED (my probe of 3:56 to 3:59 PM MT, one ride a giant, STATED): my earlier line that the events name every lunge Giant Cut-in was wrong; a hazard of a giant carries its card's own name, and in that ride the Giant Snow Stalker told five Giant Cut-ins and no Pounce Chain (G2), the Giant Glacial Ram nine Giant Rams and no Wall Breaker (G3), the Giant Frost Draugr seven Giant Hooks and three Warcry Rallies (G1). Why the two added attacks never came to their When against the rider all is UNKNOWN to me: said to the boss builder, whose the giants are.
 19. `enemy_la5_giant_glacial_ram` [built]: LA5.4 at 3:30; rode: Giant Ram, no shards (MEASURED green). Whether G3 Wall Breaker played is UNKNOWN by the events' names.
 
 ### The six bosses (behaviour: src/sim/boss/<role>-la5.ts, the land team's, on the roles of the boss roles builder; data: boss-cards.json, kit-cards.json, BALANCE.md l.1206 to l.1224)
@@ -69,7 +69,7 @@ my probe of one kept-alive ride a level on the real loop saw the body born and i
 ## The rule of the land and its finds
 
 - Shatter Shards (src/sim/enemies/shards.ts, mine). STATED by the probe: one cast live at most on LA5.1 to LA5.3, two from LA5.4; three rays a cast; none from a helper, none in a boss's ring; `landRuleMet` fires once a level. D1 above was its one difference and is cured: the Giant Snow Stalker casts the regular's own cast (the same three rays, cap, site, place and way out) at the stop of a Giant Cut-in; the Giant Frost Draugr and the Giant Glacial Ram cast none (MEASURED).
-- The find: Rime Glaive on LA5.3 (GAME-PLAN-systems.md l.152, l.188). The reveal schedule lends it there (MEASURED green: tests/lands/la5/find.test.ts). DIFFERENCE D2: the riders of the tables start with no loan (MEASURED red, three riders); cure the riders builder's.
+- The find: Rime Glaive on LA5.3 (GAME-PLAN-systems.md l.152, l.188). The reveal schedule lends it there (MEASURED green: tests/lands/la5/find.test.ts). DIFFERENCE D2, CURED by the riders' builder (his 6b83ebfc, merged under this line): the riders of the tables started with no loan (MEASURED red at b9dffb18, three riders); they start with it now (MEASURED green, a plain test again), and the two tables of LA5.3 are ridden anew over his sha (4:01 to 4:08 PM MT, both EXIT 0: rider all 5 clears of 5, rider none 0 of 5).
 - The mount: the War Bear on the lord's fall (GAME-PLAN-systems.md l.387): `lordKilled` named `mount_war_bear` in my ride (STATED).
 
 ## Questions of the plan, each with my pick (rows R4 and R5 to the keeper of the list, 3:35 PM MT)
@@ -80,7 +80,7 @@ my probe of one kept-alive ride a level on the real loop saw the body born and i
 ## The differences as they are carried (the lead's rule R47, ld5a)
 
 - D1: cured in this piece; its mark and its row of tests/tools/skips.list.ts are out.
-- D2 (the riders' loan of the find): an expected fail of one place and three riders, tests/lands/la5/find.test.ts, row in the kept list under riders_builder; he takes mark and row out with his cure.
+- D2 (the riders' loan of the find): cured by the riders' builder in bots/ (6b83ebfc on agent/riders-t62, merged under this line); its mark in tests/lands/la5/find.test.ts and its row of the kept list are out, lifted here because the mark stands in this team's folder, which his line does not hold.
 - D3 (the chevrons of F4 Low Diamonds, the keeper's row O2260): an expected fail, tests/lands/la5/low-diamonds-chevrons.test.ts, row in the kept list under lords_builder; the cure is mine in src/sim/boss/lords/sovereign.ts after the merge of round B (the lead's ld5b).
 
 ## Picks that stand by rule 24 (the keeper's rev 219, rows O126, O1773, O2260: "build on it and write it with its reason in your record")
