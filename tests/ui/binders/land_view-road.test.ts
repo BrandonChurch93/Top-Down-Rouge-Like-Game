@@ -2,15 +2,17 @@
 // START. Every expectation is read from the data or from the layouts as carried: a composed moment is a view.
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
-import { levelId } from '../../../src/sim/contract/index';
+import { buildData, levelId } from '../../../src/sim/contract/index';
+import type { LevelData } from '../../../src/sim/contract/index';
 import { each, kids, named } from '../../../src/ui/bind';
 import { BINDERS } from '../../../src/ui/bound';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { LOCK, START, bind, frontierOf, isOpenLevel, momentOf, press, screens, sealControl, show, viewOf } from '../../../src/ui/binders/land_view';
+import { LOCK, START, bind, featuredKey, frontierOf, isOpenLevel, momentOf, press, screens, sealControl, show, viewOf } from '../../../src/ui/binders/land_view';
 import type { LandView } from '../../../src/ui/binders/land_view';
 import { emptyKept, levelName } from '../../../src/ui/binders/g2/account';
 import { OPENS } from '../../../src/ui/binders/g2/deeds';
 import { FAMILIES, boundOf, carried, look, plain, pressable, unanswered, G2_READS_FILES_MS } from './g2-kit';
+import type { Carried } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -35,6 +37,22 @@ function viewOn(elements: LayoutElement[]): LandView {
   };
 }
 /**
+ * The view a carried file shows. A file of the planning is one save: its lane tells the view. A file of the
+ * build of a level that holds a weapon (pipeline/compose/moments/land_view.py, not approved) keeps the lane of
+ * the planning's save, so that every file of the screen has one lane, under the panel of that save further on:
+ * its lane tells another moment than its own, and its panel tells the view: the level won where it says so,
+ * else the level to win.
+ */
+const ROWS = 'level panel rows';
+const WON = 'menu.land.cleared';
+const oneSave = (of: Carried): boolean => momentOf(viewOn(of.file.elements)) === of.moment;
+function viewBy(of: Carried): LandView {
+  const view = viewOn(of.file.elements);
+  if (oneSave(of)) return view;
+  const won = [...each(of.file.elements)].some((el) => el.text_key === WON);
+  return { ...view, cleared: ALL.filter((n) => (won ? n <= view.level : n < view.level)) };
+}
+/**
  * A carried file as it stands, with the one blank the composing does not give it: the lock line's `level`, the
  * level before the one shown in its land (the lead's rulings of Dec 6, 2026, 2:12 to 2:41 AM MT; the binder's
  * `LOCK`). With words that name no blank the line reads as the file's own.
@@ -53,11 +71,25 @@ describe('the Land view shown from a view of the road', () => {
   it('each composed moment is its own view shown: the wallet, the level\'s panel, the lane', () => {
     expect(FILES.length).toBeGreaterThan(NONE);
     for (const id of screens) expect(BINDERS[id]).toBe(bind);
+    let [one, two] = [NONE, NONE];
     for (const of of FILES) {
-      const view = viewOn(of.file.elements);
+      const view = viewBy(of);
       expect(momentOf(view), of.name).toBe(of.moment);
-      expect(look(boundOf(bind, SCREEN, of, view)), of.name).toEqual(look(owed(of.file.elements, view)));
+      const bound = boundOf(bind, SCREEN, of, view);
+      if (oneSave(of)) { one += ONE; expect(look(bound), of.name).toEqual(look(owed(of.file.elements, view))); continue; }
+      // A file of the build: its rows and what no other file holds are its own, as it stands; all else, the
+      // lane with it, is what a file of one save shows of the same view in the same window at the same Text size.
+      two += ONE;
+      const twin = FILES.find((f) => f.family === of.family && f.size === of.size && oneSave(f))!;
+      const theirs = new Map(boundOf(bind, SCREEN, twin, view).map((el) => [el.name, el]));
+      const own = new Map(owed(of.file.elements, view).map((el) => [el.name, el]));
+      for (const el of bound) {
+        const from = el.name !== ROWS && theirs.has(el.name) ? theirs.get(el.name)! : own.get(el.name)!;
+        expect(look([el]), `${of.name}: ${el.name}`).toEqual(look([from]));
+      }
     }
+    expect(one).toBeGreaterThan(NONE);
+    expect(two).toBeLessThan(one);
   });
   it('a pick, of a locked level too, moves the ring and the panel and nothing of the lane\'s states; a level won moves the knight\'s level on', () => {
     for (const of of FILES) {
@@ -78,7 +110,7 @@ describe('the Land view shown from a view of the road', () => {
 describe('the road of the Land view', () => {
   it.each(FAMILIES)('every control a composed moment leaves live is taken by press, or is named dead with its reason (%s)', (family) => {
     for (const of of FILES.filter((f) => f.family === family)) {
-      const view = viewOn(of.file.elements);
+      const view = viewBy(of);
       const controls = pressable(of.file, shown(of.file.elements, view));
       expect(controls.length, of.name).toBeGreaterThan(NONE);
       expect(unanswered(controls, (id) => press(view, id), DEAD), of.name).toEqual([]);
@@ -100,7 +132,10 @@ describe('the road of the Land view', () => {
     const locked = { ...won, level: third };
     expect(press(won, sealControl(third))).toEqual({ kind: 'stay', view: locked });
     expect(momentOf(won)).toBe('level_open');
-    expect(momentOf({ ...won, level: first })).toBe('level_cleared');
+    // A level won that has a featured event stands on the build's file of a level won, which holds the event's
+    // row (the lead's ruling of Dec 8, 2026, 7:49 AM MT, LR129; tests/ui/binders/land_view-event.test.ts).
+    expect(featuredKey(buildData().level(levelName(won.land, first) as LevelData['id']))).not.toBeNull();
+    expect(momentOf({ ...won, level: first })).toBe('level_cleared_found_not_approved');
     expect(momentOf(locked)).toBe('level_locked');
     expect(press(locked, START)).toBeNull();
     // The composed moment of a locked level holds the lock line and no START; the other two hold START and no lock line.

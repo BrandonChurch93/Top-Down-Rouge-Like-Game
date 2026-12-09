@@ -1,0 +1,299 @@
+{
+ "main": "c367cc5158ffb162fb0c11c1d3a884822a9460e4",
+ "head": "cab98333df55110e1749e0a28ac3fd2ecd73f616",
+ "picks": {
+  "SEEN": 8,
+  "PLACE_PX": 0.25
+ },
+ "read": {
+  "weapon_ground_alpha_max": 0.35
+ },
+ "piece": {
+  "inked": {
+   "file": "assets-src/fx-censer/pieces/curls-inked.png",
+   "sha256": "24385e406e44b10f627812109f197140f84169151956cf03d472b38989f15014",
+   "alphaBox": [
+    113,
+    115,
+    911,
+    910
+   ]
+  },
+  "built": {
+   "file": "assets-src/fx-censer/pieces/curls.png",
+   "sha256": "5eeddd6f3954215707379750dfacc7811b14ec6f6155cbbbeecc4cdbedd89001",
+   "alphaBox": [
+    113,
+    115,
+    911,
+    910
+   ],
+   "isTheInkedPieceThroughTheScriptPxForPx": true,
+   "line": 0.33,
+   "picks": {
+    "LINE_BUILT": 0.33,
+    "BODY_BLUR": 14,
+    "FEATHER": 16,
+    "INK_AT": 2,
+    "BODY_AT": 60
+   },
+   "pxPaintedIn": 0,
+   "pxWhoseAlphaRose": 0,
+   "pxThatDifferFromTheInked": 76000,
+   "pxPaintedOfTheInked": 171035,
+   "pxPainted": 171035,
+   "alphaSumOfTheInked": 0.8645,
+   "inkLight": 10.3,
+   "bodyLight": 236.5,
+   "darkestLightLeft": 151.6,
+   "isThePieceOfTheSheetLookedAtWhereThatIsPaintedPxForPx": true,
+   "pxTheSheetsPieceHasClearAndThisKeepsAtOneStepOfAlpha": 4683
+  },
+  "theGamesPackIsMadeFromTheInkedPiece": true,
+  "packersFrame": {
+   "w": 334,
+   "h": 333,
+   "wL": 3.3914999999999997,
+   "hL": 3.3787499999999997,
+   "ax": 0.5,
+   "ay": 0.49937106918238994,
+   "anchorCountedBackToThePiece": [
+    512.0,
+    512.0
+   ],
+   "anchorOfThePart": [
+    512,
+    512
+   ],
+   "todays": {
+    "w": 334,
+    "h": 333,
+    "wL": 3.3915,
+    "hL": 3.37875,
+    "ax": 0.5,
+    "ay": 0.499371
+   }
+  },
+  "copy": {
+   "pack": "out/work/soft_line/pack-linebuilt",
+   "rectOfTodays": [
+    1696,
+    358,
+    334,
+    333
+   ],
+   "frameLaid": [
+    1696,
+    358,
+    334,
+    333
+   ],
+   "sheetOutsideTheRectPxForPx": true,
+   "theGamesPackWritten": false
+  }
+ },
+ "drawn": {
+  "d wide": {
+   "tick": 165,
+   "pxPerL": 106.66666666666667,
+   "box": [
+    780,
+    396,
+    1142,
+    758
+   ],
+   "groundShownAt": [
+    0.34901960784313724
+   ],
+   "bodiesInTheCut": 2,
+   "riderHurt": {
+    "tick": 165,
+    "hitAt": 117,
+    "endAt": 147,
+    "state": "undefined",
+    "flags": 0,
+    "safetyUntil": 147,
+    "hp": 95,
+    "maxHp": 100
+   },
+   "cap": {
+    "pxThatDifferFromTheSheetsCut": 120,
+    "mostAChannelDiffersBy": 1,
+    "pxOffByThreeStepsOrMore": 0,
+    "pxThatDifferFromTodays": 13054,
+    "pxThatDifferFromTodaysBySeen": 9232,
+    "middleOfTheDrawnSmokeOffTheSheetsPx": [
+     0.0,
+     -0.001
+    ],
+    "pxInTheCut": 131044
+   },
+   "stronger": {
+    "pxThatDifferFromTheSheetsCut": 187,
+    "mostAChannelDiffersBy": 1,
+    "pxOffByThreeStepsOrMore": 0,
+    "pxThatDifferFromTodays": 13570,
+    "pxThatDifferFromTodaysBySeen": 9497,
+    "middleOfTheDrawnSmokeOffTheSheetsPx": [
+     0.0,
+     0.0
+    ],
+    "pxInTheCut": 131044
+   }
+  },
+  "p wide": {
+   "tick": 165,
+   "pxPerL": 106.66666666666667,
+   "box": [
+    780,
+    396,
+    1142,
+    758
+   ],
+   "groundShownAt": [
+    0.34901960784313724
+   ],
+   "bodiesInTheCut": 2,
+   "riderHurt": {
+    "tick": 165,
+    "hitAt": 117,
+    "endAt": 147,
+    "state": "undefined",
+    "flags": 0,
+    "safetyUntil": 147,
+    "hp": 94.4,
+    "maxHp": 100
+   },
+   "cap": {
+    "pxThatDifferFromTheSheetsCut": 135,
+    "mostAChannelDiffersBy": 1,
+    "pxOffByThreeStepsOrMore": 0,
+    "pxThatDifferFromTodays": 13437,
+    "pxThatDifferFromTodaysBySeen": 9453,
+    "middleOfTheDrawnSmokeOffTheSheetsPx": [
+     0.0,
+     0.0
+    ],
+    "pxInTheCut": 131044
+   },
+   "stronger": {
+    "pxThatDifferFromTheSheetsCut": 178,
+    "mostAChannelDiffersBy": 1,
+    "pxOffByThreeStepsOrMore": 0,
+    "pxThatDifferFromTodays": 13927,
+    "pxThatDifferFromTodaysBySeen": 9694,
+    "middleOfTheDrawnSmokeOffTheSheetsPx": [
+     0.001,
+     0.001
+    ],
+    "pxInTheCut": 131044
+   }
+  },
+  "d phoneUpright": {
+   "tick": 165,
+   "pxPerL": 128.5889229720473,
+   "box": [
+    372,
+    975,
+    810,
+    1413
+   ],
+   "groundShownAt": [
+    0.34901960784313724
+   ],
+   "bodiesInTheCut": 2,
+   "riderHurt": {
+    "tick": 165,
+    "hitAt": null,
+    "endAt": null,
+    "state": "undefined",
+    "flags": 0,
+    "safetyUntil": 0,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "cap": {
+    "pxThatDifferFromTheSheetsCut": 199,
+    "mostAChannelDiffersBy": 1,
+    "pxOffByThreeStepsOrMore": 0,
+    "pxThatDifferFromTodays": 19907,
+    "pxThatDifferFromTodaysBySeen": 14106,
+    "middleOfTheDrawnSmokeOffTheSheetsPx": [
+     0.001,
+     0.0
+    ],
+    "pxInTheCut": 191844
+   },
+   "stronger": {
+    "pxThatDifferFromTheSheetsCut": 260,
+    "mostAChannelDiffersBy": 1,
+    "pxOffByThreeStepsOrMore": 0,
+    "pxThatDifferFromTodays": 20731,
+    "pxThatDifferFromTodaysBySeen": 14484,
+    "middleOfTheDrawnSmokeOffTheSheetsPx": [
+     0.0,
+     0.001
+    ],
+    "pxInTheCut": 191844
+   }
+  },
+  "p phoneUpright": {
+   "tick": 165,
+   "pxPerL": 128.5889229720473,
+   "box": [
+    372,
+    1706,
+    810,
+    2144
+   ],
+   "groundShownAt": [
+    0.34901960784313724
+   ],
+   "bodiesInTheCut": 0,
+   "riderHurt": {
+    "tick": 165,
+    "hitAt": null,
+    "endAt": null,
+    "state": "undefined",
+    "flags": 0,
+    "safetyUntil": 0,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "cap": {
+    "pxThatDifferFromTheSheetsCut": 199,
+    "mostAChannelDiffersBy": 1,
+    "pxOffByThreeStepsOrMore": 0,
+    "pxThatDifferFromTodays": 20288,
+    "pxThatDifferFromTodaysBySeen": 14361,
+    "middleOfTheDrawnSmokeOffTheSheetsPx": [
+     0.0,
+     0.001
+    ],
+    "pxInTheCut": 191844
+   },
+   "stronger": {
+    "pxThatDifferFromTheSheetsCut": 285,
+    "mostAChannelDiffersBy": 1,
+    "pxOffByThreeStepsOrMore": 0,
+    "pxThatDifferFromTodays": 20971,
+    "pxThatDifferFromTodaysBySeen": 14694,
+    "middleOfTheDrawnSmokeOffTheSheetsPx": [
+     -0.001,
+     0.002
+    ],
+    "pxInTheCut": 191844
+   }
+  }
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - The Censers curls built with the line at 33 percent, the packers own frame drawn beside todays, computer at true size - main c367cc51 under cab98333 - 1150x1711.png",
+   "bytes": 900764,
+   "size": [
+    1150,
+    1711
+   ]
+  }
+ ]
+}

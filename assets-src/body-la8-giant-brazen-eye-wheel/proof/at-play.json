@@ -1,0 +1,201 @@
+{
+ "body": "Giant Brazen Eye-Wheel",
+ "tree": "the game's code of bd602b0d over main d84a114e, a giant capped",
+ "sheets": [
+  {
+   "file": "Dusk Knight - Giant Brazen Eye-Wheel at play, the game's code of bd602b0d over main d84a114e, a giant capped, wide and upright phone, level LA8.1, 100 and 300 percent - 3216x1910.jpg",
+   "bytes": 896561,
+   "sha256": "f6663de313691b4f54872012be42e34b93161df4be51017bff4c284baceb798a"
+  }
+ ],
+ "windows": [
+  {
+   "window": "wide",
+   "level": "LA8.1",
+   "seed": "0",
+   "tree": "752ce989099d5164c24d8b61aed28548e367abc4",
+   "rides": [
+    "492665819781"
+   ],
+   "boxes": [
+    [
+     1194,
+     545,
+     1371,
+     700
+    ],
+    [
+     1222,
+     526,
+     1399,
+     681
+    ],
+    [
+     1222,
+     526,
+     1399,
+     681
+    ],
+    [
+     1222,
+     526,
+     1399,
+     681
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 18405,
+     "differ": 564,
+     "of": 27435
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing off",
+     "step": 18405,
+     "differ": 7584,
+     "of": 27435
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit, Flashing off",
+     "step": 18405,
+     "differ": 7581,
+     "of": 27435
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Eye-Wheel giant tell",
+     "file": "la8-1-none-seed-0-wide-s18492-wide.png",
+     "sha256": "8777000c0ad1",
+     "step": 18492,
+     "said": "Giant Brazen Eye-Wheel: tell of cutin, loop 0 step 0, 85 percent through (tell from tick 18236 to 18302); time 0 of 27: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Eye-Wheel giant hit, Flashing on",
+     "file": "la8-1-none-seed-0-wide-s18405-wide.png",
+     "sha256": "cfffd96bca97",
+     "step": 18405,
+     "said": "Giant Brazen Eye-Wheel: the rules sent enemyHit of it, not guarded, at this step (world tick 18205); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2852.6 left; the fight's phase entry; time 0 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Eye-Wheel giant hit, Flashing reduced",
+     "file": "la8-1-none-seed-0-wide-s18405-wide-flashing-reduced.png",
+     "sha256": "e5b8fc5072cc",
+     "step": 18405,
+     "said": "Giant Brazen Eye-Wheel: the rules sent enemyHit of it, not guarded, at this step (world tick 18205); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2852.6 left; the fight's phase entry; time 0 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Eye-Wheel giant hit, Flashing off",
+     "file": "la8-1-none-seed-0-wide-s18405-wide-flashing-off.png",
+     "sha256": "351bd0dd170e",
+     "step": 18405,
+     "said": "Giant Brazen Eye-Wheel: the rules sent enemyHit of it, not guarded, at this step (world tick 18205); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2852.6 left; the fight's phase entry; time 0 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    }
+   ],
+   "pxPerL": [
+    64.918,
+    64.918,
+    64.918,
+    64.918
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "level": "LA8.1",
+   "seed": "0",
+   "tree": "752ce989099d5164c24d8b61aed28548e367abc4",
+   "rides": [
+    "ccdc6e39ea0d"
+   ],
+   "boxes": [
+    [
+     341,
+     1076,
+     604,
+     1306
+    ],
+    [
+     124,
+     1062,
+     387,
+     1292
+    ],
+    [
+     124,
+     1062,
+     387,
+     1292
+    ],
+    [
+     124,
+     1062,
+     387,
+     1292
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 18489,
+     "differ": 1065,
+     "of": 60490
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit and flinch, Flashing off",
+     "step": 18489,
+     "differ": 16379,
+     "of": 60490
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit and flinch, Flashing off",
+     "step": 18489,
+     "differ": 16375,
+     "of": 60490
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Eye-Wheel giant tell",
+     "file": "la8-1-none-seed-0-phone-upright-s18565-phoneUpright.png",
+     "sha256": "b92a055b77ac",
+     "step": 18565,
+     "said": "Giant Brazen Eye-Wheel: tell of cutin, loop 0 step 0, 85 percent through (tell from tick 18309 to 18375); time 0 of 26: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Eye-Wheel giant hit, Flashing on",
+     "file": "la8-1-none-seed-0-phone-upright-s18489-phoneUpright.png",
+     "sha256": "9b1b2391abc6",
+     "step": 18489,
+     "said": "Giant Brazen Eye-Wheel: the rules sent enemyHit of it, not guarded, at this step (world tick 18289); its hit before stands 82 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2836.4 left; the fight's phase approach; time 1 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Eye-Wheel giant hit, Flashing reduced",
+     "file": "la8-1-none-seed-0-phone-upright-s18489-phoneUpright-flashing-reduced.png",
+     "sha256": "557b986f2687",
+     "step": 18489,
+     "said": "Giant Brazen Eye-Wheel: the rules sent enemyHit of it, not guarded, at this step (world tick 18289); its hit before stands 82 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2836.4 left; the fight's phase approach; time 1 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Eye-Wheel giant hit, Flashing off",
+     "file": "la8-1-none-seed-0-phone-upright-s18489-phoneUpright-flashing-off.png",
+     "sha256": "317340df403e",
+     "step": 18489,
+     "said": "Giant Brazen Eye-Wheel: the rules sent enemyHit of it, not guarded, at this step (world tick 18289); its hit before stands 82 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2836.4 left; the fight's phase approach; time 1 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    }
+   ],
+   "pxPerL": [
+    96.442,
+    96.442,
+    96.442,
+    96.442
+   ]
+  }
+ ]
+}

@@ -2497,6 +2497,20 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     return land(state, ctx, hit, kindOf(state, hit.contact, hit.from, null));
   },
 
+  /**
+   * For the cards and the chests, where a grant lands (the lead's ruling of Dec 8, 2026, 10:28 AM MT, on
+   * BALANCE-build.md l.40, which names no time: "at the rise, so at the pick; the guard stays on every
+   * gate"): his most follows the build now, and his health rises by the rise. Before it the most followed
+   * only from his doors of the world's tick, so a hand that stood after a pick of Troll's Heart showed the
+   * old most for as long as it stood, and a Heal picked from it gave the old most's share.
+   * It tells no event and draws no number. The grant is the one place a rank is taken (the cards' `place`:
+   * a hand's pick and a chest's rank both go through cards.grant); a recipe moves no relic's rank
+   * (src/sim/weapons/recipes.ts, makeRecipe), and the start's ranks stand before the first tick (init).
+   */
+  follow(state, _ctx) {
+    followMaxHp(state);
+  },
+
   /** For the field and the cards: heal by an amount; none at zero health or under (ruling O11). */
   heal(state, ctx, amount, source) {
     followMaxHp(state);

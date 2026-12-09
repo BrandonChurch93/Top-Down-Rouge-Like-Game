@@ -292,7 +292,26 @@
     364,
     520
    ],
-   "stance": 163.5
+   "stance": 163.5,
+   "laid": {
+    "of": "hold-2",
+    "sheet": "original/t1_lobrec.png",
+    "sheetSha256": "9ef95a3795e4b6ab29e153af9f0c07ac169a1eb57c98803d08dbb5e6b264d377",
+    "cut": [
+     813,
+     645,
+     915,
+     754
+    ],
+    "turn": 0,
+    "scale": 1.27,
+    "box": [
+     847,
+     746,
+     130,
+     138
+    ]
+   }
   },
   "death-2": {
    "sheet": "original/t1_death.png",
@@ -310,7 +329,26 @@
     404,
     473
    ],
-   "stance": 259.5
+   "stance": 259.5,
+   "laid": {
+    "of": "hold-2",
+    "sheet": "original/t1_lobrec.png",
+    "sheetSha256": "9ef95a3795e4b6ab29e153af9f0c07ac169a1eb57c98803d08dbb5e6b264d377",
+    "cut": [
+     813,
+     645,
+     915,
+     754
+    ],
+    "turn": 27,
+    "scale": 1.27,
+    "box": [
+     700,
+     738,
+     123,
+     150
+    ]
+   }
   },
   "death-3": {
    "sheet": "original/t1_death.png",

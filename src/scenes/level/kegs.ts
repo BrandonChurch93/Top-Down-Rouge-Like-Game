@@ -94,6 +94,25 @@ export const KEG_SET = 'keg_set';
 /** The rolling keg of the Fuse Roll (the effects' painter's fourth look). */
 export const KEG_ROLL = 'keg_roll';
 
+// THE SHADOW OF THE KEG IN THE AIR (the lead's ruling of Dec 7, 2026, 4:20 PM MT, on the scene's finding of
+// 4:19 PM MT: "the keg's shadow an item of its own, laid under the bodies with the ring, and the keg in the
+// air over them"; game-plan/ENEMIES-bosses.md l.375: "Each fill closes inward as the keg's shadow grows in
+// the ring": a thing of the ring, on the ground). The fault it cures: the keg's item lies over every body
+// and its painter laid the shadow in the same call, so the shadow darkened a body that stood on or in front
+// of the ring's middle. The foot's habit (wall-foot.ts): the same item listed once more with a form, flat,
+// under the bodies. The effects' painter's yes of 4:24 PM MT: "Kind burst, look keg_lob, form `shadow`, the
+// same id, x, y, x2, y2, size, t; over the danger marks, under every body"; on that form his painter lays
+// the soft disc alone, on any other the keg, its fuse and its light and no disc.
+// The keg set on the ground and the rolling keg keep their discs in their own call: each is laid among the
+// bodies by its foot, as a body with its shadow is.
+/** The form of the second item of a keg in the air: its shadow on the ring's middle (the effects' painter's word). */
+export const KEG_SHADOW_FORM = 'shadow';
+
+/** Whether an item is the shadow of a keg in the air: the keg's item listed once more, under the bodies. */
+export function isKegShadow(it: { readonly kind: string; readonly look: string; readonly form: string }): boolean {
+  return it.kind === KEG_KIND && it.look === KEG_LOB && it.form === KEG_SHADOW_FORM;
+}
+
 /** True for a look of this file's bursts: listed only where its painter answers (the PICK above). */
 export function isKegLook(look: string): boolean {
   return look === KEG_BLAST || look === GREAT_BURST || look === GREAT_BARREL || look === KEG_LOB || look === KEG_SET || look === KEG_ROLL;

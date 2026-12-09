@@ -1,0 +1,981 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Brigand Quarrelmaster, his jam in the Crank Wind and his death in a walk on the Open Field of LA1.2 at play in the game itself, upright phone at 100 percent, main 17fae168 - 4854x1764.jpg",
+ "bytes": 2223528,
+ "sha256": "20369267f13796bdcc4cdda94dcb1beeb93499a67a0e1ef9ae08ed22dc87b151",
+ "madeFrom": "17fae1689f179d3a9914e6574024154ef6e00274",
+ "build": {
+  "commit": "a63d74e732afdd1a9041973b54cc88e07193454c",
+  "dirty": true,
+  "capRow": "phone",
+  "flashing": "on",
+  "interface": false,
+  "drawing": "software (SwiftShader)",
+  "builtNow": false,
+  "stepHz": 60
+ },
+ "ride": {
+  "path": "out/work/giants/t58/walled-phone-la1-2/la1-2-all-seed-20261202-phone-upright.json",
+  "sha256": "a56daa3ebd9c1756959cbc0ebe2fb936f522626070be80a927c56da9fd08d781",
+  "steps": 39827,
+  "level": null,
+  "seed": 20261202
+ },
+ "window": "phoneUpright",
+ "times": 1,
+ "pack": "the sheets builder's two changed pack files of land 1 at 4ee5ee4a (pack.json, la1-10.webp), laid into public/assets/la1 for the build alone and taken out after: byte for byte this tree's own dry pack of 1:34 AM MT of Dec 8 (sha256 1444d3c15bcb..., 2153592d9b5a...), which no main holds yet. Every other pack is main's. THE BUILD: this tree as committed at a63d74e7 (both words of the two looks false: the game as it is).",
+ "seen": "SEEN by the painter's eye in these cells at true size (STATED): THE JAM: in the recovery he is braced, paled whole by a blow's flash; then the bow low with the glint on the handle; on the jam's first step he is upright, the bow tipped before him in both hands, the handle out at his right: the grab at the crank; he stands so, open, through the beat, the blows' sparks on him, and the tell's red fields begin on its last cell. His death falls in a walk: paled by a blow in mid stride, then upright in flinch-1 through the hitstop under the damage's number, the fall's three poses, the fading. NO FAULT OF THE BODY SEEN.",
+ "rows": [
+  {
+   "name": "pjam",
+   "row": "HIS JAM, begun in the Crank Wind's recovery (the rules' word: beat): the recovery's braced key and its low key, the jam's first key (its first, middle and last step), the jam's standing key (four steps through it, the last its last), the tell's first step",
+   "stepsRecord": "qm-steps-la1-2-phone.json",
+   "flashingTold": "on",
+   "steps": [
+    39370,
+    39372,
+    39374,
+    39379,
+    39383,
+    39384,
+    39410,
+    39437,
+    39463,
+    39464
+   ],
+   "cell": [
+    268,
+    261
+   ],
+   "feetInTheCell": [
+    134,
+    217
+   ],
+   "mostPxAL": 96.4417,
+   "clip": {
+    "window": "phoneUpright",
+    "width": 1179,
+    "height": 2556,
+    "firstStep": 39368,
+    "lastStep": 39469,
+    "firstTick": 38519,
+    "lastTick": 38620,
+    "pictures": 102,
+    "ridePictures": 102,
+    "held": [],
+    "fps": 60,
+    "sha256": "f7d743d0602191ed0dcc2b1309466260797f78fb64a08838b8ebd4fd0df0b649",
+    "replaySha256": "a56daa3ebd9c1756959cbc0ebe2fb936f522626070be80a927c56da9fd08d781",
+    "flashingTold": "on",
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 123
+   },
+   "everySteps": 1,
+   "cells": [
+    {
+     "step": 39370,
+     "file": "s39370.png",
+     "frame": "frame-00002.png",
+     "frameSha256": "a910dbd4cd955f1e4e21a1f0db6580c9a35af25a988900d7db53336cbeddbe7b",
+     "box": [
+      671,
+      892,
+      967,
+      1173
+     ],
+     "feetPx": [
+      819.17,
+      1118.68
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38521,
+      "word": "recovery",
+      "key": "brace-1",
+      "clip": "fan-recovery",
+      "crank": {
+       "left": 50,
+       "picture": "bow-2",
+       "steep": false
+      },
+      "hit": true,
+      "flash": true,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 0
+     }
+    },
+    {
+     "step": 39372,
+     "file": "s39372.png",
+     "frame": "frame-00004.png",
+     "frameSha256": "f45ca0ff262f9c7bd1aa6f00db1019d7859748091c708e3afc13ca36b7c6bd20",
+     "box": [
+      664,
+      875,
+      960,
+      1156
+     ],
+     "feetPx": [
+      811.68,
+      1101.85
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38523,
+      "word": "recovery",
+      "key": "rest-2",
+      "clip": "fan-recovery",
+      "crank": {
+       "left": 48,
+       "picture": "bow-1",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 0
+     }
+    },
+    {
+     "step": 39374,
+     "file": "s39374.png",
+     "frame": "frame-00006.png",
+     "frameSha256": "134cea85b025617e68239139068d9cf8046285a4fb33cdb33fda1d08de19b103",
+     "box": [
+      656,
+      858,
+      952,
+      1139
+     ],
+     "feetPx": [
+      804.47,
+      1085.46
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38525,
+      "word": "beat",
+      "key": "flinch-1",
+      "clip": "jam",
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 0
+     }
+    },
+    {
+     "step": 39379,
+     "file": "s39379.png",
+     "frame": "frame-00011.png",
+     "frameSha256": "f18aca646cb9bdb828b7a06078278df4ef35d42008b638c8fc83ddfec452e923",
+     "box": [
+      639,
+      819,
+      935,
+      1100
+     ],
+     "feetPx": [
+      787.32,
+      1045.9
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38530,
+      "word": "beat",
+      "key": "flinch-1",
+      "clip": "jam",
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 0
+     }
+    },
+    {
+     "step": 39383,
+     "file": "s39383.png",
+     "frame": "frame-00015.png",
+     "frameSha256": "abe5d153c7a790fbe7db05d08d82e77ea8e4563a1b95b9667215d77f80cd80d4",
+     "box": [
+      619,
+      793,
+      915,
+      1074
+     ],
+     "feetPx": [
+      767.32,
+      1019.94
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38534,
+      "word": "beat",
+      "key": "flinch-1",
+      "clip": "jam",
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 0
+     }
+    },
+    {
+     "step": 39384,
+     "file": "s39384.png",
+     "frame": "frame-00016.png",
+     "frameSha256": "2f6ea00bdb4ccdc4e21df7a9ea740ec153325927852b04d44b0e4e3daef104a9",
+     "box": [
+      613,
+      788,
+      909,
+      1069
+     ],
+     "feetPx": [
+      760.78,
+      1014.64
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38535,
+      "word": "beat",
+      "key": "rest-1",
+      "clip": "jam",
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 0
+     }
+    },
+    {
+     "step": 39410,
+     "file": "s39410.png",
+     "frame": "frame-00042.png",
+     "frameSha256": "ea3be584101519be797ee015c4df41cd1564fc65ea61e47cc56645dd582f2d9f",
+     "box": [
+      422,
+      719,
+      718,
+      1000
+     ],
+     "feetPx": [
+      570.27,
+      945.53
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38561,
+      "word": "beat",
+      "key": "rest-1",
+      "clip": "jam",
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 0
+     }
+    },
+    {
+     "step": 39437,
+     "file": "s39437.png",
+     "frame": "frame-00069.png",
+     "frameSha256": "71510c96b00ca3e1b118fbf0280cee938e5264e5490a454305ff97ba4f03c7b9",
+     "box": [
+      612,
+      787,
+      908,
+      1068
+     ],
+     "feetPx": [
+      760.2,
+      1013.79
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38588,
+      "word": "beat",
+      "key": "rest-1",
+      "clip": "jam",
+      "hit": true,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 0
+     }
+    },
+    {
+     "step": 39463,
+     "file": "s39463.png",
+     "frame": "frame-00095.png",
+     "frameSha256": "b0974a8532af00a63021b23733cfb7b4a99161dfa45a024fbc44344100bacfe9",
+     "box": [
+      674,
+      897,
+      970,
+      1178
+     ],
+     "feetPx": [
+      822.25,
+      1124.12
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38614,
+      "word": "beat",
+      "key": "rest-1",
+      "clip": "jam",
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 0
+     }
+    },
+    {
+     "step": 39464,
+     "file": "s39464.png",
+     "frame": "frame-00096.png",
+     "frameSha256": "ecb1613860b4e5acd52d9658f026344a9935af58c0d249e98a8792cf852679d1",
+     "box": [
+      669,
+      886,
+      965,
+      1167
+     ],
+     "feetPx": [
+      817.43,
+      1113.3
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38615,
+      "word": "tell",
+      "key": "brace-1",
+      "clip": "fallback-tell",
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 0
+     }
+    }
+   ],
+   "neighbours": [
+    {
+     "steps": [
+      39370,
+      39372
+     ],
+     "pxThatDiffer": 65978,
+     "byMoreThanSeen": 31713
+    },
+    {
+     "steps": [
+      39372,
+      39374
+     ],
+     "pxThatDiffer": 66210,
+     "byMoreThanSeen": 36206
+    },
+    {
+     "steps": [
+      39374,
+      39379
+     ],
+     "pxThatDiffer": 65865,
+     "byMoreThanSeen": 26688
+    },
+    {
+     "steps": [
+      39379,
+      39383
+     ],
+     "pxThatDiffer": 51615,
+     "byMoreThanSeen": 21379
+    },
+    {
+     "steps": [
+      39383,
+      39384
+     ],
+     "pxThatDiffer": 66020,
+     "byMoreThanSeen": 26598
+    },
+    {
+     "steps": [
+      39384,
+      39410
+     ],
+     "pxThatDiffer": 65941,
+     "byMoreThanSeen": 25838
+    },
+    {
+     "steps": [
+      39410,
+      39437
+     ],
+     "pxThatDiffer": 64449,
+     "byMoreThanSeen": 21892
+    },
+    {
+     "steps": [
+      39437,
+      39463
+     ],
+     "pxThatDiffer": 65236,
+     "byMoreThanSeen": 26219
+    },
+    {
+     "steps": [
+      39463,
+      39464
+     ],
+     "pxThatDiffer": 65300,
+     "byMoreThanSeen": 35972
+    }
+   ],
+   "neighboursThatAreOnePicture": 0
+  },
+  {
+   "name": "pdeath",
+   "row": "HIS DEATH BY A BLOW, in a rest, walking: a blow, his last step alive, the hitstop (its first, middle and last step), the fall's three poses (each one's first, middle and last step), the fading",
+   "stepsRecord": "qm-steps-la1-2-phone.json",
+   "flashingTold": "on",
+   "steps": [
+    39752,
+    39754,
+    39755,
+    39758,
+    39761,
+    39762,
+    39769,
+    39776,
+    39777,
+    39784,
+    39791,
+    39792,
+    39807,
+    39822
+   ],
+   "cell": [
+    268,
+    261
+   ],
+   "feetInTheCell": [
+    134,
+    217
+   ],
+   "mostPxAL": 96.4417,
+   "clip": {
+    "window": "phoneUpright",
+    "width": 1179,
+    "height": 2556,
+    "firstStep": 39751,
+    "lastStep": 39822,
+    "firstTick": 38902,
+    "lastTick": 38973,
+    "pictures": 72,
+    "ridePictures": 72,
+    "held": [],
+    "fps": 60,
+    "sha256": "09bf75039e7d180a1ed21a08b8f04ca3a30c94111a9d4eef6f902597916bc117",
+    "replaySha256": "a56daa3ebd9c1756959cbc0ebe2fb936f522626070be80a927c56da9fd08d781",
+    "flashingTold": "on",
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 124
+   },
+   "everySteps": 1,
+   "cells": [
+    {
+     "step": 39752,
+     "file": "s39752.png",
+     "frame": "frame-00001.png",
+     "frameSha256": "242d709a93b3a855182fe3aa013ec00210646dd13965d05824e49f48dc9bd962",
+     "box": [
+      755,
+      901,
+      1051,
+      1182
+     ],
+     "feetPx": [
+      903.4,
+      1127.68
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38903,
+      "word": "rest",
+      "key": "move-3",
+      "clip": "move",
+      "hit": true,
+      "flash": true,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.432
+     }
+    },
+    {
+     "step": 39754,
+     "file": "s39754.png",
+     "frame": "frame-00003.png",
+     "frameSha256": "a8da6703ac4990cde954e5307cdfd92449d8959b362dd54696af608a25aaf750",
+     "box": [
+      765,
+      901,
+      1061,
+      1182
+     ],
+     "feetPx": [
+      912.63,
+      1127.71
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38905,
+      "word": "rest",
+      "key": "move-3",
+      "clip": "move",
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.432
+     }
+    },
+    {
+     "step": 39755,
+     "file": "s39755.png",
+     "frame": "frame-00004.png",
+     "frameSha256": "3516d6ebd1922bd04d6148b28a86f4317621a5f2411147d6a3d862b6d8893d2f",
+     "box": [
+      769,
+      901,
+      1065,
+      1182
+     ],
+     "feetPx": [
+      917.09,
+      1128.23
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38906,
+      "key": "flinch-1",
+      "clip": "flinch",
+      "dead": 0,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 39758,
+     "file": "s39758.png",
+     "frame": "frame-00007.png",
+     "frameSha256": "353c7962f450087a10c0ac386ee9be4c2dce2720d121262c36cff7e8a3aae602",
+     "box": [
+      768,
+      919,
+      1064,
+      1200
+     ],
+     "feetPx": [
+      915.69,
+      1145.59
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38909,
+      "key": "flinch-1",
+      "clip": "flinch",
+      "dead": 3,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 39761,
+     "file": "s39761.png",
+     "frame": "frame-00010.png",
+     "frameSha256": "c5dca5a24fd93897b7bb560cf558d8ed9681aee12b2bd6afacdf8fbc0aba571d",
+     "box": [
+      767,
+      932,
+      1063,
+      1213
+     ],
+     "feetPx": [
+      914.62,
+      1158.66
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38912,
+      "key": "flinch-1",
+      "clip": "flinch",
+      "dead": 6,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 39762,
+     "file": "s39762.png",
+     "frame": "frame-00011.png",
+     "frameSha256": "2a55ced8911d709fa82dd0163afe5d597815ebe45ddb75c29cc9bbcc4b7c526b",
+     "box": [
+      766,
+      935,
+      1062,
+      1216
+     ],
+     "feetPx": [
+      914.33,
+      1162.22
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38913,
+      "key": "death-1",
+      "clip": "death",
+      "dead": 7,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 39769,
+     "file": "s39769.png",
+     "frame": "frame-00018.png",
+     "frameSha256": "a9b749b8dbc565af02d5b3b57ba6e3f7eb017bcddcbcfd91f1f8dcc5b3236b51",
+     "box": [
+      765,
+      952,
+      1061,
+      1233
+     ],
+     "feetPx": [
+      912.88,
+      1178.91
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38920,
+      "key": "death-1",
+      "clip": "death",
+      "dead": 14,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 39776,
+     "file": "s39776.png",
+     "frame": "frame-00025.png",
+     "frameSha256": "17c16b5eaea9868c1dd6e23da19658f45f08bab09b3c13c4caf24d222c5ad710",
+     "box": [
+      764,
+      959,
+      1060,
+      1240
+     ],
+     "feetPx": [
+      912.12,
+      1185.58
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38927,
+      "key": "death-1",
+      "clip": "death",
+      "dead": 21,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 39777,
+     "file": "s39777.png",
+     "frame": "frame-00026.png",
+     "frameSha256": "93c37f728a8f12ca4139471fb8fb8a27e219b4ff46a98f5caed9e9a349314048",
+     "box": [
+      764,
+      959,
+      1060,
+      1240
+     ],
+     "feetPx": [
+      912.04,
+      1185.98
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38928,
+      "key": "death-2",
+      "clip": "death",
+      "dead": 22,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 39784,
+     "file": "s39784.png",
+     "frame": "frame-00033.png",
+     "frameSha256": "cf1d632c9f90a66ee5810cc673269fa207288051ceacfe17e1f738a65e71c303",
+     "box": [
+      764,
+      959,
+      1060,
+      1240
+     ],
+     "feetPx": [
+      911.67,
+      1186.03
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38935,
+      "key": "death-2",
+      "clip": "death",
+      "dead": 29,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 39791,
+     "file": "s39791.png",
+     "frame": "frame-00040.png",
+     "frameSha256": "2dbc09a14b0f1684c396436f044ec35fa63d94093aadeac8f56efc064caaac8e",
+     "box": [
+      763,
+      956,
+      1059,
+      1237
+     ],
+     "feetPx": [
+      911.48,
+      1182.64
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38942,
+      "key": "death-2",
+      "clip": "death",
+      "dead": 36,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 39792,
+     "file": "s39792.png",
+     "frame": "frame-00041.png",
+     "frameSha256": "630f43008bd73d306753888318abef5b710b8f04fc80bc4c8a977baf0a1bc601",
+     "box": [
+      763,
+      955,
+      1059,
+      1236
+     ],
+     "feetPx": [
+      911.46,
+      1181.96
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38943,
+      "key": "death-3",
+      "clip": "death",
+      "dead": 37,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 39807,
+     "file": "s39807.png",
+     "frame": "frame-00056.png",
+     "frameSha256": "93fa2d2ef432a991f88ef4a0a2ccc33caa8ed3db1dc89af296c4a7fa6344d2d1",
+     "box": [
+      763,
+      941,
+      1059,
+      1222
+     ],
+     "feetPx": [
+      911.32,
+      1168.35
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38958,
+      "key": "death-3",
+      "clip": "death",
+      "dead": 52,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 39822,
+     "file": "s39822.png",
+     "frame": "frame-00071.png",
+     "frameSha256": "857d3a90b7d1c04209e0fecaaca11349ea33157c67f2b79ce49707e8042ff0b3",
+     "box": [
+      763,
+      926,
+      1059,
+      1207
+     ],
+     "feetPx": [
+      911.28,
+      1152.62
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 38973,
+      "key": "death-3",
+      "clip": "death",
+      "dead": 67,
+      "alpha": 0
+     }
+    }
+   ],
+   "neighbours": [
+    {
+     "steps": [
+      39752,
+      39754
+     ],
+     "pxThatDiffer": 68874,
+     "byMoreThanSeen": 51802
+    },
+    {
+     "steps": [
+      39754,
+      39755
+     ],
+     "pxThatDiffer": 69925,
+     "byMoreThanSeen": 47673
+    },
+    {
+     "steps": [
+      39755,
+      39758
+     ],
+     "pxThatDiffer": 69689,
+     "byMoreThanSeen": 27487
+    },
+    {
+     "steps": [
+      39758,
+      39761
+     ],
+     "pxThatDiffer": 62645,
+     "byMoreThanSeen": 17854
+    },
+    {
+     "steps": [
+      39761,
+      39762
+     ],
+     "pxThatDiffer": 69753,
+     "byMoreThanSeen": 32191
+    },
+    {
+     "steps": [
+      39762,
+      39769
+     ],
+     "pxThatDiffer": 69549,
+     "byMoreThanSeen": 26576
+    },
+    {
+     "steps": [
+      39769,
+      39776
+     ],
+     "pxThatDiffer": 69141,
+     "byMoreThanSeen": 20139
+    },
+    {
+     "steps": [
+      39776,
+      39777
+     ],
+     "pxThatDiffer": 69024,
+     "byMoreThanSeen": 21556
+    },
+    {
+     "steps": [
+      39777,
+      39784
+     ],
+     "pxThatDiffer": 68779,
+     "byMoreThanSeen": 13590
+    },
+    {
+     "steps": [
+      39784,
+      39791
+     ],
+     "pxThatDiffer": 69766,
+     "byMoreThanSeen": 23490
+    },
+    {
+     "steps": [
+      39791,
+      39792
+     ],
+     "pxThatDiffer": 68459,
+     "byMoreThanSeen": 18443
+    },
+    {
+     "steps": [
+      39792,
+      39807
+     ],
+     "pxThatDiffer": 68916,
+     "byMoreThanSeen": 15572
+    },
+    {
+     "steps": [
+      39807,
+      39822
+     ],
+     "pxThatDiffer": 69647,
+     "byMoreThanSeen": 17384
+    }
+   ],
+   "neighboursThatAreOnePicture": 0
+  }
+ ]
+}

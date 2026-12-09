@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { arcsOfTheData, cursePainter, deathFacts, deathPainter, mutationLines, sunderLifeTicks, swingPaintedForL, weaponLines, wingArcDeg } from '../../../src/world/effects/index';
-import { MUTATION_BLIGHT, MUTATION_HOLY, MUTATION_STORM, PUFF, ROT_BURST, SPARKS, WINGS, rotBurst, sporePuff, stormSparks, wingsOf } from '../../../src/world/effects/mutations';
+import { MUTATION_BLIGHT, MUTATION_HOLY, MUTATION_STORM, PUFF, PUFF_FRAME, ROT_BURST, SPARKS, WINGS, rotBurst, sporePuff, stormSparks, wingsOf } from '../../../src/world/effects/mutations';
 import type { BodyBox } from '../../../src/world/effects/mutations';
 import { BELL_PART, CENSER, CENSER_PART, CENSER_PART_SETTING, CURSE, CURSE_PART } from '../../../src/world/effects/open';
 import { PART as STEEL_PART } from '../../../src/world/effects/steel';
@@ -150,12 +150,12 @@ describe('the blight line\'s puff and its spread', () => {
   const puff = item({ look: MUTATION_BLIGHT, shape: 'circle', id: 4, x: 1, y: 1, x2: 1, y2: 1, size: puffR, stateSince: 300, until: 300, t: 1 });
   const spread = item({ look: MUTATION_BLIGHT, shape: 'circle', id: 5, x: 4, y: 2, x2: 1, y2: 1, size: spreadR, stateSince: 300, until: 300, t: 1 });
   it('throw the Censer\'s curls out to the rules\' radius in the blight\'s green, never past it, thinning to nothing: one picture, paint, no closed rim and no added light (BUILD-37 4, the lead, Dec 3, 2026, 11:13 PM MT)', () => {
-    const smoke = book(`${CENSER_PART}/curls`)!;
+    const smoke = book(PUFF_FRAME)!;
     expect(book(`${CENSER_PART}/smoke`)).toBeNull();
     let before = 0, lit = Infinity;
     for (let now = 300; now < 300 + LIFE; now++) {
       const laid = run(by(MUTATION_BLIGHT), { ...puff, ...(now > 300 ? { endAt: 300 } : {}) } as WorldItem, now);
-      expect(laid.map((p) => p.frame)).toEqual([`${CENSER_PART}/curls`]);
+      expect(laid.map((p) => p.frame)).toEqual([PUFF_FRAME]);
       expect(laid.map((p) => p.add)).toEqual([false]);
       for (const p of laid) { expect(p.tint).toBe(PUFF.tint); expect([p.x, p.y]).toEqual([1, 1]); }
       // the farthest curl ends at the part's radius from its anchor: laid, at this radius of the game
@@ -175,7 +175,7 @@ describe('the blight line\'s puff and its spread', () => {
     for (const one of [puff, spread]) {
       for (let now = 300; now < 300 + LIFE; now++) {
         const curls = run(by(MUTATION_BLIGHT), { ...one, ...(now > 300 ? { endAt: 300 } : {}) } as WorldItem, now)[0]!;
-        expect(curls.frame).toBe(`${CENSER_PART}/curls`);
+        expect(curls.frame).toBe(PUFF_FRAME);
         expect(curls.add).toBe(false);
         expect(curls.alpha).toBeLessThanOrEqual(most + 1e-12);
       }
@@ -191,7 +191,7 @@ describe('the blight line\'s puff and its spread', () => {
       for (let now = 300; now < 300 + kept; now++) {
         const laid = at(now);
         // the curls at the share of the kept time that is left, of their most: the life is the item's, not a length of the painter's
-        expect(laid[0]!.frame).toBe(`${CENSER_PART}/curls`);
+        expect(laid[0]!.frame).toBe(PUFF_FRAME);
         expect(laid[0]!.alpha).toBeCloseTo(most * (1 - (now - 300) / kept), 12);
         expect(laid[0]!.alpha).toBeLessThan(before);
         before = laid[0]!.alpha;
@@ -215,7 +215,7 @@ describe('the blight line\'s puff and its spread', () => {
     let seen = 0;
     for (let now = 300; now < 300 + LIFE; now++) {
       const laid = run(by(MUTATION_BLIGHT), { ...spread, ...(now > 300 ? { endAt: 300 } : {}) } as WorldItem, now);
-      expect(laid[0]!.frame).toBe(`${CENSER_PART}/curls`);
+      expect(laid[0]!.frame).toBe(PUFF_FRAME);
       expect(laid.every((p) => !p.add)).toBe(true);
       const stain = laid.slice(1);
       expect(stain.length).toBeLessThanOrEqual(1);

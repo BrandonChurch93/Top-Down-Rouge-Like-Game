@@ -9,7 +9,7 @@ import { addHazard } from '../../../src/sim/contract/index';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import type { DevScene } from '../../../src/scenes/level/dev/demo-state';
-import { CAP_SHOWN, CAP_TURN } from '../../../src/scenes/level/ground-step';
+import { CAP_SHOWN, CAP_TURN, SMOKE_SHOWN, SMOKE_TURN } from '../../../src/scenes/level/ground-step';
 import { SHAPE_REACH } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { rowOf } from '../../../src/scenes/level/table';
@@ -39,6 +39,20 @@ export function capShownOf(box: Container, layer: Container): Container {
   const at = kids.indexOf(layer);
   const labels = at < 0 ? [] : [kids[at - 1]?.label, kids[at + 1]?.label, kids[at + 2]?.label];
   if (labels[0] !== CAP_TURN || labels[1] !== CAP_TURN || labels[2] !== CAP_SHOWN) throw new Error(`About the ground looks' layer the picture's box holds [${labels.join(', ')}], not [${CAP_TURN}, ${CAP_TURN}, ${CAP_SHOWN}]`);
+  return kids[at + 2]!;
+}
+
+/**
+ * The picture that shows the smoke's own texture (src/scenes/level/view.ts, SMOKE_LAYER; kit/addenda/049) for
+ * the smoke's layer `layer` of the picture's box `box`: about it the box's children stand [the smoke's turn,
+ * the picture of the ground looks' texture, the layer, the smoke's turn, the smoke's picture]. Throws by name
+ * where they stand otherwise.
+ */
+export function smokeShownOf(box: Container, layer: Container): Container {
+  const kids = box.children as Container[];
+  const at = kids.indexOf(layer);
+  const labels = at < 0 ? [] : [kids[at - 2]?.label, kids[at - 1]?.label, kids[at + 1]?.label, kids[at + 2]?.label];
+  if (labels[0] !== SMOKE_TURN || labels[1] !== CAP_SHOWN || labels[2] !== SMOKE_TURN || labels[3] !== SMOKE_SHOWN) throw new Error(`About the smoke's layer the picture's box holds [${labels.join(', ')}], not [${SMOKE_TURN}, ${CAP_SHOWN}, ${SMOKE_TURN}, ${SMOKE_SHOWN}]`);
   return kids[at + 2]!;
 }
 

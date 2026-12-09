@@ -1,3 +1,57 @@
+## O2008: THE STATUSES OF ONE ENEMY, READ FOR THE ROW UNDER A BOSS'S BAR (the lead's order of 3:31 AM MT, Dec 8, 2026; the mapper's row O2020)
+
+Written at 04:36:50 MT, Dec 8, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. Over main 17fae1689f179d3a9914e6574024154ef6e00274. Code and test: 25aebe5de12a46df839ed3db5af652025f86882b (red first: 4f805b6d6, the test alone, 25 failed and 1 passed of 26 on a src with no reader). Two files written: src/sim/weapons/frame.ts and tests/sim/weapons/status_row.test.ts (new). Nothing of src/sim/contract, of src/data or of another owner. No stored ride made anew.
+
+### What a binder reads
+
+- `import { statusRow, ROW_STATUSES } from '../../sim/weapons/frame'` (types `StatusRow`, `RowStatus`), as the binders already read `sim/weapons/recipes`. NO WORD OF THE CONTRACT IS NEEDED (my pick): the bag of a body's statuses (Enemy.status) is the weapons' own, and the reader stands beside it.
+- `statusRow(enemy, state.clock.tick)` gives `{ stand: RowStatus[]; chill: number }`. `stand`: those of bleed, burn, chill, rot, shock that stand on the body, in the order of the contract's SHOWN_STATUSES (a list of the caller's own). `chill`: the stacks of Chill that stand, 0 where `chill` is not in `stand`.
+- `ROW_STATUSES`: the five, in that order (SHOWN_STATUSES filtered; no order typed).
+- The tick: after a step state.clock.tick is the tick the rules wrote Enemy.shown on (STATED: src/sim/loop/sim.ts counts the clock at step 2; MEASURED by the test: on every tick `stand` is the five of Enemy.shown). The clock stands in a pause, so the row stands.
+- In src: the sentence of each of the five is now ONE (`standing(bag, now)`), read by `showStatuses` and by `statusRow`; `showStatuses` writes what it wrote before (MEASURED: the replay below, and the folder).
+
+### A READ ALONE: no stored ride, hash or recording moves
+
+- MEASURED: `node tools/replay.mjs` on 25aebe5d, alone, 03:57:42-04:15:41, exit 0: "PASS 21 of 21 replays equal at every checkpoint and at the end".
+- MEASURED by the test: JSON of the whole state the same before and after the read (bed), JSON of state.enemies the same on every tick of the real loop's case.
+- STATED: `statusRow` writes nothing and no file of src reads it.
+
+### THE MOST STACKS OF CHILL (the lead's question)
+
+- STATED, read from frame.ts `addChill`, `freeze`, `freezeFrom`, and MEASURED by the test on a plain body, a giant, a boss and a lord (form 'boss', hpClass 'Lord'), each with and without a tell of its own, a stack laid on every tick through a Freeze, the time it cannot be frozen again and a stack's life: AT MOST `status_chill_stacks_to_freeze` - 1 (2 as the data stands), on every body alike.
+- Not immune: the stack that makes status_chill_stacks_to_freeze calls `freeze`, which takes them all, also where a giant, a boss or a lord under a tell of its own takes the slow (hard_body_control_slow) in place of the Freeze: so the third never stands.
+- While it cannot be frozen again: the newest takes the place of the earliest at one fewer than a Freeze needs: 2 can stand (BALANCE-build.md l.87, "a 2-stack max"); MEASURED, the most while immune is 2.
+- While Frozen: none (no Chill is laid, the Freeze took all). On a part that is a thing: none ever.
+- So a mark of three stacks is never asked of the row; the Freeze itself is `frozen` in Enemy.shown, no word of this read.
+
+### PICKS (each marked in frame.ts with the plan's file and line)
+
+- `frozen`, `smite`, `slow`, `root` are no word of the read: the order names five (GAME-PLAN-systems.md l.170 to l.178 has six statuses and the Freeze). To undo: a name more in `IN_ROW`. A binder that wants the Freeze reads Enemy.shown.
+- A body that is gone reads none (`showStatuses` passes a gone body by and nothing tends its bag after).
+- A stack weakened at its source (the mount's mutations, `chillShare`) counts one stack, as it does on the road to a Freeze (BALANCE-build.md l.87).
+- The reader lives in src/sim/weapons, not in the contract.
+
+### MEASURED on 25aebe5d, each run alone on the machine (beside them only reads of the times' file and a mail come in)
+
+- tests/sim/weapons/status_row.test.ts alone: 26 passed of 26 at 0.75 as the data stands (03:39:11-03:39:18) and at 1.00, the one line 2752 of src/data/settings.json laid over, committed nowhere and put back (04:15:41-04:15:47). Its beds stand on the view of 1 by name (BED_VIEW; made_loop); its loops are bounded; its limit is LOOP_MS (240,000), its own.
+- THE WHOLE FOLDER `npx vitest run tests/sim/weapons`: at 0.75, 03:39:18-03:56:38, 119 files passed, 3,460 passed, 0 failed, 1 skipped; at 1.00, 04:15:47-04:36:00, 119 files passed, 3,460 passed, 0 failed, 1 skipped.
+- `npx tsc --noEmit`: exit 0, no line (03:56:38-03:56:55). `node tools/plan-values.mjs --check`: exit 0. `npm run build`: exit 0 (03:56:55-03:57:42).
+- The tree after: clean, head 25aebe5d; against main two names move (git diff --no-renames --name-only): the two files above.
+- NOT RUN: `npm test` whole (the tests outside tests/sim/weapons), `npm run replay` with --twice --all-rates (the plain replay is MEASURED above), the bots, the play proof, the binder (screens_helper_3 builds it).
+
+### FAULT OF MY OWN RED REV, said
+
+- The real loop's case of 4f805b6d6 could not have gone green: made_loop rides with no director, so no body came (and the Frost Horn's first row lays one stack every w_horn_cooldown_s, STATED: never three in a stack's life). In 25aebe5d it is laid anew, a Swarmer put before the knight and the Longbow at its first row, and asks more than it did (the most also while it cannot be frozen again; none while Frozen). No other test's expect moved.
+
+### Owed from Dec 7, not yet written: the snares cure at 1.00
+
+- MEASURED then (03:06:53-03:25:08 MT, Dec 7) on 6c6c7c7bf06cb929d38e9beaad23b15721993e3d, the whole folder at 1.00, alone: 109 files, 3,313 passed, 0 failed, 1 skipped. STATED now from my notes of that run; its log is no longer read.
+
+### Not done, mine
+
+- O1947 (the mapper, low): `w_mire_anim_s` is read by no file; plague_mire.ts reads `w_mire_windup_s` alone. Not begun.
+- O158 (resume lays the field anew): my nine picks are ruled; no code before the round of O154 and O156.
+
 ## THE THREE SNARES REDS OF THE JOINED ROUND: THE CAUSE AND THE CURE (the lead's order of 2:42 AM MT, Dec 7, 2026)
 
 Written at 02:46:22 MT, Dec 7, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. Over the cured join aaae4d6a77dd7021bbdb163804767a49400fd175; two files written, both beds of tests in tests/sim/weapons/; nothing of src/; no stored ride made anew.

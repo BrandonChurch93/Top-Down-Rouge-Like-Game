@@ -661,6 +661,10 @@ export function deadLabel(state: string | undefined): string | null {
  * toggle, which is pressed by its row (game-plan/rulings/LR515.md l.17, (f)). A stepper is its two arrows.
  */
 const CONTROL_ROLES = Object.keys((rules.shapes as unknown as Record<string, { sizes: Record<string, unknown> }>)[FAMILIES[0]]!.sizes).filter((role) => role !== 'toggle');
+/** An element of a role that takes a press (`CONTROL_ROLES`): what is laid ahead of the hand keeps a control's own word (src/app/hand-ahead.ts `aheadFile`). */
+export function takesPress(el: LayoutElement): boolean {
+  return el.role !== undefined && CONTROL_ROLES.includes(el.role);
+}
 /** The roles of the header's own controls (game-plan/SCREENS-menus.md l.571, LR242: "an arrow in an icon box", "an X icon box"). */
 const ASIDE_ROLES = ['iconbox', 'icon'];
 /** The two arrows of a stepper, from its left end to its right, as the ends of its control's id. */

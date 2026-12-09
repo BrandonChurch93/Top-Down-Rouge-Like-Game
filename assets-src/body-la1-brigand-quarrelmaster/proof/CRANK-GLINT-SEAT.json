@@ -1,0 +1,927 @@
+{
+ "code": "bd602b0d677e565c3c7a3d5a6fc7c01c10eecca4",
+ "devPage": "of the commit that holds this file",
+ "main": "d84a114ef638213131950148c2f37b699f84ab89",
+ "part": "body-la1-brigand-quarrelmaster",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "pack": "out/work/giants/glint-form/pack, made of out/work/giants/glint-form/src: assets-src/ by links, body-la1-brigand-quarrelmaster read whole (part.json and further.json)",
+ "strong": 48,
+ "calm": "off",
+ "sheets": [
+  {
+   "window": "wide",
+   "pxPerL": 64.91815476190476,
+   "bands": [
+    {
+     "form": "plain",
+     "layer": "level",
+     "aimDeg": 21.08414671545827,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "corner": [
+      54,
+      55,
+      86,
+      85
+     ],
+     "cells": [
+      {
+       "tick": 0,
+       "frame": "bow-1",
+       "seat": [
+        71.077,
+        70.011
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        121,
+        52,
+        16
+       ],
+       "toPaint": 0.65,
+       "middle": [
+        71.25,
+        69.72
+       ],
+       "strongPixels": 30,
+       "middleFromSeat": 0.34
+      },
+      {
+       "tick": 2,
+       "frame": "bow-2",
+       "seat": [
+        71.216,
+        70.449
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        111,
+        62,
+        35
+       ],
+       "toPaint": 0.29,
+       "middle": [
+        71.01,
+        69.91
+       ],
+       "strongPixels": 36,
+       "middleFromSeat": 0.58
+      },
+      {
+       "tick": 4,
+       "frame": "bow-3",
+       "seat": [
+        69.641,
+        70.357
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        83,
+        49,
+        28
+       ],
+       "toPaint": 0.2,
+       "middle": [
+        69.43,
+        70.32
+       ],
+       "strongPixels": 41,
+       "middleFromSeat": 0.21
+      },
+      {
+       "tick": 6,
+       "frame": "bow-4",
+       "seat": [
+        68.521,
+        69.781
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        80,
+        42,
+        22
+       ],
+       "toPaint": 0.28,
+       "middle": [
+        68.65,
+        69.14
+       ],
+       "strongPixels": 40,
+       "middleFromSeat": 0.66
+      }
+     ]
+    },
+    {
+     "form": "plain",
+     "layer": "down",
+     "aimDeg": 55.927341984460256,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "corner": [
+      49,
+      44,
+      79,
+      73
+     ],
+     "cells": [
+      {
+       "tick": 0,
+       "frame": "bowdown-1",
+       "seat": [
+        64.457,
+        58.062
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        97,
+        53,
+        29
+       ],
+       "toPaint": 0.44,
+       "middle": [
+        64.73,
+        57.21
+       ],
+       "strongPixels": 35,
+       "middleFromSeat": 0.89
+      },
+      {
+       "tick": 2,
+       "frame": "bowdown-2",
+       "seat": [
+        64.686,
+        58.468
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        68,
+        36,
+        19
+       ],
+       "toPaint": 0.19,
+       "middle": [
+        64.83,
+        58.46
+       ],
+       "strongPixels": 38,
+       "middleFromSeat": 0.15
+      },
+      {
+       "tick": 4,
+       "frame": "bowdown-3",
+       "seat": [
+        63.592,
+        58.655
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        71,
+        38,
+        21
+       ],
+       "toPaint": 0.18,
+       "middle": [
+        64.12,
+        58.44
+       ],
+       "strongPixels": 41,
+       "middleFromSeat": 0.57
+      },
+      {
+       "tick": 6,
+       "frame": "bowdown-4",
+       "seat": [
+        63.293,
+        58.657
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        87,
+        44,
+        24
+       ],
+       "toPaint": 0.26,
+       "middle": [
+        63.79,
+        57.82
+       ],
+       "strongPixels": 38,
+       "middleFromSeat": 0.98
+      }
+     ]
+    },
+    {
+     "form": "stronger",
+     "layer": "level",
+     "aimDeg": 21.08414671545827,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "corner": [
+      51,
+      61,
+      83,
+      91
+     ],
+     "cells": [
+      {
+       "tick": 0,
+       "frame": "dreadbow-1",
+       "seat": [
+        68.588,
+        76.242
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        66,
+        25,
+        7
+       ],
+       "toPaint": 0.27,
+       "middle": [
+        68.22,
+        76.58
+       ],
+       "strongPixels": 43,
+       "middleFromSeat": 0.5
+      },
+      {
+       "tick": 2,
+       "frame": "dreadbow-2",
+       "seat": [
+        68.654,
+        76.651
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        84,
+        43,
+        20
+       ],
+       "toPaint": 0.22,
+       "middle": [
+        68.96,
+        76.86
+       ],
+       "strongPixels": 38,
+       "middleFromSeat": 0.37
+      },
+      {
+       "tick": 4,
+       "frame": "dreadbow-3",
+       "seat": [
+        66.852,
+        76.46
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        67,
+        43,
+        27
+       ],
+       "toPaint": 0.35,
+       "middle": [
+        66.68,
+        76.32
+       ],
+       "strongPixels": 37,
+       "middleFromSeat": 0.22
+      },
+      {
+       "tick": 6,
+       "frame": "dreadbow-4",
+       "seat": [
+        65.394,
+        75.718
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        91,
+        38,
+        10
+       ],
+       "toPaint": 0.24,
+       "middle": [
+        65.4,
+        74.69
+       ],
+       "strongPixels": 35,
+       "middleFromSeat": 1.02
+      }
+     ]
+    },
+    {
+     "form": "stronger",
+     "layer": "down",
+     "aimDeg": 55.927341984460256,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "corner": [
+      52,
+      57,
+      83,
+      88
+     ],
+     "cells": [
+      {
+       "tick": 0,
+       "frame": "dreadbowdown-1",
+       "seat": [
+        68.239,
+        71.213
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        76,
+        61,
+        51
+       ],
+       "toPaint": 0.39,
+       "middle": [
+        67.93,
+        70.65
+       ],
+       "strongPixels": 39,
+       "middleFromSeat": 0.65
+      },
+      {
+       "tick": 2,
+       "frame": "dreadbowdown-2",
+       "seat": [
+        68.285,
+        71.709
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        66,
+        39,
+        22
+       ],
+       "toPaint": 0.3,
+       "middle": [
+        68.27,
+        71.11
+       ],
+       "strongPixels": 32,
+       "middleFromSeat": 0.6
+      },
+      {
+       "tick": 4,
+       "frame": "dreadbowdown-3",
+       "seat": [
+        66.935,
+        72.374
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        74,
+        36,
+        18
+       ],
+       "toPaint": 0.45,
+       "middle": [
+        66.75,
+        72.17
+       ],
+       "strongPixels": 36,
+       "middleFromSeat": 0.27
+      },
+      {
+       "tick": 6,
+       "frame": "dreadbowdown-4",
+       "seat": [
+        66.346,
+        73.135
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        102,
+        44,
+        15
+       ],
+       "toPaint": 0.4,
+       "middle": [
+        66.05,
+        72.47
+       ],
+       "strongPixels": 38,
+       "middleFromSeat": 0.72
+      }
+     ]
+    }
+   ],
+   "strips": [
+    {
+     "file": "glint-wide-plain-level-glint.png",
+     "sha256": "99e5c263e9c8fd3ac1ab0799bed703f8b4d1b7a475c255afab915d6e10b045a4"
+    },
+    {
+     "file": "glint-wide-plain-level-bare.png",
+     "sha256": "c9960375527938c6968a8e6ff3cba7db34cc0b7d7fb8ee569bdd6bae42d13075"
+    },
+    {
+     "file": "glint-wide-plain-down-glint.png",
+     "sha256": "3efd44287fdbcc10f16b382e4587b8e7473d61b828cb55f29e80aac0a3b7b32c"
+    },
+    {
+     "file": "glint-wide-plain-down-bare.png",
+     "sha256": "6acfbc475941b53dc8a76f6daa87a93dcb259427335435745f578f34508b5e56"
+    },
+    {
+     "file": "glint-wide-stronger-level-glint.png",
+     "sha256": "7cb97813b63a3f100e269919d123bff036fcb2afe218273f901f41858869d7ff"
+    },
+    {
+     "file": "glint-wide-stronger-level-bare.png",
+     "sha256": "7225e691fe198f7b1be15430a6e74347d222157f5300e848b12bb48756a7c65e"
+    },
+    {
+     "file": "glint-wide-stronger-down-glint.png",
+     "sha256": "092fa807e991ae957dd045f992e793168f86ca6a749fbe81e0852ca45e21d300"
+    },
+    {
+     "file": "glint-wide-stronger-down-bare.png",
+     "sha256": "f60923a4c8be2e565c81c9561fcc7189b860290a53112dbe4356e616d6089ea6"
+    }
+   ],
+   "file": "Dusk Knight - Quarrelmaster crank glint, its seat against the paint under it on the strips, both forms and both aims, computer - 2656x1752.jpg",
+   "width": 2656,
+   "height": 1752,
+   "bytes": 1009905,
+   "sha256": "df01ba33069ed7d17f18c13463f14cf2d5be55fc0d291a7427ad17775842a7e1"
+  },
+  {
+   "window": "phoneUpright",
+   "pxPerL": 96.44169222903547,
+   "bands": [
+    {
+     "form": "plain",
+     "layer": "level",
+     "aimDeg": 30.431863480323592,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "corner": [
+      82,
+      84,
+      115,
+      114
+     ],
+     "cells": [
+      {
+       "tick": 0,
+       "frame": "bow-1",
+       "seat": [
+        100.483,
+        99.125
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        84,
+        43,
+        20
+       ],
+       "toPaint": 0.38,
+       "middle": [
+        100.59,
+        98.14
+       ],
+       "strongPixels": 87,
+       "middleFromSeat": 0.99
+      },
+      {
+       "tick": 2,
+       "frame": "bow-2",
+       "seat": [
+        100.071,
+        99.716
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        107,
+        61,
+        36
+       ],
+       "toPaint": 0.48,
+       "middle": [
+        100.6,
+        99.55
+       ],
+       "strongPixels": 76,
+       "middleFromSeat": 0.55
+      },
+      {
+       "tick": 4,
+       "frame": "bow-3",
+       "seat": [
+        98.732,
+        99.396
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        81,
+        46,
+        26
+       ],
+       "toPaint": 0.25,
+       "middle": [
+        98.68,
+        98.68
+       ],
+       "strongPixels": 77,
+       "middleFromSeat": 0.72
+      },
+      {
+       "tick": 6,
+       "frame": "bow-4",
+       "seat": [
+        96.701,
+        98.277
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        81,
+        49,
+        31
+       ],
+       "toPaint": 0.3,
+       "middle": [
+        96.82,
+        97.56
+       ],
+       "strongPixels": 87,
+       "middleFromSeat": 0.72
+      }
+     ]
+    },
+    {
+     "form": "plain",
+     "layer": "down",
+     "aimDeg": 67.90931771018309,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "corner": [
+      78,
+      68,
+      108,
+      98
+     ],
+     "cells": [
+      {
+       "tick": 0,
+       "frame": "bowdown-1",
+       "seat": [
+        93.816,
+        82.591
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        62,
+        32,
+        18
+       ],
+       "toPaint": 0.33,
+       "middle": [
+        93.96,
+        82.07
+       ],
+       "strongPixels": 73,
+       "middleFromSeat": 0.54
+      },
+      {
+       "tick": 2,
+       "frame": "bowdown-2",
+       "seat": [
+        93.687,
+        83.374
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        79,
+        41,
+        21
+       ],
+       "toPaint": 0.23,
+       "middle": [
+        93.69,
+        82.71
+       ],
+       "strongPixels": 80,
+       "middleFromSeat": 0.66
+      },
+      {
+       "tick": 4,
+       "frame": "bowdown-3",
+       "seat": [
+        93.248,
+        83.641
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        90,
+        46,
+        24
+       ],
+       "toPaint": 0.29,
+       "middle": [
+        93.72,
+        83.5
+       ],
+       "strongPixels": 76,
+       "middleFromSeat": 0.49
+      },
+      {
+       "tick": 6,
+       "frame": "bowdown-4",
+       "seat": [
+        92.297,
+        82.734
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        82,
+        41,
+        22
+       ],
+       "toPaint": 0.31,
+       "middle": [
+        92.87,
+        82.22
+       ],
+       "strongPixels": 77,
+       "middleFromSeat": 0.77
+      }
+     ]
+    },
+    {
+     "form": "stronger",
+     "layer": "level",
+     "aimDeg": 30.431863480323592,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "corner": [
+      76,
+      92,
+      110,
+      123
+     ],
+     "cells": [
+      {
+       "tick": 0,
+       "frame": "dreadbow-1",
+       "seat": [
+        95.331,
+        107.658
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        85,
+        37,
+        12
+       ],
+       "toPaint": 0.23,
+       "middle": [
+        95.47,
+        107.15
+       ],
+       "strongPixels": 74,
+       "middleFromSeat": 0.52
+      },
+      {
+       "tick": 2,
+       "frame": "dreadbow-2",
+       "seat": [
+        94.819,
+        108.188
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        75,
+        38,
+        19
+       ],
+       "toPaint": 0.45,
+       "middle": [
+        94.2,
+        107.76
+       ],
+       "strongPixels": 79,
+       "middleFromSeat": 0.75
+      },
+      {
+       "tick": 4,
+       "frame": "dreadbow-3",
+       "seat": [
+        93.172,
+        107.67
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        95,
+        40,
+        11
+       ],
+       "toPaint": 0.37,
+       "middle": [
+        93.44,
+        107.37
+       ],
+       "strongPixels": 77,
+       "middleFromSeat": 0.4
+      },
+      {
+       "tick": 6,
+       "frame": "dreadbow-4",
+       "seat": [
+        90.684,
+        106.225
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        74,
+        35,
+        17
+       ],
+       "toPaint": 0.33,
+       "middle": [
+        90.42,
+        105.37
+       ],
+       "strongPixels": 81,
+       "middleFromSeat": 0.9
+      }
+     ]
+    },
+    {
+     "form": "stronger",
+     "layer": "down",
+     "aimDeg": 67.90931771018309,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "corner": [
+      80,
+      91,
+      112,
+      122
+     ],
+     "cells": [
+      {
+       "tick": 0,
+       "frame": "dreadbowdown-1",
+       "seat": [
+        97.529,
+        105.919
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        79,
+        35,
+        13
+       ],
+       "toPaint": 0.42,
+       "middle": [
+        97.61,
+        105.0
+       ],
+       "strongPixels": 75,
+       "middleFromSeat": 0.92
+      },
+      {
+       "tick": 2,
+       "frame": "dreadbowdown-2",
+       "seat": [
+        97.301,
+        106.902
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        82,
+        41,
+        19
+       ],
+       "toPaint": 0.45,
+       "middle": [
+        97.45,
+        106.56
+       ],
+       "strongPixels": 73,
+       "middleFromSeat": 0.38
+      },
+      {
+       "tick": 4,
+       "frame": "dreadbowdown-3",
+       "seat": [
+        96.549,
+        107.756
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        58,
+        38,
+        28
+       ],
+       "toPaint": 0.26,
+       "middle": [
+        96.66,
+        106.79
+       ],
+       "strongPixels": 74,
+       "middleFromSeat": 0.97
+      },
+      {
+       "tick": 6,
+       "frame": "dreadbowdown-4",
+       "seat": [
+        94.586,
+        107.284
+       ],
+       "onPaint": true,
+       "colourUnder": [
+        78,
+        39,
+        21
+       ],
+       "toPaint": 0.23,
+       "middle": [
+        94.42,
+        106.66
+       ],
+       "strongPixels": 82,
+       "middleFromSeat": 0.65
+      }
+     ]
+    }
+   ],
+   "strips": [
+    {
+     "file": "glint-phoneUpright-plain-level-glint.png",
+     "sha256": "8d92013c138c3a34ebc2848310457472fef756758f4b86d0f771b683b3db4fa1"
+    },
+    {
+     "file": "glint-phoneUpright-plain-level-bare.png",
+     "sha256": "f05ea53e9546673e0a844611c0412d1819ab12a5978080b5a2d271b96e7cbdee"
+    },
+    {
+     "file": "glint-phoneUpright-plain-down-glint.png",
+     "sha256": "63a4082ca04536d2920d16f24312a4df183498c86a2e44b24ed361ff64532fa5"
+    },
+    {
+     "file": "glint-phoneUpright-plain-down-bare.png",
+     "sha256": "c2fb10b0fd225b95f196f06d880f2a2e82d8e5fc9df1ec8b0e811412c8599829"
+    },
+    {
+     "file": "glint-phoneUpright-stronger-level-glint.png",
+     "sha256": "f5126526a9f622b77b03a100813fc92523218246ab4b5d65c17b0a2f841083ed"
+    },
+    {
+     "file": "glint-phoneUpright-stronger-level-bare.png",
+     "sha256": "d4e182299cd798a0b4533db77474ff06201e9d08989baf9bafadce58c761bca7"
+    },
+    {
+     "file": "glint-phoneUpright-stronger-down-glint.png",
+     "sha256": "816c21502275af8fa992333a3627c963db3937a097ddefe3b5d95a0294ba2eff"
+    },
+    {
+     "file": "glint-phoneUpright-stronger-down-bare.png",
+     "sha256": "c9a773f6b480ab26adae1b909cb28215470d70cf01a0abe62e4f9c9f95cce8ce"
+    }
+   ],
+   "file": "Dusk Knight - Quarrelmaster crank glint, its seat against the paint under it on the strips, both forms and both aims, upright phone - 2816x1772.jpg",
+   "width": 2816,
+   "height": 1772,
+   "bytes": 957496,
+   "sha256": "10a258e94cfa8bfa4ad2f20aadc8e635caaad36c8681f583b96ee6b61595bebc"
+  }
+ ]
+}

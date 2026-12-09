@@ -10,9 +10,13 @@
 //   src/app/world.ts   `door.enter(level, looks, ride)`: the ride's own state, or null at the press; at the
 //                      same level again (Retry, Restart) the door is entered again and waited for before the
 //                      ride's first step, where `globalThis.__retryLine` is not false (the probe measures both);
-//                      `tendDoor(state)`: the door's `tend`, each sheet it gives back sent and told `carded`
-//                      (and, the probe's own, each sending written into `globalThis.__sent` with its tick);
-//   src/app/game.ts    `paint`: `world.tendDoor(state)` where the world is shown, before `scene.draw`.
+//                      `tendDoor(state, atRest)`: the door's `tend`, each sheet it gives back sent and told
+//                      `carded` (and, the probe's own, each sending written into `globalThis.__sent` with its tick);
+//   src/app/game.ts    `paint`: `world.tendDoor(state, atRest)` where the world is shown, before `scene.draw`;
+//                      `atRest`, the page's word that the standing screen rests: a hand whose moment is at rest
+//                      (`core.ui().handMoment.name === 'rest'`: its input has opened), the Treasure show past
+//                      its reveal, a prompt at once. `globalThis.__restAlways = true` (the probe's `rest=always`)
+//                      says every standing screen rests, the way of before the ruling of Dec 8, 2:35 AM MT.
 //   src/world/index.ts `globalThis.__staged`: what stands, the stages' plan, `holdLeaving` (read by the probe).
 //
 //   env -u NODE_ENV node node_modules/vite/bin/vite.js build --config tests/world/sheets/dev/staged.vite.config.mjs --outDir /dev/shm/staged --emptyOutDir --logLevel error
@@ -64,9 +68,9 @@ const staged = {
         .then(() => { if (this.waiting === waits) this.entered = true; LOG('entered again', this.waiting === waits); return this.stands; });
     }
     LOG('begin', same, this.entered, ((${RIDE}) as { clock?: { tick: number }; fightsDone?: number[] } | null)?.clock?.tick ?? null, (((${RIDE}) as { fightsDone?: number[] } | null)?.fightsDone ?? []).length);`);
-      out = swap(file, out, '  begin(level: string): Promise<boolean> {', `  tendDoor(state: unknown): void {
+      out = swap(file, out, '  begin(level: string): Promise<boolean> {', `  tendDoor(state: unknown, atRest: boolean): void {
     if (this.level === null || !this.entered || this.toCard === null || this.door.tend === undefined) return;
-    const due = this.door.tend(this.level, state as never);
+    const due = this.door.tend(this.level, state as never, atRest);
     for (const sheet of due) {
       try { this.toCard(sheet); } catch { continue; }
       if (this.tells) { try { this.door.carded?.(sheet); } catch { /* the door's word says it never throws */ } }
@@ -81,7 +85,15 @@ const staged = {
     }
     if (file.endsWith('/src/app/game.ts')) {
       return { code: swap(file, code, '    if (shown) scene.draw(state, alpha);', `    (globalThis as unknown as { __ride?: () => unknown }).__ride ??= () => core.state();
-    if (shown) { (world as unknown as { tendDoor(state: unknown): void }).tendDoor(state); scene.draw(state, alpha); }`), map: null };
+    if (shown) {
+      // THE SCREEN AT REST (the page's word, the third thing of the door's \`tend\`): a hand whose moment is at
+      // rest (its input has opened), the Treasure show past its reveal, a prompt at once
+      const over = state.run.overlay as { kind: string; stage?: string } | null;
+      const moment = (core.ui() as { handMoment?: { name: string } | null }).handMoment;
+      const atRest = over !== null && (over.kind === 'hand' ? moment !== undefined && moment !== null && moment.name === 'rest' : over.kind === 'chest' ? over.stage !== 'reveal' : true);
+      (world as unknown as { tendDoor(state: unknown, atRest: boolean): void }).tendDoor(state, (globalThis as unknown as { __restAlways?: boolean }).__restAlways === true ? over !== null : atRest);
+      scene.draw(state, alpha);
+    }`), map: null };
     }
     return null;
   },

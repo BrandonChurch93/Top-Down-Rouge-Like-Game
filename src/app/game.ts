@@ -13,8 +13,9 @@ import { noInsets } from '../core/window';
 import { firstRideStart, levelId, optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
-import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, barDrag, barTo, compose, onBar } from '../ui/compose';
-import { HAND_STANDARD, LIVE_SCREENS } from '../ui/flow';
+import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, barDrag, barTo, compose, onBar, takesPress } from '../ui/compose';
+import { KEY_CAPS } from '../ui/cap-lines';
+import { HAND_STANDARD, LIVE_SCREENS, formMoment } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
@@ -47,6 +48,8 @@ import { PAD, PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
 import { LiftChoice } from './lift-choice';
 import { frameClock, onePicture } from './frame-clock';
+import { aheadFile, createHandAhead } from './hand-ahead';
+import { restNow } from './rest-word';
 import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
 import { underCatch } from './ride-fault';
@@ -72,7 +75,7 @@ import type { LevelUpPart, LevelUpShowLayers } from './level-up-show';
 import { crossFade } from '../ui/cross-fade';
 import { CHEST_SHOW_SEATS, chestShowLayers, chestShowPaint, chestShowShares, chestShowShown, coinPictures } from './chest-show-paint';
 import type { ChestShowLayers } from './chest-show-paint';
-import { HAND_DEPTHS } from '../ui/hand-moment';
+import { HAND_DEPTHS, RANK_WORDS } from '../ui/hand-moment';
 import type { RunUiFacts } from '../ui/run-moments';
 import type { StickCircle } from './stick-look';
 import { TapWatch } from './inputs/tap';
@@ -83,8 +86,8 @@ import { choicesOf } from './store';
 import { ridePictures, startPictures } from './ride-list';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
 import type { PressTaken, Tally } from '../ui/press-taken';
-import { cuedOf, failedPacks, tellSinceEnd, timeOf, WorldBoot } from './world';
-import type { NamesCued, TakesFlashing, TakesGuideArrows, TakesQuality, TakesSinceEnd, WorldReport } from './world';
+import { cuedOf, failedPacks, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
+import type { NamesCued, TakesFieldHalted, TakesFlashing, TakesGuideArrows, TakesQuality, TakesSinceEnd, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
 export interface AppGame extends Game {
@@ -116,6 +119,28 @@ export interface AppGame extends Game {
    * pictures (`world().holding`).
    */
   laid(): string | null;
+  /**
+   * The pieces of one part of the kit as they stand composed now, each with its place down the canvas and its
+   * strength (the panel's own frame of a results screen that rises: kit/addenda/043). A door for the checks
+   * (tests/app/way-back-check.mjs): it reads what is laid, lays nothing and changes nothing.
+   */
+  drawn(part: string): { y: number; alpha: number }[];
+  /**
+   * Every making of the hand's painting ahead since the page began (src/app/hand-ahead.ts), for a check of the
+   * built page: the rules' step it fell at, whether the ride's clock ran in its picture, whether the hand stood.
+   */
+  aheadLaid(): { step: number; clocked: boolean; hand: boolean }[];
+  /**
+   * The words of the screen as it stands composed now, text by text (those that are drawn at all). A door for the
+   * checks (tests/app/hand-worst-check.mjs: the tag a card shows): it reads what is laid and changes nothing.
+   */
+  shownTexts(): string[];
+  /**
+   * The key caps drawn on the controls of the screen laid, each by its control's id and the cap's part of the
+   * kit (src/ui/tail-plates.json `caps`: a key of the keyboard, a button of the controller). A door for the
+   * checks (tests/app/banish-panel-check.mjs): it changes nothing.
+   */
+  capsShown(): { on: string; part: string }[];
   /** The choices of the option Graphics quality, as the plan's settings table names them; and the option set (the scene is told at the next drawing). */
   graphicsQualities(): string[];
   setGraphicsQuality(word: string): void;
@@ -364,6 +389,27 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** True while the screen showing waits for its layout: the controls laid are the screen before's. */
   let stale = false;
   /**
+   * A RESULTS SCREEN THAT STOOD RISING WHEN THE PAGE BEGAN TO WAIT IS LAID AT REST (O1928, the prober's side
+   * finding: "a press made while Defeat still rises freezes the half-risen panel for the way back"; the lead's
+   * ruling of Dec 6, 2026, 5:42 PM MT: "Defeat stands WHOLE over ONE picture of its field of the size of the
+   * canvas from the press until the menu is laid ... Victory goes the same way"; his order of Dec 8, 2:30 AM MT).
+   * A press is taken from the screen's first picture (kit/addenda/043, rule 7), and while the page waits it
+   * composes no more (`stale`): the shares of the last composing stood. `risen`: the screen composed last is a
+   * results screen whose rise was not whole; it lays the same screen with no rise (the binder's rest, rule 4:
+   * "no fact, the screen at rest"). Called at the first picture on which the page waits, once.
+   * `wholeFor`: the run whose results screen was laid at rest so: laid again (a land that did not load, the
+   * way back from its view), it stands at rest and never goes back ("never back and never past rest", rule 10).
+   * PICK (the ruling names the way back to the menu; the same freeze stands at every wait under a rising
+   * results screen, as while the land of a Retry or a Next is asked for): every wait lays it at rest. To undo:
+   * ask `core.state() === null` where `risen` is called.
+   */
+  /** The run's facts with no rise: the results screen's rest (src/ui/binders/results.ts `resultsRiseOf`: no word, the screen at rest). */
+  const atRest = <T extends object>(facts: T): T => ({ ...facts, resultsRise: null });
+  /** What the key of a results screen laid at rest ends in: the key of no screen's composing. */
+  const AT_REST = ' at rest';
+  let risen: (() => void) | null = null;
+  let wholeFor: unknown = null;
+  /**
    * THE CALM FRAME'S FADE (game-plan/GAME-PLAN-settings.md l.98; kit/addenda/030, rule 10; `Core.fading`): the
    * calm open-chest frame as it was composed for this window, kept while its fade is drawn. The screen composed
    * during the fade is the decision it fades into; the picture shown is the two as one (src/ui/cross-fade.ts).
@@ -472,6 +518,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   /** Every bar of every family and Text size, asked for; true when they are held, false where one did not come (asked again at the next asking). */
   const everyBar = (): Promise<boolean> => holdAllBars().then(() => true, () => false);
+  /**
+   * EVERY OTHER BAR IS ASKED FOR A PICTURE AFTER THE FIRST SCREEN (the lead's order of Dec 8, 2026, 3:31 AM MT:
+   * "of the layouts of the top bars 24 were asked for before the Title stood ... A player pays it before the
+   * Title"; his ruling of Dec 6, 2026, 12:48 AM MT, (3): one window needs its own). They were asked for in the
+   * task that laid the first screen, before that screen's picture was painted, beside the kit's rest. Now the
+   * first screen's laying owes them and the next picture the page paints asks: the Title is on the glass first.
+   * A ride's press asks for them itself and waits (`asksLand`), as before.
+   * PICK (the ruling says they come behind the first screen and names no moment): the picture after the one
+   * that laid it. To undo: ask in `kitHolds` again, where `barsOwed` is set.
+   */
+  let barsOwed = false;
   if (driven) { const bars = everyBar(); pending.add(bars); void bars.finally(() => pending.delete(bars)); }
   if (driven) Object.defineProperty(globalThis, '__composed', { configurable: true, get: () => composed }); // A door of the driven page alone (a still's, a check's): what is laid, read by tests/ui/words-middle-page-check.mjs.
   /** The single pictures of the ride on hand (src/app/ride-list.ts), made where it begins: the pool is fixed at Ride. */
@@ -536,7 +593,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       world.warm(firstRideStart(core.data).level);
       void kit.rest?.();
       world.common();
-      void everyBar();
+      barsOwed = true;
       firstUp();
     }
     return true;
@@ -649,7 +706,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     keptFor = null;
     void forms.hold(core.layout().family, core.store.textSizePct(), true);
     formsOwed = forms.state(core.layout().family, core.store.textSizePct()) !== 'held';
-    const entered = world.begin(core.state()!.meta.start.level);
+    // The ride's own state goes to the world's door with its level (the stages of a level, src/app/world.ts `begin`).
+    const entered = world.begin(core.state()!.meta.start.level, core.state());
     pending.add(entered);
     void entered.finally(() => pending.delete(entered));
   };
@@ -788,8 +846,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     composed = next;
   }
 
-  /** Compose the screen that stands, when its layout is loaded; ask for the layout when it is not. */
+  /** The screen that stands is laid (`layScreen`); where the page waits under a results screen that was rising, that screen is laid at rest, once (`risen`). */
   function refresh(): void {
+    if (wholeFor !== null && core.state() !== wholeFor) wholeFor = null;
+    layScreen();
+    if (stale && risen !== null && !core.halted()) { const rest = risen; risen = null; rest(); }
+  }
+
+  /** Compose the screen that stands, when its layout is loaded; ask for the layout when it is not. */
+  function layScreen(): void {
     // The land has answered (the ride begins, or the view of a land that did not load stands): the mark is over.
     if (taken !== null && !core.asking()) taken = null;
     if (core.halted()) { layPlate(); return; }
@@ -861,7 +926,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const fades = fade !== null && calmFrame !== null && calmFrame.key === calmKey;
     const screen = fades ? fade.screen : real;
     const moment = screen.moment ?? screen.id;
-    const source = plated ? PLATE_FORM : { id: screen.id, moment };
+    // A live ride's moment is laid from the build's own file where the flow says so (src/ui/flow.ts `formMoment`:
+    // the Banish prompt's, which holds the caps of its two buttons); a screen opened with its fixed state from the planning's.
+    const source = plated ? PLATE_FORM : { id: screen.id, moment: core.fixed() ? moment : formMoment(screen.id, moment, lay.family, pct) };
     if (!hasLayout(source.id, source.moment, lay.family, pct)) throw new Error(`The screen "${source.id}/${source.moment}" has no layout for ${lay.family} at ${pct}%.`);
     // Asked for where it is not held, once, and again only by its clock where it did not come (src/app/forms.ts).
     const file = forms.get(source.id, source.moment, lay.family, pct);
@@ -887,7 +954,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Whether the widths' table was owed before this screen's binder was called: an asking that stands already
     // is the composer's (below), or another screen's, and is not this binder's.
     const owedBefore = widthsOwed() !== null;
-    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, fades ? fade.ui : core.ui(), !core.fixed(), sibling, core.view(), core.flashing());
+    // The caps of the Banish prompt's buttons are said by the device and the ring as they stand at this laying.
+    tellPromptCaps();
+    // The results screen of a run that was laid at rest in a wait stands at rest (`wholeFor`); the screen a calm
+    // frame fades into is laid from the facts the core gives for it (`fades`).
+    const told = fades ? fade.ui : core.ui();
+    const facts = state !== null && state === wholeFor ? atRest(told) : told;
+    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, facts, !core.fixed(), sibling, core.view(), core.flashing());
     // The Title's painting and its rider (R132; src/app/title-art.ts): laid where the kit's register holds their
     // rows, on the five screens whose files hold their placeholders, outside a ride alone (the kit holds no
     // painting inside one, and over a ride the placeholder is left out as before, src/ui/compose.ts `overScene`);
@@ -977,6 +1050,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (framed && !fades) calmFrame = { key: calmKey, composed: next };
     laidAs = scrollOf;
     laidNow = { laid, family: lay.family };
+    // A results screen composed with its rise not whole: how it is laid at rest if the page comes to wait under it (`risen`).
+    risen = null;
+    if (!plated && !core.fixed() && state !== null && ((facts as RunUiFacts).resultsRise ?? null) !== null) {
+      const [resting, view, flashing, review, over] = [atRest(facts), core.view(), core.flashing(), core.review, core.state() !== null];
+      risen = () => {
+        let rest = bound(screen.id, whole, state, resting, true, sibling, view, flashing);
+        if (review !== null) rest = review.lay(rest, screen, sibling);
+        composed = compose(rest, lay, { overScene: over, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+        // The key of no screen: the screen that comes is composed as any other.
+        composedKey = `${key}${AT_REST}`;
+        laidNow = { laid: rest, family: lay.family };
+        wholeFor = state;
+      };
+    }
     // The mark of a press on this screen (src/ui/press-taken.ts `MARKED`: the Title's RIDE) is asked for ahead
     // while the rest comes: the first press of a new player finds its bar and its held-down state come.
     if (early() && !plated) {
@@ -1037,8 +1124,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
   }
 
+  /** The standing screen was laid at its full strength in the picture painted before this one (src/app/rest-word.ts `restNow`). */
+  let wholeBefore = false;
   function paint(alpha: number): void {
     if (!stage) return;
+    if (barsOwed) { barsOwed = false; void everyBar(); }
     if (core.halted()) { paintPlate(); return; }
     // The window the core laid after its rest (a turn inside a ride): the stage and the scene take its size before anything is drawn in it.
     if (fittedFor !== null && fittedFor !== core.layout()) fit();
@@ -1057,9 +1147,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The steps since the run's end, for the knight's fall (the lead's ruling of Dec 6, 2026, 7:39 AM MT;
     // src/app/core.ts `sinceEnd`): told before each drawing; null while the run lives or none stands.
     tellSinceEnd(scene as TakesSinceEnd, core.sinceEnd());
+    // The lost-controller prompt over live play halts the field (O1734, the sixth screen; src/app/world.ts
+    // `tellFieldHalted`): told before each drawing, so no run begun anew keeps a word of the last.
+    tellFieldHalted(scene as TakesFieldHalted, core.state(), core.ui());
     // (After a lost card's return the world waits for the land's sheets to be loaded again: `world.returning`.)
     const shown = state !== null && !world.entering() && !world.returning();
     scene.root.visible = shown;
+    // ONCE A PICTURE OF A RIDE, after its steps and before the scene is drawn: the world's door is tended with
+    // the page's word that the standing screen rests (src/app/rest-word.ts; src/app/world.ts `tend`: the sheets
+    // it gives back go to the card in this picture). A picture the field is not shown in rests nothing.
+    const rest = shown ? restNow(state, { ui: core.ui() }, wholeBefore) : null;
+    wholeBefore = rest !== null && rest.whole;
+    if (rest !== null) world.tend(state!, rest.atRest);
     if (shown) scene.draw(state, alpha);
     showScreen();
   }
@@ -1112,36 +1211,43 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * land's first picture, which the plan's line leaves out)"; game-plan/BALANCE-feel.md l.412, a stall is a
    * frame's whole length). In a ride that is on, the hand's file as carried (its standard moment, bound to no
    * hand: the words of every hand, the titles, the tools, the keys, and its fading grounds) is laid ahead by
-   * the painter and drawn once (src/ui/paint.ts `ScreenPainter.ahead`), at the first picture drawn after the
-   * file has come and the window has stood for a picture; again when the window, the Text size or the face
-   * changes; and let go when no ride is on. What a hand's own cards say is made when the hand opens, as before.
+   * the painter and drawn once (src/ui/paint.ts `ScreenPainter.ahead`), at the picture the rule names
+   * (src/app/hand-ahead.ts: after the file has come and the window has stood for a picture; again when the
+   * window, the Text size or the face changes); and let go when no ride is on. What a hand's own cards say is made when the hand opens, as before.
    * PICKS (the plan names no moment for it but the row's "the land's first picture"): (1) the standard moment's
    * file stands for every moment of the hand (they share the words kept); (2) a window that is being dragged
    * makes nothing ahead until it has stood for one picture; (3) a screen opened with a fixed state (a door of
    * the review) and a ride that has ended make nothing ahead.
    */
-  let aheadFor: readonly [unknown, number, string] | null = null;
-  let aheadSaw: unknown = null;
+  const aheadRule = createHandAhead();
+  /** Every making, for the door of the same name. */
+  const aheadLaid: { step: number; clocked: boolean; hand: boolean }[] = [];
+  /**
+   * This picture took a frame from the ride's clock: the rules are stepped in it (said by the loop at each
+   * picture, by its `step` or its `idle`). A driven page has no clock: its steps are made by `advance`, between
+   * its pictures, and none of its pictures makes one; there this stays false.
+   */
+  let clocked = false;
   function handAhead(): void {
     const state = core.state();
-    if (state === null || state.run.end !== null || core.fixed()) {
-      if (aheadFor !== null) { aheadFor = null; painter.ahead(null); }
-      aheadSaw = null;
-      return;
-    }
     const lay = core.layout();
     const pct = textPct();
-    const face = kit.face();
-    if (aheadFor !== null && aheadFor[0] === lay && aheadFor[1] === pct && aheadFor[2] === face) return;
-    if (aheadSaw !== lay) { aheadSaw = lay; return; }
+    // What the picture about to be shown is, told to the rule (src/app/hand-ahead.ts): it says what is done.
+    const told = { ride: state !== null && state.run.end === null && !core.fixed(), lay, pct, face: kit.face(), clocked, hand: core.screen().id === HAND_SCREEN };
+    const deed = aheadRule.next(told);
+    if (deed === 'drop') { painter.ahead(null); return; }
+    if (deed !== 'make') return;
     if (!hasLayout(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, pct)) return;
     // Asked for where it is not held (src/app/forms.ts): made ahead at the picture after it has come.
     const file = forms.get(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, pct);
     if (file === null) return;
-    const ahead = compose(file, lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
+    // Without its sample numbers (src/app/hand-ahead.ts `aheadFile`): a word that hangs on a number is made when the hand opens, with the hand's own;
+    // a control's own word and a card's rank words stay.
+    const ahead = compose(aheadFile(file, (el) => takesPress(el) || RANK_WORDS.test(el.name)), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
     // The widths' table was asked for and has not come: the words would be laid as they are not at the hand. Again at the next picture.
     if (widthsOwed() !== null) return;
-    aheadFor = [lay, pct, face];
+    aheadRule.made(told);
+    aheadLaid.push({ step: state!.clock.tick, clocked: told.clocked, hand: told.hand });
     painter.ahead(ahead, () => stage!.renderer.render(root));
   }
 
@@ -1378,6 +1484,27 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
     }
     core.handFocus(on === undefined ? null : { id: on.id, name: on.name });
+  }
+
+  /**
+   * THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS, said to the core at each laying of a screen (`Core.promptCaps`;
+   * the lead's ruling of Dec 6, 2026, 10:23 PM MT: "CANCEL the cap of Back always, BANISH the cap of the confirm
+   * key only in focus"; "by the finger no cap is drawn"). The keys and a controller, while they were the last
+   * device: their own caps, and the control the ring stands on (as the ring is drawn: `focus.peek`). A finger:
+   * none.
+   * PICK (game-plan/SCREENS-run.md l.1050: "Mouse click, touch tap, keyboard (`Enter`/`Space` on focused
+   * button), or controller `A` confirms"; the ruling names the keys, the controller and the finger, and not the
+   * mouse): under a mouse the keyboard's cap of Back stands on CANCEL, since Esc acts there whatever leads, and
+   * no cap of the confirm, since a mouse has no ring for Enter to act on. Easiest to undo: null on that line.
+   * PICK (no line says what a page shows that has heard no device at all: a page driven by its doors, a still):
+   * a window of touch as under a finger, any other as under a mouse.
+   */
+  function tellPromptCaps(): void {
+    const open = core.state()?.run.overlay ?? null;
+    if (open === null || open.kind !== 'hand' || open.banishAsk === null) { core.promptCaps(null); return; }
+    if (lastDevice !== 'pointer') { core.promptCaps({ by: lastDevice, on: composed === null ? null : focus.peek(core.screen(), controlsNow()) }); return; }
+    const finger = fingerLast || (mouse.at === null && core.window().touch);
+    core.promptCaps(finger ? null : { by: 'keys', on: null });
   }
 
   function stepOnce(): void {
@@ -1700,12 +1827,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The frame runs under a catch (O1168; src/app/ride-fault.ts): a throw in a ride is told in the console, the
     // page is halted, and this loop is not asked again: "the loop stops for good" (the lead, Dec 4, 2026, 9:11 PM MT).
     const ran = underCatch({ riding, tell: (fault) => { console.error(fault); }, halt: rideStopped }, () => {
-      if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !formsOwed && !core.holding(), {
+      // A level that stands and is brought to its ride (Retry, Restart; a land asked for at the press) takes no
+      // step until the door has answered and one picture more has passed (src/app/world.ts `renewing`,
+      // `pictured`): the picture after it is the clock's first, and the field stays drawn meanwhile.
+      if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !world.renewing() && !formsOwed && !core.holding(), {
         // The controller is read once per step; the accumulator says how many steps this picture runs.
         // (The finger's rest on the open hand is told by the clock before the steps: `core.handRested`.)
-        step: (frameS) => { steerAll(); tellHandFocus(); tellRest(t); return core.frame(frameS); },
-        idle: pollPad,
-        paint,
+        step: (frameS) => { clocked = true; steerAll(); tellHandFocus(); tellRest(t); return core.frame(frameS); },
+        idle: () => { clocked = false; pollPad(); },
+        // A picture has passed: where the door's answer to a level brought to its ride has come, its hold ends with this one.
+        paint: (alpha) => { paint(alpha); world.pictured(); },
         wait: () => { if (stage) finish(stage); },
       });
     });
@@ -1881,6 +2012,21 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     handed: () => kit.handed?.() ?? null,
     kitParts: () => ({ twoParts, whole: kit.whole?.() ?? true, ...(kit.tally?.() ?? { asked: 0, come: 0 }), first: firstLaid, faced: kit.faced?.() ?? true }),
     laid: () => (composed === null ? null : laidAs),
+    aheadLaid: () => aheadLaid.map((made) => ({ ...made })),
+    shownTexts: () => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'text' && item.alpha > 0 ? [item.text] : []))),
+    drawn: (part) => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'rect' && item.piece?.part === part ? [{ y: item.rect.y, alpha: item.alpha }] : []))),
+    capsShown() {
+      refresh();
+      if (composed === null) return [];
+      const list = controlsNow();
+      return composed.items.flatMap((item) => {
+        if (item.kind === 'text' || item.piece === undefined || item.alpha <= 0 || !KEY_CAPS.some((cap) => item.piece!.part.startsWith(cap))) return [];
+        const [x, y] = [item.rect.x + item.rect.width / 2, item.rect.y + item.rect.height / 2];
+        // The inner control wins where two lie over each other, as under a press (`controlAt`).
+        const on = [...list].reverse().find((c) => !c.unseen && x >= c.drawn.x && y >= c.drawn.y && x < c.drawn.x + c.drawn.width && y < c.drawn.y + c.drawn.height);
+        return on === undefined ? [] : [{ on: on.id, part: item.piece.part }];
+      });
+    },
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
     stick: () => ({ reachPx: stick.reach(), middle: stick.middle(), steer: stick.steer(), drawn: stickShown }),
