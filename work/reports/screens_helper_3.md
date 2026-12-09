@@ -2,6 +2,40 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 9, 2026, 3:12 PM MT: THE LIGHT BEHIND THE NEW WEAPON, AND THE PICTURE THE SIDEWAYS PHONE DID NOT DRAW (look sample line evolve_fuse_choice.147, piece 4; the lead's order of 2:26 PM; local over 656ebafb2, main 988badfcc)
+
+WHAT WAS OWED FROM THE ENTRY OF 2:20 PM
+- THE WHOLE RUN OF 656ebafb2 (piece 3; that entry was committed before it): MEASURED alone, niced, 2:20:46 to 2:48:40 PM: plan-values 0, tsc 0, build 0, skips 0; my own 14 files, 202 passed; tests/ui + tests/app in ONE run, 404 files: 403 passed, 0 failed, 1 skipped (5,103 tests passed, 5 expected fail, 6 skipped, 1 todo); tests/tools 35 files, 692 passed. TAKEN by the lead at 2:55 PM for round B, first group; his YES to P5 (the 14 rows across at Text 150 on the sideways phone stay listed OFF, no code).
+
+WHAT THE PIECE HOLDS (two things, each with its failing test first)
+1. THE LIGHT (line 147; before: "the picture's glow only"). New `src/ui/change-light.ts`: `lightBehind(picture, holderBox)` makes a holder about the middle of a picture's box with a glow (one `radial-gradient`) and twelve thin rays (boxes with a `linear-gradient`, turned by `rotate`); `layLights(holder)` lays one just before every picture on show. The binder of the choice (`src/ui/binders/evolve_fuse_choice.ts`) calls it once a card, after the card is bound, so a cue it took off gets none. RED be114ae84 (3 of 4 clauses failed), CURE 96ed976f0. A WORKING LOOK UNDER THE GUARD, NOT APPROVED, not called finished.
+2. THE SIDEWAYS PHONE'S CARD DREW A BARE PLATE WHERE THE NEW WEAPON'S PICTURE BELONGS. Found on my own still of the light: a light and no picture. The files of that shape cut the planning's picture to a small box by a `crop` counted in that picture's pixels; the site holds what is made as a file of its own, and the composer leaves such a place the plate (src/ui/compose.ts, "NOT BUILT: a `crop` of an item's picture (two places of the committed layouts)"; both places are this screen's `what it uses cut-out n`, MEASURED by a walk of every carried file). A player on the sideways phone met it at every choice of a change. RED df2c248a1 ("phoneSideways choice_two_changes: pictures drawn of 2 on show: expected +0 to be 2"), CURE 6d2c40528: the binder takes the cut off the picture it names, so the item's own file is drawn whole in the same box. Nothing of compose.ts is touched.
+
+PICKS (rule 24, each with its reason; 1 to 4 are written in the head of src/ui/change-light.ts too)
+- P1 BY CODE, not a cut of the approved picture's light. Reason: in that picture (references/drafts/round-6/clean/Rouge lite Game - Round 6 UI84-3_m1 - Clean - 852x1846.webp) the light lies under the lance and cannot be cut free of it; the game's 22 pictures of what a change makes differ in shape; a light by code fits each picture's own box in every shape and at every size of the text, and the composer already draws both fills.
+- P2 ITS MIDDLE IS THE MIDDLE OF THE PICTURE'S BOX. Reason: in the approved picture it stands behind the lance's head; the game's pictures have no head in one place, so the one place true of all 22 is the middle.
+- P3 NO RAY LEAVES THE ROOM THE FILE GIVES THE PICTURE (the holder's box less the margin the picture keeps from its nearest side). Reason: no ray may cross the card's frame or its words' rows at any shape or text size; held by a clause over every carried file.
+- P4 IT DOES NOT MOVE. Reason: the moment is a choice the rider reads and the approved picture is a still; Reduce Motion has nothing to stop.
+- P5 THE COLOURS AND THE STRENGTH: pale #fdf5b4 at the middle, amber #db922d / #eda634 about it (the first two MEASURED on the approved picture, a mean of 3 by 3 px), the glow as wide as the shorter side of the picture's box, twelve rays of unlike reach (0.36 to 0.6 of that side), unlike on the two sides of the middle. Tuned once by eye on my stills against the approved picture: the first look (nine rays and a fainter glow) could hardly be seen on the card's dark face.
+- P6 (plan: game-plan/SCREENS-run.md, Screen 21, read with LR495: each card shows what the change makes) THE CUT IS TAKEN OFF IN THE BINDER, not built in the composer. Reason: the binder is mine and already names the picture; the item's own file whole in the 48 by 48 box is what every other window's card draws; a crop of an item's file in the composer would need the planning's picture's size, which the site does not hold.
+- P7 the light on the sideways phone's small picture is the same light at the box's size (a small star behind a small picture), not left off. Reason: one rule for every card; it is seen on the sheet.
+
+MEASURED
+- tests/ui/binders/change-light.test.ts (new, 5 clauses) and tests/ui/binders/evolve_fuse_choice.test.ts: 10 passed. The 12 test files of tests/ui and tests/app that name the screen: 12 files, 140 passed. tsc 0 (read before the commit, not beside a browser).
+- STATED (a probe, deleted): with the cut off, no word of the screen moves in any of the four windows at Text 100 in any of its three moments (the composed texts compared item by item against the same bound file with a cut put back).
+- THE SHEET (/tmp, mailed, in no sha; 1.6 MB): four windows, before and after, made by a script that proves each pair differs (wide 33,423 px, iPad 35,213, upright phone 61,993, sideways phone 14,661). SAID PLAINLY: the page has no door to a ride that stands at this choice (its fixed looks are the files unbound, and a plain hand's ride died at tick 1,915 with three weapons at rank 1), so the "after" stills show the file's sample cards with the cut off and the light laid by the same call through a scratch door in src/ui/bound.ts that is in no commit. What a real ride composes is held by the test's clauses 3 and 4 (the four windows, a chest a real loop opens at its choice), not by a still. On the sample cards the mount cues still show; the live card takes them off (STAND-IN ui.mount-cue, as before).
+- The page's words check was not run anew for this screen: its looks are the files unbound, which this piece does not change (NOT MEASURED, by that reason).
+
+NOT DONE
+- evolve_fuse_choice.145 and banish_confirm.78 (the kit's divider with its star): they wait on the landing of G2's src/ui/pointed-rule.ts (handed in to the lead as 016e15ad at 3:08 PM, not on main at 3:03 PM). By the keeper's word of 2:32 PM (one helper, not two) I write no second helper and do not build on his branch; the call is one line in each of my two binders the hour it is on main, red first.
+- evolve_fuse_choice.146 (the plain rule with no star) and banish_confirm.79 (panel.frame): wait on KIT 121.
+- boss_bar.132, .133: not met on level 1 (the entry of 2:01 PM, tests/ui/sample-level1.test.ts).
+- A still of the choice from a real ride.
+
+ROWS OF THE KEEPER'S LIST READ AT REV 219 (my picks, by rule 24)
+- O1333 (the first level-up frame is long): MY PICK: the measure of the parts (the entry of Dec 5, 3:59 AM) answers the order; the cure it points to is row O1403, Phase 3; nothing more of it is in my piece. The keeper closes rows, not I.
+- O2008, its second half (the edge markers do not clear the row of status marks): BUILT AND HELD on main 988badfc by tests/ui/status-row-bar.test.ts, "a marker of the border that would lie over the room of five goes under it, marks or none" (the room of five is a pinned element of the bar's own file once bound, which `clearOfHud` reads as any part of the top). Named to the keeper.
+
 ## Dec 9, 2026, 2:20 PM MT: THE MAIN MENU'S BUTTON OF TWO LINES STANDS IN THE MIDDLE (row O2130, piece 3; the lead's order of 11:14 AM; local over f9682af4d, main 988badfcc)
 
 WHAT WAS OWED FROM THE ENTRY OF 12:56 PM
