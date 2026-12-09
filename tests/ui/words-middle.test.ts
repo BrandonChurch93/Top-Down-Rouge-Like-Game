@@ -127,6 +127,24 @@ describe('the verdict of a word on its container', () => {
     expect(judge(look(things), register, edges, faces).rows.map((r: Row) => [r.judged, r.off, r.down])).toEqual([[true, false, 0]]);
   }, LIMIT_MS);
 
+  // ONE READING OF A WORD'S CAPITALS, ALONE OR IN ITS BLOCK (row O2130, the third piece): two words of one line each on a plate are judged together, and the first one's
+  // body began where its ink began, with the stem, the flag or the edge of its treatment over its capitals, where the same word judged alone begins no higher than a
+  // capital of its size and weight (the clause above). MEASURED on the built page, sideways phone, the Main Menu at Text 150: "LEVEL SELECT" over its line on the pale
+  // button, the capitals' top read on row 545 alone and on row 544 in its block, the block 2.2 px over the middle by the one reading and 1.7 by the other.
+  it('a stem or a flag over the capitals of the first of two words judged together is not counted either: the body of the block begins no higher than a capital of that word stands over its line', () => {
+    const capitals = Math.round(faces['700']!.caps * SIZE) + 1;
+    const [stem, gap] = [OFF * 3, 4];
+    const head = MIDDLE - (capitals + gap + capitals) / 2;
+    // The block's body about the middle, and a stem over the first word's capitals.
+    const things = [piece(PLATE, BOX), word('Abl', head - stem, head + capitals), word('DEF', head + capitals + gap, head + capitals + gap + capitals)];
+    const together = (rows: Row[]): [boolean, boolean, number][] => rows.filter((r) => r.block).map((r) => [r.judged, r.off, r.down]);
+    expect(together(judge(look(things), register, edges).rows)).toEqual([[true, true, -stem / 2]]);
+    expect(together(judge(look(things), register, edges, faces).rows)).toEqual([[true, false, 0]]);
+    // The same word alone on the plate, its capitals where they stood in the block: read from the same row.
+    const alone = judge(look([piece(PLATE, BOX), word('Abl', head - stem, head + capitals)]), register, edges, faces).rows.map((r: Row) => r.down);
+    expect(alone).toEqual([head + capitals / 2 - MIDDLE]);
+  }, LIMIT_MS);
+
   it('a word over a plate of the kit on its container stands on a panel of several rows: it is not judged, where over a picture it is', () => {
     const tall = { ...BOX, height: BOX.height * 3 };
     const under = { x: 200, y: BOX.y + BOX.height * 2, width: 200, height: BOX.height / 2 };
