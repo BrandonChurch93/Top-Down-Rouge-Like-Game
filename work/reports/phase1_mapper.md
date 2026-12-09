@@ -1,5 +1,19 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 12:04 PM MT, Dec 9: OWED rev 215 handed in
+
+- REV 215: `0700f8f6e5229f75928ee6c96048a1940178f39e` on `agent/phase2-map`, one commit over rev 214 (`513f2cbc`), `work/OWED.md` alone; written 11:54 AM MT, pushed 12:02 PM MT, handed in to the lead by mail at 12:02 PM MT (each a clock read). `src/data/MANIFEST.json` not moved; no ride stored, none moved.
+- SCOPE: three mails, ending at the lead's k185 of 11:27 AM MT: the lead's k184 of 11:14 AM MT (his things 360 to 381), the rider and field's builder's of 11:20 AM MT, the lead's k185 (his things 382 to 389). Each is kept as a file.
+- NOT IN IT, kept as files for rev 216, NOT DONE: the scene's builder's mail of 11:56 AM MT and his table of 32 rows (it came while the page was being made); in it O2323 said done and O922 said built, each to be read before any closing.
+- MEASURED on the page: 1204 open of 2340 ids; the lead 467, nothing 367, another owner 184, Brandon 80, not owed 75, UNKNOWN 29, the data 2. 11 new (O2330 to O2340), 15 moved, 1 closed (O2317, on the lead's word, his thing 377; its figures are its builder's, STATED, held by no test). The mark of the first ten minutes stands on 46 open rows, unchanged.
+- NEW: under the lead O2330 (his forecast owed to Brandon), O2332 (the scene's five pieces of a cue left, not ruled), O2335 (the effects' painter's row of `ASSETS.md`, e3e15465 taken); on nothing O2331 (scene), O2333 (enemies), O2334 (sheets, order D), O2336 (bodies), O2337 (second screens' helper), O2338 (capture), O2339 and O2340 (weapons).
+- MOVED: to the lead, the sha taken: O2328, O2261, O2303, O2262, O2325, O2311, O2288, O2314, O2329; to the lead, the sha checked and held for the rules' round: O2306, O2095, O2308, O2321; to nothing: O2312; to another owner: O2326 (it waits on the sheets' builder's order D).
+- PICKS, each on its row of `work/OWED.md`: O2326 its wait; O2332 a row, under the lead; O2331 one row for two things; O2337 and O2340 rows of their own; O2329 my reading that its matter is 748e4bd8; O2288 the round of the taking; O2308 b4ff5218 and e3536029 laid as one cure; no mark of the first ten minutes on a new row.
+- COULD NOT PLACE: the clause of the contract's builder's that lands with the enemies' builder's 432fa6b3 (on no row); `agent/world-effects-looks` at 3db70819 at the reading of 11:31 AM MT, named by no mail I hold; 3dc2593c read on `agent/screens-3-rows` at 11:00 AM MT, whether it lies under the taken 230a272b UNKNOWN (not in my clone). Nothing is laid on any of the three.
+- MEASURED on 0700f8f6, niced, alone on this machine, 12:02 PM MT: `npm run parts -- --check` PASS; `npx vitest run tests/tools/parts`: 7 files, 54 passed, 0 failed, 0 skipped. The whole `npm test`, `tsc` and the build: NOT RUN.
+- MAILS: one to the lead (the hand-in, 10 lines); thirteen low mails, once each, at most 10 lines: to the scene's, enemies', sheets', bodies', capture's and weapons' builders and the second screens' helper their rows newly on nothing; to the contract's, boss's and rider and field's builders, the marks' and effects' painters and the third screens' helper their rows that went under the lead.
+- Free disk, MEASURED by `df` at 12:04 PM MT: 1,264 MB (three copies of my store outside the trees were gzipped). No new tree.
+
 ## 11:43 AM MT, Dec 9: OWED rev 215 in the making (a note)
 
 - NOT DONE, not pushed, not handed in: rev 215 of `work/OWED.md`, one commit over rev 214 (`513f2cbc`). Its scope: three mails, the lead's k184 of 11:14 AM MT (his things 360 to 381), the rider and field's builder's of 11:20 AM MT, the lead's k185 of 11:27 AM MT (his things 382 to 389).
