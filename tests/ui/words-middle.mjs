@@ -223,21 +223,21 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       // A picture over or under the word on the same container (a lock under a number, a seal over a name): the two share it.
       // Under a shade, only what is drawn before the shade: what is drawn after lies on the shade.
       const upto = Math.min(...ws.map(([, , shaded]) => (shaded >= 0 ? shaded : items.length)));
-      // THE LINES TOGETHER UNDER OR OVER A PICTURE, ON A FRAME THE KIT NAMES A PLATE (row O2142: a padlock over the two lines of a locked mount's row): the picture
-      // leaves its room to the lines as it does to one word (ruling (C)), and the lines taken together are read in that room. On every other plate the lines
-      // together are read on the whole face, as before.
-      const stack = block && !named(c) ? [] : picturesOver(j, upto, x0, x1, y0, y1, cr);
+      // THE LINES TOGETHER UNDER OR OVER A PICTURE, ON A PLATE (row O2142: a padlock over the two lines of a locked mount's row; row O2278: on every plate, a true
+      // plate of the kit as a frame the kit names one): the picture leaves its room to the lines as it does to one word (ruling (C)), and the lines taken
+      // together are read in that room.
+      const stack = block && kd !== 'plate' ? [] : picturesOver(j, upto, x0, x1, y0, y1, cr);
       const overs = stack.map((p) => `${partOf(p)} ${[p.rect.x, p.rect.y, p.rect.width, p.rect.height].join(' ')}`);
       const stacked = stack.length > 0;
       // A plate of the kit beside the word on the container (a banner's lines over its button) makes it a panel of several rows, not a word and a picture.
-      // THE LINES OF A FRAME THE KIT NAMES A PLATE THAT HOLDS A PLATE OF THE KIT TOO (row O2142: the row of an achievement, its title and text over its bar; the row of
+      // THE LINES OF A PLATE THAT HOLDS A PLATE OF THE KIT TOO (row O2278: every plate, a true plate of the kit as a frame the kit names one; row O2142: the row of an achievement, its title and text over its bar; the row of
       // a key, its label over two buttons): such a row is a panel of several things and is laid as one; its lines taken together are not all it carries, and they
       // are set aside and counted as a word over a plate is. A row that carries lines and pictures alone (a name over its pips and price) is judged together.
       // Nor is a line of such a row judged across for itself: it stands in a column of the panel (the reward's name under its picture at the right of the row).
       // ONE LINE OF SUCH A ROW with a plate of the kit clear over or under it and clear of its columns (the label of a key at the left over its button at the
       // right, at a larger Text size) is of a panel too. Beside a plate on its own rows (a label beside its slider) it is the one line of the row, judged on the
       // face; over a plate that crosses its columns (a label over its slider) it is read by the paint in the room the plate leaves, as before.
-      const held = named(c) ? items.slice(j + 1, upto).filter((p) => p.kind !== 'text' && (p.alpha ?? 1) > 0 && kindOf(p) === 'plate' && holds(cr, p.rect.x + p.rect.width / HALF, p.rect.y + p.rect.height / HALF)
+      const held = kd === 'plate' ? items.slice(j + 1, upto).filter((p) => p.kind !== 'text' && (p.alpha ?? 1) > 0 && kindOf(p) === 'plate' && holds(cr, p.rect.x + p.rect.width / HALF, p.rect.y + p.rect.height / HALF)
         && (lines > 1 || ((p.rect.y >= y1 || p.rect.y + p.rect.height <= y0) && (p.rect.x >= x1 || p.rect.x + p.rect.width <= x0)))) : [];
       const panel = stack.some((p) => kindOf(p) === 'plate') || held.length > 0;
       let [T, B] = airDown(ws, y0, y1);
