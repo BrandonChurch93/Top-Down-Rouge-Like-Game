@@ -17841,6 +17841,12 @@
     "supportsLine": 645,
     "where": "pipeline/minute-pattern.where.tsv"
   },
+  "oneBarBosses": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "headingLine": 88,
+    "how": "the one bullet \"- <Kind> bosses (the <name>) share one bar ...\" under the heading \"What the HUD shows\"; the names are the ones in its round brackets; each held equal to the name of one boss card of the data, with that card's land",
+    "line": 98
+  },
   "picks": {
     "file": "pipeline/picks.where.tsv",
     "how": "a word laid by an order, with its source beside it and marked PICK, by its row of pipeline/picks.where.tsv; no line of the plan gives it; the words of the plan it completes are found on their one line each",

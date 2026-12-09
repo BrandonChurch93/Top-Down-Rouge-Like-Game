@@ -44,6 +44,7 @@ import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs'
 import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
 import { readFirstMeetings, FirstMeetingsError } from './firstmeetings.mjs';
 import { readTougherStart, TougherStartError } from './tougherstart.mjs';
+import { readOneBarBosses, OneBarBossesError } from './onebarbosses.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
 import { readHitFlashMost, HitFlashMostError } from './hitflashmost.mjs';
@@ -495,6 +496,16 @@ export function buildData(root, opt = {}) {
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
   } catch (e) { if (e instanceof TougherStartError) throw new BuildError(e.message); throw e; }
+  // The bosses that share one bar: the one bullet of "What the HUD shows" (views.oneBarBosses).
+  try {
+    const bossesFile = `${planDir}/ENEMIES-bosses.md`, md = firstRun.byPath.get(bossesFile);
+    if (!md) throw new BuildError(`view oneBarBosses: the plan holds no file ${bossesFile}`);
+    const r = readOneBarBosses({ file: bossesFile, lines: md.lines, headings: md.headings }, levels.cards.values);
+    views.values.oneBarBosses = r.value;
+    views.provenance.oneBarBosses = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof OneBarBossesError) throw new BuildError(e.message); throw e; }
   // How many roles a block of a level may hold: the numbers of two sentences of the rule of escalation
   // (views.roleCaps), by the rows of pipeline/role-caps.where.tsv.
   const roleCaps = (() => {

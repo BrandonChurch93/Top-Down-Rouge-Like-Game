@@ -2,6 +2,27 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 9, 2026, 4:28 PM MT: the bosses that share one bar, a view (`views.oneBarBosses`) and its reader `sharesOneBar`. THE DATA SET MOVES: `06ee6cdb4c950a2dd513791613e28ccbce4e8917e96655de16c85b82c13375b1` to `f90d2ed4b4abe9fe4bba9b27c0ba2c2f39fd445cbbcc1399e9a09ec8912c0415`.
+
+**Why.** The first of the three places the block below names where the plan says a thing in words and the game finds it by a marked pick: `src/ui/hud-top.ts` `twinCard` ("the data holds no word for \"shares one bar\" on a card or a level's row ... To undo: read it from the data when a card or a row says it"). The plan's line: `game-plan/ENEMIES-bosses.md` l.98, under "What the HUD shows" (l.88): "Twin bosses (the Twin Forge-Wardens) share one bar with a small divider showing each one's share."
+
+**What it holds.**
+- `pipeline/lib/onebarbosses.mjs` (`readOneBarBosses`, `OneBarBossesError`, `HEADING`), wired in `pipeline/lib/build.mjs` after the tougher start. The view: `{words: 'Twin bosses (the Twin Forge-Wardens) share one bar', heading: 'What the HUD shows', kind: 'Twin bosses', names: ['Twin Forge-Wardens'], cards: [{land: 'LA6', name: 'Twin Forge-Wardens'}]}`, each name held equal to the name of one boss card of the data and of one alone. Its record: file, line 98, heading line 88, how it was read.
+- The reader `sharesOneBar(card)` in `src/data/views.ts` (template `pipeline/lib/indexts.mjs`).
+- `tests/data/one-bar-bosses.test.ts` (3 tests), `pipeline/tests/onebarbosses.test.mjs` (2 tests, 11 named stops), the list of `pipeline/tests/views.test.mjs` l.31, one row at the END of `pipeline/data-unread.read.tsv`, a section of `pipeline/README.md`.
+- Additive: no entry already in `src/data` changed its shape or kind, no export renamed; `settings.json` did not move (1,362 settings, 0 differ).
+
+**MEASURED.**
+- RED FIRST: `tests/data/one-bar-bosses.test.ts` 3 failed of 3, 4:16:42 to 4:16:46 PM MT, before a line of the reader stood; green 4:19:17 to 4:19:20 PM MT.
+- The test bites: 15 of 15 changed copies of it went red. The reader's tests bite: 14 of 14 changed copies of the reader went red (12 of 14 at first; two faults of the heading's bounds passed, I added the two cases, both red now).
+- The HUD's pick and the view agree today (a scratch test, removed, 4:21 PM MT): `twinCard()` gives `Twin Forge-Wardens`, the view's one name; `sharesOneBar` says yes for 1 of the 72 boss cards.
+- `npm run data`: 0 settings differ, 302 of 302 pipeline tests pass.
+- My own list ALONE (nothing beside it on my machine), 4:22:22 to 4:28:11 PM MT: `npm run data:check` 0, `tools/plan-values.mjs --check` 0, `tsc --noEmit` 0, `vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts` 131 files, 871 passed, 0 failed, 0 skipped, `npm run build` 0.
+
+**PICKS.** PICK: a view and no setting, since the line gives no name in code marks. PICK: the names are read from the round brackets and held to the boss cards by name; the stronger form (`Dread` before the name) bears the same card, so it needs no row of its own. Both in `pipeline/lib/onebarbosses.mjs`, its head.
+
+**NOT DONE.** The HUD is not moved onto the reader (the screens builder's; told). The whole `npm test` was not run. No ride was touched: all 22 stored rides name an older data set, and this rev rides a round only when the lead names it. The two other places of the block below (which bodies fly; the setting of each stat tag of a relic) are not built.
+
 ## Dec 9, 2026, 4:15 PM MT: two things MEASURED after the two blocks below, and what I read of the other places where the game says the data does not hold a thing. No file but this record moved.
 
 1. **The director's own read and the data's new number agree on every level** (MEASURED 3:49 PM MT, a scratch test in `tests/data`, removed; the director as it stands on main 988badfc): `firstPastPursuit(data, level)` of `src/sim/director/tier.ts` gives minute 3 on all 40 levels from `tier2_from_level` up (levels 6 to 10 of all 8 lands), and `views.tougherTierStart.fromMinute` is 3. So the enemies builder's move onto `tougherTierFromS()` would change no arrival today; it would put the plan's own number in the place of his marked pick. This answers the line "I did NOT measure" of the block of 3:46 PM MT.

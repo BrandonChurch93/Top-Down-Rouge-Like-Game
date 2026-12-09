@@ -12935,6 +12935,20 @@
       "War Banner"
     ]
   },
+  "oneBarBosses": {
+    "cards": [
+      {
+        "land": "LA6",
+        "name": "Twin Forge-Wardens"
+      }
+    ],
+    "heading": "What the HUD shows",
+    "kind": "Twin bosses",
+    "names": [
+      "Twin Forge-Wardens"
+    ],
+    "words": "Twin bosses (the Twin Forge-Wardens) share one bar"
+  },
   "picks": {
     "order": [
       "elite_boar_raider_weapon_hand",
