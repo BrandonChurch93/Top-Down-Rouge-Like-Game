@@ -18,6 +18,8 @@
 // several rows that is no plate (a panel).
 const OFF_PX = 2;
 const PICTURES = ['icon.', 'art.', 'item.', 'portrait.'];
+/** How the kit names a plate: the first word of its part's name. */
+const NAMED_PLATE = 'plate.';
 const LETTER = /[A-Za-z0-9]/;
 const HANGING = ['Q'];
 const HALF = 2;
@@ -64,6 +66,12 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     if (it.piece === undefined || it.piece === null) return (it.fill?.alpha ?? 0) > 0 ? 'shape' : null;
     return register[it.piece.part]?.kind ?? 'piece';
   };
+  // A FRAME THE KIT NAMES A PLATE (row O2142, the lead's order of Dec 9, 2026, 2:35 AM MT). The register's kind `frame` says how a part is laid (by slices, as wide and
+  // as high as a look needs), not what it is to the words on it: a part the kit itself names a plate (`plate.row`, the row of a list; the plate of a lesson, of a
+  // notice) is a plate to the words whose container it is, however high the look lays it and however many lines it carries. Every other frame stays a frame: a
+  // word on it is judged only where it stands alone on one line in a box a few times its ink high. No table of edges holds such a part, so its word is read by
+  // the paint and by the box.
+  const named = (c) => c.piece !== undefined && c.piece !== null && register[c.piece.part]?.kind === 'frame' && c.piece.part.startsWith(NAMED_PLATE);
   const partOf = (c) => (c.piece ? c.piece.part + (c.piece.state ? `.${c.piece.state}` : '') : c.art === true ? 'picture of the game' : 'filled shape');
   const seen = (c) => c.kind !== 'text' && (c.alpha ?? 1) > 0 && ((c.piece !== undefined && c.piece !== null) || (c.fill?.alpha ?? 0) >= SEEN_ALPHA);
   /** The pictures over or under ink that runs from `x0` to `x1` on the rows `y0` to `y1`, on the container `cr` (the thing `j` of the look), of what is drawn before `upto`; `bars`: a bar's parts too. */
@@ -103,7 +111,7 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
         for (let i = j - 1; i >= 0 && q < 0; i -= 1) if (items[i].kind !== 'text' && kindOf(items[i]) === 'plate' && partOf(items[i]).startsWith('bar.') && holds(items[i].rect, mx, my) && within(c.rect, items[i].rect)) q = i;
         if (q >= 0) { cont = [q, 'plate']; break; }
       }
-      cont = [j, kd]; break;
+      cont = [j, named(c) ? 'plate' : kd]; break;
     }
     const base = cont ? area(items[cont[0]].rect) : HALF * HALF * area(tr);
     // WHAT IS DRAWN OVER THE WORD: a thing as large as its container or larger, drawn after it, that holds the middle of its room or meets its ink (a
@@ -156,7 +164,20 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     }
     // WORDS SIDE BY SIDE OF WHICH ONE STANDS UNDER OR OVER A PICTURE (a row's name at its left, its value under its pips at its right): the picture leaves
     // its room to the word it stands over alone, so the two are not one row: each is read for itself, the one in its room, the other on the face.
-    const lines = groups.length;
+    // A WORD BESIDE A PICTURE OVER A WORD (row O2142: a row's name at its left, its price under its pips at its right, where the price stands so far down in the
+    // room the pips leave that it shares under half its rows with the name, or none). The picture and its word are one thing standing up; a word with no picture
+    // of its own that does not lap them across and shares its rows with the two taken together stands BESIDE them, as it does beside the word alone in the clause
+    // below: the two are no two lines of the plate. Each is then read for itself, the one on the face, the other in the room its picture leaves. Words that lap
+    // across, words of which none or each has a picture, and a word clear over or under the picture and its word are lines, as before.
+    const picturesOf = ([k, , shaded]) => picturesOver(j, shaded >= 0 ? shaded : items.length, k.ink[0], k.ink[2], k.ink[1], k.ink[3], cr, true);
+    const laid = groups.map((g) => {
+      const over = g.words.flatMap(picturesOf);
+      return { bare: over.length === 0, x0: Math.min(...g.words.map(([k]) => k.ink[0])), x1: Math.max(...g.words.map(([k]) => k.ink[2])),
+        y0: Math.min(g.y0, ...over.map((p) => p.rect.y)), y1: Math.max(g.y1, ...over.map((p) => p.rect.y + p.rect.height)) };
+    });
+    const beside = (a, b) => a.bare && !b.bare && (a.x1 <= b.x0 || b.x1 <= a.x0) && Math.min(groups[laid.indexOf(a)].y1, b.y1) - Math.max(groups[laid.indexOf(a)].y0, b.y0) > ONE_ROW_SHARE * (groups[laid.indexOf(a)].y1 - groups[laid.indexOf(a)].y0);
+    // The lines of the container: its rows, less each row that stands beside another (counted once, with the row it stands beside).
+    const lines = groups.length - laid.filter((a) => laid.some((b) => b !== a && beside(a, b))).length;
     for (let g = groups.length - 1; g >= 0; g -= 1) {
       const row = groups[g];
       if (row.words.length < 2) continue;
