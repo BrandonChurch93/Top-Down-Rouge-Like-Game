@@ -22,7 +22,7 @@
 // figure's face), the damage a second the longest the plan lays for, read by its name.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { makeCore, WINDOW_NAMES } from '../../app/helpers';
+import { makeCore, WINDOW_NAMES, toDefeat } from '../../app/helpers';
 import { weapons } from '../../../src/data/index';
 import { placeholders } from '../../../src/data/text';
 import rules from '../../../src/data/ui/rules.json';
@@ -43,7 +43,6 @@ const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
 const ROWS_WINDOW = 'damage rows list';
 const RATE = 'run.result.damage_dps';
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const NEAR = 1e-6;
 /** A half: of a row's height, its middle. */
@@ -67,7 +66,7 @@ function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui
   const core = makeCore(WINDOW_NAMES[0]!);
   core.act('menu.title.ride');
   core.step();
-  for (const id of END) { core.act(id); core.step(); }
+  toDefeat(core);
   const state = core.state()!;
   expect(state.run.end).not.toBeNull();
   return { state: structuredClone(state), ui: core.ui() };
