@@ -1,3 +1,66 @@
+## Dec 9, 2026, 1:00 PM MT: ONE HEAD OF MY TWO HELD LINES (the lead's order rf18 of 12:24 PM): e767e7c6 MERGED INTO 112fb053, HELD for the rules round
+
+Branch `agent/rider-field-held-lines`: the merge c9372d66c610a2e0d16c31a043c1d5a67161b5a5 (parents
+112fb05339ca291f93f60847967699bb61068607, agent/rider-field-room-ease, and
+e767e7c60f9892cb684d5f1fe3664135ad9da228, agent/rider-field-carrier-natural) and the commit of this report on
+it, the branch's head. Under both: 1453838a4126048d6a9671c1ca78e625eb7ec228 (where they part) and main
+988badfcc1f3260a6bc346f61221a67cef699955 (T61). A merge: nothing rebased, nothing forced. No MANIFEST, no
+stored ride written, no PICK new, no line of src or of tests written by me in it. Free disk 2439 MB (MEASURED
+`df -m`, 1:00 PM).
+
+THE ORDER: "Make ONE head that holds both of your held lines ... A merge, no rebase, nothing forced; the record
+mended by hand so that it holds the sections of both; no line of src or of tests changed by the merge itself.
+Then tsc, your own tests and node tools/skips.mjs --check on that head, and say which stored rides move
+against main, and whether the two together move another than each alone. The head stays HELD for the rules
+round."
+
+THE MERGE (MEASURED, git):
+- ONE CLASH, in this record alone (as the lead read): both lines laid their sections at its top. Mended by
+  hand: the sections of 112fb053 (11:19 AM, 10:42 AM, 9:57 AM, 8:46 AM), then the section of e767e7c6
+  (8:18 AM), then the record as both had it: newest on top. `diff` of each parent's record against the mended
+  one: no line of either is gone (0 and 0 lines taken; 102 and 437 lines added, the other line's sections).
+- NO LINE OF src OR OF tests IS THE MERGE'S OWN: `git diff 112fb053 c9372d66 -- src tests` is, to the byte,
+  `git diff 1453838a e767e7c6 -- src tests` (src/sim/field/index.ts and tests/sim/field/carrier-natural.test.ts,
+  whole from e767e7c6), and `git diff e767e7c6 c9372d66 -- src tests` is, to the byte,
+  `git diff 1453838a 112fb053 -- src tests`.
+
+MEASURED ON c9372d66 (tree e27690f06e10c75d24368e75417a21d32462a848), one script, niced (nice -n 15), ALONE on my
+machine (beside it: the reading of text files and one push of this branch; no other run), 12:30:03 PM to
+12:59:47 PM:
+- `npx tsc --noEmit`: exit 0 (12:30:03 to 12:30:17 PM).
+- `npx vitest run tests/sim/rider tests/sim/field` (my own tests): 120 files passed of 120; 2,325 tests =
+  2,324 passed + 1 expected fail, 0 failed, 0 skipped; 753.65 s (12:30:17 to 12:42:53 PM). It is the 119 files
+  and 2,318 tests of 112fb053 and the one file, 7 tests, of e767e7c6 (tests/sim/field/carrier-natural.test.ts).
+- `node tools/skips.mjs --check`: exit 0, "PASS: the kept list holds every one, and every row of it stands in
+  the code" (138 places, 138 rows).
+- THE STORED RIDES AGAINST MAIN, `node tools/replay.mjs --json` (the 21 of replays/ and judged/ as main 988badfc
+  stores them; 12:42:54 to 12:59:47 PM; exit 1): 13 of 21 equal at every checkpoint and at the end; 8 MOVE,
+  each at the first checkpoint named:
+   - replays/la1-5-all-seed-0.json, checkpoint 84 of 137 (step 25516)
+   - replays/la7-5-all-seed-0.json, checkpoint 14 of 130 (step 4097)
+   - judged/la1-10-all-seed-20261203-ipad.json, checkpoint 152 of 191 (step 47255)
+   - judged/la1-5-none-seed-20261202-wide.json, checkpoint 75 of 107 (step 30727)
+   - judged/la1-8-none-seed-20261203-wide.json, checkpoint 28 of 42 (step 10492)
+   - judged/la1-8-none-seed-20261204-phone-sideways.json, checkpoint 29 of 40 (step 10536)
+   - judged/la1-8-none-seed-20261206-phone-upright.json, checkpoint 23 of 35 (step 10759)
+   - judged/la1-8-none-seed-20261207-ipad.json, checkpoint 23 of 40 (step 10648)
+- THE TWO TOGETHER MOVE NO OTHER RIDE THAN EACH ALONE. These are the eight of e767e7c6 alone, by path and each
+  at the same first checkpoint and step as on e767e7c6 alone (the section of 8:18 AM under). The two that
+  112fb053 alone moves (replays/la7-5-all-seed-0 from checkpoint 84 of 130, judged/la1-10-all-seed-20261203-ipad
+  from checkpoint 182 of 191; the section of 11:19 AM under) are two of the eight, and on the joined head they
+  part where e767e7c6 parts them, earlier (checkpoints 14 and 152). The 13 others are equal to the stored bits.
+- The ends the tool tells on the joined head (STATED from its lines, not judged by me): la1-5-all, la7-5-all,
+  la1-10-ipad and la1-8 phone-upright play to no end within their stored steps ("played null"); la1-5-none-wide
+  ends in a death at tick 34806, la1-8-none-wide at 14110, la1-8 phone-sideways at 13937, la1-8 ipad at 17353.
+
+NOT RUN: the whole `npm test`, `npm run build`, the bots, the play proof (none asked; the stored rides are
+ridden anew by the capture builder on this head).
+UNKNOWN: whether the hashes the eight play to on the joined head at their first checkpoints are the hashes of
+e767e7c6 alone for the six that 112fb053 does not move (I kept the checkpoints of that run and not its hashes);
+where la7-5 clears on the joined head (the capture builder's finding of 11:56 AM on 112fb053 alone is his).
+STANDS BESIDE IT, not in this head: agent/rider-field-first-ten-sweep at 5842fb1d (batch I of O2269, tests
+alone, over the taken 038879fc); the batch of the way round a boss's body is run and its tests are next.
+
 ## Dec 9, 2026, 11:19 AM MT: THE KNIGHT'S ROOM EASES WITH THE WEIGHTS (the lead's ruling rf13 (2), 10:08 AM, and rf14 (6), 10:31 AM), ONE SMALL SHA WITH src, over e3536029
 
 Branch `agent/rider-field-room-ease`: 6d6e294103ceb554135b02c01fcd56a9ce9645fb (the cure and its tests) and the
