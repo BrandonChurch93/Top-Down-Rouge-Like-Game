@@ -122,6 +122,9 @@ describe('the review door\'s choice on its plate (O2155): the fresh Title of the
       const bare = layoutFile('title', screen.moment ?? 'title', family);
       const out = door.lay(bare, screen, (moment) => { try { return layoutFile('title', moment, family); } catch { return null; } });
       judgePlate(out, `${window} (${family})`);
+      // In the four windows the plate covers nothing of the rider's picture.
+      const plate = boxOf(blockOf(out).plate!);
+      expect(out.elements.filter((el) => el.picture !== undefined && el.box !== undefined && hits(plate, boxOf(el))).map((el) => el.name), `${window}: pictures under the plate`).toEqual([]);
       // The file given is not changed.
       expect(bare.elements.some((el) => el.name === file.ZOOM_PLATE_NAME || el.name === file.ZOOM_CAPTION_NAME), `${window}: the carried file is as it was`).toBe(false);
     }, READS_FILES_MS);
@@ -156,7 +159,7 @@ describe('the review door\'s choice on its plate (O2155): every file of the Titl
   const laid = file.reviewDoor();
   for (const screen of ['title', 'main_menu']) {
     it(`${screen}: where the plate stands it holds the block as the order asks; where the block stands without it, the file is named`, () => {
-      const plated: string[] = [], bare: string[] = [], none: string[] = [];
+      const plated: string[] = [], bare: string[] = [], none: string[] = [], tight: string[] = [], overPicture: string[] = [];
       for (const held of layoutsOf(screen)) {
         const at = momentOfName(held.name);
         if (at === null) continue;
@@ -166,8 +169,11 @@ describe('the review door\'s choice on its plate (O2155): every file of the Titl
         if (plate === undefined) { bare.push(held.name); continue; }
         judgePlate(out, held.name);
         plated.push(held.name);
+        const rows = blockOf(out).rows;
+        if (boxOf(rows[0]!)[Y] - (boxOf(caption)[Y] + boxOf(caption)[H]) < HAIR) tight.push(held.name);
+        if (out.elements.some((el) => el.picture !== undefined && el.box !== undefined && hits(boxOf(plate), boxOf(el)))) overPicture.push(held.name);
       }
-      console.log(`review door's plate: ${screen}: the block on its plate in ${plated.length} files; the block with no plate in ${bare.length}: ${bare.join(', ')}; no block in ${none.length}`);
+      console.log(`review door's plate: ${screen}: the block on its plate in ${plated.length} files; the block with no plate in ${bare.length}: ${bare.join(', ')}; no block in ${none.length}; the caption on the rows with no gap in ${tight.length}: ${tight.join(', ')}; the plate over a picture in ${overPicture.length}: ${overPicture.join(', ')}`);
       expect(plated.length).toBeGreaterThan(0);
     }, READS_FILES_MS);
   }

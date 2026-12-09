@@ -2,19 +2,21 @@
 // O2155: "the block stands on the kits own shade or plate ... so that every row reads over the painting ...
 // with the piece a before and after sheet of the computer and the upright phone at true size").
 //
-//   node tests/app/review-plate-sheet.mjs --stills <folder> [--dist <a built play copy>]
+//   node tests/app/review-plate-sheet.mjs --stills <folder> [--dist <a built play copy>] [--windows a,b]
 //       the stills of one built play copy (by default out/work/dist-review, which the page's check builds with
 //       the door's word): in the computer's window and in the upright phone's, each opened as its device opens
 //       it (tests/app/true-window.mjs), the fresh Title of the game's own page is taken through the page's true
 //       door for stills (window.showcase.gamePng). Each still is written as <folder>/<window>--title.png with
 //       one record, <folder>/stills.json, which names where the rows of the start views stand in it.
+//       --windows names other windows of the config to take (to look at the four); the sheets are of the two.
 //   node tests/app/review-plate-sheet.mjs --before <folder> --after <folder> --out <file.png>
 //       two sheets: <file.png>, the whole windows, before beside after, made smaller to be seen at once; and
 //       <file>--true.png, the block of the start views cut from each still PIXEL FOR PIXEL (nothing scaled),
 //       before beside after. THE SHEETS ARE LAID ONLY IF THE STILLS DIFFER, pair by pair (the lead's rule of
 //       the sheets: "every sheet setting two states side by side is made by a script that PROVES the stills
 //       differ"): each pair is of one size and of one moment of the Title, its two files are not the same
-//       bytes, and the cut round the block differs as well, while the rows stand as wide as before or wider.
+//       bytes, and the cut round the block differs as well, while there are as many rows as before (inside
+//       the plate a row is narrower by the kit's inset, so the rows' width is named, not judged).
 //       The record beside the sheet (<file.png>.json) names each still, its sha256 and the cut.
 //
 // It judges no number of the game and types none: what the plate is and that it holds the block, the test holds
@@ -50,7 +52,7 @@ async function takeStills(folder) {
   const { browser, version, drawing } = await launch({});
   const taken = [];
   try {
-    for (const name of WINDOWS) {
+    for (const name of typeof a.windows === 'string' ? a.windows.split(',') : WINDOWS) {
       const { family, context: how } = trueWindow(name);
       const context = await browser.newContext({ ...how, colorScheme: 'dark', reducedMotion: 'no-preference' });
       const page = await context.newPage();
@@ -116,9 +118,9 @@ async function laySheets(beforeAt, afterAt, out) {
     const oneSize = pb.width === pn.width && pb.height === pn.height;
     const cb = oneSize ? crop(pb, box) : null, cn = oneSize ? crop(pn, box) : null;
     // THE PROOF: one size, one moment of the Title, other bytes; the cut round the block differs too (what the
-    // order changes stands there); and no row is narrower than it was (the plate took nothing from the rows).
+    // order changes stands there); and no row was lost to the plate.
     const cutDiffers = cb !== null && cn !== null && !Buffer.from(cb.data).equals(Buffer.from(cn.data));
-    const differ = sha256(b) !== sha256(n) && oneSize && before.laid === after.laid && cutDiffers && rn.w >= rb.w && before.rows.length === after.rows.length;
+    const differ = sha256(b) !== sha256(n) && oneSize && before.laid === after.laid && cutDiffers && before.rows.length === after.rows.length;
     if (!differ) same += 1;
     console.log(`review-plate-sheet: ${differ ? 'PASS' : 'FAIL'}  ${name}: ${before.laid} and ${after.laid}; ${pb.width} x ${pb.height} and ${pn.width} x ${pn.height}; the files ${sha256(b) !== sha256(n) ? 'differ' : 'are the same'}, the cut ${JSON.stringify(box)} ${cutDiffers ? 'differs' : 'does not differ'}; the rows ${rb.w} px wide before, ${rn.w} px after`);
     whole.push({ ...pb, label: `${name} before` }, { ...pn, label: `${name} after` });
