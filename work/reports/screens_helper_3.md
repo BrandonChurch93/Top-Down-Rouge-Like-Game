@@ -2,6 +2,38 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 9, 2026, 12:00 PM MT: THE LABEL OF A ROW OVER ITS SWITCH STANDS SO THAT THE GROUP IS IN THE MIDDLE OF THE ROW'S FACE (row O2130, piece 1; the lead's yes of 11:27 AM; branch `agent/screens-3-rows`, over 230a272bf, main 988badfcc)
+
+WHAT WAS OWED FROM THE ENTRY BELOW
+- The sheets of O2136 were mailed at 11:40 AM with 1183f7097 (230a272bf plus the report only).
+- MY QUESTION OF 11:49 AM, with my pick, not answered when this was written: piece 1 as it is named (the labels over the SLIDERS) is in the middle since Dec 8; what is still off on Settings on the upright phone as the road shows it is the toggle's row whose label takes a line of its own. MY PICK: that row is the rest of piece 1, and I built on the pick.
+
+THE FAULT (MEASURED on the page of 230a272bf, upright phone, 11:44 AM; the same figures as the kept looks of the whole table)
+- Text 125: "Health bar under mount / On" 2.2 px HIGH (the readings -2.2, -2.7), "Highlight enemy attacks / Off" 2.7 HIGH; Text 150: 2.5 HIGH, "Mute in background / On" 1.2 (in the middle). Read as one group with the switch (the lead's ruling of 6:47 AM): the body from the label's capitals' top to the switch's foot, on the row's painted face. Met as the road shows it: 2 at Text 125, 3 at Text 150. At Text 100 and in the other three windows the label stands beside its switch and is not touched.
+- The carried file lays the label 9.5 units under the row's top and the switch 17.5 over its foot; the files stay byte for byte, so the label is laid by a rule of the composer.
+
+THE COMMITS (each with the trailer once)
+- e477ea764 RED: tests/ui/words-by-capitals.test.ts, six tests of made things (MEASURED 2 failed: "expected [ 160, 260, 260, 265 ] to deeply equal [ 173.58, 260, 260, 265 ]" and "expected +0 to be 10"; the four of what is left as laid pass before and after); tests/ui/frame-faces.test.ts, one test over the 368 carried files of Settings and Save Notices (MEASURED failed: 8 rows of a label of one line over a switch, 8 off, -2.03 px at Text 125 and -0.31 at Text 150). The kit's optional `toggle` in the type alone. tsc 0.
+- 5023f3cdf THE CURE, one clause of `capsOnPlates` (src/ui/strip-words.ts) beside the slider's. THE ROW: a frame whose painted face the kit tells, no plate. THE SWITCH: the one track of a toggle on the row, every other piece of the row lying in it. THE LABEL: every word of the row wholly over the switch's top; every other word stands on the switch's own rows. Only the label is moved, by as much as sets the middle of the body (the label's capitals' top to the switch's foot, or to a lower baseline of the value) on the middle of the face. Left as laid: a row with another piece, a word neither over the switch nor on its rows, a label the move would bring onto the switch's rows or over the face's top. src/ui/compose.ts tells the pass which piece is a switch's track (one line). The red test's first expectation now compares within a hair (173.58000000000004 against 173.58), the same clause.
+- PICK (the ruling of 6:47 AM, "the group is what stands in the middle"; the lead's word that the switch is pressed by its row, LR515 (f)): ONLY THE LABEL MOVES, twice the group's offset, so that no control and no value moves; the air over the label and under the switch come out even.
+
+SCOPE, MEASURED by a probe of every word and every piece of every carried file before and after (3,471 files, 60,208 words, 133,265 pieces; deleted after use): 20 words move and no piece, all on the upright phone: Settings 5 at Text 125 and 12 at Text 150, Save Notices 1 and 2. Text 125: 4.05 px DOWN (6 words); Text 150: 2.76 px down (12) and 0.63 (2, "Mute in background"). Nothing at Text 100.
+
+MEASURED ON THE BUILT PAGE AFTER (11:49:50 to 11:56:11 AM; upright phone, every look of the whole table of Settings, 33, and of Save Notices, 7, fixed and as the road shows it):
+- Text 125: Settings 354 judged, 1 off (was 9); the groups read -0.2 (6, two of them as the road shows it) and -0.7 (1); Save Notices 47 judged, 0 off, the group -0.2.
+- Text 150: Settings 341 judged, 0 off; the groups read -1.0 (12, three as the road shows it) and -0.7 (2); Save Notices 45 judged, 0 off, -1.0 (2).
+- Text 100: Settings 392 judged, 0 off; Save Notices 0 off; the still of Settings Display is the same pixel for pixel before and after.
+- THE ONE LEFT, as before and as I said it to the lead: "Screen shake + 0 (Reduce Motion)" on the dim row (plate.row.disabled), Text 125, +3.0, a fixed look (the road's look of the moment forces no zero): the check's walk reads a dimmed frame's face higher than a lit one's. A change of the check under the lead's terms, not in this sha.
+- WHY -1.0 AND NOT 0 AT TEXT 150 (STATED): the composer reads a block's head by its ink as the pass of the blocks tells it, the page by the pixels of the first capitals; they differ by about 2 px on a label of two lines. Inside the rule's 2 px; not chased.
+
+THE SHEET (not committed; mailed): switch-label_before-230a272b_after-the-cure_main-988badfc.png (2180 x 2531, 2.2 MB), by /tmp/b/o2130/sheet.py, which PROVES that each pair of stills differs inside its crop (4 pairs) and that Text 100 does not move. In each pair the stills differ in the label's own box and nowhere else. LOOKED AT: the label a little lower, even air over it and under the switch; the value and the switch where they were.
+
+BEFORE THE WHOLE RUN: tsc 0; eight files that read sliders, switches and the rows of Settings (tests/app/no-dead-control, settings-rows; tests/ui/binders/slider-toggle, compose-controls, compose-stepper, press-taken, words-by-capitals, frame-faces): 8 passed, 216 tests; skips PASS (138 rows; none added). The whole run's figures stand in the next entry and in the mail.
+
+FILES OUTSIDE MY FOLDERS: src/ui/strip-words.ts and src/ui/compose.ts (one line), both the lead's lend. MANIFEST.json not moved; no carried layout touched; no tolerance moved; the check not touched.
+
+NOT DONE: pieces 2 and 3 of O2130; the dim row's reading.
+
 ## Dec 9, 2026, 11:39 AM MT: THE SHEET OF O2136: WHAT LIES UNDER OR OVER THE ROW OF STATUS MARKS UNDER A BOSS'S BAR, IN THE FOUR WINDOWS, FROM MAIN 988badfc (no code of the game moves; this sha adds this entry only)
 
 WHAT WAS OWED FROM THE ENTRY BELOW
