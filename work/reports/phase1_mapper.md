@@ -1,5 +1,12 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 4:45 AM MT, Dec 9: rev 206 in the making; rev 205 taken; the disk
+
+- STATED (the lead's mail of 4:37 AM MT, his thing 200): rev 205 8bed213227b9b6363a8ebd6e2a4dfd6376fc94f2 is taken for the round after T61; my pick of its scope yes; my closes of O62, O628 and O1442 yes; O440 open owing one test yes.
+- REV 206, NOT PUSHED YET: one commit over rev 205, `work/OWED.md` alone, nine mails kept as files, its scope ending at the lead's of 4:37 AM MT (the effects' painter's of 4:02, the lead's of 4:11, 4:20, 4:21 and 4:37, the second screens' helper's of 4:13, the weapons' builder's of 4:19, the contract's builder's of 4:28, the field's builder's of 4:30). MEASURED by my script on the store, not yet on a page: 1123 open of 2244 ids, 5 new (O2240 to O2244), 2 closed (O2059, O2239), 9 under another wait. The page is not written yet; these counts are of the store and may move before the hand-in.
+- THE DISK (MEASURED, `df -m /home/user`): 1,285 MB free at 4:43 AM MT, under 1,300 MB: one line mailed to the lead, low. I then deleted old copies of my own working stores under `/tmp/o` (nothing inside `.git`, nothing of a tree): 1,412 MB free after.
+- NOT RUN: the whole npm test, tsc, the build. `src/data/MANIFEST.json` does not move; no ride stored.
+
 ## 4:30 AM MT, Dec 9: OWED rev 205 handed in, 8bed213227b9b6363a8ebd6e2a4dfd6376fc94f2
 
 - THE REV: `agent/phase2-map` 8bed213227b9b6363a8ebd6e2a4dfd6376fc94f2, one commit over rev 204 e83aa1d9, `work/OWED.md` alone; written 4:20 AM MT, pushed 4:28 AM MT, handed in by mail at 4:29 AM MT, Dec 9 (each a clock read). `src/data/MANIFEST.json` does not move; no stored ride moves and none is stored.
