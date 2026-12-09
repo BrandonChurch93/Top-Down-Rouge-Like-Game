@@ -2007,10 +2007,16 @@ export function createCore(options: CoreOptions): Core {
     return true;
   }
 
-  /** True while a hand, a chest or a prompt stands over the run, or the ride is over: no field runs that a stalled frame could cost. */
+  /**
+   * True while a hand, a chest or a prompt stands over the run, a Pause stands, or the ride is over: no field
+   * runs that a stalled frame could cost. THE PAUSE (the lead's order of Dec 9, 2026, 12:53 AM MT, sa8 (4): "no
+   * field runs under a Pause, so a stalled frame under a Pause that stands presses nothing"): a focus lost told
+   * in the frame that takes Resume laid the Pause again in the same step (src/sim/loop/sim.ts takes it as the
+   * input `pause`), and the button did nothing.
+   */
   function standsUnder(state: State): boolean {
     const run = state.run;
-    return run.overlay !== null || run.phase === 'victory' || run.phase === 'defeat' || run.phase === 'ended';
+    return run.overlay !== null || run.pause !== null || run.phase === 'victory' || run.phase === 'defeat' || run.phase === 'ended';
   }
 
   /** The ended ride's one receipt: the wallet, the level cleared and no ride under way, in one commit (exact-rules l.127, H5). */
@@ -2275,7 +2281,7 @@ export function createCore(options: CoreOptions): Core {
       // Pause; a stall in a running field pauses as built"). PICK (BALANCE-feel.md l.412 and l.536 name the
       // stall of a field that runs and say nothing of a screen that stands over it): what is read is the
       // contract's own `run.overlay` (a hand, a chest, the revive prompt) and the run's phases after the ride;
-      // a Pause that already stands and a freeze are no such screen. Undone by this one condition.
+      // a freeze is no such screen; a Pause that stands is one since Dec 9, 2026 (`standsUnder`). Undone by this one condition.
       // THE PAUSE THAT SAYS WHY (the lead's ruling of Dec 6, 2026, 7:39 AM MT: "the loop hands the cause and the
       // figure to the screen"): where no Pause stood, the rules were told and the Pause stands after the step,
       // the frame's own length and the tick it stalled at are kept for the screen (RunFacts.selfPause); `step`
