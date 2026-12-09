@@ -1004,7 +1004,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const source = markerSource(state) ?? (eventMarks(state) || elites || leaving.length > 0 ? CHEVRON_SOURCE : null);
       const from = source === null ? null : formFile(source);
       const form = from === null ? null : bossMarkerForm(from);
-      const chestFile = chests ? formFile(CHEST_SOURCE) : null;
+      // The chest's file gives the chest's marker, and the height of an elite's gold arrow and of his going cue
+      // (src/ui/edge-marker.ts eliteArrowForm): borrowed where any of the three shows.
+      const chestFile = chests || elites || leaving.length > 0 ? formFile(CHEST_SOURCE) : null;
+      const chestForm = chestFile === null ? null : chestMarkerForm(chestFile);
       const danger: LayoutElement[] = [];
       const gold: LayoutElement[] = [];
       // The view's strip is the boss's block (src/ui/hud-top.ts): the boss's marker stands under it. In the
@@ -1020,8 +1023,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // An elite whose coming cue the scene draws has no arrow of the app's: one cue where both would say it.
       // An elite whose going cue the scene draws has no square of the app's either, while the scene names him (O1662).
       const cued = cuedOf(scene as NamesCued);
-      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row, cued, cut));
-      if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row, cued));
+      if (arrows) gold.push(...guideMarkers({ chest: chestForm, elite: elites ? form : null }, state, lay, row, cued, cut));
+      if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row, cued, chestForm, cut));
       // A danger mark lies on top of a gold one where they meet (inDrawOrder).
       const more = inDrawOrder(danger, gold);
       if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, laid.elements, lay, state.view)] };
