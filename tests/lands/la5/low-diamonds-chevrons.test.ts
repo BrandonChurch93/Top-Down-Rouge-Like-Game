@@ -12,6 +12,14 @@
 // THE CURE IS THE LAND 5 TEAM'S OWN (src/sim/boss/lords/sovereign.ts), with one line of the contract's
 // builder: the writers of 'chevrons' named in src/sim/contract/types.ts gain that file.
 //
+// CARRIED AS AN EXPECTED FAIL (the lead's rule R47 by his mail ld5a of Dec 9, 2026, 3:42 PM MT: "a land head
+// rides a round only green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan
+// lines; whose cure it is): what it holds ...; each place has its row in tests/tools/skips.list.ts in the
+// same sha ... The owner of the cure takes mark and row out in the sha of the cure"). It fails for its own
+// reason: it asserts what the plan asks. TO LIFT IT: write `it` for `it.fails`, take EXPECTED FAIL and its
+// brackets out of the name, and take its row out of the kept list; once the cure holds, vitest reds the
+// expected fail until that is done.
+//
 // The fight is the lords' own fixture (tests/sim/boss/lords/helpers.ts), as the card's own tests lay it
 // (tests/sim/boss/lords/sovereign-cards.test.ts, "F4 Low Diamonds"). No number of the game is typed.
 import { describe, expect, it } from 'vitest';
@@ -25,7 +33,7 @@ const CARD = 'Low Diamonds';
 const WORD = 'chevrons';
 
 describe('Land 5: F4 Low Diamonds prints chevrons (ENEMIES-lords.md l.420; the keeper\'s row O2260)', () => {
-  it('each of the two cuts of the tell carries the mark of the kind chevrons', () => {
+  it.fails('EXPECTED FAIL D3 (game-plan/ENEMIES-lords.md l.420; the cure is the Land 5 team\'s, lords_builder): each of the two cuts of the tell carries the mark of the kind chevrons', () => {
     const f = lordFixture({ land: LAND, rider: false });
     enter(f);
     toTell(f, 'F4', () => rideTo(f, f.state.boss!.ring!));

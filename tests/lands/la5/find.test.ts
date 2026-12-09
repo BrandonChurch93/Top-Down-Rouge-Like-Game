@@ -10,6 +10,14 @@
 // of the land (tests/lands/la5/rides/) rode the level as a player of the app meets it: with the glaive in the
 // run's pool. THE CURE IS THE RIDERS' BUILDER'S (bots/riders.ts or the makers of a ride's start).
 //
+// CARRIED AS AN EXPECTED FAIL (the lead's rule R47 by his mail ld5a of Dec 9, 2026, 3:42 PM MT: "a land head
+// rides a round only green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan
+// lines; whose cure it is): what it holds ...; each place has its row in tests/tools/skips.list.ts in the
+// same sha ... The owner of the cure takes mark and row out in the sha of the cure"). It fails for its own
+// reason: it asserts what the plan asks. TO LIFT IT: write `it` for `it.fails`, take EXPECTED FAIL and its
+// brackets out of the name, and take its row out of the kept list; once the cure holds, vitest reds the
+// expected fail until that is done.
+//
 // No number of the game is typed.
 import { describe, expect, it } from 'vitest';
 import { firstRideStart } from '../../../src/sim/contract/index';
@@ -39,7 +47,7 @@ describe('Land 5: the find (GAME-PLAN-systems.md, "Found, LA5 level 3"; GAME-PLA
     expect(lent[0]!.level).toBe(`LA${LAND}.${third.level}`);
   });
 
-  it.each(RIDER_NAMES)('the rider %s of the tables starts the level of the find with its loan, as a Ride of the app does', (rider) => {
+  it.fails.each(RIDER_NAMES)('EXPECTED FAIL D2 (game-plan/GAME-PLAN-exact-rules.md l.67, l.75; the cure is riders_builder\'s): the rider %s of the tables starts the level of the find with its loan, as a Ride of the app does', (rider) => {
     const level = lent[0]!.level as LevelId;
     const start = riderStart(rider, { level, view: firstRideStart(landData).view, modelWay: false, data: landData });
     expect(loanAt(level, start.poolUnlocks)).toBe(idOf(FIND));

@@ -17,6 +17,14 @@
 // THE CURE IS THE LAND 5 TEAM'S OWN (src/sim/enemies/shards.ts, by the lead's ld5b of Dec 9, 2:01 PM MT).
 //
 // The two giants that carry none are held beside it, so that the cure does not reach them.
+//
+// CARRIED AS AN EXPECTED FAIL (the lead's rule R47 by his mail ld5a of Dec 9, 2026, 3:42 PM MT: "a land head
+// rides a round only green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan
+// lines; whose cure it is): what it holds ...; each place has its row in tests/tools/skips.list.ts in the
+// same sha ... The owner of the cure takes mark and row out in the sha of the cure"). It fails for its own
+// reason: it asserts what the plan asks. TO LIFT IT: write `it` for `it.fails`, take EXPECTED FAIL and its
+// brackets out of the name, and take its row out of the kept list; once the cure holds, vitest reds the
+// expected fail until that is done.
 // No number of the game is typed: the levels are found by their giant's name in the data.
 import { describe, expect, it } from 'vitest';
 import type { LevelId } from '../../../src/sim/contract/index';
@@ -82,7 +90,7 @@ function levelOf(giant: string): LevelId {
 }
 
 describe('Land 5: the giants and Shatter Shards (ENEMIES-bosses.md l.612, LR74; boss-cards/LA5-frostpeak-pass.md l.3)', () => {
-  it('the Giant Snow Stalker casts the shards at the end of a Giant Cut-in, in its own ring', { timeout: RIDE_LIMIT_MS }, () => {
+  it.fails('EXPECTED FAIL D1 (game-plan/ENEMIES-bosses.md l.612, boss-cards/LA5-frostpeak-pass.md l.3; the cure is the Land 5 team\'s, lords_builder): the Giant Snow Stalker casts the shards at the end of a Giant Cut-in, in its own ring', { timeout: RIDE_LIMIT_MS }, () => {
     const f = giantFight(levelOf('Giant Snow Stalker'));
     expect(f.card).toBe('Giant Snow Stalker');
     expect(f.struck['Giant Cut-in'] ?? 0, 'the ride saw a Giant Cut-in come to its strike').toBeGreaterThan(0);
