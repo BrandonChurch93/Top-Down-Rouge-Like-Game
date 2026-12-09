@@ -4,6 +4,88 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## A PROMPT'S SEAL STANDS CLEAR OF THE HEAD OF THE PANEL DIMMED UNDER IT (row O2240; Dec 9, 2026, 5:17 AM MT, clock read)
+
+The lead's order of Dec 9, 4:11 AM MT: "A FAULT OF THE LOOK (a bright seal over a word reads as a slip even where the
+word is dimmed) ... the cure in your buy_confirm.ts and refund_confirm.ts: where the prompts seal laps the head word of
+the dimmed panel, the whole prompt moves down by the lap, read from the files own boxes, no number typed", conditions
+(a) to (f), one sha over 7e5f7176.
+NOT APPROVED: Brandon has seen none.
+
+THE CODE: this commit, over 7e5f7176c8224810fd1585a9086b7a11cf4962f2, main 988badfcc1f3260a6bc346f61221a67cef699955
+under it. Three commits: a4d69f231d3b2f56baa945623544d4c3f62809b0 (the failing test alone),
+c32308a5bac04c35ecb8cffb89706972babd5d64 (the cure), this record. src/data/MANIFEST.json not moved; no carried file
+moved; no file of the composer, none of another builder; no number of the game and no English typed.
+
+### MY PICK, said first: the lap is told to the foot of the HEAD, its word AND the rule under it
+
+The order names the head word. The rule under the word carries a diamond 2 to 2.5 units under the word's foot, in the
+seal's own column, and the seal's picture is opaque to the top of its box: told to the word alone, the seal would
+still lie on the diamond (at Text 100 the diamond is most of what the seal hides). So the lap is read to the lower of
+the two feet and SEVEN files move, not six: Buy confirm single_purchase on the computer at Text 125 moves by 1.5
+units, where the seal laps the rule alone. If the pick is wrong: `HEAD` in src/ui/binders/g2/prompt-clear.ts loses
+its second name and the count is six again; one line and one figure of the test.
+
+### What was built
+
+- `src/ui/binders/g2/prompt-clear.ts` (new): `layClear(elements)` finds the file's dim, takes for the prompt the first
+  thing over it that holds a part `seal`, reads every box from the file's corner, and where a seal of the prompt laps a
+  thing under the dim whose name ends ` head word` or ` head rule` moves the prompt and every thing over the dim that
+  the file lays inside the prompt's box down by the greatest lap (the head's foot less the seal's top). The lit wallet
+  over the dim lies outside the prompt and stays. A moved prompt laps nothing, so a second call moves nothing.
+  `cleared(bind)` is the binder's wrapper.
+- `src/ui/binders/buy_confirm.ts`, `refund_confirm.ts`: `bind` goes through `cleared`. Nothing else of them moved.
+- `tests/ui/binders/prompt-over-head.test.ts` (new, the failing test first), four tests on all 156 carried files of
+  the two screens (132 + 24; four windows at Text 100, 125 and 150): the files are read; bound, no seal of a prompt
+  laps a dimmed head; the prompt moves whole and by the lap alone, and where nothing laps every thing over the dim
+  stands on the file's own row; the prompt whole, its buttons with it, stays inside the window.
+- `tests/ui/binders/g2-view.test.ts`: its own re-making of what a binder shows takes the same step (it failed on the
+  two screens until it did: MEASURED, the first run of the folder on the cure, 2 failed of 860).
+
+### MEASURED
+
+- RED on a4d69f23 (the test alone over 7e5f7176): 2 failed, 2 passed. "bound, 7 of 156 files lay a prompt's seal on a
+  dimmed head"; the prompt had moved in none of the seven.
+- GREEN on c32308a5: 4 passed. Bound, 0 of 156 lap. 7 prompts stand lower by their file's lap; 149 of 149 files where
+  nothing laps lay every thing over the dim on the file's own row; 0 of 156 prompts hold a thing outside the window;
+  the least room under a prompt is 24.0 units of 393.0 (buy_confirm/single_purchase_sideways_phone_t150.json, a file
+  that does not move).
+
+| file (all on the computer) | the lap on the head = the move | of it on the word |
+|---|---|---|
+| buy_confirm/single_purchase_computer_t125.json | 1.5 | 0.0 |
+| buy_confirm/single_purchase_computer_t150.json | 18.0 | 16.0 |
+| buy_confirm/upgrade_rank_computer.json | 18.5 | 16.0 |
+| buy_confirm/upgrade_rank_computer_t125.json | 35.5 | 33.0 |
+| buy_confirm/upgrade_rank_computer_t150.json | 51.5 | 49.5 |
+| refund_confirm/refund_with_saved_run_computer_t125.json | 12.5 | 10.0 |
+| refund_confirm/refund_with_saved_run_computer_t150.json | 65.5 | 63.5 |
+
+- THE LIST on c32308a5 (tests/ui whole and the tests of the app and the tools that ride on my files; the whole
+  `npm test` is NOT run, by the disk rule): 388 files: 387 passed, 0 failed, 1 skipped; 4,711 tests: 4,686 passed,
+  0 failed, 20 expected fail, 5 skipped; 2,588.99 s. tsc exit 0; plan-values --check exit 0; `npm run build` exit 0;
+  carry-layouts --check exit 0; panel_rules.py --check exit 0; frame-faces.py --check exit 0; skips --check exit 0.
+  This record is the one file that moved after those runs.
+
+### The sheet (not committed; mailed)
+
+`prompt-clear-computer.png`, 1404 x 3072, 2,651,398 bytes: eight pairs of the game's own page on the computer, live,
+a new save, before (the two binders as of 7e5f7176) | after | where they differ, each cut to the same box around the
+two seals. The script proves each pair differs in its cut or stops: upgrade_rank at Text 100, 125, 150; single_purchase
+at Text 125, 150; refund_with_saved_run at Text 125, 150 (seven pairs UNLIKE); single_purchase at Text 100 is ALIKE
+(nothing laps, nothing moves). No fault on the page's console in any of the sixteen stills.
+
+### Facts left, no cure
+
+- The two seals stand 22.5 units apart across at Text 100 (the lead: "a fact, no cure").
+- The moved prompt's top edge now lies lower on the dimmed plates under the head; that is the prompt over the panel
+  as before, lower by the move.
+
+### NOT DONE
+
+- O2222 (the price's move in `layPrice`): waits on the third helper's pill rule reaching main.
+- O2115 (the pale face): waits on the lead's ruling.
+
 ## EVERY HOOK OF tests/ui/binders THAT READS THE CARRIED FILES CARRIES THE NAMED LIMIT (Dec 9, 2026, 4:03 AM MT, clock read)
 
 The lead's ruling of Dec 9, 3:57 AM MT on my question: "YES, AND WIDER THAN YOUR PICK. Every beforeAll of
