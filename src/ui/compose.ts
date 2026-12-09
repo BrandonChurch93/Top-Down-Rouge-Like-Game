@@ -1671,6 +1671,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     ground: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect, true) : null),
     ends: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceEnds(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
     frame: (item) => (item.kind !== 'text' && item.piece !== undefined ? frameRows(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+    toggle: (item) => item.kind !== 'text' && item.piece?.part === TOGGLE_TRACK,
     wide: (item) => wides.get(item) ?? null,
     rows: (item) => {
       const drawn = item.kind !== 'text' && item.piece !== undefined ? layPart(COMMITTED, item.piece, item.rect) : null;

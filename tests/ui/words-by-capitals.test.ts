@@ -280,6 +280,8 @@ describe('the label of a row over its switch stands so that the group, the label
   const VALUE: Rect = { x: 380, y: 260, width: 100, height: 80 };
   const LABEL: Rect = { x: 120, y: 124, width: 400, height: 72 };
   const foot = (r: Rect): number => r.y + r.height;
+  /** How near two middles are that are one: what a sum of laid lengths may add, far under a pixel. */
+  const HAIR_PX = 1e-6;
   const switched = (row: Item, track: Item, face: { top: number; foot: number } | null): PlateWords => ({ ...kit(new Map()), frame: (item) => (item === row ? face : null), toggle: (item) => item === track });
   /** Where the label's middle stands when the body, its capitals' top to the switch's foot, has its middle on the middle of the face. */
   const LAID = FACE.top + FACE.foot - foot(TRACK) + CAPS / 2;
@@ -290,7 +292,8 @@ describe('the label of a row over its switch stands so that the group, the label
     const value = word('ON', { ...VALUE }, { align: 'right' });
     capsOnPlates([row, label, value, track, knob], switched(row, track, FACE));
     expect(LAID).not.toBe(middle(LABEL));
-    expect([middle(label.rect), value.rect.y, track.rect.y, knob.rect.y]).toEqual([LAID, VALUE.y, TRACK.y, KNOB.y]);
+    expect(Math.abs(middle(label.rect) - LAID)).toBeLessThan(HAIR_PX);
+    expect([value.rect.y, track.rect.y, knob.rect.y]).toEqual([VALUE.y, TRACK.y, KNOB.y]);
   }, LIMIT_MS);
 
   it('a label on two lines is moved by the same law: over a switch whose foot stands lower, the block stands as much higher', () => {
