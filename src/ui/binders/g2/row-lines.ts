@@ -28,6 +28,13 @@
 // `caps`). So the body here runs from the first line's `ascent` to the last line's baseline: the cure is measured
 // by that judge. A first line of capitals and stemless letters alone is told that much too tall: under one px
 // at the sizes of these rows.
+// THE LAST LINE, PICK: where two words stand side by side on the last line at two sizes (a label and the figure
+// beside it, each by its own capitals in a room of one height), their baselines part by some px. The judge takes
+// for the body's foot the baseline of the words whose INK reaches the foot of all the ink (within the rule's own
+// measure): a label with a tail under its line is that word, the larger figure beside it is not. So here: of
+// each word the foot of its ink is its last baseline and under it the deepest tail of the letters of its last
+// line (face-ink.json `tails`, `hangs`); the body's foot is the lowest baseline of the words whose ink ends
+// within the rule's measure of the lowest ink.
 // THE STEP, PICK: the group moves by whole HALVES of a unit, as the carried files are laid; by whole units where a
 // word of it stands by its lines, for the painter stands such a baseline on a whole unit (src/ui/paint.ts
 // `wordPlace`) and a half would part the lines by one. So the group ends within a quarter of a unit of the
@@ -59,13 +66,17 @@ const UNIT = 1;
 const GRAIN = UNIT / HALF;
 /** One line: a word drawn on it and set in the middle of its box stands by its capitals. */
 const ONE_LINE = 1;
+/** The rule's own measure: "within 2 px of the middle" (the lead, Dec 7, 2026, 1:00 PM MT); the judge takes ink within it for one foot. */
+const RULE_PX = 2;
 
 const STYLES = (styles as unknown as { styles: Record<string, { weight?: number } | undefined> }).styles;
 const FACES = (faces as unknown as { parts: Record<string, { top: number; foot: number } | undefined> }).parts;
-const LINE = ink as unknown as { rise: number; fall: number; weights: Record<string, { ascent: number; caps: number } | undefined> };
+const LINE = ink as unknown as { rise: number; fall: number; weights: Record<string, { ascent: number; caps: number; tails?: Record<string, number>; hangs?: Record<string, number> } | undefined> };
+/** How far under its line the ink of `said` reaches, in ems: the deepest tail of its letters. */
+const tailOf = (face: { tails?: Record<string, number>; hangs?: Record<string, number> }, said: string): number => Math.max(0, ...[...said].map((letter) => face.tails?.[letter] ?? face.hangs?.[letter] ?? 0));
 
-/** Where the letters of a word's lines stand, down from where its box is told from: the top of the first line's ink and the last line's baseline; `lined`: the word stands by its lines, not by its capitals. */
-export interface Body { top: number; base: number; lined: boolean }
+/** Where the letters of a word's lines stand, down from where its box is told from: the top of the first line's ink, the last line's baseline and the foot of the last line's ink; `lined`: the word stands by its lines, not by its capitals. */
+export interface Body { top: number; base: number; foot: number; lined: boolean }
 
 /**
  * The body of a word as the painter sets the word in its box, in the units of the box. `origin`: where the nought
@@ -89,9 +100,10 @@ export function bodyOf(el: LayoutElement, file: Room, origin: number = 0): Body 
   if (told === null || told.length === 0 || told.length > given) return null;
   const [top, tall] = [el.box[Y]!, el.box[H]!];
   const stems = face.ascent * size;
+  const tail = tailOf(face, told[told.length - ONE_LINE]!) * size;
   if (told.length === ONE_LINE && el.valign !== 'top' && el.valign !== 'bottom') {
     const base = top + tall / HALF + caps / HALF;
-    return { top: base - stems, base, lined: false };
+    return { top: base - stems, base, foot: base + tail, lined: false };
   }
   const line = size * Math.max(el.line_height ?? LINE_HEIGHT, UNIT);
   const all = line * told.length;
@@ -104,13 +116,13 @@ export function bodyOf(el: LayoutElement, file: Room, origin: number = 0): Body 
     const px = referenceSize(file.shape as Family).pxPerPt;
     const rows = (Math.round(caps * px) + UNIT) / px;
     const base = Math.round((origin + top + tall / HALF + rows / HALF - more / HALF) / UNIT) * UNIT - origin;
-    return { top: base - stems, base: base + more, lined: true };
+    return { top: base - stems, base: base + more, foot: base + more + tail, lined: true };
   }
   // A word that names its place in its box stands by its lines (the painter's sum, `lineBox`, `wordPlace`): from
   // the box's top or its foot, the first baseline under the line's top by what the face keeps, then on a whole unit.
   const first = el.valign === 'top' ? top : top + tall - all;
   const base = Math.round((origin + first + baseUnder(line, { rise: Math.round(LINE.rise * size), fall: Math.round(LINE.fall * size), unit: UNIT })) / UNIT) * UNIT - origin;
-  return { top: base - stems, base: base + more, lined: true };
+  return { top: base - stems, base: base + more, foot: base + more + tail, lined: true };
 }
 
 /**
@@ -130,7 +142,7 @@ export function topIn(elements: readonly LayoutElement[], el: LayoutElement, fro
 
 /**
  * THE LINES TOGETHER: `group`, the words of a row and what rides with them, move up or down by one step, so that
- * the body of the words (the highest top to the lowest baseline) has its middle on the middle
+ * the body of the words (the highest top to the last line's baseline, see THE LAST LINE) has its middle on the middle
  * of the painted face of `row`, the frame they stand on. `from`: where the row's top stands in the units the
  * group's boxes are told in: nought for the row's own children, the row's own top for what is laid after it
  * beside it. `origin`: where the nought of the group's boxes stands in the window (`topIn` of the row for its own
@@ -149,7 +161,10 @@ export function layLines(row: LayoutElement, group: readonly LayoutElement[], fi
   if (words.length === 0 || bodies.some((body) => body === null)) return 0;
   const told = bodies as Body[];
   const on = from + (face.top * laid.scale + row.box[H]! - face.foot * laid.scale) / HALF;
-  const stands = (Math.min(...told.map((body) => body.top)) + Math.max(...told.map((body) => body.base))) / HALF;
+  const near = RULE_PX / referenceSize(file.shape as Family).pxPerPt;
+  const lowest = Math.max(...told.map((body) => body.foot));
+  const line = Math.max(...told.filter((body) => lowest - body.foot <= near).map((body) => body.base));
+  const stands = (Math.min(...told.map((body) => body.top)) + line) / HALF;
   const grain = told.some((body) => body.lined) ? UNIT : GRAIN;
   const by = Math.round((on - stands) / grain) * grain;
   if (Math.abs(by) < HAIR) return 0;

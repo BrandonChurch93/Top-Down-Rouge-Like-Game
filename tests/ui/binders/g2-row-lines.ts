@@ -4,6 +4,10 @@
 // row's lines together the words' judge (tests/ui/words-middle.mjs; the lead's order of Dec 9, 2026, 6:47 AM MT)
 // reads the body "from its first capitals to its last line, as read": from the top of the first line's ink, the
 // stems of its small letters (src/ui/face-ink.json `ascent`), to the last line's baseline. So it is read here.
+// THE LAST LINE: of words side by side on the last line at two sizes the judge takes the baseline of those whose
+// INK reaches the foot of all the ink within the rule's measure (a label with a tail under its line, not the
+// larger figure beside it): the foot of a word's ink is told here by the deepest tail of the letters of its last
+// line (src/ui/face-ink.json `tails`, `hangs`).
 // HOW THE CAPITALS ARE READ (Node has no canvas): as tests/ui/binders/upgrades-stack.test.ts reads them: the
 // composer's own item and the painter's own sums of where a word's canvas is put (src/ui/paint.ts `lineBox`,
 // `wordPlace`; src/ui/strip-words.ts `inkRow` for a word the composer marks for its capitals), the lines the
@@ -30,7 +34,7 @@ const HALF = 2;
 const HAIR_PX = 0.01;
 /** The row of the table for the row's picture: how many rows in from the picture's top and from its foot its face begins. */
 const FACE = (faces as unknown as { parts: Record<string, { top: number; foot: number } | undefined> }).parts[ROW_PLATE];
-const LINE = ink as unknown as { rise: number; fall: number; weights: Record<string, { ascent: number } | undefined> };
+const LINE = ink as unknown as { rise: number; fall: number; weights: Record<string, { ascent: number; tails?: Record<string, number>; hangs?: Record<string, number> } | undefined> };
 
 type Word = Item & { kind: 'text' };
 export type Paint = typeof import('../../../src/ui/paint');
@@ -50,9 +54,10 @@ export async function painter(): Promise<Paint> {
  * Null where it is not read here: a word with a picture of its own, a word set by its ink, a word on more lines
  * than one that the composer tells no lines of, a face no table holds.
  */
-function bodyOf(paint: Paint, item: Word): { top: number; base: number } | null {
+function bodyOf(paint: Paint, item: Word): { top: number; base: number; foot: number } | null {
   const caps = capsOf(item.sizePx, item.weight);
-  const stems = LINE.weights[String(item.weight)]?.ascent;
+  const face = LINE.weights[String(item.weight)];
+  const stems = face?.ascent;
   const lines = item.told?.length ?? ONE;
   if (caps === null || stems === undefined || item.unit === undefined || item.icon !== undefined || item.ink === true || (item.lines > ONE && item.told === undefined)) return null;
   const fit = lines === ONE ? item.fit ?? ONE : ONE;
@@ -63,7 +68,10 @@ function bodyOf(paint: Paint, item: Word): { top: number; base: number } | null 
   const row = box.top + (box.base ?? NONE);
   const y = lines === ONE && item.caps === true ? inkRow(item.rect, caps, row, fit) - (item.lift ?? NONE) : paint.wordPlace(item.rect, item.align, item.valign, NONE, box, fit).y;
   const first = y + Math.round(row) * fit;
-  return { top: first - stems * item.sizePx * fit, base: first + (lines - ONE) * line * fit };
+  const base = first + (lines - ONE) * line * fit;
+  const last = item.told === undefined ? item.text : item.told[item.told.length - ONE] ?? item.text;
+  const tail = Math.max(NONE, ...[...last].map((letter) => face?.tails?.[letter] ?? face?.hangs?.[letter] ?? NONE));
+  return { top: first - stems * item.sizePx * fit, base, foot: base + tail * item.sizePx * fit };
 }
 
 /** A row plate with what it carries: the words on it as they say; how far the middle of their body, taken together, stands off the middle of the plate's painted face (`off`, px; under nought is high; null where a word of it is not read); and how far that body passes the face, over its top or under its foot (`out`, px; nought or less where it stands on the face). */
@@ -81,7 +89,8 @@ export function rowsRead(paint: Paint, items: readonly Item[]): RowRead[] | null
     if (words.length === NONE) continue;
     const bodies = words.map((word) => bodyOf(paint, word));
     const [faceTop, faceFoot] = [plate.rect.y + FACE.top * laid.scale, plate.rect.y + plate.rect.height - FACE.foot * laid.scale];
-    const read = bodies.every((body) => body !== null) ? { top: Math.min(...bodies.map((body) => body!.top)), base: Math.max(...bodies.map((body) => body!.base)) } : null;
+    const lowest = Math.max(...bodies.map((body) => body?.foot ?? NONE));
+    const read = bodies.every((body) => body !== null) ? { top: Math.min(...bodies.map((body) => body!.top)), base: Math.max(...bodies.filter((body) => lowest - body!.foot <= RULE_PX).map((body) => body!.base)) } : null;
     out.push({ texts: words.map((word) => word.text), off: read === null ? null : (read.top + read.base) / HALF - (faceTop + faceFoot) / HALF, out: read === null ? null : Math.max(faceTop - read.top, read.base - faceFoot), rect: plate.rect });
   }
   return out;
