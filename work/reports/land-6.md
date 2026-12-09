@@ -2,6 +2,16 @@
 
 Newest on top. Every claim is MEASURED (run by me, on the tree named), STATED (read, not run) or UNKNOWN.
 
+## THE KEEPER'S NUMBERS IN THE TWO ROWS, Dec 9, 2026, 4:05 PM MT
+
+The keeper's mail of 4:05 PM MT (STATED): D1 is his row O2358 (the giants of LR74 no rule's file answers), D2
+his row O2359 (level 4 of all eight lands); both the enemies' builder's. The two rows of
+tests/tools/skips.list.ts now say so in `lifts`; the table below named them in words. Nothing else moved.
+MEASURED on this tree: `node tools/skips.mjs --check` exit 0 (140 places, 140 rows, PASS);
+`NO_COLOR=1 npx vitest run tests/tools/skips.test.ts`: 14 passed of 14. NOT RUN anew: tests/lands/la6 (no file
+of it moved since the run of 4:01:31 PM below), tsc (no file of code but the list moved; the list is read by
+the skips test).
+
 ## THE LAND'S HEAD GREEN BY RULE R47, Dec 9, 2026, 4:03 PM MT: D1 and D2 carried as expected fails, each with its row
 
 The lead's ld6d of 3:42 PM MT: "RULE R47 for every land (ruled 3:41 PM): a land head rides a round only green.
