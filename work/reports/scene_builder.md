@@ -4,6 +4,70 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## ROW O1693: THE MEASURE OF THE LAID BOX AGAINST CASTELLAN VANE'S PAINTED LEGS, ON MAIN 8c47a60e (the lead's order of Dec 8, 9:17 PM MT, point 5; written Dec 8, 10:36 PM MT by my clock)
+
+NO CHANGE TO THE GAME: figures and a sheet, no code sha. Every tool is scratch under out/ (git ignores it).
+
+HOW (MEASURED, all of it by a scratch page that runs the game's own LevelView on the real packs of main 8c47a60e,
+a ride played step by step, one picture drawn a step at the tick's end, software drawing, SwiftShader):
+his pictures are drawn alone on black and on white for the strength of his paint; the mark's edge lines are drawn
+alone as the game shows them, and again with no box of his answered (sink.laidBox none, sink.coverBox less his
+rows); at the steps of the sweep the whole picture is drawn both ways and compared. "Plain" paint is 128 of 255
+strong or more, "faint" 8 or more; "his legs" is MY OWN RULE, the lowest quarter of the height of his plain paint.
+
+WHICH RIDES AND WHICH STEPS (MEASURED):
+- the STORED ride judged/la1-10-all-seed-20261203-ipad.json (iPad 2048x1536, as played), steps 57881 to 61983:
+  4,103 steps asked, 1,512 with a mark of his listed; the sweep's warning on 324 of them (steps 57971-58057 aim
+  down-left, 58177-58263 down-right, 58597-58671 right, 58791-58865 up-right), its strike on 84;
+- a SCRATCH ride of a bot on main's data (rider all, LA1.10, seed 1; not stored), computer 1920x1080, steps
+  58769 to 62986: 1,503 with a mark of his; the warning on 324 (aims down, up-left, down, right), strike 84;
+- the same bot, upright phone 1179x2556, steps 59992 to 63329: 1,185 with a mark; the warning on 150 (aims
+  down, left), strike 42.
+
+THE FIGURES (MEASURED; least / middle / most a step; the three windows agree in L):
+1. THE BOX HOLDS HIM: on all 4,200 steps with a mark, 0 painted px of his (plain or faint) outside the box of
+   that picture or the grown box; 0 px of the shown edge lines over any paint of his; 0 inside the grown box.
+2. THE BOX OF ONE PICTURE IS TIGHT to his paint with the shadow, in the warning: within 0.5 px top and bottom,
+   0 to 3.2 px at the sides. The GROWN box (every picture of his since the mark first stood), in the warning: 2.20 / 2.73 /
+   2.90 L wide, 2.66 / 2.81 / 2.85 L high; up to 0.76 L higher than that picture; 20 / 25 / 30 in 100 of it
+   is plain paint, 32 / 38 / 48 in 100 any paint.
+3. AGAINST THE LEGS, in the warning: the box ends 0.33 to 0.35 L under his boots (the shadow's picture lies
+   there, 35 in 100 strong); it reaches 0.32 / 0.52 / 0.81 L left of his legs and the same right of them (iPad
+   26 / 41 / 64 px; computer 21 / 33 / 52 px; phone 31 / 50 / 78 px). The legs are 1.33 / 1.59 / 2.02 L wide (iPad).
+   On every card of his: up to 1.65 L beside the legs.
+4. WHAT THE BOXES TAKE of the edge lines laid over the weapons' looks, in the warning, px a step: iPad 574 /
+   696 / 1,875; computer 11 / 575 / 1,220; phone 16 / 1,171 / 1,335. Of them over his plain paint (the only px
+   the cut is needed for): 0 / 0 / 716, 0 / 0 / 561, 0 / 0 / 141, and on under half of the steps (150 of 324,
+   145 of 324, 36 of 150: the sweeps whose mark starts under his boots). Over his shadow: up to 372 / 248 /
+   576. Over NO paint of his: iPad 392 / 592 / 1,256; computer 11 / 341 / 667; phone 16 / 603 / 759.
+5. WHAT THE EYE LOSES: px of the whole picture that differ with his boxes and without, over no paint of his,
+   in the warning: iPad 4 / 139 / 565; computer 0 / 176 / 647; phone 52 / 464 / 1,260 (a channel differs by
+   up to 247 of 255). Fewer than point 4, because the mark's own line on the ground still stands under the cut:
+   the picture changes only where a weapon's look lies over the mark's edge inside the box or its fade, and
+   there the look now covers the edge (sheet, row 1: a white light over the edge beside his shadow).
+6. The nearest shown edge px to his plain paint, in the warning: 0.53 / 0.60 / 1.07 L (iPad), 0.41 L at the
+   least (computer), 0.47 L (phone); in the strike 0.32 L at the least; on all his cards 0.08 L.
+7. The mark on the ground is listed under him: it shows through his shadow on every step of the warning on the
+   iPad (98 to 1,468 px) and is hidden by his plain paint where the mark starts under his boots.
+
+A SIDE FINDING, NAMED, NOT CURED (MEASURED; cause UNKNOWN, not looked for): where the edge line is cut at his
+box, what is left of it shows pin holes of 1 to 3 px about 13 px apart along the mark's straight sides, further
+than 60 px from the box: iPad on 260 of 324 steps of the warning, up to 144 px a step; computer 319 of 324, up
+to 92; phone 147 of 150, up to 192. With no box answered the line has none. They are seen in the picture only
+where a weapon's look lies over the line. The line's laying is the marks' painter's.
+
+THE SHEET (out/, mailed): O1693-laid-box-against-painted-legs.jpg, 1980x3114: six last pictures of a warning
+(iPad 58057, 58671, 58865; computer 58945, 59175; phone 60156), each at true size with the two boxes, the legs
+magnified, and the same cut as a map. My own faults are listed on it.
+
+UNKNOWN: the pictures the game draws between two ticks; a graphics card's drawing; a sweep aimed straight up
+(the nearest met: up-left on the computer's ride, up-right on the stored one); the sideways phone; the other
+lords; which frames of his other cards were drawn (the frames' names were kept on the six pictures alone, all
+p1-v1-tell); the whole-picture comparison on his other cards (made at the sweep's steps alone); the two ticks
+of the bodies' painter's own ride (rides on main's data differ, so they were not found again); the cause of the
+pin holes.
+
+
 ## ROW O2138: WHERE THE CAP FINDS NO RECTANGLE THE GROUND LOOKS' BOX IS NOT SHOWN; AND THE MEASURE ON A RIDE AS PLAYED (the lead's ruling of Dec 8, 4:11 PM MT and the asks of 8:33 PM and 8:52 PM MT; written Dec 8, 9:11 PM MT by my clock)
 
 THE HAND-IN: 03144b5b21d85b1180491aa9bd41a2c4e563ec28 on scene-o2138 (pushed as agent/scene-dead), ONE sha: my tip
