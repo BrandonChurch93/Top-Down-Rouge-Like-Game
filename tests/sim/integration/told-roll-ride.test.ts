@@ -8,7 +8,7 @@
 //   rule 2: "A side told that still stands rules after the let-go as it did before it. The told side is no
 //     part of `rider.dir`".
 // And kit/addenda/046-at-a-let-go-he-keeps-the-way-he-rode.md, rule 1: "On the tick the steering falls
-// silent after a ride, rider.dir is set to the way he had rider_stop_s before his last steering sample."
+// silent after a ride, `rider.dir` is set to the way he had `rider_stop_s` before his last steering sample."
 // The rider's own file holds "a telling since is laid over it" on a fixture whose one module is the rider
 // (tests/sim/rider/let-go.test.ts, (o)), with the telling over before the roll begins. The sibling
 // let-go-ride.test.ts rides the neighbour on the real loop with the telling taken away long before the
