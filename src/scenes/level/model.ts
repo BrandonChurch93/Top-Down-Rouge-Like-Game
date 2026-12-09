@@ -319,6 +319,47 @@ function heldBetween(v: number, lo: number, hi: number): number {
   return lo > hi ? (lo + hi) / 2 : v < lo ? lo : v > hi ? hi : v;
 }
 
+/**
+ * The rectangle the gold cue of an elite coming on is held in (comingHold): the view of a picture, its top
+ * the foot of the top strip. In L of the ground, y down.
+ */
+export interface ComingField { left: number; right: number; top: number; bottom: number }
+/** What comingHold is asked with. */
+export interface ComingHoldAsk {
+  /** His drawn place in the picture. */
+  x: number;
+  y: number;
+  /** His way is upright (through the top or the bottom edge); else level (through a side edge). */
+  upright: boolean;
+  /** His radius. */
+  radius: number;
+  field: ComingField;
+  /** One point of the picture's screen in L (0: a list drawn for no screen), for the marks' painter's read. */
+  pointL: number;
+}
+/**
+ * THE HOLD OF THE GOLD CUE (kinds.ts, RING_COMING): the second place of the cue of an elite coming on, his
+ * drawn place held inside the field. The ONE place the hold is said (the lead's order of Dec 9, 2026, 5:57
+ * AM MT, on the marks' painter's mend of his tests, whose helper said these lines a second time: "the hold
+ * as ONE exported function of the scene ... the model calling it, nothing drawn otherwise"): the model's
+ * list asks it for every cue, and a test that lays a cue as the scene lists it asks it too.
+ * The rulings it holds are told where the list asks it (list(), the gold cue: ACROSS HIS WAY, 2:52 AM MT;
+ * UNDER THE TOP, 3:31 AM MT; ON THE PLAN'S BORDER, 4:55 AM MT): at each edge the inner of the plan's border
+ * (kinds.ts, edgeMarkerInsetsL) and of the hold across his way (his radius; under the top on a level way
+ * the marks' painter's comingTopL, his radius at the least). A field narrower than its two holds: its
+ * middle. `out` is written and given back (the list hands its own, so that a picture makes no object).
+ */
+export function comingHold(ask: ComingHoldAsk, out: { x: number; y: number } = { x: 0, y: 0 }): { x: number; y: number } {
+  const border = edgeMarkerInsetsL();
+  const inset = ask.radius;
+  const under = Math.max(border.underStrip, ask.upright ? 0 : Math.max(inset, comingTopL(ask.radius, ask.pointL)));
+  const sideIn = Math.max(border.sides, ask.upright ? inset : 0);
+  const footIn = Math.max(border.sides, ask.upright ? 0 : inset);
+  out.x = heldBetween(ask.x, ask.field.left + sideIn, ask.field.right - sideIn);
+  out.y = heldBetween(ask.y, ask.field.top + under, ask.field.bottom - footIn);
+  return out;
+}
+
 /** 1 for a mark that is laid under every other mark (the look `neutral`), 0 for the others. */
 function underMarks(h: Hazard): number {
   return isPlainNeutral(h) ? 1 : 0;
@@ -697,8 +738,9 @@ export class SceneModel {
   private readonly comings = new Map<number, Coming>();
   private readonly comingLasts = ticksOf(eliteComingS());
   private readonly comingFrom = eliteComingFromL();
-  /** The plan's border the coming cue's second place stands on (kinds.ts, edgeMarkerInsetsL). */
-  private readonly comingBorder = edgeMarkerInsetsL();
+  /** What the hold of a coming cue is asked with and what it answers, used again at every cue (comingHold). */
+  private readonly holdAsk: ComingHoldAsk = { x: 0, y: 0, upright: false, radius: 0, field: { left: 0, right: 0, top: 0, bottom: 0 }, pointL: 0 };
+  private readonly holdAt = { x: 0, y: 0 };
   /** The elites whose going cue or coming cue the pictures of the last tick list (cuedBodies). */
   private readonly cued: number[] = [];
   private readonly pool: DrawItem[] = [];
@@ -1537,12 +1579,14 @@ export class SceneModel {
       // marks' painter on Dec 3, 2026, 2:13 PM MT: an elite from above had his cue gone while his body was
       // still behind the top HUD strip, since the rules count his first tick on screen from the view's own
       // top; weighed by the lead's order of 2:35 PM MT): the cue's time is counted from the first tick the
-      // rules have him on screen AND not the whole of his box is above the strip's lower side, which is the
-      // rules' own word for "on screen" (game-plan/BALANCE-feel.md l.404) with the view's top moved to
-      // where the second place of the cue is held (list(), `top`). Where the strip hides nothing of him at
-      // the rules' tick, that tick stands, so the other three edges and a view with no strip are as before.
-      // A cue from above so outlasts his arrival's grace by the ticks he spends behind the strip. To undo:
-      // `shown` is the rules' tick at once.
+      // rules have him on screen AND some of his box is in the field (THE FIELD, above: until the lead's
+      // ruling of Dec 9, 2026, 5:46 AM MT it asked the strip's lower side alone, so the time could begin
+      // while he stood beside the field), which is the rules' own word for "on screen" (game-plan/
+      // BALANCE-feel.md l.404) with the view's top moved to where the second place of the cue is held
+      // (list(), `top`). Where the strip hides nothing of him at the rules' tick, that tick stands, so the
+      // other three edges and a view with no strip are as before. A cue from above so outlasts his
+      // arrival's grace by the ticks he spends behind the strip. To undo: `shown` is the rules' tick at
+      // once.
       if (c.shown < 0) {
         if (inField) c.shown = c.hid ? now : e.onScreenTick;
         else { this.comingWay(state, e); c.hid = true; }
@@ -4640,15 +4684,22 @@ export class SceneModel {
       // edgeMarkerInsetsL; src/ui/edge-marker.ts, hudSafe), in the view of this picture. It ends the PICK
       // of the rectangle above for the second place; `top` stays the strip's foot, which the border is
       // counted from.
-      const inset = e.radius;
-      const border = this.comingBorder;
+      // THE HOLD ITSELF is one function (comingHold, above; the lead's order of Dec 9, 2026, 5:57 AM MT),
+      // asked here with his drawn place, his way, his radius, the field of this picture and its point.
+      const ask = this.holdAsk;
+      ask.x = x;
+      ask.y = y;
       // His way is upright (through the top or the bottom edge) or level (through a side edge).
-      const upright = c.dy !== 0;
-      const under = Math.max(border.underStrip, upright ? 0 : Math.max(inset, comingTopL(e.radius, this.pointLOf(cam))));
-      const sideIn = Math.max(border.sides, upright ? inset : 0);
-      const footIn = Math.max(border.sides, upright ? 0 : inset);
-      it.x2 = heldBetween(x, cam.x - halfW + sideIn, cam.x + halfW - sideIn);
-      it.y2 = heldBetween(y, top + under, cam.y + halfH - footIn);
+      ask.upright = c.dy !== 0;
+      ask.radius = e.radius;
+      ask.field.left = cam.x - halfW;
+      ask.field.right = cam.x + halfW;
+      ask.field.top = top;
+      ask.field.bottom = cam.y + halfH;
+      ask.pointL = this.pointLOf(cam);
+      const held = comingHold(ask, this.holdAt);
+      it.x2 = held.x;
+      it.y2 = held.y;
       // How far over his place the top of his health mark is, in L, by the painters registered now (asked
       // by the marks' painter; the lead's yes of the same mail): a cue laid over him starts clear of it.
       // 0 on a form with no health mark.
