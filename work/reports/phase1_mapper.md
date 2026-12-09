@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 7:20 PM MT, Dec 8: T60 has landed; OWED rev 194, the landing rev, in the making
+
+- STATED (the lead's mail of 7:14 PM MT, thing 117): round T60 landed; origin main is 8c47a60e7bf0c8662b0ecb8d8a61f4b473061a6d; rev 193 is received, form clean, and goes into the first cut of the round after; "Take 8c47a60e under your next rev."
+- MEASURED by me by git after a fetch of that sha alone at 7:16 PM MT (free disk read first, 1,287 MB): its first parent is the old main c367cc51, its second dfa00802, whose one parent is the tested head 5e30cdf8; its tree is 52eab1c5; against the old main it moves 796 paths (494 added, 286 changed, 16 removed, by `git diff --no-renames --name-status`); the tested head and the landed main differ in `work/PICKS.md` alone. Rev 190 de9ccf64 is under it; rev 191 and rev 193 are not.
+- MEASURED: two merges of mine, neither a hand-in: `agent/phase2-map` a4078b02ee72c1d7376c8822072dcdc6344e8ef3, main under rev 193, made 7:16 PM MT, which differs from main in `work/OWED.md` alone (not pushed yet: it goes with rev 194); `agent/parts` 049ddc1c0e908c80aa4377a976c207af7709dd77, main under this report, made 7:20 PM MT, which differs from main in this report alone.
+- IN THE MAKING: rev 194 over that merge: the lead's things 116 and 117, and the sweep by RULE G2 over the open rows whose wait names T60 or a sha that landed with it. MEASURED by my script on the store of rev 193: 117 open rows name a sha that landed with T60; each is read before it is closed, moved or left.
+- NOT RUN: the whole npm test, tsc, the build. Free disk 1,322 MB at 7:20 PM MT after the two merges and the removal of scratch files of mine outside every clone (MEASURED by `df`).
+
 ## 6:27 PM MT, Dec 8: OWED rev 193 handed in
 
 - HAND-IN: rev 193 is b90983dc4d2a15e4514bcee42cb2eeb98188b8b2 on `agent/phase2-map`, written 6:18 PM MT, pushed 6:26 PM MT, mailed to the lead at 6:26 PM MT (each a clock read). MEASURED by `git log` and `git diff --no-renames --name-status`: one parent, rev 192 bb233b479e8823321e7ef53382ba471862345998; one path, `work/OWED.md`. The trailer stands once; the trailer check before the push reads no empty field. `src/data/MANIFEST.json` is not moved; no stored ride is moved. It is not for T60 (STATED, the lead's mail of 6:05 PM MT).
