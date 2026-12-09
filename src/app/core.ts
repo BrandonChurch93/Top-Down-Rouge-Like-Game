@@ -1784,6 +1784,9 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null) chestShowStep(state, report.events);
     // The Runner that got away is the event's alone (the fight's record is gone with it): kept for its notice.
     if (sim !== null) ui.gotAway = gotAwayOf(report.events, state, ui.gotAway);
+    // What End the run or a Restart would bank now (RunFacts.endKeeps; the lead's order of Dec 9, 2026, 12:53 AM MT,
+    // O2199): the share of the data, rounded down as the field rounds it; the prompts say it, and no binder works it out.
+    if (sim !== null) ui.endKeeps = Math.floor(state.gold.collected * data.number('gold_kept_on_death'));
     // The game's own Pause has ended, or the ride has: its cause is no longer the screen's (RunFacts.selfPause).
     if ((ui.selfPause ?? null) !== null && (state.run.pause === null || state.run.end !== null)) ui.selfPause = null;
     if (sim !== null) revealLoan(state);
