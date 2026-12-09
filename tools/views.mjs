@@ -798,7 +798,7 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
           if (hand !== null) await turnBack(hand, turned);
           const proof = await stateProof(opened.page, path, replay, step, headless);
           const flashingTold = await toldFlashing(opened.page, job.flashing);
-          done.push({ ...base, ...from, flashingTold, run: now, screen, ...proof, ...(turned === null ? {} : { scroll: view.scroll, turns: turned.turns, plainSha256: turned.first }), bytes: still.bytes, sha256: still.sha256, width: still.width, height: still.height, seconds: secondsSince(startedAt) });
+          done.push({ ...base, ...from, flashingTold, run: now, screen, ...proof, ...(turned === null ? {} : { scroll: view.scroll, turns: turned.turns, ...(turned.place === undefined ? {} : { wheelAt: turned.place }), plainSha256: turned.first }), bytes: still.bytes, sha256: still.sha256, width: still.width, height: still.height, seconds: secondsSince(startedAt) });
           continue;
         }
         // The clip: its pictures one after another, then the encoder.
