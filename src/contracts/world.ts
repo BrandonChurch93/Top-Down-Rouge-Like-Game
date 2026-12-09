@@ -1264,14 +1264,15 @@ export interface WorldPainter {
   (item: WorldItem, sink: WorldSink): void;
   /**
    * True on the painter of a look that is dimmed inside an enemy danger mark (kit/REQUESTS.md R88, the
-   * lead's ruling of Dec 4, 2026, 5:57 AM MT; game-plan/BALANCE-weapons.md l.1206, the weapons that "must
-   * hold their brightness down inside a mark", and l.1208, "inside an enemy danger mark, the listed weapons
+   * lead's ruling of Dec 4, 2026, 5:57 AM MT; game-plan/BALANCE-weapons.md l.1208, the weapons that "must
+   * hold their brightness down inside a mark", and l.1210, "inside an enemy danger mark, the listed weapons
    * draw at this share of their opacity ...; the mark itself is never dimmed"). The effects' painter sets
    * it on the listed looks; the scene reads it off the answer of `lookFor`. Absent: the look is not listed
-   * and is drawn as it is. A stand-in (no painter) is never listed. It is never false: a look that is not
-   * listed says nothing. On the painter of the Censer's look the word also says that outside a mark the
-   * scene shows its smoke up to censer_smoke_alpha_max_outside_mark (kit/addenda/049); every other listed
-   * ground look, and a Censer's painter that does not say it, up to weapon_ground_alpha_max.
+   * and is drawn as it is. A stand-in (no painter) carries no word; whether the scene thins its own stand-in
+   * of a listed weapon is the scene's rule. It is never false: a look that is not listed says nothing. On
+   * the painter of the Censer's look the word also says that outside a mark the scene shows its smoke up to
+   * censer_smoke_alpha_max_outside_mark (kit/addenda/049); every other listed ground look, and a Censer's
+   * painter that does not say it, up to weapon_ground_alpha_max.
    */
   readonly dimInMark?: true;
   /**
