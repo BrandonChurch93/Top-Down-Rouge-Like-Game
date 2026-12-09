@@ -1,5 +1,15 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 7:50 AM MT, Dec 9: a note, OWED rev 210 is being made; rev 209 is taken; nothing pushed of rev 210 yet
+
+- REV 209 374335201c7617e2917ec60e270c9afbb207aab7 IS TAKEN for the round after T61 in the place of rev 208, by the lead's mail of 7:32 AM MT, Dec 9 (STATED by him). My sixteen picks stand as mine until he says; the six points I could not place are owed by him (STATED, the same mail).
+- REV 210, SCOPE: seven mails, ending at the lead's of 7:36 AM MT: the second screens' helper's of 7:03 and 7:29 AM, the lead's of 7:23 AM (things 271 to 276), 7:28 AM (things 277 to 282), 7:32 AM (things 283 to 287) and 7:36 AM (things 288 to 293), and the weapons' builder's of 7:32 AM. The scope was stretched to the mail of 7:36 AM, MY PICK: it overtakes the lead's own thing 287, takes the Longbow sweep d5f70c96 and names a fault of the first ten minutes.
+- REV 210, STATE: its store ran clean at 7:41 AM MT: 1173 open rows of 2301 ids, 8 new (O2294 to O2301), 1 closed (O2286), 2 moved to the lead (O2290, O2259) (MEASURED by my script on the store, not on a page). By wait: the lead 429, nothing 372, another owner 186, Brandon 80, not owed 74, UNKNOWN 30, the data 2. The page is being written from 7:50 AM MT.
+- A MARK OF THE FIRST TEN MINUTES IS NEW: O2301, the second screens' helper's, the height of a row of the Build tab of the Pause, `src/ui/binders/pause.ts` (`bindBuildList`), on nothing; the mark is STATED by the lead's mail of 7:36 AM MT and the helper's own mail of 7:35 AM MT is not one I hold. It is cured in the sha of O2279 to O2282, a failing test first (STATED, the lead).
+- HEADS: read by `git ls-remote origin` at 7:32 AM MT, no fetch: main 988badfc still; two branches are new, `agent/weapons-longbow-clauses` d5f70c96 (the sha the lead takes) and `agent/rider-field-carrier-natural` a15d7a32 (no mail to me names it; it gets no row, UNKNOWN what it holds).
+- NOT RUN: the whole npm test, tsc, the build. `src/data/MANIFEST.json` does not move; no ride is stored.
+- DISK: 1,273 MB free at 7:50 AM MT (MEASURED, `df -m /home/user`); no new tree; nothing deleted inside `.git`.
+
 ## 7:29 AM MT, Dec 9: OWED rev 209 handed in, 374335201c7617e2917ec60e270c9afbb207aab7
 
 - THE REV: `agent/phase2-map` 374335201c7617e2917ec60e270c9afbb207aab7, one commit over rev 208 cf3b2d77, `work/OWED.md` alone; written 7:19 AM MT, pushed 7:27 AM MT, handed in by mail at 7:29 AM MT, Dec 9 (each a clock read). `src/data/MANIFEST.json` does not move; no stored ride moves and none is stored.
