@@ -16,9 +16,9 @@ import type { WorldPainter } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { DIM_MODES, DIM_TURN } from '../../../src/scenes/level/dim';
 import { shotClearL } from '../../../src/scenes/level/in-mark';
-import { GROUND_SHAPE_LOOKS, riderRadius } from '../../../src/scenes/level/kinds';
+import { GROUND_SHAPE_LOOKS, SHAPES_ON_THE_GROUND, isSmokeLook, riderRadius } from '../../../src/scenes/level/kinds';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
-import { register, unregister } from '../../../src/world/index';
+import { lookFor, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, ofTheCap, windowPx } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
@@ -267,5 +267,122 @@ describe('the view lays a listed look twice about the dim\'s bit where the pictu
     expect(turnsOf(boxOf(scene))).toEqual([]);
     // And every part of the box is a part of the layer's size again.
     for (const g of orderOf(boxOf(scene))) expect(g.measurable).toBe(true);
+  }, TEST_MS);
+});
+
+// ROW O2162 (the lead's ruling of Dec 8, 2026, 9:43 PM MT: "The stand-in of a weapon's ground look (no painter)
+// thins inside a danger mark as a listed look does, and where the listed looks give way round a drawn
+// missile ... thin EVERY ground look's stand-in"; game-plan/BALANCE-weapons.md l.1208 to l.1210).
+// A ground look is known as the scene knows it (kinds.ts: GROUND_SHAPE_LOOKS by the look, SHAPES_ON_THE_GROUND
+// by the look and the kind of the shape); its stand-in is what the scene lays where no painter is named.
+describe('the view lays the stand-in of a ground look twice about the dim\'s bit, as a listed look (row O2162)', () => {
+  /** Every ground look the scene knows that a circle can bear: by the look alone, and by the look and the circle. */
+  const GROUND: readonly string[] = [...GROUND_SHAPE_LOOKS, ...SHAPES_ON_THE_GROUND.filter(([, kind]) => kind === 'circle').map(([look]) => look)];
+  const groundOf = (box: Container): Container | undefined => (box.children as Container[]).find((c) => c.label === viewModule.GROUND_LAYER && c.visible);
+  const smokeOf = (box: Container): Container | undefined => (box.children as Container[]).find((c) => c.label === viewModule.SMOKE_LAYER && c.visible);
+
+  it('names ground looks to test, and no painter answers for them here', () => {
+    expect(GROUND.length).toBeGreaterThan(GROUND_SHAPE_LOOKS.length);
+    for (const look of GROUND) expect(lookFor('shape', look, 'base'), look).toBeNull();
+  });
+
+  it('inside a mark: the stand-in as asked outside and at the share inside, in the ground looks\' own layer, for every ground look', () => {
+    // Laid plainly (the dev page's control), a part's strength is the one asked, so the share can be read off it.
+    for (const capped of [false, true]) {
+      for (const look of GROUND) {
+        viewModule.setGroundCapped(capped);
+        const { scene } = bed((state, x, y) => {
+          mark(state);
+          shape(state, 1, look, x, y);
+        });
+        const layer = groundOf(boxOf(scene));
+        expect(layer, look).toBeDefined();
+        expect(turnsOf(layer!), `${look}, capped ${capped}`).toEqual(['write', 'written', 'out', 'in', 'off', 'clear']);
+        const out = between(layer!, 'out');
+        const inside = between(layer!, 'in');
+        expect(out.length, look).toBeGreaterThan(0);
+        expect(inside.length, look).toBe(out.length);
+        inside.forEach((g, i) => {
+          const o = out[i]!;
+          if (capped) expect(g.alpha, look).toBeLessThan(o.alpha);
+          else expect(g.alpha, look).toBe(o.alpha * SHARE);
+          expect(g.position.x).toBe(o.position.x);
+          expect(g.position.y).toBe(o.position.y);
+          expect(g.scale.x).toBe(o.scale.x);
+          expect(g.scale.y).toBe(o.scale.y);
+        });
+        // The marks laid for the bit are no part of the layer's size.
+        for (const g of between(layer!, 'write')) expect(g.measurable).toBe(false);
+        expect(viewModule.dimFacts.runs, look).toBe(1);
+        expect(viewModule.dimFacts.relaid, look).toBe(out.length);
+      }
+    }
+  }, TEST_MS);
+
+  it('round a drawn missile: the stand-in gives way as a listed look does', () => {
+    const clear = shotClearL();
+    const { scene } = bed((state, x, y) => {
+      mark(state, { shape: { kind: 'capsule', x0: x - clear, y0: y, x1: x, y1: y, r: clear / 4 }, once: true, own: { vx: clear, vy: 0 } });
+      shape(state, 1, GROUND[0]!, x, y);
+    });
+    const layer = groundOf(boxOf(scene));
+    expect(layer).toBeDefined();
+    expect(turnsOf(layer!)).toEqual(['write', 'written', 'out', 'in', 'off', 'clear']);
+    const bit = between(layer!, 'write');
+    expect(bit.length).toBe(1);
+    expect(bit[0]!.scale.x).toBe(clear);
+  }, TEST_MS);
+
+  it('the stand-in of the Censer\'s smoke thins where it lay, in the ground looks\' layer: the smoke\'s own layer stands for a painted smoke alone', () => {
+    const censer = GROUND_SHAPE_LOOKS.find((look) => isSmokeLook(look))!;
+    expect(censer).toBeDefined();
+    const { scene } = bed((state, x, y) => {
+      mark(state);
+      shape(state, 1, censer, x, y);
+    });
+    const box = boxOf(scene);
+    expect(smokeOf(box)).toBeUndefined();
+    expect(turnsOf(groundOf(box)!)).toEqual(['write', 'written', 'out', 'in', 'off', 'clear']);
+  }, TEST_MS);
+
+  it('a stand-in and a listed painter\'s look that follow each other in the layer are one run', () => {
+    const [first, second] = GROUND;
+    paint(second!, listed());
+    const { scene } = bed((state, x, y) => {
+      mark(state);
+      shape(state, 1, first!, x, y);
+      shape(state, 2, second!, x + R, y);
+    });
+    const layer = groundOf(boxOf(scene))!;
+    expect(turnsOf(layer)).toEqual(['write', 'written', 'out', 'in', 'off', 'clear']);
+    expect(viewModule.dimFacts.runs).toBe(1);
+    // The run holds the stand-in's parts and the painter's.
+    expect(between(layer, 'in').length).toBeGreaterThan(ASKED.length);
+    expect(between(layer, 'in').length).toBe(between(layer, 'out').length);
+  }, TEST_MS);
+
+  it('CONTROL: a ground look whose painter does not say the word is laid once still (the painter\'s word rules)', () => {
+    paint(GROUND[0]!, twoDiscs);
+    const { scene } = bed((state, x, y) => {
+      mark(state);
+      shape(state, 1, GROUND[0]!, x, y);
+    });
+    const layer = groundOf(boxOf(scene))!;
+    expect(layer).toBeDefined();
+    expect(turnsOf(layer)).toEqual([]);
+    expect(viewModule.dimFacts.runs).toBe(0);
+  }, TEST_MS);
+
+  it('CONTROL: with no mark and no missile the stand-in is laid once, and with the dim off it is laid once inside a mark', () => {
+    const none = bed((state, x, y) => { shape(state, 1, GROUND[0]!, x, y); });
+    expect(turnsOf(groundOf(boxOf(none.scene))!)).toEqual([]);
+    expect(viewModule.dimFacts.runs).toBe(0);
+    viewModule.setInMarkDim(false);
+    const off = bed((state, x, y) => {
+      mark(state);
+      shape(state, 1, GROUND[0]!, x, y);
+    });
+    expect(turnsOf(groundOf(boxOf(off.scene))!)).toEqual([]);
+    expect(viewModule.dimFacts.runs).toBe(0);
   }, TEST_MS);
 });
