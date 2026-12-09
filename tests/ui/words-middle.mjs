@@ -45,9 +45,10 @@ const agreed = (list) => (Math.max(...list) < 0 || Math.min(...list) > 0 ? least
  * Gives `rows` (one a word or a row of words on a container; `down` the capitals' body from the face's middle, more than
  * 0 too low; `judged` whether the rule judges it down), `aside` (the counts of what is set aside) and `unread` (the words with no ink that the screen
  * shown between the look's two pictures holds too, `look.between`: not drawn anew, so not read). `grouped`: the parts the table of groups names for the look's screen
- * (src/ui/tail-plates.json `groups`).
+ * (src/ui/tail-plates.json `groups`). `together`: the rows of the table of the groups for the look's screen (tests/ui/words-middle-groups.json `groups`: the lines and
+ * the picture that are laid as one stack or one pair on one plate, read as one group; a row so read carries `group`, how it is laid and with which parts).
  */
-export function judge(look, register, edges, faces = /** @type {Record<string, { caps: number }> | null} */ (null), grouped = /** @type {readonly string[]} */ ([])) {
+export function judge(look, register, edges, faces = /** @type {Record<string, { caps: number }> | null} */ (null), grouped = /** @type {readonly string[]} */ ([]), together = /** @type {readonly { on: string, with: string, as: string }[]} */ ([])) {
   // THE BODY OF THE CAPITALS: of a word on one line, no more rows over its line than a capital of its size and weight stands on (src/ui/face-ink.json `caps`, and the row
   // over them that holds their ink too). A stem of a small letter, the flag of a figure and an accent stand over the capitals and are not counted, as a tail under the line is not.
   // A word the composer tells on several lines is a block: its body runs from its first capitals to its last line, as read.
@@ -248,7 +249,39 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       const cap = Math.min(...ws.filter(([k]) => k.ink[1] - y0 <= OFF_PX).map(([k, t]) => (block ? k.cap : capOf(k, t))));
       const line = Math.max(...ws.filter(([k]) => y1 - k.ink[3] <= OFF_PX).map(([k]) => k.base));
       const shift = (cap + line) / HALF - (y0 + y1) / HALF;
-      const down = agreed(downs.map((d) => d + shift));
+      // THE LINES AND THEIR PICTURE AS ONE GROUP (the lead's ruling of Dec 9, 2026, 6:47 AM MT on QUESTION 1 of row O2142: "The lines and a picture that stands over
+      // them, or beside one of them and taller, are ONE GROUP, and the group is what stands in the middle"; "a group is formed only where one binder lays the picture
+      // and the lines as one stack or one pair on ONE plate; nearness alone makes no group"). The judge sees a look, not who laid it: a group is formed only of a
+      // picture that the table of the groups names for the look's screen and the plate's part (`together`, tests/ui/words-middle-groups.json, each row held to a
+      // carried file), and only where it is laid on the plate as the row says: a STACK, clear over or under the lines in their columns; a PAIR, on the rows of ONE
+      // line, clear of that line's ink across and of every other line, and taller than the line; its middle on the plate. Every other picture is read as before.
+      // THE ONE WAY A GROUP IS READ ("the judge reads every group ONE way"): its body runs from its head (the higher of the first line's capitals' top and the
+      // picture's top, by its box as composed) to its foot (the lower of the last line's baseline and the picture's foot); the middle of that body is read against
+      // the face as the body of one word's capitals is: by the paint, by the box and, where the kit's table holds the part, by the lit flat face; off only where
+      // every reading says so in one direction, its figure the least. By the bodies and not by the rooms the file lays, because the rule measures what is painted.
+      // Where a walk from the lines stopped inside the group (at its own picture) the plate's edge stands for the face's. What this reading leaves off is off.
+      const namedFor = block && named(c) ? together.filter((g) => g.on === c.piece.part) : [];
+      const laidAs = (p, as) => p.piece !== undefined && p.piece !== null && namedFor.some((g) => g.as === as && g.with === p.piece.part);
+      const stackOf = stack.filter((p) => laidAs(p, 'stack'));
+      const pairOf = namedFor.length === 0 ? [] : items.slice(j + 1, upto).filter((p) => {
+        if (p.kind === 'text' || (p.alpha ?? 1) <= 0 || !laidAs(p, 'pair') || !holds(cr, p.rect.x + p.rect.width / HALF, p.rect.y + p.rect.height / HALF)) return false;
+        const on = groups.filter((g) => Math.min(p.rect.y + p.rect.height, g.y1) - Math.max(p.rect.y, g.y0) > ONE_ROW_SHARE * (g.y1 - g.y0));
+        return on.length === 1 && p.rect.height > on[0].y1 - on[0].y0 && on[0].words.every(([k]) => p.rect.x >= k.ink[2] || p.rect.x + p.rect.width <= k.ink[0])
+          && groups.every((g) => g === on[0] || p.rect.y + p.rect.height <= g.y0 + OFF_PX || p.rect.y >= g.y1 - OFF_PX);
+      });
+      const members = [...stackOf, ...pairOf];
+      const group = members.length === 0 ? null : { as: stackOf.length === 0 ? 'pair' : pairOf.length === 0 ? 'stack' : 'stack and pair', with: [...new Set(members.map((p) => p.piece.part))] };
+      let readings = downs.map((d) => d + shift);
+      if (group !== null) {
+        const head = Math.min(cap, ...members.map((p) => p.rect.y)); const foot = Math.max(line, ...members.map((p) => p.rect.y + p.rect.height));
+        const body = (head + foot) / HALF;
+        const [Tw, Bw] = airDown(ws, y0, y1);
+        const top = y0 - Tw <= head ? y0 - Tw : cr.y; const bottom = y1 + Bw >= foot ? y1 + Bw : cr.y + cr.height;
+        readings = [body - (top + bottom) / HALF, body - by];
+        if (flat !== null && flat !== undefined) readings.push(body - by - ((flat[0] - flat[1]) / HALF) * (cr.height / e.size[1]));
+        group.head = head; group.foot = foot;
+      }
+      const down = agreed(readings);
       // ACROSS. The pictures beside the words on the container (a seal, an icon, a key's cap): pieces of the kit that reach onto its rows, no part of a bar,
       // and the word's own picture (laid with it by the composer). The readings: by the paint (the air left and right of the ink), by the paint no further
       // than the plate's flat ends (its studs stand outside them, src/ui/part-edges.json), by the box; and, beside a picture, the word with the picture
@@ -332,7 +365,7 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       // Under a shade, counted apart once: a row of a plate whose rows are read together is counted with them, not alone.
       const under = ws.some(([, , shaded]) => shaded >= 0) && (block || kd !== 'plate' || lines === 1) ? 1 : 0;
       if (!judged) count(low ? 'no letter or figure' : panel ? 'on a container that holds a plate beside the word' : partial || cut ? 'one row of a container whose other row is set aside' : 'in a box of several rows that is no plate', 1, under);
-      rows.push({ text, part, kind: kd, block, stacked, shade: ws.some(([, , shaded]) => shaded >= 0), size: ws[0][1].sizePx, caps: ws[0][1].caps === true, lift: ws[0][1].lift ?? 0, box: [cr.x, cr.y, cr.width, cr.height], over: overs, rooms: ws.map(([, t]) => ({ box: [t.rect.x, t.rect.y, t.rect.width, t.rect.height], valign: t.valign, lines: t.lines, told: t.told?.length ?? 0, caps: t.caps === true, lift: t.lift ?? 0, icon: t.icon?.side ?? null, size: t.sizePx })), ink: [x0, y0, x1, y1], cap, line, readings: downs.map((d) => Math.round((d + shift) * 10) / 10), down: Math.round(down * 10) / 10, judged, off: judged && Math.abs(down) > OFF_PX, pics: pics.length, own: own.length, places, align: ws.map(([, t]) => t.align).join(' '), readingsAcross: acrosses.map((d) => Math.round(d * 10) / 10), across: Math.round(across * 10) / 10, place,
+      rows.push({ text, part, kind: kd, block, stacked, shade: ws.some(([, , shaded]) => shaded >= 0), size: ws[0][1].sizePx, caps: ws[0][1].caps === true, lift: ws[0][1].lift ?? 0, box: [cr.x, cr.y, cr.width, cr.height], over: overs, rooms: ws.map(([, t]) => ({ box: [t.rect.x, t.rect.y, t.rect.width, t.rect.height], valign: t.valign, lines: t.lines, told: t.told?.length ?? 0, caps: t.caps === true, lift: t.lift ?? 0, icon: t.icon?.side ?? null, size: t.sizePx })), ink: [x0, y0, x1, y1], cap, line, group, readings: readings.map((d) => Math.round(d * 10) / 10), down: Math.round(down * 10) / 10, judged, off: judged && Math.abs(down) > OFF_PX, pics: pics.length, own: own.length, places, align: ws.map(([, t]) => t.align).join(' '), readingsAcross: acrosses.map((d) => Math.round(d * 10) / 10), across: Math.round(across * 10) / 10, place,
         judgedAcross: !low && !block && !cut && !panel && !halved && cls !== '-' && ws.length === 1 && ws[0][1].align === 'center', offAcross: false });
     }
     // THE LINES OF ONE PLATE STAND OVER ONE ANOTHER: a line with no picture of its own, under or over a line of the same container that stands beside

@@ -20,6 +20,9 @@
 // (6) EVERY WORD IS READ: the page's painter keeps a word made for one screen for the next that shows the same word, so a word of a look that the
 // screen shown between its two pictures holds too is not drawn anew and its ink is not read. The check takes, of up to six screens of the table, the one
 // that holds the fewest words of the look (tests/ui/words-middle.mjs `pickBetween`); a word left unread so is named, and the window fails.
+// THE GROUPS (the lead's ruling of Dec 9, 2026, 6:47 AM MT): the lines and a picture laid with them as one stack or one pair on one plate, where the table
+// tests/ui/words-middle-groups.json names them for the look's screen, are read under clause (3) as ONE GROUP, from its head to its foot; the check says under
+// clause (3) how many rows it read so, and names each one that is off as a group.
 //   --window  a judged window of config/showcase.json, or `all` (the default)
 //   --only    the looks of one screen, or one moment of it (clause (2) is then not judged)
 //   --looks   another table of looks, of the form of the repo's own, for a wider measure than a round's (the default is the repo's)
@@ -58,6 +61,8 @@ const edges = JSON.parse(readFileSync(at('src', 'ui', 'part-edges.json'), 'utf8'
 const faces = JSON.parse(readFileSync(at('src', 'ui', 'face-ink.json'), 'utf8')).weights;
 // The plates whose pictures and words are one group, by screen (the lead's order of Dec 6, 2026, 4:12 PM MT): a picture of the game over such a plate's words ends their room.
 const groups = JSON.parse(readFileSync(at('src', 'ui', 'tail-plates.json'), 'utf8')).groups;
+// The lines and the picture that are laid as one stack or one pair on one plate, by screen (the lead's ruling of Dec 9, 2026, 6:47 AM MT): read as one group.
+const together = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-groups.json'), 'utf8')).groups;
 const judgedWindows = Object.entries(config().windows).filter(([, w]) => typeof w === 'object').map(([name]) => name);
 const windows = WINDOW === 'all' ? judgedWindows.filter((name) => LOOKS[name] !== undefined) : [WINDOW];
 
@@ -99,6 +104,8 @@ for (const name of windows) {
   const off = [];
   const offAcross = [];
   let words = 0;
+  /** The judged rows that are lines and their picture read as ONE GROUP (the table tests/ui/words-middle-groups.json): told apart under clause (3), so that a reader sees which words are judged so. */
+  const asGroup = [];
   let wordsAcross = 0;
   let opened = 0;
   let anew = 0;
@@ -128,7 +135,7 @@ for (const name of windows) {
     if (!got.same) { say(false, `${title}: the look with its words and the look without were not composed alike`); continue; }
     opened += 1;
     if (KEEP !== null) appendFileSync(KEEP, `${JSON.stringify({ window: name, screen: look.screen, moment: look.moment, live: look.live === true, ...got })}\n`);
-    const { rows, dim: aside, unread: left } = judge(got, register, edges, faces, groups[look.screen] ?? []);
+    const { rows, dim: aside, unread: left } = judge(got, register, edges, faces, groups[look.screen] ?? [], together.filter((row) => row.screen === look.screen));
     for (const word of left) unread.push({ look: title, text: word.text });
     for (const [why, n] of Object.entries(aside)) dim[why] = (dim[why] ?? 0) + n;
     for (const row of rows) {
@@ -147,6 +154,7 @@ for (const name of windows) {
       if (!row.judged) continue;
       words += 1;
       judgedKinds.add(row.part);
+      if (row.group) asGroup.push(row);
       if (row.shade) { shaded += 1; shadedKinds.add(row.part); }
       kept.push({ window: name, screen: look.screen, moment: look.moment, live: look.live === true, ...row });
       if (!row.off) continue;
@@ -164,6 +172,7 @@ for (const name of windows) {
     say(lost.length === 0, `${name}: (2) ${asked.length - lost.length} of ${asked.length} kinds of container the table names are judged in a look${lost.length > 0 ? `; NOT judged: ${lost.join(', ')}` : ''}`);
   }
   say(off.length === 0, `${name}: (3) ${words} words judged on ${judgedKinds.size} kinds of container; ${off.length} stand more than ${OFF} px off the middle of the face, by the body of their capitals`);
+  if (asGroup.length > 0) console.log(`words-middle:        ${name}: of them ${asGroup.length} are lines and their picture read as ONE GROUP (tests/ui/words-middle-groups.json: ${[...new Set(asGroup.map((row) => `${row.group.as} with ${row.group.with.join(', ')}`))].sort().join('; ')}); ${asGroup.filter((row) => row.off).length} of those are off`);
   if (ONLY === null) {
     const asked = [...new Set(looks.flatMap((look) => look.under ?? []))].sort();
     const lost = asked.filter((kind) => !shadedKinds.has(kind));
@@ -173,7 +182,7 @@ for (const name of windows) {
   say(unread.length === 0, `${name}: (6) EVERY WORD IS READ: ${anew} looks measured again with another screen between; ${unread.length} words stand unread, the screen shown between holding the same word`);
   for (const { look, text } of unread.slice(0, UNREAD_SAID)) console.log(`words-middle:        ${look}: "${text.slice(0, 48)}" not read`);
   for (const { look, row } of offAcross) console.log(`words-middle:        ${look}: "${row.text.slice(0, 48)}" on ${row.part} (${row.size} px${row.own > 0 ? ', with its own picture' : ''}${row.pics > 0 ? `, beside ${row.pics} of the plate` : ''}${row.shade ? ', under a shade' : ''}): ${Math.abs(row.across)} px too far ${row.across > 0 ? 'RIGHT' : 'LEFT'} (${Object.entries(row.places).map(([place, by]) => `${place} ${Math.round(by * 10) / 10}`).join(', ')})`);
-  for (const { look, row } of off) console.log(`words-middle:        ${look}: "${row.text.slice(0, 48)}" on ${row.part} (${row.size} px${row.caps ? `, by its capitals${row.lift ? `, lifted ${row.lift}` : ''}` : ''}${row.stacked ? ', with a picture over or under it' : ''}${row.block ? ', the rows together' : ''}${row.shade ? ', under a shade' : ''}): ${Math.abs(row.down)} px too ${row.down < 0 ? 'HIGH' : 'LOW'} (the readings ${row.readings.join(', ')})`);
+  for (const { look, row } of off) console.log(`words-middle:        ${look}: "${row.text.slice(0, 48)}" on ${row.part} (${row.size} px${row.caps ? `, by its capitals${row.lift ? `, lifted ${row.lift}` : ''}` : ''}${row.group ? `, ONE GROUP with ${row.group.with.join(', ')} (a ${row.group.as})` : row.stacked ? ', with a picture over or under it' : ''}${row.block ? ', the rows together' : ''}${row.shade ? ', under a shade' : ''}): ${Math.abs(row.down)} px too ${row.down < 0 ? 'HIGH' : 'LOW'} (the readings ${row.readings.join(', ')})`);
 }
 try { await browser?.close(); } catch { /* gone */ }
 await site.close();
