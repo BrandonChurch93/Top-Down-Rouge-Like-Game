@@ -1,7 +1,7 @@
 // THE LAND 4 TEAM'S READER OF A RIDE (a probe and no test: vitest does not run it; what it prints is STATED
 // until a test of tests/lands/la4/ holds it).
 //
-//   node tests/lands/la4/probe/read-ride.mjs --level LA4.3 [--window wide] [--seed N] [--rider kept-alive|none|all] [--out FILE.json]
+//   node tests/lands/la4/probe/read-ride.mjs --level LA4.3 [--window wide] [--seed N] [--rider kept-alive|none|all] [--loan] [--out FILE.json]
 //
 // It rides one level by the riders' own ride (bots/levels-ride.ts, levelRide: the test rider the ride keeps
 // alive unless --rider says another) and reads, beside the ride's own record, what the plan's pages of the
@@ -54,6 +54,12 @@ let code = 0;
 try {
   const levels = await ts.load('bots/levels-ride.ts');
   const sim = await ts.load('src/sim/index.ts');
+  const { RIDGE_RULE } = await ts.load('src/sim/enemies/ridges.ts');
+  const { loanAt } = await ts.load('src/sim/cards/index.ts');
+  const { firstRideStart } = await ts.load('src/sim/contract/fixture.ts');
+  // With --loan the ride begins as the app begins a Ride (src/app/core.ts: start.loan = loanAt(level, poolUnlocks)):
+  // with the level's found weapon on loan, where a new save's pool does not hold it. Without it, as the bots ride.
+  let loan;
   const hudTop = await ts.load('src/ui/hud-top.ts');
   const rule = await ts.load('src/ui/window-rule.ts');
   const textPct = rule.textScales()[0] * 100;
@@ -80,11 +86,11 @@ try {
     fights: [], // { fight, card, role, dread, warnedS, warnedTick, lockedTick, endTick, end, attacks: {attack: count}, moments: {moment: count}, opens, phases, hitsTaken }
     elites: [], // { body, slot, veteran, waveS }
     events: [], // { kind, waveS }
-    rule: { metS: null, told: 0, stood: 0, crumbled: 0, byCarrier: {}, mostInPlay: 0, byMinute: {}, hazardNames: {} },
+    rule: { metS: null, told: 0, stood: 0, crumbled: 0, inFights: 0, byCarrier: {}, mostInPlay: 0, byMinute: {} },
     hazards: {}, // owner|attack -> { count, classes }
     minutes: [], // per whole minute of the wave clock: { alive, onScreen, level, kills }
     cards: [], // the cards picked, in order
-    hands: [], // the first hand, and every hand with a guaranteed card
+    hands: [], // the first hand, and every hand that offers the level's loan (with --loan)
     chests: 0,
     weapons: [],
     relics: [],
@@ -123,7 +129,8 @@ try {
                 const row = (forms[event.form] ??= { count: 0, tougher: 0, firstS: waveS(), lastS: waveS(), role: known?.role ?? null, owner: known?.owner ?? null });
                 row.count += 1;
                 row.lastS = waveS();
-                if (known?.tougher) row.tougher += 1;
+                if (known?.tougher) { row.tougher += 1; row.firstTougherS ??= waveS(); }
+                if (fightNow && (event.form === 'helper' || known?.owner === 'boss')) bump(fightNow.came, `${event.body} (${event.form})`);
                 break;
               }
               case 'enemyKilled':
@@ -151,7 +158,7 @@ try {
                 break;
               }
               case 'bossWarning':
-                fightNow = { fight: event.fight, card: event.card, role: event.role ?? null, dread: event.dread ?? null, warnedS: waveS(), warnedTick: state.clock.tick, lockedTick: null, endTick: null, end: null, beats: {}, moments: {}, opens: 0, phases: [], hits: 0, taken: 0, marks: {}, bodies: {}, helpers: 0 };
+                fightNow = { fight: event.fight, card: event.card, role: event.role ?? null, dread: event.dread ?? null, warnedS: waveS(), warnedTick: state.clock.tick, lockedTick: null, endTick: null, end: null, beats: {}, moments: {}, opens: 0, phases: [], hits: 0, taken: 0, marks: {}, bodies: {}, came: {} };
                 read.fights.push(fightNow);
                 break;
               case 'ringLocked':
@@ -191,7 +198,7 @@ try {
                 if (read.rule.metS === null) read.rule.metS = waveS();
                 break;
               case 'handOpened':
-                if (event.handNo <= 1 || event.cards.some((c) => c.guaranteed)) read.hands.push({ handNo: event.handNo, waveS: Math.round(waveS()), cards: event.cards.map((c) => `${c.kind}:${c.item}:${c.rank}${c.isNew ? ' new' : ''}${c.guaranteed ? ' GUARANTEED' : ''}`) });
+                if (event.handNo <= 1 || (loan !== undefined && event.cards.some((c) => c.item === loan))) read.hands.push({ handNo: event.handNo, waveS: Math.round(waveS()), cards: event.cards.map((c) => `${c.kind}:${c.item}:${c.rank}${c.isNew ? ' new' : ''}${c.guaranteed ? ' GUARANTEED' : ''}`) });
                 break;
               case 'handPicked':
                 read.cards.push({ waveS: Math.round(waveS()), card: `${event.card.kind}:${event.card.item}:${event.card.rank}` });
@@ -205,32 +212,38 @@ try {
           // The hazards as they stand: each counted once at its first sight, and its phases as they pass.
           let inPlay = 0;
           for (const h of state.hazards) {
-            const hand = typeof h.own?.hand === 'string' ? h.own.hand : null;
-            const isRule = hand !== null || (h.own?.elite === true && h.own?.form === 'ridge');
+            // A ridge of the land's rule (src/sim/enemies/ridges.ts, isRidge: the rule's name, no rest of a site, no
+            // claim) or an elite's own (src/sim/enemies/elites/play.ts: own.elite, own.form 'ridge').
+            const ofRule = h.attack === RIDGE_RULE && typeof h.own?.hand === 'string' && h.own?.rest !== true && h.own?.claim !== true;
+            const ofElite = h.own?.elite === true && h.own?.form === 'ridge';
+            const isRule = ofRule || ofElite;
             if (isRule && h.phase !== 'spent') inPlay += 1;
             const seen = seenHazard.get(h.id);
             if (!seen) {
               const from = bodyOfId.get(h.ownerId);
-              const name = `${h.owner} | ${from ? from.body : '-'} | ${h.attack}`;
-              seenHazard.set(h.id, { phase: h.phase, name, isRule });
-              const row = (read.hazards[name] ??= { count: 0, classes: {}, shapes: {}, live: 0 });
+              const name = `${h.owner} | ${from ? `${from.body}${from.form === 'regular' ? '' : ` (${from.form})`}` : '-'} | ${h.attack}`;
+              seenHazard.set(h.id, { phase: h.phase, name, isRule, stood: false, over: false });
+              const row = (read.hazards[name] ??= { count: 0, classes: {}, shapes: {}, live: 0, own: {} });
               row.count += 1;
               bump(row.classes, String(h.class));
               bump(row.shapes, h.shape.kind);
+              bump(row.own, Object.keys(h.own ?? {}).filter((k) => ['hand', 'rule', 'rest', 'claim', 'elite', 'form', 'part'].includes(k)).map((k) => `${k}=${typeof h.own[k] === 'object' ? '{}' : h.own[k]}`).join(' '));
               if (h.phase === 'live') row.live += 1;
               if (fightNow && h.owner === 'boss') bump(fightNow.marks, h.attack);
               if (isRule) {
                 read.rule.told += 1;
-                bump(read.rule.byCarrier, `${from ? from.body : '-'}${hand === null ? ' (an elite)' : ''}`);
+                bump(read.rule.byCarrier, `${from ? from.body : '-'} (${from ? from.form : '-'})${ofElite ? ", an elite's own" : ''}`);
                 bump(read.rule.byMinute, String(Math.floor(waveS() / S_PER_MIN)));
-                bump(read.rule.hazardNames, h.attack);
+                if (fightNow) read.rule.inFights += 1;
               }
-            } else if (seen.phase !== h.phase) {
-              if (h.phase === 'live') {
-                read.hazards[seen.name].live += 1;
-                if (seen.isRule) read.rule.stood += 1;
-              }
-              seen.phase = h.phase;
+            } else if (seen.phase !== h.phase && h.phase === 'live') read.hazards[seen.name].live += 1;
+            const now = seenHazard.get(h.id);
+            now.phase = h.phase;
+            if (now.isRule && !now.over) {
+              // Stood: the field holds its crest (the rule writes own.solid; an elite's ridge stands from its liveAt while not spent).
+              const crest = ofRule ? typeof h.own?.solid === 'number' : h.phase !== 'spent' && state.clock.tick >= h.liveAt && h.own?.ridge === null;
+              if (crest && !now.stood) { now.stood = true; read.rule.stood += 1; }
+              if (h.phase === 'spent') { now.over = true; if (!now.stood) read.rule.crumbled += 1; }
             }
           }
           if (inPlay > read.rule.mostInPlay) read.rule.mostInPlay = inPlay;
@@ -261,11 +274,12 @@ try {
   const todo = plan.todo[0];
   const seed = seedWord === null ? todo.seed : Number(seedWord);
   const began = process.hrtime.bigint();
-  const ride = levels.levelRide(plan.setup, todo.level, todo.window, seed);
+  if (argv.includes('--loan')) loan = loanAt(todo.level, firstRideStart(plan.setup.data).poolUnlocks) ?? undefined;
+  const ride = levels.levelRide(plan.setup, todo.level, todo.window, seed, loan);
   const seconds = Number(process.hrtime.bigint() - began) / 1e9;
   const data = plan.setup.data;
   const record = {
-    made: { commit: gitWord('rev-parse', 'HEAD'), dataHash: data.hash, level: todo.level, window: todo.window.name, capRow: todo.window.capRow, seed, rider: riderAsked, wallS: Math.round(seconds) },
+    made: { commit: gitWord('rev-parse', 'HEAD'), dataHash: data.hash, level: todo.level, window: todo.window.name, capRow: todo.window.capRow, seed, rider: riderAsked, loan: loan ?? null, wallS: Math.round(seconds) },
     ride: { end: ride.end, thrown: ride.thrown, waveS: ride.waveS, ticks: ride.ticks, fights: ride.fights, eliteSlots: ride.eliteSlots, ruleMetS: ride.ruleMetS, mostAlive: ride.mostAlive, mostDirector: ride.mostDirector, events: ride.events },
     read,
   };
