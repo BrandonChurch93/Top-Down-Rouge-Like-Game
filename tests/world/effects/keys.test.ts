@@ -12,7 +12,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import settings from '../../../src/data/settings.json';
 import { deathFacts, frostStagesOfTheData, mutationLines, pulsePushL, pulseRadiusL, sunderLifeTicks } from '../../../src/world/effects/index';
-import { FLASH, FROST, FROST_PART, FROST_PLACES, MUTATION_BLIGHT, MUTATION_FROST, MUTATION_STEEL, PUFF, PULSE, PULSE_PART, ROT_BURST, ROT_KEYS, ROT_PART, frostBreath, pushStreak, rotBurst, sporePuff, steelPulse } from '../../../src/world/effects/mutations';
+import { FLASH, FROST, FROST_PART, FROST_PLACES, MUTATION_BLIGHT, MUTATION_FROST, MUTATION_STEEL, PUFF, PUFF_FRAME, PULSE, PULSE_PART, ROT_BURST, ROT_KEYS, ROT_PART, frostBreath, pushStreak, rotBurst, sporePuff, steelPulse } from '../../../src/world/effects/mutations';
 import type { BodyBox } from '../../../src/world/effects/mutations';
 import { CENSER_PART, CENSER_PART_SETTING, CURSE_PART } from '../../../src/world/effects/open';
 import type { EffectSettings, FrameBook, FrameFacts } from '../../../src/world/effects/steel';
@@ -381,7 +381,7 @@ describe('the stain a rotted death leaves, from take 1\'s piece', () => {
   });
   it('until the pack carries the part: the Blight Curse\'s strike as a dark shape, as it was', () => {
     const laid = run(sporePuff(bookBefore, bright, R, cap), spread);
-    expect(laid.map((p) => p.frame)).toEqual([`${CENSER_PART}/curls`, `${CURSE_PART}/strike`]);
+    expect(laid.map((p) => p.frame)).toEqual([PUFF_FRAME, `${CURSE_PART}/strike`]);
     expect(laid[1]!.tint).toBe(PUFF.stainTint);
   });
 });

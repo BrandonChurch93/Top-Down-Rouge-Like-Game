@@ -9,6 +9,7 @@ import type { Binder } from '../../../src/ui/bind';
 import { compose } from '../../../src/ui/compose';
 import type { Composed } from '../../../src/ui/compose';
 import { freshRunUi } from '../../../src/ui/flow';
+import { titleInRoom } from '../../../src/ui/head-room';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import type { State } from '../../../src/sim/contract/index';
 import { layoutWindow, referenceWindow } from '../../../src/ui/window-rule';
@@ -42,6 +43,12 @@ export function boundBy(bind: Binder, screen: string, file: LayoutFile, state: S
   const elements = structuredClone(file.elements);
   bind(elements, { screen, state, ui: freshRunUi(), file });
   return elements;
+}
+/** A file's elements as carried, the title of a short header in the middle of its room (src/ui/head-room.ts): what a binder of the Codex that changes no content leaves. */
+export function asCarried(elements: LayoutElement[]): LayoutElement[] {
+  const copy = structuredClone(elements);
+  titleInRoom(copy);
+  return copy;
 }
 /** What an element says. */
 export const said = (el: LayoutElement): string => (el.text_key !== undefined ? words(el.text_key, el.vars) : el.name_id !== undefined ? nameOf(el.name_id) : el.text ?? '');

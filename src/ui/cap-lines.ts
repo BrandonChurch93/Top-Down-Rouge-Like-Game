@@ -27,7 +27,7 @@ const HALF = 2;
 /** Two places are one where they differ by less than this (sums of halves of a point). */
 const HAIR = 1e-6;
 /** The kit's key caps, by the beginnings of their parts' names (src/ui/tail-plates.json `caps`). */
-const KEY_CAPS = (tailPlates as unknown as { caps: string[] }).caps;
+export const KEY_CAPS = (tailPlates as unknown as { caps: string[] }).caps;
 type Word = Item & { kind: 'text' };
 const midX = (it: Item): number => it.rect.x + it.rect.width / HALF;
 const midY = (it: Item): number => it.rect.y + it.rect.height / HALF;

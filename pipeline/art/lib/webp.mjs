@@ -97,3 +97,27 @@ export function encodeWebpAlpha(img, quality, method) {
   if (r.status !== 0) throw new Error(`the WebP writer failed: ${String(r.stderr).trim() || `exit ${r.status}`}`);
   return r.stdout;
 }
+
+const READ = `
+import sys, io
+from PIL import Image
+im = Image.open(io.BytesIO(sys.stdin.buffer.read())).convert('RGBA')
+sys.stdout.buffer.write(('%d %d\\n' % im.size).encode())
+sys.stdout.buffer.write(im.tobytes())
+`;
+
+/**
+ * The bytes of a WebP file to `{ width, height, data }` (RGBA, 8 bit), through the same Pillow that writes
+ * them: for a test that holds the pixels of a sheet as it ships (tests/world/sheets/status-marks.test.ts).
+ */
+export function decodeWebp(bytes) {
+  const enc = webpEncoder();
+  if (!enc.ok) throw new Error(`no WebP reader: ${enc.why}`);
+  const r = spawnSync('python3', ['-c', READ], { input: bytes, maxBuffer: 1 << 30 });
+  if (r.status !== 0) throw new Error(`the WebP reader failed: ${String(r.stderr).trim() || `exit ${r.status}`}`);
+  const end = r.stdout.indexOf(10);
+  const [width, height] = r.stdout.subarray(0, end).toString().split(' ').map(Number);
+  const data = new Uint8Array(r.stdout.subarray(end + 1));
+  if (data.length !== width * height * 4) throw new Error('the WebP reader gave a picture of another size than it said');
+  return { width, height, data };
+}

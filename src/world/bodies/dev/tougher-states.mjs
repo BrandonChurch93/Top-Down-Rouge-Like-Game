@@ -13,7 +13,7 @@
 // THE NOTE (dev.ts, statesOf, rideThroughStates): from the first tick a level holds a regular with a further picture
 // the scene is asked its list on EVERY tick, three times, under the player's Flashing on, reduced and off; each draw
 // of such a body is noted by the word of its body and the state its item says (flash, hit, held, heldFlash, dying,
-// dyingHeld, leaving, other), with the `picture` it carried and the part of every frame and made shape laid, and
+// dyingHeld, spent, leaving, other), with the `picture` it carried and the part of every frame and made shape laid, and
 // the draws that went `wrong` (a picture that is not the word's, or a frame of the other picture's part) are counted.
 // THE STILLS: the first ride keeps, for each state the sheet shows, the tick a body in it stands well inside the view
 // with the fewest others near it and, of equals, farthest from the knight (the
@@ -22,7 +22,11 @@
 // the same tick under Flashing on, reduced and off.
 //
 //   node src/world/bodies/dev/tougher-states.mjs [--window wide] [--within 700] [--starter longbow] [--ride round]
-//        [--seed <n>] [--out out/work/bodies/tougher-states/<window>]
+//        [--seed <n>] [--out out/work/bodies/tougher-states/<window>] [--levels <n,n>] [--counts]
+//
+// --levels: the levels of land 1 ridden, by their numbers, in the place of the last before the setting's and the
+// setting's own (the mapper's row O1995: levels after it). --counts: the first ride alone, every draw noted, no still
+// cut. Both are for assets-src/body-common/tougher-more-proof.py, whose record holds counts and no sheet.
 //
 // A run a window. It writes the stills and TOUGHER-STATES.json under --out; assets-src/body-common/
 // tougher-states-proof.py reads the runs, stops where a draw went wrong, and makes the record and the one sheet.
@@ -63,6 +67,13 @@ const setting = (name) => JSON.parse(readFileSync(at('src/data/settings.json'), 
 const HZ = setting('sim_step_hz');
 const FROM = setting('tier2_from_level');
 const SEED = typeof a.seed === 'string' ? Number(a.seed) : cfg.seed;
+/** The levels land 1 holds, by the plan's table (src/data/levels.json), for --levels. */
+const LAND_LEVELS = JSON.parse(readFileSync(at('src/data/levels.json'), 'utf8')).lands.find((l) => l.number === 1).levels.length;
+/** The levels ridden, by their numbers in land 1: the last before the setting's and the setting's own unless --levels names others. */
+const LEVELS = typeof a.levels === 'string' ? a.levels.split(',').map(Number) : [FROM - 1, FROM];
+if (LEVELS.length === 0 || LEVELS.some((n) => !Number.isSafeInteger(n) || n < 1 || n > LAND_LEVELS)) { console.error(`bodies tougher states: --levels asks levels of land 1, 1 to ${LAND_LEVELS}, by a comma`); process.exit(1); }
+/** --counts: no still is cut (no second ride). */
+const COUNTS = Boolean(a.counts);
 
 const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', 'out/work/bodies/pack', '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
 if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
@@ -79,7 +90,7 @@ const row = pageRowOf(WINDOW);
 const facts = {
   tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`,
   browser: version, drawing, page: 'Vite\'s dev server, not the built site', stepHz: HZ, tier2FromLevel: FROM, seed: SEED, ride: RIDE, starter: STARTER, keptAlive: true, window: WINDOW, width, height, capRow: row, within: WITHIN,
-  boxRadii: BOX_RADII, nearL: NEAR_L, heldInto: HELD_INTO, sought: SOUGHT.map((s) => ({ ...s, to: Number.isFinite(s.to) ? s.to : null })), flashings: FLASHINGS, word: 'Enemy.tougher', levels: [],
+  boxRadii: BOX_RADII, nearL: NEAR_L, heldInto: HELD_INTO, sought: SOUGHT.map((s) => ({ ...s, to: Number.isFinite(s.to) ? s.to : null })), flashings: FLASHINGS, word: 'Enemy.tougher', landLevels: LAND_LEVELS, stills: !COUNTS, levels: [],
 };
 let failed = false;
 try {
@@ -123,7 +134,7 @@ try {
       }
     }
     // THE SECOND RIDE of the same seed: to each kept tick in turn, the body asked of the scene there, and cut
-    const kept = Object.entries(said).flatMap(([look, n]) => Object.values(n.best).map((b) => ({ ...b, look }))).sort((p, q) => p.tick - q.tick);
+    const kept = COUNTS ? [] : Object.entries(said).flatMap(([look, n]) => Object.values(n.best).map((b) => ({ ...b, look }))).sort((p, q) => p.tick - q.tick);
     const stills = [];
     if (kept.length > 0) await start(level);
     for (const b of kept) {
@@ -150,8 +161,7 @@ try {
     await say('statesOf');
     return { level, lines, rideStoodAtTick: rode.tick, runEnded: rode.end, watchedFrom, watchedTicks: watched, said, stills };
   };
-  facts.levels.push(await rideLevel(`LA1.${FROM - 1}`));
-  facts.levels.push(await rideLevel(`LA1.${FROM}`));
+  for (const n of LEVELS) facts.levels.push(await rideLevel(`LA1.${n}`));
   if (errors.length) { failed = true; console.error(`bodies tougher states: the page said: ${errors.join(' | ')}`); }
   await context.close();
   writeFileSync(at(`${OUT}/TOUGHER-STATES.json`), JSON.stringify(facts, null, 1) + '\n');

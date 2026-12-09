@@ -15,6 +15,11 @@
       "name": "curls",
       "file": "pieces/curls.png",
       "from": "original/t3_curls.png"
+    },
+    {
+      "name": "curls-inked",
+      "file": "pieces/curls-inked.png",
+      "from": "original/t3_curls.png"
     }
   ]
 }

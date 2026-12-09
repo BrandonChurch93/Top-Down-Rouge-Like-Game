@@ -10,6 +10,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { decodePng } from '../../tools/lib/png.mjs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
+import { STALL_WATCH, stallsHeld, stallsSum } from './stall-watch.mjs';
 
 const stills = process.argv.includes('stills');
 const boundToo = process.argv.includes('bound');
@@ -20,6 +21,44 @@ const site = await serveDist();
 const { browser } = await launch({});
 let bad = 0;
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`page-check: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
+// THE STALLS OF THE PAGES THAT RIDE BY THE CLOCK (tests/app/stall-watch.mjs; row O2009 (3a)): every context of
+// this check carries the watch, put in before the page's own code and before a part's own scripts, and each
+// page of the live drive says its stalls where its context is closed; the lines stand before the last line.
+// A page loaded again in a part (the fault's plate, a visit begun anew) hands the counts of the document that
+// goes to the check as it goes (`__stallsKeep`), and the page's line is the sum of its documents.
+// A page of the driven drive rides by no clock and says nothing. The parts' own small looks ask their pictures
+// of the page's `requestAnimationFrame` and are counted with the page's own code: a few lines a picture.
+const LIVE_DRIVE = 'mode=live';
+const stallLines = [];
+const openContext = browser.newContext.bind(browser);
+browser.newContext = async (options) => {
+  const context = await openContext(options);
+  /** The counts of the documents that went, by the page and by the document's own stamp (a document tells once or more; the last telling stands). */
+  const went = new Map();
+  await context.exposeBinding('__stallsKeep', ({ page }, text) => {
+    const { doc, told } = JSON.parse(text);
+    if (!went.has(page)) went.set(page, new Map());
+    went.get(page).set(doc, told);
+  });
+  await context.addInitScript(STALL_WATCH);
+  const close = context.close.bind(context);
+  context.close = async () => {
+    for (const page of context.pages()) {
+      let address = '';
+      try { address = page.url(); } catch { address = ''; }
+      if (!address.includes(LIVE_DRIVE)) continue;
+      const name = `the page ${stallLines.length + 1} by the clock, ${address.slice(address.indexOf('?'))}`;
+      // A page that no longer answers (ended by its part, or its loop stopped on purpose) is named, not judged.
+      const told = await page.evaluate(() => (window.__stalls ? { doc: performance.timeOrigin, told: window.__stalls } : null)).then((t) => ({ t }), (e) => ({ gone: String(e.message ?? e).split('\n')[0].slice(0, 120) }));
+      const docs = went.get(page) ?? new Map();
+      if (told.gone === undefined && told.t !== null) docs.set(told.t.doc, told.t.told);
+      if (told.gone !== undefined && docs.size === 0) stallLines.push(`page-check: STALLS  ${name}: the page no longer answered (${told.gone})`);
+      else stallsHeld(say, stallLines, 'page-check', `${name}${docs.size > 1 ? `, ${docs.size} documents` : ''}`, told.gone === undefined && told.t === null ? null : stallsSum([...docs.values()]));
+    }
+    return close();
+  };
+  return context;
+};
 const out = at('out', 'work', 'screens');
 /** The two settings of the danger marks, by the plan's names (game-plan/GAME-PLAN-settings.md, the master table). */
 const MARK_SETTINGS = ['danger_mark_palette', 'highlight_enemy_attacks'];
@@ -1145,6 +1184,21 @@ try {
       return seen;
     }, count);
     const bytesOf = (urls) => urls.reduce((sum, url) => { const file = at('dist', decodeURIComponent(url.split('?')[0]).replace(/^\//, '')); return sum + (existsSync(file) ? readFileSync(file).length : 0); }, 0);
+    // THE PAGE'S OWN STAMPS (the lead's order of Dec 8, 2026, 3:31 AM MT: of the layouts of the top bars 24 were
+    // asked for before the Title stood on another machine, 2 on mine, on one tree): the line below tells
+    // "before" by how many of the kit's files the watcher had heard of when it heard of a bar's file, two kinds
+    // of request that reach it by two roads, and the page asked for both in one task. Laid under the page: the
+    // moment each script of the site began to be asked for, by the page's own clock (the browser's stamp of the
+    // file), and the moment of the first picture that BEGAN with the first screen laid: the look is asked for
+    // before any script of the page is read, so in every picture it is made before the page's own turn, and the
+    // picture it sees the screen laid in comes after the one that laid it was painted.
+    const STAMPS = '__partsStamps';
+    await context.addInitScript(`(() => {
+      const S = (window[${JSON.stringify(STAMPS)}] = { laidSeen: null, asks: [] });
+      new PerformanceObserver((list) => { for (const entry of list.getEntries()) S.asks.push({ name: entry.name, at: entry.startTime }); }).observe({ type: 'resource', buffered: true });
+      const look = (t) => { let first = false; try { first = window.game !== undefined && window.game.kitParts().first === true; } catch { first = false; } if (first) S.laidSeen = t; else requestAnimationFrame(look); };
+      requestAnimationFrame(look);
+    })()`);
     await page.goto(`${site.url}?mode=live&window=${name}`);
     // Until the first screen stands, what was asked for before each look is let through; what waits when the
     // look says it stands was asked for after it (the Title lacked nothing then) and stays held back.
@@ -1186,6 +1240,17 @@ try {
     const notMine = barFiles.filter((file) => !barFile(family, '').test(file));
     say(typeof family === 'string' && barFiles.length > 0 && notMine.length === 0,
       `parts: of the layouts of the top bars ${barFiles.length} were asked for before the Title stood (${bytesOf(barFiles.map((file) => `assets/${file}`))} bytes), each of the ${family} at the page's Text size; of another family or size: ${notMine.length}${notMine.length ? ` (${notMine.slice(0, 4).join(', ')} ...)` : ''}`);
+    // The same by the page's own stamps: no file of the top bars of another family or size began to be asked for
+    // before a picture began with the first screen laid (the Title's first picture was painted by then).
+    const allBars = readdirSync(at('dist', 'assets')).filter((file) => barFile(FAMILIES, '(_t\\d+)?').test(file));
+    const otherBars = allBars.filter((file) => !barFile(family, '').test(file));
+    await until(([files, key]) => files.every((file) => window[key].asks.some((a) => a.name.endsWith(`/${file}`))), WHOLE_MS, [otherBars, STAMPS]);
+    const stamps = await run((key) => window[key], STAMPS);
+    const askedAt = (file) => (stamps.asks ?? []).filter((a) => a.name.endsWith(`/${file}`)).map((a) => a.at).sort((a, b) => a - b)[0] ?? null;
+    const tooSoon = otherBars.filter((file) => askedAt(file) === null || !(askedAt(file) >= stamps.laidSeen));
+    const soonest = otherBars.map(askedAt).filter((t) => t !== null).sort((a, b) => a - b)[0] ?? null;
+    say(typeof stamps.laidSeen === 'number' && otherBars.length > 0 && tooSoon.length === 0,
+      `parts: by the page's own stamps each of the ${otherBars.length} files of the top bars of another family or size was asked for after a picture began with the first screen laid (that picture at ${typeof stamps.laidSeen === 'number' ? stamps.laidSeen.toFixed(1) : stamps.laidSeen} ms of the page, the soonest of them at ${soonest === null ? 'none' : soonest.toFixed(1)} ms); asked for before it or not at all: ${tooSoon.length}${tooSoon.length ? ` (${tooSoon.slice(0, 4).join(', ')} ...)` : ''}`);
     const SAMPLED = 30;
     const held = await frames(SAMPLED);
     say(Array.isArray(held) && held.length === SAMPLED && held.every((f) => f.screen === 'title' && f.controls > 0 && f.laid.startsWith('title/') && f.whole === false && f.come === first),
@@ -3225,5 +3290,6 @@ try {
   await browser.close();
   await site.close();
 }
+for (const line of stallLines) console.log(line);
 console.log(`page-check: ${bad === 0 ? 'all passed' : `${bad} failed`}`);
 process.exit(bad === 0 ? 0 : 1);
