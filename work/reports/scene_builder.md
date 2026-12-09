@@ -4,6 +4,87 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE CUE THAT GOES ON AND OFF: SLACK ON THE LINE A COMING CUE IS LISTED FROM (the lead's sc37 of Dec 9, 10:31 AM MT, his YES of 11:14 AM; written Dec 9, 11:22 AM MT by my clock)
+
+The head of the code is d0917104fd2: the red test 12fbc235332 and the cure, over
+3bf2b9b0d8ae6c51614387bf1b18ec425ff4c0c7 (taken by the lead at 10:17 AM), main
+988badfcc1f3260a6bc346f61221a67cef699955 under all. src/data/MANIFEST.json does not move. No ride is stored
+and no stored ride moves (STATED: the rules are not touched). No row of the keeper holds it (work/OWED.md
+rev 213, READ by search; the mapper lays it in rev 214).
+
+THE READ OF WHY (MEASURED by scratch out/work/scene/rows/onoff.mjs on judged/la1-1-none-seed-20261202-phone-upright,
+elite 645, steps 33300 to 33970; it gives the marks' painter's twelve pieces). A cue is listed while his place is
+within ONE line outside the view: comingFrom (0.75 L, the data's spawn_ring_margin_L) and his radius times
+RATIO.cull (0.43 by 3), 2.04 L. Elite 645 stood 1.977 to 2.089 L outside the right edge, on that line, his
+time resting at 0.750 (H1): each step he was a hair inside it he was listed, each step a hair outside he was not.
+
+THE CURE, one file, src/scenes/level/model.ts (tick(), the comings' loop): a cue that is listed stays listed
+out to the line and his radius more; one that is not listed is listed from the line, as before.
+PICK (the lead's YES of 11:14 AM: "the line and its slack are the scenes"): the slack is his radius.
+UNDO: slack 0.
+WHAT IT CHANGES FOR ANY OTHER ELITE: on the way out his cue is listed one radius farther; none is listed sooner.
+
+HOW MANY STEPS LONGER A CUE CAN STAND LISTED BY IT (the lead's ask of 11:14 AM).
+- By the code: no bound in steps. One who stands inside the band stays listed while he stands there; that is
+  the cure itself (elite 645). One who goes straight out is listed for the steps he takes to cross one radius.
+- MEASURED on the 23 rides (scratch out/work/scene/rows/pieces.mjs: the model of 3bf2b9b0 and the model in
+  hand in one playing, read at EVERY step): 83 stretches that are listed now and were not, 1,403 steps over
+  the 18,275 listed before; the longest 91 steps (elite 161, s12q/la1-5-none-seed-20261212-phone-upright, from
+  step 5518), then 83, 52, 52, 45; the middle one 14 steps. No step listed before is lost.
+
+MEASURED.
+- RED (12fbc235332): tests/scenes/level/coming-line.test.ts, new, 4 cases, one for each edge: a body laid on
+  the line, moved a quarter radius in and out of it by turns, as elite 645 stood (the ride itself is not played
+  in the test). 4 of 4 fail ("expected null to be close to 0.625"). `npx tsc --noEmit -p .` on it: exit 0.
+- CURE (d0917104fd2): the 4 pass; coming-line, coming-rests, cued and coming-tray together 20 of 20.
+- `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets tests/world/effects tests/app/guide-arrows-scene.test.ts`
+  on d0917104fd2: 419 files, 5,233 passed, 5 expected fail, 3 skipped, 0 failed. `npx tsc --noEmit -p .`: exit 0.
+  `npm run build`: exit 0.
+- THE COUNT OF CUES ON THE 23 RIDES (the 8 judged and the marks' painter's 15, sent by him at 10:43 AM).
+  | counter | before | after |
+  | the marks' painter's (scan3.mjs, grace-count.py; before is his own count at ee32f91a, STATED) | 225 | 192 |
+  | of those: end by the grace / outside the field | 124 / 0 | 124 / 0 |
+  | of those: end at time 0 / with a time between | 84 / 17 | 60 / 8 |
+  | mine (pieces.mjs: a piece is one elite's steps listed with no step missing, every step read) | 209 | 175 |
+  | mine: pieces of 24 steps or fewer | 29 | 5 |
+  | mine: elites in more than one piece | 36 | 31 |
+  Before by mine is the model of 3bf2b9b0; the comings' code is the same at ee32f91a (READ: git diff --stat
+  ee32f91a 3bf2b9b0 -- src names kinds.ts alone).
+  Elite 645 on his ride: 18 pieces before, 8 after, by mine; on the stretch 33300 to 33970 twelve before, four after.
+- WHY THE TWO COUNTERS DIFFER (READ: scan3.mjs l.26 skips a step on which the world's clock does not tick): a
+  cue that stands through a screen that halts the field is two cues to his counter. Elite 638 on
+  s10/la1-1-none-seed-20261210-wide: his rows end at step 26295 and take up at 26445, the time 0.917 then 0.958;
+  the model lists him at every step between (MEASURED, onoff.mjs). The pieces of 1 to 4 steps his counter still
+  shows after the cure (638, 660, 661, 959, 961) are of that kind and no flicker.
+
+WHAT IS LEFT, NAMED AND NOT CURED: five pieces of 24 steps or fewer after the cure, by mine.
+- elite 645, judged/la1-1-none-seed-20261202-phone-upright, steps 33402 to 33417 (16 steps);
+- elite 660, judged/la1-1-none-seed-20261202-wide, 37658 to 37677 and 37734 to 37753 (20 steps each; 4 and 2 before);
+- elite 1154, judged/la1-5-none-seed-20261202-wide, 42288 to 42310 (23 steps; 11 before);
+- elite 824, s11/la1-1-none-seed-20261211-phone-upright, 11148 to 11168 (21 steps; 2 before).
+Each came in over the line and went out past the line and a radius within those steps. Why each: UNKNOWN, not traced.
+A cue of a third of a second that goes again: whether that is a fault is the lead's to say; nothing is built for it.
+
+THE MARKS' PAINTER'S TWO THINGS ON comingHold (the lead's 11:14 AM, point 2). Nothing built.
+(a) ROW 279 IS NOT THE TRAY'S. MEASURED (scratch out/work/scene/rows/tray209.mjs, his ride
+s14/la1-1-none-seed-20261214-wide at step 5502, 1920 by 1080, zoom 0.777, 102.9 px to a L): the part `relics` is
+y 207.000 to 279.000, so its rows are 207 to 278; the paint of elite 209's cue is y 279.000 to 333.717, its
+first row 279. They touch and neither lies on the other: his rows 278 and 279 are those. MY WORD WAS LOOSE:
+"rows 207 to 279" in the entry of the tray gave the two edges; the tray's last row is 278. No row to spare is
+as built and as said there (ONE THING TO KNOW): a gap over the paint would be a new rule, not built.
+(b) A FIELD NARROWER THAN ITS TWO HOLDS DOES NOT COME ON THE FOUR REFERENCE WINDOWS. MEASURED (scratch
+out/work/scene/rows/narrow.mjs: wide, ipad, upright and sideways phone; text sizes 1, 1.25, 1.5; zooms 0.6,
+0.67, 1, 1.25; both elite forms, one radius, the data's enemy_elite_body_radius_L): the least room left
+between the two holds is 6.34 L across (upright phone, zoom 0.6) and 3.67 L down under the lowest part
+(sideways phone, zoom 0.6). A window that is none of the four shapes: UNKNOWN, not measured. No test built.
+The far hold of his old lines against the middle of mine: mine is as the function's comment says; unchanged.
+
+FOR THE KEEPER: O2261 (the hold as one function) is 0a240f96 and O2303 (the time from the first step in the
+field) is dd44339d; both lie in bdd235cc, which the lead took at 8:56 AM.
+
+NOT RUN: the whole suite (the folders above alone); no ride stored or made; no still (nothing new is drawn);
+the app's own marker of an elite's cue is not looked at with the slack.
+
 ## THE IRON SNARES' SNARE AND THE PLAGUE MIRE'S POOL ARE LISTED WITH THE GROUND LOOKS (the effects' painter's ask of Dec 9, 7:43 AM MT; written Dec 9, 10:11 AM MT by my clock)
 
 The head of the code is fce82c42d0b3d6eb854e4182d16acc8a20defb62: the red test b25de863907 and the cure, over
