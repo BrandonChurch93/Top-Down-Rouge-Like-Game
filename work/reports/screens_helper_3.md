@@ -2,6 +2,61 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 9, 2026, 9:55 AM MT: THE WHOLE TABLE AT TEXT 150; O2132 CURED IN THE CHECK; O2278 FOR EVERY PLATE; DEFEAT, VICTORY, PAUSE AND THE MAIN MENU AS THE ROAD SHOWS THEM (branch `agent/screens-3-rows`, over 3a12312f3, main 988badfcc)
+
+WHAT WAS OWED FROM THE ENTRY BELOW
+- THE WHOLE RUN OF 3a12312f3 (the entry below was committed before it): MEASURED alone, niced, 7:59:22 to 8:31:55 AM: plan-values 0, tsc 0, build 0, skips PASS (138 rows); my own 8 files, 135 passed; tests/ui + tests/app 403 files: 401 passed, 1 failed, 1 skipped; tests/tools 35 files, 692 passed; 1,339 MB free. The one failed file: tests/ui/binders/land_view-found.test.ts, a hook timeout of 10000 ms, the second helper's file. The lead took the sha at 8:56 AM in the place of b49edba7c and noted the timeout as the second helper's.
+- The lead's yes of 8:56 AM on my picks: the Codex achievement rows, the Remap Keys rows and the pips beside the rank line are no groups.
+- The screens app builder's note of 8:38 AM: my src/ui/binders/found_banner.ts is edited in his 5c2001832 (handed to the lead under 9d2fb9363); the file is mine again when that sha is on main. I touch it in nothing of this entry.
+
+THE COMMITS (each with the trailer once)
+- 69943b109 RED O2132: one test, failing on 3a12312f3's judge (MEASURED 1 failed, 92 passed). It did not pass the type check as pushed (two errors of an object typed in place, tests/ui/words-middle.test.ts line 602); I pushed it before I read the type check's result, against my own rule. Cured in the next commit.
+- 374f5585f O2132 the clause, and RED a second test (MEASURED 1 failed, 93 passed).
+- 887ce03b7 the second clause (MEASURED 94 passed).
+- 248a639de RED O2278: four tests (MEASURED 4 failed, 94 passed).
+- d8cc0c11b O2278 the clause (MEASURED 98 passed).
+
+O2132 ("Redraw (1)" on button.small.iron, Chest, iPad, 2.5 px too far left at Text 100, 125 and 150): THE FAULT WAS IN MY CHECK, NOT IN THE CHEST
+- SEEN: the crop of the button (iPad, Text 100, three times enlarged). The picture and the word stand as one about the middle of the face; the picture's left end stands against the lit rim of the button's cut corner.
+- THE CAUSE (MEASURED on the kept look): the page read the picture's paint as 89 px, columns 593 to 682, where the kit's picture at its height of 80 is 84.9 px wide. The reading begins at the very first column the page scans (the picture's room and 6 px of slack beyond it): those columns are the rim of the button, not the picture. In the three other windows the page reads the kit's width.
+- THE CLAUSE (tests/ui/words-middle.mjs, the judge; the page's reading is unchanged): the paint of a word's own picture reaches no further than the whole columns the picture laid can touch (its width rounded up, and one), counted from its end by the word. No tolerance is moved: OFF stays 2 px.
+- MEASURED on the page (iPad, Text 100, the Chest's twelve looks, the head's judge): "Redraw (1)" on chest_summary_one and chest_summary_redraw_1 reads -1 (was -2.5), not off; clauses (3) and (5) pass. Clause (6) fails in that scratch table only because it holds the Chest alone and no other screen to show between.
+- WHAT THE CLAUSE MOVES ON THE KEPT LOOKS OF THE WHOLE TABLE (STATED, a scratch count; 1,618 looks a size): Text 100: 180 pictures held narrower, 54 rows move, 2 no longer off (the two above), 0 newly off. Text 125: 177 held, 6 rows move, 2 no longer off, 0 newly off. Text 150: 254 held, 5 rows move, 2 no longer off, 1 NEWLY OFF.
+- THE ONE NEWLY OFF, AND THE SECOND CLAUSE: Refund, sideways phone, Text 150, refund_with_saved_run, "1,997" on plate.wallet under the shade: +3.5. SEEN in its crop: the corner of the dialog's panel lies over the coins of the wallet; the word is whole, half of its picture is hidden. The page read 117 px of paint for a picture 107.7 px wide (the panel's corner counted as paint); the row stood at -0.5 by chance. The judge already sets a word aside where a thing drawn after the shade meets its ink; it did not look at the word's own picture. Now it does: a thing drawn after the shade that holds the middle of the room of the word's own picture hides the two in part, and the word is set aside and counted "under a thing drawn over them". MEASURED on the page (sideways phone, Text 150, Refund's four looks): PASS, the row set aside.
+- WHY BY THE MIDDLE AND NOT BY ANY MEETING: my first cut set the word aside where a thing only reached into the picture's room. A scratch count showed it dropped 18 rows at Text 100 and 10 at Text 125 that are read whole today (a panel's edge over the empty corner of a coin's room). By the middle it drops 0 rows at Text 100, 0 at Text 125 and 1 at Text 150 (the wallet above; it leaves the judged up and down too, where it read 0).
+
+O2278 (clauses (d) and (f) of row O2142 for every plate, the lead's yes of 6:47 AM for "a later sha, after the whole table at Text 125 and 150 has said what moves")
+- WHAT MOVES: nothing. STATED, a scratch count of the judge before and after on the kept looks: Text 100 (1,618 looks), Text 125 (1,618), Text 150 (1,618), and the 240 looks of the measure of the Main Menu, Defeat, Victory and Pause below: 0 rows lost, 0 gained, 0 moved, up and down and across.
+- THE CLAUSE: the two gates of the judge that asked "a frame the kit names a plate" now ask "a plate" (a true plate of the kit or a named frame): the lines together under or over a picture are read in the room the picture leaves; a plate that holds a plate of the kit too is a panel. The table of the groups (words-middle-groups.json) still names named frames only; no row of it changes.
+
+THE WHOLE TABLE AT TEXT 150 (STATED: scratch counts over kept looks; 1,618 looks = the 606 of the sub-table and the 1,012 of the rest, measured 8:32 to 9:23 AM alone, the page of the coin's head; in no test)
+- Main's judge: up and down 12,495 judged, 90 off; across 11,544 judged, 47 off.
+- The judge of 3a12312f3: 12,852 judged, 119 off; across 11,598 judged, 47 off.
+- The judge of this head: 12,851 judged, 119 off; across 11,597 judged, 45 off.
+- THE GROUP RULE AT TEXT 150 IN THE REST: 0 groups, 0 rows moved, 0 lost. So the count of (e) at Text 150 stands as the entry below has it: 16 groups, all on the upright phone (Settings as the road shows it 3, fixed 11, Save Notices 2), 14 off at -2.5, 2 in the middle.
+- OFF AT TEXT 150 BY WINDOW AND SCREEN, this head (rows; a row is one word or block in one look):
+  - computer: Upgrades 14 down (the price "280", -12.7).
+  - iPad: Main Menu 11 down; World Map 6 across (fixed looks only).
+  - upright phone: Upgrades 72 down (-4.0); Settings 12 and Save Notices 2 down (the groups, -2.5); Buy 2 and Refund 2 down (the price, -4.0); the Outfitter 1 down (grid_scrolled, -18).
+  - sideways phone: Main Menu 14 across; the Codex head 18 across (fixed looks only, +5.6); World Map 7 across (fixed looks only, -3.2); Defeat 2 down (-2.0); Victory 1 down (-3.0).
+- OFF AT TEXT 125 AND 100 with this head: as the entry below, less the two Chest rows across (Text 125: 111 down, 31 across; Text 100: 10 down, 31 across).
+
+DEFEAT, VICTORY, PAUSE AND THE MAIN MENU AS THE ROAD SHOWS THEM (MEASURED on the page: 3a12312f3's judge and page, each moment fixed and opened by the game's own door `openLive`, four windows, Text 100, 125 and 150; 9:24 to 9:42 AM, alone; 60 looks a window and size; in no test)
+- EVERY ROW THAT IS OFF IN A FIXED LOOK IS OFF BY THE SAME FIGURE AS THE ROAD SHOWS IT, at all three sizes; none is off in one and not in the other. The reason is what I stated before: the door opens these screens with no ride, so the binder writes nothing and the screen is the carried file as composed. A REAL RIDE'S Defeat, Victory or Pause is NOT measured by this: the check lays each look twice with another screen between, which drops a ride. That reading is the second helper's in his ordered cure ("he measures them live first"); I build a door for a real ride only if ordered.
+- Text 100, upright phone: Pause pause_build "Gilded Spurs / Evolves Knight's Lance / Rank 2" on plate.row -3; Defeat defeat_weapon_revealed the two lines +14.3; Victory victory_weapon_revealed +14.8.
+- Text 125: upright phone Defeat +18.5, Victory +19; computer Victory victory_weapon_revealed +2.3.
+- Text 150, sideways phone: Defeat defeat_standard "06:39 / TIME" and "2,014 / KILLS" on plate.stat -2.0 each (the readings -2.5, -2.5, -2); Victory victory_unopened_chests "Longbow + 38,077 + 65 DPS" -3.0.
+
+O2130, WHAT I FOUND (nothing of it cured by me; none is my file)
+- Piece 1, the labels over the sliders of Settings: in the middle now ("Effect brightness + 100%" 0.3, "Touch stick dead zone + 0.14" 0.8; "Touch stick placement" is a panel).
+- Piece 2, the head "CODEX" on the sideways phone: as the road shows it 0; only the fixed looks read +2.6 at Text 100 and +5.6 at Text 125 and 150. The same of "WORLD MAP" (fixed -3.0 iPad, -3.2 sideways phone; as the road shows it, in the middle). No player meets either.
+- Piece 3, THE TWO-LINE BUTTON OF THE MAIN MENU ("LEVEL SELECT" over "Borderland Keep • Level N" with its picture at the left), fixed and as the road shows it alike:
+  - iPad, up and down, the lines together: Text 100 -1.3 (in the middle); Text 125 -2.3 OFF on button.second2 (2 moments); Text 150 -2.5 on button.gold (6 moments) and -2.3 on button.second2 (5).
+  - sideways phone, across, Text 150 only: the lower line stands left of the line over it by 6 (button.gold, 6 moments), 7.5 (button.second2, 5) and 4.5 px (button.disabled, 3). SEEN in the crop: the two lines both reach the right end of their room and the lower is the longer.
+- New at Text 125: Settings "Screen shake + 0 (Reduce Motion)" on plate.row.disabled, upright phone, slider_forced_zero fixed, +3.0.
+
+NOT DONE: the sheet of O2136; a reading of Defeat, Victory and Pause on a real ride.
+
 ## Dec 9, 2026, 7:58 AM MT: THE LINES AND THEIR PICTURE ARE ONE GROUP TO THE JUDGE OF THE WORDS, AND A TABLE NAMES EACH GROUP (row O2277; the lead's yes of 6:47 AM on QUESTION 1 of row O2142; branch `agent/screens-3-rows`, over b49edba7c, main 988badfcc)
 
 WHAT WAS OWED FROM THE ENTRY BELOW
