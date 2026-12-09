@@ -1,5 +1,76 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 9, 2026, 3:17 PM MT (clock read 3:17:49). en10 / en11: the land rules carved into a file a land (lands/shared.ts, la2.ts, la3.ts, la6.ts); the contract's one line of `patch`
+
+By the lead's en10 (1:51 PM MT) and en11 (2:01 PM MT) of Dec 9. Branch agent/enemies-lands, made from the
+taken d4f13ee69adcaf1d307ac6242bd388e359c9fffc (agent/enemies-cleared, not moved). Two commits over it, then
+this file alone. Nothing merged, nothing rebased, nothing forced.
+
+WHAT IT HOLDS, a commit a row
+1. e69365ebfce55c84e1713864c8db102682234724: src/sim/contract/types.ts l.1112, that ONE line, by the owner's yes
+   (the contract builder, 2:01 PM) and the lead's lend (en11): "WRITER of 'patch': `kind: 'patch'` in
+   src/sim/enemies/skirmisher.ts, src/sim/enemies/lands/la2.ts, src/sim/enemies/lands/la3.ts."
+   tests/sim/contract/writers-named.test.ts with the carve and the old line: 1 failed of 6 (MEASURED
+   2:03 PM); with the line: 6 of 6.
+2. 05df06ca333930800b597b2aaad3de5d8271adf5, THE CARVE, a move of code, no rule changed:
+   - src/sim/enemies/lands/shared.ts (251 lines): what every rule shares: ruleCap, ruleInPlay, siteFree,
+     onFloor, inView, carries, restSite, layRule, layEffect, the card of the shared measures and its PICK.
+   - src/sim/enemies/lands/la2.ts (106): Briar Snags. la3.ts (99): Lingering Bile. la6.ts (50): Cinder Fall.
+   - src/sim/enemies/landrule.ts (28): the old place; `export *` of the four, and effectsCleared, which
+     reads two lands at once. Every one of the 32 names it exported is exported still: no import of
+     anyone moved (57 files of src and tests import it, MEASURED by `git grep -l "landrule'" -- src tests`
+     after the first writing of this entry said 40 with no count behind it: mended; none touched).
+   - A land's file imports ./shared alone of the folder; shared imports no land's file (no ring of
+     imports).
+   - TWO LINES OF CODE ARE NEW, the rest is moved word for word (MEASURED by a count of lines, old file
+     against the five): layEffect is exported; and siteRestSeconds() of shared.ts reads the site's rest
+     (`snagSiteRest_s` of the SHARED card) where restSite and snagTimes read it by the card's name before.
+   - tests/sim/enemies/lands-carve.test.ts, 3 tests: the 32 old names handed on; each the very thing of
+     exactly one new file (one function, not a copy); a land's file imports ./shared alone. Without the
+     carve the file does not load ("Cannot find module '../../../src/sim/enemies/lands/la2'": MEASURED).
+
+MY PICKS OF THE CARVE (rule 24 (1)), each with its reason
+- landrule.ts stays as the old place, not removed: 57 files of several owners import it; a carve that moves
+  no import needs no lend and no clash at the join. To undo: point the imports at ./lands/* and delete it.
+- effectsCleared stays in landrule.ts: it spends the hands of two lands (Bile, Cinder) at once; in a
+  land's file it would make one land's file read another's.
+- The file's name is the land's code (la2.ts), as tests/lands/la<N>/ of the teams.
+- Land-only cards inside a role's hand (LA3 Venom Toad's glob and pool and LA8 Cantor's ray in
+  skirmisher.ts, LA7 Fairy-ring Raise in summoner.ts) are NOT cut out now: each moves on that land's first
+  failing test, so nothing moves that no one works on.
+- No PICK of the game is new. The count stands at 216; they lie in 28 files now (25 before): 13 of
+  landrule.ts moved to shared.ts 8, la2.ts 2, la3.ts 2, la6.ts 1.
+
+MEASURED alone on 05df06ca333930800b597b2aaad3de5d8271adf5 (one script, niced, nothing beside it: 2:04:59 PM
+to 3:17:06 PM MT)
+- tsc: 0.
+- own list (tests/sim/enemies, tests/sim/director) at field_zoom_start 0.75: 238 files, 6378 passed,
+  0 failed, 1 skipped, 1 todo. At 1.00: 238 files, 6375 passed, 0 failed, 2 skipped, 1 todo. (One file
+  and 3 tests more than 56822755: lands-carve.)
+- build: 0 ("built in 24.04s").
+- stored rides (tools/replay.mjs over replays/ and judged/): 5 equal, 16 move, and the record of the 21 is
+  THE SAME AS d4f13ee6's code (56822755), result for result, hash for hash, word for word (compared by
+  python over the two records): THE CARVE MOVES NO RIDE.
+- others' readers of landrule: 7 files, 91 passed (tests/data/land-rule-attacks-in-play, tests/scenes/
+  level/snag-fade, tests/sim/boss/warlord-la6, tests/sim/integration/box-readers, tests/sound/glamour,
+  tests/tools/after-push, tests/world/marks/fade-keys).
+- the marks group (tests/sim/contract whole, tests/world/marks and the rest as before): 238 files, 3913
+  passed, 0 failed. The 7 others' files of before: 204 passed. The clearing's readers: 33 files, 425
+  passed, 1 skipped.
+- the ride-reading tests, 48 files: 43 passed, 4 failed, 1 skipped; 19 tests failed: the SAME four files as
+  on 56822755 (tests/capture/players-ride 16, tests/ui/ride-list 1, tests/ui/words-made 1,
+  tests/scenes/level/numbers-cut 1), each over a stored ride that moves by the rounds before, not by this.
+NOT RUN: the whole `npm test` of the tree; the page; any film. src/data/MANIFEST.json: not moved. No stored
+ride made. tests/sound/owed.json: not touched (no sender lies in the moved code: no emit in lands/).
+
+SLIPS OF MINE, said
+- The three lines of en10 to the lead and the teams bore "near 2:01 PM MT"; no clock was read for it; the
+  clock read just after it said 1:58:11 PM. Corrected to the lead at 2:00 PM.
+- During the whole run two of my waiting cells polled the one waiting command at once (no command of the
+  machine ran beside the run; the cells only waited). Said so it is not hidden.
+
+WHAT A PLAYER SEES: nothing new. No rule, no number, no picture and no sound moved.
+
 ## Dec 9, 2026, 1:56 PM MT (clock read 1:56:30). en8 / en9 (rows O2346, O2307, O2333): a body that pays nothing at its own end leaves nothing at a field clearing; the contract's one line of `dive`; the sentence of the Cross-Snap's side
 
 By the lead's orders en8 (12:24 PM MT) and en9 (12:37 PM MT) of Dec 9. Branch agent/enemies-cleared, made from
