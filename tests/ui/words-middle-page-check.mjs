@@ -25,7 +25,7 @@
 // clause (3) how many rows it read so, and names each one that is off as a group.
 // WHERE AN OFF WORD IS MET (the lead's order of Dec 9, 2026, 10:17 AM MT; tests/ui/words-middle.mjs `metWhere`): no player meets a fixed look (the composed
 // file drawn unbound, shown by the door from outside alone), so the check says of each off row whether it is off AS THE ROAD SHOWS IT or IN THE FIXED LOOK ONLY,
-// and counts each kind by window. It judges nothing by it: a word that is off stays off and fails its clause as before. Of a screen the door opens with no
+// (the road shows the same word of the same moment judged, in the middle), and counts each kind by window. It judges nothing by it: a word that is off stays off and fails its clause as before. Of a screen the door opens with no
 // ride (tests/ui/words-middle-road.json: its binder writes nothing, so the look is the file again) it reads no look of the road, and says whose reading stands.
 //   --window  a judged window of config/showcase.json, or `all` (the default)
 //   --only    the looks of one screen, or one moment of it (clause (2) is then not judged)
@@ -109,6 +109,7 @@ for (const name of windows) {
   const dim = {};
   const off = [];
   const offAcross = [];
+  const middles = [];
   let words = 0;
   /** The judged rows that are lines and their picture read as ONE GROUP (the table tests/ui/words-middle-groups.json): told apart under clause (3), so that a reader sees which words are judged so. */
   const asGroup = [];
@@ -145,6 +146,12 @@ for (const name of windows) {
     for (const word of left) unread.push({ look: title, text: word.text });
     for (const [why, n] of Object.entries(aside)) dim[why] = (dim[why] ?? 0) + n;
     for (const row of rows) {
+      // The words the road shows judged and in the middle: by them a fixed look's off word is said to be off in the fixed look only.
+      if (look.live === true) {
+        const key = (across) => ({ screen: look.screen, moment: look.moment, live: true, across, text: row.text, part: row.part, box: row.box });
+        if (row.judged && !row.off) middles.push(key(false));
+        if (row.judgedAcross && !row.offAcross) middles.push(key(true));
+      }
       // ACROSS, each word for itself: one word of a row, set in the middle.
       if (row.judgedAcross) {
         wordsAcross += 1;
@@ -190,12 +197,12 @@ for (const name of windows) {
   const keyOf = ({ row, of }, across) => ({ screen: of.screen, moment: of.moment, live: of.live === true, across, text: row.text, part: row.part, box: row.box });
   const offs = [...off.map((o) => keyOf(o, false)), ...offAcross.map((o) => keyOf(o, true))];
   const shownLooks = looks.map((look) => ({ screen: look.screen, moment: look.moment, live: look.live === true }));
-  const metOf = (o, across) => metWhere(keyOf(o, across), offs, shownLooks, noRide.map((row) => row.screen));
+  const metOf = (o, across) => metWhere(keyOf(o, across), offs, shownLooks, noRide.map((row) => row.screen), middles);
   const saidOf = (o, across) => { const kind = metOf(o, across); return `${MET_SAID[kind]}${kind === MET.noRide ? `: ${noRide.find((row) => row.screen === o.of.screen).stands} stand for it` : ''}`; };
   const met = Object.fromEntries(Object.values(MET).map((kind) => [kind, 0]));
   for (const o of off) met[metOf(o, false)] += 1;
   for (const o of offAcross) met[metOf(o, true)] += 1;
-  console.log(`words-middle:        ${name}: (7) WHERE THE ${offs.length} OFF ARE MET (it judges nothing; no player meets a fixed look): as the road shows it ${met[MET.road]}; in the fixed look and as the road shows it too ${met[MET.both]}; IN THE FIXED LOOK ONLY ${met[MET.fixed]}; in a fixed look of a moment the table holds no look of the road for ${met[MET.unshown]}; on a screen the door opens with no ride (${noRide.map((row) => row.screen).join(', ')}) ${met[MET.noRide]}`);
+  console.log(`words-middle:        ${name}: (7) WHERE THE ${offs.length} OFF ARE MET (it judges nothing; no player meets a fixed look): as the road shows it ${met[MET.road]}; in the fixed look and as the road shows it too ${met[MET.both]}; IN THE FIXED LOOK ONLY ${met[MET.fixed]}; in a fixed look, the road's look of the moment holding no such word judged ${met[MET.absent]}; in a fixed look of a moment the table holds no look of the road for ${met[MET.unshown]}; on a screen the door opens with no ride (${noRide.map((row) => row.screen).join(', ')}) ${met[MET.noRide]}`);
   for (const { look, text } of unread.slice(0, UNREAD_SAID)) console.log(`words-middle:        ${look}: "${text.slice(0, 48)}" not read`);
   for (const { look, row, of } of offAcross) console.log(`words-middle:        ${look}: "${row.text.slice(0, 48)}" on ${row.part} (${row.size} px${row.own > 0 ? ', with its own picture' : ''}${row.pics > 0 ? `, beside ${row.pics} of the plate` : ''}${row.shade ? ', under a shade' : ''}): ${Math.abs(row.across)} px too far ${row.across > 0 ? 'RIGHT' : 'LEFT'} (${Object.entries(row.places).map(([place, by]) => `${place} ${Math.round(by * 10) / 10}`).join(', ')}); ${saidOf({ row, of }, true)}`);
   for (const { look, row, of } of off) console.log(`words-middle:        ${look}: "${row.text.slice(0, 48)}" on ${row.part} (${row.size} px${row.caps ? `, by its capitals${row.lift ? `, lifted ${row.lift}` : ''}` : ''}${row.group ? `, ONE GROUP with ${row.group.with.join(', ')} (a ${row.group.as})` : row.stacked ? ', with a picture over or under it' : ''}${row.block ? ', the rows together' : ''}${row.shade ? ', under a shade' : ''}): ${Math.abs(row.down)} px too ${row.down < 0 ? 'HIGH' : 'LOW'} (the readings ${row.readings.join(', ')}); ${saidOf({ row, of }, false)}`);

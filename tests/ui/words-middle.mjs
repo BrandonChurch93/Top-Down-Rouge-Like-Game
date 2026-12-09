@@ -412,18 +412,21 @@ export const MET_SAID = {
  * Where the off word `one` is met. `one` and each of `offs` (the off words of the window, `one` among them): `{ screen, moment, live, across, text, part, box }`,
  * `live` true for a look as the road shows it, `across` true for a word off across and false for one off up and down, `box` the container as [x, y, w, h].
  * `looks`: the looks of the window's table, `{ screen, moment, live }`. `noRide`: the screens the door opens with no ride (tests/ui/words-middle-road.json).
- * A word off in a fixed look is the same word as one off on the road where the two are of one screen, one moment and one direction, and of one text, one
- * part or one place (their containers meet): the three are tried because a binder may write another text, another state of the part, or move the row; a
- * doubt falls to the road, never to the fixed look alone.
+ * `middles`: the words of the looks as the road shows them that are judged and stand in the middle, of the same form as `offs`.
+ * A word off in a fixed look is the same word as one OFF on the road where the two are of one screen, one moment and one direction, and of one text, one
+ * part or one place (their containers meet): the three are tried because a binder may write another text, another state of the part, or move the row.
+ * It is off IN THE FIXED LOOK ONLY where the road shows it judged in the middle, and there the word is the same by BOTH its text and its place; where the
+ * road's look of the moment holds no such word judged (the binder wrote another, hid it, or the judge set it aside), the road says nothing of it. So a doubt
+ * falls to the road or is said as a doubt, never to the fixed look alone.
  */
 export function metWhere(one, offs, looks, noRide, middles = []) {
   if (noRide.includes(one.screen)) return MET.noRide;
   if (one.live === true) return MET.road;
   if (!looks.some((look) => look.live === true && look.screen === one.screen && look.moment === one.moment)) return MET.unshown;
   const rect = (box) => ({ x: box[0], y: box[1], width: box[2], height: box[3] });
-  const twin = offs.some((o) => o.live === true && o.screen === one.screen && o.moment === one.moment && o.across === one.across
-    && (o.text === one.text || o.part === one.part || meets(rect(o.box), rect(one.box))));
-  return twin ? MET.both : MET.fixed;
+  const beside = (o) => o.live === true && o.screen === one.screen && o.moment === one.moment && o.across === one.across;
+  if (offs.some((o) => beside(o) && (o.text === one.text || o.part === one.part || meets(rect(o.box), rect(one.box))))) return MET.both;
+  return middles.some((o) => beside(o) && o.text === one.text && meets(rect(o.box), rect(one.box))) ? MET.fixed : MET.absent;
 }
 
 // A WORD THE SCREEN SHOWN BETWEEN HOLDS TOO. The page's painter keeps a word made for one screen for the next that shows the same word (src/ui/paint.ts
