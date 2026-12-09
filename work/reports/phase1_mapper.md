@@ -1,5 +1,15 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 5:03 AM MT, Dec 9: a fault of mine in my own working files, mended and checked; rev 206 is being written
+
+- THE FAULT (mine): the old copies I deleted at 4:43 AM MT to free the disk included the working stores of revs 190 to 202 under `/tmp/o`, which the script that writes the page reads again at every rev to check each older rev's facts. No file of the repo, nothing inside `.git` and nothing pushed was touched; the pages of those revs stand on `agent/phase2-map` as pushed.
+- THE MEND: the thirteen stores are rebuilt from what stands: the store of rev 203, walked backward rev by rev (each rev's new rows taken off, its moves put back, its closes opened), and each step held against the pushed page of that rev read by `git show` (the open rows, their owners, the new rows, the closed rows, the moved rows, the list of the first ten minutes).
+- MEASURED: the walk ends on the kept store of rev 189 with the same ids in the same order, the same wait and owner on every row, the same closed rows, the same list of the closed and the same list of the first ten minutes. MEASURED: the check of rev 206's chain run anew over the rebuilt stores writes a file byte for byte equal to the one written before the deletion (one sha256 for both). What the scripts do not read of an old store (the words of a row as they stood at that rev) is NOT rebuilt: those stand in the pushed pages alone.
+- REV 206: its check over the rebuilt stores is run and passes; the page is being written now. NOT PUSHED YET. The counts of the note below stand on the store.
+- A MAIL OF THE LEAD CAME AT 4:55 AM MT (things 208 to 214): kept as a file; it is after the scope of rev 206 and goes into rev 207.
+- THE DISK (MEASURED, `df -m /home/user`): 1,293 MB free at 5:03 AM MT. The rebuilt stores are kept packed (about 2 MB each).
+- NOT RUN: the whole npm test, tsc, the build. `src/data/MANIFEST.json` does not move; no ride stored.
+
 ## 4:45 AM MT, Dec 9: rev 206 in the making; rev 205 taken; the disk
 
 - STATED (the lead's mail of 4:37 AM MT, his thing 200): rev 205 8bed213227b9b6363a8ebd6e2a4dfd6376fc94f2 is taken for the round after T61; my pick of its scope yes; my closes of O62, O628 and O1442 yes; O440 open owing one test yes.
