@@ -1,5 +1,15 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 5:35 AM MT, Dec 9: rev 207 is being written; nothing handed in yet
+
+- STATE: rev 207 of `work/OWED.md` is being generated over rev 206 6b46879e9aa16b320aae892ea793feebd51b6613 (which the lead took by his mail of 5:19 AM MT); nothing of it is pushed yet. Its scope is five mails and ends at the lead's of 5:19 AM MT and the weapons' builder's of the same minute: the lead's of 4:55 AM (things 208 to 214), 5:07 AM (things 215 to 222) and 5:19 AM (things 223 to 229), the second screens' helper's of 5:17 AM, the weapons' builder's of 5:19 AM.
+- COUNTS OF ITS STORE (MEASURED by my script on the store, not yet on the page): 1132 open rows of 2253 ids; 0 closed; 9 new (O2245 to O2253); 6 moved to another wait.
+- A MAIL AFTER THE SCOPE: the contract's builder's of 5:32 AM MT (O2071 handed to the lead on `agent/door-cover`; a clause of O1940) is kept as a file and goes into rev 208.
+- HEADS: read by `git ls-remote origin` at 5:20 AM MT; main 988badfc still.
+- A FAULT OF MY STAMPS: my two low mails to owners after rev 206 are stamped 5:13 AM MT while the clock read 5:12 AM MT. Nothing else of them is wrong by my reading.
+- DISK: 1,279 MB free at 5:32 AM MT (MEASURED, `df -m /home/user`). No new tree, nothing deleted inside `.git`.
+- NOT RUN: the whole npm test, tsc, the build.
+
 ## 5:12 AM MT, Dec 9: OWED rev 206 handed in, 6b46879e9aa16b320aae892ea793feebd51b6613
 
 - THE REV: `agent/phase2-map` 6b46879e9aa16b320aae892ea793feebd51b6613, one commit over rev 205 8bed2132, `work/OWED.md` alone; written 5:03 AM MT, pushed 5:10 AM MT, handed in by mail at 5:12 AM MT, Dec 9 (each a clock read). `src/data/MANIFEST.json` does not move; no stored ride moves and none is stored.
