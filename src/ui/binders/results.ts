@@ -12,6 +12,7 @@ import type { RunUi } from '../flow';
 import { ITEM_IDS, showItem, shownItem } from '../item-art';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { LINE_HEIGHT, growOwnWords, needOf, over, panesOf, widestPiece, wordWidth } from '../own-words';
+import { layPointedRules } from '../pointed-rule';
 import { sizeAt } from '../text-size';
 import { hasWords as hasKey, nameOf, words } from '../words';
 import { LAST_ROW_SHOWS } from './chest';
@@ -1161,7 +1162,7 @@ const EDGE_ART = ART_OF['PLACEHOLDER Defeat art']!;
  * the kit's builder by the lead's leave by name; held by tests/world/kit/ui_kit.defeat_look.test.ts.
  */
 const FIELD_DIM = true;
-export const bind: Binder = (elements, { state, ui, file, sibling }) => {
+const bindEnded: Binder = (elements, { state, ui, file, sibling }) => {
   if (state === null) return;
   bindResults(elements, state, ui, file, sibling?.(ROWS_FORM) ?? null);
   // The run has ended and still stands under the screen (Victory's layout lays its panel over the field, dimmed).
@@ -1213,6 +1214,17 @@ export const bind: Binder = (elements, { state, ui, file, sibling }) => {
     dimmed = true;
   }
   rise(elements, resultsRiseOf(ui));
+};
+/**
+ * THE POINTED RULE (the look sample's lines chest 281 and defeat 98; src/ui/pointed-rule.ts): after the tree is
+ * laid, every rule of it that stands in for the kit's pointed divider is the kit's three parts, in its own box.
+ * PICK (rule 24; the list names the line on the chest and on Defeat, and names none for the heads of Pause, its
+ * prompts and Settings, which hold the same rule by code): every screen G2 binds lays it alike, so that a head's
+ * rule is one look from the Pause to the Defeat of one ride.
+ */
+export const bind: Binder = (elements, ctx) => {
+  bindEnded(elements, ctx);
+  layPointedRules(elements);
 };
 
 /**
