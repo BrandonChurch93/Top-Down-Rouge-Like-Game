@@ -12,6 +12,7 @@ import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
 import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, coinFigures, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
+import { headTitles } from './head-room';
 import { seatOf } from './seat';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
 import { sizeAt } from './text-size';
@@ -1078,7 +1079,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // A plate the table names a tall kind for on this screen is laid as the tall kind, as much higher as its picture is higher, upward alone (its foot kept, the piece over it giving the rows)
   // (the lead's orders of Dec 6, 2026, 12:03 and 2:20 PM MT on the chest's ribbon; src/ui/strip-words.ts `tallKinds`): the two heights are the committed register's.
   const pictureHigh = (part: string, state?: string): number | null => rowOf(COMMITTED, { part, ...(state !== undefined ? { state } : {}), pt: 1 })?.row.size[1] ?? null;
-  const tall = tallPlates(tallKinds(slotsClear(carried), pictureHigh), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
+  const tall = tallPlates(tallKinds(slotsClear(headTitles(carried)), pictureHigh), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
   const platedAs = platedWords(
     tall,
     (el) => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null),
