@@ -7,7 +7,7 @@
 // and it reads the rules' state and the window's own rectangles alone: a replay shows the same strengths in the
 // same window, as its steps stand the same bodies in the same places. Nothing of it is written to the state.
 import type { State } from '../sim/contract/index';
-import { bigBodyStands, blockShares, topFileOf, UNDER_BODY_EASE_STEPS, UNDER_BODY_SHARE } from '../ui/hud-top';
+import { bigBodyStands, blockAsShown, blockShares, topFileOf, UNDER_BODY_EASE_STEPS, UNDER_BODY_SHARE } from '../ui/hud-top';
 import { partsUnder, stripShares, THIN_PARTS } from '../ui/slots-thin';
 import type { WindowLayout } from '../ui/window-rule';
 
@@ -52,7 +52,8 @@ export function createSlotsUnder(): SlotsUnder {
       const hud = top === undefined ? null : topFileOf(top.lay, top.textPct);
       const stands = top?.screen === undefined || !bigBodyStands(state) ? null : top.screen();
       const bar = stands === null || stands.moment === null ? null : topFileOf(top!.lay, top!.textPct, stands.id, stands.moment);
-      const under = partsUnder(state, hud === null ? [] : stripShares(hud, top!.lay), bar === null ? [] : blockShares(bar, top!.lay));
+      // The block where the scene shows it (blockAsShown): the window's own shares in a window's own ride.
+      const under = partsUnder(state, hud === null ? [] : stripShares(hud, top!.lay), bar === null ? [] : blockAsShown(blockShares(bar, top!.lay), state.view, top!.lay));
       let moved = false;
       for (const part of PARTS) {
         const at = down[part] ?? 0;

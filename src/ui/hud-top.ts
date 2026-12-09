@@ -426,9 +426,32 @@ export function blockShares(file: LayoutFile, lay: WindowLayout): HudRect[] {
 }
 
 /**
+ * Rectangles of the window (each side its share of it) as shares of the view's rectangle, where the scene
+ * shows them: "The logical view fills the canvas with no bar: where the two shapes differ the larger scale
+ * holds" (src/scenes/level/view.ts, `lay`), about the view's middle. In a window's own ride the two shapes are
+ * one and the list comes back as it was handed in; they differ where a replay is played in a window it was
+ * not recorded in (tools/view.mjs, "NOT this window's own replay").
+ * PICK (R48, the lead's sa24 of Dec 9, 3:52 PM MT, names the lord under the bar on the sideways phone and the
+ * computer in such stills; no file says which laying a rule of the page reads): the block is laid as the scene
+ * shows it, so that the piece thinned is the piece the body is drawn under. The rows of slots (hudOverGround,
+ * the rules' own rectangles) and the strip's pieces (src/ui/slots-thin.ts, piecesUnderTell) are laid as they
+ * were. To undo: the one call of this in src/app/slots-under.ts.
+ */
+export function blockAsShown(block: readonly HudRect[], view: { w: number; h: number }, lay: WindowLayout): readonly HudRect[] {
+  // The side of the view the window shows, as a share of it: the whole of one side, the less of the other.
+  const k = Math.max(lay.widthPx / view.w, lay.heightPx / view.h);
+  const across = lay.widthPx / k / view.w, down = lay.heightPx / k / view.h;
+  const ALL = 1; // the whole of a side: a unit
+  if (across === ALL && down === ALL) return block;
+  const mid = ALL / HALF_OF;
+  return block.map((p) => ({ part: p.part, x: mid + (p.x - mid) * across, y: mid + (p.y - mid) * down, w: p.w * across, h: p.h * down }));
+}
+
+/**
  * The pieces of the block (blockShares) that a big body stands under now, in the order of their names: the
  * same bodies and the same box as partsUnderBody reads for the rows of slots, no other list. The pieces are
- * laid on the ground the view shows now, each share of the window a share of the view.
+ * laid on the ground the view shows now, each share handed in a share of the view (blockAsShown gives them
+ * from the window's).
  */
 export function blockUnderBody(state: State, block: readonly HudRect[]): string[] {
   if (block.length === 0) return [];
