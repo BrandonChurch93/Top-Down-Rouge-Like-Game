@@ -31,6 +31,7 @@ No colour of the bird is repainted and the bird is not scaled.
 import hashlib
 import json
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -53,6 +54,7 @@ EDGE = 0.07    # PICK: the edge is whole for this share of the part's radius out
 SOFT = 0.12    # PICK: and falls to nothing over this share more
 UNDER = 0.03   # PICK: and lies this share under the outline
 BRIGHT = 250   # PICK: the crackle's paint that counts as its brightest
+PEAK = 0.85    # REV 3, the trial: the soft light's most, on the outline itself
 
 
 def sha(path):
@@ -80,6 +82,27 @@ def edge_of(alpha, radius_px, colour):
     px = np.zeros(a.shape + (4,), np.uint8)
     px[:, :, 0], px[:, :, 1], px[:, :, 2] = colour
     px[:, :, 3] = np.round(band * 255).astype(np.uint8)
+    px[px[:, :, 3] == 0] = 0
+    return px, pad
+
+
+def soft_of(alpha, radius_px, colour):
+    """REV 3, A TRIAL FOR THE LEAD'S PICK (his ruling of Dec 9, 2026, 7:56 AM MT, (4): "it is to read as a light on
+    the bird and not as a line round it: no solid band, the fall-off begun at the outline, the dark outline of
+    the picture left to carry the form"): the edge as a SOFT LIGHT. No band is whole anywhere: the light is at
+    its most (PEAK) ON the outline and falls from there to nothing over the same reach the band had (EDGE + SOFT
+    of the part's radius), by the square of what is left of the way. On the same canvas as the band, so the
+    frame's anchor is the band's. Returns (pixels, pad)."""
+    pad = int(math.ceil((EDGE + SOFT) * radius_px)) + 2
+    a = np.pad(alpha, pad)
+    solid = a >= SOLID
+    out_d = ndimage.distance_transform_edt(~solid)
+    in_d = ndimage.distance_transform_edt(solid)
+    light = PEAK * np.clip(1 - out_d / ((EDGE + SOFT) * radius_px), 0, 1) ** 2
+    light[solid] = PEAK * np.clip(1 - in_d[solid] / (UNDER * radius_px), 0, 1)
+    px = np.zeros(a.shape + (4,), np.uint8)
+    px[:, :, 0], px[:, :, 1], px[:, :, 2] = colour
+    px[:, :, 3] = np.round(light * 255).astype(np.uint8)
     px[px[:, :, 3] == 0] = 0
     return px, pad
 
@@ -132,6 +155,20 @@ def main():
     frim, fpad = edge_of(falpha, part_px, blue)
     Image.fromarray(frim, 'RGBA').save(HERE / 'pieces/falcon-rim.png', optimize=True)
     fax, fay = fframe['anchor'][0] * fw / falcon.size[0] + fpad, fframe['anchor'][1] * fh / falcon.size[1] + fpad
+
+    if '--trial' in sys.argv:
+        # the two edges as the soft light, in out/work/falcon/edge/ (kept by no commit) and not among the pieces: for a
+        # scratch pack of a sheet (assets-src/fx-falcon/sheet_pack.mjs --edge soft); pieces/index.json and part.json are not written
+        trial = ROOT / 'out/work/falcon/edge'
+        trial.mkdir(parents=True, exist_ok=True)
+        srim, spad = soft_of(out[:, :, 3], part_px, violet)
+        sfrim, sfpad = soft_of(falpha, part_px, blue)
+        if spad != pad or sfpad != fpad or srim.shape != rim.shape or sfrim.shape != frim.shape:
+            raise SystemExit('cut.py: the soft light does not stand on the band\'s canvas')
+        Image.fromarray(srim, 'RGBA').save(trial / 'rim.png', optimize=True)
+        Image.fromarray(sfrim, 'RGBA').save(trial / 'falcon-rim.png', optimize=True)
+        print(json.dumps({'trial': 'the edge as a soft light', 'peak': PEAK, 'reach': EDGE + SOFT, 'rim': sha(trial / 'rim.png'), 'falcon-rim': sha(trial / 'falcon-rim.png')}))
+        return
 
     hexof = lambda c: '0x' + ''.join(f'{v:02x}' for v in c)
     index = {

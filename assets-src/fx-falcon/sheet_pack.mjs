@@ -27,12 +27,21 @@ if (process.argv.includes('--undo')) {
   console.log('falcon pack: undone');
   process.exit(0);
 }
+// REV 3, the trial of the edge (the lead's ruling of Dec 9, 2026, 7:56 AM MT, (4)): --edge band lays the two
+// edges as rev 2 built them (the same as no word), --edge soft lays the soft light in their place
+// (out/work/falcon/edge/, made by `python3 assets-src/fx-eagle/cut.py --trial`), --edge none lays neither.
+const EDGES = ['rim', 'falcon-rim'];
+const edgeAt = process.argv.indexOf('--edge');
+const edge = edgeAt < 0 ? 'band' : process.argv[edgeAt + 1];
+if (!['band', 'soft', 'none'].includes(edge)) { console.error('falcon pack: --edge band|soft|none'); process.exit(1); }
 const json = JSON.parse(readFileSync(join(DIR, 'pack.json'), 'utf8'));
 for (const PART of PARTS) {
   if (json.parts[PART]) { console.error(`falcon pack: the pack holds ${PART} already`); process.exit(1); }
   const read = readPart(join(ROOT, 'assets-src', PART));
   if (read.faults.length) { console.error(read.faults.join('\n')); process.exit(1); }
   const part = read.part;
+  if (edge === 'none') part.frames = part.frames.filter((f) => !EDGES.includes(f.name));
+  if (edge === 'soft') for (const f of part.frames) if (EDGES.includes(f.name)) { f.src = `../../out/work/falcon/edge/${f.name}.png`; if (!existsSync(join(part.dir, f.src))) { console.error(`falcon pack: no ${f.src}`); process.exit(1); } }
   const built = buildPart(part, json.pxPerL);
   for (const f of built.frames) {
     const index = json.sheets.length;
