@@ -48,11 +48,14 @@
 //     his let-go flies the way of the straight twin's hatchet of the same tick and the same place in its
 //     volley (not of the same id: the ids of a ride are shared with the fire the hatchets lay, which is
 //     born where foes are);
+//   rule 6 by its other end, "fires on the tick its first shape is born" and on no tick before it: the
+//     hatchets have a wind-up (`w_hatchets_windup_s`) and show nothing in it. On THE LIFTS OF THE WIND-UP
+//     the roll holds the tick the wind-up begins on and his let-go comes before the volley is born: that
+//     volley flies the straight twin's way and another way than the turned twin's;
 //   and the bed's guards on every such ride.
-// THE RED CONTROL of the third block is in its first clause, as in the first block.
-// NOT HELD HERE: a weapon other than these two; a wind-up that begins inside the roll and whose first shape
-// is born after the let-go (by rule 6 it fires after the let-go: the kept way); a roll that is kept; a real
-// thumb.
+// THE RED CONTROL of the third block is in its first clause, as in the first block, and in the last
+// clause's turned twin.
+// NOT HELD HERE: a weapon other than these two; a roll that is kept; a real thumb.
 // No number of the game is typed: the times are settings, the ways are sums of the steer's own grid, the
 // seed is the bed's first, the tick of the tell is the scout's own, and every count is of what the rides met.
 import { describe, expect, it } from 'vitest';
@@ -308,6 +311,9 @@ const HATCHETS: RunStart['loadout']['starter'] = 'cinder_hatchets';
 /** The starters of the Armoury, in the catalogue's order. */
 const STARTERS = catalogue['Armoury and build IDs']!.order;
 
+/** The hatchets' wind-up, in his steps: an attack that begins on a tick throws its volley this many ticks later (the first test asks it of every scout). */
+const WIND = ticksOf(settingNumber('w_hatchets_windup_s'));
+
 /** A hatchet as it was seen on a step: whole, as written, and the way it flew on that step (its end less its start). */
 interface Flown { tick: number; whole: string; way: readonly [number, number]; reach: number }
 /** A hatchet of a ride: its id, the tick it was born on, and every step it was seen on. */
@@ -342,9 +348,10 @@ function volleyOf(m: Thrown, at: number): Hatchet[] {
 /** A lift whose roll holds the tick of a volley, beside its two twins. */
 interface Volley { name: string; at: number; ride: number; roll: number; lift: Thrown; straight: Thrown; turned: Thrown }
 
-/** Every lift of the hatchets at a view: for each way, turn and roll, the volley's tick at each place of the roll. */
-function volleysOf(view: string, st: RunStart): { volleys: Volley[]; scouts: Thrown[] } {
+/** Every lift of the hatchets at a view: for each way, turn and roll, the volley's tick at each place of the roll; and the tick its wind-up begins on at each. */
+function volleysOf(view: string, st: RunStart): { volleys: Volley[]; waits: Volley[]; scouts: Thrown[] } {
   const volleys: Volley[] = [];
+  const waits: Volley[] = [];
   const scouts: Thrown[] = [];
   for (const way of WAYS) {
     const scout = throwOf(view, st, way, STEPS, null, NONE);
@@ -366,17 +373,28 @@ function volleysOf(view: string, st: RunStart): { volleys: Volley[]; scouts: Thr
           volleys.push({ name: `${lift.name}, the volley of tick ${at} on step ${place} of the roll`, at, ride, roll, lift, straight: straights.get(key)!, turned: turneds.get(ride)! });
         }
       }
+      // The lifts of the wind-up: the tick the wind-up of that volley begins on, at each place of the roll.
+      for (const roll of ROLLS) {
+        for (let place = ONCE; place <= roll; place += ONCE) {
+          const ride = at - WIND - place;
+          const key = `${ride} ${roll}`;
+          if (!straights.has(key)) straights.set(key, throwOf(view, st, way, ride, null, roll));
+          if (!turneds.has(ride)) turneds.set(ride, throwOf(view, st, way, ride, turn, STEPS));
+          const lift = throwOf(view, st, way, ride, turn, roll);
+          waits.push({ name: `${lift.name}, the wind-up of the volley of tick ${at} begun on step ${place} of the roll`, at, ride, roll, lift, straight: straights.get(key)!, turned: turneds.get(ride)! });
+        }
+      }
     }
   }
-  return { volleys, scouts };
+  return { volleys, waits, scouts };
 }
 
 /** The rides of the third block, ridden once at the first asking. */
-let thrown: { volleys: Volley[]; scouts: Thrown[] } | null = null;
-function throws(): { volleys: Volley[]; scouts: Thrown[] } {
+let thrown: { volleys: Volley[]; waits: Volley[]; scouts: Thrown[] } | null = null;
+function throws(): { volleys: Volley[]; waits: Volley[]; scouts: Thrown[] } {
   if (thrown === null) {
     const each = VIEWS.map(([view, st]) => volleysOf(view, st));
-    thrown = { volleys: each.flatMap((e) => e.volleys), scouts: each.flatMap((e) => e.scouts) };
+    thrown = { volleys: each.flatMap((e) => e.volleys), waits: each.flatMap((e) => e.waits), scouts: each.flatMap((e) => e.scouts) };
   }
   return thrown;
 }
@@ -402,6 +420,8 @@ describe('addendum 051, rules 6 and 7, on the real loop: a weapon with no tell f
       expect(scout.letGoAt, scout.name).toBe(NO_TICK);
       expect(scout.tells, scout.name).toBe(NONE);
       expect(scout.hatchets.some((h) => h.from > FILL), scout.name).toBe(true);
+      // The wind-up: his first attack begins on the run's first step, and its volley is born WIND ticks later.
+      expect(scout.hatchets[NONE]!.from - ONCE, scout.name).toBe(WIND);
     }
     const places = ROLLS.reduce((sum, roll) => sum + roll, NONE);
     expect(VOLLEYS.length).toBe(VIEWS.length * WAYS.length * TURNS.length * places);
@@ -469,10 +489,35 @@ describe('addendum 051, rules 6 and 7, on the real loop: a weapon with no tell f
     console.log(`  hatchets born after a let-go: the widest gap to the straight twin's way is ${most} of what rounding allows`);
   });
 
+  it('rule 6 by its other end: a wind-up that begins inside the roll throws after his let-go, and that volley flies the straight twin\'s way and another way than the turned twin\'s', () => {
+    const WAITS = throws().waits;
+    const places = ROLLS.reduce((sum, roll) => sum + roll, NONE);
+    expect(WAITS.length).toBe(VIEWS.length * WAYS.length * TURNS.length * places);
+    for (const { name, at, ride, roll, lift, straight, turned } of WAITS) {
+      for (const m of [lift, straight, turned]) expect([m.ridden, m.tells], m.name).toEqual([STEPS, NONE]);
+      expect(ride, name).toBeGreaterThanOrEqual(FILL - STOP);
+      expect([lift.letGoAt, straight.letGoAt, turned.letGoAt], name).toEqual([ride + roll, ride + roll, NO_TICK]);
+      // The wind-up begins inside the roll, and the volley is born after his let-go.
+      expect(at - WIND, name).toBeGreaterThan(ride);
+      expect(at - WIND, name).toBeLessThanOrEqual(lift.letGoAt);
+      expect(at, name).toBeGreaterThan(lift.letGoAt);
+      const mine = volleyOf(lift, at);
+      const kept = volleyOf(straight, at);
+      const rolled = volleyOf(turned, at);
+      expect(mine.length, name).toBeGreaterThanOrEqual(ONCE);
+      expect([kept.length, rolled.length], name).toEqual([mine.length, mine.length]);
+      mine.forEach((h, i) => {
+        expect(apart(h.seen[NONE]!, kept[i]!.seen[NONE]!), `${name}, hatchet ${h.id}`).toBeLessThanOrEqual(ONCE);
+        expect(apart(h.seen[NONE]!, rolled[i]!.seen[NONE]!), `${name}, hatchet ${h.id}`).toBeGreaterThan(ONCE);
+      });
+    }
+    console.log(`  a wind-up begun inside the roll: ${WAITS.length} lifts at ${VIEWS.length} views, each beside its two twins; the wind-up ${WIND} steps`);
+  });
+
   it('the bed\'s guards find no fault on any of these rides', () => {
-    const { volleys: VOLLEYS, scouts: SCOUTS } = throws();
+    const { volleys: VOLLEYS, waits: WAITS, scouts: SCOUTS } = throws();
     for (const m of SCOUTS) expect([m.name, m.faults, m.firstFault], m.name).toEqual([m.name, NONE, '']);
-    for (const { name, lift, straight, turned } of VOLLEYS) {
+    for (const { name, lift, straight, turned } of [...VOLLEYS, ...WAITS]) {
       for (const m of [lift, straight, turned]) expect([name, m.faults, m.firstFault], m.name).toEqual([name, NONE, '']);
     }
   });
