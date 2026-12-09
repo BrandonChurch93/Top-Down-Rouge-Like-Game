@@ -19,7 +19,7 @@ import { OFFERS } from '../../src/ui/binders/save_notices';
 import { settingControl } from '../../src/ui/binders/settings';
 import { settingRows } from '../../src/ui/settings-rows';
 import { words } from '../../src/ui/words';
-import { composed, makeCore, SEED, windowOf } from './helpers';
+import { composed, makeCore, SEED, windowOf, toDefeat } from './helpers';
 import { browser, shutDoor } from './stand-ins';
 
 /** The time a walk may take, in ms: a test's patience, not a number of the game. */
@@ -48,7 +48,7 @@ async function profile(): Promise<Map<string, string>> {
   core.act('menu.title.ride');
   while (core.screen().id !== 'hud') core.step();
   core.step();
-  for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { core.act(id); core.step(); }
+  toDefeat(core);
   expect(core.state()!.run.end).not.toBeNull();
   await saves.changeAccount((draft) => { Object.assign(draft, { gold: RICH, doors: [...EARNED] }); });
   await settled(saves);

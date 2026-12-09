@@ -37,7 +37,7 @@
 // are read from the data.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { makeCore, WINDOW_NAMES } from '../../app/helpers';
+import { makeCore, WINDOW_NAMES, toDefeat } from '../../app/helpers';
 import { buyableStarterNames, firstBuyFills, firstBuyHintKey, UPGRADE_BLANK } from '../../data/first-buy-fills';
 import { bossTimesS, levels, nameInSentence, weapons } from '../../../src/data/index';
 import settings from '../../../src/data/settings.json';
@@ -64,7 +64,6 @@ const HINT = firstBuyHintKey();
 const UPGRADES = 'run.result.upgrades';
 const BUTTONS = ['run.result.retry', UPGRADES, 'run.result.main_menu'] as const;
 const KIND_KEY = /^menu\.upgrades\.(up_([a-z_]+))$/;
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const NEAR = 1e-6;
 const HALVES = 2;
@@ -108,7 +107,7 @@ function fallen(): { state: State; ui: Ui } {
   const core = makeCore(WINDOW_NAMES[0]!);
   core.act('menu.title.ride');
   core.step();
-  for (const id of END) { core.act(id); core.step(); }
+  toDefeat(core);
   const state = structuredClone(core.state()!);
   expect(state.run.end).not.toBeNull();
   state.meta.level = { ...FIRST };

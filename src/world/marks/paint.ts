@@ -1929,19 +1929,51 @@ export function coming(it: WorldItem, sink: WorldSink): void {
   heads(it, sink, true);
 }
 
+/**
+ * The measures of the heads of an elite's cue (numbers.ts, GOING) for a body of the radius `r`, the dark
+ * line `dark` wide, all in L: one place for them, read by the painter (heads) and by the read of how high
+ * the cue stands (comingTopL), so that the two cannot part.
+ */
+function headMeasures(r: number, dark: number): { wide: number; edge: number; arm: number; turn: number; half: number } {
+  return {
+    wide: dark * GOING.lineInDarks,
+    edge: dark * GOING.edgeInDarks,
+    arm: r * GOING.armR,
+    turn: GOING.armDeg * RAD,
+    // The half length of his painted body, which stands on his point (numbers.ts, GOING): the heads are
+    // laid from its middle and the first lies wholly beyond it.
+    half: (drawnLengthL(ELITE_CLASS) / eliteRadiusL()) * r / 2,
+  };
+}
+
+/**
+ * HOW FAR OVER THE PLACE A COMING CUE IS LAID FROM ITS HIGHEST PAINT STANDS, in L, 0 or more (the lead's
+ * order of Dec 9, 2026, 3:31 AM MT, (4): "THAT REACH IS YOUR NUMBER: state it ... as ONE read of your own
+ * (how far up from the place the cue's paint reaches for a radius: your lift and your heads' reach), so that
+ * the scene holds by your number and copies no figure of yours"; the name and its hands agreed with the
+ * scene builder by mail, 3:31 to 3:35 AM MT). The place is the item's second place (`x2`, `y2`), or his own
+ * where that is his own. `size`: his radius as on the item. `pointL`: one point of the screen in L at the
+ * picture (the sink's; 0 for no screen): the dark line holds a floor in points, so on a smaller screen the
+ * cue stands higher; the sink's two settings do not move this line (widths, `danger` false).
+ * It is the lift (half his painted body: the heads' line lies that far over the place) and the upper arm of
+ * a head on a level way: the far corner of its square end.
+ * HELD FOR every way level or pointing down the screen, and met on a level way; NOT for a way pointing up
+ * the screen, where the heads climb his way (tests/world/marks/marks.test.ts holds both against what
+ * `coming` lays). The scene asks it on its two level ways alone (src/scenes/level/model.ts, comingWay).
+ */
+export function comingTopL(size: number, pointL: number): number {
+  if (!(size > 0)) return 0;
+  const m = headMeasures(size, widths(paintNumbers(), pointL, false).dark);
+  return m.half + m.arm * Math.sin(m.turn) + (m.wide / 2) * Math.cos(m.turn);
+}
+
 /** The open gold arrow heads of an elite's cue (numbers.ts, GOING and COMING): ahead of him along `angle`. */
 function heads(it: WorldItem, sink: WorldSink, edged: boolean): void {
   const r = it.size;
   if (!(r > 0)) return;
   const w = widths(numbersFor(sink), sink.pointL, false, sink.pixelL);
   const rim = eliteRim();
-  const wide = w.dark * GOING.lineInDarks;
-  const edge = w.dark * GOING.edgeInDarks;
-  const arm = r * GOING.armR;
-  const turn = GOING.armDeg * RAD;
-  // The half length of his painted body, which stands on his point (numbers.ts, GOING): the heads are laid
-  // from its middle and the first lies wholly beyond it.
-  const half = (drawnLengthL(ELITE_CLASS) / eliteRadiusL()) * r / 2;
+  const { wide, edge, arm, turn, half } = headMeasures(r, w.dark);
   const ax = Math.cos(it.angle);
   const ay = Math.sin(it.angle);
   let first = half + wide / 2 + arm * Math.cos(turn);
@@ -1959,6 +1991,8 @@ function heads(it: WorldItem, sink: WorldSink, edged: boolean): void {
     const reach = healthHalfWideL(r) || half;
     first = Math.max(first, reach * Math.abs(ax) - over * ay + inset + wide * COMING.clearInLines);
   }
+  // How far to a side of the line he comes on the heads' line lies: 0 for his own place.
+  let across = 0;
   if (edged) {
     // The edge he comes through: his place held to the view. Where it is his own place he is inside.
     // The first head's hindmost paint then lies on the edge.
@@ -1966,8 +2000,23 @@ function heads(it: WorldItem, sink: WorldSink, edged: boolean): void {
     const ey = it.y2 - it.y;
     const far = Math.hypot(ex, ey);
     // A list that hands no second place leaves it at the ground's own zero (numbers.ts, COMING).
-    if (far > 0 && (it.x2 !== 0 || it.y2 !== 0)) first = Math.max(first, ex * ax + (ey + half) * ay + inset);
+    if (far > 0 && (it.x2 !== 0 || it.y2 !== 0)) {
+      first = Math.max(first, ex * ax + (ey + half) * ay + inset);
+      // ACROSS HIS WAY the heads are laid from the second place as they are from his own (the lead's
+      // ruling of Dec 9, 2026, 2:52 AM MT: "the place of the cue across the line he comes on is held to
+      // the view as its place along that line is, so that the whole cue stands inside the side edge"; his
+      // order of 3:31 AM MT: "the heads laid from the held place (x2, y2) across his way"; "ONE rule of
+      // laying (from the held place, with your lift, as from his own place; no case of its own for the
+      // top)"): every head stands on the line through the second place less the lift, along his way. The
+      // scene holds the second place inside each side edge across his way (its c541b9ec: by his radius,
+      // more than a head reaches to a side), so at a corner the whole cue stands inside the side edge.
+      // Until this line the heads took their place across his way from his own place, and at a corner
+      // stood half out through the side edge. Along his way nothing is changed. To undo: `across` 0.
+      across = ey * ax - ex * ay;
+    }
   }
+  const bx = it.x - ay * across;
+  const by = it.y - half + ax * across;
   // Every dark line first, then every gold one, so that no gold lies under the dark of the head beside it.
   // A line runs from half its width beyond the head's point (the two square ends close the point at the
   // right angle of GOING.armDeg) back along its arm; the gold stops one edge short of each end.
@@ -1978,8 +2027,8 @@ function heads(it: WorldItem, sink: WorldSink, edged: boolean): void {
   for (const [lay, width, short] of lines) {
     for (let i = 0; i < GOING.heads; i++) {
       const d = first + r * GOING.stepR * i;
-      const px = it.x + ax * d;
-      const py = it.y - half + ay * d;
+      const px = bx + ax * d;
+      const py = by + ay * d;
       for (const side of [-1, 1]) {
         const back = it.angle + Math.PI + side * turn;
         const from = -wide / 2 + short;

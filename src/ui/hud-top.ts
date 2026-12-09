@@ -7,7 +7,7 @@
 import type { WindowSpec } from '../core/window';
 import { bossCards } from '../data/boss-cards';
 import { drawnHeightL } from '../scenes/level/bodies';
-import { hudOverGround, ticksOf, viewOf, VIEW_UNITS_PER_L } from '../sim/contract/index';
+import { hudOverGround, setViewBase, ticksOf, viewOf, VIEW_UNITS_PER_L } from '../sim/contract/index';
 import type { HudRect, InputBody, SimData, State, ViewSize } from '../sim/contract/index';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { heldLayout, layoutPath, layoutPathsOf, layoutsOf, loadLayoutPath } from './layouts';
@@ -233,6 +233,22 @@ export function viewInputOf(view: ViewSize): InputBody & { type: 'view' } {
   // R96: the tray's foot in the same unit, only where it still hangs lower than the strip's foot as sent.
   if (view.hudTray !== undefined && units(view.hudTray) > body.hudTop!) body.hudTray = units(view.hudTray);
   return body;
+}
+
+/**
+ * A view's input laid on a state as the rules lay it at a step (src/sim/loop/sim.ts, the input `view`: the
+ * contract's own `setViewBase` from the input's whole thousandths of L). For the copy of a halted ride the page
+ * draws once under the Ride stopped plate (O2202; src/app/core.ts `stilled`): the state handed in is changed, so
+ * the caller hands a copy. The input's unit is named in this file alone (tests/ui/bar-view.test.ts).
+ */
+export function layView(state: State, body: InputBody & { type: 'view' }): void {
+  const inL = (n: number): number => n / VIEW_UNITS_PER_L;
+  setViewBase(
+    state, inL(body.w), inL(body.h), inL(body.hudTop ?? 0),
+    body.hudOver?.map((p) => ({ part: p.part, x: inL(p.x), y: inL(p.y), w: inL(p.w), h: inL(p.h) })),
+    body.hudTray === undefined ? undefined : inL(body.hudTray),
+    body.hudRow === undefined ? undefined : inL(body.hudRow),
+  );
 }
 
 /**

@@ -4,6 +4,346 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## A PROMPT'S SEAL STANDS CLEAR OF THE HEAD OF THE PANEL DIMMED UNDER IT (row O2240; Dec 9, 2026, 5:17 AM MT, clock read)
+
+The lead's order of Dec 9, 4:11 AM MT: "A FAULT OF THE LOOK (a bright seal over a word reads as a slip even where the
+word is dimmed) ... the cure in your buy_confirm.ts and refund_confirm.ts: where the prompts seal laps the head word of
+the dimmed panel, the whole prompt moves down by the lap, read from the files own boxes, no number typed", conditions
+(a) to (f), one sha over 7e5f7176.
+NOT APPROVED: Brandon has seen none.
+
+THE CODE: this commit, over 7e5f7176c8224810fd1585a9086b7a11cf4962f2, main 988badfcc1f3260a6bc346f61221a67cef699955
+under it. Three commits: a4d69f231d3b2f56baa945623544d4c3f62809b0 (the failing test alone),
+c32308a5bac04c35ecb8cffb89706972babd5d64 (the cure), this record. src/data/MANIFEST.json not moved; no carried file
+moved; no file of the composer, none of another builder; no number of the game and no English typed.
+
+### MY PICK, said first: the lap is told to the foot of the HEAD, its word AND the rule under it
+
+The order names the head word. The rule under the word carries a diamond 2 to 2.5 units under the word's foot, in the
+seal's own column, and the seal's picture is opaque to the top of its box: told to the word alone, the seal would
+still lie on the diamond (at Text 100 the diamond is most of what the seal hides). So the lap is read to the lower of
+the two feet and SEVEN files move, not six: Buy confirm single_purchase on the computer at Text 125 moves by 1.5
+units, where the seal laps the rule alone. If the pick is wrong: `HEAD` in src/ui/binders/g2/prompt-clear.ts loses
+its second name and the count is six again; one line and one figure of the test.
+
+### What was built
+
+- `src/ui/binders/g2/prompt-clear.ts` (new): `layClear(elements)` finds the file's dim, takes for the prompt the first
+  thing over it that holds a part `seal`, reads every box from the file's corner, and where a seal of the prompt laps a
+  thing under the dim whose name ends ` head word` or ` head rule` moves the prompt and every thing over the dim that
+  the file lays inside the prompt's box down by the greatest lap (the head's foot less the seal's top). The lit wallet
+  over the dim lies outside the prompt and stays. A moved prompt laps nothing, so a second call moves nothing.
+  `cleared(bind)` is the binder's wrapper.
+- `src/ui/binders/buy_confirm.ts`, `refund_confirm.ts`: `bind` goes through `cleared`. Nothing else of them moved.
+- `tests/ui/binders/prompt-over-head.test.ts` (new, the failing test first), four tests on all 156 carried files of
+  the two screens (132 + 24; four windows at Text 100, 125 and 150): the files are read; bound, no seal of a prompt
+  laps a dimmed head; the prompt moves whole and by the lap alone, and where nothing laps every thing over the dim
+  stands on the file's own row; the prompt whole, its buttons with it, stays inside the window.
+- `tests/ui/binders/g2-view.test.ts`: its own re-making of what a binder shows takes the same step (it failed on the
+  two screens until it did: MEASURED, the first run of the folder on the cure, 2 failed of 860).
+
+### MEASURED
+
+- RED on a4d69f23 (the test alone over 7e5f7176): 2 failed, 2 passed. "bound, 7 of 156 files lay a prompt's seal on a
+  dimmed head"; the prompt had moved in none of the seven.
+- GREEN on c32308a5: 4 passed. Bound, 0 of 156 lap. 7 prompts stand lower by their file's lap; 149 of 149 files where
+  nothing laps lay every thing over the dim on the file's own row; 0 of 156 prompts hold a thing outside the window;
+  the least room under a prompt is 24.0 units of 393.0 (buy_confirm/single_purchase_sideways_phone_t150.json, a file
+  that does not move).
+
+| file (all on the computer) | the lap on the head = the move | of it on the word |
+|---|---|---|
+| buy_confirm/single_purchase_computer_t125.json | 1.5 | 0.0 |
+| buy_confirm/single_purchase_computer_t150.json | 18.0 | 16.0 |
+| buy_confirm/upgrade_rank_computer.json | 18.5 | 16.0 |
+| buy_confirm/upgrade_rank_computer_t125.json | 35.5 | 33.0 |
+| buy_confirm/upgrade_rank_computer_t150.json | 51.5 | 49.5 |
+| refund_confirm/refund_with_saved_run_computer_t125.json | 12.5 | 10.0 |
+| refund_confirm/refund_with_saved_run_computer_t150.json | 65.5 | 63.5 |
+
+- THE LIST on c32308a5 (tests/ui whole and the tests of the app and the tools that ride on my files; the whole
+  `npm test` is NOT run, by the disk rule): 388 files: 387 passed, 0 failed, 1 skipped; 4,711 tests: 4,686 passed,
+  0 failed, 20 expected fail, 5 skipped; 2,588.99 s. tsc exit 0; plan-values --check exit 0; `npm run build` exit 0;
+  carry-layouts --check exit 0; panel_rules.py --check exit 0; frame-faces.py --check exit 0; skips --check exit 0.
+  This record is the one file that moved after those runs.
+
+### The sheet (not committed; mailed)
+
+`prompt-clear-computer.png`, 1404 x 3072, 2,651,398 bytes: eight pairs of the game's own page on the computer, live,
+a new save, before (the two binders as of 7e5f7176) | after | where they differ, each cut to the same box around the
+two seals. The script proves each pair differs in its cut or stops: upgrade_rank at Text 100, 125, 150; single_purchase
+at Text 125, 150; refund_with_saved_run at Text 125, 150 (seven pairs UNLIKE); single_purchase at Text 100 is ALIKE
+(nothing laps, nothing moves). No fault on the page's console in any of the sixteen stills.
+
+### Facts left, no cure
+
+- The two seals stand 22.5 units apart across at Text 100 (the lead: "a fact, no cure").
+- The moved prompt's top edge now lies lower on the dimmed plates under the head; that is the prompt over the panel
+  as before, lower by the move.
+
+### NOT DONE
+
+- O2222 (the price's move in `layPrice`): waits on the third helper's pill rule reaching main.
+- O2115 (the pale face): waits on the lead's ruling.
+
+## EVERY HOOK OF tests/ui/binders THAT READS THE CARRIED FILES CARRIES THE NAMED LIMIT (Dec 9, 2026, 4:03 AM MT, clock read)
+
+The lead's ruling of Dec 9, 3:57 AM MT on my question: "YES, AND WIDER THAN YOUR PICK. Every beforeAll of
+tests/ui/binders that READS THE CARRIED FILES carries the named limit G2_READS_FILES_MS as its second argument, the
+four you name first ...; a hook that reads no carried file keeps the runners own limit. ONE sha of its own over
+f5cc6a7b, tests alone, no number typed; tests/ui/binders whole after it; say how many hooks moved and how many stay,
+and why each that stays."
+NOT APPROVED: Brandon has seen none.
+
+THE CODE: this commit, over f5cc6a7b2bf85bc04b2f88cad99e1666aff3356b, main 988badfcc1f3260a6bc346f61221a67cef699955
+under it. Five test files and this record; no file of src; src/data/MANIFEST.json not moved; no number typed.
+
+### The count, MEASURED by a reading of the folder's files (a scratch script, each `beforeAll(` to its closing)
+
+40 `beforeAll` hooks stand in tests/ui/binders (no `beforeEach`, `afterAll` or `afterEach` in the folder). 20 carried
+a limit of their own before this (land_view-found's since f5cc6a7b). 5 MOVED here, 15 STAY on the runner's own.
+
+MOVED (5), each closes with `G2_READS_FILES_MS` and a comment says why; the hook's time in the run of the folder:
+
+| file | what the hook does | the hook |
+|---|---|---|
+| land_view-ring.test.ts | binds the carried files of the Land view for every lent level, stand and look | 6,064 ms |
+| land_view-named.test.ts | binds the carried files of the Land view for every lent level and stand | 4,715 ms |
+| upgrades-stack.test.ts | binds the carried files of Upgrades, Buy Confirm and Refund Confirm | 2,379 ms |
+| results-ring-wide.test.ts | `laid()`: a ride ended, then every carried file of the ring bound | 983 ms |
+| results-ring-rows.test.ts | `laid(true)`: the same, in the other form | 606 ms |
+
+results-ring-wide and results-ring-rows did not import the name: the import line of each from ./g2-kit takes it (one
+line moved in each beside the hook's own).
+
+STAY (15), and why each:
+- 14 hooks whose whole body is `await widths();`: chest-lines, chest-list, chest-parchment, chest-tile, hud-figures,
+  land_view-event, land_view-rule, results-amounts, results-figures, results-first-buy, results-sum-in-view,
+  sweep-held, wallet-room, words-with-gold (.test.ts each). The hook asks for the table of the faces' widths (a chunk
+  of the code, src/ui/own-words.ts `widths`) and reads no carried file; the files are read in the tests. 3 to 26 ms
+  each in the run.
+- hud-sideways-hand.test.ts: the hook makes a core and rides it to the first hand (tests/app/helpers.ts `makeCore`,
+  `toHand`) and keeps the state; it reads no carried file, the tests bind them. 447 ms in the run. It is a ride, not
+  a reading: if a ride's hook should carry the limit of a ride, that is another rule, said here and not built.
+
+### MEASURED on the tree of this commit but for this record (3:59 to 4:03 AM MT)
+
+- tests/ui/binders whole in one run: 107 files: 107 passed, 0 failed, 0 skipped; 856 tests: 851 passed, 0 failed,
+  5 expected fail; 210.00 s by vitest's own line. land_view-found's hook in it: 9,447 ms, 9 of 9 passed.
+- `npx tsc --noEmit -p .` exit 0. NOT RUN: the whole `npm test`, the build, my longer list (no file of src moved).
+- The hooks' times by the scratch reporter outside the repo (/tmp/one/hook/hook-reporter.mjs), as in the part below.
+- NO RED FIRST: none of the five has failed in a run I know of; the proof that the second argument is the hook's
+  limit is the scratch copy of the part below (land_view-found), not made again for each.
+
+### PICK, said first in the mail: two of the five are of the 15 files lent this once to the screens app builder
+
+The lead's same mail (a notice): the screens app builder moves "the one line in each of your 15 files" of the
+results where End the run is the road to Defeat, in his own sha; "lay it under yours before you touch those files
+again. Do not move them yourself meanwhile." results-ring-wide and results-ring-rows are two of the 15, and the same
+mail names results-ring-wide among the four hooks to move first. MY PICK: both hooks move here, as the order names
+them: the lines moved (the import from ./g2-kit and the hook's own) are not the road's lines (`END` and the loop
+over it in `ended`), and the road's lines are not moved by me. In each of the two the import stands 9 lines over
+`END` and the hook more than 50 lines under the loop, so the two shas meet in no line.
+If the pick is wrong the cure is to take those two files out of this sha.
+
+## THE HOOK OF tests/ui/binders/land_view-found.test.ts CARRIES ITS OWN TIME LIMIT (Dec 9, 2026, 3:44 AM MT, clock read)
+
+The lead's order of Dec 9, 3:31 AM MT: "give the hook its own limit, as files of that weight carry theirs (the figure
+is your pick; say it and why in the record). The test file and your record alone; no file of src; ONE commit over your
+taken 79f7ed32 with main 988badfc under it". The cause, MEASURED by the third helper on his head 3463cb00 (tests/ui
+and tests/app in one run): the file's `beforeAll` took 10,129 ms on vitest's own limit of 10,000 ms, the one red of
+his run, its nine tests skipped.
+NOT APPROVED: Brandon has seen none.
+
+THE CODE: this commit, over 79f7ed32c83f57e9f3714fa5a4dd8bfd2c3c2705, main 988badfcc1f3260a6bc346f61221a67cef699955
+under it. Two files: tests/ui/binders/land_view-found.test.ts (the hook closes with the named limit and a comment says
+why; 7 lines in, 1 out) and this record. No file of src; src/data/MANIFEST.json not moved; no ride, carry, `asked_by`
+or skipIf moved.
+
+### PICK: the limit is `G2_READS_FILES_MS` (tests/ui/binders/g2-kit.ts), as the second argument of the `beforeAll`
+
+Why the figure: it is the named limit of a test of my folder that reads carried files (the lead's rule 1 of Dec 4,
+2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried file or decodes pictures; none stands on
+vitest's own"), and the hook reads the same files as the file's tests and no more. Why this form: the hooks of
+tests/ui/binders/land_view-rows.test.ts and land_view-panel.test.ts, the two heavier files of the same screen, carry
+the same name in the same place. No number is typed in the test file.
+
+### MEASURED (Dec 9, 3:32 to 3:43 AM MT, on the tree of this commit but for this record)
+
+The hook's time is read by a scratch reporter outside the repo (/tmp/one/hook/hook-reporter.mjs): from the suite's own
+start to the start of its first test, as the runner stamps them.
+
+| run | tests of the file | the hook | the file |
+|---|---|---|---|
+| the file alone, BEFORE (79f7ed32) | 9 of 9 passed | 7,772 ms | 7,898 ms |
+| the file alone, AFTER | 9 of 9 passed | 7,411 ms | 7,517 ms |
+| tests/ui/binders whole in one run, BEFORE | 9 of 9 passed | 8,936 ms | 9,099 ms |
+| tests/ui/binders whole in one run, AFTER | 9 of 9 passed | 9,184 ms | 9,295 ms |
+
+- tests/ui/binders whole, AFTER: 107 files: 107 passed, 0 failed; 856 tests: 851 passed, 0 failed, 5 expected fail;
+  215.54 s by vitest's own line. BEFORE: the same counts, 212.83 s.
+- `npx tsc --noEmit -p .` exit 0. NOT RUN: the whole `npm test`, the build, my longer list (no file of src moved).
+- RED FIRST, by a scratch copy of the file (written, run, removed; a wait of 10,500 ms set before the hook's first
+  line, the copy's one difference): on 79f7ed32 the copy fails, "HookTimeoutError: Hook timed out in 10000ms", 9
+  tests skipped; with the limit the copy passes, 9 of 9, its hook 17,805 ms. So the limit is the hook's and is past
+  vitest's own. A red held in the repo is NOT built: a brink of time is not held by a test without a typed time and
+  a loaded machine.
+- So the brink is on my machine too: in tests/ui/binders alone the hook stands at 8.9 to 9.2 s of 10 s.
+
+### CAN THE HOOK BE MADE CHEAPER AT NO LOSS? Not that I see; NOT BUILT
+
+MEASURED by a scratch copy with a clock in the hook (removed): of 7,475 ms the table of widths takes 19 ms, 1,056
+binds take 6,983 ms (6.6 ms a bind: a copy of the file and the binder's own laying of the panel), the reading of the
+panes 411 ms. The binds are 864 of the locked moment (its 12 files on each of 72 locked levels) and 192 of an open
+and a cleared level that holds a weapon. Each bind is a case the tests read, so fewer binds prove less. The one
+thing to gain is to SPLIT the time, not to lessen it: bind inside each test under the test's own limit, or bind the
+files a test needs and no more. It moves time, saves none, and I do not offer it.
+
+### A FINDING, with my pick: three more hooks of my folder stand on vitest's own limit and are not light
+
+MEASURED in the same run of tests/ui/binders: 20 files of the folder hold a `beforeAll` with no limit of its own. Of
+them four take over a second: land_view-ring.test.ts 5,573 ms, land_view-named.test.ts 4,375 ms,
+upgrades-stack.test.ts 3,240 ms (new in 79f7ed32), results-ring-wide.test.ts 1,259 ms; the other 16 under a second.
+None failed in any run I know of. The ring's hook stands over half of vitest's limit in the run of the folder alone;
+how it stands in a whole run of tests/ui and tests/app: UNKNOWN, not measured by me.
+MY PICK: the same named limit on those four in one sha of their own, tests alone, on the lead's word (the order of
+3:31 AM names this file alone, so nothing of it is built here).
+
+## O2129, A PRICE UNDER ITS PIPS STANDS IN THE MIDDLE OF THE ROOM THE PIPS LEAVE IT (Dec 9, 2026, 2:14 AM MT, clock read)
+
+The lead's row of Dec 8, 2:32 PM MT: "on the upright phone the prices of Upgrades on plate.row stand 4 px high in all
+72 looks, and the same prices on Buy Confirm (2) and Refund Confirm (2). A NEW row by my reading ..., yours, a failing
+test first, for the round after". The figures are the third helper's, on the built page of a1e435a4 at Text 150.
+NOT APPROVED: Brandon has seen none.
+
+THE CODE: 2450dcb9e0cd14ef465be45466a7b0311b44cc85 on `agent/screens-2-chest-show`, over main
+988badfcc1f3260a6bc346f61221a67cef699955 (round T61; merged under at 1:16 AM MT Dec 9 by the merge's own stamp, never
+rebased; it holds the third helper's a1e435a4 and 7faa1b4a). Under it the RED a0554d3534b6647f38159f0af6b49e230c653499
+and the cure c788a5d3aea7df882b9eaa0f0969a77210f6c291. The hand-in sha is the commit of this report over it (no file of
+src/ or tests/ differs from 2450dcb9). Against main six files differ: src/ui/binders/g2/row-ink.ts (`layStack`, 52
+lines added, no line of `layHead` or `layPrice` moved), src/ui/binders/upgrades.ts (one call and its comment), the new
+tests/ui/binders/upgrades-stack.test.ts, and three older tests of mine (tests/ui/binders/g2-kit.ts `stackLaid`,
+upgrades.test.ts, refund_confirm.test.ts: each compares with the file's boxes as `layStack` leaves them).
+tests/ui/binders/g2-row-ink.test.ts is NOT touched (its `inkOf` is lent to the third helper, the lead 1:24 AM MT).
+src/data/MANIFEST.json not moved; no ride moved, none stored; no carry, no `asked_by`, no skipIf, no made table
+moved; no file outside my folders.
+
+### The rule
+
+The lead, Dec 7, 2026, 1:00 PM MT: "every word judged on a container stands with the middle of its capitals body
+within 2 px of the middle of the painted face of its container, up and down"; his ruling (C) of 1:05 PM MT: "a word
+that shares its plate with a picture stands in the middle of the room the picture leaves; that room is its container";
+his rule of Dec 6, 1:50 AM MT: "the flat face the eye sees inside the rim, the bevel [...], and not in the middle of
+the picture's box" (the last two as the third helper's src/ui/strip-words.ts and my test's head quote them).
+
+### The fault, as found (MEASURED by the RED test on a0554d35)
+
+A row with no room for its name, its five pips and its price on one line carries the pips OVER the price at its right
+end. The planning's files lay the two as one group whose BOXES have their middle on the row's box, so the price's box
+stands high in the room the pips leave it, the more the taller the row. Where: the computer and the upright phone at
+Text 125 and 150 (at Text 100, and on the iPad and the sideways phone at every size, a row is one line). 351 words
+under pips in the carried files of the three screens (Upgrades 302, Buy Confirm 25, Refund Confirm 24), all 351 off:
+
+| window and size | words | files | the boxes, px | the capitals, px (on main c367cc51) |
+|---|---|---|---|---|
+| computer, Text 125 | 140 | 16 | -6.51 | -10.96 |
+| computer, Text 150 | 15 | 8 | -12.01 | -16.51 |
+| upright phone, Text 125 | 112 | 16 | -1.54 | -9.70 to -8.20 |
+| upright phone, Text 150 | 84 | 16 | -3.79 | -11.52 |
+
+(under nought is high). The judge's "4 px high" on the upright phone at Text 150 is the boxes' -3.79 on a page that
+sets a one-line word by its capitals (a1e435a4). The computer at Text 150 is not in the figures the lead's line names:
+there only a row with a short name is laid so (see FAULTS, 1).
+
+### The cure
+
+`layStack` (src/ui/binders/g2/row-ink.ts), called at the end of `show` of Upgrades and so by the two prompts that show
+Upgrades under them: in each row on a frame whose face the table tells, a word whose box begins at the foot of the
+row's pips or lower and laps them across moves, up or down only, so that the middle of its box stands in the middle of
+the room from the pips' foot to the foot of the frame's painted face. The face's foot is the row's foot less the foot
+rim of the picture at the scale the frame is laid at (src/ui/kit-register.ts `lay`); the rim is read from
+the one table of the frames' faces, src/ui/frame-faces.json (the third helper's, made from the shipped pictures by
+tests/ui/frame-faces.py and held by tests/ui/frame-faces.test.ts). No number of the game and no word is typed.
+
+### MEASURED on 2450dcb9 (this tree, over main 988badfc)
+
+- tests/ui/binders/upgrades-stack.test.ts: 3 of 3 passed. 351 words under pips read, 0 not read, 0 of 351 more than
+  2 px off: computer Text 125 the capitals 0.04 px (140 words, 16 files); computer Text 150 0.49 px (15, 8 files);
+  upright phone Text 125 -0.20 to 0.30 px (112, 16 files); upright phone Text 150 0.48 px (84, 16 files); the boxes
+  0.00 px in all. The capitals are read by the painter's own sums (no canvas in Node), as tests/ui/ink-middle.test.ts.
+- THE LIST (tests/ui and the files of tests/app, tests/sim, tests/tools, tests/world/kit that I run before a hand-in):
+  387 files: 386 passed, 0 failed, 1 skipped (tests/ui/boxed-plates.test.ts); 4,707 tests: 4,682 passed, 0 failed,
+  20 expected fail, 5 skipped. The whole `npm test` was NOT run (the lead's rule of the disk).
+- Exit 0 each: `npx tsc --noEmit -p .`, `node tools/plan-values.mjs --check`, `npm run build`,
+  `node src/ui/carry-layouts.mjs --check`, `node tools/skips.mjs --check`,
+  `python3 -B pipeline/compose/panel_rules.py --check`, `python3 tests/ui/frame-faces.py --check`.
+- The trailer check over origin/main: no line with an empty middle field.
+
+ON THE BUILT PAGE, STATED (my probe: the judge tests/ui/words-middle-page-check.mjs run with a scratch table of looks
+of my own, the repo's table with the one look of Upgrades read `live` or fixed and added for the upright phone; no
+test holds these figures):
+
+| look of upgrades/first_defeat_buy | read live (the screen a player meets) | read FIXED (the file, no binder) |
+|---|---|---|
+| upright phone, Text 150 | 2 words under pips judged, down 0 | 3 judged, down -4, all 3 off |
+| upright phone, Text 125 | 3 judged, down -0.2 to 0 | 4 judged, down -2 and -1.2, none off |
+| computer, Text 125 | the judge lists no word of the rows (why: UNKNOWN); by the look's kept ink the first price's capitals run from row 325 to 356, middle 340.5, and its room from the pips' foot 300.5 to the face's foot 380.5, middle 340.5 | 4 judged, down -7.2, all 4 off |
+
+THE FIXED READING IS A KNOWN READING OF THE TABLE, not a fault left open (the lead's ruling of Dec 8, 4:49 PM MT: the
+row "is judged on the look read live, the screen a player meets"): a fixed look reads 4 px high on the upright phone
+at Text 150 and 7.2 px on the computer at Text 125, before and after this cure, until the look of the third helper's
+table is read live (his file; the lead orders it of him). Nobody need cure it a second time.
+
+### THE SHEETS (not committed; mailed)
+
+/tmp/one/sheets/stack-phone.png and /tmp/one/sheets/stack-computer.png, made by a script that counts the pixels that
+differ inside each pair's cut and stops where a pair said unlike is alike: each row BEFORE (row-ink.ts and upgrades.ts
+as on main 988badfc) | AFTER (this tree) | where they differ, true size, the page opened as the road shows it on a new
+save. Upright phone: Upgrades at Text 150 (8,223 px differ in the cut), at Text 125 (4,604), Buy Confirm at 150
+(2,225), Refund Confirm at 150 (4,238); in each the whole still differs only in the column of the prices. Computer:
+Upgrades at Text 125 (18,126), at Text 150 (5,938, the picked row alone); Buy Confirm at Text 125 is ALIKE, said by
+name: the whole still is alike, the prompt's panel stands over the whole list there and no row is in sight (seen by
+me on the still).
+/tmp/one/sheets/upgrades-computer-t150-two-layings.png: the still the lead asked for, the list as main lays it.
+
+### PICKS
+
+1. A BINDER'S CURE (the ruling (C) names the room and not the place of the cure): the player meets these screens only
+   bound, as the road shows them, and there the price stands by the rule. A FIXED look (window.game.openScreen: the
+   file laid as it stands, with no binder) keeps the planning's laying, and the planning's files are carried byte for
+   byte. The lead ruled so (below).
+2. THE ONE TABLE OF THE FRAMES' FACES (the lead's ruling of Dec 8, 4:52 and 5:03 PM MT: "ONE table of the frames
+   faces in the game, not two"): `layStack` and the test read `parts["plate.row"].foot` of the third helper's
+   src/ui/frame-faces.json (his sha 7faa1b4aecc7a282bd2759620893b3d93ca1f1de under this one with main 988badfc, where the lead landed it). My own table of the RED
+   (src/ui/binders/g2/frame-face.json, its maker and its test) is gone: in a0554d35 and c788a5d3, out in 2450dcb9. The two told the same foot (10 rows of the
+   picture) and differed at the top (his 9, mine 10: row 9 of the picture, the rim's inner bevel by my reading,
+   STATED; 0.15 px on a middle as the row is laid); the lead ruled his figure stands. This row reads the foot alone.
+3. THE RULE HOLDS EVERY ROW LAID SO, in every window and size where one is: the lead's line names the upright phone at
+   Text 150; the same laying stands on the upright phone at Text 125 and on the computer at Text 125 and 150.
+
+### RULED by the lead (Dec 8, 4:49 PM MT), on my question of the fixed look
+
+The judge's table reads Upgrades as a FIXED look (tests/ui/words-middle-looks.json, the wide window, `live` not set),
+and a fixed look is laid with no binder. RULED: "row O2129 is judged on the look read live, the screen a player
+meets"; the word on the look in the third helper's table is his to set, ordered of him by the lead. THE OTHER WAY (the
+composer's rule of the pictures over the words, src/ui/strip-words.ts, widened to a one-line word under parts of the
+kit) is "NOT ordered" and "stands on the row as an offer, and layStack stays".
+
+### FAULTS I SEE ON THE SHEETS (mine to say; none cured here)
+
+1. ON THE COMPUTER THE PRICE NOW STANDS LOWER THAN ITS NAME. The name stands in the middle of the row, the price in
+   the middle of the room under the pips: by eye some 10 px under the name's line at Text 125 and some 14 px at Text
+   150 (before: some 4 px; STATED, by eye on the sheets). It is what the ruling (C) gives; the planning laid pips and price as one group on the
+   row's middle. On the upright phone the move is small (1.5 to 3.8 px) and reads well.
+2. COMPUTER, TEXT 150: TWO LAYINGS IN ONE LIST (the lead's new row of Dec 8, 4:49 PM MT, his): the row of a short
+   name (MIGHT) carries pips over price beside the name, the others the name over pips and price. The planning's
+   files; the still is mailed. `layStack` moves only the first kind.
+3. The judge lists no word of the rows of Upgrades read live on the computer at Text 125, though it lists them fixed
+   and lists them live on the upright phone. UNKNOWN why; the third helper's judge, said to the lead.
+4. Computer, Text 125, Buy Confirm: the prompt's own seal and laurels stand close under the dimmed head (seal and
+   UPGRADES) of the screen below it, two seals one over the other. Before and after alike; not of this row.
+5. My sheets: the line over each row is small beside the cuts.
+
 ## O2074, THE RING OF THE PICKED SEAL PASSES UNDER ITS FIND BADGE; AND THE EIGHT PICTURES ON THE PLATE, NO BUILD (Dec 8, 2026, 2:12 PM MT, clock read)
 
 The lead's order of Dec 8, 1:04 PM MT: "the find badge is drawn over the ring of the picked seal, in every window, at

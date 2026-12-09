@@ -14,11 +14,12 @@ import type { Saves, SettingValue } from '../../src/app/save/index';
 import { savedStore } from '../../src/app/saved-store';
 import { CLEAR, settlementOf } from '../../src/app/settle';
 import { firstRideStart } from '../../src/sim/index';
+import type { State } from '../../src/sim/index';
 import { emptyKept, levelName } from '../../src/ui/binders/g2/account';
 import { deleteMoment, GO_ON, STEPS } from '../../src/ui/binders/delete_save';
 import { OPENS } from '../../src/ui/binders/g2/deeds';
 import { choiceValue, flagWords, settingRows } from '../../src/ui/settings-rows';
-import { composed, quietField, SEED, windowOf } from './helpers';
+import { composed, quietField, SEED, toDefeat, windowOf } from './helpers';
 
 /** A page on a store: the save opened, and the app's core over it. */
 async function page(map: Map<string, string>, quiet = false): Promise<{ saves: Saves; core: Core }> {
@@ -30,15 +31,26 @@ async function page(map: Map<string, string>, quiet = false): Promise<{ saves: S
 const settled = (saves: Saves): Promise<unknown> => saves.retry();
 const live = (core: Core): string[] => composed(core).controls.filter((c) => c.enabled).map((c) => c.id);
 
-/** End the run by Pause's own prompts (Leave, End the run, its confirm). */
-function endByPause(core: Core): void {
+/**
+ * End the run by Pause's own prompts (Leave, End the run, its confirm). It goes to the Main menu (the lead's
+ * order of Dec 9, 2026, 12:53 AM MT, sa8 (3); exact-rules l.113): no ride stands after it, so the state the
+ * ride ended in is heard at the ending step and handed back.
+ */
+function endByPause(core: Core): State {
   expect(core.act('pause')).toBe('input');
   core.step();
+  const heard = core.onStep;
+  let ended: State | null = null;
+  core.onStep = (state, events) => { heard?.(state, events); if (events.some((e) => e.type === 'runEnded')) ended = structuredClone(state); };
   for (const id of ['run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) {
     expect(core.act(id), id).toBe('input');
     core.step();
   }
-  expect(core.state()!.run.end?.route).toBe('endRun');
+  core.onStep = heard;
+  const state = ended as State | null;
+  expect(state?.run.end?.route).toBe('endRun');
+  expect(core.screen().id).toBe('main_menu');
+  return state!;
 }
 
 describe('a ride of the profile', () => {
@@ -76,15 +88,13 @@ describe('a ride of the profile', () => {
     const start = structuredClone(core.state()!.meta.start);
     while (core.screen().id !== 'hud') core.step();
     core.step();
-    endByPause(core);
-    const end = core.state()!.run.end!;
+    const end = endByPause(core).run.end!;
     expect(saves.hasRun()).toBe(false);
     const receipts = Object.values(saves.account().receipts);
     expect(receipts).toHaveLength(1);
     expect(receipts[0]).toMatchObject({ level: String(start.level), route: end.route, gold: end.bankedGold, mount_used_id: start.loadout.mount, end });
     expect(saves.account().gold).toBe(emptyKept().gold + end.bankedGold);
-    // The results, then Main: nothing more is paid.
-    expect(core.act('run.result.main_menu')).toBe('screen');
+    // Main stands: nothing more is paid.
     expect(core.screen().id).toBe('main_menu');
     expect(Object.values(saves.account().receipts)).toHaveLength(1);
     await settled(saves);
@@ -101,7 +111,8 @@ describe('a ride of the profile', () => {
     core.act('menu.title.ride');
     while (core.screen().id !== 'hud') core.step();
     core.step();
-    endByPause(core);
+    // Retry is Defeat's: the ride ends by a death (tests/app/helpers.ts `toDefeat`).
+    toDefeat(core);
     expect(core.act('run.result.retry')).toBe('screen');
     expect(saves.hasRun()).toBe(false);
     expect(core.act('menu.loadout.ride_out')).toBe('screen');
@@ -122,7 +133,7 @@ describe('a ride of the profile', () => {
     expect(core.state()!.run.end).toBeNull();
     expect(saves.rides()).toBe(emptyKept().rides + 3);
     expect(saves.hasRun()).toBe(true);
-    expect(Object.values(saves.account().receipts).map((r) => r.route)).toEqual(['endRun', 'restart']);
+    expect(Object.values(saves.account().receipts).map((r) => r.route)).toEqual(['death', 'restart']);
   });
 
   describe('a level won', () => {
@@ -161,9 +172,9 @@ describe('a ride of the profile', () => {
     core.act('menu.title.ride');
     while (core.screen().id !== 'hud') core.step();
     core.step();
-    endByPause(core);
+    const ended = endByPause(core);
     expect(saves.account().clears).toEqual(emptyKept().clears);
-    expect(settlementOf(core.state()!, core.state()!.run.end!).also).toBeUndefined();
+    expect(settlementOf(ended, ended.run.end!).also).toBeUndefined();
   });
 
   it('a run given from outside (a replay, a capture) is none of the profile\'s: nothing is counted, kept or settled', async () => {
@@ -190,7 +201,6 @@ describe('the account and the settings of the profile', () => {
     while (core.screen().id !== 'hud') core.step();
     core.step();
     endByPause(core);
-    core.act('run.result.main_menu');
     expect(core.act('menu.main.store')).toBe('screen');
     const before = structuredClone(saves.account());
     // The first thing of the Store that can be bought: its Buy opens the prompt, the prompt's own Buy is the deed.
@@ -217,7 +227,6 @@ describe('the account and the settings of the profile', () => {
     while (core.screen().id !== 'hud') core.step();
     core.step();
     endByPause(core);
-    core.act('run.result.main_menu');
     await settled(saves);
     expect(saves.rides()).toBeGreaterThan(emptyKept().rides);
     // A setting of the account moved off its default, and one of the device: Delete returns the first and leaves the second.
