@@ -79,10 +79,10 @@ describe('the time of the gold cue rests while his place is out of the field and
   const inTicks = Math.max(1, Math.floor(grace * IN_SHARE));
 
   for (const edge of EDGES) {
-    it(`through ${edge}: in for a share of his grace, out again for longer than his grace, in again`, () => {
-      let runs = 0;
-      for (const n of PHASE_1_WINDOWS) {
-        for (const zoom of ZOOMS) {
+    for (const zoom of ZOOMS) {
+      it(`through ${edge} at x${zoom}: in for a share of his grace, out again for longer than his grace, in again`, () => {
+        let runs = 0;
+        for (const n of PHASE_1_WINDOWS) {
           for (const form of ELITE_FORMS) {
             for (const outBy of OUT_BY) {
               const said = `window ${n}, x${zoom}, ${form}, ${outBy} radii out`;
@@ -157,8 +157,8 @@ describe('the time of the gold cue rests while his place is out of the field and
             }
           }
         }
-      }
-      expect(runs).toBe(PHASE_1_WINDOWS.length * ZOOMS.length * ELITE_FORMS.length * OUT_BY.length);
-    });
+        expect(runs).toBe(PHASE_1_WINDOWS.length * ELITE_FORMS.length * OUT_BY.length);
+      });
+    }
   }
 });

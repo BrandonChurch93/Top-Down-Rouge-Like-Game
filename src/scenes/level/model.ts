@@ -219,9 +219,10 @@ interface ElitePlace { tick: number; x: number; y: number; radius: number; body:
  * An elite that comes on through an edge of the view: the way he comes (kinds.ts, RING_COMING); `shown`, the
  * tick the cue's time is counted from, -1 until then; `hid`, whether the scene saw him on screen by the
  * rules with his place not in the field (model.ts, tick: the PICK of the cue's time, IN THE FIELD BY HIS
- * PLACE).
+ * PLACE); `rests`, whether the time rests at the last tick, his place out of the field again, and `at`, the
+ * last tick the scene counted him at (tick: THE TIME RESTS).
  */
-interface Coming { dx: number; dy: number; shown: number; hid: boolean; /** Whether the pictures of the last tick list his cue (tick(), cuedBodies). */ listed: boolean }
+interface Coming { dx: number; dy: number; shown: number; hid: boolean; rests: boolean; at: number; /** Whether the pictures of the last tick list his cue (tick(), cuedBodies). */ listed: boolean }
 
 interface Going { id: number; born: number; end: number; x: number; y: number; dx: number; dy: number; px: number; py: number; at: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1; /** Whether the pictures of the last tick list his gold cue (tick(), cuedBodies). */ listed: boolean }
 
@@ -1634,7 +1635,7 @@ export class SceneModel {
       if (e.onScreenTick < 0) {
         // Not yet on screen for the rules: a coming begun, or going on. Some of his box in the field
         // already (the rules say so at their next tick): the way he has is kept.
-        if (c && inField) { c.shown = -1; c.hid = false; } else this.comingWay(state, e);
+        if (c && inField) { c.shown = -1; c.hid = false; c.rests = false; } else this.comingWay(state, e);
         continue;
       }
       if (!c) continue;
@@ -1657,12 +1658,28 @@ export class SceneModel {
       // it, his radius later than the rules' tick; the way is kept from the tick some of his box is in
       // the field, as before. Where his place is in the field at the rules' own tick, that tick stands.
       // To undo: `placeIn` is `inField`.
+      // THE TIME RESTS (the lead's ruling of Dec 9, 2026, 8:56 AM MT, H1, on the scene's read of five
+      // rides, where 7 of 43 cues were done with his place outside the field, every one of them one who
+      // came in and went out again: "The cues time rests on the steps his place is out of the field and
+      // runs on when it is in again. It agrees with my earlier yes that one who is never in the field
+      // keeps his cue at time 0"). At a tick his place is out of the field the tick the time is counted
+      // from goes on with the clock, so the time counted stands; the pictures of such a tick show the
+      // whole ticks counted and no share between two ticks (list(), `rests`). The cue is done when the
+      // ticks counted are his grace, and so never on a tick his place is outside.
+      // PICK (the ruling speaks of the time alone): the way he has is kept while the time rests, with
+      // none of his box in the field too, as it was kept from the tick the time began. To undo: the way
+      // set anew there, by a setter that leaves the time (comingWay begins the time anew).
+      const placeIn = Math.abs(e.pos.x - v.x) < v.w / 2 && e.pos.y > top && e.pos.y < v.y + v.h / 2;
       if (c.shown < 0) {
-        const placeIn = Math.abs(e.pos.x - v.x) < v.w / 2 && e.pos.y > top && e.pos.y < v.y + v.h / 2;
         if (placeIn) c.shown = c.hid ? now : e.onScreenTick;
         else { if (!inField) this.comingWay(state, e); c.hid = true; }
+      } else if (!placeIn) {
+        c.shown += now - c.at;
       }
-      if (c.shown >= 0 && now >= c.shown + this.comingLasts) this.comings.delete(e.id);
+      c.rests = c.shown >= 0 && !placeIn;
+      c.at = now;
+      // Resting, the time shown is the whole ticks counted: one more than the clock is past `shown`.
+      if (c.shown >= 0 && now + (c.rests ? 1 : 0) >= c.shown + this.comingLasts) this.comings.delete(e.id);
     }
     // Whose coming cue the pictures of this tick list (cuedBodies): said here, at the tick, since the app lays
     // its own edge markers before the scene's picture of the same frame, and one body shows one edge cue (the
@@ -2122,7 +2139,7 @@ export class SceneModel {
     if (up < least) { least = up; dx = 0; dy = 1; }
     if (down < least) { dx = 0; dy = -1; }
     const c = this.comings.get(e.id);
-    if (c) { c.dx = dx; c.dy = dy; c.shown = -1; c.hid = false; } else this.comings.set(e.id, { dx, dy, shown: -1, hid: false, listed: false });
+    if (c) { c.dx = dx; c.dy = dy; c.shown = -1; c.hid = false; c.rests = false; } else this.comings.set(e.id, { dx, dy, shown: -1, hid: false, rests: false, at: 0, listed: false });
   }
 
   /**
@@ -4705,7 +4722,9 @@ export class SceneModel {
       // Counted from the tick the scene took for it (tick(), the PICK of the cue's time); for a state the
       // scene was not ticked with since the rules had him on screen, from the rules' tick.
       const from = c.shown >= 0 ? c.shown : c.hid ? -1 : e.onScreenTick;
-      const spent = from >= 0 ? (now + a - from) / this.comingLasts : 0;
+      // The time rests at a tick his place is out of the field again (tick(), THE TIME RESTS): the whole
+      // ticks counted, with no share of this one.
+      const spent = from >= 0 ? (now + (c.rests ? 1 : a) - from) / this.comingLasts : 0;
       if (spent >= 1) continue;
       const it = this.item('ring', e.id, x, y, e.radius);
       it.look = RING_COMING;
