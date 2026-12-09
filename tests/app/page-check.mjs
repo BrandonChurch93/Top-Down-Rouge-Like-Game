@@ -11,6 +11,7 @@ import { decodePng } from '../../tools/lib/png.mjs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { STALL_WATCH, stallsHeld, stallsSum } from './stall-watch.mjs';
+import { trueWindow } from './true-window.mjs';
 
 const stills = process.argv.includes('stills');
 const boundToo = process.argv.includes('bound');
@@ -67,6 +68,21 @@ const packsAt = at('dist', 'assets');
 const packs = existsSync(packsAt) ? readdirSync(packsAt).filter((d) => existsSync(`${packsAt}/${d}/pack.json`)) : [];
 if (stills) mkdirSync(out, { recursive: true });
 
+/**
+ * THE LIVE PAGE'S WINDOW (row O2088). The live page reads no window's name from its address (src/app/mode.ts:
+ * "Never read in `live`"): it lays the window the browser gives it. The live parts here open A COMPUTER'S
+ * WINDOW smaller than the judged one, so the page lays the computer's family under a scale, and they prove
+ * nothing of the iPad or of a phone. PICK (row O2088; the plan names no window for a live check): the smaller
+ * window is kept, since it proves the pointer and the layout under a scale; the judged windows as their
+ * devices open them are tests/app/hand-page-check.mjs, title-chunk-check.mjs, hand-show-check.mjs,
+ * pointer-ride-check.mjs and way-back-check.mjs. The line says the family and the scale the page lays.
+ */
+async function liveLays(page, tag) {
+  const laid = await page.evaluate(() => { const l = window.game.layout(); return { family: l.family, scale: l.scale, width: window.innerWidth, height: window.innerHeight }; }).catch(() => null);
+  const family = trueWindow(windows[0][0]).family;
+  say(laid !== null && laid.family === family, `${tag}: the live page lays the family of a computer's window, ${family}, in a window of the browser's own (${JSON.stringify(laid)})`);
+}
+
 async function still(page, name) {
   if (!stills) return;
   const url = await page.evaluate(async () => { await window.game.draw(); return document.getElementById('stage').toDataURL('image/png'); });
@@ -89,6 +105,10 @@ try {
     });
     say(!opened.fault && opened.screen.id === 'title' && opened.layout.widthPx === size.width && opened.layout.heightPx === size.height && opened.controls > 0,
       `${name}: opens on ${JSON.stringify(opened).slice(0, 260)}`);
+    // THE FAMILY OF THE WINDOW NAMED (row O2088). The driven page lays a named window as its reference shape
+    // (src/ui/window-rule.ts, referenceWindow), whatever the browser's own window is: so each of the judged
+    // windows is laid in its own family here, and the line says so (tests/app/true-window.mjs names the family).
+    say(!opened.fault && opened.layout.family === trueWindow(name).family, `${name}: the driven page lays the family of the window, ${trueWindow(name).family} (it lays ${opened.fault ? null : opened.layout.family})`);
     // WORLD BOOT (kit/REQUESTS.md R8): at boot no land is entered, the scene has been told a graphics quality, no load failed.
     say(!opened.fault && opened.world.level === null && typeof opened.world.quality === 'string' && typeof opened.world.flashing === 'string' && opened.world.faults.length === 0, `${name}: the painted world at boot: ${JSON.stringify(opened.world)}`);
     const loaded = await Promise.all(loads.splice(0));
@@ -363,6 +383,7 @@ try {
     await page.goto(`${site.url}?mode=live&window=${name}`);
     const liveOpens = await run(async () => { await window.showcase.ready; return window.game.screen(); });
     say(liveOpens.id === 'title' && liveOpens.moment === 'returning_main', `save: the live page reads the same profile: ${JSON.stringify(liveOpens)}`);
+    await liveLays(page, 'save');
     say(faults.length === 0, `save: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
 
     // The build's own composed banner views (CARRY 1; not approved), in the browser's own tabs and storage.
@@ -1096,6 +1117,7 @@ try {
     await page.goto(`${site.url}?mode=live&window=${name}`);
     await run(async () => { await window.showcase.ready; window.game.pressControl('menu.title.ride'); });
     const riding = await until(() => window.game.screen().id === 'hud' && window.game.state() !== null && window.game.state().clock.tick > 0, 60000);
+    await liveLays(page, 'menus');
     const inRide = await run(() => ({ held: window.game.world().held, holding: window.game.world().holding }));
     await run(() => { const s = window.game.state(); s.rider.reviveLeft = 0; s.rider.hp = 0; });
     const fell = await until(() => window.game.screen().id === 'defeat' && window.game.laid() !== null && window.game.laid().startsWith('defeat/'), 60000);
@@ -1867,6 +1889,7 @@ try {
 
       await page.goto(`${site.url}?mode=live&window=${name}`);
       await run(async () => { await window.showcase.ready; });
+      await liveLays(page, tag);
       // The route, by clicks alone.
       const route = [];
       route.push(['settings', await click('settings')]);
@@ -1996,6 +2019,7 @@ try {
 
       await page.goto(`${site.url}?mode=live&window=${name}`);
       await run(async () => { await window.showcase.ready; });
+      await liveLays(page, tag);
       if (by === 'stick') await until(() => window.game.core.ui().attached?.controller === true || window.game.controls().length > 0, 20000);
       // The route, by clicks alone.
       const route = [];
