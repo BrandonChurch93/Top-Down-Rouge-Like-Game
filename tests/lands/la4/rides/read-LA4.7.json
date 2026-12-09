@@ -1,13 +1,14 @@
 {
  "made": {
-  "commit": "48fef2da2a0db0913f870178d15c4afa52b41ba5",
+  "commit": "51b9a78bbc1488aaf77af7f81e755e191d1f1b21",
   "dataHash": "0147251edfa00ea45c7914f4270b10c3afccd85b8761c5821986d469b2a330ef",
   "level": "LA4.7",
   "window": "wide",
   "capRow": "computer",
   "seed": 0,
   "rider": "kept-alive",
-  "wallS": 129
+  "loan": null,
+  "wallS": 130
  },
  "ride": {
   "end": {
@@ -105,7 +106,8 @@
      "firstS": 1,
      "lastS": 599.6666666666666,
      "role": "Swarmer",
-     "owner": "enemies"
+     "owner": "enemies",
+     "firstTougherS": 120
     },
     "event": {
      "count": 181,
@@ -113,7 +115,8 @@
      "firstS": 211.51666666666668,
      "lastS": 542,
      "role": "Swarmer",
-     "owner": "enemies"
+     "owner": "enemies",
+     "firstTougherS": 422.01666666666665
     }
    },
    "enemy_la4_jackal_raider": {
@@ -123,7 +126,8 @@
      "firstS": 60,
      "lastS": 479.98333333333335,
      "role": "Pack Flanker",
-     "owner": "enemies"
+     "owner": "enemies",
+     "firstTougherS": 60
     },
     "elite": {
      "count": 1,
@@ -167,7 +171,8 @@
      "firstS": 180,
      "lastS": 539,
      "role": "Skirmisher",
-     "owner": "enemies"
+     "owner": "enemies",
+     "firstTougherS": 180
     },
     "elite": {
      "count": 2,
@@ -205,7 +210,8 @@
      "firstS": 240,
      "lastS": 299.7,
      "role": "Sapper",
-     "owner": "enemies"
+     "owner": "enemies",
+     "firstTougherS": 240
     }
    },
    "enemy_la4_sandstone_golem": {
@@ -215,7 +221,8 @@
      "firstS": 300,
      "lastS": 359.96666666666664,
      "role": "Heavy Shieldbearer",
-     "owner": "enemies"
+     "owner": "enemies",
+     "firstTougherS": 300
     },
     "elite": {
      "count": 1,
@@ -233,7 +240,8 @@
      "firstS": 360.5833333333333,
      "lastS": 599.85,
      "role": "Telegraphed Charger",
-     "owner": "enemies"
+     "owner": "enemies",
+     "firstTougherS": 360.5833333333333
     },
     "event": {
      "count": 7,
@@ -271,7 +279,8 @@
      "firstS": 480,
      "lastS": 600,
      "role": "Splitter",
-     "owner": "enemies"
+     "owner": "enemies",
+     "firstTougherS": 480
     }
    },
    "enemy_la4_jackal_sun_archer": {
@@ -799,7 +808,10 @@
      "enemy_la4_great_roc (boss)": true,
      "enemy_la4_desert_roc_chick (helper)": true
     },
-    "helpers": 0
+    "came": {
+     "enemy_la4_great_roc (boss)": 1,
+     "enemy_la4_desert_roc_chick (helper)": 12
+    }
    },
    {
     "fight": 1,
@@ -865,7 +877,10 @@
      "enemy_la4_gold_thief_on_a_sand_strider (boss)": true,
      "enemy_la4_jackal_raider (helper)": true
     },
-    "helpers": 0
+    "came": {
+     "enemy_la4_gold_thief_on_a_sand_strider (boss)": 1,
+     "enemy_la4_jackal_raider (helper)": 2
+    }
    },
    {
     "fight": 2,
@@ -918,7 +933,9 @@
     "bodies": {
      "enemy_la4_jackal_sun_archer (boss)": true
     },
-    "helpers": 0
+    "came": {
+     "enemy_la4_jackal_sun_archer (boss)": 1
+    }
    }
   ],
   "elites": [
@@ -1043,44 +1060,27 @@
   ],
   "rule": {
    "metS": 62.88333333333333,
-   "told": 813,
-   "stood": 95,
+   "told": 109,
+   "stood": 38,
    "crumbled": 0,
+   "inFights": 1,
    "byCarrier": {
-    "enemy_la4_jackal_raider": 118,
-    "enemy_la4_sun_cult_archer": 327,
-    "enemy_la4_desert_roc_chick": 12,
-    "enemy_la4_cinder_scarab": 162,
-    "enemy_la4_sandstone_golem": 16,
-    "enemy_la4_dune_scorpion": 126,
-    "enemy_la4_obsidian_scarab_guard (an elite)": 10,
-    "enemy_la4_obsidian_scarab_guard": 10,
-    "enemy_la4_sand_wraith": 32
+    "enemy_la4_jackal_raider (regular)": 54,
+    "enemy_la4_jackal_raider (elite)": 5,
+    "enemy_la4_sandstone_golem (regular)": 8,
+    "enemy_la4_dune_scorpion (regular)": 32,
+    "enemy_la4_obsidian_scarab_guard (namedElite), an elite's own": 10
    },
-   "mostInPlay": 7,
+   "mostInPlay": 2,
    "byMinute": {
-    "1": 58,
-    "2": 50,
-    "3": 95,
-    "4": 160,
-    "5": 90,
-    "6": 120,
-    "7": 40,
-    "8": 95,
-    "9": 101,
-    "10": 4
-   },
-   "hazardNames": {
-    "Sand Ridges": 208,
-    "Single Bolt": 195,
-    "Dive": 12,
-    "Dead Fuse": 146,
-    "Lit Fuse": 16,
-    "Fan Shot": 132,
-    "Ram": 62,
-    "Obsidian Lance-Charge": 7,
-    "Horn-Toss Fissure": 3,
-    "Split": 32
+    "1": 29,
+    "2": 25,
+    "3": 5,
+    "5": 8,
+    "6": 18,
+    "7": 9,
+    "9": 14,
+    "10": 1
    }
   },
   "hazards": {
@@ -1092,7 +1092,10 @@
     "shapes": {
      "sector": 9
     },
-    "live": 9
+    "live": 9,
+    "own": {
+     "": 9
+    }
    },
    "enemies | enemy_la4_jackal_raider | Cut-in": {
     "count": 91,
@@ -1102,20 +1105,27 @@
     "shapes": {
      "capsule": 91
     },
-    "live": 91
+    "live": 91,
+    "own": {
+     "": 91
+    }
    },
    "enemies | enemy_la4_jackal_raider | Sand Ridges": {
-    "count": 118,
+    "count": 108,
     "classes": {
-     "Graze": 118
+     "Graze": 108
     },
     "shapes": {
-     "capsule": 59,
-     "circle": 59
+     "capsule": 54,
+     "circle": 54
     },
-    "live": 12
+    "live": 10,
+    "own": {
+     "hand=ridges.ridge rule=Sand Ridges": 54,
+     "hand=landrule.rest rule=Sand Ridges rest=true": 54
+    }
    },
-   "enemies | enemy_la4_jackal_raider | Crossing Pair": {
+   "enemies | enemy_la4_jackal_raider (elite) | Crossing Pair": {
     "count": 7,
     "classes": {
      "Hit": 7
@@ -1123,7 +1133,25 @@
     "shapes": {
      "capsule": 7
     },
-    "live": 7
+    "live": 7,
+    "own": {
+     "": 7
+    }
+   },
+   "enemies | enemy_la4_jackal_raider (elite) | Sand Ridges": {
+    "count": 10,
+    "classes": {
+     "Graze": 10
+    },
+    "shapes": {
+     "capsule": 5,
+     "circle": 5
+    },
+    "live": 2,
+    "own": {
+     "hand=ridges.ridge rule=Sand Ridges": 5,
+     "hand=landrule.rest rule=Sand Ridges rest=true": 5
+    }
    },
    "enemies | - | Stampede lane": {
     "count": 5,
@@ -1133,9 +1161,12 @@
     "shapes": {
      "capsule": 5
     },
-    "live": 0
+    "live": 0,
+    "own": {
+     "": 5
+    }
    },
-   "enemies | enemy_la4_sun_priestess | Solar Standard": {
+   "enemies | enemy_la4_sun_priestess (namedElite) | Solar Standard": {
     "count": 12,
     "classes": {
      "Graze": 12
@@ -1143,9 +1174,13 @@
     "shapes": {
      "circle": 12
     },
-    "live": 12
+    "live": 12,
+    "own": {
+     "elite=true form=mark": 6,
+     "elite=true form=zone": 6
+    }
    },
-   "enemies | enemy_la4_sun_priestess | Sunburst Split-Orb": {
+   "enemies | enemy_la4_sun_priestess (namedElite) | Sunburst Split-Orb": {
     "count": 34,
     "classes": {
      "Hit": 34
@@ -1153,7 +1188,10 @@
     "shapes": {
      "capsule": 34
     },
-    "live": 34
+    "live": 34,
+    "own": {
+     "elite=true form=shot": 34
+    }
    },
    "enemies | enemy_la4_sun_cult_archer | Single Bolt": {
     "count": 195,
@@ -1163,9 +1201,12 @@
     "shapes": {
      "capsule": 195
     },
-    "live": 195
+    "live": 195,
+    "own": {
+     "hand=skirmisher.shot": 195
+    }
    },
-   "boss | enemy_la4_great_roc | Block Drop": {
+   "boss | enemy_la4_great_roc (boss) | Block Drop": {
     "count": 8,
     "classes": {
      "Heavy": 4,
@@ -1175,9 +1216,12 @@
      "circle": 4,
      "capsule": 4
     },
-    "live": 8
+    "live": 8,
+    "own": {
+     "": 8
+    }
    },
-   "boss | enemy_la4_great_roc | Swoop": {
+   "boss | enemy_la4_great_roc (boss) | Swoop": {
     "count": 8,
     "classes": {
      "Heavy": 8
@@ -1185,9 +1229,12 @@
     "shapes": {
      "capsule": 8
     },
-    "live": 8
+    "live": 8,
+    "own": {
+     "": 8
+    }
    },
-   "boss | enemy_la4_great_roc | Rookery Call": {
+   "boss | enemy_la4_great_roc (boss) | Rookery Call": {
     "count": 4,
     "classes": {
      "Graze": 4
@@ -1195,9 +1242,12 @@
     "shapes": {
      "ring": 4
     },
-    "live": 4
+    "live": 4,
+    "own": {
+     "": 4
+    }
    },
-   "enemies | enemy_la4_desert_roc_chick | Dive": {
+   "enemies | enemy_la4_desert_roc_chick (helper) | Dive": {
     "count": 12,
     "classes": {
      "Hit": 12
@@ -1205,9 +1255,12 @@
     "shapes": {
      "circle": 12
     },
-    "live": 6
+    "live": 6,
+    "own": {
+     "hand=flier.ring": 12
+    }
    },
-   "boss | enemy_la4_great_roc | Cross Swoop": {
+   "boss | enemy_la4_great_roc (boss) | Cross Swoop": {
     "count": 8,
     "classes": {
      "Heavy": 8
@@ -1215,7 +1268,10 @@
     "shapes": {
      "capsule": 8
     },
-    "live": 8
+    "live": 8,
+    "own": {
+     "": 8
+    }
    },
    "enemies | - | Ring": {
     "count": 3,
@@ -1225,7 +1281,10 @@
     "shapes": {
      "ring": 3
     },
-    "live": 0
+    "live": 0,
+    "own": {
+     "": 3
+    }
    },
    "enemies | enemy_la4_cinder_scarab | Dead Fuse": {
     "count": 146,
@@ -1235,7 +1294,10 @@
     "shapes": {
      "circle": 146
     },
-    "live": 0
+    "live": 0,
+    "own": {
+     "hand=sapper.dead": 146
+    }
    },
    "enemies | enemy_la4_cinder_scarab | Lit Fuse": {
     "count": 16,
@@ -1245,9 +1307,12 @@
     "shapes": {
      "circle": 16
     },
-    "live": 2
+    "live": 2,
+    "own": {
+     "hand=sapper.blast": 16
+    }
    },
-   "enemies | enemy_la4_sun_cult_archer | Fan Shot": {
+   "enemies | enemy_la4_sun_cult_archer (elite) | Fan Shot": {
     "count": 132,
     "classes": {
      "Hit": 132
@@ -1255,7 +1320,11 @@
     "shapes": {
      "capsule": 132
     },
-    "live": 66
+    "live": 66,
+    "own": {
+     "hand=skirmisher.line": 66,
+     "hand=skirmisher.shot": 66
+    }
    },
    "enemies | enemy_la4_sandstone_golem | Shield Shove": {
     "count": 12,
@@ -1265,7 +1334,10 @@
     "shapes": {
      "sector": 12
     },
-    "live": 12
+    "live": 12,
+    "own": {
+     "": 12
+    }
    },
    "enemies | enemy_la4_sandstone_golem | Sand Ridges": {
     "count": 16,
@@ -1276,7 +1348,11 @@
      "capsule": 8,
      "circle": 8
     },
-    "live": 4
+    "live": 4,
+    "own": {
+     "hand=ridges.ridge rule=Sand Ridges": 8,
+     "hand=landrule.rest rule=Sand Ridges rest=true": 8
+    }
    },
    "enemies | - | Landing ring": {
     "count": 20,
@@ -1286,17 +1362,23 @@
     "shapes": {
      "circle": 20
     },
-    "live": 0
+    "live": 0,
+    "own": {
+     "": 20
+    }
    },
    "enemies | enemy_la4_dune_scorpion | Ram": {
-    "count": 62,
+    "count": 58,
     "classes": {
-     "Heavy": 62
+     "Heavy": 58
     },
     "shapes": {
-     "capsule": 62
+     "capsule": 58
     },
-    "live": 49
+    "live": 45,
+    "own": {
+     "hand=charger.lane": 58
+    }
    },
    "enemies | enemy_la4_dune_scorpion | Sand Ridges": {
     "count": 64,
@@ -1307,9 +1389,13 @@
      "capsule": 32,
      "circle": 32
     },
-    "live": 18
+    "live": 18,
+    "own": {
+     "hand=ridges.ridge rule=Sand Ridges": 32,
+     "hand=landrule.rest rule=Sand Ridges rest=true": 32
+    }
    },
-   "enemies | enemy_la4_obsidian_scarab_guard | Obsidian Lance-Charge": {
+   "enemies | enemy_la4_obsidian_scarab_guard (namedElite) | Obsidian Lance-Charge": {
     "count": 19,
     "classes": {
      "Heavy": 12,
@@ -1319,9 +1405,13 @@
      "box": 12,
      "capsule": 7
     },
-    "live": 14
+    "live": 14,
+    "own": {
+     "elite=true form=rush": 12,
+     "elite=true form=ridge rule=Sand Ridges": 7
+    }
    },
-   "enemies | enemy_la4_obsidian_scarab_guard | Sand Ridges": {
+   "enemies | enemy_la4_obsidian_scarab_guard (namedElite) | Sand Ridges": {
     "count": 10,
     "classes": {
      "Graze": 10
@@ -1329,9 +1419,12 @@
     "shapes": {
      "circle": 10
     },
-    "live": 0
+    "live": 0,
+    "own": {
+     "hand=landrule.rest rule=Sand Ridges rest=true": 10
+    }
    },
-   "boss | enemy_la4_gold_thief_on_a_sand_strider | Caltrop Spill": {
+   "boss | enemy_la4_gold_thief_on_a_sand_strider (boss) | Caltrop Spill": {
     "count": 8,
     "classes": {
      "Graze": 8
@@ -1339,9 +1432,12 @@
     "shapes": {
      "circle": 8
     },
-    "live": 8
+    "live": 8,
+    "own": {
+     "": 8
+    }
    },
-   "boss | enemy_la4_gold_thief_on_a_sand_strider | Knife Flick": {
+   "boss | enemy_la4_gold_thief_on_a_sand_strider (boss) | Knife Flick": {
     "count": 6,
     "classes": {
      "Hit": 6
@@ -1349,9 +1445,12 @@
     "shapes": {
      "capsule": 6
     },
-    "live": 6
+    "live": 6,
+    "own": {
+     "": 6
+    }
    },
-   "boss | enemy_la4_gold_thief_on_a_sand_strider | Cart Fishtail": {
+   "boss | enemy_la4_gold_thief_on_a_sand_strider (boss) | Cart Fishtail": {
     "count": 2,
     "classes": {
      "Heavy": 2
@@ -1359,9 +1458,12 @@
     "shapes": {
      "sector": 2
     },
-    "live": 2
+    "live": 2,
+    "own": {
+     "": 2
+    }
    },
-   "boss | enemy_la4_gold_thief_on_a_sand_strider | Sand-Plunge Breach": {
+   "boss | enemy_la4_gold_thief_on_a_sand_strider (boss) | Sand-Plunge Breach": {
     "count": 2,
     "classes": {
      "Hit": 2
@@ -1369,9 +1471,12 @@
     "shapes": {
      "circle": 2
     },
-    "live": 2
+    "live": 2,
+    "own": {
+     "": 2
+    }
    },
-   "boss | enemy_la4_gold_thief_on_a_sand_strider | Wheel and Gore": {
+   "boss | enemy_la4_gold_thief_on_a_sand_strider (boss) | Wheel and Gore": {
     "count": 2,
     "classes": {
      "Heavy": 2
@@ -1379,9 +1484,25 @@
     "shapes": {
      "capsule": 2
     },
-    "live": 2
+    "live": 2,
+    "own": {
+     "": 2
+    }
    },
-   "enemies | enemy_la4_obsidian_scarab_guard | Horn-Toss Fissure": {
+   "enemies | enemy_la4_dune_scorpion (event) | Ram": {
+    "count": 4,
+    "classes": {
+     "Heavy": 4
+    },
+    "shapes": {
+     "capsule": 4
+    },
+    "live": 4,
+    "own": {
+     "hand=charger.lane": 4
+    }
+   },
+   "enemies | enemy_la4_obsidian_scarab_guard (namedElite) | Horn-Toss Fissure": {
     "count": 6,
     "classes": {
      "Heavy": 3,
@@ -1391,7 +1512,11 @@
      "box": 3,
      "capsule": 3
     },
-    "live": 4
+    "live": 4,
+    "own": {
+     "elite=true form=strip": 3,
+     "elite=true form=ridge rule=Sand Ridges": 3
+    }
    },
    "enemies | enemy_la4_sand_wraith | Split": {
     "count": 32,
@@ -1401,7 +1526,10 @@
     "shapes": {
      "circle": 32
     },
-    "live": 0
+    "live": 0,
+    "own": {
+     "hand=splitter.birth": 32
+    }
    },
    "enemies | enemy_la4_sand_wraith | Shell Snap": {
     "count": 1,
@@ -1411,9 +1539,12 @@
     "shapes": {
      "capsule": 1
     },
-    "live": 1
+    "live": 1,
+    "own": {
+     "": 1
+    }
    },
-   "boss | enemy_la4_jackal_sun_archer | Fan Volley": {
+   "boss | enemy_la4_jackal_sun_archer (boss) | Fan Volley": {
     "count": 20,
     "classes": {
      "Hit": 20
@@ -1421,9 +1552,12 @@
     "shapes": {
      "capsule": 20
     },
-    "live": 20
+    "live": 20,
+    "own": {
+     "": 20
+    }
    },
-   "boss | enemy_la4_jackal_sun_archer | Tracking Burst": {
+   "boss | enemy_la4_jackal_sun_archer (boss) | Tracking Burst": {
     "count": 16,
     "classes": {
      "Hit": 16
@@ -1431,9 +1565,12 @@
     "shapes": {
      "capsule": 16
     },
-    "live": 16
+    "live": 16,
+    "own": {
+     "": 16
+    }
    },
-   "boss | enemy_la4_jackal_sun_archer | Bolt Wall": {
+   "boss | enemy_la4_jackal_sun_archer (boss) | Bolt Wall": {
     "count": 30,
     "classes": {
      "Hit": 30
@@ -1441,9 +1578,12 @@
     "shapes": {
      "capsule": 30
     },
-    "live": 30
+    "live": 30,
+    "own": {
+     "": 30
+    }
    },
-   "boss | enemy_la4_jackal_sun_archer | Fall Back": {
+   "boss | enemy_la4_jackal_sun_archer (boss) | Fall Back": {
     "count": 8,
     "classes": {
      "Graze": 8
@@ -1451,7 +1591,10 @@
     "shapes": {
      "circle": 8
     },
-    "live": 8
+    "live": 8,
+    "own": {
+     "": 8
+    }
    }
   },
   "minutes": [
@@ -1705,258 +1848,6 @@
      "weapon:longbow:1 new GUARANTEED",
      "weapon:greatsword:2",
      "relic:relic_fletching:1 new"
-    ]
-   },
-   {
-    "handNo": 2,
-    "waveS": 16,
-    "cards": [
-     "weapon:censer:1 new GUARANTEED",
-     "weapon:blight_curse:1 new",
-     "weapon:frost_horn:1 new"
-    ]
-   },
-   {
-    "handNo": 3,
-    "waveS": 25,
-    "cards": [
-     "weapon:greatsword:2 GUARANTEED",
-     "weapon:fireball:1 new",
-     "relic:relic_whetstone:1 new"
-    ]
-   },
-   {
-    "handNo": 4,
-    "waveS": 38,
-    "cards": [
-     "weapon:longbow:2 GUARANTEED",
-     "weapon:censer:2",
-     "relic:relic_grimoire:1 new"
-    ]
-   },
-   {
-    "handNo": 5,
-    "waveS": 52,
-    "cards": [
-     "weapon:greatsword:2 GUARANTEED",
-     "relic:relic_fletching:1 new",
-     "weapon:censer:2"
-    ]
-   },
-   {
-    "handNo": 6,
-    "waveS": 62,
-    "cards": [
-     "relic:relic_whetstone:2 GUARANTEED",
-     "weapon:knight_lance:1 new",
-     "relic:relic_grimoire:1 new"
-    ]
-   },
-   {
-    "handNo": 7,
-    "waveS": 81,
-    "cards": [
-     "weapon:greatsword:3 GUARANTEED",
-     "weapon:fireball:1 new",
-     "relic:relic_hourglass:1 new"
-    ]
-   },
-   {
-    "handNo": 8,
-    "waveS": 102,
-    "cards": [
-     "weapon:knight_lance:2 GUARANTEED",
-     "relic:relic_trolls_heart:1 new",
-     "relic:relic_hourglass:1 new"
-    ]
-   },
-   {
-    "handNo": 9,
-    "waveS": 123,
-    "cards": [
-     "weapon:knight_lance:2 GUARANTEED",
-     "weapon:thunder_bell:1 new",
-     "relic:relic_gilded_spurs:1 new"
-    ]
-   },
-   {
-    "handNo": 10,
-    "waveS": 151,
-    "cards": [
-     "weapon:knight_lance:2 GUARANTEED",
-     "relic:relic_gilded_spurs:2",
-     "relic:relic_reliquary:1 new"
-    ]
-   },
-   {
-    "handNo": 11,
-    "waveS": 183,
-    "cards": [
-     "relic:relic_gilded_spurs:2 GUARANTEED",
-     "weapon:blight_curse:1 new",
-     "weapon:knight_lance:3"
-    ]
-   },
-   {
-    "handNo": 12,
-    "waveS": 208,
-    "cards": [
-     "weapon:censer:3 GUARANTEED",
-     "weapon:longbow:4",
-     "relic:relic_whetstone:2"
-    ]
-   },
-   {
-    "handNo": 13,
-    "waveS": 210,
-    "cards": [
-     "relic:relic_trolls_heart:2 GUARANTEED",
-     "weapon:greatsword:4",
-     "weapon:blight_curse:1 new"
-    ]
-   },
-   {
-    "handNo": 14,
-    "waveS": 210,
-    "cards": [
-     "weapon:longbow:4 GUARANTEED",
-     "relic:relic_barding:1 new",
-     "relic:relic_trolls_heart:2"
-    ]
-   },
-   {
-    "handNo": 15,
-    "waveS": 235,
-    "cards": [
-     "weapon:greatsword:5 GUARANTEED",
-     "weapon:iron_bulwark:1 new",
-     "weapon:censer:4"
-    ]
-   },
-   {
-    "handNo": 16,
-    "waveS": 250,
-    "cards": [
-     "weapon:censer:4 GUARANTEED",
-     "relic:relic_hourglass:1 new",
-     "weapon:fireball:1 new"
-    ]
-   },
-   {
-    "handNo": 17,
-    "waveS": 266,
-    "cards": [
-     "weapon:knight_lance:5 GUARANTEED",
-     "weapon:blight_curse:1 new",
-     "relic:relic_quiver:1 new"
-    ]
-   },
-   {
-    "handNo": 18,
-    "waveS": 282,
-    "cards": [
-     "weapon:longbow:5 GUARANTEED",
-     "weapon:thunder_bell:1 new",
-     "relic:relic_reliquary:1 new"
-    ]
-   },
-   {
-    "handNo": 19,
-    "waveS": 302,
-    "cards": [
-     "weapon:censer:5 GUARANTEED",
-     "weapon:fireball:1 new",
-     "relic:relic_fletching:1 new"
-    ]
-   },
-   {
-    "handNo": 20,
-    "waveS": 340,
-    "cards": [
-     "relic:relic_gilded_spurs:3 GUARANTEED",
-     "weapon:blight_curse:1 new",
-     "weapon:frost_horn:1 new"
-    ]
-   },
-   {
-    "handNo": 21,
-    "waveS": 384,
-    "cards": [
-     "relic:relic_gilded_spurs:3 GUARANTEED",
-     "weapon:spiked_flail:1 new",
-     "relic:relic_reliquary:1 new"
-    ]
-   },
-   {
-    "handNo": 22,
-    "waveS": 420,
-    "cards": [
-     "relic:relic_gilded_spurs:3 GUARANTEED",
-     "relic:relic_grimoire:1 new",
-     "weapon:blight_curse:2"
-    ]
-   },
-   {
-    "handNo": 23,
-    "waveS": 420,
-    "cards": [
-     "weapon:blight_curse:3 GUARANTEED",
-     "relic:relic_gilded_spurs:3",
-     "relic:relic_reliquary:1 new"
-    ]
-   },
-   {
-    "handNo": 24,
-    "waveS": 433,
-    "cards": [
-     "relic:relic_whetstone:2 GUARANTEED",
-     "relic:relic_reliquary:1 new",
-     "weapon:blight_curse:4"
-    ]
-   },
-   {
-    "handNo": 25,
-    "waveS": 460,
-    "cards": [
-     "weapon:spiked_flail:2 GUARANTEED",
-     "relic:relic_lodestone:1 new",
-     "relic:relic_hourglass:1 new"
-    ]
-   },
-   {
-    "handNo": 26,
-    "waveS": 488,
-    "cards": [
-     "weapon:spiked_flail:3 GUARANTEED",
-     "relic:relic_whetstone:2",
-     "relic:relic_scholars_crown:1 new"
-    ]
-   },
-   {
-    "handNo": 27,
-    "waveS": 519,
-    "cards": [
-     "relic:relic_gilded_spurs:4 GUARANTEED",
-     "relic:relic_lodestone:1 new",
-     "weapon:blight_curse:5"
-    ]
-   },
-   {
-    "handNo": 28,
-    "waveS": 561,
-    "cards": [
-     "relic:relic_whetstone:2 GUARANTEED",
-     "relic:relic_fletching:1 new",
-     "relic:relic_trolls_heart:3"
-    ]
-   },
-   {
-    "handNo": 29,
-    "waveS": 600,
-    "cards": [
-     "weapon:spiked_flail:4 GUARANTEED",
-     "relic:relic_gamblers_bones:1 new",
-     "relic:relic_reliquary:1 new"
     ]
    }
   ],
