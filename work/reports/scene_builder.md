@@ -88,7 +88,7 @@ named (before 31).
 
 THE LEAD'S TWO CASES. I made both rides anew (`node tools/judged.mjs --ride LA1.1 --rider none --window
 <w> --seed <n> --out out/work/scene/...`, in a folder git ignores, not stored, and removed after the
-read: set right at 8:10 AM, the word here was `kept`): the upright phone's
+read: the word here was `kept` until 8:03 AM, a fault of my report and of nothing else): the upright phone's
 ends in clear at step 56861, end hash 1c62b73ebe8db8ac; the computer's at step 41832, end hash
 963e48e73a974049. The marks' painter's steps are found in both.
 - ELITE 445 (upright phone, seed 20261210; Ironclad Captain, radius 0.43; strip 5.96): CURED. His cue
