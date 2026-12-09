@@ -1,5 +1,79 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 9, 2026, 1:56 PM MT (clock read 1:56:30). en8 / en9 (rows O2346, O2307, O2333): a body that pays nothing at its own end leaves nothing at a field clearing; the contract's one line of `dive`; the sentence of the Cross-Snap's side
+
+By the lead's orders en8 (12:24 PM MT) and en9 (12:37 PM MT) of Dec 9. Branch agent/enemies-cleared, made from
+the held 4372cf0b21e483c14bccca98216d49d5edcf5c88 (agent/enemies-dive, not moved). Three commits of code and
+words over it, in the order asked, then this file alone. Nothing merged, nothing rebased, nothing forced.
+
+WHAT IT HOLDS, a commit a row
+1. 63039533c7f6eb16a9ac4a83a63c74abf30b4cc1: src/sim/contract/types.ts l.1265, that ONE line, by the owner's
+   yes (the contract builder, 12:37 PM) and the lead's lend (en9 (2)): "WRITER of 'dive': `kind: 'dive'` in
+   src/sim/enemies/flier.ts." tests/sim/contract/writers-named.test.ts was red without it over the writer
+   of 84d5878a (MEASURED 12:38 PM: 1 failed of 6) and is green with it.
+2. e1a0654e7a69892e635e8709d518d1efdb358a34, THE CURE of O2307: src/sim/enemies/index.ts, enemies.remove:
+   at 'clearedOnScreen' the field's drop is asked only of a body that pays at its own end
+   (`!paysNothing(e)`, the one question enemies.kill and the fall already ask). A Summoner's summon, an
+   elite's summon (the Houndmaster's hounds), a Splitter's Small Child, a fight's helper and a body the boss
+   owns leave nothing. With it tests/sim/enemies/pays-nothing-cleared.test.ts, 13 tests, WRITTEN FIRST,
+   9 of 13 RED without the cure (MEASURED 12:36 PM): on the real loop, both bed seeds, a Summoner's summon
+   ("expected [ 1, +0, +0, +0 ] to deeply equal [ +0, +0, +0, +0 ]": a gem), the Houndmaster's hound (a
+   gem), a Small Child (a gem), a helper Splitter's Small Child (a gem); on the module's bed a body the
+   boss owns ("expected [ { id: 1, credit: false } ] to deeply equal []"). 4 stood green before the cure and
+   stand: the helper itself and a helper Summoner's summon, both seeds (the field's own drop already
+   refuses them: STATED by that outcome, the field's code not read). Each ride also holds that the count
+   moves: a body of the waves of the same kind, cleared the same way, lays a gem and a coin (l.67).
+3. 568227553c3aa7a10128804ed8cd334863153d5e: src/sim/enemies/elites/cards.ts l.782, l.783, the two comment
+   lines of the PICK of the Cross-Snap's side, by the lead's lend (en9 (4); the elites' builder's file): it
+   now says what l.790 does: the lane turns to the side of the sign of the cross; for a rider on the first
+   lane's own line that sign is a rounding remainder, either side, the same on every machine. No code line.
+
+THE CONTRACT BUILDER'S THREE RIDES TO A WARNING (his drafts, attached to his mail of 12:37 PM; copied to
+tests/sim/integration as throwaways, run, removed, NONE COMMITTED: they go in by his sha)
+- over the cure (the tree of 56822755): hounds-cleared-ride 12, summons-cleared-ride 10, children-cleared-ride
+  10: 32 passed, 0 failed (MEASURED 12:40 to 12:42 PM, 121.89 s).
+- without the cure (index.ts of 4372cf0b under the same tree): 6 failed of 32, two a file (MEASURED 12:42 to
+  12:44 PM): "5 of the 5 children cleared ...", "3 of the 3 children ...", "2 of the 5 called hounds ...",
+  "1 of the 3 called hounds ...", "27 of the 27 raised bodies ...", "18 of the 18 raised bodies ...".
+
+MEASURED, alone on 56822755 (nothing beside it on my machine; 12:45:01 PM to 1:55:29 PM MT)
+- tsc: 0.
+- my own list (tests/sim/enemies, tests/sim/director) at field_zoom_start 0.75: 237 files passed, 6375 tests
+  passed, 1 skipped, 1 todo, 0 failed (761.67 s). At 1.00: 237 files passed, 6372 passed, 2 skipped, 1 todo,
+  0 failed (830.50 s).
+- npm run build: 0.
+- seven files of others that read my rules: 7 files, 204 passed.
+- the clearing's readers of others (tests/sim/boss/warning, tests/sim/boss/lords/vane-entrance,
+  tests/sim/weapons/blight_curse.real, tests/sim/field whole): 33 files, 425 passed, 1 skipped, 0 failed.
+- the marks' group of the dive (tests/sim/contract whole, tests/world/marks whole and the others of the
+  entry below): 238 files, 3913 passed, 0 failed. The red of 4372cf0b is gone.
+- the stored rides by tools/replay.mjs: 5 of 21 equal, 16 move. ONE STORED RIDE MORE MOVES BY THE CURE:
+  judged/la1-8-none-seed-20261207-ipad.json, equal on 4372cf0b (40 of 40 checkpoints): now "checkpoint 29
+  of 40: recorded beforeHand at step 12828 (world tick 12748) hash 98a719918ea6b594, played beforeHand at
+  step 12834 (world tick 12754) hash 3ffb9fef1b52ccda; the end differs": played death at tick 13,556, gold
+  46, run level 6, 184 kills, against the recorded death at tick 17,353, gold 47, run level 7, 219 kills.
+  The other 15 that move are those of the held line, each with the end hash and the first differing
+  checkpoint it has on 4372cf0b; the 5 equal: replays/la1-1-death-revive, replays/la1-1-death,
+  judged/la1-5-none-seed-20261202-phone-sideways, judged/la1-8-none-seed-20261203-wide,
+  judged/la1-8-none-seed-20261206-phone-upright. It must be recorded anew with the others, once, by the
+  capture builder; I store none.
+- the 48 files that read a stored ride: 43 passed, 4 failed, 1 skipped; the same four files as on the held
+  line; tests/capture/players-ride now 16 tests (the ride above is the one more), tests/ui/ride-list,
+  tests/ui/words-made, tests/scenes/level/numbers-cut one each.
+
+WHAT A PLAYER SEES: at a boss's warning the bodies on screen crumple as before and the ordinary ones leave
+their gems and coins; the hounds a Houndmaster called, the bodies a Summoner raised and the small children
+of a Splitter leave nothing there, as they leave nothing when he kills them. He gains a little less
+experience at a warning than before (on the one stored ride that moves: level 6 at his death, where it was
+7). Nothing is painted differently.
+
+NOT MOVED: src/data/MANIFEST.json, any stored ride, tests/sound/owed.json. No new skip, todo or expected fail.
+PICKS: none new (216 in 25 files of mine; the elites' PICK reworded, not added).
+OUTSIDE MY FOLDERS: src/sim/contract/types.ts l.1265 (the owner's yes and the lead's lend);
+src/sim/enemies/elites/cards.ts l.782, l.783 (the lead's lend); this file.
+NOT RUN: the whole `npm test`; the three rides of the contract's builder on the final sha as committed files
+(they are his to commit).
+
 ## Dec 9, 2026, 12:33 PM MT (clock read 12:33:41). en6 (4) / en7 (4) (row O2312): the word `dive` on a Dive's Landing ring and on the two rings of an Echo Dive
 
 By the lead's order en6 (4) of Dec 9, 10:08 AM MT and en7 (4) of 11:14 AM MT. Branch agent/enemies-dive, made
