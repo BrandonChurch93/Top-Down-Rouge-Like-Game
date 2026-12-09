@@ -10,9 +10,11 @@
 // WHAT IS READ: every carried file of the six screens whose binders lay such a head (the two prompts show the
 // screen they stand over) and of the buy prompt's price, in the four families at the three Text sizes, bound by
 // its screen's binder as the page binds it and composed in its family's window. A piece is found by composing
-// the file twice, the second time with that piece a step fainter. THE INK: the letters' width (the widths'
-// table) as the painter sets the word in its box, on a whole pixel, less its first and last letter's own margins
-// (src/ui/face-ink.json) and the spacing after its last letter.
+// the file twice, the second time with that piece a step fainter. THE INK: where the painter sets it, asked of
+// the painter's own sum for a word the composer marks (a one-line word set in the middle: the middle of its ink at
+// the middle of its box, `inkColumn`); for any other word the letters' width (the widths' table) as the painter
+// sets the word in its box, on a whole pixel, less its first and last letter's own margins (src/ui/face-ink.json)
+// and the spacing after its last letter.
 //  (1) THE HEAD: where the file's own boxes lay the seal and the title as one row on the plate's middle, the
 //      row's ink (the seal's left end to the title's last ink) has its middle on the plate's.
 //  (2) THE PRICE: the amount's ink has its middle in the middle of the room the plate's pictures leave it: from
@@ -27,7 +29,7 @@ import { BINDERS } from '../../../src/ui/bound';
 import type { Item } from '../../../src/ui/compose';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import edges from '../../../src/ui/part-edges.json';
-import { wordInk } from '../../../src/ui/strip-words';
+import { inkColumn, wordInk } from '../../../src/ui/strip-words';
 import { composed, oneLineWidth, ready, right, WHOLE_PX, type Word } from '../warning-walk';
 import { boundOf, carried, FAMILIES } from './g2-kit';
 import type { Carried } from './g2-kit';
@@ -69,15 +71,29 @@ function drawnOf(of: Carried, elements: LayoutElement[], plain: Item[], el: Layo
   try { told = composed({ ...of.file, elements }); } finally { if (was === undefined) delete el.opacity; else el.opacity = was; }
   return told.length !== plain.length ? [] : plain.filter((item, n) => item.alpha > 0 && told[n]!.alpha !== item.alpha);
 }
-/** The ink of a word on one line as the painter sets it in its box: [first, last], in the window's px; null where the face's ink is not told. */
+/**
+ * The ink of a word on one line as the painter sets it in its box: [first, last], in the window's px; null where the face's ink is not told.
+ * THE PAINTER IS ASKED (the lead's ruling of Dec 9, 2026, 1:24 AM MT, these lines lent to the third helper for row O2197): a word the
+ * composer marks for its capitals, set in the middle, on one line, stands on the column of the painter's own exported sum (`inkColumn`,
+ * src/ui/strip-words.ts), the middle of its INK at the middle of its box (the lead's ruling (A) of Dec 8, 10:46 PM MT). When the painter
+ * calls that sum is copied here, once, from src/ui/paint.ts `wordSpot` (its lines `const caps = ...` and `const across = ...`): the test
+ * cannot call `wordSpot` itself, which wants the line of the canvas the word is drawn in, and no canvas is in node. Any other word: its
+ * letters in the box as it is aligned, on a whole pixel (`wordPlace` of the same file), as before.
+ */
 function inkOf(word: Word, el: LayoutElement): [number, number] | null {
   const ink = wordInk(word.text, word.sizePx, word.weight);
   if (ink === null) return null;
   const letters = oneLineWidth(word, el);
   const fit = Math.min(1, word.rect.width / letters);
+  const spacing = (word.tracking ?? 0) * word.sizePx;
+  if (word.caps === true && word.align === 'center' && word.lines === 1) {
+    // `inkColumn` takes the letters with no room after the last one, and tells the canvas's column; the ink by the advance it reckons.
+    const start = inkColumn(word.rect, ink, letters - spacing, fit);
+    return [start + ink.left * fit, start + (letters - spacing + Math.min(0, ink.left + ink.right) - ink.right) * fit];
+  }
   const wide = letters * fit;
   const start = Math.round(word.align === 'left' ? word.rect.x : word.align === 'right' ? right(word.rect) - wide : word.rect.x + (word.rect.width - wide) / HALF);
-  return [start + ink.left * fit, start + wide - ((word.tracking ?? 0) * word.sizePx + ink.right) * fit];
+  return [start + ink.left * fit, start + wide - (spacing + ink.right) * fit];
 }
 const middle = (box: readonly number[]): number => box[0]! + box[2]! / HALF;
 
