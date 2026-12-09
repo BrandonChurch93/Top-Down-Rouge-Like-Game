@@ -8,6 +8,44 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 9, 2026, 12:50 PM MT, CASTELLAN VANE'S KEYS IN HIS OWN LEVEL, HELD BY A TEST, FOUR WINDOWS (the mapper's row O1604; the lead's b4 of Dec 9, 12:24 PM MT, point 4)
+
+Code and record: 0d5ec5a69689e5ab2b82c909f62ae0b0134fa386 on agent/world-bodies-lord-pulse, over 5d9bb5fb, over main 988badfc.
+Two commits: 12710a9d (assets-src/body-common/lord-proof.py) and 0d5ec5a6 (record, test, four sheets).
+
+WHAT IT HOLDS
+- assets-src/body-common/lord-proof.py: writes assets-src/body-common/proof/lord-level.json, one window a run, merged; height and top read from the pack's frame; removes only this run's windows' old sheets.
+- assets-src/body-common/proof/lord-level.json: level LA1.10, seed 20261202, card Castellan Vane; 4 windows, 29 stills a window; each still: phase, step, tick, card, key, foot point, height, top, px a L, pulse on or off. Made on tree 12710a9d.
+- tests/world/bodies/lord-level.test.ts: 7 tests.
+- 4 sheets for main 988badfc in assets-src/body-common/proof/; the 2 sheets for main 5c604899 removed.
+
+MEASURED (in /tmp/wt-x, alone, niced)
+- Red first, record moved aside: lord-level.test.ts 7 failed of 7. With the record: 7 passed of 7.
+- 0d5ec5a6, 12:40:38 PM to 12:50:10 PM: tsc 0; tests/world/bodies 101 files, 1,797 passed, 0 failed, 53 skipped; quick list 24 files, 330 passed; six heavy files 104 passed; skips file 14 passed; build 0.
+- NOT RUN: the whole npm test.
+
+FIGURES OF THE RECORD (MEASURED by the browser; the test holds them to the pack and config/showcase.json)
+- Keys laid on every window: entry-1; tell, strike, recovery of V1 (phase 1), V3 (phase 2), V5 (phase 3); open recovery of V2, V2, V4; gate1-1 to 3; gate2-1 to 3; death-1 to 6 in order.
+- wide 1920x1080: ticks 63,842 to 78,549; 269 steps; 64 to 79.97 px a L; height 36 to 235 px; pulse on 3 stills; end's foot at y 606.
+- iPad 2048x1536: ticks 62,805 to 86,370; 446 steps; 88.07 to 98.52 px a L; height 49 to 289 px; pulse on 4; top in the fight as low as 14 px; end's foot at y 155.
+- sideways phone 2556x1179: ticks 63,014 to 86,757; 452 steps; 77.15 to 96.41 px a L; height 43 to 283 px; pulse on 4; end's foot at y 438.
+- upright phone 1179x2556: ticks 63,335 to 86,794; 444 steps; 96.44 px a L; height 54 to 283 px; pulse on 5; end's foot at y 1,229.
+- Outside the window: the entry still alone. wide top -242, foot -8; iPad top -188; sideways top -314, foot -31; upright none.
+- A rest or approach still in a flinch key: wide 3, iPad 2, sideways 2, upright 2. This is O1604's first thing; it waits on the scene's field (sc42). Nothing built on it.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md l.7)
+- empty or unfinished area: on 3 windows the entry still holds him cut by the window's top.
+- one thing reads as another: on iPad the fight stands 14 px under the top edge, under the game's top counter in 2 cuts of phase 3.
+- one thing reads as another: the page's rider and the scene's marks lie over him in many cuts.
+- does not match the approved picture: a rest still shows the flinch key (counts above).
+- Where he stands in the window is the scene's camera, not this folder.
+
+LOOKED AT: wide, sideways phone, upright phone sheets whole; iPad sheet whole and 2 tiles at true size.
+NOT LOOKED AT at true size: the other tiles of the 4 sheets.
+
+Takes this stretch: 0. Free disk 1,498 MB. Working minutes 8826; start Dec 3, 12:53 AM MT.
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
 ## Dec 9, 2026, 11:57 AM MT, THE LORD'S HIT IN THE PULSE'S COLOUR, TYPED NOWHERE (the mapper's row O1604; the lead's ruling of Dec 8, 5:22 PM MT and his b3 of Dec 9, 11:14 AM MT: go on with what needs neither O1808 nor O1815). Branch agent/world-bodies-lord-pulse, over 659db406 (the sheets builder's 7f2f2a0d and main 988badfc under it). Working minutes 8773. Takes 0 made, 0 kept.
 
 WHAT MOVED: src/world/bodies/lord.ts, tests/world/bodies/hit-colour.test.ts, this report.
