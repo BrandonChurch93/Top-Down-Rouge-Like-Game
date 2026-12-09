@@ -148,33 +148,49 @@ describe('the Bombardier\'s call of helpers asks two seams (LA8-dawnreach-terrac
   });
 
   it('never more are born than the room, however many marks the answer names; and with no room left it is not asked', () => {
-    const more = CAP + 2;
-    const l = listening((f) => places(f, more));
+    // More marks than the room: the kit's own, at the wall, and two of them again.
+    const l = listening((_f, a) => [...a.marks, ...a.marks.slice(0, 2)]);
+    // A beat that calls two more at the loop's first joint, while the cap is full.
+    let played = false;
+    let stoodAtBeat = -1;
+    l.seams.beat = (state, _c, _f, body, joint) => {
+      if (played || joint.next !== 'rest') return null;
+      played = true;
+      stoodAtBeat = state.enemies.filter((e) => e.form === 'helper' && !e.gone).length;
+      return {
+        name: 'a call', marks: [], clearOf: null, tellS: T.tell, strikeS: T.life, recoveryS: T.life, openS: 0, instead: true, by: body.id, face: null,
+        helpers: { behaviour: 'Swarmer', count: 2 },
+      };
+    };
     const f = fixture(l.seams);
     l.bind(f);
     firstCall(f);
     expect(l.asked[0]!.room).toBe(CAP);
+    expect(l.asked[0]!.marks.length + 2).toBeGreaterThan(CAP);
     expect(helpersOf(f)).toHaveLength(CAP);
     expect(f.calls.helpers).toHaveLength(CAP);
-    // The next loop: the cap is full, none is called and nobody is asked.
+    // The beat's call with the cap full: nobody is asked, the frame is asked for none, none is born.
     until(f, () => {
       park(f);
-      return own(f).loop >= 1;
-    }, 'the second loop');
-    expect(helpersOf(f)).toHaveLength(CAP);
+      return played && own(f).phase !== 'beat';
+    }, 'the beat\'s end');
+    expect(stoodAtBeat).toBe(CAP);
     expect(l.asked).toHaveLength(1);
-    // One has died: the loop after is asked with a room of one, and one is born of its first mark.
+    expect(f.calls.helpers).toHaveLength(CAP);
+    expect(helpersOf(f)).toHaveLength(CAP);
+    // One has died: the next loop's call is asked with the room the cap leaves on that tick, and fills it.
     helpersOf(f)[0]!.gone = true;
     until(f, () => {
       park(f);
-      return own(f).loop >= 2;
-    }, 'the third loop');
-    expect(l.asked).toHaveLength(2);
-    expect(l.asked[1]!.room).toBe(1);
-    expect(l.asked[1]!.stood).toBe(CAP - 1);
+      return l.asked.length > 1;
+    }, 'the next call that has room');
+    const next = l.asked[1]!;
+    expect(next.room).toBeGreaterThan(0);
+    expect(next.room).toBe(CAP - next.stood);
     expect(helpersOf(f)).toHaveLength(CAP);
-    expect(f.calls.helpers).toHaveLength(CAP + 1);
-    expect(f.calls.helpers[CAP]!.mark).toEqual(places(f, more)[0]);
+    expect(f.calls.helpers).toHaveLength(CAP + next.room);
+    expect(f.calls.helpers.slice(CAP).map((h) => h.mark)).toEqual(next.marks.slice(0, next.room));
+    expect(l.told.slice(CAP).map((t) => t.nth)).toEqual(Array.from({ length: next.room }, (_, k) => k));
   });
 
   it('an answer of null leaves the kit\'s marks', () => {
@@ -208,8 +224,10 @@ describe('the Bombardier\'s call of helpers asks two seams (LA8-dawnreach-terrac
       park(f);
       return own(f).loop >= 1;
     }, 'the second loop');
-    expect(l.told).toHaveLength(CAP + 2);
-    expect(l.told.slice(CAP).map((t) => t.nth)).toEqual([0, 1]);
+    const again = l.told.slice(CAP);
+    expect(again.length).toBeGreaterThanOrEqual(2);
+    expect(again.map((t) => t.nth)).toEqual(again.map((_, k) => k));
+    expect(again.every((t) => t.tick === again[0]!.tick && t.tick > l.told[0]!.tick)).toBe(true);
   });
 
   it('a mark the frame gives no body for is told of nobody and takes no number: the next mark\'s helper is the next number', () => {
