@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 1:21 AM MT, Dec 9: OWED rev 201 handed in; five owners' rows mailed
+
+- HAND-IN (mailed to the lead at 1:21 AM MT, Dec 9): rev 201 is 60526a938fc50d1b94e3277598c0df2c02bef8e1 on `agent/phase2-map`, pushed 1:19 AM MT: one commit over the cut af0a5b77, `work/OWED.md` alone (MEASURED by `git show --stat`). `src/data/MANIFEST.json` does not move; no stored ride moves; none stored.
+- WHAT IT LAYS: the lead's things 136 (12:32 AM MT), 137 (12:38 AM MT), 138 (12:53 AM MT) and 139 (1:06 AM MT), and four builders' mails: the contract's builder's of 12:30 AM MT, the third screens' helper's of 12:35 AM MT, the capture's builder's of 12:36 AM MT and the scene's builder's of 12:58 AM MT; each kept as a file and quoted on its row (STATED by its writer).
+- COUNTS (MEASURED by the rev's script): 1,096 open of 2,204; nothing 387, the lead 350, another owner 180, Brandon 75, not owed 73, UNKNOWN 29, the data 2. Twelve new rows (O2193 to O2204), one closed (O2190, as not owed), six moved (O2185, O2189, O2191, O2188 from nothing to the lead; O2120 from nothing to another owner; O1981 from not owed to nothing). The mark of the first ten minutes stands on 44 open rows; three are new (O2194, O2195, O2199).
+- THE LEAD'S QUESTION OF THING 138, FACT 3, ANSWERED: the notice after a Restart is a new row (O2201). MEASURED on main 988badfc by `git show`: `pipeline/words-unread.read.tsv` holds no line with `restart_kept` and no key that begins `run.pause`; the key is named by `src/ui/binders/pause.ts` l.196, and that file lists keys no file of the game names.
+- FOUND BY THE SEARCH OF THE LIST: fact 4 of thing 138 (a stalled frame under a Pause that stands) was held already by row O1981 as known and left; no new row is laid, MY PICK, and O1981 opens under the screens app's builder.
+- MEASURED on 60526a93, alone on the machine: `npm run parts -- --check` PASS; `tests/tools/parts` 7 files, 54 passed, 0 failed, 0 skipped. NOT RUN: the whole npm test, tsc, the build. Free disk 1,323 MB at 1:20 AM MT (MEASURED by `df -m`).
+- PICKS, nine, each marked MY PICK on its row in `work/OWED.md`: O2193 and O2196 rows of their own, O2196 unmarked; both drafts of the contract's builder's tests said on O2196, no second row; O2120 waits on the screens app's builder's piece of O2155; O2202 under the lead, no order being given; O2203 one row under the lead, as O2192 stands; O2204 a row beside O2169; O2200 not under Brandon; no row for the looks with no fault or for the yellow bar. Asked of the lead with my pick (none): a mark on O2200, O2201 and O1981.
+- OWNERS MAILED, once each, their rows that wait on nothing (1:21 AM MT): the screens app's builder (O2194, O2195, O2199, O2200, O2201, O1981), the field's builder (O2193), the third screens' helper (O2197), the weapons' builder (O2198). Not mailed: the contract's builder for O2204, which the lead's thing 140 says is built and taken.
+- CAME AFTER ITS STAMP, kept as a file, not laid: the lead's thing 140 of 1:13 AM MT (STATED: the contract's builder's 159ddb29 taken in the place of 8a978b24, the comment of `src/contracts/world.ts` changed in it; the scene's builder's next row is O1452). It goes into rev 202.
+- NOT DONE: the reading of the 232 open rows whose named tests all stand on main (O2010); `kit/PROGRESS.md`; the 18 rows of the sweep.
+
 ## 12:55 AM MT, Dec 9: OWED rev 201 in the making; nothing handed in since the cut
 
 - NOT A HAND-IN. Rev 201 is a plain rev over the cut af0a5b77 (which holds rev 200 f58a6c6b); it is not committed and not pushed at this writing.
