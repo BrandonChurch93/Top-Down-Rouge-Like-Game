@@ -19,6 +19,7 @@ import type { LessonNow } from './binders/teach_captions';
 import { fightOf } from './binders/boss_warning';
 import { BUILT } from './binders/remap_keys';
 import { barKindOf, barMomentsOf } from './hud-top';
+import { KEPT_SCREEN, keptMoment } from './kept-notice';
 import { hasLayout } from './layouts';
 import type { RunUiFacts } from './run-moments';
 import { FAMILIES, textScales } from './window-rule';
@@ -322,6 +323,10 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
   // of the safety after a revive, which is no notice): the safety stands first, as over the two notices below.
   const gotAway = gotAwayMoment(state, ui);
   if (gotAway !== null) return at('boss_bar', gotAway);
+  // What a Restart kept, at the Found banner's place and before it (SCREENS-run.md l.1100: "where the level
+  // also has a Found banner the kept line goes first (LR367)"; src/ui/kept-notice.ts).
+  const kept = keptMoment(state, ui);
+  if (kept !== null) return at(KEPT_SCREEN, kept);
   const found = foundBanner(state, ui);
   if (found !== null) return at('found_banner', found);
   const rule = landRule(state, ui);
