@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 3:53 AM MT, Dec 9: rev 205 in the making, five mails (a note for the half-hour push, no hand-in)
+
+- NOT A HAND-IN. Rev 205 of `work/OWED.md` is being made: a plain rev, one commit over rev 204 e83aa1d9, no fetch. It lays five mails, each kept as a file and quoted: the third screens' helper's of 3:22 AM MT, the contract's builder's of 3:24 AM MT, the field's builder's of 3:25 AM MT, the lead's of 3:31 AM MT (things 168 to 177) and the scene's builder's of 3:32 AM MT, Dec 9. Its scope ends there, MY PICK.
+- THE STORE OF THE REV, MEASURED by its script at 3:44 AM MT (the file's own time), not yet a page and not pushed: 1116 open rows of 2233 ids; 1 closed (O628, by the lead's ruling); 6 new (O2228 to O2233); 6 under another wait (O578, O2225, O541, O1351, O2197, O2219). By wait: the lead 383, nothing 367, another owner 184, Brandon 77, not owed 73, UNKNOWN 30, the data 2.
+- THE HEADS, MEASURED at 3:38 AM MT by `git ls-remote origin`, no fetch: `agent/scene-dead` 0c229e32, `agent/door-cover` e184712d, `agent/screens-3-coin` 3463cb00, `agent/rider-field-first-ten-sweep` 276cdac2, `agent/weapons-lance-clauses` 09987770, `agent/screens-t58-one` a69d4173 (moved, named by no mail I hold), `agent/world-marks-status` 27cae4c2. None is in my clone.
+- KEPT FOR REV 206, each a file written out as it came, not laid in rev 205: the marks' painter's mail of 3:46 AM MT (O440's tests named, O1442, his line of O2225 pushed) and the contract's builder's of 3:51 AM MT (the Cut-in's miss held in a new file of tests, handed to the lead; a fault he mailed the lead, the lead's to rule).
+- SET RIGHT, a fault of mine: my six low mails to owners after rev 204 bore "3:37 AM MT (clock read)"; the last reading of the clock before them was 3:36 AM MT.
+- FREE DISK, MEASURED at 3:53 AM MT: 1315 MB.
+
 ## 3:37 AM MT, Dec 9: OWED rev 204 handed in; six owners' rows mailed
 
 - HAND-IN (mailed to the lead at 3:36 AM MT, Dec 9, by my clock read before it): rev 204 is e83aa1d94b988e23d86947d767a0c1c4feeaf7ce on `agent/phase2-map`, pushed 3:35 AM MT: one commit over rev 203 bc6a7a11, `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` does not move; no stored ride moves and none is stored. The trailer check before the push gave no line with an empty middle field (MEASURED).
