@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 2:27 AM MT, Dec 9: rev 202 taken; rev 203 in the making (a note for the half-hour push, no hand-in)
+
+- TAKEN (STATED, the lead's mail of 2:16 AM MT, Dec 9, his thing 148): rev 202 cb4a64ee in the place of rev 201; its picks, yes each.
+- SET RIGHT: the block below says the hand-in of rev 202 was mailed at 2:10 AM MT; it went between my clock reads of 2:09 and 2:10 AM MT.
+- IN THE MAKING, rev 203, one commit over rev 202, not pushed: the lead's things 146, 147 and 148 (1:54, 2:02 and 2:16 AM MT), the field's builder's mail of 2:07 AM MT, the second screens' helper's of 2:15 AM MT, the scene's builder's of 2:19 AM MT and the contract's builder's of 2:26 AM MT.
+- MEASURED by me on cb4a64ee, alone on the machine, niced, the files equal to main's by `git diff`: the three test files the scene's builder names for row O1194, run by themselves at 2:20 AM MT: 3 files, 5 passed, 0 failed, 0 skipped; the three for rows O62 and O201 at 2:12 AM MT: 3 files, 23 passed, 0 failed.
+- NOT RUN: the whole `npm test`, `tsc`, the build. No figure of the rev is said here: its page is not made yet.
+
 ## 2:10 AM MT, Dec 9: OWED rev 202 handed in; three owners' rows mailed
 
 - HAND-IN (mailed to the lead at 2:10 AM MT, Dec 9): rev 202 is cb4a64eef8b1d8cbe6a0f1304d5eba59373c9e26 on `agent/phase2-map`, pushed 2:08 AM MT: one commit over rev 201 60526a93, `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` does not move; no ride is stored by me.
