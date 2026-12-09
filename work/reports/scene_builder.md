@@ -4,6 +4,53 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE CUE'S TIME RESTS WHILE HIS PLACE IS OUT OF THE FIELD (H1, the lead's ruling of Dec 9, 8:56 AM MT, row O2309); AND THE SHEET OF THE TRAY (written Dec 9, 9:50 AM MT by my clock)
+
+The head of the code is 2cabf631c0d65246d3663f6f613e0f818d996fc7: the red test 15deff62486 and the cure, over
+5bf1c9923209c996a349a3be16f6a7f3f28ccfdb (the tray, taken by the lead at 9:07 AM), with main
+988badfcc1f3260a6bc346f61221a67cef699955 under all.
+src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (the scene's model alone;
+MEASURED: the tests of the stored rides in the set below pass). No file of the rules or of another builder touched.
+Two files: src/scenes/level/model.ts, tests/scenes/level/coming-rests.test.ts (new).
+
+WHAT IT DOES. Once the cue's time has begun, a tick his place is out of the field is not counted: the time
+stands at the whole ticks counted, and runs on at the next tick his place is in the field. The cue is done
+when the ticks counted are his grace, so never on a tick his place is outside. One who is never in the field
+keeps his cue at time 0, as before.
+PICK: the way he has is kept while the time rests, also with none of his box in the field, as it was kept
+from the tick the time began. UNDO: the way set anew there by a setter that leaves the time.
+
+MEASURED.
+- RED (15deff62): coming-rests.test.ts, through each of the four edges: in for a third of his grace, out
+  again the way he came (some of his box in the field, and none), standing outside longer than his grace, in
+  again. On a9b4cc56's model 4 cases, 4 fail, each on the time at the first tick his place is out again.
+  `npx tsc --noEmit -p .` on the red commit: exit 0.
+- CURE (2cabf631): they pass (laid as 8 cases, one for each zoom, so that none runs long).
+- `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets tests/app/guide-arrows-scene.test.ts`:
+  371 files, 4,444 passed, 3 skipped, 0 failed. `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+- Three rides at 2cabf631 (scratch `out/work/scene/rows/ends.mjs`; the judged LA1.1 and LA1.5 on the computer
+  of seed 20261202, and LA1.1 on the computer of seed 20261213, made anew and removed): 24 cues, 0 whose last
+  listed step has his place outside the field.
+
+THE TWO THROUGH THE FOOT (the lead's sc32). MEASURED on two judged rides; whether they are the two of the
+marks' painter's count is UNKNOWN (asked of him at 9:07 AM, not yet named).
+| the cue | at b3d446fc | at bdd235cc | at 2cabf631 (H1) |
+| 1183, LA1.1 computer seed 20261202 | began 35879, done 35903, place 0.00 L inside the foot | began 35883, done 35907, 0.02 L under the foot | done 35911, 0.05 L inside |
+| 356, LA1.5 computer seed 20261202 | began 20568, done 20592, place 0.01 L inside the foot | began 20585, done 20609, 0.15 L under the foot | done 20637, 0.02 L inside |
+WHY THEY CAME: each walks along the foot and dips out through it (first out at 35904 and at 20593). At
+b3d446fc the time began with his box, 4 and 17 steps sooner, and was done one step before he dipped out. At
+bdd235cc it began with his place, so it was done after. GONE WITH H1: both are done with his place in the field.
+
+THE SHEET OF THE TRAY (the lead's order of 9:07 AM, sc33 point 3): `out/work/scene/rows/SHEET-tray.png`
+(scratch, sent with the mail; 1156 by 786). The game's own stills at 1920 by 1080, zoom 1.00, true size,
+LA1.1 on the computer, seed 20261213, elite 2336: step 24807 (from the left, held high) and step 24862 (down
+from the top over the tray). BEFORE: the build of bdd235cc's scene. AFTER: the build of 2cabf631.
+SEEN by me on the sheet: before, from the left no cue is seen (it lies under a slot); before, from the top a
+sliver shows between two slots; after, both cues stand whole under the tray's lower row.
+
+NOT RUN: the whole suite (the set above only); no phone; the five rides of (4) not all run again (two of them).
+
+
 ## THE GOLD CUE STANDS CLEAR OF THE HUD'S TRAY OF SLOTS ON THE COMPUTER (the lead's order of Dec 9, 7:00 AM MT, S1, row O2289; written Dec 9, 9:05 AM MT by my clock)
 
 The head of the code is a9b4cc56109a2f4496dffa700f84d41ccdea6e36: the red test 7b8205e9a609301d23b6e9869ceca6a329abc850
