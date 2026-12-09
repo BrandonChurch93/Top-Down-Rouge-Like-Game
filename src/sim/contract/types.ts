@@ -654,10 +654,10 @@ export type DamageClass = 'Graze' | 'Hit' | 'Heavy' | 'Crushing';
 /**
  * Contract 3 adds two words.
  *  - 'child' (E2; ENEMIES-behaviours.md l.343, l.366, l.369; ENEMIES-elites.md l.24, l.74): a body another
- *    body summoned. It pays no experience, no gold and no chest and is counted against its caster's own cap
- *    (LiveAdds), not as a boss's helper. PICK (work/CONTRACT-3-ASKS.md, E2, D's question; exact-rules l.99,
- *    G4): a child the rider kills is a true kill in the tallies (KillKind 'kill') and pays nothing; that it
- *    pays nothing is read from the form by whoever pays. To undo: one line of killKind (state.ts).
+ *    body summoned, counted against its caster's own cap (LiveAdds), not as a boss's helper. NO MODULE
+ *    WRITES THE WORD: it is born 'regular', a helper's child 'helper', is told by Enemy.parent, and pays
+ *    nothing by the enemies' own rule. PICK (work/CONTRACT-3-ASKS.md, E2, D's question; exact-rules l.99,
+ *    G4): a child the rider kills is a true kill in the tallies (KillKind 'kill'). To undo: killKind (state.ts).
  *  - 'part' (B15; boss-cards/LA1-borderland-keep.md l.148, l.149; ENEMIES-bosses.md l.107): a boss's part
  *    that is a target and is neither the boss nor a helper (the Warchief's planted standard). It is owner
  *    'boss', targetable while its role says so, contact false; it pays no reward and has no place in any cap;
@@ -809,8 +809,8 @@ export interface Enemy {
   ai: JsonObject;
   // Contract 3: every field below is optional, and absent reads as the body read before it.
   /**
-   * E2: the id of the body that summoned it (SpawnRequest.parent); absent when none did.
-   * Contract 3A3: for a part of the enemies (EnemyForm, 'part'), the id of the body that holds it.
+   * E2: the id of the body that summoned it (SpawnRequest.parent), for a Small Child of a Splitter the id of
+   * its brood; absent when none did. Contract 3A3: for a part of the enemies ('part'), of the body that holds it.
    */
   parent?: number;
   /**
