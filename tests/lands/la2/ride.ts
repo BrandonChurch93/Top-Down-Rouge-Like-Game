@@ -1,0 +1,200 @@
+// THE RIDE OF A LEVEL OF LAND 2 (Blackwood Weald) AND WHAT IT MET: one whole ride of the bed's fighter
+// (tests/sim/integration/bed.ts, FightRider) on one level of the data's second land, on the real modules,
+// under the bed's guards at every tick, with a watcher that writes down every body and every hazard as it
+// first stood in the state. The tests of this folder hold the plan's lines of Land 2 against it.
+// WHY: the bed's whole rides and the fighter's rides of a level stand on the first land alone
+// (tests/sim/integration/level-ride.ts, NOT HELD: "any land but the first"). The lead's order of Dec 9,
+// 2026, 1:51 PM MT gives Land 2 a team that reads the plan's pages of the land against rides and data.
+// THE RIDE: the bed's first seed; the bed's start with the level's id in its place; no save's first run;
+// kept alive, so that the ride is the level's whole length; at a view of 1 BY NAME (ZOOM_NONE: no clause
+// here is a clause of the view). The cap is the bed's own: twice the level's length. The level's loan of a
+// found weapon is laid in the start as the app lays it at Ride (src/app/core.ts, `start.loan = loanAt(...)`;
+// game-plan/GAME-PLAN-exact-rules.md, E1), by the cards' one function, for a save that bought none.
+// THE WATCHER writes nothing into the state: it is the rider the bed asks on every gate tick, it hands the
+// fighter's answer on unchanged, and it reads the state it is shown.
+// No number of the game is typed: the land is the data's second, its levels, lengths and fights are the
+// data's rows, the seed is the bed's.
+import { NO_TICK, ZOOM_NONE, levelId, ticksOf } from '../../../src/sim/index';
+import type { DataId, InputBody, LevelData, RunStart, State } from '../../../src/sim/index';
+import type { LevelFight } from '../../../src/sim/contract/index';
+import { bodyIdOf } from '../../../src/sim/boss/kit';
+import { loanAt } from '../../../src/sim/cards/index';
+import { BED_SEEDS, FightRider, bedRun, data, start } from '../../sim/integration/bed';
+import type { BedRider, BedRun } from '../../sim/integration/bed';
+
+/** Counts of the tests, no number of the game. */
+const NONE = 0;
+const ONE = 1;
+/** The cap of a ride in the level's lengths, as the bed's own CAP_STEPS: a bound, not a figure of a rule. */
+const CAP_LENGTHS = 2;
+/** The place of the second land in the data's list of lands, counted from nought: the list's own order. */
+export const LAND_PLACE = ONE;
+/** The bed's first seed. */
+export const SEED = BED_SEEDS[NONE];
+
+/** The land of these tests: the data's second (Blackwood Weald, LA2). */
+export const land = data.tables.levels[LAND_PLACE]!;
+
+/** The level of the land at a place of its list, counted from nought. */
+export function levelAt(place: number): LevelData {
+  const row = land.levels[place]!;
+  return data.level(levelId({ land: land.number, level: row.level }));
+}
+
+/** The data's id of the body of a fight of a level of the land, by its card's name, as the boss module finds it. */
+export function bodyOfFight(fight: LevelFight): DataId {
+  return bodyIdOf(data, land.number, fight.card);
+}
+
+/** A body as the watcher first saw it. */
+export interface SeenBody {
+  id: number;
+  body: DataId;
+  role: string;
+  hpClass: string;
+  form: string;
+  owner: string;
+  tougher: boolean;
+  /** The data id of the body that bore it, or null. */
+  parentBody: DataId | null;
+  /** The world's tick and the wave clock's tick it was first seen on. */
+  tick: number;
+  wave: number;
+  maxHp: number;
+  radius: number;
+}
+
+/** A hazard as the watcher first saw it. */
+export interface SeenHazard {
+  id: number;
+  attack: string;
+  owner: string;
+  class: string;
+  effect: string | null;
+  share: number | null;
+  phase: string;
+  /** The data id, the form and the role of the body that made it; null for one no body made, or whose maker is gone. */
+  makerBody: DataId | null;
+  makerForm: string | null;
+  makerRole: string | null;
+  makerTougher: boolean;
+  tick: number;
+  wave: number;
+  liveAt: number;
+  endAt: number;
+  shape: unknown;
+  /** True when a fight stood (state.boss not null) on the tick it was first seen. */
+  inFight: boolean;
+  /** The last tick the watcher saw it standing, and the phase it stood in then. */
+  lastTick: number;
+  lastPhase: string;
+  /** The first tick the watcher saw it live; NO_TICK when it never did. */
+  liveSeen: number;
+}
+
+/** A hand as the watcher first saw it open. */
+export interface SeenHand {
+  handNo: number;
+  tick: number;
+  /** The item of each card, in the hand's order; null for a fallback. */
+  items: (DataId | null)[];
+}
+
+export interface Seen {
+  bodies: SeenBody[];
+  hazards: SeenHazard[];
+  hands: SeenHand[];
+  /** For each effect word: the most hazards of it standing at once (tell or live), and the tick. */
+  mostAtOnce: Record<string, { count: number; tick: number }>;
+  /** The gate ticks the watcher was asked on. */
+  asked: number;
+}
+
+/** The fighter, watched: the bed's rider with a reader of the state at every asking. */
+export class Watcher implements BedRider {
+  private readonly fighter = new FightRider();
+  private readonly bodyIds = new Set<number>();
+  private readonly hazardById = new Map<number, SeenHazard>();
+  private readonly handNos = new Set<number>();
+  readonly seen: Seen = { bodies: [], hazards: [], hands: [], mostAtOnce: {}, asked: NONE };
+
+  inputs(state: State): InputBody[] {
+    this.read(state);
+    return this.fighter.inputs(state);
+  }
+
+  private read(state: State): void {
+    const seen = this.seen;
+    seen.asked += ONE;
+    const tick = state.clock.tick;
+    const wave = state.clock.wave;
+    const open = state.run.overlay;
+    if (open !== null && open.kind === 'hand' && !this.handNos.has(open.handNo)) {
+      this.handNos.add(open.handNo);
+      seen.hands.push({ handNo: open.handNo, tick, items: open.cards.map((card) => card.item) });
+    }
+    for (const e of state.enemies) {
+      if (this.bodyIds.has(e.id)) continue;
+      this.bodyIds.add(e.id);
+      const parent = e.parent === undefined ? undefined : state.enemies.find((p) => p.id === e.parent);
+      seen.bodies.push({
+        id: e.id, body: e.body, role: e.role, hpClass: e.hpClass, form: e.form, owner: e.owner, tougher: e.tougher === true,
+        parentBody: parent?.body ?? null, tick, wave, maxHp: e.maxHp, radius: e.radius,
+      });
+    }
+    const standing: Record<string, number> = {};
+    for (const h of state.hazards) {
+      const effect = h.effect ?? null;
+      const key = effect ?? 'harm';
+      if (h.phase !== 'spent') standing[key] = (standing[key] ?? NONE) + ONE;
+      let was = this.hazardById.get(h.id);
+      if (was === undefined) {
+        const maker = state.enemies.find((e) => e.id === h.ownerId);
+        was = {
+          id: h.id, attack: h.attack, owner: h.owner, class: h.class, effect, share: h.share ?? null, phase: h.phase,
+          makerBody: maker?.body ?? null, makerForm: maker?.form ?? null, makerRole: maker?.role ?? null, makerTougher: maker?.tougher === true,
+          tick, wave, liveAt: h.liveAt, endAt: h.endAt, shape: JSON.parse(JSON.stringify(h.shape)) as unknown,
+          inFight: state.boss !== null, lastTick: tick, lastPhase: h.phase, liveSeen: NO_TICK,
+        };
+        this.hazardById.set(h.id, was);
+        seen.hazards.push(was);
+      }
+      was.lastTick = tick;
+      was.lastPhase = h.phase;
+      if (h.phase === 'live' && was.liveSeen === NO_TICK) was.liveSeen = tick;
+    }
+    for (const [key, count] of Object.entries(standing)) {
+      const most = seen.mostAtOnce[key];
+      if (most === undefined || count > most.count) seen.mostAtOnce[key] = { count, tick };
+    }
+  }
+}
+
+export interface LandRide {
+  level: LevelData;
+  run: BedRun;
+  seen: Seen;
+  cap: number;
+}
+
+/**
+ * The start of a ride of a level of the land: the bed's, with the level's id, kept alive, at a view of 1,
+ * and with the level's loan of a found weapon as the app lays it at Ride.
+ */
+export function startOf(level: LevelData): RunStart {
+  return { ...start, level: level.id, firstRun: false, keptAlive: true, fieldZoomStart: ZOOM_NONE, loan: loanAt(level.id, start.poolUnlocks) };
+}
+
+/** One whole ride of the level at a place of the land's list, watched. */
+export function landRide(place: number): LandRide {
+  const level = levelAt(place);
+  const cap = CAP_LENGTHS * ticksOf(level.lengthS);
+  const watcher = new Watcher();
+  const run = bedRun(`the fighter on ${level.id}, seed ${SEED}, a view of 1, watched`, SEED, watcher, { start: startOf(level), capSteps: cap });
+  return { level, run, seen: watcher.seen, cap };
+}
+
+/** The wave clock's ticks as seconds of the level: a unit, read from the data's step. */
+export function waveS(ticks: number): number {
+  return ticks / data.stepHz;
+}
