@@ -1,3 +1,89 @@
+## Dec 9, 2026, 4:30 AM MT: THE REST OF THE RIDER'S index.ts THAT A FIRST RIDE ON THE OPEN FIELD MEETS (the lead's order of 2:16 AM, point (c); OWED O2221, the rider's part), TESTS ALONE, over 276cdac2
+
+Branch `agent/rider-field-first-ten-sweep`, one commit of tests over my taken hand-in
+276cdac27fcae9db15b96af7938e19144887fb63: 01bae96f009d167933c85dc3a88d5e8711bafc55 (main
+988badfcc1f3260a6bc346f61221a67cef699955, T61, lies under it by the merge 1a8a04e5; never rebased, never
+forced). The paths of mine that move: tests/sim/rider/first-ride.test.ts (new),
+tests/sim/rider/camera-lead-cap.test.ts (new) and this report. NO FILE UNDER src MOVED, no MANIFEST, no stored
+ride, no PICK new. Free disk 2725 MB (MEASURED `df -m`, 4:30 AM).
+
+THE METHOD is the one of the two entries below: one exact change at a time laid over the file, my folder's
+fast tests run against it, the file put back ("src clean: true" at each batch's end, MEASURED), each survivor
+read beside the plan's line, one test for each clause no test held, each seen red on its throwaway change in
+the real tree. The tool, the lists and the logs are probes of mine outside the repo (/tmp/o-box/sw: r, b, c,
+d, n3, c2, c7). NO CLAUSE WAS RED BY ITSELF.
+
+THE FOUR BATCHES (MEASURED; each niced; beside R and B, tests were written and tried in a side copy on this
+machine, beside C and D nothing ran; no change met the tool's limit of 150 s and none was skipped, hung or
+failed to load: the seven logs hold no such line): 186 changes, 162 red, 24 green.
+ - R, 2:36 to 3:10 AM: 94 changes over src/sim/rider/index.ts (steer, move, the tilt, letGo, startSafety,
+   land, takeHits, classDamage, followMaxHp, regen, heal, death, overlayInput, rise, rewardsClosed, kindOf,
+   phasing) against 47 fast files of the rider: 84 red, 10 green.
+ - B, 3:24 to 3:43 AM: 51 changes over src/sim/rider/stand.ts and index.ts (standOf, bodiesShare,
+   throughBodies small and heavy, shoveOff, tellBumps, layHoof, afterStep) against the same 47: 48 red, 3 green.
+ - C, 3:56 to 4:06 AM: 24 changes over the camera of the field (the rest place, the lead, its cap, the
+   catch-up) against 13 files (the camera files but tray-windows and warning-aim; field-zoom,
+   field-zoom-start, field-zoom-ring, field-zoom-ridden): 14 red, 10 green.
+ - D, 4:09 to 4:15 AM: 17 changes over the solid props of the Open Field (slideOffSolids, holdBySolids,
+   freeAt, solidsAbout, the holds in move) against the 47: 16 red, 1 green.
+
+THE NEW TESTS (58), each seen red in the real tree, 4:08 to 4:09 AM (logs n3, c2, c7; src clean true)
+tests/sim/rider/first-ride.test.ts, 13 tests, 6 clauses:
+ (1) the stick curve: between the dead zone and the full tilt his share of the speed is the curve's and lies
+     under the straight line (BALANCE-feel.md l.261). Red on R23 (the curve a straight line).
+ (2) safe once the ring is cleared: a hit that would land in the fight lands nothing in the cleared ring
+     (exact-rules F4 l.85). Red on R34.
+ (3) in the phases settling, victory, defeat and ended a hit handed to him straight lands nothing and takes
+     nothing (F4 l.85). Red on R35 (4 of 13).
+ (4) a heal at full health heals nothing and tells nothing (BALANCE-build.md l.40). Red on R79.
+ (5) a first steer straight up or down, with no part across, is the first steering on the tick it moves him
+     (SCREENS-run.md l.907; Contract 3, G3). Red on B45 (2).
+ (6) an unsteered knight shoved by a boss's body has not steered: the first-steer tick stands unset
+     (SCREENS-run.md l.907; ENEMIES-bosses.md l.128). Red on B47.
+tests/sim/rider/camera-lead-cap.test.ts, 45 tests, 3 clauses, in each window of the field-zoom bed:
+ (1) on a mount faster than the cap allows (a speed made of the cap and the lead's seconds, set by the test:
+     with the plan's own numbers the fastest mount comes to the cap and never past it, which is why the cap
+     was held by no test), riding each of eight ways, the rectangle stands the cap ahead of his rest place
+     along his way, less the catch-up's lag, and by nothing across it (BALANCE-feel.md l.173, l.174). Red on
+     C12 (the cap twice as far), C13 and C14 (no cap along one axis), C16 (the cap by the longer side).
+ (2) under a field value below 1.00 the cap is multiplied by the value, as the lead is (kit/addenda/031,
+     rule 7). Red on C15.
+ (3) in the settling the camera leads nothing though his last velocity stands in the state: the rectangle
+     comes to his rest place (the rider's own word at settleCamera; F4 l.85). Red on C07 (4); the three
+     files that hold the settling's camera (prev-at-rest, camera, integration/settle-camera, read and not
+     moved) were green on it, MEASURED 4:08 AM.
+
+SURVIVORS THAT GET NO TEST (12), each read; STATED why
+ - R01 (the steer cut, not rounded): the input is whole by Contract 3, so the two are one.
+ - R07 (a slant over the full tilt): the share of the speed is 1 at the full tilt and over it; equal.
+ - R55, R62 (hits read, strikes go on after his death): `land` holds both; equal in what lands.
+ - R64 (a tell hurts): the second guard holds what lands; only the clock of the overlap differs, a word of
+   Contract 3 with no line of the plan. A row for later.
+ - R70 (health over a lowered max): no line of the plan lowers his max.
+ - B13 (the slide over a slower crowd): with today's data the crowd's floor lies over the heavy share; equal.
+ - C03 (no rest place across): camera_rest_x is one half today; equal. A test would hold a number of the
+   data that the plan may move, and no row of the data moves it.
+ - C21, C22, C23 (the lead whole in a ring, the lead by a ring's zoom): the ring's part of the camera, where
+   the ring's weight takes the window; they show in the ease alone, where the plan has no line (l.173 says
+   the fitted ring). NOT SWEPT here: rows of the ring camera's sweep.
+ - D10 (taken back to a place that is not free): a guard for a knight whose last place lay in a solid; no
+   state of the loop reaches it and no line of the plan.
+
+NOT SWEPT in src/sim/rider (said so that no one reads this as the whole): roundBodies, sideOf, standingWay,
+offTheMiddles, shutIn (the way round a boss's body); the ring's part of the camera and RING_TOP_STOP;
+heldAtEdge, heldFoot, holdInWalls (walled maps); carry, carryFree, init; way-out.ts, words.ts, geometry.ts,
+field-zoom.ts; and barriers.ts, maps.ts, solids.ts, which the order names next.
+
+THE GATE, on 01bae96f alone, nothing beside it on this machine but the writing of this entry's text, niced
+(4:16 to 4:29 AM): tsc --noEmit exit 0; vitest over tests/sim/rider and tests/sim/field: 109 files passed, 0 failed;
+2,208 tests = 2,207 passed, 1 expected fail, 0 failed, 0 skipped; 763.92 s.
+
+NOT RUN: npm test whole (the plan-values check and the other owners' tests), npm run build, the bots, the
+play proof, any stored ride (nothing under src moved). field-zoom-level-*, field-zoom-ride,
+field-zoom-ring-ride, tray-windows, warning-aim, way-out-door, ridge-ride, holed-ride, lands-ride and
+court-ride were in no batch (they are in the gate).
+UNKNOWN: whether C21 to C23 differ in a picture a player sees in the ease (not measured). PICKS: 0 new.
+
 ## Dec 9, 2026, 3:24 AM MT: E10 ON A WALLED MAP, AND THE CLEAR OF A FIRST RIDE THAT IS WON (the lead's order of 2:16 AM, points (a) and (b); OWED O2219 and the first part of O2221), TESTS ALONE, over b4240565
 
 Branch `agent/rider-field-first-ten-sweep`, one commit of tests over my taken hand-in
