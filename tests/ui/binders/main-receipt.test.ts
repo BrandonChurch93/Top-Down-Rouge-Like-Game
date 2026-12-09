@@ -90,7 +90,8 @@ describe('the receipt of an abandoned ride on Main', () => {
   it('stands in the room the Resume card left, and nothing else moves', () => {
     const wrong: string[] = [];
     for (const of of CARDS) {
-      const card = named(of.file.elements, CARD)!;
+      // The card, or what holds it and its lines where it is dead (the read-only Main's file).
+      const card = holderOf(of.file.elements, named(of.file.elements, CARD)!)!;
       const bound = boundWith(of, viewOn(of, KEPT, troubleOf(of)));
       const lines = keyed(bound, KEY);
       if (named(bound, CARD) !== null) wrong.push(`${of.name}: the Resume card still stands`);
