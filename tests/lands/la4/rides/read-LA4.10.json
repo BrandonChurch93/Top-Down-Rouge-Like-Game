@@ -1,6 +1,6 @@
 {
  "made": {
-  "commit": "51b9a78bbc1488aaf77af7f81e755e191d1f1b21",
+  "commit": "1f4da33ff58b8cf60e882bdca6587e08346ac0e4",
   "dataHash": "0147251edfa00ea45c7914f4270b10c3afccd85b8761c5821986d469b2a330ef",
   "level": "LA4.10",
   "window": "wide",
@@ -8,7 +8,7 @@
   "seed": 0,
   "rider": "kept-alive",
   "loan": null,
-  "wallS": 198
+  "wallS": 218
  },
  "ride": {
   "end": {
@@ -776,7 +776,79 @@
     "came": {
      "enemy_la4_cinder_dung_roller (boss)": 1,
      "enemy_la4_sand_skitterer (helper)": 12
-    }
+    },
+    "order": [
+     {
+      "attack": "Keg Lob",
+      "phase": 1,
+      "tick": 18276
+     },
+     {
+      "attack": "Chain Blast",
+      "phase": 1,
+      "tick": 18381
+     },
+     {
+      "attack": "Fuse Roll",
+      "phase": 1,
+      "tick": 18486
+     },
+     {
+      "attack": "Powder Ring",
+      "phase": 1,
+      "tick": 18830
+     },
+     {
+      "attack": "Great Barrel",
+      "phase": 1,
+      "tick": 19013
+     },
+     {
+      "attack": "Keg Lob",
+      "phase": 1,
+      "tick": 19337
+     },
+     {
+      "attack": "Fuse Roll",
+      "phase": 1,
+      "tick": 19532
+     },
+     {
+      "attack": "Powder Ring",
+      "phase": 1,
+      "tick": 19788
+     },
+     {
+      "attack": "Great Barrel",
+      "phase": 1,
+      "tick": 19959
+     },
+     {
+      "attack": "Keg Lob",
+      "phase": 1,
+      "tick": 20349
+     },
+     {
+      "attack": "Fuse Roll",
+      "phase": 1,
+      "tick": 20544
+     },
+     {
+      "attack": "Powder Ring",
+      "phase": 1,
+      "tick": 20835
+     },
+     {
+      "attack": "Great Barrel",
+      "phase": 1,
+      "tick": 21006
+     },
+     {
+      "attack": "Keg Lob",
+      "phase": 1,
+      "tick": 21396
+     }
+    ]
    },
    {
     "fight": 1,
@@ -834,7 +906,49 @@
     },
     "came": {
      "enemy_la4_giant_dune_scorpion (boss)": 1
-    }
+    },
+    "order": [
+     {
+      "attack": "Breaker Charge",
+      "phase": 1,
+      "tick": 39782
+     },
+     {
+      "attack": "Overhead Smash",
+      "phase": 1,
+      "tick": 40006
+     },
+     {
+      "attack": "Venom Spray",
+      "phase": 1,
+      "tick": 40087
+     },
+     {
+      "attack": "Quake Stomp",
+      "phase": 1,
+      "tick": 40201
+     },
+     {
+      "attack": "Twin Charge",
+      "phase": 1,
+      "tick": 40423
+     },
+     {
+      "attack": "Overhead Smash",
+      "phase": 1,
+      "tick": 40857
+     },
+     {
+      "attack": "Venom Spray",
+      "phase": 1,
+      "tick": 40926
+     },
+     {
+      "attack": "Quake Stomp",
+      "phase": 1,
+      "tick": 41040
+     }
+    ]
    },
    {
     "fight": 2,
@@ -919,7 +1033,184 @@
     "bodies": {
      "enemy_la4_pharaoh_of_dust (boss)": true
     },
-    "came": {}
+    "came": {},
+    "order": [
+     {
+      "attack": "Twin Pillar Sight",
+      "phase": 1,
+      "tick": 59353
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 1,
+      "tick": 59547
+     },
+     {
+      "attack": "Sandstorm Wall",
+      "phase": 1,
+      "tick": 59719
+     },
+     {
+      "attack": "Twin Pillar Sight",
+      "phase": 1,
+      "tick": 59991
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 1,
+      "tick": 60173
+     },
+     {
+      "attack": "Sandstorm Wall",
+      "phase": 1,
+      "tick": 60333
+     },
+     {
+      "attack": "Twin Pillar Sight",
+      "phase": 1,
+      "tick": 60593
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 1,
+      "tick": 60775
+     },
+     {
+      "attack": "Sandstorm Wall",
+      "phase": 1,
+      "tick": 60935
+     },
+     {
+      "attack": "Twin Pillar Sight",
+      "phase": 1,
+      "tick": 61195
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 1,
+      "tick": 61377
+     },
+     {
+      "attack": "Sandstorm Wall",
+      "phase": 1,
+      "tick": 61537
+     },
+     {
+      "attack": "Beneath the Crown",
+      "phase": 2,
+      "tick": 61820
+     },
+     {
+      "attack": "The Two Sand Glasses",
+      "phase": 2,
+      "tick": 62003
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 2,
+      "tick": 62200
+     },
+     {
+      "attack": "Twin Pillar Sight",
+      "phase": 2,
+      "tick": 62360
+     },
+     {
+      "attack": "Beneath the Crown",
+      "phase": 2,
+      "tick": 62564
+     },
+     {
+      "attack": "The Two Sand Glasses",
+      "phase": 2,
+      "tick": 62769
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 2,
+      "tick": 62966
+     },
+     {
+      "attack": "Twin Pillar Sight",
+      "phase": 2,
+      "tick": 63126
+     },
+     {
+      "attack": "Beneath the Crown",
+      "phase": 2,
+      "tick": 63352
+     },
+     {
+      "attack": "The Two Sand Glasses",
+      "phase": 2,
+      "tick": 63535
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 2,
+      "tick": 63732
+     },
+     {
+      "attack": "Twin Pillar Sight",
+      "phase": 2,
+      "tick": 63914
+     },
+     {
+      "attack": "Crossed Horizons",
+      "phase": 3,
+      "tick": 64160
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 3,
+      "tick": 64379
+     },
+     {
+      "attack": "The Two Sand Glasses",
+      "phase": 3,
+      "tick": 64539
+     },
+     {
+      "attack": "Pillars of the Last Door",
+      "phase": 3,
+      "tick": 64736
+     },
+     {
+      "attack": "Crossed Horizons",
+      "phase": 3,
+      "tick": 65038
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 3,
+      "tick": 65257
+     },
+     {
+      "attack": "The Two Sand Glasses",
+      "phase": 3,
+      "tick": 65439
+     },
+     {
+      "attack": "Pillars of the Last Door",
+      "phase": 3,
+      "tick": 65636
+     },
+     {
+      "attack": "Crossed Horizons",
+      "phase": 3,
+      "tick": 65960
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 3,
+      "tick": 66179
+     },
+     {
+      "attack": "The Two Sand Glasses",
+      "phase": 3,
+      "tick": 66339
+     }
+    ]
    }
   ],
   "elites": [
@@ -1060,7 +1351,7 @@
    "metS": 63.916666666666664,
    "told": 155,
    "stood": 63,
-   "crumbled": 0,
+   "crumbled": 92,
    "inFights": 0,
    "byCarrier": {
     "enemy_la4_jackal_raider (regular)": 92,

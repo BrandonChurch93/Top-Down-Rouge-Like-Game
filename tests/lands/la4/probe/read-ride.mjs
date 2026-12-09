@@ -229,7 +229,14 @@ try {
               bump(row.shapes, h.shape.kind);
               bump(row.own, Object.keys(h.own ?? {}).filter((k) => ['hand', 'rule', 'rest', 'claim', 'elite', 'form', 'part'].includes(k)).map((k) => `${k}=${typeof h.own[k] === 'object' ? '{}' : h.own[k]}`).join(' '));
               if (h.phase === 'live') row.live += 1;
-              if (fightNow && h.owner === 'boss') bump(fightNow.marks, h.attack);
+              if (fightNow && h.owner === 'boss') {
+                bump(fightNow.marks, h.attack);
+                // The order of the fight's attacks: an attack's name once a run of its marks, with the lord's phase.
+                const order = (fightNow.order ??= []);
+                const phase = fightNow.phases.length > 0 ? fightNow.phases[fightNow.phases.length - 1].phase : 1;
+                const last = order[order.length - 1];
+                if (!last || last.attack !== h.attack || last.phase !== phase) order.push({ attack: h.attack, phase, tick: state.clock.tick });
+              }
               if (isRule) {
                 read.rule.told += 1;
                 bump(read.rule.byCarrier, `${from ? from.body : '-'} (${from ? from.form : '-'})${ofElite ? ", an elite's own" : ''}`);
@@ -243,7 +250,7 @@ try {
               // Stood: the field holds its crest (the rule writes own.solid; an elite's ridge stands from its liveAt while not spent).
               const crest = ofRule ? typeof h.own?.solid === 'number' : h.phase !== 'spent' && state.clock.tick >= h.liveAt && h.own?.ridge === null;
               if (crest && !now.stood) { now.stood = true; read.rule.stood += 1; }
-              if (h.phase === 'spent') { now.over = true; if (!now.stood) read.rule.crumbled += 1; }
+              if (h.phase === 'spent') now.over = true;
             }
           }
           if (inPlay > read.rule.mostInPlay) read.rule.mostInPlay = inPlay;
@@ -261,6 +268,8 @@ try {
           if (state.run.end !== null) {
             read.weapons = state.build.weapons.map((w) => ({ item: w.item, rank: w.rank, form: w.form }));
             read.relics = (state.build.relics ?? []).map((r) => r.item ?? r);
+            // A ridge that crumbled: told and never stood (a spent ridge leaves State.hazards, so its last phase is never seen here).
+            read.rule.crumbled = read.rule.told - read.rule.stood;
             read.end = { route: state.run.end.route ?? state.run.end, tick: state.clock.tick, waveS: waveS(), kills: state.stats.kills, level: state.xp.level };
           }
           return report;
