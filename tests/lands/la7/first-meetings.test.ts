@@ -72,7 +72,11 @@ describe('the first meetings of Land 7 (ENEMIES-behaviours.md l.705 to l.713, th
     expect(CELLS.some((cell) => asked(cell).length > 1)).toBe(true);
   });
 
-  it.fails('WANTED, NOT SO TODAY: on every level of the table the lessons come in the cell\'s order (l.703 "the comma is order"; l.646 Lesson A is the first of the entry, Lesson B the second)', () => {
+  // RULE R47 (the lead, 3:41 PM MT, Dec 9, 2026): a difference is an expected fail that names its code, its
+  // lines of the plan and the owner of its cure, in the form Land 2 wrote (tests/lands/la2/level.ts, owedName);
+  // its row stands in tests/tools/skips.list.ts. The owner of the cure writes `it` for `it.fails` and takes
+  // the row out in the sha of the cure: vitest reds this place when the cure has made it pass.
+  it.fails('EXPECTED FAIL D1 (game-plan/ENEMIES-behaviours.md l.703, l.713, l.646; the cure is enemies_builder\'s, the director): on every level of the table the lessons come in the cell\'s order', () => {
     for (const cell of CELLS) expect(lessonRoles(data, cell.level), cell.level.id).toEqual(asked(cell));
   });
 });
