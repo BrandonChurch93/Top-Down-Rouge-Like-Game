@@ -55,5 +55,30 @@
     "up_bottom_corners": [84, 92],
     "plate_off": 1,
     "why": "Inside each corner, px from the picture's corner along the rail: before the first the corner's own pixels, from the second on the rail's cross-section, a straight fade between. The plate ends before the first (its outline within plate_off px of the rail's from there on); the second is before the slice line."
+  },
+  "second": {
+    "file": "panel.frame.second.png",
+    "what": "A second take beside the first, for the kit builder to weigh: the first picture with its gold line widened to the kept picture's and its tone moved to the kept picture's. The cut is the first picture's.",
+    "like": {
+      "file": "public/assets/ui/kit/panel.frame.webp",
+      "sha256": "6daa3abf3580953704f6b394b3184d55deb83a069fd172bd443bc394f2dede2a",
+      "why": "The kept picture as main 988badfc holds it. Its figures below are what make.py --measure-kept prints from it; make.py makes the take from the figures, and measures the file again only while it is this one."
+    },
+    "tone": {
+      "at": [10, 25, 50, 75, 90],
+      "kept": [[36, 23, 4], [85, 64, 24], [108, 87, 61], [145, 110, 74], [231, 167, 104]],
+      "why": "at: shares of 100. kept: the colour of the whole px of the four runs' middle thirds at each share, on the kept picture. Each colour of the first picture is moved along the straight lines that carry its own colour at each share to the kept one's: black and white stay, the dark lines, the iron and the bright rims each move to the kept one's."
+    },
+    "gold": {
+      "bright": 140,
+      "from": 45,
+      "whole": 100,
+      "over": 4,
+      "pad": 8,
+      "line_most": 4,
+      "line_clear": 3,
+      "kept_px": { "left": 6, "right": 6, "top": 5, "bottom": 5 },
+      "why": "A px of a rail's median cross-section is of the gold line where its red is bright or over and its red less its blue is `from` or over; kept_px is the longest unbroken row of them on the kept picture, rail by rail. The gold of the first picture (whole where red less blue is `whole`, nil under `from`) is spread each way, in a disc, by half the mean of what the kept line holds more, at `over` times the picture's size; each run is spread again as if it ran `pad` px on past both slice lines, so a corner's gold changes no line of a run. Gold that is still there when it is shrunk by line_most px is a boss and not the line: it and line_clear px round it are left as they are."
+    }
   }
 }

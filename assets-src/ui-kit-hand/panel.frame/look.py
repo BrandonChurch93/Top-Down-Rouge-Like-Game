@@ -4,6 +4,7 @@ whole and with its eight joins (the slice lines on its four rails) at 300 percen
 
     python3 assets-src/ui-kit-hand/panel.frame/look.py            makes the sheet beside this file
     python3 assets-src/ui-kit-hand/panel.frame/look.py --check    makes it again in memory and compares, px for px
+    ... --of look-second.json                                     the same of the sheet that file names (the second take laid under the first)
 
 The lay is the register's rule as src/ui/kit-register.ts says it (the band `slice_pt` units of the layout thick,
 capped where the box is smaller than the corners; the corners at that scale, the runs stretched). The boxes are
@@ -20,7 +21,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-N = json.loads((HERE / 'look.json').read_text())
+N = json.loads((HERE / (sys.argv[sys.argv.index('--of') + 1] if '--of' in sys.argv else 'look.json')).read_text())
 ROW = json.loads((ROOT / N['register']['file']).read_text())['parts'][N['register']['id']]
 SL = ROW['slice']
 C = {k: tuple(v) for k, v in N['colours'].items()}
@@ -92,12 +93,13 @@ def sheet():
     big = ImageFont.load_default(size=17)
     gap, label, tick, c, z = N['gap'], N['label'], N['tick'], N['join'], N['zoom']
     tile = c * z
-    pictures = (('kept (status fault, the joins)', Image.open(ROOT / N['kept']).convert('RGBA')),
-                ('new (a working picture, not approved)', Image.open(HERE / N['new']).convert('RGBA')))
+    pictures = [('kept (status fault, the joins)', Image.open(ROOT / N['kept']).convert('RGBA')),
+                ('new (a working picture, not approved)', Image.open(HERE / N['new']).convert('RGBA'))]
+    pictures += [(title, Image.open(HERE / name).convert('RGBA')) for title, name in N.get('more', [])]
     rows = boxes()
     line_h = label + tile + 2 * tick
     width = gap + N['whole'][0] + gap + 8 * (tile + gap)
-    height = N['title'] + len(rows) * (label + 2 * (line_h + gap)) + gap
+    height = N['title'] + len(rows) * (label + len(pictures) * (line_h + gap)) + gap
     out = Image.new('RGB', (width, height), C['sheet'])
     d = ImageDraw.Draw(out)
     d.text((gap, gap // 2), f'Dusk Knight - panel.frame drawn anew, a working picture, not approved - laid at the sizes of banish_confirm (banish carried), '

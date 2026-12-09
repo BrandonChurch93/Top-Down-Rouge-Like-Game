@@ -3,6 +3,10 @@
 
     python3 assets-src/ui-kit-hand/panel.frame/make.py            makes panel.frame.png beside this file
     python3 assets-src/ui-kit-hand/panel.frame/make.py --check    makes it again in memory and compares, px for px
+    ... --measure-kept                                            prints the kept picture's figures that make.json holds
+
+It makes two pictures: panel.frame.png, the first take, and panel.frame.second.png, a second take beside it for
+the kit builder to weigh (see THE SECOND TAKE below). --check compares both.
 
 THE FAULT IT CURES. The kept picture's joins: a nine-slice lays each corner at its shape and stretches each run,
 so a plate that crosses its slice line is stretched with the run, and paint that changes at the line shows a seam
@@ -16,6 +20,12 @@ those same spans hold over the cross-section, blurred along the run (a stretch t
 each corner the plate's own pixels fade into the cross-section before the slice line. The cut (alpha) is a flood
 of the sheet's ground outside and of the floor inside; the window inside is clear. With paint.gain 0 every line
 of a run is the same.
+
+THE SECOND TAKE. The first take is the approved sheet's own tone and line: beside the kept picture it is greyer
+and its gold line thinner. The second take is the first picture, px for px in its cut, with two things moved to
+the kept picture's by figures measured from it: the gold LINE (not the bosses) spread to the kept line's width,
+and each colour moved along straight lines so the runs' colours at five shares stand where the kept one's do.
+Each run is spread as if it ran on past both slice lines, and the same proofs are run on it as on the first.
 
 It reads no clock and no random number. Every number of the drawing stands in make.json beside it; size, slice,
 slice_pt and floor_inset_pt are read from the register's row. The picture is a PNG, RGBA.
@@ -319,27 +329,157 @@ def prove(px):
     return said
 
 
+def strips(px):
+    """-> the middle third of each of the four runs, each as (lines along the run, px across from the picture's edge, 4)."""
+    l, t, r, b = SL['left'], SL['top'], W - SL['right'], H - SL['bottom']
+    x0, x1 = l + (r - l) // 3, r - (r - l) // 3
+    y0, y1 = t + (b - t) // 3, b - (b - t) // 3
+    return {'left': px[y0:y1, :l], 'right': px[y0:y1, :r - 1:-1], 'top': px[:t, x0:x1].transpose(1, 0, 2),
+            'bottom': px[:b - 1:-1, x0:x1].transpose(1, 0, 2)}
+
+
+def measure(px):
+    """-> (the colour of the whole px of the four runs' middle thirds at each share named in make.json, [[r, g, b], ...];
+    the px of each rail's gold line: the longest unbroken row of its median cross-section that is bright and gold)."""
+    S = N['second']['gold']
+    got = strips(px)
+    whole_px = np.concatenate([v[v[..., 3] == FULL][:, :3] for v in got.values()])
+    tone = [[int(x) for x in np.percentile(whole_px, q, axis=0, method='nearest')] for q in N['second']['tone']['at']]
+    gold = {}
+    for side, v in got.items():
+        m = np.median(v.astype(int), axis=0)
+        on = (m[:, 3] == FULL) & (m[:, 0] >= S['bright']) & (m[:, 0] - m[:, 2] >= S['from'])
+        runs = ''.join('1' if x else '0' for x in on).split('0')
+        gold[side] = max(len(x) for x in runs)
+    return tone, gold
+
+
+def shifted(got, v, dy, dx):
+    """got = the larger of got and v moved by dy, dx."""
+    h, w = v.shape
+    ys, yd = (slice(dy, h), slice(0, h - dy)) if dy >= 0 else (slice(0, h + dy), slice(-dy, h))
+    xs, xd = (slice(dx, w), slice(0, w - dx)) if dx >= 0 else (slice(0, w + dx), slice(-dx, w))
+    np.maximum(got[yd, xd], v[ys, xs], out=got[yd, xd])
+
+
+def spread(v, n):
+    """-> v with each px the largest of the disc of n px round it."""
+    got = v.copy()
+    reach = int(n)
+    for dy in range(-reach, reach + 1):
+        for dx in range(-reach, reach + 1):
+            if (dy or dx) and dy * dy + dx * dx <= n * n:
+                shifted(got, v, dy, dx)
+    return got
+
+
+def shrunk(v, n):
+    """-> v with each px the smallest of the disc of n px round it."""
+    return v.max() - spread(v.max() - v, n)
+
+
+def second(px):
+    """The second take: the first picture, its gold widened to the kept picture's and its tone moved to the kept
+    picture's. The kept picture's own figures stand in make.json (measured by --measure-kept), so the take is made
+    the same when the kept file is no longer the one measured. The cut is the first picture's, px for px."""
+    S = N['second']
+    g = S['gold']
+    said = []
+    tone, gold = measure(px)
+    grow = sum((g['kept_px'][s] - gold[s]) / 2 for s in gold) / len(gold)
+    f = px.astype(np.float64) / FULL
+    rgb, a = f[..., :3].copy(), f[..., 3]
+    if grow > 0:
+        o, n = g['over'], grow * g['over']
+
+        def widened(part):
+            """-> the colours of a part of the picture (h, w, 4 of 0..1), its gold spread."""
+            h, w_ = part.shape[:2]
+            c, al = part[..., :3], part[..., 3]
+            w = np.clip(((c[..., 0] - c[..., 2]) * FULL - g['from']) / (g['whole'] - g['from']), 0.0, 1.0) * al
+            w = w * (1.0 - spread(shrunk(w, g['line_most']), g['line_most'] + g['line_clear']))   # the line alone, not a boss
+
+            def wide(v):
+                big = Image.fromarray(np.rint(v * FULL).astype(np.uint8)).resize((w_ * o, h * o), Image.BICUBIC)
+                got = Image.fromarray(spread(np.asarray(big), n)).resize((w_, h), Image.BOX)
+                return np.asarray(got).astype(np.float64) / FULL
+            wd = np.maximum(wide(w), w)
+            return np.clip(c * (1.0 - wd[..., None]) + np.dstack([np.maximum(wide(c[..., i] * w), c[..., i] * w) for i in range(3)]), 0.0, 1.0)
+        rgb = widened(f)
+        # each run again as if it ran on past both slice lines, so no line of a run is changed by a corner's gold
+        l, t, r, b = SL['left'], SL['top'], W - SL['right'], H - SL['bottom']
+        pad = g['pad']
+        for ys, xs, axis in ((slice(t - 1, b + 1), slice(0, l), 0), (slice(t - 1, b + 1), slice(r, W), 0),
+                             (slice(0, t), slice(l - 1, r + 1), 1), (slice(b, H), slice(l - 1, r + 1), 1)):
+            width = [(0, 0)] * 3
+            width[axis] = (pad, pad)
+            got = widened(np.pad(f[ys, xs], width, mode='edge'))
+            rgb[ys, xs] = got[pad:-pad] if axis == 0 else got[:, pad:-pad]
+    said.append(f'gold line, px of each rail that are bright and gold, left, top, right, bottom: first ' + ', '.join(str(gold[s]) for s in ('left', 'top', 'right', 'bottom'))
+                + '; kept ' + ', '.join(str(g['kept_px'][s]) for s in ('left', 'top', 'right', 'bottom')) + f'; widened by {grow:g} px each way')
+    for c in range(3):
+        xs = [0] + [m[c] for m in tone] + [FULL]
+        ys = [0] + [k[c] for k in S['tone']['kept']] + [FULL]
+        if any(x1 <= x0 for x0, x1 in zip(xs, xs[1:])) or any(y1 < y0 for y0, y1 in zip(ys, ys[1:])):
+            fail(f'the tone of colour {c} does not rise: {xs} to {ys}')
+        rgb[..., c] = np.interp(rgb[..., c] * FULL, xs, ys) / FULL
+    said.append(f'tone, the colour of the runs at the shares {S["tone"]["at"]} of 100: first {tone}; kept {S["tone"]["kept"]}; each colour moved along the straight lines between')
+    out = np.rint(np.clip(np.dstack([rgb, a]), 0.0, 1.0) * FULL).astype(np.uint8)
+    out[out[..., 3] == 0] = 0
+    tone2, gold2 = measure(out)
+    said.append(f'second, measured the same way: the colour {tone2}; the gold line ' + ', '.join(str(gold2[s]) for s in ('left', 'top', 'right', 'bottom')) + ' px')
+    return out, said
+
+
+def kept_figures():
+    """-> (tone, gold) of the kept picture make.json names, or None where the file is not the one measured."""
+    like = N['second']['like']
+    path = ROOT / like['file']
+    if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != like['sha256']:
+        return None
+    return measure(np.asarray(Image.open(path).convert('RGBA')))
+
+
 def main(argv):
+    if '--measure-kept' in argv:
+        got = kept_figures()
+        if got is None:
+            fail('--measure-kept: the kept picture is not the one make.json names')
+        print(json.dumps({'tone': {'kept': got[0]}, 'gold': {'kept_px': got[1]}}))
+        return
     px, ends = draw()
     said = prove(px)
     for name, e in ends.items():
         said.append(f'{name}: the plate ends at px {e["along"][0]} along the rail (the fade begins at {e["along"][1]}) and at px {e["across"][0]} down or up it (the fade begins at {e["across"][1]})')
-    path = HERE / N['out']['file']
-    if '--check' in argv:
-        if not path.exists():
-            fail(f'--check: no picture at {path}')
-        kept = Image.open(path)
-        if kept.format != 'PNG' or kept.mode != 'RGBA':
-            fail(f'--check: the picture is {kept.format} {kept.mode}, not PNG RGBA')
-        if not np.array_equal(np.asarray(kept), px):
-            fail('--check: the picture made again is not the picture kept')
-        print(f'panel.frame make --check: PASS, {W} x {H}, the picture made again is the picture kept, px for px')
+    px2, said2 = second(px)
+    if not np.array_equal(px2[..., 3], px[..., 3]):
+        fail('the cut of the second take is not the first picture\'s')
+    said2 = prove(px2)[:4] + said2
+    got = kept_figures()
+    S = N['second']
+    if got is None:
+        said2.append('the kept picture on this tree is not the one measured: its figures are make.json\'s, not measured again')
+    elif got[0] != S['tone']['kept'] or got[1] != S['gold']['kept_px']:
+        fail(f'the kept picture measures {got}, make.json says {S["tone"]["kept"]} and {S["gold"]["kept_px"]}')
     else:
-        Image.fromarray(px, 'RGBA').save(path, format='PNG', optimize=False, compress_level=9)
-        print(f'panel.frame make: wrote {path.relative_to(ROOT)}, {W} x {H}')
-    for line in said:
-        print('  ' + line)
-    print('  sha256 ' + hashlib.sha256(path.read_bytes()).hexdigest())
+        said2.append('the kept picture measured again: its figures are make.json\'s')
+    for what, pic, lines in ((N['out']['file'], px, said), (S['file'], px2, said2)):
+        path = HERE / what
+        if '--check' in argv:
+            if not path.exists():
+                fail(f'--check: no picture at {path}')
+            kept = Image.open(path)
+            if kept.format != 'PNG' or kept.mode != 'RGBA':
+                fail(f'--check: the picture is {kept.format} {kept.mode}, not PNG RGBA')
+            if not np.array_equal(np.asarray(kept), pic):
+                fail(f'--check: {what} made again is not the picture kept')
+            print(f'panel.frame make --check: PASS, {what}, {W} x {H}, the picture made again is the picture kept, px for px')
+        else:
+            Image.fromarray(pic, 'RGBA').save(path, format='PNG', optimize=False, compress_level=9)
+            print(f'panel.frame make: wrote {path.relative_to(ROOT)}, {W} x {H}')
+        for line in lines:
+            print('  ' + line)
+        print('  sha256 ' + hashlib.sha256(path.read_bytes()).hexdigest())
 
 
 if __name__ == '__main__':

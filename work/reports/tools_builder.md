@@ -1,5 +1,55 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## TL1 REV 2: A SECOND TAKE OF panel.frame BESIDE THE FIRST, WIDER IN ITS GOLD AND IN THE KEPT ONE'S TONE (Dec 9, 2026; written 4:05 PM MT)
+
+Why: the lead's read of rev 1's sheet (tl2, 3:42 PM MT): the joins clean at every size, "the piece reads greyer and
+thinner in its gold than the kept one"; the kit builder weighs it beside the other rims of the kit. Asked by no one:
+the lead's tl3 (3:57 PM) said to go on with work of the piece that waits on no one. So the kit builder has both to
+weigh, rev 2 ADDS a second picture and changes nothing of the first: panel.frame.png is the same file, byte for
+byte (sha256 a91973a5...e45a as in rev 1), and rev 1's sheet is the same file. A WORKING PICTURE, as the first.
+All of it in assets-src/ui-kit-hand/panel.frame/ again; src/data/MANIFEST.json does not move; no ride is touched; no
+file of src/, tests/, tools/, public/, pipeline/ changes.
+
+WHAT THE SECOND TAKE IS (make.py's `second`, its numbers in make.json's block "second"):
+- The cut (alpha) is the first picture's, px for px (make.py stops if not): the reach, the window, the plates' ends
+  and the proofs of the joins are the first's.
+- THE GOLD LINE WIDER. Measured on each rail's median cross-section (the middle third of the run): the longest
+  unbroken row of px that are bright (red 140 or over) and gold (red less blue 45 or over). First: 3, 3, 3, 2 px
+  (left, top, right, bottom); kept: 6, 5, 6, 5. The first's gold is spread each way, in a disc, by half the mean of
+  what the kept line holds more, 1.375 px, at 4 times the picture's size. A boss (gold still there when shrunk by
+  4 px) is left as it is. Each run is spread as if it ran 8 px on past both slice lines, so a corner's gold changes
+  no line of a run. Second, measured the same way: 6, 5, 6, 6 px.
+- THE TONE MOVED. The colours of the whole px of the four runs' middle thirds at the shares 10, 25, 50, 75, 90 of 100:
+  first (22,16,3) (54,34,24) (71,59,52) (99,80,71) (182,149,109); kept (36,23,4) (85,64,24) (108,87,61) (145,110,74)
+  (231,167,104). Each colour of the first is moved along the straight lines between; black and white stay.
+- The kept picture's figures stand in make.json (printed by `make.py --measure-kept` from
+  public/assets/ui/kit/panel.frame.webp at main 988badfc, its sha256 named), so the take is made the same after
+  that file is bound anew; while the file is the one named, make.py measures it again and stops if the figures differ.
+
+MEASURED by `python3 assets-src/ui-kit-hand/panel.frame/make.py` on the second take (the same proofs as the first):
+each run 514 lines, the cut the same in all, no px changes over either slice line; the largest change of colour
+from a line to the next: top 25, bottom 19, left 23, right 29 of 255 (the limit 40). `make.py --check`: PASS for both
+pictures. `look.py --check` (rev 1's sheet): PASS, the same file. `look.py --of look-second.json --check`: PASS.
+
+THE SHEET: "Dusk Knight - panel.frame drawn anew, first and second take, at the sizes of banish_confirm, joins at 300
+percent, not approved - 1694x4650.png": the seven boxes of banish_confirm, kept above, first under it, second under
+that, each whole and with its eight joins at 300 percent (look.py --of look-second.json; look.py reads a list
+"more" of pictures laid under the new one; without it the sheet is rev 1's, px for px).
+
+SEEN by me on the sheet, judged by nobody: the second take's joins are as clean as the first's at every size; at
+computer size (corners at 0.302) its gold line shows about as the kept one's does and the frame reads warm, nearer
+the kept one than the first; its iron is lighter and flatter than the kept one's (the kept one's dark cracks and
+orange flecks are not in the approved sheet's pixels), and its gold is a paler yellow than the kept one's orange.
+
+PICKS (2 more, inside the piece; none marked in code, no plan line settles them):
+6. The kept picture is the measure of tone and of the gold line's width (not another rim of the kit: I read none).
+7. The gold is widened by spreading the sheet's own gold px, not by drawing a line.
+
+NOT DONE, NOT MEASURED: which take the kit builder binds is his; nothing is bound. The whole `npm test` and
+`npm run build` are not run (no file of src, tests, tools, public changes). Another machine's Pillow or numpy:
+UNKNOWN (the spread uses a BICUBIC enlargement and a BOX reduction of Pillow 13.0.0). The second take was not
+laid beside the other rims of the kit. The sheet's lay is mine, not the game's painter.
+
 ## TL1: panel.frame OF THE UI KIT, DRAWN ANEW BY SCRIPT (Dec 9, 2026; written 3:27 PM MT)
 
 The lead's order of 3:00 PM MT (tl1), as the kit builder's second hand: panel.frame drawn anew, its fault the
