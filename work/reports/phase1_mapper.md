@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 4:39 PM MT, Dec 9: THE LIST, rev 221: its scope widened by the lead's two mails, the store as it stands (no hand-in)
+
+- THE SCOPE IS WIDENED, MY PICK, and the block below is set right by this one: the lead's k202 (4:26 PM MT) and k203 (4:37 PM MT) each say FOR REV 221 and name things of the mails I had kept for rev 222. So rev 221 lays every mail I hold of 3:19 PM to 4:38 PM MT, Dec 9: the thirty named below, the four I had kept (the scene's 4:16 PM, the marks' 4:17 PM, the contract's 4:18 PM, the kit's 4:20 PM), the lead's two, the riders' two (4:26 PM, 4:38 PM), the data's (4:29 PM) and the third screens' helper's (4:38 PM): forty mails, three of the lead's and thirty-seven of builders. A mail after 4:38 PM MT goes to rev 222. The lead's hour for rev 221 is 6:00 PM MT (his k203, STATED).
+- THE STORE AS IT STOOD AT 4:40 PM MT, before the mails of 4:16 PM on were laid (MEASURED by its own script): 1,258 open of 2,416; 39 new rows (O2378 to O2416), 7 closed (O705, O1389, O1732, O1959, O1960, O1961, O2085), 9 under another wait. These counts move again before the hand-in.
+- PICK, THE CLOSES ON THE LEAD'S LINE: his k202 says the giants' painter judged O1732 with no ease and that his look agrees, and names O1960, O1961, O2085 closed on shas under main: I close the four on his line, with the ancestry of each sha MEASURED by me and its subject read by `git log -1`; O1960 is a thing of the game for which no test of main is named to me, and its row says so.
+- PICK, A NAMED NOT DONE UNDER A CURED ROW gets a row of its own under its owner (RULE G2): the riders' own campaign of Lands 1 to 5, under O2356.
+- A WORD OF MINE SET RIGHT: the page of rev 220 says that nine mails were kept as it was made; fifteen were held at its push (my own note of 3:54 PM MT). Said in rev 221's faults.
+- Free disk 1,294 MB at 4:34 PM MT (MEASURED). Whole `npm test`, build: NOT RUN.
+
 ## 4:24 PM MT, Dec 9: THE LIST, rev 221 under way (no hand-in: where it stands, and my picks in it)
 
 - SCOPE, MY PICK: thirty mails, of 3:19 PM to 4:15 PM MT, one of the lead's (k201) and twenty-nine of builders; closed at the Land 5 team's mail of 4:15 PM MT. Four came since (the scene's 4:16 PM, the marks' 4:17 PM, the contract's 4:18 PM, the kit's 4:20 PM): kept as files, for rev 222. Reason: a scope that keeps opening is never handed in.
