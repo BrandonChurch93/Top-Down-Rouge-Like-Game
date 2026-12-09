@@ -523,8 +523,7 @@ export interface Build {
  * record carries no word that says which shape hits. The lead's ruling of 4:39 AM MT: no word more on the
  * record; a reader asks `shapeHits(state, ctx, shape)` of shapes.ts, which asks the weapons
  * (WeaponsModule.shapeHits) and is the word of `phase` where they say nothing. Until the reader asks it,
- * it keeps guards of its own (glamour.ts, `hitbox`). A second reader is named here before it reads
- * (tests/sim/contract/shapes-one-reader.test.ts).
+ * it keeps guards of its own (glamour.ts, `hitbox`). A second reader is named here before it reads (tests/sim/contract/shapes-one-reader.test.ts).
  *  - `id`: a whole number that is the shape's own for its whole life, so the scene follows a shot from tick
  *    to tick and keys a fade on it. The weapons give it; it is not one of NextIds.
  *  - `slot`: the index in build.weapons of the weapon that laid it (its rank and form are read there); -1 for
@@ -543,8 +542,7 @@ export interface Build {
  *    (`from` and `until` both the tick it was made, so on its last tick from its first) could not be told
  *    from a standing thing's first step by its ticks alone, so it hung through the stand. Absent on every
  *    shape reads as before the word: the scene tells a show by its ticks. The weapons fill it; no rule
- *    reads it. The guard is
- *    shapeShowStrays of shapes.ts, which the bed asks of every state of every ride. The word is hashed
+ *    reads it. The guard is shapeShowStrays of shapes.ts, which the bed asks of every state of every ride. The word is hashed
  *    with its shape (hash.ts, rule 9: no word of the state is left out of the hash for a look's sake), so
  *    the rev that fills it moves the end hash of every ride that lays such a shape.
  *  - `sinceTurn`: on a shape that says `flight` alone, how far it has flown since its way last turned, in
@@ -554,19 +552,20 @@ export interface Build {
  *    finding): a shape in flight laid as a CIRCLE at its place owes the word on every tick it is
  *    listed; a shape in flight laid as a CAPSULE (the piece it flew on this tick: an arrow, a hatchet)
  *    says none: its two ends tell its way on the tick. (The lead's yes of Dec 6, 2026, 5:41 PM MT; the
- *    effects painter's ask through the scene
- *    builder, 5:46 PM MT.) Why: a Rune Stone turns at a foe and at its box's edge (BALANCE-weapons.md
+ *    effects painter's ask through the scene builder, 5:46 PM MT.) Why: a Rune Stone turns at a foe and at its box's edge (BALANCE-weapons.md
  *    l.703, "then bounce off foes and off the edges of a fixed 10.0 x 10.0 L box"), and the trace the
  *    scene draws behind a shape in flight must not lie along the new way past the corner. Written on
  *    every tick the shape is listed, by the weapon that lays it; never under nought. Absent on every
  *    shape reads as before the word: the trace as the scene draws it today. The weapons fill it; no rule
  *    reads it. The guard is sinceTurnStrays of shapes.ts, which the bed asks of every state of every
- *    ride. Hashed with its shape (hash.ts, rule 9), so the rev that fills it moves the end hash of every
- *    ride that lays such a shape.
+ *    ride. Hashed with its shape (hash.ts, rule 9), so the rev that fills it moves the end hash of every ride that lays such a shape.
  *    PICK (BALANCE-weapons.md l.703 names the bounce and no measure of a trace): the far end is the
  *    shape's place on THIS tick, not the place of the tick before (as `flown` of a hazard's shot is), since
- *    a weapon's shape in flight is listed as a circle at its place and not as the piece flown. To undo:
- *    the word's sentence, and its writer takes the last step off.
+ *    a weapon's shape in flight is listed as a circle at its place and not as the piece flown. To undo: the word's sentence, and its writer takes the last step off.
+ *  - `what` (the lead's order ct31 of Dec 9, 2026; kit/REQUESTS.md R208): which of its shapes a shape is, where a weapon lays two of one kind: the weapon's own word, the same on every tick the shape is listed. The
+ *    Frostfire Maelstrom says `ice` and `fire` (BALANCE-weapons.md l.1115, "Each cooldown sends an ice ring, then a fire ring"). Absent on every other shape: as before the word. The weapons fill it; no rule reads it; the
+ *    scene carries it as it is to the item's `what` on kind shape (src/contracts/world.ts). The guard is shapeWhatStrays of shapes.ts, asked by the bed of every state of every ride. Hashed with its shape (hash.ts, rule
+ *    9). PICK (the order names "an optional string said by the weapon" and no list of words): no list in the contract; the words are the weapon's. To undo: a list beside BARRIER_WHATS, and the guard asks it.
  *  - `shape`: the shapes a hazard carries and the box (AnyShape); every angle in radians, a sector's `dir`
  *    and `halfAngle` as there, a sweep running from dir - halfAngle to dir + halfAngle.
  * PICK (work/CONTRACT-3-ASKS.md, section 4, "One habit for a box and a capsule in Shape, SolidShape and
@@ -586,6 +585,7 @@ export interface WeaponShape {
   flight?: true;
   show?: true;
   sinceTurn?: number;
+  what?: string;
   shape: AnyShape;
 }
 
@@ -654,10 +654,10 @@ export type DamageClass = 'Graze' | 'Hit' | 'Heavy' | 'Crushing';
 /**
  * Contract 3 adds two words.
  *  - 'child' (E2; ENEMIES-behaviours.md l.343, l.366, l.369; ENEMIES-elites.md l.24, l.74): a body another
- *    body summoned. It pays no experience, no gold and no chest and is counted against its caster's own cap
- *    (LiveAdds), not as a boss's helper. PICK (work/CONTRACT-3-ASKS.md, E2, D's question; exact-rules l.99,
- *    G4): a child the rider kills is a true kill in the tallies (KillKind 'kill') and pays nothing; that it
- *    pays nothing is read from the form by whoever pays. To undo: one line of killKind (state.ts).
+ *    body summoned, counted against its caster's own cap (LiveAdds), not as a boss's helper. NO MODULE BEARS
+ *    THE FORM TODAY, and it is not owed as a form (the lead's ruling of Dec 9, 2026, 8:42 AM MT). Such a body is known by Enemy.parent and by the keys of the module that pays: paysNothing (src/sim/enemies/index.ts)
+ *    reads the form 'helper', isSummon and small; src/sim/enemies/elites/play.ts sets the summon key on an elite's summon. PICK (work/CONTRACT-3-ASKS.md, E2, D's question; exact-rules l.99,
+ *    G4): a child the rider kills is a true kill in the tallies (KillKind 'kill'). To undo: killKind (state.ts).
  *  - 'part' (B15; boss-cards/LA1-borderland-keep.md l.148, l.149; ENEMIES-bosses.md l.107): a boss's part
  *    that is a target and is neither the boss nor a helper (the Warchief's planted standard). It is owner
  *    'boss', targetable while its role says so, contact false; it pays no reward and has no place in any cap;
@@ -809,8 +809,8 @@ export interface Enemy {
   ai: JsonObject;
   // Contract 3: every field below is optional, and absent reads as the body read before it.
   /**
-   * E2: the id of the body that summoned it (SpawnRequest.parent); absent when none did.
-   * Contract 3A3: for a part of the enemies (EnemyForm, 'part'), the id of the body that holds it.
+   * E2: the id of the body that summoned it (SpawnRequest.parent), for a Small Child of a Splitter the id of
+   * its brood; absent when none did. Contract 3A3: for a part of the enemies ('part'), of the body that holds it.
    */
   parent?: number;
   /**
@@ -1109,7 +1109,7 @@ export type HazardShape = AnyShape | HoledShape;
  * Each is written by its hazard's maker, and the hash moves with it (a mark is state). Who writes a word
  * is said in ONE form, a writer and not every writer, and read against the tree by
  * tests/sim/contract/writers-named.test.ts (T53):
- * WRITER of 'patch': `kind: 'patch'` in src/sim/enemies/skirmisher.ts, src/sim/enemies/landrule.ts.
+ * WRITER of 'patch': `kind: 'patch'` in src/sim/enemies/skirmisher.ts, src/sim/enemies/lands/la2.ts, src/sim/enemies/lands/la3.ts.
  * WRITER of 'fuse': `kind: 'fuse'` in src/sim/boss/bombardier.ts.
  * PICK (ENEMIES-bosses.md l.409 and the patches' cards name the looks and no list of them; R71 above leaves
  * "a danger word on it is not ruled here" for a hazard with an effect): both words stand in THIS list, at
@@ -1250,8 +1250,21 @@ export type HazardShape = AnyShape | HoledShape;
  * WRITER of 'sweep.against.head': none yet (`kind: 'sweep.against.head'`).
  * WRITER of 'cone.front': `kind: 'cone.front'` in src/sim/boss/lords/baron.ts, src/sim/boss/lords/sovereign.ts, src/sim/boss/lords/monarch.ts, src/sim/boss/lords/queen.ts.
  * WRITER of 'ring.front': `kind: 'ring.front'` in src/sim/boss/lords/monarch.ts.
+ * The Landing ring of a Dive and the Shockwave ring of way A (the lead's orders of Dec 9, 2026, 10:08 AM MT and, ct33, 2:55 PM MT; the marks' painter has built each for an item whose mark is the word):
+ *  - 'dive': the Landing ring of a Flier's Dive, whose tell is the plan's way A of a Landing ring, rotating ticks (game-plan/ENEMIES-behaviours.md l.50, "Flier Dive: Landing ring", "**A**: rotating ticks,
+ *    FX6-6"; l.441, the Dive's Tell: "Two bright ticks turn clockwise across a still outer edge"). It says the way of the tell and nothing of how the ring lands. Its maker writes it on the ring of a Dive,
+ *    and on each of the two rings of an Echo Dive (l.452, "Each has turning ticks around its own fixed rim"). A Landing ring of way B keeps the word it has (l.51). The word is a family of its own
+ *    (markFamilyOf of marks.ts), as 'fuse' is; its maker is startDive of src/sim/enemies/flier.ts.
+ *  - 'ticks': the Shockwave ring of a boss or a lord whose tell is the plan's way A, ticks (game-plan/ENEMIES-behaviours.md l.52, "Boss or lord Shockwave ring", "**A/B**: tick or radial fill"; game-plan/ENEMIES-bosses.md
+ *    l.280, the Quake Stomp's Tell: "Short ticks run outward along the band"). It says the way of the tell and nothing of how the band strikes. Its maker writes it on the band of a card whose Tell says way A, with
+ *    mark.shape the band as told (a fan with its hole and its way out, or a whole ring); a Shockwave ring of way B keeps the word it has, or none. A family of its own (markFamilyOf of marks.ts), as 'dive' is.
+ * PICK (the order names the word and no place in the list): right behind 'ring.front', the ring's kin together; 'chevrons' stays the list's last word, where tests of two owners read it. To undo: take the word out,
+ * and its maker's line with it.
+ * PICK (the order ct33 names the word and no place in the list): right behind 'dive', the ring's kin together; 'chevrons' stays the list's last word. To undo: take the word out, and its maker's line with it.
+ * WRITER of 'dive': `kind: 'dive'` in src/sim/enemies/flier.ts.
+ * WRITER of 'ticks': none yet (`kind: 'ticks'`).
  */
-export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'sweep.beam', 'sweep.head', 'sweep.against.head', 'cone.front', 'lane', 'ring', 'ring.front', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
+export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'sweep.beam', 'sweep.head', 'sweep.against.head', 'cone.front', 'lane', 'ring', 'ring.front', 'dive', 'ticks', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
 
 /**
@@ -1450,6 +1463,11 @@ export interface Hazard {
    * maker's, taken once for the whole cast (a hazard id of the cast serves). The rider keeps a group spent
    * until `groupUntil`, so a mark laid under the same number after the hit landed is spent from its first
    * tick; with no `groupUntil` a group is spent until no live hazard carries its number.
+   * A maker who lays a later `once` mark of the same cast (one that goes live after another of the cast
+   * may have landed) sets `groupUntil` past the step that mark goes live: the duty is the maker's. With
+   * none, such a mark still in its tell when the hit lands is spent with it only where it stands behind
+   * the landing hazard in state.hazards; before it, it lands a second hit when it goes live (found by the
+   * rider's builder, Dec 9, 2026; no maker is shown to lay a cast so).
    */
   group?: number;
   groupUntil?: Tick;
@@ -1823,7 +1841,7 @@ export interface Solid {
  *    of it. `passing` holds who still passes: enemy ids, and RIDER_PASSING for the knight. The field writes it.
  *  - `stopsShots`: true ends the weapons' straight floor-level shots and the enemies' shots at its near edge
  *    (l.564, the ridge); absent = it stops no shot. Area spells and airborne travel never read it.
- * At the raise the field moves the gems, coins, pickups and props under it to the nearest free place.
+ * At the raise the field moves the gems, coins, pickups, props and unopened chests under it to the nearest free place.
  */
 export interface Barrier extends Solid {
   class: 'barrier';
@@ -2154,13 +2172,13 @@ export interface BossFight {
    */
   enemyIds?: number[];
   /**
-   * The bodies of the fight that stand open in their own stagger, each by its Enemy id, in id order (the
-   * lead's yes of Dec 4, 2026, 1:29 AM MT; game-plan/boss-cards/LA6-ashen-citadel.md l.82, "earn a 1.5 s open
-   * punish window on the stunned warden"; l.240, "stuns the struck warden open", `warden.crossfire_open_s`;
-   * ENEMIES-bosses.md l.98, the twins' one bar). Written by the boss module while such a body stands open
-   * and taken away when none does: absent = none, never an empty list. `open` stays the loop's opening and
-   * the body of `enemyId`; this list is the bodies open BESIDE it, and a body may stand in it while `open`
-   * is false. The scene flags each body in it as it flags `enemyId` while `open` is true.
+   * The second bodies of the fight on which a hit takes an opening's bonus, each by its Enemy id, in id
+   * order: every body of the one bar but the first that stands open, WHICHEVER OPENED IT, its own stagger or
+   * the loop's opening with the first (the boss builder's pick, the lead's yes of Dec 9, 2026, 12:29 PM MT;
+   * game-plan/boss-cards/LA6-ashen-citadel.md l.81 and l.82 name the struck warden alone; l.240,
+   * `warden.crossfire_open_s`; ENEMIES-bosses.md l.98, the one bar). Written by the boss module (tellOpen)
+   * at the tick's end: absent = none, never an empty list. `open` stays the loop's opening and the body of
+   * `enemyId`, which is never in this list. The scene flags each body in it as it flags `enemyId` in `open`.
    */
   openIds?: number[];
   /**
