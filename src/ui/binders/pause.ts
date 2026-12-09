@@ -191,8 +191,8 @@ function bindPause(elements: LayoutElement[], state: State): void {
   bindBuildList(elements, state);
 }
 
-function bindPrompt(elements: LayoutElement[], state: State): void {
-  const amount = count(state.gold.collected);
+function bindPrompt(elements: LayoutElement[], state: State, ui: RunUi): void {
+  const amount = count((ui as RunUi & { endKeeps?: number }).endKeeps ?? state.gold.collected);
   for (const key of ['run.pause.leave_end_desc', 'run.pause.restart_desc', 'run.pause.restart_kept']) setVars(elements, key, { amount });
   // The manager's ruling O10: Save and leave shows, dim, and leads nowhere in Phase 1.
   for (const el of byKey(elements, 'run.pause.leave_save_btn')) el.off = true;
@@ -203,5 +203,5 @@ export const bind: Binder = (elements, { state, screen, file, ui }) => {
   // Under a prompt the Pause it was opened from still shows, dimmed: it holds the run's content too.
   bindPause(elements, state);
   bindStalled(elements, file, ui);
-  if (screen !== 'pause') bindPrompt(elements, state);
+  if (screen !== 'pause') bindPrompt(elements, state, ui);
 };

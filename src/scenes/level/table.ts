@@ -13,6 +13,8 @@ import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from '
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 // On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
 import { figurePale } from './row-figures';
+import type { LandBody } from './kinds';
+import { levelBodyLooks } from './level-looks';
 import { SHAPE_REACH, gateWidthL, hitFlashColour, shotLiftL, shotShadow } from './kinds';
 import { FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, rampOver, rampUnder } from './give-way';
 import type { GivePart, GiveWay } from './give-way';
@@ -1681,23 +1683,46 @@ function pairs(looks: readonly string[], forms: readonly string[]): [string, str
   return out;
 }
 
-/** Each body of a land in each form it can show (kinds.ts, landBodies), kept where `keep` says so. */
-function bodyCases(land: string | undefined, keep: (form: EnemyForm) => boolean): [string, string][] {
+/** The code of the land a word of the list names: a land's code as it is, a level's name ("LA1.3") less its number. */
+function landOfWord(at: string): string {
+  const dot = at.indexOf('.');
+  return dot < 0 ? at : at.slice(0, dot);
+}
+
+/**
+ * The bodies a word of the list asks, each with the forms it can show (kinds.ts, landBodies): with none,
+ * those of every land; with a level's name, the bodies the loader loads for that level (level-looks.ts,
+ * levelBodyLooks: the one source), of whatever land; with a land's code alone, the land whole, as the
+ * door loads it whole.
+ */
+function bodiesAt(at: string | undefined): readonly LandBody[] {
+  if (at === undefined) return landBodies();
+  const looks = levelBodyLooks(at);
+  return looks === null ? landBodies(landOfWord(at)) : landBodies().filter((body) => looks.has(body.id));
+}
+
+/** Each body the word asks in each form it can show (bodiesAt), kept where `keep` says so. */
+function bodyCases(at: string | undefined, keep: (form: EnemyForm) => boolean): [string, string][] {
   const out: [string, string][] = [];
-  for (const body of landBodies(land)) for (const form of body.forms) if (keep(form)) out.push([body.id, form]);
+  for (const body of bodiesAt(at)) for (const form of body.forms) if (keep(form)) out.push([body.id, form]);
   return out;
 }
 
 const everyForm = (): boolean => true;
 
 /**
- * Every look and form a kind's row can be asked to draw, as the model writes them: with a land's code, those
- * the land in hand can show (the lead's ruling of Dec 3, 2026, 9:02 AM MT: "an id leaves when every look of
- * its kind that the land in hand can show has a painter"); with none, those of every land. Each case is one
- * a painter can be named for, look by look: no kind is left to a painter of every look alone.
+ * Every look and form a kind's row can be asked to draw, as the model writes them: with a level's name
+ * ("LA1.3"), those the level in hand can show (the lead's ruling of Dec 9, 2026, 3:57 AM MT, (1), which
+ * changes his words of Dec 3, 2026, 9:02 AM MT: "an id leaves when every look of its kind that the LEVEL in
+ * hand can show has a painter"); with a land's code alone, those of the land whole; with none, those of
+ * every land. Each case is one a painter can be named for, look by look: no kind is left to a painter of
+ * every look alone.
  *
- * What a land narrows: the ground (its own floor), the bodies (its bestiary, each in the forms it can show)
- * and with them the health marks and the deaths, and the solids.
+ * What a level narrows: the bodies (those the loader loads for it, bodiesAt, each in the forms its kind can
+ * show) and with them the health marks, the wind-ups and the deaths. Held from the other side by
+ * tests/scenes/level/forms-held.test.ts: a pair a ride fields that the list of its level lacks is red.
+ * To undo: `landOfWord(at)` handed to landBodies in bodiesAt, and the land in hand in view.ts, standIns.
+ * What a land narrows, a level's as its own: the ground (its own floor) and the solids.
  * PICK (src/sim/field/solids.ts l.168, "the pillar's class is 'small'"; src/sim/contract/types.ts l.874): the
  * class `pillar` is drawn by this table and listed by no rule of today, so no land in hand can show it and
  * it is asked for only with no land. To undo: drop the filter of the row `solid` below.
@@ -1708,7 +1733,8 @@ const everyForm = (): boolean => true;
  * PICK (src/scenes/level/model.ts, hazard: a shot's form is its hazard's phase): a shot is asked for in both
  * phases, though one in flight is `live`; a painter named for every form of a look answers both.
  */
-export function casesOf(kind: ItemKind, land?: string): [string, string][] {
+export function casesOf(kind: ItemKind, at?: string): [string, string][] {
+  const land = at === undefined ? undefined : landOfWord(at);
   switch (kind) {
     case 'ground': return pairs(land === undefined ? GROUND_LOOKS : GROUND_LOOKS.filter((look) => look === land), ['']);
     case 'rider': return [['', RIDER_FORM.own]];
@@ -1722,15 +1748,15 @@ export function casesOf(kind: ItemKind, land?: string): [string, string][] {
     case 'coin': return pairs(COIN_LOOKS, ['']);
     case 'pickup': return pairs(PICKUP_LOOKS, ['']);
     case 'chest': return pairs([''], CHEST_SOURCES);
-    case 'enemy': return bodyCases(land, everyForm);
+    case 'enemy': return bodyCases(at, everyForm);
     case 'status': return pairs(STATUS_LOOKS, ['']);
-    case 'swing': return bodyCases(land, (form) => SWING_FORMS.includes(form));
-    case 'health': return bodyCases(land, (form) => FORMS_WITH_HEALTH.includes(form));
+    case 'swing': return bodyCases(at, (form) => SWING_FORMS.includes(form));
+    case 'health': return bodyCases(at, (form) => FORMS_WITH_HEALTH.includes(form));
     case 'shot': return pairs(DAMAGE_CLASSES.map((cls) => hazardLook(SHOT_SHAPE, cls)), PHASES);
     case 'shape': return shapeCases();
     case 'trace': return pairs(traceLooks(), ['']);
     case 'spark': return pairs(SPARK_LOOKS, ['']);
-    case 'burst': return bodyCases(land, everyForm);
+    case 'burst': return bodyCases(at, everyForm);
     case 'ring': return [...pairs(RING_LOOKS, ['']), ...pairs([RING_STONE_BOUNCE, RING_SHUFFLE_DUST, RING_HOOF_DUST], ['']), ...pairs([RING_GOING, RING_COMING], ELITE_FORMS)];
     case 'number': return [['', '']];
   }
@@ -1742,8 +1768,8 @@ const UNLISTED_SOLID: (typeof SOLID_CLASSES)[number] = 'pillar';
 const SHOT_SHAPE: HazardShape = 'capsule';
 
 /** True where every look and form of a kind's row has a painter of src/world/: the row lays no stand-in of its own. */
-export function wholeKindPainted(kind: ItemKind, land?: string): boolean {
-  for (const [look, form] of casesOf(kind, land)) if (!lookFor(kind, look, form)) return false;
+export function wholeKindPainted(kind: ItemKind, at?: string): boolean {
+  for (const [look, form] of casesOf(kind, at)) if (!lookFor(kind, look, form)) return false;
   return true;
 }
 
@@ -1775,15 +1801,16 @@ const FORM_STAND_IN = 'level.enemy.form';
 const GOING_STAND_IN = 'level.elite.going';
 
 /**
- * Every stand-in of the scene with the cases it can be laid for: with a land's code, in the land in hand;
- * with none, in any land. A stand-in no case of the land asks for has an empty list (another land's floor).
+ * Every stand-in of the scene with the cases it can be laid for: with a level's name, in the level in hand;
+ * with a land's code, in that land whole; with none, in any land (casesOf). A stand-in no case asks for has
+ * an empty list (another land's floor).
  */
-export function standInCases(land?: string): Map<string, StandInCase[]> {
+export function standInCases(at?: string): Map<string, StandInCase[]> {
   const out = new Map<string, StandInCase[]>();
   for (const kind of ITEM_KINDS) {
     const row = DRAW_TABLE[kind];
     for (const id of row.standIns) if (!out.has(id)) out.set(id, []);
-    for (const [look, form] of casesOf(kind, land)) {
+    for (const [look, form] of casesOf(kind, at)) {
       for (const id of standInsOf(kind, look, form) ?? row.standIns) out.get(id)!.push([kind, look, form]);
     }
   }
@@ -1791,12 +1818,12 @@ export function standInCases(land?: string): Map<string, StandInCase[]> {
 }
 
 /**
- * Why each stand-in is still on the list, an id a line: its cases of the land with no painter. An id that
- * has left is not in it.
+ * Why each stand-in is still on the list, an id a line: its cases of the level (or the land) with no
+ * painter. An id that has left is not in it.
  */
-export function standInsWhy(land?: string): Map<string, string[]> {
+export function standInsWhy(at?: string): Map<string, string[]> {
   const why = new Map<string, string[]>();
-  for (const [id, cases] of standInCases(land)) {
+  for (const [id, cases] of standInCases(at)) {
     const open = cases.filter(([kind, look, form]) => !lookFor(kind, look, form)).map(([kind, look, form]) => `${kind} ${look}/${form}`);
     if (open.length > 0) why.set(id, open);
   }
@@ -1804,10 +1831,11 @@ export function standInsWhy(land?: string): Map<string, string[]> {
 }
 
 /**
- * The ids of the stand-ins the scene can still lay, true to what is drawn in the land in hand (with no land:
- * in any land): an id leaves when every case it can be laid for has a painter (standInCases). An id with one
+ * The ids of the stand-ins the scene can still lay, true to what is drawn in the level in hand (with a
+ * land's code: in that land; with none: in any land): an id leaves when every case it can be laid for has a
+ * painter (standInCases). An id with one
  * case unpainted stays: nothing is taken off the list by a name alone.
  */
-export function standInIdsLeft(land?: string): Set<string> {
-  return new Set(standInsWhy(land).keys());
+export function standInIdsLeft(at?: string): Set<string> {
+  return new Set(standInsWhy(at).keys());
 }

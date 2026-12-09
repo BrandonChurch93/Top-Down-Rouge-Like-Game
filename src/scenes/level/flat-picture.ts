@@ -112,6 +112,18 @@ export function elementOf(pic: FlatPicture): BatchableSprite {
 }
 
 /**
+ * How many times the engine told the scene's pipe of a drawing context made or made again (row O1452). The
+ * engine tells its systems by its runner `contextChange` (GlContextSystem: once as it starts, once at every
+ * context that comes back), and with a context the card forgets every program. The view reads the count as
+ * it lays a picture and shows the ground cap's one pixel again where it grew (view.ts, warmCap). One count
+ * for the page: the game has one card.
+ */
+let contexts = 0;
+export function contextsTold(): number {
+  return contexts;
+}
+
+/**
  * The scene's pipe: the engine's sprite pipe (SpritePipe) and the word. A picture goes to the batcher the
  * engine's own sprites and shapes go to, by its own name.
  */
@@ -121,6 +133,14 @@ export class FlatPicturePipe implements RenderPipe<FlatPicture> {
 
   constructor(renderer: Renderer) {
     this.renderer = renderer;
+    // The engine's runner holds what has a function of its name (SystemRunner.add); a pipe is not put on it
+    // by the engine, so this one puts itself. A test's card with no runners is told of nothing.
+    (renderer.runners as Partial<Renderer['runners']> | undefined)?.contextChange?.add(this);
+  }
+
+  /** The engine's telling of a context made or made again (the runner `contextChange`). */
+  contextChange(): void {
+    contexts += 1;
   }
 
   addRenderable(pic: FlatPicture, instructionSet: InstructionSet): void {
@@ -143,6 +163,7 @@ export class FlatPicturePipe implements RenderPipe<FlatPicture> {
   }
 
   destroy(): void {
+    (this.renderer?.runners as Partial<Renderer['runners']> | undefined)?.contextChange?.remove(this);
     this.renderer = null;
   }
 
