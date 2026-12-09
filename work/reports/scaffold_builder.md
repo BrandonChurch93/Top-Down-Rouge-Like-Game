@@ -1,5 +1,33 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 3:43 PM MT, Dec 9: O1968, THE CITADEL'S SLAM THAT ENDS IN THE KEG LOB: 27bc4931 on agent/signs-b-b319 over main 988badfc; the kit builder took `well.lined`; my pick of O1110 written
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main 988badfc's, by `git diff --quiet`).
+
+### 1. O1968 (the mapper's row, OWED rev 219; my own word of Dec 7: taken up when a main holds J2's seam)
+
+- THE HEAD MEASURED: 27bc4931c44dfc7fef60e8152ea7110eeda00cce = aee6f02c (sb1, over main 988badfc) + two commits: 2f8e550f (red) and 27bc4931 (the cure). The commit after it holds this report alone. Main read by ls-remote at 3:42 PM MT: 988badfc.
+- WHAT IT DOES, in my two files only: src/sim/boss/bombardier-la6.ts, the one answer of `before` where the Hammer Warden's walk in has used its ticks and he still stands too far out for the plus: `{ plain: true }` where `{ skip: true }` stood, and the words above it. The role's seam (J2's, bombardier.ts `before`, on main since T58) then throws the Keg Lob in the Slam's place (ENEMIES-bosses.md l.144, l.145), as the role's own walk before a Powder Ring ends (O1807). No path of the roles' builder is touched.
+- RED FIRST, one clause, one test (2f8e550f): "a walk in that does not arrive ends in the Keg Lob": the first loop against a Hammer Warden held at the wall locks lob, roll, lob and the second lob, roll, ring. Red before the cure: 1 failed, 43 passed of 44 (the first loop locked lob, roll alone). With the cure 44 passed.
+- NO EXPECT MOVED: the titles of two tests of mine now say what follows the wait (the plain attack in the Slam's place); their expects stand as they were and pass.
+- ON 27bc4931, niced 15, one at a time, nothing beside (3:25:47 to 3:42:25 PM MT): `npx tsc --noEmit` exit 0; tests/sim/boss whole: 302 files (297 passed, 5 skipped), 5,044 tests: 4,994 passed, 0 failed, 40 skipped, 10 todo, exit 0, 755 s; the quick list (tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/app/store-seams.test.ts, tests/scenes/level/standins.test.ts, tests/tools, tests/doorways): 76 files passed, 1,249 tests: 1,246 passed, 3 expected fail, exit 0, 144 s.
+- NOT RUN: the whole `npm test`, `npm run replay`, the build, any play, the gate. STORED RIDES: no file of replays/ or judged/ is named for land 6 (6 files of replays/ and 15 of judged/ read by name, 0 with `la6`), and this signature is the Citadel's alone; so none can reach the line. STATED from the names, not played.
+
+### 2. sb1 closed on my side
+
+- The kit builder's word of 3:27 PM MT (STATED): `well.lined` at aee6f02c is "TAKEN TO BIND as it is, no change asked"; my picks (a) to (g) stand; no row of ASSETS.md from me ("the lead's pen"); he binds it in KIT 121 with the sha256 held by a test. The piece stays a working picture, not approved.
+
+### 3. O1110 (OWED rev 219: mine by rule 24, "his pick standing, and he builds on it and writes it in his record")
+
+- THE PICK, as I wrote it on Dec 4 and keep it: a page with one writer on a store whose plain name holds a record that is no account reads it as invalid, writes nothing over it, and the reset is the player's (H9). NOTHING IS BUILT FOR IT.
+- THE REASON: no shipped page meets it (every shipped page claims between pages), and no tool opens such a store (MEASURED by search on Dec 4, agent/signs-b 1d904b13; not searched anew today). To write over a record the page cannot read would lose a player's save on a guess; to leave it and say so loses nothing.
+- LEFT UNKNOWN, and not measurable on this machine: a browser profile that gave the locks and the channel at one launch and gives none at a later one. If a tool or a page ever keeps a profile between runs, the row opens again.
+
+### 4. Said to others today
+
+- The capture builder (3:22 PM MT): I know no reason against `--disable-accelerated-2d-canvas` beside SOFTWARE_ARGS of tools/browser.mjs alone; three things I know, none a no (stored sha of stills may move once since the game's words are a 2D canvas; tests/app/hidden-page-check.mjs holds its own copy of the launch words; the first whole gate after it is its first measure across the phases).
+- STILL OWED BY ME: warlord-la8.ts back after J2's child; O1360 waits on the lead's word; no gate before the lead names a head. Free disk 4,116 MB.
+
 ## 3:21 PM MT, Dec 9: sb1, THE LINED WELL OF SETTINGS AS A KIT PIECE: `well.lined`, f7488ac8 on agent/signs-b-b319 over main 988badfc; a working picture, NOT APPROVED; and what was left of Dec 7
 
 Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main 988badfc's, by `git diff --quiet`).
