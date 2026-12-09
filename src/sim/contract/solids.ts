@@ -248,12 +248,12 @@ export function solidGap(shape: SolidShape, x: number, y: number, r = 0): number
  * is once clear of it"): true where a circle of radius `r` at (x, y) lies IN the solid: over it by more
  * than the rounding of the sums that put a body on an edge (the machine's own step of a number, on the
  * size of the places summed). A body that rests on the edge to the last digit does not lie in it.
- * THE MEASURE IS THE FIELD'S (src/sim/field/barriers.ts, `within`, with its fault and its pick: a knight
- * held against the round end of a row rested on its edge but for the last digit, was noted as passing a
- * second row raised there and rode through its tip); it stands here so that the contract's stub field
- * notes who passes by the same measure and no helper of a test keeps a looser copy of it (THE READ, F2;
- * tests/sim/integration/stub-beside-real.test.ts holds the stub beside the real field). The field keeps
- * its own lines until its builder reads this one.
+ * THE MEASURE WAS THE FIELD'S FIRST (src/sim/field/barriers.ts, `within`, with its fault and its pick: a
+ * knight held against the round end of a row rested on its edge but for the last digit, was noted as
+ * passing a second row raised there and rode through its tip); it stands here so that the contract's stub
+ * field notes who passes by the same measure and no helper of a test keeps a looser copy of it (THE READ,
+ * F2; tests/sim/integration/stub-beside-real.test.ts holds the stub beside the real field). The field's
+ * `within` reads this one and keeps no copy of the sum (tests/sim/field/barrier-one-measure.test.ts).
  */
 export function liesInSolid(shape: SolidShape, x: number, y: number, r = 0): boolean {
   const size = Math.abs(x) + Math.abs(y) + shape.r + r;

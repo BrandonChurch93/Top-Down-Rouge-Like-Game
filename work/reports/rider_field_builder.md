@@ -1,3 +1,137 @@
+## Dec 8, 2026, 10:33 PM MT: WHO LIES IN A BARRIER, ONE COPY OF THE SUM: THE FIELD READS THE CONTRACT'S liesInSolid (the lead's yes of 10:23 PM), ONE SHA OVER 19795882
+
+Branch `agent/rider-field-one-measure`, made from my hand-in 197958823034e60137bedce1122c187f5d324b28 (a chest
+under a raise; main 8c47a60e under it), as the lead said: "over THIS sha, a guard first, ONE sha, barriers.ts
+and its test alone". MANIFEST not moved (the paths that differ from 19795882: src/sim/field/barriers.ts,
+tests/sim/field/barrier-one-measure.test.ts, this report; MEASURED `git diff --name-status`). Never rebased,
+never forced. No ride stored. No file outside my folders. Free disk 2959 MB (MEASURED `df -m`, 10:33 PM;
+under 4 GB, over 1,500 MB).
+
+THE COMMITS over 19795882
+1. THE GUARD FIRST (red): tests/sim/field/barrier-one-measure.test.ts, three clauses. MEASURED before the
+   cure: 2 failed, 1 passed.
+   (1) the guard, on the file's own text without its comments: barriers.ts takes liesInSolid from the
+       contract's index and calls it (red before);
+   (2) the guard: its code holds no copy of the sum, the machine's own step of a number (EPSILON) stands
+       nowhere in it (red before);
+   (3) the one measure at work on the real field: bodies laid beside a row from clear of it to deep in it
+       and round its round end's rim (a half turn in ten thousand parts, some under nought by a last digit and
+       yet not in it); a raise with passUntilClear notes as passing those the contract's liesInSolid says lie
+       in it and no other, the knight on a rim place and the knight deep in it too; step 15 keeps them by the
+       same measure. Green before the cure and after it, and meant so: the sum is the same, the copy goes.
+2. 21df9c08ca64518c1de1b3c988a71e235382f045, THE CURE: src/sim/field/barriers.ts, `within` is one line,
+   `return liesInSolid(b.shape, x, y, radius);`, with liesInSolid taken beside solidGap from
+   '../contract/index'. Its fault, its PICK and its undoing stay in its comment, with four lines that say
+   where the sum stands now. No other line of barriers.ts moves.
+3. this entry.
+
+THE TESTS BITE (MEASURED): the cure taken out is clauses (1) and (2) red (the red commit); a `within` that
+also takes who is under it by the bare gap (the fault of Dec 5 again) is clause (3) red; put back, the file
+compared equal.
+STATED by reading the two side by side on main 8c47a60e: liesInSolid (src/sim/contract/solids.ts l.258) is
+size = |x| + |y| + shape.r + r and solidGap < -(EPSILON (1 + size)(1 + size)), the lines `within` had, letter
+for letter but for the names. So no body's pass moves and no ride moves. STATED; the measures below hold it
+for the rider's and the field's own rides, the stored rides were NOT played.
+NOT TOUCHED, and said so that it is not taken as done: tests/sim/field/barrier-edge.test.ts keeps a helper
+`rounding` of its own with the same sum (it measures the bed's places, clause (1) there). MY PICK: it
+stays, since it is the test's own figure of how near the rim a place is, not a measure of who passes; if the
+lead or the contract builder wants it to read liesInSolid, it is a line of mine to move.
+
+MEASURED, alone on exactly 21df9c08ca64518c1de1b3c988a71e235382f045, the last sha that moves a file of src or
+tests (beside the run only readings of its log and of the clock), `/tmp/o-box/g4.sh`, 10:19:54 to 10:33:20 PM:
+`npx tsc --noEmit` exit 0; `npx vitest run tests/sim/rider tests/sim/field`: 104 files passed, 2104 passed,
+1 expected fail (tests/sim/rider/way-out-door.test.ts l.143), 0 failed, 0 skipped; `npx vitest run
+tests/sim/chests tests/sim/integration/stub-beside-real.test.ts tests/sim/contract`: 118 files passed, 1005
+passed, 0 failed, 0 skipped; `npm run build` exit 0.
+NOT RUN: npm test whole; the stored rides; tests/sim whole (the boss, the enemies and the lords raise
+barriers on the real field: their folders were not run); bots and every table; the play proof; nothing on
+the hand-in sha itself, which is 21df9c08 with this report alone over it.
+UNKNOWN: nothing I know of beyond the NOT RUN.
+LANDS WITH: 19795882 (it is under it). FILES OUTSIDE MY FOLDERS: none. PICKS: none new.
+
+## Dec 8, 2026, 10:16 PM MT: A CHEST NOT YET OPENED UNDER A RAISED BARRIER IS MOVED CLEAR (the lead's ruling and order of 9:43 PM), ONE SHA OVER MAIN 8c47a60e
+
+Branch `agent/rider-field-chest-under-raise`, made from main 8c47a60e7bf0c8662b0ecb8d8a61f4b473061a6d (T60; my
+a953535b is an ancestor of it, MEASURED `git merge-base --is-ancestor`). MANIFEST not moved (the paths that
+differ from main are src/sim/field/barriers.ts, tests/sim/field/chest-under-raise.test.ts and this report,
+MEASURED `git diff --name-only`). Never rebased, never forced. No ride stored. No file outside my folders.
+Free disk: 3010 MB before the fetch of main (9:43 PM), 2977 after it, 2959 after the measures (10:16 PM;
+MEASURED `df -m`; under 4 GB, over 1,500 MB).
+
+THE COMMITS
+1. a2867cc596de7ebb645e1c567e5a75330c3e9dcf, THE RED FIRST: tests/sim/field/chest-under-raise.test.ts, five
+   clauses. MEASURED on main's code: 3 failed, 2 passed. Red: (1), (4), (5). Green before the cure, and
+   meant so: (2) and (3) hold the bounds of the cure (what is NOT moved).
+2. 635cc5579675d3a2c9406ea80660eb3c912d878b, THE CURE: src/sim/field/barriers.ts, raiseBarrier, ONE line
+   beside the pickups' (l.101): `for (const c of f.chests) if (!c.opened && under(barrier, c.pos.x, c.pos.y,
+   CHEST_RADIUS)) c.pos = freePlace(state, ctx, c.pos, CHEST_RADIUS);`, the name CHEST_RADIUS with its pick,
+   and the words over raiseBarrier. Nothing else of barriers.ts.
+3. 440ea0b03208abcc0bc943a8cbba4afadf388b82, A COMMENT ALONE: the reason of the pick said true (my first
+   wording said no module of src/sim reads another's file; the cards and the chests do). No line of code
+   moves (MEASURED `git diff 635cc557 440ea0b0 --stat`: barriers.ts, 3 lines in, 2 out, all comment). After
+   it the pick stands at l.56 to l.67 and the one line at l.102.
+4. this entry.
+
+THE CLAUSES (one clause, one test; no expected number typed: sizes are settings, every place asked for is the
+field's own freePlace of where the chest lay, the radius is the chests' own CHEST_PLACE_RADIUS)
+(1) a chest not yet opened under the raise (on the ridge's middle, off its middle, near its round end) is moved
+    clear of it, to freePlace(where it lay, CHEST_PLACE_RADIUS) with the new barrier counted; the list, its
+    order and what each chest holds are as they were;
+(2) a chest already opened under the raise is not moved;
+(3) a chest beside the barrier, clear of it, is not moved, opened or not;
+(4) the fault as a player met it: where the chest lay, the knight's nearest free stand is farther than his
+    touch (the premise); after the raise the knight on his nearest free stand by the chest is within
+    pickup_collect_radius_L of it, and one step of the field's own collect notes the touch (touchedChests);
+(5) a chest touched and not yet opened is moved as any chest not yet opened and stays noted.
+THE TESTS BITE (MEASURED, three mutants of the one line, each put back; the file as committed compared equal):
+opened chests moved too: (2) red; a radius other than the chests' own: (1) and (5) red; every chest moved,
+under or not: (1), (3), (5) red.
+
+THE PICK, ONE NEW (src/sim/field/barriers.ts l.59, marked there): HOW THE FIELD READS THE CHESTS' RADIUS.
+The field holds it under a name of its own, CHEST_RADIUS (0: a point, as the chests' own lay and as the
+ring's wall moves a chest, src/sim/field/index.ts l.596). It does not read src/sim/chests/index.ts: the field
+reads no other module's file today (MEASURED by rg over src/sim: the boss, the director, the enemies, the
+field, the loop, the rider and the weapons read none; the cards and the chests read the weapons' and the
+cards', 5 lines each), the chests' index would bring the cards' and the weapons' into the field for one
+figure, and the contract holds no word for it. The two copies are held together by
+the test, which asks every moved place of the chests' CHEST_PLACE_RADIUS: a change of theirs is red in my
+folder until the field follows. To undo: read the chests' name there, or a word of the contract. Plan lines:
+game-plan/BALANCE-feel.md l.193 (chests among the direct floor pickups; no body given to a chest).
+STATED, a thing the ruling does not say and I did not change: a chest is "under" by the measure the pickups
+have (its point over the solid, gap under nought); a chest that lies beside the barrier nearer than the
+field's pad (way_out_clear_L halved) stays, as a pickup there stays. No clause pins that band.
+
+MEASURED, alone on exactly 440ea0b03208abcc0bc943a8cbba4afadf388b82, the last sha that moves a file of src
+(beside the run only readings of its log and of the clock; this report lay written and not committed)
+- `/tmp/o-box/g4.sh`, 10:02:49 to 10:16:33 PM: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/rider
+  tests/sim/field`: 103 files passed, 2101 passed, 1 expected fail (tests/sim/rider/way-out-door.test.ts
+  l.143), 0 failed, 0 skipped; `npx vitest run tests/sim/chests
+  tests/sim/integration/stub-beside-real.test.ts tests/sim/contract`: 118 files passed, 1005 passed, 0 failed,
+  0 skipped; `npm run build` exit 0.
+- The same script without the build on 635cc557 (the cure before its comment was mended), 9:47:43 to
+  10:01:04 PM: the same counts, tsc exit 0; `npm run build` there 10:01:10 to 10:01:50 PM: exit 0.
+NOT RUN (not asked): npm test whole; the stored rides (tests/capture/players-ride.test.ts); tests/sim whole;
+bots and every table; the play proof; no film, no still. NOT RUN on the hand-in sha itself, which is 440ea0b0
+with this report alone over it.
+UNKNOWN: whether a stored ride moves. STATED by reading: a ride moves only where a chest not yet opened lay
+under a barrier at its raise; the contract builder's 8 rides (STATED by the lead) had 90 raises, 21 beside a
+chest unopened, none over one.
+
+LANDS WITH: the contract builder's word in src/sim/contract/modules.ts l.492 to l.494 and his one test, over
+this sha (the lead's order). FILES OUTSIDE MY FOLDERS: none. The stub field is not touched: it moves nothing
+under a new barrier, as its README says.
+
+WHERE liesInSolid STANDS (the lead's yes of 12:15 PM): NOT BEGUN. I waited for the main to be named; main
+8c47a60e is that main now. MY PICK: the next sha, made over this one (both are barriers.ts, so no clash),
+a guard first: barriers.ts holds no copy of the sum and its two callers read the contract's liesInSolid.
+
+ADDENDUM 051, the line asked (which clause of mine holds its rule 2, a side told that stands rules after the
+let-go as before): tests/sim/rider/let-go.test.ts l.182, clause (f) "a side told still rules his side, and
+the way kept is the ride's" (rider.faceTold set before a short turn and standing through the rest: on every
+step after the let-go his facing is the side told, for a telling to either side, and the way kept is the
+ride's). Beside it (j) l.254 (a let-go that flipped no side leaves the side a telling left him) and (o) l.395
+(a telling taken away inside his last steps). MEASURED green in the run above (tests/sim/rider whole).
+
 ## Dec 8, 2026, 12:08 PM MT: THE KNIGHT'S MOST FOLLOWS THE BUILD AT THE PICK (the lead's order of 10:28 AM and its three lines of 10:30 AM), ONE SHA OVER MAIN c367cc51
 
 Branch `agent/rider-field-most-at-pick`, made from main c367cc5158ffb162fb0c11c1d3a884822a9460e4 (T59; my

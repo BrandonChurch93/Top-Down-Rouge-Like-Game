@@ -15,6 +15,7 @@ import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { STANDS_AT, SceneModel, shareOf } from '../../../src/scenes/level/model';
 import { COLOUR, healthBarTop } from '../../../src/scenes/level/standin-style';
 import { layItem, rowOf } from '../../../src/scenes/level/table';
+import { hudSafe } from '../../../src/ui/edge-marker';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 
@@ -32,6 +33,16 @@ const INTO: Record<Edge, { dx: number; dy: number }> = { left: { dx: 1, dy: 0 },
 
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 const clamp = (v: number, lo: number, hi: number): number => Math.min(Math.max(v, lo), hi);
+
+/**
+ * How far inside the edge of the view he comes through the plan's border lies (game-plan/BALANCE-feel.md
+ * l.405; the lead's ruling of Dec 9, 2026, 4:55 AM MT: along his way the second place lies on that border):
+ * the other markers' own read (src/ui/edge-marker.ts, hudSafe), no inset typed.
+ */
+function borderIn(view: State['view'], edge: Edge): number {
+  const s = hudSafe(view);
+  return edge === 'left' ? s.left - (view.x - view.w / 2) : edge === 'right' ? view.x + view.w / 2 - s.right : edge === 'up' ? s.top - (view.y - view.h / 2) : view.y + view.h / 2 - s.bottom;
+}
 
 /** How far outside an edge the rules bring an elite on: the spawn margin and his radius (src/sim/director/index.ts). */
 const outBy = (e: Enemy): number => settingNumber('spawn_ring_margin_L') + e.radius;
@@ -111,10 +122,11 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
           expect([cue!.id, cue!.form, cue!.x, cue!.y, cue!.size, cue!.flags, cue!.t]).toEqual([e.id, form, e.pos.x, e.pos.y, e.radius, 0, 0]);
           expect(Math.cos(cue!.angle)).toBeCloseTo(INTO[edge].dx, 12);
           expect(Math.sin(cue!.angle)).toBeCloseTo(INTO[edge].dy, 12);
-          // His place held to the view: on the edge he comes through, at his own place along it.
+          // His place held to the plan's border: inside the edge he comes through, at his own place along it.
           const v = state.view;
-          expect([cue!.x2, cue!.y2]).toEqual([clamp(e.pos.x, v.x - v.w / 2, v.x + v.w / 2), clamp(e.pos.y, v.y - v.h / 2, v.y + v.h / 2)]);
-          expect(Math.hypot(cue!.x2 - cue!.x, cue!.y2 - cue!.y)).toBeCloseTo(outBy(e), 9);
+          const safe = hudSafe(v);
+          expect([cue!.x2, cue!.y2]).toEqual([clamp(e.pos.x, safe.left, safe.right), clamp(e.pos.y, safe.top, safe.bottom)]);
+          expect(Math.hypot(cue!.x2 - cue!.x, cue!.y2 - cue!.y)).toBeCloseTo(outBy(e) + borderIn(v, edge), 9);
           // Among the scene's own marks: over every body, mark of health, the knight, shot and weapon's shape.
           const list = model.list(state, 0);
           const at = list.findIndex((o) => o.kind === 'ring' && o.look === RING_COMING);
@@ -169,7 +181,8 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
           const y = lerp(e.prev.y, e.pos.y, alpha);
           expect([c.x, c.y]).toEqual([x, y]);
           expect(c.t).toBeCloseTo(spent, 12);
-          expect([c.x2, c.y2]).toEqual([clamp(x, v.x - v.w / 2, v.x + v.w / 2), clamp(y, v.y - v.h / 2, v.y + v.h / 2)]);
+          const safe = hudSafe(v);
+          expect([c.x2, c.y2]).toEqual([clamp(x, safe.left, safe.right), clamp(y, safe.top, safe.bottom)]);
           expect(Math.cos(c.angle)).toBeCloseTo(INTO[edge].dx, 12);
           expect(Math.sin(c.angle)).toBeCloseTo(INTO[edge].dy, 12);
           if (c.x2 !== c.x || c.y2 !== c.y) outside++;
@@ -403,10 +416,11 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
       const drawn = at === STANDS_AT ? e!.pos : e!.prev;
       expect([c.x, c.y]).toEqual([drawn.x, drawn.y]);
       expect(c.t).toBeCloseTo(spent, 12);
-      // Held to the view of THIS picture (the model's camera at the picture's own moment: a field that starts
-      // closer drifts between two ticks), under the top strip the rules hold.
+      // Held to the plan's border in the view of THIS picture (the model's camera at the picture's own moment:
+      // a field that starts closer drifts between two ticks), under the top strip the rules hold.
       const cam = model.camera;
-      expect([c.x2, c.y2]).toEqual([clamp(c.x, cam.x - cam.w / 2, cam.x + cam.w / 2), clamp(c.y, cam.y - cam.h / 2 + v.base.hudTop * v.zoom, cam.y + cam.h / 2)]);
+      const safe = hudSafe({ ...v, x: cam.x, y: cam.y, w: cam.w, h: cam.h });
+      expect([c.x2, c.y2]).toEqual([clamp(c.x, safe.left, safe.right), clamp(c.y, safe.top, safe.bottom)]);
       // The way he comes is into the view, along one of its two axes.
       expect(Math.abs(Math.cos(c.angle)) + Math.abs(Math.sin(c.angle))).toBeCloseTo(1, 12);
       // The stand-in's points lie inside the view at every tick of the cue.
@@ -493,35 +507,37 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
           const state = demoScene(aspectOf(n)).state;
           const e = eliteOf(state, form);
           const base = state.view.base;
-          // RED CONTROL: with no strip the cue of one that comes from above lies on the view's own top edge.
+          // RED CONTROL: with no strip the cue of one that comes from above lies on the plan's border under the view's own top edge.
           putOut(state, e, 'up');
           let model = new SceneModel();
           model.tick(state, []);
           expect(base.hudTop).toBe(0);
-          expect(cues(model, state)[0]!.y2).toBe(state.view.y - state.view.h / 2);
+          expect(cues(model, state)[0]!.y2).toBe(hudSafe(state.view).top);
+          const bare = borderIn(state.view, 'up');
           // The window at 1.00x with a strip, and a zoom that stands: w and h as the loop writes them.
           base.hudTop = base.h * STRIP_SHARE;
           state.view.zoom = zoom;
           state.view.w = base.w * zoom;
           state.view.h = base.h * zoom;
           const v = state.view;
-          const under = v.y - v.h / 2 + base.hudTop * zoom;
           for (const edge of EDGES) {
             putOut(state, e, edge);
             model = new SceneModel();
             model.tick(state, []);
             const [cue] = cues(model, state);
             expect([cue!.x, cue!.y]).toEqual([e.pos.x, e.pos.y]);
-            expect([cue!.x2, cue!.y2], `${n} ${form} ${edge} x${zoom}`).toEqual([clamp(e.pos.x, v.x - v.w / 2, v.x + v.w / 2), clamp(e.pos.y, under, v.y + v.h / 2)]);
-            // From above: under the strip, a strip's height in L of the view shown below the view's top.
-            if (edge === 'up') expect(cue!.y2 - (v.y - v.h / 2)).toBeCloseTo(base.hudTop * zoom, 12);
+            const safe = hudSafe(v);
+            expect([cue!.x2, cue!.y2], `${n} ${form} ${edge} x${zoom}`).toEqual([clamp(e.pos.x, safe.left, safe.right), clamp(e.pos.y, safe.top, safe.bottom)]);
+            // From above: under the strip, a strip's height in L of the view shown below the view's top, and
+            // under its foot by what the border lies under a top with no strip.
+            if (edge === 'up') expect(cue!.y2 - (v.y - v.h / 2)).toBeCloseTo(base.hudTop * zoom + bare, 12);
             // The top of his health mark, over his place: the stand-in's where no painter stands, and over the
             // middle of the mark the list holds for him.
             expect(FORMS_WITH_HEALTH).toContain(form);
             expect(cue!.size2).toBe(healthBarTop(form === 'namedElite', e.radius));
           }
-          // Inside the view and behind the strip: held under it; inside and clear of it: his own place.
-          for (const [dy, y2] of [[base.hudTop * zoom / 2, under], [base.hudTop * zoom * 2, v.y - v.h / 2 + base.hudTop * zoom * 2]] as const) {
+          // Inside the view and behind the strip: held under it, on the border; inside and clear of both: his own place.
+          for (const [dy, y2] of [[base.hudTop * zoom / 2, hudSafe(v).top], [base.hudTop * zoom * 2, v.y - v.h / 2 + base.hudTop * zoom * 2]] as const) {
             putOut(state, e, 'up');
             e.pos = { x: v.x, y: v.y - v.h / 2 + dy };
             e.prev = { ...e.pos };

@@ -1515,3 +1515,81 @@ export const TEETH = {
   baseOf: 0.5,
   riseOf: 0.5,
 } as const;
+
+// THE LANDING RING OF A FLIER'S DIVE: ONE BREAK AND A TURNING PAIR (dive.ts; paint.ts, diveOf).
+// THE PLAN: game-plan/ENEMIES-behaviours.md l.50 ("Ticks make one turn from a fixed rim notch and return to
+// it as the dive starts"), l.441 ("Landing ring FX6-6, 0.95 s. Two bright ticks turn clockwise across a still
+// outer edge while the flier's shadow drifts toward the centre"), l.443 ("0.28 s total, first 0.18 s is
+// harmless downward movement"), l.452 (the Echo Dive: "1.12 s, then if legal a new 1.00 s Landing ring ...
+// Each has turning ticks around its own fixed rim"); game-plan/GAME-PLAN-settings.md l.136 ("A glyph's own
+// size ... and every line weight are not scaled"), l.137 ("Every pale line is `Bright interior motion` at
+// full strength, with the dark surround ... All of it lies inside the two edge lines"), l.103 (Reduce Motion).
+// THE LEAD'S RULINGS of Dec 9, 2026, 8:42 AM MT, on the second A1 sheet: "FORM 2, one break and two
+// arrowheads ... ONE break, not the four turning breaks of FX6-6 ... THE CLOSE PAIR stands, not two opposite
+// marks"; "The arrowheads ride INSIDE the rim, pointing the turn, at the size you laid (0.29 L long, 0.24 L
+// across)"; "one whole turn clockwise at an even speed, home (the middle of the pair under the middle of the
+// break) at the first and at the last step of the tell"; "THE BREAK AT 6 OCLOCK, the foot of the ring, not at
+// 12: bodies are drawn upward from their ground point, so a rider at the middle of the ring hides 12 and never
+// 6"; "THE SPEED STAYS: one turn in the 0.95 s of the tell (l.441)"; "THE SHADOW IS THE BODYS, NO PIECE OF THE
+// MARK ... You paint no shadow"; "the turning pair in; the growing head of today out of a Fliers Dive, as
+// ruled at 5:57 AM"; "The form holds for every Fliers Dive without a new sheet".
+// RULED: `headLongL`, `headAcrossL` (an arrowhead: so long from its base to its tip, so broad across its
+//   base); `breakAtDeg` (the middle of the break: 90, the foot of the ring, the angle growing clockwise from
+//   3 o'clock with y down); one break; one turn clockwise; inside the rim; no shadow.
+// PICK 77 (mine until ruled; NOTHING IS WIRED: no builder writes the word, and it is no word of the
+//   contract's list, src/sim/contract/types.ts, DANGER_MARK_KINDS; as DROP's word above):
+//   `word`: the word of an item's `mark` that asks the form in the TELL of a whole round mark: the break and
+//     the pair in place of the disk's growing head and its glow; the wash stays. In the strike, on a ring
+//     with a hole, on every other shape and on a ring too small for the pair (`mostTurn`): what the mark
+//     wears without the word.
+//   `breakDeg` at `breakAtL`: the break's length ALONG THE PAINTED OUTLINE, the fixture's notch (research/
+//     round6/tools/mark_paint.py, FX6-6: 22 degrees at 1.11 L): 0.43 L on a ring of every radius, as the
+//     sheet laid it (17.8 degrees of the 0.90 L Dive's outline).
+//   THE BREAK'S ENDS: the rim's two lines are cut along the ring's own radius, and each end is closed in the
+//     dark over the dark line's own breadth of the rim (dive.ts, rimCaps), as the sheet's hand closed them:
+//     laid over both lines, last.
+//   `pairStepL`: from the middle of one arrowhead to the middle of the other along the circle they ride:
+//     the sheet's 17 degrees (the fixture's gap of its ticks) on the rim's middle line of the 0.90 L Dive
+//     (0.394 L there), kept as a LENGTH (l.136), so the pair looks the same on a ring of every radius, and
+//     inside the rim as it looked on it. (17 degrees on the nearer circle inside the rim are 0.33 L, and the
+//     two surrounds would lie one on the other.)
+//   THE SURROUND is round: every place nearer an arrowhead than `front_surround_L` (the sheet's hand grew it
+//     so), not the sharp offset of a lane's tooth: a sharp one stands 0.08 L before the tip.
+//   WHERE THE PAIR RIDES: as far out as leaves its surround inside the pale edge's inner side (l.137).
+//   THE TURN'S TIME: with the rules' two ticks of the mark, the pair is home `descent` of `card` (the data's
+//     word of l.443's "first 0.18 s is harmless downward movement", the same in both of the Flier's cards)
+//     before the mark goes live, "as the dive starts" (l.50), and stands home through the descent; the turn
+//     is one whole turn over the tell before it, whatever the tell's length (0.95 s; the Echo Dive's 1.12 s
+//     and 1.00 s). With no clock, or where the data names no descent: one turn over the tell's own share.
+//   REDUCE MOTION (l.103): the pair stands at the chevrons' three steps of the TURN (chevronStep) and home
+//     once the turn is whole.
+//   `mostTurn`: a ring wears the form only where the break, and the pair with its surrounds, each take no
+//     more than this share of a whole turn of their circles.
+// To undo: this block, dive.ts, and the lines of paint.ts that name `dive`.
+export const DIVE = {
+  word: 'dive',
+  headLongL: 0.29,
+  headAcrossL: 0.24,
+  breakDeg: 22,
+  breakAtL: 1.11,
+  breakL: ((22 * Math.PI) / 180) * 1.11,
+  breakAtDeg: 90,
+  pairStepL: 0.39,
+  mostTurn: 0.25,
+  card: 'Dive, Flier',
+  descent: 'descent_s',
+} as const;
+let diveDescent: number | undefined;
+/** The harmless descent of a Flier's Dive in the rules' ticks (the role's rounding of the card's seconds); 0 where the data names none (never a throw). */
+export function diveDescentTicks(): number {
+  if (diveDescent !== undefined) return diveDescent;
+  try {
+    const cards = views.behaviourAttacks.cards as Record<string, { numbers?: Record<string, number | undefined> } | undefined>;
+    const s = cards[DIVE.card]?.numbers?.[DIVE.descent];
+    const ticks = typeof s === 'number' ? Math.round(s * settingNumber('sim_step_hz')) : 0;
+    diveDescent = ticks > 0 ? ticks : 0;
+  } catch {
+    diveDescent = 0;
+  }
+  return diveDescent;
+}
