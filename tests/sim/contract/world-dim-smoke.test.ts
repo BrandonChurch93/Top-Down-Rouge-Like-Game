@@ -8,9 +8,9 @@
 // stands before it; that the cap it gives every other listed ground look is a setting of the data; that the
 // name it gives the Censer's cap is named by an addendum of the kit; that the word is still `true` alone
 // (held by tsc).
-// NOT HELD HERE, while the data builder's sha of addendum 049 is not under this file: that the Censer's cap is a
-// setting of the data, and that kit/addenda/049 is a file of the kit. Each is one line here once that main
-// is under this file.
+// AND, since the data builder's sha of addendum 049 is under this file (the lead's word of Dec 8, 2026,
+// 1:29 PM MT: "one line each after the round lands"): that the Censer's cap is a setting of the data (tsc
+// asks that its name is one), and that kit/addenda/049 is one file of the kit, which names that setting.
 // What the scene shows (it reads the word off the answer of `lookFor` and holds the smoke to the one cap or
 // the other) is held by the scene's own tests on its own head. No number of the game is typed.
 import fs from 'node:fs';
@@ -26,11 +26,12 @@ readLimit();
 const ROOT = path.resolve(__dirname, '../../..');
 /** indexOf's word for a thing not found. */
 const NOT_FOUND = -1;
-/** A count of the test, no number of the game. */
+/** Counts of the test, no number of the game. */
 const NONE = 0;
+const ONE = 1;
 
-/** The name the sentence gives the cap of the Censer's smoke outside a mark, as the addenda write it. */
-const OUTSIDE = 'censer_smoke_alpha_max_outside_mark';
+/** The name the sentence gives the cap of the Censer's smoke outside a mark, as the addenda write it: a setting of the data (tsc asks that it is one). */
+const OUTSIDE: SettingName = 'censer_smoke_alpha_max_outside_mark';
 /** The cap the sentence gives every other listed ground look: a setting of the plan (tsc asks that it is one). */
 const GROUND: SettingName = 'weapon_ground_alpha_max';
 /** The addendum the sentence names, as the contract writes it, and the folder of the kit's addenda. */
@@ -83,6 +84,16 @@ describe('WorldPainter.dimInMark, the Censer\'s smoke outside a mark', () => {
     const naming = fs.readdirSync(path.join(ROOT, ADDENDA))
       .filter((name) => fs.readFileSync(path.join(ROOT, ADDENDA, name), 'utf8').includes(`\`${OUTSIDE}\``));
     expect(naming.length, `the addenda of ${ADDENDA} that name ${OUTSIDE}`).toBeGreaterThan(NONE);
+  });
+
+  it('the Censer\'s cap outside a mark is a setting of the data, a number', () => {
+    expect(Number.isFinite(settingNumber(OUTSIDE))).toBe(true);
+  });
+
+  it('the addendum the sentence names is one file of the kit, and it names the setting', () => {
+    const files = fs.readdirSync(path.join(ROOT, ADDENDA)).filter((name) => name.startsWith(`${path.basename(ADDENDUM)}-`));
+    expect(files.length, `the files of ${ADDENDA} that open with ${path.basename(ADDENDUM)}`).toBe(ONE);
+    expect(fs.readFileSync(path.join(ROOT, ADDENDA, files[NONE]!), 'utf8')).toContain(`\`${OUTSIDE}\``);
   });
 
   it('the word is still true alone, or absent (held by tsc)', () => {

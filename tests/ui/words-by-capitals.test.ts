@@ -187,6 +187,23 @@ describe('a word that shares its thing with a picture stands in the middle of th
     expect(middle(name.rect)).toBe((over.y + over.height + face.foot) / 2);
   }, LIMIT_MS);
 
+  // MEASURED on the built page of a1e435a4, Dec 8, 2026, 2:29 PM MT (upright phone, Text 150, Settings, Controls): the label "Touch stick placement" on two lines over its
+  // stepper stood 29.8 px LOW, its last line on the stepper, 41 px under where the file lays it: the row is a frame whose face the table does not tell, and the room was
+  // told from the rims the stepper AND the arrow inside it keep at the foot. A row that holds a plate of the kit under its label is a panel of rows (the check sets it
+  // aside so: "on a container that holds a plate beside the word"), no word and its picture.
+  it('a block over a plate of the kit, on a thing whose face the table does not tell, is a row of a panel: it stands where it stands with no plate under it', () => {
+    const ROW: Rect = { x: 100, y: 100, width: 600, height: 456 };
+    const BOX: Rect = { x: 120, y: 210, width: 560, height: 96 };
+    const STEPPER: Rect = { x: 300, y: 380, width: 380, height: 100 };
+    const ARROW: Rect = { x: 320, y: 400, width: 60, height: 60 };
+    const alone = word('ABC DEF', { ...BOX }, { lines: 2, told: ['ABC', 'DEF'], caps: undefined, align: 'left' });
+    capsOnPlates([thing('made.frame', ROW), alone], kit(new Map()));
+    const label = word('ABC DEF', { ...BOX }, { lines: 2, told: ['ABC', 'DEF'], caps: undefined, align: 'left' });
+    const stepper = thing('made.plate', STEPPER);
+    capsOnPlates([thing('made.frame', ROW), label, stepper, thing('made.picture', ARROW), word('ON', { ...STEPPER })], kit(new Map<Item, { top: number; foot: number } | null>([[stepper, whole(STEPPER)]])));
+    expect(label.rect.y).toBe(alone.rect.y);
+  }, LIMIT_MS);
+
   it('a word alone on a plate whose box the file lays a few rows off the middle of the face is set on that middle', () => {
     const plate = thing('made.plate', PLATE);
     const name = word('ABC', { x: 200, y: PLATE.y + 16, width: 400, height: 60 });
@@ -199,5 +216,53 @@ describe('a word that shares its thing with a picture stands in the middle of th
     const title = word('ABC', { x: 200, y: 110, width: 400, height: 60 });
     capsOnPlates([panel, title], kit(new Map([[panel, whole(panel.rect)]])));
     expect(title.rect.y).toBe(110);
+  }, LIMIT_MS);
+});
+
+// MEASURED on the built page of a1e435a4, Dec 8, 2026, 1:10 to 2:29 PM MT (upright phone, Settings): the label and the value of a row over its slider stood HIGH in the room
+// between the row's painted top and the knob: 13.2 px at Text 100, 9 to 12.5 at Text 125, 14.7 to 35.2 at Text 150, where a label on two lines keeps 37 px over it and
+// 107 under it to its own slider. The room a picture leaves is the word's container (the ruling (C)); a row's words side by side are one row of it, taken together.
+describe('the words of a row over its slider stand together in the middle of the room the slider leaves', () => {
+  const ROW: Rect = { x: 100, y: 100, width: 600, height: 300 };
+  /** The row's face as painted, inside its band (the kit's `frame`). */
+  const FACE = { top: 110, foot: 390 };
+  const TRACK: Rect = { x: 120, y: 290, width: 560, height: 24 };
+  const KNOB: Rect = { x: 300, y: 260, width: 84, height: 84 };
+  const ROOM = (FACE.top + KNOB.y) / 2;
+  const framed = (row: Item, face: { top: number; foot: number } | null): PlateWords => ({ ...kit(new Map()), frame: (item) => (item === row ? face : null) });
+  const slider = (): Thing[] => [thing('bar.made', TRACK), thing('made.knob', KNOB)];
+
+  it('a label and its value of one line each, both over the knob: the middle of their capitals on the middle between the painted top and the knob', () => {
+    const row = thing('made.frame', ROW);
+    const label = word('ABC', { x: 120, y: 124, width: 400, height: 72 }, { align: 'left' });
+    const value = word('12', { x: 540, y: 124, width: 140, height: 72 }, { align: 'right' });
+    capsOnPlates([row, label, value, ...slider()], framed(row, FACE));
+    expect([middle(label.rect), middle(value.rect)]).toEqual([ROOM, ROOM]);
+  }, LIMIT_MS);
+
+  it('a label on two lines: the block and the value move alike, the middle of the block (its first capitals to its last baseline) onto the middle of the room', () => {
+    const BOX: Rect = { x: 120, y: 124, width: 400, height: 96 };
+    const made = (): [Thing, Text, Text] => [thing('made.frame', ROW), word('ABC DEF', { ...BOX }, { lines: 2, told: ['ABC', 'DEF'], caps: undefined, align: 'left' }), word('12', { ...BOX, x: 540, width: 140 }, { align: 'right' })];
+    const [bare, alone, beside] = made();
+    capsOnPlates([bare, alone, beside], framed(bare, FACE));
+    const [row, label, value] = made();
+    capsOnPlates([row, label, value, ...slider()], framed(row, FACE));
+    // With no slider the block's ink stands on the middle of its box as the file lays it (the pass of the blocks).
+    expect([label.rect.y - alone.rect.y, middle(value.rect) - middle(beside.rect)]).toEqual([ROOM - middle(BOX), ROOM - middle(BOX)]);
+  }, LIMIT_MS);
+
+  it('a row whose painted top the kit does not tell is left as the file lays it', () => {
+    const row = thing('made.frame', ROW);
+    const label = word('ABC', { x: 120, y: 124, width: 400, height: 72 }, { align: 'left' });
+    const value = word('12', { x: 540, y: 124, width: 140, height: 72 }, { align: 'right' });
+    capsOnPlates([row, label, value, ...slider()], framed(row, null));
+    expect([label.rect.y, value.rect.y]).toEqual([124, 124]);
+  }, LIMIT_MS);
+
+  it('a label beside its slider, on the knob\'s own rows, is no label over it: left as the file lays it', () => {
+    const row = thing('made.frame', ROW);
+    const label = word('ABC', { x: 120, y: 266, width: 160, height: 72 }, { align: 'left' });
+    capsOnPlates([row, label, thing('bar.made', { ...TRACK, x: 300, width: 380 }), thing('made.knob', { ...KNOB, x: 400 })], framed(row, FACE));
+    expect(label.rect.y).toBe(266);
   }, LIMIT_MS);
 });
