@@ -49,6 +49,7 @@ import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
 import { SHUFFLE_DUST_LOOK, shuffleDust } from './ogre';
 import { saintsRay } from './ray';
+import { COMET_AREA_CAP_SETTING, COMET_BLAST_SETTING, COMET_PART_SETTING, cometFlail } from './comet';
 import { MIRE_AREA_CAP_SETTING, MIRE_PART_SETTING, MIRE_SPREAD_SETTING, plagueMire } from './mire';
 import { MAW_PART_SETTING, SNARE_PART_SETTING, ironSnare } from './snares';
 import { STONE_BOUNCE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from './stones';
@@ -307,8 +308,9 @@ export function shapeFacts(): ShapeFacts {
  * AND THE IRON SNARES, by the same order, since the same day (snares.ts).
  * AND THE PLAGUE MIRE, since the same day (mire.ts; the lead, 9:11 AM MT: "plague_mire goes on the list of looks
  * that wait, so the game draws as today").
+ * AND THE COMET FLAIL, by the order of 3:57 AM, since the same day (comet.ts).
  */
-export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova', 'storm_falcons', 'saints_ray', 'iron_snares', 'plague_mire'];
+export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova', 'storm_falcons', 'saints_ray', 'iron_snares', 'plague_mire', 'comet_flail'];
 /**
  * The radius the Plague Mire's part is cut for, in L (assets-src/fx-mire/part.json, `size.setting` by
  * `size.times`, written by its cut from the same three rows; held to this by tests/world/effects/mire.test.ts):
@@ -316,6 +318,14 @@ export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova', 'storm_falcons',
  */
 export function mirePartRadiusL(): number {
   return (settingNumber(MIRE_PART_SETTING) + settingNumber(MIRE_SPREAD_SETTING)) * settingNumber(MIRE_AREA_CAP_SETTING);
+}
+/**
+ * The radius the Comet Flail's part is cut for, in L (assets-src/fx-comet/part.json, `size.setting` by
+ * `size.times`, written by its cut from the same two rows; held to this by tests/world/effects/comet.test.ts):
+ * the largest ball the rules can lay, the comet's radius by the cap of Area.
+ */
+export function cometPartRadiusL(): number {
+  return settingNumber(COMET_PART_SETTING) * settingNumber(COMET_AREA_CAP_SETTING);
 }
 export function weaponLines(book: FrameBook): ShapeLine[] {
   return shapeLines({
@@ -353,6 +363,7 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
       most: settingNumber('weapon_ground_alpha_max'), partRadiusL: mirePartRadiusL(),
       windupTicks: ticksOf(settingNumber('w_mire_windup_s')), tickTicks: ticksOf(settingNumber('w_mire_tick_s')),
     }),
+    comet: (s, blast) => cometFlail(book, s, { partRadiusL: cometPartRadiusL(), ballRadiusL: settingNumber(COMET_PART_SETTING), blastRadiusL: settingNumber(COMET_BLAST_SETTING) }, blast),
   }, effects, shapeFacts());
 }
 

@@ -9,7 +9,7 @@ import * as sceneKinds from '../../../src/scenes/level/kinds';
 import { CUT_BEHIND, keptLane, laneOf } from '../../../src/scenes/level/footprint';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
 import { ACCENT_TICKS, CHEVRON, COMING, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook, spawnMarginL } from '../../../src/world/marks/numbers';
-import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, SOLID_LOOK, arena, coming, going, hazard, strikesNow, warning } from '../../../src/world/marks/paint';
+import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, SOLID_LOOK, arena, coming, comingTopL, going, hazard, strikesNow, warning } from '../../../src/world/marks/paint';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../../../src/world/bodies/plan';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { FIELD_PART, FIELD_UNIT_SETTING, HEALTH_FRAMES, health, healthHalfWideL, number } from '../../../src/world/marks/field';
@@ -1264,6 +1264,119 @@ describe('the gold edge cue of an elite coming back', () => {
       const inside = cue(9, strip + half * 4, down, { y2: strip + half * 4 });
       expect(laid(inside)).toEqual(laid(inside, going));
     }
+  });
+
+  // THE SECOND PLACE ACROSS HIS WAY (the lead's ruling of Dec 9, 2026, 2:52 AM MT: "the place of the cue across
+  // the line he comes on is held to the view as its place along that line is, so that the whole cue stands
+  // inside the side edge"; his order of 3:31 AM MT: "the heads laid from the held place (x2, y2) across his
+  // way"). The scene's c541b9ec holds the second place inside each side edge by his radius across his way
+  // (src/scenes/level/model.ts, heldBetween); until this line the heads took their place across his way from
+  // his own place and read the second place only for how far along the first head lies, so at a corner they
+  // stood half out through the side edge (the scene's still of the built page of 8467a8e9, step 5500).
+  /** His place as the scene holds it: on the edge he comes through along his way, inside each side edge by his radius across it. */
+  const heldAcross = (x: number, y: number, level: boolean): [number, number] => level
+    ? [Math.min(view.w - r, Math.max(r, x)), Math.min(view.h, Math.max(0, y))]
+    : [Math.min(view.w, Math.max(0, x)), Math.min(view.h - r, Math.max(r, y))];
+  const mean = (parts: Part[]): [number, number] => [parts.reduce((a, p) => a + p.x, 0) / parts.length, parts.reduce((a, p) => a + p.y, 0) / parts.length];
+
+  it('at a corner stands whole inside the side edge: the heads are laid from the second place across his way', () => {
+    // Through the top and the bottom edge, and inside the view beside a side edge (the still's elite stood
+    // 0.03 L inside the left edge): his own place across his way is out of the view or nearer the side edge
+    // than the heads reach to a side.
+    const down = Math.PI / 2;
+    for (const x of [-0.4, -0.1, 0.03, 0.25, view.w - 0.25, view.w - 0.03, view.w + 0.4]) {
+      for (const [y, angle] of [[-out, down], [3, down], [view.h + out, -down], [view.h - 3, -down]] as const) {
+        const [x2, y2] = heldAcross(x, y, true);
+        const parts = laid(cue(x, y, angle, { x2, y2 }));
+        expect(parts.length).toBe(GOING.heads * 2 * 2);
+        for (const p of parts) for (const [cx] of corners(p)) {
+          expect(cx, `${x} ${y}`).toBeGreaterThan(-1e-9);
+          expect(cx, `${x} ${y}`).toBeLessThan(view.w + 1e-9);
+        }
+        // The heads' line is the second place's: the two arms of a head lie evenly about it.
+        expect(mean(parts)[0], `${x} ${y}`).toBeCloseTo(x2, 9);
+      }
+    }
+    // Through a side edge beside the bottom: whole over the bottom edge; and at either corner the heads' line
+    // is the second place's less the lift (half his painted body), as it is his own place's less the lift.
+    for (const y of [-0.4, 0.03, 0.25, view.h - 0.25, view.h - 0.03, view.h + 0.4]) {
+      for (const [x, angle] of [[-out, 0], [3, 0], [view.w + out, Math.PI], [view.w - 3, Math.PI]] as const) {
+        const [x2, y2] = heldAcross(x, y, false);
+        const parts = laid(cue(x, y, angle, { x2, y2 }));
+        for (const p of parts) for (const [, cy] of corners(p)) expect(cy, `${x} ${y}`).toBeLessThan(view.h + 1e-9);
+        expect(mean(parts)[1], `${x} ${y}`).toBeCloseTo(y2 - half, 9);
+      }
+    }
+  });
+
+  it('on any way every head stands on the line through the second place less the lift; along that line nothing moves', () => {
+    let moved = 0;
+    for (const angle of [0, 0.4, 1.1, Math.PI / 2, 2.3, Math.PI, -0.6, -Math.PI / 2, -2.5]) {
+      const ux = Math.cos(angle);
+      const uy = Math.sin(angle);
+      for (const [x, y, x2, y2] of [[-1.2, 6, 0, 6.4], [0.1, -1.3, 0.5, 0], [0.2, 0.1, 0.5, 0.5], [25, 14, 23.5, 13], [9, 6, 9.3, 5.6], [9, 6, 8.5, 6]] as const) {
+        const it0 = cue(x, y, angle, { x2, y2 });
+        const parts = laid(it0);
+        // How far the second place lies to a side of the line he comes on.
+        const across = (y2 - y) * ux - (x2 - x) * uy;
+        if (Math.abs(across) > 0.1) moved += 1;
+        const [mx, my] = mean(parts);
+        expect((my - (y2 - half)) * ux - (mx - x2) * uy, `${angle} ${x} ${y}`).toBeCloseTo(0, 9);
+        // The same heads as for the second place's foot on the line he comes on, moved to a side and no way else.
+        const foot = laid(cue(x, y, angle, { x2: x2 + uy * across, y2: y2 - ux * across }));
+        expect(parts.length).toBe(foot.length);
+        parts.forEach((p, i) => {
+          expect(p.x, `${angle} ${x} ${y}`).toBeCloseTo(foot[i]!.x - uy * across, 9);
+          expect(p.y, `${angle} ${x} ${y}`).toBeCloseTo(foot[i]!.y + ux * across, 9);
+          expect({ ...p, x: 0, y: 0 }).toEqual({ ...foot[i]!, x: 0, y: 0 });
+        });
+      }
+    }
+    // Most of these second places lie to a side of the line he comes on (one lies on it on a level way).
+    expect(moved).toBeGreaterThan(40);
+    // The going's heads read no second place: nothing of this moves them.
+    const gone = cue(0.03, 3, Math.PI / 2, { look: GOING_LOOK });
+    expect(laid({ ...gone, x2: 0.5, y2: 3 }, going)).toEqual(laid({ ...gone, x2: 0, y2: 0 }, going));
+  });
+
+  it('says how far over the second place its highest paint stands (comingTopL): the lift and a head\'s upper arm, met on a level way', () => {
+    // The scene holds the second place of one who comes through a side edge under the strip's edge by this
+    // number (the lead's order of Dec 9, 2026, 3:31 AM MT, (4): "THAT REACH IS YOUR NUMBER: state it ... as
+    // ONE read of your own"); here it is held to what the painter lays, at the point of each window (the
+    // computer's, the upright phone's, a small screen's and no screen), so that the two cannot part.
+    const topOf = (it0: WorldItem, pointL: number, more: Partial<WorldSink> = {}): number => {
+      const rec = recorder(pointL);
+      Object.assign(rec.sink, more);
+      coming(it0, rec.sink);
+      return it0.y2 - Math.min(...rec.parts.flatMap((p) => corners(p).map(([, cy]) => cy)));
+    };
+    for (const pointL of [0, 1 / 106.66666666666667, 3 / 128.5889229720473, 1 / 32, 1 / 12]) {
+      for (const size of [0.3, 0.43, r, 0.9]) {
+        const top = comingTopL(size, pointL);
+        const lift = (drawnLengthL(ELITE_CLASS) / eliteRadiusL()) * size / 2;
+        expect(top).toBeGreaterThan(lift);
+        // The second place: his own (inside), beside a side edge, and on the edge he comes through.
+        for (const [x, y, x2, y2] of [[9, 6, 9, 6], [0.1, 6, 0.1, 6 + size], [-1.5, 6, 0, 6.2], [25.5, 6, 24, 5.9]] as const) {
+          // A level way, either side: met to the hair, whatever the two settings of the sink.
+          for (const angle of [0, Math.PI]) {
+            const it0 = cue(x, y, angle, { x2, y2, size });
+            expect(topOf(it0, pointL), `${pointL} ${size} ${x}`).toBeCloseTo(top, 9);
+            expect(topOf(it0, pointL, { highlightAttacks: true, markPalette: 'deuteranopia' }), `${pointL} ${size} ${x}`).toBeCloseTo(top, 9);
+          }
+          // A way pointing down the screen at any slant: never higher.
+          for (let angle = 0; angle <= Math.PI + 1e-9; angle += Math.PI / 48) {
+            expect(topOf(cue(x, y, angle, { x2, y2, size }), pointL), `${pointL} ${size} ${x} ${angle}`).toBeLessThan(top + 1e-9);
+          }
+        }
+        // NOT HELD for a way pointing up the screen: the heads then climb his way (the scene's cue has four
+        // ways and asks this number on the two level ones alone: the scene builder's mail of 3:34 AM MT).
+        expect(topOf(cue(9, 6, -Math.PI / 2, { x2: 9, y2: 6, size }), pointL)).toBeGreaterThan(top);
+      }
+    }
+    // A wider line on a smaller screen stands higher; no radius, nothing.
+    expect(comingTopL(r, 1 / 12)).toBeGreaterThan(comingTopL(r, 1 / 106.66666666666667));
+    expect(comingTopL(0, 1 / 32)).toBe(0);
+    expect(comingTopL(-1, 1 / 32)).toBe(0);
   });
 
   // The heads clear of his health mark (numbers.ts, COMING.clearInLines; the scene's rev 8: `size2` of the
