@@ -87,6 +87,7 @@ import { ridePictures, startPictures } from './ride-list';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
 import type { PressTaken, Tally } from '../ui/press-taken';
 import { cuedOf, failedPacks, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
+import { screenStandIns } from './screen-stand-ins';
 import type { NamesCued, TakesFieldHalted, TakesFlashing, TakesGuideArrows, TakesQuality, TakesSinceEnd, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
@@ -2010,16 +2011,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     soundCounts: () => core.soundCounts(),
     standIns: () => ({
       scene: scene.standIns(),
-      screens: [
-        { id: 'ui.face', what: `Every word is set in the browser's own "${STAND_IN_FACE}" face.`, endsWhen: 'The pipeline ships the font files of styles.json.' },
-        ...(core.standInCards() ? [{ id: 'app.xp', what: 'While the enemies are the stub no body falls and no experience comes: at each new minute of the wave clock the rider is given what is missing to the next run level through the real cards module (src/app/standins/modules.ts). The hand itself is the real one.', endsWhen: 'buildModules() of src/sim/index.ts gives the real enemies module.' }] : []),
-        { id: 'ui.chest-lines', what: 'A row of the chest shows its item, kind and rank; what the rank changes is not shown there.', endsWhen: 'The chest rows take the lines of src/ui/card-lines.ts.' },
-        ...failedPacks(world.report()),
-        { id: 'app.land-parts', what: 'While a land is asked for after RIDE, the bar under RIDE counts the land as one part, come when its door answers: it stands, then jumps, where the land\'s own files would fill it evenly (src/app/world.ts `WorldBoot.landParts`).', endsWhen: 'The door of the lands names its count (`WorldDoor.coming`); no edit of the app then.' },
-        ...kit.faults().map((address) => ({ id: 'ui.kit.file', what: `A file of the kit did not load, and what it paints is drawn as its stand-in: ${address}`, endsWhen: 'The file loads from the built site.' })),
-        { id: 'ui.marks', what: `The two marks of a PlayStation controller's caps (${CODE_MARKS.cross} and ${CODE_MARKS.ring}) are in no face of the plan: each is drawn by code in its cap, a ring and a cross of squares (src/ui/compose.ts, CODE_MARKS).`, endsWhen: 'The kit\'s cut caps bear the marks.' },
-        { id: 'ui.kit', what: 'Every part of the kit is a face drawn by code in a colour of the data; every picture is a plain plate; every icon but Pause is a ring.', endsWhen: 'The kit\'s cut pieces and the pictures are in the build.' },
-      ],
+      screens: screenStandIns({
+        faced: kit.face() !== STAND_IN_FACE,
+        parts: Object.keys(kit.register.parts).length,
+        counts: world.counts(),
+        standInCards: core.standInCards(),
+        packs: failedPacks(world.report()),
+        kitFaults: kit.faults(),
+        face: STAND_IN_FACE,
+        marks: [CODE_MARKS.cross, CODE_MARKS.ring],
+      }),
     }),
     seedNextRun(seed) { core.seedNextRun(seed); },
     playback(on) { core.setPlayback(on); },
