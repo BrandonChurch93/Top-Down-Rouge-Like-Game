@@ -1,5 +1,31 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 4:06 PM MT, Dec 9: O264 (the Horse-Thief's shadow on the data's own number): 2f25c016 on agent/signs-b-b319 over main 988badfc; O705 read: all four of it are on main
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main 988badfc's, by `git diff --quiet`).
+
+### 1. O264 (OWED rev 219: "the `it.todo` at l.479 of tests/sim/boss/runner-la7.test.ts still stands")
+
+- THE HEAD MEASURED: 2f25c016728a6c5e13dae4a78d4a30f5a84927ea = 74cde1e6 (divider.plain and its report, over main 988badfc) + one commit, tests/sim/boss/runner-la7.test.ts alone. The commit after it holds this report alone. Main read by ls-remote at 4:05 PM MT: 988badfc.
+- WHAT STOOD: the data names `horsethief.shadow_head_L` since DV16 (src/data/settings.json l.3454), so (1) the stand-in of l.36 (`herald.stilt_gap_L`) never stood (the helper stands in only for a name the data lacks); (2) the block under `if (unnamed(HEAD))` at l.477 was never declared: its `it.todo` doubled the named test of the value (l.160, which runs), and its one test, what the signature does on a data set with no such name, never ran.
+- WHAT I DID, in the one test file: the stand-in out (every test reads the data itself); the todo out; the block's test made LIVE on the data with that one name taken away (a stage of the test: asked for the name, it throws), under "Pin the Shadow, on a data set that names no length of the head". NO EXPECT MOVED: the three expects of that test are word for word as they were; the named test of the value is as it was but for reading the same data by default.
+- COUNTS of the file: before (7cb4f983's file) 30 passed, 1 todo of 31; after 31 passed, 1 todo of 32. The one todo left is another matter (l.465: the hounds' copies cannot be pinned, the hounds' land rule). Nothing loosened: one test more runs.
+- THE NEW LIVE TEST HAS TEETH (MEASURED, on a change never committed and put back): with the line of src/sim/boss/runner-la7.ts that returns when the data holds no name for the head taken out, that test fails (1 failed, 30 passed, 1 todo). src/ is not moved by this rev.
+- ON 2f25c016, niced 15, one at a time, nothing beside: `npx tsc --noEmit` exit 0; tests/sim/boss/runner-la7.test.ts 31 passed, 1 todo; with runner-la8 and skylord-la7: 3 files, 129 passed, 2 todo, 0 failed.
+- NOT RUN: tests/sim/boss whole on this sha (last whole on 27bc4931: 4,994 passed, 0 failed; since then one test file moved), the whole `npm test`, replay, the build, the gate. STORED RIDES: no source of the game moved, so none can.
+
+### 2. O705 (OWED rev 219: "V1's own: the row's NOT DONE"): read, nothing left to build
+
+- The row's four things, each ON MAIN 988badfc (by ancestry, `git merge-base --is-ancestor` exit 0, and by the file on this tree):
+  - B333, the tell of Pin the Shadow with no hazard: src/sim/boss/runner-la7.ts l.161; its test tests/sim/boss/runner-la7.test.ts l.510. In c9ed4e23, under main.
+  - B404, the tell of Rails with no hazard: src/sim/boss/runner-la8.ts l.378; its tests tests/sim/boss/runner-la8.test.ts l.872 and l.895. In c9ed4e23, under main.
+  - B314 and its end `cloudGone`: src/sim/boss/skylord-la7.ts l.147 and l.162; tests/sim/boss/skylord-la7.test.ts from l.587. 7ac8b716, under main.
+  - B319, the stronger Moth's eyes at key 3: src/sim/boss/skylord.ts l.69 and skylord-la7.ts l.129; tests from l.487. 8d7daac5 and 5ac77007, under main.
+- tests/sound/owed.json on this tree names none of B333, B404, B314, B319. The three test files run green here (above).
+- NOT MINE AND NOT READ: the acted rides of the sound's agent for these senders (row O821, S1's).
+
+Free disk 4,104 MB. STILL OWED BY ME: warlord-la8.ts back after J2's child; O1360 waits on the lead; no gate before the lead names a head. Of the keeper's rows of mine that wait on nothing, none is left unread: O264 (this rev), O705 (read), O1110 (written), O1389 (read), O1968 (taken for B2).
+
 ## 4:01 PM MT, Dec 9: `divider.plain`, THE PLAIN RULE WITH NO STAR, for the kit builder (KIT 121): 4d9fc696 on agent/signs-b-b319 over main 988badfc; O1389 read
 
 Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main 988badfc's, by `git diff --quiet`).
