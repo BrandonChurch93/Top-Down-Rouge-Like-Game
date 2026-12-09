@@ -1,3 +1,40 @@
+## Dec 9, 2026, 12:09 PM MT: THE SWEEP GOES ON (OWED O2269, the rest: the batches I, P, Y, L, Q, U), TESTS ALONE, over 038879fc
+
+Branch `agent/rider-field-first-ten-sweep`, over 038879fcb9c5c24689743664b8d082a6b33c5843 (taken, rf13) and main
+988badfcc1f3260a6bc346f61221a67cef699955 (T61); never rebased, never forced. The method is the lead's of 12:32 AM:
+one exact change at a time laid over the file and put back, my folders' fast tests run against it, each survivor
+read beside the plan's line, one test for each clause no test holds, each seen red on its throwaway change. No
+file under src moved, no MANIFEST, no stored ride. (The held line, e3536029 and 112fb053, is NOT under this
+branch: the tests here stand on the src that is taken.) Free disk 2465 MB (MEASURED `df -m`).
+
+BATCH I, the rider's start (init, src/sim/rider/index.ts l.2103 to 2161; 22 exact changes; MEASURED 11:21:03 to
+11:25:37 AM, I01 to I12 against the 50 rider files and the two clause files, 723 tests; 11:25:38 to 11:34:10
+AM, I13 to I22 against the 23 camera files, camera-rim, camera-ring-clauses, first-ride, start-safe and
+field-zoom-kept, 1,115 tests; src clean after each): 13 red, 9 survive.
+ - TWO ARE CLAUSES, each now held (tests/sim/rider/field-zoom-first-tick.test.ts, 16 tests = 2 clauses x 4
+   windows x 2 datas; each seen red on its change, MEASURED 11:38:26 to 11:38:50 AM):
+   I14 (the two ends of the ease a run starts with not laid at the start value: an ease would run from the
+   first tick and the zoom shown would lag the value) -> (p) under a crowd that stands from the start the
+   value rises by the rate from the first tick and the zoom shown is the value on every tick, to the bit
+   (addendum 031, rules 2 and 6). Red 10 of 16 on I14, 8 on I13.
+   I15 (the zoom the camera keeps as shown not laid at the start value: a ring on the first tick would ease
+   from 1.00, a step) -> (q) a ring whose warning stands on the first tick eases from the start value by the
+   ring's own curve, by no step (addendum 033, rule 3). Red 8 of 16 on I15.
+ - SEVEN ARE NO CLAUSE (STATED, each read beside the code and the plan's line):
+   I02 (safety and contact clock not cleared), I05 (rises not laid at 0), I06 (the pool not taken from the
+   derived stats), I07 (not at full health), I12 (Rider.dir not written): makeState lays the same values
+   (src/sim/contract/state.ts l.313 to 345) and init runs once, on a made state (src/sim/loop/sim.ts l.465);
+   the lines say again what stands. The three starts a test dirties first are held (a carry, the extra try,
+   the Revive: I03, I04, I08, I09 red).
+   I11 (the rise's tick starts at 0 and not at none): read only where the rewards close on the tick of a rise
+   (rewardsClosed); the world's tick is raised before any step (sim.ts l.344), so no reward closes at tick 0.
+   I18 (tick 0: the view not held at the map's edge across): he starts on the map's middle line (maps.ts l.90
+   to 97: the bounds lie the same way both sides of 0) and his rest place across is the window's middle
+   (camera_rest_x, one half, read from src/data), so the hold across gives the place the view already has;
+   up and down is held (I19 to I22 red, 2 tests each).
+NOT RUN for this batch: the folders' whole gate (it runs with the batches' last rev), the whole `npm test`, the
+build, the bots, the stored rides (no file under src moved).
+
 ## Dec 9, 2026, 9:57 AM MT: THE FIELD'S ZOOM, THE HAZARD'S WORDS, THE TOUCH TESTS (the lead's order rf10 of 6:02 AM, its second part; OWED O2269, the first three files) AND THE CAMERA AT A RIM THAT MOVES (rf12 (5), (6)), TESTS ALONE, over 707db93c
 
 Branch `agent/rider-field-first-ten-sweep`, one commit of tests over my taken hand-in
