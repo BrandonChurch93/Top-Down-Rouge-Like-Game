@@ -2,6 +2,29 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 8, 2026, 8:57 PM MT: THE STACKS OF A BOSS'S CHILL ARE READ FROM THE WEAPONS' READER (the keeper's row O2020; branch `agent/screens-3-reader`, over SEAT LINE rev 1 d6d03824b, which holds main 8c47a60e)
+
+WHAT WAS OWED FROM THE ENTRY BELOW
+- THE WHOLE RUN OF d6d03824b (the entry below was committed before it): MEASURED alone, niced, 8:25:12 to 8:52:26 PM: tsc 0, build 0, own 4 files 136 passed; tests/ui + tests/app in ONE run, 400 files: 399 passed, 0 failed, 1 skipped; 5,017 tests passed, 5 expected fail, 6 skipped, 1 todo. 2,329 MB free. Pushed to `agent/screens-3-seatline` and handed in 8:53 PM.
+- THE LEAD, 8:55 PM: d6d03824b "TAKEN in the place of 7faa1b4a, FOR THE SECOND CUT of the round after" (the first cut, 3d72a951 with 7faa1b4a, on trial since 8:45 PM). The down rows of the seated plates: "YES, your pick: the DOWN rows of those plates stay until I rule the composers clause (strip-words.ts l.1642) and the bound of a blocks capitals; both are owed by me now". This piece: "YES, the reader b7b9d739 (under main, measured by me) read at stacksOf in status-row-bar.ts, red first, one sha with main under."
+- HIS ONE LINE ASKED, the time of the mail that lent me src/ui/paint.ts: STATED from this file, I hold no mail: l.405 of the entry of the seat, "src/ui/seat.ts, src/ui/paint.ts; both mine by the lead's record of Dec 5, 4:27 PM"; and first for PAINT, ordered by him Dec 3, 2:21 AM MT ("lent for PAINT", the entry PAINT 1).
+- THE KEEPER, 8:37 PM, two rows that wait on me. O2103 (tests/ui/strip-backdrop.test.ts and tests/ui/ride-list.test.ts red in one whole run): in the whole run above both were GREEN in one run (2 tests in 43.6 s; 30 tests in 996 s); told him 8:53 PM. What made them red on 8b6e9839 is UNKNOWN beyond the load of that run. O2068 (the measure of where the names of two lines stand on my head against the sheet, the term of the lead's yes of 12:09 PM): OWED, a later piece.
+
+THE FAULT
+- `stacksOf` in src/ui/status-row-bar.ts was a stand-in that told no stack: a Chill on a boss showed one pip whatever stood on the body. The weapons builder's reader `statusRow(enemy, tick)` (src/sim/weapons/frame, b7b9d739) is on main since round T60.
+
+RED FIRST (4cb3db3f4, tests/ui/status-row-bar.test.ts)
+- 'where no reader is handed the stacks of Chill are the weapons' reader's: the bar bound by its own binder shows as many pips as stand on the body, in every window at every Text size': Chill laid by the frame's own `addChill`, one stack at a time to the row's most (`pipMost`, read from src/data: one fewer than the stacks at which a foe Freezes; the weapons builder's line of 8:33 PM: "build the row to the number the DATA gives, never to a 2 written in your code"); the pips read off the elements the bar's binder lays, four windows by the Text sizes.
+- 'the reader tells nothing of a body that is not there'.
+- MEASURED red on the stand-in: 2 failed, 22 passed ("expected {} to deeply equal { chill: 1 }").
+
+THE CURE (a65adf78b)
+- src/ui/status-row-bar.ts: `stacksOf` reads `statusRow(body, state.clock.tick).chill` under the word of the mark that carries pips; nothing of a body that is not there. A read alone: nothing of the rules moves, no ride's hash.
+- src/ui/status-row.ts l.32 to l.33, the comment only (named to the lead 4 PM, his 4:26 PM: "yours, for the round after, ONE sha then"): it said the strip grows by the chip; the strip does not grow by the row since O2008C.
+- MEASURED green: status-row-bar, status-row, bar-kinds, hud-top: 4 files, 79 passed. tsc 0.
+
+NOT DONE: no still of the page with two pips on a boss (a sheet that shows a body is made from a named main; none was ordered). The second half of O2008 (the edge markers and the row under a boss's bar) is with the lead.
+
 ## Dec 8, 2026, 8:24 PM MT: THE LINES OF A SEATED PLATE STAND IN ONE ROOM (the fourth piece of the rest of my table, keeper's row O2132; branch `agent/screens-3-seatline`, over WORDS Q3 rev 2 7faa1b4a with main 8c47a60e merged under it)
 
 THE FAULT (MEASURED on the built page of 7faa1b4a, iPad 2048x1536, Main Menu at Text 150; rows kept in scratch)
