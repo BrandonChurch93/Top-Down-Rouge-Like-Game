@@ -564,10 +564,25 @@ const isWord = (el: LayoutElement): boolean => el.text !== undefined || el.text_
  * wider or narrower. A plate with no icon of its own, or one the register tells no inner edges of, is as carried.
  */
 export function statWords<F extends { elements: LayoutElement[] }>(file: F, clearOf: (part: LayoutElement, box: Rect) => Clear | null, sidesOf: (word: LayoutElement) => { left: number; right: number } | null): F {
+  const laid = statsIn(file.elements, clearOf, sidesOf);
+  return laid === null ? file : { ...file, elements: laid };
+}
+/**
+ * AT ANY DEPTH: where the results do not fit their window the files lay the stats' plates inside the list that
+ * scrolls (seven files of Victory and Defeat at Text 125 and 150 on the phones), and there the words stood as
+ * the files laid them, up to 3 points left of the room's middle (the lead's order of Dec 8, 2026, 9:26 PM MT:
+ * the across of the Defeat plate.stat on the sideways phone at Text 150).
+ */
+function statsIn(elements: readonly LayoutElement[], clearOf: (part: LayoutElement, box: Rect) => Clear | null, sidesOf: (word: LayoutElement) => { left: number; right: number } | null): LayoutElement[] | null {
   let laid: LayoutElement[] | null = null;
-  file.elements.forEach((plate, at) => {
+  elements.forEach((plate, at) => {
     const own = boxOf(plate);
     const kids = plate.children;
+    if (kids !== undefined && plate.part !== STAT_PLATE) {
+      const under = statsIn(kids, clearOf, sidesOf);
+      if (under !== null) { laid ??= elements.slice(); laid[at] = { ...plate, children: under }; }
+      return;
+    }
     if (plate.part !== STAT_PLATE || own === null || kids === undefined) return;
     const words = kids.map((kid, index) => ({ kid, index, box: boxOf(kid) })).filter((w): w is { kid: LayoutElement; index: number; box: Box } => isWord(w.kid) && w.box !== null);
     const others = kids.filter((kid) => !isWord(kid) && boxOf(kid) !== null);
@@ -583,10 +598,10 @@ export function statWords<F extends { elements: LayoutElement[] }>(file: F, clea
     const oneRow = words.every((w) => words.every((other) => rowsMeet(w.box, other.box)));
     const moved = kids.slice();
     for (const w of words) moved[w.index] = { ...w.kid, box: [w.box[0] + dx, oneRow ? (own[3] - w.box[3]) / HALF : w.box[1], w.box[2], w.box[3]] };
-    laid ??= file.elements.slice();
+    laid ??= elements.slice();
     laid[at] = { ...plate, children: moved };
   });
-  return laid === null ? file : { ...file, elements: laid };
+  return laid;
 }
 
 /**
