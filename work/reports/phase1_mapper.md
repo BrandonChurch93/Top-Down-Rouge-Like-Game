@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 3:11 AM MT, Dec 9: rev 204 in the making; a fault of mine said; two stamps set right
+
+- NOT A HAND-IN: rev 204 of `work/OWED.md` is being made over rev 203 bc6a7a11, which the lead took at 2:52 AM MT (STATED, his mail). It lays nine mails: the lead's of 2:35 AM, 2:52 AM, 2:59 AM and 3:08 AM MT, the second screens' helper's of 2:35 AM, the scene's builder's of 2:44 AM and 2:54 AM, and the marks' painter's of 2:52 AM and 3:01 AM MT. The scope closes at the lead's of 3:08 AM MT, MY PICK; what comes after goes into rev 205.
+- THE STORE OF THE REV, MEASURED by its script at 3:10 AM MT, not yet a page and not pushed: 1111 open rows of 2226 ids; 3 closed (O260, O2208, O2211); 5 new (O2222 to O2226); 15 under another wait. By wait: the lead 378, nothing 370, another owner 182, Brandon 77, not owed 73, UNKNOWN 29, the data 2.
+- A FAULT OF MINE, caught before any use: the lead's mail of 2:35 AM MT, his things 149 to 155, was not kept as a file when it came. A writing-out of it that I made afterwards held figures my notes do not hold; it is set aside and used for nothing. Rev 204 tells that mail from my notes, in my words, quotes nothing of it and leaves out every figure the notes do not hold. The hand-in will say so in one line.
+- SET RIGHT: my two low mails to owners after rev 203 (the scene's builder and the field's builder) bore the stamp "clock read 2:50 AM MT"; my last clock read before them was 2:49 AM MT. Nothing else in them changes.
+- SET RIGHT in the making, each caught by an assert of the rev's script before any page: three lines of my notes on what stands on main 988badfc were wrong. MEASURED by `git ls-tree`: `src/ui/binders/g2/row-ink.ts` and `tests/world/marks/edge-fade.test.ts` stand on main; `src/ui/binders/g2/g2-kit.ts` does not. The rows say what is measured.
+- THE HEADS, MEASURED at 3:08 AM MT by `git ls-remote origin`, no fetch: main 988badfc still; `agent/world-marks-status` 27cae4c2; `agent/door-cover` 773e2891; `agent/scene-dead` 0813d6d0; `agent/phase2-map` bc6a7a11. None of the builders' shas is in my clone.
+- FREE DISK, MEASURED at 3:08 AM MT: 1,344 MB.
+- NOT RUN: the whole `npm test`, tsc, the build; my own list on rev 204, which has no commit yet.
+
 ## 2:49 AM MT, Dec 9: OWED rev 203 handed in; two owners' rows mailed
 
 - HAND-IN (mailed to the lead at 2:49 AM MT, Dec 9, by my clock read before it): rev 203 is bc6a7a1113f657f29a382e2ac536eeaca0a957ff on `agent/phase2-map`, pushed 2:48 AM MT: one commit over rev 202 cb4a64ee, `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` does not move; no ride is stored by me.
