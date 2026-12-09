@@ -1,4 +1,4 @@
-// THE FACE OF A FRAME, AND THE WORDS OF A ROW OVER ITS SLIDER (src/ui/frame-faces.json, made by
+// THE FACE OF A FRAME, THE WORDS OF A ROW OVER ITS SLIDER AND THE LABEL OF A ROW OVER ITS SWITCH (src/ui/frame-faces.json, made by
 // tests/ui/frame-faces.py; src/ui/strip-words.ts `frameRows` and the pass of `capsOnPlates` that reads it).
 //
 // The rule of the lead (Dec 7, 2026, 1:00 PM MT), for Brandon's first point of Dec 5 ("Pretty much everything is
@@ -14,6 +14,7 @@ import './fit/limit-files';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { TOGGLE_TRACK } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
 import faces from '../../src/ui/frame-faces.json';
 import { COMMITTED, lay } from '../../src/ui/kit-register';
@@ -98,6 +99,47 @@ describe('the words of a row over its slider, on every carried file of the Setti
       }
     }
     console.log(`frame-faces: ${files} files, ${rows} rows over a slider, ${faults.length} off${faults.slice(0, 8).map((f) => `\n  ${f}`).join('')}`);
+    expect(rows).toBeGreaterThan(0);
+    expect(faults, faults.slice(0, 8).join('\n')).toEqual([]);
+  }, LIMIT_MS);
+});
+
+// MEASURED on the built page of 230a272bf over main 988badfcc, Dec 9, 2026, 11:44 AM MT (upright phone, Settings, Text 125 and 150): a toggle's row whose label
+// takes a line of its own over its value and its switch stood 2.2 to 2.7 px high on the row's painted face, read as one group (the lead's ruling of Dec 9, 2026,
+// 6:47 AM MT: "The lines and a picture that stands over them, or beside one of them and taller, are ONE GROUP, and the group is what stands in the middle").
+describe('the label of a row over its switch, on every carried file of the Settings and of the notices over them', () => {
+  it('the group, from the capitals\' top of a label of one line to the switch\'s foot, stands with its middle on the middle of the row\'s painted face', async () => {
+    await ready();
+    const faults: string[] = [];
+    let rows = 0;
+    let blocks = 0;
+    let files = 0;
+    for (const screen of SCREENS) {
+      for (const c of everyFile(screen)) {
+        files += 1;
+        const items = composed(c.file);
+        items.forEach((row, on) => {
+          if (row.kind === 'text' || row.piece === undefined) return;
+          const face = frameRows(lay(COMMITTED, row.piece, row.rect), row.rect);
+          if (face === null) return;
+          const onRow = (it: Item, i: number): boolean => i > on && holds(row, it);
+          const pieces = items.filter((it, i): it is Thing => it.kind !== 'text' && it.piece !== undefined && it.alpha > 0 && onRow(it, i));
+          const tracks = pieces.filter((p) => p.piece!.part === TOGGLE_TRACK);
+          const track = tracks[0];
+          if (track === undefined || tracks.length !== 1) return;
+          const words = items.filter((it, i): it is Word => it.kind === 'text' && it.alpha > 0 && onRow(it, i));
+          // The label over the switch: a word whose middle stands over the switch's top (the value stands beside the switch, on its rows).
+          const over = words.filter((w) => middle(w.rect) < track.rect.y);
+          if (over.length === 0) return;
+          if (over.some((w) => w.caps !== true || (w.told?.length ?? 1) !== 1)) { blocks += 1; return; }
+          const head = Math.min(...over.map((w) => middle(w.rect) - (capsOf(w.sizePx, w.weight) ?? 0) / HALF));
+          const off = (head + track.rect.y + track.rect.height) / HALF - (face.top + face.foot) / HALF;
+          rows += 1;
+          if (Math.abs(off) > HAIR_PX) faults.push(`${screen}/${c.moment}${c.size} ${c.family}: "${words.map((w) => w.text).join(' + ')}" stands ${off.toFixed(2)} px off the middle of its row's face`);
+        });
+      }
+    }
+    console.log(`frame-faces: ${files} files, ${rows} rows of a label of one line over a switch, ${faults.length} off; ${blocks} rows of a label of more lines, read on the built page${faults.slice(0, 8).map((f) => `\n  ${f}`).join('')}`);
     expect(rows).toBeGreaterThan(0);
     expect(faults, faults.slice(0, 8).join('\n')).toEqual([]);
   }, LIMIT_MS);

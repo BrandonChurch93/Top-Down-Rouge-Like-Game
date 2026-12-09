@@ -45,9 +45,10 @@ const agreed = (list) => (Math.max(...list) < 0 || Math.min(...list) > 0 ? least
  * Gives `rows` (one a word or a row of words on a container; `down` the capitals' body from the face's middle, more than
  * 0 too low; `judged` whether the rule judges it down), `aside` (the counts of what is set aside) and `unread` (the words with no ink that the screen
  * shown between the look's two pictures holds too, `look.between`: not drawn anew, so not read). `grouped`: the parts the table of groups names for the look's screen
- * (src/ui/tail-plates.json `groups`).
+ * (src/ui/tail-plates.json `groups`). `together`: the rows of the table of the groups for the look's screen (tests/ui/words-middle-groups.json `groups`: the lines and
+ * the picture that are laid as one stack or one pair on one plate, read as one group; a row so read carries `group`, how it is laid and with which parts).
  */
-export function judge(look, register, edges, faces = /** @type {Record<string, { caps: number }> | null} */ (null), grouped = /** @type {readonly string[]} */ ([])) {
+export function judge(look, register, edges, faces = /** @type {Record<string, { caps: number }> | null} */ (null), grouped = /** @type {readonly string[]} */ ([]), together = /** @type {readonly { on: string, with: string, as: string }[]} */ ([])) {
   // THE BODY OF THE CAPITALS: of a word on one line, no more rows over its line than a capital of its size and weight stands on (src/ui/face-ink.json `caps`, and the row
   // over them that holds their ink too). A stem of a small letter, the flag of a figure and an accent stand over the capitals and are not counted, as a tail under the line is not.
   // A word the composer tells on several lines is a block: its body runs from its first capitals to its last line, as read.
@@ -129,7 +130,13 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     // What is drawn after a shade lies on the shade, not on the word's container: where it meets the word's ink the word is hidden in part, and set aside.
     const shaded = covers.length > 0 ? items.indexOf(covers[0]) : -1;
     now = shaded >= 0;
-    if (shaded >= 0 && items.slice(shaded + 1).some((c) => seen(c) && !shade(c) && meets(c.rect, ir))) { lose(cont, t, true); count('under a thing drawn over them'); continue; }
+    // The word's own picture is one with it: its room as the composer laid it (as wide as the kit draws it at its height, its gap from the letters, about the
+    // middle of the word's room up and down). A thing drawn after the shade that holds the middle of it hides the two in part as one that meets the ink
+    // does (the picture's paint is read across only: a thing that only reaches into the room of the picture may meet none of its paint).
+    const pic = t.icon && (t.icon.alpha ?? 1) > 0 && k.ink ? register[t.icon.piece?.part]?.size : undefined;
+    const laid = pic !== undefined ? (t.icon.h * pic[0]) / pic[1] : 0;
+    const pr = pic !== undefined ? { x: (t.icon.side ?? 'left') === 'left' ? k.ink[0] - t.icon.gap - laid : k.ink[2] + t.icon.gap, y: tr.y + tr.height / HALF - t.icon.h / HALF, width: laid, height: t.icon.h } : null;
+    if (shaded >= 0 && items.slice(shaded + 1).some((c) => seen(c) && !shade(c) && (meets(c.rect, ir) || (pr !== null && holds(c.rect, pr.x + pr.width / HALF, pr.y + pr.height / HALF))))) { lose(cont, t, true); count('under a thing drawn over them'); continue; }
     // A word with no ink that the screen between holds too was not drawn anew: it is not read, whatever stands over it.
     if (k.none && kept.has(n)) { lose(cont, t); count(NOT_READ); unread.push({ text: t.text, rect: t.rect }); continue; }
     if (shaded >= 0 && k.none) { lose(cont, t); count('under a shade, too dim to read'); continue; }
@@ -216,21 +223,21 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       // A picture over or under the word on the same container (a lock under a number, a seal over a name): the two share it.
       // Under a shade, only what is drawn before the shade: what is drawn after lies on the shade.
       const upto = Math.min(...ws.map(([, , shaded]) => (shaded >= 0 ? shaded : items.length)));
-      // THE LINES TOGETHER UNDER OR OVER A PICTURE, ON A FRAME THE KIT NAMES A PLATE (row O2142: a padlock over the two lines of a locked mount's row): the picture
-      // leaves its room to the lines as it does to one word (ruling (C)), and the lines taken together are read in that room. On every other plate the lines
-      // together are read on the whole face, as before.
-      const stack = block && !named(c) ? [] : picturesOver(j, upto, x0, x1, y0, y1, cr);
+      // THE LINES TOGETHER UNDER OR OVER A PICTURE, ON A PLATE (row O2142: a padlock over the two lines of a locked mount's row; row O2278: on every plate, a true
+      // plate of the kit as a frame the kit names one): the picture leaves its room to the lines as it does to one word (ruling (C)), and the lines taken
+      // together are read in that room.
+      const stack = block && kd !== 'plate' ? [] : picturesOver(j, upto, x0, x1, y0, y1, cr);
       const overs = stack.map((p) => `${partOf(p)} ${[p.rect.x, p.rect.y, p.rect.width, p.rect.height].join(' ')}`);
       const stacked = stack.length > 0;
       // A plate of the kit beside the word on the container (a banner's lines over its button) makes it a panel of several rows, not a word and a picture.
-      // THE LINES OF A FRAME THE KIT NAMES A PLATE THAT HOLDS A PLATE OF THE KIT TOO (row O2142: the row of an achievement, its title and text over its bar; the row of
+      // THE LINES OF A PLATE THAT HOLDS A PLATE OF THE KIT TOO (row O2278: every plate, a true plate of the kit as a frame the kit names one; row O2142: the row of an achievement, its title and text over its bar; the row of
       // a key, its label over two buttons): such a row is a panel of several things and is laid as one; its lines taken together are not all it carries, and they
       // are set aside and counted as a word over a plate is. A row that carries lines and pictures alone (a name over its pips and price) is judged together.
       // Nor is a line of such a row judged across for itself: it stands in a column of the panel (the reward's name under its picture at the right of the row).
       // ONE LINE OF SUCH A ROW with a plate of the kit clear over or under it and clear of its columns (the label of a key at the left over its button at the
       // right, at a larger Text size) is of a panel too. Beside a plate on its own rows (a label beside its slider) it is the one line of the row, judged on the
       // face; over a plate that crosses its columns (a label over its slider) it is read by the paint in the room the plate leaves, as before.
-      const held = named(c) ? items.slice(j + 1, upto).filter((p) => p.kind !== 'text' && (p.alpha ?? 1) > 0 && kindOf(p) === 'plate' && holds(cr, p.rect.x + p.rect.width / HALF, p.rect.y + p.rect.height / HALF)
+      const held = kd === 'plate' ? items.slice(j + 1, upto).filter((p) => p.kind !== 'text' && (p.alpha ?? 1) > 0 && kindOf(p) === 'plate' && holds(cr, p.rect.x + p.rect.width / HALF, p.rect.y + p.rect.height / HALF)
         && (lines > 1 || ((p.rect.y >= y1 || p.rect.y + p.rect.height <= y0) && (p.rect.x >= x1 || p.rect.x + p.rect.width <= x0)))) : [];
       const panel = stack.some((p) => kindOf(p) === 'plate') || held.length > 0;
       let [T, B] = airDown(ws, y0, y1);
@@ -248,7 +255,39 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       const cap = Math.min(...ws.filter(([k]) => k.ink[1] - y0 <= OFF_PX).map(([k, t]) => (block ? k.cap : capOf(k, t))));
       const line = Math.max(...ws.filter(([k]) => y1 - k.ink[3] <= OFF_PX).map(([k]) => k.base));
       const shift = (cap + line) / HALF - (y0 + y1) / HALF;
-      const down = agreed(downs.map((d) => d + shift));
+      // THE LINES AND THEIR PICTURE AS ONE GROUP (the lead's ruling of Dec 9, 2026, 6:47 AM MT on QUESTION 1 of row O2142: "The lines and a picture that stands over
+      // them, or beside one of them and taller, are ONE GROUP, and the group is what stands in the middle"; "a group is formed only where one binder lays the picture
+      // and the lines as one stack or one pair on ONE plate; nearness alone makes no group"). The judge sees a look, not who laid it: a group is formed only of a
+      // picture that the table of the groups names for the look's screen and the plate's part (`together`, tests/ui/words-middle-groups.json, each row held to a
+      // carried file), and only where it is laid on the plate as the row says: a STACK, clear over or under the lines in their columns; a PAIR, on the rows of ONE
+      // line, clear of that line's ink across and of every other line, and taller than the line; its middle on the plate. Every other picture is read as before.
+      // THE ONE WAY A GROUP IS READ ("the judge reads every group ONE way"): its body runs from its head (the higher of the first line's capitals' top and the
+      // picture's top, by its box as composed) to its foot (the lower of the last line's baseline and the picture's foot); the middle of that body is read against
+      // the face as the body of one word's capitals is: by the paint, by the box and, where the kit's table holds the part, by the lit flat face; off only where
+      // every reading says so in one direction, its figure the least. By the bodies and not by the rooms the file lays, because the rule measures what is painted.
+      // Where a walk from the lines stopped inside the group (at its own picture) the plate's edge stands for the face's. What this reading leaves off is off.
+      const namedFor = block && named(c) ? together.filter((g) => g.on === c.piece.part) : [];
+      const laidAs = (p, as) => p.piece !== undefined && p.piece !== null && namedFor.some((g) => g.as === as && g.with === p.piece.part);
+      const stackOf = stack.filter((p) => laidAs(p, 'stack'));
+      const pairOf = namedFor.length === 0 ? [] : items.slice(j + 1, upto).filter((p) => {
+        if (p.kind === 'text' || (p.alpha ?? 1) <= 0 || !laidAs(p, 'pair') || !holds(cr, p.rect.x + p.rect.width / HALF, p.rect.y + p.rect.height / HALF)) return false;
+        const on = groups.filter((g) => Math.min(p.rect.y + p.rect.height, g.y1) - Math.max(p.rect.y, g.y0) > ONE_ROW_SHARE * (g.y1 - g.y0));
+        return on.length === 1 && p.rect.height > on[0].y1 - on[0].y0 && on[0].words.every(([k]) => p.rect.x >= k.ink[2] || p.rect.x + p.rect.width <= k.ink[0])
+          && groups.every((g) => g === on[0] || p.rect.y + p.rect.height <= g.y0 + OFF_PX || p.rect.y >= g.y1 - OFF_PX);
+      });
+      const members = [...stackOf, ...pairOf];
+      const group = members.length === 0 ? null : { as: stackOf.length === 0 ? 'pair' : pairOf.length === 0 ? 'stack' : 'stack and pair', with: [...new Set(members.map((p) => p.piece.part))] };
+      let readings = downs.map((d) => d + shift);
+      if (group !== null) {
+        const head = Math.min(cap, ...members.map((p) => p.rect.y)); const foot = Math.max(line, ...members.map((p) => p.rect.y + p.rect.height));
+        const body = (head + foot) / HALF;
+        const [Tw, Bw] = airDown(ws, y0, y1);
+        const top = y0 - Tw <= head ? y0 - Tw : cr.y; const bottom = y1 + Bw >= foot ? y1 + Bw : cr.y + cr.height;
+        readings = [body - (top + bottom) / HALF, body - by];
+        if (flat !== null && flat !== undefined) readings.push(body - by - ((flat[0] - flat[1]) / HALF) * (cr.height / e.size[1]));
+        group.head = head; group.foot = foot;
+      }
+      const down = agreed(readings);
       // ACROSS. The pictures beside the words on the container (a seal, an icon, a key's cap): pieces of the kit that reach onto its rows, no part of a bar,
       // and the word's own picture (laid with it by the composer). The readings: by the paint (the air left and right of the ink), by the paint no further
       // than the plate's flat ends (its studs stand outside them, src/ui/part-edges.json), by the box; and, beside a picture, the word with the picture
@@ -268,7 +307,11 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
         const reg = ic && (ic.alpha ?? 1) > 0 ? register[ic.piece?.part] : undefined;
         if (reg?.size === undefined) continue;
         const wd = (ic.h * reg.size[0]) / reg.size[1];
-        own.push(k.icon ? { x: k.icon[0], y: y0, width: k.icon[1] - k.icon[0], height: y1 - y0 }
+        // The paint the page read reaches no further than the picture laid (O2132): a picture `wd` wide touches no more whole columns than `most`, counted from
+        // its end by the word; what the page read beyond them (the rim of the plate, where the picture stands against it) is not the picture's.
+        const most = Math.ceil(wd) + 1;
+        const paint = k.icon ? ((ic.side ?? 'left') === 'left' ? [Math.max(k.icon[0], k.icon[1] - most), k.icon[1]] : [k.icon[0], Math.min(k.icon[1], k.icon[0] + most)]) : null;
+        own.push(paint ? { x: paint[0], y: y0, width: paint[1] - paint[0], height: y1 - y0 }
           : (ic.side ?? 'left') === 'left' ? { x: k.ink[0] - ic.gap - wd, y: y0, width: wd, height: y1 - y0 } : { x: k.ink[2] + ic.gap, y: y0, width: wd, height: y1 - y0 });
       }
       const ends = e !== undefined && kd === 'plate' ? (e.flat_ends ?? (e.face ? [e.face[0], e.face[2]] : null)) : null;
@@ -332,7 +375,7 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       // Under a shade, counted apart once: a row of a plate whose rows are read together is counted with them, not alone.
       const under = ws.some(([, , shaded]) => shaded >= 0) && (block || kd !== 'plate' || lines === 1) ? 1 : 0;
       if (!judged) count(low ? 'no letter or figure' : panel ? 'on a container that holds a plate beside the word' : partial || cut ? 'one row of a container whose other row is set aside' : 'in a box of several rows that is no plate', 1, under);
-      rows.push({ text, part, kind: kd, block, stacked, shade: ws.some(([, , shaded]) => shaded >= 0), size: ws[0][1].sizePx, caps: ws[0][1].caps === true, lift: ws[0][1].lift ?? 0, box: [cr.x, cr.y, cr.width, cr.height], over: overs, rooms: ws.map(([, t]) => ({ box: [t.rect.x, t.rect.y, t.rect.width, t.rect.height], valign: t.valign, lines: t.lines, told: t.told?.length ?? 0, caps: t.caps === true, lift: t.lift ?? 0, icon: t.icon?.side ?? null, size: t.sizePx })), ink: [x0, y0, x1, y1], cap, line, readings: downs.map((d) => Math.round((d + shift) * 10) / 10), down: Math.round(down * 10) / 10, judged, off: judged && Math.abs(down) > OFF_PX, pics: pics.length, own: own.length, places, align: ws.map(([, t]) => t.align).join(' '), readingsAcross: acrosses.map((d) => Math.round(d * 10) / 10), across: Math.round(across * 10) / 10, place,
+      rows.push({ text, part, kind: kd, block, stacked, shade: ws.some(([, , shaded]) => shaded >= 0), size: ws[0][1].sizePx, caps: ws[0][1].caps === true, lift: ws[0][1].lift ?? 0, box: [cr.x, cr.y, cr.width, cr.height], over: overs, rooms: ws.map(([, t]) => ({ box: [t.rect.x, t.rect.y, t.rect.width, t.rect.height], valign: t.valign, lines: t.lines, told: t.told?.length ?? 0, caps: t.caps === true, lift: t.lift ?? 0, icon: t.icon?.side ?? null, size: t.sizePx })), ink: [x0, y0, x1, y1], cap, line, group, readings: readings.map((d) => Math.round(d * 10) / 10), down: Math.round(down * 10) / 10, judged, off: judged && Math.abs(down) > OFF_PX, pics: pics.length, own: own.length, places, align: ws.map(([, t]) => t.align).join(' '), readingsAcross: acrosses.map((d) => Math.round(d * 10) / 10), across: Math.round(across * 10) / 10, place,
         judgedAcross: !low && !block && !cut && !panel && !halved && cls !== '-' && ws.length === 1 && ws[0][1].align === 'center', offAcross: false });
     }
     // THE LINES OF ONE PLATE STAND OVER ONE ANOTHER: a line with no picture of its own, under or over a line of the same container that stands beside
@@ -352,6 +395,39 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
 }
 
 export const OFF = OFF_PX;
+
+// WHERE A WORD THAT IS OFF IS MET (the lead's order of Dec 9, 2026, 10:17 AM MT: "your page check says of each off row whether it is off as the road shows it
+// or in the fixed look only"). No player meets a fixed look: it is the composed file drawn unbound, shown by the door from outside alone. The kinds:
+export const MET = { road: 'road', both: 'both', fixed: 'fixed', absent: 'absent', unshown: 'unshown', noRide: 'noRide' };
+/** What the check says of each kind, in plain words. */
+export const MET_SAID = {
+  [MET.road]: 'OFF AS THE ROAD SHOWS IT',
+  [MET.both]: 'off in the fixed look, and AS THE ROAD SHOWS IT TOO',
+  [MET.fixed]: 'off IN THE FIXED LOOK ONLY (the road shows the same word in the same moment, judged, in the middle; no player meets a fixed look)',
+  [MET.absent]: 'off in a fixed look; the road shows the same moment with NO SUCH WORD JUDGED, so the road says nothing of it',
+  [MET.unshown]: 'off in a fixed look; the table holds no look of the road of this moment, so where a player meets it is NOT READ',
+  [MET.noRide]: 'off in the file; the door opens this screen with NO RIDE, so this check reads no look of the road of it',
+};
+/**
+ * Where the off word `one` is met. `one` and each of `offs` (the off words of the window, `one` among them): `{ screen, moment, live, across, text, part, box }`,
+ * `live` true for a look as the road shows it, `across` true for a word off across and false for one off up and down, `box` the container as [x, y, w, h].
+ * `looks`: the looks of the window's table, `{ screen, moment, live }`. `noRide`: the screens the door opens with no ride (tests/ui/words-middle-road.json).
+ * `middles`: the words of the looks as the road shows them that are judged and stand in the middle, of the same form as `offs`.
+ * A word off in a fixed look is the same word as one OFF on the road where the two are of one screen, one moment and one direction, and of one text, one
+ * part or one place (their containers meet): the three are tried because a binder may write another text, another state of the part, or move the row.
+ * It is off IN THE FIXED LOOK ONLY where the road shows it judged in the middle, and there the word is the same by BOTH its text and its place; where the
+ * road's look of the moment holds no such word judged (the binder wrote another, hid it, or the judge set it aside), the road says nothing of it. So a doubt
+ * falls to the road or is said as a doubt, never to the fixed look alone.
+ */
+export function metWhere(one, offs, looks, noRide, middles = []) {
+  if (noRide.includes(one.screen)) return MET.noRide;
+  if (one.live === true) return MET.road;
+  if (!looks.some((look) => look.live === true && look.screen === one.screen && look.moment === one.moment)) return MET.unshown;
+  const rect = (box) => ({ x: box[0], y: box[1], width: box[2], height: box[3] });
+  const beside = (o) => o.live === true && o.screen === one.screen && o.moment === one.moment && o.across === one.across;
+  if (offs.some((o) => beside(o) && (o.text === one.text || o.part === one.part || meets(rect(o.box), rect(one.box))))) return MET.both;
+  return middles.some((o) => beside(o) && o.text === one.text && meets(rect(o.box), rect(one.box))) ? MET.fixed : MET.absent;
+}
 
 // A WORD THE SCREEN SHOWN BETWEEN HOLDS TOO. The page's painter keeps a word made for one screen for the next that shows the same word (src/ui/paint.ts
 // `wordLabel`: by its text, size, weight, colour and so on, wherever it stands). The measure in the page draws a look with its words and again without; a
