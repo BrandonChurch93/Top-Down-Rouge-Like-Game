@@ -3,12 +3,18 @@
 // sheets builder ... red first (a count of the bitmaps not closed after a land is laid and after it is left;
 // the two sheets alive under the Main menu named in it): each sheet closed once it is on the card and at part").
 // The count and its road are the prober's (his scratch of Dec 6, 2026, 8:56 PM MT, placed here by his word;
-// the road is tests/doorways/ride-first-measure.mjs's: the Title, RIDE, the ride, the run ended by the pause's
-// own buttons, the Defeat screen, its way back to the Main menu). What his scratch measured beside the count
-// (the line's speed, the frames' times, the menus' files) is not here.
+// the road was tests/doorways/ride-first-measure.mjs's: the Title, RIDE, the ride, the run ended by the pause's
+// own buttons). What his scratch measured beside the count (the line's speed, the frames' times, the menus'
+// files) is not here.
+// THE ROAD SINCE Dec 9, 2026 (the lead's pk13; the screens app builder's c21f4cb6): End the run leaves to the
+// Main menu, no Defeat between, and the check walks what a player walks: the confirm's press, then the Main
+// menu. A Defeat stands only after a real death now; this road holds none (PICK: a death by presses in the
+// page is a ride of no known length, and the moment after the land is left, which the ruling asks, is the
+// Main menu's; tests/doorways/heavy-ride.mjs, the prober's, is the road that names a Defeat among its
+// screens. Easiest to undo: a fifth moment after a death, judged with the standing ones).
 //
-// THE COUNT, said at FIVE MOMENTS (the Title stands; a land is laid: the rules' first step; in the ride,
-// `ridden` ms later; the Defeat screen; back at the Main menu): every ImageBitmap that was handed to the card
+// THE COUNT, said at FOUR MOMENTS (the Title stands; a land is laid: the rules' first step; in the ride,
+// `ridden` ms later; back at the Main menu): every ImageBitmap that was handed to the card
 // (texImage2D or texSubImage2D of either WebGL context) and is still alive and not closed, after the browser's
 // own collecting (three rounds of HeapProfiler.collectGarbage over the DevTools line), each with its size,
 // told apart by who made it: "page" (window.createImageBitmap on the page: the kit's, src/ui/paint.ts `keptIo`;
@@ -20,7 +26,7 @@
 // (load.ts `Unpacked`) is the page's, one pixel, and goes to a card only after a lost one.
 //
 // THE LINES IT JUDGES (exit 1 where one fails; all others are said, not judged):
-//   1. a land is laid, in the ride, the Defeat screen: no bitmap made by the library's worker (a land's sheet,
+//   1. a land is laid, in the ride: no bitmap made by the library's worker (a land's sheet,
 //      the common sheet) that was sent to the card is alive and not closed;
 //   2. back at the Main menu: none is alive, and each one whose picture the card no longer holds is named.
 // A PICK of the prober, kept: the common sheet (assets/common/, group base, the same loader) is judged with the
@@ -75,8 +81,8 @@ const judge = (ok, line) => { if (!ok) failed += 1; console.log(`bitmaps: ${ok ?
 
 const LIVE = liveScreens();
 const END = [[LIVE, 'pause'], ['pause', 'run.pause.leave'], ['leave_prompt', 'run.pause.leave_end_btn'], ['end_run_confirm', 'run.pause.leave_end_btn']];
-const [TITLE_RIDE, RESULT, WAY_BACK, MENU] = ['menu.title.ride', 'defeat', 'run.result.main_menu', 'main_menu'];
-const JUDGED_STANDING = ['a land is laid', 'in the ride', 'the Defeat screen'];
+const [TITLE_RIDE, MENU] = ['menu.title.ride', 'main_menu'];
+const JUDGED_STANDING = ['a land is laid', 'in the ride'];
 
 const site = await serveDist(dir);
 const { browser, version, drawing } = await launch({});
@@ -170,11 +176,8 @@ try {
     await count('in the ride');
     let walked = true;
     for (const [i, [screens, id]] of END.entries()) { if (await press(screens, id, true, END.slice(i + 1).flatMap(([on]) => on)) === null) { walked = false; break; } }
-    const result = walked ? await wait((id) => (window.game.screen().id === id && window.game.controls().some((k) => k.enabled) ? Date.now() : null), RESULT) : null;
-    if (result !== null) await count('the Defeat screen');
-    const back = result === null ? null : await press(RESULT, WAY_BACK, false);
-    const menu = back === null ? null : await wait((id) => ((window.game.laid ? window.game.laid().startsWith(`${id}/`) : window.game.screen().id === id) && window.game.controls().some((k) => k.enabled) ? Date.now() : null), MENU);
-    if (menu === null) { lost(`the road was not walked to the ${MENU} (the run ended: ${walked}, the ${RESULT} screen: ${result !== null}, its way back pressed: ${back !== null})`); await context.close(); continue; }
+    const menu = !walked ? null : await wait((id) => ((window.game.laid ? window.game.laid().startsWith(`${id}/`) : window.game.screen().id === id) && window.game.controls().some((k) => k.enabled) ? Date.now() : null), MENU);
+    if (menu === null) { lost(`the road was not walked to the ${MENU} (the run ended by the pause's own buttons: ${walked})`); await context.close(); continue; }
     await page.waitForTimeout(SETTLE_MS);
     await count('back at the Main menu');
 
