@@ -971,9 +971,11 @@ describe('the whole stretches beside a fade: one across a ring\'s seam, laid ove
     for (const colour of [N.edge, N.palette.bright]) expect(cut.filter((p) => p.shape === 'sector' && p.colour === colour).length).toBe(1);
   });
 
-  it('a lane, the sink saying a device pixel\'s length: each whole stretch reaches under the fade beside it by the lap, stretch and fade lie inside the line by the lap on either side, and nothing else moves', () => {
+  it('a lane, the sink saying a device pixel\'s length: each whole stretch reaches under the fade beside it by the lap and is as broad as its piece, a fade lies inside the line by the lap on either side, and nothing else moves', () => {
     // The lines are as broad with the pixel said as without: the two listings differ by the lap alone
-    // (along: out under the fade; across: inside the line as it came, edge-fade-pixels.test.ts, law 1).
+    // (along: a whole stretch out under the fade; across: a FADE inside the line as it came,
+    // edge-fade-pixels.test.ts, law 2; a WHOLE STRETCH as broad as its piece, law 1 as it stands since the
+    // lead's ruling of Dec 9, 2026, 12:32 AM MT: until then it lay inside the line by the lap as a fade does).
     expect(widths(N, POINT_L, true, POINT_L)).toEqual(W);
     const mark = SHAPES['a lane with square ends']!;
     const card = cardOf(mark);
@@ -1003,16 +1005,15 @@ describe('the whole stretches beside a fade: one across a ring\'s seam, laid ove
       expect(wholeBox(p)).toBe(true);
       butPlace({ ...p, sy: 0 }, { ...b, sy: 0 });
       expect(p.sx - b.sx).toBeCloseTo(LAP, 9);
-      // Across: each side of the stretch is drawn in by the lap, or by what a later line covers of it and
-      // the lap (the dark line's side under the pale one): the pale stretch by the lap on either side.
+      // Across: the stretch is as broad as its piece, on either side (the dark one under the pale one as
+      // the whole lines lie): nothing is drawn in.
       const ux = Math.cos(b.rot);
       const uy = Math.sin(b.rot);
       const along = (p.x - b.x) * ux + (p.y - b.y) * uy;
       const across = -(p.x - b.x) * uy + (p.y - b.y) * ux;
       const less = (Math.abs(b.sy) - Math.abs(p.sy)) / 2;
-      expect(Math.min(less + across, less - across)).toBeCloseTo(LAP, 9);
-      if (p.colour === N.palette.bright) expect(Math.max(less + across, less - across)).toBeCloseTo(LAP, 9);
-      else expect(Math.max(less + across, less - across)).toBeGreaterThan(LAP);
+      expect(less + across).toBeCloseTo(0, 9);
+      expect(less - across).toBeCloseTo(0, 9);
       // The end that moved: the place half the lap beyond the stretch's end lies in a fading box of its colour.
       expect(Math.abs(along)).toBeCloseTo(LAP / 2, 9);
       const far = Math.sign(along) * (b.sx / 2 + LAP / 2);

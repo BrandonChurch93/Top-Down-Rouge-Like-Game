@@ -225,6 +225,19 @@ describe('what is laid of a cut ring\'s line paints no device pixel in a colour 
   // The test's own: the drawer's roundings asked, in parts of a device pixel (0: the outlines as made).
   const ROUNDINGS: [string, number][] = [['the outlines as made', 0], ['every corner rounded to a 16th of a device pixel', 16], ['every corner rounded to a 256th of a device pixel', 256]];
 
+  // THE ONE BEND (the lead's ruling of Dec 9, 2026, 12:32 AM MT, "CURE B", (b)). It stood at 0 for every
+  // mark at every rounding before that ruling. Since it a whole stretch of a cut STRAIGHT piece is laid as
+  // broad as its piece came (edge-fade-pixels.test.ts, laws 1 and 1b, and THE PRICE in its head), so at the
+  // rounding to a 16th of a device pixel ALONE a side of a shorter box may fall on a pixel the whole
+  // line's side does not: on a cone's two straight sides. COUNTED on the day with that cure (MARKS 178,
+  // this test's own run): a cone on the computer 1 pixel at one of the four places of the body (of 7396
+  // asked there), a cone on the upright phone 2 pixels at one (of 10761); every other mark, window and
+  // rounding 0, and the two cones 0 by the outlines as made and at a 256th. No more than this is let: the
+  // marks named here, at a 16th, at most STRAYS_16TH at the four places together; all else stays at 0.
+  const STRAYS_16TH = 2;
+  const BENT_AT_16TH: readonly string[] = ['a cone on the computer', 'a cone on the upright phone'];
+  const most = (name: string, window: string, parts: number): number => (parts === 16 && BENT_AT_16TH.includes(`${name} on ${window}`) ? STRAYS_16TH : 0);
+
   for (const [window, px, points] of WINDOWS) {
     for (const [name, { mark, r, about, from }] of Object.entries(MARKS)) {
       for (const [rounding, parts] of ROUNDINGS) {
@@ -241,7 +254,7 @@ describe('what is laid of a cut ring\'s line paints no device pixel in a colour 
             counted.push(`${got.all} (${got.far} far from the body) of ${got.asked}`);
           }
           expect(cuts, 'the body cuts the lines').toBe(WAYS.length);
-          expect(sum, `stray pixels at the ${WAYS.length} places of the body: ${counted.join('; ')}`).toBe(0);
+          expect(sum, `stray pixels at the ${WAYS.length} places of the body: ${counted.join('; ')}`).toBeLessThanOrEqual(most(name, window, parts));
         });
       }
     }

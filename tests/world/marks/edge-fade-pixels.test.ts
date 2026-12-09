@@ -15,25 +15,55 @@
 //     as broad as the piece: another part on the same sides, whose long sides the rasteriser rounds its own
 //     way, so some pixel whose middle lies on a side is painted by the listing and not by the ground's line.
 //     And the stretch is another box at every step of the body.
-//     THE LAW (1): A WHOLE STRETCH OF A CUT STRAIGHT PIECE LIES INSIDE THE BARE PART OF ITS LINE AS IT CAME
-//     (what of the line no later line covers: the pale line lies over a part of the dark one) BY THE LAP ON
-//     EITHER SIDE ACROSS (numbers.ts, STRIP.lap of a device pixel: the lap the whole stretches already reach
-//     along the line), and by no more. So where the ground's own lines lie under the listing no pixel is
-//     painted in a colour the ground's lines do not paint it in, whatever the rounding; over a weapon's
-//     shape each line is narrower by a quarter of a device pixel, and between the dark and the pale one a
-//     quarter of a device pixel shows the weapon's look over the ground's line.
-//     THE FIRST CURE WAS WRONG AND IS SAID (the rev before this law's: each stretch inside its WHOLE piece):
+//     THE LAW (1), AS IT STANDS SINCE THE LEAD'S RULING OF DEC 9, 2026, 12:32 AM MT ("CURE B"): A WHOLE STRETCH
+//     OF A CUT STRAIGHT PIECE IS LAID AS BROAD AS ITS PIECE CAME.
+//     THE LAW (1b), new with MARKS 178 (the lead's order of Dec 8, 2026, 10:46 PM MT, row O2186; the scene
+//     builder's find, his row O1693): INSIDE THE LINE, BEYOND THE FADES, NO DEVICE PIXEL IS LEFT BARE, AND BY
+//     THE OUTLINES AS MADE NONE WEARS ANOTHER COLOUR THAN WITH NO BOX. RED on main 988badfc, all six clauses.
+//     THE LAW (1) OF DEC 7 TO DEC 9, 2026, UNDONE FOR THE WHOLE STRETCHES (it stands for the fades, law 2):
+//     "a whole stretch of a cut straight piece lies inside the bare part of its line as it came (what of
+//     the line no later line covers: the pale line lies over a part of the dark one) by the lap on either
+//     side across (numbers.ts, STRIP.lap of a device pixel), and by no more". It kept every side of a
+//     stretch clear inside the ground's line of its own colour, whatever the rounding. WHAT IT COST, not
+//     seen on the day: a quarter of a device pixel between the dark and the pale stretch, and at each
+//     outer border, was painted by neither, and over a weapon's look that look showed there: pin holes of
+//     1 to 3 px about 13 px apart along the whole rest of a cut line, and notches in both borders.
+//     MEASURED (MARKS 178; no test holds a rasteriser: the scene builder's measuring page on his rides of
+//     Castellan Vane's sweep, LA1.10, a software GPU; every warning step, farther than 60 px from the
+//     lord's box; the iPad 324 steps / the computer 324 / the upright phone 150), main beside this law:
+//       pixels the listing with no box lays and the listing with the box leaves: 22,413 / 17,641 / 18,002
+//         on main; 296 / 160 / 386 with this law;
+//       pixels of the whole still that differ from the still with no box answered: 5,884 / 8,385 / 14,184
+//         on main; 667 / 425 / 903 with this law.
+//     THE PRICE, TAKEN KNOWINGLY BY THE LEAD (his ruling, (3)): this undoes the law of Dec 7 for the whole
+//     stretches, so the fault of that day is back for them where the ground's own line lies under the
+//     listing: a pixel may again be painted that the ground's line does not paint (or one be left) at an
+//     outer border, and the pale and the dark may change places by a pixel at the side they share, at
+//     places that change with the body's step. MEASURED on the same rides and steps with this law: pixels
+//     where pale and dark changed places 295 / 172 / 313 (0 / 1 / 4 on main); pixels of a line where the
+//     listing with no box lays none 288 / 161 / 303 (76 / 12 / 69 on main); the first at most 8 / 5 / 8
+//     a step, the second 5 / 4 / 9; nearly every one at another place at the next step (the same pixel
+//     changed places at two steps next to each other 4 / 8 / 1 times in all). STATED AND MEASURED BY NO
+//     ONE (the lead's subtraction from the figures of law 2 below): of the 539 pixels of the stills of
+//     Dec 7, about 218 were the whole stretches'. WHY IT IS TAKEN (his words): the plan says enemy danger
+//     marks must stay
+//     readable over every weapon effect and that the mark itself is never dimmed
+//     (game-plan/BALANCE-weapons.md l.1208 and l.1210); a hole in the mark's own line over such a look
+//     works against that, while a line one pixel broader on bare ground hides nothing; and by the counts
+//     main flickers far more than this law does.
+//     THE FIRST CURE OF DEC 7 WAS WRONG AND IS SAID (each stretch inside its WHOLE piece by the lap):
 //     the dark stretch still lay under the pale one, and the pale one drawn in bared it: dark pixels in the
 //     pale line (STATED: the dev stills of the walk over the sides, the computer, the step 0: 28 pixels pale
 //     in the picture with the lines not listed and dark as built).
-//     PICK (no line of the plan names a hairline of the listing; kit/FAULTS.md, "flicker or pop"): the lap.
-//     To undo: lay the stretches `over` as broad as before in edge-fade.ts (fadedLine, `inside`).
-//     THE FADES TOO (law 2; STATED: the same stills with the whole stretches cured, the computer, 48 steps:
+//     To undo this law (back to the lap on a whole stretch): in edge-fade.ts (fadedLine) lay the straight
+//     stretches over `within` in the place of `stretch`.
+//     THE FADES (law 2, KEPT by the ruling of Dec 9; STATED: the same stills with the whole stretches cured
+//     by the lap, the computer, 48 steps:
 //     of the pixels that stand off the picture with the lines not listed where the whole lines' listing
 //     changes nothing, 321 were left of 539, 296 of them within 40 px of the knight's box, at the fades): A
 //     FADE OF A CUT STRAIGHT PIECE, AND EVERY FLAT STEP OF ONE, LIES INSIDE THE BARE PART OF ITS LINE BY THE
-//     LAP ON EITHER SIDE as the whole stretch beside it does. So the dark fade and the pale one share no
-//     side any more by a quarter of a device pixel (the lead's word of Dec 7, 2026, 5:44 AM MT, "the dark
+//     LAP ON EITHER SIDE (as the whole stretch beside it did until Dec 9, 2026). So the dark fade and the
+//     pale one share no side any more by a quarter of a device pixel (the lead's word of Dec 7, 2026, 5:44 AM MT, "the dark
 //     box as broad as the dark line alone, the pale box beside it, one shared straight side", is bent by
 //     that much where a device pixel is said: SAID TO THE LEAD with the hand-in, his to rule).
 //     A RING'S WHOLE STRETCHES AND FADES are asked since by edge-fade-ring-pixels.test.ts (law 3: they lie
@@ -101,7 +131,7 @@ const bodyAt = (x: number, y: number): LaidBox => ({ x0: x - BODY.halfWide, y0: 
 const same = (a: Part, b: Part): boolean => a.shape === b.shape && a.x === b.x && a.y === b.y && a.sx === b.sx && a.sy === b.sy && a.rot === b.rot && a.colour === b.colour && a.alpha === b.alpha && a.p0 === b.p0 && a.p1 === b.p1;
 const wholeBox = (p: Part): boolean => p.shape === 'box' && p.alpha === 1;
 
-describe('a whole stretch of a cut straight piece and a fade of it lie inside the bare part of the line as it came, by the lap on either side (laws 1 and 2)', () => {
+describe('a whole stretch of a cut straight piece is as broad as its piece came, and a fade of it lies inside the bare part of the line as it came, by the lap on either side (laws 1, 1b and 2)', () => {
   // Marks with straight sides longer than a body: a lane, a cone, a lane with round ends.
   const MARKS: Record<string, WorldItem> = {
     'a lane with square ends': item('hazard', { look: 'capsule.Heavy', ...AT, x2: AT.x + 1.6, y2: AT.y + 0.6, size: 0.3, ...LIVE }),
@@ -141,7 +171,7 @@ describe('a whole stretch of a cut straight piece and a fade of it lie inside th
 
   for (const [window, px, points] of WINDOWS) {
     for (const [name, mark] of Object.entries(MARKS)) {
-      it(`${name}, on ${window}: every whole stretch a box leaves of a side, and every fade of it, lies inside the side's bare part by the lap on either side, and by no more`, () => {
+      it(`${name}, on ${window}: every whole stretch a box leaves of a side is as broad as the side came, and every fade of it lies inside the side's bare part by the lap on either side, and by no more`, () => {
         const lap = STRIP.lap / px;
         const whole = edges(mark, px, points, null);
         let stretches = 0;
@@ -153,6 +183,8 @@ describe('a whole stretch of a cut straight piece and a fade of it lie inside th
             const cut = edges(mark, px, points, bodyAt(side.x + Math.cos(side.rot) * side.sx * share, side.y + Math.sin(side.rot) * side.sx * share));
             const bare = bareOf(side, colour === N.edge ? piecesOf(whole, N.palette.bright) : []);
             expect(bare[1] - bare[0], 'the side has a bare part broader than two laps').toBeGreaterThan(lap * 2);
+            // Law 1 as it stands since Dec 9, 2026 (the file's head): a whole stretch is as broad as its piece came.
+            const own: [number, number] = [-Math.abs(side.sy) / 2, Math.abs(side.sy) / 2];
             // The side itself is laid no more as it came: the box cuts it.
             expect(cut.some((p) => same(p, side)), 'the box cuts the side').toBe(false);
             let mine = 0;
@@ -163,11 +195,15 @@ describe('a whole stretch of a cut straight piece and a fade of it lie inside th
               // are straight boxes too, about other middles: not asked, the file's head).
               const at = against(side, p.x, p.y);
               if (Math.abs(Math.sin(side.rot - p.rot)) > SAME || Math.abs(at.across) > Math.abs(side.sy) / 2 || Math.abs(at.along) > Math.abs(side.sx) / 2 + Math.abs(p.sx)) continue;
-              const what = wholeBox(p) ? 'a whole stretch' : 'a fade';
               if (wholeBox(p)) mine++;
               else fading++;
-              expect(at.across - Math.abs(p.sy) / 2, `${what} inside the bare part by the lap on the one side, and by no more`).toBeCloseTo(bare[0] + lap, CLOSE);
-              expect(at.across + Math.abs(p.sy) / 2, `${what} inside the bare part by the lap on the other side, and by no more`).toBeCloseTo(bare[1] - lap, CLOSE);
+              if (wholeBox(p)) {
+                expect(at.across - Math.abs(p.sy) / 2, 'a whole stretch as broad as its piece came, on the one side').toBeCloseTo(own[0], CLOSE);
+                expect(at.across + Math.abs(p.sy) / 2, 'a whole stretch as broad as its piece came, on the other side').toBeCloseTo(own[1], CLOSE);
+                continue;
+              }
+              expect(at.across - Math.abs(p.sy) / 2, 'a fade inside the bare part by the lap on the one side, and by no more').toBeCloseTo(bare[0] + lap, CLOSE);
+              expect(at.across + Math.abs(p.sy) / 2, 'a fade inside the bare part by the lap on the other side, and by no more').toBeCloseTo(bare[1] - lap, CLOSE);
             }
             expect(mine, 'the box leaves a whole stretch of the side').toBeGreaterThan(0);
             expect(fading, 'and a fade of it').toBeGreaterThan(0);
@@ -175,6 +211,75 @@ describe('a whole stretch of a cut straight piece and a fade of it lie inside th
           }
         }
         expect(stretches, 'whole stretches were asked').toBeGreaterThan(0);
+      });
+    }
+  }
+
+  // LAW 1b (the lead's order of Dec 8, 2026, 10:46 PM MT: "the REST of the line shows pin holes of 1 to 3 px
+  // about 13 px apart, further than 60 px from the box"): asked at the middles of the device pixels, by the
+  // outlines as made, as a drawer with hard edges and no rounding paints them. The uppermost whole part on
+  // a pixel says its colour. (What a drawer's rounding adds is the price said in the file's head; the
+  // rounding to a 16th and to a 256th is asked by edge-fade-ring-pixels.test.ts.)
+  const top = (parts: readonly Part[], x: number, y: number): number | null => {
+    for (let k = parts.length - 1; k >= 0; k--) if (parts[k]!.alpha === 1 && inPart(parts[k]!, x, y)) return parts[k]!.colour;
+    return null;
+  };
+  // The test's own: how far from a whole stretch's two ends along the line a pixel is asked (device pixels).
+  const CLEAR = 1;
+  for (const [window, px, points] of WINDOWS) {
+    for (const [name, mark] of Object.entries(MARKS)) {
+      it(`${name}, on ${window}: where a box cuts a side, no pixel inside the line beyond the fades is left bare, and none wears another colour than with no box (law 1b)`, () => {
+        const lap = STRIP.lap / px;
+        const whole = edges(mark, px, points, null);
+        const dark = piecesOf(whole, N.edge)[0]!;
+        // The pale piece of the same side: turned as it, beside its middle.
+        const pale = piecesOf(whole, N.palette.bright).find((q) => {
+          const at = against(dark, q.x, q.y);
+          return Math.abs(Math.sin(dark.rot - q.rot)) <= SAME && Math.abs(at.along) <= Math.abs(dark.sx) / 4 && Math.abs(at.across) <= (Math.abs(dark.sy) + Math.abs(q.sy)) / 2;
+        });
+        expect(pale, 'the side has a pale line on it').toBeDefined();
+        // The line's two borders across, from the dark piece's middle.
+        const off = against(dark, pale!.x, pale!.y).across;
+        const lo = Math.min(-Math.abs(dark.sy) / 2, off - Math.abs(pale!.sy) / 2);
+        const hi = Math.max(Math.abs(dark.sy) / 2, off + Math.abs(pale!.sy) / 2);
+        // A body on the side at each share of it, and one at the side's own end (a lord at his cone's apex).
+        const bodies = [...ALONG, -0.5].map((share) => bodyAt(dark.x + Math.cos(dark.rot) * dark.sx * share, dark.y + Math.sin(dark.rot) * dark.sx * share));
+        let asked = 0;
+        let bare = 0;
+        let other = 0;
+        let more = 0;
+        for (const box of bodies) {
+          const cut = edges(mark, px, points, box);
+          expect(cut.some((p) => same(p, dark)), 'the box cuts the side').toBe(false);
+          // The whole stretches of the side, along it.
+          const spans: [number, number][] = [];
+          for (const p of cut) {
+            if (!wholeBox(p) || p.colour !== N.edge || whole.some((w) => same(w, p))) continue;
+            const at = against(dark, p.x, p.y);
+            if (Math.abs(Math.sin(dark.rot - p.rot)) > SAME || Math.abs(at.across) > Math.abs(dark.sy) / 2 || Math.abs(at.along) > Math.abs(dark.sx) / 2 + Math.abs(p.sx)) continue;
+            spans.push([at.along - Math.abs(p.sx) / 2 + CLEAR / px, at.along + Math.abs(p.sx) / 2 - CLEAR / px]);
+          }
+          expect(spans.length, 'the box leaves a whole stretch of the side').toBeGreaterThan(0);
+          const reach = Math.abs(dark.sx) / 2 + (hi - lo);
+          for (let j = Math.floor((dark.y - reach) * px); j <= Math.ceil((dark.y + reach) * px); j++) {
+            for (let i = Math.floor((dark.x - reach) * px); i <= Math.ceil((dark.x + reach) * px); i++) {
+              const x = (i + 0.5) / px;
+              const y = (j + 0.5) / px;
+              const at = against(dark, x, y);
+              if (at.across < lo || at.across > hi || !spans.some(([a, b]) => at.along >= a && at.along <= b)) continue;
+              const was = top(whole, x, y);
+              const is = top(cut, x, y);
+              asked++;
+              // At a border of the line a stretch may end the lap short of it: nothing there, or the line's colour.
+              const border = at.across < lo + lap * (1 + SAME) + SAME || at.across > hi - lap * (1 + SAME) - SAME;
+              if (is === null) { if (!border) bare++; }
+              else if (is !== was) other++;
+              if (was === null && is !== null) more++;
+            }
+          }
+        }
+        expect(asked, 'pixels of the whole stretches were asked').toBeGreaterThan(100);
+        expect({ bare, other, more }, 'pixels inside the line left bare, pixels in another colour than with no box, pixels painted where the line with no box paints none').toEqual({ bare: 0, other: 0, more: 0 });
       });
     }
   }
