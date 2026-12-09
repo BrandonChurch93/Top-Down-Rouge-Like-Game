@@ -1326,7 +1326,8 @@ function roundBodies(state: State, ctx: Ctx, shoves: readonly Shove[], shoved: V
  *    way would be against the thumb, and his own riding would take it back on the next tick: he would
  *    rock in the corner. He is out the free side from the tick he lets go or steers any other way.
  *  - Both are free and they are one way (they end on one spot: from where he stands the wall stops no
- *    more of the shove): the side that way lies on, whatever he steers; his riding is his own.
+ *    more of the shove): the side that way lies on, whatever he steers; his riding is his own. On the
+ *    rim to a hair, where neither way has a length: the side that leads away from the body's middle.
  *  - Both are free and his steer has a part along the wall: his way.
  *    PICK (addendum 008, rule 2, "a part along the wall", and its leave to build a pick where a measure
  *    speaks against a bound): the wall's line is taken under the body, from the one way's end to the
@@ -1363,8 +1364,16 @@ function sideOf(state: State, ctx: Ctx, s: Shove, tx: number, ty: number): Side 
   const ly = left.at.y - right.at.y;
   const line = Math.sqrt(lx * lx + ly * ly);
   // The two ways are one: from here on the wall stops nothing of the shove, and what it stopped on this
-  // tick goes the side that way lies on.
-  if (!(line > s.reach * WAY_TIE)) return (left.at.x - r.pos.x) * tx + (left.at.y - r.pos.y) * ty < 0 ? -1 : 1;
+  // tick goes the side that way lies on. On the rim to a hair (standingWay) neither way has a length and
+  // the way lies on no side: then the side that leads away from the body's middle, where the rim is a
+  // hair off (rule 2: "the way that brings him clear soonest"). The other side's step along the wall ends
+  // on the far rim, through the body: MEASURED before this line, Dec 9, 2026, at a long wall with a prop
+  // down it, the middle a hand down the wall and the thumb held down: carried back under the body every
+  // 24 ticks (tests/sim/rider/shove-round-clauses.test.ts, "on the rim to a hair").
+  if (!(line > s.reach * WAY_TIE)) {
+    const lies = left.far > 0 ? (left.at.x - r.pos.x) * tx + (left.at.y - r.pos.y) * ty : (r.pos.x - s.body.pos.x) * tx + (r.pos.y - s.body.pos.y) * ty;
+    return lies < 0 ? -1 : 1;
+  }
   const thumb = (steer.x * lx + steer.y * ly) / line;
   // How far the body's middle lies toward the left way's end along that line, from where he stands: a
   // thumb that points back under the body turns no shove (backUnder).

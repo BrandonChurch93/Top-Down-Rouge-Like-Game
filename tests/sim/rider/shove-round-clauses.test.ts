@@ -330,3 +330,30 @@ describe('shoveWay with a prop on the wall (rule 3)', () => {
     expect(bad.join('\n')).toBe('');
   });
 });
+
+// The cure of Dec 9, 2026 (the sweep's finding, mailed 1:05 PM MT): within a hair of the body's rim both ways
+// round have no length, and the side was then the fixed turn's whatever lay that way; where that was the
+// side of the body's middle, the step along the wall ran to the far rim, through the body. MEASURED before
+// the cure, on a trace: a long wall, a prop down it, the middle a hand down the wall, the thumb held down:
+// carried back under the body every 24 ticks for as long as he steered so.
+describe('on the rim to a hair (rule 2: "the way that brings him clear soonest")', () => {
+  for (const wall of WALLS) {
+    it(`at ${wall}: once he is clear of the body the way round never carries him back under it, whatever he steers and wherever a prop stands`, () => {
+      const bad: string[] = [];
+      for (const lay of LAYS) {
+        for (const s of STEERS) {
+          for (const { deep, off } of CASES) {
+            const sc = scene(wall, deep, off, lay.more);
+            steer(sc.f, s.x, s.y);
+            for (let i = 0; i < CHORD + CHORD; i++) {
+              const far = apart(sc.f, sc.e);
+              tick(sc.f);
+              if (far >= REACH - NEAR && !(apart(sc.f, sc.e) >= REACH - NEAR)) bad.push(`${lay.name}, steering ${s.name}, depth ${deep}, off ${off}, tick ${i}: ${REACH - apart(sc.f, sc.e)} under it again`);
+            }
+          }
+        }
+      }
+      expect(bad.join('\n')).toBe('');
+    });
+  }
+});
