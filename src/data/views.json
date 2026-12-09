@@ -6646,6 +6646,45 @@
             ]
           },
           "regular": "Split, Splitter on death",
+          "second": {
+            "beat": "tell",
+            "cues": {
+              "E076": [
+                {
+                  "key": "enemy_la2_bramble_pod|Backlog Brood|tell",
+                  "trigger": "attackBeat"
+                },
+                {
+                  "key": "enemy_la4_sand_wraith|Backlog Brood|tell",
+                  "trigger": "attackBeat"
+                },
+                {
+                  "key": "enemy_la5_frost_revenant|Backlog Brood|tell",
+                  "trigger": "attackBeat"
+                },
+                {
+                  "key": "enemy_la6_ember_husk|Backlog Brood|tell",
+                  "trigger": "attackBeat"
+                },
+                {
+                  "key": "enemy_la7_glamour_changeling|Backlog Brood|tell",
+                  "trigger": "attackBeat"
+                },
+                {
+                  "key": "enemy_la8_shattered_idol|Backlog Brood|tell",
+                  "trigger": "attackBeat"
+                }
+              ],
+              "E077": [
+                {
+                  "key": "enemy_la3_leech_broodmother|Backlog Brood|tell",
+                  "trigger": "attackBeat"
+                }
+              ]
+            },
+            "trigger": "attackBeat",
+            "words": "the second quieter from beneath the crust"
+          },
           "trigger": "enemyBeat",
           "words": "Two separate split or chitter cues, the second quieter from beneath the crust."
         }

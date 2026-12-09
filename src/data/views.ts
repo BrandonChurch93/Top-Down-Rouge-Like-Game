@@ -771,7 +771,9 @@ export type EliteMoveCard =
 /** An elite card's sound: its attack, its behaviour, the card and the attack of the regular's move it is the form of, whether a line of the sound triggers names its attack already (ownSound: it adds a sound of its own), and how many lines of the regular's it takes. */
 export interface EliteMoveSound { attack: string; behaviour: string; regular: string; regularAttack: string; ownSound: boolean; lines: number }
 /** The sound of an elite card played at its body's death: the regular's card, the trigger of a death, the cues of the regular's move with the lines that start them at a death (the key names the body alone; the form is the signal's), and the plan's words of the card's sound. */
-export interface EliteMoveDeathSound { regular: string; trigger: SoundTriggerName; cues: Record<string, SoundTriggerLine[]>; words: string }
+export interface EliteMoveDeathSound { regular: string; trigger: SoundTriggerName; cues: Record<string, SoundTriggerLine[]>; words: string; second?: EliteMoveSecondCue }
+/** The second cue of an elite card played at a death, where the card's own block gives one: the trigger and the beat the rules say it by, one line a body under each cue of the card's first cue, and the plan's words of its sound (the plan's sound list gives it no level). */
+export interface EliteMoveSecondCue { trigger: SoundTriggerName; beat: string; cues: Record<string, SoundTriggerLine[]>; words: string }
 /** A land rule of the plan's table of caps and frequency, by the name its row gives it. */
 export type LandRuleTargetName =
   | "Briar Snags"
@@ -1268,6 +1270,14 @@ export function eliteMoveSoundLines(cue: string): SoundTriggerLine[] {
 export function eliteMoveDeathLines(cue: string): SoundTriggerLine[] {
   for (const card of views.eliteMoveSounds.onDeath.order) {
     const lines = (views.eliteMoveSounds.onDeath.cards[card]?.cues as Record<string, SoundTriggerLine[] | undefined> | undefined)?.[cue];
+    if (lines) return lines;
+  }
+  return [];
+}
+/** The lines that start a cue at the second cue of an elite card played at its body's death (views.eliteMoveSounds.onDeath, the card's second): a beat of the card's own attack, one line a body; the plan gives the second's sound in words alone (second.words) and no level; none for a cue of no such card. */
+export function eliteMoveSecondLines(cue: string): SoundTriggerLine[] {
+  for (const card of views.eliteMoveSounds.onDeath.order) {
+    const lines = (views.eliteMoveSounds.onDeath.cards[card]?.second?.cues as Record<string, SoundTriggerLine[] | undefined> | undefined)?.[cue];
     if (lines) return lines;
   }
   return [];

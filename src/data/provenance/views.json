@@ -12189,7 +12189,11 @@
     "line": 157,
     "onDeath": {
       "Backlog Brood, elite Splitter on death": {
-        "line": 352
+        "line": 352,
+        "second": {
+          "line": 351,
+          "words": "Start the second cue"
+        }
       }
     },
     "where": "pipeline/elite-move-sounds.where.tsv",
