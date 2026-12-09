@@ -838,7 +838,7 @@ const barUnit = (family: Family): number => (rules.shapes as unknown as Record<s
  * pixels of one layout unit there. Both are pills (their radius half the width). The thumb's gold is the first
  * colour of the record's gradient, as every gradient of this composer is (the header of this file).
  */
-function scrollBar(box: Rect, over: number, at: number, scale: number, family: Family, alpha: number): { items: Item[]; track: Rect; thumb: Rect } | null {
+function scrollBar(box: Rect, over: number, at: number, scale: number, family: Family, alpha: number, held: boolean): { items: Item[]; track: Rect; thumb: Rect } | null {
   const trackPaint = parsePaint(BAR.track);
   const thumbPaint = parsePaint(BAR.thumb);
   if (trackPaint === null || thumbPaint === null || over <= 0) return null;
@@ -847,8 +847,12 @@ function scrollBar(box: Rect, over: number, at: number, scale: number, family: F
   const length = Math.max(Math.min(box.height, BAR.min_thumb * barUnit(family) * scale), box.height * box.height / rows);
   const track: Rect = { x: box.x + box.width - width, y: box.y, width, height: box.height };
   const thumb: Rect = { x: track.x, y: box.y + (box.height - length) * (at / over), width, height: length };
-  const pill = (rect: Rect, fill: Paint): Item => ({ kind: 'rect', rect, fill, stroke: null, strokeW: 0, radius: width / 2, alpha });
-  return { items: [pill(track, trackPaint), pill(thumb, thumbPaint)], track, thumb };
+  const pill = (rect: Rect, fill: Paint, piece?: Piece): Item => ({ kind: 'rect', rect, fill, stroke: null, strokeW: 0, radius: width / 2, alpha, ...(piece === undefined ? {} : { piece }) });
+  // THE THUMB IS THE KIT'S PICTURE where the kit holds it (`held`: the look sample's settings.173; STAND-INS.md
+  // "settings 173", entry 3.17: "Thumb: pointed ends fixed, run plain, 36 px wide. Track by code"): the kit's
+  // strip laid STANDING in the thumb's box (`Piece.upright`), over the gold pill, which is its face until the
+  // picture has come and where the kit has let it go. The track stays by code, by the same entry.
+  return { items: [pill(track, trackPaint), pill(thumb, thumbPaint, held ? { part: BAR_THUMB, pt: scale, upright: true } : undefined)], track, thumb };
 }
 
 /** The parts a layout file names for a bar it draws itself (the pan bar of the sideways phone's World Map). */
@@ -1529,7 +1533,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         // no arrow caps"), by the record's rule (research/round7/compose/SCHEMA.md l.157; compose.py l.1438): at the
         // box's right edge, inside it, the family's `scrollbar_w` wide; the track as high as the box; the thumb as
         // long as the box is of the rows, never under `min_thumb`, and as far down as the list has been moved.
-        const bar = el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a);
+        const bar = el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a, options.cut?.(BAR_THUMB) === true);
         if (bar !== null) items.push(...bar.items);
         scrolls.push({ name: el.name, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }) });
         // A control of the list (of the innermost list that scrolls): where the list must stand for it to be whole
@@ -1570,7 +1574,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         const shift = (r: Rect): Rect => ({ ...r, x: r.x + by.x, y: r.y + by.y });
         for (let i = from; i < items.length; i++) carry(items[i]!, by.x, by.y);
         for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = shift(found[i]!.drawn);
-        const bar = told === 'x' || el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a);
+        const bar = told === 'x' || el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a, options.cut?.(BAR_THUMB) === true);
         if (bar !== null) items.push(...bar.items);
         scrolls.push({ name: el.name, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }), ...(told === 'x' ? { axis: told } : {}), place: true, ...(lead === undefined ? {} : { lead: lead.name }) });
         // A control of the window: where the thing must stand for it to be whole in the window (as a list's, above), in the first window's pixels.

@@ -398,7 +398,12 @@ export const COMMITTED_FAULTS: readonly string[] = read.faults;
  * `frame()`), which on the computer is not the pt. With no `unit` the band is laid by `pt`, as before.
  * `floor` is the element's own word for what lies behind its frame: a floor's name, or false for a hollow frame.
  */
-export interface Piece { part: string; state?: string; pt: number; unit?: number; slice_pt?: number; floor?: string | false }
+/**
+ * `upright`: a `turned` plate asked STANDING, the file as it is, its caps at the top and the foot and as wide as
+ * the box (the thumb of a list's scroll bar, which scrolls down: src/ui/compose.ts `scrollBar`; the look
+ * sample's settings.173). Without it a turned part is read lying down, as its row says.
+ */
+export interface Piece { part: string; state?: string; pt: number; unit?: number; slice_pt?: number; floor?: string | false; upright?: true }
 
 /**
  * How a part is put on the canvas. `slices`: the picture cut at `cut`, drawn `width` by `height` of its own
@@ -449,6 +454,24 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
   const { name, row } = hit;
   const address = addressOf(row.file);
   const bleed = row.bleed ?? NO_BLEED;
+  // A turned plate asked standing (`Piece.upright`): the file as it is, never turned by the painter. The row's
+  // caps and bleed are of the picture as read, lying, its top at the left: the read picture's left is the file's
+  // top, its top the file's right, its right the file's foot, its foot the file's left. As wide as the box; a
+  // box shorter than the two caps draws them smaller, so no cap lies over the other.
+  if (piece.upright === true && row.turned === true && row.kind === 'plate') {
+    const out: Sides = { left: bleed.bottom, top: bleed.left, right: bleed.top, bottom: bleed.right };
+    const caps = { top: row.caps?.[0] ?? 0, bottom: row.caps?.[1] ?? 0 };
+    let scale = rect.width / (row.size[0] - out.left - out.right);
+    if (caps.top + caps.bottom > 0) scale = Math.min(scale, rect.height / (caps.top + caps.bottom));
+    if (!(scale > 0)) return STAND_IN;
+    return {
+      kind: 'slices', part: name, address, scale,
+      cut: { left: out.left, top: caps.top + out.top, right: out.right, bottom: caps.bottom + out.bottom },
+      x: rect.x - out.left * scale, y: rect.y - out.top * scale,
+      width: rect.width / scale + out.left + out.right, height: rect.height / scale + out.top + out.bottom,
+      ...(row.ink === true && row.ink_colour !== undefined ? { ink: row.ink_colour } : {}),
+    };
+  }
   // A turned picture is read lying down: its file's height is its width as read. What is laid is told of the
   // picture as read (its sides, its place and its size); `turned` tells the painter to lay the file a quarter back.
   // A picture drawn in one ink is laid as any other; `ink` tells the painter the colour.
