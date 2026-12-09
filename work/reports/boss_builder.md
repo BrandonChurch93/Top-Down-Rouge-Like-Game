@@ -2,7 +2,8 @@
 
 ## J 99: ONE HEAD: O954 (BossFight.openIds, THE FRAME WRITES IT) MERGED UNDER THE LINE OF J 98; THE ONE LINE OF bombardier-la5.test.ts MOVED BY THE LEAD'S RULING; NO STORED RIDE MOVES BY EITHER
 
-WRITTEN 12:54 PM, Dec 9, 2026 MT (the clock read). THE HEAD: agent/boss-39, this commit (the report alone)
+WRITTEN 12:53 PM, Dec 9, 2026 MT (the clock read: 12:53:56; a first commit of this section said 12:54, set
+right in the commit over it). THE HEAD: agent/boss-39, the report's commits (the report alone)
 over the merge c4e8b757ee40ab0d054cd2819355fb86086a7b18, whose parents are 708e6499ab84b8ac300b368e0cf80f9b03064734
 (the one line, over J 98 1b63bf54) and 29f34c819d5c2d1afcd40f84bfb149e875b61961 (O954, agent/boss-openids, over
 1d187494). Main 988badfc is under it. Everything below was MEASURED on the tree of c4e8b757 unless it says
