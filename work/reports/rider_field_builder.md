@@ -1,3 +1,105 @@
+## Dec 9, 2026, 8:18 AM MT: rf11, A BODY BORN OF ANOTHER BODY IS NO CARRIER (the lead's order of 6:18 AM; OWED O2271), one clause in mayCarry, a failing test first; HELD for the round that stores the rides anew
+
+Branch `agent/rider-field-carrier-natural`, made from my newest taken piece
+1453838a4126048d6a9671c1ca78e625eb7ec228 (agent/rider-field-first-ten-sweep; main
+988badfcc1f3260a6bc346f61221a67cef699955, T61, lies under it by the merge 1a8a04e5; never rebased, never
+forced). Three commits: 3c0d95be0 the failing test, a15d7a32c4da7fa393d623a1bfc6189c80f2ff24 the cure, and
+this report. The paths of mine that move: src/sim/field/index.ts (mayCarry, one clause and its comment),
+tests/sim/field/carrier-natural.test.ts (new) and this report. No MANIFEST moved, no stored ride written, no
+PICK new (the order names the reading). Free disk 2576 MB (MEASURED `df -m`, 8:18 AM).
+
+THE FAULT (found by the contract builder, his probe's figures STATED in the lead's mail, held by no test of
+his): markCarriers asks mayCarry of each new body, and mayCarry took every body of the enemies of form
+regular but a Plunderer. A Summoner's summon and a Small Child of a Splitter are of form regular and die
+paying nothing (the enemies' paysNothing, src/sim/enemies/index.ts l.2056 to l.2057, by read: field.drop is
+not called for them), so a food mark or a tactical reservation on one of them was an item lost.
+THE PLAN: BALANCE-build.md l.130, "Eligible carrier means a natural, payout-eligible ordinary regular, not a
+scripted helper, summoned no-loot body, elite, boss or Plunderer"; l.127, "no helper or no-loot child drops";
+l.122, the food mark goes to "the next eligible regular in stable order".
+MY READ OF Enemy.parent AGREES WITH THE LEAD'S: src/sim/enemies/index.ts l.1950 (`of` is the parent's id,
+else small.of) and l.1951 (the spawn is called with `parent: of`); the birth itself writes it on the body.
+
+THE RED FIRST (MEASURED, 7:05 AM, the real tree at 3c0d95be0, src as taken):
+`npx vitest run tests/sim/field/carrier-natural.test.ts --reporter=json`: 7 tests, 0 passed, 7 failed (the
+child takes the mark; two draws of prop.drop are made where one natural regular stands).
+tests/sim/field/carrier-natural.test.ts, 7 tests, reading my own bag (state.field.own) alone:
+ for each of a summon and a Small Child (a body of form regular with a parent):
+ (1) it comes while a food mark waits: it takes no mark, and the mark still waits;
+ (2) it comes on one tick with a natural regular after it: the natural one is "the next eligible regular in
+     stable order" and takes the mark;
+ (3) at a tactical draw: nothing is drawn for it and it holds no reservation; the natural regular after it
+     is drawn (the scripted stream prop.drop is read once, not twice);
+ and (4) by the enemies' own birth: a body spawned by enemies.spawn with a parent (as the birth of a child
+     spawns it) is no carrier; the same body spawned with none is.
+THE CURE: mayCarry ends `&& e.parent === undefined`. The word is read, not the parent: a child whose parent
+is dead and gone is a child still.
+
+MEASURED ON a15d7a32c4da7fa393d623a1bfc6189c80f2ff24 (tree 79291bc4ba659983aa8b8234fa74dd97b380f3e9), niced:
+ - the gate, 7:06:07 to 7:36:29 AM: `npx tsc --noEmit` exit 0; `node tools/replay.mjs` over all 21 stored
+   rides (below); `npx vitest run tests/sim/rider tests/sim/field`: 114 files passed, 2,275 tests = 2,274
+   passed + 1 expected fail, 0 failed, 0 skipped, 749.20 s. Beside it: one push of the branch at its start
+   (7:06 AM), reads of files by rg and sed, and nothing that ran a test.
+ - the new file alone and tests/sim/field/tactical.test.ts, 7:05 AM, the cure in the working tree: 2 files,
+   20 passed (7 and 13).
+
+THE STORED RIDES (MEASURED, `node tools/replay.mjs`, 7:06 to 7:24 AM, with the cure): 13 of 21 equal at
+every checkpoint and at the end; 8 MOVE, each at the first checkpoint named:
+ - replays/la1-5-all-seed-0.json, checkpoint 84 of 137 (step 25516)
+ - replays/la7-5-all-seed-0.json, checkpoint 14 of 130 (step 4097)
+ - judged/la1-10-all-seed-20261203-ipad.json, checkpoint 152 of 191 (step 47255)
+ - judged/la1-5-none-seed-20261202-wide.json, checkpoint 75 of 107 (step 30727)
+ - judged/la1-8-none-seed-20261203-wide.json, checkpoint 28 of 42 (step 10492)
+ - judged/la1-8-none-seed-20261204-phone-sideways.json, checkpoint 29 of 40 (step 10536)
+ - judged/la1-8-none-seed-20261206-phone-upright.json, checkpoint 23 of 35 (step 10759)
+ - judged/la1-8-none-seed-20261207-ipad.json, checkpoint 23 of 40 (step 10648)
+ The 13 that hold: the four rides of la1-1 in replays/, the six of la1-1 in judged/, and judged/la1-5 on the
+ iPad, the sideways phone and the upright phone.
+ THE SAME 8 WITHOUT THE CURE (MEASURED, 7:36:41 to 7:44:14 AM, alone: the field's index.ts of 3c0d95be0 laid
+ over the file, the 8 played, the file put back, `git status --short` empty): 8 of 8 equal at every
+ checkpoint and at the end. So the cure alone moves them: it takes draws of prop.drop away for the children
+ born while the wave clock runs, and every draw of that stream after them falls elsewhere.
+
+WHICH TESTS THAT READ A STORED RIDE FAIL WITH IT (MEASURED, 7:44:23 to 8:17:34 AM, alone, niced, on a15d7a32):
+ `npx vitest run` over the 50 test files outside my folders that read replays/ or judged/, by name, by the
+ folder or through a helper that does (the list by rg; the files of my own folders that read one ran in the
+ gate above and all passed): 48 files passed, 2 FAILED; 1,016 tests = 1,003 passed, 9 FAILED, 4 skipped
+ (four measures skipped by their own files).
+ - tests/capture/players-ride.test.ts, 8 of 33 failed: "every stored ride is a player's ride ... passes the
+   guard, played whole", once for each of the 8 rides named above and for no other.
+ - tests/bots/courtier-ride.test.ts, 1 of 4 failed: "the stored ride of the Lantern Courtier's fight is the
+   ride this tree's rider rides: his inputs to the end of her fight are the file's" (replays/la7-5-all-seed-0).
+   The same file with the field's index.ts of 3c0d95be0 laid over and put back (MEASURED, 8:18 AM): 4 of 4
+   passed. players-ride.test.ts was not run again without the cure (18 minutes): the 8 rides are equal
+   without it by the tool, above.
+ The 48 that pass with it, among them tests/bots/replays.test.ts, tests/sim/integration/stored-rides.test.ts,
+ tests/sim/boss/warlord-stored-rides.test.ts, tests/sim/boss/lords/pikes-what.test.ts,
+ tests/scenes/level/fence-cut-ride.test.ts and tests/ui/hand-pictures-played.test.ts: UNKNOWN to me why each
+ holds on a moved ride (I did not read them one by one); a ride stored anew may still move what they find.
+ Outside vitest: `node tools/replay.mjs` fails on the 8 (above), so `npm run replay` and every gate that
+ plays the stored rides fail with this sha until the rides are stored anew.
+
+NOT RUN: the whole `npm test` (2,293 test files by count of an earlier day; I ran my two folders and the
+files that read a stored ride), `npm run build`, the bots, the play proof, any test file outside my folders
+that reads no stored ride. The red was not seen again on a whole ride: the contract builder's two rides
+(seeds 20261205 and 20261206) are his probe, STATED.
+UNKNOWN: whether a ride stored anew passes the judges as the old ones did (the cure moves food and tactical
+marks to natural bodies, so more of them pay out: an item more here and there in the levels that have
+Summoners or Splitters).
+
+THREE NOTES FOR THE LEAD, by read, none a cure of mine:
+ (a) AN ELITE'S CHILD. A hound of Kennel Call and any other child an elite raises carries a parent too; by
+     read it is no summon of the Summoner's kind (isSummon, src/sim/enemies/summoner.ts l.44) and no Small
+     Child, so paysNothing lets it pay as an ordinary body. With the cure it takes no mark either, by the
+     order's word "a body with a parent is not natural" and l.130's "summoned no-loot body". If the plan
+     means such a child to carry, the clause to read is the enemies' paysNothing and not the parent; I have
+     no way to ask it from my folder (it is not exported), so I built the order's word. STATED.
+ (b) THE COIN FLAG OF A SUMMON. enemies.spawn (src/sim/enemies/index.ts l.2407) draws gold.carrier for
+     every body of form regular, a summon among them, and sets carriesGold; paysNothing then pays nothing.
+     A Small Child's flag is set false at its birth (l.1963); a summon's is not, by read. If a picture reads
+     carriesGold, a summon may show a coin it will not pay. The enemies builder's; STATED, not probed.
+ (c) THE RIDES. Every ride in which a child was born while the wave clock ran moves (8 of the 21 stored), so
+     this sha stands HELD for the round that stores the rides anew, as ordered.
+
 ## Dec 9, 2026, 5:59 AM MT: THE THREE FILES OF WALLS, barriers.ts, maps.ts, solids.ts OF src/sim/field (the lead's order of 2:16 AM, its last part, and his yes of 4:37 AM; OWED O2221, its last part), TESTS ALONE, over c2542e52
 
 Branch `agent/rider-field-first-ten-sweep`, one commit of tests over my taken hand-in
