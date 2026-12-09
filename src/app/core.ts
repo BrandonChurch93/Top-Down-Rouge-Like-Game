@@ -2026,13 +2026,23 @@ export function createCore(options: CoreOptions): Core {
     if (route === 'restart' && readsOnly()) leaveRun(); // a page that reads only starts no ride (exact-rules l.129, H6)
     else if (route === 'restart' && last !== null) {
       // Restart: the same level and loadout, a new seed, at once (work/PHASE-1-MAP.md 6.1, Pause).
-      const again = last;
+      // RULED (the lead, Dec 9, 2026, 12:32 AM MT): "a Restart ends a run and begins a later one. Its start is
+      // the start of the ride before but for three things: firstRun is false; the view is the view of the
+      // window as it stands at the confirm, what a fresh ride of that window would hold; the cap row is the
+      // row of the window as it stands. All else as today." (game-plan/GAME-PLAN-exact-rules.md l.49, D2: "If
+      // no chest was touched in that run, the teaching count is not transferred to a later run"; l.227, J21:
+      // "no later run gets the first-run count override". RunStart.view, src/sim/contract/types.ts: "the start
+      // must hold it; a later change of the window arrives as the input `view`", and none arrives after a
+      // Restart: a window turned or a Text size changed in the ride before would else stand stale in the new one.)
       const seed = mix32(options.seed + begun());
+      const start = structuredClone(last.start);
+      start.firstRun = false;
+      // The strip of the level's first bar, as `startOf` lays it for a ride a screen begins.
+      start.view = viewNow(barMemoAtStart(data.level(start.level).fights).told);
       // PICK (kit/addenda/032, rule 4, src/app/review-door.ts pick 5 (c)): a Restart is a start, and in the review
-      // copy it carries what the door says now. With no door the start is the very one, as before.
-      const start = review === null ? again.start : structuredClone(again.start);
+      // copy it carries what the door says now.
       review?.atStart(start);
-      begin(start, seed, again.capRow);
+      begin(start, seed, capRowOfWindow());
       keepRide();
     } else if (route === 'leave') leaveRun();
   }
