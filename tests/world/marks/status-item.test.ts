@@ -475,3 +475,63 @@ describe('MARKS 172: a sheet tool of the marks says the size over a plain foe by
     expect(text.includes('"settings.json"')).toBe(true);
   });
 });
+
+describe('MARKS 173: a sheet tool of the status marks says the mark\'s own size from the data, typed in no line', () => {
+  const DEV = 'src/world/marks/dev';
+  /** The mark's own size said as so many L, with or without noughts after it. Made from the data. */
+  const inL = (): RegExp => new RegExp(`(?<![\\w.])${String(proseNumber('status_icon_L')).replace('.', '\\.')}0*\\s*L\\b`);
+
+  it('the search finds the size said in L, with a nought more or none, and passes over another length', () => {
+    const n = String(proseNumber('status_icon_L'));
+    expect(inL().test(`the plan's ${n}0 L with its floor`)).toBe(true);
+    expect(inL().test(`a mark of ${n} L`)).toBe(true);
+    expect(inL().test(`1${n} L; ${n}5 L; ${n} px; x${n} L`)).toBe(false);
+  });
+
+  it('no tool of the status marks in the dev folder types the mark\'s own size in L', () => {
+    const dir = join(ROOT, DEV);
+    const tools = readdirSync(dir).filter((f) => /^status-.*\.(py|mjs|ts)$/.test(f)).sort();
+    expect(tools.length).toBeGreaterThan(1);
+    const says: string[] = [];
+    for (const f of tools) readFileSync(join(dir, f), 'utf8').split('\n').forEach((line, i) => { if (inL().test(line)) says.push(`${f} l.${i + 1}`); });
+    expect(says).toEqual([]);
+  });
+
+  it('the tool of the frames\' sheets asks the data for it by its name', () => {
+    const text = readFileSync(join(ROOT, DEV, 'status-frames-sheet.py'), 'utf8');
+    expect(/prose\((['"])status_icon_L\1\)/.test(text)).toBe(true);
+    expect(text.includes('"views.json"')).toBe(true);
+  });
+});
+
+describe('MARKS 174: a sheet tool of the status marks names its sheet by the sizes it read, typed in no line', () => {
+  const DEV = 'src/world/marks/dev';
+  /** The chip's size in the pixels of a judged window. Made from the data and the game's own rule of a window. */
+  const chipPx = (name: string): number => settingNumber('hud_status_chip_pt') * PX_A_POINT[name]!;
+  /** Two sizes of a mark set side by side in words, the first the chip's size in a judged window's pixels. */
+  const sideBySide = (): RegExp => new RegExp(`(?<![\\w.])(${Object.keys(PX_A_POINT).map((n) => String(chipPx(n))).join('|')}) beside \\d`);
+
+  it('the search finds two typed sizes side by side and passes over sizes laid in from what was read', () => {
+    const n = String(chipPx('ipad'));
+    expect(sideBySide().test(`status mark on the iPad ${n} beside ${n}0 - throwaway union`)).toBe(true);
+    expect(sideBySide().test('status mark on the iPad {lesser} beside {greater} - throwaway union')).toBe(false);
+    expect(sideBySide().test(`1${n} beside 2; ${n} px beside ${n} px; a row at ${n} beside another`)).toBe(false);
+  });
+
+  it('no tool of the status marks in the dev folder types two sizes side by side', () => {
+    const dir = join(ROOT, DEV);
+    const tools = readdirSync(dir).filter((f) => /^status-.*\.(py|mjs|ts)$/.test(f)).sort();
+    expect(tools.length).toBeGreaterThan(1);
+    const says: string[] = [];
+    for (const f of tools) readFileSync(join(dir, f), 'utf8').split('\n').forEach((line, i) => { if (sideBySide().test(line)) says.push(`${f} l.${i + 1}`); });
+    expect(says).toEqual([]);
+  });
+
+  it('the tool of the iPad\'s sheet names its sheet by the two sizes it read, as its title says them', () => {
+    const text = readFileSync(join(ROOT, DEV, 'status-ipad-sheet.py'), 'utf8');
+    const laid = text.split('\n').filter((line) => line.includes('S.lay_sheet('));
+    expect(laid.length).toBe(1);
+    expect(laid[0]!.split('{lesser}').length - 1).toBe(2);
+    expect(laid[0]!.split('{greater}').length - 1).toBe(2);
+  });
+});

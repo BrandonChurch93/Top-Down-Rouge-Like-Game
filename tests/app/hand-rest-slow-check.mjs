@@ -24,6 +24,7 @@
 // Last line: `hand-rest-slow: PASS` or `hand-rest-slow: FAIL`; exit code 0 only on PASS.
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { config, readJson } from '../../tools/lib.mjs';
+import { STALL_WATCH, stallsHeld, stallsOf } from './stall-watch.mjs';
 import { trueWindow } from './true-window.mjs';
 
 // The check's own patience, in ms (no number of the game).
@@ -86,9 +87,9 @@ const WATCH_SCRIPT = `(() => {
         }, 0);
       }
     } catch (e) { W.faults.push(String(e && e.message ? e.message : e).slice(0, 200)); }
-    requestAnimationFrame(look);
+    (window.__watchRaf ?? requestAnimationFrame)(look);
   };
-  requestAnimationFrame(look);
+  (window.__watchRaf ?? requestAnimationFrame)(look);
 })()`;
 
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? null;
@@ -98,6 +99,8 @@ ensureBuilt();
 const site = await serveDist();
 const { browser, drawing } = await launch({});
 let bad = 0;
+/** The stalls of each window's ride, said before the last line (tests/app/stall-watch.mjs). */
+const stallLines = [];
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`hand-rest-slow: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
 console.log(`hand-rest-slow: drawing with ${drawing}`);
 
@@ -106,6 +109,7 @@ try {
   if (typeof win !== 'object') throw new Error(`No window named ${name} in config/showcase.json.`);
   // The window as its device opens it: the points, the px a point and the touch of its family (tests/app/true-window.mjs).
   const context = await browser.newContext(trueWindow(name).context);
+  await context.addInitScript(STALL_WATCH);
   await context.addInitScript(WATCH_SCRIPT);
   const page = await context.newPage();
   const faults = [];
@@ -239,10 +243,12 @@ try {
   const told = await page.evaluate(() => window.__handRest);
   console.log(`hand-rest-slow: NOTE  ${name}: the ride before the first hand was hastened by ${told.hastened} steps of the page's own core; the page paused itself on a stalled picture and was resumed ${told.resumed} times`);
   say(faults.length === 0 && told.faults.length === 0, `${name}: the page threw nothing (${JSON.stringify([...faults, ...told.faults].slice(0, 3))})`);
+  stallsHeld(say, stallLines, 'hand-rest-slow', name, await stallsOf(page));
   await context.close();
 } finally {
   await browser.close();
   await site.close();
 }
+for (const line of stallLines) console.log(line);
 console.log(`hand-rest-slow: ${bad === 0 ? 'PASS' : 'FAIL'}`);
 process.exit(bad === 0 ? 0 : 1);

@@ -12,7 +12,7 @@ import {
   EVENT_TYPES, MODULE_NAMES, NO_TICK, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, directorWordsStray, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
   figureStrays, frontStrays, gatePassStrays, groundStrays, makerStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, riderHitPosStrays, seenStrays, sentStrays, shapeShowStrays, shotStrays, sinceTurnStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
 } from '../../../src/sim/index';
-import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
+import type { CapRowName, InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
 import type { FillFacts } from './fills';
 import { markFaults, markLine, newMarkFacts, newMarkWatch } from './marks';
@@ -1429,13 +1429,15 @@ export interface BedOptions {
   modules?: Modules;
   /** The start of the run; firstRideStart() when not given. */
   start?: RunStart;
+  /** The cap row of the run's window (BALANCE.md l.303); the computer's when not given. */
+  capRow?: CapRowName;
 }
 
 /** Ride a whole run of the first level and watch every tick. */
 export function bedRun(name: string, seed: number, rider: BedRider, options: BedOptions = {}): BedRun {
   const spy = spyOn(options.modules ?? buildModules());
   const cap = options.capSteps ?? CAP_STEPS;
-  const sim = createSim(options.start ?? start, seed, 'computer', spy.modules);
+  const sim = createSim(options.start ?? start, seed, options.capRow ?? 'computer', spy.modules);
   spy.take(); // the inits
   const facts = newFacts();
   const faults: string[] = [];
