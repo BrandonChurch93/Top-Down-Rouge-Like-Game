@@ -2595,7 +2595,12 @@ export const enemies: EnemiesModule = {
     if (how === 'withdrawn' && elites.plays(e)) aiOf(e).left = eliteBagOf(e, 0).left.slice();
     // Ruling O14: at a boss warning a body on screen leaves its gems and coins where it fell, with no credit
     // of a kill. Every other way leaves nothing.
-    if (how === 'clearedOnScreen' && !isPart(e)) ctx.modules.field.drop(state, ctx, e, false);
+    // And a body that pays nothing at its own end leaves nothing at a clearing either (the lead's ruling of
+    // Dec 9, 2026, 12:24 PM MT, row O2307; ENEMIES-elites.md l.69, "summoned hounds are cleared by the arena
+    // boundary with no drops"; ENEMIES-behaviours.md l.59, "no-drop children, summons and fight helpers are
+    // not ordinary wave bodies", l.343, l.369; BALANCE-build.md l.126, "no helper or no-loot child drops";
+    // ENEMIES-bosses.md l.67 speaks of "every ordinary enemy"): the one question the kill and the fall ask.
+    if (how === 'clearedOnScreen' && !isPart(e) && !paysNothing(e)) ctx.modules.field.drop(state, ctx, e, false);
     // No kill: the record says so (the far removal comes this way too).
     noteDeparture(state, e, false, null);
   },
