@@ -1,3 +1,51 @@
+## TESTS ALONE: THE CLAUSES OF WEAPON 8 (src/sim/weapons/frost_horn.ts; game-plan/BALANCE-weapons.md l.467 to l.510), EACH HELD BY A TEST
+
+Written at 15:47:35 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. The row is my own pick under rule 24, the plan's next weapon after pyre_nova.ts; the lead's wb27 of 3:05 PM says yes to it.
+
+- THE SHA MEASURED: bee26f7bcb91ae8bfa3fc9cc5fc6283041359944, on 208ae165c6fd161a253293a4f0147d05f334d4ce (taken by the lead at 3:05 PM as thing 463), main 988badfcc1f3260a6bc346f61221a67cef699955 under it. One commit over 208ae165; this record is the commit after it and moves no code.
+- NO LINE OF src MOVES. One new file: tests/sim/weapons/frost_horn_clauses.test.ts, 234 tests. Its time limit is a named number of its own, FILE_MS 120,000. Its beds stand on the view of 1 BY NAME (helper.ts weaponFixture, BED_VIEW; most_build.ts builtMost); every loop is a count of ticks, rows or attacks; no number of the game is typed.
+
+WHAT IS HELD, by plan line (each for the six rows of l.475 to l.480 unless said):
+- l.131 `w_horn_windup_s`, `w_horn_hit_s`; l.74; l.494 "fires on every cooldown"; BALANCE-build.md l.35: the live cone shown on every tick of 3 periods, under no gain and under the most Attack speed; SOUND.md l.293, l.294: the beat fire on each period's first tick at the knight's place.
+- l.131 notes, l.475 to l.480 `w_horn_length_L`, `w_horn_angle_deg`, l.494 Area (the length, not the angle): every live cone's place, length, facing and half angle under no gain and the most Area; BALANCE-build.md l.36, the hold, with the window laid by hand. l.484: the most cones on one tick is 1.
+- l.131 notes "once per gust": bodies at 3 shares of the length and at half the half angle on each side, one hit an attack on the first tick of the hit span; the four edges by a hair; a body that comes into the cone on a middle or the last tick of the hit span is hit on that tick; a body's own size (frame.ts, inSector).
+- l.494 Aim, four ways of the knight; l.131 last column: the cone at the knight's place and on his facing of each tick while he rides and turns.
+- l.494 Damage; the facts of contract 2 on a hit (direct, from the knight's place, no pierce); Big targets in full; crit at the whole chance and per foe at half the whole; the four stats named as doing nothing (Quiver, Fletching, Reliquary: tick for tick the same as none).
+- l.475 to l.479 `w_horn_chill_stacks` with BALANCE-build.md l.87, l.98: the row's count of stacks, each for `status_chill_s` from the hit's tick; l.494 "Chill halved on elites" with l.102 to l.106 (`boss_freeze_resistance`); l.482 `status_chill_stacks_to_freeze` over 6 attacks, under no gain and the most Attack speed.
+- l.480 `w_horn_freeze`, l.483, l.496: one gust holds each of 5 bodies across the cone for `status_freeze_s` from the first tick of the hit span, 0 stacks of Chill; an elite for `status_freeze_s` by `boss_freeze_resistance`.
+- l.79 `weapon_anim_scale_rule`: with a rate laid on the bed by hand so that the period is `cooldown_min_s`, the wind-up and the hit span are the scaled ticks (3 and 3 of a period of 8 at 60 steps a second: probe figures, STATED; the test reckons each from the data), the tell and the live cone are said with those lives, a body is hit once an attack.
+- As built, named so: the tell (frost_horn.ts l.30 to l.38); props (frost_horn.ts l.44), on the way forward and on each side.
+- NOT SAID AGAIN HERE: the hard bodies of l.483 (LR67) and the time after a thaw, held by tests/sim/weapons/frost_horn.test.ts and made_7e_hard_slow.test.ts.
+
+THE PROBE (STATED: a builder's own probe; the tests above are what holds). 105 changes of one line each to frost_horn.ts, each run and put back (tree clean after each sweep):
+- On the new file at 222 tests (15:05:04 to 15:10:36): 91 red, 14 green.
+- The 14 on 26 other files that name the weapon or ride every weapon (1,002 tests, 15:11:12 to 15:15:58): 5 red (the Chill laid after an outright Freeze: made_7e_hard_slow.test.ts; four of the row `reads`: reads.test.ts), 9 green.
+- 12 tests added (l.79 under the laid rate, 2 a row; the props test now lays a prop on each side). The 9 on the file of 234 tests (15:18:04 to 15:18:35): 5 red (four of the l.79 scale, the props' reach cut to one side), 4 green.
+- So: 96 red on the new file, 5 more red on other files, 4 GREEN ON EVERY FILE I RAN, each equal code (STATED, by reading):
+  - frost_horn.ts l.23, `f.now >= hitFrom` made `f.now > hitFrom + 1`: not live at or after hitFrom means the hit span is over, which is 2 ticks or more after hitFrom on every row (premise tests: the span is over 2 ticks, and over 1 under the laid rate).
+  - one name for every tell (l.37) and one for every gust (l.46): one attack ends a tick or more before the next starts (premise tests), and a shape not said on a tick loses its id (frame.ts l.362 to l.363); the tests hold 3 ids in 3 attacks for each.
+  - `from` cut from the hit (l.51): the knight's place is what a hit says when none is given (frame.ts l.626 to l.628).
+- NOT RUN in the probe: the 105 on the other files before this file (only the 14 green ones went there); frost_horn.real.test.ts, made_7e_grid.test.ts, tests/scenes/level/show-stands.test.ts and the files of a boss or of a stored ride with a changed src.
+
+PICKS (rule 24; each as built, no line of code moved; named to the keeper):
+- PICK F1 (l.131, last column "Yes", names the place and no turn): the cone lies on the knight's facing of each tick as on his place of each tick, through the wind-up and the hit span (frost_horn.ts l.24, l.25). Reason: the tell and the gust then lie where the hit falls on that tick. To undo: read the facing once at the attack's start.
+- PICK F2 (l.79 on this weapon): no build of the data brings the period under `w_horn_anim_s` (premise test, the most Attack speed on every row), so l.79 is held under a rate laid by hand at `cooldown_min_s`, said so in the test's name. Reason: the clause is in the code and four changes of it were green without it.
+- PICK F3 (l.131 notes, "each foe in it once per gust", over a hit span of 15 ticks at 60 steps a second, a probe figure, STATED): a body that comes into the cone on a later tick of the hit span is hit on that tick, once (as built: the weapon's own list of the gust, frost_horn.ts l.43 to l.49).
+- The tell stands as the PICK already written in frost_horn.ts l.31 to l.36 (the lead's ruling of Dec 6).
+FAULTS OF THE PLAN OR THE DATA: none found on these lines. One line number in a comment of src: frost_horn.ts l.1 says "l.467 to l.509"; the section's last line is l.510 (the Check line is l.509, l.510 is blank): no fault.
+OPEN, MINE: pyre_nova.ts l.79 is argued equal in the record below (5 changes); the same laid rate would hold it by a test. Not done here.
+
+MEASURED on bee26f7b (tree clean before and after; free 2,261 MB after). ALONE: nothing ran beside it on my machine but the loop that waited for its end (a 15 s sleep); I wrote no file and read none; one mail was answered (the effects painter's ask of 3:19 PM, below).
+- 75 files (the 74 of the measure of 83e0b24e and the new file) at 0.75: exit 0, 75 files passed, 4,956 tests passed + 4 expected fail of 4,960 (15:19:19 to 15:22:03); with the ONE line 1.00 laid at l.2758 of src/data/settings.json and put back (tree clean after): exit 0, 75 files, 4,954 passed + 4 expected fail of 4,958 (15:22:04 to 15:24:42). The new file 234 of 234 at both.
+- npx tsc --noEmit exit 0 (15:24:43 to 15:25:01); node tools/plan-values.mjs --check exit 0; npm run build exit 0 (15:25:01 to 15:25:35).
+- npx vitest run tests/sim/weapons: exit 0, 131 files passed, 5,251 tests passed, 1 skipped (15:25:36 to 15:46:17).
+NOT RUN: the whole npm test (the whole vitest list), the folder at 1.00, the 59 test files that read a stored ride, npm run bots, node tools/replay.mjs, the play proof, the page.
+STORED RIDES: none moves by this sha over 208ae165 (STATED: one test file and this record; no replay run).
+WHAT A PLAYER SEES: nothing new. No rule and no look moves.
+
+AN ASK OF THE EFFECTS PAINTER, 3:19 PM (copy to the lead): the word `bolt` on the bolt's circle of stormward_snares.ts l.150, with the word of wb26. Answered yes at about 3:20 PM: in the same commit as `ice` and `fire` of frostfire_maelstrom.ts l.59, a failing test first for each, over the contract builder's sha; the stored rides that lay either shape are measured and named with that sha; if the lead rules no on a moved ride, the bolt's word comes out.
+NEXT ROW, my pick: Weapon 9, src/sim/weapons/rime_glaive.ts (BALANCE-weapons.md from l.511), and the word of wb26 when the contract's sha is in my mail.
+
 ## TESTS ALONE: THE CLAUSES OF WEAPON 7 (src/sim/weapons/pyre_nova.ts; game-plan/BALANCE-weapons.md l.422 to l.466), EACH HELD BY A TEST; AND O2340 (five plan line numbers in comments of src)
 
 Written at 15:03:26 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. My own pick of the row under rule 24 (the lead's wb23: "Take the next weapon by your own order now"), the plan's order.
