@@ -3,6 +3,40 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## D5 cured: the stake says what it is; the boss builder's round B head merged under this line (4:58 PM MT Dec 9, clock read)
+
+TWO COMMITS over 1fafb65b (ELITES 53, the Judicator's cure, work/reports/elites_builder.md).
+
+1. THE MERGE d2fdcb45: the boss builder's head named for round B, fac5da5b155386e23b836b4d04047dfb832df95d,
+   under agent/land-2 (the lead's ld2b of 2:01 PM: before a boss land file is edited; fetched by its full
+   sha). 30 commits of his, 12 paths (src/sim/boss/index.ts, tests/sim/boss/, his record, 5 lines of
+   tests/tools/skips.list.ts). ONE CLASH, the header notes of tests/tools/skips.list.ts: both kept, his of
+   Dec 8 before mine of Dec 9. The rows merged by git.
+2. RED FIRST, MEASURED on the merged tree before the cure (4:39 to 4:41 PM): level-1-kiter 9 passed, 2
+   expected fails (D4 and D5; D5 failing for its own reason, the stakes saying no word).
+3. THE CURE: `what: 'stake'` in the raise of src/sim/boss/marksman-la2.ts (the contract's T49,
+   BARRIER_WHATS; the card's "hooked stakes", boss-cards/LA2-blackwood-weald.md l.59). The mark of D5 is
+   gone from level-1-kiter (a plain test now), its row from tests/tools/skips.list.ts, its entry from
+   DIFFERENCES of level.ts (rule R47).
+
+MEASURED on the cured tree (niced, three files at a time, each its own vitest run, 4:42 to 4:57 PM):
+tests/lands/la2/ 17 files, 17 exit 0; 129 tests: 112 passed, 17 expected fails, 0 failed, 0 skipped.
+Then alone (4:58 PM): tests/sim/boss/marksman-la2, roles-table, roles-wired, barrier-id-real-field,
+barrier-sides-six-signatures and tests/tools/skips.test.ts: 6 files passed, 138 tests passed. tsc --noEmit
+exit 0. `node tools/skips.mjs --check` exit 0, 156 rows, PASS.
+
+A STATE MOVES BY IT (read, not measured): the state's hash holds field.barriers whole
+(src/sim/contract/hash.ts), so every tick on which a stake stands hashes otherwise than before. A stored
+ride in which the Huntmistress's stakes rise (both reserved darts miss) moves. I ran no stored ride and
+changed no stored file.
+
+NOT RUN: the whole npm test, npm run build, the rest of tests/sim/boss/ (the boss builder's; only the five
+files that name the Marksman's land or a raised solid's word), the riders' expected file, the stored
+rides, the app's rides.
+
+READ, not cured (not my lands): marksman-la4.ts and bombardier-la5.ts say no word either (told to Lands 4
+and 5 at 4:00 PM).
+
 ## The kiter's rides of LA2.2 to LA2.10, D6, four signatures held on the rides (4:33 PM MT Dec 9, clock read)
 
 ONE COMMIT over 34eeaf9c: tests/lands/la2/ (6 new files, signs.ts, level.ts, ride.ts), 5 rows and a header

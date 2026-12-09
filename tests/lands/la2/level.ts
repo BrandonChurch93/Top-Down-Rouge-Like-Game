@@ -36,7 +36,8 @@
 // the owner of the cure; lifts: the row of the keeper)"; tools/skips.mjs knows a place by its file, its call
 // and its written title, so a title made here by a name would be one place for every level). A level's file
 // hands landLevel the `it.fails` of the differences of the land's rule its own ride shows today (`carried`,
-// for D3, D4 and D6) and writes its own `it.fails` for a difference of its own (D1, D2, D5); on a level whose
+// for D3, D4 and D6) and writes its own `it.fails` for a difference of its own (D1, D2; D5, the stake's word,
+// was cured by the land's team in src/sim/boss/marksman-la2.ts and is a plain test of level-1-kiter); on a level whose
 // ride does not show one of them that clause is a plain test, made here. An expected fail fails FOR ITS OWN
 // REASON: it asserts what the plan asks.
 // TO FLIP ONE (the owner of the cure, in the sha of the cure): take the difference's entry out of the level
@@ -75,8 +76,8 @@ const meet = (a: Patch, b: Patch): boolean => Math.hypot(a.shape.x - b.shape.x, 
 const pairOf = (a: Patch, b: Patch): string =>
   `${b.attack} of ${String(b.makerBody)} (${String(b.makerForm)}) laid on tick ${b.tick} over ${a.attack} of ${String(a.makerBody)} (${String(a.makerForm)}) laid on tick ${a.tick}, live to tick ${a.endAt}`;
 
-/** The differences of the plan and the game this land's rides found, by their codes in work/reports/land-2.md. */
-export type Difference = 'D1' | 'D2' | 'D3' | 'D4' | 'D5' | 'D6';
+/** The differences of the plan and the game this land's rides found that stand uncured, by their codes in work/reports/land-2.md. */
+export type Difference = 'D1' | 'D2' | 'D3' | 'D4' | 'D6';
 
 /** Each difference's lines of the plan (files under game-plan/) and the owner of the folder its cure is made in. */
 export const DIFFERENCES: Record<Difference, { plan: string; owner: string }> = {
@@ -85,7 +86,6 @@ export const DIFFERENCES: Record<Difference, { plan: string; owner: string }> = 
   D3: { plan: 'ENEMIES-behaviours.md l.519, ENEMIES-elites.md l.143', owner: 'enemies_builder' },
   D4: { plan: 'ENEMIES-behaviours.md l.517, l.544', owner: 'enemies_builder' },
   D6: { plan: 'ENEMIES-behaviours.md l.523, ENEMIES-elites.md l.143', owner: 'elites_builder' },
-  D5: { plan: 'boss-cards/LA2-blackwood-weald.md l.59, l.60, and the contract\'s T49, src/sim/contract/types.ts l.1848 to l.1859', owner: 'the land\'s team (src/sim/boss/marksman-la2.ts, lent by the boss builder), after his round B head is merged under its line' },
 };
 
 /** The clauses of the land's rule a level's ride may carry as expected fails, each by its words. */

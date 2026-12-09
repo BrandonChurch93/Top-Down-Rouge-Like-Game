@@ -40,8 +40,9 @@
 //   vine; tests/sim/boss/marksman-la2.test.ts is the boss builder's test of both).
 // - D5, THE STAKE SAYS WHAT IT IS (the contract's T49, src/sim/contract/types.ts l.1848 to l.1859: "what a
 //   raised solid is, for the scene ... and the painters ... 'stake', 'mirror', the Marksman's lands'
-//   (marksman-la2, marksman-la4)"; the card's l.59 "hooked stakes"). The ride's stakes say no word, so the
-//   scene draws them "as before the word" (types.ts l.1838). An expected fail until the cure.
+//   (marksman-la2, marksman-la4)"; the card's l.59 "hooked stakes"). This was the difference D5 (the ride's
+//   stakes said no word, so the scene drew them "as before the word"); cured by the land's team in
+//   src/sim/boss/marksman-la2.ts, the mark and its row taken out in the sha of the cure (the rule R47).
 // No number of the game is typed: every length and time is read from the boss's kits and the data by name.
 import { describe, expect, it } from 'vitest';
 import { NO_TICK, ticksOf } from '../../../src/sim/index';
@@ -232,7 +233,7 @@ describe('the plan against the kiter\'s ride of the first level: the Briar Huntm
     console.log(`  ${level.id}, ${card} (${body}), Thorn Stakes: ${stakes.length} sets of ${count} stakes, each ${across} L across, to stand ${life} ticks; raised on ticks ${stakes.map((s) => s[NONE]!.tick).join(', ')}`);
   }, BED_MS);
 
-  it.fails('EXPECTED FAIL D5 (game-plan/boss-cards/LA2-blackwood-weald.md l.59, l.60, and the contract\'s T49, src/sim/contract/types.ts l.1848 to l.1859; the cure is the land\'s team\'s, in src/sim/boss/marksman-la2.ts, after the boss builder\'s round B head is merged under its line): Thorn Stakes: every stake says what it is, the contract\'s word for it', () => {
+  it('Thorn Stakes: every stake says what it is, the contract\'s word for it (game-plan/boss-cards/LA2-blackwood-weald.md l.59, l.60, and the contract\'s T49, src/sim/contract/types.ts, BARRIER_WHATS)', () => {
     const { solids } = hers();
     expect(solids.length, 'her stakes rose on this ride').toBeGreaterThan(NONE);
     const unsaid = solids.filter((b) => b.what !== STAKE);
