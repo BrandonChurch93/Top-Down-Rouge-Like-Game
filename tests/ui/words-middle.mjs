@@ -41,14 +41,23 @@ const least = (list) => list.reduce((a, b) => (Math.abs(b) < Math.abs(a) ? b : a
 const agreed = (list) => (Math.max(...list) < 0 || Math.min(...list) > 0 ? least(list) : 0);
 
 /**
+ * THE FACE OF A FRAME AS THE KIT TELLS IT, up and down, in the window's pixels: its first and its last row (row O2349). NOT BUILT YET: it tells none.
+ */
+export function toldFace(piece, rect, register, frames) {
+  void piece; void rect; void register; void frames;
+  return null;
+}
+
+/**
  * The words of one look, judged. `register`: the kit's register's parts; `edges`: the parts of src/ui/part-edges.json.
  * Gives `rows` (one a word or a row of words on a container; `down` the capitals' body from the face's middle, more than
  * 0 too low; `judged` whether the rule judges it down), `aside` (the counts of what is set aside) and `unread` (the words with no ink that the screen
  * shown between the look's two pictures holds too, `look.between`: not drawn anew, so not read). `grouped`: the parts the table of groups names for the look's screen
  * (src/ui/tail-plates.json `groups`). `together`: the rows of the table of the groups for the look's screen (tests/ui/words-middle-groups.json `groups`: the lines and
  * the picture that are laid as one stack or one pair on one plate, read as one group; a row so read carries `group`, how it is laid and with which parts).
+ * `frames`: the parts of src/ui/frame-faces.json (the faces of the frames as the kit's pictures tell them; row O2349).
  */
-export function judge(look, register, edges, faces = /** @type {Record<string, { caps: number }> | null} */ (null), grouped = /** @type {readonly string[]} */ ([]), together = /** @type {readonly { on: string, with: string, as: string }[]} */ ([])) {
+export function judge(look, register, edges, faces = /** @type {Record<string, { caps: number }> | null} */ (null), grouped = /** @type {readonly string[]} */ ([]), together = /** @type {readonly { on: string, with: string, as: string }[]} */ ([]), frames = /** @type {Record<string, { top: number, foot: number }> | null} */ (null)) {
   // THE BODY OF THE CAPITALS: of a word on one line, no more rows over its line than a capital of its size and weight stands on (src/ui/face-ink.json `caps`, and the row
   // over them that holds their ink too). A stem of a small letter, the flag of a figure and an accent stand over the capitals and are not counted, as a tail under the line is not.
   // A word the composer tells on several lines is a block: its body runs from its first capitals to its last line, as read.
