@@ -51,6 +51,8 @@ THE PACKING ORDER THIS NEEDS (the lead's to give; I commit no pack): the parts `
 
 THE DISK, said as it was: free disk stood at 1,292 MB for some seconds between 7:26 and 7:31 AM MT (the clock was not read at that moment) while two still jobs held their stills (the line I am to keep is 1,600; the line to stop at is 1,200 and was not crossed). I removed my own closed trial's scratch (out/work/soft_line, 99 MB) and my own looks under /tmp; the jobs ended and it stood at 1,645 MB, then 1,785 MB with the build removed. Nothing of git was touched.
 
+MEASURED at 81a10a5fa (Dec 9, 2026, 7:37 AM MT, the clock read; the commit after it adds these lines to this file and nothing else): `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 53 files, 872 passed / 0 failed / 0 skipped (5 expected fail); `npx tsc --noEmit -p .`: exit 0; `node tools/build.mjs`: exit 0; tests/doorways/rights.test.ts (the rows of the two takes): 1 file, 5 passed / 0 failed / 0 skipped. The whole npm test was NOT run (the lead's rule). src/data/MANIFEST.json does NOT move. No stored ride moves that I measured: the look is on the list of looks that wait, so the game draws as today (the test of the list holds it); no ride was run against a store.
+
 ## Dec 9, 2026, 7:03 AM MT: THE SAINT'S RAY, BASE AND EVOLVED (THE EYE OF DAWN) (O2234, the second weapon of the lead's order of 3:57 AM): THE LOOK BUILT, ONE SHEET OF SEVEN LEAVES OF THE GAME FOR THE LEAD'S LOOK, MY LIST OF FAULTS. NO TAKE. NO RIDE STORED. THE LOOK WAITS ON THE LEAD'S LOOK AND IS NOT IN THE GAME'S REGISTER.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
