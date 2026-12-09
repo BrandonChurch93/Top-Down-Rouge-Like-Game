@@ -1,3 +1,57 @@
+## TESTS ALONE: THE CLAUSES OF THE KNIGHT'S LANCE THAT NO TEST OF THE FOLDER HELD (the lead's mails of 12:32 AM and 1:35 AM MT Dec 9, point 4)
+
+Written at 03:16:21 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED.
+
+- THE SHA MEASURED: 84ea87d70707b30e1aab88b20130cf06554da860, ONE commit over c9ba8442da3844c84175b0ed78f9f631187b3bb9 (the burst's cure and its record, taken by the lead at 1:36 AM); main 988badfcc1f3260a6bc346f61221a67cef699955 under it (merged under, never rebased, never forced).
+- FILES (new, tests alone, no line of the rules): tests/sim/weapons/knight_lance_clauses.test.ts (224 tests; its own limit by name, 120,000 ms; beds at the view of 1 by name), tests/sim/weapons/most_build.ts (a bed whose build holds the most of a stat the data gives: the forge's ranks and the relic at rank_cap, made by the game's own rebuild).
+- No stored ride moves by it (STATED: no path under src/ changes).
+
+MEASURED on 84ea87d7, alone (nothing beside the run; tree clean before and after; free 2,296 MB after):
+- the three Lance files (knight_lance_clauses, sunderlance_burst, knight_lance.test) as the data stands (0.75): 3 files, 270 of 270, exit 0 (02:54:19 to 02:54:22); with the ONE line 1.00 laid at l.2758 of src/data/settings.json and put back: 270 of 270, exit 0 (02:54:22 to 02:54:25).
+- npx tsc --noEmit exit 0 (02:54:25 to 02:54:40); node tools/plan-values.mjs --check exit 0; npm run build exit 0 (02:54:40 to 02:55:13).
+- npx vitest run tests/sim/weapons: 125 files, 3,798 passed, 1 skipped, exit 0 (02:55:13 to 03:15:22).
+NOT RUN: the whole npm test (the whole vitest list), the folder at 1.00, npm run bots, node tools/replay.mjs, the play proof, the page.
+
+HOW THE CLAUSES WERE FOUND (a PROBE of mine, STATED: not run alone, its counts held by no test): knight_lance.ts changed a line at a time (66 changes), every test file that names the Lance run on each (19 files before, 21 with the two new). A change that left every test green is a clause no test held.
+
+THE CLAUSES NOW HELD, each with the wrong line it stayed green on before and the tests red on that line now (probe):
+- l.193 "the heading inside 25 deg of the heading when the couch began": no turn limit at all, the limit halved, doubled: 48 red each; the limit taken from the last tick's heading: 24; one way only: 24; no wrap at the seam of the heading: 18. Before: 0 red each.
+- l.193 "When a couched thrust fires, the couch clock starts again": no new start: 30 red; the new start keeps the old heading: 24. Before: 0.
+- The couch time to the tick (the beat couched, SOUND.md l.278, on the first tick the couch is full): one tick late: 126 red; said on every tick: 36. Before: 0.
+- l.221 "Attack speed shortens the cooldown, not the couch time": the couch time divided by the rate: 6 red. Before: 0.
+- l.208 the speed share: tests of a hair over, a hair under, and one slow tick (before: only standing and full speed were held).
+- l.125 "hit from 0.10 to 0.22 s": the jab's span ending later: 6 red. Before: 0.
+- l.221 "Area scales jab and couched lane length and width": width not scaled: 22 red; length not scaled: 14. Before: 0.
+- l.221 "not Sunderlance's 12.0 L line", l.210 "or 12.0 L": the line scaled by Area: 2 red; the line to the edge with no 12 L: 4. Before: 0 (no test rode where the edge is past the line: the view's diagonal).
+- l.204 "the first foe in its lane and one more behind it": no ordering by nearness: 6 red. Before: 0 (the foes were always laid nearest first).
+- l.209 the far share: on a rank row with Area (the lane then reaches past 4.5 L): 10 red; the 4.5 L scaled by Area: 1. Before: 0.
+
+NOT HELD, and why (each still green on its wrong line):
+- exactly 50 percent of riding speed ("or more"), and a body exactly 4.5 L from the knight ("past"): the place is a float's hair; I wrote no test that stands on one.
+- weapon_anim_scale_rule (l.76) on the Lance: the data never reaches it (the period with the most Attack speed, rate 1.45, is longer than both end times). A GUARD test says so and goes red when the data comes to reach it: a test of the scale is then owed.
+- the burst's radius under Area (scaled in the code), and no Smite on the burst (a PICK already listed): the plan settles neither (below); no test pins them.
+- the line that stores the list of bodies taken: no behaviour changes without it (the same list).
+
+READINGS THE TESTS TAKE (each the code's own; easy to undo by its one test):
+- After a couched thrust the new couch's heading is the heading on the thrust's tick (l.193: the clock "starts again", the limit is "from the heading when the couch began").
+- The far share counts from 4.5 L "from the knight" whatever the Area (l.209, by its words).
+- "Outside the lane's end" is laid past the end by more than the half width, so the tests do not pin the round end of the code's lane.
+
+FAULTS OR GAPS OF THE PLAN (untouched, no test, for the lead):
+- BALANCE-weapons.md l.221 names what Area scales (jab and couched lane length and width) and what it does not (the 12 L line); it does not say whether the burst's radius or the WIDTH of Sunderlance's line scales. The code scales both.
+- l.219 to l.221: whether the burst carries Smite on a big body is not said (the PICK: none).
+
+NOT DONE: O1060 held by the lead's order; O158 waits on O154 and O156; the next weapon of the plan's list is not begun.
+
+## THE BURST'S RECORD SET RIGHT, AND THE SCRATCH RECORDING (O2211)
+
+- The record below was written while the cure was held local. It was PUSHED at 01:35:56 MT Dec 9 by the lead's order of 1:35 AM as c9ba8442da3844c84175b0ed78f9f631187b3bb9 on agent/weapons-lance-burst, read back by ls-remote, and TAKEN at 1:36 AM on the term that the three rides are recorded anew at the cut by the capture builder.
+- O2211, MEASURED in my own clone at c9ba8442 as the scratch copy (replays/ put back after, no commit, nothing pushed):
+  - nice node bots/run.mjs --record replays, alone: exit 0, 01:37:06 to 01:47:23, 6 of 6 recorded.
+  - la1-1-all-seed-0: 39304 steps, 124 checkpoints, clear at tick 38395 -> 39273, 125, clear at 38364. la1-1-none-seed-0: 42146, 119, clear at 41417 -> 42072, 118, clear at 41384. la1-5-all-seed-0: 41835, 137, clear at 40823 -> 41510, 135, clear at 40498. The other three: the same steps, checkpoints and end.
+  - 59 test files that read a stored ride, on that copy, alone and niced: exit 0, 01:47:37 to 02:26:05: 58 passed, 1 skipped by itself (tests/sim/boss/marks-in-window.measure.test.ts); 1,115 tests passed, 4 skipped. Listed: every .ts under tests/ that names replays/ or judged/ or the quoted word (46, 4 of them helpers), the tests that import one of those helpers (9), the tests that name replay.mjs, determinism.mjs, playproof.mjs, record.ts or --record (8 more).
+  - NOT RUN there: the whole vitest list (STATED over 60 minutes: 2,287 test files), tsc, the build, bots, replay.mjs on the new rides.
+
 ## The Sunderlance burst (O2198): the cure HELD LOCAL, NOT PUSHED: it moves three stored rides (written 01:25:38 Dec 9, Mountain, clock read)
 
 Commit: e736938f2580e18395c93ef2b9f570f6a08735ee, ONE commit over 77f365dd81a28f263747a57904953fa7d967c69b (main 988badfcc1f3260a6bc346f61221a67cef699955 under it). NOT PUSHED by the lead's order of 12:38 AM, point (4).
