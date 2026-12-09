@@ -8,6 +8,37 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 9, 2026, 11:57 AM MT, THE LORD'S HIT IN THE PULSE'S COLOUR, TYPED NOWHERE (the mapper's row O1604; the lead's ruling of Dec 8, 5:22 PM MT and his b3 of Dec 9, 11:14 AM MT: go on with what needs neither O1808 nor O1815). Branch agent/world-bodies-lord-pulse, over 659db406 (the sheets builder's 7f2f2a0d and main 988badfc under it). Working minutes 8773. Takes 0 made, 0 kept.
+
+WHAT MOVED: src/world/bodies/lord.ts, tests/world/bodies/hit-colour.test.ts, this report.
+
+WHAT WAS FOUND, MEASURED by the test:
+- As a line of the register Castellan Vane is of the form boss, a capped form. With Flashing on he was laid the softer pulse already: the setting's colour at the reduced strength (0.35). That was right before this commit.
+- His painter asked by itself, under no form of the register, laid the whole shape in a typed white (16777215 against the setting's 16774366). That was the fault of l.346.
+- In the game he is drawn as a line of the register. So no player saw the typed white: STATED by reading index.ts, not by a played level.
+
+THE CHANGE: lord.ts reads plan.ts's hitPulseRgb() once a painter and lays the whole shape in it. The comment says so. The untinted white of his own picture (l.338, l.340) is no pulse and stays.
+
+RED FIRST, MEASURED 11:46 AM MT on 659db406 with the new test: hit-colour.test.ts 2 failed, 5 passed of 7.
+- "each lord lays his hit in the setting's colour": expected 16777215 to be 16774366.
+- "no file of the four types a colour for the pulse": the line of lord.ts named WHITE.
+- My first draft of the test asked the whole shape of the register's line and was wrong (0.35 is right there); mended before the red was read.
+
+MEASURED on 50c3096f (the code's commit), alone, niced, 11:48 to 11:56 AM MT:
+- tsc 0.
+- tests/world/bodies: 100 files, 1,790 passed, 0 failed, 53 skipped.
+- The six heavy files: 6 files, 104 passed. tests/tools/skips: 1 file, 14 passed.
+- Quick list (tests/world/sheets, engine-math, no-clock): 24 files, 330 passed.
+- npm run build 0.
+NOT RUN: the whole npm test. No sheet made: the change shows in no picture of the game.
+Free disk 1,661 MB.
+
+O1604, WHAT IS LEFT (four things):
+- Under a weapon that hits often his rest is the flinch's first key again and again. The item says the last hit's tick alone, so the painter cannot tell a flinch in course. ASKED of the lead (see the mail).
+- His death at the window's top edge on the wide window, and the short cut. Not looked at anew.
+- The lord's top. Not begun.
+- His height on the picture not measured; the probe's figures held by no test of a played level.
+
 ## Dec 9, 2026, 11:42 AM MT, THE RECORD'S SCRIPT LETS THE DANGER LINE THROUGH ON THE TWO-LAYERED SIDE (the lead's b3 of Dec 9, 11:14 AM MT: YES to my pick). Branch agent/world-bodies-ledger-lay, ONE commit over 1c61f75b21b9366c5a7ef07f2400c1e359cc1916. Working minutes 8758. Takes 0 made, 0 kept.
 
 WHAT MOVED: assets-src/body-common/baked-ledger.sh (15 lines in, 2 out) and this report. No other file.
