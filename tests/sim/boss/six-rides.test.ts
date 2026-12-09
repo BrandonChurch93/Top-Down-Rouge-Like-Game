@@ -30,8 +30,8 @@
 // reach twice the ring's radius less the keep-inside), and with the switch off it takes no prop at all. The
 // seam answers that one ask with no prop, and every other ask of every module as the field does. On a field
 // with no wall and a fight with no gate (this level: the test holds both) that is all the switch does.
-// PICK (rule 9 names the two states and not how the first is ridden once the second is built in; the lead's
-// word is "no line of the rules"): the seam in the test, in place of a second switch in the rules. Reason:
+// PICK (kit/addenda/007-a-ring-and-the-solids.md l.30, rule 9, names the two states and not how the first is
+// ridden once the second is built in; the lead's word is "no line of the rules"): the seam in the test, in place of a second switch in the rules. Reason:
 // it moves no file of the game and no stored ride, and the test proves what it stands for on every lock it
 // rides (below). To undo: delete this file.
 //
@@ -47,7 +47,7 @@
 // and say nothing of rule 2. So the measure rides the same three riders on the first two seeds on from the
 // bed's first whose giant's ring rule 2 does slide (PARTING_SEEDS; found by the scout, SIX_RIDES_SCOUT=n: the
 // kiter under rule 1 alone to the giant's lock on n seeds from the bed's first on, each line with how far
-// rule 2's own spot lies off him). PICK; reason: a measure of two states that cannot part measures one, and
+// rule 2's own spot lies off him). PICK (the same l.30 asks the six alone); reason: a measure of two states that cannot part measures one, and
 // the next seeds on are the pick with the least of the test's hand in it. To undo: take the second set out.
 //
 // With every `npm test`: the measure's own reading of a pocket on shapes laid by hand, and ONE ride, the
@@ -62,7 +62,7 @@
 //    shut in" and names no measure of it): the knight's middle stands between the ring's wall and a prop that
 //    lies partly inside the ring, and the wall and the prop are less than way_out_clear_L apart through him
 //    (his distance to the wall and his distance to the prop's edge, summed). A map's wall, a gate and a live
-//    barrier are no prop. PICK; reason: it is the reading of the Dec 3 rides, so the two tables can be laid
+//    barrier are no prop. PICK (the same l.30); reason: it is the reading of the Dec 3 rides, so the two tables can be laid
 //    side by side, and it is narrower than rule 2's own pocket (the two distances through him are never less
 //    than the gap between the prop and the wall), so no second is counted that the rule would not call one.
 //  - THE LONGEST STILL: the longest run of world ticks in the fight in which his place did not change. It is
