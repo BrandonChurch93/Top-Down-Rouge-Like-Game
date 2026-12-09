@@ -69,6 +69,21 @@
 //    the reading the addendum's "36.5 s" was (the Dec 3 table). Both are printed.
 //  - A hit is counted in a pocket when he stands in one after the step that struck him.
 //
+// "THE GIANT KILLED OR NOT" IS OF THE BED'S RIDERS, NOT OF A PLAYER'S RIDE. As first measured (Dec 9, 2026,
+// on agent/boss-39 952ada24) the giant was killed in none of the twenty-four rides (on Dec 3: in 2 and in 3
+// of the six), and three of the kiter's rides fought it to the bed's cap of steps. The lead's ruling on it
+// (his mail of Dec 9, 2026, 2:33 PM MT): "it is the beds kiter (or the beds build), not the giants health".
+// His ground, STATED by the Land 6 team to him at 2:30 PM from bots/out/LA1.1.md on main, the riders' table
+// made at 99d9c622 (a main of Dec 8, 4:35 PM, older than the main this file was measured over; twenty rides
+// a rider; no ride made anew): "the first giant falls in EVERY ride that reaches him. Rider none: 17 of 20,
+// median 49 s (least 18.8, most 117.5); the other 3 are defeats before 5:00. Rider all: 20 of 20, median
+// 11.3 s." The bed's kiter seeks no body (he turns from every body within his look, EveryTickRider of
+// tests/sim/integration/bed.ts), and the riders of bots/ do. WHY the bed's kiter no longer kills it is NOT
+// MEASURED (the lead's guess, his mail of 2:26 PM: "since Dec 7 the forward weapons strike where he rides:
+// MY GUESS, not measured"); NOT MEASURED either: the riders' table on the main of this file. So the count
+// of giants killed below compares the two states of the rules on the same rides and says nothing of how
+// long a player fights the first giant.
+//
 // THE MEASURE is asked for by SIX_RIDES=1: twenty-four whole rides of the level, many minutes.
 // Every number of the game is read by name; the seeds are the bed's; the tolerance, the lengths of the
 // hand-laid shapes (made of named numbers) and the time limits are the test's.
