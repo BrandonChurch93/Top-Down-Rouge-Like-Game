@@ -1,3 +1,78 @@
+## Dec 9, 2026, 1:21 PM MT: THE SWEEP, BATCH P (the way round a boss's body; OWED O2269), TESTS ALONE, AND ONE FINDING, over 5842fb1d
+
+Branch `agent/rider-field-first-ten-sweep`, over 5842fb1d97a34a192ad07fdf070e27a7f56ac98c (batch I), 038879fc
+(taken, rf13) and main 988badfcc1f3260a6bc346f61221a67cef699955 (T61); never rebased, never forced. The method
+is the lead's of 12:32 AM. No file under src moved, no MANIFEST, no stored ride. Free disk 2436 MB (MEASURED).
+
+BATCH P (src/sim/rider/index.ts: offTheMiddles, shutIn, roundBodies, sideOf, backUnder, standingWay, shoveWay;
+67 exact changes; MEASURED 11:39:29 AM to 12:08:10 PM against the 50 rider files and the two clause files;
+src clean after it): 38 red, 29 survive. The 29 were then laid under a probe of mine (459 scenes: 3 walls x 9
+lays of props x 17 steers, 15 cases each, the longest way round in ticks; MEASURED 12:18:56 to 12:28:32 PM;
+a probe's figures are STATED until a test holds them; the probe is not committed).
+
+NEW: tests/sim/rider/shove-round-clauses.test.ts, 12 tests, the scenes of shove-round.test.ts with a prop a
+little farther along the wall. Each was seen red on its change (MEASURED 1:11:51 to 1:19:50 PM, the 29
+survivors and one more change against the file alone, src clean after it):
+ - at each of the three walls, whatever he steers, with a prop touching him or farther on: he is never through
+   the wall or a prop (rule 2, the first bound). Red on PX1 (the step along the wall not held again; a change
+   made for this test).
+ - at each of the three walls: Rider.prev is where the tick began, every tick. Red on P30.
+ - over the body, a steer along the wall back under its middle: his own step is not taken, he has no speed,
+   and the shove moves him no nearer (BUILD-23, point 2). Red on P08.
+ - one side shut and the other free: he is not shut in; a steer at the middle is not taken whole and no tick
+   ends nearer the middle (BUILD-22, point 1). Red on P12.
+ - one side shut, a part of his thumb toward it under facing_flip_deadzone: no part of a steer; he is out the
+   free side (the flat wall and the prop; the middle in line or toward the shut side). Red on P35.
+ - a prop a hand farther on his thumb's side, the middle the other way: the first tick goes his way along the
+   wall and he is clear on his thumb's side (the ring's wall and the flat one, the deeper two depths). Red on
+   P40 and on P41.
+ - shoveWay in a corner with one side free: the free side's way, ending on the rim, and a standing knight
+   rides it (rule 3). Red on P65.
+ - shoveWay with a prop farther along the wall: a standing knight rides the very way told: first step, length,
+   end, never through the prop. Red on P25, P54, P58 (and P65).
+THE OTHER 18 (STATED):
+ - Equal to the bit in all 459 scenes, or a hair of 3e-9 L at the most: P04, P11, P14, P16, P18, P23, P27,
+   P28, P29, P49, P50, P57, P64. No clause read for them.
+ - A witness and NO TEST BUILT, each for want of an expectation that the plan's words give: P09, P10 (one
+   scene, 3e-4 L), P38 (one scene), P48 (two scenes), P32 (neither side free after he rode a step into the
+   body from a corner shut both sides: 12 scenes), P31 (his velocity left as the round step's hold cut it:
+   153 scenes, and in none of them a place of his moves; a twin test of mine was green on P31 and is not
+   committed).
+
+PICKS OF MINE UNDER RULE 24 (the lead, 1:08 PM), each with its reason:
+ - The two "which way" tests are narrowed to the scenes where the build holds the clause as its own picks
+   read it; the scenes left out are the two LOOKS below. Reason: a green test that says what stands, and the
+   rest said in words, beats a red test with no ruling.
+ - P31 gets no test in this rev. Reason: no expectation that is not the code said twice.
+
+THE FINDING (mailed to the lead 1:05 PM, rf20, before any cure; figures STATED, a throwaway trace):
+at a wall with ONE side shut by a prop, the body's middle toward the shut side, the thumb held toward the shut
+side: he creeps out the free side to within a hair of the rim and is carried back UNDER the body in one tick
+(0.0363 L, 0.0246 L inside the reach), every 24 ticks, for as long as he steers so. Within WAY_HAIR of the rim
+both standing ways have no length; sideOf's "the two ways are one" branch gives side 1 on a 0; roundBodies
+takes the far root, through the body. Red against kit/addenda/008 l.25 and l.28, the PICK of sideOf (index.ts
+l.1323 to 1327), the lead's word of Dec 3, 4:29 AM, BUILD-23 point 2. Not a first-ten-minutes fault. A draft
+invariant of mine ("once clear, not over the body again": 76 scenes break it as built) is not committed.
+Two candidate cures were laid over index.ts with the sweep's tool and put back (src clean, 1:05:38 PM):
+(a) sideOf gives no side where both ways have no length: the invariant holds and the 51 rider fast files
+stay green (744 tests); (b) roundBodies skips within the hair: one red in shove-round.test.ts. My pick: (a),
+one small sha on its own branch, a failing test first, the stored rides measured on it. NOT BUILT in this rev.
+
+TWO LOOKS, as built, by the build's own picks, no clause of the plan read red (STATED, seen while the tests
+were narrowed; no cure asked):
+ - At the ring's round wall with a prop touching him on one side, a steer into the wall with a part toward
+   the shut side under the deadzone: not clear in twice the longest way round. The wall turns under him and
+   his steer gains a part toward the shut side where he then stands (sideOf reads it where he stands).
+ - A prop a hand farther on his thumb's side, the middle the other way, at the least depth (and at a prop
+   for a wall): the way round that prop first leads nearer the middle, backUnder reads the thumb as back
+   under the body, the shove goes the other way, and he rocks 0.018 L every other tick, not clear while he
+   steers into the prop.
+
+MEASURED on this tree, 1:20 PM: `npx tsc --noEmit` 0; `vitest run tests/sim/rider/shove-round-clauses.test.ts`
+1 file, 12 passed, 13.42 s. NOT RUN: the folders' whole gate (with the batches' last rev), the whole
+`npm test`, the build, the bots, the stored rides (no file under src moved). UNKNOWN: whether cure (a)
+moves a stored ride.
+
 ## Dec 9, 2026, 1:00 PM MT: ONE HEAD OF MY TWO HELD LINES (the lead's order rf18 of 12:24 PM): e767e7c6 MERGED INTO 112fb053, HELD for the rules round
 
 Branch `agent/rider-field-held-lines`: the merge c9372d66c610a2e0d16c31a043c1d5a67161b5a5 (parents
@@ -61,6 +136,42 @@ where la7-5 clears on the joined head (the capture builder's finding of 11:56 AM
 STANDS BESIDE IT, not in this head: agent/rider-field-first-ten-sweep at 5842fb1d (batch I of O2269, tests
 alone, over the taken 038879fc); the batch of the way round a boss's body is run and its tests are next.
 
+## Dec 9, 2026, 12:09 PM MT: THE SWEEP GOES ON (OWED O2269, the rest: the batches I, P, Y, L, Q, U), TESTS ALONE, over 038879fc
+
+Branch `agent/rider-field-first-ten-sweep`, over 038879fcb9c5c24689743664b8d082a6b33c5843 (taken, rf13) and main
+988badfcc1f3260a6bc346f61221a67cef699955 (T61); never rebased, never forced. The method is the lead's of 12:32 AM:
+one exact change at a time laid over the file and put back, my folders' fast tests run against it, each survivor
+read beside the plan's line, one test for each clause no test holds, each seen red on its throwaway change. No
+file under src moved, no MANIFEST, no stored ride. (The held line, e3536029 and 112fb053, is NOT under this
+branch: the tests here stand on the src that is taken.) Free disk 2465 MB (MEASURED `df -m`).
+
+BATCH I, the rider's start (init, src/sim/rider/index.ts l.2103 to 2161; 22 exact changes; MEASURED 11:21:03 to
+11:25:37 AM, I01 to I12 against the 50 rider files and the two clause files, 723 tests; 11:25:38 to 11:34:10
+AM, I13 to I22 against the 23 camera files, camera-rim, camera-ring-clauses, first-ride, start-safe and
+field-zoom-kept, 1,115 tests; src clean after each): 13 red, 9 survive.
+ - TWO ARE CLAUSES, each now held (tests/sim/rider/field-zoom-first-tick.test.ts, 16 tests = 2 clauses x 4
+   windows x 2 datas; each seen red on its change, MEASURED 11:38:26 to 11:38:50 AM):
+   I14 (the two ends of the ease a run starts with not laid at the start value: an ease would run from the
+   first tick and the zoom shown would lag the value) -> (p) under a crowd that stands from the start the
+   value rises by the rate from the first tick and the zoom shown is the value on every tick, to the bit
+   (addendum 031, rules 2 and 6). Red 10 of 16 on I14, 8 on I13.
+   I15 (the zoom the camera keeps as shown not laid at the start value: a ring on the first tick would ease
+   from 1.00, a step) -> (q) a ring whose warning stands on the first tick eases from the start value by the
+   ring's own curve, by no step (addendum 033, rule 3). Red 8 of 16 on I15.
+ - SEVEN ARE NO CLAUSE (STATED, each read beside the code and the plan's line):
+   I02 (safety and contact clock not cleared), I05 (rises not laid at 0), I06 (the pool not taken from the
+   derived stats), I07 (not at full health), I12 (Rider.dir not written): makeState lays the same values
+   (src/sim/contract/state.ts l.313 to 345) and init runs once, on a made state (src/sim/loop/sim.ts l.465);
+   the lines say again what stands. The three starts a test dirties first are held (a carry, the extra try,
+   the Revive: I03, I04, I08, I09 red).
+   I11 (the rise's tick starts at 0 and not at none): read only where the rewards close on the tick of a rise
+   (rewardsClosed); the world's tick is raised before any step (sim.ts l.344), so no reward closes at tick 0.
+   I18 (tick 0: the view not held at the map's edge across): he starts on the map's middle line (maps.ts l.90
+   to 97: the bounds lie the same way both sides of 0) and his rest place across is the window's middle
+   (camera_rest_x, one half, read from src/data), so the hold across gives the place the view already has;
+   up and down is held (I19 to I22 red, 2 tests each).
+NOT RUN for this batch: the folders' whole gate (it runs with the batches' last rev), the whole `npm test`, the
+build, the bots, the stored rides (no file under src moved).
 ## Dec 9, 2026, 11:19 AM MT: THE KNIGHT'S ROOM EASES WITH THE WEIGHTS (the lead's ruling rf13 (2), 10:08 AM, and rf14 (6), 10:31 AM), ONE SMALL SHA WITH src, over e3536029
 
 Branch `agent/rider-field-room-ease`: 6d6e294103ceb554135b02c01fcd56a9ce9645fb (the cure and its tests) and the
