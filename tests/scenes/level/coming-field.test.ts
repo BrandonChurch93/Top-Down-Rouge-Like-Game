@@ -14,6 +14,14 @@
 // distances are said beside each (of his middle to the view's edges, in L, less than 0: outside); the test
 // lays them as shares of his radius, of the strip and of the view, so that each holds in every window, and
 // says before it asks that the case is the trace's (what of him is in the field, what the rules have).
+// THE TIME BY HIS PLACE (the lead's YES of Dec 9, 2026, 7:56 AM MT, on the scene's read of elite 1513, whose
+// cue began at step 26080 with 0.03 L of the foot of his box under the strip's foot and was done at 26104
+// with his place still behind the strip: "the time counted from the first step his PLACE is in the field,
+// the way still read by his box ... It is l.405 again: the marker is the plans while his centre lies
+// outside; and a cue that ends on one who is still behind the strip ... tells the player nothing. A failing
+// test first with 1513"; game-plan/BALANCE-feel.md l.405). So the time asked here runs from the first tick
+// the rules have him and his place is in the field; 1513 stands with the foot of his box under the strip's
+// foot for longer than his grace, his cue at 0, and the other cases cross the strip's foot the same way.
 // No number of the game is typed: every length is one of the state's times a share of the test's.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
@@ -48,6 +56,8 @@ function fieldOf(state: State): Box {
   const v = state.view;
   return { ...viewOf(state), top: v.y - v.h / 2 + v.base.hudTop * v.zoom };
 }
+/** His place is in a rectangle (game-plan/BALANCE-feel.md l.405: his centre). */
+const placeIn = (b: Box, e: Enemy): boolean => e.pos.x > b.left && e.pos.x < b.right && e.pos.y > b.top && e.pos.y < b.bottom;
 /** Some of his box is in a rectangle: the rules' own word for "on screen" (game-plan/BALANCE-feel.md l.404), asked of that rectangle. */
 const boxIn = (b: Box, e: Enemy): boolean => e.pos.x + e.radius > b.left && e.pos.x - e.radius < b.right && e.pos.y + e.radius > b.top && e.pos.y - e.radius < b.bottom;
 /** The edge of a rectangle he is nearest to coming through: the least of the four distances, of two equal the first of left, right, up, down (model.ts, comingWay). */
@@ -69,6 +79,8 @@ interface Place { side: 'left' | 'right'; inX: number; under: number }
  */
 interface Leg {
   to: (l: Lengths) => Place; rules: boolean; field: boolean; view?: Edge; names?: Edge;
+  /** His place is in the field there; where not said, as `field` says of his box. */
+  place?: boolean;
   /** He stands there for longer than his arrival's grace before he goes on. */
   stands?: boolean;
 }
@@ -143,11 +155,11 @@ const s1513Foot = (l: Lengths): Place => ({ side: 'left', inX: 0.3 * l.r, under:
 const CASES: Case[] = [
   { said: 'cue 1: beyond the upper right corner, then over the top', from: cue1Out, legs: [{ to: cue1Over, rules: false, field: false }, { to: downFrom(cue1Over), rules: true, field: true }], kept: 'up' },
   { said: 'cue 4: just beyond the upper right corner, then over the top', from: cue4Out, legs: [{ to: cue4Over, rules: false, field: false }, { to: downFrom(cue4Over), rules: true, field: true }], kept: 'up' },
-  { said: 'cue 2: on behind the strip at the upper right corner, above the view, then under the strip\'s foot', from: cue2Out, legs: [{ to: cue2Rules, rules: true, field: false }, { to: cue2Above, rules: true, field: false }, { to: cue2Foot, rules: true, field: true }, { to: downFrom(cue2Foot), rules: true, field: true }], kept: 'up' },
-  { said: 'cue 3: on behind the strip at the upper right corner, far along behind it, then under its foot', from: cue3Out, legs: [{ to: cue3Rules, rules: true, field: false }, { to: cue3Far, rules: true, field: false }, { to: cue3Foot, rules: true, field: true }, { to: downFrom(cue3Foot), rules: true, field: true }], kept: 'up' },
+  { said: 'cue 2: on behind the strip at the upper right corner, above the view, then under the strip\'s foot', from: cue2Out, legs: [{ to: cue2Rules, rules: true, field: false }, { to: cue2Above, rules: true, field: false }, { to: cue2Foot, rules: true, field: true, place: false }, { to: downFrom(cue2Foot), rules: true, field: true }], kept: 'up' },
+  { said: 'cue 3: on behind the strip at the upper right corner, far along behind it, then under its foot', from: cue3Out, legs: [{ to: cue3Rules, rules: true, field: false }, { to: cue3Far, rules: true, field: false }, { to: cue3Foot, rules: true, field: true, place: false }, { to: downFrom(cue3Foot), rules: true, field: true }], kept: 'up' },
   { said: 'the 35th: on beyond the right and the top, behind the strip to the left and out past the left edge, down outside it, then on through it', from: cue35Out, legs: [{ to: cue35Rules, rules: true, field: false }, { to: cue35Behind, rules: true, field: false }, { to: cue35Past, rules: true, field: false, view: 'left', names: 'up' }, { to: cue35Down, rules: true, field: false, view: 'left', names: 'left' }, { to: cue35On, rules: true, field: true }], kept: 'left' },
-  { said: 'elite 445: on behind the strip at the upper right corner, out past the left edge beside the field for longer than his grace, then on over the strip\'s foot', from: s445Out, legs: [{ to: s445Rules, rules: true, field: false }, { to: s445Behind, rules: true, field: false }, { to: s445Beside, rules: true, field: false, view: 'left', names: 'left' }, { to: s445Farther, rules: true, field: false, view: 'left', names: 'left', stands: true }, { to: s445Up, rules: true, field: false, names: 'up' }, { to: s445Back, rules: true, field: false, names: 'up' }, { to: s445Foot, rules: true, field: true }, { to: downFrom(s445Foot), rules: true, field: true }], kept: 'up' },
-  { said: 'elite 1513: outside the left edge beside the strip, on behind it and roaming there for longer than his grace, then the foot of his box under the strip\'s foot', from: s1513Out, side: 'left', legs: [{ to: s1513Rules, rules: true, field: false, names: 'up' }, { to: s1513Roams, rules: true, field: false, names: 'up', stands: true }, { to: s1513Foot, rules: true, field: true }, { to: downFrom(s1513Foot), rules: true, field: true }], kept: 'up' },
+  { said: 'elite 445: on behind the strip at the upper right corner, out past the left edge beside the field for longer than his grace, then on over the strip\'s foot', from: s445Out, legs: [{ to: s445Rules, rules: true, field: false }, { to: s445Behind, rules: true, field: false }, { to: s445Beside, rules: true, field: false, view: 'left', names: 'left' }, { to: s445Farther, rules: true, field: false, view: 'left', names: 'left', stands: true }, { to: s445Up, rules: true, field: false, names: 'up' }, { to: s445Back, rules: true, field: false, names: 'up' }, { to: s445Foot, rules: true, field: true, place: false }, { to: downFrom(s445Foot), rules: true, field: true }], kept: 'up' },
+  { said: 'elite 1513: outside the left edge beside the strip, on behind it and roaming there for longer than his grace, then the foot of his box under the strip\'s foot for longer than his grace, then down into the field', from: s1513Out, side: 'left', legs: [{ to: s1513Rules, rules: true, field: false, names: 'up' }, { to: s1513Roams, rules: true, field: false, names: 'up', stands: true }, { to: s1513Foot, rules: true, field: true, place: false, stands: true }, { to: downFrom(s1513Foot), rules: true, field: true }], kept: 'up' },
 ];
 
 /** The window at 1.00x with a strip, and a zoom that stands (coming-corner.test.ts, withStrip). */
@@ -179,7 +191,7 @@ describe('the gold cue of an elite who comes on over the top beside a side edge'
   const step = settingNumber('speed_run') * settingNumber('knight_ride_speed_L_s') * stepSeconds();
 
   for (const c of CASES) {
-    it(`${c.said}: the way is set anew by the field's edges at every tick none of his box is in the field, kept from the tick some of it is, and the time runs from that tick`, () => {
+    it(`${c.said}: the way is set anew by the field's edges at every tick none of his box is in the field, kept from the tick some of it is, and the time runs from the first tick his place is in it`, () => {
       for (const n of PHASE_1_WINDOWS) {
         for (const zoom of ZOOMS) {
           for (const form of ELITE_FORMS) {
@@ -204,8 +216,8 @@ describe('the gold cue of an elite who comes on over the top beside a side edge'
 
             const model = new SceneModel();
             model.tick(state, []);
-            // The ruling, kept by the test: the way of his last tick with none of his box in the field; the
-            // tick the time runs from, -1 until some of it is in the field and the rules have him.
+            // The rulings, kept by the test: the way of his last tick with none of his box in the field; the
+            // tick the time runs from, -1 until his place is in the field and the rules have him.
             let way: Edge = nearest(field, e);
             let from = -1;
             let ended = false;
@@ -215,8 +227,8 @@ describe('the gold cue of an elite who comes on over the top beside a side edge'
               const inField = boxIn(field, e);
               if (from < 0) {
                 if (!inField) way = nearest(field, e);
-                else if (e.onScreenTick >= 0) from = now;
-                if (!inField && e.onScreenTick >= 0) hidden++;
+                if (placeIn(field, e) && e.onScreenTick >= 0) from = now;
+                else if (e.onScreenTick >= 0) hidden++;
               }
               for (const alpha of SHARES) {
                 const spent = from < 0 ? 0 : (now + alpha - from) / grace;
@@ -255,9 +267,11 @@ describe('the gold cue of an elite who comes on over the top beside a side edge'
               // The place is the trace's: what the rules have of him there, and what of him is in the field.
               expect(e.onScreenTick >= 0, `${said}, leg ${i + 1}: the rules`).toBe(leg.rules);
               expect(boxIn(field, e), `${said}, leg ${i + 1}: the field`).toBe(leg.field);
+              expect(placeIn(field, e), `${said}, leg ${i + 1}: his place`).toBe(leg.place ?? leg.field);
               if (leg.view) expect(nearest(viewOf(state), e), `${said}, leg ${i + 1}: by the view`).toBe(leg.view);
               if (leg.names) expect(nearest(field, e), `${said}, leg ${i + 1}: by the field`).toBe(leg.names);
-              // Behind the strip or beside the field for longer than his arrival's grace, his cue stands at 0.
+              // Behind the strip or beside the field for longer than his arrival's grace, or with his place
+              // over the strip's foot for so long (1513), his cue stands at 0.
               if (leg.view || leg.stands) { expect(from, `${said}, leg ${i + 1}`).toBe(-1); expect(hidden, `${said}, leg ${i + 1}`).toBeGreaterThan(grace); }
             });
 
