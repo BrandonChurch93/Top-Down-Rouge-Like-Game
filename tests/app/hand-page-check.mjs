@@ -121,7 +121,7 @@ try {
   const windows = Object.entries(config().windows).filter(([n, w]) => typeof w === 'object' && (only === null ? true : n === only));
   const [name, win] = windows[0] ?? [];
   if (name === undefined) throw new Error(`No window named ${only} in config/showcase.json.`);
-  const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+  const context = await browser.newContext(trueWindow(name).context);
   await context.addInitScript(STALL_WATCH);
   await context.addInitScript(WATCH_SCRIPT);
   const page = await context.newPage();

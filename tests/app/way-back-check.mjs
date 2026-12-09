@@ -97,7 +97,7 @@ try {
     const win = config().windows[name];
     if (typeof win !== 'object') throw new Error(`No window named ${name} in config/showcase.json.`);
     const tag = `${end} ${name}`;
-    const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+    const context = await browser.newContext(trueWindow(name).context);
     await context.addInitScript(STALL_WATCH);
     await context.addInitScript(WATCH_SCRIPT);
     const page = await context.newPage();
@@ -219,7 +219,7 @@ try {
     await context.close();
 
     // THE SECOND VISIT: THE PRESS WHILE THE SCREEN RISES (O1928).
-    const early = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+    const early = await browser.newContext(trueWindow(name).context);
     await early.addInitScript(STALL_WATCH);
     await early.addInitScript(WATCH_SCRIPT);
     const second = await early.newPage();
