@@ -61,7 +61,7 @@ import { readSoundEnds, SoundEndError, triggersThatWait } from './soundends.mjs'
 import { readWindowPromise } from './windowpromise.mjs';
 import { readStylesAdded, StyleAddedError } from './stylesadded.mjs';
 import { makeGroundMarks } from './groundmarks.mjs';
-import { readEliteNumbers } from './elitenumbers.mjs';
+import { readEliteNumbers, EliteNumberError } from './elitenumbers.mjs';
 
 // The plan file of the packs, and the plan's own words for the list a pack's name is filled from.
 const PACKS_PLAN_FILE = 'PACKS.md';
@@ -794,6 +794,31 @@ export function buildData(root, opt = {}) {
     return r;
   })();
 
+  // The lords' measures by name (the mapper's rows O375 and O397; the lead's ruling of Dec 5, 2026, 2:38 AM MT:
+  // "names by card are a row of Phase 3 (one sha of the data, one of the lords)"): the measures of the lords'
+  // cards and of the two shared cards above them that the plan gives no name and the lords' code read by their
+  // place in the field. The same reader, their own where file, their own view (views.lordNumbers). The strike's
+  // class is the attack cards' for a lord's card and null for a shared card, which is no attack.
+  // PICK (game-plan/ENEMIES-lords.md, the cards from l.24 on: the plan names none of these measures): the keys
+  // are the names the lords' code gives them where it has one, spelled as the other cards' views spell theirs
+  // (_L, _s, _deg). The view is new and of its own: nothing the agents read today moves.
+  const lordNumbersWhere = 'pipeline/lord-numbers.where.tsv';
+  const lordNumbers = (() => {
+    const classes = new Map(attackCards.value.cards.filter((c) => c.set === 'lords').map((c) => [c.card, c.strikeClass ?? c.strikeClasses?.[0] ?? null]));
+    let r;
+    try {
+      r = readEliteNumbers(enemyCards.values, enemyCards.provenance, cardMeasures.values, `${planDir}/ENEMIES-lords.md`,
+        (heading) => classes.get(heading) ?? null,
+        { path: lordNumbersWhere, text: fs.readFileSync(path.join(root, lordNumbersWhere), 'utf8') });
+    } catch (e) { if (e instanceof EliteNumberError) throw new BuildError(e.message); throw e; }
+    if (r.order.length === 0) throw new BuildError(`${lordNumbersWhere}: the file names no card`);
+    views.values.lordNumbers = { order: [...r.order], names: [...r.names].sort(cmp), cards: r.cards };
+    views.counts.views++;
+    views.provenance.lordNumbers = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: lordNumbersWhere, how: 'the cards of the where file: each key by its read (a named measure, a place among the field\'s measures, the plan\'s words before the number, the plan\'s words as a pattern, or the number another card holds)', counts: r.counts, cards: r.provenance };
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+
   // The numbers of the bosses' kit cards that the cards name no measure for: the same reads, their own where
   // file, a view of their own (views.kitNumbers). kit-cards.json stands as it was.
   const kitNumbersWhere = 'pipeline/kit-numbers.where.tsv';
@@ -1013,6 +1038,7 @@ export function buildData(root, opt = {}) {
   counts.groundMarks = groundMarks.counts;
   counts.eliteNumbers = eliteNumbers.counts;
   counts.behaviourNumbers = behaviourNumbers.counts;
+  counts.lordNumbers = lordNumbers.counts;
   counts.kitNumbers = kitNumbers.counts;
   counts.lordFights = lordFights.counts;
   counts.eliteBodies = eliteBodies.counts;

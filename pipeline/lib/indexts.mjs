@@ -214,6 +214,11 @@ export type LandRuleAttackCard =${union([...views.landRuleAttacks.order])};
 /** The keys of the land rules' numbers: _L in L, _s in seconds; a key without a unit is a count. */
 export type LandRuleAttackMeasure =${union([...views.landRuleAttacks.names])};
 export interface LandRuleAttack { heading: LandRuleAttackCard; file: string; numbers: Partial<Record<LandRuleAttackMeasure, number>>; strikeClass: string | null }
+/** A card of the lords' file (a lord's card, or a shared card above them) whose measures the view names by the keys of pipeline/lord-numbers.where.tsv. */
+export type LordNumberCard =${union([...views.lordNumbers.order])};
+/** The keys of the lords' measures: _L in L, _s in seconds, _deg in degrees. */
+export type LordNumberName =${union([...views.lordNumbers.names])};
+export interface LordNumbers { heading: LordNumberCard; file: string; numbers: Partial<Record<LordNumberName, number>>; strikeClass: string | null }
 /** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
 /** A named elite whose body's numbers the view holds, by the name in the heading of its section. */
 export type EliteBodyName =${union([...views.eliteBodies.order])};
@@ -357,6 +362,7 @@ export interface Views {
   behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
   inheritedAttacks: { order: InheritedAttackCard[]; names: InheritedAttackMeasure[]; cards: Record<InheritedAttackCard, InheritedAttack> };
   landRuleAttacks: { order: LandRuleAttackCard[]; names: LandRuleAttackMeasure[]; cards: Record<LandRuleAttackCard, LandRuleAttack> };
+  lordNumbers: { order: LordNumberCard[]; names: LordNumberName[]; cards: Record<LordNumberCard, LordNumbers> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
   eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null>; strikeClasses: Record<string, string[]> };
@@ -695,6 +701,16 @@ export function landRuleAttack(card: LandRuleAttackCard): LandRuleAttack { retur
 /** One number of a land rule's own card by its key. Throws when the card holds none. */
 export function landRuleAttackNumber(card: LandRuleAttackCard, name: LandRuleAttackMeasure): number {
   const v = views.landRuleAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** A card of the lords' file: its measures by key and the damage class of its strike (null: no direct damage, or a shared card). */
+export function lordNumbers(card: LordNumberCard): LordNumbers { return views.lordNumbers.cards[card]; }
+/** True when the card of the lords' file holds this key. */
+export function lordNumberHas(card: LordNumberCard, name: LordNumberName): boolean { return views.lordNumbers.cards[card].numbers[name] !== undefined; }
+/** One measure of a card of the lords' file by its key. Throws when the card holds none. */
+export function lordNumber(card: LordNumberCard, name: LordNumberName): number {
+  const v = views.lordNumbers.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
 }
@@ -1076,6 +1092,10 @@ export function makeIndexTs(opt) {
   const text = Object.fromEntries(order.map((m) => [m, bodies.get(m).map(pure).join('\n').replace(/\n+$/, '') + '\n']));
   // The types a module gives, so another module can name them (a type import carries no data).
   const typesOf = Object.fromEntries(order.map((m) => [m, [...text[m].matchAll(/^export (?:type|interface) (\w+)/gm)].map((x) => x[1])]));
+  // A type's name inside a quoted string is no use of the type (a card's heading in a union of names, "Fight,
+  // space and warnings", holds the word of the levels' type Fight): the quoted strings are left out of the
+  // text the names are looked for in, or the module would import a type it never uses and tsc would stop.
+  const unquoted = Object.fromEntries(order.map((m) => [m, text[m].replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/g, "''")]));
   const used = new Set();
   const files = {};
   for (const m of order) {
@@ -1084,7 +1104,7 @@ export function makeIndexTs(opt) {
     for (const l of mine) { if (used.has(l)) throw new Error(`index.ts: two modules import ${l}`); used.add(l); head.push(l); }
     for (const other of order) {
       if (other === m) continue;
-      const names = typesOf[other].filter((n) => new RegExp(`\\b${n}\\b`).test(text[m])).sort(cmp);
+      const names = typesOf[other].filter((n) => new RegExp(`\\b${n}\\b`).test(unquoted[m])).sort(cmp);
       if (names.length) head.push(`import type { ${names.join(', ')} } from './${other}';`);
     }
     files[`${m}.ts`] = `${head.join('\n')}\n\n${text[m]}`;

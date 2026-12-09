@@ -2,6 +2,234 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 9, 2026, 2:46 PM MT: the lords' measures by name (`views.lordNumbers`, `lordNumber(card, key)`): the mapper's rows O375 and O397, the data's half
+
+**The ask.** The lead's mail of 1:51 PM MT Dec 9 (pb1): "NEXT by your own rows". After O1380 my open rows are O375 and O397 (work/OWED.md rev 218, agent/phase2-map 47c32272, l.2657 and l.2634, read through the API): "The seam of the data: calls of `measure(card, field, unit, nth)`, a measure read by its place and not by a name"; "Each waits for its measure's name". The lead's ruling of Dec 5, 2:38 AM MT (STATED, as I mailed it to the keeper then): they "STAY through the closing gate; names by card are a row of Phase 3 (one sha of the data, one of the lords)". MY PICK, asked of the lead in the hand-in of e16d85b0 (2:31 PM): the phase has come for this row; the view is new and nothing read today moves; he may say no and it waits.
+
+**The base.** e16d85b027a8f0d66de9315ccbc759580e351998 (handed in 2:31 PM, not taken at the time of writing; f5d0a30b and main 988badfc under it). No merge of main into a handed-in sha: one new commit over it.
+
+**What the lords' code reads today (MEASURED, by a throwaway script over src/sim/boss/lords/*.ts at e16d85b0, nothing of it in the tree).** 187 calls of `measure(` and 1 of `measureCount(` outside numbers.ts (archon 27, baron 14, cards 3 and the count, monarch 46, pharaoh 17, queen 24, sovereign 40, vane 2, warden 14) and 5 in numbers.ts. 183 of them name one card (the card's code is in the call or in the one call of the function that holds it); 1 more is archon.ts l.319's seventh time of R5's Strike (`SEVENTH`, a place of the file's own); cards.ts `runCard` l.227 (2 calls) is called for V4 alone (vane.ts l.105); cards.ts `timesOf` l.40 and l.44 reads the second time of a Recovery that says "open" on every card that has one (23 cards of the 55); numbers.ts `lordKit` l.140 to l.155 reads 5 measures of the two shared cards. Each of the 183 was looked up in the made view: 0 missing, 0 with another number than the place gives.
+
+**What is built.**
+- `pipeline/lord-numbers.where.tsv` (`card`, `key`, `read`): 212 rows on 51 cards of game-plan/ENEMIES-lords.md (49 of the lords' 55 attack cards and the two shared cards "Fight, space and warnings" and "Phases, loops, helpers and the wall"). Every read is by place (`Tell#L0`), the place the code reads. Two calls that read one place hold one key (R8's `When#L1` is `inner_L`; archon.ts l.584 calls it `inlayR`).
+- `views.lordNumbers = { order, names, cards: { [heading]: { heading, file, numbers, strikeClass } } }`, laid by the elites' reader (`readEliteNumbers`) in pipeline/lib/build.mjs; the class is the attack cards' for a lord's card and null for a shared card. Provenance: `views.lordNumbers.cards[heading].names[key] = { field, file, line, how, read, where: { file, line } }`.
+- Readers and types (pipeline/lib/indexts.mjs → src/data/views.ts): `lordNumber(card, key)` (throws when the card holds none), `lordNumberHas(card, key)`, `lordNumbers(card)`; `LordNumberCard`, `LordNumberName`, `LordNumbers`.
+- `pipeline/tests/lordnumbers.test.mjs` (2 tests: the view is what the reader makes, each number on the plan line its provenance names; 7 faults stop the build by name). `tests/data/lord-numbers.test.ts` (3 tests, below). `pipeline/tests/addresses.test.mjs`: a sixth test, and `pipeline/lib/indexts.mjs`: quoted strings are no use of a type (see the red of my own below). `pipeline/tests/views.test.mjs` l.31: the new view joins the list of views that test leaves to their own tests. `pipeline/data.mjs`: one line of the run's print. `pipeline/data-unread.read.tsv`: one row at the end (the lords' code reads the same lines by a way of its own, numbers.ts l.53). `pipeline/README.md`: one paragraph.
+
+**PICK (game-plan/ENEMIES-lords.md, the cards from l.24 on: the plan names none of these measures).** The keys are the names the lords' code gives them where it has one, spelled as the other cards' views spell theirs: `_L`, `_s`, `_deg`. Where the code has no name or a poor one I chose: R5's five times `firstOff_s`, `secondOn_s`, `secondOff_s`, `thirdOn_s`, `thirdOff_s` (archon.ts l.317 to l.319, an unnamed list); B4's `laneWide_L` (the code's `wide`; the data's own `When.wide_L` of that card is another number, 2.1 against 1.15); V6's `aside_L` (the code passes it unnamed); `radius_L` for the code's `r` (A5, F2); a pair divided into a pace is `pace_L` and `pace_s`; B4's two turns `turn1_deg`, `turn2_deg`; `open_s` for the open Recovery; the shared cards' `clearAt_s`, `inside_L`, `ring_L`, `firstLoopExtra_s`, `approach_s`. Sent to L1 and L2 for a no.
+
+**A finding for L2 and L1 (MEASURED, not acted on).** 52 of the 212 keys hold a number the data already names in the same field with the same unit (`enemyCardNumber`: `duration_s`, `to_L`, `radius_L`, `angle_deg`, `deep_L` ...): 25 on the Monarch's cards, 19 on the Sovereign's, 4 on the Archon's, 3 on the Queen's, 1 on the Baron's. An equal number is not proof of the same measure, so the where file reads all 212 by place, as the code does; a row can be changed to the named read later without a change of the view.
+
+**RED FIRST (MEASURED, each time read from the clock).** 2:18:46 to 2:18:52 PM: the test with no where file: the file failed (ENOENT), no test ran. 2:18:59 to 2:19:02 PM: the where file laid, no view: 3 of 3 failed. 2:19:48 to 2:19:53 PM: the wiring laid, no data: `npm run data:check` exit 1 naming MANIFEST.json, provenance/views.json, views.json, views.ts. 2:20:00 to 2:20:39 PM: `npm run data` exit 1: 2 of 289 tests of pipeline/tests red, both in views.test.mjs (its list of views left to their own tests did not know the new one: my own test, mended in l.31). 2:20:59 to 2:21:40 PM: `npm run data` exit 0: 1,359 settings, 0 differ; 814 strings; 289 of 289. 2:21:45 to 2:21:50 PM: 3 of 3. NOT red first: pipeline/tests/lordnumbers.test.mjs (written after the wiring; 2 of 2 at 2:22:24 PM).
+
+**The test's teeth (MEASURED 2:22:49 to 2:23:51 PM).** tests/data/lord-numbers.test.ts perturbed 23 ways through its own asking (a copy, never the source): 23 of 23 red.
+
+**What tests/data/lord-numbers.test.ts asks.** (1) every row of the where file is a key of the view under its card, in the file's order, and nothing else is there; the readers give it; a key the card has not throws. (2) every key is the number the plan's own line holds at the row's place: the line the provenance names opens with the field's name, the nearest heading above it is the card's, and the measures of the unit are counted in the test from the plan's words (figures, then L, s, degree or °), not from the made data. (3) a key ends as its unit; no card names one place twice; a key that is also a name the data gives that field holds that name's number.
+
+**MEASURED ALONE (nothing beside it on this machine).** 2:40:20 to 2:46:28 PM: `npm run data:check` 0; `node tools/plan-values.mjs --check` 0; `npx tsc --noEmit` 0; `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 126 files, 858 passed, 0 failed, 0 skipped (2:40:42 to 2:45:45 PM); `npm run build` 0. Inside `npm run data` at 2:39:33 to 2:40:13 PM: node --test pipeline/tests 292 of 292. The hand-reading lists after the wiring: settings exit 0, words exit 0, data exit 0 with 0 offers without a reading.
+
+**A RED OF MY OWN ON THE WAY (MEASURED), and its cure.** The first run of the own list (2:31:52 to 2:37:47 PM; 126 files, 858 passed) had tsc 1 and build 1: `src/data/views.ts(5,15): error TS6196: 'Fight' is declared but never used`. The maker of the typed modules (pipeline/lib/indexts.mjs) lays `import type` for every type of another module whose name stands in a module's text; the new union of card names holds "Fight, space and warnings", and the levels' module gives a type `Fight`. Cure: the quoted strings are left out of the text the names are looked for in. Red first by a new test of pipeline/tests/addresses.test.mjs ("a module imports no type whose name it holds only inside a quoted string"): 2:39:27 PM 1 of 6 failed, naming views.ts and Fight; after `npm run data` (2:39:33 to 2:40:13 PM) 6 of 6. The one line of src/data that moved by the cure is that import of views.ts (MEASURED by diff); no other module of src/data moved.
+
+**The data set.** NEW fac95f40d533a16ab9b7a9b41735480a9beab653950a1225d328f97e1840eb8f; e16d85b0's 4ba0414776a984853099541ff6b71fe2fd1e9f82e96baeb9a5521665f5d3f92b; f5d0a30b's 11965d537c13389d60116dd5ee89ff09b535d023510e8d4e6d6a0cace863fedb; main 988badfc's 0147251edfa00ea45c7914f4270b10c3afccd85b8761c5821986d469b2a330ef. src/data/MANIFEST.json MOVED. Additive: no entry, shape or export that was there changed (views.json, views.ts and provenance/views.json grow; the three hand-reading lists end with nothing unread, each exit 0 and "None."; the data's list holds one row more, the new view's).
+
+**NOT DONE, and whose.** The lords' half: the calls of `measure(...)` in src/sim/boss/lords/ stand as they were (L1: warden.ts, baron.ts, pharaoh.ts, vane.ts, cards.ts, numbers.ts; L2: sovereign.ts, monarch.ts, queen.ts, archon.ts). The list below says which key each call takes. The whole npm test (the rule). No ride stored. pipeline/MEASURE-PLACES.tsv, the guard of the places, stands until the lords read by name.
+
+**The code's calls and their keys (MEASURED; file:line, the card's code, the place, the key).**
+
+```
+archon.ts:132 R2 When#degree0 -> turned_deg
+archon.ts:134 R2 When#L0 -> countsFrom_L
+archon.ts:136 R2 Tell#L0 -> wide_L
+archon.ts:138 R2 Strike#s1 -> on_s
+archon.ts:167 R3 When#L0 -> wide_L
+archon.ts:168 R3 When#L1 -> off_L
+archon.ts:225 R4 When#L0 -> side_L
+archon.ts:230 R4 Keys#s1 -> firstOff_s
+archon.ts:231 R4 Keys#s2 -> secondOn_s
+archon.ts:312 R5 Tell#L0 -> wide_L
+archon.ts:317 R5 Strike#s1 -> firstOff_s
+archon.ts:318 R5 Strike#s2 -> secondOn_s
+archon.ts:318 R5 Strike#s4 -> secondOff_s
+archon.ts:319 R5 Strike#s3 -> thirdOn_s
+archon.ts:371 R6 When#degree0 -> full_deg
+archon.ts:375 R6 Strike#s2 -> firstOff_s
+archon.ts:376 R6 Strike#s3 -> secondOn_s
+archon.ts:377 R6 Strike#s5 -> handover_s
+archon.ts:470 R7 When#L0 -> wide_L
+archon.ts:471 R7 When#L1 -> long_L
+archon.ts:475 R7 Strike#L1 -> pace_L
+archon.ts:476 R7 Strike#s2 -> pace_s
+archon.ts:537 R8 When#degree0 -> full_deg
+archon.ts:539 R8 When#L1 -> inner_L
+archon.ts:541 R8 Strike#s3 -> hold_s
+archon.ts:584 R8 When#L1 -> inner_L
+baron.ts:103 B3 When#L0 -> far_L
+baron.ts:109 B3 Strike#s1 -> nearEnd_s
+baron.ts:167 B4 When#L0 -> laneWide_L
+baron.ts:168 B4 When#L1 -> over_L
+baron.ts:169 B4 When#degree0 -> turn1_deg
+baron.ts:169 B4 When#degree1 -> turn2_deg
+baron.ts:173 B4 Strike#L1 -> pace_L
+baron.ts:173 B4 Strike#s2 -> pace_s
+baron.ts:324 B5 Strike#s2 -> outEnd_s
+baron.ts:325 B5 Strike#s3 -> backAt_s
+baron.ts:381 B6 When#L1 -> stemLong_L
+baron.ts:382 B6 When#L2 -> barWide_L
+baron.ts:383 B6 When#L3 -> span_L
+baron.ts:435 B1 When#L1 -> ahead_L
+monarch.ts:40 A1 When#L0 -> far_L
+monarch.ts:41 A1 When#degree0 -> cone_deg
+monarch.ts:42 A1 When#L1 -> coneR_L
+monarch.ts:43 A1 Strike#L0 -> wide_L
+monarch.ts:46 A1 Strike#L2 -> pace_L
+monarch.ts:47 A1 Strike#s2 -> pace_s
+monarch.ts:48 A1 Strike#s3 -> sparks_s
+monarch.ts:102 A2 When#L0 -> within_L
+monarch.ts:103 A2 Tell#degree0 -> full_deg
+monarch.ts:104 A2 Tell#L0 -> reach_L
+monarch.ts:105 A2 Strike#s0 -> strike_s
+monarch.ts:106 A2 Strike#L0 -> ball_L
+monarch.ts:154 A3 Tell#L0 -> outerFrom_L
+monarch.ts:155 A3 Tell#L1 -> outerTo_L
+monarch.ts:156 A3 Tell#L2 -> innerFrom_L
+monarch.ts:157 A3 Tell#L3 -> innerTo_L
+monarch.ts:158 A3 Strike#s0 -> strike_s
+monarch.ts:159 A3 Strike#L0 -> front_L
+monarch.ts:162 A3 Strike#s2 -> outerOff_s
+monarch.ts:163 A3 Strike#s3 -> innerOn_s
+monarch.ts:211 A4 When#L0 -> long_L
+monarch.ts:212 A4 When#L1 -> wide_L
+monarch.ts:213 A4 Strike#s0 -> strike_s
+monarch.ts:214 A4 Strike#L0 -> depth_L
+monarch.ts:260 A5 When#L0 -> radius_L
+monarch.ts:261 A5 When#L1 -> step_L
+monarch.ts:262 A5 Strike#s0 -> strike_s
+monarch.ts:264 A5 Strike#s2 -> firstOff_s
+monarch.ts:265 A5 Strike#s3 -> secondOn_s
+monarch.ts:266 A5 Recovery#s1 -> hold_s
+monarch.ts:316 A6 When#L0 -> diskR_L
+monarch.ts:317 A6 When#degree0 -> full_deg
+monarch.ts:318 A6 When#L1 -> reach_L
+monarch.ts:319 A6 Strike#s0 -> strike_s
+monarch.ts:321 A6 Keys#s1 -> diskOff_s
+monarch.ts:322 A6 Keys#s2 -> sweepOn_s
+monarch.ts:323 A6 Strike#degree0 -> wedge_deg
+monarch.ts:374 A7 When#degree0 -> apart_deg
+monarch.ts:375 A7 When#L0 -> rim_L
+monarch.ts:376 A7 When#L1 -> mouth_L
+monarch.ts:377 A7 When#L2 -> throat_L
+monarch.ts:378 A7 When#L3 -> hub_L
+monarch.ts:379 A7 Strike#s0 -> strike_s
+monarch.ts:380 A7 Strike#L0 -> depth_L
+monarch.ts:382 A7 Keys#s1 -> firstOff_s
+monarch.ts:383 A7 Keys#s2 -> secondOn_s
+pharaoh.ts:94 D1 Tell#L0 -> wide_L
+pharaoh.ts:95 D1 Tell#L1 -> seam_L
+pharaoh.ts:182 D3 When#L0 -> ahead_L
+pharaoh.ts:183 D3 When#L1 -> most_L
+pharaoh.ts:279 D4 Strike#s1 -> cut_s
+pharaoh.ts:307 D5 When#L0 -> ahead_L
+pharaoh.ts:308 D5 When#L1 -> wide_L
+pharaoh.ts:309 D5 When#degree0 -> apart_deg
+pharaoh.ts:316 D5 Strike#s2 -> firstEnd_s
+pharaoh.ts:356 D6 When#L1 -> away_L
+pharaoh.ts:361 D6 Strike#s1 -> nearEnd_s
+pharaoh.ts:365 D6 Recovery#s1 -> linger_s
+pharaoh.ts:422 D7 When#L0 -> wide_L
+pharaoh.ts:423 D7 When#L1 -> corridor_L
+pharaoh.ts:424 D7 When#degree0 -> turn_deg
+pharaoh.ts:428 D7 Keys#s1 -> firstEnd_s
+pharaoh.ts:429 D7 Keys#s2 -> secondAt_s
+queen.ts:127 G1 When#L0 -> within_L
+queen.ts:131 G1 Strike#L1 -> reach_L
+queen.ts:183 G2 When#degree0 -> beside_deg
+queen.ts:188 G2 Strike#L0 -> pace_L
+queen.ts:189 G2 Strike#s0 -> pace_s
+queen.ts:190 G2 Strike#s2 -> linger_s
+queen.ts:244 G3 When#degree0 -> gap_deg
+queen.ts:246 G3 Tell#L1 -> band_L
+queen.ts:248 G3 Strike#s1 -> on_s
+queen.ts:249 G3 Strike#s2 -> off_s
+queen.ts:282 G5 When#L0 -> aside_L
+queen.ts:285 G5 Strike#s1 -> on_s
+queen.ts:286 G5 Strike#s2 -> off_s
+queen.ts:328 G6 When#L0 -> wide_L
+queen.ts:330 G6 When#L2 -> aside_L
+queen.ts:372 G7 When#L2 -> aside_L
+queen.ts:374 G7 Strike#s2 -> hold_s
+queen.ts:496 G8 When#degree0 -> full_deg
+queen.ts:497 G8 When#L0 -> reach_L
+queen.ts:498 G8 When#degree1 -> apart_deg
+queen.ts:499 G8 When#L1 -> refuge_L
+queen.ts:500 G8 When#L2 -> seamFrom_L
+queen.ts:505 G8 Keys#s1 -> firstOff_s
+queen.ts:506 G8 Keys#s2 -> secondOn_s
+sovereign.ts:34 F1 When#degree0 -> left_deg
+sovereign.ts:35 F1 When#degree1 -> right_deg
+sovereign.ts:36 F1 Tell#degree0 -> full_deg
+sovereign.ts:37 F1 Tell#L0 -> reach_L
+sovereign.ts:38 F1 Strike#L0 -> wide_L
+sovereign.ts:39 F1 Strike#s0 -> strike_s
+sovereign.ts:108 F2 Tell#L0 -> radius_L
+sovereign.ts:109 F2 When#L0 -> aside_L
+sovereign.ts:110 F2 Strike#s0 -> strike_s
+sovereign.ts:111 F2 Strike#s1 -> hit_s
+sovereign.ts:112 F2 Strike#s2 -> end_s
+sovereign.ts:172 F3 Tell#L0 -> rim_L
+sovereign.ts:173 F3 Strike#s0 -> strike_s
+sovereign.ts:231 F4 When#L0 -> wide_L
+sovereign.ts:232 F4 When#L1 -> long_L
+sovereign.ts:233 F4 When#degree0 -> spread_deg
+sovereign.ts:234 F4 When#L2 -> apart_L
+sovereign.ts:235 F4 Strike#L0 -> depth_L
+sovereign.ts:238 F4 Strike#L1 -> pace_L
+sovereign.ts:238 F4 Strike#s2 -> pace_s
+sovereign.ts:305 F5 What changes#s0 -> hold_s
+sovereign.ts:306 F5 When#L0 -> wide_L
+sovereign.ts:307 F5 When#L1 -> long_L
+sovereign.ts:308 F5 Strike#s0 -> strike_s
+sovereign.ts:309 F5 Strike#s1 -> live_s
+sovereign.ts:369 F6 When#degree0 -> arc_deg
+sovereign.ts:370 F6 When#L0 -> outer_L
+sovereign.ts:371 F6 When#L1 -> inner_L
+sovereign.ts:372 F6 When#degree1 -> gap_deg
+sovereign.ts:373 F6 Strike#L0 -> depth_L
+sovereign.ts:374 F6 Strike#s0 -> strike_s
+sovereign.ts:436 F7 When#L0 -> refuge_L
+sovereign.ts:437 F7 When#degree0 -> wedge_deg
+sovereign.ts:438 F7 When#L1 -> split_L
+sovereign.ts:439 F7 Strike#s0 -> strike_s
+sovereign.ts:441 F7 Keys#s0 -> outerOn_s
+sovereign.ts:442 F7 Keys#s1 -> outerOff_s
+sovereign.ts:443 F7 Keys#s2 -> innerOn_s
+sovereign.ts:444 F7 Keys#s3 -> innerOff_s
+sovereign.ts:512 F3 Tell#L0 -> rim_L
+vane.ts:22 V3 When#L0 -> gap_L
+vane.ts:109 V6 When#L0 -> aside_L
+warden.ts:43 W1 Tell#L0 -> wide_L
+warden.ts:44 W1 Tell#L1 -> fork_L
+warden.ts:45 W1 Tell#L3 -> tip_L
+warden.ts:46 W1 Tell#L4 -> notch_L
+warden.ts:50 W1 Strike#L1 -> pace_L
+warden.ts:50 W1 Strike#s1 -> pace_s
+warden.ts:132 W6 When#L0 -> wide_L
+warden.ts:133 W6 When#degree0 -> apart_deg
+warden.ts:139 W6 Strike#L1 -> pace_L
+warden.ts:139 W6 Strike#s2 -> pace_s
+warden.ts:229 W5 Strike#L0 -> pace_L
+warden.ts:229 W5 Strike#s1 -> pace_s
+warden.ts:250 W2 When#L0 -> within_L
+warden.ts:252 W2 Tell#L0 -> inner_L
+cards.ts:227 V4 Strike#L1 -> pace_L ; Strike#s1 -> pace_s (runCard, called for V4 alone)
+cards.ts:44 every card whose Recovery says "open" and holds a second time: Recovery#s1 -> open_s (23 cards; l.40 counts the times)
+archon.ts:319 R5 Strike#s6 -> thirdOff_s (the file's own SEVENTH)
+numbers.ts:140 "Fight, space and warnings" Arrival#s2 -> clearAt_s
+numbers.ts:142 "Fight, space and warnings" Arena#L0 -> inside_L
+numbers.ts:143 "Fight, space and warnings" Arena#L1 -> ring_L
+numbers.ts:149 "Fight, space and warnings" Tell floors#s2 -> firstLoopExtra_s
+numbers.ts:155 "Phases, loops, helpers and the wall" Loops#s1 -> approach_s
+```
+
 ## Dec 9, 2026, 2:10 PM MT: the data's line on the second cue of Backlog Brood (`views.eliteMoveSounds.onDeath.cards[card].second`, `eliteMoveSecondLines(cue)`): the mapper's row O1380, its second step; ONE commit over f5d0a30b
 
 **The ask.** The lead's mail of 1:51 PM MT Dec 9 (pb1): "f5d0a30b TAKEN for round B"; "NEXT by your own rows". My own open row is O1380 (work/OWED.md, rev 218 on agent/phase2-map 47c32272, l.2044, read through the API): "pipeline_builder: the data's line on the second cue in the view of the elites' move sounds, the rules' signal being on main (`tests/sim/enemies/brood-second-cue.test.ts`); then the sound's play". The order of work is the lead's of Dec 5, 1:31 AM MT: "(1) enemies: the signal at that tick; (2) data: a line on it in views.eliteMoveSounds.onDeath; (3) sound: plays it".

@@ -598,6 +598,156 @@ export type LandRuleAttackMeasure =
   | "step_s"
   | "tell_s";
 export interface LandRuleAttack { heading: LandRuleAttackCard; file: string; numbers: Partial<Record<LandRuleAttackMeasure, number>>; strikeClass: string | null }
+/** A card of the lords' file (a lord's card, or a shared card above them) whose measures the view names by the keys of pipeline/lord-numbers.where.tsv. */
+export type LordNumberCard =
+  | "A1. Furnace Lance, The Ashen Monarch"
+  | "A2. Iron Thurible, The Ashen Monarch"
+  | "A3. Bellows Close, The Ashen Monarch"
+  | "A4. Rake the Furnace, The Ashen Monarch"
+  | "A5. Ember Litany, The Ashen Monarch"
+  | "A6. Hung Chain, The Ashen Monarch"
+  | "A7. Last Draught, The Ashen Monarch"
+  | "B1. Anchor Fall, The Drowned Baron"
+  | "B2. Bog Gates, The Drowned Baron"
+  | "B3. Mire Breath, The Drowned Baron"
+  | "B4. Undertow Mooring, The Drowned Baron"
+  | "B5. The Toll Returns, The Drowned Baron"
+  | "B6. Empty Basin, The Drowned Baron"
+  | "D1. Twin Pillar Sight, Pharaoh of Dust"
+  | "D2. Sandstorm Wall, Pharaoh of Dust"
+  | "D3. Beneath the Crown, Pharaoh of Dust"
+  | "D4. Sarcophagus Mouth, Pharaoh of Dust"
+  | "D5. Crossed Horizons, Pharaoh of Dust"
+  | "D6. The Two Sand Glasses, Pharaoh of Dust"
+  | "D7. Pillars of the Last Door, Pharaoh of Dust"
+  | "F1. Boreal Sweep, The Winter Sovereign"
+  | "F2. Needles in the Snow, The Winter Sovereign"
+  | "F3. Glacier Draws In, The Winter Sovereign"
+  | "F4. Low Diamonds, The Winter Sovereign"
+  | "F5. Glass Faults, The Winter Sovereign"
+  | "F6. Avalanche Gate, The Winter Sovereign"
+  | "F7. Crown of Rime, The Winter Sovereign"
+  | "Fight, space and warnings"
+  | "G1. Thorn Courtesy, The Gloaming Queen"
+  | "G2. Mirror Court, The Gloaming Queen"
+  | "G3. Bad Ground for Dancing, The Gloaming Queen"
+  | "G5. Kindly Lie, The Gloaming Queen"
+  | "G6. Thorn Through Glass, The Gloaming Queen"
+  | "G7. Silver Footfall, The Gloaming Queen"
+  | "G8. Last Court, The Gloaming Queen"
+  | "Phases, loops, helpers and the wall"
+  | "R2. Divide the Terrace, The Dawn Archon"
+  | "R3. Procession of Blades, The Dawn Archon"
+  | "R4. Marble Sentence, The Dawn Archon"
+  | "R5. The Three Edicts, The Dawn Archon"
+  | "R6. First Light, The Dawn Archon"
+  | "R7. Hinge Line, The Dawn Archon"
+  | "R8. A Terrace Apart, The Dawn Archon"
+  | "V2. Gate Thrust, Castellan Vane"
+  | "V3. Pike Wall, Castellan Vane"
+  | "V4. Last Gate, Castellan Vane"
+  | "V6. To the Gate, Castellan Vane"
+  | "W1. Antler Rush, The Horned Warden"
+  | "W2. Crooked Axe, The Horned Warden"
+  | "W5. Cut Down the Trail, The Horned Warden"
+  | "W6. Crown in the Oak, The Horned Warden";
+/** The keys of the lords' measures: _L in L, _s in seconds, _deg in degrees. */
+export type LordNumberName =
+  | "ahead_L"
+  | "apart_L"
+  | "apart_deg"
+  | "approach_s"
+  | "arc_deg"
+  | "aside_L"
+  | "away_L"
+  | "backAt_s"
+  | "ball_L"
+  | "band_L"
+  | "barWide_L"
+  | "beside_deg"
+  | "clearAt_s"
+  | "coneR_L"
+  | "cone_deg"
+  | "corridor_L"
+  | "countsFrom_L"
+  | "cut_s"
+  | "depth_L"
+  | "diskOff_s"
+  | "diskR_L"
+  | "end_s"
+  | "far_L"
+  | "firstEnd_s"
+  | "firstLoopExtra_s"
+  | "firstOff_s"
+  | "fork_L"
+  | "front_L"
+  | "full_deg"
+  | "gap_L"
+  | "gap_deg"
+  | "handover_s"
+  | "hit_s"
+  | "hold_s"
+  | "hub_L"
+  | "innerFrom_L"
+  | "innerOff_s"
+  | "innerOn_s"
+  | "innerTo_L"
+  | "inner_L"
+  | "inside_L"
+  | "laneWide_L"
+  | "left_deg"
+  | "linger_s"
+  | "live_s"
+  | "long_L"
+  | "most_L"
+  | "mouth_L"
+  | "nearEnd_s"
+  | "notch_L"
+  | "off_L"
+  | "off_s"
+  | "on_s"
+  | "open_s"
+  | "outEnd_s"
+  | "outerFrom_L"
+  | "outerOff_s"
+  | "outerOn_s"
+  | "outerTo_L"
+  | "outer_L"
+  | "over_L"
+  | "pace_L"
+  | "pace_s"
+  | "radius_L"
+  | "reach_L"
+  | "refuge_L"
+  | "right_deg"
+  | "rim_L"
+  | "ring_L"
+  | "seamFrom_L"
+  | "seam_L"
+  | "secondAt_s"
+  | "secondOff_s"
+  | "secondOn_s"
+  | "side_L"
+  | "span_L"
+  | "sparks_s"
+  | "split_L"
+  | "spread_deg"
+  | "stemLong_L"
+  | "step_L"
+  | "strike_s"
+  | "sweepOn_s"
+  | "thirdOff_s"
+  | "thirdOn_s"
+  | "throat_L"
+  | "tip_L"
+  | "turn1_deg"
+  | "turn2_deg"
+  | "turn_deg"
+  | "turned_deg"
+  | "wedge_deg"
+  | "wide_L"
+  | "within_L";
+export interface LordNumbers { heading: LordNumberCard; file: string; numbers: Partial<Record<LordNumberName, number>>; strikeClass: string | null }
 /** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
 /** A named elite whose body's numbers the view holds, by the name in the heading of its section. */
 export type EliteBodyName =
@@ -862,6 +1012,7 @@ export interface Views {
   behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
   inheritedAttacks: { order: InheritedAttackCard[]; names: InheritedAttackMeasure[]; cards: Record<InheritedAttackCard, InheritedAttack> };
   landRuleAttacks: { order: LandRuleAttackCard[]; names: LandRuleAttackMeasure[]; cards: Record<LandRuleAttackCard, LandRuleAttack> };
+  lordNumbers: { order: LordNumberCard[]; names: LordNumberName[]; cards: Record<LordNumberCard, LordNumbers> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
   eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null>; strikeClasses: Record<string, string[]> };
@@ -1203,6 +1354,16 @@ export function landRuleAttack(card: LandRuleAttackCard): LandRuleAttack { retur
 /** One number of a land rule's own card by its key. Throws when the card holds none. */
 export function landRuleAttackNumber(card: LandRuleAttackCard, name: LandRuleAttackMeasure): number {
   const v = views.landRuleAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** A card of the lords' file: its measures by key and the damage class of its strike (null: no direct damage, or a shared card). */
+export function lordNumbers(card: LordNumberCard): LordNumbers { return views.lordNumbers.cards[card]; }
+/** True when the card of the lords' file holds this key. */
+export function lordNumberHas(card: LordNumberCard, name: LordNumberName): boolean { return views.lordNumbers.cards[card].numbers[name] !== undefined; }
+/** One measure of a card of the lords' file by its key. Throws when the card holds none. */
+export function lordNumber(card: LordNumberCard, name: LordNumberName): number {
+  const v = views.lordNumbers.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
 }
