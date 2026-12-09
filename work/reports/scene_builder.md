@@ -61,9 +61,9 @@ The commit over it holds this file alone. Three commits: 9f7a6d19 the failing te
     bytes. The ground looks' texture and its one stencil buffer are the same both ways (256x256, 262,144
     bytes, in three stills; 384x384, 589,824 bytes, on the phone's darkest floor): in a picture with a mark
     the texture had its stencil buffer already. What moves is the laying: the marks are laid once more for
-    the bit in the ground looks' layer where no listed ground look stood there before (40 to 61 parts with
-    no pixel of their own, in three of the four stills; 0 in the fourth), 6 turns, and the circle's one part a
-    second time. NOT RUN: the frame's time; a graphics card.
+    the bit in the ground looks' layer where the bit was not written there before (39, 40 and 61 parts with
+    no pixel of their own and 6 turns, in three of the four stills; 0 and 0 in the fourth, the computer's
+    palest paving), and the circle's one part a second time in all four. NOT RUN: the frame's time; a graphics card.
 (7) src/data/MANIFEST.json does not move. No stored ride and no judged ride moves (git diff --name-only
     8c47a60e HEAD over the three: 0 lines; the piece is the view's and its tests'). No ride stored.
 
