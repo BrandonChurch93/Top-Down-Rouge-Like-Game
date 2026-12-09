@@ -4,6 +4,56 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O2313: THE WORDS OF THE PAUSE'S STAT PLATE STAND TOGETHER IN THE MIDDLE OF ITS FACE (Dec 9, 2026, 1:44 PM MT, clock read)
+
+The lead's s2l of Dec 9, 10:08 AM MT, (3): "the Pauses stat plates are still off live (plate.stat: upright phone
+at text size 125, -8.2; computer at 150, -6.1; iPad at 150, -8.7)", a failing test first. One sha over
+7366e4e0: 74fc1388 (the red test), b407286e (the cure) and this record after it.
+
+- THE CAUSE, READ: the composer lays the four cells of the plate as one block in the middle of its face where
+  every label takes one line and every figure stands inside the face across (src/ui/strip-words.ts, "THE CELLS
+  OF A STAT'S PLATE", G3's), and leaves them "as main lays them" where a label takes two lines (the upright
+  phone at 125: Gold so far, Hits taken) or a figure would stand outside the face (the computer and the iPad
+  at 150). There each word stands by its lines in its box and the boxes in the plate's middle; a line's box
+  keeps more room under its baseline than over its letters, so the block stood high.
+- THE CURE (src/ui/binders/g2/row-lines.ts `linedBody`, `layCells`; src/ui/binders/pause.ts `statLines`, after
+  the figures are written; the lent `bindPrompt` lines untouched): the plate's labels and figures move together
+  by whole units so that their body (the top of the first ink to the last baseline, as the judge reads the
+  words together) has its middle on the middle of the plate's lit flat face (src/ui/part-edges.json `flat`, at
+  the scale the picture is laid at up and down). No box leaves the plate. The same in the three prompts that
+  stand over the Pause (one binder), so nothing hops when a prompt opens.
+- RED FIRST, MEASURED (tests/ui/binders/pause-stat-lines.test.ts, 60 files: the Pause's two tabs and the three
+  prompts, four windows, three Text sizes, each bound and composed; the reader `platesRead` of
+  tests/ui/binders/g2-row-lines.ts reads a figure beside its picture as the painter sets it): 15 of 60 plates
+  over the rule (the upright phone at 125 -8.84 px, the computer at 150 -6.58, the iPad at 150 -8.87), then 0
+  of 60 (0.16, 0.42, -0.87). The other 45 read to the hundredth as before: where the composer lays the block
+  itself it counts from the boxes in whole units and ends where it ended.
+- ON THE BUILT PAGE (STATED: my probe /tmp/one/s2h/live.mjs, G3's judge unchanged, a ride just begun, the
+  Pause open; no test holds these): the plate's words together, the judge's reading by the flat face, before
+  on b630b9fc and after on b407286e: upright phone 125 -8.2 then 0.8 (its three readings 0, 0.3, 0.8); computer
+  150 -6.1 then 0.9 (0.5, 0.3, 0.9); iPad 150 -8.7 then -0.7. All twelve cells of the Pause (four windows, three
+  sizes): 0 rows off, 0 unread.
+- PICKS (rule 24: mine, with the reason):
+  (a) The cure stands at the bind, in my binder, not in the composer's pass: the row is mine and the pass is
+      G3's file. By whole units, so the composer's own block is not moved by it.
+  (b) The face is the plate's `flat` of part-edges.json, the face the words' judge reads a plate by:
+      frame-faces.json holds no row of plate.stat (it is no frame that paints its own middle).
+  (c) The rules between the cells stay where the file lays them, as they stay where the composer lays the block.
+  (d) The block keeps the middle and does not go up for the comma a figure may carry (where the composer lays
+      the cells it goes up for it). UNKNOWN how a figure over 999 reads on the three cells: not looked at.
+- SEEN, NOT BUILT: on the upright phone at 125 the figures of the one row stand on two lines (Time and Kills 9
+  units over Gold so far and Hits taken): the carried file lays each cell in the plate's middle for itself, a
+  label of two lines over its figure beside a label of one. It is the record's own layout of that cell; left.
+  On the computer at 150 "Gold so far" stands near the plate's inner rim across (the plate too narrow for its
+  figures, listed by G3's test for the kit).
+- MEASURED on b407286e (the whole list of a hand-in, /tmp/one/list11.sh): tsc 0, plan-values 0, build 0, carry 0,
+  panel_rules 0, frame-faces 0, skips 0; vitest (tests/ui and my list of tests/app, tests/tools, tests/world/kit):
+  399 files, 398 passed, 0 failed, 1 skipped; 4,748 tests passed, 20 expected fail, 5 skipped. The whole npm
+  test is not run (the disk rule).
+- MANIFEST: not moved. Stored rides: none moved, none stored. No skipIf added. No file outside my folders.
+- THE SHEET (not committed): /tmp/one/stat/stat-plates-sheet.jpg, the three cells before beside after at true
+  size, 6 stills, each proved unlike every other by the script.
+
 ## O2316: THE CHEST AT THE PEAK STANDS BY ITS FILE'S OWN BOX (Dec 9, 2026, 12:45 PM MT, clock read)
 
 The lead's s2l of Dec 9, 10:08 AM MT, (5): "Landing and opening keep the landing size. At the peak the chest
