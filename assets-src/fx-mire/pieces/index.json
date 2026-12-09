@@ -1,0 +1,126 @@
+{
+ "made": "fx-mire/cut.py; two takes (RECIPE.md)",
+ "read": {
+  "key": 40,
+  "edge": 2,
+  "lit": 40,
+  "saturation": 0.35,
+  "yellowGreen": [
+   0.14,
+   0.3
+  ],
+  "purple": [
+   0.7,
+   0.86
+  ],
+  "brightest": 0.8,
+  "darkest": 0.3
+ },
+ "setting": "w_mire_radius_L_evolved",
+ "times": 2.1214285714285714,
+ "largestPoolL": 2.9699999999999998,
+ "partRadiusPx": 490.0,
+ "pool": {
+  "take": "original/t1_mire_pool.png",
+  "sha256": "a0c750b30a0274eb380858c018291289d46094cf73a0c752c40ebd8cceab5488",
+  "takePx": [
+   1254,
+   1254
+  ],
+  "file": "pieces/pool.png",
+  "fileSha256": "a7293c25c788d2e91acf0b0c8a71cbe4e5344ac7c67a0d83279e053164b5a65a",
+  "frame": [
+   969,
+   964
+  ],
+  "paintBox": [
+   54,
+   37,
+   1199,
+   1177
+  ],
+  "solidAreaPx": 992081,
+  "paintOnTheTakesEdgePx": 0,
+  "middlePx": [
+   484.9,
+   482.1
+  ],
+  "farthestPaintPx": 490.0,
+  "rimPx": 72.8,
+  "rimOfRadius": 0.1485,
+  "inside": 0.75,
+  "roundness": 0.9702,
+  "paintPx": 929195,
+  "yellowGreenPx": 538842,
+  "purplePx": 245836,
+  "pale": "0xaeb103",
+  "murk": "0x662377",
+  "deep": "0x381540",
+  "broughtTo": 0.846003
+ },
+ "fen": {
+  "take": "original/t1_fen_surface.png",
+  "sha256": "c6f7c1e9173b9af7cdbdcf70fdd21279567171e44fcbd22b979a29937bf5ba5a",
+  "takePx": [
+   1254,
+   1254
+  ],
+  "file": "pieces/fen.png",
+  "fileSha256": "377cb13cacd3270aa277feec0fdbfdd89f915af648644bdcadbcddc138437422",
+  "frame": [
+   984,
+   984
+  ],
+  "middlePx": [
+   491.7,
+   491.8
+  ],
+  "paintRadiusPx": 528.9,
+  "innerBrightness": 99.2,
+  "flatOutToPx": 490.0,
+  "soft": 0.16,
+  "wobble": 0.5,
+  "farthestPaintPx": 488.6,
+  "wholeOutToPx": 372.9,
+  "nearestNothingPx": 486.8,
+  "paintPx": 696077,
+  "yellowGreenPx": 391795,
+  "purplePx": 144293,
+  "pale": "0xcef505",
+  "murk": "0x3a254f",
+  "deep": "0x271936"
+ },
+ "icons": {
+  "pool": {
+   "item": "plague_mire",
+   "tile": "WE5-3",
+   "of": "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png",
+   "sha256": "872faaa51d83d533905656b752b9327c7c859e60ea23e13f59f505592babe9b0",
+   "box": [
+    1180,
+    283,
+    462,
+    386
+   ],
+   "paintPx": 87290,
+   "yellowGreenPx": 29728,
+   "purplePx": 26606,
+   "pale": "0xcbc212",
+   "murk": "0x592a64",
+   "deep": "0x36193c"
+  },
+  "fen": {
+   "item": "evolved_drowned_fen",
+   "tile": "WE-EV10-3",
+   "of": "assets-src/items/original/Rouge lite Game - Round 4 WE-EV10-3 - Clean - 1254x1254.png",
+   "sha256": "a3e993445205a951e0c2d90c30a8bd4b7eb0aae829a294ce737721468c41cc19",
+   "box": null,
+   "paintPx": 621255,
+   "yellowGreenPx": 317173,
+   "purplePx": 66575,
+   "pale": "0xd7f210",
+   "murk": "0x3a274c",
+   "deep": "0x271b36"
+  }
+ }
+}
