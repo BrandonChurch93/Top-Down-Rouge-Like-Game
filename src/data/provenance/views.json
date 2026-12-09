@@ -19754,6 +19754,13 @@
     "how": "the one line that opens with the setting and its word: the radius of each word in mm, pt and px on the device the line names",
     "line": 271
   },
+  "tougherTierStart": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "headingLine": 701,
+    "how": "the sentence \"From minute <n>, <words>.\" of the bullet \"- **Level <n>**\" under the heading \"First meetings in the ten levels of each land\"; the level held equal to tier2_from_level; the second by the minute pattern's row of that clock; the beat by the setting the line names in code marks",
+    "line": 717,
+    "rowLine": 656
+  },
   "unlocks": {
     "file": "game-plan/GAME-PLAN-catalogue.md",
     "how": "the cell \"Opened by\" of each row of the tables of the store and of the mounts, read into parts by the one row of pipeline/unlocks.where.tsv whose pattern its words bear; a single purchase's charge is the setting named by the single's own name after its first word and the word of the charges",

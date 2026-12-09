@@ -2,6 +2,40 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 9, 2026, 3:46 PM MT: from which minute of a level the tougher forms are shown (`views.tougherTierStart`, reader `tougherTierFromS()`), and the warning ceiling of a land held equal in the plan's two places. THE DATA SET MOVES; `src/data/MANIFEST.json` MOVED.
+
+**WHY** (STATED): the lead's order of 1:51 PM MT, "NEXT by your own rows; if you hold none, ask the keeper"; the keeper's answer of 3:12 PM MT (no open row waits on the data alone); the lead's "do not stand idle". The director holds a marked pick for this number (`src/sim/director/tier.ts`, the pick 1 above `firstPastPursuit`, l.55 to l.60: "a number the data holds nowhere ... To undo: a number of the data in the place of this read"; the lead's word of Dec 7, 2026, 9:44 AM MT there: "YOUR PICK YES, a working pick ..., no number typed"). The lead's ruling of 2:33 PM MT lets a new view that nothing reads today run side by side.
+
+**UNDER IT** (MEASURED): c473bb70978182b03dea5358b4860b4fb4519e80 (data set `8e601355deefbd0a480b25aa8244a9eec3355d58570042a7158c0cd47ff10569`), handed in at 3:30 PM MT. Main is not merged in.
+
+**THE DATA SET** (MEASURED, `npm run data`): before `8e601355deefbd0a480b25aa8244a9eec3355d58570042a7158c0cd47ff10569`, after `ca2f7eb2ca2101cde177b7e9cb914b52f8169db4925fa8c000007cd2b0b5d854`. 1,359 settings, 0 differ; no setting, no word of text.json and no other view changed: `git diff` of `src/data` holds `views.json`, `provenance/views.json`, `views.ts` and `MANIFEST.json` alone. All 22 stored rides name an older set already; this rev rides a round only when the lead names it.
+
+**WHAT**
+
+1. `views.tougherTierStart` = `{ ofSetting: 'tier2_from_level', level, fromMinute, clock, fromS, words, beatSetting }`, read by `pipeline/lib/tougherstart.mjs` from one sentence of `game-plan/ENEMIES-behaviours.md` l.717, the bullet "- **Level 6**" under "First meetings in the ten levels of each land" (l.701): "From minute 3, show the tougher version of one previously learned role at a time. `tier_first_beat_s` 18 s prevents two recolours from being introduced together." MEASURED made value: level 6, minute 3, clock "3:00", `fromS` 180, beat setting `tier_first_beat_s`. The second is not reckoned: it is the `startS` of the minute pattern's own row of that clock (l.656, "180 s (3:00)"). Reader for the game: `tougherTierFromS()` (exported by `src/data/index.ts`; additive, no export renamed, no entry reshaped).
+2. Named faults of the build (each made from the plan's own text in `pipeline/tests/tougherstart.test.mjs`, 2 tests, 12 stops): the heading not there once; no sentence or two that say "From minute <n>, ..."; the sentence on a line that is no bullet of a level; the bullet's level other than `tier2_from_level`; that setting gone; the beat's words gone; the beat's setting unknown; the beat's number other than the setting's; no row of the minute pattern at that clock; two rows at that clock.
+3. `tests/data/tougher-tier-start.test.ts` (3 tests): the made view against the plan's file, the minute pattern and the two settings.
+4. `tests/data/warning-budget-two-places.test.ts` (1 test; moves no data): the plan writes the warning ceiling of a land twice, `game-plan/BALANCE.md` l.331 (the sentence the data reads, `views.prose.WarningBudget`) and the column of whole numbers of the table of the lands in `game-plan/ENEMIES-behaviours.md` l.725 to l.734. The build reads the first alone. MEASURED: the two agree on all 8 lands (2, 2, 2, 3, 3, 3, 3, 4). The table is found by its rows (the rosters' lands by code and name) and the column by its cells; nothing typed but the plan's name `WarningBudget`.
+5. `pipeline/README.md`: the section "From which minute the tougher forms are shown". `pipeline/data-unread.read.tsv`: one row at the end (the director reads the minute by its own pick; the move onto the reader is the enemies builder's). `pipeline/tests/views.test.mjs`: the new view named among those left to their own tests.
+
+**RED FIRST** (MEASURED): `tests/data/tougher-tier-start.test.ts` 3 of 3 failed at 3:33:43 to 3:33:47 PM MT, before the reader stood ("Cannot read properties of undefined"); green 3 of 3 at 3:35:28 PM MT. NOT RED FIRST: `tests/data/warning-budget-two-places.test.ts` is a guard of two places that agree today; its first run was red by a fault of my own in the test (a file of the tables' provenance that the typed tables do not carry; now `planTableNames`), then green at 3:37:13 PM MT. NOT RED FIRST: `pipeline/tests/tougherstart.test.mjs`, written with the reader.
+
+**PERTURBED** (MEASURED, by scratch copies, all removed): 15 of 15 changed askings of `tougher-tier-start.test.ts` red; 9 of 9 of `warning-budget-two-places.test.ts` red; 14 changes of the reader: 13 red at once, the 14th (the search not stopped at the next heading) passed, so the test gained the case (the same bullet once more under a later heading changes nothing) and the 14th is red: 14 of 14.
+
+**A FINDING FOR THE ENEMIES BUILDER** (MEASURED by reading, not by a run): `firstPastPursuit` finds the minute by the rows of each level (the first row that writes a role other than a lesson's name, the Swarmer or the Pack Flanker), and `tests/sim/director/tier-plan.test.ts` holds that read against the plan's minute on level 6 of the first land alone. `tougherTierFromS()` is the plan's own number for every level of the tougher tier. Whether the two differ on any level of any land I did NOT measure (the director is not mine to run against a change). The move is his.
+
+**PICKS**
+
+- PICK: the minute is a view and no setting, because the plan gives it no name in code marks ("a word no line of the plan gives stays out of settings.json"). To undo: a row of the kit's addenda that names it, and the view reads that setting.
+- PICK: `clock` is written as the minute pattern's table writes a whole minute ("<n>:00", `clockOf` of the reader), and the row is found by it. To undo: nothing to undo while the table writes its clocks so; a table that writes them otherwise stops the build by name (no row at that clock).
+- PICK: the level of the bullet must equal `tier2_from_level`, or the build stops. The other reading (the bullet's level is its own number) would let the two drift. To undo: drop the stop in `readTougherStart`.
+
+**MEASURED, the own list alone** (nothing beside it on this machine): 3:40:25 to 3:46:15 PM MT, on the tree of this commit: `npm run data:check` 0; the plan-values check 0; `tsc` 0; `tests/data` whole with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`: 129 files, 865 passed, 0 failed, 0 skipped; `npm run build` 0. `npm run data` (3:39 PM MT): 298 of 298 tests of the pipeline, 1,359 settings, 0 differ.
+
+**NOT DONE**: the director still reads the minute by its pick (the enemies builder's). The whole `npm test` NOT run (the lead's rule: no owner runs it before handing in). No stored ride made or touched. The texts that name an older data set (`replays/README.md`, `judged/README.md`, `bots/out/LA1.1.md`, `work/OWED.md`) are their owners' and untouched.
+
+**ALSO** (STATED, the sheets builder's mail of 3:38 PM MT on O1254): "NO FILE OF MINE HOLDS THE NUMBER AS A CONSTANT ... The row can close for me" (his head f7e6cb2c; `pipeline/art/pack.mjs` reads `shipped_picture_side_max_px` by name). Passed to the keeper.
+
 ## Dec 9, 2026, 3:28 PM MT: the settings a file of the game names and no test names, as a list of its own (`node pipeline/settings-untested.mjs`; row O1950, the keeper's pick). No data moved.
 
 **WHY** (STATED): the lead's order of 1:51 PM MT, "if you hold none, ask the keeper for the rows of the data". The keeper's answer of 3:12 PM MT: no open row waits on the data alone; "MY PICK for your next, yours to take or leave (rule 24, 6): O1950, in your own folder alone: a test of the data that lists every setting named under src and in no file of tests/ or bots/, so the list is held and each owner sees his own; then one mail to the owners of O1254 and O1448 asking each for his date."

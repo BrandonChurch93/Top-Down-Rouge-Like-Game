@@ -14756,6 +14756,15 @@
       }
     }
   },
+  "tougherTierStart": {
+    "beatSetting": "tier_first_beat_s",
+    "clock": "3:00",
+    "fromMinute": 3,
+    "fromS": 180,
+    "level": 6,
+    "ofSetting": "tier2_from_level",
+    "words": "show the tougher version of one previously learned role at a time"
+  },
   "unlocks": {
     "cell": "Opened by",
     "kinds": [

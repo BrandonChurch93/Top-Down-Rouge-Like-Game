@@ -43,6 +43,7 @@ import { readEliteMoveSounds, EliteMoveSoundError } from './elitemovesounds.mjs'
 import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs';
 import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
 import { readFirstMeetings, FirstMeetingsError } from './firstmeetings.mjs';
+import { readTougherStart, TougherStartError } from './tougherstart.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
 import { readHitFlashMost, HitFlashMostError } from './hitflashmost.mjs';
@@ -480,6 +481,17 @@ export function buildData(root, opt = {}) {
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
   } catch (e) { if (e instanceof FirstMeetingsError) throw new BuildError(e.message); throw e; }
+  // From which minute of a level the tougher forms are shown: one sentence of the bullet of that level, the
+  // second by the minute pattern's own row (views.tougherTierStart).
+  try {
+    const behavioursFile = `${planDir}/ENEMIES-behaviours.md`, md = firstRun.byPath.get(behavioursFile);
+    if (!md) throw new BuildError(`view tougherTierStart: the plan holds no file ${behavioursFile}`);
+    const r = readTougherStart({ file: behavioursFile, lines: md.lines, headings: md.headings }, settings, views.values.minutePattern, views.provenance.minutePattern);
+    views.values.tougherTierStart = r.value;
+    views.provenance.tougherTierStart = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof TougherStartError) throw new BuildError(e.message); throw e; }
   // How many roles a block of a level may hold: the numbers of two sentences of the rule of escalation
   // (views.roleCaps), by the rows of pipeline/role-caps.where.tsv.
   const roleCaps = (() => {

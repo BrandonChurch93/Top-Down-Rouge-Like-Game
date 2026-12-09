@@ -393,6 +393,8 @@ export interface Views {
   composeDefaults: { order: ComposeDefaultKey[]; defaults: Record<ComposeDefaultKey, ComposeDefault> };
   rosterChildren: { order: RosterChildBody[]; bodies: Record<RosterChildBody, RosterChild> };
   /** The first meetings of a level in their written order: the plan's table of the lands by the levels (game-plan/ENEMIES-behaviours.md, "First meetings in the ten levels of each land"); the sentence that makes a cell's comma an order is orderWords. */
+  /** From which minute of a level the tougher forms are shown (game-plan/ENEMIES-behaviours.md, the bullet of the level of ofSetting: the sentence that opens From minute): the minute, the clock and the start in seconds of the minute pattern's row of that minute, the sentence's own words, and the setting of the beat between two first showings. */
+  tougherTierStart: { ofSetting: SettingName; level: number; fromMinute: number; clock: string; fromS: number; words: string; beatSetting: SettingName };
   firstMeetings: { heading: string; orderWords: string; columns: { name: string; level: number; words: string }[]; order: FirstMeetingLand[]; lands: Record<FirstMeetingLand, { land: FirstMeetingLand; levels: FirstMeeting[] }> };
   rosterRaises: { order: RosterRaiseBody[]; bodies: Record<RosterRaiseBody, RosterRaise> };
   /** The sound of an elite form's move: the rate the regular's sound is played at (game-plan/SOUND.md, section 5.3) and, by cue, the lines that start it at that rate; the lines of the sound triggers stay as they are. */
@@ -771,6 +773,10 @@ export function fieldNumberSize(face: FieldNumberFace, family: FieldNumberFamily
 /** The child a body of the rosters leaves when it dies, as the body's own lines name it; null where its lines name none. */
 export function rosterChild(body: string): RosterChild | null {
   return (views.rosterChildren.bodies as Record<string, RosterChild | undefined>)[body] ?? null;
+}
+/** The second of the wave clock from which a level of the tougher tier shows its tougher forms: the start of the minute pattern's row of the minute the plan names. */
+export function tougherTierFromS(): number {
+  return views.tougherTierStart.fromS;
 }
 /** The first-meeting entry of a level of a land, by the land's code as the plan's table writes it: the roles in their written order; null for a level the table has no column for (no role is first met there). It stops for a land the table has no row for. */
 export function firstMeeting(land: string, level: number): FirstMeeting | null {
