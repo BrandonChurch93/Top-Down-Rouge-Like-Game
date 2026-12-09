@@ -605,14 +605,14 @@ describe('the verdict of a word on its container, across', () => {
     expect(Math.abs(right[0]!.across)).toBeLessThanOrEqual(1);
   }, LIMIT_MS);
 
-  it('a thing drawn after the shade over the own picture of a word hides the two in part: the word is set aside, as where the thing meets its ink', () => {
+  it('a thing drawn after the shade over the middle of the own picture of a word hides the two in part: the word is set aside, as where the thing meets its ink', () => {
     const from = CENTRE - GROUP / 2;
-    const over = { x: from + 2, y: MIDDLE - 1, width: 4, height: 2 };
+    const over = { x: from + ICON_WIDE / 2 - 2, y: MIDDLE - 1, width: 4, height: 2 };
     const { rows, aside } = rowsOf([piece(PLATE, BOX), withPicture('ABC', from), SHADE, piece(PICTURE, over)]);
     expect(rows).toEqual([]);
     expect(asideOf(aside)).toBe(1);
-    // The same thing clear of the picture and of the letters hides nothing of the two.
-    const clear = { ...over, x: from - GAP };
+    // The same thing at the picture's far end, clear of its middle and of the letters, hides nothing that is read of the two.
+    const clear = { ...over, x: from - 2 };
     expect(rowsOf([piece(PLATE, BOX), withPicture('ABC', from), SHADE, piece(PICTURE, clear)]).rows.map((r) => [r.judgedAcross, r.offAcross, r.place])).toEqual([[true, false, 'pair']]);
   }, LIMIT_MS);
 

@@ -130,7 +130,13 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     // What is drawn after a shade lies on the shade, not on the word's container: where it meets the word's ink the word is hidden in part, and set aside.
     const shaded = covers.length > 0 ? items.indexOf(covers[0]) : -1;
     now = shaded >= 0;
-    if (shaded >= 0 && items.slice(shaded + 1).some((c) => seen(c) && !shade(c) && meets(c.rect, ir))) { lose(cont, t, true); count('under a thing drawn over them'); continue; }
+    // The word's own picture is one with it: its room as the composer laid it (as wide as the kit draws it at its height, its gap from the letters, about the
+    // middle of the word's room up and down). A thing drawn after the shade that holds the middle of it hides the two in part as one that meets the ink
+    // does (the picture's paint is read across only: a thing that only reaches into the room of the picture may meet none of its paint).
+    const pic = t.icon && (t.icon.alpha ?? 1) > 0 && k.ink ? register[t.icon.piece?.part]?.size : undefined;
+    const laid = pic !== undefined ? (t.icon.h * pic[0]) / pic[1] : 0;
+    const pr = pic !== undefined ? { x: (t.icon.side ?? 'left') === 'left' ? k.ink[0] - t.icon.gap - laid : k.ink[2] + t.icon.gap, y: tr.y + tr.height / HALF - t.icon.h / HALF, width: laid, height: t.icon.h } : null;
+    if (shaded >= 0 && items.slice(shaded + 1).some((c) => seen(c) && !shade(c) && (meets(c.rect, ir) || (pr !== null && holds(c.rect, pr.x + pr.width / HALF, pr.y + pr.height / HALF))))) { lose(cont, t, true); count('under a thing drawn over them'); continue; }
     // A word with no ink that the screen between holds too was not drawn anew: it is not read, whatever stands over it.
     if (k.none && kept.has(n)) { lose(cont, t); count(NOT_READ); unread.push({ text: t.text, rect: t.rect }); continue; }
     if (shaded >= 0 && k.none) { lose(cont, t); count('under a shade, too dim to read'); continue; }
