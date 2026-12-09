@@ -300,6 +300,8 @@ describe('the strike at the foe', () => {
 
   it('UNDER THE PLAYER\'S FLASHING reduced and off the light is NOT LAID and the paint stays (GAME-PLAN-settings.md l.36; the lead, Dec 6, 2026): the bird and the crackle\'s paint as they were', () => {
     const on = lay(strike(), STRIKE_FROM + 1);
+    expect(on.pics.filter((x) => x.add).length).toBe(1);
+    expect(on.pics.filter((x) => !x.add).length).toBe(2);
     for (const flashing of ['reduced', 'off']) {
       const l = lay(strike(), STRIKE_FROM + 1, { flashing });
       expect(l.pics.filter((x) => x.add).length).toBe(0);
@@ -382,6 +384,7 @@ describe('the rules every look of a weapon holds', () => {
     const danger = PALETTES.flatMap((name) => { const p = dangerPalette(name); return [p.rim, p.core, p.fill, p.bright]; });
     for (const [what, it, now] of every) {
       const l = lay(it, now);
+      expect(l.order.length, what).toBeGreaterThan(0);
       for (const p of l.parts) {
         expect(danger, what).not.toContain(p.colour);
         expect([edgeAndShadow().shadowRgb, FALCON_CUT.violet, FALCON_CUT.pale], what).toContain(p.colour);
@@ -398,6 +401,7 @@ describe('the rules every look of a weapon holds', () => {
     for (const [what, it, now] of every) {
       const whole = lay(it, now, { brightnessPct: 100 }), half = lay(it, now, { brightnessPct: 50 });
       expect(half.order, what).toEqual(whole.order);
+      expect(whole.order.length, what).toBeGreaterThan(0);
       half.pics.forEach((p, i) => {
         const w = whole.pics[i]!;
         if (p.frame === FALCON_FRAME) expect(p.alpha, what).toBe(w.alpha);
@@ -414,6 +418,7 @@ describe('the rules every look of a weapon holds', () => {
   it('reads the item and the sink and nothing else: the same item into the same picture lays the same, twice over; and no picture is laid at an opacity over the whole or under nothing', () => {
     for (const [what, it, now] of every) {
       const a = lay(it, now), b = lay(it, now);
+      expect(a.order.length, what).toBeGreaterThan(0);
       expect(a, what).toEqual(b);
       for (const p of [...a.pics, ...a.parts]) {
         expect(p.alpha, what).toBeGreaterThan(0);

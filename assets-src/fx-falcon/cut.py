@@ -38,7 +38,7 @@ PART = 'fx-falcon'
 SETTING = 'w_falcons_strike_radius_L'
 SEEN = 8       # the items' own rule (assets-src/items/RECIPE.md, "The paint is every pixel whose alpha is over 8")
 SOLID = 128    # an alpha that counts as the bird itself when it is measured
-RIM = 0.04     # PICK, the hatchet's and the glaive's own: the part's radius stands this share past the farthest solid paint
+RIM = 0.04     # PICK, the hatchet's and the glaive's own: the farthest solid paint stands this share of the part's radius inside it
 BEAK = 0.02    # PICK: the beak is the solid paint in this share of the picture's width at its right edge
 # violet paint: blue over red and over green by these (a look, by eye on the icon); pale paint: every channel over this
 VIOLET = (50, 60)
@@ -89,7 +89,7 @@ def main():
     hexof = lambda m: '0x' + ''.join(f'{int(np.median(o[:, :, c][m])):02x}' for c in range(3))
     (HERE / 'pieces').mkdir(exist_ok=True)
     Image.fromarray(out, 'RGBA').save(HERE / 'pieces/dive.png', optimize=True)
-    part_px = round(far * (1 + RIM), 2)
+    part_px = round(far / (1 - RIM), 2)
     index = {
         'made': f'{PART}/cut.py; no take',
         'original': item['original'], 'sha256': sha, 'item': ITEM, 'box': item['box'], 'join': item['join'],

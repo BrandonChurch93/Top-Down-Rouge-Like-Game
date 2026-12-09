@@ -25,7 +25,7 @@
  ],
  "farthestSolidPaintPx": 324.24,
  "rim": 0.04,
- "partRadiusPx": 337.21,
+ "partRadiusPx": 337.75,
  "beakPx": [
   486.2,
   424.8
@@ -33,8 +33,8 @@
  "ownRad": 0.702957,
  "ownSays": "the turn of the line from the middle of the paint to the beak in the picture, radians clockwise on the screen from the picture's right",
  "beak": [
-  0.643647,
-  0.545398
+  0.642618,
+  0.544526
  ],
  "violetPaintPx": 4458,
  "violet": "0x6e53b2",

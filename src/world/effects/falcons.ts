@@ -105,8 +105,94 @@ export interface FalconFacts {
   readonly crown: WorldPainter;
 }
 
-/** The painter of every circle of the look. */
+/** A turn that is a shape's own: two strikes side by side do not show one crackle the same way up. The numbers are a hash's, not the game's. */
+function turnOf(id: number): number {
+  const v = Math.sin((Number(id) || 0) * 12.9898 + 78.233) * 43758.5453;
+  return (v - Math.floor(v)) * Math.PI * 2;
+}
+
+/**
+ * The share of the Eagles' lightning's shown life that is spent: its circle is the rules' for one tick and the
+ * scene's after it (src/contracts/world.ts: `endAt`, `keptUntil`, "a painter reads a kept shape's life from the
+ * item"); 0 on its tick, under 1 on the last tick it is listed, over 1 after. A scene that names no `keptUntil`:
+ * what is left by the weapons' common.
+ */
+function boltShare(item: WorldItem, sink: Pick<WorldSink, 'now'>): number {
+  if (item.endAt === undefined) return 0;
+  if (item.keptUntil === undefined) return 1 - ringLeft(item, sink);
+  const from = item.stateSince ?? item.endAt;
+  return ((sink.now ?? item.endAt) - from) / (item.keptUntil - from + 1);
+}
+
+/**
+ * The painter of every circle of the look that is no tell (weapons.ts, shapeLines). Which circle it is, read
+ * off the item and nothing else: a FLOWN circle (`size2` over nought) is the dive in flight; a circle whose
+ * first tick is its last (`stateSince` = `until`) is the Eagles' lightning (the rules' `flash`); every other is
+ * the dive's strike at its foe. `shadow`: the plan's shadow of a shot, by its names.
+ */
 export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: FalconFacts, shadow: () => StoneShadow = planShadow): WorldPainter {
-  void book; void settings; void facts; void shadow; void flareLaid; void eased; void layShotShadow; void ringLeft; void settingNumber; void WHITE; void clamp01;
-  return (_item: WorldItem, _sink: WorldSink): void => {};
+  /** The bird, beak first along `way`; flying left it is mirrored top to bottom, so it is never on its back. */
+  const layBird = (sink: WorldSink, f: { wL: number; hL: number; ax: number; ay: number }, x: number, y: number, k: number, way: number, alpha: number): void => {
+    const flying = Math.cos(way) < 0 ? -1 : 1;
+    sink.picture(FALCON_FRAME, x, y, f.wL * k, f.hL * k * flying, flying > 0 ? way - FALCON_CUT.ownRad : way + FALCON_CUT.ownRad, WHITE, alpha, f.ax, f.ay, false);
+  };
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (item.shape !== 'circle' || !(item.size > 0) || !(facts.partRadiusL > 0)) return;
+    const now = sink.now ?? item.endAt ?? item.until ?? 0;
+    // THE EAGLES' LIGHTNING: the Thunder Bell's bolt, its foot on the place, at the pick's share of its own size,
+    // and the storm's crackles inside the lightning's radius; each reads the share of the shown life as its `t`.
+    if (!(item.size2 > 0) && item.stateSince !== undefined && item.until === item.stateSince) {
+      const t = boltShare(item, sink);
+      if (t > 1 || !book(FALCON_BOLT) || !book(FALCON_STRIKE)) return;
+      facts.crown({ ...item, t }, sink);
+      facts.sky({ ...item, t, size: facts.bellRadiusL * FALCONS.boltScale }, sink);
+      return;
+    }
+    const f = book(FALCON_FRAME);
+    if (!f) return;
+    const left = ringLeft(item, sink);
+    if (!(left > 0)) return;
+    const r = item.size;
+    const k = r / facts.partRadiusL;
+    const height = settingNumber('shot_flight_height_L');
+    const bright = clamp01(settings(sink).brightness);
+    if (item.size2 > 0) {
+      // IN FLIGHT: at the rules' place of this tick, lifted; whole once it has flown the ease from its perch
+      const way = item.angle;
+      const on = item.arc > 0 ? eased(item.arc / (FALCONS.easeR * r)) : 1;
+      const bx = item.x, by = item.y - height * FALCONS.low;
+      layShotShadow(sink, item.x, item.y, r, left * on, shadow(), FALCONS.shadowDiscs);
+      const long = Math.min(item.arc, FALCONS.traceR * r);
+      const alpha = FALCONS.traceAlpha * left * on * bright;
+      if (long > 0 && alpha > 0) {
+        // the shape `fade` falls from its near end to nothing at its far end: the near end on the bird, the far end behind it
+        const mx = bx - (Math.cos(way) * long) / 2, my = by - (Math.sin(way) * long) / 2;
+        sink.add('fade', mx, my, long, FALCONS.traceWide * r, way + Math.PI, FALCON_CUT.violet, alpha);
+        sink.add('fade', mx, my, long, FALCONS.traceWide * r * FALCONS.traceCore, way + Math.PI, FALCON_CUT.pale, alpha);
+      }
+      if (left * on > 0) layBird(sink, f, bx, by, k, way, left * on);
+      return;
+    }
+    // THE STRIKE at the foe, and the bird let go after it. The way the dive came in is not told on a circle of
+    // no flight: PICK, the way from the knight's shown place to the strike's (the perch it left stands a
+    // short way from him), and the bird swoops on along it.
+    const way = Math.atan2(item.y - item.y2, item.x - item.x2);
+    const gone = item.endAt !== undefined;
+    const opened = (item.until ?? now) - facts.hitTicks + 1;
+    const spent = gone || !(facts.hitTicks > 1) ? 1 : clamp01((now - opened) / (facts.hitTicks - 1));
+    const away = gone && item.keptUntil !== undefined ? eased(clamp01((now - item.endAt!) / (item.keptUntil - item.endAt! + 1))) : 0;
+    const sx = item.x, sy = item.y - height * FALCONS.strikeLow;
+    const crackle = book(FALCON_STRIKE);
+    if (crackle && crackle.wL > 0) {
+      const c = ((2 * r * FALCONS.burst) / crackle.wL) * (FALCONS.burstFrom + (1 - FALCONS.burstFrom) * spent);
+      const rot = turnOf(item.id);
+      const a = left * bright;
+      if (a > 0) {
+        sink.picture(FALCON_STRIKE, sx, sy, crackle.wL * c, crackle.hL * c, rot, WHITE, a * FALCONS.body, crackle.ax, crackle.ay, false);
+        if (flareLaid(sink)) sink.picture(FALCON_STRIKE, sx, sy, crackle.wL * c, crackle.hL * c, rot, WHITE, a * FALCONS.glow, crackle.ax, crackle.ay, true);
+      }
+    }
+    const go = FALCONS.awayR * r * away;
+    layBird(sink, f, sx + Math.cos(way) * go, sy + Math.sin(way) * go - height * (1 - FALCONS.strikeLow) * away, k, way, left);
+  };
 }
