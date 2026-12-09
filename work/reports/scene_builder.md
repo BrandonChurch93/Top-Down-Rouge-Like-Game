@@ -4,6 +4,78 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## ROW O2138: WHERE THE CAP FINDS NO RECTANGLE THE GROUND LOOKS' BOX IS NOT SHOWN; AND THE MEASURE ON A RIDE AS PLAYED (the lead's ruling of Dec 8, 4:11 PM MT and the asks of 8:33 PM and 8:52 PM MT; written Dec 8, 9:12 PM MT by my clock)
+
+THE HAND-IN: 03144b5b21d85b1180491aa9bd41a2c4e563ec28 on scene-o2138 (pushed as agent/scene-dead), ONE sha: my tip
+267d283f (the main 8c47a60e of round T60, and 4cdf79fe which the lead took at 8:33 PM MT) merged under my
+8adcb19f6c2 (merged, not rebased, not forced; no clash). The commit over it holds this file alone. Under 8adcb19
+lies the failing test first, c5837b468b7 (4 cases of 6 failed by their own assertions; the 2 controls passed).
+
+THE FAULT, as I named it at 4:06 PM MT. Where a picture's ground looks lay no part on a pixel of the canvas (all
+of them past their end and kept, or off the view), the cap's turns were hidden but the layer's box stayed shown
+and was drawn into the picture's own target. With a danger mark in the picture its dim turns wrote and CLEARED the
+picture's bit. Every listed look laid after it then stood whole inside the mark.
+THE CURE: view.ts, at the end of the laying: where the cap is asked and answers no, the ground looks' box is not
+shown. To undo: show the box whatever the cap answers.
+MY PICK, named to the lead at 5:27 PM MT before any cure (no answer came): the smoke's own box the same, by one
+line. To undo: that line and the test's fifth case. Laid plainly (setGroundCapped(false), a dev page's control)
+both boxes stay shown as before.
+
+MEASURED on 03144b5b (8:23 to 9:11 PM MT):
+- tsc --noEmit: exit 0. My list: 270 files passed, 2,003 passed, 5 expected fail, 3 skipped, exit 0 (722 s).
+  On 4cdf79fe: 269 files, 1,997 passed. The one file and the six tests more are this test's
+  (tests/scenes/level/ground-box-no-cap.test.ts).
+- src/data/MANIFEST.json does not move. No stored ride and no judged ride moves (git diff --name-only 8c47a60e
+  HEAD over the three: 0 lines). No ride stored. The files that differ from 267d283f: src/scenes/level/view.ts,
+  the test, and this file.
+
+THE ONE MEASURE ON A RIDE AS PLAYED, NO HAND IN THE STATE: A PLAYER CAN MEET IT.
+- The ride: judged/la1-10-all-seed-20261203-ipad.json as the main stored it again (level 10 of land 1, iPad
+  2048x1536). The knight has no Censer: Greatsword, Spiked Flail, Fireball, and the fire mutation, whose trail's
+  capsule is kept by the scene 1 to 6 ticks past its end. The marks are the Warlord's Muster Line.
+- The cause, asked of the scene's list at each step (a mark listed, ground looks listed, every one past its end
+  or off the view): 12 steps in 2 runs, 19290 to 19295 and 19934 to 19939, of 62,056.
+- The sign on the built page (a turn of the listed looks, with draws on the screen, over a CLEARED bit), six
+  steps asked. On 4cdf79fe: at 19291, 19293, 19936, 19938; none at 19289, 19296. On 03144b5b: at none of the
+  six. On the main 8c47a60e, which the play copy was renewed from: at 19290 to 19295 and 19936 to 19939, none at
+  19289, 19296, 19935, 19940. The page's hash of the play is equal step for step, before and after.
+- Pixels, 4cdf79fe beside 03144b5b: step 19291: 23,881 differ; step 19293: 22,265 differ (the Greatsword's sweep,
+  whole inside the two marks before, thinned after; the greatest step 39, 58, 59 of 255). Steps 19289, 19296,
+  19936, 19938: 0 differ (at the last two the sign stood and no listed look lay in a mark).
+  The main beside 4cdf79fe at 19291 and 19293: 0 differ.
+- So it shows for 6 steps a time, twice in that ride. STATED: sim_step_hz is 60, so a tenth of a second a time.
+- THE FIRST LEVEL: the 10 stored rides of level 1 of land 1 (6 judged, 4 of replays/), asked anew as the main
+  stored them: the cause at 0 steps of 383,045. NOT MET in the first level on the rides scanned.
+- THE OTHER 10 STORED RIDES (levels 5 and 8 of land 1, level 5 of land 7), asked anew: the cause at 0 steps.
+  So of the 21 stored rides (708,441 steps) the cause stands at those 12 steps of the one ride alone.
+- The sheet (in out/, not stored; mailed): before, after and what differs, steps 19291 and 19293, 600 px at true
+  size.
+UNKNOWN: any ride not stored; other weapons.
+THE SIBLING (the smoke's own box): it stands in the test bed (the fifth case). On three stored rides with a Censer
+I found it at 0 steps; that was measured at 5:45 to 5:52 PM MT on the rides as they were BEFORE the main stored
+them again, not anew. UNKNOWN on a ride as played.
+
+WHICH STORED VIEWS MOVE: NONE by the cause. The one view on the ride of level 10 is land-1.still3 at step 59268,
+not one of the 12 steps; on the other 20 rides the cause stands at no step. I took no view anew. UNKNOWN: a view
+moved by the smoke's own box, which the cause does not ask.
+
+THE LINE ASKED AT 8:33 PM MT (no code): CAN THE GROUND LOOKS' STAND-IN THIN INSIDE A MARK AS A LISTED LOOK DOES?
+STATED, read, not tried: yes in the scene, by one clause where the dim asks whether a thing is listed (view.ts
+l.987, isListed, which reads the painter's word alone). It needs a ruling over a sentence of the contract, which
+is the contract builder's: src/contracts/world.ts, WorldPainter.dimInMark, "A stand-in (no painter) is never
+listed". What it would move: today the Cathedral's circle alone, since the four ground looks all have painters;
+the unlisted half of the fifth case of my cathedral-ground.test.ts; no stored view (a Cathedral shape on 0
+steps of the 21 stored rides). UNKNOWN: which tests of the contract hold that sentence; how it looks.
+
+THE LINE ASKED AT 8:52 PM MT (a look, no code): DOES THE SCENE DRAW ANYTHING AT THE KNIGHT BETWEEN THE BEAT fire
+AND THE FIRST SHAPE? STATED, read, not run: NO for each of the six (longbow, cinder_hatchets, rime_glaive,
+thunder_bell, rune_stones, blight_curse). The scene reads the event weaponFired in one place (model.ts l.1885):
+the Rune Stones' beat `bounce`, the Holy line's sweep, the Unbroken Charge's beat `block`. It reads no beat
+`fire`. The knight's item says no word of an attack begun (his hit, his turn, his wing sweep, his fall and rise
+alone). The files of the scene name none of longbow, cinder_hatchets, rime_glaive, thunder_bell, blight_curse.
+UNKNOWN: what the knight's painter draws of his own.
+
+
 ## ROW O2110: THE CATHEDRAL OF DAWN'S SMOKE LIES ON THE GROUND UNDER THE ONE CAP, ITS BEAMS STAY OVER THE BODIES (the lead's order of Dec 8, 12:09 PM MT, terms (a) to (g), and the yes of 7:46 PM MT; written Dec 8, 8:23 PM MT by my clock)
 
 THE HAND-IN: 4cdf79fe5922cf2f5830de1dc439a032f3166ee4 on scene-cathedral (pushed as agent/scene-dead), ONE sha: my
