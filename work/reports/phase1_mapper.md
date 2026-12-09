@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 12:30 AM MT, Dec 9: the seventeenth cut of LAND1 handed in, over OWED rev 200
+
+- HAND-IN (mailed to the lead at 12:30 AM MT, Dec 9): the cut is af0a5b77af28afdcffcdfd474a7e8deddbb47eed on `agent/phase2-map`, pushed 12:30 AM MT: one commit over rev 200 f58a6c6b, `work/LAND1.md` alone, 29 lines added (MEASURED by `git show --stat`); the head differs from main 988badfc in `work/LAND1.md` and `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` not moved; no stored ride recorded or moved.
+- WHAT IT SAYS (MEASURED by its script, which stops if a line is not so): between main 8c47a60e and main 988badfc none of the four files the cut reads is another blob (`parts/PARTS.json`, `public/assets/la1/pack.json`, `src/world/bodies/big/index.ts`, `pipeline/parts.mjs`); the eleven bodies of section 0a stand painted in the pack as on the main before; the list `WAITING` holds none, as before. Of mine the sixteenth cut alone rode T61 (1a007296); no commit of `agent/parts` rode it.
+- NOT RUN on af0a5b77: my own list (run on f58a6c6b under it at 12:25 AM MT; the cut moves `work/LAND1.md` alone); the whole npm test, tsc, the build, the gate. No ride and no still. Free disk 1,350 MB at 12:30 AM MT (MEASURED by `df -m`).
+- CAME AFTER REV 200, kept as a file, not laid: the contract's builder's mail of 12:30 AM MT, Dec 9 for O2189 (STATED: the piece is 7d24803e, nine tests, handed to the lead at 12:06 AM MT as the merge 8a978b24 with main 988badfc under it; no receipt yet; a fault of a Restart mailed by him to the lead at 12:23 AM MT, for which no row is asked before the lead's word).
+- NOT DONE: OWED rev 200 names this cut as owed; the next rev of the list says it is made. The 18 rows of the sweep; `kit/PROGRESS.md`.
+
 ## 12:28 AM MT, Dec 9: OWED rev 200 handed in, the landing rev of T61; four owners mailed
 
 - HAND-IN (mailed to the lead at 12:26 AM MT, Dec 9): rev 200 is f58a6c6b41a58429b30610e6f0be423b8913fef6 on `agent/phase2-map`, pushed 12:25 AM MT: one commit, `work/OWED.md` alone, over my merge f9325c72 (parents rev 199 f6d4c0e8 and main 988badfc, pushed 12:02 AM MT); it differs from main 988badfc in `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` not moved; no path under `src/data/`, `replays/` or `judged/` moved (MEASURED by `git diff --name-only` against main); no stored ride recorded or moved. Rev 199 was read by the lead and not taken on its own (his mail of 11:46 PM MT, Dec 8, STATED).
