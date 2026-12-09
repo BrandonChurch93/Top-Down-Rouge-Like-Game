@@ -1,5 +1,12 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 9:08 AM MT, Dec 9: note, OWED rev 212 under way; rev 211 is taken
+
+- STATED by the lead's mail of 8:56 AM MT (his things 302 to 315): rev 211 2613ca4d is taken for the round after T61 in the place of rev 210.
+- REV 212, NOT DONE, nothing committed: its scope is seven mails and ends at the lead's mail of 9:07 AM MT: the rider and field's builder's of 8:47 AM MT; the lead's of 8:56 AM, 8:58 AM, 9:05 AM, 9:06 AM and 9:07 AM MT (his things 302 to 326); the screens app's builder's of 9:00 AM MT. Each is kept as a file.
+- MEASURED so far: the heads of origin read by `git ls-remote`, no fetch, at 8:56 AM and 9:07 AM MT; `tests/app/rest-word.test.ts` read on main 988badfc at l.90, l.91, l.98 and l.106 and run at 9:01 AM MT, niced, alone on my machine: 1 file, 10 passed, 0 failed, 0 skipped (for row O2285, named by its builder). The whole `npm test`, `tsc` and the build: NOT RUN.
+- Free disk, MEASURED by `df` at 8:58 AM MT: 1,245 MB. No new tree.
+
 ## 8:50 AM MT, Dec 9: OWED rev 211 handed in, 2613ca4dd961887c0b81c8537882bc7abecb843a
 
 - THE REV: `agent/phase2-map` 2613ca4dd961887c0b81c8537882bc7abecb843a, one commit over rev 210 4f880fc0, `work/OWED.md` alone; written 8:40 AM MT, pushed 8:48 AM MT, handed in by mail at 8:49 AM MT, Dec 9 (each a clock read). `src/data/MANIFEST.json` does not move; no stored ride moves under it and none is stored.
