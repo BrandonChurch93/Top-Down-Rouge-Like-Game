@@ -1,0 +1,19 @@
+{
+  "part": "status-pip",
+  "pack": "common",
+  "size": {
+    "px": 147.06633722641214,
+    "L": 1,
+    "closer": "field_zoom_start_choices",
+    "pick": "assets-src/status-mark/part.json l.5 to l.7: the px to 1 L and the word of the closer cut of the five marks (the marks painter's cut, assets-src/marks/status/pack.json l.47), so the pip goes in pixel for pixel beside them. The round in the picture is 2 x (r + rim) of the mark's size across: src/world/marks/status.ts l.378 (STATUS_PIP.r), l.60 (STATUS_MARK, its rim), and the mark's size in L of assets-src/marks/status/pack.json l.46. Written by assets-src/status-pip/draw.py, which reads them and types none."
+  },
+  "anchor": "centre",
+  "alpha": "asis",
+  "made": "code",
+  "frames": [
+    {
+      "name": "pip",
+      "file": "pip.png"
+    }
+  ]
+}
