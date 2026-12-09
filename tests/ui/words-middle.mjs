@@ -169,13 +169,15 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     // of its own that does not lap them across and shares its rows with the two taken together stands BESIDE them, as it does beside the word alone in the clause
     // below: the two are no two lines of the plate. Each is then read for itself, the one on the face, the other in the room its picture leaves. Words that lap
     // across, words of which none or each has a picture, and a word clear over or under the picture and its word are lines, as before.
+    // A PLATE OF THE KIT under or over a word (a slider under its label) is no such picture: a word beside it (the slider's value) stands beside a control, the
+    // two rows are rows of a panel, and they are counted as lines, as before.
     const picturesOf = ([k, , shaded]) => picturesOver(j, shaded >= 0 ? shaded : items.length, k.ink[0], k.ink[2], k.ink[1], k.ink[3], cr, true);
     const laid = groups.map((g) => {
       const over = g.words.flatMap(picturesOf);
-      return { bare: over.length === 0, x0: Math.min(...g.words.map(([k]) => k.ink[0])), x1: Math.max(...g.words.map(([k]) => k.ink[2])),
+      return { bare: over.length === 0, control: over.some((p) => kindOf(p) === 'plate'), x0: Math.min(...g.words.map(([k]) => k.ink[0])), x1: Math.max(...g.words.map(([k]) => k.ink[2])),
         y0: Math.min(g.y0, ...over.map((p) => p.rect.y)), y1: Math.max(g.y1, ...over.map((p) => p.rect.y + p.rect.height)) };
     });
-    const beside = (a, b) => a.bare && !b.bare && (a.x1 <= b.x0 || b.x1 <= a.x0) && Math.min(groups[laid.indexOf(a)].y1, b.y1) - Math.max(groups[laid.indexOf(a)].y0, b.y0) > ONE_ROW_SHARE * (groups[laid.indexOf(a)].y1 - groups[laid.indexOf(a)].y0);
+    const beside = (a, b) => a.bare && !b.bare && !b.control && (a.x1 <= b.x0 || b.x1 <= a.x0) && Math.min(groups[laid.indexOf(a)].y1, b.y1) - Math.max(groups[laid.indexOf(a)].y0, b.y0) > ONE_ROW_SHARE * (groups[laid.indexOf(a)].y1 - groups[laid.indexOf(a)].y0);
     // The lines of the container: its rows, less each row that stands beside another (counted once, with the row it stands beside).
     const lines = groups.length - laid.filter((a) => laid.some((b) => b !== a && beside(a, b))).length;
     for (let g = groups.length - 1; g >= 0; g -= 1) {
