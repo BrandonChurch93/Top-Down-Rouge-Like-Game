@@ -3,7 +3,7 @@
   "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face's licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.",
   "sources": {
     "assets-src/ui-kit/made/part.json": "69e336d3e2badcd5cb1fce27999519bac3e309e386e35bc4d19f318baa8d04d5",
-    "assets-src/ui-kit/kit.json": "cf44468ce9b6f6ce60d1084b91d5c34dfc731f043c345259f8b3d6b143025da5"
+    "assets-src/ui-kit/kit.json": "4782bf98146ecab3f7ebff5ea2f2f5534c68a21958a41ac7ee603e3ad3c5957b"
   },
   "originals": {
     "assets-src/ui-kit/fonts/Vollkorn-OFL.txt": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3",
@@ -1559,8 +1559,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 333097,
-      "sha256": "43d84ecd400336ef9365c59aeb712f7a4a973bef0fe27d79db271d9e4f3d561e"
+      "bytes": 335272,
+      "sha256": "54854f57a8c120d68eff939d944615038fecb4b0ef70738ebf46a7878d2bac7a"
     },
     {
       "file": "kit/ring.medallion.webp",
@@ -1627,6 +1627,12 @@
       "bytes": 100598,
       "sha256": "593c72a2457c32f85b50929c8d13c69ba45db59d2a48511030b0f9c57592a8c0",
       "hold": "over"
+    },
+    {
+      "file": "kit/section.strip.iron.tall.bare.webp",
+      "bytes": 463688,
+      "sha256": "6ac84852596f6ab202d963271dfefd146d7bdb08dbb9b6b0b3089192331345c9",
+      "hold": "menus"
     },
     {
       "file": "kit/section.strip.iron.tall.webp",
@@ -4099,7 +4105,7 @@
         "assets-src/ui-kit/original/redraw/section.strip.gold.strip.png"
       ]
     },
-    "section.strip.iron.tall/whole": {
+    "section.strip.iron.tall.bare/whole": {
       "sheet": 236,
       "x": 0,
       "y": 0,
@@ -4109,8 +4115,18 @@
         "assets-src/ui-kit/original/section.strip.iron.webp"
       ]
     },
-    "section.strip.iron/whole": {
+    "section.strip.iron.tall/whole": {
       "sheet": 237,
+      "x": 0,
+      "y": 0,
+      "w": 1896,
+      "h": 230,
+      "from": [
+        "assets-src/ui-kit/original/section.strip.iron.webp"
+      ]
+    },
+    "section.strip.iron/whole": {
+      "sheet": 238,
       "x": 0,
       "y": 0,
       "w": 1896,
@@ -4120,7 +4136,7 @@
       ]
     },
     "slot.hud.final/whole": {
-      "sheet": 238,
+      "sheet": 239,
       "x": 0,
       "y": 0,
       "w": 144,
@@ -4130,7 +4146,7 @@
       ]
     },
     "slot.hud/whole": {
-      "sheet": 239,
+      "sheet": 240,
       "x": 0,
       "y": 0,
       "w": 144,
@@ -4140,7 +4156,7 @@
       ]
     },
     "slot/whole": {
-      "sheet": 240,
+      "sheet": 241,
       "x": 0,
       "y": 0,
       "w": 227,
@@ -4150,7 +4166,7 @@
       ]
     },
     "stepper.plate/whole": {
-      "sheet": 241,
+      "sheet": 242,
       "x": 0,
       "y": 0,
       "w": 1146,
@@ -4160,7 +4176,7 @@
       ]
     },
     "strip.parchment/whole": {
-      "sheet": 242,
+      "sheet": 243,
       "x": 0,
       "y": 0,
       "w": 771,
@@ -4170,7 +4186,7 @@
       ]
     },
     "tab.selected/whole": {
-      "sheet": 243,
+      "sheet": 244,
       "x": 0,
       "y": 0,
       "w": 608,
@@ -4180,7 +4196,7 @@
       ]
     },
     "tab.unselected/whole": {
-      "sheet": 244,
+      "sheet": 245,
       "x": 0,
       "y": 0,
       "w": 603,
@@ -4190,7 +4206,7 @@
       ]
     },
     "tag.new/whole": {
-      "sheet": 245,
+      "sheet": 246,
       "x": 0,
       "y": 0,
       "w": 240,
@@ -4200,7 +4216,7 @@
       ]
     },
     "timer.flourish/whole": {
-      "sheet": 246,
+      "sheet": 247,
       "x": 0,
       "y": 0,
       "w": 200,
@@ -4210,7 +4226,7 @@
       ]
     },
     "toggle.track.off/whole": {
-      "sheet": 247,
+      "sheet": 248,
       "x": 0,
       "y": 0,
       "w": 246,
@@ -4220,7 +4236,7 @@
       ]
     },
     "toggle.track.on/whole": {
-      "sheet": 248,
+      "sheet": 249,
       "x": 0,
       "y": 0,
       "w": 246,
@@ -4230,7 +4246,7 @@
       ]
     },
     "tooltip.pointer/whole": {
-      "sheet": 249,
+      "sheet": 250,
       "x": 0,
       "y": 0,
       "w": 239,
@@ -4240,7 +4256,7 @@
       ]
     },
     "tooltip/whole": {
-      "sheet": 250,
+      "sheet": 251,
       "x": 0,
       "y": 0,
       "w": 759,
@@ -4250,7 +4266,7 @@
       ]
     },
     "well.art.chosen.lock/whole": {
-      "sheet": 251,
+      "sheet": 252,
       "x": 0,
       "y": 0,
       "w": 400,
@@ -4260,7 +4276,7 @@
       ]
     },
     "well.art.chosen/whole": {
-      "sheet": 252,
+      "sheet": 253,
       "x": 0,
       "y": 0,
       "w": 564,
@@ -4270,7 +4286,7 @@
       ]
     },
     "well.art.locked/whole": {
-      "sheet": 253,
+      "sheet": 254,
       "x": 0,
       "y": 0,
       "w": 564,
@@ -4280,7 +4296,7 @@
       ]
     },
     "well.art/whole": {
-      "sheet": 254,
+      "sheet": 255,
       "x": 0,
       "y": 0,
       "w": 564,

@@ -7933,6 +7933,43 @@
       ],
       "hold": "run"
     },
+    "section.strip.iron.tall.bare": {
+      "file": "kit/section.strip.iron.tall.bare.webp",
+      "size": [
+        1896,
+        230
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1896,
+        "h": 230
+      },
+      "kind": "plate",
+      "caps": [
+        153,
+        153
+      ],
+      "status": "not approved",
+      "bound": "KIT 120. THE CHEST'S RIBBON WITH NO RIVETS: a WORKING PICTURE, NOT APPROVED (the look sample's line chest.282, the second screens helper's ask of Dec 9, 2026, 2:09 PM MT: the approved picture of the chest shows its ribbons with no rivets, and the kit's three ribbons all carry two; the lead's yes of 2:15 PM MT, (B): \"a working picture by script, marked not approved, no generated take ... It stays a working look under the guard until Brandon approves the look sample\"). No tool's take and nothing generated, painted, blended, stretched or mirrored: the tall chest ribbon `section.strip.iron.tall` (KIT 71: the kept ribbon made higher of its own px; its `take` is this row's, the kit's own picture under original/, which stays as it came) with the field of another stretch of itself, in its own rows, laid over each stud and its shade by assets-src/ui-kit/bare/make.py, joined along the cut on which the two differ least (the tall ribbon's own first step, tall/ribbon.py); every px outside the two ends is the tall ribbon's where it stood, no alpha moves, and its caps are the tall ribbon's (held by the make). No layout names it and no code lays it yet: the chest's binder or the composer's table of tall kinds is to lay it in the place of `section.strip.iron.tall` on the chest (pipeline/art/ui_kit.mjs `LAID_BY_CODE`), and until that rev it is let go at a land's load (`NOT_DRAWN_YET`). Its face is measured on its own picture (faces/faces.json, faces/insets.json).",
+      "take": "original/section.strip.iron.webp",
+      "face": [
+        49,
+        22,
+        49,
+        24
+      ],
+      "face_inset": [
+        38,
+        37
+      ],
+      "from": "assets-src/ui-kit/original/section.strip.iron.webp",
+      "asked_by": [],
+      "awaited_by": [
+        "chest"
+      ],
+      "hold": "menus"
+    },
     "slot": {
       "file": "kit/slot.webp",
       "size": [
