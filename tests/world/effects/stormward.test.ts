@@ -22,7 +22,7 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { fusions, proseNumber, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { WAITS_ON_A_LOOK, weaponLines } from '../../../src/world/effects/index';
-import { MAW_PART, SNARE_FRAME, SNARE_LOOK, SNARE_PART } from '../../../src/world/effects/snares';
+import { MAW_PART, SNARE_LOOK, SNARE_PART } from '../../../src/world/effects/snares';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK, STORMWARD_BOLT, STORMWARD_SNARES } from '../../../src/world/effects/weapons';
 import { dangerPalette } from '../../../src/world/marks/numbers';
@@ -48,8 +48,8 @@ function sink(now: number, over: Partial<WorldSink> = {}): { laid: Laid; sink: W
 }
 /**
  * The frames the look lays: the Bell's from the common pack of this tree, as the game reads it; the trap's as
- * the pack's own script makes them from its part (pipeline/art/pack.mjs), for the part waits on the packer
- * (tests/world/effects/snares.test.ts reads it so too).
+ * the pack's own script makes them from its part (pipeline/art/pack.mjs), as tests/world/effects/snares.test.ts
+ * reads it: the same on a tree whose shared pack holds the trap and on one whose pack does not.
  */
 const COMMON = JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { frames: Record<string, { wL: number; hL: number; ax: number; ay: number }> };
 const TRAP = (() => {
@@ -121,8 +121,7 @@ describe('The Stormward Snares in the weapons\' register', () => {
     expect(lineOf(STORMWARD_SNARES).forms).toBeUndefined();
   });
 
-  it('WAIT, built and tested and not in the game\'s register: on the trap\'s frame, which the common pack of this tree does not hold, and on the word `bolt`, which no shape of this tree says; a bolt drawn as a sprung snare would be a lie', () => {
-    expect(COMMON.frames[SNARE_FRAME]).toBeUndefined();
+  it('WAIT, built and tested and not in the game\'s register: on the word `bolt` of the rules and on the scene\'s row that lays its snares on the ground; until both stand a bolt would be drawn as a sprung snare. (The trap\'s frame stands in the shared pack since the sheets builder\'s f7e6cb2c: this test holds nothing about a pack, so that it does not turn red at a join.)', () => {
     expect(WAITS_ON_A_LOOK).toContain(STORMWARD_SNARES);
   });
 });
