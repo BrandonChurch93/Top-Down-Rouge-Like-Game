@@ -6,7 +6,7 @@ import { boughtOf } from './bought';
 import { loanAt } from '../sim/cards/index';
 import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
-import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, setViewBase, ticksOf, VIEW_UNITS_PER_L } from '../sim/contract/index';
+import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, ticksOf } from '../sim/contract/index';
 import type { CapRowName, HandCard, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { redrawDim, spareGold } from '../ui/binders/chest';
 import { showData } from './chest-show/data';
@@ -26,7 +26,7 @@ import type { ScreenNow } from '../ui/flow';
 import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
 import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
 import type { RunUiFacts } from '../ui/run-moments';
-import { barMemoAtStart, barOwedNow, viewInputOf, windowView } from '../ui/hud-top';
+import { barMemoAtStart, barOwedNow, layView, viewInputOf, windowView } from '../ui/hud-top';
 import type { BarKind, BarMemo } from '../ui/hud-top';
 import { changeAsksPause, layoutWindow, layoutWindowAs, textScales } from '../ui/window-rule';
 import type { Family } from '../ui/window-rule';
@@ -2147,18 +2147,12 @@ export function createCore(options: CoreOptions): Core {
     halted: () => halted,
     stilled() {
       if (!halted || sim === null) return null;
-      const told = viewInputOf(viewNow());
       const copy: State = { ...sim.state, view: { ...sim.state.view } };
-      const inL = (n: number): number => n / VIEW_UNITS_PER_L;
       // PICK (the order names the door and no way): the copy's view is laid by the rules' own `setViewBase` from
-      // the same whole thousandths the input `view` carries, as src/sim/loop/sim.ts lays it; the window of the
-      // solids (the field's `solidsWindow`, a part of a step) is not moved: nothing of it is drawn.
-      setViewBase(
-        copy, inL(told.w), inL(told.h), inL(told.hudTop ?? 0),
-        told.hudOver?.map((p) => ({ part: p.part, x: inL(p.x), y: inL(p.y), w: inL(p.w), h: inL(p.h) })),
-        told.hudTray === undefined ? undefined : inL(told.hudTray),
-        told.hudRow === undefined ? undefined : inL(told.hudRow),
-      );
+      // the same whole thousandths the input `view` carries, as src/sim/loop/sim.ts lays it (`layView` of
+      // src/ui/hud-top.ts: the input's unit is named there alone); the window of the solids (the field's
+      // `solidsWindow`, a part of a step) is not moved: nothing of it is drawn.
+      layView(copy, viewInputOf(viewNow()));
       return copy;
     },
     review,
