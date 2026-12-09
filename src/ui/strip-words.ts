@@ -630,9 +630,39 @@ function statsIn(elements: readonly LayoutElement[], clearOf: (part: LayoutEleme
  * from a side (a sentence after its mark), a plate with no icon or no filled rule before the figure, a thing after
  * the figure on the plate, a plate whose rims are not told, a room that does not hold the box.
  */
-export function coinFigures<F extends { elements: LayoutElement[] }>(file: F, _endsOf: (plate: LayoutElement, box: Rect) => { left: number; right: number } | null): F {
-  // NOT YET: the test stands first and fails (tests/ui/coin-figure.test.ts); the rule comes in the next commit.
-  return file;
+export function coinFigures<F extends { elements: LayoutElement[] }>(file: F, endsOf: (plate: LayoutElement, box: Rect) => { left: number; right: number } | null): F {
+  const laid = coinsIn(file.elements, endsOf);
+  return laid === null ? file : { ...file, elements: laid };
+}
+function coinsIn(elements: readonly LayoutElement[], endsOf: (plate: LayoutElement, box: Rect) => { left: number; right: number } | null): LayoutElement[] | null {
+  let laid: LayoutElement[] | null = null;
+  elements.forEach((plate, at) => {
+    const kids = plate.children;
+    if (kids === undefined) return;
+    const own = boxOf(plate);
+    const seen = kids.map((kid, index) => ({ kid, index, box: boxOf(kid) })).filter((k): k is { kid: LayoutElement; index: number; box: Box } => k.box !== null);
+    const words = seen.filter((k) => isWord(k.kid));
+    const figure = words[0];
+    const others = seen.filter((k) => !isWord(k.kid));
+    const shaped = plate.part !== undefined && own !== null && words.length === 1 && figure !== undefined && figure.kid.align !== 'left' && figure.kid.align !== 'right'
+      && others.some((k) => k.kid.icon !== undefined) && others.some((k) => k.kid.fill !== undefined && k.kid.part === undefined && k.kid.icon === undefined)
+      && others.every((k) => k.box[0] + k.box[2] <= figure.box[0] + figure.box[2] / HALF);
+    if (!shaped) {
+      const under = coinsIn(kids, endsOf);
+      if (under !== null) { laid ??= elements.slice(); laid[at] = { ...plate, children: under }; }
+      return;
+    }
+    const ends = endsOf(plate, { x: 0, y: 0, width: own[2], height: own[3] });
+    if (ends === null) return;
+    const from = Math.max(ends.left, ...others.map((k) => k.box[0] + k.box[2]));
+    const x = Math.round(((from + ends.right) / HALF - figure.box[2] / HALF) * LIST_GRID) / LIST_GRID;
+    if (x === figure.box[0] || x < from || x + figure.box[2] > ends.right) return;
+    const moved = kids.slice();
+    moved[figure.index] = { ...figure.kid, box: [x, figure.box[1], figure.box[2], figure.box[3]] };
+    laid ??= elements.slice();
+    laid[at] = { ...plate, children: moved };
+  });
+  return laid;
 }
 
 /**
