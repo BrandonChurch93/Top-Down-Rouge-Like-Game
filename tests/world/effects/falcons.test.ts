@@ -9,8 +9,10 @@
 // What the painter lays for the rules' circles of the look `storm_falcons` (src/sim/weapons/storm_falcons.ts,
 // `flock`): `dive<k>@<born>` (a tell while the bird rises, a shot in flight, then its strike at the foe),
 // `tell<k>@<born>` (the tell at the foe) and, evolved, `bolt<k>@<born>` (the lightning's circle of one tick).
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { inflateSync } from 'node:zlib';
 import { describe, expect, it, vi } from 'vitest';
 import eagleCut from '../../../assets-src/fx-eagle/pieces/index.json';
 import eaglePart from '../../../assets-src/fx-eagle/part.json';
@@ -628,4 +630,59 @@ describe('the rules every look of a weapon holds', () => {
       }
     }
   });
+});
+
+/** The alpha of every pixel of an 8-bit RGBA PNG that is not interlaced (what cut.py writes); as tests/world/effects/censer-curls.test.ts reads its piece. */
+function alphaOf(file: string): { w: number; h: number; a: Uint8Array } {
+  const b = readFileSync(file);
+  let at = 8, w = 0, h = 0;
+  const data: Buffer[] = [];
+  while (at < b.length) {
+    const len = b.readUInt32BE(at), type = b.toString('latin1', at + 4, at + 8);
+    if (type === 'IHDR') {
+      w = b.readUInt32BE(at + 8); h = b.readUInt32BE(at + 12);
+      if (b[at + 16] !== 8 || b[at + 17] !== 6 || b[at + 20] !== 0) throw new Error(`${file}: not an 8-bit RGBA PNG without interlace`);
+    } else if (type === 'IDAT') data.push(b.subarray(at + 8, at + 8 + len));
+    at += len + 12;
+  }
+  const raw = inflateSync(Buffer.concat(data));
+  const line = w * 4, out = new Uint8Array(w * h), cur = new Uint8Array(line), prev = new Uint8Array(line);
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (line + 1)]!, row = y * (line + 1) + 1;
+    for (let i = 0; i < line; i++) {
+      const left = i >= 4 ? cur[i - 4]! : 0, up = prev[i]!, corner = i >= 4 ? prev[i - 4]! : 0;
+      let add = 0;
+      if (f === 1) add = left;
+      else if (f === 2) add = up;
+      else if (f === 3) add = (left + up) >> 1;
+      else if (f === 4) { const q = left + up - corner, pa = Math.abs(q - left), pb = Math.abs(q - up), pc = Math.abs(q - corner); add = pa <= pb && pa <= pc ? left : pb <= pc ? up : corner; }
+      cur[i] = (raw[row + i]! + add) & 255;
+    }
+    for (let x = 0; x < w; x++) out[y * w + x] = cur[x * 4 + 3]!;
+    prev.set(cur);
+  }
+  return { w, h, a: out };
+}
+
+describe('REV 3, THE EDGE IS A SOFT LIGHT (the lead\'s pick of Dec 9, 2026, 8:56 AM MT: "THE SOFT LIGHT, on both birds, as you tried it"; his ruling of 7:56 AM: "a light on the bird and not as a line round it: no solid band, the fall-off begun at the outline")', () => {
+  const edge = eagleCut.edge as unknown as { peak?: number; reach?: number; whole?: number; rim: { file: string; fileSha256: string }; 'falcon-rim': { file: string; fileSha256: string } };
+  it('MEASURED on the two pieces\' own pixels: no pixel of an edge is whole; its most is the cut\'s peak, a share of whole; no band stands at that most (under a twentieth of the edge\'s pixels lie within a tenth of it); the index names the peak and the reach and no whole band, and holds each file by its sha256', () => {
+    expect(edge.whole).toBeUndefined();
+    expect(edge.peak).toBeGreaterThan(0);
+    expect(edge.peak).toBeLessThan(1);
+    expect(edge.reach).toBeGreaterThan(0);
+    for (const piece of [edge.rim, edge['falcon-rim']]) {
+      const file = join(ROOT, 'assets-src', EAGLE_PART, piece.file);
+      expect(createHash('sha256').update(readFileSync(file)).digest('hex'), piece.file).toBe(piece.fileSha256);
+      const png = alphaOf(file);
+      let most = 0, painted = 0;
+      for (const v of png.a) { if (v > most) most = v; if (v > 0) painted++; }
+      expect(most, piece.file).toBe(Math.round(edge.peak! * 255));
+      expect(most, piece.file).toBeLessThan(255);
+      let nearMost = 0;
+      for (const v of png.a) if (v >= most * 0.9) nearMost++;
+      expect(painted, piece.file).toBeGreaterThan(0);
+      expect(nearMost / painted, piece.file).toBeLessThan(1 / 20);
+    }
+  }, 60_000);
 });
