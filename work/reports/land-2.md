@@ -1,0 +1,365 @@
+# Land 2, Blackwood Weald: the land team's notes (elites_builder, rule 24, addendum 052)
+
+Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
+My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
+
+## The kiter's ride of LA2.1, D5, the rows of the kept list, the watcher's mend (4:00 PM MT Dec 9, clock read)
+
+FOUR THINGS IN ONE COMMIT over 3587cc70 (tests/lands/la2/, 13 rows of tests/tools/skips.list.ts by the lead's
+rule R47, and this file).
+
+1. THE DISTANCE RIDER (the lead's yes ld2a, point 4). `landRide(place, 'kiter')` rides the bed's own kiter
+   (tests/sim/integration/bed.ts, EveryTickRider; nothing of him tuned here). New file
+   tests/lands/la2/level-1-kiter.test.ts, 11 tests: the seven clauses of every level, and
+   - THE POUNCE CHAIN (ENEMIES-bosses.md card G2, l.635 to l.644, and l.146): MEASURED 24 lanes in 8 chains,
+     all 8 of the card's count of lanes; 20 lanes whole and 4 cut by the ring wall; 12 whole lanes laid from
+     the end of a whole lane; a lane every 27 ticks, told 54 ticks (the first chain 66, the first loop's
+     extra), a whole lunge 18 ticks. Every length and time read from the boss's kit by its name. HOLDS.
+   - THE FAN VOLLEY (card M1): MEASURED 18 volleys of the card's count of lines on one tick, each the card's
+     width, first to last the card's fan; the first 2 volleys told with the first loop's extra. HOLDS.
+   - THORN STAKES (boss-cards/LA2-blackwood-weald.md l.58 to l.62): MEASURED 9 sets of the card's count of
+     stakes, each a round of the card's diameter, each to stand the card's life and none seen past it, no
+     set while another stood, each stake on a line of its own of the last volley flown. HOLDS.
+     NOT HELD on the ride: "if both darts miss" and the tether's cut (the watcher sees neither a dart's hit
+     nor the vine; tests/sim/boss/marksman-la2.test.ts is the boss builder's test of both; I did not run it).
+   The watcher now writes down the field's raised solids too (`seen.barriers`).
+2. D5, NEW: THE STAKE SAYS NO WORD OF WHAT IT IS. The contract's T49 (src/sim/contract/types.ts l.1848 to
+   l.1859) names 'stake' for marksman-la2; the raise in src/sim/boss/marksman-la2.ts l.244 says none, so
+   the scene draws it "as before the word" (l.1838). MEASURED on the kiter's ride: 18 stakes of 18 say
+   nothing. An expected fail. THE CURE IS THE LAND TEAM'S (the boss builder lent `<role>-la<N>.ts` to each
+   land's team, 1:56 PM), one word in the ask, after his round B head is merged under my line (the lead's
+   ld2b of 2:01 PM); NOT DONE in this commit. READ, not ridden: the mirror of marksman-la4.ts (l.151) and
+   the cluster of bombardier-la5.ts (l.174) say no word either (Lands 4 and 5; one line to each team).
+3. THE ROWS OF THE KEPT LIST (the lead's ld2b of 3:42 PM, rule R47). tools/skips.mjs knows a place by its
+   file, its call and its WRITTEN title, so the one `it.fails` inside level.ts was ONE place for all eleven
+   (MEASURED: `--check` named one place without a row). So each expected fail is now written out in its
+   level's own file with its title (owedIt, owedName and the `owed` list are gone; landLevel takes the
+   `it.fails` of D3 and D4 from the level's file), and each has its row: 13 rows (D1 one, D2 one, D3 two,
+   D4 eight, D5 one), owner the owner of the cure, lifts the keeper's row. MEASURED `node tools/skips.mjs
+   --check` exit 0, 151 places, PASS; tests/tools/skips.test.ts 14 passed.
+4. THE WATCHER'S MEND, asked by the enemies builder (3:50 PM, before his cure of D1): `clearedSeen` counts
+   only a mark laid at or before the clearing. His cure of D1 lets the giant lay the regular's snag at a
+   completed Giant Hook, in the fight, after the clearing (boss-card l.190): that snag is the fight's own
+   and D4 must not red on it. D4's title says so now. MEASURED after the mend: every carried D4 still fails
+   for its own reason (one patch laid before the clearing and seen past it on each of LA2.1, 2, 5, 6, 7,
+   8, 9 and the kiter's LA2.1).
+
+MEASURED on the final files (eleven files, a process each, three side by side, niced, 3:49 to 3:59 PM): 11
+files passed; 86 tests: 73 passed, 13 expected fail, 0 failed, 0 skipped. tsc exit 0 (3:49 PM).
+NOT RUN: the whole npm test, npm run build, the kiter on levels 2 to 10 (NOT RIDDEN still: Crossed Graft,
+Backdraft Bloom, Bramble Cutoff, Bare-Wing Volley, Broken Hunt Count at a distance). Free disk 2608 MB.
+
+## The 11 reds carried as expected fails (Dec 9, 2026, 3:34 PM MT, clock read)
+
+THE LEAD'S RULING ld2a (3:23 PM): "a head with failing tests rides no landing. Carry each of the 11 as an
+expected fail that names its difference (D1 to D4), its plan line and its owner, in ONE sha over 8cefc27e";
+the enemies builder "flips each to a plain test in the sha that cures it".
+DONE in one commit over 8cefc27e (tests/lands/la2/ alone, and this file): level.ts carries DIFFERENCES, owedName
+and owedIt; landLevel takes the list of the differences a level's ride shows today. A carried test's name is
+"EXPECTED FAIL Dn (game-plan/<the plan's lines>; the cure is <the owner>'s): <what it holds>". Each asserts what
+the plan asks, so it fails for its own reason; when a cure makes one pass, vitest reds it until it is flipped.
+TO FLIP: take the difference out of the level's list (D3, D4), or write `it` for `owedIt(...)` (D1, D2).
+THE 11, by file: level-1 D4; level-2 D4, D1; level-4 D2; level-5 D4; level-6 D3, D4; level-7 D4; level-8 D4;
+level-9 D3, D4.
+MEASURED (ten files, each a process of its own, three side by side, niced, 3:27 to 3:34 PM): 10 files passed;
+75 tests: 64 passed, 11 expected fail, 0 failed, 0 skipped. tsc --noEmit exit 0 (3:25 PM).
+ALSO IN THE COMMIT: ride.ts's Watcher takes the rider it watches (the bed's fighter unless another is handed
+in) and landRide a rider's name, for the distance rider's tests the lead said yes to; the fighter's rides
+above were ridden on that file. NOT RUN: the whole npm test, npm run build.
+SENT: the riders' table of bands to core_math_builder (the lead's ld2a, point 5), 3:25 PM.
+The enemies builder's word of 3:25 PM: his carve e4963e9b (src/sim/enemies/lands/la2.ts) is handed in; D1, D3,
+D4 in one sha by 6:30 PM (STATED); D2 waits for the data's view on main.
+
+## A slip of mine in three stamps (Dec 9, 2026, 3:18 PM MT, clock read)
+
+My two mails of this hour to the lead (PIECE 1 "3:17 PM", PIECE 2 "3:20 PM") and my rows to the keeper ("3:19 PM")
+each say "(clock read)". The clock was read once, at 3:17:04 PM, before the first; the two later stamps were
+written ahead of the clock, which read 3:18:30 PM after all three were sent. The same slip as the 1:57 PM one.
+From here a stamp in a mail is the output of a clock read made in the same step, or it is not written.
+
+## PIECE 1. The rides of Land 2 (Dec 9, 2026, 3:15 PM MT, clock read)
+
+WHAT I RAN (all MEASURED, on agent/land-2; the rules under every ride are main 988badfc's src/, untouched):
+1. `node bots/levels.mjs` by the TEST RIDER kept-alive, ten levels in four windows, seed 0: 40 of 40 rides reach
+   the level's own end, 0 throw (tests/lands/la2/rides/kept-alive-4-windows.md).
+2. `node bots/run.mjs --level LA2.n --seeds 5 --rider none` and `--rider all`, n = 1 to 10: twenty tables, every
+   command exit 0 (tests/lands/la2/rides/LA2.n-none.md, LA2.n-all.md), in the form of bots/out/LA1.1.md.
+3. My own ten test rides, the kept-alive fighter with a watcher (tests/lands/la2/level-N-ride.test.ts), one
+   seed, one file at a time and niced, beside the table rides of 2 (up to three at once): the table of tests below.
+
+FINDING 1 (a level that could not be ridden): on main 988badfc `node bots/run.mjs --level LA2.1` stops with
+"the cells table has no row for land 2, level 1, rider none" (MEASURED for Land 2; for Lands 3 to 8 STATED by
+the riders builder): no level of the land could be ridden by the plan's riders on main. Lifted by the riders builder's 80837e566f20bf26ff07136bce843b9247b104b7
+(agent/riders-t61, bots/ and tests/bots/ alone), merged under my line as 150de574; NOT on main yet. With it
+every level of Land 2 loads and is ridden to its end.
+
+THE RIDER expected: NOT RIDDEN AS THE PLAN MEANS HIM (the riders builder's word of 1:55 PM: past the first
+level of a land expected and none are the same runs). The model prints no cell for any level of Land 2, so
+every "met / at the edge / not met" below is against the plan's bands of game-plan/BALANCE.md alone.
+
+| Level | none: clear rate (5 seeds) | none: health lost a minute, median | all: clear rate | all: health lost a minute, median | The boss got away (fight, runs of 5) |
+|---|---|---|---|---|---|
+| LA2.1 | 60% | 17.0% at the edge | 100% met | 1.2% not met | - |
+| LA2.2 | 80% | 16.0% at the edge | 100% met | 1.3% not met | - |
+| LA2.3 | 20% | 43.7% at the edge | 100% met | 3.8% at the edge | fight 1: none 2, all 3 |
+| LA2.4 | 20% | 38.4% met | 100% met | 5.1% met | - |
+| LA2.5 | 20% | 34.2% met | 100% met | 6.4% met | fight 2: none 1, all 1 |
+| LA2.6 | 0% | 49.6% not met | 100% met | 5.5% met | - |
+| LA2.7 | 0% | 31.5% met | 100% met | 7.9% met | fight 2: none 1, all 1 |
+| LA2.8 | 0% | 41.3% at the edge | 100% met | 9.7% met | - |
+| LA2.9 | 0% | 49.3% at the edge | 100% met | 9.5% met | - |
+| LA2.10 | 0% (the lord, first attempt: met) | 31.3% met | 100% (the lord, first attempt: met) | 4.8% at the edge | - |
+
+The words met, at the edge, not met are the tables' own (LR93). The rider none's clear rate has no band on
+levels 1 to 9 ("no band for this rider" or "not judged: the plan gives no edge"). The boss that gets away is
+the Reliquary Hart, a Runner, in each case.
+What stands out, for the lead's eye and no claim of a fault: the rider none clears no level from LA2.6 on in
+5 seeds, and loses half his health a minute on LA2.6 (not met, 41.8 to 60.8%); the rider all loses about one
+part in a hundred a minute on LA2.1 and LA2.2 (not met, under the band). The tables hold the levers by name.
+
+THE TABLE OF TESTS (tests/lands/la2/, ten files, each run alone and niced, on the files of efdf448b; the rides
+of levels 1, 6 and 8 ran minutes before a change of one message's words in level.ts, the clauses the same):
+
+| File | Tests | Passed | Failed | The red ones | Ended (MT) | Seconds |
+|---|---|---|---|---|---|---|
+| level-1-ride | 7 | 6 | 1 | D4 | 2:49:16 PM | 106 |
+| level-2-ride | 8 | 6 | 2 | D1, D4 | 3:06:53 PM | 120 |
+| level-3-ride | 8 | 8 | 0 | - | 3:10:54 PM | 111 |
+| level-4-ride | 8 | 7 | 1 | D2 | 3:09:01 PM | 126 |
+| level-5-ride | 7 | 6 | 1 | D4 | 2:57:23 PM | 141 |
+| level-6-ride | 7 | 5 | 2 | D3, D4 | 2:47:24 PM | 157 |
+| level-7-ride | 7 | 6 | 1 | D4 | 2:54:57 PM | 151 |
+| level-8-ride | 7 | 6 | 1 | D4 | 2:52:21 PM | 180 |
+| level-9-ride | 7 | 5 | 2 | D3, D4 | 3:00:07 PM | 158 |
+| level-10-ride | 9 | 9 | 0 | - | 3:04:46 PM | 268 |
+| ALL TEN | 75 | 64 | 11 | D1 1, D2 1, D3 2, D4 7 | | |
+
+Every red is a difference of the plan and the game, kept red on purpose until its owner's cure; none is
+loosened, none is retried to a green. tsc --noEmit exit 0 at 2:50:35 PM (the files of efdf448b).
+NOT RUN: the whole npm test (the lead's word: no owner runs it before handing in), npm run build (no file of
+src/ is mine in this piece), the rider expected, levels.mjs by the riders none and all, any seed past the
+five of the tables, any ride through the app.
+
+ALSO NOTED, 2:50 PM: the keeper's rev 219 moved row O317 (the elites' lanes set in by half their width at both
+ends, ELITES 5) to "waits on nothing": my pick stands; it goes into the elites' record with the next elites rev.
+3:06 PM: pipeline_builder's d53f04d1 on agent/data-views carries views.firstMeetings (the data side of D2), not
+on main yet; his finding: the roster's order is the other one on level 4 of all eight lands.
+
+## PIECE 2. The plan's pages of Land 2 read against the rides and the data
+
+HOW TO READ THIS. "TEST" = a test of tests/lands/la2/ holds it and I ran it (MEASURED, the result is in the
+table of tests above). "PROBE" = my own read of the watcher's notes of one fighter ride a level
+(out/work/la2/seen/LA2.N.json, written by the test rides, committed nowhere): by the lead's word a figure of a
+builder's own probe is STATED until a test holds it. "NOT RIDDEN" = no ride of mine showed it. Line numbers
+are the lines of the files under game-plan/ on main 988badfc.
+
+THE FOUR DIFFERENCES (each a failing test; the cure is the folder's owner's, none is mine)
+- D1. The Giant Briar Thrall's Hook leaves no Briar Snag. Plan: boss-cards/LA2-blackwood-weald.md l.190 and
+  ENEMIES-bosses.md l.612 (LR74: the giant keeps the land's twist of its parent). Ride: LA2.2, 5 Giant Hooks
+  went live, 0 snags of the giant's making. Cause as I read it: src/sim/enemies/landrule.ts carries() asks the
+  owner 'enemies' and the form regular or elite. Test: level-2-ride.test.ts, the D1 test. Owner: enemies_builder.
+- D2. On LA2.4 the Summoner (Coven Hexer) is taught first, at 60 s, and the Flier (Night Owlkin) second, at
+  180 s; the plan's first-meeting entry names the Flier first (ENEMIES-behaviours.md l.703, l.708; l.646
+  "Lesson A means the first new regular role in that level's first-meeting entry"). Cause as I read it:
+  src/sim/director/plan-of-level.ts takes the roster's order; src/data carries no first-meeting entry in the
+  written order. Test: level-4-ride.test.ts, the D2 test. Owners: enemies_builder (the director),
+  pipeline_builder (the data row).
+- D3. A Briar Snag is laid over a slowing patch that still waits or stands: the Elder Briar Witch's Hex-Cross
+  Root Glyph. Plan: ENEMIES-behaviours.md l.519 ("or obscure another mark"), ENEMIES-elites.md l.143. Rides:
+  LA2.6 (one case) and LA2.9. Cause as I read it: landrule.ts siteFree() says a mark of the effect 'slow' of
+  no rule bars nothing. Test: level.ts clause "the land's rule, D3", red in level-6 and level-9. Owner:
+  enemies_builder.
+- D4. A Briar Snag waits or stands past the field's clearing of a fight's warning. Plan:
+  ENEMIES-behaviours.md l.517 ("Drop pending or live land effects on an arena boundary or stage end"), l.544.
+  Cause as I read it: landrule.ts effectsCleared() spends the Bile and Cinder hands and not landrule.snag.
+  Test: level.ts clause "the land's rule, D4". Owner: enemies_builder.
+
+THE LEVELS (ENEMIES-rosters.md l.144 to l.247; ENEMIES-bosses.md; src/data/levels.json)
+- TEST: all ten levels load, and the kept-alive fighter rides each to a Clear before the cap with every fight
+  of the level's own row begun and ended (a kill, or the escape of a Runner), in the row's order.
+- TEST: no fault of the bed's guards on any tick of any of the ten rides.
+- PROBE: the data's fights of the ten levels are the plan's, body for body and in order (two fights on LA2.1
+  and LA2.2, three on LA2.3 to LA2.9, two and the lord on LA2.10); giants on LA2.1 (Dire Wolf), LA2.2 (Briar
+  Thrall), LA2.4 (Barkskin Treant) as ENEMIES-rosters.md l.150; the Dread form on the levels the plan gives it.
+- PROBE: first met as the roster's "First met": Thrall and Wolf LA2.1, Treant and Archer LA2.2, Puff and Pod
+  LA2.3, Hexer and Owlkin LA2.4, Creeper LA2.5, Relic Stag LA2.6 (at 140 s, a gold event, plain).
+- PROBE: the tougher tier is met from LA2.6 and on no level before it (BALANCE.md l.230); on LA2.6 the first
+  tougher body of a role comes at 180 s (Archer), then one more role a minute (240 Thrall, 300 Treant, 360
+  Owlkin, 421 Wolf, 480 Pod), as ENEMIES-behaviours.md l.717 ("from minute 3 ... one previously learned role
+  at a time"); the new regular of LA2.6 (the Stag) stays plain there.
+
+THE WAVES (ENEMIES-behaviours.md l.645 to l.667, the table of blocks)
+- PROBE, coarse (the roles with three or more new ordinary arrivals in a minute, split children left out):
+  every block of every level reads as the plan's table resolved left to right, but for D2. LA2.1 rides
+  Swarmer and Flanker alone; lesson A at 60 s is the Heavy on LA2.2, the Sapper on LA2.3, the Burrower on
+  LA2.5; lesson B at 180 s is the Skirmisher on LA2.2 and the Splitter on LA2.3; the optional third slot at
+  240 s goes to the Sapper once the Skirmisher held the block before; 300 s is the Heavy; 360 s the Flier
+  with the Flanker; 480 s the Splitter with the Skirmisher; 540 s the Flier. LA2.10: 720 s the Summoner,
+  780 s Skirmisher and Splitter, 840 s Flanker, Flier and Summoner.
+- NOTE N1 (not a difference as I read it): the Coven Hexer is an ordinary arrival on LA2.4 and LA2.10 only and
+  the Root Creeper on LA2.5 only. The table's left-to-right pick gives the Splitter before the Summoner at
+  480 s and the Flier before the Burrower at 360 s and 540 s on every level after the lesson, so by the plan
+  as written the Burrower is never an ordinary arrival after LA2.5. One line for Brandon's eye, no test.
+- NOT READ: the Plunderer's place in the 480 s block ("substitutes ... the last occupied non-Swarmer slot",
+  l.662): the Stag and the Skirmisher both arrive in that minute on LA2.6 to LA2.9; whether the Skirmisher's
+  slot is empty while the Stag lives needs the Stag's death tick, which the watcher does not keep.
+- NOT READ: the shares of the roles in a block against BALANCE.md's profiles; the densities.
+
+THE ELITES (ENEMIES-behaviours.md l.676 to l.688; ENEMIES-elites.md)
+- PROBE: the five slots of every level hold the plan's bodies in the plan's order: LA2.1 E1 A B A B; LA2.2
+  E2 A E1 C D; LA2.3 to LA2.5 A E1 B E2 D; LA2.6 to LA2.9 B E2 D E1 C; LA2.10 C E1 A E2 B (E1 Alpha Dire
+  Wolf, E2 Elder Briar Witch, A Thrall, B Wolf, C Treant, D Archer). Arrival seconds of the wave clock:
+  90, 180, 375, 450, 525 on LA2.1 and LA2.2; 90, 165, 300, 375, 510 on LA2.3 to LA2.9; 120, 240, 450, 720,
+  810 on LA2.10: the three rows of the data's elite_times_s (src/data/settings.json), slot for slot.
+- PROBE: the Alpha's fourth lunge and the Witch's second pair of wands are seen from LA2.6 and not before; the
+  Alpha leaves a snag of its own making (ENEMIES-rosters.md l.242).
+- All ten attacks of the two named elites' and the lord's cards were seen live in the rides.
+
+THE RULE OF THE LAND, Briar Snags (ENEMIES-behaviours.md l.509, l.527, l.537 to l.544, l.791)
+- TEST: the site's rest (no slowing patch on the site of an ended one sooner than the rest), green on all ten.
+- PROBE: the patch is the data's: across 0.90 L, tell 36 ticks, live 120 ticks, the slowed share of speed the
+  data's; carriers Thrall (from LA2.1), Archer (from LA2.2), Pod (from LA2.3) and the Alpha; the cap of live
+  patches one on LA2.1 to LA2.3 and two after (three slowing patches at once on LA2.9 are two snags and the
+  Witch's glyph, which has a cap of its own); the patch's effect is the slow alone.
+- D1, D3, D4 above are the rule's three differences.
+- NOT READ: the share of completed carrier attacks that leave a snag (l.527, "50 to 70%") and the count a
+  minute: these are play-review bands, and one fighter is not the plan's rider.
+
+THE THREE GIANTS (boss-cards/LA2-blackwood-weald.md l.180 to l.211)
+- PROBE: Giant Dire Wolf (LA2.1): Giant Cut-in six times; the Pounce Chain never cast (the fighter stays
+  inside its near edge). Giant Briar Thrall (LA2.2): Giant Hook and Warcry Rally (two calls of six Thralls);
+  D1. Giant Barkskin Treant (LA2.4): Giant Shield Shove and Bulwark Slam of the card's sizes and times.
+- Giants are first seen at the lock of the arena, bosses and the lord from the start of the warning: read as
+  the frame's way, not a difference.
+
+THE SIX BOSSES (boss-cards/LA2-blackwood-weald.md l.13 to l.179)
+- PROBE: every boss met in its plain and its Dread form, on the levels the data's rows give. The stronger
+  form's cards were seen on Dread levels alone: Twin Charge (LA2.5, 9, 10), Bolt Wall (LA2.6, 8), Cart
+  Fishtail (LA2.7), Great Barrel (LA2.8, 9), Muster Line (LA2.8, 10), Cross Swoop (LA2.9). Three Owlkin a
+  Rookery Call, six marks a Bare-Wing Volley, six Thralls a Warcry Rally. The named settings of the land's
+  bosses are rows of src/data and are read by name.
+- NOTE N2 (no claim of a fault): the Dread Owl of LA2.7 showed no Cross Swoop, and the Owls of LA2.6 and
+  LA2.7 no Rookery Call and no Bare-Wing Volley, in one fighter ride each; the cards' own conditions may
+  explain it; not read further.
+- NOT RIDDEN (the fighter does not draw them; the boss's own tests under tests/sim/boss/ hold the cards):
+  the Huntmistress's Fan Volley and her Thorn Stakes, the Sentinel's Crossed Graft, the Sporemother's
+  Backdraft Bloom, the Thane's Broken Hunt Count, the Hart's Bramble Cutoff.
+- The Hart got away from the kept-alive fighter on LA2.5 and LA2.7, and from the rider none in the tables
+  (LA2.3 2 of 5, LA2.5 1 of 5, LA2.7 1 of 5): the riders builder's known "a Runner that rides out ends its
+  fight with no kill"; the plan lets a Runner escape.
+
+THE LORD, the Horned Warden (ENEMIES-lords.md l.127 to l.204)
+- TEST (level-10-ride.test.ts): his attacks are the data's loops walked in the order of the phases, each from
+  its first card and round again; his wolves are the data's helper body of the base tier, no more than the cap
+  on one tick, each on the strike of a card of the second phase's loop.
+- PROBE: phase I W1 W3 W2, phase II W4 W2 W5, phase III W1 W5 W6; the tells and strikes and the sizes of the
+  six cards as the data's rows; W6 Crushing, W5 Heavy, W3 Hit; two gates passed, the lord killed; his health
+  the class Lord.
+- NOT RIDDEN: the count of wolves alive at once against a rider who does not kill them; the death beats K1 to
+  K6 (l.137), which are the screen's.
+
+ITS FINDS (GAME-PLAN-catalogue.md l.23, l.38; ENEMIES-lords.md l.137)
+- TEST (level-3-ride.test.ts): the schedule lends Iron Snares on LA2.3 and on no other level of the land; the
+  start names it and the first hand offers it.
+- PROBE: the data rows of the first clear of LA2.10 are present: the War Wolf mount (MO4-1), the Blackwood
+  Weald armour (CO1-2), the opening of Land 3.
+- NOT RIDDEN: the finds at the level of the app and the save (the reveal's screen, the unlock written to the
+  save, the price in the shop): no ride of mine goes through the app.
+
+## PIECE 4. The 35 parts of unit land-2 (parts/PARTS.json), one line a part: what it needs to be built
+
+Read: parts/PARTS.json on main 988badfc: 22 bodies, 10 attacks, 1 land_ground, 1 scene_stand_in, 1 music_line,
+every one in the state stand-in, no file, no hash. "Behaviour" below is what my rides of this head showed
+(MEASURED on the watcher's notes of tests/lands/la2/, the fighter, one seed); "data" is the row the rules read;
+"a picture later" is the plan's sheet or its "to be drawn", and is not judged before the look sample is approved.
+No part's state is moved by me (the state moves by npm run parts, the pipeline's).
+
+THE TEN REGULARS (behaviour built and ridden; data present; the plain sheet is drawn, the tougher recolour of
+level 6 on is "to be drawn" for all ten, ENEMIES-rosters.md l.963):
+- enemy_la2_briar_thrall: Swarmer, Fodder; met from LA2.1 at 0 s; Hook, the land's Briar Snag, Raking Pair as an elite; a helper in the fights of LA2.2, 3, 5, 6, 8, 9, 10. Needs: nothing of behaviour; a picture later (EN12-1 drawn; tougher recolour to be drawn).
+- enemy_la2_dire_wolf: Pack Flanker, Light; from LA2.1 at 60 s; Cut-in, Crossing Pair as an elite; a helper in the fights of LA2.3, 5, 6, 7, 8 and of the lord on LA2.10. Needs: nothing of behaviour; a picture later (EN12-2; tougher to be drawn).
+- enemy_la2_barkskin_treant: Heavy Shieldbearer, Heavy; from LA2.2 at 60 s; Shield Shove, Braced Shove as an elite; a helper on the Thane's levels (LA2.3, 6, 8, 10). Needs: nothing of behaviour; a picture later (EN12-3; tougher to be drawn).
+- enemy_la2_thorn_archer: Skirmisher, Light; from LA2.2 at 180 s; Single Bolt with the snag at the bolt's end, Fan Shot as an elite. Needs: nothing of behaviour; a picture later (EN12-4; tougher to be drawn).
+- enemy_la2_spore_puff: Sapper, Light; from LA2.3 at 60 s; Lit Fuse and Dead Fuse. Needs: nothing of behaviour; a picture later (EN12-5; tougher to be drawn).
+- enemy_la2_bramble_pod: Splitter, Medium; from LA2.3 at 180 s; Shell Snap with the snag, Split into three. Needs: nothing of behaviour; a picture later (EN13-1; tougher to be drawn).
+- enemy_la2_coven_hexer: Summoner, Light; LA2.4 at 60 s and LA2.10 at 720 s only (see NOTE N1); Raise, two circles a cast. Needs: D2 cured (it is taught before the Flier, the plan's entry says after); a picture later (EN13-2; tougher to be drawn).
+- enemy_la2_night_owlkin: Flier, Light; from LA2.4 at 180 s; Dive; three called by the Owl's Rookery Call on LA2.4 and LA2.9. Needs: D2 cured (Lesson A of LA2.4 by the plan); a picture later (EN13-3; tougher to be drawn).
+- enemy_la2_root_creeper: Burrower, Medium; LA2.5 only (NOTE N1); Erupt. Needs: nothing of behaviour by the plan as written; its tougher tier was never met in a ride (it is on no level from 6 on); a picture later (EN13-4; tougher to be drawn).
+- enemy_la2_relic_stag: Plunderer, Light; from LA2.6 at 140 s, two a level (three on LA2.10); it laid no hazard in any ride. Needs: its burst and gold spill read against ENEMIES-behaviours.md l.480 to l.500 by a ride that chases it (NOT RIDDEN by me); a picture later (EN13-5, coat edit PROPOSAL; tougher to be drawn).
+
+THE TWO NAMED ELITES AND THEIR FOUR ATTACKS (src/sim/enemies/elites, mine as the elites builder; behaviour
+built and ridden; sheet EN22 drawn, the level-6 veteran trim "paint only" to be drawn):
+- enemy_la2_alpha_dire_wolf: slot 1 of LA2.1 at 90 s and one slot of every level after, as the plan's table (ENEMIES-behaviours.md l.680 to l.684). Needs: nothing of behaviour; a picture later (EN22-1; veteran trim).
+- attack_la2_alpha_dire_wolf_triple_briar_lunge: three lunges and one snag at the last brake; the fourth lunge from LA2.6. Needs: nothing of behaviour; marks and keys later.
+- attack_la2_alpha_dire_wolf_pack_snarl: one neutral ring, seen in the rides. Needs: nothing of behaviour; marks and keys later.
+- enemy_la2_elder_briar_witch: slot 1 of LA2.2 at 90 s and one slot of every level after. Needs: nothing of behaviour of her own; D3 touches her glyph from the regulars' side; a picture later (EN22-2; veteran trim).
+- attack_la2_elder_briar_witch_crossed_hex_wands: two crossing bolts and the Hex-Cross Root Glyph; the second pair from LA2.6. Needs: D3 cured (a regular's snag is laid over her live glyph); the glyph's own crossed-X mark later.
+- attack_la2_elder_briar_witch_briar_ring_call: neutral rings (three seen on LA2.8). Needs: nothing of behaviour; marks and keys later.
+
+THE THREE GIANTS (src/sim/boss, the boss builder's frame; data present; "giant to be drawn" all three):
+- enemy_la2_giant_briar_thrall: middle fight of LA2.2; Giant Hook and Warcry Rally. Needs: D1 cured (its Hook leaves no Briar Snag, LR74); a picture later.
+- enemy_la2_giant_dire_wolf: middle fight of LA2.1; Giant Cut-in seen six times; its G2 Pounce Chain (2 to 6 L) was never cast at the fighter, who stays close. Needs: a ride that keeps its distance to show the Pounce Chain (NOT RIDDEN); a picture later.
+- enemy_la2_giant_barkskin_treant: first fight of LA2.4; Giant Shield Shove and Bulwark Slam as the card's sizes and times. Needs: nothing of behaviour seen; a picture later.
+
+THE SIX BOSSES (src/sim/boss/<role>-la2.ts; all 25 named settings of the land's card and the stake's diameter
+are in src/data and read; each was met in its plain and in its Dread form):
+- enemy_la2_hollow_sentinel: Breaker; LA2.2, 5 (Dread), 7, 9 (Dread), 10 (Dread); Twin Charge on the three Dread levels alone. Its signature Crossed Graft is not shown by the fighter (tests/sim/boss/breaker-la2*.test.ts holds it). Needs: a picture later (base EN22-3; Dread and the seam to be drawn).
+- enemy_la2_briar_huntmistress: Marksman; LA2.1, 4, 6 (Dread), 8 (Dread); Bolt Wall on the Dread levels alone; the fighter never drew her Fan Volley (it asks 2.5 L or more), so her signature Thorn Stakes was never on the field in a ride. Needs: a ride from a distance (NOT RIDDEN; tests/sim/boss/marksman-la2.test.ts holds the card); a picture later (to be drawn).
+- enemy_la2_rotcap_sporemother: Bombardier; LA2.3, 5, 8 (Dread), 9 (Dread); Great Barrel on the Dread levels alone. Backdraft Bloom not shown by the fighter. Needs: a picture later (to be drawn).
+- enemy_la2_hollowmoon_owl: Skylord; LA2.4, 6, 7 (Dread), 9 (Dread); Bare-Wing Volley of six marks and Rookery Call seen on LA2.4 and LA2.9 and not on LA2.6 and LA2.7; Cross Swoop on LA2.9 alone. Needs: a picture later (to be drawn).
+- enemy_la2_wolfmother_thane: Warlord; LA2.3, 6, 8 (Dread), 10 (Dread); Scimitar Reave on all four, Muster Line (the stronger form's card) on the Dread levels alone; helpers Wolves, Thralls and Treants. Broken Hunt Count not shown by the fighter. Needs: a picture later (to be drawn).
+- enemy_la2_reliquary_hart: Runner; LA2.3, 5, 7 (Dread); Cart Fishtail on the Dread level alone; it got away on LA2.5 and LA2.7 from the fighter. Bramble Cutoff not shown. Needs: a picture later (to be drawn).
+
+THE LORD AND HIS SIX ATTACKS (src/sim/boss/lords/warden.ts; met and killed on LA2.10 by the kept-alive fighter;
+EN22 drawn for phase I, phases II and III to be drawn):
+- enemy_la2_the_horned_warden: three phases in the plan's order, two gates. Needs: nothing of behaviour seen; phase pictures later.
+- attack_la2_the_horned_warden_antler_rush: W1, phases I and III; strip and two tips, tell and strike as the card. Needs: marks and keys later.
+- attack_la2_the_horned_warden_crooked_axe: W2, phases I and II. Needs: marks and keys later.
+- attack_la2_the_horned_warden_root_snare: W3, phase I only. Needs: marks and keys later.
+- attack_la2_the_horned_warden_call_the_hunt: W4, phase II only; two neutral marks and two base Dire Wolves a call. Needs: marks and keys later.
+- attack_la2_the_horned_warden_cut_down_the_trail: W5, phases II and III. Needs: marks and keys later.
+- attack_la2_the_horned_warden_crown_in_the_oak: W6, phase III, Crushing; knot and two branches. Needs: marks and keys later.
+
+THE GROUND AND THE SOUND:
+- LA2 (land_ground): the land's floor and props of src/data/levels.json; props stand and break in the rides (13 to 20 broken a level on the ten levels). Needs: the floor and the props painted, the scene builder's, after the look sample.
+- level.ground.LA2 (scene_stand_in): the floor the level's scene draws by code (src/scenes/level/lands.ts). Needs: replaced by the painted ground above; nothing of rules.
+- S002 (music_line): the land's track (SOUND.md l.1682); the part is marked gone in PARTS.json (the music is counted once, as a cue). Needs: nothing as a part; the cue is the sound's.
+
+## Started (Dec 9, 2026, 1:58 PM MT, clock read)
+
+THE ORDER (lead, 1:51 PM): (1) ride each level of Land 2 to its end by the bots on main, a table a level in the
+form of bots/out/LA1.1.md; (2) read the plan's pages of Land 2 against the rides and the data, line by line;
+(3) each difference a failing test in tests/lands/la2/ and one line to the owner of the folder; (4) one line
+a part of unit land-2 of parts/PARTS.json here. No painting, no stored ride, no MANIFEST move, no file outside
+my two places unless its owner lends it by name.
+
+THE BASE: agent/land-2 cut at main 988badfcc1f3260a6bc346f61221a67cef699955 (a fast-forward of agent/elites
+f15dd0de, which lies under main). Read: AGENTS.md, kit/addenda/README.md, addenda 049 to 051, 052 at 349d9fd1.
+
+MEASURED
+- node bots/run.mjs --level LA2.1 --seeds 1 --rider all: refused, "game-plan/model/balance_model_output.txt:
+  the cells table has no row for land 2, level 1, rider none". The model prints cells for LA1.1, LA1.5,
+  LA1.10, LA4.5, LA8.1, LA8.10 alone, so the LA1.1 form cannot be made for any level of Land 2 on main.
+  FINDING 1 (the riders builder's; he lifts the refusal on a line of his own and mails its sha).
+- node bots/levels.mjs --levels LA2.1 --windows wide --rider all --seeds 1 --jobs 1: 66.4 s of wall time, the
+  level's own end, clear at 10:00, no throw.
+- The disk: 2,100 MB free after the checkout of main; 2,653 MB after I removed two scratch folders of my own
+  under out/work/ (git ignores them).
+
+STATED by the riders builder (his mail of 1:55 PM): on Lands 2 to 8 the expected rider of bots/levels.mjs and
+bots/campaign.mjs starts with no gold banked, so he is today the rider none: read none and all, name expected
+NOT RIDDEN AS THE PLAN MEANS HIM. run.mjs has no --jobs; never without --seeds; 5 seeds for a first table.
+The tables go to my own folder by --out (a path from the repo's root), nothing under bots/out/.
+
+STATED by the boss builder (his mail of 1:56 PM), his pick: Land 2's team may write src/sim/boss/<role>-la2.ts
+and src/sim/boss/lords/warden.ts with their tests; breaker-la2 is his and given; the five other roles' files
+were the boss roles builder's and the lord's the lords builder's. No shared file takes a land's if: a seam
+that is missing goes to its owner as a failing test in tests/lands/la2/ and one line. Giants are the frame's
+(his). I have taken no file of src/ yet: the lead's order is findings and failing tests first.
+
+A SLIP OF MINE: my mail to the riders builder was stamped "1:57 PM (clock read)" and its measure "1:55 PM"
+with no clock read before it; my clock read 1:53:12 PM before it and 1:55:51 PM after it. The stamps were
+wrong by some minutes; nothing measured hangs on them.
+
+THE RIDES RUNNING (chain of 1:56:10 PM, 3 side by side, nothing else beside them but my reading):
+kept-alive in the 4 windows (40 rides), then the rider none and the rider all, 5 seeds each, wide.
