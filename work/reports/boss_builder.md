@@ -1,5 +1,88 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 99: ONE HEAD: O954 (BossFight.openIds, THE FRAME WRITES IT) MERGED UNDER THE LINE OF J 98; THE ONE LINE OF bombardier-la5.test.ts MOVED BY THE LEAD'S RULING; NO STORED RIDE MOVES BY EITHER
+
+WRITTEN 12:54 PM, Dec 9, 2026 MT (the clock read). THE HEAD: agent/boss-39, this commit (the report alone)
+over the merge c4e8b757ee40ab0d054cd2819355fb86086a7b18, whose parents are 708e6499ab84b8ac300b368e0cf80f9b03064734
+(the one line, over J 98 1b63bf54) and 29f34c819d5c2d1afcd40f84bfb149e875b61961 (O954, agent/boss-openids, over
+1d187494). Main 988badfc is under it. Everything below was MEASURED on the tree of c4e8b757 unless it says
+otherwise. Ordered by the lead's bb3 (3) of 11:14 AM, his bb4 of 12:24 PM and his bb5 of 12:29 PM (ONE HEAD).
+
+### WHAT THE HEAD HOLDS OVER 1d187494 (`git diff --stat 1d187494 c4e8b757`, MEASURED)
+
+- src/sim/boss/index.ts (+35): O954, below. The only line of src/ that moves.
+- tests/sim/boss/open-ids.test.ts (new, 199 lines, 9 tests): O954.
+- tests/sim/boss/helpers.ts, tests/sim/boss/field-option.test.ts: O2097, as J 98 says them, unchanged.
+- tests/sim/boss/bombardier-la5.test.ts, ONE line (l.266), J2's file, by the lead's ruling of 12:24 PM: the
+  events since are exactly the field's one `barrierEnded` 'spent' (T49); the boss says none. No other line.
+- src/data/MANIFEST.json DOES NOT MOVE. No ride stored. The merge had no conflict.
+
+### O954: BossFight.openIds (src/sim/boss/index.ts, tellOpen l.3750, called at the tick's end, l.4410)
+
+- THE RULE: every second body of the fight's one bar (a part that carries the frame's word `shared`) that
+  carries the role's word `open`, by its Enemy id, in id order. Absent with none, never an empty list. The
+  first body (`enemyId`) is never in it: his opening is `open`. Written only where it differs from what
+  stands. A lord's fight is not touched (the guard of `enemyIds`).
+- THE PLAN: game-plan/boss-cards/LA6-ashen-citadel.md l.81 "drops the struck warden into a 1.5 s open stagger
+  (`warden.crossfire_open_s` = 1.5, `open_bonus_boss`)", l.82. The contract: types.ts, BossFight.openIds.
+- THE PICK (l.3742; the lead's YES of 12:29 PM): a second body that stands open through the loop's own
+  opening (the Hammer Warden, by the signature's word) is named too: the list is every second body a hit on
+  which takes the opening's bonus, whichever opened it, so the scene flags exactly the bodies that pay it.
+  To undo: leave out a body whose word the loop's opening wrote.
+- THE HASH: it moves in a fight whose second body stands open; by tests/sim/boss/shared-part.test.ts (d) the
+  one fight of the data that lays such a body is the Bombardier of land 6 (STATED from that test's words; the
+  test passes in the list).
+- THE TESTS (tests/sim/boss/open-ids.test.ts, 9): on a second body of the test's own beside a Bombardier (5):
+  absent, then the part's id by the tick's end with `open` not moved, gone with the word; id order whatever
+  the list's order; the first body never in it through the loop's opening; a part that shares no bar and a
+  body gone are not named; the list is the bodies that take the bonus. On the Twin Forge-Wardens' own fight
+  through the frame, each form (2 each): a Crossfire on the Hammer Warden names him alone, `open` false, for
+  ticks(warden.crossfire_open_s), gone on the tick his stagger ends; through the fight to its later openings
+  the list equals the second bodies that say open at every tick's end, seen with `open` false, with `open`
+  true, and `open` seen without it.
+
+### MEASURED
+
+- RED FIRST (O954), on 5296d536 (the tests alone, tsc 0): `nice npx vitest run
+  tests/sim/boss/open-ids.test.ts`, Tests 9 failed (9), each by the key absent. With the cure: 9 passed (9).
+- THE ONE LINE: `nice npx vitest run tests/sim/boss/bombardier-la5.test.ts` on 708e6499: Tests 27 passed (27).
+- ON 29f34c81 (O954 alone over 1d187494), the list with tests/sim/contract/boss-open-ids.test.ts: Test Files
+  1 failed | 308 passed | 5 skipped (314); Tests 7 failed | 5336 passed | 68 skipped | 10 todo (5421);
+  1187.56 s; ended whole; build 0.
+- ON c4e8b757 (THE ONE HEAD'S TREE): `nice npx tsc --noEmit` exit 0. The list alone, niced (tests/sim/boss,
+  tests/sound/owed.test.ts, tests/sim/contract/enemy-hit-kind.test.ts,
+  tests/sim/contract/enemies-told-blows.test.ts, tests/sim/enemies/told-blows.test.ts,
+  tests/sim/contract/boss-open-ids.test.ts, tests/capture/players-ride.test.ts, tests/tools/skips.test.ts):
+  Test Files 1 failed | 309 passed | 5 skipped (315); Tests 7 failed | 5357 passed | 68 skipped | 10 todo
+  (5442); 1198.28 s; ended whole (LISTDONE, no ENOSPC). `nice npm run build`: exit 0, dist 1008 files.
+  `node tools/plan-values.mjs --check`: equal. `node tools/skips.mjs --check`: PASS, 139 of 139. `node
+  tools/picks.mjs --check`: red as a branch's: src/sim/boss/index.ts, 11 in the code and not in the file
+  (the 10 of J 97 and l.3742), 2 gone.
+- The whole `npm test` was NOT RUN (the lead's rule of Dec 6). A run of the list on 708e6499 was begun and
+  stopped by me (by PID) when the order of one head came: no figure of it is used.
+- THE STORED RIDES: the 7 failed tests are the 7 stored rides of J 97, accepted by the lead (bb3 (2)); their
+  35 failure lines are equal byte for byte to J 97's run, on 29f34c81 and on c4e8b757 (`cmp`, equal both
+  times); the other 14 stored rides pass. So NO STORED RIDE MOVES by O954, by O2097 or by the one line.
+- DISK: 4,769 MB free (`df -m /tmp`, read 12:53 PM).
+
+### PICKS (1 new)
+
+- src/sim/boss/index.ts l.3742, above. Taken by the lead (YES, 12:29 PM).
+
+### NOT DONE, AND WHOSE
+
+- The scene reads the key and flags the bodies: the scene builder's (the lead's sc43).
+- The contract's README ("written by no module yet") and the clause "in their own stagger" of types.ts: the
+  contract builder's (the lead's ct25).
+- warlord-la8.ts l.509, J2's guarded call of the field: no test on the option `field: true` (J2's file).
+- O1512's rest, a stored ride on the join: no ride stored by me; the rides are recorded by the capture
+  builder in the rules round.
+
+### MY NEXT ROW, MY PICK: O2005 (the six rides of rule 9 of kit/addenda/007-a-ring-and-the-solids.md, l.30:
+rule 1 alone and rules 1 and 2, the giant killed or not, the seconds shut in). A measure, no line of the
+rules; no stored ride. Of my four open rows of OWED rev 215 (O954, O2097, O1512, O2005) it is the one left
+that is mine to do.
+
 ## J 98: O2097, THE BOSS'S FIXTURE BESIDE THE FIELD (THE READ, F2, F4, F5): A'S THREE THINGS, ALL THREE; NO STORED RIDE MOVES; ONE TEST OF J2'S RED BY F4, NAMED, NOT TOUCHED
 
 WRITTEN 11:59 AM, Dec 9, 2026 MT (the clock read). THE HEAD: agent/boss-39, this commit (the report alone)
