@@ -11,6 +11,14 @@
 // order than the roster, at a view of 1 by name, from its first tick until both roles have arrived, and
 // holds which arrived first.
 // Every number of the game is read from the data. The cure is the director's owner's (enemies_builder).
+// THE DIFFERENCE IS CARRIED AS EXPECTED FAILS (the lead's rule R47 of 3:41 PM MT, Dec 9, 2026: "a land head
+// rides a round only green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan
+// lines; whose cure it is): what it holds"; "the owner of the cure takes mark and row out in the sha of the
+// cure"). The cells written in another order than the roster (`parted`, worked out from the data, no level
+// typed) are where the two orders part: on them both clauses are expected fails, asserting what the plan
+// asks; on every other cell the first clause is a plain test. Each has its row in tests/tools/skips.list.ts.
+// TO FLIP ONE: write `it.each` for `it.fails.each`, take "EXPECTED FAIL D3 (...): " off its name and its row
+// out of the list; once the cure makes a clause pass, vitest reds its expected fail until that is done.
 import { describe, expect, it, vi } from 'vitest';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { LevelId } from '../../../src/sim/index';
@@ -79,23 +87,32 @@ describe(`Land 3: the lessons of a level come in the order of its first-meeting 
     expect(land.some((c) => lessonsOf(c.level, c.roles).length > 1)).toBe(true);
   });
 
-  it.each(land.map((c) => [c.level, c.roles.join(', '), c] as const))("level %i (\"%s\"): the director's lessons are the cell's, in the cell's order", (_level, _said, cell) => {
-    const row = data.level(`${LAND}.${cell.level}` as LevelId);
-    expect(lessonRoles(data, row)).toEqual(lessonsOf(cell.level, cell.roles));
-  });
-
   // The cells whose order is not the roster's own: there the two orders part, and the ride shows which the level takes.
   const parted = land.filter((c) => {
     const asked = lessonsOf(c.level, c.roles);
     const roster = newRoles(data, data.level(`${LAND}.${c.level}` as LevelId)).filter((role) => asked.includes(role));
     return asked.length > 1 && asked.some((role, i) => roster[i] !== role);
   });
+  const rowsOf = (list: typeof land) => list.map((c) => [c.level, c.roles.join(', '), c] as const);
+  /** The first clause on a cell: the director's own word of the lessons is the cell's, in the cell's order. */
+  const lessonsHeld = (cell: (typeof land)[number]): void => {
+    const row = data.level(`${LAND}.${cell.level}` as LevelId);
+    expect(lessonRoles(data, row)).toEqual(lessonsOf(cell.level, cell.roles));
+  };
+
+  it.each(rowsOf(land.filter((c) => !parted.includes(c))))("level %i (\"%s\"): the director's lessons are the cell's, in the cell's order", (_level, _said, cell) => {
+    lessonsHeld(cell);
+  });
+
+  it.fails.each(rowsOf(parted))("EXPECTED FAIL D3 (game-plan/ENEMIES-behaviours.md l.703, l.709, l.646; the cure is enemies_builder's, the director): level %i (\"%s\"): the director's lessons are the cell's, in the cell's order", (_level, _said, cell) => {
+    lessonsHeld(cell);
+  });
 
   it('a cell of the land at least is written in another order than the roster (else the ride below holds nothing)', () => {
     expect(parted.length).toBeGreaterThan(0);
   });
 
-  it.each(parted.map((c) => [c.level, c.roles.join(', '), c] as const))('level %i ("%s") in the real loop: the first role of the cell arrives before the second', (_level, _said, cell) => {
+  it.fails.each(rowsOf(parted))("EXPECTED FAIL D3 (game-plan/ENEMIES-behaviours.md l.703, l.709, l.646; the cure is enemies_builder's, the director): level %i (\"%s\") in the real loop: the first role of the cell arrives before the second", (_level, _said, cell) => {
     const [first, second] = lessonsOf(cell.level, cell.roles) as [string, string];
     const id = `${LAND}.${cell.level}` as LevelId;
     const row = data.level(id);

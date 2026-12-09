@@ -4,6 +4,38 @@ The team of Land 3 is the agent /root/boss_roles_builder (woken as such by the l
 Dec 9, 2026). Its line: agent/land-3. Newest on top. A figure is MEASURED where a named command or test
 gave it, STATED where a probe of mine gave it (no probe is committed), UNKNOWN where nothing did.
 
+## LAND-3 r3: the differences carried as expected fails, a green head for a round (3:48 PM MT, Dec 9, 2026)
+
+By the lead's mail ld3d of 3:42 PM (rule R47 for every land, ruled 3:41 PM: "a land head rides a round only
+green"), which changes his YES of 2:55 PM under r2 below. One sha over r2's
+735ff4f891c9f36db3768198b47c73c661f24b02; main is not merged anew.
+
+### What moved
+
+- tests/lands/la3/giant-leech-bile.test.ts: the two clauses of D1 are `it.fails`, named "EXPECTED FAIL D1 (game-plan/boss-cards/LA3-blighted-mire.md l.200, ENEMIES-bosses.md l.612; the cure is enemies_builder's): ..." and "EXPECTED FAIL D1 (game-plan/boss-cards/LA3-blighted-mire.md l.200, ENEMIES-behaviours.md l.548 to l.557; the cure is enemies_builder's): ...", in the form Land 2 wrote (its tests/lands/la2/level.ts at 3587cc70, owedName, read by gh api raw, no fetch). What each holds did not move; "the ride is the case" stays a plain test, so the expected fails fail for their own reason: the giant fights alone and completes his cut.
+- tests/lands/la3/first-meetings.test.ts: the two clauses of D3 are `it.fails.each` over the cells written in another order than the roster (`parted`, worked out from the data: today level 4 alone; no level is typed), named "EXPECTED FAIL D3 (game-plan/ENEMIES-behaviours.md l.703, l.709, l.646; the cure is enemies_builder's, the director): level %i ...". The first clause on every other cell of the land is a plain test as before (5 of them, green).
+- tests/tools/skips.list.ts (lent by the rule: "each place has its row in tests/tools/skips.list.ts in the same sha"): 4 rows, as `node tools/skips.mjs --rows` prints the places; owner enemies_builder (the owner of the cure); lifts: the cure by its file and plan lines, the difference of this report, and the keeper's row of it. A note of the adding stands in the file's head as the others do.
+- How a cure flips one is written in the head of each test file: `it` for `it.fails` (`it.each` for `it.fails.each`), the words "EXPECTED FAIL Dn (...): " off the name, the row out of the list; vitest reds an expected fail that passes until that is done.
+
+### MEASURED (each alone, `pgrep` 0 before each; the tree is the one committed, this entry apart)
+
+- `node tools/skips.mjs --check`: exit 0. "tests/ holds 142 places ... in 90 files of 2571 read: 12 skip, 60 skipIf, 32 runIf, 18 todo, 20 fails"; "the kept list ... holds 142 rows"; "PASS: the kept list holds every one, and every row of it stands in the code". Before this rev: 138 places, 138 rows, 16 fails.
+- `GIT_NO_LAZY_FETCH=1 npx vitest run tests/lands/la3 tests/tools/skips.test.ts`, 3:45:33 to 3:46:30 PM, exit 0: 4 files passed, 30 tests: 26 passed, 4 expected fail, 0 failed, 0 skipped, 54.51 s. Of them my folder: 3 files, 16 tests, 12 passed and the 4 expected fails; the tool's own test: 14 passed.
+- `npx tsc --noEmit -p .`, 3:46:37 to 3:46:55 PM: exit 0, 0 lines.
+- `npm run build`, 3:46:55 to 3:47:40 PM: exit 0, "dist/ holds 1008 files, 156940522 bytes", paths not relative 0, outside addresses that could be loaded 0 (my clone holds the json of assets-src and not its paintings, as r2 says).
+- NOT RUN: the whole `npm test` (T51); no ride anew (no src moved; the tables of r1 and r2 stand).
+- Free disk: 6640 MB at 3:48 PM.
+
+### Picks of this rev
+
+1. The D3 clauses are expected fails only on the cells where the plan's order and the roster's part, found from the data; the other cells keep a plain test. Reason: a plain test that is green today must stay a guard, and no level number is typed.
+2. `lifts` of the four rows names the cure and "the keeper's row of it" with no number. Reason: the rows went to the keeper at r1 and the newest pushed list (OWED rev 219, 874784f8) was written before them; I type no number I have not read. UNKNOWN: the rows' numbers.
+
+### Answered by the lead (3:42 PM)
+
+- Q1 (the Mud Lurker on one minute of the land): the pick stands, the plan as written, no test, the row with the keeper; Land 5 found the same of the Ice Burrower; the lead carries it to Brandon once, with the first played levels of the lands.
+- The json of assets-src taken back: fine.
+
 ## LAND-3 r2: the differences, their failing tests, and the parts' lines (3:34 PM MT, Dec 9, 2026)
 
 The tree measured: b0fc5c7879071df2184156dfe0aaf15c51358018 (r1's 805406d5 and the commit of the land's find)
