@@ -1,3 +1,34 @@
+## The Sunderlance burst (O2198): the cure HELD LOCAL, NOT PUSHED: it moves three stored rides (written 01:25:38 Dec 9, Mountain, clock read)
+
+Commit: e736938f2580e18395c93ef2b9f570f6a08735ee, ONE commit over 77f365dd81a28f263747a57904953fa7d967c69b (main 988badfcc1f3260a6bc346f61221a67cef699955 under it). NOT PUSHED by the lead's order of 12:38 AM, point (4).
+Files: src/sim/weapons/knight_lance.ts (four lines, l.125 to l.131: r.pos.y to endY in the beat, the flash, strikeProps and the hit with its from; no other line), tests/sim/weapons/sunderlance_burst.test.ts (new, 25 tests, its own limit by name, the bed at view 1 by name).
+src/data/MANIFEST.json: NOT MOVED.
+
+THE STORED RIDES (MEASURED, each run alone, tree clean before and after):
+- On the cure e736938f, node tools/replay.mjs, all 21: exit 1, 00:44:27 to 01:00:53: 18 of 21 equal. The three that MOVE:
+  - replays/la1-1-all-seed-0.json: checkpoint 77 of 124, step 22846 (world tick 22261), recorded de60417bb1531299, played 3f2a21965334a40e; no end reached (recorded: clear at tick 38395).
+  - replays/la1-1-none-seed-0.json: checkpoint 89 of 119, step 32356 (world tick 31851), recorded 220befdcd57c4e98, played b0aa6df9394f62ba; no end reached (recorded: clear at tick 41417).
+  - replays/la1-5-all-seed-0.json: checkpoint 76 of 137, step 22576 (world tick 21970), recorded f172647c2aa9acfd, played 26e14a0ec055228e; no end reached (recorded: clear at tick 40823).
+  - All 15 of judged/ and replays la1-1-death, la1-1-death-revive, la7-5-all-seed-0: equal.
+- On the base (the same tree with knight_lance.ts of 77f365dd laid over, put back after), the same three by name: exit 0, 01:21:59 to 01:24:54: 3 of 3 equal at every checkpoint and at the end. So the three are moved BY THE CURE and by nothing else.
+- STATED: the three were last recorded in the commit "capture: T60, the 21 stored rides made anew" (git log by name). UNKNOWN: on which tick each ride first holds the evolved Lance (not read; the first unequal checkpoint is past the middle of each ride, as a weapon evolved late would give).
+
+RED FIRST (MEASURED): the new file on the src of 77f365dd: 16 failed, 9 passed of 25 (the four ways off the level, four tests each, red; the two level ways and the premise green), seen at about 00:40:27 and again with the final test at 00:41:22. With the cure: 25 of 25.
+TEETH (MEASURED, ended 00:41:58): each cured line put back alone (the beat, the flash, the props, the hit, the hit's from): 4 red each; a burst every tick 24 red; the burst never laid anew 24; burst share 1: 6; the burst not an area hit 6; radius halved 18.
+THE TESTS, per way (six: level both ways, along the height both ways, aslant at 1/12 and 7/12 of a turn): the picture's circle at the lane's end with the row's radius; the beat burst at the end; a body beside the end takes share times the couched damage as an area hit from the end, one a hair outside nothing, one beside the knight nothing; a prop beside the end is given to the field on the burst's tick.
+
+MEASURED on e736938f, alone (00:42:38 to 01:21:35):
+- the two files (sunderlance_burst, knight_lance.test) at 0.75: 46 of 46, exit 0; with the ONE line 1.00 laid at l.2758 and put back: 46 of 46, exit 0.
+- tsc exit 0; plan-values exit 0; npm run build exit 0.
+- 23 files that name knight_lance (the 11 outside my folder and 12 of my folder, a slip of my glob): 863 of 863, exit 0.
+- npx vitest run tests/sim/weapons: 124 files, 3,574 passed, 1 skipped, exit 0 (01:00:53 to 01:21:35).
+
+POINT (5), by reading alone (STATED): the scene paints the burst from the circle shape's own x, y (src/world/effects/weapons.ts lanceOf, src/world/effects/starters.ts sunderBurst), so the picture follows the place of the flash with no line of the scene to change.
+
+NOT RUN: the whole npm test; the folder at 1.00; npm run bots; the play proof; the page. No ride recorded anew, none stored.
+NOT SETTLED BY THE PLAN, untouched, no test: the burst's radius is scaled by Area in the code (BALANCE-weapons.md l.221 names lane length and width only); no Smite on the burst (a PICK already listed).
+NOT DONE: the Lance sweep (tests alone) goes on after this; O1060 held; O158 waits.
+
 ## TESTS ALONE: FOUR CLAUSES OF THE GREATSWORD, THE STARTER, THAT NO TEST OF THE FOLDER HELD (my pick, by the lead's mail of 10:46 PM MT, Dec 8, 2026: "your pick among your rows that wait on nothing")
 
 Written at 00:05:51 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED.
