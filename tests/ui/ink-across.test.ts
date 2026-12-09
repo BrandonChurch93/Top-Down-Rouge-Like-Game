@@ -38,15 +38,26 @@ const letters = Object.keys(sides).filter((c) => /^[A-Z]$/.test(c));
 const slim = letters.reduce((a, b) => (sides[b]![0] < sides[a]![0] ? b : a));
 const wide = letters.reduce((a, b) => (sides[b]![1] > sides[a]![1] ? b : a));
 const WORD = `${slim}${wide}${slim}${wide}`;
+/** A made word whose last letter's ink hangs past its advance, further than its first letter's margin: the letter of the table that hangs most, after the slim one. */
+const every = Object.keys(sides);
+const hung = every.reduce((a, b) => (sides[b]![1] < sides[a]![1] ? b : a));
+const HUNG = `${slim}${hung}${hung}`;
 
 const word = (sizePx: number, tracking: number, more: Partial<Text> = {}): Text => ({
   kind: 'text', rect: BOX, text: WORD, color: PAINT, sizePx, weight: WEIGHT, align: 'center', valign: 'middle', lines: 1, lineHeight: LINE, alpha: 1, unit: 1, caps: true, tracking, ...more,
 });
-/** The canvas of a made word: as wide as `advance` px of its size a letter, with the spacing after every letter. */
+/**
+ * The canvas of a made word: its letters `ADVANCE` of its size each, the spacing after every letter (`advance`: with
+ * none after the last). The canvas tells the GREATER of that and the width of the word's ink (`letters`, the spacing
+ * after the last letter counted: PixiJS `CanvasTextMetrics._measureText`; MEASURED Dec 8, 2026 in the build's browser,
+ * "Off" of the heaviest weight at 64 px: advance 95.6 px, ink 98.8 px).
+ */
 const ADVANCE = 0.6;
-const lettersOf = (item: Text): { letters: number; spacing: number } => {
+const lettersOf = (item: Text): { letters: number; spacing: number; advance: number } => {
   const spacing = (item.tracking ?? 0) * item.sizePx;
-  return { letters: [...item.text].length * (ADVANCE * item.sizePx + spacing), spacing };
+  const advance = [...item.text].length * (ADVANCE * item.sizePx + spacing) - spacing;
+  const of = wordInk(item.text, item.sizePx, item.weight);
+  return { letters: advance + (of === null ? 0 : Math.max(0, -(of.left + of.right))) + spacing, spacing, advance };
 };
 const boxOf = (item: Text): ReturnType<Paint['lineBox']> => {
   const line = item.sizePx * LINE;
@@ -54,12 +65,12 @@ const boxOf = (item: Text): ReturnType<Paint['lineBox']> => {
 };
 /** How far the middle of the word's ink stands right of the middle of its box, as the painter puts its canvas. */
 const off = (item: Text, byLine = false): number => {
-  const { letters: wide, spacing } = lettersOf(item);
+  const { letters: wide, spacing, advance } = lettersOf(item);
   const fit = Math.min(1, item.rect.width / wide);
   const at = paint.wordSpot(item, item.text, wide, spacing, boxOf(item), fit, true, byLine);
   const of = wordInk(item.text, item.sizePx, item.weight)!;
   // The ink: from the first letter's own start to the last letter's own end, the spacing after it no part of the word.
-  const [from, to] = [at.x + of.left * fit, at.x + (wide - spacing - of.right) * fit];
+  const [from, to] = [at.x + of.left * fit, at.x + (advance - of.right) * fit];
   return (from + to) / HALF - (item.rect.x + item.rect.width / HALF);
 };
 /** The same by the letters: how far the middle of the word's letters, the spacing after the last counted, stands right of the middle of its box. */
@@ -86,6 +97,18 @@ describe('across, a word the composer marks stands by its ink', () => {
     const faults: string[] = [];
     for (const size of SIZES) for (const tracking of SPACINGS) {
       const by = off(word(size, tracking));
+      if (Math.abs(by) > HALF_PX + HAIR_PX) faults.push(`${size} px, spacing ${tracking}: ${by.toFixed(2)} px off the middle`);
+    }
+    expect(faults).toEqual([]);
+  }, LIMIT_MS);
+
+  it('a word whose last letter\'s ink hangs past its advance, further than its first letter\'s margin: the canvas tells the width of its ink, and the middle of its ink still stands within half a pixel of the middle of its box', () => {
+    expect(sides[slim]![0] + sides[hung]![1]).toBeLessThan(0);
+    const faults: string[] = [];
+    for (const size of SIZES) for (const tracking of SPACINGS) {
+      const item = word(size, tracking, { text: HUNG });
+      expect(lettersOf(item).letters - lettersOf(item).spacing).toBeGreaterThan(lettersOf(item).advance);
+      const by = off(item);
       if (Math.abs(by) > HALF_PX + HAIR_PX) faults.push(`${size} px, spacing ${tracking}: ${by.toFixed(2)} px off the middle`);
     }
     expect(faults).toEqual([]);
