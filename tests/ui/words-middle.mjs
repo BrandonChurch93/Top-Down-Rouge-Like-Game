@@ -221,7 +221,8 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       // THE LINES OF A FRAME THE KIT NAMES A PLATE THAT HOLDS A PLATE OF THE KIT TOO (row O2142: the row of an achievement, its title and text over its bar; the row of
       // a key, its label over two buttons): such a row is a panel of several things and is laid as one; its lines taken together are not all it carries, and they
       // are set aside and counted as a word over a plate is. A row that carries lines and pictures alone (a name over its pips and price) is judged together.
-      const held = block && named(c) ? items.slice(j + 1, upto).filter((p) => p.kind !== 'text' && (p.alpha ?? 1) > 0 && kindOf(p) === 'plate' && holds(cr, p.rect.x + p.rect.width / HALF, p.rect.y + p.rect.height / HALF)) : [];
+      // Nor is a line of such a row judged across for itself: it stands in a column of the panel (the reward's name under its picture at the right of the row).
+      const held = lines > 1 && named(c) ? items.slice(j + 1, upto).filter((p) => p.kind !== 'text' && (p.alpha ?? 1) > 0 && kindOf(p) === 'plate' && holds(cr, p.rect.x + p.rect.width / HALF, p.rect.y + p.rect.height / HALF)) : [];
       const panel = stack.some((p) => kindOf(p) === 'plate') || held.length > 0;
       let [T, B] = airDown(ws, y0, y1);
       for (const { rect: p } of stack) {
