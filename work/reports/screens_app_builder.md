@@ -1,3 +1,59 @@
+## sa8 (2): WHAT A RESTART KEPT IS A PASSING NOTICE AS THE RESTARTED LEVEL OPENS. (Dec 9, 2026, 8:37 AM MT, clock read)
+
+src/data/MANIFEST.json: NOT MOVED. Over the road's record a1b384538604afa89f9f8ae6285025d574e22bcd (handed in 6:49 AM); main 988badfc under it as before (60945f8e); no merge of main laid.
+- ae425346ca07023e4569331f2662fb887733bd8c: RED, tests/app/kept-notice.test.ts alone.
+- 5c2001832b3af3dbee73ac5e568c4f24fde4bb45: GREEN (six files of src, one expectation of tests/app/flow.test.ts).
+- the top, this report.
+
+### 1. YOUR ORDER AND WHAT STANDS
+YOUR ORDER (12:53 AM, sa8 (2)): "Kept {amount} gold from the last run." (run.pause.restart_kept) "is a passing notice at the place of the Found banner as the restarted level opens at 0:00; where the level also has a Found banner the kept line goes first (LR367)". THE PLAN, READ: game-plan/SCREENS-run.md l.1100; rule PN l.89 ("It stays `found_weapon_banner_s` (4.0 s) and fades over 0.4 s ... It never takes focus and never stops the clock. Two that arise together are shown in the order they arose"); game-plan/GAME-PLAN-exact-rules.md l.114 ("show retained amount briefly").
+WHAT STANDS:
+- src/ui/kept-notice.ts (new, mine): `keptMoment` (the notice stands over the plain HUD of a ride a Restart began, from the level's start for the stay and through the fade, by the world's ticks) and `bindKept`. NO NEW FORM: the screen is `found_banner` with its carried file, the Found banner's own plate at its own place; the kept line lies where the banner's words stand. The stay and the fade are the data's two settings the Found banner reads; no number typed.
+- src/ui/run-moments.ts: two facts of the app, `RunFacts.restartKept` and `RunFacts.foundFrom`.
+- src/ui/flow.ts: the kept line is asked before the Found banner. src/ui/bound.ts: the notice's binder is chosen while the notice stands (a screen has one binder by its file; the notice has no file of its own).
+- src/app/core.ts, `afterEnd(route, banked)`: after `begin` of the restarted ride, `ui.restartKept` is the rules' own `runEnded { bankedGold }` of the ride the Restart ended, and `ui.foundFrom` the tick the notice is gone. The app works out no gold.
+- src/ui/binders/found_banner.ts, THE THIRD SCREENS HELPER'S FILE, BY HIS YES of 3:47 AM, quoted: "YES, YOUR EDIT BY MY YES, in your sha, quote this line in your hand-in. SCOPE: src/ui/binders/found_banner.ts, the two lines you name and the import they need: (1) `momentOf` reads the tick as `state.clock.tick - (foundFrom ?? 0)`, null while it is below 0, else as today (`< endsAt()`); (2) `bind` takes `ui` from its context and asks `shareAt` with the same tick. Where the fact is absent both read what they read today; `endsAt`, `shareAt` itself, MOMENT and the words of the file stand; no number and no English typed." That and no more is in the sha. No test of his turned (section 3).
+
+### 2. PICKS, each the reading easiest to undo
+- PICK 1 (SCREENS-run.md l.1100 says the place and the words and draws no picture of the notice): the weapon's picture of the banner is not shown and the words stand in the middle of the plate, on the lines the file gives them. Undo: the two lines of the box and the align in `bindKept`.
+- PICK 2 (rule PN l.89 names a stay and a fade out, no fade in): the notice stands whole from the first tick.
+- PICK 3 (l.1100 names no exception): the notice stands also where the Restart kept nothing, and says "Kept 0 gold from the last run." Undo: one condition in `keptMoment`.
+- PICK 4: the notice stands over the ride's lesson at the start, as the Found banner does today (src/ui/flow.ts asks both before the lesson); the lesson stands when the notice is gone.
+- SAID PLAINLY: a Found banner after a Restart now begins when the kept line is gone, and stands its whole stay and fade from there (LR367, "the kept line goes first"); before this sha it stood from 0:00.
+
+### 3. RED FIRST, THEN GREEN, MEASURED
+- RED, ae425346, `npx vitest run tests/app/kept-notice.test.ts` with no file of src changed: 6 failed, 1 passed (the one that passes: "a ride begun from the Title holds no such notice"); tsc 0. SAID PLAINLY: the red was first committed as 5f6744a3 and not pushed; its test "it stops no clock and takes no focus" read the world's tick before the Pause stood and so asked one tick too few; I corrected that expectation and amended the commit before any push (the sha was never on the remote). The count of the red is the same before and after the correction.
+- GREEN, 5c200183: the same file, 7 passed.
+- ONE EXPECTATION OF MINE TURNED, in the green sha: tests/app/flow.test.ts, "Restart asks, and on its confirm ...": the restarted ride stood on the HUD or the lesson; it stands under the notice now (`KEPT_SCREEN`).
+- THE THIRD SCREENS HELPER'S TESTS AND THE NEIGHBOURS, `nice -n 15 npx vitest run tests/ui/binders tests/app/kept-notice.test.ts tests/app/loan.test.ts tests/app/flow.test.ts tests/app/kept-prompt.test.ts tests/app/restart-begins.test.ts tests/app/teach-flow.test.ts tests/no-clock.test.ts tests/ui/hand-switch.test.ts`: 116 files, 115 passed, 1 failed (the expectation of flow named above, before I turned it); 941 passed, 1 failed, 5 expected fail, 1 skipped. After the turn: flow and kept-notice, 2 files, 32 passed. No file of tests/ui/binders turned.
+- THE CHAIN on 5c200183 (the tree clean; alone on my machine; I wrote drafts in /tmp and read single files), 6:58:55 AM to 8:36:55 AM:
+  - 6:59:07 AM `npx tsc --noEmit` exit 0.
+  - 6:59:25 AM `nice -n 15 npm run build` exit 0; the identity of dist 5ed911edc18776b7527db2b26b19e4ae0a3bcbe41599eb1aee361f39ba0f2801.
+  - 6:59:27 AM `npm run hostcheck -- --no-build` exit 0, PASS.
+  - 6:59:35 AM `npx vitest run tests/doorways` exit 0 in 8 s: 23 files passed; 165 tests passed, 3 expected fail.
+  - 7:58:53 AM the quick list exit 0 in 3,558 s: 711 files passed, 1 skipped; 7,102 tests passed, 5 expected fail, 44 skipped, 5 todo.
+  - 8:36:54 AM THE WHOLE PAGE CHECK, `nice -n 15 node tests/app/page-check.mjs`, exit 0 in 2,281 s: 822 PASS, 0 FAIL, "page-check: all passed".
+- FREE SPACE: 551 MB at the end of the chain (703 MB at its start); the whole page check built its play copy (out/work/dist-review, 151 MB), which I cleared after it: 702 MB now.
+- THE TRAILER CHECK before the push: 0 lines with an empty field.
+
+### 4. SEEN: THE STILLS (on my machine, in no commit; the page's true door `window.showcase.gamePng()`, the build of 5c200183, capture mode)
+The road in the page: RIDE, 900 steps, Pause, Restart, its confirm. In each of the four windows the still at the restarted ride's tick 0 (screen `found_banner`, the line "Kept 0 gold from the last run." on the banner's plate under the slots) and the still after the notice is gone (tick 264, screen `hud`). The two stills of each window differ (sha256 below); no page fault in any window. The ride of the stills banked 0 gold: a still with a figure above 0 was NOT taken (the Node test reads the figure of a ride with gold).
+- ipad--kept--after.png 95798312753e1dcf52f92f6de121befe7e87798d24f79742f66fadd83e6612c6
+- ipad--kept--stands.png f558007b7d3173bb72553ac8eed31d66c089bf452fd30c4c2f5e4fa4d24be330
+- phoneSideways--kept--after.png 6ac52753e89a5b35fa7a2d8a9aacc3b280eaea185e30b448e853cffdaee8820e
+- phoneSideways--kept--stands.png 5797eb7bec258bb62ec28488433bb8159032d91611a85ed31230dc6c468b1f1f
+- phoneUpright--kept--after.png 0b98a6fb035c79240bdabf274a1aaecb2831c8c9b2613c34c304a5f0488ef833
+- phoneUpright--kept--stands.png 1c4822c30a24074226f8f81b2551cbe568f584133c0ca175ed9645f1b7f3fc66
+- wide--kept--after.png f8dec2ae174d1e0249d9db7ca9e96b4ffb2ed2989a42b2d3f5e7bf71f990be54
+- wide--kept--stands.png bba6050a88f266bc10ed769c1069697bdeb5b7fa472f8ee9b74c1291601c64d3
+
+### 5. NOT RUN, UNKNOWN, OPEN
+- NOT RUN: the whole `npm test`; the four browser roads of other owners named in the road's record; tests/app/pointer-ride-check.mjs.
+- UNKNOWN: how the line reads in a language other than English (the words are the data's one line; the fit is measured with the figure of every count of digits up to the most a wallet keeps, in every carried file of the banner).
+- OPEN, named again: O2091 not ruled; the three offers (TakesFlashing, TakesGuideArrows, NamesCued) and the STALLS line with you; O2183 and O2184 with no cure ordered; `begin` sets `relay = null` (NOT PROVEN, for the keeper); O2258 (the cost of O2207), last in my list; O2251.
+- ASKED OF YOU, it holds no work: O2285 (the mapper's rev 209, laid by your line of 6:47 AM, "the page's word of rest waits for the four buttons too"): which word of the page and which four buttons is in no mail I hold; UNKNOWN to the mapper too. I build nothing of it before your line.
+- NEXT, in your order: (4) no stall pressed under a standing Pause, O2202, then (3) small, then O2258 (one line to you first), O2251.
+
 ## THE ROAD TO DEFEAT IS A REAL DEATH: TESTS ALONE, BEFORE END THE RUN GOES TO MAIN. (Dec 9, 2026, 6:49 AM MT, clock read)
 
 src/data/MANIFEST.json: NOT MOVED. NO FILE OF src IN MY COMMIT. OVER O2207's record 157d1b91c194311f8c03da144465f820a991fcaa, with TWO SHAS OF OTHERS LAID UNDER IT FIRST, each by a plain merge, no rebase, as you ordered:
