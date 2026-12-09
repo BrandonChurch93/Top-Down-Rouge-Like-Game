@@ -3,7 +3,7 @@
 // cards rise, never in one step; under Reduce Motion your pick, named in the mail").
 //
 // HOW. The binder lays a mark of no paint at the peak (`CHEST_SHOW_DEPTHS.from`) whose box is the chest's box
-// of the parts before, the landing's; the composer tells its place as it tells the chest's; the look's drawer
+// on the part before it (the lock's: the open piece at the landing's width on the one foot line); the composer tells its place as it tells the chest's; the look's drawer
 // (src/ui/chest-show-look.ts, shares in, moves out) moves the chest's own depth from that place to the piece
 // as it stands in the file's box, over the peak's first share (`LOOK.peak.draw`), and lays the mouth's light
 // and the pillar on the chest as it is drawn on that step.
@@ -35,7 +35,8 @@ const SEED = 1;
 const SCREEN = 'chest';
 const PEAK: ShowPart = 'peak';
 const BEFORE_PEAK: readonly ShowPart[] = ['lands', 'lid', 'rise', 'lock'];
-const LANDS: ShowPart = 'lands';
+/** The part before the peak: its chest is the open piece at the landing's size. */
+const LOCK: ShowPart = 'lock';
 /** Less than this of a unit is the arithmetic's own. */
 const NEAR = 1e-3;
 /** A made-up length of a moment in steps and a made-up window: the test's own, not the game's. */
@@ -82,7 +83,7 @@ describe('the binder lays the landing\'s box at a peak the show counts, for the 
   let sim: Sim;
   beforeAll(async () => { await widths(); sim = opened(); }, G2_READS_FILES_MS);
 
-  it('in every window at the three Text sizes, for every count: a peak whose chest is drawn holds one mark of no paint with the box the chest has on the landing; a still, a peak with no chest and every part before the peak hold none', () => {
+  it('in every window at the three Text sizes, for every count: a peak whose chest is drawn holds one mark of no paint with the box the chest has on the part before it; a still, a peak with no chest and every part before the peak hold none', () => {
     const all = carried(SCREEN);
     const told: string[] = [];
     let [laid, none] = [0, 0];
@@ -100,7 +101,7 @@ describe('the binder lays the landing\'s box at a peak the show counts, for the 
         };
         for (const part of BEFORE_PEAK) if (marks(page(part, counted(part, n))).length > 0) told.push(`${at}: the part ${part} holds the mark`);
         if (marks(page(PEAK, freshRunUi())).length > 0) told.push(`${at}: a still of the peak holds the mark`);
-        const landing = chestOf1(page(LANDS, counted(LANDS, n)));
+        const landing = chestOf1(page(LOCK, counted(LOCK, n)));
         for (const steady of [false, true]) {
           const peak = page(PEAK, counted(PEAK, n, { steady }));
           const chest = chestOf1(peak);
@@ -114,8 +115,8 @@ describe('the binder lays the landing\'s box at a peak the show counts, for the 
           if (from.length !== FIRST) { told.push(`${at}: ${from.length} marks`); continue; }
           const mark = from[0]!;
           if (Object.keys(mark).some((key) => !['name', 'depth', 'box'].includes(key))) told.push(`${at}: the mark holds ${Object.keys(mark).join(', ')}`);
-          if (landing === null || landing.box === undefined) { told.push(`${at}: the landing holds no chest`); continue; }
-          if (mark.box === undefined || mark.box.some((v, i) => Math.abs(v - landing.box![i]!) > NEAR)) told.push(`${at}: the mark's box ${JSON.stringify(mark.box)} is not the landing's ${JSON.stringify(landing.box)}`);
+          if (landing === null || landing.box === undefined) { told.push(`${at}: the part before the peak holds no chest`); continue; }
+          if (mark.box === undefined || mark.box.some((v, i) => Math.abs(v - landing.box![i]!) > NEAR)) told.push(`${at}: the mark's box ${JSON.stringify(mark.box)} is not the box of the part before, ${JSON.stringify(landing.box)}`);
         }
       }
     }

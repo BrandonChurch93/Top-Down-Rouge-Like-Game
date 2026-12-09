@@ -97,7 +97,8 @@ export function chestShowPlaces(depths: readonly { name: string; rect: Rect }[],
     if (Number.isInteger(place) && place >= 0) items.push({ place, rect: d.rect });
   }
   items.sort((a, b) => a.place - b.place);
-  return { chest: of(CHEST_SHOW_DEPTHS.chest), items, coin: of(CHEST_SHOW_DEPTHS.coin), window };
+  const from = of(CHEST_SHOW_DEPTHS.from);
+  return { chest: of(CHEST_SHOW_DEPTHS.chest), ...(from === null ? {} : { from }), items, coin: of(CHEST_SHOW_DEPTHS.coin), window };
 }
 
 /**
@@ -290,10 +291,31 @@ export function chestShowLook(at: ChestShowShares, places: ChestShowPlaces): Che
     if (part === 'peak') peakLight(look, at, places, s, flash(LOOK.peak.beat), since !== null, moving, null, pillar);
     return look;
   }
-  const foot = { x: chest.x + chest.width / 2, y: chest.y + chest.height };
-  const mouth: Mouth = { x: chest.x + chest.width * LOOK.mouth.x, y: chest.y + chest.height * LOOK.mouth.y, half: chest.width * LOOK.mouth.half, deep: chest.height * LOOK.mouth.deep };
-  const unit = chest.width;
   const CHEST = CHEST_SHOW_DEPTHS.chest;
+  // THE PEAK'S CHEST IS DRAWN IN (the lead's ruling of Dec 9, 2026, 10:08 AM MT: at the peak the chest stands by
+  // its file's own box, and "The change from the landing size to the files box is a drawn move within the cards
+  // rise, never in one step"). The piece stands whole and centred in the peak's box, of the shape it had before
+  // (`from`, the landing's box: the painter lays a piece as large as its box holds); over the peak's first share
+  // it is drawn from where it stood to there, about the middle of its foot, of one shape all the way.
+  // PICK (the show draws no rise of the cards on the peak: they stand with its file on its first step): the
+  // move takes the peak's first share, `LOOK.peak.draw`.
+  // PICK (the ruling: "under Reduce Motion your pick"): nothing is drawn moving; it stands in its box at once.
+  const stood = ((): Rect => {
+    const from = part === 'peak' ? places.from ?? null : null;
+    if (from === null || !(from.width > 0 && from.height > 0)) return chest;
+    const fit = Math.min(chest.width / from.width, chest.height / from.height);
+    const rest: Rect = { x: chest.x + (chest.width - from.width * fit) / 2, y: chest.y + (chest.height - from.height * fit) / 2, width: from.width * fit, height: from.height * fit };
+    const e = moving ? smooth(s / LOOK.peak.draw) : 1;
+    if (!(e < 1)) return rest;
+    const grown = lerp(1 / fit, 1, e);
+    const about = { x: rest.x + rest.width / 2, y: rest.y + rest.height };
+    const [dx, dy] = [(from.x + from.width / 2 - about.x) * (1 - e), (from.y + from.height - about.y) * (1 - e)];
+    moves.push({ depth: CHEST, about, sx: grown, sy: grown, dx, dy, alpha: 1 });
+    return { x: about.x + dx - (rest.width * grown) / 2, y: about.y + dy - rest.height * grown, width: rest.width * grown, height: rest.height * grown };
+  })();
+  const foot = { x: stood.x + stood.width / 2, y: stood.y + stood.height };
+  const mouth: Mouth = { x: stood.x + stood.width * LOOK.mouth.x, y: stood.y + stood.height * LOOK.mouth.y, half: stood.width * LOOK.mouth.half, deep: stood.height * LOOK.mouth.deep };
+  const unit = stood.width;
 
   if (part === 'lands') {
     // THE CHEST LANDS: it falls in from above, strikes, squashes and settles; the keyhole takes a small light before the lid.

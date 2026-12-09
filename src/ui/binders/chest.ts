@@ -1106,6 +1106,12 @@ function oneChest(elements: LayoutElement[], file: LayoutFile, sibling: ((moment
   // "Landing and opening keep the landing size. At the peak the chest stands by the files own box, and none
   // where the file holds none"): the box the file gives it is kept, whole.
   if (isPeak(file)) return own.el;
+  own.el.box = oneBox(own, file, sibling);
+  return own.el;
+}
+
+/** The box of a file's chest at its one size on its one foot line (`oneChest`): the landing's width and place across, the piece's own shape. */
+function oneBox(own: ChestStand, file: LayoutFile, sibling: ((moment: string) => LayoutFile | null) | undefined): number[] {
   const lists = sibling === undefined ? [] : CHEST_MOMENTS.map((moment) => sibling(moment)?.elements).filter((list): list is LayoutElement[] => list !== undefined);
   const landing = chestOn(sibling?.(LANDING)?.elements ?? []);
   const span = boxOf((landing ?? own).el);
@@ -1116,8 +1122,22 @@ function oneChest(elements: LayoutElement[], file: LayoutFile, sibling: ((moment
     if (stand !== null) foot = Math.min(foot, footOn(list, stand.el, span, gap, file));
   }
   const high = span[W]! * (own.high / own.wide);
-  own.el.box = [span[X]!, foot - high, span[W]!, high];
-  return own.el;
+  return [span[X]!, foot - high, span[W]!, high];
+}
+
+/**
+ * WHERE THE PEAK'S CHEST IS DRAWN FROM (the lead's ruling of Dec 9, 2026, 10:08 AM MT: "The change from the
+ * landing size to the files box is a drawn move within the cards rise, never in one step"): on a peak the app
+ * counts, whose chest is drawn, a mark of no paint is laid straight under the chest with the box the chest had
+ * on the parts before (`oneBox`: the landing's width on the one foot line, the open piece's own shape). The
+ * composer tells its place (src/ui/compose.ts `Depth`) and the look's drawer moves the chest from it
+ * (src/ui/chest-show-look.ts, the peak). With no landing to hand (a test that binds by hand) none is laid.
+ */
+function layDrawnFrom(elements: LayoutElement[], stand: LayoutElement | null, { file, ui, sibling }: BindContext): void {
+  if (stand === null || stand.hidden === true || !elements.includes(stand) || showAt(ui) === null || !isPeak(file)) return;
+  const own = chestOn(file.elements);
+  if (own === null || sibling === undefined || chestOn(sibling(LANDING)?.elements ?? []) === null) return;
+  elements.splice(elements.indexOf(stand), 0, { name: CHEST_SHOW_DEPTHS.from, depth: CHEST_SHOW_DEPTHS.from, box: oneBox(own, file, sibling) });
 }
 
 /**
@@ -1425,6 +1445,7 @@ export const bind: Binder = (elements, ctx) => {
   const stand = lay(elements, ctx);
   // Said last, when everything over the chest stands.
   if (stand !== null) stand.hidden = goneThisShowing(elements, stand, ctx);
+  layDrawnFrom(elements, stand, ctx);
 };
 
 /** The file bound, all but whether its chest is drawn; the chest it holds, or null. */
