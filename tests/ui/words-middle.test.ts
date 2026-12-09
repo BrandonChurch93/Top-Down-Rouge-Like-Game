@@ -342,6 +342,18 @@ describe('the verdict of a word on its container, across', () => {
     expect(rows.map((r) => [r.judgedAcross, r.offAcross, r.across, r.place])).toEqual([[true, true, -by, 'face']]);
   }, LIMIT_MS);
 
+  it('the paint ends at a rule: a word whose ground the page reads on past a rule beside it (a line whose ends fade under the word\'s rows) is read from the rule, and left of the middle of the room the rule leaves by more than the rule of the words allows it is off, by as much', () => {
+    // The stats' plates of Defeat on the sideways phone at Text 150 (the lead's order of Dec 8, 2026, 9:26 PM MT): the label and the figure stand over one another right of a rule whose
+    // ends fade; the page read the ground of TIME on past the rule to the hourglass, and the word, 5.3 px left of the room's middle with the figure under it, was called right.
+    const RULE = { kind: 'rect', rect: { x: SEAL.x + SEAL.width + GAP, y: SEAL.y, width: SEAL.height / SEAL.width, height: SEAL.height }, fill: { color: 0, alpha: 1 }, alpha: 1 };
+    const room = (RULE.rect.x + RULE.rect.width + BOX.x + BOX.width) / 2;
+    const by = OFF * 3;
+    const rows = rowsOf([piece(PLATE, BOX), piece(PICTURE, SEAL), RULE, lettersAt('ABC', room - LETTERS / 2 - by, TOP, LINE, [SEAL.x + SEAL.width - 1, BOX.x + BOX.width - 1])]).rows;
+    expect(rows.map((r) => [r.judgedAcross, r.offAcross, r.place])).toEqual([[true, true, 'room']]);
+    expect(rows[0]!.across).toBeLessThan(-OFF);
+    expect(rows[0]!.across).toBeGreaterThanOrEqual(-by);
+  }, LIMIT_MS);
+
   it('a word with its own picture, beside a picture that is not its own, is right where the two stand as one in the middle of the room the other leaves', () => {
     // The room runs from the plate's flat end (src/ui/part-edges.json `flat_ends`, at the plate's height here) to the other picture.
     const end = BOX.x + ((edges[PLATE]!.flat_ends ?? [edges[PLATE]!.face![0]!])[0]! * BOX.height) / edges[PLATE]!.size[1]!;
