@@ -4246,6 +4246,14 @@ export class SceneModel {
       if (!e.targetable) it.flags |= FLAG.untargetable;
       if (e.carriesGold) it.flags |= FLAG.carriesGold;
       if (fight && fight.open && fight.enemyId === e.id) it.flags |= FLAG.open;
+      // THE SECOND BODIES OF A FIGHT THAT STAND OPEN (row O954; the lead's order sc43 of Dec 9, 2026, 12:29 PM MT;
+      // src/sim/contract/types.ts l.2156 to l.2165, BossFight.openIds: "The scene flags each body in it as it
+      // flags `enemyId` while `open` is true"; "a body may stand in it while `open` is false"): the same bit on
+      // each body the list names, whatever `open` says. The key is absent where none stands open.
+      // PICK (the order names the living flag; DeadBody.open is the word of a death in the stand open, read
+      // from the first body's said state, bodies.ts): the dead item of a second body says no bit, as before.
+      // To undo: the list read in bodies.ts where `m.open` is set.
+      if (fight && fight.openIds !== undefined && fight.openIds.includes(e.id)) it.flags |= FLAG.open;
       it.flags |= this.veteranBit(state, e.form);
       it.picture = this.pictureOf(e.tougher === true, e.id, fight);
       // WHERE A BOSS'S BODY IS (the lead's row of Dec 5, 2026, 6:57 PM MT, on the bodies' builder's ask: "a
