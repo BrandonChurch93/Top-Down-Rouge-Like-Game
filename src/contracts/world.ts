@@ -202,13 +202,22 @@ export interface WorldItem {
    * over the body (R12), `size` the body's radius, `value` the share of its health left (0 to 1), `id`,
    * `look` and `form` the body's, and of `flags` the body's `untargetable` alone. None is listed for a dead
    * body nor for an elite going off.
+   * On a status whose `look` is a row of status marks (the body's words of bleed, burn, chill, rot, shock
+   * in that order with one space between; src/scenes/level/status-row.ts, the lead's order of Dec 8, 2026,
+   * 8:57 AM MT): `x` is the body's, `y` the top the row's foot stands over (the top of its health mark as
+   * the picture lists it, else the one top of the body as it walks and stands), `size` the body's radius,
+   * `value` the stacks of Chill that stand (0 where the look holds no chill), `form` the body's form and of
+   * `flags` its `untargetable` alone; it is listed after every health mark and only where a painter answers
+   * the look, and none is listed while the Revive prompt is up (the rules' overlay of the kind `revive`; the
+   * lead's ruling of Dec 8, 2026, 10:53 AM MT).
    */
   readonly value: number;
   /** Bits of `WorldFlags`. */
   readonly flags: number;
   /**
    * The moment of a body (kind enemy), so that a painter can pick its key by the rules' ticks and keep no
-   * memory. Each is absent where the scene does not know it, and on every other kind but the rider (below).
+   * memory. Each is absent where the scene does not know it, and on every other kind but the rider (below)
+   * and, for `since` alone, the warning of a fight's neutral ground (the last paragraph here).
    * `speed`: how fast the rules move it, in L a second; 0 where it stands.
    * `since`: the tick it first came on screen (Enemy.onScreenTick); absent while it has not.
    * `hitAt`: the tick of its last hit that no guard halved; absent where it was never hit.
@@ -232,6 +241,15 @@ export interface WorldItem {
    * first; earlier by the gate's ticks the world has stood since it, as its light's ticks are (see `shape`),
    * so that `sink.now` less it is the sweep's age on the scene's clock. Told under every word of Flashing. On
    * every other kind it too is absent.
+   * On a warning whose `look` is the kind of a fight's neutral ground (src/sim/contract/types.ts,
+   * FightGround.kind, 'seam' the first; the mapper's row O1835), listed one a ground in the fight's order
+   * under every danger mark and only where a painter is named for that look by a line of its own: `id` is
+   * the ground's, `shape` the word of its geometry with the fields as on the kind shape (circle `x`, `y`,
+   * `size`; capsule `x`, `y` and `x2`, `y2` its two ends in the rules' order, `size` its radius, nought a
+   * line; ring `size` the outer radius and `size2` the inner; sector as the ring with `angle` its way and
+   * `arc` its half angle), `since`, `until`, `state` and `stateSince` the ground's own in ticks of the rules
+   * (absent where the ground says none), `value` its side (1 or -1 by the ends' order, 0 where none is
+   * told), of `flags` Reduce motion's bit alone, and no `form` and no `t`.
    */
   readonly speed?: number | undefined;
   readonly since?: number | undefined;
@@ -329,7 +347,9 @@ export interface WorldItem {
    * plays none. Each is absent where the rules do not write it, on a dead body but for the one word 'aloft'
    * (below) and on one going off, and
    * on every other kind but shape (below), which says its own phase and ticks by `state`, `stateSince`
-   * and `until`, status (R104, the last paragraph here), and the rider (kit/REQUESTS.md R75): `state` 'risen' while the safety of a rise runs
+   * and `until`, status (R104, the last paragraph here), the warning of a fight's neutral ground (the
+   * ground's own `state`, `stateSince` and `until` and never a `card`; the last paragraph at `since`),
+   * and the rider (kit/REQUESTS.md R75): `state` 'risen' while the safety of a rise runs
    * (rider.reviveSafetyUntil is not 0), with `until` that tick and `stateSince` the tick of the rise where
    * the scene saw it; `state` 'down' from the end of a run by death, with `stateSince` the tick of that
    * end and no `until`; no `state` at any other time, and never a `card`. Whether a tell is the card's
@@ -351,7 +371,10 @@ export interface WorldItem {
    * On a dead body (an item with `deadAt`; the scene's ask of Dec 5, 2026, 6:06 PM MT, the lead's row of
    * 6:00 PM MT): `state` 'aloft' where its owner said the body aloft (Enemy.pose 'air') at the last tick
    * the scene saw it alive, with no `stateSince`, `until` or `card`; a body that died on the ground says no
-   * state, as before. The word is the scene's own (src/scenes/level/bodies.ts, DEAD_ALOFT).
+   * state, as before. The word is the scene's own (src/scenes/level/bodies.ts, DEAD_ALOFT). A dead body's
+   * item says the bit `open` of `flags` where, at the last tick the scene saw it alive, its fight was open
+   * on it and its living item's `state` was the word `opening` (the fight's own body: a giant, a boss, a
+   * lord; a death in an open recovery or a wall stun says none); it says no word of `state` for it.
    */
   readonly state?: string | undefined;
   readonly stateSince?: number | undefined;
@@ -1246,7 +1269,9 @@ export interface WorldPainter {
    * draw at this share of their opacity ...; the mark itself is never dimmed"). The effects' painter sets
    * it on the listed looks; the scene reads it off the answer of `lookFor`. Absent: the look is not listed
    * and is drawn as it is. A stand-in (no painter) is never listed. It is never false: a look that is not
-   * listed says nothing.
+   * listed says nothing. On the painter of the Censer's look the word also says that outside a mark the
+   * scene shows its smoke up to censer_smoke_alpha_max_outside_mark (kit/addenda/049); every other listed
+   * ground look, and a Censer's painter that does not say it, up to weapon_ground_alpha_max.
    */
   readonly dimInMark?: true;
   /**

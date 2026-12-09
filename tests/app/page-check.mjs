@@ -1145,6 +1145,21 @@ try {
       return seen;
     }, count);
     const bytesOf = (urls) => urls.reduce((sum, url) => { const file = at('dist', decodeURIComponent(url.split('?')[0]).replace(/^\//, '')); return sum + (existsSync(file) ? readFileSync(file).length : 0); }, 0);
+    // THE PAGE'S OWN STAMPS (the lead's order of Dec 8, 2026, 3:31 AM MT: of the layouts of the top bars 24 were
+    // asked for before the Title stood on another machine, 2 on mine, on one tree): the line below tells
+    // "before" by how many of the kit's files the watcher had heard of when it heard of a bar's file, two kinds
+    // of request that reach it by two roads, and the page asked for both in one task. Laid under the page: the
+    // moment each script of the site began to be asked for, by the page's own clock (the browser's stamp of the
+    // file), and the moment of the first picture that BEGAN with the first screen laid: the look is asked for
+    // before any script of the page is read, so in every picture it is made before the page's own turn, and the
+    // picture it sees the screen laid in comes after the one that laid it was painted.
+    const STAMPS = '__partsStamps';
+    await context.addInitScript(`(() => {
+      const S = (window[${JSON.stringify(STAMPS)}] = { laidSeen: null, asks: [] });
+      new PerformanceObserver((list) => { for (const entry of list.getEntries()) S.asks.push({ name: entry.name, at: entry.startTime }); }).observe({ type: 'resource', buffered: true });
+      const look = (t) => { let first = false; try { first = window.game !== undefined && window.game.kitParts().first === true; } catch { first = false; } if (first) S.laidSeen = t; else requestAnimationFrame(look); };
+      requestAnimationFrame(look);
+    })()`);
     await page.goto(`${site.url}?mode=live&window=${name}`);
     // Until the first screen stands, what was asked for before each look is let through; what waits when the
     // look says it stands was asked for after it (the Title lacked nothing then) and stays held back.
@@ -1186,6 +1201,17 @@ try {
     const notMine = barFiles.filter((file) => !barFile(family, '').test(file));
     say(typeof family === 'string' && barFiles.length > 0 && notMine.length === 0,
       `parts: of the layouts of the top bars ${barFiles.length} were asked for before the Title stood (${bytesOf(barFiles.map((file) => `assets/${file}`))} bytes), each of the ${family} at the page's Text size; of another family or size: ${notMine.length}${notMine.length ? ` (${notMine.slice(0, 4).join(', ')} ...)` : ''}`);
+    // The same by the page's own stamps: no file of the top bars of another family or size began to be asked for
+    // before a picture began with the first screen laid (the Title's first picture was painted by then).
+    const allBars = readdirSync(at('dist', 'assets')).filter((file) => barFile(FAMILIES, '(_t\\d+)?').test(file));
+    const otherBars = allBars.filter((file) => !barFile(family, '').test(file));
+    await until(([files, key]) => files.every((file) => window[key].asks.some((a) => a.name.endsWith(`/${file}`))), WHOLE_MS, [otherBars, STAMPS]);
+    const stamps = await run((key) => window[key], STAMPS);
+    const askedAt = (file) => (stamps.asks ?? []).filter((a) => a.name.endsWith(`/${file}`)).map((a) => a.at).sort((a, b) => a - b)[0] ?? null;
+    const tooSoon = otherBars.filter((file) => askedAt(file) === null || !(askedAt(file) >= stamps.laidSeen));
+    const soonest = otherBars.map(askedAt).filter((t) => t !== null).sort((a, b) => a - b)[0] ?? null;
+    say(typeof stamps.laidSeen === 'number' && otherBars.length > 0 && tooSoon.length === 0,
+      `parts: by the page's own stamps each of the ${otherBars.length} files of the top bars of another family or size was asked for after a picture began with the first screen laid (that picture at ${typeof stamps.laidSeen === 'number' ? stamps.laidSeen.toFixed(1) : stamps.laidSeen} ms of the page, the soonest of them at ${soonest === null ? 'none' : soonest.toFixed(1)} ms); asked for before it or not at all: ${tooSoon.length}${tooSoon.length ? ` (${tooSoon.slice(0, 4).join(', ')} ...)` : ''}`);
     const SAMPLED = 30;
     const held = await frames(SAMPLED);
     say(Array.isArray(held) && held.length === SAMPLED && held.every((f) => f.screen === 'title' && f.controls > 0 && f.laid.startsWith('title/') && f.whole === false && f.come === first),

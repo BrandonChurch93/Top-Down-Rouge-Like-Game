@@ -1,0 +1,39 @@
+{
+  "part": "status-mark",
+  "pack": "common",
+  "size": {
+    "px": 147.06633722641214,
+    "L": 1,
+    "closer": "field_zoom_start_choices",
+    "pick": "assets-src/marks/status/pack.json l.5: the marks painter's cut holds this many px to 1 L (his src/world/marks/dev/status-cut.mjs: the pack's size over the least start of the view). A size of his files, written here by pipeline/art/dev/status-mark.mjs, and no number of the game."
+  },
+  "anchor": "centre",
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "bleed",
+      "file": "bleed.png",
+      "from": "original/st1_marks_bare.png"
+    },
+    {
+      "name": "burn",
+      "file": "burn.png",
+      "from": "original/st1_marks_bare.png"
+    },
+    {
+      "name": "chill",
+      "file": "chill.png",
+      "from": "original/st1_marks_bare.png"
+    },
+    {
+      "name": "rot",
+      "file": "rot.png",
+      "from": "original/st1_marks_bare.png"
+    },
+    {
+      "name": "shock",
+      "file": "shock.png",
+      "from": "original/st2_marks_badge.png"
+    }
+  ]
+}

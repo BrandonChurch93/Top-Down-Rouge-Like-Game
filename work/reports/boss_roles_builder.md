@@ -146,6 +146,138 @@ Signed J2b. A row here is open until a sha closes it; the block that closes it n
   their way in" (ENEMIES-bosses.md l.362). Ruled in the lead's ledger at 2:21 AM MT, mailed at 2:37 AM MT.
   Nothing built; `role.ts` says the ruling where the pick stood (written 2:47 AM MT).
 
+## J2: THE MUSTER LINE'S ROW HURTS WHERE ITS GUARDS STAND, FROM WALL TO WALL (card W4; ENEMIES-bosses.md l.522, l.524; the lead's ruling of Dec 8, 2026, 6:12 AM MT, (a) and (b) together; written 8:34 AM MT)
+
+Branch `agent/boss-muster-row`. Begun over main `17fae1689f179d3a9914e6574024154ef6e00274` (round T58), as it
+stood at 6:13 AM; main `c367cc5158ffb162fb0c11c1d3a884822a9460e4` (round T59, landed 7:23 AM) merged under it
+in ONE sha by the lead's notice of 7:28 AM (the merge went of itself). Commits: `de482b79` the RED (the new
+test alone), `cc8d523c` the cure and the two turned tests, `ee2af385463c48603b160cc4640c56864a2d4d90` the
+merge, then this report alone. `src/data/MANIFEST.json` not moved. No ride stored.
+
+**The fault (the scene builder's finding of that morning, his own measure: on 2,322 of 20,923 marching steps
+of a ride of LA1.9 a guard touched no band).** Two picks of mine laid the guards and what hurts apart:
+(1) the stand-in capsule was drawn in so that its round end touched the round wall from inside (the lead's
+word of Dec 3 under BUILD-36, "cut at the wall"), so on its middle line the row ended short of the wall and
+a guard that showed near the wall stood clear of it; (2) in the strike's first steps the row grew out of
+the start wall, as deep as its front had gone, while its guards stood before it on the line they had formed
+on. A player saw a guard of the row he could ride through unhurt.
+
+**The ruling.** "(b) rowOf: the stand-in capsule's far tip on the wall on the row's middle line, at both
+ends. THIS CHANGES MY WORD of 5:25 PM under BUILD-36 ...: as built it was wrong against l.522 ... BUILD-36
+(one) stands as I read it: nothing hurts beyond the row where a body can stand, since inside the wall the
+capsule lies inside the row's strip; hold that in a clause ... It stays named a STAND-IN; the true shape,
+the strip cut by the round wall, is a row for the keeper, owed, not ordered. (a) rowReach: the row whole at
+the start wall from the strike's first step, standing while its front would have come there, then marching;
+the march's length and every later step as now."
+
+**The red, MEASURED on `de482b79`, the file alone, 6:17:07 to 6:17:13 AM: 2 tests, 2 failed.**
+`tests/sim/boss/warlord-muster-row.test.ts` (limits of its own: `FILE_MS` 120,000 for the sweep,
+`REAL_RIDE_MS` 240,000 for the ride). Five clauses on every marching step: (1) every guard that shows has its
+middle in the band of its side; (2) the guards stand on the band's middle line; (3) the band's far tip lies
+on the round wall on its middle line; (4) no place of the band inside the ring lies outside the row's strip
+(BUILD-36, one), and the strip is the row's by the test's own reckoning of the march; (5) the card's depth.
+
+| Ride | Marching steps | Guards shown | (1) clear of their band, before / after | (2) off the middle line | (3) bands short of the wall | (4) places outside the strip | (5) short of the depth |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| the fixture's sweep, 11 Muster Lines, the aisle at nine places | 2,475 | 12,869 | 1,142 (the farthest 1.763 L) / 0 | 1,254 / 0 | 3,914 of 4,156 / 0 of 4,168 | 396 / 0 of 3,405,035 inside the ring | 302 of 3,723 / 0 of 3,796 |
+| the real loop, LA1.9, seed 20261202, 3,588 steps, 4 Muster Lines | 900 | 4,380 | 325 (the farthest 1.763 L) / 0 | 352 / 0 | 1,592 of 1,688 / 0 of 1,695 | 144 / 0 of 1,383,067 | 123 of 1,546 / 0 of 1,582 |
+
+(Before: the red's own print on `de482b79`. After: the same file on `cc8d523c`, alone, 6:19 AM. The 396 and
+144 "outside the strip" before the cure are the first steps' band off the standing row's line, by clause 4's
+reckoning; no place inside the ring lay outside a strip of the band's own.)
+
+**The cure (`cc8d523c`, `src/sim/boss/warlord.ts`).**
+- `rowReach`: the row's front is no nearer the start wall than the card's depth inside it; its back the
+  card's depth behind. The mark's `back` is the same number on every step as before (READ: both give the
+  start wall until the march's front has gone the card's depth).
+- `rowOf`: `end` is the wall on the row's middle line; the capsule runs from the aisle's edge (no nearer than
+  the other wall on that line) to `end`, its two round tips ON those lines. Less floor on the line than the
+  row is deep: the disc from the aisle's edge to the wall on the line. No floor: a point without size, as
+  before. The two PICKS of the function are written anew (the stand-in; the lead's ruling named; the true
+  shape owed, not built; "To undo").
+- The stale words at the file's head (the touch "waits for the reader of `harmlessAt`"): the reader has
+  landed in `src/sim/rider/index.ts` (the cards and chests builder's note of Dec 7, 6:25 PM).
+- What a player sees of the stand-in (STATED, my sum of 6:10 AM on the ring of 6 L): near the two walls the
+  capsule's round end has corners up to 0.364 L beyond the round wall (MEASURED as the old W4 row's red:
+  0.3638 L), where no body stands; the band's picture cut at the wall is the scene builder's, ordered of him.
+
+**TESTS TURNED, none thrown away (named in the green commit).**
+- `tests/sim/boss/lane-ends.test.ts`, "W4 Muster Line: ... nothing beyond the wall": red on the cure (0.364 L
+  beyond), and it held the word the ruling changes. Now: the band's tips on its middle line lie no farther
+  out than the wall on that line, and its two ends' middles lie inside the wall; the aisle, the points
+  without size and the depth as before. BUILD-36 (one) is held place by place in the new file, clause 4.
+- `tests/sim/boss/warlord.test.ts`, "marches the row from the wall behind the Warlord to the far wall at
+  Run": it passed on the cure, but its own reckoning of the first steps was the growing row's. Now the row
+  whole at the start wall (a), and one clause more: the row hurts on its middle line wherever that line lies
+  inside the wall (b), asked on more steps than the old clause (`reached` above `stood`). Every clause kept.
+- NOT turned, green as they stood: `warlord-muster-mark.test.ts`, `warlord-muster-figures.test.ts` (J2b's).
+
+**THE SCENE'S TESTS, MEASURED on a scratch join** (the tree of `cc8d523c` with the scene builder's nine
+changed files of `bd056f36609bea436dafcd04d1920efc088ed6c0` brought by `gh api`; nothing of it pushed, the
+tree put back clean; 6:26 to 6:28 AM):
+- `tests/scenes/level/muster-march.test.ts`: ONE clause red, l.223, "the side N's mark falls back" (first at
+  LA1.9 tick 8420, side 59: -5.433419794 against -5.432908005). With that one line turned to a count (a
+  probe, thrown away) the rest of the test passes; the count: 29 steps of 20,059 marching ticks (72,000
+  steps, 180 sides), each by 0.000513 L, each on the first marching step after the row has stood, each on a
+  side whose band is a disc. His fill begins at the back of what hurts; the role's mark does not move. On
+  that one step the wall's chord grows faster than the row marches, so the disc's back goes back by that hair.
+- His log's NOT HELD line on the join: of 99,022 guards on marching ticks 0 touch no band.
+- `muster-band.test.ts` 11 passed, `seen-spent.test.ts` 5 passed, `tests/world/effects/muster.test.ts` 19 passed.
+- Told him and the lead at 6:29 AM; my pick for his clause: a hair of one step's march, or the back read
+  from the hazard's mark; his to choose. STALE WORDS not mine to turn: `src/world/effects/muster.ts` l.38,
+  `src/world/effects/dev/muster.ts` l.21 and his test's head say the round end "touches the wall from inside".
+
+**MEASURED on the merged sha `ee2af385`, one chain 7:32:57 to 8:31:01 AM, each alone, niced 15, nothing beside (the tree
+clean; I read and polled alone).**
+
+| What | Result | Times |
+| --- | --- | --- |
+| tsc (`npx tsc --noEmit -p .`) | exit 0 | 7:32:57 to 7:33:13 AM |
+| boss folder (`npx vitest run tests/sim/boss`) | 302 files (297 passed, 5 skipped), 4,993 passed, 40 skipped, 10 todo, 0 failed | 7:33:13 to 7:45:50 AM |
+| the readers of the row outside my folder, 15 files (scenes/level 9, world/effects/muster, rider 2, field 1, cards 1, capture/judged-set) | 15 passed, 220 passed, 0 failed | 7:45:50 to 7:46:31 AM |
+| quick list (contract, integration, loop, sound, engine-math, no-clock, bots/replays, rider/walls-clip) | 213 files, 2,026 passed, 37 skipped, 4 todo, 0 failed | 7:46:31 to 8:07:30 AM |
+| enemies (`npx vitest run tests/sim/enemies`) | 189 files, 5,758 passed, 1 skipped, 1 todo, 0 failed | 8:07:30 to 8:12:50 AM |
+| build (`npm run build`) | exit 0; 997 files, 156,282,082 B (`dist` removed after) | 8:12:50 to 8:13:25 AM |
+| replay (`node tools/replay.mjs`, plain) | 21 of 21 equal at every checkpoint and at the end | 8:13:25 to 8:31:01 AM |
+
+**THE STORED RIDES: none moves.** MEASURED on `ee2af385` (the replay of the chain): 21 of 21
+replays equal at every checkpoint and at the end (15 judged, 6 of the riders'); `judged/la1-10-all-seed-20261203-ipad.json`
+191 of 191 checkpoints, end hash `01a5af3b760f5f23`; `judged/la1-5-none-seed-20261202-wide.json` (made anew
+in T59) 107 of 107.
+THE ONE SET OF FIGURES for that ride's Muster Line, on `ee2af385` (STATED, my probe through
+`tools/lib/replay-run.mjs`, alone, 8:31 to 8:33 AM, not committed; a step is `state.run.gateTick` as the
+boss's move reads it, a world tick `state.clock.tick`; step = tick + 508 through the whole of it): TOLD on
+steps 19,206 to 19,289 (ticks 18,698 to 18,781; 84); it STRIKES (live, the row hurts) on steps 19,290 to
+19,514 (ticks 18,782 to 19,006; 225), of which the row STANDS whole at the start wall on steps 19,290 to
+19,311 (22) and MARCHES on steps 19,312 to 19,514 (203); spent on step 19,515. The knight's health is 150 on
+every one of them: the row strikes him on none. This squares with the capture builder's figure (STATED by
+him on main 17fae168: drawn on steps 19,206 to 19,514): his steps are the tell and the strike together; my
+ticks of 7:31 AM (18,782 to 19,006) were the strike alone, in world ticks.
+On `cc8d523c` (over 17fae168) the same: 21 of 21 equal, `judged/la1-10-all-seed-20261203-ipad.json` 191 of
+191 checkpoints, end hash `01a5af3b760f5f23`. WHY the one stored ride with a stronger Warlord does not move
+(STATED, a probe of mine through `tools/lib/replay-run.mjs`, not committed; the checkpoints READ in the
+file): it shows ONE Muster Line, told on ticks 18,698 to 18,781 and marching on ticks 18,782 to 19,006; its
+checkpoints stand at ticks 18,600 and 19,200 (then the boss's death at 19,249), none on a marching tick, and
+the knight is struck no otherwise by the row, so the state meets again. So the capture builder has nothing
+to make anew for this sha (the mapper's O2046).
+
+**Before the merge, MEASURED on `cc8d523c` (over 17fae168), one chain 6:29:31 to 7:27:26 AM, each alone,
+niced 15:** tsc 0; boss folder 301 files (296 passed, 5 skipped), 4,990 passed, 40 skipped, 10 todo; the
+readers' list 15 files, 220 passed; quick list 207 files, 1,962 passed, 37 skipped, 4 todo; enemies 187
+files, 5,658 passed, 1 skipped, 1 todo; build 996 files, 158,163,873 B; replay 21 of 21.
+
+**PICKS (2, both written anew in place, `src/sim/boss/warlord.ts`, `rowOf`; no new one).** The row's end at
+the gap, round and on the aisle's edge (l.524); the STAND-IN capsule, now with its far tip on the wall on the
+row's middle line (l.522, l.524; the lead's ruling of 6:12 AM). The PICK of the guards' line in `figuresOf`
+has one sentence more (what hurts stands there with them). `work/PICKS.md` not written.
+
+**NOT RUN:** the whole `npm test` (the lead's rule: no owner runs it before handing in); the scene's tests on
+the merged sha (the scratch join was on `cc8d523c`); no picture was made or looked at.
+**NOT DONE, owed and not ordered:** the row's true shape, its strip cut by the round wall (the keeper's
+shape; the mapper's O2045). Waiting on nothing, not in this sha: O1973, O1979, O1986, O1987; O1988 waits on
+the boss builder's way-out code.
+**Disk:** 1,474 MB free at 8:33 AM (1,718 before the fetch and the merge of main c367cc51, which cost 238 MB together; nothing removed). No new clone or tree.
+
 ## J2: THE SIGN OF A BARRIER'S ID: in five signatures none is no number; five tests on the REAL field, red first (the lead's order of Dec 7, 2026, 1:43 PM MT, his words of 1:47 and 2:13 PM; written 3:32 PM MT)
 
 Branch `agent/boss-sign`, over the landed main `d84a114ef638213131950148c2f37b699f84ab89` (round T57).

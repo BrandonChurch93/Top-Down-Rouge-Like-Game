@@ -18,6 +18,22 @@ export const GIANT_TROLL_PART: PartName = 'body-la3-giant-mire-troll';
 export const GIANT_GOLEM_PART: PartName = 'body-la4-giant-sandstone-golem';
 export const GIANT_KNIGHT_PART: PartName = 'body-la7-giant-blackthorn-knight';
 
+/**
+ * THE FALL OUT OF AN OPENING (./big.ts, BigClips.openFall): the bodies of this file that are DOWN in their opening
+ * and stood up by death-1, and the key each one's fall begins on where it died in its opening (`death-<n>`).
+ * RULED by the lead on Dec 8, 2026, 4:21 AM MT on each body's own sheet (assets-src/<part>/proof/, KNEE-FALL.json):
+ * "THE RULE I TOOK: a key is named where the body is DOWN in its opening (kneeling, squatting, sitting, lying, on
+ * its fists) and death-1 stands it up on its legs; not where it stands on its feet and death-1 throws its trunk
+ * back, and not where naming leaves the fall with near-alike keys. NAMED, YES as you picked: Blackthorn Knight
+ * death-2; ... Sandstone Golem death-3 ..."
+ * The key stands through the ticks of the keys before it and its own; the fall takes the ticks it took. A death
+ * with no bit `open` on the dead item is the death of before. To undo a body: its line here.
+ */
+const OPEN_FALL: ReadonlyMap<PartName, number> = new Map([
+  [GIANT_GOLEM_PART, 3],
+  [GIANT_KNIGHT_PART, 2],
+]);
+
 /** The names the boss module gives a giant Heavy's two attacks (src/sim/boss/index.ts, AttackName). */
 const SHOVE = 'shove';
 const BULWARK = 'bulwark';
@@ -39,6 +55,7 @@ export function heavyGiantBody(part: PartName = GIANT_TREANT_PART): BigBody {
     flinch: even(n('flinch'), times.flinch),
     openKeys: n('open'),
     deathKeys: n('death'),
+    openFall: OPEN_FALL.get(part),
     attacks: [cardAttack(SHOVE, 'shove', g.shove, n, times), cardAttack(BULWARK, 'slam', g.bulwark, n, times)],
     times,
     motion: codeMotionOfBig(),

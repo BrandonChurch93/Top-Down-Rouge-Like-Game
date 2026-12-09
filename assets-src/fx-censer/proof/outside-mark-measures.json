@@ -1,0 +1,512 @@
+{
+ "main": "c367cc5158ffb162fb0c11c1d3a884822a9460e4",
+ "head": "04e57bb6538391dee3299057d2bc94eead1e4b90",
+ "picks": {
+  "RAYS": 720,
+  "FIT": 1.5,
+  "COVERED": 0.25,
+  "BLUE": 20,
+  "SLACK": 3,
+  "DIM_SLACK": 0.05,
+  "SEEN": 8,
+  "RIM": 3,
+  "CUT_L": [
+   4.6,
+   3.5
+  ],
+  "DETAIL_L": [
+   1.25,
+   1.05
+  ]
+ },
+ "read": {
+  "weapon_ground_alpha_max": 0.35,
+  "effect_in_mark_alpha": 0.4,
+  "mark_paint_outset_L": 0.47
+ },
+ "cases": {
+  "p wide": {
+   "floor": "p",
+   "window": "wide",
+   "tick": 421,
+   "pxPerL": 106.66666666666667,
+   "stronger": 0.45,
+   "ground": null,
+   "riderHurt": {
+    "tick": 421,
+    "hitAt": 396,
+    "endAt": 426,
+    "state": "undefined",
+    "flags": 0,
+    "safetyUntil": 426,
+    "hp": 66.65000000000003,
+    "maxHp": 100
+   },
+   "carried": null,
+   "capAgainstStrongerPx": 17357,
+   "capAgainstStrongerSeenPx": 10078,
+   "shownAt": {
+    "cap": 0.34901960784313724,
+    "stronger": 0.4470588235294118,
+    "thePagesHandAtTheCapIsTheGames": true
+   },
+   "mark": {
+    "attack": "Fuse Roll",
+    "tellShare": 0.5,
+    "tellAt": 354,
+    "liveAt": 488,
+    "rL": 2,
+    "boxPx": [
+     914,
+     100,
+     1440,
+     626
+    ],
+    "middleOffPx": [
+     -0.5,
+     -0.5
+    ],
+    "rawMiddleOffPx": [
+     -0.2,
+     -0.4
+    ],
+    "rimPx": 263.1,
+    "paintedRadiusPx": 263.5,
+    "rimCoveredShare": 0.09,
+    "px": 208914
+   },
+   "smoke": {
+    "px": 17937,
+    "seenPx": 16511,
+    "radiusL": 1.4,
+    "beyondTheCirclePx": 0,
+    "strongestStep": 71,
+    "strongerStrongestStep": 91
+   },
+   "strongerOverCapOutside": 1.28,
+   "inMark": {
+    "cap": {
+     "smokePxInsideTheMark": 5001,
+     "shareOfItselfInside": 0.397,
+     "pxTheDimChangesOutside": 0,
+     "pxTheDimChangesInside": 5487,
+     "markLeftUnderACurlDimOff": 0.706,
+     "markLeftUnderACurlWithTheDimSummed": 0.883
+    },
+    "stronger": {
+     "smokePxInsideTheMark": 5053,
+     "shareOfItselfInside": 0.397,
+     "pxTheDimChangesOutside": 0,
+     "pxTheDimChangesInside": 5536,
+     "markLeftUnderACurlDimOff": 0.627,
+     "markLeftUnderACurlWithTheDimSummed": 0.852
+    }
+   },
+   "gemsInTheSmoke": [
+    {
+     "look": "tier0",
+     "px": [
+      988,
+      655
+     ],
+     "fromHimL": 0.71,
+     "bluePxAtItsPlace": 0,
+     "insideTheMark": false,
+     "readsBlueOnTheStill": false
+    },
+    {
+     "look": "tier0",
+     "px": [
+      989,
+      620
+     ],
+     "fromHimL": 0.43,
+     "bluePxAtItsPlace": 0,
+     "insideTheMark": false,
+     "readsBlueOnTheStill": false
+    }
+   ],
+   "bodiesNear": 11,
+   "cut": [
+    788,
+    298,
+    455,
+    457
+   ],
+   "detail": [
+    1013,
+    552,
+    133,
+    112
+   ],
+   "cutsDifferPx": [
+    17357,
+    4095
+   ]
+  },
+  "p phoneUpright": {
+   "floor": "p",
+   "window": "phoneUpright",
+   "tick": 421,
+   "pxPerL": 128.5889229720473,
+   "stronger": 0.45,
+   "ground": null,
+   "riderHurt": {
+    "tick": 421,
+    "hitAt": 418,
+    "endAt": 448,
+    "state": "undefined",
+    "flags": 0,
+    "safetyUntil": 448,
+    "hp": 61.05000000000003,
+    "maxHp": 100
+   },
+   "carried": null,
+   "capAgainstStrongerPx": 32434,
+   "capAgainstStrongerSeenPx": 22009,
+   "shownAt": {
+    "cap": 0.34901960784313724,
+    "stronger": 0.4470588235294118,
+    "thePagesHandAtTheCapIsTheGames": true
+   },
+   "mark": {
+    "attack": "Fuse Roll",
+    "tellShare": 0.5,
+    "tellAt": 354,
+    "liveAt": 488,
+    "rL": 2,
+    "boxPx": [
+     279,
+     768,
+     913,
+     1396
+    ],
+    "middleOffPx": [
+     -0.5,
+     -0.5
+    ],
+    "rawMiddleOffPx": [
+     -0.3,
+     -3.8
+    ],
+    "rimPx": 317.3,
+    "paintedRadiusPx": 317.6,
+    "rimCoveredShare": 0.092,
+    "px": 297962
+   },
+   "smoke": {
+    "px": 32958,
+    "seenPx": 30710,
+    "radiusL": 1.4,
+    "beyondTheCirclePx": 0,
+    "strongestStep": 83,
+    "strongerStrongestStep": 106
+   },
+   "strongerOverCapOutside": 1.28,
+   "inMark": {
+    "cap": {
+     "smokePxInsideTheMark": 6415,
+     "shareOfItselfInside": 0.397,
+     "pxTheDimChangesOutside": 0,
+     "pxTheDimChangesInside": 7099,
+     "markLeftUnderACurlDimOff": 0.682,
+     "markLeftUnderACurlWithTheDimSummed": 0.874
+    },
+    "stronger": {
+     "smokePxInsideTheMark": 6475,
+     "shareOfItselfInside": 0.397,
+     "pxTheDimChangesOutside": 0,
+     "pxTheDimChangesInside": 7156,
+     "markLeftUnderACurlDimOff": 0.595,
+     "markLeftUnderACurlWithTheDimSummed": 0.839
+    }
+   },
+   "gemsInTheSmoke": [
+    {
+     "look": "tier0",
+     "px": [
+      589,
+      1502
+     ],
+     "fromHimL": 0.39,
+     "bluePxAtItsPlace": 0,
+     "insideTheMark": false,
+     "readsBlueOnTheStill": false
+    },
+    {
+     "look": "tier0",
+     "px": [
+      528,
+      1471
+     ],
+     "fromHimL": 0.49,
+     "bluePxAtItsPlace": 0,
+     "insideTheMark": false,
+     "readsBlueOnTheStill": false
+    }
+   ],
+   "bodiesNear": 9,
+   "cut": [
+    363,
+    1060,
+    453,
+    591
+   ],
+   "detail": [
+    635,
+    1311,
+    160,
+    135
+   ],
+   "cutsDifferPx": [
+    32434,
+    6247
+   ]
+  },
+  "d wide": {
+   "floor": "d",
+   "window": "wide",
+   "tick": 484,
+   "pxPerL": 106.66666666666667,
+   "stronger": 0.45,
+   "ground": null,
+   "riderHurt": {
+    "tick": 484,
+    "hitAt": 398,
+    "endAt": 428,
+    "state": "undefined",
+    "flags": 0,
+    "safetyUntil": 428,
+    "hp": 66,
+    "maxHp": 100
+   },
+   "carried": null,
+   "capAgainstStrongerPx": 18548,
+   "capAgainstStrongerSeenPx": 9421,
+   "shownAt": {
+    "cap": 0.34901960784313724,
+    "stronger": 0.4470588235294118,
+    "thePagesHandAtTheCapIsTheGames": true
+   },
+   "mark": {
+    "attack": "Fuse Roll",
+    "tellShare": 0.5,
+    "tellAt": 417,
+    "liveAt": 551,
+    "rL": 2,
+    "boxPx": [
+     394,
+     320,
+     920,
+     846
+    ],
+    "middleOffPx": [
+     -0.5,
+     -0.5
+    ],
+    "rawMiddleOffPx": [
+     -0.3,
+     -0.9
+    ],
+    "rimPx": 263.1,
+    "paintedRadiusPx": 263.5,
+    "rimCoveredShare": 0.054,
+    "px": 214500
+   },
+   "smoke": {
+    "px": 19612,
+    "seenPx": 17485,
+    "radiusL": 1.4,
+    "beyondTheCirclePx": 0,
+    "strongestStep": 74,
+    "strongerStrongestStep": 95
+   },
+   "strongerOverCapOutside": 1.28,
+   "inMark": {
+    "cap": {
+     "smokePxInsideTheMark": 6198,
+     "shareOfItselfInside": 0.397,
+     "pxTheDimChangesOutside": 0,
+     "pxTheDimChangesInside": 6848,
+     "markLeftUnderACurlDimOff": 0.683,
+     "markLeftUnderACurlWithTheDimSummed": 0.874
+    },
+    "stronger": {
+     "smokePxInsideTheMark": 6263,
+     "shareOfItselfInside": 0.397,
+     "pxTheDimChangesOutside": 0,
+     "pxTheDimChangesInside": 7025,
+     "markLeftUnderACurlDimOff": 0.597,
+     "markLeftUnderACurlWithTheDimSummed": 0.84
+    }
+   },
+   "gemsInTheSmoke": [
+    {
+     "look": "tier0",
+     "px": [
+      1069,
+      580
+     ],
+     "fromHimL": 1.03,
+     "bluePxAtItsPlace": 63,
+     "insideTheMark": false,
+     "readsBlueOnTheStill": true
+    }
+   ],
+   "bodiesNear": 7,
+   "cut": [
+    634,
+    396,
+    490,
+    373
+   ],
+   "detail": [
+    831,
+    632,
+    133,
+    112
+   ],
+   "cutsDifferPx": [
+    18548,
+    4502
+   ]
+  },
+  "d phoneUpright": {
+   "floor": "d",
+   "window": "phoneUpright",
+   "tick": 421,
+   "pxPerL": 128.5889229720473,
+   "stronger": 0.45,
+   "ground": null,
+   "riderHurt": {
+    "tick": 421,
+    "hitAt": 392,
+    "endAt": 422,
+    "state": "undefined",
+    "flags": 0,
+    "safetyUntil": 422,
+    "hp": 65.75,
+    "maxHp": 100
+   },
+   "carried": null,
+   "capAgainstStrongerPx": 27967,
+   "capAgainstStrongerSeenPx": 15342,
+   "shownAt": {
+    "cap": 0.34901960784313724,
+    "stronger": 0.4470588235294118,
+    "thePagesHandAtTheCapIsTheGames": true
+   },
+   "mark": {
+    "attack": "Fuse Roll",
+    "tellShare": 0.5,
+    "tellAt": 354,
+    "liveAt": 488,
+    "rL": 2,
+    "boxPx": [
+     265,
+     1253,
+     899,
+     1887
+    ],
+    "middleOffPx": [
+     -0.5,
+     -0.5
+    ],
+    "rawMiddleOffPx": [
+     -0.4,
+     -0.5
+    ],
+    "rimPx": 317.3,
+    "paintedRadiusPx": 317.6,
+    "rimCoveredShare": 0.053,
+    "px": 301016
+   },
+   "smoke": {
+    "px": 29651,
+    "seenPx": 27624,
+    "radiusL": 1.4,
+    "beyondTheCirclePx": 0,
+    "strongestStep": 76,
+    "strongerStrongestStep": 98
+   },
+   "strongerOverCapOutside": 1.28,
+   "inMark": {
+    "cap": {
+     "smokePxInsideTheMark": 9358,
+     "shareOfItselfInside": 0.397,
+     "pxTheDimChangesOutside": 0,
+     "pxTheDimChangesInside": 9917,
+     "markLeftUnderACurlDimOff": 0.684,
+     "markLeftUnderACurlWithTheDimSummed": 0.874
+    },
+    "stronger": {
+     "smokePxInsideTheMark": 9407,
+     "shareOfItselfInside": 0.397,
+     "pxTheDimChangesOutside": 0,
+     "pxTheDimChangesInside": 10162,
+     "markLeftUnderACurlDimOff": 0.597,
+     "markLeftUnderACurlWithTheDimSummed": 0.84
+    }
+   },
+   "gemsInTheSmoke": [
+    {
+     "look": "tier0",
+     "px": [
+      579,
+      1142
+     ],
+     "fromHimL": 0.48,
+     "bluePxAtItsPlace": 0,
+     "insideTheMark": false,
+     "readsBlueOnTheStill": false
+    },
+    {
+     "look": "tier0",
+     "px": [
+      542,
+      1124
+     ],
+     "fromHimL": 0.72,
+     "bluePxAtItsPlace": 0,
+     "insideTheMark": false,
+     "readsBlueOnTheStill": false
+    }
+   ],
+   "bodiesNear": 2,
+   "cut": [
+    361,
+    1003,
+    453,
+    591
+   ],
+   "detail": [
+    634,
+    1213,
+    160,
+    135
+   ],
+   "cutsDifferPx": [
+    27967,
+    6502
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - The Censers smoke outside a danger mark, the cap beside 0.45 by the dev pages hand, a stand-in mark half through its tell, the palest paving, computer and upright phone, nothing built - main c367cc51 under 04e57bb6 - 1946x1897.png",
+   "bytes": 1377608,
+   "px": [
+    1946,
+    1897
+   ]
+  },
+  {
+   "file": "Dusk Knight - The Censers smoke outside a danger mark, the cap beside 0.45 by the dev pages hand, a stand-in mark half through its tell, the darkest floor, computer and upright phone, nothing built - main c367cc51 under 04e57bb6 - 1946x1794.png",
+   "bytes": 1224171,
+   "px": [
+    1946,
+    1794
+   ]
+  }
+ ]
+}

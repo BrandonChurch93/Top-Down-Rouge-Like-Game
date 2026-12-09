@@ -241,6 +241,23 @@ function jamPose(clips: BigClips, quick: number): (at: BigMoment, now: number) =
 }
 
 /**
+ * HIS DEATH IN THE RELOAD: THE FALL BEGINS ON HIS KNEE. In the Reload he is down on one knee, winded (the keys
+ * open-1 and open-2); the first key of his fall, death-1, stands. RULED by the lead on Dec 8, 2026, 3:31 AM MT
+ * on the look's sheets (a63d74e7, the Bridge of LA1.8 on the upright phone, the game as it was beside the look):
+ * "HIS DEATH IN THE OPENING: THE WAY OF THE LOOK, YES, TO BE BUILT. Today a body on its knee stands up to die;
+ * the winded key kept through the hitstop and the fall begun on the kneeling key reads right. The bow tipping is
+ * NOT painted now." And at 3:41 AM MT: "Named NOW for the Quarrelmaster alone (death-2)."
+ * THE KEY: the second of his three (keys/death-2.png), in which he kneels, the bow fallen. It stands through the
+ * first key's ticks and its own (./big.ts, BigClips.openFall and `bigPoseAt`). THE WORD that he died in the
+ * Reload is the scene's bit `open` kept on the dead item (src/scenes/level/model.ts, layDead), read by
+ * bigMomentOf; through the hitstop the same bit holds the winded key (./layered.ts, layeredPoseAt; ./big.ts).
+ * NOT PAINTED and missed by it: the bow going from upright on its butt (the winded keys) to flat on the ground
+ * (death-2). A death with no such bit is the death of before: flinch-1 through the hitstop, the fall from death-1.
+ * To undo: this word and its line in the clips of `quarrelmasterBody`.
+ */
+const KNEE_FALL = 2;
+
+/**
  * The moment the clips are asked with. The rules walk him in his rest (src/sim/boss/marksman.ts, `act`: he
  * backs off while the rider is nearer than he keeps), and the bag's word stays `rest`: a rest in which he
  * moves shows the walk (and no opening: the Reload is the bag's `opening`, in which he stands). The bag's
@@ -288,6 +305,7 @@ export function quarrelmasterBody(part: PartName & LayeredPart = QUARRELMASTER_P
     flinch: even(FLINCH_POSES, times.flinch),
     openKeys: n('open'),
     deathKeys: n('death'),
+    openFall: KNEE_FALL,
     attacks: [
       card(FAN, kit.fan, kit.fan.strikeS),
       card(BURST, kit.burst, kit.burst.strikeS),

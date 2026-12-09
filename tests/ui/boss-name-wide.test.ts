@@ -27,7 +27,7 @@ import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import clears from '../../src/ui/name-plates.json';
 import { LINE_HEIGHT, lineMeasure } from '../../src/ui/own-words';
 import edges from '../../src/ui/part-edges.json';
-import { baseUnder, capsOf, deepTail, litRows, tailOf, wordInk } from '../../src/ui/strip-words';
+import { baseUnder, capsOf, deepTail, litRows, tailOf, TAIL_LIFT_MOST_PX, wordInk } from '../../src/ui/strip-words';
 import ink from '../../src/ui/face-ink.json';
 import tailPlates from '../../src/ui/tail-plates.json';
 import { sizeAt } from '../../src/ui/text-size';
@@ -390,12 +390,25 @@ describe('ONE PLATE, ONE LINE: every name of a boss stands inside the lit flat f
     expect(few(off)).toEqual(few([]));
   }, WIDE_MS);
 
-  it('a name of one line stands no more than 2.5 rows high, its capitals on the lit flat face, the deepest tail of its size 2 clear rows over the face\'s last row', () => {
+  // THE LIFT FOR A TAIL IS CAPPED (the lead's ruling (B) of Dec 7, 2026, 1:05 PM MT, which changes R2 in one clause: "the lift for a tail is capped at 2 px. One plate one line stays
+  // [...] A tail that then keeps fewer than 2 clear rows to the last row of the lit face is LISTED as a row of the kit (plate too low for its letters, D2), not lifted further").
+  it('a name of one line stands no more than 2.5 rows high, its capitals on the lit flat face, the deepest tail of its size 2 clear rows over the face\'s last row, or the name lifted as far as the cap of ruling (B) gives and listed', () => {
     const one = laid.filter((l) => l.lines === 1);
     expect(one.length).toBeGreaterThan(0);
     const worst = one.reduce((a, b) => (Math.abs(rowsOf(b).high) > Math.abs(rowsOf(a).high) ? b : a));
     console.log(`boss-name-wide: ONE LINE: the highest of ${one.length}: ${toldRows(worst)}`);
-    const off = one.filter((l) => { const r = rowsOf(l); return r.over < 0 || r.clear < TAIL_CLEAR || Math.abs(r.high) > HIGH_MOST; }).map(toldRows);
+    // Lifted as far as the cap, or as far as keeps the middle of its capitals within the cap of the middle of its plate or of the plate's lit flat face, in px as these are laid (a row higher
+    // would stand further off than the rule of the words in their boxes gives): the body of the capitals as a reader counts its rows, the row over the capitals' whole rows with them.
+    const held = (l: Laid): boolean => {
+      const caps = capsOf(l.drawnPx, l.weight) ?? 0;
+      const body = Math.round(l.boxMid + caps / HALF) - l.lift - (Math.round(caps) + 1) / HALF;
+      return l.lift >= TAIL_LIFT_MOST_PX || Math.max(body - mid(l.plate).y, body - (l.faceTop + l.faceFoot) / HALF) - 1 < -TAIL_LIFT_MOST_PX - 1e-6;
+    };
+    const capped = one.filter((l) => rowsOf(l).clear < TAIL_CLEAR && held(l));
+    const by = new Map<string, number>();
+    for (const l of capped) { const key = `${l.shape} at ${px(l.drawnPx)} px: its tail ${rowsOf(l).clear} clear`; by.set(key, (by.get(key) ?? 0) + 1); }
+    console.log(`boss-name-wide: THE KIT'S ROW BY RULING (B), names of one line lifted to the cap whose deepest tail keeps fewer than ${TAIL_CLEAR} clear rows: ${capped.length} of ${one.length}${[...by.entries()].sort().map(([key, n]) => `\n  ${key}: ${n}`).join('')}`);
+    const off = one.filter((l) => { const r = rowsOf(l); return r.over < 0 || (r.clear < TAIL_CLEAR && !held(l)) || Math.abs(r.high) > HIGH_MOST; }).map(toldRows);
     expect(few(off)).toEqual(few([]));
   }, WIDE_MS);
 

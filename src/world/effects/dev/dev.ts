@@ -29,7 +29,8 @@ import { isGround, isShot } from '../../../scenes/level/footprint';
 import { hazardsOf, inMark, markOver } from '../../../scenes/level/in-mark';
 import type { DrawItem } from '../../../scenes/level/kinds';
 import { LANDS } from '../../floors/index';
-import { GROUND_LAYER } from '../../../scenes/level/view';
+import { GROUND_LAYER, setInMarkDim } from '../../../scenes/level/view';
+import { CAP_SHOWN } from '../../../scenes/level/ground-step';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../../contracts/world';
@@ -68,6 +69,7 @@ import { lanceTimes } from '../../../sim/weapons/knight_lance';
 import { drawnAt, quarrelPainter, sightGlint } from './quarrel';
 import type { QuarrelFacts, QuarrelLook } from './quarrel';
 import { MUSTER_TRIAL, musterBandTrial } from './muster';
+import { musterRow } from './muster-row';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK } from '../muster';
 import type { MusterLook } from './muster';
 import { KEG as KEG_LOOK, KEG2 as KEG2_LOOK, KEG_FRAME, kegAt, kegBlast, kegFlight, kegRoll, kegSize, kegView, kegViewAt, rollFrame } from './kegs';
@@ -394,7 +396,9 @@ let quarrelled: Quarrelled | null = null;
  * THE MUSTER LINE'S ROW, A SHEET'S STAND-IN, NOTHING OF IT IN THE GAME (dev/muster.ts; `musterHere`). No main lists the
  * band yet (the scene's row of Dec 6, 2026, 3:24 PM MT), and this page rides a level, not a boss's fight: the two sides
  * of the row are stand-in hazards laid in a copy of the state as the rules lay them on a marching tick (a copy of
- * src/sim/boss/warlord.ts, rowOf, read by name from the card W4 and `boss_arena_radius_L`; the ring is the page's own,
+ * src/sim/boss/warlord.ts, rowReach and rowOf, AS THEY STAND SINCE de73a091: the capsule's far tip ON the wall on the
+ * row's middle line, by the lead's ruling of Dec 8, 2026, 6:12 AM MT; dev/muster-row.ts, moved after the rules by his
+ * order of 9:04 AM MT and held to them by a check), read by name from the card W4 and `boss_arena_radius_L`; the ring is the page's own,
  * round the knight, and NO WALL is drawn), each with a printed mark of the family `stampede`: the floor still to be
  * struck on its side, from the row's back to the far wall (square at the page's wall, where the game's is cut round).
  * The marks' painter draws them. The band is the item the scene will list (kind `burst`, look 'muster.band', form
@@ -1729,6 +1733,8 @@ const effectsDev = {
     const out: number[] = [];
     const walk = (c: Container): void => {
       if (c.label === GROUND_LAYER && c.visible) for (const f of (c.filters ?? []) as unknown as { alpha?: number }[]) if (typeof f.alpha === 'number') out.push(f.alpha);
+      // the tick's own picture: the layer is drawn into the scene's one texture and shown by one flat picture (src/scenes/level/ground-cap.ts, `shown`, CAP_SHOWN)
+      if (c.label === CAP_SHOWN && c.visible) out.push(c.alpha);
       for (const child of c.children) walk(child as Container);
     };
     walk(top);
@@ -2767,21 +2773,8 @@ const effectsDev = {
     const front = -R + (R + R) * opts.share;
     const hazards: unknown[] = [], items: WorldItem[] = [], sides: Record<string, unknown>[] = [];
     [1, -1].forEach((side, n) => {
-      // src/sim/boss/warlord.ts, rowOf, line for line
-      const to = Math.min(Math.max(front, -R), R);
-      const from = Math.min(Math.max(front - deep, -R), to);
-      let r = (to - from) / 2;
-      const along = to - r;
-      const edge = side * opts.gap + gapL / 2;
-      let far = Math.sqrt(Math.max(0, (R - r) * (R - r) - along * along));
-      let near = edge + r;
-      if (near > far) {
-        const room = edge + R > 0 ? (R * R - along * along - edge * edge) / ((edge + R) * 2) : 0;
-        r = Math.max(0, Math.min(r, room));
-        near = edge + r;
-        far = near;
-      }
-      near = Math.max(near, -far);
+      // src/sim/boss/warlord.ts, rowReach and rowOf, line for line as they stand since de73a091 (dev/muster-row.ts; its check holds the copy to the rules)
+      const { from, along, aisle: edge, r, near, far } = musterRow(R, deep, gapL, opts.gap, side, front);
       const a = at(along, side * near), b = at(along, side * far);
       const id = MUSTER_STAND_IN_ID - n;
       const times = { tellAt: now - gone - tellTicks, liveAt: now - gone, endAt: now - gone + marchTicks, once: false, raw: 1, own: {} };
@@ -3391,6 +3384,11 @@ const effectsDev = {
     });
   },
   marksShown(on: boolean): boolean { markedMoreOn = on; return markedMore.length > 0 && on; },
+  /**
+   * A sheet's red control of the hold inside a danger mark (src/scenes/level/view.ts, setInMarkDim; dim.ts; kit/REQUESTS.md R88):
+   * false draws every listed look once, whole, as before the hold; true is the game's. The page's own picture only: nothing of the game calls it.
+   */
+  dimShown(on: boolean): boolean { setInMarkDim(on); return on; },
   /** The picture without the missiles in flight (true) or with them again (false): see `shotsHidden`. */
   shotsHide(on: boolean): void { shotsHidden = on; },
   /** A sheet's word (`quarrelsHere`, `shaft`): the game's painter's shaft for the pictures of this page from here on; 0 sets the game's own back. Nothing of it in the game. */
@@ -3641,6 +3639,9 @@ const effectsDev = {
     const shownAt = groundAs === null ? groundShownAt() : Math.floor(groundAs * CHANNEL_WHOLE) / CHANNEL_WHOLE;
     const lay = (c: Container): void => {
       if (c.label === GROUND_LAYER) for (const f of (c.filters ?? []) as unknown as { alpha?: number }[]) if (typeof f.alpha === 'number') f.alpha = shownAt;
+      // since the scene's own texture (ground-cap.ts, Dec 5): the flat picture that shows it carries the strength; the page lays its own there for a sheet alone,
+      // and only where it was asked (`groundShownAs`): with none asked the scene's own strength is left as the scene laid it
+      if (c.label === CAP_SHOWN && groundAs !== null) c.alpha = shownAt;
       for (const child of c.children) lay(child as Container);
     };
     lay(top);

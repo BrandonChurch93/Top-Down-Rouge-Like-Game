@@ -42,7 +42,8 @@
 //   `Enemy.goTo`, a pair of its own, on every tick the sending stands, and a touch that deals nothing on
 //   that tick, `Enemy.harmlessUntil`, a tick ahead; both are taken off (deleted, never nulled) on the tick
 //   the sending ends, at a Rise again and at the Warlord's death. The walk is the enemies' own, on the word;
-//   the touch waits for the reader of `harmlessAt` where a body's touch is tested against the rider.
+//   the touch is the rider's, which passes over a helper its boss holds harmless where a body's touch is
+//   tested against him (src/sim/rider/index.ts, the reader of `harmlessAt`).
 // - A paused guard (Stagger.hold; LA4-scorched-wastes.md l.158) begins no attack (`Enemy.holdAttackUntil`)
 //   and, since O297, carries the tick its pause ends as `Enemy.pausedUntil` from the stagger's tick: the
 //   bag's own tick (`paused`), so that it stands where it stood through the pause's seconds as the state
@@ -872,14 +873,21 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   }
 
   /**
-   * The row along the march from the ring's middle, its front that far along it: from its back (`from`), the
-   * card's depth behind its front, to its front (`to`), each cut at the two walls (l.522 "1.2 L deep from
-   * front to back"; l.524).
+   * The row along the march from the ring's middle, the march's front that far along it: from its back
+   * (`from`), the card's depth behind its front, to its front (`to`) (l.522 "1.2 L deep from front to back";
+   * l.524). The row stands whole at the start wall from the strike's first step, the card's depth inside
+   * that wall, while the march's front would have come there, and marches from then on (l.522 "form side by
+   * side in one straight row along the wall behind the Warlord"; the lead's ruling of Dec 8, 2026, 6:12 AM
+   * MT, (a): "the row whole at the start wall from the strike's first step, standing while its front would
+   * have come there, then marching; the march's length and every later step as now"). Before the ruling the
+   * row grew out of the start wall, as deep as its front had gone, while its guards stood before it on the
+   * line they had formed on: a guard a rider could stand on unhurt (tests/sim/boss/warlord-muster-row.test.ts).
    */
   function rowReach(fight: BossFight, kit: WarlordKit, front: number): { from: number; to: number } {
     const ring = fight.ring!;
-    const to = Math.min(Math.max(front, -ring.r), ring.r);
-    return { from: Math.min(Math.max(front - kit.muster.deepL, -ring.r), to), to };
+    // No nearer the start wall than the row's depth inside it, and no farther than the far wall.
+    const to = Math.min(Math.max(front, kit.muster.deepL - ring.r, -ring.r), ring.r);
+    return { from: Math.min(Math.max(to - kit.muster.deepL, -ring.r), to), to };
   }
 
   /**
@@ -918,40 +926,44 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   }
 
   /**
-   * The row on one side of the gap, its front that far along the march: a band the card's depth deep from
-   * the aisle's edge to the ring's wall, and nothing of it beyond the wall (l.522 "reaches from wall to wall
-   * of the ring wherever it stands", l.524 "where the round wall cuts the row short, those beyond the wall
-   * do not show"; BUILD-36, the lead's word of Dec 3, 2026, 5:25 PM MT: "cut at the wall").
+   * The row on one side of the gap, the march's front that far along it: a band the card's depth deep from
+   * the aisle's edge to the ring's wall (l.522 "reaches from wall to wall of the ring wherever it stands",
+   * l.524 "The row hurts (Hit) along its whole length, between the guards as well as on them; the gap does
+   * not", "where the round wall cuts the row short, those beyond the wall do not show").
    * PICK (l.524 "The row hurts ... along its whole length ...; the gap does not" names no shape of the row's
    * end at the gap): the band's end at the aisle is round and touches the aisle's edge, so that no part of
    * the row reaches into the gap.
    * PICK (l.522, l.524 name no shape of the row's end at a round wall; no reader takes a box yet, BUILD-36
-   * 1 (e)): a STAND-IN, a capsule across the march whose far round end touches the wall from inside. At the
-   * march's first ticks the band is as deep as the way its front has gone from the wall behind the Warlord.
-   * Where the wall leaves less room beside the aisle than the band is deep, it is the largest disc that
-   * touches the aisle's edge and the wall; where the aisle's edge lies at or beyond the wall on the row's
-   * middle line, the side has no floor on that tick: a point without size on that edge, which is no floor.
+   * 1 (e)): a STAND-IN, a capsule across the march whose far round tip lies on the wall on the row's middle
+   * line (the lead's ruling of Dec 8, 2026, 6:12 AM MT, (b): "the stand-in capsule's far tip on the wall on
+   * the row's middle line, at both ends", which changes his word of Dec 3, 2026, 5:25 PM MT under BUILD-36,
+   * "cut at the wall", by which the capsule was drawn in to touch the wall from inside: "as built it was
+   * wrong against l.522", a guard that showed near the wall stood clear of what hurt). So the row hurts on
+   * its middle line from the aisle's edge to the wall, where its guards stand, and the capsule's round end
+   * lies in part beyond the round wall, where no body can stand; inside the wall it lies inside the row's
+   * strip, so nothing hurts beyond the row where a body can stand (BUILD-36, one, as the ruling reads it).
+   * Where the wall leaves less floor on that line beside the aisle than the band is deep, it is the disc
+   * from the aisle's edge to the wall on that line; where the aisle's edge lies at or beyond the wall on
+   * the row's middle line, the side has no floor on that tick: a point without size on that edge, which is
+   * no floor. The row's true shape, its strip cut by the round wall, is owed (a shape the contract's keeper
+   * has not given) and not built here. To undo: `far` below is the farthest middle of a disc of the band's
+   * radius that lies inside the wall.
    */
   function rowOf(fight: BossFight, kit: WarlordKit, aim: number, gap: number, side: number, front: number): Shape {
     const ring = fight.ring!;
-    // Along the march from the ring's middle: the band from its back to its front, cut at the two walls.
+    // Along the march from the ring's middle: the band from its back to its front.
     const { from, to } = rowReach(fight, kit, front);
     let r = (to - from) / 2;
     const along = to - r;
-    // Across the march, counted outward on this side: the aisle's edge, and the farthest middle of a disc
-    // of that radius that lies inside the wall.
-    const edge = side * gap + kit.muster.gapL / 2;
-    let far = Math.sqrt(Math.max(0, (ring.r - r) * (ring.r - r) - along * along));
-    let near = edge + r;
-    if (near > far) {
-      // No room for the band's depth between the aisle's edge and the wall: the disc that touches both.
-      const room = edge + ring.r > 0 ? (ring.r * ring.r - along * along - edge * edge) / ((edge + ring.r) * 2) : 0;
-      r = Math.max(0, Math.min(r, room));
-      near = edge + r;
-      far = near;
-    }
-    // A side that holds the whole ring (an aisle beyond the far wall): from wall to wall.
-    near = Math.max(near, -far);
+    // Across the march, counted outward on this side: the wall on the row's middle line, and the aisle's
+    // edge, no nearer than the other wall on that line (a side that holds the whole ring, the aisle beyond
+    // the far wall: from wall to wall).
+    const end = Math.sqrt(Math.max(0, ring.r * ring.r - along * along));
+    const edge = Math.max(side * gap + kit.muster.gapL / 2, -end);
+    // Less floor on the line than the band is deep: the disc from the aisle's edge to the wall; none: a point.
+    r = Math.max(0, Math.min(r, (end - edge) / 2));
+    const near = edge + r;
+    const far = Math.max(end - r, near);
     const a = ringPoint(fight, aim, along, side * near);
     const b = ringPoint(fight, aim, along, side * far);
     return { kind: 'capsule', x0: a.x + 0, y0: a.y + 0, x1: b.x + 0, y1: b.y + 0, r };
@@ -1013,7 +1025,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * PICK (l.522 "along the wall behind the Warlord", "1.2 L deep from front to back"; l.524 names no line
    * of the guards within the row's depth): they stand on the row's middle line; through the tell, and in
    * the strike until the row's front has gone the card's depth from the start wall, on the middle line of
-   * the row as it stands whole at that wall. To undo: `along` below is the hazard's own middle (rowOf).
+   * the row as it stands whole at that wall; since the lead's ruling of Dec 8, 2026, 6:12 AM MT, (a), what
+   * hurts stands there with them (rowReach). To undo: the guards stand off the hazard's own middle (rowOf).
    * PICK (l.524 "those beyond the wall do not show" names no measure of beyond): a figure shows where its
    * whole body, by the radius of its look, lies inside the round wall. To undo: the radius is nothing.
    */

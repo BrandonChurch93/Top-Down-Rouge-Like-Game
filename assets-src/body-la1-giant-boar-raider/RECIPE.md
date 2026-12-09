@@ -498,3 +498,17 @@ These three are his fall; no wound, no blood, no cut parts.
 
 The gear, in every figure: the cleaver is exactly the cleaver of image 1 and exactly its size, a long, broad, curved butcher's chopper: the whole blade bends in one gentle curve like a wide heavy scimitar, its back edge thick and smooth, its cutting edge one long outward-curving belly with chipped, jagged, blood-rusted teeth, the blade growing wider toward its end, and the end cut off blunt with one notch in it, never pointed, as image 3 shows it close. It is never a straight rectangular slab, never a square kitchen cleaver, never a sword and never an axe; the curve of the blade and the curved jagged cutting edge are plain to see in every figure, from whatever side the blade is seen; it never grows or shrinks, and there is only one. The shield is exactly the shield of image 1 and its size, round, wooden, iron-rimmed, with the domed iron boss, on his leading arm; it stays in sight in every figure. The four small iron helms hang on the front of his belt in every figure. The pauldrons, the mail shirt, the red scarf and the fur kilt do not change from figure to figure. The helms are plain: no marks, no signs, no letters on anything.
 ```
+
+## The fall out of its opening, a look (Dec 8, 2026, 3:54 AM MT): NOTHING OF IT IN THE GAME, NO PICTURE MADE OR CHANGED, NO TAKE
+
+WHY: a big body killed in its opening holds the opening's key through the hitstop once the dead item keeps the scene's bit `open` (src/world/bodies/big/big.ts), and then falls from death-1. The lead's ruling of Dec 8, 2026, 3:41 AM MT: "the first key of the fall BODY BY BODY through ONE door in big.ts (the clips of a body may name the key its fall begins on out of an opening; absent: death-1, as today) ... each named only after its own sheet and my look." This is that sheet. NO KEY IS NAMED FOR THIS BODY in any code.
+
+THE SHEET: `proof/Dusk Knight - Work In Progress - The Giant Boar Raider killed in its opening, the fall key by key from death-1 and from death-2, laid by script at the size of the upright phone, main 17fae168 - 2802x1056.jpg` (674208 B; record `proof/KNEE-FALL.json`), by `src/world/bodies/big/dev/knee-fall-sheet.py`: LAID BY SCRIPT from `keys/` and `edge/` at the upright phone's pixels a L (read from the Quarrelmaster's record `AT-PLAY-pjam-pdeath.json`), NOT by the game's painter (no shadow, no squash, no recoil, no flash, no fading). Two rows: no key named, and death-2 named.
+
+MEASURED, the paint's height of each key as a share of open-1: death-1 1.13, death-2 1.05, death-3 0.63.
+
+MY EYE (STATED, the cells at true size): in his opening he stoops low on bent legs, leaning on the cleaver; death-1 stands thrown back, the cleaver flung; death-2 is down on his knees behind the shield. From death-2 he does not rise.
+
+MY PICK: death-2. Not named before the lead's look.
+
+NOT NAMED, 4:49 AM MT of Dec 8, 2026, by the lead's ruling of 4:21 AM MT on this sheet (his words): "NOT NAMED: the Giant Boar Raider (in his opening he stands on his feet, stooped; death-1 reads as the blow throwing him upright and back; named, the first giant a player meets would hold one key for two of the three shares of his fall)". "Both are working picks". No key is named for this body in any code: killed in its opening it keeps the opening's key through the freeze (the scene's bit, from 8993eec9) and falls from death-1, as every death. HELD BY `tests/world/bodies/big/death-in-opening.test.ts`.

@@ -1,0 +1,67 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Giant Sandstone Golem killed in its opening, the fall key by key from death-1 and from death-3, laid by script at the size of the upright phone, main 17fae168 - 5208x1004.jpg",
+ "bytes": 1069136,
+ "sha256": "3632ef87e2e964872289ad4a12ef27f4aae1f46c9b7417333f052cdf4e381d78",
+ "madeFrom": "main 17fae168",
+ "window": "upright phone",
+ "pxAL": 96.4417,
+ "pxALReadFrom": "AT-PLAY-pjam-pdeath.json",
+ "laidBy": "src/world/bodies/big/dev/knee-fall-sheet.py: by script from keys/ and edge/, not by the game's painter",
+ "opening": "open-2",
+ "named": "death-3",
+ "paintHeightPx": {
+  "open-2": 338,
+  "death-1": 394,
+  "death-2": 382,
+  "death-3": 332,
+  "death-4": 329,
+  "death-5": 221,
+  "death-6": 140
+ },
+ "shareOfTheOpening": {
+  "open-2": 1.0,
+  "death-1": 1.17,
+  "death-2": 1.13,
+  "death-3": 0.98,
+  "death-4": 0.97,
+  "death-5": 0.65,
+  "death-6": 0.41
+ },
+ "rows": [
+  {
+   "row": "NO KEY NAMED: the fall from its first key",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-1",
+    "death-2",
+    "death-3",
+    "death-4",
+    "death-5",
+    "death-6"
+   ]
+  },
+  {
+   "row": "THE KEY death-3 NAMED: it stands through the shares before it and its own",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-3",
+    "death-3",
+    "death-3",
+    "death-4",
+    "death-5",
+    "death-6"
+   ]
+  }
+ ],
+ "keysSha256": {
+  "open-2": "d436c9522981d66d32827726d41e319df6630fc2eea9f2e11a388ebe51f8c00d",
+  "death-1": "d874532f62bb0eef7ef5aa64e01eabb3de73babf6153afcc5fa2ca5dd5bcee9e",
+  "death-2": "7f78caed1d93b0d513973d498976f1505a1e37e9be8e5d8031f63e5fc40a4b28",
+  "death-3": "8a61f0430261a159921ac85f4267784b9a2dbc1fe6e4e7d738aeb55be05d4cfc",
+  "death-4": "1db6e26d0d2acc96da8cb483848dcba4118454af063bb2cba021e613d68c378c",
+  "death-5": "f3dcabc9d510a57ec8c28cb3eda8c767df1acd23207451d255338061ec7ae0d4",
+  "death-6": "6cd5c717cff4f602cc9ada304ef51cb1d62e7325508fe94c54bce5903e5a8660"
+ }
+}

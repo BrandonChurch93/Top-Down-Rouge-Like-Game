@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, settingNumber, settingWord } from '../../../src/data/index';
 import { ANY, lookFor, unregister } from '../../../src/world/index';
-import { MARK_ROWS, cardOf, dangerPalette, fill, guarded, installMarks, painterFaults, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
+import { MARK_ROWS, STATUS_ROWS, cardOf, dangerPalette, fill, guarded, installMarks, painterFaults, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
 import { casesOf } from '../../../src/scenes/level/table';
 import * as sceneKinds from '../../../src/scenes/level/kinds';
 import { CUT_BEHIND, keptLane, laneOf } from '../../../src/scenes/level/footprint';
@@ -558,8 +558,12 @@ describe('the rows', () => {
   it('registers its rows through the seam, and a second call changes nothing', () => {
     const seen: string[] = [];
     expect(installMarks((kind, look, form) => { seen.push(`${kind}|${look}|${form}`); })).toBe(MARK_ROWS.length);
-    // The facing blade's row (facing.ts; the scene's item of kind warning with the look facing) comes last.
-    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|going|*', 'ring|coming|*', 'warning|facing|*']);
+    // The facing blade's row (facing.ts; the scene's item of kind warning with the look facing) comes last of
+    // the rows of the dangers; after them the rows of the status marks over a foe (MARKS 165, status-item.test.ts).
+    const dangers = MARK_ROWS.length - STATUS_ROWS.length;
+    expect(STATUS_ROWS.length).toBeGreaterThan(0);
+    expect(seen.slice(dangers).every((row) => row.startsWith('status|') && row.endsWith(`|${ANY}`))).toBe(true);
+    expect(seen.slice(0, dangers)).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|going|*', 'ring|coming|*', 'warning|facing|*']);
     // The ring of a hit on the rider is no row of this part since MARKS 13 (index.ts, MARK_ROWS).
     expect(seen.join(' ')).not.toContain('riderHit');
     try {
@@ -831,7 +835,10 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
     // the scene's list equal to the cases with a card, and this look has none). The row is asked for its own
     // look wherever the scene's list holds it not, with the scene's switch FACING_MARK or without.
     const aheadFacing = isList && look === 'facing' && !listed.some(([l]) => l === look);
-    const ahead = aheadFacing || (isList && look === COMING_LOOK && !('RING_COMING' in sceneKinds) && !listed.some(([l]) => l === look));
+    // The row of a body's status marks (MARKS 165) is an item of the scene's own with no stand-in: the scene's
+    // table of stand-ins names no such look, and the row is asked for its own (status-item.test.ts holds the rest).
+    const aheadStatus = isList && kind === 'status' && !listed.some(([l]) => l === look);
+    const ahead = aheadFacing || aheadStatus || (isList && look === COMING_LOOK && !('RING_COMING' in sceneKinds) && !listed.some(([l]) => l === look));
     const cases: [string, string][] = isList && !ahead ? listed.filter(([l]) => look === ANY || l === look) : look === ANY ? [] : [[look, '']];
     it(`the row ${kind}${look === ANY ? '' : ` ${look}`}: the scene names its looks, ${cases.length} cases`, () => {
       expect(cases.length).toBeGreaterThan(0);

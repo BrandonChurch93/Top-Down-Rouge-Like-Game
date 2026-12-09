@@ -1,0 +1,2097 @@
+{
+ "note": "THE WIDER MEASURE OF THE WORDS UNDER A SHADE (node tests/ui/words-middle-page-check.mjs --looks=tests/ui/words-middle-looks-shade.json; about a quarter of an hour, not a round's check): by window, the moments found on Dec 7, 2026 (over trial/t58-cut1 4b557790) to hold a shade with words under it: 397 looks. It names no kinds: clauses (2) and (4) ask nothing of it; clause (3) judges every word of each look, under the shade and over it. KNOWN, NOT CURED, as on main: upright phone, fusion/fusion_m4, the three lines of what a fusion gives on pill.dark.plain.h160, 3.1 px too low (no word under a shade): this table is RED by that one row.",
+ "looks": {
+  "wide": [
+   {
+    "screen": "abandon_confirm",
+    "moment": "abandon",
+    "kinds": []
+   },
+   {
+    "screen": "abandon_confirm",
+    "moment": "abandon_and_ride",
+    "kinds": []
+   },
+   {
+    "screen": "abandon_confirm",
+    "moment": "focus_cancel",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_new",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_new",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_new_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_new_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "focus_trap",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "focus_trap",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_loadout",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_loadout",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_store",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_store",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_banners_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_banners_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_card_frames_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_card_frames_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_dyes_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_dyes_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_horse_cloth_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_horse_cloth_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "single_purchase",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "single_purchase",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "starter_weapon",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "starter_weapon",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "upgrade_rank",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "upgrade_rank",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_burst",
+    "kinds": []
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_lands",
+    "kinds": []
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_open",
+    "kinds": []
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_overflow",
+    "kinds": []
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_peak_five",
+    "kinds": []
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_peak_one",
+    "kinds": []
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_peak_three",
+    "kinds": []
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_summary_no_redraw",
+    "kinds": []
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_summary_one",
+    "kinds": []
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_summary_redraw_0",
+    "kinds": []
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_summary_redraw_1",
+    "kinds": []
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_war_chest",
+    "kinds": []
+   },
+   {
+    "screen": "controller_lost",
+    "moment": "ctrl_lost_over_overlay",
+    "kinds": []
+   },
+   {
+    "screen": "credits",
+    "moment": "from_settings_paused",
+    "kinds": []
+   },
+   {
+    "screen": "delete_save",
+    "moment": "step1",
+    "kinds": []
+   },
+   {
+    "screen": "delete_save",
+    "moment": "step2",
+    "kinds": []
+   },
+   {
+    "screen": "end_run_confirm",
+    "moment": "end_run_confirm",
+    "kinds": []
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m1",
+    "kinds": []
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m2",
+    "kinds": []
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m3",
+    "kinds": []
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m4",
+    "kinds": []
+   },
+   {
+    "screen": "evolve_fuse_choice",
+    "moment": "choice_one_evolution",
+    "kinds": []
+   },
+   {
+    "screen": "evolve_fuse_choice",
+    "moment": "choice_one_fusion",
+    "kinds": []
+   },
+   {
+    "screen": "evolve_fuse_choice",
+    "moment": "choice_two_changes",
+    "kinds": []
+   },
+   {
+    "screen": "fusion",
+    "moment": "fusion_m1",
+    "kinds": []
+   },
+   {
+    "screen": "fusion",
+    "moment": "fusion_m2",
+    "kinds": []
+   },
+   {
+    "screen": "fusion",
+    "moment": "fusion_m3",
+    "kinds": []
+   },
+   {
+    "screen": "fusion",
+    "moment": "fusion_m4",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "focus_cancel",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "invalid",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "paste_empty",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "preview_valid",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "rejected_newer",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "rejected_unknown",
+    "kinds": []
+   },
+   {
+    "screen": "leave_prompt",
+    "moment": "leave_prompt",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_fallback_only",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_fallback_only",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_held_card",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_held_card",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_pick_banish",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_pick_banish",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_pick_hold",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_pick_hold",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_short_one_item_heal_gold",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_short_one_item_heal_gold",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_short_two_items_heal",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_short_two_items_heal",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_standard",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_standard",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_tools_used_up",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_tools_used_up",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_build",
+    "kinds": []
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_stats",
+    "kinds": []
+   },
+   {
+    "screen": "refund_confirm",
+    "moment": "refund",
+    "kinds": []
+   },
+   {
+    "screen": "refund_confirm",
+    "moment": "refund",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "refund_confirm",
+    "moment": "refund_with_saved_run",
+    "kinds": []
+   },
+   {
+    "screen": "refund_confirm",
+    "moment": "refund_with_saved_run",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "capture",
+    "kinds": []
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "capture_pad",
+    "kinds": []
+   },
+   {
+    "screen": "restart_confirm",
+    "moment": "restart_confirm",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "boss_note",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "boss_note",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "discard_prompt",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "focus_resume",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "incompatible",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "panel",
+    "kinds": []
+   },
+   {
+    "screen": "settings",
+    "moment": "save_from_pause",
+    "kinds": []
+   },
+   {
+    "screen": "settings",
+    "moment": "save_from_pause",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "teach_captions",
+    "moment": "teach_first_chest_summary",
+    "kinds": []
+   },
+   {
+    "screen": "teach_captions",
+    "moment": "teach_first_hand",
+    "kinds": []
+   },
+   {
+    "screen": "teach_captions",
+    "moment": "teach_second_hand",
+    "kinds": []
+   }
+  ],
+  "ipad": [
+   {
+    "screen": "abandon_confirm",
+    "moment": "abandon",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "focus_trap",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "focus_trap",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_burst",
+    "kinds": []
+   },
+   {
+    "screen": "controller_lost",
+    "moment": "ctrl_lost_live",
+    "kinds": []
+   },
+   {
+    "screen": "delete_save",
+    "moment": "step1",
+    "kinds": []
+   },
+   {
+    "screen": "end_run_confirm",
+    "moment": "end_run_confirm",
+    "kinds": []
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m1",
+    "kinds": []
+   },
+   {
+    "screen": "evolve_fuse_choice",
+    "moment": "choice_one_evolution",
+    "kinds": []
+   },
+   {
+    "screen": "fusion",
+    "moment": "fusion_m1",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "focus_cancel",
+    "kinds": []
+   },
+   {
+    "screen": "leave_prompt",
+    "moment": "leave_prompt",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_fallback_only",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_fallback_only",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_build",
+    "kinds": []
+   },
+   {
+    "screen": "refund_confirm",
+    "moment": "refund",
+    "kinds": []
+   },
+   {
+    "screen": "refund_confirm",
+    "moment": "refund",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "restart_confirm",
+    "moment": "restart_confirm",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "boss_note",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "boss_note",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "abandon_confirm",
+    "moment": "abandon_and_ride",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_loadout",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_loadout",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_lands",
+    "kinds": []
+   },
+   {
+    "screen": "controller_lost",
+    "moment": "ctrl_lost_over_overlay",
+    "kinds": []
+   },
+   {
+    "screen": "delete_save",
+    "moment": "step2",
+    "kinds": []
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m2",
+    "kinds": []
+   },
+   {
+    "screen": "evolve_fuse_choice",
+    "moment": "choice_one_fusion",
+    "kinds": []
+   },
+   {
+    "screen": "fusion",
+    "moment": "fusion_m2",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "invalid",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_held_card",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_held_card",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_stats",
+    "kinds": []
+   },
+   {
+    "screen": "refund_confirm",
+    "moment": "refund_with_saved_run",
+    "kinds": []
+   },
+   {
+    "screen": "refund_confirm",
+    "moment": "refund_with_saved_run",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "capture",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "discard_prompt",
+    "kinds": []
+   },
+   {
+    "screen": "abandon_confirm",
+    "moment": "focus_cancel",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_new",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_new",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_store",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_store",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_open",
+    "kinds": []
+   },
+   {
+    "screen": "credits",
+    "moment": "from_settings_paused",
+    "kinds": []
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m3",
+    "kinds": []
+   },
+   {
+    "screen": "evolve_fuse_choice",
+    "moment": "choice_two_changes",
+    "kinds": []
+   },
+   {
+    "screen": "fusion",
+    "moment": "fusion_m3",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "paste_empty",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_pick_banish",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_pick_banish",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "capture_pad",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "focus_resume",
+    "kinds": []
+   },
+   {
+    "screen": "teach_captions",
+    "moment": "teach_first_chest_summary",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_new_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_new_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_overflow",
+    "kinds": []
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m4",
+    "kinds": []
+   },
+   {
+    "screen": "fusion",
+    "moment": "fusion_m4",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "preview_valid",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_pick_hold",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_pick_hold",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "incompatible",
+    "kinds": []
+   },
+   {
+    "screen": "teach_captions",
+    "moment": "teach_first_hand",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_banners_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_banners_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_peak_five",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "rejected_newer",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_short_one_item_heal_gold",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_short_one_item_heal_gold",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "panel",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_card_frames_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_card_frames_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_peak_one",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "rejected_unknown",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_short_two_items_heal",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_short_two_items_heal",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_dyes_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_dyes_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_peak_three",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_standard",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_standard",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_horse_cloth_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_horse_cloth_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_summary_no_redraw",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_tools_used_up",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_tools_used_up",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "teach_captions",
+    "moment": "teach_second_hand",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "single_purchase",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "single_purchase",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_summary_one",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "starter_weapon",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "starter_weapon",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_summary_redraw_0",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "upgrade_rank",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "upgrade_rank",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_summary_redraw_1",
+    "kinds": []
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_war_chest",
+    "kinds": []
+   },
+   {
+    "screen": "settings",
+    "moment": "save_from_pause",
+    "kinds": []
+   },
+   {
+    "screen": "settings",
+    "moment": "save_from_pause",
+    "kinds": [],
+    "live": true
+   }
+  ],
+  "phoneUpright": [
+   {
+    "screen": "abandon_confirm",
+    "moment": "abandon",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "focus_trap",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "focus_trap",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_burst",
+    "kinds": []
+   },
+   {
+    "screen": "controller_lost",
+    "moment": "ctrl_lost_live",
+    "kinds": []
+   },
+   {
+    "screen": "delete_save",
+    "moment": "step1",
+    "kinds": []
+   },
+   {
+    "screen": "end_run_confirm",
+    "moment": "end_run_confirm",
+    "kinds": []
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m1",
+    "kinds": []
+   },
+   {
+    "screen": "evolve_fuse_choice",
+    "moment": "choice_one_evolution",
+    "kinds": []
+   },
+   {
+    "screen": "fusion",
+    "moment": "fusion_m1",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "focus_cancel",
+    "kinds": []
+   },
+   {
+    "screen": "leave_prompt",
+    "moment": "leave_prompt",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_fallback_only",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_fallback_only",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_build",
+    "kinds": []
+   },
+   {
+    "screen": "refund_confirm",
+    "moment": "refund",
+    "kinds": []
+   },
+   {
+    "screen": "refund_confirm",
+    "moment": "refund",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "restart_confirm",
+    "moment": "restart_confirm",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "boss_note",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "boss_note",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "revive_prompt",
+    "moment": "revive_prompt",
+    "kinds": []
+   },
+   {
+    "screen": "abandon_confirm",
+    "moment": "abandon_and_ride",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_loadout",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_loadout",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_lands",
+    "kinds": []
+   },
+   {
+    "screen": "controller_lost",
+    "moment": "ctrl_lost_over_overlay",
+    "kinds": []
+   },
+   {
+    "screen": "delete_save",
+    "moment": "step2",
+    "kinds": []
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m2",
+    "kinds": []
+   },
+   {
+    "screen": "evolve_fuse_choice",
+    "moment": "choice_one_fusion",
+    "kinds": []
+   },
+   {
+    "screen": "fusion",
+    "moment": "fusion_m2",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "invalid",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_held_card",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_held_card",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_stats",
+    "kinds": []
+   },
+   {
+    "screen": "refund_confirm",
+    "moment": "refund_with_saved_run",
+    "kinds": []
+   },
+   {
+    "screen": "refund_confirm",
+    "moment": "refund_with_saved_run",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "capture_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "discard_prompt",
+    "kinds": []
+   },
+   {
+    "screen": "abandon_confirm",
+    "moment": "focus_cancel",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_new",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_new",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_store",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_store",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_open",
+    "kinds": []
+   },
+   {
+    "screen": "credits",
+    "moment": "from_settings_paused",
+    "kinds": []
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m3",
+    "kinds": []
+   },
+   {
+    "screen": "evolve_fuse_choice",
+    "moment": "choice_two_changes",
+    "kinds": []
+   },
+   {
+    "screen": "fusion",
+    "moment": "fusion_m3",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "paste_empty",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_pick_banish",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_pick_banish",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "capture_pad_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "focus_resume",
+    "kinds": []
+   },
+   {
+    "screen": "teach_captions",
+    "moment": "teach_first_chest_summary",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_new_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_new_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_overflow",
+    "kinds": []
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m4",
+    "kinds": []
+   },
+   {
+    "screen": "fusion",
+    "moment": "fusion_m4",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "preview_valid",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_pick_hold",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_pick_hold",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "incompatible",
+    "kinds": []
+   },
+   {
+    "screen": "teach_captions",
+    "moment": "teach_first_hand",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_banners_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_banners_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_peak_five",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "rejected_newer",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_short_one_item_heal_gold",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_short_one_item_heal_gold",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "over_title",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_card_frames_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_card_frames_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_peak_one",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "rejected_unknown",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_short_two_items_heal",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_short_two_items_heal",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "panel",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_dyes_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_dyes_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_peak_three",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_standard",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_standard",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_horse_cloth_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_horse_cloth_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_summary_no_redraw",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_tools_used_up",
+    "kinds": []
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_tools_used_up",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "teach_captions",
+    "moment": "teach_second_hand",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "single_purchase",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "single_purchase",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_summary_one",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "starter_weapon",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "starter_weapon",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_summary_redraw_0",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "upgrade_rank",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "upgrade_rank",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_summary_redraw_1",
+    "kinds": []
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_war_chest",
+    "kinds": []
+   },
+   {
+    "screen": "settings",
+    "moment": "save_from_pause",
+    "kinds": []
+   },
+   {
+    "screen": "settings",
+    "moment": "save_from_pause",
+    "kinds": [],
+    "live": true
+   }
+  ],
+  "phoneSideways": [
+   {
+    "screen": "abandon_confirm",
+    "moment": "abandon",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "focus_trap",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "focus_trap",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_burst",
+    "kinds": []
+   },
+   {
+    "screen": "controller_lost",
+    "moment": "ctrl_lost_live",
+    "kinds": []
+   },
+   {
+    "screen": "delete_save",
+    "moment": "step1",
+    "kinds": []
+   },
+   {
+    "screen": "end_run_confirm",
+    "moment": "end_run_confirm",
+    "kinds": []
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m1",
+    "kinds": []
+   },
+   {
+    "screen": "fusion",
+    "moment": "fusion_m1",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "focus_cancel",
+    "kinds": []
+   },
+   {
+    "screen": "leave_prompt",
+    "moment": "leave_prompt",
+    "kinds": []
+   },
+   {
+    "screen": "refund_confirm",
+    "moment": "refund",
+    "kinds": []
+   },
+   {
+    "screen": "refund_confirm",
+    "moment": "refund",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "restart_confirm",
+    "moment": "restart_confirm",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "boss_note",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "boss_note",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "revive_prompt",
+    "moment": "revive_prompt",
+    "kinds": []
+   },
+   {
+    "screen": "abandon_confirm",
+    "moment": "abandon_and_ride",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_loadout",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_loadout",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_lands",
+    "kinds": []
+   },
+   {
+    "screen": "controller_lost",
+    "moment": "ctrl_lost_over_overlay",
+    "kinds": []
+   },
+   {
+    "screen": "delete_save",
+    "moment": "step2",
+    "kinds": []
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m2",
+    "kinds": []
+   },
+   {
+    "screen": "fusion",
+    "moment": "fusion_m2",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "invalid",
+    "kinds": []
+   },
+   {
+    "screen": "refund_confirm",
+    "moment": "refund_with_saved_run",
+    "kinds": []
+   },
+   {
+    "screen": "refund_confirm",
+    "moment": "refund_with_saved_run",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "capture_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "discard_prompt",
+    "kinds": []
+   },
+   {
+    "screen": "abandon_confirm",
+    "moment": "focus_cancel",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_new",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_new",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_store",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_store",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_open",
+    "kinds": []
+   },
+   {
+    "screen": "credits",
+    "moment": "from_settings_paused",
+    "kinds": []
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m3",
+    "kinds": []
+   },
+   {
+    "screen": "fusion",
+    "moment": "fusion_m3",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "paste_empty",
+    "kinds": []
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "capture_pad_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "focus_resume",
+    "kinds": []
+   },
+   {
+    "screen": "teach_captions",
+    "moment": "teach_first_chest_summary",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_new_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_new_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_overflow",
+    "kinds": []
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m4",
+    "kinds": []
+   },
+   {
+    "screen": "fusion",
+    "moment": "fusion_m4",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "preview_valid",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "incompatible",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_banners_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_banners_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_peak_five",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "rejected_newer",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "panel",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_card_frames_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_card_frames_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_peak_one",
+    "kinds": []
+   },
+   {
+    "screen": "import_save",
+    "moment": "rejected_unknown",
+    "kinds": []
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "tile_name",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_dyes_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_dyes_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_peak_three",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_horse_cloth_not_approved",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "look_horse_cloth_not_approved",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_summary_no_redraw",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "single_purchase",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "single_purchase",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_summary_one",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "starter_weapon",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "starter_weapon",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_summary_redraw_0",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "upgrade_rank",
+    "kinds": []
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "upgrade_rank",
+    "kinds": [],
+    "live": true
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_summary_redraw_1",
+    "kinds": []
+   }
+  ]
+ }
+}

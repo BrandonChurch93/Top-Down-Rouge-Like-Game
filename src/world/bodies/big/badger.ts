@@ -45,6 +45,16 @@ import { bigTimes, bossMovePoseRate, bossRunPoseRate, bossShadowShare, codeMotio
 export const BADGER_PART: PartName = 'body-la1-powder-badger';
 
 /**
+ * HIS DEATH WITH THE SINGED PAW: THE FALL BEGINS ON THE KEY IN WHICH HE SITS (./big.ts, BigClips.openFall). RULED by
+ * the lead on Dec 8, 2026, 4:21 AM MT on his sheet (assets-src/body-la1-powder-badger/proof/, KNEE-FALL.json):
+ * "Powder-Badger death-2 (he sits, death-1 stands him up; the jump of his keg is a fault of the keys either way: a
+ * row for the keeper, owner you, no cure ordered now)". The key stands through the first key's ticks and its own;
+ * the fall takes the ticks it took. A death with no bit `open` on the dead item is the death of before. To undo:
+ * this word and its line in the clips of `badgerBody`.
+ */
+const SIT_FALL = 2;
+
+/**
  * The words the Bombardier's bag gives the regular form's three attacks and the Great Barrel the stronger form's
  * loop adds, and each one's kit card (src/sim/boss/bombardier.ts).
  */
@@ -199,6 +209,7 @@ export function badgerBody(part: PartName = BADGER_PART): BigBody {
     rest: even(n('rest'), times.rest),
     flinch: even(n('flinch'), times.flinch),
     deathKeys: n('death'),
+    openFall: SIT_FALL,
     attacks: [
       // The Keg Lob's strike lasts from the first ring's burst to the last's (bombardier.ts, `next`: "The strike
       // lasts until the last ring has burst"): the gaps of the kegs after the first, and the last ring's own time.

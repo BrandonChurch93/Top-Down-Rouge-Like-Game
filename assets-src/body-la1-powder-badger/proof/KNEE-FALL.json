@@ -1,0 +1,52 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Powder-Badger killed in its opening, the fall key by key from death-1 and from death-2, laid by script at the size of the upright phone, main 17fae168 - 2562x1048.jpg",
+ "bytes": 603760,
+ "sha256": "0119332610ef088e73a64e1258a74a26a72b36e0e3f2717fa453f3eb2869f5e5",
+ "madeFrom": "main 17fae168",
+ "window": "upright phone",
+ "pxAL": 96.4417,
+ "pxALReadFrom": "AT-PLAY-pjam-pdeath.json",
+ "laidBy": "src/world/bodies/big/dev/knee-fall-sheet.py: by script from keys/ and edge/, not by the game's painter",
+ "opening": "open-1",
+ "named": "death-2",
+ "paintHeightPx": {
+  "open-1": 480,
+  "death-1": 522,
+  "death-2": 476,
+  "death-3": 395
+ },
+ "shareOfTheOpening": {
+  "open-1": 1.0,
+  "death-1": 1.09,
+  "death-2": 0.99,
+  "death-3": 0.82
+ },
+ "rows": [
+  {
+   "row": "NO KEY NAMED: the fall from its first key",
+   "cells": [
+    "open-1",
+    "open-1",
+    "death-1",
+    "death-2",
+    "death-3"
+   ]
+  },
+  {
+   "row": "THE KEY death-2 NAMED: it stands through the shares before it and its own",
+   "cells": [
+    "open-1",
+    "open-1",
+    "death-2",
+    "death-2",
+    "death-3"
+   ]
+  }
+ ],
+ "keysSha256": {
+  "open-1": "01ff52e9e641af495f1b1479bcfea5764bea8d3fd758afbe7a1752a059a5cd0c",
+  "death-1": "66e514c0b2814220133ab214d5de269511036f39737d0df364ed4c941452d7f9",
+  "death-2": "1a8325bbb9dac99d16d4e1da934f14c2e4b4adda533df0cf73622abeee8e35dc",
+  "death-3": "d7353a7e745ea50e5be22dd9b5b8304afd4ae08fbc9668f10a56866378dce346"
+ }
+}
