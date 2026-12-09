@@ -39,6 +39,11 @@
 // for `it.fails`, take `EXPECTED FAIL D1 (...): ` off the title, and take the row out of the kept list;
 // vitest reds the expected fail from the day the cure makes it pass.
 //
+// FLIPPED (Dec 9, 2026, the enemies builder, in the sha of the cure: src/sim/enemies/lands/la6.ts,
+// carriesCinder): the clause is a plain test and its row is out of the kept list. The cure's pick of the
+// thing named above as not settled (l.517): the death is the arena's boundary first and the rule after, so
+// the giant's own Cinder Fall is laid after the boundary and runs its tell and its strike whole.
+//
 // No number of the game is typed: the rule's name and its carriers are the data's table of the lands'
 // lessons, the fights the data's levels, the tell the card's own measure, the view the contract's view of 1
 // BY NAME (./ride.ts, VIEW_OF_ONE; the lead's rule of Dec 5, 2026, 7:55 PM MT, (ii)).
@@ -176,7 +181,7 @@ describe(`Land ${LAND}: a giant whose regular carries ${RULE} carries it (ENEMIE
       expect(played.byWeapon).toBe(true);
     }, FIGHT_RIDE_MS);
 
-    it.fails(`EXPECTED FAIL D1 (game-plan/ENEMIES-bosses.md l.612, ENEMIES-behaviours.md l.159, l.583, boss-cards/LA6-ashen-citadel.md l.193, l.207; the cure is enemies_builder's): the ${giant.name} of ${giant.id}, killed by a hit: the ring of ${RULE} is told at its final feet`, () => {
+    it(`the ${giant.name} of ${giant.id}, killed by a hit: the ring of ${RULE} is told at its final feet`, () => {
       const played = playedOf(giant);
       // The rule: its mark in its tell at the final feet, of the card's radius.
       const atFeet = played.marks.filter((m) => played.fell !== null && same(m, played.fell));
