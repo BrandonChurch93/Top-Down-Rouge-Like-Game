@@ -26,6 +26,8 @@ const ONE_ROW_SHARE = 0.5;
 const PICTURE_SHARE = 0.6;
 const GROUND_SHARE = 0.5;
 const SEEN_ALPHA = 0.2;
+/** A rule (a line a plate draws between its picture and its words) is a filled shape at least so many times as high as it is wide. */
+const RULE_SLIM = 8;
 /** The least a seat's rule is drawn thick, in px (src/ui/seat.ts `seatIn`'s `hair`, as the painter passes it). */
 const RULE_HAIR_PX = 1;
 
@@ -217,10 +219,13 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       // than the plate's flat ends (its studs stand outside them, src/ui/part-edges.json), by the box; and, beside a picture, the word with the picture
       // against the box, and the word in the room the pictures leave.
       const bx = cr.x + cr.width / HALF; const cx = (x0 + x1) / HALF;
-      const pics = block ? [] : items.map((p, q) => [p, q]).filter(([p, q]) => q !== j && q < upto && p.kind !== 'text' && (q > j ? seen(p) : (p.piece !== undefined && p.piece !== null && (p.alpha ?? 1) > 0)) && !partOf(p).startsWith('bar.')
+      const beside = block ? [] : items.map((p, q) => [p, q]).filter(([p, q]) => q !== j && q < upto && p.kind !== 'text' && (q > j ? seen(p) : (p.piece !== undefined && p.piece !== null && (p.alpha ?? 1) > 0)) && !partOf(p).startsWith('bar.')
         && Math.min(p.rect.x + p.rect.width, cr.x + cr.width) - Math.max(p.rect.x, cr.x) < PICTURE_SHARE * cr.width
         && p.rect.x < cr.x + cr.width && p.rect.x + p.rect.width > cr.x && p.rect.y < y1 && p.rect.y + p.rect.height > y0
-        && p.rect.y + p.rect.height / HALF >= cr.y && p.rect.y + p.rect.height / HALF <= cr.y + cr.height && !holds(p.rect, cx, (y0 + y1) / HALF)).map(([p]) => p.rect);
+        && p.rect.y + p.rect.height / HALF >= cr.y && p.rect.y + p.rect.height / HALF <= cr.y + cr.height && !holds(p.rect, cx, (y0 + y1) / HALF)).map(([p]) => p);
+      const pics = beside.map((p) => p.rect);
+      // A rule: a filled shape that is no piece of the kit and no picture of the game, a line standing up (`RULE_SLIM` times as high as it is wide, or more).
+      const rules = beside.filter((p) => (p.piece === undefined || p.piece === null) && p.art !== true && p.rect.width * RULE_SLIM <= p.rect.height).map((p) => p.rect);
       // The word's OWN picture (the composer lays the two as one group, src/ui/beside.ts): by its ink where the page read it (`icon`), else by its room.
       const own = [];
       for (const [k, t] of ws) {
@@ -242,7 +247,14 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       let L = kl.ink[0] - kl.face[0]; let R = kr.face[2] - (kr.ink[2] - 1);
       if (x0 - cr.x >= 0 && x0 - cr.x < L) L = x0 - cr.x;
       if (cr.x + cr.width - x1 >= 0 && cr.x + cr.width - x1 < R) R = cr.x + cr.width - x1;
-      const paint = [(L - R) / HALF, cx - (Math.max(x0 - L, il) + Math.min(x1 + R, irr)) / HALF];
+      // THE PAINT ENDS AT A RULE (the lead's order of Dec 8, 2026, 9:26 PM MT, the across of Defeat's plate.stat): the page reads the ground left and right of the ink
+      // as the median of its rows (tests/ui/words-middle-inpage.js `face`), and a rule whose ends fade, shorter than a label over its figure, does not stand in most
+      // rows of either word: the ground ran on past it to the icon. Where the ground as read runs on past THE WHOLE of a rule beside the word (a filled shape that is
+      // no piece of the kit, a line standing up), it ends at the rule's nearer side. Every other picture is read by the paint as before, and so is a word with no rule beside it.
+      const [gl, gr] = [x0 - L, x1 + R];
+      const [ruleL, ruleR] = [Math.max(-Infinity, ...rules.filter((p) => p.x + p.width / HALF < cx && p.x >= gl).map((p) => p.x + p.width)), Math.min(Infinity, ...rules.filter((p) => p.x + p.width / HALF >= cx && p.x + p.width <= gr).map((p) => p.x))];
+      const [pl, pr] = [Math.max(gl, ruleL), Math.min(gr, ruleR)];
+      const paint = [cx - (pl + pr) / HALF, cx - (Math.max(pl, il) + Math.min(pr, irr)) / HALF];
       // A word alone on its row: on the middle of the face, by the paint and by the box, where they agree. BESIDE A PICTURE there are places a word may
       // rightly stand: on the middle of the face (`face`, by the box); in the middle of the room the pictures leave (`room`, ruling (C); by the paint, which
       // ends at a picture, and by the pictures' boxes); WITH ITS OWN PICTURE as one on the middle of the face (`pair`) or of the room the other pictures leave
