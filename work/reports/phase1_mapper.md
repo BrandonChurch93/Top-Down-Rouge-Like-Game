@@ -1,5 +1,30 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 1:20 PM MT, Dec 9: OWED rev 217 handed in
+
+- REV 217: `80296947b238b935746e052cd2085fc6c7af7298` on `agent/phase2-map`, one commit over rev 216 (`2f16e3c3`), `work/OWED.md` alone; written 1:11 PM MT, pushed 1:18 PM MT, handed in to the lead by mail at 1:19 PM MT (each a clock read). `src/data/MANIFEST.json` NOT moved; no ride stored, none moved. No fetch, no merge.
+- SCOPE: eight mails, six of the lead's (12:24, 12:29, 12:33, 12:37, 12:38, 12:44 PM MT; his things 390 to 419) and two of builders of 12:46 PM MT (the weapons', the second screens' helper's). Each kept as a file and quoted on its row.
+- NOT IN IT, kept as files for rev 218, NOT DONE: the marks' painter's of 12:51 PM MT, the capture's builder's of 12:53 PM MT, the sandbox prober's of 12:54 PM MT, the rider and field's builder's of 1:00 PM MT, the contract's builder's of 1:06 PM MT, the marks' painter's second of 1:06 PM MT, the lead's RULE 24 of 1:08 PM MT, the capture's builder's of 1:15 PM MT. The page names the first seven; the eighth came while the page was being made.
+- MEASURED on the page: 1204 open of 2350 ids; the lead 476, nothing 355, another owner 186, Brandon 81, not owed 75, UNKNOWN 29, the data 2. 10 new (O2341 to O2350), 8 closed (O498, O585, O865, O922, O1151, O1231, O1470, O2323), 10 under another wait (O954, O1193, O2097, O2302, O2307, O2312, O2316, O2334, O2337, O2339). The mark of the first ten minutes: 46 open rows, unchanged.
+- MEASURED on `80296947`, niced, alone on this machine: `npm run parts -- --check` PASS; `npx vitest run tests/tools/parts` 7 files, 54 passed, 0 failed, 0 skipped. NOT RUN: the whole npm test, tsc, the build.
+- PICKS of this rev, each with its reason, each marked on its row (the lead's RULE 24 asks the reason in the record):
+  - O2341, O2343, O2346 are rows of their own under the builder ordered: the lead left the placing to me, and a row under the builder who must build it shows on his list as work in hand; under another builder's row it would not.
+  - The boss' builder's held `1b63bf54` is laid on O2097: the lead reads it so, and its paths are the helper's and the test of the field's option, which is what that row asks.
+  - The clause the lead names in his thing 391 (1) is laid on O2306 and told on O1940: the clause waits on the sha of O2306; the other row he offered is about what a clearing leaves, another matter.
+  - The small children of a splitter ride O2307 with the hounds and the raised bodies: the lead's ruling holds the three in one line and one cure serves them.
+  - O2333 opens no row for its two comment lines: no code changes, and a row for a sentence would count as work owed where none is.
+  - The pale ring at the Gargoyle's place is said on O2342 and is no row: the lead says it gets none before the scene's builder's line.
+  - O2339 and O2316 go from nothing to the lead on their owners' hand-in: the same as O2336 (rev 216) and O2294 (rev 214); a row whose whole thing is handed in waits on the lead's taking, and to leave it on nothing would tell its owner he still owes work. The first store of this rev had left the two on nothing; I caught it against my own practice before the push and built the store anew (the first page run was stopped at 1:07 PM MT, nothing of it pushed).
+  - O2337 goes under the lead and opens no row for what its builder saw on the built page: whether dim figures under the chest's light are a fault is a ruling a player would feel, the lead's.
+  - O2307 waits on another owner, not on the lead: his word is given, and what is owed next is the enemies' builder's cure.
+  - O584 changes its owner to the effects' painter and stays on nothing: the lead rules the scene's part done and the row his.
+  - The scope stays at the two mails of 12:46 PM MT though eight more came: the store was first built at 12:51 PM MT, and a rev that reopens for each late mail is never handed in.
+- FAULTS of mine, each said on the page: free disk MEASURED 1,185 MB at 12:54 PM MT, under the line of 1,200, by copies of my own in /tmp, cleared at once, mailed to the lead at 12:57 PM MT; one `git fetch` of my own branch at 12:38 PM MT where a plain rev makes none (no object came); rev 216 called the owner of the look sheet of the gates UNKNOWN though the row named the floors' builder (mended on O1231, O1225).
+- COULD NOT PLACE: nothing new. Nothing is laid of the two heads of the rider and field's builder, by the lead's mail of 12:44 PM MT; his own mail of 1:00 PM MT goes into rev 218. My one reading of the heads of origin is of 12:45 PM MT.
+- OWNER MAILS, low, once each, rows newly on nothing: the scene's builder (O2341, O2342, O2343), the rider and field's (O2344), the boss' (O2345), the enemies' (O2346), the sandbox prober (O2348), the third screens' helper (O2349), the effects' painter (O584).
+- FREE DISK: MEASURED 1,219 MB at 1:18 PM MT; no new tree; no dist in my trees.
+- NEXT: rev 218, the eight mails kept.
+
 ## 1:00 PM MT, Dec 9: OWED rev 217 in the making, NOT handed in
 
 - STATE: rev 217 is not pushed and not handed in. Its store was first built at 12:51 PM MT (clock read); its page is being made now, one commit over rev 216 (`2f16e3c3`), `work/OWED.md` alone, no fetch, no merge. Rev 216 is taken by the lead as the list in hand by his mail of 12:44 PM MT (STATED, his mail).
