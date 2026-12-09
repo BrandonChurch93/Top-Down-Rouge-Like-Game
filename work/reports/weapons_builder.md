@@ -47,6 +47,49 @@ THE LEAD'S ORDER OF 3:31 AM, POINT (4), "say which did": NO test of the folder h
 
 NOT DONE: the cure of the fault above (ordered at 3:57 AM as its own sha over this one: begun after this record); O1060 held by the lead's order; O158 waits on O154 and O156; the next weapon of the plan's list (Weapon 4, the Longbow) is not begun.
 
+## TESTS ALONE: THE CLAUSES OF THE LONGBOW'S PLAN LINES, EACH HELD BY A TEST (the lead's order of 5:46 AM MT Dec 9, said again 6:02 AM), AND THE RECORD OF THE RIDE-READING RUN ON 30de230f
+
+Written at 07:31:48 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. THIS SECTION STANDS BELOW THE FIRST ONE ON PURPOSE: the line of the gate's cure (30de230f) wrote its record at the top of this file, and a section laid here merges with it without a conflict.
+
+- THE SHA MEASURED: 541aafb75d27df58f0fd682978d6aa4fc0ac3db4, ONE commit over 889d53bed717868673d9a30c3b61d9de8af24d2c, on a line of its own (NOT over 30de230f, as ordered); main 988badfcc1f3260a6bc346f61221a67cef699955 under it (merged under, never rebased, never forced).
+- FILE (tests alone, no line of the rules): tests/sim/weapons/longbow_clauses.test.ts (new, 308 tests over the six rows; its own limit by name, 120,000 ms; beds at the view of 1 by name; three tests of the view's margin lay the view by hand, as wide and as high as the aim's reach, and say so; every loop a count of ticks).
+- No stored ride moves by it (STATED: no path under src/ changes). node tools/replay.mjs NOT RUN on it.
+
+MEASURED on 541aafb7, alone (tree clean before and after; free 2,287 MB after). BESIDE THE RUN: nothing; I waited on its end marker.
+- 55 files (the 54 of the sweep: 18 of the folder that name the Longbow, 27 of the folder that ride every weapon, 9 outside the folder; and the new file) as the data stands (0.75): 1,838 of 1,838, exit 0 (07:07:52 to 07:08:24); with the ONE line 1.00 laid at l.2758 of src/data/settings.json and put back: 1,838 of 1,838, exit 0 (07:08:24 to 07:08:54).
+- npx tsc --noEmit exit 0 (07:08:54 to 07:09:08); node tools/plan-values.mjs --check exit 0; npm run build exit 0 (07:09:09 to 07:09:40).
+- npx vitest run tests/sim/weapons: 127 files, 4,249 passed, 1 skipped, exit 0 (07:09:41 to 07:30:50). 3,941 of 889d53be and the 308.
+NOT RUN: the whole npm test (the whole vitest list), the folder at 1.00, tests/sim/weapons/made_7e_grid.test.ts apart from the folder run, npm run bots, node tools/replay.mjs, the play proof, the page.
+
+HOW THE CLAUSES WERE FOUND (a PROBE of mine, STATED: its counts are held by no test). src/sim/weapons/longbow.ts changed a line at a time, 80 changes, the 54 files run on each (1,530 tests; 06:21:15 to 07:00:20; tsc was run once beside it at about 06:29, said). 58 changes went red, 22 stayed green. The new file was then run alone on the same 80 and on 5 wrong lines more of my own making (07:02:40 to 07:06:33, and two again after one test gained a build).
+
+THE CLAUSES NOW HELD, each with the wrong line that was green before (0 red of 1,530) and the tests of the new file red on it now (probe, of 308):
+- l.66, l.312 "Nearest within 7.0 L", at the release: the reach doubled where the arrows are dealt: 9 red.
+- l.69 "a foe is a target only while its centre is inside the view plus this margin", at the release: every foe taken, seen or not: 6 red.
+- l.312 "holds when nothing is in reach": the hold's reach doubled: 6 red; no hold at all: 18; the hold counting unseen foes (my own wrong line): 6. A held bow keeps its cooldown full: the shot starts on the tick a foe comes into reach or into view.
+- l.300 "spare arrows go to the nearest foe again": the spare arrows dealt round the foes in turn: 6 red.
+- l.127 "straight at the target's position at release", the knight riding through the draw: aimed from where he stood a tick before: 6 red; the arrow leaving from where he stood a tick before (my own): 6.
+- l.127 "the arrow flies on its own": an arrow carried along with the knight: 12 red.
+- l.298 "an arrow flies this far, then ends", l.312 "Area (arrow size only, not range)", "Duration does nothing": the range scaled by Area: 12 red; the range the aim's reach: 54; the last stretch flown whole past the range: 24; the range scaled by Duration (my own): 6.
+- l.299 "arrow hit radius; Area scales it": the radius doubled: 46 red; halved: 42; scaled by Duration (my own): 2.
+- l.127 "hits on contact": two bodies reached on one tick taken in the order they were made: 6 red; furthest first: 6; an arrow with no hit left hitting on: 6.
+- l.291 to l.296 "Pierce (count)": an arrow that has spent its hits flying on to its range, shown and breaking props: 6 red.
+- l.295 "Chill stacks per hit" 2 at rank 5: one stack a hit whatever the row: 1 red.
+- The Quiver's cap (quiver_extra_same_target_cap) is a shot's: the cap kept over every shot: 6 red.
+- The shown arrow is the arrow that hits: shown at half its radius: 12 red.
+- A prop in the arrow's path (as built): no prop struck: 6 red; at half the radius: 6.
+- l.289 to l.296 "Arrow speed", the speed under Area (my own wrong line; not run on the 54): 0 red of the first draft, 6 after the test of the speed gained the build of the most Area.
+The other tests of the file hold clauses of the same lines that other files held already (the draw, the count, the pierce, the big-target bonus, the cooldown under Attack speed, the Quiver's share): written so that the lines are whole in one file. Of the 85 changes the new file alone goes red on 75; the 10 it stays green on: 9 that other files hold (a foe on the knight, the draw scaled under a short period, the shot barrier, the wall, the mark's birth tick, the hit's origin twice, the pierce said to a guard, the Freeze of the evolved row) and the one below.
+
+NOT HELD, AND THE GAPS, with their plan lines:
+- GAP 1, l.302 "Most bodies alive: 1 arrow (3 evolved, 6 with Quiver +3)": DOES NOT HOLD UNDER ATTACK SPEED, by the plan's own rows. PROBE (STATED): with no gain 1, 1, 1, 1, 1 and 3 by row, with the Quiver at its last rank 4, 4, 4, 4, 4 and 6: as the line says. With the most Attack speed a build holds, ranks 4 and 5 hold 2 arrows alive at once (a shot every 27 ticks; an unstopped arrow flies 32 and 30 ticks: 8.0 L at 15 and 16 L/s against 0.65 s over the build's speed), and with the Quiver too 8, over the line's 6. Ranks 1 to 3 and the evolved row stay at 1, 1, 1 and 3 (4, 4, 4 and 6 with the Quiver). The code keeps the rows; the line is a count that the rows outrun. The test of l.302 in the file stands on no gain of the build and says so. Nothing cured: whose number gives way is the lead's.
+- GAP 2, l.312 "holds when nothing is in reach" and l.127 "at release": the plan is silent on a target that leaves the reach DURING the draw. AS BUILT (PROBE, STATED): no arrow leaves and the cooldown is spent: the next arrow leaves a whole cooldown and a draw after the first shot's start, though the probe's foe is back in reach three ticks after the draw's end. Not held by a test: a ruling first.
+- NO BEHAVIOUR AS THE DATA STANDS: the pierce said to a guard from the row alone (Fletching's left out) stayed green on all 54 files and on the new one: every row of l.291 to l.296 pierces 1 or more, so the word is the same. No test.
+
+READINGS THE TESTS TAKE (each the code's own, easy to undo by its one test): the arrow leaves on the tick the draw is over and flies its first stretch on that tick; it hits along its whole path of a tick; contact is the arrow's radius reaching a body's centre (the bodies of the bed have no radius of their own, but the two big ones); the lord's size is laid on a body of the form boss (the contract has no form lord); a held bow starts its shot on the tick a foe is first in reach and in view. PICK: none new (no line of src).
+
+THE RIDE-READING RUN ON 30de230f (the gate's cure, mailed 5:58 AM, in no report until now). MEASURED alone and niced, 05:20:15 to 05:58:08, exit 1: the 59 test files that read a stored ride, 57 passed, 1 failed, 1 skipped by itself (tests/sim/boss/marks-in-window.measure.test.ts); 1,112 tests passed, 3 failed, 4 skipped. THE ONE RED FILE is the capture builder's, tests/capture/players-ride.test.ts ("every stored ride is a player's ride"): the three judged rides that take the Morning Star of Ruin (judged/la1-1-none-seed-20261203-phone-upright, judged/la1-1-none-seed-20261203-wide, judged/la1-10-all-seed-20261203-ipad), each "passes the guard, played whole", an assertion. replays/ were laid with my scratch recording of 889d53be for the run and put back; judged/ as stored; tree clean after. The lead's word of 6:02 AM: the three reds belong to the rules round that stores the rides anew; nothing is changed before it.
+
 ## TESTS ALONE: THE CLAUSES OF THE KNIGHT'S LANCE THAT NO TEST OF THE FOLDER HELD (the lead's mails of 12:32 AM and 1:35 AM MT Dec 9, point 4)
 
 Written at 03:16:21 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED.
