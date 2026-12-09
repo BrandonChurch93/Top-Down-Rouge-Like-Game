@@ -1,3 +1,144 @@
+## Dec 9, 2026, 9:57 AM MT: THE FIELD'S ZOOM, THE HAZARD'S WORDS, THE TOUCH TESTS (the lead's order rf10 of 6:02 AM, its second part; OWED O2269, the first three files) AND THE CAMERA AT A RIM THAT MOVES (rf12 (5), (6)), TESTS ALONE, over 707db93c
+
+Branch `agent/rider-field-first-ten-sweep`, one commit of tests over my taken hand-in
+707db93c9722eec76be0798ea8f9bcbadfffd119: d406d89e326cf45a5f4f2dcfe177426f64baee96, and the commit of this report on it, the branch's head, which is the hand-in (main 988badfcc1f3260a6bc346f61221a67cef699955, T61, lies
+under it; never rebased, never forced). The paths of mine that move, all new: tests/sim/rider/
+field-zoom-kept.test.ts, words-clauses.test.ts, geometry-clauses.test.ts, camera-rim.test.ts, and this
+report. NO FILE UNDER src MOVED, no MANIFEST, no stored ride, no PICK new. Free disk 2532 MB (MEASURED `df -m`).
+(rf11, the carrier's cure e767e7c6, is NOT under this piece: it stands on its own branch, held.)
+
+ONE FINDING, mailed with this sha, NO CURE WRITTEN: THE KNIGHT'S ROOM STEPS WITH A RIM THAT MOVES IN ONE TICK.
+ The ruling Q3 of rf12 (6): "the view waits while the wall moves and then eases with no jump; at a rim that
+ opens again ... the same backwards". As built (src/sim/rider/index.ts, the spot above a fitted ring,
+ `cam.up`, l.566 to l.582; BUILD-41A (i), (ii)) the knight's room is read from the ring's radius of THIS
+ tick and laid whole, at the weight the up-and-down axis has on that tick; the zoom and the weights ease,
+ the room does not. The Sovereign's wall comes in IN ONE TICK where he stands inside the new rim at the
+ strike's first tick (src/sim/boss/lords/sovereign.ts l.201: `max(rim, min(ring.r, dist + body))`), which is
+ the common case. MEASURED (vitest, a probe of the same rides as the new file's, 9:38 to 9:41 AM, he standing
+ off the centre four ways, the view at rest before):
+ - Computer 16:9: the old rim blends up and down at the cap (1.25, weight 0.35), the new rim fits whole
+   (zoom 1.1734). The tick the rim comes in the view's place steps 0.112 L (0.1118 to 0.1125 over the four
+   ways: half the room, 0.32 L, at the weight 0.35), then eases the rest of a whole way of 0.48 to 1.50 L;
+   0.112 L is 0.53% of the height shown (21.09 L). The rim opens again in a tick: a step of 0.320 L.
+ - iPad 4:3: both rims fit whole (zoom 1.25, then 1.0048); the spot's lift (`cam.up`, half the room) is
+   0.271 L above the old rim (what the cap leaves) and 0.320 L above the new: the closing's tick steps
+   0.0488 L of a whole way of 0.161 L. The rim opens again in a tick: a step of 0.320 L, twice the whole way
+   (STATED, my reading of it, not probed apart: the room goes to nothing at once and comes back with the zoom).
+ - Upright phone and sideways phone: no step. (Upright: no ring-centre pull, the top stop's lift goes by
+   the follow's own catch-up. Sideways: both rims blend at the cap, nothing moves.)
+ - The wall that FOLLOWS HIM IN (he outside the new rim): no step in any window; the room grows with the
+   wall, by no more than his own step a tick.
+ - The zoom: no step anywhere, both ways (longest tick 0.017 of its whole way).
+ STATED (read, `rg "ring!?\.r = " src/sim` outside the rider's folder): the Sovereign's F3 is the one place
+ of the rules that moves a locked ring's radius, and it only ever comes in; so the reset's step is met by no
+ ride of the built game, the closing's by each Sovereign fight whose rider stands inside the new rim.
+ Not a fault of the first ten minutes (a lord's Phase II). MY PICK, put to the lead: it is his and Brandon's
+ whether 0.11 L in a tick is a jump; if a cure is ordered, the room eased with the weights (the room of the
+ ring the ease left, blended to the room of the ring it goes to, by the ease's own share), a failing test
+ first, one small sha with src. The tests of this sha hold the place's "no jump" where no room is asked and
+ are silent on the room's step where it is (the file's header says so).
+
+THE METHOD is the sweep's: one exact change at a time laid over a file of src/sim/rider, my folder's fast
+tests run against it, the file put back ("src clean: true" at each batch's end, MEASURED), each survivor
+read beside the plan's line, one test for each clause no test held, each seen red on its throwaway change in
+the real tree. The tool, the lists and the logs are probes of mine outside the repo (/tmp/o-box/sw).
+No fault a player would meet in the first ten minutes was seen.
+
+BATCH Z (MEASURED, 8:47:25 to 9:01:58 AM, niced): 34 changes over src/sim/rider/field-zoom.ts and
+field-zoom-ridden.ts against the field's zoom's 6 fast files (field-zoom-first-ring, field-zoom-ridden,
+field-zoom-ring-sum, field-zoom-ring, field-zoom-start, field-zoom; 339 tests a run): 31 red, 3 green.
+ - Z28 (at 1.00 the crowd's smoothed count left in the camera's part): a clause (kit/addenda/033 rule 2,
+   "what the rule kept (the value and the crowd's smoothed count) goes, as it goes today when the value
+   reaches 1.00"; 031 rule 12, "no hash moves"). NEW TEST: field-zoom-kept.test.ts (8 tests: the two tried
+   starts by the four windows); red on Z28 (8 of 8), MEASURED.
+ - Z05 (`shareOf`, a hold as long as the whole way: the share of a tick at or past it): no line of the plan
+   (kit/addenda/031 rules 3, 4 name no hold of the level's length; no row of the data has one). No test.
+ - Z30 (`widened`: `share >= 1` read as `share > 1`): STATED equal to the bit for every start of the
+   plan's choices (field_zoom_start_choices; at a share of exactly 1 the blend gives 1.00 itself). No test.
+ NOT RUN: the three survivors against the field's zoom's slow files (field-zoom-ride, field-zoom-ring-ride,
+ the four field-zoom-level files).
+BATCH W (MEASURED, 9:02:45 to 9:19:14 AM, niced): 43 changes over src/sim/rider/words.ts against 50 fast
+files of tests/sim/rider (all but the field-zoom, camera and way-out-door files; 717 tests a run): 35 red, 8 green.
+ - W29, W36, W40 (a `once` hazard read by its `again`: held back by a clock; starts a clock; keeps an
+   overlap open): a clause (src/sim/contract/types.ts, Hazard, H3: "how a hazard that stays lands again;
+   read only where `once` is false"). The older test ("on a shot it changes nothing") asks a lone shot with
+   'overlap', which none of the three changes moves. NEW TESTS: words-clauses.test.ts, three, each red on its
+   change alone, MEASURED.
+ - W27 (the empty memory of { every } clocks kept in his own part): a clause (words.ts l.8, "They are there
+   only while they hold something"; the state's hash). NEW TEST, red on W27, MEASURED.
+ - W09 (`isSpent`: spent by its phase not read): STATED equal for every reader of it (index.ts, takeHits: a
+   hazard whose phase is spent is passed over by the phase's own asking on each of the three lines), but for
+   the word of a hazard that is spent by its phase AND carries 'hurting', which leaves the lists at that
+   tick's clean-up. No test.
+ - W19 (the cut asked of a patch with no clip): equal with the one `cut` the rules give (clippedAt reads
+   `clip === 'walls'` itself). No test.
+ - W37 (a clock noted twice): equal; wordsLanded is reached only past mayLand, which is false for a clock
+   already noted. No test.
+ - W35 (a `once` mark of the cast still in its tell spent by wordsLanded itself): no line of the plan (H2
+   says "spends every live `once` hazard"; the told ones are spent as marks "of a spent group"). No test.
+   READ BESIDE IT, UNKNOWN, NOT PROBED IN A RIDE: as built a told mark of the cast that stands AFTER the
+   landing hazard in state.hazards is spent on the hit's tick (index.ts l.2386 to l.2389), one that stands
+   BEFORE it on the next tick's walk, and only if the group is still spent then (wordsBegin). So under a cast
+   with no `groupUntil` whose live marks the hit spent, or one whose `groupUntil` is the tick after the hit,
+   a told mark laid earlier than the hazard that landed would stay whole. Whether any maker lays a cast so
+   (an earlier mark that goes live later) I have not read; MEASURED BY A PROBE SINCE (vitest, a throwaway file, 9:56 AM, alone, removed): two `once` marks of one
+   group over him, one live, one in its tell that goes live when his safety is over. The told one laid AFTER
+   the live one: 1 hit whatever the `groupUntil`. The told one laid BEFORE it: 2 hits with no `groupUntil`
+   and with a `groupUntil` of the tick after the hit; 1 hit with a `groupUntil` of his safety's end. So the
+   count of hits of one cast turns on the order of the list. The contract's letter (H2: "spends every live
+   `once` hazard"; "with no `groupUntil` a group is spent until no live hazard carries its number") gives
+   the 2; "the hazards of one cast share one hit" reads as the 1. UNKNOWN whether any maker lays a cast so
+   (a mark that goes live later standing earlier in the list, under no `groupUntil`): STATED, read, the one
+   maker that writes `groupUntil` is boss/marksman.ts l.482, and the elites' hand keeps its own count of what
+   landed beside the rider's (elites/play.ts l.623 to l.629). No cure written; put to the lead as a question.
+BATCH T (MEASURED, 9:19:20 to 9:37:57 AM, niced): 48 changes over the touch tests of src/sim/rider/geometry.ts
+(distSqPointSegment to shapeTouchesRider) against the same 50 files (717 tests a run): 43 red, 5 green.
+ - T07 (a shot's first reading, the lane as it lies, dropped) and T09 (the second reading with his two ends
+   changed): clauses (game-plan/BALANCE-feel.md l.412, the swept test; geometry.ts, "a touch by either is a
+   touch"). The older test of the crossing is the same from both ends, and no test rode onto a lane that
+   lies. NEW TESTS: geometry-clauses.test.ts, two, each red on its change, MEASURED.
+ - T21 (a box: a rider who stands swept too), T40 (a sector's own point not read apart), T41 (a sector of a
+   whole turn not read apart): STATED equal by reading (the sweep of no length reads what the place reads;
+   his centre on the point passes the band's asking only where the inner radius is within his own, and then
+   an edge is within it; a turn is never over pi). No test.
+BESIDE Z, W AND T: reading, and the writing of lists and test drafts outside the tree; nothing was run.
+
+THE CAMERA AT A RIM THAT MOVES (rf12 (6); tests/sim/rider/camera-rim.test.ts, 11 tests). The wall is moved
+as the Sovereign's strike moves it (to his outer edge or the new rim, only inward); the rims are the plan's
+(lord_arena_radius_L; the card's Tell, radius_L, read by enemyCardNumber); the four windows are the table's.
+ - the bed (1 test);
+ - each window, the wall at once and the rim opened again (4 tests): the zoom by no jump (no tick more than
+   twice the even share of the ease), the view after boss_camera_ease_s the view of a fight on the new rim
+   (the zoom to the bit, the place within a hair: what the follow's catch-up leaves of the old rim's radius
+   after the ease's time), the reset the same backwards; on the two phones the place by no jump too (no tick
+   more than the catch-up's share of the whole way, BALANCE-feel.md l.174);
+ - each window, the wall that follows him in (4 tests): beside the same ride on a rim that stands the view
+   parts by no jump (the catch-up's share and his own step), the zoom by no jump, and at rest it is the view
+   the rim that came in at once gives;
+ - G48, G49 (2 tests): a ring that comes in to one that fits on one axis alone, the zoom and the other axis
+   as they were, starts the ease and ends on the view of a fight on the smaller ring. The pairs of rings are
+   sought by ringFit in the three windows not taller than wide. The pairs found: G48 Computer 14.8 to 8 L,
+   iPad 12.8 to 8.4 L, sideways phone 16.4 to 6.25 L; G49 Computer 8 to 6.8 L, iPad 8.4 to 8 L (MEASURED, the pairs printed by a throwaway line of the file, 9:56 AM, the file put back).
+   No pair is two rings of the plan: these two lines are met by no ring of the game as built today.
+   Red on G48 and on G49, each its own test, MEASURED.
+THE KILLS (MEASURED, 9:41:50 to 9:42:16 AM, alone, niced, the real tree): Z28, W27, W29, W36, W40, T07, T09,
+G48, G49 against the four new files (25 tests a run): 9 of 9 red, each in its own test (Z28 in the 8 of its
+file); src clean: true.
+rf12 (5), THE 3.0 L IN A BLEND: a test holds it today, tests/sim/rider/camera.test.ts l.788 to l.866 ("a wide
+window whose ring does not fit at the cap": KEEP both ways, the ring three times the boss's, and the sideways
+phone under its composed strip). No new test (STATED: read; the file ran green in the gate below).
+
+THE GATE (MEASURED, alone, niced, on the tree of d406d89e, tree f1ea0bd1; the report's commit moves no other path): 9:43:04 to 9:55:46 AM: `npx tsc --noEmit` exit 0;
+`npx vitest run tests/sim/rider tests/sim/field`: 118 files passed of 118; 2,303 tests = 2,302 passed, 0 failed,
+0 skipped, 1 expected fail (the old one); 745.57 s. Beside it: the writing of this entry and the reading of
+src/sim/rider/index.ts; nothing was run.
+NOT RUN: the whole `npm test`, `npm run build`, the bots, the stored rides (not asked: rf10; no path under
+src moved). The slow field-zoom files against Z05 and Z30.
+UNKNOWN: whether 0.11 L in a tick reads as a jump to a player; whether any maker lays a cast as W35's note says.
+STATED until a test holds them: every figure of the finding and of W35's probe (probes of mine, no test).
+NEXT: Q1's cure (rf12 (4)), a failing test first, one small sha with src over 707db93c; then the batches I
+(init), P (the way round a boss's body), Y (way-out.ts), L (the holds of walled maps), Q (carry), U (the shapes).
+
 ## Dec 9, 2026, 8:46 AM MT: THE RING'S PART OF THE CAMERA (the lead's order rf10 of 6:02 AM, its first part; OWED O2242, with C21, C22, C23), TESTS ALONE, over 1453838a
 
 Branch `agent/rider-field-first-ten-sweep`, one commit of tests over my taken hand-in
