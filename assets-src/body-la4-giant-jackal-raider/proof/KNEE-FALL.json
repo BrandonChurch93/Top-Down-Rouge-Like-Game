@@ -1,0 +1,67 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Giant Jackal Raider killed in its opening, the fall key by key from death-1 and from death-3, laid by script at the size of the upright phone, main 17fae168 - 5112x968.jpg",
+ "bytes": 683281,
+ "sha256": "ef665c7cab18232d1b2b8f30e4f3da4de3684f5a533dfbcef0d74377e86f545e",
+ "madeFrom": "main 17fae168",
+ "window": "upright phone",
+ "pxAL": 96.4417,
+ "pxALReadFrom": "AT-PLAY-pjam-pdeath.json",
+ "laidBy": "src/world/bodies/big/dev/knee-fall-sheet.py: by script from keys/ and edge/, not by the game's painter",
+ "opening": "open-2",
+ "named": "death-3",
+ "paintHeightPx": {
+  "open-2": 357,
+  "death-1": 513,
+  "death-2": 391,
+  "death-3": 295,
+  "death-4": 369,
+  "death-5": 215,
+  "death-6": 156
+ },
+ "shareOfTheOpening": {
+  "open-2": 1.0,
+  "death-1": 1.44,
+  "death-2": 1.1,
+  "death-3": 0.83,
+  "death-4": 1.03,
+  "death-5": 0.6,
+  "death-6": 0.44
+ },
+ "rows": [
+  {
+   "row": "NO KEY NAMED: the fall from its first key",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-1",
+    "death-2",
+    "death-3",
+    "death-4",
+    "death-5",
+    "death-6"
+   ]
+  },
+  {
+   "row": "THE KEY death-3 NAMED: it stands through the shares before it and its own",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-3",
+    "death-3",
+    "death-3",
+    "death-4",
+    "death-5",
+    "death-6"
+   ]
+  }
+ ],
+ "keysSha256": {
+  "open-2": "729b027a61ba6a23cd972d9b0acc87ff9b8b27d670d9517a1a4496d3df3647c2",
+  "death-1": "f574f7fdc88df1a68adccb113035b11a4b4fbf2ecb7f46d1476f7eaaa51e46da",
+  "death-2": "6d085abda3a3bdf73e92b7a1524d6cf54b5d92011366e32cde2d37ff51850e21",
+  "death-3": "f3497cd25995c3041e2ade459591e656836c6cf53ea6e7a42c0875ee5dd14006",
+  "death-4": "2328ea821dd2ca11c069e0a2e4aa049efc14044eaf76f1948a7ada39041d15c8",
+  "death-5": "bae0e75fb134eb81c8cafc3e5bb4c5e7bb34b8624ec14433c7d644172f47308d",
+  "death-6": "76893debd5d740d3385993975081670697c46e5311b2483a54bcac7bd2d90163"
+ }
+}

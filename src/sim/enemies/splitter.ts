@@ -5,7 +5,7 @@
 // NOT BUILT: "It needs the front box to read along an open route" (l.329) beyond that asking; the husk's
 // Recovery (l.344, l.355) is a picture with no rule of the game in it.
 import { atan2, cos, sin } from '../../core/math';
-import { splitterChildren } from '../../data/index';
+import { rosterChild, splitterChildren } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { Ctx, DataId, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
@@ -40,15 +40,13 @@ export function snapCap(state: State): number {
 }
 
 /**
- * The children of a body's Split (l.340, "Two children unless the roster names three"): the data's count
- * (`splitter_children`), and the roster's where the body's own lines name it.
- * A stand-in until the data names the count on the body: the roster's line is read for the other count
- * beside the word "children" (ENEMIES-rosters.md l.198, l.310: "splits into 3 ... children").
+ * The children of a body's Split (l.340, "Two children unless the roster names three"): the count the data's
+ * view of the body's own roster lines names (views.rosterChildren, `rosterChild` by the body's name as the
+ * rosters write it); for a body the view names no child for, the plan's own lesser count
+ * (`splitter_children`, "2").
  */
 export function childCount(ctx: Ctx, body: DataId): number {
-  const named = splitterChildren(true);
-  const lines = Object.values(rosterBody(ctx.data, body).lines).map((l) => l.raw);
-  return splitterChildren(lines.some((raw) => new RegExp(`\\b${named} [^.;]*children`).test(raw)));
+  return rosterChild(rosterBody(ctx.data, body).name)?.count ?? splitterChildren(false);
 }
 
 /**

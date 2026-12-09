@@ -1,0 +1,52 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Giant Marble Acolyte killed in its opening, the fall key by key from death-1 and from death-2, laid by script at the size of the upright phone, main 17fae168 - 2097x968.jpg",
+ "bytes": 439746,
+ "sha256": "b9cba3d0a9c077de06efc2ead20d5f90973c9dc4b29332695e7ae5aa7be0fdab",
+ "madeFrom": "main 17fae168",
+ "window": "upright phone",
+ "pxAL": 96.4417,
+ "pxALReadFrom": "AT-PLAY-pjam-pdeath.json",
+ "laidBy": "src/world/bodies/big/dev/knee-fall-sheet.py: by script from keys/ and edge/, not by the game's painter",
+ "opening": "open-2",
+ "named": "death-2",
+ "paintHeightPx": {
+  "open-2": 453,
+  "death-1": 601,
+  "death-2": 503,
+  "death-3": 475
+ },
+ "shareOfTheOpening": {
+  "open-2": 1.0,
+  "death-1": 1.33,
+  "death-2": 1.11,
+  "death-3": 1.05
+ },
+ "rows": [
+  {
+   "row": "NO KEY NAMED: the fall from its first key",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-1",
+    "death-2",
+    "death-3"
+   ]
+  },
+  {
+   "row": "THE KEY death-2 NAMED: it stands through the shares before it and its own",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-2",
+    "death-2",
+    "death-3"
+   ]
+  }
+ ],
+ "keysSha256": {
+  "open-2": "07eb247c143528df1c66c3f22383467ae4c2743b6efbbeace6d08d2971acd55a",
+  "death-1": "c9c1bd92ad78c551df9f11b8a937323d845ed6714fa2c0f3be8b2fe74d4d1202",
+  "death-2": "df940a1946ce18ad42ded0fcbb12ea9710f0c5212b9da7e72bccf4df074ab50c",
+  "death-3": "7405383ff013977dfe73c856366c756f91921658a05ba1bbf493a9cd3f0ed5bc"
+ }
+}

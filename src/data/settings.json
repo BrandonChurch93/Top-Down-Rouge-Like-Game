@@ -6770,6 +6770,13 @@
     "unit": "pt",
     "value": 14
   },
+  "status_icon_plain_min_px": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "24 px",
+    "unitInValue": "px",
+    "value": 24
+  },
   "status_rot_damage_taken": {
     "kind": "number",
     "parsed": true,

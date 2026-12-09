@@ -37,6 +37,7 @@ export const stubRider: RiderModule = {
   overlayInput: nothing,
   hurt: () => ({ landed: false, taken: 0, waived: false }),
   heal: () => 0,
+  follow: nothing,
   rewardsClosed: nothing,
   /** Contract 3 (R2): no rise is made; what the rise's source takes is taken, the rise is counted and told. */
   rise(state, ctx, source) {
