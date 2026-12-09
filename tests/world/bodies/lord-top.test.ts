@@ -25,6 +25,8 @@ const PLACES = 1e4;
 const roundUp = (l: number): number => Math.ceil(l * PLACES - 1e-9) / PLACES;
 
 const FILE = 'src/world/bodies/lord-tops.json';
+/** No test here is left unridden where the pack is not made: it fails and says so (tools/skips.mjs keeps the tree's list of skips, and none is added). */
+const PACKED_WORD = 'his frames stand in the packed sheet (npm run art)';
 const MADE_BY = 'BODIES_WRITE=1 npx vitest run tests/world/bodies/lord-top.test.ts';
 interface Kept { part: string; topL: number; at: string; posesL: number; framesL: number }
 const keptFile = (): { made: string; tops: Kept[] } => (existsSync(FILE) ? (JSON.parse(readFileSync(FILE, 'utf8')) as { made: string; tops: Kept[] }) : { made: '', tops: [] });
@@ -125,23 +127,27 @@ describe('THE ONE NUMBER OF A LORD\'S HIGHEST DRAWN TOP (src/world/bodies/lord-t
     if (packed) made.push(mine);
     const kept = (): Kept | undefined => keptFile().tops.find((k) => k.part === L.part);
 
-    it.skipIf(!packed)(`${L.part}: the kept number is what the sheet and the painter give, and his form asks it by name`, () => {
+    it(`${L.part}: the kept number is what the sheet and the painter give, and his form asks it by name`, () => {
+      expect(packed, PACKED_WORD).toBe(true);
       expect(kept()).toEqual(mine);
       expect(bodyTopL(L.id, LORD_FORM)).toBe(mine.topL);
     });
 
-    it.skipIf(!packed)(`${L.part}: the number holds every frame of the sheet`, () => {
+    it(`${L.part}: the number holds every frame of the sheet`, () => {
+      expect(packed, PACKED_WORD).toBe(true);
       expect(kept()).toBeDefined();
       expect(over(kept()!.topL)).toEqual([]);
     });
 
-    it.skipIf(!packed)(`${L.part}: the number holds every pose the painter draws, at ${STEPS} moments a tick, and the looking laid every frame of his part`, () => {
+    it(`${L.part}: the number holds every pose the painter draws, at ${STEPS} moments a tick, and the looking laid every frame of his part`, () => {
+      expect(packed, PACKED_WORD).toBe(true);
       expect(kept()).toBeDefined();
       expect(seen.top).toBeLessThanOrEqual(kept()!.topL);
       expect(own.map(([name]) => name).filter((name) => !seen.laid.has(name))).toEqual([]);
     });
 
-    it.skipIf(!packed)(`${L.part}: RED CONTROL: a number one place lower is caught, by a frame or by a pose`, () => {
+    it(`${L.part}: RED CONTROL: a number one place lower is caught, by a frame or by a pose`, () => {
+      expect(packed, PACKED_WORD).toBe(true);
       expect(kept()).toBeDefined();
       const low = kept()!.topL - 1 / PLACES;
       expect(over(low).length > 0 || seen.top > low).toBe(true);
@@ -149,7 +155,8 @@ describe('THE ONE NUMBER OF A LORD\'S HIGHEST DRAWN TOP (src/world/bodies/lord-t
       expect(seen.top).toBeGreaterThan(roundUp(seen.top) - 1 / PLACES);
     });
 
-    it.skipIf(!packed)(`${L.part}: he wears no line: the item's own number is the kept one in each of the four windows, and no other form of his look has one`, () => {
+    it(`${L.part}: he wears no line: the item's own number is the kept one in each of the four windows, and no other form of his look has one`, () => {
+      expect(packed, PACKED_WORD).toBe(true);
       expect(WINDOWS.length).toBeGreaterThan(0);
       for (const w of WINDOWS) expect(bodyTopOf(item(L.id, LORD_FORM), { now: 0, ...w.more } as unknown as WorldSink), w.name).toBe(mine.topL);
       expect(bodyTopOf(item(L.id, LORD_FORM), { now: 0 } as unknown as WorldSink)).toBe(mine.topL);
