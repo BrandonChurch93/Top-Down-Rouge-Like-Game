@@ -10,6 +10,7 @@ import { bindHud, each, named, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { RunUi } from '../flow';
 import { fadeShare, fadeTo, plainHud } from '../run-moments';
+import type { RunUiFacts } from '../run-moments';
 import { nameOf } from '../words';
 
 export const screens = ['found_banner'] as const;
@@ -34,12 +35,13 @@ export const foundOf = (state: State): DataId | null => state.meta.start.loan;
  */
 export function momentOf(state: State, ui: RunUi): string | null {
   if (!plainHud(state, ui) || foundOf(state) === null) return null;
-  return state.clock.tick < endsAt() ? MOMENT : null;
+  const tick = state.clock.tick - ((ui as RunUiFacts).foundFrom ?? 0);
+  return tick >= 0 && tick < endsAt() ? MOMENT : null;
 }
 /** How much of the banner shows at a tick: whole while it stays, less through the fade (`fadeShare`). */
 export const shareAt = (tick: number): number => fadeShare(tick, endsAt(), ticksOf(settingNumber(FADES)));
 
-export const bind: Binder = (elements, { state }) => {
+export const bind: Binder = (elements, { state, ui }) => {
   if (state === null) return;
   bindHud(elements, state);
   const banner = named(elements, BANNER);
@@ -50,7 +52,7 @@ export const bind: Binder = (elements, { state }) => {
   // The words of another colour, and the words the breaker keeps whole on a line, are the name shown: the
   // file's own `hl` is its sample's weapon (research/round7/compose/compose.py l.955; src/ui/line-break.ts).
   for (const el of each(elements)) if (el.text_key === KEY && el.hl !== undefined) el.hl = [nameOf(weapon)];
-  if (banner !== null) fadeTo(banner, shareAt(state.clock.tick));
+  if (banner !== null) fadeTo(banner, shareAt(state.clock.tick - ((ui as RunUiFacts).foundFrom ?? 0)));
   // The picture of the weapon, by the file's own way of naming it.
   for (const el of each(banner === null ? [] : [banner])) if (el.picture !== undefined) el.picture = el.picture.replace(/[^/]+(?=\.\w+$)/, weapon);
 };

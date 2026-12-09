@@ -11,7 +11,7 @@
 // No number of the game is typed: the minute is the clock's own unit, the step rate read by its name.
 import '../fit/limit-loop';
 import { describe, expect, it } from 'vitest';
-import { makeCore, WINDOW_NAMES } from '../../app/helpers';
+import { makeCore, WINDOW_NAMES, toDefeat } from '../../app/helpers';
 import { stepHz } from '../../../src/sim/contract/ticks';
 import { SECONDS_PER_MINUTE, clockText, named } from '../../../src/ui/bind';
 import { bind as bindResults, screens } from '../../../src/ui/binders/results';
@@ -25,7 +25,7 @@ describe('Victory and Defeat: TIME is the ride\'s own length', () => {
     const core = makeCore(WINDOW_NAMES[0]!);
     core.act('menu.title.ride');
     core.step();
-    for (const id of END) { core.act(id); core.step(); }
+    toDefeat(core);
     const state = structuredClone(core.state()!);
     const ui = core.ui();
     const end = state.run.end!;
