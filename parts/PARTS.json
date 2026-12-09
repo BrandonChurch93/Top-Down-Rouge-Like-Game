@@ -160,7 +160,8 @@
       "parts": 79,
       "by_state": {
         "built": 18,
-        "stand-in": 61
+        "stand-in": 60,
+        "fallback": 1
       }
     },
     {
@@ -235,8 +236,8 @@
       ],
       "parts": 85,
       "by_state": {
-        "stand-in": 70,
-        "built": 15
+        "built": 32,
+        "stand-in": 53
       }
     },
     {
@@ -374,9 +375,9 @@
       "film": 1
     },
     "by_state": {
-      "built": 249,
-      "stand-in": 2060,
-      "fallback": 1
+      "built": 266,
+      "stand-in": 2033,
+      "fallback": 11
     }
   },
   "parts": [
@@ -662,12 +663,12 @@
     {"id":"knight_lance","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"longbow","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"plague_mire","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"pyre_nova","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"pyre_nova","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"rime_glaive","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"rune_stones","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"saints_ray","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"spiked_flail","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
-    {"id":"storm_falcons","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"storm_falcons","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"thunder_bell","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"evolved_pestilence","kind":"evolved_form","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"evolved_thurible_of_judgement","kind":"evolved_form","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
@@ -704,7 +705,7 @@
     {"id":"knight_lance","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"longbow","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"plague_mire","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"pyre_nova","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"pyre_nova","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"rime_glaive","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"rune_stones","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"saints_ray","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
