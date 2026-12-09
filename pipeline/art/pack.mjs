@@ -193,6 +193,21 @@ export function closerWaitsOf(root = ROOT) {
  * (THE WORD OF THE CLOSER CUT, `size.closer` of part.json: 1 over the start of the view it names; 1 for a part
  * that does not say it), and never more than its source holds.
  */
+/**
+ * The start of the view a row of src/data/settings.json says for the word of the closer cut: a plain number
+ * above 0 and not over 1 is itself; a list of such numbers (no row of it otherwise, and at least one) is its
+ * least row. Null for every other row, and for none.
+ * @param {{ kind?: string, of?: string, unit?: string, value?: unknown } | undefined} row
+ * @returns {number | null}
+ */
+export function startOf(row) {
+  const start = (v) => typeof v === 'number' && v > 0 && v <= 1;
+  if (!row || row.unit !== undefined) return null;
+  if (row.kind === 'number') return start(row.value) ? row.value : null;
+  if (row.kind === 'list' && row.of === 'number' && Array.isArray(row.value) && row.value.length > 0 && row.value.every(start)) return Math.min(...row.value);
+  return null;
+}
+
 export function cutOf(part, target) {
   return Math.min(part.px / part.sizeL, target * part.upTo * part.closer);
 }
@@ -302,13 +317,18 @@ export function readPart(dir, root = ROOT) {
   // number of src/data/settings.json above 0 and not over 1, read by name. The part is cut at the packer's size
   // over that value, so the closest view draws it at its own pixels. A source that holds fewer pixels than
   // that is refused by name: the packer never scales a picture up, and a part that asks must be able to give.
+  // THE LIST OF THE STARTS (the lead's ruling of Dec 8, 2026, 9:18 AM MT, way (A)): the word may also name a
+  // LIST of such starts (`field_zoom_start_choices`, the starts a ride may begin at), and the LEAST row of it is
+  // taken, read by name: such a part is cut for the closest view of any start, whatever start the tree stands
+  // at (the marks painter's five status marks, cut so and packed pixel for pixel). startOf() below.
   let closer = 1;
   if (s?.closer !== undefined) {
     const settings = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'));
     const row = typeof s.closer === 'string' ? settings[s.closer] : undefined;
-    if (!row || row.kind !== 'number' || row.unit !== undefined || typeof row.value !== 'number' || !(row.value > 0) || row.value > 1) say(`"size.closer" ${JSON.stringify(s.closer)} must name a start of the view: a plain number of src/data/settings.json above 0 and not over 1 (field_zoom_start)`);
+    const start = startOf(row);
+    if (start === null) say(`"size.closer" ${JSON.stringify(s.closer)} must name a start of the view: a plain number of src/data/settings.json above 0 and not over 1 (field_zoom_start), or a list of such numbers, whose least row is taken (field_zoom_start_choices)`);
     else if (sizeL > 0 && s.px > 0) {
-      closer = 1 / row.value;
+      closer = 1 / start;
       const asked = sharpest(root).pxPerL * upTo * closer, has = s.px / sizeL;
       if (has < asked - 1e-9) say(`"size.closer" ${s.closer} (${row.raw ?? row.value}) asks a cut of ${round(asked)} px a L, and the source holds ${round(has)}: a picture is never scaled up; paint it larger or take the word out`);
     }

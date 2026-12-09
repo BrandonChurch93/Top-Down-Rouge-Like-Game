@@ -264,6 +264,9 @@ export const CENSER = {
  * 2026, 10:48 PM MT: "the smoke itself draws the reach. Curls laid round the knight at the radius the hit
  * shape has at that level ..., the ring broken into separated curls (LEAD-RULINGS l.377), the middle clear,
  * inked shapes and no fog"). Until then: the wisps, pale puffs with soft edges that drew no reach.
+ * Since Dec 8, 2026 the frame's line is paled to a third by script (the lead's ruling of 11:17 AM MT:
+ * "33 keeps the shape and the turn", read by him as inside the manager's word, "a shape with an edge";
+ * assets-src/fx-censer/RECIPE.md); the inked cut stays in the part as `curls-inked` for the blight line's puff.
  */
 export const CENSER_FRAME = `${CENSER_PART}/curls`;
 
@@ -272,7 +275,9 @@ export const CENSER_FRAME = `${CENSER_PART}/curls`;
  * x, y = the circle's middle (the knight); size = its radius; t = the share of the gap between two ticks of
  * its damage that is spent (0 on the tick). `radiusL`: the radius the circle was laid for (the setting
  * part.json names); `turnTicks`: the ticks of the rules in which the smoke turns once; `mostAlpha`: the
- * plan's most opacity of a ground effect.
+ * most it is laid at where no danger mark lies under it: since kit/addenda/049 the Censer's own setting
+ * (`censer_smoke_alpha_max_outside_mark`, handed by index.ts by name); until then the plan's most opacity of a
+ * ground effect.
  *
  * SMOKE, AND NOTHING ELSE (the lead's order of Dec 3, 2026, 2:35 PM MT; game-plan/LEAD-RULINGS.md l.377,
  * LR290 (1): a closed loop and glow on the floor are danger's alone): ONE picture, laid ONCE, as paint and

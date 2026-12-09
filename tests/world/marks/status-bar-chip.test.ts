@@ -17,7 +17,7 @@ import { visibleArea } from '../../../src/core/window';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { referenceWindow } from '../../../src/ui/window-rule';
 import { BAR_CHIPS, barChipSizeL, barOfWindow, barRowPlace, layBarRow } from '../../../src/world/marks/dev/status-bar';
-import { STATUS_MARK, STATUS_MARK_LOOKS, layStatusRow, statusChipSizeL, statusMarkSizeL } from '../../../src/world/marks/status';
+import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PIP, layStatusRow, statusChipSizeL, statusMarkSizeL } from '../../../src/world/marks/status';
 import { inPart, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
@@ -130,7 +130,7 @@ describe('dev: the offers of a chip\'s size under a boss\'s bar', () => {
     }
   });
 
-  it('the stand-in\'s three boxes are the same at every offer, and the row is the module\'s own row at the offer\'s size, Chill\'s pips with it: as many parts, each larger by the offer', { timeout: LIMIT_MS }, () => {
+  it('the stand-in\'s three boxes are the same at every offer, and the row is the module\'s own row of `step` at the offer\'s size, Chill\'s pips with it: as many parts, each larger by the offer', { timeout: LIMIT_MS }, () => {
     for (const p of pictures()) {
       const plan = screen(p.w, p.pt, p.px);
       layBarRow(plan.sink, VIEW, STATUS_MARK_LOOKS, STACKS, false, undefined, 'plan');
@@ -144,7 +144,7 @@ describe('dev: the offers of a chip\'s size under a boss\'s bar', () => {
         expect(asked.parts.length, `${p.at}, ${word}`).toBe(plan.parts.length);
         const place = barRowPlace(asked.sink, VIEW, word)!;
         const own: Part[] = [];
-        layStatusRow({ add(shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) { own.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); } }, STATUS_MARK_LOOKS, place.x, place.foot, place.size, 1, false, STACKS);
+        layStatusRow({ add(shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) { own.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); } }, STATUS_MARK_LOOKS, place.x, place.foot, place.size, 1, false, STACKS, STATUS_PIP.way, STATUS_PIP.look, 'step');
         expect(asked.parts.slice(3), `${p.at}, ${word}: the row`).toEqual(own);
         // Larger by the offer: the row's breadth on the screen, from its leftmost to its rightmost part's middle.
         const span = (parts: Part[]): number => Math.max(...parts.map((part) => part.x)) - Math.min(...parts.map((part) => part.x));

@@ -1,0 +1,73 @@
+{
+ "picture": "Dusk Knight - The blight puff with todays line and with the Censers line at 33 percent, computer at true size - main c367cc51 under cab98333 - 1208x1154.png",
+ "bytes": 1840559,
+ "seen_steps": 8,
+ "stills": [
+  {
+   "tick": 12600,
+   "still_px": [
+    1920,
+    1080
+   ],
+   "px_per_L": 89.19,
+   "puff_listed_at_px": [
+    954.7,
+    580.2
+   ],
+   "puff_radius_px": 151.6,
+   "censer_drawn_too": false,
+   "px_differ": 2463,
+   "px_differ_in_the_puff": 2463,
+   "px_differ_seen_in_the_puff": 1754,
+   "px_differ_outside_puff_and_censer": 0,
+   "deepest_step": 51,
+   "raw_offset_of_changed_px_from_listed_place_px_covered_not_read_for_place": 15.85,
+   "today": "out/work/sl_puff_today/level-wide-t12600-painted.png",
+   "built": "out/work/sl_puff_built/level-wide-t12600-painted.png"
+  },
+  {
+   "tick": 12602,
+   "still_px": [
+    1920,
+    1080
+   ],
+   "px_per_L": 89.187,
+   "puff_listed_at_px": [
+    948.0,
+    577.5
+   ],
+   "puff_radius_px": 151.6,
+   "censer_drawn_too": true,
+   "px_differ": 8347,
+   "px_differ_in_the_puff": 8347,
+   "px_differ_seen_in_the_puff": 5787,
+   "px_differ_outside_puff_and_censer": 0,
+   "deepest_step": 67,
+   "raw_offset_of_changed_px_from_listed_place_px_covered_not_read_for_place": 30.2,
+   "today": "out/work/sl_puff_today/level-wide-t12602-painted.png",
+   "built": "out/work/sl_puff_built/level-wide-t12602-painted.png"
+  },
+  {
+   "tick": 12605,
+   "still_px": [
+    1920,
+    1080
+   ],
+   "px_per_L": 89.181,
+   "puff_listed_at_px": [
+    928.5,
+    569.6
+   ],
+   "puff_radius_px": 151.6,
+   "censer_drawn_too": true,
+   "px_differ": 10209,
+   "px_differ_in_the_puff": 10209,
+   "px_differ_seen_in_the_puff": 7181,
+   "px_differ_outside_puff_and_censer": 0,
+   "deepest_step": 67,
+   "raw_offset_of_changed_px_from_listed_place_px_covered_not_read_for_place": 34.89,
+   "today": "out/work/sl_puff_today/level-wide-t12605-painted.png",
+   "built": "out/work/sl_puff_built/level-wide-t12605-painted.png"
+  }
+ ]
+}

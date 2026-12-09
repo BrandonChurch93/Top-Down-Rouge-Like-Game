@@ -1,0 +1,603 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Brigand Quarrelmaster, the rest of the Crank Wind and his death by a blow on the Bridge at play in the game itself, upright phone at 200 percent, main 17fae168 - 3832x2007.jpg",
+ "bytes": 2310894,
+ "sha256": "1bd064aaa0fd71868d0c28f8a89f9b640da356ae14978a4458097197c22f8bdc",
+ "madeFrom": "17fae1689f179d3a9914e6574024154ef6e00274",
+ "build": {
+  "commit": "cc4eda82a2db97140e60c24deae40f9996bd56a7",
+  "dirty": true,
+  "capRow": "phone",
+  "flashing": "on",
+  "interface": false,
+  "drawing": "software (SwiftShader)",
+  "builtNow": false,
+  "stepHz": 60
+ },
+ "ride": {
+  "path": "out/work/giants/t58/walled-phone-la1-8/la1-8-all-seed-20261202-phone-upright.json",
+  "sha256": "8130f5809fecab0c1627fa2d8a90ccefc28a14af2413f6e6f37d5b0721567e9a",
+  "steps": 48420,
+  "level": null,
+  "seed": 20261202
+ },
+ "window": "phoneUpright",
+ "times": 2,
+ "pack": "the sheets builder's two changed pack files of land 1 at 4ee5ee4a (pack.json, la1-10.webp; read by gh api, no fetch), laid into public/assets/la1 for the build alone and taken out after. They are byte for byte this tree's own dry pack of 1:34 AM MT of Dec 8 (sha256 1444d3c15bcb..., 2153592d9b5a...), which no main holds yet. Every other pack is main's.",
+ "seen": "SEEN by the painter's eye in these cells at true size (STATED): in the rest he walks beside the ring's palisade with the bow low, the handle in another place in each cell, the glint on its joint; a blow's flash pales him in the first cell. His death falls in an opening (the rules' word): he kneels winded, a blow's flash pales him, and on the next step, in the hitstop, he stands upright in flinch-1; then the fall's three poses and the fading. The knight is not over him here: the whole fall shows. The ring's palisade fades as he falls. The damage's number stands over his head through the hitstop and the fall's first poses. NO FAULT OF THE BODY SEEN.",
+ "rows": [
+  {
+   "name": "crank8",
+   "row": "THE CRANK WIND RUNS ON INTO THE REST on the Bridge (the rules' word: rest; he walks): every second step from the rest's first, one whole turn of the handle; black is outside the window",
+   "steps": [
+    46631,
+    46633,
+    46635,
+    46637,
+    46639,
+    46641
+   ],
+   "cell": [
+    268,
+    261
+   ],
+   "feetInTheCell": [
+    134,
+    217
+   ],
+   "mostPxAL": 96.4417,
+   "clip": {
+    "window": "phoneUpright",
+    "width": 1179,
+    "height": 2556,
+    "firstStep": 46627,
+    "lastStep": 46662,
+    "firstTick": 45635,
+    "lastTick": 45670,
+    "pictures": 36,
+    "ridePictures": 36,
+    "held": [],
+    "fps": 60,
+    "sha256": "ae53aac553de5680216b99603c3cb6b610d8b65a2bdca45f1a4549b40e864596",
+    "replaySha256": "8130f5809fecab0c1627fa2d8a90ccefc28a14af2413f6e6f37d5b0721567e9a",
+    "flashingTold": "on",
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 145
+   },
+   "everySteps": 1,
+   "cells": [
+    {
+     "step": 46631,
+     "file": "s46631.png",
+     "frame": "frame-00004.png",
+     "frameSha256": "8706f9c9c9a517869bf739ca0852f2a21615eecfc381ad7a05cd3662acfaf105",
+     "box": [
+      127,
+      1016,
+      423,
+      1297
+     ],
+     "feetPx": [
+      274.81,
+      1243.43
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 45639,
+      "word": "rest",
+      "key": "move-1",
+      "clip": "move",
+      "crank": {
+       "left": 24,
+       "picture": "bow-1",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 3.1999
+     }
+    },
+    {
+     "step": 46633,
+     "file": "s46633.png",
+     "frame": "frame-00006.png",
+     "frameSha256": "52058ad5e588658dd9755f9250a2754f52e56ba8fdf4fc20ba9ad8061574ff52",
+     "box": [
+      126,
+      1007,
+      422,
+      1288
+     ],
+     "feetPx": [
+      273.57,
+      1233.67
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 45641,
+      "word": "rest",
+      "key": "move-1",
+      "clip": "move",
+      "crank": {
+       "left": 22,
+       "picture": "bow-2",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 3.1999
+     }
+    },
+    {
+     "step": 46635,
+     "file": "s46635.png",
+     "frame": "frame-00008.png",
+     "frameSha256": "457e89600ef521ab97bbbaa6f9b811a6def6dda960390b4ba6e5e8010c60548d",
+     "box": [
+      129,
+      997,
+      425,
+      1278
+     ],
+     "feetPx": [
+      276.83,
+      1223.84
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 45643,
+      "word": "rest",
+      "key": "move-2",
+      "clip": "move",
+      "crank": {
+       "left": 20,
+       "picture": "bow-3",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 3.1999
+     }
+    },
+    {
+     "step": 46637,
+     "file": "s46637.png",
+     "frame": "frame-00010.png",
+     "frameSha256": "9911a371c82cc68288f12906820790fc6d782c928d6241c71864c508933306fa",
+     "box": [
+      136,
+      987,
+      432,
+      1268
+     ],
+     "feetPx": [
+      284.25,
+      1213.93
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 45645,
+      "word": "rest",
+      "key": "move-2",
+      "clip": "move",
+      "crank": {
+       "left": 18,
+       "picture": "bow-4",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 3.1999
+     }
+    },
+    {
+     "step": 46639,
+     "file": "s46639.png",
+     "frame": "frame-00012.png",
+     "frameSha256": "2149c76aa72b48129b2f2ad0b7c6e0b3c95095ba21845c9ca905c14c91fd3daa",
+     "box": [
+      136,
+      979,
+      432,
+      1260
+     ],
+     "feetPx": [
+      283.7,
+      1206.37
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 45647,
+      "word": "rest",
+      "key": "move-2",
+      "clip": "move",
+      "crank": {
+       "left": 16,
+       "picture": "bow-3",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 3.1999
+     }
+    },
+    {
+     "step": 46641,
+     "file": "s46641.png",
+     "frame": "frame-00014.png",
+     "frameSha256": "ef85cb218cf000dd0a5b51d4e1af9bb250f557f85879b9d1182ed799567c144c",
+     "box": [
+      136,
+      974,
+      432,
+      1255
+     ],
+     "feetPx": [
+      283.58,
+      1200.91
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 45649,
+      "word": "rest",
+      "key": "move-2",
+      "clip": "move",
+      "crank": {
+       "left": 14,
+       "picture": "bow-2",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 3.1999
+     }
+    }
+   ],
+   "neighbours": [
+    {
+     "steps": [
+      46631,
+      46633
+     ],
+     "pxThatDiffer": 67261,
+     "byMoreThanSeen": 52043
+    },
+    {
+     "steps": [
+      46633,
+      46635
+     ],
+     "pxThatDiffer": 67544,
+     "byMoreThanSeen": 51364
+    },
+    {
+     "steps": [
+      46635,
+      46637
+     ],
+     "pxThatDiffer": 67671,
+     "byMoreThanSeen": 50641
+    },
+    {
+     "steps": [
+      46637,
+      46639
+     ],
+     "pxThatDiffer": 67050,
+     "byMoreThanSeen": 44427
+    },
+    {
+     "steps": [
+      46639,
+      46641
+     ],
+     "pxThatDiffer": 67489,
+     "byMoreThanSeen": 48815
+    }
+   ],
+   "neighboursThatAreOnePicture": 0
+  },
+  {
+   "name": "death8",
+   "row": "HIS DEATH BY A BLOW on the Bridge, in an opening: a blow in the winded pose, his last step alive, the hitstop, the fall's three poses, the fading",
+   "steps": [
+    48345,
+    48347,
+    48349,
+    48357,
+    48371,
+    48387,
+    48407
+   ],
+   "cell": [
+    268,
+    261
+   ],
+   "feetInTheCell": [
+    134,
+    217
+   ],
+   "mostPxAL": 96.4417,
+   "clip": {
+    "window": "phoneUpright",
+    "width": 1179,
+    "height": 2556,
+    "firstStep": 48345,
+    "lastStep": 48415,
+    "firstTick": 47353,
+    "lastTick": 47423,
+    "pictures": 36,
+    "ridePictures": 36,
+    "held": [],
+    "fps": 30,
+    "sha256": "d47c6b7c9c347a5ddbb2cd2e49d3512501e1a3808894c650d19a8d0f03c33c9c",
+    "replaySha256": "8130f5809fecab0c1627fa2d8a90ccefc28a14af2413f6e6f37d5b0721567e9a",
+    "flashingTold": "on",
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 149
+   },
+   "everySteps": 2,
+   "cells": [
+    {
+     "step": 48345,
+     "file": "s48345.png",
+     "frame": "frame-00000.png",
+     "frameSha256": "3981c44c0e8acfb9c264e3c10390c09526a9d79ab188508bfbc4eea559b45768",
+     "box": [
+      399,
+      730,
+      695,
+      1011
+     ],
+     "feetPx": [
+      547.37,
+      957.13
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 47353,
+      "word": "opening",
+      "key": "open-1",
+      "clip": "open",
+      "hit": true,
+      "flash": true,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 0
+     }
+    },
+    {
+     "step": 48347,
+     "file": "s48347.png",
+     "frame": "frame-00001.png",
+     "frameSha256": "49877fb839d2cc04b7cff245d94b8d53f5afe6d24ba89f3dfb9e2115244cff10",
+     "box": [
+      414,
+      725,
+      710,
+      1006
+     ],
+     "feetPx": [
+      562.3,
+      951.81
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 47355,
+      "word": "opening",
+      "key": "open-1",
+      "clip": "open",
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 0
+     }
+    },
+    {
+     "step": 48349,
+     "file": "s48349.png",
+     "frame": "frame-00002.png",
+     "frameSha256": "ced47609deccf2b95db382ed15f26b06bfb32f7275f2ac9800277930ceceb01e",
+     "box": [
+      419,
+      723,
+      715,
+      1004
+     ],
+     "feetPx": [
+      567.29,
+      950.48
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 47357,
+      "key": "flinch-1",
+      "clip": "flinch",
+      "dead": 1,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 48357,
+     "file": "s48357.png",
+     "frame": "frame-00006.png",
+     "frameSha256": "9103985fb36eb55af2431fd6803973e2b0b07d1776191a613e18ece2f0f24aa6",
+     "box": [
+      406,
+      731,
+      702,
+      1012
+     ],
+     "feetPx": [
+      554.21,
+      957.8
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 47365,
+      "key": "death-1",
+      "clip": "death",
+      "dead": 9,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 48371,
+     "file": "s48371.png",
+     "frame": "frame-00013.png",
+     "frameSha256": "06318d17f61ce28efe35419a1fb6a9a5c649a80148a83ab33a3aa06ee10e59fd",
+     "box": [
+      397,
+      736,
+      693,
+      1017
+     ],
+     "feetPx": [
+      545.46,
+      962.68
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 47379,
+      "key": "death-2",
+      "clip": "death",
+      "dead": 23,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 48387,
+     "file": "s48387.png",
+     "frame": "frame-00021.png",
+     "frameSha256": "f13d13d203e3401abb70ccb4006f581f15c466bd76f1ba2ad0e4b955d7e9796b",
+     "box": [
+      395,
+      737,
+      691,
+      1018
+     ],
+     "feetPx": [
+      542.89,
+      964.13
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 47395,
+      "key": "death-3",
+      "clip": "death",
+      "dead": 39,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 48407,
+     "file": "s48407.png",
+     "frame": "frame-00031.png",
+     "frameSha256": "47f620f343925cbc274201d82f337199fd5e0c1961c5e6564630e457e97382e7",
+     "box": [
+      394,
+      737,
+      690,
+      1018
+     ],
+     "feetPx": [
+      542.24,
+      964.49
+     ],
+     "pxAL": 96.4417,
+     "hand": null,
+     "rules": {
+      "tick": 47415,
+      "key": "death-3",
+      "clip": "death",
+      "dead": 59,
+      "alpha": 0.5573
+     }
+    }
+   ],
+   "neighbours": [
+    {
+     "steps": [
+      48345,
+      48347
+     ],
+     "pxThatDiffer": 65578,
+     "byMoreThanSeen": 19216
+    },
+    {
+     "steps": [
+      48347,
+      48349
+     ],
+     "pxThatDiffer": 69554,
+     "byMoreThanSeen": 37771
+    },
+    {
+     "steps": [
+      48349,
+      48357
+     ],
+     "pxThatDiffer": 69836,
+     "byMoreThanSeen": 46711
+    },
+    {
+     "steps": [
+      48357,
+      48371
+     ],
+     "pxThatDiffer": 69130,
+     "byMoreThanSeen": 38643
+    },
+    {
+     "steps": [
+      48371,
+      48387
+     ],
+     "pxThatDiffer": 69700,
+     "byMoreThanSeen": 28408
+    },
+    {
+     "steps": [
+      48387,
+      48407
+     ],
+     "pxThatDiffer": 69485,
+     "byMoreThanSeen": 25020
+    }
+   ],
+   "neighboursThatAreOnePicture": 0
+  }
+ ]
+}

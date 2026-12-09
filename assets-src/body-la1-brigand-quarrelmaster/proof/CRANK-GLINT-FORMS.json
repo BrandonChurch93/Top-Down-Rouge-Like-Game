@@ -1,0 +1,947 @@
+{
+ "code": "bd602b0d677e565c3c7a3d5a6fc7c01c10eecca4",
+ "devPage": "of the commit that holds this file",
+ "main": "d84a114ef638213131950148c2f37b699f84ab89",
+ "part": "body-la1-brigand-quarrelmaster",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "pack": "out/work/giants/glint-form/pack, made of out/work/giants/glint-form/src: assets-src/ by links, body-la1-brigand-quarrelmaster read whole (part.json and further.json)",
+ "sheets": [
+  {
+   "window": "wide",
+   "form": "plain",
+   "layers": [
+    "level",
+    "down"
+   ],
+   "pxPerL": 64.91815476190476,
+   "bands": [
+    {
+     "form": "plain",
+     "layer": "level",
+     "aimDeg": 21.08414671545827,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "turn": [
+      "bow-1",
+      "bow-2",
+      "bow-3",
+      "bow-4"
+     ],
+     "spins": [
+      60,
+      58,
+      56,
+      54
+     ],
+     "words": [
+      "recovery",
+      "recovery",
+      "recovery",
+      "recovery"
+     ],
+     "over": [
+      "fx-steel/glint"
+     ],
+     "spot": [
+      55,
+      58,
+      80,
+      80
+     ],
+     "measures": {
+      "on": {
+       "differs": [
+        92,
+        109,
+        168,
+        214
+       ],
+       "strongly": [
+        37,
+        61,
+        87,
+        111
+       ],
+       "most": [
+        247,
+        245,
+        243,
+        240
+       ]
+      },
+      "reduced": {
+       "differs": [
+        82,
+        80,
+        88,
+        85
+       ],
+       "strongly": [
+        31,
+        38,
+        41,
+        43
+       ],
+       "most": [
+        185,
+        171,
+        166,
+        177
+       ]
+      },
+      "off": {
+       "differs": [
+        86,
+        80,
+        85,
+        85
+       ],
+       "strongly": [
+        30,
+        36,
+        41,
+        40
+       ],
+       "most": [
+        185,
+        182,
+        174,
+        175
+       ]
+      }
+     }
+    },
+    {
+     "form": "plain",
+     "layer": "down",
+     "aimDeg": 55.927341984460256,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "turn": [
+      "bowdown-1",
+      "bowdown-2",
+      "bowdown-3",
+      "bowdown-4"
+     ],
+     "spins": [
+      60,
+      58,
+      56,
+      54
+     ],
+     "words": [
+      "recovery",
+      "recovery",
+      "recovery",
+      "recovery"
+     ],
+     "over": [
+      "fx-steel/glint"
+     ],
+     "spot": [
+      50,
+      46,
+      76,
+      69
+     ],
+     "measures": {
+      "on": {
+       "differs": [
+        86,
+        112,
+        165,
+        214
+       ],
+       "strongly": [
+        44,
+        64,
+        90,
+        108
+       ],
+       "most": [
+        240,
+        236,
+        236,
+        234
+       ]
+      },
+      "reduced": {
+       "differs": [
+        84,
+        86,
+        82,
+        82
+       ],
+       "strongly": [
+        37,
+        40,
+        41,
+        37
+       ],
+       "most": [
+        183,
+        182,
+        183,
+        183
+       ]
+      },
+      "off": {
+       "differs": [
+        85,
+        84,
+        84,
+        83
+       ],
+       "strongly": [
+        35,
+        38,
+        41,
+        38
+       ],
+       "most": [
+        176,
+        181,
+        182,
+        183
+       ]
+      }
+     }
+    }
+   ],
+   "strips": [
+    {
+     "file": "glint-wide-plain-level-glint.png",
+     "sha256": "99e5c263e9c8fd3ac1ab0799bed703f8b4d1b7a475c255afab915d6e10b045a4"
+    },
+    {
+     "file": "glint-wide-plain-level-bare.png",
+     "sha256": "c9960375527938c6968a8e6ff3cba7db34cc0b7d7fb8ee569bdd6bae42d13075"
+    },
+    {
+     "file": "glint-wide-plain-down-glint.png",
+     "sha256": "3efd44287fdbcc10f16b382e4587b8e7473d61b828cb55f29e80aac0a3b7b32c"
+    },
+    {
+     "file": "glint-wide-plain-down-bare.png",
+     "sha256": "6acfbc475941b53dc8a76f6daa87a93dcb259427335435745f578f34508b5e56"
+    }
+   ],
+   "file": "Dusk Knight - Quarrelmaster crank glint on the strips, the plain form, both aims, Flashing on, reduced and off, computer - 2884x2150.jpg",
+   "width": 2884,
+   "height": 2150,
+   "bytes": 1430007,
+   "sha256": "6e658ff04be58316ea990a55342cd6e72020195a8126d804c584a88b2eadd8c4"
+  },
+  {
+   "window": "wide",
+   "form": "stronger",
+   "layers": [
+    "level",
+    "down"
+   ],
+   "pxPerL": 64.91815476190476,
+   "bands": [
+    {
+     "form": "stronger",
+     "layer": "level",
+     "aimDeg": 21.08414671545827,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "turn": [
+      "dreadbow-1",
+      "dreadbow-2",
+      "dreadbow-3",
+      "dreadbow-4"
+     ],
+     "spins": [
+      60,
+      58,
+      56,
+      54
+     ],
+     "words": [
+      "recovery",
+      "recovery",
+      "recovery",
+      "recovery"
+     ],
+     "over": [
+      "fx-steel/glint"
+     ],
+     "spot": [
+      52,
+      66,
+      77,
+      86
+     ],
+     "measures": {
+      "on": {
+       "differs": [
+        88,
+        108,
+        160,
+        211
+       ],
+       "strongly": [
+        45,
+        63,
+        81,
+        110
+       ],
+       "most": [
+        253,
+        245,
+        253,
+        249
+       ]
+      },
+      "reduced": {
+       "differs": [
+        84,
+        82,
+        77,
+        84
+       ],
+       "strongly": [
+        42,
+        40,
+        37,
+        36
+       ],
+       "most": [
+        176,
+        182,
+        166,
+        181
+       ]
+      },
+      "off": {
+       "differs": [
+        86,
+        86,
+        78,
+        83
+       ],
+       "strongly": [
+        43,
+        38,
+        37,
+        35
+       ],
+       "most": [
+        173,
+        182,
+        182,
+        181
+       ]
+      }
+     }
+    },
+    {
+     "form": "stronger",
+     "layer": "down",
+     "aimDeg": 55.927341984460256,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "turn": [
+      "dreadbowdown-1",
+      "dreadbowdown-2",
+      "dreadbowdown-3",
+      "dreadbowdown-4"
+     ],
+     "spins": [
+      60,
+      58,
+      56,
+      54
+     ],
+     "words": [
+      "recovery",
+      "recovery",
+      "recovery",
+      "recovery"
+     ],
+     "over": [
+      "fx-steel/glint"
+     ],
+     "spot": [
+      52,
+      61,
+      80,
+      83
+     ],
+     "measures": {
+      "on": {
+       "differs": [
+        86,
+        107,
+        167,
+        211
+       ],
+       "strongly": [
+        39,
+        63,
+        82,
+        109
+       ],
+       "most": [
+        253,
+        243,
+        249,
+        247
+       ]
+      },
+      "reduced": {
+       "differs": [
+        87,
+        82,
+        77,
+        87
+       ],
+       "strongly": [
+        36,
+        36,
+        37,
+        31
+       ],
+       "most": [
+        180,
+        181,
+        182,
+        183
+       ]
+      },
+      "off": {
+       "differs": [
+        85,
+        85,
+        80,
+        87
+       ],
+       "strongly": [
+        39,
+        32,
+        36,
+        38
+       ],
+       "most": [
+        173,
+        182,
+        185,
+        174
+       ]
+      }
+     }
+    }
+   ],
+   "strips": [
+    {
+     "file": "glint-wide-stronger-level-glint.png",
+     "sha256": "7cb97813b63a3f100e269919d123bff036fcb2afe218273f901f41858869d7ff"
+    },
+    {
+     "file": "glint-wide-stronger-level-bare.png",
+     "sha256": "7225e691fe198f7b1be15430a6e74347d222157f5300e848b12bb48756a7c65e"
+    },
+    {
+     "file": "glint-wide-stronger-down-glint.png",
+     "sha256": "092fa807e991ae957dd045f992e793168f86ca6a749fbe81e0852ca45e21d300"
+    },
+    {
+     "file": "glint-wide-stronger-down-bare.png",
+     "sha256": "f60923a4c8be2e565c81c9561fcc7189b860290a53112dbe4356e616d6089ea6"
+    }
+   ],
+   "file": "Dusk Knight - Quarrelmaster crank glint on the strips, the stronger form, both aims, Flashing on, reduced and off, computer - 2984x2096.jpg",
+   "width": 2984,
+   "height": 2096,
+   "bytes": 1554493,
+   "sha256": "6003aef80e842bfd84270bd347d0d50ab5ecf728c4ea417a6c43d5ed10e91f87"
+  },
+  {
+   "window": "phoneUpright",
+   "form": "plain",
+   "layers": [
+    "level",
+    "down"
+   ],
+   "pxPerL": 96.44169222903547,
+   "bands": [
+    {
+     "form": "plain",
+     "layer": "level",
+     "aimDeg": 30.431863480323592,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "turn": [
+      "bow-1",
+      "bow-2",
+      "bow-3",
+      "bow-4"
+     ],
+     "spins": [
+      60,
+      58,
+      56,
+      54
+     ],
+     "words": [
+      "recovery",
+      "recovery",
+      "recovery",
+      "recovery"
+     ],
+     "over": [
+      "fx-steel/glint"
+     ],
+     "spot": [
+      76,
+      81,
+      117,
+      114
+     ],
+     "measures": {
+      "on": {
+       "differs": [
+        181,
+        240,
+        369,
+        466
+       ],
+       "strongly": [
+        89,
+        140,
+        183,
+        231
+       ],
+       "most": [
+        242,
+        250,
+        242,
+        245
+       ]
+      },
+      "reduced": {
+       "differs": [
+        188,
+        179,
+        180,
+        187
+       ],
+       "strongly": [
+        82,
+        81,
+        72,
+        76
+       ],
+       "most": [
+        180,
+        183,
+        183,
+        181
+       ]
+      },
+      "off": {
+       "differs": [
+        186,
+        181,
+        191,
+        191
+       ],
+       "strongly": [
+        87,
+        76,
+        77,
+        87
+       ],
+       "most": [
+        181,
+        185,
+        181,
+        178
+       ]
+      }
+     }
+    },
+    {
+     "form": "plain",
+     "layer": "down",
+     "aimDeg": 67.90931771018309,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "turn": [
+      "bowdown-1",
+      "bowdown-2",
+      "bowdown-3",
+      "bowdown-4"
+     ],
+     "spins": [
+      60,
+      58,
+      56,
+      54
+     ],
+     "words": [
+      "recovery",
+      "recovery",
+      "recovery",
+      "recovery"
+     ],
+     "over": [
+      "fx-steel/glint"
+     ],
+     "spot": [
+      70,
+      64,
+      111,
+      98
+     ],
+     "measures": {
+      "on": {
+       "differs": [
+        186,
+        242,
+        364,
+        476
+       ],
+       "strongly": [
+        95,
+        129,
+        194,
+        241
+       ],
+       "most": [
+        241,
+        241,
+        241,
+        244
+       ]
+      },
+      "reduced": {
+       "differs": [
+        186,
+        179,
+        191,
+        185
+       ],
+       "strongly": [
+        72,
+        80,
+        76,
+        82
+       ],
+       "most": [
+        186,
+        185,
+        183,
+        183
+       ]
+      },
+      "off": {
+       "differs": [
+        181,
+        190,
+        187,
+        185
+       ],
+       "strongly": [
+        73,
+        80,
+        76,
+        77
+       ],
+       "most": [
+        185,
+        181,
+        184,
+        182
+       ]
+      }
+     }
+    }
+   ],
+   "strips": [
+    {
+     "file": "glint-phoneUpright-plain-level-glint.png",
+     "sha256": "8d92013c138c3a34ebc2848310457472fef756758f4b86d0f771b683b3db4fa1"
+    },
+    {
+     "file": "glint-phoneUpright-plain-level-bare.png",
+     "sha256": "f05ea53e9546673e0a844611c0412d1819ab12a5978080b5a2d271b96e7cbdee"
+    },
+    {
+     "file": "glint-phoneUpright-plain-down-glint.png",
+     "sha256": "63a4082ca04536d2920d16f24312a4df183498c86a2e44b24ed361ff64532fa5"
+    },
+    {
+     "file": "glint-phoneUpright-plain-down-bare.png",
+     "sha256": "c2fb10b0fd225b95f196f06d880f2a2e82d8e5fc9df1ec8b0e811412c8599829"
+    }
+   ],
+   "file": "Dusk Knight - Quarrelmaster crank glint on the strips, the plain form, both aims, Flashing on, reduced and off, upright phone - 3880x2502.jpg",
+   "width": 3880,
+   "height": 2502,
+   "bytes": 1822658,
+   "sha256": "55838b672bb8806b2ee84ff5f7103f249a1ef29c6d48be24373ffbab41857102"
+  },
+  {
+   "window": "phoneUpright",
+   "form": "stronger",
+   "layers": [
+    "level",
+    "down"
+   ],
+   "pxPerL": 96.44169222903547,
+   "bands": [
+    {
+     "form": "stronger",
+     "layer": "level",
+     "aimDeg": 30.431863480323592,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "turn": [
+      "dreadbow-1",
+      "dreadbow-2",
+      "dreadbow-3",
+      "dreadbow-4"
+     ],
+     "spins": [
+      60,
+      58,
+      56,
+      54
+     ],
+     "words": [
+      "recovery",
+      "recovery",
+      "recovery",
+      "recovery"
+     ],
+     "over": [
+      "fx-steel/glint"
+     ],
+     "spot": [
+      70,
+      88,
+      111,
+      122
+     ],
+     "measures": {
+      "on": {
+       "differs": [
+        195,
+        242,
+        360,
+        467
+       ],
+       "strongly": [
+        102,
+        129,
+        194,
+        232
+       ],
+       "most": [
+        249,
+        248,
+        249,
+        249
+       ]
+      },
+      "reduced": {
+       "differs": [
+        188,
+        188,
+        187,
+        189
+       ],
+       "strongly": [
+        78,
+        74,
+        76,
+        74
+       ],
+       "most": [
+        183,
+        181,
+        184,
+        179
+       ]
+      },
+      "off": {
+       "differs": [
+        184,
+        188,
+        185,
+        189
+       ],
+       "strongly": [
+        74,
+        79,
+        77,
+        81
+       ],
+       "most": [
+        182,
+        177,
+        185,
+        180
+       ]
+      }
+     }
+    },
+    {
+     "form": "stronger",
+     "layer": "down",
+     "aimDeg": 67.90931771018309,
+     "ticks": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "turn": [
+      "dreadbowdown-1",
+      "dreadbowdown-2",
+      "dreadbowdown-3",
+      "dreadbowdown-4"
+     ],
+     "spins": [
+      60,
+      58,
+      56,
+      54
+     ],
+     "words": [
+      "recovery",
+      "recovery",
+      "recovery",
+      "recovery"
+     ],
+     "over": [
+      "fx-steel/glint"
+     ],
+     "spot": [
+      74,
+      89,
+      115,
+      123
+     ],
+     "measures": {
+      "on": {
+       "differs": [
+        193,
+        253,
+        362,
+        477
+       ],
+       "strongly": [
+        100,
+        139,
+        193,
+        229
+       ],
+       "most": [
+        245,
+        246,
+        247,
+        249
+       ]
+      },
+      "reduced": {
+       "differs": [
+        186,
+        188,
+        183,
+        187
+       ],
+       "strongly": [
+        80,
+        81,
+        77,
+        74
+       ],
+       "most": [
+        185,
+        178,
+        185,
+        184
+       ]
+      },
+      "off": {
+       "differs": [
+        185,
+        186,
+        177,
+        192
+       ],
+       "strongly": [
+        75,
+        73,
+        74,
+        82
+       ],
+       "most": [
+        186,
+        179,
+        186,
+        184
+       ]
+      }
+     }
+    }
+   ],
+   "strips": [
+    {
+     "file": "glint-phoneUpright-stronger-level-glint.png",
+     "sha256": "f5126526a9f622b77b03a100813fc92523218246ab4b5d65c17b0a2f841083ed"
+    },
+    {
+     "file": "glint-phoneUpright-stronger-level-bare.png",
+     "sha256": "d4e182299cd798a0b4533db77474ff06201e9d08989baf9bafadce58c761bca7"
+    },
+    {
+     "file": "glint-phoneUpright-stronger-down-glint.png",
+     "sha256": "816c21502275af8fa992333a3627c963db3937a097ddefe3b5d95a0294ba2eff"
+    },
+    {
+     "file": "glint-phoneUpright-stronger-down-bare.png",
+     "sha256": "c9a773f6b480ab26adae1b909cb28215470d70cf01a0abe62e4f9c9f95cce8ce"
+    }
+   ],
+   "file": "Dusk Knight - Quarrelmaster crank glint on the strips, the stronger form, both aims, Flashing on, reduced and off, upright phone - 3936x2520.jpg",
+   "width": 3936,
+   "height": 2520,
+   "bytes": 1991365,
+   "sha256": "7f09c819834b15ec3718e6281938b532f0a69ea4183a770c20caee5a5437c58d"
+  }
+ ]
+}

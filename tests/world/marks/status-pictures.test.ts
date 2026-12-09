@@ -17,10 +17,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { WorldSink } from '../../../src/contracts/world';
 import { visibleArea } from '../../../src/core/window';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
-import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PICTURE, layStatusMark, layStatusPicture, layStatusRow, statusFrame, statusMarkBox, statusMarkParts, statusMarkSizeL, statusPictureBox } from '../../../src/world/marks/status';
+import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PICTURE, layStatusMark, layStatusPicture, layStatusRow, statusFrame, statusMarkBox, statusMarkParts, statusMarkSizeL, statusPictureBox, statusRowGap, statusRowPlaces } from '../../../src/world/marks/status';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { inPart, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
+import { judgedWindows } from './windows';
 
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
@@ -35,11 +36,10 @@ const SOURCES = {
   st2: { file: 'assets-src/fx-status/original/st2_marks_badge.png', looks: ['shock'] },
 } as const;
 /**
- * The device pixels to one point of each judged window: the test's own (STATED, game-plan/SCREENS-run.md's
- * windows as the dev stills hold them: the computer 1, the iPad 2, the phones 3). config/showcase.json
- * names the windows' pixels alone.
+ * The device pixels to one point of each judged window: the game's own (./windows.ts: the device scale its
+ * window rule gives the window, which the app hands the scene; MARKS 170, before it a table typed here).
  */
-const PX_A_POINT: Record<string, number> = { wide: 1, ipad: 2, phoneUpright: 3, phoneSideways: 3 };
+const PX_A_POINT: Record<string, number> = Object.fromEntries(judgedWindows().map((w) => [w.name, w.pxAPoint]));
 /** A size and a place no law depends on, and the places across a mark's box the hull is read on. */
 const SIZE = 2;
 const AT = { x: 7, y: -3 };
@@ -229,22 +229,21 @@ describe('the five status marks from the pictures: the lay', () => {
     expect(pictures).toEqual([]);
   });
 
-  it('stands in a row where the row by code stands, and leaves between two neighbours no less room than the code\'s marks leave', { timeout: LIMIT_MS }, () => {
+  it('stands in a row at the places of the game\'s row from the pictures (statusRowPlaces), and leaves between two neighbours no less room than the one length of the row by code', { timeout: LIMIT_MS }, () => {
     const json = holdCut();
     const foot = -4;
-    const pitch = SIZE * (1 + STATUS_MARK.gap);
     for (let n = 1; n <= STATUS_MARK_LOOKS.length; n++) {
       const shown = STATUS_MARK_LOOKS.slice(0, n);
       const { sink, parts, pictures } = keeper();
       expect(layStatusRow(sink, shown, AT.x, foot, SIZE, 1, true)).toBe(n);
       expect(parts).toEqual([]);
       expect(pictures.map((p) => p.frame)).toEqual(shown.map(statusFrame));
-      const first = AT.x - (pitch * (n - 1)) / 2;
+      const places = statusRowPlaces(shown, AT.x, SIZE, true);
       pictures.forEach((p, i) => {
         const look = shown[i]!;
         const f = json.frames[statusFrame(look)]!;
         const fit = statusPictureBox(look, f.w, f.h);
-        const middle = first + pitch * i;
+        const middle = places[i]!.x;
         expect(p.x).toBeCloseTo(middle + ((fit.x0 + fit.x1) / 2) * SIZE, 12);
         expect(p.y).toBeCloseTo(foot - SIZE / 2 + ((fit.y0 + fit.y1) / 2) * SIZE, 12);
         // No picture reaches under the row's foot.
@@ -252,7 +251,7 @@ describe('the five status marks from the pictures: the lay', () => {
         if (i === 0) return;
         const before = pictures[i - 1]!;
         const room = (p.x - p.sx / 2) - (before.x + before.sx / 2);
-        const byCode = pitch + (statusMarkBox(look).x0 - statusMarkBox(shown[i - 1]!).x1) * SIZE;
+        const byCode = statusRowGap(false) * SIZE;
         expect(room, `${shown[i - 1]} and ${look}: the room between them`).toBeGreaterThanOrEqual(byCode - 1e-12);
         expect(room).toBeGreaterThan(0);
       });

@@ -1,0 +1,105 @@
+{
+ "picture": "Dusk Knight - The blight puff keeps todays line on the built pack, px for px, computer at true size - main c367cc51 and e71b5045 under 4dffe63f - 1208x1642.png",
+ "bytes": 2642762,
+ "seen_steps": 8,
+ "seed": 20261202,
+ "stored_ride": null,
+ "stills": [
+  {
+   "tick": 300,
+   "step": 0,
+   "still_px": [
+    1920,
+    1080
+   ],
+   "px_per_L": 106.667,
+   "puff_listed_at_px": [
+    965.7,
+    845.9
+   ],
+   "puff_radius_px": 181.3,
+   "this_sha_on_the_built_pack_against_today_px_differ": 0,
+   "this_sha_on_the_built_pack_against_today_sha256_equal": true,
+   "this_sha_with_the_inked_frame_on_a_second_sheet_against_today_px_differ": 10,
+   "this_sha_with_the_inked_frame_on_a_second_sheet_against_today_deepest_step": 1,
+   "old_code_on_the_built_pack_against_today_px_differ": 5005,
+   "old_code_on_the_built_pack_against_today_px_differ_seen": 3610,
+   "old_code_on_the_built_pack_against_today_deepest_step": 53,
+   "old_code_px_differ_outside_the_listed_circle": 0,
+   "this_sha_on_a_pack_without_the_frame_against_today_px_differ": 8792,
+   "this_sha_on_a_pack_without_the_frame_px_differ_outside_the_listed_circle": 0,
+   "raw_offset_of_changed_px_from_listed_place_px_covered_not_read_for_place": 7.42,
+   "stills": {
+    "today": "out/work/sl_puff3_today/level-wide-t300-painted.png",
+    "oldbuilt": "out/work/sl_puff3_oldcode_built/level-wide-t300-painted.png",
+    "newbuilt": "out/work/sl_puff3_new_sameplace/level-wide-t300-painted.png",
+    "newmoved": "out/work/sl_puff3_new_built/level-wide-t300-painted.png",
+    "newbare": "out/work/sl_puff3_new_nopack/level-wide-t300-painted.png"
+   }
+  },
+  {
+   "tick": 302,
+   "step": 2,
+   "still_px": [
+    1920,
+    1080
+   ],
+   "px_per_L": 106.667,
+   "puff_listed_at_px": [
+    972.4,
+    845.9
+   ],
+   "puff_radius_px": 181.3,
+   "this_sha_on_the_built_pack_against_today_px_differ": 0,
+   "this_sha_on_the_built_pack_against_today_sha256_equal": true,
+   "this_sha_with_the_inked_frame_on_a_second_sheet_against_today_px_differ": 4,
+   "this_sha_with_the_inked_frame_on_a_second_sheet_against_today_deepest_step": 1,
+   "old_code_on_the_built_pack_against_today_px_differ": 5055,
+   "old_code_on_the_built_pack_against_today_px_differ_seen": 3649,
+   "old_code_on_the_built_pack_against_today_deepest_step": 54,
+   "old_code_px_differ_outside_the_listed_circle": 0,
+   "this_sha_on_a_pack_without_the_frame_against_today_px_differ": 8438,
+   "this_sha_on_a_pack_without_the_frame_px_differ_outside_the_listed_circle": 0,
+   "raw_offset_of_changed_px_from_listed_place_px_covered_not_read_for_place": 6.4,
+   "stills": {
+    "today": "out/work/sl_puff3_today/level-wide-t302-painted.png",
+    "oldbuilt": "out/work/sl_puff3_oldcode_built/level-wide-t302-painted.png",
+    "newbuilt": "out/work/sl_puff3_new_sameplace/level-wide-t302-painted.png",
+    "newmoved": "out/work/sl_puff3_new_built/level-wide-t302-painted.png",
+    "newbare": "out/work/sl_puff3_new_nopack/level-wide-t302-painted.png"
+   }
+  },
+  {
+   "tick": 305,
+   "step": 5,
+   "still_px": [
+    1920,
+    1080
+   ],
+   "px_per_L": 106.667,
+   "puff_listed_at_px": [
+    992.2,
+    845.9
+   ],
+   "puff_radius_px": 181.3,
+   "this_sha_on_the_built_pack_against_today_px_differ": 0,
+   "this_sha_on_the_built_pack_against_today_sha256_equal": true,
+   "this_sha_with_the_inked_frame_on_a_second_sheet_against_today_px_differ": 13,
+   "this_sha_with_the_inked_frame_on_a_second_sheet_against_today_deepest_step": 1,
+   "old_code_on_the_built_pack_against_today_px_differ": 7413,
+   "old_code_on_the_built_pack_against_today_px_differ_seen": 5406,
+   "old_code_on_the_built_pack_against_today_deepest_step": 42,
+   "old_code_px_differ_outside_the_listed_circle": 0,
+   "this_sha_on_a_pack_without_the_frame_against_today_px_differ": 13131,
+   "this_sha_on_a_pack_without_the_frame_px_differ_outside_the_listed_circle": 0,
+   "raw_offset_of_changed_px_from_listed_place_px_covered_not_read_for_place": 21.96,
+   "stills": {
+    "today": "out/work/sl_puff3_today/level-wide-t305-painted.png",
+    "oldbuilt": "out/work/sl_puff3_oldcode_built/level-wide-t305-painted.png",
+    "newbuilt": "out/work/sl_puff3_new_sameplace/level-wide-t305-painted.png",
+    "newmoved": "out/work/sl_puff3_new_built/level-wide-t305-painted.png",
+    "newbare": "out/work/sl_puff3_new_nopack/level-wide-t305-painted.png"
+   }
+  }
+ ]
+}

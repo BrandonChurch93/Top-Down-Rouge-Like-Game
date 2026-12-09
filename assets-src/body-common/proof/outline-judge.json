@@ -1,5 +1,5 @@
 {
- "tree": "TREE: 9a31575dfd5a64d941cd8bb6432d87f3b47646f5, no uncommitted file of src/ or assets-src/",
+ "tree": "TREE: a805d062eed06d5a994c9719b385716764300ae6, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "seed": 20261202,
@@ -13530,7 +13530,7 @@
     "pxPerL": 98.534446,
     "baked": false
    },
-   "edges": "dfec6a675d94ecd49eac5685b90628165bcc690bebf0c6a3518b40fc0f3e630c",
+   "edges": "7c14393270e4e6f09f3592c3d3ec73064a7382c2234b9607ff798a54f5339548",
    "frames": [
     "body-la1-powder-badger/move-1"
    ],
@@ -14024,7 +14024,7 @@
      "touching": {
       "stepL": 0.25,
       "places": 71,
-      "worst": 2.2449092008682197,
+      "worst": 2.248910189585039,
       "atPx": [
        1028,
        445
@@ -14067,7 +14067,7 @@
         "under": 0
        },
        "small": {
-        "worst": 2.2449092008682197,
+        "worst": 2.248910189585039,
         "atPx": [
          1028,
          445

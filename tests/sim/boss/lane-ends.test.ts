@@ -220,11 +220,22 @@ describe('BUILD-36: nothing of a lane hurts beyond its card\'s rectangle', () =>
     inItsCard(ride(f, f.kit.gore.name, f.kit.gore.wideL, LANE, CLOSE), f.kit.gore.wideL, LANE);
   });
 
-  it('W4 Muster Line: the row hurts from the aisle\'s edge to the ring\'s wall and nothing beyond the wall, nothing in the aisle', () => {
+  // TURNED by the lead's ruling of Dec 8, 2026, 6:12 AM MT (ENEMIES-bosses.md l.522 "reaches from wall to
+  // wall of the ring wherever it stands"): "the stand-in capsule's far tip on the wall on the row's middle
+  // line, at both ends. THIS CHANGES MY WORD of 5:25 PM under BUILD-36 (the capsule drawn in at both ends):
+  // as built it was wrong against l.522". Before it this row held that no part of the band lay beyond the
+  // round wall, the band's round end touching the wall from inside, so the row hurt short of the wall on
+  // its middle line and a guard near the wall stood clear of it. Now it holds: the band's tips on its
+  // middle line lie no farther out than the wall on that line, and its two ends' middles lie inside the
+  // wall; the round end's corners beside the middle line lie beyond the wall, where no body stands.
+  // BUILD-36 (one), "nothing hurts beyond the row where a body can stand", is held place by place in
+  // tests/sim/boss/warlord-muster-row.test.ts (clause 4), with the tip ON the wall (clause 3).
+  it('W4 Muster Line: the row hurts from the aisle\'s edge to the ring\'s wall on its middle line and no farther, nothing in the aisle', () => {
     const f = roleFixture<WarlordKit>(warlord, 'Warlord', true);
     const ring = f.fight.ring!;
     let live = 0;
     let beyond = -Infinity;
+    let endsOut = -Infinity;
     let intoAisle = -Infinity;
     let deepest = 0;
     let points = 0;
@@ -243,11 +254,16 @@ describe('BUILD-36: nothing of a lane hurts beyond its card\'s rectangle', () =>
           const dy = p.y - ring.y;
           // Across the march, from the ring's middle (to the march's left or right alike: the distance from the gap's middle counts).
           const across = dx * u.y - dy * u.x;
-          const out = Math.sqrt(dx * dx + dy * dy) + s.r - ring.r;
+          // Along the march, and the wall on that line across it: how far the band's tip on its middle
+          // line lies beyond that wall.
+          const along = dx * u.x + dy * u.y;
+          const out = Math.abs(across) + s.r - Math.sqrt(Math.max(0, ring.r * ring.r - along * along));
           // A side with no floor between the aisle's edge and the wall on this tick is a point without
           // size, at or beyond the wall: it lies on no floor and covers none (warlord.ts, rowOf).
-          if (s.r > 0) beyond = Math.max(beyond, out);
-          else {
+          if (s.r > 0) {
+            beyond = Math.max(beyond, out);
+            endsOut = Math.max(endsOut, Math.sqrt(dx * dx + dy * dy) - ring.r);
+          } else {
             points += 1;
             onFloor = Math.max(onFloor, -out);
           }
@@ -257,7 +273,8 @@ describe('BUILD-36: nothing of a lane hurts beyond its card\'s rectangle', () =>
       }
     }
     expect(live).toBeGreaterThan(0);
-    expect(beyond).toBeLessThanOrEqual(NEAR);
+    expect(beyond, 'a tip of the band on its middle line, beyond the wall on that line').toBeLessThanOrEqual(NEAR);
+    expect(endsOut, 'an end\'s middle beyond the round wall').toBeLessThanOrEqual(NEAR);
     if (points > 0) expect(onFloor).toBeLessThanOrEqual(NEAR);
     expect(intoAisle).toBeLessThanOrEqual(NEAR);
     // Mid ring the row is as deep as the card says, and nowhere deeper.
