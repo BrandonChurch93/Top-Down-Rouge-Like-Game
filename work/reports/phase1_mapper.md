@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 7:03 AM MT, Dec 9: a note, OWED rev 209 grows to five mails and one more is kept for rev 210; nothing pushed of rev 209 yet
+
+- REV 209, STATE: its store for FOUR mails ran clean at 6:57 AM MT (the lead's of 6:18, 6:30 and 6:47 AM and the third screens' helper's of 6:33 AM): 1162 open rows of 2288 ids, 19 new (O2270 to O2288), 6 moved, 0 closed (MEASURED by my script on the store, not on a page). No page is written yet.
+- A FIFTH MAIL IS LAID IN IT, MY PICK: the lead's of 7:00 AM MT, his things 264 to 270 (the contract's 0ccc1fcf and the screens app's a1b38453 taken; the packer's forecasts; the marks' painter's small sheet ruled, S1 to S8; the second helper's forecast; the second sheet of the Landing ring in). It came before the page was begun and it moves rows the four mails touch; the scope of rev 209 ends at it, and no later mail is added.
+- KEPT FOR REV 210: the second screens' helper's mail of 7:03 AM MT (the looks of O1833 mailed to the lead; one new thing of his own), as a file.
+- HEADS: read again by `git ls-remote origin` at 7:00 AM MT, no fetch: main 988badfc still; `agent/screens-t58-one` moved to a1b38453, the sha the lead's mail of 7:00 AM takes; no other head moved since 6:40 AM MT but my own `agent/parts`.
+- NOT RUN: the whole npm test, tsc, the build. `src/data/MANIFEST.json` does not move; no ride is stored.
+- DISK: 1,243 MB free at 7:00 AM MT (MEASURED, `df -m /home/user`); no new tree; nothing deleted inside `.git`.
+
 ## 6:52 AM MT, Dec 9: a note, OWED rev 209 is being made; rev 208 is taken; nothing pushed of rev 209 yet
 
 - REV 208 cf3b2d772fd504739964ea222b8957e6111276ae IS TAKEN for the round after T61 in the place of rev 207, by the lead's mail of 6:47 AM MT, Dec 9 (STATED by him, checked by him by git).
