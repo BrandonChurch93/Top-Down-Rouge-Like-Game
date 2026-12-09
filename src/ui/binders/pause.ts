@@ -10,7 +10,8 @@ import { closeRoom, growOwnWords, lineCount, needOf } from '../own-words';
 import type { Composed } from '../own-words';
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
-import { layLines, topIn } from './g2/row-lines';
+import { layCells, layLines, topIn } from './g2/row-lines';
+import { STAT_PLATE } from '../strip-words';
 
 export const screens = ['pause', 'leave_prompt', 'end_run_confirm', 'restart_confirm'] as const;
 
@@ -249,8 +250,16 @@ function bindStalled(elements: LayoutElement[], file: LayoutFile, ui: RunUi): vo
   elements.splice(elements.indexOf(panel) + [panel].length, 0, line);
 }
 
+/** The words of the plate of the ride so far stand together in the middle of its face (./g2/row-lines.ts `layCells`), after the figures are written. */
+function statLines(elements: LayoutElement[], file: LayoutFile): void {
+  for (const plate of each(elements)) {
+    if (plate.part === STAT_PLATE) layCells(plate, kids(plate).filter((k) => k.text !== undefined || k.text_key !== undefined), file, topIn(elements, plate) ?? 0);
+  }
+}
+
 function bindPause(elements: LayoutElement[], state: State, file: LayoutFile): void {
   bindStats(elements, state);
+  statLines(elements, file);
   bindBuildList(elements, state, file);
 }
 

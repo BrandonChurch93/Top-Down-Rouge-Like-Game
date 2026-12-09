@@ -44,8 +44,11 @@
 // more lines than its element gives it; and every row before the table of widths has come (the app lays the
 // screen again when it has: src/ui/own-words.ts `widthsOwed`). The numbers here are the layout tool's own.
 import styles from '../../../data/ui/styles.json';
+import { iconWidth } from '../../beside';
+import { iconPart } from '../../compose';
 import ink from '../../face-ink.json';
 import faces from '../../frame-faces.json';
+import edges from '../../part-edges.json';
 import { COMMITTED, lay } from '../../kit-register';
 import type { LayoutElement, LayoutFile } from '../../layouts';
 import { linesTold } from '../../line-break';
@@ -71,6 +74,8 @@ const RULE_PX = 2;
 
 const STYLES = (styles as unknown as { styles: Record<string, { weight?: number } | undefined> }).styles;
 const FACES = (faces as unknown as { parts: Record<string, { top: number; foot: number } | undefined> }).parts;
+/** Of a part's picture: its size and the rows of its lit flat face in from its top and from its foot, in the picture's own pixels (../../part-edges.json, made by tests/ui/fit/part-edges.py). */
+const FLAT = (edges as unknown as { parts: Record<string, { size: [number, number]; flat?: [number, number] } | undefined> }).parts;
 const LINE = ink as unknown as { rise: number; fall: number; weights: Record<string, { ascent: number; caps: number; tails?: Record<string, number>; hangs?: Record<string, number> } | undefined> };
 /** How far under its line the ink of `said` reaches, in ems: the deepest tail of its letters. */
 const tailOf = (face: { tails?: Record<string, number>; hangs?: Record<string, number> }, said: string): number => Math.max(0, ...[...said].map((letter) => face.tails?.[letter] ?? face.hangs?.[letter] ?? 0));
@@ -167,6 +172,75 @@ export function layLines(row: LayoutElement, group: readonly LayoutElement[], fi
   const stands = (Math.min(...told.map((body) => body.top)) + line) / HALF;
   const grain = told.some((body) => body.lined) ? UNIT : GRAIN;
   const by = Math.round((on - stands) / grain) * grain;
+  if (Math.abs(by) < HAIR) return 0;
+  for (const el of seen) el.box = el.box!.map((n, i) => (i === Y ? n + by : n));
+  return by;
+}
+
+/**
+ * The body of a word that stands BY ITS LINES in its box, with or without a picture beside it, as the painter
+ * sets a word the composer gives no mark of its capitals (src/ui/paint.ts `lineBox`, `wordPlace`; beside a
+ * picture `beside` and ../../beside.ts `groupOf`): its lines in the middle of the box up and down (or from the top
+ * or the foot it names), each baseline under its line's top by the face's own measure; the first baseline on a
+ * whole unit of the window, beside a picture on a whole pixel. Null where the body cannot be told (as `bodyOf`),
+ * a picture over its word, and a picture whose height or gap its file does not tell.
+ */
+export function linedBody(el: LayoutElement, file: Room, origin: number = 0): Body | null {
+  const row = el.style === undefined ? undefined : STYLES[el.style];
+  if (el.box === undefined || el.size === undefined || row === undefined || el.pad !== undefined || el.part !== undefined || (el.icon !== undefined && el.icon_side === 'top')) return null;
+  const said = saidBy(el);
+  const size = sizeAt(el, file);
+  const face = LINE.weights[String((el as { weight?: number }).weight ?? row.weight ?? 0)];
+  const given = el.lines ?? ONE_LINE;
+  if (face === undefined || said === '' || wordWidth(el, file, said) === null) return null;
+  // Beside a picture the breaker is told what the picture and its gap take of the word's room (src/ui/compose.ts, `taken`): of a picture whose height or gap the file does not tell, nothing is read.
+  const taken = el.icon === undefined ? undefined : el.icon_h === undefined || el.gap === undefined ? null : iconWidth(COMMITTED, { part: iconPart(el.icon), pt: UNIT }, el.icon_h) + el.gap;
+  if (taken === null) return null;
+  const told = given > ONE_LINE ? linesTold(el, file, said, taken) : [said];
+  if (told === null || told.length === 0 || told.length > given) return null;
+  const [top, tall] = [el.box[Y]!, el.box[H]!];
+  const line = size * Math.max(el.line_height ?? LINE_HEIGHT, UNIT);
+  const all = line * told.length;
+  const first = el.valign === 'top' ? top : el.valign === 'bottom' ? top + tall - all : top + (tall - all) / HALF;
+  const grain = el.icon === undefined ? UNIT : UNIT / referenceSize(file.shape as Family).pxPerPt;
+  const base = Math.round((origin + first + baseUnder(line, { rise: Math.round(LINE.rise * size), fall: Math.round(LINE.fall * size), unit: UNIT })) / grain) * grain - origin;
+  const last = base + all - line;
+  return { top: base - face.ascent * size, base: last, foot: last + tailOf(face, told[told.length - ONE_LINE]!) * size, lined: true };
+}
+
+/**
+ * THE WORDS OF A PLATE OF CELLS TOGETHER (the Pause's plate of the ride so far: four labels, each over its
+ * figure; the lead's row of Dec 9, 2026, 10:08 AM MT, s2l (3): the words 6 to 9 px HIGH on the built page on
+ * the upright phone at Text 125 and on the computer and the iPad at Text 150). THE FAULT: the composer lays the
+ * cells of such a plate as one block in the middle of its face where every label takes one line and every figure
+ * stands inside the face (src/ui/strip-words.ts, "THE CELLS OF A STAT'S PLATE"), and leaves them as the file
+ * lays them where a label takes two lines or a figure would not: there each word stands by its lines in its box,
+ * the boxes in the plate's middle, and a line's box keeps more room under its baseline than over its letters.
+ * THE CURE, at the bind: `words`, every label and figure of the plate, move together by WHOLE units so that the
+ * body of them all (the top of the first ink to the baseline of the words whose ink reaches the foot of all the
+ * ink, as `layLines` reads it), each word read as it stands by its lines (`linedBody`), has its middle on the
+ * middle of the plate's lit flat face (../../part-edges.json `flat`, at the scale the picture is laid at up and
+ * down: the face the words' judge reads a plate by). WHOLE UNITS: the painter stands a baseline on a whole unit,
+ * and the composer's own block (where it lays one) counts from the boxes in whole units, so it ends where it
+ * ended before: nothing it lays moves by this. The rules between the cells are no words and stay.
+ * No word leaves the plate: the move stops where a box would. Returns how far they moved, in the file's units.
+ */
+export function layCells(plate: LayoutElement, words: readonly LayoutElement[], file: Room, origin: number = 0): number {
+  const face = plate.part === undefined ? undefined : FLAT[plate.part];
+  if (face === undefined || face.flat === undefined || plate.hidden === true || plate.box === undefined) return 0;
+  const seen = words.filter((el) => el.hidden !== true && el.box !== undefined);
+  const bodies = seen.map((el) => linedBody(el, file, origin));
+  if (seen.length === 0 || bodies.some((body) => body === null)) return 0;
+  const told = bodies as Body[];
+  const [high, scale] = [plate.box[H]!, plate.box[H]! / face.size[Y]];
+  const [flatTop, flatFoot] = face.flat;
+  const on = (flatTop * scale + high - flatFoot * scale) / HALF;
+  const near = RULE_PX / referenceSize(file.shape as Family).pxPerPt;
+  const lowest = Math.max(...told.map((body) => body.foot));
+  const line = Math.max(...told.filter((body) => lowest - body.foot <= near).map((body) => body.base));
+  const stands = (Math.min(...told.map((body) => body.top)) + line) / HALF;
+  const [up, down] = [Math.min(...seen.map((el) => el.box![Y]!)), high - Math.max(...seen.map((el) => el.box![Y]! + el.box![H]!))];
+  const by = Math.max(-Math.max(Math.floor(up / UNIT) * UNIT, 0), Math.min(Math.max(Math.floor(down / UNIT) * UNIT, 0), Math.round((on - stands) / UNIT) * UNIT));
   if (Math.abs(by) < HAIR) return 0;
   for (const el of seen) el.box = el.box!.map((n, i) => (i === Y ? n + by : n));
   return by;
