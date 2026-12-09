@@ -2,11 +2,11 @@
 // work/OWED.md, "a Pack Flanker's own step"; named NOT HELD in the sibling flanker-cap-ride.test.ts: the
 // hounds an elite calls up).
 // WHAT THE PLAN SAYS: game-plan/ENEMIES-elites.md, the card Kennel Call, Houndmaster:
-//   l.72, When: "candidate spots 1.10 L to left, right and forward-left of his boots (each at least 1.50 L
+//   l.74, When: "candidate spots 1.10 L to left, right and forward-left of his boots (each at least 1.50 L
 //     from rider and clear of walls)";
-//   l.73, Tell: "No red danger mark. One neutral broken spawn circle per clamped hound (1 to 3 circles,
+//   l.75, Tell: "No red danger mark. One neutral broken spawn circle per clamped hound (1 to 3 circles,
 //     radius 0.35 L each), rotating inward for 1.15 s";
-//   l.75, Strike: "the clamped batch (1 to 3 Gargoyle Hounds) bursts out of low shadow on the marked
+//   l.77, Strike: "the clamped batch (1 to 3 Gargoyle Hounds) bursts out of low shadow on the marked
 //     circles"; "Pack Flanker pursuit and Cut-in obeying the shared Flanker cap, 0.60 s `ChildGrace`";
 //   l.21, of every summon: "marking only the exact count of circles that will actually spawn".
 //   game-plan/ENEMIES-behaviours.md l.369: the added bodies "use touch and Hook only after 0.60 s grace on
@@ -31,14 +31,14 @@
 // circle of that call, is a hound of that call. Without it the count born reads under the count told.
 // One clause a test:
 //   the ride is whole: he called more than once, hounds were born, and a summoned hound cut in;
-//   l.72, "each at least 1.50 L from rider": every circle, on the step it is first seen, is that far from him;
-//   l.73, "No red danger mark. One neutral broken spawn circle": every circle is the contract's neutral spot;
-//   l.73, "(1 to 3 circles, radius 0.35 L each)": no call of more circles than the batch, each of the radius;
-//   l.73, "rotating inward for 1.15 s": the circles of a call he lived through stand that long;
+//   l.74, "each at least 1.50 L from rider": every circle, on the step it is first seen, is that far from him;
+//   l.75, "No red danger mark. One neutral broken spawn circle": every circle is the contract's neutral spot;
+//   l.75, "(1 to 3 circles, radius 0.35 L each)": no call of more circles than the batch, each of the radius;
+//   l.75, "rotating inward for 1.15 s": the circles of a call he lived through stand that long;
 //   l.21, "the exact count of circles that will actually spawn": such a call bears as many hounds as circles;
-//   l.75, "on the marked circles": each of its hounds seen alive is first seen inside a circle of the call;
-//   l.75 and l.369, the grace: no summoned hound touches or begins a card of its own before its grace ends;
-//   l.75, "obeying the shared Flanker cap": on no step are more Cut-ins under way than the plan's cap, and
+//   l.77, "on the marked circles": each of its hounds seen alive is first seen inside a circle of the call;
+//   l.77 and l.369, the grace: no summoned hound touches or begins a card of its own before its grace ends;
+//   l.77, "obeying the shared Flanker cap": on no step are more Cut-ins under way than the plan's cap, and
 //     on no step of a running beat more than the beat's;
 //   and the bed's guards find no fault.
 // NOT HELD HERE: `LiveAdds` (the hounds die before a second batch joins them, so the cap never binds on
@@ -213,24 +213,24 @@ describe.each(RIDES)(`the Kennel Call on ${AT} beside a knight who $how, seed $s
     expect(watcher.summonedCuts).toBeGreaterThan(NONE);
   });
 
-  it('l.72, "each at least 1.50 L from rider": every circle, on the step it is first seen, is that far from him', () => {
+  it('l.74, "each at least 1.50 L from rider": every circle, on the step it is first seen, is that far from him', () => {
     const near = watcher.calls.flatMap((c) => c.circles).filter((o) => !(o.far >= CLEAR_L));
     expect(said(near.map((o) => `the circle ${o.id}, first seen on the step ${o.first}, is ${o.far} L from him`))).toBe('');
   });
 
-  it('l.73, "No red danger mark. One neutral broken spawn circle": every circle is the contract\'s neutral spot', () => {
+  it('l.75, "No red danger mark. One neutral broken spawn circle": every circle is the contract\'s neutral spot', () => {
     const other = watcher.calls.flatMap((c) => c.circles).filter((o) => o.kind !== SPOT);
     expect(said(other.map((o) => `the circle ${o.id}, first seen on the step ${o.first}, is marked ${o.kind}`))).toBe('');
   });
 
-  it('l.73, "(1 to 3 circles, radius 0.35 L each)": no call of more circles than the batch, each of the radius', () => {
+  it('l.75, "(1 to 3 circles, radius 0.35 L each)": no call of more circles than the batch, each of the radius', () => {
     const many = watcher.calls.filter((c) => c.circles.length > BATCH);
     expect(said(many.map((c) => `the call of the step ${c.first} lays ${c.circles.length} circles`))).toBe('');
     const wide = watcher.calls.flatMap((c) => c.circles).filter((o) => o.r !== MARK_L);
     expect(said(wide.map((o) => `the circle ${o.id}, first seen on the step ${o.first}, has the radius ${o.r} L`))).toBe('');
   });
 
-  it('l.73, "rotating inward for 1.15 s": the circles of a call he lived through stand that long', () => {
+  it('l.75, "rotating inward for 1.15 s": the circles of a call he lived through stand that long', () => {
     const off = watcher.whole().flatMap((c) => c.circles).filter((o) => o.last - o.first + ONCE !== TELL);
     expect(said(off.map((o) => `the circle ${o.id}, first seen on the step ${o.first}, stood ${o.last - o.first + ONCE} steps`))).toBe('');
   });
@@ -240,16 +240,16 @@ describe.each(RIDES)(`the Kennel Call on ${AT} beside a knight who $how, seed $s
     expect(said(off.map((c) => `the call of the step ${c.first} lays ${c.circles.length} circles and bears ${c.hounds.length} hounds`))).toBe('');
   });
 
-  it('l.75, "on the marked circles": each of its hounds seen alive is first seen inside a circle of the call', () => {
+  it('l.77, "on the marked circles": each of its hounds seen alive is first seen inside a circle of the call', () => {
     const out = watcher.whole().flatMap((c) => c.hounds.filter((h) => h.alive && !c.circles.some((o) => hypot(h.x - o.x, h.y - o.y) <= o.r)).map((h) => `the hound ${h.id}, first seen on the step ${h.tick}, stands in no circle of the call of the step ${c.first}`));
     expect(said(out)).toBe('');
   });
 
-  it('l.75 and l.369, the grace: no summoned hound touches or begins a card of its own before its grace ends', () => {
+  it('l.77 and l.369, the grace: no summoned hound touches or begins a card of its own before its grace ends', () => {
     expect(said(watcher.early)).toBe('');
   });
 
-  it('l.75, "obeying the shared Flanker cap": on no step more Cut-ins under way than the plan\'s cap, nor in a beat than the beat\'s', () => {
+  it('l.77, "obeying the shared Flanker cap": on no step more Cut-ins under way than the plan\'s cap, nor in a beat than the beat\'s', () => {
     const found: string[] = [];
     if (watcher.most > CAP) found.push(`${watcher.most} Cut-ins under way at once, the first time on the step ${watcher.mostTick}`);
     if (watcher.mostBeat > CAP_BEAT) found.push(`${watcher.mostBeat} Cut-ins under way at once in the beat, the first time on the step ${watcher.mostBeatTick}`);
