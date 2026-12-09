@@ -1,3 +1,77 @@
+## Dec 9, 2026, 10:42 AM MT: NO LEAD ON A BLENDED AXIS OF A RING (OWED O2308; the lead's ruling Q1 of rf12 (4), 8:56 AM), ONE SMALL SHA WITH src, over 038879fc
+
+Branch `agent/rider-field-ring-lead`: b4ff52180c759cd5ba21aa22c72c4b9fd81f91ec (the cure and its test) and the
+commit of this report on it, the branch's head; under it 038879fcb9c5c24689743664b8d082a6b33c5843 (taken, rf13)
+and main 988badfcc1f3260a6bc346f61221a67cef699955 (T61); never rebased, never forced. The paths of mine that
+move: src/sim/rider/index.ts, tests/sim/rider/camera-ring-lead.test.ts (new), this report. No MANIFEST, no
+stored ride written, no PICK new. Free disk 2527 MB (MEASURED `df -m`).
+
+THE RULING: "The blend of BALANCE-feel.md l.176 is of the knights PLACE and the rings centre and names no lead;
+l.173 takes the lead out of a fitted ring and addendum 019 rule 1 out of a held one. So on the computer, the
+iPad and a phone held sideways no ring that the camera fit frames carries a lead on either axis; the upright
+phone keeps the whole lead ... As built (0.65 x 0.65 of the fields) falls."
+THE CURE, the one factor: the place the field camera goes to took the lead times `1 - on` (the ring's weight
+of the axis); it takes it times `1 - framed(to, from, now)`, how far a ring frames the axis: none on an axis
+the camera follows him on, all on one a ring frames by the lock or by the blend, and between the two the
+ease's own share (the weight's share of the weight it goes to on the way in, of the weight it left on the way
+back; between a blend and a lock it stays all). An axis that goes from none to the lock and back reads as
+before, to the bit (`now` over 1).
+THE TEST, written first (tests/sim/rider/camera-ring-lead.test.ts, 10 tests). How no lead is seen: beside each
+ride goes a shadow, a knight of the same state set down at each of the rider's places who never rides; his
+speed is none, so the camera has nothing to look ahead by. Where the ruling takes the lead the two views are
+one to the bit on every tick.
+ - the bed (1): some wide window blends a ring of the plan, each a ring that is tried, some side to side and
+   some up and down; the shadow stands where he does with no speed; in the field the rider's view lies ahead;
+ - each wide window (3): in a fight on each ring it blends (the plan's; where it blends none, the iPad, the
+   first a band's width at a time over the lord's that it does; and the first that fits on neither axis),
+   riding at two slants: the view is the shadow's on every tick;
+ - the lead does not come back while an axis goes from the blend to the lock (1): the lord's rim to the
+   Sovereign's drawn rim on the computer, through the whole ease;
+ - a ring framed whole carries no lead, as before (1);
+ - the upright phone keeps the whole lead (1): ahead of his shadow by what a ride in the field is, tick for
+   tick, side to side on each ring of the plan, and up and down on one whose top stop does not hold the camera;
+ - each wide window (3): the lead goes with the ease and comes back with it by no jump: a warning's first tick
+   takes no more than the ease's first share, the first tick after the fight no more, and the ease's time
+   over the lead is whole again.
+MEASURED: on src as taken 7 of the 10 red (10:02 AM; the bed, the framed-whole and the upright phone green, as
+they should be); on the cure 10 green; 8 throwaway changes of the cure, each red (10:03:37 to 10:03:58 AM,
+src put back, MEASURED): the factor as taken (7 red); the lead back between a blend and a lock (1); no lead in
+any ring, the upright phone too (4); gone at once on the way in (3); back at once on the way back (3); the
+weight itself on the way in (6); one axis alone cured, each way (7, 6).
+MY 25 CAMERA FILES on the cure (MEASURED 10:04:06 to 10:04:56 AM): 1,061 tests passed, 0 failed: no test of
+mine held the lead of a blended axis.
+
+TWO STORED RIDES MOVE (MEASURED, `node tools/replay.mjs`, alone, niced, 10:05:09 to 10:23:12 AM, on the cure):
+19 of 21 equal at every checkpoint and the end; replays/la7-5-all-seed-0.json differs from checkpoint 84 of
+130 (world tick 29519) and its play no longer ends (recorded: clear at tick 45614);
+judged/la1-10-all-seed-20261203-ipad.json differs from checkpoint 182 of 191 (world tick 56533). Both pass
+on src as taken (MEASURED 10:23:28 to 10:25:11 and 10:25:22 to 10:27:32 AM, each alone). Beside the long run:
+one commit and one push of this branch. STATED (read): the view is in the hashed state, so a ring's fight in
+a window whose fit blends, ridden, moves the hash. UNKNOWN which fight it is in each (my mail of 10:27 AM said
+"a lord's fight" of both: that was a guess, not read; la7-5 parts at world tick 29519 of a level cleared at
+45614, so not at its last boss). The lead was mailed BEFORE any hand-in (10:27 AM), as ordered.
+THE LEAD'S WORD (rf14, 10:31 AM): "YES. Bring b4ff5218 as it is, with your own folders check and the journal on
+top ... The two stored rides ... are recorded anew by their owner in the round it lands in, beside the eight of
+rf11 ... You write neither a stored ride nor the manifest."
+WHAT THE KNIGHT DOES AT THE END OF la7-5's STORED STEERING ON THE CURE (rf14 (4); MEASURED, a probe of mine over
+tools/lib/replay-run.mjs outside the repo, 10:40:44 to 10:42:10 AM, alone): he neither falls nor rides on. At
+the last of the 46,401 steps the run is live, no end, no pause word, he has 20.93 of 160 health, no boss
+stands, 122 enemies stand, and the world's clock stands at tick 38832: it last moved at step 42977 and stood
+for the last 3,424 steps (recorded: clear at tick 45614). UNKNOWN what holds the clock (not read: a screen that
+waits for a choice the stored inputs give at other steps is my guess). So the new record needs new steering.
+STILLS THAT MOVE (STATED, by the fit, not by a list of files): any still of a lord's ring (8 L) on the computer
+or the sideways phone, and of the Sovereign's drawn rim (6.25 L) on the sideways phone, taken while the knight
+rides: the view lies up to 0.65 x 0.65 of his lead less far ahead, up and down only. None on the upright
+phone, none of a standard boss's ring (held or locked), none where he stands. The plan-table iPad blends no
+ring of the plan; the judged iPad's own window does (its ride moved).
+
+THE GATE (MEASURED, alone, niced, on the tree of b4ff5218, tree cb6a6f05): 10:28:02 to 10:40:36 AM: `npx tsc --noEmit` exit 0;
+`npx vitest run tests/sim/rider tests/sim/field`: 119 files passed of 119; 2,313 tests = 2,312 passed, 0 failed,
+0 skipped, 1 expected fail (the old one); 735.47 s. Beside it: the writing of this entry and of a probe file
+(one `node --check` of it), and reading; no test and no play was run.
+NOT RUN: the whole `npm test`, `npm run build`, the bots.
+UNKNOWN: which stored stills of the repo show a lord's fight with the knight riding (no list read).
+
 ## Dec 9, 2026, 9:57 AM MT: THE FIELD'S ZOOM, THE HAZARD'S WORDS, THE TOUCH TESTS (the lead's order rf10 of 6:02 AM, its second part; OWED O2269, the first three files) AND THE CAMERA AT A RIM THAT MOVES (rf12 (5), (6)), TESTS ALONE, over 707db93c
 
 Branch `agent/rider-field-first-ten-sweep`, one commit of tests over my taken hand-in
