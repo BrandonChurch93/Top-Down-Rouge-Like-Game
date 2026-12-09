@@ -23,7 +23,7 @@ function spies(seen: Seen[]): ShapePainters {
     // the reach's two painters (reach.ts; tests/world/effects/reach.test.ts holds them) say nothing here: this file reads what the blow's own painters are given
     greatswordReach: () => () => undefined, lanceBand: () => () => undefined,
     greatsword: spy('greatsword'), lance: spy('lance'), sunder: spy('sunder'), flail: spy('flail'), arrow: () => spy('arrow')(), fireballBlast: spy('blast'),
-    fireballFlight: spy('flight'), horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'), curse: spy('curse'), unbrokenWave: spy('unbrokenWave'), pyre: spy('pyre'), stone: () => spy('stone')(), hatchet: () => spy('hatchet')(), glaive: () => spy('glaive')(), falcon: spy('falcon'), ray: spy('ray'),
+    fireballFlight: spy('flight'), horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'), curse: spy('curse'), unbrokenWave: spy('unbrokenWave'), pyre: spy('pyre'), stone: () => spy('stone')(), hatchet: () => spy('hatchet')(), glaive: () => spy('glaive')(), falcon: spy('falcon'), ray: spy('ray'), snare: spy('snare'),
   };
 }
 const bright = (): EffectSettings => ({ blood: true, brightness: 1 });
@@ -37,12 +37,12 @@ function lay(look: string, it: Partial<WorldItem>, now: number): Seen[] {
 }
 
 describe('the lines of the weapons', () => {
-  it('each is named by a weapon id or a fusion id of the data, once: the ten weapons of the look sample that lay a shape, the Pyre Nova and the Rune Stones (the lead\'s order of Dec 6, 2026, 12:30 AM MT), the Cinder Hatchets and the Rime Glaive (his ruling of 4:30 AM MT), the Unbroken Charge (O961), the Storm Falcons and the Saint\'s Ray (his order of Dec 9, 2026, 3:57 AM MT)', () => {
+  it('each is named by a weapon id or a fusion id of the data, once: the ten weapons of the look sample that lay a shape, the Pyre Nova and the Rune Stones (the lead\'s order of Dec 6, 2026, 12:30 AM MT), the Cinder Hatchets and the Rime Glaive (his ruling of 4:30 AM MT), the Unbroken Charge (O961), the Storm Falcons, the Saint\'s Ray and the Iron Snares (his order of Dec 9, 2026, 3:57 AM MT)', () => {
     const looks = shapeLines(spies([]), bright, FACTS).map((l) => l.look);
     expect(new Set(looks).size).toBe(looks.length);
     for (const l of looks) expect([...Object.keys(weapons), ...Object.keys(fusions)]).toContain(l);
     expect(looks.filter((l) => l in fusions)).toEqual(['unbroken_charge']);
-    expect(looks.sort()).toEqual(['blight_curse', 'censer', 'cinder_hatchets', 'fireball', 'frost_horn', 'greatsword', 'iron_bulwark', 'knight_lance', 'longbow', 'pyre_nova', 'rime_glaive', 'rune_stones', 'saints_ray', 'spiked_flail', 'storm_falcons', 'thunder_bell', 'unbroken_charge']);
+    expect(looks.sort()).toEqual(['blight_curse', 'censer', 'cinder_hatchets', 'fireball', 'frost_horn', 'greatsword', 'iron_bulwark', 'iron_snares', 'knight_lance', 'longbow', 'pyre_nova', 'rime_glaive', 'rune_stones', 'saints_ray', 'spiked_flail', 'storm_falcons', 'thunder_bell', 'unbroken_charge']);
   });
   it('the numbers of the fit are read from the data by name', () => {
     const f = shapeFacts();
@@ -251,8 +251,8 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     const handed = [...weaponLines(none), ...mutationLines(none)].filter((l) => !WAITS_ON_A_LOOK.includes(l.look));
     expect(shapes).toBe(handed.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, 0));
   });
-  it('a look whose sheets wait on the lead\'s look is built and tested and NOT in the game\'s register (the lead, Dec 6, 2026, 2:27 and 3:29 AM MT: the Pyre Nova; Dec 9, 2026, 3:57 AM MT: the Storm Falcons and the Saint\'s Ray); every other line is', () => {
-    expect([...WAITS_ON_A_LOOK]).toEqual(['pyre_nova', 'storm_falcons', 'saints_ray']);
+  it('a look whose sheets wait on the lead\'s look is built and tested and NOT in the game\'s register (the lead, Dec 6, 2026, 2:27 and 3:29 AM MT: the Pyre Nova; Dec 9, 2026, 3:57 AM MT: the Storm Falcons, the Saint\'s Ray and the Iron Snares); every other line is', () => {
+    expect([...WAITS_ON_A_LOOK]).toEqual(['pyre_nova', 'storm_falcons', 'saints_ray', 'iron_snares']);
     const got = named();
     for (const l of [...weaponLines(none), ...mutationLines(none)]) expect(got.has(`shape|${l.look}`), l.look).toBe(!WAITS_ON_A_LOOK.includes(l.look));
     expect(got.has('shape|rune_stones')).toBe(true);
