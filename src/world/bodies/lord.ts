@@ -171,8 +171,8 @@ export interface LordMoment {
    * The tick of the hit that began the flinch in course (the lead's ruling of Dec 9, 2026, 12:24 PM MT, his order
    * sc42: "a hit inside a flinch in course does not begin it anew"; the scene's `flinchAt`, src/scenes/level/kinds.ts
    * at the scene builder's 467fea40): a hit inside the flinch from it moves `hitAt` and not this. Absent: an item
-   * that does not say it. NOT YET READ FROM THE ITEM (lordMomentOf): the contract's WorldItem does not name the
-   * field; asked of the contract builder Dec 9, 2026, 1:17 PM MT.
+   * that does not say it. Read from the item by lordMomentOf (the contract's word: src/contracts/world.ts at the
+   * contract builder's 074740b1).
    */
   readonly flinchAt?: number | undefined;
   readonly speed?: number | undefined;
@@ -187,9 +187,18 @@ export function lordMomentOf(item: WorldItem): LordMoment {
   return {
     id: item.id, state: item.state, phase: typeof picture === 'number' && picture >= 1 ? Math.floor(picture) : 1,
     stateSince: item.stateSince, until: item.until, card: item.card !== undefined && item.card !== '' ? item.card : undefined,
-    hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt, open: (item.flags & FLAG.open) !== 0,
+    hitAt: item.hitAt, flinchAt: (item as FlinchSaid).flinchAt, speed: item.speed, deadAt: item.deadAt, open: (item.flags & FLAG.open) !== 0,
   };
 }
+
+/**
+ * The item's own word of the flinch in course (src/contracts/world.ts, `flinchAt`: `readonly flinchAt?: number |
+ * undefined;`, the contract builder's 074740b1, Dec 9, 2026, 2:16 PM MT). PICK (the contract builder's word of
+ * 1:19 PM MT: "a reader written against that today will stand"): read by this type of the same line, so this file
+ * builds on a tree whose contract does not yet hold the word and on one that does. To undo, once main's contract
+ * holds it: `item.flinchAt` in lordMomentOf and this type gone.
+ */
+type FlinchSaid = WorldItem & { readonly flinchAt?: number | undefined };
 
 /** A pose: the frame's name within the part, and what the code adds. */
 export interface LordPose {
