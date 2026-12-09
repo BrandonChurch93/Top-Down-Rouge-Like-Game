@@ -86,6 +86,26 @@ export function toHand(core: Core): void {
   while (core.state()!.run.gateTick < overlay.inputFrom) core.step();
 }
 
+/**
+ * THE ROAD TO DEFEAT OF A TEST THAT ONLY WANTS A DEFEAT TO STAND ON: A REAL DEATH BY THE TEST'S HAND (the lead's
+ * ruling of Dec 9, 2026, 3:57 AM MT, (B) (i): "ONE helper in tests/app/helpers.ts, a real death by the tests
+ * hand as tests/app/death-moment.test.ts does it, Defeat by the route death"). End the run is no such road: by
+ * the plan it goes to the Main menu (game-plan/exact-rules, l.113), and the tests that rode it to Defeat ride this.
+ * A Pause that stands is resumed first (under it the field takes no step and no hit lands); then the last of
+ * the rider's health is gone with no revive left, the ride is stepped to its end, and the death moment is
+ * stepped out. The ride may stand at any step (a stored ride in the middle of its way too).
+ * Returns the steps taken. No number of the game is typed here: the limit is the hand's own (`handLimit`).
+ */
+export function toDefeat(core: Core): number {
+  let n = 0;
+  while (core.state()!.run.pause !== null && n < handLimit()) { core.act('run.pause.resume'); core.step(); n += 1; }
+  const state = core.state()!;
+  state.rider.reviveLeft = 0;
+  state.rider.hp = 0;
+  while (core.state()!.run.end === null && n < handLimit()) { core.step(); n += 1; }
+  return n + pastDeathMoment(core);
+}
+
 /** Step the death moment out (kit/addenda/012 rule 4; src/app/core.ts): the steps the app still counts before Defeat opens. Returns how many. */
 export function pastDeathMoment(core: Core): number {
   let n = 0;

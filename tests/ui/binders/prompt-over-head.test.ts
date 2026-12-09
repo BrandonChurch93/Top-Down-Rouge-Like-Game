@@ -1,0 +1,157 @@
+// A PROMPT'S SEAL DOES NOT STAND ON THE HEAD OF THE PANEL DIMMED UNDER IT (the lead's order of Dec 9, 2026, 4:11 AM
+// MT, on my stills of the first buy on the computer: "A FAULT OF THE LOOK (a bright seal over a word reads as a slip
+// even where the word is dimmed) ... where the prompts seal laps the head word of the dimmed panel, the whole prompt
+// moves down by the lap, read from the files own boxes, no number typed").
+// THE FAULT: the carried files of Buy confirm and Refund confirm lay the prompt in the middle of the window and its
+// crest over its top. The prompt grows with the Text size, so over Upgrades on the computer its seal climbs into the
+// head of the panel under the dim: on its rule's diamond, then on the feet of the word, then on its middle.
+// THE RULE HELD HERE, on every carried file of the two screens, bound as the page binds it for a new save:
+//  (1) no seal of the prompt laps the word or the rule of a dimmed panel's head;
+//  (2) the prompt moves WHOLE and by the lap alone: the panel and all that the file lays in it over the dim (its
+//      words, its price, its buttons) stand lower than the file lays them by one and the same length, the file's
+//      own lap; where nothing laps that length is nought and every one of them stands on the file's own row; what
+//      else stands over the dim (the lit wallet) stands on the file's own row everywhere;
+//  (3) the prompt whole, its buttons with it, stands inside the window in every window at every Text size.
+// PICK (the order names the head's word): the lap is told to the foot of the HEAD, its word and the rule under it.
+// The rule's diamond stands under the word's foot in the seal's own column; told to the word alone the seal would
+// still lie on the diamond.
+// The names are the files' own (a panel's head is named "<panel> head word", "<panel> head rule"; a seal is the
+// kit's part); every box is read from the files. No word and no number of the game is typed here.
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+import type { Binder } from '../../../src/ui/bind';
+import * as buy from '../../../src/ui/binders/buy_confirm';
+import * as refund from '../../../src/ui/binders/refund_confirm';
+import type { LayoutElement } from '../../../src/ui/layouts';
+import { widths } from '../../../src/ui/own-words';
+import { G2_READS_FILES_MS, boundOf, carried } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
+
+/** The two screens of a prompt over a dimmed screen, each with its binder. */
+const PROMPTS: readonly { screen: string; bind: Binder }[] = [buy, refund].map((m) => ({ screen: m.screens[0], bind: m.bind }));
+const NONE = [].length;
+const ONE = [PROMPTS[0]].length;
+const [X, Y, W, H] = [NONE, ONE, ONE + ONE, ONE + ONE + ONE];
+/** A seal, as the kit names it (public/assets/ui/kit/register.json). */
+const SEAL = 'seal';
+/** The word of a panel's head and the rule under it, as the carried files end their names. */
+const HEAD = [' head word', ' head rule'] as const;
+/** The buttons of a prompt, by the roles the files give them. */
+const BUTTONS = ['primary', 'secondary'];
+/** Less than this of a unit is the arithmetic's own. */
+const HAIR = 1e-6;
+/** How many faults a red test shows of all it found. */
+const SHOWN = 8;
+const PLACES = ONE + ONE;
+
+type Box = number[];
+interface Placed { el: LayoutElement; box: Box }
+const right = (b: Box): number => b[X]! + b[W]!;
+const foot = (b: Box): number => b[Y]! + b[H]!;
+const laps = (a: Box, b: Box): boolean => a[X]! < right(b) - HAIR && b[X]! < right(a) - HAIR && a[Y]! < foot(b) - HAIR && b[Y]! < foot(a) - HAIR;
+const inside = (a: Box, b: Box): boolean => a[X]! >= b[X]! - HAIR && a[Y]! >= b[Y]! - HAIR && right(a) <= right(b) + HAIR && foot(a) <= foot(b) + HAIR;
+const isDim = (el: LayoutElement): boolean => (el as LayoutElement & { dim?: boolean }).dim === true;
+/** Every element in sight with its box told from the file's corner: a child's box is told from its parent's. */
+function placed(elements: readonly LayoutElement[], x = NONE, y = NONE, out: Placed[] = []): Placed[] {
+  for (const el of elements) {
+    if (el.hidden === true) continue;
+    const box = el.box === undefined ? undefined : [el.box[X]! + x, el.box[Y]! + y, el.box[W]!, el.box[H]!];
+    if (box !== undefined) out.push({ el, box });
+    placed(el.children ?? [], box?.[X] ?? x, box?.[Y] ?? y, out);
+  }
+  return out;
+}
+const sealsOf = (el: LayoutElement): Placed[] => placed([el]).filter((p) => p.el.part === SEAL);
+
+/** A file's elements as the rule reads them: the dim, the prompt over it (the first panel that holds a seal) and the head parts under it. */
+interface Told { dim: number; prompt: number; window: Box; lap: number; word: number }
+function tell(elements: LayoutElement[]): Told | null {
+  const dim = elements.findIndex(isDim);
+  const prompt = elements.findIndex((el, i) => i > dim && el.hidden !== true && el.box !== undefined && sealsOf(el).length > NONE);
+  if (dim < NONE || prompt < NONE || elements[dim]!.box === undefined) return null;
+  const under = placed(elements.slice(NONE, dim));
+  const lapOn = (ends: readonly string[]): number => {
+    const head = under.filter((p) => ends.some((end) => p.el.name.endsWith(end)));
+    return Math.max(NONE, ...sealsOf(elements[prompt]!).flatMap((seal) => head.filter((part) => laps(seal.box, part.box)).map((part) => foot(part.box) - seal.box[Y]!)));
+  };
+  return { dim, prompt, window: elements[dim]!.box!, lap: lapOn(HEAD), word: lapOn(HEAD.slice(NONE, ONE)) };
+}
+
+interface Read {
+  where: string; file: string; window: string;
+  /** The lap as the file lays it, on the head and on its word alone, and the lap left once bound. */
+  lap: number; word: number; left: number;
+  /** How far down each thing of the prompt stands of its row in the file, and each other thing over the dim. */
+  moved: { name: string; by: number }[]; others: { name: string; by: number }[];
+  /** What the bind changed of the prompt's own panel but its row. */
+  reshaped: boolean;
+  /** The buttons over the dim that are not of the prompt's things, and what of the prompt stands outside the window. */
+  strays: string[]; outside: string[];
+  footAt: number; windowFoot: number;
+}
+const READ: Read[] = [];
+const UNTOLD: string[] = [];
+
+describe('a prompt\'s seal does not stand on the head of the panel dimmed under it', () => {
+  // The hook binds the carried files, as the tests read them: the named limit of a test that reads them.
+  beforeAll(async () => {
+    await widths();
+    for (const { screen, bind } of PROMPTS) {
+      for (const of of carried(screen)) {
+        const was = of.file.elements;
+        const now = boundOf(bind, screen, of);
+        const [file, bound] = [tell(was), tell(now)];
+        const where = `${screen}/${of.name}`;
+        if (file === null || bound === null || now.length !== was.length || bound.prompt !== file.prompt) { UNTOLD.push(where); continue; }
+        const panel = was[file.prompt]!.box!;
+        const over = was.map((el, i) => ({ el, i })).filter(({ el, i }) => i > file.dim && el.box !== undefined);
+        const own = over.filter(({ el }) => inside(el.box!, panel));
+        const down = ({ el, i }: { el: LayoutElement; i: number }): { name: string; by: number } => ({ name: el.name, by: (now[i]!.box?.[Y] ?? Number.NaN) - el.box![Y]! });
+        const things = placed(own.map(({ i }) => now[i]!));
+        READ.push({
+          where, file: of.name, window: `${of.family}${of.size}`,
+          lap: file.lap, word: file.word, left: bound.lap,
+          moved: own.map(down), others: over.filter(({ el }) => !inside(el.box!, panel)).map(down),
+          reshaped: [X, W, H].some((at) => Math.abs(now[file.prompt]!.box![at]! - panel[at]!) > HAIR),
+          strays: over.filter(({ el }) => BUTTONS.includes(el.role ?? '') && !inside(el.box!, panel)).map(({ el }) => el.name),
+          outside: things.filter((p) => !inside(p.box, bound.window)).map((p) => `${p.el.name} [${p.box.map((n) => n.toFixed(ONE)).join(', ')}]`),
+          footAt: Math.max(...things.map((p) => foot(p.box))), windowFoot: foot(bound.window),
+        });
+      }
+    }
+  }, G2_READS_FILES_MS);
+
+  it('the files are read: every file of the two screens holds a dim and over it a prompt with a seal and its buttons, in every window at every Text size, and some files lay the seal on a dimmed head', () => {
+    const windows = [...new Set(READ.map((r) => r.window))].sort();
+    const lapped = READ.filter((r) => r.lap > HAIR);
+    console.log(`prompt-over-head: ${READ.length} files read of ${PROMPTS.map((p) => p.screen).join(' and ')} in ${windows.length} windows and sizes (${windows.join(', ')}); as carried, ${lapped.length} lay a prompt's seal on a dimmed head, ${READ.filter((r) => r.word > HAIR).length} of them on its word:${lapped.map((r) => `\n  ${r.where}: ${r.lap.toFixed(ONE)} units on the head, ${r.word.toFixed(ONE)} on its word`).join('')}`);
+    expect(UNTOLD).toEqual([]);
+    for (const { screen } of PROMPTS) expect(READ.filter((r) => r.where.startsWith(`${screen}/`)).length, screen).toBeGreaterThan(NONE);
+    expect(windows.length).toBe(new Set(READ.map((r) => r.window.replace(/_t\d+$/, ''))).size * new Set(READ.map((r) => /_t\d+$/.exec(r.window)?.[NONE] ?? '')).size);
+    expect(READ.filter((r) => r.moved.length < PLACES || r.strays.length > NONE).map((r) => r.where)).toEqual([]);
+    expect(lapped.length).toBeGreaterThan(NONE);
+    expect(lapped.length).toBeLessThan(READ.length);
+  });
+
+  it('bound, no seal of a prompt laps the word or the rule of the head of the panel dimmed under it', () => {
+    const on = READ.filter((r) => r.left > HAIR);
+    console.log(`prompt-over-head: bound, ${on.length} of ${READ.length} files lay a prompt's seal on a dimmed head${on.slice(NONE, SHOWN).map((r) => `\n  ${r.where}: ${r.left.toFixed(ONE)} units`).join('')}`);
+    expect(on.slice(NONE, SHOWN).map((r) => `${r.where}: ${r.left.toFixed(ONE)} units`)).toEqual([]);
+  });
+
+  it('the prompt moves whole and by the lap alone: the panel and all the file lays in it stand lower by the file\'s own lap, on the file\'s own rows where nothing laps, and what else stands over the dim stands on its row', () => {
+    const off = READ.filter((r) => r.reshaped || r.moved.some((m) => !(Math.abs(m.by - r.lap) < HAIR)) || r.others.some((m) => !(Math.abs(m.by) < HAIR)));
+    const still = READ.filter((r) => r.lap <= HAIR);
+    const down = READ.filter((r) => r.lap > HAIR && !off.includes(r));
+    console.log(`prompt-over-head: ${down.length} prompts stand lower by their file's lap (${down.map((r) => `${r.file} ${r.lap.toFixed(ONE)}`).join(', ')}); ${still.filter((r) => !off.includes(r)).length} of ${still.length} files where nothing laps lay every thing over the dim on the file's own row; ${off.length} files do neither`);
+    expect(off.slice(NONE, SHOWN).map((r) => `${r.where}: the lap ${r.lap.toFixed(ONE)}, moved ${[...new Set(r.moved.map((m) => m.by.toFixed(ONE)))].join(' and ')}, others ${[...new Set(r.others.map((m) => m.by.toFixed(ONE)))].join(' and ')}${r.reshaped ? ', the panel reshaped' : ''}`)).toEqual([]);
+  });
+
+  it('the prompt whole, its buttons with it, stands inside the window in every window at every Text size', () => {
+    const out = READ.filter((r) => r.outside.length > NONE);
+    const lowest = READ.reduce((a, b) => (b.windowFoot - b.footAt < a.windowFoot - a.footAt ? b : a));
+    console.log(`prompt-over-head: ${out.length} of ${READ.length} prompts hold a thing outside the window; the least room under a prompt: ${(lowest.windowFoot - lowest.footAt).toFixed(ONE)} units of ${lowest.windowFoot.toFixed(ONE)} (${lowest.where})`);
+    expect(out.slice(NONE, SHOWN).map((r) => `${r.where}: ${r.outside.slice(NONE, PLACES).join('; ')}`)).toEqual([]);
+  });
+});

@@ -22,7 +22,7 @@
 // figure's face), the damage a second the longest the plan lays for, read by its name.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { makeCore, WINDOW_NAMES } from '../../app/helpers';
+import { makeCore, WINDOW_NAMES, toDefeat } from '../../app/helpers';
 import { weapons } from '../../../src/data/index';
 import { placeholders } from '../../../src/data/text';
 import rules from '../../../src/data/ui/rules.json';
@@ -34,7 +34,7 @@ import { composedPicture } from '../../../src/ui/item-art';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { needOf, over, panesOf, widestPiece, widths, wordWidth } from '../../../src/ui/own-words';
 import type { State } from '../../../src/sim/contract/index';
-import { carried, plain } from './g2-kit';
+import { G2_READS_FILES_MS, carried, plain } from './g2-kit';
 
 const SCREEN = 'defeat';
 /** The moment of a defeat inside a boss's or a giant's ring (src/ui/flow.ts). */
@@ -43,7 +43,6 @@ const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
 const ROWS_WINDOW = 'damage rows list';
 const RATE = 'run.result.damage_dps';
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const NEAR = 1e-6;
 /** A half: of a row's height, its middle. */
@@ -67,7 +66,7 @@ function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui
   const core = makeCore(WINDOW_NAMES[0]!);
   core.act('menu.title.ride');
   core.step();
-  for (const id of END) { core.act(id); core.step(); }
+  toDefeat(core);
   const state = core.state()!;
   expect(state.run.end).not.toBeNull();
   return { state: structuredClone(state), ui: core.ui() };
@@ -120,7 +119,10 @@ function laid(withForm: boolean): Laid[] {
 
 describe('Defeat inside a ring: the rows of Damage by weapon in the form of a defeat outside one', () => {
   let all: Laid[] = [];
-  beforeAll(async () => { await widths(); all = laid(true); });
+  // The hook's own time limit, by its name (the lead's ruling of Dec 9, 2026, 3:57 AM MT: "Every beforeAll of
+  // tests/ui/binders that READS THE CARRIED FILES carries the named limit G2_READS_FILES_MS as its second argument"):
+  // it binds the carried files, as the tests do.
+  beforeAll(async () => { await widths(); all = laid(true); }, G2_READS_FILES_MS);
 
   it('every file of the ring has its form of the same family and Text size, and the form holds a picture and a damage a second', () => {
     const files = ringFiles();

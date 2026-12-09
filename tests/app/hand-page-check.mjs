@@ -23,7 +23,7 @@
 //      and Pause pressed in it is not taken;
 //   6. after the choice the hand is gone, the moment is told no more, and the ride goes on unpaused (a Pause
 //      the page lays itself on a stalled picture is resumed by the watch and told; `--stall` holds a picture
-//      there to prove it).
+//      there to prove it). The watch ends on the first picture past its count that the page did not pause itself on.
 //   7. the hand's painting ahead (src/app/hand-ahead.ts) was made, and in no picture the ride's clock ran in
 //      but under the hand (the lead's ruling of Dec 8, 2026, 2:30 AM MT: "never in a picture that makes a
 //      step"; tests/app/hand-ahead.test.ts holds the rule picture by picture).
@@ -34,6 +34,7 @@
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config, readJson } from '../../tools/lib.mjs';
 import { STALL_WATCH, stallsHeld, stallsOf } from './stall-watch.mjs';
+import { trueWindow } from './true-window.mjs';
 
 // The check's own patience, in ms (no number of the game): each wait's far limit, and the rest between two askings.
 const PATIENCE_MS = 240000;
@@ -90,7 +91,13 @@ const WATCH_SCRIPT = `(() => {
         if (name === 'entrance' && W.pressed.entrance === undefined) W.pressed.entrance = { at: W.rows.length - 1, took: g.pressControl('${FIRST_CARD}') };
         if (name === 'rest' && W.pressed.rest === undefined) W.pressed.rest = { at: W.rows.length - 1, took: g.pressControl('${FIRST_CARD}') };
         if (name === 'choice' && W.pressed.choice === undefined) W.pressed.choice = { at: W.rows.length - 1, took: g.pressControl('pause') };
-        if (W.pressed.rest !== undefined && hand === null) { W.after += 1; if (W.after > ${AFTER}) W.done = true; }
+        // THE WATCH DOES NOT END ON A PICTURE THE PAGE PAUSED ITSELF ON: that Pause is resumed in this very picture
+        // (above), and the row was read before it. In a true phone's window drawn in software most pictures pass
+        // the stall line (MEASURED Dec 8, 2026: 61 of 78 in phoneUpright), so the sixth picture was such a one and
+        // line 6 read a Pause that no longer stood. The watch goes on to the first picture with no Pause of the
+        // page's own; a Pause that is not the page's own ends it at once and is red; one that never lifts is red
+        // by the check's patience.
+        if (W.pressed.rest !== undefined && hand === null) { W.after += 1; if (W.after > ${AFTER} && !(row.paused && row.self)) W.done = true; }
         if (${STALL} && W.pressed.rest !== undefined && hand === null && W.held === undefined) {
           W.held = W.rows.length - 1;
           const from = performance.now();
@@ -120,7 +127,7 @@ try {
   const windows = Object.entries(config().windows).filter(([n, w]) => typeof w === 'object' && (only === null ? true : n === only));
   const [name, win] = windows[0] ?? [];
   if (name === undefined) throw new Error(`No window named ${only} in config/showcase.json.`);
-  const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+  const context = await browser.newContext(trueWindow(name).context);
   await context.addInitScript(STALL_WATCH);
   await context.addInitScript(WATCH_SCRIPT);
   const page = await context.newPage();
@@ -138,6 +145,9 @@ try {
   const title = await until('the Title', () => !!window.game && window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === 'menu.title.ride'));
   const began = title && await page.evaluate(() => window.game.pressControl('menu.title.ride'));
   say(began === true, `${name}: RIDE pressed on the Title of a fresh save`);
+  // The window is the judged one AS ITS DEVICE OPENS IT (tests/app/true-window.mjs): the family the page lays is the window's own.
+  const laidFamily = title ? await page.evaluate(() => window.game.layout().family) : null;
+  say(laidFamily === trueWindow(name).family, `${name}: the page lays the family of the window, ${trueWindow(name).family} (it lays ${laidFamily})`);
   const over = began === true && await until('the first hand and its choice', () => window.__handPage.done);
   const told = await page.evaluate(() => window.__handPage);
   const rows = told.rows;
