@@ -4,6 +4,66 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## O541: THE FIVE STAND-IN IDS LEFT IN LAND 1, A TRACING (the lead's order of Dec 9, 2:52 AM MT; written Dec 9, 3:30 AM MT by my clock)
+
+No code of the game is changed. The tracing was made on 8467a8e98da (the build of it for the page).
+
+HOW IT WAS TRACED, AND WHAT EACH WORD BELOW RESTS ON
+- MEASURED ON THE BUILT PAGE: the page's door gives the ids and no reason. 24 stills (23 on LA1.1, 1 on
+  LA1.10; software Chrome, 0 page faults) each list the same five ids.
+- MEASURED UNDER NODE, the cases: `standInCases('LA1')` (src/scenes/level/table.ts), the cases each id can be
+  laid for in land 1.
+- READ UNDER NODE, the painters: not the page's register (nothing loads under node). I laid out the lines as
+  `stand` of src/world/index.ts makes them: the lines the code names for a pack (the bodies' 79, the effects'
+  53, the big bodies' 29), less what a pack holds back (none), and the pack's own looks
+  (public/assets/la1/pack.json: 45 looks, 29 groups; common: no looks, no groups); the marks' 37 lines are
+  registered straight. A line of a group stands where the level names the group (`groupsOf`).
+  NOT in this reading: the bodies the scene says a level can show (`shown`), which add groups to a level.
+- MEASURED UNDER NODE, the rides: 8 rides of land 1 played whole (3 of LA1.1, 2 of LA1.5, 2 of LA1.8, 1 of
+  LA1.10), every look and form listed of the kinds `enemy`, `shape`, `trace` and the two cues.
+
+THE TABLE (level.enemy.flash first)
+
+| id | cases of land 1 | cases with NO painter line, the whole pack loaded | of those, listed in the 8 rides | whose picture or line lets it leave |
+|---|---|---|---|---|
+| level.enemy.flash | 73: 69 bodies by form, 4 looks of `status` | 22 bodies by form (the list below). The 4 status looks have lines. | 0 | the bodies' builder: a line for each of the 22 |
+| level.enemy | the same 69 | the same 22 | 0 | the same |
+| level.enemy.form | 42: the bodies in every form but the plain ones | 6: the six elites of the list below | 0 | the bodies' builder: the six elites |
+| level.elite.going | 16: 12 elite bodies, 4 cues (going and coming, each of two forms) | 6: the same six elites. The 4 cues are the marks' painter's. | 0 | the bodies' builder: the six elites |
+| level.weapon.trace | 54: 48 shapes of weapons, fusions and mutations, 6 traces | 15 shapes (the list below). The 6 traces have a line. | 1: the fusion comet_flail, in 2 rides | the effects' painter: 13 shapes; the lead's look: the Pyre Nova's 2 |
+
+THE 22 BODIES BY FORM WITH NO LINE
+- 6 as `elite`: siege_sapper, warhorn_herald, battering_rammer, rookery_gargoyle, carrion_crow_swarm,
+  camp_looter. The pack of land 1 holds an elite part of four bodies only (boar_raider, brigand_crossbowman,
+  gargoyle_hound, ogre_knight): no pack holds a picture of these six as elites.
+- 10 as `child`: every Regular of the land. The pack holds no part named for a child; whether a child wears
+  the regular's part is the bodies' builder's word.
+- 6 as `part`: the bosses siege_breaker_ogre, brigand_quarrelmaster, powder_badger, battlement_gargoyle,
+  fox_plunder_rider, castellan_vane. Only the warchief's standard is a part with a picture.
+The table asks these because of my PICK of the forms a kind can show (src/scenes/level/kinds.ts,
+FORMS_OF_KIND: every Regular in five forms, every Boss as itself and as a part). Whether a rule of land 1
+ever puts one of the 22 on the field: UNKNOWN, not traced rule by rule; none came in the 8 rides.
+
+THE 15 SHAPES WITH NO LINE
+- 8: iron_snares, plague_mire, saints_ray, storm_falcons, each base and evolved.
+- 5 fusions: cathedral_of_dawn, comet_flail, frostfire_maelstrom, stormward_snares, the_wild_hunt.
+- 2: pyre_nova, base and evolved: built, and held from the register until the lead has looked
+  (src/world/effects/index.ts, WAITS_ON_A_LOOK).
+MEASURED: comet_flail/fusion is listed in judged/la1-1-none-seed-20261203-wide.json from step 30336 and in
+judged/la1-10-all-seed-20261203-ipad.json from step 29620. ON THE BUILT PAGE, the first of them at step
+30496: its shapes are the scene's thin pale rings, a stand-in in a judged ride.
+
+ONE THING NO PICTURE CURES (READ, not measured on a page)
+The list asks every body of the LAND; a level loads the groups of its OWN bodies only. So with every one of
+the 22 lined, the four body ids would still be on a level's list for the bodies of other levels: by this
+reading 36 more cases at LA1.1, 28 at LA1.2, 21 at LA1.3, 15 at LA1.4, 12 at LA1.5, 8 or 9 at LA1.6 to
+LA1.10 (level.elite.going: 3 at LA1.1, 1 at the others). The ruling the list stands on is the lead's of
+Dec 3, 9:02 AM MT ("every look of its kind that the land in hand can show"). level.weapon.trace has no such
+wait: its pack is one whole.
+So level.enemy.flash cannot leave yet, though row O541 said it can: it shares the 69 body cases.
+
+NOT RUN: the page's own register read case by case (the page has no door for it); the other 12 rides.
+
 ## THE COMING CUE AT A CORNER: THE SECOND PLACE HELD INSIDE THE SIDE EDGES ACROSS HIS WAY (the lead's ruling of Dec 9, 2:52 AM MT and word of 2:59 AM MT; written Dec 9, 3:17 AM MT by my clock)
 
 The cure is 8467a8e98da (src/scenes/level/model.ts) over the red test 9d15f692ad0
