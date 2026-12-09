@@ -1128,14 +1128,40 @@ describe('the gold edge cue of an elite coming back', () => {
   const view = { w: 24, h: 13.5 };
   const r = 0.5;
   const half = (drawnLengthL(ELITE_CLASS) / eliteRadiusL()) * r / 2;
-  const held = (x: number, y: number): [number, number] => [Math.min(view.w, Math.max(0, x)), Math.min(view.h, Math.max(0, y))];
-  /** The cue of an elite at a place, coming the way `angle`, as the scene lists it: the second place is his place held to the view. */
+  // THE PLAN'S BORDER (the lead's ruling of Dec 9, 2026, 4:55 AM MT, on the sheet of the built page of 7aad03e7,
+  // where the outer head of the cue met the edge he came through with no pixel to spare: "the second place is
+  // held inside the plan's rectangle at every edge AND inside what my rulings of 2:52 and 3:31 AM hold; at each
+  // edge the inner of the two"; game-plan/BALANCE-feel.md l.405, the HUD-safe edge-marker boundary: "an inner
+  // rectangle inset 0.50 L from left, right, and bottom edges and 0.30 L below the bottom of the top HUD
+  // strip"). The cure is the scene's (its 2cf75d12, src/scenes/level/model.ts): no line of the painter changed
+  // for it. The scene gives the border's two insets as a function (kinds.ts, edgeMarkerInsetsL): asked here,
+  // no figure copied. Its hold of the second place is no function there (it stands in the model's list of
+  // the cue), so the helper below says it over: UNTIL THIS LINE the helpers held the place to the view's own
+  // edge (and across his way by his radius alone), which the scene no longer lists.
+  const border = sceneKinds.edgeMarkerInsetsL();
+  /** The point of the recorder these tests lay on, in L (`laid` below). */
+  const POINT_L = 1 / 32;
+  const between = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v));
+  /**
+   * His place as the scene holds it for the cue's second place: inside the plan's rectangle at every edge and
+   * inside the holds of 2:52 AM (across his way, his radius) and of 3:31 AM (on a level way, comingTopL under
+   * the top), at each edge the inner of the two. `angle`: his way (upright through the top or the bottom
+   * edge, level through a side edge); `strip`: the foot of the app's top strip in the view (none: its top).
+   */
+  const held = (x: number, y: number, angle = 0, strip = 0, size = r): [number, number] => {
+    const upright = Math.abs(Math.sin(angle)) > Math.abs(Math.cos(angle));
+    const under = Math.max(border.underStrip, upright ? 0 : Math.max(size, comingTopL(size, POINT_L)));
+    const sideIn = Math.max(border.sides, upright ? size : 0);
+    const footIn = Math.max(border.sides, upright ? 0 : size);
+    return [between(x, sideIn, view.w - sideIn), between(y, strip + under, view.h - footIn)];
+  };
+  /** The cue of an elite at a place, coming the way `angle`, as the scene lists it: the second place is his place held so. */
   const cue = (x: number, y: number, angle: number, over: Partial<WorldItem> = {}): WorldItem => {
-    const [x2, y2] = held(x, y);
+    const [x2, y2] = held(x, y, angle);
     return item('ring', { look: COMING_LOOK, form: 'elite', x, y, x2, y2, size: r, angle, facing: 1, t: 0, ...over });
   };
   const laid = (it: WorldItem, by: WorldPainter = coming, now?: number) => {
-    const rec = recorder(1 / 32, now);
+    const rec = recorder(POINT_L, now);
     by(it, rec.sink);
     return rec.parts;
   };
@@ -1181,7 +1207,7 @@ describe('the gold edge cue of an elite coming back', () => {
       expect(parts.length, name).toBe(GOING.heads * 2 * 2);
       const ux = Math.cos(angle);
       const uy = Math.sin(angle);
-      const [ex, ey] = held(x, y);
+      const [ex, ey] = held(x, y, angle);
       let hindmost = Infinity;
       let furthest = -Infinity;
       for (const p of parts) {
@@ -1195,8 +1221,9 @@ describe('the gold edge cue of an elite coming back', () => {
           furthest = Math.max(furthest, inward);
         }
       }
-      // The first head's hindmost paint is on the edge, or ahead of his body where that lies further in
-      // (through the bottom edge his painted body, which stands on his point, reaches into the view first).
+      // The first head's hindmost paint is on the line of the held place (the plan's border), or ahead of his
+      // body where that lies further in (through the bottom edge his painted body, which stands on his
+      // point, reaches into the view first).
       const body = half - ((ex - x) * ux + (ey - (y - half)) * uy);
       if (body > 0) {
         expect(name).toBe('bottom');
@@ -1207,6 +1234,18 @@ describe('the gold edge cue of an elite coming back', () => {
       }
       // And no head is far from the edge: the last lies within two of his body's lengths of it.
       expect(furthest, name).toBeLessThan(half * 4);
+      // THE OUTER HEAD ON THE PLAN'S BORDER (the lead's order of Dec 9, 2026, 5:07 AM MT: "one new assert holds
+      // the outer head that far inside each edge of the view"): all of the cue's paint lies inside the plan's
+      // rectangle, and the outer head's hindmost paint stands on its border at the edge he comes through
+      // (or ahead of his body where that lies further in, as above).
+      const xs = parts.flatMap((p) => corners(p).map(([cx]) => cx));
+      const ys = parts.flatMap((p) => corners(p).map(([, cy]) => cy));
+      expect(Math.min(...xs), name).toBeGreaterThan(border.sides - 1e-9);
+      expect(view.w - Math.max(...xs), name).toBeGreaterThan(border.sides - 1e-9);
+      expect(Math.min(...ys), name).toBeGreaterThan(border.underStrip - 1e-9);
+      expect(view.h - Math.max(...ys), name).toBeGreaterThan(border.sides - 1e-9);
+      const within = name === 'left' ? Math.min(...xs) : name === 'right' ? view.w - Math.max(...xs) : name === 'top' ? Math.min(...ys) : view.h - Math.max(...ys);
+      if (!(body > 0)) expect(within, name).toBeCloseTo(name === 'top' ? border.underStrip : border.sides, 9);
       // The going's heads at the same place would lie outside the view, in part at least, through the top and the left.
       if (name === 'top' || name === 'left') {
         expect(laid(it0, going).some((p) => corners(p).some(([cx, cy]) => cx < 0 || cy < 0)), name).toBe(true);
@@ -1242,7 +1281,8 @@ describe('the gold edge cue of an elite coming back', () => {
   });
 
   it('lies under the top strip of the app while he is behind it, however tall the strip: the second place is the scene\'s', () => {
-    // The scene holds his place under the strip (its rev 8: never above the view's top and hudTop x zoom).
+    // The scene holds his place under the strip (its rev 8: never above the view's top and hudTop x zoom),
+    // and since the lead's ruling of Dec 9, 2026, 4:55 AM MT on the plan's border under the strip's foot.
     // RED CONTROL: until MARKS 16 a second place farther than twice the margin and his radius was taken
     // for none, and under a strip the cue lay behind the app's bar: each strip here is past that reach.
     const down = Math.PI / 2;
@@ -1252,11 +1292,14 @@ describe('the gold edge cue of an elite coming back', () => {
       const step = out / 64;
       for (let d = 0; d <= out + strip + half * 4; d += step) {
         const y = -out + d;
-        const parts = laid(cue(9, y, down, { y2: Math.max(y, strip) }));
+        const [, y2] = held(9, y, down, strip);
+        expect(y2).toBeCloseTo(Math.max(y, strip + border.underStrip), 12);
+        const parts = laid(cue(9, y, down, { y2 }));
         const least = Math.min(...parts.flatMap((p) => corners(p).map(([, cy]) => cy)));
-        // No paint behind the strip, and while his body is behind it the first head's hindmost paint is on its lower edge.
-        expect(least, `${strip} ${d}`).toBeGreaterThan(strip - 1e-9);
-        if (y + half < strip) expect(least, `${strip} ${d}`).toBeCloseTo(strip, 9);
+        // No paint behind the strip nor nearer its foot than the plan's border, and while his body is behind
+        // that line the first head's hindmost paint is on it.
+        expect(least, `${strip} ${d}`).toBeGreaterThan(strip + border.underStrip - 1e-9);
+        if (y + half < strip + border.underStrip) expect(least, `${strip} ${d}`).toBeCloseTo(strip + border.underStrip, 9);
         if (last) parts.forEach((p, i) => expect(Math.hypot(p.x - last![i]!.x, p.y - last![i]!.y), `${strip}`).toBeLessThan(step + 1e-9));
         last = parts;
       }
@@ -1273,10 +1316,7 @@ describe('the gold edge cue of an elite coming back', () => {
   // (src/scenes/level/model.ts, heldBetween); until this line the heads took their place across his way from
   // his own place and read the second place only for how far along the first head lies, so at a corner they
   // stood half out through the side edge (the scene's still of the built page of 8467a8e9, step 5500).
-  /** His place as the scene holds it: on the edge he comes through along his way, inside each side edge by his radius across it. */
-  const heldAcross = (x: number, y: number, level: boolean): [number, number] => level
-    ? [Math.min(view.w - r, Math.max(r, x)), Math.min(view.h, Math.max(0, y))]
-    : [Math.min(view.w, Math.max(0, x)), Math.min(view.h - r, Math.max(r, y))];
+  // The place is the scene's hold (`held` above): across his way his radius, or the plan's inset where greater.
   const mean = (parts: Part[]): [number, number] => [parts.reduce((a, p) => a + p.x, 0) / parts.length, parts.reduce((a, p) => a + p.y, 0) / parts.length];
 
   it('at a corner stands whole inside the side edge: the heads are laid from the second place across his way', () => {
@@ -1286,7 +1326,8 @@ describe('the gold edge cue of an elite coming back', () => {
     const down = Math.PI / 2;
     for (const x of [-0.4, -0.1, 0.03, 0.25, view.w - 0.25, view.w - 0.03, view.w + 0.4]) {
       for (const [y, angle] of [[-out, down], [3, down], [view.h + out, -down], [view.h - 3, -down]] as const) {
-        const [x2, y2] = heldAcross(x, y, true);
+        const [x2, y2] = held(x, y, angle);
+        expect(x2).toBeCloseTo(between(x, Math.max(r, border.sides), view.w - Math.max(r, border.sides)), 12);
         const parts = laid(cue(x, y, angle, { x2, y2 }));
         expect(parts.length).toBe(GOING.heads * 2 * 2);
         for (const p of parts) for (const [cx] of corners(p)) {
@@ -1301,9 +1342,13 @@ describe('the gold edge cue of an elite coming back', () => {
     // is the second place's less the lift (half his painted body), as it is his own place's less the lift.
     for (const y of [-0.4, 0.03, 0.25, view.h - 0.25, view.h - 0.03, view.h + 0.4]) {
       for (const [x, angle] of [[-out, 0], [3, 0], [view.w + out, Math.PI], [view.w - 3, Math.PI]] as const) {
-        const [x2, y2] = heldAcross(x, y, false);
+        const [x2, y2] = held(x, y, angle);
         const parts = laid(cue(x, y, angle, { x2, y2 }));
-        for (const p of parts) for (const [, cy] of corners(p)) expect(cy, `${x} ${y}`).toBeLessThan(view.h + 1e-9);
+        // Whole over the bottom edge, and whole under the top (the hold of 3:31 AM: comingTopL under it).
+        for (const p of parts) for (const [, cy] of corners(p)) {
+          expect(cy, `${x} ${y}`).toBeLessThan(view.h + 1e-9);
+          expect(cy, `${x} ${y}`).toBeGreaterThan(-1e-9);
+        }
         expect(mean(parts)[1], `${x} ${y}`).toBeCloseTo(y2 - half, 9);
       }
     }
@@ -1356,7 +1401,8 @@ describe('the gold edge cue of an elite coming back', () => {
         const lift = (drawnLengthL(ELITE_CLASS) / eliteRadiusL()) * size / 2;
         expect(top).toBeGreaterThan(lift);
         // The second place: his own (inside), beside a side edge, and on the edge he comes through.
-        for (const [x, y, x2, y2] of [[9, 6, 9, 6], [0.1, 6, 0.1, 6 + size], [-1.5, 6, 0, 6.2], [25.5, 6, 24, 5.9]] as const) {
+        // (the plan's border: kinds.ts, edgeMarkerInsetsL, as `held` above lays it).
+        for (const [x, y, x2, y2] of [[9, 6, 9, 6], [0.1, 6, border.sides, 6 + size], [-1.5, 6, border.sides, 6.2], [25.5, 6, view.w - border.sides, 5.9]] as const) {
           // A level way, either side: met to the hair, whatever the two settings of the sink.
           for (const angle of [0, Math.PI]) {
             const it0 = cue(x, y, angle, { x2, y2, size });

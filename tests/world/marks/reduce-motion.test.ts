@@ -10,7 +10,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter } from '../../../src/contracts/world';
-import { FLAG } from '../../../src/scenes/level/kinds';
+import { FLAG, edgeMarkerInsetsL } from '../../../src/scenes/level/kinds';
 import { COMING_LOOK, GOING_LOOK, coming, going, hazard, warning } from '../../../src/world/marks/paint';
 import { item, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
@@ -27,7 +27,8 @@ const paint = (by: WorldPainter, it: WorldItem, now: number): Part[] => {
 const ROWS: readonly (readonly [string, WorldPainter, WorldItem])[] = [
   ['the going\'s cue', going, item('ring', { look: GOING_LOOK, form: 'elite', x: 3, y: 4, size: 0.5, angle: 0.7 })],
   ['the going\'s cue of a named elite', going, item('ring', { look: GOING_LOOK, form: 'namedElite', x: 3, y: 4, size: 0.6, angle: -2.2 })],
-  ['the coming\'s cue, outside the view', coming, item('ring', { look: COMING_LOOK, form: 'elite', x: -2, y: 5, x2: 0, y2: 5, size: 0.5, angle: 0 })],
+  // The second place as the scene lists it: on the plan's border (the lead's ruling of Dec 9, 2026, 4:55 AM MT; kinds.ts, edgeMarkerInsetsL).
+  ['the coming\'s cue, outside the view', coming, item('ring', { look: COMING_LOOK, form: 'elite', x: -2, y: 5, x2: edgeMarkerInsetsL().sides, y2: 5, size: 0.5, angle: 0 })],
   ['the coming\'s cue, inside the view', coming, item('ring', { look: COMING_LOOK, form: 'elite', x: 6, y: 5, x2: 6, y2: 5, size: 0.5, size2: 1.1, angle: 0.4 })],
   ['a lane\'s tell', hazard, { ...item('hazard', { look: 'capsule.Hit', form: 'tell', x: 1, y: 1, x2: 5, y2: 2, size: 0.8 }), mark: 'lane' } as WorldItem],
   ['a circle\'s strike', hazard, item('hazard', { look: 'circle.Hit', form: 'live', x: 1, y: 1, size: 1.5, t: 1 })],
