@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 1:00 PM MT, Dec 9: OWED rev 217 in the making, NOT handed in
+
+- STATE: rev 217 is not pushed and not handed in. Its store was first built at 12:51 PM MT (clock read); its page is being made now, one commit over rev 216 (`2f16e3c3`), `work/OWED.md` alone, no fetch, no merge. Rev 216 is taken by the lead as the list in hand by his mail of 12:44 PM MT (STATED, his mail).
+- SCOPE, firm: eight mails, six of the lead's (12:24, 12:29, 12:33, 12:37, 12:38 and 12:44 PM MT) and two of builders (the weapons' and the second screens' helper's, each of 12:46 PM MT).
+- MEASURED on the store, not yet on a pushed page: 1204 open of 2350 ids; the lead 474, nothing 357, another owner 186, Brandon 81, not owed 75, UNKNOWN 29, the data 2; 10 new (O2341 to O2350), 8 closed (O498, O585, O865, O922, O1151, O1231, O1470, O2323), 8 under another wait (O954, O1193, O2097, O2302, O2307, O2312, O2334, O2337).
+- NOT IN IT, kept as files for rev 218, NOT DONE: the marks' painter's of 12:51 PM MT, the capture's builder's of 12:53 PM MT, the sandbox prober's of 12:54 PM MT.
+- FAULT of mine, mailed to the lead in one line at 12:57 PM MT: free disk MEASURED 1,185 MB at 12:54 PM MT, under the line of 1,200, by copies of my own in /tmp; cleared at once, nothing inside a tree or `.git` touched; MEASURED 1,226 MB at 12:57 PM MT.
+- NOT RUN: the whole npm test, tsc, the build. My own list is run on the rev's own commit after its push.
+
 ## 12:40 PM MT, Dec 9: OWED rev 216 handed in
 
 - REV 216: `2f16e3c30e2a1a51381e788e7e55ca0f5552e69d` on `agent/phase2-map`, one commit over rev 215 (`0700f8f6`), `work/OWED.md` alone; written 12:30 PM MT, pushed 12:38 PM MT, handed in to the lead by mail at 12:39 PM MT (each a clock read). `src/data/MANIFEST.json` not moved; no ride stored, none moved.
