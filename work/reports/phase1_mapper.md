@@ -1,5 +1,21 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 12:40 PM MT, Dec 9: OWED rev 216 handed in
+
+- REV 216: `2f16e3c30e2a1a51381e788e7e55ca0f5552e69d` on `agent/phase2-map`, one commit over rev 215 (`0700f8f6`), `work/OWED.md` alone; written 12:30 PM MT, pushed 12:38 PM MT, handed in to the lead by mail at 12:39 PM MT (each a clock read). `src/data/MANIFEST.json` not moved; no ride stored, none moved.
+- SCOPE: four mails of builders, ending at the bodies' builder's of 12:07 PM MT: the scene's of 11:56 AM MT with his table of 32 rows, the effects' painter's of 12:04 PM MT, the contract's of 12:05 PM MT, the bodies' of 12:07 PM MT. No mail of the lead's. Each is kept as a file.
+- NOT IN IT, kept as files for rev 217, NOT DONE: the lead's k186 of 12:24 PM MT (his things 390 to 405; it takes rev 215 and rules on rows of the scene's table), k187 of 12:29 PM MT (406 to 410), k188 of 12:33 PM MT (411 to 413), k189 of 12:37 PM MT (414 to 416), k190 of 12:38 PM MT (417). The page of rev 216 names k186 as kept and not laid; it says of rev 215 that no mail of this rev takes it, and holds five rows under the lead for a word he has since given: each true at the end of its scope.
+- MEASURED on the page: 1202 open of 2340 ids; the lead 476, nothing 356, another owner 184, Brandon 80, not owed 75, UNKNOWN 29, the data 2. 0 new, 9 moved (all from nothing to the lead: O498, O585, O922, O1151, O1193, O2323, O1231, O2307, O2336), 2 closed (O772, O1262). The mark of the first ten minutes stands on 46 open rows, unchanged.
+- CLOSED, MY PICK: O772 and O1262, each on its named test of main read whole and run by me, its owner saying built and nothing owed.
+- PICKS, each on its row of `work/OWED.md`: the two closes; O2307 the raised bodies ride the row of the hounds, no new row and no mark; O1261 stays the scene's on nothing; O1940 holds the one red clause that waits on the enemies' cure (O2306); O2234 and O1604 stay their owners'.
+- MEASURED by me at 12:06 PM MT, niced, alone on this machine, on the tree of 0700f8f6 whose `src` and `tests` are main's: five files of the scene's tests, 18 passed, 0 failed.
+- COULD NOT PLACE: `agent/rider-field-first-ten-sweep` (015359d1 at 12:07 PM MT, 5842fb1d at 12:37 PM MT) and a new `agent/rider-field-held-lines` (c9372d66 at 12:37 PM MT), named by no mail I hold. Nothing is laid on either.
+- MEASURED on 2f16e3c3, niced, alone on this machine, 12:38 PM MT: `npm run parts -- --check` PASS; `npx vitest run tests/tools/parts`: 7 files, 54 passed, 0 failed, 0 skipped. The whole `npm test`, `tsc` and the build: NOT RUN.
+- A SLIP, said here: one `git fetch origin agent/phase2-map` of my own branch was typed at 12:38 PM MT after the push, under the guard against a lazy fetch; no object came by it. Rev 217 says so.
+- SET RIGHT for rev 217: rev 216 says whose the look sheet of a ring's gates is is UNKNOWN (O1231); the row itself names the painted look as the floors' builder's (O1225).
+- MAILS: one to the lead (the hand-in, 11 lines); one low mail to the scene's builder (his two rows closed; O1261).
+- Free disk, MEASURED by `df` at 12:38 PM MT: 1,240 MB. No new tree.
+
 ## 12:24 PM MT, Dec 9: OWED rev 216 in the making (a note)
 
 - NOT DONE, not pushed, not handed in: rev 216 of `work/OWED.md`, one commit over rev 215 (`0700f8f6`). Its scope: four mails of builders, the scene's of 11:56 AM MT with his table of 32 rows, the effects' painter's of 12:04 PM MT, the contract's of 12:05 PM MT, the bodies' of 12:07 PM MT; no mail of the lead's. The scope ends at the bodies' builder's mail.
