@@ -98,8 +98,12 @@ export function bindChange(card: LayoutElement, change: Change, state: State, ch
       // STAND-IN (ui.mount-cue): the stage a change gives the mount is the weapons' to tell and the state names
       // no stage to come, so the sample's cue is taken off rather than shown as this change's.
       if (inner.name.startsWith('mount cue')) { inner.hidden = true; continue; }
-      // The picture of what is made, by the file's own way of naming it.
-      if (inner.picture !== undefined) inner.picture = inner.picture.replace(/[^/]+(?=\.\w+$)/, change.into);
+      // The picture of what is made, by the file's own way of naming it. Where the file cut the planning's
+      // picture to fit a small box (its `crop`, counted in that picture's pixels; the sideways phone), the cut is
+      // taken off: the site holds what is made as a file of its own, which is drawn whole in the same box, so the
+      // card shows the picture and not a bare plate. PICK (game-plan/SCREENS-run.md, Screen 21, read with LR495:
+      // each card shows what the change makes): the item's own file whole, as every other window's card draws it.
+      if (inner.picture !== undefined) { inner.picture = inner.picture.replace(/[^/]+(?=\.\w+$)/, change.into); delete inner.crop; }
       if (inner.name_id !== undefined) setText(inner, changeName(change));
       else if (inner.text_key === undefined) continue;
       else if (inner.text_key.startsWith('run.chest.choice_badge_')) inner.text_key = `run.chest.choice_badge_${change.kind}`;
