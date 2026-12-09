@@ -106,6 +106,20 @@ export interface DrawItem {
   turnFrom: number | undefined;
   hitAt: number | undefined;
   /**
+   * kind enemy, a body of the form `boss` alone (a boss and a lord: a lord's body has that form, src/sim/
+   * contract/types.ts l.678): THE TICK OF THE HIT THAT BEGAN THE FLINCH IN COURSE (the lead's order sc42 of
+   * Dec 9, 2026, 12:24 PM MT, and his ruling: "a hit inside a flinch in course does not begin it anew"). A
+   * tick of the rules as `hitAt` is, begun by the hits `hitAt` counts (none a guard halved, no tick of a
+   * status). A flinch is in course on the `boss_flinch_s` (game-plan/ENEMIES-bosses.md l.228) from that
+   * hit's tick, that tick the first; a hit on one of those ticks moves `hitAt` and not this; the first hit
+   * after them begins the next. Once the flinch has run out it stays the old tick until that hit. Absent
+   * where the body was never hit; a dead body's item keeps it as it keeps `hitAt` (bodies.ts, flinchTicks
+   * and BodyMoments.hit).
+   * PICK (the order names a lord and a boss): a giant, a part, a helper and every other form say none. To
+   * undo: one condition to widen in model.ts, at the two places it is set.
+   */
+  flinchAt: number | undefined;
+  /**
    * kind rider: THE TICK OF HIS LAST WING SWEEP (the lead's row of Dec 7, 2026, 5:29 AM MT, (2): "the riders
    * item says the tick of the last weaponFired of mutation_holy"; the knight's painter's name, a tick as
    * `hitAt` is): the tick of the last sweep of the Wings of Light (WING_LOOK, below: what a sweep is),
@@ -561,7 +575,7 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined, spin: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
