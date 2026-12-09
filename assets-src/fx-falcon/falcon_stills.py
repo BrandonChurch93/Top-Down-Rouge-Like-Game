@@ -52,7 +52,13 @@ def main():
     if '--cell' in sys.argv:
         word = sys.argv[sys.argv.index('--cell') + 1]
         cell = tuple(int(v) for v in word.split('x'))
-    files = [a for a in sys.argv[1:] if not a.startswith('--') and a != out and (cell is None or a != word)]
+    # --cases a,b,c: the rows another weapon's sheet names (the Plague Mire: assets-src/fx-mire/mire_moments.py)
+    cases_asked = CASES
+    cases_word = None
+    if '--cases' in sys.argv:
+        cases_word = sys.argv[sys.argv.index('--cases') + 1]
+        cases_asked = cases_word.split(',')
+    files = [a for a in sys.argv[1:] if not a.startswith('--') and a != out and (cell is None or a != word) and a != cases_word]
     os.makedirs(os.path.join(ROOT, out), exist_ok=True)
     jobs = []
     for f in files:
@@ -61,7 +67,7 @@ def main():
         tag = f"{m['level'].lower().replace('.', '-')}-{window}"
         by_replay = {}
         for form, cases in m['cases'].items():
-            for case in CASES:
+            for case in cases_asked:
                 if case not in cases:
                     continue
                 d = cases[case]
@@ -99,6 +105,7 @@ def main():
                 'cut': [x0, y0, cw, ch], 'place': [bx - x0, by - y0], 'knight': [W / 2 + (st['knight'][0] - cam['x']) * s - x0, H / 2 + (st['knight'][1] - cam['y']) * H / cam['h'] - y0],
                 'pxPerL': s, 'r': st['r'], 'flight': st.get('flight'), 'sinceTurn': st.get('sinceTurn'), 'state': st.get('state'), 'into': st.get('into'), 'near': st['near'], 'marks': st['marks'], 'speed': st['speed'],
                 'dive': {k: d[k] for k in ('id', 'firstStep', 'flightSteps', 'strikeSteps', 'flown', 'near', 'markSteps', 'bolt', 'tellSteps', 'armedSteps', 'liveSteps', 'markAt') if k in d},
+                'pool': {k: st[k] for k in ('others', 'pool', 'mate', 'inside', 'pools', 'view', 'x', 'y') if k in st},
                 'cellSha256': sha(os.path.join(ROOT, out, name)),
             })
         shutil.rmtree(os.path.join(ROOT, tmp))
