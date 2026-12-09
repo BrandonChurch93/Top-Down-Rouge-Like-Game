@@ -1,5 +1,151 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 100: O2005, THE SIX RIDES OF ADDENDUM 007, RULE 9, AS A MEASURE HELD BY A TEST; NO LINE OF THE RULES, NO STORED RIDE
+
+WRITTEN 2:18 PM, Dec 9, 2026 MT (the clock read: 14:18:07). THE HEAD: agent/boss-39, this report's commit
+over b9369180f60cc7ed87811567df2eeedbbb7385c2 (comment lines of the test alone: its three picks name the plan's
+file and line) over 952ada24e2dbeadd27222d0adc0f54f7dd61fd3e (the test and its two rows), over fac5da5b (J 99). Main 988badfc is under it. Ordered by the
+lead's bb6 of 1:08 PM ("YES to your pick: O2005 ... a measure, no line of the rules, no stored ride"); built
+and brought under his rule 24 of the same mail (my picks with their reasons below; no step mailed).
+
+### WHAT THE HEAD HOLDS OVER fac5da5b (`git diff --stat fac5da5b HEAD`, MEASURED)
+
+- tests/sim/boss/six-rides.test.ts (new, 429 lines): the measure, and what of it every `npm test` rides.
+- tests/tools/skips.list.ts (+6): the two rows of the two `describe.skipIf` of that file, and the note above
+  the list ("TO ADD A SKIP: add its row here in the same hand-in"). `node tools/skips.mjs --check`: PASS, 141 rows.
+- work/reports/boss_builder.md: this section.
+- NO file of src/ moves. src/data/MANIFEST.json DOES NOT MOVE. No ride is stored and none moves (below).
+
+### THE PLAN AND WHAT STOOD
+
+kit/addenda/007-a-ring-and-the-solids.md l.30 (rule 9): "The measures owed to the manager, one line each when
+they exist, whichever way they speak: the six rides with rule 1 alone and with rules 1 and 2 (the giant killed
+or not, the seconds shut in)". The six rides were ridden once, on Dec 3, on a scratch tree never pushed, with
+two switches written into the rules (this file, "The six rides", far below); no test held them. The other
+three measures of rule 9 are held by tests/sim/boss/ring-locks-rides.test.ts (J 95).
+
+### THE TWO LINES OF RULE 9 (MEASURED: `SIX_RIDES=1 nice npx vitest run tests/sim/boss/six-rides.test.ts`, 35 passed (35), 703.10 s)
+
+The six rides: the bed's seeds 20261202 and 20261203, each by the kiter, `far` and `straight`; the bed's own
+start (the first level of land 1, the Open Field; the giant is the Giant Boar Raider, 1760 health).
+
+- RULE 1 ALONE: the giant killed in 0 of 6 (its health last seen 354, 1573, 1548, 279, 1330, 1570); seconds
+  in a pocket in its fight 0.0 in all six; the longest still 0.0, 0.5, 0.5, 0.4, 1.6, 26.3 s; the giant's own
+  hits 1, 0, 0, 7, 0, 9; every ride ends by death (ticks 31661, 23797, 22566, 26117, 23944, 19846).
+- RULES 1 AND 2: THE SAME SIX RIDES TO THE LAST BIT (the six hashes equal: 9606b44dbca420a4, aab4d3cbbcdf3c2f,
+  7c0717797a3e777b, 1b619f0293ee1694, cae6b225695e8386, 89ae1a8998bfa22f). At the giant's lock (tick 18180 in
+  every ride) no prop makes a pocket round the knight on either seed, so rule 2 slides neither ring (0 of 6).
+
+So on this tree the six rides say nothing of rule 2. On Dec 3 they did (the slide was 0.52 L and 1.46 L): the
+bed's kiter rides another way since (he steers round a solid and out of a pocket: bed.ts, clearSteer), and he
+is elsewhere at tick 18180. That is why the measure rides six more.
+
+SIX MORE, WHERE THE TWO STATES PART (my pick, below): seeds 20261206 and 20261209, the first two on from the
+bed's first whose giant's ring rule 2 slides (0.37 L and 1.09 L), the same three riders.
+
+- RULE 1 ALONE: the giant killed in 0 of 6 (health last seen 1482, 1760, 1760, 1253, 1759, 1760); seconds in
+  a pocket 58.0, 1.9, 0.0, 0.0, 11.2, 0.0; the longest still 0.0, 1.6, 22.8, 0.7, 1.6, 22.9 s; the giant's own
+  hits 1, 0, 8, 3, 1, 8, one of them in a pocket (seed 20261209, far: 11 hits of 15 taken in a pocket, 1 the
+  giant's own); rings that slid 0 of 6.
+- RULES 1 AND 2: the giant killed in 0 of 6 (health last seen 1517, 1760, 1760, 1249, 1760, 1760); seconds in
+  a pocket 0.0 IN ALL SIX; the longest still 0.9, 0.0, 0.0, 0.0, 0.0, 0.0 s; the giant's own hits 3, 0, 1, 0,
+  0, 0, none in a pocket; rings that slid 6 of 6.
+
+READ FROM THESE (STATED, a reading and no rule):
+- Where rule 2 slides a ring, no ride spends a tick in a pocket and none is struck in one (rule 1 alone: 71.1 s
+  over three of the six rides, 11 hits in one). That is the Dec 3 reading again ("(a)+(b): 0 in all six").
+- `straight` stands 22.8 to 26.3 s and takes 8 or 9 of the giant's own hits under rule 1 alone on three of the
+  four seeds, in no pocket: he is the rider who presses on the wall by his own rule (bed.ts, AwayRider), not a
+  knight shut in. With rule 2, on the two seeds that slide, he takes 1 and 0.
+- THE GIANT IS KILLED IN NONE OF THE 24 RIDES (Dec 3: 2 of 6 with rule 1 alone, 3 of 6 with both). The kiter
+  leaves it at 279 to 1517 of 1760; three of his rides fight it 896 to 897 s to the bed's cap of 72000 steps
+  and take it down by 278 to 511 health. WHY IS UNKNOWN: not looked into. The bed's kiter seeks no gem and no
+  body; whether a player's ride of the first giant is as long is not read here. Named to the lead in the mail
+  as one line, since it is the first fight of the first level.
+
+The 24 lines of the rides, each with its ticks, hits and hash: /tmp/q14/readings-3.txt on my disk (scratch),
+and anew from the command above.
+
+### WHAT EVERY `npm test` RIDES (9 tests of the 35; MEASURED in the list below)
+
+- The measure's own reading of a pocket, on shapes laid by hand of named numbers: 8 tests (between the wall
+  and a prop that touches him: in one; the prop a way out's width farther: none; the knight the keep-inside
+  deep: none; a prop wholly outside the ring: none; a prop the wall crosses: in one; a wall, a gate and a live
+  barrier are no prop, a pillar is; no prop: none; and the data the shapes lean on).
+- ONE ride, seed 20261206, the kiter, rule 1 alone, to the giant's lock (23 s of the machine): the seam was
+  asked (181 asks answered), the ring locked round the knight, and rule 2's own spot lies 0.37 L off him, so
+  the seam bit. THE MUTANT (MEASURED, the file copied out and put back, `git diff --quiet HEAD`: clean): with
+  the seam answering nothing the test fails, "rule 1 alone, the ring locks round the knight: expected
+  0.3694078759110016 to be less than or equal to 0.000001".
+
+### MY PICKS (rule 24 (1); each in the head of the test with its reason; named to the keeper)
+
+1. RULE 1 ALONE IS RIDDEN BY A SEAM OF THE TEST, NOT BY A SECOND SWITCH IN THE RULES. The switch the slide is
+   built behind (RING_SLIDES_OFF_PROPS, index.ts) is a constant; with it off the lock takes no prop. The seam
+   answers the lock's one ask of the field (solidsNear at the knight's own place, from the boss module, before
+   a ring is locked, the lock's own reach) with no prop, and every other ask as the field does. Reason: the
+   lead's word is "no line of the rules"; it moves no file of the game; and the test holds at every lock it
+   rides that the ring is round the knight (rule 1 alone) or on ringSpot's own spot (rules 1 and 2). It stands
+   for the switch on a field with no wall and a fight with no gate, which the test holds too. To undo: delete
+   the file.
+2. "THE SECONDS SHUT IN" ARE READ TWO WAYS AND BOTH PRINTED: the seconds IN A POCKET (the knight's middle
+   between the ring's wall and a prop partly inside the ring, the two less than way_out_clear_L apart through
+   him) and THE LONGEST STILL (the longest run of ticks his place did not change). Reason: they are the two
+   readings of the Dec 3 table, so the tables lie side by side; the addendum's own "36.5 s" was the second;
+   and the first is never wider than rule 2's own pocket.
+3. SIX MORE RIDES ON THE FIRST TWO SEEDS ON WHOSE RING RULE 2 SLIDES. Reason: on this tree the bed's two seeds
+   meet no pocket at the lock, and a measure of two states that cannot part measures one. The seeds are found
+   by the file's scout (`SIX_RIDES_SCOUT=14`: 5 of 14 seeds slide: 20261206, 09, 10, 13, 15; MEASURED, 14
+   passed, 349.98 s), not by hand. To undo: take the second set out.
+4. THE KNIGHT'S HEALTH IS NOT KEPT BY THE TEST'S HAND (ring-locks-rides keeps it; that measure reads a lock,
+   this one reads a fight). Reason: "the giant killed or not" is the reading; a kept knight would kill it always.
+5. A hit is counted in a pocket when he stands in one after the step that struck him: one reading, the tick's.
+
+### THE STORED RIDES: NONE MOVES (MEASURED)
+
+No file of src/ moves, so none can. The list on 952ada24: the same seven of tests/capture/players-ride fail
+as on J 97, J 98 and J 99, and their seven blocks of the log (150 lines, each ride's fault with its checkpoint
+and hashes) are byte-equal to those of J 99's list (`cmp` of the two cut-outs differs first at line 151, the
+count of files). They ride round B and are recorded anew there (the lead's bb7).
+
+### MEASURED (the tree clean; on which sha is said at each)
+
+- `nice npx tsc --noEmit`: exit 0, on 952ada24 and again on b9369180.
+- The list, alone, niced (tests/sim/boss, tests/sound/owed, the three contract and enemies files of J 97,
+  tests/capture/players-ride, tests/tools/skips), on 952ada24: Test Files 1 failed | 310 passed | 5 skipped
+  (316); Tests 7 failed | 5366 passed | 94 skipped | 10 todo (5477); 1198.78 s; LISTDONE 1, no ENOSPC. Over
+  J 99's list (315 files, 5442 tests, 68 skipped): one file, 35 tests, 9 of them ridden and 26 the measure's.
+- On b9369180 (4 comment lines of the test moved over 952ada24, `git diff` shows no other line):
+  `nice npx vitest run tests/sim/boss/six-rides.test.ts tests/tools/skips.test.ts`: 2 passed (2), 23 passed |
+  26 skipped (49). The list was not ridden again on it.
+- `nice npm run build`, on b9369180: exit 0, dist 1008 files.
+- `node tools/plan-values.mjs --check`, on b9369180: the 12 named settings equal, the plan commit equal. `node tools/skips.mjs --check`: PASS, 141 rows (139 before).
+- `node tools/picks.mjs --check`: red as a branch's: 14 in the code and not in the file (the 11 of J 99 and the
+  3 of six-rides.test.ts), 2 in the file and no more in the code.
+- The whole `npm test` was NOT run (the lead's rule of Dec 6). Free disk 4,767 MB.
+
+### WHAT A PLAYER SEES
+
+Nothing: a measure. No rule, no picture, no stored ride moves.
+
+### THE LEAD'S bb7 (1:51 PM): HOW A LAND TEAM BUILDS BESIDE ME (answered 1:56 PM to him and to the seven teams)
+
+MY PICK, in three lines as mailed: (1) a land's files are there already and each stands alone: the six roles'
+`<role>-la<N>.ts` with their tests, and the land's lord `lords/<lord>.ts` with its tests (read by grep: no
+land's file imports another's but marksman-la7 its own lure; no shared file compares a land's number); Land
+N's team writes them and tests/lands/la<N>/, cures and all; breaker-la<N> is mine and given. (2) I carve
+nothing in src; the one rule in a carve's place is that no shared file takes a land's `if`: a seam that is not
+there is asked of the file's owner with a failing test and one line, and cut blind to the land. (3) Mine alone:
+index.ts (the giants of every land among it), kit.ts, beats.ts, lane.ts, grounds.ts, breaker.ts, helpers.ts
+and the frame's tests; the roles' shared files stay boss_roles_builder's, the lords' lords_builder's.
+
+### NOT DONE, AND NEXT
+
+- Why the bed's kiter kills the giant in none of 24 rides: UNKNOWN, not looked into (above).
+- The second fight (the Ogre) is read where a ride reaches it; none of the 24 does (no giant is killed).
+- NEXT, my pick by rule 24 (6): O1512 (J 56, not measured and not tested: a step of the land's rule that a
+  knight's fall and rising cuts; a turned Ram), a failing test first.
+
 ## J 99: ONE HEAD: O954 (BossFight.openIds, THE FRAME WRITES IT) MERGED UNDER THE LINE OF J 98; THE ONE LINE OF bombardier-la5.test.ts MOVED BY THE LEAD'S RULING; NO STORED RIDE MOVES BY EITHER
 
 WRITTEN 12:53 PM, Dec 9, 2026 MT (the clock read: 12:53:56; a first commit of this section said 12:54, set
