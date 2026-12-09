@@ -1,3 +1,51 @@
+## O2207, FIRST TEN MINUTES: THE CHOICE OF THE PLAY COPY LIES OVER NO PICTURE ON THE TITLE AND ON MAIN. (Dec 9, 2026, 5:27 AM MT, clock read)
+
+src/data/MANIFEST.json: NOT MOVED. OVER THE KEPT FIGURE a69d41730740f0888c6ec591b2dffd7bf6c93577 (main 988badfcc1f3260a6bc346f61221a67cef699955, T61, under it by the merge 60945f8e; no merge of main laid here, none ordered). Under src ONE file, mine: src/app/review-door.ts. No file of src/ui/layouts, of the kit or of the data moves.
+- a1d31a61e8305bf8ce112586590a30cb93eb6ac6: RED (tests/app/review-plate.test.ts).
+- c56116f92ca5cad9849c4efb947f27336ebaab12: GREEN (src/app/review-door.ts).
+- the top, this report.
+
+### 1. THE ORDER AND WHAT STANDS
+YOUR ORDER (1:35 AM, (b)): "on the upright phone the plate lies over a picture in 11 carried files of Main and 7 of the Title ... The cure: where the block is laid the plate lies over no picture, in every carried file; your pick how (another place, a narrower plate, or the block left off where no room holds it; say which and its undo); a failing test first; ONE sha of its own; with it a still of Main on the upright phone of the play copy".
+RED a1d31a61, MEASURED: `npx vitest run tests/app/review-plate.test.ts`: 2 failed | 16 passed (the Title: 7 carried files with the choice over a picture; Main: 11); tsc 0.
+GREEN c56116f9, MEASURED: the same command, 18 passed; with tests/app/review-zoom, review-door and tests/no-clock: 4 files, 79 tests passed; tsc 0.
+MY PICK, WHICH OF YOUR THREE: THE BLOCK LEFT OFF WHERE NO ROOM HOLDS IT (PICK 5 (d) in the file). In each of the five bands the block is tried with its plate, then bare (no plate under it), then left off; a place over a picture is no place. UNDO: one word, `BLOCK_OVER_PICTURES = false` to `true` in src/app/review-door.ts, and the block lies as before.
+WHAT THE TESTS HOLD (tests/app/review-plate.test.ts): in every carried file of the Title and of Main, in the four families at the three Text sizes, where the block is laid neither its plate nor its bare words lie over a picture (`overPicture` and `bareOverPicture` equal to []); and by the real road in each of the four windows (a first ride, Pause, Leave, End the run, to Main) the Main that ride leaves holds the choice, over no picture.
+AFTER THE CURE, MEASURED by the test's own walk (carried files; plate / bare / left off / over a picture):
+- Title: 51 / 1 / 44 / 0. Main: 85 / 3 / 104 / 0.
+- Before the cure the block was already left off beside the door's line in 26 files of the Title and 84 of Main; now 32 and 95 (the files with no block at all in every band: the rest of the 44 and 104 are files the door does not lay it on).
+THE FILES THAT LOSE THE BLOCK BY THIS CURE:
+- Title, 6: first_ride_cannot_save_upright_phone, first_ride_other_tab_not_approved_upright_phone, focus_ride_sideways_phone_t125, focus_ride_sideways_phone_t150, returning_main_sideways_phone_t125, returning_main_sideways_phone_t150. (The seventh of your count, returning_other_tab_not_approved_upright_phone, keeps it bare.)
+- Main, 11, all `_upright_phone.json`: cannot_save_not_approved, cannot_save_tooltip_codex_not_approved, cannot_save_tooltip_not_approved, cannot_save_view_victory_not_approved, other_tab_not_approved, other_tab_tooltip_codex_not_approved, other_tab_tooltip_not_approved, other_tab_view_victory_not_approved, saved, view_victory_not_approved, view_victory.
+SAID PLAINLY, WHAT IS LOST: on the upright phone, in a private window (the cannot_save files) and where a ride is kept (saved), the choice of the play copy then stands NOWHERE on the Title or on Main: the reviewer of such a page cannot change the zoom there. The door's own line (top left) stands as before. ANOTHER PLACE than the five bands was NOT SEARCHED FOR; a narrower plate was not tried beyond the bare words. If the choice must stand in those files too, it is a row of its own (a sixth band, or the choice behind the door's line).
+
+### 2. THE STILLS OF MAIN ON THE UPRIGHT PHONE, PLAY COPY BUILT FROM c56116f9 (SEEN by me; kept on my machine, in no commit; attached to the mail)
+`VITE_REVIEW_COPY=1 nice -n 15 node node_modules/vite/bin/vite.js build --outDir out/work/dist-review --emptyOutDir`, the page `?mode=capture&scene=game&window=phoneUpright`, the picture by `window.showcase.gamePng()`.
+- phoneUpright--main--early_locked.png, sha256 ddbaba6f85b75320c962eb418c001edb90d74c640cb4f95ff2649953be0a3087, 3,916,659 B. BYTE-IDENTICAL to the still taken by the real road (a first ride, Pause, Leave, End the run, to Main): a first day's Main is early_locked. SEEN: the block on its plate between the knight and LEVEL SELECT, over no picture; it stands close above LEVEL SELECT.
+- phoneUpright--main--saved.png, sha256 a90f2f72dc5df8cfda3dec36996a7a30c8bbda52479f047e3f92d4ac1ee58105, 4,172,628 B. SEEN: no block; the door's line top left.
+- phoneUpright--main--cannot_save_not_approved.png, sha256 b942b82d09f98b93660d3a024d83f3354f7480c6693f82d27aadeb9e6ebd0e4e, 4,301,795 B. SEEN: no block.
+- phoneUpright--main--view_victory.png, sha256 600cd1b3e10d9bda497df95f2d56c328eda3b19c174747d4930f2d7099f3ad36, 4,082,198 B (not attached).
+SEEN BESIDE IT, NOT THIS ROW: on `saved` (opened by the door `openLive`, no ride truly kept) the RESUME card's thumbnail is a blank dark square. UNKNOWN whether a truly kept ride paints it: not measured.
+
+### 3. PROOFS ON c56116f9 (the tree clean; alone on my machine: nothing ran beside the chain; I read files and wrote drafts in /tmp)
+The chain's own stamps (clock read by the script at each line), 3:42:36 AM to 5:27:02 AM:
+- `npx tsc --noEmit`: exit 0.
+- `nice -n 15 npm run build`: exit 0; "4879 modules transformed", "built in 3.86s". Identity of dist: 796009e3d1e22437578df6bfd8b17a0cdcba3a115c80bd0c91820566e5bfd3c3, THE SAME as on 063ba547: the plain build does not move by a byte; the change lives in the play copy alone.
+- `npm run hostcheck -- --no-build`: exit 0, "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- tests/doorways (`nice -n 15 npx vitest run tests/doorways`; the boot and the kit's fetch are not touched, run because the door of the play copy is the page's): exit 0; 23 files passed (23); 165 tests passed, 3 expected fail (168); 6.71 s.
+- THE QUICK LIST, whole, in one run (`nice -n 15 npx vitest run tests/*.test.ts tests/ui tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts`): exit 0; 708 files passed, 1 skipped (709); 7,088 tests passed, 5 expected fail, 44 skipped, 5 todo (7,142); 3,670 s (3,672 s by the script). NO RED FILE.
+- THE WHOLE PAGE CHECK (`nice -n 15 node tests/app/page-check.mjs`, on the plain build of this tree): exit 0 in 2,554 s; "page-check: all passed"; 822 lines PASS, 0 FAIL. Its STALLS lines are told as before (software drawing; no cure in the game, O2009).
+- The tree at the start and at the end of the chain: c56116f9, 0 changed.
+- FREE SPACE: 589 MB at the end of the chain (dist and out/work/dist-review stood). CLEARED after it, by your word of 3:57 AM: out/work/dist-review (the play copy, 151 MB; the stills were taken from it before) and /tmp/o2155 (the stills of the TAKEN rev, 49 MB): 788 MB free now.
+- THE TRAILER CHECK before the push: 0 lines with an empty field (read at the push of this report).
+
+### 4. NOT RUN, UNKNOWN, OPEN
+- NOT RUN: the whole `npm test`; the whole page check on the PLAY COPY (it runs on the plain build; the play copy was SEEN in the four stills above and held by tests/app/review-plate.test.ts under Node); the Title of the play copy was not SEEN in a browser in this rev.
+- UNKNOWN: the sender of the SIGTERM of 12:35:46 AM; it did not come again in this chain.
+- THE 44 FILES THAT RIDE END THE RUN TO DEFEAT (my mail of 3:45 AM): RULED by you at 3:57 AM and 4:11 AM. The road moves FIRST, in a sha of its own, tests alone, with G2's 7e5f7176c8224810fd1585a9086b7a11cf4962f2 and the capture builder's a4863472c209fb12a3cc6e9a6d0c98f1479dba0d laid under it; then (2), (4), O2202; (3) last and small.
+- OPEN, named again: O2091 not ruled; the three offers (TakesFlashing, TakesGuideArrows, NamesCued) and the STALLS line with you; O2183 and O2184 with no cure ordered; the finding that `begin` sets `relay = null` (NOT PROVEN, for the keeper).
+- NEXT, in your order: the road sha (the helper of a real death), (2) the notice after a Restart (G3's YES of 3:47 AM in hand for the two lines of his binder), (4) no stall pressed under a standing Pause, O2202, then (3).
+
 ## THE KEPT FIGURE (O2199): THE THREE PROMPTS OF THE PAUSE SAY WHAT THE END WILL BANK. (Dec 9, 2026, 3:36 AM MT, clock read)
 
 src/data/MANIFEST.json: NOT MOVED. OVER THE RESTART CURE fc7c4d73524adf3b4e206c382a588df590e1cefa (main 988badfcc1f3260a6bc346f61221a67cef699955, T61, under it by the merge 60945f8e; no merge of main laid here, none ordered). Under src THREE files: src/ui/run-moments.ts and src/app/core.ts (mine), src/ui/binders/pause.ts (G2's, three lines, by his YES).
