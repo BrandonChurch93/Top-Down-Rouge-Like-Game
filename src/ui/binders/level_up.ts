@@ -2,11 +2,11 @@
 import { settingNumber } from '../../data/index';
 import { views } from '../../data/views';
 import { SKIP_FLOOR_XP } from '../../sim/cards/index';
-import { cardTold, toolTold } from '../../sim/cards/told';
+import { cardTold, slotReady, toolTold } from '../../sim/cards/told';
 import type { CardTold, ToolWord } from '../../sim/cards/told';
 import { factsOf } from '../../sim/weapons/recipes';
 import type { HandCard, State } from '../../sim/contract/index';
-import { bindHud, byKey, each, kids, setPips, setText, setVars } from '../bind';
+import { bindHud, byKey, each, isFinalForm, kids, rankPlaces, setPips, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import type { RunUiFacts } from '../run-moments';
@@ -21,6 +21,7 @@ import { LINES } from './stable';
 import { handDetail, handStrip } from './hand-detail';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
+import { HAND_STANDARD } from '../flow';
 
 export const screens = ['level_up', 'banish_confirm'] as const;
 
@@ -595,30 +596,92 @@ const isLoan = (state: State, c: HandCard): boolean => c.item !== null && c.isNe
 
 const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ');
 
-/** The build strip over the cards: the run's weapons left of its rule, its relics right of it; the sample's filled and empty slots are the patterns. */
-function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContext['state']>): void {
-  const strip = [...each(elements)].find((el) => el.name === 'build strip');
+/** A place of the build strip: a slot's piece, by its number and the thing the file shows in it (`build strip slot 3, Spiked Flail`). */
+const STRIP_PLACE = /^(build strip slot \d+), /;
+/** How the pieces that tell a place ready begin, by the place's number (`build strip slot 3 ready frame`, `... ready star`). */
+const stripReady = (number: string): string => `${number} ready `;
+/** A box is its left and its top, then its width and its height: where the size begins among its numbers. */
+const BOX_SIZE_AT = 2;
+
+/**
+ * The build strip over the cards: the run's weapons left of its rule, its relics right of it; the sample's filled
+ * and empty slots are the patterns.
+ *
+ * A PLACE IS A SLOT'S PIECE ALONE, AND ITS READY PIECES TELL WHAT THE RULES SAY (the screens and app builder's yes
+ * of Dec 9, 2026, 3:35 PM MT, to the weapons helper's find: the binder took the pieces "build strip slot N ready
+ * frame" and "... ready star" for places and the first of them for the pattern of an empty slot, so that on the
+ * files that draw ready pieces every empty place was drawn as the gold READY frame). The pieces that tell a place
+ * ready show where the rules' own door says the weapon held there ready to evolve (src/sim/cards/told.ts
+ * `slotReady`, as the HUD's slots: the binder works out no rule), never on a final form (LR492 (10)), and are
+ * hidden everywhere else; a ready place the file drew no pieces on takes the file's own pieces of another place,
+ * moved by as much as the two places stand apart (every slot of a file has one size), as the HUD's do. A slot
+ * wears the file's state of a ready slot there and the file's state of a filled slot elsewhere. Every piece
+ * stays where the file lays it among the strip's pieces; a place keeps its box.
+ * PICK (no file of two of the hand's moments draws an empty place: every slot of their sample is filled): an
+ * empty place is there the empty slot of the standard hand's file of the same family and Text size
+ * (BindContext.sibling), in the place's own box, so that an empty slot is dimmed alike on every hand. Where no
+ * such file is at hand (a file bound by hand, the hand under the Banish prompt, the page before the file has
+ * come) it is the pattern of a filled one without its parts and its state, not dimmed: the strength an empty
+ * slot is dimmed by is a figure the files' pieces hold and no number of this binder.
+ * The legend of the ready mark ("build strip ready key") is no piece of the strip and stays as the file lays it.
+ */
+function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContext['state']>, sibling?: BindContext['sibling']): void {
+  const stripOf = (list: LayoutElement[]): LayoutElement | undefined => [...each(list)].find((el) => el.name === 'build strip');
+  const placesOf = (el: LayoutElement): LayoutElement[] => kids(el).filter((k) => STRIP_PLACE.test(k.name));
+  const strip = stripOf(elements);
   if (strip === undefined) return;
-  const slots = kids(strip).filter((el) => /^build strip slot \d+/.test(el.name));
+  const places = placesOf(strip);
   const rule = kids(strip).find((el) => el.name === 'build strip rule');
-  const filled = slots.find((el) => kids(el).length > 0);
-  const empty = slots.find((el) => kids(el).length === 0);
-  if (filled === undefined || empty === undefined || rule?.box === undefined) return;
+  const numberOf = (place: LayoutElement): string => place.name.match(STRIP_PLACE)?.[1] ?? place.name;
+  const toldOf = (place: LayoutElement): LayoutElement[] => kids(strip).filter((el) => el.name.startsWith(stripReady(numberOf(place))));
+  // The file's patterns: a filled slot with its rank places that nothing tells ready, a slot the file tells
+  // ready, an empty slot.
+  const held = places.filter((el) => kids(el).length > 0);
+  const ranked = held.filter((el) => rankPlaces(el).length > 0);
+  const calm = held.filter((el) => toldOf(el).length === 0);
+  const filled = ranked.find((el) => calm.includes(el)) ?? ranked[0] ?? held[0];
+  const readied = held.find((el) => toldOf(el).length > 0);
+  const bare = (list: LayoutElement[]): LayoutElement | undefined => list.find((el) => kids(el).length === 0);
+  const standard = (): LayoutElement | undefined => { const other = stripOf(sibling?.(HAND_STANDARD.moment)?.elements ?? []); return other === undefined ? undefined : bare(placesOf(other)); };
+  const empty = bare(places) ?? standard();
+  if (filled === undefined || rule?.box === undefined) return;
+  const calmState = (calm[0] ?? filled).state;
   const ruleX = rule.box[0]!;
   let w = 0;
   let r = 0;
-  const made = slots.map((place) => {
+  const made = new Map<LayoutElement, LayoutElement>();
+  const added: { after: LayoutElement; piece: LayoutElement }[] = [];
+  for (const place of places) {
     const left = (place.box?.[0] ?? 0) < ruleX;
     const slot = left ? state.build.weapons[w++] : state.build.relics[r++];
-    const copy = structuredClone(slot === undefined ? empty : filled);
+    const copy = structuredClone(slot === undefined ? empty ?? filled : filled);
     if (place.box !== undefined) copy.box = [...place.box];
     copy.name = slot === undefined ? place.name.replace(/,.*$/, ', empty') : place.name.replace(/,.*$/, `, ${slot.item}`);
+    made.set(place, copy);
+    const ready = left && slot !== undefined && !isFinalForm(slot) && slotReady(state, slot.item);
+    const told = toldOf(place);
+    for (const piece of told) { if (ready) delete piece.hidden; else piece.hidden = true; }
+    if (slot === undefined) { if (empty === undefined) { delete copy.children; delete copy.state; } continue; }
     // The slot's picture is the held thing's own (the pattern slot's is its sample's).
-    if (slot !== undefined) for (const k of each([copy])) showItem(k, shownItem(slot));
-    if (slot !== undefined) setPips(kids(copy).filter((k) => / rank pip /.test(k.name)), slot.rank);
-    return copy;
-  });
-  strip.children = [...kids(strip).filter((el) => !slots.includes(el)), ...made];
+    for (const k of each([copy])) showItem(k, shownItem(slot));
+    setPips(rankPlaces(copy), slot.rank);
+    const wears = ready && readied !== undefined ? readied.state : calmState;
+    if (wears === undefined) delete copy.state; else copy.state = wears;
+    if (!ready || told.length > 0 || readied?.box === undefined || place.box === undefined) continue;
+    // A ready place the file drew no pieces on: the file's own pieces of the slot it tells ready, moved here.
+    const from = readied.box;
+    const to = place.box;
+    for (const piece of toldOf(readied)) {
+      if (piece.box === undefined) continue;
+      const moved = structuredClone(piece);
+      moved.name = piece.name.replace(numberOf(readied), numberOf(place));
+      moved.box = piece.box.map((v, at) => (at < BOX_SIZE_AT ? v + (to[at] ?? 0) - (from[at] ?? 0) : v));
+      delete moved.hidden;
+      added.push({ after: place, piece: moved });
+    }
+  }
+  // Every piece where the file lays it: a place is its own slot, and the pieces made for a place follow it.
+  strip.children = kids(strip).flatMap((el) => [made.get(el) ?? el, ...added.filter((a) => a.after === el).map((a) => a.piece)]);
 }
 
 /** The word the rules' door tells of a tool that takes its press (src/sim/cards/told.ts `ToolWord`). */
@@ -669,7 +732,7 @@ function bannerToMiddle(elements: LayoutElement[]): void {
   const by = (Math.min(base[X]!, counter[X]!) + Math.max(rightOf(base), rightOf(counter))) / HALVES - (base[X]! + base[WIDTH]! / HALVES);
   for (const el of boxed.filter((it) => it === words || (plate !== undefined && lapsBox(it.box!, base)))) el.box = el.box!.map((v, i) => (i === X ? v + by : v));
 }
-function bindHand(elements: LayoutElement[], { state, file, ui, flashing }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
+function bindHand(elements: LayoutElement[], { state, file, ui, flashing, sibling }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
   bindHud(elements, state);
   const overlay = state.run.overlay;
   if (overlay === null || overlay.kind !== 'hand') return;
@@ -696,7 +759,7 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing }: Bind
   }
   // Exact-rules C5, LR234, as the cards module pays it: the hand's cost times skip_xp_share, rounded down, never under its floor.
   setVars(elements, 'run.card.tool_skip_xp', { xp: Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share'))) });
-  bindBuildStrip(elements, state);
+  bindBuildStrip(elements, state, sibling);
   // THE HAND OF THIS FRAME: the cards' rise, the tools' fade, the choice's pulse and fall, drawn by the second
   // screens helper's one function from the shares the app says (the lead's order of Dec 6, 2026, 10:15 AM MT:
   // "you call it in ONE line of level_up.ts when the wiring gives ui.handMoment"). Steady where Flashing is
