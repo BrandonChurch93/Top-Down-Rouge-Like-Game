@@ -1,3 +1,109 @@
+## Dec 9, 2026, 5:59 AM MT: THE THREE FILES OF WALLS, barriers.ts, maps.ts, solids.ts OF src/sim/field (the lead's order of 2:16 AM, its last part, and his yes of 4:37 AM; OWED O2221, its last part), TESTS ALONE, over c2542e52
+
+Branch `agent/rider-field-first-ten-sweep`, one commit of tests over my taken hand-in
+c2542e5202afbb249ca4307acbf0141aec4d8f20: dccdfc0e565143d775bcfcd67ff6f05df543328f (main 988badfcc1f3260a6bc346f61221a67cef699955, T61, lies
+under it by the merge 1a8a04e5; never rebased, never forced). The paths of mine that move:
+tests/sim/field/walls-corners.test.ts, barrier-no-pass.test.ts, bridge-start-clear.test.ts,
+free-place-raised.test.ts (all new) and this report. NO FILE UNDER src MOVED, no MANIFEST, no stored ride, no
+PICK new. Free disk 2667 MB (MEASURED `df -m`, 5:59 AM).
+
+THE METHOD is the one of the entries below: one exact change at a time laid over the file, my folder's fast
+tests run against it, the file put back ("src clean: true" at each batch's end, MEASURED), each survivor read
+beside the plan's line, one test for each clause no test held, each seen red on its throwaway change in the
+real tree. The tool, the lists and the logs are probes of mine outside the repo (/tmp/o-box/sw: k, m, o,
+surv). NO CLAUSE OF THE PLAN WAS RED BY ITSELF; one fact of freePlace at a wall is said under FOUND.
+
+THE THREE BATCHES (MEASURED; each niced; beside all three, tests were written and tried in a side copy on
+this machine, which reads no file of the tree; no change met the tool's limit of 150 s, none was skipped or
+hung; under O77 one file failed to load, which is a red): 195 changes, 165 red, 30 green.
+ - K, 4:34 to 4:38 AM: 38 changes over barriers.ts (raiseBarrier 22, lowerBarrier, lowerBarrierTold,
+   barriersStepTold, barriersStep, under, within, nextId) against 9 files of barriers: 35 red, 3 green.
+ - M, 4:38 to 4:50 AM: 55 changes over maps.ts (walledLevel, wallsOf, boundsOf, wallGap, heldIn 11,
+   borderInside 13, nearestOnBorder, the yard's gates, bridgeGateX, gatesOf 9, nearestGate) against 19 files
+   of walls and gates: 42 red, 13 green.
+ - O, 4:50 to 5:26 AM: 102 changes over solids.ts (reachOf, the cells, solidOfCell 8, solidOfBridgeCell 8,
+   courtyardSolids, courtyardEdges, the kept lists, wallsOfMap 8, gatesNear, solidsOfCells 8, clearSolids 6,
+   solidsNear, solidsWindow, wayClear, freePlace 7, shapeEnd, freePlaceAlong 8) against 40 files (the 30
+   fast files of the field, clear-first, and the rider's walls, map-walls, bounds, inside, corner, barriers,
+   solids, way-out-barrier, walls-clip): 88 red, 14 green.
+THE 30 SURVIVORS AGAIN, 5:30 to 5:45 AM, alone, against the whole fast list (the 40, start-safe and
+camera-walls) and the four new files, 46 files: 11 red, 19 green,
+every red in one of the four new files and the 42 older files green on all 30 (672 tests a run; beside it one
+commit and one push of the four files, 5:32 AM, and nothing else). So no green of K or M rests on its narrowed list.
+
+THE NEW TESTS (60), each seen red in the real tree in that run (log surv; src clean true)
+tests/sim/field/walls-corners.test.ts, 42 tests, 5 clauses, at each of the four corners of the yard in each
+window of the plan's aspects:
+ (1) a rectangle over a corner has a part of each of the two sides inside the walls, each cut at the wall it
+     crosses (BALANCE-build.md l.132; BALANCE-feel.md l.398, l.304). Red on M27, M29 (a side not cut at the
+     low wall), M32, M34 (a side with no length given).
+ (2) a place drawn past either wall goes to a place of the parts, and none of them is nearer (asked by a
+     sampled search of the parts). Red on M39 (the nearest point of a side along y taken at its low end).
+ (3) in the tallest window a place past the y wall goes to the side along y at the wall. (M39.)
+ (4) a rectangle whole past a wall has no part inside (l.398, the spawn "defers").
+ (5) a thing wider than the ground is put on the middle line along x as along y. Red on M15.
+tests/sim/field/barrier-no-pass.test.ts, 1 test: a barrier raised with passUntilClear said and false notes
+     nobody as passing, at the raise and after a tick, though a body and the knight lie in it; with the word
+     true the same two are noted (Contract 3 S1, types.ts Barrier; ENEMIES-behaviours.md l.564, "its exact
+     footprint is solid"). Red on K09 (a false word read as a true one).
+tests/sim/field/bridge-start-clear.test.ts, 3 tests: on each Bridge level of the first land, over 512 seeds,
+     no solid but the walls stands nearer the start than prop_start_clear_L, and the start's cell is held
+     empty (BALANCE-feel.md l.325; the bed: a long one across the bridge could reach nearer). Red on O24.
+tests/sim/field/free-place-raised.test.ts, 14 tests, 2 clauses, beside a solid laid for a time (field.raise;
+     a Sand Ridge may stand nearer a wall or a solid than a thing's width and the pad, ENEMIES-behaviours.md
+     l.561):
+ (1) on each walled level of the first land, at each wall along x, a thing of each radius pushed out of the
+     raised solid toward the wall is given back whole inside the walls (BALANCE-build.md l.132;
+     BALANCE-feel.md l.398). Red on O84 (the hold after the push taken out).
+ (2) freePlaceAlong, where the way out of one solid ends in the pad of the next: the place given is free of
+     both, whichever was raised first, and freePlace leaves it as it is (Contract 3B, modules.ts,
+     FieldModule.freePlaceAlong). Red on O92 (the next solid not read, 8) and O96 (one pass, 4).
+
+SURVIVORS THAT GET NO TEST (19), each read; STATED why
+ - K03 (a thing exactly on a barrier's edge counted as under it), O71 (a solid exactly at the reach not
+   near), O93 (freePlaceAlong: a bare touch not free): a touch to the last bit; the plan has no line on it.
+ - K24 (lowerBarrier of none says true): the door, lowerBarrierTold, asks first; no caller reaches it.
+ - M26 (the guard of a rectangle with no room): the cuts give no part anyway; equal.
+ - M35, M36, M37 (the order of the sides, a tie to the last part): the order of equal answers; no line.
+ - M49 (gatesOf, one gate more asked along the Bridge): the loop's own bound drops it; equal.
+ - M50 (a south gate before x0 given): equal in every reader: gatesNear cuts by its reach, and field.gates
+   is read by nobody under src.
+ - M52 (nearestGate's window): nearestGate has NO caller under src, only tests; M51 to M53 are dead to the
+   loop. A row for the keeper: a call of the field nobody makes.
+ - O03 (a long solid's reach its whole length): the solid is laid farther in; the gap is kept all the same.
+ - O26 (every solid of the Bridge on its cell's middle along x): a PICK of the field with no line.
+ - O42 (the kept lists not frozen): every reader is handed a copy; equal.
+ - O47 (no spare stretch before the first gate), O99 (the Bridge's walls not put in id order there): the
+   caller's own bound and the caller's own sort hold both; equal.
+ - O52 (a yard gate by the plan's point): the plan's point lies on the bound's line (l.307); equal.
+ - O54 (a Bridge gate's number cut, not rounded): at the plan's spacing the division is whole; equal.
+ - O94 (freePlaceAlong moved back): from inside a grown shape the far end lies ahead on every way; equal.
+
+FOUND (STATED: a probe of mine, held by no test; no cure made, tests alone): where the ground between a raised
+solid and a wall is narrower than the thing's own width, freePlace gives the thing back whole inside the
+walls (clause (1) above, green) but still ON the raised solid: the push ends past the wall, the hold brings
+it back, and the loop's passes end. In the probe (levels 3 and 5, a round solid of a small prop's radius,
+the pad of ground between it and the south wall): a breakable's radius lay 0.52 L into the solid, the
+knight's 0.14 L; a gem (no radius) never lay on the solid, only in its pad. l.561 lets a ridge stand so
+near a wall; it stands 2.00 s (l.564). freePlace is asked for drops, for chests and props under a raise, and
+by the enemies and the director for a ground body's place: what each does with a place on a solid is its
+own (UNKNOWN). My pick: a row for the keeper, no cure now.
+A SMALL FACT: heldIn gives -0 for a thing wider than the ground on the low side; the test asks it by its size.
+
+NOT SWEPT in the three files (said so that no one reads this as the whole; no change was laid on them):
+shapeOfLevel and mapShape of maps.ts; longSize, clearedOf, forgetSolids and the tables of classes and of
+density of solids.ts. Every function of barriers.ts had a change.
+
+THE GATE, on dccdfc0e alone, nothing beside it on this machine but the writing of this entry's text, niced
+(5:46 to 5:59 AM): tsc --noEmit exit 0; vitest over tests/sim/rider and tests/sim/field: 113 files passed of 113;
+2,268 tests = 2,267 passed + 1 expected fail (2,208 of the gate before and the 60 new), 0 failed, 0 skipped; 764.12 s.
+
+NOT RUN: npm test whole (the plan-values check and the other owners' tests), npm run build, the bots, the
+play proof, any stored ride (nothing under src moved). The slow files of my folders were in no batch (they
+are in the gate).
+UNKNOWN: whether any enemy of today's code raises a ridge so near a wall (not measured; l.561 allows it).
+PICKS: 0 new.
+
 ## Dec 9, 2026, 4:30 AM MT: THE REST OF THE RIDER'S index.ts THAT A FIRST RIDE ON THE OPEN FIELD MEETS (the lead's order of 2:16 AM, point (c); OWED O2221, the rider's part), TESTS ALONE, over 276cdac2
 
 Branch `agent/rider-field-first-ten-sweep`, one commit of tests over my taken hand-in
