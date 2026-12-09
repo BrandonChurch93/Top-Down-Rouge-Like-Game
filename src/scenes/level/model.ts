@@ -1505,13 +1505,32 @@ export class SceneModel {
     for (const g of this.goings) if (now < g.end) this.goings[going++] = g;
     this.goings.length = going;
     for (const g of this.goings) this.stepGoing(g, state, now);
-    // The elites coming on (kinds.ts, RING_COMING): one the rules have not yet on screen has his way set
-    // anew at every tick; once he is on screen it is kept, and the cue is done when his arrival's grace is
-    // spent, or when the rules hold him no more.
+    // The elites coming on (kinds.ts, RING_COMING): one with none of his box in the field (the view less
+    // the top strip) has his way set anew at every tick; once some of it is in the field the way is kept,
+    // and the cue is done when his arrival's grace is spent, or when the rules hold him no more.
+    // THE FIELD, NOT THE VIEW (the lead's ruling of Dec 9, 2026, 5:46 AM MT, row O2244, on the scene's
+    // trace of 35 cues over four stored rides, where four named the right edge for one who came over the
+    // top and the 35th named it for one who never showed under the strip: "The cue reads outside by the
+    // rectangle its time is counted by already, the view less the strip; while none of his box is in it
+    // the way is set anew each step from the four distances to its edges, the top being the strips foot;
+    // once he is in it the way is kept and the time runs, as now"). Before it the way was kept from the
+    // rules' own tick on screen, which the rules count by the view's own top.
+    // PICK (the ruling names the rectangle and not what a cue does that the rules let go behind the
+    // strip): one the rules have had on screen and who has never been in the field keeps his cue, at time
+    // 0, with the way set anew, for as long as the rules hold him and he is listed (cuedBodies, below);
+    // it is done when the rules hold him no more, or have him come on again. To undo: `comingWay` asked
+    // only while the rules have him not on screen (`e.onScreenTick < 0`), the way kept from their tick.
     for (const e of state.enemies) {
       if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
-      if (e.onScreenTick < 0) { this.comingWay(state, e); continue; }
       const c = this.comings.get(e.id);
+      const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
+      const inField = Math.abs(e.pos.x - v.x) - v.w / 2 - e.radius < 0 && e.pos.y + e.radius > top && e.pos.y - e.radius < v.y + v.h / 2;
+      if (e.onScreenTick < 0) {
+        // Not yet on screen for the rules: a coming begun, or going on. Some of his box in the field
+        // already (the rules say so at their next tick): the way he has is kept.
+        if (c && inField) { c.shown = -1; c.hid = false; } else this.comingWay(state, e);
+        continue;
+      }
       if (!c) continue;
       // PICK (game-plan/ENEMIES-bosses.md l.71, "through the screen edge ... with an edge cue", and
       // ENEMIES-elites.md l.18, the arrival "over `arrival_grace_s`", name no rectangle; MEASURED by the
@@ -1525,9 +1544,8 @@ export class SceneModel {
       // A cue from above so outlasts his arrival's grace by the ticks he spends behind the strip. To undo:
       // `shown` is the rules' tick at once.
       if (c.shown < 0) {
-        const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
-        if (e.pos.y + e.radius > top) c.shown = c.hid ? now : e.onScreenTick;
-        else c.hid = true;
+        if (inField) c.shown = c.hid ? now : e.onScreenTick;
+        else { this.comingWay(state, e); c.hid = true; }
       }
       if (c.shown >= 0 && now >= c.shown + this.comingLasts) this.comings.delete(e.id);
     }
@@ -1965,10 +1983,10 @@ export class SceneModel {
   }
 
   /**
-   * The way an elite comes on while the rules have him not yet on screen (Enemy.onScreenTick under 0: the
-   * whole of him outside the view): into the view, at a right angle to the edge of the rules' view nearest
-   * his place at this tick. It is set anew at every such tick, so that the way kept is that of his last
-   * tick outside, whatever the view did while he waited.
+   * The way an elite comes on while none of his box is in the field (the rules' view less the top strip;
+   * tick(), THE FIELD): into the field, at a right angle to the edge of it nearest his place at this tick.
+   * It is set anew at every such tick, so that the way kept is that of his last tick outside, whatever
+   * the view did while he waited.
    * PICK (game-plan/ENEMIES-elites.md l.18, "enters from an unblocked camera edge ... with a gold edge
    * arrow", and game-plan/ENEMIES-bosses.md l.71, "through the screen edge nearest where it left", name the
    * edge and no heading): the mirror of the going's rule (startGoing): the least of the four distances, of
@@ -1979,7 +1997,8 @@ export class SceneModel {
     const v = state.view;
     const left = e.pos.x - (v.x - v.w / 2);
     const right = v.x + v.w / 2 - e.pos.x;
-    const up = e.pos.y - (v.y - v.h / 2);
+    // The top is the strip's foot (the lead's ruling of Dec 9, 2026, 5:46 AM MT: tick(), THE FIELD).
+    const up = e.pos.y - (v.y - v.h / 2 + v.base.hudTop * v.zoom);
     const down = v.y + v.h / 2 - e.pos.y;
     let least = left;
     let dx = 1;
