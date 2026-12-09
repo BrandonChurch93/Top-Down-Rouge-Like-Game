@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 6:06 AM MT, Dec 9: a note, OWED rev 208 in the making, nothing pushed of it yet
+
+- REV 207 854aa5de IS TAKEN by the lead's mail of 5:46 AM MT (STATED by him). Rev 208 is one commit over it, `work/OWED.md` alone, not pushed yet.
+- ITS SCOPE GREW THREE TIMES while it was being made, each by the lead's own head naming the rev: his mails of 5:46 AM (things 230 to 239), 5:57 AM (things 240 to 245) and 6:02 AM MT (things 246 to 248); with them the contract's builder's mail of 5:32 AM, the scene's builder's of 5:43 AM, the second screens' helper's of 5:51 AM and the field's builder's of 5:59 AM MT. Its scope ends at the lead's of 6:02 AM MT.
+- THE STORE OF THE REV IS BUILT (MEASURED by my script, not yet on a page): 1143 open rows of 2269 ids; 5 closed; 16 new (O2254 to O2269); 13 moved to another wait. By wait: the lead 415, nothing 361, another owner 184, Brandon 78, not owed 73, UNKNOWN 30, the data 2.
+- THE DISK, by the lead's order of 5:46 AM MT: the git-ignored outs of past checks under `out/work` of this tree cleared, 1,266 MB free before and 1,283 MB after (MEASURED by `df -m`); no `dist` stood; no new tree.
+- NOT RUN: the whole npm test, tsc, the build. Nothing of the game is touched.
+
 ## 5:43 AM MT, Dec 9: OWED rev 207 handed in, 854aa5de3cb07eddca21a207c99fc6cffe3841d0
 
 - THE REV: `agent/phase2-map` 854aa5de3cb07eddca21a207c99fc6cffe3841d0, one commit over rev 206 6b46879e, `work/OWED.md` alone; written 5:34 AM MT, pushed 5:42 AM MT, handed in by mail at 5:43 AM MT, Dec 9 (each a clock read). `src/data/MANIFEST.json` does not move; no stored ride moves and none is stored.
