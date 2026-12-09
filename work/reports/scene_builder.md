@@ -4,6 +4,44 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE IRON SNARES' SNARE AND THE PLAGUE MIRE'S POOL ARE LISTED WITH THE GROUND LOOKS (the effects' painter's ask of Dec 9, 7:43 AM MT; written Dec 9, 10:11 AM MT by my clock)
+
+The head of the code is fce82c42d0b3d6eb854e4182d16acc8a20defb62: the red test b25de863907 and the cure, over
+ee32f91a6c274fa2ae4f2a42c9924bf18525d74a (H1, taken by the lead at 10:08 AM), with main
+988badfcc1f3260a6bc346f61221a67cef699955 under all (READ by git ls-remote before this entry: unmoved).
+src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (STATED: the rules are not
+touched; the list is read by the scene and by the effects' painter's dev page alone).
+
+THE ASK (his words): "two looks listed with the ground looks by the look alone (GROUND_SHAPE_LOOKS; each
+lists one kind of shape and no other), both forms: iron_snares ... plague_mire ... SO THAT each lies under
+the bodies in the ground looks' one capped layer (game-plan/BALANCE-weapons.md l.1211), by their stand-in
+while the look is on the list of looks that wait. NOT IN THIS ASK: stormward_snares."
+
+WHAT MOVED, three files:
+- src/scenes/level/kinds.ts: GROUND_SHAPE_LOOKS gains `iron_snares` and `plague_mire` at its END (the tests
+  take the list's first looks by their place), with the ask and the plan's line in its comment.
+- tests/scenes/level/ground-snares-pools.test.ts, new, 3 cases: the rules' own shapes read off each weapon
+  fired on the weapons' bed (one word, one kind, the plain form and the evolved); the two looks are ground
+  looks and not the Censer's smoke; the model lists such a shape under every body, in the four windows.
+- tests/scenes/level/weapon-shapes.test.ts: the pinned list is the six.
+Nothing of the effects' painter's is touched; stormward_snares is not of the list.
+
+MEASURED:
+- RED at b25de863907: ground-snares-pools.test.ts 2 of 3 fail ("expected [...] to include 'iron_snares'";
+  "a body is laid over it: expected 30 to be greater than 97"), weapon-shapes.test.ts 1 fails (the list as
+  pinned); `npx tsc --noEmit -p .` exit 0.
+- At fce82c42: `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets tests/world/effects
+  tests/app/guide-arrows-scene.test.ts`: 418 files passed, 5,229 tests passed, 5 expected fail, 3 skipped,
+  exit 0. `npx tsc --noEmit -p .` exit 0. `npm run build` exit 0.
+NOT RUN: the whole suite, tools, a ride, a still. NOT LOOKED AT: a snare or a pool in the game's own still
+(both draw by the stand-in wash; no look of theirs is painted yet, STATED from the effects' painter's ask).
+
+FOR THE LEAD'S (4) OF 10:08 AM (STATED, read, not run): the model hands the hazard's mark word on to the item
+as it stands, with no list of words between: footprint.ts l.44-47 (printedOf: every word but `none`), model.ts
+l.5481 (`if (printed) it.mark = printed.kind`), the item's `mark` a string (kinds.ts l.238; world.ts l.570).
+A new word `dive` is carried for a hazard that is no shot. What the scene does not do for a new word: it
+gives it no place of its own in the order and no reach; it is listed as any mark of the ground.
+
 ## THE CUE'S TIME RESTS WHILE HIS PLACE IS OUT OF THE FIELD (H1, the lead's ruling of Dec 9, 8:56 AM MT, row O2309); AND THE SHEET OF THE TRAY (written Dec 9, 9:50 AM MT by my clock)
 
 The head of the code is 2cabf631c0d65246d3663f6f613e0f818d996fc7: the red test 15deff62486 and the cure, over
