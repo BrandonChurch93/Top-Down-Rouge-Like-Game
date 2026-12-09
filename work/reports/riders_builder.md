@@ -3,6 +3,90 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BE: `bots/run.mjs` RIDES A LEVEL THE MODEL PRINTS NO CELL FOR (Dec 9, 2026, 2:20 PM MT)
+
+The lead's order of 1:51 PM MT (rule 24, a team a land): each team rides "each level of" its land "by the bots on
+main (a table a level in the form of bots/out/LA1.1.md)". The command refused every level but six. This sha lifts
+the refusal, in bots/ and tests/bots/ alone, over main 988badfcc1f3260a6bc346f61221a67cef699955.
+
+### 1. The fault, MEASURED on main 988badfc before the change
+
+- `node bots/run.mjs --level LA6.1 --seeds 1 --rider none`: exit 1, "the cells table has no row for land 6,
+  level 1, rider none" (thrown at bots/plan.ts, readModelOutput; read by runCommand before any ride).
+- The model prints a cell for LA1.1, LA1.5, LA1.10, LA4.5, LA8.1 and LA8.10 alone, in both of its files
+  (research/round8/model/balance_model_corrected_output.txt and game-plan/model/balance_model_output.txt, the
+  cells table headed at l.22; MEASURED by the reader over the 80 levels of the data). So 74 of the 80 levels were refused, every level of Lands 2, 3, 5, 6 and 7 among them.
+
+### 2. What this sha holds
+
+- bots/plan.ts: `NO_CELL` ("no cell of the model for this level"); `ModelOutput.cells` is null where no rider has
+  a row for the level, with `cellsLine` (the line of the head of the cells table) to cite; `levelByMinute` and
+  `killsByMinute` are null there; `modelReading` and `modelGold` answer with no value, `NO_CELL` and that line. A
+  level with a row for one rider and none for another throws as before (a broken file).
+- bots/table.ts: the model's cell of the targets, of the gold and of the middle boss says `NO_CELL`; the two
+  tables by minute and the ground's take their clocks from the level's own whole minutes (as bots/play.ts counts
+  them) and print a model line of dashes that says so. `NO_CELL_NOTE`, `NOT_THE_PLANS_EXPECTED`.
+- bots/command.ts (runCommand): two sentences in the head, each only where it is true: that the model prints no
+  cell for the level (with the file and line), and, on every level after the campaign's first where the rider
+  expected is ridden, that he is NOT ridden as the plan means him (see PICK 2).
+- bots/README.md: both, under the command.
+- tests/bots/no-cell.test.ts, new, 3 cases, over the DoubleSim: the level is found from the data and the
+  model's files (the first level with no cell that is no lord's and holds a middle fight), none is typed.
+- tests/bots/plan.test.ts, riders.test.ts, run.test.ts: a `!` where a field can now be null (9 lines); no expect
+  is changed.
+- No new file of bots/ that makes a sim (signs A: no row owed). No stored ride, no MANIFEST, bots/out/ untouched.
+
+### 3. PICKS (rule 5), each marked in the code
+
+1. bots/plan.ts, `ModelOutput.cells`: game-plan/BALANCE.md l.520 to l.522 name the model's cells and give no rule
+   for a level without one. Taken: ride it, the riders' rows whole, the model's column saying so. To undo: throw
+   again where no rider has a row.
+2. bots/command.ts, runCommand: game-plan/BALANCE.md l.39 has the expected rider spend his share "of all gold
+   earned so far"; no line says what a level ridden alone has earned before it. `run.mjs` starts him on a new
+   save at every level (as it did), so past the first level his rows are the rider none's. Taken: the head says
+   so in words; nothing of his start is changed. To undo: hand `banked` to riderStart there.
+
+### 4. MEASURED
+
+- RED first (1:58:08 PM), `NO_COLOR=1 npx vitest run tests/bots/no-cell.test.ts` on main's bots/:
+  1 file failed at its load, "the cells table has no row for land 1, level 2, rider none", no test run.
+- GREEN after (2:01:32 PM): 3 passed of 3.
+- LA1.1'S TABLE DOES NOT MOVE: the table of the gate's level over the DoubleSim (`--seeds 3 --model-way`, a
+  scratch test not committed) written before the change and after it: 497 lines each, md5
+  7e637a1654d2761047655bee20c592d8 both, `cmp` equal.
+- THE WHOLE OF MY PART, ALONE, 2:13:58 to 2:20:23 PM, on this tree but for words of this report (4,033 MB free at
+  its start; the same three were green at 2:05:59 to 2:12:33 PM before one line of a comment was mended):
+  `npx tsc --noEmit -p .` exit 0; `NO_COLOR=1 npx vitest run tests/bots` 36 files passed of 36, 419 tests passed
+  of 419, exit 0; `npm run build` exit 0.
+- A REAL RIDE, 2:01:51 to 2:05:38 PM (one ride, not alone: I edited two files of words beside it, so its wall
+  time is a rough figure): `node bots/run.mjs --level LA6.1 --seeds 1 --rider none --out FILE`: exit 0, "bots:
+  PASS 1 of 1 rides reached an end without error", 223.4 s of wall time, the replay equal at 97 of 97
+  checkpoints and at the end. One seed says nothing of the balance; what it shows is that the level loads and
+  rides: seed 0 rode the ten minutes and fell in the last fight (hit by the Fuse Roll of
+  enemy_la6_twin_forge_wardens), rider level 15 at 10:00, 248 bodies at most beside the cap of 300.
+
+### 5. For whoever rides a land with it
+
+- `node bots/run.mjs --level LA6.1 --seeds 5 --rider none --out tests/lands/la6/rides/LA6.1.md`. `--out` is read
+  from the root of the repo: a path that begins with `/` lands under the repo too (MEASURED: `--out /tmp/...`
+  wrote `tmp/...` in the clone). Never without `--seeds` (300 a rider). One process a command; a ride of ten
+  minutes is about 200 s of wall time (STATED from the one ride above); each command empties
+  `out/work/bots/<level>/` alone, so levels may ride side by side.
+- THE HEAD'S "The tree holds main XXXXXXXX" is the merge-base of HEAD with the clone's own `origin/main` ref. A
+  clone that fetches by full sha alone never moves that ref (MEASURED in mine: it read 82bb6099 while the tree
+  held 988badfc). Read it before you cite it; `git update-ref refs/remotes/origin/main <the main you merged>`
+  mends it in the clone and touches nothing remote.
+- The riders `expected` and `none` are the same runs past the first level (PICK 2): ride `none` and `all`.
+
+### 6. Not run, and owed
+
+- NOT RUN: the whole `npm test`; `npm run gate`; any test outside tests/bots; `node bots/run.mjs --check` (the
+  gate's 40 rides of LA1.1: no line of a ride is touched, and the table over the double is byte-equal); a lord's
+  level and a level of Lands 2 to 5, 7, 8 with the real rules.
+- OWED, to the keeper of the list by mail: the campaign's gold carried into a land past the first
+  (bots/riders.ts, `campaign`, starts `banked` at nothing; `campaign.mjs --land N` starts Land N with no gold), so
+  that the expected rider of Lands 2 to 8 is the plan's; and row O1847 (the hole readers of bots/policy.ts).
+
 ## RIDERS-BD: THE TRACE OF (2) THROUGH THE POWDER RING; THE CURE TRIED DID NOT REACH ITS BAR (LA1.5: 5 OF 20, THE BAR 13); RIDES_WITH EMPTY, THE SWITCH KEPT AND OFF (Dec 7, 2026, 7:14 AM MT)
 
 The lead's rulings of 6:39 AM and 6:53 AM MT: the cause first; then ONE sha, "EITHER the cure with (2) on, green,
