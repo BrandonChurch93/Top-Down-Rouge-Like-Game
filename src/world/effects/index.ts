@@ -43,6 +43,7 @@ import type { StrayFacts } from './strays';
 import type { KegFacts } from './kegs';
 import { shotPainter } from './shots';
 import { pyreRing } from './pyre';
+import { FALCON_PART_SETTING, stormFalcon } from './falcons';
 import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
 import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
@@ -297,8 +298,10 @@ export function shapeFacts(): ShapeFacts {
  * Dec 6, 2026: 2:27 AM MT, the Pyre Nova, "No hand-in before a look of mine at the sheets"; 3:29 AM MT, "A thing
  * I said waits on a look of mine does not ride before that look". A name leaves this list when the lead has
  * looked; until then the game draws that look as it did before the painter was written.
+ * AND THE STORM FALCONS, since Dec 9, 2026 (the lead, 3:57 AM MT, of the looks of the weapons that had no line:
+ * "Each new look goes on the list of looks that wait on my look and rides in no round before it").
  */
-export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova'];
+export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova', 'storm_falcons'];
 export function weaponLines(book: FrameBook): ShapeLine[] {
   return shapeLines({
     greatsword: (s) => greatswordCut(book, s, arcsOfTheData(), swingPaintedForL()),
@@ -320,6 +323,10 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     stone: () => runeStone(book, settingNumber(STONE_PART_SETTING), ticksOf(1), planShadow, (sink) => effects(sink).brightness),
     hatchet: () => cinderHatchet(book, settingNumber(HATCHET_PART_SETTING), ticksOf(1), settingNumber('w_hatchets_speed_L_s') / ticksOf(1)),
     glaive: () => rimeGlaive(book, settingNumber(GLAIVE_PART_SETTING), ticksOf(1), glaiveStepL()),
+    falcon: (s) => stormFalcon(book, s, {
+      partRadiusL: settingNumber(FALCON_PART_SETTING), hitTicks: ticksOf(settingNumber('w_falcons_hit_s')), bellRadiusL: settingNumber(BELL_PART_SETTING),
+      sky: bellBolt(book, s, settingNumber(BELL_PART_SETTING)), crown: stormSparks(book, s),
+    }),
   }, effects, shapeFacts());
 }
 
@@ -544,7 +551,11 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // and what his mutations leave on the ground and in the air (kit/03-METHOD.md l.103), on their shapes.
   // A look that waits on the lead's look is not handed over (WAITS_ON_A_LOOK).
   const lines = [...weaponLines(frameInfo), ...mutationLines(frameInfo)].filter((l) => !WAITS_ON_A_LOOK.includes(l.look));
-  for (const l of lines) paint(PACK, 'shape', l.look, any, l.painter);
+  for (const l of lines) {
+    paint(PACK, 'shape', l.look, any, l.painter);
+    // a form with a painter of its own (ShapeLine.forms): the register finds it before the look's
+    for (const [form, painter] of Object.entries(l.forms ?? {})) paint(PACK, 'shape', l.look, form, painter);
+  }
   // The scene's line from the knight to each hit stood "for every weapon's swing, shot and area, which the
   // frozen contract gives the scene no way to see" (src/scenes/level/STAND-INS.md l.25). The scene sees them
   // now and each is painted on its shape, so the line is laid no more.

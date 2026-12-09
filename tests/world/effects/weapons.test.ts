@@ -23,7 +23,7 @@ function spies(seen: Seen[]): ShapePainters {
     // the reach's two painters (reach.ts; tests/world/effects/reach.test.ts holds them) say nothing here: this file reads what the blow's own painters are given
     greatswordReach: () => () => undefined, lanceBand: () => () => undefined,
     greatsword: spy('greatsword'), lance: spy('lance'), sunder: spy('sunder'), flail: spy('flail'), arrow: () => spy('arrow')(), fireballBlast: spy('blast'),
-    fireballFlight: spy('flight'), horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'), curse: spy('curse'), unbrokenWave: spy('unbrokenWave'), pyre: spy('pyre'), stone: () => spy('stone')(), hatchet: () => spy('hatchet')(), glaive: () => spy('glaive')(),
+    fireballFlight: spy('flight'), horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'), curse: spy('curse'), unbrokenWave: spy('unbrokenWave'), pyre: spy('pyre'), stone: () => spy('stone')(), hatchet: () => spy('hatchet')(), glaive: () => spy('glaive')(), falcon: spy('falcon'),
   };
 }
 const bright = (): EffectSettings => ({ blood: true, brightness: 1 });
@@ -37,12 +37,12 @@ function lay(look: string, it: Partial<WorldItem>, now: number): Seen[] {
 }
 
 describe('the lines of the weapons', () => {
-  it('each is named by a weapon id or a fusion id of the data, once: the ten weapons of the look sample that lay a shape, the Pyre Nova and the Rune Stones (the lead\'s order of Dec 6, 2026, 12:30 AM MT), the Cinder Hatchets and the Rime Glaive (his ruling of 4:30 AM MT) and the Unbroken Charge (O961)', () => {
+  it('each is named by a weapon id or a fusion id of the data, once: the ten weapons of the look sample that lay a shape, the Pyre Nova and the Rune Stones (the lead\'s order of Dec 6, 2026, 12:30 AM MT), the Cinder Hatchets and the Rime Glaive (his ruling of 4:30 AM MT), the Unbroken Charge (O961) and the Storm Falcons (his order of Dec 9, 2026, 3:57 AM MT)', () => {
     const looks = shapeLines(spies([]), bright, FACTS).map((l) => l.look);
     expect(new Set(looks).size).toBe(looks.length);
     for (const l of looks) expect([...Object.keys(weapons), ...Object.keys(fusions)]).toContain(l);
     expect(looks.filter((l) => l in fusions)).toEqual(['unbroken_charge']);
-    expect(looks.sort()).toEqual(['blight_curse', 'censer', 'cinder_hatchets', 'fireball', 'frost_horn', 'greatsword', 'iron_bulwark', 'knight_lance', 'longbow', 'pyre_nova', 'rime_glaive', 'rune_stones', 'spiked_flail', 'thunder_bell', 'unbroken_charge']);
+    expect(looks.sort()).toEqual(['blight_curse', 'censer', 'cinder_hatchets', 'fireball', 'frost_horn', 'greatsword', 'iron_bulwark', 'knight_lance', 'longbow', 'pyre_nova', 'rime_glaive', 'rune_stones', 'spiked_flail', 'storm_falcons', 'thunder_bell', 'unbroken_charge']);
   });
   it('the numbers of the fit are read from the data by name', () => {
     const f = shapeFacts();
@@ -217,12 +217,15 @@ describe('R88: the looks that are held down inside a danger mark say so on their
   /** What installEffects names, as the register is given it: kind|look -> the painter. */
   const named = (): Map<string, WorldPainter> => {
     const out = new Map<string, WorldPainter>();
-    installEffects({ paint: (_pack, kind, look, _form, painter) => { out.set(`${kind}|${look}`, painter); }, frameInfo: none, ANY: '*' });
+    installEffects({ paint: (_pack, kind, look, _form, painter) => { out.set(_form === '*' ? `${kind}|${look}` : `${kind}|${look}|${_form}`, painter); }, frameInfo: none, ANY: '*' });
     return out;
   };
-  it('the plan\'s list (game-plan/BALANCE-weapons.md l.1206: "must hold their brightness down inside a mark: Greatsword (Crimson Oath circle), Knight\'s Lance (Sunderlance line and burst), Fireball, ... Frost Horn, Iron Bulwark, Thunder Bell, ... Censer"): the seven looks of it this folder paints, the Lance\'s two pictures under its one look', () => {
+  it('the plan\'s list (game-plan/BALANCE-weapons.md l.1208: "must hold their brightness down inside a mark: Greatsword (Crimson Oath circle), Knight\'s Lance (Sunderlance line and burst), Fireball, ... Frost Horn, Iron Bulwark, Thunder Bell, ... Censer"): the seven looks of it this folder paints, the Lance\'s two pictures under its one look', () => {
     // and the Rune Stones, which the plan's line does not name: a working pick of the lead (Dec 7, 2026, 1:13 AM MT, on the sheet of row O1895)
+    // the Storm Falcons, the same line's "Storm Falcons (Storm Eagles' bolts)", are NOT listed whole: their evolved form alone says the word (falcons.ts, FALCON_HELD_FORM; tests/world/effects/falcons.test.ts)
     expect([...DIM_IN_MARK]).toEqual(['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones']);
+    expect(weaponLines(none).filter((l) => l.forms !== undefined).map((l) => [l.look, Object.keys(l.forms!)])).toEqual([['storm_falcons', ['evolved']]]);
+    for (const p of Object.values(weaponLines(none).find((l) => l.look === 'storm_falcons')!.forms!)) expect(p.dimInMark).toBe(true);
     for (const l of weaponLines(none)) expect(l.painter.dimInMark, l.look).toBe(DIM_IN_MARK.includes(l.look) ? true : undefined);
     // the weapons of the opening that the plan's line does not name are drawn as they are
     for (const look of ['spiked_flail', 'longbow', 'blight_curse']) expect('dimInMark' in weaponLines(none).find((l) => l.look === look)!.painter, look).toBe(false);
@@ -236,14 +239,17 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     const got = named();
     let shapes = 0;
     for (const [key, painter] of got) {
-      const [kind, look] = key.split('|') as [string, string];
-      if (kind === 'shape') { shapes++; expect(painter.dimInMark, key).toBe(DIM_IN_MARK.includes(look) || look.startsWith('mutation_') ? true : undefined); }
+      const [kind, look, form] = key.split('|') as [string, string, string | undefined];
+      if (kind === 'shape' && form === undefined) { shapes++; expect(painter.dimInMark, key).toBe(DIM_IN_MARK.includes(look) || look.startsWith('mutation_') ? true : undefined); }
+      else if (kind === 'shape') { shapes++; expect(painter.dimInMark, key).toBe(true); }
       else expect('dimInMark' in painter, key).toBe(false);
     }
-    expect(shapes).toBe(weaponLines(none).length + mutationLines(none).length - WAITS_ON_A_LOOK.length);
+    // a line: its painter for every form, and one more for each form it names a painter of its own for
+    const handed = [...weaponLines(none), ...mutationLines(none)].filter((l) => !WAITS_ON_A_LOOK.includes(l.look));
+    expect(shapes).toBe(handed.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, 0));
   });
-  it('a look whose sheets wait on the lead\'s look is built and tested and NOT in the game\'s register (the lead, Dec 6, 2026, 2:27 and 3:29 AM MT: the Pyre Nova); every other line is', () => {
-    expect([...WAITS_ON_A_LOOK]).toEqual(['pyre_nova']);
+  it('a look whose sheets wait on the lead\'s look is built and tested and NOT in the game\'s register (the lead, Dec 6, 2026, 2:27 and 3:29 AM MT: the Pyre Nova; Dec 9, 2026, 3:57 AM MT: the Storm Falcons); every other line is', () => {
+    expect([...WAITS_ON_A_LOOK]).toEqual(['pyre_nova', 'storm_falcons']);
     const got = named();
     for (const l of [...weaponLines(none), ...mutationLines(none)]) expect(got.has(`shape|${l.look}`), l.look).toBe(!WAITS_ON_A_LOOK.includes(l.look));
     expect(got.has('shape|rune_stones')).toBe(true);

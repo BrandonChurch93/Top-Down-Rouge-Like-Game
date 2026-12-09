@@ -71,10 +71,17 @@ export interface ShapePainters {
   hatchet(): WorldPainter;
   /** The Rime Glaive in flight (glaive.ts): it reads what is left of its shape itself. */
   glaive(): WorldPainter;
+  /** The Storm Falcons' dive, its strike and the Eagles' lightning (falcons.ts): it reads what is left of its shapes itself. */
+  falcon(settings: SettingsOf): WorldPainter;
 }
 
 /** One line of the register: a weapon's id of the data and the painter of its shapes, in every form. */
-export interface ShapeLine { look: string; painter: WorldPainter }
+/**
+ * A line of the register: the look's painter in every form, and, where a form is laid by a painter of its own
+ * (`forms`, by the rules' id of the form), that one for that form (the register finds a painter by its look and
+ * form before it finds the look's own: src/world/index.ts, lookFor).
+ */
+export interface ShapeLine { look: string; painter: WorldPainter; forms?: Readonly<Record<string, WorldPainter>> }
 
 function clamp01(v: number): number {
   return v < 0 ? 0 : v > 1 ? 1 : v;
@@ -229,7 +236,7 @@ function curseOf(vine: WorldPainter, facts: ShapeFacts): WorldPainter {
  * MT: "the scene's sink holds a listed look's pictures at effect_in_mark_alpha inside the danger marks as painted
  * (R87) and round a drawn missile, to the pixel ... you set it on the eight you paint ... Nothing of yours dims a
  * whole picture"): the looks of the weapons, of those this folder paints, that the plan names as held down inside
- * a mark (game-plan/BALANCE-weapons.md l.1206: "Greatsword (Crimson Oath circle), Knight's Lance (Sunderlance
+ * a mark (game-plan/BALANCE-weapons.md l.1208: "Greatsword (Crimson Oath circle), Knight's Lance (Sunderlance
  * line and burst), Fireball, Pyre Nova, Frost Horn, Iron Bulwark, Thunder Bell, ... Censer, ..."): seven looks,
  * eight pictures (the Lance's thrust and its Sunder burst are one look).
  * AND THE PYRE NOVA, the same line's fourth name, since Dec 6, 2026 (pyre.ts): nine looks, ten pictures.
@@ -243,14 +250,29 @@ function curseOf(vine: WorldPainter, facts: ShapeFacts): WorldPainter {
  * PICK OF THE LEAD BEYOND THE PLAN'S LIST (his ruling of Dec 7, 2026, 1:13 AM MT, on the sheet of row O1895, the
  * Bell, the Stones, the Horn and the Fireball beside a danger mark in the three palettes; the same line of the plan
  * opens with the aim: "Enemy danger marks must stay readable over every weapon effect"). To undo: take the name out.
- * OF THE PLAN'S LIST NOT HERE TODAY: the Storm Falcons, the Saint's Ray, the Plague Mire and five of the six fusions
+ * THE STORM FALCONS ARE NOT IN THIS LIST (falcons.ts; the same line: "Storm Falcons (Storm Eagles' bolts)").
+ * PICK (Dec 9, 2026, on the game's stills of the look over main 988badfc, assets-src/fx-falcon/proof): the plan's
+ * words in brackets name the Eagles' bolts alone, and a base falcon held down over a mark is all but gone (SEEN on
+ * the stills: the bird fades to a ghost). So the base form's painter says nothing and the bird crosses a mark as
+ * it is; the EVOLVED form has a painter of its own that says the word (shapeLines, `forms`; FALCON_HELD_FORM), and
+ * since the scene knows a painter by look and form and dims all that it lays, the Eagles' bird, trace and strike
+ * are held down with their lightning. To hold the lightning alone down the scene would have to tell a painter's
+ * items apart (asked of the lead for kit/REQUESTS.md). To undo: take `forms` off the line.
+ * OF THE PLAN'S LIST NOT HERE TODAY: the Saint's Ray, the Plague Mire and five of the six fusions
  * (Stormward Snares, Frostfire Maelstrom, The Wild Hunt, Cathedral of Dawn, Comet Flail): this folder names no line
  * of the register for their looks yet (shapeLines, below), and the list holds only looks it paints; each joins on
  * the day its painter is named.
  */
 export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones'];
 
-/** The Unbroken Charge's id of the data (the fusion's look; one of the six fusions of game-plan/BALANCE-weapons.md l.1206, so it is listed above). */
+/**
+ * The form of the Storm Falcons whose painter says the word of a look held down inside a danger mark and near a
+ * drawn missile (game-plan/BALANCE-weapons.md l.1208: "Storm Falcons (Storm Eagles' bolts)"; the note above).
+ * The id of the form is the rules' (src/sim/contract/types.ts, Slot.form).
+ */
+export const FALCON_HELD_FORM = 'evolved';
+
+/** The Unbroken Charge's id of the data (the fusion's look; one of the six fusions of game-plan/BALANCE-weapons.md l.1208, so it is listed above). */
 export const UNBROKEN_CHARGE = 'unbroken_charge';
 
 /** The Unbroken Charge's two shapes, each to its painter: the thrust's capsule, the wave's circle; no other shape is drawn. */
@@ -313,11 +335,17 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // the glaive in flight, out and back, over the shadow that is its hit; its trace out and its chips back where
     // the scene tells its way (glaive.ts).
     { look: 'rime_glaive', painter: only('circle', of.glaive()) },
+    // THE STORM FALCONS (game-plan/BALANCE-weapons.md l.751; the lead's order of Dec 9, 2026, 3:57 AM MT): a circle
+    // a dive in flight, its strike at the foe, and, evolved, the lightning's circle of one tick (falcons.ts).
+    // (the dive's circle while the bird rises and the tell at the foe, both in the phase `tell`, are not drawn: notTell)
+    // The evolved form is laid by a painter of its own, the same look, that says the word of a look held down
+    // inside a danger mark (DIM_IN_MARK's note): two painters, since `listed` writes the word on the one it is given.
+    { look: 'storm_falcons', painter: notTell(only('circle', of.falcon(settings))), forms: { [FALCON_HELD_FORM]: listed(notTell(only('circle', of.falcon(settings)))) } },
     // THE UNBROKEN CHARGE (the fusion of the Lance and the Bulwark; the mapper's row O961; the lead's rulings of
     // Dec 5, 2026, 2:05 AM MT on the look's sheet): a capsule a thrust, THE LANCE'S OWN, untinted; a circle the
     // wave, its front run out by the painter with the warm ring inside it (unbroken.ts); a wind-up lays nothing.
     // The shield has no shape of the rules yet (the two seams asked of the scene by the lead on that day).
     { look: UNBROKEN_CHARGE, painter: notTell(chargeOf(fading(settings, of.lance), of.unbrokenWave(settings))) },
   ];
-  return lines.map((l) => (DIM_IN_MARK.includes(l.look) ? { look: l.look, painter: listed(l.painter) } : l));
+  return lines.map((l) => (DIM_IN_MARK.includes(l.look) ? { ...l, painter: listed(l.painter) } : l));
 }

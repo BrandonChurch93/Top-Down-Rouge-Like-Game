@@ -1,0 +1,444 @@
+// THE STORM FALCONS' DIVE (game-plan/BALANCE-weapons.md l.751 to l.797, Weapon 14; l.137: "rise 0.30 s, flies to
+// the target, strikes for 0.08 s, then returns"; game-plan/GAME-PLAN-catalogue.md l.28: "Spectral storm birds
+// diving on prey.", picture WE5-1; l.191, the Storm Eagles; game-plan/SOUND.md l.316 to l.320, W042 to W046: "a
+// falcon dives", "the strike", "lands with a lightning bolt ... round the target").
+// THE LEAD'S ORDER of Dec 9, 2026, 3:57 AM MT: "the look BUILT as your line on your own head ..., a failing
+// test first for each rule the look must hold"; the rules he names: BALANCE-weapons.md l.1208 to l.1211 (held
+// down inside a danger mark and near a drawn missile), l.1212 (never the danger colour); "Each new look goes on
+// the list of looks that wait on my look and rides in no round before it".
+// What the painter lays for the rules' circles of the look `storm_falcons` (src/sim/weapons/storm_falcons.ts,
+// `flock`): `dive<k>@<born>` (a tell while the bird rises, a shot in flight, then its strike at the foe),
+// `tell<k>@<born>` (the tell at the foe) and, evolved, `bolt<k>@<born>` (the lightning's circle of one tick).
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
+import cut from '../../../assets-src/fx-falcon/pieces/index.json';
+import falconPart from '../../../assets-src/fx-falcon/part.json';
+import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { settingNumber, weapons } from '../../../src/data/index';
+import { edgeAndShadow } from '../../../src/world/bodies/plan';
+import { FALCONS, FALCON_BOLT, FALCON_CUT, FALCON_FRAME, FALCON_HELD_FORM, FALCON_LOOK, FALCON_PART, FALCON_PART_SETTING, FALCON_STRIKE } from '../../../src/world/effects/falcons';
+import { WAITS_ON_A_LOOK, weaponLines } from '../../../src/world/effects/index';
+import type { FrameBook } from '../../../src/world/effects/steel';
+import { planShadow } from '../../../src/world/effects/stones';
+import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
+import { dangerPalette } from '../../../src/world/marks/numbers';
+
+// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
+const OWN_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: OWN_LIMIT_MS });
+
+type Pic = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; ax: number | undefined; ay: number | undefined; add: boolean };
+type Part = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number };
+type Laid = { pics: Pic[]; parts: Part[]; order: string[] };
+function sink(now: number, over: Partial<WorldSink> = {}): { laid: Laid; sink: WorldSink } {
+  const laid: Laid = { pics: [], parts: [], order: [] };
+  return {
+    laid,
+    sink: {
+      now,
+      add: (shape, x, y, sx, sy, rot, colour, alpha) => { laid.parts.push({ shape, x, y, sx, sy, rot, colour, alpha }); laid.order.push(shape); },
+      picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { laid.pics.push({ frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add: add === true }); laid.order.push(frame); },
+      ...over,
+    } as WorldSink,
+  };
+}
+// The falcon's frame as the pack's own script makes it of the part (pipeline/art/pack.mjs), not as this file thinks it is.
+const FRAMES = (() => {
+  const read = readPart(join(ROOT, 'assets-src', FALCON_PART)) as { part: unknown; faults: string[] };
+  if (read.faults.length) throw new Error(read.faults.join('; '));
+  const frames = (buildPart(read.part, sharpest().pxPerL) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames;
+  return new Map(frames.map((f) => [f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay }]));
+})();
+// The Thunder Bell's two frames as the common pack holds them on this tree (public/assets/common/pack.json): read, not typed.
+const COMMON = (JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { frames: Record<string, { wL: number; hL: number; ax: number; ay: number }> }).frames;
+const book: FrameBook = (name) => {
+  const f = FRAMES.get(name) ?? COMMON[name];
+  return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null;
+};
+const R = settingNumber(FALCON_PART_SETTING);
+const HZ = settingNumber('sim_step_hz');
+const STEP = settingNumber('w_falcons_dive_speed_L_s') / HZ;
+const HIT = Math.round(settingNumber('w_falcons_hit_s') * HZ);
+const HEIGHT = settingNumber('shot_flight_height_L');
+const BOLT_R = settingNumber('w_falcons_bolt_radius_L_evolved');
+const BORN = 400;
+/** Where the knight is shown, the perch the bird left, and the foe it strikes. */
+const KNIGHT = { x: 5, y: 6 };
+const FOE = { x: 9, y: 8 };
+const base = (over: Partial<WorldItem>): WorldItem => ({
+  kind: 'shape', id: 7, x: FOE.x, y: FOE.y, x2: KNIGHT.x, y2: KNIGHT.y, size: R, size2: 0, angle: 0, arc: 0, facing: 1,
+  look: FALCON_LOOK, form: 'base', t: 1, value: 0, shape: 'circle', stateSince: BORN, until: BORN, state: 'live', ...over,
+} as WorldItem);
+/** The dive's circle in flight `ticks` ticks after it left its perch, flying `way`: at its place of this tick, the words of a flown circle on it. */
+const flight = (ticks: number, way = 0, over: Partial<WorldItem> = {}): WorldItem =>
+  base({ x: 3 + Math.cos(way) * STEP * ticks, y: 4 + Math.sin(way) * STEP * ticks, size2: STEP, angle: way, arc: STEP * ticks, until: BORN + 18 + ticks, ...over });
+/** The dive's circle at the foe, striking: `age` ticks into its strike. */
+const STRIKE_FROM = BORN + 40;
+const strike = (over: Partial<WorldItem> = {}): WorldItem => base({ until: STRIKE_FROM + HIT - 1, ...over });
+/** The Eagles' lightning: a circle of one tick, as the scene lists it on after the rules let it go. */
+const KEPT = 6;
+const bolt = (over: Partial<WorldItem> = {}): WorldItem => base({ form: 'evolved', size: BOLT_R, stateSince: STRIKE_FROM, until: STRIKE_FROM, ...over });
+const line = (b: FrameBook = book) => {
+  const l = weaponLines(b).find((x) => x.look === FALCON_LOOK);
+  if (!l) throw new Error('no line for the Storm Falcons');
+  return l;
+};
+const lay = (it: WorldItem, now: number, over: Partial<WorldSink> = {}, b: FrameBook = book): Laid => { const s = sink(now, over); line(b).painter(it, s.sink); return s.laid; };
+const flown = (ticks: number, way = 0, over: Partial<WorldItem> = {}, s: Partial<WorldSink> = {}): Laid => lay(flight(ticks, way, over), BORN + 18 + ticks, s);
+const bird = (l: Laid): Pic => { const p = l.pics.filter((x) => x.frame === FALCON_FRAME); if (p.length !== 1) throw new Error(`${p.length} birds laid`); return p[0]!; };
+const traces = (l: Laid): Part[] => l.parts.filter((p) => p.shape === 'fade');
+const near = (a: number, b: number, eps = 1e-9): boolean => Math.abs(a - b) <= eps;
+/** Ticks of flight after which the bird is whole (it has flown the ease). */
+const WHOLE = Math.ceil((FALCONS.easeR * R) / STEP) + 1;
+const F = FRAMES.get(FALCON_FRAME);
+/** Where the picture's beak points on the screen, as it was laid: the picture's own way (ownRad), mirrored where its height is, turned by its turn. */
+const beakWay = (p: Pic): number => {
+  const own = p.sy < 0 ? -cut.ownRad : cut.ownRad;
+  return Math.atan2(Math.sin(p.rot + own), Math.cos(p.rot + own));
+};
+const WAYS = [0, 0.6, 1.4, 2.2, Math.PI, -2.4, -1.5, -0.5];
+const PALETTES = ['default', 'red_green', 'blue_yellow'];
+
+describe('the Storm Falcons in the weapons\' register', () => {
+  it('has one line, named by the weapon\'s id of the data; the plan holds down inside a danger mark and near a drawn missile "Storm Falcons (Storm Eagles\' bolts)" (BALANCE-weapons.md l.1208, l.1210): the base form\'s painter does NOT say the word, the evolved form has a painter of its own that does', () => {
+    expect(Object.keys(weapons)).toContain(FALCON_LOOK);
+    expect(weaponLines(book).filter((l) => l.look === FALCON_LOOK).length).toBe(1);
+    // the look is not listed whole: the falcon of the base form crosses a mark as it is (seen on the game's stills of Dec 9, 2026: held down, the bird is all but gone)
+    expect(DIM_IN_MARK).not.toContain(FALCON_LOOK);
+    expect('dimInMark' in line().painter).toBe(false);
+    // the Eagles: the form the lightning is laid in says the word (the register knows a painter by look and form, the scene dims what that painter lays)
+    expect(Object.keys(line().forms ?? {})).toEqual([FALCON_HELD_FORM]);
+    expect(FALCON_HELD_FORM).toBe('evolved');
+    expect(line().forms![FALCON_HELD_FORM]!.dimInMark).toBe(true);
+  });
+
+  it('the two painters lay the same: a flight, a strike and the lightning, item for item', () => {
+    const held = line().forms![FALCON_HELD_FORM]!;
+    for (const [it, now] of [[flight(6, 0.6), BORN + 18 + 6], [strike(), STRIKE_FROM + 2], [bolt(), STRIKE_FROM]] as [WorldItem, number][]) {
+      const a = sink(now); line().painter(it, a.sink);
+      const b = sink(now); held(it, b.sink);
+      expect(b.laid).toEqual(a.laid);
+      expect(a.laid.pics.length + a.laid.parts.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('waits on the lead\'s look: built and tested, and not handed to the game\'s register (the lead, Dec 9, 2026, 3:57 AM MT)', () => {
+    expect(WAITS_ON_A_LOOK).toContain(FALCON_LOOK);
+  });
+
+  it('the part is cut for the strike radius of the data, for the common pack, and the pack makes its one frame; the bird\'s solid paint stands inside the circle that hits; no take', () => {
+    expect(falconPart.size.setting).toBe(FALCON_PART_SETTING);
+    expect(falconPart.pack).toBe('common');
+    expect(falconPart.frames.map((f) => `${FALCON_PART}/${f.name}`)).toEqual([FALCON_FRAME]);
+    expect(F).toBeDefined();
+    expect(falconPart.size.px).toBe(cut.partRadiusPx);
+    expect(falconPart.frames[0]!.anchor).toEqual(cut.middlePx);
+    expect(cut.farthestSolidPaintPx).toBeLessThanOrEqual(cut.partRadiusPx * (1 - cut.rim) + 0.01);
+    expect(cut.item).toBe(FALCON_LOOK);
+    expect(cut.made).toContain('no take');
+    expect(cut.paintJustOutsideTheBoxPx).toBe(0);
+  });
+
+  it('the painter\'s facts of the picture are the cut\'s own: the way the icon\'s bird flies, and the bird\'s own violet and pale', () => {
+    expect(near(FALCON_CUT.ownRad, cut.ownRad, 1e-6)).toBe(true);
+    expect(FALCON_CUT.violet).toBe(Number(cut.violet));
+    expect(FALCON_CUT.pale).toBe(Number(cut.pale));
+  });
+
+  it('A TELL LAYS NOTHING: neither the dive\'s circle while the bird rises nor the tell at the foe is a shape on the floor before the blow (weapons.ts, notTell; LEAD-RULINGS l.377: a shape on the floor before a blow is danger\'s)', () => {
+    expect(lay(base({ state: 'tell', x: KNIGHT.x + settingNumber('w_falcons_orbit_L'), y: KNIGHT.y, until: BORN + 5 }), BORN + 5).order).toEqual([]);
+    expect(lay(base({ state: 'tell', until: BORN + 30 }), BORN + 30).order).toEqual([]);
+  });
+
+  it('a shape the rules do not lay for a dive lays nothing, nor a dive without a radius, nor one whose picture the pack does not hold (no shadow, no trace and no light without its bird)', () => {
+    for (const shape of ['ring', 'sector', 'capsule', 'box']) {
+      expect(flown(WHOLE, 0, { shape } as Partial<WorldItem>).order).toEqual([]);
+      expect(lay(strike({ shape } as Partial<WorldItem>), STRIKE_FROM).order).toEqual([]);
+    }
+    expect(flown(WHOLE, 0, { size: 0 }).order).toEqual([]);
+    expect(lay(flight(WHOLE), BORN + 18 + WHOLE, {}, () => null).order).toEqual([]);
+    expect(lay(strike(), STRIKE_FROM, {}, () => null).order).toEqual([]);
+    expect(lay(strike(), STRIKE_FROM, {}, (n) => (n === FALCON_FRAME ? null : book(n))).order).toEqual([]);
+  });
+});
+
+describe('the falcon in its dive', () => {
+  it('is one picture, paint and not light, untinted and whole, about the frame\'s own anchor, laid last, over the rules\' place of this tick, lifted by the pick\'s share of the height a shot flies at', () => {
+    const l = flown(WHOLE);
+    const p = bird(l);
+    expect(l.order[l.order.length - 1]).toBe(FALCON_FRAME);
+    expect(p.add).toBe(false);
+    expect(p.tint).toBe(0xffffff);
+    expect(p.alpha).toBe(1);
+    expect(p.ax).toBe(F!.ax);
+    expect(p.ay).toBe(F!.ay);
+    const it = flight(WHOLE);
+    expect(near(p.x, it.x)).toBe(true);
+    expect(near(p.y, it.y - HEIGHT * FALCONS.low)).toBe(true);
+  });
+
+  it('is as large as the circle that hits: the part\'s radius laid to the strike\'s radius of this tick, so Area grows the bird with its strike', () => {
+    for (const times of [1, 1.5, 2]) {
+      const p = bird(flown(WHOLE, 0, { size: R * times }));
+      expect(near(p.sx, F!.wL * times)).toBe(true);
+      expect(near(Math.abs(p.sy), F!.hL * times)).toBe(true);
+    }
+  });
+
+  it('flies beak first along the way of its last move, on every way; flying left it is mirrored top to bottom, so it never flies on its back', () => {
+    for (const way of WAYS) {
+      const p = bird(flown(WHOLE, way));
+      const d = beakWay(p) - way;
+      expect(near(Math.atan2(Math.sin(d), Math.cos(d)), 0, 1e-9), `way ${way}`).toBe(true);
+      expect(p.sx).toBeGreaterThan(0);
+      expect(Math.sign(p.sy), `way ${way}`).toBe(Math.cos(way) < 0 ? -1 : 1);
+    }
+  });
+
+  it('comes out of the storm: fainter on its first ticks of flight, whole once it has flown the ease, never fainter again; a dive whose flown length is not told is whole', () => {
+    let last = 0;
+    for (let n = 1; n <= WHOLE + 3; n++) {
+      const a = bird(flown(n)).alpha;
+      expect(a).toBeGreaterThanOrEqual(last);
+      last = a;
+    }
+    expect(bird(flown(1)).alpha).toBeLessThan(1);
+    expect(bird(flown(1)).alpha).toBeGreaterThan(0);
+    expect(last).toBe(1);
+    expect(bird(flown(1, 0, { arc: 0 })).alpha).toBe(1);
+  });
+
+  it('casts the plan\'s shadow of a shot on its ground point (BALANCE-feel.md l.200, by its names), under everything else of it', () => {
+    const l = flown(WHOLE);
+    const it = flight(WHOLE);
+    const discs = l.parts.filter((p) => p.shape === 'disc');
+    expect(discs.length).toBe(FALCONS.shadowDiscs);
+    const plan = planShadow();
+    let through = 1;
+    for (const d of discs) {
+      expect(d.colour).toBe(edgeAndShadow().shadowRgb);
+      expect(near(d.x, it.x)).toBe(true);
+      expect(near(d.y, it.y)).toBe(true);
+      through *= 1 - d.alpha;
+    }
+    expect(near(1 - through, plan.strength, 1e-9)).toBe(true);
+    expect(l.order.slice(0, discs.length)).toEqual(discs.map(() => 'disc'));
+  });
+
+  it('draws a trace behind it, in the bird\'s own violet and pale, from the bird back along its way: never longer than it has flown (no trace on ground past the perch it left), never longer than the pick, none where the flown length is not told', () => {
+    for (const way of WAYS) {
+      for (const n of [1, 3, WHOLE + 20]) {
+        const l = flown(n, way);
+        const p = bird(l);
+        const t = traces(l);
+        expect(t.length).toBe(2);
+        expect(t.map((x) => x.colour)).toEqual([FALCON_CUT.violet, FALCON_CUT.pale]);
+        for (const x of t) {
+          const long = Math.abs(x.sx);
+          expect(long).toBeLessThanOrEqual(STEP * n + 1e-9);
+          expect(long).toBeLessThanOrEqual(FALCONS.traceR * R + 1e-9);
+          // its strong end (the near end of the shape `fade`, src/contracts/world.ts) on the bird, its far end behind it
+          const nx = x.x - (Math.cos(x.rot) * x.sx) / 2, ny = x.y - (Math.sin(x.rot) * x.sx) / 2;
+          const fx = x.x + (Math.cos(x.rot) * x.sx) / 2, fy = x.y + (Math.sin(x.rot) * x.sx) / 2;
+          expect(near(nx, p.x, 1e-9)).toBe(true);
+          expect(near(ny, p.y, 1e-9)).toBe(true);
+          expect(near(fx, p.x - Math.cos(way) * long, 1e-9)).toBe(true);
+          expect(near(fy, p.y - Math.sin(way) * long, 1e-9)).toBe(true);
+          expect(x.sy).toBeLessThanOrEqual(R);
+          expect(x.alpha).toBeLessThanOrEqual(1);
+        }
+        expect(t[1]!.sy).toBeLessThan(t[0]!.sy);
+        // under the bird
+        expect(l.order.indexOf('fade')).toBeLessThan(l.order.indexOf(FALCON_FRAME));
+      }
+    }
+    expect(traces(flown(WHOLE, 0, { arc: 0 })).length).toBe(0);
+  });
+
+  it('a dive the rules let go in flight goes out where it was over the time the scene lists it on, and is not laid after', () => {
+    const endAt = BORN + 18 + WHOLE;
+    const gone = { endAt, keptUntil: endAt + KEPT };
+    let last = 1;
+    for (let j = 1; j <= KEPT; j++) {
+      const p = bird(lay(flight(WHOLE, 0, gone), endAt + j));
+      expect(p.alpha).toBeLessThan(last);
+      expect(p.alpha).toBeGreaterThan(0);
+      last = p.alpha;
+    }
+    expect(lay(flight(WHOLE, 0, gone), endAt + KEPT + 1).order).toEqual([]);
+  });
+});
+
+describe('the strike at the foe', () => {
+  it('is the bird on the strike\'s place, whole, over a crackle of storm light no wider than the circle that hits: paint, then light added over it', () => {
+    for (let age = 0; age < HIT; age++) {
+      const l = lay(strike(), STRIKE_FROM + age);
+      const p = bird(l);
+      expect(p.alpha).toBe(1);
+      expect(p.add).toBe(false);
+      expect(near(p.x, FOE.x)).toBe(true);
+      expect(near(p.y, FOE.y - HEIGHT * FALCONS.strikeLow)).toBe(true);
+      const c = l.pics.filter((x) => x.frame === FALCON_STRIKE);
+      expect(c.map((x) => x.add)).toEqual([false, true]);
+      for (const x of c) {
+        expect(Math.abs(x.sx)).toBeLessThanOrEqual(2 * R * FALCONS.burst + 1e-9);
+        expect(near(x.x, p.x)).toBe(true);
+        expect(near(x.y, p.y)).toBe(true);
+        expect(x.tint).toBe(0xffffff);
+      }
+      expect(l.order[l.order.length - 1]).toBe(FALCON_FRAME);
+      expect(l.parts.length).toBe(0);
+    }
+  });
+
+  it('the crackle grows across the strike\'s ticks and is never smaller on a later tick', () => {
+    let last = 0;
+    for (let age = 0; age < HIT; age++) {
+      const c = lay(strike(), STRIKE_FROM + age).pics.find((x) => x.frame === FALCON_STRIKE)!;
+      expect(Math.abs(c.sx)).toBeGreaterThanOrEqual(last);
+      last = Math.abs(c.sx);
+    }
+    expect(near(last, 2 * R * FALCONS.burst)).toBe(true);
+  });
+
+  it('the bird heads from the knight\'s side to the foe (the dive\'s way is not told on a strike), mirrored as in flight', () => {
+    for (const way of WAYS) {
+      const at = { x: KNIGHT.x + Math.cos(way) * 3, y: KNIGHT.y + Math.sin(way) * 3 };
+      const p = bird(lay(strike(at), STRIKE_FROM));
+      const d = beakWay(p) - way;
+      expect(near(Math.atan2(Math.sin(d), Math.cos(d)), 0, 1e-9), `way ${way}`).toBe(true);
+      expect(Math.sign(p.sy)).toBe(Math.cos(way) < 0 ? -1 : 1);
+    }
+  });
+
+  it('UNDER THE PLAYER\'S FLASHING reduced and off the light is NOT LAID and the paint stays (GAME-PLAN-settings.md l.36; the lead, Dec 6, 2026): the bird and the crackle\'s paint as they were', () => {
+    const on = lay(strike(), STRIKE_FROM + 1);
+    expect(on.pics.filter((x) => x.add).length).toBe(1);
+    expect(on.pics.filter((x) => !x.add).length).toBe(2);
+    for (const flashing of ['reduced', 'off']) {
+      const l = lay(strike(), STRIKE_FROM + 1, { flashing });
+      expect(l.pics.filter((x) => x.add).length).toBe(0);
+      expect(l.pics.filter((x) => !x.add)).toEqual(on.pics.filter((x) => !x.add));
+    }
+  });
+
+  it('let go by the rules it swoops on along its way and up, going out over the time the scene lists it on: never back, never brighter, and nothing after', () => {
+    const endAt = STRIKE_FROM + HIT - 1;
+    const gone = { endAt, keptUntil: endAt + KEPT };
+    const way = Math.atan2(FOE.y - KNIGHT.y, FOE.x - KNIGHT.x);
+    let far = 0, last = 1, up = HEIGHT * FALCONS.strikeLow;
+    for (let j = 1; j <= KEPT; j++) {
+      const p = bird(lay(strike(gone), endAt + j));
+      const along = (p.x - FOE.x) * Math.cos(way) + (p.y + up - FOE.y) * Math.sin(way);
+      expect(along).toBeGreaterThanOrEqual(far - 1e-9);
+      far = along;
+      expect(p.alpha).toBeLessThan(last);
+      expect(p.alpha).toBeGreaterThan(0);
+      last = p.alpha;
+    }
+    expect(far).toBeGreaterThan(0);
+    expect(far).toBeLessThanOrEqual(FALCONS.awayR * R + HEIGHT + 1e-9);
+    expect(lay(strike(gone), endAt + KEPT + 1).order).toEqual([]);
+  });
+});
+
+describe('the Storm Eagles\' lightning (BALANCE-weapons.md l.770, l.780; SOUND.md l.320)', () => {
+  const endAt = STRIKE_FROM;
+  const gone = { endAt, keptUntil: endAt + KEPT };
+  it('is laid for the rules\' circle of one tick and for no other: a bolt from the sky with its foot on the place and crackles inside the lightning\'s own radius; no bird in it', () => {
+    for (const [it, now] of [[bolt(), STRIKE_FROM], [bolt(gone), endAt + 1]] as const) {
+      const l = lay(it, now);
+      expect(l.pics.some((x) => x.frame === FALCON_FRAME)).toBe(false);
+      const sky = l.pics.filter((x) => x.frame === FALCON_BOLT);
+      expect(sky.length).toBeGreaterThan(0);
+      for (const x of sky) {
+        expect(near(x.x, FOE.x)).toBe(true);
+        expect(near(x.y, FOE.y)).toBe(true);
+        expect(x.ay).toBe(COMMON[FALCON_BOLT]!.ay);
+        // no larger than the pack holds it
+        expect(Math.abs(x.sx)).toBeLessThanOrEqual(COMMON[FALCON_BOLT]!.wL + 1e-9);
+        expect(x.rot).toBe(0);
+      }
+      const round = l.pics.filter((x) => x.frame === FALCON_STRIKE);
+      expect(round.length).toBeGreaterThan(0);
+      for (const x of round) {
+        expect(Math.hypot(x.x - FOE.x, x.y - FOE.y) + Math.abs(x.sx) / 2).toBeLessThanOrEqual(BOLT_R + 1e-9);
+        expect(Math.abs(x.sx)).toBeLessThanOrEqual(COMMON[FALCON_STRIKE]!.wL + 1e-9);
+      }
+    }
+    // the dive's own circles lay no bolt
+    expect(flown(WHOLE).pics.some((x) => x.frame === FALCON_BOLT)).toBe(false);
+    for (let age = 0; age < HIT; age++) expect(lay(strike(), STRIKE_FROM + age).pics.some((x) => x.frame === FALCON_BOLT)).toBe(false);
+  });
+
+  it('goes out over the time the scene lists it on and is nothing after; under Flashing reduced and off its light is not laid and its paint stays', () => {
+    expect(lay(bolt(gone), endAt + KEPT + 1).order).toEqual([]);
+    const on = lay(bolt(gone), endAt + 1);
+    expect(on.pics.some((x) => x.add)).toBe(true);
+    for (const flashing of ['reduced', 'off']) {
+      const l = lay(bolt(gone), endAt + 1, { flashing });
+      expect(l.pics.filter((x) => x.add).length).toBe(0);
+      expect(l.pics.filter((x) => !x.add).length).toBe(on.pics.filter((x) => !x.add).length);
+    }
+  });
+});
+
+describe('the rules every look of a weapon holds', () => {
+  const endAt = STRIKE_FROM + HIT - 1;
+  const every: [string, WorldItem, number][] = [
+    ['flight', flight(WHOLE, 0.6), BORN + 18 + WHOLE],
+    ['the first tick of flight', flight(1, -2.4), BORN + 19],
+    ['strike', strike(), STRIKE_FROM + 1],
+    ['kept', strike({ endAt, keptUntil: endAt + KEPT }), endAt + 2],
+    ['bolt', bolt(), STRIKE_FROM],
+    ['bolt kept', bolt({ endAt: STRIKE_FROM, keptUntil: STRIKE_FROM + KEPT }), STRIKE_FROM + 2],
+  ];
+  it('NEVER THE DANGER COLOUR (BALANCE-weapons.md l.1212): no part is laid in a colour of any of the three danger palettes, the shadow\'s is the plan\'s, the trace\'s are the bird\'s own and no red, and no picture is tinted', () => {
+    const danger = PALETTES.flatMap((name) => { const p = dangerPalette(name); return [p.rim, p.core, p.fill, p.bright]; });
+    for (const [what, it, now] of every) {
+      const l = lay(it, now);
+      expect(l.order.length, what).toBeGreaterThan(0);
+      for (const p of l.parts) {
+        expect(danger, what).not.toContain(p.colour);
+        expect([edgeAndShadow().shadowRgb, FALCON_CUT.violet, FALCON_CUT.pale], what).toContain(p.colour);
+      }
+      for (const p of l.pics) expect(p.tint, what).toBe(0xffffff);
+    }
+    // the violet is a blue violet: more blue than red, and its red under the default palette's core
+    const [r, , b] = [(FALCON_CUT.violet >> 16) & 255, (FALCON_CUT.violet >> 8) & 255, FALCON_CUT.violet & 255];
+    expect(b).toBeGreaterThan(r);
+    expect(r).toBeLessThan((dangerPalette('default').core >> 16) & 255);
+  });
+
+  it('answers to the player\'s Effect brightness (l.1209) in its light and its trace; the bird and its shadow are a body and are not dimmed', () => {
+    for (const [what, it, now] of every) {
+      const whole = lay(it, now, { brightnessPct: 100 }), half = lay(it, now, { brightnessPct: 50 });
+      expect(half.order, what).toEqual(whole.order);
+      expect(whole.order.length, what).toBeGreaterThan(0);
+      half.pics.forEach((p, i) => {
+        const w = whole.pics[i]!;
+        if (p.frame === FALCON_FRAME) expect(p.alpha, what).toBe(w.alpha);
+        else expect(near(p.alpha, w.alpha / 2, 1e-9), `${what} ${p.frame}`).toBe(true);
+      });
+      half.parts.forEach((p, i) => {
+        const w = whole.parts[i]!;
+        if (p.shape === 'fade') expect(near(p.alpha, w.alpha / 2, 1e-9), what).toBe(true);
+        else expect(p.alpha, what).toBe(w.alpha);
+      });
+    }
+  });
+
+  it('reads the item and the sink and nothing else: the same item into the same picture lays the same, twice over; and no picture is laid at an opacity over the whole or under nothing', () => {
+    for (const [what, it, now] of every) {
+      const a = lay(it, now), b = lay(it, now);
+      expect(a.order.length, what).toBeGreaterThan(0);
+      expect(a, what).toEqual(b);
+      for (const p of [...a.pics, ...a.parts]) {
+        expect(p.alpha, what).toBeGreaterThan(0);
+        expect(p.alpha, what).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+});

@@ -11,3 +11,21 @@ No picture is generated here (no take). The sheets set the game's own painter be
 - `proof/`: the four sheets and `measures.json` (every measure the sheets say).
 
 The stills themselves are not committed (out/work/ws_*); they are made again by the note at the head of `sheet.py`.
+
+## The light begun at the wing: one sheet, nothing built (Dec 8, 2026)
+
+The lead's rulings of Dec 7, 2026, 5:29 AM MT, (b) ("ONE sheet first of the light begun at the wing and thinning outward, by paint alone, at the gallop and standing, both ways, palest and darkest floor, computer and upright phone at true size; nothing built before I have looked") and 9:17 AM MT ("the ONE offer no longer than the horse goes into the sheet ..., marked as your pick ... say in the sheet ... whether the light should wait for the wing or the wing should open sooner; the hit itself stays on the sweeps tick").
+
+No picture is generated (no take). The game's painter is not touched.
+
+- THE OFFER lives on the dev page alone: `src/world/effects/dev/wings.ts`, `WING_ROOTED` (its picks) and `wingRooted`; the page's doors `wingsRooted`, `wingsRootedSeen` (dev.ts); the stills tool's `--wingsrooted` (still.mjs). It is laid on the very item the scene lists for the sweep. Its root, its reach and its pieces are read by name from the game's pack: the middle of `mount-destrier/wing-spread-horse-gallop-1` about his place, the width of `mount-destrier/horse-gallop-1`, the pieces `fx-pulse/streak` and `fx-greatsword/cut-110-2`. `tests/world/effects/wing-rooted-dev.test.ts` holds its calls.
+- `wing_rooted_stills.sh`: the still jobs (sixteen rides, four jobs a ride: as built, the offer, the twin with the wing alone, and neither), two at once; says what in them is of the game and what is not, and why the left sweep is at the tick it is.
+- `wing_rooted_sheet.py`: `cut` (a job's stills cut lossless and unscaled about the knight, for the disk), `plume` (the plume piece's long line read on the pack, and how far the two picks of wings.ts lie from it), `sheet` (PROVES the stills, then writes the four leaves and `proof/wing-rooted-measures.json`; it breaks before a leaf is written if a proof fails). Its head says each proof.
+- `faults/wing-rooted.txt`: what a fresh eye would fault, by the kinds of kit/FAULTS.md, written after the leaves were looked at whole and by crops.
+
+Made again:
+
+    bash assets-src/fx-flare/wing_rooted_stills.sh
+    python3 assets-src/fx-flare/wing_rooted_sheet.py sheet <main sha, short> <the sha under the work, short>
+
+The stills are not committed (out/work/wr_*).
