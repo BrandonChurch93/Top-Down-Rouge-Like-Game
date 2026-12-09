@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 2:10 AM MT, Dec 9: OWED rev 202 handed in; three owners' rows mailed
+
+- HAND-IN (mailed to the lead at 2:10 AM MT, Dec 9): rev 202 is cb4a64eef8b1d8cbe6a0f1304d5eba59373c9e26 on `agent/phase2-map`, pushed 2:08 AM MT: one commit over rev 201 60526a93, `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` does not move; no ride is stored by me.
+- HOLDS (STATED, each mail kept as a file and quoted on its rows): eight mails: the lead's things 140 to 145, of 1:13 AM, 1:24 AM, 1:35 AM, 1:36 AM, 1:48 AM and 1:52 AM MT; the screens app's builder's of 1:26 AM MT; the scene's builder's of 1:50 AM MT.
+- COUNTS (MEASURED on the page): 1106 open rows of 2214 ids; 0 closed; 10 new (O2205 to O2214); 8 moved. By wait: nothing 386, the lead 362, another owner 179, Brandon 75, not owed 73, UNKNOWN 29, the data 2, CONTRACT 3 0, CONTRACT 4 0.
+- MOVED: to the lead O2204, O2186, O2155, O2198, O2181, O97, O1452; to nothing O2120.
+- THE FIRST TEN MINUTES: 18 rows marked by a stated line, 27 by my reading (O2207 new in this rev, MY PICK), 3 unknown.
+- THE CUT OF ROW O2010 (MEASURED by the script of the cut on both revs' stores): 252 open rows name tests that all stand on main, 19 of them in their wait; 233 are not read. Into the count: O62, O201, O1452, O2197, O2204, O2205; out of it: O97.
+- A FAULT OF MINE in rev 201, set right on its row: the telling of O2186 gave three lines of the scene's builder's mail of 12:58 AM MT as the lead's of 12:32 AM MT.
+- MEASURED on cb4a64ee, alone on the machine, niced: `npm run parts -- --check` exit 0; `tests/tools/parts` 7 files, 54 passed, 0 failed, 0 skipped. NOT RUN: the whole `npm test`, `tsc`, the build. Free disk 1,303 MB at 2:09 AM MT.
+- PICKS (each marked MY PICK on its row in `work/OWED.md`): rows of their own O2205 to O2214; O2181 to the lead; O2120 to nothing; O97 and O1452 close at the landing for what each sha holds; O62 and O201 not closed in this rev; O1194 stays open as a row that owes its test (asked of the lead); the mark on O2207 (asked of the lead).
+- MAILED (low, once each, the rows that wait on nothing): the screens app's builder (O2207, O2208), the weapons' builder (O2211), the capture's builder (O2120, O2213). NOT MAILED: the marks' painter on O2205, since the lead's thing 147, of 2:02 AM MT, says the two windows are run.
+- COULD NOT PLACE (none in my clone, no fetch, each a failed check): the heads read at 1:49 AM MT that no mail names (`agent/scene-dead` 855e27ad, `agent/capture` and `agent/capture-guard` fcf21264, `agent/screens-2-chest-show` 2450dcb9, `agent/screens-t58-one` ac4191dc); whether 1302d710 lies under 159ddb29 and bba379a4 under 8a59142d.
+- NOT DONE, for rev 203: the lead's things 146 and 147 (the wide table at text size 100; the two windows run and the price ruled); the field's builder's mail of 2:07 AM MT (O2193 handed to the lead, not taken); the read of the tests the scene's builder names for O62 and O201; the 233 rows of O2010; `kit/PROGRESS.md`; the 18 rows of the sweep.
+
 ## 1:58 AM MT, Dec 9: OWED rev 202 still in hand, not handed in (a note for the push clock)
 
 - STATED (the lead's mails to me of 1:48 AM and 1:52 AM MT, Dec 9, his things 144 and 145; the scene's builder's mail of 1:50 AM MT): three more mails came while rev 202 was being laid and are laid in it, so the rev holds eight mails. The lead's thing 146, of 1:54 AM MT, came after the scope was closed and is laid in rev 203, MY PICK.
