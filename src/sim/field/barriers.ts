@@ -54,10 +54,28 @@ function within(b: Barrier, x: number, y: number, radius: number): boolean {
 }
 
 /**
- * Lay a barrier as asked and give its id. At the raise the gems, the coins, the pickups and the props under
- * it go to the nearest free place (the field's own freePlace, which counts the new barrier with every
- * other solid and the walls), and with `passUntilClear` the bodies and the knight that lie in it (`within`:
+ * The radius a chest is moved with at a raise: the one its own lay has (src/sim/chests/index.ts,
+ * CHEST_PLACE_RADIUS: a chest is placed as a point, as the field places its own floor pickups).
+ * PICK (game-plan/BALANCE-feel.md l.193 names chests among the direct floor pickups and gives a chest no
+ * body; the lead's order of Dec 8, 2026, 9:43 PM MT: "how the field reads it is your pick"): the field holds
+ * the figure under a name of its own. The field reads no other module's file and takes none on for one
+ * figure (the chests' index brings the cards' and the weapons' with it; the contract, where the field meets
+ * the others, holds no word for it), and tests/sim/field/chest-under-raise.test.ts asks every moved
+ * place of the chests' own CHEST_PLACE_RADIUS, so a change of theirs is red there until this follows.
+ * To undo: read the chests' name here, or a word of the contract once it holds one.
+ */
+const CHEST_RADIUS = 0;
+
+/**
+ * Lay a barrier as asked and give its id. At the raise the gems, the coins, the pickups, the props and the
+ * chests not yet opened under it go to the nearest free place (the field's own freePlace, which counts the
+ * new barrier with every other solid and the walls), and with `passUntilClear` the bodies and the knight that lie in it (`within`:
  * over it by more than a rounding) are noted as passing (Barrier.passing: enemy ids in the list's order, then RIDER_PASSING).
+ * THE CHESTS (the lead's ruling of Dec 8, 2026, 9:43 PM MT, a mend that follows the plan: BALANCE-feel.md
+ * l.193, chests among the direct floor pickups; GAME-PLAN-systems.md l.281, a chest opens when touched and
+ * left on the ground it waits): a chest left under a barrier lay farther from the knight's nearest free
+ * stand than his touch, so it could not be opened while the barrier stood. An opened chest is not moved, as
+ * the ring's wall leaves it (./index.ts): nothing is left of it to touch.
  * T49 (src/sim/contract/types.ts, Barrier.from, Barrier.what): the barrier carries the tick of its raise,
  * written here and never moved, and its maker's word of what it is where the ask says one.
  */
@@ -81,6 +99,7 @@ export function raiseBarrier(state: State, ctx: Ctx, ask: BarrierAsk): number {
   for (const g of f.gems) if (under(barrier, g.pos.x, g.pos.y, 0)) g.pos = freePlace(state, ctx, g.pos, 0);
   for (const c of f.coins) if (under(barrier, c.pos.x, c.pos.y, 0)) c.pos = freePlace(state, ctx, c.pos, 0);
   for (const p of f.pickups) if (under(barrier, p.pos.x, p.pos.y, 0)) p.pos = freePlace(state, ctx, p.pos, 0);
+  for (const c of f.chests) if (!c.opened && under(barrier, c.pos.x, c.pos.y, CHEST_RADIUS)) c.pos = freePlace(state, ctx, c.pos, CHEST_RADIUS);
   for (const p of f.props) if (under(barrier, p.pos.x, p.pos.y, p.radius)) p.pos = freePlace(state, ctx, p.pos, p.radius);
   return id;
 }
