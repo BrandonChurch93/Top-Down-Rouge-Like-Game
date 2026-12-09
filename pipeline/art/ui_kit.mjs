@@ -1131,6 +1131,31 @@ const CARRIED = [WINDOW_KEY, 'head', 'larger_cut', 'painted_as', 'turned', 'slic
 const KIND = { frame: 'frame', plate: 'plate', piece: 'piece', floor: 'piece', stretch: 'piece' };
 /** The record's kinds that have no picture: drawn by code. */
 const BY_CODE = ['ramp', 'dashed', 'glyph'];
+/**
+ * THE ROWS BY CODE THE LEAD KEEPS BY CODE (KIT 120b). The lead, Dec 9, 2026, 2:53 PM MT, on his look of the look
+ * sample keeper's sheet of the five (each as the game draws it at true size in the four windows, beside the
+ * approved picture where one shows it); his mail kt5 of 3:00 PM MT: "RULED at 2:53 PM on my look of the look sample
+ * keepers sheet: the five by-code rows are KEPT BY CODE: bar.fill.red, bar.fill.cyan, bar.fill.gold, bar.fill.steel,
+ * button.tool.spent. Write it in the kits register in your form, so that the register no longer names the 14 screens
+ * stand-ins by these rows".
+ *
+ * THE FORM: the row of `by_code` says `status`, the word below; `ruled`, the ruling with its hour; and
+ * `record_status`, the record's own word of how far the row was judged (the record is not edited). Nothing a
+ * painter reads moves; `proposal`, the record's account of where the colours come from, stays.
+ *
+ * THE WORD is the keeper of what is owed's, not the kit's (his mail of Dec 9, 2026, 3:13 PM MT, MEASURED by him
+ * in pipeline/parts.mjs l.409): his parts tool reads the `status` of a row under `by_code` and nothing else, and
+ * a stand-in ends at one of its FINAL_STATUSES; "kept by code" is not one and would change nothing. The test
+ * tests/world/kit/ui_kit.kept_by_code.test.ts reads his list and holds this word in it.
+ *
+ * NOT SAID BY IT: that Brandon has seen the five. The look is the lead's "before it is Brandons" (his mail kt2 of
+ * 2:26 PM MT).
+ */
+export const KEPT_BY_CODE = {
+  status: 'kept by the lead',
+  ruled: 'the lead, Dec 9, 2026, 2:53 PM MT, on his look of the look sample keeper\'s sheet (his mail kt5 of 3:00 PM MT): "the five by-code rows are KEPT BY CODE: bar.fill.red, bar.fill.cyan, bar.fill.gold, bar.fill.steel, button.tool.spent"',
+  names: ['bar.fill.red', 'bar.fill.cyan', 'bar.fill.gold', 'bar.fill.steel', 'button.tool.spent'],
+};
 /** The compose tool: what it draws a ramp by where the record's row names no number (its `ramp_rows`). */
 export const COMPOSE = 'research/round7/compose/compose.py';
 /** What a ramp's gloss is drawn by: how strong (a share; 0 is no gloss), how high and where (shares of the fill's height). */
@@ -2130,7 +2155,13 @@ export function build(root = ROOT, given = {}) {
     if (!row) return false;
     // A row by code: the record's numbers. Where the record calls the row a proposal the row keeps the record's
     // words (`proposal`) and the record's own word of how far it is judged (`status`).
-    if (BY_CODE.includes(row.kind)) { const { status, by_code: _b, ...rest } = row; byCode[name] = typeof rest.proposal === 'string' ? { ...rest, status } : rest; return true; }
+    // A row the lead keeps by code (KEPT_BY_CODE) says so: the kept word, his ruling, and the record's word before it.
+    if (BY_CODE.includes(row.kind)) {
+      const { status, by_code: _b, ...rest } = row;
+      if (KEPT_BY_CODE.names.includes(name)) byCode[name] = { ...rest, status: KEPT_BY_CODE.status, ruled: KEPT_BY_CODE.ruled, record_status: status };
+      else byCode[name] = typeof rest.proposal === 'string' ? { ...rest, status } : rest;
+      return true;
+    }
     if (typeof row.copy_of === 'string') {
       // The same picture in another colour: one file, the colour given by the code (`ink`).
       const base = kit.rows[row.copy_of];
@@ -2307,6 +2338,7 @@ export function build(root = ROOT, given = {}) {
   }
   // A ramp by code gives every number of its gloss: the screens' reader types none.
   faults.push(...rampFaultsOf(byCode));
+  for (const name of KEPT_BY_CODE.names) if (!byCode[name]) faults.push(`${name}: kept by code by the lead's ruling (KEPT_BY_CODE), and the register holds no row by code of it`);
   // The soft end of a cut list is the one this script names, in kit.json as here.
   { const fault = listFadeFault(kit.rules); if (fault) faults.push(fault); }
   // The height of a plate that holds a word is the one this script names, in kit.json as here, on a row the kit holds.
