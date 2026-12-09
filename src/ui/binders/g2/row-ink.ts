@@ -20,7 +20,8 @@
 // its price on one line carries the pips OVER the price, and the carried files lay the two as one group whose
 // boxes have their middle on the row's BOX. The price's box moves so that its middle stands in the middle of the
 // room the pips leave it: from the pips' foot to the foot of the row's PAINTED FACE, the foot rim of the row's
-// picture told by ./frame-face.json (made from the picture by tests/ui/binders/frame-face.py) at the scale the
+// picture told by ../../frame-faces.json (the one table of the frames' faces, made from the pictures by
+// tests/ui/frame-faces.py; the lead's ruling of Dec 8, 2026, 4:52 PM MT: "ONE table of the frames faces") at the scale the
 // frame is laid at (src/ui/kit-register.ts `lay`). The composer sets the word's capitals in the middle of its box.
 // PICK (the lead's order names the two places; LEAD-RULINGS.md LR515, one look in the four windows): each is
 // moved the least that sets it in a place the rule gives: the head with its seal as one on the plate's middle,
@@ -31,13 +32,13 @@
 import styles from '../../../data/ui/styles.json';
 import { each } from '../../bind';
 import type { Binder } from '../../bind';
+import faces from '../../frame-faces.json';
 import { COMMITTED, lay } from '../../kit-register';
 import type { LayoutElement, LayoutFile } from '../../layouts';
 import { saidBy, wordWidth } from '../../own-words';
 import edges from '../../part-edges.json';
 import { wordInk } from '../../strip-words';
 import { sizeAt } from '../../text-size';
-import faces from './frame-face.json';
 
 type Room = Pick<LayoutFile, 'shape' | 'text_scale'>;
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
@@ -57,7 +58,7 @@ const PIPS = 'pips';
 const UNIT = 1;
 
 const STYLES = (styles as unknown as { styles: Record<string, { weight?: number; tracking_em?: number } | undefined> }).styles;
-const FACES = (faces as unknown as { parts: Record<string, { face: [number, number] } | undefined> }).parts;
+const FACES = (faces as unknown as { parts: Record<string, { foot: number } | undefined> }).parts;
 const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; face?: number[]; flat_ends?: [number, number] } | undefined> }).parts;
 
 const inSight = (elements: readonly LayoutElement[], name: string): LayoutElement | undefined => elements.find((el) => el.name === name && el.hidden !== true && el.box !== undefined);
@@ -132,7 +133,7 @@ export function layPrice(elements: LayoutElement[], file: Room): LayoutElement[]
 }
 
 /**
- * THE STACK: in each row drawn on a frame the table tells the face of (./frame-face.json), every word that
+ * THE STACK: in each row drawn on a frame the table tells the face of (../../frame-faces.json), every word that
  * stands under the row's pips (its box begins at their foot or lower and laps them across) moves, up or down,
  * so that the middle of its box stands in the middle of the room the pips leave it: from the pips' foot to the
  * foot of the frame's painted face, as the frame is laid in the row's box. The boxes of a row's own are told
@@ -147,8 +148,7 @@ export function layStack(elements: LayoutElement[]): LayoutElement[] {
     const piece = { part: row.part!, pt: UNIT, ...(row.state === undefined ? {} : { state: row.state }), ...(row.slice_pt === undefined ? {} : { slice_pt: row.slice_pt }) };
     const laid = lay(COMMITTED, piece, { x: 0, y: 0, width: row.box[W]!, height: row.box[H]! });
     if (laid.kind !== 'slices') continue;
-    const [, rim] = face.face;
-    const foot = row.box[H]! - rim * laid.scale;
+    const foot = row.box[H]! - face.foot * laid.scale;
     const own = (row.children ?? []).filter((el) => el.hidden !== true && el.box !== undefined);
     const pips = own.filter((el) => (el.children ?? []).length > 0 && el.children!.every((pip) => pip.part === PIPS));
     for (const cell of own) {

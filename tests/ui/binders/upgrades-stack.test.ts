@@ -18,17 +18,17 @@
 // the capitals of the face (src/ui/face-ink.json). The drawn pixels are read on the built page by the words'
 // judge. A word under pips that is not the end cell of a row, or whose capitals no table tells, is a fault here.
 // THE FACE'S FOOT: the row's picture is laid in nine slices at the scale src/ui/kit-register.ts `lay` gives;
-// how many rows of the picture are its foot rim is told by src/ui/binders/g2/frame-face.json, made from the
-// picture by tests/ui/binders/frame-face.py. No word and no number of the game is typed here.
+// how many rows of the picture are its foot rim is told by src/ui/frame-faces.json, the one table of the
+// frames' faces, made from the pictures by tests/ui/frame-faces.py. No word and no number of the game is typed here.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { iconWidth, wordsRoom } from '../../../src/ui/beside';
 import type { Binder } from '../../../src/ui/bind';
 import * as buy from '../../../src/ui/binders/buy_confirm';
-import faces from '../../../src/ui/binders/g2/frame-face.json';
 import * as refund from '../../../src/ui/binders/refund_confirm';
 import * as forge from '../../../src/ui/binders/upgrades';
 import type { Item } from '../../../src/ui/compose';
 import ink from '../../../src/ui/face-ink.json';
+import faces from '../../../src/ui/frame-faces.json';
 import { COMMITTED, lay } from '../../../src/ui/kit-register';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { lineMeasure, widths } from '../../../src/ui/own-words';
@@ -53,9 +53,8 @@ const HAIR_PX = 0.01;
 const HALF = 2;
 /** How many faults a red test shows of all it found. */
 const SHOWN = 8;
-/** The rows of the row's picture that are its foot rim (`face`: [top, foot]). */
-const FACE = (faces as unknown as { parts: Record<string, { face: [number, number] } | undefined> }).parts[ROW];
-const FOOT = ONE;
+/** The row of the table for the row's picture: `foot`, how many rows in from the picture's foot its face begins. */
+const FACE = (faces as unknown as { parts: Record<string, { foot: number } | undefined> }).parts[ROW];
 
 type Word = Item & { kind: 'text' };
 type Paint = typeof import('../../../src/ui/paint');
@@ -111,7 +110,7 @@ function readOf(screen: string, of: Carried, what: string, elements: LayoutEleme
     if (!isRow(plate) || plate.kind !== 'rect') return;
     const laid = lay(COMMITTED, plate.piece, plate.rect);
     if (laid.kind !== 'slices' || FACE === undefined) { unlaid += ONE; return; }
-    const face = bottom(plate.rect) - FACE.face[FOOT] * laid.scale;
+    const face = bottom(plate.rect) - FACE.foot * laid.scale;
     // What the row carries: what is drawn after its plate and inside it, up to the first thing that is not.
     const end = items.findIndex((item, i) => i > at && (isRow(item) || !within(item.rect, plate.rect)));
     const on = items.slice(at + ONE, end < NONE ? undefined : end);
