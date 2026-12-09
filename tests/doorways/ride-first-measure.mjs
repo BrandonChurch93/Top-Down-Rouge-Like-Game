@@ -50,6 +50,7 @@ import { extname, join, normalize, resolve, sep } from 'node:path';
 import { launch } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { LEDGER, MENUS, TALLY_SCRIPT, landCodes } from '../../src/app/doorways/picture-memory.mjs';
+import { END_ON, END_ROAD, MENU, PAUSE, WAY_BACK as BACK } from './end-road.mjs';
 import { ofLands, ownSizes } from './held-together.mjs';
 import { liveScreens } from './live-screens.mjs';
 
@@ -138,8 +139,9 @@ const ofMenus = (path) => menus.some((r) => path.endsWith(`/${r.file}`));
 const sum = (list) => list.reduce((n, r) => n + r.bytes, 0);
 
 const LIVE = liveScreens();
-const END = [[LIVE, 'pause'], ['pause', 'run.pause.leave'], ['leave_prompt', 'run.pause.leave_end_btn'], ['end_run_confirm', 'run.pause.leave_end_btn']];
-const [TITLE_RIDE, RESULT, WAY_BACK, MENU] = ['menu.title.ride', 'defeat', 'run.result.main_menu', 'main_menu'];
+// The presses of the leaving are the folder's own road (tests/doorways/end-road.mjs; end-road.test.ts walks it).
+const END = [[LIVE, PAUSE], ...END_ROAD];
+const [TITLE_RIDE, RESULT, WAY_BACK] = ['menu.title.ride', END_ON, BACK[0][1]];
 
 const { browser, version, drawing } = await launch({});
 console.log(`ride-first: ${TAG}: Chromium ${version}, ${drawing}; the line ${RATE} bytes a second, the answers kept by the browser; RIDE pressed ${READ_MS} ms after the Title stood; ${menus.length} files of the ${MENUS} in the ledger`);

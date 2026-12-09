@@ -62,6 +62,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { LEDGER, MENUS, TALLY_SCRIPT, landCodes } from '../../src/app/doorways/picture-memory.mjs';
+import { END_ROAD, MENU, PAUSE, WAY_BACK } from './end-road.mjs';
 import { heldTogether, ofLands, ownSizes } from './held-together.mjs';
 import { liveScreens } from './live-screens.mjs';
 import { windowsAsked } from './window-asked.mjs';
@@ -79,12 +80,13 @@ const REST_MS = 250;
 // Pause is pressed on whichever screen of live play is laid (the game's own list, read by name: a first ride
 // stands on the ride's lesson before the HUD, a ride may stand on a banner over it; Pause is theirs all).
 const LIVE = liveScreens();
-const END = [[LIVE, 'pause'], ['pause', 'run.pause.leave'], ['leave_prompt', 'run.pause.leave_end_btn'], ['end_run_confirm', 'run.pause.leave_end_btn']];
+// The presses of the leaving are the folder's own road (tests/doorways/end-road.mjs; end-road.test.ts walks it).
+const END = [[LIVE, PAUSE], ...END_ROAD];
 // The way back from the screen the ride ends on.
-const BACK = [['defeat', 'run.result.main_menu']];
+const BACK = [...WAY_BACK];
 const ROADS = [
-  { in: [['title', 'menu.title.ride']], out: [...END, ...BACK], menu: 'main_menu' },
-  { in: [['main_menu', 'level_select'], ['world_map', 'menu.map.enter'], ['land_view', 'menu.land.start'], ['loadout', 'menu.loadout.ride_out']], out: [...END, ...BACK], menu: 'main_menu' },
+  { in: [['title', 'menu.title.ride']], out: [...END, ...BACK], menu: MENU },
+  { in: [[MENU, 'level_select'], ['world_map', 'menu.map.enter'], ['land_view', 'menu.land.start'], ['loadout', 'menu.loadout.ride_out']], out: [...END, ...BACK], menu: MENU },
 ];
 // The frames of the menu that are looked at, at least, once it stands.
 const FRAMES_SEEN = 10;

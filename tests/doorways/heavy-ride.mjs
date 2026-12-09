@@ -4,6 +4,7 @@
 // LAND at its highest count into the ledger as a measured row, as the row of the page is, judged against 290 MB
 // on the iPad; the sum stays the ceiling and nothing is taken out of it by hand."
 // tests/doorways/heavy-ride.test.ts holds the judging on made counts.
+import { END_ROAD } from './end-road.mjs';
 import { heldOfFiles } from './land-held.mjs';
 
 /** The moments the ruling names, each by the id of its screen: the ride must have stood on every one. */
@@ -26,7 +27,7 @@ export const DOORS = Object.freeze({
   settings: 'run.pause.settings',
   tab: 'menu.settings.group_',
   back: 'back',
-  road: [['pause', 'run.pause.leave'], ['leave_prompt', 'run.pause.leave_end_btn'], ['end_run_confirm', 'run.pause.leave_end_btn']],
+  road: END_ROAD,
 });
 
 /**
