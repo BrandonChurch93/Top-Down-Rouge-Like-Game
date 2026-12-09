@@ -213,6 +213,29 @@ describe('a view of the judged list', () => {
     expect(outgrown.rows[0]!.state).toBe('r.json: OUTGROWN, to be recorded again (another data set)');
   });
 
+  // Found by `npm run view -- --list` on e470df4c (Dec 9, 2026, 3:33 PM MT): the list was handed the rides of
+  // replays/ alone, and the ride of a save stands in judged/, so every road with a ride read NO REPLAY.
+  it('reads the ride of a save where the road names it, as a view\'s named replay is read: the config\'s own roads are set by the list of the stored rides\' folder alone', () => {
+    const cfg = real();
+    const list = judgedRows(cfg, { windows, files: [] });
+    const roads = list.rows.filter((r) => typeof r.ridden === 'string');
+    const asked = Object.values(cfg.units).flatMap((u) => Object.values(u.views ?? {})).filter((v) => typeof (v?.road as { ridden?: unknown } | undefined)?.ridden === 'string');
+    expect(roads.length).toBe(asked.length);
+    for (const row of roads) {
+      expect(row.set, `${row.unit}.${row.view}: ${row.state}`).toBe(true);
+      expect(row.state).toContain(`on the save that ${row.ridden} leaves, ridden on the page itself`);
+    }
+    // The reader may be handed in (a test's, or a tree elsewhere); what it does not find is no committed ride.
+    const view = { window: firstWindow, shows: 'a hall', screen: 'hall', moment: 'rich', road: { route: 'returning', presses: ['a.way'], ridden: 'r.json' } };
+    const read = judgedRows(oneUnit({ still1: view }), { windows, files: [], ride: (path: string) => (path === 'r.json' ? { path, replay: found.replay } : null) });
+    expect(read.set).toBe(1);
+    const none = judgedRows(oneUnit({ still1: view }), { windows, files: [], ride: () => null });
+    expect(none.rows[0]!.state).toBe('NO REPLAY: r.json, the ride of the save, is no committed ride');
+    // And the refusal is asked of the ride that was read.
+    const outgrown = judgedRows(oneUnit({ still1: view }), { windows, files: [], ride: (path: string) => ({ path, replay: found.replay }), refused: (f: { path: string }) => `${f.path} is of another data set` });
+    expect(outgrown.rows[0]!.state).toBe('r.json: OUTGROWN, to be recorded again (r.json is of another data set)');
+  });
+
   it('says of a screen kept at its composed look that it is composed, and why', () => {
     const list = judgedRows(oneUnit({ still1: { window: firstWindow, shows: 'a stall', screen: 'stall', moment: 'full', composed: 'no save of one ride shows it' } }), { windows, files: [] });
     expect(list.set).toBe(1);
