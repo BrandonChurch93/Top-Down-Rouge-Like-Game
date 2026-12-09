@@ -353,6 +353,55 @@ describe('the verdict of a word on a frame the kit names a plate', () => {
 // words are judged so; (c) the judge reads every group ONE way; (d) what the group reading still leaves off stays off in the table, not set aside, no tolerance
 // moved"). The table is tests/ui/words-middle-groups.json; the judge is handed its rows for the look's screen (`together`). Before, by the letter of the rule,
 // the lines under a picture were read in the room the picture leaves, and the lines beside a taller picture against the whole face, the picture not counted.
+describe('the verdict of the lines on a plate of the kit, read as on a frame the kit names a plate (row O2278)', () => {
+  const tall = { ...BOX, height: 120 };
+  const middle = tall.y + tall.height / 2;
+  const onTall = (made: ReturnType<typeof word>) => ({ item: made.item, ink: { ...made.ink, face: [tall.x, tall.y, tall.x + tall.width - 1, tall.y + tall.height - 1] } });
+  const gap = 4;
+  const lines = (at: number): ReturnType<typeof onTall>[] => [onTall(word('ABC', at - gap / 2 - BODY, at - gap / 2)), onTall(word('DEF', at + gap / 2, at + gap / 2 + BODY))];
+
+  it('two lines under a picture on a plate of the kit are judged together in the room the picture leaves, and not against the whole face', () => {
+    const picture = { x: 280, y: tall.y + 4, width: 40, height: 20 };
+    const room = (picture.y + picture.height + tall.y + tall.height) / 2;
+    const inRoom = rowsOf([piece(PLATE, tall), piece(PICTURE, picture), ...lines(room)]).rows.filter((r) => r.judged);
+    expect(inRoom.map((r) => [r.block, r.stacked, r.off, r.down])).toEqual([[true, true, false, 0]]);
+    const onFace = rowsOf([piece(PLATE, tall), piece(PICTURE, picture), ...lines(middle)]).rows.filter((r) => r.judged);
+    expect(onFace.map((r) => [r.block, r.stacked, r.off, r.down])).toEqual([[true, true, true, middle - room]]);
+  }, LIMIT_MS);
+
+  it('two lines on a plate of the kit that holds a plate of the kit too (a bar under them, a button beside them) are not judged together: it is a panel of several things', () => {
+    const under = { x: 200, y: tall.y + tall.height - 24, width: 200, height: 16 };
+    const beside = { x: tall.x + tall.width - 60, y: tall.y + 20, width: 40, height: 30 };
+    for (const plate of [under, beside]) {
+      const { rows, aside } = rowsOf([piece(PLATE, tall), piece(PLATE, plate), ...lines(middle)]);
+      expect(rows.filter((r) => r.judged), JSON.stringify(plate)).toEqual([]);
+      expect(asideOf(aside), JSON.stringify(plate)).toBe(3);
+    }
+    // A picture of the kit on it is no plate: the lines are judged together.
+    expect(rowsOf([piece(PLATE, tall), piece(PICTURE, beside), ...lines(middle)]).rows.filter((r) => r.judged).map((r) => r.block)).toEqual([true]);
+  }, LIMIT_MS);
+
+  it('one line on a plate of the kit over a plate of the kit that stands clear under it is not judged against the whole face: it is a panel; beside the plate on its own rows it is judged', () => {
+    const top = tall.y + 10;
+    const label = onTall(word('ABC', top, top + BODY, 0, 120, 100));
+    const under = { x: 300, y: top + BODY + 20, width: 160, height: 40 };
+    const over = rowsOf([piece(PLATE, tall), piece(PLATE, under), label]);
+    expect(over.rows.filter((r) => r.judged)).toEqual([]);
+    expect(asideOf(over.aside)).toBe(1);
+    const mid = onTall(word('ABC', middle - BODY / 2, middle + BODY / 2, 0, 120, 100));
+    const beside = { x: 300, y: middle - 20, width: 160, height: 40 };
+    expect(rowsOf([piece(PLATE, tall), piece(PLATE, beside), mid]).rows.map((r) => [r.judged, r.off, r.down])).toEqual([[true, false, 0]]);
+  }, LIMIT_MS);
+
+  it('a line of several on a plate of the kit that holds a plate of the kit too is not judged across: it stands in a column of the panel', () => {
+    const first = onTall(word('ABC', middle - 2 - BODY, middle - 2, 0, 340, 140));
+    const second = onTall(word('DEF', middle + 2, middle + 2 + BODY, 0, 340, 140));
+    const left = { x: tall.x + 20, y: tall.y + 20, width: 120, height: 30 };
+    expect(rowsOf([piece(PLATE, tall), piece(PLATE, left), first, second]).rows.filter((r) => r.judgedAcross)).toEqual([]);
+    expect(rowsOf([piece(PLATE, tall), piece(PICTURE, left), first, second]).rows.filter((r) => r.judgedAcross).length).toBe(2);
+  }, LIMIT_MS);
+});
+
 describe('the verdict of the lines and their picture as one group', () => {
   const NAMED = Object.keys(register).find((part) => register[part]!.kind === 'frame' && part.startsWith('plate.'))!;
   const ANOTHER = Object.keys(register).filter((part) => part.startsWith('icon.'))[1]!;
