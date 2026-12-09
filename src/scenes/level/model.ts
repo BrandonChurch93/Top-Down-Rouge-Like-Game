@@ -19,8 +19,8 @@ import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
 import { hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, PART_FORM, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarRim, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
-import { drawnTopOver, figureTopOver, laidBoxOf, laidStrongest, lowUnder, topOver, turnedBoxOf } from './measure';
-import type { LaidBox } from './measure';
+import { drawnTopOver, figureTopOver, laidBoxOf, laidStrongest, lowUnder, paintedBoxOf, topOver, turnedBoxOf } from './measure';
+import type { LaidBox, PaintedBox } from './measure';
 import type { WorldPainter } from '../../contracts/world';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { BARRIER_SINK_TICKS, GoneBarriers, goneTicks, passesRider, sinks } from './gone-barriers';
@@ -61,7 +61,7 @@ import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './ro
 import type { CutPiece } from './wall-clip';
 import { statusRowLook, statusRowStacks } from './status-row';
 import { lookFor } from '../../world/index';
-import { comingTopL } from '../../world/marks/paint';
+import { coming as marksComing, comingTopL } from '../../world/marks/paint';
 import { aimAt } from '../../world/rider/index';
 import { strideTicks } from '../../world/effects/hoof';
 import { MOUNT_BAR_ID, MOUNT_BAR_LOOK, mountBar, mountBarAtStart, mountBarWay } from './mount-bar';
@@ -337,6 +337,38 @@ export interface ComingHoldAsk {
   field: ComingField;
   /** One point of the picture's screen in L (0: a list drawn for no screen), for the marks' painter's read. */
   pointL: number;
+  /**
+   * The HUD's parts that lie over the field, as rectangles of the ground of the picture, `x`, `y` the upper
+   * left corner, y down (the contract's hudOverGround, laid in the picture's view): the cue stands clear of
+   * them (THE PARTS OVER THE FIELD, below). None or absent: the field alone holds the place.
+   */
+  over?: readonly ComingPart[];
+  /** His way as the cue's item says it, in radians, and how far over his place the top of his health mark is (the item's `size2`): asked with `over`, for the measure of the cue's paint; absent, the way level to the right or down by `upright`, and no health mark. */
+  angle?: number;
+  size2?: number;
+}
+/** A part of the HUD over the field, as comingHold is asked with it: the members of the contract's HudRect it reads. */
+export interface ComingPart { x: number; y: number; w: number; h: number }
+
+/** The box of the paint of a coming cue (comingPaint), used again at every ask. */
+const paintBox: PaintedBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
+const paintItem: DrawItem = blankItem();
+/**
+ * The box of the paint of a coming cue with the second place `x2`, `y2`, into `paintBox`: what the marks'
+ * painter's own `coming` lays for such an item, asked of a sink that keeps the reaches and draws nothing
+ * (measure.ts, paintedBoxOf). False where he lays nothing.
+ * PICK (the painter gives one read of the cue's paint, comingTopL, how far up it stands; the lead's order
+ * of Dec 9, 2026, 7:00 AM MT asks the hold clear of rectangles, which wants its whole box, and "no figure
+ * copied"): the scene measures what he lays and reads no number of his. Said to the lead at 8:03 AM MT.
+ * To undo: a read of the painter's own in its place.
+ */
+function comingPaint(ask: ComingHoldAsk, x2: number, y2: number): boolean {
+  const it = paintItem;
+  it.kind = 'ring'; it.look = RING_COMING;
+  it.x = ask.x; it.y = ask.y; it.x2 = x2; it.y2 = y2;
+  it.size = ask.radius; it.size2 = ask.size2 ?? 0;
+  it.angle = ask.angle ?? (ask.upright ? Math.PI / 2 : 0);
+  return paintedBoxOf(marksComing, it, ask.pointL, paintBox) !== null;
 }
 /**
  * THE HOLD OF THE GOLD CUE (kinds.ts, RING_COMING): the second place of the cue of an elite coming on, his
@@ -349,6 +381,18 @@ export interface ComingHoldAsk {
  * (kinds.ts, edgeMarkerInsetsL) and of the hold across his way (his radius; under the top on a level way
  * the marks' painter's comingTopL, his radius at the least). A field narrower than its two holds: its
  * middle. `out` is written and given back (the list hands its own, so that a picture makes no object).
+ * THE PARTS OVER THE FIELD (the lead's order of Dec 9, 2026, 7:00 AM MT, S1, row O2289, on the marks'
+ * painter's measure of a made ride at 1920 by 1080, where the tray of slots hangs 69 px under the strip's
+ * foot at the upper left and lay over a cue held there: "the hold of the cues place stands clear of every
+ * part of the HUD that lies over the field, by the rectangles the contracts hudOverGround hands ... and the
+ * plans 0.30 L under them through the same number hudSafe takes, no figure copied; the result as the apps
+ * own marker of a chest, which stands under the tray (clearOfHud, src/ui/edge-marker.ts)"): where the paint
+ * of the cue as held would lie over a part (`over`), the place is held again with the foot of that part for
+ * the field's top, so it stands under the part as it stands under the strip: by the same inset and the same
+ * hold across his way. As clearOfHud: a pass for every part it could meet, the lowest foot of those it lies
+ * over; a cue that meets no part is not moved, and nothing moves sideways.
+ * PICK (the order says "stands clear", and not what of the cue): its paint, by the box of what the marks'
+ * painter lays (comingPaint). To undo: `over` not handed.
  */
 export function comingHold(ask: ComingHoldAsk, out: { x: number; y: number } = { x: 0, y: 0 }): { x: number; y: number } {
   const border = edgeMarkerInsetsL();
@@ -358,6 +402,21 @@ export function comingHold(ask: ComingHoldAsk, out: { x: number; y: number } = {
   const footIn = Math.max(border.sides, ask.upright ? 0 : inset);
   out.x = heldBetween(ask.x, ask.field.left + sideIn, ask.field.right - sideIn);
   out.y = heldBetween(ask.y, ask.field.top + under, ask.field.bottom - footIn);
+  const parts = ask.over;
+  if (parts === undefined || parts.length === 0) return out;
+  // Each pass goes under every part the paint lies over; a part can be met once, so the passes end.
+  for (let pass = 0; pass <= parts.length; pass++) {
+    if (!comingPaint(ask, out.x, out.y)) break;
+    let foot = -Infinity;
+    for (const p of parts) {
+      if (paintBox.x0 < p.x + p.w && paintBox.x1 > p.x && paintBox.y0 < p.y + p.h && paintBox.y1 > p.y && p.y + p.h > foot) foot = p.y + p.h;
+    }
+    if (foot === -Infinity) break;
+    const y = heldBetween(ask.y, foot + under, ask.field.bottom - footIn);
+    // Not lower by it (his place is under the part already, or the field has no room): it stands.
+    if (!(y > out.y)) break;
+    out.y = y;
+  }
   return out;
 }
 
@@ -742,6 +801,10 @@ export class SceneModel {
   /** What the hold of a coming cue is asked with and what it answers, used again at every cue (comingHold). */
   private readonly holdAsk: ComingHoldAsk = { x: 0, y: 0, upright: false, radius: 0, field: { left: 0, right: 0, top: 0, bottom: 0 }, pointL: 0 };
   private readonly holdAt = { x: 0, y: 0 };
+  /** The HUD's parts over the field in the view of a picture, used again at every cue (list(), the gold cue). */
+  private readonly holdParts: ComingPart[] = [];
+  /** The rectangles holdParts is filled from, made once and written again (a picture makes none of its own). */
+  private readonly holdPartPool: ComingPart[] = [];
   /** The elites whose going cue or coming cue the pictures of the last tick list (cuedBodies). */
   private readonly cued: number[] = [];
   private readonly pool: DrawItem[] = [];
@@ -4705,16 +4768,38 @@ export class SceneModel {
       ask.field.top = top;
       ask.field.bottom = cam.y + halfH;
       ask.pointL = this.pointLOf(cam);
-      const held = comingHold(ask, this.holdAt);
-      it.x2 = held.x;
-      it.y2 = held.y;
       // How far over his place the top of his health mark is, in L, by the painters registered now (asked
       // by the marks' painter; the lead's yes of the same mail): a cue laid over him starts clear of it.
       // 0 on a form with no health mark.
       it.size2 = FORMS_WITH_HEALTH.includes(e.form) ? healthTop(bodyLook(e.body).id, e.form, e.radius) : 0;
+      it.angle = Math.atan2(c.dy, c.dx);
+      // THE PARTS OVER THE FIELD (comingHold; the lead's order of Dec 9, 2026, 7:00 AM MT): the contract's
+      // rectangles (hudOverGround: the tray of slots on the computer), laid in the view of this picture as
+      // `top` is, from the camera's upper left corner. A window with none hands none.
+      const parts = this.holdParts;
+      parts.length = 0;
+      if (state.view.base.hudOver !== undefined) {
+        const v = state.view;
+        const dx = cam.x - halfW - (v.x - v.w / 2);
+        const dy = cam.y - halfH - (v.y - v.h / 2);
+        for (const p of hudOverGround(state)) {
+          let part = this.holdPartPool[parts.length];
+          if (part === undefined) {
+            part = { x: 0, y: 0, w: 0, h: 0 };
+            this.holdPartPool.push(part);
+          }
+          part.x = p.x + dx; part.y = p.y + dy; part.w = p.w; part.h = p.h;
+          parts.push(part);
+        }
+      }
+      ask.over = parts;
+      ask.angle = it.angle;
+      ask.size2 = it.size2;
+      const held = comingHold(ask, this.holdAt);
+      it.x2 = held.x;
+      it.y2 = held.y;
       const side = this.moments.facingOf(e.id, now);
       it.facing = side !== 0 ? side : facingAtFirst(e, rx, x);
-      it.angle = Math.atan2(c.dy, c.dx);
       it.t = clamp01(spent);
     }
 

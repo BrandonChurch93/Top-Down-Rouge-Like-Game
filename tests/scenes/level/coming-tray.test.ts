@@ -20,7 +20,7 @@ import type { Enemy, HudRect, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { ELITE_FORMS, RING_COMING, asWorldItem } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
-import { SceneModel } from '../../../src/scenes/level/model';
+import { SceneModel, comingHold } from '../../../src/scenes/level/model';
 import { hudSafe } from '../../../src/ui/edge-marker';
 import { windowView } from '../../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../src/ui/window-rule';
@@ -196,6 +196,27 @@ describe('the gold cue of an elite coming on stands clear of the HUD\'s parts th
         expect([cue.x2, cue.y2], `${said}, down from the top over ${part.part}`).toEqual([e.pos.x, hudSafe(state.view).top]);
         asked++;
       }
+    });
+    expect(asked).toBeGreaterThan(0);
+  });
+
+  it('the exported hold asked with the contract\'s rectangles, his way and his health mark\'s top gives the place the list lists; asked with no rectangle, the place over the part', () => {
+    let asked = 0;
+    each(COMPUTER, (said, fresh, form, screen) => {
+      const state = fresh();
+      const e = eliteOf(state, form);
+      put(e, state.view.x - state.view.w / 2 - outBy(e), stripFoot(state));
+      const cue = cueOf(state, screen);
+      const v = state.view;
+      const ask = { x: cue.x, y: cue.y, upright: false, radius: e.radius, field: { left: v.x - v.w / 2, right: v.x + v.w / 2, top: stripFoot(state), bottom: v.y + v.h / 2 }, pointL: pointLOf(state, screen) };
+      const want = comingHold({ ...ask, over: hudOverGround(state), angle: cue.angle, size2: cue.size2 });
+      expect([cue.x2, cue.y2], said).toEqual([want.x, want.y]);
+      // RED CONTROL: the rectangles are what moved it.
+      const bare = comingHold(ask);
+      expect(bare.x, said).toBe(want.x);
+      expect(bare.y, said).toBeLessThan(want.y);
+      expect(comingHold({ ...ask, over: [] }), said).toEqual(bare);
+      asked++;
     });
     expect(asked).toBeGreaterThan(0);
   });
