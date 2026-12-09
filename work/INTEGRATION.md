@@ -2451,3 +2451,14 @@ The boss tests ride `tests/sim/boss/helpers.ts` `bossFixture`: the contract's st
 - WHO WRITES IT, A SEAM NAMED: by `tests/sim/contract/writers-named.test.ts` the line "none yet" turns red on the sha in which a file of the rules holds `kind: 'dive'` in its code, until the line names that file.
 - IN A LIST (MEASURED, dk-pair, alone, niced, 10:14:51 to 10:15:12 AM MT, exit 0): 121 files, 947 tests: `tests/sim/contract` whole, the ten files of other folders that read the lists of the words, `tests/tools/picks.test.ts`, `tests/engine-math.test.ts` and `tests/no-clock.test.ts`.
 - NOT HELD: that a Dive's ring carries the word (its maker's, after this); what a scene or a painter shows for it.
+
+### The tick a boss's flinch began, on the picture's seam (`WorldItem.flinchAt`; `tests/sim/contract/world-flinch-at.test.ts`; asked by the bodies builder Dec 9, 2026, 1:16 PM MT, worded by the scene builder at 1:04 PM MT; the lead's ruling of 12:24 PM MT, his order sc42)
+
+- THE PLAN: `game-plan/ENEMIES-bosses.md` l.228, the flinch and its length (`boss_flinch_s`), which never restarts.
+- WHAT IS WRITTEN, in `src/contracts/world.ts` (the lead's file, this ONE word): the field `readonly flinchAt?: number | undefined;` among the body's moments, and the scene builder's sentence word for word behind the sentence of `hitAt`: on a body of the form `boss` (a boss and a lord), the tick of the hit that began its flinch in course; a hit inside the flinch moves `hitAt` and not `flinchAt`; absent where never hit and on every other form; a dead body's item keeps it.
+- My reading, the place of the line: behind `hitAt` in the same run of fields, and behind `sweepAt`, whose own test (`tests/sim/contract/world-sweep-at.test.ts`) holds it as the line right after `hitAt`; that test was red (1 of 4) with the new line between the two (MEASURED, 1:42:00 to 1:42:16 PM MT) and is not moved. The order of an interface's fields says nothing to a reader. To undo: move the line.
+- WHO WRITES IT: the scene (`src/scenes/level/kinds.ts`, DrawItem.flinchAt, the scene builder's `467fea40` on agent/scene-dead; STATED by him). WHO READS IT: the bodies builder's lordMomentOf (`src/world/bodies/lord.ts`; STATED by him). Neither is held here.
+- RED FIRST (MEASURED, dk-pair, 1:43 PM MT Dec 9, without the lines of world.ts): 2 failed, 3 passed of 5, and six lines of tsc on the test (TS2339, TS2353). With them: 5 of 5, filtered tsc no line.
+- IN A LIST (MEASURED, dk-pair, alone, niced, 1:42:42 to 1:42:59 PM MT, exit 0): 112 files, 851 tests: `tests/sim/contract` whole, `tests/tools/picks.test.ts`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`.
+- NO CODE OF THE RULES AND NO HASH MOVES: a type's optional field and a comment.
+- NOT HELD: that the scene writes it as the sentence says; what a painter draws by it.
