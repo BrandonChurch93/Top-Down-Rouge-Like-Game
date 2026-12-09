@@ -38,8 +38,8 @@
 //   l.133, "... L long": a strike that ran its whole time carried its body the card's length, and no strike
 //     carried one further;
 //   and the bed's guards on every such ride.
-// NOT HELD HERE: that the knight who turns is missed and the knight who rides on is cut off (l.125,
-// "misses cleanly": the bed hands its riders no event, and a hit is not read from the state by its attack);
+// NOT HELD HERE: that the knight who turns is missed (l.125, "misses cleanly": held in the sibling
+// flanker-miss-ride.test.ts, by a watch on the rider's takeHits) and that the knight who rides on is cut off;
 // "after approaching the assigned half of the rider's facing line" and "If a wall blocks that half" (l.129);
 // "If the intercept would cross a blocked surface, wait"; the count of active Cut-ins; the moving hurtbox
 // and its width; the tougher tier's lead time; an elite's, a giant's or a lord's Cut-in and its mark; the
