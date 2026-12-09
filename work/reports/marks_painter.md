@@ -24,6 +24,58 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 190: ROW O440'S ONE TEST: A DIGIT OF A STYLE WITH NO PLAIN COLOUR IS PAINTED WHITE, SAID ONCE. ONE TEST, NO LINE OF THE PAINTER. ONE SHA OVER THE TAKEN a2617b11
+
+Written 1:06 PM MT, Dec 9, 2026 (clock read; 9,096 working minutes). Over a2617b11fdedcc8f7f5dcdbb78c9aca4f30d8363 (MARKS 188, taken for the round after), which stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (fetched again at 1:05 PM before the push; unmoved, so there is nothing to merge). The record's blocks MARKS 189 (the Echo Dive's stills; the F4 flail row looked at again) ride in this sha, by the lead's word "none for the record alone".
+
+WHY: the keeper's row O440, rev 205: "ONE THING OF THE CURE IS HELD BY NO TEST, BY HIS OWN WORD: NO TEST PAINTS A DIGIT OF AN UNKNOWN STYLE AND READS ITS FACE. THE ROW STAYS OPEN FOR THAT ONE". The lead's mp25 (4) and mp26: "the older ones of your paper in your own order".
+
+WHAT: one new test in tests/world/marks/field.test.ts (43 lines), in the describe 'with the field's pictures held': `a digit of a style with no plain colour is painted with its white face, said once, and the other style keeps its own`. It hands a fresh copy of src/world/marks/field.ts the data's own table of styles (src/data/ui/styles.json) with ONE thing taken out, the plain colour of the treatment (`light`) of the style of a plain number (`small`); paints 8, then 407 with the crit flag, then a big 8; and asks: the plain digits' tint is 0xffffff (1 and 3 pictures), the big digit keeps the gold of the data, the console is told ONCE and the line names the style. The fresh copies of field.ts and of the pack's module are the test's own and are dropped after; no module another test of the file holds is touched. No line of src/ is changed.
+
+A FAILING TEST FIRST, AS FAR AS IT CAN BE HERE: the cure stands since 04d84865, so the new test is green at once. In its place THREE CONTROLS, each a change of `face` in field.ts made, run and taken out again (git checkout; the file is the tree's): (1) a throw in place of the white face (the fault as it was): red, "CONTROL: the style \"small\" has no plain colour"; (2) the face 0 in place of white: red, "expected [ +0 ] to deeply equal [ 16777215 ]"; (3) said twice: red, "to have a length of 1 but got 2". Each 1 failed, 16 passed. Logs out/work/marks/o440/red-1-throws.log, red-2-black.log, red-3-twice.log.
+
+MEASURED ON THE FINAL TREE (each heavy run niced and alone, on my machine):
+- tests/world/marks/field.test.ts: 17 of 17 passed (16 before).
+- tsc --noEmit: exit 0.
+- THE LIST (the 242 files of out/work/marks/m187/list-files.txt): 242 files passed, 3,899 tests passed (3,898 before, one more), exit 0, 245.92 s.
+- node tools/skips.mjs --check: PASS, 138 rows.
+- NOT RUN: the whole npm test (the rule); npm run build (no line of src/ changed); npm run picks (its check fails on my head by work/PICKS.md l.2674 and l.2675, the lead's file, known to him by mp28).
+
+NOT HELD BY IT: the big style with no colour (the same line of `face`; not painted here); a style whose colour is there but is no six-figure hex (faceOf gives null for it too, READ; not painted here); a real page's console.
+
+FOR THE KEEPER: O440's one test of main-to-be: tests/world/marks/field.test.ts, 'a digit of a style with no plain colour is painted with its white face, said once, and the other style keeps its own'.
+
+STILL OWED BY ME, NOT DONE: O2226 and O2227 in stills of the game (both wait on painted lands by the lead's own words: the pale lands, land 4; nothing to look at today); a way at a slant over the top; a still of the game of a mark aimed up (asks a new hand-set lay on the marks' dev page); land 8, a tougher Dive, an iPad (NOT MEASURED). The lead's ruling on S5 (the flail; cure or leave) is asked. NOT to be worked on: the dim patch under the closed ends (the lead, mp25).
+
+## MARKS 189: THE ECHO DIVE'S TWO RINGS IN STILLS (THE LEAD'S mp22 POINT 6, mp25 (4), mp27). NO SHA
+
+Written 12:50 PM MT, Dec 9, 2026 (clock read; 9,080 working minutes). No sha: my pushed head stays a2617b11fdedcc8f7f5dcdbb78c9aca4f30d8363 (MARKS 188, taken for the round after), on main 988badfcc1f3260a6bc346f61221a67cef699955 (read again at 12:50 PM, unmoved). Nothing of the enemies' builder's held line went under it.
+
+WHERE IT WAS MADE. A local scratch branch `scratch/echo-dive`, the merge 9e3b20277bcd97e86c4d75463e2e22aa564aa1e1 of my a2617b11 with the enemies' builder's 4372cf0b21e483c14bccca98216d49d5edcf5c88 (clean, no conflict). NEVER PUSHED, and DELETED after the stills (12:50 PM); to make it again: `git checkout -b scratch/echo-dive a2617b11 && git merge --no-edit 4372cf0b`, and back before any work of my line. No file of the repo was changed for it.
+
+THE BED: SET BY HAND, THE RULES REAL. Scratch tool `out/work/marks/echo/echo-still.mjs` (git-ignored). It serves the marks' dev page of a pack with its chase (dev/status-chase.ts: the rules' own fixture, LA1 level 1, the game's rider and enemies stepped by the rules' loop; the knight takes no harm, no weapon fires), and changes two files IN THE SERVER'S MEMORY ALONE: the chase's pack becomes ONE elite `enemy_la1_rookery_gargoyle` put 2.275 L to the left of the standing knight, the steering becomes the tool's, and the page tells the hazards it holds. The ring, its word `dive`, its circle, its ticks are the rules' (startDive, src/sim/enemies/flier.ts of 4372cf0b); the picture is the scene's and my painter's as of a2617b11. The knight's ride: 20 ticks into the first tell he rides down out of the first disk and stops 1.967 L away; in the second run 10 ticks into the second tell he rides 1.43 L to the right out of the second disk (in the first run he stands in it).
+
+MEASURED (of the rules' state, both windows the same):
+- Ring 1: id 1, word `dive`, radius 1.15 L at the knight's place; on ticks 25 to 109 of the run: in tell 79 ticks, live 6.
+- Ring 2: id 2, word `dive`, radius 0.9 L, 1.967 L from the first (the knight's new place); on ticks 146 to 222: in tell 71 ticks, live 6.
+- BETWEEN THEM 36 TICKS WITH NO RING. THE TWO RINGS NEVER STAND IN ONE PICTURE. READ in flier.ts: the second startDive comes only at the first recovery's end, after the first ring is spent; the plan says the same (ENEMIES-behaviours.md l.452, "with no old ring carried to the next point"). So "the two rings in a still" is two rows of stills, not one still.
+- A regular's Dive on the same bed (probe alone, no still): one ring with the word, radius 0.9 L, in tell 68 ticks, live 6; a second Dive of its own after the cooldown (tick 336).
+
+SEEN (LOOKED AT at 100 percent and 300 percent, computer 1920x1080 at 106.7 px to one L and upright phone 1179x2556 at 128.6 px to one L; 14 stills each window, each run):
+- Each ring in its tell: the pale pink line inside the dark line, the dim red ground inside, ONE break at the bottom, and the pair of pink ticks with dark edges. On the first tick of ITS OWN tell the pair stands at its own break; it goes clockwise (left at a quarter, upper right at half, lower right at three quarters) and stands home at the break again on the tell's last tick. Ring 2 begins its own turn from its own break; nothing of ring 1 is carried.
+- Each ring live (6 ticks): one broad pink line, no dark line, no break, no pair, a stronger red ground.
+- The second ring is plainly the smaller.
+- The knight, the red bars and the scene's stand-in of the Gargoyle are drawn OVER the ring: at half of ring 2's tell one tick of the pair is half under the elite's red bar and the other is touched by the knight's cloak; when the knight stands below ring 1 he covers its break.
+- NOT MINE in the pictures: the blue disc with the dark rim, its white and orange pointers, the yellow ring with three points, the red bars; the thin dark spike before the knight.
+
+NOT LOOKED AT / NOT MEASURED: land 8; a tougher Dive (radius 1.05 L; the bed is level 1); an iPad; the ring in motion; a real GPU (software drawing, SwiftShader); no figure in pixels was measured of these pictures (the radii are the rules').
+
+FILES (scratch, `out/work/marks/echo/`): the two sheets `MARKS 189 - the Echo Dive's two rings as the game draws them - rules 4372cf0b under painter a2617b11 on a scratch merge never pushed - computer 1920x1080 at 100 and 300 percent.png` and `... - upright phone 1179x2556 at 100 and 300 percent.png`; `stills-b/` (the knight rides out of the second disk; the sheets are of it) and `stills/` (he stands in it), each 28 stills and FACTS.json; `sheet.py`; the logs.
+
+TOLD TO THE LEAD WITH IT: my two older scratch tools of a Dive still (`out/work/marks/a1b/still3.mjs`, `out/work/marks/o2262/still4.mjs`) stood on the lay `block` (dev/block-lay.ts, turned into a Dive in memory), which went with MARKS 188; they no longer run. A Dive still from now on needs the real rules (this tool, on a scratch merge while 4372cf0b is held) or a new lay.
+
+THE F4 FLAIL ROW, LOOKED AT AGAIN ON a2617b11 (12:58 PM MT, clock read; a look, no line changed; mailed low to the lead). The old F4 of the look's sheet, S5 of the small sheet: the Houndmaster's flail's balls meet the inner head's point of the coming cue. The built page of a2617b11 (built on my machine by tools/view.mjs; dist/ removed after), the stored ride judged/la1-8-none-seed-20261206-phone-upright.json, elite 413, upright phone 1179x2556, steps 9966, 9976, 9983, 9990; software drawing. SEEN: on 9966 the cue alone (he outside); on 9976 and 9983 the balls meet the inner head's point, as on 690361d4 (the same step 9983 laid beside it at 300 percent: no difference seen by eye; NOT MEASURED by a count of pixels); on 9990 he is in and the cue stands clear of him. NOT LOOKED AT: any other elite, window or land; the steps between. My record holds no ruling of the lead on S5 (cure or leave; asked 6:40 AM); a cure would need the body's painted reach ahead, a number of the bodies' painter that I do not have. Sheet: `out/work/marks/f4/F4 - the coming cue's inner head and the Houndmaster's flail on a2617b11 beside 690361d4 - stored ride LA1.8 seed 20261206 elite 413 steps 9966 to 9990 - upright phone 1179x2556 at 100 and 300 percent.png`.
+
 ## MARKS 188: THE MARKS' SHADE OF THE FALLING BLOCK GOES (THE LEAD'S PICK: THE GAME TODAY). ONE SHA OF ITS OWN OVER af3ca024
 
 Written 12:36 PM MT, Dec 9, 2026 (clock read; 9,066 working minutes). Over af3ca02495f8956a3c9bc90f941c15cacfc2921c (MARKS 186, taken for the round after), which stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (fetched again before the push; unmoved, so no merge).
