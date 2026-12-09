@@ -250,9 +250,9 @@ describe('the Lance\'s times are never scaled by the data as it stands (weapon_a
 const halfWidth = settingNumber('w_lance_lane_width_L') / 2;
 
 /** A still body of no size at a place round the knight: `ahead` along his way and `beside` to its side, in L. */
-function body(fx: WeaponFixture, ahead: number, beside: number): Enemy {
+function body(fx: WeaponFixture, ahead: number, beside: number, form: Enemy['form'] = 'regular'): Enemy {
   const way = forward(fx);
-  return still(fx, way.x * ahead - way.y * beside, way.y * ahead + way.x * beside);
+  return still(fx, way.x * ahead - way.y * beside, way.y * ahead + way.x * beside, form);
 }
 
 /** An attack of the Lance that is a lane: its length and damage by the row, and the ride that makes it. */
@@ -271,8 +271,8 @@ const COUCHED: Kind = { name: 'the couched thrust', length: (r) => rowSetting('w
 const scaledKinds = (r: CheckRow): Kind[] => (r.form === 'evolved' ? [JAB] : [JAB, COUCHED]);
 
 /** The amounts of the hits a body at that place takes in the kind's attacks. */
-function amounts(fx: WeaponFixture, r: CheckRow, kind: Kind, ahead: number, beside: number): number[] {
-  const foe = body(fx, ahead, beside);
+function amounts(fx: WeaponFixture, r: CheckRow, kind: Kind, ahead: number, beside: number, form: Enemy['form'] = 'regular'): number[] {
+  const foe = body(fx, ahead, beside, form);
   run(fx, fx.ctx.ticks(cooldownOf(r)) * kind.attacks, kind.each);
   return fx.hits.filter((h) => h.enemyId === foe.id).map((h) => h.amount);
 }
@@ -416,4 +416,67 @@ describe('Sunderlance (BALANCE-weapons.md l.209, l.210, l.221): the line, and th
       expect(got).not.toContain(COUCHED.damage(row) * farShare);
     });
   }
+});
+
+// ---------------------------------------------------------------------------------------------------
+// TWO GAPS OF THE PLAN, RULED BY THE LEAD (his mail of Dec 9, 2026, 3:31 AM MT), each held here by its clause.
+// GAP 1, "AREA ON SUNDERLANCE, RULED: AS BUILT STANDS: Area scales the WIDTH of Sunderlance's line and the
+// RADIUS of its burst; it never scales the 12.0 L." His reading (BALANCE-weapons.md l.204, l.210, l.219,
+// l.221): "the words not Sunderlance's 12.0 L line except the figure they name, the line's length, which ends
+// where the line leaves the view (l.210); the width is the one width of the jab lane and the couched lane
+// (l.204), which Area scales, and a lance does not lose by evolving what its ranks had; the burst is an area of
+// the weapon and the plan names no exception for it. A PICK OF THE LEAD'S on a gap of the plan; to undo, one
+// line each." (The 12.0 L under Area is held above: Sunderlance's line on the view's diagonal.)
+// GAP 2, "THE BURST CARRIES NO SMITE: YOUR PICK STANDS." His reading: "l.216 and l.221 name Smite on couched
+// hits from rank 3; l.219 gives the burst its own damage, half the couched; no Smite is named for it."
+describe('Sunderlance, the lead\'s rulings of Dec 9, 2026, 3:31 AM MT on two gaps of the plan', () => {
+  const r = rows.find((x) => x.form === 'evolved')!;
+  const line = COUCHED.length(r);
+  const near = proseNumber('w_lance_far_past_L_evolved');
+  const radius = rowSetting('w_lance_burst_radius_L', r);
+  const burst = COUCHED.damage(r) * rowSetting('w_lance_burst_share', r);
+
+  /** How far from the knight Sunderlance's line ends on this bed, ridden the way a run starts: its length, or the view's edge where that is nearer (l.210). */
+  function lineEnd(fx: WeaponFixture): number {
+    const v = fx.state.view;
+    const p = fx.state.rider.pos;
+    const way = forward(fx);
+    const along = (d: number, mid: number, size: number, from: number) => (d > 0 ? (mid + size / 2 - from) / d : d < 0 ? (mid - size / 2 - from) / d : Infinity);
+    return Math.min(line, along(way.x, v.x, v.w, p.x), along(way.y, v.y, v.h, p.y));
+  }
+
+  for (const side of SIDES) {
+    it(`GAP 1, the width of the line, ${side.name}: with the most Area a body a hair inside the scaled half width takes the couched damage, a hair outside it none, and with no Area the first none`, () => {
+      const half = halfWidth * areaOf(r);
+      // Nearer than the far share's line, so a hit of the lane is the whole couched damage.
+      const ahead = near / 2;
+      expect(taken(wide(r), r, COUCHED, ahead, side.sign * half * (1 - HAIR))).toBeGreaterThan(0);
+      expect(taken(wide(r), r, COUCHED, ahead, side.sign * half * (1 + HAIR))).toBe(0);
+      expect(taken(plain(r), r, COUCHED, ahead, side.sign * half * (1 - HAIR))).toBe(0);
+    });
+
+    it(`GAP 1, the radius of the burst, ${side.name}: with the most Area a body beside the line's end a hair inside the scaled radius takes the burst, a hair outside it none, and with no Area the first none`, () => {
+      const mult = areaOf(r);
+      const reach = radius * mult;
+      // Beside the end and clear of the lane, so the one hit it can take is the burst's.
+      expect(reach * (1 - HAIR)).toBeGreaterThan(halfWidth * mult);
+      expect(reach * (1 - HAIR)).toBeGreaterThan(radius);
+      expect(amounts(wide(r), r, COUCHED, lineEnd(wide(r)), side.sign * reach * (1 - HAIR))).toEqual([burst]);
+      expect(amounts(wide(r), r, COUCHED, lineEnd(wide(r)), side.sign * reach * (1 + HAIR))).toEqual([]);
+      expect(amounts(plain(r), r, COUCHED, lineEnd(plain(r)), side.sign * reach * (1 - HAIR))).toEqual([]);
+    });
+  }
+
+  it('GAP 2: a big body in the lane takes Smite on the couched hit; a big body in the burst alone takes the burst\'s share of the couched damage and no Smite', () => {
+    const smite = settingNumber('status_smite_bonus');
+    expect(smite).toBeGreaterThan(0);
+    expect(Boolean(rowSetting('w_lance_couch_smite', r))).toBe(true);
+    // In the lane, nearer than the far share's line: the couched hit with Smite (the bed's premise).
+    const inLane = amounts(plain(r), r, COUCHED, near / 2, 0, 'elite');
+    expect(inLane.at(-1)).toBeCloseTo(COUCHED.damage(r) * (1 + smite));
+    // Beside the line's end, clear of the lane and inside the burst.
+    const beside = radius * (1 - HAIR);
+    expect(beside).toBeGreaterThan(halfWidth);
+    expect(amounts(plain(r), r, COUCHED, lineEnd(plain(r)), beside, 'elite')).toEqual([burst]);
+  });
 });
