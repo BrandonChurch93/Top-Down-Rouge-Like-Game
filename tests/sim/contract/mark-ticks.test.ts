@@ -28,6 +28,8 @@ const BODY = settingNumber('rider_body_radius_L');
 const WORD = 'ticks';
 const BEFORE = 'dive';
 const RING = 'ring';
+/** The name of the stand-in attack, the same under either word, so that two states differ by the mark's word alone. */
+const ATTACK = 'a stand-in band';
 const DANGER: readonly string[] = DANGER_MARK_KINDS;
 const NEUTRAL: readonly string[] = NEUTRAL_MARK_KINDS;
 const WORDS: readonly string[] = HAZARD_MARK_KINDS;
@@ -49,7 +51,7 @@ function lay(state: State, word: string, shape: AnyShape, effect?: HazardEffect)
   const f = makeFixture();
   const tick = state.clock.tick;
   const h = addHazard(state, {
-    ownerId: -ONCE, owner: 'boss', attack: word, class: 'Hit', phase: 'tell', shape, liveAt: tick + f.ctx.ticks(BODY), endAt: tick + f.ctx.ticks(BODY),
+    ownerId: -ONCE, owner: 'boss', attack: ATTACK, class: 'Hit', phase: 'tell', shape, liveAt: tick + f.ctx.ticks(BODY), endAt: tick + f.ctx.ticks(BODY),
     once: true, own: {},
   });
   h.mark = { kind: word as HazardMarkKind, shape, from: tick };

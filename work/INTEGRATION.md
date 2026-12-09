@@ -2538,3 +2538,29 @@ The boss tests ride `tests/sim/boss/helpers.ts` `bossFixture`: the contract's st
 - THE RIDE IS NARROW, said to the lead: it ends 290 calls short of the bed's cap of 72,000 and at a low of 12.75 health; the Dec 6 columns are of other heads (many rounds lie between), so the two columns are not a measure of the three cures alone. My reading stands as in the round T60 (above): the ride is a guard of the bed, not a measure of balance.
 - GREEN (MEASURED in dk-pair, niced): `tests/sim/integration/run-clear.test.ts` and `tests/sim/integration/bed-gather.test.ts` with the two guards of the quick list: 4 files, 39 passed, 4 skipped, exit 0 (3:23:03 to 3:26:25 PM MT); the ride ended by a Clear at tick 71550, 71,710 calls. RED BEFORE the seed's line: the 3 tests named above, in the whole list.
 - NOT HELD: why a seed clears or not; any figure of balance.
+
+## `WeaponShape.what` and the word `ticks` (`agent/door-cover`; Dec 9, 2026, 4:13 PM MT; the lead's orders ct31, ct32 and ct33)
+
+Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks` ahead of the contract's word). One sha for both words, as the lead allowed (ct33: "in the same sha as WeaponShape.what if it adds minutes and no more").
+
+### `WeaponShape.what`
+
+- THE PLAN: `game-plan/BALANCE-weapons.md` l.1115, "Each cooldown sends an ice ring, then a fire ring". The order (ct31): "an optional string said by the weapon (the Maelstrom says ice and fire), absent on every other shape, read by no rule, carried by the scene as it is to the item".
+- THE CUT: `types.ts`, `what?: string` on `WeaponShape` behind `sinceTurn`, with its sentence (the file keeps 2,398 lines; l.659 holds what it held). `shapes.ts`, `shapeWhatStrays(shapes)`. `tests/sim/integration/bed.ts` asks it of every state of every ride. `src/contracts/world.ts`, ONE clause in the sentence of the item's `what` (lent, ct32). `kit/REQUESTS.md`, row R208 with the painter's line word for word (lent, ct31).
+- THE TEST: `tests/sim/contract/shape-what.test.ts`, 11 tests. Red first (the commit before the cut): 9 failed of 11 on `a099957e`.
+- My pick: no list of words in the contract; the words are the weapon's. The guard asks only that a held key is a string of one letter or more. To undo: a list beside `BARRIER_WHATS`, and the guard asks it.
+- THE LEAD'S GUARD (ct32), read before the clause was written (STATED, by `rg` over `src/`): no painter of `src/world/` outside `dev/` reads the item's `what`. The scene writes it at `src/scenes/level/model.ts` l.2823 and l.3437 (reset at l.3079); `src/scenes/level/gone-barriers.ts` reads `Barrier.what`, the rules' own. None takes the key's presence alone for the mark of a barrier.
+- THE STORED RIDES AND THE MAELSTROM'S SHAPES (MEASURED by a probe on `074740b1`, 3:12:32 to 3:29:59 PM MT, niced; the probe is not kept): of the 21 stored rides (`replays/` 6, `judged/` 15) 0 hold a step with a shape of `frostfire_maelstrom`, in 0 of them is the weapon carried on any step, and every checkpoint of each replayed equal. So no stored ride moves by this key, nor by the weapon's two words when they are said.
+- GREEN (MEASURED): `tests/sim/contract`, `tests/sim/loop`, the two guards of the quick list, `tests/tools/picks.test.ts`, `tests/world/marks/footprints.test.ts`, `tests/world/marks/shock-ticks.test.ts`, `tests/sim/integration/bed-gather.test.ts` and `run-clear.test.ts`: 130 files, 1,051 passed, 4 skipped, exit 0 (dk-pair, niced, 4:06:59 to 4:10:24 PM MT, a replay of the stored rides beside it in the other clone); the filtered tsc: no error. The two new files again after the one change of `mark-ticks.test.ts` named below: 17 of 17.
+- RED BY THROWAWAYS: the two tests green before the cut. The keys `what` and `kind` left out of the hash (`hash.ts`): the hash test red, 1 failed of 17. `what?: number` in `types.ts`: tsc red in `shape-what.test.ts` (l.66, l.67, l.68 and three lines more), the test of the key's type.
+- NOT HELD: that the weapon says the two words (the weapons' builder's), that the scene carries them (the scene's builder's), any look.
+
+### The word `ticks`
+
+- THE PLAN: `game-plan/ENEMIES-behaviours.md` l.52, "Boss or lord Shockwave ring", "**A/B**: tick or radial fill, FX6-8/9, as the fight card specifies". `game-plan/ENEMIES-bosses.md` l.280, the Quake Stomp's Tell: "Short ticks run outward along the band."
+- THE CUT: `types.ts`, `'ticks'` in `DANGER_MARK_KINDS` right behind `'dive'`, its sentence, and the line of who writes it (none yet).
+- THE TEST: `tests/sim/contract/mark-ticks.test.ts`, 6 tests. Red first: 3 failed of 6 on `a099957e`.
+- My pick: right behind `dive`; a family of its own with no front, as `dive` is. To undo: take the word out, and its maker's line with it.
+- RED BY THROWAWAYS (the three tests green before the cut): a row of `ticks` in `FRONTS` (`marks.ts`): 2 failed of 17, the family's test and the band's. The word hashed as `ring` (`hash.ts`): 1 failed of 17, the hash's test. That test first stayed green under a hash with no `kind`: its two states differed by the attack's name too. Mended in the test (one name, `ATTACK`, under either word), then red as said.
+- The painter's key came first: with the word in the list and no key in `tests/world/marks/footprints.test.ts` (its `KINDS` types every word) tsc is red there; the marks' painter laid the key in `78f019ec`.
+- NOT HELD: a hazard that says the word (the boss' builder writes it on the Ogre's Quake Stomp, and the line of who writes it with it); the paint (the marks' painter's `0b9bcb70`).
