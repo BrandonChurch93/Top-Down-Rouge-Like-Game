@@ -1,5 +1,12 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 10:28 AM MT, Dec 9: note, OWED rev 213 under way, its scope widened to six mails
+
+- REV 213, NOT DONE, nothing committed: its scope is six mails now, the four of the note below and two more: the boss' builder's of 10:14 AM MT and the lead's of 10:17 AM MT (his things 342 to 346). Each is kept as a file. Widened and not split, MY PICK: the lead's mail of 10:17 AM MT sets right a thing of his mail of 10:08 AM MT (row O2095), and a rev that laid the first without the second would lay a fault known to be one.
+- MEASURED: the heads of origin read anew by `git ls-remote`, no fetch, at 10:18 AM MT; the store of the rev builds and its own asserts pass: 1189 rows open of 2324; 14 new, 10 moved, 3 closed. The page is not written yet, so these are counts of the store and not of the page.
+- MEASURED, RUN by me at 10:18 AM MT, niced, in this tree at a6752ac6, whose `tests/sim/boss`, `src/sim` and `src/data` do not differ from main 988badfc (by `git diff`): four files of `tests/sim/boss` (`giant.test.ts`, `giant-heavy.test.ts`, `giant-flanker.test.ts`, `giant-charger.test.ts`): 4 files, 75 passed, 0 failed, 0 skipped. They are the tests the boss' builder names for row O1825. The whole `npm test`, `tsc` and the build: NOT RUN.
+- Free disk, MEASURED by `df` at 10:28 AM MT: 1,236 MB. No new tree.
+
 ## 10:09 AM MT, Dec 9: note, OWED rev 213 under way; rev 212 is taken
 
 - STATED by the lead's mail of 10:08 AM MT (his things 329 to 341): rev 212 15b9b39b is taken for the round after T61 in the place of rev 211; my pick of the owner of row O2307 is yes.
