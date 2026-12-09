@@ -2,6 +2,42 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 9, 2026, 11:39 AM MT: THE SHEET OF O2136: WHAT LIES UNDER OR OVER THE ROW OF STATUS MARKS UNDER A BOSS'S BAR, IN THE FOUR WINDOWS, FROM MAIN 988badfc (no code of the game moves; this sha adds this entry only)
+
+WHAT WAS OWED FROM THE ENTRY BELOW
+- THE WHOLE RUN OF 230a272bf (the entry below was committed before it): MEASURED alone, niced, 10:52:59 to 11:23:08 AM: plan-values 0, tsc 0, build 0, skips PASS (138 rows); my own 8 files, 153 passed; tests/ui + tests/app 403 files: 402 passed, 0 failed, 1 skipped (5,087 tests passed, 5 expected fail, 6 skipped, 1 todo); tests/tools 35 files, 692 passed; 1,454 MB free after.
+- The lead took 230a272bf in the place of 555e4ecb8 (his mail of 11:27 AM); his NO to the whole table on main's page; his YES to this sheet and then the three pieces of O2130 in their order, each with a failing test first.
+- The lead's mail of 11:14 AM: the Main Menu's button with two lines (11 down on the iPad, 14 across on the sideways phone) is the third piece of O2130, cured there in its place; no new row.
+
+THE SHEETS (four, one a window, not committed; mailed to the lead)
+- Names: o2136_row-of-status-marks_under-and-over_<window>_main-988badfc.png for wide, ipad, phoneUpright, phoneSideways. Each is 6.7 to 8.3 MB.
+- Made from the page built by vite from the src of main 988badfcc (a builder's own build, not the play copy). Nothing is drawn over a picture of the game.
+- Seven lines a sheet: a plain bar (LA1.3, fight 1), a dread bar (LA1.7, fight 1), a dread bar whose name takes two lines on the upright phone (LA3.5, fight 3), a Lord's bar with its pill (LA1.10, fight 3), a runner's bar with its line (LA1.6, fight 1), the twins' two bars (LA6.7, fight 1), a plain bar with a foe (LA1.1, fight 1). Each line: the top of the window at TRUE SIZE with the three marks, then the row's place enlarged 3 times with no mark, with three marks, (the last line) with a foe under the row, and with the boss's edge marker.
+- The script proves before it writes that the stills set side by side differ pair by pair on the place shown: MEASURED 24 pairs a window, all four windows. Its first run refused three windows (the marker's still was the same as the marks' still for bosses the rules set back to their place each step); the tool now draws the marker's state with no step between, and says so in the label.
+- I looked at all four sheets whole and at the upright phone's three top-wall lines in crops before mailing.
+
+BY HAND (said in every label of the sheet)
+- The fight is called early by the tool; three marks (bleed, burn, chill) are set by hand on the boss.
+- The strip of the kind of bar is told to the camera by hand in two lines (LA3.5 fight 3, LA1.10 fight 3: the game's own number of that kind; the app tells it before a fight of a real ride).
+- The foe is moved by hand under the row, then one step. The boss is moved by hand out of view straight over the row and the page draws that with no step.
+- NOT by hand: the knight is steered straight up by a real input; where the level's own top wall held him the label says so (LA1.3, LA3.5, LA1.6); in the other four lines no top wall was met in 3,000 steps.
+
+MEASURED ON THE STILLS (px from the window's top; the row's box by the difference of the stills with and without marks)
+- Wide: row 16 px tall at x 648 to 692; it starts 1.5 to 2 px under the foot of the strip and ends 17.5 to 18 under it in every kind (plain 209 to 225, strip 207.5; dread 256 to 272; Lord 269 to 285; runner 262 to 278; twins 267 to 283).
+- iPad: row 32 px tall at x 624 to 710; ends 35 under the strip in every kind (plain 319 to 351, strip 316; dread 378 to 410; Lord 416 to 448; runner 407 to 439; twins 415 to 447).
+- Sideways phone: row 48 px tall at x 834 to 964; ends 52.5 under the strip in every kind (plain 288 to 336, strip 283.5; dread 348 to 396; Lord 375 to 423; runner 366 to 414; twins 378 to 426).
+- Upright phone: row 48 px tall at x 534 to 664. Plain and a one-line dread: the row STAYS 5.5 px INSIDE the strip (521 to 569, strip 574.5; 581 to 629, strip 634.5). Dread with a name of two lines 639 to 687 (52.5 under 634.5); Lord 614 to 662 (53 under 609); runner 605 to 653 (53 under 600); twins 617 to 665 (53 under 612).
+- THE EDGE MARKER never covers the row in these stills: its top stands 1 to 2 px under the row's foot on the wide window, 23 to 26 on the iPad, 27 on the upright phone, 22 on the sideways phone.
+- A FOE under the row: the marks are drawn OVER the foe in the four windows (the last line of each sheet).
+- THE KNIGHT at a real top wall: on the wide window, the iPad and the sideways phone he stands beside the row (his x 958, 1021, 1275; the row ends at x 692, 710, 964), so nothing of him meets it.
+- THE KNIGHT at a real top wall on the UPRIGHT PHONE stands straight under the row (his x 590). Plain bar (LA1.3): clear, his body at 754, the row's foot at 569. Runner's bar (LA1.6, fight 1): his body at 779, the row's foot at 653: the foot of the marks lies over the tip of his plume. Dread with two lines (LA3.5): body at 814, row's foot at 687: the same (this one is O2148's find). STATED from the pictures: about 6 px of the plume under the marks' foot in both.
+- BY HAND ONLY, on the upright phone: with the boss straight overhead out of view and the knight at the top wall, the edge marker covers the knight's head and trunk (the three top-wall lines). UNKNOWN whether play reaches it: a boss would have to stand past the wall the knight leans on.
+
+UNKNOWN
+- A Lord's and the twins' fight with the knight at a real top wall (no top wall was met in those levels in 3,000 steps of the road taken); a foe under the row by play, not by hand; Text 125 and 150 (the sheet is at Text 100).
+
+TOOLS (scratch, /tmp/b/o2136, in no sha): kinds6.mjs (the stills), sheet.py (the proof and the sheet), cases.json, strip.json (from a probe test deleted after use), go.sh. Stills run MEASURED 11:32:30 to 11:37:26 AM, four windows, every exit 0. About 1,720 MB free after.
+
 ## Dec 9, 2026, 10:52 AM MT: THE CHECK OF THE WORDS SAYS OF EACH OFF ROW WHERE IT IS MET: AS THE ROAD SHOWS IT, OR IN THE FIXED LOOK ONLY (row O2314; the lead's order of 10:17 AM; branch `agent/screens-3-rows`, over 555e4ecb8, main 988badfcc)
 
 WHAT WAS OWED FROM THE ENTRY BELOW
