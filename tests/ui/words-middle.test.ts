@@ -287,6 +287,21 @@ describe('the verdict of a word on a frame the kit names a plate', () => {
     expect(rows.filter((r) => !r.judged).length).toBe(2);
   }, LIMIT_MS);
 
+  it('two lines on such a frame that holds a plate of the kit too (a bar under them, a button beside them) are not judged together: it is a panel of several things', () => {
+    const gap = 4;
+    const first = onTall(word('ABC', middle - gap / 2 - BODY, middle - gap / 2));
+    const second = onTall(word('DEF', middle + gap / 2, middle + gap / 2 + BODY));
+    const under = { x: 200, y: tall.y + tall.height - 24, width: 200, height: 16 };
+    const beside = { x: tall.x + tall.width - 60, y: tall.y + 20, width: 40, height: 30 };
+    for (const plate of [under, beside]) {
+      const { rows, aside } = rowsOf([piece(NAMED, tall), piece(PLATE, plate), first, second]);
+      expect(rows.filter((r) => r.judged), JSON.stringify(plate)).toEqual([]);
+      expect(asideOf(aside), JSON.stringify(plate)).toBe(3);
+    }
+    // A picture of the kit on it is no plate: the lines are judged together.
+    expect(rowsOf([piece(NAMED, tall), piece(PICTURE, beside), first, second]).rows.filter((r) => r.judged).map((r) => r.block)).toEqual([true]);
+  }, LIMIT_MS);
+
   it('a word alone on a frame the kit names no plate, many times as high as its ink, is set aside as before', () => {
     const { rows, aside } = rowsOf([piece(OTHER, tall), onTall(word('ABC', middle - BODY / 2, middle + BODY / 2))]);
     expect(rows.filter((r) => r.judged)).toEqual([]);
