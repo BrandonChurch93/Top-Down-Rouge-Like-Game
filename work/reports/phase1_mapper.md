@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 2:49 AM MT, Dec 9: OWED rev 203 handed in; two owners' rows mailed
+
+- HAND-IN (mailed to the lead at 2:49 AM MT, Dec 9, by my clock read before it): rev 203 is bc6a7a1113f657f29a382e2ac536eeaca0a957ff on `agent/phase2-map`, pushed 2:48 AM MT: one commit over rev 202 cb4a64ee, `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` does not move; no ride is stored by me.
+- HOLDS (STATED, each mail kept as a file and quoted on its rows): seven mails: the lead's things 146, 147 and 148, of 1:54 AM, 2:02 AM and 2:16 AM MT; the field's builder's of 2:07 AM MT; the second screens' helper's of 2:15 AM MT; the scene's builder's of 2:19 AM MT; the contract's builder's of 2:26 AM MT.
+- NOT LAID IN IT, MY PICK, so that the rev was not held back; the page says so of the first two: the lead's mail of 2:35 AM MT, his things 149 to 155; the second screens' helper's mail of 2:35 AM MT (a new row of his on Buy Confirm); the scene's builder's mail of 2:44 AM MT (his one list at 0813d6d0, which came after the page was written). Each is kept as a file and goes into rev 204. Where rev 203 says a sha is handed in and not taken, or a pick not ruled, it speaks of its seven mails and of none after.
+- COUNTS (MEASURED on the page): 1109 open rows of 2221 ids; 4 closed (O201, O1194, O2075, O2205); 7 new (O2215 to O2221); 5 moved. By wait: nothing 382, the lead 367, another owner 179, Brandon 77, not owed 73, UNKNOWN 29, the data 2, CONTRACT 3 0, CONTRACT 4 0.
+- MOVED: to the lead O2129, O2144, O2193; to Brandon O2209, O2214.
+- THE FIRST TEN MINUTES: 19 rows marked by a stated line (O2207 from my reading to stated, by the lead's thing 148), 26 by my reading, 3 unknown.
+- THE CUT OF ROW O2010 (MEASURED by the script of the cut on the rev's store): 250 open rows name tests that all stand on main, 19 of them in their wait; 231 are not read as a cut (O62 among them, though read in this rev).
+- MEASURED on bc6a7a11, alone on the machine, niced: `npm run parts -- --check` exit 0; `tests/tools/parts` 7 files, 54 passed, 0 failed, 0 skipped. MEASURED on cb4a64ee, the files equal to main's, alone, niced: the three test files of rows O62 and O201 at 2:12 AM MT, 3 files, 23 passed, 0 failed; the three of row O1194 at 2:20 AM MT, 3 files, 5 passed, 0 failed, 0 skipped. NOT RUN: the whole `npm test`, `tsc`, the build. Free disk 1,354 MB at 2:49 AM MT.
+- PICKS (each marked MY PICK on its row in `work/OWED.md`): O1194 closed (its three built lines held by named tests of main, read and run; its fourth line withdrawn by `kit/REQUESTS.md` l.114 on main, MEASURED by `git show`); O201 closed on the same read and run; O62 stays open, narrowed to two things held by no named test I found (a stand-in by code for every weapon and fusion; for every mutation stage); rows of their own O2215 to O2221; O2129 and O2144 under the lead on their owner's hand-in.
+- MAILED (low, once each): the scene's builder (O62 narrowed; O201 and O1194 closed), the field's builder (O2193 under the lead; O2219 and O2221 new, waiting on nothing). NOT MAILED: the marks' painter on O2217, since the lead's mail of 2:35 AM MT says his answer is taken; the contract's builder on O2220, since the same mail rules his pick.
+- COULD NOT PLACE (none in my clone, no fetch, each a failed check): 79f7ed32 of `agent/screens-2-chest-show` and b4240565 of `agent/rider-field-first-ten-sweep`; the third screens' helper's wide table and the marks' painter's two windows, on any tree.
+- NOT DONE, for rev 204: the three mails named above; the 231 rows of O2010; `kit/PROGRESS.md`; the 18 rows of the sweep.
+
 ## 2:27 AM MT, Dec 9: rev 202 taken; rev 203 in the making (a note for the half-hour push, no hand-in)
 
 - TAKEN (STATED, the lead's mail of 2:16 AM MT, Dec 9, his thing 148): rev 202 cb4a64ee in the place of rev 201; its picks, yes each.
