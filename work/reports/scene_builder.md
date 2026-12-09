@@ -4,6 +4,82 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE LIST OF STAND-INS ASKS THE BODIES OF THE LEVEL IN HAND (the lead's ruling of Dec 9, 3:57 AM MT, point (1), and his YES of 4:37 AM MT; written Dec 9, 4:58 AM MT by my clock)
+
+The head of the code is e8983df547ec57d3b5512c92bc007349396c8f95: the red test ac93fc8cec1 and the cure
+e8983df547e, over my 7aad03e74d941fd553e4b2607968c68698c86f46 (taken 4:37 AM), with main
+988badfcc1f3260a6bc346f61221a67cef699955 under all (no new merge was needed: main had not moved; no rebase,
+no force). src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (MEASURED:
+`git diff` from main on MANIFEST.json and judged/ is empty).
+
+THE LEAD'S WORDS, CHANGED BY HIM (src/scenes/level/table.ts): an id leaves when every look of its kind
+that the LEVEL in hand can show has a painter.
+
+WHAT IS BUILT.
+- ONE SOURCE. `levelBodyLooks(level)` in src/scenes/level/level-looks.ts: the bodies the loader loads for
+  the level (`needsOf(level)`, src/world/sheets/levels.ts: its own) joined to those the caller says the
+  level can show (`levelLooks(level)`, the same list the door hands the loader). The list of stand-ins and
+  the loader read the same two lists; nothing is typed a second time.
+- BY BODY, NOT BY PAIR (the lead's YES, 4:37 AM): each body of that list is asked in the forms of its kind
+  (FORMS_OF_KIND, to be narrowed in (2)). The reason STATED: the stored rides field helper pairs neither
+  list names (boar_raider, gargoyle_hound, ogre_knight, rookery_gargoyle, battering_rammer as `helper`),
+  all of bodies the list names (MEASURED over the rides of LA1.1, 1.5, 1.8, 1.10).
+- A LAND'S CODE ALONE asks the land whole, as before (the lead's yes). No word at all asks every land.
+- THE SCENE hands the rules' own name of the level (`SceneModel.levelInHand()`, the state's level id) to
+  the list (src/scenes/level/view.ts `standIns()`).
+- PICK: where `levelLooks` cannot read a level, the loader's own list alone stands. UNDO: let it throw.
+- PICK: the list is kept by level once read (the data does not change within a run). UNDO: drop the map
+  `loaded` in level-looks.ts.
+
+THE FAILING TEST FIRST. ac93fc8cec1: tests/scenes/level/level-list.test.ts (new, 7 cases, data alone) and
+tests/scenes/level/forms-held.test.ts (the stored rides held to the list of their OWN level, and a control
+that places a body of the land the level's list lacks and must be caught). MEASURED on the red sha: 13 of
+the 18 cases of the two files fail, 5 pass. On the cure all pass. The test that the narrowing hides no body
+a player meets: every body a stored ride fields stands in its level's list (6 rides of replays/, and one
+ride played under node of the first level of each land), and every body the director says a level can bear
+(`levelBodies`, src/sim/director/index.ts) stands in it in the form it is born in, for every level of the
+eight lands. NOT HELD by the director's list (READ): the bosses, giants and lords, their helpers, what the
+cards bear and a land rule's own bodies; for those the rides alone stand.
+
+MEASURED ON e8983df5.
+- tests/scenes/level, tests/world/marks, tests/app/guide-arrows-scene.test.ts: 343 files, 4,142 passed,
+  3 skipped, 0 failed (before: 342 files, 4,134 passed, 3 skipped). `tsc --noEmit`: 0. Besides, 26 files
+  of tests/capture/game-interface, tests/app/land-gate, tests/app/world-looks, tests/tools/review and
+  tests/world/sheets: 353 passed, 1 skipped. `npm run build`: 0.
+- THE LIST, under node (the packs' lists alone, no picture): the land's list holds 22 bodies, 69 pairs of
+  body and form. The level's list holds 5, 8, 11, 13, 14 bodies at LA1.1 to LA1.5 and 15 at LA1.6 to
+  LA1.10. Cases of `level.enemy` asked: 69 before; 14, 25, 38, 47, 53, then 58 after.
+- OPEN CASES PER ID (no painter as the page's register would stand), before -> after:
+
+  | level | level.enemy | level.enemy.form | level.elite.going | level.weapon.trace |
+  |---|---|---|---|---|
+  | LA1.1 | 58 -> 3 | 33 -> 0 | 9 -> 0 | 15 -> 15 |
+  | LA1.2 | 50 -> 6 | 27 -> 1 | 7 -> 1 | 15 -> 15 |
+  | LA1.3 | 43 -> 12 | 22 -> 3 | 7 -> 3 | 15 -> 15 |
+  | LA1.4 | 37 -> 15 | 18 -> 5 | 7 -> 5 | 15 -> 15 |
+  | LA1.5 | 34 -> 18 | 16 -> 6 | 7 -> 6 | 15 -> 15 |
+  | LA1.6, 1.8, 1.9, 1.10 | 30 -> 19 | 14 -> 7 | 7 -> 7 | 15 -> 15 |
+  | LA1.7 | 31 -> 20 | 14 -> 7 | 7 -> 7 | 15 -> 15 |
+
+  `level.enemy.flash` has the open cases of `level.enemy` and four cases more of its own, all painted.
+- THE BUILT PAGE (dist of this sha, a stored ride loaded as played, step 5500, no graphics card): at
+  LA1.1 (computer) the page lists 3 ids: `level.enemy`, `level.enemy.flash`, `level.weapon.trace`;
+  `level.enemy.form` and `level.elite.going` have LEFT. At LA1.5 (computer) and LA1.10 (tablet) it lists
+  the five still. Page faults: 0.
+
+WHAT IS STILL OPEN AT LA1.1 (the three cases of `level.enemy`): boar_raider/child, gargoyle_hound/child,
+siege_breaker_ogre/part. They are forms, not bodies: they wait on (2), not on a picture, unless the trace
+of (2) says a rule can field them.
+
+A RESIDUE, MEASURED, FOR (2) OR THE LEAD'S WORD. A form the level cannot show is still asked where its
+body is listed: pack rows of the list's bodies that lie in groups the level does not load are 0, 2, 2, 3,
+3, 1, 1, 1, 1, 1 at LA1.1 to LA1.10 (for one, gargoyle_hound/elite at LA1.2, which leaves one case open
+there under `level.enemy.form` and `level.elite.going`). No group is loaded idle and no body stands bare
+at any level (the test holds it).
+
+NOT RUN: the whole `npm test`; the other windows on the built page; a device; a graphics card. NOT BUILT:
+(A) the cue on the plan's border (ruled 4:55 AM; after the trace of (B)); (2); R192.
+
 ## THE COMING CUE AT THE TWO UPPER CORNERS: HELD UNDER THE STRIP'S EDGE BY THE MARKS' PAINTER'S READ (the lead's ruling of Dec 9, 3:31 AM MT; written Dec 9, 4:24 AM MT by my clock)
 
 The head of the code is f0066f45a0ed036a88408002a46cdd0ae56e134c: the red test e01e6e3ebb2, the cure
