@@ -18,7 +18,8 @@ WHAT IT HOLDS, a commit a row
    - src/sim/enemies/lands/la2.ts (106): Briar Snags. la3.ts (99): Lingering Bile. la6.ts (50): Cinder Fall.
    - src/sim/enemies/landrule.ts (28): the old place; `export *` of the four, and effectsCleared, which
      reads two lands at once. Every one of the 32 names it exported is exported still: no import of
-     anyone moved (40 files import it; none touched).
+     anyone moved (57 files of src and tests import it, MEASURED by `git grep -l "landrule'" -- src tests`
+     after the first writing of this entry said 40 with no count behind it: mended; none touched).
    - A land's file imports ./shared alone of the folder; shared imports no land's file (no ring of
      imports).
    - TWO LINES OF CODE ARE NEW, the rest is moved word for word (MEASURED by a count of lines, old file
@@ -29,7 +30,7 @@ WHAT IT HOLDS, a commit a row
      carve the file does not load ("Cannot find module '../../../src/sim/enemies/lands/la2'": MEASURED).
 
 MY PICKS OF THE CARVE (rule 24 (1)), each with its reason
-- landrule.ts stays as the old place, not removed: 40 files of six owners import it; a carve that moves
+- landrule.ts stays as the old place, not removed: 57 files of several owners import it; a carve that moves
   no import needs no lend and no clash at the join. To undo: point the imports at ./lands/* and delete it.
 - effectsCleared stays in landrule.ts: it spends the hands of two lands (Bile, Cinder) at once; in a
   land's file it would make one land's file read another's.
