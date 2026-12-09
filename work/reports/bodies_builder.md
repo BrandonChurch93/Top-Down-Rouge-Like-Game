@@ -8,6 +8,44 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 9, 2026, 11:02 AM MT, THE BAKED EDGE'S RECORD MADE ANEW OVER THE TIGHTER LAY (the lead's order b2 of Dec 9, 10:31 AM MT). Branch agent/world-bodies-ledger-lay, ONE commit over the sheets builder's 7f2f2a0d40d9cc76be2e4188d365bdd75da1679c (main 988badfc under it). Working minutes 8718. Takes 0 made, 0 kept.
+
+WHAT MOVED: assets-src/body-common/proof/baked-ledger.json and this report. No other file.
+
+RED FIRST, MEASURED on 7f2f2a0d, 10:33 AM MT: tests/world/bodies/baked.test.ts 1 failed, 25 passed, at l.284.
+- The red is the stored figures of the lay alone: MEASURED by a reading of the pack against the old record, part by part.
+- 15 parts held; frames and edge frames equal on all 15; 6 parts cut at the record's size, each with other bytes; 9 cut finer than the record (131.379261 px a L against 98.534446), which l.284 does not hold.
+
+THE SIX FIGURES, baked side, bytes of the part's sheets, before -> after (MEASURED; after equals the sheets builder's six):
+- body-la1-boar-raider-elite 5,865,472 -> 5,550,912
+- body-la1-brigand-crossbowman-elite 2,260,992 -> 2,092,480
+- body-la1-gargoyle-hound-elite 4,079,616 -> 3,829,760
+- body-la1-ogre-knight-elite 7,012,352 -> 6,656,000
+- body-la1-brigand-crossbowman-tougher 512,000 -> 448,000
+- body-la1-warhorn-herald-tougher 753,664 -> 670,144
+The same six, two-layered side: 7,798,784 -> 7,361,536; 4,341,760 -> 4,136,832; 5,488,640 -> 5,131,840; 9,797,632 -> 9,045,248; 966,656 -> 855,680; 1,392,640 -> 1,307,840.
+
+THE NINE REGULAR PARTS, now recorded at the finer cut (baked; two-layered), MEASURED:
+- Boar Raider 456,192; 874,368. Brigand Crossbowman 783,360; 1,516,032. Camp Looter 697,856; 1,387,776.
+- Carrion Crow-Swarm 325,248; 619,200. Gargoyle Hound 503,808; 946,176. Ogre-Knight 2,365,440; 4,661,312.
+- Rookery Gargoyle 645,632; 1,231,872. Siege Sapper 496,640; 955,968. Warhorn Herald 1,194,816; 2,316,160.
+
+THE WHOLE, MEASURED by the pack and the picture ledger (record of Dec 6 on 76b5123e -> this tree):
+- Baked: land 1 192,239,760 -> 187,274,576 B; peak 280.3 -> 287.8 MB of 300.
+- Two-layered: land 1 205,874,320 -> 202,906,128 B; peak 291.4 -> 301.4 MB of 300.
+- Baked saves 15,631,552 B of land 1 and 13.6 MB of the peak.
+
+A FAULT OF MY SCRIPT, said and not cured here (the order moves two files only):
+- assets-src/body-common/baked-ledger.sh stopped at "the picture ledger (two)", exit 1, 10:51 AM MT.
+- Cause, MEASURED: on the two-layered tree the picture ledger says FAIL, peak 301.4 MB at or over the danger line of 300 MB (game-plan/STORES.md l.175), and exits 1. It wrote its table first.
+- The two-layered tree is no tree of the game: it is the record's other side. The baked tree's picture ledger passed, 287.8 MB.
+- What I did: the script's own steps by hand from where it stopped (bake.py --undo of the 15 parts, baked-proof.py ledger two on the two-layered pack and table already made, sha256 of that pack.json b57b3978..., the sources back by git, npm run art, the levels, the picture ledger: exit 0).
+- After it: git status names the record alone. public/assets/, packs.json, LEVELS.tsv, STAGES.tsv and PICTURE-MEMORY.tsv are as 7f2f2a0d holds them.
+- OWED: one line in baked-ledger.sh that lets the picture ledger's exit through on the two-layered side and says so. My pick: a commit of its own after the lead's yes.
+
+MEASURED on the commit: see the mail (baked.test.ts, tsc). NOT RUN: the whole npm test, the build, the rest of tests/world/bodies, the quick list.
+TIMES: script 10:34:37 to 10:51:00 AM; the rest by hand 10:52:50 to 11:00:24 AM MT. Free disk 1,664 MB.
+
 ## Dec 8, 2026, 5:07 PM MT, THE BODIES' ONE RIDE AND THE PHIAL'S RECORD MADE ANEW FOR T60 (the lead's BD4 to BD7; choice (a) of 4:00 PM MT). Branch agent/world-bodies-t60-ride-2, over the capture builder's making 53802fe8 (over the cured head 8d3a343f). Working minutes 7643. Takes 0 made, 0 kept.
 
 WHAT IT HOLDS, two commits and this report:
