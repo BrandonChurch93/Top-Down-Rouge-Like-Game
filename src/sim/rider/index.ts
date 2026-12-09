@@ -129,6 +129,8 @@ interface CameraOwn {
   ax: number;
   ay: number;
   up?: number;
+  /** The room that stood when an ease began in a ring; there only for that ease (the room eases with the weights). */
+  upFrom?: number;
   /** The foot the hold at a top wall stands under (heldFoot); kept only on a map that has bounds. */
   foot?: HeldFoot;
   /** The field's zoom while it is under 1.00, and the crowd's smoothed count (field-zoom.ts, FieldZoomKept). */
@@ -516,6 +518,15 @@ function camera(state: State, ctx: Ctx, rides = true): void {
     delete cam.slip;
   }
   if (zoomTo !== cam.zoomTo || onXTo !== cam.onXTo || onYTo !== cam.onYTo) {
+    // THE KNIGHT'S ROOM EASES WITH THE WEIGHTS (the lead's ruling of Dec 9, 2026, 10:08 AM MT, on a rim that
+    // moves: "the whole view steps at once while a wall comes in, and the ruling says no jump ... the knights
+    // room above a fitted ring eased with the weights, over boss_camera_ease_s"; ENEMIES-lords.md l.411). An
+    // ease that begins where a ring's view already stands (a rim that came in or opened again, a window
+    // that changed in a fight) keeps the room that stood, and the room goes from it to the new view's by the
+    // ease's own share (below). One that begins from the field keeps nothing: there the room grows with the
+    // zoom, as it did, and no key is written, so no state of a ride whose ring's fit stands moves.
+    if (ring !== null && (cam.onXTo !== 0 || cam.onYTo !== 0)) cam.upFrom = cam.up ?? 0;
+    else delete cam.upFrom;
     cam.zoomFrom = cam.zoom;
     cam.onXFrom = cam.onX;
     cam.onYFrom = cam.onY;
@@ -577,6 +588,16 @@ function camera(state: State, ctx: Ctx, rides = true): void {
       up = (clear - held.outer) / 2 + across * (held.outer + held.room - clear);
     } else if (boxed !== null) {
       up = Math.max(0, Math.min(boxed.room, (base.h - base.hudTop) * zoom - boxed.outer)) / 2;
+    }
+    // The room of an ease that began in a ring: from the room that stood to the room of the view the ease
+    // goes to (a fitted ring's at the zoom it goes to, so that it goes one way and does not fall away and
+    // come back with the zoom), by the ease's share; the ease over, it is this tick's again, the same.
+    if (cam.upFrom !== undefined) {
+      if (t >= 1) delete cam.upFrom;
+      else {
+        const end = boxed !== null ? Math.max(0, Math.min(boxed.room, (base.h - base.hudTop) * boxed.zoom - boxed.outer)) / 2 : up;
+        up = cam.upFrom + (end - cam.upFrom) * share;
+      }
     }
     if (up !== 0) cam.up = up;
     else delete cam.up;
