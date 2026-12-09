@@ -1,3 +1,77 @@
+## Dec 9, 2026, 3:24 AM MT: E10 ON A WALLED MAP, AND THE CLEAR OF A FIRST RIDE THAT IS WON (the lead's order of 2:16 AM, points (a) and (b); OWED O2219 and the first part of O2221), TESTS ALONE, over b4240565
+
+Branch `agent/rider-field-first-ten-sweep`, one commit of tests over my taken hand-in
+b424056574b2327939dd3ecf7a72674bd4b4140e: d669ae8b56fbe5d24d4d6a1969e4e7c3ca0cd70f (main
+988badfcc1f3260a6bc346f61221a67cef699955, T61, lies under it by the merge 1a8a04e5; never rebased, never
+forced). The paths of mine that move: tests/sim/field/owed-in-hold.test.ts (new),
+tests/sim/field/clear-first.test.ts (new) and this report. NO FILE UNDER src MOVED, no MANIFEST, no stored
+ride, no PICK new. Free disk 2781 MB (MEASURED `df -m`, 3:24 AM).
+
+ONE FIGURE PUT RIGHT (the lead's mail of 2:16 AM): the survivors of the first sweep that get no test are 20,
+as the list in the entry below names them (15 of A, H04, H06, E10, E23 and the throwaway N10), and not 18 as
+my mail of 2:06 AM said. E10 has its test now (below), so 19 stand without one.
+
+THE METHOD is the one of the entry below: one exact change at a time laid over the file, my folder's fast
+tests run against it, the file put back ("src clean: true" at each batch's end, MEASURED), each survivor read
+beside the plan's line, one test for each clause no test held, each seen red on its throwaway change. The
+tool, the lists and the logs are probes of mine outside the repo (/tmp/o-box/sw: e3, s, s2).
+
+(a) E10: A SOURCE OWED IN A HOLD WAITS. NOT A FAULT: THE TEST IS GREEN ON THE HEAD.
+tests/sim/field/owed-in-hold.test.ts, 9 tests: three clauses, each in the three holds of the wave clock
+(the warning, the fight, the cleared ring; BALANCE-build.md l.132, l.122, l.130; the lead's reading of 2:16
+AM, quoted in the file's head):
+ - a prop owed from before, on a Walled Courtyard whose whole yard is on the screen (no place off it; the
+   window then put back to the plan's widest, so a place is there), is not laid in the hold and is laid on
+   the first tick the wave clock moves again;
+ - a breakable that falls due on the tick the hold begins is not laid in the hold, and is laid on the first
+   tick the clock moves again (Open Field);
+ - food that falls due on that tick the same.
+MEASURED 2:18 AM, the file alone: 9 passed on the head. Seen red, 2:18 AM (log e3): E10 (the schedule goes
+on in a hold) 9 of 9; N29 (the owed props alone are laid in a hold) 3; N30 (the fight alone holds the
+schedule) 6. So the code already reads as the lead ruled; no cure, no stored ride played.
+
+(b) THE CLEAR: beginClear, settle, the settlement and the receipt.
+Batch S, 2:20 to 2:36 AM (alone, niced): 56 changes over src/sim/field/index.ts (beginClear, settle,
+settleRun, endRun, credit, addGold, quarter, hitProp) against the 28 fast files of the field with
+first-ten and owed-in-hold (30 files): 39 red, 17 green. NO CLAUSE WAS RED BY ITSELF.
+tests/sim/field/clear-first.test.ts, 13 tests, 9 clauses; seen red in the real tree 3:11 AM (log s2: the 12
+changes below against the file alone, 12 red, src clean true):
+ (1) the fly-in: each gem and coin, near or off camera, comes nearer on every tick along both of its ways,
+     and on the last tick before Victory it is at the knight (exact-rules F4 l.85, F5 l.87). Before: the
+     one test of the fly-in laid its things on his lines and read the first gem's distance alone. Red on
+     S18 (the fly-in never arrives), S19 (it flies along x alone).
+ (2) the settling is the Clear's alone: asked in live play it ends nothing, pays nothing, moves nothing.
+     Red on S14.
+ (3) no damage in the finish (F4): a weapon's hit on a breakable in the settling breaks nothing. Red on S54.
+ (4) a clear keeps the collected gold rounded down (G3 l.97), in the first land where one coin's credit is
+     not whole gold. Red on S30 (rounded up).
+ (5) the end by death, endRun, restart and leave keeps the death share rounded down (G3). Red on S40.
+ (6) the quarters' line of a clear is whole gold taken once of quarters x quarter_bonus x the land's factor,
+     in every land of the data (BALANCE.md l.412; model/balance_model.py l.680 to l.695), with the bed's
+     own check that some land tells the factor and some land tells once from each quarter apart. Red on S21
+     (no land factor) and S56 (each quarter rounded apart).
+ (7) the clear bonus and the first-clear bonus each stand on a line of their own; none of the first clear
+     on a level cleared before (F5). Red on S32, S33.
+ (8) the gold of a ground chest never opened stands on the receipt as credited (F4, D9, F5). Red on S45.
+ (9) the receipt holds the wave clock's tick, not the world's, at a clear and at a death (G4 l.99). Red on
+     S44.
+
+SURVIVORS OF S THAT GET NO TEST (5), each read; STATED why
+ - S13 (the flights kept at the clear) and S36 (settleUntil kept after Victory): bytes of the state that no
+   rule reads after the Clear; no line of the plan.
+ - S35 (the overlay kept at the end): no line of the plan; the loop closes its overlays itself.
+ - S46 (a clear records the fight as a death does): at a clear the boss's stage is dead, so the two are one
+   in every state the loop reaches.
+ - S47 (the fight's record holds health under nought): a lord's dying, not of a first ride; a row for later.
+
+THE GATE, on d669ae8b alone, nothing beside it on this machine, niced (3:11 to 3:24 AM): tsc --noEmit
+exit 0; vitest over tests/sim/rider and tests/sim/field: 107 files passed, 0 failed; 2,150 tests = 2,149 passed, 1 expected fail, 0 failed, 0 skipped; 746.81 s.
+
+NOT RUN: npm test whole (the plan-values check and the other owners' tests), npm run build, the bots, the
+play proof, any stored ride (nothing under src moved). The camera files, field-zoom, way-out-door,
+ridge-ride, holed-ride, lands-ride and court-ride were in no batch (they are in the gate).
+UNKNOWN: nothing new. PICKS: 0 new.
+
 ## Dec 9, 2026, 2:06 AM MT: THE FIRST TEN MINUTES, THE SWEEP OF MY OWN FILES (the lead's order of 12:32 AM; OWED O2193), TESTS ALONE, over main 988badfc
 
 Branch `agent/rider-field-first-ten-sweep`, made from my taken hand-in d0f8cc196f770e26a16cb6782a9d7f75f3eba5a8
