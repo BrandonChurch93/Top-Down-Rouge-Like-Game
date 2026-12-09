@@ -18,7 +18,7 @@ import type { WorldPainter } from '../../../src/contracts/world';
 import { StoodPictures, standsWhole } from '../../../src/scenes/level/stood-cut';
 import { WashGate, WASH_TURN, washDepth } from '../../../src/scenes/level/wash';
 import type { WashGl } from '../../../src/scenes/level/wash';
-import { PHASE_1_WINDOWS, aspectOf, copy, ofTheCap, recorder, windowPx } from './run';
+import { PHASE_1_WINDOWS, asAsked, aspectOf, copy, ofTheCap, recorder, windowPx } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
 let viewModule: ViewModule;
@@ -336,7 +336,8 @@ describe('the view\'s turns of the wash\'s gate (R28)', () => {
       if (!c.visible || ofTheCap(c)) continue;
       if (c.label === WASH_TURN) (c as unknown as { render(renderer: unknown): void }).render(r.it);
       // The ground looks' layer (view.ts, GROUND_LAYER; R70) is no part: its parts are drawn in its place.
-      else if (c.label === viewModule.GROUND_LAYER) for (const g of c.children as Container[]) { if (g.visible) out.push({ open: px.testsOn > 0, depth: px.rangeNow[0]!, laid: px.fragment(0) }); }
+      // As asked: what the dim lays about its bit there is no part of the list (row O2162; run.ts, asAsked).
+      else if (c.label === viewModule.GROUND_LAYER) for (const g of asAsked(c.children as Container[])) { if (g.visible) out.push({ open: px.testsOn > 0, depth: px.rangeNow[0]!, laid: px.fragment(0) }); }
       else out.push({ open: px.testsOn > 0, depth: px.rangeNow[0]!, laid: px.fragment(0) });
     }
     return out;
