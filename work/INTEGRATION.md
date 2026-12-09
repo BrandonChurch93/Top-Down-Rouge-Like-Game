@@ -2320,3 +2320,33 @@ The boss tests ride `tests/sim/boss/helpers.ts` `bossFixture`: the contract's st
   - One whole ride of the level by the rider of the riders' table with no upgrades: as built 492 Cut-ins, 379 strikes, no hit of a Cut-in, 14 hits in all; the variant 277, 230, 11 hits of a Cut-in, 34 hits in all.
   - Every Cut-in of the variant began with the body ahead of him (as built 56 of the 76). A body at Run is slower than the knight at full ride, so a pack from behind never reaches the place.
 - NOT RUN: any level but the first, any seed but the bed's first, the tougher tier. Nothing here is a cure, and none is ordered.
+
+### The Cut-in on eight seeds: the second probe for the lead's ruling (`agent/door-cover`; his order of Dec 9, 2026, 4:20 AM MT; all of it STATED: no probe is kept and no test holds a figure of it)
+
+- THE ORDER: the first probe's variant was ruled the form of the cure and not built, for one whole ride under it lost more than the plan's model allows (`game-plan/BALANCE.md` l.45, l.526). The second probe asks what tuning keeps those lines on more than one seed.
+- THE RIDES: the rider of the riders' table with no upgrades (`bots/play.ts`, `bots/policy.ts`), the bed's first level, a view of 1 by name, not kept alive, the seeds 20261202 to 20261209; each arm a throwaway change of `src/sim/enemies/index.ts`, put back by git after every run; each run alone, niced, 4:28 to 5:02 AM MT.
+- THE ARMS, each as: clears of 8; health lost a minute as a share of his max, mean (median); worst minute, median (greatest); hits of a Cut-in and the health lost to them; Cut-ins, strikes.
+  - As built: 8; 10.5 (10.2); 38.2 (50.0); 5, 50; 2,955, 1,247.
+  - The variant: 5 (he falls in minute 2.2, 2.7 and 3.5); 24.9 (23.4); 55.0 (80.0); 46, 456; 2,678, 1,843.
+  - The variant with one active Cut-in: 7; 15.2 (12.8); 47.5 (80.0); 40, 397; 2,468, 1,817.
+  - The variant with the plain tier's Cut-in a Graze (my arm): 7; 17.6 (14.3); 45.0 (70.0); 56, 276; 3,461, 2,503.
+  - The variant with the cooldown doubled: 4 clears; 24.6 (25.3); 50.0; 46, 454; 2,569 Cut-ins.
+- WHAT I SAID OF IT: no arm keeps all three lines of the plan. One active barely binds (1,817 strikes beside 1,843). The table's rider does not read a crouch: a regular's Cut-in lays no hazard in its wind-up (`src/sim/enemies/index.ts`, `startTell`: "a regular's lays none"), and `bots/policy.ts` draws his skill for a tell at l.530 over `state.hazards` alone, where `game-plan/BALANCE.md` l.495 counts under `dodge_tell` the attacks "marked, or for a regular's close strike or shot warned by the wind-up alone". So the table prices the variant for a player who never answers. The field that names a wind-up is `Enemy.act` (`src/sim/contract/types.ts`, `EnemyAct`: its state, card, since, until, dir).
+- NOT RUN: any level but the first; the tougher tier; a rider who answers a crouch. Nothing here is a cure: the ruling of the tuning is the lead's.
+
+### The members of a pack do not take the sides by turns: a fault found, and its test kept red outside the tree (row O1940; my fault mail of Dec 9, 2026, 5:05 AM MT; the lead's receipt of 5:07 AM MT)
+
+- THE PLAN: `game-plan/ENEMIES-behaviours.md` l.125, "on the side assigned at spawn, alternating members by arrival order".
+- THE CODE: `src/sim/enemies/index.ts` l.2419 to l.2421 gives the side by the parity of the body's id. Every kind of body draws its id from one count, and the first level sends other kinds between the hounds.
+- SEEN (STATED, a throwaway probe): the bed's first level, the knight standing and kept alive, a view of 1: the first two Pack Flankers of seed 20261202, the bodies 193 and 195, both take one side. Over three minutes, 190 of 322 neighbours of the arrival order share a side on that seed and 184 of 325 on seed 20261203.
+- THE TEST, a draft kept outside the tree until the cure's sha comes (to be `tests/sim/integration/flanker-sides-ride.test.ts`): a side is seen by behaviour, the half of the knight's line a hound is on at the first step of its first wind-up (l.129, "after approaching the assigned half"). MEASURED alone, niced, 5:12:27 to 5:12:53 AM MT: 2 failed, 4 passed: 48 of 75 pairs of neighbours crouch on one half (seed 20261202), 45 of 72 (seed 20261203). Under a throwaway cure of my own (the side by the count of Pack Flankers arrived), put back by git at once, 5:13:26 to 5:13:50 AM MT: 6 of 6.
+- My reading in the draft, not ruled yet (the lead of 5:19 AM MT: "Do not move the test before it"): a pack is every Pack Flanker of the level, in arrival order.
+- NOT HELD in the draft: "the side assigned at spawn" over a body's second crouch. No hound crouched twice over the whole level on either seed, and in the draft's rides each lives 1 to 130 steps after its first crouch: beside a standing knight they die first (STATED, throwaway looks). The cure is the enemies builder's, by the lead's order.
+
+### The bed's watch: a barrier with no end of a body's module names its maker (row O2071; the lead's yes of Dec 9, 2026, 5:19 AM MT)
+
+- WHY: the watch's S2 holds a barrier with no end to the body its `ownerId` names. One that names nobody passed unseen, and my own test said so. The plan: `game-plan/ENEMIES-bosses.md` l.161, "When a boss dies, everything it made is cleared at once".
+- A PICK: a barrier with no end (its `until` the greatest whole number) whose `owner` is 'boss' or 'enemies' and that names no `ownerId` is a fault of the watch, on every tick it stands so, the settling too; one whose owner is 'field' or 'director' is none, for no body makes it; one that has an end is S1's. To undo: one line of `tests/sim/integration/fills.ts`.
+- RED FIRST (`dd03a6a4`; MEASURED, dk-pair, alone, niced, 5:16:34 to 5:16:37 AM MT, exit 1): 5 failed, 10 passed of `tests/sim/integration/barrier-no-end.test.ts`. THE GUARD (`59f6db27`; 5:17:06 to 5:17:09 AM MT, exit 0): 15 of 15.
+- NO RIDE MOVES (STATED by a read: the two makers of a barrier with no end, `src/sim/boss/marksman-la4.ts` l.152 and `src/sim/boss/breaker-la7.ts` l.154, both name their body). MEASURED on the two rides that raise one, with the watch asked at every tick (`stone-ride.test.ts`, `mirrors-ride.test.ts`, in a list of 6 files, 5:17:37 to 5:20:50 AM MT, exit 0): 63 of 63.
+- NOT HELD: "a second barrier where one should stand" (the plan names no count for each kind); the later levels and the stronger forms of the two makers.
