@@ -58,7 +58,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { decodePng } from './lib/png.mjs';
-import { LAYOUTS, ROOT, SCREENS, SRC, build } from './ui_kit.mjs';
+import { LAYOUTS, ROOT, SCREENS, SRC, build, cutOf } from './ui_kit.mjs';
 
 const STYLES = 'src/data/ui/styles.json';
 const RULES = 'src/data/ui/rules.json';
@@ -104,9 +104,12 @@ im = Image.open(io.BytesIO(sys.stdin.buffer.read())).convert('RGBA')
 sys.stdout.buffer.write(im.width.to_bytes(4, 'big') + im.height.to_bytes(4, 'big') + im.tobytes())
 `;
 
+/** The first bytes of every PNG file. */
+const PNG_HEAD = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
+
 /** A picture of the kit to its pixels: a PNG by the pipeline's own reader, a WebP through Pillow (as pipeline/art/lib/webp.mjs writes one). Null when the WebP cannot be read here. */
 function pixels(bytes, file) {
-  if (file.endsWith('.png')) return decodePng(bytes);
+  if (file.endsWith('.png') || bytes.subarray(0, PNG_HEAD.length).equals(PNG_HEAD)) return decodePng(bytes);
   const r = spawnSync('python3', ['-c', WEBP], { input: bytes, maxBuffer: 1 << 30 });
   if (r.status !== 0) return null;
   const out = r.stdout;
@@ -143,7 +146,8 @@ export function facesOf(made) {
   const parts = made.register.parts;
   const read = new Map();
   const picture = (row) => {
-    if (!read.has(row.file)) read.set(row.file, pixels(Buffer.from(made.files.get(row.file)), row.file));
+    // (A picture let go ships as the lossless WebP of its PNG, pipeline/art/ui_kit.mjs LOSSLESS: the PNG as cut is read, the same pixels by the pipeline's own reader.)
+    if (!read.has(row.file)) read.set(row.file, pixels(Buffer.from(cutOf(made, row.file)), row.file));
     return read.get(row.file);
   };
   const faces = new Map();

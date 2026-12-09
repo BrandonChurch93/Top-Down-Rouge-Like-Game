@@ -18,7 +18,8 @@ const READS_MS = 60_000;
 type Word = { screen: string; file: string; family: string; name: string; style: string; treatment: string; seen: boolean; ink: string | null; ground: string | null; kit: boolean; face: string | null; ratio: number | null; least: number | null; floor: number; rule: string; why: string };
 
 type Made = { register: { parts: Record<string, { file: string; states?: Record<string, string> }>; by_code: Record<string, unknown> }; files: Map<string, Uint8Array> };
-const built = build(ROOT);
+/** The kit as it is cut (`lossless: false`): a picture let go at a land's load ships as the lossless WebP of the PNG read here, the same pixels (pipeline/art/ui_kit.mjs LOSSLESS; tests/world/kit/ui_kit.lossless.test.ts holds it px for px). */
+const built = build(ROOT, { lossless: false });
 const made = built as unknown as Made;
 const { words, floors } = wordsOf(ROOT, SCREENS, built) as { words: Word[]; floors: Record<string, number> };
 const rules = JSON.parse(readFileSync(join(ROOT, 'src/data/ui/rules.json'), 'utf8')) as { contrast: Record<string, number> };

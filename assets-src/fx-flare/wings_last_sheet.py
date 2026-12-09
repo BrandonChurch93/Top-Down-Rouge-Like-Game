@@ -12,7 +12,7 @@ is NOT SHOWN: its beat is read by name (wings_last_beat.py) and drawn as a ruler
 
   the stills: bash assets-src/fx-flare/wings_last_stills.sh <the rig's copy>          (WL_FLOOR=d: the darkest floor)
   DK_MAIN=<the main under the tree> DK_HEAD=<the head the stills were made on> DK_RIG=<the rig's copy> DK_RIG_SHA=<the head it was read from>
-    [DK_FLOORS=pd] [DK_LOOK=1] python3 -u assets-src/fx-flare/wings_last_sheet.py
+    [DK_FLOORS=pd] [DK_RIDES=gs] [DK_LOOK=1] python3 -u assets-src/fx-flare/wings_last_sheet.py
     DK_LOOK=1: the sheets to /tmp/gs/wl/look and the measures to /tmp/gs/wl, no proof file
 
 PROVES before it writes, on the DRAWN stills, and dies otherwise:
@@ -51,7 +51,7 @@ HEAD = os.environ.get('DK_HEAD', '')
 RIG = os.environ.get('DK_RIG', '')
 RIG_SHA = os.environ.get('DK_RIG_SHA', '')
 FLOORS = [('p', 'wl', 'the palest paving', '1.5'), ('d', 'wld', 'the darkest floor', '1.1')]
-RIDES = [('g', 'AT THE GALLOP'), ('s', 'STANDING')]
+RIDES = [r for r in [('g', 'AT THE GALLOP'), ('s', 'STANDING')] if r[0] in os.environ.get('DK_RIDES', 'gs')]   # DK_RIDES=g|s: one ride's stills alone on the disk at a time
 WAYS = [('built', 'AS BUILT'), ('fade', 'OFFER A, THE LONGER FADE'), ('second', 'OFFER B, A SECOND FAINTER PASS')]
 SEEN = 8            # PICK of this script: a px the light changes by this much of 255 or more is counted as one an eye may catch
 HALF_W, UP, DOWN = 112, 190, 190   # PICK of this script: a cell's sides about his ground point, px of the still: half its width, above him, below him (the script dies if the light leaves the cell)

@@ -1,0 +1,52 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Giant Redcap Cutthroat killed in its opening, the fall key by key from death-1 and from death-2, laid by script at the size of the upright phone, main 17fae168 - 3072x1020.jpg",
+ "bytes": 558121,
+ "sha256": "807d1737106ebe729c566f7a90a5e21dbe18a414cafca4a959d4880719fb9775",
+ "madeFrom": "main 17fae168",
+ "window": "upright phone",
+ "pxAL": 96.4417,
+ "pxALReadFrom": "AT-PLAY-pjam-pdeath.json",
+ "laidBy": "src/world/bodies/big/dev/knee-fall-sheet.py: by script from keys/ and edge/, not by the game's painter",
+ "opening": "open-2",
+ "named": "death-2",
+ "paintHeightPx": {
+  "open-2": 470,
+  "death-1": 532,
+  "death-2": 418,
+  "death-3": 264
+ },
+ "shareOfTheOpening": {
+  "open-2": 1.0,
+  "death-1": 1.13,
+  "death-2": 0.89,
+  "death-3": 0.56
+ },
+ "rows": [
+  {
+   "row": "NO KEY NAMED: the fall from its first key",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-1",
+    "death-2",
+    "death-3"
+   ]
+  },
+  {
+   "row": "THE KEY death-2 NAMED: it stands through the shares before it and its own",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-2",
+    "death-2",
+    "death-3"
+   ]
+  }
+ ],
+ "keysSha256": {
+  "open-2": "23ac612789264b94c18251c570096cf6deec97a6e2da0945ad234a42991c0d63",
+  "death-1": "29c4707d1fe4c37326d67ab4c822207c708ba93e581e6024b87bd8fd5992dd6f",
+  "death-2": "de323336fbc8cee521aa09ee6f5405598b9fecab20e0b7c772e3e6792c0c35a5",
+  "death-3": "5922fdab325ee0f33b7f84d66fe54c6840c227c76f230213e5de06a2ec119f69"
+ }
+}

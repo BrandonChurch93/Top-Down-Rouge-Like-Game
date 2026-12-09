@@ -2,6 +2,114 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 8, 2026, 4:49 PM MT: the played rows written on the capture builder's making for T60 (53802fe8)
+
+WHAT IT IS. One commit over 53802fe89f5d759f2c5e74332164cbdba3650ebe (tree 65f8196be0583d3c282aa9f76d8ed5923b2083e7), the
+capture builder's making of the 21 stored rides anew, itself one commit over the lead's cured head of round T60,
+8d3a343f0235b216f9b64c8d69a96586ac76c4ff (trial/t60p), which is one over 5264aa07 (trial/t60). Fetched by its full
+sha (free disk 2,082 MB said before; read back). Branch agent/packs-t60. Three paths:
+pipeline/PICTURE-MEMORY.page.json, pipeline/PICTURE-MEMORY.tsv and this report. src/data/MANIFEST.json not moved
+by me. No stored ride moved by me, none stored. Ordered by the lead Dec 8, 3:11 PM (PR4) and 4:00 PM (PR5).
+
+BEFORE IT, on 5264aa07 (tree fa4930fe), the check WITHOUT --write, 3:13:36 to 3:37:46 PM: exit 1, 113 PASS, 2 FAIL,
+both ipad, both the stored kind: the changes of level by Next and by Retry were not ridden, because
+judged/la1-1-none-seed-20261202-ipad.json was made on the data set facc23d8 and the data set there is 0147251e.
+Said to the lead 3:38 PM; not mended by me; no row written from a red ride (the lead's yes, 4:00 PM).
+
+MEASURED on 53802fe8, each alone and niced, nothing beside, command and exit:
+- `node src/app/doorways/picture-memory.mjs --check` 0 as the head came (peak 297.9 MB of the ledger's 300); the
+  same without --check 0, tree clean.
+- `npm run build` 0: 1,008 files, 156,937,265 B (the same after the write).
+- `node tests/doorways/picture-memory-check.mjs --write`, 4:21:27 to 4:46:30 PM: exit 0, 110 clauses PASS, 0 FAIL
+  (wide 23, ipad 37, phoneUpright 23, phoneSideways 23, 4 of no window). The stored ride
+  judged/la1-1-none-seed-20261202-ipad.json (48,197 steps, made anew) ends LA1.1 on victory; Next (to LA1.2) and
+  Retry ridden on the iPad; LA1.10 ridden to its end (69,198 steps), left by Retry and by Continue.
+- the ledger again 0, --check 0: peak 296.2 MB of 300.
+- the quick list with tests/no-clock.test.ts, 4:47:01 to 4:47:42 PM: 36 files, 247 passed, 0 failed, 3 expected
+  fail. `npx tsc --noEmit` 0.
+
+TWO ROWS MOVED, both DOWN, in every window:
+- `ride`, the textures the page makes itself in a ride: wide 6,680,596 to 5,763,092 B (917,504 less); ipad
+  11,128,852 to 9,441,300 B (1,687,552 less); phoneUpright 10,780,680 to 8,896,520 B (1,884,160 less);
+  phoneSideways 9,748,488 to 8,241,160 B (1,507,328 less). All four under the lead's number of Dec 8, 4:35 AM,
+  9.6 MB. `shown` did not move.
+- `played`, what a ride holds beside its land, at the same moments as before: wide 111,585,608 to 109,860,272 B
+  (1,725,336 less); ipad 121,276,736 to 118,781,352 B (2,495,384 less); phoneUpright 126,478,660 to
+  123,655,596 B (2,823,064 less); phoneSideways 122,988,860 to 120,739,236 B (2,249,624 less).
+WHY: not measured by me. The lead's number was ordered of the screens' app builder as his cure of the hand made
+ahead; the `ride` row falls by what a cure of that kind would give. Which commit of the round it is: UNKNOWN to me.
+
+THE LEDGER: the peak 297.9 to 296.2 MB of the danger line of the plan, about 300 MB (game-plan/STORES.md l.175):
+under the lead's own line of Dec 6 for painted packs, 297 MB, by 0.8 MB. The page's own textures in a ride 11.1 to
+9.4 MB (ipad). The LA1 forecast row (it judges nothing) 304.0 to 304.9 MB of 300, with the flash made at the draw
+298.5 to 299.4.
+
+THE HIGHEST PLAYED MEMORY, by window, against its line:
+- wide 179.2 MB, phoneUpright 193.0 MB, phoneSideways 190.1 MB held in all in the heavy ride of LA1.1: under the
+  plan's danger line, about 300 MB.
+- ipad 188.2 MB (188,170,808 B) in the heavy ride of LA1.1; 188.7 MB (188,707,364 B) through Next, 180.8 MB
+  (180,780,708 B) through Retry; the PLAYED PEAK 247.8 MB (247,800,356 B) at the lord's Victory on LA1.10: under
+  the lead's line for a played ride on the iPad, 290 MB. It was 248.9 MB on T59.
+- the ledger's sum for the iPad beside the heaviest level: 254.8 MB of 290 (was 257.3).
+NOT RUN: npm test whole, the stand-in check, the lost-context check, the draw-cost check, the check without --write
+on this sha. The capture builder's making was NOT YET PROVED by him when I rode (his word of 4:20 PM): if a proof
+finds a ride wrong, this ride is made again. Free disk 2,081 MB.
+
+## Dec 8, 2026, 4:27 AM MT: the played rows written on the joined head of T59 (271d88f1); a red of the head named
+
+WHAT IT IS. One commit over the lead's joined head of round T59, 271d88f1ac4af04052634cacaabe3998104f5d39, tree
+b121b8d511db5ba0c6657cf5af7e0dcad8ea8119, branch trial/t59 (fetched by its full sha, free disk 2,681 MB said before;
+read back). A new branch of mine, agent/packs-t59, begun on that head. Three paths: pipeline/PICTURE-MEMORY.page.json,
+pipeline/PICTURE-MEMORY.tsv and this report. src/data/MANIFEST.json not moved. No stored ride moved, none stored.
+My cure of the stand-in check's trap (5dd6f9dd) is not under this head (the lead's word of 4:21 AM).
+
+A RED OF THE HEAD ITSELF, not of this commit and not mended by me (another owner's paths): tests/no-clock.test.ts,
+"finds none of them", 1 failed of 2, MEASURED twice (in the quick list 4:23:57 AM, alone 4:25:50 AM). It finds 17
+lines that name a clock of the machine in two files new on this head against main 17fae168:
+src/world/sheets/dev/staged-probe.mjs (15 lines: l.86, 92, 96, 97, 99, 128, 129, 142, 144, 145, 149, 223, 251, 282,
+292) and src/world/sheets/dev/staged.vite.config.mjs (l.73, 77), added by c08f1d570 "Q1 staged loading on LA1.10".
+
+MEASURED, each alone and niced, nothing beside:
+- ledger --check exit 0 on the head as it came (peak 289.6 MB of the ledger's 300), then made, exit 0, tree clean.
+- npm run build exit 0: 997 files, 156,281,918 B (the same after the write).
+- the played check with --write, 3:58:17 to 4:22:42 AM: exit 0, 110 clauses PASS, 0 FAIL (wide 23, ipad 37,
+  phoneUpright 23, phoneSideways 23, 4 of no window). The stored ride judged/la1-1-none-seed-20261202-ipad.json
+  (48,197 steps) ends LA1.1 on victory; Next (to LA1.2) and Retry ridden on the iPad; LA1.10 ridden to its end
+  (69,198 steps), left by Retry and by Continue.
+- ledger again exit 0, --check exit 0: peak 298.5 MB of 300.
+- the quick list, 4:23:57 to 4:24:42 AM: 35 files, 238 passed, 1 FAILED (the red above), 3 expected fail. tsc 0.
+
+TWO ROWS MOVED, both UP, and both would be red without --write (each a tenth of a MB more and over; the check's
+own rule, read, not run without --write):
+- `ride`, the textures the page makes itself in a ride: wide 1,720,340 to 6,680,596 B (4,960,256 more); ipad
+  1,998,868 to 11,128,852 B (9,129,984 more); phoneUpright 1,835,016 to 10,780,680 B (8,945,664 more);
+  phoneSideways 2,228,232 to 9,748,488 B (7,520,256 more). `shown` did not move.
+- `played`, what a ride holds beside its land: wide 105,871,548 B at pause/pause_build to 111,585,608 B at
+  end_run_confirm/end_run_confirm (5,714,060 more); ipad 111,892,672 to 121,276,736 B at
+  end_run_confirm/end_run_confirm (9,384,064 more); phoneUpright 116,897,972 to 126,478,660 B at
+  leave_prompt/leave_prompt (9,580,688 more); phoneSideways 113,981,612 to 122,988,860 B at
+  end_run_confirm/end_run_confirm (9,007,248 more).
+WHY: the page makes 5.0 to 9.1 MB more textures of its own in a ride. The cause is NOT MEASURED by me. STATED by
+the screens' builder (mail of Dec 7, 9:40 PM, his f5bfcd63, merged on this head by 961bc438c): "the page now
+makes the hand's standard file ahead at a ride's second picture" (src/app/game.ts handAhead, l.1124 and l.1177).
+That would be it; no measure on its parent was made.
+
+WHAT IT DOES TO THE LEDGER: the peak counts the page's own textures in a ride, 2.2 MB before and 11.1 MB now
+(ipad): the peak 289.6 to 298.5 MB of the danger line of the plan, about 300 MB (game-plan/STORES.md l.175). That
+is over the lead's own line of Dec 6 for painted packs, 297 MB, by 1.5 MB, and 1.5 MB under the plan's. The
+ledger still says PASS. The LA1 forecast row (it judges nothing) reads 306.2 to 307.1 MB of 300 (was 297.3 to
+298.2); with the flash made at the draw 300.7 to 301.6.
+
+THE HIGHEST PLAYED MEMORY, by window, against its line:
+- wide 181.0 MB, phoneUpright 195.9 MB, phoneSideways 192.4 MB held in all in the heavy ride of LA1.1: under the
+  plan's danger line, about 300 MB.
+- ipad 190.7 MB (190,666,192 B) in the heavy ride of LA1.1; 191.1 MB through Next, 181.5 MB through Retry; the
+  PLAYED PEAK 248.9 MB (248,853,948 B) at the lord's Victory on LA1.10 (135,978,128 B now): under the lead's line
+  for a played ride on the iPad, 290 MB. It was 241.4 MB on T58.
+- the ledger's sum for the iPad beside the heaviest level: 257.3 MB of 290 (was 247.9).
+NOT RUN: npm test whole, the stand-in check, the lost-context check, the draw-cost check, the played check
+without --write, a measure of the parent of handAhead. Free disk 2,459 MB.
+
 ## Dec 7, 2026, 9:52 PM MT: the played row of picture memory written on the joined head of T58 (0e0f8cce)
 
 WHAT IT IS. One commit over the lead's joined head of the round of the tougher foes, 0e0f8cce364c6e6c3107c290d07488e1b1f1f073,
@@ -43,6 +151,76 @@ THE HIGHEST PLAYED MEMORY, by window, against its line:
 - the ledger's sum beside the heaviest level: 111,892,672 + 131,066,000 = 242,958,672 B, 243.0 MB of 290 (was
   247.0). The LA1 forecast row reads 250.8 to 251.7 MB of 290 (was 254.8 to 255.7).
 NOT RUN: npm test whole, the stand-in check, the lost-context check, the draw-cost check. Free disk 2,681 MB.
+## Dec 7, 2026, 6:01 PM MT: the stand-in check asked for a window that is no window ends FAIL; and probe (c)
+
+WHAT IT IS. One commit over main d84a114ef638213131950148c2f37b699f84ab89 (tree
+2e0fbcbedcd43079a58cf6c16e37227a932159da; my branch was moved to it by a fast forward, 4ebed5d7 lies inside it).
+Four paths of tests/doorways/ and this report. src/data/MANIFEST.json not moved. No stored ride moved, none stored.
+Ordered by the lead Dec 7, 4:57 PM MT, on the kit builder's finding of 4:59 PM MT. tests/doorways/ is K1's.
+
+THE TRAP. `node tests/doorways/stand-in-check.mjs --window=computer` filtered the windows of the window rule by
+the name, played none, judged nothing bad and ended `stand-in: PASS`, exit 0, with three lines alone.
+
+RED FIRST, MEASURED 5:51:36 to 5:52:10 PM on main's tree: tests/doorways/window-asked.test.ts, its first clause
+alone, begins the check as a person does with `--window=computer`: 1 failed of 1, "expected 'stand-in: PASS' to
+be 'stand-in: FAIL'" (the check built the page, opened a browser, played nothing and passed, 30.9 s).
+
+THE CURE.
+- tests/doorways/window-asked.mjs (new, with its .d.mts), `windowsAsked(argv, windows)`: no `--window=` asks for
+  every window; `--window=NAME` for that one alone; a name that is no window's (a whole name, letter for letter),
+  an empty name, the word with no `=NAME`, or the word typed twice is a fault that names what was typed and the
+  windows there are, and gives no window.
+- tests/doorways/stand-in-check.mjs reads it BEFORE the page is built or a browser opened: a fault is said as
+  `stand-in: FAIL  <the fault>`, then `stand-in: FAIL`, exit 1. Its own filter at the loop is gone; its header
+  names the word. No line of its proof and no number of it moved.
+- tests/doorways/window-asked.test.ts (new), 8 clauses, each with a named limit of its own (240,000 ms for the
+  one that begins the check, 60,000 ms for the others): the check itself ends FAIL and non-zero on the name of no
+  window, and its FAIL line names the word and every window; then on the helper: none asked, one asked (each
+  window of the rule), another word beside it, a name of no window, a near name, an empty or missing name, the
+  word twice. The windows' names are read from the window rule (tools/lib.mjs config().windows), none typed.
+
+MEASURED after the cure, each alone, nothing beside:
+- the new file: 8 passed of 8 (5:52:47 PM); by hand `--window=computer` and `--window`: a FAIL line each, exit 1,
+  under a second, no build, no browser.
+- the quick list (tests/doorways tests/packs tests/tools/seams.test.ts tests/engine-math.test.ts
+  tests/no-clock.test.ts tests/data/assets-rows.test.ts), from 5:53:00 PM: 36 files, 247 passed, 0 failed,
+  3 expected fail (it was 35 files, 239 passed: one file and 8 tests more).
+- npx tsc --noEmit exit 0. npm run build exit 0.
+- the WHOLE stand-in check with no word typed, niced, 5:54:27 to 6:00:53 PM: exit 0, last line `stand-in: PASS`,
+  54 PASS lines, 0 FAIL: 13 lines in each of wide, ipad, phoneUpright, phoneSideways, as before the cure.
+NOT RUN: npm test whole; the played check of picture memory; the lost-context check; the draw-cost check.
+Free disk 2.8 GB.
+
+NOT DONE, with my pick. tests/doorways/self-pause-probe.mjs (`--window=`) and tests/doorways/ride-first-measure.mjs
+(`windows=`) filter the same way and play nothing on a name of no window. They are a probe and a measure: neither
+speaks a PASS, each prints that it played nothing ("0 of 0 rides", an empty table). PICK (no plan line: a tool's
+manners): left as they are in this sha; the helper is there if the lead wants them to refuse aloud too.
+tests/doorways/hand-paint-check.mjs already refuses a name of no window (its l.31, exit 1).
+
+PROBE (c) OF THE KIT BUILDER'S KIT 108, Dec 7, 4:34 to 5:50 PM MT (the lead's order of 1:33 PM, (c); mailed to the
+lead and the kit builder 5:06 and 5:50 PM). PNG side 4c81cd18 (tree 5a3f174d), lossless WebP side 9687b152 (tree
+e06c4696): 100 files of public/assets/ui/kit. Nothing of it is in this commit; the probes stood in /tmp.
+STATED (a probe of mine, no test holds a figure of it; 4 cores, Chromium 159, drawing in software):
+- the page makes the kit's pictures by createImageBitmap of the file's bytes (src/ui/paint.ts); all 100 are made
+  at the page's load and again, from kept bytes with 0 fetches, at the first menu after a ride.
+- at the first menu after a ride, first decode's start to the last one's end, median of 60 (3 runs a side, turn
+  about, 4 windows, 5 rides): PNG 122.6 ms (109.5 to 294.7), WebP 151.2 ms (136.2 to 321.2): 28.6 ms more, 1.23
+  times. The whole step to the drawn menu 307 against 335 ms.
+- at the load to the title (the 100 among 230 decodes and 231 fetches), median of 12: 657.6 against 644.2 ms for
+  the set's span, 2,044 against 2,067 ms for the load: no difference outside the noise.
+- the 100 alone, one at a time, median of 84 passes: 187.5 against 270.2 ms: 82.7 ms more, 1.44 times.
+- SEEN: every moment at wide (284) and the first moment of each of the 45 screens at the three other windows, 419
+  pictures, the two pages compared dot by dot: 190 the same to the byte, 229 differ, and the greatest step on
+  any dot is 2 of 255 (7,869,037 dots by 1, 312 by 2). The 22 menu screens that draw the set differ, the 23
+  screens of the ride do not. Cause, measured on the 100 pairs in the same browser: decoded with no mixing of the
+  alpha the two are the same on every dot; decoded as the page does, 99 of 100 differ on half-clear dots alone
+  (the browser's WebP decoder rounds the mixing another way than its PNG decoder). No blocker. A stored picture
+  of a menu held by its exact bytes would move on that sha; which tests hold one so: UNKNOWN.
+- a slow phone, Safari: UNKNOWN, not measured.
+MEASURED: the ledger made on 9687b152's tree (exit 0, restored): peak 286.0 to 282.5 MB of the ledger's 300; kept
+of the menus 15,511,002 to 12,773,605 B, of the over 3,076,986 to 2,293,694 B (3,520,689 B less together); base
+71,071,012 B and every loaded size not moved; the LA1 forecast 294.2 to 295.2 becomes 290.7 to 291.6 MB. Builds
+exit 0: 996 files, 158,083,048 B (PNG) and 154,562,661 B (WebP). The lead has ruled nothing on KIT 108 (5:18 PM).
 
 ## Dec 7, 2026, 12:30 PM MT: the played row of picture memory written on the last cut of T57 (d7f73127)
 

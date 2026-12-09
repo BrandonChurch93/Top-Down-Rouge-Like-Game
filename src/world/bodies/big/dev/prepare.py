@@ -540,7 +540,7 @@ def recipe(body, plan, prompts, folder):
                else "this card's \"to be drawn independently at boss size, not upscaled\"")
         a(f"- PICK (`game-plan/ENEMIES-bosses.md` l.623, \"each giant is a separate painting\"; {own}): the look is painted anew from {"the plan's working painting of the giant" if work else "the parent"}, and the keys from the look; no key of the regular is enlarged.")
     a(f"- PICK ({cite(plan['size'])}): {"the approved painting's" if plan['drawn'] else "the look's"} own length will stand for the class Giant's drawn length; the number is the plan's and is read from its table when `part.json` is made, not typed here.")
-    a(f"- PICK ({cite(plan['apart'])}): the keys are whole painted keys moved by squash and tilt by code, as the Keep's three big bodies stand today (`kit/03-METHOD.md`, the named fallback, open until Brandon names the account's plan). The parts the card names as painted apart are NOT prepared as layers; that waits on the same answer.")
+    a(f"- PICK ({cite(plan['apart'])}): the keys are whole painted keys moved by squash and tilt by code, as the Keep's three big bodies stand today (`kit/03-METHOD.md`, the named fallback). The parts the card names as painted apart are NOT prepared as layers, and none is made before the lead's word (no take without it).")
     for t in sheets:
         if t.get('pick'):
             a(f"- PICK (`{t['file']}`; " + '; '.join(cite(c) for c in t['card']) + f"): {t['pick']}")

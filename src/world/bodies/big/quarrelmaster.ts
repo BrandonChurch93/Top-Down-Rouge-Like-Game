@@ -29,6 +29,7 @@ import { buildData } from '../../../sim/contract/data';
 import { marksmanKit } from '../../../sim/boss/marksman';
 import type { MarksmanKit } from '../../../sim/boss/marksman';
 import { settingNumber } from '../../../data/index';
+import { crankGlint } from '../../effects/crank';
 import { easeInOut, easeOut } from '../clip';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
@@ -240,6 +241,23 @@ function jamPose(clips: BigClips, quick: number): (at: BigMoment, now: number) =
 }
 
 /**
+ * HIS DEATH IN THE RELOAD: THE FALL BEGINS ON HIS KNEE. In the Reload he is down on one knee, winded (the keys
+ * open-1 and open-2); the first key of his fall, death-1, stands. RULED by the lead on Dec 8, 2026, 3:31 AM MT
+ * on the look's sheets (a63d74e7, the Bridge of LA1.8 on the upright phone, the game as it was beside the look):
+ * "HIS DEATH IN THE OPENING: THE WAY OF THE LOOK, YES, TO BE BUILT. Today a body on its knee stands up to die;
+ * the winded key kept through the hitstop and the fall begun on the kneeling key reads right. The bow tipping is
+ * NOT painted now." And at 3:41 AM MT: "Named NOW for the Quarrelmaster alone (death-2)."
+ * THE KEY: the second of his three (keys/death-2.png), in which he kneels, the bow fallen. It stands through the
+ * first key's ticks and its own (./big.ts, BigClips.openFall and `bigPoseAt`). THE WORD that he died in the
+ * Reload is the scene's bit `open` kept on the dead item (src/scenes/level/model.ts, layDead), read by
+ * bigMomentOf; through the hitstop the same bit holds the winded key (./layered.ts, layeredPoseAt; ./big.ts).
+ * NOT PAINTED and missed by it: the bow going from upright on its butt (the winded keys) to flat on the ground
+ * (death-2). A death with no such bit is the death of before: flinch-1 through the hitstop, the fall from death-1.
+ * To undo: this word and its line in the clips of `quarrelmasterBody`.
+ */
+const KNEE_FALL = 2;
+
+/**
  * The moment the clips are asked with. The rules walk him in his rest (src/sim/boss/marksman.ts, `act`: he
  * backs off while the rider is nearer than he keeps), and the bag's word stays `rest`: a rest in which he
  * moves shows the walk (and no opening: the Reload is the bag's `opening`, in which he stands). The bag's
@@ -262,14 +280,18 @@ export function quarrelmasterBody(part: PartName & LayeredPart = QUARRELMASTER_P
   for (const [clip, least] of [['move', 1], ['rest', 2], ['flinch', 1], ['entry', 3], ['brace', 1], ['bow', 1], ['bowdown', 1], ['hood', 1]] as const) {
     if (n(clip) < least) throw new Error(`The part ${part} holds ${n(clip)} keys of the clip ${clip}; the Quarrelmaster's poses stand on ${least}`);
   }
+  const held = new Set<string>();
+  for (const [clip, count] of Object.entries(keys.clips)) for (let i = 1; i <= count; i++) held.add(`${clip}-${i}`);
+  // the down layer's turn, where the layers name one: every frame of it the part's
+  for (const frame of l.downTurn ?? []) {
+    if (!held.has(frame)) throw new Error(`The part ${part} holds no frame ${frame}, which its layers name for the down layer's turn`);
+  }
   // his stronger form, where the part holds it: a whole key for every whole key of the plain form, and every frame its layers name
   if (l.stronger) {
     for (const clip of ['death', 'open'] as const) {
       if (n(STRONGER_KEY + clip) !== n(clip)) throw new Error(`The part ${part} holds ${n(STRONGER_KEY + clip)} keys of the clip ${STRONGER_KEY}${clip}; the stronger form stands on the plain form's ${n(clip)}`);
     }
-    const held = new Set<string>();
-    for (const [clip, count] of Object.entries(keys.clips)) for (let i = 1; i <= count; i++) held.add(`${clip}-${i}`);
-    for (const frame of [...l.stronger.crankTurn, STRONGER_DOWN_FRAME]) {
+    for (const frame of [...l.stronger.crankTurn, ...(l.stronger.downTurn ?? []), STRONGER_DOWN_FRAME]) {
       if (!held.has(frame)) throw new Error(`The part ${part} holds no frame ${frame}, which its stronger form's layers name`);
     }
   }
@@ -283,6 +305,7 @@ export function quarrelmasterBody(part: PartName & LayeredPart = QUARRELMASTER_P
     flinch: even(FLINCH_POSES, times.flinch),
     openKeys: n('open'),
     deathKeys: n('death'),
+    openFall: KNEE_FALL,
     attacks: [
       card(FAN, kit.fan, kit.fan.strikeS),
       card(BURST, kit.burst, kit.burst.strikeS),
@@ -296,5 +319,8 @@ export function quarrelmasterBody(part: PartName & LayeredPart = QUARRELMASTER_P
   return {
     id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), layers: l,
     lay: layOf(l, all), momentOf, ownPose: jamPose(clips, ticksOf(settingNumber('boss_flinch_s'))),
+    // the glint of the spinning crank, the effects painter's (src/world/effects/crank.ts): laid on this body's own item by
+    // layeredPainter right after its pictures, on the knuckle knuckleOf tells (the lead's ruling of Dec 7, 2026, 4:57 PM MT)
+    over: crankGlint,
   };
 }

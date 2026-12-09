@@ -1,0 +1,29 @@
+KIT 110, A THIRD RED, FOUND BY MY OWN MEASURE ALONE ON 91a7c986a902763c2c85f70ad1cd2398713b53ca (6:58 to 7:32 PM MT). Written 7:33 PM MT by the clock, Dec 7, 2026, before the cure.
+
+WHY: the register holds a new picture, kit/well.art.chosen.lock.webp, and src/ui/part-edges.json (the third screens helper's table, made by his tests/ui/fit/part-edges.py from the kit's own pictures) has no row of it. Mine to have run before the measure and not run.
+
+=== python3 tests/ui/fit/part-edges.py --check (exit 1), MEASURED ===
+part-edges: src/ui/part-edges.json is not what the pictures give; run tests/ui/fit/part-edges.py
+
+=== npx vitest run tests/ui/caps-on-plates (in the run of the 69 files outside the kit's folder), MEASURED ===
+ FAIL  tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > THE BOUND OF A PLATE THAT FADES (the lead's D1 of 8:08 AM MT): the carried table of the faces' rows is what the script reads from the kit's own pictures, a row of the face while its light is within 4 levels of the face's light beside the word
+AssertionError: expected '1 part-edges: src/ui/part-edges.json …' to match /^0 part-edges: \d+ parts, as carried$/
+
+- Expected:
+/^0 part-edges: \d+ parts, as carried$/
+
++ Received:
+"1 part-edges: src/ui/part-edges.json is not what the pictures give; run tests/ui/fit/part-edges.py"
+
+ ❯ tests/ui/caps-on-plates.test.ts:535:52
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  6 failed | 62 passed | 1 skipped (69)
+      Tests  7 failed | 738 passed | 1 expected fail | 3 skipped (749)
+   Start at  02:28:07
+   Duration  146.68s (tests 86%, import 12%, transform 3%)
+
+exit 1

@@ -6,6 +6,7 @@
 // gates) ...; if a spawn arc has no legally off-camera spot inside the walls on a given tick, that spawn
 // shifts to another open off-camera arc or defers". l.332: flyers are "blocked only by outer map walls".
 // The whole run of each level with every real module, under the bed's rider who steers anew every tick.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -21,6 +22,11 @@ const RIDE_SEED = 20261202;
 const ROUND = 1e-9;
 /** The limit of one ride of this file on the build's machine, in ms: no number of the game. */
 const RIDE_MS = 600_000;
+
+/** The data's folder, and the sha256 of its settings as they lie on disk and as the MANIFEST names them. */
+const DATA_DIR = path.resolve(__dirname, '../../..', 'src', 'data');
+const settingsOnDisk = (): string => createHash('sha256').update(fs.readFileSync(path.join(DATA_DIR, 'settings.json'))).digest('hex');
+const settingsNamed = (): string => (JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'MANIFEST.json'), 'utf8')) as { files: Record<string, string> }).files['settings.json']!;
 
 const land = data.level(start.level).land;
 const idOf = (level: number): LevelId => levelId({ land, level });
@@ -266,18 +272,38 @@ describe('the walls\' seam: an Open Field does not move', () => {
   const files = fs.readdirSync(folder).filter((n) => n.endsWith('.json')).sort().map((n) => ({ name: n, file: JSON.parse(fs.readFileSync(path.join(folder, n), 'utf8')) as ReplayFile }));
   const shortest = [...files].sort((a, b) => a.file.inputs.length - b.file.inputs.length || (a.name < b.name ? -1 : 1))[0]!;
 
-  it(`WALLS: the stored ride replays/${shortest.name} of LA1.1 plays equal at every checkpoint and at its end`, { timeout: RIDE_MS }, () => {
+  it(`WALLS: the stored ride replays/${shortest.name} of LA1.1 plays equal at every checkpoint and at its end`, { timeout: RIDE_MS }, ({ skip }) => {
     expect(data.level(shortest.file.start.level).id).toBe(start.level);
     const made = createSim(shortest.file.start, shortest.file.seed, 'computer', buildModules());
     expect(made.state.field.bounds).toBeUndefined();
+    // A stored ride that carries no row of its own starts at the view the settings name (contract, RunStart.
+    // fieldZoomStart: "Absent in a ride that gives none: the setting stands"; "The start is hashed whole", so
+    // it cannot be played at a named view either). A measure at the other view turns src/data/settings.json
+    // on disk and leaves the MANIFEST: the data's hash, which the loop's refusal reads, is the MANIFEST's and
+    // does not see it, and the ride then differs from its first checkpoint (tick 0), on main as here.
+    // PICK (the lead's rule of the closer view names no way for a stored ride at the other view; BALANCE-
+    // feel.md l.398 is about the walls, not the view): where the settings on disk are not the file the
+    // MANIFEST names, the ride is of another data set and is not judged here; it says so by name with its
+    // reason and is counted as skipped, never as a pass (the lead, Dec 8, 2026, 2:30 AM MT: "the test says
+    // the stored ride NOT JUDGED, by name and with its reason printed, never as a pass; at the datas own
+    // view it is held whole"). To undo: this block.
+    if (settingsOnDisk() !== settingsNamed()) {
+      const why = `WALLS: replays/${shortest.name}: NOT JUDGED: the settings on disk are not the file the MANIFEST names (a measure at another view), so the ride is of another data set`;
+      console.log(why);
+      skip(why);
+    }
     let check;
     try {
       check = checkReplay(shortest.file, buildModules());
     } catch (error) {
       // A tree that carries a data rev holds rides of another data set until the lead stores them anew: the
-      // loop refuses such a file by name, and this test cannot judge it. It says so and holds nothing.
+      // loop refuses such a file by name, and this test cannot judge it. It says so by name with its reason
+      // and is counted as skipped, never as a pass (the lead, Dec 8, 2026, 3:07 AM MT: "turned to the same
+      // skip with its reason").
       if (!(error instanceof ReplayDataSetError)) throw error;
-      console.log(`WALLS: replays/${shortest.name}: REFUSED as a ride of another data set, NOT JUDGED here (${error.message.slice(0, 120)})`);
+      const why = `WALLS: replays/${shortest.name}: NOT JUDGED: REFUSED as a ride of another data set (${error.message.slice(0, 120)})`;
+      console.log(why);
+      skip(why);
       return;
     }
     console.log(`WALLS: replays/${shortest.name}: ${check.matched} of ${check.checkpoints} checkpoints equal, the end ${check.endEqual ? 'equal' : 'NOT equal'}`);

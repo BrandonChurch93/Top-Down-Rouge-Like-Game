@@ -3364,6 +3364,25 @@
       ],
       "sha256": "1d42eaf8a1b77846daf19f5da5382414067a2e0bbcb16561d8fcd29fc23134ee"
     },
+    "well.art.chosen.lock": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 110 (the scratch and its sheet: KIT 94). THE CHOSEN TILE OF THE CHEST'S LOCKS: a WORKING PICTURE, NOT APPROVED, and no new painting: the kit's own picture of a chosen tile (original/redraw/well.art.chosen.png, the record's, not judged), cut once to the widest a tile of the carried moment chest_lock_in is drawn. The lead's order of Dec 7, 2026, 6:21 PM MT: \"THE LOCK (O1923) was ruled Dec 6: the row well.art.chosen.lock lands WITH the carry of chest_lock_in, after my look at one sheet both ways in the four windows\"; his ruling of 6:25 PM MT: \"ONE sha over 9b4a108d with a015b1f7 merged in, the SAFE state: well.art.chosen held for a ride and a PNG again, the row well.art.chosen.lock beside it and not drawn yet\"; his ruling of 6:29 PM MT: \"The rule of Dec 5, 1:53 AM stands: the row is cut 400 x 383, the widest it is drawn in any window the game is shown or recorded in\". WHY A ROW OF ITS OWN: the twelve carried layouts chest/chest_lock_in_* name well.art.chosen, the menus' picture of 564 x 540, on three tiles each, on a screen of a ride; held through a ride that picture loads 1,218,240 B for tiles drawn at 270 x 258 at most in a judged window. The piece (lock/well.art.chosen.lock.png, made by lock/make.py) is that picture byte for byte under its own name; the trim cuts it once (pipeline/art/ui_kit.trim.mjs CUT_TO, the composer's measure, not typed). Its well is the large picture's, reduced with it. KIT 111: HELD FOR A RIDE from the rev before the binder's (the lead, Dec 7, 2026, 8:07 PM MT: \"YES, the child first, the lock held for a ride\"), because the chest's binder gives a tile this name where the register holds the row and builds the name from pieces, which no watch of the kit sees. Until his piece lands the layouts' own name is drawn and the large picture rides beside this one.",
+      "well": [
+        10,
+        13,
+        10,
+        13
+      ],
+      "original": "lock/well.art.chosen.lock.png",
+      "take": "original/redraw/well.art.chosen.png",
+      "take_sha256": "507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358",
+      "size": [
+        564,
+        540
+      ],
+      "sha256": "507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358"
+    },
     "art.title.computer": {
       "kind": "piece",
       "status": "not approved",
@@ -3873,6 +3892,154 @@
         230
       ],
       "sha256": "0bb599ca5aac6125212900acb68114316243771b0b633c8943e2cf522cba7b63"
+    },
+    "icon.status.bleed": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 117. THE STATUS MARK OF BLEED FOR THE ROW UNDER A BOSS'S BAR: a WORKING PICTURE, NOT APPROVED, and no new painting (the lead's order of Dec 8, 2026, 3:31 AM MT: \"KIT 117, THE FIVE STATUS MARKS AS PARTS OF THE KIT, for the row under the bar of a boss (O2008, ruled now, built by screens_helper_3): Bleed, Burn, Chill (the flake alone; its pips are code), Rot, Shock. THE SAME PIXELS as the painted marks of look B that the marks painter draws over a foe (he sends you the files and the chip sizes in one line). Each cut to its drawn pixels, so a binder can lay the tops level\"; his word of 3:44 AM MT: \"the five parts serve BOTH 16 and 24 on the computer without a new cut later: your pick how (one cut drawn smaller, or two cuts)\"). The piece is the marks painter's file of the look B, `assets-src/marks/status/bleed.png` of his sha eb5f891a69d110963b11ab827aec04a1be10227a, BYTE FOR BYTE (32 x 48 px; his mail of Dec 8, 2026, 3:33 AM MT names its sha256, which assets-src/ui-kit/status/make.py `--check` holds): the same pixels as the mark he draws over a foe, cut by his script to its drawn px (a drawn px on each of its four edges), so a row laid by the pictures' tops stands level. His script (src/world/marks/dev/status-cut.mjs) cut it from the reference `assets-src/fx-status/original/st1_marks_bare.png` (gpt_image_2_6_flare, the effects painter's row of ASSETS.md), untouched; the kit holds that reference byte for byte as its `take`, so the shipped file is traced to its marked original. PICK, ONE CUT DRAWN SMALLER: the kit ships the piece as it is and reduces nothing; every window draws it at or under its cut (the third screens helper lays the five at one scale, the tallest as high as the chip hud_status_chip_pt). RECIPE.md, KIT 117, says what a second cut would cost. Laid by code by the third screens helper's row (src/ui/status-row.ts, his mail of 3:46 AM MT); no carried layout names it. Held for a ride.",
+      "original": "status/bleed.png",
+      "take": "original/picked/st1_marks_bare.png",
+      "take_from": "assets-src/fx-status/original/st1_marks_bare.png",
+      "take_sha256": "3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db",
+      "size": [
+        32,
+        48
+      ],
+      "sha256": "e02e41f16fd02a252d682a34c38de2c381f88b8c549b4640f2620ab1bc615ab1"
+    },
+    "icon.status.burn": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 117. THE STATUS MARK OF BURN FOR THE ROW UNDER A BOSS'S BAR: a WORKING PICTURE, NOT APPROVED, and no new painting (the lead's order of Dec 8, 2026, 3:31 AM MT: \"KIT 117, THE FIVE STATUS MARKS AS PARTS OF THE KIT, for the row under the bar of a boss (O2008, ruled now, built by screens_helper_3): Bleed, Burn, Chill (the flake alone; its pips are code), Rot, Shock. THE SAME PIXELS as the painted marks of look B that the marks painter draws over a foe (he sends you the files and the chip sizes in one line). Each cut to its drawn pixels, so a binder can lay the tops level\"; his word of 3:44 AM MT: \"the five parts serve BOTH 16 and 24 on the computer without a new cut later: your pick how (one cut drawn smaller, or two cuts)\"). The piece is the marks painter's file of the look B, `assets-src/marks/status/burn.png` of his sha eb5f891a69d110963b11ab827aec04a1be10227a, BYTE FOR BYTE (48 x 59 px; his mail of Dec 8, 2026, 3:33 AM MT names its sha256, which assets-src/ui-kit/status/make.py `--check` holds): the same pixels as the mark he draws over a foe, cut by his script to its drawn px (a drawn px on each of its four edges), so a row laid by the pictures' tops stands level. His script (src/world/marks/dev/status-cut.mjs) cut it from the reference `assets-src/fx-status/original/st1_marks_bare.png` (gpt_image_2_6_flare, the effects painter's row of ASSETS.md), untouched; the kit holds that reference byte for byte as its `take`, so the shipped file is traced to its marked original. PICK, ONE CUT DRAWN SMALLER: the kit ships the piece as it is and reduces nothing; every window draws it at or under its cut (the third screens helper lays the five at one scale, the tallest as high as the chip hud_status_chip_pt). RECIPE.md, KIT 117, says what a second cut would cost. Laid by code by the third screens helper's row (src/ui/status-row.ts, his mail of 3:46 AM MT); no carried layout names it. Held for a ride.",
+      "original": "status/burn.png",
+      "take": "original/picked/st1_marks_bare.png",
+      "take_from": "assets-src/fx-status/original/st1_marks_bare.png",
+      "take_sha256": "3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db",
+      "size": [
+        48,
+        59
+      ],
+      "sha256": "fe7dfaa16afb9878d16600aa9782ba9c4ffd083b18b9c8ddf46616414f4bfcb8"
+    },
+    "icon.status.chill": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 117. THE STATUS MARK OF CHILL FOR THE ROW UNDER A BOSS'S BAR: a WORKING PICTURE, NOT APPROVED, and no new painting (the lead's order of Dec 8, 2026, 3:31 AM MT: \"KIT 117, THE FIVE STATUS MARKS AS PARTS OF THE KIT, for the row under the bar of a boss (O2008, ruled now, built by screens_helper_3): Bleed, Burn, Chill (the flake alone; its pips are code), Rot, Shock. THE SAME PIXELS as the painted marks of look B that the marks painter draws over a foe (he sends you the files and the chip sizes in one line). Each cut to its drawn pixels, so a binder can lay the tops level\"; his word of 3:44 AM MT: \"the five parts serve BOTH 16 and 24 on the computer without a new cut later: your pick how (one cut drawn smaller, or two cuts)\"). The piece is the marks painter's file of the look B, `assets-src/marks/status/chill.png` of his sha eb5f891a69d110963b11ab827aec04a1be10227a, BYTE FOR BYTE (53 x 58 px; his mail of Dec 8, 2026, 3:33 AM MT names its sha256, which assets-src/ui-kit/status/make.py `--check` holds): the same pixels as the mark he draws over a foe, cut by his script to its drawn px (a drawn px on each of its four edges), so a row laid by the pictures' tops stands level. THE FLAKE ALONE: the pips of its stacks are laid by code and are no px of this picture. His script (src/world/marks/dev/status-cut.mjs) cut it from the reference `assets-src/fx-status/original/st1_marks_bare.png` (gpt_image_2_6_flare, the effects painter's row of ASSETS.md), untouched; the kit holds that reference byte for byte as its `take`, so the shipped file is traced to its marked original. PICK, ONE CUT DRAWN SMALLER: the kit ships the piece as it is and reduces nothing; every window draws it at or under its cut (the third screens helper lays the five at one scale, the tallest as high as the chip hud_status_chip_pt). RECIPE.md, KIT 117, says what a second cut would cost. Laid by code by the third screens helper's row (src/ui/status-row.ts, his mail of 3:46 AM MT); no carried layout names it. Held for a ride.",
+      "original": "status/chill.png",
+      "take": "original/picked/st1_marks_bare.png",
+      "take_from": "assets-src/fx-status/original/st1_marks_bare.png",
+      "take_sha256": "3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db",
+      "size": [
+        53,
+        58
+      ],
+      "sha256": "597587afda8cc89e6901c394098f6c47a320f68017bb99cc1c23657b0119aa76"
+    },
+    "icon.status.rot": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 117. THE STATUS MARK OF ROT FOR THE ROW UNDER A BOSS'S BAR: a WORKING PICTURE, NOT APPROVED, and no new painting (the lead's order of Dec 8, 2026, 3:31 AM MT: \"KIT 117, THE FIVE STATUS MARKS AS PARTS OF THE KIT, for the row under the bar of a boss (O2008, ruled now, built by screens_helper_3): Bleed, Burn, Chill (the flake alone; its pips are code), Rot, Shock. THE SAME PIXELS as the painted marks of look B that the marks painter draws over a foe (he sends you the files and the chip sizes in one line). Each cut to its drawn pixels, so a binder can lay the tops level\"; his word of 3:44 AM MT: \"the five parts serve BOTH 16 and 24 on the computer without a new cut later: your pick how (one cut drawn smaller, or two cuts)\"). The piece is the marks painter's file of the look B, `assets-src/marks/status/rot.png` of his sha eb5f891a69d110963b11ab827aec04a1be10227a, BYTE FOR BYTE (50 x 52 px; his mail of Dec 8, 2026, 3:33 AM MT names its sha256, which assets-src/ui-kit/status/make.py `--check` holds): the same pixels as the mark he draws over a foe, cut by his script to its drawn px (a drawn px on each of its four edges), so a row laid by the pictures' tops stands level. His script (src/world/marks/dev/status-cut.mjs) cut it from the reference `assets-src/fx-status/original/st1_marks_bare.png` (gpt_image_2_6_flare, the effects painter's row of ASSETS.md), untouched; the kit holds that reference byte for byte as its `take`, so the shipped file is traced to its marked original. PICK, ONE CUT DRAWN SMALLER: the kit ships the piece as it is and reduces nothing; every window draws it at or under its cut (the third screens helper lays the five at one scale, the tallest as high as the chip hud_status_chip_pt). RECIPE.md, KIT 117, says what a second cut would cost. Laid by code by the third screens helper's row (src/ui/status-row.ts, his mail of 3:46 AM MT); no carried layout names it. Held for a ride.",
+      "original": "status/rot.png",
+      "take": "original/picked/st1_marks_bare.png",
+      "take_from": "assets-src/fx-status/original/st1_marks_bare.png",
+      "take_sha256": "3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db",
+      "size": [
+        50,
+        52
+      ],
+      "sha256": "775b935325e67bd5d1b55b35e47ee4ec7537369cd0c5e80a495ea2b3fe4111e8"
+    },
+    "icon.status.shock": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 117. THE STATUS MARK OF SHOCK FOR THE ROW UNDER A BOSS'S BAR: a WORKING PICTURE, NOT APPROVED, and no new painting (the lead's order of Dec 8, 2026, 3:31 AM MT: \"KIT 117, THE FIVE STATUS MARKS AS PARTS OF THE KIT, for the row under the bar of a boss (O2008, ruled now, built by screens_helper_3): Bleed, Burn, Chill (the flake alone; its pips are code), Rot, Shock. THE SAME PIXELS as the painted marks of look B that the marks painter draws over a foe (he sends you the files and the chip sizes in one line). Each cut to its drawn pixels, so a binder can lay the tops level\"; his word of 3:44 AM MT: \"the five parts serve BOTH 16 and 24 on the computer without a new cut later: your pick how (one cut drawn smaller, or two cuts)\"). The piece is the marks painter's file of the look B, `assets-src/marks/status/shock.png` of his sha eb5f891a69d110963b11ab827aec04a1be10227a, BYTE FOR BYTE (48 x 51 px; his mail of Dec 8, 2026, 3:33 AM MT names its sha256, which assets-src/ui-kit/status/make.py `--check` holds): the same pixels as the mark he draws over a foe, cut by his script to its drawn px (a drawn px on each of its four edges), so a row laid by the pictures' tops stands level. His script (src/world/marks/dev/status-cut.mjs) cut it from the reference `assets-src/fx-status/original/st2_marks_badge.png` (gpt_image_2_6_flare, the effects painter's row of ASSETS.md), untouched; the kit holds that reference byte for byte as its `take`, so the shipped file is traced to its marked original. PICK, ONE CUT DRAWN SMALLER: the kit ships the piece as it is and reduces nothing; every window draws it at or under its cut (the third screens helper lays the five at one scale, the tallest as high as the chip hud_status_chip_pt). RECIPE.md, KIT 117, says what a second cut would cost. Laid by code by the third screens helper's row (src/ui/status-row.ts, his mail of 3:46 AM MT); no carried layout names it. Held for a ride.",
+      "original": "status/shock.png",
+      "take": "original/picked/st2_marks_badge.png",
+      "take_from": "assets-src/fx-status/original/st2_marks_badge.png",
+      "take_sha256": "68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6",
+      "size": [
+        48,
+        51
+      ],
+      "sha256": "dd0cd74aba07c7deb410e60c737750c40073f327c5fc535d3e8b5bac599de84f"
+    },
+    "icon.land_badge.snare": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 118. THE LAND BADGE OF IRON SNARES, THE WEAPON FOUND AT THE THIRD LEVEL OF LA2: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/iron_snares.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118.",
+      "original": "badges/snare.png",
+      "take": "original/redraw/icon.land_badge.flame.png",
+      "take_sha256": "cb07f444df7d128b2900138d05d700d8317350265b5b6f966d41a7f7b0722bc8",
+      "size": [
+        71,
+        72
+      ],
+      "sha256": "2e6e1724062dad2246e59b8586f50f97c82ce6b8f3ed42b0ac82a79715eb0fd8"
+    },
+    "icon.land_badge.mire": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 118. THE LAND BADGE OF PLAGUE MIRE, THE WEAPON FOUND AT THE THIRD LEVEL OF LA3: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/plague_mire.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118.",
+      "original": "badges/mire.png",
+      "take": "original/redraw/icon.land_badge.flame.png",
+      "take_sha256": "cb07f444df7d128b2900138d05d700d8317350265b5b6f966d41a7f7b0722bc8",
+      "size": [
+        71,
+        72
+      ],
+      "sha256": "b4b33aacfe18278db43b9fd0134b18f00b2217811e8a093f0867058e1624d4b9"
+    },
+    "icon.land_badge.hatchet": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 118. THE LAND BADGE OF CINDER HATCHETS, THE WEAPON FOUND AT THE THIRD LEVEL OF LA4: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/cinder_hatchets.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118.",
+      "original": "badges/hatchet.png",
+      "take": "original/redraw/icon.land_badge.flame.png",
+      "take_sha256": "cb07f444df7d128b2900138d05d700d8317350265b5b6f966d41a7f7b0722bc8",
+      "size": [
+        71,
+        72
+      ],
+      "sha256": "1e937bf876c9ff2e466d6c32565797c15e602cd663c9fd0cf20920b3f8e0f3c6"
+    },
+    "icon.land_badge.glaive": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 118. THE LAND BADGE OF RIME GLAIVE, THE WEAPON FOUND AT THE THIRD LEVEL OF LA5: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/rime_glaive.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118.",
+      "original": "badges/glaive.png",
+      "take": "original/redraw/icon.land_badge.flame.png",
+      "take_sha256": "cb07f444df7d128b2900138d05d700d8317350265b5b6f966d41a7f7b0722bc8",
+      "size": [
+        71,
+        72
+      ],
+      "sha256": "49c92b6e7d87d4cf1b7cb4af09db7e8c76d0e148bc6b06d46481958b758ad55f"
+    },
+    "icon.land_badge.ray": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 118. THE LAND BADGE OF SAINTS RAY, THE WEAPON FOUND AT THE THIRD LEVEL OF LA6: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/saints_ray.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118.",
+      "original": "badges/ray.png",
+      "take": "original/redraw/icon.land_badge.flame.png",
+      "take_sha256": "cb07f444df7d128b2900138d05d700d8317350265b5b6f966d41a7f7b0722bc8",
+      "size": [
+        71,
+        72
+      ],
+      "sha256": "cdb95ceac58b871e5c45cff03a72d3c20dd813b33d3a5d1734b6af8c1fbe4001"
+    },
+    "icon.land_badge.falcon": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 118. THE LAND BADGE OF STORM FALCONS, THE WEAPON FOUND AT THE THIRD LEVEL OF LA7: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/storm_falcons.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118.",
+      "original": "badges/falcon.png",
+      "take": "original/redraw/icon.land_badge.flame.png",
+      "take_sha256": "cb07f444df7d128b2900138d05d700d8317350265b5b6f966d41a7f7b0722bc8",
+      "size": [
+        71,
+        72
+      ],
+      "sha256": "1cdd0b7a1d5b80bacc654250b9443e6c212ebbf4b7abadeccf36cb4baad2a994"
     },
     "icon.arrow": {
       "kind": "glyph",
