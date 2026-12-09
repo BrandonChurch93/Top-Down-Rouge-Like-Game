@@ -2,6 +2,54 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 9, 2026, 3:28 PM MT: the settings a file of the game names and no test names, as a list of its own (`node pipeline/settings-untested.mjs`; row O1950, the keeper's pick). No data moved.
+
+**WHY** (STATED): the lead's order of 1:51 PM MT, "if you hold none, ask the keeper for the rows of the data". The keeper's answer of 3:12 PM MT: no open row waits on the data alone; "MY PICK for your next, yours to take or leave (rule 24, 6): O1950, in your own folder alone: a test of the data that lists every setting named under src and in no file of tests/ or bots/, so the list is held and each owner sees his own; then one mail to the owners of O1254 and O1448 asking each for his date."
+
+**UNDER IT** (MEASURED): a1cc16110021a0e7a8569c35e9f915354421794e (the lords' measures by name and the first meetings; data set `8e601355deefbd0a480b25aa8244a9eec3355d58570042a7158c0cd47ff10569`), HANDED IN to the lead at 3:27 PM MT by his word of 3:23 PM MT ("send its coming-in now"), before the hour of my own rule (3:31 PM) was out: his order.
+
+**WHAT** (three new files of `pipeline/` and a paragraph of its README; nothing of `src/data/` moved, the data set hash is the same, `src/data/MANIFEST.json` NOT moved by this commit):
+
+- `pipeline/lib/settingsuntested.mjs`: by the same reader as the three other lists (`howNamed` of `pipeline/lib/wordsunread.mjs`; a comment is no reader), for every setting a file of the game outside `src/data/` names whole, how the files of the tests name it: whole, only by a way with a hole (two parts, a template, three pieces), or by no way.
+- `pipeline/settings-untested.mjs`: the list in Markdown, folder by folder of the game, with the plan's file and line, the value as the plan writes it and the files that name it (`--write`, `--root`, `--at`, as the other lists).
+- `pipeline/tests/settingsuntested.test.mjs`: 2 tests on made-up files and names (no line of another owner is read, so no change of the game turns it red).
+
+**PICK: a list and no gate, not a test that holds the list.** Why: a test that fails when a setting is named in the game and in no test would turn another owner's merge red for a test missing in his own folder; the lead ruled the three other lists "a list and no gate" (Dec 6), and I keep to that. The list is in this report, so each owner sees his own. To undo: the lead says he wants a ceiling, and a test of `tests/data` holds the count from that rev on.
+
+**MEASURED on this tree (the head a1cc1611 with these files; 3:20 PM MT):** 1,359 settings; 977 named whole in a file of the game; 940 of them named whole in a test; 18 reached in a test only by a template with a hole; **19 named by no test**. (The scratch scan of Dec 7 said 76 of 1,357: it read the tests' letters whole and the game's quoted names alone, so the two counts are not one measure; what moved between them was not measured name by name.)
+
+| The folder of the game | Named by no test |
+|---|---|
+| src/ui/layouts (5) | `audio_mute_background` (GAME-PLAN-settings.md l.31), `gamepad_prompts` (BALANCE-feel.md l.531), `gamepad_vibration` (BALANCE-feel.md l.530), `single_chest_redraw` (BALANCE.md l.1020), `single_extra_reroll` (BALANCE.md l.1020) |
+| src/world/bodies (3) | `edge_dark_outside_max_L` (BALANCE-feel.md l.214), `hold_shift_min_px` (ENEMIES-animation.md l.70), `veteran_ring_dark_rgb` (LEAD-RULINGS.md l.259) |
+| src/sim/boss (2) | `breaker.charge.range_min_L` (ENEMIES-bosses.md l.259), `marksman.fan.angle_deg` (ENEMIES-bosses.md l.315) |
+| src/world/effects (2) | `shot_rim_bright_L` (BALANCE-feel.md l.477), `shot_settle_L` (BALANCE-feel.md l.482) |
+| src/app/stick-look.ts (1) | `touch_stick_rest_strength` (addenda/038-level-up-keeps-one-margin.md l.11) |
+| src/scenes/level (1) | `camera_shake_max_deg` (BALANCE-feel.md l.464) |
+| src/sim/contract (1) | `quarter_bonus_marks` (BALANCE.md l.1009) |
+| src/sim/weapons (1) | `w_flail_rot_stacks_per_hit` (BALANCE-weapons.md l.1280) |
+| src/ui/binders (1) | `found_weapon_banner_fade_s` (SCREENS-run.md l.927) |
+| src/world/marks (1) | `cone_front_inset_L` (LEAD-RULINGS.md l.588) |
+| src/world/rider (1) | `revive_aura_across_L` (LEAD-RULINGS.md l.658) |
+
+| The folder of the game | Reached in a test only by a template with a hole |
+|---|---|
+| src/sim/weapons (7) | `w_curse_anim_s`, `w_falcons_anim_s`, `w_fireball_anim_s`, `w_glaive_anim_s`, `w_hatchets_anim_s`, `w_runestones_anim_s`, `w_snares_anim_s` |
+| src/world/effects (6) | `w_bulwark_radius_L_evolved`, `w_fireball_radius_L_evolved`, `w_flail_chain_L_evolved`, `w_lance_couch_length_L_evolved`, `w_ray_beams_evolved`, `w_ray_length_L_evolved` |
+| src/sim/boss (1) | `enemy_lord_hurt_radius_L` |
+| src/sound/stages.json, src/ui/layouts (1) | `mutation_blight_blight_veins` |
+| src/ui/layouts (1) | `up_pickup` |
+| src/world/bodies (1) | `enemy_contact_shadow_w_L` |
+| src/world/marks (1) | `enemy_fodder_hurt_radius_L` |
+
+**WHAT THE LIST CANNOT SEE** (said in the lib and at the head of the list): a test that reaches a setting through a table, a view or a ride without its name (the setting is listed though a test would see it move: UNKNOWN for each of the 19 whether that is so), and a test that names a setting and asks nothing of it.
+
+**NOT RED FIRST, said:** the lib stood before its test. SHOWN ABLE TO FAIL on a scratch copy of the lib (removed): 6 changes of the lib, 4 red at first; the test was widened by two made-up files (a setting the game reaches by a template alone; a file of the game that names a setting in a comment alone) and then 6 of 6 red (3:21 PM MT).
+
+**MEASURED, alone on this machine:** `npm run data` 3:21:52 to 3:22:32 PM: exit 0, 1,359 settings, 0 differ, the pipeline's own tests 296 of 296, data set `8e601355deefbd0a480b25aa8244a9eec3355d58570042a7158c0cd47ff10569` (the same). The own list 3:22:32 to 3:28:26 PM: `data:check` 0, plan-values 0, `tsc` 0, 127 files, 861 passed, 0 failed, 0 skipped, build 0. The whole `npm test` NOT run.
+
+**NOT DONE:** no test asks any of the 19 (each is its folder's owner's; the three of `src/sim/contract`, `src/app` and `src/ui/binders` are named to their owners with the others); the second half of the keeper's pick (a line to the owners of O1254 and O1448 for their dates) is sent after this commit, not in it.
+
 ## Dec 9, 2026, 3:05 PM MT: the first meetings of a level in their written order (`views.firstMeetings`), asked by the Land 2 team
 
 **The ask** (the elites' builder for the Land 2 team, Dec 9, 2:45 PM MT, STATED): "the data carries no first-meeting entry of a level in its written order ... so the director takes the roster's order and LA2.4 teaches the Summoner at 60 s before the Flier at 180 s." No answer owed but a sha when the table is in src/data.
