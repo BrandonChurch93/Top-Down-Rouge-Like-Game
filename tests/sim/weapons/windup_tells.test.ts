@@ -218,6 +218,12 @@ describe('the Comet Flail: the tell of a circle\'s blast (BALANCE-weapons.md l.1
     // the making or on the tick before it: the last of a period's ticks by a whole count, the tick after where
     // the sum of a period's shares of a turn falls a hair short of the turn (MEASURED as the data stands: the
     // tick after; named in the weapons builder's report, not mended).
+    // THE SLIP AND ITS RULING (the lead, Dec 8, 2026, 9:43 PM MT): the first ball leaves one step later than
+    // the whole count where the circle is a whole count of steps (comet_flail.ts, `turned`: a sum of shares a
+    // hair short of TURN), "a slip of the kind LR86 names (a rounding slip adds a step), ONE STEP, ONCE A
+    // FUSION. NOT CURED NOW ... the count goes on whole numbers the day a piece opens comet_flail.ts for
+    // another cause, and the line of your test that holds step 60 changes with it": the line below, which
+    // then takes the last of a period's ticks alone, and `closes` above with it.
     expect(casts.slice(1).map((c, i) => c - casts[i]!)).toEqual(casts.slice(1).map(() => fx.ctx.ticks(period)));
     expect([fx.ctx.ticks(period) - 1, fx.ctx.ticks(period)]).toContain(casts[0]);
     const first = blasts(fx, seen, casts);
