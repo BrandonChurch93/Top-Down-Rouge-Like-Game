@@ -1,0 +1,817 @@
+{
+ "main": "c367cc5158ffb162fb0c11c1d3a884822a9460e4",
+ "head": "a083ec27a70273b669043ebad08433277be2b0c1",
+ "picks": {
+  "SEEN": 8,
+  "RIM": 3,
+  "SHOWN_L": {
+   "wide": [
+    3.0,
+    3.0
+   ],
+   "phoneUpright": [
+    3.0,
+    2.2
+   ]
+  }
+ },
+ "read": {
+  "weapon_ground_alpha_max": 0.35
+ },
+ "pieces": {
+  "piece": "assets-src/fx-censer/pieces/curls.png",
+  "sha256": "24385e406e44b10f627812109f197140f84169151956cf03d472b38989f15014",
+  "picks": {
+   "LINES": [
+    1.0,
+    0.66,
+    0.33,
+    0.0
+   ],
+   "BODY_BLUR": 14,
+   "FEATHER": 16,
+   "INK_AT": 2,
+   "BODY_AT": 60
+  },
+  "lines": [
+   {
+    "line": 1.0,
+    "todaysPieceByteForByte": true,
+    "file": "curls-line100.png"
+   },
+   {
+    "line": 0.66,
+    "inkLight": 10.3,
+    "bodyLight": 236.5,
+    "inkPx": 68174,
+    "darkestLightLeft": 80.6,
+    "featherPx": 5.44,
+    "paintedPx": 167167,
+    "pxPaintedIn": 0,
+    "pxWhoseAlphaRose": 0,
+    "alphaSumOfTodays": 0.9464,
+    "file": "curls-line066.png"
+   },
+   {
+    "line": 0.33,
+    "inkLight": 10.3,
+    "bodyLight": 236.5,
+    "inkPx": 68174,
+    "darkestLightLeft": 151.6,
+    "featherPx": 10.72,
+    "paintedPx": 166352,
+    "pxPaintedIn": 0,
+    "pxWhoseAlphaRose": 0,
+    "alphaSumOfTodays": 0.8644,
+    "file": "curls-line033.png"
+   },
+   {
+    "line": 0.0,
+    "inkLight": 10.3,
+    "bodyLight": 236.5,
+    "inkPx": 68174,
+    "darkestLightLeft": 206.9,
+    "featherPx": 16.0,
+    "paintedPx": 165527,
+    "pxPaintedIn": 0,
+    "pxWhoseAlphaRose": 0,
+    "alphaSumOfTodays": 0.7847,
+    "file": "curls-line000.png"
+   }
+  ]
+ },
+ "packs": {
+  "frame": "fx-censer/curls",
+  "rect": [
+   1696,
+   358,
+   334,
+   333
+  ],
+  "sheet": "common-0.webp",
+  "copies": [
+   {
+    "line": 1.0,
+    "pack": "public/assets (the game's own, no copy)"
+   },
+   {
+    "line": 0.66,
+    "pack": "out/work/soft_line/pack-line066",
+    "framePxThatDifferFromTodays": 20454,
+    "sheetOutsideTheFramePxForPx": true,
+    "sheetBytes": 4250164
+   },
+   {
+    "line": 0.33,
+    "pack": "out/work/soft_line/pack-line033",
+    "framePxThatDifferFromTodays": 20444,
+    "sheetOutsideTheFramePxForPx": true,
+    "sheetBytes": 4240596
+   },
+   {
+    "line": 0.0,
+    "pack": "out/work/soft_line/pack-line000",
+    "framePxThatDifferFromTodays": 20591,
+    "sheetOutsideTheFramePxForPx": true,
+    "sheetBytes": 4237838
+   }
+  ],
+  "todaysByThisHandIsThePacksFramePxForPx": true
+ },
+ "cases": {
+  "p wide": {
+   "floor": "p",
+   "window": "wide",
+   "tick": 165,
+   "pxPerL": 106.66666666666667,
+   "stronger": 0.45,
+   "box": [
+    780,
+    396,
+    1142,
+    758
+   ],
+   "riderHurt": {
+    "tick": 165,
+    "hitAt": 117,
+    "endAt": 147,
+    "state": "undefined",
+    "flags": 0,
+    "safetyUntil": 147,
+    "hp": 94.4,
+    "maxHp": 100
+   },
+   "bodiesInTheCut": 2,
+   "gemsInTheCut": 0,
+   "lines": {
+    "100": {
+     "cap": {
+      "pxChanged": 22380,
+      "pxChangedBySeen": 20439,
+      "pxDarkenedBySeen": 8809,
+      "deepestDarkeningStep": 73,
+      "strongestLighteningStep": 72,
+      "pxBeyondTheCircle": 0
+     },
+     "stronger": {
+      "pxChanged": 22701,
+      "pxChangedBySeen": 20601,
+      "pxDarkenedBySeen": 8988,
+      "deepestDarkeningStep": 93,
+      "strongestLighteningStep": 93,
+      "pxBeyondTheCircle": 0
+     },
+     "strongerOverCapDrawn": 1.281,
+     "strongerOverCapWanted": 1.281,
+     "channelValuesReadForIt": 49053,
+     "capAgainstStrongerPx": 22059,
+     "shownAt": {
+      "cap": 0.34901960784313724,
+      "stronger": 0.4470588235294118
+     }
+    },
+    "066": {
+     "cap": {
+      "pxChanged": 21115,
+      "pxChangedBySeen": 18959,
+      "pxDarkenedBySeen": 6653,
+      "deepestDarkeningStep": 47,
+      "strongestLighteningStep": 71,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 12900,
+      "pxThatDifferFromTodaysBySeen": 9010,
+      "pxChangedWhereTodaysChangesNone": 19,
+      "theirDeepestStep": 1
+     },
+     "stronger": {
+      "pxChanged": 21294,
+      "pxChangedBySeen": 19242,
+      "pxDarkenedBySeen": 7019,
+      "deepestDarkeningStep": 61,
+      "strongestLighteningStep": 91,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 13371,
+      "pxThatDifferFromTodaysBySeen": 9294,
+      "pxChangedWhereTodaysChangesNone": 24,
+      "theirDeepestStep": 1
+     },
+     "strongerOverCapDrawn": 1.281,
+     "strongerOverCapWanted": 1.281,
+     "channelValuesReadForIt": 35423,
+     "capAgainstStrongerPx": 20654,
+     "shownAt": {
+      "cap": 0.34901960784313724,
+      "stronger": 0.4470588235294118
+     }
+    },
+    "033": {
+     "cap": {
+      "pxChanged": 20481,
+      "pxChangedBySeen": 17638,
+      "pxDarkenedBySeen": 526,
+      "deepestDarkeningStep": 23,
+      "strongestLighteningStep": 70,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 13437,
+      "pxThatDifferFromTodaysBySeen": 9454,
+      "pxChangedWhereTodaysChangesNone": 22,
+      "theirDeepestStep": 1
+     },
+     "stronger": {
+      "pxChanged": 20670,
+      "pxChangedBySeen": 18051,
+      "pxDarkenedBySeen": 900,
+      "deepestDarkeningStep": 29,
+      "strongestLighteningStep": 90,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 13927,
+      "pxThatDifferFromTodaysBySeen": 9694,
+      "pxChangedWhereTodaysChangesNone": 23,
+      "theirDeepestStep": 1
+     },
+     "strongerOverCapDrawn": 1.281,
+     "strongerOverCapWanted": 1.281,
+     "channelValuesReadForIt": 34460,
+     "capAgainstStrongerPx": 19852,
+     "shownAt": {
+      "cap": 0.34901960784313724,
+      "stronger": 0.4470588235294118
+     }
+    },
+    "000": {
+     "cap": {
+      "pxChanged": 20450,
+      "pxChangedBySeen": 17773,
+      "pxDarkenedBySeen": 2,
+      "deepestDarkeningStep": 8,
+      "strongestLighteningStep": 70,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 13795,
+      "pxThatDifferFromTodaysBySeen": 9572,
+      "pxChangedWhereTodaysChangesNone": 34,
+      "theirDeepestStep": 1
+     },
+     "stronger": {
+      "pxChanged": 20618,
+      "pxChangedBySeen": 18149,
+      "pxDarkenedBySeen": 2,
+      "deepestDarkeningStep": 10,
+      "strongestLighteningStep": 90,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 14256,
+      "pxThatDifferFromTodaysBySeen": 9781,
+      "pxChangedWhereTodaysChangesNone": 40,
+      "theirDeepestStep": 1
+     },
+     "strongerOverCapDrawn": 1.281,
+     "strongerOverCapWanted": 1.281,
+     "channelValuesReadForIt": 39413,
+     "capAgainstStrongerPx": 19910,
+     "shownAt": {
+      "cap": 0.34901960784313724,
+      "stronger": 0.4470588235294118
+     }
+    }
+   },
+   "proved": {
+    "theRideIsOnePxForPx": true,
+    "thePagesHandAtTheCapIsTheRidesOwnStill": true
+   },
+   "shown": [
+    801,
+    417,
+    320,
+    320
+   ]
+  },
+  "p phoneUpright": {
+   "floor": "p",
+   "window": "phoneUpright",
+   "tick": 165,
+   "pxPerL": 128.5889229720473,
+   "stronger": 0.45,
+   "box": [
+    372,
+    1706,
+    810,
+    2144
+   ],
+   "riderHurt": {
+    "tick": 165,
+    "hitAt": null,
+    "endAt": null,
+    "state": "undefined",
+    "flags": 0,
+    "safetyUntil": 0,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "bodiesInTheCut": 0,
+   "gemsInTheCut": 0,
+   "lines": {
+    "100": {
+     "cap": {
+      "pxChanged": 33593,
+      "pxChangedBySeen": 31011,
+      "pxDarkenedBySeen": 13309,
+      "deepestDarkeningStep": 69,
+      "strongestLighteningStep": 73,
+      "pxBeyondTheCircle": 0
+     },
+     "stronger": {
+      "pxChanged": 34053,
+      "pxChangedBySeen": 31222,
+      "pxDarkenedBySeen": 13570,
+      "deepestDarkeningStep": 89,
+      "strongestLighteningStep": 94,
+      "pxBeyondTheCircle": 0
+     },
+     "strongerOverCapDrawn": 1.281,
+     "strongerOverCapWanted": 1.281,
+     "channelValuesReadForIt": 74964,
+     "capAgainstStrongerPx": 33263,
+     "shownAt": {
+      "cap": 0.34901960784313724,
+      "stronger": 0.4470588235294118
+     }
+    },
+    "066": {
+     "cap": {
+      "pxChanged": 31745,
+      "pxChangedBySeen": 28796,
+      "pxDarkenedBySeen": 10109,
+      "deepestDarkeningStep": 44,
+      "strongestLighteningStep": 73,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 19460,
+      "pxThatDifferFromTodaysBySeen": 13706,
+      "pxChangedWhereTodaysChangesNone": 15,
+      "theirDeepestStep": 1
+     },
+     "stronger": {
+      "pxChanged": 31963,
+      "pxChangedBySeen": 29183,
+      "pxDarkenedBySeen": 10640,
+      "deepestDarkeningStep": 57,
+      "strongestLighteningStep": 94,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 20112,
+      "pxThatDifferFromTodaysBySeen": 14130,
+      "pxChangedWhereTodaysChangesNone": 28,
+      "theirDeepestStep": 1
+     },
+     "strongerOverCapDrawn": 1.281,
+     "strongerOverCapWanted": 1.281,
+     "channelValuesReadForIt": 54242,
+     "capAgainstStrongerPx": 31194,
+     "shownAt": {
+      "cap": 0.34901960784313724,
+      "stronger": 0.4470588235294118
+     }
+    },
+    "033": {
+     "cap": {
+      "pxChanged": 30761,
+      "pxChangedBySeen": 26756,
+      "pxDarkenedBySeen": 825,
+      "deepestDarkeningStep": 20,
+      "strongestLighteningStep": 73,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 20288,
+      "pxThatDifferFromTodaysBySeen": 14361,
+      "pxChangedWhereTodaysChangesNone": 24,
+      "theirDeepestStep": 1
+     },
+     "stronger": {
+      "pxChanged": 31003,
+      "pxChangedBySeen": 27344,
+      "pxDarkenedBySeen": 1400,
+      "deepestDarkeningStep": 25,
+      "strongestLighteningStep": 94,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 20971,
+      "pxThatDifferFromTodaysBySeen": 14694,
+      "pxChangedWhereTodaysChangesNone": 26,
+      "theirDeepestStep": 1
+     },
+     "strongerOverCapDrawn": 1.281,
+     "strongerOverCapWanted": 1.281,
+     "channelValuesReadForIt": 52728,
+     "capAgainstStrongerPx": 29864,
+     "shownAt": {
+      "cap": 0.34901960784313724,
+      "stronger": 0.4470588235294118
+     }
+    },
+    "000": {
+     "cap": {
+      "pxChanged": 30764,
+      "pxChangedBySeen": 26942,
+      "pxDarkenedBySeen": 0,
+      "deepestDarkeningStep": 5,
+      "strongestLighteningStep": 73,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 20762,
+      "pxThatDifferFromTodaysBySeen": 14531,
+      "pxChangedWhereTodaysChangesNone": 46,
+      "theirDeepestStep": 1
+     },
+     "stronger": {
+      "pxChanged": 30980,
+      "pxChangedBySeen": 27479,
+      "pxDarkenedBySeen": 0,
+      "deepestDarkeningStep": 7,
+      "strongestLighteningStep": 94,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 21438,
+      "pxThatDifferFromTodaysBySeen": 14837,
+      "pxChangedWhereTodaysChangesNone": 51,
+      "theirDeepestStep": 1
+     },
+     "strongerOverCapDrawn": 1.281,
+     "strongerOverCapWanted": 1.281,
+     "channelValuesReadForIt": 60172,
+     "capAgainstStrongerPx": 30048,
+     "shownAt": {
+      "cap": 0.34901960784313724,
+      "stronger": 0.4470588235294118
+     }
+    }
+   },
+   "proved": {
+    "theRideIsOnePxForPx": true,
+    "thePagesHandAtTheCapIsTheRidesOwnStill": true
+   },
+   "shown": [
+    398,
+    1732,
+    386,
+    283
+   ]
+  },
+  "d wide": {
+   "floor": "d",
+   "window": "wide",
+   "tick": 165,
+   "pxPerL": 106.66666666666667,
+   "stronger": 0.45,
+   "box": [
+    780,
+    396,
+    1142,
+    758
+   ],
+   "riderHurt": {
+    "tick": 165,
+    "hitAt": 117,
+    "endAt": 147,
+    "state": "undefined",
+    "flags": 0,
+    "safetyUntil": 147,
+    "hp": 95,
+    "maxHp": 100
+   },
+   "bodiesInTheCut": 2,
+   "gemsInTheCut": 0,
+   "lines": {
+    "100": {
+     "cap": {
+      "pxChanged": 21980,
+      "pxChangedBySeen": 20157,
+      "pxDarkenedBySeen": 8415,
+      "deepestDarkeningStep": 66,
+      "strongestLighteningStep": 77,
+      "pxBeyondTheCircle": 0
+     },
+     "stronger": {
+      "pxChanged": 22326,
+      "pxChangedBySeen": 20334,
+      "pxDarkenedBySeen": 8603,
+      "deepestDarkeningStep": 84,
+      "strongestLighteningStep": 99,
+      "pxBeyondTheCircle": 0
+     },
+     "strongerOverCapDrawn": 1.281,
+     "strongerOverCapWanted": 1.281,
+     "channelValuesReadForIt": 47664,
+     "capAgainstStrongerPx": 21643,
+     "shownAt": {
+      "cap": 0.34901960784313724,
+      "stronger": 0.4470588235294118
+     }
+    },
+    "066": {
+     "cap": {
+      "pxChanged": 20873,
+      "pxChangedBySeen": 18544,
+      "pxDarkenedBySeen": 5687,
+      "deepestDarkeningStep": 40,
+      "strongestLighteningStep": 77,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 12454,
+      "pxThatDifferFromTodaysBySeen": 8792,
+      "pxChangedWhereTodaysChangesNone": 19,
+      "theirDeepestStep": 1
+     },
+     "stronger": {
+      "pxChanged": 21045,
+      "pxChangedBySeen": 18859,
+      "pxDarkenedBySeen": 6186,
+      "deepestDarkeningStep": 51,
+      "strongestLighteningStep": 99,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 12991,
+      "pxThatDifferFromTodaysBySeen": 9111,
+      "pxChangedWhereTodaysChangesNone": 32,
+      "theirDeepestStep": 1
+     },
+     "strongerOverCapDrawn": 1.281,
+     "strongerOverCapWanted": 1.281,
+     "channelValuesReadForIt": 35541,
+     "capAgainstStrongerPx": 20375,
+     "shownAt": {
+      "cap": 0.34901960784313724,
+      "stronger": 0.4470588235294118
+     }
+    },
+    "033": {
+     "cap": {
+      "pxChanged": 20500,
+      "pxChangedBySeen": 17989,
+      "pxDarkenedBySeen": 111,
+      "deepestDarkeningStep": 14,
+      "strongestLighteningStep": 77,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 13054,
+      "pxThatDifferFromTodaysBySeen": 9233,
+      "pxChangedWhereTodaysChangesNone": 41,
+      "theirDeepestStep": 1
+     },
+     "stronger": {
+      "pxChanged": 20655,
+      "pxChangedBySeen": 18332,
+      "pxDarkenedBySeen": 215,
+      "deepestDarkeningStep": 18,
+      "strongestLighteningStep": 99,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 13570,
+      "pxThatDifferFromTodaysBySeen": 9497,
+      "pxChangedWhereTodaysChangesNone": 46,
+      "theirDeepestStep": 1
+     },
+     "strongerOverCapDrawn": 1.281,
+     "strongerOverCapWanted": 1.281,
+     "channelValuesReadForIt": 38360,
+     "capAgainstStrongerPx": 19829,
+     "shownAt": {
+      "cap": 0.34901960784313724,
+      "stronger": 0.4470588235294118
+     }
+    },
+    "000": {
+     "cap": {
+      "pxChanged": 20416,
+      "pxChangedBySeen": 17841,
+      "pxDarkenedBySeen": 2,
+      "deepestDarkeningStep": 8,
+      "strongestLighteningStep": 77,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 13416,
+      "pxThatDifferFromTodaysBySeen": 9360,
+      "pxChangedWhereTodaysChangesNone": 54,
+      "theirDeepestStep": 1
+     },
+     "stronger": {
+      "pxChanged": 20551,
+      "pxChangedBySeen": 18156,
+      "pxDarkenedBySeen": 2,
+      "deepestDarkeningStep": 10,
+      "strongestLighteningStep": 99,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 13893,
+      "pxThatDifferFromTodaysBySeen": 9575,
+      "pxChangedWhereTodaysChangesNone": 56,
+      "theirDeepestStep": 1
+     },
+     "strongerOverCapDrawn": 1.281,
+     "strongerOverCapWanted": 1.281,
+     "channelValuesReadForIt": 43148,
+     "capAgainstStrongerPx": 19765,
+     "shownAt": {
+      "cap": 0.34901960784313724,
+      "stronger": 0.4470588235294118
+     }
+    }
+   },
+   "proved": {
+    "theRideIsOnePxForPx": true,
+    "thePagesHandAtTheCapIsTheRidesOwnStill": true
+   },
+   "shown": [
+    801,
+    417,
+    320,
+    320
+   ]
+  },
+  "d phoneUpright": {
+   "floor": "d",
+   "window": "phoneUpright",
+   "tick": 165,
+   "pxPerL": 128.5889229720473,
+   "stronger": 0.45,
+   "box": [
+    372,
+    975,
+    810,
+    1413
+   ],
+   "riderHurt": {
+    "tick": 165,
+    "hitAt": null,
+    "endAt": null,
+    "state": "undefined",
+    "flags": 0,
+    "safetyUntil": 0,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "bodiesInTheCut": 2,
+   "gemsInTheCut": 0,
+   "lines": {
+    "100": {
+     "cap": {
+      "pxChanged": 33269,
+      "pxChangedBySeen": 30800,
+      "pxDarkenedBySeen": 12849,
+      "deepestDarkeningStep": 65,
+      "strongestLighteningStep": 75,
+      "pxBeyondTheCircle": 0
+     },
+     "stronger": {
+      "pxChanged": 33820,
+      "pxChangedBySeen": 31037,
+      "pxDarkenedBySeen": 13121,
+      "deepestDarkeningStep": 84,
+      "strongestLighteningStep": 96,
+      "pxBeyondTheCircle": 0
+     },
+     "strongerOverCapDrawn": 1.281,
+     "strongerOverCapWanted": 1.281,
+     "channelValuesReadForIt": 73357,
+     "capAgainstStrongerPx": 32898,
+     "shownAt": {
+      "cap": 0.34901960784313724,
+      "stronger": 0.4470588235294118
+     }
+    },
+    "066": {
+     "cap": {
+      "pxChanged": 31572,
+      "pxChangedBySeen": 28383,
+      "pxDarkenedBySeen": 8754,
+      "deepestDarkeningStep": 39,
+      "strongestLighteningStep": 75,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 19056,
+      "pxThatDifferFromTodaysBySeen": 13439,
+      "pxChangedWhereTodaysChangesNone": 17,
+      "theirDeepestStep": 1
+     },
+     "stronger": {
+      "pxChanged": 31832,
+      "pxChangedBySeen": 28841,
+      "pxDarkenedBySeen": 9520,
+      "deepestDarkeningStep": 50,
+      "strongestLighteningStep": 96,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 19857,
+      "pxThatDifferFromTodaysBySeen": 13920,
+      "pxChangedWhereTodaysChangesNone": 32,
+      "theirDeepestStep": 1
+     },
+     "strongerOverCapDrawn": 1.281,
+     "strongerOverCapWanted": 1.281,
+     "channelValuesReadForIt": 54696,
+     "capAgainstStrongerPx": 30963,
+     "shownAt": {
+      "cap": 0.34901960784313724,
+      "stronger": 0.4470588235294118
+     }
+    },
+    "033": {
+     "cap": {
+      "pxChanged": 30959,
+      "pxChangedBySeen": 27491,
+      "pxDarkenedBySeen": 144,
+      "deepestDarkeningStep": 13,
+      "strongestLighteningStep": 75,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 19907,
+      "pxThatDifferFromTodaysBySeen": 14107,
+      "pxChangedWhereTodaysChangesNone": 37,
+      "theirDeepestStep": 1
+     },
+     "stronger": {
+      "pxChanged": 31232,
+      "pxChangedBySeen": 27998,
+      "pxDarkenedBySeen": 299,
+      "deepestDarkeningStep": 17,
+      "strongestLighteningStep": 96,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 20731,
+      "pxThatDifferFromTodaysBySeen": 14485,
+      "pxChangedWhereTodaysChangesNone": 48,
+      "theirDeepestStep": 1
+     },
+     "strongerOverCapDrawn": 1.281,
+     "strongerOverCapWanted": 1.281,
+     "channelValuesReadForIt": 59006,
+     "capAgainstStrongerPx": 30168,
+     "shownAt": {
+      "cap": 0.34901960784313724,
+      "stronger": 0.4470588235294118
+     }
+    },
+    "000": {
+     "cap": {
+      "pxChanged": 30896,
+      "pxChangedBySeen": 27238,
+      "pxDarkenedBySeen": 0,
+      "deepestDarkeningStep": 7,
+      "strongestLighteningStep": 75,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 20402,
+      "pxThatDifferFromTodaysBySeen": 14279,
+      "pxChangedWhereTodaysChangesNone": 60,
+      "theirDeepestStep": 1
+     },
+     "stronger": {
+      "pxChanged": 31100,
+      "pxChangedBySeen": 27739,
+      "pxDarkenedBySeen": 2,
+      "deepestDarkeningStep": 10,
+      "strongestLighteningStep": 96,
+      "pxBeyondTheCircle": 0,
+      "pxThatDifferFromTodays": 21179,
+      "pxThatDifferFromTodaysBySeen": 14615,
+      "pxChangedWhereTodaysChangesNone": 67,
+      "theirDeepestStep": 1
+     },
+     "strongerOverCapDrawn": 1.281,
+     "strongerOverCapWanted": 1.281,
+     "channelValuesReadForIt": 66242,
+     "capAgainstStrongerPx": 30062,
+     "shownAt": {
+      "cap": 0.34901960784313724,
+      "stronger": 0.4470588235294118
+     }
+    }
+   },
+   "proved": {
+    "theRideIsOnePxForPx": true,
+    "thePagesHandAtTheCapIsTheRidesOwnStill": true
+   },
+   "shown": [
+    398,
+    1001,
+    386,
+    283
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - The Censers curls with a softer line by paint alone, todays beside three strengths, at the cap and at 0.45, the palest paving, computer at true size, nothing built, no take - main c367cc51 under a083ec27 - 1354x1456.png",
+   "bytes": 777940,
+   "px": [
+    1354,
+    1456
+   ]
+  },
+  {
+   "file": "Dusk Knight - The Censers curls with a softer line by paint alone, todays beside three strengths, at the cap and at 0.45, the palest paving, upright phone at true size, nothing built, no take - main c367cc51 under a083ec27 - 1618x1306.png",
+   "bytes": 762371,
+   "px": [
+    1618,
+    1306
+   ]
+  },
+  {
+   "file": "Dusk Knight - The Censers curls with a softer line by paint alone, todays beside three strengths, at the cap and at 0.45, the darkest floor, computer at true size, nothing built, no take - main c367cc51 under a083ec27 - 1354x1456.png",
+   "bytes": 737304,
+   "px": [
+    1354,
+    1456
+   ]
+  },
+  {
+   "file": "Dusk Knight - The Censers curls with a softer line by paint alone, todays beside three strengths, at the cap and at 0.45, the darkest floor, upright phone at true size, nothing built, no take - main c367cc51 under a083ec27 - 1618x1325.png",
+   "bytes": 729658,
+   "px": [
+    1618,
+    1325
+   ]
+  }
+ ]
+}

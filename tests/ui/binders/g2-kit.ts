@@ -170,3 +170,34 @@ export function totalReads(total: number): string {
   const n = before >= TOTAL_FIGURES ? d.slice(0, before) : `${d.slice(0, before)}${TOTAL_STOP}${d.slice(before, TOTAL_FIGURES)}`;
   return words(TOTAL_SHORT_KEYS[unit - 1]!, { n });
 }
+
+/** The rule between two blocks of the level panel's rows, as the Land view's files name it. */
+export const PANEL_RULE = 'block rule';
+/**
+ * A pane of the level panel's rows with its rule rows closed (a copy): every rule shown stands at the foot of
+ * what is shown over it, and what is shown under it begins there. The height of a rule row and the window's
+ * own height are the plan's rules of the panel, laid by the binder for the level's own rows and held by
+ * tests/ui/binders/land_view-panel.test.ts; a test of the rows' own composition reads the rows without them.
+ * Rules with nothing shown between them (a block the level has not, not yet closed) close as one.
+ */
+export function rulesClosed<P extends LayoutElement>(pane: P): P {
+  const out = structuredClone(pane);
+  const [TOP, TALL] = [1, 3];
+  const all = kids(out).filter((k) => k.box !== undefined);
+  const topOf = (k: LayoutElement): number => k.box![TOP]!;
+  const footOf = (k: LayoutElement): number => k.box![TOP]! + k.box![TALL]!;
+  const move = (k: LayoutElement, to: number): void => { k.box = k.box!.map((n, i) => (i === TOP ? to : n)); };
+  const rows = (): LayoutElement[] => all.filter((k) => k.hidden !== true && k.name !== PANEL_RULE);
+  const done = new Set<LayoutElement>();
+  for (const rule of all.filter((k) => k.hidden !== true && k.name === PANEL_RULE).sort((a, b) => topOf(a) - topOf(b))) {
+    if (done.has(rule)) continue;
+    const over = Math.max(0, ...rows().filter((k) => topOf(k) < topOf(rule)).map(footOf));
+    const below = rows().filter((k) => topOf(k) > topOf(rule));
+    const under = below.length === 0 ? Math.max(over, footOf(rule)) : Math.min(...below.map(topOf));
+    for (const k of all) {
+      if (k.hidden !== true && k.name === PANEL_RULE && !done.has(k) && topOf(k) < under) { move(k, over); done.add(k); }
+      else if (!done.has(k) && topOf(k) >= under) move(k, topOf(k) + over - under);
+    }
+  }
+  return out;
+}

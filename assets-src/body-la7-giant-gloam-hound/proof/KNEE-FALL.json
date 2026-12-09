@@ -1,0 +1,52 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Giant Gloam Hound killed in its opening, the fall key by key from death-1 and from death-2, laid by script at the size of the upright phone, main 17fae168 - 3312x876.jpg",
+ "bytes": 428237,
+ "sha256": "1b483369649e6e7b1ca9117fe064f5e1b8527a419c18517a6d7c1beab91f2f58",
+ "madeFrom": "main 17fae168",
+ "window": "upright phone",
+ "pxAL": 96.4417,
+ "pxALReadFrom": "AT-PLAY-pjam-pdeath.json",
+ "laidBy": "src/world/bodies/big/dev/knee-fall-sheet.py: by script from keys/ and edge/, not by the game's painter",
+ "opening": "open-2",
+ "named": "death-2",
+ "paintHeightPx": {
+  "open-2": 217,
+  "death-1": 422,
+  "death-2": 319,
+  "death-3": 151
+ },
+ "shareOfTheOpening": {
+  "open-2": 1.0,
+  "death-1": 1.94,
+  "death-2": 1.47,
+  "death-3": 0.7
+ },
+ "rows": [
+  {
+   "row": "NO KEY NAMED: the fall from its first key",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-1",
+    "death-2",
+    "death-3"
+   ]
+  },
+  {
+   "row": "THE KEY death-2 NAMED: it stands through the shares before it and its own",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-2",
+    "death-2",
+    "death-3"
+   ]
+  }
+ ],
+ "keysSha256": {
+  "open-2": "483faf16bf2055995a43f8bde9a94a684cf52bb7e3b13e7941138409037b99f7",
+  "death-1": "a5ab3e65ef959a1005b9028ef50b5afdbe9fb91cd8754379cccbc61bf561960f",
+  "death-2": "61a0b00d20a5ed5ccf9f34fea8e090034a5fb3f8f158b1602c865aff25706ab5",
+  "death-3": "2b96d123671a17334a163de4ec896eb53ea627b45b9a32a9f71e6c4843572c83"
+ }
+}

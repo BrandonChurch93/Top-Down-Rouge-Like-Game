@@ -8,8 +8,8 @@
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
 import { atan2 } from '../../core/math';
-import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
-import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
+import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
+import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, PATCH_FADE_LISTED, SHOW_RUNS_OUT, SHOW_RUNS_OUT_WHEN, deathBurstTicks, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
@@ -3514,6 +3514,11 @@ export class SceneModel {
     // shapes of the ground too, as dust of the floor itself: nothing that tells a player a thing is ever
     // veiled by it. To undo: move this one line.
     if (fight) this.foxTrail(state, fight, a);
+    // The fight's neutral grounds (fightGrounds; src/sim/contract/types.ts, FightGround: "ground that is
+    // shown and is no hazard"): with the trail, the first things listed over the floor.
+    // PICK (the contract and the card name no place among the floor's own things): where the Fox's dust
+    // lies, under every danger mark, as ground of the floor itself. To undo: move this one line.
+    if (fight) this.fightGrounds(fight);
     // A line's splash at a death (kit/REQUESTS.md R108; the lead's mail of Dec 4, 2026, 11:16 AM MT: the
     // Rot's splash at a rotted body's death "is listed UNDER the living bodies and OVER the floor"): the
     // death's burst that says a mutation line (isSplash), here on the floor.
@@ -4269,11 +4274,18 @@ export class SceneModel {
     // WHERE IN THE LIST. PICK (the order names no place; the plan's "above the foe"): after every health mark
     // and before the rings of a take and the rider, so that no body and no other body's bar hides a row, and
     // none hides the knight. To undo: the loop moves.
-    // PICKS (the order says "a living body" and no more; each is one condition, easy to undo):
-    //  - none for a body under ground, where no body shows (as the ice: the mapper's row O1217);
-    //  - while the Revive prompt hides the health marks, a body that has one bears its row over its body's
-    //    own top: the picture lists no mark for the row to stand on. To undo: `barsHidden` ends this loop too.
+    // NONE AT ALL WHILE THE REVIVE PROMPT IS UP (the lead's ruling of Dec 8, 2026, 10:53 AM MT, on the marks'
+    // painter's stills of a real ride: "NO STATUS ROW IS LISTED FOR ANY BODY WHILE THE REVIVE PROMPT IS UP,
+    // plain foe or body with a health mark, by the word that hides the bars ... Every row is listed again at
+    // the step the prompt closes, the row of a body with a health mark over its mark as before"): what
+    // stands by the fallen knight reads as his. The same word as the health marks', read on every picture,
+    // nothing kept; the world stands under the prompt, so a row comes back with the foot it had. Before the
+    // ruling a body with a health mark bore its row over its body's own top under the prompt (the scene's
+    // pick of 9:42 AM MT), and the row came down its mark's height in one step and went up again.
+    // PICK (the order says "a living body" and no more; one condition, easy to undo): none for a body under
+    // ground, where no body shows (as the ice: the mapper's row O1217).
     for (const e of bodies) {
+      if (barsHidden) break;
       const row = statusRowLook(e.shown);
       if (row === '' || e.pose === POSE_UNDER || barAtTopShows(state, e.id)) continue;
       if (lookFor('status', row, e.form) === null) continue;
@@ -4885,6 +4897,79 @@ export class SceneModel {
       it.path = places;
       return;
     }
+  }
+
+  /**
+   * THE NEUTRAL GROUNDS OF A FIGHT (the mapper's row O1835; src/sim/contract/types.ts, BossFight.grounds and
+   * FightGround, read with the contract's own groundsOf: "a ground is what the picture may read of it"; the
+   * first is the seam of Crossed Graft, game-plan/boss-cards/LA2-blackwood-weald.md l.32 to l.34). No bag
+   * of the fight is read and nothing is written.
+   * For each ground the fight says, in the fight's order, ONE `warning` whose look is the ground's `kind`:
+   *  - `id` the ground's own ("a ground keeps its number while it stands, so that a picture follows it");
+   *  - `shape` the word of its geometry, and the geometry in the fields a weapon's shape has it in
+   *    (src/contracts/world.ts, WorldItem.shape): circle `x`, `y`, `size`; capsule `x`, `y` and `x2`, `y2`
+   *    its two ends in the rules' order, `size` its radius (nought: a line); ring `x`, `y`, `size` the outer
+   *    radius and `size2` the inner; sector as the ring, with `angle` its way and `arc` its half angle;
+   *  - `since`, `until`, `state` and `stateSince` the ground's own, in ticks of the rules, absent where the
+   *    ground says none: a painter reckons its run with `sink.now`;
+   *  - `value` its side (FightGround.side: 1 or -1, by the ends' order), 0 where none is told;
+   *  - the bit of Reduce motion, as on every mark a painter moves (the roots that "follow under the horse").
+   * No form and no `t`: the ticks say the run.
+   * WITH NO PAINTER OF THE LOOK BY A LINE OF ITS OWN NOTHING IS LISTED, as the facing mark is asked: the
+   * marks' painter of every warning answers a look it does not know with its plain circle (src/world/marks/
+   * index.ts), and the stand-in of a `warning` is a ring of its `size`; neither is a ground any card names
+   * (the lead's word of Dec 8, 2026, 5:37 AM MT: "do not build a stand-in look"). So on a tree whose
+   * painters name no line for a ground's look, the list is as it was before this.
+   * The ground is listed for exactly as long as the fight says it: gone in the list of the step its owner
+   * takes it out, with no fade of the scene's.
+   * NOT DONE: no cut at a map's wall or at the ring's fence (WorldItem.paintCut) is said on it: the seam is
+   * locked "on clear floor" by its card (l.32), and no ground that reaches a wall is written yet.
+   */
+  private fightGrounds(fight: BossFight): void {
+    const said = groundsOf(fight);
+    if (said.length === 0) return;
+    const any = lookFor('warning', '', '');
+    for (const g of said) {
+      const painter = lookFor('warning', g.kind, '');
+      if (painter === null || painter === any) continue;
+      this.fightGround(g);
+    }
+  }
+
+  /** One ground of a fight as its item (fightGrounds). */
+  private fightGround(g: FightGround): void {
+    const s = g.shape;
+    let it: DrawItem;
+    switch (s.kind) {
+      case 'circle':
+        it = this.item('warning', g.id, s.x, s.y, s.r);
+        break;
+      case 'capsule':
+        it = this.item('warning', g.id, s.x0, s.y0, s.r);
+        it.x2 = s.x1;
+        it.y2 = s.y1;
+        break;
+      case 'ring':
+        it = this.item('warning', g.id, s.x, s.y, s.rOuter);
+        it.size2 = s.rInner;
+        break;
+      case 'sector':
+        it = this.item('warning', g.id, s.x, s.y, s.rOuter);
+        it.size2 = s.rInner;
+        it.angle = s.dir;
+        it.arc = s.halfAngle;
+        break;
+      default:
+        throw new Error(`The scene has no row for the shape "${(s as { kind: string }).kind}" of a fight's ground (${g.kind}, ground ${g.id})`);
+    }
+    it.look = g.kind;
+    it.shape = s.kind;
+    it.since = g.since;
+    it.until = g.until;
+    it.state = g.state;
+    it.stateSince = g.stateSince;
+    it.value = g.side ?? 0;
+    if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
   }
 
   /**

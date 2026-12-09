@@ -19,7 +19,7 @@ import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { freshRunUi } from '../../../src/ui/flow';
 import { nameOf } from '../../../src/ui/words';
 import carry from '../../../src/ui/carry/codex_bestiary.json';
-import { FAMILIES, TEXT_SIZES, everyFile, wordFaults } from './screens3_helpers';
+import { FAMILIES, TEXT_SIZES, asCarried, everyFile, wordFaults } from './screens3_helpers';
 import { patience } from '../fit/patience';
 
 // The table of widths is its own chunk of the game: it is here before anything is measured.
@@ -117,7 +117,8 @@ describe('the Bestiary\'s pages of the build\'s own: a land\'s page with a body\
       // The binder lays the road's view on the file as show lays it.
       const bound = structuredClone(p.file.elements);
       bind(bound, { screen: SCREEN, state: null, ui: freshRunUi(), file: p.file, view });
-      expect(bound, where).toEqual(copy);
+      // O2068: with the title of a short header in the middle of its room (src/ui/head-room.ts).
+      expect(bound, where).toEqual(asCarried(copy));
       shown += 1;
     }
     console.log(`bestiary pairs: ${shown} pages of a land and a body shown on the ${laid.length} laid files`);

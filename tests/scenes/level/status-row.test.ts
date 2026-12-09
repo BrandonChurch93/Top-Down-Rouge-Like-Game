@@ -220,17 +220,18 @@ describe('O2055: the row of a body\'s status marks, the scene\'s item', () => {
     expect(Math.abs(row.y - (mark.y - (e.radius * TALL) / 2))).toBeLessThanOrEqual(NEAR);
   }, TEST_MS);
 
-  it('while the Revive prompt hides the health marks, the row of a body that has one stands over its body\'s own top', () => {
+  it('while the Revive prompt is up no row is listed, for a body with a health mark or for a plain foe (the lead\'s ruling of Dec 8, 2026, 10:53 AM MT; no-status-row-under-revive.test.ts holds the steps)', () => {
     paint();
     const b = bed();
     const e = b.living.find((o) => FORMS_WITH_HEALTH.includes(o.form) && !barAtTopShows(b.state, o.id))!;
     show(e, [ROW_STATUSES[0]!]);
+    show(b.plain, [ROW_STATUSES[0]!]);
+    expect(b.rowOf(e)).toBeDefined();
+    expect(b.rowOf(b.plain)).toBeDefined();
     b.state.run.overlay = { kind: REVIVE, inputFrom: b.state.run.gateTick };
     const list = b.list();
     expect(list.some((it) => it.kind === 'health')).toBe(false);
-    const row = list.find((it) => isRow(it) && it.id === e.id)!;
-    expect(row).toBeDefined();
-    expect(Math.abs(row.y - (ownOf(list, e).y - e.radius))).toBeLessThanOrEqual(NEAR);
+    expect(list.filter(isRow).map((it) => it.id)).toEqual([]);
   }, TEST_MS);
 
   it('the rows lie after every health mark and before the rider, one a body', () => {

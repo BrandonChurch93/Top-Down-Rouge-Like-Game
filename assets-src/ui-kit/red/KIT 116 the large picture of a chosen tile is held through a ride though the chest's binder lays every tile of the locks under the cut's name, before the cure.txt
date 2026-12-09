@@ -1,0 +1,54 @@
+KIT 116, THE RED, written before the cure.
+MEASURED Dec 8, 2026, 2:37 AM MT, on a child of agent/world-kit-boss-plate cdd0ffb01ed4347c0c9f8ea04e32892b6195a732 (KIT 115), which holds main 17fae1689f179d3a9914e6574024154ef6e00274: the tree of KIT 115 with tests/world/kit/ui_kit.lock.test.ts as it will stand, no line of the kit changed.
+The run: npx vitest run tests/world/kit/ui_kit.lock.test.ts (1 failed, 4 passed).
+
+WHAT STANDS BEFORE THE CURE, read from public/assets/ui/kit/register.json of this tree:
+  well.art.chosen: file kit/well.art.chosen.png, 564 x 540, hold run, asked_by ["chest","abandon_confirm","buy_confirm","codex_armoury","codex_bestiary","loadout","outfitter","stable"], awaited_by []
+  well.art.chosen.lock: file kit/well.art.chosen.lock.png, 400 x 383, hold run, asked_by [], awaited_by ["chest"]
+THE PICTURE MEMORY BEFORE, by the game's own tool in memory (src/app/doorways/picture-memory.mjs measure(), nothing written):
+  the peak 284448491 B (284.4 MB), the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10; the window counted: ipad; LA1 by LA1.10 131066000 B; the base 119 files 72902052 B; over 40 files 22249704 B; asked 74 files 37448160 B; the menus 93 files 96959116 B; kept 18554343 B; the page 2228232 B; faults 0
+  assets/ui/kit/well.art.chosen.lock.png: base, 400 x 383, 612800 B loaded, hold run, kept 0 B
+  assets/ui/kit/well.art.chosen.png: base, 564 x 540, 1218240 B loaded, hold run, kept 0 B
+
+THE OUTPUT:
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.lock.test.ts (5 tests | 1 failed) 802ms
+   ❯ the chosen tile of the chest's locks: a ride holds the cut alone, and the large picture the layouts name is of the screens outside a ride (5)
+     × builds with no fault; the carried layouts of the locks name the menus' picture on a screen of a ride and the chest's binder lays every such tile under the cut's name, so the large picture is held by no ride, is let go at a land's load and ships as its lossless WebP 19ms
+     ✓ holds a row of the cut: a piece of its own file from the kit's own picture, not approved, its well the large picture's, laid by the chest's binder and by no layout, off the list of the undrawn and held through a ride as its waiter holds it 1ms
+     ✓ cuts it once, from the large picture's own px, to the widest draw of a tile of the locks: no smaller than any tile of a judged window, smaller than the large picture, its sides and its well in the large picture's proportion 5ms
+     ✓ is in the pack as committed, as it is built, and the large picture there as it is built 19ms
+     ✓ THE PROOF THE LIST STANDS ON: the game's own binder, on every carried file of the locks, at every count of places the data names and every count of them locked, leaves the large picture's name on no element that is shown and in no piece the composer lays, and every framed tile wears the cut's name 752ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.lock.test.ts > the chosen tile of the chest's locks: a ride holds the cut alone, and the large picture the layouts name is of the screens outside a ride > builds with no fault; the carried layouts of the locks name the menus' picture on a screen of a ride and the chest's binder lays every such tile under the cut's name, so the large picture is held by no ride, is let go at a land's load and ships as its lossless WebP
+AssertionError: pipeline/art/ui_kit.mjs LAID_AS: expected [] to deeply equal [ { part: 'well.art.chosen', …(4) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "as": "well.art.chosen.lock",
+-     "code": "src/ui/binders/chest.ts",
+-     "moment": "chest_lock_in",
+-     "part": "well.art.chosen",
+-     "screen": "chest",
+-   },
+- ]
++ []
+
+ ❯ tests/world/kit/ui_kit.lock.test.ts:118:136
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  09:36:44
+   Duration  15.78s (import 72%, transform 23%, tests 5%)
+

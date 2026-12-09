@@ -8,13 +8,14 @@
 // WorldItem.picture), and the bodies' painter lays the part that picture names (../../../src/world/bodies/further.ts).
 // So a level of the tougher tier is no longer tougher from its first step, and the record no longer holds "each draw
 // of the level carried the further picture": it holds ONE GATE, that every drawn picture agrees with the word of its
-// body, in each of the two windows, and plain and tougher of one look side by side.
+// body, in each of the four windows (the mapper's row O1995: the iPad and the sideways phone were not done), and plain
+// and tougher of one look side by side, on two sheets of two windows each.
 // The measure is a browser's (src/world/bodies/dev/tougher-level.mjs, a run a window;
 // assets-src/body-common/tougher-level-proof.py), kept in assets-src/body-common/proof/tougher-level.json. The level a
 // look's tougher form is sought in is A WORD OF EACH LOOK. No time of the game is typed here: when a role turns is
 // the director's (src/sim/director/tier.ts), read from the ride.
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
@@ -53,9 +54,15 @@ const M = (existsSync(resolve(RECORD)) ? JSON.parse(readFileSync(resolve(RECORD)
   /** Every window, every level ridden, every regular with a further picture: draws whose picture did not agree with the body's word. */
   disagreements: number;
   /** `<window> <look>`: how many pixels of the plain still differ from the tougher one's. */
-  stillsDiffer: Record<string, number>; sheet: string;
+  stillsDiffer: Record<string, number>;
+  /** The sheets, one for two windows: the computer with the upright phone, the iPad with the sideways phone. */
+  sheets: string[];
 };
-const WINDOWS = ['phoneUpright', 'wide'];
+const WINDOWS = ['ipad', 'phoneSideways', 'phoneUpright', 'wide'];
+/** What each sheet's name says its two windows by. */
+const SHEETS = ['the computer and the upright phone', 'the iPad and the sideways phone'];
+/** A proof sheet is a JPEG of at most 3 MB a file (the lead's standing ruling on proof sheets). Not a number of the game. */
+const PROOF_SHEET_BYTES = 3 * 1024 * 1024;
 const FROM = settingNumber('tier2_from_level');
 const ALL = furtherPictures();
 /** The regulars a window's level showed with the word: measured. The others the window names (`notMet`) with the reason. */
@@ -79,7 +86,7 @@ describe('THE TOUGHER FORM IN THE REAL LEVEL, BODY BY BODY: a regular with a fur
     expect(M!.seed).toBe(JSON.parse(readFileSync(resolve('config/showcase.json'), 'utf8')).seed);
   });
 
-  it('the record is of the computer and the upright phone, each at the size config/showcase.json gives it', () => {
+  it('the record is of the four windows, each at the size config/showcase.json gives it', () => {
     const config = JSON.parse(readFileSync(resolve('config/showcase.json'), 'utf8')) as { windows: Record<string, { width: number; height: number }> };
     expect(Object.keys(M!.windows).sort()).toEqual(WINDOWS);
     for (const { name, w } of each()) expect({ width: w.width, height: w.height }, name).toEqual({ width: config.windows[name]!.width, height: config.windows[name]!.height });
@@ -151,7 +158,7 @@ describe('THE TOUGHER FORM IN THE REAL LEVEL, BODY BY BODY: a regular with a fur
     }
   });
 
-  it('plain and tougher of ONE look stand side by side at 100 percent, cut from the same level (or the record says why not, and one look of each window is of one level), the two differ, and the one sheet stands', () => {
+  it('plain and tougher of ONE look stand side by side at 100 percent, cut from the same level (or the record says why not, and one look of each window is of one level), and the two differ', () => {
     for (const { name, w, lines } of each()) {
       let same = 0;
       for (const f of lines) {
@@ -167,7 +174,16 @@ describe('THE TOUGHER FORM IN THE REAL LEVEL, BODY BY BODY: a regular with a fur
       }
       expect(same, `${name}: looks whose two stills are of one level`).toBeGreaterThan(0);
     }
-    expect(M!.sheet).toMatch(/ - \d+x\d+\.jpg$/);
-    expect(existsSync(resolve('assets-src/body-common/proof', M!.sheet))).toBe(true);
+  });
+
+  it('the two sheets it names lie beside it, one for two windows, each a JPEG under the proof sheets\' size that says its windows and the main it is of', () => {
+    expect(M!.sheets ?? [], 'the record names its sheets').toHaveLength(SHEETS.length);
+    SHEETS.forEach((by, i) => {
+      const name = M!.sheets[i]!, sheet = resolve('assets-src/body-common/proof', name);
+      expect(name).toMatch(/^Dusk Knight - .* main [0-9a-f]{8}.* - \d+x\d+\.jpg$/);
+      expect(name).toContain(`, ${by}, main `);
+      expect(existsSync(sheet), name).toBe(true);
+      expect(statSync(sheet).size, name).toBeLessThanOrEqual(PROOF_SHEET_BYTES);
+    });
   });
 });

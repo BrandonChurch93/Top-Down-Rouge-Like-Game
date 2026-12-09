@@ -1,0 +1,1064 @@
+{
+ "note": "THE LOOKS OF THE CHECK OF THE WORDS ON THE MIDDLE OF THEIR CONTAINERS (tests/ui/words-middle-page-check.mjs): by window (the names of config/showcase.json `windows`), a screen's moment as the page lists it (window.game.moments), `live` where it is opened as the road shows it (window.game.openLive), and `kinds`: the kinds of container (the kit's part with its state, or `filled shape`) the look is there for. Chosen from the measure of Dec 7, 2026 on the cut trial/t57-cut2 d7f73127 (every moment, both ways, four windows, Text 100 %): of the 413 words that stood more than 2 px off by the body of their capitals, at least one moment of every kind of container in each window where one was off: 81 pairs of window and kind, 35 kinds, the fewest looks that hold them all. The check judges every word of each look, not the kind alone. THE WORDS UNDER A SHADE (the lead's order of Dec 7, 2026, 7:43 PM MT): `under` names the kinds of container a look is there for under a shade (a screen dimmed under a prompt: the pause's pages, the end of a run asked, a purchase, a banish, a save taken in, a controller lost): chosen from the same measure, the fewest looks of a window that hold every kind of container that stands under a shade there, and the pause and the title as a player first meets them; each names every kind the check judges under a shade in it. THE TITLE OVER ITS RULE (Dec 7, 2026, 8:33 PM MT): the two moments of the evolution's choice on the iPad, where a title given its mark was set down onto the diamond of its rule (a fault of the cure, found by the wider measure of the words under a shade). A WORD LAID OVER OTHER WORDS (Dec 7, 2026, 10:46 PM MT): the tooltip of two lines over the rows of the settings on the sideways phone, which the measure read 30 px low (the ink of the row under it, and the small letters of a short first line), and a tooltip of one line in the wide window and on the iPad.",
+ "looks": {
+  "wide": [
+   {
+    "screen": "chest",
+    "moment": "chest_overflow",
+    "kinds": [
+     "section.strip.iron.tall"
+    ],
+    "under": [
+     "bar.health.track",
+     "pill.dark.plain",
+     "plate.level"
+    ]
+   },
+   {
+    "screen": "codex_armoury",
+    "moment": "sections_scrolled",
+    "kinds": [
+     "chip.selected",
+     "chip.unselected"
+    ]
+   },
+   {
+    "screen": "defeat",
+    "moment": "defeat_boss_ring",
+    "kinds": [
+     "plate.stat"
+    ]
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_held_card",
+    "kinds": [
+     "key.square",
+     "pill.dark.plain"
+    ]
+   },
+   {
+    "screen": "outfitter",
+    "moment": "tab_card_frames",
+    "kinds": [
+     "card.frame.dark",
+     "filled shape"
+    ]
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "controller_caps",
+    "kinds": [
+     "cap.bumper",
+     "cap.round"
+    ]
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "boss_note",
+    "kinds": [
+     "section.pill"
+    ],
+    "under": [
+     "plate.wallet"
+    ]
+   },
+   {
+    "screen": "upgrades",
+    "moment": "first_defeat_buy",
+    "kinds": [
+     "plate.row",
+     "plate.row.selected"
+    ]
+   },
+   {
+    "screen": "controller_lost",
+    "moment": "ctrl_lost_over_overlay",
+    "kinds": [
+     "button.gold"
+    ],
+    "under": [
+     "button.gold",
+     "button.iron",
+     "cap.bumper",
+     "cap.round",
+     "tab.selected"
+    ]
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried",
+    "kinds": [
+     "button.gold",
+     "button.iron"
+    ],
+    "under": [
+     "button.disabled.disabled",
+     "button.small.gold.armed",
+     "header.plate",
+     "key.square",
+     "pill.dark.plain",
+     "pill.pale"
+    ]
+   },
+   {
+    "screen": "abandon_confirm",
+    "moment": "abandon",
+    "kinds": [
+     "button.gold",
+     "button.warn"
+    ],
+    "under": [
+     "button.gold",
+     "button.iron",
+     "plate.wallet",
+     "section.pill"
+    ]
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "focus_trap",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "pill.dark",
+     "plate.wallet"
+    ],
+    "under": [
+     "button.gold",
+     "header.bar",
+     "key.square",
+     "key.wide",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_loadout",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "pill.dark",
+     "plate.wallet"
+    ],
+    "under": [
+     "button.gold",
+     "button.iron",
+     "button.small.gold",
+     "filled shape",
+     "key.wide"
+    ]
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "discard_prompt",
+    "kinds": [
+     "button.gold",
+     "button.warn"
+    ],
+    "under": [
+     "button.dock",
+     "plate.wallet",
+     "tag.new"
+    ]
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_stats",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "key.square",
+     "key.wide",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_build",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "key.square",
+     "key.wide",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "end_run_confirm",
+    "moment": "end_run_confirm",
+    "kinds": [
+     "button.gold",
+     "button.warn"
+    ],
+    "under": [
+     "button.iron",
+     "key.square",
+     "key.wide",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "saved",
+    "kinds": [
+     "button.dock",
+     "button.iron",
+     "button.second2",
+     "plate.wallet",
+     "tag.new"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "early_locked",
+    "kinds": [
+     "button.dock",
+     "button.dock.locked",
+     "button.gold",
+     "button.iron",
+     "plate.wallet"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "locked_row_tooltip",
+    "kinds": [
+     "tooltip"
+    ]
+   }
+  ],
+  "ipad": [
+   {
+    "screen": "chest",
+    "moment": "chest_peak_five",
+    "kinds": [
+     "floor.parchment"
+    ],
+    "under": [
+     "bar.health.track",
+     "pill.dark.plain",
+     "plate.level"
+    ]
+   },
+   {
+    "screen": "codex_armoury",
+    "moment": "early",
+    "kinds": [
+     "chip.unselected"
+    ]
+   },
+   {
+    "screen": "defeat",
+    "moment": "defeat_boss_ring",
+    "kinds": [
+     "plate.stat"
+    ]
+   },
+   {
+    "screen": "delete_save",
+    "moment": "step2",
+    "kinds": [
+     "button.danger.c.t1"
+    ],
+    "under": [
+     "plate.row",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "import_save",
+    "moment": "focus_cancel",
+    "kinds": [
+     "plate.note",
+     "plate.row"
+    ],
+    "under": [
+     "key.square",
+     "key.wide"
+    ]
+   },
+   {
+    "screen": "land_rules",
+    "moment": "land_rule_la4",
+    "kinds": [
+     "plate.notice"
+    ]
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_held_card",
+    "kinds": [
+     "pill.dark.plain",
+     "pill.pale"
+    ]
+   },
+   {
+    "screen": "outfitter",
+    "moment": "focus_tab_grid",
+    "kinds": [
+     "cap.bumper",
+     "cap.round",
+     "header.plate"
+    ]
+   },
+   {
+    "screen": "outfitter",
+    "moment": "tab_card_frames",
+    "kinds": [
+     "card.frame.dark",
+     "filled shape"
+    ]
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "after_reset",
+    "kinds": [
+     "key.square",
+     "key.wide"
+    ]
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "boss_note",
+    "kinds": [
+     "section.pill"
+    ]
+   },
+   {
+    "screen": "teach_captions",
+    "moment": "teach_first_chest_summary",
+    "kinds": [
+     "section.strip.iron.tall"
+    ],
+    "under": [
+     "plate.level"
+    ]
+   },
+   {
+    "screen": "teach_captions",
+    "moment": "teach_ride_controller_not_approved",
+    "kinds": [
+     "cap.stick"
+    ]
+   },
+   {
+    "screen": "world_map",
+    "moment": "focus_land",
+    "kinds": [
+     "panel.frame"
+    ]
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried",
+    "kinds": [
+     "button.gold",
+     "button.iron"
+    ],
+    "under": [
+     "button.disabled.disabled",
+     "button.small.gold.armed",
+     "header.plate",
+     "pill.dark.plain",
+     "pill.pale"
+    ]
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "incompatible",
+    "kinds": [
+     "button.disabled.disabled",
+     "button.iron",
+     "plate.lesson"
+    ],
+    "under": [
+     "button.dock",
+     "plate.wallet",
+     "tag.new"
+    ]
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "focus_trap",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "pill.dark.riveted",
+     "plate.wallet"
+    ],
+    "under": [
+     "button.gold",
+     "cap.bumper",
+     "cap.round",
+     "header.bar",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "abandon_confirm",
+    "moment": "abandon",
+    "kinds": [
+     "button.gold",
+     "button.warn"
+    ],
+    "under": [
+     "button.gold",
+     "button.iron",
+     "plate.wallet"
+    ]
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "found_weapon_over_loadout",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "pill.dark.riveted",
+     "plate.wallet"
+    ],
+    "under": [
+     "button.gold",
+     "button.iron",
+     "button.small.gold",
+     "filled shape"
+    ]
+   },
+   {
+    "screen": "controller_lost",
+    "moment": "ctrl_lost_over_overlay",
+    "kinds": [
+     "button.gold"
+    ],
+    "under": [
+     "button.gold",
+     "button.iron",
+     "cap.bumper",
+     "cap.round",
+     "tab.selected"
+    ]
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_stats",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_build",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "end_run_confirm",
+    "moment": "end_run_confirm",
+    "kinds": [
+     "button.gold",
+     "button.warn"
+    ],
+    "under": [
+     "button.iron",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "saved",
+    "kinds": [
+     "button.dock",
+     "button.iron",
+     "button.second2",
+     "plate.wallet",
+     "tag.new"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "early_locked",
+    "kinds": [
+     "button.dock",
+     "button.dock.locked",
+     "button.gold",
+     "button.iron",
+     "plate.wallet"
+    ]
+   },
+   {
+    "screen": "evolve_fuse_choice",
+    "moment": "choice_one_evolution",
+    "kinds": [
+     "header.plate"
+    ]
+   },
+   {
+    "screen": "evolve_fuse_choice",
+    "moment": "choice_two_changes",
+    "kinds": [
+     "header.plate"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "locked_row_tooltip",
+    "kinds": [
+     "tooltip"
+    ]
+   }
+  ],
+  "phoneUpright": [
+   {
+    "screen": "chest",
+    "moment": "chest_peak_five",
+    "kinds": [
+     "floor.parchment"
+    ],
+    "under": [
+     "bar.health.track",
+     "pill.dark.plain",
+     "plate.level"
+    ]
+   },
+   {
+    "screen": "codex_armoury",
+    "moment": "early",
+    "kinds": [
+     "chip.unselected"
+    ]
+   },
+   {
+    "screen": "codex_bestiary",
+    "moment": "lord_entry",
+    "kinds": [
+     "plate.stat"
+    ]
+   },
+   {
+    "screen": "delete_save",
+    "moment": "step2",
+    "kinds": [
+     "button.danger"
+    ],
+    "under": [
+     "button.iron",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m4",
+    "kinds": [
+     "strip.parchment"
+    ],
+    "under": [
+     "pill.dark.plain"
+    ]
+   },
+   {
+    "screen": "evolve_fuse_choice",
+    "moment": "choice_one_evolution",
+    "kinds": [
+     "header.plate"
+    ]
+   },
+   {
+    "screen": "import_save",
+    "moment": "focus_cancel",
+    "kinds": [
+     "plate.note"
+    ],
+    "under": [
+     "key.square",
+     "key.wide",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "land_rules",
+    "moment": "land_rule_la4",
+    "kinds": [
+     "plate.notice"
+    ]
+   },
+   {
+    "screen": "land_view",
+    "moment": "level_cleared",
+    "kinds": [
+     "node.cleared",
+     "node.current",
+     "node.locked"
+    ]
+   },
+   {
+    "screen": "outfitter",
+    "moment": "tab_horse_cloth",
+    "kinds": [
+     "card.frame.dark",
+     "filled shape"
+    ]
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "key_caps_not_approved",
+    "kinds": [
+     "key.square",
+     "key.wide"
+    ]
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "boss_note",
+    "kinds": [
+     "plate.lesson",
+     "section.pill"
+    ]
+   },
+   {
+    "screen": "settings",
+    "moment": "focus_group_tab",
+    "kinds": [
+     "cap.bumper",
+     "cap.round",
+     "plate.row",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "settings",
+    "moment": "group_danger",
+    "kinds": [
+     "tab.selected"
+    ]
+   },
+   {
+    "screen": "world_map",
+    "moment": "fog_lifting",
+    "kinds": [
+     "header.bar",
+     "plaque.land",
+     "plaque.land.selected"
+    ]
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried",
+    "kinds": [
+     "button.gold",
+     "button.iron"
+    ],
+    "under": [
+     "button.disabled.disabled",
+     "button.small.gold.armed",
+     "pill.dark.plain",
+     "pill.pale"
+    ]
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "discard_prompt",
+    "kinds": [
+     "button.gold",
+     "button.warn"
+    ],
+    "under": [
+     "button.dock",
+     "button.gold",
+     "button.iron",
+     "plate.wallet",
+     "tag.new"
+    ]
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "focus_trap",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "pill.dark.riveted",
+     "plate.wallet"
+    ],
+    "under": [
+     "button.gold",
+     "cap.bumper",
+     "cap.round",
+     "header.bar",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "controller_lost",
+    "moment": "ctrl_lost_over_overlay",
+    "kinds": [
+     "button.gold"
+    ],
+    "under": [
+     "cap.bumper",
+     "pill.dark.plain",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_stats",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "tab.selected",
+     "tab.unselected"
+    ],
+    "under": [
+     "pill.dark.plain"
+    ]
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_build",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "tab.selected",
+     "tab.unselected"
+    ],
+    "under": [
+     "pill.dark.plain"
+    ]
+   },
+   {
+    "screen": "end_run_confirm",
+    "moment": "end_run_confirm",
+    "kinds": [
+     "button.gold",
+     "button.warn"
+    ],
+    "under": [
+     "button.gold",
+     "button.iron",
+     "pill.dark.plain"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "saved",
+    "kinds": [
+     "button.dock",
+     "button.iron",
+     "button.second2",
+     "plate.wallet",
+     "tag.new"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "early_locked",
+    "kinds": [
+     "button.dock",
+     "button.dock.locked",
+     "button.gold",
+     "button.iron",
+     "plate.wallet"
+    ]
+   }
+  ],
+  "phoneSideways": [
+   {
+    "screen": "boss_bar",
+    "moment": "bar_twin",
+    "kinds": [
+     "plate.boss_name"
+    ]
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_peak_five",
+    "kinds": [
+     "filled shape",
+     "floor.parchment"
+    ],
+    "under": [
+     "bar.health.track",
+     "pill.dark.plain",
+     "plate.level"
+    ]
+   },
+   {
+    "screen": "codex_armoury",
+    "moment": "later_reveal_recipe",
+    "live": true,
+    "kinds": [
+     "chip.unselected",
+     "header.bar"
+    ]
+   },
+   {
+    "screen": "defeat",
+    "moment": "defeat_boss_ring",
+    "kinds": [
+     "plate.stat"
+    ]
+   },
+   {
+    "screen": "delete_save",
+    "moment": "step2",
+    "kinds": [
+     "button.danger.c.t1"
+    ],
+    "under": [
+     "button.iron",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "evolution",
+    "moment": "evolution_m4",
+    "kinds": [
+     "strip.parchment"
+    ],
+    "under": [
+     "bar.health.track",
+     "pill.dark.plain",
+     "plate.level"
+    ]
+   },
+   {
+    "screen": "land_rules",
+    "moment": "land_rule_la4",
+    "kinds": [
+     "plate.notice"
+    ]
+   },
+   {
+    "screen": "land_view",
+    "moment": "level_cleared",
+    "kinds": [
+     "node.cleared",
+     "node.current",
+     "node.locked"
+    ]
+   },
+   {
+    "screen": "level_up",
+    "moment": "hand_held_card",
+    "kinds": [
+     "pill.pale"
+    ]
+   },
+   {
+    "screen": "outfitter",
+    "moment": "tab_card_frames",
+    "kinds": [
+     "card.frame.dark"
+    ]
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "key_caps_not_approved",
+    "kinds": [
+     "key.square",
+     "key.wide"
+    ]
+   },
+   {
+    "screen": "settings",
+    "moment": "save_export_done",
+    "kinds": [
+     "plate.row"
+    ]
+   },
+   {
+    "screen": "store",
+    "moment": "card_frames_item_owned_not_approved",
+    "kinds": [
+     "tab.selected"
+    ]
+   },
+   {
+    "screen": "store",
+    "moment": "focus_tab_stock_buy",
+    "kinds": [
+     "cap.bumper",
+     "cap.round",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "world_map",
+    "moment": "fog_lifting",
+    "kinds": [
+     "plaque.land",
+     "plaque.land.selected"
+    ]
+   },
+   {
+    "screen": "resume_panel",
+    "moment": "incompatible",
+    "kinds": [
+     "button.disabled.disabled",
+     "button.iron",
+     "plate.lesson"
+    ],
+    "under": [
+     "button.dock",
+     "button.iron",
+     "plate.wallet",
+     "tag.new"
+    ]
+   },
+   {
+    "screen": "banish_confirm",
+    "moment": "banish_carried",
+    "kinds": [
+     "button.gold",
+     "button.iron"
+    ],
+    "under": [
+     "bar.health.track",
+     "button.disabled.disabled",
+     "button.small.gold.armed",
+     "pill.dark.plain"
+    ]
+   },
+   {
+    "screen": "buy_confirm",
+    "moment": "focus_trap",
+    "kinds": [
+     "button.gold",
+     "button.iron",
+     "pill.dark.riveted",
+     "plate.wallet"
+    ],
+    "under": [
+     "button.gold",
+     "cap.bumper",
+     "cap.round",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "chest",
+    "moment": "chest_burst",
+    "kinds": [
+     "button.small.iron",
+     "header.plate",
+     "pill.dark.riveted"
+    ],
+    "under": [
+     "bar.health.track",
+     "pill.dark.plain",
+     "plate.level"
+    ]
+   },
+   {
+    "screen": "controller_lost",
+    "moment": "ctrl_lost_over_overlay",
+    "kinds": [
+     "button.gold"
+    ],
+    "under": [
+     "bar.health.track",
+     "button.gold",
+     "button.iron",
+     "cap.bumper",
+     "cap.round"
+    ]
+   },
+   {
+    "screen": "remap_keys",
+    "moment": "capture_pad_not_approved",
+    "kinds": [
+     "button.iron"
+    ],
+    "under": [
+     "button.iron",
+     "cap.bumper",
+     "cap.round",
+     "cap.round.listening",
+     "key.wide",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_stats",
+    "kinds": [
+     "bar.health.track",
+     "button.gold",
+     "button.iron",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "pause",
+    "moment": "pause_build",
+    "kinds": [
+     "bar.health.track",
+     "button.gold",
+     "button.iron",
+     "tab.selected",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "end_run_confirm",
+    "moment": "end_run_confirm",
+    "kinds": [
+     "button.gold",
+     "button.warn"
+    ],
+    "under": [
+     "bar.health.track",
+     "button.iron",
+     "tab.unselected"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "saved",
+    "kinds": [
+     "button.dock",
+     "button.iron",
+     "button.second2",
+     "plate.wallet",
+     "tag.new"
+    ]
+   },
+   {
+    "screen": "main_menu",
+    "moment": "early_locked",
+    "kinds": [
+     "button.dock",
+     "button.dock.locked",
+     "button.gold",
+     "button.iron",
+     "plate.wallet"
+    ]
+   },
+   {
+    "screen": "settings",
+    "moment": "save_from_pause_reason",
+    "kinds": [
+     "tooltip"
+    ]
+   }
+  ]
+ }
+}

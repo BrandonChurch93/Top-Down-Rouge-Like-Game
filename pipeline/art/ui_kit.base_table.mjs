@@ -21,7 +21,7 @@
 // Reads no clock and no random number.
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { HOLDS, LAYOUTS, NOT_DRAWN_YET, OVER_A_RUN, RIDE_OVER, ROOT, SRC, TALL_TABLE, EVERY_STOOD_FOR, asksOver, build, iconName, picturesOf, roledOf, sizeOf } from './ui_kit.mjs';
+import { HOLDS, LAID_AS, LAYOUTS, NOT_DRAWN_YET, OVER_A_RUN, RIDE_OVER, ROOT, SRC, TALL_TABLE, EVERY_STOOD_FOR, asksOver, build, iconName, picturesOf, roledOf, sizeOf } from './ui_kit.mjs';
 import { HOW, KINDS, drawsOf } from './ui_kit.base_draws.mjs';
 
 const OUT_FILE = 'BASE-TABLE.md';
@@ -119,6 +119,8 @@ async function table(root = ROOT) {
   const named = new Map();
   /** A layout that stands in a ride (its screen's folder, a slash, its file's name with no ending, as the measure of the draws names it) to when it stands. */
   const whens = new Map();
+  /** KIT 116: the same layouts to the moment each is of (its file's name before its shape), as `holdsOf` reads it. */
+  const momentOf = new Map();
   for (const d of readdirSync(join(root, LAYOUTS), { withFileTypes: true }).filter((x) => x.isDirectory())) {
     const screen = d.name;
     for (const f of readdirSync(join(root, LAYOUTS, screen)).filter((n) => n.endsWith('.json') && n !== 'MANIFEST.json').sort()) {
@@ -128,6 +130,7 @@ async function table(root = ROOT) {
       const when = whenOf(screen, at > 0 ? stem.slice(0, at) : stem);
       if (when === null) continue;
       whens.set(`${screen}/${stem}`, when);
+      momentOf.set(`${screen}/${stem}`, at > 0 ? stem.slice(0, at) : stem);
       const walk = (e) => {
         const stood = e.part === undefined && typeof e.name === 'string' && Object.hasOwn(EVERY_STOOD_FOR, e.name) ? EVERY_STOOD_FOR[e.name] : e.part;
         const byRole = roledOf(e);
@@ -213,7 +216,13 @@ async function table(root = ROOT) {
     });
     // What the page draws there today (HOW[0], composed) is a fault. Where the page draws no picture yet and the measure lays
     // the picture in the box it will stand in (a stand-in's, a role's), nothing is drawn today: said in the table, no fault.
-    const hits = inARide.filter(([, how]) => how === HOW[0]).map(([layout]) => layout).sort();
+    // KIT 116: the composer here draws a carried file AS IT LIES, with no binder. Where the kit's list LAID_AS names a row of
+    // this file on the layout's own screen and moment and the register holds the other row, the game's binder gives every such
+    // element the other row's name before its composer sees it (tests/world/kit/ui_kit.lock.test.ts runs that binder on every
+    // file of the moment): what this measure draws there is not what a ride draws, and it is no fault. Said in the table.
+    const swapOf = (layout) => LAID_AS.find((l) => f.rows.includes(l.part) && made.register.parts[l.as] !== undefined && layout.slice(0, layout.indexOf('/')) === l.screen && momentOf.get(layout) === l.moment);
+    const swapped = inARide.filter(([layout, how]) => how === HOW[0] && swapOf(layout) !== undefined).map(([layout]) => layout).sort();
+    const hits = inARide.filter(([layout, how]) => how === HOW[0] && swapOf(layout) === undefined).map(([layout]) => layout).sort();
     const later = inARide.filter(([, how]) => how !== HOW[0]).map(([layout]) => layout).sort();
     if (later.length > 0) willStand.push({ file, hold: f.hold, layouts: later });
     if (hits.length > 0) faults.push(`${file} is held \`${f.hold}\` and the composer draws it on ${hits.length} carried layout${hits.length === 1 ? '' : 's'} of a ride that does not hold it (${hits.slice(0, 3).join(', ')}${hits.length > 3 ? ', ...' : ''})`);
@@ -228,7 +237,7 @@ async function table(root = ROOT) {
     if (f.hold === MENUS && (waits.length > 0 || names.length > 0)) {
       const bytes = made.files.get(file);
       const [w, h] = sizeOf(bytes, file);
-      undrawn.push({ file, w, h, loaded: w * h * BYTES_A_PIXEL, fetched: bytes.length, rows: f.rows, names, waits, listed: f.rows.filter((name) => Object.hasOwn(NOT_DRAWN_YET, name)), drawnOn: Object.keys(draws.get(file)?.layouts ?? {}).length });
+      undrawn.push({ file, w, h, loaded: w * h * BYTES_A_PIXEL, fetched: bytes.length, rows: f.rows, names, waits, listed: f.rows.filter((name) => Object.hasOwn(NOT_DRAWN_YET, name)), swapped: swapped.length === 0 ? null : { as: swapOf(swapped[0]).as, layouts: swapped.length }, drawnOn: Object.keys(draws.get(file)?.layouts ?? {}).length });
     }
   }
   if (faults.length > 0) throw new Error(`a ride draws a picture it has let go: ${faults.join('; ')}`);
@@ -260,13 +269,13 @@ function text(rows, windows, undrawn, letGo, willStand) {
   L.push('');
   L.push('## What a ride\'s screen names or waits for and the ride lets go');
   L.push('');
-  L.push(`KIT 107 (the lead's ruling of Dec 7, 2026, 1:33 PM MT: "A: YES, by the hold menus, your pick: rows and files stay"). ${undrawn.length} files, ${n(undrawn.reduce((s, r) => s + r.loaded, 0))} B loaded, ${n(undrawn.reduce((s, r) => s + r.fetched, 0))} B as fetched: held for the menus, so let go at a land's load, though a carried layout of a ride names the row or a ride's screen waits for it. Why none is drawn, each by its own proof: \`pipeline/art/ui_kit.mjs\` (\`NOT_DRAWN_YET\`, each row with its proof; \`${TALL_TABLE}\`, the composer's table of tall kinds) and \`tests/world/kit/ui_kit.let_go.test.ts\`.`);
+  L.push(`KIT 107 (the lead's ruling of Dec 7, 2026, 1:33 PM MT: "A: YES, by the hold menus, your pick: rows and files stay"). ${undrawn.length} files, ${n(undrawn.reduce((s, r) => s + r.loaded, 0))} B loaded, ${n(undrawn.reduce((s, r) => s + r.fetched, 0))} B as fetched: held for the menus, so let go at a land's load, though a carried layout of a ride names the row or a ride's screen waits for it. Why none is drawn, each by its own proof: \`pipeline/art/ui_kit.mjs\` (\`NOT_DRAWN_YET\`, each row with its proof; \`${TALL_TABLE}\`, the composer's table of tall kinds; \`LAID_AS\`, a part a screen's binder lays under another row's name, with \`tests/world/kit/ui_kit.lock.test.ts\`) and \`tests/world/kit/ui_kit.let_go.test.ts\`.`);
   L.push('');
-  L.push(`MEASURED here by the game's own composer on every carried layout in every window of its family (the windows below): of the ${letGo} pictures of the pack that are not of a run, none is drawn on a carried layout that stands in a ride which has let it go; this script and its --check stop where one is. NOT SEEN by this measure: a picture a painter lays by code at a ride's own moment from the game's state, which no carried layout holds (so banner.danger.tall, which the composer lays for a boss's name of two lines and no carried sample asks for, is of a run by its row, not by this table).`);
+  L.push(`MEASURED here by the game's own composer on every carried layout in every window of its family (the windows below): of the ${letGo} pictures of the pack that are not of a run, none is drawn on a carried layout that stands in a ride which has let it go, but where the table below says the screen's binder lays it under another row's name; this script and its --check stop where one is. NOT SEEN by this measure: a picture a painter lays by code at a ride's own moment from the game's state, which no carried layout holds (so banner.danger.tall, which the composer lays for a boss's name of two lines and no carried sample asks for, is of a run by its row, not by this table).`);
   L.push('');
   L.push('| File | px | Bytes loaded | Bytes as fetched | Rows | Named by the carried layouts of | Waited for by | Why it is not drawn | Carried layouts the composer draws it on |');
   L.push('|---|---|---:|---:|---|---|---|---|---:|');
-  for (const r of undrawn) L.push(`| \`${r.file}\` | ${r.w} x ${r.h} | ${n(r.loaded)} | ${n(r.fetched)} | ${r.rows.join(', ')} | ${r.names.join(', ')} | ${r.waits.join(', ')} | ${r.listed.length > 0 ? 'no code of the game draws it yet (`NOT_DRAWN_YET`)' : r.names.length > 0 ? `the composer lays it as its tall kind on those screens (\`${TALL_TABLE}\`)` : 'UNKNOWN'} | ${r.drawnOn} |`);
+  for (const r of undrawn) L.push(`| \`${r.file}\` | ${r.w} x ${r.h} | ${n(r.loaded)} | ${n(r.fetched)} | ${r.rows.join(', ')} | ${r.names.join(', ')} | ${r.waits.join(', ')} | ${r.listed.length > 0 ? 'no code of the game draws it yet (`NOT_DRAWN_YET`)' : r.swapped !== null ? `the screen's binder lays it under the name \`${r.swapped.as}\` on the ${r.swapped.layouts} carried layouts of a ride that name it (\`LAID_AS\`): this measure composes a file as it lies, with no binder, so it draws the picture there and a ride does not` : r.names.length > 0 ? `the composer lays it as its tall kind on those screens (\`${TALL_TABLE}\`)` : 'UNKNOWN'} | ${r.drawnOn} |`);
   L.push('');
   L.push(`WHERE THE PAGE DRAWS NO PICTURE YET (a stand-in by code in a carried layout of a ride, in whose box the measure lays the picture that will stand there): ${willStand.length === 0 ? 'no picture the ride has let go.' : `${willStand.length} picture${willStand.length === 1 ? '' : 's'} the ride has let go. Nothing of this is drawn today, so it is no fault of this table; the one who binds the picture there says so to the kit first, and its hold is worked out anew.`}`);
   L.push('');
