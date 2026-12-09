@@ -76,8 +76,15 @@ keeper's mail of 4:13 PM MT, STATED).
 
 ## LAND 8, PIECE 2: the differences between the plan's pages and the rides, a failing test each
 
-Handed in at d2d8b6068b78089a37175ae148a73376645eb3e6, mailed to the lead at 4:11 PM MT, Dec 9, 2026. The rev is
-red by the lead's order: 11 of the 18 tests of `tests/lands/la8/` fail, each a difference.
+Handed in at d2d8b6068b78089a37175ae148a73376645eb3e6, mailed to the lead at 4:11 PM MT, Dec 9, 2026. That rev
+was red by the lead's order: 11 of the 18 tests of `tests/lands/la8/` failed, each a difference.
+
+THE FORM CHANGED (the lead's rule R47, by mail of 4:26 PM MT: "a land head rides a round only green"): each of
+the 11 is an expected fail (`it.fails`) named `EXPECTED FAIL Dn (plan lines; whose cure it is)`, with its row
+in `tests/tools/skips.list.ts` (owner: the owner of the cure; lifts: the keeper's row). The content of no test
+changed; the two tests of D6 that one `it.each` held are two places under two titles, one a caller. The owner
+of a cure takes the mark and the row out in the sha of the cure. Where a cell of the table below says "red",
+read "expected fail".
 
 | | What the plan says | What the ride showed (MEASURED) | The test | Who cures |
 |---|---|---|---|---|
@@ -119,8 +126,8 @@ levels were ridden two and three side by side.
 
 - The time limit of a test that rides the real loop is 480,000 ms, twice the least the lead's rule names (a
   PICK comment in each of the four ride tests; no line of the plan).
-- A difference is handed in as a plain red test, not `it.fails`: `tests/tools/skips.list.ts` is not mine. The
-  lead was asked at 4:03 PM MT; until he rules, plain red stands.
+- RULED (R47, the lead, 4:26 PM MT): a difference is an expected fail (`it.fails`) with its row in
+  `tests/tools/skips.list.ts`, the rows of this land added by its team. The pick of plain red is undone.
 
 ## Rows of this seat that are not Land 8
 

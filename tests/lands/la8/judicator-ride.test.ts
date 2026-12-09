@@ -81,18 +81,18 @@ describe('Land 8: the veteran Judicator\'s Cross and Star-Turn in a ride of the 
     expect(starTells.length).toBeGreaterThan(0);
   });
 
-  it('every strike beat of the Cross names a mark that stands on the step it is said (l.521)', () => {
+  it.fails('EXPECTED FAIL D2 (game-plan/ENEMIES-elites.md l.516, l.521, l.525; the cure is elites_builder\'s): every strike beat of the Cross names a mark that stands on the step it is said (l.521)', () => {
     expect(thrown).toBeNull();
     expect(crossStrikes.length).toBeGreaterThan(0);
     expect(crossStrikes.filter((s) => !s.stood).map((s) => `tick ${s.tick}: hazard ${s.hazard}`)).toEqual([]);
   });
 
-  it('every tell beat of the Star-Turn names a mark that stands on the step it is said (l.525, "a fresh ... tell")', () => {
+  it.fails('EXPECTED FAIL D2 (game-plan/ENEMIES-elites.md l.516, l.521, l.525; the cure is elites_builder\'s): every tell beat of the Star-Turn names a mark that stands on the step it is said (l.525, "a fresh ... tell")', () => {
     expect(thrown).toBeNull();
     expect(starTells.filter((s) => !s.stood).map((s) => `tick ${s.tick}: hazard ${s.hazard}`)).toEqual([]);
   });
 
-  it('every arm of a Star-Turn that ran to its recovery was struck: a strike beat for each tell beat, by the same mark (l.525, "Hit once, 4 Strike keys")', () => {
+  it.fails('EXPECTED FAIL D2 (game-plan/ENEMIES-elites.md l.516, l.521, l.525; the cure is elites_builder\'s): every arm of a Star-Turn that ran to its recovery was struck: a strike beat for each tell beat, by the same mark (l.525, "Hit once, 4 Strike keys")', () => {
     expect(thrown).toBeNull();
     const struck = new Set(starStrikes.map((s) => s.hazard));
     expect(starTells.filter((s) => s.recovered && !struck.has(s.hazard)).map((s) => `tick ${s.tick}: hazard ${s.hazard}`)).toEqual([]);

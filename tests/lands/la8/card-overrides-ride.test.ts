@@ -97,19 +97,19 @@ describe('Land 8: the Overrides of the Titan\'s Quake and the Bearer\'s Lattice 
     expect(lattices.length).toBeGreaterThan(0);
   });
 
-  it('every Quake of the Titan leaves each of the four compass points from its feet unfilled (l.52, "four gaps ..., one on each compass point")', () => {
+  it.fails('EXPECTED FAIL D4 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.52; the cure is the land\'s team\'s, in src/sim/boss/breaker-la8.ts, on a seam of boss_builder\'s that is not built yet): every Quake of the Titan leaves each of the four compass points from its feet unfilled (l.52, "four gaps ..., one on each compass point")', () => {
     expect(thrown).toBeNull();
     const filled = quakes.flatMap((q) => POINTS.filter((p) => q.shapes.some((s) => fills(s, p))).map((p) => `tick ${q.tick}: the point at ${p / QUARTER} quarters is filled`));
     expect(filled).toEqual([]);
   });
 
-  it('every Quake of the Titan fills each of the four bearings between two compass points (l.52, "four gaps of 40 degrees": the band stands between them)', () => {
+  it.fails('EXPECTED FAIL D4 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.52; the cure is the land\'s team\'s, in src/sim/boss/breaker-la8.ts, on a seam of boss_builder\'s that is not built yet): every Quake of the Titan fills each of the four bearings between two compass points (l.52, "four gaps of 40 degrees": the band stands between them)', () => {
     expect(thrown).toBeNull();
     const open = quakes.flatMap((q) => BETWEEN.filter((p) => !q.shapes.some((s) => fills(s, p))).map((p) => `tick ${q.tick}: the bearing at ${p / QUARTER} quarters is open`));
     expect(open).toEqual([]);
   });
 
-  it('every ring of the Bearer\'s Lattice lies on a compass point from him (l.108, "turned to the compass points", "not his facing")', () => {
+  it.fails('EXPECTED FAIL D5 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.108; the cure is the land\'s team\'s, in src/sim/boss/bombardier-la8.ts, after the boss builder\'s round B head is merged under its line): every ring of the Bearer\'s Lattice lies on a compass point from him (l.108, "turned to the compass points", "not his facing")', () => {
     expect(thrown).toBeNull();
     const off: string[] = [];
     for (const l of lattices) {
