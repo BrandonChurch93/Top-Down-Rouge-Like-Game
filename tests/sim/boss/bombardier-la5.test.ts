@@ -263,7 +263,7 @@ describe('Sees (l.80): every blast of Bo1, Bo2 and Bo3 leaves a solid cluster at
     expect(mine(f).spikes).toEqual([]);
     expect(barriers(f)).toEqual([]);
     expect(f.state.hazards).toEqual([]);
-    expect(f.ctx.events).toHaveLength(events);
+    expect(f.ctx.events.slice(events).map((e) => (e.type === 'barrierEnded' ? e.how : e.type))).toEqual(['spent']); // T49: the field's own one word of that barrier's end; the boss says none
   });
 });
 
