@@ -858,6 +858,24 @@ export function wordPlace(rect: Rect, align: 'left' | 'center' | 'right', valign
   return { x: Math.round(x), y };
 }
 
+/**
+ * Where a word's canvas is put, by all the painter's rules of a word alone (`ScreenPainter.word`). `drawn`: the
+ * string the canvas draws; `letters`: the width of its letters in the canvas, the letter spacing after the last
+ * letter counted (as a browser counts it); `spacing`: that spacing; `fit`: the scale the canvas is drawn at;
+ * `oneLine`: the canvas drew one line; `byLine`: the word is set up and down by its line though it is marked.
+ */
+export function wordSpot(item: Pick<Item & { kind: 'text' }, 'rect' | 'align' | 'valign' | 'sizePx' | 'weight' | 'ink' | 'caps' | 'lift'>, drawn: string, letters: number, spacing: number, box: LineBox, fit: number, oneLine: boolean, byLine: boolean): { x: number; y: number } {
+  // A word set by its ink (a word of the run's top strip, src/ui/strip-words.ts): the middle of its letters'
+  // ink at the middle of its room, both ways, where the face's ink is told and the canvas's baseline is known.
+  const inked = item.ink === true && box.base !== undefined ? wordInk(drawn, item.sizePx, item.weight) : null;
+  const at = inked !== null ? inkPlace(item.rect, inked, letters - spacing, box.top + box.base!, fit) : wordPlace(item.rect, item.align, item.valign, letters * fit, box, fit);
+  // A word in the middle of its box (the composer's mark, `caps`) that is drawn on one line: up and down, the middle of its
+  // capitals' height at the middle of its box, where the canvas's baseline is known (the same ruling, (1)).
+  const caps = inked === null && !byLine && item.caps === true && oneLine && box.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
+  // A word with a tail is set `lift` higher, clear of the foot of its plate's face (the composer's tail rule).
+  return { x: at.x, y: caps !== null ? inkRow(item.rect, caps, box.top + box.base!, fit) - (item.lift ?? 0) : at.y };
+}
+
 /** How a word's lines are made and its letters spaced. */
 export interface Laying { /** The page breaks the lines itself, at the room's width. */ wrap: boolean; /** The word may stand on more lines than one. */ many: boolean; /** Between the letters, in px of the word's size (0: none). */ spacing: number; /** The string the canvas draws: the word's lines with a line end between them where they are told, else its text. */ drawn: string }
 /**
@@ -2495,15 +2513,8 @@ export class ScreenPainter {
     const letters = text.width - (box.spare ?? 0) + spacing;
     const fit = Math.min(1, item.rect.width > 0 ? item.rect.width / Math.max(1, letters) : 1, many && item.rect.height > 0 ? Math.max(item.rect.height, item.sizePx * item.lines) / Math.max(1, box.height) : 1);
     text.scale.set(fit);
-    // A word set by its ink (a word of the run's top strip, src/ui/strip-words.ts): the middle of its letters'
-    // ink at the middle of its room, both ways, where the face's ink is told and the canvas's baseline is known.
-    const inked = item.ink === true && box.base !== undefined ? wordInk(drawn, item.sizePx, item.weight) : null;
-    const at = inked !== null ? inkPlace(item.rect, inked, letters - spacing, box.top + box.base!, fit) : wordPlace(item.rect, item.align, item.valign, letters * fit, box, fit);
-    // A word in the middle of its box (the composer's mark, `caps`) that is drawn on one line: up and down, the middle of its
-    // capitals' height at the middle of its box, where the canvas's baseline is known (the same ruling, (1)).
-    const caps = inked === null && !byLine && item.caps === true && this.oneLine.has(text) && box.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
-    // A word with a tail is set `lift` higher, clear of the foot of its plate's face (the composer's tail rule).
-    text.position.set(at.x, caps !== null ? inkRow(item.rect, caps, box.top + box.base!, fit) - (item.lift ?? 0) : at.y);
+    const at = wordSpot(item, drawn, letters, spacing, box, fit, this.oneLine.has(text), byLine);
+    text.position.set(at.x, at.y);
     text.alpha = item.alpha * item.color.alpha;
     return text;
   }
