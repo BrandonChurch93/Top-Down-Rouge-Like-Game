@@ -7,6 +7,31 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## ROW O97: THE PLAN OF A LAND BEYOND THE FIRST, BY ITS UNIT: cf2d8a81 over main 988badfc; written Dec 9, 2026, 1:44 AM MT (sandbox clock by `TZ=America/Boise date`)
+
+The lead's words of 12:53 AM ("O97: go on; mail me whether the page rides a level of land 2 to its end on main 988badfc") and of 1:06 AM ("YOUR PLAN: YES ... THE CONFIG IS NOT SET by it ... YOUR PICK: YES as a pick, to undo in one table"). Mailed 12:53 AM (the ride) and 1:43 AM (the hand-in, with the trial's log).
+
+- THE SHA: cf2d8a8128b62f4d2d4b91faa3cc5d67ec05ca7d, branch agent/capture-lands, ONE commit over main 988badfcc1f3260a6bc346f61221a67cef699955. 2 paths: tools/judged.mjs, tests/capture/judged-lands.test.ts. config/showcase.json NOT moved; src/data/MANIFEST.json NOT moved by me.
+- MEASURED 12:49 to 12:52 AM, alone, on the tree of 8e7dcf70 (the sources of main 988badfc): `node tools/judged.mjs --ride LA2.1 --rider all --window wide --out out/work/t61/la2` exit 0: clear at step 40665 (677.75 s, world tick 39749), the screen Victory, 122 checkpoints equal from its file, end hash da24ac881b46cf35, 167.3 s. SEEN in the still at second 320: land 2 is drawn in its blockout.
+- WHAT IS BUILT: a unit of the config stands for a land of the data where the unit's `name` is the land's `name` (`landOfUnit`; no count is read from the unit's id). `planOf(unit)` is the unit's own plan (PLAN) or, for a land beyond the first, the first land's plan (LAND_PLAN) view for view and word for word with the rider LAND_BEYOND_RIDER; the words of a level (the middle, the lord's) are read in the unit's own land and a view with no word rides that land's first level (`levelsOfUnit`, in `ride()`). `unitsAsked` is what `--set` reads: `all` is the units with a plan of their own, as before; a land beyond the first is set by its name. `plannedUnits` is what `--check` goes over: the same units as before today, since no land beyond the first names a replay.
+- RED FIRST, MEASURED 1:07 AM: tests/capture/judged-lands.test.ts, 12 of 12 failed before the code (no such export); 12 of 12 passed after.
+- THE PROOF, MEASURED alone 1:08 to 1:22 AM: `node tools/judged.mjs --set land-2 --trial out/work/t61/land2`, exit 0, "PASS  1 units set from 4 rides; the views are out/work/t61/land2/land-2.json"; from seed 20261202, no seed passed over; `git status` after: nothing of the repo written.
+
+| view | level, window, rider, seed | second | what the rule found |
+|---|---|---|---|
+| still1 | LA2.5, upright phone, expected, 20261202 | 359.817 | 87 enemies in the view, the most of the ride |
+| still2 | LA2.5, wide, expected, 20261202 | 225.367 | the first boss (fight 1) with 4 of its marks on the ground |
+| clip | LA2.5, upright phone, expected, 20261202 | from 203 | the warning of the first boss (steps 12680 to 12879) in the middle of the clip |
+| still4 | LA2.1, upright phone, expected, 20261202 | 442.083 | chest 1 bare in the view, the named elite enemy_la2_alpha_dire_wolf whole in the view |
+| still3 (apart) | LA2.10, ipad, all, 20261203 | 1012.1 | the lord (fight 3) in phase 3 of 3, 3 of his marks on the ground |
+
+- THE RIDES OF THE PROOF as the command said them: LA2.5 upright phone, death at step 23398 (390.0 s), Defeat, 55 checkpoints equal, 78.0 s; LA2.5 wide, death at step 16123 (268.7 s), Defeat, 36 checkpoints equal, 66.3 s; LA2.1 upright phone, clear at step 49160 (819.3 s), Victory, 116 checkpoints equal, 276.3 s; LA2.10 ipad, rider all, clear at step 62323 (1038.7 s), Victory, 187 checkpoints equal, 372.9 s.
+- STATED (one ride each; no test holds it): the rider of the expected purchases dies in LA2.5 in both windows before the level's end. How a ride ends is no reason for the setter; it is a line for the keeper.
+- MEASURED, each alone: `npx vitest run` over the 7 judged files of tests/capture (judged-set, judged-lands, judged-list, judged-route, judged-gate, judged-find, judged-ride) 1:22 to 1:25 AM, 7 files, 201 passed, 165.70 s; `node tools/judged.mjs --check` 1:25 to 1:39 AM, exit 0, "PASS  37 views of the config found again at their seconds in their replays; 6 of 6 views of a screen ...; 1 of 1 clips of a route ..."; tsc 0. After the check 4 comment lines went into the head of tools/judged.mjs (the diff against the measured file: comment lines alone); the 6 quick files again, 188 passed, and tsc 0, 1:40 AM.
+- NOT RUN: the whole npm test; the whole tests/capture; `--set all`; `--set` of lands 3 to 8.
+- PICK (kit/07-QUALITY-BAR.md l.97 leaves the ride of a view to the Builder; the lead's word of 1:06 AM): the rider of a land beyond the first is `expected` (LAND_BEYOND_RIDER, one constant of tools/judged.mjs); the view apart keeps `all`. Ruled for good when the views of land 2 are set.
+- OPEN, said to the lead: the 35 `waitsOn` lines of lands 2 to 8 in config/showcase.json end "tools/judged.mjs holds no plan for the land and rides the data's first level alone today", untrue on this sha; the config is not moved without his word.
+
 ## THE PART fault OF THE PAGE CHECK: A PROPOSAL (the same window in points), AND TWO FINDINGS OF ITS MEASURE; written Dec 9, 2026, 12:48 AM MT (sandbox clock by `TZ=America/Boise date`)
 
 The lead's order of 12:38 AM Dec 9 ("PROPOSE in a few lines how the part fault of the whole page check should ride ... nothing built for it, one mail"). Mailed 12:47 AM with the record (out/work/t61/fault-part-record.txt) and two stills. Nothing built; tests/app/page-check.mjs is the app builder's and is not touched. Probes of mine, git-ignored (out/work/t61/plate-turn.mjs [how=turn|points], ride-win.mjs), on the build of 8e7dcf70, each run alone, 12:12 to 12:46 AM. EVERY FIGURE IS STATED.
