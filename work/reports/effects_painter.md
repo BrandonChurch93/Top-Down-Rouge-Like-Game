@@ -1,5 +1,43 @@
 # effects_painter: report (newest on top)
 
+## Dec 9, 2026, 9:05 AM MT: THE IRON SNARES, REV 1 (O2234; the lead's order of 3:57 AM: one weapon at a time, base and evolved together; ONE sheet of stills of the game and my own list of faults)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE TREE. agent/world-effects-looks: the commit of this entry over 742cb148b (the Storm Falcons rev 3 final). The look itself was built before: 848e23816 (the parts `assets-src/fx-snare`, `assets-src/fx-maw`: two takes, kept, their rows in ASSETS.md), 23763241f (the failing tests, `tests/world/effects/snares.test.ts`, 16 clauses), b2fa96671 (the painter `src/world/effects/snares.ts`, `ironSnare`; `iron_snares` on the list of looks that wait, so the game draws the snares as today). This commit adds the sheet, its tools and its measures, and no line of the game. main 988badfcc1f3260a6bc346f61221a67cef699955 is not merged anew.
+
+HOW THE STILLS WERE MADE. Four rides of the game's own rules (seed 20261202; LA1.1, the darkest floor, and LA1.5, the palest paving; the computer 1920x1080 and the upright phone 1179x2556; `assets-src/fx-falcon/falcon_ride.mjs --weapon iron_snares --name snare`, kept replays, byte for byte the same on a second run), the base form early in a ride and the Maw of the Pit after its evolution. `assets-src/fx-snare/snare_moments.py` picks the lives of the snares from the rules' own record: a landing (a quarter into the tell), armed, the bites of a snap (sprung 1 to 4), after (3 steps on); ALONE (no body within 3 trigger radii but the snare's own), IN A CROWD, UNDER A FOE'S DANGER MARK (the snare's middle inside a mark of the rules' hazards). Each cell is stilled TWICE at the same step: on a scratch build that is never pushed (the look's name off the list, the two parts laid into a scratch pack by `sheet_pack.mjs --parts fx-snare,fx-maw`), and on the head as it stands (the twin: today's game). `assets-src/fx-snare/snare_sheet.py` proves and lays the leaves; `snare_trial.py` the trial's.
+
+THE LEAVES (`assets-src/fx-snare/proof/`, each under 3,000,000 B, JPG so that true-size cells fit; a floor, a window and a form a leaf):
+- 8 x `Dusk Knight - Iron Snares in the game, <base | evolved (the Maw of the Pit)>, <the darkest floor | the palest paving>, <computer | upright phone> - main 988badfc - 3256x2758.jpg` (the base on the palest paving on the computer is 3256x1979: no base snare lay in a mark there). Each row: the look at true size, the same cell enlarged 3 times, and the twin.
+- 2 x `Dusk Knight - Iron Snares trial, the iron at the cap and whole, both floors, <computer | upright phone> at true size - main 988badfc - 1830x2254.jpg` (the phone's 1830x2542): a TRIAL, built by nobody into the game (see Q1).
+- `snares-in-game.measures.json`, `snares-trial-whole.measures.json`: every number below, cell by cell.
+
+MEASURED (the scripts break otherwise):
+- 161 cells, none equal to another, each unlike its twin pixel for pixel (the fewest pixels that differ: 2,937).
+- faint or covered (a covered picture is not read for the place): computer 1 of 55, phone 0 of 60, under the tenth allowed. The one: the base, LA1.1, computer, under a mark, sprung 1 (198 of 629 px seen).
+- THE PLACE, read on the DRAWN still (the middle of the pixels the look changes over the twin by more than 12 of 255, against the place the rules name; 0 wanted; a band of 4 px about the rules' circle is left out, because the twin draws a white stand-in ring there): base armed mean 1.85 px, worst 11.51; base sprung 2.71 / 9.66; evolved armed 1.41 / 5.83; evolved sprung 2.47 / 12.13. These are biased by faintness and by bodies standing on the trap. Read where the iron is laid whole (the trial, 45 pairs, none equal, the fewest pixels that differ 1,912): median 0.45 px, 33 of 45 within 2 px, worst 13.10 (a covered one); the 24 named alone: mean 0.74, worst 2.58 px.
+- HOW FAR IT STANDS OFF THE FLOOR, armed (the mean change of a pixel inside the iron's circle, of 255): at the plan's cap 16 to 36; whole 30 to 78. LA1.1 base 16.2 to 29.4 at the cap, 29.9 to 72.5 whole; LA1.1 evolved 17.6 to 21.5 / 50.6 to 56.5; LA1.5 base 19.5 to 32.5 / 45.6 to 78.3; LA1.5 evolved 17.1 to 34.0 / 48.9 to 62.6.
+
+WHAT A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md; no number before the comparison sets exist):
+1. Empty or unfinished area / one thing reads as another: at the plan's cap (`weapon_ground_alpha_max` 0.35, game-plan/BALANCE-weapons.md l.1211, which names the snares) the base trap is a ghost on both floors; the Maw reads a little, by its ember.
+2. One thing reads as another: the snap's burst (pale strokes) is faint, and in a crowd it is buried under blood, hit sparks and other weapons' flares. The Maw has NO burst at all (its snap radius equals its iron's radius: no room) and its pull strokes are faint.
+3. Flicker or pop: the shut jaws are the open picture squashed (SNARES.shut 0.55); it reads as a shrink, not as jaws closing.
+4. Parts pass through each other: on main the trap is drawn OVER bodies (the ground listing is owed by the scene builder, asked at 7:45 AM); several traps dropped where the knight stands lie in a heap over one another.
+5. One thing reads as another: both irons are icon views (three-quarter, from the front) and so stand up on a floor that is seen from above.
+6. UNKNOWN: the Maw's ember amber 0xfbab17 on a red mark was not measured under the blue and yellow colour set.
+7. Motion that stutters or floats: the landing is not seen as a drop at the cap.
+8. The sheet's own: ALONE and IN A CROWD are named by the bodies near; a lord's sweeping mark is in the rules' hazards only as its moving band, so its whole wedge can lie over a cell not named for a mark (one life was skipped for it: LA1.1, computer, id 1581); the knight or a giant stands on some "alone" traps; the twin draws white stand-in rings for the snares (a faint ring waiting, a bold one sprung); the three thick dark arcs near a snapped foe are the rooted status's, another painter's.
+
+QUESTIONS, each with my pick:
+- Q1, THE CAP. The trial leaves show the iron whole beside the iron at the cap (the burst and the pull still under the cap). MY PICK: the iron laid whole under the bodies, everything else at the cap, the iron back at the cap where a foe's danger mark lies under it (the plan's own reason for the cap). I build NOTHING of it before the lead's word, since l.1211 names the snares. If yes, my ask to the scene builder changes: the iron under the bodies but not in the capped ground layer.
+- Q2, TAKES FOR REV 2: two (a shut trap; the Maw's jaws shut), because code cannot close jaws that are painted open. MY PICK: after the ruling on Q1.
+- Q3, THE MAW'S MISSING BURST. MY PICK: lay the bite as a short flash of the ember's strokes within the pull radius, only on his word.
+
+MEASURED on the tree of this commit: `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts`: 54 files, 893 passed / 0 failed / 0 skipped, 5 expected to fail; `npx tsc --noEmit -p .`: 0; `node tools/build.mjs`: 0. src/data/MANIFEST.json does NOT move. No ride stored. No take (39 in all since Dec 3, 2026, 2:32 AM MT).
+
+NOT DONE: no rev of the painter in this commit; nothing of the scene builder's ground listing lies under it; `iron_snares` stays on the list of looks that wait. The rides and the cells are kept by no commit (out/work/snare/).
+
 ## Dec 9, 2026, 9:01 AM MT: THE STORM FALCONS, REV 3 FINAL (O2234; the lead's fx12 of 8:56 AM: "PICK: THE SOFT LIGHT, on both birds, as you tried it ... the two rim pieces final in ONE sha, so that the packer packs once")
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
