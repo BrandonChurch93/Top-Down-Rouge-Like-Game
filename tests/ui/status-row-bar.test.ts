@@ -1,9 +1,8 @@
 // The row of status marks under the boss's bar, from a run's state and a bar's file (src/ui/status-row-bar.ts, the
-// two lines of src/ui/binders/boss_bar.ts and the growth of the strip in src/ui/hud-top.ts; the keeper's row O2008;
-// the lead's ruling of Dec 8, 2026, 3:31 AM MT: "(1) ONE PLACE FOR EVERY KIND ...: flush at the left end of the bar
-// under the foot of the block of the kind; the room of five marks one unseen element. (2) ... the strip grows by
-// the row for every kind while the bar of a boss shows, whether or not a mark shows, so nothing jumps at the first
-// mark."). Every expectation is read from the data, the state or the carried layouts.
+// two lines of src/ui/binders/boss_bar.ts; the keeper's row O2008; the lead's ruling of Dec 8, 2026, 3:31 AM MT:
+// "(1) ONE PLACE FOR EVERY KIND ...: flush at the left end of the bar under the foot of the block of the kind; the
+// room of five marks one unseen element.", and his of 3:46 PM MT in place of its (2): the strip does not grow by
+// the row). Every expectation is read from the data, the state or the carried layouts.
 import './fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
@@ -17,7 +16,7 @@ import { freshRunUi, runScreen } from '../../src/ui/flow';
 import { BAR_KINDS, barKindOf, barMomentFile, barMomentsOf, bossBarFile, hudTopShare, stripBottomPx } from '../../src/ui/hud-top';
 import type { BarKind } from '../../src/ui/hud-top';
 import type { LayoutElement } from '../../src/ui/layouts';
-import { boxAt, chipPx, markName, PIP_KIND, pipMost, pipName, ROOM_NAME, ROW_KINDS, ROW_LOOK, rowFootPx, rowTopPx } from '../../src/ui/status-row';
+import { boxAt, chipPx, markName, PIP_KIND, pipMost, pipName, ROOM_NAME, ROW_KINDS, rowFootPx, rowTopPx } from '../../src/ui/status-row';
 import { BAR, barStatuses, bindStatusRow, referenceLayout, stacksOf } from '../../src/ui/status-row-bar';
 import { layoutWindow, pinnedRect, textScales } from '../../src/ui/window-rule';
 import type { Pin, Rect, WindowLayout } from '../../src/ui/window-rule';
@@ -25,7 +24,9 @@ import { WINDOW_NAMES, windowOf } from '../app/helpers';
 import { TEXT_SIZES, layout, runState, stand, warn } from './binders/boss_helpers';
 
 const PCT = 100; // per cent: a unit
-const HALF_PX = 0.5; // the most a rounding to the pixel moves a place
+/** The limits of the two clauses of the strip's foot, in ms: one reads the carried files of the bar, the other rides the loop to a standing boss. */
+const READS_FILES_MS = 60_000;
+const RIDES_LOOP_MS = 240_000;
 const TWO = 2; // a half; every other one
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const lays = (): [string, WindowLayout][] => WINDOWS.map((name) => [name, layoutWindow(windowOf(name))]);
@@ -63,19 +64,20 @@ const rectOf = (el: LayoutElement, lay: WindowLayout): Rect => {
 };
 const others = SHOWN_STATUSES.filter((word) => !(ROW_KINDS as readonly string[]).includes(word));
 
-describe('the top strip grows by the row of status marks', () => {
-  it('the number of every kind of bar, in every window at every Text size, is the foot of the row under the foot of the kind\'s block', () => {
+// THE STRIP DOES NOT GROW BY THE ROW (the lead's ruling of Dec 8, 2026, 3:46 PM MT, changing his of 3:31 AM: "hudTopShare gives what it gave on main c367cc51 (the foot
+// of the kind's block) for every kind, a mark or none. The row stays drawn where it is, flush at the bar's left end under the foot of the block, and hangs in the band
+// under the strip"). MEASURED by the readers on the trial head 5264aa07: with the growth the wide window's block stood 20.8 per cent of the height and the camera's lock
+// at its cap (tests/sim/rider/camera-knight-clear.test.ts, tests/sim/integration/run-wide-block.test.ts).
+describe('the top strip does not grow by the row of status marks', () => {
+  it('the number of every kind of bar, in every window at every Text size, is the foot of the kind\'s block without the row', () => {
     const lines: string[] = [];
     for (const [name, lay] of lays()) for (const kind of BAR_KINDS) for (const scale of textScales()) {
       const foot = stripBottomPx(bossBarFile(lay, scale * PCT, kind), lay, ['row', 'boss']);
-      expect(chipPx(lay)).toBeGreaterThan(0);
-      expect(hudTopShare(lay, scale * PCT, kind)).toBe(rowFootPx(foot, chipPx(lay)) / lay.heightPx);
-      // The growth is the gap and a chip, to the pixel the row's top is rounded to.
-      expect(Math.abs(hudTopShare(lay, scale * PCT, kind) * lay.heightPx - (foot + (1 + ROW_LOOK.gap) * chipPx(lay)))).toBeLessThanOrEqual(HALF_PX);
-      if (scale === textScales()[0]) lines.push(`${name} ${kind}: the block's foot ${foot} px, the strip's ${rowFootPx(foot, chipPx(lay))} px of ${lay.heightPx} (${(hudTopShare(lay, scale * PCT, kind) * PCT).toFixed(1)}% from ${((foot / lay.heightPx) * PCT).toFixed(1)}%)`);
+      expect(hudTopShare(lay, scale * PCT, kind)).toBe(foot / lay.heightPx);
+      if (scale === textScales()[0]) lines.push(`${name} ${kind}: the block's foot and the strip's ${foot} px of ${lay.heightPx} (${((foot / lay.heightPx) * PCT).toFixed(1)}%); the row hangs to ${rowFootPx(foot, chipPx(lay))} px`);
     }
-    console.log(['THE STRIP WITH THE ROW, MEASURED', ...lines].join('\n'));
-  });
+    console.log(['THE STRIP WITHOUT THE ROW, MEASURED', ...lines].join('\n'));
+  }, READS_FILES_MS);
 });
 
 describe('the row of status marks under the boss\'s bar, bound', () => {
@@ -96,13 +98,15 @@ describe('the row of status marks under the boss\'s bar, bound', () => {
       });
     });
 
-    it(`${kind}: the foot of the room is the foot of the strip the camera is told`, () => {
+    it(`${kind}: the room hangs in the band under the strip the camera is told: its top at the strip's foot or under it, its foot the row's own under that foot`, () => {
       const { state } = standing(kind);
       bound(state, (elements, lay) => {
         const room = rectOf(named(elements, ROOM_NAME)!, lay);
-        expect(room.y + room.height).toBeCloseTo(hudTopShare(lay, textScales()[0]! * PCT, kind) * lay.heightPx);
+        const strip = hudTopShare(lay, textScales()[0]! * PCT, kind) * lay.heightPx;
+        expect(room.y).toBeGreaterThanOrEqual(strip);
+        expect(room.y + room.height).toBeCloseTo(rowFootPx(strip, chipPx(lay)));
       });
-    });
+    }, RIDES_LOOP_MS);
 
     it(`${kind}: the row stands in one place through the fight, whichever moment of the kind shows`, () => {
       const { state } = standing(kind);
