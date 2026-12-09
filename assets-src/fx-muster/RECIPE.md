@@ -29,6 +29,8 @@ Seed 20261202, tick 300, the computer's window 1920x1080, the view at 0.75 (`fie
 
 ## The stand-in, said plainly
 
+(Since Dec 8, 2026 the page's row is laid by `src/world/effects/dev/muster-row.ts`, the rules' lines as they stand since de73a091: see the last section. The sheets above it in this folder were made on the row as it stood before, drawn in from the wall.)
+
 No main lists the row. The dev page copies the rules' `rowOf` (`src/sim/boss/warlord.ts`) line for line round the knight on open floor: a ring of `boss_arena_radius_L`, the row `deep_L` deep and the aisle `wide_L` wide of the kit's card W4, all by name. It lays two stand-in hazards (the rules' own capsule a side, live) with a printed Stampede box a side, drawn by the marks' painter of this tree. There is NO ring wall (the far ends are round where the game's are cut at the wall), NO guards stand in the row, and the marks are this tree's.
 
 ## The looks
@@ -56,3 +58,21 @@ From the repo's root, main d76bc4f5 merged in the tree, the pack of T53's first 
     python3 assets-src/fx-muster/muster_built.py d76bc4f5fa369c3bba11f42389b0def180772ee1 <read-through.mjs of the marks painter's 8be4552e> "the palest paving=out/work/mu_g:level 1.5" "the darkest floor=out/work/mu_gd:level 1.1"
 
 `game` hands the item the scene will list to the painter the register answers for the scene's own words (`lookFor`), in the page, where the packs are entered. The measures are `muster_sheet.py`'s own (`measure`, `read_through`), read from the drawn stills; `proof/muster-built-measures.json` holds them and each still's sha256. The stills are not kept.
+
+
+## The page's row after the new rowOf (Dec 8, 2026; the lead's order of 9:04 AM MT; no take, nothing of the game moved)
+
+- Why: the rules lay the row's far tip ON the wall since de73a091 (the lead's ruling of Dec 8, 6:12 AM MT); the page's stand-in still drew it in to touch the wall from inside, so a sheet of the band made from the page ended short of the game's. The lead, 9:04 AM: "Its four lines go after the new rowOf in your next hand-in over the joined main, ONE sha, with stills of both and the offset measured on the drawn picture, and a check that fails first where one can hold it. Until then no new sheet of the band is made from that page without the line on its face that the row ends short of the games."
+- What: `src/world/effects/dev/muster-row.ts` (`musterRow`), a copy of `rowReach` and `rowOf` of `src/sim/boss/warlord.ts` with the names turned; `dev.ts` `musterHere` asks it once. PICK, one line more than the four ordered: the reach along the march is the rules' too (the row no nearer the start wall than its own depth); it tells only in the first tenth or so of the march. To undo: the lines as they stood, `git show 7b2298f8:src/world/effects/dev/dev.ts`, musterHere.
+- The check: `tests/world/effects/muster-dev-row.test.ts` reads the rules' lines out of their own file and holds each against the copy, and holds the far tip on the wall on both sides at every share shown. FAILING FIRST, MEASURED with the lines as they stood set into the file: 4 failed, 1 passed ("share 0.02 gap 0 side 1: the far tip: expected 1.0958 to be close to 1.1940"); with this file: 5 passed. The day the rules move, the check turns red and the copy is moved after them.
+- The stills of both (scratch, `out/` is no part of the repo; 17 s a ride, about 37 MB each), the darkest floor, the computer, two shares of the march, each row four ways:
+
+      node src/world/effects/dev/still.mjs --windows wide --level 1.1 --muster 300 --musterway 1.3 --mustergap 1.2 --mustershares 0.3,0.62 --mustershows none,mark,today,game --packed public/assets --out out/work/mr_old     (muster-row.ts holding the lines as they stood, laid back after and compared byte for byte)
+      node src/world/effects/dev/still.mjs  ... the same ...  --out out/work/mr_new     (this tree)
+      DK_MAIN=<main> DK_HEAD=<head under this commit> python3 assets-src/fx-muster/muster_row.py
+
+  The `old` ride was made twice, once with the page's lines as they stood in `dev.ts` and once with them set into `muster-row.ts`: MEASURED equal px for px on all eight stills.
+- What the script proves on the stills before it writes (it stops otherwise): the stills with no row and with the marks alone are equal px for px before and after; the stills of the row differ; the offset of the drawn far tip from the wall (0 wanted) is within 1 px after and was short before at the share shown; the near tip did not move; the band's far end moved as the capsule's. The wall is not drawn on this page: where it would stand is counted from the ring's middle the page says and `boss_arena_radius_L` by name, and is the dotted line of the sheet, the sheet's own.
+- MEASURED (`proof/muster-row-measures.json`), the far tip less the marks' outset less the wall: at 0.3 of the march -11.42 and -11.21 px before, -0.04 and +0.2 px after; the far tip moved 11.4 px, the band's far end 11.29 and 11.4 px, the near tip 0.0. At 0.62 of the march (where the old rule's draw-in was small): -0.16 and -0.41 px before, +0.37 and +0.29 px after. Px that differ before and after at 0.3: no row 0, the marks alone 0, the capsule 9,667, the band 16,514.
+- Read with care: the printed capsule (`today`) is the scene's way of printing a hazard, grown by `mark_paint_outset_L`, so its PRINT stands that far past the wall line when its tip is on the wall; the game cuts it at the wall, the page has no wall. The band's round end stands inside the line, as built.
+- From this commit a new sheet of the band made from the page needs no line that the row ends short of the game's. It still says on its face that the page draws no wall and no guards.

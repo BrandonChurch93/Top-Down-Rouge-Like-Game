@@ -27,8 +27,9 @@
 // NAME (ZOOM_NONE): the ring of the places is the view's own, so both are ridden.
 // NOT ASKED: a body laid while he still rides or inside the roll (rule 2: "While he rides, nothing moves");
 // the first test asks that every body of these rides is laid after he has come to rest.
-// NOT HELD HERE: a Pack Flanker's own step (the bed's first level lays none in these steps); a level with
-// walls, where a place shifts to another edge; a place of an event of the director; a real thumb.
+// NOT HELD HERE: a Pack Flanker's own step (the bed's first level lays none in these steps; it is held
+// where they have come, in flanker-lift-ride.test.ts); a level with walls, where a place shifts to another
+// edge; a place of an event of the director; a real thumb.
 // No number of the game is typed: the times are settings, the ways are sums of the steer's own grid, the
 // seed is the bed's first, and every count is of what the rides met.
 import { describe, expect, it } from 'vitest';

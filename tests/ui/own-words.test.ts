@@ -11,7 +11,7 @@ import * as bestiary from '../../src/ui/binders/codex_bestiary';
 import { freshRunUi } from '../../src/ui/flow';
 import { judge, wrap } from './fit/measure';
 import { patience } from './fit/patience';
-import { FAMILIES, WINDOWS, boundBy, everyFile, inWindow, showing } from './binders/screens3_helpers';
+import { FAMILIES, WINDOWS, asCarried, boundBy, everyFile, inWindow, showing } from './binders/screens3_helpers';
 import owed from './binders/codex_owed.json';
 
 // The table of widths is its own chunk of the game: it is here before anything is measured.
@@ -335,7 +335,8 @@ describe('every entry of the Codex on the page of its kind', () => {
       const [byBinder, byShow, asAccount, elsewhere] = [0, 1, 2, 3].map(() => structuredClone(file.elements)) as [LayoutElement[], LayoutElement[], LayoutElement[], LayoutElement[]];
       bestiary.bind(byBinder, { screen: 'codex_bestiary', state: null, ui, file, view });
       bestiary.show(byShow, view, file);
-      expect(byBinder, `${moment} ${file.shape} ${file.text_scale}`).toEqual(byShow);
+      // O2068: the binder lays the title of a short header in the middle of its room first (src/ui/head-room.ts).
+      expect(byBinder, `${moment} ${file.shape} ${file.text_scale}`).toEqual(asCarried(byShow));
       expect(named(byBinder, 'lore')!.box![H]).toBe(needOf(named(byBinder, 'lore')!, file)!.height);
       const away = bestiary.bodyIds().find((id) => bestiary.bestiaryMoment(id) !== moment)!;
       bestiary.bind(elsewhere, { screen: 'codex_bestiary', state: null, ui, file, view: { ...view, opened: away } });
@@ -356,7 +357,8 @@ describe('every entry of the Codex on the page of its kind', () => {
         const [byBinder, byShow] = [structuredClone(file.elements), structuredClone(file.elements)];
         armoury.show(byShow, view, file);
         armoury.bind(byBinder, { screen: 'codex_armoury', state: null, ui, file, view });
-        expect(byBinder, `${id} ${file.shape} ${file.text_scale}`).toEqual(byShow);
+        // O2068: the title of a short header in the middle of its room, as the binder lays it first.
+        expect(byBinder, `${id} ${file.shape} ${file.text_scale}`).toEqual(asCarried(byShow));
         seen += 1;
       }
     }

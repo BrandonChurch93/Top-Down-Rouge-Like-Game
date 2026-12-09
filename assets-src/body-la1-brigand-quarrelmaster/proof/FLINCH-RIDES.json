@@ -1,0 +1,619 @@
+{
+ "look": "enemy_la1_brigand_quarrelmaster",
+ "part": "assets-src/body-la1-brigand-quarrelmaster",
+ "thePartHolds": {
+  "frames": 52,
+  "flinch": [
+   "flinch-1"
+  ],
+  "edgeFlinch": [
+   "edge-flinch-1"
+  ]
+ },
+ "shares": {
+  "0": {
+   "rides": [
+    {
+     "ride": "judged/la1-5-none-seed-20261202-ipad.json",
+     "counted": true,
+     "rideSteps": 26912,
+     "seed": 20261202,
+     "fights": []
+    },
+    {
+     "ride": "judged/la1-5-none-seed-20261202-phone-sideways.json",
+     "counted": true,
+     "rideSteps": 17327,
+     "seed": 20261202,
+     "fights": []
+    },
+    {
+     "ride": "judged/la1-5-none-seed-20261202-phone-upright.json",
+     "counted": true,
+     "rideSteps": 25457,
+     "seed": 20261202,
+     "fights": []
+    },
+    {
+     "ride": "judged/la1-5-none-seed-20261202-wide.json",
+     "counted": true,
+     "rideSteps": 43117,
+     "seed": 20261202,
+     "fights": []
+    },
+    {
+     "ride": "judged/la1-10-all-seed-20261203-ipad.json",
+     "counted": true,
+     "rideSteps": 61083,
+     "seed": 20261203,
+     "fights": []
+    },
+    {
+     "ride": "replays/la1-5-all-seed-0.json",
+     "counted": true,
+     "rideSteps": 41835,
+     "seed": 0,
+     "fights": []
+    },
+    {
+     "ride": "out/work/giants/crank/la1-4-all-seed-20261202-wide.json",
+     "counted": true,
+     "rideSteps": 44718,
+     "seed": 20261202,
+     "fights": [
+      {
+       "fromStep": 13041,
+       "toStep": 17656,
+       "steps": 4616,
+       "stepsByWord": {
+        "entry": 60,
+        "tell": 1290,
+        "strike": 1185,
+        "recovery": 718,
+        "rest": 373,
+        "beat": 270,
+        "opening": 720
+       },
+       "restSteps": 373,
+       "restStood": 0,
+       "restHeld": 0,
+       "flinchAlive": 0,
+       "flinchPoses": {},
+       "ownPoseOnAFlinchKey": {
+        "jam": 33
+       },
+       "died": {
+        "tick": 17396,
+        "theRulesClockAfterTheStep": 17396,
+        "lastHitTicksBefore": 18,
+        "insideAFreeze": false
+       },
+       "dying": {
+        "ticks": 8,
+        "flinch": 0,
+        "keys": {
+         "rest-3": 8
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ride": "out/work/giants/crank/la1-4-expected-seed-20261202-wide.json",
+     "counted": true,
+     "rideSteps": 24033,
+     "seed": 20261202,
+     "fights": [
+      {
+       "fromStep": 12900,
+       "toStep": 24033,
+       "steps": 11134,
+       "stepsByWord": {
+        "entry": 60,
+        "tell": 3234,
+        "strike": 3134,
+        "recovery": 1704,
+        "rest": 692,
+        "opening": 1680,
+        "beat": 630
+       },
+       "restSteps": 692,
+       "restStood": 0,
+       "restHeld": 0,
+       "flinchAlive": 0,
+       "flinchPoses": {},
+       "ownPoseOnAFlinchKey": {
+        "jam": 77
+       },
+       "died": null,
+       "dying": {
+        "ticks": 0,
+        "flinch": 0,
+        "keys": {}
+       }
+      }
+     ]
+    },
+    {
+     "ride": "out/work/giants/crank/la1-4-none-seed-20261202-wide.json",
+     "counted": true,
+     "rideSteps": 24033,
+     "seed": 20261202,
+     "fights": [
+      {
+       "fromStep": 12900,
+       "toStep": 24033,
+       "steps": 11134,
+       "stepsByWord": {
+        "entry": 60,
+        "tell": 3234,
+        "strike": 3134,
+        "recovery": 1704,
+        "rest": 692,
+        "opening": 1680,
+        "beat": 630
+       },
+       "restSteps": 692,
+       "restStood": 0,
+       "restHeld": 0,
+       "flinchAlive": 0,
+       "flinchPoses": {},
+       "ownPoseOnAFlinchKey": {
+        "jam": 77
+       },
+       "died": null,
+       "dying": {
+        "ticks": 0,
+        "flinch": 0,
+        "keys": {}
+       }
+      }
+     ]
+    },
+    {
+     "ride": "out/work/giants/crank-phone/la1-4-all-seed-20261202-phone-upright.json",
+     "counted": true,
+     "rideSteps": 43813,
+     "seed": 20261202,
+     "fights": [
+      {
+       "fromStep": 13081,
+       "toStep": 17694,
+       "steps": 4614,
+       "stepsByWord": {
+        "entry": 60,
+        "tell": 1372,
+        "strike": 1209,
+        "recovery": 741,
+        "rest": 332,
+        "opening": 720,
+        "beat": 180
+       },
+       "restSteps": 332,
+       "restStood": 0,
+       "restHeld": 0,
+       "flinchAlive": 0,
+       "flinchPoses": {},
+       "ownPoseOnAFlinchKey": {
+        "jam": 22
+       },
+       "died": {
+        "tick": 17394,
+        "theRulesClockAfterTheStep": 17394,
+        "lastHitTicksBefore": 0,
+        "insideAFreeze": false
+       },
+       "dying": {
+        "ticks": 8,
+        "flinch": 8,
+        "keys": {
+         "flinch-1": 8
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ride": "out/work/giants/crank-phone/la1-4-expected-seed-20261202-phone-upright.json",
+     "counted": true,
+     "rideSteps": 21047,
+     "seed": 20261202,
+     "fights": [
+      {
+       "fromStep": 12900,
+       "toStep": 21047,
+       "steps": 8148,
+       "stepsByWord": {
+        "entry": 60,
+        "tell": 2370,
+        "strike": 2322,
+        "recovery": 1203,
+        "rest": 543,
+        "opening": 1200,
+        "beat": 450
+       },
+       "restSteps": 543,
+       "restStood": 0,
+       "restHeld": 0,
+       "flinchAlive": 0,
+       "flinchPoses": {},
+       "ownPoseOnAFlinchKey": {
+        "jam": 55
+       },
+       "died": null,
+       "dying": {
+        "ticks": 0,
+        "flinch": 0,
+        "keys": {}
+       }
+      }
+     ]
+    },
+    {
+     "ride": "out/work/giants/crank-phone/la1-4-none-seed-20261202-phone-upright.json",
+     "counted": true,
+     "rideSteps": 21047,
+     "seed": 20261202,
+     "fights": [
+      {
+       "fromStep": 12900,
+       "toStep": 21047,
+       "steps": 8148,
+       "stepsByWord": {
+        "entry": 60,
+        "tell": 2370,
+        "strike": 2322,
+        "recovery": 1203,
+        "rest": 543,
+        "opening": 1200,
+        "beat": 450
+       },
+       "restSteps": 543,
+       "restStood": 0,
+       "restHeld": 0,
+       "flinchAlive": 0,
+       "flinchPoses": {},
+       "ownPoseOnAFlinchKey": {
+        "jam": 55
+       },
+       "died": null,
+       "dying": {
+        "ticks": 0,
+        "flinch": 0,
+        "keys": {}
+       }
+      }
+     ]
+    },
+    {
+     "ride": "out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json",
+     "counted": false,
+     "refused": "the ride is of data 133022e5, this tree's is 136ea754"
+    },
+    {
+     "ride": "out/work/giants/part/la1-6-all-seed-20261202-wide.json",
+     "counted": false,
+     "refused": "the ride is of data 133022e5, this tree's is 136ea754"
+    }
+   ],
+   "sum": {
+    "ridesHanded": 14,
+    "ridesRefused": 2,
+    "ridesWithNoFightOfIt": 6,
+    "ridesWithItsFight": 6,
+    "fights": 6,
+    "steps": 47794,
+    "restSteps": 3175,
+    "restStood": 0,
+    "restHeld": 0,
+    "flinchAlive": 0,
+    "ownPoseOnAFlinchKey": 319,
+    "ridesWithAnOwnPoseOnAFlinchKey": 6,
+    "deaths": 2,
+    "deathsWhoseHitstopNamesAFlinchKey": 1
+   }
+  },
+  "1": {
+   "rides": [
+    {
+     "ride": "judged/la1-5-none-seed-20261202-ipad.json",
+     "counted": true,
+     "rideSteps": 26912,
+     "seed": 20261202,
+     "fights": []
+    },
+    {
+     "ride": "judged/la1-5-none-seed-20261202-phone-sideways.json",
+     "counted": true,
+     "rideSteps": 17327,
+     "seed": 20261202,
+     "fights": []
+    },
+    {
+     "ride": "judged/la1-5-none-seed-20261202-phone-upright.json",
+     "counted": true,
+     "rideSteps": 25457,
+     "seed": 20261202,
+     "fights": []
+    },
+    {
+     "ride": "judged/la1-5-none-seed-20261202-wide.json",
+     "counted": true,
+     "rideSteps": 43117,
+     "seed": 20261202,
+     "fights": []
+    },
+    {
+     "ride": "judged/la1-10-all-seed-20261203-ipad.json",
+     "counted": true,
+     "rideSteps": 61083,
+     "seed": 20261203,
+     "fights": []
+    },
+    {
+     "ride": "replays/la1-5-all-seed-0.json",
+     "counted": true,
+     "rideSteps": 41835,
+     "seed": 0,
+     "fights": []
+    },
+    {
+     "ride": "out/work/giants/crank/la1-4-all-seed-20261202-wide.json",
+     "counted": true,
+     "rideSteps": 44718,
+     "seed": 20261202,
+     "fights": [
+      {
+       "fromStep": 13041,
+       "toStep": 17656,
+       "steps": 4616,
+       "stepsByWord": {
+        "entry": 60,
+        "tell": 1290,
+        "strike": 1185,
+        "recovery": 718,
+        "rest": 373,
+        "beat": 270,
+        "opening": 720
+       },
+       "restSteps": 373,
+       "restStood": 0,
+       "restHeld": 0,
+       "flinchAlive": 0,
+       "flinchPoses": {},
+       "ownPoseOnAFlinchKey": {
+        "jam": 30
+       },
+       "died": {
+        "tick": 17396,
+        "theRulesClockAfterTheStep": 17396,
+        "lastHitTicksBefore": 18,
+        "insideAFreeze": false
+       },
+       "dying": {
+        "ticks": 8,
+        "flinch": 0,
+        "keys": {
+         "rest-3": 8
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ride": "out/work/giants/crank/la1-4-expected-seed-20261202-wide.json",
+     "counted": true,
+     "rideSteps": 24033,
+     "seed": 20261202,
+     "fights": [
+      {
+       "fromStep": 12900,
+       "toStep": 24033,
+       "steps": 11134,
+       "stepsByWord": {
+        "entry": 60,
+        "tell": 3234,
+        "strike": 3134,
+        "recovery": 1704,
+        "rest": 692,
+        "opening": 1680,
+        "beat": 630
+       },
+       "restSteps": 692,
+       "restStood": 0,
+       "restHeld": 0,
+       "flinchAlive": 0,
+       "flinchPoses": {},
+       "ownPoseOnAFlinchKey": {
+        "jam": 70
+       },
+       "died": null,
+       "dying": {
+        "ticks": 0,
+        "flinch": 0,
+        "keys": {}
+       }
+      }
+     ]
+    },
+    {
+     "ride": "out/work/giants/crank/la1-4-none-seed-20261202-wide.json",
+     "counted": true,
+     "rideSteps": 24033,
+     "seed": 20261202,
+     "fights": [
+      {
+       "fromStep": 12900,
+       "toStep": 24033,
+       "steps": 11134,
+       "stepsByWord": {
+        "entry": 60,
+        "tell": 3234,
+        "strike": 3134,
+        "recovery": 1704,
+        "rest": 692,
+        "opening": 1680,
+        "beat": 630
+       },
+       "restSteps": 692,
+       "restStood": 0,
+       "restHeld": 0,
+       "flinchAlive": 0,
+       "flinchPoses": {},
+       "ownPoseOnAFlinchKey": {
+        "jam": 70
+       },
+       "died": null,
+       "dying": {
+        "ticks": 0,
+        "flinch": 0,
+        "keys": {}
+       }
+      }
+     ]
+    },
+    {
+     "ride": "out/work/giants/crank-phone/la1-4-all-seed-20261202-phone-upright.json",
+     "counted": true,
+     "rideSteps": 43813,
+     "seed": 20261202,
+     "fights": [
+      {
+       "fromStep": 13081,
+       "toStep": 17694,
+       "steps": 4614,
+       "stepsByWord": {
+        "entry": 60,
+        "tell": 1372,
+        "strike": 1209,
+        "recovery": 741,
+        "rest": 332,
+        "opening": 720,
+        "beat": 180
+       },
+       "restSteps": 332,
+       "restStood": 0,
+       "restHeld": 0,
+       "flinchAlive": 0,
+       "flinchPoses": {},
+       "ownPoseOnAFlinchKey": {
+        "jam": 20
+       },
+       "died": {
+        "tick": 17394,
+        "theRulesClockAfterTheStep": 17394,
+        "lastHitTicksBefore": 0,
+        "insideAFreeze": false
+       },
+       "dying": {
+        "ticks": 8,
+        "flinch": 8,
+        "keys": {
+         "flinch-1": 8
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ride": "out/work/giants/crank-phone/la1-4-expected-seed-20261202-phone-upright.json",
+     "counted": true,
+     "rideSteps": 21047,
+     "seed": 20261202,
+     "fights": [
+      {
+       "fromStep": 12900,
+       "toStep": 21047,
+       "steps": 8148,
+       "stepsByWord": {
+        "entry": 60,
+        "tell": 2370,
+        "strike": 2322,
+        "recovery": 1203,
+        "rest": 543,
+        "opening": 1200,
+        "beat": 450
+       },
+       "restSteps": 543,
+       "restStood": 0,
+       "restHeld": 0,
+       "flinchAlive": 0,
+       "flinchPoses": {},
+       "ownPoseOnAFlinchKey": {
+        "jam": 50
+       },
+       "died": null,
+       "dying": {
+        "ticks": 0,
+        "flinch": 0,
+        "keys": {}
+       }
+      }
+     ]
+    },
+    {
+     "ride": "out/work/giants/crank-phone/la1-4-none-seed-20261202-phone-upright.json",
+     "counted": true,
+     "rideSteps": 21047,
+     "seed": 20261202,
+     "fights": [
+      {
+       "fromStep": 12900,
+       "toStep": 21047,
+       "steps": 8148,
+       "stepsByWord": {
+        "entry": 60,
+        "tell": 2370,
+        "strike": 2322,
+        "recovery": 1203,
+        "rest": 543,
+        "opening": 1200,
+        "beat": 450
+       },
+       "restSteps": 543,
+       "restStood": 0,
+       "restHeld": 0,
+       "flinchAlive": 0,
+       "flinchPoses": {},
+       "ownPoseOnAFlinchKey": {
+        "jam": 50
+       },
+       "died": null,
+       "dying": {
+        "ticks": 0,
+        "flinch": 0,
+        "keys": {}
+       }
+      }
+     ]
+    },
+    {
+     "ride": "out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json",
+     "counted": false,
+     "refused": "the ride is of data 133022e5, this tree's is 136ea754"
+    },
+    {
+     "ride": "out/work/giants/part/la1-6-all-seed-20261202-wide.json",
+     "counted": false,
+     "refused": "the ride is of data 133022e5, this tree's is 136ea754"
+    }
+   ],
+   "sum": {
+    "ridesHanded": 14,
+    "ridesRefused": 2,
+    "ridesWithNoFightOfIt": 6,
+    "ridesWithItsFight": 6,
+    "fights": 6,
+    "steps": 47794,
+    "restSteps": 3175,
+    "restStood": 0,
+    "restHeld": 0,
+    "flinchAlive": 0,
+    "ownPoseOnAFlinchKey": 290,
+    "ridesWithAnOwnPoseOnAFlinchKey": 6,
+    "deaths": 2,
+    "deathsWhoseHitstopNamesAFlinchKey": 1
+   }
+  }
+ }
+}

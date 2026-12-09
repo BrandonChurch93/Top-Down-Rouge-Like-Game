@@ -1,3 +1,106 @@
+## Dec 8, 2026, 12:08 PM MT: THE KNIGHT'S MOST FOLLOWS THE BUILD AT THE PICK (the lead's order of 10:28 AM and its three lines of 10:30 AM), ONE SHA OVER MAIN c367cc51
+
+Branch `agent/rider-field-most-at-pick`, made from main c367cc5158ffb162fb0c11c1d3a884822a9460e4 (T59; my
+57363615 is an ancestor of it, MEASURED `git merge-base --is-ancestor`). MANIFEST not moved (MEASURED, `git diff
+--name-only c367cc51 HEAD -- src/data`: 0 paths). Never rebased, never forced. No ride stored. Free disk 3011 MB
+(MEASURED, `df -m`, 12:06 PM; under 4 GB, over 1,500 MB).
+
+THE COMMITS
+1. 51a607c86, THE RED FIRST: tests/sim/rider/most-at-pick.test.ts, on a made state (the real cards, weapons and
+   rider; a full build with Troll's Heart one rank under its cap, so the hand is Heart, Heal, Gold; two hands
+   queued, the second stands while the first is answered). MEASURED red on main c367cc51: 4 failed of 4, clauses (1) to (4) (the
+   most stood at the old figure at the gate of the pick; the Heal of the second hand gave the old most's share).
+2. 2e4d80291d81a07b17bc3c4ad97a9b18ce6039f5, THE CURE and clause (5) of the test:
+   - src/sim/rider/index.ts: the door `follow(state, ctx)`, which calls the rider's own followMaxHp (the lines his
+     doors of the world's tick already call; ruling O11 is in them: at zero health or under nothing is gained).
+     It tells no event and draws no number.
+   - the one call: src/sim/cards/index.ts, `grant`, after `weapons.rebuild` (the lead's reading, kept).
+3. this entry.
+
+THE CLAUSES OF THE TEST (one clause, one test; every expected number computed from the data and the build)
+(1) Troll's Heart taken from a hand while a second hand is owed: with the second hand standing and the world's
+    clock unmoved, rider.maxHp equals build.derived.maxHp and the health has risen by the same amount;
+(2) a Heal picked from that second hand gives full_build_heal of the NEW most (one riderHealed, its amount and
+    its source), and it is not the old most's share;
+(3) ruling O11 kept: a rider at zero health gains nothing by the rise, and his most follows all the same;
+(4) a grant as a chest makes it (the cards' door grant), the Heart new at its first rank: the most and the
+    health follow at once;
+(5) the door by the rider's own hand: follow after a rebuild moves the most and the health and tells no event;
+    a second call moves nothing of the state.
+The overflow (health never over the most) is not a clause of this file: it is followMaxHp's own line, held by
+the rider's older tests. STATED.
+
+FILES OUTSIDE MY FOLDERS (moved by the lead's order; the stubs' line lent by name at 10:30 AM)
+- src/sim/contract/modules.ts: `follow(state: State, ctx: Ctx): void;` beside heal, with the contract builder's
+  wording; not optional.
+- src/sim/contract/stubs.ts: `follow: nothing,` beside heal on the stub knight.
+- src/sim/cards/index.ts: `ctx.modules.rider.follow(state, ctx);` in grant after weapons.rebuild, and its comment.
+
+THE WAYS THE MOST CAN RISE WHILE THE WORLD STANDS, looked for by reading on c367cc51 (STATED)
+build.derived.maxHp is knight_health times min(max_health_mult_cap, 1 + the permanent health + the percent of
+relic_trolls_heart) (src/sim/weapons/stats.ts l.89). What can move it:
+- a rank of Troll's Heart: a rank rises only in the cards' `place` (src/sim/cards/hand.ts l.152), reached
+  through `grant` alone: a hand's pick, and a chest's rank (src/sim/chests/index.ts l.314 calls cards.grant; the
+  `slot.rank += 1` of chests l.148 is on a copy, for the legality of a row). Both are held by the one call.
+- a recipe (weapons.applyRecipe, makeRecipe): leaves a relic at its rank; it does not move the most.
+- the permanent ranks: the start's, set before the first tick (init); none is bought in a run.
+So grant, after the rebuild, holds every way I found. UNKNOWN: a way through a path I did not read (a dev page or
+a tool that writes build.slots by hand is not a player's way and is not looked at).
+
+WHAT MOVES IN PLAY (STATED by reading; the readers of rider.hp and rider.maxHp outside the rider are the field
+l.877 (hp <= 0), the cards l.157 (the Heal) and weapons/censer.ts l.30 (most less health, in step 7, after the
+rider's step 5 had followed anyway)):
+- a Heal picked from a hand that stands right after a pick of Troll's Heart now gives the new most's share;
+- the hash at a gate between the pick and the world's next tick (afterPick, a chest's gate) now holds the
+  followed most and health. From the world's next tick on the state is what it was, but for the next line.
+- TWO SUMS WHERE THERE WAS ONE: two ranks of the Heart taken in two hands in a row at one world tick were
+  health + (most2 - most0) once and are now (health + (most1 - most0)) + (most2 - most1). In floats the two can
+  differ in the last bit of the health (the most itself is the build's and does not differ); the cap
+  min(most, health + rise) makes no other difference. So YES, a last bit of the health can move on such a ride.
+  STATED, no test holds a case of it; none of the 21 stored rides shows it (below).
+
+MEASURED, each run alone on exactly 2e4d80291d81a07b17bc3c4ad97a9b18ce6039f5 (beside each only readings of its
+own log and of the clock)
+- `npx vitest run tests/capture/players-ride.test.ts`, 10:33:28 to 10:51:10 AM: 1 file, 33 passed, 0 failed,
+  0 skipped. The 21 stored rides (6 of replays/, 15 of judged/) are each played whole against their own
+  checkpoints there: NO STORED RIDE MOVES.
+- `/tmp/o-box/w1.sh`, 10:51:42 AM to 12:05:31 PM: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim
+  tests/no-clock.test.ts`: 968 files: 962 passed, 1 FAILED, 5 skipped (the five *.measure.test.ts of
+  tests/sim/boss, their owners' skips); 19132 tests: 19029 passed, 8 FAILED, 1 expected fail
+  (tests/sim/rider/way-out-door.test.ts l.143), 79 skipped, 15 todo; `npm run build` exit 0.
+  In it: tests/sim/rider and tests/sim/field 102 files of 102 passed (2097 tests, the one expected fail among
+  them); tests/sim/boss whole, no red; tests/sim/integration/stub-beside-real.test.ts 28 passed;
+  tests/no-clock.test.ts 2 passed; tests/sim/rider/most-at-pick.test.ts 5 passed.
+- THE ONE RED WAS MY CHECKOUT'S, NOT THE TREE'S: tests/sim/cards/outside-rides.test.ts, 8 failed of 52, each
+  on a script of assets-src ("assets-src: expected 0 to be greater than 0"; five *.mjs "gone and still has a
+  row"). My sparse checkout held of assets-src the *.json alone, so the walk found no script there. I added
+  the code files of assets-src to the checkout (22 files, 152,970 bytes: *.mjs, *.ts; no file of the repo
+  moved, `git status` empty) and ran the file again alone, 12:06:04 to 12:06:10 PM: 1 file, 52 passed,
+  0 failed, 0 skipped. The whole run was not run a second time: its count above is the count it gave.
+NOT RUN: npm test whole (the plan-values check and the tests outside tests/sim, but for the three files
+named); npm run bots and every table; the play proof; no film, no still; the bed of the contract builder
+(fc4f8f9e is not under me), so his 21 faults are not seen gone by me; a ride with two Hearts in two hands.
+UNKNOWN: whether a ride recorded after this lands differs from one recorded before in a checkpoint between a
+Heart's pick and the next tick (it must, where such a gate is hashed; none of the 21 stored has one that moves).
+
+LANDS WITH: nothing; it stands on main c367cc51 alone. The contract builder's bed guard
+(tests/sim/integration/bed.ts l.357, on his fc4f8f9e) is the test that asks it of every gate.
+PICKS: none new (the time of the follow is the lead's ruling, not a pick of mine).
+
+OWED FROM DEC 7, said here so that it stands in one history: the gate on 57363615 (the hand-in of 8:24 AM over
+the joined head c7b52d26), alone, 8:24:20 to 8:36:53 AM Dec 7 (STATED here from my mail of 8:37 AM; the log is
+gone): tsc exit 0; tests/sim/rider and tests/sim/field 101 files passed, 2091 passed, 1 expected fail, 0 failed;
+build exit 0.
+
+THE CONTRACT BUILDER'S OFFER (his mail of 12:23 AM Dec 8: `liesInSolid` of src/sim/contract/solids.ts in place
+of my own lines of `within`, src/sim/field/barriers.ts l.51). It is on main (solids.ts l.258) and reads the
+same sum as mine (STATED, the two read side by side). MY CHOICE: I take it, so there is one copy, with my pick
+and its comment kept at `within`; NOT in this sha, which is the order's one small piece. It is a piece of its
+own (barriers.ts alone, the gate run on it) for the round the lead names.
+
+O1880 (the mapper's, 11:22 PM Dec 7: the rider sends riderHit.pos): closed by 7e84529b, which is in db3a56ce
+and landed with main.
+
 ## Dec 7, 2026, 8:23 AM MT: OVER THE JOINED HEAD c7b52d26: THE ONE LINE (RIDES_WITH), THE THREE COMMENTS, AND THE MEASURES OF THE MERGE eab57615
 
 Branch `agent/rider-field-over-t56`. MANIFEST not moved (as the joined head has it). Never rebased, never

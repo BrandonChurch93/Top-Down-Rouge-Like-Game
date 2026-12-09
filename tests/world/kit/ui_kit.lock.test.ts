@@ -24,6 +24,15 @@
 // join: it is held as its waiter holds it, for a ride, and ships as it is cut. The large picture rides beside it
 // while the carried layouts name it; it goes back to the menus in a rev after the lead's look.
 //
+// KIT 116, A RIDE HOLDS THE CUT ALONE (the lead's ruling of Dec 8, 2026, 1:59 AM MT, after his look at KIT 110's sheet:
+// "the cut by the rule, 400 x 383, is kept ... the large picture goes back to the screens outside a ride and a ride
+// holds the cut alone", red first). The binder's piece is in (the second screens helper's 50290fbc): every tile of
+// the locks that the carried files name by the large picture is given the cut's name before the composer sees it,
+// or no name while its place has not begun to lock. So the large picture is drawn by no ride: the kit reads the
+// swap (pipeline/art/ui_kit.mjs `LAID_AS`), the screen still ASKS the large picture and HOLDS the cut, and the
+// large picture is let go at a land's load and ships as its lossless WebP again (KIT 108). The last test here is
+// the proof that list stands on: the game's own binder run on every carried file of the moment.
+//
 // No size of the game is typed here: the tiles' boxes are read from the carried files, the px a unit from
 // src/data/ui/rules.json, the cut from the trim's plan (assets-src/ui-kit/trim/asked.json, which
 // `node pipeline/art/ui_kit.trim.mjs --check` holds to the game's own composer in every window the game is shown
@@ -33,11 +42,22 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { HOLDS, LAID_BY_CODE, LAYOUTS, NOT_DRAWN_YET, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
+import * as kit from '../../../pipeline/art/ui_kit.mjs';
 import * as trim from '../../../pipeline/art/ui_kit.trim.mjs';
+import { rankCards, settings } from '../../../src/data/index';
+import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
+import type { ChestOverlay, ChestPlace, DataId, Modules, Sim, State } from '../../../src/sim/index';
+import { LOCK_WELL, bind, chestOf, rewardsOf, showMoment } from '../../../src/ui/binders/chest';
+import { freshRunUi } from '../../../src/ui/flow';
+import type { LayoutElement } from '../../../src/ui/layouts';
+import { carried, composedOf } from '../../ui/binders/g2-kit';
 
 /** Every test of this file reads the built kit or a carried file: a named limit of its own in ms (the lead's rule
  * of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried file or decodes pictures"). */
 const READS_MS = 60_000;
+/** The last test rides the real loop to a chest's show and runs the game's binder and composer on every file of the
+ * moment: a named limit of its own in ms (the same rule: "at least 240,000 for a test that rides the real loop"). */
+const RIDES_MS = 240_000;
 
 type Row = { file: string; kind: string; size: [number, number]; well?: number[]; status?: string; hold?: string; awaited_by?: string[]; asked_by?: string[]; take?: string; bound?: string; sha256?: string; from?: string; copy_of?: string };
 type Element = { part?: string; box?: number[]; children?: Element[] };
@@ -53,6 +73,8 @@ const SCREEN = 'chest';
 /** The moment whose carried files name the tiles: `<SCREEN>/<MOMENT>_<family>[_t125|_t150]`. */
 const MOMENT = 'chest_lock_in';
 const STATUS = 'not approved';
+/** The file of the binder that gives the tiles the cut's name. */
+const BINDER = 'src/ui/binders/chest.ts';
 const REGISTER = 'public/assets/ui/kit/register.json';
 const PACK = 'public/assets/ui';
 const ASKED = `${SRC}/trim/asked.json`;
@@ -83,16 +105,25 @@ const tiles = (): { layout: string; px: [number, number] }[] => {
   return out;
 };
 
-describe('the chosen tile of the chest\'s locks: the large picture rides while the layouts name it, its cut stands beside it and is held for a ride before the binder\'s piece joins', { timeout: READS_MS }, () => {
-  it('builds with no fault; the carried layouts of the locks name the menus\' picture on a screen of a ride, so it is held through a ride and ships as it is cut, a PNG', () => {
+describe('the chosen tile of the chest\'s locks: a ride holds the cut alone, and the large picture the layouts name is of the screens outside a ride', { timeout: READS_MS }, () => {
+  it('builds with no fault; the carried layouts of the locks name the menus\' picture on a screen of a ride and the chest\'s binder lays every such tile under the cut\'s name, so the large picture is held by no ride, is let go at a land\'s load and ships as its lossless WebP', () => {
     expect(cut.faults).toEqual([]);
     expect(ships.faults).toEqual([]);
     const named = tiles();
     expect(named.length, `tiles of ${LAYOUTS}/${SCREEN}/${MOMENT}_* that name ${LARGE}`).toBeGreaterThan(0);
+    // The screen still ASKS the large picture: its files lay it.
     expect(parts[LARGE]!.asked_by ?? []).toContain(SCREEN);
-    expect(parts[LARGE]!.hold).toBe(RUN);
-    expect(ships.register.parts[LARGE]!.file).toBe(parts[LARGE]!.file);
+    // The swap is a row of the kit's list, by the binder's own file.
+    const swaps = ((kit as unknown as { LAID_AS?: { part: string; screen: string; moment: string; as: string; code: string; by: string; proof: string }[] }).LAID_AS ?? []).filter((l) => l.part === LARGE);
+    expect(swaps.map(({ part, screen, moment, as, code }) => ({ part, screen, moment, as, code })), 'pipeline/art/ui_kit.mjs LAID_AS').toEqual([{ part: LARGE, screen: SCREEN, moment: MOMENT, as: LOCK, code: BINDER }]);
+    for (const l of swaps) { expect(l.by.length, 'its ruling').toBeGreaterThan(0); expect(l.proof.length, 'its proof').toBeGreaterThan(0); }
+    // The name the binder writes is the row's.
+    expect(LOCK_WELL).toBe(LOCK);
+    // HELD AS IT IS DRAWN: no ride draws the large picture, so it is not held through one.
+    expect(parts[LARGE]!.hold, `${LARGE}: its hold`).not.toBe(RUN);
+    // One let go at a land's load ships as the lossless WebP of its PNG (KIT 108).
     expect(parts[LARGE]!.file.endsWith('.png')).toBe(true);
+    expect(ships.register.parts[LARGE]!.file, `${LARGE}: the file it ships as`).toBe(parts[LARGE]!.file.replace(/\.png$/, '.webp'));
   });
 
   it('holds a row of the cut: a piece of its own file from the kit\'s own picture, not approved, its well the large picture\'s, laid by the chest\'s binder and by no layout, off the list of the undrawn and held through a ride as its waiter holds it', () => {
@@ -150,7 +181,7 @@ describe('the chosen tile of the chest\'s locks: the large picture rides while t
     row.well!.forEach((v, i) => expect(Math.abs(v - large.well![i]! * k), `side ${i} of its well`).toBeLessThanOrEqual(NEAR_PX));
   });
 
-  it('is in the pack as committed, as it is built, and the large picture there as a PNG', () => {
+  it('is in the pack as committed, as it is built, and the large picture there as it is built', () => {
     const shipped = (JSON.parse(readFileSync(join(ROOT, REGISTER), 'utf8')) as { parts: Record<string, Row> }).parts;
     expect(shipped[LOCK], `${REGISTER}: ${LOCK}`).toEqual(ships.register.parts[LOCK]);
     expect(shipped[LARGE], `${REGISTER}: ${LARGE}`).toEqual(ships.register.parts[LARGE]);
@@ -159,4 +190,83 @@ describe('the chosen tile of the chest\'s locks: the large picture rides while t
       expect(sha256(readFileSync(join(ROOT, PACK, file))), `${PACK}/${file}`).toBe(sha256(ships.files.get(file)!));
     }
   });
+
+  it('THE PROOF THE LIST STANDS ON: the game\'s own binder, on every carried file of the locks, at every count of places the data names and every count of them locked, leaves the large picture\'s name on no element that is shown and in no piece the composer lays, and every framed tile wears the cut\'s name', () => {
+    const sim = opened();
+    let files = 0;
+    let framed = 0;
+    for (const n of counts()) {
+      const { state, overlay } = chestOfCount(sim, n);
+      const moment = showMoment('lock', overlay);
+      expect(moment).toBe(MOMENT);
+      const places = rewardsOf(state, overlay).length;
+      for (const { name, file } of carried(SCREEN).filter((c) => c.moment === moment)) {
+        files += 1;
+        // The count as the app gives it: none locked, each number locked in turn, all; and no count at all (the file at its end).
+        const counted: (number | null)[] = [null, ...Array.from({ length: places + 1 }, (_, k) => k)];
+        for (const locked of counted) {
+          const at = `${name}, ${n} places, ${locked === null ? 'no count of the app' : `${locked} locked`}`;
+          const elements = structuredClone(file.elements);
+          const ui = locked === null ? freshRunUi() : { ...freshRunUi(), chestShow: { locked, gold: null, part: 'lock' as const, count: n } };
+          bind(elements, { screen: SCREEN, state, ui, file });
+          const named = shownOf(elements).map((el) => el.part);
+          expect(named.filter((part) => part === LARGE), `${at}: elements shown that name ${LARGE}`).toEqual([]);
+          const pieces = composedOf(file, elements).items.map((item) => (item.kind === 'text' ? undefined : item.piece?.part));
+          expect(pieces.filter((part) => part === LARGE), `${at}: pieces the composer lays of ${LARGE}`).toEqual([]);
+          const wears = named.filter((part) => part === LOCK).length;
+          expect(wears, `${at}: tiles that wear ${LOCK}`).toBe(locked === null ? places : Math.min(locked, places));
+          expect(pieces.filter((part) => part === LOCK).length, `${at}: pieces the composer lays of ${LOCK}`).toBe(wears);
+          framed += wears;
+        }
+      }
+    }
+    // Every carried file of the moment was read, and tiles were framed.
+    expect(files).toBe(counts().length * readdirSync(join(ROOT, LAYOUTS, SCREEN)).filter((f) => f.startsWith(`${MOMENT}_`) && f.endsWith('.json')).length);
+    expect(framed).toBeGreaterThan(0);
+  }, RIDES_MS);
 });
+
+// What follows stands the chest's show up as tests/ui/binders/chest-show.test.ts does (the second screens helper's
+// file, read and not edited): a first ride whose first tick drops a chest under the rider, and that chest as one
+// of `n` places, each a rank of another item.
+type RankCard = { weaponId: string; rank: number };
+/** The seed of this ride: the test's own, no figure of the game. */
+const SEED = 1;
+const FIRST = 1;
+/** The counts of places a chest may hold, by the data, rising. */
+const counts = (): number[] => Object.keys(settings.chest_odds.value as Record<string, number>).map(Number).sort((a, b) => a - b);
+/** As many ranks the data can pay as asked, each of another item: the weapons' rank cards in the data's order. */
+function ranks(n: number): { item: DataId; rank: number }[] {
+  const out: { item: DataId; rank: number }[] = [];
+  for (const card of Object.values(rankCards as unknown as Record<string, RankCard>)) {
+    if (out.length < n && !out.some((o) => o.item === card.weaponId)) out.push({ item: card.weaponId, rank: card.rank });
+  }
+  return out;
+}
+/** A first ride whose first tick drops a chest under the rider: the rules open it, and its show stands. */
+function opened(): Sim {
+  const base = buildModules();
+  const modules: Modules = {
+    ...base,
+    enemies: { ...base.enemies, init() {}, move(state, ctx) { if (state.clock.tick === FIRST) ctx.modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite'); } },
+  };
+  const sim = createSim(firstRideStart(), SEED, 'computer', modules);
+  while (sim.state.run.overlay === null) sim.step([]);
+  return sim;
+}
+/** That chest as a chest of `n` places, each a rank of another item. */
+function chestOfCount(sim: Sim, n: number): { state: State; overlay: ChestOverlay } {
+  const state = structuredClone(sim.state);
+  const overlay = chestOf(state)!;
+  const pattern = overlay.places.find((p) => p.kind === 'rank')!;
+  overlay.count = n;
+  overlay.places = ranks(n).map((r): ChestPlace => ({ ...pattern, item: r.item, rank: r.rank }));
+  return { state, overlay };
+}
+/** Every element that is shown, at any depth: one hidden hides what it holds. */
+function shownOf(elements: LayoutElement[]): LayoutElement[] {
+  const out: LayoutElement[] = [];
+  const walk = (el: LayoutElement): void => { if (el.hidden === true) return; out.push(el); for (const c of el.children ?? []) walk(c); };
+  for (const el of elements) walk(el);
+  return out;
+}
