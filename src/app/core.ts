@@ -6,7 +6,7 @@ import { boughtOf } from './bought';
 import { loanAt } from '../sim/cards/index';
 import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
-import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, ticksOf } from '../sim/contract/index';
+import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, setViewBase, ticksOf, VIEW_UNITS_PER_L } from '../sim/contract/index';
 import type { CapRowName, HandCard, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { redrawDim, spareGold } from '../ui/binders/chest';
 import { showData } from './chest-show/data';
@@ -389,6 +389,15 @@ export interface Core {
   halt(): void;
   /** True from `halt` on. */
   halted(): boolean;
+  /**
+   * THE STILLED RIDE AS THE WINDOW STANDS, for the picture under the plate (row O2202; the lead's order of Dec 9,
+   * 2026, 2:35 AM MT: "a door of the core that gives a copy of the stilled state with the view of the window as
+   * it stands"). Under the plate no step is taken, so a window laid under it is never told to the rules
+   * (`setWindow`); this is the state as it stood with the view the input `view` would have laid, in the same
+   * thousandths (src/sim/loop/sim.ts, `view`; src/sim/contract/state.ts `setViewBase`). A copy: the ride's own
+   * state, its hash and its replay are not touched, and no step is taken. Null where no plate stands.
+   */
+  stilled(): State | null;
   /** The review door the core was made with (src/app/review-door.ts); null in the plain build. */
   readonly review: ReviewDoor | null;
   /**
@@ -2132,6 +2141,22 @@ export function createCore(options: CoreOptions): Core {
       facing = undefined;
     },
     halted: () => halted,
+    stilled() {
+      if (!halted || sim === null) return null;
+      const told = viewInputOf(viewNow());
+      const copy: State = { ...sim.state, view: { ...sim.state.view } };
+      const inL = (n: number): number => n / VIEW_UNITS_PER_L;
+      // PICK (the order names the door and no way): the copy's view is laid by the rules' own `setViewBase` from
+      // the same whole thousandths the input `view` carries, as src/sim/loop/sim.ts lays it; the window of the
+      // solids (the field's `solidsWindow`, a part of a step) is not moved: nothing of it is drawn.
+      setViewBase(
+        copy, inL(told.w), inL(told.h), inL(told.hudTop ?? 0),
+        told.hudOver?.map((p) => ({ part: p.part, x: inL(p.x), y: inL(p.y), w: inL(p.w), h: inL(p.h) })),
+        told.hudTray === undefined ? undefined : inL(told.hudTray),
+        told.hudRow === undefined ? undefined : inL(told.hudRow),
+      );
+      return copy;
+    },
     review,
     onRelaunch: null,
     // The view of a land that did not load is a screen of its own, and stays while the door is asked again.
