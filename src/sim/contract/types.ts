@@ -1823,7 +1823,7 @@ export interface Solid {
  *    of it. `passing` holds who still passes: enemy ids, and RIDER_PASSING for the knight. The field writes it.
  *  - `stopsShots`: true ends the weapons' straight floor-level shots and the enemies' shots at its near edge
  *    (l.564, the ridge); absent = it stops no shot. Area spells and airborne travel never read it.
- * At the raise the field moves the gems, coins, pickups and props under it to the nearest free place.
+ * At the raise the field moves the gems, coins, pickups, props and unopened chests under it to the nearest free place.
  */
 export interface Barrier extends Solid {
   class: 'barrier';
