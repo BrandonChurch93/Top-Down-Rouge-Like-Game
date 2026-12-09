@@ -136,7 +136,7 @@ describe('the Comet Flail in the weapons\' register', () => {
     expect(COMET.segments).toBe(cometCut.read.segments);
     expect(COMET.segments).toBe(cometCut.tail.segments.length);
     expect(COMET.rootAt).toBe(cometCut.read.rootAt);
-    expect(COMET.overlap).toBe(cometCut.read.overlap);
+    expect(COMET.step).toBe(cometCut.tail.stepInRadii);
     const hex = (c: number[]): number => (c[0]! << 16) | (c[1]! << 8) | c[2]!;
     expect(COMET_CUT).toEqual({ pale: hex(cometCut.colours.pale), ember: hex(cometCut.colours.ember) });
     // every piece of the tail has paint, and less of it the farther behind the ball from the second on (the comet's tail thins)
@@ -201,7 +201,7 @@ describe('the comet', () => {
       const tails = l.pics.filter((p) => TAILS.includes(p.frame));
       expect(tails.map((p) => p.frame), what).toEqual([...TAILS].reverse());
       const k = it.size / cometPartRadiusL();
-      const step = (FRAMES.get(cometTail(0))!.wL / (1 + 2 * COMET.overlap)) * k;
+      const step = COMET.step * it.size;
       for (const p of tails) {
         const i = TAILS.indexOf(p.frame), f = FRAMES.get(p.frame)!;
         expect(near(Math.hypot(p.x - KNIGHT.x, p.y - KNIGHT.y), reach, 1e-6), `${what} ${p.frame}`).toBe(true);

@@ -62,10 +62,10 @@ export const COMET_CUT = { pale: 0xfd9602, ember: 0xfa4501 } as const;
 
 /** PICKS of the look, each a share or a count, none a number of the game. */
 export const COMET = {
-  /** The cut's own (cut.py SEGMENTS, ROOT_AT, OVERLAP; held to them by the test): the tail's pieces, where the first begins behind the ball's middle in radii, and how far a piece runs over its step at each end. */
+  /** The cut's own (cut.py SEGMENTS, ROOT_AT, and the step it MEASURED on the unrolled tail; held to pieces/index.json by the test): the tail's pieces, where the first begins behind the ball's middle and how far each lies behind the one before it along the circle, in radii of the ball. Not read from a frame's width: the packer trims a frame's clear edge. */
   segments: 8,
   rootAt: 0.9,
-  overlap: 0.35,
+  step: 0.6777,
   /** A piece of the tail narrows across by up to this share and widens again, once in `breathTicks` ticks, each piece `breathApart` of a turn after the one before it. */
   breath: 0.16,
   breathTicks: 12,
@@ -125,7 +125,7 @@ export function cometFlail(book: FrameBook, settings: SettingsOf, facts: CometFa
 
     if (reach > 0 && brightness > 0) {
       // THE TAIL, the farthest first: each piece on the ball's own circle, its step's middle that far behind the ball along it
-      const step = (tails[0]!.wL / (1 + 2 * COMET.overlap)) * k;
+      const step = COMET.step * item.size;
       for (let i = COMET.segments - 1; i >= 0; i--) {
         const f = tails[i]!;
         const a = angle - (COMET.rootAt * item.size + (i + 0.5) * step) / reach;
