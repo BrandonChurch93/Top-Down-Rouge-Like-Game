@@ -24,20 +24,39 @@
 //   The readers, "read his speed, else rider.dir, and so read the kept way from the let-go tick on": from
 //     his let-go on the contract's wayForward of the state is the twin's to the bit, and is the turn's way
 //     where the turn was kept;
-//   rule 5, "The side his picture shows goes back with the way": from his let-go on his side is the twin's,
-//     on every ride with a part sideways;
+//   rule 5, "The side his picture shows goes back with the way", as addendum 051 says it whole (kit/addenda/
+//     051-at-a-let-go-his-picture-goes-back-whole-and-a-tell-is-the-firing.md, rule 1: "there is no ride
+//     after which the way goes back and his picture does not"): from his let-go on his side is the twin's,
+//     at every step, in every lift: the rides with a part sideways and the rides straight up or down;
 //   THE RED CONTROL, the rider's clause (b), "a turn of more than rider_stop_s steps is kept, as built": the
 //     knight whose turn lasted one step more keeps the turn's way, and his weapon strikes there and not
 //     where the twin's does: so the clauses above are held by the rule and not by a weapon that reads no way;
 //   and the bed's guards on every such ride.
 // THE VIEWS (the lead's rule of Dec 5, 2026, 7:56 PM MT): the clauses are no clauses of the view, and are
 // ridden at the data's own start and at a view of 1 BY NAME (ZOOM_NONE).
-// NOT REACHED BY THE BUILT RULE and so not asked here (the addendum, What is UNKNOWN): the side of a knight
-// who rode straight up or down and rolled sideways; the test counts such lifts and says them.
+// THE CASE SEEN (addendum 046, l.41, "a ride straight up or down since he last stood whose last steps pass
+// facing_flip_deadzone: the picture still flips, the way is kept"): this file counted it until addendum 051
+// (4 of its 16 lifts of a ride straight up or down kept the roll's side). Its rule 4 answers the line and
+// the count is an expect now, over every lift. Green at its first run: the cure was on main before it.
+// THE NEIGHBOUR ON THE REAL LOOP (addendum 051, rule 8: "gains the two cases of the neighbour on the real
+// loop if the bed can tell a side"; the rider's clauses (l) and (m) of tests/sim/rider/let-go.test.ts on his
+// fixture). The bed can tell a side: the input `face` as the page sends it, as told-lift-ride.test.ts tells
+// it. The second block rides THE KNIGHT OF THE NEIGHBOUR: he rides to a side, then straight up or down with
+// the other side told, the telling is taken away as he rides straight on, and a thumb rolls at the lift;
+// beside him his TWIN, who rode and was told the same and never rolled. One clause a test:
+//   (l) "a roll toward the side he once rode to leaves his picture the side the telling left him": inside
+//     the roll his picture shows the side he once rode to; from his let-go on it shows the side the telling
+//     left him, at every step, and his way is the twin's to the bit; he was turned twice more than the twin;
+//   (m) "a roll toward the side the telling left him turns nothing": from the step the telling is taken
+//     away on to the ride's end his picture shows the side the telling left him; he was turned as often as
+//     the twin, who never rolled; from his let-go on his way is the twin's to the bit;
+//   and the bed's guards on every such ride.
+// Both green at their first run: the cure was on main before them.
 // NOT HELD HERE, each held in a file of this folder: rule 2's "a weapon that fires inside the roll strikes
 // the roll's way" (roll-strike-ride.test.ts); rule 3, a tap from a standstill (tap-ride.test.ts,
 // tap-deadzone-ride.test.ts) and the first ride after a carry (carry-ride.test.ts); rule 6, the told side
-// (told-lift-ride.test.ts); the director's own places after a lift (spawn-lift-ride.test.ts); a Pack
+// (told-lift-ride.test.ts); a telling that begins or ends inside the roll (the rider's clause (o), on his
+// fixture); the director's own places after a lift (spawn-lift-ride.test.ts); a Pack
 // Flanker's own step (flanker-lift-ride.test.ts).
 // NOT HELD in any: a real thumb.
 // No number of the game is typed: the times are settings, the ways are sums of the steer's own grid, the
@@ -54,6 +73,7 @@ import { rideLimit } from './limits';
 rideLimit();
 
 type Steer = InputBody & { type: 'steer' };
+type Side = State['rider']['facing'];
 /** The bed's rider of this file, taken by name so that the file runs where he is not yet. */
 type Lift = BedRider & { letGoAt: number };
 const LiftRider = (bed as unknown as { LiftRider: new (way: Steer, ride: number, turn: Steer | null, roll: number, seen?: (state: State) => void) => Lift }).LiftRider;
@@ -62,6 +82,12 @@ const LiftRider = (bed as unknown as { LiftRider: new (way: Steer, ride: number,
 const NONE = 0;
 const ONCE = 1;
 const TWO = ONCE + ONCE;
+/** The two sides of his picture, as the state writes them: names of the state, no number of the game. */
+const RIGHT: Side = 1;
+const LEFT: Side = -1;
+const SIDES: readonly Side[] = [RIGHT, LEFT];
+/** The event of a picture that turned (src/sim/contract/events.ts). */
+const TURNED = 'riderTurned';
 /** The look back of the rule, in his steps (the addendum's one setting). */
 const STOP = ticksOf(settingNumber('rider_stop_s'));
 /** The steps he rides before the turn: twice his time to full ride and to a halt, so he rode his way for more than the look back. */
@@ -210,18 +236,17 @@ describe('addendum 046 on the real loop: after a roll of no more than rider_stop
     }
   });
 
-  it('rule 5: from his let-go on the side his picture shows is the twin\'s', () => {
+  it('rule 5, whole (addendum 051, rule 1): from his let-go on the side his picture shows is the twin\'s at every step, in every lift', () => {
     const NOT_KEPT = rides().notKept;
-    // NOT REACHED BY THE BUILT RULE, as the addendum says of it (What is UNKNOWN: "a ride straight up or down
-    // since he last stood whose last steps pass facing_flip_deadzone: the picture still flips, the way is
-    // kept. Left until it is seen; a cure needs a word of the contract"): such rides are counted and said,
-    // and nothing is asked of them here.
-    const sideways = NOT_KEPT.filter((p) => p.way.x !== NONE);
+    // The case seen (addendum 046, l.41): the rides straight up or down, where the roll alone passes
+    // facing_flip_deadzone. They are among the lifts, and the roll did turn his picture in some of them.
     const straight = NOT_KEPT.filter((p) => p.way.x === NONE);
-    expect(sideways.length).toBeGreaterThan(straight.length);
-    for (const { name, lift, twin } of sideways) expect(after(lift).map((s) => s.facing), name).toEqual(after(twin).map((s) => s.facing));
-    const flipped = straight.filter((p) => after(p.lift).some((s, i) => s.facing !== after(p.twin)[i]!.facing));
-    console.log(`  the side at a let-go: the twin's in all ${sideways.length} lifts of a ride with a part sideways; of the ${straight.length} lifts of a ride straight up or down, ${flipped.length} keep the roll's side (not reached by the built rule, said in the addendum)`);
+    expect(straight.length).toBeGreaterThan(NONE);
+    expect(straight.length).toBeLessThan(NOT_KEPT.length);
+    const rolled = straight.filter((p) => p.lift.steps.find((s) => s.tick === p.lift.letGoAt)!.facing !== p.twin.steps.find((s) => s.tick === p.twin.letGoAt)!.facing);
+    expect(rolled.length).toBeGreaterThan(NONE);
+    for (const { name, lift, twin } of NOT_KEPT) expect(after(lift).map((s) => `${s.tick}: ${s.facing}`), name).toEqual(after(twin).map((s) => `${s.tick}: ${s.facing}`));
+    console.log(`  the side at a let-go: the twin's at every step in all ${NOT_KEPT.length} lifts; ${straight.length} of them a ride straight up or down, and in ${rolled.length} of those the roll had turned his picture on the step of his let-go`);
   });
 
   it('THE RED CONTROL: a turn of one step more than rider_stop_s is kept, and his weapon strikes the turn\'s way and not the twin\'s', () => {
@@ -242,6 +267,162 @@ describe('addendum 046 on the real loop: after a roll of no more than rider_stop
   it('the bed\'s guards find no fault on any of these rides', () => {
     const { notKept: NOT_KEPT, kept: KEPT } = rides();
     for (const { name, lift, twin } of [...NOT_KEPT, ...KEPT]) {
+      expect([name, lift.faults, lift.firstFault], name).toEqual([name, NONE, '']);
+      expect([name, twin.faults, twin.firstFault], name).toEqual([name, NONE, '']);
+    }
+  });
+});
+
+/** What one step of a neighbour's ride showed. `told` is the side told then, NONE where none. */
+interface Shown { tick: number; dir: string; facing: number; told: number }
+/** What a ride of the neighbour met. `toldAt` and `awayAt`: the world's ticks he was asked on when the side was told and taken away. */
+interface Ridden { name: string; toldAt: number; awayAt: number; letGoAt: number; steps: Shown[]; turns: number; faults: number; firstFault: string }
+
+/**
+ * The knight of the neighbour. At his askings with no overlay open he sends `sideways` for RIDE of them;
+ * `straight` for RIDE more, with the side `left` told at the first of them by the input `face` as the page
+ * sends it; then the telling is taken away and he rides as the bed's LiftRider does: `straight` for RIDE,
+ * `roll` for `n` more (`straight` on, where `roll` is null: the twin), a let-go, and he stands.
+ */
+class Neighbour implements BedRider {
+  private readonly lift: Lift;
+  private asked = NONE;
+  toldAt: number = NO_TICK;
+  awayAt: number = NO_TICK;
+
+  constructor(private readonly sideways: Steer, private readonly left: Side, private readonly straight: Steer, roll: Steer | null, n: number, private readonly seen: (state: State) => void) {
+    this.lift = new LiftRider(straight, RIDE, roll, n);
+  }
+
+  get letGoAt(): number {
+    return this.lift.letGoAt;
+  }
+
+  inputs(state: State): InputBody[] {
+    this.seen(state);
+    if (state.run.overlay !== null) return this.lift.inputs(state);
+    this.asked += ONCE;
+    if (this.asked <= RIDE) return [this.sideways];
+    if (this.asked === RIDE + ONCE) {
+      this.toldAt = state.clock.tick;
+      return [{ type: 'face', side: this.left }, this.straight];
+    }
+    if (this.asked <= TWO * RIDE) return [this.straight];
+    const sent = this.lift.inputs(state);
+    if (this.asked > TWO * RIDE + ONCE) return sent;
+    this.awayAt = state.clock.tick;
+    return [{ type: 'face' }, ...sent];
+  }
+}
+
+/** One ride of the neighbour on the real modules. */
+function neighbourOf(view: string, st: RunStart, rode: Side, straight: Steer, roll: Steer | null, n: number): Ridden {
+  const steps: Shown[] = [];
+  const sideways: Steer = { type: 'steer', x: rode * STEER_GRID, y: NONE };
+  const left = SIDES.find((side) => side !== rode)!;
+  const rider = new Neighbour(sideways, left, straight, roll, n, (state) => {
+    const r = state.rider;
+    steps.push({ tick: state.clock.tick, dir: `${r.dir.x},${r.dir.y}`, facing: r.facing, told: r.faceTold ?? NONE });
+  });
+  const name = `${view}, rode to ${rode}, ${left} told and taken away on the way ${straight.x},${straight.y}, ${roll === null ? 'no roll' : `a roll to ${roll.x},${roll.y}`} for ${n}`;
+  const run = bedRun(name, BED_SEEDS[NONE], rider, { start: st, capSteps: STEPS });
+  return { name, toldAt: rider.toldAt, awayAt: rider.awayAt, letGoAt: rider.letGoAt, steps, turns: run.facts.events[TURNED] ?? NONE, faults: run.faultCount, firstFault: run.faults[NONE] ?? '' };
+}
+
+/** A neighbour's lift and its twin. `rode`: the side he once rode to; `left`: the side the telling left him; `toward`: the side his roll goes to. */
+interface Case { name: string; rode: Side; left: Side; toward: Side; n: number; lift: Ridden; twin: Ridden }
+
+/** The ways straight up and straight down, and the rolls toward a side: the ways of the grid with a part to it. */
+const STRAIGHT: readonly Steer[] = WAYS.filter((s) => s.x === NONE);
+function rollsTo(side: Side): Steer[] {
+  return WAYS.filter((s) => Math.sign(s.x) === side);
+}
+
+/** The rides of the neighbour, ridden once at the first asking. */
+let neighbours: Case[] | null = null;
+function cases(): Case[] {
+  if (neighbours !== null) return neighbours;
+  neighbours = [];
+  for (const [view, st] of VIEWS) {
+    for (const rode of SIDES) {
+      const left = SIDES.find((side) => side !== rode)!;
+      for (const straight of STRAIGHT) {
+        for (const n of ROLLS) {
+          const twin = neighbourOf(view, st, rode, straight, null, n);
+          for (const toward of SIDES) {
+            for (const roll of rollsTo(toward)) {
+              const lift = neighbourOf(view, st, rode, straight, roll, n);
+              neighbours.push({ name: lift.name, rode, left, toward, n, lift, twin });
+            }
+          }
+        }
+      }
+    }
+  }
+  return neighbours;
+}
+
+/** The steps of a neighbour's ride from its let-go on. */
+function stood(m: Ridden): Shown[] {
+  return m.steps.filter((s) => s.tick > m.letGoAt);
+}
+
+describe('addendum 051, rule 1, on the real loop: a side told and taken away is the side his picture goes back to (the rider\'s clauses (l) and (m))', () => {
+  it('the rides are whole: he rode to a side and his picture showed it, the telling turned it to the other and left it there, and his roll was a real one', () => {
+    const CASES = cases();
+    expect(CASES.length).toBe(VIEWS.length * SIDES.length * STRAIGHT.length * ROLLS.length * SIDES.length * rollsTo(RIGHT).length);
+    expect(rollsTo(RIGHT).length).toBe(rollsTo(LEFT).length);
+    expect(rollsTo(RIGHT).length).toBeGreaterThan(ONCE);
+    for (const { name, rode, left, n, lift, twin } of CASES) {
+      for (const m of [lift, twin]) {
+        expect([m.toldAt, m.awayAt, m.letGoAt], m.name).not.toContain(NO_TICK);
+        // He rode to a side: on the step the side is told on his picture still shows the side he rode to.
+        expect(m.steps.find((s) => s.tick === m.toldAt)!.facing, m.name).toBe(rode);
+        // The telling stands from the step after it to the step it is taken away on, and his picture shows it.
+        const under = m.steps.filter((s) => s.tick > m.toldAt && s.tick <= m.awayAt);
+        expect(under.length, m.name).toBe(RIDE);
+        for (const s of under) expect([s.tick, s.told, s.facing], m.name).toEqual([s.tick, left, left]);
+        // Taken away, it leaves him the other side as he rides straight on, to the roll's first step.
+        const on = m.steps.filter((s) => s.tick > m.awayAt && s.tick <= m.letGoAt - n);
+        expect(on.length, m.name).toBe(RIDE);
+        for (const s of on) expect([s.tick, s.told, s.facing], m.name).toEqual([s.tick, NONE, left]);
+        expect(stood(m).length, m.name).toBeGreaterThan(STOP);
+      }
+      expect(lift.letGoAt, name).toBe(twin.letGoAt);
+      expect(stood(lift).map((s) => s.tick), name).toEqual(stood(twin).map((s) => s.tick));
+      // Inside the roll his way is the roll's and not the twin's.
+      expect(lift.steps.find((s) => s.tick === lift.letGoAt)!.dir, name).not.toBe(twin.steps.find((s) => s.tick === twin.letGoAt)!.dir);
+    }
+    console.log(`  the neighbour on the real loop: ${CASES.length} lifts at ${VIEWS.length} views (he rode to each side, ${STRAIGHT.length} ways straight on, ${rollsTo(RIGHT).length} rolls toward each side, of ${ROLLS.join(' and ')} steps), each beside its twin; the side told for ${RIDE} steps and taken away ${RIDE} steps before the roll`);
+  });
+
+  it('(l) a roll toward the side he once rode to leaves his picture the side the telling left him', () => {
+    const TOWARD_OLD = cases().filter((c) => c.toward === c.rode);
+    expect(TOWARD_OLD.length).toBeGreaterThan(NONE);
+    for (const { name, rode, left, n, lift, twin } of TOWARD_OLD) {
+      // While he is steered his picture flips where the sideways input passes facing_flip_deadzone, as ever.
+      const inside = lift.steps.filter((s) => s.tick > lift.letGoAt - n && s.tick <= lift.letGoAt);
+      expect(inside.length, name).toBe(n);
+      for (const s of inside) expect([s.tick, s.facing], name).toEqual([s.tick, rode]);
+      for (const s of stood(lift)) expect([s.tick, s.facing], name).toEqual([s.tick, left]);
+      expect(stood(lift).map((s) => `${s.tick}: ${s.dir}`), name).toEqual(stood(twin).map((s) => `${s.tick}: ${s.dir}`));
+      // Turned by the roll and turned back by the let-go, and by nothing else.
+      expect(lift.turns, name).toBe(twin.turns + TWO);
+    }
+  });
+
+  it('(m) a roll toward the side the telling left him turns nothing', () => {
+    const TOWARD_LEFT = cases().filter((c) => c.toward === c.left);
+    expect(TOWARD_LEFT.length).toBeGreaterThan(NONE);
+    for (const { name, left, lift, twin } of TOWARD_LEFT) {
+      for (const s of lift.steps.filter((x) => x.tick > lift.awayAt)) expect([s.tick, s.facing], name).toEqual([s.tick, left]);
+      expect(stood(lift).map((s) => `${s.tick}: ${s.dir}`), name).toEqual(stood(twin).map((s) => `${s.tick}: ${s.dir}`));
+      expect(lift.turns, name).toBe(twin.turns);
+    }
+  });
+
+  it('the bed\'s guards find no fault on any of these rides', () => {
+    for (const { name, lift, twin } of cases()) {
       expect([name, lift.faults, lift.firstFault], name).toEqual([name, NONE, '']);
       expect([name, twin.faults, twin.firstFault], name).toEqual([name, NONE, '']);
     }
