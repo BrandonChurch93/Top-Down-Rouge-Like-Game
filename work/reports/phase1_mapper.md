@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 2:31 PM MT, Dec 9: rev 219, its store built, its page in the making (no hand-in)
+
+- IN WORK, NOT DONE: OWED rev 219. Its scope is fixed at the lead's k194 of 2:08 PM MT: eight mails, three of the lead's and five of builders. Its store was built at 2:18 PM MT. MEASURED by its script: 1204 open rows of 2355; the lead 324, nothing 498, another owner 196, Brandon 80, not owed 75, UNKNOWN 29, the data 2; 5 new rows (O2351 to O2355), 1 closed (O1504), 181 set under another wait, of which 170 go off the lead by RULE 24 as the lead lays it on the list (159 to their owners on nothing, 10 to another owner, 1 to the keeper).
+- KEPT FOR REV 220, each a file, none laid yet: the elites' builder's of 2:10 PM MT (O2022), the look sample's keeper's, come 2:15 PM MT (three rows; answered in one line), the boss' builder's of 2:18 PM MT (b319bc90, O2005; the seven tests of O954), the weapons' builder's, come 2:20 PM MT (picks H1 and H2 on 187e98ec), the riders' builder's of 2:21 PM MT (one row: the campaign's gold into a land past the first), the lead's k195 of 2:26 PM MT (things 435 to 443; the rule of the kind `weapon`: YES, write it), the rider and field's builder's of 2:30 PM MT (0bd45d25 for round B).
+- MY PICK (RULE 24, the order of my rows): rev 219 goes out first as it stands, its scope not widened, a firm scope being what lets a page be true of one moment; then the rule of the kind `weapon` in `pipeline/parts.mjs`, a failing test first, with the lead's wording (no picture of its own; built when its effect and its icon are built); then rev 220 with the seven mails above.
+- MY PICK: the clause of rev 217 in the page's line of the revs is mended in this rev (it said taken by no mail; the lead's k192 takes it), as the clause of rev 215 was mended in rev 217.
+- NOT RUN: the whole npm test, tsc, the build. Free disk 1,217 MB at 2:31 PM MT.
+
 ## 2:06 PM MT, Dec 9: rev 219 in work, a note of the record (no hand-in)
 
 - IN WORK, NOT DONE: OWED rev 219. Its mails so far, each kept as a file: the scene's builder's (stamped 1:35 PM MT), the marks' painter's of 1:41 PM and of 2:06 PM MT, the second screens' helper's of 1:44 PM MT, the lead's k192 of 1:51 PM MT and k193 of 2:01 PM MT, the boss roles' builder's on O1504 (its own stamp 1:58 PM MT, come at 1:53 PM MT). The heads of origin read anew at 2:04 PM MT by `git ls-remote`, no fetch.
