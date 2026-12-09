@@ -218,7 +218,8 @@ interface ElitePlace { tick: number; x: number; y: number; radius: number; body:
 /**
  * An elite that comes on through an edge of the view: the way he comes (kinds.ts, RING_COMING); `shown`, the
  * tick the cue's time is counted from, -1 until then; `hid`, whether the scene saw him on screen by the
- * rules and wholly behind the top HUD strip (model.ts, tick: the PICK of the cue's time).
+ * rules with his place not in the field (model.ts, tick: the PICK of the cue's time, IN THE FIELD BY HIS
+ * PLACE).
  */
 interface Coming { dx: number; dy: number; shown: number; hid: boolean; /** Whether the pictures of the last tick list his cue (tick(), cuedBodies). */ listed: boolean }
 
@@ -1579,17 +1580,24 @@ export class SceneModel {
       // marks' painter on Dec 3, 2026, 2:13 PM MT: an elite from above had his cue gone while his body was
       // still behind the top HUD strip, since the rules count his first tick on screen from the view's own
       // top; weighed by the lead's order of 2:35 PM MT): the cue's time is counted from the first tick the
-      // rules have him on screen AND some of his box is in the field (THE FIELD, above: until the lead's
-      // ruling of Dec 9, 2026, 5:46 AM MT it asked the strip's lower side alone, so the time could begin
-      // while he stood beside the field), which is the rules' own word for "on screen" (game-plan/
-      // BALANCE-feel.md l.404) with the view's top moved to where the second place of the cue is held
-      // (list(), `top`). Where the strip hides nothing of him at the rules' tick, that tick stands, so the
-      // other three edges and a view with no strip are as before. A cue from above so outlasts his
-      // arrival's grace by the ticks he spends behind the strip. To undo: `shown` is the rules' tick at
-      // once.
+      // rules have him on screen AND he is in the field (THE FIELD, above), not from the rules' own tick.
+      // A cue from above so outlasts his arrival's grace by the ticks he spends behind the strip. To undo:
+      // `shown` is the rules' tick at once.
+      // IN THE FIELD BY HIS PLACE (the lead's YES of Dec 9, 2026, 7:56 AM MT, on the scene's read of
+      // elite 1513 of the computer's ride of LA1.1, seed 20261214, whose time began with 0.03 L of the
+      // foot of his box under the strip's foot and was spent 24 steps on with his place still behind the
+      // strip: "the time counted from the first step his PLACE is in the field, the way still read by his
+      // box ... the marker is the plans while his centre lies outside; and a cue that ends on one who is
+      // still behind the strip ... tells the player nothing"; game-plan/BALANCE-feel.md l.405, "an elite
+      // whose centre lies outside the safe rectangle"). Until this line the time ran from the first tick
+      // some of his box was in the field. So through every edge the time begins where his place crosses
+      // it, his radius later than the rules' tick; the way is kept from the tick some of his box is in
+      // the field, as before. Where his place is in the field at the rules' own tick, that tick stands.
+      // To undo: `placeIn` is `inField`.
       if (c.shown < 0) {
-        if (inField) c.shown = c.hid ? now : e.onScreenTick;
-        else { this.comingWay(state, e); c.hid = true; }
+        const placeIn = Math.abs(e.pos.x - v.x) < v.w / 2 && e.pos.y > top && e.pos.y < v.y + v.h / 2;
+        if (placeIn) c.shown = c.hid ? now : e.onScreenTick;
+        else { if (!inField) this.comingWay(state, e); c.hid = true; }
       }
       if (c.shown >= 0 && now >= c.shown + this.comingLasts) this.comings.delete(e.id);
     }
