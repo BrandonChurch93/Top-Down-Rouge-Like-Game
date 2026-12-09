@@ -1,5 +1,12 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 6:24 AM MT, Dec 9: a note, OWED rev 208's page is being generated; nothing pushed of it yet
+
+- STATE: the page of rev 208 is being generated over rev 207 854aa5de (taken by the lead's mail of 5:46 AM MT); its store is as the note below says (MEASURED by my script on the store and on a first writing of the page: 1143 open rows of 2269 ids; 5 closed; 16 new; 13 moved). The page is written a second time to set right three stale lines of its head that I found on the first writing (the things rev 206 left open that later mails settled).
+- A MAIL AFTER THE SCOPE: the lead's of 6:18 AM MT (things 249 to 252: the words on the form `child` ruled; two new rows ordered, the enemies' builder's and the field's builder's; a ruling) does not name rev 208, is kept as a file, and goes into rev 209.
+- HEADS: read by `git ls-remote origin` at 6:03 AM MT; main 988badfc still.
+- NOT RUN: the whole npm test, tsc, the build.
+
 ## 6:06 AM MT, Dec 9: a note, OWED rev 208 in the making, nothing pushed of it yet
 
 - REV 207 854aa5de IS TAKEN by the lead's mail of 5:46 AM MT (STATED by him). Rev 208 is one commit over it, `work/OWED.md` alone, not pushed yet.
