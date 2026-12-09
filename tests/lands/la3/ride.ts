@@ -85,6 +85,9 @@ export interface SeenBody {
   wallOff: number | null;
   /** How far it stood from the rider when first seen, middle to middle, in L. */
   riderOff: number;
+  /** Where the rider stood when it was first seen, in L. */
+  rx: number;
+  ry: number;
 }
 
 /** A hazard as the watcher first saw it. */
@@ -232,6 +235,7 @@ export class Watcher implements BedRider {
         fight: fightNo, stage: fight?.stage ?? null, markOff, markToldBefore,
         wallOff: ring === null ? null : Math.sqrt((ring.x - e.pos.x) ** 2 + (ring.y - e.pos.y) ** 2) - ring.r,
         riderOff: Math.sqrt((state.rider.pos.x - e.pos.x) ** 2 + (state.rider.pos.y - e.pos.y) ** 2),
+        rx: state.rider.pos.x, ry: state.rider.pos.y,
       });
     }
     if (fight !== null) {

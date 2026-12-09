@@ -46,6 +46,10 @@
 //   fight whose kit's line says the wall by name (l.362 the Bombardier, "called at the start of each loop
 //   in through the ring wall"; l.546 with l.85 the Runner, "let loose at 15 s" and "Called helpers enter
 //   through the wall"; the lead's rule: on a told mark unless the card says by name that it does not).
+//   A helper whose told mark the rider stood nearer than the clearance comes through the wall instead,
+//   the clearance from him (the frame's reading of l.108 with l.630, the lead's word of Dec 2, 2026,
+//   7:58 PM MT, written at entryOf of src/sim/boss/index.ts): held as that, a told mark of its call left
+//   empty that the rider stood so near, and counted apart in the ride's line.
 // A clause that the ride shows broken is a DIFFERENCE: it is carried as an expected fail named in the form
 // of RULE R47 with its row in tests/tools/skips.list.ts, and its owner takes mark and row out in the sha
 // of the cure. This file carries none today.
@@ -309,8 +313,9 @@ export function landLevel(place: number): void {
       if (broods.size > NONE) expect(Math.max(...broods.values())).toBe(count);
     }, BED_MS);
 
-    it('the helpers of a fight: never more alive at once than the fight\'s cap, each a body of this land, each first seen the clearance from the rider, on a point of an entry mark told before or, in a fight whose kit says the wall, on the ring\'s wall', () => {
+    it('the helpers of a fight: never more alive at once than the fight\'s cap, each a body of this land, each first seen the clearance from the rider, on a point of an entry mark told before or, in a fight whose kit says the wall or where the rider stood too near its mark, on the ring\'s wall', () => {
       const clearance = data.number(CLEARANCE);
+      const far = (ax: number, ay: number, bx: number, by: number): number => Math.sqrt((ax - bx) ** 2 + (ay - by) ** 2);
       const wrong: string[] = [];
       const said: string[] = [];
       level.fights.forEach((fight, i) => {
@@ -319,19 +324,28 @@ export function landLevel(place: number): void {
         const born = ride.seen.bodies.filter((b) => b.form === HELPER && b.fight === i);
         let onMark = NONE;
         let onWall = NONE;
+        let moved = NONE;
         if (most > cap) wrong.push(`${fight.card}: ${most} helpers alive at once, the cap ${cap}`);
         for (const b of born) {
           const who = `${fight.card}: ${b.body} first seen on tick ${b.tick}`;
           if (!b.body.includes(`_${LAND_CODE.toLowerCase()}_`)) wrong.push(`${who} is no body of ${LAND_CODE}`);
-          // The watcher sees a body after the step it was born in: a body's own radius is the room given.
+          // PICK (ENEMIES-bosses.md l.108 names no room for the step a body is born in): a body's own radius
+          // is the room given to the clearance, to a mark and to the wall, since the watcher sees a body
+          // after the step it was born in. To undo: the three uses of `b.radius` and `o.radius` below.
           if (b.riderOff + b.radius < clearance) wrong.push(`${who} stands ${b.riderOff} L from the rider, the clearance ${clearance} L`);
           const marked = b.markToldBefore > NONE && b.markOff <= b.radius;
           const walled = b.wallOff !== null && Math.abs(b.wallOff) <= b.radius;
+          // The newest call of the fight told before it was seen, and the helpers seen with it on that tick.
+          const call = ride.seen.calls.filter((c) => c.fight === i && c.tick < b.tick).sort((x, y) => y.tick - x.tick)[NONE];
+          const beside = born.filter((o) => o.tick === b.tick);
+          // A told mark of that call no helper stands on, that the rider stood nearer than the clearance.
+          const tooNear = call !== undefined && call.marks.some((m) => far(m.x, m.y, b.rx, b.ry) < clearance + b.radius && !beside.some((o) => far(m.x, m.y, o.x, o.y) <= o.radius));
           if (marked) onMark += ONE;
-          else if (walled && fight.row.role !== undefined && THROUGH_THE_WALL.includes(fight.row.role)) onWall += ONE;
-          else wrong.push(`${who} stands on no told mark (the nearest ${b.markOff} L off, told ${b.markToldBefore} ticks before)${walled ? ', on the wall of a fight whose kit names no wall' : ` and ${String(b.wallOff)} L off the wall`}`);
+          else if (walled && tooNear) moved += ONE;
+          else if (walled && call === undefined && fight.row.role !== undefined && THROUGH_THE_WALL.includes(fight.row.role)) onWall += ONE;
+          else wrong.push(`${who} stands on no told mark (the nearest ${b.markOff} L off, told ${b.markToldBefore} ticks before)${walled ? ', on the wall, with no told mark of its call that the rider stood too near and no word of the wall in its kit' : ` and ${String(b.wallOff)} L off the wall`}`);
         }
-        said.push(`${fight.card} ${born.length} helpers (${onMark} on a told mark, ${onWall} through the wall), the most at once ${most} of a cap of ${cap}`);
+        said.push(`${fight.card} ${born.length} helpers (${onMark} on a told mark, ${moved} moved to the wall from a mark the rider stood too near, ${onWall} through the wall by the kit's word), the most at once ${most} of a cap of ${cap}`);
       });
       console.log(`  ${level.id}: ${said.join('; ')}`);
       expect(wrong).toEqual([]);
