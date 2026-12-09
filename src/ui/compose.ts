@@ -10,7 +10,7 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { artAddress } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
+import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, coinFigures, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
 import { seatOf } from './seat';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
@@ -1121,6 +1121,9 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     return said === null || el.size === undefined ? null : wordInk(said, sizeAt(el, stripped), textPaint(el.style).weight);
   };
   const stats = statWords(stripped, clearIn, sidesIn);
+  // Then the figure of a pill beside its coin and its rule stands in the middle of the room they leave (the lead's
+  // ruling (C) of the words rule; `coinFigures`): the pill's inner rims as the register lays the part on its box.
+  const coined = coinFigures(stats, (el, box) => faceEnds(layPart(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box), box));
   // Then a word and the figure after it with its icon stand, as one group, in the middle of their plate (the
   // lead's rule of a word in its box, Dec 6, 2026, 1:50 AM MT, point 2; the sixth reader's row B22; `pairWords`):
   // by their ink, the letters' width by the widths' table, the icon as the committed register shapes it.
@@ -1129,7 +1132,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
     return said === null || el.size === undefined || measure === null ? null : measure(said, sizeAt(el, stripped));
   };
-  const paired = pairWords(stats, wideIn, sidesIn, (el) => (el.icon === undefined || el.icon_h === undefined ? null : iconWidth(COMMITTED, { part: iconPart(el.icon), pt: 1 }, el.icon_h)));
+  const paired = pairWords(coined, wideIn, sidesIn, (el) => (el.icon === undefined || el.icon_h === undefined ? null : iconWidth(COMMITTED, { part: iconPart(el.icon), pt: 1 }, el.icon_h)));
   // Then a plate's own word that keeps the same room at both ends stands in the middle of the plate (the same
   // rule, points 1, 5 and 6; the sixth reader's row B23; `headWords`): by its ink.
   // Then the pieces on both sides of a line frame's word stand with it, as one group, in the middle of the frame

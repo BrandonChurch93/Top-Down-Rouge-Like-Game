@@ -6,9 +6,11 @@
 import './fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
-import { addEnemy, buildData, levelId } from '../../src/sim/contract/index';
-import type { Enemy, LevelFight, LevelId, ShownStatus, State } from '../../src/sim/contract/index';
+import { SimCtx, addEnemy, buildData, levelId } from '../../src/sim/contract/index';
+import type { Enemy, LevelFight, LevelId, Modules, ShownStatus, State } from '../../src/sim/contract/index';
 import { SHOWN_STATUSES } from '../../src/sim/contract/index';
+import { addChill, statusRow } from '../../src/sim/weapons/frame';
+import type { Fire } from '../../src/sim/weapons/frame';
 import { named } from '../../src/ui/bind';
 import { bind } from '../../src/ui/binders/boss_bar';
 import { clearOfHud } from '../../src/ui/edge-marker';
@@ -188,9 +190,37 @@ describe('the row of status marks under the boss\'s bar, bound', () => {
       return elements.filter((el) => el.shape === 'ellipse' && el.name.startsWith(markName(PIP_KIND))).map((el) => el.name);
     };
     const names = (count: number): string[] => Array.from({ length: count }, (_, i) => [pipName(PIP_KIND, i + 1, false), pipName(PIP_KIND, i + 1, true)]).flat();
-    expect(stacksOf(state, body.id)).toEqual({});
+    expect(statusRow(body, state.clock.tick).chill).toBe(0);
     expect(pips()).toEqual(names(1));
     for (let stacks = 1; stacks <= pipMost(); stacks++) expect(pips(() => ({ [PIP_KIND]: stacks }))).toEqual(names(stacks));
+  });
+
+  // THE STAND-IN IS GONE (the keeper's row O2020; the weapons builder's reader `statusRow` of src/sim/weapons/frame, on main since round T60): where no
+  // reader is handed, the stacks are the ones that stand on the body by his reader. The Chill is laid by the frame's own hand, as a weapon lays it.
+  it('where no reader is handed the stacks of Chill are the weapons\' reader\'s: the bar bound by its own binder shows as many pips as stand on the body, in every window at every Text size', () => {
+    const { state, body } = standing('bar');
+    const fire = { state, ctx: new SimCtx(state, data, {} as Modules), now: state.clock.tick } as unknown as Fire;
+    const names = (count: number): string[] => Array.from({ length: count }, (_, i) => [pipName(PIP_KIND, i + 1, false), pipName(PIP_KIND, i + 1, true)]).flat();
+    expect(pipMost()).toBeGreaterThan(1);
+    for (let stacks = 1; stacks <= pipMost(); stacks++) {
+      addChill(fire, body);
+      body.shown = [PIP_KIND];
+      expect(statusRow(body, state.clock.tick).chill).toBe(stacks);
+      expect(stacksOf(state, body.id)).toEqual({ [PIP_KIND]: stacks });
+      expect(barStatuses(state).stacks).toEqual({ [PIP_KIND]: stacks });
+      let seen = 0;
+      bound(state, (elements, _lay, name) => {
+        expect(elements.filter((el) => el.shape === 'ellipse' && el.name.startsWith(markName(PIP_KIND))).map((el) => el.name), `${name}, ${stacks} stacks`).toEqual(names(stacks));
+        seen += 1;
+      });
+      expect(seen).toBe(WINDOWS.length * TEXT_SIZES.length);
+    }
+  }, READS_FILES_MS);
+
+  it('the reader tells nothing of a body that is not there', () => {
+    const { state, body } = standing('bar');
+    expect(stacksOf(state, body.id)).toEqual({ [PIP_KIND]: 0 });
+    expect(stacksOf(state, state.nextId.enemy)).toEqual({});
   });
 
   it('a marker of the border that would lie over the room of five goes under it, marks or none', () => {

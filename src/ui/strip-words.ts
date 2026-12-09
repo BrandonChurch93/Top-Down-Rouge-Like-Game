@@ -564,10 +564,31 @@ const isWord = (el: LayoutElement): boolean => el.text !== undefined || el.text_
  * wider or narrower. A plate with no icon of its own, or one the register tells no inner edges of, is as carried.
  */
 export function statWords<F extends { elements: LayoutElement[] }>(file: F, clearOf: (part: LayoutElement, box: Rect) => Clear | null, sidesOf: (word: LayoutElement) => { left: number; right: number } | null): F {
+  const laid = statsIn(file.elements, clearOf, sidesOf, false);
+  return laid === null ? file : { ...file, elements: laid };
+}
+/** The parts of a unit a word moved inside a list stands on: a power of two, so that the sums of the list that cuts it are exact. */
+const LIST_GRID = 1024;
+/**
+ * AT ANY DEPTH: where the results do not fit their window the files lay the stats' plates inside the list that
+ * scrolls (seven files of Victory and Defeat at Text 125 and 150 on the phones), and there the words stood as
+ * the files laid them, up to 3 points left of the room's middle (the lead's order of Dec 8, 2026, 9:26 PM MT:
+ * the across of the Defeat plate.stat on the sideways phone at Text 150). INSIDE A LIST (`inside`) the words are
+ * moved ACROSS ONLY (the same order: "the UP AND DOWN of that plate [...] STAYS"): each keeps the row its file
+ * lays it on. And each stands on a length the composer's sums hold exactly (`LIST_GRID` parts of a unit, far
+ * under a pixel): the list cuts every word whose box it finds, by its sums, wider than what is in sight, and a
+ * hair lost in a sum (317.9999999999998 of 318) cut a word that was whole.
+ */
+function statsIn(elements: readonly LayoutElement[], clearOf: (part: LayoutElement, box: Rect) => Clear | null, sidesOf: (word: LayoutElement) => { left: number; right: number } | null, inside: boolean): LayoutElement[] | null {
   let laid: LayoutElement[] | null = null;
-  file.elements.forEach((plate, at) => {
+  elements.forEach((plate, at) => {
     const own = boxOf(plate);
     const kids = plate.children;
+    if (kids !== undefined && plate.part !== STAT_PLATE) {
+      const under = statsIn(kids, clearOf, sidesOf, true);
+      if (under !== null) { laid ??= elements.slice(); laid[at] = { ...plate, children: under }; }
+      return;
+    }
     if (plate.part !== STAT_PLATE || own === null || kids === undefined) return;
     const words = kids.map((kid, index) => ({ kid, index, box: boxOf(kid) })).filter((w): w is { kid: LayoutElement; index: number; box: Box } => isWord(w.kid) && w.box !== null);
     const others = kids.filter((kid) => !isWord(kid) && boxOf(kid) !== null);
@@ -582,11 +603,66 @@ export function statWords<F extends { elements: LayoutElement[] }>(file: F, clea
     const dx = (start + end) / HALF - (from + to) / HALF;
     const oneRow = words.every((w) => words.every((other) => rowsMeet(w.box, other.box)));
     const moved = kids.slice();
-    for (const w of words) moved[w.index] = { ...w.kid, box: [w.box[0] + dx, oneRow ? (own[3] - w.box[3]) / HALF : w.box[1], w.box[2], w.box[3]] };
-    laid ??= file.elements.slice();
+    for (const w of words) moved[w.index] = { ...w.kid, box: inside ? [Math.round((w.box[0] + dx) * LIST_GRID) / LIST_GRID, w.box[1], w.box[2], w.box[3]] : [w.box[0] + dx, oneRow ? (own[3] - w.box[3]) / HALF : w.box[1], w.box[2], w.box[3]] };
+    laid ??= elements.slice();
     laid[at] = { ...plate, children: moved };
   });
+  return laid;
+}
+
+/**
+ * A FIGURE BESIDE ITS COIN STANDS IN THE MIDDLE OF THE ROOM THE COIN AND ITS RULE LEAVE (the lead's ruling (C) of
+ * the words rule, Dec 7, 2026: "a word that shares its plate with a picture stands in the middle of the room the
+ * picture leaves; that room is its container"; his yes of Dec 9, 2026, 12:38 AM MT: "the box of the riveted pill
+ * beside its coin as your next row").
+ * THE SHAPE: the files lay a pill of gold as a coin, a rule and ONE figure set in the middle of its box (the total
+ * of Victory and of Defeat, the gold of the Chest and of its lesson, the price of Buy Confirm). The painter sets
+ * such a figure by its ink in the middle of its box (`inkColumn`), and the files lay the box a few units after the
+ * rule and further from the pill's end: the figure stood 1.1 to 1.5 px left of the middle of its room in the four
+ * windows (MEASURED on the built page, Dec 8, 2026).
+ * THE ROOM: across, from the end of the last thing of the plate before the figure (its rule) to the plate's inner
+ * rim at its right end (`endsOf`: the rims as the part is laid on a box, in the units of that box; the composer
+ * tells the table's, src/ui/part-edges.json `flat_ends`, the columns the page's check reads). The figure's box is
+ * moved ACROSS ONLY, its middle to the room's middle, onto a length the composer's sums hold exactly (`LIST_GRID`:
+ * such a pill stands inside the list that scrolls where the results do not fit their window). No word is made
+ * wider or narrower; the coin, the rule and the pill are the file's.
+ * At any depth. LEFT AS LAID: a plate with more words than one or none (a stat's plate is `statWords`'), a word set
+ * from a side (a sentence after its mark), a plate with no icon or no filled rule before the figure, a thing after
+ * the figure on the plate, a plate whose rims are not told, a room that does not hold the box.
+ */
+export function coinFigures<F extends { elements: LayoutElement[] }>(file: F, endsOf: (plate: LayoutElement, box: Rect) => { left: number; right: number } | null): F {
+  const laid = coinsIn(file.elements, endsOf);
   return laid === null ? file : { ...file, elements: laid };
+}
+function coinsIn(elements: readonly LayoutElement[], endsOf: (plate: LayoutElement, box: Rect) => { left: number; right: number } | null): LayoutElement[] | null {
+  let laid: LayoutElement[] | null = null;
+  elements.forEach((plate, at) => {
+    const kids = plate.children;
+    if (kids === undefined) return;
+    const own = boxOf(plate);
+    const seen = kids.map((kid, index) => ({ kid, index, box: boxOf(kid) })).filter((k): k is { kid: LayoutElement; index: number; box: Box } => k.box !== null);
+    const words = seen.filter((k) => isWord(k.kid));
+    const figure = words[0];
+    const others = seen.filter((k) => !isWord(k.kid));
+    const shaped = plate.part !== undefined && own !== null && words.length === 1 && figure !== undefined && figure.kid.align !== 'left' && figure.kid.align !== 'right'
+      && others.some((k) => k.kid.icon !== undefined) && others.some((k) => k.kid.fill !== undefined && k.kid.part === undefined && k.kid.icon === undefined)
+      && others.every((k) => k.box[0] + k.box[2] <= figure.box[0] + figure.box[2] / HALF);
+    if (!shaped) {
+      const under = coinsIn(kids, endsOf);
+      if (under !== null) { laid ??= elements.slice(); laid[at] = { ...plate, children: under }; }
+      return;
+    }
+    const ends = endsOf(plate, { x: 0, y: 0, width: own[2], height: own[3] });
+    if (ends === null) return;
+    const from = Math.max(ends.left, ...others.map((k) => k.box[0] + k.box[2]));
+    const x = Math.round(((from + ends.right) / HALF - figure.box[2] / HALF) * LIST_GRID) / LIST_GRID;
+    if (x === figure.box[0] || x < from || x + figure.box[2] > ends.right) return;
+    const moved = kids.slice();
+    moved[figure.index] = { ...figure.kid, box: [x, figure.box[1], figure.box[2], figure.box[3]] };
+    laid ??= elements.slice();
+    laid[at] = { ...plate, children: moved };
+  });
+  return laid;
 }
 
 /**
@@ -1146,8 +1222,21 @@ export function inkRow(room: Rect, caps: number, baseline: number, fit: number):
  * is put on a whole pixel (its letters are drawn on whole rows), so the ink's middle is within half a pixel of the room's.
  */
 export function inkPlace(room: Rect, of: WordInk, letters: number, baseline: number, fit: number): { x: number; y: number } {
-  const x = room.x + room.width / HALF - ((of.left + letters - of.right) / HALF) * fit;
-  return { x: Math.round(x), y: inkRow(room, of.caps, baseline, fit) };
+  return { x: inkColumn(room, of, letters, fit), y: inkRow(room, of.caps, baseline, fit) };
+}
+
+/**
+ * The column a word's canvas is put on so that the middle of its ink stands at the middle of its room, across
+ * (the across of `inkPlace`; the rule of the lead of Dec 7, 2026, 1:00 PM MT: "up and down and across"). `letters`:
+ * the width of the word's letters as the canvas tells it, with no room after the last letter. A whole pixel.
+ */
+export function inkColumn(room: Rect, of: WordInk, letters: number, fit: number): number {
+  // The canvas tells the GREATER of a word's advance and the width of its ink (PixiJS `CanvasTextMetrics._measureText`):
+  // where the last letter's ink hangs past its advance further than the first letter's margin (an "f" at the end:
+  // MEASURED Dec 8, 2026 in the build's browser, "Off", advance 95.6 px, ink 2 to 100.8 px) the width told is the
+  // ink's, and the advance is that much less.
+  const advance = letters + Math.min(0, of.left + of.right);
+  return Math.round(room.x + room.width / HALF - ((of.left + advance - of.right) / HALF) * fit);
 }
 
 /** The parts of a point the browser lays a line's leading in. */
