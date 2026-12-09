@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 4:30 AM MT, Dec 9: OWED rev 205 handed in, 8bed213227b9b6363a8ebd6e2a4dfd6376fc94f2
+
+- THE REV: `agent/phase2-map` 8bed213227b9b6363a8ebd6e2a4dfd6376fc94f2, one commit over rev 204 e83aa1d9, `work/OWED.md` alone; written 4:20 AM MT, pushed 4:28 AM MT, handed in by mail at 4:29 AM MT, Dec 9 (each a clock read). `src/data/MANIFEST.json` does not move; no stored ride moves and none is stored.
+- WHAT IT HOLDS: eight mails, its scope ending at the lead's of 3:57 AM MT: the third screens' helper's of 3:22 AM, the contract's builder's of 3:24 AM and 3:51 AM, the field's builder's of 3:25 AM, the lead's of 3:31 AM (things 168 to 177) and 3:57 AM (things 178 to 190), the scene's builder's of 3:32 AM, the marks' painter's of 3:46 AM.
+- COUNTS (MEASURED by my script on the page): 1120 open rows of 2239 ids; 3 closed (O62, O628, O1442); 12 new (O2228 to O2239); 9 moved to another wait (O2225, O1351, O2197, O2219, O2164, O2192, O2199, O2224, O2121). By wait: the lead 384, nothing 372, another owner 182, Brandon 77, not owed 73, UNKNOWN 30, the data 2.
+- CLOSED: O62 on the lead's yes to my pick, its three files read and run by me (the note below); O628 by the lead's ruling, its tests read by name and line and not run; O1442 on my run of the marks' painter's dev ride, MY PICK (no test of main runs that tool, and no row is laid for that).
+- MY PICKS of the rev, each said on its row: the scope's end at 3:57 AM MT; rows O2230, O2231, O2232, O2233, O2234, O2238, O2239 laid as rows of their own; O440 kept open for one test; no new row marked for the first ten minutes.
+- MEASURED on the rev's own commit, alone on the machine and niced, in this tree checked out detached at it and put back: `npm run parts -- --check` PASS; `npx vitest run tests/tools/parts` 7 files, 54 passed, 0 failed, 0 skipped. NOT RUN: the whole npm test, tsc, the build. Free disk 1,302 MB (`df -m`), 4:28 AM MT.
+- COULD NOT PLACE, each a failed check with no lazy fetch (MEASURED, `git cat-file -e`): 0c229e32, 3463cb00, 09987770, c3eb6fa4, c9dfdea8, 276cdac2, a69d4173, e2d2ee5f, f5cc6a7b, d7319a17, a4863472: my clone lacks them; what each holds is its owner's line or the lead's measure.
+- MAILED ONCE, low, at 4:29 AM MT, the rows newly waiting on nothing: the effects' painter (O2234, O2235, O2164, O2192), the contract's builder (O2236, O2224), the weapons' builder (O2230, O2237), the marks' painter (O2238), the second screens' helper (O2231).
+- NOT LAID, kept as files for rev 206: the effects' painter's of 4:02 AM; the lead's of 4:11 AM (things 191 to 197), 4:20 AM (thing 198) and 4:21 AM (thing 199); the second screens' helper's of 4:13 AM; the weapons' builder's of 4:19 AM; the contract's builder's of 4:28 AM. By them (STATED) several rows of rev 205 are already answered: O2231 and O2230 by shas taken since, O2224 and O2157 by a sha handed in, O2236 set under the lead.
+- NOT DONE: rev 206; the reading of the 224 open rows whose named tests all stand on main (O2010).
+
 ## 4:06 AM MT, Dec 9: rev 205 opened once more, to hold eight mails (a note for the half-hour push, no hand-in)
 
 - NOT A HAND-IN. The page of rev 205 made for five mails was never committed and never pushed; it is thrown away, MY PICK, because the lead's mail of 3:57 AM MT names its things 178 to 190 "each a fact for rev 205". Rev 205 now lays eight mails: the five of the note below, the marks' painter's of 3:46 AM MT, the contract's builder's of 3:51 AM MT and the lead's of 3:57 AM MT, Dec 9. Its scope ends at the lead's of 3:57 AM MT.
