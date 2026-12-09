@@ -7,6 +7,14 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## ROUND T61: THE HEAD 8e7dcf70, TWO FILES RUN ON IT BY THE LEAD'S ORDER; written Dec 8, 2026, 11:03 PM MT (sandbox clock by `TZ=America/Boise date`)
+
+T60 landed at 7:01 PM (the lead's notice: main 8c47a60e7bf0c8662b0ecb8d8a61f4b473061a6d). The lead, 10:45 PM: on the head of T61, `8e7dcf707bf8b089d8b6e7ae214ddb16498b3913` (trial/t61, tree e57ab399…), alone, two files; record nothing anew. Mailed 11:02 PM.
+
+- MEASURED on 8e7dcf70, each alone: `npx vitest run tests/bots/replays.test.ts` 14 passed of 14, 0 failed, 0 skipped, exit 0, 3 s (10:45 PM); `npx vitest run tests/capture/players-ride.test.ts` 33 passed of 33, 0 failed, 0 skipped, exit 0, 1,041 s (10:45 to 11:02 PM); 21 of the 33 name a file (6 of replays/, 15 of judged/).
+- NO STORED RIDE READS STALE OR MOVED (MEASURED): all 21 name the set 0147251e…, which src/data/MANIFEST.json of the head holds; replays/ and judged/ do not differ from 5e30cdf8.
+- NOT RUN by me on this head: tsc, the build, the plain replay, judged --check, the rest of tests/capture, the whole npm test. NOT MEASURED: whether the four views the scene builder named (the lead's note of 7:46 PM) differ when drawn again.
+
 ## ROUND T60: THE FINAL HEAD 5e30cdf8, TWO FILES RUN ON IT BY THE LEAD'S ORDER; written Dec 8, 2026, 5:40 PM MT (sandbox clock by `TZ=America/Boise date`)
 
 The lead, 5:22 PM: 841c0531 TAKEN for the final head `5e30cdf82ffc3b87254bf1597776b7d05c6d98cf` (trial/t60f, tree 0aea7d38…); the PICK of the build each ride names stands for T60. Ordered on it, alone: two files. Mailed 5:40 PM.
