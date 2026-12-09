@@ -6,7 +6,7 @@ import { cardTold, slotReady, toolTold } from '../../sim/cards/told';
 import type { CardTold, ToolWord } from '../../sim/cards/told';
 import { factsOf } from '../../sim/weapons/recipes';
 import type { HandCard, State } from '../../sim/contract/index';
-import { bindHud, byKey, each, isFinalForm, kids, rankPlaces, setPips, setText, setVars } from '../bind';
+import { bindHud, byKey, each, isFinalForm, kids, laySlot, rankPlaces, setPips, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import type { RunUiFacts } from '../run-moments';
@@ -15,7 +15,7 @@ import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
 import { layPointedRules } from '../pointed-rule';
 import { bodyLines, partnerItems, partnerLine } from '../card-lines';
-import { showItem, shownItem, supplyOf } from '../item-art';
+import { showItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
 import { handDetail, handStrip } from './hand-detail';
@@ -624,6 +624,16 @@ const BOX_SIZE_AT = 2;
  * come) it is the pattern of a filled one without its parts and its state, not dimmed: the strength an empty
  * slot is dimmed by is a figure the files' pieces hold and no number of this binder.
  * The legend of the ready mark ("build strip ready key") is no piece of the strip and stays as the file lays it.
+ *
+ * A PLACE IS LAID AS THE HUD LAYS A SLOT (the look sample's line level_up.132, research/round7/compose/
+ * STAND-INS.md: "It ends when the strip takes `slot.hud`, and `slot.hud.final` for a final form, through one slot
+ * drawing for the HUD, the strip and the Pause's Build rows"; the screens and app builder's rule of Dec 9, 2026,
+ * 3:22 PM MT): by src/ui/bind.ts `laySlot`, the one function the HUD's binder lays its slots with, so a base
+ * thing stands in the kit's slot of the HUD with the file's rank places and a final form in the gold-rimmed one
+ * with its own picture and none. The Pause's Build rows are that function's third caller, owed by their owner.
+ * PICK: a place keeps what the file says of a slot beside its part: the state of a held one (the styles' own,
+ * which the painter draws on any part) and the dimming of an empty one. A WORKING PICTURE: the kit's two rows
+ * are not judged.
  */
 function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContext['state']>, sibling?: BindContext['sibling']): void {
   const stripOf = (list: LayoutElement[]): LayoutElement | undefined => [...each(list)].find((el) => el.name === 'build strip');
@@ -661,10 +671,9 @@ function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContex
     const ready = left && slot !== undefined && !isFinalForm(slot) && slotReady(state, slot.item);
     const told = toldOf(place);
     for (const piece of told) { if (ready) delete piece.hidden; else piece.hidden = true; }
-    if (slot === undefined) { if (empty === undefined) { delete copy.children; delete copy.state; } continue; }
-    // The slot's picture is the held thing's own (the pattern slot's is its sample's).
-    for (const k of each([copy])) showItem(k, shownItem(slot));
-    setPips(rankPlaces(copy), slot.rank);
+    // The part, the picture and the rank places are the one slot drawing's (src/ui/bind.ts `laySlot`).
+    laySlot(copy, slot);
+    if (slot === undefined) { if (empty === undefined) delete copy.state; continue; }
     const wears = ready && readied !== undefined ? readied.state : calmState;
     if (wears === undefined) delete copy.state; else copy.state = wears;
     if (!ready || told.length > 0 || readied?.box === undefined || place.box === undefined) continue;
