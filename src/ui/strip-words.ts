@@ -1486,6 +1486,8 @@ export interface PlateWords {
   ends(item: Item): { left: number; right: number } | null;
   /** A frame of the kit as laid, up and down: its painted face inside its band (src/ui/frame-faces.json); null where the table does not tell it. */
   frame?(item: Item): { top: number; foot: number } | null;
+  /** A switch's track (the piece a toggle is drawn on, its knob lying in it). */
+  toggle?(item: Item): boolean;
   /** A picture of the kit as laid, up and down: the rows its whole picture is drawn on in its box; null where it is not laid whole. */
   rows?(item: Item): { top: number; foot: number } | null;
   /** How wide a word stands on one line, its letters with the picture beside it and their gap (the breaker's measure); null where the measure is not told. */
