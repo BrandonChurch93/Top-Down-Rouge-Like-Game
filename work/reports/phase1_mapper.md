@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 11:30 AM MT, Dec 9: OWED rev 214 handed in
+
+- REV 214: `513f2cbcb23f0e7b6561d48c74a26e991e00ff06` on `agent/phase2-map`, one commit over rev 213 (`3e35a0c0`), `work/OWED.md` alone; written 11:21 AM MT, pushed 11:29 AM MT, handed in to the lead by mail at 11:30 AM MT (each a clock read). `src/data/MANIFEST.json` not moved; no ride stored, none moved.
+- SCOPE: three mails, ending at the weapons' builder's of 10:59 AM MT: the lead's k183 of 10:31 AM MT (his things 347 to 359), the second screens' helper's of 10:49 AM MT, the weapons' builder's of 10:59 AM MT. Each is kept as a file.
+- NOT IN IT, kept as files for rev 215, NOT DONE: the lead's k184 of 11:14 AM MT (his things 360 to 381; it takes rev 213), the rider and field's builder's of 11:20 AM MT, the lead's k185 of 11:27 AM MT (his things 382 to 389). The page says of rev 213 that no mail of this rev takes it, and names k184 as kept and not laid.
+- MEASURED on the page: 1194 open of 2329 ids; the lead 452, nothing 370, another owner 186, Brandon 80, not owed 75, UNKNOWN 29, the data 2. 5 new (O2325 to O2329), 8 moved (to the lead: O2108, O2278, O2294, O2295, O2304, O2322; to nothing: O2288, O2311), 0 closed. The mark of the first ten minutes stands on 46 open rows, unchanged.
+- PICKS, each on its row of `work/OWED.md`: the lead's "ROW O2109" of his thing 349 laid on O2288, the bodies' record; O2325 a row and its wait; O2326 its owner; O2327 its owner, under the lead, no mark; O2328 no mark; O2329 a row; O2295 under the lead; O2304 laid as held from its builder's mail; no row for the one clause of the Plague Mire's test that waits on the scene; no new row beside O2130.
+- OVERTAKEN by the lead's k184 and k185, STATED by those mails, as built in rev 214 and to be set right in rev 215: O2329 (its matter is the weapons' builder's taken 748e4bd8 of row O2300), O2325 (af3ca024 taken), O2288 (1c61f75b taken), O2311 (c24d3336 taken), O2326 (ruled), O2294 (taken), O2317 (closes), O2328 (the keeper row of the scene's builder's taken 8a199b39).
+- COULD NOT PLACE at my reading of the heads of 11:00 AM MT: eight heads off the sha a mail named, or named by none. The lead's k184 and the field's mail place six. Two stand unplaced: `agent/screens-3-rows` 3dc2593c, `agent/world-effects-looks` e6c6dbc9. Nothing is laid on either.
+- MEASURED on 513f2cbc, niced, alone on this machine, 11:30 AM MT: `npm run parts -- --check` PASS; `npx vitest run tests/tools/parts`: 7 files, 54 passed, 0 failed, 0 skipped. The whole `npm test`, `tsc` and the build: NOT RUN.
+- MAILS: one to the lead (the hand-in, 11 lines); one low mail, to the scene's builder (O2328). No mail to the owners of O2288, O2311 and O2329, MY PICK: the lead's k184 has since taken the sha of each, and a line that calls them open on nothing would be stale; each gets its line once with rev 215.
+- Free disk, MEASURED by `df` at 11:30 AM MT: 1,268 MB (nine pushed copies of my store outside the trees were gzipped). No new tree.
+
 ## 11:10 AM MT, Dec 9: OWED rev 214 in the making (a note, no hand-in)
 
 - SCOPE: three mails: the lead's k183 of 10:31 AM MT (his things 347 to 359), the second screens' helper's of 10:49 AM MT, the weapons' builder's of 10:59 AM MT.
