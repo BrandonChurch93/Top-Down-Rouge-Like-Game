@@ -2,12 +2,13 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## Dec 9, 2026, 10:52 AM MT: THE CHECK OF THE WORDS SAYS OF EACH OFF ROW WHERE IT IS MET: AS THE ROAD SHOWS IT, OR IN THE FIXED LOOK ONLY (the lead's order of 10:17 AM; branch `agent/screens-3-rows`, over 555e4ecb8, main 988badfcc)
+## Dec 9, 2026, 10:52 AM MT: THE CHECK OF THE WORDS SAYS OF EACH OFF ROW WHERE IT IS MET: AS THE ROAD SHOWS IT, OR IN THE FIXED LOOK ONLY (row O2314; the lead's order of 10:17 AM; branch `agent/screens-3-rows`, over 555e4ecb8, main 988badfcc)
 
 WHAT WAS OWED FROM THE ENTRY BELOW
 - THE WHOLE RUN OF 555e4ecb8 (the entry below was committed before it): MEASURED alone, niced, 9:56:10 to 10:26:09 AM: plan-values 0, tsc 0, build 0, skips PASS (138 rows); my own 8 files, 141 passed; tests/ui + tests/app 403 files: 402 passed, 0 failed, 1 skipped (5,075 tests passed, 5 expected fail, 6 skipped, 1 todo); tests/tools 35 files, 692 passed; 1,247 MB free after.
 - The lead took 555e4ecb8 in the place of 3a12312f3 (his mail of 10:31 AM).
 - The lead's question of 10:08 AM on the five fixed looks still off (defeat_weapon_revealed, victory_weapon_revealed, pause_build, Outfitter grid_scrolled, Upgrades first_defeat_buy), my answer of 10:13 AM (STATED: all five are the planning's composed files; the one place to lay them anew is pipeline/compose, the second helper's by lend; `fixed` is set only in the door, core.ts openScreen, called only from outside the game; my pick: lay nothing anew, the check says where each off row is met), and his ruling of 10:17 AM: NOTHING IS LAID ANEW; the five rows stay listed off; no tolerance moves; this small piece is ordered. No door for a ride is ordered: for Defeat, Victory and Pause the second helper's readings of the live screens stand, and the check says so.
+- The keeper's mail of 10:52 AM: this piece is his row O2314, one row for the lead's two lines, under me. I hold it as one.
 - I freed about 370 MB of my own scratch (the lead's yes of 10:31 AM): /tmp/b/gd/dist-g2 and /tmp/b/st.
 
 THE COMMITS (each with the trailer once)
