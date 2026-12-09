@@ -14,10 +14,10 @@
 //   patch of the giant's own making; and no patch of the giant's making was first seen while its Warcry
 //   Rally stood. The rule's other refusals (a site at rest, another rule's footprint, the way out; l.519,
 //   l.523) may take a snag from one Hook, so the clause asks one of them all, not one of each.
-import { describe, expect, it } from 'vitest';
+import { describe, expect } from 'vitest';
 import { NO_TICK } from '../../../src/sim/index';
 import { BED_MS, rideLimit } from '../../sim/integration/limits';
-import { landLevel, rideOf } from './level';
+import { landLevel, owedIt, rideOf } from './level';
 import { bodyOfFight } from './ride';
 
 rideLimit();
@@ -29,10 +29,11 @@ const NONE = 0;
 const SLOW = 'slow';
 const GIANT_HOOK = 'Giant Hook';
 
-landLevel(SECOND);
+/** The differences of the land's rule this level's ride shows today (level.ts): expected fails until the cure. */
+landLevel(SECOND, ['D4']);
 
 describe('the plan against the ride of the second level: the giant of the Swarmer carries the land\'s rule (LR74)', () => {
-  it('a completed Giant Hook struck under the cap leaves the regular\'s snag, the giant\'s own, and its Warcry Rally leaves none', () => {
+  owedIt('D1', true, 'a completed Giant Hook struck under the cap leaves the regular\'s snag, the giant\'s own, and its Warcry Rally leaves none', () => {
     const { level, seen } = rideOf(SECOND);
     const fight = level.fights.find((f) => f.row.giantOf !== undefined);
     expect(fight, 'the level\'s row names a giant').toBeDefined();

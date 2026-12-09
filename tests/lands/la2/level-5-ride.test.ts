@@ -8,4 +8,5 @@ rideLimit();
 /** The level's place in the second land's list, counted from nought: the fifth. No number of the game. */
 const FIFTH = 4;
 
-landLevel(FIFTH);
+/** The differences of the land's rule this level's ride shows today (level.ts): expected fails until the cure. */
+landLevel(FIFTH, ['D4']);

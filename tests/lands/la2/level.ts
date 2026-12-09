@@ -24,6 +24,14 @@
 //   the snag's card: "No effect on Split children, helpers or arena clears"; ENEMIES-bosses.md l.60, "At
 //   1.0 s: the field clears"). Held: no slowing patch is seen waiting or standing after the field's
 //   clearing of a fight's warning, in any stage of that fight (the watcher's clearedSeen, ride.ts).
+// THE DIFFERENCES ARE CARRIED AS EXPECTED FAILS (the lead's ruling ld2a of 3:23 PM MT, Dec 9, 2026: "a head
+// with failing tests rides no landing. Carry each of the 11 as an expected fail that names its difference
+// (D1 to D4), its plan line and its owner"; the owner "flips each to a plain test in the sha that cures
+// it"). A level's file names the differences its own ride shows today (the `owed` list of landLevel, for
+// D3 and D4; `owedIt` in the level's file for D1 and D2); on a level whose ride does not show a difference
+// its clause is a plain test. An expected fail fails FOR ITS OWN REASON: it asserts what the plan asks.
+// TO FLIP ONE: take the difference out of the level's `owed` list, or write `it` for `owedIt(...)`; when
+// the cure has made it pass, vitest reds the expected fail until that is done.
 // No number of the game is typed.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -57,6 +65,27 @@ const meet = (a: Patch, b: Patch): boolean => Math.hypot(a.shape.x - b.shape.x, 
 const pairOf = (a: Patch, b: Patch): string =>
   `${b.attack} of ${String(b.makerBody)} (${String(b.makerForm)}) laid on tick ${b.tick} over ${a.attack} of ${String(a.makerBody)} (${String(a.makerForm)}) laid on tick ${a.tick}, live to tick ${a.endAt}`;
 
+/** The four differences of the plan and the game this land's rides found, by their codes in work/reports/land-2.md. */
+export type Difference = 'D1' | 'D2' | 'D3' | 'D4';
+
+/** Each difference's lines of the plan (files under game-plan/) and the owner of the folder its cure is made in. */
+export const DIFFERENCES: Record<Difference, { plan: string; owner: string }> = {
+  D1: { plan: 'boss-cards/LA2-blackwood-weald.md l.190, ENEMIES-bosses.md l.612', owner: 'enemies_builder' },
+  D2: { plan: 'ENEMIES-behaviours.md l.703, l.708, l.646', owner: 'enemies_builder (the director), on the data\'s view of pipeline_builder' },
+  D3: { plan: 'ENEMIES-behaviours.md l.519, ENEMIES-elites.md l.143', owner: 'enemies_builder' },
+  D4: { plan: 'ENEMIES-behaviours.md l.517, l.544', owner: 'enemies_builder' },
+};
+
+/** The name of a test that carries a difference: its code, its lines of the plan, its owner, then what it holds. */
+export const owedName = (d: Difference, holds: string): string =>
+  `EXPECTED FAIL ${d} (game-plan/${DIFFERENCES[d].plan}; the cure is ${DIFFERENCES[d].owner}'s): ${holds}`;
+
+/** The test of a clause on a ride: an expected fail that names its difference while the ride shows it, else a plain test. */
+export function owedIt(d: Difference, shown: boolean, holds: string, held: () => void, ms: number): void {
+  if (shown) it.fails(owedName(d, holds), held, ms);
+  else it(holds, held, ms);
+}
+
 /** The rides of this process by the level's place, so that a file with more describes rides once. */
 const rides = new Map<number, LandRide>();
 
@@ -81,8 +110,12 @@ export function rideOf(place: number): LandRide {
   return ride;
 }
 
-/** The tests of the fighter's ride of one level of the data's second land, by its place in the land's list. */
-export function landLevel(place: number): void {
+/**
+ * The tests of the fighter's ride of one level of the data's second land, by its place in the land's list.
+ * `owed`: the differences of the land's rule (D3, D4) this level's ride shows today, each carried as an
+ * expected fail until its owner's cure.
+ */
+export function landLevel(place: number, owed: readonly Difference[] = []): void {
   const level = levelAt(place);
 
   describe(`the fighter's ride of ${level.id}: the whole level on the real modules, kept alive, a view of 1`, () => {
@@ -144,7 +177,7 @@ export function landLevel(place: number): void {
       expect(early).toEqual([]);
     }, BED_MS);
 
-    it('the land\'s rule, D3: no slowing patch is laid where another slowing patch still waits or stands', () => {
+    owedIt('D3', owed.includes('D3'), 'the land\'s rule, D3: no slowing patch is laid where another slowing patch still waits or stands', () => {
       const patches = patchesOf(ride);
       const over: string[] = [];
       for (let i = NONE; i < patches.length; i += ONE) {
@@ -158,7 +191,7 @@ export function landLevel(place: number): void {
       expect(over).toEqual([]);
     }, BED_MS);
 
-    it('the land\'s rule, D4: no slowing patch waits or stands after the field\'s clearing of a fight\'s warning', () => {
+    owedIt('D4', owed.includes('D4'), 'the land\'s rule, D4: no slowing patch waits or stands after the field\'s clearing of a fight\'s warning', () => {
       const stood = ride.seen.hazards.filter((h) => h.effect === 'slow' && h.clearedSeen !== NO_TICK);
       const said = stood.map((h) => `${h.attack} of ${String(h.makerBody)} (${String(h.makerForm)}) laid on tick ${h.tick}, first seen past the clearing on tick ${h.clearedSeen} (${h.clearedBy} past it) in the fight's ${String(h.clearedStage)}, last seen ${h.lastPhase} on tick ${h.lastTick}`);
       console.log(`  ${level.id}: ${stood.length} slowing patches seen past a fight's clearing${stood.length > NONE ? `: ${said.join('; ')}` : ''}`);

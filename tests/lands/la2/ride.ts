@@ -20,7 +20,7 @@ import type { LevelFight } from '../../../src/sim/contract/index';
 import { proseNumber } from '../../../src/data/index';
 import { bodyIdOf } from '../../../src/sim/boss/kit';
 import { loanAt } from '../../../src/sim/cards/index';
-import { BED_SEEDS, FightRider, bedRun, data, start } from '../../sim/integration/bed';
+import { BED_SEEDS, EveryTickRider, FightRider, bedRun, data, start } from '../../sim/integration/bed';
 import type { BedRider, BedRun } from '../../sim/integration/bed';
 
 /** Counts of the tests, no number of the game. */
@@ -122,9 +122,14 @@ export interface Seen {
   asked: number;
 }
 
-/** The fighter, watched: the bed's rider with a reader of the state at every asking. */
+/**
+ * A rider of the bed, watched: a reader of the state at every asking. The rider is the bed's fighter
+ * (FightRider, who rides at the nearest body) unless another is handed in: the bed's kiter (EveryTickRider,
+ * who turns away from the bodies that come near) draws the attacks a body keeps for a rider at a distance.
+ */
 export class Watcher implements BedRider {
-  private readonly fighter = new FightRider();
+  constructor(private readonly fighter: BedRider = new FightRider()) {}
+
   private readonly bodyIds = new Set<number>();
   private readonly hazardById = new Map<number, SeenHazard>();
   private readonly handNos = new Set<number>();
@@ -212,12 +217,15 @@ export function startOf(level: LevelData): RunStart {
   return { ...start, level: level.id, firstRun: false, keptAlive: true, fieldZoomStart: ZOOM_NONE, loan: loanAt(level.id, start.poolUnlocks) };
 }
 
-/** One whole ride of the level at a place of the land's list, watched. */
-export function landRide(place: number): LandRide {
+/** The two riders of the land's rides: the bed's fighter and the bed's kiter. */
+export type LandRider = 'fighter' | 'kiter';
+
+/** One whole ride of the level at a place of the land's list, watched; by the fighter unless the kiter is named. */
+export function landRide(place: number, rider: LandRider = 'fighter'): LandRide {
   const level = levelAt(place);
   const cap = CAP_LENGTHS * ticksOf(level.lengthS);
-  const watcher = new Watcher();
-  const run = bedRun(`the fighter on ${level.id}, seed ${SEED}, a view of 1, watched`, SEED, watcher, { start: startOf(level), capSteps: cap });
+  const watcher = rider === 'kiter' ? new Watcher(new EveryTickRider(SEED)) : new Watcher();
+  const run = bedRun(`the ${rider} on ${level.id}, seed ${SEED}, a view of 1, watched`, SEED, watcher, { start: startOf(level), capSteps: cap });
   return { level, run, seen: watcher.seen, cap };
 }
 
