@@ -8,6 +8,33 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 9, 2026, 11:42 AM MT, THE RECORD'S SCRIPT LETS THE DANGER LINE THROUGH ON THE TWO-LAYERED SIDE (the lead's b3 of Dec 9, 11:14 AM MT: YES to my pick). Branch agent/world-bodies-ledger-lay, ONE commit over 1c61f75b21b9366c5a7ef07f2400c1e359cc1916. Working minutes 8758. Takes 0 made, 0 kept.
+
+WHAT MOVED: assets-src/body-common/baked-ledger.sh (15 lines in, 2 out) and this report. No other file.
+
+THE CHANGE:
+- The picture ledger's words go to out/work/baked-ledger-pictures.log.
+- On the two-layered side alone, where its every fault is the peak at or over the danger line, the script goes on.
+- It prints LET THROUGH with the picture ledger's own sentence: the figure, the line, the plan's file and line. No number is typed.
+- On the baked side, on the last pack, and for any other fault or a fall with no fault said: STOPPED, exit 1, as before.
+
+NO TEST READS THE SCRIPT: MEASURED by a search of the tree for its name (references/ and research/ not searched). So no failing test first.
+
+THE WHOLE SCRIPT RUN, MEASURED, alone, niced, 11:16:49 to 11:41:54 AM MT (25 min 5 s), exit 0:
+- Run on a trial commit not pushed, 76617772: 1c61f75b and this script. The handed commit holds the same script (sha256 d208ebec...) and this report besides.
+- It printed: LET THROUGH on the two-layered side, the peak 301.4 MB at or over the danger line of 300 MB (game-plan/STORES.md l.175).
+- It ended: 15 parts; baked land 1 187,274,576 B, peak 287.8 MB; two-layered land 1 202,906,128 B, peak 301.4 MB.
+- The record it wrote equals the committed one but for the two lines of the tree's sha. I put the committed record back: it says 7f2f2a0d, where it was made.
+- After it git status named the record alone: public/assets/, packs.json, LEVELS.tsv, STAGES.tsv, PICTURE-MEMORY.tsv as git holds them.
+
+THE STRICT SIDES, STATED (my own probe, held by no test): the script's two functions under stand-ins for npm, node and python3, 12 cases.
+- baked and the last pack: pass 0; danger line 1; danger line and another fault 1; a fall with no word 1.
+- two-layered: pass 0; danger line 0 with LET THROUGH; danger line and another fault 1; a fall with no word 1.
+- NOT MEASURED on a real tree: the baked side over the line. No such tree stands.
+
+MEASURED on the commit: see the mail (baked.test.ts, tsc, the two quick tests). NOT RUN: the whole npm test, the build, the rest of tests/world/bodies.
+Free disk 1,664 MB.
+
 ## Dec 9, 2026, 11:02 AM MT, THE BAKED EDGE'S RECORD MADE ANEW OVER THE TIGHTER LAY (the lead's order b2 of Dec 9, 10:31 AM MT). Branch agent/world-bodies-ledger-lay, ONE commit over the sheets builder's 7f2f2a0d40d9cc76be2e4188d365bdd75da1679c (main 988badfc under it). Working minutes 8718. Takes 0 made, 0 kept.
 
 WHAT MOVED: assets-src/body-common/proof/baked-ledger.json and this report. No other file.
