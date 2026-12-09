@@ -7,10 +7,10 @@
 // game-plan/BALANCE.md (health l.177, payment l.363 to l.373, pile l.399, opening bonus l.1029).
 // Every number is read in kit.ts; this file holds none.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, hitKindTold, hitOrigin, isHoled, moveRound, noteDeparture, placeFree, shapeBox, shapeHoled, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
+import { addEnemy, addHazard, clippedAt, enemyById, firstHit, hitGuarded, hitKindTold, hitOrigin, isHoled, moveRound, noteDeparture, placeFree, seenSpent, shapeBox, shapeHoled, solidCircle, solidGap, solidNormal, solidsOf, touchesHoled, wholeOf } from '../contract/index';
 import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardShape, LaidShape, LandRuleStart, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardShape, LaidShape, LandRuleStart, Shape, Solid, SolidHit, SolidShape, State, Tick, ToldBlow, Vec } from '../contract/index';
 import { beatsBegin, kitCodeOf, kitNameOf, sayAct, sayChain, sayMarks, sayMoment } from './beats';
 import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
@@ -112,6 +112,11 @@ export type BossOwn = {
   /**
    * The turn it keeps round a solid that stands in its walk (wayRound): 1 or -1, 0 when it keeps none; the
    * solid's id, -1 with none; and whether it has turned to that solid's other side, the first being shut.
+   * The -1 is no id's sign read: a barrier of the real field has an id under zero, its first -1
+   * (src/sim/field/barriers.ts, nextId). `roundOf` is asked for a solid only while `round` is not 0, and
+   * `round` is set off 0 on the one line that follows the writing of the met solid's id into `roundOf`; where
+   * the turn is dropped `round` is 0 again. tests/sim/boss/kept-turn.test.ts holds it: a walk past a solid of
+   * id -1 is tick for tick the walk past one of an id over zero.
    */
   round: number;
   roundOf: number;
@@ -954,7 +959,12 @@ function sightLines(shape: SolidShape, from: Vec, radius: number): Edge[] {
   return lines;
 }
 
-/** The id the boss's own body stands under in the way-out check's list of solids: no prop's (a prop's is 0 or more). */
+/**
+ * The id the boss's own body stands under in the way-out check's list of solids. It is NOT an id no solid
+ * has: a barrier of the real field has an id under zero, its first -1 (src/sim/field/barriers.ts, nextId).
+ * No reader of that list asks a solid's id; of the three stand-ins here the class is 'small', and a list
+ * with one of them in it is never handed to wayRound, the one reader of this file that finds a solid by id.
+ */
 const BODY_AS_SOLID = -1;
 /**
  * The id of a solid that is to be raised, in the list the way-out check reads (role.ts, Frame.wayOut, its last
@@ -1001,7 +1011,15 @@ interface Kept {
  * runs through it. A mark that starts at the boss's front leaves the ground under and behind the boss clear of
  * damage; a knight shut in by a solid, the wall and the boss was told at for that ground, which he cannot
  * reach. The body stands in the list as one more round solid, so a ride is slid round it as round a prop.
- * PICK (the same line): no mark of the boss is live while a tell is laid.
+ * EVERY MARK LIVE THEN (the same line; READING C, the lead's ruling of Dec 7, 2026, 12:39 PM MT, which turns
+ * the pick that stood here, "no mark of the boss is live while a tell is laid"): a shape that hurts in the
+ * tell is read by the ticks it hurts, for the places and for the path (blowsOf and wayOutOf, where each pick
+ * of the reading stands): the shapes of OTHER bodies by that ruling; a guard's blow to come, from the first
+ * frame of its tell, and the earlier marks of the boss himself, by the lead's ruling of 7:14 PM MT (blowsOf).
+ * A shape he is CAUGHT in as the tell locks, one that lies over him and that no ride clears before it hurts,
+ * does not refuse his ride out of it (the lead's ruling of 8:19 PM MT; wayOutOf, `held`).
+ * A check that finds no way for it answers as any other does: the plain attack, and the rest where that
+ * fails too (l.145).
  * THE KNIGHT OVER THE BODY (kit/addenda/008-a-boss-over-the-knight.md, rules 3 and 4, which mend rule 1 of
  * addendum 007 for this one case): where his circle lies over the body of the boss or the giant as a tell
  * locks, that body does not shut him in where he can ride out of it. The way out of it is the shove's own way
@@ -1043,6 +1061,7 @@ function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Ve
   let rider = knight;
   let reach = reachOf(kit, tellS);
   let clear: WayOut['clear'] = null;
+  let shoved = 0;
   const shoveWay = (ctx.modules.rider as { shoveWay?: ShoveWayOf }).shoveWay;
   if (boss && !boss.gone && dist(knight, boss.pos) < boss.radius + body - EDGE) {
     // No way out of the body is known without the rider's function: the check fails. Run from his own place
@@ -1056,7 +1075,254 @@ function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Ve
     if (reach <= 0) return null;
     rider = { x: way.at.x, y: way.at.y };
     clear = { at: { x: way.at.x, y: way.at.y }, ticks };
+    shoved = ticks;
   }
+  const blows = blowsOf(state, ctx, fight, tellS);
+  // With no shape read by its ticks (blowsOf) that can hurt in this tell the check is the one it was, to the last place.
+  if (blows.length === 0) {
+    const place = placeOf(state, ctx, fight, kit, boss, rider, reach, mark, raised, null);
+    return place === null ? null : { clear, place };
+  }
+  // THE SHAPES OF OTHER BODIES, BY TIME (blowsOf). The ticks of his way: the way out of the boss's body where
+  // he lay over it, then the ticks he waits where he stands, then his ride, then his stand at its end.
+  const now = state.clock.tick;
+  const stride = kit.rideLs / ctx.data.stepHz;
+  // THE BLOW HE IS CAUGHT IN as the tell locks: one that lies over him and hurts then, the one thing he may
+  // wait out where it lies over him (the lead's yes of 12:48 PM MT, Q2), and one that lies over him and is
+  // yet to hurt, where no ride clears it before it does.
+  // PICK (ENEMIES-bosses.md l.144 "Every tell leaves a way out the player can see", "run once at the moment
+  // the tell locks", and l.145 "always has a way out, because it aims at the knight and its safe ground is a
+  // sideways step"; addendum 008 rule 3 says the same of the boss's body, which "does not shut him in where
+  // he can ride out of it"; the lead's ruling of Dec 7, 2026, 8:19 PM MT, "D, YES, as a working pick", with
+  // his conditions (5) to (7)): a blow he is caught in refuses neither his wait in it nor his ride OUT of
+  // it, up to the tick his circle is first clear of it; from then it refuses as every other does, and its
+  // ground is no place all along. It hurts him whatever is told now: the tell that locks closes no way of
+  // his by it. Without this a knight who stands still under an aimed volley is refused its later blows (the
+  // Tracking Burst's third line, the last keg of a Keg Lob), and one who stands in the boss's own lingering
+  // ground (the Charge's burning crack) is told nothing at all, a rest every time.
+  // Whether a ride clears it: the nearest ground clear of it, as the crow flies, against the strides he has
+  // before it hurts (Blow.far). No solid, wall or other blow is read there, so he is counted caught only
+  // where the open floor would not save him: the strict side. A told mark over him that a ride can clear
+  // is read as every other, no looser.
+  // HIT SAFETY (condition (7); ENEMIES-behaviours.md l.39 "Do not rely on hit safety to approve a new
+  // warning"): the safety the old mark's hit starts is read nowhere here: the place he must reach is clear
+  // of the mark handed and of every shape read, that one among them, by their shapes. And no hit slows,
+  // pushes or holds him (BALANCE-feel.md l.252, `rider_hit_push_L`: "no hit moves the knight", "The rider
+  // keeps 100% steering control on every frame of a hit"), so the reach he has after that hit is the reach
+  // reckoned.
+  // To undo: keep of `held` only those that hurt on the lock's own tick, and hand `ride` nothing to spare.
+  const held = blows.filter((b) => b.touches(knight) && (hurtsAt(b, now) || (b.from > now && b.far !== null && b.far(knight) > (b.from - now) * stride)));
+  const struck = (at: Vec, tick: Tick, spared: readonly Blow[]): boolean => blows.some((b) => hurtsAt(b, tick) && !spared.includes(b) && b.touches(at));
+  // The way out of the body is the shove's, no choice of his: only a blow he is not caught in refuses it.
+  // PICK (addendum 008 rule 3 gives the way's end and its length, not his place on each tick of it): he is
+  // read on the straight line from his place to its end, a tick a share. To undo: read the end alone.
+  for (let i = 1; i <= shoved; i++) {
+    const at = { x: knight.x + ((rider.x - knight.x) * i) / shoved, y: knight.y + ((rider.y - knight.y) * i) / shoved };
+    if (struck(at, now + i, held)) return null;
+  }
+  const set = now + shoved;
+  // PICK (ENEMIES-behaviours.md l.39 "checking swept travel against solids and hazard start/end times", "A
+  // standstill answer counts if it remains safe"; the lead's yes of Dec 7, 2026, 12:48 PM MT, Q2): he may
+  // wait where he stands and set out on the tick before a shape read by its ticks ends, so that his first
+  // stride falls on the tick it hurts no more; the ticks waited are taken from his reach. The waits tried
+  // are none and one for each such end: no other wait opens a way that these do not. To undo: try none only.
+  const waits: number[] = [0];
+  for (const b of blows) {
+    const wait = b.to - 1 - set;
+    if (wait > 0 && !waits.includes(wait)) waits.push(wait);
+  }
+  waits.sort((a, b) => a - b);
+  let stood = 0;
+  for (const wait of waits) {
+    const left = reach - wait * stride;
+    if (left < 0) break;
+    // He stands through the wait: a blow he is not caught in at the lock may not come over him there. A wait
+    // it refuses refuses every longer one.
+    let safe = true;
+    for (; stood < wait && safe; stood++) safe = !struck(rider, set + stood + 1, held);
+    if (!safe) break;
+    const out = set + wait;
+    // PICK (ENEMIES-bosses.md l.144 "at least boss_safe_gap_L = 2.1 L wide between two danger marks"; the
+    // lead's yes of 12:48 PM MT, Q3): a shape read by its ticks that hurts on a tick after he sets out forbids
+    // its ground, grown by boss_safe_gap_L / 2, as the handed mark does, even where it ends while he rides or
+    // before the strike; one that has ended by then forbids none. The strict side. To undo the growth: hand
+    // `placeOf` the handed mark alone (the path and the stand below still keep him out of the shape itself).
+    // To undo the rule to the strike: keep of `later` only those that hurt on the strike's own tick.
+    const later = blows.filter((b) => b.to > out + 1);
+    const whole = later.length === 0 ? mark : marksAsOne([mark, ...later.map((b) => b.mark)], true);
+    // One ride, its ticks in turn: a blow he is caught in is spared up to the tick he is first clear of it.
+    const ride = (): ((at: Vec, tick: Tick) => boolean) => {
+      const inIt = held.filter((b) => b.touches(rider));
+      return (at, tick) => {
+        for (let i = inIt.length - 1; i >= 0; i--) if (!inIt[i]!.touches(at)) inIt.splice(i, 1);
+        return struck(at, tick, inIt);
+      };
+    };
+    const place = placeOf(state, ctx, fight, kit, boss, rider, left, whole, raised, { out, strike: now + ctx.ticks(tellS), ride, struck: (at, tick) => struck(at, tick, NO_BLOWS) });
+    if (place !== null) return { clear, place };
+  }
+  return null;
+}
+
+/**
+ * A shape that can hurt in a tell and is not the mark the check is handed (READING C; the lead's rulings of
+ * Dec 7, 2026, 12:39 PM MT, "for shapes of OTHER bodies only, by liveAt and endAt", and 7:14 PM MT, a guard's
+ * blow to come and the boss's own earlier marks): the ticks it hurts, from `from` up to and not on `to`;
+ * whether the knight's hurt circle at a place touches it; and what it gives the check of the places.
+ */
+interface Blow {
+  from: Tick;
+  to: Tick;
+  touches: (at: Vec) => boolean;
+  /**
+   * How far the nearest ground his circle is clear of it lies from a place, as the crow flies (nothing where
+   * he is clear there). Null where the reading would be too long (a shape with a hole, whose hole may be the
+   * nearer way; one a wall clips): such a blow yet to hurt is never one he is caught in (wayOutOf, `held`).
+   */
+  far: ((at: Vec) => number) | null;
+  mark: (fromDamage: number) => Kept;
+}
+const NO_BLOWS: readonly Blow[] = Object.freeze([]);
+const NO_TOLD: readonly ToldBlow[] = Object.freeze([]);
+
+function hurtsAt(blow: Blow, tick: Tick): boolean {
+  return blow.from <= tick && tick < blow.to;
+}
+
+/**
+ * The ticks of a way the check of the places asks about: the tick he sets out, the strike, the touch of each
+ * tick of one ride in turn (`ride`: a new one for each ride tried; wayOutOf, `held`), and the touch of a tick
+ * of his stand at its end.
+ */
+interface Timed {
+  out: Tick;
+  strike: Tick;
+  ride: () => (at: Vec, tick: Tick) => boolean;
+  struck: (at: Vec, tick: Tick) => boolean;
+}
+
+/**
+ * How far the nearest place that counts for a mark lies from a place: nothing where the place counts. The
+ * nearest is the foot of the place on an edge or a corner, as placeOf finds it. Where none is found the
+ * answer is nothing: the strict side of its one use (wayOutOf, `held`). No shape that comes here (blowsOf:
+ * shapeMark of a shape with no hole) has none: each has an edge that counts along its whole length, the
+ * outer circle of a round mark, a band, a fan or a piece, a side of a lane or a capsule, and every place has
+ * a foot on it. So that last word is a guard for a shape yet to be written, and no test can reach it.
+ */
+function farFrom(kept: Kept, at: Vec): number {
+  if (kept.counts(at)) return 0;
+  let best = -1;
+  const near = (p: Vec): void => {
+    if (!kept.counts(p)) return;
+    const d = dist(at, p);
+    if (best < 0 || d < best) best = d;
+  };
+  for (const edge of kept.edges) {
+    const feet = nearestOnEdge(edge, at);
+    // A place at a circle's centre has no nearest point of it: every point of it is as near.
+    if (feet.length === 0 && 'r' in edge) near({ x: edge.x + edge.r, y: edge.y });
+    for (const p of feet) near(p);
+  }
+  for (const p of kept.corners) near(p);
+  return Math.max(0, best);
+}
+
+
+/**
+ * The shapes that hurt on a tick after the lock and up to the strike and are not the mark the check is
+ * handed (ENEMIES-bosses.md l.144 "every mark live then"; ENEMIES-behaviours.md l.39 "check existing and new
+ * damage shapes plus solid bodies, with hazard start and end times, through the latest scheduled hit").
+ * 1. ANOTHER BODY'S (the lead's ruling of 12:39 PM MT): a hazard of the enemies' that is not laid under the
+ *    boss's own id (a helper's, an elite's left on the field, one of the field: NO_MAKER).
+ * 2. A GUARD'S BLOW TO COME (the lead's ruling of 7:14 PM MT, Q1: "a guard's blow to come counts in the
+ *    boss's way-out check from the first frame of that blow's tell, by its locked shape with liveAt and
+ *    endAt"; ENEMIES-behaviours.md l.37 "on its first frame a tell locks its origin, facing vector and
+ *    endpoint"; ENEMIES-bosses.md l.485 "none may cut off the rider's way out"): a card that lays no mark
+ *    lays its hazard on the strike's first tick, so in its tell the field holds no shape of it; the enemies'
+ *    module says it (ToldBlow). It is read as a hazard in its tell is.
+ * 3. THE BOSS'S OWN EARLIER MARKS (the lead's ruling of 7:14 PM MT, Q2: "every hazard of owner boss of this
+ *    fight that is live at the lock is read as another body's (l.144, every mark live then)"): a hazard of
+ *    owner 'boss', his own or a part's, and the giant's inherited move, which the enemies' module lays under
+ *    his id.
+ *    PICK (ENEMIES-bosses.md l.144 "every mark live then"; the ruling says "live at the lock" and "read as
+ *    another body's"; another body's shape in its tell is read from its liveAt): a mark of his that is told
+ *    and not live yet at the lock is read too, from the tick it goes live, where that falls before the
+ *    strike or on it. The strict side. To undo: read of his own only those whose phase is 'live'.
+ * PICK (the lead's yes of 12:48 PM MT, Q4; types.ts, Hazard.effect: "a hazard with `effect` never hurts"):
+ * a hazard with an effect is not read here, nor one that is spent or seen and hurting no more (seenSpent).
+ * A solid that stands is read as before, by solidsOf, and a solid a signature raises by `raised`. KNOWN GAPS,
+ * nothing built: a patch that slows (l.144 gives the knight his plain speed and no slower), and a solid of
+ * another body that is yet to rise (effect 'solid' in its tell) is no solid to this check before it stands.
+ * The ticks are the rider's reader's own (src/sim/rider/way-out.ts, gather): a live hazard hurts from now, one
+ * in its tell from `liveAt`, each up to and not on `endAt`.
+ * PICK (Q4): a shape that moves (a shot, a dash written anew each tick) is read where it lies at the lock,
+ * to its end: the check has no reading of where its maker moves it. To undo: leave out a hazard that says
+ * `prev`.
+ * PICK (ENEMIES-behaviours.md l.39 "with hazard start and end times, through the latest scheduled hit"; the
+ * lead's ruling of Dec 7, 2026, 8:06 PM MT, "the exception is dropped: every hazard of owner boss that is
+ * live or told at the lock is read by the shape and the times it holds at that lock, the kinds written anew
+ * by their role among them"): the same holds of his own, with no exception: a hazard of his that its maker
+ * writes anew while it is live (a bolt in flight, a row on the march) is read where it lies at the lock. For
+ * a bolt in its tell that is its whole line, the ground it crosses to its last hit.
+ * KNOWN GAP (the same ruling, condition (1)): live, such a hazard is the piece of that tick alone, read to
+ * its end; the ground it flies on to in the ticks it has left is not read. The kind met at a lock is the
+ * Tracking Burst (marksman.ts l.561, the piece of a bent bolt, and l.587, a whole bolt's): its later lines
+ * lock while an earlier bolt flies (ENEMIES-bosses.md l.326, lines "0.5 s apart", each "fired 0.9 s after it
+ * appears"; l.328, "each bolt 0.25 s"). THE BOUND, in steps of the world: a bolt has at most the card's
+ * strike time left, 15 steps (0.25 s at the data's 60 steps a second); in land 7, where the bolt flies in
+ * pieces, 3 steps (measured Dec 7, 2026 on replays/la7-5-all-seed-0.json: 7 locks with a bolt in flight, 2
+ * to 3 steps left). BESIDE IT, boss_reach_margin_s: 0.3 s, 18 steps. The margin is the longer in every
+ * land: a knight who waits the bolt out still has his ride. Both are held by a clause
+ * (tests/sim/boss/wayout-others.test.ts, "the known gap"), so a role that lets a bolt fly longer than its
+ * card or than the margin goes red. A row is read where it stands, not where it marches to (met at no lock
+ * of the rides measured). The mend is its maker's: the ground swept through the last hit. To undo: leave
+ * such a hazard out, as before.
+ * PICK (the lead's yes of 12:48 PM MT, Q1; l.144 names no pad, the ClearancePad of l.39 is the regulars'):
+ * a touch is the knight's own hurt circle (rider_hurt_radius_L) on the shape; a shape with a hole touches as
+ * the contract's one rule says (touchesHoled), a clipped one not where a wall cuts it (clippedAt); for the
+ * places the hole is filled and the clip not read (wholeOf: wrong toward danger only).
+ */
+function blowsOf(state: State, ctx: Ctx, fight: BossFight, tellS: number): Blow[] {
+  const now = state.clock.tick;
+  const strike = now + ctx.ticks(tellS);
+  const hurt = ctx.data.number('rider_hurt_radius_L');
+  const out: Blow[] = [];
+  /** One shape with its ticks; `clipped`: the hazard whose walls' clip is read, null for a shape that is no hazard yet. */
+  const read = (shape: HazardShape, from: Tick, to: Tick, clipped: Hazard | null): void => {
+    // It hurts on no tick after the lock and up to the strike.
+    if (!(to > now + 1) || from > strike || !(to > from)) return;
+    const whole = shapeMark(wholeOf(shape));
+    const near = whole(hurt);
+    const touchesWhole = (at: Vec): boolean => !near.counts(at);
+    const touches = isHoled(shape)
+      ? (at: Vec): boolean => touchesHoled(shape, at.x, at.y, hurt, () => touchesWhole(at))
+      : touchesWhole;
+    const far = isHoled(shape) || clipped !== null ? null : (at: Vec): number => farFrom(near, at);
+    out.push({ from, to, touches: clipped === null ? touches : (at) => touches(at) && !clippedAt(state, clipped, at.x, at.y), far, mark: whole });
+  };
+  for (const h of state.hazards) {
+    if (h.phase === 'spent' || seenSpent(h) || h.effect !== undefined) continue;
+    read(h.shape, h.phase === 'live' ? now : h.liveAt, h.endAt, h.clip === undefined ? null : h);
+  }
+  // The blows to come (the contract's EnemiesModule.toldBlows, src/sim/contract/modules.ts: "The boss asks it
+  // in its own step, after `enemies.move` of that tick, and leaves out an entry whose `ownerId` is the
+  // fight's own body"). The call is the contract's to leave out: an enemies' module that has none says no
+  // blow to come. Every entry is read: a body may stand in the list more than once (a shot is one entry a ray).
+  for (const told of ctx.modules.enemies.toldBlows?.(state, ctx) ?? NO_TOLD) {
+    // The boss's own body tells through its kit or its role, whose marks are handed to the check.
+    if (told.ownerId === fight.enemyId) continue;
+    read(told.shape, told.liveAt, told.endAt, null);
+  }
+  return out;
+}
+
+/**
+ * The place that counts and is in reach, or null (the check of wayOutOf from the place his ride starts at).
+ * `timed` is null where no shape is read by its ticks (blowsOf): the check as it was. Else no tick of his way to
+ * the place, nor of his stand there to the strike, may be struck (wayOutOf).
+ */
+function placeOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, boss: Enemy | undefined, rider: Vec, reach: number, mark: (fromDamage: number) => Kept, raised: readonly SolidShape[], timed: Timed | null): Vec | null {
+  const body = ctx.data.number('rider_body_radius_L');
   const ring = fight.ring!;
   const fromSolid = kit.wayOutClearL / 2;
   const floor: Circle = { x: ring.x, y: ring.y, r: ring.r - fromSolid };
@@ -1085,6 +1351,16 @@ function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Ve
     for (const other of edges) places.push(...edgesCross(edge, other));
     for (let k = i + 1; k < added.length; k++) places.push(...edgesCross(edge, added[k]!));
   }
+  const stride = kit.rideLs / ctx.data.stepHz;
+  // His way by time: no tick of the ride is struck, nor a tick of his stand at its end up to the strike.
+  const ridden = timed === null ? undefined : (): ((x: number, y: number, i: number) => boolean) => {
+    const struck = timed.ride();
+    return (x, y, i) => !struck({ x, y }, timed.out + i);
+  };
+  const stands = timed === null ? undefined : (x: number, y: number, i: number): boolean => {
+    for (let tick = timed.out + i + 1; tick <= timed.strike; tick++) if (timed.struck({ x, y }, tick)) return false;
+    return true;
+  };
   for (const p of places) {
     if (!counts(p) || !within(floor, p)) continue;
     if (!placeFree(solids, p.x, p.y, 0, fromSolid - EDGE)) continue;
@@ -1093,18 +1369,23 @@ function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Ve
     // No path is shorter than the straight line.
     if (Math.sqrt(dx * dx + dy * dy) - fromSolid > reach) continue;
     // The straight way there, for his body less the arithmetic's own width: a line of sight itself is clear.
-    if (firstHit(solids, rider.x, rider.y, p.x, p.y, body - EDGE) === null) return { clear, place: { x: p.x, y: p.y } };
-    if (ridesTo(solids, ring, rider, p, body, fromSolid, kit.rideLs / ctx.data.stepHz, Math.floor(reach / (kit.rideLs / ctx.data.stepHz)))) return { clear, place: { x: p.x, y: p.y } };
+    if (firstHit(solids, rider.x, rider.y, p.x, p.y, body - EDGE) === null) {
+      if (ridden === undefined || ridesTo(NO_SOLIDS_IN_WAY, ring, rider, p, body, fromSolid, stride, Math.ceil(reach / stride), ridden(), stands)) return { x: p.x, y: p.y };
+      continue;
+    }
+    if (ridesTo(solids, ring, rider, p, body, fromSolid, stride, Math.floor(reach / stride), ridden?.(), stands)) return { x: p.x, y: p.y };
   }
   return null;
 }
+/** The straight way with no solid in it, stepped a tick a stride (placeOf). */
+const NO_SOLIDS_IN_WAY: readonly Solid[] = Object.freeze([]);
 
 /**
  * True when a knight steered straight at a place gets his pivot within `near` of it in so many ticks, a solid
  * in his way sliding him along its edge as it does on the field (the contract's moveRound, by his body's
  * radius) and the ring's wall holding him.
  */
-function ridesTo(solids: readonly Solid[], ring: { x: number; y: number; r: number }, from: Vec, to: Vec, body: number, near: number, stride: number, ticks: number): boolean {
+function ridesTo(solids: readonly Solid[], ring: { x: number; y: number; r: number }, from: Vec, to: Vec, body: number, near: number, stride: number, ticks: number, ridden?: (x: number, y: number, i: number) => boolean, stands?: (x: number, y: number, i: number) => boolean): boolean {
   let x = from.x;
   let y = from.y;
   const most = ring.r - body;
@@ -1112,7 +1393,7 @@ function ridesTo(solids: readonly Solid[], ring: { x: number; y: number; r: numb
     const dx = to.x - x;
     const dy = to.y - y;
     const d = Math.sqrt(dx * dx + dy * dy);
-    if (d <= near) return true;
+    if (d <= near) return stands === undefined || stands(x, y, i);
     if (i >= ticks) return false;
     const step = Math.min(stride, d);
     const next = moveRound(solids, x, y, body, (dx / d) * step, (dy / d) * step);
@@ -1128,6 +1409,8 @@ function ridesTo(solids: readonly Solid[], ring: { x: number; y: number; r: numb
     if (mx * mx + my * my <= EDGE * EDGE) return false;
     x = next.x;
     y = next.y;
+    // By time (wayOutOf): the tick this stride ends on may not be struck.
+    if (ridden !== undefined && !ridden(x, y, i + 1)) return false;
   }
 }
 
@@ -3446,6 +3729,39 @@ function shareBar(state: State, fight: BossFight, body: Enemy): void {
   if (told === undefined || told.length !== ids.length || told.some((id, i) => id !== ids[i])) fight.enemyIds = ids;
 }
 
+/**
+ * The contract's BossFight.openIds (types.ts: "The bodies of the fight that stand open in their own stagger,
+ * each by its Enemy id, in id order ... Written by the boss module while such a body stands open and taken
+ * away when none does: absent = none, never an empty list. `open` stays the loop's opening and the body of
+ * `enemyId`; this list is the bodies open BESIDE it, and a body may stand in it while `open` is false. The
+ * scene flags each body in it as it flags `enemyId` while `open` is true"; the plan:
+ * game-plan/boss-cards/LA6-ashen-citadel.md l.81 "drops the struck warden into a 1.5 s open stagger", l.82
+ * "earn a 1.5 s open punish window on the stunned warden"): every second body of the one bar that carries
+ * the role's word OPEN_WORD, written at the tick's end from what the tick left. The first body is never in
+ * it: its opening is `open`.
+ * PICK (types.ts, BossFight.openIds, "in their own stagger" and "the bodies open BESIDE it"; the plan's l.81
+ * names the struck warden's stagger and not a second body that stands open through the loop's opening with
+ * the first, as the Hammer Warden does by the signature's word): the list is every second body a hit on which
+ * takes the opening's bonus (`damage`, the part's own word), whichever opened it, so that the scene flags
+ * exactly the bodies that pay it. To undo: leave out a body whose word the loop's opening wrote (the role
+ * would have to say which, by a second word).
+ * A lord's fight is the lords' own (lords/frame.ts), as with `enemyIds`: its key is not taken off here.
+ */
+function tellOpen(state: State, fight: BossFight): void {
+  let ids: number[] | null = null;
+  for (const part of partsOf(state, fight)) {
+    if (part.id === fight.enemyId || !sharesBar(part) || part.ai[OPEN_WORD] !== true) continue;
+    (ids ??= []).push(part.id);
+  }
+  if (ids === null) {
+    if (fight.openIds !== undefined && bossOwn(fight).beats !== undefined) delete fight.openIds;
+    return;
+  }
+  ids.sort((p, q) => p - q);
+  const told = fight.openIds;
+  if (told === undefined || told.length !== ids.length || told.some((id, i) => id !== ids[i])) fight.openIds = ids;
+}
+
 function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number, guarded = false): void {
   if (dealt <= 0) return;
   ctx.emit({
@@ -4090,6 +4406,8 @@ const unsaid: BossModule = {
     // blast is the role's to take: bombardier.ts, selfBlast).
     const first = state.boss && state.boss.stage === 'fight' ? enemyById(state, state.boss.enemyId) : undefined;
     if (state.boss && first && !first.gone) shareBar(state, state.boss, first);
+    // The second bodies that stand open beside the first (the contract's BossFight.openIds), from what the tick left.
+    if (state.boss) tellOpen(state, state.boss);
     // What the fight shows is written last, from what the tick left (showFight).
     if (state.boss) showFight(state, ctx, state.boss);
   },
