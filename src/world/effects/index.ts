@@ -330,9 +330,10 @@ export function shapeFacts(): ShapeFacts {
  * picture it lays stood in the common pack before its painter was named (the falcon and its edge, the Thunder
  * Bell's crackle, the Longbow's arrow; tests/world/effects/hunt.test.ts holds it). A working look as the others.
  * THE STORMWARD SNARES HAVE JOINED IT (RULE 24 (1), MY PICK, written in work/reports/effects_painter.md): its
- * snares are the Iron Snares' trap, whose frame the common pack does not hold yet, and its bolt is told from a
- * sprung snare by the rules' word `bolt` alone, which no shape says before the weapons builder's sha: until both
- * stand, a bolt would be drawn as a sprung snare. It leaves in one sha with its test and a sheet
+ * bolt is told from a sprung snare by the rules' word `bolt` alone (WeaponShape.what, the contract builder's
+ * 25420c13), which no shape says before the weapons builder's sha, and its snares lie on the ground by the
+ * scene's row to come: until both stand, a bolt would be drawn as a sprung snare. The trap's frame stands in
+ * the shared pack since the sheets builder's f7e6cb2c. It leaves in one sha with its test and a sheet
  * (tests/world/effects/stormward.test.ts holds the wait).
  */
 export const WAITS_ON_A_LOOK: readonly string[] = ['iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn', 'stormward_snares'];
