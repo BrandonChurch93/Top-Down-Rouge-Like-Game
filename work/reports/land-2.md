@@ -3,6 +3,52 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## The kiter's ride of LA2.1, D5, the rows of the kept list, the watcher's mend (4:00 PM MT Dec 9, clock read)
+
+FOUR THINGS IN ONE COMMIT over 3587cc70 (tests/lands/la2/, 13 rows of tests/tools/skips.list.ts by the lead's
+rule R47, and this file).
+
+1. THE DISTANCE RIDER (the lead's yes ld2a, point 4). `landRide(place, 'kiter')` rides the bed's own kiter
+   (tests/sim/integration/bed.ts, EveryTickRider; nothing of him tuned here). New file
+   tests/lands/la2/level-1-kiter.test.ts, 11 tests: the seven clauses of every level, and
+   - THE POUNCE CHAIN (ENEMIES-bosses.md card G2, l.635 to l.644, and l.146): MEASURED 24 lanes in 8 chains,
+     all 8 of the card's count of lanes; 20 lanes whole and 4 cut by the ring wall; 12 whole lanes laid from
+     the end of a whole lane; a lane every 27 ticks, told 54 ticks (the first chain 66, the first loop's
+     extra), a whole lunge 18 ticks. Every length and time read from the boss's kit by its name. HOLDS.
+   - THE FAN VOLLEY (card M1): MEASURED 18 volleys of the card's count of lines on one tick, each the card's
+     width, first to last the card's fan; the first 2 volleys told with the first loop's extra. HOLDS.
+   - THORN STAKES (boss-cards/LA2-blackwood-weald.md l.58 to l.62): MEASURED 9 sets of the card's count of
+     stakes, each a round of the card's diameter, each to stand the card's life and none seen past it, no
+     set while another stood, each stake on a line of its own of the last volley flown. HOLDS.
+     NOT HELD on the ride: "if both darts miss" and the tether's cut (the watcher sees neither a dart's hit
+     nor the vine; tests/sim/boss/marksman-la2.test.ts is the boss builder's test of both; I did not run it).
+   The watcher now writes down the field's raised solids too (`seen.barriers`).
+2. D5, NEW: THE STAKE SAYS NO WORD OF WHAT IT IS. The contract's T49 (src/sim/contract/types.ts l.1848 to
+   l.1859) names 'stake' for marksman-la2; the raise in src/sim/boss/marksman-la2.ts l.244 says none, so
+   the scene draws it "as before the word" (l.1838). MEASURED on the kiter's ride: 18 stakes of 18 say
+   nothing. An expected fail. THE CURE IS THE LAND TEAM'S (the boss builder lent `<role>-la<N>.ts` to each
+   land's team, 1:56 PM), one word in the ask, after his round B head is merged under my line (the lead's
+   ld2b of 2:01 PM); NOT DONE in this commit. READ, not ridden: the mirror of marksman-la4.ts (l.151) and
+   the cluster of bombardier-la5.ts (l.174) say no word either (Lands 4 and 5; one line to each team).
+3. THE ROWS OF THE KEPT LIST (the lead's ld2b of 3:42 PM, rule R47). tools/skips.mjs knows a place by its
+   file, its call and its WRITTEN title, so the one `it.fails` inside level.ts was ONE place for all eleven
+   (MEASURED: `--check` named one place without a row). So each expected fail is now written out in its
+   level's own file with its title (owedIt, owedName and the `owed` list are gone; landLevel takes the
+   `it.fails` of D3 and D4 from the level's file), and each has its row: 13 rows (D1 one, D2 one, D3 two,
+   D4 eight, D5 one), owner the owner of the cure, lifts the keeper's row. MEASURED `node tools/skips.mjs
+   --check` exit 0, 151 places, PASS; tests/tools/skips.test.ts 14 passed.
+4. THE WATCHER'S MEND, asked by the enemies builder (3:50 PM, before his cure of D1): `clearedSeen` counts
+   only a mark laid at or before the clearing. His cure of D1 lets the giant lay the regular's snag at a
+   completed Giant Hook, in the fight, after the clearing (boss-card l.190): that snag is the fight's own
+   and D4 must not red on it. D4's title says so now. MEASURED after the mend: every carried D4 still fails
+   for its own reason (one patch laid before the clearing and seen past it on each of LA2.1, 2, 5, 6, 7,
+   8, 9 and the kiter's LA2.1).
+
+MEASURED on the final files (eleven files, a process each, three side by side, niced, 3:49 to 3:59 PM): 11
+files passed; 86 tests: 73 passed, 13 expected fail, 0 failed, 0 skipped. tsc exit 0 (3:49 PM).
+NOT RUN: the whole npm test, npm run build, the kiter on levels 2 to 10 (NOT RIDDEN still: Crossed Graft,
+Backdraft Bloom, Bramble Cutoff, Bare-Wing Volley, Broken Hunt Count at a distance). Free disk 2608 MB.
+
 ## The 11 reds carried as expected fails (Dec 9, 2026, 3:34 PM MT, clock read)
 
 THE LEAD'S RULING ld2a (3:23 PM): "a head with failing tests rides no landing. Carry each of the 11 as an

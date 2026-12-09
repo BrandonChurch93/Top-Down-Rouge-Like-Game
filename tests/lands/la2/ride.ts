@@ -96,12 +96,27 @@ export interface SeenHazard {
   liveSeen: number;
   /**
    * The first tick the watcher saw it not spent in a fight whose field was cleared (the warning past the
-   * fight's own clearAt, or any stage after the warning); NO_TICK when it never did. With it: the stage the
+   * fight's own clearAt, or any stage after the warning), it having been laid at or before that clearing;
+   * NO_TICK when it never did, and for a mark laid in the fight after the clearing. With it: the stage the
    * fight stood in on that tick, and the ticks from the clearing to that tick.
    */
   clearedSeen: number;
   clearedStage: string | null;
   clearedBy: number;
+}
+
+/** A raised solid (a barrier of the field) as the watcher first saw it. */
+export interface SeenBarrier {
+  id: number;
+  owner: string;
+  what: string | null;
+  shape: unknown;
+  /** The world's tick it was first seen on, the tick its life ends by its own word, and the last tick it was seen on. */
+  tick: number;
+  until: number;
+  lastTick: number;
+  /** The stage of the fight that stood when it was first seen; null with no fight. */
+  stage: string | null;
 }
 
 /** A hand as the watcher first saw it open. */
@@ -116,6 +131,8 @@ export interface Seen {
   bodies: SeenBody[];
   hazards: SeenHazard[];
   hands: SeenHand[];
+  /** The raised solids, in the order they were first seen. */
+  barriers: SeenBarrier[];
   /** For each effect word: the most hazards of it standing at once (tell or live), and the tick. */
   mostAtOnce: Record<string, { count: number; tick: number }>;
   /** The gate ticks the watcher was asked on. */
@@ -133,7 +150,8 @@ export class Watcher implements BedRider {
   private readonly bodyIds = new Set<number>();
   private readonly hazardById = new Map<number, SeenHazard>();
   private readonly handNos = new Set<number>();
-  readonly seen: Seen = { bodies: [], hazards: [], hands: [], mostAtOnce: {}, asked: NONE };
+  private readonly barrierById = new Map<number, SeenBarrier>();
+  readonly seen: Seen = { bodies: [], hazards: [], hands: [], barriers: [], mostAtOnce: {}, asked: NONE };
 
   inputs(state: State): InputBody[] {
     this.read(state);
@@ -158,6 +176,15 @@ export class Watcher implements BedRider {
         id: e.id, body: e.body, role: e.role, hpClass: e.hpClass, form: e.form, owner: e.owner, tougher: e.tougher === true,
         parentBody: parent?.body ?? null, tick, wave, maxHp: e.maxHp, radius: e.radius,
       });
+    }
+    for (const b of state.field.barriers ?? []) {
+      let was = this.barrierById.get(b.id);
+      if (was === undefined) {
+        was = { id: b.id, owner: b.owner, what: b.what ?? null, shape: JSON.parse(JSON.stringify(b.shape)) as unknown, tick, until: b.until, lastTick: tick, stage: state.boss?.stage ?? null };
+        this.barrierById.set(b.id, was);
+        seen.barriers.push(was);
+      }
+      was.lastTick = tick;
     }
     const standing: Record<string, number> = {};
     for (const h of state.hazards) {
@@ -188,7 +215,11 @@ export class Watcher implements BedRider {
       const fight = state.boss;
       if (fight !== null && h.phase !== 'spent' && was.clearedSeen === NO_TICK) {
         const clearAt = fight.clearAt ?? fight.warningUntil - WARNING + CLEARS_AT;
-        if (tick > clearAt) {
+        // Only a mark laid at or before the clearing is one the clearing was to take: a mark laid in the
+        // fight after it is the fight's own (a giant's snag at its completed Giant Hook,
+        // game-plan/boss-cards/LA2-blackwood-weald.md l.190), and stands its own time (the enemies builder's
+        // ask of 3:50 PM MT, Dec 9, 2026, before his cure of D1).
+        if (tick > clearAt && was.tick <= clearAt) {
           was.clearedSeen = tick;
           was.clearedStage = fight.stage;
           was.clearedBy = tick - clearAt;
