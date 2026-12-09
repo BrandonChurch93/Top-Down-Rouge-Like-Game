@@ -258,12 +258,18 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       // plate's left end) THAT THE RULE PUSHES (its own room, as composed, would lay its ink before the rule's gap) has ONE place: the middle of the room between
       // the rule plus the gap and the end of the plate's face (the lead's order of Dec 8, 2026, 12:16 AM MT), which ends at a thing painted on the face in the
       // word's rows where the page reads one (`stud`; his ruling of 1:54 AM MT, (b)). The rule's place is reckoned here from the register's own lengths, as the
-      // kit lays a seat (pipeline/art/ui_kit.mjs `seatGrows`); the face's end is the table's. A seated word clear of the gap is judged as any word beside its picture.
+      // kit lays a seat (pipeline/art/ui_kit.mjs `seatGrows`); the face's end is the table's. A seated word clear of the gap, on a plate none of whose lines the
+      // rule pushes, is judged as any word beside its picture.
       const st = !block && ws.length === 1 ? ws[0][1] : null;
       if (st !== null && seat !== undefined && st.icon && (st.icon.alpha ?? 1) > 0 && (st.icon.side ?? 'left') === 'left' && seat.icons.includes(st.icon.piece?.part) && c.piece && seat.on.includes(c.piece.part)) {
         const along = cr.height * Math.max(1, seat.across_least !== undefined ? (seat.across_least * cr.width) / (seat.across * cr.height) : 1);
         const after = cr.x + seat.rule_in * along + Math.max(seat.rule_thick * along, RULE_HAIR_PX) / HALF + seat.gap * along;
-        if (st.rect.x + st.rect.width / HALF - (x1 - x0) / HALF < after) places = { seat: cx - (after + Math.min(irr, ws[0][0].stud ?? irr)) / HALF };
+        // THE LINES OF A SEATED PLATE ARE MOVED TOGETHER (src/ui/seat.ts `lineFrom`, src/ui/paint.ts `stackOn`): a seated word its own room lays clear of the gap, on a
+        // plate with a line that has no picture, set in the middle, whose own room would lay ITS ink before the gap (the line under the word, the wider of the two),
+        // goes with that line; it stands in the seat's room as a pushed word does and has the same one place.
+        const pushes = (rect, wide) => rect.x + rect.width / HALF - wide / HALF < after;
+        const led = groups.some((g) => g.words.some(([k, t]) => t !== st && !t.icon && t.align === 'center' && pushes(t.rect, k.ink[2] - k.ink[0])));
+        if (pushes(st.rect, x1 - x0) || led) places = { seat: cx - (after + Math.min(irr, ws[0][0].stud ?? irr)) / HALF };
       }
       const acrosses = all.length === 0 ? [...paint, cx - bx] : [...paint, ...Object.values(places)];
       const across = least(Object.values(places));

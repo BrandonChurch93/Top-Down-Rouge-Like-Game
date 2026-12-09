@@ -24,6 +24,163 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 177: A PROBE, NO CODE: THE LONE PIXELS OF MARKS 175 LIE ON THE EDGE'S OWN TWO BORDERS AND NOWHERE ELSE; THE LINE STANDS WHERE IT STOOD TO LESS THAN A TENTH OF A PIXEL (4:24 PM MT, Dec 8, 2026; 7,854 working minutes)
+
+MY OWN ROW, named to the lead in the hand-in of MARKS 176 at 4:21 PM MT ("that open thing, as a probe ... reported with figures; a sha only if it finds a fault"). IT FOUND NO FAULT. THIS SHA IS OF THE REPORT ALONE, said plainly against my own words: the block needs a sha to be kept. ONE sha over 9a708192c674f57cbaf9cf53ac9cc79ae8e205bb (MARKS 176); main not merged; nothing of the game, of the tests or of the tools changed.
+NOT AS NAMED, said plainly: I named "the old and the new box of one tick drawn on the dev page"; I did NOT draw them. I measured the 64 pairs of stills of MARKS 175 that lie in out/ (before: the painter of f41f1925; after: 94e07e6a; four windows, V1 and V5, eight moments; drawn in software). A throwaway script of mine, /tmp/m177/probe.py, in no sha; its output out/work/marks/run/m177-probe.log. Every figure below is STATED, a probe's: no test holds it.
+
+WHAT WAS OPEN (MARKS 175): farther than 0.8 L from the apex 448 pixels differ between before and after, lone ones along the edge's line; why, I had only STATED.
+
+HOW IT WAS MEASURED: in each still the edge's pale pixels beyond 0.8 L from the apex (their exact colour, read from the picture) are fitted with one straight line, before and after apart; each far pixel that differs is then placed by how far its centre lies from the line's middle, and by what it was and what it became (the pale line, its dark surround, or another colour).
+- 54 of 64 stills fitted, 401 of the 448 pixels. NOT MEASURED: 10 stills, 47 pixels: the 8 at 90 hundredths (the edge is fading there and wears no exact colour) and ipad V5 filled-50 and wide V5 filled-06 (too few pale pixels in the open to fit).
+- AT THE PALE LINE'S BORDER: 188 pixels changed between pale and dark (86 pale to dark, 102 dark to pale), their centres 0.0141 to 0.0154 L from the line's middle, a band 0.0012 L broad (by my reading of the painter's widths earlier today the pale line is 0.03 L broad, its border 0.015 L from the middle, and its surround 0.031 L more, 0.046 L: figures NOT read again for this row, set here beside the measure, not under it).
+- THE REST, 213 pixels, changed to or from a colour that is neither (97 dark to another colour, 108 another to dark, 8 between two other colours). Of them 208 lie AT THE SURROUND'S OUTER BORDER, 0.0437 to 0.0466 L from the middle, the median 0.0460, a band 0.0029 L broad;
+- and 5 lie at the pale line's border (0.0148 to 0.0152 L), where a colour is not exact (a body's shade over the line, by my reading: NOT LOOKED AT).
+- NOWHERE ELSE: 188 and 208 and 5 make the 401. And about as many pixels went each way at each border: the line grew neither broader nor thinner.
+- THE FITTED LINE, before against after: turned by 0.0877 px at its end at the most, moved across by 0.0235 px at the most.
+
+WHAT IT SAYS: the line of MARKS 175 stands where the line of MARKS 174 stood, to less than a tenth of a pixel by this fit; the pixels that differ are border pixels whose centres lie so near a border that they fell to its other side. WHY they fell (STATED, my reading, still NOT PROVED): the box is drawn from a new beginning and the drawing rounds its corners to its own fine grid, so a slanted border shifts by a fraction of a pixel; how large that fraction is, the fit cannot say. UNKNOWN on a real phone or a real GPU: these stills are drawn in software. NO FAULT TO CURE by my judgment: nothing a player could see; said so that the lead can overrule.
+
+NOT LOOKED AT: any picture for this row (figures alone). NOT RUN: any test (no file of the game, of the tests or of the tools moved since the LIST of MARKS 176: 235 files, 3787 tests, exit 0); the whole npm test. NOT PLAYED: the stored rides.
+
+NOT DONE (carried): Brandon's word on the iPad's size (32 stands) and on the name's value; the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a); waits on the lead's order of the pack cut); the grey floor and the ring in the Warden's place on the dev page's LA2 (seen at MARKS 176, UNKNOWN, mailed).
+
+Free space at the writing: 3087 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
+## MARKS 176: THE SAME FAULT SOUGHT ON THE CONE WITH THE HOLE: NONE FOUND, NO CURE; A CLAUSE THAT MEASURES IT STAYS. THE RULING ON MARKS 175 IS WRITTEN INTO THE HEADS (4:20 PM MT, Dec 8, 2026; 7,850 working minutes)
+
+THE RULING ON MARKS 175 (the lead, MP7, 4:11 PM MT, Dec 8, on his look at the held sheet whole and at two pairs at true size): "(a) YES: the edge is the whole chord of the painted fan and its inner end lies under the rims pale line at the round corner about the apex. (b) YES: on a cone wider than a quarter turn the line carried back ends at the other sides painted line. TAKEN AS BUILT: 94e07e6ac73d73bd17763cc027f66c7bfaac5d67 rides the round after in the place of f41f1925". The block of MARKS 175 below says "NOT YET RULED": it stands as mailed; this line is the newer.
+
+MY OWN ROW, named to the lead in one line at 4:12 PM MT (his word of 4:11 PM: "YOUR NEXT: the next of your own open rows by your pick; one line with what you take up"). ONE sha over 94e07e6ac73d73bd17763cc027f66c7bfaac5d67 (MARKS 175); main not merged. A MISTAKE OF MINE IN THAT MAIL, said plainly: I stamped it "4:14 PM MT (clock read)" and had NOT read the clock; the clock read after it said 4:12 PM.
+
+WHAT WAS SOUGHT: the fault of MARKS 175, an end of the bright edge's pale line standing free in the open, on the one swept cone MARKS 175 did not touch: the cone with the hole (the Horned Warden's W2 Crooked Axe). There the old clause held the inner end by the painter's own reckoning (the hole less the outset) and only while the edge turns.
+
+FOUND: NONE. NO CURE; NO LINE OF CODE CHANGED.
+- `tests/world/marks/sweep.test.ts`: 4 clauses (the two cones with a hole of the test, both ways): at every tick of a tell of 75, turning AND sliding, both ends of the pale line lie under the middle of a pale line of the painted outline, MEASURED by the distance outside the card (raster.ts, `outside`, which sees the pocket), the inner end at the hole, the far end at the rim; with a guard that the measure sees the pocket (the apex stands in the open). The head says the ruling.
+- `src/world/marks/sweep.ts`: WORDS ALONE: the head's paragraph says RULED with the lead's words in the place of PICK, and names the measure. NO LINE OF CODE MOVED (sweep.ts of 94e07e6a against this tree: the code is ONE AND THE SAME: of the 14 lines the diff moves, 0 do not begin with //, and the last of them is line 44, above the file's first line of code (its first import, line 132); out/work/marks/run/m176-code-same.log).
+
+NOT RED FIRST, said plainly: there is no cure, so there was no red. The 4 clauses were GREEN at their first run (out/work/marks/run/m176-first.log: Tests 179 passed (179); exit 0). THAT THEY BITE was shown by a fault PLANTED for one run (the inner end moved onto the band, off the hole's pale line, in one line of the painter): out/work/marks/run/m176-planted.log: Tests 4 failed | 175 skipped (179); exit 1 ("the inner end lies 0.0000 L outside the card, the pale line 0.3950 L"); the painter put back (the file's sha1 as before: ea437427) before the words were changed.
+
+MEASURED on the final tree, each run ALONE on this machine and niced:
+- the LIST (the same 235 files as in MARKS 171 to 175; out/work/marks/run/m176-list.log): Test Files 235 passed (235); Tests 3787 passed (3787); Duration 215.96s; exit 0.
+- tsc: tsc exit 0. build: exit 0 (out/work/marks/run/m176-build.log; dist thrown away). src/data differs from 038d371f in 0 files.
+
+LOOKED AT by me (stills of dev/sweep-still.mjs, LA2, W2, `--held --lord`, the computer and the upright phone, drawn in software; 18 stills in out/, in no sha): two strips about the apex (3, 10, 50, 90 hundredths, both windows) and one strip about the hole's rim on the computer at twice the size (3, 10, 25, 75, 90 hundredths): at 10, 25, 75 and 90 the edge's inner end meets the hole's pale line and no end stands free; at 3 the join is seen in the strip about the apex alone, at its own size (the line beside the side runs into the round corner at the hole); at 50 the rider's body covers the join in both windows: NOT SEEN there. That last strip goes with the mail as a look of mine: NO PROOF, in no sha, one state alone (nothing set beside another).
+SEEN AND NOT UNDERSTOOD (UNKNOWN, not sought further, not my folders): in these stills of LA2 the floor is one flat grey with dark grass shapes, and where the lord stands there is a purple spiked ring and a yellow bar, no body I can name. If that is not how LA2 and the Warden are meant to look on the dev page, it is a finding for whoever owns them; I say it once here and in the mail.
+NOT LOOKED AT: 1, 6 hundredths; the sideways phone and the iPad (not shot); the strike; the beam (F1: its stripe is a round-ended shape of its own, ruled on its own sheets; not sought here). NOT RUN: the whole npm test. NOT PLAYED: the stored rides.
+
+STILL OPEN OF MARKS 175, mine: why lone pixels differ along the edge far from the apex (STATED, not proved); the rows of 25, 50, 90 hundredths of that sheet not looked at by me at more than a third (the lead looked at the last row of the upright phone V5 at true size).
+
+NOT DONE (carried): Brandon's word on the iPad's size (32 stands) and on the name's value; the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a); waits on the lead's order of the pack cut).
+
+Free space at the writing: 3088 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
+## MARKS 175: THE SWEPT EDGE'S INNER END IS CARRIED BACK TO UNDER THE RIM'S PALE LINE; IT ENDED SQUARE IN THE OPEN INSIDE THE FAN. FOR THE LEAD'S LOOK, A PICK NOT YET RULED (the lead's word of 3:12 PM MT; 3:48 PM MT, Dec 8, 2026; 7,818 working minutes)
+
+THE LEAD'S ORDER (MP5, 3:12 PM MT, Dec 8): "MARKS 175, the sweep edges free square end in Vanes mark, on your pick of 2:08 PM (the inner end carried back to under the rims pale line at the round corner): GO ON as you wrote, a failing test first, ONE sha, ONE held sheet of before beside after proved to differ, for my look. It rides nowhere before that look, and my ruling on the pick itself comes with that look." ONE sha over f41f19255dc5aacca1997fff83f85c6734e8acc8 (MARKS 174); main not merged. IT RIDES NOWHERE BEFORE THE LEAD'S LOOK.
+
+THE FAULT (MEASURED by my look at stills of the painter of MARKS 174, the lord standing): on a swept cone with no hole (Castellan Vane's V1 Gate Sweep and V5 Banner Reversal) the bright edge, a pale line in its dark surround, ended SQUARE IN THE OPEN inside the fan, short of the rim: at the apex while the edge turned, and on the back line of the fan's middle while it slid beside a side. The lord's body does not hide it: on the computer he stands up and to the left of the apex.
+
+THE PICK (mine, mailed 2:08 PM MT; NOT RULED; no line of the plan says where the bright edge ends, and GAME-PLAN-settings.md l.137 has every pale line "inside the two edge lines"): the edge is the WHOLE CHORD of the painted fan along its line. Its inner end is carried back along the line to under the middle of the rim's pale line, as its far end lies:
+- at the ROUND CORNER about the apex (the case the lead's word names);
+- ONE CASE MORE THAN THE LEAD'S WORDS NAME, said here so that he rules on it knowing: on a fan WIDER THAN A QUARTER TURN to one side of the line (V1 is 115 degrees, V5 145), in the first and the last part of the turn and in the slide beside them, the line carried back leaves the fan not at the round corner but beside the OTHER side, and there it ends at that side's painted line, farther from the apex than the round corner (on the sheet: V5 at 3 and at 10 hundredths, V1 at 3). A fan so near a half turn that the line runs past that side's whole reach ends at the round corner of that side's far end (no card of the game is so wide: STATED, from the two cards' angles; held by two clauses on a fan of 176 degrees, the test's own).
+NOT TOUCHED: the line's place, its direction, its far end, the fill, the fade of the last tenth; a cone with a hole (its inner end lay under the hole's own pale line: the Horned Warden's W2); a beam (the Frost Regent's F1: another function).
+
+THE CURE, a line a thing:
+- `src/world/marks/sweep.ts`: a paragraph in the head (THE EDGE'S INNER END, with the pick and how to undo it); a new function `carried(r, under, off, to)`: how far behind the apex a line leaves the painted fan of a cone with no hole; its two calls in `sweepFront`: while the edge turns the inner end is `-carried(r, under, 0, the wider of the two angles to the sides)` (it was 0, the apex), while it slides `-carried(r, under, off, the whole angle)` (it was the back line of the fan's middle, or the round corner, the nearer). To undo: `carried` and its two calls.
+- `tests/world/marks/sweep.test.ts`: a paragraph in the head; a helper `carriedBack` that finds the inner end by halving on the distance outside the card (raster.ts, `outside`) and reads no figure of the painter; the old clause on the line's ends now asks the carried end; a block "a swept cone's edge: its inner end is carried back to under the rim's pale line (MARKS 175)": a guard against a green for nothing; both ends of the pale line on the middle of the rim's pale line at every tick of a tell of 75; the far end, the place and the direction as they were; the surround's box about the same middle and no corner of it outside the painted outline; the inner end behind the apex at every tick of the turn, at the round corner or beside a side and farther off; a fan of 176 degrees, both ways: both ends on the rim's pale line at every tick, the inner end at some ticks at the round corner of the other side's far end; a cone with a hole not touched.
+- `src/world/marks/dev/sweep-end-sheet.py` (NEW, a dev tool, in no build): lays the sheet, proves its pictures differ, refuses two folders that are not one scene, measures the whole stills. It types no figure of the game.
+- `assets-src/marks/proof/Dusk Knight - the swept edge's inner end before beside after, V1 and V5, the computer, the upright phone, HELD - 4794x3396.png` (NEW, 2,063,498 bytes): the sheet.
+
+RED FIRST (out/work/marks/run/m175-red.log, the test against the painter of MARKS 174): Tests 15 failed | 158 passed (173); exit 1.
+AFTER (out/work/marks/run/m175-after.log, the first run after the cure): Tests 173 passed (173); exit 0.
+TWO CLAUSES WRITTEN AFTER THE CURE, said plainly (the fan of 176 degrees: reading my own report I found that no cone of the test reached the third way of `carried`): green at their first run with the cure (out/work/marks/run/m175-after-wide.log: Tests 175 passed (175); exit 0); then shown RED against the painter of MARKS 174 put back for that one run (out/work/marks/run/m175-red-wide.log: Tests 2 failed | 173 skipped (175); exit 1; "the inner end lies 0.3355 L outside the card, the rim's pale line 0.3950 L"), and the cure put back (the file's sha1 the same before and after: ea437427).
+
+MEASURED on the final tree, each run ALONE on this machine and niced (nothing beside it):
+- the LIST (the same 235 files as in MARKS 171 to 174; out/work/marks/run/m175-list.log): Test Files 235 passed (235); Tests 3783 passed (3783); Duration 227.77s; exit 0.
+- tsc: tsc exit 0. build: exit 0 (out/work/marks/run/m175-build.log; dist thrown away). src/data differs from 038d371f in 0 files.
+
+THE SHEET (ONE, held; `Dusk Knight - the swept edge's inner end before beside after, V1 and V5, the computer, the upright phone, HELD - 4794x3396.png`; made by `src/world/marks/dev/sweep-end-sheet.py`; its output out/work/marks/run/m175-sheet.log): LA1, the picture held still, the lord standing; the computer and the upright phone; V1 and V5; a row each for 3, 10, 25, 50 and 90 hundredths of the tell; in each place BEFORE (the painter of MARKS 174, f41f1925) beside AFTER (this sha's painter). Each picture is cut from its still by one box about the fan's apex, 0.8 L each way, and set 3 times as large, each pixel a square. The stills: dev/sweep-still.mjs, `--held --lord`, drawn in software (SwiftShader), not on a phone.
+- PROVED before the sheet was written (differ.py, refuse_equal): 380 pairs of the sheet's 40 pictures differ, every two of one window; each BEFORE differs from the AFTER beside it in 194 to 867 pixels of its box (written under each pair).
+- ONE SCENE (the tool refuses else): the 8 stills of the bare floor of the two trees are one and the same pixel for pixel; the FACTS of 72 stills (the apex, the two sides' ends, the pixels in one L, the rider's place, the window's size) equal.
+- MEASURED, the whole still before against the whole still after, 64 stills with a mark (four windows: the computer, the upright phone, the sideways phone, the iPad; V1 and V5; 1, 3, 6, 10, 25, 50, 75 and 90 hundredths): the fewest pixels that differ in one still 80; the farthest pixel that differs lies 0.380 L outside the card, and the painted outline ends 0.47 L outside it (the painter's outset, read by me in the code, typed in no tool): NOTHING NEW LIES OUTSIDE THE PAINTED OUTLINE. Farther than 0.8 L from the apex 448 pixels differ in all, lone pixels, the largest clump 4 pixels.
+- THOSE LONE PIXELS, said plainly: they lie along the edge's own line out in the fan, on the border between the pale line and its dark surround, where the stair of the slanted line steps one pixel earlier or later. LOOKED AT by me in two stills at large (the computer V1 at 25 hundredths; the upright phone V5 at 10, the clump of 4). WHY (STATED, my reading, NOT PROVED): the line is one box drawn from a new beginning, and the drawing rounds its slanted sides anew. The test holds the line's place, direction and far end as they were. A player would not see a pixel of it: UNKNOWN on a real phone, not shot on one.
+
+WHAT A PLAYER SEES: the bright edge of Vane's two sweeps no longer begins with a square stub in the open beside the lord's feet; it runs from rim to rim of the painted fan, both ends under the rim's pale line. While it turns it springs from the round corner about the apex; in the first and the last part of a wide sweep it springs from the fan's other side a little way off the corner.
+
+LOOKED AT by me: the sheet whole at a third of its size, and its upper part (the rows of 3 and 10 hundredths, both windows, both cards) at two thirds: in every BEFORE the square end stands free in the fan; in every AFTER the line reaches the rim's pale line and no end stands free; the lord's boots stand in the computer's pictures; on the upright phone his feet stand about 1 L above the apex, outside the box, and the rider is in it. The two crops of the lone pixels. One strip of the Ashen Monarch's A6 on a dev lay (below).
+NOT LOOKED AT: the rows of 25, 50 and 90 hundredths at more than a third of their size; the stills of the sideways phone and of the iPad (measured, not looked at); any still at 1, 6 or 75 hundredths; the strike; a film; a real phone or a real GPU.
+THE ASHEN MONARCH'S A6 (Hung Chain): by the head of dev/sweep-still.mjs the game draws its cone today with no sweep's word (STATED, not measured now), so nothing of it changes in the game. On the dev lay that hands it the word (LA6, the computer, shot AFTER only, in no proof) the edge reaches the rim at the round corner under the lord's dark; no BEFORE of it shot.
+NOT RUN: the whole npm test. NOT PLAYED: the stored rides. The stills are in out/ and in no sha.
+
+NOT DONE (carried): the lead's ruling on this pick (with his look); Brandon's word on the iPad's size (32 stands) and on the name's value; the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a); waits on the lead's order of the pack cut).
+
+Free space at the writing: 3096 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
+## MARKS 174: THE IPAD SHEET'S TOOL NAMES ITS SHEET BY THE SIZES IT READ; THE NAME TYPED THEM. A SEARCH OF THE DEV FOLDER (3:08 PM MT, Dec 8, 2026; 7,778 working minutes)
+
+MY OWN ROW, named in the hand-in of MARKS 173 at 3:00 PM MT (the lead's standing word: "if I have given you no next row, name yours in one line and build it"). ONE sha over 4e9a0d2817613b26839e7dc68ce3cc424be218e5 (MARKS 173); main not merged. FOR THE ROUND AFTER, with MARKS 173.
+
+THE SEARCH (a throwaway script of mine, /tmp/m174/search.py, in no sha; its output out/work/marks/run/m174-search.log; every figure of it STATED, a probe's): of each number the marks' code reads by name from src/data (settingNumber or proseNumber in src/world/marks/*.ts, with `hud_status_chip_pt` and `status_icon_L`) whose name ends in a unit (L, pt, px, pct, s, deg), the figure followed by its unit in any line of the 199 tools of src/world/marks/dev (.py, .mjs, .ts). FOUND: 9 names, 48 lines: `boss_arena_band_L` (0.4 L): 7; `facing_blade_near_L` (0.52 L): 5; `front_surround_min_px` (2 px): 1; `reduce_motion_mark_step1_pct` (0 pct): 2; `reduce_motion_mark_step2_pct` (50 pct): 2; `reduce_motion_mark_step3_pct` (90 pct): 2; `spawn_ring_margin_L` (0.75 L): 2; `status_icon_L` (0.4 L): 7; `status_icon_plain_min_px` (24 px): 20.
+WHAT THEY ARE, read by me line for line:
+- QUOTES OF THE PLAN OR OF A RULING, each with its file and line, in the sheets of the chevrons, the gust and its settling, and in comments of lane-lay.ts, pack-places.ts and sweep-lay.ts: the plan's own words set on a sheet beside what was built. NOT CURED, my pick: a quote says what the plan said on the day of the sheet, and those sheets are taken; a quote made from today's data would say another thing than the plan said.
+- THE SAME FIGURE OF ANOTHER THING, most of them inside such quotes: the gust's front "0.4 L deep" (a card's depth, found under the names of the arena's band and of the status mark's own size, which have the same length); a lane "0.52 L wide" and a cone and a stripe of 0.75 L (cards' sizes, found under the names of the facing blade and of the spawn ring); "within 2 px" of the trail's reading (a tool's own measure); the 24 px of the offers for the row under a boss's bar (status-bar-*.py: a size of the OFFERS, the lead's word of Dec 7, 11:04 PM MT, "24 px first", not the plain size over a foe, which is of Dec 8). NOT CURED: no figure of the game by that name.
+- NONE of the live tools of the status marks over a foe (status-frames-sheet.py, status-ipad-sheet.py, status-size-sheet.py, status-ride-sheet.py, status-huddle-sheet.py, their .mjs) types a figure the search knows. THE SEARCH DOES NOT SEE a figure made of two (the chip's points times the window's pixels a point): that is the one fault below, found by reading.
+
+THE FAULT, mine, of MARKS 169: `src/world/marks/dev/status-ipad-sheet.py` typed the two sizes in the NAME of its sheet's file ("status mark on the iPad 32 beside 48 - throwaway union") while its title laid them in from what it read; its head quoted the order's two figures beside the words "types neither". A change of the chip's size or of the iPad's pixels a point would have left a sheet whose name says other sizes than its title. In no build: a tool's file name alone.
+
+THE CURE, a line a thing:
+- `src/world/marks/dev/status-ipad-sheet.py`: the name is laid from the same two sizes as the title ({lesser} beside {greater}); the head's quote of the order says "[the two sizes said below]" in the place of the two figures, and says the name is read too.
+- `tests/world/marks/status-item.test.ts`: a block "MARKS 174" of 3 clauses: the search finds two typed sizes side by side (the first the chip's size in a judged window's pixels, made from the data and the game's window rule, typed nowhere) and passes over sizes laid in from what was read; no tool of the status marks in the dev folder (status-*.py, .mjs, .ts) types two such sizes side by side in any line; the iPad sheet's tool lays its sheet once, with both sizes twice in that line (title and name).
+
+RED FIRST (out/work/marks/run/m174-red.log, the test against the tool of MARKS 173): Tests 2 failed | 33 passed (35); exit 1: two lines of the tool (the head's quote and the name), and the name laid in neither size.
+AFTER (out/work/marks/run/m174-after.log): Tests 35 passed (35); exit 0.
+
+MEASURED on the final tree, the run ALONE on this machine and niced (nothing beside it):
+- the LIST (the same files as in MARKS 171 to 173; out/work/marks/run/m174-list.log): Test Files 235 passed (235); Tests 3757 passed (3757); Duration 219.55s; exit 0.
+- tsc: tsc exit 0. build: exit 0 (out/work/marks/run/m174-build.log; dist thrown away). src/data differs from 038d371f in 0 files. src/world/marks/status-item.ts untouched (blob 0f9827cd2f9d996bbeacd11543d43c3210b03997).
+- THE TOOL WRITES THE SAME SHEET UNDER THE SAME NAME: the tool of MARKS 173 and the tool of this sha, each run on the kept stills of MARKS 169 into a throwaway folder (exit 0 each): one file each, the name `Dusk Knight - status mark on the iPad 32 beside 48 - throwaway union - 1132x2516.png`, the two files byte for byte one (1,285,724 bytes), the facts they wrote byte for byte one. NOT LOOKED AT by me: neither (they are one file, and its pictures are those of the sheet of MARKS 169). They are no proof and are in no sha. The proof of MARKS 169 in assets-src/marks/proof/ is not remade: it was made before MARKS 170 changed a word of the sheet's first line, and stands as mailed.
+
+NOTHING OF THE GAME CHANGED. No sheet made for a look, no picture, no proof. NOT RUN: the whole npm test. NOT PLAYED: the stored rides.
+
+NOT DONE (carried): Brandon's word on the iPad's size (32 stands) and on the name's value; the sweep edge's free square end (my pick mailed 2:08 PM MT: the inner end carried back to under the rim's pale line at the round corner; nothing built before the lead's word); the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a); waits on the lead's order of the pack cut).
+
+Free space at the writing: 4245 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
+## MARKS 173: THE FRAMES' SHEET TOOL READS THE MARK'S OWN SIZE FROM THE DATA; ITS WORDS TYPED IT (1:42 PM MT, Dec 8, 2026; 7,692 working minutes)
+
+MY OWN ROW, named in the hand-in of MARKS 172 (the lead's standing word: "if I have given you no next row, name yours in one line and build it"). ONE sha over ec2545eecca35013b32ea8216a7cc18a69702d6d (MARKS 172); main not merged. FOR THE ROUND AFTER by my pick: ec2545ee is my sha of the round whose cut line is 3:00 PM MT, so that the round list does not move again for a tool's word.
+
+THE FAULT, mine, of MARKS 167: `src/world/marks/dev/status-frames-sheet.py` typed the mark's own size in a sheet's line ("the plan's 0.40 L with its floor"), the last figure of the game typed in that tool's words; the game reads it by its name (src/world/marks/status.ts: proseNumber('status_icon_L')). A change of the plan's size would have left the sheet saying the old one. In no build: a tool's words alone.
+
+THE CURE, a line a thing:
+- `src/world/marks/dev/status-frames-sheet.py`: prose(name) reads a number of the plan's prose from src/data/views.json by its name; the line says it so. As it says now, read from the tool: "the plan's 0.40 L with its floor": the same words as before, from the data.
+- `tests/world/marks/status-item.test.ts`: a block "MARKS 173" of 3 clauses: the search finds the size said in L with a nought more or none and passes over another length (the figure made from the data, typed nowhere); no tool of the status marks in the dev folder (status-*.py, .mjs, .ts) types the mark's own size in L in any line; the frames' tool asks its reader for the name and reads views.json. The other tools of the dev folder are not searched: the gust's sheets say a card's depth of the same length, another thing.
+
+RED FIRST (out/work/marks/run/m173-red.log, the test against the tool of MARKS 172): Tests 2 failed | 30 passed (32); exit 1: the one line of the tool, and the tool asked the data for nothing of that name.
+AFTER (out/work/marks/run/m173-after.log): Tests 32 passed (32); exit 0.
+
+MEASURED on the final tree, the run ALONE on this machine and niced (nothing beside it):
+- the LIST (the same files as in MARKS 171 and 172; out/work/marks/run/m173-list.log): Test Files 235 passed (235); Tests 3754 passed (3754); Duration 209.60s; exit 0.
+- tsc: tsc exit 0. build: exit 0 (out/work/marks/run/m173-build.log; dist thrown away). src/data differs from 038d371f in 0 files. src/world/marks/status-item.ts untouched (blob 0f9827cd2f9d996bbeacd11543d43c3210b03997).
+- THE TOOL STILL RUNS: on the kept stills of MARKS 167 into a throwaway folder: exit 0, 5 sheets written and thrown away. NOT LOOKED AT by me: none of them (the line's words are the same as before, read from the tool above). They are no proof and are in no sha.
+
+NOTHING OF THE GAME CHANGED. No sheet made for a look, no picture, no proof. NOT RUN: the whole npm test. NOT PLAYED: the stored rides.
+
+NOT DONE (carried): Brandon's word on the iPad's size (32 stands) and on the name's value; the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a); waits on the lead's order of the pack cut).
+
+Free space at the writing: 4250 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
 ## MARKS 172: THE FRAMES' SHEET TOOL SAYS THE SIZE OVER A PLAIN FOE BY THE RULE THAT STANDS, ITS TWO SIZES READ FROM THE DATA; IT SAID "24 POINTS", THE RULE REFUSED (1:35 PM MT, Dec 8, 2026; 7,685 working minutes)
 
 MY OWN ROW, named in the hand-in of MARKS 171; the lead's word of Dec 8, 2026, 1:30 PM MT: "MARKS 172 (the sheet tools words say the rule of 169 with the size read from the data, a failing test first, ONE sha over 8edbf7f4, no sheet): YES". ONE sha over 8edbf7f4f00d1434213e34588c2063f58321042a (MARKS 171); main not merged.

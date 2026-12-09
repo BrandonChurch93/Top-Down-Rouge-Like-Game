@@ -37,6 +37,7 @@
 import { readFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
+import { STALL_WATCH, stallsHeld, stallsOf } from './stall-watch.mjs';
 import { LEDGER, MENUS, TALLY_SCRIPT, landCodes } from '../../src/app/doorways/picture-memory.mjs';
 import { heldTogether, ofLands, ownSizes } from '../doorways/held-together.mjs';
 import { liveScreens } from '../doorways/live-screens.mjs';
@@ -85,6 +86,8 @@ ensureBuilt();
 const site = await serveDist();
 const { browser, drawing } = await launch({});
 let bad = 0;
+/** The stalls of each window's rides, said before the last line (tests/app/stall-watch.mjs). */
+const stallLines = [];
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`pointer-ride: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
 console.log(`pointer-ride: drawing with ${drawing}`);
 
@@ -101,6 +104,7 @@ try {
     // The window as its device opens it: the points, the px a point and the touch of its family (tests/app/true-window.mjs).
     const device = trueWindow(name);
     const context = await browser.newContext(device.context);
+    await context.addInitScript(STALL_WATCH);
     await context.addInitScript(TALLY_SCRIPT);
     await context.addInitScript(BOTH_SCRIPT);
     const page = await context.newPage();
@@ -127,7 +131,7 @@ try {
       window.__pointerBoth.own = own;
       window.__pointerBoth.land = land;
       const frame = () => {
-        requestAnimationFrame(frame);
+        (window.__watchRaf ?? requestAnimationFrame)(frame);
         try {
           const g = window.game;
           if (g === undefined) return;
@@ -136,7 +140,7 @@ try {
           P.rows.push({ t: Math.round(performance.now()), laid: g.laid ? g.laid() : g.screen().id, menus: own.reduce((n, s) => n + (held[s] ?? 0), 0), land: land.reduce((n, s) => n + (held[s] ?? 0), 0), ride: state !== null, tick: state === null ? null : state.clock.tick });
         } catch (e) { P.faults.push(String(e?.message ?? e)); }
       };
-      requestAnimationFrame(frame);
+      (window.__watchRaf ?? requestAnimationFrame)(frame);
       return true;
     }, { own: menusOwn, land: landOwn }).catch((e) => String(e.message ?? e));
     if (up !== true) { say(false, `${name}: the page did not come up: ${up}`); await context.close(); continue; }
@@ -226,6 +230,7 @@ try {
         if (!home) { say(false, `${name}, ride ${ride}: the ride was not left for the Main menu: ${out ?? 'the Main menu never stood'}`); break; }
       }
     }
+    stallsHeld(say, stallLines, 'pointer-ride', name, await stallsOf(page).catch(() => null));
     const unseen = await page.evaluate(() => window.__pointerRide.faults.slice(0, 3)).catch(() => []);
     say(faults.length === 0 && unseen.length === 0, `${name}: page faults ${faults.length}${faults.length ? `: ${faults.slice(0, 2).join(' | ')}` : ''}; frames not counted ${unseen.length}${unseen.length ? `: ${unseen.join(' | ')}` : ''}`);
     await context.close();
@@ -234,5 +239,6 @@ try {
   await browser.close();
   await site.close();
 }
+for (const line of stallLines) console.log(line);
 console.log(`pointer-ride: ${bad === 0 ? 'PASS' : 'FAIL'}`);
 process.exit(bad === 0 ? 0 : 1);
