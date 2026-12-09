@@ -25,6 +25,7 @@ import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
 import { notchAsk, notchMarks } from './notch';
 import { divePair, diveRoom, rimCaps, rimStroke, type DiveRoom } from './dive';
 import { shockTicks, ticksRoom } from './shock';
+import { clampAsk, laneClamp, type ClampAsk } from './clamp';
 import { fissureAsk, laneFissure, type FissureAsk } from './fissure';
 import { beamFront, beamHolds, beamPad, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
 import { gust } from './gust';
@@ -304,8 +305,9 @@ function edgeLines(card: Card, sink: WorldSink, n: PaintNumbers, w: Widths, acce
  * disk's growing head, asked so (diveOf; dive.ts).
  * `ticks`: a ring's tell wears a Shockwave ring's ticks in place of its growing fill, asked so (ticksOf; shock.ts).
  * `fissure`: a lane's tell wears a Fissure's crack and its pale head in place of the band, asked so (fissureOf; fissure.ts).
+ * `clamp`: a lane's tell wears a Clamp box's two closing seams in place of the band, asked so (clampOf; clamp.ts).
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0, dive: DiveAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0, dive: DiveAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null, clamp: ClampAsk | null = null): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   // A share that is no number is the tell's first frame (found by the track's test: it gave every mark a wash
@@ -319,7 +321,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   // hold the form, the head as every disk without the word wears it.
   const turning = dive && !live && card.kind === 'round' ? diveRoom(card, n.outsetL, w) : null;
   if (turning && card.kind === 'round') divePair(card, dive!.turn, turning, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), w.surround);
-  else front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, ticks, fissure);
+  else front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, ticks, fissure, clamp);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
@@ -886,6 +888,12 @@ function teethOf(it: WorldItem, card: Card): TeethAsk | null {
   return teethAsk(it.mark, (it.flags & REDUCE_MOTION_BIT) !== 0);
 }
 
+/** The Clamp's form an item's tell asks (clamp.ts): a lane that says the contract's word; null for every other item. */
+function clampOf(it: WorldItem, card: Card): ClampAsk | null {
+  if (it.form === 'live' || card.kind !== 'lane') return null;
+  return clampAsk(it.mark, (it.flags & REDUCE_MOTION_BIT) !== 0);
+}
+
 /** The Fissure's form an item's tell asks (fissure.ts): a lane that says the contract's word; null for every other item. */
 function fissureOf(it: WorldItem, card: Card): FissureAsk | null {
   if (it.form === 'live' || card.kind !== 'lane') return null;
@@ -926,7 +934,7 @@ function spentOf(it: WorldItem, sink: WorldSink): number {
   return spent > 0 ? (spent < 1 ? spent : 1) : 0;
 }
 
-function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null): void {
+function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null, clamp: ClampAsk | null = null): void {
   const core = layer(sink, n.palette.core, n.coreStrength);
   const dark = layer(sink, n.edge, 1);
   // The core's colour over the rest, for the part crossed of a swept cone's strike that keeps the tell's fill (sweep.ts; numbers.ts, SWEEP.liveOf, sweepLiveOver): made where it is asked alone, and where it adds to the rest.
@@ -947,6 +955,9 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     // A Fissure (fissure.ts): the footprint is fixed, its crack stands whole and the pale head alone tells
     // the time; where the lane cannot hold the head whole it wears way B's band.
     if (fissure && !live && laneFissure(card, p, layer(sink, n.palette.core, n.stripeStrength), dark, pale, n.outsetL, w.dark + w.pale, w.pale, w.surround, fissure)) return;
+    // A Clamp (clamp.ts): the footprint is fixed and its two seams close on the middle line; where the box
+    // can hold no seam it wears way B's band.
+    if (clamp && !live && laneClamp(card, p, dark, pale, n.outsetL, w.dark + w.pale, w.pale, w.surround, clamp)) return;
     laneFront(card, p, live, core, dark, pale, w, under);
     if (!live && n.glowMost > 0) laneGlow(card, p, sink, n, w, under);
     // The teeth (teeth.ts): over the fill and its head, under the two edge lines; where the lane can hold
@@ -1221,7 +1232,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const paint = (into: WorldSink): void => {
     if (spent) paintSpent(card, into);
     else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
-    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card));
+    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card));
   };
   const cuts = share.length > 0 ? [...all, ...share] : all;
   if (cuts.length === 0) {

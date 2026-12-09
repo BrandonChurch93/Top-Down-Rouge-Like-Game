@@ -1700,3 +1700,50 @@ export const FISSURE = {
   startL: 0.285,
   leastRunHeads: 1,
 } as const;
+
+// THE CLAMP BOX'S TWO CLOSING SEAMS (clamp.ts; row A4 of my count of lands 2 to 8, the keeper's O2238).
+// THE PLAN: game-plan/ENEMIES-behaviours.md l.54 ("FX8-2 ... inward closing seams for Clamp ... Clamp squeezes
+// toward its centreline in the card's fixed box (1.00 x 0.80 L for the Elite Shell Snap; a regular's 0.80 x
+// 0.62 L hit box is not painted, LR467 (1))"), l.319 ("Clamp box, 0.75 s, with two bright longitudinal seams
+// closing inward across the fixed rectangle"), l.330 ("Tell: 0.90 s Clamp box, full fixed footprint with two
+// longitudinal seams pinching toward the middle"); game-plan/GAME-PLAN-settings.md l.136 ("a Clamp's two
+// seams closing on the centreline ... What the fixture keeps at a set distance from the shape's edge keeps
+// that distance, in L, from the painted outline ... every line weight [is] not scaled"), l.137 ("Every pale
+// line is `Bright interior motion` at full strength, with the dark surround ... All of it lies inside the two
+// edge lines"), l.103 (Reduce Motion). The fixture: research/round6/tools/mark_paint.py l.313 to l.319 (FX8-2,
+// on a card of 0.80 x 0.62 L: "offset = .20 * (1 - .94 * t)", two pale lines "(-.29, offset * direction),
+// (.29, offset * direction)": along the card's length, 0.11 L inside each end, first 0.11 L inside each side).
+// UNTIL MARKS 198 a Clamp box wore way B's band, as any lane: a fill running along it, which says a thing
+// comes down its length, where the card's two halves shut across it.
+// PICK 83 (mine by Rule 24 (1), a look inside my files; the word is the contract's and its one maker writes
+//   it already: src/sim/enemies/splitter.ts l.300, the elite Splitter's Elite Shell Snap and a greater one's):
+//   `word`: the contract's `clamp` (src/sim/contract/types.ts, DANGER_MARK_KINDS). `inGame`: false puts every
+//     Clamp box back to the band.
+//   A SEAM: one pale stretch along the box's length, a pale line wide, in a dark stretch that holds it with
+//     the surround's breadth on every side (l.137); two of them, one to each side of the middle line. No
+//     part in the core's colour: the fixture has none.
+//   `sideL`: where a seam first stands: the fixture's 0.11 L inside the PAINTED side (l.136, a set distance),
+//     and no nearer it than where its surround touches the side's pale edge line (l.137: at the game's line
+//     weights that is the nearer bound, 0.136 L).
+//   THE RUN ENDS ON THE MIDDLE LINE AT RELEASE, the two pale stretches edge to edge: the game's one law of
+//     way A (the front arrives as the strike begins: the Bolt's track, the chevrons, the ticks, the
+//     Fissure's head), and l.136's own words, "closing on the centreline". The fixture's last stage stands
+//     0.012 L short of it, the two lines lying over one another; here they touch and read as one seam.
+//   `endsL`: each end keeps the fixture's 0.11 L from the painted END (and its surround clear of the end's
+//     pale edge line). THE LENGTH FOLLOWS THE OUTLINE: the painted outline is the card grown round (a true
+//     offset), so beside the round of a corner a seam is only as long as the corner leaves its surround
+//     inside the two edge lines: where it first stands about as long as the card, and longer as it closes,
+//     to the painted length less the two ends once it is inside the card's own breadth. One length for the
+//     whole run would be the shortest (the card's), and the seams would not span the box they shut.
+//   `leastLongL`: a box on which a seam is shorter than this where it first stands (a wall cut it) wears the
+//     band: never a tell without a front. The game's tick is as long (DIVE.headLongL): shorter is a dash.
+//   REDUCE MOTION (l.103): the seams stand at the data's three steps of the run (chevronStep), together at
+//     release.
+// To undo: `inGame` false; or this block, clamp.ts, and the lines of paint.ts that name the Clamp.
+export const CLAMP = {
+  word: 'clamp',
+  inGame: true,
+  sideL: 0.11,
+  endsL: 0.11,
+  leastLongL: 0.29,
+} as const;
