@@ -1,5 +1,17 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 4:24 PM MT, Dec 9: THE LIST, rev 221 under way (no hand-in: where it stands, and my picks in it)
+
+- SCOPE, MY PICK: thirty mails, of 3:19 PM to 4:15 PM MT, one of the lead's (k201) and twenty-nine of builders; closed at the Land 5 team's mail of 4:15 PM MT. Four came since (the scene's 4:16 PM, the marks' 4:17 PM, the contract's 4:18 PM, the kit's 4:20 PM): kept as files, for rev 222. Reason: a scope that keeps opening is never handed in.
+- THE HEADS OF ORIGIN were read anew at 4:15 PM MT by `git ls-remote`, no fetch (MEASURED: 37 heads moved or came since 3:14 PM MT, 11 of them new).
+- NUMBERS GIVEN to the land teams ahead of the rev, so that their rows of `tests/tools/skips.list.ts` can name them (MY PICK, as with Lands 4 and 7): Land 2: O2384, O2385, O2386, O2392 (and O2358, O2359, which stand); Land 6: O2358, O2359; Land 8: O2359, O2387 to O2391. The ids are laid in exactly that order in rev 221.
+- PICK, THE WAIT OF A LAND TEAM'S ROW: a cure its owner may write only once round B has landed (the lead's guard on a boss' land file) waits on the lead, a landing; a cure that waits on a seam or a head of another owner by name waits on that owner.
+- PICK, WHAT CLOSES: a row that waited on a landing closes on ancestry measured by me (O1389, O705); a sheet or a look that is no rule of the game closes on its owner's word with its sha under main by my measure (O1959, O1961, O2085); a thing of the game closes only on a named test of main read and run by me. O1439 is NOT closed: `tests/world/floors/raised.test.ts` ended red in my sparse tree for want of `assets-src/walls-la1`, a failed check and never a no.
+- PICK, THE TWO ROWS THAT BEAR A MARK OF THE FIRST TEN MINUTES (O2008, O1333): told in rev 221, closed or moved with the marks' count in rev 222. MEASURED by me on main 988badfc for O2008: `npx vitest run tests/ui/status-row-bar.test.ts`, 1 file, 22 passed, the test its owner names among them.
+- A NEW ROW OF MY OWN (the Land 5 team's ask of 4:15 PM MT): `parts/PARTS.json` marks the music line S005 `gone`. READ by me: the kind `music_line` is struck in `pipeline/parts.mjs` (the music is counted once, every music line a row of the cues), so all 24 lines of that kind are kept and marked gone by the register's second rule; S005 stands as a `sound_cue`, a stand-in. NOT DONE, mine: the cue's unit reads `game`, not the land.
+- A THING NOT EXPLAINED: the folder `/tmp/o/rep171` of my own scratch was gone at 4:19 PM MT (cause UNKNOWN; nothing inside `.git`, no tree). Made anew from `git show` of main 17fae168, and the store's own check of each file against git passed.
+- Free disk 1,314 MB at 4:15 PM MT (MEASURED). Whole `npm test`, build: NOT RUN.
+
 ## 4:05 PM MT, Dec 9: PARTS, a state by land for a line of the scene (row O2369, `level.enemy.flash`): a hand-in
 
 - THE ORDER: the look sample's keeper's mail to me of 2:16 PM MT ("If the register needs a state by land for the sample, that is your rule to write") and the lead's k199 of 3:05 PM MT ("the state by land for level.enemy.flash stays open under you"), by 6:00 PM MT today. STATED by their mails, kept as files.
