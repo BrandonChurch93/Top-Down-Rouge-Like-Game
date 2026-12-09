@@ -4,6 +4,59 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE GOLD CUE STANDS CLEAR OF THE HUD'S TRAY OF SLOTS ON THE COMPUTER (the lead's order of Dec 9, 7:00 AM MT, S1, row O2289; written Dec 9, 9:05 AM MT by my clock)
+
+The head of the code is a9b4cc56109a2f4496dffa700f84d41ccdea6e36: the red test 7b8205e9a609301d23b6e9869ceca6a329abc850
+and the cure, over bdd235cc78fcf08e247b8fd710c62b5a126f0693 (taken by the lead at 8:56 AM), with main
+988badfcc1f3260a6bc346f61221a67cef699955 under all.
+src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (the scene's model alone;
+MEASURED: the tests of the stored rides in the set below pass). No file of the rules, of the HUD or of the
+marks' painter touched.
+Three files: src/scenes/level/model.ts, src/scenes/level/measure.ts, tests/scenes/level/coming-tray.test.ts (new).
+
+THE TRAY IS A MEMBER OF hudOverGround ON THE COMPUTER (the lead's "NOT CHECKED BY ME"). MEASURED by the test's
+RED CONTROL and by scratch (`out/work/scene/rows/tray.mjs`, the demo state with the app's windowView at
+1920 by 1080): two parts, `weapons` x 20 to 482, rows 115 to 200, and `relics` x 20 to 482, rows 207 to 279;
+the strip's foot at 207.5. The part that hangs into the field is `relics`, 71.5 px under the strip's foot.
+On the upright phone the parts are members and none hangs under the strip.
+
+WHAT IT DOES. comingHold is still the one function. Its ask has three new members, all optional:
+`over` (the parts as rectangles on the ground of the picture, x and y the upper left corner),
+`angle` (his way, radians), `size2` (the top of his health mark, as on the item).
+Where the paint of the cue as held would lie over a part, the place is held again with that part's foot for
+the field's top: the same inset (the plan's 0.30 L, through edgeMarkerInsetsL, the number hudSafe takes) and
+the same hold across his way as under the strip. A cue that meets no part is not moved. Nothing moves sideways.
+The list hands hudOverGround's rectangles, laid in the view of the picture.
+PICK (the lead's YES of 8:56 AM, point 3): clear by the box of the cue's PAINT, measured off what the marks'
+painter's own coming() lays (measure.ts, paintedBoxOf, new); no number of his read. UNDO: a read of his own
+in its place, or `over` not handed.
+
+MEASURED.
+- RED (7b8205e9): coming-tray.test.ts, the computer's view as the app hands it, three zooms, a screen and
+  none, both elite forms. On dd44339d's model 4 cases, 2 fail: a cue from the left held high, and a cue down
+  from the top over a part's width, each on "a head over the part relics". The RED CONTROL and the case of a
+  cue that meets no part pass. `npx tsc --noEmit -p .` on the red commit: exit 0.
+- CURE (a9b4cc56): the 4 pass, and a fifth (the exported hold asked with the contract's rectangles gives the
+  place the list lists; asked with none, the place over the part).
+- `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets tests/app/guide-arrows-scene.test.ts`:
+  370 files, 4,436 passed, 3 skipped, 0 failed. `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+- By the scratch, at 1920 by 1080, the HUD on, the rows of the cue's paint (the same for both elite forms):
+  | zoom | cue | before | now |
+  | 1.00 | from the left, held high | 208 to 250 | 279 to 322 |
+  | 1.00 | down from the top over the tray | 231 to 285 | 303 to 357 |
+  | 0.78 | from the left, held high | 208 to 262 | 279 to 334 |
+  | 0.78 | down from the top over the tray | 238 to 307 | 310 to 379 |
+  The tray's foot is row 279.
+
+ONE THING TO KNOW. From the left the top of the cue's paint stands ON the tray's foot (row 279), as it stands
+on the strip's foot under the strip (the hold the lead took with (A)): its place is 0.94 L under the foot, the
+paint has no gap over it. Down from the top its place is the plan's 0.30 L under the foot, the paint 24 px
+clear at 1.00x. A gap of 0.30 L over the paint from the side would be a new rule for the strip and the tray
+alike: not built.
+
+NOT RUN: no ride, no still, no picture looked at; the whole suite (the set above only); no phone.
+
+
 ## THE CUE'S TIME RUNS FROM THE FIRST TICK HIS PLACE IS IN THE FIELD (the lead's YES of Dec 9, 7:56 AM MT, point (4), row O2303; written Dec 9, 8:40 AM MT by my clock)
 
 The head of the code is dd44339d698c4b3ffc7d8b1dbd55dbead51ac579: the red test 86eea3ff5b4b4fd2537fb591cf174d4f1d29a6b7
