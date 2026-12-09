@@ -53,6 +53,22 @@ export const FALCON_FRAME = `${FALCON_PART}/dive`;
 /** The Thunder Bell's crackle on the ground and its bolt from the sky (assets-src/fx-bell): the bolt's anchor is its foot. */
 export const FALCON_STRIKE = 'fx-bell/strike';
 export const FALCON_BOLT = 'fx-bell/bolt';
+/**
+ * REV 2 (the lead's ruling of Dec 9, 2026, 6:30 AM MT, 4: "the Eagles own picture and lightning: YES, your two
+ * takes (a diving eagle, a violet lightning) ... on the computer the bird keeps through its flight the pale blue
+ * edge it wears at the strike on the phone leaf, so that it is told from a hound"). THE EAGLES' PART
+ * (assets-src/fx-eagle, cut for the same radius as the falcon's): the eagle in its dive, its edge, and the
+ * falcon's edge; THE EAGLES' LIGHTNING (assets-src/fx-eaglebolt, cut for the lightning's own radius): its bolt,
+ * whose anchor is its foot, and its strike.
+ */
+export const EAGLE_PART = 'fx-eagle';
+export const EAGLE_FRAME = `${EAGLE_PART}/dive`;
+export const EAGLE_RIM = `${EAGLE_PART}/rim`;
+export const FALCON_RIM = `${EAGLE_PART}/falcon-rim`;
+export const EAGLE_BOLT_PART = 'fx-eaglebolt';
+export const EAGLE_BOLT_SETTING = 'w_falcons_bolt_radius_L_evolved';
+export const EAGLE_BOLT = `${EAGLE_BOLT_PART}/bolt`;
+export const EAGLE_STRIKE = `${EAGLE_BOLT_PART}/strike`;
 
 /**
  * The picture's own facts, MEASURED by the cut (assets-src/fx-falcon/pieces/index.json; held to it by
@@ -61,6 +77,12 @@ export const FALCON_BOLT = 'fx-bell/bolt';
  * Colours of the picture, not numbers of the game; never the danger colour (BALANCE-weapons.md l.1212).
  */
 export const FALCON_CUT = { ownRad: 0.702957, violet: 0x6e53b2, pale: 0xf2f6fa } as const;
+/**
+ * The Eagles' pictures' own facts, MEASURED by their cuts (assets-src/fx-eagle/pieces/index.json, `ownRad` and
+ * the edge's colour; assets-src/fx-eaglebolt/pieces/index.json, the lightning's own colour; held to both by the
+ * tests): the eagle's trace is laid in `light` and `pale`. Colours of the pictures; never the danger colour.
+ */
+export const EAGLE_CUT = { ownRad: 0.64471, light: 0x7a17ff, pale: 0xd697ff } as const;
 
 /** THE PICKS of the look, each the painter's and each one line (none is a number of the game: shares, counts and multiples of the strike's radius). */
 export const FALCONS = {
@@ -89,6 +111,13 @@ export const FALCONS = {
   awayR: 1.5,
   /** PICK: the Eagles' bolt from the sky stands at this share of the size the pack holds the Thunder Bell's at (a share of a dive's hit, l.780; never larger than its file). */
   boltScale: 0.75,
+  /** REV 2. PICK: the bird's pale edge is laid at this share of the bird's own strength. */
+  edge: 0.9,
+  /** REV 2. PICK: a wide faint halo under the trace's line: its width in strike radii, and its share of the line's strength. */
+  haloWide: 0.6,
+  haloAlpha: 0.35,
+  /** REV 2. PICK: the Eagles' own strike is this share of the size its part is cut at on its first tick and whole on its last (never larger than its file); the rest of its life is the Thunder Bell's (open.ts, BELL). */
+  flashFrom: 0.7,
 } as const;
 
 const WHITE = 0xffffff;
