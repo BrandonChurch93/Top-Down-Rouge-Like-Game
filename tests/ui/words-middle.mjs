@@ -23,6 +23,8 @@ const NAMED_PLATE = 'plate.';
 const LETTER = /[A-Za-z0-9]/;
 const HANGING = ['Q'];
 const HALF = 2;
+/** How far the page's walk and the kit's table may tell a face's end apart and be one: each is told in whole pixels of the window. */
+const ONE_PX = 1;
 const SMALL_TIMES = 3;
 const ONE_ROW_SHARE = 0.5;
 const PICTURE_SHARE = 0.6;
@@ -41,11 +43,24 @@ const least = (list) => list.reduce((a, b) => (Math.abs(b) < Math.abs(a) ? b : a
 const agreed = (list) => (Math.max(...list) < 0 || Math.min(...list) > 0 ? least(list) : 0);
 
 /**
- * THE FACE OF A FRAME AS THE KIT TELLS IT, up and down, in the window's pixels: its first and its last row (row O2349). NOT BUILT YET: it tells none.
+ * THE FACE OF A FRAME AS THE KIT TELLS IT, up and down, in the window's pixels: its first and its last row (row O2349), or null where the part is no
+ * frame laid by slices or the table holds no row of it. `frames`: the parts of src/ui/frame-faces.json (how many rows in from the picture's top and from
+ * its foot the face begins, in the picture's own pixels); `register`: the kit's register's parts. As the composer lays it (src/ui/kit-register.ts `lay`:
+ * a frame's band is drawn at the scale of its corners, no larger than its box holds; a state the part's row names a picture for is that picture, any
+ * other state the part's own; src/ui/strip-words.ts `frameRows`), held to it by tests/ui/words-middle.test.ts.
  */
 export function toldFace(piece, rect, register, frames) {
-  void piece; void rect; void register; void frames;
-  return null;
+  if (piece === undefined || piece === null || frames === undefined || frames === null) return null;
+  const own = register[piece.part];
+  const name = own !== undefined && piece.state !== undefined && own.states !== undefined && Object.hasOwn(own.states, piece.state) ? own.states[piece.state] : piece.part;
+  const reg = register[name]; const row = frames[name];
+  if (row === undefined || reg === undefined || reg.kind !== 'frame' || reg.slice === undefined || reg.slice_pt === undefined) return null;
+  let scale = ((piece.slice_pt ?? reg.slice_pt) * (piece.unit ?? piece.pt)) / reg.slice.top;
+  const acrossX = reg.slice.left + reg.slice.right; const acrossY = reg.slice.top + reg.slice.bottom;
+  if (acrossX > 0) scale = Math.min(scale, rect.width / acrossX);
+  if (acrossY > 0) scale = Math.min(scale, rect.height / acrossY);
+  if (!(scale > 0)) return null;
+  return { top: Math.round(rect.y + row.top * scale), foot: Math.round(rect.y + rect.height - row.foot * scale) - 1 };
 }
 
 /**
@@ -210,10 +225,17 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     // A row whose container holds another row that is set aside is not the whole of what the container carries.
     const partial = lines === 1 && (lost.get(j) ?? []).some((r) => Math.min(r.y + r.height, Y1) - Math.max(r.y, Y0) < ONE_ROW_SHARE * Math.min(r.height, Y1 - Y0));
     const small = kd !== 'plate' && lines === 1 && cr.height <= SMALL_TIMES * (Y1 - Y0);
+    // THE FACE OF A FRAME THE KIT TELLS (row O2349). The walk finds the face's end where the paint steps; a frame drawn in a state's look that darkens it (a row
+    // that cannot be used) steps less at the inner edge of its band than the walk asks, and the walk runs on into the band. MEASURED on the built page of
+    // ff0ea0e7, Dec 9, 2026 (upright phone, Settings, Text 125): on the darkened row the face was read 3 px in from the box, on every lit row 8, where the kit's
+    // picture tells 8 of both. A walk that ran more than a pixel past the face the kit's table tells is held to it; one that stopped at it or inside it stands.
+    const told = toldFace(c.piece, cr, register, frames);
     const airDown = (ws, y0, y1) => {
       const Ts = []; const Bs = [];
       for (const [k] of ws) {
-        let T = k.ink[1] - k.face[1]; let B = k.face[3] - (k.ink[3] - 1);
+        let [first, last] = [k.face[1], k.face[3]];
+        if (told !== null) { if (first < told.top - ONE_PX) first = told.top; if (last > told.foot + ONE_PX) last = told.foot; }
+        let T = k.ink[1] - first; let B = last - (k.ink[3] - 1);
         const Tc = k.ink[1] - cr.y; const Bc = cr.y + cr.height - k.ink[3];
         // A walk that stops inside the ink's own rows met a step of the ground itself (the fill of a bar): the container's edges stand for it.
         if ((T < 0 || B < 0) && Tc >= 0 && Bc >= 0) { T = Tc; B = Bc; }
@@ -264,7 +286,9 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       // ONE READING OF A WORD'S CAPITALS, ALONE OR IN ITS BLOCK: a word of one line begins where a capital of its size and weight begins over its line, in the rows of
       // its plate taken together as alone (`capOf`; a word the composer tells on several lines begins where its ink is read, there as here).
       const cap = Math.min(...ws.filter(([k]) => k.ink[1] - y0 <= OFF_PX).map(([k, t]) => capOf(k, t)));
-      const line = Math.max(...ws.filter(([k]) => y1 - k.ink[3] <= OFF_PX).map(([k]) => k.base));
+      // THE LINE is the lowest line the words stand on, whichever word's ink ends lowest (row O2349: beside a larger word, a smaller one with a tail under its
+      // line, a bracket or a comma, ended lowest, and its higher line was read as the row's: "a tail or a comma under the line is not counted").
+      const line = Math.max(...ws.map(([k]) => k.base));
       const shift = (cap + line) / HALF - (y0 + y1) / HALF;
       // THE LINES AND THEIR PICTURE AS ONE GROUP (the lead's ruling of Dec 9, 2026, 6:47 AM MT on QUESTION 1 of row O2142: "The lines and a picture that stands over
       // them, or beside one of them and taller, are ONE GROUP, and the group is what stands in the middle"; "a group is formed only where one binder lays the picture
