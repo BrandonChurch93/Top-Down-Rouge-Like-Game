@@ -15,7 +15,7 @@ import { LINE_HEIGHT, growOwnWords, needOf, over, panesOf, widestPiece, wordWidt
 import { sizeAt } from '../text-size';
 import { hasWords as hasKey, nameOf, words } from '../words';
 import { LAST_ROW_SHOWS } from './chest';
-import { layLines } from './g2/row-lines';
+import { layLines, topIn } from './g2/row-lines';
 import { ITEMS } from './store';
 
 export const screens = ['victory', 'defeat'] as const;
@@ -831,7 +831,7 @@ function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' |
   sumOutside(elements, file, shorter);
   // The two lines of a weapon revealed, together, in the middle of their row: after the words have their lines
   // (the sum beside the list narrows them) and before a window rests on whole things, which reads where they stand.
-  for (const row of revealedRows(elements)) layLines(row, kids(row), file);
+  for (const row of revealedRows(elements)) layLines(row, kids(row), file, 0, topIn(elements, row) ?? 0);
   const homes = [elements, ...[...each(elements)].map(kids)];
   for (const pane of [...each(elements)].filter((el) => isWindow(el) && el.box !== undefined)) {
     // THE DAMAGE'S OWN WINDOW the hint made shorter (the lead's yes of Dec 6, 2026, 2:41 PM MT: "by my rule of
@@ -861,7 +861,7 @@ function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' |
     // A window at rest has given the room under its things to them (restWhole: "a line of words grows by the room
     // under it"): the two lines of a row that stands whole in it are set in the row's middle again. A row the
     // window's foot cuts stays: the window rests on its lines.
-    for (const row of revealedRows(kids(pane))) if (row.box !== undefined && row.box[Y]! >= -HAIR && footOf(row) <= pane.box![H]! + HAIR) layLines(row, kids(row), file);
+    for (const row of revealedRows(kids(pane))) if (row.box !== undefined && row.box[Y]! >= -HAIR && footOf(row) <= pane.box![H]! + HAIR) layLines(row, kids(row), file, 0, topIn(elements, row) ?? 0);
     fadeAtFoot(home, pane, file);
   }
 }
