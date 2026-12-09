@@ -11,7 +11,8 @@
 // the things over it can give that much, they give it: a room between two things at most half of itself, in
 // whole halves of a unit; a row of the damage, whose frames stand foot on top, half a unit of its own frame,
 // the cut row too. The cut thing then stands whole and the window's foot is its foot. Elsewhere the things
-// grow as before.
+// grow as before. (The binder lets a row give only where its words and its picture stay whole in the lower
+// row; no carried file holds a near cut where one does not, and this test would name it as a fault.)
 // Held here, on the binder as the page calls it, in every carried file of Victory and of Defeat with as many
 // weapons as its rows, in every window that scrolls by the composer's own account (`scrolls`). THE WITNESS is
 // the carried file itself: its own lines in the window as the composer laid them, before any binder. Two kinds
