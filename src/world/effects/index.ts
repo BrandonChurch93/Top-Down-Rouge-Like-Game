@@ -43,11 +43,14 @@ import type { StrayFacts } from './strays';
 import type { KegFacts } from './kegs';
 import { shotPainter } from './shots';
 import { pyreRing } from './pyre';
-import { FALCON_PART_SETTING, stormFalcon } from './falcons';
+import { EAGLE_BOLT_SETTING, FALCON_PART_SETTING, stormFalcon } from './falcons';
 import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
 import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
 import { SHUFFLE_DUST_LOOK, shuffleDust } from './ogre';
+import { saintsRay } from './ray';
+import { MIRE_AREA_CAP_SETTING, MIRE_PART_SETTING, MIRE_SPREAD_SETTING, plagueMire } from './mire';
+import { MAW_PART_SETTING, SNARE_PART_SETTING, ironSnare } from './snares';
 import { STONE_BOUNCE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from './stones';
 import { unbrokenWave } from './unbroken';
 import { lightLeft, shapeLines } from './weapons';
@@ -300,8 +303,20 @@ export function shapeFacts(): ShapeFacts {
  * looked; until then the game draws that look as it did before the painter was written.
  * AND THE STORM FALCONS, since Dec 9, 2026 (the lead, 3:57 AM MT, of the looks of the weapons that had no line:
  * "Each new look goes on the list of looks that wait on my look and rides in no round before it").
+ * AND THE SAINT'S RAY, by the same order, since the same day (ray.ts).
+ * AND THE IRON SNARES, by the same order, since the same day (snares.ts).
+ * AND THE PLAGUE MIRE, since the same day (mire.ts; the lead, 9:11 AM MT: "plague_mire goes on the list of looks
+ * that wait, so the game draws as today").
  */
-export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova', 'storm_falcons'];
+export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova', 'storm_falcons', 'saints_ray', 'iron_snares', 'plague_mire'];
+/**
+ * The radius the Plague Mire's part is cut for, in L (assets-src/fx-mire/part.json, `size.setting` by
+ * `size.times`, written by its cut from the same three rows; held to this by tests/world/effects/mire.test.ts):
+ * the largest pool the rules can lay, the Fen's radius and its growth by the cap of Area.
+ */
+export function mirePartRadiusL(): number {
+  return (settingNumber(MIRE_PART_SETTING) + settingNumber(MIRE_SPREAD_SETTING)) * settingNumber(MIRE_AREA_CAP_SETTING);
+}
 export function weaponLines(book: FrameBook): ShapeLine[] {
   return shapeLines({
     greatsword: (s) => greatswordCut(book, s, arcsOfTheData(), swingPaintedForL()),
@@ -325,7 +340,18 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     glaive: () => rimeGlaive(book, settingNumber(GLAIVE_PART_SETTING), ticksOf(1), glaiveStepL()),
     falcon: (s) => stormFalcon(book, s, {
       partRadiusL: settingNumber(FALCON_PART_SETTING), hitTicks: ticksOf(settingNumber('w_falcons_hit_s')), bellRadiusL: settingNumber(BELL_PART_SETTING),
-      sky: bellBolt(book, s, settingNumber(BELL_PART_SETTING)), crown: stormSparks(book, s),
+      sky: bellBolt(book, s, settingNumber(BELL_PART_SETTING)), crown: stormSparks(book, s), boltRadiusL: settingNumber(EAGLE_BOLT_SETTING),
+    }),
+    ray: (s) => saintsRay(s),
+    snare: (s) => ironSnare(book, s, {
+      most: settingNumber('weapon_ground_alpha_max'), trapRadiusL: settingNumber(SNARE_PART_SETTING), mawRadiusL: settingNumber(MAW_PART_SETTING),
+      armTicks: ticksOf(proseNumber('w_snares_armed_after_s')), hitTicks: ticksOf(settingNumber('w_snares_hit_s')),
+      bites: settingNumber('w_snares_bites_evolved'), biteGapTicks: ticksOf(settingNumber('w_snares_bite_gap_s_evolved')),
+      pullTicks: ticksOf(proseNumber('w_snares_pull_s_evolved')), pullRadiusL: settingNumber('w_snares_pull_radius_L_evolved'),
+    }),
+    mire: (s) => plagueMire(book, s, {
+      most: settingNumber('weapon_ground_alpha_max'), partRadiusL: mirePartRadiusL(),
+      windupTicks: ticksOf(settingNumber('w_mire_windup_s')), tickTicks: ticksOf(settingNumber('w_mire_tick_s')),
     }),
   }, effects, shapeFacts());
 }
