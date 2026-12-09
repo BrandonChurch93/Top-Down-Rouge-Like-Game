@@ -79,6 +79,8 @@ export interface ShapePainters {
   snare(settings: SettingsOf): WorldPainter;
   /** The Plague Mire's pool and the Drowned Fen's surface, their welling and their bubbles (mire.ts): it reads what is left of its shape itself. */
   mire(settings: SettingsOf): WorldPainter;
+  /** The Comet Flail (comet.ts): the ball's circle is the comet's; every other circle of the look goes to `blast`, the Fireball's own painters. */
+  comet(settings: SettingsOf, blast: WorldPainter): WorldPainter;
 }
 
 /** One line of the register: a weapon's id of the data and the painter of its shapes, in every form. */
@@ -267,12 +269,14 @@ function curseOf(vine: WorldPainter, facts: ShapeFacts): WorldPainter {
  * AND THE SAINT'S RAY, the same line's "Saint's Ray", since Dec 9, 2026 (ray.ts): WHOLE, both forms, as the plan's
  * words name it with nothing in brackets.
  * AND THE PLAGUE MIRE, the same line's "Plague Mire", since Dec 9, 2026 (mire.ts): WHOLE, both forms.
- * OF THE PLAN'S LIST NOT HERE TODAY: five of the six fusions
- * (Stormward Snares, Frostfire Maelstrom, The Wild Hunt, Cathedral of Dawn, Comet Flail): this folder names no line
+ * AND THE COMET FLAIL, the second of the six fusions here, since Dec 9, 2026 (comet.ts): WHOLE, the comet and
+ * the fireball of each full circle.
+ * OF THE PLAN'S LIST NOT HERE TODAY: four of the six fusions
+ * (Stormward Snares, Frostfire Maelstrom, The Wild Hunt, Cathedral of Dawn): this folder names no line
  * of the register for their looks yet (shapeLines, below), and the list holds only looks it paints; each joins on
  * the day its painter is named.
  */
-export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones', 'saints_ray', 'plague_mire'];
+export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones', 'saints_ray', 'plague_mire', 'comet_flail'];
 
 /**
  * The form of the Storm Falcons whose painter says the word of a look held down inside a danger mark and near a
@@ -283,6 +287,9 @@ export const FALCON_HELD_FORM = 'evolved';
 
 /** The Unbroken Charge's id of the data (the fusion's look; one of the six fusions of game-plan/BALANCE-weapons.md l.1208, so it is listed above). */
 export const UNBROKEN_CHARGE = 'unbroken_charge';
+
+/** The Comet Flail's id of the data (the fusion's look; one of the six fusions of game-plan/BALANCE-weapons.md l.1208, so it is listed above). */
+export const COMET_FLAIL = 'comet_flail';
 
 /** The Unbroken Charge's two shapes, each to its painter: the thrust's capsule, the wave's circle; no other shape is drawn. */
 function chargeOf(thrust: WorldPainter, wave: WorldPainter): WorldPainter {
@@ -372,6 +379,10 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // wave, its front run out by the painter with the warm ring inside it (unbroken.ts); a wind-up lays nothing.
     // The shield has no shape of the rules yet (the two seams asked of the scene by the lead on that day).
     { look: UNBROKEN_CHARGE, painter: notTell(chargeOf(fading(settings, of.lance), of.unbrokenWave(settings))) },
+    // THE COMET FLAIL (the fusion of the Flail and the Fireball; game-plan/BALANCE-weapons.md l.1134; the lead's
+    // order of Dec 9, 2026, 3:57 AM MT): the ball's circle the comet on its chain with its tail (comet.ts); the
+    // circle of each fireball hurled THE FIREBALL'S OWN, laid as the look `fireball` lays it (fireballOf).
+    { look: COMET_FLAIL, painter: of.comet(settings, fireballOf(of.fireballBlast(settings), of.fireballFlight(settings), facts)) },
   ];
   return lines.map((l) => (DIM_IN_MARK.includes(l.look) ? { ...l, painter: listed(l.painter) } : l));
 }

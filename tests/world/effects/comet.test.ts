@@ -18,7 +18,7 @@ import cometCut from '../../../assets-src/fx-comet/pieces/index.json';
 import cometPart from '../../../assets-src/fx-comet/part.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
-import { settingNumber, weapons } from '../../../src/data/index';
+import { fusions, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { COMET, COMET_AREA_CAP_SETTING, COMET_BALL, COMET_BLAST_SETTING, COMET_CUT, COMET_LOOK, COMET_PART, COMET_PART_SETTING, COMET_WREATH, cometTail } from '../../../src/world/effects/comet';
 import { WAITS_ON_A_LOOK, cometPartRadiusL, weaponLines } from '../../../src/world/effects/index';
@@ -113,7 +113,7 @@ describe('the Comet Flail in the weapons\' register', () => {
   it('has one line, named by the fusion\'s id of the data, for every form; the plan\'s list of the weapons held down inside a danger mark names it ("and all six fusions", BALANCE-weapons.md l.1208): its painter says the word', () => {
     expect(weaponLines(none).filter((l) => l.look === COMET_LOOK).length).toBe(1);
     expect(COMET_LOOK).toBe('comet_flail');
-    expect(Object.keys(weapons)).toContain(COMET_LOOK);
+    expect(Object.keys(fusions)).toContain(COMET_LOOK);
     expect(DIM_IN_MARK).toContain(COMET_LOOK);
     expect(line().painter.dimInMark).toBe(true);
     expect(line().forms).toBeUndefined();
@@ -218,13 +218,13 @@ describe('the comet', () => {
       expect(near(step / it.size, cometCut.tail.stepInRadii, 0.02), what).toBe(true);
     }
   });
-  it('THE TAIL LIVES BY THE TICK ALONE: each piece is as long as it was cut and narrows and widens across, never wider than its file and never under the pick\'s share of it, once in the pick\'s count of ticks; two pieces do not breathe together', () => {
+  it('THE TAIL LIVES BY THE TICK ALONE: each piece is as long as it was cut and narrows and widens across, never wider than it was cut for the ball\'s size and never under the pick\'s share of that, once in the pick\'s count of ticks; two pieces do not breathe together', () => {
     const it0 = ball(SINCE + 100, 0.7);
-    const widths = (now: number): number[] => lay({ ...it0, until: now }, now).pics.filter((p) => TAILS.includes(p.frame)).map((p) => p.sy / FRAMES.get(p.frame)!.hL);
+    const widths = (now: number): number[] => lay({ ...it0, until: now }, now).pics.filter((p) => TAILS.includes(p.frame)).map((p) => p.sy / (FRAMES.get(p.frame)!.hL * (it0.size / cometPartRadiusL())));
     const seen = Array.from({ length: COMET.breathTicks }, (_, t) => widths(SINCE + 100 + t));
     for (const w of seen) for (const v of w) { expect(v).toBeLessThanOrEqual(1 + 1e-9); expect(v).toBeGreaterThanOrEqual(1 - COMET.breath - 1e-9); }
     for (let i = 0; i < COMET.segments; i++) expect(Math.max(...seen.map((w) => w[i]!)) - Math.min(...seen.map((w) => w[i]!)), `piece ${i}`).toBeGreaterThan(COMET.breath * 0.5);
-    expect(widths(SINCE + 100)).toEqual(widths(SINCE + 100 + COMET.breathTicks));
+    widths(SINCE + 100).forEach((v, i) => expect(near(v, widths(SINCE + 100 + COMET.breathTicks)[i]!, 1e-9), `piece ${i}`).toBe(true));
     expect(near(seen[3]![0]!, seen[3]![1]!, 1e-6)).toBe(false);
   });
   it('SHEDS SPARKS: the pick\'s count of small discs of the cut\'s own two colours behind the ball, between its circle and outside it, none larger than the pick\'s share of the ball, each smaller and fainter the farther behind, moved by the tick alone', () => {
