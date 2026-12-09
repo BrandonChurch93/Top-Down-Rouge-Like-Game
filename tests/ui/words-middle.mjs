@@ -301,7 +301,11 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
         const reg = ic && (ic.alpha ?? 1) > 0 ? register[ic.piece?.part] : undefined;
         if (reg?.size === undefined) continue;
         const wd = (ic.h * reg.size[0]) / reg.size[1];
-        own.push(k.icon ? { x: k.icon[0], y: y0, width: k.icon[1] - k.icon[0], height: y1 - y0 }
+        // The paint the page read reaches no further than the picture laid (O2132): a picture `wd` wide touches no more whole columns than `most`, counted from
+        // its end by the word; what the page read beyond them (the rim of the plate, where the picture stands against it) is not the picture's.
+        const most = Math.ceil(wd) + 1;
+        const paint = k.icon ? ((ic.side ?? 'left') === 'left' ? [Math.max(k.icon[0], k.icon[1] - most), k.icon[1]] : [k.icon[0], Math.min(k.icon[1], k.icon[0] + most)]) : null;
+        own.push(paint ? { x: paint[0], y: y0, width: paint[1] - paint[0], height: y1 - y0 }
           : (ic.side ?? 'left') === 'left' ? { x: k.ink[0] - ic.gap - wd, y: y0, width: wd, height: y1 - y0 } : { x: k.ink[2] + ic.gap, y: y0, width: wd, height: y1 - y0 });
       }
       const ends = e !== undefined && kd === 'plate' ? (e.flat_ends ?? (e.face ? [e.face[0], e.face[2]] : null)) : null;

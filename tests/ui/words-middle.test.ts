@@ -599,9 +599,21 @@ describe('the verdict of a word on its container, across', () => {
     expect(Math.abs(left[0]!.across)).toBeLessThanOrEqual(1);
     const made = lettersAt('ABC', from, TOP, LINE, [BOX.x, from + LETTERS + GAP]);
     const end = from + LETTERS + GAP;
-    const right = rowsOf([piece(PLATE, BOX), { item: { ...made.item, icon: { piece: { part: PICTURE }, h: ICON, gap: GAP, side: 'right', alpha: 1 } }, ink: { ...made.ink, icon: [end, end + ICON_WIDE + rim] } }]).rows;
+    const after = { item: { ...made.item, icon: { piece: { part: PICTURE }, h: ICON, gap: GAP, side: 'right', alpha: 1 } }, ink: { ...made.ink, icon: [end, end + ICON_WIDE + rim] } };
+    const right = rowsOf([piece(PLATE, BOX), after]).rows;
     expect(right.map((r) => [r.judgedAcross, r.offAcross, r.place])).toEqual([[true, false, 'pair']]);
     expect(Math.abs(right[0]!.across)).toBeLessThanOrEqual(1);
+  }, LIMIT_MS);
+
+  it('a thing drawn after the shade over the own picture of a word hides the two in part: the word is set aside, as where the thing meets its ink', () => {
+    const from = CENTRE - GROUP / 2;
+    const over = { x: from + 2, y: MIDDLE - 1, width: 4, height: 2 };
+    const { rows, aside } = rowsOf([piece(PLATE, BOX), withPicture('ABC', from), SHADE, piece(PICTURE, over)]);
+    expect(rows).toEqual([]);
+    expect(asideOf(aside)).toBe(1);
+    // The same thing clear of the picture and of the letters hides nothing of the two.
+    const clear = { ...over, x: from - GAP };
+    expect(rowsOf([piece(PLATE, BOX), withPicture('ABC', from), SHADE, piece(PICTURE, clear)]).rows.map((r) => [r.judgedAcross, r.offAcross, r.place])).toEqual([[true, false, 'pair']]);
   }, LIMIT_MS);
 
   it('a word beside a picture that is not its own is right in the middle of the room the picture leaves', () => {
