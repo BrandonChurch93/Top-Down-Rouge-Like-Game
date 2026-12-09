@@ -1573,14 +1573,14 @@ export function diveDescentTicks(): number {
 //     in the same round dark surround, pointing OUTWARD, the way the band will travel. Why: an arrowhead says
 //     the way in a still too (Reduce Motion stands it at three steps; a short line on a circle says no way),
 //     it is the glyph Brandon approved for this mark, and the game then has ONE tick.
-//   `stepDeg`: the fixture's 24 degrees between two ticks. On a ring with a gap or an arc: as many as the
-//     band's angle holds (never fewer than one), the row CENTRED in it (the fixture's stands 12 degrees from
-//     the one side and 14 from the other: 13 and 13 here), so none stands in the gap. On a whole ring: evenly
-//     round, one at 12 o'clock.
+//   `stepDeg`: the angle between two ticks of a circle (PICK 82 below: 15; the fixture's 24 until MARKS 197).
+//     On a ring with a gap or an arc: as many as the band's angle holds (never fewer than one), the row
+//     CENTRED in it, so none stands in the gap. On a whole ring: evenly round, one at 12 o'clock.
 //   THE RUN (as PICK 59 has a lane's chevrons; the fixture's is a sheet's three stages, "f = .10 + .80 * t"):
-//     the ticks' circle grows evenly with the tell from where they first stand whole (clear of the hole's two
-//     edge lines, of one another and of the band's two sides) to where each point's surround touches the
-//     CARD's own edge at release, the last ground the band hurts: "when it will start" (l.52), and all of it
+//     the ticks' circles grow as one, evenly with the tell: the last from where its ticks first stand whole
+//     (clear of the hole's two edge lines, of one another and of the band's two sides), the first to where
+//     each point's surround touches the CARD's own edge at release, the last ground the band hurts: "when it
+//     will start" (l.52), and all of it
 //     inside the two edge lines at every share (l.137). NOT to the painted rim, the outset beyond the card's
 //     edge: the Quake's band runs "out to the ring wall" (l.280), its painted rim lies under the wall's
 //     palisade, and a tick run to it was hidden before the tell ended (MEASURED on the sheet's first stills,
@@ -1590,10 +1590,35 @@ export function diveDescentTicks(): number {
 //     end at release.
 //   NOT BUILT: a tick that runs INWARD (the lords' five cards of this class, game-plan/ENEMIES-lords.md l.228,
 //     l.261, l.439, l.450, l.495), and a second word for it.
-// To undo: this block, shock.ts, and the lines of paint.ts that name `ticks`.
+// PICK 82 (MARKS 197, Dec 9, 2026; mine by Rule 24 (1), a look inside my files; the lead's look of mp31 (2),
+//   2:55 PM MT: "at the computers size the twelve arrowheads read small and few against the whole band
+//   between tell 25 and 75 ... a cure is yours to try before the word is written on the Quake"; my own eye
+//   at true size agreed: twelve heads of 31 px on a band 533 px deep and 290 degrees round). THE CURE IS
+//   MORE OF THEM, NOT LARGER ONES: the tick's size is the lead's ruling for the game's one tick and stays.
+//   `stepDeg` 15, and no longer the fixture's 24: nineteen on a circle of the Quake where there were twelve.
+//     THIS LEAVES THE FIXTURE'S NUMBER (mark_paint.py l.303), said plainly; the fixture's own ticks are short
+//     lines on a sheet's still, not this glyph at this size.
+//   `rows` 3, `rowGapL` 0.45: IN THREES, one behind another on the same way from the middle, as the lane's
+//     chevrons were ruled a train in threes (CHEVRON.groupOf, Dec 5, 2026): three in a file read as a way
+//     and as a thing that moves, where one reads as a dot. The gap leaves a head and both surrounds clear
+//     of the next (0.45 - 0.29 > 2 x 0.031) and keeps the three one figure. On the Quake: 57 heads.
+//   AS ONE, WHOLE FROM THE FIRST STEP: the three circles keep their gap for the whole tell; none comes in or
+//     goes out (a thing that appears in a tell reads as a second event). The last stands at the tell's first
+//     step where a single circle stood; the first comes to the card's edge at release, as before: "when it
+//     will start" (l.52) is still one moment, read off the first.
+//   A ring too short for three with a run of `leastRunHeads` for the first wears two, then one, then none.
+//   TRIED AND LEFT, each seen at tell 25, 50 and 100 %, wide window, land 1 (out/work/marks/a4/stills, a
+//     scratch copy of shock.ts with knobs): the second circle half a step aside (reads scattered, the way
+//     weaker); a train of circles back to the hole (clutter over the Ogre); one circle at 12 degrees (still
+//     few against the wall's length); 18 degrees in threes (thinner at the wall); two circles (a pair reads
+//     as a pair, not as a way).
+// To undo PICK 82 alone: `stepDeg` 24 and `rows` 1. To undo all: this block, shock.ts, and the lines of
+// paint.ts that name `ticks`.
 export const SHOCK_TICKS = {
   word: 'ticks',
-  stepDeg: 24,
+  stepDeg: 15,
+  rows: 3,
+  rowGapL: 0.45,
   headLongL: DIVE.headLongL,
   headAcrossL: DIVE.headAcrossL,
   leastRunHeads: 1,
