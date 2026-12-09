@@ -611,6 +611,31 @@ function statsIn(elements: readonly LayoutElement[], clearOf: (part: LayoutEleme
 }
 
 /**
+ * A FIGURE BESIDE ITS COIN STANDS IN THE MIDDLE OF THE ROOM THE COIN AND ITS RULE LEAVE (the lead's ruling (C) of
+ * the words rule, Dec 7, 2026: "a word that shares its plate with a picture stands in the middle of the room the
+ * picture leaves; that room is its container"; his yes of Dec 9, 2026, 12:38 AM MT: "the box of the riveted pill
+ * beside its coin as your next row").
+ * THE SHAPE: the files lay a pill of gold as a coin, a rule and ONE figure set in the middle of its box (the total
+ * of Victory and of Defeat, the gold of the Chest and of its lesson, the price of Buy Confirm). The painter sets
+ * such a figure by its ink in the middle of its box (`inkColumn`), and the files lay the box a few units after the
+ * rule and further from the pill's end: the figure stood 1.1 to 1.5 px left of the middle of its room in the four
+ * windows (MEASURED on the built page, Dec 8, 2026).
+ * THE ROOM: across, from the end of the last thing of the plate before the figure (its rule) to the plate's inner
+ * rim at its right end (`endsOf`: the rims as the part is laid on a box, in the units of that box; the composer
+ * tells the table's, src/ui/part-edges.json `flat_ends`, the columns the page's check reads). The figure's box is
+ * moved ACROSS ONLY, its middle to the room's middle, onto a length the composer's sums hold exactly (`LIST_GRID`:
+ * such a pill stands inside the list that scrolls where the results do not fit their window). No word is made
+ * wider or narrower; the coin, the rule and the pill are the file's.
+ * At any depth. LEFT AS LAID: a plate with more words than one or none (a stat's plate is `statWords`'), a word set
+ * from a side (a sentence after its mark), a plate with no icon or no filled rule before the figure, a thing after
+ * the figure on the plate, a plate whose rims are not told, a room that does not hold the box.
+ */
+export function coinFigures<F extends { elements: LayoutElement[] }>(file: F, _endsOf: (plate: LayoutElement, box: Rect) => { left: number; right: number } | null): F {
+  // NOT YET: the test stands first and fails (tests/ui/coin-figure.test.ts); the rule comes in the next commit.
+  return file;
+}
+
+/**
  * A WORD AND THE FIGURE AFTER IT ARE ONE GROUP IN THE MIDDLE OF THEIR PLATE (the lead's rule of a word in its
  * box, Dec 6, 2026, 1:50 AM MT, point 2: an icon and its word stand as one group; the sixth reader's row B22:
  * the buy button's word, its coins and the price 280 stood 11.5 px left of the face's middle on the computer).
