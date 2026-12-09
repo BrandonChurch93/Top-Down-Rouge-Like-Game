@@ -4,6 +4,117 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE GOLD CUE OF AN ELITE COMING ON STANDS ON THE PLAN'S BORDER (the lead's ruling of Dec 9, 4:55 AM MT, part (A); written Dec 9, 5:32 AM MT by my clock)
+
+The head of the code is 2cf75d126794d80dcada0a1a5aa8b0b8e5929668: the red test c02e98368c5 and the cure
+2cf75d12679, over my 02cf6fbc202e9c64c140dbe8648ba759e36562b7 (taken 5:07 AM), with main
+988badfcc1f3260a6bc346f61221a67cef699955 under all (main had not moved; no rebase, no force).
+src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (MEASURED: `git diff`
+from main on MANIFEST.json and judged/ is empty).
+
+THE RULE (the lead's words): "the second place is held inside the plan's rectangle at every edge AND inside
+what my rulings of 2:52 and 3:31 AM hold; at each edge the inner of the two." The plan:
+game-plan/BALANCE-feel.md l.405, the HUD-safe edge-marker boundary.
+
+WHAT IS BUILT (src/scenes/level/model.ts, the item `ring` with the look `coming`, its second place; one
+owner; no line of the marks' painter's is changed).
+- ALONG HIS WAY the second place lies on the plan's border: inside the left, the right and the foot edge by
+  the plan's inset of the sides, under the strip's foot by the plan's inset under the strip. Once his own
+  place is past the border, the second place is his own.
+- ACROSS HIS WAY nothing is loosened: his radius at the least from a side edge and from the foot, the
+  painter's `comingTopL` at the least under the top on a level way; where the plan's inset is the greater,
+  it holds.
+- ONE BORDER. The two insets are read where the other markers read them: `edgeMarkerInsetsL()` in
+  src/scenes/level/kinds.ts reads the data's `edge_marker_inset_sides_bottom_L` and
+  `edge_marker_inset_below_top_hud_L`, as `hudSafe` of src/ui/edge-marker.ts does. No figure is copied.
+  PICK: the two numbers are read and `hudSafe` is not called, since no file of the scene reads the HUD's
+  files (the HUD's read the scene's). The test holds the cue's place to `hudSafe`'s own rectangle. UNDO:
+  call `hudSafe` in model.ts.
+- My PICK of the rectangle (the comment over `top` in model.ts) is marked as ended for the second place.
+  `top` stays the strip's foot, which the border is counted from.
+
+THE FAILING TEST FIRST. c02e98368c5: tests/scenes/level/coming-border.test.ts (new: at each of the four
+edges, in the four windows, with and without a screen, with no strip and with a strip at two zooms, for
+each elite form: outside, the place lies on `hudSafe`'s border along his way; short of the border it is
+held there still, past it it is his own; the stand-in's points and the painter's heads stand whole inside
+the view and under the strip's edge), with tests/scenes/level/coming-corner.test.ts and
+tests/scenes/level/coming.test.ts brought to the ruling (the corners keep what they held, the hold being
+the inner of the two). MEASURED on the red sha: 8 of the 19 cases of the three files fail, 11 pass. On the
+cure all 19 pass.
+
+MEASURED ON 2cf75d12.
+- tests/scenes/level, tests/world/marks, tests/world/sheets, tests/app/guide-arrows-scene.test.ts: 366
+  files, 4,413 passed, 3 skipped, 0 failed. `tsc --noEmit`: 0. `npm run build`: 0.
+- NO TEST OF THE MARKS' PAINTER'S FAILS on this sha (tests/world/marks and tests/world/sheets ran whole).
+- THE BUILT PAGE (dist of this sha, the stored ride of LA1.1, seed 20261202, on the computer, no graphics
+  card; four stills, SEEN by me at true size): at the foot (step 31316), the right (step 35870), the top
+  (step 37810) and the left (step 40357) the cue stands clear inside the edge he comes through; at the
+  right and the left the outer head stands about 40 pixels inside the edge, at the top the upper head
+  stands about 10 pixels under the strip's foot. Page faults: 0. NOT MEASURED on the pixels by me: the
+  marks' painter measures on his second sheet.
+
+NOT RUN: the whole `npm test`; the other three windows on the built page; a device; a graphics card.
+NOT BUILT: the cure of (B) (it waits on the lead's ruling; it lies in tick() and comingWay, other lines of
+the same file); (2); R192.
+
+## THE CUE OF ONE OVER THE TOP WITH THE WAY FROM THE RIGHT: A TRACE, A READ AND A COUNT (the lead's order of Dec 9, 4:37 AM MT, part (B); mailed Dec 9, 5:08 AM MT by my clock; nothing built)
+
+MEASURED under node on 02cf6fbc (the rules played from the stored ride, the scene's model ticked beside
+them, no picture). Distances are in L, inside the view's own edge positive, beyond it negative.
+
+THE FOUR CUES.
+1. Computer, seed 20261202, id 660 (Ironclad Captain, named elite), step 37658: Enemy.onScreenTick -1.
+   Left 26.04, right -2.04, top -1.95, bottom 15.45; 4.55 over the strip's foot. Way right, set at that very
+   step. The lead's first reading: he stood farther beyond the right than over the top, by 0.09. Later the
+   way turned to top (last set at step 37815); the rules had him on screen at 37816 through the top; he
+   came into sight through the top with the cue naming top.
+2. Computer, seed 20261203, id 3391 (Boar Raider, elite), step 29387: onScreenTick 28301 (step 29307). Left
+   23.90, right 0.10, top -2.04, bottom 15.54; 4.63 over the strip's foot. Way right, last set at step
+   29306, when he stood 0.43 beyond the right and 0.13 under the view's top line. Neither reading wholly:
+   the way is kept, but from this stay and not an earlier one. The rules took him on screen at the upper
+   right corner behind the strip; he then went out over the top (the rules keep onScreenTick short of the
+   far recycle); he came into sight under the strip at step 29499, 2.65 inside the right edge, the cue
+   still naming right; let go at 29523.
+3. Tablet, seed 20261202, id 675 (Ironclad Captain), step 28997: onScreenTick 28275 (step 28875). Left
+   14.23, right 6.55, top -2.03, bottom 17.62; 5.24 over the strip's foot. Way right, last set at step 28874
+   (0.42 beyond the right, 0.03 under the top line). As cue 2. He came into sight through the top at step
+   30084, 15.96 inside the right edge, 1,209 ticks after the rules' tick, the cue naming right.
+4. Tablet, same ride, id 677 (Boar Raider, elite), step 29135: onScreenTick -1. Left 21.26, right -0.48, top
+   -0.45, bottom 16.04; 3.66 over the strip's foot. Way right, set at that step. The lead's first reading,
+   by 0.03. Later the way turned to top (last set 29852); on screen at 29853; into sight through the top,
+   the cue naming top.
+
+WHERE THE FAR RECYCLE PLAYS IN (the place MEASURED, the rule READ). Cues 1, 3 and 4 are re-entries. At the
+step onScreenTick fell back to -1 (37459; 28866; 29123) each stood 1.18 beyond the right edge and 0.00
+from the view's top line: src/sim/enemies/index.ts, eliteBack l.1545 (the top counted as blocked, so the
+right edge at the view's top line). Cue 2 is a first arrival, put 1.08 beyond the right and 0.01 over the
+top line: src/sim/director/index.ts, pastTop l.484. That stretch of the right edge lies beside the strip
+(2.59 high on the computer, 3.21 on the tablet), where nothing of him is seen.
+
+THE COUNT, four rides (computer LA1.1 seeds 20261202 and 20261203, computer LA1.5 seed 20261202, tablet
+LA1.1 seed 20261202): 35 cues (8, 6, 10, 11), 7 of them re-entries.
+- By the rules' tick: 35 of 35 stood beyond the edge named at their last tick outside (so by the build).
+- By what a player sees (the first tick some of his box is in the view under the strip): 34 came into
+  sight with the cue held; 31 through the edge named; 3 not, each named right and crossed the top: 3391
+  (cue 2), 675 (cue 3), and 677 on his first arrival (tablet, step 26804, 0.29 inside the right edge, 19
+  ticks after the rules' tick). The 35th never came into sight with his cue held: 675 again (a re-entry at
+  step 32482, named right), who went along over the top to 2.01 beyond the left edge (step 33225), the cue
+  listed and naming right, and was let go at step 33339.
+- Besides: 5 of the 34 came into sight through the top, though the rules count the top as blocked for an
+  elite's entry.
+
+MY PICK OF A CURE, NAMED AND NOT BUILT (src/scenes/level/model.ts, tick() and comingWay; no rule touched,
+no ride moves): the cue reads "outside" by the field the player sees, the view less the strip, which is the
+rectangle the cue's time is counted by already. While none of his box is in that field the way is set anew
+each tick from the four distances to its edges (the top is the strip's foot); once he is in it the way is
+kept and the time runs, as now. By the distances above all four cues would have named the top, and the
+35th the left. UNDO: the rules' tick alone.
+NOT MY PICK, for the lead's word only (the rules' files; stored rides would move): the place on an upright
+edge held under the strip's foot in eliteBack and pastTop. It is the root of where they start; alone it
+does not cure one who drifts over the top as the camera moves.
+
+NOT RUN: a built page for this trace; the other eleven stored rides of judged/.
+
 ## THE LIST OF STAND-INS ASKS THE BODIES OF THE LEVEL IN HAND (the lead's ruling of Dec 9, 3:57 AM MT, point (1), and his YES of 4:37 AM MT; written Dec 9, 4:58 AM MT by my clock)
 
 The head of the code is e8983df547ec57d3b5512c92bc007349396c8f95: the red test ac93fc8cec1 and the cure
