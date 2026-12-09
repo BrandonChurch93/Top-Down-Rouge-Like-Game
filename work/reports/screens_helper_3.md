@@ -2,6 +2,95 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 8, 2026, 8:24 PM MT: THE LINES OF A SEATED PLATE STAND IN ONE ROOM (the fourth piece of the rest of my table, keeper's row O2132; branch `agent/screens-3-seatline`, over WORDS Q3 rev 2 7faa1b4a with main 8c47a60e merged under it)
+
+THE FAULT (MEASURED on the built page of 7faa1b4a, iPad 2048x1536, Main Menu at Text 150; rows kept in scratch)
+- "LEVEL SELECT" on the gold plate stood 6.3 px LEFT of the middle of its room (ink 366 to 798 on a plate whose room is 260.0 to the rivet at 912.4), in six fixed moments and in the live early_locked: 7 of the 8 words off across at iPad 150. The pair as a block read 3.2 px left.
+- THE CAUSE: the seat's rule pushes a line whose own room lays its ink before the rule's gap. At iPad 150 the word (432 px) is clear of the gap by its own room; the line under it (574.9 px) is not. The painter moved the line into ITS OWN room (the line's box ends at 905) and the word after it, so the two stood in the middle of a room that is neither the plate's nor the lead's (12:16 AM: "the ink's middle of a pushed word, and of the line under it, on the middle of the room between rule plus gap and the end of the plate's face"; 1:54 AM (b): "THE RIVET ENDS THE ROOM AT EVERY TEXT SIZE").
+
+RED FIRST (tests only, 1bbde94a8)
+- tests/ui/seat-moments.test.ts, the walk over the carried files: a new clause 'A LINE THE RULE PUSHES UNDER A WORD IT DOES NOT ...'. MEASURED red on 7faa1b4a's src: 1 failed, 8 passed; 48 faults of 32 lines (iPad 28, computer 4), a line at most 5.17 px off its room's middle.
+- tests/ui/seat.test.ts, three made clauses ('THE LINES OF A PLATE STAND IN ONE ROOM ...', 'THE ROOM IS THE PLATE'S, NOT THE LINE'S OWN ...', 'and no further right than its own room ends ...'). MEASURED red: 3 failed, 60 passed.
+
+THE CURE (src/ui/paint.ts, lent; 70218ab0b)
+- `stackOn` reads the rivet (`clearTo`) in the rows of EVERY line of the plate and takes the least; `roomAfter` gives a pushed line the room from the rule's gap to that end where the line fits in it, else to the end of the face; a line that is not centred, and a line that does not fit, end where they ended (`end`), so no fitted or parted line moves: ruling (c) of 1:54 AM stands ("the lines under at Text 150 stay as they are").
+- MEASURED green: seat-moments + seat + seated-caps, 3 files, 73 passed. The walk: 32 lines pushed alone, at most 0.48 px off (words 0.37), moved at most 5.2 px; the 25 parted and the 25 fitted lines and the 75 pushed words unchanged.
+
+THE CHECK (tests/ui/words-middle.mjs, mine; RED 4645149e3, change 0cb016a7f). A CHANGE OF THE CHECK, by the lead's terms ("no tolerance of a clause is widened to pass, and the checks change is shown failing first on a case it judged wrongly before")
+- The check gave the seat's ONE place (the room from rule plus gap to the face's end or the rivet) only to a seated word its OWN room lays before the gap. A word that goes with a pushed line was judged by the room the socket leaves (234 to 942.6 on the iPad plate, middle 588.3) and not by the seat's (260.0 to 912.4, middle 586.2): a word laid rightly read 2.3 px left and off.
+- Now: a seated word on a plate with a centred line that has no picture and whose own room would lay its ink before the gap has the seat's one place too. That is STRICTER (one place where there were several); OFF_PX is not touched.
+- Made cases (tests/ui/words-middle.test.ts, four): the pair in the middle of the seat's room is right in place `seat` (before the change: judged OFF by 7.9 in place `room`: the case it judged wrongly); the pair left where the socket's room centres it is OFF by as much (before: called right); a rivet in the word's rows ends the room of the two; a word over a line that is clear of the gap keeps its places. MEASURED red on the old check: 3 failed, 60 passed. Green: 63 passed.
+
+THE PAGE (STATED: my own probe; seat's four screens and a few more, 12 measures: four windows by Text 100, 125, 150; before = 7faa1b4a, after = this head before main was merged)
+- 7:19 to 7:48 PM (the painter's cure alone, the check as it was) and 7:52 to 8:20 PM (with the check's change), each of 12 measures, nothing beside them.
+- Text 100: no word moves in any window. Upright and sideways phone: no word moves at any size (the sideways lines at 150 are parted or fitted: ruling (c)).
+- iPad at Text 150: 42 rows move; across off 8 to 1 (the seven "LEVEL SELECT" on the gold plate: -6.3 to 0, ink 366-798 to 370-802, place `seat`; the pair's block row -3.2 to 0). The one left is Buy Confirm "400" on pill.dark.riveted, -2.2: not this piece. No row newly off. Thirteen rows read further and none is off: the line under the gold word 0 to 0.8 (it stands in the seat's room and the check judges it by the face), "LEVEL SELECT" on the disabled plate 0 to -0.4 (the stricter one place).
+- iPad at 125: 10 rows move, off unchanged (down 2, across 1), one row 0 to -0.4. Wide at 150: 10 rows move, none off, one row 0 to -0.1. Wide at 125: nothing.
+- Down off is unchanged everywhere (12 at iPad 150: the rows of the paragraph NOT CURED below).
+- On the merged head 7d0920ca4 (main 8c47a60e under it), iPad, Main Menu early_locked at Text 150, MEASURED 8:24 PM: "LEVEL SELECT" across 0 in place `seat`, the line under 0.8, the pair 0; the pair 2.5 px HIGH as before. I looked at the crop: the two lines stand between the rule and the rivets.
+
+THE MERGE (the lead's notice of 7:14 PM: round T60 landed, main 8c47a60e)
+- Main fetched by its full sha and merged once into this work (7d0920ca4, never rebased); the one conflict was this file (both sides kept, mine on top). The head differs from main 8c47a60e in 11 files, all of this piece and of WORDS Q3 (7faa1b4a, taken for the first cut of the round after T60, which this head holds).
+- MEASURED on the merged head, 8:23 PM: tsc 0; seat-moments, seat, seated-caps, words-middle: 4 files, 136 passed. The whole run of tests/ui + tests/app comes after this entry is committed and stands in the hand-in mail.
+- Main 8c47a60e holds the reader b7b9d739 and KIT 117 8085e75c (read by the compare of GitHub, 0 behind): the wire of the reader at `stacksOf` (src/ui/status-row-bar.ts) is my next sha, red first.
+
+NOT CURED, AND WHY: THE DOWN ROWS OF THE SAME PLATES (2.3 to 2.5 px high; the foot of the worst-first list)
+- RED kept on a local branch only (`wip/seat-row`, c841c45b2, tests/ui/seated-caps.test.ts second clause): MEASURED red 7:01 PM on 7faa1b4a's src: 184 words off their row (computer 32, iPad 72, sideways phone 80).
+- A cure was built and measured (the unmarked word of a seated stack laid by `wordPlace(...).y` and not by the pixel rule): it cures 14 iPad rows (-2.5/-2.3 to -1.5/-1.3) and makes 10 sideways-phone rows NEWLY off (Text 100 gold pairs -2 to -2.5, seven; Text 150 second2 trio -1.7 to -2.2) and 22 wide rows 0.5 px further (none off). By THE RULE OF THE ROUND it does not ride.
+- Causes, both outside this piece: (1) the composer's stack clause (src/ui/strip-words.ts l.1642 to l.1740) lifts a whole point (3 px on a phone) for a tail under TOO_HIGH_ROWS; eight stacks are reckoned -2.12 by it (Main Menu six, Resume Panel two, button.gold, sideways phone at Text 100); (2) the check reads a block's top by its raw ink (words-middle.mjs `block ? k.cap : capOf(k, t)`), 0.5 to 1 px higher than a single word's bounded capitals.
+- QUESTION to the lead, with my pick: the rows stay until a composer clause (the upper word a point nearer where the lift leaves the block over 2 px) and the bound of a block's capitals are ruled; I do not ride the cure alone.
+
+THE HEAD OF THE CODEX (no cure; keeper told 5:40 PM)
+- The 18 off looks are fixed moments that no binder paints. Live, the head reads 0 px across at Text 100, 125 and 150 (MEASURED 5:39 PM), held by tests/ui/head-room.test.ts (fbce23989, in the lead's 8d3a343f).
+
+FOR THE ROUND AFTER (the lead's 4:00 PM hold): the comment of src/ui/status-row.ts l.32 to l.33 still says the strip grows. Not touched here.
+
+O2008C (07bff23c, taken 4:26 PM, in main 8c47a60e) has no entry of its own in this file: what it holds stood in its hand-in mail.
+
+THE SHEET OF THE ROW OF STATUS MARKS UNDER A BOSS'S BAR (the lead's order of 4:26 PM; written Dec 8, 2026, 5:37 PM MT)
+
+In no sha: the sheet went to the lead as an attachment at 5:19 PM MT and again, corrected, at 5:37 PM MT. No code of the game moved.
+Built page: the making 53802fe8 (its src is my status head 07bff23c blob for blob), built in my clone, served from a copy of dist.
+Tools (scratch, /tmp/b/sr, not in the repo): shots.mjs (a stored ride replayed through the page's doors, whole stage kept at named steps, a
+plan row may carry a hand), kinds2.mjs (each kind's fight called early, the knight steered up by a real input), kinds4.mjs (a top wall laid by
+hand, the ring opened by hand, steered up by a real input), kinds5.mjs (a real walled level: steered to the level's own wall, the fight called
+there), sheet.py (proves the stills of a group differ pair by pair before it writes).
+
+MEASURED on stills of the page (px from the window's top, Text 100):
+- THE ROW AS DRAWN, upright phone 1179x2556: plain bar, name of one line 521-569 (the strip the rule holds 574.5); dread, name of one line
+  581-629 (634.5); dread, name of two lines 639-687 (634.5); lord 614-662 (609.0); runner 605-653 (600.0); twins 617-665 (612.0).
+  So the row hangs 52.5 to 53 px under the strip under a dread name of two lines, a lord, a runner and the twins, and ends 5.5 px OVER the
+  strip's foot under a name of one line of the plain and the dread bar.
+- THE ROW AS DRAWN, computer 1920x1080: 209-225 (207.5), dread 256-272 (254.5), lord 269-285 (267.0), runner 262-278 (260.0), twins 267-283
+  (265.5): it hangs 17.5 to 18 px under the strip under every kind.
+- THE KNIGHT AT A TOP WALL, upright phone: the wall's inner face stands 144.7 px (1.5 L) under the strip's foot, his body's middle 34.7 px under
+  that, the top of his plume as painted 49 to 50 px under the strip's foot (the rule's reach of 1.4 L gives 44.4). On the real walled level
+  LA3.5 (Dread Bloodfen Mosquito Queen, two lines) the mark of burn is drawn over the top 7 rows of his plume; with a wall laid by hand under a
+  lord's, a runner's and the twins' bar over the top 3 rows. Under the plain bar (LA1.3) and a dread name of one line (LA1.5): 55 px clear.
+- THE KNIGHT AT A TOP WALL, computer, the real walled levels LA3.5, LA1.5, LA1.3 (a ring of 6 L, laid with its top on the wall): his plume ends
+  3 to 4 px under the strip's foot, level with the row, at x 905 to 915; the row's third mark ends at x 692. Steered left along the wall he comes
+  no further: the ring's wall holds him.
+- IN A LOCKED RING WITH NO WALL NEAR, steered up by a real input until he rises no more (kinds2.mjs; the strip there is the one the tool's
+  trial tells, the first bar's ahead, NOT each kind's own, so these are of the trial and no more): upright phone, the top of his reach at
+  1066.9 px in all five kinds, 432 px or more under every kind's strip; computer, at the foot of the strip told at the middle of a 6 L ring
+  (x 960), 102 px under it in a lord's ring, 114 px in a runner's.
+- THE MARKS ARE DRAWN OVER the foes, the boss's body, the knight and the damage figures (seen in every picture where they meet).
+
+STATED (my reading, no test holds it): a ring is laid inside the walls with its top on the wall when the knight stands at a top wall (ring
+middle y = wall + r in LA3.5, LA1.5 and LA1.3); the six fights with a name of two lines on the upright phone are LA3.5, LA3.9, LA4.8, LA4.9,
+LA8.7, LA8.9 (a probe over buildData().level(...).fights, deleted), of which only LA3.5 was ridden.
+UNKNOWN: whether a level holds a lord's, a runner's or the twins' fight at a top wall; a lord's and a runner's ring at a top wall on the computer.
+
+THROWN AWAY, AND WHY: (1) the runs with inputs cut after a step (they left the stored ride for a cause not found); (2) kinds3.mjs, the knight set
+by hand at the reckoned place tick after tick while the camera chased him: the page drew him some 50 px over the place the state held, under a
+lord's, a runner's and the twins' bar, so those three pictures were false and none was mailed; (3) kinds4's first run of the dread fights, where
+the bridge's own lower wall stayed and the camera stood in the middle of the bridge.
+WRONG IN MY MAIL OF 5:19 PM, corrected at 5:21 PM and 5:37 PM: "the phone draws the marks 60 px higher" (true of a name of one line under the plain
+and the dread bar only); "UNKNOWN whether a name takes two lines" (three do, tests/ui/bar-in-strip.test.ts prints them); the computer picture
+"the knight at a top wall" (a place the ring of a real fight does not give him).
+A TOOL'S MATTER, not the game's: a fight called early by the tool is not told to the camera; the strip stays that of the first bar ahead
+(574.5 px on the phone under a dread bar whose own is 634.5). Every picture of the corrected part says the strip was told by hand.
+
 ## Dec 8, 2026, 3:45 PM MT: THE WORDS OF A ROW OVER ITS SLIDER STAND IN THE MIDDLE OF THE ROOM THE SLIDER LEAVES (WORDS Q3 rev 2; branch `agent/screens-3-card`, over WORDS Q3 rev 1 ffd36b70c; the second sha of the first piece of the lead's yes of 2:32 PM)
 
 WHAT WAS OWED FROM THE ENTRY BELOW
