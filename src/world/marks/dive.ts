@@ -96,21 +96,29 @@ export function divePair(card: Extract<Card, { kind: 'round' }>, turn: number, r
     const way = a + Math.PI / 2;
     return { x: card.x + Math.cos(a) * room.at, y: card.y + Math.sin(a) * room.at, way, ux: Math.cos(way), uy: Math.sin(way) };
   });
-  if (surround > 0) {
-    for (const h of heads) {
-      // The arrowhead's corners: its tip, and the two ends of its base (across the way it points).
-      const corners: [number, number][] = [
-        [h.x + (h.ux * long) / 2, h.y + (h.uy * long) / 2],
-        [h.x - (h.ux * long) / 2 - (h.uy * across) / 2, h.y - (h.uy * long) / 2 + (h.ux * across) / 2],
-        [h.x - (h.ux * long) / 2 + (h.uy * across) / 2, h.y - (h.uy * long) / 2 - (h.ux * across) / 2],
-      ];
-      for (let i = 0; i < 3; i++) {
-        const [ax, ay] = corners[i]!;
-        const [bx, by] = corners[(i + 1) % 3]!;
-        dark('box', (ax + bx) / 2, (ay + by) / 2, Math.hypot(bx - ax, by - ay), surround * 2, Math.atan2(by - ay, bx - ax));
-        dark('disc', ax, ay, surround, surround, 0);
-      }
-    }
-  }
+  for (const h of heads) headSurround(dark, h.x, h.y, h.way, long, across, surround);
   for (const h of heads) pale('tri', h.x, h.y, long, across, h.way);
+}
+
+/**
+ * THE ROUND DARK SURROUND OF AN ARROWHEAD (the game's tick: the Dive's pair above, a Shockwave ring's ticks
+ * of shock.ts): every place within `surround` of the triangle whose middle is x, y, `long` from its base to
+ * its tip along `way` and `across` its base. Laid before the arrowhead, which lies over its middle.
+ */
+export function headSurround(dark: Lay, x: number, y: number, way: number, long: number, across: number, surround: number): void {
+  if (!(surround > 0)) return;
+  const ux = Math.cos(way);
+  const uy = Math.sin(way);
+  // The arrowhead's corners: its tip, and the two ends of its base (across the way it points).
+  const corners: [number, number][] = [
+    [x + (ux * long) / 2, y + (uy * long) / 2],
+    [x - (ux * long) / 2 - (uy * across) / 2, y - (uy * long) / 2 + (ux * across) / 2],
+    [x - (ux * long) / 2 + (uy * across) / 2, y - (uy * long) / 2 - (ux * across) / 2],
+  ];
+  for (let i = 0; i < 3; i++) {
+    const [ax, ay] = corners[i]!;
+    const [bx, by] = corners[(i + 1) % 3]!;
+    dark('box', (ax + bx) / 2, (ay + by) / 2, Math.hypot(bx - ax, by - ay), surround * 2, Math.atan2(by - ay, bx - ax));
+    dark('disc', ax, ay, surround, surround, 0);
+  }
 }
