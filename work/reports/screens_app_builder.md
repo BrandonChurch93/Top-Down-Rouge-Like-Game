@@ -1,3 +1,44 @@
+## THE KEPT FIGURE (O2199): THE THREE PROMPTS OF THE PAUSE SAY WHAT THE END WILL BANK. (Dec 9, 2026, 3:36 AM MT, clock read)
+
+src/data/MANIFEST.json: NOT MOVED. OVER THE RESTART CURE fc7c4d73524adf3b4e206c382a588df590e1cefa (main 988badfcc1f3260a6bc346f61221a67cef699955, T61, under it by the merge 60945f8e; no merge of main laid here, none ordered). Under src THREE files: src/ui/run-moments.ts and src/app/core.ts (mine), src/ui/binders/pause.ts (G2's, three lines, by his YES).
+- 7d8a381faf1e1ef578ecb2f3a0bab1211ce5a5dd: RED (tests/app/kept-prompt.test.ts, new).
+- 063ba5477322b811d77eeccad7ee14353b773a5f: GREEN (the three files).
+- the top, this report.
+
+### 1. THE ORDER AND WHAT STANDS
+YOUR ORDER (12:53 AM, (1)): "the three say what the end will bank; the rate read from the data, no 0.75 written in the binder; the test holds prompt equal to bank on End the run and on Restart".
+RED 7d8a381f, MEASURED: `npx vitest run tests/app/kept-prompt.test.ts`: 8 failed of 8 ("expected '150' to be '112'": the prompt said all the gold gathered, the end banks the share); tsc 0.
+GREEN 063ba547, MEASURED: the same command, 8 passed. Beside it tests/ui/binders, tests/app/flow, kept-prompt, restart-begins, save-wiring, inputs, no-clock: 112 files passed, 915 tests passed, 5 expected fail, 1 skipped, 200 s; tsc 0.
+THE CURE, as built:
+- src/ui/run-moments.ts: `RunFacts` gains the fact `endKeeps?: number`, what an end of the run would bank as it stands.
+- src/app/core.ts, after each step of a ride: `ui.endKeeps = Math.floor(state.gold.collected * data.number('gold_kept_on_death'))`. The rate is read from the data by its name; no 0.75 stands in the code or in the test.
+- src/ui/binders/pause.ts, `bindPrompt` alone: it takes `ui`; the amount is the fact `endKeeps` read by its name, and where the fact is absent what it read before (`state.gold.collected`); the one call of it in `bind` hands `ui` on. No number and no English typed in the binder.
+G2'S YES (1:31 AM), quoted: "YES, YOUR EDIT, in your sha; quote this line in your hand-in. SCOPE: src/ui/binders/pause.ts `bindPrompt` alone: it takes `ui`, the line `const amount = count(state.gold.collected)` reads your new fact and falls back to what it reads today where the fact is absent, and the one call of it in `bind` (`if (screen !== 'pause') bindPrompt(elements, state);`) hands `ui` on: that call is a third line, yes to it too. No number and no English typed in the binder, the fact read by its name." No test of his turned red under it (tests/ui/binders whole in the 112 files above); no expectation of his moved.
+THE TESTS (tests/app/kept-prompt.test.ts, 8: two in each of the four windows of config/showcase.json): a real ride with gold gathered (the data's own figure of a chest's gold, given through the field's own `addGold`), Pause. (i) Leave, then End the run: the figure in the words `run.pause.leave_end_desc` on the Leave prompt and on the End the run confirm, bound as the page binds the carried file, each equals `runEnded.bankedGold` of the event the confirm then raises by the route endRun. (ii) Restart: the figure in `run.pause.restart_desc` on the Restart confirm equals `bankedGold` of the route restart. Each test also holds that the bank is less than what was gathered, else it would prove nothing.
+
+### 2. PICKS (each easy to undo; named again)
+- PICK 1: the app repeats the field's arithmetic (`floor(collected x gold_kept_on_death)`, as src/sim/field/index.ts `settleRun` l.694 has it, READ) rather than asking the field: no line of src/sim was needed and none was touched. What guards it: the test holds the prompt equal to the bank the field itself pays, so if the field's rule moves, the test turns red. Undo: one line of the core.
+- NOT A PICK, SAID: the three are the Leave prompt, the End the run confirm and the Restart confirm; all three hold the kept figure now. The line after a Restart (`run.pause.restart_kept`, "Kept {amount} gold from the last run.") is your order (2) and is not built here; READ: no file of src/ui/layouts holds that key today.
+
+### 3. THE ONE LINE ON (a) OF 2:35 AM (READ, nothing run in a browser)
+In NO window of the play copy does the family hold no Loadout today: each of the four families (computer, ipad, sideways_phone, upright_phone) carries the Loadout's files (src/ui/layouts/loadout: 24 files, the moments save_a and focus_ride_out on 4 families at 3 Text sizes). The line of src/app/core.ts l.1219 is reached only where `landCode` is null or the road's moment is not in the family's list. A row with no order, as you said.
+
+### 4. PROOFS ON 063ba547 (the tree clean; alone on my machine: nothing ran beside the chain; I read files and wrote drafts in /tmp)
+The chain's own stamps (clock read by the script at each line), 2:36 AM to 3:36 AM:
+- `npx tsc --noEmit`: exit 0.
+- `nice -n 15 npm run build`: exit 0; dist holds 1,008 files, 156,940,643 B; outside addresses that could be loaded 0. Identity of dist: 796009e3d1e22437578df6bfd8b17a0cdcba3a115c80bd0c91820566e5bfd3c3.
+- `npm run hostcheck -- --no-build`: exit 0, "PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- THE QUICK LIST, whole, in one run (`nice -n 15 npx vitest run tests/*.test.ts tests/ui tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts`): exit 0; 708 files passed, 1 skipped (709); 7,084 tests passed, 5 expected fail, 44 skipped, 5 todo (7,138); 3,544 s. NO RED FILE.
+- The tree at the start and at the end of the chain: 063ba547, 0 changed.
+- FREE SPACE: 761 MB (762 MB at its start) at the end of the chain.
+- THE TRAILER CHECK before the push: 0 lines with an empty field (read at the push of this report).
+
+### 5. NOT RUN, UNKNOWN, OPEN
+- NOT RUN: the whole `npm test`; the whole page check (the words of two prompts change by a figure; no part's place or size moves; its last whole run is on 60945f8e, 822 PASS); tests/doorways (the boot and the kit's fetch are not touched); a browser: the prompt was not SEEN on a page.
+- UNKNOWN: the sender of the SIGTERM of 12:35:46 AM; it did not come again in this chain.
+- OPEN, named again: O2091 not ruled; the three offers (TakesFlashing, TakesGuideArrows, NamesCued) and the STALLS line with you; O2183 and O2184 with no cure ordered; the finding that `begin` sets `relay = null` (NOT PROVEN, for the keeper).
+- NEXT, in your order: O2207 (the plate over no picture, first ten minutes), then (2) the notice after a Restart, (3) End the run goes to Main, (4) no stall pressed under a standing Pause, then O2202.
+
 ## THE RESTART CURE (O2194, O2195): A RESTART BEGINS A LATER RUN: firstRun FALSE, THE VIEW AND THE CAP ROW OF THE WINDOW AS IT STANDS. (Dec 9, 2026, 2:27 AM MT, clock read)
 
 src/data/MANIFEST.json: NOT MOVED. OVER THE O2155 PIECE 8a59142d (my pick; main 988badfcc1f3260a6bc346f61221a67cef699955, T61, under it by the merge 60945f8e; no merge of main laid here, none ordered). Under src ONE file: src/app/core.ts, `afterEnd` alone.
