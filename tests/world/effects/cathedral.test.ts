@@ -86,8 +86,8 @@ const beam = (b: number, over: Partial<WorldItem> = {}, area = 1): WorldItem => 
     size: (WIDTH * area) / 2, look: CATHEDRAL_LOOK, form: 'base', t: 0, value: 0, shape: 'box', stateSince: FLASH, until: FLASH, state: 'live', ...over,
   } as WorldItem;
 };
-/** The same beam once the rules let it go, as a scene lists it on: on the tick after its flash, kept KEPT ticks. */
-const gone = (b: number, area = 1): WorldItem => beam(b, { endAt: FLASH + 1, keptUntil: FLASH + KEPT }, area);
+/** The same beam once the rules let it go, as a scene lists it on (src/contracts/world.ts: `endAt` the last tick it was in the rules' list, `keptUntil` the last tick the scene lists it): kept KEPT ticks after its flash. */
+const gone = (b: number, area = 1): WorldItem => beam(b, { endAt: FLASH, keptUntil: FLASH + KEPT }, area);
 /** The beam the next flash will be, in the phase `tell` (star: `tell<b>@<due>`). */
 const tell = (b: number): WorldItem => beam(b, { id: 20 + b, state: 'tell', stateSince: FLASH - WINDUP, until: FLASH - 1 });
 const line = (b: FrameBook = book) => {
@@ -171,8 +171,11 @@ describe('the Cathedral of Dawn\'s smoke', () => {
       expect(p.add).toBe(false);
       const whole = FRAMES.get(CATHEDRAL_SMOKE)!;
       expect([p.ax, p.ay]).toEqual([whole.ax, whole.ay]);
-      // the frame is as wide as its picture; the part's circle (cut.smoke.rimPx of the picture's half width) lies on the rules' radius
-      expect(near(((p.sx / 2) * cut.smoke.rimPx) / (cut.smoke.frame[0]! / 2), R * area, 1e-6), `${area}`).toBe(true);
+      // the pack lays the part's circle (part.json, size.px: the circle the curls end on) on the radius the part is sized for; the picture
+      // is laid at the item's radius over that radius, so that circle lies on the radius that hits; and no paint of the frame lies past it
+      expect(near(p.sx / whole.wL, (R * area) / cathedralPartRadiusL()), `${area}`).toBe(true);
+      expect(whole.wL / 2, `${area}`).toBeLessThanOrEqual(cathedralPartRadiusL() + 1e-9);
+      expect(whole.hL / 2, `${area}`).toBeLessThanOrEqual(cathedralPartRadiusL() + 1e-9);
       expect(near(p.sy / p.sx, whole.hL / whole.wL), `${area}`).toBe(true);
     }
   });
@@ -201,7 +204,7 @@ describe('the Cathedral of Dawn\'s smoke', () => {
     expect(rot(SINCE + 5)).toBe(rot(SINCE + 5));
   });
   it('let go by the rules (the fusion gone) it is nowhere: smoke is where the rules say and nowhere after', () => {
-    expect(lay(smoke(SINCE + 30, 1, { endAt: SINCE + 31, keptUntil: SINCE + 36 }), SINCE + 33)).toEqual({ pics: [], parts: [] });
+    expect(lay(smoke(SINCE + 30, 1, { endAt: SINCE + 30, keptUntil: SINCE + 36 }), SINCE + 33)).toEqual({ pics: [], parts: [] });
   });
 });
 
