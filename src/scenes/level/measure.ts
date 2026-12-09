@@ -317,6 +317,67 @@ export function boxOf(painter: WorldPainter, it: DrawItem): PictureBox | null {
   return pictures.any ? pictures.box : null;
 }
 
+/** The box of the paint a painter lays: L on the ground, y down the screen. */
+export interface PaintedBox { x0: number; y0: number; x1: number; y1: number }
+
+/** A sink that keeps no part and reads the box every part reaches where it is laid, a turned part as turned. */
+class Paint implements WorldSink {
+  any = false;
+  readonly box: PaintedBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  pointL = 0;
+
+  add(shape: WorldShape, x: number, y: number, sx: number, sy: number, rot: number): void {
+    this.turned(x, y, Math.abs(sx) * over(shape), Math.abs(sy) * over(shape), rot);
+  }
+
+  picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
+    // The frame about its anchor, before it is turned (Pictures, above), then about its own middle.
+    const shareX = ax ?? 0.5;
+    const shareY = ay ?? 0.5;
+    const mx = Math.abs(sx) * (0.5 - (sx < 0 ? 1 - shareX : shareX));
+    const my = Math.abs(sy) * (0.5 - (sy < 0 ? 1 - shareY : shareY));
+    const c = Math.cos(rot);
+    const s = Math.sin(rot);
+    this.turned(x + mx * c - my * s, y + mx * s + my * c, Math.abs(sx) / 2, Math.abs(sy) / 2, rot);
+  }
+
+  /** A part of the half sides `hx`, `hy` about its middle, turned by `rot`: the box that holds its corners. */
+  private turned(x: number, y: number, hx: number, hy: number, rot: number): void {
+    const c = Math.abs(Math.cos(rot));
+    const s = Math.abs(Math.sin(rot));
+    const rx = c * hx + s * hy;
+    const ry = s * hx + c * hy;
+    const b = this.box;
+    if (!this.any) {
+      this.any = true;
+      b.x0 = x - rx; b.y0 = y - ry; b.x1 = x + rx; b.y1 = y + ry;
+      return;
+    }
+    if (x - rx < b.x0) b.x0 = x - rx;
+    if (y - ry < b.y0) b.y0 = y - ry;
+    if (x + rx > b.x1) b.x1 = x + rx;
+    if (y + ry > b.y1) b.y1 = y + ry;
+  }
+}
+
+const paint = new Paint();
+
+/**
+ * The box that holds every part `painter` lays for the item where the item stands, shapes and pictures, in
+ * L on the ground, on a screen of which one point is `pointL` (0: none): a turned part by the box of its
+ * corners (a round shape by the box of its square, so the box is never smaller than what is seen). Null
+ * where it lays nothing. The box is written into `into`. Asked for the gold cue's stand clear of the HUD's
+ * parts over the field (model.ts, comingHold; the lead's order of Dec 9, 2026, 7:00 AM MT, row O2289).
+ */
+export function paintedBoxOf(painter: WorldPainter, it: DrawItem, pointL: number, into: PaintedBox): PaintedBox | null {
+  paint.any = false;
+  paint.pointL = pointL;
+  painter(asWorldItem(it), paint);
+  if (!paint.any) return null;
+  into.x0 = paint.box.x0; into.y0 = paint.box.y0; into.x1 = paint.box.x1; into.y1 = paint.box.y1;
+  return into;
+}
+
 /** The box of a picture in the ground turned by `rot` about a place (give-way.ts, GiveWay), and how many pictures the painter laid. */
 export interface TurnedBox extends PictureBox { rot: number; pictures: number }
 
