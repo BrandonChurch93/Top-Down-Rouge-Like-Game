@@ -16,7 +16,7 @@ The `standins` view lays the flag colour (`STAND_IN_FLAG_COLOUR` of `standin-sty
 | `level.hazard` | a hit shape of an enemy or a boss by its shape (circle, capsule, sector, ring) in two readings: the tell (a faint whole shape and a fill that grows as the tell runs) and the strike (the whole shape, bright), coloured by damage class | FALLBACK: ended by the ground marks and strikes of src/world/marks in every level, which ask no pack and are named before any pack: in the game this line is laid nowhere; it is drawn only where no painter of the world is named (a test, a bare page) |
 | `level.warning` | the warning of an event on the ground (a hazard that deals nothing): a pale lane with two edge lines and chevrons the way it runs (the stampede), a pale ring with its gap left open (the ring), a pale landing ring (the ambush, and each entry mark of a boss's call on the ring wall); the tell of a thing that will stand solid (a hazard whose effect is solid): the edge of its shape in separate pale pieces, no fill and no closed line; never in a hurt's colour | FALLBACK: ended by the warning marks of the events of src/world/marks in every level, which ask no pack and are named before any pack: in the game this line is laid nowhere; it is drawn only where no painter of the world is named (a test, a bare page) |
 | `level.arena` | the arena ring of a boss fight: in the warning the band alone at a third of its strength and no wall; locked, the band whole and the wall's line, which grows strong as the wall rises; the boss dead, the band alone, fading | FALLBACK: ended by the arena ring of src/world/marks in every fight, which ask no pack and are named before any pack: in the game this line is laid nowhere; it is drawn only where no painter of the world is named (a test, a bare page) |
-| `level.shot` | a shot of an enemy or a boss in flight: a bright head and a tail back to where it was | the painted shots; the painted part of src/world/ (the quality team) swaps in at this kind's row of src/scenes/level/table.ts |
+| `level.shot` | a shot of an enemy or a boss in flight: a bright head and a tail back to where it was | FALLBACK: ended by the painted shots of src/world/effects, which names a painter for every shot of every look, laid in every level wherever the shared pack stands; this line is drawn only where that pack does not stand |
 | `level.gem` | experience gems: a diamond by tier (cyan small, violet middle, emerald large) on a dark edge | the painted gems (PA3); the painted part of src/world/ (the quality team) swaps in at this kind's row of src/scenes/level/table.ts |
 | `level.coin` | loose gold: a coin, a pouch or a purse by the amount it holds | the painted coin and pouch (PA4); the painted part of src/world/ (the quality team) swaps in at this kind's row of src/scenes/level/table.ts |
 | `level.pickup` | pickups: the Roast Haunch, the Rallying Horn, the Powder Keg and the Stillwater Phial, each a few shapes in a pale ring of separated dashes | the painted pickups (PA4); the painted part of src/world/ (the quality team) swaps in at this kind's row of src/scenes/level/table.ts |
@@ -50,6 +50,7 @@ The word says who lays the part, not that its look is finished.
 - `level.hazard`
 - `level.warning`
 - `level.arena`
+- `level.shot`
 - `level.weapon.spark`
 - `level.guard.spark`
 - `level.burst`

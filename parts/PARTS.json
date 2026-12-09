@@ -200,7 +200,8 @@
       "parts": 268,
       "by_state": {
         "built": 44,
-        "stand-in": 224
+        "stand-in": 223,
+        "fallback": 1
       }
     },
     {
@@ -375,8 +376,8 @@
     },
     "by_state": {
       "built": 248,
-      "stand-in": 2052,
-      "fallback": 10
+      "stand-in": 2051,
+      "fallback": 11
     }
   },
   "parts": [
@@ -1311,7 +1312,7 @@
     {"id":"level.hazard","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
     {"id":"level.warning","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
     {"id":"level.arena","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
-    {"id":"level.shot","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.shot","kind":"scene_stand_in","row":"bodies","unit":"game","state":"fallback","file":null,"hash":null},
     {"id":"level.gem","kind":"scene_stand_in","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"level.coin","kind":"scene_stand_in","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"level.pickup","kind":"scene_stand_in","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},

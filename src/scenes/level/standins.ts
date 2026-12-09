@@ -24,7 +24,7 @@ const OF_EVERY_LEVEL: readonly SceneStandIn[] = [
   { id: 'level.hazard', what: 'a hit shape of an enemy or a boss by its shape (circle, capsule, sector, ring) in two readings: the tell (a faint whole shape and a fill that grows as the tell runs) and the strike (the whole shape, bright), coloured by damage class', endsWhen: `${FALLBACK_WORD}: ended by the ground marks and strikes of src/world/marks in every level, which ask no pack and are named before any pack: in the game this line is laid nowhere; it is drawn only where no painter of the world is named (a test, a bare page)` },
   { id: 'level.warning', what: 'the warning of an event on the ground (a hazard that deals nothing): a pale lane with two edge lines and chevrons the way it runs (the stampede), a pale ring with its gap left open (the ring), a pale landing ring (the ambush, and each entry mark of a boss\'s call on the ring wall); the tell of a thing that will stand solid (a hazard whose effect is solid): the edge of its shape in separate pale pieces, no fill and no closed line; never in a hurt\'s colour', endsWhen: `${FALLBACK_WORD}: ended by the warning marks of the events of src/world/marks in every level, which ask no pack and are named before any pack: in the game this line is laid nowhere; it is drawn only where no painter of the world is named (a test, a bare page)` },
   { id: 'level.arena', what: 'the arena ring of a boss fight: in the warning the band alone at a third of its strength and no wall; locked, the band whole and the wall\'s line, which grows strong as the wall rises; the boss dead, the band alone, fading', endsWhen: `${FALLBACK_WORD}: ended by the arena ring of src/world/marks in every fight, which ask no pack and are named before any pack: in the game this line is laid nowhere; it is drawn only where no painter of the world is named (a test, a bare page)` },
-  { id: 'level.shot', what: 'a shot of an enemy or a boss in flight: a bright head and a tail back to where it was', endsWhen: `the painted shots; ${PAINTED}` },
+  { id: 'level.shot', what: 'a shot of an enemy or a boss in flight: a bright head and a tail back to where it was', endsWhen: `${FALLBACK_WORD}: ended by the painted shots of src/world/effects, which names a painter for every shot of every look, laid in every level wherever the shared pack stands; this line is drawn only where that pack does not stand` },
   { id: 'level.gem', what: 'experience gems: a diamond by tier (cyan small, violet middle, emerald large) on a dark edge', endsWhen: `the painted gems (PA3); ${PAINTED}` },
   { id: 'level.coin', what: 'loose gold: a coin, a pouch or a purse by the amount it holds', endsWhen: `the painted coin and pouch (PA4); ${PAINTED}` },
   { id: 'level.pickup', what: 'pickups: the Roast Haunch, the Rallying Horn, the Powder Keg and the Stillwater Phial, each a few shapes in a pale ring of separated dashes', endsWhen: `the painted pickups (PA4); ${PAINTED}` },
@@ -65,6 +65,9 @@ export const STAND_INS: readonly SceneStandIn[] = /* @__PURE__ */ (() => [...OF_
  * the field's digits of src/world/marks lay six of them in every level wherever the shared pack stands; the
  * marks' painters lay three with no pack at all (FALLBACKS_NO_PACK, below). The same test holds them.
  * "The word says who lays the part, not that its look is finished."
+ * THE SHOTS (the effects' painter's yes of Dec 9, 2026, 3:10 PM MT: his line of src/world/effects/index.ts
+ * names a painter for every shot of every look; the keeper's lend of the register's row, 3:10 PM): level.shot
+ * with them, held by the same test.
  */
 export const FALLBACKS: readonly string[] = [
   'level.ground',
@@ -72,6 +75,7 @@ export const FALLBACKS: readonly string[] = [
   'level.hazard',
   'level.warning',
   'level.arena',
+  'level.shot',
   'level.weapon.spark',
   'level.guard.spark',
   'level.burst',
