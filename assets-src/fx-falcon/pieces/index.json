@@ -1,0 +1,44 @@
+{
+ "made": "fx-falcon/cut.py; no take",
+ "original": "original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png",
+ "sha256": "872faaa51d83d533905656b752b9327c7c859e60ea23e13f59f505592babe9b0",
+ "item": "storm_falcons",
+ "box": [
+  40,
+  211,
+  492,
+  497
+ ],
+ "join": 6,
+ "file": "pieces/dive.png",
+ "fileSha256": "bcbbacada68831a32dca4bd9a15ce848cdb2cd1f336cf59627826e62195e6dda",
+ "pieces": 1,
+ "clearedPx": 0,
+ "frame": [
+  492,
+  497
+ ],
+ "solidAreaPx": 107041,
+ "middlePx": [
+  269.2,
+  240.9
+ ],
+ "farthestSolidPaintPx": 324.24,
+ "rim": 0.04,
+ "partRadiusPx": 337.21,
+ "beakPx": [
+  486.2,
+  424.8
+ ],
+ "ownRad": 0.702957,
+ "ownSays": "the turn of the line from the middle of the paint to the beak in the picture, radians clockwise on the screen from the picture's right",
+ "beak": [
+  0.643647,
+  0.545398
+ ],
+ "violetPaintPx": 4458,
+ "violet": "0x6e53b2",
+ "palePaintPx": 7756,
+ "pale": "0xf2f6fa",
+ "paintJustOutsideTheBoxPx": 0
+}

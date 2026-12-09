@@ -1,0 +1,22 @@
+{
+  "part": "fx-falcon",
+  "pack": "common",
+  "size": {
+    "px": 337.21,
+    "setting": "w_falcons_strike_radius_L",
+    "closer": "field_zoom_start"
+  },
+  "anchor": "centre",
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "dive",
+      "anchor": [
+        269.2,
+        240.9
+      ],
+      "file": "pieces/dive.png",
+      "from": "original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png"
+    }
+  ]
+}
