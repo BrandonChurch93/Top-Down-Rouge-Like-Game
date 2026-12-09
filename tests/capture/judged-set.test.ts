@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { FIRST_SCREEN, FOLDER, LAST_RECORDED, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, WARLORD_OF_LAND, WARLORD_ROLE, apartLine, apartOf, apartWords, askOf, firstBossRowOf, isRouteRule, isScreenRule, landOf, lastRecordedOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
 import { FINDERS, RING_DEFEAT, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
-import { CHEST_DROPPED, DEATH_MOMENT, ENEMY_HIT, ENEMY_KILLED, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, dyingOf, endScreen, dropMeasures, factsOf, fallMeasures, fightStruck, fileWord, flashMeasures, firstMomentOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
+import { CHEST_DROPPED, DEATH_MOMENT, ENEMY_HIT, ENEMY_KILLED, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, dyingOf, endScreen, dropMeasures, factsOf, fallMeasures, fightStruck, fileWord, flashMeasures, firstMomentOf, momentsOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIR, REPLAY_DIRS, committedReplays } from '../../tools/lib/replay-run.mjs';
 import * as sim from '../../src/sim/index';
@@ -1134,7 +1134,7 @@ describe('the way-out reading of a ride', () => {
 // with no browser: the page's answer is a made-up one.
 describe('the views of a screen that the check opens on the built page', () => {
   const io = { read: (file: string) => readFileSync(join(ROOT, file), 'utf8') };
-  type ScreenView = { unit: string; view: string; rule: string; window: string | null; screen: string | null; moment: string | null; open: { id: string; moment: string } | null; fault: string | null };
+  type ScreenView = { unit: string; view: string; rule: string; window: string | null; screen: string | null; moment: string | null; open: { id: string; moment: string } | null; fault: string | null; road?: { route: string; presses: string[]; ridden?: string }; held?: object };
   const cfg = real();
   const list = screenViews(cfg, io) as ScreenView[];
 
@@ -1150,14 +1150,50 @@ describe('the views of a screen that the check opens on the built page', () => {
     }
   });
 
-  it('are opened by the screen\'s id at the first moment the plan\'s lists give it, and the first screen as the page opens with nothing asked', () => {
+  it('are opened by the screen\'s id at the first moment the plan\'s lists give it, the first screen as the page opens with nothing asked, and a view held by a road by nothing from outside', () => {
     for (const v of list) {
       const id = screenOfRule(v.rule) as string | null;
-      if (id === null) expect(v.open, `${v.unit}.${v.view}`).toBeNull();
+      if (id === null || v.road !== undefined) expect(v.open, `${v.unit}.${v.view}`).toBeNull();
       else expect(v.open).toEqual({ id, moment: firstMomentOf(io, id) });
     }
     expect(list.some((v) => v.open === null)).toBe(true);
     expect(list.some((v) => v.open !== null)).toBe(true);
+  });
+
+  // The mapper's row O2324; the lead's word of Dec 9, 2026, 1:51 PM MT: "The five stills are of a save that has
+  // ridden, made by riding on the page itself". A view the config holds by a road is the screen as a player
+  // meets it: it stands on the moment its road reaches, which need not be the list's first.
+  it('take a view held by a road as the config holds it: the plan\'s screen, a moment of the plan\'s lists, a whole road, a ride that is a file', () => {
+    const [named] = list.filter((v) => v.open !== null) as [ScreenView];
+    const id = named.open!.id;
+    const moments = momentsOf(io, id) as string[];
+    expect(moments[0]).toBe(firstMomentOf(io, id));
+    const later = moments.at(-1)!;
+    const withRoad = (road: unknown, more: Record<string, unknown> = {}, has: (file: string) => boolean = () => true): ScreenView => {
+      const changed = structuredClone(cfg);
+      Object.assign(changed.units[named.unit]!.views[named.view] as Record<string, unknown>, { road, ...more });
+      return (screenViews(changed, { ...io, has }) as ScreenView[]).find((v) => v.unit === named.unit && v.view === named.view)!;
+    };
+    const road = { route: 'returning', presses: ['a.control'] };
+    const stands = withRoad(road, { moment: later });
+    expect(stands.fault).toBeNull();
+    expect(stands.open).toBeNull();
+    expect(stands.road).toEqual(road);
+    expect(stands.held).toMatchObject({ screen: id, moment: later, road });
+    expect(withRoad(road, { moment: 'no_moment_of_the_lists' }).fault).toContain(`the plan's lists give ${id} no such moment`);
+    expect(withRoad(road, { screen: 'another_screen' }).fault).toContain(`the plan asks for the screen ${id}`);
+    expect(withRoad({ route: 'nowhere', presses: [] }).fault).toMatch(/the config's road lacks a route/);
+    const ridden = { ...road, ridden: 'a/ride.json' };
+    expect(withRoad(ridden, { moment: later }).fault).toBeNull();
+    expect(withRoad(ridden, { moment: later }, () => false).fault).toContain('names the ride a/ride.json, and there is no such file');
+  });
+
+  it('hold every road of the config whole, and the ride of each save among the folder\'s committed rides', () => {
+    const roads = list.filter((v) => v.road !== undefined);
+    for (const v of roads) {
+      expect(v.fault, `${v.unit}.${v.view}`).toBeNull();
+      if (typeof v.road!.ridden === 'string') expect(v.road!.ridden.startsWith(`${FOLDER}/`), `${v.unit}.${v.view}`).toBe(true);
+    }
   });
 
   it('say so of a planned view the config holds no screen, no moment or no window of the config for, and of a moment that is not the list\'s first', () => {

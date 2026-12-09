@@ -84,8 +84,34 @@ export function judgedRows(cfg, env) {
       if (entry.kind === 'still' && typeof view.screen === 'string') {
         row.screen = view.screen;
         row.moment = typeof view.moment === 'string' ? view.moment : null;
+        const screen = `the screen ${view.screen}${row.moment === null ? '' : `, moment ${row.moment}`}`;
+        if (view.road !== undefined) {
+          // A screen as a player meets it (tools/lib/views-read.mjs, roadLacks; tools/views.mjs, roadWalk): reached
+          // from the route's first screen by the road's presses, and where the road names a ride (`ridden`), on the
+          // save that ride leaves on the game's own page (tools/views.mjs, rideOnPage). Such a view is set when
+          // that ride is a committed one the rules of this tree still play.
+          const pressed = view.road.presses.length === 0 ? 'no press' : `${view.road.presses.join(', ')} pressed`;
+          const by = `as a player meets it by the road ${view.road.route}, ${pressed}`;
+          if (typeof view.road.ridden !== 'string') {
+            row.set = true;
+            row.state = `no replay: ${screen}, ${by}`;
+          } else {
+            row.ridden = view.road.ridden;
+            const found = (env.files ?? []).find((f) => f.path === view.road.ridden) ?? null;
+            const why = found !== null && env.refused ? env.refused(found) : null;
+            if (found === null) row.state = `NO REPLAY: ${view.road.ridden}, the ride of the save, is no committed ride`;
+            else if (why !== null) row.state = `${found.path}: OUTGROWN, to be recorded again (${why})`;
+            else {
+              row.set = true;
+              row.state = `no replay of its own: ${screen}, ${by}, on the save that ${found.path} leaves, ridden on the page itself`;
+            }
+          }
+          rows.push(row);
+          continue;
+        }
         row.set = true;
-        row.state = `no replay: the screen ${view.screen}${row.moment === null ? '' : `, moment ${row.moment}`}, opened as the walk opens it`;
+        // A view kept at its composed look says so itself, and why (`composed`).
+        row.state = `no replay: ${screen}, opened as the walk opens it${typeof view.composed === 'string' ? `: COMPOSED, a look no player meets (${view.composed})` : ''}`;
         rows.push(row);
         continue;
       }

@@ -66,15 +66,31 @@ export const CLIP_ROUTES = ['returning'];
 export const ROAD_ROUTES = ['first', 'returning'];
 
 /**
+ * A ROAD OF A SAVE THAT HAS RIDDEN (the lead's word of Dec 9, 2026, 1:51 PM MT: "The five stills are of a save
+ * that has ridden, made by riding on the page itself"). A road may name `ridden`, the path of a stored ride. The
+ * save is then made on the game's own page before the still's page is opened (tools/views.mjs, rideOnPage,
+ * riddenSave): the ride is begun on the route RIDE_ROUTE, the Title of a first launch, by the press a player
+ * makes there, and ridden with the file's inputs to the file's end. The still's road begins on RIDDEN_ROUTE,
+ * the Title a page that holds a save stands on by itself. Both are names of the play proof's routes.
+ */
+export const RIDE_ROUTE = 'first';
+export const RIDDEN_ROUTE = 'returning';
+
+/**
  * What the `road` of a view lacks: a list of words, empty when it is whole. A road is { route, presses }: a
  * route of ROAD_ROUTES and the names of the controls pressed after the route's first screen, in their order
- * (none where that screen is the view's own).
+ * (none where that screen is the view's own). It may name `ridden` as well, the path of a stored ride (see
+ * RIDDEN_ROUTE): its route is then the route a save is met on.
  */
 export function roadLacks(road) {
   if (road === null || typeof road !== 'object' || Array.isArray(road)) return ['road as { route, presses } (the route it begins on and the controls pressed after its first screen)'];
   const lacks = [];
   if (!ROAD_ROUTES.includes(road.route)) lacks.push(`a route of the road's list (it names "${String(road.route)}"; the routes are ${ROAD_ROUTES.join(', ')})`);
   if (!Array.isArray(road.presses) || road.presses.some((p) => typeof p !== 'string' || p === '')) lacks.push('presses as a list of controls\' names (an empty list where the route\'s first screen is the view\'s)');
+  if (road.ridden !== undefined) {
+    if (typeof road.ridden !== 'string' || road.ridden === '') lacks.push('ridden as the path of a stored ride (the ride the save is made by on the page)');
+    else if (ROAD_ROUTES.includes(road.route) && road.route !== RIDDEN_ROUTE) lacks.push(`the route ${RIDDEN_ROUTE} (a page that holds a save stands on that route's first screen; the road names "${road.route}")`);
+  }
   return lacks;
 }
 
@@ -99,7 +115,10 @@ export const ROUTE_LEVEL_SECOND = 0;
  * composed file stands, a look no player meets. A view of a screen may name a `road` as well (ROAD_ROUTES,
  * roadLacks; the mapper's row O2324): it is then the screen as a player meets it, reached from the route's
  * first screen by the presses the road names (tools/views.mjs, roadWalk), and `screen` and `moment` are where
- * the road must end. A clip is of a run, or of a `route` (CLIP_ROUTES): the
+ * the road must end. A view of a screen with no road may say `composed`: words of why it is kept at its
+ * composed look and what save would show it (the lead's word of Dec 9, 2026, 1:51 PM MT: "that view keeps its
+ * composed look, marked composed in its record"); its record and its line carry them.
+ * A clip is of a run, or of a `route` (CLIP_ROUTES): the
  * built page pressed on through the menus into a level, which needs its window, its route, its seed (of the
  * run the route begins), its length, the level its route enters and the second of that level it first shows
  * (ROUTE_LEVEL_SECOND), and names no replay of its own.
@@ -126,6 +145,11 @@ export function viewLacks(entry, windows) {
     if (!ofARide) lacks.push(`no afterEnd (calls after the end are of a still of a ride: ${notOfARide})`);
     else if (!Number.isInteger(view.afterEnd) || view.afterEnd < 0) lacks.push('afterEnd as a whole number of calls, none or more');
     else if (view.scroll !== undefined) lacks.push('afterEnd or scroll, not both (in the death moment no list stands to be turned)');
+  }
+  if (view.composed !== undefined) {
+    if (kind !== 'still' || typeof view.screen !== 'string') lacks.push('no composed (a composed look is of a screen\'s still)');
+    else if (typeof view.composed !== 'string' || view.composed === '') lacks.push('composed as words: why the screen is kept at its composed look and what save would show it');
+    else if (view.road !== undefined) lacks.push('composed or a road, not both (a screen reached by a road is as a player meets it)');
   }
   if (kind === 'still' && typeof view.screen === 'string') {
     if (view.moment !== undefined && typeof view.moment !== 'string') lacks.push('moment as a word');

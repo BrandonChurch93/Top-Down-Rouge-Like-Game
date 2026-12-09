@@ -37,13 +37,24 @@ export function call(page, name, ...given) {
 }
 
 /**
+ * The word of the address by which the page KEEPS THE SAVE of the game in its own storage, as a player's page
+ * does (src/app/mode.ts, GAME_QUERY: `save=page` beside `scene=game`; held to the app's own reading of an
+ * address by tests/capture/view-ridden.test.ts). Without it the driven page keeps nothing and reads nothing.
+ */
+export const SAVE_WORD = '&save=page';
+
+/**
  * A fresh page of the built site with the game in the driven drive, at a window. The viewport is the
  * window's size in device pixels at a device scale factor of 1 (Phase 0's convention). Every request that
  * leaves this machine is refused and counted. Throws when the page lacks a call of `needs`.
+ * `save`: the page keeps its save (SAVE_WORD), and the entries given, a name of the page's storage to its
+ * words, are laid into the storage before the page's own code runs, each where the storage holds no such name
+ * yet: an empty list is the page of a first launch that keeps what it then earns; the entries read from a page
+ * that has ridden (pageStorage) are that save met at a launch.
  * @param {import('playwright-core').Browser} browser
  * @param {string} baseUrl
  * @param {{ name: string, width: number, height: number, touch?: boolean }} window
- * @param {{ needs?: string[] }} [options]
+ * @param {{ needs?: string[], save?: Record<string, string> }} [options]
  */
 export async function openGamePage(browser, baseUrl, window, options = {}) {
   const needs = options.needs ?? [];
@@ -62,7 +73,13 @@ export async function openGamePage(browser, baseUrl, window, options = {}) {
   const faults = [];
   page.on('pageerror', (e) => faults.push(String(e.message ?? e)));
   page.on('console', (m) => { if (m.type() === 'error') faults.push(m.text()); });
-  const address = SEAM.url(window.name);
+  const keeps = options.save !== undefined && options.save !== null;
+  if (keeps) {
+    await context.addInitScript((entries) => {
+      for (const [name, words] of Object.entries(entries)) if (localStorage.getItem(name) === null) localStorage.setItem(name, words);
+    }, options.save);
+  }
+  const address = `${SEAM.url(window.name)}${keeps ? SAVE_WORD : ''}`;
   try {
     await page.goto(`${baseUrl}${address}`, { waitUntil: 'load' });
     await page.evaluate(() => window.showcase.ready);
@@ -73,6 +90,21 @@ export async function openGamePage(browser, baseUrl, window, options = {}) {
     throw new Error(`The page at ${address} did not open as the game's: ${String(e.message ?? e).split('\n')[0]}${faults.length ? ` (${faults.join('; ')})` : ''}`);
   }
   return { page, context, outside, faults, address, close: () => context.close() };
+}
+
+/**
+ * What the page's storage holds: each name with its words, as openGamePage's `save` lays them.
+ * @param {{ evaluate(f: unknown, given?: unknown): Promise<unknown> }} page
+ */
+export function pageStorage(page) {
+  return page.evaluate(() => {
+    const held = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const name = localStorage.key(i);
+      if (name !== null) held[name] = localStorage.getItem(name);
+    }
+    return held;
+  });
 }
 
 const PNG_HEAD = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];

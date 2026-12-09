@@ -613,7 +613,8 @@
           "level": null,
           "second": null,
           "screen": "stable",
-          "moment": "stall_save_a"
+          "moment": "stall_save_a",
+          "composed": "the save that has ridden level 1 keeps the Stable locked (Main says: Trigger your first mutation), so no press reaches it; a save whose ride has triggered a first mutation would show it, the keeper's row"
         },
         "still3": {
           "window": "phoneUpright",
@@ -641,7 +642,7 @@
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         }
       },
-      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set rider`, recorded again: the data set moved from 136ea754261b to facc23d8644e, the build moved from c7b52d260 to 4b557790d; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands."
+      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set rider`, recorded again: the data set moved from 136ea754261b to facc23d8644e, the build moved from c7b52d260 to 4b557790d; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands. Dec 9, 2026, 2:34 PM MT (the mapper's row O2324; the lead's word of 1:51 PM MT): still 2, the Stable, keeps its composed look and says so (`composed`): the save that has ridden level 1 keeps the Stable locked, and a save whose ride has triggered a first mutation would show it (the keeper's row)."
     },
     "arsenal": {
       "name": "The arsenal",
@@ -855,7 +856,14 @@
           "level": null,
           "second": null,
           "screen": "main_menu",
-          "moment": "saved"
+          "moment": "early_locked",
+          "road": {
+            "route": "returning",
+            "ridden": "judged/la1-1-none-seed-20261202-ipad.json",
+            "presses": [
+              "menu.title.main_menu"
+            ]
+          }
         },
         "still2": {
           "window": "phoneUpright",
@@ -864,7 +872,15 @@
           "level": null,
           "second": null,
           "screen": "world_map",
-          "moment": "realm_save_a"
+          "moment": "realm_save_a",
+          "road": {
+            "route": "returning",
+            "ridden": "judged/la1-1-none-seed-20261202-ipad.json",
+            "presses": [
+              "menu.title.main_menu",
+              "level_select"
+            ]
+          }
         },
         "still3": {
           "window": "ipad",
@@ -873,7 +889,17 @@
           "level": null,
           "second": null,
           "screen": "loadout",
-          "moment": "save_a"
+          "moment": "save_a",
+          "road": {
+            "route": "returning",
+            "ridden": "judged/la1-1-none-seed-20261202-ipad.json",
+            "presses": [
+              "menu.title.main_menu",
+              "level_select",
+              "menu.map.enter",
+              "menu.land.start"
+            ]
+          }
         },
         "still4": {
           "window": "phoneSideways",
@@ -882,7 +908,16 @@
           "level": null,
           "second": null,
           "screen": "store",
-          "moment": "tab_weapons"
+          "moment": "weapons_found_none",
+          "road": {
+            "route": "returning",
+            "ridden": "judged/la1-1-none-seed-20261202-ipad.json",
+            "presses": [
+              "menu.title.main_menu",
+              "menu.main.store",
+              "menu.store.item.knight_lance"
+            ]
+          }
         },
         "clip": {
           "window": "phoneUpright",
@@ -896,7 +931,7 @@
           "ride": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set screens-menus`. Of clip, the route returning: its level LA1.1 is ridden by the tape of judged/la1-1-none-seed-20261202-phone-upright.json. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands."
+      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set screens-menus`. Of clip, the route returning: its level LA1.1 is ridden by the tape of judged/la1-1-none-seed-20261202-phone-upright.json. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands. Dec 9, 2026, 2:34 PM MT (the mapper's row O2324; the lead's word of 1:51 PM MT, \"The five stills are of a save that has ridden, made by riding on the page itself\"): still 1 to still 4 are each the screen as a player meets it, by a road of presses from the Title of a save (`road`), on the save that judged/la1-1-none-seed-20261202-ipad.json leaves when it is ridden on the game's own page (`ridden`: level 1 cleared, 844 gold, nothing bought). One ride for the four, so one purse in every window. Their moments are the ones that save stands on: Main is main_menu/early_locked (the Stable and the Codex locked) where the composed main_menu/saved stood, whose Resume card a ride left midway would show (the keeper's row); the Store is store/weapons_found_none with the Knight's Lance chosen, BUY 200 against a purse of 844, where the composed store/tab_weapons stood."
     },
     "game": {
       "name": "The whole game",

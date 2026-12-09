@@ -194,6 +194,31 @@ describe('a view of the judged list', () => {
     expect(rowCells(list.rows[0]!).at(-1)).toBe('no replay: the screen main_menu, moment saved, opened as the walk opens it');
   });
 
+  it('may be a screen as a player meets it by a road, and on the save a committed ride leaves: the row says the road and the ride', () => {
+    const road = { route: 'returning', presses: ['a.way', 'a.door'] };
+    const plain = judgedRows(oneUnit({ still1: { window: firstWindow, shows: 'a hall', screen: 'hall', moment: 'bare', road } }), { windows, files: [] });
+    expect(plain.set).toBe(1);
+    expect(rowCells(plain.rows[0]!).at(-1)).toBe('no replay: the screen hall, moment bare, as a player meets it by the road returning, a.way, a.door pressed');
+    const view = { window: firstWindow, shows: 'a hall', screen: 'hall', moment: 'rich', road: { ...road, ridden: 'r.json' } };
+    const ridden = judgedRows(oneUnit({ still1: view }), { windows, files: [found] });
+    expect(ridden.set).toBe(1);
+    expect(ridden.rows[0]).toMatchObject({ screen: 'hall', moment: 'rich', seed: null, replay: null, ridden: 'r.json', set: true });
+    expect(rowCells(ridden.rows[0]!).at(-1)).toBe('no replay of its own: the screen hall, moment rich, as a player meets it by the road returning, a.way, a.door pressed, on the save that r.json leaves, ridden on the page itself');
+    // The ride of the save is a committed one the rules still play, or the view is not set.
+    const none = judgedRows(oneUnit({ still1: view }), { windows, files: [] });
+    expect(none.set).toBe(0);
+    expect(none.rows[0]!.state).toBe('NO REPLAY: r.json, the ride of the save, is no committed ride');
+    const outgrown = judgedRows(oneUnit({ still1: view }), { windows, files: [found], refused: () => 'another data set' });
+    expect(outgrown.set).toBe(0);
+    expect(outgrown.rows[0]!.state).toBe('r.json: OUTGROWN, to be recorded again (another data set)');
+  });
+
+  it('says of a screen kept at its composed look that it is composed, and why', () => {
+    const list = judgedRows(oneUnit({ still1: { window: firstWindow, shows: 'a stall', screen: 'stall', moment: 'full', composed: 'no save of one ride shows it' } }), { windows, files: [] });
+    expect(list.set).toBe(1);
+    expect(rowCells(list.rows[0]!).at(-1)).toBe('no replay: the screen stall, moment full, opened as the walk opens it: COMPOSED, a look no player meets (no save of one ride shows it)');
+  });
+
   it('prints the unit\'s note under the table, where a replay recorded again is said', () => {
     const cfg = oneUnit({ still1: still }, 'recorded again after the data moved');
     const text = judgedText(judgedRows(cfg, { windows, find: () => found }), cfg);

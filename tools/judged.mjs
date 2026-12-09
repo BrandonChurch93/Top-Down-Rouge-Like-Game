@@ -48,11 +48,11 @@ import { dirname } from 'node:path';
 import { args, at, mt, readJson } from './lib.mjs';
 import { ensureBuilt, launch, serveDist } from './browser.mjs';
 import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
-import { CLIP_ROUTES, CONFIG, configWindows, kindOf, ROUTE_LEVEL_SECOND, secondOfStep, stepOfSecond, viewLacks } from './lib/views-read.mjs';
-import { ROUTE_PAGE_NEEDS, routeWalk } from './views.mjs';
+import { CLIP_ROUTES, CONFIG, configWindows, kindOf, roadLacks, ROUTE_LEVEL_SECOND, secondOfStep, stepOfSecond, viewLacks } from './lib/views-read.mjs';
+import { ROUTE_PAGE_NEEDS, routeWalk, writeWindow } from './views.mjs';
 import { JUDGED_DIR, REPLAY_DIRS, checkFile, differenceWords, knownWords, openRules } from './lib/replay-run.mjs';
 import { findMoment } from './lib/judged-find.mjs';
-import { BOTS, chestShowOf, dropMeasures, endScreen, fallMeasures, firstChestFault, firstMomentOf, flashMeasures, keptAlive, pictureMeasures, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
+import { BOTS, chestShowOf, dropMeasures, endScreen, fallMeasures, firstChestFault, firstMomentOf, flashMeasures, momentsOf, keptAlive, pictureMeasures, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
 
 /** The folder of the replays the judged views come from, and its list. */
 export const FOLDER = JUDGED_DIR;
@@ -672,6 +672,43 @@ async function pageScreen(windowName, cfg, open = null) {
   return stands;
 }
 
+/** Where the check's pictures of the roads are written: under a folder git ignores, and read by nothing. */
+const ROADS_OUT = 'out/work/judged/check-roads';
+
+/**
+ * The views of a screen that the config holds by a road (`road`: tools/lib/views-read.mjs, roadLacks), each
+ * walked on the built page by the views' own engine (tools/views.mjs, writeWindow): from the route's first
+ * screen by the road's presses, and where the road names a ride, on the save that ride leaves when it is ridden
+ * on the page itself (one ride for every view that names it). Each answer is { screen, moment }, the screen that
+ * stood when the picture was taken, or { error } where the road could not be walked to it.
+ * @param {{ unit: string, view: string, window: string, held: object }[]} asks
+ * @param {object} cfg
+ */
+async function pageRoads(asks, cfg) {
+  if (asks.length === 0) return [];
+  ensureBuilt();
+  const site = await serveDist();
+  const launched = await launch({});
+  const out = [];
+  try {
+    for (const ask of asks) {
+      try {
+        const [window] = windowsAsked([ask.window], cfg);
+        const jobs = [{ entry: { name: `${ask.unit}.${ask.view}`, kind: 'still', view: ask.held }, replay: null }];
+        const [drawn] = await writeWindow(launched.browser, site.url, window, jobs, null, null, ROADS_OUT, false, null, () => launch({}));
+        if (drawn.fault) throw new Error(drawn.fault);
+        out.push({ screen: drawn.screen.id, moment: typeof drawn.screen.moment === 'string' ? drawn.screen.moment : null });
+      } catch (e) {
+        out.push({ error: e.message ?? String(e) });
+      }
+    }
+  } finally {
+    await launched.browser.close();
+    await site.close();
+  }
+  return out;
+}
+
 /**
  * The planned views of a screen as the check opens them (the lead's rule of Dec 4, 2026, 3:27 PM MT, (c): "a
  * view of a screen with no ride (window, screen, moment) is set by those three, and its proof is that the view
@@ -680,9 +717,12 @@ async function pageScreen(windowName, cfg, open = null) {
  * how the page is asked for it (`open`: the screen's id at the first moment the plan's lists give it, as the
  * setter asks; null for the first screen, which is the page as it opens with nothing asked), and `fault`: null,
  * or in words what the config lacks of the three or where it parts from the rule that set it.
+ * A view the config holds by a `road` is asked nothing from outside (`open` null, `road` and `held` given): it
+ * is the screen as a player meets it, reached by the road's presses (tools/views.mjs), and stands on whichever
+ * of the screen's moments the road reaches; the check walks the road.
  * No browser is opened here.
  * @param {object} cfg config/showcase.json
- * @param {{ read: (file: string) => string }} io
+ * @param {{ read: (file: string) => string, has?: (file: string) => boolean }} io
  */
 export function screenViews(cfg, io) {
   const names = Object.keys(cfg.windows ?? {});
@@ -698,12 +738,25 @@ export function screenViews(cfg, io) {
         screen: typeof held.screen === 'string' ? held.screen : null,
         moment: typeof held.moment === 'string' ? held.moment : null,
         open: null, fault: null,
+        // The view as the config holds it, where it is reached by a road: the check walks it (pageRoads).
+        ...(held.road === undefined ? {} : { road: held.road, held }),
       };
       try {
-        if (id !== null) row.open = { id, moment: firstMomentOf(io, id) };
+        if (id !== null && held.road === undefined) row.open = { id, moment: firstMomentOf(io, id) };
         if (row.window === null || !names.includes(row.window)) throw new Error(`the config holds no window of the config for it (${held.window === undefined ? 'none' : String(held.window)})`);
         if (row.screen === null) throw new Error('the config holds no screen for it');
         if (row.moment === null) throw new Error('the config holds no moment for it');
+        if (held.road !== undefined) {
+          // A SCREEN AS A PLAYER MEETS IT (the mapper's row O2324): the config's road is whole, its screen is the
+          // plan's, its moment one of the moments the plan's lists give that screen (the one the road reaches,
+          // which the walk on the built page proves), and the ride of its save, where it names one, a file.
+          const lacks = roadLacks(held.road);
+          if (lacks.length) throw new Error(`the config's road lacks ${lacks.join('; ')}`);
+          if (id === null) throw new Error('the config holds a road for the first screen, which is the page as it opens with nothing asked');
+          if (row.screen !== id) throw new Error(`the config holds the screen ${row.screen}, and the plan asks for the screen ${id}`);
+          if (!momentsOf(io, id).includes(row.moment)) throw new Error(`the config holds the moment ${row.moment}, and the plan's lists give ${id} no such moment`);
+          if (typeof held.road.ridden === 'string' && typeof io.has === 'function' && !io.has(held.road.ridden)) throw new Error(`the config's road names the ride ${held.road.ridden}, and there is no such file`);
+        }
         if (row.open !== null && row.screen !== row.open.id) throw new Error(`the config holds the screen ${row.screen}, and the plan asks for the screen ${row.open.id}`);
         if (row.open !== null && row.moment !== row.open.moment) throw new Error(`the config holds the moment ${row.moment}, and the first moment of ${row.open.id} in the plan's lists is ${row.open.moment}`);
       } catch (e) {
@@ -879,6 +932,9 @@ async function ride(units, cfg, rules, ask) {
   for (const unit of units) {
     for (const [view, rule] of Object.entries(planOf(unit).views)) {
       if (!isScreenRule(rule)) continue;
+      // A view the config holds by a road is kept as it stands (viewsSet): the set opens no screen at a fixed
+      // moment in its place, and the check walks its road.
+      if (cfg.units?.[unit]?.views?.[view]?.road !== undefined) continue;
       const id = screenOfRule(rule);
       found[unit][view] = { window: windows[unit][view], rule, ...(await pageScreen(windows[unit][view], cfg, id === null ? null : { id, moment: firstMomentOf(io, id) })) };
     }
@@ -1199,7 +1255,9 @@ async function check() {
   }
   // The views of a screen: each opened on the built page in its window, where it must stand as the config names it.
   const screens = screenViews(cfg, io);
-  const openable = screens.filter((v) => v.fault === null);
+  const whole = screens.filter((v) => v.fault === null);
+  const openable = whole.filter((v) => v.road === undefined);
+  const walkedBy = whole.filter((v) => v.road !== undefined);
   let stood = 0;
   let answers;
   try {
@@ -1208,8 +1266,15 @@ async function check() {
     // No built page, no site or no browser: every view of a screen is without its proof, and each is named.
     answers = openable.map(() => ({ error: e.message ?? String(e) }));
   }
+  // The views held by a road: each walked on the built page, on the save its road names.
+  let roads;
+  try {
+    roads = await pageRoads(walkedBy.map((v) => ({ unit: v.unit, view: v.view, window: v.window, held: v.held })), cfg);
+  } catch (e) {
+    roads = walkedBy.map(() => ({ error: e.message ?? String(e) }));
+  }
   for (const v of screens) {
-    const answer = v.fault === null ? answers[openable.indexOf(v)] : null;
+    const answer = v.fault !== null ? null : v.road === undefined ? answers[openable.indexOf(v)] : roads[walkedBy.indexOf(v)];
     const fault = v.fault ?? (typeof answer.error === 'string' ? answer.error : screenFault(v, answer));
     if (fault === null) stood += 1;
     else faults.push(`${v.unit} ${v.view}: ${fault}`);
@@ -1231,7 +1296,7 @@ async function check() {
     else faults.push(`${v.unit} ${v.view}: ${fault}`);
   }
   for (const f of faults) console.log(`judged:   FAIL  ${f}`);
-  console.log(`judged: ${faults.length === 0 ? 'PASS' : 'FAIL'}  ${held} views of the config found again at their seconds in their replays; ${stood} of ${screens.length} views of a screen stand on the built page in their windows as the config names them; ${walkedWell} of ${routes.length} clips of a route pass their screens into a level on the built page and hold the ride their rule gives${faults.length ? `; ${faults.length} not` : ''}`);
+  console.log(`judged: ${faults.length === 0 ? 'PASS' : 'FAIL'}  ${held} views of the config found again at their seconds in their replays; ${stood} of ${screens.length} views of a screen stand on the built page in their windows as the config names them${walkedBy.length ? ` (${walkedBy.length} of them reached by the presses of a road, as a player meets the screen)` : ''}; ${walkedWell} of ${routes.length} clips of a route pass their screens into a level on the built page and hold the ride their rule gives${faults.length ? `; ${faults.length} not` : ''}`);
   return faults.length === 0 ? 0 : 1;
 }
 
