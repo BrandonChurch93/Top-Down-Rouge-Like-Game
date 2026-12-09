@@ -74,7 +74,12 @@
 //  - NAMED: the stub stores no gold in it and keeps no draw; the real one rolls its count and its gold at
 //    the drop and keeps the roll as a draw of the plan (state.draws.chestDrop, by the chest's number). So at the settling the stub pays nothing for a chest never opened and leaves it unopened; the
 //    real one pays what it stored and marks it opened. A test that counts a chest's gold lays the real chests.
-//  - NOT HELD HERE: chests.open and its overlay (the stub draws no chest); a chest asked onto a solid.
+//  - NAMED, a chest asked onto a solid (row O1990 of work/OWED.md; the contract's FieldModule.freePlace, "whoever
+//    puts a thing on the ground asks the field for the nearest place clear of every solid"): the real chests
+//    ask the field and lay it clear of the solid, and tell the place it lies at; the stub lays it where it was
+//    asked, inside the solid, where the knight cannot touch it. A test of a chest's place lays the real chests
+//    and the real field (the chests' own: tests/sim/chests/solids.test.ts, on the laid solids of a real level).
+//  - NOT HELD HERE: chests.open and its overlay (the stub draws no chest).
 //
 // CARDS (THE READ, C1; the real ones: src/sim/cards/index.ts).
 //  - THE SAME: atClear leaves no hand owed; openHand takes the oldest hand owed off the queue.
@@ -798,6 +803,21 @@ function dropped(modules: Modules, source: ChestSource): Dropped {
   return { chest: copy, asked, told, kept, paid, openedAfter: f.state.field.chests.find((c) => c.id === chest.id)!.opened };
 }
 
+type OnSolid = { asked: Vec; pos: Vec; gap: number; told: Vec[] };
+
+/** The same on a fresh bed: a barrier raised to the knight's left, as wide as his body, and a chest of `source` asked onto its middle. */
+function droppedOnSolid(modules: Modules, source: ChestSource): OnSolid {
+  const f = bed(modules);
+  const at = f.state.rider.pos;
+  const asked = { x: at.x - OFF * BODY, y: at.y };
+  const shape = solidCircle(asked.x, asked.y, BODY);
+  f.modules.field.raise!(f.state, f.ctx, { shape, until: f.state.clock.tick + f.ctx.ticks(A_WHILE_S), owner: 'boss' });
+  const from = f.ctx.events.length;
+  const chest = f.modules.chests.drop(f.state, f.ctx, { ...asked }, source);
+  const told = f.ctx.events.slice(from).filter((event): event is Extract<SimEvent, { type: 'chestDropped' }> => event.type === 'chestDropped').map((event) => ({ ...event.pos }));
+  return { asked, pos: { ...chest.pos }, gap: solidGap(shape, chest.pos.x, chest.pos.y), told };
+}
+
 describe('chests.drop and chests.payUnopened: the stub beside the real chests', () => {
   for (const source of SOURCES) {
     it(`a chest of ${source}: the same keys, number, source and flags, where it was asked, on both`, () => {
@@ -822,6 +842,16 @@ describe('chests.drop and chests.payUnopened: the stub beside the real chests', 
       expect(real!.kept).toEqual([real!.chest.id]);
       expect(stub!.chest.baseGold).toBe(NONE);
       expect(stub!.kept).toEqual([]);
+    });
+
+    it(`named, a chest of ${source} asked onto a solid: the real chests lay it clear of the solid and tell that place; the stub lays it where it was asked, inside the solid`, () => {
+      const [stub, real] = BEDS.map((b) => droppedOnSolid(b.modules(), source));
+      expect(real!.pos).not.toEqual(real!.asked);
+      expect(real!.gap).toBeGreaterThanOrEqual(NONE);
+      expect(real!.told).toEqual([real!.pos]);
+      expect(stub!.pos).toEqual(stub!.asked);
+      expect(stub!.gap).toBeLessThan(NONE);
+      expect(stub!.told).toEqual([stub!.pos]);
     });
 
     it(`named, a chest of ${source} never opened: the stub pays nothing and leaves it unopened; the real one pays what it stored and marks it opened`, () => {
