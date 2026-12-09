@@ -7,6 +7,51 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## THE PART fault OF THE PAGE CHECK, BUILT: a4863472 over the screens app builder's 8a59142d; written Dec 9, 2026, 2:24 AM MT (sandbox clock by `TZ=America/Boise date`)
+
+The lead's order of 12:53 AM Dec 9 (cb19: "YOUR PROPOSAL OF 12:47 AM: YES, AND YOU BUILD IT ... ONE commit of yours OVER the sha of that piece ... a failing test first where one can be made ... your mail names the 28 pages by window with door tick and Pause count, and the whole page check run alone once") and the sha passed at 1:35 AM (cb23). Mailed 2:22 AM with the list of the 28 pages.
+
+- THE SHA: a4863472c209fb12a3cc6e9a6d0c98f1479dba0d, branch agent/capture-fault, ONE commit, parent 8a59142df053e168c2b2629833cbad5b0785cdfd (agent/screens-t58-one; main 988badfc under it by the lead's measure of 1:26 AM; my clone is shallow there and cannot measure it). ONE path: tests/app/page-check.mjs, 70 lines in, 7 out, all inside the part fault. tests/app/stall-watch.mjs not moved. src/data/MANIFEST.json NOT moved by me.
+- WHAT IT DOES: the first input of each of the four windows rides as before (the reference window at its full size, the door at tick 90 or at the first Pause). The other 24 pages ride the same window at one pixel a point (the window the page reads for the name, its width, height and insets divided by its own deviceScale; the wide screen, which is one pixel a point already, at the page's own 1280 x 720 with that window's touch and insets), and the line holds that the page lays the same family and, in points, the same scale. There the door waits for the tick; a Pause before it opens no door, is said with its tick, its length and the page's own code, and the page is ridden once more (RIDES_MORE = 1, a number of the check's own); the second such Pause is the FAIL. `fault-pause=hand` is an argument for the check's own proof: it takes the window's focus away once the ride stands in the pages that ride in points.
+- RED FIRST (a), MEASURED 12:57 to 12:59 AM on main's tree (the 141 lines of the part are byte-equal on main and on 8a59142d, sha256 804ec11587f5dceb both): with the logic as it stood and the hand's Pause alone added in scratch, `node tests/app/page-check.mjs only=fault window=ipad fault-pause=hand`: 28 PASS, 0 FAIL, exit 0, each of the 7 pages throwing the door at tick 1 under the Pause: the gap.
+- RED FIRST (b), MEASURED 1:42 to 1:43 AM on the tree of 8a59142d with the change, the same command: the first input PASS; the other 6 pages FAIL, each "the ride paused before tick 90 in 2 rides of 2 (one ride more is allowed)" with the tick and the cause; 6 FAIL, exit 1. (The same on main's tree at 12:59 AM: 6 FAIL.)
+- MEASURED 1:00 to 1:04 AM on main's tree, `only=fault` alone: 28 pages, 112 PASS, 0 FAIL; the 24 at ticks 90 to 95, 0 Pauses.
+- THE WHOLE PAGE CHECK, MEASURED alone on the tree of the change over 8a59142d, built there (`node tools/build.mjs` 1:41 AM), `node tests/app/page-check.mjs` 1:43:26 to 2:20:12 AM: 822 PASS, 0 FAIL, exit 0, 2,206 s. The app builder's watch resumed the page's own Pause 0 times (5 NOTE lines, each 0). tsc 0 at 2:20 AM. Log: out/work/t61/fault-whole.txt (a folder git ignores).
+
+| window | input | the page | door tick | Pauses of the page itself |
+|---|---|---|---|---|
+| wide | Enter | 1920 x 1080 | 92 | 0 |
+| wide | Escape | 1280 x 720 | 91 | 0 |
+| wide | a click | 1280 x 720 | 94 | 0 |
+| wide | a tap | 1280 x 720 | 93 | 0 |
+| wide | controller A | 1280 x 720 | 93 | 0 |
+| wide | controller B | 1280 x 720 | 93 | 0 |
+| wide | controller Menu | 1280 x 720 | 92 | 0 |
+| ipad | Enter | 2048 x 1536 | 61 (under a Pause) | 1 |
+| ipad | Escape | 1024 x 768 | 93 | 0 |
+| ipad | a click | 1024 x 768 | 90 | 0 |
+| ipad | a tap | 1024 x 768 | 95 | 0 |
+| ipad | controller A | 1024 x 768 | 95 | 0 |
+| ipad | controller B | 1024 x 768 | 90 | 0 |
+| ipad | controller Menu | 1024 x 768 | 93 | 0 |
+| phoneUpright | Enter | 1179 x 2556 | 1 (under a Pause) | 1 |
+| phoneUpright | Escape | 393 x 852 | 91 | 0 |
+| phoneUpright | a click | 393 x 852 | 92 | 0 |
+| phoneUpright | a tap | 393 x 852 | 91 | 0 |
+| phoneUpright | controller A | 393 x 852 | 91 | 0 |
+| phoneUpright | controller B | 393 x 852 | 93 | 0 |
+| phoneUpright | controller Menu | 393 x 852 | 90 | 0 |
+| phoneSideways | Enter | 2556 x 1179 | 92 | 0 |
+| phoneSideways | Escape | 852 x 393 | 90 | 0 |
+| phoneSideways | a click | 852 x 393 | 90 | 0 |
+| phoneSideways | a tap | 852 x 393 | 92 | 0 |
+| phoneSideways | controller A | 852 x 393 | 91 | 0 |
+| phoneSideways | controller B | 852 x 393 | 93 | 0 |
+| phoneSideways | controller Menu | 852 x 393 | 92 | 0 |
+
+- So, MEASURED in that run: 24 of 24 pages in points threw the door at tick 90 to 95 over a field that ran, with 0 Pauses and the ride more used 0 times. Of the four at full size the ipad's and the upright phone's threw it under the page's own Pause (1 Pause each: tick 61, 700 ms, own code 32 ms; tick 1, 550 ms, own code 6 ms); the wide screen's and the sideways phone's rode to tick 92 with none.
+- NOT RUN: the whole npm test.
+
 ## ROW O97: THE PLAN OF A LAND BEYOND THE FIRST, BY ITS UNIT: cf2d8a81 over main 988badfc; written Dec 9, 2026, 1:44 AM MT (sandbox clock by `TZ=America/Boise date`)
 
 The lead's words of 12:53 AM ("O97: go on; mail me whether the page rides a level of land 2 to its end on main 988badfc") and of 1:06 AM ("YOUR PLAN: YES ... THE CONFIG IS NOT SET by it ... YOUR PICK: YES as a pick, to undo in one table"). Mailed 12:53 AM (the ride) and 1:43 AM (the hand-in, with the trial's log).
