@@ -7,7 +7,7 @@
 // Every number below is the test's own (a made look's boxes and rows), none of the game's; the words are no words of the game.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { OFF, judge, pickBetween, sharedWords } from './words-middle.mjs';
+import { MET, MET_SAID, OFF, judge, metWhere, pickBetween, sharedWords } from './words-middle.mjs';
 import { HAIR_PX, seatIn, type SeatOf } from '../../src/ui/seat';
 
 /** The time limit of each test here, in milliseconds: they read the kit's register, the table of the plates' edges and the carried layouts' folders. */
@@ -21,6 +21,9 @@ const table = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-looks.json
 /** The table of the groups: the lines and the picture that one hand lays as one stack or one pair on one plate (tests/ui/words-middle-groups.json). */
 interface GroupRow { screen: string; on: string; with: string; as: string; laid_by: string; file: string; drawn_from: { icon?: string; role?: string } }
 const together = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-groups.json'), 'utf8')) as { groups: GroupRow[] };
+/** The table of the screens the door from outside opens with no ride, and whose reading stands for each (tests/ui/words-middle-road.json). */
+const road = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-road.json'), 'utf8')) as { no_ride: { screen: string; stands: string }[] };
+const underShade = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-looks-shade.json'), 'utf8')) as { looks: Record<string, { screen: string; moment: string; live?: boolean }[]> };
 
 interface Row { text: string; part: string; judged: boolean; off: boolean; down: number; block: boolean; stacked: boolean; shade: boolean; judgedAcross: boolean; offAcross: boolean; across: number; place: string; group?: { as: string; with: string[] } | null }
 /** A plate of the kit whose table holds a level face from its top to its foot (no deeper shade over or under), and a picture of the kit. */
@@ -1001,6 +1004,86 @@ describe('the table of the groups of the page check of the words on their contai
         });
       });
       expect(so, said).toBe(true);
+    }
+  }, LIMIT_MS);
+});
+
+describe('where a word that is off is met: as the road shows it, or in the fixed look only', () => {
+  /** A made off word: of a screen and a moment, of a fixed look or of one as the road shows it, off up and down or across, with its text, its part and its box. */
+  const offAt = (screen: string, moment: string, live: boolean, across = false, text = 'ABC', part = PLATE, box = [100, 100, 200, 40]) => ({ screen, moment, live, across, text, part, box });
+  const lookOf = (screen: string, moment: string, live: boolean) => ({ screen, moment, live });
+  const BOTH = [lookOf('a', 'one', false), lookOf('a', 'one', true)];
+  const AWAY = [300, 300, 200, 40];
+
+  it('a word off in a look as the road shows it is met on the road', () => {
+    const one = offAt('a', 'one', true);
+    expect(metWhere(one, [one], BOTH, [])).toBe(MET.road);
+  }, LIMIT_MS);
+
+  it('a word off in a fixed look, with the same word off in the look of the same moment as the road shows it, is met on the road too: the same by its text, by its part or by its place', () => {
+    const one = offAt('a', 'one', false);
+    for (const twin of [offAt('a', 'one', true, false, 'ABC', PICTURE, AWAY), offAt('a', 'one', true, false, 'DEF', PLATE, AWAY), offAt('a', 'one', true, false, 'DEF', PICTURE, [150, 110, 200, 40])]) {
+      expect(metWhere(one, [one, twin], BOTH, []), JSON.stringify(twin)).toBe(MET.both);
+    }
+  }, LIMIT_MS);
+
+  it('a word off in a fixed look whose moment the road shows with no such word off is off in the fixed look only', () => {
+    const one = offAt('a', 'one', false);
+    expect(metWhere(one, [one], BOTH, [])).toBe(MET.fixed);
+    // Another word off on the road, of another text, part and place, is not the same word.
+    expect(metWhere(one, [one, offAt('a', 'one', true, false, 'DEF', PICTURE, AWAY)], BOTH, [])).toBe(MET.fixed);
+  }, LIMIT_MS);
+
+  it('the same word off on the road in the other direction, or in another moment or screen, makes the fixed look\'s word none met on the road', () => {
+    const one = offAt('a', 'one', false);
+    const looks = [...BOTH, lookOf('a', 'two', true), lookOf('b', 'one', true)];
+    for (const other of [offAt('a', 'one', true, true), offAt('a', 'two', true), offAt('b', 'one', true)]) {
+      expect(metWhere(one, [one, other], looks, []), JSON.stringify(other)).toBe(MET.fixed);
+    }
+  }, LIMIT_MS);
+
+  it('a word off in a fixed look whose moment the table holds no look of the road for is not said to be off in the fixed look only: it is not shown', () => {
+    const one = offAt('a', 'one', false);
+    expect(metWhere(one, [one], [lookOf('a', 'one', false)], [])).toBe(MET.unshown);
+    // A look of the road of another moment of the screen shows nothing of this one.
+    expect(metWhere(one, [one], [lookOf('a', 'one', false), lookOf('a', 'two', true)], [])).toBe(MET.unshown);
+  }, LIMIT_MS);
+
+  it('a word off on a screen the door opens with no ride is said so, in its fixed look and in the look the door shows: this check reads no look of the road of it', () => {
+    const fixed = offAt('a', 'one', false);
+    const shown = offAt('a', 'one', true);
+    expect(metWhere(fixed, [fixed, shown], BOTH, ['a'])).toBe(MET.noRide);
+    expect(metWhere(shown, [fixed, shown], BOTH, ['a'])).toBe(MET.noRide);
+    expect(metWhere(fixed, [fixed], BOTH, ['b'])).toBe(MET.fixed);
+  }, LIMIT_MS);
+
+  it('the kinds are five, each a word of its own', () => {
+    expect(new Set(Object.values(MET)).size).toBe(Object.keys(MET).length);
+    expect(Object.keys(MET).sort()).toEqual(['both', 'fixed', 'noRide', 'road', 'unshown']);
+  }, LIMIT_MS);
+
+  it('the check has plain words for each kind, no two the same', () => {
+    const said = Object.values(MET).map((kind) => (MET_SAID as Record<string, string>)[kind]);
+    expect(said.every((words) => typeof words === 'string' && words.length > 0)).toBe(true);
+    expect(new Set(said).size).toBe(said.length);
+  }, LIMIT_MS);
+});
+
+describe('the table of the screens the door opens with no ride', () => {
+  it('names, in every row, a screen with carried layouts, once, and whose reading stands for it', () => {
+    expect(road.no_ride.length).toBeGreaterThan(0);
+    for (const row of road.no_ride) {
+      expect(existsSync(at('src', 'ui', 'layouts', row.screen)), row.screen).toBe(true);
+      expect(row.stands.length, row.screen).toBeGreaterThan(0);
+    }
+    expect(new Set(road.no_ride.map((row) => row.screen)).size).toBe(road.no_ride.length);
+  }, LIMIT_MS);
+
+  it('names no screen that a table of looks of the page check shows as the road shows it: such a look would be read as a look of the road and is none', () => {
+    const named = road.no_ride.map((row) => row.screen);
+    for (const looks of [table.looks, underShade.looks]) {
+      const shown = Object.values(looks).flat().filter((look) => look.live === true && named.includes(look.screen)).map((look) => `${look.screen}/${look.moment}`);
+      expect(shown).toEqual([]);
     }
   }, LIMIT_MS);
 });

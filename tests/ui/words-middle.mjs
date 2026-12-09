@@ -396,6 +396,16 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
 
 export const OFF = OFF_PX;
 
+// WHERE A WORD THAT IS OFF IS MET (the lead's order of Dec 9, 2026, 10:17 AM MT: "your page check says of each off row whether it is off as the road shows it
+// or in the fixed look only"). No player meets a fixed look: it is the composed file drawn unbound, shown by the door from outside alone. The kinds:
+export const MET = { road: 'road', both: 'both', fixed: 'fixed', unshown: 'unshown', noRide: 'noRide' };
+/** What the check says of each kind, in plain words. A stub. */
+export const MET_SAID = {};
+/** Where the off word `one` is met. A stub: the rule follows its tests. */
+export function metWhere(one, offs, looks, noRide) {
+  return '';
+}
+
 // A WORD THE SCREEN SHOWN BETWEEN HOLDS TOO. The page's painter keeps a word made for one screen for the next that shows the same word (src/ui/paint.ts
 // `wordLabel`: by its text, size, weight, colour and so on, wherever it stands). The measure in the page draws a look with its words and again without; a
 // word kept from the screen shown between the two is not drawn anew, so it stands in both pictures and its ink is not read.
