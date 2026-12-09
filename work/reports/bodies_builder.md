@@ -8,6 +8,43 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 9, 2026, 1:16 PM MT, THE LORD'S TOP (the mapper's row O1604, "the lord's `top`"; my pick of the next, mailed 12:51 PM MT; rule 24 of 1:08 PM MT: decided inside my piece)
+
+Code: a5437fe38a4c9b66e7bea3e76351657e2468d8e6 on agent/world-bodies-lord-pulse, two commits over 8ab446f2 (9f691c13, a5437fe3).
+
+WHAT WAS FOUND
+- src/world/bodies/top.ts: bodyTopL and bodyTopOf answered nothing for Castellan Vane. He is no line of PAINTED and none of the big bodies' TOPS.
+
+WHAT IT HOLDS
+- tests/world/bodies/lord-top.test.ts: 6 tests. It lays every pose of lordPainter in each phase, 4 moments a tick, both ways.
+- src/world/bodies/lord-tops.json: his number, written by BODIES_WRITE=1 of that test.
+- src/world/bodies/top.ts: lordTopL; bodyTopL and bodyTopOf ask it before the big bodies' lines.
+
+THE NUMBER (MEASURED by the test, held by it)
+- 3.5126 L, at edge-p2-v6-tell-4, phase 2, card V6, tell, tick 66.
+- Highest frame as packed: 3.4319 L. The breath of a held key adds the rest.
+- 186 frames laid of 186: the looking reaches every key of his part and its outline frame.
+
+PICKS
+- His number is kept in src/world/bodies/lord-tops.json, not in assets-src/body-la1-castellan-vane/top.json. Reason: that folder is the knight's painter's (rule 47). Marked in top.ts at lordTopL. To undo: his top.json there with its owner's yes.
+- No skip where the pack is not made: the test fails and says so. Reason: tools/skips.mjs keeps the tree's list of skips and is not mine.
+
+RED FIRST: on 8ab446f2 with the test alone: 5 failed, 1 passed of 6.
+A RED OF MY OWN, cured before the push: 9f691c13 held 5 skipIf; tests/tools/skips.test.ts 2 failed, 12 passed of 14. a5437fe3 rides the 5 always.
+
+MEASURED on a5437fe3 in /tmp/wt-x, alone, niced, 1:05:36 to 1:15:20 PM MT
+- tsc 0.
+- tests/world/bodies: 102 files, 1,803 passed, 0 failed, 53 skipped.
+- Six heavy files 104 passed. tests/tools/skips 14 passed.
+- Quick list: 24 files, 330 passed.
+- Four files that read a body's top outside my folder (seam-marks, status-row-rest, lord-mark-under-body, bar-over-body): 4 files, 17 passed.
+- Build 0.
+NOT RUN: the whole npm test. No stored ride read. MANIFEST not touched.
+
+WHAT A PLAYER SEES: nothing new. STATED by reading src/scenes/level/model.ts l.5879 to l.5882 and l.5966 to l.5969: the scene asks bodyTopL only where restTopOf is 0, and his painter lays his guard key there. No sheet made.
+
+Takes 0. Free disk 1,497 MB. Working minutes 8852.
+
 ## Dec 9, 2026, 12:50 PM MT, CASTELLAN VANE'S KEYS IN HIS OWN LEVEL, HELD BY A TEST, FOUR WINDOWS (the mapper's row O1604; the lead's b4 of Dec 9, 12:24 PM MT, point 4)
 
 Code and record: 0d5ec5a69689e5ab2b82c909f62ae0b0134fa386 on agent/world-bodies-lord-pulse, over 5d9bb5fb, over main 988badfc.
