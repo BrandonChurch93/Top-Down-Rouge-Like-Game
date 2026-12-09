@@ -486,3 +486,50 @@ describe('the view lays every stand-in of a weapon\'s shape twice about the dim\
     expect(viewModule.dimFacts.runs).toBe(0);
   }, TEST_MS);
 });
+
+describe('the second laying of a run wears the flag of the `standins` view as the first does (row O2188)', () => {
+  /** The parts of a run's two layings in the `standins` view: a painter's coded shapes and a stand-in's. */
+  function flags(look: string): { out: Container[]; inside: Container[] } {
+    const name = PHASE_1_WINDOWS[0];
+    const dev = demoScene(aspectOf(name));
+    dev.state.hazards.length = 0;
+    dev.state.shapes = [];
+    mark(dev.state);
+    shape(dev.state, 1, look, dev.state.rider.pos.x, dev.state.rider.pos.y);
+    const size = windowPx(name);
+    const scene = new viewModule.LevelView();
+    scene.resize(size.width, size.height);
+    scene.tick(dev.state, dev.events);
+    scene.setDiagnostic('standins');
+    scene.draw(dev.state, 0);
+    const box = boxOf(scene);
+    return { out: between(box, 'out'), inside: between(box, 'in') };
+  }
+
+  it('a painted listed look\'s coded shapes wear no flag in either laying', () => {
+    paint(LISTED, listed());
+    const { out, inside } = flags(LISTED);
+    expect(out.length).toBe(ASKED.length);
+    expect(inside.length).toBe(out.length);
+    // The painter laid white: the flag over white is the flag itself, so a flagged part is not white.
+    expect(viewModule.flagged(0xffffff)).not.toBe(0xffffff);
+    for (const g of out) expect(g.tint).toBe(0xffffff);
+    for (const g of inside) expect(g.tint).toBe(0xffffff);
+  }, TEST_MS);
+
+  it('CONTROL: a stand-in\'s shapes wear the flag in both layings', () => {
+    const plain = bed((state, x, y) => {
+      mark(state);
+      shape(state, 1, NOBODYS, x, y);
+    });
+    const colours = between(boxOf(plain.scene), 'out').map((g) => g.tint);
+    const { out, inside } = flags(NOBODYS);
+    expect(out.length).toBeGreaterThan(0);
+    expect(out.length).toBe(colours.length);
+    expect(inside.length).toBe(out.length);
+    out.forEach((g, i) => expect(g.tint).toBe(viewModule.flagged(colours[i]!)));
+    inside.forEach((g, i) => expect(g.tint).toBe(viewModule.flagged(colours[i]!)));
+    // The flag changes the stand-in's colour, so the two readings are apart.
+    colours.forEach((c) => expect(viewModule.flagged(c)).not.toBe(c));
+  }, TEST_MS);
+});
