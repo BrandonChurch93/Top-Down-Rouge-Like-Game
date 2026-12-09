@@ -1,3 +1,87 @@
+## Dec 9, 2026, 11:19 AM MT: THE KNIGHT'S ROOM EASES WITH THE WEIGHTS (the lead's ruling rf13 (2), 10:08 AM, and rf14 (6), 10:31 AM), ONE SMALL SHA WITH src, over e3536029
+
+Branch `agent/rider-field-room-ease`: 6d6e294103ceb554135b02c01fcd56a9ce9645fb (the cure and its tests) and the
+commit of this report on it, the branch's head; under it e3536029824993e5252962171df9c7f6fff576f4 (O2308, handed
+in 10:42 AM), 038879fcb9c5c24689743664b8d082a6b33c5843 (taken, rf13) and main
+988badfcc1f3260a6bc346f61221a67cef699955 (T61); never rebased, never forced. The paths of mine that move:
+src/sim/rider/index.ts, tests/sim/rider/camera-rim.test.ts, this report. No MANIFEST, no stored ride written,
+no PICK new. Free disk 2521 MB (MEASURED `df -m`).
+
+THE RULING: "YES, A JUMP ... the whole view steps at once while a wall comes in, and the ruling says no jump.
+THE CURE as you pick it: the knights room above a fitted ring eased with the weights, over boss_camera_ease_s
+... The rim opened in one step (0.320 L) is covered by the same cure or named as left."
+THE CURE, the easing of that room and nothing else (src/sim/rider/index.ts, three places): the camera's part
+may carry `upFrom`, the room that stood when an ease began in a ring. It is written where an ease begins while
+a ring's view already stands (a ring is there and the weights the last ease went to are not none): a rim that
+came in, a rim that opened again, a window that changed in a fight. Through that ease the room is
+`upFrom + (end - upFrom) x share`, the ease's own share (the one the zoom and the weights go by), where `end`
+is the room of the view the ease goes to (a fitted ring's at the zoom it goes to); the ease over, the key is
+gone and the room is the tick's own again, the same number. An ease that begins from the field (a warning's
+first tick) writes no key and reads as before, to the bit; so does the way back (the fight gone: the key is
+dropped). Reduce motion: the ease is over on its first tick, so the room steps with the zoom, as before.
+THE RIM OPENED IN ONE STEP is covered by the same cure (the reset's ease in all four windows, below).
+WHY `end` IS NOT THE TICK'S OWN ROOM: the first form eased to this tick's room; on the iPad the room then fell
+away and came back with the zoom (the reset's tick 68: 0.0166 L against a bound of 0.0162 L, MEASURED by the
+test). The room now goes one way, and a test holds that.
+
+THE TESTS (tests/sim/rider/camera-rim.test.ts; 11 before, 16 now):
+ - the place eases by no jump at the closing and at the reset in ALL FOUR windows (the guard `if (!roomed(w))`
+   is gone from both; no expect weakened, two made wider);
+ - the bed (1): some window frames the new rim whole, and some both rims;
+ - the room goes one way (1): where both rims are framed whole the view goes the same way on every tick of the
+   closing's ease and the other way on every tick of the reset's;
+ - an ease from the field keeps nothing (1): through a warning, a fight and the way back, on rings of the
+   standard radius, the lord's and the drawn rim, in every window, the camera's part never holds the key;
+ - the kept room is there for that ease alone (1): from the tick the rim comes in to the ease's last tick,
+   gone with its end; gone at once where the fight ends in the ease;
+ - with Reduce motion the room steps with the zoom (1): the tick the rim comes in the view is the view of a
+   fight on the new rim, and nothing is kept.
+RED FIRST (MEASURED 10:43 AM, on the src of e3536029, the two guards gone): 2 of 11 red: the computer's
+closing, tick 0, a step of 0.11215 L against a bound of 0.0439 L; the iPad's closing, tick 0, 0.04884 L against
+0.01622 L. On the cure 16 green (MEASURED 10:45 AM).
+KILLS (MEASURED 10:45:40 to 10:46:13 AM, twelve throwaway changes of the cure laid over the file, src put
+back, read back equal): before the cure (4 red); the room that stood never kept (4); kept at every ease start,
+from the field too (2); kept wherever a ring is, the first tick too (1); not let go where the fight ends (1);
+not let go at the ease's end (2); the end the tick's own room (2); the room held at what stood (4); the room
+that stood read as none (4); by the ease's time, not its share (1); TWO SURVIVE, both the same line read with
+one weight alone (the side-to-side one, the up-and-down one): STATED not a clause: l.470 to 486 set the two
+weights together (both 1, both the blend's share, or both none), so asking either is asking both.
+MY 25 CAMERA FILES on the cure (MEASURED 10:46:25 to 10:47:13 AM): 1,066 tests passed, 0 failed (1,061 on
+O2308 and the 5 new).
+
+STORED RIDES (MEASURED, `node tools/replay.mjs`, alone, niced, 10:48:14 to 11:06:08 AM, on 6d6e2941): 19 of 21
+equal at every checkpoint and the end. The two that differ are the two of O2308, at the same checkpoints AND
+WITH THE SAME PLAYED HASHES as on O2308 alone (b4ff5218, the run of 10:05 to 10:23 AM):
+replays/la7-5-all-seed-0.json from checkpoint 84 of 130 (world tick 29519), played hash e6519d901f7464f6, end
+hash 33e91f01232174ee; judged/la1-10-all-seed-20261203-ipad.json from checkpoint 182 of 191 (world tick
+56533), played hash fd1be31ae449a0ac, end hash 401c65d719dc4d1a. The check's two records (its --json of each run: every file's
+steps, end tick, end hash and end) are equal byte for byte but for the line of the stamp (MEASURED, diff). So THE ROOM'S EASE MOVES NO STORED RIDE of
+its own: the 19 are equal to the stored bits, and the two play to the same hash at the first checkpoint that differs and to the same end hash as under O2308 (their cause
+is O2308's, named there). STATED from that: no stored ride holds an ease that begins in a ring in a window
+that keeps a room (no rim that moves on the computer or the iPad, no window changed in a fight).
+
+STILLS THAT MOVE (STATED, by the code, not by a list of files): only a still taken INSIDE an ease that began in
+a ring, in a window that keeps a room for the knight above a ring framed whole (the computer and the iPad):
+the Sovereign's fight in the boss_camera_ease_s after F3's rim comes in and after it opens again, and any
+fight in the ease after the window changed. There the view stands up to the room's difference (0.32 L at the
+most, the rim opened in one step) from where it stood before, up and down only, and comes to the same rest.
+None at rest; none of an ease from the field (a warning, the way back); none on either phone; none with
+Reduce motion.
+
+THE GATE (MEASURED, alone, niced, on the tree of 6d6e2941): 11:06:54 to 11:19:18 AM: `npx tsc --noEmit` exit 0;
+`npx vitest run tests/sim/rider tests/sim/field`: 119 files passed of 119; 2,318 tests = 2,317 passed + 1
+expected fail, 0 failed, 0 skipped; 724.77 s. Beside it: polls, text edits of this entry's draft (a file
+outside the repo) and one diff of the check's two small records; no other run. (A first start of 11:06:28 AM
+was not niced: stopped within the half minute, its log thrown away, never read.)
+NOT RUN: the whole `npm test`, `npm run build`, the bots. The census of rf13 (3) (a group whose once member
+goes live after another has landed, with no groupUntil): not run, left, as the ruling allows.
+UNKNOWN: which stored stills of the repo were taken inside such an ease (no list read).
+
+HELD, NOT TAKEN (the lead's rf15, 11:14 AM): e3536029 (O2308) is held for the rules round beside e767e7c6; this
+piece "stands on your held line and is held with it". The list of every stored ride that moves with the two
+held shas went to the capture builder by mail (rf15 (4)): the eight of rf11, of which the two of O2308 are
+two; this piece adds none.
+
 ## Dec 9, 2026, 10:42 AM MT: NO LEAD ON A BLENDED AXIS OF A RING (OWED O2308; the lead's ruling Q1 of rf12 (4), 8:56 AM), ONE SMALL SHA WITH src, over 038879fc
 
 Branch `agent/rider-field-ring-lead`: b4ff52180c759cd5ba21aa22c72c4b9fd81f91ec (the cure and its test) and the
