@@ -10,7 +10,7 @@ import { atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, clippedAt, enemyById, firstHit, hitGuarded, hitKindTold, hitOrigin, isHoled, moveRound, noteDeparture, placeFree, seenSpent, shapeBox, shapeHoled, solidCircle, solidGap, solidNormal, solidsOf, touchesHoled, wholeOf } from '../contract/index';
 import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardShape, LaidShape, LandRuleStart, Shape, Solid, SolidHit, SolidShape, State, Tick, ToldBlow, Vec } from '../contract/index';
+import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardMark, HazardShape, LaidShape, LandRuleStart, Shape, Solid, SolidHit, SolidShape, State, Tick, ToldBlow, Vec } from '../contract/index';
 import { beatsBegin, kitCodeOf, kitNameOf, sayAct, sayChain, sayMarks, sayMoment } from './beats';
 import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
@@ -805,6 +805,26 @@ function quakeHole(boss: Enemy, lee: BreakerLee): BoxShape {
  */
 function quakeMark(band: Shape, hole: BoxShape | null): HazardShape {
   return hole === null ? band : shapeHoled(band, hole);
+}
+
+/**
+ * The Quake's printed footprint, the contract's Hazard.mark, under the word `ticks` (src/sim/contract/types.ts,
+ * DANGER_MARK_KINDS: the plan's way A of a Shockwave ring; ENEMIES-bosses.md l.280, card B3, "Tell: Shockwave
+ * ring (FX6-8, way A, LR217) drawn as its full path ... Short ticks run outward along the band"; the lead's
+ * bb11 of Dec 9, 2026, 2:55 PM MT; the marks' painter's MARKS 194, "a mark of the kind with the band's own
+ * shape, from the tell's first tick"). `band` is the band as the hazard's own shape has it on the tick, whole:
+ * a strip left unfilled stays the hole of Hazard.shape alone (HazardMark.shape holds no hole; the scene lists
+ * a hole from Hazard.shape beside the footprint). `from` is the tick the tell began.
+ * PICK (ENEMIES-bosses.md l.280 words the tell's look and l.282 the strike, "Only the band hurts, and only
+ * where it is at that moment"; neither says what the mark is in the strike; the contract's word rules no
+ * front and no kept mark, the contract builder's line of Dec 9, 2026, 3:59 PM MT: "its shape is yours on
+ * each tick"): through the tell the mark is the whole path, written once and not moved; through the strike
+ * it is the band of that tick, so that the scene, which lays an item from a mark's shape where there is one
+ * (src/scenes/level/model.ts, `hazard`), shows the strike as before the word. To undo: the one line of
+ * `runLoop` that writes the mark again in the strike; the whole path then stands marked to the strike's end.
+ */
+function quakePrint(band: Shape, from: number): HazardMark {
+  return { kind: 'ticks', shape: { ...band }, from };
 }
 
 function warcryShape(boss: Enemy, kit: Kit, share: number, whole: boolean): Shape {
@@ -2683,7 +2703,9 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // gap above is set and checked without it, "LR29 is checked on the kit's gap as the kit sets it" (LA7 l.53).
       // The strip is the hole of the Quake's one mark, made here and carried by the hazard (quakeHole).
       own.lee = own.kind === 'breaker' ? leeOf(state, ctx, fight, boss, kit, rider, tellS) : null;
-      layTell(state, ctx, fight, boss, card, quakeMark(quakeBand(boss, own, kit, 1, true, false), own.lee === null ? null : quakeHole(boss, own.lee)), tellS, strikeS);
+      // The band whole is the Quake's printed footprint too, under the word `ticks` (layTell; quakePrint).
+      const band = quakeBand(boss, own, kit, 1, true, false);
+      layTell(state, ctx, fight, boss, card, quakeMark(band, own.lee === null ? null : quakeHole(boss, own.lee)), tellS, strikeS, null, band);
       return;
     }
   }
@@ -2718,8 +2740,9 @@ function leeOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Kit, 
  * becomes the leading body, and the scene still holds the lane to paint ahead of the body and clear behind
  * it (ENEMIES-animation.md l.113 "the lane behind it is cleared"). The frame's own rules do not read the
  * mark; a land's signature reads the lane off it (lane.ts, laneOfMark).
+ * A Quake's band (`ticks`: the Quake Stomp alone) is kept the same way under the word `ticks` (quakePrint).
  */
-function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes, shape: HazardShape, tellS: number, strikeS: number, printed: Lane | null = null): void {
+function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes, shape: HazardShape, tellS: number, strikeS: number, printed: Lane | null = null, ticks: Shape | null = null): void {
   const own = bossOwn(fight);
   const tick = state.clock.tick;
   const liveAt = tick + ctx.ticks(tellS);
@@ -2729,6 +2752,7 @@ function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: At
     ownerId: boss.id, owner: 'boss', attack: card.name, card: card.code, class: card.class, phase: 'tell', shape, liveAt, endAt, once: false,
     raw: rawOf(state, ctx, card.class), own: {},
     ...(printed ? { tellAt: tick, mark: { kind: 'lane' as const, shape: laneBox(printed), from: tick } } : {}),
+    ...(ticks ? { tellAt: tick, mark: quakePrint(ticks, tick) } : {}),
   });
   own.hazard = hazard.id;
   own.phase = 'tell';
@@ -3664,9 +3688,12 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
         }
       } else if (own.attack === 'quake') {
         // The band of this tick with the hole its tell was laid with: the hazard's own, to the bit (quakeHole).
+        // Its printed footprint goes with it: the band of this tick, whole (quakePrint).
         if (hazard) {
           const hole = isHoled(hazard.shape) ? hazard.shape.hole : null;
-          hazard.shape = quakeMark(quakeBand(boss, own, kit, share, false, hole !== null), hole);
+          const band = quakeBand(boss, own, kit, share, false, hole !== null);
+          hazard.shape = quakeMark(band, hole);
+          if (hazard.mark !== undefined) hazard.mark = quakePrint(band, hazard.mark.from);
         }
       } else if (own.attack === 'bulwark') {
         if (hazard) hazard.shape = bulwarkShape(boss, own, kit, share);
