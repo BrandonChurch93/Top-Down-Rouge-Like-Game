@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 3:54 PM MT, Dec 9: THE LIST, rev 220 handed in; the numbers given to two land teams; what rev 221 holds so far
+
+- REV 220 OF `work/OWED.md` is `159b34c01ce397ea6367621f29da5be27605fde2` on `agent/phase2-map`, one commit over rev 219 `874784f8`, `work/OWED.md` alone; pushed 3:53 PM MT, handed in to the lead by its full sha at 3:54 PM MT. No fetch, no merge. `src/data/MANIFEST.json` not moved; no stored ride moves.
+- MEASURED by the rev's script: 1226 open rows of 2377; by wait the lead 341, nothing 502, another owner 194, Brandon 81, not owed 76, UNKNOWN 30, the data 2; 22 rows new (O2356 to O2377), none closed, 13 under another wait.
+- MEASURED on this branch's tree (`5669a0be` and reports over it): `npx vitest run tests/tools/parts` 8 files, 63 passed, 0 failed, 0 skipped; `npm run parts -- --check` PASS. NOT RUN: the whole npm test, tsc, the build.
+- A WORD OF THE PAGE STALE AT ITS PUSH: it says nine mails are kept for rev 221; fifteen were when it was pushed. Said in the hand-in, and it goes into rev 221's faults.
+- PICK, with its reason: two land teams (Land 4, Land 7) asked the row numbers for the `lifts` of their expected fails before rev 221 exists. I gave the rows of rev 220 that hold the same fault (O2359, the director's order on level 4; O2357, the bots lay no loan) and reserved O2378 to O2382 for their new rows, so that no builder waits a rev for a number. Rev 221 lays those rows under those numbers; the next free id is O2384 (O2383 is the Land 7 team's row F).
+- PICK, with its reason: a giant of LR74 that a land team cures itself gets a row of its own under that team (O2378, the Land 4 team's two); O2358 stays the enemies' builder's for the giants no team names as its own. One fault, one curer, one row.
+- NEXT, in this order: the state by land for `level.enemy.flash` (row O2369), a failing test first, by 6:00 PM MT; then rev 221.
+- Free disk 1316 MB at 3:53 PM MT.
+
 ## 3:28 PM MT, Dec 9: THE LIST, rev 220 under way (no hand-in: a note of where it stands, and my picks in it)
 
 - BOTH RULE REVS OF THE REGISTER ARE TAKEN, by the lead's mails of 3:05 PM MT (`c25d6ba9`) and 3:17 PM MT (`5669a0be`, which rides B1 in place of the first). STATED by his mails, kept as files.
