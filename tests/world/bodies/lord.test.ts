@@ -402,6 +402,14 @@ describe('A HIT INSIDE A FLINCH IN COURSE DOES NOT BEGIN IT ANEW (the lead\'s ru
     expect(keysOver({ state: 'rest', hitAt: 0, picture: 2 }, 0, whole + 1)).toEqual(['p2-flinch-1', 'p2-flinch-2', 'p2-rest-1']);
   });
 
+  it('THE ITEM\'S OWN WORD IS READ (src/contracts/world.ts, `flinchAt`, the contract builder\'s 074740b1; the scene\'s 467fea40): by his painter a hit on the flinch\'s last tick begins none, and with no such word on the item the flinch runs from his last hit', () => {
+    const late = whole - 1;
+    // the item of a scene that says the tick: the flinch of tick 0 ends, the hit of its last tick begins none
+    expect(keysOver({ state: 'rest', hitAt: late, flinchAt: 0, picture: 2 }, late, whole + 1)).toEqual([`p2-flinch-${n}`, 'p2-rest-1']);
+    // RED CONTROL: the same item without the word begins the flinch anew at that hit
+    expect(keysOver({ state: 'rest', hitAt: late, picture: 2 }, late, whole + 1)).toEqual(['p2-flinch-1']);
+  });
+
   it('in a tell the key stays the card\'s own whatever the two ticks say', () => {
     const c = ticksOf(timesOf(section.cardHeading['V1']!).tellS);
     expect(keyOf({ id: 0, state: 'tell', card: 'V1', stateSince: 0, until: c, phase: 1, open: false, hitAt: 0, flinchAt: 0 }, 0)).toBe('p1-v1-tell-1');
