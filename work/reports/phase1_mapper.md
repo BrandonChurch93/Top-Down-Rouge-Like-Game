@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 1:34 PM MT, Dec 9: OWED rev 218 in the making (no hand-in yet)
+
+- SCOPE, firm once its store is built: eleven mails of 12:51 PM to 1:32 PM MT, Dec 9, each kept as a file: the lead's RULE 24 (1:08 PM) and ten of builders (the marks' painter's two, the capture's builder's three, the sandbox prober's, the rider and field's, the contract's, the effects' painter's, the data's).
+- MEASURED for it, niced, on `agent/parts` 9502f0f1, which holds main 988badfc and differs from it in no file under `src`, `tools`, `config`, `tests/capture`, `tests/world` (by `git diff --name-only`): `npx vitest run` of five named files of `tests/capture` (words, walk-made-up, walk-holds, clip-route, judged-set): 5 files, 154 passed, 0 failed; `tests/world/effects/steel.test.ts`: 1 file, 29 passed, 0 failed. No whole run.
+- PICKS so far, each with its reason (RULE 24):
+  - Four rows said answered by their owners are closed, each on a NAMED TEST OF MAIN read and run by me, never on a reading alone (the lead's word of 9:25 PM, Dec 6): O1599, O1249, O1725 (the capture's builder's), O584 (the effects' painter's).
+  - O1743, O1715, O1983 go from nothing to the lead and are not closed: each has its owner's half made and on main, and a half left that is asked of the lead (the app's half; whether a ride by a probe closes a row; his held ruling on the word of the launch).
+  - O440 and O1335 stay their owners' on nothing: a test made and not said handed in; a gate's line measured not green.
+  - The data's builder asked a row of its own for the binding of the receipt's key: none is opened, since row O2200 holds that binding as its last step.
+  - RULE 24 moves no row by itself: from here I cannot tell which open question lies inside a builder's piece; a row goes back to its owner when his own line says he builds on his pick.
+- A FAULT OF MINE, found in this work: O1715 (the road by a player's hands) stood on nothing since Dec 6 though its ride and its record have been on main three days. Its record names nine places where the road misleads; they are NOT laid place by place yet. That is my next row after this rev (RULE 24 (6)).
+- Free disk 1,216 MB at 1:34 PM MT (MEASURED by `df`).
+
 ## 1:20 PM MT, Dec 9: OWED rev 217 handed in
 
 - REV 217: `80296947b238b935746e052cd2085fc6c7af7298` on `agent/phase2-map`, one commit over rev 216 (`2f16e3c3`), `work/OWED.md` alone; written 1:11 PM MT, pushed 1:18 PM MT, handed in to the lead by mail at 1:19 PM MT (each a clock read). `src/data/MANIFEST.json` NOT moved; no ride stored, none moved. No fetch, no merge.
