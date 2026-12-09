@@ -4,6 +4,99 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE RECEIPT ON MAIN (LR385): an abandoned ride's line in the room the Resume card left (Dec 9, 2026, 4:15 PM MT, clock read)
+
+The lead's s2n of Dec 9, 1:51 PM MT ("the receipt line on Main: your picks, build them") and s2p of 3:17 PM MT
+("Next as you name it: the receipt line on Main, a failing test first"); the screens app builder's word of
+2:55 PM MT by the lead's sa20 (2) ("no line where nothing was kept; at 0 gold Main shows no receipt ... The
+failing test first is yours (main_menu.ts); on my side I lay `receipt` on MainView only where the amount kept
+is above nothing"). One head over 016e15ad: 94c58421 (red: 6 failed, 1 passed of 7), a9616092 (the cure), this
+record after them. Files of mine: `src/ui/binders/main_menu.ts` (lent for this row), the new
+`tests/ui/binders/main-receipt.test.ts`. No stored ride moved; MANIFEST not moved; no carried layout touched; no
+state of parts/PARTS.json moved; no new skipIf.
+
+### What the plan says, and what was there
+
+- STATED game-plan/GAME-PLAN-text.md l.370: `menu.abandon.receipt`, room 312/16/2, "Main menu after Confirm from
+  Resume". SCREENS-menus.md l.483 ("On Confirm, show `Run abandoned. 266 gold kept.` ... Resume disappears") and
+  l.579 ("Confirm from Resume goes to Main with the receipt"). LEAD-RULINGS.md LR385: the line "stands in the
+  room the Resume card has just left, so nothing else moves, and stays until the player leaves Main. It is not a
+  passing notice: it is the receipt of a thing the player just chose, and it covers nothing."
+- MEASURED before: no file of Main is composed with the line, the view named none, and after ABANDON the page
+  stood on the Main of no ride (the head with its seal, the column higher): the receipt was never shown.
+
+### What is built (the binder's side; the app lays `receipt` on the view, the screens app builder's side)
+
+- `MainView.receipt?: Receipt` (`{ key, amount }`), `ABANDONED` (the key), `receiptOf(view)` (null beside a ride
+  kept and where nothing was kept), `leftMain(view)` (the view as Main is left: no receipt, the tip shut).
+- `momentOf`: a view with a receipt stands on the Resume card's file of its banner (`saved`, `second_tab`,
+  `cannot_save_saved_not_approved`), so every other piece stands where it stood beside the card.
+- `show` lays the receipt in the card's room and takes the card away (`layReceipt`); `viewOf` carries the
+  receipt while the account holds no ride; `press` keeps it on a step that stays on Main and drops it on every
+  step that opens another screen.
+- Held by tests/ui/binders/main-receipt.test.ts (7 tests over the 36 card files, the four windows at the three
+  Text sizes): the line is there once with its amount; the card is gone and no other top-level piece moved;
+  the plate stands inside the card's room; the line is drawn whole at its size (lines told against the
+  plate's height, by the composer); none at no gold and none beside a ride; kept on a stay, dropped on an open.
+
+### PICKS (rule 24, inside my piece; each with its reason)
+
+1. WHAT THE LINE WEARS (no plan line names it; bare words on the painting stand on no plate's face): Main's own
+   notice of the same window and Text size, read from the sibling file `locked_row_tooltip`: on the upright
+   phone the kit's `plate.notice` with its two studs, in the other windows the words-plate `tooltip`, without
+   its pointer (a receipt points at nothing). One look for what Main tells its player; every measure the file's.
+2. WHERE IT STANDS (LR385 names the room, not the place in it): at the FOOT of the card's room, on the room's
+   middle, so it reads with the menu under it, as the upright phone's lock notice stands over LEVEL SELECT.
+3. ITS SIZE: the model's own type, never smaller (GAME-PLAN-text.md l.34); as wide as its line and what the
+   model keeps at the words' ends, never wider than the card's room; there it breaks at the sentence's end
+   (STATED, my probe: two lines at Text size 150 on both phones, one everywhere else; the test holds that the lines told fit the plate).
+4. LEVEL SELECT wears the gold of the Main of no ride (its sibling under the same banner) in its own box: with
+   the card gone it is the one gold control, as on every Main without a ride. Its box is the same in all 36.
+5. NOT BESIDE IT: the lock tip and VIEW VICTORY are not shown on the card's files today, so not beside the
+   receipt either (the gap is the card files' own, older than this row; said, not cured here).
+6. WHEN IT GOES: on every press that opens another screen; kept on a press that stays (a locked door's tip).
+
+### For the screens app builder (his side)
+
+On ABANDON confirmed from Resume, where the gold kept is above nothing: the view Main stands on carries
+`receipt: { key: ABANDONED, amount }` (the gold kept). `viewOf(account, was)` carries it on; `leftMain(view)` is
+the view to keep when Main is left by a road that is not `press` (the gear, Back). Nothing else is asked.
+
+### What a player sees (STATED: live stills of a scratch build; the receipt set on the view by a probe)
+
+The sheet /tmp/one/rcpt/sheet-receipt.jpg (not committed; 15 stills, each unlike every other by the script):
+per window the card, Main as it stands today after the run is gone, and the receipt; at Text size 150 on the
+iPad and both phones. The road of the stills is Defeat's MAIN MENU with the probe's receipt, not ABANDON's own
+(that road needs the app's side). No still is called finished: the look sample is not approved.
+
+### Seen on the way, not mine (said to their owners)
+
+- STATED (the stills): the `NEW` badge over STORE stands on every Main with the Resume card and on none
+  without: the card files compose it and the binder binds it to nothing (SCREENS-menus.md l.113: "`NEW` is
+  earned, not a sale tag"). Main's binder beyond the receipt is the screens app builder's: told to him.
+- UNKNOWN: in 2 of 8 stills taken about 1.6 s after Main opened from Defeat the rider's picture was not yet
+  drawn; at 5 s it was, in both. A slow machine or a late picture: not measured.
+
+### NOT DONE
+
+- The app's side (the receipt on the view at ABANDON): the screens app builder's.
+- chest.282, the bare ribbon of a view of five (KIT 120 dc998b19): my way agreed with the kit builder (the
+  chest's binder lays `section.strip.iron.tall.bare` by name); it needs his register row under my head and his
+  child at the same landing (his let_go test is red in my tree until then). Asked of the lead.
+- parts/struck/screens_helper_2.tsv: waits on the lead's word that the rule rev is landed.
+- The looks owed by s2j; the mapper's ten rows (O1820 O1821 O1822 O2115 O2215 O2218 O2283 O2284 O2295 O2337).
+
+### MEASURED on a9616092fabe9be027e39bd2336ce1c8215aa6ea (the code of this head; this record is the one file after it)
+
+- My list (tests/ui, tests/world/kit, the tests of tests/app, tests/capture, tests/doorways, tests/packs,
+  tests/page and tests/tools that read Main or my screens; not the whole `npm test`, by the lead's word on disk):
+  428 files, 427 passed, 0 failed, 1 skipped; 5,168 tests, 5,143 passed, 20 expected fail, 5 skipped; exit 0.
+- `npx tsc --noEmit -p .` 0; `node tools/plan-values.mjs --check` 0; `npm run build` 0;
+  `node src/ui/carry-layouts.mjs --check` 0; `python3 -B pipeline/compose/panel_rules.py --check` 0;
+  `python3 tests/ui/frame-faces.py --check` 0; `node tools/skips.mjs --check` 0.
+- The red, 94c58421: tests/ui/binders/main-receipt.test.ts 6 failed, 1 passed of 7.
+- Disk 2,888 MB free at the end of the list.
+
 ## THE LOOK SAMPLE'S ROWS (the pillar's soft head, the pointed rule from the kit) AND O2315 (a scroll's end) (Dec 9, 2026, 3:07 PM MT, clock read)
 
 The lead's s2n of Dec 9, 1:51 PM MT ("LOOK SAMPLE FIRST ... FOR EACH ID THAT IS YOURS: if a player of level 1
