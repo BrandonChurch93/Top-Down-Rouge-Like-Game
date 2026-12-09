@@ -22,11 +22,12 @@
 // it stood at the tick's start; the hit's origin is that start (the PICK of spiked_flail.ts l.49, under the
 // manager's ruling of Dec 2, 2026, Part 1 point 1).
 //
-// NOT WRITTEN IN, A FINDING MAILED TO THE LEAD (Dec 9, 2026, 3:49 AM MT) AND NOT CURED: under Attack speed the
-// Evolved row's two balls pass a foe oftener than the re-hit gate lets a foe be hit, and the gate is one a foe
-// for both balls, so every second pass is shut out. "One hit a ball a pass under the most Attack speed" is
-// held below for the rows whose passes are no nearer than the gate (the rows of one ball, as the data stands);
-// the Evolved row waits on the lead's ruling.
+// THE RE-HIT GATE IS A BALL'S OWN (the lead's ruling of Dec 9, 2026, 3:57 AM MT, on the finding mailed 3:49 AM:
+// "The gate is a balls own; one gate a foe for both balls is a fault of the code against l.84 and l.266. THE
+// CURE IS ORDERED: the gate keyed by ball and foe."). As it was built, the gate was one a foe for every ball:
+// under Attack speed the Evolved row's two balls pass a foe oftener than the gate's time, so every second pass
+// was shut out. The clauses of the cure stand at the foot of each row's tests; they were written first and were
+// red on the code as it stood, on the Evolved row (work/reports/weapons_builder.md).
 //
 // The beds stand on the view of 1 BY NAME (helper.ts, weaponFixture: BED_VIEW; most_build.ts, builtMost). The
 // two tests of the radial hold lay the window at 1.00x by hand (state.view.base, as pyre_nova.test.ts and
@@ -58,6 +59,12 @@ const WATCH = 4;
 const LEG = 3;
 /** Where a body stands round the circle from the facing, with the clock, as a share of a turn: clear of the ball's first place and of a circle's end. The test's own. */
 const ASIDE = 1 / 4;
+
+/** The builds the gate's clauses are run under. The test's own. */
+const BUILDS: Most[][] = [[], ['speed'], ['speed', 'area']];
+const told = (most: Most[]): string => (most.length ? `the most of ${most.join(' and ')} a build holds` : 'no gain of the build');
+/** A Flail of one ball: the count the as-built hold of the gate's name is written for. The test's own. */
+const ONE_BALL = 1;
 
 /** The ways the knight has last ridden when the weapon is taken, each a share of a full turn from the way a run starts. The test's own. */
 const FACINGS: { name: string; turn: number }[] = [
@@ -154,6 +161,11 @@ describe('the premise of these tests: the data and the test\'s own counts agree'
       expect(1 / b.count).toBeGreaterThan(ASIDE);
     });
   }
+  it('the data reaches the case the gate\'s clauses are written for: on some row, under the most Attack speed, a ball passes a foe sooner after the last ball than the gate\'s time; and no ball\'s own circle is shorter than the gate', () => {
+    const passes = rows.map((r) => bed(r, ['speed'])).map((b) => b.period / b.count);
+    expect(Math.min(...passes)).toBeLessThan(settingNumber('weapon_rehit_gate_s'));
+    for (const r of rows) expect(bed(r, ['speed']).period, r.label).toBeGreaterThan(settingNumber('weapon_rehit_gate_s'));
+  });
   it('the most Attack speed and the most Area a build holds are more than none', () => {
     expect(builtMost(ID, rows[0]!, 'speed').state.build.derived.attackRateMult).toBeGreaterThan(builtMost(ID, rows[0]!).state.build.derived.attackRateMult);
     expect(builtMost(ID, rows[0]!, 'area').state.build.derived.areaMult).toBeGreaterThan(builtMost(ID, rows[0]!).state.build.derived.areaMult);
@@ -277,17 +289,73 @@ for (const r of rows) {
       }
     });
 
-    // WRITTEN FOR THE ROWS whose balls, under the most Attack speed, pass a foe no oftener than the re-hit gate:
-    // on them the plan's gate (a ball's own, l.84) and the built gate (one a foe) ask the same thing. The row
-    // where they part (the Evolved row, as the data stands) is NOT WRITTEN IN: the finding at the head of this
-    // file, which waits on the lead's ruling.
-    const fast = bed(r, ['speed']);
-    if (fast.period / fast.count >= settingNumber('weapon_rehit_gate_s')) {
-      it('with the most Attack speed a foe on the chain takes one hit a shortened circle', () => {
-        const b = bed(r, ['speed']);
+    it('with the most Attack speed a foe on the chain takes one hit a ball a shortened circle', () => {
+      const b = bed(r, ['speed']);
+      body(b, ASIDE, b.chain);
+      run(b.fx, ticksOf(b, WATCH), liftMarks);
+      expect(b.fx.hits.length).toBe(WATCH * b.count);
+    });
+  });
+
+  describe(`the Spiked Flail's re-hit gate is a ball's own, ${r.label} (BALANCE-weapons.md l.84, l.266; the lead's ruling of Dec 9, 2026, 3:57 AM MT)`, () => {
+    for (const most of BUILDS) {
+      it(`with ${told(most)}, the hits of a foe on the chain come a ball's pass apart: one ball's hit shuts no other ball out`, () => {
+        const b = bed(r, most);
         body(b, ASIDE, b.chain);
         run(b.fx, ticksOf(b, WATCH), liftMarks);
+        // A ball's pass, in ticks: the circle over the row's count of balls.
+        const pass = b.period / b.count / stepSeconds();
         expect(b.fx.hits.length).toBe(WATCH * b.count);
+        for (let i = 1; i < b.fx.hits.length; i++) {
+          const gap = b.fx.hits[i]!.tick - b.fx.hits[i - 1]!.tick;
+          expect(gap, `hit ${i}`).toBeGreaterThanOrEqual(Math.floor(pass));
+          expect(gap, `hit ${i}`).toBeLessThanOrEqual(Math.ceil(pass));
+        }
+      });
+    }
+
+    for (const size of ['enemy_boss_hurt_radius_L', 'enemy_lord_hurt_radius_L'] as const) {
+      it(`under the most Attack speed a big target in reach takes one hit a ball a pass (l.266): a body of \`${size}\`, stood where the ball touches it longest, is hit ${WATCH} times a ball in ${WATCH} circles`, () => {
+        const b = bed(r, ['speed']);
+        const reach = b.ball + settingNumber(size);
+        expect(b.chain).toBeGreaterThan(reach);
+        const foe = body(b, ASIDE, Math.sqrt(b.chain * b.chain - reach * reach), 'boss');
+        foe.hurtRadius = settingNumber(size);
+        // The premise: the ball's first place is clear of it.
+        expect(apart(foe.pos, due(b, 0))).toBeGreaterThan(reach);
+        run(b.fx, ticksOf(b, WATCH), liftMarks);
+        expect(b.fx.hits.length).toBe(WATCH * b.count);
+      });
+    }
+
+    for (let i = 0; i < rowSetting('w_flail_balls', r); i++) {
+      it(`the gate is still a gate: a foe that ball ${i} rests on is hit by it once a gate's time, not on every tick`, () => {
+        const b = bed(r);
+        const foe = body(b, ASIDE, b.chain);
+        const gate = b.fx.ctx.ticks(settingNumber('weapon_rehit_gate_s'));
+        // The foe rides round with the ball: laid on the ball's place of every tick before the tick is run.
+        const ticks = WATCH * gate;
+        for (let n = 0; n < ticks; n++) {
+          const at = due(b, n, i);
+          foe.pos = { x: at.x, y: at.y };
+          foe.prev = { x: at.x, y: at.y };
+          run(b.fx, 1, liftMarks);
+        }
+        expect(b.fx.hits.length).toBe(WATCH);
+        for (let k = 1; k < b.fx.hits.length; k++) expect(b.fx.hits[k]!.tick - b.fx.hits[k - 1]!.tick, `hit ${k}`).toBe(gate);
+      });
+    }
+
+    if (rowSetting('w_flail_balls', r) === ONE_BALL) {
+      // AS BUILT, held so that the cure moves nothing of a Flail of one ball (the lead's order, (a)): a state
+      // carried from before the cure (a stored ride, a save) reads the same after it.
+      it('a Flail of one ball carries its gate as it did before the cure: under the name `gate`, the foe\'s id against the tick it may be hit again', () => {
+        const b = bed(r);
+        const foe = body(b, 0, b.chain);
+        run(b.fx, 1);
+        expect(b.fx.hits.map((h) => h.enemyId)).toEqual([foe.id]);
+        expect(Object.keys(b.fx.slot.own).sort()).toEqual(['angle', 'gate']);
+        expect(b.fx.slot.own['gate']).toEqual({ [foe.id]: b.fx.hits[0]!.tick + b.fx.ctx.ticks(settingNumber('weapon_rehit_gate_s')) });
       });
     }
   });

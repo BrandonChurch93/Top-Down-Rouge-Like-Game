@@ -21,8 +21,8 @@
 //   l.312: "Aim: Nearest within 7.0 L; holds when nothing is in reach. Stats: everything counts: Damage, Attack
 //     speed, Area (arrow size only, not range), Projectile count (Quiver), Projectile speed and pierce
 //     (Fletching), Critical hits; Duration does nothing. Big targets: full damage plus the evolved bonus."
-//   l.66: "`aim_reach_nearest_L` = 7.0 (L): reach for Nearest ..., measured centre to centre."
-//   l.69: "`aim_view_margin_L` = 1.0 (L): a foe is a target only while its centre is inside the view plus this
+//   l.68: "`aim_reach_nearest_L` = 7.0 (L): reach for Nearest ..., measured centre to centre."
+//   l.71: "`aim_view_margin_L` = 1.0 (L): a foe is a target only while its centre is inside the view plus this
 //     margin".
 // game-plan/BALANCE-build.md l.35 ("period = max(cooldown_min_s, row_period / (1 + p_attack_speed + Hourglass))").
 //
@@ -30,12 +30,15 @@
 // words): the arrow leaves on the tick the draw is over and flies its first stretch on that same tick; it
 // hits along its whole path of a tick; a prop in its path is given to the field and spends none of its hits.
 //
-// TWO RULINGS OF THE LEAD HELD HERE (his mail of 7:36 AM MT, Dec 9, 2026):
-//   l.302 is the count with no gain of Attack speed: "THE ROWS HOLD AND l.302 GIVES WAY ... no cap is built".
-//     Under Attack speed the arrows alive are as many as the rows give: the test of it reckons the count from
-//     the row's speed, the range and the scaled cooldown, and says the count in its name.
-//   A target that has left the reach by the release: "no arrow leaves and the cooldown is spent, as built: the
-//     draw was made."
+// TWO RULINGS OF THE LEAD HELD HERE:
+//   l.302 is the count with no gain of Attack speed (his mail of 7:36 AM MT, Dec 9, 2026): "THE ROWS HOLD AND
+//     l.302 GIVES WAY ... no cap is built". Under Attack speed the arrows alive are as many as the rows give:
+//     the test of it reckons the count from the row's speed, the range and the scaled cooldown, and says the
+//     count in its name.
+//   A target that has left the reach by the release (his mail of 8:56 AM MT, Dec 9, 2026, which turns his own
+//     of 7:36 AM on l.312, "holds when nothing is in reach"): "where nothing is in reach at the release, no
+//     arrow leaves and NO cooldown is spent; the bow stands ready as at a full cooldown and the shot starts anew
+//     on the step a foe is in reach, the arrow a draw later".
 //
 // The beds stand on the view of 1 BY NAME (helper.ts, weaponFixture: BED_VIEW; most_build.ts, builtMost). The
 // tests of the view's margin lay the view by hand, narrower than the aim's reach, and say so; no other test
@@ -324,7 +327,7 @@ for (const r of rows) {
     }
   });
 
-  describe(`the Longbow's aim, ${r.label} (BALANCE-weapons.md l.66, l.69, l.287, l.300, l.312)`, () => {
+  describe(`the Longbow's aim, ${r.label} (BALANCE-weapons.md l.68, l.71, l.287, l.300, l.312)`, () => {
     it('a foe a hair inside the reach is shot at; with a foe a hair past it the bow holds', () => {
       const inside = bed(r);
       foe(inside, reach * (1 - HAIR));
@@ -373,31 +376,74 @@ for (const r of rows) {
       expect(flying(b).length).toBe(b.arrows);
     });
 
-    it('a target that has left the reach by the release: no arrow leaves and the cooldown is spent (as built, the lead\'s ruling of 7:36 AM MT Dec 9, 2026): though it is back in reach on the next tick, the next arrow leaves a whole cooldown and a draw after the first shot began', () => {
-      const b = bed(r);
-      // The premise: the draw is over more than a tick before the next shot begins.
+    /** A shot begins with a foe in reach, and the test holds the foe a hair past the reach through the draw and the tick of the release: no arrow leaves. Gives the foe and its place in reach. */
+    const lostShot = (b: Bed): { target: Enemy; home: Vec } => {
+      // The premise: the draw is over more than a tick before the next shot would begin.
       expect(b.gap).toBeGreaterThan(b.draw + 1);
       const target = foe(b, reach * (1 - HAIR));
       const home = { ...target.pos };
       const o = off(b, reach * (1 + HAIR));
       // The shot begins on the first tick, the foe in reach.
       run(b.fx, 1);
-      // The test moves it a hair past the reach for the rest of the draw and the tick of the release.
       target.prev = { ...target.pos };
       target.pos = { x: b.fx.state.rider.pos.x + o.x, y: b.fx.state.rider.pos.y + o.y };
       for (let n = 1; n <= b.draw; n++) {
         run(b.fx, 1);
         expect(flying(b), `tick ${n}`).toEqual([]);
       }
-      // Back in reach from the tick after the release.
-      target.prev = { ...target.pos };
-      target.pos = home;
-      for (let n = b.draw + 1; n < b.gap + b.draw; n++) {
+      return { target, home };
+    };
+    /** The test brings the foe back to its place in reach before the next tick is run. */
+    const back = (at: { target: Enemy; home: Vec }): void => {
+      at.target.prev = { ...at.target.pos };
+      at.target.pos = { ...at.home };
+    };
+
+    it('a target that has left the reach by the release (l.312, the lead\'s ruling of 8:56 AM MT Dec 9, 2026): no arrow leaves and no cooldown is spent: the foe is back in reach on the next tick, the shot starts anew on that tick and the arrow leaves a draw later', () => {
+      const b = bed(r);
+      const at = lostShot(b);
+      // Back in reach from the tick after the release: the shot starts anew on it.
+      back(at);
+      for (let n = 0; n < b.draw; n++) {
         run(b.fx, 1);
-        expect(flying(b), `tick ${n}`).toEqual([]);
+        expect(flying(b), `tick ${n} of the new draw`).toEqual([]);
       }
       run(b.fx, 1);
       expect(flying(b).length).toBe(b.arrows);
+    });
+
+    it('after a shot lost at the release the bow stands ready as at a full cooldown, however long the wait: the foe comes back after a cooldown and a half, the shot starts on that tick and the arrow leaves a draw later', () => {
+      const b = bed(r);
+      const at = lostShot(b);
+      const wait = b.gap + Math.floor(b.gap * DRIFT);
+      for (let n = 0; n < wait; n++) {
+        run(b.fx, 1);
+        expect(flying(b), `tick ${n} of the wait`).toEqual([]);
+      }
+      back(at);
+      for (let n = 0; n < b.draw; n++) {
+        run(b.fx, 1);
+        expect(flying(b), `tick ${n} of the new draw`).toEqual([]);
+      }
+      run(b.fx, 1);
+      expect(flying(b).length).toBe(b.arrows);
+    });
+
+    it('the shot that starts anew after a lost one spends its cooldown from its own start: with the foe in reach from then on, the next arrows leave one scaled cooldown after the first ones, and none between', () => {
+      const b = bed(r);
+      // The premise: an arrow at this foe is spent before the next shot's arrows leave, so that the arrows seen on a tick are one shot's.
+      expect(flightTicks(b)).toBeLessThan(b.gap);
+      const at = lostShot(b);
+      back(at);
+      const left: number[] = [];
+      let before: number[] = [];
+      for (let n = 0; n <= b.gap + b.draw; n++) {
+        run(b.fx, 1);
+        const now = flying(b).map((a) => a.id);
+        if (now.some((id) => !before.includes(id))) left.push(n);
+        before = now;
+      }
+      expect(left).toEqual([b.draw, b.gap + b.draw]);
     });
 
     it(`the row's arrows (${rowSetting('w_longbow_count', r)}) go one at each of the nearest foes, and the foes further off get none`, () => {
@@ -441,7 +487,7 @@ for (const r of rows) {
 
     // THESE TWO TESTS ARE ABOUT THE VIEW and lay it by hand: a view as wide and as high as the aim's reach, so
     // that a foe can stand in reach and outside the view and its margin. They stand on no start value of the data.
-    it('a foe in reach whose centre is outside the view and its margin is no target (l.69): with it alone the bow holds', () => {
+    it('a foe in reach whose centre is outside the view and its margin is no target (l.71): with it alone the bow holds', () => {
       const b = bed(r);
       b.fx.state.view.w = reach;
       b.fx.state.view.h = reach;
@@ -456,7 +502,7 @@ for (const r of rows) {
       }
     });
 
-    it('a foe in reach outside the view and its margin starts no shot and spends no cooldown (l.69): when it comes into view after a wait, the shot starts on that tick and the arrow leaves a draw later', () => {
+    it('a foe in reach outside the view and its margin starts no shot and spends no cooldown (l.71): when it comes into view after a wait, the shot starts on that tick and the arrow leaves a draw later', () => {
       const b = bed(r);
       b.fx.state.view.w = reach;
       b.fx.state.view.h = reach;
@@ -478,7 +524,7 @@ for (const r of rows) {
       expect(flying(b).length).toBe(b.arrows);
     });
 
-    it('a foe in reach outside the view and its margin draws no arrow (l.69): with a foe in view further off, every arrow leaves at the one in view', () => {
+    it('a foe in reach outside the view and its margin draws no arrow (l.71): with a foe in view further off, every arrow leaves at the one in view', () => {
       const b = bed(r, QUIVER);
       b.fx.state.view.w = reach;
       b.fx.state.view.h = reach;
