@@ -90,6 +90,14 @@ export interface SeenHazard {
   lastPhase: string;
   /** The first tick the watcher saw it live; NO_TICK when it never did. */
   liveSeen: number;
+  /**
+   * The first tick the watcher saw it not spent in a fight whose field was cleared (the warning past the
+   * fight's own clearAt, or any stage after the warning); NO_TICK when it never did. With it: the stage the
+   * fight stood in on that tick, and the ticks from the clearing to that tick.
+   */
+  clearedSeen: number;
+  clearedStage: string | null;
+  clearedBy: number;
 }
 
 /** A hand as the watcher first saw it open. */
@@ -155,6 +163,7 @@ export class Watcher implements BedRider {
           makerBody: maker?.body ?? null, makerForm: maker?.form ?? null, makerRole: maker?.role ?? null, makerTougher: maker?.tougher === true,
           tick, wave, liveAt: h.liveAt, endAt: h.endAt, shape: JSON.parse(JSON.stringify(h.shape)) as unknown,
           inFight: state.boss !== null, lastTick: tick, lastPhase: h.phase, liveSeen: NO_TICK,
+          clearedSeen: NO_TICK, clearedStage: null, clearedBy: NONE,
         };
         this.hazardById.set(h.id, was);
         seen.hazards.push(was);
@@ -162,6 +171,14 @@ export class Watcher implements BedRider {
       was.lastTick = tick;
       was.lastPhase = h.phase;
       if (h.phase === 'live' && was.liveSeen === NO_TICK) was.liveSeen = tick;
+      // The clearing is done on the first tick the clock stands on the fight's clearAt or past it (the
+      // contract's BossFight.clearAt); the watcher reads before the step, so "past it" is the tick after.
+      const fight = state.boss;
+      if (fight !== null && fight.clearAt !== undefined && tick > fight.clearAt && h.phase !== 'spent' && was.clearedSeen === NO_TICK) {
+        was.clearedSeen = tick;
+        was.clearedStage = fight.stage;
+        was.clearedBy = tick - fight.clearAt;
+      }
     }
     for (const [key, count] of Object.entries(standing)) {
       const most = seen.mostAtOnce[key];

@@ -7,16 +7,55 @@
 // WRITTEN OUT, never read by a test: when the machine's environment names LA2_SEEN, what the watcher saw
 // is written as JSON into that folder (a path from the repo's root; out/work/ is git-ignored), for the
 // team's reading of the plan against the ride. Nothing is written when it is not named.
+// TWO CLAUSES OF THE LAND'S RULE ARE HELD ON EVERY LEVEL'S RIDE (the land team's reading of the plan against
+// the rides), on the slowing patches the watcher saw (the land's Briar Snags and the Elder Briar Witch's
+// Hex-Cross Root Glyph; a patch that slows is the land's own thing, no other body of the land lays one):
+// - THE SITE'S REST (game-plan/ENEMIES-behaviours.md l.523: "use `LandRule.SiteRest` 1.50 s from the end of
+//   the live phase before the same footprint may host another instance (any intersection of shapes counts
+//   as the same site)"; game-plan/ENEMIES-elites.md l.143, the glyph: "obeying `LandRule.SiteRest` 1.50 s").
+//   The rest is read from the data by its name.
+// - D3, NO SLOWING PATCH IS LAID OVER ANOTHER (ENEMIES-behaviours.md l.519: "Newly placed rule effects may
+//   not overlap another pending or live rule footprint, or obscure another mark"; ENEMIES-elites.md l.143,
+//   the glyph: "obeying `LandRule.SiteRest` 1.50 s, no overlap ... 1.16 L to a solid or another patch").
+//   Two patches are over one another when their two circles meet while the first laid still waits or
+//   stands. Only the meeting is held here, not the 1.16 L between a glyph and another patch.
+// - D4, THE LAND'S EFFECTS ARE DROPPED AT THE ARENA'S BOUNDARY (ENEMIES-behaviours.md l.517: "Drop pending or
+//   live land effects on an arena boundary or stage end, not merely because their source gets hit"; l.544,
+//   the snag's card: "No effect on Split children, helpers or arena clears"; ENEMIES-bosses.md l.60, "At
+//   1.0 s: the field clears"). Held: no slowing patch is seen waiting or standing after the field's
+//   clearing of a fight's warning, in any stage of that fight (the watcher's clearedSeen, ride.ts).
 // No number of the game is typed.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { chestEnds, fightEnds } from '../../sim/integration/level-ride';
 import { BED_MS } from '../../sim/integration/limits';
+import { eliteAttackNumber } from '../../../src/data/index';
+import { NO_TICK, ticksOf } from '../../../src/sim/index';
 import { SEED, landRide, levelAt } from './ride';
-import type { LandRide } from './ride';
+import type { LandRide, SeenHazard } from './ride';
 
 const NONE = 0;
+const ONE = 1;
+
+/** The card of the data that carries the rest of a site the land's patches share (ENEMIES-elites.md l.111). */
+const SITE_REST_CARD = 'Triple Briar Lunge, Alpha Dire Wolf';
+const SITE_REST = 'snagSiteRest_s';
+
+/** A slowing patch the watcher saw, with the circle it slows in. */
+type Patch = SeenHazard & { shape: { kind: 'circle'; x: number; y: number; r: number } };
+
+/** The slowing patches of a ride in the order they were laid; each is a circle (held by the clause). */
+export function patchesOf(ride: LandRide): Patch[] {
+  return ride.seen.hazards.filter((h): h is Patch => h.effect === 'slow' && (h.shape as { kind?: string }).kind === 'circle').sort((a, b) => a.tick - b.tick);
+}
+
+/** True when the circles of two patches meet: the same site (l.523, "any intersection of shapes"). */
+const meet = (a: Patch, b: Patch): boolean => Math.hypot(a.shape.x - b.shape.x, a.shape.y - b.shape.y) < a.shape.r + b.shape.r;
+
+/** One pair of patches on one site, the first laid first, in words. */
+const pairOf = (a: Patch, b: Patch): string =>
+  `${b.attack} of ${String(b.makerBody)} (${String(b.makerForm)}) laid on tick ${b.tick} over ${a.attack} of ${String(a.makerBody)} (${String(a.makerForm)}) laid on tick ${a.tick}, live to tick ${a.endAt}`;
 
 /** The rides of this process by the level's place, so that a file with more describes rides once. */
 const rides = new Map<number, LandRide>();
@@ -80,6 +119,50 @@ export function landLevel(place: number): void {
     it('the bed\'s guards find no fault at any tick of the ride', () => {
       expect(ride.run.faults, `${level.id}: ${ride.run.faultCount} faults`).toEqual([]);
       expect(ride.run.faultCount).toBe(NONE);
+    }, BED_MS);
+
+    it('the land\'s rule, the site\'s rest: a slowing patch laid on the site of one that stood before it is laid no sooner than the site\'s rest after the first one\'s end', () => {
+      const all = ride.seen.hazards.filter((h) => h.effect === 'slow');
+      const patches = patchesOf(ride);
+      expect(patches.length, 'every slowing patch is a circle').toBe(all.length);
+      expect(patches.length).toBeGreaterThan(NONE);
+      const rest = ticksOf(eliteAttackNumber(SITE_REST_CARD, SITE_REST));
+      const early: string[] = [];
+      let same = NONE;
+      let least = Infinity;
+      for (let i = NONE; i < patches.length; i += ONE) {
+        for (let j = i + ONE; j < patches.length; j += ONE) {
+          const a = patches[i]!;
+          const b = patches[j]!;
+          if (!meet(a, b) || b.tick < a.endAt) continue;
+          same += ONE;
+          least = Math.min(least, b.tick - a.endAt);
+          if (b.tick - a.endAt < rest) early.push(pairOf(a, b));
+        }
+      }
+      console.log(`  ${level.id}: ${patches.length} slowing patches; ${same} pairs on one site, one after the other's end; the least wait ${least} ticks, the site's rest ${rest} ticks`);
+      expect(early).toEqual([]);
+    }, BED_MS);
+
+    it('the land\'s rule, D3: no slowing patch is laid where another slowing patch still waits or stands', () => {
+      const patches = patchesOf(ride);
+      const over: string[] = [];
+      for (let i = NONE; i < patches.length; i += ONE) {
+        for (let j = i + ONE; j < patches.length; j += ONE) {
+          const a = patches[i]!;
+          const b = patches[j]!;
+          if (meet(a, b) && b.tick < a.endAt) over.push(pairOf(a, b));
+        }
+      }
+      console.log(`  ${level.id}: ${patches.length} slowing patches; ${over.length} laid over one that still waited or stood${over.length > NONE ? `: ${over.join('; ')}` : ''}`);
+      expect(over).toEqual([]);
+    }, BED_MS);
+
+    it('the land\'s rule, D4: no slowing patch waits or stands after the field\'s clearing of a fight\'s warning', () => {
+      const stood = ride.seen.hazards.filter((h) => h.effect === 'slow' && h.clearedSeen !== NO_TICK);
+      const said = stood.map((h) => `${h.attack} of ${String(h.makerBody)} (${String(h.makerForm)}) laid on tick ${h.tick}, seen ${h.clearedBy} ticks past the clearing in the fight's ${String(h.clearedStage)}, last seen ${h.lastPhase} on tick ${h.lastTick}`);
+      console.log(`  ${level.id}: ${stood.length} slowing patches seen past a fight's clearing${stood.length > NONE ? `: ${said.join('; ')}` : ''}`);
+      expect(said).toEqual([]);
     }, BED_MS);
   });
 }
