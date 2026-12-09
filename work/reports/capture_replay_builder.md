@@ -7,13 +7,32 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
-## ROW O2120: THE WHOLE PAGE CHECK ON THE HEAD OF T61 IS GREEN; 22 PAGES LOADED A SECOND TIME STILL HALT THEMSELVES; written Dec 9, 2026, 12:01 AM MT (sandbox clock by `TZ=America/Boise date`)
+## WHAT MAKES THE LONG PICTURE IN THE LARGE WINDOWS: THE COUNT OF PIXELS UNDER SOFTWARE DRAWING; written Dec 9, 2026, 12:36 AM MT (sandbox clock by `TZ=America/Boise date`)
+
+The lead's order of 12:32 AM Dec 9 (by window; the first 15 ticks and the ticks after; the same ride at 1280 x 720; by measure alone). Mailed 12:35 AM with the record (out/work/t61/ride-by-window-record.txt). Probes of mine, git-ignored: out/work/t61/ride-win.mjs, rw-read.mjs, ride-start2.mjs. The build of 8e7dcf70, which main 988badfc holds; `?mode=live` in a viewport of 1280 x 720; 6 rides a window to tick 200, a Pause of the page's own taken off by its Resume control; each run alone, 12:12 to 12:35 AM. EVERY FIGURE IS STATED (no test holds it).
+
+| window | million pixels | after tick 15: middle length / own code, ms | ticks 1 to 15: middle / own (most), ms | over 0.5 s: ticks 1 to 15, after | Pauses of its own (at tick 15 or before) |
+|---|---|---|---|---|---|
+| the page's own 1280 x 720 | 0.92 | 117 / 6 | 133 / 12 (250) | 0 of 21, 0 of 189 | 0 (0) |
+| wide 1920 x 1080 | 2.07 | 250 / 6 | 233 / 11 (483) | 0 of 24, 1 of 181 | 1 (0) |
+| ipad 2048 x 1536 | 3.15 | 417 / 7 | 350 / 11 (667) | 5 of 17, 39 of 92 | 47 (5) |
+| phoneUpright 1179 x 2556 | 3.01 | 583 / 6 | 333 / 15 (800) | 3 of 19, 48 of 88 | 54 (3) |
+| phoneSideways 2556 x 1179 | 3.01 | 400 / 7 | 383 / 16 (667) | 3 of 20, 41 of 94 | 50 (3) |
+
+- The length goes with the pixels (121 to 133 ms a million; the upright phone 194); the page's own code stays 6 to 7 ms. In the three windows of 3 million pixels 4 to 5 pictures in 10 are over the stall line all through the ride, fewer at its start.
+- What the start adds beside pixels: the first picture that steps is 133 to 233 ms at 1280 x 720 (a later one 117) with 33 to 56 ms of own code (a later one 6); wide 283 to 417 with 41 to 78. At 3 million pixels it tips that one picture over the line in 5 of 18 rides.
+- The land's first picture (tick 0, the game's own wait, left out by the clock): 517 to 700 ms at 1280 x 720, 1,067 to 1,233 wide, 1,333 to 1,700 in the large windows; its own code is its whole length; it raises no Pause.
+- The middles of ticks 1 to 15 hold the short pictures (17 ms) that follow a long one, so they read low; the count over the line is the plainer figure.
+- My probe cut 7 of the 18 large rides at its own 120 s or where it found no Resume control; their pictures are counted.
+- NOT MEASURED: a graphics card, an iPad, a phone. The row and any cure are the app builder's.
+
+## ROW O2120: THE WHOLE PAGE CHECK ON THE HEAD OF T61 IS GREEN; 22 OF THE 28 RIDES IN THE REFERENCE WINDOWS AT THEIR FULL SIZE STILL HALT THEMSELVES (head corrected 12:36 AM: not "pages loaded a second time"); written Dec 9, 2026, 12:01 AM MT (sandbox clock by `TZ=America/Boise date`)
 
 T61 landed at 11:37 PM Dec 8 (the lead's notice: main 988badfcc1f3260a6bc346f61221a67cef699955 = the tested head 8e7dcf70 and work/PICKS.md over it). Taken by the standing rule for a seat with nothing in hand (one line to the lead, 11:21 PM); the count mailed 12:01 AM Dec 9 with the log (out/work/t61/page-check-8e7dcf70.txt).
 
 - MEASURED, alone, on my own build (exit 0) of 8e7dcf707bf8b089d8b6e7ae214ddb16498b3913: `node tests/app/page-check.mjs` 812 PASS lines, 0 FAIL, "all passed", exit 0, 2,346 s (11:21:07 PM Dec 8 to 12:00:13 AM Dec 9). The block "wide: mouse" (red three times on 829d9dce and on main c367cc51 on Dec 8): 14 lines, all PASS.
-- MEASURED by the check's own watch in that run (tests/app/stall-watch.mjs, the app builder's; 43 STALLS lines): 21 of 43 pages that ride by the clock laid no Pause on themselves (all 15 pages of one document; 6 of the 28 pages loaded a second time). 22 of the 28 laid one Pause each: ticks 1 to 86 (10 at tick 13 or before, 5 at tick 1), the picture 517 to 817 ms, the page's own code in it 3 to 71 ms. The check rules each the machine's (own code under half the picture), takes the Pause off and rides on.
-- NOT MEASURED: whether the Pause of a page loaded a second time is the machine alone or a cost of the ride's start after a reload. UNKNOWN: a graphics card, a device.
+- MEASURED by the check's own watch in that run (tests/app/stall-watch.mjs, the app builder's; 43 STALLS lines): 21 of 43 pages that ride by the clock laid no Pause on themselves (all 15 pages of one document; 6 of the 28 pages loaded a second time). CORRECTED 12:08 AM (mailed): the 28 pages of "2 documents" are the check's part "fault" (tests/app/page-check.mjs l.2385 to l.2460), 4 windows by 7 inputs; each rides once, in its FIRST document, laid by game.setWindow for a reference window at its own size; the second document is the Title after the plate's action and holds no ride. By window, in the log's order: wide 2 of 7, ipad 7 of 7, phoneUpright 7 of 7, phoneSideways 6 of 7. 22 of the 28 laid one Pause each: ticks 1 to 86 (10 at tick 13 or before, 5 at tick 1), the picture 517 to 817 ms, the page's own code in it 3 to 71 ms. The check rules each the machine's (own code under half the picture), takes the Pause off and rides on.
+- A reload is ruled out (my probe, STATED, 12:02 to 12:07 AM: 0 of 20 rides halted on a page of one document, 0 of 20 on a page loaded a second time at the Title, 1280 x 720, to tick 100). What makes the long picture: the block above this one. UNKNOWN: a graphics card, a device.
 - NOT RUN on this head by me: tsc, the plain replay, judged --check, the rest of tests/capture, the whole npm test.
 - A CORRECTION of my block of T60: out/work/dist-review (about 150 MB) is no old proof of mine; the page check lays it anew at each run. Thrown away again after this run.
 
