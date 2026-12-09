@@ -4,6 +4,137 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE ONE LIST: MY EARLIER ROWS THAT ARE BUILT ON MAIN AND WANT A STILL OR A COUNT ON A BUILT PAGE (the lead's order of Dec 9, 1:13 AM MT; written Dec 9, 2:43 AM MT by my clock)
+
+WHAT IT STANDS ON: 1a18063d56a545119c504c8575f671acde4893f9 (taken by the lead, 1:52 AM), with main
+988badfcc1f3260a6bc346f61221a67cef699955 under it; origin's main had not moved at my fetch of 2:42 AM. NO NEW
+CODE SHA: this commit holds this file alone. `src/data/MANIFEST.json` does not move. No stored ride moves; no
+ride is stored.
+
+HOW MEASURED. COUNTS: 20 rides played whole under node as they were played (the 15 of `judged/`, and of
+`replays/` la1-1-all-seed-0, la1-1-death, la1-1-death-revive, la1-1-none-seed-0, la1-5-all-seed-0), the
+scene's model told each ride's window as the app tells it, every step listed; no hand in any state. Under
+node no painter is registered, so a count is of what the scene LISTS, not of what a painter draws. STILLS: 22
+stills of the built page (dist = the build of 1a18063d's tree; Chrome 159.0.8154.6, software drawing), a ride
+loaded as played and brought to a step, the state untouched; the page said 0 faults at every one. The stills
+and the scratch that made them lie under `out/work/` (git ignores it); one sheet of 13 cuts (A to M) goes
+with my mail. NOT RUN: the whole `npm test`; a device; a graphics card; no test file was run for this list.
+
+THE ROWS
+
+1. O541 (the kind `status`; it owed a built-page ride and a count of ids on a built page).
+   COUNT OF IDS, MEASURED on the built page: of the scene's 25 stand-in ids, 5 are left in land 1 at every
+   one of the 22 stills: `level.enemy`, `level.enemy.form`, `level.enemy.flash`, `level.elite.going`,
+   `level.weapon.trace`. `level.enemy.flash` is still among them, against the row's word that it "can now
+   leave". Which unpainted case keeps each id: UNKNOWN from the page (it does not say why; not traced).
+   COUNT OF LISTINGS, MEASURED in `judged/la1-1-none-seed-20261202-wide.json`: gold 71,807 (first at step
+   2743, most 6 at once at step 44725); frozen 6,122 (first 12386, 76 at once); slowed 4,939 (first 43032,
+   most 3 at once at step 43159); stunned 76, all on the one step 12385.
+   STILLS: C frozen (bodies in pale blue ice: plain); D slowed (a pale blue ring at the feet and a white
+   flake over the body: found at once among the crowd); E gold (one gold glint found by my eye where the list
+   holds three gold items in the cut; the other two not found: hidden or between glints, UNKNOWN which).
+   NOT MADE: a still of the stun mark (it is listed on one step only in this ride; my still is of the step
+   after and shows none).
+
+2. O578 (the gold cue of an elite coming on, look `coming` on the kind `ring`).
+   COUNT, MEASURED: listed in all 20 rides; in the wide ride above 1,476 listings in 12 comings, the first at
+   step 5480.
+   STILLS: B, step 10925: the two gold points stand whole in the view ahead of the elite as he comes up
+   through the lower edge. A, step 5500: the same cue of an elite who comes on at the lower left corner.
+   A FAULT SEEN, NAMED, NOT CURED: in A the cue is cut by the view's left edge, about half its width out.
+   The item's place held to the view (`x2`, `y2`) is held along the way he comes only (here the lower edge);
+   his place across is 0.03 L inside the left edge, so half the cue lies out through the side. The place is
+   the scene's, the picture the marks painter's. No mend is ordered; I do nothing to it without a word.
+
+3. O893 (a damage figure under the top interface).
+   COUNT, MEASURED: 0 figures with their top over the strip's lower edge in all 20 rides. The hold was at
+   work (a figure listed with its top AT the edge) on, by ride: la1-1-all-seed-0 6,072 of 117,079 listings;
+   la1-1-death-revive 428 of 3,770; la1-1-death 428 of 3,388; la1-1-none-seed-0 2,106 of 54,638; LA1.1 seed
+   20261202 ipad 306 of 39,202, sideways 1,646 of 29,132, upright 648 of 35,136, wide 822 of 30,029; seed
+   20261203 upright 2,775 of 195,270, wide 17,998 of 199,117; LA1.10 ipad 106,899 of 565,090; la1-5-all-seed-0
+   19,401 of 192,978; LA1.5 ipad 0 of 9,832, sideways 237 of 5,646, upright 0 of 9,956, wide 188 of 25,234;
+   LA1.8 wide 106 of 4,017, sideways 147 of 3,756, upright 0 of 5,732, ipad 5 of 6,187. The measure is by what
+   the stand-in lays for a figure (the cure's own measure); what the pack's picture of a figure covers on the
+   page is not measured.
+   STILLS: L, Q8's place (ipad, `judged/la1-1-none-seed-20261202-ipad.json`, step 21763): one figure in the
+   view, in the ring's middle, clear of the boss's bar. K (the same ride, step 45302, where the list holds
+   three figures at the edge): they are near their end and faint; none is cut by the interface by my eye. Not
+   measured by pixel.
+   A THING SEEN IN K, NAMED, NOT CURED: the boss's warning plate is up at that step, and its lower rail
+   stands about 24 px (0.25 L) under the edge the view says (the edge at 316 px by the view's own numbers;
+   the rail read off the still by my eye). A figure held at the edge would stand that much under the plate
+   for as long as the warning is up. The strip's number is the interface's; the hold is mine.
+
+4. O945 (the take's ring under the knight; the chest's ring's longer life).
+   STILLS: G and H (wide ride, steps 6055 and 6057; 6056 and 6059 made too): the pickup ring's upper points
+   and the gem's glint are cut by the horse's legs and belly where they meet: the ring lies UNDER the knight.
+   The knight's health bar lies over the ring.
+   COUNT, MEASURED: three chest rings in the wide ride (steps 26371, 39492, 44596), 39 listings each.
+   NOT MADE: a still of the chest's ring seen clear. The first one is born on the step the hand of cards comes
+   up; its 39 steps all pass while the world stands (the world's tick is 26211 at every one), and in my two
+   stills (I is one) the cards and the dimmed ground hide it. The other two were not looked at. Whether a
+   ring that plays out under the cards is wanted: not mine to say; named so it is known.
+
+5. O1151 (the Smite's hit and the body's flash).
+   COUNT, MEASURED (Smite hits that began a flash, of all its hits): LA1.1 seed 20261202 wide 217 of 223, ipad
+   201 of 207, sideways 240 of 251, upright 201 of 206; LA1.5 wide 134 of 141, ipad 10 of 12, upright 6 of 6;
+   la1-1-none-seed-0 67 of 71; la1-1-all-seed-0 52 of 56; la1-5-all-seed-0 95 of 102.
+   STILLS: F (wide, step 18515): the body hit is white with a spark; two steps on it has its colours again.
+   J (step 31436, a hit that began no flash): a spark shows, and the body there is white too. By my reading a
+   flash of another blow stood on it; which blow: NOT TRACED.
+
+6. O869 (the manager's ask: the plan's ring table, `game-plan/BALANCE-feel.md` l.141 to l.149, as built).
+   MEASURED in the rides (the view at its widest zoom in the fight; "fits" = the plan's outer span, the ring
+   and 0.4 L a side, is no wider than the view and no taller than the view less the strip):
+   - Computer, boss 6 L (plan 1.08x, fits): zoom 1.232, view 29.58 x 16.64 L, strip 3.20 L; fits on 8,150
+     of 8,211 steps; the outer span whole in the view on 8,156.
+   - iPad, boss 6 L (plan 1.00x, fits): zoom 1.085, view 22.56 x 16.92, strip 3.48; fits on 8,471 of 8,510.
+     In LA1.10: zoom 1.141, view 23.71 x 17.78, strip 4.34; fits on 1,186 of 1,249.
+   - iPad, lord 8 L (plan 1.21x, fits, no markers): zoom 1.25 (the cap), view 25.98 x 19.48, strip 5.24: the
+     outer span 16.8 fits on 0 of 4,317 steps; the ring itself whole in the view on 342. Still M (step 58500):
+     the ring's top runs under the boss's plates and its foot out through the lower edge.
+   - Sideways phone, boss 6 L (plan 1.22x, fits): zoom 1.25 (the cap), view 33.13 x 15.28, strip 3.67: fits
+     on 0 of 8,484 steps; the ring itself whole in the view on 510.
+   - Upright phone, boss 6 L (plan 1.00x, floor fits): zoom 1.00, view 12.23 x 26.50, strip 5.96: the outer
+     span fits on 0 steps (as the plan says); the ring itself whole in the view on 288 of 8,197.
+   So two lines differ from the plan (iPad lord, sideways boss): the built strip is deeper than the plan's
+   table reckons. The view and the strip are the rules' and the interface's, not the scene's; whether this
+   is known to them: not checked. NOT RIDDEN by any ride I hold: the computer's and the phones' lord, any
+   Runner's ring. THE MARKERS: not counted (they are the interface's).
+
+7. O1082 (the Plunderer's leaving through a gate). COUNT, MEASURED: one leaving in each of the four LA1.8
+   judged rides (wide step 9979, sideways 10184, upright 9992, ipad 9785), each one OUTSIDE the view (wide:
+   11.6 L right of the middle against a half width of 10.2; the others 43 to 122 L away), listed inside the
+   view on 0 steps. NO STILL: no ride as played shows it; one could be made only with a state set by hand.
+   Say if that is wanted.
+
+8. O760 and O825 (the Pharaoh's seam, the Queen's false figures, a lord's live bolt line). MEASURED in the
+   rides: land 1's lord lists one kind of prop (`standard`), no `seam`, no false figure, and no mark
+   `boltLine` (marks listed: lane, stampede, sweep, teeth, chevrons, spot, aura). These wait on lands whose
+   packs `public/assets` does not hold and which no ride reaches. I stop there: no stand-in look built.
+
+9. O585 (a neutral hazard). COUNT, MEASURED in LA1.10 ipad: 6,786 warnings listed with the look `neutral`
+   (among them 528 auras and 618 spots). The row's ask of "the same pixels" is overtaken by the later ruling
+   that such a mark is painted as neutral on purpose: STATED, the ruling not read again today.
+
+ROWS THAT A TEST HOLDS (no still or count is the proof; STATED: the cases stand in my tree, and every file
+of `tests/scenes/level` passed in my list on 1a18063d; none run again for this list):
+- O772: `tests/scenes/level/box-no-length.test.ts`, "a weapon's shape that is a box with no length is its
+  middle only: nothing as wide as the box is laid for it".
+- O1231: `tests/scenes/level/arena-wall.test.ts`, "the ring and its wall say the gates as the state holds
+  them, ...".
+- O1262: `tests/scenes/level/rider-mutation.test.ts`, "follows the build at the very next picture: a stage
+  that rose, a line that came, and a build of another run".
+- O893's cure: `tests/scenes/level/figure-under.test.ts`, "keeps the whole figure at or under the edge at
+  every tick of its life, and no lower than the edge asks".
+
+ROWS OF MINE LEFT OUT, since neither a still nor a count closes them: O498, O584, O865, O919, O922 (faults I
+named on stills, no mend ordered); O697, O959 (want a real card or display: UNKNOWN); O960; O407, O1261,
+O1264, O1265, O1266, O1282, O1315 (not read against main for this list).
+
+THREE THINGS NAMED ABOVE, NONE CURED: the coming cue cut at a corner (2); the warning plate lower than the
+strip the figures are held to (3); the chest's ring playing out under the cards (4).
+
 ## ROW O1452: THREE THINGS THE SCENE MAKES ON THE CARD INSIDE A RIDE; THE CAP'S PROGRAM AFTER A LOST CONTEXT IS CURED, THE TWO ROOMS ARE COUNTED AND LEFT FOR THE LEAD'S WORD (the lead's yes of Dec 9, 1:13 AM MT; written Dec 9, 1:48 AM MT by my clock)
 
 THE HAND-IN: 1a18063d56a545119c504c8575f671acde4893f9 on scene-o2138 (pushed as agent/scene-dead), ONE sha over
