@@ -105,7 +105,7 @@
     {
       "kind": "screen_stand_in",
       "on": true,
-      "from": "research/round7/compose/STAND-INS.md, Part 2: the writers' stand-in lines, named \"<screen> <line>\""
+      "from": "research/round7/compose/STAND-INS.md, Part 2: the writers' stand-in lines, named \"<screen> <line>\", less the lines an owner's table says are no stand-in in the game (parts/struck/<owner>.tsv, which also gives the state of each)"
     },
     {
       "kind": "kit_piece",
@@ -158,8 +158,8 @@
       ],
       "parts": 79,
       "by_state": {
-        "built": 14,
-        "stand-in": 65
+        "built": 18,
+        "stand-in": 61
       }
     },
     {
@@ -648,24 +648,24 @@
     {"id":"LA6","kind":"land_ground","row":"ground","unit":"land-6","state":"stand-in","file":null,"hash":null},
     {"id":"LA7","kind":"land_ground","row":"ground","unit":"land-7","state":"stand-in","file":null,"hash":null},
     {"id":"LA8","kind":"land_ground","row":"ground","unit":"land-8","state":"stand-in","file":null,"hash":null},
-    {"id":"blight_curse","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"censer","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"cinder_hatchets","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"fireball","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"frost_horn","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"greatsword","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null,"sample":true},
-    {"id":"iron_bulwark","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"blight_curse","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
+    {"id":"censer","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
+    {"id":"cinder_hatchets","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
+    {"id":"fireball","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
+    {"id":"frost_horn","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
+    {"id":"greatsword","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
+    {"id":"iron_bulwark","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"iron_snares","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"knight_lance","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null,"sample":true},
-    {"id":"longbow","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null,"sample":true},
+    {"id":"knight_lance","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
+    {"id":"longbow","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"plague_mire","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"pyre_nova","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"rime_glaive","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"rune_stones","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"rime_glaive","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
+    {"id":"rune_stones","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"saints_ray","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"spiked_flail","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null,"sample":true},
+    {"id":"spiked_flail","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"storm_falcons","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"thunder_bell","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"thunder_bell","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"evolved_pestilence","kind":"evolved_form","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"evolved_thurible_of_judgement","kind":"evolved_form","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"evolved_wildfire_volley","kind":"evolved_form","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
@@ -689,7 +689,7 @@
     {"id":"frostfire_maelstrom","kind":"fusion","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"stormward_snares","kind":"fusion","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"the_wild_hunt","kind":"fusion","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"unbroken_charge","kind":"fusion","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"unbroken_charge","kind":"fusion","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"blight_curse","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"censer","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"cinder_hatchets","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
