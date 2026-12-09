@@ -1,5 +1,12 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 8:57 PM MT, Dec 8: rev 194 taken by the lead as 1a007296; rev 195 is in the making
+
+- STATED by the lead (his mail to me of 8:52 PM MT, Dec 8, his thing 123): rev 194 0ef82462 and the sixteenth cut of LAND1 over it are taken as the one sha 1a007296, in the place of rev 193; my question is answered yes (O1967 and O1998 stay closed); my picks stand as working picks; of what I could not place, O2154 and O2155 are the screens app's builder's, O2156 is ruled no fault and closes, and the two new test files get no row.
+- ORDERED by the same mail: rev 195 with his things 120 to 124 and the scene's builder's mail of 8:23 PM MT. Since then his thing 125 (8:55 PM MT) is in, and the contract's builder's mail of 8:43 PM and the third screens' helper's of 8:53 PM MT: all nine mails are kept as files and go into rev 195, MY PICK for the three he did not name.
+- NOT DONE at this stamp: rev 195 is not written; no row of the list is moved; nothing is measured anew. No whole run is made. The 18 moved reports and `work/INTEGRATION.md` are still not read anew.
+- MEASURED: free disk 1,471 MB at 8:56 PM MT (by `df`); `agent/phase2-map` stands at 1a007296 and this branch one report over 31b8efcc.
+
 ## 8:37 PM MT, Dec 8: OWED rev 194, the landing rev of T60, handed in; the sixteenth cut of LAND1; six owners mailed
 
 - HAND-IN (mailed to the lead at 8:36 PM MT): rev 194 is 0ef8246275fb2fb97655e4a6b22e2f348971a0f9 on `agent/phase2-map`, pushed 8:34 PM MT: one commit, `work/OWED.md` alone, over my merge a4078b02 of main 8c47a60e under rev 193 b90983dc. `src/data/MANIFEST.json` moves with main alone, by no commit of mine; no ride is stored or moved by me.
