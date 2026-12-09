@@ -10,6 +10,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { decodePng } from '../../tools/lib/png.mjs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
+import { STALL_WATCH, stallsHeld, stallsSum } from './stall-watch.mjs';
 
 const stills = process.argv.includes('stills');
 const boundToo = process.argv.includes('bound');
@@ -20,6 +21,44 @@ const site = await serveDist();
 const { browser } = await launch({});
 let bad = 0;
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`page-check: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
+// THE STALLS OF THE PAGES THAT RIDE BY THE CLOCK (tests/app/stall-watch.mjs; row O2009 (3a)): every context of
+// this check carries the watch, put in before the page's own code and before a part's own scripts, and each
+// page of the live drive says its stalls where its context is closed; the lines stand before the last line.
+// A page loaded again in a part (the fault's plate, a visit begun anew) hands the counts of the document that
+// goes to the check as it goes (`__stallsKeep`), and the page's line is the sum of its documents.
+// A page of the driven drive rides by no clock and says nothing. The parts' own small looks ask their pictures
+// of the page's `requestAnimationFrame` and are counted with the page's own code: a few lines a picture.
+const LIVE_DRIVE = 'mode=live';
+const stallLines = [];
+const openContext = browser.newContext.bind(browser);
+browser.newContext = async (options) => {
+  const context = await openContext(options);
+  /** The counts of the documents that went, by the page and by the document's own stamp (a document tells once or more; the last telling stands). */
+  const went = new Map();
+  await context.exposeBinding('__stallsKeep', ({ page }, text) => {
+    const { doc, told } = JSON.parse(text);
+    if (!went.has(page)) went.set(page, new Map());
+    went.get(page).set(doc, told);
+  });
+  await context.addInitScript(STALL_WATCH);
+  const close = context.close.bind(context);
+  context.close = async () => {
+    for (const page of context.pages()) {
+      let address = '';
+      try { address = page.url(); } catch { address = ''; }
+      if (!address.includes(LIVE_DRIVE)) continue;
+      const name = `the page ${stallLines.length + 1} by the clock, ${address.slice(address.indexOf('?'))}`;
+      // A page that no longer answers (ended by its part, or its loop stopped on purpose) is named, not judged.
+      const told = await page.evaluate(() => (window.__stalls ? { doc: performance.timeOrigin, told: window.__stalls } : null)).then((t) => ({ t }), (e) => ({ gone: String(e.message ?? e).split('\n')[0].slice(0, 120) }));
+      const docs = went.get(page) ?? new Map();
+      if (told.gone === undefined && told.t !== null) docs.set(told.t.doc, told.t.told);
+      if (told.gone !== undefined && docs.size === 0) stallLines.push(`page-check: STALLS  ${name}: the page no longer answered (${told.gone})`);
+      else stallsHeld(say, stallLines, 'page-check', `${name}${docs.size > 1 ? `, ${docs.size} documents` : ''}`, told.gone === undefined && told.t === null ? null : stallsSum([...docs.values()]));
+    }
+    return close();
+  };
+  return context;
+};
 const out = at('out', 'work', 'screens');
 /** The two settings of the danger marks, by the plan's names (game-plan/GAME-PLAN-settings.md, the master table). */
 const MARK_SETTINGS = ['danger_mark_palette', 'highlight_enemy_attacks'];
@@ -3251,5 +3290,6 @@ try {
   await browser.close();
   await site.close();
 }
+for (const line of stallLines) console.log(line);
 console.log(`page-check: ${bad === 0 ? 'all passed' : `${bad} failed`}`);
 process.exit(bad === 0 ? 0 : 1);
