@@ -217,13 +217,15 @@ describe('R88: the looks that are held down inside a danger mark say so on their
   /** What installEffects names, as the register is given it: kind|look -> the painter. */
   const named = (): Map<string, WorldPainter> => {
     const out = new Map<string, WorldPainter>();
-    installEffects({ paint: (_pack, kind, look, _form, painter) => { out.set(`${kind}|${look}`, painter); }, frameInfo: none, ANY: '*' });
+    installEffects({ paint: (_pack, kind, look, _form, painter) => { out.set(_form === '*' ? `${kind}|${look}` : `${kind}|${look}|${_form}`, painter); }, frameInfo: none, ANY: '*' });
     return out;
   };
   it('the plan\'s list (game-plan/BALANCE-weapons.md l.1208: "must hold their brightness down inside a mark: Greatsword (Crimson Oath circle), Knight\'s Lance (Sunderlance line and burst), Fireball, ... Frost Horn, Iron Bulwark, Thunder Bell, ... Censer"): the seven looks of it this folder paints, the Lance\'s two pictures under its one look', () => {
     // and the Rune Stones, which the plan's line does not name: a working pick of the lead (Dec 7, 2026, 1:13 AM MT, on the sheet of row O1895)
-    // and the Storm Falcons, the same line's "Storm Falcons (Storm Eagles' bolts)", since Dec 9, 2026 (falcons.ts)
-    expect([...DIM_IN_MARK]).toEqual(['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones', 'storm_falcons']);
+    // the Storm Falcons, the same line's "Storm Falcons (Storm Eagles' bolts)", are NOT listed whole: their evolved form alone says the word (falcons.ts, FALCON_HELD_FORM; tests/world/effects/falcons.test.ts)
+    expect([...DIM_IN_MARK]).toEqual(['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones']);
+    expect(weaponLines(none).filter((l) => l.forms !== undefined).map((l) => [l.look, Object.keys(l.forms!)])).toEqual([['storm_falcons', ['evolved']]]);
+    for (const p of Object.values(weaponLines(none).find((l) => l.look === 'storm_falcons')!.forms!)) expect(p.dimInMark).toBe(true);
     for (const l of weaponLines(none)) expect(l.painter.dimInMark, l.look).toBe(DIM_IN_MARK.includes(l.look) ? true : undefined);
     // the weapons of the opening that the plan's line does not name are drawn as they are
     for (const look of ['spiked_flail', 'longbow', 'blight_curse']) expect('dimInMark' in weaponLines(none).find((l) => l.look === look)!.painter, look).toBe(false);
@@ -237,11 +239,14 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     const got = named();
     let shapes = 0;
     for (const [key, painter] of got) {
-      const [kind, look] = key.split('|') as [string, string];
-      if (kind === 'shape') { shapes++; expect(painter.dimInMark, key).toBe(DIM_IN_MARK.includes(look) || look.startsWith('mutation_') ? true : undefined); }
+      const [kind, look, form] = key.split('|') as [string, string, string | undefined];
+      if (kind === 'shape' && form === undefined) { shapes++; expect(painter.dimInMark, key).toBe(DIM_IN_MARK.includes(look) || look.startsWith('mutation_') ? true : undefined); }
+      else if (kind === 'shape') { shapes++; expect(painter.dimInMark, key).toBe(true); }
       else expect('dimInMark' in painter, key).toBe(false);
     }
-    expect(shapes).toBe(weaponLines(none).length + mutationLines(none).length - WAITS_ON_A_LOOK.length);
+    // a line: its painter for every form, and one more for each form it names a painter of its own for
+    const handed = [...weaponLines(none), ...mutationLines(none)].filter((l) => !WAITS_ON_A_LOOK.includes(l.look));
+    expect(shapes).toBe(handed.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, 0));
   });
   it('a look whose sheets wait on the lead\'s look is built and tested and NOT in the game\'s register (the lead, Dec 6, 2026, 2:27 and 3:29 AM MT: the Pyre Nova; Dec 9, 2026, 3:57 AM MT: the Storm Falcons); every other line is', () => {
     expect([...WAITS_ON_A_LOOK]).toEqual(['pyre_nova', 'storm_falcons']);

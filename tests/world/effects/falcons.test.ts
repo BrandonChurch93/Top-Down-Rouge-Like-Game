@@ -18,7 +18,7 @@ import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, weapons } from '../../../src/data/index';
 import { edgeAndShadow } from '../../../src/world/bodies/plan';
-import { FALCONS, FALCON_BOLT, FALCON_CUT, FALCON_FRAME, FALCON_LOOK, FALCON_PART, FALCON_PART_SETTING, FALCON_STRIKE } from '../../../src/world/effects/falcons';
+import { FALCONS, FALCON_BOLT, FALCON_CUT, FALCON_FRAME, FALCON_HELD_FORM, FALCON_LOOK, FALCON_PART, FALCON_PART_SETTING, FALCON_STRIKE } from '../../../src/world/effects/falcons';
 import { WAITS_ON_A_LOOK, weaponLines } from '../../../src/world/effects/index';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { planShadow } from '../../../src/world/effects/stones';
@@ -102,11 +102,26 @@ const WAYS = [0, 0.6, 1.4, 2.2, Math.PI, -2.4, -1.5, -0.5];
 const PALETTES = ['default', 'red_green', 'blue_yellow'];
 
 describe('the Storm Falcons in the weapons\' register', () => {
-  it('has one line, named by the weapon\'s id of the data, and the plan lists it as held down inside a danger mark and near a drawn missile (BALANCE-weapons.md l.1208, l.1210): the painter says the word', () => {
+  it('has one line, named by the weapon\'s id of the data; the plan holds down inside a danger mark and near a drawn missile "Storm Falcons (Storm Eagles\' bolts)" (BALANCE-weapons.md l.1208, l.1210): the base form\'s painter does NOT say the word, the evolved form has a painter of its own that does', () => {
     expect(Object.keys(weapons)).toContain(FALCON_LOOK);
     expect(weaponLines(book).filter((l) => l.look === FALCON_LOOK).length).toBe(1);
-    expect(DIM_IN_MARK).toContain(FALCON_LOOK);
-    expect(line().painter.dimInMark).toBe(true);
+    // the look is not listed whole: the falcon of the base form crosses a mark as it is (seen on the game's stills of Dec 9, 2026: held down, the bird is all but gone)
+    expect(DIM_IN_MARK).not.toContain(FALCON_LOOK);
+    expect('dimInMark' in line().painter).toBe(false);
+    // the Eagles: the form the lightning is laid in says the word (the register knows a painter by look and form, the scene dims what that painter lays)
+    expect(Object.keys(line().forms ?? {})).toEqual([FALCON_HELD_FORM]);
+    expect(FALCON_HELD_FORM).toBe('evolved');
+    expect(line().forms![FALCON_HELD_FORM]!.dimInMark).toBe(true);
+  });
+
+  it('the two painters lay the same: a flight, a strike and the lightning, item for item', () => {
+    const held = line().forms![FALCON_HELD_FORM]!;
+    for (const [it, now] of [[flight(6, 0.6), BORN + 18 + 6], [strike(), STRIKE_FROM + 2], [bolt(), STRIKE_FROM]] as [WorldItem, number][]) {
+      const a = sink(now); line().painter(it, a.sink);
+      const b = sink(now); held(it, b.sink);
+      expect(b.laid).toEqual(a.laid);
+      expect(a.laid.pics.length + a.laid.parts.length).toBeGreaterThan(0);
+    }
   });
 
   it('waits on the lead\'s look: built and tested, and not handed to the game\'s register (the lead, Dec 9, 2026, 3:57 AM MT)', () => {
