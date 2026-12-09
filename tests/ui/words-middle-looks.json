@@ -356,6 +356,14 @@
     ]
    },
    {
+    "screen": "world_map",
+    "moment": "focus_land",
+    "live": true,
+    "kinds": [
+     "panel.frame"
+    ]
+   },
+   {
     "screen": "banish_confirm",
     "moment": "banish_carried",
     "kinds": [
@@ -665,6 +673,16 @@
     ]
    },
    {
+    "screen": "world_map",
+    "moment": "fog_lifting",
+    "live": true,
+    "kinds": [
+     "header.bar",
+     "plaque.land",
+     "plaque.land.selected"
+    ]
+   },
+   {
     "screen": "banish_confirm",
     "moment": "banish_carried",
     "kinds": [
@@ -920,6 +938,15 @@
    {
     "screen": "world_map",
     "moment": "fog_lifting",
+    "kinds": [
+     "plaque.land",
+     "plaque.land.selected"
+    ]
+   },
+   {
+    "screen": "world_map",
+    "moment": "fog_lifting",
+    "live": true,
     "kinds": [
      "plaque.land",
      "plaque.land.selected"

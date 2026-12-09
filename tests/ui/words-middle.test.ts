@@ -1041,18 +1041,31 @@ describe('where a word that is off is met: as the road shows it, or in the fixed
     }
   }, LIMIT_MS);
 
-  it('a word off in a fixed look whose moment the road shows with no such word off is off in the fixed look only', () => {
+  it('a word off in a fixed look that the road shows in the middle, the same text on a container that meets its own, in the same moment and direction, is off in the fixed look only', () => {
     const one = offAt('a', 'one', false);
-    expect(metWhere(one, [one], BOTH, [])).toBe(MET.fixed);
-    // Another word off on the road, of another text, part and place, is not the same word.
-    expect(metWhere(one, [one, offAt('a', 'one', true, false, 'DEF', PICTURE, AWAY)], BOTH, [])).toBe(MET.fixed);
+    const middle = offAt('a', 'one', true, false, 'ABC', PICTURE, [150, 110, 200, 40]);
+    expect(metWhere(one, [one], BOTH, [], [middle])).toBe(MET.fixed);
+    // Another word off on the road, of another text, part and place, takes nothing from that.
+    expect(metWhere(one, [one, offAt('a', 'one', true, false, 'DEF', PICTURE, AWAY)], BOTH, [], [middle])).toBe(MET.fixed);
+    // The same word off on the road in another look of the moment outweighs it: what is off on the road is said so.
+    expect(metWhere(one, [one, offAt('a', 'one', true)], BOTH, [], [middle])).toBe(MET.both);
+  }, LIMIT_MS);
+
+  it('a word off in a fixed look whose moment the road shows with no such word judged in the middle is NOT said to be off in the fixed look only: the road\'s look holds no such word, and a doubt never falls to the fixed look alone', () => {
+    const one = offAt('a', 'one', false);
+    const looks = [...BOTH, lookOf('a', 'two', true), lookOf('b', 'one', true)];
+    expect(metWhere(one, [one], looks, [], [])).toBe(MET.absent);
+    // In the middle on the road, but another text at the same place; the same text at another place; the other direction; another moment; another screen.
+    for (const other of [offAt('a', 'one', true, false, 'DEF'), offAt('a', 'one', true, false, 'ABC', PLATE, AWAY), offAt('a', 'one', true, true), offAt('a', 'two', true), offAt('b', 'one', true)]) {
+      expect(metWhere(one, [one], looks, [], [other]), JSON.stringify(other)).toBe(MET.absent);
+    }
   }, LIMIT_MS);
 
   it('the same word off on the road in the other direction, or in another moment or screen, makes the fixed look\'s word none met on the road', () => {
     const one = offAt('a', 'one', false);
     const looks = [...BOTH, lookOf('a', 'two', true), lookOf('b', 'one', true)];
     for (const other of [offAt('a', 'one', true, true), offAt('a', 'two', true), offAt('b', 'one', true)]) {
-      expect(metWhere(one, [one, other], looks, []), JSON.stringify(other)).toBe(MET.fixed);
+      expect(metWhere(one, [one, other], looks, [], []), JSON.stringify(other)).toBe(MET.absent);
     }
   }, LIMIT_MS);
 
@@ -1068,12 +1081,12 @@ describe('where a word that is off is met: as the road shows it, or in the fixed
     const shown = offAt('a', 'one', true);
     expect(metWhere(fixed, [fixed, shown], BOTH, ['a'])).toBe(MET.noRide);
     expect(metWhere(shown, [fixed, shown], BOTH, ['a'])).toBe(MET.noRide);
-    expect(metWhere(fixed, [fixed], BOTH, ['b'])).toBe(MET.fixed);
+    expect(metWhere(fixed, [fixed], BOTH, ['b'], [shown])).toBe(MET.fixed);
   }, LIMIT_MS);
 
-  it('the kinds are five, each a word of its own', () => {
+  it('the kinds are six, each a word of its own', () => {
     expect(new Set(Object.values(MET)).size).toBe(Object.keys(MET).length);
-    expect(Object.keys(MET).sort()).toEqual(['both', 'fixed', 'noRide', 'road', 'unshown']);
+    expect(Object.keys(MET).sort()).toEqual(['absent', 'both', 'fixed', 'noRide', 'road', 'unshown']);
   }, LIMIT_MS);
 
   it('the check has plain words for each kind, no two the same', () => {

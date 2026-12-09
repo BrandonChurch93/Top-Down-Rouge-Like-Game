@@ -398,12 +398,13 @@ export const OFF = OFF_PX;
 
 // WHERE A WORD THAT IS OFF IS MET (the lead's order of Dec 9, 2026, 10:17 AM MT: "your page check says of each off row whether it is off as the road shows it
 // or in the fixed look only"). No player meets a fixed look: it is the composed file drawn unbound, shown by the door from outside alone. The kinds:
-export const MET = { road: 'road', both: 'both', fixed: 'fixed', unshown: 'unshown', noRide: 'noRide' };
+export const MET = { road: 'road', both: 'both', fixed: 'fixed', absent: 'absent', unshown: 'unshown', noRide: 'noRide' };
 /** What the check says of each kind, in plain words. */
 export const MET_SAID = {
   [MET.road]: 'OFF AS THE ROAD SHOWS IT',
   [MET.both]: 'off in the fixed look, and AS THE ROAD SHOWS IT TOO',
-  [MET.fixed]: 'off IN THE FIXED LOOK ONLY (the road shows the same moment with no such word off; no player meets a fixed look)',
+  [MET.fixed]: 'off IN THE FIXED LOOK ONLY (the road shows the same word in the same moment, judged, in the middle; no player meets a fixed look)',
+  [MET.absent]: 'off in a fixed look; the road shows the same moment with NO SUCH WORD JUDGED, so the road says nothing of it',
   [MET.unshown]: 'off in a fixed look; the table holds no look of the road of this moment, so where a player meets it is NOT READ',
   [MET.noRide]: 'off in the file; the door opens this screen with NO RIDE, so this check reads no look of the road of it',
 };
@@ -415,7 +416,7 @@ export const MET_SAID = {
  * part or one place (their containers meet): the three are tried because a binder may write another text, another state of the part, or move the row; a
  * doubt falls to the road, never to the fixed look alone.
  */
-export function metWhere(one, offs, looks, noRide) {
+export function metWhere(one, offs, looks, noRide, middles = []) {
   if (noRide.includes(one.screen)) return MET.noRide;
   if (one.live === true) return MET.road;
   if (!looks.some((look) => look.live === true && look.screen === one.screen && look.moment === one.moment)) return MET.unshown;
