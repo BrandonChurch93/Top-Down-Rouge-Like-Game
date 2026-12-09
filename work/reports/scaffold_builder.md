@@ -1,5 +1,16 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 4:21 PM MT, Dec 9: `divider.plain` TAKEN TO BIND by the kit builder; the folder alone on a side branch for his merge: 5d69eb42 on agent/signs-b-b319-rule over aee6f02c
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved.
+
+- THE KIT BUILDER'S WORD of 4:20 PM MT (STATED): divider.plain at 4d9fc696 is "TAKEN TO BIND as it is (the spindle, cut at 920, rows 54 to 97, caps [6, 6])"; my two warnings (a spindle, not an even line that fades; its gold lit far brighter than #8b6a25) and my read of the heights go with the row to the screens helpers and the lead. The piece stays a working picture, not approved.
+- HIS ONE ASK: he takes the hands' pieces by merge, and 4d9fc696 stands over the Citadel's Slam (2f8e550f, 27bc4931, 7cb4f983), which rides B2 by itself; so one commit that holds the folder alone over aee6f02c.
+- DONE: 5d69eb422d4022d17dd10a9e152f8a625bf9cf15, pushed as the new branch agent/signs-b-b319-rule (a new name; no branch deleted, none forced); its one parent aee6f02cab3cb55f26c7aae4286dc075ac94d695. It adds the 8 files of assets-src/ui-kit-hand/divider.plain/ and nothing else (`git diff-tree`: 8 added, no other line; GitHub's compare: ahead 1, behind 0, 8 files). The folder's tree is bd348423 there and at 4d9fc696: byte for byte the same. divider.plain.png read back by gh api at 5d69eb42: sha256 c2afc1c7...d5e7b9, as handed in.
+- HOW: by git's tree tools (mktree, commit-tree), no checkout; agent/signs-b-b319 did not move by it. That branch holds no report change: this file's one history stays on agent/signs-b-b319.
+- NOT RUN on 5d69eb42: nothing. The piece's measures stood on 4d9fc696; between aee6f02c and 4d9fc696 the only other paths that differ are bombardier-la6.ts, its test and this report, none read by make.py or look.py.
+- Free disk 4,093 MB.
+
 ## 4:06 PM MT, Dec 9: O264 (the Horse-Thief's shadow on the data's own number): 2f25c016 on agent/signs-b-b319 over main 988badfc; O705 read: all four of it are on main
 
 Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main 988badfc's, by `git diff --quiet`).
