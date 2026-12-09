@@ -23,6 +23,7 @@ import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
 import { hasLayout, layoutMoments } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
+import { keptEndsAt } from '../ui/kept-notice';
 import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
 import type { RunUiFacts } from '../ui/run-moments';
 import { barMemoAtStart, barOwedNow, viewInputOf, windowView } from '../ui/hud-top';
@@ -1771,7 +1772,7 @@ export function createCore(options: CoreOptions): Core {
         // The step that ended the run: the scene's count begins here, on every route (`Core.sinceEnd`).
         sinceEnd = 0;
         settle(state);
-        afterEnd(event.route);
+        afterEnd(event.route, event.bankedGold);
         // The death moment (kit/addenda/012 rule 4) lasts `death_moment_s` from the tick of the lethal hit with no
         // revive left or of the press of Fall: this step is its first tick, so the steps still to pass are one fewer.
         if (event.route === 'death' && sim !== null) ui.deathMomentLeft = Math.max(0, ticksOf(data.number('death_moment_s')) - 1);
@@ -2024,7 +2025,7 @@ export function createCore(options: CoreOptions): Core {
     void saves.settle({ ...end, also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });
   }
 
-  function afterEnd(route: string): void {
+  function afterEnd(route: string, banked: number): void {
     store.setHasSave(true);
     if (route === 'restart' && readsOnly()) leaveRun(); // a page that reads only starts no ride (exact-rules l.129, H6)
     else if (route === 'restart' && last !== null) {
@@ -2046,6 +2047,10 @@ export function createCore(options: CoreOptions): Core {
       // copy it carries what the door says now.
       review?.atStart(start);
       begin(start, seed, capRowOfWindow());
+      // The line of what the Restart kept stands as the new ride opens, before the level's Found banner
+      // (RunFacts.restartKept, RunFacts.foundFrom; src/ui/kept-notice.ts; SCREENS-run.md l.1100).
+      ui.restartKept = banked;
+      ui.foundFrom = keptEndsAt();
       keepRide();
     } else if (route === 'leave') leaveRun();
   }

@@ -18,6 +18,7 @@ import { nameOf } from '../../src/ui/words';
 import { fusions, settingNumbers, weapons } from '../../src/data/index';
 import { FAMILIES } from '../../src/ui/window-rule';
 import { composed, layoutFile, makeCore, pastDeathMoment, quietField, toHand, toDefeat } from './helpers';
+import { KEPT_SCREEN } from '../../src/ui/kept-notice';
 /** The screens a ride stands on with nothing over it: the HUD, and the ride's lesson on a page that has not shown it out (src/ui/flow.ts, lessonStands). */
 const RIDING = ['hud', 'teach_captions'];
 
@@ -302,7 +303,9 @@ describe('Pause and its prompts', () => {
     core.step();
     core.act('run.pause.restart_btn');
     core.step();
-    expect(RIDING).toContain(core.screen().id);
+    // The restarted ride opens under the line of what the Restart kept, at the Found banner's place (the lead's
+    // order of Dec 9, 2026, 12:53 AM MT, sa8 (2); src/ui/kept-notice.ts; tests/app/kept-notice.test.ts).
+    expect(core.screen().id).toBe(KEPT_SCREEN);
     expect(core.state()!.meta.start).toEqual({ ...before, firstRun: false });
     expect(core.state()!.clock.tick).toBeLessThanOrEqual(1);
   });
