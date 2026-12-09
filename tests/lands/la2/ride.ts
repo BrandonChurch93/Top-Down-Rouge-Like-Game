@@ -17,6 +17,7 @@
 import { NO_TICK, ZOOM_NONE, levelId, ticksOf } from '../../../src/sim/index';
 import type { DataId, InputBody, LevelData, RunStart, State } from '../../../src/sim/index';
 import type { LevelFight } from '../../../src/sim/contract/index';
+import { proseNumber } from '../../../src/data/index';
 import { bodyIdOf } from '../../../src/sim/boss/kit';
 import { loanAt } from '../../../src/sim/cards/index';
 import { BED_SEEDS, FightRider, bedRun, data, start } from '../../sim/integration/bed';
@@ -29,6 +30,9 @@ const ONE = 1;
 const CAP_LENGTHS = 2;
 /** The place of the second land in the data's list of lands, counted from nought: the list's own order. */
 export const LAND_PLACE = ONE;
+/** The length of a boss's warning and the moment of it the field clears, in ticks, by the data's names. */
+const WARNING = ticksOf(data.number('boss_warning_s'));
+const CLEARS_AT = ticksOf(proseNumber('boss_warning_field_clears_at_s'));
 /** The bed's first seed. */
 export const SEED = BED_SEEDS[NONE];
 
@@ -173,11 +177,17 @@ export class Watcher implements BedRider {
       if (h.phase === 'live' && was.liveSeen === NO_TICK) was.liveSeen = tick;
       // The clearing is done on the first tick the clock stands on the fight's clearAt or past it (the
       // contract's BossFight.clearAt); the watcher reads before the step, so "past it" is the tick after.
+      // Where the fight tells no clearAt it is counted back from the warning's end by the plan's two values
+      // (the contract: "Absent = not told: the reader counts back as before"; src/sim/enemies/index.ts,
+      // fieldClears, counts so).
       const fight = state.boss;
-      if (fight !== null && fight.clearAt !== undefined && tick > fight.clearAt && h.phase !== 'spent' && was.clearedSeen === NO_TICK) {
-        was.clearedSeen = tick;
-        was.clearedStage = fight.stage;
-        was.clearedBy = tick - fight.clearAt;
+      if (fight !== null && h.phase !== 'spent' && was.clearedSeen === NO_TICK) {
+        const clearAt = fight.clearAt ?? fight.warningUntil - WARNING + CLEARS_AT;
+        if (tick > clearAt) {
+          was.clearedSeen = tick;
+          was.clearedStage = fight.stage;
+          was.clearedBy = tick - clearAt;
+        }
       }
     }
     for (const [key, count] of Object.entries(standing)) {
