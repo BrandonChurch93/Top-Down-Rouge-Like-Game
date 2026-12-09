@@ -1,5 +1,28 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 1:56 PM MT, Dec 9: OWED rev 218 handed in
+
+- REV 218: `47c3227295889cd387329191a73eb4dbab3ab798` on `agent/phase2-map`, one commit over rev 217 (`80296947`), `work/OWED.md` alone; written 1:47 PM MT, pushed 1:55 PM MT, handed in to the lead by mail at 1:56 PM MT (each a clock read). `src/data/MANIFEST.json` NOT moved; no ride stored, none moved. No fetch, no merge.
+- SCOPE: eleven mails of 12:51 PM to 1:32 PM MT, Dec 9, each kept as a file and quoted on its row: the lead's RULE 24 (1:08 PM) and ten of builders (the marks' painter's two, the capture's builder's three, the sandbox prober's, the rider and field's, the contract's, the effects' painter's, the data's).
+- NOT IN IT, kept as files for rev 219, NOT DONE: the scene's builder's (stamped 1:35 PM MT), the marks' painter's of 1:41 PM MT, the second screens' helper's of 1:44 PM MT, the lead's k192 of 1:51 PM MT (it takes rev 217; it orders the move of rows by RULE 24, the count of open rows by unit and one list a unit), the boss roles' builder's on O1504 (its own stamp 1:58 PM MT, come at 1:53 PM MT by the system's stamp). The page names the first three; the other two came while the page was being made.
+- MEASURED on the page: 1200 open of 2350 ids; the lead 485, nothing 342, another owner 186, Brandon 81, not owed 75, UNKNOWN 29, the data 2. 0 new, 4 closed (O584, O1249, O1599, O1725), 9 under another wait, all from nothing to the lead (O1715, O1743, O1983, O2032, O2318, O2320, O2338, O2344, O2348). The mark of the first ten minutes: 46 open rows, unchanged.
+- MEASURED for the closes, niced, on `agent/parts` 9502f0f1, which holds main 988badfc and differs from it in no file under `src`, `tools`, `config`, `tests/capture`, `tests/world`: six files of tests, 183 passed, 0 failed (five of `tests/capture`, 154; `tests/world/effects/steel.test.ts`, 29).
+- MEASURED on `47c32272`, niced, alone on this machine: `npm run parts -- --check` PASS; `npx vitest run tests/tools/parts` 7 files, 54 passed, 0 failed, 0 skipped. NOT RUN: the whole npm test, tsc, the build.
+- PICKS of this rev, each with its reason (RULE 24), each marked on its row:
+  - O1599, O1249, O1725, O584 are closed: their owners say them answered, and each has a test of main that holds the thing, read at the lines and run by me; the lead's word of 9:25 PM MT, Dec 6, asks exactly that of a close. Each opens again on its owner's line or the lead's.
+  - O1743, O1715, O1983 are not closed though their owner calls them answered, and go to the lead: the capture's half of each is done, and what is left is not his to decide (the app's half of the equal stills; whether a ride by a probe held by no test closes a row; a ruling the lead held until a list that is now given).
+  - O2348, O2318, O2032, O2344, O2338, O2320 go from nothing to the lead: the whole thing of each is handed in, named or sent to him; left on nothing they would tell their owners they still owe work.
+  - O440 stays the marks' painter's on nothing: his test is made in a sha not on main and his mail of 1:06 PM MT did not say it handed in. (His later mail says it waits on the lead's taking: rev 219.)
+  - O1335 stays the capture's builder's: a gate's line not green, though by its time alone, is not a proof passed, and what follows is not said by any line.
+  - No new row for the binding of the receipt's key, though the data's builder asked one: O2200 holds that binding as its last step, and two rows for one step would count it twice.
+  - RULE 24 moved no row by itself in this rev: at its scope I had no rule for telling which row under the lead is a question inside an owner's piece. The lead's k192 gives that rule; rev 219 applies it.
+  - One word of mine in the first store was wrong and mended before the page: O440's mark of the first ten minutes is UNKNOWN, one of three, not a mark that stands. The store was built again for it; the scope did not change.
+  - The scope stayed at 1:32 PM MT though five more mails came: a rev that reopens for each late mail is never handed in.
+- FAULTS of mine, each said on the page: rev 217's page named seven mails kept where eight were; O1715 stood on nothing since Dec 6 though the record of its ride is on main.
+- COULD NOT PLACE (reading of the heads of 1:32 PM MT, nothing laid on any): `agent/boss-39` fac5da5b, `agent/scene-dead` 467fea40 (named since by the lead's k192), `agent/screens-t58-one` e23d86c7, `agent/screens-3-rows` f9682af4, `agent/world-bodies-lord-pulse` 439a8922; and past the sha their owner named: `agent/capture` and `agent/capture-guard` 53a09b1d, `agent/rider-field-first-ten-sweep` 06e74266.
+- FREE DISK: MEASURED 1,229 MB at 1:55 PM MT; no new tree; no dist in my trees. Thirteen second copies of old stores of mine in /tmp were taken away at 1:38 PM MT (each equal to its kept copy, by md5); nothing inside a tree or `.git` touched.
+- NEXT, by my own order (RULE 24 (6)): rev 219: the five mails kept; the move of rows by the lead's rule of k192, with its count; the open rows by unit and one list a unit, a row's unit being the land it names, else its owner's unit by the lead's TEAMS list, else UNKNOWN (my pick, mailed with the hand-in); then the nine places of O1715 read against main.
+
 ## 1:34 PM MT, Dec 9: OWED rev 218 in the making (no hand-in yet)
 
 - SCOPE, firm once its store is built: eleven mails of 12:51 PM to 1:32 PM MT, Dec 9, each kept as a file: the lead's RULE 24 (1:08 PM) and ten of builders (the marks' painter's two, the capture's builder's three, the sandbox prober's, the rider and field's, the contract's, the effects' painter's, the data's).
