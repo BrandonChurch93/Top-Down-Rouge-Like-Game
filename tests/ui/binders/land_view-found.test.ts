@@ -101,6 +101,12 @@ const FREED: (Laid & { stand: Stand })[] = [];
 
 describe('the found weapon row of the land panel', () => {
   // The table of widths is a chunk of its own (src/ui/own-words.ts): the rows are composed once it has come.
+  // THE HOOK'S OWN TIME LIMIT (the lead's order of Dec 9, 2026, 3:31 AM MT: "give the hook its own limit, as files of
+  // that weight carry theirs"): it binds every carried file of the row on every level of the data and stood on
+  // vitest's own limit, at whose brink it ran in a whole run of tests/ui and tests/app (the third helper's measure
+  // of that night on his head 3463cb00: the hook timed out and the nine tests were skipped). The limit is the named
+  // one of a test that reads carried files, as the hooks of ./land_view-rows.test.ts and ./land_view-panel.test.ts
+  // carry it: the hook reads the same files and no more.
   beforeAll(async () => {
     await widths();
     for (const of of LOCKED) {
@@ -128,7 +134,7 @@ describe('the found weapon row of the land panel', () => {
         }
       }
     }
-  });
+  }, G2_READS_FILES_MS);
 
   it('reads a schedule of the data\'s own levels, files of the locked moment that begin their rows with the row, its badge and a rule, and locked levels that hold a weapon and locked levels that hold none', () => {
     const all = new Set(levels.flatMap((land) => land.levels.map((l) => levelName(land.code!, l.level))));
