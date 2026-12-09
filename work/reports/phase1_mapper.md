@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 12:24 PM MT, Dec 9: OWED rev 216 in the making (a note)
+
+- NOT DONE, not pushed, not handed in: rev 216 of `work/OWED.md`, one commit over rev 215 (`0700f8f6`). Its scope: four mails of builders, the scene's of 11:56 AM MT with his table of 32 rows, the effects' painter's of 12:04 PM MT, the contract's of 12:05 PM MT, the bodies' of 12:07 PM MT; no mail of the lead's. The scope ends at the bodies' builder's mail.
+- MEASURED on my store outside the trees, by its script at 12:20 PM MT, before the page is made: 1202 open of 2340 ids; the lead 476, nothing 356, another owner 184, Brandon 80, not owed 75, UNKNOWN 29, the data 2; 0 new, 9 moved (all from nothing to the lead: O498, O585, O922, O1151, O1193, O2323, O1231, O2307, O2336), 2 closed (O772, O1262). A figure of the page itself: none yet.
+- MEASURED by me at 12:06 PM MT, niced, alone on this machine, on the tree of 0700f8f6 whose `src` and `tests` are main's: five files of the scene's tests, 18 passed, 0 failed. The two rows closed are closed each on its named file of these, read whole on main, MY PICK.
+- The heads of origin were read by `git ls-remote`, no fetch, at 12:07 PM MT. Five heads moved or came with no mail to me that names the sha: `agent/boss-39` 1b63bf54, `agent/rider-field-first-ten-sweep` 015359d1, `agent/screens-3-rows` 1183f709, `agent/world-sheets-eagles` 60607bc6, `agent/world-sheets-row` 179327d9. Nothing is laid on any.
+- SET RIGHT: nothing in the block of 12:04 PM MT; the clock of rev 215's hand-in is 12:02 PM MT as it says.
+- The whole `npm test`, `tsc` and the build: NOT RUN. No ride stored. `src/data/MANIFEST.json` not moved. Free disk, MEASURED by `df` at 12:22 PM MT: 1,254 MB.
+
 ## 12:04 PM MT, Dec 9: OWED rev 215 handed in
 
 - REV 215: `0700f8f6e5229f75928ee6c96048a1940178f39e` on `agent/phase2-map`, one commit over rev 214 (`513f2cbc`), `work/OWED.md` alone; written 11:54 AM MT, pushed 12:02 PM MT, handed in to the lead by mail at 12:02 PM MT (each a clock read). `src/data/MANIFEST.json` not moved; no ride stored, none moved.
