@@ -302,6 +302,15 @@ describe('the verdict of a word on a frame the kit names a plate', () => {
     expect(rowsOf([piece(NAMED, tall), piece(PICTURE, beside), first, second]).rows.filter((r) => r.judged).map((r) => r.block)).toEqual([true]);
   }, LIMIT_MS);
 
+  it('a line of several on such a frame that holds a plate of the kit too is not judged across, though it is set in the middle of its room: it stands in a column of the panel', () => {
+    // Two lines set in the middle of a column at the right of the frame, a plate of the kit at its left; and the same two with a picture there, where each is judged across.
+    const first = onTall(word('ABC', middle - 2 - BODY, middle - 2, 0, 340, 140));
+    const second = onTall(word('DEF', middle + 2, middle + 2 + BODY, 0, 340, 140));
+    const left = { x: tall.x + 20, y: tall.y + 20, width: 120, height: 30 };
+    expect(rowsOf([piece(NAMED, tall), piece(PLATE, left), first, second]).rows.filter((r) => r.judgedAcross)).toEqual([]);
+    expect(rowsOf([piece(NAMED, tall), piece(PICTURE, left), first, second]).rows.filter((r) => r.judgedAcross).length).toBe(2);
+  }, LIMIT_MS);
+
   it('a word alone on a frame the kit names no plate, many times as high as its ink, is set aside as before', () => {
     const { rows, aside } = rowsOf([piece(OTHER, tall), onTall(word('ABC', middle - BODY / 2, middle + BODY / 2))]);
     expect(rows.filter((r) => r.judged)).toEqual([]);
