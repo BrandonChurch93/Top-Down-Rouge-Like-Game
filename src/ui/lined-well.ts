@@ -35,7 +35,17 @@ export function isLinedWell(el: LayoutElement): boolean {
 
 /** Every lined well by code in a tree is laid as the kit's row, in its own box. Tells how many it laid. */
 export function layLinedWells(elements: readonly LayoutElement[], register: KitRegister = COMMITTED): number {
-  void elements;
-  void register;
-  return 0;
+  if (register.parts[LINED_WELL] === undefined) return 0;
+  let laid = 0;
+  for (const el of elements) {
+    if (isLinedWell(el)) {
+      el.part = LINED_WELL;
+      delete el.fill;
+      delete el.stroke;
+      delete el.stroke_w;
+      delete el.radius;
+      laid++;
+    } else laid += layLinedWells(kidsOf(el), register);
+  }
+  return laid;
 }
