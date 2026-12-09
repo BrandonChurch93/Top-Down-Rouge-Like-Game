@@ -322,9 +322,13 @@
       "from": "assets-src/ui-kit/original/takes/title_wide_t1.png",
       "asked_by": [
         "abandon_confirm",
+        "delete_save",
+        "import_save",
         "main_menu",
+        "remap_keys",
         "resume_panel",
         "save_notices",
+        "settings",
         "title"
       ],
       "hold": "menus"
@@ -349,9 +353,13 @@
       "from": "assets-src/ui-kit/original/takes/title_ipad_t3.png",
       "asked_by": [
         "abandon_confirm",
+        "delete_save",
+        "import_save",
         "main_menu",
+        "remap_keys",
         "resume_panel",
         "save_notices",
+        "settings",
         "title"
       ],
       "hold": "menus"
@@ -402,9 +410,13 @@
       "from": "assets-src/ui-kit/original/takes/title_wide_t1.png",
       "asked_by": [
         "abandon_confirm",
+        "delete_save",
+        "import_save",
         "main_menu",
+        "remap_keys",
         "resume_panel",
         "save_notices",
+        "settings",
         "title"
       ],
       "hold": "menus"
@@ -429,9 +441,13 @@
       "from": "assets-src/ui-kit/original/takes/title_tall_t7.png",
       "asked_by": [
         "abandon_confirm",
+        "delete_save",
+        "import_save",
         "main_menu",
+        "remap_keys",
         "resume_panel",
         "save_notices",
+        "settings",
         "title"
       ],
       "hold": "menus"
