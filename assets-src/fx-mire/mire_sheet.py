@@ -6,29 +6,35 @@ alone, in a crowd and inside a foes danger mark; two base pools on one spot; two
 lying over one another; the Fens growth at its opening, its middle and its end; and the most pools the plan
 allows at once (l.954) in one crowd").
 
-  python3 assets-src/fx-mire/mire_sheet.py out/work/mire/cells --main 988badfc --out assets-src/fx-mire/proof
+  python3 assets-src/fx-mire/mire_sheet.py out/work/mire/cells --main 988badfc --let-go out/work/mire/let-go.json --out assets-src/fx-mire/proof
 
 Reads the cells cut by assets-src/fx-falcon/falcon_stills.py from TWO builds of the game's own page at the same
 steps of the same rides: <cells>/with and <cells>/with_most (the look's name off the list of looks that wait,
 the two frames of fx-mire laid in the common pack by the packer's own code, the name on the scene's list of
-ground looks) and <cells>/without, <cells>/without_most (the head as it is: the scene draws its stand-in).
+ground looks) and <cells>/bare, <cells>/bare_most (THE TWIN: the same build with one line set in the painter so
+that it lays nothing: the floor, the bodies and every other paint as in the first, and no pool). --let-go names
+the file of mire_let_go.py: the pools the rules have let go, which the scene shows a short time more.
 PROVES before a leaf is written, and breaks if a proof fails:
   1. no two cells shown are equal pixel for pixel, and every cell shown differs from its twin without the look;
   2. each still stood at the step and the world tick the ride's own reading names, on a screen of the level,
      its state held against the ride by the page; the twin stood at the same step of the same ride, cut by the
      same box;
-  3. THE STAIN IS MEASURED ON THE STILL: the pixels the look lays (those that differ from the twin by more than
-     SEEN on a channel, but for a band of BAND px about every circle the rules list, where the twin shows the
-     scene's stand-in) inside the circles the rules list for the weapon's open pools on that step; their middle
-     against the middle of those circles' own area in the cell (the offset, 0 wanted); and, of a pool whose
-     whole edge no other pool touches, the radius that holds EDGE of its laid pixels against the rules' radius.
-     A picture in which fewer than a third of the circles' pixels are laid is FAINT OR COVERED: it is not read
-     for the place and is named with what was read; the script breaks when more than a tenth of a window's
-     pictures are. The welling column (the pool on its way up, smaller than its circle by the painter's own
-     pick) and the last column (the pool let go) claim no place.
-  4. THE CAP (BALANCE-weapons.md l.1211) ON THE STILL: no pixel inside the circles differs from its twin by more
+  3. THE STAIN IS MEASURED ON THE STILL. Laid: the pixels that differ from the twin by more than SEEN on a
+     channel. (i) The laid pixels that lie outside every circle the scene shows on that step (the rules' open
+     pools, those in their tell, those let go), 2 px of grace: 0 wanted, the size and the place in one count.
+     (ii) The edge of every open pool, read in ARCS arcs wherever no other circle comes into the arc, the arc
+     lies whole in the cell and nothing covers the pool in it: the farthest ring of one pixel of which half or
+     more is laid, as a share of the rules' radius. (iii) Of a pool read in every arc: its own middle (the first
+     wave of its edge round the circle) against the rules' place, the offset, 0 wanted.
+     A picture in which fewer than a third of the open circles' pixels are laid is FAINT OR COVERED: it is not
+     read for the place and is named with its raw offset (the middle of what is laid against the middle of the
+     circles); the script breaks when more than a tenth of a window's pictures are. The welling column (the pool
+     on its way up, smaller than its circle by the painter's own pick) and the last column (the pool let go)
+     claim no place.
+  4. THE CAP (BALANCE-weapons.md l.1211) ON THE STILL: no pixel of the whole cell differs from its twin by more
      than the cap's share of the farthest any paint can stand from that floor (a paint at opacity a moves a
-     pixel by at most a times its distance to black or white); the count over is printed (0 wanted).
+     pixel by at most a times its distance to black or white), SLACK of 255 allowed for the page's rounding;
+     the count over is printed (0 wanted).
   5. THE JOIN (the lead's two conditions): where a pool's edge runs inside another pool, the light of the band
      the base pool's rim stands in against the light on its two sides (the Fen: 0 wanted, no rim inside the
      stain; the base pool: its rim seen); and how far the stain stands off its floor where two pools lie over
@@ -53,12 +59,8 @@ sys.path.insert(0, os.path.join(ROOT, 'assets-src/fx-snare'))
 from snare_sheet import BOLD, DIM, FONT, GROUND, INK, LIMIT, PARTNER, WARN, FLOOR_NAME, FLOOR_WORDS, WINDOW_WORDS, fit_text, head_of  # noqa: E402
 
 SEEN = int(os.environ.get('MIRE_SEEN', '6'))  # PICK: a pixel is the look's where it differs from the twin by more than this of 255 on a channel
-# The twin's stand-in is a white ring drawn INSIDE each circle of the rules (MEASURED on the twins of this sheet: the pixels a pool moves by more
-# than the cap allows lie from 0.93 to 1.01 of the radius and nowhere else in a pool alone). The band about each circle left out of every measure:
-BAND_IN = 12  # PICK, px: from this far inside the rules' circle
-BAND_OUT = 3  # PICK, px: to this far outside it
-BAND = BAND_IN
-EDGE = 0.98   # PICK: a free pool's seen radius holds this share of its laid pixels
+ARCS = 24     # PICK: a pool's edge is read in this many arcs
+ARC_FROM, ARC_TO = 0.6, 1.2  # PICK, of the rules' radius: an arc is read from here to here
 SLACK = 3     # PICK, of 255: the rounding of the page's blend allowed over the cap's bound
 BIG = 3       # PICK: the enlargement of the two close cells
 CROWD = 3     # PICK: a row is named IN A CROWD from this many bodies in the pool
@@ -133,7 +135,7 @@ def main():
     let_go = json.load(open(sys.argv[sys.argv.index('--let-go') + 1]))
     records, pages = [], {}
     twins = {}
-    for which, bare in (('with', 'without'), ('with_most', 'without_most')):
+    for which, bare in (('with', 'bare'), ('with_most', 'bare_most')):
         cs, pages[which] = load(src, which)
         ts, pages[bare] = load(src, bare)
         records += cs
@@ -190,16 +192,17 @@ def main():
         cs = circles(c, let_go, n['keptTicks'])
         c['letGo'] = sum(1 for q in cs if q[3] == 'let go')
         gaps = [np.hypot(xx + 0.5 - x, yy + 0.5 - y) for x, y, r, _, _ in cs]
-        band = np.zeros((H, W), bool)
         union = np.zeros((H, W), bool)   # the open pools' circles
+        every = np.zeros((H, W), bool)   # every circle the scene shows: open, in its tell, let go; 2 px of grace
         for g, (x, y, r, phase, own) in zip(gaps, cs):
-            band |= (g >= r - BAND_IN) & (g <= r + BAND_OUT)
+            every |= g <= r + 2
             if phase == 'live':
                 union |= g <= r
-        laid = (diff > SEEN) & ~band
+        laid = diff > SEEN
         c['laidPx'] = int(laid.sum())
+        c['laidOutsideEveryCircle'] = int((laid & ~every).sum())
         c['circles'] = [[round(x, 2), round(y, 2), round(r, 2), phase, own] for x, y, r, phase, own in cs]
-        region = union & ~band
+        region = union
         m = {'circlesPx': int(region.sum()), 'inCircles': int((laid & region).sum())}
         placed = c['case'] == 'most' or c['col'] in PLACED
         if not placed or region.sum() == 0:
@@ -210,19 +213,47 @@ def main():
                 ys, xs = np.nonzero(laid & region)
                 wy, wx = np.nonzero(region)
                 off = [float(xs.mean() - wx.mean()), float(ys.mean() - wy.mean())]
-                m.update({'offset': off, 'offsetPx': math.hypot(*off)})
-        # a pool whose whole edge is free (no other circle of the rules within its own, the band and a bubble's reach beyond): its seen radius
-        own = next((i for i, q in enumerate(cs) if q[4]), None)
-        if placed and own is not None:
-            x, y, r = cs[own][:3]
-            free = all(math.hypot(q[0] - x, q[1] - y) > q[2] + 1.2 * r or math.hypot(q[0] - x, q[1] - y) < 0.02 * r for i, q in enumerate(cs) if i != own)
-            whole = x - 1.2 * r >= 0 and y - 1.2 * r >= 0 and x + 1.2 * r <= W and y + 1.2 * r <= H
-            mine = laid & (gaps[own] <= 1.2 * r)
-            if free and whole and mine.sum() >= (math.pi * r * r) / 3:
-                m['seenRadiusOfTheRules'] = float(np.quantile(gaps[own][mine], EDGE) / r)
-                ys, xs = np.nonzero(mine)
-                m['freeOffset'] = [float(xs.mean() + 0.5 - x), float(ys.mean() + 0.5 - y)]
-                m['freeOffsetPx'] = math.hypot(*m['freeOffset'])
+                m.update({'rawOffset': off, 'rawOffsetPx': math.hypot(*off)})
+        # THE EDGE OF EVERY OPEN POOL, arc by arc: an arc is read where no other circle comes into it, it lies whole in the cell and nothing covers
+        # the pool in it (four fifths of its pixels from ARC_FROM to 0.8 of the radius are laid). The edge: the farthest ring of one pixel of which
+        # half or more is laid. A pool read in every arc gives its own middle (the first wave of its edge round the circle) and its own radius.
+        pools = []
+        if placed and m['read']:
+            for i, (g, (x, y, r, phase, own)) in enumerate(zip(gaps, cs)):
+                if phase != 'live':
+                    continue
+                others = np.zeros((H, W), bool)
+                for k, (gk, q) in enumerate(zip(gaps, cs)):
+                    if k != i and math.hypot(q[0] - x, q[1] - y) > 0.02 * r:
+                        others |= gk <= q[2] + 3
+                    elif k != i and q[3] != 'live':
+                        others |= gk <= q[2] + 3
+                ring = (g >= ARC_FROM * r) & (g <= ARC_TO * r)
+                arc = (np.floor((np.arctan2(yy + 0.5 - y, xx + 0.5 - x) + math.pi) / (2 * math.pi) * ARCS).astype(int) % ARCS)
+                edges = {}
+                for a in range(ARCS):
+                    lo, hi = -math.pi + a * 2 * math.pi / ARCS, -math.pi + (a + 1) * 2 * math.pi / ARCS
+                    if any(not (0 <= x + ARC_TO * r * math.cos(t) <= W and 0 <= y + ARC_TO * r * math.sin(t) <= H) for t in (lo, (lo + hi) / 2, hi)):
+                        continue
+                    here = ring & (arc == a)
+                    if (here & others).any():
+                        continue
+                    inner = here & (g <= 0.8 * r)
+                    if inner.sum() == 0 or laid[inner].mean() < 0.8:
+                        continue
+                    bins = np.floor(g[here]).astype(int)
+                    share = np.bincount(bins, weights=laid[here].astype(float)) / np.maximum(np.bincount(bins), 1)
+                    full = np.nonzero(share >= 0.5)[0]
+                    edges[a] = float(full.max() + 1) / r
+                if not edges:
+                    continue
+                pool = {'own': own, 'arcs': len(edges), 'edgeLeast': min(edges.values()), 'edgeMost': max(edges.values()), 'edgeMean': float(np.mean(list(edges.values())))}
+                if len(edges) == ARCS:
+                    mid = [-math.pi + (a + 0.5) * 2 * math.pi / ARCS for a in range(ARCS)]
+                    off = [2 / ARCS * sum(edges[a] * r * math.cos(mid[a]) for a in range(ARCS)), 2 / ARCS * sum(edges[a] * r * math.sin(mid[a]) for a in range(ARCS))]
+                    pool.update({'middleOff': off, 'middleOffPx': math.hypot(*off)})
+                pools.append(pool)
+        m['pools'] = pools
         c['measured'] = m
         lum = 0.2126 * bare[..., 0] + 0.7152 * bare[..., 1] + 0.0722 * bare[..., 2]
         lit = 0.2126 * rgb[..., 0] + 0.7152 * rgb[..., 1] + 0.0722 * rgb[..., 2]
@@ -230,9 +261,9 @@ def main():
         c['changeInCircles'] = float(diff[region].mean()) if region.any() else 0.0
         # 4. The cap's bound.
         far = np.maximum(bare, 255 - bare).astype(float)
-        over = (np.abs(signed) > n['most'] * far + SLACK).any(axis=2) & region
+        over = (np.abs(signed) > n['most'] * far + SLACK).any(axis=2)   # the whole cell: the pools let go and the bubbles too
         c['overTheCapPx'] = int(over.sum())
-        c['mostOfTheCap'] = float((np.abs(signed) / (n['most'] * far))[region].max()) if region.any() else 0.0
+        c['mostOfTheCap'] = float((np.abs(signed) / (n['most'] * far)).max())
         # 5. The join: every pair of open pools of which one's edge runs inside the other.
         joins = []
         live = [(g, q) for g, q in zip(gaps, cs) if q[3] == 'live']
@@ -248,11 +279,11 @@ def main():
                 third = np.zeros((H, W), bool)
                 for k, (gk, q) in enumerate(live):
                     if k not in (i, j):
-                        third |= np.abs(gk - q[2] * (1 - rim / 2)) <= q[2] * rim / 2 + BAND
+                        third |= np.abs(gk - q[2] * (1 - rim / 2)) <= q[2] * rim / 2 + 2
                 within = (gb <= b[2] * (1 - 2 * rim)) & ~third
-                on = within & (ga >= a[2] * (1 - rim)) & (ga <= a[2] - BAND)
+                on = within & (ga >= a[2] * (1 - rim)) & (ga <= a[2])
                 inner = within & (ga >= a[2] * (1 - 3 * rim)) & (ga <= a[2] * (1 - 1.5 * rim))
-                outer = within & (ga >= a[2] + BAND + 2) & (ga <= a[2] * (1 + 1.5 * rim))
+                outer = within & (ga >= a[2] + 2) & (ga <= a[2] * (1 + 1.5 * rim))
                 if min(on.sum(), inner.sum(), outer.sum()) < 150:
                     continue
                 joins.append({'gapOfRadii': d / (a[2] + b[2]), 'rimBandPx': int(on.sum()), 'rimLight': float(lit[on].mean()), 'insideLight': float(lit[inner].mean()), 'outsideLight': float(lit[outer].mean()),
@@ -263,34 +294,42 @@ def main():
         deep = [g <= q[2] * (1 - 2 * rim) for g, q in live]
         any_edge = np.zeros((H, W), bool)
         for g, q in live:
-            any_edge |= (g > q[2] * (1 - 2 * rim)) & (g <= q[2] + BAND)
+            any_edge |= (g > q[2] * (1 - 2 * rim)) & (g <= q[2] + 2)
         count = np.sum(deep, axis=0) if deep else np.zeros((H, W), int)
-        one = (count == 1) & ~any_edge & ~band
-        two = (count >= 2) & ~any_edge & ~band
+        one = (count == 1) & ~any_edge
+        two = (count >= 2) & ~any_edge
         c['standsOff'] = {'onePoolPx': int(one.sum()), 'onePool': float(diff[one].mean()) if one.sum() >= 150 else None, 'twoOrMorePx': int(two.sum()), 'twoOrMore': float(diff[two].mean()) if two.sum() >= 150 else None}
 
     covered = {}
     for c in records:
         if c['measured']['read'] is not None:
-            covered.setdefault((c['window'], c['form'], c['level']), []).append(not c['measured']['read'])
+            covered.setdefault(c['window'], []).append(not c['measured']['read'])   # a window's pictures, as the rule says it
     for key, flags in sorted(covered.items()):
         print(f'mire sheet: {key}: {sum(flags)} of {len(flags)} pictures faint or covered')
     reads = [c for c in records if c['measured']['read']]
-    offsets, radii = {}, {}
+    edges = {}
     for form in ('base', 'evolved'):
-        cs = [c for c in reads if c['form'] == form]
-        if cs:
-            offs = [c['measured']['offsetPx'] for c in cs]
-            offsets[form] = {'pictures': len(cs), 'worstPx': max(offs), 'meanPx': float(np.mean(offs))}
-            print(f"mire sheet: {form}: {len(cs)} pictures read; the laid paint's middle against the middle of the rules' circles: worst {max(offs):.2f} px, mean {np.mean(offs):.2f} px (0 wanted)")
-        fr = [c for c in records if c['form'] == form and 'seenRadiusOfTheRules' in c['measured']]
-        if fr:
-            rs = [c['measured']['seenRadiusOfTheRules'] for c in fr]
-            fo = [c['measured']['freeOffsetPx'] for c in fr]
-            radii[form] = {'pictures': len(fr), 'least': min(rs), 'most': max(rs), 'mean': float(np.mean(rs)), 'worstOffsetPx': max(fo), 'meanOffsetPx': float(np.mean(fo))}
-            print(f"mire sheet: {form}: {len(fr)} pools with a free edge: the seen radius {min(rs):.3f} to {max(rs):.3f} of the rules' radius (mean {np.mean(rs):.3f}); the paint's middle off the rules' place: worst {max(fo):.2f} px, mean {np.mean(fo):.2f} px (0 wanted)")
+        ps = [(c, q) for c in reads if c['form'] == form for q in c['measured']['pools']]
+        if not ps:
+            continue
+        whole = [q for _, q in ps if 'middleOffPx' in q]
+        e = {'pictures': len({c['file'] for c, _ in ps}), 'pools': len(ps), 'arcs': sum(q['arcs'] for _, q in ps), 'edgeLeast': min(q['edgeLeast'] for _, q in ps), 'edgeMost': max(q['edgeMost'] for _, q in ps),
+             'edgeMean': float(np.average([q['edgeMean'] for _, q in ps], weights=[q['arcs'] for _, q in ps])), 'poolsReadInEveryArc': len(whole)}
+        line = f"mire sheet: {form}: the open pools' edge read in {e['arcs']} arcs of {e['pools']} pools in {e['pictures']} pictures: {e['edgeLeast']:.3f} to {e['edgeMost']:.3f} of the rules' radius, mean {e['edgeMean']:.3f}"
+        if whole:
+            e.update({'worstMiddleOffPx': max(q['middleOffPx'] for q in whole), 'meanMiddleOffPx': float(np.mean([q['middleOffPx'] for q in whole])),
+                      'radiusLeast': min(q['edgeMean'] for q in whole), 'radiusMost': max(q['edgeMean'] for q in whole)})
+            line += f"; {len(whole)} pools read in every arc: their middle off the rules' place worst {e['worstMiddleOffPx']:.2f} px, mean {e['meanMiddleOffPx']:.2f} px (0 wanted), their radius {e['radiusLeast']:.3f} to {e['radiusMost']:.3f} of the rules'"
+        else:
+            line += '; no pool read in every arc: the middle of no pool of this form is read'
+        edges[form] = e
+        print(line)
+    placed_cells = [c for c in records if c['measured']['read'] is not None]
+    outside = {'pictures': len(placed_cells), 'px': sum(c['laidOutsideEveryCircle'] for c in placed_cells), 'picturesWithAny': sum(1 for c in placed_cells if c['laidOutsideEveryCircle']),
+               'mostInOne': max(c['laidOutsideEveryCircle'] for c in placed_cells)}
+    print(f"mire sheet: laid outside every circle the scene shows: {outside['px']} px in {outside['picturesWithAny']} of {outside['pictures']} pictures, the most in one {outside['mostInOne']} (0 wanted)")
     cap = {'pictures': len(records), 'overPx': sum(c['overTheCapPx'] for c in records), 'picturesOver': sum(1 for c in records if c['overTheCapPx']), 'most': max(c['mostOfTheCap'] for c in records)}
-    print(f"mire sheet: the cap's bound: {cap['overPx']} px over it in {cap['picturesOver']} of {cap['pictures']} pictures; the most a pixel in the circles moved: {cap['most']:.3f} of the bound")
+    print(f"mire sheet: the cap's bound: {cap['overPx']} px over it in {cap['picturesOver']} of {cap['pictures']} pictures; the most a pixel moved: {cap['most']:.3f} of the bound")
     join = {}
     for form in ('base', 'evolved'):
         js = [j for c in records if c['form'] == form for j in c['joins']]
@@ -325,10 +364,10 @@ def main():
         lights = [c['floorLight'] for c in cells]
         alone = next((c for c in lives if c['case'] == 'alone' and c['col'] == 'opens'), None)
         lines = [
-            (f"The game's own built page, my head over main {main_sha} with the look's name off the list of looks that wait, the two frames of its part (fx-mire) laid in the common pack by the packer's own code, and the name set on the scene's list of ground looks (asked of the scene builder Dec 9, 2026, 7:43 AM MT; his sha is owed): a scratch, never pushed. The ride: the kit's rider on seed 20261202 with the Plague Mire in the first slot, kept alive by the tests' own switch. The game as it is today draws the scene's stand-in for the pool: each cell here was held against that twin at the same step.", INK),
+            (f"The game's own built page, my head over main {main_sha} with the look's name off the list of looks that wait, the two frames of its part (fx-mire) laid in the common pack by the packer's own code, and the name set on the scene's list of ground looks (asked of the scene builder Dec 9, 2026, 7:43 AM MT; his sha is pushed and not yet taken, and nothing here stands on it): a scratch, never pushed. The ride: the kit's rider on seed 20261202 with the Plague Mire in the first slot, kept alive by the tests' own switch. THE TWIN each cell was held against, at the same step of the same ride: the same build with the painter laying nothing.", INK),
             (f"Every cell is the window's own pixels about the place the rules list for the pool on that step (a pair's row: about the middle of the two pools), at no other scale. The leaf is a JPG for its size limit; the cells' own pixels are held by sha256 in {stem}.measures.json. The floor's light in these cells (the middle pixel of the twin, of 255): {min(lights):.0f} to {max(lights):.0f}.", DIM),
             ("A row is ONE pool at six steps of its life. Over each cell: the step and world tick, the rank, the scale; the bodies in the pool and the marks its middle lies in; the pools of the weapon the rules list on that step. " + ("THE FEN STANDS ALONE IN NO RIDE HERE: two casts of four pools stand open at once and the place rule (BALANCE-weapons.md l.953) lays a cast's pools 1.5 radius apart or on one spot, so every pool touches another; the row ALONE is the pool whose nearest neighbour lies farthest." if of == 'evolved' and (alone is None or any(q[4] is False and math.hypot(q[0] - alone['circles'][0][0], q[1] - alone['circles'][0][1]) < q[2] + alone['circles'][0][2] for q in alone['circles'][1:])) else ''), DIM),
-            (f"laid = pixels the look changes by more than {SEEN} of 255 (the band of {BAND} px about each circle of the rules left out: the twin's stand-in stands there);  middle off = the middle of the laid pixels inside the open pools' circles against the middle of those circles (0 wanted);  seen radius = of a pool no other touches, the radius that holds {EDGE:.0%} of its laid pixels, as a share of the rules' radius;  cap = the most a pixel in the circles moved, as a share of what a paint at the plan's most opacity ({n['most']}) can move it (1.00 or under wanted);  FAINT OR COVERED = under a third of the circles' pixels laid.", DIM),
+            (f"laid = pixels that differ from the twin by more than {SEEN} of 255;  outside = laid pixels outside every circle the scene shows on that step, open, in its tell or let go (0 wanted: size and place in one count);  edge = of the open pools, read in {ARCS} arcs wherever no other circle comes into the arc and nothing covers the pool there: the farthest ring of which half is laid, as a share of the rules' radius;  middle off = of a pool read in every arc, its own middle from its edge against the rules' place (0 wanted);  cap = the most a pixel of the cell moved, as a share of what a paint at the plan's most opacity ({n['most']}) can move it (1.00 wanted or under; {SLACK} of 255 allowed for rounding);  FAINT OR COVERED = under a third of the open circles' pixels laid.", DIM),
             ((f"Not on this leaf (the ride holds no such pool whole inside the window, or as said): {'; '.join(missing)}." if missing else "Every case asked of the form is on this leaf; the other form has its own leaf."), DIM),
             (PARTNER, INK),
         ]
@@ -343,13 +382,17 @@ def main():
 
         def words(c):
             m = c['measured']
+            cap_w = f"cap {c['mostOfTheCap']:.2f}" + (f" ({c['overTheCapPx']} px over)" if c['overTheCapPx'] else '')
             if m['read'] is None:
-                return f"MEASURED: {c['laidPx']} px laid (no place claimed: {'the pool is welling up' if c['col'] == 'welling' else 'the pool let go goes out'}); cap {c['mostOfTheCap']:.2f}", INK
+                return f"MEASURED: {c['laidPx']} px laid (no place claimed: {'the pool is welling up' if c['col'] == 'welling' else 'the pool let go goes out'}); {cap_w}", INK
             if m['read']:
-                extra = f"; seen radius {m['seenRadiusOfTheRules']:.2f}" if 'seenRadiusOfTheRules' in m else ''
-                return f"MEASURED: middle off {m['offsetPx']:.1f} px ({m['offset'][0]:+.1f}, {m['offset'][1]:+.1f}){extra}; change {c['changeInCircles']:.0f}; cap {c['mostOfTheCap']:.2f}", INK
-            if 'offsetPx' in m:
-                return f"MEASURED: FAINT OR COVERED, not read: raw offset {m['offsetPx']:.1f} px, {m['inCircles']} of {m['circlesPx']} px laid; cap {c['mostOfTheCap']:.2f}", WARN
+                ps = m['pools']
+                edge = f"edge {min(q['edgeLeast'] for q in ps):.2f} to {max(q['edgeMost'] for q in ps):.2f} in {sum(q['arcs'] for q in ps)} arcs" if ps else 'no arc free to read'
+                whole = [q for q in ps if 'middleOffPx' in q]
+                mid = f"; middle off {max(q['middleOffPx'] for q in whole):.1f} px" if whole else ''
+                return f"MEASURED: outside {c['laidOutsideEveryCircle']} px; {edge}{mid}; laid {m['inCircles'] / m['circlesPx']:.0%} of the circles; {cap_w}", INK
+            if 'rawOffsetPx' in m:
+                return f"MEASURED: FAINT OR COVERED, not read: raw offset {m['rawOffsetPx']:.1f} px, {m['inCircles']} of {m['circlesPx']} px laid; {cap_w}", WARN
             return f"MEASURED: FAINT OR COVERED, not read: no pixel laid in the circles ({c['laidPx']} px laid in the cell)", WARN
 
         for ri, case in enumerate(rows):
@@ -408,8 +451,8 @@ def main():
     for c in records:
         for k in ('_rgb', '_twin', '_dir'):
             del c[k]
-    json.dump({'main': main_sha, 'pages': pages, 'partner': PARTNER, 'named': n, 'seen': SEEN, 'band': BAND, 'leaves': leaves,
-               'covered': {str(k): [sum(f), len(f)] for k, f in covered.items()}, 'offsets': offsets, 'freePools': radii, 'cap': cap, 'join': join,
+    json.dump({'main': main_sha, 'pages': pages, 'partner': PARTNER, 'named': n, 'seen': SEEN, 'arcs': ARCS, 'leaves': leaves,
+               'covered': {str(k): [sum(f), len(f)] for k, f in covered.items()}, 'edges': edges, 'outside': outside, 'cap': cap, 'join': join,
                'fewestPxUnlikeTheTwin': min(c['differPx'] for c in records), 'cells': records}, open(os.path.join(out, stem + '.measures.json'), 'w'), indent=1)
 
 
