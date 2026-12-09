@@ -28,7 +28,7 @@
    1254
   ],
   "file": "pieces/pool.png",
-  "fileSha256": "a7293c25c788d2e91acf0b0c8a71cbe4e5344ac7c67a0d83279e053164b5a65a",
+  "fileSha256": "c013abaf676f4fbf67919f2cb42833506d20fb1c52ad62012f20f89b0c617272",
   "frame": [
    969,
    964
@@ -48,7 +48,12 @@
   "farthestPaintPx": 490.0,
   "rimPx": 72.8,
   "rimOfRadius": 0.1485,
-  "inside": 0.75,
+  "inside": 0.9,
+  "sink": 0.6,
+  "sinkBetween": [
+   87,
+   171
+  ],
   "roundness": 0.9702,
   "paintPx": 929195,
   "yellowGreenPx": 538842,

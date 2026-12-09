@@ -211,6 +211,9 @@ describe('the two pieces, MEASURED on the files the cut wrote', () => {
     const rings = ringsOf('base'), cut = mireCut.pool;
     expect(cut.inside).toBeLessThan(1);
     expect(cut.inside).toBeGreaterThanOrEqual(0.5);
+    // REV 1: the inside's dark cells are sunk toward the take's own deep purple by the cut's share (the take's olive was not seen on the grass); the veins keep their colour
+    expect(cut.sink).toBeGreaterThan(0);
+    expect(cut.sink).toBeLessThanOrEqual(1);
     expect(cut.rimOfRadius).toBeGreaterThan(0.08);
     expect(cut.rimOfRadius).toBeLessThan(0.25);
     // the inside: every ring that ends before the rim begins is at the cut's share, to a level of 255
@@ -295,7 +298,11 @@ describe('a pool', () => {
 });
 
 describe('the bubbles (l.141: "A pool bubbles for 0.30 s ... then ticks every 0.50 s for its life"; SOUND.md l.331, W057: "three heavy bubbles breaking"; l.332, W058: "slow thick bubbling")', () => {
-  const bubbles = (l: Laid): Part[] => l.parts.filter((p) => p.shape === 'disc');
+  // REV 1 after the first stills of the game (Dec 9, 2026): a pale disc alone was not seen on its pool on either
+  // floor, so a bubble is a dark drop of the form's own deep with a pale heart on it. `bubbles` are the drops.
+  const DEEP: number[] = [MIRE_CUT.pool.deep, MIRE_CUT.fen.deep], PALE: number[] = [MIRE_CUT.pool.pale, MIRE_CUT.fen.pale];
+  const bubbles = (l: Laid): Part[] => l.parts.filter((p) => p.shape === 'disc' && DEEP.includes(p.colour));
+  const hearts = (l: Laid): Part[] => l.parts.filter((p) => p.shape === 'disc' && PALE.includes(p.colour));
   it('SWELL AND BREAK ON THE TICK: none on the tick the pool is laid, none on the tick it opens, none on any tick of the rules; over the tell and between two ticks each swells where it stands and never shrinks, and on the last tick before a tick the pick\'s count stands', () => {
     for (const form of FORMS) {
       expect(bubbles(lay(pool(BORN, form), BORN)), form).toEqual([]);
@@ -323,10 +330,28 @@ describe('the bubbles (l.141: "A pool bubbles for 0.30 s ... then ticks every 0.
     expect(MIRE.bubbleWithin + MIRE.bubbleTo).toBeLessThanOrEqual(1 - mireCut.pool.rimOfRadius - (1 - mireCut.pool.roundness));
     for (const [what, it, now] of every) for (const b of bubbles(lay(it, now))) {
       expect(Math.hypot(b.x - AT.x, b.y - AT.y) + b.sx, what).toBeLessThanOrEqual(it.size * (MIRE.bubbleWithin + MIRE.bubbleTo) + 1e-9);
-      expect(b.colour, what).toBe(paintOf(it.form!).pale);
+      expect(b.colour, what).toBe(paintOf(it.form!).deep);
       expect(near(b.alpha, MOST * MIRE.bubbleAlpha), what).toBe(true);
     }
     expect(MIRE.bubbleAlpha).toBeLessThanOrEqual(1);
+  });
+  it('A BUBBLE IS SEEN ON ITS POOL: a dark drop of the form\'s own deep and, laid right over it on the same middle, a smaller heart of the form\'s pale yellow-green, both at the pool\'s whole strength (a pale disc at three quarters was not seen on the game\'s stills, on the grass nor on the paving)', () => {
+    expect(MIRE.bubbleAlpha).toBe(1);
+    expect(MIRE.bubbleHeart).toBeGreaterThan(0.3);
+    expect(MIRE.bubbleHeart).toBeLessThan(0.9);
+    let seen = 0;
+    for (const [what, it, now] of every) {
+      const l = lay(it, now), drops = bubbles(l), lit = hearts(l);
+      expect(lit.length, what).toBe(drops.length);
+      drops.forEach((b, n) => {
+        const h = lit[n]!;
+        expect(l.parts.indexOf(h), what).toBe(l.parts.indexOf(b) + 1);
+        expect([h.x, h.y, h.alpha, h.colour], what).toEqual([b.x, b.y, b.alpha, paintOf(it.form!).pale]);
+        expect(near(h.sx, b.sx * MIRE.bubbleHeart) && h.sy === h.sx, what).toBe(true);
+        seen++;
+      });
+    }
+    expect(seen).toBeGreaterThan(0);
   });
   it('ARE NEW EACH TIME AND A POOL\'S OWN: other places after each tick, other places in the pool beside it; a pool the rules let go lays none', () => {
     const places = (it: WorldItem, now: number): string => bubbles(lay(it, now)).map((b) => `${(b.x - AT.x).toFixed(4)},${(b.y - AT.y).toFixed(4)}`).join(' ');

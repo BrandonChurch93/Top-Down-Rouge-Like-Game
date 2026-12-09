@@ -68,7 +68,12 @@ FLAT = 0.9            # PICK: the surface is "as bright as further in" while a r
 SOFT = 0.16           # PICK: the Fen's soft edge is the outer share of the part's radius
 WOBBLE = 0.5          # PICK: how far a pixel's own brightness moves it in that fall (0: an even ring)
 BLUR = 3              # PICK: px over which that brightness is blurred
-INSIDE = 0.75         # PICK: inside its rim the base pool is this strong, so two pools on one spot lie denser than one (under the plan's cap still)
+INSIDE = 0.9          # PICK: inside its rim the base pool is this strong, so two pools on one spot lie denser than one (under the plan's cap still)
+# REV 1, after the first stills of the game (Dec 9, 2026, 9:50 AM MT): at 0.75 and in the take's own olive the inside
+# was not seen on the grass nor on the paving (the pool read as a purple hoop), so the inside's DARK cells are sunk
+# toward the take's own deep purple and the veins left as they are.
+SINK = 0.6            # PICK: the darkest cells inside the rim go this far toward the take's deep purple
+SINK_FROM, SINK_TO = 0.9, 0.5   # PICK: quantiles of the inside's brightness: at or over the first a pixel keeps its colour (the veins), at or under the second it sinks whole
 RIM_STEP = 2          # px a ring of the base pool's rim is read in
 RIM_PURPLE = 0.5      # PICK: the rim ends at the first ring from the outline in which under this share of the paint is purple
 RIM_BLEND = 6         # PICK: px over which the rim's strength falls to the inside's
@@ -162,6 +167,16 @@ def cut_pool():
         raise SystemExit('cut.py: the base pool has no purple rim')
     inside = INSIDE + (1 - INSIDE) * np.clip((rim + RIM_BLEND - deep_in) / RIM_BLEND, 0, 1)
     a = np.where(solid, inside * 255, np.where(near <= EDGE, np.clip(mx.astype(np.float64) / KEY, 0, 1) * 255, 0)).round().astype(np.uint8)
+    # the inside's dark cells sunk toward the take's deep purple (read on the take, as index.json names it), the veins kept
+    within = solid & (deep_in > rim)
+    hi, lo = np.quantile(mx[within], SINK_FROM), np.quantile(mx[within], SINK_TO)
+    take = rgb
+    px = rgb.reshape(-1, 3)
+    hh, ss, vv = hsv(px)
+    pur = (hh >= PURPLE_FROM) & (hh < PURPLE_TO) & (ss > SAT)
+    deep = np.median(px[pur][vv[pur] <= np.quantile(vv[pur], DARKEST)], axis=0)
+    k = SINK * np.clip((hi - mx.astype(np.float64)) / max(hi - lo, 1), 0, 1) * np.clip((deep_in - rim) / RIM_BLEND, 0, 1) * within
+    rgb = (rgb * (1 - k[:, :, None]) + deep[None, None, :] * k[:, :, None]).round().astype(np.uint8)
     ys, xs = np.nonzero(a)
     x0, x1, y0, y1 = max(0, xs.min() - PAD), min(a.shape[1], xs.max() + 1 + PAD), max(0, ys.min() - PAD), min(a.shape[0], ys.max() + 1 + PAD)
     out = np.dstack([rgb, a])[y0:y1, x0:x1].copy()
@@ -175,8 +190,8 @@ def cut_pool():
         'take': POOL_TAKE, 'sha256': sha(src), 'takePx': [rgb.shape[1], rgb.shape[0]], 'file': 'pieces/pool.png', 'fileSha256': sha(HERE / 'pieces/pool.png'),
         'frame': [out.shape[1], out.shape[0]], 'paintBox': [int(x0), int(y0), int(x1), int(y1)], 'solidAreaPx': int(solid.sum()),
         'paintOnTheTakesEdgePx': edge(np.s_[0, :]) + edge(np.s_[-1, :]) + edge(np.s_[:, 0]) + edge(np.s_[:, -1]),
-        'middlePx': [round(cx, 1), round(cy, 1)], 'farthestPaintPx': round(far, 1), 'rimPx': rim, 'rimOfRadius': round(rim / far, 4), 'inside': INSIDE, 'roundness': round(float((solid.sum() / math.pi) ** 0.5) / far, 4),
-        **read(rgb.reshape(-1, 3)),
+        'middlePx': [round(cx, 1), round(cy, 1)], 'farthestPaintPx': round(far, 1), 'rimPx': rim, 'rimOfRadius': round(rim / far, 4), 'inside': INSIDE, 'sink': SINK, 'sinkBetween': [int(lo), int(hi)], 'roundness': round(float((solid.sum() / math.pi) ** 0.5) / far, 4),
+        **read(take.reshape(-1, 3)),
     }, far
 
 
