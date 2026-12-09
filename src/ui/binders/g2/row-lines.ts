@@ -1,0 +1,139 @@
+// THE LINES OF A ROW, TAKEN TOGETHER, STAND IN THE MIDDLE OF THE ROW'S PAINTED FACE, UP AND DOWN (the lead's order
+// of Dec 9, 2026, 6:47 AM MT, on the measures of the words' judge, tests/ui/words-middle.mjs: the two lines of the
+// weapon revealed on Defeat and Victory 14 to 19 px LOW on the upright phone; the name, the partner's line and the
+// rank of a row of the Pause's build 3 px HIGH there; the title of an achievement over its one line of text in the
+// Outfitter's foot 6 to 18 px HIGH. THE RULE: the lead's of Dec 7, 2026, 1:00 PM MT, "every word judged on a
+// container stands with the middle of its capitals body within 2 px of the middle of the painted face of its
+// container, up and down"; of a plate's lines together the body is the first line's capitals' top to the last
+// line's baseline, src/ui/strip-words.ts `plateGroups`).
+// THE FAULT: the carried files give each line of a row a box of the lines it MAY take (three for a name, two for
+// a sentence) and lay the boxes one under the other from the row's top pad. Words that take fewer lines stand in
+// the middle of the room of more, each for itself: so the lines taken together stand off the row's middle by half
+// of what the rooms are taller than the words, down where the first room is the tall one, up where the last is.
+// THE CURE, at the bind, in the file's own units: the lines of the row (and what rides with them: a row of pips
+// beside a word) move together, the room between them as the file lays it, so that the body of their capitals
+// has its middle on the middle of the row's PAINTED FACE: the rims of the row's picture told by
+// ../../frame-faces.json (the one table of the frames' faces, made from the pictures by tests/ui/frame-faces.py)
+// at the scale the frame is laid at (src/ui/kit-register.ts `lay`), as `layStack` of ./row-ink.ts reads its foot.
+// WHERE A WORD'S CAPITALS STAND IN ITS BOX is the composer's and the painter's own sum (src/ui/strip-words.ts
+// `capsOnPlates`, `inkRow`, `baseUnder`; src/ui/paint.ts `wordSpot`, `wordPlace`, `lineBox`): a word drawn on ONE
+// line that names no place in its box has the middle of its capitals at the middle of the box; a block of more
+// lines that names none has the middle of its ink there, its first baseline on a whole unit; a word that names
+// its place (top, foot) stands by its lines from there, each baseline under the line's top by the face's own
+// measure (src/ui/face-ink.json). The lines a word takes are the breaker's (src/ui/line-break.ts `linesTold`), as
+// the composer tells them to the painter.
+// THE BODY, PICK (the order names the fault and the rule, not the step): of the lines together the judge reads the
+// body "from its first capitals to its last line, as read", and what it reads of the first line is the top of its
+// ink: the stems of its small letters, which stand over the capitals by what face-ink.json tells (`ascent` over
+// `caps`). So the body here runs from the first line's `ascent` to the last line's baseline: the cure is measured
+// by that judge. A first line of capitals and stemless letters alone is told that much too tall: under one px
+// at the sizes of these rows.
+// THE STEP, PICK: the group moves by whole HALVES of a unit, as the carried files are laid; by whole units where a
+// word of it stands by its lines, for the painter stands such a baseline on a whole unit (src/ui/paint.ts
+// `wordPlace`) and a half would part the lines by one. So the group ends within a quarter of a unit of the
+// middle, or half of one; a group that stands so already is not touched.
+// Left as laid, nothing moved: a frame the table does not tell or that is not laid by its picture, a word whose
+// size, style, lines or capitals no table tells, a word with a padding or a picture of its own, a word that takes
+// more lines than its element gives it; and every row before the table of widths has come (the app lays the
+// screen again when it has: src/ui/own-words.ts `widthsOwed`). The numbers here are the layout tool's own.
+import styles from '../../../data/ui/styles.json';
+import ink from '../../face-ink.json';
+import faces from '../../frame-faces.json';
+import { COMMITTED, lay } from '../../kit-register';
+import type { LayoutElement, LayoutFile } from '../../layouts';
+import { linesTold } from '../../line-break';
+import { LINE_HEIGHT, saidBy, wordWidth } from '../../own-words';
+import { baseUnder, capsOf } from '../../strip-words';
+import { sizeAt } from '../../text-size';
+import { referenceSize } from '../../window-rule';
+import type { Family } from '../../window-rule';
+
+type Room = Pick<LayoutFile, 'shape' | 'text_scale'>;
+const [Y, W, H] = [1, 2, 3] as const;
+const HALF = 2;
+/** Less than this of a unit is the arithmetic's own. */
+const HAIR = 1e-6;
+/** The file's own unit: a box is told in it, and a frame laid in a box of it tells its scale in it. */
+const UNIT = 1;
+/** The carried files are laid in halves of a unit. */
+const GRAIN = UNIT / HALF;
+/** One line: a word drawn on it and set in the middle of its box stands by its capitals. */
+const ONE_LINE = 1;
+
+const STYLES = (styles as unknown as { styles: Record<string, { weight?: number } | undefined> }).styles;
+const FACES = (faces as unknown as { parts: Record<string, { top: number; foot: number } | undefined> }).parts;
+const LINE = ink as unknown as { rise: number; fall: number; weights: Record<string, { ascent: number; caps: number } | undefined> };
+
+/** Where the letters of a word's lines stand, down from where its box is told from: the top of the first line's ink and the last line's baseline; `lined`: the word stands by its lines, not by its capitals. */
+export interface Body { top: number; base: number; lined: boolean }
+
+/**
+ * The body of a word as the painter sets the word in its box, in the units of the box. Null where it cannot be
+ * told (see the head of this file).
+ */
+export function bodyOf(el: LayoutElement, file: Room): Body | null {
+  const row = el.style === undefined ? undefined : STYLES[el.style];
+  if (el.box === undefined || el.size === undefined || row === undefined || el.pad !== undefined || el.icon !== undefined || el.part !== undefined) return null;
+  const said = saidBy(el);
+  const size = sizeAt(el, file);
+  const weight = (el as { weight?: number }).weight ?? row.weight ?? 0;
+  const caps = capsOf(size, weight);
+  const face = LINE.weights[String(weight)];
+  const given = el.lines ?? ONE_LINE;
+  // The table of widths has not come, or the word says nothing: nothing is measured.
+  if (caps === null || face === undefined || said === '' || wordWidth(el, file, said) === null) return null;
+  const told = given > ONE_LINE ? linesTold(el, file, said) : [said];
+  if (told === null || told.length === 0 || told.length > given) return null;
+  const [top, tall] = [el.box[Y]!, el.box[H]!];
+  const stems = face.ascent * size;
+  if (told.length === ONE_LINE && el.valign !== 'top' && el.valign !== 'bottom') {
+    const base = top + tall / HALF + caps / HALF;
+    return { top: base - stems, base, lined: false };
+  }
+  const line = size * Math.max(el.line_height ?? LINE_HEIGHT, UNIT);
+  const all = line * told.length;
+  const more = all - line;
+  if (el.valign !== 'top' && el.valign !== 'bottom') {
+    // A block of lines in the middle of its box, on a thing: the composer moves its box so that the middle of its
+    // ink, the first capitals' rows and the one over them down to the last baseline, stands on the middle of the
+    // box (src/ui/strip-words.ts `capsOnPlates`: "a block of lines stands by the top of its first capitals and its
+    // last baseline"); the painter then stands the first baseline on a whole unit.
+    const px = referenceSize(file.shape as Family).pxPerPt;
+    const rows = (Math.round(caps * px) + UNIT) / px;
+    const base = Math.round((top + tall / HALF + rows / HALF - more / HALF) / UNIT) * UNIT;
+    return { top: base - stems, base: base + more, lined: true };
+  }
+  // A word that names its place in its box stands by its lines (the painter's sum, `lineBox`, `wordPlace`): from
+  // the box's top or its foot, the first baseline under the line's top by what the face keeps, then on a whole unit.
+  const first = el.valign === 'top' ? top : top + tall - all;
+  const base = Math.round((first + baseUnder(line, { rise: Math.round(LINE.rise * size), fall: Math.round(LINE.fall * size), unit: UNIT })) / UNIT) * UNIT;
+  return { top: base - stems, base: base + more, lined: true };
+}
+
+/**
+ * THE LINES TOGETHER: `group`, the words of a row and what rides with them, move up or down by one step, so that
+ * the body of the words (the highest top to the lowest baseline) has its middle on the middle
+ * of the painted face of `row`, the frame they stand on. `from`: where the row's top stands in the units the
+ * group's boxes are told in: nought for the row's own children, the row's own top for what is laid after it
+ * beside it. Returns how far the group moved, in the file's units: nought where it stands so already or cannot
+ * be told.
+ */
+export function layLines(row: LayoutElement, group: readonly LayoutElement[], file: Room, from: number = 0): number {
+  const face = row.part === undefined ? undefined : FACES[row.part];
+  if (face === undefined || row.hidden === true || row.box === undefined) return 0;
+  const piece = { part: row.part!, pt: UNIT, ...(row.state === undefined ? {} : { state: row.state }), ...(row.slice_pt === undefined ? {} : { slice_pt: row.slice_pt }) };
+  const laid = lay(COMMITTED, piece, { x: 0, y: 0, width: row.box[W]!, height: row.box[H]! });
+  if (laid.kind !== 'slices') return 0;
+  const seen = group.filter((el) => el.hidden !== true && el.box !== undefined);
+  const words = seen.filter((el) => el.text !== undefined || el.text_key !== undefined || el.name_id !== undefined);
+  const bodies = words.map((el) => bodyOf(el, file));
+  if (words.length === 0 || bodies.some((body) => body === null)) return 0;
+  const told = bodies as Body[];
+  const on = from + (face.top * laid.scale + row.box[H]! - face.foot * laid.scale) / HALF;
+  const stands = (Math.min(...told.map((body) => body.top)) + Math.max(...told.map((body) => body.base))) / HALF;
+  const grain = told.some((body) => body.lined) ? UNIT : GRAIN;
+  const by = Math.round((on - stands) / grain) * grain;
+  if (Math.abs(by) < HAIR) return 0;
+  for (const el of seen) el.box = el.box!.map((n, i) => (i === Y ? n + by : n));
+  return by;
+}
