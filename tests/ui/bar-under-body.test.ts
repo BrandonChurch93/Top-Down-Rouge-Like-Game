@@ -15,8 +15,27 @@
 //   W2. UNDER REDUCE MOTION at the first step, and whole at the first step after;
 //   W3. THE HUD AS LAID is thinned by those strengths: the pieces of that piece at the share of their own
 //       strength, every other piece the very one; never under a panel.
-// Every expectation is asked of the HUD's own files, of the plan's table and of the binders' own names. No
-// number of the game is typed here.
+//
+// THE PIECE (the lead's sa24 of Dec 9, 2026, 3:52 PM MT, R48, as the screens and app builder ordered it at
+// 3:57 PM MT: "At the first step of the fight of the lord on LA1.10 ... the lord stands wholly under the clock,
+// the name plate and the bar on the sideways phone, and his head and halberd under the bar on the computer";
+// game-plan/SCREENS-run.md l.993: the bar never covers the knight or the silhouette of the lord; "THE CURE: the
+// plates of the bar drawn at UNDER_BODY_SHARE over a big body, as the slot rows are today ... a drawing alone,
+// no rule, no camera, no stored ride"): each piece of THE BOSS'S BLOCK is drawn at the share while the drawn
+// box of a big body (the bodies of partsUnderBody, no new list) lies under it, by the same memory, the same
+// ease and the same thinning as the rows and the strip's pieces. NOT WIDENED: the clock and Pause stay whole
+// over a big body (the ruling of Dec 5).
+//   B1. THE PIECES: every piece of every carried file of the boss's bar that is pinned to the window's top is
+//       of ONE part: a row of slots, a piece of the strip or a piece of the block;
+//   B2. in each window, under each kind of bar and each of its moments, THE FIGHT'S OWN BODY with its head in
+//       a piece, and with its feet in it, thins the pieces of the block its box meets (the rule by this file's
+//       own hand) and no other, the clock and Pause whole; clear of the block, nothing; an elite in his tell
+//       and a common body, nothing of the block; the bar as laid is thinned by those strengths, its fill with
+//       it and not hidden, every other word of a piece as it was; under a panel the very list;
+//   B3. a giant and a Lord as the fight's own body does; B4. the ease, and back up when the body is gone.
+// Every expectation is asked of the carried files, of the plan's table and data and of the binders' own names.
+// No number of the game is typed here.
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { planTable } from '../../src/data/index';
@@ -26,11 +45,18 @@ import { drawnHeightL } from '../../src/scenes/level/bodies';
 import type { Core } from '../../src/app/core';
 import { bound } from '../../src/ui/bound';
 import { LIVE_SCREENS } from '../../src/ui/flow';
-import { HUD_OVER_PARTS, UNDER_BODY_EASE_STEPS, UNDER_BODY_SHARE } from '../../src/ui/hud-top';
-import type { LayoutElement } from '../../src/ui/layouts';
-import { STRIP_PIECES, stripShares, thinUnder } from '../../src/ui/slots-thin';
-import type { WindowLayout } from '../../src/ui/window-rule';
+import { buildData, levelId } from '../../src/sim/contract/index';
+import type { LevelId } from '../../src/sim/contract/index';
+import { screens as BAR_SCREENS } from '../../src/ui/binders/boss_bar';
+import * as top from '../../src/ui/hud-top';
+import { BAR_KINDS, barKindOf, barMomentsOf, HUD_OVER_PARTS, partsUnderBody, TOP_PINS, UNDER_BODY_EASE_STEPS, UNDER_BODY_SHARE } from '../../src/ui/hud-top';
+import type { BarKind } from '../../src/ui/hud-top';
+import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import { STRIP_PIECES, stripShares, THIN_PARTS, thinUnder } from '../../src/ui/slots-thin';
+import { pinnedRect } from '../../src/ui/window-rule';
+import type { Pin, WindowLayout } from '../../src/ui/window-rule';
 import { layoutFile, makeCore, quietField, SEED, WINDOW_NAMES } from '../app/helpers';
+import { stand as standFight } from './binders/boss_helpers';
 import { RIDES_LOOP_MS } from './fit/patience';
 
 /**
@@ -191,6 +217,243 @@ describe('the strip\'s pieces over an elite in his tell, as the app keeps their 
       const panel = LIVE_SCREENS.join(' ');
       expect(LIVE_SCREENS).not.toContain(panel);
       expect(thinUnder(laid, core.slotsUnder(), panel)).toBe(laid);
+    });
+  }
+});
+
+// ---------------------------------------------------------------------------------------------------------
+// THE BOSS'S BLOCK OVER A BIG BODY
+
+/** The block's names as src/ui/hud-top.ts gives them; read so that this file is the same before the cure and after. */
+const BLOCK_PIECES = (top as unknown as { BLOCK_PIECES?: Readonly<Record<string, RegExp>> }).BLOCK_PIECES ?? {};
+const blockShares = (top as unknown as { blockShares?: (file: LayoutFile, lay: WindowLayout) => HudRect[] }).blockShares ?? ((): HudRect[] => []);
+const BLOCK = Object.keys(BLOCK_PIECES);
+/** The screen of the boss's bar: its binder's own word. */
+const BAR = BAR_SCREENS[0];
+const GIANT: Made = { form: 'giant', hpClass: 'Giant', radius: radiusOf('Giant') };
+
+const isTop = (el: LayoutElement): boolean => el.pin !== undefined && TOP_PINS.includes(el.pin as Pin);
+/** The parts a laid piece is of, by the words of the three lists: the rows, the strip's pieces, the block's. */
+function partsOf(el: LayoutElement): string[] {
+  const rows = Object.entries(HUD_OVER_PARTS).filter(([, word]) => word.test(el.name)).map(([part]) => part);
+  const strip = isTop(el) ? Object.entries(STRIP_PIECES).filter(([, word]) => word.test(el.name)).map(([part]) => part) : [];
+  const block = isTop(el) ? Object.entries(BLOCK_PIECES).filter(([, word]) => word.test(el.name)).map(([part]) => part) : [];
+  return [...rows, ...strip, ...block];
+}
+/** The pieces of the block in a file as shares of the window, by this file's own hand: the union of the boxes of each piece's laid pieces, as the window rule pins them. */
+function blockOf(file: LayoutFile, lay: WindowLayout): HudRect[] {
+  const out: HudRect[] = [];
+  for (const part of BLOCK) {
+    const rects = file.elements.filter((el) => isTop(el) && el.box !== undefined && BLOCK_PIECES[part]!.test(el.name)).map((el) => {
+      const [x, y, width, height] = el.box as [number, number, number, number];
+      return pinnedRect(lay, { x, y, width, height }, el.pin as Pin);
+    });
+    if (rects.length === 0) continue;
+    const left = Math.min(...rects.map((r) => r.x)), up = Math.min(...rects.map((r) => r.y));
+    const right = Math.max(...rects.map((r) => r.x + r.width)), down = Math.max(...rects.map((r) => r.y + r.height));
+    out.push({ part, x: left / lay.widthPx, y: up / lay.heightPx, w: (right - left) / lay.widthPx, h: (down - up) / lay.heightPx });
+  }
+  return out;
+}
+/** The feet of a body that stands in the middle of the piece `r` on the ground now. */
+function feetIn(state: State, r: HudRect): { x: number; y: number } {
+  const on = onGround(state, r);
+  return { x: on.x + on.w / HALF, y: on.y + on.h / HALF };
+}
+/** The two ways a body is stood at a piece: its head in the piece's middle, and its feet there. */
+const STANCES = [feetUnder, (state: State, r: HudRect): { x: number; y: number } => feetIn(state, r)] as const;
+
+const data = buildData();
+/** The first fight of the data of each kind of bar: its level and its place in the level. */
+function firstOf(kind: BarKind): { id: LevelId; at: number } {
+  for (const land of data.tables.levels) for (const row of land.levels) {
+    const id = levelId({ land: land.number, level: row.level });
+    const at = data.level(id).fights.findIndex((fight) => barKindOf(fight) === kind);
+    if (at >= 0) return { id, at };
+  }
+  throw new Error(`The data has no fight of the kind ${kind}.`);
+}
+/**
+ * What a fight's record may say that changes the moment of its bar (src/ui/flow.ts, standingBar): nothing; a
+ * lord in his break; a Runner out of reach; a Runner's gate clock run out. Each is put on every kind; a kind
+ * that does not read it stands on its first moment.
+ */
+const WAYS: readonly ((state: State, body: Enemy) => void)[] = [
+  () => undefined,
+  (state) => { state.boss!.pose = 'break'; },
+  (_state, body) => { body.targetable = false; },
+  (state) => { state.boss!.escapeLeft = 0; },
+];
+
+/** A ride on a quiet field with a fight of the kind stood on it by hand, the fight's own body a boss of the plan's radius, under Reduce motion unless the ease is asked. */
+function fightOn(window: string, kind: BarKind, way: (state: State, body: Enemy) => void, calm = true): { core: Core; state: State; lay: WindowLayout; body: Enemy; file: LayoutFile; moment: string } {
+  const { core, state, lay } = ride(window);
+  if (calm) core.setReduceMotion('on');
+  const { id, at } = firstOf(kind);
+  state.meta.start.level = id;
+  const body = standFight(state, at, STANDS, STANDS);
+  body.radius = radiusOf('Boss');
+  body.hurtRadius = body.radius;
+  way(state, body);
+  core.step();
+  const screen = core.screen();
+  expect(screen.id).toBe(BAR);
+  return { core, state: core.state()!, lay, body, file: layoutFile(screen.id, screen.moment!, lay.family), moment: screen.moment! };
+}
+/** A body is put at a place and the page takes a step: the pieces of `block` its box meets when the app notes it. */
+function stepAt(core: Core, body: Enemy, feet: { x: number; y: number }, block: readonly HudRect[]): string[] {
+  body.pos = { ...feet };
+  body.prev = { ...feet };
+  core.step();
+  return met(core.state()!, block, body.pos, drawnHeightL(body.radius));
+}
+/** Every part of the HUD stands as the rule says: the block's pieces in `want` at the share, the strip whole, the rows as their own rule says. */
+function holds(core: Core, want: readonly string[], what: string): void {
+  for (const part of BLOCK) expect(strength(core, part), `${what}: ${part}`).toBeCloseTo(want.includes(part) ? SHARE : FULL);
+  // NOT WIDENED: the clock and Pause, and every other piece of the strip, whole over a big body.
+  for (const part of STRIP) expect(strength(core, part), `${what}: the strip's ${part}`).toBe(FULL);
+  const rows = partsUnderBody(core.state()!);
+  for (const row of ROWS) expect(strength(core, row), `${what}: the row ${row}`).toBeCloseTo(rows.includes(row) ? SHARE : FULL);
+}
+
+describe('the pieces of the boss\'s block, as the carried files of the boss\'s bar name them', () => {
+  it('B1. every piece pinned to the window\'s top in every carried file is of one part: a row of slots, a piece of the strip or a piece of the block; a strength is kept for each', () => {
+    expect(BLOCK.length).toBeGreaterThan(0);
+    for (const part of BLOCK) {
+      expect([...ROWS, ...STRIP], part).not.toContain(part);
+      expect(THIN_PARTS, part).toContain(part);
+    }
+    const folder = new URL(`../../src/ui/layouts/${BAR}/`, import.meta.url);
+    const seen = new Set<string>();
+    let files = 0;
+    for (const name of readdirSync(folder).filter((n) => n.endsWith('.json'))) {
+      const file = JSON.parse(readFileSync(new URL(name, folder), 'utf8')) as LayoutFile;
+      files += 1;
+      for (const el of file.elements.filter(isTop)) {
+        const of = partsOf(el);
+        expect(of.length, `${name}: "${el.name}" is of ${JSON.stringify(of)}`).toBe(FULL);
+        seen.add(of[0]!);
+      }
+    }
+    expect(files).toBeGreaterThan(0);
+    for (const part of BLOCK) expect([...seen], `a carried file lays a piece of ${part}`).toContain(part);
+  });
+});
+
+describe('the boss\'s block over a big body, as the app keeps its strength and the page thins it', () => {
+  for (const window of WINDOWS) for (const kind of BAR_KINDS) {
+    it(`B2, ${window}, ${kind}: under each moment of the bar, the fight's own body thins the pieces of the block its box meets and no other; clear of it, an elite in his tell and a common body thin nothing of it`, () => {
+      const moments = new Set<string>();
+      for (const way of WAYS) {
+        const { core, lay, body, file, moment } = fightOn(window, kind, way);
+        if (moments.has(moment)) continue;
+        moments.add(moment);
+        const block = blockOf(file, lay);
+        expect(block.length, `${moment}: the pieces of the block`).toBeGreaterThan(0);
+        // The rule's own rectangles are this file's.
+        const told = blockShares(file, lay);
+        expect(told.map((r) => r.part)).toEqual(block.map((r) => r.part));
+        told.forEach((r, i) => { for (const side of ['x', 'y', 'w', 'h'] as const) expect(r[side], `${moment}: ${r.part}.${side}`).toBeCloseTo(block[i]![side]); });
+        const high = drawnHeightL(body.radius);
+        const laid = bound(BAR, file, core.state(), core.ui(), true).elements;
+        for (const piece of block) for (const stance of STANCES) {
+          const want = stepAt(core, body, stance(core.state()!, piece, high), block);
+          const what = `${moment}, ${piece.part}, stance ${STANCES.indexOf(stance)}`;
+          expect(want, what).toContain(piece.part);
+          holds(core, want, what);
+          // The bar as laid, thinned by those strengths: each piece of a part under the body at the share of
+          // its own strength, every other word of it as it was (its press, its children, its fill and the
+          // fill's amount: thinned, not hidden); every other piece the very one.
+          const thin = thinUnder(laid, core.slotsUnder(), BAR);
+          expect(thin.length).toBe(laid.length);
+          const rows = partsUnderBody(core.state()!);
+          let thinned = 0;
+          thin.forEach((el, i) => {
+            const was = laid[i]!;
+            const of = partsOf(was)[0];
+            if (of !== undefined && (want.includes(of) || rows.includes(of))) {
+              if (want.includes(of)) thinned += 1;
+              expect(el.opacity, `${what}: "${was.name}"`).toBeCloseTo((was.opacity ?? FULL) * SHARE);
+              expect({ ...el, opacity: was.opacity }).toEqual(was);
+              expect(el.hidden).toBe(was.hidden);
+              expect(el.children).toBe(was.children);
+            } else expect(el, `${what}: "${was.name}"`).toBe(was);
+          });
+          expect(thinned, what).toBeGreaterThan(0);
+          // Never under a panel: on a screen that is not the live field's the list is the very one.
+          const panel = LIVE_SCREENS.join(' ');
+          expect(LIVE_SCREENS).not.toContain(panel);
+          expect(thinUnder(laid, core.slotsUnder(), panel)).toBe(laid);
+        }
+        // One piece alone at the share: its laid pieces and no other, whatever stands beside it.
+        for (const piece of block) {
+          const thin = thinUnder(laid, { [piece.part]: SHARE }, BAR);
+          thin.forEach((el, i) => {
+            const was = laid[i]!;
+            if (partsOf(was)[0] === piece.part) expect(el.opacity, `${moment}: "${was.name}" of ${piece.part}`).toBeCloseTo((was.opacity ?? FULL) * SHARE);
+            else expect(el, `${moment}: "${was.name}" beside ${piece.part}`).toBe(was);
+          });
+        }
+        // Clear of the block: at the knight's place.
+        expect(stepAt(core, body, core.state()!.rider.pos, block), `${moment}: clear of the block`).toEqual([]);
+        holds(core, [], `${moment}: clear of the block`);
+        expect(thinUnder(laid, core.slotsUnder(), BAR)).toBe(laid);
+        // An elite in his tell and a common body, as high as the boss, at each piece: nothing of the block.
+        for (const made of [{ ...ELITE, radius: body.radius }, { form: 'regular', hpClass: 'Heavy', radius: body.radius }] as Made[]) {
+          for (const piece of block) for (const stance of STANCES) {
+            const small = stand(core.state()!, stance(core.state()!, piece, high), made);
+            small.act = acts(core.state()!, 'tell');
+            const under = stepAt(core, small, stance(core.state()!, piece, high), block);
+            expect(under, `${moment}: a body of the form ${made.form} at ${piece.part}`).toContain(piece.part);
+            for (const part of BLOCK) expect(strength(core, part), `${moment}: ${part} over a body of the form ${made.form}`).toBe(FULL);
+            small.gone = true;
+          }
+        }
+      }
+      expect([...moments].sort(), `the moments of the kind ${kind}`).toEqual([...barMomentsOf(kind)].sort());
+    });
+  }
+
+  for (const window of WINDOWS) {
+    it(`B3, ${window}: a giant and a body of the class Lord thin the block as the fight's own body does`, () => {
+      const { core, lay, body, file } = fightOn(window, BAR_KINDS[0]!, WAYS[0]!);
+      const block = blockOf(file, lay);
+      expect(block.length).toBeGreaterThan(0);
+      // The fight's own body stands clear, at the knight's place.
+      expect(stepAt(core, body, core.state()!.rider.pos, block)).toEqual([]);
+      for (const made of [GIANT, { form: 'regular', hpClass: 'Lord', radius: radiusOf('Boss') }] as Made[]) {
+        const high = drawnHeightL(made.radius);
+        for (const piece of block) {
+          const big = stand(core.state()!, feetUnder(core.state()!, piece, high), made);
+          const want = stepAt(core, big, feetUnder(core.state()!, piece, high), block);
+          expect(want, `form ${made.form}, class ${made.hpClass}`).toContain(piece.part);
+          holds(core, want, `form ${made.form}, class ${made.hpClass}, ${piece.part}`);
+          big.gone = true;
+        }
+      }
+    });
+
+    it(`B4, ${window}: a piece of the block goes down to the share over the ease's steps, stays there while the body stands, and comes back up when the body is gone`, () => {
+      const { core, lay, body, file } = fightOn(window, BAR_KINDS[0]!, WAYS[0]!, false);
+      const block = blockOf(file, lay);
+      expect(block.length).toBeGreaterThan(0);
+      const piece = block[0]!;
+      const high = drawnHeightL(body.radius);
+      expect(stepAt(core, body, core.state()!.rider.pos, block)).toEqual([]);
+      for (const part of BLOCK) expect(strength(core, part), `${part} with the body clear`).toBe(FULL);
+      for (let step = 1; step <= EASE; step += 1) {
+        const want = stepAt(core, body, feetUnder(core.state()!, piece, high), block);
+        expect(want).toContain(piece.part);
+        for (const part of BLOCK) expect(strength(core, part), `${part} at step ${step}`).toBeCloseTo(want.includes(part) ? downAt(step) : FULL);
+      }
+      stepAt(core, body, feetUnder(core.state()!, piece, high), block);
+      expect(strength(core, piece.part)).toBeCloseTo(SHARE);
+      body.gone = true;
+      for (let step = 1; step <= EASE; step += 1) {
+        core.step();
+        expect(strength(core, piece.part), `step ${step} after`).toBeCloseTo(upAt(step));
+      }
+      expect(strength(core, piece.part)).toBeCloseTo(FULL);
     });
   }
 });
