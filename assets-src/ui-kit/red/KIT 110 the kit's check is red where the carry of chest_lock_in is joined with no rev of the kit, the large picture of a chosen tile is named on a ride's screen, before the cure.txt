@@ -1,0 +1,126 @@
+KIT 110, THE RED, written before the cure. Dec 7, 2026, 6:32 PM MT (clock read).
+THE TREE: 5442e4d275f16fe8526908488c571aef155223d6, the kit's 9b4a108d with the apps' builder's a015b1f7 (the carry of the twelve layouts chest/chest_lock_in_*) merged under it and nothing else. Main under both: d84a114ef638213131950148c2f37b699f84ab89.
+WHY: the twelve files name well.art.chosen on three tiles each, on a screen of a ride (chest). The kit let that picture go at a land's load (KIT 107) and ships it as a lossless WebP (KIT 108).
+
+=== node pipeline/art/ui_kit.mjs --check (exit 1), MEASURED ===
+ui kit: 241 parts on 239 pictures, 7 by code, 0 lacking, 244 files, 28136592 bytes
+ui kit: FAULT: kit/well.art.chosen.png: assets-src/ui-kit/lossless/index.json holds a row of it, and the kit lets no such PNG go now (run node pipeline/art/ui_kit.lossless.mjs)
+ui kit: FAULT: public/assets/ui/kit/well.art.chosen.png is not there
+ui kit: FAULT: public/assets/ui/kit/register.json is not what the sources give now
+ui kit: FAULT: public/assets/ui/pack.json is not what the sources give now
+ui kit: FAULT: public/assets/ui/kit/well.art.chosen.webp is a file the kit did not write
+
+=== node pipeline/art/ui_kit.lossless.mjs --check, MEASURED ===
+ui kit, lossless: 99 WebP, each px for px its PNG; 1 FAULTS
+ui kit, lossless: FAULT: kit/well.art.chosen.png: assets-src/ui-kit/lossless/index.json holds a row of it, and the kit lets no such PNG go now (run node pipeline/art/ui_kit.lossless.mjs)
+exit 1
+
+=== python3 assets-src/ui-kit/owed/make.py --check (twelve more carried layouts than its table read), MEASURED ===
+FAULT: assets-src/ui-kit/owed/ICONS-OWED.md is not what the tree gives now
+owed icons: 1 faults
+exit 1
+
+=== npx vitest run tests/world/kit/ui_kit.lock.test.ts (the red test, written before the cure: 4 failed of 4), MEASURED ===
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.lock.test.ts (4 tests | 4 failed) 21ms
+   ❯ the chosen tile of the chest's locks: the large picture rides while the layouts name it, its cut stands beside it and is not drawn yet (4)
+     × builds with no fault; the carried layouts of the locks name the menus' picture on a screen of a ride, so it is held through a ride and ships as it is cut, a PNG 10ms
+     × holds a row of the cut: a piece of its own file from the kit's own picture, not approved, its well the large picture's, laid by the chest's binder and by no layout, not drawn yet and let go at a land's load 1ms
+     × cuts it once, from the large picture's own px, to the widest draw of a tile of the locks: no smaller than any tile of a judged window, smaller than the large picture, its sides and its well in the large picture's proportion 1ms
+     × is in the pack as committed, as it is built, and the large picture there as a PNG 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.lock.test.ts > the chosen tile of the chest's locks: the large picture rides while the layouts name it, its cut stands beside it and is not drawn yet > builds with no fault; the carried layouts of the locks name the menus' picture on a screen of a ride, so it is held through a ride and ships as it is cut, a PNG
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "kit/well.art.chosen.png: assets-src/ui-kit/lossless/index.json holds a row of it, and the kit lets no such PNG go now (run node pipeline/art/ui_kit.lossless.mjs)",
++ ]
+
+ ❯ tests/world/kit/ui_kit.lock.test.ts:80:26
+     78|   it('builds with no fault; the carried layouts of the locks name the …
+     79|     expect(cut.faults).toEqual([]);
+     80|     expect(ships.faults).toEqual([]);
+       |                          ^
+     81|     const named = tiles();
+     82|     expect(named.length, `tiles of ${LAYOUTS}/${SCREEN}/${MOMENT}_* th…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.lock.test.ts > the chosen tile of the chest's locks: the large picture rides while the layouts name it, its cut stands beside it and is not drawn yet > holds a row of the cut: a piece of its own file from the kit's own picture, not approved, its well the large picture's, laid by the chest's binder and by no layout, not drawn yet and let go at a land's load
+AssertionError: the register's row well.art.chosen.lock: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.lock.test.ts:91:47
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.lock.test.ts > the chosen tile of the chest's locks: the large picture rides while the layouts name it, its cut stands beside it and is not drawn yet > cuts it once, from the large picture's own px, to the widest draw of a tile of the locks: no smaller than any tile of a judged window, smaller than the large picture, its sides and its well in the large picture's proportion
+AssertionError: the register's row well.art.chosen.lock: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.lock.test.ts:113:47
+    111|     const row = parts[LOCK]!;
+    112|     const large = parts[LARGE]!;
+    113|     expect(row, `the register's row ${LOCK}`).toBeDefined();
+       |                                               ^
+    114|     const to = ((trim as unknown as { CUT_TO?: Record<string, Record<s…
+    115|     expect(to, `pipeline/art/ui_kit.trim.mjs CUT_TO: ${LOCK}`).toEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.lock.test.ts > the chosen tile of the chest's locks: the large picture rides while the layouts name it, its cut stands beside it and is not drawn yet > is in the pack as committed, as it is built, and the large picture there as a PNG
+AssertionError: public/assets/ui/kit/register.json: well.art.chosen: expected { …(9) } to deeply equal { …(9) }
+
+- Expected
++ Received
+
+@@ -1,25 +1,24 @@
+  {
+    "asked_by": [
+-     "chest",
+      "abandon_confirm",
+      "buy_confirm",
+      "codex_armoury",
+      "codex_bestiary",
+      "loadout",
+      "outfitter",
+      "stable",
+    ],
+-   "file": "kit/well.art.chosen.png",
++   "file": "kit/well.art.chosen.webp",
+    "frame": {
+      "h": 540,
+      "w": 564,
+      "x": 0,
+      "y": 0,
+    },
+    "from": "assets-src/ui-kit/original/redraw/well.art.chosen.png",
+-   "hold": "run",
++   "hold": "menus",
+    "kind": "piece",
+    "size": [
+      564,
+      540,
+    ],
+
+ ❯ tests/world/kit/ui_kit.lock.test.ts:144:53
+    142|     const shipped = (JSON.parse(readFileSync(join(ROOT, REGISTER), 'ut…
+    143|     expect(shipped[LOCK], `${REGISTER}: ${LOCK}`).toEqual(ships.regist…
+    144|     expect(shipped[LARGE], `${REGISTER}: ${LARGE}`).toEqual(ships.regi…
+       |                                                     ^
+    145|     for (const name of [LOCK, LARGE]) {
+    146|       const file = ships.register.parts[name]!.file;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  01:31:56
+   Duration  4.84s (import 99%)
+

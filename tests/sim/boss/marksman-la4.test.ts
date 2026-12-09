@@ -208,7 +208,7 @@ describe('Sun-Mirror Flank, Sees (l.70): the two mirrors', () => {
     const f = a.f;
     const first = mine(f).mirrors.map((m) => m.solid);
     expect(new Set(first).size).toBe(2);
-    expect(first.every((id) => id >= 0)).toBe(true);
+    expect(first.every((id) => id !== undefined)).toBe(true);
     let ticksRun = 0;
     phaseLog(f, () => {
       mine(f).mirrors.forEach((m, k) => {
@@ -232,7 +232,8 @@ describe('Sun-Mirror Flank: the fight\'s end and a Rise again (marksman.ts, `end
     expect(mine(f).sight).not.toBeNull();
     f.role.died!(f.state, f.ctx, f.fight, f.body);
     expect(barriers(f)).toEqual([]);
-    expect(mine(f).mirrors.map((m) => m.solid)).toEqual([-1, -1]);
+    expect(mine(f).mirrors.map((m) => m.solid)).toEqual([undefined, undefined]);
+    expect(mine(f).mirrors.some((m) => 'solid' in m)).toBe(false);
     expect(mine(f).sight).toBeNull();
     for (const m of mine(f).mirrors) expect(standingFor(f, m)).toEqual([]);
   });

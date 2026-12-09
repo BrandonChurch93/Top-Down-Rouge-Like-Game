@@ -5,9 +5,10 @@
 // cut ends square at a box, as before the fade; with the steps of EDGE_FADE each end fades.
 // SINCE THE CURE of Dec 7, 2026 (the lead's ruling of 5:20 AM MT: "THE CURE IS THE FADING BOX ... one part an
 // end in place of the three steps"; src/world/marks/edge-fade.ts) a fade is the scene's shape `fade` along
-// the line and the lines are laid once: the faded cut is FEWER parts than the square one. A mark whose line
-// holds a shape that is no piece of a line (the kite of a closing wedge: here the ring with its gap) keeps
-// the steps of before (box-fade.ts) and their ceilings.
+// the line and the lines are laid once: the faded cut is FEWER parts than the square one. SINCE THE JOIN
+// (the lead's word of Dec 7, 2026, 8:09 AM MT: "the fade on a closing wedge as ONE part"; edge-fade.test.ts,
+// law 10) a mark whose line holds the kite of a closing wedge (here the ring with its gap and the disk with
+// a notch) is laid so too, and no shape keeps the steps of before (box-fade.ts) or their ceilings.
 //
 // HELD HERE, of every shape a mark has:
 //   - no box: the whole lines, the same parts whatever the steps;
@@ -16,9 +17,23 @@
 //     ceilings named below, square and faded, and the parts of a fade are counted with them; where the
 //     square cut takes something of the lines the faded one lays a fade, and, laid by the fading box, no
 //     more parts than the square one.
+//   - BESIDE (the lead's order of Dec 7, 2026, 11:01 AM MT: "a ceiling of parts for bodies beside an
+//     outline"): bodies that stand off the outline, nearer than the fade's length and on no line: the square
+//     cut takes nothing, the faded one lays a fade (the lines fade by a box's gap: edge-fade.test.ts, law 7),
+//     and no more parts than the ceilings named below.
 // The ceilings are this test's own, set over what it counted on the day (the report, MARKS 107 for the
 // square cut and the steps, MARKS 111 for the fading box): a cut that grows past one is a red to look at,
 // not a law of the game. The sizes and places are the test's own.
+//
+// THE PRICE OF THE CURE OF LAW 3 ON A RING (Dec 7, 2026; edge-fade.ts, "ON THE RING'S OWN CORNERS";
+// the lead's word of 4:09 PM MT: "sectors on the rings own corners and the straight runs on its own sides"):
+// a fade on a ring is a run a step of the ring's corners now, and a run that does not end in nothing is two
+// parts (the flat box under its fading one), so the faded cut of a ring grew. The ceilings were raised over
+// the new counts, both said here, the greatest of the eight shapes, before -> after (a scratch copy of
+// these clauses printed them on both trees): one body 34 -> 44 (ceiling 40 -> 50), six 78 -> 204 (100 ->
+// 220), six with their health marks 94 -> 220 (110 -> 240), twelve 104 -> 240 (140 -> 260); beside, six
+// 148 -> 322 (200 -> 340), twelve 280 -> 612 (320 -> 640). The square cut is as it was, and where the
+// square cut takes something the faded one is still no more parts than it (the clause below).
 import { describe, expect, it, vi } from 'vitest';
 import type { LaidBox, WorldItem, WorldSink } from '../../../src/contracts/world';
 import { cardOf, paintNumbers } from '../../../src/world/marks/index';
@@ -39,17 +54,18 @@ const LATER = LIVE_AT + ACCENT_TICKS + 7;
 const BODY = { halfWide: 0.25, halfHigh: 0.35 } as const;
 const BAR = { halfWide: 0.3, halfHigh: 0.04, over: 0.5 } as const;
 const FIRST = 0.3;
+// How far off the outline the nearest corner of a body beside it may come (L), and the most parts one
+// mark's two lines may be with so many bodies beside its outline.
+const BESIDE_OFF = 0.06;
+const MOST_BESIDE = { six: 340, twelve: 640 } as const;
 // The most parts one mark's two lines may be, by how many bodies stand across its outline: with the cut
-// square at each box, with the fade laid by the fading box, and with the fade in the steps of before (a
-// closing wedge).
+// square at each box, and with the fade laid by the fading box.
 const MOST = {
-  one: { square: 80, faded: 40, steps: 320 },
-  six: { square: 300, faded: 100, steps: 1400 },
-  sixBars: { square: 430, faded: 110, steps: 1700 },
-  twelve: { square: 560, faded: 140, steps: 2300 },
+  one: { square: 80, faded: 50 },
+  six: { square: 300, faded: 220 },
+  sixBars: { square: 430, faded: 240 },
+  twelve: { square: 560, faded: 260 },
 } as const;
-// The shape whose line holds a kite: it keeps the steps.
-const CLOSING = 'a ring with its gap';
 
 const N = paintNumbers();
 const AT = { x: 10.3, y: 8.1 } as const;
@@ -57,6 +73,7 @@ const LIVE: Partial<WorldItem> = { form: 'live', t: 1, liveAt: LIVE_AT };
 const SHAPES: Record<string, WorldItem> = {
   'a ring': item('hazard', { look: 'ring.Heavy', ...AT, size: 1.5, size2: 0.6, ...LIVE }),
   'a ring with its gap': item('hazard', { look: 'sector.Heavy', ...AT, size: 1.5, size2: 0.6, angle: 2.2, arc: 2.75, ...LIVE }),
+  'a disk with a notch': item('hazard', { look: 'sector.Heavy', ...AT, size: 1.5, angle: 2.2, arc: 2.75, ...LIVE }),
   'a disk': item('hazard', { look: 'circle.Hit', ...AT, size: 0.9, ...LIVE }),
   'a wide disk': item('hazard', { look: 'circle.Hit', ...AT, size: 3, ...LIVE }),
   'a cone': item('hazard', { look: 'sector.Hit', ...AT, size: 1.5, angle: 0.5, arc: 0.6, ...LIVE }),
@@ -119,16 +136,29 @@ describe('the cost of the fade at a cut end, in parts (edgesLess; numbers.ts, ED
         if (square.length === whole.length) continue;
         fadedSome++;
         expect(faint(faded), word).toBeGreaterThan(0);
-        if (name === CLOSING) {
-          expect(faded.some((p) => p.shape === 'fade'), word).toBe(false);
-          expect(faded.length, word).toBeLessThanOrEqual(MOST[word].steps);
-          continue;
-        }
         expect(faded.some((p) => p.shape === 'fade'), word).toBe(true);
         expect(faded.length, word).toBeLessThanOrEqual(MOST[word].faded);
         expect(faded.length, word).toBeLessThanOrEqual(square.length);
       }
       expect(fadedSome, 'crowds that take something of the lines').toBeGreaterThan(0);
+    });
+
+    it(`${name}: six bodies beside the outline and on no line, and twelve: the square cut takes nothing, the faded one lays a fade, under the ceilings`, () => {
+      // About places so far out that the corner of a body nearest the mark's middle stands off the outline.
+      const r = outline(mark) + Math.hypot(BODY.halfWide, BODY.halfHigh) + BESIDE_OFF;
+      const whole = lay(mark, [], 0);
+      for (const [word, n] of [['six', 6], ['twelve', 12]] as const) {
+        const boxes = ring(mark, n, r, BODY.halfWide, BODY.halfHigh);
+        const square = lay(mark, boxes, 0);
+        // A shape that is no disk reaches out to these places with a line of its own (a lane's far end):
+        // there a body is on a line, and the crowd is not one beside the outline.
+        if (name === 'a lane with square ends' || name === 'a lane with round ends') continue;
+        expect(square, word).toEqual(whole);
+        const faded = lay(mark, boxes, EDGE_FADE.steps);
+        expect(faint(faded), word).toBeGreaterThan(0);
+        expect(faded.some((p) => p.shape === 'fade'), word).toBe(true);
+        expect(faded.length, word).toBeLessThanOrEqual(MOST_BESIDE[word]);
+      }
     });
   }
 });

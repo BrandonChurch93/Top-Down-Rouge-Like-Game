@@ -3,7 +3,7 @@
 // (dev/rides-cover.mjs --dense) reads the same state under Node and holds its geometry against the page's
 // drawn stills. It reads no clock and types no number of the game.
 import { levels, settingNumber } from '../../../data/index';
-import { addEnemy, addHazard, levelId, makeFixture, parseLevelId, shapeBox, shapeHoled, viewOf } from '../../../sim/contract/index';
+import { addEnemy, addHazard, buildData, fieldZoomChoices, levelId, makeFixture, parseLevelId, shapeBox, shapeHoled, viewOf } from '../../../sim/contract/index';
 import type { AnyShape, DamageClass, Enemy, EnemyForm, HazardShape, State } from '../../../sim/contract/index';
 import { landCodeOf } from '../../../scenes/level/lands';
 import { PACK, barPlaces, denseCone, densePlaces, holedPlaces, holedStrip, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
@@ -24,6 +24,8 @@ import { layTeeth, teethCardOf } from './teeth-lay';
 import { heapOf, layPops, sparkCard } from './spark-lay';
 import { laySnag, snagCard } from './snag-lay';
 import { layEdge } from './edge-lay';
+import { chaseModules, layStatusChase, type ChaseCast } from './status-chase';
+import { STATUS_BAR, layStatus, layStatusClose, layStatusSpots, layStatusWalk } from './status-lay';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -95,7 +97,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'snag' | 'edge';
+  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'block' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'snag' | 'edge' | 'status';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -235,6 +237,67 @@ export interface Asked {
    * its end, and the scene lists the fade itself (its row O1898).
    */
   fade?: number;
+  // The lay `status` (dev/status-lay.ts: bodies of the pack in a grid about the knight, each with the rules'
+  // word of what it shows written by hand; the window looks at the grid's middle; no mark of danger) reads
+  // `marks` alone: 'none', the same bodies with no word; `pack` is not read (the bodies always stand, free).
+  // Read by the page and not the state (dev/status-hand.ts): the rows of the five status marks are laid by
+  // hand over each body; the scene lists none.
+  /** Of the lay `status` alone, read by the page (dev/status-hand.ts): `shaded`, the rows in the offer's way (dev/status-shaded.ts); left out, as built. */
+  statusWay?: 'shaded' | 'picture';
+  /**
+   * Of the lay `status` alone: Chill's stack pips (status.ts, statusPipParts), laid in the way named, the
+   * bodies' stacks written by hand (dev/status-lay.ts, STATUS_LAY); left out, no stack is handed and the rows
+   * are as they were.
+   */
+  pips?: 'foot' | 'corner' | 'under';
+  /** Of the lay `status` with `pips`: the pips' look (status.ts, STATUS_PIP_LOOKS; MARKS 136: two offers for the pale ground); left out, the working one. */
+  pipLook?: 'plain' | 'wide' | 'blue';
+  /**
+   * Of the lay `status` alone (MARKS 137, the row under a boss's bar): one body of the lay is named the body
+   * of a fight by hand (dev/status-lay.ts, STATUS_BAR) and shows so many words, 0 to five; the page lays a
+   * stand-in of the bar at the top and that body's row under it (dev/status-bar.ts). Left out: no fight.
+   */
+  bar?: number;
+  /** With `bar` (MARKS 146): the words the fight's body shows, handed by hand (a row of a counted fight), in the place of the first `bar` of the lay's own order (dev/status-lay.ts, layStatus): any of the contract's, laid in the contract's order, each once. */
+  barShown?: readonly string[];
+  /** With `bar`: true, the window looks at the grid's middle as without a bar, so that bodies stand under the bar; left out, it looks higher (STATUS_BAR.up) and the row is seen on bare ground. */
+  barFoes?: boolean;
+  /** With `bar`: the offer of a chip's size under the bar (dev/status-bar.ts, BAR_CHIPS; MARKS 139, a sheet Brandon chooses from); left out, the plan's. */
+  barChip?: 'plan' | 'between' | 'foe';
+  /** With `bar`: true, the offered dark strip under the bar's row (dev/status-bar.ts, barStripBox; MARKS 140, one sheet), or its tone by name (BAR_STRIPS; MARKS 141; true is the track's); left out, none. */
+  barStrip?: boolean | 'track' | 'ring';
+  /** With `bar`: true, the stand-in's bar at its named low share of health (dev/status-bar.ts, BAR_LOW; MARKS 141), the fill ending to the left of the row; left out, the share the UI's layout names. */
+  barLow?: boolean;
+  /** With `bar`: the way of the bar's row (dev/status-bar.ts, BAR_ROW_WAYS; MARKS 143, an offer): `kept`, a place kept for each of the five; `left` (MARKS 147), the row grown from the left end of the five; `edge` (MARKS 148), the row grown from the bar's own left end; `flush` (MARKS 149), that row with what is drawn of its first mark at the bar's left edge; left out or `close`, the row as it is laid now. */
+  barWay?: 'close' | 'kept' | 'left' | 'edge' | 'flush' | 'even' | 'level';
+  /** With `bar`: an order of the row drawer's own by name (dev/status-bar.ts, BAR_ROW_ORDERS; MARKS 149, an offer): `calm`, Rot, Burn, Bleed, Chill, Shock; left out or `contract`, the row's own order. */
+  barOrder?: 'contract' | 'calm';
+  /** With `bar` and a way of the row: each mark a whole number of pixels from where it stands as a row of one (dev/status-bar.ts, barRowPlaces, `whole`: a yes, or a word of BAR_ROW_WHOLES; MARKS 153 and 154, offers). */
+  barWhole?: boolean | string;
+  /** Of the lay `status`: the way of the rows over the foes (dev/status-foe-row.ts, FOE_ROW_WAYS; MARKS 159, two offers): `even`, one length between the rooms and the row's middle over the body; `foot`, that with the feet level; left out or `step`, the game's own row. */
+  foeWay?: 'step' | 'even' | 'foot';
+  /** Of the lay `status` alone (dev/status-lay.ts, STATUS_CLOSE; MARKS 161): true, in place of the twelve bodies the groups of foes that stand as near as the rules keep them; `same` (MARKS 162), its groups of neighbours that carry the same words; `huddle` (MARKS 163), its huddles of three and of twelve. */
+  close?: boolean | 'same' | 'huddle';
+  /** Of the lay `status` (dev/status-huddle.ts; MARKS 163, an offer): true, the rows that would lie on each other laid as one row, each word once. */
+  huddle?: boolean;
+  /** Of the lay `status` (dev/status-hand.ts, statusFoeSizeL): the size of the marks over plain foes: `game`, the game's own rule; `chip` (MARKS 163), the chip's size where that is the lesser; the two multiples of the chip of the sheet of MARKS 166. Not asked: the mark's own. */
+  foeSize?: 'game' | 'chip' | 'chip-half-more' | 'chip-twice';
+  /** Of the lay `status` alone (dev/status-lay.ts, layStatusSpots; MARKS 166): in place of the twelve bodies a plain hound at each of these places, in L from where the window looks at the twelve, each with one of the five words in turn; an empty list, the bare ground. `foeSize` then also `chip-half-more` and `chip-twice` (dev/status-hand.ts, FOE_SIZE_TIMES). */
+  spots?: readonly { readonly x: number; readonly y: number }[];
+  /**
+   * Of the lay `status` alone (dev/status-chase.ts; MARKS 164): in place of the twelve bodies THE CHASE of this
+   * cast at its first tick: twelve hounds moved by the rules' own step after the knight. The page steps it on
+   * (pack.ts, chaseStep). Laid on the fixture's own floor: another land or level asked stops the page.
+   */
+  chase?: ChaseCast;
+  /** With `close`: the words of the body of this place in the lay's list alone; left out, of every body. */
+  only?: number;
+  /**
+   * Of the lay `status` alone: the view the still's ride starts at, a row of the list `field_zoom_start_choices`
+   * handed as the ride's own (RunStart.fieldZoomStart): `closest`, the least row (a mark is drawn largest);
+   * `widest`, the greatest (a mark is drawn smallest in the field). Left out, the setting `field_zoom_start`.
+   */
+  view?: 'closest' | 'widest';
   /** Of the lay `edge` alone (dev/edge-lay.ts): false, no cut of the Greatsword is laid over the mark; left out, one is. */
   cut?: boolean;
   /** Of the lay `edge` alone (dev/edge-lay.ts): so many elite hounds more on the mark's outline, each with his health mark; left out, none. */
@@ -242,6 +305,8 @@ export interface Asked {
   /**
    * Of the lay `edge` alone (dev/edge-lay.ts): the step of a walk of plain hounds across the mark's outline under
    * the cut's look; the state's clock is so many ticks on and the cut's own time is held. Left out, no walkers.
+   * Of the lay `status` (dev/status-lay.ts, STATUS_WALK): the step of the walk of two foes with their marks on,
+   * for a film; the state's clock is so many ticks on. Left out, the twelve bodies stand.
    */
   walk?: number;
   /**
@@ -252,6 +317,16 @@ export interface Asked {
   worst?: number;
   over?: boolean;
   elite?: boolean;
+  /**
+   * Of the lay `edge` alone (dev/edge-lay.ts, CLOSING_LAY): a disk with a notch in place of the disk, the
+   * meeting of its two grown sides at `place`, and one plain hound who walks across it; `walk` is the step,
+   * and here it may be under nothing (the steps before the hound reaches the place). `closingWay`: which way
+   * he walks (CLOSING_WAYS; left out, down the notch).
+   */
+  closing?: boolean;
+  closingWay?: 'down' | 'up' | 'across' | 'side';
+  /** Of the lay `edge` alone (dev/edge-lay.ts, LANE_END_LAY): a lane's end in place of the disk, round (a Bolt line's footprint) or square with round corners; the hound, the crowd and the walkers stand and walk as on the disk. */
+  laneEnd?: 'round' | 'square';
   /**
    * Of the lay `sweep`, a card with no disk alone, for the measure of a step's time (dev/sweep-cost.mjs) and
    * no picture of the game: the cone is laid this many times about one apex, each a quarter turn on from the
@@ -356,7 +431,19 @@ export interface PackState { state: State; tick: number; at: { x: number; y: num
 /** The state of a still: `aspect` is the window's width over its height. */
 export function packState(asked: Asked, aspect: number): PackState {
   if (!levels.some((l) => l.code === asked.land)) throw new Error(`There is no land "${asked.land}": the lands are ${levels.map((l) => l.code).join(', ')}`);
-  const { state, data } = makeFixture({ start: { view: viewOf(aspect) } });
+  // The lay `status` may ask for a row of the field zoom's start list: the least or the greatest, as the data holds it.
+  const rows = asked.lay === 'status' && asked.view !== undefined ? fieldZoomChoices(buildData()) : [];
+  const zoomed = rows.length ? { fieldZoomStart: asked.view === 'closest' ? Math.min(...rows) : Math.max(...rows) } : {};
+  if (asked.lay === 'status' && asked.chase !== undefined) {
+    // THE CHASE (dev/status-chase.ts): a state of its own, made here with the modules that move it, at its first tick.
+    // A ride OUTSIDE the players' way: the rules' own fixture, stepped on by the rules' loop; HAND-SET, and its films say so.
+    const run = layStatusChase(makeFixture({ start: { view: viewOf(aspect), ...zoomed }, modules: chaseModules() }), asked.chase, asked.marks !== 'none');
+    const stands = parseLevelId(run.state.meta.start.level);
+    if (landCodeOf(stands.land) !== asked.land || (asked.level !== undefined && asked.level !== stands.level)) throw new Error(`The chase is laid on the fixture's own floor (${landCodeOf(stands.land)}, level ${stands.level}): it was asked on ${asked.land}${asked.level === undefined ? '' : `, level ${asked.level}`}`);
+    // Where the window looks, the knight's place, then every hound's.
+    return { state: run.state, tick: run.state.clock.tick, at: [{ x: run.state.view.x, y: run.state.view.y }, { x: run.state.rider.pos.x, y: run.state.rider.pos.y }, ...run.state.enemies.map((e) => ({ x: e.pos.x, y: e.pos.y }))] };
+  }
+  const { state, data } = makeFixture({ start: { view: viewOf(aspect), ...zoomed } });
   const start = state.meta.start;
   start.level = start.level.replace(landCodeOf(parseLevelId(start.level).land), asked.land) as typeof start.level;
   if (asked.level !== undefined) {
@@ -602,9 +689,40 @@ export function packState(asked: Asked, aspect: number): PackState {
     const mid = asked.place ?? { x: 0, y: 0 };
     state.view.x = mid.x;
     state.view.y = mid.y;
-    const laid = layEdge(state, mid, tick, (x, y, elite) => placeHound(state, x, y, elite ? 'elite' : 'regular'), { marks: asked.marks !== 'none', cut: asked.cut !== false, since: Math.max(0, Math.round(asked.step ?? 0)), crowd: asked.crowd, ...(asked.walk !== undefined ? { walk: asked.walk } : {}), ...(asked.worst !== undefined ? { worst: asked.worst, over: asked.over === true, elite: asked.elite === true } : {}) });
+    const laid = layEdge(state, mid, tick, (x, y, elite) => placeHound(state, x, y, elite ? 'elite' : 'regular'), { marks: asked.marks !== 'none', cut: asked.cut !== false, since: Math.max(0, Math.round(asked.step ?? 0)), crowd: asked.crowd, ...(asked.walk !== undefined ? { walk: asked.walk } : {}), ...(asked.laneEnd === 'round' || asked.laneEnd === 'square' ? { lane: asked.laneEnd } : {}), ...(asked.closing === true ? { closing: true, ...(asked.closingWay !== undefined ? { closingWay: asked.closingWay } : {}) } : {}), ...(asked.worst !== undefined ? { worst: asked.worst, over: asked.over === true, elite: asked.elite === true } : {}) });
     // The knight's feet, the hound's, then the disk's middle: the sheet reads the picture there.
-    return { state, tick: tick + Math.max(0, Math.round(asked.walk ?? 0)), at: [mid, laid.maker, laid.middle, ...laid.crowd] };
+    return { state, tick: tick + (asked.closing === true ? Math.round(asked.walk ?? 0) : Math.max(0, Math.round(asked.walk ?? 0))), at: [mid, laid.maker, laid.middle, ...laid.crowd] };
+  } else if (asked.lay === 'status') {
+    const body = (x: number, y: number, kind: 'hound' | 'elite' | 'boar'): Enemy => kind === 'boar' ? placeBoar(state, x, y) : placeHound(state, x, y, kind === 'elite' ? 'elite' : 'regular');
+    if (asked.walk !== undefined) {
+      // The walk for a film (dev/status-lay.ts, STATUS_WALK): the step asked, the state's clock so many ticks on.
+      const walk = Math.max(0, Math.round(asked.walk));
+      const walked = layStatusWalk(state, asked.marks !== 'none', walk, body);
+      state.view.x = walked.middle.x;
+      state.view.y = walked.middle.y;
+      // Where the window looks, the knight's place, then every walker's.
+      return { state, tick: tick + walk, at: [walked.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...walked.bodies] };
+    }
+    if (asked.close === true || asked.close === 'same' || asked.close === 'huddle') {
+      // Foes that stand close (dev/status-lay.ts, STATUS_CLOSE): where the window looks, the knight's place, then every body's.
+      const near = layStatusClose(state, asked.marks !== 'none', body, asked.pips !== undefined, asked.only, asked.close === true ? 'groups' : asked.close);
+      state.view.x = near.middle.x;
+      state.view.y = near.middle.y;
+      return { state, tick, at: [near.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...near.bodies] };
+    }
+    if (asked.spots !== undefined) {
+      // Plain hounds at the places handed (dev/status-lay.ts, layStatusSpots): where the window looks, the knight's place, then every body's.
+      const spots = layStatusSpots(state, asked.marks !== 'none', body, asked.spots, asked.pips !== undefined);
+      state.view.x = spots.middle.x;
+      state.view.y = spots.middle.y;
+      return { state, tick, at: [spots.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...spots.bodies] };
+    }
+    const laid = layStatus(state, asked.marks !== 'none', body, asked.pips !== undefined, asked.bar, asked.barShown);
+    if (asked.bar !== undefined && asked.barFoes !== true) laid.middle.y -= STATUS_BAR.up;
+    state.view.x = laid.middle.x;
+    state.view.y = laid.middle.y;
+    // The grid's middle, the knight's place, then every body's: the sheet reads the picture there.
+    return { state, tick, at: [laid.middle, { x: state.rider.pos.x, y: state.rider.pos.y }, ...laid.bodies] };
   } else if (asked.lay === 'snag') {
     const card = snagCard();
     const mid = asked.place ?? { x: 0, y: 0 };

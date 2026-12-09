@@ -1,0 +1,39 @@
+THE BADGER'S HOOF-DUST, THE FILM OF DEC 7, 2026 (K beside the game as it is; a draft on the dev page, main c1274b26): WHAT A FRESH EYE WOULD FAULT,
+by the kinds of kit/FAULTS.md. No number given: the comparison sets do not exist yet.
+The film (not committed): Dusk Knight - The Badgers hoof-dust K beside the game as it is, riding through a tell and stopping, computer and upright
+phone at true size, a draft on the dev page - main c1274b26 - 1898x578.mp4. The strip of its stills (committed): proof/Dusk Knight - The Badgers
+hoof-dust K beside the game as it is, the last two strides of the tell and the stop, computer and upright phone at true size, a draft on the dev
+page - main c1274b26 - 1788x900.png. Looked at by the painter at true size, Dec 7, 2026, 9:44 to 9:47 AM MT (clock read).
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+HOW IT WAS LOOKED AT, said plainly: the painter sees pictures, not a film in motion. The strip and single pictures of the film's quarter-speed part
+were looked at, at true size; what the beat is like at true speed is the lead's look to say, not mine.
+
+THE ANSWER TO THE FILM'S QUESTION: K IS STILL LOST UNDER THE FILL. Through the Keg Lob he rides on the Keg Lob's own filled rings; K lies under that
+fill and under the horse, as ruled for dust.
+
+ 1. ONE THING READS AS ANOTHER. Where K shows it is a paler, greyer patch of the danger fill between his hooves and his health bar: a worn place in
+    the mark or his own shadow gone pale, not earth kicked up. On the phone it is plainer than on the computer, and still a patch of the fill.
+ 2. EMPTY OR UNFINISHED AREA. In the first ticks of a stride the horse stands over the most of it; found on the computer only with the twin beside
+    it. It is not a thing found at a glance, on either window.
+ 3. ONE THING READS AS ANOTHER (the beat). The puff is broadest when it is faintest (MEASURED: the px it lightens rise through the whole life while
+    the light it gives falls), and by then the horse has ridden off it: what is left reads as a faint smear BEHIND him, a trail, not a puff UNDER
+    him at each stride. The card's lesson (the dust stops when he stops) wants a beat that is seen; a slow smear that thins is not one.
+ 4. FLICKER OR POP. The light K gives does not rise and fall evenly through a stride's life: it steps up twice and drops once in the middle
+    (MEASURED on the stride of tick 13710, both windows, tick by tick). The cause is NOT MEASURED (UNKNOWN: the horse's own picture changing over
+    it, or the draft's pieces): at a quarter of the speed it may show as a twitch.
+ 5. FLAT OR PLASTIC MATERIAL. One pale colour, soft at the rim, no grain and no outline: beside the outlined horse and the firm rims of the marks
+    it is a smudge of an airbrush.
+ 6. DOES NOT MATCH THE APPROVED PICTURE. The game's things wear a dark outline; K wears none.
+ 7. MOTION THAT STUTTERS OR FLOATS: NOT JUDGED BY ME (see above). MEASURED only: the dust stays where the stride fell (on the computer the middle
+    of its light moves little through a life; on the phone it slides across the pane because the phone's view follows him, the ground with it).
+
+WHAT HOLDS, MEASURED ON THE STILLS (proof/hoof-dust-film-measures.json): every stride that fell while a tell was on and he rode wears dust; no
+stride after the rules count him standing wears any, and K is the game as it is, pixel for pixel, from then to the film's end, with the tell still on:
+the STOP is right in the rules' terms. It is the SEEING of it that fails.
+
+MY PICK, for the lead's word (nothing built, no take made): by the ruling of 8:09 AM (b), ONE take of a hoof-dust piece with a firm rim
+(gpt_image_2_6_flare, transparent: two or three small clods-and-puff shapes of dry earth thrown back from a hoof, each with the game's dark outline,
+seen from the game's angle, no letter, no number, nothing of the danger colour), laid small and whole at the hind hooves for the first part of a
+stride's life and gone quickly, so each stride is one firm beat that is seen beside the fill rather than a paleness under it. A sheet of it before
+any build. Kg stays dropped; neither P nor O is built.

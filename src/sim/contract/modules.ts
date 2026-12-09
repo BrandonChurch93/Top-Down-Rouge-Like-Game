@@ -139,6 +139,27 @@ export interface EnemyHitResult {
   killed: boolean;
 }
 
+/**
+ * A blow that is told and not yet laid: one answer of `EnemiesModule.toldBlows`, the very hazard the strike
+ * will lay when its tell ends, said before it stands in `state.hazards`.
+ */
+export interface ToldBlow {
+  /** The id of the body whose card it is: the very number `Hazard.ownerId` of its strike's hazard will hold. */
+  ownerId: number;
+  /**
+   * The very shape that hazard will be laid with (`Hazard.shape` on its first live tick), by the origin and
+   * the bearing the tell locked. Two are wider than the hazard's shape after the move of that tick (the
+   * enemies' word of Dec 7, 2026, 7:38 PM MT): a LANE (the Cut-in) is the card's whole lane as it is laid,
+   * which the travel trims to the box behind the body on the same tick; a SHOT is the whole ground one
+   * ray's shot crosses from its release to the end of its travel.
+   */
+  shape: HazardShape;
+  /** The very `Hazard.liveAt` that hazard will be laid with: the tick the tell ends. */
+  liveAt: Tick;
+  /** The very `Hazard.endAt` that hazard will be laid with: it hurts from `liveAt` up to and not on `endAt`. */
+  endAt: Tick;
+}
+
 /** What the director or the boss asks of the enemies module. */
 export interface SpawnRequest {
   /** The catalogue's id of the body (`enemy_la1_boar_raider`), never its shown name (revision 1). */
@@ -295,6 +316,12 @@ export interface RiderModule {
   hurt(state: State, ctx: Ctx, hit: RiderHit): RiderHitResult;
   /** For the field and the cards: heal by an amount; gives what was healed. None at zero health or under. */
   heal(state: State, ctx: Ctx, amount: number, source: string): number;
+  /**
+   * For the cards and the chests, where a grant lands: the build changed; rider.maxHp follows
+   * build.derived.maxHp now and health rises by the same amount, without overflow (BALANCE-build.md l.40).
+   * A rider at zero health or under gains nothing (ruling O11).
+   */
+  follow(state: State, ctx: Ctx): void;
   /** For the loop: the reward overlays have closed and live play goes on (overlay_safety_s; none after Pause). */
   rewardsClosed(state: State, ctx: Ctx): void;
   /**
@@ -714,6 +741,54 @@ export interface EnemiesModule {
    * director reads this word and no bag of a body's `ai`.
    */
   promisedBirths?(state: State): number;
+  /**
+   * The blows that are told and not yet laid (the lead's order of Dec 7, 2026, 7:19 PM MT, on his ruling of
+   * 7:14 PM MT that the boss's way-out check counts a guard's blow to come from the first frame of its tell;
+   * ENEMIES-behaviours.md l.37, "On its first frame lock the origin, facing vector and endpoint"; l.39,
+   * "checking swept travel against solids and hazard start/end times, through the latest scheduled hit";
+   * ENEMIES-bosses.md l.144, "Every tell leaves a way out the player can see"; l.485, "none may cut off the
+   * rider's way out"), for the boss: one `ToldBlow` for each body of the enemies' (owner 'enemies', not gone, no part)
+   * that on this tick stands in the tell of a card whose strike will lay a hurting hazard that is NOT in
+   * `state.hazards` yet (a card that lays no mark in its tell: a regular's Hook, Cut-in, Shield Shove).
+   * Each answer is the very hazard the strike will lay: its maker, its shape, its `liveAt` and its `endAt`.
+   * THE CARDS IN IT, as the enemies name them (their word of Dec 7, 2026, 7:38 PM MT): the Hook, the Cut-in
+   * and the Shield Shove (of a regular, a helper and an event's body); the Plunderer's Back Kick and the
+   * Splitter's Shell Snap, of a body they lay no mark for; the Skirmisher's Single Bolt, the Fan Shot that
+   * the elite of a Skirmisher's body plays, and the Toad's Acid Glob, of every tier (a shot is laid at its
+   * release). A shot is ONE ENTRY A RAY, so one `ownerId` may stand more than once in the list. No hand's
+   * card of the enemies' fails to say its shape. The hands of the enemies' folder elites/ say no entry
+   * (every hurting hazard of theirs is laid in the phase 'tell': read by the enemies' builder, by a search
+   * alone); the elite of a shooting body (the Fan Shot bodies, the elite venom toad's Acid Glob) is played
+   * by the Skirmisher's hand and HAS entries (his word of 10:59 PM MT; his test holds the Fan Shot).
+   * WHO IS NOT IN IT, with no entry and never an empty place in the list: a body that moves, strikes or
+   * recovers; a body in the tell of a card that lays its mark (its hazard stands in `state.hazards` in the
+   * phase 'tell' and is read there: an entry would count it twice); a tell that lays nothing that hurts (a
+   * rally, a summon's cue). With no such body the answer is an empty list.
+   * WHAT BEFALLS A BODY IN ITS TELL (ENEMIES-behaviours.md l.28; the lead's word of 7:20 PM MT):
+   *  (a) "death cancels the tell and removes the mark": a body that dies in its tell has no entry from that
+   *      step;
+   *  (b) "Freeze on a regular or elite pauses the body and its clocks, including warning fill and attack
+   *      poses": a body frozen in its tell KEEPS its entry, the shape by the locked origin and bearing,
+   *      `liveAt` and `endAt` AS THE STRIKE WILL THEN BE LAID, the thaw counted in (the enemies' word of
+   *      7:38 PM MT): the tell's end as it stands plus the held ticks still to come by `Enemy.stunUntil`,
+   *      counted from after the enemies' move of the tick it is asked on (asked before that move a held
+   *      body reads one tick early). It holds while no later hand moves `stunUntil`: a second hold makes
+   *      the blow later than said, a hold cut short sooner. Why it matters: a reader that takes a frozen
+   *      body's blow as live earlier than it can be refuses a way out that is open, one that takes it as
+   *      live later than it will be passes a way that is shut. A STUN IS THE SAME HOLD (the enemies'
+   *      word of 8:03 PM MT): with the enemies a stun and a Freeze are one clock, `Enemy.stunUntil`, so
+   *      a body stunned in its tell is read as a frozen one, the held ticks still to come counted in;
+   *  (c) "A normal flinch does not cancel or aim a strike", "Root stops a regular or elite's travel, not
+   *      its tell": a flinch, a hit or a root changes no entry. A body pushed in its tell answers what
+   *      the strike would lay from where it stands now, with the timers as they are now (the enemies:
+   *      no push moves these bodies through such a tell).
+   * Reads only: it writes nothing of the state, lays nothing, draws from no stream, and answers the same
+   * asked twice on one tick. The boss asks it in its own step, after `enemies.move` of that tick, and
+   * leaves out an entry whose `ownerId` is the fight's own body.
+   * Optional as every call added after the first contract; absent is an empty list: a module with no such
+   * card holds no word, and the stub holds none. The boss reads this word and no bag of a body's `ai`.
+   */
+  toldBlows?(state: State, ctx: Ctx): readonly ToldBlow[];
 }
 
 /** S5, src/sim/director/: the budget, the minute plan, caps, spawn places, elite slots, events. */

@@ -1,0 +1,52 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Giant Snow Stalker killed in its opening, the fall key by key from death-1 and from death-2, laid by script at the size of the upright phone, main 17fae168 - 3207x652.jpg",
+ "bytes": 386406,
+ "sha256": "9ae5e53d538c53717413d119d6d838a7542519e0a1fe2fe1e48ed843ab9ac0d3",
+ "madeFrom": "main 17fae168",
+ "window": "upright phone",
+ "pxAL": 96.4417,
+ "pxALReadFrom": "AT-PLAY-pjam-pdeath.json",
+ "laidBy": "src/world/bodies/big/dev/knee-fall-sheet.py: by script from keys/ and edge/, not by the game's painter",
+ "opening": "open-2",
+ "named": "death-2",
+ "paintHeightPx": {
+  "open-2": 208,
+  "death-1": 226,
+  "death-2": 165,
+  "death-3": 124
+ },
+ "shareOfTheOpening": {
+  "open-2": 1.0,
+  "death-1": 1.09,
+  "death-2": 0.79,
+  "death-3": 0.6
+ },
+ "rows": [
+  {
+   "row": "NO KEY NAMED: the fall from its first key",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-1",
+    "death-2",
+    "death-3"
+   ]
+  },
+  {
+   "row": "THE KEY death-2 NAMED: it stands through the shares before it and its own",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-2",
+    "death-2",
+    "death-3"
+   ]
+  }
+ ],
+ "keysSha256": {
+  "open-2": "4e3a2b638feabdbbe569a2e8068c707afdab1f8ec2beca0cb71185d3d842d171",
+  "death-1": "b39ada9e7a6bb26d4618e8b0efc128439c0b828e42e61a7dc628c20e38dd2179",
+  "death-2": "96c503871e068860041defe7af2113712f2272837884c2e7a8c2e5db2077daf2",
+  "death-3": "55424d4c4035707095a8a857b49b91771d5816b5b475decd34c4abf947d60f4f"
+ }
+}

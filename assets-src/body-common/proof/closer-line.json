@@ -1,0 +1,2633 @@
+{
+ "tree": "TREE: 0710b25cedb420cdf8f73464a7710020efee0169, no uncommitted file of src/ or assets-src/",
+ "old": "4ee5ee4a5f7a57a418c0802d72a5a89d796e0b89",
+ "closer": "40dd6fab7edaa8059bfeccfd3c3a2f431c9c3f99",
+ "searchL": 0.0207,
+ "half": 0.5,
+ "windows": [
+  "wide",
+  "ipad",
+  "phoneUpright",
+  "phoneSideways"
+ ],
+ "places": [
+  {
+   "pair": "body-la1-carrion-crow-swarm.regular, phoneSideways",
+   "still": "over-small",
+   "atPx": [
+    1193,
+    572
+   ],
+   "sum": {
+    "old": {
+     "p10": 2.0492928674237154,
+     "lowTenthPx": 31,
+     "lineLo": 0.006145429124993859,
+     "floor": 0.035004142132053176,
+     "floorWithNoBody": 0.035153488323899536,
+     "floorAwayPx": 4.022467008756502,
+     "floorAwayPxWholeContour": 3.7829994615692573,
+     "byTheDark": 0.7096774193548387
+    },
+    "closer": {
+     "p10": 1.7961392664632112,
+     "lowTenthPx": 33,
+     "lineLo": 0.004575802872076778,
+     "floor": 0.02969806019906511,
+     "floorWithNoBody": 0.02989133968015944,
+     "floorAwayPx": 3.429912646280931,
+     "floorAwayPxWholeContour": 3.50778389397285,
+     "byTheDark": 0.6060606060606061
+    }
+   },
+   "oneThingFromTheOtherCut": {
+    "fromOld": {
+     "inkOfCloser": 1.9848096070348729,
+     "floorOfCloser": 1.746307056616313,
+     "contourOfCloser": 2.0553351668713717
+    },
+    "fromCloser": {
+     "inkOfOld": 1.7523487611264121,
+     "floorOfOld": 2.0464834401466914,
+     "contourOfOld": 1.756017639064909
+    }
+   },
+   "line": {
+    "old": {
+     "linePx": 470,
+     "laid": 0.026516481540989654,
+     "laidLightest": 0.1129885537912693,
+     "behind": 0.1971193499284123,
+     "share": 0.7784814351272423,
+     "inkDarkest": 0.0,
+     "barePx": 10105,
+     "inkPx": 2857,
+     "contourPx": 301
+    },
+    "closer": {
+     "linePx": 480,
+     "laid": 0.023155574854081838,
+     "laidLightest": 0.10590488623619156,
+     "behind": 0.1976449542038848,
+     "share": 0.8145969498910676,
+     "inkDarkest": 0.00028161233533661144,
+     "barePx": 10201,
+     "inkPx": 2848,
+     "contourPx": 313
+    }
+   }
+  },
+  {
+   "pair": "body-la1-siege-sapper.regular, ipad",
+   "still": "over-small",
+   "atPx": [
+    1054,
+    723
+   ],
+   "sum": {
+    "old": {
+     "p10": 2.348203298476516,
+     "lowTenthPx": 37,
+     "lineLo": 0.006264559374488013,
+     "floor": 0.05345737907790839,
+     "floorWithNoBody": 0.06995779926023243,
+     "floorAwayPx": 3.601507794698671,
+     "floorAwayPxWholeContour": 3.952333123133651,
+     "byTheDark": 0.7837837837837838
+    },
+    "closer": {
+     "p10": 1.9003198586720347,
+     "lowTenthPx": 38,
+     "lineLo": 0.006514276850533374,
+     "floor": 0.043993781715912554,
+     "floorWithNoBody": 0.05418662754406913,
+     "floorAwayPx": 4.716717315237167,
+     "floorAwayPxWholeContour": 3.650021659105567,
+     "byTheDark": 0.7368421052631579
+    }
+   },
+   "oneThingFromTheOtherCut": {
+    "fromOld": {
+     "inkOfCloser": 2.4740650046784003,
+     "floorOfCloser": 1.946871386781845,
+     "contourOfCloser": 2.3446392926637882
+    },
+    "fromCloser": {
+     "inkOfOld": 1.9571180226270866,
+     "floorOfOld": 2.461342125998427,
+     "contourOfOld": 1.9003198586720347
+    }
+   },
+   "line": {
+    "old": {
+     "linePx": 612,
+     "laid": 0.0244899981932989,
+     "laidLightest": 0.14831505780273405,
+     "behind": 0.1849434632626155,
+     "share": 0.7959759067025503,
+     "inkDarkest": 0.0002581193468099314,
+     "barePx": 10766,
+     "inkPx": 4660,
+     "contourPx": 367
+    },
+    "closer": {
+     "linePx": 625,
+     "laid": 0.021384904991881025,
+     "laidLightest": 0.11437168528956888,
+     "behind": 0.18317987382390055,
+     "share": 0.8308684967320261,
+     "inkDarkest": 0.0003035269835488375,
+     "barePx": 10861,
+     "inkPx": 4662,
+     "contourPx": 366
+    }
+   }
+  },
+  {
+   "pair": "body-la1-warhorn-herald.regular, ipad",
+   "still": "over-long",
+   "atPx": [
+    1012,
+    720
+   ],
+   "sum": {
+    "old": {
+     "p10": 2.0938350145073894,
+     "lowTenthPx": 64,
+     "lineLo": 0.007184159233859094,
+     "floor": 0.050359308119153505,
+     "floorWithNoBody": 0.05110293434926235,
+     "floorAwayPx": 5.084565251582372,
+     "floorAwayPxWholeContour": 4.361138835467718,
+     "byTheDark": 0.765625
+    },
+    "closer": {
+     "p10": 1.754755187996954,
+     "lowTenthPx": 66,
+     "lineLo": 0.007222235972287639,
+     "floor": 0.029334696572845896,
+     "floorWithNoBody": 0.0295357694085884,
+     "floorAwayPx": 4.062310347050141,
+     "floorAwayPxWholeContour": 3.7398173187332406,
+     "byTheDark": 0.42424242424242425
+    }
+   },
+   "oneThingFromTheOtherCut": {
+    "fromOld": {
+     "inkOfCloser": 2.1128847450514074,
+     "floorOfCloser": 1.7754069755278405,
+     "contourOfCloser": 2.0945845427817806
+    },
+    "fromCloser": {
+     "inkOfOld": 1.772462084916054,
+     "floorOfOld": 2.1128847450514074,
+     "contourOfOld": 1.7660487121559827
+    }
+   },
+   "line": {
+    "old": {
+     "linePx": 1032,
+     "laid": 0.025637511365859122,
+     "laidLightest": 0.18736340963977,
+     "behind": 0.20097602609882004,
+     "share": 0.791884531590414,
+     "inkDarkest": 0.00032264918351241424,
+     "barePx": 14780,
+     "inkPx": 5947,
+     "contourPx": 639
+    },
+    "closer": {
+     "linePx": 1020,
+     "laid": 0.02162471779292309,
+     "laidLightest": 0.13879613068064306,
+     "behind": 0.20002940083479767,
+     "share": 0.8332936050237087,
+     "inkDarkest": 0.00028161233533661144,
+     "barePx": 14947,
+     "inkPx": 5927,
+     "contourPx": 659
+    }
+   }
+  }
+ ],
+ "eight": {
+  "body-la1-ogre-knight.regular": {
+   "wide": {
+    "stand": {
+     "old": {
+      "linePx": 588,
+      "contourPx": 463,
+      "share": 0.7951291627762216,
+      "own": 0.0075549558160496145,
+      "ownLightest": 0.010041706327628025,
+      "judgeLo": 0.007646256414174987,
+      "judgeLoLightest": 0.018283619837020443,
+      "boxPx": [
+       149,
+       152
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-ogre-knight/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 601,
+      "contourPx": 468,
+      "share": 0.8270486009156852,
+      "own": 0.007767999433793327,
+      "ownLightest": 0.013044894113285464,
+      "judgeLo": 0.006376844204429921,
+      "judgeLoLightest": 0.012649376408663957,
+      "boxPx": [
+       149,
+       152
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-ogre-knight/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 565,
+      "contourPx": 447,
+      "share": 0.8018693967262421,
+      "own": 0.007577027348972148,
+      "ownLightest": 0.01036828191788456,
+      "judgeLo": 0.007819346159710113,
+      "judgeLoLightest": 0.018262445954611465,
+      "boxPx": [
+       149,
+       151
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-ogre-knight/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 549,
+      "contourPx": 453,
+      "share": 0.8455492458063979,
+      "own": 0.007765713698940789,
+      "ownLightest": 0.012345343206813271,
+      "judgeLo": 0.006411309588065741,
+      "judgeLoLightest": 0.01082609839680753,
+      "boxPx": [
+       149,
+       151
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-ogre-knight/move-1"
+      ]
+     }
+    }
+   },
+   "ipad": {
+    "stand": {
+     "old": {
+      "linePx": 898,
+      "contourPx": 577,
+      "share": 0.7935805056989388,
+      "own": 0.0075477016011296725,
+      "ownLightest": 0.010784091568783773,
+      "judgeLo": 0.006775555588094898,
+      "judgeLoLightest": 0.014137916700033823,
+      "boxPx": [
+       184,
+       187
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-ogre-knight/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 893,
+      "contourPx": 582,
+      "share": 0.8329768936316594,
+      "own": 0.007751473475261032,
+      "ownLightest": 0.01139355855701825,
+      "judgeLo": 0.005654370174550581,
+      "judgeLoLightest": 0.008808174371753467,
+      "boxPx": [
+       184,
+       187
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-ogre-knight/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 844,
+      "contourPx": 554,
+      "share": 0.8006752780100983,
+      "own": 0.007556937288581706,
+      "ownLightest": 0.01149488477897012,
+      "judgeLo": 0.007111003872700917,
+      "judgeLoLightest": 0.015338011338739247,
+      "boxPx": [
+       183,
+       186
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-ogre-knight/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 849,
+      "contourPx": 559,
+      "share": 0.8395959875901676,
+      "own": 0.007751944846587829,
+      "ownLightest": 0.012435074944646338,
+      "judgeLo": 0.005906603470863195,
+      "judgeLoLightest": 0.009013741328530183,
+      "boxPx": [
+       183,
+       186
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-ogre-knight/move-1"
+      ]
+     }
+    }
+   },
+   "phoneUpright": {
+    "stand": {
+     "old": {
+      "linePx": 834,
+      "contourPx": 567,
+      "share": 0.7919515368097679,
+      "own": 0.0075516080114595655,
+      "ownLightest": 0.01157002947946093,
+      "judgeLo": 0.0067285073682233475,
+      "judgeLoLightest": 0.014137916700033823,
+      "boxPx": [
+       180,
+       183
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-ogre-knight/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 831,
+      "contourPx": 570,
+      "share": 0.8226831205807634,
+      "own": 0.007737119841442245,
+      "ownLightest": 0.013032567250512496,
+      "judgeLo": 0.0061540131866515925,
+      "judgeLoLightest": 0.009520011356574707,
+      "boxPx": [
+       180,
+       183
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-ogre-knight/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 824,
+      "contourPx": 543,
+      "share": 0.7978218795608858,
+      "own": 0.007550863058606896,
+      "ownLightest": 0.011459993338413825,
+      "judgeLo": 0.006957899899272172,
+      "judgeLoLightest": 0.017239379819243887,
+      "boxPx": [
+       179,
+       182
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-ogre-knight/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 820,
+      "contourPx": 544,
+      "share": 0.8386258568468038,
+      "own": 0.007756144653633616,
+      "ownLightest": 0.013324722432112048,
+      "judgeLo": 0.005977266915753043,
+      "judgeLoLightest": 0.009134058702220787,
+      "boxPx": [
+       179,
+       182
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-ogre-knight/move-1"
+      ]
+     }
+    }
+   },
+   "phoneSideways": {
+    "stand": {
+     "old": {
+      "linePx": 834,
+      "contourPx": 567,
+      "share": 0.7919515368097679,
+      "own": 0.0075516080114595655,
+      "ownLightest": 0.01157002947946093,
+      "judgeLo": 0.0067285073682233475,
+      "judgeLoLightest": 0.014137916700033823,
+      "boxPx": [
+       180,
+       183
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-ogre-knight/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 831,
+      "contourPx": 570,
+      "share": 0.8226831205807634,
+      "own": 0.007737119841442245,
+      "ownLightest": 0.013032567250512496,
+      "judgeLo": 0.0061540131866515925,
+      "judgeLoLightest": 0.009520011356574707,
+      "boxPx": [
+       180,
+       183
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-ogre-knight/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 824,
+      "contourPx": 543,
+      "share": 0.7978218795608858,
+      "own": 0.007550863058606896,
+      "ownLightest": 0.011459993338413825,
+      "judgeLo": 0.006957899899272172,
+      "judgeLoLightest": 0.017239379819243887,
+      "boxPx": [
+       179,
+       182
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-ogre-knight/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 820,
+      "contourPx": 544,
+      "share": 0.8386258568468038,
+      "own": 0.007756144653633616,
+      "ownLightest": 0.013324722432112048,
+      "judgeLo": 0.005977266915753043,
+      "judgeLoLightest": 0.009134058702220787,
+      "boxPx": [
+       179,
+       182
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-ogre-knight/move-1"
+      ]
+     }
+    }
+   }
+  },
+  "body-la1-brigand-crossbowman.regular": {
+   "wide": {
+    "stand": {
+     "old": {
+      "linePx": 418,
+      "contourPx": 332,
+      "share": 0.8050755230321793,
+      "own": 0.007574721786253545,
+      "ownLightest": 0.015311083720107211,
+      "judgeLo": 0.00857437104320017,
+      "judgeLoLightest": 0.01689370152404141,
+      "boxPx": [
+       120,
+       114
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-brigand-crossbowman/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 409,
+      "contourPx": 342,
+      "share": 0.8364926410662065,
+      "own": 0.007748825008837005,
+      "ownLightest": 0.01118641569183193,
+      "judgeLo": 0.007324689971248,
+      "judgeLoLightest": 0.015491434014132985,
+      "boxPx": [
+       120,
+       114
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-brigand-crossbowman/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 464,
+      "contourPx": 347,
+      "share": 0.7961122379986478,
+      "own": 0.007599072344646659,
+      "ownLightest": 0.013601932088955349,
+      "judgeLo": 0.008231748965618742,
+      "judgeLoLightest": 0.02027507546335255,
+      "boxPx": [
+       116,
+       113
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-brigand-crossbowman/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 463,
+      "contourPx": 352,
+      "share": 0.8323296489222038,
+      "own": 0.007737226562251949,
+      "ownLightest": 0.010373312143110328,
+      "judgeLo": 0.007037900436274996,
+      "judgeLoLightest": 0.015095527761438724,
+      "boxPx": [
+       116,
+       113
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-brigand-crossbowman/move-1"
+      ]
+     }
+    }
+   },
+   "ipad": {
+    "stand": {
+     "old": {
+      "linePx": 636,
+      "contourPx": 413,
+      "share": 0.7949891067538126,
+      "own": 0.007603117168153252,
+      "ownLightest": 0.011472647078060774,
+      "judgeLo": 0.007619581338667484,
+      "judgeLoLightest": 0.018031575866415264,
+      "boxPx": [
+       148,
+       140
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-brigand-crossbowman/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 631,
+      "contourPx": 414,
+      "share": 0.8392384740478338,
+      "own": 0.007726533342926237,
+      "ownLightest": 0.009647767524157518,
+      "judgeLo": 0.005975090801253171,
+      "judgeLoLightest": 0.01069670882299141,
+      "boxPx": [
+       148,
+       140
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-brigand-crossbowman/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 700,
+      "contourPx": 429,
+      "share": 0.7953613445378152,
+      "own": 0.007651729673441274,
+      "ownLightest": 0.021506210632963926,
+      "judgeLo": 0.007493752363545288,
+      "judgeLoLightest": 0.01391333645158874,
+      "boxPx": [
+       143,
+       140
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-brigand-crossbowman/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 703,
+      "contourPx": 435,
+      "share": 0.8338735019849572,
+      "own": 0.007741484387800908,
+      "ownLightest": 0.012204823043709364,
+      "judgeLo": 0.006398953828351711,
+      "judgeLoLightest": 0.012755569645992991,
+      "boxPx": [
+       143,
+       140
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-brigand-crossbowman/move-1"
+      ]
+     }
+    }
+   },
+   "phoneUpright": {
+    "stand": {
+     "old": {
+      "linePx": 632,
+      "contourPx": 400,
+      "share": 0.7894266567386448,
+      "own": 0.007599358578401381,
+      "ownLightest": 0.01258315264821976,
+      "judgeLo": 0.007552159227836133,
+      "judgeLoLightest": 0.014824420708492202,
+      "boxPx": [
+       145,
+       137
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-brigand-crossbowman/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 618,
+      "contourPx": 404,
+      "share": 0.8294942572498255,
+      "own": 0.0077760035364306795,
+      "ownLightest": 0.022097968225694552,
+      "judgeLo": 0.006652213165672334,
+      "judgeLoLightest": 0.011160522469839632,
+      "boxPx": [
+       145,
+       137
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-brigand-crossbowman/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 678,
+      "contourPx": 421,
+      "share": 0.7933637958624945,
+      "own": 0.0076418127646730605,
+      "ownLightest": 0.0181007049576576,
+      "judgeLo": 0.007723745798181627,
+      "judgeLoLightest": 0.021846869773359298,
+      "boxPx": [
+       140,
+       137
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-brigand-crossbowman/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 664,
+      "contourPx": 424,
+      "share": 0.8356150090558312,
+      "own": 0.007738035118096518,
+      "ownLightest": 0.011415723216794018,
+      "judgeLo": 0.006357003324060629,
+      "judgeLoLightest": 0.009176451554441618,
+      "boxPx": [
+       140,
+       137
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-brigand-crossbowman/move-1"
+      ]
+     }
+    }
+   },
+   "phoneSideways": {
+    "stand": {
+     "old": {
+      "linePx": 632,
+      "contourPx": 400,
+      "share": 0.7894266567386448,
+      "own": 0.007599358578401381,
+      "ownLightest": 0.01258315264821976,
+      "judgeLo": 0.007552159227836133,
+      "judgeLoLightest": 0.014824420708492202,
+      "boxPx": [
+       145,
+       137
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-brigand-crossbowman/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 618,
+      "contourPx": 404,
+      "share": 0.8294942572498255,
+      "own": 0.0077760035364306795,
+      "ownLightest": 0.022097968225694552,
+      "judgeLo": 0.006652213165672334,
+      "judgeLoLightest": 0.011160522469839632,
+      "boxPx": [
+       145,
+       137
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-brigand-crossbowman/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 678,
+      "contourPx": 421,
+      "share": 0.7933637958624945,
+      "own": 0.0076418127646730605,
+      "ownLightest": 0.0181007049576576,
+      "judgeLo": 0.007723745798181627,
+      "judgeLoLightest": 0.021846869773359298,
+      "boxPx": [
+       140,
+       137
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-brigand-crossbowman/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 664,
+      "contourPx": 424,
+      "share": 0.8356150090558312,
+      "own": 0.007738035118096518,
+      "ownLightest": 0.011415723216794018,
+      "judgeLo": 0.006357003324060629,
+      "judgeLoLightest": 0.009176451554441618,
+      "boxPx": [
+       140,
+       137
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-brigand-crossbowman/move-1"
+      ]
+     }
+    }
+   }
+  },
+  "body-la1-warhorn-herald.regular": {
+   "wide": {
+    "stand": {
+     "old": {
+      "linePx": 547,
+      "contourPx": 436,
+      "share": 0.7958083903884527,
+      "own": 0.0075668613188259,
+      "ownLightest": 0.009562672519448031,
+      "judgeLo": 0.008521320177848115,
+      "judgeLoLightest": 0.018421299948757238,
+      "boxPx": [
+       106,
+       141
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-warhorn-herald/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 542,
+      "contourPx": 444,
+      "share": 0.8306007765960013,
+      "own": 0.007696744174941914,
+      "ownLightest": 0.009252824056677045,
+      "judgeLo": 0.007087446753464398,
+      "judgeLoLightest": 0.017830125247300658,
+      "boxPx": [
+       106,
+       141
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-warhorn-herald/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 704,
+      "contourPx": 510,
+      "share": 0.7856729055258469,
+      "own": 0.007610222017970656,
+      "ownLightest": 0.010081648856262117,
+      "judgeLo": 0.00875256822486608,
+      "judgeLoLightest": 0.02754135202399707,
+      "boxPx": [
+       113,
+       138
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-warhorn-herald/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 680,
+      "contourPx": 525,
+      "share": 0.8264455978469818,
+      "own": 0.007736755996333531,
+      "ownLightest": 0.009125499033507192,
+      "judgeLo": 0.0073834908544060125,
+      "judgeLoLightest": 0.018199032919561254,
+      "boxPx": [
+       113,
+       138
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-warhorn-herald/move-1"
+      ]
+     }
+    }
+   },
+   "ipad": {
+    "stand": {
+     "old": {
+      "linePx": 866,
+      "contourPx": 538,
+      "share": 0.7918413862850759,
+      "own": 0.007564878835714536,
+      "ownLightest": 0.010116616532754853,
+      "judgeLo": 0.007450611202902152,
+      "judgeLoLightest": 0.02031352811234581,
+      "boxPx": [
+       131,
+       174
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-warhorn-herald/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 835,
+      "contourPx": 542,
+      "share": 0.8427552737661931,
+      "own": 0.0076904807793358185,
+      "ownLightest": 0.009191827477581424,
+      "judgeLo": 0.006252301372889517,
+      "judgeLoLightest": 0.01012324984316883,
+      "boxPx": [
+       131,
+       174
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-warhorn-herald/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 1032,
+      "contourPx": 639,
+      "share": 0.7877172315954806,
+      "own": 0.00758919033415355,
+      "ownLightest": 0.009620663990627326,
+      "judgeLo": 0.0076225943289161486,
+      "judgeLoLightest": 0.015352301804473249,
+      "boxPx": [
+       138,
+       170
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-warhorn-herald/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 1020,
+      "contourPx": 659,
+      "share": 0.829525823401256,
+      "own": 0.007742219539480829,
+      "ownLightest": 0.010341633436023812,
+      "judgeLo": 0.006804299346348955,
+      "judgeLoLightest": 0.012577967842509532,
+      "boxPx": [
+       138,
+       170
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-warhorn-herald/move-1"
+      ]
+     }
+    }
+   },
+   "phoneUpright": {
+    "stand": {
+     "old": {
+      "linePx": 813,
+      "contourPx": 528,
+      "share": 0.7896598573828877,
+      "own": 0.0075748123107055925,
+      "ownLightest": 0.009523424999796287,
+      "judgeLo": 0.007597937786134932,
+      "judgeLoLightest": 0.015932290395566966,
+      "boxPx": [
+       128,
+       170
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-warhorn-herald/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 790,
+      "contourPx": 536,
+      "share": 0.8281161578555474,
+      "own": 0.007689028057293189,
+      "ownLightest": 0.010949721689926275,
+      "judgeLo": 0.006544539038944721,
+      "judgeLoLightest": 0.013746390514288274,
+      "boxPx": [
+       128,
+       170
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-warhorn-herald/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 998,
+      "contourPx": 627,
+      "share": 0.7841054658336281,
+      "own": 0.007601828780377676,
+      "ownLightest": 0.01013387214068602,
+      "judgeLo": 0.007773830813705619,
+      "judgeLoLightest": 0.017548059315497917,
+      "boxPx": [
+       136,
+       167
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-warhorn-herald/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 985,
+      "contourPx": 640,
+      "share": 0.8248220032513851,
+      "own": 0.0077401933946105545,
+      "ownLightest": 0.010064432900580676,
+      "judgeLo": 0.006724506457426759,
+      "judgeLoLightest": 0.013475718396791523,
+      "boxPx": [
+       136,
+       167
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-warhorn-herald/move-1"
+      ]
+     }
+    }
+   },
+   "phoneSideways": {
+    "stand": {
+     "old": {
+      "linePx": 813,
+      "contourPx": 528,
+      "share": 0.7896598573828877,
+      "own": 0.0075748123107055925,
+      "ownLightest": 0.009523424999796287,
+      "judgeLo": 0.007597937786134932,
+      "judgeLoLightest": 0.015932290395566966,
+      "boxPx": [
+       128,
+       170
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-warhorn-herald/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 790,
+      "contourPx": 536,
+      "share": 0.8281161578555474,
+      "own": 0.007689028057293189,
+      "ownLightest": 0.010949721689926275,
+      "judgeLo": 0.006544539038944721,
+      "judgeLoLightest": 0.013746390514288274,
+      "boxPx": [
+       128,
+       170
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-warhorn-herald/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 998,
+      "contourPx": 627,
+      "share": 0.7841054658336281,
+      "own": 0.007601828780377676,
+      "ownLightest": 0.01013387214068602,
+      "judgeLo": 0.007773830813705619,
+      "judgeLoLightest": 0.017548059315497917,
+      "boxPx": [
+       136,
+       167
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-warhorn-herald/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 985,
+      "contourPx": 640,
+      "share": 0.8248220032513851,
+      "own": 0.0077401933946105545,
+      "ownLightest": 0.010064432900580676,
+      "judgeLo": 0.006724506457426759,
+      "judgeLoLightest": 0.013475718396791523,
+      "boxPx": [
+       136,
+       167
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-warhorn-herald/move-1"
+      ]
+     }
+    }
+   }
+  },
+  "body-la1-battering-rammer.regular": {
+   "wide": {
+    "stand": {
+     "old": {
+      "linePx": 594,
+      "contourPx": 456,
+      "share": 0.8103034704341895,
+      "own": 0.007686174113991585,
+      "ownLightest": 0.008818500368171252,
+      "judgeLo": 0.008009200491320683,
+      "judgeLoLightest": 0.013549212867381881,
+      "boxPx": [
+       112,
+       157
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-battering-rammer/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 584,
+      "contourPx": 457,
+      "share": 0.8384971796937953,
+      "own": 0.007629093198156637,
+      "ownLightest": 0.009545043764094912,
+      "judgeLo": 0.0064031956843256625,
+      "judgeLoLightest": 0.009721217320237847,
+      "boxPx": [
+       112,
+       157
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-battering-rammer/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 577,
+      "contourPx": 438,
+      "share": 0.8028250699471008,
+      "own": 0.007639755007622533,
+      "ownLightest": 0.00906329765322765,
+      "judgeLo": 0.008150123649117184,
+      "judgeLoLightest": 0.01543287386576431,
+      "boxPx": [
+       127,
+       155
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-battering-rammer/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 586,
+      "contourPx": 437,
+      "share": 0.8296660643779697,
+      "own": 0.007620903745087981,
+      "ownLightest": 0.008906594282961592,
+      "judgeLo": 0.006573407276571321,
+      "judgeLoLightest": 0.009013741328530183,
+      "boxPx": [
+       127,
+       155
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-battering-rammer/move-1"
+      ]
+     }
+    }
+   },
+   "ipad": {
+    "stand": {
+     "old": {
+      "linePx": 909,
+      "contourPx": 561,
+      "share": 0.8072492216541917,
+      "own": 0.007670261682008884,
+      "ownLightest": 0.009225351115871082,
+      "judgeLo": 0.007120747685472079,
+      "judgeLoLightest": 0.011473597840309737,
+      "boxPx": [
+       138,
+       193
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-battering-rammer/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 906,
+      "contourPx": 565,
+      "share": 0.8343086756409702,
+      "own": 0.007639538725110816,
+      "ownLightest": 0.01023871805907966,
+      "judgeLo": 0.005105025618817821,
+      "judgeLoLightest": 0.007951100505161837,
+      "boxPx": [
+       138,
+       193
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-battering-rammer/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 877,
+      "contourPx": 543,
+      "share": 0.8037978551359731,
+      "own": 0.007667992547204876,
+      "ownLightest": 0.009279268934915662,
+      "judgeLo": 0.0074315371616703535,
+      "judgeLoLightest": 0.01374579727555532,
+      "boxPx": [
+       156,
+       191
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-battering-rammer/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 874,
+      "contourPx": 546,
+      "share": 0.8293878344625417,
+      "own": 0.007601399688224503,
+      "ownLightest": 0.009101535918541043,
+      "judgeLo": 0.006143856851965911,
+      "judgeLoLightest": 0.008493133309036359,
+      "boxPx": [
+       156,
+       191
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-battering-rammer/move-1"
+      ]
+     }
+    }
+   },
+   "phoneUpright": {
+    "stand": {
+     "old": {
+      "linePx": 853,
+      "contourPx": 549,
+      "share": 0.808600173168134,
+      "own": 0.0076892993033064,
+      "ownLightest": 0.011171409608922026,
+      "judgeLo": 0.007054511425945203,
+      "judgeLoLightest": 0.012336778832651437,
+      "boxPx": [
+       135,
+       189
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-battering-rammer/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 850,
+      "contourPx": 553,
+      "share": 0.8361922337562476,
+      "own": 0.007632176744763726,
+      "ownLightest": 0.01226717743542473,
+      "judgeLo": 0.0058091363656753514,
+      "judgeLoLightest": 0.008493133309036359,
+      "boxPx": [
+       135,
+       189
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-battering-rammer/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 832,
+      "contourPx": 531,
+      "share": 0.8075226244343892,
+      "own": 0.007641624206495548,
+      "ownLightest": 0.009185759093977406,
+      "judgeLo": 0.007446934791938857,
+      "judgeLoLightest": 0.014341354537113472,
+      "boxPx": [
+       153,
+       187
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-battering-rammer/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 822,
+      "contourPx": 531,
+      "share": 0.8399487937916448,
+      "own": 0.007606913696878831,
+      "ownLightest": 0.008621430495055139,
+      "judgeLo": 0.006017910097402616,
+      "judgeLoLightest": 0.008139045663093678,
+      "boxPx": [
+       153,
+       187
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-battering-rammer/move-1"
+      ]
+     }
+    }
+   },
+   "phoneSideways": {
+    "stand": {
+     "old": {
+      "linePx": 853,
+      "contourPx": 549,
+      "share": 0.808600173168134,
+      "own": 0.0076892993033064,
+      "ownLightest": 0.011171409608922026,
+      "judgeLo": 0.007054511425945203,
+      "judgeLoLightest": 0.012336778832651437,
+      "boxPx": [
+       135,
+       189
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-battering-rammer/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 850,
+      "contourPx": 553,
+      "share": 0.8361922337562476,
+      "own": 0.007632176744763726,
+      "ownLightest": 0.01226717743542473,
+      "judgeLo": 0.0058091363656753514,
+      "judgeLoLightest": 0.008493133309036359,
+      "boxPx": [
+       135,
+       189
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-battering-rammer/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 832,
+      "contourPx": 531,
+      "share": 0.8075226244343892,
+      "own": 0.007641624206495548,
+      "ownLightest": 0.009185759093977406,
+      "judgeLo": 0.007446934791938857,
+      "judgeLoLightest": 0.014341354537113472,
+      "boxPx": [
+       153,
+       187
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-battering-rammer/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 822,
+      "contourPx": 531,
+      "share": 0.8399487937916448,
+      "own": 0.007606913696878831,
+      "ownLightest": 0.008621430495055139,
+      "judgeLo": 0.006017910097402616,
+      "judgeLoLightest": 0.008139045663093678,
+      "boxPx": [
+       153,
+       187
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-battering-rammer/move-1"
+      ]
+     }
+    }
+   }
+  },
+  "body-la1-siege-sapper.regular": {
+   "wide": {
+    "stand": {
+     "old": {
+      "linePx": 389,
+      "contourPx": 301,
+      "share": 0.7767965455248081,
+      "own": 0.007663048400509705,
+      "ownLightest": 0.01416553350045371,
+      "judgeLo": 0.008404457104335912,
+      "judgeLoLightest": 0.021773065392157523,
+      "boxPx": [
+       101,
+       110
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-siege-sapper/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 383,
+      "contourPx": 302,
+      "share": 0.8229321319476441,
+      "own": 0.00785057088556607,
+      "ownLightest": 0.01275404089073739,
+      "judgeLo": 0.006566494259813692,
+      "judgeLoLightest": 0.013150782552510065,
+      "boxPx": [
+       101,
+       110
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-siege-sapper/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 407,
+      "contourPx": 300,
+      "share": 0.7912672030319089,
+      "own": 0.007919071938669257,
+      "ownLightest": 0.02532970536428888,
+      "judgeLo": 0.008068796045330498,
+      "judgeLoLightest": 0.015828811562313524,
+      "boxPx": [
+       104,
+       112
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-siege-sapper/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 403,
+      "contourPx": 302,
+      "share": 0.8304351351789682,
+      "own": 0.008060682487928144,
+      "ownLightest": 0.027270481965107837,
+      "judgeLo": 0.006759522623585316,
+      "judgeLoLightest": 0.013027977170397019,
+      "boxPx": [
+       104,
+       112
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-siege-sapper/move-1"
+      ]
+     }
+    }
+   },
+   "ipad": {
+    "stand": {
+     "old": {
+      "linePx": 594,
+      "contourPx": 372,
+      "share": 0.7890407341387734,
+      "own": 0.007607750791660921,
+      "ownLightest": 0.016671169490710985,
+      "judgeLo": 0.006867414132668313,
+      "judgeLoLightest": 0.011662998399972205,
+      "boxPx": [
+       124,
+       135
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-siege-sapper/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 605,
+      "contourPx": 377,
+      "share": 0.8044854966780101,
+      "own": 0.0077687608151521875,
+      "ownLightest": 0.017684848043813844,
+      "judgeLo": 0.006598798193729828,
+      "judgeLoLightest": 0.012385893250789723,
+      "boxPx": [
+       124,
+       135
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-siege-sapper/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 612,
+      "contourPx": 367,
+      "share": 0.7901213208594985,
+      "own": 0.007972044945177871,
+      "ownLightest": 0.025260285810691868,
+      "judgeLo": 0.007269337716155685,
+      "judgeLoLightest": 0.014260062339854766,
+      "boxPx": [
+       128,
+       137
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-siege-sapper/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 625,
+      "contourPx": 366,
+      "share": 0.8258865359477124,
+      "own": 0.00817564496213716,
+      "ownLightest": 0.039496895917970884,
+      "judgeLo": 0.0061436973591405914,
+      "judgeLoLightest": 0.010921864068908405,
+      "boxPx": [
+       128,
+       137
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-siege-sapper/move-1"
+      ]
+     }
+    }
+   },
+   "phoneUpright": {
+    "stand": {
+     "old": {
+      "linePx": 573,
+      "contourPx": 362,
+      "share": 0.7893326033147406,
+      "own": 0.007650824646532387,
+      "ownLightest": 0.015651197854909173,
+      "judgeLo": 0.00742176387170482,
+      "judgeLoLightest": 0.01658968119804531,
+      "boxPx": [
+       121,
+       132
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-siege-sapper/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 580,
+      "contourPx": 369,
+      "share": 0.8202659454586433,
+      "own": 0.007856705065104037,
+      "ownLightest": 0.013056730086904902,
+      "judgeLo": 0.005533244863249046,
+      "judgeLoLightest": 0.009520011356574707,
+      "boxPx": [
+       121,
+       132
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-siege-sapper/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 604,
+      "contourPx": 359,
+      "share": 0.7861641345279833,
+      "own": 0.00791693160998802,
+      "ownLightest": 0.022783703167161586,
+      "judgeLo": 0.0072107183348521925,
+      "judgeLoLightest": 0.01449905282978896,
+      "boxPx": [
+       125,
+       135
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-siege-sapper/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 597,
+      "contourPx": 362,
+      "share": 0.8263036314469954,
+      "own": 0.008094570261959293,
+      "ownLightest": 0.04823871389161632,
+      "judgeLo": 0.005986885954360467,
+      "judgeLoLightest": 0.009056134180751014,
+      "boxPx": [
+       125,
+       135
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-siege-sapper/move-1"
+      ]
+     }
+    }
+   },
+   "phoneSideways": {
+    "stand": {
+     "old": {
+      "linePx": 573,
+      "contourPx": 362,
+      "share": 0.7893326033147406,
+      "own": 0.007650824646532387,
+      "ownLightest": 0.015651197854909173,
+      "judgeLo": 0.00742176387170482,
+      "judgeLoLightest": 0.01658968119804531,
+      "boxPx": [
+       121,
+       132
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-siege-sapper/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 580,
+      "contourPx": 369,
+      "share": 0.8202659454586433,
+      "own": 0.007856705065104037,
+      "ownLightest": 0.013056730086904902,
+      "judgeLo": 0.005533244863249046,
+      "judgeLoLightest": 0.009520011356574707,
+      "boxPx": [
+       121,
+       132
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-siege-sapper/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 604,
+      "contourPx": 359,
+      "share": 0.7861641345279833,
+      "own": 0.00791693160998802,
+      "ownLightest": 0.022783703167161586,
+      "judgeLo": 0.0072107183348521925,
+      "judgeLoLightest": 0.01449905282978896,
+      "boxPx": [
+       125,
+       135
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-siege-sapper/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 597,
+      "contourPx": 362,
+      "share": 0.8263036314469954,
+      "own": 0.008094570261959293,
+      "ownLightest": 0.04823871389161632,
+      "judgeLo": 0.005986885954360467,
+      "judgeLoLightest": 0.009056134180751014,
+      "boxPx": [
+       125,
+       135
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-siege-sapper/move-1"
+      ]
+     }
+    }
+   }
+  },
+  "body-la1-rookery-gargoyle.regular": {
+   "wide": {
+    "stand": {
+     "old": {
+      "linePx": 444,
+      "contourPx": 353,
+      "share": 0.8094594594594594,
+      "own": 0.007404452251879506,
+      "ownLightest": 0.00922940479076413,
+      "judgeLo": 0.008810291023611378,
+      "judgeLoLightest": 0.02564055483305187,
+      "boxPx": [
+       115,
+       188
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-rookery-gargoyle/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 443,
+      "contourPx": 359,
+      "share": 0.8511780935097892,
+      "own": 0.007754603854221412,
+      "ownLightest": 0.01171540263680348,
+      "judgeLo": 0.007335631985014372,
+      "judgeLoLightest": 0.016287546214137676,
+      "boxPx": [
+       115,
+       188
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-rookery-gargoyle/move-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 448,
+      "contourPx": 352,
+      "share": 0.8024743230625584,
+      "own": 0.007399269488074157,
+      "ownLightest": 0.009789292842682974,
+      "judgeLo": 0.008605012082565077,
+      "judgeLoLightest": 0.029487217392650807,
+      "boxPx": [
+       115,
+       188
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-rookery-gargoyle/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 439,
+      "contourPx": 358,
+      "share": 0.8448285616448554,
+      "own": 0.0077404038785682016,
+      "ownLightest": 0.013526931228972578,
+      "judgeLo": 0.007339629891623852,
+      "judgeLoLightest": 0.015215316419879409,
+      "boxPx": [
+       115,
+       188
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-rookery-gargoyle/move-1"
+      ]
+     }
+    }
+   },
+   "ipad": {
+    "stand": {
+     "old": {
+      "linePx": 662,
+      "contourPx": 440,
+      "share": 0.8095788164208282,
+      "own": 0.007446516394754101,
+      "ownLightest": 0.010775633216489819,
+      "judgeLo": 0.007596309338431,
+      "judgeLoLightest": 0.018687763268530708,
+      "boxPx": [
+       142,
+       232
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-rookery-gargoyle/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 664,
+      "contourPx": 444,
+      "share": 0.8282030081108749,
+      "own": 0.007709519268687508,
+      "ownLightest": 0.01172437158097506,
+      "judgeLo": 0.007630167112439189,
+      "judgeLoLightest": 0.01391333645158874,
+      "boxPx": [
+       142,
+       232
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-rookery-gargoyle/move-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 678,
+      "contourPx": 440,
+      "share": 0.7979987275146047,
+      "own": 0.0074527251051716885,
+      "ownLightest": 0.01214209172745202,
+      "judgeLo": 0.007614376559412926,
+      "judgeLoLightest": 0.020095904490252635,
+      "boxPx": [
+       142,
+       232
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-rookery-gargoyle/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 665,
+      "contourPx": 443,
+      "share": 0.8432394712270874,
+      "own": 0.00774367769814433,
+      "ownLightest": 0.01129621458209385,
+      "judgeLo": 0.0069061034305481295,
+      "judgeLoLightest": 0.012932741866437445,
+      "boxPx": [
+       142,
+       232
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-rookery-gargoyle/move-1"
+      ]
+     }
+    }
+   },
+   "phoneUpright": {
+    "stand": {
+     "old": {
+      "linePx": 667,
+      "contourPx": 431,
+      "share": 0.7925194265612293,
+      "own": 0.007450729608123662,
+      "ownLightest": 0.01191229781935902,
+      "judgeLo": 0.0075357357179719935,
+      "judgeLoLightest": 0.021490958610074468,
+      "boxPx": [
+       139,
+       227
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-rookery-gargoyle/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 675,
+      "contourPx": 434,
+      "share": 0.8387857661583152,
+      "own": 0.007739654516627338,
+      "ownLightest": 0.011485000807473245,
+      "judgeLo": 0.00701698924200703,
+      "judgeLoLightest": 0.012434573608181539,
+      "boxPx": [
+       139,
+       227
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-rookery-gargoyle/move-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 647,
+      "contourPx": 431,
+      "share": 0.7926821630249216,
+      "own": 0.0074316377527616,
+      "ownLightest": 0.010172697311500648,
+      "judgeLo": 0.007703589648965706,
+      "judgeLoLightest": 0.016531258158633804,
+      "boxPx": [
+       139,
+       227
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-rookery-gargoyle/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 656,
+      "contourPx": 433,
+      "share": 0.8328172325840905,
+      "own": 0.007742666591106123,
+      "ownLightest": 0.01040552106148016,
+      "judgeLo": 0.0069252636538914255,
+      "judgeLoLightest": 0.012886862551816767,
+      "boxPx": [
+       139,
+       227
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-rookery-gargoyle/move-1"
+      ]
+     }
+    }
+   },
+   "phoneSideways": {
+    "stand": {
+     "old": {
+      "linePx": 667,
+      "contourPx": 431,
+      "share": 0.7925194265612293,
+      "own": 0.007450729608123662,
+      "ownLightest": 0.01191229781935902,
+      "judgeLo": 0.0075357357179719935,
+      "judgeLoLightest": 0.021490958610074468,
+      "boxPx": [
+       139,
+       227
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-rookery-gargoyle/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 675,
+      "contourPx": 434,
+      "share": 0.8387857661583152,
+      "own": 0.007739654516627338,
+      "ownLightest": 0.011485000807473245,
+      "judgeLo": 0.00701698924200703,
+      "judgeLoLightest": 0.012434573608181539,
+      "boxPx": [
+       139,
+       227
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-rookery-gargoyle/move-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 647,
+      "contourPx": 431,
+      "share": 0.7926821630249216,
+      "own": 0.0074316377527616,
+      "ownLightest": 0.010172697311500648,
+      "judgeLo": 0.007703589648965706,
+      "judgeLoLightest": 0.016531258158633804,
+      "boxPx": [
+       139,
+       227
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-rookery-gargoyle/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 656,
+      "contourPx": 433,
+      "share": 0.8328172325840905,
+      "own": 0.007742666591106123,
+      "ownLightest": 0.01040552106148016,
+      "judgeLo": 0.0069252636538914255,
+      "judgeLoLightest": 0.012886862551816767,
+      "boxPx": [
+       139,
+       227
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-rookery-gargoyle/move-1"
+      ]
+     }
+    }
+   }
+  },
+  "body-la1-camp-looter.regular": {
+   "wide": {
+    "stand": {
+     "old": {
+      "linePx": 402,
+      "contourPx": 308,
+      "share": 0.8059441355314928,
+      "own": 0.00757508617252435,
+      "ownLightest": 0.009490052396875438,
+      "judgeLo": 0.00784748453433767,
+      "judgeLoLightest": 0.014341354537113472,
+      "boxPx": [
+       101,
+       114
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-camp-looter/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 389,
+      "contourPx": 311,
+      "share": 0.851575180200615,
+      "own": 0.007709633220879086,
+      "ownLightest": 0.00909343908347911,
+      "judgeLo": 0.006774643460797985,
+      "judgeLoLightest": 0.010329823029626936,
+      "boxPx": [
+       101,
+       114
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-camp-looter/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 415,
+      "contourPx": 313,
+      "share": 0.7874352311205605,
+      "own": 0.007602114039995557,
+      "ownLightest": 0.009705405205127684,
+      "judgeLo": 0.007959447539223143,
+      "judgeLoLightest": 0.025259336879201153,
+      "boxPx": [
+       101,
+       113
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-camp-looter/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 417,
+      "contourPx": 313,
+      "share": 0.831497938903779,
+      "own": 0.0076728921619854465,
+      "ownLightest": 0.009205937593024158,
+      "judgeLo": 0.0069400865709419645,
+      "judgeLoLightest": 0.016743187916871103,
+      "boxPx": [
+       101,
+       113
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-camp-looter/move-1"
+      ]
+     }
+    }
+   },
+   "ipad": {
+    "stand": {
+     "old": {
+      "linePx": 603,
+      "contourPx": 378,
+      "share": 0.7966594045025418,
+      "own": 0.007596356508477642,
+      "ownLightest": 0.009231335754783077,
+      "judgeLo": 0.007170210732169925,
+      "judgeLoLightest": 0.010743794137700468,
+      "boxPx": [
+       124,
+       140
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-camp-looter/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 601,
+      "contourPx": 381,
+      "share": 0.8287255445716833,
+      "own": 0.007666711509862056,
+      "ownLightest": 0.009161109560885164,
+      "judgeLo": 0.006835666671815426,
+      "judgeLoLightest": 0.009056134180751014,
+      "boxPx": [
+       124,
+       140
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-camp-looter/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 630,
+      "contourPx": 389,
+      "share": 0.7975204896773523,
+      "own": 0.007577224440487701,
+      "ownLightest": 0.009588285778028055,
+      "judgeLo": 0.00710329508674627,
+      "judgeLoLightest": 0.012580197728137857,
+      "boxPx": [
+       124,
+       139
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-camp-looter/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 623,
+      "contourPx": 387,
+      "share": 0.8373587637302113,
+      "own": 0.0076839911605119165,
+      "ownLightest": 0.009318393335284423,
+      "judgeLo": 0.006397019007224031,
+      "judgeLoLightest": 0.009984602503734681,
+      "boxPx": [
+       124,
+       139
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-camp-looter/move-1"
+      ]
+     }
+    }
+   },
+   "phoneUpright": {
+    "stand": {
+     "old": {
+      "linePx": 580,
+      "contourPx": 369,
+      "share": 0.800500338066261,
+      "own": 0.007596595643655384,
+      "ownLightest": 0.00933236372778974,
+      "judgeLo": 0.007076094499319963,
+      "judgeLoLightest": 0.011007179321197304,
+      "boxPx": [
+       121,
+       137
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-camp-looter/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 588,
+      "contourPx": 372,
+      "share": 0.8362078164599174,
+      "own": 0.007731897885306028,
+      "ownLightest": 0.009341401448970778,
+      "judgeLo": 0.005948934518087941,
+      "judgeLoLightest": 0.009640328730265312,
+      "boxPx": [
+       121,
+       137
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-camp-looter/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 597,
+      "contourPx": 383,
+      "share": 0.795163179733088,
+      "own": 0.007574046032379727,
+      "ownLightest": 0.009451681545626842,
+      "judgeLo": 0.007112500732026081,
+      "judgeLoLightest": 0.013405879356802704,
+      "boxPx": [
+       121,
+       136
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-camp-looter/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 591,
+      "contourPx": 381,
+      "share": 0.8394169624984793,
+      "own": 0.007674284288702535,
+      "ownLightest": 0.009374475201920378,
+      "judgeLo": 0.006156497597418277,
+      "judgeLoLightest": 0.009176451554441618,
+      "boxPx": [
+       121,
+       136
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-camp-looter/move-1"
+      ]
+     }
+    }
+   },
+   "phoneSideways": {
+    "stand": {
+     "old": {
+      "linePx": 580,
+      "contourPx": 369,
+      "share": 0.800500338066261,
+      "own": 0.007596595643655384,
+      "ownLightest": 0.00933236372778974,
+      "judgeLo": 0.007076094499319963,
+      "judgeLoLightest": 0.011007179321197304,
+      "boxPx": [
+       121,
+       137
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-camp-looter/idle-1"
+      ]
+     },
+     "closer": {
+      "linePx": 588,
+      "contourPx": 372,
+      "share": 0.8362078164599174,
+      "own": 0.007731897885306028,
+      "ownLightest": 0.009341401448970778,
+      "judgeLo": 0.005948934518087941,
+      "judgeLoLightest": 0.009640328730265312,
+      "boxPx": [
+       121,
+       137
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-camp-looter/idle-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 597,
+      "contourPx": 383,
+      "share": 0.795163179733088,
+      "own": 0.007574046032379727,
+      "ownLightest": 0.009451681545626842,
+      "judgeLo": 0.007112500732026081,
+      "judgeLoLightest": 0.013405879356802704,
+      "boxPx": [
+       121,
+       136
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-camp-looter/move-1"
+      ]
+     },
+     "closer": {
+      "linePx": 591,
+      "contourPx": 381,
+      "share": 0.8394169624984793,
+      "own": 0.007674284288702535,
+      "ownLightest": 0.009374475201920378,
+      "judgeLo": 0.006156497597418277,
+      "judgeLoLightest": 0.009176451554441618,
+      "boxPx": [
+       121,
+       136
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-camp-looter/move-1"
+      ]
+     }
+    }
+   }
+  },
+  "body-la1-carrion-crow-swarm.regular": {
+   "wide": {
+    "stand": {
+     "old": {
+      "linePx": 324,
+      "contourPx": 245,
+      "share": 0.7753207455821834,
+      "own": 0.007567559646858534,
+      "ownLightest": 0.008940165025138759,
+      "judgeLo": 0.007400328396991839,
+      "judgeLoLightest": 0.013143712148402417,
+      "boxPx": [
+       87,
+       116
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-carrion-crow-swarm/strike-1"
+      ]
+     },
+     "closer": {
+      "linePx": 318,
+      "contourPx": 252,
+      "share": 0.8112549841739631,
+      "own": 0.007651883373727433,
+      "ownLightest": 0.00862584953032717,
+      "judgeLo": 0.006067088048180555,
+      "judgeLoLightest": 0.010200433455810816,
+      "boxPx": [
+       87,
+       116
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-carrion-crow-swarm/strike-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 317,
+      "contourPx": 246,
+      "share": 0.7771922228407661,
+      "own": 0.007582668551402553,
+      "ownLightest": 0.009397096970128457,
+      "judgeLo": 0.007097888521135829,
+      "judgeLoLightest": 0.011987333607124845,
+      "boxPx": [
+       87,
+       116
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-carrion-crow-swarm/strike-1"
+      ]
+     },
+     "closer": {
+      "linePx": 314,
+      "contourPx": 251,
+      "share": 0.8180508721535322,
+      "own": 0.007686108450585829,
+      "ownLightest": 0.009002855308564038,
+      "judgeLo": 0.005916964598399774,
+      "judgeLoLightest": 0.009640328730265312,
+      "boxPx": [
+       87,
+       116
+      ],
+      "pxPerL": 106.66666666666667,
+      "frames": [
+       "body-la1-carrion-crow-swarm/strike-1"
+      ]
+     }
+    }
+   },
+   "ipad": {
+    "stand": {
+     "old": {
+      "linePx": 488,
+      "contourPx": 305,
+      "share": 0.7711989713918355,
+      "own": 0.007576727114716383,
+      "ownLightest": 0.009761725386251304,
+      "judgeLo": 0.006857863242293262,
+      "judgeLoLightest": 0.012713635458235836,
+      "boxPx": [
+       107,
+       143
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-carrion-crow-swarm/strike-1"
+      ]
+     },
+     "closer": {
+      "linePx": 484,
+      "contourPx": 321,
+      "share": 0.7988980716253444,
+      "own": 0.007653279247286103,
+      "ownLightest": 0.008951967845428975,
+      "judgeLo": 0.005934014060759622,
+      "judgeLoLightest": 0.008651378838965875,
+      "boxPx": [
+       107,
+       143
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-carrion-crow-swarm/strike-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 499,
+      "contourPx": 307,
+      "share": 0.7765675141131937,
+      "own": 0.007553648165481509,
+      "ownLightest": 0.009119068400844896,
+      "judgeLo": 0.0065469953765112275,
+      "judgeLoLightest": 0.011966573371830677,
+      "boxPx": [
+       107,
+       143
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-carrion-crow-swarm/strike-1"
+      ]
+     },
+     "closer": {
+      "linePx": 476,
+      "contourPx": 322,
+      "share": 0.8196957214258253,
+      "own": 0.007676348771417186,
+      "ownLightest": 0.009013741328530183,
+      "judgeLo": 0.0052810149670838484,
+      "judgeLoLightest": 0.009056134180751014,
+      "boxPx": [
+       107,
+       143
+      ],
+      "pxPerL": 131.37926125559483,
+      "frames": [
+       "body-la1-carrion-crow-swarm/strike-1"
+      ]
+     }
+    }
+   },
+   "phoneUpright": {
+    "stand": {
+     "old": {
+      "linePx": 483,
+      "contourPx": 298,
+      "share": 0.7718778332589075,
+      "own": 0.007592072173419871,
+      "ownLightest": 0.010262978811511055,
+      "judgeLo": 0.0064980623883728736,
+      "judgeLoLightest": 0.010329823029626936,
+      "boxPx": [
+       104,
+       140
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-carrion-crow-swarm/strike-1"
+      ]
+     },
+     "closer": {
+      "linePx": 465,
+      "contourPx": 317,
+      "share": 0.8220057628786283,
+      "own": 0.00769906533857446,
+      "ownLightest": 0.009110127536630418,
+      "judgeLo": 0.005418754840897672,
+      "judgeLoLightest": 0.008493133309036359,
+      "boxPx": [
+       104,
+       140
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-carrion-crow-swarm/strike-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 470,
+      "contourPx": 301,
+      "share": 0.7761702127659573,
+      "own": 0.007577974063157683,
+      "ownLightest": 0.010373266891438722,
+      "judgeLo": 0.006652703044934793,
+      "judgeLoLightest": 0.010921864068908405,
+      "boxPx": [
+       104,
+       140
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-carrion-crow-swarm/strike-1"
+      ]
+     },
+     "closer": {
+      "linePx": 480,
+      "contourPx": 313,
+      "share": 0.8125108932461874,
+      "own": 0.007666775227514483,
+      "ownLightest": 0.009565112540414311,
+      "judgeLo": 0.004992324635819458,
+      "judgeLoLightest": 0.008493133309036359,
+      "boxPx": [
+       104,
+       140
+      ],
+      "pxPerL": 128.5889229720473,
+      "frames": [
+       "body-la1-carrion-crow-swarm/strike-1"
+      ]
+     }
+    }
+   },
+   "phoneSideways": {
+    "stand": {
+     "old": {
+      "linePx": 483,
+      "contourPx": 298,
+      "share": 0.7718778332589075,
+      "own": 0.007592072173419871,
+      "ownLightest": 0.010262978811511055,
+      "judgeLo": 0.0064980623883728736,
+      "judgeLoLightest": 0.010329823029626936,
+      "boxPx": [
+       104,
+       140
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-carrion-crow-swarm/strike-1"
+      ]
+     },
+     "closer": {
+      "linePx": 465,
+      "contourPx": 317,
+      "share": 0.8220057628786283,
+      "own": 0.00769906533857446,
+      "ownLightest": 0.009110127536630418,
+      "judgeLo": 0.005418754840897672,
+      "judgeLoLightest": 0.008493133309036359,
+      "boxPx": [
+       104,
+       140
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-carrion-crow-swarm/strike-1"
+      ]
+     }
+    },
+    "walk": {
+     "old": {
+      "linePx": 470,
+      "contourPx": 301,
+      "share": 0.7761702127659573,
+      "own": 0.007577974063157683,
+      "ownLightest": 0.010373266891438722,
+      "judgeLo": 0.006652703044934793,
+      "judgeLoLightest": 0.010921864068908405,
+      "boxPx": [
+       104,
+       140
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-carrion-crow-swarm/strike-1"
+      ]
+     },
+     "closer": {
+      "linePx": 480,
+      "contourPx": 313,
+      "share": 0.8125108932461874,
+      "own": 0.007666775227514483,
+      "ownLightest": 0.009565112540414311,
+      "judgeLo": 0.004992324635819458,
+      "judgeLoLightest": 0.008493133309036359,
+      "boxPx": [
+       104,
+       140
+      ],
+      "pxPerL": 128.58892297204727,
+      "frames": [
+       "body-la1-carrion-crow-swarm/strike-1"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "meanOverTheEightAndTheWindows": {
+  "stand": {
+   "old": {
+    "share": 0.7936160134430041,
+    "own": 0.007581774067334894,
+    "ownLightest": 0.011175356209132131,
+    "judgeLo": 0.007425048344298075,
+    "judgeLoLightest": 0.015409669639463969
+   },
+   "closer": {
+    "share": 0.8295835358428765,
+    "own": 0.007723092258900877,
+    "ownLightest": 0.0117466708556016,
+    "judgeLo": 0.00631490996299691,
+    "judgeLoLightest": 0.011039466369224551
+   }
+  },
+  "walk": {
+   "old": {
+    "share": 0.7925186019745107,
+    "own": 0.007619504055435442,
+    "ownLightest": 0.012770961807686776,
+    "judgeLo": 0.007501302180655612,
+    "judgeLoLightest": 0.016687314602129535
+   },
+   "closer": {
+    "share": 0.8317964834389775,
+    "own": 0.007755517640655951,
+    "ownLightest": 0.014218297835900218,
+    "judgeLo": 0.006331849292926897,
+    "judgeLoLightest": 0.011017896162963683
+   }
+  }
+ }
+}

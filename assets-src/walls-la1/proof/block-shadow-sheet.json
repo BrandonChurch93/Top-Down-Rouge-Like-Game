@@ -1,0 +1,185 @@
+{
+ "made": "python3 assets-src/walls-la1/proof_block_shadow.py out/work/floors/block-mark/before out/work/floors/block-mark/after \"main d84a114e (T57, Dec 7, 2:13 PM MT)\"",
+ "the_tree": "467aee7d33e10f1d678d0d466a8f83177e2498dc",
+ "before_is": "this tree with src/world/floors/raised.ts of 8915e72425f6f53b7816bc9fc46268bff1794642",
+ "not_as_committed_when_the_stills_were_made": [
+  "?? assets-src/walls-la1/proof_block_shadow.py",
+  "?? tests/world/floors/dev/block-mark-still.mjs",
+  "M src/world/floors/raised.ts",
+  "M tests/world/floors/dev/block.ts"
+ ],
+ "painters": {
+  "before": {
+   "src/world/floors/raised.ts": "1a2f8aba1e2667625b55a455f531cd90d1de41e7a6b482130eda131e905a3a03",
+   "src/world/floors/look.ts": "f2eba004248da05c2b55c33627c6407dc3baba56b2f27ba9fb3e413cb2a2a424",
+   "src/world/floors/things.ts": "b7ae49a42a36a134fd7be3691a41381efce34b41d9a08abaf54a33f7305cf923"
+  },
+  "after": {
+   "src/world/floors/raised.ts": "8936ecce49b0e7ae0c0142534e13625c14f3c0154919627f0c202d631838326b",
+   "src/world/floors/look.ts": "f2eba004248da05c2b55c33627c6407dc3baba56b2f27ba9fb3e413cb2a2a424",
+   "src/world/floors/things.ts": "b7ae49a42a36a134fd7be3691a41381efce34b41d9a08abaf54a33f7305cf923"
+  }
+ },
+ "main": "main d84a114e (T57, Dec 7, 2:13 PM MT)",
+ "GROW_px": 3,
+ "PLACE_px": 16,
+ "windows": [
+  {
+   "window": "phoneUpright",
+   "tick": 120,
+   "px_a_L": 128.589,
+   "the_blocks_radius_L": 0.5,
+   "the_block_at_px": [
+    699.5,
+    1212.4
+   ],
+   "the_knight_at_px": [
+    589.5,
+    1201.3
+   ],
+   "the_knights_round_and_the_blocks_are_apart_L": 0.0,
+   "px_of_the_marks": 161127,
+   "px_of_the_block_after": 10126,
+   "px_of_the_block_before": 10132,
+   "the_block_drawn_in_px": [
+    626,
+    1161,
+    773,
+    1275
+   ],
+   "px_that_differ_before_to_after": 303,
+   "they_lie_in_px": [
+    626,
+    1197,
+    718,
+    1233
+   ],
+   "the_shadows_box_px": [
+    606.6,
+    1169.7,
+    792.5,
+    1255.0
+   ],
+   "the_shadows_oval_L": [
+    1.15,
+    0.368
+   ],
+   "their_light_before_of_255": 98.4,
+   "their_light_after_of_255": 99.8,
+   "lighter_after": 296,
+   "darker_after": 4,
+   "of_them_left_of_the_blocks_middle": 294,
+   "px_of_the_mark_in_the_shadows_oval_box_left_of_the_blocks_middle": 3493,
+   "px_of_the_mark_right_of_it": 147,
+   "px_of_that_box_right_of_it": 3675,
+   "the_shadow_reaches_past_the_blocks_round_L": 0.075,
+   "enemies_in_the_run": 8,
+   "the_scenes_stand_in_painters_on_the_page": [
+    "level.enemy",
+    "level.enemy.form",
+    "level.enemy.flash",
+    "level.elite.going",
+    "level.weapon.trace"
+   ],
+   "px_of_the_shadows_box_darker_with_the_block_than_without_after": 5569,
+   "before": "out/work/floors/block-mark/before/phoneUpright-block.png",
+   "after": "out/work/floors/block-mark/after/phoneUpright-block.png",
+   "before_sha256": "b1782abfaac7c3b6e22d064a56b2bbeb82abc41f98522e607af18b9213669295",
+   "after_sha256": "cbff02f3ef1cfaecdacdf857b8c00600eb34418c933a0ad0f46a00fce2972659"
+  },
+  {
+   "window": "wide",
+   "tick": 120,
+   "px_a_L": 106.667,
+   "the_blocks_radius_L": 0.5,
+   "the_block_at_px": [
+    1051.3,
+    592.4
+   ],
+   "the_knight_at_px": [
+    960.0,
+    583.2
+   ],
+   "the_knights_round_and_the_blocks_are_apart_L": 0.0,
+   "px_of_the_marks": 164739,
+   "px_of_the_block_after": 6977,
+   "px_of_the_block_before": 6982,
+   "the_block_drawn_in_px": [
+    990,
+    549,
+    1113,
+    645
+   ],
+   "px_that_differ_before_to_after": 196,
+   "they_lie_in_px": [
+    990,
+    580,
+    1066,
+    609
+   ],
+   "the_shadows_box_px": [
+    970.9,
+    553.7,
+    1131.6,
+    631.0
+   ],
+   "the_shadows_oval_L": [
+    1.15,
+    0.368
+   ],
+   "their_light_before_of_255": 98.4,
+   "their_light_after_of_255": 99.9,
+   "lighter_after": 191,
+   "darker_after": 2,
+   "of_them_left_of_the_blocks_middle": 192,
+   "px_of_the_mark_in_the_shadows_oval_box_left_of_the_blocks_middle": 2444,
+   "px_of_the_mark_right_of_it": 82,
+   "px_of_that_box_right_of_it": 2542,
+   "the_shadow_reaches_past_the_blocks_round_L": 0.075,
+   "enemies_in_the_run": 8,
+   "the_scenes_stand_in_painters_on_the_page": [
+    "level.enemy",
+    "level.enemy.form",
+    "level.enemy.flash",
+    "level.elite.going",
+    "level.weapon.trace"
+   ],
+   "px_of_the_shadows_box_darker_with_the_block_than_without_after": 4089,
+   "before": "out/work/floors/block-mark/before/wide-block.png",
+   "after": "out/work/floors/block-mark/after/wide-block.png",
+   "before_sha256": "743a4711070e7db5c9c479d5a0db7e9632e7580d768dc9fa712063a0c041c22c",
+   "after_sha256": "1a47610e76ff297b34b521d709cd70708db7a858108e362b87ffd7724e502734"
+  }
+ ],
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The lying block's shadow under a mark, BEFORE (the painter of 8915e724) beside AFTER (467aee7d), LA1.4, the upright phone and the computer, main d84a114e (T57, Dec 7, 2:13 PM MT) - 2876x2832.jpg",
+   "bytes": 2138819,
+   "quality": 92,
+   "size": [
+    2876,
+    2832
+   ]
+  }
+ ],
+ "the_panels_cuts": [
+  {
+   "window": "phoneUpright",
+   "cut_px": [
+    413,
+    981,
+    876,
+    1328
+   ]
+  },
+  {
+   "window": "wide",
+   "cut_px": [
+    814,
+    401,
+    1198,
+    689
+   ]
+  }
+ ]
+}

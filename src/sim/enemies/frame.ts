@@ -41,7 +41,11 @@ export type GuardPose = 'up' | 'down';
 
 /** What the module lends a hand. Every call is the module's own rule, so that each is kept in one place. */
 /** A Small Child of a body (ENEMIES-behaviours.md l.343): its health class and the id of the parent it broke from. */
-export interface SmallChild { hpClass: string; of: number }
+/**
+ * `tough`: the child is the tougher form, as the body it broke from was (./splitter.ts, childClassOf); the
+ * module writes the word on it at its birth (./reads.ts, markTougher). Absent on a plain brood's child.
+ */
+export interface SmallChild { hpClass: string; of: number; tough?: true }
 
 /**
  * A damage shape of a card that would begin, as Keep a way out reads it (ENEMIES-behaviours.md l.39; the
@@ -252,6 +256,16 @@ export interface Host {
   escape(e: Enemy): void;
 }
 
+/**
+ * A blow to come of a hand's card, for EnemiesModule.toldBlows: the shape the strike will lay from where the
+ * body stands along its locked bearing, and the ticks it hurts from the tick the tell ends. A thing that
+ * travels is said as the whole ground it crosses, as `Laid` says it.
+ */
+export interface Told {
+  shape: HazardShape;
+  ticks: number;
+}
+
 /** A file of cards the module hands some of its bodies to. */
 export interface Hand {
   /** True for a body whose cards this hand holds. */
@@ -263,6 +277,15 @@ export interface Hand {
   think(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays;
   /** A tick the body is frozen or stunned: shift every clock of the hand's own and its other hazards by one. */
   hold(state: State, ctx: Ctx, e: Enemy): void;
+  /**
+   * EnemiesModule.toldBlows (the lead's order of Dec 7, 2026, 7:19 PM MT): asked of a body whose stage is
+   * `tell`. What the strike of the card under way will lay that hurts and that the tell did not lay: a
+   * card that lays no mark for the body (ENEMIES-behaviours.md l.81, "The wind-up is the warning"), a shot
+   * that is laid at its release. Nothing for a card whose hazard stands in state.hazards through its tell:
+   * its reader finds it there. It reads only: it writes nothing and draws from no stream. A hand that has
+   * no such card says nothing.
+   */
+  told?(state: State, ctx: Ctx, e: Enemy): readonly Told[];
   /** The body is killed, removed or withdrawn: spend its hazards and links, keep what is left of each cooldown. */
   leave(state: State, ctx: Ctx, e: Enemy): void;
   /**

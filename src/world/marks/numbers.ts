@@ -1111,9 +1111,12 @@ export const FADE = {
 //     the scene's shape `fade` (src/contracts/world.ts, WorldShape), full at its far end and nothing at the
 //     box. Flat steps are left in two places alone: beside the mark's OWN cut (a hole's or a wall's: a
 //     `fade` through the cutting sink of hole.ts is laid whole, so there the fade is `steps` flat boxes),
-//     and on a mark whose line holds a shape that is no piece of a line (the kite of a closing wedge), which
-//     keeps the laying of before (box-fade.ts). There step k of `steps`, counted from the box, is worn at
-//     k parts of `steps` + 1. Both lines, and a hole's side line, fade alike.
+//     and on a mark whose line holds a shape that is no piece of a line and no join of two sides, which
+//     keeps the laying of before (box-fade.ts); which strokes of shapes.ts lay one is not walked. (The kite of a
+//     closing wedge kept that laying until the lead's word of Dec 7, 2026, 8:09 AM MT, "the fade on a
+//     closing wedge as ONE part": it is a join now and fades as one part, edge-fade.ts, A JOIN.) There
+//     step k of `steps`, counted from the box, is worn at k parts of `steps` + 1. Both lines, and a hole's
+//     side line, fade alike.
 //   WHERE: outside the box alone. Inside it nothing is laid, as ruled. SINCE THE CURE the fade is the last
 //     `inLines` of the line before the place where the line's breadth first meets a box, measured ALONG THE
 //     LINE (edge-ends.ts): a line ends square to itself, and a box that covers no place of a line fades
@@ -1127,6 +1130,18 @@ export const FADE = {
 // To undo: `steps` 0 lays the cut as it was, square at the box; the fading box alone: the block of
 // paint.ts, edgesLess, that calls `fadedLine`.
 export const EDGE_FADE = { inLines: 3, steps: 3, mostBoxes: 4096 } as const;
+
+// HOW THE SCENE MAKES A ROUND (src/scenes/level/shapes.ts, makeDynamicShape; read there, the scene's own and
+// no number of the game): a ring's outline is straight steps of `stepRad` from the way 0 of the shape (8
+// bands of 12 steps); a sector's is so many steps of its OWN span as `stepRad` goes into it, rounded up, no
+// fewer than `leastSteps`, laid in bands of `bandRad` at most, each of as many steps (rounded up). The edges'
+// listing lays a cut ring's part on those corners (edge-fade.ts, A CUT RING'S PART): the ground's line is
+// that outline, and a part with other corners paints single pixels beside it. HELD AS ONE WITH THE SCENE'S
+// by tests/world/marks/edge-fade-ring-pixels.test.ts, which reads the scene's made shapes themselves: if
+// the scene makes a round another way, that test goes red and these numbers follow it. (`stepRad` is the
+// number of SWEEP.sliceRad, which fills a card's angle in slices: another use, the same fineness.)
+// To undo: `roundOf` in edge-fade.ts gives null, and a cut ring's part is laid on the ladder of before.
+export const RING_MADE = { stepRad: Math.PI / 48, bandRad: Math.PI / 2, leastSteps: 2 } as const;
 
 // PICK 19 (game-plan/ENEMIES-behaviours.md l.562, "neutral broken tan bracket", names no colour, and no
 // table of src/data carries a tan; research/round6/tools/mark_paint.py l.69, the palette `neutral` of the

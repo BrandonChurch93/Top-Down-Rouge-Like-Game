@@ -55,7 +55,8 @@ const BYTES = 4;
 /** A room holds a line that is as high as it to a rounding of the layout's half units. */
 const ROUNDING = 1e-6;
 
-const made = build(ROOT) as { register: { parts: Record<string, Row> }; faults: string[]; files: Map<string, Uint8Array> };
+/** The kit as it is cut (`lossless: false`): a picture let go at a land's load ships as the lossless WebP of the PNG read here, the same pixels (pipeline/art/ui_kit.mjs LOSSLESS; tests/world/kit/ui_kit.lossless.test.ts holds it px for px). */
+const made = build(ROOT, { lossless: false }) as { register: { parts: Record<string, Row> }; faults: string[]; files: Map<string, Uint8Array> };
 const parts = made.register.parts;
 const picture = (name: string): Img => decodePng(Buffer.from(made.files.get(parts[name]!.file)!), parts[name]!.file) as Img;
 const rowOf = (img: Img, y: number): string => Buffer.from(img.data.subarray(y * img.width * BYTES, (y + 1) * img.width * BYTES)).toString('latin1');
@@ -255,14 +256,15 @@ describe('the two-line name plate of a boss, the kept plate made taller of its o
     return decodePng(readFileSync(join(ROOT, from)), from) as Img;
   };
 
-  it('builds with no fault; the row is a plate of the kept plate\'s take, its caps and its width as the take has them, taller, a working picture the screen of the boss\'s bar waits for', () => {
+  it('builds with no fault; the row is a plate of the kept plate\'s take, its caps and its width as the take has them, taller, a working picture the screen of the boss\'s bar waits for, let go until a painter lays it', () => {
     expect(made.faults).toEqual([]);
     const row = parts[NAME_ROW]!;
     const of = parts[NAME_OF] as Row & { trimmed?: Trimmed };
     expect(row, NAME_ROW).toBeDefined();
     expect(row.kind).toBe('plate');
     expect(row.status).toBe(STATUS);
-    expect(row.hold).toBe('run');
+    // KIT 107 (the lead's ruling of Dec 7, 2026, 1:33 PM MT, way A): no code of the game draws it yet, so it is let go at a land's load (pipeline/art/ui_kit.mjs NOT_DRAWN_YET; tests/world/kit/ui_kit.let_go.test.ts) until a painter lays it (src/ui/strip-words.ts namePlates lays a name of two lines on the kept plate on a higher box).
+    expect(row.hold).toBe('menus');
     expect(typeof row.bound).toBe('string');
     expect(row.from).toBe(of.from);
     const take = kept();

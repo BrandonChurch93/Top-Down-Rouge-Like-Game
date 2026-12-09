@@ -30,6 +30,8 @@ export function inPart(p: Part, x: number, y: number): boolean {
     case 'disc': case 'discBig': return d <= 1;
     case 'half': return u >= 0 && d <= 1;
     case 'tri': return u >= -0.5 && u <= 0.5 && Math.abs(v) <= 0.5 * (0.5 - u);
+    // The unit lozenge (src/scenes/level/shapes.ts, `diamond`): 0.36 of its length each way at its middle.
+    case 'diamond': return Math.abs(u) / 0.36 + Math.abs(v) / 0.5 <= 1;
     case 'annulus': return d <= 1 && d >= p.p0;
     case 'sector': return d <= 1 && d >= p.p1 && Math.abs(Math.atan2(v, u)) <= p.p0;
     default: throw new Error(`the test reads no shape "${p.shape}"`);
@@ -70,6 +72,7 @@ export function reader(parts: readonly Part[]): (x: number, y: number) => number
         case 'disc': case 'discBig': inside = d2 <= 1; break;
         case 'half': inside = u >= 0 && d2 <= 1; break;
         case 'tri': inside = u >= -0.5 && u <= 0.5 && Math.abs(v) <= 0.5 * (0.5 - u); break;
+        case 'diamond': inside = Math.abs(u) / 0.36 + Math.abs(v) / 0.5 <= 1; break;
         case 'annulus': inside = d2 <= 1 && d2 >= p.p0 * p.p0; break;
         case 'sector': inside = d2 <= 1 && d2 >= p.p1 * p.p1 && Math.abs(Math.atan2(v, u)) <= p.p0; break;
         default: throw new Error(`the test reads no shape "${p.shape}"`);

@@ -4,6 +4,5240 @@ Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/w
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
 
+## LINE FOR kit/REQUESTS.md (the lead copies it; his word of Dec 7, 6:16 PM and 7:07 PM MT; rewritten at MARKS 129)
+
+marks_painter asks of the scene builder: one item of the kind `status` for a living body with the five of Enemy.shown (bleed, burn, chill, rot, shock), its look the words, its place the row's foot handed as the ONE top of the body as it walks and stands (the scene's own restTopOf, as for the health mark) or the top of its health mark where it has one; and the door: the frames `status-mark/<look>` entered with the pack the sheets builder picks, so that the sink's `picture` finds them (the marks' module asks the sink for nothing new).
+
+
+A SECOND LINE, of MARKS 133 (the lead's look of Dec 7, 9:35 PM MT picked the way CORNER and says: he writes this line at his next paper; nothing is built in the rules before the marks ride): marks_painter asks of the rules' builder (src/sim/contract/): a word of how many stacks of Chill a living body carries (a whole number beside Enemy.shown, as the contract's keeper names it; today `shown` names the status and no count: src/sim/contract/types.ts l.692, l.875), so that who lists the row can hand it to `layStatusRow(sink, shown, x, foot, size, alpha, pictured, stacks, way)` as `{ chill: n }` (game-plan/GAME-PLAN-systems.md l.175: "a snowflake with stack pips for Chill"). Until then no pip is drawn outside the dev lay.
+
+A THIRD LINE, of MARKS 137 (the lead's word of Dec 7, 10:06 PM MT: "the row of the game stays a line for the builder of the UI after my look"; NOT to be copied before that look): marks_painter asks of the UI's builder (src/ui/, the boss bar): under the bar at the top, the row of the status marks of the body whose health that bar shows (Enemy.shown of the fight's body; the scene's rule barAtTopShows says which body), each a chip of `hud_status_chip_pt` points (game-plan/BALANCE-feel.md l.162), the row centred under the bar's middle, its top a gap under the bar's lower edge (`STATUS_MARK.gap` of a chip on the dev page: my pick, the plan says "under a boss's bar" and no more: game-plan/GAME-PLAN-systems.md l.182), in the row's one order (`statusRowOrder`). The world's side is built and held by tests/world/marks/status-bar-row.test.ts: `statusRowStands(barAtTop, healthMark)` says 'under-bar' for that body, so the scene lays no row over it; `statusChipSizeL(sink)` and `statusRowFootUnder(bottom, size)` give the size and the foot to `layStatusRow`, if the row is drawn by the world's painter; if the UI draws it itself, it needs the five frames `status-mark/<look>` of the pack (NOT ORDERED YET, the lead's word of 8:26 PM MT). Which of the two draws it is the lead's to rule.
+
+A FOURTH LINE, of MARKS 165 (Dec 8, 2026): RULED AND ANSWERED (the lead, 10:53 AM and 11:17 AM MT, Dec 8): my second choice: NO item of the kind `status` over any body while the Revive prompt is up, every row again at the step it closes; the scene builder's 0d794b8eaff4d3ca1473c1d3e5bf9a020001381b on agent/scene-dead. Nothing is asked by this line any more.
+
+## NEW WORDING OF THE TWO ROWS OF ASSETS.md (the pen is the lead's; his word of Dec 7, 7:07 PM MT)
+
+Of each row the FIRST cell alone changes; every other cell stays as it stands on main d84a114e (l.125, l.126).
+
+l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool's file, untouched; sha256 `3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db`): the status marks' reference ST1, the bare shapes. The drop, the flame, the flake and the spore are CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/bleed.png`, `burn.png`, `chill.png` and `rot.png` (scaled down, never up; no new generated picture): WORKING pictures before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
+
+l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
+
+
+## MARKS 177: A PROBE, NO CODE: THE LONE PIXELS OF MARKS 175 LIE ON THE EDGE'S OWN TWO BORDERS AND NOWHERE ELSE; THE LINE STANDS WHERE IT STOOD TO LESS THAN A TENTH OF A PIXEL (4:24 PM MT, Dec 8, 2026; 7,854 working minutes)
+
+MY OWN ROW, named to the lead in the hand-in of MARKS 176 at 4:21 PM MT ("that open thing, as a probe ... reported with figures; a sha only if it finds a fault"). IT FOUND NO FAULT. THIS SHA IS OF THE REPORT ALONE, said plainly against my own words: the block needs a sha to be kept. ONE sha over 9a708192c674f57cbaf9cf53ac9cc79ae8e205bb (MARKS 176); main not merged; nothing of the game, of the tests or of the tools changed.
+NOT AS NAMED, said plainly: I named "the old and the new box of one tick drawn on the dev page"; I did NOT draw them. I measured the 64 pairs of stills of MARKS 175 that lie in out/ (before: the painter of f41f1925; after: 94e07e6a; four windows, V1 and V5, eight moments; drawn in software). A throwaway script of mine, /tmp/m177/probe.py, in no sha; its output out/work/marks/run/m177-probe.log. Every figure below is STATED, a probe's: no test holds it.
+
+WHAT WAS OPEN (MARKS 175): farther than 0.8 L from the apex 448 pixels differ between before and after, lone ones along the edge's line; why, I had only STATED.
+
+HOW IT WAS MEASURED: in each still the edge's pale pixels beyond 0.8 L from the apex (their exact colour, read from the picture) are fitted with one straight line, before and after apart; each far pixel that differs is then placed by how far its centre lies from the line's middle, and by what it was and what it became (the pale line, its dark surround, or another colour).
+- 54 of 64 stills fitted, 401 of the 448 pixels. NOT MEASURED: 10 stills, 47 pixels: the 8 at 90 hundredths (the edge is fading there and wears no exact colour) and ipad V5 filled-50 and wide V5 filled-06 (too few pale pixels in the open to fit).
+- AT THE PALE LINE'S BORDER: 188 pixels changed between pale and dark (86 pale to dark, 102 dark to pale), their centres 0.0141 to 0.0154 L from the line's middle, a band 0.0012 L broad (by my reading of the painter's widths earlier today the pale line is 0.03 L broad, its border 0.015 L from the middle, and its surround 0.031 L more, 0.046 L: figures NOT read again for this row, set here beside the measure, not under it).
+- THE REST, 213 pixels, changed to or from a colour that is neither (97 dark to another colour, 108 another to dark, 8 between two other colours). Of them 208 lie AT THE SURROUND'S OUTER BORDER, 0.0437 to 0.0466 L from the middle, the median 0.0460, a band 0.0029 L broad;
+- and 5 lie at the pale line's border (0.0148 to 0.0152 L), where a colour is not exact (a body's shade over the line, by my reading: NOT LOOKED AT).
+- NOWHERE ELSE: 188 and 208 and 5 make the 401. And about as many pixels went each way at each border: the line grew neither broader nor thinner.
+- THE FITTED LINE, before against after: turned by 0.0877 px at its end at the most, moved across by 0.0235 px at the most.
+
+WHAT IT SAYS: the line of MARKS 175 stands where the line of MARKS 174 stood, to less than a tenth of a pixel by this fit; the pixels that differ are border pixels whose centres lie so near a border that they fell to its other side. WHY they fell (STATED, my reading, still NOT PROVED): the box is drawn from a new beginning and the drawing rounds its corners to its own fine grid, so a slanted border shifts by a fraction of a pixel; how large that fraction is, the fit cannot say. UNKNOWN on a real phone or a real GPU: these stills are drawn in software. NO FAULT TO CURE by my judgment: nothing a player could see; said so that the lead can overrule.
+
+NOT LOOKED AT: any picture for this row (figures alone). NOT RUN: any test (no file of the game, of the tests or of the tools moved since the LIST of MARKS 176: 235 files, 3787 tests, exit 0); the whole npm test. NOT PLAYED: the stored rides.
+
+NOT DONE (carried): Brandon's word on the iPad's size (32 stands) and on the name's value; the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a); waits on the lead's order of the pack cut); the grey floor and the ring in the Warden's place on the dev page's LA2 (seen at MARKS 176, UNKNOWN, mailed).
+
+Free space at the writing: 3087 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
+## MARKS 176: THE SAME FAULT SOUGHT ON THE CONE WITH THE HOLE: NONE FOUND, NO CURE; A CLAUSE THAT MEASURES IT STAYS. THE RULING ON MARKS 175 IS WRITTEN INTO THE HEADS (4:20 PM MT, Dec 8, 2026; 7,850 working minutes)
+
+THE RULING ON MARKS 175 (the lead, MP7, 4:11 PM MT, Dec 8, on his look at the held sheet whole and at two pairs at true size): "(a) YES: the edge is the whole chord of the painted fan and its inner end lies under the rims pale line at the round corner about the apex. (b) YES: on a cone wider than a quarter turn the line carried back ends at the other sides painted line. TAKEN AS BUILT: 94e07e6ac73d73bd17763cc027f66c7bfaac5d67 rides the round after in the place of f41f1925". The block of MARKS 175 below says "NOT YET RULED": it stands as mailed; this line is the newer.
+
+MY OWN ROW, named to the lead in one line at 4:12 PM MT (his word of 4:11 PM: "YOUR NEXT: the next of your own open rows by your pick; one line with what you take up"). ONE sha over 94e07e6ac73d73bd17763cc027f66c7bfaac5d67 (MARKS 175); main not merged. A MISTAKE OF MINE IN THAT MAIL, said plainly: I stamped it "4:14 PM MT (clock read)" and had NOT read the clock; the clock read after it said 4:12 PM.
+
+WHAT WAS SOUGHT: the fault of MARKS 175, an end of the bright edge's pale line standing free in the open, on the one swept cone MARKS 175 did not touch: the cone with the hole (the Horned Warden's W2 Crooked Axe). There the old clause held the inner end by the painter's own reckoning (the hole less the outset) and only while the edge turns.
+
+FOUND: NONE. NO CURE; NO LINE OF CODE CHANGED.
+- `tests/world/marks/sweep.test.ts`: 4 clauses (the two cones with a hole of the test, both ways): at every tick of a tell of 75, turning AND sliding, both ends of the pale line lie under the middle of a pale line of the painted outline, MEASURED by the distance outside the card (raster.ts, `outside`, which sees the pocket), the inner end at the hole, the far end at the rim; with a guard that the measure sees the pocket (the apex stands in the open). The head says the ruling.
+- `src/world/marks/sweep.ts`: WORDS ALONE: the head's paragraph says RULED with the lead's words in the place of PICK, and names the measure. NO LINE OF CODE MOVED (sweep.ts of 94e07e6a against this tree: the code is ONE AND THE SAME: of the 14 lines the diff moves, 0 do not begin with //, and the last of them is line 44, above the file's first line of code (its first import, line 132); out/work/marks/run/m176-code-same.log).
+
+NOT RED FIRST, said plainly: there is no cure, so there was no red. The 4 clauses were GREEN at their first run (out/work/marks/run/m176-first.log: Tests 179 passed (179); exit 0). THAT THEY BITE was shown by a fault PLANTED for one run (the inner end moved onto the band, off the hole's pale line, in one line of the painter): out/work/marks/run/m176-planted.log: Tests 4 failed | 175 skipped (179); exit 1 ("the inner end lies 0.0000 L outside the card, the pale line 0.3950 L"); the painter put back (the file's sha1 as before: ea437427) before the words were changed.
+
+MEASURED on the final tree, each run ALONE on this machine and niced:
+- the LIST (the same 235 files as in MARKS 171 to 175; out/work/marks/run/m176-list.log): Test Files 235 passed (235); Tests 3787 passed (3787); Duration 215.96s; exit 0.
+- tsc: tsc exit 0. build: exit 0 (out/work/marks/run/m176-build.log; dist thrown away). src/data differs from 038d371f in 0 files.
+
+LOOKED AT by me (stills of dev/sweep-still.mjs, LA2, W2, `--held --lord`, the computer and the upright phone, drawn in software; 18 stills in out/, in no sha): two strips about the apex (3, 10, 50, 90 hundredths, both windows) and one strip about the hole's rim on the computer at twice the size (3, 10, 25, 75, 90 hundredths): at 10, 25, 75 and 90 the edge's inner end meets the hole's pale line and no end stands free; at 3 the join is seen in the strip about the apex alone, at its own size (the line beside the side runs into the round corner at the hole); at 50 the rider's body covers the join in both windows: NOT SEEN there. That last strip goes with the mail as a look of mine: NO PROOF, in no sha, one state alone (nothing set beside another).
+SEEN AND NOT UNDERSTOOD (UNKNOWN, not sought further, not my folders): in these stills of LA2 the floor is one flat grey with dark grass shapes, and where the lord stands there is a purple spiked ring and a yellow bar, no body I can name. If that is not how LA2 and the Warden are meant to look on the dev page, it is a finding for whoever owns them; I say it once here and in the mail.
+NOT LOOKED AT: 1, 6 hundredths; the sideways phone and the iPad (not shot); the strike; the beam (F1: its stripe is a round-ended shape of its own, ruled on its own sheets; not sought here). NOT RUN: the whole npm test. NOT PLAYED: the stored rides.
+
+STILL OPEN OF MARKS 175, mine: why lone pixels differ along the edge far from the apex (STATED, not proved); the rows of 25, 50, 90 hundredths of that sheet not looked at by me at more than a third (the lead looked at the last row of the upright phone V5 at true size).
+
+NOT DONE (carried): Brandon's word on the iPad's size (32 stands) and on the name's value; the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a); waits on the lead's order of the pack cut).
+
+Free space at the writing: 3088 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
+## MARKS 175: THE SWEPT EDGE'S INNER END IS CARRIED BACK TO UNDER THE RIM'S PALE LINE; IT ENDED SQUARE IN THE OPEN INSIDE THE FAN. FOR THE LEAD'S LOOK, A PICK NOT YET RULED (the lead's word of 3:12 PM MT; 3:48 PM MT, Dec 8, 2026; 7,818 working minutes)
+
+THE LEAD'S ORDER (MP5, 3:12 PM MT, Dec 8): "MARKS 175, the sweep edges free square end in Vanes mark, on your pick of 2:08 PM (the inner end carried back to under the rims pale line at the round corner): GO ON as you wrote, a failing test first, ONE sha, ONE held sheet of before beside after proved to differ, for my look. It rides nowhere before that look, and my ruling on the pick itself comes with that look." ONE sha over f41f19255dc5aacca1997fff83f85c6734e8acc8 (MARKS 174); main not merged. IT RIDES NOWHERE BEFORE THE LEAD'S LOOK.
+
+THE FAULT (MEASURED by my look at stills of the painter of MARKS 174, the lord standing): on a swept cone with no hole (Castellan Vane's V1 Gate Sweep and V5 Banner Reversal) the bright edge, a pale line in its dark surround, ended SQUARE IN THE OPEN inside the fan, short of the rim: at the apex while the edge turned, and on the back line of the fan's middle while it slid beside a side. The lord's body does not hide it: on the computer he stands up and to the left of the apex.
+
+THE PICK (mine, mailed 2:08 PM MT; NOT RULED; no line of the plan says where the bright edge ends, and GAME-PLAN-settings.md l.137 has every pale line "inside the two edge lines"): the edge is the WHOLE CHORD of the painted fan along its line. Its inner end is carried back along the line to under the middle of the rim's pale line, as its far end lies:
+- at the ROUND CORNER about the apex (the case the lead's word names);
+- ONE CASE MORE THAN THE LEAD'S WORDS NAME, said here so that he rules on it knowing: on a fan WIDER THAN A QUARTER TURN to one side of the line (V1 is 115 degrees, V5 145), in the first and the last part of the turn and in the slide beside them, the line carried back leaves the fan not at the round corner but beside the OTHER side, and there it ends at that side's painted line, farther from the apex than the round corner (on the sheet: V5 at 3 and at 10 hundredths, V1 at 3). A fan so near a half turn that the line runs past that side's whole reach ends at the round corner of that side's far end (no card of the game is so wide: STATED, from the two cards' angles; held by two clauses on a fan of 176 degrees, the test's own).
+NOT TOUCHED: the line's place, its direction, its far end, the fill, the fade of the last tenth; a cone with a hole (its inner end lay under the hole's own pale line: the Horned Warden's W2); a beam (the Frost Regent's F1: another function).
+
+THE CURE, a line a thing:
+- `src/world/marks/sweep.ts`: a paragraph in the head (THE EDGE'S INNER END, with the pick and how to undo it); a new function `carried(r, under, off, to)`: how far behind the apex a line leaves the painted fan of a cone with no hole; its two calls in `sweepFront`: while the edge turns the inner end is `-carried(r, under, 0, the wider of the two angles to the sides)` (it was 0, the apex), while it slides `-carried(r, under, off, the whole angle)` (it was the back line of the fan's middle, or the round corner, the nearer). To undo: `carried` and its two calls.
+- `tests/world/marks/sweep.test.ts`: a paragraph in the head; a helper `carriedBack` that finds the inner end by halving on the distance outside the card (raster.ts, `outside`) and reads no figure of the painter; the old clause on the line's ends now asks the carried end; a block "a swept cone's edge: its inner end is carried back to under the rim's pale line (MARKS 175)": a guard against a green for nothing; both ends of the pale line on the middle of the rim's pale line at every tick of a tell of 75; the far end, the place and the direction as they were; the surround's box about the same middle and no corner of it outside the painted outline; the inner end behind the apex at every tick of the turn, at the round corner or beside a side and farther off; a fan of 176 degrees, both ways: both ends on the rim's pale line at every tick, the inner end at some ticks at the round corner of the other side's far end; a cone with a hole not touched.
+- `src/world/marks/dev/sweep-end-sheet.py` (NEW, a dev tool, in no build): lays the sheet, proves its pictures differ, refuses two folders that are not one scene, measures the whole stills. It types no figure of the game.
+- `assets-src/marks/proof/Dusk Knight - the swept edge's inner end before beside after, V1 and V5, the computer, the upright phone, HELD - 4794x3396.png` (NEW, 2,063,498 bytes): the sheet.
+
+RED FIRST (out/work/marks/run/m175-red.log, the test against the painter of MARKS 174): Tests 15 failed | 158 passed (173); exit 1.
+AFTER (out/work/marks/run/m175-after.log, the first run after the cure): Tests 173 passed (173); exit 0.
+TWO CLAUSES WRITTEN AFTER THE CURE, said plainly (the fan of 176 degrees: reading my own report I found that no cone of the test reached the third way of `carried`): green at their first run with the cure (out/work/marks/run/m175-after-wide.log: Tests 175 passed (175); exit 0); then shown RED against the painter of MARKS 174 put back for that one run (out/work/marks/run/m175-red-wide.log: Tests 2 failed | 173 skipped (175); exit 1; "the inner end lies 0.3355 L outside the card, the rim's pale line 0.3950 L"), and the cure put back (the file's sha1 the same before and after: ea437427).
+
+MEASURED on the final tree, each run ALONE on this machine and niced (nothing beside it):
+- the LIST (the same 235 files as in MARKS 171 to 174; out/work/marks/run/m175-list.log): Test Files 235 passed (235); Tests 3783 passed (3783); Duration 227.77s; exit 0.
+- tsc: tsc exit 0. build: exit 0 (out/work/marks/run/m175-build.log; dist thrown away). src/data differs from 038d371f in 0 files.
+
+THE SHEET (ONE, held; `Dusk Knight - the swept edge's inner end before beside after, V1 and V5, the computer, the upright phone, HELD - 4794x3396.png`; made by `src/world/marks/dev/sweep-end-sheet.py`; its output out/work/marks/run/m175-sheet.log): LA1, the picture held still, the lord standing; the computer and the upright phone; V1 and V5; a row each for 3, 10, 25, 50 and 90 hundredths of the tell; in each place BEFORE (the painter of MARKS 174, f41f1925) beside AFTER (this sha's painter). Each picture is cut from its still by one box about the fan's apex, 0.8 L each way, and set 3 times as large, each pixel a square. The stills: dev/sweep-still.mjs, `--held --lord`, drawn in software (SwiftShader), not on a phone.
+- PROVED before the sheet was written (differ.py, refuse_equal): 380 pairs of the sheet's 40 pictures differ, every two of one window; each BEFORE differs from the AFTER beside it in 194 to 867 pixels of its box (written under each pair).
+- ONE SCENE (the tool refuses else): the 8 stills of the bare floor of the two trees are one and the same pixel for pixel; the FACTS of 72 stills (the apex, the two sides' ends, the pixels in one L, the rider's place, the window's size) equal.
+- MEASURED, the whole still before against the whole still after, 64 stills with a mark (four windows: the computer, the upright phone, the sideways phone, the iPad; V1 and V5; 1, 3, 6, 10, 25, 50, 75 and 90 hundredths): the fewest pixels that differ in one still 80; the farthest pixel that differs lies 0.380 L outside the card, and the painted outline ends 0.47 L outside it (the painter's outset, read by me in the code, typed in no tool): NOTHING NEW LIES OUTSIDE THE PAINTED OUTLINE. Farther than 0.8 L from the apex 448 pixels differ in all, lone pixels, the largest clump 4 pixels.
+- THOSE LONE PIXELS, said plainly: they lie along the edge's own line out in the fan, on the border between the pale line and its dark surround, where the stair of the slanted line steps one pixel earlier or later. LOOKED AT by me in two stills at large (the computer V1 at 25 hundredths; the upright phone V5 at 10, the clump of 4). WHY (STATED, my reading, NOT PROVED): the line is one box drawn from a new beginning, and the drawing rounds its slanted sides anew. The test holds the line's place, direction and far end as they were. A player would not see a pixel of it: UNKNOWN on a real phone, not shot on one.
+
+WHAT A PLAYER SEES: the bright edge of Vane's two sweeps no longer begins with a square stub in the open beside the lord's feet; it runs from rim to rim of the painted fan, both ends under the rim's pale line. While it turns it springs from the round corner about the apex; in the first and the last part of a wide sweep it springs from the fan's other side a little way off the corner.
+
+LOOKED AT by me: the sheet whole at a third of its size, and its upper part (the rows of 3 and 10 hundredths, both windows, both cards) at two thirds: in every BEFORE the square end stands free in the fan; in every AFTER the line reaches the rim's pale line and no end stands free; the lord's boots stand in the computer's pictures; on the upright phone his feet stand about 1 L above the apex, outside the box, and the rider is in it. The two crops of the lone pixels. One strip of the Ashen Monarch's A6 on a dev lay (below).
+NOT LOOKED AT: the rows of 25, 50 and 90 hundredths at more than a third of their size; the stills of the sideways phone and of the iPad (measured, not looked at); any still at 1, 6 or 75 hundredths; the strike; a film; a real phone or a real GPU.
+THE ASHEN MONARCH'S A6 (Hung Chain): by the head of dev/sweep-still.mjs the game draws its cone today with no sweep's word (STATED, not measured now), so nothing of it changes in the game. On the dev lay that hands it the word (LA6, the computer, shot AFTER only, in no proof) the edge reaches the rim at the round corner under the lord's dark; no BEFORE of it shot.
+NOT RUN: the whole npm test. NOT PLAYED: the stored rides. The stills are in out/ and in no sha.
+
+NOT DONE (carried): the lead's ruling on this pick (with his look); Brandon's word on the iPad's size (32 stands) and on the name's value; the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a); waits on the lead's order of the pack cut).
+
+Free space at the writing: 3096 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
+## MARKS 174: THE IPAD SHEET'S TOOL NAMES ITS SHEET BY THE SIZES IT READ; THE NAME TYPED THEM. A SEARCH OF THE DEV FOLDER (3:08 PM MT, Dec 8, 2026; 7,778 working minutes)
+
+MY OWN ROW, named in the hand-in of MARKS 173 at 3:00 PM MT (the lead's standing word: "if I have given you no next row, name yours in one line and build it"). ONE sha over 4e9a0d2817613b26839e7dc68ce3cc424be218e5 (MARKS 173); main not merged. FOR THE ROUND AFTER, with MARKS 173.
+
+THE SEARCH (a throwaway script of mine, /tmp/m174/search.py, in no sha; its output out/work/marks/run/m174-search.log; every figure of it STATED, a probe's): of each number the marks' code reads by name from src/data (settingNumber or proseNumber in src/world/marks/*.ts, with `hud_status_chip_pt` and `status_icon_L`) whose name ends in a unit (L, pt, px, pct, s, deg), the figure followed by its unit in any line of the 199 tools of src/world/marks/dev (.py, .mjs, .ts). FOUND: 9 names, 48 lines: `boss_arena_band_L` (0.4 L): 7; `facing_blade_near_L` (0.52 L): 5; `front_surround_min_px` (2 px): 1; `reduce_motion_mark_step1_pct` (0 pct): 2; `reduce_motion_mark_step2_pct` (50 pct): 2; `reduce_motion_mark_step3_pct` (90 pct): 2; `spawn_ring_margin_L` (0.75 L): 2; `status_icon_L` (0.4 L): 7; `status_icon_plain_min_px` (24 px): 20.
+WHAT THEY ARE, read by me line for line:
+- QUOTES OF THE PLAN OR OF A RULING, each with its file and line, in the sheets of the chevrons, the gust and its settling, and in comments of lane-lay.ts, pack-places.ts and sweep-lay.ts: the plan's own words set on a sheet beside what was built. NOT CURED, my pick: a quote says what the plan said on the day of the sheet, and those sheets are taken; a quote made from today's data would say another thing than the plan said.
+- THE SAME FIGURE OF ANOTHER THING, most of them inside such quotes: the gust's front "0.4 L deep" (a card's depth, found under the names of the arena's band and of the status mark's own size, which have the same length); a lane "0.52 L wide" and a cone and a stripe of 0.75 L (cards' sizes, found under the names of the facing blade and of the spawn ring); "within 2 px" of the trail's reading (a tool's own measure); the 24 px of the offers for the row under a boss's bar (status-bar-*.py: a size of the OFFERS, the lead's word of Dec 7, 11:04 PM MT, "24 px first", not the plain size over a foe, which is of Dec 8). NOT CURED: no figure of the game by that name.
+- NONE of the live tools of the status marks over a foe (status-frames-sheet.py, status-ipad-sheet.py, status-size-sheet.py, status-ride-sheet.py, status-huddle-sheet.py, their .mjs) types a figure the search knows. THE SEARCH DOES NOT SEE a figure made of two (the chip's points times the window's pixels a point): that is the one fault below, found by reading.
+
+THE FAULT, mine, of MARKS 169: `src/world/marks/dev/status-ipad-sheet.py` typed the two sizes in the NAME of its sheet's file ("status mark on the iPad 32 beside 48 - throwaway union") while its title laid them in from what it read; its head quoted the order's two figures beside the words "types neither". A change of the chip's size or of the iPad's pixels a point would have left a sheet whose name says other sizes than its title. In no build: a tool's file name alone.
+
+THE CURE, a line a thing:
+- `src/world/marks/dev/status-ipad-sheet.py`: the name is laid from the same two sizes as the title ({lesser} beside {greater}); the head's quote of the order says "[the two sizes said below]" in the place of the two figures, and says the name is read too.
+- `tests/world/marks/status-item.test.ts`: a block "MARKS 174" of 3 clauses: the search finds two typed sizes side by side (the first the chip's size in a judged window's pixels, made from the data and the game's window rule, typed nowhere) and passes over sizes laid in from what was read; no tool of the status marks in the dev folder (status-*.py, .mjs, .ts) types two such sizes side by side in any line; the iPad sheet's tool lays its sheet once, with both sizes twice in that line (title and name).
+
+RED FIRST (out/work/marks/run/m174-red.log, the test against the tool of MARKS 173): Tests 2 failed | 33 passed (35); exit 1: two lines of the tool (the head's quote and the name), and the name laid in neither size.
+AFTER (out/work/marks/run/m174-after.log): Tests 35 passed (35); exit 0.
+
+MEASURED on the final tree, the run ALONE on this machine and niced (nothing beside it):
+- the LIST (the same files as in MARKS 171 to 173; out/work/marks/run/m174-list.log): Test Files 235 passed (235); Tests 3757 passed (3757); Duration 219.55s; exit 0.
+- tsc: tsc exit 0. build: exit 0 (out/work/marks/run/m174-build.log; dist thrown away). src/data differs from 038d371f in 0 files. src/world/marks/status-item.ts untouched (blob 0f9827cd2f9d996bbeacd11543d43c3210b03997).
+- THE TOOL WRITES THE SAME SHEET UNDER THE SAME NAME: the tool of MARKS 173 and the tool of this sha, each run on the kept stills of MARKS 169 into a throwaway folder (exit 0 each): one file each, the name `Dusk Knight - status mark on the iPad 32 beside 48 - throwaway union - 1132x2516.png`, the two files byte for byte one (1,285,724 bytes), the facts they wrote byte for byte one. NOT LOOKED AT by me: neither (they are one file, and its pictures are those of the sheet of MARKS 169). They are no proof and are in no sha. The proof of MARKS 169 in assets-src/marks/proof/ is not remade: it was made before MARKS 170 changed a word of the sheet's first line, and stands as mailed.
+
+NOTHING OF THE GAME CHANGED. No sheet made for a look, no picture, no proof. NOT RUN: the whole npm test. NOT PLAYED: the stored rides.
+
+NOT DONE (carried): Brandon's word on the iPad's size (32 stands) and on the name's value; the sweep edge's free square end (my pick mailed 2:08 PM MT: the inner end carried back to under the rim's pale line at the round corner; nothing built before the lead's word); the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a); waits on the lead's order of the pack cut).
+
+Free space at the writing: 4245 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
+## MARKS 173: THE FRAMES' SHEET TOOL READS THE MARK'S OWN SIZE FROM THE DATA; ITS WORDS TYPED IT (1:42 PM MT, Dec 8, 2026; 7,692 working minutes)
+
+MY OWN ROW, named in the hand-in of MARKS 172 (the lead's standing word: "if I have given you no next row, name yours in one line and build it"). ONE sha over ec2545eecca35013b32ea8216a7cc18a69702d6d (MARKS 172); main not merged. FOR THE ROUND AFTER by my pick: ec2545ee is my sha of the round whose cut line is 3:00 PM MT, so that the round list does not move again for a tool's word.
+
+THE FAULT, mine, of MARKS 167: `src/world/marks/dev/status-frames-sheet.py` typed the mark's own size in a sheet's line ("the plan's 0.40 L with its floor"), the last figure of the game typed in that tool's words; the game reads it by its name (src/world/marks/status.ts: proseNumber('status_icon_L')). A change of the plan's size would have left the sheet saying the old one. In no build: a tool's words alone.
+
+THE CURE, a line a thing:
+- `src/world/marks/dev/status-frames-sheet.py`: prose(name) reads a number of the plan's prose from src/data/views.json by its name; the line says it so. As it says now, read from the tool: "the plan's 0.40 L with its floor": the same words as before, from the data.
+- `tests/world/marks/status-item.test.ts`: a block "MARKS 173" of 3 clauses: the search finds the size said in L with a nought more or none and passes over another length (the figure made from the data, typed nowhere); no tool of the status marks in the dev folder (status-*.py, .mjs, .ts) types the mark's own size in L in any line; the frames' tool asks its reader for the name and reads views.json. The other tools of the dev folder are not searched: the gust's sheets say a card's depth of the same length, another thing.
+
+RED FIRST (out/work/marks/run/m173-red.log, the test against the tool of MARKS 172): Tests 2 failed | 30 passed (32); exit 1: the one line of the tool, and the tool asked the data for nothing of that name.
+AFTER (out/work/marks/run/m173-after.log): Tests 32 passed (32); exit 0.
+
+MEASURED on the final tree, the run ALONE on this machine and niced (nothing beside it):
+- the LIST (the same files as in MARKS 171 and 172; out/work/marks/run/m173-list.log): Test Files 235 passed (235); Tests 3754 passed (3754); Duration 209.60s; exit 0.
+- tsc: tsc exit 0. build: exit 0 (out/work/marks/run/m173-build.log; dist thrown away). src/data differs from 038d371f in 0 files. src/world/marks/status-item.ts untouched (blob 0f9827cd2f9d996bbeacd11543d43c3210b03997).
+- THE TOOL STILL RUNS: on the kept stills of MARKS 167 into a throwaway folder: exit 0, 5 sheets written and thrown away. NOT LOOKED AT by me: none of them (the line's words are the same as before, read from the tool above). They are no proof and are in no sha.
+
+NOTHING OF THE GAME CHANGED. No sheet made for a look, no picture, no proof. NOT RUN: the whole npm test. NOT PLAYED: the stored rides.
+
+NOT DONE (carried): Brandon's word on the iPad's size (32 stands) and on the name's value; the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a); waits on the lead's order of the pack cut).
+
+Free space at the writing: 4250 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
+## MARKS 172: THE FRAMES' SHEET TOOL SAYS THE SIZE OVER A PLAIN FOE BY THE RULE THAT STANDS, ITS TWO SIZES READ FROM THE DATA; IT SAID "24 POINTS", THE RULE REFUSED (1:35 PM MT, Dec 8, 2026; 7,685 working minutes)
+
+MY OWN ROW, named in the hand-in of MARKS 171; the lead's word of Dec 8, 2026, 1:30 PM MT: "MARKS 172 (the sheet tools words say the rule of 169 with the size read from the data, a failing test first, ONE sha over 8edbf7f4, no sheet): YES". ONE sha over 8edbf7f4f00d1434213e34588c2063f58321042a (MARKS 171); main not merged.
+
+THE FAULT, mine, of MARKS 167: `src/world/marks/dev/status-frames-sheet.py` wrote in two of its five sheets "THE SIZE: over a plain foe ... 24 points", typed. The lead refused that rule on Dec 8 at 12:35 PM MT (the size is the lesser of the mark's own and the greater of the chip's points and the plain size in PIXELS OF THE SCREEN). The next sheet of the frames (the pack cut again, the lead's row O2100) would have said the refused rule over stills of the standing one. In no build: a tool's words alone. The five sheets of MARKS 167 that were mailed are not made again: they were of that rule and say it truly.
+
+THE CURE, a line a thing:
+- `src/world/marks/dev/status-frames-sheet.py`: setting(name) reads a number of src/data/settings.json by its name; size_words() says the rule that stands with the chip's size (`hud_status_chip_pt`) and the plain size (`status_icon_plain_min_px`) read so; the two lines of the sheets use it. As it says now, read from the tool: "over a plain foe the lesser of the mark's own and the greater of the chip's size (16 points of the screen) and 24 pixels of the screen". Its `main()` runs only when the file is run (so that the words can be read without a sheet).
+- `tests/world/marks/status-item.test.ts`: a block "MARKS 172" of 3 clauses: the search finds the plain size said in points and passes over it said in pixels (the figure made from the data, typed nowhere); no tool of src/world/marks/dev (.py, .mjs, .ts) says the plain size in points in any line; the frames' tool asks its own reader for both names and reads settings.json.
+
+RED FIRST (out/work/marks/run/m172-red.log, the test against the tool of MARKS 171): Tests 2 failed | 27 passed (29); exit 1: two lines of the tool said the size in points, and the tool read neither name.
+A FAULT OF THE TEST'S OWN ON THE WAY (out/work/marks/run/m172-after1.log): Tests 1 failed | 28 passed (29); exit 1: the third clause looked for the name in one kind of quote mark and the tool is written with the other. The clause now takes either mark and asks for the tool's reader by its call; against the tool of MARKS 171 that call stands 0 times (counted in the file of 8edbf7f4), so the clause is red there as before.
+AFTER (out/work/marks/run/m172-after.log): Tests 29 passed (29); exit 0.
+
+MEASURED on the final tree, the run ALONE on this machine and niced (nothing beside it):
+- the LIST (as in MARKS 171, the same files; out/work/marks/run/m172-list.log): Test Files 235 passed (235); Tests 3751 passed (3751); Duration 205.48s; exit 0.
+- tsc: tsc exit 0. build: exit 0 (out/work/marks/run/m172-build.log; dist thrown away). src/data differs from 038d371f in 0 files. src/world/marks/status-item.ts untouched (blob 0f9827cd2f9d996bbeacd11543d43c3210b03997).
+- THE TOOL STILL RUNS: on the stills of MARKS 167 kept in out/, into a throwaway folder: exit 0, 5 sheets written, each of its proofs from the drawn pictures passed; the sheets thrown away. LOOKED AT by me: the left 1,000 px of the head of one of them (the four windows), where the line of the size reads as above; nothing else of them was looked at. They are no proof and are in no sha: the stills are of the rule of MARKS 167 and the words would be of the rule of 169.
+
+NO SHEET MADE FOR A LOOK, no picture, no proof. NOT RUN: the whole npm test. NOT PLAYED: the stored rides.
+
+STILL TYPED IN THAT TOOL'S WORDS, not cured here: "the plan's 0.40 L with its floor" (the mark's own size, said in a sheet's line of MARKS 167; the game reads it by name). Named so that the next sheet of that tool reads it from the data: my next small row if the lead says nothing else.
+
+NOT DONE (carried): Brandon's word on the iPad's size (32 stands) and on the name's value; the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a); waits on the lead's order of the pack cut).
+
+Free space at the writing: 4251 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
+## MARKS 171: THE PLAIN SIZE OF A STATUS MARK IS READ FROM THE DATA BY ITS NAME status_icon_plain_min_px; THE FIGURE IS TYPED IN NO LINE OF CODE OF THE PAINTER NOR OF ITS TESTS (1:28 PM MT, Dec 8, 2026; 7,678 working minutes)
+
+The lead's order of Dec 8, 2026, 1:21 PM MT: "THE DATA SHA STANDS: 038d371f0ba8599bd76abb93d2eb246c026c2a1f ... MARKS 171 BEGINS NOW, by your pick (a) to (d): take 038d371f under your line by a merge, no rebase; the red test first; then the one line that reads the name; ONE sha over 60bcdb76 and that merge." His word of 1:13 PM on my question: "your pick (a) to (d) stands; my words were too wide and yours are right, the other 24s are not this size."
+
+THE MERGE: 62676aaf9fb19ab715799f900a05cbf8adb54b59 (parents 60bcdb76, MARKS 170, and 038d371f, the data builder's; clean, no conflict; the trailer on it). src/data at the head differs from src/data at 038d371f in 0 files: the data is the data builder's, untouched. The name as his sha holds it (src/data/settings.json, read): kind number, raw "24 px", value 24.
+
+WHY THE ORDER'S FIRST WORDS COULD NOT BE BUILT AS WRITTEN ("a test that the figure 24 stands in no line of the marks"; said to the lead before building, his answer above): the figure stands in the marks as other things than this size: `firstTurn: 1 / 24` of status.ts (a share of a turn of Shock's knobs), `WIPE_HALVINGS = 24` of paint.ts, comments of numbers.ts that quote mark_paint.py and a count of frames, the comment of status-item.ts that quotes the rulings, inks and paddings of the sheet tools under dev/. They stay.
+
+WHAT IT HOLDS, a line a thing:
+- `src/world/marks/status-item.ts`: l.80 `return settingNumber('status_icon_plain_min_px');` in the place of the typed figure, and l.24 the import of settingNumber from '../../data/index'. The name is read at each call, never at the module's load. The comment over the function says so. Nothing else of the painter moved (blob 0f9827cd2f9d996bbeacd11543d43c3210b03997).
+- `tests/world/marks/status-item.test.ts`: the ruled plain size is read by the name (it was typed once); one title no longer says the figure; a new block "MARKS 171" of 5 clauses: (0) the search itself finds a figure typed as a number of its own and passes over a longer number, a name and a comment; (a) statusPlainSizePx() is the setting of the name; (b) the painter's code, its comments struck out, reads the name once and types the figure in no line; (c) the code of status-item.test.ts and of status-foe-size.test.ts types it in no line; (d) the name is read in ONE file of src/world/marks outside dev/. The figure searched for is made from the data: the test types it nowhere.
+- `src/world/marks/dev/status-size-probe.patch.txt`: the throwaway hook's patch made again by diff against the painter as it stands (the import moved its lines); the same lines added and taken away; `git apply --check` 0. The hook is in no sha.
+
+RED FIRST (out/work/marks/run/m171-red.log; the test against the merge with the painter of MARKS 170): Tests 2 failed | 24 passed (26); exit 1. The reds: (b) the painter read the name 0 times, and (d) no file of the marks held the name. (a) passed by the figures being equal, which is why (b) and (d) are the clauses that hold the line.
+AFTER (out/work/marks/run/m171-after.log; status-item, status-foe-size and the data builder's tests/data/status-mark-plain-size.test.ts): Tests 36 passed (36); exit 0.
+
+MEASURED on the final tree, the run ALONE on this machine and niced (nothing beside it):
+- the LIST (the folder tests/world/marks and the files that ride the marks, with tests/engine-math.test.ts and tests/no-clock.test.ts, and ONE FILE MORE than in MARKS 170, the data builder's tests/data/status-mark-plain-size.test.ts, since my line now reads his name; out/work/marks/run/m171-list.log): Test Files 235 passed (235); Tests 3748 passed (3748); Duration 219.40s; exit 0.
+- tsc: tsc exit 0. build: exit 0 (out/work/marks/run/m171-build.log; dist thrown away).
+
+WHAT A PLAYER SEES: nothing new. The size over a plain foe is what MARKS 169 drew (the computer the plain pixels, the iPad the chip's size, the phones the mark's own); every clause of MARKS 169 stands unchanged on the name's read. A change of the size is from now a change of the data alone.
+
+STATED, not measured by me: the data builder's figures of his data set. UNKNOWN: a real iPad, a real GPU (no still was made in this row).
+
+NOT RUN: the whole npm test (the lead's rule), the other tests of tests/data. NOT PLAYED: the stored rides. No sheet, no picture, no proof.
+
+NOT DONE (carried): Brandon's word on the iPad's size (32 stands) and on the computer's (the name's value is the working size); the frames and the cure are not on main; the stills of a real main (not ordered); the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's painted pip (ruled way (a), not ordered: it rides with the frames when the lead orders the pack cut again); the words of older sheet tools under dev/ that say the figure in a sheet's line (status-frames-sheet.py: sheets that were made, not the game).
+
+Free space at the writing: 4252 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
+## MARKS 170: THE PIXELS A POINT OF THE JUDGED WINDOWS ARE READ FROM THE GAME'S OWN WINDOW RULE IN THE MARKS' TESTS AND TOOLS, NO LONGER TYPED (1:05 PM MT, Dec 8, 2026; 7,655 working minutes)
+
+MY OWN ROW, named in the hand-in of MARKS 169 ("MY NEXT ROW, unless you say no"; the lead's standing word: "if I have given you no next row, name yours in one line and build it"). The lead's YES came at 1:04 PM MT, Dec 8 (his (6)), while the final tree was being measured: "If the games own rule gives another figure than the typed one for any window, mail me at once and change no clause before my answer". NO FIGURE DIFFERS: for each of the four judged windows the game's rule gives the figure that was typed (wide 1, ipad 2, phoneUpright 3, phoneSideways 3), read from the pack.json the cut tool wrote by the rule, which is byte for byte the committed one. No clause of MARKS 169 was changed: the two tests differ from ef5ac8c0 in the table's making and one import alone. ONE sha over ef5ac8c09fa5c0df585a506663e77bed08210e2a (MARKS 169); main not merged into a handed sha.
+
+THE FAULT: four files of the marks each TYPED how many device pixels a point of a judged window is (the computer 1, the iPad 2, the phones 3) and said it as STATED: `tests/world/marks/status-item.test.ts`, `tests/world/marks/status-pictures.test.ts`, `src/world/marks/dev/status-cut.mjs` (a table each) and `src/world/marks/dev/status-ipad-sheet.py` (the iPad's figure). The clauses that hold the ruling of Dec 8, 12:35 PM MT in pixels (the iPad at the chip's size, the phones at the mark's own) stood on that typed table: had the game's rule given a window another scale, the clauses would have held a size the game does not draw.
+
+WHAT THE GAME DOES (read, not changed): `src/app/game.ts`, fit(): `scene.resize(win.width, win.height, win.deviceScale, fieldNumbersPt(lay))`; the scene keeps it as the pixels of a point and hands the painters `pointL` by it (`src/scenes/level/view.ts`). For a window of config/showcase.json the device scale is that of the reference shape which has the window's pixels: `src/ui/window-rule.ts`, referenceWindow, the `px_per_pt` of `src/data/ui/rules.json`.
+
+THE CURE, a line a thing (code of `tests/world/marks/` and `src/world/marks/dev/` alone; `src/world/marks/status-item.ts` is untouched, blob 153d5eebb54a8a6bbaaa3767d2ad5626af35051b as in MARKS 169):
+- `tests/world/marks/windows.ts` (new, a helper): judgedWindows(): every window of config/showcase.json that has pixels, with its pixels a point by referenceWindow(...).deviceScale; pxAPointOf(name). No table.
+- `tests/world/marks/judged-windows.test.ts` (new, 3 clauses, its limit named): the helper gives each judged window the scale the window rule gives it and the windows are not all of one scale; the app's call of scene.resize names win.deviceScale (the text of src/app/game.ts read); no test and no dev tool of the marks (.ts, .mjs, .py of the two folders) types a table or a figure under the name PX_A_POINT.
+- `tests/world/marks/status-item.test.ts`, `tests/world/marks/status-pictures.test.ts`: the table is made from judgedWindows(); every clause as before.
+- `src/world/marks/dev/status-cut.mjs`: asks referenceWindow of the source for each window; a window that is none of the rule's shapes stops the cut.
+- `src/world/marks/dev/status-ipad-sheet.py`: px_a_point(width, height) reads `src/data/ui/rules.json` (the shape whose `pt` at its `px_per_pt` has the still's pixels); the sheet's first line says "by the game's own window rule" in the place of "STATED".
+
+RED FIRST (out/work/marks/run/m170-red.log, the new test with the helper against the four files as MARKS 169 left them): Tests 1 failed | 2 passed (3); exit 1. The red: the clause "no test and no dev tool of the marks types the pixels a point of a window" named the four files. (A run before it, m170-red0.log, had no helper yet and could not load: no clause ran.)
+AFTER (out/work/marks/run/m170-after.log; judged-windows, status-item, status-pictures): Tests 33 passed (33); exit 0.
+
+MEASURED on the final tree, the run ALONE on this machine and niced (nothing beside it):
+- the LIST (the folder tests/world/marks and the files that ride the marks, with tests/engine-math.test.ts and tests/no-clock.test.ts; out/work/marks/run/m170-list.log): Test Files 234 passed (234); Tests 3739 passed (3739); Duration 206.52s; exit 0.
+- tsc: tsc exit 0. build: exit 0 (out/work/marks/run/m170-build.log; dist thrown away). src/data/MANIFEST.json against main: 0 lines of difference.
+- THE CUT TOOL WRITES THE SAME BYTES: `node src/world/marks/dev/status-cut.mjs --st1 --st2` (the two references, each by the sha256 of its row of ASSETS.md) into a throwaway folder: 6 of 6 files byte for byte those of `assets-src/marks/status/` (the five pictures and pack.json, which holds the pixels a point of each window).
+- THE SHEET TOOL READS THE SAME SIZES: `python3 -B src/world/marks/dev/status-ipad-sheet.py` on the stills of MARKS 169 into a throwaway folder (exit 0): its facts differ from those of MARKS 169 in ['bytes'] alone (the first line's words); the pixels a point 2, the sizes asked 32 px and 48 px, as before. THE SHEET OF MARKS 169 IS NOT MADE AGAIN: the committed proof is the file that was mailed, and its first line still says STATED of the pixels a point; the figure is the same.
+
+WHAT THIS CHANGES IN THE CLAIMS: the pixels a point of the four judged windows in the marks' tests are now the game's rule read, and a test holds them to it: MEASURED where STATED stood. STILL STATED: that the python tool's reading of rules.json is the rule's (no test runs the python; the one run above gave the test's figure). STILL UNKNOWN: a real iPad and a real GPU (every still is SwiftShader's); a window that is not one of the reference shapes (the page's own window on a real device) takes its scale from the device, which no test of mine reads.
+
+NOT RUN: the whole npm test (the lead's rule: no owner runs it before handing in). NOT PLAYED: the stored rides. No sheet made for a look, no picture generated, nothing outside the two folders and this report.
+
+NOT DONE (carried): the data name of the 24 (addendum 050 is the lead's; he names the data builder's sha; then the one line, `return 24;` of statusPlainSizePx in src/world/marks/status-item.ts, becomes the name's read); Brandon's word on the iPad's size (32 stands) and the computer's (24 working); the frames and the cure are not on main; the stills of a real main; the row under a boss's bar (the app builder's); the pile and the one row for a pack (not built, no cure ordered); Chill's pip (a fault taken, not ordered; my pick the one small painted frame).
+
+Free space at the writing: 4252 MB.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
+## MARKS 169: OVER A PLAIN FOE THE LESSER OF THE MARK'S OWN AND THE GREATER OF THE CHIP'S POINTS AND 24 PIXELS OF THE SCREEN; ONE SHEET OF THE IPAD, 32 px BESIDE 48 px, FOR BRANDON (12:55 PM MT, Dec 8, 2026; 7,645 working minutes)
+
+The lead's ruling and order of Dec 8, 2026, 12:35 PM MT (MARKS 167 and 168 looked at; my question of POINTS answered NO): "over a plain foe the mark is the LESSER of the marks own size and THE GREATER of (a) the chips size by its name in points and (b) the plain size in PIXELS OF THE SCREEN (the sinks pixelL), 24 ... No pixel handed: the chips size alone. No point handed: the marks own, as now. Elites and giants: the marks own, as now"; "ONE sha over aa1c46f7, a failing test first"; "WITH IT ONE SHEET, nothing more built: the iPad alone". Begun 12:36 PM MT.
+
+RED FIRST (out/work/marks/run/m169-red.log, tests/world/marks/status-item.test.ts against the code of MARKS 168): Tests 6 failed | 15 passed (21); exit 1. The reds: the ONE place in pixels and every judged window by the rule (no such name yet), the iPad (the widest view gave the mark's own, 39.4 px, where the rule gives the chip's 32), both phones at a closer view (51.4 px against the chip's 48), the screen not judged (48 against 32), no pixel handed. The computer's clause was green before the code: 24 points of one pixel are 24 pixels.
+
+WHAT THIS SHA HOLDS:
+- `src/world/marks/status-item.ts`: `statusPlainSizePx()` in the place of statusPlainSizePt: the ONE place, the figure now said in pixels of the screen. `statusItemSizeL(sink, form)` reads the sink's `pointL` and `pixelL`: a form with a health mark, the mark's own; no point handed, the mark's own; else the lesser of the mark's own and the greater of statusChipSizeL (`hud_status_chip_pt`, by name, in points) and statusPlainSizePx() times `pixelL` (no pixel handed: the chip's alone). No word of a device in it.
+- THE ONE LINE THE NAME REPLACES: `src/world/marks/status-item.ts` l.78, `return 24;`, becomes `return settingNumber('<the name of addendum 050>');` (with `settingNumber` named in an import of `../../data/index` at the head: the file imports nothing of the data today). Until the data builder's sha stands it stays a figure, by the lead's word.
+- `tests/world/marks/status-item.test.ts`: the block of MARKS 167 is the block of MARKS 169, 8 clauses: the forms; the ONE place; every judged window at every view (the widest, the start's and each choice of `field_zoom_start_choices`) by the rule; THE COMPUTER 24 px at every view; THE IPAD the chip's 32 px at every view (more than 24, less than 48, less than an elite's); BOTH PHONES the lesser of the mark's own and the chip's at every view, the floor at the widest; A SCREEN NO ONE JUDGES of two pixels a point where the chip gives 32; and in one clause: no pixel handed, the chip's alone; no point handed, the mark's own. The windows' pixels a point are the test's own (STATED: the computer 1, the iPad 2, the phones 3).
+- THE DEV TOOL'S WORD `game`: IT FOLLOWED BY ITSELF IN THE CODE, NOT IN ITS TEST. `dev/status-hand.ts` statusFoeSizeL hands its sink on to statusItemSizeL, and the page's sink is the picture's own, pixel and all: no line of it had to change (its type names `pixelL` now, and so do rowsAlone and statusRowsLaid). Its test of MARKS 168 went red in one clause (out/work/marks/run/m169-green1.log: Tests 1 failed | 26 passed (27)): that clause held `game` apart from `chip` on a screen the test made with no pixel, where by the new rule the two are one size. The clause now makes three screens: one pixel a point (`game` is the 24 pixels, over the chip and under the mark's own), two pixels a point and no pixel (`game` is `chip`). Both files after: Tests 27 passed (27); exit 0 (m169-green.log).
+- `src/world/marks/dev/status-size-probe.patch.txt`: the hook made again BY DIFF against the new status-item.ts (applied to nothing; `git apply --check` passes).
+- `src/world/marks/dev/status-ride-still.mjs`: its mode `--sizes` draws one drawing more, `ships`: the step with no word handed, the painter's own rule. `dev/status-size-sheet.py`: its `main()` runs only when the file is run (so that another sheet can read its helpers). `dev/status-ipad-sheet.py`, `dev/status-ipad-faults.txt`: the sheet below and my words on it.
+
+MEASURED on this tree, niced, alone on the machine (the report's text was written beside it, nothing that runs), the LIST, run again after the last edit of the sheet's script (a first run before it: the same counts, m169-list-first.log: 233 passed (233); 3735 passed (3735)): Test Files 233 passed (233); Tests 3735 passed (3735); 0 failed, 0 skipped; 203.93s; exit 0 (out/work/marks/run/m169-list.log). tsc exit 0 (/tmp/m169/tsc.txt). Build exit 0 (m169-build.log; dist removed). Both were run before that last edit, which is of a python script of dev/ that no TypeScript and no build reads. MANIFEST against main c367cc51: 0 lines differ. THE WHOLE npm test: NOT RUN (the lead's word: no owner runs it before handing in). STORED RIDES: NOT PLAYED. Free space: 4257 MB.
+
+THE ONE SHEET (a proof, 1,285,196 bytes): `assets-src/marks/proof/Dusk Knight - status mark on the iPad 32 beside 48 - throwaway union - 1132x2516.png`. Made by `python3 -B src/world/marks/dev/status-ipad-sheet.py` from `node src/world/marks/dev/status-ride-still.mjs --window ipad --level LA1.1 --starter spiked_flail --seed 1 --at 5756,7463 --sizes 1,1.5 --clip "880,500,500,460;540,560,620,420" --each --bodies` (exit 0; m169-ride.log).
+- LIVE, NOT HELD: a ride of the rules (the flail's ride: the stick never touched, the knight KEPT ALIVE by the rules' own test switch), its two moments; of each the SAME step drawn again and again: no row, every row at each size, each marked body's row alone at each size, as it ships, no body, no row again. The sheet says so.
+- A THROWAWAY UNION, NEVER PUSHED, DELETED: this tree's marks' code (status-item.ts blob 153d5eebb54a8a6bbaaa3767d2ad5626af35051b; the handed sha holds that blob) with the scene's cure 0d794b8eaff4d3ca1473c1d3e5bf9a020001381b and the sheets' frames f6e47e8d74736bd96b0f5b68f87438a9e119a8ff, both merges clean, and the hook in the marks' painter; build exit 0 (m169-build-probe.log). THE HANDED SHA HOLDS NEITHER THE SCENE'S CODE, NOR THE FRAMES, NOR THE HOOK. Drawn in software (SwiftShader); a real GPU is UNKNOWN.
+- THE TWO SIZES are the hook's: the chip's size of the HUD times 1 and times 1.5: 32 px and 48 px on the iPad (16 points by the name; 2 px a point is STATED, and the script holds it against the drawn rows: the highest row drawn alone is as high as the size said, to a pixel, or the script stops). Both are under the mark's own at these two moments (the plan's size at 126.0 and 122.2 px an L), so the greater is what MARKS 167 laid there.
+- PROVED FROM THE DRAWN PICTURES BEFORE THE SHEET IS WRITTEN (the script ends 1 where one fails): the step drawn twice with no row is one picture; each size differs from no row; tick 5756: the two sizes differ in 4,670 px, as it ships against the lesser 0 px, against the greater 4,670 px; tick 7463: the two sizes differ in 18,480 px, as it ships against the lesser 0 px, against the greater 18,480 px. So on the iPad THE GAME AS IT SHIPS ON THIS CODE lays the chip's size, pixel for pixel, at both moments. A tool's figures: STATED until a test holds them; the rule itself is MEASURED by the test above.
+
+| tick | size | plain foes' marks seen | a whole Rot mark drawn alone | highest row drawn alone | marks' px under another body's row | marks that share a px with another row | marks more than half under one | bodies' px under a row |
+|---|---|---|---|---|---|---|---|---|
+| 5756 | 32 px | 5 of 5 | 26x27 px (3 of 5 whole) | 28 px | 0 of 1,892 (0.0%) | 0 | 0 | 897 of 48,616 (1.8%) |
+| 5756 | 48 px | 5 of 5 | 40x42 px (3 of 5 whole) | 42 px | 2 of 4,542 (0.0%) | 1 | 0 | 1,458 of 48,616 (3.0%) |
+| 7463 | 32 px | 15 of 16 | 27x28 px (11 of 14 whole) | 32 px | 317 of 8,839 (3.6%) | 3 | 0 | 4,945 of 70,092 (7.1%) |
+| 7463 | 48 px | 15 of 16 | 40x42 px (12 of 14 whole) | 48 px | 1,727 of 19,511 (8.9%) | 3 | 2 | 10,611 of 70,092 (15.1%) |
+
+LOOKED AT by me in parts of at most 1,000 px: the whole sheet of a first make in three bands scaled to 1,000 px broad (the layout and every line of words), its head and its tail again after the title was shortened and my words were laid on it, the four cuts at the stage's own pixels, and the four enlarged rows at the sheet's own pixels. The enlarged part was then moved so that the row stands whole at the greater size (it was cut at the part's top), and the four enlarged rows of that last make were looked at again. NOT looked at again on the last make: its bands of words and its four cuts (the script lays them from the same drawings and the same words). WHAT A FRESH EYE WOULD FAULT is on the sheet and in `src/world/marks/dev/status-ipad-faults.txt`: at 48 px a plain foe's mark is all but an elite's (one thing reads as another); in the pack a mark stands on the hound of the rank behind at both sizes, and a neighbour's Rot beside Burn and Rot reads as one row of three (the known pile); a plain foe's mark lies on the elite's health mark at both sizes; at 48 px marks chain and two are more than half under another's. My eye: 32 px.
+
+CHILL'S PIP BY CODE BESIDE A PAINTED FLAKE (the lead's 12:35 PM, (5): a fault taken, NOT ORDERED; "one line in your next mail on the two ways and what each costs"). The two ways:
+- A SMALL PAINTED PIP, ONE PICTURE MORE in the pack every land loads: one small frame of the sheets' builder (a line for kit/REQUESTS.md; a picture someone paints or cuts, not I), and of mine a few lines: the painter lays that frame once a stack where the register holds it, the code's pip where it does not, and a test. The count stays code's (any number of stacks, no new picture if the balance moves it); the working way C and the look blue stay one choice in one place. What it does not give: the pip and the flake are still two pictures laid beside each other.
+- THE PIP PAINTED INTO THE FLAKE'S OWN PICTURE IN ITS STATES: as many whole flake frames more as a body can carry stacks short of the freeze, each painted (or composed by a tool from the flake and one pip) with its pips in place; of mine the painter picks the frame by the item's `value` and the code's pips go. Flake and pips are one hand and scale as one. What it costs more: those frames in every land's pack, the way C frozen into the pictures (another way or look is every frame again), and a balance change of the stacks is new pictures.
+MY PICK: the first, the one small frame. At the sizes a plain foe's mark has (24 to 48 px) a pip is a few pixels either way; where it shows, over elites and giants, one painted pip in the flake's hand cures what the eye faults, at a fraction of the frames, and it leaves the count to code.
+
+NOT DONE: the data name of the 24 (addendum 050 is the lead's; he names the data builder's sha; then the one line above); Brandon's word on the iPad's size (32 stands until it) and on the computer's (24 working); the frames and the cure are not on main: the sheet is of a throwaway union; stills of a real main (not ordered now); the row under a boss's bar (the app builder's); the one row for a pack (not built; the pile stands, no cure ordered); Chill's pip (not ordered); the dev page's default stays the mark's own size and the chase's `small` the chip's; a real iPad and a real GPU: UNKNOWN; the whole npm test NOT RUN; stored rides NOT PLAYED.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
+## MARKS 168: THE DEV PAGE'S WORD `chip` IS THE CHIP'S AGAIN, AND THE GAME'S RULE HAS A WORD OF ITS OWN, `game`: a fault of my own hand-in of MARKS 167 in a dev tool, nothing of the game changed (12:30 PM MT, Dec 8, 2026; 7,620 working minutes)
+
+My own next row, named in the mail of MARKS 167 (the lead's standing word: "if I have given you no next row, name yours in one line and build it").
+
+THE FAULT, MINE, FOUND BY READING AND HELD RED FIRST: the dev page laid its word `chip` (the size of a mark over a plain foe, the page's `foeSize`) by the game's own rule, statusItemSizeL, "so that the page and the game cannot part". The ruling of MARKS 167 moved the game's rule from the chip's size to the ruled 24 points, and the word moved with it: from 883c24fb on, the tool of the sheet of MARKS 166 (`dev/status-size-still.mjs`: `chip`, `chip-half-more`, `chip-twice`, the mark's own) laid its first size at the ruled size, the same as its second. THE TWO SHEETS MAILED AT MARKS 166 WERE MADE BEFORE THAT AND ARE RIGHT; the tool could not have made them again. The chase's way `small` (dev/pack.ts) rode the same word. I did not say this in the hand-in of MARKS 167 because I had not seen it; its line "the dev pages still count a plain foe's size in chips" was less than the truth.
+
+WHAT THIS SHA HOLDS (dev alone; no line of the game):
+- `src/world/marks/dev/status-hand.ts`: `statusFoeSizeL(sink, form, word)` (was the unexported sizeOverFoe): no word, the mark's own; `game`, the game's own rule (statusItemSizeL) over every form; `chip`, over a plain foe the chip's size by the chip's own name where that is less than the mark's own; a word of FOE_SIZE_TIMES, the chip's size times the sheet's own; over the forms that bear a health mark always the mark's own; a word the page does not know, the mark's own.
+- `src/world/marks/dev/pack-state.ts`: the page's `foeSize` takes `game` too. Comments in `dev/status-still.mjs`, `dev/status-huddle-sheet.py`, `dev/status-size-still.mjs`.
+- `tests/world/marks/status-foe-size.test.ts`: 6 clauses. A first run of the LIST on this row was red in one clause, tests/world/marks/limits.test.ts ("status-foe-size.test.ts names its limit"): the new file named no time limit; it names READ_LIMIT_MS now and the LIST below is of the tree with it. RED FIRST, MEASURED (out/work/marks/run/m168-red.log): 3 failed | 3 passed (6), exit 1, on the page as it stood (the three reds: `chip` gave the ruled size; the sheet's first two sizes were one; `game` was no word).
+
+MEASURED on this tree, niced, alone on the machine but for the compare of the nine stills below (a few seconds at its start), the LIST: Test Files 233 passed (233); Tests 3732 passed (3732); 0 failed, 0 skipped; 202.97s; exit 0. tsc exit 0. Build exit 0. MANIFEST against main c367cc51: 0 lines differ. The whole npm test: NOT RUN. Stored rides: NOT PLAYED. Free space 4443 MB.
+
+THE SHEET'S STILLS MADE AGAIN ON THIS TREE AND READ BACK FROM THE DRAWN PICTURES (the tool's own page, HELD, the same ten places as at MARKS 166, the computer; my probe: STATED until a test holds it): each still against the still kept from MARKS 166 (out/work/marks/status-size/page, made before the ruling):
+
+| still | size | pixels that differ from the still of MARKS 166 |
+|---|---|---|
+| hounds | 1920x1080 | 0 |
+| marks-chip-half-more | 1920x1080 | 0 |
+| marks-chip-twice | 1920x1080 | 0 |
+| marks-chip | 1920x1080 | 0 |
+| marks-own | 1920x1080 | 0 |
+| pictures-chip-half-more | 1920x1080 | 0 |
+| pictures-chip-twice | 1920x1080 | 0 |
+| pictures-chip | 1920x1080 | 0 |
+| pictures-own | 1920x1080 | 0 |
+
+The nine are the stills of MARKS 166 again, pixel for pixel. Of the new stills the first size against the second (by code): 2,183 pixels differ: they are two sizes again. Drawn in software (SwiftShader); a real GPU is UNKNOWN. No sheet was made and no proof is committed: nothing new is to be seen.
+
+NOT DONE: the page's default (no word) stays the mark's own size, not the game's rule: every held sheet before MARKS 163 was made so, and a sheet that wants the game's size asks `game`; the chase's way `small` stays the chip's size, as its film was made; the data name of the 24; the rest as at MARKS 167.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
+## MARKS 167: 24 POINTS OVER A PLAIN FOE, FROM ONE PLACE; and on a throwaway union with the scene's cure and the sheets' frames: no row under the Revive prompt, the stills again with the painted pictures, one more ride with Chill and its pips, Bleed, Shock and rows of three and four words, and what hides a row at the knight (12:17 PM MT, Dec 8, 2026; 7,607 working minutes)
+
+The lead's orders of Dec 8, 2026: 10:53 AM MT (1), (2), (5), (6); 11:17 AM MT (the two shas, row O2099); 11:41 AM MT (the ruling of 24 px, "the size read from ONE place of yours so that the name replaces it by one line, and say that line in your hand-in", and the open question "which of the two hides the rows of the foes at the knight, his own item or the fire").
+
+WHAT THIS SHA HOLDS OF THE GAME (one change, red first):
+- `src/world/marks/status-item.ts`: `export function statusPlainSizePt(): number { return 24; }`. THE ONE LINE THE DATA NAME REPLACES is that `return 24;`: it becomes `return settingNumber('<the name>');` and, since this file imports nothing of src/data today, the import `import { settingNumber } from '../../data/index';` beside it: one line of the figure, one of the import. `statusItemSizeL` gives, over a plain foe, the lesser of the mark's own size and statusPlainSizePt() points; over the forms that bear a health mark the mark's own, as before. The chip's size of the HUD is no longer read by the painter. No other line of the marks holds the figure; the test holds its own copy as the ruling's figure (`RULED_PLAIN_PT`) so that a changed place is red.
+- `tests/world/marks/status-item.test.ts`: 18 clauses (17 before). RED FIRST, MEASURED (out/work/marks/run/m167-red.log): 3 failed | 15 passed (18), exit 1, with the new clauses on the old code; with the change the file's 18 pass (the LIST of this tree, below).
+- Sha 883c24fb6749b9e7f9791e5cf148c9f08420c54f is that change; c57a5a0415567162659772615ec5730ca41ea388 the tools; this sha adds the sheet's script, my words on the sheets, five proofs and this report.
+
+MY PICK, A QUESTION TO THE LEAD (built on it; to undo, one line in statusItemSizeL): the ruled size is laid in POINTS, as the floor and the chip are. STATED from the rule and the test's clauses: the computer 24 px (was 16); the iPad (two pixels a point) the lesser of the mark's own and 48 px (was 32); the phones (three pixels a point) 72 px is more than the mark's own, so a plain foe's mark there IS the mark's own (the floor, 42 px, at the widest view), as an elite's. The other reading (24 pixels of every screen) would make the mark on the iPad and the phones smaller than the chip it replaced there.
+
+MEASURED on this tree, alone on the machine, niced, the LIST: Test Files 232 passed (232); Tests 3725 passed (3725); 0 failed, 0 skipped; 198.00s; exit 0. tsc exit 0. Build exit 0. MANIFEST against main c367cc51: 0 lines differ. The whole npm test: NOT RUN. Stored rides: NOT PLAYED. Free space 4498 MB.
+
+THE THROWAWAY UNION (never pushed, never committed to this branch, deleted; made three times as the marks' code moved, the last of c57a5a04): the marks' sha merged with the scene's cure 0d794b8eaff4d3ca1473c1d3e5bf9a020001381b and the sheets' frames f6e47e8d74736bd96b0f5b68f87438a9e119a8ff; both merges clean. Built twice: as it is, and with the hook of `src/world/marks/dev/status-size-probe.patch.txt` in the marks' painter (it can leave the rows out, lay them by code, lay one body's row alone, and set lines of the register to nothing and back). THE HANDED SHA HOLDS NEITHER THE SCENE'S CODE, NOR THE FRAMES, NOR THE HOOK. Both builds exit 0 (out/work/marks/run/m167-build-union.log, m167-build-probe.log). Drawn in software (SwiftShader); a real GPU is UNKNOWN.
+On the union, tests of the others' and mine (out/work/marks/run/m167-union-tests.log): Test Files 1 failed | 6 passed (7); Tests 3 failed | 54 passed (57). The reds are 3 clauses of tests/world/sheets/status-marks.test.ts that open pictures my sparse checkout leaves out (ENOENT: assets-src/status-mark/bleed.png, assets-src/fx-status/original/st1_marks_bare.png): NOT a fault of the frames' sha as far as I can tell; its other 5 clauses pass; the scene's five files (no-status-row-under-revive, status-row, status-tick-flash, status, status-form) and my status-item pass.
+
+THE REGISTER IS READ IN THE PLACE OF THE STAND-IN: nothing to build. The painter of MARKS 165 asks the register for the frame of each word (`status-mark/<word>`) and lays the picture where it holds all of a row's; the frames' sha put the five into the pack every land loads; on the union the rows as they ship differ from the rows by code at every step outside the prompt (the figures below). Chill's pip stays code (the working way C, blue).
+
+1. NO ROW UNDER THE REVIVE PROMPT (a report only). A ride of the rules, live: level LA1.1, starter spiked_flail, seed 1, the stick held at the elite once it stands; three steps: the step before the prompt, the first step under it, the step it closes (Rise again pressed). Each step drawn as it ships, without rows, by code, the elite's row alone, and as it ships again (0 px differ from the first).
+- THE COMPUTER (1920x1080): before (tick 5601) 5,164 px differ from the still without rows (5,211 from the rows by code), 16 foes show a status; UNDER THE PROMPT (tick 5602) 0 px differ from the still without rows and 0 from the rows by code, the elite's row alone is not drawn; the step it closes (tick 5603) 5,985 px differ (6,092 by code). The build with the hook against the build without, each of the three steps: 0, 0, 0 px. THE ELITE'S ROW ALONE: before, x 951 to 986, y 382 to 417; at the closing, x 952 to 987, y 382 to 418. His place by the rules moved 0.0 px across and 0.0 px down between the two; the row's foot stands 187.42 px over his place before and 186.42 px at the closing; its middle -0.18 and 0.82 px aside of his place.
+- THE UPRIGHT PHONE (1179x2556): before (tick 5766) 19,794 px differ from the still without rows (20,007 from the rows by code), 18 foes show a status; UNDER THE PROMPT (tick 5767) 0 px differ from the still without rows and 0 from the rows by code, the elite's row alone is not drawn; the step it closes (tick 5768) 23,149 px differ (23,597 by code). The build with the hook against the build without, each of the three steps: 0, 0, 0 px. THE ELITE'S ROW ALONE: before, x 568 to 610, y 931 to 974; at the closing, x 511 to 553, y 930 to 973. His place by the rules moved -56.73 px across and 0.0 px down between the two; the row's foot stands 227.33 px over his place before and 228.33 px at the closing; its middle -0.5 and -0.77 px aside of his place.
+- READ: under the prompt no row is drawn, in both windows; every row is back at the step it closes. The elite's row keeps its foot over his body within 1 px between the step before and the step it closes, in both windows; on the computer the row stands 1 px aside and 1 px lower at the closing though his place by the rules is the same: the cause is UNKNOWN (the painter lays from the item alone; the scene hands the place).
+- What a fresh eye would fault, the computer: Flicker or pop: all rows go at the step the prompt opens and all are back at the step it closes, sixteen at once; that is the ruling, and a player's eye is on the prompt. At the closing the elite's row stands 1 px aside and 1 px lower than the step before; the red of its health mark starts 1 px lower too (a quick read of the still without rows, STATED); the cause is UNKNOWN: the painter lays from the item alone. One thing reads as another: before the prompt the plain hounds' Rot marks (24 px) stand so thick about the elite that they read as a ring of his own. Parts pass through each other: plain foes' marks lie at both ends of the elite's health mark and over his body. NOT LOOKED AT: the stage outside the cuts; the prompt's own panel (the app builder's); any step between; motion (stills only).
+- The upright phone: Flicker or pop: as on the computer, all rows go and come back at once. The elite moved 56.7 px between the two steps (the rise) and his row with him, the foot within 1 px. Parts pass through each other: before the prompt plain foes' Rot marks (the mark's own size on a phone) lie over the elite's row, over his health mark and over the knight: the pile at the phones' size, known, no cure ordered. One thing reads as another: in that pile no mark can be given to its body. NOT LOOKED AT: the stage outside the cuts; the prompt's own panel; any step between; motion.
+
+2. THE STILLS OF MARKS 165 AGAIN, WITH THE PICTURES: the same ride (LA1.1, spiked_flail, seed 1, the knight kept alive by the rules' own test switch, the stick untouched), the four windows, two ticks each; each step drawn as it ships, without rows, by code and as it ships again (0 px differ).
+
+| window | tick | foes that show a status | px that differ from no rows | px between pictures and code |
+|---|---|---|---|---|
+| wide | 5799 | 7 | 1,805 | 1,844 |
+| wide | 7469 | 17 | 4,355 | 4,442 |
+| ipad | 5756 | 6 | 6,021 | 6,170 |
+| ipad | 7463 | 16 | 17,781 | 18,161 |
+| phoneUpright | 5719 | 2 | 2,676 | 2,701 |
+| phoneUpright | 7390 | 16 | 13,922 | 14,154 |
+| phoneSideways | 5793 | 7 | 8,634 | 8,587 |
+| phoneSideways | 7564 | 16 | 18,648 | 19,049 |
+
+- What a fresh eye would fault: Blurry where it should be sharp: not seen; at 24 px on the computer the painted Rot ball keeps its purple crack (tick 5799, enlarged). One thing reads as another: in the pack (the computer tick 7469, the phones' later ticks) a mark stands on the hound of the rank behind and reads as that hound's. Parts pass through each other: on the upright phone at tick 5719 the Fireball's blast lies over the row of regular#344 whole and nothing of the mark is seen (the knight's own fire over a row: ruled no fault, Dec 8 10:53 AM (6)); on the iPad at tick 5756 the rows in the cut lie under the knight's own item (the enlarged row is one away of him). Empty or unfinished area: none seen in the marks. Not the marks': the knight wears a white rim in some stills. NOT LOOKED AT: the stage outside the cuts; this ride shows Rot and Burn alone; no giant, no boss; motion.
+
+3. ONE MORE RIDE: level LA1.1, STARTER THE GREATSWORD (its Bleed), seed 1, kept alive, the stick untouched; at the level up hands the tool pressed the card of the Thunder Bell (Shock), the Frost Horn (Chill) and the Fireball (Burn) where a hand held one, else the first card (the Blight Curse, Rot, came so): the tool's new `--want`. The ticks are those the tool's probe named.
+
+| window | tick | the foes that show a status, inside the stage | px that differ from no rows | px between pictures and code |
+|---|---|---|---|---|
+| wide | 5751 | namedElite#366 bleed rot shock; regular#383 bleed; regular#385 bleed; regular#387 chill; regular#388 chill; regular#393 chill | 3,118 | 3,102 |
+| wide | 6219 | namedElite#366 bleed chill rot shock; regular#425 bleed; regular#428 bleed chill shock; regular#432 bleed chill; regular#438 bleed | 4,406 | 4,484 |
+| phoneUpright | 6405 | namedElite#401 bleed chill rot shock; regular#475 bleed; regular#487 bleed; regular#493 bleed; regular#494 chill | 7,530 | 7,794 |
+| phoneUpright | 7437 | event#607 bleed; event#608 bleed chill rot; event#610 bleed; event#611 bleed chill; event#618 chill shock | 9,621 | 9,634 |
+
+- Chill with one and with two pips, Bleed (the drop in Steel's silver, references/kit/KIT-PARTS.md l.282), Shock, rows of three words (plain foes) and of four (the elite) show. Burn is not on a row at these ticks.
+- What a fresh eye would fault: Parts pass through each other: the computer, tick 6219: a damage number lies over the elite's Rot ball (the numbers are listed over the rows); tick 5751: the knight's lance lies across the Rot ball, and the Bleed drop of the elite's row is not to be found under the hit's blast and its number (his own weapons over a row: ruled no fault). The upright phone, tick 6405: plain foes' Bleed drops (the mark's own size) lie over the elite's Rot ball and over his health mark: the pile at the phones' size. One thing reads as another: the computer, tick 6219: a plain hound's Bleed drop (24 px) stands at the end of the elite's row and reads as a fifth, smaller mark of it. Blurry where it should be sharp: the Shock spark's rim is soft on pale ground (enlarged); the drop, the snowflake and the Rot ball hold a dark rim. Empty or unfinished area: Chill's pip is still code, a flat blue dot with a hard dark rim, beside a painted snowflake: two hands in one mark. Not the marks': the knight is drawn as a whole white shape at tick 6219. NOT LOOKED AT: Burn in this ride (not laid at these ticks); the stage outside the cuts; no giant, no boss; motion.
+
+4. WHAT HIDES THE ROWS AT THE KNIGHT. The way: for each marked body within 2.5 radii of the knight the same step is drawn with that body's row alone and with no row; the pixels that differ are the pixels of the row that are seen. Four times: as it is; the knight's own item not drawn (the register's line of the kind `rider` set to nothing, then set back); his weapons' shapes not drawn (the lines of the kind `shape` of the weapons he holds and of the mutations and the censer); neither. Every line was set back and the last picture is the first (0 px).
+
+| ride and tick | state | lines set to nothing | of each row at the knight, seen |
+|---|---|---|---|
+| the flail's ride, tick 5799 | as it is | 0 | #324 (rot, 0 radii) 1 px; #326 (rot, 1.8 radii) 0 px; #328 (rot, 1.6 radii) 213 px; #337 (rot, 2.2 radii) 168 px |
+| the flail's ride, tick 5799 | the knight not drawn | 1 | #324 (rot, 0 radii) 326 px; #326 (rot, 1.8 radii) 334 px; #328 (rot, 1.6 radii) 334 px; #337 (rot, 2.2 radii) 332 px |
+| the flail's ride, tick 5799 | his weapons' shapes not drawn | 7 | #324 (rot, 0 radii) 1 px; #326 (rot, 1.8 radii) 0 px; #328 (rot, 1.6 radii) 213 px; #337 (rot, 2.2 radii) 168 px |
+| the flail's ride, tick 5799 | neither drawn | 8 | #324 (rot, 0 radii) 326 px; #326 (rot, 1.8 radii) 334 px; #328 (rot, 1.6 radii) 334 px; #337 (rot, 2.2 radii) 332 px |
+| the second ride, tick 6219 | as it is | 0 | #366 (bleed chill rot shock, 0 radii) 3,046 px |
+| the second ride, tick 6219 | the knight not drawn | 1 | #366 (bleed chill rot shock, 0 radii) 3,046 px |
+| the second ride, tick 6219 | his weapons' shapes not drawn | 9 | #366 (bleed chill rot shock, 0 radii) 3,046 px |
+| the second ride, tick 6219 | neither drawn | 10 | #366 (bleed chill rot shock, 0 radii) 3,046 px |
+
+- THE ANSWER: HIS OWN ITEM. The flail's ride, tick 5799: four plain foes' rows stood within 2.5 radii of him; as it is 1, 0, 213 and 168 px of them are seen; with his item not drawn 326, 334, 334 and 332; with his weapons' shapes not drawn 1, 0, 213 and 168, nothing more; with neither 326, 334, 334 and 332. The fire and the flail hid nothing of those rows at that step. The second ride, tick 6219: the one row at him is the elite's, high over its health mark: 3,046 px seen in all four states, nothing hides it. One step of each ride, the marks' own tool: STATED until a test holds it. NOT MEASURED: sparks, bursts, rings, numbers, shots and health marks. The Fireball's blast that lies over a row whole on the upright phone (the four windows, tick 5719) is none of the lines set to nothing here or was not at the knight: which kind the scene lists it under is UNKNOWN to this measure.
+
+THE TOOLS (dev, in no build): `src/world/marks/dev/status-ride-still.mjs` got `--twins` (each step as it ships, without rows, by code, one body's row alone, as it ships again), `--want a,b,c` (the cards pressed at a level up), `--hides` (the four states above), and the place of each marked body in its facts; `dev/status-size-probe.patch.txt` is the hook as a text, applied to nothing; `dev/status-frames-sheet.py` makes the five sheets and stops before it writes where a proof fails; `dev/status-frames-faults.txt` holds my words on them.
+
+THE PROOFS (assets-src/marks/proof/, each under 3 MB, each says it is live and not held, and of a throwaway union):
+- `Dusk Knight - no status row under the Revive prompt, the computer, live, throwaway union - 1732x1302.png` (2,857,757 bytes)
+- `Dusk Knight - no status row under the Revive prompt, the upright phone, live, throwaway union - 1732x1284.png` (2,698,327 bytes)
+- `Dusk Knight - status rows of the painted pictures, Chill Bleed Shock and three words, live, throwaway union - 1242x3118.png` (1,512,025 bytes)
+- `Dusk Knight - status rows of the painted pictures, the four windows, live, throwaway union - 1462x2068.png` (2,426,777 bytes)
+- `Dusk Knight - what hides a status row at the knight, computer, live, throwaway union - 1342x1530.png` (802,579 bytes)
+
+NOT DONE: the frames and the cure are not on main: every still here is of a throwaway union; the data name of the 24 (the lead's paper, the data builder's piece); Brandon's choice of the size; the row under a boss's bar (the app builder's); the pile of marks at the phones' size (known, no cure ordered); the dev pages still count a plain foe's size in chips of the HUD (dev/status-hand.ts FOE_SIZE_TIMES); what a spark, a burst, a ring, a number, a shot or a health mark hides of a row is not measured; no giant and no boss in these rides; stills only, no motion; a real GPU UNKNOWN; the whole npm test NOT RUN; stored rides NOT PLAYED.
+
+NOT MINE, SEEN ON THE WAY (STATED, one still each): the knight is drawn as a whole white shape at tick 6219 of the second ride on the computer and wears a white rim in several stills; whether that is the hit flash or the keep-alive switch is UNKNOWN to me.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT, Dec 3, 2026.
+
+## MARKS 166: THE SIZE OF A STATUS MARK OVER A PLAIN FOE ON THE COMPUTER, a sheet in two files for Brandon's choice, nothing of the game built; MY PICK 24 px; and my fault of MARKS 165 that a gem lies over a row WITHDRAWN: the row lies over the gem (11:35 AM MT, Dec 8, 2026; 7,565 working minutes)
+
+The lead's order of Dec 8, 10:53 AM MT, item (4) ("ONE SHEET, NOTHING BUILT, for a choice that is Brandons ... a plain foes mark at 16, 24 and 32 px ..."), my pick of the forecast (four sizes: the three, fixed on the screen, and the plan's own 0.4 L as the view draws it), which the lead let stand at 11:17 AM MT, and his addition of 11:17 AM MT (name the step and the place where a gem lay over a row, with a cut; the knight's fire the same; by which painter and where in the list).
+
+A LAPSE OF MINE: the forecast mail of about 10:57 AM carried the stamp "10:59 AM, clock read" and I had NOT read the clock for it. Every stamp of this section is from a clock read.
+
+NO CODE OF THE GAME CHANGED. MARKS 165 stays 7d8dbe2691687b879b280d49fe049ea9e79df68c. This sha adds dev tools, two proofs and this report:
+- `src/world/marks/dev/status-ride-still.mjs`: a mode `--sizes ... --clip ... [--each] [--bodies]`: of one tick of a ride the SAME step drawn again and again (no row; every row at each size; each body's row alone; no body; no row again). It needs a build with a hook that is in no sha: the hook is kept as a text, `dev/status-size-probe.patch.txt`, applied to nothing.
+- `src/world/marks/dev/status-size-still.mjs`, and in `dev/status-lay.ts` (layStatusSpots), `dev/status-hand.ts` (the sheet's two steps between), `dev/pack-state.ts` (`spots`, `foeSize`): the dev page lays a plain hound at each place asked, each with one of the five words, HELD.
+- `src/world/marks/dev/status-size-sheet.py`, `status-size-faults.txt`: the sheet, its proofs and my words on it.
+
+MEASURED on this tree, alone on the machine, niced, the LIST: Test Files 232 passed (232); Tests 3724 passed (3724); 0 failed, 0 skipped; 207.35s; exit 0. tsc exit 0. Build exit 0. MANIFEST against main c367cc51: 0 lines differ. The whole npm test: NOT RUN. Stored rides: NOT PLAYED. Free space 5635 MB.
+
+HOW THE STILLS WERE MADE
+- (a) THE RIDE: a THROWAWAY UNION, never pushed, its branch deleted: 7d8dbe2691 with the scene's e74a2ea8 and the throwaway hook. Level LA1.1, starter spiked_flail, seed 1, the stick untouched, kept alive by the rules' test switch; ticks 5799 and 7469; the computer's window; LIVE, NOT HELD. Drawn in software (SwiftShader); a real GPU is UNKNOWN.
+- (b) THE FIVE WORDS: the dev page, HELD, hand-set: five hounds on grass and five on paving of LA1.1, each with one word, by code and from the pictures cut from the references, at the view a ride starts in (106.7 px to one L).
+- PROVED by the script before it wrote a sheet (it ends 1 else; exit 0), from the DRAWN pictures: each step of the ride drawn twice with no row is one picture (0 pixels differ); every size differs from no row and from every other size; the marks grow with the size; on the page every still is HELD, over EVERY one of the ten hounds a mark is drawn in each make and size, code differs from picture, and the five named for the grass stand on grass and the five for the paving on paving (read from the still of the hounds alone).
+
+A FINDING THE ORDER DID NOT ASK: at the view a ride starts in the plan's 0.4 L is 42.7 px, not 32; in the two ticks of the ride it is 40.9 and 39.7 px. In a ride the choice is 16 px against about 40. The sheet says so in its heading.
+
+MEASURED (a figure of my own probe: STATED until a test holds it), each plain foe's mark told from a drawing of its row alone, in the part of the stage drawn for the tick:
+
+| tick | size asked | marks as drawn, px high | plain foes' marks that show a pixel | the marks' pixels | of them where another mark also lies | of them UNDER another mark | pixels the foes' painters drew | of them under a mark |
+|---|---|---|---|---|---|---|---|---|
+| 5799 | 16 px | 13 | 4 of 6 | 337 | 0.0% | 0.0% | 36,472 | 1.1% |
+| 5799 | 24 px | 18 | 5 of 6 | 751 | 0.0% | 0.0% | 36,472 | 1.4% |
+| 5799 | 32 px | 25 | 5 of 6 | 1,428 | 0.0% | 0.0% | 36,472 | 1.8% |
+| 5799 | 40.9 px (the mark own, the plan) | 32 | 5 of 6 | 2,358 | 0.0% | 0.0% | 36,472 | 2.0% |
+| 7469 | 16 px | 14 | 14 of 17 | 1,729 | 0.0% | 0.0% | 53,949 | 2.2% |
+| 7469 | 24 px | 21 | 14 of 17 | 3,865 | 0.0% | 0.0% | 53,949 | 4.6% |
+| 7469 | 32 px | 28 | 16 of 17 | 6,978 | 0.0% | 0.0% | 53,949 | 8.1% |
+| 7469 | 39.7 px (the mark own, the plan) | 34 | 16 of 17 | 10,802 | 0.0% | 0.0% | 53,949 | 12.6% |
+
+NO MARK LAY ON ANOTHER at any size in either tick. Why (my reading): the nearest two plain foes whose marks show stand 52 px (tick 5799) and 47.3 px (tick 7469) apart, more than the mark's breadth at every size, and every row of this ride is ONE word (Rot). By the sum alone, NOT DRAWN: a row of two words reaches the neighbour's place in the pack at 24 px and over, a row of three at 16 px. One mark of tick 7469 is cut by the edge of the part drawn at the mark's own size (it counts with the pixels it shows).
+
+THE FIVE WORDS, the mark as drawn, broad x high in px (the same on grass and on paving, asserted by this script):
+
+| make | size asked | bleed | burn | chill | rot | shock |
+|---|---|---|---|---|---|---|
+| by code | 16 px | 8x15 | 13x16 | 15x15 | 14x14 | 12x13 |
+| by code | 24 px | 12x23 | 20x23 | 22x24 | 20x21 | 18x20 |
+| by code | 32 px | 18x31 | 26x31 | 30x32 | 28x28 | 24x28 |
+| by code | 42.7 px | 22x42 | 36x43 | 40x42 | 38x37 | 34x37 |
+| from the picture | 16 px | 8x13 | 13x16 | 15x15 | 14x14 | 13x14 |
+| from the picture | 24 px | 13x19 | 20x24 | 22x24 | 20x21 | 20x21 |
+| from the picture | 32 px | 18x26 | 26x32 | 29x32 | 26x28 | 26x28 |
+| from the picture | 42.7 px | 23x35 | 34x43 | 39x42 | 36x37 | 34x37 |
+
+BY MY OWN EYE (each cut and tile at its own pixels, in crops; the last two blocks of the second sheet show the tiles with the colour taken away)
+- THE LEAST SIZE AT WHICH EACH IS TOLD BY ITS SHAPE ALONE: BY CODE: Bleed 24 px (at 16 px a sliver, no drop); Burn 24 px (the three tongues); Chill 24 px (the six arms; at 16 px a white lump); Shock 16 px (the four points just read: the only one of the five at that size); Rot is told APART from the other four at 24 px by its broad lumpy outline and told as a thing of its own only at 32 px, where the crack reads. FROM THE PICTURES: Bleed 24 px; Burn 24 px (the curl of the flame); Chill 24 px; Shock 16 px; Rot 24 px as a round ball apart from the rest, its crack at 32 px. The same on the grass and on the paving, and the same with the colour taken away (the last two blocks). So: all five are told apart by shape alone at 24 px and not at 16 px; each is also named by its shape at 32 px.
+- TAKEN FOR ONE ANOTHER: AT 16 px, the colour taken away: Bleed, Burn and Rot are three small dark-rimmed spots and are taken for one another; Chill and Shock are two white specks and are taken for one another, most on the paving. AT 16 px with its colour: Rot for the grass; Bleed for Shock (two slim pale things with a point). AT 24 px: none of the five for another; Rot by code for a leaf of the ground, Rot from the picture for a seed. AT 32 px and at the mark's own size: none.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md, the kinds)
+- The ride: Blurry where it should be sharp: at 16 px the Rot mark by code has lost its inner shape, a green dot with a dark rim. One thing reads as another: at 16 px on the grass the dots read as tufts of the ground, not as marks of the hounds (tick 7469: the marks of the first rank stand on bare grass); at 24 px the dark rim and the lumpy outline lift each mark from the grass and it reads as a thing laid on the pack; at every size a mark stands on the hound of the rank behind and reads as that hound's, and the larger the mark the more of that hound it hides: at 32 px each mark hides a good part of a head or a back, at the mark's own size the pack reads as a field of green lumps with hounds under it. Parts pass through each other: no mark lies on another at any of the four sizes in either tick (rows of one word; the hounds of the pack 47.3 px apart); the knight's own item and the fire where he stands hide the rows of the foes inside his outline (no fault by the ruling of 10:53 AM); NO gem lies over a row: the row lies over the gem (the last block: my fault of MARKS 165 was a misreading and is withdrawn). Empty or unfinished area: the marks are code, a stand-in, beside painted bodies. NOT LOOKED AT: the stage outside the cuts (each cut and each enlarged part was looked at whole, in crops at its own pixels); one status alone came, Rot: no row of two or three words, no Chill with its pip, no Bleed, no Shock in a ride; no motion (stills); the phones and the iPad (the order names the computer alone).
+- The five words: Blurry where it should be sharp: at 16 px each of the five has lost its inner drawing in both makes: the drop is a sliver 8 px broad, the flame a spot with a point, the snowflake a white lump, Rot a dot, the spark a small diamond; the pip of Chill (the blue dot at its foot) is a crumb of a few pixels there. One thing reads as another: at 16 px Rot on the grass reads as a tuft of the grass in both makes (the picture's is a green ball: no better than the code's dot); on the paving the white snowflake and the pale spark are weak against the pale stone, held by their dark rim alone; Rot by code is an outline without a meaning until its crack reads at 32 px: at 24 px a lumpy leaf; the drop is silver in both makes and a fresh eye reads water, not blood, at every size: no fault of the size, and ruled (it stays in Steel's silver: references/kit/KIT-PARTS.md l.282, by the lead's word of 11:17 AM). Empty or unfinished area: by code the marks are flat, a stand-in, beside painted hounds; the pictures are cut from the references by the page and are no frames of the game. NOT LOOKED AT: a row of two or three words; the words Frozen, Smite, Slow and Root (the order names the five); motion; any body but the hound; the phones and the iPad; a real GPU.
+
+MY PICK: 24 px OVER A PLAIN FOE ON THE COMPUTER (the chip's size and half of it again): the least size at which my eye tells all five apart by shape alone, in both makes, on grass and on paving. What it costs in the pack of tick 7469: 4.6% of the foes' pixels lie under a mark, where 16 px takes 2.2%, 32 px 8.1% and the mark's own size 12.6%; no mark lay on another at any size (rows of one word). By the sum alone a row of two words reaches the neighbour's place in that pack at 24 px as at 32 px: NOT DRAWN, to be seen in the ride of the frames (Chill, Bleed, Shock, a row of three). The frames will not cure 16 px: the picture's Rot is a green ball there as the code's is a green dot. 24 px is this sheet's own figure: taken, it needs a name in src/data, and nothing changes on the phones or the iPad. My second: 32 px, if naming each word matters more than seeing the hounds under it.
+
+ASKED AT 11:17 AM: A GEM AND A ROW; THE KNIGHT'S FIRE AND A ROW (a cut of each on the first sheet)
+- MY FAULT OF MARKS 165, "a gem lies over part of the elite's mark" (computer, iPad, phone sideways), WAS A MISREADING AND IS WITHDRAWN. The computer, tick 5799: the elite's mark drawn alone is 862 pixels and a plain foe's whole mark of the same size in the same still is 862: no pixel of it is under the gem, which stands beside it and touches it. The iPad, tick 5756 (the stills of MARKS 165): 105 pixels of a gem's blue in the still without rows lie where the elite's mark is drawn, and 0 of them are still blue with the rows: THE ROW LIES OVER THE GEM, as the scene builder says. By my eye it is the gem itself, at rest with its shadow, no ring of a take. The phone sideways I did not measure again: by eye the gem stands beside the mark there too.
+- THE KNIGHT'S FIRE: the computer, tick 7469: the plain marked foes whose mark shows in part or not at all at the mark's own size stand at the knight (64 px from his place, 20 of 814 pixels; 52 px from his place, 336 of 814 pixels; 12 px from his place, 0 of 814 pixels; 55 px from his place, 10 of 814 pixels). They lie under the knight's own item (rider and horse, listed after the rows) and the fire drawn where he stands; which of the two hides which pixel was NOT READ (no drawing without the knight was made), and no mark was seen under a fire away from the knight in these two ticks. My words of MARKS 165, "the knight's fire and flail hide rows whole", said more than I had read.
+- BY WHICH PAINTER AND WHERE IN THE LIST (STATED: read in the code, not measured): one item of the kind `status` a body, listed by the scene's model (src/scenes/level/model.ts of e74a2ea8: after every health mark, before the rings of a take and the rider), drawn by the marks' painter statusItem (src/world/marks/status-item.ts, registered for the kind through the marks' guard), in the picture's own layer in the list's order; not in the ground looks' layer.
+
+RULED SINCE MARKS 165 (the lead, 10:53 AM and 11:17 AM MT)
+- No status row over any body while the Revive prompt is up (my second choice): the scene builder's 0d794b8eaff4d3ca1473c1d3e5bf9a020001381b on agent/scene-dead. The FOURTH LINE at the head of this report is answered by it.
+- The frames status-mark/<look> are in the sheets builder's f6e47e8d74736bd96b0f5b68f87438a9e119a8ff on agent/world-sheets-marks. The Bleed drop stays in Steel's silver.
+- The gems are listed before every body (the scene builder): agreed by the measure above.
+
+PICKS
+1. Four sizes, not three: 16 px, 24 px, 32 px fixed on the screen and the plan's own as the view draws it (the lead's order names three; my forecast said four with the reason; let stand 11:17 AM).
+2. The sheet in TWO files: one would be over the 3 MB of a proof.
+3. The tiles without colour on the second sheet (the plan's line: told by shape, never by colour alone; game-plan/GAME-PLAN-systems.md l.182 as the lead cites it).
+4. "The hounds' pixels under a mark" is read as: of the pixels every foe's painter drew in the part of the stage (a drawing with the bodies' painters set to nothing against one with them), the share that a row changed.
+
+NOT DONE
+- NEXT, as ordered at 11:17 AM (row O2099): on a throwaway union with 0d794b8e and f6e47e8d: the register read in the place of the stand-in; the three steps under the Revive prompt again, computer and upright phone (a report only); the stills of MARKS 165 again with the pictures; one more ride showing Chill with its pips, Bleed, Shock and a row of three words.
+- No row of two or three words, no Chill, Bleed or Shock in a RIDE yet: the overlap of broader rows is a sum, NOT DRAWN.
+- The computer alone: the phones and the iPad are not on this sheet (the order).
+- A real GPU: UNKNOWN. The whole npm test: NOT RUN. Stored rides: NOT PLAYED. No motion judged (stills). No drawing without the knight.
+- The two sheets were looked at whole, in crops at their own pixels; after the last change of their words the pictures were not looked at again (the script writes the same files byte for byte: cmp).
+
+PROOFS (assets-src/marks/proof/, each under 3 MB)
+- `Dusk Knight - size of a status mark over a plain foe, the five words, computer - 1242x4712.png` (2,842,215 bytes)
+- `Dusk Knight - size of a status mark over a plain foe, the ride, computer, throwaway union - 1742x3336.png` (1,349,289 bytes)
+
+
+## MARKS 165: THE PAINTER OF THE ROW OF STATUS MARKS OVER A FOE, registered: one item of the kind status, 31 looks, the size by the working rule, by code until the frames come; stills of a real ride in the four windows and through the Revive prompt, on a throwaway union with the scene's piece; THE ROW OF A BODY WITH A HEALTH MARK HOPS as the prompt opens and closes (10:43 AM MT, Dec 8, 2026; 7,513 working minutes; takes 0 made, 0 kept)
+
+The lead's order of Dec 8, 8:57 AM MT ("BUILD and register the painter that answers ONE new item of the kind status ... and calls layStatusRow"), the scene builder's item (his mail of 9:21 AM MT; his sha e74a2ea8c59ccdb4c352ed97486edf6ce0dd8f4b on agent/scene-dead) and the lead's rulings of 10:03 AM MT (the one row for a huddle NOT built; the stills on a throwaway union, never pushed; the three steps of the Revive prompt).
+
+WHAT THE SHA HOLDS
+- `src/world/marks/status-item.ts`: the painter `statusItem`, `STATUS_ITEM`, `STATUS_ITEM_LOOKS` (31), `statusItemWords`, `statusItemSizeL`. It lays the row of layStatusRow: the words of the look, the middle over the item's x, the foot the row's gap over the top handed as y (statusRowFootOver), Chill's stacks the item's value, each mark the size of its form.
+- `src/world/marks/status-words.ts`: the five words alone, a leaf (the order of loading: nothing of status.ts, field.ts or the register is asked while index.ts loads).
+- `src/world/marks/index.ts`: the 31 rows are the last rows of MARK_ROWS (`STATUS_ROWS`), each for every form, registered guarded: a throw never stops the picture (held by a test).
+- `src/world/marks/dev/status-hand.ts`: the dev page takes the game's rows out of the register while it hands its own state, and reads its size from statusItemSizeL (the page and the game cannot part).
+- `src/world/marks/dev/status-ride-still.mjs`, `status-ride-sheet.py`, `status-ride-faults.txt`: the stills of a ride of the rules and the sheets made of them (below).
+- Tests: `tests/world/marks/status-item.test.ts` (red first: commit a8fa729ad8; green d164b96b40; the rows inside MARK_ROWS 074471412a), and the counts of `marks.test.ts` and `status-marks.test.ts`.
+- NO HUDDLE ROW (ruled 10:03 AM): each item is laid alone. NO scenes code: the handed sha holds none of e74a2ea8.
+
+THE SIZE (held by name in status-item.test.ts, MEASURED there in every judged window at every view): the phones at their widest view: own 38.58 px, floor 42 px, chip 48 px: 42 px for a plain foe and an elite alike; the iPad: a plain foe 32 px, an elite its own 39.41 to 58.83 px; the computer: a plain foe 16 px, an elite 32 to 47.76 px.
+
+MEASURED on this tree, alone on the machine, niced: the LIST (tests/world/marks, the scene's tests that read the marks, outside-rides, the contract, no-clock, engine-math, mark-floor): Test Files 232 passed (232); Tests 3724 passed (3724); 0 failed, 0 skipped; 212.35s; exit 0. tsc exit 0. Build exit 0. MANIFEST against main c367cc51: 0 lines differ. The whole npm test: NOT RUN (the lead's rule). Stored rides: NOT PLAYED. The scene's own tests on the union: NOT RUN by me. Free space 5939 MB.
+
+WHAT A STORED RIDE DRAWS, AND WHETHER A JUDGED VIEW MOVES
+- ON THIS SHA ALONE: NOTHING NEW. The scene of main lists no item of the looks of a row, so no row is laid. MEASURED: two stills of the ride below drawn from the build of this sha alone (computer, ticks 5799 and 7469) differ in 0 pixels from the same stills of the union with the rows not registered. No judged view moves on this sha alone (STATED for the views I did not draw: no item is listed, so the painter is never called).
+- WITH THE SCENE'S PIECE: a row appears over every living foe that shows one of the five wherever a ride lays a status; a judged view of such a ride WILL move (MEASURED on the union: the stills below differ from the same stills without rows in every one of the fourteen). Which stored rides lay a status I did not walk: NOT PLAYED.
+
+THE STILLS OF A REAL RIDE (the lead's order: "a still of a real ride with marked foes in the four windows"). A THROWAWAY UNION, NEVER PUSHED AND NOW DELETED: this code (074471412a) with the scene's e74a2ea8 merged locally; the sheets say so. Tool: `node src/world/marks/dev/status-ride-still.mjs`. The ride: the built game's own page in its capture mode, level LA1.1, the Ride screen's own start begun anew with the starter spiked_flail (its Rot), seed 1; the stick never touched; a card pressed where a hand asks one; THE KNIGHT KEPT ALIVE BY THE RULES' OWN TEST SWITCH (RunStart.keptAlive), so that a knight no one steers lives to meet an elite. Every status is laid by his weapons, by the rules: nothing of a mark is set by hand. A LIVE RIDE, nothing held (the sheets say so). Drawn in software (SwiftShader); a real GPU is UNKNOWN. THE MARKS ARE CODE, A STAND-IN: the register holds no frame status-mark/<look>. The page's own faults: 0 in every run.
+PROVED by the script that made each sheet (`status-ride-sheet.py`): each still was drawn a second time of the same ride, tick for tick, on the same build with the rows not registered; the two must differ or the script stops; the rows are read back from what differs (crumbs under 8 px dropped), from the DRAWN pictures.
+
+| window | tick | marked foes inside | rows read back | pixels that differ | plain foes' marks as drawn, px high | the elite's |
+|---|---|---|---|---|---|---|
+| computer (1920x1080) | 5799 | 7 | 4 | 1,199 | 9, 13, 14 | namedElite 36 px, foot 186 px over its middle |
+| computer (1920x1080) | 7469 | 17 | 13 | 1,729 | 13, 14 | none in the cut |
+| iPad | 5756 | 6 | 4 | 2,988 | 27, 28 | namedElite 44 px, foot 227 px over its middle |
+| iPad | 7463 | 16 | 11 | 7,570 | 27, 28, 39 | none in the cut |
+| phone upright | 5719 | 2 | 2 | 2,347 | 41 | namedElite 42 px, foot 226 px over its middle |
+| phone upright | 7390 | 16 | 8 | 12,422 | 23, 35, 38, 41, 42 | none in the cut |
+| phone sideways | 5793 | 7 | 7 | 7,341 | 9, 41, 42 | namedElite 43 px, foot 222 px over its middle |
+| phone sideways | 7564 | 16 | 4 | 16,609 | 41, 42 | none in the cut |
+
+A row not read back is hidden (the knight's fire, a gem, a body listed over it) or its marks could not be told from a neighbour's (the pile). The stage's whole stills are 5 to 7.6 MB each, over the 3 MB of a proof, so the sheets hold CUTS at the stage's own pixels (620x520), not the whole stage.
+
+THE HOP, computer (1920x1080) (MEASURED from the drawn pictures; a figure of my own probe, STATED until a test holds it): the foot of the row of the namedElite over its body's middle: 187 px the step before the prompt opens, 169 px the first step under it, 186 px the step it closes; pixels that differ from the stills without rows 2,436, 2,361, 2,831.
+
+THE HOP, phone upright (MEASURED from the drawn pictures; a figure of my own probe, STATED until a test holds it): the foot of the row of the namedElite over its body's middle: 227 px the step before the prompt opens, 182 px the first step under it, 228 px the step it closes; pixels that differ from the stills without rows 16,845, 16,208, 19,536.
+
+THE ANSWER TO THE LEAD'S QUESTION (10:03 AM: "do the rows hop?"): YES, THE ROW OF A BODY WITH A HEALTH MARK HOPS; the rows of the plain foes do not. The picture itself shakes at the lethal blow, so the plain foes' rows (which have no health mark to lose) are the measure: against them the elite's row comes 33 px DOWN as the prompt opens and 33 px UP as it closes on the computer (its mark 35 px across as drawn), and 39 px down and 40 px up on the upright phone (its mark 42 px across): its own height, in one step. The prompt's ride: the same start with THE REVIVE BOUGHT (a purchase of the shop), the test switch OFF (the knight dies by the rules), the stick held away from the foes until an elite stands and then at it (`--steer hunt --revive`); Rise again pressed. The elite's row is told from a third drawing of the same ride in which the rows of the plain foes are not laid, so no neighbour's mark is taken for his. The cause is in the scene (model.ts of e74a2ea8, about l.4251: the top handed is the health mark's top, else the body's own top; while the prompt hides the health marks it is the body's own). MY PICK (the scene's line, not mine; the fourth line at the head of this report): while the prompt hides the health marks the scene hands the row the top the hidden mark would have, so the row stands still; second choice: the rows are hidden with the bars. Until then the hop stands, twice a death.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md, the kinds; my own look at each cut at its own pixels and at each sheet in crops)
+- wide: Blurry where it should be sharp: over a plain foe the marks stand at the chip's size, 16 px on the computer (the working rule): the Rot mark's inner shape is gone, it is a green dot of 14 px of ink. One thing reads as another: on the green grass those dots read as tufts of the ground, not as marks of the hounds (tick 7469, the pack); in a pack a mark stands on the hound of the rank behind and reads as that hound's. Parts pass through each other: a gem lies over part of the elite's mark (tick 5799: the gems are listed over the rows) and the knight's fire and flail hide rows whole. Empty or unfinished area: the marks are code, a stand-in, beside painted bodies. NOT LOOKED AT: the stage outside the two cuts (each cut was looked at whole at its own pixels); this ride showed Rot and Burn alone, so no Chill and no pip, no Bleed, no Shock, no row of three words, no giant, no body that cannot be aimed at; no motion (stills).
+- ipad: Parts pass through each other: a plain foe's mark (32 px, the chip's size) stands on the elite's health mark and reads as part of it (tick 5756), and a gem lies over part of the elite's own mark. One thing reads as another: in the pack (tick 7463) each mark stands on the hound of the rank behind and reads as that hound's; the elite's mark (44 px as drawn) is not much larger than a plain foe's (28 px of ink), so the size hardly says which body is the elite. Empty or unfinished area: the marks are code, a stand-in. NOT LOOKED AT: the stage outside the two cuts; Rot and Burn alone came (no Chill, no pip, no Bleed, no Shock, no row of three words); no giant; no motion.
+- phoneUpright: Parts pass through each other, the known fault of the pile: at the floor, 42 px, the marks of a close pack lie on the hounds and on each other, and whole bodies are hidden under them (tick 7390); the ruling of 10:03 AM orders no cure. One thing reads as another: a plain foe's marks and the elite's are of one size here (42 px), so a row does not say which body is the elite; a mark over a rank stands on the rank behind. At tick 5719 the knight's blast hides the foes under it and the elite stands in his white flash: the row over him still reads. Empty or unfinished area: the marks are code, a stand-in. NOT LOOKED AT: the stage outside the two cuts; Rot alone on most bodies (no Chill, no pip, no Bleed, no Shock); no motion.
+- phoneSideways: Parts pass through each other, the known fault of the pile: at 42 px each mark of the pack lies on the hound of the rank behind and hides its head (tick 7564: four ranks, the marks of the first two cover the second and the third); a gem lies over part of the elite's mark (tick 5793). One thing reads as another: a plain foe's marks and the elite's are of one size (42 px); a mark as large as a brigand floats over him like a thing of its own. Empty or unfinished area: the marks are code, a stand-in. NOT LOOKED AT: the stage outside the two cuts; Rot and Burn alone; no motion.
+- revive-wide: Flicker or pop: the row of the body with a health mark drops by its own height in one step as the prompt opens and jumps back in one step as it closes, while every other row holds; with the shake of the blow in the same step it reads as a jolt of that one mark. One thing reads as another: under the prompt the elite's row lies on the knight, who has fallen in front of him, and reads as the knight's Rot. Parts pass through each other: a plain foe's mark touches the elite's. NOT LOOKED AT: the steps between the first under the prompt and its close (the rules stand still under it); the prompt's own panel beyond the cut; one ride, one elite, one word (Rot).
+- revive-phoneUpright: Flicker or pop: the same hop, 39 px down as the prompt opens and 40 px up as it closes, nearly the mark's whole height (42 px). One thing reads as another: the elite stands on the knight in this ride, so his row and his health mark read as the knight's in all three steps; in the pile of the pack's marks (the known fault) the elite's row is one green mark among many of the same size and cannot be told by eye: it is told here from a drawing of his row alone. NOT LOOKED AT: the steps between; the panel beyond the cut; one ride, one elite, one word (Rot).
+
+PICKS
+1. The forms that keep the plan's size are the forms that bear a health mark: elite, namedElite, giant, boss; every other form, and a form unknown, is a plain foe (`src/world/marks/status-item.ts` l.37 to l.46; the lead's working rule of 8:06 AM names elites and giants; game-plan/GAME-PLAN-systems.md l.182). To undo: a word in or out of the list.
+2. A list drawn for no screen (no point handed) knows no chip: the mark's own size (status-item.ts l.77, l.82 to l.87).
+3. Over a body that cannot be aimed at the row is as faint as its health mark, field.ts UNTARGETABLE_STRENGTH: the two fade as one (status-item.ts l.103, l.114; no line of the plan says it).
+4. A row is of ONE make: from the pictures only where the register holds the frame of every word and the sink lays pictures, else all by code (status-item.ts l.90 to l.97, l.105 to l.107).
+5. The stills' ride: kept alive by the rules' test switch in the four windows (a knight no one steers dies before an elite comes); the revive bought and the stick steered for the prompt; the ticks chosen where an elite stands apart from the knight (at others he stands on the knight and his row reads as the knight's).
+6. The cure of the hop: the scene keeps the hidden health mark's top for the row (above).
+
+NOT DONE
+- The frames status-mark/<look> are not in the register: every mark in the stills is the stand-in by code.
+- The pile of a close pack's marks at 42 px on the phones: a known fault, to Brandon with the strip of MARKS 164; no cure ordered.
+- The hop above: the scene's.
+- The game's row under the bar at the top (the UI's); FOOT is an offer only.
+- This ride showed Rot and Burn alone: no still of the game with Chill and its pips, Bleed, Shock, a row of three words, a giant, a boss, or a body that cannot be aimed at (the tests hold those; the dev page shows them).
+- The Revive stills on the computer and the upright phone alone; no film; no motion judged.
+- A real GPU: UNKNOWN. The whole npm test: NOT RUN. Stored rides: NOT PLAYED. The scene's tests on the union: NOT RUN by me. No browser test of the dev pages' wiring.
+
+PROOFS (assets-src/marks/proof/, each under 3 MB)
+- `Dusk Knight - status row through the Revive prompt, computer, throwaway union - 1376x825.png` (1,227,732 bytes)
+- `Dusk Knight - status row through the Revive prompt, phone upright, throwaway union - 1376x825.png` (1,163,291 bytes)
+- `Dusk Knight - status rows in a ride of the rules, computer, throwaway union - 1284x1044.png` (1,384,453 bytes)
+- `Dusk Knight - status rows in a ride of the rules, iPad, throwaway union - 1284x993.png` (1,331,045 bytes)
+- `Dusk Knight - status rows in a ride of the rules, phone sideways, throwaway union - 1284x908.png` (1,271,369 bytes)
+- `Dusk Knight - status rows in a ride of the rules, phone upright, throwaway union - 1284x959.png` (1,324,195 bytes)
+
+
+## MARKS 164: THE ROWS IN MOTION: twelve hounds after the knight by the game's own rules, the game's clock running (NOT HELD), three casts, as drawn now beside the offer (b) of one row for a huddle; films, strips and measures of every step; the upright phone, and the computer at the chip's size; the dev page alone (9:49 AM MT, Dec 8, 2026; 7,459 working minutes; takes 0 made, 0 kept)
+
+The lead's order of Dec 8, 8:06 AM MT ("(b) IN MOTION. A film and a strip of its stills, the upright phone first ... Twelve hounds that MOVE by the games own rules of pursuit and of keeping apart, the games clock running (not HELD), after a point that moves and turns ... Three casts ... Side by side: as drawn now, and (b). MEASURE and write under it ...") and his addition of 8:15 AM MT (the second round the greatest move, drawn at EVERY step, as a film at true speed and at a quarter, and as a strip). Built over MARKS 163 (8f943a7d2b) with main c367cc51 under it; main was not merged again. MEASURED ON 6c565f64ba1380414b9ee6f2e557c73524ada84b; THE HANDED SHA is the commit of this report over it, said in the mail (a commit cannot name itself).
+
+THE ANSWER IN SHORT (MEASURED, the upright phone, every one of the 720 steps): THE ROW HOPS. As drawn now no row ever joins or parts and none moves farther in a step than its hound (9.0 px). As ONE ROW (b) rows join and part 10 to 17 times a second (120, 134 and 199 times in the 12 s) and a row jumps up to 155 to 228 px in one step (3.7 to 5.4 marks; 17 to 25 times a hound's step). MY PICK: do NOT build the one row as offered.
+
+FOR BRANDON, IN PLAIN FIGURES (MEASURED by code at every step, held by `tests/world/marks/status-chase.test.ts`; a mark 42 px, 96.44 px an L)
+- Cast (i) same: as drawn now a row comes together or parts 0 times in the 12 s; as one row 134 times (71 joinings, 63 partings: 11.2 a second). The greatest move of a row in one step: as drawn now 9.0 px; as one row 228.2 px over the ground (223.8 px on the screen), beside a hound's own greatest move in a step of 9.0 px over the ground (20.1 px on the screen while the window moves): 25 times a hound's step, 5.4 marks. In 117 of the 720 steps a row moves more than a quarter of a mark (10.5 px); as drawn now in 0.
+- Cast (ii) differ: as drawn now a row comes together or parts 0 times in the 12 s; as one row 120 times (62 joinings, 58 partings: 10.0 a second). The greatest move of a row in one step: as drawn now 9.0 px; as one row 155.3 px over the ground (155.3 px on the screen), beside a hound's own greatest move in a step of 9.0 px over the ground (20.1 px on the screen while the window moves): 17 times a hound's step, 3.7 marks. In 104 of the 720 steps a row moves more than a quarter of a mark (10.5 px); as drawn now in 0.
+- Cast (iii) turn: as drawn now a row comes together or parts 0 times in the 12 s; as one row 199 times (102 joinings, 97 partings: 16.6 a second). The greatest move of a row in one step: as drawn now 9.0 px; as one row 202.8 px over the ground (202.8 px on the screen), beside a hound's own greatest move in a step of 9.0 px over the ground (20.1 px on the screen while the window moves): 22 times a hound's step, 4.8 marks. In 154 of the 720 steps a row moves more than a quarter of a mark (10.5 px); as drawn now in 0.
+- Which size governs (MEASURED by the tool, no test holds it: STATED until one does): on the SIDEWAYS PHONE as on the upright one the FLOOR (42 px, 14 pt) at the widest view, and the CHIP'S at the closest under the working rule; on the iPAD the CHIP'S for plain foes at every view (the mark's own for elites and giants); on the computer the CHIP'S. Line by line below.
+
+WHAT IT HOLDS
+- `src/world/marks/dev/status-chase.ts` (new; a DEV LAY, no file of the game reads it): STATUS_CHASE (the pack, the film's 12 seconds, the steering, the three casts, the cure's length and the hop's, both a quarter of a mark); `chaseShown`, `chaseSteer`, `chaseModules`, `layStatusChase`, `chaseRun` (the ride, by the rules' own step); `chaseRows`, `chaseMarkBoxes`; the measures `chaseChanges` (joins, partings), `chaseMoves` (where a body's words go in a step), `chaseRowMoves` (a DRAWN row's move by its bearer, and the rows LOST), `chaseEased` (the least cure), `chaseShares` (under another's mark, over a body's picture box, hidden of the bodies' boxes; BY BOXES, not by paint), `chaseMeasure`.
+- `dev/status-hand.ts` (statusDrawnAt, statusRowsHanded, statusRowsLaid), `dev/pack-state.ts` (asked `chase`), `dev/pack.ts` (packDev.statusChase, chaseStep, chaseWay, chasePictures, chaseMeasured, pngCut; the ways now, joined, eased, small).
+- `dev/status-chase-still.mjs` (pass one measures every step; pass two the stills and FACTS.json; `--measure-only`, `--view closest`, `--pair small`, `--windows`), `dev/status-chase-film.py` (the proofs, the two films a cast and the two strips).
+- `tests/world/marks/status-chase.test.ts`: 15 clauses; the last, WHAT THE FILM SAYS, holds the figures above for each cast from every step.
+- The strips, the proof, `assets-src/marks/proof/` (each under 3 MB):
+  - `Dusk Knight - status rows in motion, cast i (same), computer, stills of the film at the chip's size, strip - 1600x1072.png` (2,471,330 bytes)
+  - `Dusk Knight - status rows in motion, cast i (same), upright phone, stills of the long film, strip - 1600x972.png` (2,381,593 bytes)
+  - `Dusk Knight - status rows in motion, cast i (same), upright phone, the hop second, strip - 1090x1427.png` (2,152,319 bytes)
+  - `Dusk Knight - status rows in motion, cast ii (differ), upright phone, stills of the long film, strip - 1600x972.png` (2,359,974 bytes)
+  - `Dusk Knight - status rows in motion, cast ii (differ), upright phone, the hop second, strip - 1090x1280.png` (1,579,174 bytes)
+  - `Dusk Knight - status rows in motion, cast iii (turn), upright phone, stills of the long film, strip - 1600x972.png` (2,351,893 bytes)
+  - `Dusk Knight - status rows in motion, cast iii (turn), upright phone, the hop second, strip - 1090x1427.png` (1,784,335 bytes)
+- The films, MAILED, NOT COMMITTED (`out/work/marks/chase/films2/`; the lead's word of 8:15 AM, 4):
+  - `Dusk Knight - status rows in motion, cast i (same), computer, as now beside the chip's size, no weapon fires and words by hand, 15 pictures a second - 1942x1138.mp4` (9,183,285 bytes)
+  - `Dusk Knight - status rows in motion, cast i (same), upright phone, as now beside one row, no weapon fires and words by hand, 15 pictures a second - 2262x1598.mp4` (12,100,592 bytes)
+  - `Dusk Knight - status rows in motion, cast i (same), upright phone, the hop second at every step, now and one row and eased, 60 pictures a second three times then a quarter speed (15 a second) - 1900x958.mp4` (9,518,741 bytes)
+  - `Dusk Knight - status rows in motion, cast ii (differ), upright phone, as now beside one row, no weapon fires and words by hand, 15 pictures a second - 2262x1598.mp4` (11,772,513 bytes)
+  - `Dusk Knight - status rows in motion, cast ii (differ), upright phone, the hop second at every step, now and one row and eased, 60 pictures a second three times then a quarter speed (15 a second) - 1900x958.mp4` (6,041,003 bytes)
+  - `Dusk Knight - status rows in motion, cast iii (turn), upright phone, as now beside one row, no weapon fires and words by hand, 15 pictures a second - 2262x1598.mp4` (11,808,356 bytes)
+  - `Dusk Knight - status rows in motion, cast iii (turn), upright phone, the hop second at every step, now and one row and eased, 60 pictures a second three times then a quarter speed (15 a second) - 1900x958.mp4` (6,325,337 bytes)
+
+THE FILM'S WAY, AND ITS STEPS BY NAME (the lead's YES of 8:15 AM MT to my picks)
+- THE GAME'S OWN: the twelve hounds (`enemy_la1_gargoyle_hound`, plain) are put on the field by the rules' own spawn and moved by the rules' own step (pursuit, keeping apart, tell, lunge and rest); the point they follow is the knight, steered by the rules' own steer inputs and followed by the game's own camera; the game's clock runs, one step a tick, 60 a second, 720 steps.
+- THE PAGE'S OWN, said in each film's name and each strip's first lines: NO WEAPON FIRES, THE KNIGHT TAKES NO HARM, THE DIRECTOR BRINGS NOBODY, and THE WORDS ARE PUT ON AND TAKEN OFF BY HAND.
+- The steering: second 0 (step 0): he stands; second 3 (step 180): tilt (0.6, 0.8); second 5 (step 300): tilt (-1, 0); second 6.5 (step 390): he stands; second 8.5 (step 510): tilt (0.8, -0.6); second 10.5 (step 630): tilt (-0.8, 0.6).
+- The casts: (i) same: Burn and Shock on every hound, all 12 s. (ii) differ: hound by hound in turn Burn; Burn and Shock; none (4 of each), all 12 s. (iii) turn: Burn on every hound from step 0; SHOCK LAID on every second hound at second 4 (step 240); BURN ENDS on every hound at second 8 (step 480), so from then six hounds show Shock and six nothing.
+- The long film: the 12 s DRAWN AT EVERY FOURTH STEP (15 pictures a second, true speed), as drawn now beside one row. The hop film: the one second round the greatest move of a joined row, DRAWN AT EVERY STEP (60 pictures a second), three ways side by side (as drawn now, one row, one row eased), three times at true speed and then once at a quarter (15 a second): (i) same steps 630 to 689 (the hop at 660); (ii) differ steps 143 to 202 (the hop at 173); (iii) turn steps 146 to 205 (the hop at 176). Stills made: (i) same 562; (ii) differ 563; (iii) turn 563.
+- The cut of each still holds every body and row reached in the 12 s (1116x1380 px of the 1179x2556 window); the films set two or three such cuts side by side at true size.
+
+RED FIRST. 2d11581255 RED (the names alone): 11 failed. 8795de1ff4 GREEN: 11 passed. 675a36ff51 RED (the page's wiring, the tool, a drawn row's move a stub): 3 failed / 10 passed. 6e991837b5 GREEN: 13 passed. f1f69024f6: a move of the hop's own length is no hop (seen red 1 of 12 on a hair of the reckoning, then 13 passed). 2c3b4a1d58: two clauses more, 15 passed; the clause of the film's figures seen to bite ("same: expected 0 to be greater than 12" with the offer's rows put for the rows drawn now). 5eca1436f3: the page's and the tools' mends (the bodies' boxes are read from a picture with no row: the shares over a hound were wrong before it; a mark that left no trace in a still must lie whole under another body's picture); 15 passed. tsc exit 0 at each. ca42ffeaa4: the film script's pair small and the proofs (no file a test or tsc reads). 6c565f64ba: TWO REDS OF THE LIST, BOTH MINE, MENDED (below).
+
+MEASURED on 6c565f64ba1380414b9ee6f2e557c73524ada84b
+- THE LIST (alone, niced, nothing beside it): 231 files, 3,675 passed / 0 failed / 0 skipped (the log: "Test Files 231 passed (231)", "Tests 3675 passed (3675)"); 215.59 s; exit 0. tsc exit 0. build exit 0. Free space 6805 MB.
+- THE LIST WAS RED AT ITS FIRST RUN, on ca42ffeaa4: 231 files, 3,673 passed / 2 failed / 0 skipped, 215.47 s, both mine and neither seen before because I had run the one file of the chase alone: (1) `tests/no-clock.test.ts`, "finds none of them": `dev/status-chase-still.mjs` read Date.now four times to say how long the steps and the stills took; the timing is gone from the tool, its log and its facts. (2) `tests/sim/cards/outside-rides.test.ts`, "a file of the walk that makes a sim outside the players' way ... is listed": `dev/status-chase.ts` made the rules' fixture and stood in no row of `outside-rides.list.ts` (the cards' builder's file, not mine). MY PICK, built: the fixture is made by `dev/pack-state.ts`, the one file of the dev page that makes its states and that the list names already (sets: bare); `layStatusChase` takes the fixture made; the test makes its own. The row's REASON in the list does not yet name the chase: the line is mailed to the list's keeper, and it is a QUESTION to the lead whether he wants a row of its own for `status-chase.ts` instead (the chase is stepped on by the rules' loop, resumeSim; STATED, a search of tests/sim/cards for that name finds nothing: the walk does not read it).
+- src/data/MANIFEST.json against c367cc51: not moved (0 lines of diff against main c367cc5158). No stored ride moves (a dev page alone, no file of the game changed); stored rides NOT PLAYED; no judged view moves (STATED: nothing a view reads was changed). The whole npm test NOT RUN.
+- The phone's stills, films and strips were made on 5eca1436f3. ca42ffeaa4 changes the film script alone (the pair small, for the computer) and adds the proofs: after that change cast (iii) was run again at every sixteenth step, PROVED, its hop film the film made before byte for byte (sha256 read); the long films were not made again. The computer's stills were made by the tool of 5eca1436f3, its film and strip by the script of ca42ffeaa4. 6c565f64ba mends the two reds (who makes the fixture; the tool's timing): NO STILL WAS SHOT AGAIN on it. The handed sha adds this report alone.
+- The measure was taken again alone (`--measure-only`) on 6c565f64ba and says the films' own figures to the last digit, the phone's and the computer's (this report's writer stops if they differ).
+
+THE MEASURES (MEASURED at every one of the 720 steps; px of the upright phone; a mark 42 px, a quarter of it 10.5 px; a hound's own greatest move in a step 9.04 px over the ground, 20.10 px on the screen while the window moves)
+Columns: joins / partings in the 12 s (a second) | rows in a step, least / most / mean | the greatest move in ONE step of the place where A BODY'S WORDS stand, px over the ground | steps in which that is more than a quarter of a mark | the greatest move of a DRAWN ROW in one step (from where the row of its bearer stood) | steps in which a drawn row moves more than a quarter of a mark | rows LOST (the bearer still shows a word and bears no row the step after: its words are gone from over it at once) | share of the marks' boxes under another row's mark, least / most / mean % | share of the marks' boxes over a hound's picture box % | share of the hounds' picture boxes a mark hides %.
+
+| cast, way | joins / partings | rows | a body's words move | steps over | a drawn row moves | steps over | lost | under a mark | over a hound | hound hidden |
+|---|---|---|---|---|---|---|---|---|---|---|
+| (i) same, as drawn now | 0 / 0 (0.00 / 0.00) | 12 / 12 / 12.00 | 9.04 (step 630) | 0 | 9.04 (step 630) | 0 | 0 | 0.0 / 26.7 / 14.5 | 0.0 / 73.3 / 39.4 | 0.0 / 58.0 / 31.7 |
+| (i) same, one row (b) | 71 / 63 (5.92 / 5.26) | 1 / 12 / 4.09 | 228.20 (step 660) | 120 | 228.20 (step 660) | 117 | 105 | 0.0 / 20.7 / 0.2 | 0.0 / 60.4 / 17.2 | 0.0 / 24.2 / 4.6 |
+| (i) same, one row, eased | 71 / 63 (5.92 / 5.26) | 1 / 12 / 4.09 | 192.90 (step 310) | 60 | 10.50 (step 537) | 0 | 105 | 0.0 / 53.1 / 3.2 | 0.0 / 100.0 / 23.0 | 0.0 / 27.1 / 5.3 |
+| (ii) differ, as drawn now | 0 / 0 (0.00 / 0.00) | 8 / 8 / 8.00 | 9.04 (step 630) | 0 | 9.04 (step 630) | 0 | 0 | 0.0 / 13.4 / 5.4 | 0.0 / 81.0 / 38.6 | 0.0 / 37.1 / 17.8 |
+| (ii) differ, one row (b) | 62 / 58 (5.17 / 4.84) | 1 / 8 / 4.73 | 155.35 (step 173) | 105 | 155.35 (step 173) | 104 | 83 | 0.0 / 19.1 / 0.3 | 0.0 / 73.4 / 27.9 | 0.0 / 25.3 / 8.3 |
+| (ii) differ, one row, eased | 62 / 58 (5.17 / 4.84) | 1 / 8 / 4.73 | 178.54 (step 681) | 58 | 10.50 (step 390) | 0 | 83 | 0.0 / 32.7 / 2.1 | 0.0 / 100.0 / 30.0 | 0.0 / 28.6 / 8.5 |
+| (iii) turn, as drawn now | 0 / 0 (0.00 / 0.00) | 6 / 12 / 10.00 | 9.04 (step 383) | 0 | 9.04 (step 383) | 0 | 0 | 0.0 / 18.6 / 4.8 | 0.0 / 95.4 / 45.5 | 0.0 / 41.9 / 19.5 |
+| (iii) turn, one row (b) | 102 / 97 (8.51 / 8.09) | 2 / 12 / 6.04 | 202.80 (step 176) | 156 | 202.80 (step 176) | 154 | 111 | 0.0 / 14.0 / 0.4 | 0.0 / 91.1 / 30.1 | 0.0 / 28.6 / 6.8 |
+| (iii) turn, one row, eased | 102 / 97 (8.51 / 8.09) | 2 / 12 / 6.04 | 192.87 (step 173) | 84 | 10.50 (step 487) | 0 | 111 | 0.0 / 50.1 / 3.1 | 0.0 / 97.7 / 31.7 | 0.0 / 27.7 / 6.8 |
+
+The shares are BY BOXES (a mark's box, a hound's picture box as the view says it), not by painted pixels: a hound's box is larger than its paint, so "over a hound" says more than the eye sees. NOT MEASURED by paint.
+
+DOES A ROW HOP: YES, and the least cure I see
+- AS OFFERED the huddle is reckoned afresh each step from where the rows would lie on each other; a hound that steps a few pixels in or out of reach flips the whole huddle's row to a new middle. So a row stands still, then jumps; and the words over a hound vanish and stand somewhere else (the rows LOST).
+- THE LEAST CURE, drawn beside it in the hop film and the hop strip (`eased`): a row goes from where its bearer's row stood the step before towards where it would stand, never farther than a quarter of a mark in one step. MEASURED: the DRAWN row then never moves more than 10.5 px a step (0 steps over, every cast). BUT IT DOES NOT CURE THE FILM: the joins and partings are as many (71/63, 62/58, 102/97), the rows lost as many (105, 83, 111): a hound's words still go to a row up to 193 / 179 / 193 px away in one step; rows that part start on top of each other and glide apart; a joined row lags its huddle.
+- WHAT THE CURE COSTS THE SCENE (STATED, a reading of the code; nothing built in the game): today a row is laid from the body's place alone, with no memory. The cure needs (1) the huddles reckoned over ALL living bodies that show a word each picture (every pair of rows compared: 12 hounds 66 pairs, 100 foes 4,950, unless sorted by place), from the DRAWN places (between the step before and this one, by the picture's share of a step), (2) a memory a row from picture to picture (where it stood, by its bearer's id) that lives and dies with the body, and (3) a rule for the picture's own time (a cap a picture, not a step, or the row's speed changes with the frame rate). A fuller cure (not built, not measured) would need more still: a slack before a row parts again, and a fade where a body's words leave it.
+
+CAST (ii), WHAT THE JOINED ROW TELLS A PLAYER AND WHAT IT HIDES (my reading of the stills, plainly)
+- IT TELLS: somewhere in this huddle there is Burn; somewhere there is Shock. Each word once, however many bear it.
+- IT HIDES: WHICH hounds bear which word; HOW MANY bear it; and THAT FOUR OF THE TWELVE BEAR NONE (a hound with no word is not part of any row, and stands under the huddle's row as if it were marked). A huddle of one Burn hound and eleven clean ones reads as a huddle of one of Burn and Shock beside it. As drawn now each hound says its own (8 rows, a clean hound bare), at the price of marks on marks.
+- In the film the row of a mixed huddle also CHANGES ITS WORDS as hounds come and go (Burn alone, then Burn and Shock, then Burn) with no word of the game changing: flicker that says nothing.
+
+WHICH SIZE GOVERNS (MEASURED by the tool on the final tree with `--measure-only`, cast same; the three sizes by name: the mark's own status_icon_L, the floor status_icon_min_pt, the chip's hud_status_chip_pt; no test holds these figures: STATED until one does)
+- upright phone (1179x2556, 3 px a point): the widest view (96.44 px an L) own 38.58, floor 42, chip 48 px: elites and giants at 42.00 (the FLOOR), a PLAIN foe under the working rule at 42.00 (the FLOOR); the closest view (143.94 px an L) own 57.58, floor 42, chip 48 px: elites and giants at 57.58 (the mark's own), a PLAIN foe under the working rule at 48.00 (the CHIP'S).
+- sideways phone (2556x1179, 3 px a point): the widest view (96.44 px an L) own 38.58, floor 42, chip 48 px: elites and giants at 42.00 (the FLOOR), a PLAIN foe under the working rule at 42.00 (the FLOOR); the closest view (143.94 px an L) own 57.58, floor 42, chip 48 px: elites and giants at 57.58 (the mark's own), a PLAIN foe under the working rule at 48.00 (the CHIP'S).
+- iPad (2048x1536, 2 px a point): the widest view (98.53 px an L) own 39.41, floor 28, chip 32 px: elites and giants at 39.41 (the mark's own), a PLAIN foe under the working rule at 32.00 (the CHIP'S); the closest view (147.07 px an L) own 58.83, floor 28, chip 32 px: elites and giants at 58.83 (the mark's own), a PLAIN foe under the working rule at 32.00 (the CHIP'S).
+- computer (1920x1080, 1 px a point): the widest view (80.00 px an L) own 32.00, floor 14, chip 16 px: elites and giants at 32.00 (the mark's own), a PLAIN foe under the working rule at 16.00 (the CHIP'S); the closest view (119.40 px an L) own 47.76, floor 14, chip 16 px: elites and giants at 47.76 (the mark's own), a PLAIN foe under the working rule at 16.00 (the CHIP'S).
+- So: the phones, upright and sideways alike: the FLOOR governs at the widest view (own under floor) and stays, by the working rule (b); zoomed in the mark's own grows past the floor and, for a plain foe, is cut to the CHIP'S once it passes it. The iPad: the CHIP'S for a plain foe at every view (the chip is less than the mark's own throughout); the mark's own for elites and giants. The computer: the CHIP'S.
+
+THE COMPUTER AT THE CHIP'S SIZE (the lead's "beside it if it costs you little"; the phone was done at 9:28 AM MT)
+- The computer 1920x1080 (80.00 px an L), the widest view, cast (i) same, the same ride: as drawn now a mark 32 px, at the chip's size 16 px. 372 stills; a film (as drawn now beside the chip's size, every fourth step) and a strip of three of its steps.
+- Share of the marks' boxes under another row's mark, least / most / mean %: now 0.0 / 23.7 / 12.2; at the chip's size 0.0 / 5.8 / 0.1. Over a hound's picture box: now 0.0 / 75.3 / 40.9; chip's 0.0 / 81.2 / 46.3. Of the hounds' picture boxes hidden by a mark: now 0.0 / 52.8 / 28.8; chip's 0.0 / 18.9 / 9.6.
+- Nothing joins or parts in either (0 / 0 joins); a row moves with its hound, at most 7.50 px a step (a hound's own 7.50 px). NOTE on the measure: a quarter of a 16 px mark is 4 px, less than a hound's own step, so the count "steps in which a row moves more than a quarter of a mark" says 683 of 720 at the chip's size (0 at 32 px): that is the hound's own motion, not a hop (0 rows lost, 0 joins).
+- MY LOOK at the strip in crops at true size: at 16 px each hound's two marks stand clear of every other's and of the hounds; they are small beside a hound (a flame about a hound's head) and read as Burn and Shock at true size on my crop. Whether 16 px reads on a real screen at arm's length is Brandon's to say (the chip's size on the computer is his).
+
+THE PROOFS (the film script, before any film or strip is written; MEASURED from the drawn pictures)
+- Cast (i) same: PROVED from the drawn pictures of same on the upright phone: 535 pairs of neighbouring drawn steps, none one picture; now and joined one picture in each of the 12 drawn steps where the code joins no row and different in each of the 228 where it joins one; eased and joined one picture in 1 steps where they stand in one place, different in 59 where a row stands a pixel or more apart (0 steps under a pixel apart not judged); READ BACK against the bare still in 65 stills: every difference lies within 0.5 of a mark of the 896 boxes the code laid (the farthest 0 px from a box), and every box holds one but 5, each of them whole inside the picture boxes of the knight and of hounds other than its bearer (a mark under a picture drawn in front of it: long step 180 now: body 9; long step 480 now: body 3; long step 480 now: body 5; long step 540 joined: body 9; and 1 more, named in the log).
+- Cast (ii) differ: PROVED from the drawn pictures of differ on the upright phone: 535 pairs of neighbouring drawn steps, none one picture; now and joined one picture in each of the 21 drawn steps where the code joins no row and different in each of the 219 where it joins one; eased and joined one picture in 29 steps where they stand in one place, different in 31 where a row stands a pixel or more apart (0 steps under a pixel apart not judged); READ BACK against the bare still in 62 stills: every difference lies within 0.5 of a mark of the 576 boxes the code laid (the farthest 0 px from a box), and every box holds one but 15, each of them whole inside the picture boxes of the knight and of hounds other than its bearer (a mark under a picture drawn in front of it: long step 180 joined: body 8; long step 480 now: body 5; long step 480 joined: body 5; hop step 143 now: body 11; and 11 more, named in the log).
+- Cast (iii) turn: PROVED from the drawn pictures of turn on the upright phone: 535 pairs of neighbouring drawn steps, none one picture; now and joined one picture in each of the 26 drawn steps where the code joins no row and different in each of the 214 where it joins one; eased and joined one picture in 6 steps where they stand in one place, different in 54 where a row stands a pixel or more apart (0 steps under a pixel apart not judged); READ BACK against the bare still in 70 stills: every difference lies within 0.5 of a mark of the 604 boxes the code laid (the farthest 0 px from a box), and every box holds one but 22, each of them whole inside the picture boxes of the knight and of hounds other than its bearer (a mark under a picture drawn in front of it: long step 152 now: body 11; long step 152 joined: body 11; long step 176 now: body 9; long step 176 joined: body 9; and 18 more, named in the log).
+- The computer, cast (i) same, as drawn now beside the chip's size: PROVED from the drawn pictures of same on the computer: 358 pairs of neighbouring drawn steps, none one picture; now and the chip's size different pictures in each of the 180 drawn steps where the code lays a row at the chip's size, and one picture in the 0 where it lays none so; READ BACK against the bare still in 24 stills: every difference lies within 0.5 of a mark of the 576 boxes the code laid (the farthest 0 px from a box), and every box holds one but 12, each of them whole inside the picture boxes of the knight and of hounds other than its bearer (a mark under a picture drawn in front of it: long step 120 small: body 11; long step 180 now: body 9; long step 180 now: body 9; long step 180 small: body 9; and 8 more, named in the log).
+- The films are the same stills, encoded by ffmpeg (H.264, yuv420p, crf 22): the encoding is NOT read back against the stills.
+
+MY OWN LOOK, AND WHAT A FRESH EYE WOULD FAULT (by the kinds of kit/FAULTS.md. WHAT I LOOKED AT: the seven strips whole, as my viewer shows them (a little under true size); at true size in crops the hop strip and the long strip of cast (iii) and the computer's strip; one frame cut from the long film of cast (ii) and one from the hop film of cast (i), in crops. NOT LOOKED AT at true size: the strips of casts (i) and (ii); any other frame of a film. I did NOT watch a film as a moving picture: every word on motion below is from the measures and from neighbouring stills)
+- FLICKER OR POP (the one row, every cast): rows come and go several times a second; between two neighbouring steps of the hop strips the pack's one row is over the back of the pack, then over a hound a fifth of the window away. Nothing in the game changed in that step: the pop says nothing. This is the fault that sinks the offer as built.
+- ONE THING READS AS ANOTHER (the one row): a row over the top of a pack of twelve reads as the marks of the hound or two just under it; in cast (ii) clean hounds under a row read as marked; in cast (iii) after Burn ends one Shock star over the pack reads as one shocked hound, not six. And two packs' rows that stand side by side without lying on each other read as ONE row of two marks of one word (cast (iii), step 175: two flames side by side over the top of the pack, four rows in all).
+- EMPTY OR UNFINISHED AREA (the one row): hounds at the foot of a pack stand far from the pack's only row (the farthest are named below) and look unmarked though they burn.
+- MOTION THAT STUTTERS OR FLOATS (the eased row): the cure's rows glide across the grass between hounds and lag their pack; where rows part they start as one pile and slide apart. (The long films are drawn at every fourth step, 15 pictures a second: the hounds' and the knight's own motion steps in them by the making, not by the game.)
+- PARTS PASS THROUGH EACH OTHER (both ways, the phone at the floor's 42 px): as drawn now the marks of a close pack lie on each other and on the hounds: with two words on each, 24 marks, the top of the pack is a pile of flames and stars and the hounds under it are half covered. Marks of hounds that stand behind the knight lie under his picture and are cut by it or hidden whole (the read-back counts them); a mark is cut by the window's edge where its hound stands at it.
+- VISIBLE SEAM OR EDGE: none seen in the marks; the cut of a still ends at the window's left edge in the strips (the window's own edge, not a seam of the picture).
+- FLAT OR PLASTIC MATERIAL: the marks are the stand-ins laid by code (the frames status-mark/<look> are not in the register): flat beside the painted hounds. A stand-in, as the lead named it.
+- DOES NOT MATCH THE APPROVED PICTURE: there is no approved picture of rows over a pack; these are working pictures.
+- BLURRY, STRETCHED, PICTURE AND SOUND OUT OF STEP: not seen; no sound on this page.
+- NOT FAULTS OF THE ROWS, said so nobody takes them for one: no weapon fires and no hound is struck (the page's own); the health mark under the knight is the scene's.
+
+MY PICK (the lead's and Brandon's to refuse)
+- DO NOT BUILD THE ONE ROW AS OFFERED: it trades marks on marks (a fault that stands still and tells the truth) for flicker and a row that says less than the truth. The least cure stops the drawn hop and none of the rest.
+- ON THE PHONES keep each hound its own row at the floor. If the pile over a close pack is to be cured there, the ways I see, none built: (1) a lesser floor for plain foes (a plan's number, Brandon's; the lead's working rule says no); (2) show over a plain foe only the FIRST word of its row where rows lie on each other (calm: nothing moves; hides the second word, tells no untruth about which hound); (3) a joined row with slack and a fade, which must be shown calm in motion before it is believed.
+- The painter-to-come must lay a row from the DRAWN place of its body (between the step before and this one), as this page does, or the row trembles against its hound.
+- THE FARTHEST A HOUND STANDS FROM THE ROW THAT HOLDS ITS WORDS, as one row (from the row's foot to the top middle of the hound's picture box; a probe of this report's writer on the drawn steps of the long films, no test holds it: STATED): (i) same 272 px (2.82 L, 6.5 marks; step 172, hound 10, a row of 12 hounds); (ii) differ 171 px (1.78 L, 4.1 marks; step 676, hound 11, a row of 7 hounds); (iii) turn 178 px (1.85 L, 4.2 marks; step 360, hound 11, a row of 7 hounds). As drawn now: nothing, each row stands on its hound.
+
+NOT DONE
+- The computer: cast (i) alone, the widest view alone; no hop second (nothing joins).
+- The films were NOT WATCHED AS MOVING PICTURES by me: I looked at the strips and at frames cut from the films.
+- A fuller cure (slack before parting, a fade): not built, not measured. Elites and giants in the chase: not in it. The closest view, the iPad and the sideways phone: sizes measured, no film. Shares by painted pixels: not measured. The encoding not read back. No test of the dev page's wiring in a browser nor of the two tools. The real GPU: UNKNOWN (drawn in software, SwiftShader). The whole npm test NOT RUN. Stored rides NOT PLAYED.
+- Carried: nothing of the five status marks is wired into scenes; the status painter (ORDERED Dec 8, 8:57 AM, my next row); the game's row under the bar at the top; FOOT an offer; pips over a walking foe (O2039); the chip's size on the computer is Brandon's; ways not picked stay until his pick.
+
+## MARKS 163: a huddle of three and of twelve hounds with THE SAME WORDS: as drawn now, the offer (b) of one row for a huddle, the row at the chip's size; HELD stills, a sheet a window, the dev page alone (7:46 AM MT, Dec 8, 2026; 7,336 working minutes; takes 0 made, 0 kept)
+
+The lead's order of Dec 8, 6:57 and 6:59 AM MT ("the SAME words on a huddle of three and of twelve hounds as drawn today; beside it your offer (b), the rows of a huddle laid as one row, each word once; beside it the row at 16 pixels for plain foes; computer and upright phone, true size and enlarged. Say in the hand-in which you would build and what it costs the scene"). Built over MARKS 162 (756e69c9c88251d124fa3e3b48e73e0820813b7a); main c367cc5158ffb162fb0c11c1d3a884822a9460e4 (round T59, his notice of 7:28 AM) merged under it in c992cf0ddbbd3d913175241d8e79fe50d3148fa6, and everything below MEASURED on that tree; the hand-in adds over it this report and the two sheets alone. The dev page alone: nothing of the game is touched, status.ts not touched, nothing wired.
+
+WHAT IT HOLDS
+- `src/world/marks/dev/status-huddle.ts` (new; THE OFFER, no file of the game reads it): `huddleRowSpan` (a row from the left edge of its first mark to the right edge of its last, by the game's own statusRowPlaces and statusRowRoom) and `statusHuddles`: two rows LIE ON EACH OTHER when their spans cross and their feet stand less than a mark apart; a huddle goes from row to row; its words each once in the row's order, over the middle of its bodies, at the highest of their feet, the most stacks of a word, laid after its nearest body (the later of the list on a tie). PICK (mine; no line of the plan names a huddle; GAME-PLAN-systems.md l.182 is the row over ONE foe): this rule, the least that keeps every mark off another's.
+- `src/world/marks/dev/status-lay.ts`: `STATUS_CLOSE.huddle`: three hounds side by side with Burn and Shock; twelve in a block, 4 across and 3 deep, with Burn; with Burn and Shock; with Bleed, Burn and Shock; neighbours across and down `enemy_sep_factor` times the sum of their radii apart. PICK (mine): these four, since they hold one, two and three words on twelve.
+- `status-hand.ts`: asked `huddle`, the rows of a huddle laid as one by the game's own layStatusRow after its bearer; asked `foeSize: 'chip'`, the marks over a plain foe at the LESSER of the mark's size over a foe and the chip's size, both by name (statusMarkSizeL, statusChipSizeL: status_icon_L and its floor status_icon_min_pt; hud_status_chip_pt). My reading of "16 pixels" (mailed 7:03 AM): the chip's size by name: 16 px on the computer; on the upright phone the mark stands at the plan's floor (42 px) under the chip (48 px), so the way changes nothing there.
+- `pack-state.ts`, `pack.ts`, `status-still.mjs --close huddle` (the stills of --close, and beside them `-huddle`, `-small`, `-small-only-NN`; FACTS says `closeList`, `offer`, `huddles`), `status-huddle-sheet.py` (new), `status-huddle-faults.txt` (new).
+- Tests: `tests/world/marks/status-huddle.test.ts` (5 clauses), `tests/world/marks/status-close-huddle.test.ts` (4 clauses).
+- The sheets, `assets-src/marks/proof/`: `Dusk Knight - a huddle of three and of twelve hounds with the same words, as drawn now, the rows of a huddle as one row, and the row at the chip's size, the computer, the widest view, look B, the blue pips, HELD - 2018x3484.png` (1,283,669 bytes) and `... the upright phone, ... HELD - 1646x3298.png` (1,477,337 bytes). Two sheets, not one: a sheet of both windows would pass 3 MB.
+
+RED FIRST. eb579bab58 RED (the huddle a stub, the lay not answering `huddle`): the quick list of seven files 78 passed / 6 failed / 0 skipped; tsc 0. facf66caed GREEN: 84 / 0 / 0; tsc 0; the three clauses that passed under the stub shown to bite by an edit put back (3 failed / 6 passed on the two new files). 6532b1618f and 01c3416351: working commits of the page's words, the stills' tool and the sheet's script (not measured each). c992cf0ddb: main merged under.
+
+MEASURED on c992cf0ddb
+- THE LIST (alone, niced, nothing beside it): 230 files, 3,659 passed / 0 failed / 0 skipped, 203.44 s (MARKS 162 was 227 files, 3,641: two files and nine clauses are mine; one file and nine clauses came with main, which I did not look for: UNKNOWN). tsc exit 0. build exit 0. Free space 5932 MB.
+- 164 stills HELD (82 a window), exit 0, and the two sheets from them. The same stills made before the merge on 01c3416351: 164 of 164 of the same sha256; the sheets' figures the same line for line.
+- src/data/MANIFEST.json not moved against c367cc51. No stored ride moves (dev page alone); stored rides NOT PLAYED.
+- A STUMBLE, mended in my clone alone: `git sparse-checkout reapply` (run to mend a merge that stopped for want of a blob under GIT_NO_LAZY_FETCH) took the five pictures of assets-src/marks/status out of my working tree and the first stills after the merge stopped (exit 1, no still kept); I added `/assets-src/marks/status/*.png` to my clone's own sparse list and made the stills anew. No file of the repo moved by it.
+
+WHAT THE SHEETS SAY (MEASURED from the drawn pictures; computer 1920x1080, a mark 32 px, a chip 16 px, hounds 34.6 px apart, a hound's box 58 px; upright phone 1179x2556, a mark 42 px, a chip 48 px, hounds 41.7 px apart, box 70 px). "Under" = share of the marks' pixels under another hound's mark; "on hounds" = share over the picture box of a hound.
+- THREE SIDE BY SIDE, Burn and Shock. NOW: 2 of 6 marks as alone, 23% under, both windows. ONE ROW: 1 row of 2 marks for the three, both windows. CHIP'S SIZE, computer: 6 of 6 as alone, 0% under.
+- TWELVE, Burn. NOW, computer: 12 of 12 as alone (a Burn is 26 px broad), 65% on hounds; phone: 8 of 12 touch the mark of the rank behind (under 1% under), 64% on hounds. ONE ROW, computer: NOTHING JOINED, 0 pixels differ from now; phone: 4 rows, one a file, over the back rank, 0% on hounds. CHIP'S SIZE, computer: 12 of 12 as alone, 66% on hounds.
+- TWELVE, Burn and Shock. NOW: 6 of 24 as alone, 26% under, 65% (computer) / 63% (phone) on hounds. ONE ROW, computer: 3 rows, one a rank, 6 marks, 65% on hounds; phone: 1 row of 2 marks for the twelve, 0% on hounds. CHIP'S SIZE, computer: 24 of 24 as alone, 0% under, 66% on hounds.
+- TWELVE, Bleed, Burn and Shock. NOW: 6 of 36 as alone, 35% (computer) / 38% (phone) under, 57% / 54% on hounds. ONE ROW, computer: 3 rows, 9 marks, 65% on hounds; phone: 1 row of 3 marks, 0% on hounds. CHIP'S SIZE, computer: 18 of 36 as alone, 18 in part, 7% under, 66% on hounds.
+- THE CHIP'S SIZE ON THE PHONE: the still drawn now, 0 pixels differ, every group.
+- PROVED by the script before each sheet was written: the stills HELD; the offer's still differs from the still drawn now in every group where rows were joined (computer 1,746 / 0 / 9,389 / 11,041 pixels; phone 3,029 / 7,733 / 14,214 / 16,097) and nowhere else; the still at the chip's size differs in every group on the computer (the four counts stand in the sheet's head; not copied here) and in 0 pixels on the phone; of the offer every hound is of one row alone, no two rooms cross, each row stands as many marks apart as its words.
+
+WHICH I WOULD BUILD (my pick; the lead's and Brandon's to refuse): THE SIZE FIRST, NOT (b).
+- The row at the lesser size over PLAIN foes says nothing that is not so (each hound keeps its own marks), clears marks off marks on the computer with one and two words on each and near clears three, and nothing joins or parts as foes move. It does NOT mend the phone (the plan's floor, BALANCE-feel.md l.451, holds the mark at 42 px on hounds 41.7 px apart) and does NOT take the marks off the hounds behind (66%).
+- (b) keeps every mark off another's in both windows, but ONE THING READS AS ANOTHER: a row over a huddle reads as the marks of the hound or two under it, and says neither which nor how many; the same huddle is drawn otherwise in the two windows (a row a rank; one row for all; Burn alone not joined on the computer, four on the phone); and where the words of a huddle differ (MARKS 161) one row would say every word of every hound: NOT drawn here. In motion its rows would join and part: FLICKER OR POP, UNKNOWN, HELD stills.
+- So: the size for the computer; the phone's huddles stay a fault until Brandon picks between (b) there and a lesser floor for plain foes (a plan's number, his).
+
+WHAT EACH COSTS THE SCENE (STATED, a reading of the code and a reckoning; no test, no measure of time)
+- THE SIZE: nothing in the scene; the painter takes the size by name. ONE THING IN THE DATA: it rides on the chip's number (hud_status_chip_pt). If Brandon takes 24 for the chip on the computer (the lead's recommendation, waiting), the row over a plain foe wants a named number of its own in src/data (a line for kit/REQUESTS.md then, not written now): at 24 px two marks reach about 50 px, past a neighbour 34.6 px off.
+- (b): the scene would (1) before it lists, pass over every foe with a word and reckon each row's span and foot (it needs each body's drawn top, src/scenes/level/measure.ts, drawnTopOver), then weigh the rows by pairs: n(n-1)/2 a frame as the dev page does it (300 foes with a word: 44,850 pairs), fewer by a grid; (2) list ONE `status` item for a huddle in place of one a body, after the huddle's nearest body in the draw order, carrying the words of all, the middle, the foot and the most stacks: an item whose place is not a body's; (3) answer what a row does as a huddle forms and breaks (a fade or a hold), which is not built. On the dev page every body's painter weighs all rows itself: n times that, a way for a test page alone.
+
+NOT DONE: nothing wired; (b) with words or stacks that differ between neighbours; a row laid for a huddle is not weighed again against the others (one pass); motion; elites and boars (the lesser size is for plain foes alone); more than twelve; a pale ground; the nearest view, the iPad, the sideways phone; no test of the dev page's own wiring (status-hand.ts, sizeOverFoe and the huddle's branch), of status-still.mjs nor of the sheet scripts: what they do is held by the sheets' own proofs alone; real GPU UNKNOWN (software, SwiftShader); the whole npm test NOT RUN; stored rides NOT PLAYED; I record nothing.
+LOOKED AT at true size: twelve of the twenty-four column parts of the two sheets, the heads and the feet. NOT looked at: the other twelve parts (the same pictures in the other columns); the single stills one by one.
+
+
+## MARKS 162: the rows of foes that stand close and carry THE SAME WORDS, HELD stills, one sheet, the dev page alone (6:55 AM MT, Dec 8, 2026; 7,285 working minutes; takes 0 made, 0 kept)
+
+My own next row, named in the mail of MARKS 161 (6:37 AM MT Dec 8: "the same sheet with neighbours that carry the SAME words (one weapon on a huddle), HELD, dev page alone"); no answer of the lead had come when it was built (his rule: "if I have given you no next row, name yours in one line and build it"). Built over MARKS 161 (0d67af62568a8e1c4db23beed3b95f5afff102b7), over MARKS 160 (eddf6d9c, taken), over main 17fae1689f179d3a9914e6574024154ef6e00274. Nothing of the game moves: files of `src/world/marks/dev/`, one test, one proof.
+
+WHAT IT HOLDS
+- `src/world/marks/dev/status-lay.ts`: `STATUS_CLOSE.same`, six groups of three plain hounds, every hound of a group with its neighbours' words and stacks: side by side Burn; Burn, Shock; Bleed, Burn, Shock; Chill with two pips; one behind the other Burn; Burn, Shock. `layStatusClose(..., same)` lays that list. PICK (mine; no line of the plan names a huddle): these six, since they hold one, two and three words side by side, the pips, and the one-mark column that MARKS 161 named NOT SHOWN.
+- `pack-state.ts` (Asked.close `same`), `pack.ts` (`statusClose(same)`), `status-still.mjs` (`--close same`; FACTS says `closeSame`), `status-close-sheet.py` (reads which list its stills are of; stops where a group of the list `same` carries other words; names each group's words).
+- `src/world/marks/dev/status-close-same-faults.txt`: my own look by the kinds of kit/FAULTS.md, laid on the sheet.
+- `tests/world/marks/status-close-same.test.ts` (4 clauses): the list; the lay; the words, `only`, the stacks; the lay of MARKS 161 stands.
+- The sheet: `assets-src/marks/proof/Dusk Knight - the rows of foes that stand close and carry the same words, as drawn and with the marks under another's painted, the computer and the upright phone, the widest view, look B, the blue pips, HELD - 1280x7145.png` (2,996,253 bytes: under 3 MB by little).
+
+RED FIRST. e09c4d50ad RED: the quick list of four files 22 passed / 2 failed / 0 skipped (the list there, the lay not answering `same`; the list's own clause and the guard of the lay of 161 pass under the stub). 4d309a4573 GREEN: five files (with tests/sim/cards/outside-rides.test.ts) 75 / 0 / 0. The guard's bite shown by an edit of pack-state.ts put back (`same` handed always: 4 failed / 71 passed). 4b6faeba3b: the page, the still tool, the sheet script, the sheet. A SLIP OF MINE, mended before any push: the RED commit was first made with a line "tsc exit 0" over a tree whose test did not compile (two type errors in the new test file); I mended the file, read tsc exit 0, and made that one commit anew before it left my machine (no push held it).
+
+MEASURED on the handed tree
+- THE LIST (alone, niced, nothing beside it): 227 files, 3,641 passed / 0 failed / 0 skipped, 220.65 s (161 was 226 files, 3,636: one file and five clauses more; four are the new file's; where the fifth is counted I did not look: UNKNOWN). tsc exit 0. build exit 0. Free space 5230 MB.
+- The 40 stills made anew on the committed tree (HELD, exit 0) and the sheet made anew from them: the committed sheet, 0 pixels differ (1280x7145).
+- The sheet of MARKS 161 made again by the changed script from its kept stills: the committed file byte for byte.
+- src/data/MANIFEST.json not moved. No stored ride moves (dev page alone); stored rides NOT PLAYED.
+
+WHAT THE SHEET SAYS (MEASURED from the drawn pictures; HELD; look B, the blue pips, the widest view, the grass; EVEN; computer mark 32 px and hounds 34.6 px apart, upright phone 42 px and 41.7 px)
+- SIDE BY SIDE, ONE MARK EACH (Burn; Chill with two pips): 3 of 3 drawn as alone, both windows.
+- SIDE BY SIDE, Burn and Shock on each (6 marks): 2 as alone, 2 in part, 2 by half and more, both windows: the Shock of the first hound (89% computer, 92% phone) and of the second (87%, 92%) lies under the next hound's Burn; 23% of the marks' pixels hidden. THE ROW READS Burn, Burn, Burn, Shock.
+- SIDE BY SIDE, Bleed, Burn and Shock on each (9 marks): 2 / 5 / 2, both windows (worst the Shock of the first hound, 90% / 95%); 31% / 34% hidden. The row reads Bleed, two Bleeds each on a Burn, Burn, Shock.
+- ONE BEHIND THE OTHER: no mark under another's; 66% / 64% (one mark each) and 65% / 61% (two each) of the marks' pixels in another foe's picture box.
+- WHY (STATED, a reckoning, not held by a test): a mark's place in the row and the nearest two hounds may stand are almost one length (a mark 32 px and its gap against 34.6 px between hounds on the computer), so the second mark of a hound falls on the first mark of its neighbour.
+- BY THE KINDS OF kit/FAULTS.md: ONE THING READS AS ANOTHER (three hounds that burn and are shocked read as three that burn and one that is shocked); PARTS PASS THROUGH EACH OTHER (marks on marks; marks on the foes behind). What reads right: every WORD a huddle carries is seen somewhere in its row; what is lost is how many carry it, and who. The pips of neighbours' Chills stand against each other and read as one chain, most on the phone.
+
+WHAT IT MEANS FOR THE QUESTION OF MARKS 161 (my pick there stands: no mend built before Brandon sees the two sheets): this sheet speaks for offer (b), a huddle's rows laid as ONE row with each word once, since with the same words nothing true is lost by it but the count, which the rows as drawn do not give either. NOT built.
+
+NOT DONE: no mend; stacks of Chill that differ between neighbours; elites and boars; more than three foes; motion; a pale ground; the nearest view, the iPad, the sideways phone; no test of the dev page's own wiring nor of the sheet script; nothing wired into the scenes; real GPU UNKNOWN (software, SwiftShader); the whole npm test NOT RUN; stored rides NOT PLAYED; I record nothing.
+LOOKED AT at true size, in crops of 1000 px and less: the left 1000 px of the whole sheet (head, both windows, every group), the head and the foot at their full breadth, the right of two slices of the computer's part. NOT looked at: the right-hand 280 px of the other slices (their lines are of the kinds seen to fit); the single stills one by one.
+
+
+## MARKS 161: the rows of foes that stand close, HELD stills, one sheet, the dev page alone (6:36 AM MT, Dec 8, 2026; 7,266 working minutes; takes 0 made, 0 kept)
+
+The lead's yes of 6:10 AM MT Dec 8 ("MARKS 161 (the rows of two foes that stand close, HELD stills, one sheet, dev page alone): yes"). Built over MARKS 160 (eddf6d9c42ba67c618bd5185c0b037e58a48e833, TAKEN for the round after at 6:32 AM), which lies over main 17fae1689f179d3a9914e6574024154ef6e00274. Nothing of the game moves: every file is of `src/world/marks/dev/`, one test, one proof.
+
+WHAT IT HOLDS
+- `src/world/marks/dev/status-lay.ts`: `STATUS_CLOSE` (four groups of three plain hounds: side by side with one, two and three marks each; one behind the other with two each) and `layStatusClose`: neighbours `enemy_sep_factor` times the sum of their radii apart (read by name; the rules' own nearest, src/sim/enemies/index.ts separate, game-plan/BALANCE-feel.md l.248), words and stacks of Chill handed by hand, `only` for a still of one body's row alone.
+- `src/world/marks/dev/pack-state.ts`, `pack.ts` (`statusClose()`, `places()`), `status-still.mjs` (`--close`: the still `bare`, the still of every row, and one still a body with its row alone; FACTS.json says `close`, `only` and each body's picture box).
+- `src/world/marks/dev/status-close-sheet.py`: PROVES before it lays the sheet (exit not 0 otherwise): every still HELD and of the close lay; the still of every row is not the bare one; each row alone is not the bare one, is drawn about its own body and nowhere else, and stands as many marks apart as its words; the still of every row differs from the bare one only where a row alone does. Then it reads, pixel by pixel from the drawn pictures, how much of each mark lies UNDER ANOTHER FOE'S MARK (drawn otherwise than the row alone, and nearer what another body's row alone draws there) and OVER ANOTHER FOE (inside another body's picture box of the bare still).
+- `src/world/marks/dev/status-close-faults.txt`: my own look, by the kinds of kit/FAULTS.md, laid on the sheet.
+- `tests/world/marks/status-close-lay.test.ts` (4 clauses): the groups, the distance of neighbours from the bodies placed, the words, `only`.
+- The sheet: `assets-src/marks/proof/Dusk Knight - the rows of foes that stand close, as drawn and with the marks under another's painted, the computer and the upright phone, the widest view, look B, the blue pips, HELD - 1280x4791.png` (2,059,770 bytes).
+
+RED FIRST. 9a0abd5212 RED: the four files of the quick list 21 passed / 3 failed / 0 skipped (the lay a stub). e6b06174dc GREEN: 24 / 0 / 0. The guard clause's bite shown by an edit of pack-state.ts put back (1 failed / 3 passed). b446a5a286: the page, the still tool, the sheet script, the sheet. THE LIST on b446a5a286: 226 files, 3,635 passed / 1 FAILED / 0 skipped, 237.97 s: tests/sim/cards/outside-rides.test.ts, "the walk against the one list > src/world/marks/dev/status-lay.ts is there, does what its row says, and has its owner and its reason": the lay moved a body after the page's placer had put it down (`body.pos = ...`), a write of a place by hand that its row in the list of SIGNS A (tests/sim/cards/outside-rides.list.ts l.132, sets `boss`) does not name. MENDED IN MY FILE, 1678112483: the lay finds the place first and has the placer put each body down once, as `layStatus` and `layStatusWalk` of the same file do; the list is not touched. PICK (rule 47: the list is another seat's; the other way is its row saying `boss`, `place`): mine, since nothing needs the move.
+
+MEASURED on the handed tree
+- THE LIST (alone, niced, nothing beside it): 226 files, 3,636 passed / 0 failed / 0 skipped, 216.00 s. tsc exit 0. build exit 0. Free space 5495 MB.
+- The stills made anew on the mended tree (28, HELD, exit 0) and the sheet made anew from them: the committed sheet pixel for pixel (0 pixels differ, 1280x4791).
+- src/data/MANIFEST.json not moved. No stored ride moves (dev page alone); stored rides NOT PLAYED.
+
+WHAT THE SHEET SAYS (MEASURED from the drawn pictures; HELD; look B, the blue pips, the widest view, the grass; EVEN, the game's own row)
+- The computer 1920x1080, 80.00 px to one L, a mark 32 px, two hounds 34.6 px apart, a hound's picture box 58 px. The upright phone 1179x2556, 96.44 px to one L, a mark 42 px, hounds 41.7 px apart, box 70 px.
+- SIDE BY SIDE, ONE MARK EACH: 3 of 3 drawn as alone, both windows. No fault but that the three read as one row.
+- SIDE BY SIDE, TWO EACH (6 marks): 2 as alone, 2 in part, 2 by half and more under another's, both windows (the worst: Rot of the second foe 75% on the computer, Burn of the first foe 80% on the phone); 31% of all the marks' pixels under another's.
+- SIDE BY SIDE, THREE EACH (9 marks): the computer 2 / 4 / 3 (worst Shock of the second foe 75%; 32%); the phone 1 / 5 / 3 (worst Burn of the first foe 79%; 34%).
+- ONE BEHIND THE OTHER, TWO EACH (6 marks): 6 as alone, none under another's; but 67% (computer) and 59% (phone) of the marks' pixels lie in another foe's picture box: the row of the nearer hound stands on the hound behind it.
+- BY THE KINDS OF kit/FAULTS.md: ONE THING READS AS ANOTHER (whose a mark is cannot be told; a mark under another's is not read); PARTS PASS THROUGH EACH OTHER (marks on marks; marks over the foes behind).
+
+STATED, not held by a test: on the dev page a row is drawn right after its own body, so the row of a body drawn later lies over the row of one drawn before, and over the bodies drawn before; the scene lists its own status items the same way (kit/REQUESTS.md R62, "right after its body": src/scenes/level/model.ts l.4039-4041). In the game no call draws the five marks over a foe today (the scene lists items of the kind `status` for slowed, stunned, gold, frozen and rallied alone: src/scenes/level/model.ts l.4052-4082; my line of 6:35 AM to the lead). The order among the rows of two bodies in the game is the scene's: UNKNOWN. Whether a foe carries one of the five in the first ten minutes: UNKNOWN to me; no player meets these rows today, since nothing draws them.
+
+QUESTION, with my pick: no mend built by me now. The plan's line stands ("Icons sit in a short row above the foe", game-plan/GAME-PLAN-systems.md l.182) and says nothing of two foes; the sheet is a picture for Brandon. Offers named, NOT built, a sheet each only on the lead's word: (a) every row listed after all the bodies (the scene's, and against its R62), which keeps a row from under a foe in front and mends neither "marks on marks" nor "a row on the foe behind"; (b) the rows of a huddle laid as one row of the words the huddle carries, each once, which mends "marks on marks" and no longer says whose a mark is; (c) a row narrowed where a neighbour's stands. My pick if one is to be tried: (b), since it alone mends the larger measured fault (a third of the marks' pixels hidden) with the marks at their size.
+
+NOT DONE: no mend for close rows; neighbours that carry the SAME words (the likely case where one weapon strikes a huddle: NOT SHOWN; the lay hands each neighbour other words so that whose a mark is can be read); elites and boars beside a hound; more than three foes; one behind the other with one mark each; motion; a pale ground; the nearest view, the iPad, the sideways phone; no test of the dev page's own wiring nor of the sheet script (the script's own proofs stand in their place); nothing wired into the scenes; real GPU UNKNOWN (stills drawn in software, SwiftShader); the whole npm test NOT RUN; stored rides NOT PLAYED; I record nothing.
+LOOKED AT: the whole sheet at true size in crops of 1000 px and less, both halves, and its foot after the last change. NOT looked at: the single stills one by one.
+
+
+## MARKS 160: EVEN LAID IN THE GAME'S OWN ROW OVER A FOE (status.ts, layStatusRow), RED FIRST; NOTHING WIRED (written 6:05 AM MT Dec 8, clock read; 7,235 working minutes; takes 0 made, 0 kept)
+
+THE ORDER (the lead, 5:48 AM MT Dec 8): "EVEN IS THE WAY of the row over a foe: YES. FOOT is not taken and
+stays an offer in hand ... lay EVEN in the games row first and name the other in one line."
+
+WHAT IT HOLDS
+- `src/world/marks/status.ts`: the ways of a row by name (`STATUS_ROW_WAYS`: `even`, `step`; the working way
+  `STATUS_ROW.way` = `even`); `statusRowBox`, `statusRowRoom`, `statusRowGap` (the box, the room and the one
+  length, moved from the dev page: `dev/status-bar.ts` keeps its three names and asks status.ts);
+  `statusRowPlaces(shown, x, size, pictured, pip, way)`; `layStatusRow` lays at those places and takes the way
+  as its eleventh word. `even`: ONE LENGTH between the ROOMS of two neighbours and the rooms of the row with
+  their middle over the body. `step`: the row before the ruling, kept by name (the ways not picked leave the
+  code after Brandon's pick of the look, not before; the dev page's rows under a boss's bar are built on it).
+- The dev page: the rows under a boss's bar name `step`, so nothing of them moves (MEASURED by the unchanged
+  clauses of tests/world/marks/status-bar-*.test.ts but the two named below; NOT read back from a drawn still
+  of a bar at this rev). `dev/status-foe-row.ts`: `step` and `even` ask the game's row; `foot` stays an offer
+  in hand, rows of one of `step` set down. `status-still.mjs`: `--foe-ways` takes `step` too.
+- `tests/world/marks/status-row-even.test.ts`: six clauses (the names and the one length; `step` kept; the row
+  with no word is `even`, the one length and the rooms' middle over the body in every row of one and more, by
+  code and from the pictures, and no row broader than it was; the lay follows the places; no mark but Chill
+  moves with its stacks; the game's row is the dev page's `even`, the EVEN of the sheet of MARKS 159).
+- `src/world/marks/dev/status-row-stills-same.py`: the read-back from the drawn pictures (below).
+
+RED FIRST: 0456b53b53 (the stub: the names, and the step whatever the way): the quick list 26 files,
+162 passed / 2 failed / 0 skipped. GREEN fec18bbacf: 164 passed / 0 failed / 0 skipped.
+THE GUARDS' BITE, each by an edit of layStatusRow put back (cmp with a kept copy: the same bytes): the marks
+after the first laid a hundredth of the size aside: 3 failed / 3 passed; the others moved with Chill's
+stacks: 1 failed / 5 passed.
+
+OLD CLAUSES CHANGED, each because it held the step as the row with no word (none is thrown away):
+- status-bar-chip, status-bar-row (a clause each): the module's row beside the bar's is named `step`.
+- status-foe-row clause 1: none and a word that is none are the game's own; `step` and `even` the game's row
+  in that way. Clause 5: a row of one is one of `step` (the mark's middle at its place).
+- status-marks "stands side by side": each mark whole at its place of statusRowPlaces, the rooms' middle over
+  the body, and the step's rule (a step and the gap from middle to middle) held of `step`.
+- status-pictures "stands in a row": the places of the game's row from the pictures; between two pictures no
+  less than the one length of the row by code.
+- status-pips (two clauses, five cases): Chill's middle read from statusRowPlaces.
+
+READ BACK FROM THE DRAWN PICTURES (MEASURED, HELD stills of this tree, the widest view, look B, the blue pips,
+from the pictures; 22 stills in out/work/marks/b/row160, not committed):
+`python3 src/world/marks/dev/status-row-stills-same.py --now out/work/marks/b/row160 --was out/work/marks/b/foe159 --windows wide,phoneUpright`, exit 0:
+- the game's own row now and `even` of MARKS 159: 0 pixels not the same, the computer and the upright phone;
+- the game's own row now and `even` by hand now: 0 and 0;
+- `step` by hand now and the game's own row of MARKS 159: 0 and 0;
+- the game's own row now and `step` by hand now: 9,501 pixels not the same on the computer (1920x1080),
+  16,433 on the upright phone (1179x2556).
+So the row the dev page draws with no word is, pixel for pixel, the EVEN the lead looked at on the sheet of
+MARKS 159, and the figures of that sheet stand for it. NO NEW SHEET (a sheet only by the lead's word).
+
+DOES A JUDGED VIEW OR WHAT A STORED RIDE DRAWS MOVE? NO, MEASURED on this tree:
+`rg -l "layStatusRow|statusRowPlaces|statusRowOf|statusRowRoom|statusRowGap|statusRowBox|STATUS_ROW\b" src tools tests`
+names no file outside src/world/marks/ and tests/world/marks/, and no file outside them imports
+src/world/marks/status.ts: nothing of the game calls the row, nothing is wired, and only the dev page of the
+marks draws one. Stored rides: NOT PLAYED. `git diff --stat 17fae168 HEAD -- src/data/MANIFEST.json`: no line
+(MANIFEST does not move).
+AT THE JOIN (UNKNOWN, another seat's head NOT READ): a row built elsewhere that calls layStatusRow with no
+word of a way gets `even` from this sha on; the row before is the eleventh word `step`.
+
+WHAT MOVES ON THE DEV PAGE: every row over a foe of two marks and more; and a lone Burn stands a little aside
+of where it stood (its room is not even about its middle; about 0.18 px on the computer, STATED of a probe).
+Bleed, Chill, Rot and Shock alone stand where they stood.
+
+MEASURED ON THIS TREE (each alone and niced, nothing beside it on the machine):
+- THE LIST (tests/world/marks and the twelve named beside it): 225 files, 3,631 passed / 0 failed / 0 skipped,
+  227.00 s, ended whole (exit 0).
+- tsc exit 0. The build exit 0 (0 outside addresses that could be loaded).
+- The whole npm test: NOT RUN (the lead's word). Free space 5682 MB.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md), of the row now in the game's code, as the sheet of MARKS 159
+showed EVEN: one thing reads as another: no new fault seen; visible seam or edge: the feet of the marks are
+not level (3 px on the computer, 4 on the phone; FOOT, not taken); empty or unfinished area: none new.
+NOT LOOKED AT at this rev: no new sheet was made; the stills were compared by the script, not by eye.
+
+PICKS
+- The one length is the least room the row of `step` leaves between two different marks (statusRowGap): no
+  two marks nearer than the nearest two were, no row broader than it was (the sheet of MARKS 159, ruled YES).
+- `step` stays in the code by name until Brandon's pick (the lead, Dec 7, 10:06 PM MT).
+- The rooms of a row are those of the pips' working way whatever way of the pips is asked, so no mark moves
+  as Chill's stacks grow (MARKS 151, 159).
+
+NOT DONE: nothing wired into scenes; FOOT (an offer in hand); the tops level over a foe (agreed not built);
+the rows of two foes that stand close (my next piece); the pips over a walking foe not mended (ruled); a pale
+ground; motion; the nearest view, the iPad, the sideways phone; a real GPU UNKNOWN (SwiftShader); no test of
+the dev page's own wiring; I record nothing.
+
+NEXT, named in one line: MARKS 161, the rows of two foes that stand close, read back from HELD stills, one
+sheet, on the dev page alone.
+
+## MARKS 159: THE ROW OVER A FOE WITH THE GAPS EVEN (EVEN), AND WITH THE FEET LEVEL TOO (FOOT): TWO OFFERS, RED FIRST, ON THE DEV PAGE ALONE; ONE HELD SHEET AGAINST THE ROW AS THE GAME LAYS IT (written 5:34 AM MT, Dec 8, 2026, clock read; 7,204 working minutes; takes 0 made, 0 kept)
+
+My own row, named in the mail of MARKS 158 (5:12 AM) under the lead's standing word ("if I have given you no
+next row, name yours in one line and build it"). No answer to that mail had come when this was written.
+I NAMED "the gaps even and the tops level (the bar's working way)". I BUILT the gaps even, and the FEET level
+in the place of the tops; the tops level is NOT BUILT. Why, a PICK: over a foe the row stands ON a line
+(status.ts, layStatusRow l.467: "the row's middle over x and its foot at `foot`"; statusRowFootOver), as
+under a bar it hangs from one (dev/status-bar.ts, barRowLift). To level the tops there would lift the drop
+and leave the feet more ragged over the health mark.
+
+THE FAULT (read from the sheet of MARKS 158): over a foe the marks stand a step apart by their middles and are
+not as broad as each other: beside the narrow drop about twice the bare room there is between the others, and
+a row that begins with the drop stands to the right of its foe.
+
+WHAT IT HOLDS (status.ts is not touched; nothing is in the game; src/data/MANIFEST.json does not move; no
+stored ride moves, none was played: NOT PLAYED):
+- src/world/marks/dev/status-foe-row.ts (new): FOE_ROW_WAYS `step`, `even`, `foot`; foeRowPlaces, foeRowDrop,
+  layFoeRow. `step`, none, or a word that is none: the game's own row, part for part. `even`: ONE LENGTH
+  between the ROOMS of two neighbours, and the rooms of the row with their middle over the body. `foot`:
+  `even`, and each mark set down so that the foot of what is drawn of it stands at the row's foot.
+  PICK: the one length and the rooms are those of the bar's working way (dev/status-bar.ts, barEvenGap,
+  barMarkRoom; the lead's word of 3:31 AM, "C IS THE WORKING WAY"): one rule for both rows, and a mark's room
+  is one breadth whatever stacks it bears, so no mark of a row moves as Chill's stacks grow.
+  No number of the game is typed: the step's gap is STATUS_MARK.gap, the boxes are the marks' own.
+- tests/world/marks/status-foe-row.test.ts (new; LIMIT_MS of its own): five clauses.
+  1 the ways are three by name; none, `step` and a word that is none lay the game's own row, part for part;
+  2 `even` and `foot`: the one length between the rooms of two neighbours, in every row of two and more; the
+    game's own row does not hold it;
+  3 `even` and `foot`: the rooms' middle over the body, in every row of one and more; the game's row not;
+  4 `foot`: across as `even`; each mark's foot at the row's foot; no mark lifted;
+  5 `even` and `foot` lay each mark as the game lays a row of one about its place, part for part; no mark
+    but Chill is laid another as Chill's stacks grow; a row of none and a size of none lay nothing.
+- the dev page takes the way by hand: pack-state.ts (Asked.foeWay), pack.ts, status-hand.ts (left out, the
+  rows are laid by the same lines as before); status-still.mjs --foe-ways even,foot makes the stills
+  <side>-pips-corner-look-blue-foe-<way> and says the way in FACTS.json.
+- src/world/marks/dev/status-foe-row-ways-sheet.py (new) and status-foe-row-ways-faults.txt (new): the sheet.
+- the proof: assets-src/marks/proof/Dusk Knight - the row over a foe in three ways, as the game lays it,
+  even, foot, at true size and enlarged, the computer and the upright phone, the widest view, look B, the
+  blue pips, HELD - 1280x5424.png (1,720,486 bytes).
+
+RED FIRST, each a commit:
+- RED 237768dc3a: a stub that lays the game's row whatever the way. MEASURED 5:16 AM, the quick list alone
+  and niced (tests/world/marks/status-foe-row.test.ts, tests/world/marks/status-bar-whole.test.ts,
+  tests/engine-math.test.ts, tests/no-clock.test.ts): 4 files, 21 passed / 3 failed / 0 skipped. The reds:
+  clauses 2, 3 and 4. Clauses 1 and 5 pass under the stub: they are guards.
+- GREEN ba324228f4: MEASURED 5:18 AM, the same list: 4 files, 24 passed / 0 failed / 0 skipped.
+  THE BITE OF THE TWO GUARDS, each by an edit put back after it (the file compared byte for byte with the
+  one kept): with the set-down left out of the lay, clause 5 is red; with `step` laid as `even`, clause 1 is
+  red, and clauses 2 and 3 (their halves that hold the fault is there to mend).
+- the wiring 110031acc4: tsc exit 0; the same list 24 / 0 / 0. NO TEST HOLDS THE PAGE'S OWN WIRING: the
+  sheet's script proves it from the drawn pictures (below).
+
+THE STILLS: 22, HELD, the computer and the upright phone, the widest view, the grass, made 5:23 AM alone and
+niced by status-still.mjs --windows wide,phoneUpright --floors LA1.1 --pictures --pip-looks --foe-ways
+even,foot --view widest (exit 0; chromium 159.0.8154.6, drawn in software: the GPU stays UNKNOWN).
+
+THE SHEET, made by a script that PROVES before it writes, from the drawn pictures (MEASURED, exit 0, 5:28 AM).
+The marks of a row are FOUND in the picture (the runs of columns that differ from the bare still over the
+foe): no place is taken from the lay's numbers but the foe's own.
+1 the four stills of a window are HELD, of the widest view, of the pips asked, each of the way its name says;
+  each way is the bare still pixel for pixel but for the rows over the foes;
+2 in every way each row is as many marks apart as its words, and each mark of a row of two and more is told
+  by the colours of its own pixels (the least clear 2.5 and 2.6 times nearer its own than the next);
+3 the three stills of a window are no one picture (the computer 9,501, 12,646 and 8,717 pixels apart; the
+  phone 16,433, 21,909 and 15,064: game from EVEN, game from FOOT, EVEN from FOOT), and of each row of two
+  and more shown the three cuts are no one picture. A mark ALONE is one picture in two ways where its place
+  is one, and the sheet says so under the cut (Bleed, Chill, Rot and Shock alone: EVEN is the game's; Burn
+  alone: FOOT is EVEN, and EVEN is not the game's: its room's middle, not its square's, stands over the foe);
+4 EVEN and FOOT: the bare rooms of a row of three and more differ by 3 px at most; the game's by more;
+5 EVEN and FOOT: a row's middle within 1.5 px of its foe's; a row of the game's further;
+6 FOOT: each mark's foot within 1 px of its row's lowest; the game's and EVEN's not; across FOOT is EVEN
+  (each mark between the same columns, 1 px more or less on the computer, 0 on the phone).
+The bounds (3, 1.5, 1 px) are the sheet's own, said in its head; the measures stand well inside them:
+
+| MEASURED from the drawn pictures, at most | the computer, a mark 32 px | the upright phone, a mark 42 px |
+|---|---|---|
+| bare rooms of one row differ by, px: game / EVEN / FOOT | 8 / 2 / 2 | 10 / 2 / 2 |
+| a row's middle aside of its foe's, px: game / EVEN / FOOT | 2.5 / 0.3 / 0.3 | 3.0 / 0.0 / 0.0 |
+| a foot over its row's lowest, px: game / EVEN / FOOT | 3 / 3 / 0 | 4 / 4 / 0 |
+| a top under its row's highest, px: game / EVEN / FOOT | 3 / 3 / 6 | 4 / 4 / 8 |
+
+The row of five, bare rooms in px: the computer 14, 6, 7, 9 as the game lays it and 6, 7, 8, 7 in EVEN; the
+phone 18, 8, 10, 12 and 8, 8, 10, 8. One of the twelve bodies is left out of the sheet a window: its row
+(Burn, Rot) is that of a body shown.
+
+LOOKED AT BY ME, at true size: the first making of the sheet whole, in twelve crops of 640x960. Two faults
+of the SHEET found and mended (the words over a mark alone ran over the next cell; a "-0.0"); of the last
+making I looked at the marks alone of the computer, those of the phone up to its 1,000th column, the words
+under one line of rows and the faults. NOT LOOKED AT AGAIN in the last making: the rows of two and more.
+
+WHAT A FRESH EYE WOULD FAULT (on the sheet, by my eye, by the kinds of kit/FAULTS.md):
+- AS THE GAME LAYS IT (empty or unfinished area): beside the drop a bare room twice the others', the row to
+  the right of its foe; it reads as a row with a mark missing after the drop.
+- EVEN: the row reads as one group over the middle of its foe. The marks stand close (6 to 8 px of bare
+  ground on the computer, 8 to 10 on the phone); I do not see two marks read as one on this sheet. The tops
+  and the feet are as uneven as the game's.
+- FOOT: the feet on one line; the tops instead: the drop's top 6 px (the computer) and 7 to 8 px (the phone)
+  under the flame's, the rot and the star 4 to 5 px under the snowflake's: the drop reads small beside the
+  flame. Over the elite the rot and the star stand 2 px nearer its health mark and do not touch it. A mark
+  alone is set down too (the drop 3 and 4 px).
+- BOTH (flicker or pop, NOT shown in motion): a pip of Chill is drawn another shape where its mark stands
+  another part of a pixel aside (Chill of one stack in the row of five, the computer). The fault of MARKS
+  158; not mended (the lead's word of 3:31 AM: no mend on my page).
+- BOTH: Chill's room is kept for its most pips: to the right of a Chill of one stack 1 to 2 px more bare.
+- NOT SHOWN, so not judged: motion, a pale ground, the nearest view, the iPad, the sideways phone, the rows
+  of two foes that stand close.
+
+MY PICK OF THE TWO: EVEN. It mends what a fresh eye sees at true size (the gap after the drop, the row off
+its foe) and moves no mark up or down; FOOT trades the feet for the tops and sets a lone mark nearer its foe.
+
+MEASURED ON THIS TREE (5:29 to 5:33 AM, each alone and niced, nothing beside it on my machine):
+- THE LIST (tests/world/marks and the twelve named beside it, as at MARKS 158): 224 files, 3,624 passed /
+  0 failed / 0 skipped, 216.98 s, exit 0.
+- tsc exit 0; build exit 0. Free space 5,822 MB.
+- NOT RUN: the whole npm test (the lead's word: no owner runs it before handing in); no stored ride played.
+
+NOT DONE: the tops level over a foe (named, not built: see above); nothing wired; no test of the page's own
+wiring; motion; a pale ground; the nearest view, the iPad and the sideways phone; the pips not mended.
+
+## MARKS 158: THE ROW OVER A FOE AS THE GAME LAYS IT, READ BACK FROM THE DRAWN PICTURES: ONE HELD SHEET, THE COMPUTER AND THE UPRIGHT PHONE; THE BITE OF THE TIMES_SQUARE CLAUSE SHOWN; IN NO ROUND, DEV ALONE (written 5:11 AM MT, Dec 8, 2026, clock read)
+
+Ordered by the lead (4:35 AM), the size corrected by me before I built (4:54 AM: a mark over a foe is not the
+16 px chip of the bar; game-plan/BALANCE-feel.md l.161, 0.40 L and not under 14 pt) and said YES (4:56 AM: "at
+the size the game lays it, the widest view, look B with the blue pips, held, the computer and the upright
+phone, one sheet at true size and enlarged, your faults under it, nothing built into the game").
+
+THE QUESTION: under a boss's bar a mark stood between two pixels (MARKS 153, 154). Over a foe too, and is it
+softer for it?
+THE ANSWER: it stands between two pixels nearly everywhere, and it is not softer for it by any measure I have
+or at true size by my eye. What does change with the place is the PIPS (drawn without smoothing), and the
+row over a foe still has the uneven gaps and the ragged tops that the working way mended under the bar.
+
+WHAT IT HOLDS (no code of the game, no test; the dev page's lay is not changed):
+- dev/status-foe-row-sheet.py (new): reads two stills a window, `bare` and `pictures-pips-corner-look-blue`,
+  proves and measures from the drawn pixels, writes one sheet. It pastes no mark.
+- dev/status-foe-row-faults.txt (new): my faults, laid under the sheet.
+- assets-src/marks/proof/: the sheet, 1280x3726, 2,026,606 bytes, HELD said on it and in its name.
+- The stills: status-still.mjs --windows wide,phoneUpright --floors LA1.1 --pictures --pip-looks --view widest
+  (m158-stills.log, 18 stills, exit 0); 4 of them read.
+
+PROVED BY THE SCRIPT BEFORE IT WROTE, MEASURED from the drawn pictures (m158-sheet.log, exit 0):
+- 4 stills, every one HELD; in each window the two stills are one picture pixel for pixel but for the marks
+  (the computer 11,101 pixels differ, the upright phone 19,207, every one in the place of a mark);
+- each of the 12 rows is as many marks apart as its words (22 marks a window), bare columns between two
+  neighbours; the tallest drawn mark is as many pixel rows high as the lay's size says: 32 on the computer
+  (80 px to one L), 42 on the upright phone (the floor of 14 pt at 3 px a point; 96.44 px to one L);
+- each mark of a row of two and more is told by the colours of its own pixels against the marks that stand
+  alone, in one order (the least clear 2.5 and 2.6 times nearer its own than the next);
+- the middle of what is drawn of each mark that bears no pip stands within 0.60 px (the computer) and 0.56 px
+  (the phone) of its place by the lay's numbers; so the places worked from the page's facts are the places
+  drawn, to within a pixel. The share of a pixel itself is the lay's number, not read off the picture.
+- where a mark alone is set beside the same mark in a row (five pairs, the computer) the two cuts differ,
+  and the two outlines are not one in any of the five.
+
+MEASURED BESIDES (proves nothing; the sheet's own measure):
+- THE PLACES: the step from middle to middle is 35.2 px on the computer and 46.2 px on the phone. Of the 22
+  marks 7 stand on a whole pixel on the computer and 15 between two, the furthest 0.40 px off; on the phone
+  none stands on a whole pixel, the furthest 0.50 px off (no body stands on one there).
+- THE EDGES INSIDE a mark (the brightness steps from pixel to pixel over the mark's pixels 2 px and more inside
+  its outline), against the same mark where it stands nearest a whole pixel: 0.97 to 1.03 on the computer, 0.96
+  to 1.03 on the phone, over 16 marks each. On the computer 7 of the 16 stand above 1.00 and 5 below (my count off the log's lines): I read that as no
+  softening that this measure can find, not as proof that there is none. The lowest, 0.96, is the star alone on the phone,
+  half a pixel off.
+- THE BREADTH of one mark from place to place: the drop 18 px alone and 17 in a row, the spore 26 and 27, the
+  flake with one pip 29 and 30 (the computer); the drop 23 and 22, the star 35 and 34 (the phone).
+- THE BARE ROOM between neighbours in the row of five: 14, 6, 7, 9 px on the computer; 18, 8, 10, 12 px on the
+  phone. THE TOPS under the tallest: 3, 0, 1, 2, 2 px and 3, 0, 0, 2, 2 px.
+
+LOOKED AT by me at true size, in cuts of 1,000 px, over three makings of the sheet (the cuts made level
+between the first and the second; the faults' words changed between the second and the last; that the cuts
+of the second and the last are the same pixels is NOT measured):
+- of the LAST making: the computer's rows of two, of three and of five and the phone's first line (the left
+  1,000 px); the phone's lines of one and of two and its row of five (the right 1,000 px); the faults, whole.
+- of the SECOND: the head and the computer's first line, the phone's lines and its rows of three and five
+  (the left 1,000 px); the five pairs, whole.
+- of the FIRST only: the right-most 280 px of the head and of the computer's lines.
+
+WHAT A FRESH EYE WOULD FAULT (by the kinds of kit/FAULTS.md; the same lines stand under the sheet):
+- Blurry where it should be sharp: NOT FOUND at true size. Five times larger the dark outline of the drop and
+  of the flame is a shade heavier on one side in the row, and the drop is a pixel narrower.
+- Flicker or pop, NOT SHOWN (nothing moves): the same mark is a pixel broader or narrower from place to place,
+  so over a foe that walks its outline may stir by a pixel. THE PIPS change more: on the computer a pip is a
+  square block where its mark stands on a whole pixel and a rounder, lopsided blob where it stands between
+  two; on the phone they are round. The pips are not mended, as ruled; the ruling was made of the row under
+  a bar, which does not walk. This is the one finding I would not have named before the sheet.
+- Empty or unfinished area; visible seam or edge: the room between the marks is uneven (beside the narrow
+  drop about twice the room between the others) and the tops and feet are not level: the faults of way A
+  under the bar. A row that begins with the drop looks pushed to the right of its foe by a few pixels.
+- One thing reads as another: where two foes stand close their rows run on into one another with no more
+  room than between two marks of one row. The single pip of Chill stands half beyond the flake's lower left
+  arm and reads as a thing beside it. The drop is silver, as the plan names it, and reads as water (said
+  before).
+- Parts near each other: over the elite the row stands a few pixels over its small health mark, the pips
+  lowest. They do not touch.
+- NOT ON THE SHEET: a pale ground, the nearest view, the iPad, the sideways phone, motion.
+
+THE BITE OF THE TIMES_SQUARE CLAUSE (the lead's bound of 4:56 AM on MARKS 157), MEASURED, the file run alone:
+- the faded laying made FOUR times as dear by hand: 11 passed / 0 failed (m158-bite-times.log). It does NOT
+  bite there.
+- made EIGHT times as dear: the clause is red, faded 24.39 ms against a bound of 19.36 (twice the square's
+  9.68); 10 passed / 1 failed (m158-bite-times8.log). Put back each time; the file as committed in f9851949.
+- WHY, STATED (a probe of mine, no test holds it): over the band with the largest cap of bodies the faded
+  laying is the CHEAPER of the two today, 2.82 ms against the square's 7.95 (450 boxes). So the clause lets
+  the faded laying grow to between four and eight times its cost before it speaks. It is a slack guard. The
+  dearest crowd along the outline is held by the two OVER_SQUARE_MS clauses, which bite at four times.
+- My fault of MARKS 157 stands as written there: the least time is a gentler measure than the middle; a
+  slowness in some runs alone passes.
+
+MEASURED on the tree of this section's code (the commit before this report holds the script, the faults and
+the sheet; the commit with this report adds the report alone), each run ALONE on my machine and niced:
+- THE LIST: 223 files, 3,618 passed / 0 failed / 0 skipped, 204.49 s (m158-list.log, exit 0). The counts of
+  MARKS 157: no test is new.
+- tsc --noEmit: exit 0. npm run build: exit 0 (m158-build.log).
+- NOT RUN: the whole npm test (the lead's rule). NOT PLAYED: nothing was played; no ride was run or stored.
+- src/data/MANIFEST.json does not move (no difference from main 17fae168). No stored ride moves.
+- Free space: 5,966 MB at the writing.
+- NO RED FIRST, and why: nothing was built that a test could hold red: a sheet's script and its words. The
+  script stops without a sheet where a proof fails (seen once in the making: its first way of telling a mark,
+  by one mean colour, took the flake with two pips for the drop and wrote no sheet; mended to the shares of
+  coarse colours).
+- THE GPU: UNKNOWN. Every still was drawn in software (SwiftShader, chromium 159.0.8154.6). Whether a real
+  one smooths a picture between two pixels the same way is not known from this sheet.
+
+Start 2:32 AM MT Dec 3; working minutes 7,181 at this writing. Takes 0 made, 0 kept.
+
+NOT DONE (carried): nothing is wired; the game's row under the bar (ordered of screens_helper_3; I build
+nothing in src/ui); a pale ground; motion and film; the pips not mended (ruled); the chip's size on the
+computer is Brandon's; FOOT, UNDER, the plain and wide pips and the ways not picked stay until his pick; the
+pack and the scene item (not ordered of me); a real GPU UNKNOWN.
+
+## MARKS 157: THE TIME GUARD OF THE WORST RIM MEASURES ITS TWO LAYINGS IN TURN AND COUNTS THE LEAST TIME OF EACH, RED FIRST (THE CURE OF A TIME RED MET THREE TIMES IN A LIST); IN NO ROUND, TESTS ALONE (written 4:50 AM MT, Dec 8, 2026, clock read)
+
+Named by me, a row of my own (the lead's rule: with no next row, name yours and build it). No code of the game
+and none of the dev page: two files of tests new, one changed.
+
+WHY: tests/world/marks/edge-fade-worst.test.ts, "24 bodies along the outer outline: the faded laying takes no
+more than OVER_SQUARE_MS over the square one", went red in THE LIST for the third time, on the tree of 802bfc9e
+(MARKS 156, words alone): faded 5.14 ms against a bound of 3.81 ms (square 1.81 ms and the named 2 ms), the list
+222 files, 3,612 passed / 1 failed / 0 skipped, 217.29 s (m156-list.log). Run again ALONE at once: 11 passed /
+0 failed, 5.00 s (m156-worst-alone.log; a pass prints no time, so the second time is the bound it kept, not a
+figure). By the ruling a time-limit red is no fault until it fails alone; this one never has. But a guard that
+goes red beside 221 other files is a guard nobody trusts, so it is mended rather than run again a fourth time.
+
+THE CAUSE, STATED (my reading of the test, held by the new clauses below on a clock of the test's own, not
+measured on the machine): the guard timed each laying nine times ON END and took the middle. A load of a few
+milliseconds beside it (another file of the list) falls whole on ONE of the two layings, more than half of its
+nine runs, and the middle of that one alone moves.
+
+WHAT IT HOLDS:
+- tests/world/marks/least-time.ts (new, 25 lines): leastTimes(works, rounds, clock) takes the pieces of work
+  IN TURN, each once a round, and gives the LEAST time of each. No clock of its own: the clock is handed.
+- tests/world/marks/least-time.test.ts (new, 4 clauses, LIMIT_MS its own named limit; a clock of the test's
+  own, so the clauses do not hang on the machine's speed): with nothing beside them the time of each piece is
+  its own; the pieces are taken in turn, each once a round in the order handed; a burst of load as long as one
+  piece's nine runs on end, wherever it begins, reaches the time of neither piece; a burst over every round but
+  the first, or but the last, leaves the times whole, and over EVERY round it is counted (the measure's limit,
+  said in the clause).
+- tests/world/marks/edge-fade-worst.test.ts: both time clauses use it; the helper `middle` is gone. The named
+  numbers TIMED, OVER_SQUARE_MS and TIMES_SQUARE are not changed.
+
+RED FIRST, MEASURED: 959d02f3cf46fb85b29b8ae2f8a46b76215c26c4, the stub the way before (each piece nine times
+on end, the middle): 2 files, 113 passed / 3 failed (m157-red.log), tsc 0. GREEN f98519495c835f8fdb6c8e1ab6218bbb12b4ec52:
+the quick list of 9 files (least-time, tests/world/marks/edge-fade*, limits, tests/no-clock.test.ts,
+tests/engine-math.test.ts), 285 passed / 0 failed / 0 skipped, 65.03 s (m157-green.log), tsc 0.
+
+DOES THE GUARD STILL BITE, MEASURED (m157-bite.log): the faded laying made four times as dear by hand: both
+OVER_SQUARE_MS clauses go red (24 bodies: 4.89 ms against 3.05; 40 bodies: 6.06 against 3.44); put back.
+NOT SHOWN: that the TIMES_SQUARE clause bites; I did not make it fail by hand.
+
+MEASURED on the tree of f9851949 (the last commit of code; the commit after it holds this report and the three
+sheets of MARKS 156 alone), each run ALONE on my machine and niced, nothing beside it:
+- THE LIST: 223 files, 3,618 passed / 0 failed / 0 skipped, 199.60 s (m157-list.log, exit 0). One file and 5
+  clauses more than MARKS 155: the 4 of least-time.test.ts and the one that limits.test.ts makes for a file's
+  named limit.
+- tsc --noEmit: exit 0. npm run build: exit 0 (m157-build.log).
+- NOT RUN: the whole npm test (the lead's rule). NOT PLAYED: nothing was played; no ride was run or stored.
+- src/data/MANIFEST.json does not move (no difference from main 17fae168). No stored ride moves.
+- Free space: 6,093 MB at the writing.
+
+WHAT A FRESH EYE WOULD FAULT (no picture here; the faults of the measure):
+- The least time is a GENTLER measure than the middle. A slowness of the faded laying that shows only in some
+  of its nine runs (a first run that builds something, a pause of the machine's own) passed the middle only
+  when it was rare and passes the least always. What the guard still holds is the dearness of the laying at
+  its best, which is the thing the two named numbers were set against.
+- One green list proves nothing about a red that came three times over many lists (how many I did not count). That the red is gone
+  is UNKNOWN until many lists have run; what is MEASURED is the clause on the test's own clock.
+- A load that lies over EVERY round is still counted. The clause says so.
+
+## MARKS 156: THE STALE WORDS OF THE SHEETS OF MARKS 151 MENDED (C IS THE WORKING WAY, A THE WAY BEFORE); THE THREE SHEETS MADE AGAIN FROM NEW HELD STILLS AND PROVED THE SAME PICTURES; IN NO ROUND, DEV ALONE (written 4:50 AM MT, Dec 8, 2026, clock read)
+
+Named by me in the mail of MARKS 155; said YES by the lead (4:35 AM). Since his ruling of 3:31 AM way C is the
+working way; the sheet script and its faults file still called A "the working way" and C "An offer".
+
+WHAT IT HOLDS:
+- 802bfc9ed757ead91c12eb955a3d3ee544558975: dev/status-bar-level-sheet.py and dev/status-bar-level-faults.txt
+  say A "the way before" and C "The working way"; B stays "An offer". Words alone: no proof and no drawing of
+  the script is changed.
+- assets-src/marks/proof/: the three sheets of MARKS 151 MADE AGAIN under THE SAME THREE NAMES. They REPLACE my
+  own three proofs of MARKS 151 in the tree (the names hold the size and the sizes are the same; the pictures
+  before stay in the history at 96d63ce5). The computer (the chip between, 24 px) 1167x2134, 647,650 bytes; the
+  iPad (the plan's chip) 1470x2318, 900,398 bytes; the upright phone (the plan's chip) 1206x2710, 1,074,208
+  bytes. Each says HELD on it.
+
+THE SAME PICTURES, MEASURED by script (the new sheet against the sheet of MARKS 151 kept in out/, pixel for
+pixel; the stills under the new ones were made anew: m156-stills.log, 81 a window, exit 0 each, every one HELD):
+- the sizes are the same; the pixels that differ lie in THREE BANDS OF WORDS on each sheet and nowhere else:
+  the computer rows 78 to 106, 326 to 368 and 1908 to 1936 (21,214 pixels); the iPad rows 78 to 106, 278 to 305
+  and 2172 to 2200 (23,668); the upright phone rows 78 to 106, 310 to 352 and 2516 to 2544 (24,965). Every
+  other row, and so every cut of the game's picture and every figure under a cut, is the same pixel for pixel.
+- the lines the script's proofs print (the figures and what it proved before it wrote, 42 lines over the three
+  windows) are word for word the lines of MARKS 151 (m156-sheet-<window>.log against m151-sheets.log, no line
+  differs). So the figures of MARKS 151 stand as written there.
+- the sideways phone's sheet of MARKS 155 (not committed, not mailed) was made again too with the new words:
+  its proof line the same word for word.
+
+LOOKED AT by me at true size: on each of the three sheets every band that differs, whole, the sheet before
+over the sheet now: head words, the three column heads, one line of the faults; nothing else is in them. "The
+working way." under C runs into a third line on the computer and the upright phone, inside its head, clear of
+the cut under it. NOT LOOKED AT again: the cuts themselves (measured the same pixels as the sheets looked at
+in MARKS 151) and the left of the head beyond the last 1,000 px.
+
+MEASURED on the tree of 802bfc9e, THE LIST: 222 files, 3,612 passed / 1 failed / 0 skipped, 217.29 s: the time
+red told under MARKS 157 above, green alone. The measures of the tree handed in are those of MARKS 157 above.
+
+Start 2:32 AM MT Dec 3; working minutes 7,160 at this writing. Takes 0 made, 0 kept.
+
+NOT DONE (carried): the row over a foe (ORDERED 4:35 AM as one sheet, the computer and the upright phone, at
+16 px: MARKS 158, next); the game's row under the bar (ordered of screens_helper_3; I build nothing in
+src/ui); nothing is wired; a pale ground; motion and film; the pips not mended (ruled); the chip's size on the
+computer is Brandon's; FOOT, UNDER, the plain and wide pips and the ways not picked stay until his pick; the
+pack and the scene item (not ordered of me); a real GPU UNKNOWN.
+
+## MARKS 155: WAY C ON THE SIDEWAYS PHONE, PROVED FROM THE DRAWN PICTURES (THE SAME ROOMS AND TOPS AS THE UPRIGHT PHONE); THE 16 PX SHEET OF MARKS 154 COMMITTED; NO NEW SHEET MAILED; IN NO ROUND, DEV ALONE (written 4:29 AM MT, Dec 8, 2026, clock read)
+
+Named by me in the mail of MARKS 154 and corrected at once (way C stood proved on the iPad and the upright
+phone since MARKS 151; the sideways phone was the window not done); said YES by the lead (4:21 and 4:25 AM).
+
+MEASURED on the tree of 6dfe8839 (the last commit before this report; the commit after it adds this report
+alone), each run ALONE on my machine and niced, nothing beside it:
+- THE LIST: 222 files, 3,613 passed / 0 failed / 0 skipped, 199.34 s (out/work/marks/run/m155-list.log, exit 0).
+  The counts of MARKS 154: no test is new, for no code of the game or of the dev page's lay changed.
+- tsc --noEmit: exit 0. npm run build: exit 0 (m155-build.log).
+- NOT RUN: the whole npm test (the lead's rule). NOT PLAYED: nothing was played; no ride was run or stored.
+- src/data/MANIFEST.json does not move (no difference from main 17fae168). No stored ride moves.
+- Free space: 4,968 MB after the build.
+- NO RED FIRST, and why: nothing was built that a test could hold red. The lay is tested in every judged window
+  of config/showcase.json already (the sideways phone among them); what was not done was to read it back from
+  a drawn picture of that window.
+
+WHAT IT HOLDS:
+- dev/status-bar-flush-sheet.py: WINDOWS names the sideways phone (one entry), so the sheets of the row under a
+  boss's bar and their proofs can be asked of it. No other line of code.
+- dev/status-bar-level-faults.txt: one line of the sideways phone.
+- assets-src/marks/proof/: the HELD sheet of MARKS 154 at the plan's 16 px on the computer, 918x3342, 516,461
+  bytes, the very file mailed to the lead at 4:22 AM by his word of 4:21 AM ("commit it with MARKS 155").
+- f46258c5 (after the hand-in 94be2462, no code): one by-eye line of the faults of MARKS 154 and of this
+  report corrected. The lead's word of 4:25 AM: it rides here.
+
+THE SIDEWAYS PHONE, MEASURED by the proofs of the sheet of MARKS 151 (dev/status-bar-level-sheet.py), read back
+from the drawn pictures (m155-sheet.log, exit 0; the stills m155-stills.log, 81 made, exit 0; 40 of them read,
+every one HELD, of one bar, no strip, no order asked; 2556x1179, the plan's chip, 48 px, 3 px a point):
+- each of the 13 rows in each of the three ways is as many marks apart as its words, every pixel of it under
+  the bar and within its breadth (the bar 888 px broad, its left edge at x 834 px);
+- each mark is told by its own pixels (the least clear 2.9 times nearer its own than the next), in the order
+  Bleed, Burn, Chill, Rot, Shock;
+- the first drawn pixel of every row stands in the pixel that holds the bar's left edge, in all three ways;
+- the bare room between two drawn neighbours: A (flush) 9 to 21 px, B and C 9 to 11 px;
+- the tops, bare pixel rows under the bar: A and B 4 to 9, C 4 to 4; the feet: A and B 48 to 52, C 43 to 52.
+THE SAME FIGURES as the upright phone's of MARKS 151 (STATED from my report of it, not measured anew).
+
+THE SHEET of the sideways phone: made, HELD, 1644x2630, uncommitted and unmailed (a sheet by the lead's word).
+My pick: not to send it; it shows nothing the upright phone's sheet of MARKS 151 did not. LOOKED AT by me at
+true size: the head's left half, the rows of one mark in A and B (Bleed to Rot), the last six rows in all three
+ways, the faults' left part. NOT LOOKED AT: the head's right half; the rows Shock, Bleed and Rot, Bleed and
+Chill; column C of the rows of one mark. A FAULT OF ITS WORDS, not mended: the sheet's script and the first
+line of its faults still call A "the working way" (written before the ruling of 3:31 AM that made C the working
+way); to be mended before that sheet is ever sent.
+
+WHAT A FRESH EYE WOULD FAULT (the painter's eye; kinds of kit/FAULTS.md): as on the upright phone, in C the foot
+of the drop stands highest (visible seam or edge, the fault that stays by the ruling of 3:31 AM); in the row of
+five Shock stands over the yellow flowers of this ground and its lower tip is harder to read there (one thing
+reads as another); no pale ground is made.
+
+A FAULT OF MINE, SAID PLAINLY: my low mail of the correction bore the stamp "4:22 AM (clock read)"; the clock
+read 4:21:04 just after it was sent. The stamp was typed, not read.
+
+PICKS (mine): no sheet of the sideways phone sent; nothing of `whole` built further (the lead, 4:25 AM: "if
+whole is ever taken it is by steps").
+
+NOT DONE: nothing wired; the game's row under the bar (ordered of screens_helper_3; I build nothing in src/ui);
+a pale ground; motion; the row over a foe; the pips not mended (ruled); the words of the sheet of MARKS 151
+that call A the working way; the real GPU UNKNOWN (drawn in software); the whole npm test NOT RUN.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3. Working minutes: 7,139.
+
+## MARKS 154: WHOLE PIXELS BY STEPS, RED FIRST ON THE DEV PAGE: THE TIGHT GAP OF MARKS 153 MENDED AT THE PLAN'S 16 PX, NOTHING CHANGED AT 24 PX; THE GAPS DRAWN STILL NOT EVEN TO THE PIXEL; NO SHEET MAILED; A LOOK IN NO ROUND, DEV ALONE (written 4:17 AM MT, Dec 8, 2026, clock read)
+
+My own next row, named in the mail of MARKS 153 (3:58 AM): "whole with the gaps even to the pixel, red first,
+proved at 16 and at 24". No word of the lead on MARKS 153 had come when this was written.
+
+WHAT I NAMED AND DID NOT REACH, said first: the gaps drawn are NOT even to the pixel, at 16 or at 24. What is
+built is the half of it that a rounding of places can give: each gap within half a pixel of the way's.
+
+MEASURED on the tree of a5a99579 (the last commit of code; the commit after it adds this report alone), each
+run ALONE on my machine and niced, nothing beside it:
+- THE LIST: 222 files, 3,613 passed / 0 failed / 0 skipped, 208.58 s (out/work/marks/run/m154-list.log, exit 0).
+  Five more than MARKS 153: the 4 clauses of the new file and its one clause of tests/world/marks/limits.test.ts.
+- tsc --noEmit: exit 0. npm run build: exit 0 (m154-build.log).
+- RED 9fee014d: 5 files, 130 passed / 4 failed (the 4 clauses of the new file, each red under the stub); tsc 0.
+  GREEN 400175a3: the quick list, 27 files, 318 passed / 0 failed / 0 skipped, 18.33 s; tsc 0.
+  The clauses bite: with `steps` made the same as `places` by hand, clauses 1 and 3 fail (then put back).
+- NOT RUN: the whole npm test (the lead's rule). NOT PLAYED: nothing was played; no ride was run or stored.
+- src/data/MANIFEST.json does not move (no difference from main 17fae168). No stored ride moves.
+- Free space: 5,554 MB after the build.
+
+WHAT IT HOLDS (src/world/marks/ and tests/world/marks/ alone; nothing wired; the game's row is not touched):
+- dev/status-bar.ts: `BAR_ROW_WHOLES = ['places', 'steps']`; `whole` of barRowPlaces and layBarRow is a yes or
+  a word. A yes or `places` is MARKS 153 as it was. `steps`: the step from each mark to the next is the nearest
+  whole number of pixels to the way's own step, so each mark is still a whole number of pixels from where it
+  stands as a row of one (the very picture in every row) and each gap is within half a pixel of the way's. A
+  word that is none, or no word, lays the row as without.
+- THE PRICE, held by the test: the roundings add up, so a mark may stand half a pixel from its place in the
+  way for each mark before it.
+- tests/world/marks/status-bar-steps.test.ts (4 clauses, LIMIT_MS 30000 of its own).
+- The plumbing of the dev page (pack-state.ts, pack.ts, status-hand.ts, status-still.mjs `--bar-steps`).
+- dev/status-bar-whole-sheet.py: `--steps` (a third row beside as now and by places, with its own proofs) and
+  `--proofs` (the proofs and their figures, no sheet). Without `--steps` it makes the sheet of MARKS 153 again
+  the same pixels: MEASURED (the two files compared pixel for pixel, 1092x2524).
+- dev/status-bar-steps-faults.txt: what a fresh eye would fault.
+
+THE FIGURES, MEASURED by the script's proofs read back from the drawn pictures (100 stills at each chip, every
+one HELD, of one bar, the three ways; logs m154-sheet.log for 24 px, m154-sheet-plan.log for 16 px), way C:
+- AT 24 px (the middle chip): by places and by steps are ONE picture in all 6 rows proved. Steps changes
+  nothing there. The gaps drawn, of the 5 rows of three marks and more: every gap of a row one number in 4 rows
+  as now, in 0 by places, in 0 by steps (a gap of 4 beside gaps of 5).
+- AT 16 px (the plan's chip): by steps 2 of the 6 rows are another picture than by places (the two rows with
+  Chill). Every gap of a row one number: 1 row of 5 as now, 3 by places, 4 by steps. The most between the least
+  and the greatest gap of a row: as now 1 px, by places 2, by steps 1. Gaps seen: as now 3 and 4; by places 2,
+  3 and 4; by steps 3 and 4. The row of five: as now 3,4,3,3; by places 3,4,3,2; by steps 3,4,3,3.
+- By steps every mark of every row is told by its own pixels, drawn as broad and as high as alone, a whole
+  number of columns off to the pixel (the very pixels no fewer than 30 in 100 at 16 px, 22 in 100 at 24 px);
+  each step within 0.482 px (16) and 0.498 px (24) of the step as now; a mark at most 0.800 px (16) and
+  0.776 px (24) from its place as now.
+- As now at 16 px, as in MARKS 153: 2 of 60 marks not told by their pixels (Shock, half a pixel off).
+
+WHY THE GAPS DRAWN ARE NOT EVEN (READ from the figures, not tested further): the way's gap is no whole number
+of pixels (STATED: barEvenGap of a chip), and a mark on a whole pixel is drawn as broad as alone, a pixel
+broader than the soft mark as now (Rot 21 and 20 at 24 px), which eats a pixel of the gap beside it. To make
+every drawn gap one number the row would have to be laid by the drawn edges of each mark alone, and it would
+then leave the way's places by more than half a pixel. NOT BUILT. My pick: not to build it; by my eye the one
+pixel is not caught at true size.
+
+THE SHEET: none mailed and none committed. At 24 px a sheet of places and steps would be twice the same picture
+(the script refuses it). The sheet that shows the difference is of 16 px on the computer, and a sheet of 16 px
+goes only by the lead's word (3:44 AM): it is made, HELD, proved, 918x3098, and lies uncommitted in
+out/work/marks/b/bar/s154-plan/. LOOKED AT by me at true size: its head, and its last two rows (Chill, Rot,
+Shock; the row of five) but for the top of the first band of the third. NOT LOOKED AT: its first two rows.
+
+WHAT A FRESH EYE WOULD FAULT (the painter's eye on that sheet; kinds of kit/FAULTS.md):
+- visible seam or edge: at 16 px a gap of 4 px between Burn and Chill beside gaps of 3, in all three rows of
+  the sheet; at 24 px with whole a gap of 4 beside gaps of 5. Not caught at true size by my eye.
+- blurry where it should be sharp: as now at 16 px a mark between two pixels is a shade softer than alone
+  (five times larger, in the row of five, Shock's arms a shade greyer); on whole pixels of either word it is as
+  alone. The worst case proved, Shock half a pixel off in the row Bleed, Rot, Shock, is not drawn on the sheet.
+  CORRECTED 4:20 AM (clock read; a fault of mine in the sha handed, 94be2462): I had written "grey and a pixel
+  thicker" of what the sheet does not show. The sheet was made again with its faults under it (918x3342, still
+  uncommitted and unmailed); LOOKED AT WHOLE at true size before the wording of this one line was changed, the
+  last making NOT looked at again (the pictures are the same stills; the words of one line differ).
+- flicker or pop, NOT SHOWN: the price of steps is in motion alone; no motion is made.
+
+PICKS (mine; dev alone):
+- `whole` stays an OFFER in both words; the working way is C as now (the lead's ruling, 3:31 AM, point 1).
+- Of the two words `steps` is the better: never a tighter gap than by places in the rows proved, and the same
+  picture where they do not differ.
+- By the chip: at 16 px on the computer (the plan's, the size of the built row by the lead's word of 3:44 AM)
+  `steps` is the best of the three pictures; at 24 px as now is (its gaps are the most even and the softness is
+  slight).
+- No third word that lays by drawn edges.
+
+NOT DONE: nothing wired; the game's row under the bar (ordered of screens_helper_3; I build nothing in src/ui);
+the iPad and the phones; motion; the row over a foe; the pips not mended (ruled); the real GPU UNKNOWN (drawn
+in software); the whole npm test NOT RUN.
+
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3. Working minutes: 7,127.
+
+## MARKS 153: THE PLACES OF A ROW UNDER A BOSS'S BAR ON WHOLE PIXELS, RED FIRST ON THE DEV PAGE; ONE HELD SHEET; THE SAME PROOFS AT THE PLAN'S 16 PX; A LOOK IN NO ROUND, DEV ALONE (written 3:57 AM MT, Dec 8, 2026, clock read)
+
+My next row, named in the mail of MARKS 152 and said YES by the lead (3:31 AM, point 5: "the places on whole
+pixels: YES, with the line on the row over a foe"). Found in MARKS 152: a mark is not drawn as broad in every
+row, since its place across is no whole pixel.
+
+MEASURED on the tree of 6092d397 (the last commit of code; the commit after it adds this report and the
+proof alone), each run ALONE on my machine and niced, nothing beside it:
+- THE LIST: 221 files, 3,608 passed / 0 failed / 0 skipped, 199.62 s (out/work/marks/run/m153-list.log, exit 0).
+  Four more than MARKS 152: the 3 clauses of the new file and its one clause of tests/world/marks/limits.test.ts.
+- tsc --noEmit: exit 0. npm run build: exit 0 (m153-build.log).
+- RED 85b2dc1f: 4 files, 126 passed / 3 failed (the 3 clauses of the new file, each red under the stub); tsc 0.
+  GREEN 38e56363: the quick list, 26 files, 313 passed / 0 failed / 0 skipped, 13.78 s; tsc 0.
+- NOT RUN: the whole npm test (the lead's rule). NOT PLAYED: nothing was played; no ride was run or stored.
+- Free space 5745 MB at the writing. src/data/MANIFEST.json does not move. No stored ride moves.
+  ONE head over main 17fae168: main was not fetched nor merged again. MARKS 152 (eb5f891a) lies under it.
+
+WHAT IT HOLDS
+- src/world/marks/dev/status-bar.ts: barRowPlaces(..., pip, whole = false) and layBarRow(..., way, order,
+  whole = false). With `whole` each mark stands the nearest whole number of pixels from where it stands as a
+  row of one: the first is not moved, none more than half a pixel. Without it the row is laid as before.
+  Dev alone; nothing of it is in the game.
+- tests/world/marks/status-bar-whole.test.ts, 3 clauses, a time limit of its own (LIMIT_MS): (1) with `whole`
+  every mark of every row a whole number of pixels from its place alone, in every judged window, at every
+  zoom, chip and way, by code and from the pictures, with and without stacks; without it not every mark;
+  (2) no mark moved more than half a pixel, the first not at all, the order kept; (3) WHAT IS LAID: each
+  picture as broad and as high as alone, at its height, a whole number of pixels aside, Chill's pips with it.
+- The dev page: pack-state.ts (Asked.barWhole), pack.ts, status-hand.ts, status-still.mjs (--bar-whole: beside
+  each still with a way one more, `<shot>-whole`; the facts say barWhole). HELD BY NO TEST: no test reaches
+  the dev page; the sheet's proof reads the drawn pictures against it.
+- src/world/marks/dev/status-bar-whole-sheet.py and status-bar-whole-faults.txt: the sheet and its faults.
+
+THE SHEET (one, HELD, the computer at the middle chip of 24 px, way C; assets-src/marks/proof/ and the mail):
+`Dusk Knight - the places of a row under a boss's bar on whole pixels, as now and whole, with the gaps even and the tops level, the computer, the middle chip, look B, the grass, a stand-in of the bar, HELD - 1092x2524.png` (453,434 B).
+Four rows (Bleed, Rot; Bleed, Burn, Rot, Shock; Chill with two pips, Rot, Shock; all five with the pips), each
+at true size as now and whole, and five times larger, the row as now over the row whole; the five marks alone.
+PROVED by the script before it wrote (MEASURED, out/work/marks/run/m153-sheet.log), in ALL THREE WAYS
+(flush, even, level), 67 stills, every one HELD, one bar, no strip, no order asked, 6 rows and the five alone:
+- WITH WHOLE every mark of every row is drawn as broad and as high as alone, in the very rows of pixels, a
+  whole number of columns off, to the pixel; told by its own pixels (the next mark 27.6 times as far); no
+  fewer than 22 in 100 of its pixels are the very pixels of the mark alone (the rest stand over another
+  piece of ground, which shows through them: that share proves no more than it says).
+- AS NOW at most 16 in 100 are, of a mark whose place is not whole; marks not as broad or as high as alone:
+  flush 11, even 8, level 8 (of 60). The farthest a mark stands from itself alone, by the sheet's own
+  measure (0 the very picture, 1 nothing alike): as now 0.095, with whole 0.016.
+- Whole moves a mark at most 0.489 px. The stills DIFFER where the places differ; a row of one is ONE
+  picture; the first mark is the same pixels in both.
+- THE GAPS DRAWN, way C at 24 px: as now 5 px, but one of 4 in the row of five; with whole a gap of 4 beside
+  gaps of 5 in five of the six rows.
+
+THE SAME PROOFS AT THE PLAN'S 16 PX ON THE COMPUTER (the size of the built row, the lead's word of 3:44 AM;
+MEASURED, out/work/marks/run/m153-sheet-plan.log; 67 stills HELD; no sheet of it mailed: a sheet only by
+the lead's word; the script makes it):
+- As now 2 of 60 marks stand so far from themselves alone that their pixels do not tell them from another
+  mark: Shock in the row Bleed, Rot, Shock, in even and in level, half a pixel off (28.50 px from its place
+  alone). The farthest from itself alone: as now 0.177, with whole 0.016. None at 24 px.
+- THE GAPS DRAWN, way C: as now 3 and 4 px (3, 4, 3, 3 in the row of five); with whole 2 to 4 (3, 4, 3, 2 in
+  the row of five; 3, 2 in Chill, Rot, Shock). THE MEND HAS A FAULT OF ITS OWN THERE: a gap of 2 beside 4.
+- Each mark alone, px broad: Bleed 9, Burn 13, Chill 15 (with two pips), Rot 14, Shock 13 (at 24 px:
+  13, 20, 22, 21, 20). Whole moves a mark at most 0.499 px.
+- THE PIPS at 16 px, by my eye on the script's sheet five times larger (not measured): two blue smudges some
+  3 px broad whose outline does not close; at 24 px squares of 4 to 5 px with their outline whole.
+
+THE LINE ON THE ROW OVER A FOE (READ, src/world/marks/status.ts l.471 to 489, layStatusRow): the row is laid
+about the body's middle by a pitch in L and nothing is set on a whole pixel; a body walks by parts of a
+pixel, so a mark over it is drawn anew between pixels at every step. No file outside src/world/marks calls
+layStatusRow (rg): nothing is wired. NOT MEASURED: no still and no film of a walking row was made this rev.
+PICK: no whole pixels over a foe: a row that steps by whole pixels over a body that glides would stutter
+against it (kit/FAULTS.md, motion that stutters or floats). Under the bar the row stands still, so there.
+
+LOOKED AT by me at true size in crops of 1000 px or less: the sheet of 24 px whole (head, the five alone, the
+four rows, the faults). Of the script's sheet of 16 px: the lower three rows only. NOT looked at: the iPad
+and the phones (no still made), the stills of flush and even (proved, not looked at).
+
+WHAT A FRESH EYE WOULD FAULT (the sheet's foot says it in full): as now a mark is not one picture from row
+to row (blurry where it should be sharp), slight at 24 px; with whole the gaps are not even to the pixel
+(visible seam or edge); whole makes a mark one picture, not its sharpest; no motion is shown.
+
+PICKS (each the lead's to refuse)
+- `whole` is an offer, not the working way: at 16 px its gap of 2 beside 4 is worse than what it mends.
+  (game-plan/GAME-PLAN-systems.md l.182, the row under a boss's bar; the lead's ruling of 3:31 AM, point 1,
+  "the gaps even and the tops level".)
+- The rows of the sheet: rows of the rides without Chill and the lay's own with Chill at two stacks (the
+  lead's ruling of 3:31 AM, point 2: Chill never stands without a stack).
+- No whole pixels over a foe (above).
+
+A FAULT OF MINE, said plainly: the first mail of the sizes to kit_builder and screens_helper_3 (3:33 AM)
+named the chip by name and 24 px as my pick on the computer; the lead's word of 3:44 AM sets 16 px for the
+built row. Mended by a second line to both at 3:52 AM (16 and 24 on the computer, 32 the iPad, 48 the
+phones, the last two STATED).
+
+NOT DONE: whole with the gaps even to the pixel (my next row); the iPad and the phones; motion; a sheet of
+16 px mailed; which place across draws a mark sharpest; the row over a foe measured; all carried rows of
+MARKS 152. The GPU stays UNKNOWN (SwiftShader). Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working
+minutes 7,107.
+
+## MARKS 152: THE MOVES OF A ROW UNDER A BOSS'S BAR, COUNTED ON THE RIDES OF MAIN, RED FIRST; ONE HELD SHEET; A LOOK IN NO ROUND, DEV ALONE (written 3:25 AM MT, Dec 8, 2026, clock read)
+
+My own next row, named to the lead in the mail of MARKS 151 under his standing rule ("if I have given you no
+next row, name yours in one line and build it"): over the rides' 801 moments, how often and how far a mark
+that stays moves under the bar in A (flush, the working way), B (even) and C (level). No ruling on MARKS 151
+had come when this was written; nothing here leans on one.
+
+MEASURED on the tree of 65a18ab6 (the last commit of code; the commit after it adds this report and the
+proof alone), each run ALONE on my machine and niced, nothing beside it:
+- THE LIST: 220 files, 3,604 passed / 0 failed / 0 skipped, 193.13 s (out/work/marks/run/m152-list.log, exit 0).
+  Five more than MARKS 151: the 4 clauses of the new file and its one clause of tests/world/marks/limits.test.ts.
+- tsc --noEmit: exit 0. npm run build: exit 0 (m152-build.log).
+- RED 9fa91f5f: 4 files, 125 passed / 3 failed (the 3 clauses of the new file, each red under the stub); tsc 0.
+  GREEN 1af8b773: the quick list, 25 files, 309 passed / 0 failed / 0 skipped, 9.87 s; tsc 0.
+- NOT RUN: the whole npm test (the lead's rule). NOT PLAYED: nothing was played; no ride was run or stored.
+- Free space 3736 MB at the writing. src/data/MANIFEST.json does not move. No stored ride moves.
+  ONE head over main 17fae168: main was not fetched nor merged again.
+
+WHAT IT HOLDS
+- src/world/marks/dev/status-bar-moves.ts: barRowMoves(sink, view, changes, chip, way, pictured, order, first):
+  over a watch's changes, the moments, those at which a mark that stays stands elsewhere across, the marks
+  so moved, how far in all and the farthest one mark at one moment, in shares of the chip. It reckons no
+  place itself: the places are barRowPlaces's own. Dev alone.
+- tests/world/marks/status-bar-moves.test.ts, 4 clauses: (1) a mark that begins or ends LEFT of a staying
+  mark moves it, one to its right moves none, the mark that begins or ends is itself no move, two changes
+  at one tick are one moment; (2) how far, by the boxes and rooms of the marks, one figure in every judged
+  window and at every chip, by code and from the pictures; (3) over the rides of main every way moves a
+  staying mark at the very moments the row grown from a left end does (the record's movesLeft), level
+  moves as even does, even moves the marks less far in all than flush; (4) the figures, held.
+- src/world/marks/dev/status-bar-moves-sheet.py and status-bar-moves-faults.txt: the sheet and its faults.
+- src/world/marks/dev/status-hand.ts, status-still.mjs: the page says back where it last laid the row under
+  a bar (barRowPlaces's own, px of the picture); the still maker writes it into the facts as barPlaces.
+  HELD BY NO TEST: no test reaches the dev page; the sheet's proof reads the drawn pictures against it.
+
+THE FIGURES (MEASURED: the test's fourth clause holds them; the record bears no stacks, Chill is reckoned
+with none; 34 fights, 801 moments):
+- A mark that stays moves at 139 of the 801 moments, 147 marks in all, in A, B and C ALIKE. The even row
+  saves no move: every way grows the row from the bar's left end.
+- How far in all, in chips: from the pictures A 153.42, B and C 142.89 (by code 152.04 and 140.32): about
+  7 in 100 less. A mark that moves goes 1.04 chips in A and 0.97 in B and C on the average
+  (153.42 / 147 and 142.89 / 147; my division of two held figures).
+- The farthest one mark at one moment: A 2.05 chips, B and C 1.76 (by code 2.04 and 1.75).
+- The same figures in every judged window and at every chip (held within the sixth place).
+- 17 changes move a staying mark (a change and its undoing as one); the 4 of most moments hold 108 of the
+  139 (the sheet's script, proved against the record fight by fight).
+
+THE SHEET (one, HELD, the computer at the middle chip; assets-src/marks/proof/ and the mail):
+`Dusk Knight - the moves of a row under a boss's bar as a mark begins or ends, flush, with the gaps even, and with the gaps even and the tops level, the computer, the middle chip, look B, the grass, a stand-in of the bar, HELD - 1167x1378.png` (430,966 B).
+READ BACK from the drawn pictures (px on the computer, the chip 24 px; A | B and C; the page's places in brackets):
+- Bleed, Rot and Bleed, Chill, Rot (Chill begins 24, ends 23): Rot moves 27 (26.4) | 28 (27.9).
+- Rot and Bleed, Rot (Bleed begins 20, ends 10): Rot moves 23 (22.8) | 18 (17.8).
+- Chill and Bleed, Chill (Bleed begins 13, ends 6): Chill moves 23 (22.1) | 19 (18.6).
+- Bleed, Burn, Rot and Bleed, Burn, Chill, Rot (Chill begins 6, ends 6): Rot moves 26 (26.4) | 28 (27.9).
+- Over the 108 moments shown: 25.1 px a moment in A, 23.6 in B and in C.
+PROVED by the script before it wrote (MEASURED, out/work/marks/run/m152-sheet.log): the rule's tally is the
+count's movesLeft fight by fight (139); 28 stills, every one HELD, one bar, no strip, no order asked; the
+marks told by their own pixels (nearest 0.11, the next 2.3 times as far), in one order, the page's places in
+that order; each mark left of a change drawn in the very columns in both rows, each right of it elsewhere, as
+broad within 1 px (4 not as broad to the pixel) and each of its edges as far as the page's places within
+1 px; THE TWO ROWS OF A CHANGE ARE TWO PICTURES in every column; C stands in B's columns in every row.
+The stills were made on the tree of 65a18ab6's drawing code (53 stills, out/work/marks/b/bar/moves-wide).
+
+WHAT I FOUND THAT I DID NOT EXPECT
+- B is not the lesser in every change. Where a mark begins BETWEEN two that stay (Chill between Bleed and
+  Rot, the change the rides hold most), B moves the next mark a pixel or two FURTHER than A; where a mark
+  begins BEFORE the first, B moves the rest about five pixels less. In sum B is a little less.
+- A mark is not drawn as broad in every row: Rot is 21 px alone and 20 px as the second mark, Chill 22 and
+  21. A place across is no whole pixel and the picture is drawn where it falls. Read from the pixels by the
+  script; my eye does not see it at true size. Not mended: whether the places should be set to whole
+  pixels is a question of the drawer and of the look.
+
+LOOKED AT by me at true size, in crops no broader than 1,000 px: the whole sheet (head, the four changes in
+the three columns, the faults). NOT LOOKED AT: any other window (none was made), any motion (none exists).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; by my eye, not measured)
+- flicker or pop: in A, B and C alike a staying mark stands about a chip to the side in one step when a mark
+  before it begins or ends; nothing eases it. This sheet is HELD: how it reads in motion is NOT SHOWN.
+- blurry where it should be sharp: the pixel of breadth above; not seen by my eye at true size.
+- B and C are no remedy of the moves and no worse: my eye does not tell them from A by the move.
+
+PICKS (3)
+- The moves are counted in shares of the chip, so that one figure stands for every window and chip
+  (tests/world/marks/status-bar-moves.test.ts; the chip by name, src/world/marks/status.ts STATUS_MARK).
+- The changes shown are picked by rule from the record, a change and its undoing as one, the 4 of most
+  moments (dev/status-bar-moves-sheet.py PAIRS; the record tests/world/marks/boss-row-rides.json).
+- My pick of A, B, C stands as in MARKS 151 (C, B if the ragged feet are refused): the moves do not turn
+  it, they neither speak for B and C nor against them. What would end the moves is another thing: kept
+  places (the lead's recommendation to Brandon was NO strip and nothing kept; nothing is built).
+- No plan or kit line is cited for these three: I read none for the moves of a row; the order of the row
+  stays the contract's (types.ts l.696, the lead's word of 1:54 AM MT).
+
+STATED, not measured: with stacks, a row whose first mark is Chill begins a little further in (MARKS 150),
+so a move to or from the first place is a little other than counted here. The GPU is UNKNOWN (SwiftShader).
+
+NOT DONE: the iPad and the phones as sheets (the test holds the figures in every judged window); motion or
+a film; the moves with stacks; an easing of a move (not ordered, nothing built); whole pixels for the
+places; all of the NOT DONE of MARKS 151 stands.
+
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 7,075 working minutes at 3:25 AM MT (clock read).
+
+## MARKS 151: THE ROW UNDER A BOSS'S BAR WITH THE GAPS EVEN, AND WITH THE GAPS EVEN AND THE TOPS LEVEL, RED FIRST ON THE DEV PAGE; THREE HELD SHEETS; A LOOK IN NO ROUND, DEV ALONE (written 3:05 AM MT, Dec 8, 2026, clock read)
+
+The lead's YES of 2:35 AM MT ("the marks tops level and the gaps even under the bar, red first on your page, a
+held sheet a window; with it say in one line whether the same levelling would change the marks over a foe")
+and his word of 2:47 AM MT (two lines asked in this report, no build for them).
+
+MEASURED on the tree of 7b86a757 (the last commit of code under test; 06586fec adds the sheets' script, the
+faults and the proofs, the commit of this report this file alone), each run ALONE on my machine and niced,
+nothing beside it:
+- THE LIST: 219 files, 3,599 passed / 0 failed / 0 skipped, 193.76 s (out/work/marks/run/m151-list.log, exit 0).
+  Ten more than MARKS 150: the 9 clauses of the new file and one of tests/world/marks/limits.test.ts, which
+  holds a clause for each file that names a time limit.
+- tsc --noEmit: exit 0. npm run build: exit 0 (m151-build.log).
+- RED 7e7dc8fb: 15 files, 71 passed / 13 failed (the 9 new clauses and the four older clauses that name the
+  ways); tsc 0. GREEN 7b86a757: the quick list, 24 files, 304 passed / 0 failed / 0 skipped; tsc 0.
+- NOT RUN: the whole npm test. NOT PLAYED: no stored ride. src/data/MANIFEST.json does not move; no stored
+  ride moves. Free space 4,009 MB at 3:04 AM MT. Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 7,055
+  working minutes at this writing.
+- ONE sha over main 17fae168 (not merged again); MARKS 150 ba2b78a4 is under it.
+
+WHAT IT HOLDS (dev alone: src/world/marks/status.ts is not touched, the row over a foe is not touched,
+nothing is wired, nothing in src/ui):
+- dev/status-bar.ts, BAR_ROW_WAYS: two ways more after `flush`.
+  `even`: the row of `flush` with ONE LENGTH of bare room between the ROOMS of two neighbours.
+  `level`: `even`, and each mark lifted so that the top of what is drawn of it stands at the top of its chip,
+  the row's own gap under the bar's foot.
+- barMarkRoom(look, pictured, pip): the box about what is drawn of a mark and the MOST pips it may carry.
+  PICK: one breadth for a mark whatever stacks it bears, so that no mark of a row moves as Chill's stacks
+  grow (a clause holds it).
+- barEvenGap(pictured): the least room the chip's row leaves between the rooms of two different marks of the
+  five, in shares of the chip. PICK: no two marks stand nearer than the nearest two do now, and no row grows
+  longer; no length is typed (the plan names a row, not its gaps: GAME-PLAN-systems.md l.182).
+- barRowLift(look, pictured): how far a mark is lifted, its own, the same in every row.
+- barRowPlaces and layBarRow lay the two ways; no strip goes with either.
+- dev/status-still.mjs: --bar-even, --bar-level. dev/pack-state.ts: the two names.
+- tests/world/marks/status-bar-level.test.ts, 9 clauses, each red under the stubs first: the ways are seven;
+  the room of a mark; the one length; the places of even and of level (the first drawn edge at the bar's left
+  edge, one length between rooms, whatever the row, the stacks and the order; the row of five ends within the
+  bar and sooner than flush); level from the pictures (every picture's top at its chip's top; even leaves a
+  mark where flush has it up and down); level by code; a staying mark moves at the very changes it moves with
+  flush; no mark moves as Chill's stacks grow; no strip.
+- dev/status-bar-level-sheet.py, dev/status-bar-level-faults.txt: the sheets.
+
+THE THREE SHEETS, HELD (assets-src/marks/proof/; each says on itself that it is held), columns A flush (the
+working way) | B the gaps even | C the gaps even and the tops level, the bar's left half at true size, 13
+rows: the five alone, the five rows of two and more the rides stand in after most moments, the row of five
+(Chill bearing 2 stacks), and the lay's own rows Chill and Chill, Rot, Shock (Chill bearing 2 stacks):
+- `Dusk Knight - the row under a boss's bar flush, with the gaps even, and with the gaps even and the tops
+  level, the computer, the middle chip, look B, the grass, a stand-in of the bar, HELD - 1167x2134.png`
+  (645,719 bytes); the same name with `the iPad, the plan's chip` `1470x2318` (898,329 bytes) and with
+  `the upright phone, the plan's chip` `1206x2710` (1,073,059 bytes).
+PROVED by the script before it wrote, READ BACK FROM THE DRAWN PICTURES, MEASURED (m151-sheets.log), 40
+stills a window, made on the tree of 7b86a757:
+- every still HELD, one bar, no strip, no order asked; each row as many marks apart as its words, under the
+  bar and within its breadth; each mark told by its own pixels (the least clear 2.1, 1.9 and 2.5 times);
+- the first drawn pixel of a row is ONE pixel in A, B and C: the pixel that holds the bar's left edge, but on
+  the computer in the two rows where Chill is first and bears pips, where it is the next (see the fault);
+- THE BARE ROOM between two drawn neighbours, over all rows, in px: the computer A 5 to 11, B and C 4 to 6;
+  the iPad A 6 to 14, B and C 6 to 8; the phone A 9 to 21, B and C 9 to 11 (one length within the allowance
+  of 2.2, 2.6 and 3.4 px in B and C, not in A);
+- THE TOPS, whole bare pixel rows under the bar: the computer A and B 2 to 4, C 2 to 2; the iPad A and B 3 to
+  6, C 3 to 3; the phone A and B 4 to 9, C 4 to 4 (one line within 1 px in C, not in A nor B);
+- THE FEET, pixel rows under the bar: the computer A and B 24 to 26, C 21 to 26; the iPad A and B 32 to 35, C
+  29 to 35; the phone A and B 48 to 52, C 43 to 52: IN C THE FEET ARE LESS LEVEL THAN BEFORE;
+- every mark of B on the pixel rows it stands on in A; every mark of C in the columns it stands in in B;
+- THE STILLS DIFFER where they should: A and B ONE picture, pixel for pixel, in the 6 rows of one mark and
+  two in the 7 rows of more; B and C two pictures in 13 rows of 13.
+LOOKED AT BY ME at true size, in crops of 1000 px: the computer's sheet whole but the right ends of the
+faults' lines; the iPad's head, its rows Bleed to Bleed, Burn, Rot, Shock in A and B, its rows Bleed to Bleed,
+Rot, Shock in B and C, the lay's two rows and the faults in B and C; the phone's head, its rows Bleed, Burn
+and Chill in A and B, its rows Rot to Bleed, Burn, Rot in B and C, and its rows Bleed, Rot, Shock to the last
+with the faults in all three columns. NOT looked at whole: the iPad's row of five (seen in part), its lay's
+two rows in A, its row Bleed, Burn, Rot, Shock in C; the phone's column A in the rows Rot to Bleed, Burn, Rot
+and its column C in the first three rows (the marks seen, the cuts' right ends not).
+
+WHAT A FRESH EYE WOULD FAULT (by my eye; the kinds of kit/FAULTS.md; on the sheets too):
+- A: the bare room beside the narrow drop is about twice the room between the others, and the tops stand at
+  different depths under the bar's straight foot (empty or unfinished area).
+- B and C: every two marks stand as near as the nearest two of A; the row is shorter and closer set. Whether
+  five so close read as one cluster is the look's to say (one thing reads as another).
+- C: the fault moves from the tops to the feet: the drop, the shortest mark, hangs with its foot highest
+  (visible seam or edge: the row's lower edge is ragged). MEASURED above.
+- B and C keep room beside Chill for the pips it does not bear: beside a Chill with no stack the room is a
+  pixel or two more than between the others (empty or unfinished area).
+- THE COMPUTER, a pip one pixel in (visible seam or edge): see the fault of mine below.
+- THE PIPS READ AS SQUARES at the small chips (one thing reads as another): see the line asked below.
+- HELD: how the row changes as marks begin and end is not shown; the tests hold where a staying mark moves.
+MY PICK OF THE THREE, by eye, his to refuse: C under the bar (the eye measures the row against the bar's
+straight foot, and the ragged feet lie over grass); B if the ragged feet are refused.
+
+A FAULT OF MINE, SAID PLAINLY: the sheet of MARKS 150 held the iPad and the upright phone alone, where the
+bar's edge stands on a whole pixel. ON THE COMPUTER the stand-in's left edge stands on a half pixel (x 647.5)
+and the drawer smooths no pip: MEASURED on this round's stills, the bar's first drawn column is 647 and, with
+Chill the first and bearing pips, the first pip's first column is 648, one pixel in, in A, B and C alike.
+STATED, by reckoning, not measured (the stills of 149's tree are thrown away): before the mending of 150 that
+pip began in column 647. So on the computer the mending of 150 moved the pip a pixel in from a place that was
+level. NOT MENDED: the lay sets places in L and knows no pixel; whether the game's own bar stands on a half
+pixel is UNKNOWN to me (it is not built). Named for the builder of the row in src/ui.
+
+THE LINES ASKED:
+1. WOULD THE SAME LEVELLING CHANGE THE MARKS OVER A FOE (STATED, not built, nothing over a foe is touched):
+   yes, the row over a foe is laid by the same rule (each mark on the middle of its chip, a chip's step apart;
+   status.ts layStatusRow, MARKS 139, taken), so even gaps and level tops would move its marks too; but that
+   row stands on a foot over a head, with no straight edge above it, so the line to level by there would be
+   the feet, which this lay leaves within 2 to 4 px of level under the bar (column A; not measured over a foe).
+2. THE IPAD'S FIRST PIP, FLAT ON TOP (the lead, 2:47 AM): IT IS THE SIZE OF THE CHIP, NOT THE ORDER OF DRAWING.
+   MEASURED by a probe of this round's stills (STATED until a test holds it): the pip is drawn AFTER and OVER
+   the picture in all three windows (against the still of the same row with no stack, what differs is a whole
+   dark ring with its blue middle, lying over the flake's outline). The drawer smooths no pip, so its blue
+   middle is whole pixels: 3 by 3 on the computer (radius 1.7 px), 4 by 4 less a corner on the iPad (2.2 px),
+   a round 7 px high on the phone (3.4 px). On the iPad the dark ring's top runs into the dark outline of the
+   flake's lower arm, so the eye reads a flat top. IT IS A FAULT, named above: one thing reads as another (a
+   round reads as a small square) on the computer and the iPad. The mend is not in my folders alone (how a
+   round is drawn is the drawer's); no build, as ordered.
+3. THE "THIRD PIP" AND THE KEEPER: it has NO row that I can read: I never sent the keeper a line of it, and
+   work/OWED.md in my tree is rev 165 (1:25 AM Dec 7), older than the finding (MARKS 137). PICK: one low line
+   to the keeper with this hand-in, so that it has one.
+
+PICKS (5): the one length is the least room of the chip's row (GAME-PLAN-systems.md l.182 names the row, no
+gap); a mark's room holds the most pips it may carry; level is by the TOPS at the chip's top under the bar;
+C of the three by my eye; the low line of the third pip to the keeper.
+
+NOT DONE: the game's row under the bar (the lead's to order in src/ui; I build nothing there); nothing wired;
+the half pixel on the computer; the pips' squares; the third pip (not mended, as ruled); the order `calm`
+(an offer, nothing more built); motion, how the row changes; a pale ground, the sideways phone; Chill's pips
+in a counted row; whether Chill ever stands without a stack (the lead's to read); the chip's size on the
+computer (Brandon's); FOOT, UNDER, the plain and wide pips and way C of the pips stay until Brandon's pick; the
+pack and the scene item (not ordered); a real GPU (UNKNOWN: every still drawn in software, SwiftShader).
+
+NEXT ROW (my pick, if none is given): THE MOVES. A test first and one held sheet: over the 801 moments of the
+rides of main, how often and how far a staying mark moves under the bar as marks begin and end, in A, B and C
+side by side, so that the tidier row is weighed against the stir it costs.
+
+
+## MARKS 150: A FAULT OF MINE IN THE FLUSH ROW AS HANDED IN MARKS 149, MENDED RED FIRST: CHILL'S FIRST PIP STOOD LEFT OF THE BAR'S EDGE; ONE HELD SHEET BEFORE AND AFTER; A LOOK IN NO ROUND, DEV ALONE (Dec 8, 2026; written 2:43 AM MT, clock read 2:43 AM)
+
+MEASURED on the tree of 4dc8d08f (the last commit of code; the commit of this report adds the proof and this
+file alone), each run ALONE on my machine and niced, nothing beside it:
+- THE LIST: 218 files, 3,589 passed / 0 failed / 0 skipped, 200.37 s (out/work/marks/run/m150-list.log, exit 0).
+- tsc --noEmit: exit 0. npm run build: exit 0 (m150-build.log).
+- THE WHOLE npm test: NOT RUN (the rule of the owners). NOT PLAYED: no ride. The tool's --pins: not run again
+  (no ride and no record moved since MARKS 149).
+- Free space 2,782 MB at this writing (under 4 GB: no fetch was made).
+- Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
+THE FAULT, AND HOW IT WAS FOUND: after the hand-in of MARKS 149 I read the boxes of the five marks for my next
+row (a probe test, not committed) and saw that Chill's pips stand in the lower corners of the mark's box BY
+CODE (status.ts, statusPipParts), which is broader than Chill's picture (the picture's left edge at -0.448 of
+the chip, the box's at -0.479). `flush` set the row by the left edge of the first mark's PICTURE (barMarkBox),
+so with Chill the first of the row and a stack handed its first pip stood left of the bar's edge, by 0.032 of
+the chip. MY MAIL OF MARKS 149 SAID "what is DRAWN of the first mark begins at the bar's left edge": that was
+not true of Chill with a stack. Its sheets did not show it: a row handed from the count bears no stack (said
+there under NOT SHOWN), and the test of MARKS 149 asked the picture's box, not what is laid.
+READ BACK FROM DRAWN STILLS of the tree of MARKS 149 (made before the mending was written; the upright phone
+and the iPad, the plan's chip, Chill with two stacks by hand, alone and the first of three): the row's first
+drawn pixel stands 1 px LEFT of the pixel that holds the bar's edge (x 533 against 534; x 623 against 624).
+The computer: no still of it with pips was made on that tree; by the boxes about 0.8 px at the middle chip
+(STATED).
+
+WHAT IS IN IT (dev alone; nothing wired; status.ts and the row over a foe are not touched)
+- 56fee9fa RED (14 files run: 72 passed / 3 failed, the three in status-bar-flush.test.ts; tsc 0) and
+  3faa84a0 GREEN (23 files run: 294 / 0; tsc 0). Three clauses more in tests/world/marks/status-bar-flush.test.ts:
+  a mark that carries pips is drawn in the box about its picture and its pips (each look of a pip, each count
+  to the most and one over); with Chill's stacks handed, `flush` from the pictures lays nothing left of the
+  bar's left edge and the leftmost thing laid begins at it, whatever the row, in the row's order and in the
+  offered one (read from what the drawer lays: the pictures and the pips' rounds); pictures asked of a sink that
+  lays none: the marks by code, and `flush` by the box of the first mark by code (a second fault of the same
+  kind, found at the writing: layBarRow asked the pictures' boxes of a sink that lays no picture; the dev
+  page's sink lays pictures, so no still showed it).
+  dev/status-bar.ts: barMarkBox(look, pictured, count, pip); barRowPlaces takes the stacks and the pips' look;
+  layBarRow hands them on.
+- 4dc8d08f: dev/status-bar-pips-sheet.py and dev/status-bar-pips-faults.txt.
+
+THE SHEET (assets-src/marks/proof/, HELD, 972x1736, 379,993 B): the upright phone and the iPad, the plan's
+chip; rows: Chill alone; Chill, Rot, Shock; the same three in the order `calm` (Rot first, a row the mending
+must not touch); columns BEFORE (the tree of MARKS 149) | AFTER (MARKS 150); each cell the bar's left end at
+true size and the row's lower left corner larger (a pixel seven broad and high, none smoothed).
+PROVED BY THE SCRIPT BEFORE IT WROTE, read back from the drawn pictures (MEASURED; m150-sheet.log): 24 stills,
+every one HELD, one bar and one look of the pips; the still of no row and the stills of `edge` ONE picture
+before and after; each row under the bar; BEFORE, a row whose first mark is Chill begins left of the pixel
+that holds the bar's edge; AFTER, every row begins in that pixel; such a row DIFFERS before and after (1,560
+and 3,752 pixels on the phone, 697 and 1,675 on the iPad); the row in the order `calm` is ONE picture.
+The after stills were made on 3faa84a0 (4dc8d08f adds the sheet's script alone).
+LOOKED AT BY ME at true size: the whole sheet.
+
+WHAT A FRESH EYE WOULD FAULT (my eye): before, the pip's dark outline stands a pixel past the bar's corner
+(visible seam or edge), hardly seen at true size, plainly in the larger corner; after, it begins at the
+corner and the flake stands a little further in than a mark without pips would. What stays: with Chill the
+first, the row would shift by that little if Chill's first pip came while the mark stands (motion that
+stutters or floats; STATED, stills); whether Chill ever stands without a stack is UNKNOWN (no word of the
+rules hands the stacks yet). The round end of the flake's lower arm between two pips reads as a third pip:
+not mended (the lead's word).
+
+PICK: the row is set by the box about the first mark's picture AND its pips (the lead's word of 1:54 AM: "the
+first marks bare edge comes off the rows start").
+THE LEAD'S MAIL OF 2:35 AM, done here: the one low line to the keeper of work/OWED.md (/root/phase1_mapper,
+2:37 AM): the row under a boss's bar is not drawn by the game and the edge markers do not clear it as built.
+C (the order) is not taken; the offered order stays an offer on my page; nothing more is built for it.
+NOT DONE: the computer on the sheet; motion; a real GPU (UNKNOWN). The list of MARKS 149 stands.
+NOT RUN: the whole npm test; a play of the rides; the tool's --pins.
+NEXT (the lead's YES of 2:35 AM): MARKS 151, the marks' tops level and the gaps even under the bar, red first
+on my page, a held sheet a window, with the line on the marks over a foe.
+
+## MARKS 149: THE ROW UNDER A BOSS'S BAR FLUSH AT THE BAR'S OWN LEFT END, RED FIRST ON THE DEV PAGE; ONE COLUMN MORE IN THE DRAWER'S OWN ORDER ROT, BURN, BLEED, CHILL, SHOCK; THE PROBE OF THE ORDER NOW A TEST ON MAIN'S RIDES (801 MOMENTS); TWO READINGS; A LOOK IN NO ROUND, DEV ALONE (Dec 8, 2026; written 2:25 AM MT, clock read 2:25:01 AM)
+
+MEASURED on the tree of acdac44d (the last commit of code; the commit of this report adds the three proofs
+and this file alone), each run ALONE on my machine and niced, nothing beside it:
+- THE LIST: 218 files, 3,586 passed / 0 failed / 0 skipped, 190.14 s (out/work/marks/run/m149-list.log, exit 0).
+- tsc --noEmit: exit 0. npm run build: exit 0 (m149-build.log).
+- The tool's check of the pins (node src/world/marks/dev/boss-row-count.mjs --pins
+  tests/world/marks/boss-row-rides.json): 21 rides named, 21 the tree's files sha for sha, 0 not, 0 of the
+  tree unnamed, exit 0. It plays no ride.
+- THE WHOLE npm test: NOT RUN (the rule of the owners). NOT PLAYED: no ride was played in this rev (the count
+  is the play of MARKS 148 on c66016f2, main 17fae168 merged under; its figures are held by the test below).
+- Free space 3,797 MB at this writing (under 4 GB: no fetch was made in this rev).
+- Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
+THE ORDER: the lead's mail of 1:54 AM MT: "(a) THE BARS OWN LEFT END IS THE WORKING WAY in every window ...
+(b) YES, flush to the pixel: the first marks bare edge comes off the rows start; red first on the dev page ...
+add ONE column to the held sheet, the bars own left end with the ROW DRAWERS OWN ORDER Rot, Burn, Bleed,
+Chill, Shock (a sort in the drawer on the dev page alone), and turn the probe into a test of the tool on mains
+rides as they are now (the 801 moments), so the figures are MEASURED ... ALSO ASKED, one line each, no build".
+
+THE HAND-IN IS ONE SHA OVER MAIN 17fae1689f179d3a9914e6574024154ef6e00274 (main was not fetched again: no
+mail names a newer main). Over MARKS 148 (55bf05a6): aefbfde8 RED, 65d3d89e GREEN (flush); d3b5ff8e RED,
+19496551 GREEN (the order and the rides' test); acdac44d (the sheet's script and the faults); and the commit
+of this report with the proofs. Against MARKS 148 it moves only src/world/marks/dev/, tests/world/marks/,
+assets-src/marks/proof/ and this report. src/data/MANIFEST.json: NOT MOVED. STORED RIDES: none moves; none
+stored. The contract (types.ts l.696) is not touched. NOTHING IS WIRED; nothing of the game reads any of it.
+
+WHAT IS IN IT
+- aefbfde8 RED (5 files run: 114 passed / 8 failed), 65d3d89e GREEN (122 / 0): a fifth way by name, `flush`
+  (dev/status-bar.ts, BAR_ROW_WAYS): the left edge of what is DRAWN of the first mark is the bar's left edge;
+  the others a step apart; no strip. The box a mark is drawn in is its picture's fitted box where the register
+  holds its frame and pictures are asked, else the box of the mark by code (barMarkBox).
+  tests/world/marks/status-bar-flush.test.ts, 5 clauses: the ways are five by name and `flush` lays as many
+  marks; the box a mark is drawn in; the first mark's drawn left edge is the bar's whatever the row, by code and
+  from the pictures; a staying mark moves at the very changes it moves with `edge`; no strip goes with it.
+- d3b5ff8e RED (6 files run: 124 passed / 7 failed), 19496551 GREEN (23 files run: 291 / 0):
+  BAR_ROW_ORDERS = contract (the row's own) and `calm` (Rot, Burn, Bleed, Chill, Shock), barRowInOrder, the
+  order handed through barRowPlaces and layBarRow (a sort in the drawer of the dev page alone);
+  dev/row-changes.ts movesInOrder(changes, order, first); dev/status-still.mjs --bar-order <name> (a shot of
+  every way again in that order); dev/boss-row-count.mjs writes each ride's sha256, --of "<words>" and
+  --pins <file>. tests/world/marks/status-bar-order.test.ts (4 clauses), two clauses more in
+  status-row-changes.test.ts, tests/world/marks/boss-row-rides.test.ts (3 clauses) over the record
+  tests/world/marks/boss-row-rides.json (124,833 B, the tool's own writing).
+  MY MISTAKE, said in the commit: the last line of one clause of the walk was wrong in my test at RED and was
+  changed at GREEN ("the reversed order moves fewer"); the code was not bent to it.
+- acdac44d: dev/status-bar-flush-sheet.py and dev/status-bar-flush-faults.txt (the sheets below).
+
+THE ORDER, MEASURED BY THE TEST (boss-row-rides.test.ts hands every fight's changes to the counter again and
+asks the tool's own figures back; then counts the orders): 21 rides (2 with no fight:
+replays/la1-1-death-revive.json, replays/la1-1-death.json), 708,441 steps, 34 fights, 801 moments (446 a
+mark begins, 376 a mark ends), 567 moments move a staying mark in the row as now (about the bar's middle),
+and from a left end:
+  the contract's order (Bleed, Burn, Chill, Rot, Shock)                 139
+  the offered order (Rot, Burn, Bleed, Chill, Shock)                      64
+  the kinds that change most last (Burn, Rot, Chill, Bleed, Shock)       166
+  the fewest of all 120 orders (Rot, Bleed, Burn, Chill, Shock; alone)    61
+  the most (an order with Shock first)                                   517
+Changes by mark: Bleed 245, Burn 16, Chill 152, Rot 49, Shock 360. THE OFFERED ORDER IS NOT THE FEWEST: it is
+the third fewest. The "46" of my probe was on the 690 moments of the rides before round T58; on main's rides
+as they are it is 64.
+WHAT THE TEST DOES NOT DO, and why: it plays no ride and reads no ride file. A play of the 21 rides is about
+13 minutes (too long for a list every owner runs), and a clause on the rides' sha256 would go red at every
+re-recording of a ride by its owner, a red that is no fault of the marks. So the record is pinned by sha256 in
+its own file and the PINS are the tool's check, run by hand at the hand-in (above, 21 of 21). If a ride of
+main is recorded anew the figures are of the old ride until the tool counts again (--recount --out): STATED.
+
+THE THREE SHEETS (assets-src/marks/proof/, all HELD, look B, the grass, a plain stand-in of the bar, the row
+handed by hand, the bar's left half at true size; 34 stills each):
+- the computer, the middle chip, 1167x1918, 600,638 B
+- the iPad, the plan's chip, 1470x2102, 823,866 B
+- the upright phone, the plan's chip, 1206x2446, 980,239 B
+Columns: A the row as it was laid at the bar's own left end in MARKS 148 (`edge`) | B `flush`, the working
+way | C `flush` in the offered order. Rows by a rule from the count's file: each of the five alone, the five
+rows of two marks and more the rides stand in after most moments, the row of five; each row says after how
+many of the 801 moments the rides stand so (Bleed 143, Bleed+Burn+Rot 115, Bleed+Rot 115,
+Bleed+Burn+Rot+Shock 101, Bleed+Rot+Shock 61, Bleed+Chill 44, Rot 30, Chill 22, Shock 8, Burn 3, five 1).
+The stills were made on the drawing code of 19496551 (acdac44d adds the sheet's script alone).
+PROVED BY THE SCRIPT BEFORE IT WROTE, read back from the DRAWN pictures (MEASURED; log
+out/work/marks/run/m149-sheets.log): every still HELD, of one bar, no strip; each row as many marks apart as
+its words, every pixel of it under the bar and within its breadth; which mark stands where, told from its own
+pixels against the stills of the five alone (least clear tell 2.1 / 1.8 / 3.1 times nearer its own than the
+next); the first drawn pixel of B and C in the pixel that holds the bar's left edge, A further in; the marks
+a step apart; B and C ONE picture pixel for pixel in the 6 rows where the two orders agree and two in the
+other 5; a mark that keeps its place between two rows is one picture in both (A 26, B 26, C 23 pairs).
+READ BACK, the first drawn pixel in from the bar's left edge: A the computer +1.5, +2.5, +5.5 px by the first
+mark; the iPad +2, +3, +7; the upright phone +2, +4, +5, +11. B and C: -0.5 px on the computer (the bar's edge
+stands at x 647.5, so the pixel that holds it), +0 on the iPad and the phone. The step 26.4 / 35.2 / 52.8 px.
+The order read from the picture: A and B Bleed, Burn, Chill, Rot, Shock; C Rot, Burn, Bleed, Chill, Shock.
+A MISTAKE OF THE MAKING, mended before a sheet was mailed: the first tell of a mark, by its mean colour, did
+not hold (the marks of look B are pale; 1.5 to 1.7 times); it was replaced by the likeness of each mark's
+changed pixels against the stills of the five alone.
+
+LOOKED AT BY ME at true size, of the final sheets, in cuts of 980 px: the computer whole but the right
+187 px of its upper half (the right end of column C of the single rows) and its last 18 px; the iPad whole
+but the right 490 px of its last 202 px (the right part of the faults); the upright phone: columns A and B
+whole and the first 124 px of column C, the left 980 px of the faults, and of the right 226 px the row of
+five and the faults. NOT LOOKED AT on the final sheets: those parts of the computer and the iPad; on the
+phone the right 226 px (the rest of column C) of the rows above the row of five.
+
+WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (my eye, not measured; the same words stand on
+the sheets):
+- B cures (visible seam or edge): in A the first drawn pixel stood in from the bar's edge by another breadth
+  for another first mark, Bleed's narrow drop the farthest; in B every row begins at the bar's corner, with
+  one mark as with five. Plainest on the upright phone (Bleed 11 px in, in A).
+- B costs (motion that stutters or floats; STATED, these are stills, the dev test holds the rule): when the
+  first mark goes or a new first comes, the staying marks move by a whole step and by the difference of the
+  two firsts' bare edges, not by a clean step.
+- Both (visible seam or edge): the marks keep their own breadths inside their chips: Bleed's narrow drop
+  leaves a wider bare gap beside it than the round Rot, at the row's start in B and inside the row in C; and
+  the marks' tops stand at different depths under the bar (the drop and the star lower than the flame and the
+  flake), so the row's upper line is not level against the bar's straight foot. SEEN, NOT BUILT.
+- C costs (one thing reads as another): the row over a foe keeps the contract's order, so the same marks
+  stand in one order over a foe and in another under the bar.
+- (does not match the approved picture): UNKNOWN, no approved picture shows a row under the bar.
+- Chill's two blue pips show in the row of five alone; the third pip is not mended (the lead's word).
+
+PICKS
+- PICK 1: B (`flush`) the working way, as ruled (the lead's mail of 1:54 AM, (a) and (b)).
+- PICK 2: C only together with the same order over a foe, one order of the view everywhere; the plan names
+  one row in two places and no order (game-plan/GAME-PLAN-systems.md l.182 "Icons sit in a short row above the
+  foe and under a boss's bar"). Then the offered order as well as the fewest: 64 against 61 is three moments
+  in 34 fights, and UNKNOWN on other rides. If one order everywhere is not wanted: keep the contract's under
+  the bar.
+- PICK 3: the test plays no ride (above), the pins are the tool's check by hand.
+
+THE TWO READINGS (STATED: read in the code, nothing built, nothing measured)
+1. The row under the real bar would be drawn by src/ui/binders/boss_bar.ts, the binder of the screen
+   `boss_bar`: it sets the name and the fill of the composed layouts src/ui/layouts/boss_bar/bar_*.json, which
+   hold no element for status icons; which bar stands is src/ui/flow.ts (standingBar). Whose: kit/PROGRESS.md
+   l.829 says the binder was written by "the rider and field agent" for the app's agent, so it is the
+   Builder team's, under src/ui/ (not mine, rule 47). The plan: game-plan/GAME-PLAN-systems.md l.556 "Boss
+   bar | Name, big health bar, status icons".
+2. The upright phone, the dread bar: its box [178, 175.5, 199, 36] pt ends at 211.5 pt; a row of the plan's
+   chip reaches about 17.5 pt under a bar (52.5 px at 3 px a point, read on the dev stills), so to about
+   229 pt. The first boss's lesson plate (src/ui/layouts/teach_captions/teach_first_boss_upright_phone.json,
+   box [22.5, 237, 348, 50.5]) begins at 237 pt: the row CLEARS it by about 8 pt by this reading. The edge
+   markers do NOT clear it as built: src/ui/edge-marker.ts clearOfHud sets a top marker under the HUD's shown
+   parts by the inset `edge_marker_inset_below_top_hud_L` (about 9.6 pt at the widest view on the phone, less
+   than the row's 17.5 pt) and knows no row that is not a part of the layout; the row must be a part of the
+   HUD's layout (and the HUD's top grow by it) for a top marker to clear it.
+
+NOT DONE: the game's row under the bar (the UI's; nothing wired); the order is not ruled; the chip's size on
+the computer is Brandon's; motion and film; the pale ground and the sideways phone on these sheets; Chill's
+pips in a counted row; the twins' bar, a lord's phases, the dread bar's taller box drawn; the slots left of
+the bar on the upright phone; the marks' uneven tops and breadths under the bar; the third pip; FOOT, UNDER,
+the plain and the wide pips and way C of the looks stay until Brandon's pick; the pack and the scene's item
+(NOT ORDERED); a real GPU (UNKNOWN: the stills are SwiftShader's, chromium 159.0.8154.6).
+NOT RUN: the whole npm test; a play of the rides; any run on another machine or a real GPU.
+MY NEXT ROW, if none is given: the marks' tops level under the bar and the bare gaps even (each mark set by
+its drawn box, not by its chip), red first on the dev page, a held sheet a window; dev alone.
+
+## MARKS 148: WHERE THE ROW UNDER A BOSS'S BAR BEGINS: A FOURTH WAY, FROM THE BAR'S OWN LEFT END, RED FIRST ON THE DEV PAGE; A SHEET A WINDOW; THE PLAN NAMES NO ORDER; THE BAR IS AS WIDE FOR EVERY BOSS; MAIN 17fae168 MERGED UNDER IN ONE SHA; A LOOK IN NO ROUND, DEV ALONE (Dec 8, 2026; written 1:47 AM MT, clock read 1:47:52 AM)
+
+MEASURED on the tree of ff14c911 (the last commit of code; the commit of this report adds the three proofs
+and this file alone), each run ALONE on my machine and niced, nothing beside it:
+- THE LIST: 215 files, 3,569 passed / 0 failed / 0 skipped, 179.49 s (out/work/marks/run/m148-list2.log,
+  exit 0). The same list on 196b1590, before the mending: 215 files, 3,569 / 0 / 0, 179.73 s (m148-list.log).
+  On the merge c66016f2: 214 files, 3,564 / 0 / 0, 203.37 s (m148-merge-list.log).
+- tsc --noEmit: exit 0. npm run build: exit 0 (m148-build.log).
+- THE WHOLE npm test: NOT RUN (the rule of the owners). Free space 4521 MB at this writing.
+- Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3.
+
+THE ORDER: the lead's mail of 1:10 AM MT ("RULED: (d), the row grown from a kept left end, is the WORKING WAY
+for the row under a bosss bar; kept places are dropped ... NOTHING IS WIRED before I have looked at MARKS 148.
+FOR MARKS 148, three things more": (1) a column of the row grown from the bar's own left end, in the windows
+I lay anyway; (2) does the plan name the order of the five, and the count with the kinds that change most
+last; (3) which bar the row stands under and how wide) and his mail of 1:04 AM (main is 17fae168, round T58;
+the next hand-in ONE sha over it, measured anew; say whether src/data/MANIFEST.json moves; name the stored
+rides that move; store no ride).
+
+THE HAND-IN IS ONE SHA OVER MAIN 17fae1689f179d3a9914e6574024154ef6e00274: main was fetched by its full sha
+and merged under MARKS 147 (981dd32e) in ONE new sha, c66016f2; over it e78532c4 RED,
+dc574e17 GREEN, 196b1590 and ff14c911 (the sheet's script; see MY MISTAKE), and the commit of this report
+with the proofs. Against main the sha moves only src/world/marks/, tests/world/marks/, assets-src/marks/,
+this report and my one lent row in tests/sim/cards/outside-rides.list.ts (lent Dec 7, 10:27 PM; a part of
+MARKS 139, taken). src/data/MANIFEST.json: NOT MOVED by this sha (main's own). STORED RIDES: none moves by
+this sha; none stored; NOT PLAYED.
+
+WHAT IS IN IT (dev alone; nothing of the game reads any of it; nothing is wired; no order is laid):
+- e78532c4 RED (4 files run, 110 passed / 6 failed) and dc574e17 GREEN (116 / 0):
+  tests/world/marks/status-bar-edge.test.ts, 4 clauses: the ways are four by name and `edge` lays as many
+  marks as the row holds; the left edge of the first mark's chip is the left edge of the bar, whatever the
+  row, the others a step apart in the row's order, the row of five within the bar's breadth; `edge` is
+  `left` moved as a whole, so the same marks move at the same moments by the same whole step; no strip goes
+  with it. The ways' line of status-bar-kept and status-bar-left is four.
+  dev/status-bar.ts, BAR_ROW_WAYS is close, kept, left, edge, and barRowPlace gives the bar's left edge too;
+  dev/pack-state.ts, Asked.barWay takes `edge`; dev/status-still.mjs --bar-edge (stills ...-edge).
+- ff14c911: dev/status-bar-begins-sheet.py and dev/status-bar-begins-faults.txt (the sheets below).
+
+MY MISTAKE, MENDED IN THE SAME HAND-IN: 196b1590 wrote the new script and its faults over
+dev/status-bar-ends-sheet.py and dev/status-bar-ends-faults.txt, which are the tool of MARKS 142 (I did not
+look whether the names were taken). ff14c911 gives both back as they stood (git diff dc574e17 ff14c911 names
+two files, both new) and holds the new ones under names of their own. The sheets were made again by the
+renamed script and are byte for byte the sheets I had looked at (sha256 of each compared at the prompt).
+A SECOND THING I MET: after the merge the five pictures of assets-src/marks/status/ were not on my disk (the
+sparse checkout held them back), and the first two runs of the stills ended "exit 1" for it; I took the five
+out of the index's skip and checked them out; no file of the repo changed (git status clean). Whether they
+were on the disk at the list of the merge (3,564 / 0) is UNKNOWN; they were at both lists below.
+
+(1) THE SHEETS, A SHEET A WINDOW, HELD (assets-src/marks/proof/; each under 3 MB):
+- "Dusk Knight - where the row under a boss's bar begins in three ways, as now, from a kept left end, from
+  the bar's own left end, the computer, the middle chip, look B, the grass, a stand-in of the bar, HELD -
+  917x2124.png" (1,223,418 bytes, sha256 2f125205ba9f73ec): the computer at the lead's recommended chip.
+- "... the iPad, the plan's chip ... HELD - 1112x2418.png" (1,812,537 bytes, sha256 46aea31bb104a7be).
+- "... the upright phone, the plan's chip ... HELD - 929x2888.png" (2,003,640 bytes, sha256
+  1794f766b09cd9b2).
+Each: THE WHOLE BAR AT TRUE SIZE, and under each number of marks, one to five, the same row three times one
+under the other: AS NOW, FROM A KEPT LEFT END (d), FROM THE BAR'S OWN LEFT END. The rows are the count's, by
+a rule the script holds (the first row of that many marks in the Ogre's stretch, else in the first counted
+fight that holds one): Shock; Burn, Shock; Bleed, Burn, Rot; Bleed, Burn, Rot, Shock (fight 2 of
+judged/la1-1-none-seed-20261203-wide.json) and the five (the Ogre's fight 2 of
+judged/la1-10-all-seed-20261203-ipad.json, the one counted fight that holds five). Over each cut three ticks
+of the sheet's own: the bar's left end, middle, right end.
+WHY NOT THE SHEET I NAMED (the lines a moment of MARKS 147 on the tablet and the upright phone): a cut that
+shows where a row begins must show the whole bar, and every line of the two parts in three ways at the whole
+bar is 6 to 11 MB of grass by my reckoning, over the 3 MB of a proof. So: the whole bar, five rows. The
+lines a moment on the tablet and the phone are NOT MADE.
+
+MEASURED by the script from the drawn stills before it wrote (out/work/marks/run/m148-sheets.log, three
+times "exit 0"; the stills: m148-stills-wide.log 23 stills and m148-stills-dev.log 46 stills, each "exit 0",
+each made alone and niced on dc574e17's drawing code, which the later commits do not touch), in each window:
+- 16 stills, every one HELD, of one bar, with no strip, the way and the words of each in the facts;
+- each row in each way as many marks apart as its words, every pixel of it under the bar and within the
+  bar's breadth;
+- every mark within the allowance of its way's place (1.5 px at a chip of 24 px, grown with the chip; the
+  most met 0.4 px on the computer, 0.6 on the iPad, 0.7 on the upright phone);
+- two ways are ONE picture, pixel for pixel, only where the rule gives the same places: as now and (d) in 1
+  of 5 rows (the five); the bar's own left end with either in none;
+- from a left end a mark that keeps its place between two rows of the sheet is one picture in both, pixel
+  for pixel: 7 pairs in (d), 7 from the bar's own left end.
+READ BACK from the drawn pictures (px; the first drawn pixel in from the bar's left end / the middle of the
+drawn row from the bar's middle):
+  the computer, bar 625 px = 625 pt, chip 24 px, row of five 122 px drawn = 20 in 100 of the bar
+    marks   as now            (d)               the bar's own left end
+    1       +302.5 /   0.0    +249.5 /  -53.0   +2.5 / -300.5
+    2       +289.5 /   0.0    +250.5 /  -39.5   +2.5 / -287.0
+    3       +279.5 /  +1.5    +253.5 /  -24.5   +5.5 / -272.5
+    4       +266.5 /  +1.5    +253.5 /  -11.5   +5.5 / -259.5
+    5       +253.5 /  +2.0    +253.5 /   +2.0   +5.5 / -246.0
+  the iPad, bar 800 px = 400 pt, chip 32 px (2 px a point), row of five 162 px = 20 in 100
+    1       +387 /   0.0      +317 /  -70.0     +3 / -384.0
+    2       +370 /  +0.5      +317 /  -52.5     +3 / -366.5
+    3       +356 /  +2.5      +321 /  -33.0     +7 / -346.5
+    4       +339 /  +2.5      +321 /  -15.5     +7 / -329.0
+    5       +321 /  +2.0      +321 /   +2.0     +7 / -311.5
+  the upright phone, bar 597 px = 199 pt, chip 48 px (3 px a point), row of five 244 px = 41 in 100
+    1       +279 /   0.0      +173 / -106.0     +4 / -274.5
+    2       +253 /   0.0      +174 /  -79.0     +5 / -248.0
+    3       +233 /  +3.5      +180 /  -49.0     +11 / -218.0
+    4       +206 /  +3.0      +180 /  -23.0     +11 / -192.0
+    5       +180 /  +3.5      +180 /   +3.5     +11 / -165.5
+So "flush" is not flush to the pixel: the marks do not fill their chips, and the first drawn pixel stands
+2.5 to 5.5 px in on the computer, 3 to 7 on the iPad, 4 to 11 on the upright phone, by which mark is first
+(Bleed's narrow drop the farthest).
+
+(2) THE ORDER OF THE FIVE, BY READING (STATED): THE PLAN NAMES NONE. game-plan/GAME-PLAN-systems.md l.182:
+"Icons sit in a short row above the foe and under a boss's bar. Each is told apart by its shape, never by
+colour alone."; l.556, the boss bar: "Name, big health bar, status icons". Its table of the statuses (l.170
+to l.178) lists Bleed, Burn, Chill then Freeze, Shock, Smite, Rot, as a table, not as a row. The order the
+row has is the contract's: src/sim/contract/types.ts l.696, SHOWN_STATUSES (bleed, burn, chill, frozen, rot,
+shock, smite, slow, root; "the order the scene draws them in"), of which status.ts takes the five
+(STATUS_MARK_LOOKS: Bleed, Burn, Chill, Rot, Shock).
+THE COUNT WITH THE KINDS THAT CHANGE MOST LAST (STATED: probes typed at the prompt on the counts' files; no
+test holds them; nothing of an order is laid):
+- on the 690 moments of MARKS 145 (m147-rides.json; rides no longer on main, see below): changes by mark
+  Shock 295, Bleed 206, Chill 176, Rot 22, Burn 11. A staying mark moves from a left end at 139 moments in
+  the order as it is; at 164 with the kinds that change most last (Burn, Rot, Chill, Bleed, Shock): WORSE
+  than as it is. The fewest of all 120 orders is 46 (Rot, Burn, Bleed, Chill, Shock); the most 455 (Shock
+  first).
+- on the 801 moments of main as it stands (m148-rides.json): Shock 360, Bleed 245, Chill 152, Rot 49, Burn
+  16. 139 as it is; 166 with the kinds that change most last; the fewest 61 (Rot, Bleed, Burn, Chill,
+  Shock); the most 517.
+WHY "most last" is not the best: a mark's coming moves only the marks that STAND to its right at that
+moment, so what counts is not how often a kind changes but how often it changes while a kind after it
+stands. Rot and Burn change seldom and stand long: put first they are never moved and seldom move the
+others; put last they are moved by every coming and going before them. The best orders set the
+long-standing kinds first and Shock last.
+
+(3) WHICH BAR, AND HOW WIDE, BY READING src/ui (STATED; the UI's numbers, not mine: flow.ts standingBar,
+hud-top.ts barKindOf, layouts/boss_bar/*.json, the element "boss health bar"): the row stands under the
+health bar of the top strip's boss bar. A plain boss or a giant takes bar_giant (the sheets' stand-in); a
+stronger form bar_dread; a lord bar_lord_phase or bar_lord_guarded; a runner bar_runner_*; the twins
+bar_twin. EVERY kind lays the health bar at the same left and breadth in a window:
+    the computer        x 647.5, 625 pt of 1920 (a third of the window)
+    the iPad            x 312,   400 pt of 1024 (two fifths)
+    the sideways phone  x 278,   296 pt of 852  (a third)
+    the upright phone   x 178,   199 pt of 393  (a half; right of the slots, plan l.556: "On the upright
+                        phone it fills all the space right of the slots")
+The heights differ: the giant's 38 / 24 / 16 / 16 pt, the dread bar's 85 / 53.5 / 36 / 36 pt (its row would
+stand lower); on the upright phone the bar's y differs by kind. So the giant's bar of the sheets is as wide
+as every other: there is no narrower boss bar in a window. A row of five at the plan's chip is 86.4 pt of
+chips: 14 in 100 of the computer's bar, 22 of the iPad's, 29 of the sideways phone's, 43 of the upright
+phone's; at the middle chip on the computer 129.6 px, 21 in 100.
+
+THE COUNT ANEW ON MAIN'S RIDES (STATED: the tool's run, out/work/marks/run/m148-count.log, exit 0, alone;
+m148-rides.json; the counter is held by a test, no test holds a ride's figure): T58 recorded the rides anew
+and added four judged ones. 21 rides, 34 fights, 801 moments (446 begin, 376 end); a staying mark moves at
+567 as now, at 139 from a left end (either left end: the test's clause), at 0 with kept places; 39 times a
+mark that had ended began again within 0.25 s. The Ogre's fight of the stretch (fight 2 of
+judged/la1-1-none-seed-20261203-wide.json) is unchanged, 34 moments, 32 / 1. Castellan Vane's fight (fight
+3 of judged/la1-10-all-seed-20261203-ipad.json) is ANOTHER FIGHT now: 135 moments, 134 move as now, 8 from
+a left end (it was 131 / 130 / 36), and it holds no row of five. So THE FIGURES OF MARKS 145 (690 moments,
+490 / 139 / 0) AND THE WORST SPAN ON THE SHEETS OF MARKS 146 AND 147 ARE OF RIDES NO LONGER ON MAIN; those
+sheets stand as pictures of what such a span looks like, not of a ride of main. Of the 34 fights 29 never
+hold more than three marks at once, 4 hold four, 1 holds five (a probe of the file, STATED).
+
+BY EYE (kinds of kit/FAULTS.md; LOOKED AT at true size in cuts of 1000 px or less. On the first making,
+without the faults and with the figures beside the cuts in whole numbers: the computer's sheet whole, the
+iPad's right 1,000 px whole, the upright phone's first and last third. On the last making: the foot of each
+with the faults, the words beside the computer's first two rows, the iPad's left 560 px down to its third
+row, the upright phone from its second row to its fifth. NOT LOOKED AT on the last making: the cuts of the
+computer and of the iPad again (the stills are the same; the script changed only the words beside them),
+the left 112 px of the iPad's sheet below its third row, the words beside the upright phone's first row.
+The sheets made by the renamed script are byte for byte those. The faults stand on the sheets, a line a
+window):
+- FROM THE BAR'S OWN LEFT END reads as meant: the row begins at a place the eye can see, the bar's corner,
+  as a line of words set flush under a heading; one mark and five begin at the same spot. (d) begins at a
+  spot nothing marks: with one, two or three marks it reads as a row meant for the middle and laid a little
+  off it (one thing reads as another). And one to three marks is the common case (29 of 34 fights).
+- ITS COST (visible seam or edge): almost flush, not flush (the read-back above); and the name stands over
+  the bar's middle while the row stands under its left end.
+- UNDER THE WIDE BARS (the computer, the iPad) a lone mark from the bar's own left end stands half the bar
+  from the name and from the end of the health, the rest of the underside bare: it reads as room, not as a
+  hole. UNDER THE NARROW BAR (the upright phone) the row of five is two fifths of the bar and the row reads
+  as a part of the bar; (d)'s lone mark a third of the way along is the plainest "not yet filled" there.
+- BOTH LEFT ENDS are equally still; the choice is of the hang alone.
+
+PICKS (mine; the lead's to rule, Brandon's to refuse; nothing wired):
+- FROM THE BAR'S OWN LEFT END over (d), in every window (game-plan/GAME-PLAN-systems.md l.182 and l.556 name
+  the row "under a boss's bar" and no place along it). If taken, the first mark's own bare edge is to be
+  taken off the row's start so that it is flush to the pixel: NOT BUILT.
+- THE ORDER stays the contract's (types.ts l.696) until a ruling: the plan names none; "most last" is worse
+  than as it is; the better orders (Rot and Burn first, Shock last) are a change of the contract's order,
+  not mine to make.
+- The computer's sheet at the middle chip (the lead's recommendation of 10:50 PM Dec 7), the iPad and the
+  upright phone at the plan's chip (his word: "the phones and the iPad keep the plans number").
+
+NOT DONE: nothing wired, no order laid, no ride stored or played; the lines a moment on the tablet and the
+upright phone (see above); the sideways phone; motion; the pale ground; the game's own bar and its ends,
+the dread bar's taller box, a lord's and the twins' bars; the slots left of the bar on the upright phone;
+Chill's pips in a row; the row flush to the pixel; a test that holds a ride's figure; the GPU is UNKNOWN
+(SwiftShader); the whole npm test NOT RUN.
+
+## MARKS 147: A THIRD WAY OF THE ROW UNDER A BOSS'S BAR, GROWN FROM A KEPT LEFT END, RED FIRST ON THE DEV PAGE; ITS MOVING MOMENTS COUNTED; THE SHEET OF MARKS 146 IN THREE WAYS; A LOOK IN NO ROUND, DEV ALONE (Dec 8, 2026; written 12:59 AM MT, clock read 12:59:38 AM)
+
+THE ORDER: none of the lead's; my own row, named in the mail of MARKS 146 (12:40 AM MT) under his rule "if I
+have given you no next row, name yours in one line and build it". No mail of the lead has answered MARKS 146
+at this writing. MARKS 146 (422ccbf8) is under it, not merged with main since.
+
+WHAT IS IN IT (3 commits over 422ccbf8, and the proof with this report; dev alone, nothing of the game reads
+any of it):
+- 7be8591c RED (3 files, 8 passed / 6 failed) and ad31828e GREEN (14 / 0):
+  tests/world/marks/status-bar-left.test.ts, 4 clauses: the ways are three by name, `left` lays as many marks
+  as the row holds and the row of five is the row as now, part for part; the first mark of any row stands
+  where the first of the five stands and the others follow a step apart in the row's order; as a mark ends
+  every mark to its left stands and every mark to its right goes one whole step left; the offered strip is
+  that of the row of five, as with kept places. tests/world/marks/status-bar-kept.test.ts: the ways' line is
+  three. tests/world/marks/status-row-changes.test.ts: a clause for `movesLeft`, the moments at which a mark
+  that stays would move in such a row.
+  dev/status-bar.ts, BAR_ROW_WAYS is close, kept, left; dev/row-changes.ts, RowTold.movesLeft;
+  dev/pack-state.ts, Asked.barWay takes `left`; dev/status-still.mjs --bar-left (stills ...-left);
+  dev/boss-row-count.mjs --recount <count's file> [--out]: plays no ride, adds movesLeft to each fight from
+  the changes the count wrote, and stops if a fight's changes do not give back its own begins, ends, moments
+  and moves.
+- 7607405e: dev/status-bar-stretch-sheet.py --ways close,kept[,left]; dev/status-bar-left-faults.txt.
+  With the two ways the script writes the sheet of MARKS 146 again with no pixel differing (a probe at the
+  prompt at 12:48 AM, the two pictures compared; no test holds it).
+
+THE RULE OF THE THIRD WAY: the five places are those of kept places (laid about the bar's middle, a step of
+the row apart). The first mark a row shows stands at the first of the five, the next a step right of it, and
+so on in the row's order (Bleed, Burn, Chill, Rot, Shock: STATUS_MARK_LOOKS). So there is no hole, a row of
+five is the row as now, and a coming or going moves only the marks to its right, each by one whole step.
+
+THE RECOUNT (STATED: the tool's recount of the count's file of MARKS 145, out/work/marks/run/m147-recount.log,
+exit 0, m147-rides.json; the counter is held by a test, no test holds a ride's figure): 17 rides, 30 fights,
+690 moments; a mark that stays moves at 490 as now, at 139 from a kept left end, at 0 with kept places. The
+Ogre's fight (fight 2 of judged/la1-1-none-seed-20261203-wide.json): 32, 1, 0 of 34. Castellan Vane's (fight
+3 of judged/la1-10-all-seed-20261203-ipad.json): 130, 36, 0 of 131.
+
+THE SHEET (HELD; assets-src/marks/proof/, 1,463,177 bytes, sha256 c757223d520b3ccc):
+"Dusk Knight - a stretch of a counted fight and the densest 2 seconds of the fight with the most changes in
+three ways, as now, kept places bare, from a kept left end, the computer, look B, the grass, a stand-in of
+the bar, HELD - 1344x4229.png". The lines of MARKS 146 (the Ogre's first 12 moments; Castellan Vane's densest
+2 s, 9 moments), three cuts a line at 24 px made 2 times larger (as now, kept places, from a kept left end),
+and all the lines again at true size at 24 and at 16 px, six cuts a line. Under each line's words what moves
+as now and what moves from the left, in red where a mark that stays moves.
+
+MEASURED by the sheet's script from the drawn stills before it wrote (out/work/marks/run/m147-sheet.log, exit
+0; the stills: m147-stills.log, 83 stills, exit 0, made alone and niced on ad31828e's drawing code, which
+7607405e does not touch):
+- 73 stills of the computer on the grass, every one HELD, no strip, the layout's bar, the way and the words
+  of each in the facts; all that the script proved for MARKS 146 of the row as now and of kept places, again.
+- THE THIRD WAY: every mark within 1.5 px (the script's allowance) of its rule's place from the left end of
+  the five; it is ONE picture with the row as now in 1 of the 12 rows (the five) and with kept places in 3
+  of the 12 (the rows that are the first marks of the five), exactly where the rule gives the same places,
+  and two pictures in the others, at each size; its moving moments over each whole fight are the recount's
+  (1 of 34; 36 of 131).
+- READ BACK: in the Ogre's stretch 10 of 12 moments move a mark that stays as now, 0 kept, 1 from the left;
+  in the worst span 9 of 9, 0, and 4 of 9.
+
+BY EYE (kinds of kit/FAULTS.md; the whole sheet looked at in 8 cuts of 1000 px at true size on its first
+making, without the faults; the foot with the faults whole on the making before the last; after the last
+making only the two blocks of the faults whose words had changed; the lines were not looked at again, their
+code did not change):
+- FROM A KEPT LEFT END CURES: no hole in any line; in the Ogre's stretch Bleed, Burn and Rot stand still from
+  Rot's coming to the last line while Shock comes and goes at the right end. The calmest of the three columns
+  there, and the only one I would call both whole and still.
+- IT COSTS (flicker or pop): a mark that comes or goes left of others sends them a WHOLE step, twice the
+  step as now: in the worst span Burn's coming pushes Chill and Rot right, Chill's going pulls Rot left and
+  its coming pushes it back. Rarer than as now, larger when it comes.
+- IT COSTS (one thing reads as another): a place means no mark: Shock, then Burn stand on the same spot on
+  two lines running, and at a glance the one reads as the other changed.
+- IT COSTS (does not match the approved picture; empty or unfinished area): the row hangs LEFT of the bar's
+  middle unless all five stand; one mark stands two steps left of it under a bar laid about its middle, and
+  the right half under the bar stays bare. It reads as a row not yet filled. Less at 16 px.
+- AS NOW and KEPT BARE: as on the sheet of MARKS 146 (the step at every line; the hole).
+- IN ALL THREE (flicker or pop): the blink stays; the rules' doing as the count read them, not the row's.
+
+TWO PROBES (STATED: typed at the prompt over m147-rides.json, not committed, no test holds them; the second
+gave back the tool's 139 for the order as it is):
+- changes by mark over the 30 fights: Shock 295, Bleed 206, Chill 176, Rot 22, Burn 11 (710 changes).
+- the left way lives by the row's order: over the 120 orders of the five, the moving moments run from 46 of
+  690 (Rot, Burn, Bleed, Chill, Shock) to 455 (Shock, Chill, Bleed, Rot, Burn); the order as it is gives 139.
+  Shock, which changes most, is the last of the order as it is; Bleed, the second most, is the first.
+
+MY PICKS (the lead's to rule, Brandon's to refuse; nothing of any is in the game):
+- (d) FROM A KEPT LEFT END over as now and over kept places bare, a working pick: neither the step at every
+  line nor the hole, and its faults are the rarer ones. Its hang to the left is the fault I would look at
+  first.
+- THE ORDER of the row stays as it is (status.ts, STATUS_MARK_LOOKS): it is the order of every row of the
+  game, and the figure that would move it is a probe's over 17 rides.
+- (b) not the slide, as before.
+
+MEASURED on this tree (each alone, niced; free space 4,996 MB before the list and before the build):
+- the list (the command of MARKS 145): 214 files, 3,562 passed / 0 failed / 0 skipped, 197.82 s
+  (out/work/marks/run/m147-list.log, exit 0); the 6 more than MARKS 146: the 4 clauses of the new file, the
+  clause for movesLeft, and the limits guard's clause for the new file.
+- npx tsc --noEmit -p .: exit 0. npm run build: exit 0 (m147-build.log).
+- NOT RUN: the whole npm test (the lead's rule); no ride played by this rev (the recount reads the count's
+  file); no film.
+
+NOT DONE: motion (stills alone); the pale ground, the tablet, the phones; a foe under the bar; Chill's pips
+in a counted row (the count holds no stacks); the strip with these rows; a row grown from the bar's own left
+end or from a right end; another order of the row; the game's own bar and row (the UI's); a real GPU
+(UNKNOWN). Nothing of kept places, of the left end or of a strip is built into the game.
+TAKES: 0 made, 0 kept. START 2:32 AM MT Dec 3.
+NEXT ROW, mine unless the lead says no: MARKS 148, the same two spans in the three ways on the tablet and the
+upright phone at the plan's chip (the phones and the iPad keep the plan's number), one sheet, held, dev alone.
+
+## MARKS 146: WHAT THE COUNT LOOKS LIKE: A REAL STRETCH OF THE OGRE'S FIGHT AND THE DENSEST TWO SECONDS OF CASTELLAN VANE'S, A LINE A MOMENT, THE ROW AS NOW BESIDE KEPT PLACES BARE; ONE SHEET; A LOOK IN NO ROUND, DEV ALONE (Dec 8, 2026; written 12:39 AM MT, clock read 12:39:42 AM)
+
+THE ORDER: my own row, named in the mail of MARKS 145; the lead, Dec 8, 12:23 AM MT: "MARKS 146: YES as you
+wrote it (one sheet, held, dev alone, in no round: a real stretch of one counted fight, the Ogre of
+judged/la1-1-none-seed-20261203-wide.json, the row as now above kept places bare, 24 and 16 px, the grass).
+ADD, if it costs under half an hour, else say the cost first: the densest two seconds of the fight with the
+most changes (Castellan Vane, judged/la1-10-all-seed-20261203-ipad.json fight 3), as now above kept places,
+since the worst case decides; a blink in it marked. AND ONE LINE in the report: with kept places, which mark
+stands in which of the five places and by what rule, and where the rows middle lies against the bars middle
+when all five stand." The ADD is IN the sheet (it cost under half an hour). MARKS 145 (11ab8e37) is under it.
+
+THE LEAD'S ONE LINE, KEPT PLACES: the five places from left to right are Bleed, Burn, Chill, Rot, Shock: the
+order of a row as it is laid now (src/world/marks/status.ts, STATUS_MARK_LOOKS, which statusRowOf lays every
+row by): a mark's place is its number in that list, whatever else stands (dev/status-bar.ts, barRowPlaces:
+the five places are laid about the bar's middle, a step of the row apart, and a mark that shows stands at the
+place of its number). So Chill's place lies under the bar's middle, and with all five standing the row's
+middle is the bar's middle: the row of five is ONE picture in both ways, pixel for pixel (MEASURED by the
+sheet's script, at 24 and 16 px). READ BACK from the drawn stills of the computer: the middle of Chill's
+drawn pixels lies +0.0 px from the bar's middle at both sizes; the middles of the five at 24 px lie at
+-52.5, -26.5, +0.0, +26.0, +53.0 px and at 16 px at -35.5, -17.5, +0.0, +17.5, +35.5 px; the pixels drawn
+of the whole row, Bleed's leftmost to Shock's rightmost, have their middle at +2.0 px (24 px) and +1.0 px
+(16 px), because the marks are not equally broad. Four of the contract's nine words (frozen, smite, slow,
+root) have no mark in a row and so no place. The order is the code's, not a pick of this rev.
+
+WHAT IS IN IT (6 commits over 11ab8e37; dev alone, nothing of the game reads any of it):
+- 16cf4753 RED (0 passed / 3 failed) and afe58b20 GREEN (3 / 0): tests/world/marks/status-bar-shown.test.ts;
+  dev/status-lay.ts, layStatus takes the words the fight's body shows by hand (`shown`), laid through the
+  contract's SHOWN_STATUSES (its order, each once, no word that is none of its own; an empty list is a row
+  of none); dev/pack-state.ts, the page's word Asked.barShown.
+- e4070900 RED (3 / 1) and 917522af GREEN (4 / 0): words handed bring none of the lay's own stacks (the
+  count holds none, so a Chill of a counted row bears no pip); every other body keeps its stacks.
+- 69db37f4, the tool and the sheet: dev/status-still.mjs --bar-shown (rows joined by a plus; stills
+  <side>-shown-<row>-bar-<n>[-chip-<offer>][-kept]; a word no body of the lay shows stops the tool; the facts
+  name the words); dev/status-bar-stretch-sheet.py (the rows from the count's file; --rows says which it
+  needs); dev/status-bar-stretch-faults.txt.
+- the proof and this report.
+
+THE SHEET (HELD; assets-src/marks/proof/, 1,248,572 bytes, sha256 d0dfe66ba7bfd746):
+"Dusk Knight - a real stretch of a counted fight and the densest 2 seconds of the fight with the most
+changes, the row as now beside kept places bare, the computer, look B, the grass, 24 and 16 px, a stand-in
+of the bar, HELD - 1498x3493.png". A line a moment in the ride's order, with the time since the body's first
+tick, the tick, and what began and ended; four cuts a line (as now 24 px, kept 24 px, as now 16 px, kept 16
+px), made 2 times larger, and all the lines again at true size. Ticks of the sheet's own over each mark's
+middle: red over a mark that stayed and moved since the line above. A blink in red words with a red bar.
+- THE STRETCH: Siege-Breaker Ogre, fight 2 of judged/la1-1-none-seed-20261203-wide.json, its first 12
+  moments (ticks 37471 to 37990, 8.65 s): the row before (none), Shock; Burn (Shock ends and Burn begins on
+  one tick); Burn, Shock; Bleed, Burn; Bleed, Burn, Rot; then Shock on, off, on, off, on, off and on again. 10 of the 12
+  moments move a mark that stays as now; kept, none. One blink: Shock off 1 tick (0.02 s), back at 37990.
+- THE WORST CASE: Castellan Vane, fight 3 of judged/la1-10-all-seed-20261203-ipad.json (140 changes, the
+  most of any fight counted; the script finds it, it is not typed): the 2 s from tick 57492 (20.22 s), the
+  span of that length with the most moments (9; three spans tie at 9, taken the one with the most changes,
+  11, then the earliest). 9 of the 9 moments move a mark that stays as now; kept, none. One blink within the
+  count's span: Shock off 3 ticks (0.05 s), back at 57503. That ride is an iPad's; the stills are the
+  computer's window (the rows are the ride's, the place is the stand-in's).
+
+MEASURED by the sheet's script from the drawn stills before it wrote (out/work/marks/run/m146-sheet.log,
+exit 0; the stills: m146-stills.log, 57 stills, exit 0, made alone and niced on this tree's drawing code):
+49 stills of the computer on the grass, every one HELD, no strip, the layout's bar, the way and the words
+of each in the facts; each of the 12 rows in either way as many marks apart as the count's row holds, under
+the bar; KEPT: each of the five has one place, found from the stills alone, and in every still each place
+is pixel for pixel that place of the row of five or the bar with no row, and no pixel else differs from the
+bar with no row; AS NOW: every mark within 1.5 px of the rule's place about the bar's middle; THE TWO WAYS
+DIFFER: one picture in 1 of the 12 rows (the row of five) and two in the 11 others, at each size; the
+moments the rule says move a staying mark over each whole fight are the count's (32 of 34; 130 of 131).
+Half a step: 13.2 px at 24 px, 8.8 px at 16 px.
+NOT PROVED by the script: which mark is which in a row as now (the code's order, held by tests of the row,
+not read back from pixels here).
+
+BY EYE (kinds of kit/FAULTS.md; the whole sheet looked at in 8 cuts of 1000 px at true size on its first
+making; after the last making the head, the first lines of the worst case and the foot with the faults; the
+lines between were not looked at again, their code did not change):
+- AS NOW (flicker or pop; motion that stutters): down the lines a mark that stays stands at another place at
+  most moments; from the Ogre's fourth mark on Bleed, Burn and Rot step half a step left and right with every
+  coming and going of Shock. No mark can be found by where it stood on the line above.
+- KEPT cures that: down a column every mark stands in one place and Shock alone comes and goes.
+- KEPT BARE COSTS (empty or unfinished area), NEW TO ME ON THIS SHEET: no Chill ever stands in the Ogre's
+  fight, so its row is Bleed, Burn, a hole, Rot, Shock for the rest of the fight and reads as two pairs or as
+  a mark gone missing; a lone mark stands off the bar's middle (Shock alone at the right end) and reads as
+  left over. At 16 px the hole is smaller and I fault it less.
+- IN EITHER WAY (flicker or pop): the blink stays. Kept places take the sideways step off the other marks,
+  not the blink off Shock; that is the rules' doing as the count read them, not the row's.
+
+MY PICKS (the lead's to rule, Brandon's to refuse):
+- (a) CHANGED: I no longer pick kept places bare before a third way is seen. The step as now is still the
+  worse fault of the two, and still a fault to cure.
+- (d) A THIRD WAY, named, not built: the row grown from a kept LEFT end, the left end of the five places (so
+  a row of five stands as now): no hole; a coming or going moves only the marks to its right, by a whole
+  step; Shock, the last of the row, moves none. STATED (a probe typed at the prompt over the count's file,
+  not committed, no test holds it): 139 of the 690 moments would move a mark that stays, against 490 as now
+  and 0 kept; in the Ogre's fight 1 of 34, in Castellan Vane's 36 of 131. From a kept right end: 440.
+- (b) not the slide, as before.
+
+MEASURED on this tree (alone, niced; free space 5,429 MB before the list and the build):
+- the list (the command of MARKS 145): 213 files, 3,556 passed / 0 failed / 0 skipped, 190.52 s
+  (out/work/marks/run/m146-list.log, exit 0); the 5 more than MARKS 145: the 4 clauses of the new file and
+  the limits guard's clause for it.
+- npx tsc --noEmit -p .: exit 0. npm run build: exit 0 (m146-build.log).
+- NOT RUN: the whole npm test (the lead's rule); no ride played by this rev; no film.
+
+NOT DONE: motion (stills alone); the pale ground, the tablet, the phones; a foe under the bar; Chill's pips
+in a counted row (the count holds no stacks); the strip with these rows; way (d) drawn; the game's own bar
+and row (the UI's); a real GPU (UNKNOWN). Nothing of kept places or of a strip is built into the game.
+TAKES: 0 made, 0 kept. START 2:32 AM MT Dec 3.
+NEXT ROW, mine unless the lead says no: MARKS 147, way (d) red first on the dev page (dev/status-bar.ts,
+a third way of BAR_ROW_WAYS), the counter of the moving moments of each way held by a test, and this sheet's
+lines in three ways.
+
+## MARKS 145: HOW OFTEN A BOSS'S ROW CHANGES, COUNTED IN THE RULES ALONE ON THE STORED AND THE JUDGED RIDES: OFTEN; AND THE LINE ON THE SLIDE; NO SHEET, NOTHING BUILT INTO THE GAME (Dec 8, 2026; written 12:20 AM MT, clock read 12:20:46 AM)
+
+THE ORDER: the lead, Dec 7, 11:40 PM MT: "HOW OFTEN A BOSSS ROW CHANGES, counted in the rules alone on the
+stored and judged rides that hold a boss fight: for each fight how many times a status mark of the boss
+begins or ends, and the shortest time between two changes, with the rides named"; 11:51 PM MT: "(1) MARKS
+145, the count, YES as your pick ... (4) ONE LINE MORE in the report of MARKS 145, no sheet, nothing built:
+your way (c) of MARKS 142, the row as now with the move drawn as a short slide: what it would cost to build,
+how many steps of the games clock you would give it, and what it does under Reduce Motion." MARKS 144
+(2cd6433d) is under it: a look in no round, NOT TAKEN.
+
+THE ANSWER IN ONE LINE (STATED, see below why not MEASURED): a boss's row changes OFTEN. In 30 fights of 15
+rides, 1,799 s with a boss's body: 387 marks begin and 323 end, at 690 moments: one moment every 2.6 s on
+the mean; the middle time between two moments is 0.60 s; 444 of the 660 times between two moments are under
+1 s and 81 under 0.1 s; the shortest is ONE TICK (0.02 s), in 8 of the 30 fights. A mark stands in the row
+on 92.6 in 100 of the ticks. 490 of the 690 moments MOVE a mark that stays in the row as it is laid now
+(the half step of MARKS 142): none in the 8 fights whose row never held more than one mark (Bleed alone,
+the rider with no upgrades at his first boss), and in the 22 fights whose row held two or more: 490 moves
+in 812 s, one every 1.7 s.
+
+WHAT WAS BUILT, red first, four commits over 2cd6433d:
+- `f15371f6` RED (0 passed / 5 failed / 0), `ad2cff2b` GREEN (5 / 0 / 0): `src/world/marks/dev/row-changes.ts`,
+  `rowWatch`: handed what a body shows tick by tick it counts the marks of the row (the five, by
+  `statusRowOf`) that begin and that end, the moments (a tick with one change or more), the fewest ticks
+  between two moments with the two ticks, the MOVES (a moment at which a mark that stays stands at another
+  place of the row laid about its middle), the most marks at once, and apart the marks a body that is no
+  longer there took with it. `tests/world/marks/status-row-changes.test.ts`, 5 clauses, on rows written by
+  hand. It types no number of the game.
+- `ea3cd46d`: `src/world/marks/dev/boss-row-count.mjs`: plays every ride of `replays/` and `judged/` headless
+  on the rules of this tree, READ ONLY, from its whole stored start with its stored inputs (a replay the
+  rules have left is refused); no picture, NO RIDE STORED and none changed. After each step in which the
+  world moved, the body of the fight that stands (`BossFight.enemyId`) is looked up and what it shows
+  (`Enemy.shown`) is handed to the counter. Beside it a second way: the rules' own events `statusLaid` on
+  that body, of the five.
+- `2274ff4c`: A RED OF MY OWN LIST, MENDED. The list on `ea3cd46d` was 212 files, 3,550 passed / 1 failed /
+  0 skipped: `tests/world/marks/limits.test.ts`, "status-row-changes.test.ts names its limit": my new test
+  file set a limit of its own number and did not import the folder's. The fault was the file's, not the
+  guard's, and no time-limit red: it now imports `READ_LIMIT_MS` from `./limits`; no clause changed.
+
+MEASURED on the tree of `2274ff4c`, each alone and niced, nothing beside it on the machine:
+the list, 212 files, 3,551 passed / 0 failed / 0 skipped, 199.99 s; tsc --noEmit exit 0; npm run build exit 0.
+Free space 5,723 MB before the list. NOT RUN: the whole `npm test`.
+
+HOW THE COUNT WAS MADE, AND WHY ITS FIGURES ARE STATED:
+- RUN, alone and niced: `node src/world/marks/dev/boss-row-count.mjs --out out/work/marks/run/m145-rides.json`,
+  all 17 rides, exit 0, about 18 minutes, on the tree of `ad2cff2b` with the tool as it then stood. The lines
+  of the marks that begin again were added to the tool after that run; one ride
+  (`judged/la1-1-none-seed-20261203-wide.json`) was then played again with the tool as committed, exit 0, and
+  every figure of its two fights was the same as in the run of all. The column "began again" of the table
+  below, for the other rides, was read from the run's own file by a hand's script of the same rule; for that
+  one ride the tool's own lines say the same (12 and 3; 16 and 3).
+- HELD BY TWO WAYS: in each of the 30 fights the rules' own events `statusLaid` on the boss's body, of the
+  five, are as many as the marks the counter says begin (387 of 387). And 387 less 323 is 64: 63 marks went
+  with the body at the fight's end and 1 was still shown at a ride's last step (a ride that ends in the
+  knight's death in the fight).
+- STATED, not MEASURED: the counter is held by a test; NO TEST HOLDS A RIDE'S FIGURE (a ride is 70 s of a
+  machine and its figures move with every new record of the rides). The stored rides were PLAYED here by
+  this tool, read only; none was stored.
+- NOT COUNTED: a fight's helpers and parts (the body the bar is of alone); the stacks of a mark (the pips);
+  the warning before the body stands; whether the body was in the window; what the row OVER a foe does.
+- WHOSE RIDES: bots' rides, not a player's: 11 of the 15 by the rider with no upgrades, 4 by the rider with
+  all. Which weapons a ride holds decides the marks: a ride with one status weapon shows one mark that goes
+  and comes; the rides with several show the row at its busiest.
+
+THE COUNT, a fight a line (the step rate is the data's, 60 a second; "moves": moments at which a mark that
+stays is laid elsewhere in the row as now; "began again": a mark that had ended and began again):
+
+| ride | fight, boss | s with its body | begin / end | moments | moves | most at once (marks seen) | shortest s between two moments (ticks) | middle s | began again / within 0.25 s |
+|---|---|---|---|---|---|---|---|---|---|
+| `replays/la1-1-all-seed-0.json` | 1, Giant Boar Raider | 14.3 | 5 / 3 | 8 | 5 | 2 (bleed, chill) | 0.05 (3) | 0.58 | 3 / 0 |
+| `replays/la1-1-all-seed-0.json` | 2, Siege-Breaker Ogre | 18.4 | 9 / 5 | 14 | 13 | 4 (bleed, burn, chill, rot) | 0.07 (4) | 0.58 | 5 / 1 |
+| `replays/la1-1-death-revive.json` | none: the ride ends before a boss stands | | | | | | | | |
+| `replays/la1-1-death.json` | none: the ride ends before a boss stands | | | | | | | | |
+| `replays/la1-1-none-seed-0.json` | 1, Giant Boar Raider | 52.3 | 9 / 7 | 16 | 15 | 2 (bleed, chill) | 0.37 (22) | 1.30 | 7 / 0 |
+| `replays/la1-1-none-seed-0.json` | 2, Siege-Breaker Ogre | 30.8 | 11 / 8 | 19 | 18 | 3 (bleed, chill, rot) | 0.20 (12) | 0.71 | 8 / 0 |
+| `replays/la1-5-all-seed-0.json` | 1, Powder-Badger | 27.6 | 9 / 7 | 16 | 9 | 2 (bleed, chill) | 0.05 (3) | 0.63 | 7 / 1 |
+| `replays/la1-5-all-seed-0.json` | 2, Battlement Gargoyle | 24.4 | 11 / 8 | 19 | 18 | 3 (bleed, chill, rot) | 0.15 (9) | 0.58 | 8 / 0 |
+| `replays/la1-5-all-seed-0.json` | 3, Siege-Breaker Ogre (stronger form) | 18.2 | 3 / 1 | 4 | 3 | 3 (bleed, chill, rot) | 0.75 (45) | 1.08 | 0 / 0 |
+| `replays/la7-5-all-seed-0.json` | 1, Lantern Courtier | 67.5 | 9 / 7 | 16 | 15 | 2 (bleed, chill) | 0.17 (10) | 1.48 | 7 / 1 |
+| `replays/la7-5-all-seed-0.json` | 2, Hob Horse-Thief | 37.0 | 9 / 7 | 16 | 13 | 2 (bleed, chill) | 0.08 (5) | 0.62 | 7 / 0 |
+| `replays/la7-5-all-seed-0.json` | 3, Spore Duchess | 45.5 | 13 / 10 | 23 | 20 | 3 (bleed, chill, rot) | 0.02 (1) | 0.57 | 10 / 2 |
+| `judged/la1-1-none-seed-20261202-ipad.json` | 1, Giant Boar Raider | 138.5 | 8 / 7 | 15 | 0 | 1 (bleed) | 0.28 (17) | 1.65 | 7 / 0 |
+| `judged/la1-1-none-seed-20261202-ipad.json` | 2, Siege-Breaker Ogre | 43.5 | 4 / 2 | 6 | 5 | 2 (bleed, chill) | 0.48 (29) | 1.55 | 2 / 0 |
+| `judged/la1-1-none-seed-20261202-phone-sideways.json` | 1, Giant Boar Raider | 138.1 | 13 / 12 | 25 | 0 | 1 (bleed) | 0.03 (2) | 3.30 | 12 / 1 |
+| `judged/la1-1-none-seed-20261202-phone-sideways.json` | 2, Siege-Breaker Ogre | 59.9 | 2 / 0 | 2 | 1 | 2 (bleed, rot) | 6.13 (368) | 6.13 | 0 / 0 |
+| `judged/la1-1-none-seed-20261202-phone-upright.json` | 1, Giant Boar Raider | 133.3 | 9 / 8 | 17 | 0 | 1 (bleed) | 0.22 (13) | 4.43 | 8 / 1 |
+| `judged/la1-1-none-seed-20261202-phone-upright.json` | 2, Siege-Breaker Ogre | 50.5 | 9 / 7 | 16 | 13 | 2 (bleed, chill) | 0.02 (1) | 0.93 | 7 / 0 |
+| `judged/la1-1-none-seed-20261202-wide.json` | 1, Giant Boar Raider | 133.8 | 7 / 6 | 13 | 0 | 1 (bleed) | 0.03 (2) | 5.50 | 6 / 2 |
+| `judged/la1-1-none-seed-20261202-wide.json` | 2, Siege-Breaker Ogre | 46.9 | 5 / 3 | 8 | 5 | 2 (bleed, chill) | 0.42 (25) | 0.85 | 3 / 0 |
+| `judged/la1-1-none-seed-20261203-phone-upright.json` | 1, Giant Boar Raider | 17.2 | 21 / 18 | 37 | 34 | 3 (bleed, rot, shock) | 0.02 (1) | 0.44 | 18 / 5 |
+| `judged/la1-1-none-seed-20261203-phone-upright.json` | 2, Siege-Breaker Ogre | 15.3 | 20 / 16 | 34 | 32 | 4 (bleed, burn, rot, shock) | 0.02 (1) | 0.40 | 16 / 3 |
+| `judged/la1-1-none-seed-20261203-wide.json` | 1, Giant Boar Raider | 18.5 | 15 / 13 | 26 | 24 | 3 (bleed, rot, shock) | 0.03 (2) | 0.58 | 12 / 3 |
+| `judged/la1-1-none-seed-20261203-wide.json` | 2, Siege-Breaker Ogre | 17.1 | 20 / 16 | 34 | 32 | 4 (bleed, burn, rot, shock) | 0.02 (1) | 0.42 | 16 / 3 |
+| `judged/la1-10-all-seed-20261203-ipad.json` | 1, Skull-Banner Warchief (stronger form) | 18.1 | 22 / 19 | 39 | 37 | 4 (bleed, burn, rot, shock) | 0.02 (1) | 0.38 | 18 / 2 |
+| `judged/la1-10-all-seed-20261203-ipad.json` | 2, Siege-Breaker Ogre (stronger form) | 13.9 | 19 / 16 | 34 | 33 | 4 (bleed, burn, rot, shock) | 0.02 (1) | 0.20 | 15 / 4 |
+| `judged/la1-10-all-seed-20261203-ipad.json` | 3, Castellan Vane | 56.2 | 71 / 69 | 131 | 130 | 5 (bleed, burn, chill, rot, shock) | 0.02 (1) | 0.26 | 66 / 1 |
+| `judged/la1-5-none-seed-20261202-ipad.json` | 1, Powder-Badger | 126.0 | 11 / 10 | 21 | 0 | 1 (bleed) | 0.27 (16) | 3.00 | 10 / 0 |
+| `judged/la1-5-none-seed-20261202-phone-sideways.json` | 1, Powder-Badger | 74.5 | 9 / 8 | 17 | 0 | 1 (bleed) | 0.03 (2) | 3.00 | 8 / 1 |
+| `judged/la1-5-none-seed-20261202-phone-upright.json` | 1, Powder-Badger | 123.8 | 12 / 11 | 23 | 0 | 1 (bleed) | 0.05 (3) | 3.39 | 11 / 1 |
+| `judged/la1-5-none-seed-20261202-wide.json` | 1, Powder-Badger | 119.0 | 12 / 11 | 23 | 0 | 1 (bleed) | 0.30 (18) | 2.70 | 11 / 0 |
+| `judged/la1-5-none-seed-20261202-wide.json` | 2, Battlement Gargoyle | 119.3 | 10 / 8 | 18 | 15 | 2 (bleed, rot) | 0.03 (2) | 1.10 | 8 / 3 |
+
+THE MOST: `judged/la1-10-all-seed-20261203-ipad.json`, fight 3, Castellan Vane (the land's lord, the rider
+with all upgrades): 140 changes at 131 moments in 56.2 s, 2.3 moments a second, 130 of them moves, all five
+marks seen. THE LEAST: `judged/la1-1-none-seed-20261202-phone-sideways.json`, fight 2: 2 marks begin in 59.9 s.
+A SECOND FIND, not asked: MARKS BLINK. 316 times a mark that had ended began again; 35 of them within a
+quarter second, in 17 of the 30 fights, and 10 after one to three ticks: a status runs out a moment before
+the next blow lays it again. That is the rules' and is drawn truly; in the row as now each such blink is
+two half steps of every mark beside it; with kept places it is one mark that blinks where it stands.
+
+WHAT IT MEANS FOR THE THREE WAYS (my leaning of MARKS 143 hung on this: "kept if a boss's row changes
+often, as now if seldom"):
+- AS NOW (the row about its middle): with two or more marks the row steps sideways every 1.7 s on the mean
+  and at the worst more than twice a second. By the kinds of kit/FAULTS.md: motion that stutters, and
+  flicker or pop; NOT SEEN in motion by me (no film made), reckoned from the count and the stills of MARKS 142.
+- KEPT PLACES (MARKS 143): no mark ever moves; the cost stays what the sheets show (a hole, a row askew of
+  the bar's middle; with the strip a slab). MY PICK, the lead's to rule and Brandon's to refuse: KEPT PLACES
+  under a boss's bar, bare (the lead recommends no strip), because the count says the row is never still.
+- THE SLIDE, the lead's point (4), way (c) of MARKS 142, NOTHING BUILT:
+  WHAT IT WOULD COST: the marks' painter keeps nothing from one picture to the next, so the slide needs a
+  word from whoever lists the row: the tick the row last changed and the row before it (as the scene gives
+  `since` and `sinceBefore` for the mount's flip). Over a foe that is a line for kit/REQUESTS.md to the
+  scene's builder; under a boss's bar it is the UI's, where the row is not built yet (the THIRD LINE at the
+  head of this report). My side: about an hour, red first (each staying mark laid between its old place and
+  its new by the share of the time gone), and a sheet of steps; the scene's and the UI's side is theirs to
+  say (UNKNOWN).
+  HOW MANY STEPS: 6 steps of the game's clock, read by name from `facing_flip_s` (game-plan/BALANCE-feel.md
+  l.520, 0.10 s, "Visual horizontal squash-flip time (0 under Reduce motion)"): the plan's one short time of
+  a thing that changes sides; a time of its own would be a new number of the plan, Brandon's. PICK.
+  UNDER REDUCE MOTION: no slide; the marks step at once, as now (the plan's own rule for that time: 0 under
+  Reduce motion; GAME-PLAN-settings.md l.37 and its list from l.91). So a player with Reduce Motion keeps
+  the fault whole.
+  WHAT THE COUNT SAYS OF IT: 81 of the 660 times between two moments are under 0.1 s, so about one time in
+  eight the next change would come before a slide ends, which must then start again from where the mark is
+  drawn (a second word from the lister, or a jump); and with a move every 1.7 s the row would still wander, softer.
+  The slide softens the fault and does not cure it; kept places cure it with and without Reduce Motion.
+  I do not pick the slide.
+
+NOT DONE: no sheet (none ordered); no film; nothing built into the game; the rides of a player (none
+stored); a land other than the first and the seventh (the stored rides are of LA1 and LA7.5 alone); a twin fight; a cure of the blink (the rules', and none
+proposed). The GPU: nothing drawn. The whole `npm test` NOT RUN.
+
+TAKES: 0 made, 0 kept. No picture generated.
+
+## MARKS 144: KEPT PLACES WITH THE OFFERED STRIP OF THE FIVE PLACES, IN TWO TONES, BESIDE KEPT BARE AND THE ROW AS NOW; ONE SHEET, NO CODE CHANGED; A LOOK IN NO ROUND, DEV ALONE (Dec 7, 2026; written 11:46 PM MT, clock read 11:46:25 PM)
+
+THE ORDER: my own row, named to the lead at 11:37 PM MT; the lead, 11:40 PM MT: "MARKS 144 YES as you name it.
+ONE THING MORE, in MARKS 144 or the sha after it, your pick which: HOW OFTEN A BOSSS ROW CHANGES, counted in
+the rules alone on the stored and judged rides that hold a boss fight". MY PICK: the sha after it (MARKS 145),
+so this sheet is not held back by the count. MARKS 143 (56ea3d16) is under it: a look in no round, NOT TAKEN.
+
+WHAT WAS BUILT, one commit over 56ea3d16: `f3689935`: `dev/status-bar-kept-strip-sheet.py`
+and `dev/status-bar-kept-strip-faults.txt`. NO CODE of the mark, of the page or of the game changed: the strip
+with kept places was built and is held by the test of MARKS 143 (`tests/world/marks/status-bar-kept.test.ts`).
+So there is no red: nothing new to hold.
+
+MEASURED on the tree of the script's commit, each alone and niced, nothing beside it on the machine:
+the list, 211 files, 3,545 passed / 0 failed / 0 skipped, 201.22 s; tsc --noEmit exit 0; npm run build exit 0.
+Free space 5,726 MB before the list. NOT RUN: the whole `npm test`; the stored rides (NOT PLAYED).
+The stills (154, exit 0) were made on the tree of 56ea3d16; no code of the page changed after it.
+
+THE SHEET, HELD, a stand-in, by hand, dev alone:
+`assets-src/marks/proof/Dusk Knight - kept places with the offered strip of the five places in two tones, beside kept bare and the row as now, a row of one, two and three, the computer, look B, a stand-in of the bar, HELD - 1090x2644.png` (635,904 bytes).
+MEASURED by the script from the drawn stills before it wrote, on the grass and on the pale ground, at 24 px
+and at 16 px, for a row of one, of two and of three: every still HELD; each bare row as many marks apart as
+asked, under the bar; as now against kept, the row of one ONE picture pixel for pixel (Chill's place is the
+middle of the five) and the rows of two and of three TWO; each strip changes only one box, THE SAME BOX for
+every row, the rule's for a row of five within 1.5 px, and no pixel of the bar; every pixel of the row lies on
+the strip and more than half of a row's pixels keep their tone within 2 levels of 255 (no mark is dimmed; the
+least share 70 in 100); the two tones differ, only in the strip's box, the second the lighter; kept, in each
+of its three looks, a mark that ends changes no pixel outside its own columns.
+READ BACK, the sheet's own (STATED): the strip x 893 to 1027, y 208 to 236 at 24 px (134 by 28 px) and x 915
+to 1005, y 208 to 227 at 16 px (90 by 19 px), for every row; its ground's lightness 28 in the track's dark and
+57 in the ring line's brown on the grass, 34 and 63 on the pale ground.
+
+BY EYE (not measured; looked at at true size in cuts of at most 1,000 px: the whole sheet in four cuts and the
+right edge of the true-size lines of 24 px; NOT LOOKED AT at true size: the right edge of the lines of 16 px
+and of the lines made larger, beyond x 1,000):
+- THE QUESTION: YES, the strip of the five places is the frame that kept places lacked. On it the row of two
+  no longer reads as broken (the gap reads as an empty place of a tray), and the row of three, which bare stood
+  askew of the bar's middle, reads as a tray with room left. The strip stands under the bar's middle and never
+  changes its breadth: nothing but the mark that comes or ends changes.
+- THE COST. Empty or unfinished area: for a row of one the strip is a broad dark slab with one mark in its
+  middle and four places of nothing; it hides more of the field than any row did. One thing reads as another:
+  the places are not drawn, so a fresh eye sees a tray broader than what lies on it, not five places. Flicker
+  or pop (NOT SHOWN, no motion): the strip comes whole with the first mark and goes whole with the last.
+- THE TONES, as at MARKS 141: in the track's dark the marks' dark outlines are lost; in the brown they hold,
+  and the brown is a muddy third tone on the pale ground. At 16 px the lone flake is a speck on a slab.
+- AS NOW, BARE, stays the least on the screen and what the plan names; its one fault is the half step.
+
+MY PICK, the lead's and Brandon's to refuse: if places are kept, WITH the strip of the five places, in the
+brown; kept places bare are the worst of the three by eye. Whether places are kept at all hangs on how often a
+boss's row changes (MARKS 145, the count).
+
+NOT DONE, NOT SHOWN: motion; rows with Bleed or Burn; a row of four and of five with the strip and kept places
+(they are the row as now); places drawn in the strip; a strip that stays with no mark; low health; a foe under
+the bar; the dark ground, the tablet, the phones; a real GPU (UNKNOWN; software drawing). Nothing is wired
+into the game; the plan keeps 16 px and names no strip and no order of places.
+
+TAKES: 0 made, 0 kept. No picture generated.
+
+## MARKS 143: AN OFFER OF KEPT PLACES FOR THE ROW UNDER A BOSS'S BAR, BESIDE THE ROW AS NOW, AS A MARK ENDS; ONE SHEET; A LOOK IN NO ROUND, DEV ALONE (Dec 7, 2026; written 11:37 PM MT, clock read 11:37:10 PM)
+
+THE ORDER: my own row, named to the lead at 11:26 PM MT; the lead, 11:33 PM MT: "MARKS 143 YES as you name it:
+the offer (a), kept places under the bar, beside the row as now, 24 and 16 px, grass and pale ground, dev
+alone, red first. Your question (is the half-step jump under the bar a fault to cure) is NOT RULED before my
+look at both sheets; the plan names no order of places, so it is mine to rule." MARKS 142 (9a0d9b20) is under
+it: a look in no round, NOT TAKEN.
+
+WHAT WAS BUILT, red first, three commits over 9a0d9b20:
+- `8c4360ad` RED (1 passed / 3 failed / 0), `f079d853` GREEN: `dev/status-bar.ts`: `BAR_ROW_WAYS` (`close`,
+  `kept`), `barRowPlaces` (the middle of each mark shown, in a way) and `layBarRow`'s word `way`. `close` is
+  the row as it is laid now. `kept`: each mark is laid as a row of ONE about its own place of the row of five,
+  by the game's own rule of a row (`layStatusRow`, NOT TOUCHED), so a mark that is off leaves its place empty
+  and no mark moves; the offered strip is then that of the row of five while any mark is shown. No number of
+  the game is typed (the five are `STATUS_MARK_LOOKS`, the step `STATUS_MARK.gap`). The page's word
+  `Asked.barWay`, the hand (`statusOver`), the stills' `--bar-kept` (the facts say `barWay`).
+  `tests/world/marks/status-bar-kept.test.ts`, 4 clauses, over every choice of the five (32 rows), every
+  judged window and every offer of a chip's size.
+- `3a87de6d`: `dev/status-bar-kept-sheet.py`, `dev/status-bar-kept-faults.txt`.
+Nothing of the game asks a way; the row over a foe is as it was: no picture of the game changes.
+
+MEASURED on the tree of `3a87de6d`, each alone and niced, nothing beside it on the machine:
+the list, 211 files, 3,545 passed / 0 failed / 0 skipped, 187.55 s; tsc --noEmit exit 0; npm run build exit 0.
+Free space 6,139 MB before the list. NOT RUN: the whole `npm test`; the stored rides (NOT PLAYED).
+The stills (58, exit 0) were made on the tree of the GREEN; no code of the page changed after it.
+
+THE SHEET, HELD, a stand-in, by hand, dev alone:
+`assets-src/marks/proof/Dusk Knight - an offer of kept places for the row under a boss's bar beside the row as now, as a mark ends, the computer, look B, the grass and the pale ground, at 24 and 16 px, a stand-in of the bar, HELD - 1090x2351.png` (540,208 bytes).
+MEASURED by the script from the drawn stills before it wrote, on each of the two grounds and at each of the two
+sizes: every still HELD, with no strip and the layout's bar; each row in either way is as many marks apart as
+asked, under the bar; THE ROW OF FIVE IS ONE PICTURE IN BOTH WAYS, pixel for pixel, AND THE ROWS OF FOUR AND OF
+THREE ARE TWO; as now every mark that stays moves by half the step of the row within 1.5 px; KEPT, as a mark
+ends NO PIXEL CHANGES outside the columns of the mark that ended (place 2 of the five, then place 1), and in
+those columns the picture is the bar's with no row: every other mark stands pixel for pixel where it stood.
+STATED (the sheet's own arithmetic, held by no test): as now the moves are those of MARKS 142 (13.0 to 13.5 px
+at 24 px, 8.5 to 9.0 px at 16 px); kept, the columns that change are 19 then 13 at 24 px and 13 then 9 at 16 px.
+
+WHAT A FRESH EYE WOULD FAULT (by eye, not measured; the kinds of kit/FAULTS.md; the same words stand on the sheet):
+- CURED by kept places: every tick stands under the one above it; the flake, the spore and the star do not
+  move when Burn and Bleed end; the flake, the middle one of the five, stays under the bar's middle.
+- Empty or unfinished area: in the row of four the fire's place is a hole and the drop stands alone left of it,
+  apart from the other three; on the pale ground the lone drop is the easiest to miss.
+- One thing reads as another: the row of three stands to the right of the bar's middle and reads as laid askew,
+  a mistake of the screen. Nothing says that places are kept: no frame, no ghost of a mark that is off.
+- Flicker or pop: the mark that ends still goes out at once in either way; only the moving of the others is cured.
+- As now, each still by itself is the tidier one; its fault is seen only from one cut to the next.
+LOOKED AT by me: the whole sheet at true size in crops of at most 1000 px. NOT LOOKED AT: the 58 stills one by
+one outside the sheet's cuts; anything in motion.
+
+PICKS (working, the lead's to refuse):
+1. A kept place is the mark's place in the row of five, in the row's own order (`STATUS_MARK_LOOKS`); the plan
+   names no order of places (game-plan/GAME-PLAN-systems.md l.182).
+2. With kept places the offered strip is the row of five's, so its breadth never changes (it answers the jump
+   of the tab named at MARKS 141); held by a test, NOT DRAWN on a sheet.
+3. The offer is for the bar alone; the row over a foe stays close about his head.
+MY LEANING: kept places under the bar if a boss's row changes often in a fight, the row as now if seldom. HOW
+OFTEN it changes is UNKNOWN to me: no ride was played for it. In stills alone the row as now looks better; its
+fault is one of motion. The ruling is the lead's (his word of 11:33 PM MT).
+
+NOT DONE: motion; a row of one and of two drawn; a frame or a ghost for an empty place; the row growing from
+one end; the strip with kept places drawn; the dark ground, the tablet and the phones; the game's row under the
+bar (the UI's); the pack and the scene item (not ordered); the third pip (not mended); a real GPU (UNKNOWN);
+the whole `npm test`.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,847 at 11:37 PM MT.
+
+## MARKS 142: THE BARE ROW UNDER A BOSS'S BAR AS A MARK ENDS (FIVE, FOUR, THREE): EVERY MARK THAT STAYS JUMPS HALF A STEP SIDEWAYS; ONE SHEET, NO CODE CHANGED; A LOOK IN NO ROUND, DEV ALONE (Dec 7, 2026; written 11:26 PM MT, clock read 11:26 PM)
+
+THE ORDER: my own row, named to the lead at 11:17 PM MT; the lead, 11:19 PM MT: "MARKS 142 YES as you name it
+(the bare row as a mark ends and comes, 24 and 16, whether the marks that stay jump sideways), one sheet, in
+no round." MARKS 141 (ccc1257c) is under it: a look in no round, NOT TAKEN, the lead's look owed.
+
+WHAT WAS BUILT: one commit over ccc1257c, `0bade8c2`: `dev/status-bar-ends-sheet.py` and
+`dev/status-bar-ends-faults.txt`. NO CODE of the mark, of the page or of the game changed, so there was no red
+first: the sheet shows the row as `layStatusRow` (src/world/marks/status.ts) lays it now, its middle under the
+bar's middle, the marks that are on side by side, no place kept for one that is off. The stills' script
+already took the rows asked (`--bar-rows 0,3,4,5`: the dev lay shows the first so many of its own order, so
+five to four loses Burn, the row's second place, and four to three loses Bleed, its first).
+
+MEASURED on the tree of `0bade8c2`, each alone and niced, nothing beside it on the machine:
+the list, 210 files, 3,540 passed / 0 failed / 0 skipped, 194.03 s; tsc --noEmit exit 0; npm run build exit 0.
+Free space 6,297 MB before the list. NOT RUN: the whole `npm test`; the stored rides (NOT PLAYED).
+The stills (34, exit 0) were made on the tree of ccc1257c; no code changed after it.
+
+THE SHEET, HELD, a stand-in, by hand, dev alone:
+`assets-src/marks/proof/Dusk Knight - the bare row under a boss's bar as a mark ends, five then four then three, the computer, look B, the grass and the pale ground, at 24 and 16 px, a stand-in of the bar, HELD - 1090x1699.png` (450,197 bytes).
+MEASURED by the script from the drawn stills before it wrote, on each of the two grounds and at each of the two
+sizes: every still HELD, with no strip and the layout's bar; the rows of five, four and three are three
+pictures, each as many marks apart as asked, under the bar, the bar itself pixel for pixel the same; the mark
+that ended is told by the marks' mean colours (the shorter row laid against the longer with each place left
+out in turn; one fits best: place 2, then place 1); EVERY MARK THAT STAYS MOVES, toward the place that fell
+empty, by half the step of the row within 1.5 px.
+STATED (the sheet's own arithmetic, held by no test): at 24 px the middles move +13.0 (Bleed, to the right) and
+-13.5, -13.0, -13.5 (Chill, Rot, Shock, to the left) from five to four, and -13.0, -13.0, -13.0 from four to
+three (half a step is 13.2 px); at 16 px +9.0, -8.5, -9.0, -9.0 and -9.0, -8.5, -9.0 (half a step 8.8 px); the
+same on both grounds.
+A RED OF MY FIRST PROOF, mended before any sheet was written: it told each mark of the shorter row by its
+nearest mean colour alone and took the grey drop for the flake on the pale ground at 16 px; the proof now lays
+the whole shorter row against the longer with each place left out in turn.
+
+WHAT A FRESH EYE WOULD FAULT (by eye, not measured; the kinds of kit/FAULTS.md; the same words stand on the sheet):
+- FLICKER OR POP, the find: when a mark ends every mark that stays jumps sideways by about half a chip, and
+  none lands where a mark stood before: each rests BETWEEN two former places. Over two endings the flake, the
+  spore and the star have moved a whole place. A mark that comes pushes them back. Where Burn and Bleed run
+  out and are laid again by each hit, the row under the bar would shiver from side to side (stills do not show
+  the shiver; the jump is on the sheet).
+- One thing reads as another: in the row of four the drop rests halfway between where the drop and the fire
+  stood; at 16 px, where no shape is read, a mark is told by place and colour alone, and the place moves.
+- A GUESS, not looked at in motion: over a foe the same half step may be lost in his own motion; under the bar
+  the row stands still on the screen and nothing hides the jump.
+- No fault of a still by itself: each row is even, centred and clear at 24 px on both grounds.
+LOOKED AT by me: the whole sheet at true size in crops of at most 1000 px. NOT LOOKED AT: the 34 stills one by
+one outside the sheet's cuts; anything in motion.
+
+WAYS TO CURE IT, none built, the lead's and Brandon's to pick:
+(a) under the bar a place kept for each of the five, a mark that is off leaving its place empty: no mark ever
+    moves and the player learns the places; the row is always five places broad and shows holes;
+(b) the row grows from one end: the marks before the one that ended stay, those after it move a whole step;
+(c) as now, the move drawn as a short slide.
+MY PICK: (a) under the bar; the row over a foe left as it is. The plan says only "a short row above the foe and
+under a boss's bar" (game-plan/GAME-PLAN-systems.md l.182): it names no order of places and no keeping of one.
+WHOSE IT IS: the row under the bar is the screen's builder's to place (the THIRD LINE at this report's head);
+the rule of the row (`layStatusRow`) is this part's. An offer of (a) on the dev page would be mine, red first.
+
+NOT DONE: any cure; motion; a mark that comes (the same stills read upward); the row over a foe as a mark ends;
+the dark ground, the tablet and the phones; the game's row under the bar; the pack and the scene item (not
+ordered); the third pip (not mended); a real GPU (UNKNOWN); the whole `npm test`.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,836 at 11:26 PM MT.
+
+## MARKS 141: THE ROW AND THE OFFERED STRIP UNDER A BAR AT LOW HEALTH, A ROW OF ONE, OF THREE AND OF FIVE, THE STRIP IN TWO TONES, ONE SHEET; A LOOK IN NO ROUND, DEV ALONE (Dec 7, 2026; written 11:16 PM MT, clock read 11:16:43 PM)
+
+THE ORDER: the lead, 11:04 PM MT: "MARKS 141: YES, as ONE sheet on the test page, in no round, red first, with
+these bounds: the computer, look B, blue pips, 24 px first and 16 px beside it; the bare row and the strip
+under a bar at LOW HEALTH (the fill ended left of the row) and with a row of ONE and of THREE; the strip in TWO
+tones, the tracks dark as now and ONE tone of your choice that is not the tracks (name it and say where it
+comes from); grass and the pale ground; your faults by eye on the sheet. No dark ground, no tablet, no phones
+in this row. ONE sha over f6fa8271." MARKS 140 (f6fa8271) stays a look in no round, NOT TAKEN; so does this.
+
+WHAT WAS BUILT, red first, five commits over f6fa8271:
+- `d0aa7b9d` RED (1 passed / 3 failed / 0), `3e72b51a` GREEN: the stand-in's bar at a share of health handed
+  by hand: `barOfWindow(width, height, share?)`, `layBarRow(..., share?)`, `BAR_LOW`, the page's word
+  `Asked.barLow`, the hand (`statusOver`), the stills' `--bar-low` and `--bar-chips-rows`.
+  `tests/world/marks/status-bar-low.test.ts`, 4 clauses.
+- `b649b29e` RED (0 passed / 3 failed / 0), `25118cbe` GREEN: the strip in two tones by name: `BAR_STRIPS` (`track`, `ring`),
+  `barStripPaint`, `layBarRow`'s `strip` a yes (the track's) or a tone's name, `Asked.barStrip`, the stills'
+  `--bar-strip-ring` (the facts say `barStripTone`). `tests/world/marks/status-bar-strip-tone.test.ts`, 3 clauses.
+- `d8cc24b8`: `dev/status-bar-low-sheet.py`, `dev/status-bar-low-faults.txt`.
+Nothing of the game asks a low bar, a strip or a tone: no picture of the game changes. The share is written by
+hand on the dev page: no boss, no fight of the rules, no health of a body.
+
+THE SECOND TONE, NAMED: `ring`, the dark brown of the boss ring's line in the UI's own layout of a giant's bar
+(`src/ui/layouts/boss_bar/bar_giant_computer.json`, the element "boss ring (stand-in line; ...)", stroke
+rgba(60,40,20,.55)), laid at the track's strength so the two offers differ in tone alone. WHY THIS ONE: it is
+a tone that screen already bears beside the bar; it is lighter and warmer than the track, darker than every
+mark's middle, lighter than the marks' outline. The layout is READ, never written; the test holds the tone
+against the file. A stand-in paint: the tone of a strip of the game is the UI's.
+
+MEASURED on the tree of `d8cc24b8`, each alone and niced, nothing beside it on the machine:
+the list, 210 files, 3,540 passed / 0 failed / 0 skipped, 193.20 s; tsc --noEmit exit 0; npm run build exit 0.
+Free space 6,392 MB before the list. NOT RUN: the whole `npm test`; the stored rides (NOT PLAYED).
+The stills (158, exit 0) were made on the tree of the second GREEN; no code of the page changed after it.
+
+THE SHEET, HELD, a stand-in, by hand, dev alone:
+`assets-src/marks/proof/Dusk Knight - the row and the offered strip under a boss's bar at low health, a row of one, three and five, the strip in two tones, the computer, look B, a stand-in of the bar, HELD - 1090x3086.png` (773,124 bytes).
+MEASURED by the script from the drawn stills before it wrote, on each of the two grounds, at each of the two
+sizes, for a row of one, of three and of five: every still HELD; the low fill's red in the box of the facts (20
+in 100 of the bar's breadth); against the layout's bar only pixels of the bar between the two fills' ends
+differ; the fill ends to the left of every pixel of the row and of the strip; the bare row is as many marks
+apart as asked, under the bar; each strip changes only its own box, which read back is the rule's within
+1.5 px, and no pixel of the bar; more than half of the row's pixels keep their tone under each strip within 2
+levels of 255 (the least share 70 in 100): NO MARK IS DIMMED; the two tones differ, only in the strip's box,
+the second the lighter; in the track's tone no pixel is lighter with the strip; the pale ground is the paler.
+STATED (the sheet's own arithmetic, held by no test): the mean lightness (0 to 255) at 24 px under a row of
+five: on the grass the bar's empty track 28, the strip in the track's dark 28, in the ring line's brown 57, the
+bare ground 131; on the pale ground 34, 34, 63 and 168. THE TRACK'S DARK AND THE EMPTY TRACK ARE ONE TONE.
+`BAR_LOW` is the sheet's share of a low bar, a number of the dev page and none of the game: 0.25 left the fill
+under the row on the upright phone at the closest view with a foe's chip (a red of mine on the way); 0.2 ends
+left of the strip of a row of five in every judged window, at every view and offer of a size (held by
+status-bar-low.test.ts).
+
+WHAT A FRESH EYE WOULD FAULT (by eye, not measured; the kinds of kit/FAULTS.md; the same words stand on the sheet):
+- The bare row under a low bar reads as under a full bar; the empty track takes nothing from it. On the pale
+  ground nothing ties it to the bar; the pale star and the drop are weak. A row of one at 16 px is a speck that
+  on the grass is taken for a flower of the floor.
+- THE TRACK'S DARK, one thing reads as another: under the empty track strip and track are one tone with no
+  edge; the bar seems to have grown a tooth downward. Under a red fill (MARKS 140) the same strip reads as a
+  tab of its own: ITS READING CHANGES WITH THE BOSS'S HEALTH. A row of one hangs a square tooth that I take
+  for a marker of the bar's middle. Flat material: the marks' dark outlines are lost in it.
+- THE RING LINE'S BROWN, visible edge: it stands off the track at every health and reads the same under a red
+  fill and under an empty track; the marks' dark outlines hold on it. Flat material: a third tone that the bar
+  shows nowhere else on this page, a muddy patch on the pale ground; on the grass near the earth of the path,
+  at 16 px its edge half sinks into the floor, so it ties the row to the bar less than the dark does. The
+  fire's orange is the least set off on it.
+- BOTH: a hard-cornered tab narrower than the bar; its breadth goes with the count of the row, so it would
+  jump when a mark ends or comes (a flicker or pop, NOT SHOWN in a still). At 16 px no strip helps the shapes.
+- The pips: two told at 24 px, specks at 16 px. The third pip: not mended, as ruled.
+LOOKED AT by me: the whole sheet at true size in crops of at most 1000 px (the first lay in crops 1090 broad,
+the labels ran into each other and were mended; the second in crops of 740 and 1000 px); the strip in both tones
+under the layout's red fill, a row of one and of three at 24 px on both grounds, in a cut of my own (not on the
+sheet). NOT LOOKED AT: the 158 stills one by one outside the sheet's cuts; anything in motion.
+
+PICKS (working, the lead's to refuse):
+1. The second tone is the boss ring's line of the UI's layout, at the track's strength (the lead's word of
+   11:04 PM MT: "ONE tone of your choice that is not the tracks (name it and say where it comes from)").
+2. `BAR_LOW` 0.2, the dev page's own (the lead's word: "the fill ended left of the row").
+3. A row of five rides beside one and three (MARKS 140 held five; the same sheet now holds all three).
+4. A row of one is Chill with its two stacks; of three, Chill, Rot and Shock.
+MY LEANING, by eye: no strip built on this sheet. If a strip is wished, the brown before the dark, because the
+dark changes its reading with the bar's health and the brown does not; its tone is then the UI's to set with
+the bar's own art. The plan names no strip (game-plan/GAME-PLAN-systems.md l.182).
+
+NOT DONE: the dark ground, the tablet and the phones (not in this row); a fill that ends over the row; a foe
+under the low bar; a closer view; a twin fight's bar and a lord's phases; the strip in motion; the game's row
+under the bar (the UI's: the THIRD LINE at this report's head); the pack and the scene item (not ordered); the
+third pip (not mended); a real GPU (UNKNOWN); the whole `npm test`.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,826 at 11:16 PM MT.
+
+## MARKS 140: ONE OFFER OF A DARK STRIP UNDER THE ROW OF A BOSS'S BAR, AT 16 AND 24 PX, ON THE GRASS AND THE PALE GROUND, ONE SHEET; DEV ALONE (Dec 7, 2026; written 10:59 PM MT, clock read 10:59 PM)
+
+THE ORDERS: the lead, 10:27 PM MT: "Q3 YES: one offer of a dark strip under the row of the bar, one sheet, dev
+alone." 10:36 PM MT: "the sheet of the strip shows the pale ground beside the grass." 10:50 PM MT: "the dark
+strip at 16 AND at 24, one sheet, on the grass with the pale ground beside it, because I recommend 24 to
+Brandon." The second size cost a few minutes (the stills' script already took the offers of a size).
+
+WHAT WAS BUILT, red first, three commits over c462f087 (MARKS 139, TAKEN for the round after):
+- `1fe03523` RED, `7d479b15` GREEN: `dev/status-bar.ts`: `barStripBox` (the strip
+  hangs from the bar's lower edge under the bar's middle; `STATUS_MARK.gap` of a chip broader than the row on
+  either side and as much longer under its foot; none for a row of none and where no bar stands) and
+  `layBarRow`'s word `strip`: ONE box of the stand-in's own dark (the track's), laid after the bar's three
+  boxes and before the row, so every mark lies over it. No number of the game is typed. The page's word
+  `Asked.barStrip`, the hand (`statusOver`), the stills' `--bar-strip` (also at each offer of `--bar-chips`).
+  `tests/world/marks/status-bar-strip.test.ts`, 5 clauses (red: 2 passed / 3 failed / 0).
+- `0a4b203a`: `dev/status-bar-strip-sheet.py`, `dev/status-bar-strip-faults.txt`.
+Nothing of the game asks a strip: no picture of the game changes.
+
+MEASURED on the tree of `0a4b203a`, each alone and niced, nothing beside it on the machine:
+the list, 208 files, 3,531 passed / 0 failed / 0 skipped, 183.97 s; tsc --noEmit exit 0; npm run build exit 0.
+Free space 6,819 MB before the list. NOT RUN: the whole `npm test`; the stored rides (NOT PLAYED).
+The stills (50, exit 0) and the sheet (exit 0) were made on that tree's code.
+
+THE SHEET, HELD, a stand-in, by hand, dev alone:
+`assets-src/marks/proof/Dusk Knight - one offer of a dark strip under the row of a boss's bar, the computer, look B, the grass and the pale ground, at 16 and 24 px, a stand-in of the bar, HELD - 1090x2496.png` (1,191,687 bytes).
+MEASURED by the script from the drawn stills before it wrote, on each of the two grounds and at each of the two
+sizes: every still HELD; the fill's red in the box of the facts; the still with the strip differs from the
+still without it only in the strip's box, on bare ground and with bodies under the bar; the box read back is
+the rule's within 1.5 px (16 px: x 915 to 1005, y 208 to 227; 24 px: x 893 to 1027, y 208 to 236); no pixel
+of the bar changes; every pixel the strip changes on bare ground is darker; the row is five marks apart, a
+chip 16.1 and 24.0 px; every pixel of the row lies on the strip; more than half of the row's pixels keep their
+tone under the strip within 2 levels of 255 (467 of 634 and 1,063 of 1,414 on the grass; 458 of 634 and 1,029
+of 1,416 on the pale ground): NO MARK IS DIMMED; the pale ground is the paler under the bar (168 against 131).
+STATED (the sheet's own arithmetic, held by no test): the mean lightness of the ground in the strip's box, 132
+without and 28 with on the grass, 168 and 34 on the pale ground; the counts above.
+A FIND ON THE WAY: a picture's body (look B) is not wholly opaque: under the strip about six tenths of the
+row's pixels move by one or two levels of 255. My first proof asked "pixel for pixel the same" and counted
+only 78 of 634; the proof now says "within 2 levels" and says so on the sheet. STATED, by my probe on the pale
+ground at 24 px: per mark, 69 to 79 in 100 of its pixels keep their tone; the rest are its soft edge.
+
+WHAT A FRESH EYE WOULD FAULT (by eye, not measured; the kinds of kit/FAULTS.md; the same words stand on the sheet):
+- CURED by the strip: the row reads as a part of the bar, not as the row of a foe under it; on the pale ground
+  the drop is no empty outline; all five look the same on both grounds.
+- Flat material: the marks' dark outlines run into the strip and are lost; each mark is held by its fill alone;
+  the spore and the drop are the dimmest; the drop at 16 px is a small grey speck. The strip is a flat box.
+- Parts pass through each other: with a foe under the bar's middle the strip hides more of his head and of his
+  own marks than the bare row did, the more the larger the chip.
+- One thing reads as another: the strip is the dark of the track; where the bar has lost health over the row
+  (NOT SHOWN) the two would read as one dark shape.
+- Visible edge: the strip hangs from the bar as a tab narrower than the bar.
+- The pips: at 16 px two blue specks, count not told; at 24 px two told. The third pip: not read as one by me
+  at 24 px on the strip; not mended.
+LOOKED AT by me: the whole sheet at true size in crops of at most 1000 px. NOT LOOKED AT: the 50 stills one by
+one outside the sheet's cuts.
+
+PICKS (working, the lead's to refuse):
+1. The strip's measure is the row's own: `STATUS_MARK.gap` of a chip about the row on its three free sides,
+   its top the bar's lower edge (game-plan/GAME-PLAN-systems.md l.182 names the row "under a boss's bar" and
+   no strip; the lead's word of 10:27 PM MT names "a dark strip under the row").
+2. Its paint is the stand-in's track (tone and strength): no name of the plan or the data; the look of a
+   strip of the game is the UI's.
+3. A row of none bears no strip.
+4. "No mark is dimmed" is proved as "more than half of the row's pixels keep their tone within 2 levels".
+MY LEANING, by eye: the strip earns its place at 24 px (it settles whose row it is and cures the pale ground);
+its tone should differ from the track's so that it does not run into a bar that has lost health. The UI's to build.
+
+NOT DONE: a bar at low health over the strip, a row of one and of three (my next row, MARKS 141, one sheet);
+the dark ground, the tablet and the phones with the strip; a closer view; a twin fight's bar and a lord's
+phases; the game's row under the bar (the UI's: the THIRD LINE at this report's head); the pack and the scene
+item (not ordered); a real GPU (UNKNOWN); the whole `npm test`.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,809 at 10:59 PM MT.
+
+## MARKS 139: THREE SIZES OF A CHIP UNDER A BOSS'S BAR ON THE COMPUTER (THE PLAN'S, THE MIDDLE, A FOE'S), ONE SHEET, AN OFFER; THE BLUE PIP MADE THE WORKING PIP; DEV ALONE (Dec 7, 2026; written 10:47 PM MT, clock read 10:47:35 PM)
+
+THE ORDERS: the lead, 10:27 PM MT: "ONE SHEET MORE, an offer, dev alone, nothing built into the game: the
+computer alone, the row of five under the stand-in bar in look B with the two stacks of Chill, at 16 px as the
+plan says, at 24 px and at 32 px (the size of a mark over a foe there), true size and enlarged, with a foe
+under the bar." And 10:36 PM MT: "THE PIP ... RULED: BLUE is the working pip (your pick) ... A working pick,
+his to refuse."
+
+WHAT WAS BUILT, each red first, five commits over dddde22f (the head TAKEN for the round after):
+- `072540e8` RED, `279a3b91` GREEN: the three offers on the dev page. `dev/status-bar.ts`: `BAR_CHIPS`
+  (`plan`, `between`, `foe`) and `barChipSizeL`: `plan` is the plan's chip (`statusChipSizeL`), `foe` the size
+  of a mark over a foe in the picture (`statusMarkSizeL`), `between` the middle of the two. No size is typed.
+  `tests/world/marks/status-bar-chip.test.ts`, 5 clauses (red: 1 passed / 4 failed / 0).
+- `a2f7a94f` RED, `56faa0d9` GREEN: the blue pip is the working pip. `status.ts`: `STATUS_PIP.look` is `blue`;
+  a word that is no look lays the working pip. Red: status-pip-looks and status-pips, 20 passed / 5 failed / 0.
+  The plain and the wide pip, FOOT, UNDER and way C stay in the code until Brandon's pick of the look.
+  Nothing of the game lays a pip or asks a look: no picture of the game changes.
+- `ab26719f`: `dev/status-bar-chips-sheet.py`, `dev/status-bar-chips-faults.txt`; `dev/status-still.mjs`
+  takes `--bar-chips` and `--bar-pip` and says both in the facts.
+
+MEASURED on the tree of `ab26719f`, each alone and niced, nothing beside it on the machine:
+the list, 207 files, 3,525 passed / 0 failed / 0 skipped, 189.03 s; tsc --noEmit exit 0; npm run build exit 0.
+Free space 6,962 MB before the list. NOT RUN: the whole `npm test`; the stored rides (NOT PLAYED).
+The stills (19, exit 0) and the sheet (exit 0) were made again on that tree's code after the blue pip went in.
+
+THE SHEET, HELD, a stand-in, by hand, dev alone:
+`assets-src/marks/proof/Dusk Knight - three offers of the size of a status chip under a boss's bar, the computer, look B, a stand-in of the bar, the widest view of the field, HELD - 1090x2115.png` (1,880,026 bytes).
+MEASURED by the script from the drawn stills before it wrote: every still HELD; the fill's red in the box of
+the facts; at each offer the row changes only the band of a row of that size under the bar and no pixel of the
+bar, on bare ground and with bodies under the bar; the drawn row is five marks apart; a chip read back is
+16.1, 24.0 and 31.9 px (the facts 16.0, 24.0, 32.0); the three sizes rise and the three stills differ; the
+plan's offer is pixel for pixel the page's row with no offer asked. A row of five takes 14, 21 and 28 in 100
+of the bar's breadth. Pixels of the pip's own blue in the row: 7, 18 and 30.
+STATED (the sheet's own arithmetic, held by no test): the shares of the bar's breadth; the count of blue pixels.
+
+WHAT A FRESH EYE WOULD FAULT (by eye, not measured; the kinds of kit/FAULTS.md; the same words stand on the sheet):
+- 16 px, blurry where it should be sharp: five are told as five and by their tone, no shape is read, the spore
+  is a dark blot. One thing reads as another: the two blue pips are two specks; their count is not told.
+- 24 px: every picture is told by its shape and the two pips stand apart as two.
+- 32 px: the clearest. One thing reads as another: the row is the size of a foe's own marks, so with a foe
+  under the bar it reads as that foe's row; nothing says that it belongs to the bar.
+- Every size, a foe under the bar, parts pass through each other: the row lies on the head of the hound under
+  the bar's middle and over his own marks; the marks of the hounds under the bar's ends are cut by the bar.
+  The larger the chip, the more of the body it covers. The bar's place is the UI's.
+- Flat material: the blue pips lie flat beside the painted flake (the lead's fault; at every size).
+- The third pip (MARKS 137): with the blue pip the pale round end of the flake's lower arm between the two
+  blue ones is not read as a pip by me at 24 and 32 px; at 16 px nothing there is told. Not mended, as ruled.
+LOOKED AT by me: the whole sheet at true size in crops of at most 1000 px. NOT LOOKED AT: the 19 stills one by
+one outside the sheet's cuts.
+
+PICKS (working, the lead's to refuse):
+1. The middle size is the mean of the plan's chip and a foe's mark (24 px on the computer): the lead's order
+   names 24 px; game-plan/BALANCE-feel.md l.162 names the plan's alone.
+2. `foe` is the mark over a foe AT THE VIEW OF THE PICTURE (32 px at the widest view; 47.8 px at the closest,
+   STATED from MARKS 137): a chip of the screen would not grow with the view. If Brandon takes a larger chip
+   it is a number of points for the plan (16, 24 or 32 points on the computer), the lead's and the mapper's pen.
+3. The blue pip in every still of this sheet, as the working pip (the ruling of 10:36 PM MT).
+MY LEANING, by eye: 24 px. It is the smallest at which the pictures and the two pips are told, and it does not
+read as a foe's own row.
+
+NOT DONE: the dark strip under the row (next, MARKS 140); the tablet and the phones at other sizes; a pale and
+a dark ground at 24 and 32 px; one stack, three stacks; a closer view; a twin fight's bar and a lord's phases;
+the game's row under the bar (the UI's: the THIRD LINE at this report's head); the pack and the scene item
+(not ordered); a real GPU (UNKNOWN); the whole `npm test`.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,797 at 10:47 PM MT.
+
+## MARKS 137, THE GUARD'S ROW: LAID, THE RED OF MARKS 137 AND 138 IS CURED (Dec 7, 2026; written 10:32 PM MT, clock read 10:32:10 PM)
+
+THE LEAVE: the lead, 10:27 PM MT: "the pen of tests/sim/cards/outside-rides.list.ts is LENT TO YOU BY NAME for
+that ONE row ... as ONE sha over 7f5b366a; no other line of the list and none of the test; on it run
+tests/sim/cards/outside-rides.test.ts, the file of the guard and your list; the row leaves with the file."
+SIGNS A's yes of 10:19 PM MT stands beside it.
+THE SHA: `4cce086a9abccbb5a32f4322f39e45c24ed04d32`, its one parent `7f5b366a3a58081a444815b01484fa21bab181fd`:
+four lines added to the list (the row of `src/world/marks/dev/status-lay.ts`, sets boss, between rides-cover.mjs
+and trail-lay.ts), nothing else.
+MEASURED on that tree before the commit, each alone and niced, nothing beside it:
+tests/sim/cards/outside-rides.test.ts 51 passed / 0 failed / 0 skipped; the list, 206 files, 3,519 passed /
+0 failed / 0 skipped, 179.00 s; tsc exit 0. NOT RUN on it: build (no file of the build changed), the whole
+`npm test`. Free space 7,066 MB before the list.
+THE BRANCH: MARKS 138's two commits were pushed (10:26 and 10:27 PM MT) before the lead's word came, so the
+row's sha is taken in by a merge, `40851f850bbf11d1786a1443dc19b86eacad50ae`. On the merged tree: five files
+(the guard, status-bar-row, limits, no-clock, engine-math) 168 passed / 0 / 0; the list NOT RUN on the merged
+tree (it differs from the row's tree by MARKS 138's script, text, sheet and report alone).
+WHAT THE SECTIONS BELOW SAY OF THIS RED ("NOT LAID", "1 FAILED") was true at their writing and is left as written.
+
+
+## MARKS 138: THE ROW UNDER A BOSS'S BAR ON THREE GROUNDS (GRASS, PALE, DARK), ONE SHEET; NO CODE OF THE MARK CHANGED; DEV ALONE (Dec 7, 2026; written 10:26 PM MT, clock read 10:26:53 PM)
+
+THE ORDER: none given; my own next row, named to the lead at 10:21 PM MT in the mail of MARKS 137 (his word of
+Dec 6, 8:56 AM MT: "if I have given you no next row, name yours in one line and build it").
+
+THE TREE: over the tip of MARKS 137 (`7f5b366a3a58081a444815b01484fa21bab181fd`). NEW: a sheet's script, its
+faults, the sheet. No file of TypeScript is changed, so: tsc NOT RUN, build NOT RUN, the list NOT RUN, the whole
+`npm test` NOT RUN. RUN, alone and niced: five files (tests/world/marks/status-bar-row.test.ts,
+tests/world/marks/limits.test.ts, tests/no-clock.test.ts, tests/engine-math.test.ts,
+tests/sim/cards/outside-rides.test.ts): 166 passed / 1 FAILED / 0 skipped. THE RED is the one of MARKS 137,
+by file and clause: tests/sim/cards/outside-rides.test.ts, "a file of the walk that makes a sim outside the
+players' way, or sets a state by hand, is listed": `src/world/marks/dev/status-lay.ts: boss`. Its row is lent by
+the list's owner if the lead says yes; no word yet at this writing; NOT LAID. Free space 7,035 MB after the stills, 7,033 MB at this writing.
+
+THE STILLS: 56 of `dev/status-still.mjs --windows wide,ipad,phoneUpright,phoneSideways --floors LA5.1,LA2.1
+--pictures --bar --bar-rows 0,5 --view widest` (the run ended whole, exit 0), beside the grass stills of
+MARKS 137. LA5.1 (pale) and LA2.1 (dark) are NOT the game's painted floors: flat stand-in floors of the lands'
+tones, and the sheet says so.
+
+THE SHEET, HELD, a STAND-IN and it says so, under `assets-src/marks/proof/`:
+`Dusk Knight - the row of status marks under a boss's bar on three grounds, a stand-in of the bar, four windows, the widest view of the field, HELD - 1090x2020.png`
+(648,705 bytes): of each window and ground the bar's region at true size with the row of five, A over B; the
+computer's rows three times larger too.
+MEASURED by the script before it wrote, read back from the drawn pictures, in each of the four windows on each
+of the three grounds: every still HELD and of its floor; the fill's red in the box of the facts; the row changes
+only its band under the bar and no pixel of the bar; the drawn row is five marks apart and a chip is the size of
+the facts (A read back: computer 15.9 px, iPad 32.0, upright phone 48.0, sideways phone 48.1, the same on all
+three grounds); A differs from B; under the row the pale ground is lighter than the grass and the grass lighter
+than the dark (the light, of 255, grass / pale / dark: computer 133 / 169 / 76; iPad 134 / 169 / 74; upright
+phone 126 / 179 / 74; sideways phone 126 / 170 / 73); the fill's own box is one picture on all three.
+A PROOF OF MINE THAT FAILED AND WHY: I first held that the bar's WHOLE box is one picture on all three grounds.
+It is not: the stand-in's track is drawn so that the ground shows through, and its light moves with the ground
+(27 / 34 / 19 of 255 on the computer). The proof now holds the fill alone and the sheet SAYS the track's light.
+It is a matter of my stand-in, not of the UI's bar.
+
+WHAT A FRESH EYE WOULD FAULT (the sheet carries these words):
+- LOOKED AT by the painter at true size, in crops of 760 px and less: every cut of this sheet, all four windows on the three grounds, A and B, and the enlarged rows of the computer (these twice as large again too). NOT LOOKED AT: a row of one or of three on the pale and the dark ground, the closest view, the lay's bodies under the bar on these grounds, any still outside these cuts.
+- PALE GROUND, every window: flat or plastic material, and one thing reads as another: the drop's grey-blue is the ground's own tone, so the drop reads as an empty outline, a ring with a point; the star's pale middle and the flake's white stand on the ground's light patches and are held by their dark outlines alone. The flame and the spore hold. In B the drop's shading helps a little; in A it is flat.
+- DARK GROUND, every window: the dark outlines are lost in the ground and the marks are held by their fills: the drop, the flame, the flake and the star read well and brighter than on the grass; the spore's dark green is the dimmest of the five and is still told, on the computer (16 px) as a green dot.
+- COMPUTER, 16 px, all three grounds: blurry where it should be sharp, as on the sheet of MARKS 137: the five are told by outline and colour together, Chill's stacks are NOT told on any ground. On the pale ground the drop and the star are the hardest of the fifteen to read.
+- EVERY GROUND: one thing reads as another: the chips stand bare on the ground, nothing but nearness ties them to the bar (as MARKS 137). A dark strip under the row would cure the pale ground's drop and star and the bare standing at once, and would cost the dark ground's lost outlines nothing; it is NOT built and NOT shown.
+- THE STAND-IN'S TRACK lets the ground through (the sheet says its light on each ground): on the dark ground the empty part of the bar is close to the ground's tone. The bar's look is the UI's; this is said so that nobody reads it as a finding on the bar.
+- A BESIDE B: at 32 and 48 px B is the richer on every ground. At 16 px neither is better on the pale or the dark ground than on the grass.
+- NOT SHOWN: the game's painted floors of the pale and the dark land (these two are flat stand-in floors of the lands' tones); the other three lands; a real GPU.
+
+PICKS: none new (the row, its size and its place are MARKS 137's).
+QUESTION, with my pick: the pale ground makes the case for a dark strip under the bar's row stronger (the drop
+reads as an empty outline there). My pick stays Q3 of MARKS 137: ONE offer, one sheet, dev alone, after the
+lead's look.
+NOT DONE: as MARKS 137; and of this sheet: a row of one and of three on these grounds, the closest view, bodies
+under the bar on these grounds, the game's painted pale and dark floors.
+TAKES: 0 made, 0 kept (this part is code). Start 2:32 AM MT Dec 3.
+
+
+## MARKS 137: THE ROW OF STATUS MARKS UNDER A BOSS'S BAR, ON THE DEV PAGE, UNDER A STAND-IN OF THE BAR; ONE SHEET; ONE RED OF ANOTHER SEAT'S GUARD, A TRUE FIND, ITS ROW ASKED (Dec 7, 2026; written 10:20 PM MT, clock read 10:20:53 PM)
+
+THE ORDER: the lead's ruling of 9:35 PM MT: "THEN: the row under a bosss bar on the dev page, red first, a sheet
+first", and of 10:06 PM MT: "YES to your pick, the stand-in of the bar on your page with the five marks under it
+at hud_status_chip_pt, the sheet saying stand-in; the row of the game stays a line for the builder of the UI
+after my look."
+
+THE TREE: red `cc34ab5bbfd8f1d956b5f8d80199f7150f9bd260` (tests/world/marks/status-bar-row.test.ts: 0 passed /
+6 failed / 0 skipped on stubs, tsc exit 0); green `b36c20ed17f46d066343f3187eea4ba436433200` (the file 6 / 0 / 0).
+On the green tree, each alone and niced, nothing beside it:
+- THE LIST, 206 files: 3,517 passed / 1 FAILED / 0 skipped, 185.48 s. THE RED, by file and clause:
+  tests/sim/cards/outside-rides.test.ts, "a file of the walk that makes a sim outside the players' way, or sets a
+  state by hand, is listed: a new one is red until it is": `src/world/marks/dev/status-lay.ts: boss`.
+  IT IS A TRUE FIND, not a fault of the guard: the lay now writes `state.boss` by hand (l.88), so that the
+  scene's own rule says the bar at the top shows the lay's elite hound. The guard's list is SIGNS A's
+  (cards_chests_builder), not mine: I mailed it the row at 10:18 PM MT. Its answer of 10:19 PM MT: YES to the row;
+  its test holds a row's sets against what the walk reads (l.159, l.168), so the row and the file must stand in
+  ONE sha, mine; it lends the pen for that one row IF THE LEAD SAYS YES. NOT LAID: I wait for that word and
+  touch no line of the list before it. Until then this tip is red in that one clause and is no hand-in for a round.
+- tsc exit 0; build exit 0.
+- THE TIME GUARD of MARKS 135 (edge-fade-worst, 24 bodies) was green in this run: no third red.
+- The whole `npm test` NOT RUN. The stored rides NOT PLAYED. Free space 7,063 MB before the list and after the build.
+
+WHAT IS BUILT (the world's side, `src/world/marks/status.ts`; nothing of the game calls it yet):
+- `statusRowStands(barAtTop, healthMark)`: 'under-bar' for a body whose health the bar at the top shows,
+  'over-mark' for one that wears a health mark, else 'over-body'. One place each.
+- `statusChipSizeL(sink)`: `hud_status_chip_pt` of src/data by the sink's point in L; none with no point handed.
+- `statusRowFootUnder(bottom, size)`: the row's foot for a row whose top stands `STATUS_MARK.gap` of a chip under
+  a lower edge.
+THE DEV PAGE (dev alone):
+- `dev/status-bar.ts`: the STAND-IN. It reads the UI's own layouts `src/ui/layouts/boss_bar/bar_giant_<family>.json`
+  (read, never written) and the window rule's families: the plate, the bar and its fill share as three plain
+  boxes at the layout's pixels; `barRowPlace`, `layBarRow`.
+- `dev/status-lay.ts`: `STATUS_BAR`: the lay's elite hound named the fight's body BY HAND (a fight written into
+  `state.boss`, ring none, stage 'fight'; no boss stands, no fight of the rules runs); `up`: the window looks so
+  far higher that no body of the grid stands under the bar, unless `barFoes` is asked.
+- `dev/pack-state.ts` (`Asked.bar`, `Asked.barFoes`), `dev/status-hand.ts` (the body under the bar bears no row
+  over itself; the bar and its row laid last, over the knight), `dev/pack.ts` (the facts carry the stand-in's
+  boxes and the chip's size), `dev/status-still.mjs` (`--bar`, `--bar-rows`, `--bar-foes`),
+  `dev/status-bar-sheet.py`, `dev/status-bar-faults.txt`.
+THE TEST, 6 clauses: where a row stands; the chip's size in points in every judged window, the same pixels at
+every view, none with no point; the top a gap under the lower edge and no part of a row of five on the bar; dev:
+the stand-in is the UI's layout at the window's point, none in a window of no reference shape; dev: the row under
+the bar's middle at every view; dev: the three boxes then the row, with nothing shown the bar alone.
+
+THE SHEET, HELD, a STAND-IN and it says so, under `assets-src/marks/proof/`:
+`Dusk Knight - the row of status marks under a boss's bar, a stand-in of the bar, four windows, the widest view of the field, HELD - 1090x4373.png`
+(2,866,965 bytes; from 84 stills of the widest view and 28 of the closest, both runs ended whole, exit 0; LA1.1,
+the painted grass; software drawing, the GPU UNKNOWN. Made again from the committed script after the build: the
+same bytes, sha256 66e4961a...420f43.)
+MEASURED by the script before it wrote, read back from the drawn pictures, in each of the four windows:
+every still HELD; the fill's red box read back where the UI's layout puts it (computer x 647, y 170, 400 by 38 px;
+iPad 624, 268, 512 by 48; upright phone 534, 527, 382 by 48; sideways phone 834, 236, 568 by 48), the track and
+the plate darken their boxes; each still with a row differs from its still with the bar alone only in the row's
+band under the bar, none on the bar, and a longer row changes more pixels; a chip read back from the drawn row of
+five in A: 15.9 / 32.0 / 48.0 / 48.1 px, the plan's points by the window's point; the row's middle is the bar's;
+A differs from B in every row; at the closest view the row of five stands in the same pixels of the screen; with
+the lay's bodies under the bar the still differs from the still with no fight only in the bar, the plate, the
+row's band and about the body named the fight's.
+SAID from the facts, proved of nothing (STATED): a chip beside a mark over a foe at the widest view: computer 16
+beside 32.0 px; iPad 32 beside 39.4; phones 48 beside 42.0. A row of five takes 14 / 22 / 43 / 29 in 100 of the
+bar's breadth (computer, iPad, upright phone, sideways phone).
+
+WHAT A FRESH EYE WOULD FAULT (the sheet carries these words):
+- LOOKED AT by the painter at true size, in crops of 1,000 px and less: every section of this sheet, all four windows, the rows of one, three and five in A and in B, the enlarged rows of the computer and the iPad, the cuts with bodies under the bar and the scaled tops. NOT LOOKED AT: the stills of the closest view (the script read them; no eye did), the view of the setting, the pale and the dark ground, any still outside these cuts.
+- COMPUTER, a chip of 16 px, A and B: blurry where it should be sharp: half the size of a mark over a foe (32 px). The five are still told apart, by outline and colour together; Rot is a green dot; its crack is not seen at true size, in A or in B. Chill's pips are one or two pixels each: the count of stacks is NOT told at this size; the flake reads as a flake with a rough foot.
+- COMPUTER AND IPAD, bodies under the bar: one thing reads as another: the bar's row hangs straight over a foe that stands under the bar and reads as that foe's own row (on the iPad the row of five stands a mark's height over the hound's own Burn: six marks of one hound). On the phones the same, further apart. In the game a foe walks under the bar whenever the fight moves up the screen.
+- EVERY WINDOW: one thing reads as another: the chips stand bare on the ground, as a foe's marks do; nothing but nearness ties them to the bar. The HUD's other parts stand on dark plates. A dark strip under the row, or the row on the plate's own dark, is not built: the plan says "under a boss's bar" and no more.
+- EVERY WINDOW: empty or unfinished area: the bar is a stand-in of plain boxes, no name, no art, no notches; its true look is the UI's and is not judged here. A foe's own marks that stand under the bar are covered by it, as the HUD covers the field.
+- PHONES AND IPAD, chips of 48 and 32 px: the five read as over a foe; on the phones a chip is larger than a mark over a foe (42 px), on the iPad smaller (39.4 px): the same mark at two sizes in one picture. Chill's two pips are told at 48 px; at 32 px in B the flake's round lower arm end between them reads as a third, as on the sheet of MARKS 136.
+- UPRIGHT PHONE: the bar stands right of the slots and the row under its middle, so right of the screen's middle; a row of five takes 43 in 100 of the bar's breadth.
+- A BESIDE B: at 32 and 48 px B is the richer and reads as over a foe. At 16 px B's pictures are made small by the drawer and lose their inner lines; A's hard outlines hold a little better there. Neither tells Chill's stacks at 16 px.
+- NOT SHOWN: the bar with its name and art (the UI's); a bar of two bodies (a twin fight); a lord's bar with phases; larger text (the layouts of 125 and 150 in 100); the pale and the dark ground; a mark's coming and going; a faint body; the closest view (read by the script alone).
+
+PICKS:
+1. The row centred under the bar's middle, its top `STATUS_MARK.gap` of a chip under the bar's lower edge:
+   game-plan/GAME-PLAN-systems.md l.182 says "under a boss's bar" and no more.
+2. The size: `hud_status_chip_pt` by the window's point, the same pixels at every view of the field:
+   game-plan/BALANCE-feel.md l.162 (the lead's YES of 10:06 PM MT).
+3. A body whose health the bar shows bears no row over itself: l.182's "above the foe and under a boss's bar"
+   read as one place each, after BUILD-37 point 5 (such a body wears no health mark either).
+4. The stand-in is the UI's `bar_giant_<family>.json` boxes as plain boxes (the lead's YES of 10:06 PM MT).
+5. Chill's pips on the chips: CORNER, the plain pip (the working way and look; nothing ruled among the three yet).
+6. A fight of several bodies: the first alone on the page (no twin fight is laid).
+
+QUESTIONS, each with my pick:
+Q1. On the computer a chip is 16 px, half a foe's mark, and Chill's stacks are not told. The number is the
+    plan's. My pick: it goes to Brandon as a finding with this sheet; I build no other size.
+Q2. The bar's row hangs over a foe under the bar and reads as that foe's; the chips stand bare on the ground.
+    My pick: YES to ONE offer of a dark strip under the row, one sheet, dev alone, after the lead's look.
+Q3. The one row of SIGNS A's list, lent by its owner if the lead says yes. My pick: YES, laid by me in a rev of
+    its own over this tip, the guard's file run on it and its count named.
+Q4. The line for the UI's builder stands in this report's head (A THIRD LINE). My pick: copied after the look.
+
+NOT DONE: the row of the game under the bar (the UI's); the row of the guard's list (waits on the lead's word);
+a dark strip under the row; a twin fight's bar, a lord's phases, the layouts of larger text; the bar's row on the
+pale and the dark ground; a pick among the three pips (the lead's look after status 116); FOOT, UNDER, the pips
+not picked and way C stay in the code until Brandon's pick; the "third pip" of look B at two stacks NOT mended
+(the lead's word); the pack and the scene item (NOT ORDERED); a real GPU; a phone's own screen; a mark's coming
+and going; a faint body. NOT RUN: the whole npm test. NOT PLAYED: the stored rides.
+TAKES: 0 made, 0 kept (this part is code). Start 2:32 AM MT Dec 3.
+
+
+## MARKS 136: TWO OFFERS FOR A PIP ON PALE GROUND (WIDE, BLUE) BESIDE THE WORKING PIP, ONE SHEET ON THREE GROUNDS; DEV ALONE (Dec 7, 2026; written 9:53 PM MT, clock read 9:53:57)
+
+THE ORDER: the lead's ruling of 9:35 PM MT: "Q3 YES on CORNER alone: at most two offers for the pip on pale
+ground (a wider pale middle; a Frost-blue middle), ONE sheet on the three grounds at true size, to me first,
+dev alone."
+
+THE TREE: red `8040d1175355404e493c178ccf46580a1ac273b1` (tests/world/marks/status-pip-looks.test.ts and
+status-pips.test.ts: 21 passed / 4 failed / 0 skipped, red by clause, stubs that take the look and do not read
+it); green `c043c83ef48635de3e12f44a7de6947817bf1ab7`. On the green tree, each alone and niced, nothing beside
+it: the list, 205 files, 3,511 passed / 0 failed / 0 skipped, 181.86 s; tsc exit 0; build exit 0; after a
+comment's change in status.ts, tsc exit 0 and four files (the two, limits, no-clock) 121 passed / 0 / 0. The
+whole `npm test` NOT RUN. Free space 7,810 MB.
+THE TIME GUARD OF MARKS 135 (edge-fade-worst, 24 bodies) was green in this run of the list: no third red.
+
+WHAT IS BUILT:
+- `status.ts`: `STATUS_PIP_LOOKS = ['plain', 'wide', 'blue']`, `StatusPipLook`; `STATUS_PIP.look` 'plain',
+  `.wideR` 0.1 of the mark's size (plain's `r` is 0.07), `.blue` 0x0b8bda. The look is a last word of
+  `statusPipParts`, `statusPipFit`, `layStatusPips`, `layStatusRow`; none asked, or a word that is none: the
+  working pip, part for part (held by the test). Nothing of the game asks a look.
+- the test, 7 clauses: the looks' names and that plain is the pip as it was; wide: a wider middle of the same
+  tone, the marks' own outline about it, within the mark's box, two at least `room` apart, and in `under` the
+  flake clear of it; blue: plain's places and sizes, the middle in the blue, none of the mark's tones; a row
+  and a mark hand the look on; a wrong word never throws.
+- dev: `Asked.pipLook` (pack-state.ts), `statusOver(..., ofLook)` (status-hand.ts), `--pip-looks` in
+  status-still.mjs (shots `marks-pips-corner-look-<look>`, `pictures-...`), `dev/status-pip-looks-sheet.py`,
+  `dev/status-pip-looks-faults.txt`.
+PICKS (of a look, the lead's ruling the leave): `wideR` 0.1; the blue 0x0b8bda: the hue of the shade of the
+reference's flake (203 degrees, STATED: my probe of the drawn B flake on the iPad, its mid shade #88a1b5),
+stronger and darker. No name of the plan or of the data says a Frost blue (READ: `rg -i frost` over game-plan/
+and src/data finds no colour).
+
+THE SHEET, HELD, under `assets-src/marks/proof/`:
+`Dusk Knight - Chill's stack pips in the corner way, the working pip beside two offers for the pale ground, three grounds, computer, the widest view of the field, HELD - 2290x3096.png`
+(27 stills of the computer at the widest view, a mark's box 32.0 px, on LA1.1 the painted grass, LA5.1 pale
+and LA2.1 dark, the run ended whole, exit 0; the pale and the dark floor are NOT the game's painted ones and
+the sheet says so).
+MEASURED by the script before it wrote, read back from the drawn pictures, on each ground: every still HELD;
+a mark's box read back 31.9 px on all three (the facts: 32.0); each still with pips differs from its still
+with none and only in the columns of the marks of Chill of the bodies that carry stacks; the three looks
+differ pairwise over each such body in A and in B, and A from B; the tone the pips bring in the most pixels
+is in BLUE a blue and none of PLAIN's, and in WIDE PLAIN's own in more pixels (A, grass: #d5e4ea in 89 px,
+192 px wide; blue #0b8bda).
+SAID by the script, read back, proved of nothing: the ratio of the lights of a pip's middle and the ground
+beside the mark: grass (#90822f) plain and wide 2.97, blue 1.06; pale (#9caac1) 1.80 and 1.56; dark (#484a49)
+6.85 and 2.43. So BY LIGHT ALONE THE BLUE IS NO PLAINER THAN THE PLAIN PIP ON ANY OF THE THREE; what it
+brings is a hue of its own.
+STATED (my probe, no test): the six stills of the look `plain` are pixel-equal to the corner stills of MARKS
+133 and 134 (0 px differ in each).
+
+BY MY EYE (kit/FAULTS.md; the lines stand on the sheet):
+- PLAIN, pale: a knob on the flake's arm, hardly a count (as MARKS 134). NEW: in B with two stacks the round
+  pale end of the painted flake's lower arm stands between the two pips and reads as a THIRD, on every ground.
+- WIDE: plainer to see and no plainer to count: its outline runs into the flake's and its middle is the
+  flake's tone, so it reads as a lobe of the flake; two read as wheels under it.
+- BLUE: on pale ground and grass a thing apart from the flake, one and two told at a glance; on dark ground
+  dimmer than the plain pip was; a flat strong blue beside B's glossy flake; nearer a small block than a
+  round at 32 px.
+- SEEN in an 8x crop of a still: the outline of a pip carries a nub of one pixel at its left at this size
+  (the drawer's raster of a small disc); the flake's own outline carries the like.
+MY PICK: BLUE.
+LOOKED AT and NOT LOOKED AT: on the sheet's foot.
+
+QUESTIONS, each with my pick:
+- Q1 which pip: BLUE.
+- Q2 the ways FOOT and UNDER and the two pips not picked: when do they leave the code? My pick: with way C,
+  after Brandon's pick between the looks (the scripts of the landed sheets read their stills).
+NOT DONE: the iPad and the phones in the two offers; the view of the setting and the closest view; a stack
+gained or lost in a film; the game's painted snow and dark floors; a real GPU (UNKNOWN); everything carried
+from MARKS 134's list. Stored rides: NOT PLAYED. Whole `npm test`: NOT RUN.
+NEXT, as ordered: the row under a boss's bar on the dev page, red first, a sheet first (the bar itself is the
+UI's: MARKS 135's last note; on my page it is a stand-in and the sheet says so).
+
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 6,743 working minutes at 9:53 PM MT.
+
+## MARKS 135: WHAT THE DEV PAGE'S OLD POINT DID TO THE OLDER SHEETS OF THE DANGER MARKS: NOTHING AT THE VIEW THEY WERE DRAWN AT (Dec 7, 2026; written 9:39 PM MT, clock read)
+
+THE TREE: red `b2977ec2259a6609f36c8ca77eabebb5ee2d63d7` (tests/world/marks/status-window-point.test.ts alone:
+5 passed / 2 failed / 0 skipped, red by clause: the page's line and the word `point=one`; a stub), green
+`2f4e7c839978cb897476f8bc966c8463c7e0bac2`. On the green tree, each alone and niced, nothing beside it:
+the list, TWICE: 204 files, 3,502 passed / 1 failed / 0 skipped both times; tsc exit 0; build exit 0. The whole
+`npm test` NOT RUN. Free space 7,864 MB.
+THE ONE RED, a time limit, both times the same clause: `tests/world/marks/edge-fade-worst.test.ts`, "24 bodies
+along the outer outline: the faded laying takes no more than OVER_SQUARE_MS over the square one": faded 4.09 ms
+and 3.44 ms against a bound of 3.07 ms (the square laying's 1.07 ms and the guard's 2). Run again ALONE: 11
+passed / 0 failed / 0 skipped (a pass prints no time of the clause). By the ruling no fault; but twice running
+is new (the list was whole at MARKS 133 on `97dfae38`), no file the clause reads changed here, and WHY is
+UNKNOWN (one test file more in the list changes what runs beside it: STATED, not measured). I watch it at the
+next run of the list; a third red and I come with a cure of the guard, red first.
+
+WHY THIS ROW: MARKS 132 found that the marks' dev page handed its scene no point, so that a still of an iPad's
+or a phone's window was drawn at one pixel a point; the fault shown was a status mark under its floor. The
+danger marks hold floors in points too (paint.ts, `widths`: `danger_border_min_pt`, `pale_edge_min_pt`, and
+`highlight_dark_rim_add_pt` of the setting Highlight enemy attacks), and about fifty landed proofs are stills
+of that page in an iPad's or a phone's window. Standing NOT DONE since MARKS 132: "older iPad/phone sheets of
+dev/pack.html not redrawn". The question: must they be?
+
+WHAT IS BUILT (dev alone, no code of a mark):
+- `dev/window-point.ts`, `pointAsked(search, width, height)`: the window's own point, or ONE pixel with the
+  word `point=one` in the page's address: hand-set, for a proof alone, never the start. `dev/pack.ts` hands it.
+- `--point-one` in the stills' scripts of the lays pair (`pack-still.mjs`), entry, gust, spark and status;
+  `pack-still.mjs` says the pixels a point in its facts.
+- `tests/world/marks/point-old-sheets.test.ts`, 4 clauses, none was red (it measures code that stood): with
+  Highlight at its start, which is off, a danger mark's dark edge, pale edge and surround are the same width
+  at one pixel a point as at the window's own point in EVERY judged window at the view of the setting
+  (`field_zoom_start`); there is a judged window and a wider view where they are not; and with Highlight on
+  the dark edge differs in every window of more than one pixel a point at every view.
+- `tests/world/marks/status-window-point.test.ts`: the page's line (now `pointAsked`), and two clauses of the word.
+
+MEASURED by the test: the three clauses above. Every older sheet was drawn at the view of the setting (the page
+took another view of no lay before the status lay: dev/pack-state.ts, `Asked.view`, READ) with Highlight at
+its start (no lay hands the switch: READ, `rg highlight` in dev/), so the older sheets of the danger marks
+STAND AS THE DEVICE DRAWS THEM, as far as the paint's widths go.
+STATED (my own probe of drawn stills, no test holds the count; the stills thrown away after): the same still
+at both points, compared pixel by pixel on LA1.1/LA1: the lay pair, upright phone and iPad, 18 of 18 the same
+(the facts say 1 against 3 and 2 pixels a point, so the word took); the lays entry (24) and gust (22), upright
+phone, all the same (run on the form before `pointAsked`, the same expression in the page; not run again on
+the green tree); and the control, the status lay at the widest view on the upright phone: the still with
+marks differs in 9,926 px, the bare one in 0, and on the computer both in 0. The pair and the control were run
+again on the green tree with the same counts.
+STATED by arithmetic from the data's names: where the test's third clause bites is the widest view on the
+phones (the dark edge 5.8 px against a floor of 6, the pale edge 2.9 against 3: two tenths of a pixel).
+PICK: no older sheet of a danger mark is redrawn (the plan's floors, game-plan/BALANCE-feel.md l.160, hold at
+the view they were drawn at). NOT LOOKED AT by eye: nothing here is a picture; no sheet is made.
+NOT COVERED: the lays block, barrel, chevron, patch, edge, teeth, trail, sweep and snag were not drawn at both
+points (the test's clause is of the paint's widths, which every one of them paints with; a part that reads the
+point by another road would not show: UNKNOWN); `dev/cut.html` still hands no point (standing).
+
+AND, READ FOR THE NEXT ROW (the row under a boss's bar): the boss's bar is the UI's (game-plan/
+GAME-PLAN-systems.md l.556: "Boss bar | Name, big health bar, status icons"; `hud_status_chip_pt`,
+BALANCE-feel.md l.153; `src/ui/binders/boss_bar.ts` names no status today, READ). In my folders the row can be
+a dev sheet alone: the five frames at the chip's size under a stand-in of the bar. The game's is a line for
+the UI's builder, asked of the lead after his look.
+WAY C (`dev/status-shaded.ts`, `dev/status-ways-sheet.py`) stays in the tree until Brandon picks between the
+looks: the script made a committed proof.
+
+THE LEAD'S RULING OF 9:35 PM MT on the six sheets of the pips: CORNER is the working way on the dev page; the
+rules' line of the stacks is written by him; at most two offers for the pip on pale ground, on CORNER alone
+(a wider pale middle; a Frost-blue middle), ONE sheet on the three grounds at true size, to him first, dev
+alone; then the row under a boss's bar on the dev page. `ddd2b533` stays dev alone, in no round.
+
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; 6,729 working minutes at 9:39 PM MT.
+
+## MARKS 134: CHILL'S PIPS ON THE PALE AND THE DARK GROUND AND ON THE IPAD: THREE SHEETS MORE; NO CODE OF THE MARK CHANGED (Dec 7, 2026; written 9:16 PM MT, clock read)
+
+THE TREE: as MARKS 133 (the list of 203 files, 3,496 passed / 0 failed / 0 skipped, MEASURED on `97dfae38`);
+since then only `dev/status-pips-sheet.py` (two words more: `--floor`, `--ground`), a new
+`dev/status-pips-faults-grounds.txt`, this report and three proofs changed. Run again on this tree, alone:
+`tests/no-clock.test.ts`, `tests/world/marks/limits.test.ts`, `tests/world/marks/status-pips.test.ts`, 3 files,
+112 passed / 0 failed / 0 skipped. The list, tsc and the build NOT RUN again (no file they read changed). The
+whole `npm test` NOT RUN. Free space 7,867 MB.
+
+WHAT: the row I named in my mail of 9:13 PM MT. Stills by `dev/status-still.mjs --pips` of the computer and
+the iPad at the widest view on LA5.1 (pale) and LA2.1 (dark), 36, and of the iPad on LA1.1 at the view of the
+setting, 9; each run ended whole (exit 0). Three sheets, HELD, under `assets-src/marks/proof/`:
+- `Dusk Knight - Chill's stack pips, three ways, by code beside from pictures, computer, the widest view of the field, the pale ground, HELD - 1560x3808.png`
+- `Dusk Knight - Chill's stack pips, three ways, by code beside from pictures, computer, the widest view of the field, the dark ground, HELD - 1560x3808.png`
+- `Dusk Knight - Chill's stack pips, three ways, by code beside from pictures, iPad, the view of the setting, HELD - 2460x5120.png`
+MEASURED by the script before it wrote each, read back from the drawn pictures, as in MARKS 133 (a mark's box
+read back 31.9, 31.9 and 52.5 px; px that differ, A foot / corner / under then B: pale 181 / 271 / 1,950 and
+325 / 320 / 2,713; dark 181 / 271 / 1,950 and 325 / 319 / 2,687; iPad 489 / 747 / 5,216 and 867 / 864 / 7,286).
+The pale and the dark floor are NOT the game's painted ones (this page draws them flat); the sheets say so.
+THE THREE SHEETS OF MARKS 133 ARE NOT REMADE: the script as it stands now writes "on grass" into their head,
+so a remake has other bytes (MEASURED: three sha256 differ); what else differs is NOT MEASURED.
+
+BY MY EYE (kit/FAULTS.md; the lines stand on the sheets):
+- PALE GROUND: one thing reads as another: a pip's pale middle is close to the ground's tone; in every way
+  the pip reads as a dark ring, an empty one. The ground on which a count is hardest to read.
+- DARK GROUND: the pip's rim is lost in the ground, the pip reads as a pale dot: the plainest of the three.
+- IPAD (52.6 px): the pips are plain rounds; FOOT's one pip still a knob on the arm; CORNER's one still lopsided.
+My pick stays CORNER. A MEND I WOULD OFFER after the lead's pick, not built: a pip's middle in Chill's
+lightest tone or a wider pale middle, for the pale ground.
+LOOKED AT by me, in crops of 1,000 px and less, on the sheets as first made (before the faults' lines were
+laid under them; the same stills): pale, the one stack in `corner` and `under`, A and B; dark, the row of
+five in `corner` and `under`, A and B; iPad, the one stack with no pips and in `foot`, A, and the head of B.
+NOT LOOKED AT: the rest of the three sheets; the iPad on the pale and the dark ground (stills made, no
+sheet); the sideways phone; the closest view.
+NOT DONE: as MARKS 133. Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3. Working minutes: 6,706 at 9:16 PM MT.
+
+
+## MARKS 133: CHILL'S STACK PIPS, BY CODE, THREE WAYS FOR THE LEAD'S PICK, RED FIRST, ON THE DEV LAY ALONE; THREE SHEETS (Dec 7, 2026; written 9:12 PM MT, clock read)
+
+THE TREE: MEASURED on `97dfae38eb96e552e917b4bd73fc49576f5e0c49` (agent/world-marks-status, over main
+d84a114e), alone on my machine, niced: the list of 203 files, 3,496 passed / 0 failed / 0 skipped
+(184.38 s, 9:06 to 9:09 PM MT; one file and 18 clauses more than MARKS 132, and one clause more in
+`limits.test.ts`); `tsc --noEmit` exit 0; `npm run build` exit 0. AFTER the list ran, three things changed
+that no test reads: one word of the sheet script's heading, and `dev/status-pips-faults.txt` (written, then
+two lines mended); after the first of them `tests/no-clock.test.ts`, `tests/world/marks/limits.test.ts` and
+`tests/world/marks/status-pips.test.ts` ran again, 3 files, 112 passed / 0 failed / 0 skipped; the last
+mend (one line of the faults file) is in this commit and was run through the sheet script alone.
+The whole `npm test` NOT RUN. Free space 7,947 MB at the writing (before the list: 7,950 MB). No code of the game
+reads a stack: nothing rides a round. Red first: `96294a3cf247e517fccb93204dbc79cedfbb8aef`, 10 of 18
+red, run alone, by clause (the names stood with nothing behind them).
+
+WHY THIS ROW: the lead gave no next row; mine, named in my mail of 8:54 PM MT: the plan's row of Chill
+(game-plan/GAME-PLAN-systems.md l.175, column Icon): "To be drawn: a snowflake with stack pips for Chill; an
+ice block over the body for Freeze". The flake stood without pips since MARKS 116 (NOT DONE in every mail).
+
+WHAT IS BUILT (`src/world/marks/status.ts`; A and B both stay):
+- `statusPipMost(look)`: Chill's, the stacks at which a foe Freezes less one (`status_chill_stacks_to_freeze`
+  read by name: at that many the foe is Frozen and Chill's mark is not what shows it); no other mark carries
+  a pip. PICK (plan l.175: "at 3 stacks the enemy Freezes").
+- `statusPipCount(look, stacks)`: the whole stacks, none for no number, never more than the most.
+- `statusPipParts(look, count, way)`: one round a stack in Chill's own middle tone with the marks' outline
+  (`rim`) about it, all within the mark's own painted box (`statusMarkBox`): a row keeps its gaps and nothing
+  reaches under the row's foot. PICKS of the look, shares of the mark's size, in `STATUS_PIP`: `r` 0.07 a
+  pip's radius, `room` 0.03 between two pips and between pips and a smaller flake, `way` the way laid where
+  none is asked (`corner`). No number of the game.
+- THREE WAYS (`STATUS_PIP_WAYS`), all in the code until the lead picks: `foot` (a row of pips on the middle
+  of the mark's foot, the flake whole), `corner` (the pips in the lower corners, from the left; the first
+  never moves when a second comes; the flake whole), `under` (the flake made smaller over the pips, its head
+  where it was: `statusPipFit`).
+- `layStatusPips`, and `layStatusRow(..., pictured, stacks, way)`: the pips are laid BY CODE after the mark of
+  Chill, over the mark by code (A) and over its picture (B) alike. No stacks handed: the row part for part
+  as it was (a test holds it; MEASURED besides: the six stills with no pips of the widest view, computer and
+  upright phone, bare, A and B, have the bytes of MARKS 132's by sha256).
+- DEV: `dev/status-lay.ts` writes stacks BY HAND for four bodies (one alone with 1; the elite's row of
+  three over its health mark with 2; the row of five with 1; one of the clump with 2); `dev/status-hand.ts`,
+  `dev/pack-state.ts` (`Asked.pips`), `dev/pack.ts` hand them only where asked; `dev/status-still.mjs --pips`;
+  `dev/status-pips-sheet.py` and `dev/status-pips-faults.txt`.
+
+THE TEST (`tests/world/marks/status-pips.test.ts`, 18 clauses, a time limit of its own): the count's rules;
+no other mark carries one; per way: as many rounds as stacks, each with the outline about it, all within the
+mark's box, clear of each other; `under` keeps the head of the box and clears the pips; a row with no stack
+is the row as it was; `foot` and `corner` add the pips after Chill's parts and change nothing else; from the
+pictures one picture a mark and the same pips after Chill's picture; nothing laid and no throw for a word, a
+size or a strength that is none.
+
+THE SHEETS (three, HELD, `assets-src/marks/proof/`, made by `dev/status-pips-sheet.py` from stills the
+game's own drawer drew; the script pastes no mark):
+- `Dusk Knight - Chill's stack pips, three ways, by code beside from pictures, computer, the widest view of the field, HELD - 1560x3868.png` (a mark's box 32.0 px)
+- `Dusk Knight - Chill's stack pips, three ways, by code beside from pictures, computer, the view of the setting, HELD - 2020x4496.png` (42.7 px)
+- `Dusk Knight - Chill's stack pips, three ways, by code beside from pictures, upright phone, the widest view of the field, HELD - 1980x4396.png` (42.0 px)
+MEASURED by the script before it wrote each, read back from the drawn pictures: every still HELD; a mark's
+box read back from the drawn row of five (31.9, 42.7, 42.0 px) is the facts'; each still with pips differs
+from its still with none, and EVERY pixel that differs lies in the column of a mark of Chill of a body that
+carries stacks, over that body (px that differ, A foot / corner / under, then B: computer widest 181 / 271 /
+1,950 and 325 / 319 / 2,700; computer setting 337 / 496 / 3,457 and 575 / 572 / 4,810; phone 314 / 471 /
+3,331 and 562 / 553 / 4,666); over each such body every way differs from the two others and A from B; in
+`corner` the pixels that differ stand in as many runs of columns as the body carries stacks. NOT PROVED by
+the script: the count in `foot` and `under` (the test holds the parts laid).
+
+LOOKED AT by me, in crops of 1,000 px and less: before the sheets, the stills of the computer's widest view
+in my own crops, each pixel 3 by 3: the one stack, the clump's two, the elite's two and the row of five, A
+and B, all ways; of the computer's widest sheet four of its eight crops (the head; the one stack, A, all
+ways; the elite's two, A; the row of five in `corner` and `under`, A and B); of the phone's sheet the one
+stack in `corner` and `under`, A and B, and the sheet's foot (the clump's two in `foot`, B); of the
+setting's sheet the clump's two in `corner` and `under`, A and B, and the faults' lines. NOT LOOKED AT: the
+rest of the three sheets as remade after the faults' lines were mended (the cuts are of the same stills);
+the iPad, the sideways phone, the closest view, pale and dark ground: no still made.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no picture gets a number; the same lines stand on the sheets):
+- FOOT: one thing reads as another: one pip fuses with the flake's lower arm, a knob on its foot, hard to
+  tell from none at 32 px; two read as a dark bar under the flake by code and as a pair of eyes under the
+  flake from the pictures.
+- CORNER: one thing reads as another, less: one pip in the left corner alone looks lopsided, a stray dot;
+  two read as two feet. Visible seam or edge: a pip's dark rim runs into the rim of the flake's slanted arm.
+- UNDER: one thing reads as another: the flake over one dot reads as an exclamation mark at true size; the
+  flake is about three tenths smaller (STATED from the shares; no test holds the figure), the smallest thing
+  in its row and under the floor the data names for a mark; from the pictures softer still. The one way in
+  which nothing overlaps.
+- ALL: flat or plastic material (plain rounds over B's glossy pictures); a pip's pale middle is 3 to 4 px
+  where the mark is 32 px; no approved picture of a pip; no pip comes or goes in a film.
+
+PICKS (3): the most pips is the stacks to freeze less one (plan l.175); a pip stays inside the mark's own
+box (the lead's order of Dec 7, 7:03 PM MT, item 1: a row keeps its gaps, no mark on its neighbour); my
+pick of the three ways is CORNER (plan l.175 asks pips and names no place). QUESTION to the lead: which
+way; I build on `corner` (it is the way laid where none is asked) unless he says another.
+
+TWO STAMPS OF MINE THAT WERE NOT FROM A CLOCK READ, said here as the rule asks: my low mail of 8:44 PM MT
+said "8:46 PM" (in MARKS 132 already); my second low mail said "8:55 PM MT, clock read before this stamp"
+and I had NOT read the clock before it: the clock read after it said 8:54:53 PM MT.
+
+NOT RUN: the whole npm test; the game; a ride; a real GPU; a phone's own screen. Stored rides: NOT PLAYED.
+NOT DONE: the contract's word for a body's stacks (my line stands at this report's head, not to be copied
+before the look); a stack gained or lost in a film; the pips on the iPad, the sideways phone, the closest
+view, pale and dark ground; a pick among the three ways (two leave the code after it); and all that MARKS
+132 carries.
+Takes: 0 made, 0 kept. Start 2:32 AM MT Dec 3. Working minutes: 6,702 at 9:12 PM MT.
+
+
+## MARKS 132: THE MARKS' DEV PAGE HANDS ITS WINDOW'S POINT BY THE GAME'S OWN RULE; THE TWO PHONE SHEETS OF THE WIDEST VIEW AND THE GREY SHEET REMADE; A CLAIM OF MINE MEASURED FALSE; DEV ALONE (Dec 7, 2026; written 8:53 PM MT, clock read)
+
+THE TREE: MEASURED on `05adf0e2f184c132f97eee2051358b8d8130b658` (agent/world-marks-status, over main
+d84a114e), alone on my machine, niced: the list of 202 files, 3,477 passed / 0 failed / 0 skipped
+(180.53 s, 8:48 to 8:51 PM MT; one file and five clauses more than MARKS 131, and one clause more in
+`limits.test.ts`, which holds one clause for each test file of the folder); `tsc --noEmit` exit 0; `npm run build`
+exit 0. The whole `npm test` NOT RUN. Free space 8,176 MB. Red first: `5f42ffa8` (3 of 5 red, run alone: an
+iPad's point 1 where the game's rule says 2; `dev/pack.ts` hands no point; in no judged view does the floor
+of a status mark bind at one pixel a point). No code of the game changed. Nothing rides a round.
+
+### The fault and the cure
+
+The game hands the scene the device pixels to a point of its window by its own rule (`src/app/game.ts`
+l.685: `scene.resize(win.width, win.height, win.deviceScale, ...)`; `src/ui/window-rule.ts` l.48 to 52,
+`referenceWindow`: the family whose reference window has the window's pixels, `px_per_pt` of rules.json).
+My dev page (`src/world/marks/dev/pack.ts`) called `scene.resize(width, height)` and handed none: an iPad's
+or a phone's window was drawn at one pixel a point.
+THE CURE: `dev/window-point.ts`, `pointOfWindow(width, height)`: the game's own rule asked for the page's
+pixels; no table of mine; one pixel for a window that is none of the reference shapes. `dev/pack.ts` hands
+it. A still's facts now say the point (`pxPerPt`) and the size a status mark was DRAWN at
+(`statusSizeOnScreenL`; the size with no floor stays beside it as `sizeNoFloorL`). The two sheet scripts
+read a mark's box back from the DRAWN row of five (the pitch of its five runs of changed columns) and write
+no sheet where it stands more than a pixel from the facts: the slip of my table could not pass them now.
+
+### What changed in the pictures (MEASURED, by the sha256 of each still against the still before)
+
+30 stills taken again on this tree: the computer at the widest view (3), and the iPad and the two phones
+at the setting's, the closest and the widest view (27). 26 ARE THE SAME BYTES as before. FOUR DIFFER: the
+upright and the sideways phone at the widest view, with marks by code and from pictures. There a mark's
+box is 42.0 px (the floor, `status_icon_min_pt` at three pixels a point; read back from the drawn row:
+42.0 px) where the page drew 38.6 px.
+A CLAIM OF MINE, MEASURED FALSE: in my low mail of 8:44 PM I wrote (as STATED) that the phone and iPad
+sheets of B show the scene's health mark over an elite thinner than a device would. The stills with no
+marks are the same bytes with the point handed: the health mark on these stills does not change. Struck.
+A STAMP OF MINE NOT FROM THE CLOCK: that same mail said "8:46 PM MT"; the clock, read after it was sent,
+said 8:44 PM. My slip.
+
+### The sheets remade (three), HELD, proved by their scripts before they were written
+
+| sheet | a mark's box | A from bare, px (least row) | B from bare, px (least row) | outside rows | A from B, px (least row) | islands A / B of 22 | least gap A / B |
+|---|---|---|---|---|---|---|---|
+| upright phone, the widest view | 42.0 px (3 px a point; read back 42.0) | 16,661 (462) | 18,815 (532) | 0 | 19,589 (573) | 22 / 22 | 8.1 / 10.0 px |
+| sideways phone, the widest view | 42.0 px (3 px a point; read back 42.0) | 16,719 (462) | 18,791 (522) | 0 | 19,568 (564) | 22 / 22 | 8.1 / 9.4 px |
+
+- `assets-src/marks/proof/Dusk Knight - the status marks from pictures beside the marks by code, grass,
+  upright phone, the widest view, HELD - 1574x2802.png` (975,238 bytes), in place of `... - 1574x2750.png`.
+- `assets-src/marks/proof/Dusk Knight - the status marks from pictures beside the marks by code, grass,
+  sideways phone, the widest view, HELD - 1580x2809.png` (974,447 bytes), in place of `... - 1580x2746.png`.
+- `assets-src/marks/proof/Dusk Knight - the row of all five status marks in grey, by code beside from
+  pictures, told apart by shape, HELD - 2282x2187.png` (369,791 bytes), in place of `... - 2282x2169.png`:
+  its middle row is the upright phone at the widest view at 42.0 px. In grey A from B there: 4,322 px.
+  My line of MARKS 131, point 4, stands as it was: I read the row again at 42.0 px.
+The other twelve sheets of B stand: their stills are the same bytes.
+
+LOOKED AT at true size in crops: the upright phone's sheet (its head, the true-size rows, the row of five
+enlarged, the elite, the left of the clump); the sideways phone's true-size rows (left 1000 px); the grey
+sheet's middle row. NOT LOOKED AT: the sideways phone's enlarged rows and its list; the upright phone's
+list at the foot. The marks at 42.0 px keep their gaps (least 8.1 px in A, 9.4 px in B); none lies on its
+neighbour in the clump. The faults are those of the list of the widest view (blurry where it should be
+sharp: B softer than A; one thing reads as another: the star a glint, the spore a ball, the drop a bead).
+
+### What this says of my older sheets (STATED, not drawn again)
+
+Every sheet of `dev/pack.html` taken in an iPad's or a phone's window before this rev was drawn at one
+pixel a point. Of what my module lays, a size in points is read by the status marks (the floor above) and
+by the widths of the line a mark is drawn with where they are named in points (`dev/rim.ts` and
+`dev/spark-hand.ts` hand `sink.pointL` to `widths`). Which of those older sheets would differ I have NOT
+measured. The computer's sheets are untouched (one pixel a point there). `dev/cut.ts` l.29 hands no point
+either: NOT MENDED here.
+
+### PICKS
+
+- The point of a window that is none of the reference shapes: one pixel (as the page always drew it), so a
+  dev window of any size still draws (src/ui/window-rule.ts l.48 to 56 throws there; the lead's ruling "a
+  throw in a painter must never stop the picture").
+- The read-back's leave: one pixel between the box by the facts and the box by the drawn row's pitch (the
+  sheet's own number; the slip it guards against was 3.4 px).
+
+### NOT DONE
+
+`dev/cut.ts` hands no point; the older sheets of the iPad and the phones not drawn again; the field
+numbers' sizes in points are not handed to the dev page (`fieldNumbersPt`, as src/app/game.ts hands them:
+no lay of mine shows a number); and all that MARKS 131 and 130 list. Stored rides: NOT PLAYED.
+
+## MARKS 131: THE WALK AT THE WIDEST VIEW READ BACK FOR SHIMMER; THE ROW OF FIVE IN GREY; THE SOURCE OF THE HEALTH MARK'S LAW NAMED; A FIGURE OF MY TABLE MENDED; DEV ALONE (Dec 7, 2026; written 8:40 PM MT, clock read)
+
+THE TREE: MEASURED on `2a19bb9648a2696ea6e82f5aa0c22b0a491c34b2` (agent/world-marks-status, over main
+d84a114e), alone on my machine, niced: the list of 201 files, 3,471 passed / 0 failed / 0 skipped
+(194.80 s, 8:34 to 8:37 PM MT); `tsc --noEmit` exit 0; `npm run build` exit 0. The whole `npm test` NOT RUN.
+Free space 6,696 MB. No code of the game changed: four dev tools, two lists of faults, and a comment mended
+in `status.ts` and in its test. Nothing rides a round; nothing is wired into the game. Takes 0 made, 0 kept.
+
+### 1. The citation the lead did not find: its source, and a wording of mine mended
+
+The lead's ruling of Dec 6, 12:57 AM MT, point 3, stands in `work/lead/ledger-dec5-e.txt` l.105 (the block
+stamped [2:13 AM], the ruling to the elites' builder forwarded word for word: "(3) The elite's bar a body's
+height over his head: a row of the scene builder for T51 (the bar sits a few pixels over the top of his drawn
+body at every view)") and in `kit/PROGRESS.md` l.1292 (Decision 295, the same point 3). The scene's builder
+quotes it at `src/scenes/level/model.ts` l.4070 and l.5595 to 5597 (healthLift).
+MY SLIP: I set the words "does not bob with his stride" in quote marks as the lead's. They are the scene
+builder's, in his comment at model.ts l.5595. Mended in `src/world/marks/status.ts` (statusRowFootOver), in
+`tests/world/marks/status-row-rest.test.ts` and in the section MARKS 128 AND 129 below. The ruling for the
+row (KEEP, FINAL, Dec 7, 8:26 PM MT) stands on the lead's look and is now named there too.
+
+### 2. A figure of my table of MARKS 130 mended: the phones at the widest view
+
+My table said "42.0 px" for a mark's box on the two phones at the widest view. The STILLS drew 38.6 px (the
+sheets' own heads say 38.6, from the stills' facts). Both are true of something, and I had mixed them:
+`statusMarkSizeL` never lets a mark fall under `status_icon_min_pt` points (BALANCE-feel.md l.161); on a real
+phone a point is three pixels and that floor holds the mark at 42.0 px at the widest view (what the cut's
+script reckons, `PX_A_POINT`); the dev stills are taken in a window of the phone's pixels at ONE pixel a
+point (`status-still.mjs`: deviceScaleFactor 1), where the floor does not bind. So the two phone sheets of
+the widest view, and the phone's row of the grey sheet, show the marks about a tenth SMALLER than a phone
+would: the harder case, not the kinder. The closest view and the setting's view are not touched (the floor
+does not bind there on any window). The table's two rows are mended below. MENDED AT MARKS 132 (above): the
+dev page now hands the window's point and the two sheets are remade at 42.0 px.
+
+### 3. Does B shimmer as its foe walks, at the widest view? (the row I promised for 9:15 PM)
+
+`dev/status-still.mjs --walk 110 --walk-bare --view widest`: 110 steps of the walk on grass on the computer
+at the widest view, each step three times (no marks, A, B): 330 stills. `dev/status-shimmer.py` cuts each
+mark following its foe by whole pixels and reads its own pixels (those in which the step differs from the
+same step with no marks).
+PROVED by the script before it wrote (MEASURED): each of the 64 cuts shown differs from the step with no
+marks; A differs from B in each; no two neighbour steps are one picture, in A and in B.
+READ BACK over the 110 steps (STATED: a probe's figures, no test holds them). The foe moves 3.20 px a step.
+Mean change of the brightness of a mark's own pixel from one step to the next, of 255 (the worst step), and
+how many pixels are the mark's, least to most:
+
+| mark | A | B |
+|---|---|---|
+| burn (hound) | 13.3 (33.7), 443 to 446 px | 13.2 (31.3), 557 to 573 px |
+| chill (elite) | 17.8 (43.2), 603 to 608 px | 20.7 (49.3), 645 to 658 px |
+| rot (hound) | 9.9 (25.2), 527 to 531 px | 14.7 (35.4), 593 to 602 px |
+| shock (elite) | 17.8 (43.5), 266 to 269 px | 18.4 (42.3), 316 to 323 px |
+
+WHAT THE FIGURES SAY AND DO NOT: B's pixels change about as much as A's from step to step (more at the
+spore, whose lit knobs are small). The count of a mark's pixels wanders by 3 to 5 in A and by 7 to 16 in B:
+no arm or point comes or goes by the count. The ground under a soft edge changes as the foe walks and is
+counted in both. Whether an eye sees either in motion is for the film.
+LOOKED AT by me, enlarged, all eight steps of all four marks: B keeps its shape in every step (the flake's
+six arms, the spore's crack, the star's four points); no line breaks. A's hard edge changes its stair from
+step to step. I FOUND NO SHIMMER OF B ON THE STILLS. I cannot watch a film run: the film at the widest view
+is mailed, not committed, NOT WATCHED by me.
+THE FILM (not committed): `Dusk Knight - a foe walking with a status mark on, the widest view, true speed
+and a quarter - 1920x1080.mp4`, 10,432,718 bytes, 970 pictures, 16.2 s. PROVED by `dev/status-film.py`
+(MEASURED): no two neighbour steps one picture; A and B differ in every step (least 574 px); nothing
+differs away from the rows; the rows follow their foes within 0.4 / 0.6 px to the side and 0.0 px up and down.
+THE SHEET: `assets-src/marks/proof/Dusk Knight - does a status mark from its picture shimmer as its foe
+walks, steps enlarged, grass, computer, the widest view, HELD - 1430x1802.png` (312,485 bytes).
+
+### 4. The row of all five in GREY: told apart by shape alone? (the lead's order of 8:26 PM MT)
+
+`dev/status-grey-sheet.py`: the body that shows all five, cut from the stills, the colour taken out (each
+pixel its brightness), A beside B, at true size and each pixel 4 by 4; and under it the OUTLINES ALONE (every
+pixel a mark changed, in one ink). Three rows: the computer at the widest view (a mark's box 32.0 px), the
+upright phone at the widest view (38.6 px drawn; see 2), the upright phone at the setting's view (51.4 px).
+HELD. PROVED before it wrote (MEASURED): in each cut A and B each differ from the still with no marks, and A
+from B, in colour and in grey (in grey 2,513, 3,648 and 6,476 px).
+MY OWN LINE, by eye, at true size and enlarged (not a measure):
+- In grey every mark of A and of B is told from its neighbour in all three rows. None needs its colour.
+- THE DROP BESIDE THE FLAME. A: told by the outline alone (one point over a round foot beside a crown of
+  three points). B: told, by LESS than A: both are a round foot under one tip; the flame is about half as
+  broad again, its tip hooks to the left over a notch, and in grey its inner tongues show; the drop is a
+  plain upright bead. B's closest pair by outline; at 32 px I still tell them at once.
+- THE FLAME BESIDE THE FLAKE. A and B: by the outline alone.
+- THE FLAKE BESIDE THE SPORE. A: by the outline alone its WEAKEST pair at 32 px (two knobbed lumps of one
+  breadth, told only by the flake's four straight arms); in grey told at once. B: told; by the outline a
+  lump of six lobes beside a plain disc; in grey a white flake beside a dark cracked ball.
+- THE SPORE BESIDE THE STAR. A and B: by the outline alone.
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): one thing reads as another (with the red gone B's drop is a
+glossy bead, water or a pearl; A's a drop with a dot; neither says blood without its colour; B's spore is a
+cracked ball whose outline is a plain disc, told by the crack inside and not by its edge); blurry where it
+should be sharp (B softer than A at 32 px; B's star a thin tilted glint, the faintest of the five in grey);
+flat or plastic material (B glossy, A flat).
+THE SHEET: `assets-src/marks/proof/Dusk Knight - the row of all five status marks in grey, by code beside
+from pictures, told apart by shape, HELD - 2282x2169.png` (360,876 bytes).
+
+### LOOKED AT, AND NOT
+
+LOOKED AT at true size in crops: the grey sheet whole (its head, its three rows, its list); the shimmer
+sheet's head, all eight steps of the four marks, and its list.
+NOT LOOKED AT: the film running (I cannot); the 330 stills of the walk one by one (the script read them).
+NOT RUN: the whole `npm test`; anything on a real GPU (drawn in SwiftShader: the GPU is UNKNOWN); a phone's
+own screen.
+
+### PICKS
+
+- The grey is each pixel's brightness by the common weights of red, green and blue (the sheet's own; no
+  number of the game). The order names none (lead's mail, Dec 7, 8:26 PM MT; GAME-PLAN-systems.md l.182).
+- The outlines alone are added beside the grey, since "by shape" is best read with the inner drawing gone
+  too (GAME-PLAN-systems.md l.182).
+- A third row, the upright phone at the setting's view, beside the two ordered: the view a ride starts at.
+
+### NOT DONE
+
+The phones' stills at three pixels a point; the grey row on the iPad, the sideways phone, the closest view,
+the pale and the dark ground; an eye that sees some colours and not others; the walk's read-back in the
+other three windows, up, down or aslant, with a turn; the drop on a walker (no walker carries Bleed); and all
+that MARKS 130 lists. The five frames into a pack and the scene's item: NOT ORDERED YET (lead, 8:26 PM MT).
+Stored rides: NOT PLAYED.
+
+## MARKS 130: A SLIP OF MINE MENDED: THE STATUS MARKS ARE CUT FOR THE CLOSEST VIEW A RIDE MAY START AT; THE SHEETS AND THE FILM REMADE FROM THE NEW CUT; THE CLOSEST AND THE WIDEST VIEW ON SHEETS OF THEIR OWN; DEV ALONE (Dec 7, 2026; written 8:18 PM MT, clock read)
+
+Branch `agent/world-marks-status`. Red 2ea0d0811458118f72e46ad17c40ee8287dc7305 (one clause), green
+2b3b5641766ea857925be463690bce2fd346bb76 with the five pictures in 33416da4f9a769f79047560ed0aeaa018976f66b
+(the sparse checkout left them out of the first commit; no code between the two). NOTHING IS HANDED FOR A
+ROUND. Mailed to the lead about 8:22 PM MT (6,652 working minutes since the start of 2:32 AM MT, Dec 3).
+
+MEASURED on the tree of 2b3b5641 before its commit, each run alone on this machine and niced: the list of
+201 files, 3,471 passed, 0 failed, 0 skipped, 184.24 s; tsc 0; build 0. The whole npm test NOT RUN. Free
+space 7.3 GB (read before and after: 7,346 MB; the shared disk's low of 7:58 to 8:02 PM fell in no run of
+mine that this rev rests on: the cut's five files were read back against the sha256 of their list, and the
+list of tests, tsc and the build ran after 8:12 PM). Takes: 0 made, 0 kept.
+
+THE SLIP, MINE. The cut of MARKS 128 and its clause read the closest view as the setting `field_zoom_start`
+alone. A ride may carry a row of the list `field_zoom_start_choices` in its place (RunStart.fieldZoomStart;
+kit/addenda/032; the working copy's review door), and the least row is closer than the setting. There the
+iPad draws a mark's box at 58.83 px, where I had cut for 52.55 px: B would have been drawn UP by about a
+ninth, against the lead's order (2) and pipeline/art/PACK.md l.89 ("never up"). My mail of 7:59 PM gave the
+old pixels and bytes; I said so to the lead at 8:02 PM before anything was passed on.
+
+THE CURE. The clause (tests/world/marks/status-pictures.test.ts, "is cut at no fewer pixels than the closest
+view of any window draws it") and the cut (dev/status-cut.mjs) read the setting AND every row of the list,
+by name. Red first: "bleed: its pixels across: expected 29 to be greater than or equal to 31.77". The five
+were cut anew from the same two references (sha256 checked, no new picture).
+
+THE CUT AS IT STANDS (these replace the figures of MARKS 128 below):
+- the largest box of a mark in the four windows: 58.83 px, the iPad at the least row of the list;
+  the computer 47.76 px, the phones 57.58 px there. The film's wide window is still NOT SET.
+- the pixels: bleed 32x48, burn 48x59, chill 53x58, rot 50x52, shock 48x51.
+- the bytes: 23,402 as files (the five PNG), 49,960 once loaded (four bytes a pixel, no smaller copies).
+- each is 5.5 to 6.9 times smaller than its source island; nothing is drawn larger than it was cut.
+
+THE DEV PAGE: the lay of the status marks may start its ride at the least or the greatest row of the list
+(`Asked.view`: `closest`, `widest`; `dev/status-still.mjs --view`), handed as the ride's own start, so the
+view is the rules' own and no number is typed.
+
+### The sheets, all remade from the new cut (15) and the film
+
+PROVED by `dev/status-pictures-sheet.py` on the stills before it wrote each (as under MARKS 128). MEASURED:
+
+| sheet (grass but where said) | a mark's box | A from bare, px (least row) | B from bare, px (least row) | outside rows | A from B, px (least row) | islands A / B of 22 | least gap A / B |
+|---|---|---|---|---|---|---|---|
+| computer, the setting's view | 42.7 px | 17,211 (480) | 19,432 (549) | 0 | 20,200 (577) | 22 / 22 | 8.1 / 10.0 px |
+| iPad, the setting's view | 52.6 px | 26,109 (722) | 29,446 (824) | 0 | 30,643 (877) | 22 / 22 | 10.2 / 12.3 px |
+| upright phone, the setting's view | 51.4 px | 24,955 (687) | 28,169 (787) | 0 | 29,300 (845) | 22 / 22 | 10.0 / 12.0 px |
+| sideways phone, the setting's view | 51.4 px | 25,016 (690) | 28,297 (803) | 0 | 29,404 (844) | 22 / 22 | 9.2 / 12.0 px |
+| computer, the closest view | 47.8 px | 21,551 (598) | 24,275 (688) | 0 | 25,272 (721) | 22 / 22 | 9.0 / 11.0 px |
+| iPad, the closest view | 58.8 px | 32,694 (904) | 36,802 (1,048) | 0 | 38,317 (1,080) | 22 / 22 | 11.4 / 14.0 px |
+| upright phone, the closest view | 57.6 px | 31,298 (872) | 35,434 (1,014) | 0 | 36,834 (1,087) | 22 / 22 | 10.7 / 13.3 px |
+| sideways phone, the closest view | 57.6 px | 28,693 (547) | 32,313 (407) | 0 | 33,643 (553) | 22 / 22 | 11.0 / 13.1 px |
+| computer, the widest view | 32.0 px | 9,678 (270) | 10,866 (311) | 0 | 11,321 (329) | 22 / 22 | 6.0 / 7.1 px |
+| iPad, the widest view | 39.4 px | 14,680 (404) | 16,558 (472) | 0 | 17,247 (498) | 22 / 22 | 8.0 / 9.0 px |
+| upright phone, the widest view | 38.6 px drawn (42.0 px on a real phone, three pixels a point; mended at MARKS 131, point 2) | 14,055 (390) | 15,853 (451) | 0 | 16,499 (474) | 22 / 22 | 7.2 / 9.0 px |
+| sideways phone, the widest view | 38.6 px drawn (42.0 px on a real phone, three pixels a point; mended at MARKS 131, point 2) | 14,014 (390) | 15,856 (438) | 0 | 16,502 (482) | 22 / 22 | 7.1 / 9.0 px |
+| a pale ground, computer, the setting's view | 42.7 px | 17,211 (480) | 19,492 (555) | 0 | 20,235 (579) | 22 / 22 | 8.1 / 10.0 px |
+| a dark ground, computer, the setting's view | 42.7 px | 17,211 (480) | 19,296 (544) | 0 | 20,014 (571) | 22 / 22 | 8.1 / 10.0 px |
+
+The mark's box: the cut's own figures for each window and view (the plan's size in L, or the floor in
+points on the phones at the widest view). "The widest view" is the widest of the FIELD, the greatest row of
+the list; a ring fight's view is wider yet and is on no sheet.
+
+THE FILM, remade from the new cut: 12,722,510 bytes, H.264, 970 pictures at 60 a second, 16.2 s; NOT
+committed. PROVED: no two neighbour steps one picture; A and B differ in every step (the least 1,033 px) and
+nowhere away from the rows. READ BACK: the hound's row wanders 0.7 px to the side and 0.0 px up and down,
+the elite's 0.5 px and 0.0 px. Its sheet of steps: 1060x2250.
+
+### What a fresh eye would fault in the new sheets (beyond the list under MARKS 128, which stands)
+
+- BLURRY WHERE IT SHOULD BE SHARP: the cut being larger, the computer now draws each picture at a smaller
+  share of it (0.73 at the setting's view, 0.54 at the widest; before 0.81 and 0.61), with no smaller copy.
+  At the widest view on the computer B is at its softest; in the enlarged row I see no stair and no broken
+  line, the flake's arms and the spore's crack hold. WHETHER IT SHIMMERS AS A BODY WALKS AT THAT VIEW IS NOT
+  SHOWN: no film at that view.
+- ONE THING READS AS ANOTHER: at the widest view the star is the weakest of the five (arms a pixel or two
+  broad, a small glint); the spore's knobs are a mottle; the drop is a bead of water.
+- VISIBLE SEAM OR EDGE: at the widest view B's dark line is about a pixel broad, A's two.
+- A FAULT OF THE LAY, NOT OF A MARK: the twelve bodies are laid for the setting's view; at the closest view
+  the top rows stand at the window's top edge, and on the sideways phone the tops of those rows are CUT BY
+  THE WINDOW, in A and in B alike (its least row above: 547 and 407 px, where the other windows hold 598 and
+  more). The sheet says so. The marks of the other rows are whole.
+
+### What I looked at, and what not
+
+LOOKED AT at true size, in cuts of at most 1,000 px: the computer's widest view (the true-size rows whole,
+the enlarged row, the elite and the head of the clump, the faults list); the upright phone's widest view
+(the true-size rows); the sideways phone's closest view (whole, reduced, and the elite, the boar and the
+clump at true size); the iPad's closest view (the second and third line of bodies and the clump); the
+film's sheet of steps (its head and steps 1 to 45). NOT LOOKED AT at true size after the recut: the four
+sheets of the setting's view, the pale and the dark sheet (their makings from the old cut were looked at;
+the figures above are of the new), the iPad's and the sideways phone's widest view, the computer's and the
+upright phone's closest view. THE FILM WAS NOT WATCHED RUNNING: I cannot play it.
+
+### Questions, each with my pick (built on unless the lead says no)
+
+- Q1 the film's wide window is not set (config/showcase.json, `film`: every value null): KEEP the cut at
+  58.83 px until the film's addendum. STATED, held by no test: a film of 3840x2160 at the least row would
+  want about 95.5 px (twice the computer's 47.76); the references hold it (islands 281 to 364 px high).
+- Q2 the lay at the closest view on the sideways phone (rows cut by the window): a fault of my dev lay,
+  LEAVE IT; a game's row near the window's edge is the scene's to rule when it lists the item.
+
+### NOT DONE (added to the list under MARKS 128)
+
+A film at the widest view; a ring fight's view; the pale and the dark ground at the closest and the widest
+view; smaller copies of the pictures (the sheets builder's pack).
+
+### What I did not run
+
+The whole npm test. Any ride (NOT PLAYED). The game with a status mark in it. tests outside the list.
+
+
+## MARKS 128 AND 129: THE FIVE STATUS MARKS FROM THEIR PICTURES (B) BESIDE THE MARKS BY CODE (A), DRAWN BY THE MARKS' OWN PAINTER; THE ROW NO LONGER HOPS WITH A STRIDE; SIX SHEETS, ONE FILM AND ITS SHEET OF STEPS; DEV ALONE (Dec 7, 2026; written 7:58 PM MT, clock read)
+
+The lead's order of 7:03 PM with his rulings of 7:07 PM. Branch `agent/world-marks-status`, tip of the code
+5b9c8254514bf2147ce2096efc1212ff000c7d02 (the commit with this report and the proofs lies over it). NOTHING IS
+HANDED FOR A ROUND: a sheet first, by the order. No line of the game draws a status mark.
+Mailed to the lead about 8:00 PM MT (6,630 working minutes since the start of 2:32 AM MT, Dec 3).
+
+MEASURED on the tree of 5b9c8254 before its commit, each run alone on this machine and niced: the list of
+201 files (tests/world/marks whole and the twelve named beside it, with tests/engine-math.test.ts and
+tests/no-clock.test.ts), 3,471 passed, 0 failed, 0 skipped, 203.14 s; tsc 0; build 0. The whole npm test
+NOT RUN (the lead's word of Dec 6, 3:36 AM). Free space 7.4 GB. Takes: 0 made, 0 kept.
+(The list of MARKS 128 GREEN, 6b46bdba: 200 files, 3,466 passed. The five more: the four clauses of the new
+file and the one clause tests/world/marks/limits.test.ts holds for every file of the folder.)
+
+### What each rev holds
+
+- 0f2ee21b MARKS 128 RED: tests/world/marks/status-pictures.test.ts and the cut's clauses, nine red.
+- 6b46bdba MARKS 128 GREEN. `src/world/marks/status.ts`: the picture way beside the code way. `STATUS_PICTURE`
+  (the part's name `status-mark`, PICK), `statusFrame(look)`, `statusMarkBox`, `statusPictureBox` (the picture
+  fitted into the hull its mark by code paints, so a row keeps A's places and A's gaps), `layStatusPicture`
+  (one `picture` of the sink a mark; the sink is asked for nothing new), and `layStatusRow(..., pictured)`.
+  A stays whole in the code. `dev/status-cut.mjs` with `dev/status-cut.py`: the cut. `assets-src/marks/status/`:
+  the five pictures and `pack.json`. The dev page: a hand-set door (`packDev.statusCut`, the world's own
+  loader). `dev/status-still.mjs --pictures`.
+- 0debce87: the tools of the sheet and the film (`dev/status-lay.ts` STATUS_WALK, `--walk`,
+  `dev/status-pictures-sheet.py`, `dev/status-film.py`).
+- e199319f MARKS 129 RED: tests/world/marks/status-row-rest.test.ts, four clauses red.
+- 5b9c8254 MARKS 129 GREEN: `statusRowFootOver(y, top, size)`; the dev hand reads the body's one top as the
+  scene does (`dev/status-hand.ts`, restTop); the faults lists of the sheets and of the film.
+
+### The cut (order 1 and 2)
+
+(THE SIZE, THE PIXELS AND THE BYTES BELOW ARE REPLACED BY MARKS 130 above: the cut was too small for a ride
+that starts at the least row of the field zoom's list.)
+
+`node src/world/marks/dev/status-cut.mjs` reads the two rows of ASSETS.md for the two sha256, checks each file
+before it cuts and stops with "Nothing was cut" if one differs. HELD by a clause: the two references are
+the files the rows of ASSETS.md name by sha256, and the cut names them. STATED, run by my hand and held by
+no clause: a file with a changed byte stops the cut; a second run writes the same bytes. NO new generated picture; the two references are
+untouched. bleed, burn, chill, rot: the first, second, third and fifth island of ST1; shock: the star of the
+fourth badge of ST2, its dark line laid by the script in the tone and at the drawn breadth of ST1's outline.
+
+THE SIZE (the lead's rule of Dec 5 for such cuts: kit/PROGRESS.md l.1284; pipeline/art/PACK.md l.89, never up):
+the largest box at which any of the four windows draws a mark is 52.55 px, the iPad at its closest view.
+The pixels: bleed 29x43, burn 43x53, chill 47x52, rot 45x46, shock 43x45. The bytes: 19,439 as files (the five
+PNG), 39,900 once loaded (four bytes a pixel, no smaller copies). THE FILM'S WIDE WINDOW IS NOT SET
+(config/showcase.json, `film`: every value null): the four judged windows alone were read, and the script
+says so. STATED, not held by a test: a film of 3840x2160 at the computer's closest view would want about
+85 px; the references hold it (the five source islands are 281 to 364 pixels high).
+
+### The sheets (order 4): what they are and what the script proved
+
+Stills: the marks' dev page, HELD, the page's still; twelve bodies on one tick (each of the five alone, two
+together, the elite with three over its health mark, a boar, a hound with all five, a clump of three foes);
+three stills a window and ground: no marks, A, B. B IS DRAWN BY THE GAME'S OWN DRAWER through the sink's
+picture door, where the same module lays A by code; the sheet's script pastes no mark. Drawn in software
+(SwiftShader): the GPU is UNKNOWN.
+
+PROVED by `dev/status-pictures-sheet.py` on the stills before it wrote each sheet (it stops and writes
+no sheet if a row changed no pixel in A or in B, if a row is one picture in A and in B, if a pixel changed
+outside the rows, or if B holds fewer separate marks than were laid). MEASURED by it:
+
+| sheet | A differs from bare, px (least row) | B differs from bare, px (least row) | outside the rows | A differs from B, px (least row) | islands of the 22 marks, A / B | least clear gap of two marks, A / B |
+|---|---|---|---|---|---|---|
+| grass, computer 1920x1080 | 17,211 (480) | 19,624 (550) | 0 | 20,384 (588) | 22 / 22 | 8.1 / 10.0 px |
+| grass, iPad 2048x1536 | 26,109 (722) | 29,842 (835) | 0 | 30,973 (898) | 22 / 22 | 10.2 / 12.0 px |
+| grass, upright phone | 24,955 (687) | 28,510 (788) | 0 | 29,629 (818) | 22 / 22 | 10.0 / 12.0 px |
+| grass, sideways phone | 25,016 (690) | 28,440 (799) | 0 | 29,555 (871) | 22 / 22 | 9.2 / 12.0 px |
+| a pale ground, computer | 17,211 (480) | 19,695 (551) | 0 | 20,410 (586) | 22 / 22 | 8.1 / 10.0 px |
+| a dark ground, computer | 17,211 (480) | 19,466 (549) | 0 | 20,210 (583) | 22 / 22 | 8.1 / 10.0 px |
+
+So order (1) stands in the drawn pictures: every mark of B is an island of its own, in the clump too, and
+B's rows keep gaps no smaller than A's (B's pictures lie INSIDE A's hulls, so its gaps are the broader).
+The pale and the dark ground are the scene's coded floors of lands 5 and 2 (the dev page holds land 1's
+painted pack alone): a stand-in for a painted floor, said on the sheets.
+
+### MARKS 129: the fault the film's read-back found, and its cure
+
+The film's script reads each row's place back from the drawn steps. Over the plain hound the row hopped with
+his stride: 9.5 px up and down over the walk, 7.0 px in one step, in A and in B alike (STATED: my probe of the
+first film; the clause that holds the law is below). The cause: `statusRowFoot` stands on the box of the
+pictures the sink laid IN THAT STEP, and a walking hound's box rises and sinks. It was right for a still and
+wrong for a walk; the earlier sheets of the five were stills, so it did not show.
+
+THE CURE: `statusRowFootOver(y, top, size)`: the foot over ONE top of the body, the highest it is drawn as it
+walks and as it stands, handed by who knows it. That is the lead's law of the health mark (Dec 6, 12:57 AM,
+point 3: "the bar sits a few pixels over the top of his drawn body at every view", work/lead/ledger-dec5-e.txt
+l.105 and kit/PROGRESS.md Decision 295; that the mark does not bob with a stride is the scene's own wording
+at src/scenes/level/model.ts, healthLift; mended at MARKS 131, point 1) taken for
+the row. PICK: GAME-PLAN-systems.md l.182 says no more than "a short row above the enemy". The dev hand
+measures that top with the scene's own `drawnTopOver` (read, not edited). `statusRowFoot` stays for a still.
+HELD by tests/world/marks/status-row-rest.test.ts (four clauses, red at e199319f, green at 5b9c8254).
+READ BACK from the drawn steps after the cure (110 steps, computer): the hound with burn wanders 0.7 px to
+the side and 0.0 px up and down; the elite 0.5 px and 0.0 px; the most from one step to the next 0.0 px.
+THE PRICE: over a hound that stands the row lies a few pixels higher than his head (his stride's top).
+
+### The film
+
+`Dusk Knight - a foe walking with a status mark on, true speed and a quarter - 1920x1080.mp4`: 12,719,831
+bytes, H.264, 970 pictures at 60 a second, 16.2 s; NOT committed (no film is). A plain hound with burn and an
+elite with chill, shock and rot over its health mark walk level across the screen at the data's walking
+speed; one picture a step of the rules' clock; true speed three times, then a quarter once. Above: A and B
+at true size; below: B with each pixel 2 by 2, nothing smoothed. Its sheet of steps holds six steps at true
+size. PROVED by `dev/status-film.py` before it wrote: of the 110 steps no two neighbours are one picture, in
+A and in B; A and B differ in every step (the least 1,041 px) and nowhere away from the two rows.
+
+### What a fresh eye would fault (by the kinds of kit/FAULTS.md; no picture gets a number)
+
+- BLURRY WHERE IT SHOULD BE SHARP: B's edge is softer than A's hard line and than the health mark's bezel.
+  On the computer each picture is drawn at 0.81 of its pixels, with no smaller copy kept; on the iPad and the
+  phones nearly pixel for pixel. THE WIDEST VIEW (a computer's mark 32 px, 0.61 of the picture) IS ON NO
+  SHEET: it is where B would be softest or would shimmer, and it is not shown.
+- ONE THING READS AS ANOTHER: the star (Shock) is a tilted glint, a sparkle of light more than a spark of
+  lightning. The spore (Rot) reads as a green knobbed ball with a crack; its knobs are a texture at this
+  size, no shape. The drop (Bleed) is silver, as the plan names it, and reads as water or quicksilver, not
+  blood.
+- VISIBLE SEAM OR EDGE: B's dark line is thin (under two pixels on the computer, A's about three). Over a
+  busy tuft of grass the star's thin arms are the first thing lost; on the dark ground the dark line is lost
+  in A and B alike and each mark is held by its own paint. On the pale ground B's flake is held by its thin
+  line alone; B's drop keeps a body there where A's silver is the ground's own tone (the lead's logged
+  fault of A).
+- DOES NOT MATCH THE APPROVED PICTURE: there is none for these five; the two references were never picked.
+  B is shaded and glossy, the health mark under an elite's row flat with a gold line: a fresh eye may say
+  the two are not of one hand. The star is cut from another sheet than the other four and its dark line is
+  laid by the script.
+- EMPTY OR UNFINISHED AREA: Chill's stack pips are not built (GAME-PLAN-systems.md l.175). No row under a
+  boss's bar, no faint body, no painted floor of another land. A status mark has no coming and no going.
+- MOTION THAT STUTTERS OR FLOATS: none read back after MARKS 129. B is laid at part pixels as the foe walks,
+  so its soft edge is weighed anew each step; in the stills of eight neighbour steps I saw no shimmer.
+- NOT TO BE FAULTED FROM A STILL: flicker in the running film (below).
+
+### What I looked at, and what not
+
+LOOKED AT at true size, in cuts of at most 1,000 px: the computer's grass sheet (its head, both halves of the
+true-size rows) and whole, reduced; the pale and the dark sheet (the left half of the true-size rows; the
+pale sheet's faults list); the iPad, the sideways and the upright phone (one cut of the true-size rows each);
+the film's sheet of steps (its head, steps 1 to 88, step 110 and the faults list). NOT LOOKED AT at true
+size in these last sheets: the enlarged rows and the enlarged elite and clump on the iPad's, the phones',
+the pale and the dark sheet (their earlier makings were looked at, before the faults lists were added).
+THE FILM WAS NOT WATCHED RUNNING: I cannot play it. I read three of its pictures pulled out as stills
+(reduced) and the steps as stills; I cannot judge stutter or flicker in the film as it plays. The lead's eye
+or Brandon's is the first to see it run.
+
+### PICKS
+
+- The part's name `status-mark` and the frames `status-mark/<look>` (kit/03 names none for these five; the
+  sheets builder may rule another: one word of mine to change).
+- Each picture fitted into the hull of its mark by code (the lead's order of 7:03 PM, item 1: "a row of five
+  keeps the gaps that the row of A has").
+- The row's foot over the one top of its body (the lead's health-mark law of Dec 6, 12:57 AM, point 3;
+  GAME-PLAN-systems.md l.182).
+- The cut at 52.55 px, the four judged windows alone, until the film's window is set (kit/PROGRESS.md l.1284;
+  pipeline/art/PACK.md l.89).
+- The star's dark line laid by the script (KIT-PARTS.md l.282: "bold enough for the small size over a foe";
+  a star with no line is lost on a pale ground).
+
+### What stands between DEV ALONE and the game drawing a mark in a ride (order 5)
+
+Three things: (a) the scene lists an item `status` for a living body and hands the row's foot: the scene
+builder's row, by the line at the head of this report; (b) the five frames in a pack: the sheets builder's
+row, after the lead's look; (c) the part's name in STATUS_PICTURE if the pack rules another: mine, one word.
+And before all of them the look: B is put to Brandon (status 113).
+
+### NOT DONE (carried; no order now)
+
+Chill's stack pips; the row under a boss's bar; a faint body; a painted floor of another land; the game
+itself (nothing wired); a real GPU; a phone's own screen; the film's wide window (not set); smaller copies
+of the pictures and B at the widest view; the walk in the other three windows, with a turn, a hit or a
+death; a mark's coming and going; `dev/status-shaded.ts` (way C, DROPPED) still in the tree; `statusRowFoot`
+still beside `statusRowFootOver`. Rows of their own in ASSETS.md for the five cut files: not asked; the two
+rows name them. The lane's and the older rows stand as listed under MARKS 127 and before.
+
+### What I did not run
+
+The whole npm test. Any ride (none stored, none played: NOT PLAYED). The game with a status mark in it.
+The cut for a film's window. tests outside the list above.
+
+
+## MARKS 127: A BODY ON A LANE'S END, ROUND AND SQUARE, BEFORE AND AFTER: FOUR SHEETS; A SLIP OF MY FIRST LAY MENDED; DEV ALONE (Dec 7, 2026; written 7:03 PM MT, clock read)
+
+The row I carried from MARKS 121 and 122 ("a still of a body on a lane's round end before and after") and
+named as my next in the mail of MARKS 126. No file of the game is touched: dev tools, four sheets, this report.
+
+THE SLIP, MINE. The first lay (dev/edge-lay.ts, LANE_END_LAY, committed in 2b6bfb27) ran the end's outline
+through the knight's picture and stood the hound on it, as the disk's lay does. An end of a lane is no broader
+than a body (the Cut-in's lane painted grown is about 1.46 L broad; a hound's box 0.79 L): the knight's box
+and the hounds' took the whole round between them, NOTHING of the end was laid in either tree, and the stills
+showed no end at all. MEASURED on those stills by my probe (STATED: no test holds a still): 0 stray pixels at
+all 12 steps, both ends, both windows, both trees; the two trees differed in ONE device row of 92 to 97
+pixels on the lane's lower straight side and nowhere else. The sheet script refused them ("the two folders
+hold the same count at every step: no sheet is written"), which is what it is for. My mail of MARKS 126 said
+"its stills made and not compared": true, and the stills were worth nothing. They are thrown away.
+
+THE LAY AS IT STANDS (LANE_END_LAY, `knightOff`): the end's outmost place lies a share of the Greatsword's
+reach left of the knight, so the cut's look covers the end and his box does not; the hound that made the
+lane stands in its midst, clear of both lines; ONE plain hound (the middle walker of the disk's three) walks
+in over the end on his own radius of it, 12 steps of the clock of the game. HAND-SET, every part; HELD.
+`round`: the footprint of a Bolt line; `square`: no footprint's word, square ends with four round corners.
+
+BEFORE: this tree with src/world/marks/edge-fade.ts as of e161af19 (MARKS 118, the painter the cut of the
+tougher foes rides), swapped in for the stills and restored after (git status clean of it). AFTER: this tree
+(the painter of MARKS 122: the lap of MARKS 117 and the ring law of MARKS 120).
+
+MEASURED by the sheet's script on the stills before it wrote (it stops if the two folders are not one scene,
+if a step shown is one picture in both, or if the counts are the same). Stray pixel: the listing less the
+boxes paints it and the listing of the whole lines changes nothing there.
+
+| end, window | stray BEFORE over 12 steps (a step) | stray AFTER | the price: pixels AFTER differs in, no stray (a step) |
+|---|---|---|---|
+| round, computer | 81 (2 to 13), 39 by more than a quarter of the scale | 0 | 1,592 (48 to 206) |
+| round, upright phone | 131 (5 to 20), 57 | 0 | 2,152 (67 to 303) |
+| square, computer | 13 (0 to 6), 2 | 0 | 738 (46 to 67) |
+| square, upright phone | 26 (0 to 7), 6 | 0 | 655 (35 to 63) |
+
+So the ring law holds on a lane's end in the stills as the clauses of MARKS 121 hold it by the reader
+(tests/world/marks/edge-fade-ring-pixels.test.ts: a lane with round ends, a lane with square ends).
+
+A FINDING FOR THE LEAD, ON HIS KEEP OF 3:58 PM (MARKS 117, "the dark and the pale of a cut straight piece
+need not share a side to less than a quarter of a device pixel"). I said a quarter of a device pixel. IN THE
+STILLS IT IS A WHOLE DEVICE PIXEL LINE where the lap falls across a pixel's middle: between the pale line and
+the dark one, one row or one column along a straight side shows the weapon's look over the ground's line
+and not the line. On the square end ALL of the price is that: 738 pixels on the computer, each of them the
+picture with the listing not laid, none moved by more than a quarter of the scale; 655 on the upright phone,
+105 of them by more than a quarter. On the first lay it was the one row of 92 to 97 pixels (STATED, my probe:
+the strongest step 98 of 255 on the computer, 55 on the phone). It lies only where a weapon's look covers a
+straight side of a mark that some box cuts; a side under no weapon's look shows nothing (the ground's line
+lies under it in the same colours). LOOKED AT: at 200 percent I do not see it; at 800 percent it is a faint
+pale streak one pixel broad in the dark line's inner side. My pick: KEEP stands. It is said because the
+ruling was made on my word of a quarter, and a quarter is not what a still shows.
+
+THE SHEETS (assets-src/marks/proof/, each said HELD; TRUE SIZE; a row a step: the picture before, its map,
+the picture after, its map):
+  Dusk Knight - a body on a lanes round end before and after, computer, HELD - 900x1532.png (steps 4 to 7)
+  Dusk Knight - a body on a lanes round end before and after, upright phone, HELD - 900x1660.png (steps 4 to 7)
+  Dusk Knight - a body on a lanes square end before and after, computer, HELD - 900x1508.png (steps 0, 3, 10, 11)
+  Dusk Knight - a body on a lanes square end before and after, upright phone, HELD - 900x1660.png (steps 0, 3, 10, 11)
+The square end's steps are those at which the tree before strays at all (at steps 4 to 9 it counts none).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+- on the sheets: the pictures before and after are one picture to the eye at true size; the difference
+  stands on the maps alone (single pixels). The cells are small in a broad sheet: empty area, the sheet's own.
+- in the picture, both trees: the hound's hind part and tail lie over the lines beyond his box (logged by
+  the lead on Dec 7, 6:08 AM as seen, not mine); the line fades to nothing a little before the body.
+- visible seam or edge: the pixel line of the finding above, at 800 percent alone (my look).
+
+LOOKED AT at true size (100 percent, crops no taller than 1000 px): the round end on the computer whole;
+of the other three every row of cells; the head of the square end on the computer. NOT LOOKED AT: the heads
+of the two phone sheets and of the round end's last making (the same words, the script's).
+
+THE TOOLS (dev alone): dev/edge-lay.ts (the lay); dev/edge-still.mjs (one walker on a lane's end);
+dev/edge-stray-sheet.py (the lane's words; a least breadth of a column and a title that wraps: on the first
+making the headings of a narrow cell ran into one another and the title was shrunk past reading).
+
+THROWN AWAY (mine, under out/, no file of the repo, none another seat reads): the first lay's four folders
+of stills; out/work/marks/ways/arc-118, arc-merged, arc-cut, arc-cut-merged (the stills of MARKS 123, whose
+sheets the lead has looked at). Free space 8.6 GB at the run.
+
+MEASURED on this tree (Dec 7, 6:59 to 7:02 PM MT, each alone and niced, nothing beside them): the quick list
+199 files, 3,456 passed, 0 failed, 0 skipped, 188 s; tsc 0; build 0. NOT RUN: the whole npm test.
+TAKES 0 made, 0 kept. PICKS: none of the game (the lay's own numbers are named in LANE_END_LAY).
+
+NOT DONE: the stills on a real GPU (UNKNOWN) and a phone's own screen; a lane's end with a crowd, with
+elites, on a pale floor; the lane of a bent bolt; a film; the game itself (a lane with a body on its end in
+a ride: no ride without the lead's word). The sub-section of MARKS 126 below, "the lane's round end, SET
+DOWN", is answered by this section.
+
+
+## MARKS 126: THE FIVE STATUS MARKS THREE WAYS, LIKE FOR LIKE, FOR A PICK OF THE LOOK: FOUR SHEETS; DEV ALONE, NOTHING BUILT INTO THE GAME, NO TAKE (Dec 7, 2026; written 6:35 PM MT, clock read)
+
+The lead's order of 6:16 PM MT, in the place of the still on a lane's round end: "a sheet laid by a script,
+nothing built, no take: the stills of the twelve bodies without marks (computer and upright phone on grass;
+the pale and the dark ground on the computer), and over each body the same row at the same size, three ways
+side by side ... True size, and one row enlarged. Your own list of faults under it."
+
+- THE THREE WAYS, the same twelve bodies on the same tick, HELD:
+  A, by code as built (src/world/marks/status.ts, untouched since MARKS 124): the still `marks`.
+  B, cut from the effects painter's two references of Dec 3 (generated, made for a pick, never picked; read
+  from his folder by path, not in my checkout): the drop, the flame, the flake and the spore of ST1 by their
+  own cut-out edge; the four-pointed star of ST2 cut from its fourth badge (the bright body within eight
+  tenths of the badge's radius, and a ring of 9 of the badge's pixels about it for its dark outline). PASTED
+  BY THE SCRIPT on the still `bare`, each reduced (Lanczos, colours weighted by their cover) with its own
+  shading so that its longer side is the mark's box. B IS NOT DRAWN BY THE GAME'S DRAWER.
+  C, an offer of my own by code, DEV ALONE (dev/status-shaded.ts, new; it cost under an hour): no shape of
+  its own, a function of A's parts: the outline and the touches as built; each part of the mark's own tone
+  laid whole in a SHADE (the tone darkened), then drawn in and moved to the upper left in the tone as built
+  (a crescent of shade is left at the lower right), then, on the mark's greatest parts alone, drawn in more
+  in a LIT tone (the tone mixed with the mark's own light). Drawn by the game's drawer on the dev page (the
+  page lays the rows that way where it is asked by name: dev/status-hand.ts, `statusWay: shaded`).
+- THE STILLS: dev/status-still.mjs --shaded (a third still), --floors LA1.1 on both windows and LA5.1,
+  LA2.1 on the computer: 12 stills, HELD, the page's faults none. LA5.1 and LA2.1 are NOT the game's painted
+  floors (the dev page enters land 1's painted pack alone): drawn as the scene codes them, they stand for a
+  pale and a dark ground, no more; the sheets say so.
+- THE SHEETS, by dev/status-ways-sheet.py (new), in assets-src/marks/proof/:
+  Dusk Knight - the five status marks three ways, grass, computer, HELD - 1351x2518.png (851,301 bytes)
+  Dusk Knight - the five status marks three ways, grass, upright phone, HELD - 1600x2669.png (1,051,225 bytes)
+  Dusk Knight - the five status marks three ways, pale ground, computer, HELD - 1351x2560.png (470,717 bytes)
+  Dusk Knight - the five status marks three ways, dark ground, computer, HELD - 1351x2560.png (452,114 bytes)
+  Each: every body with its row at true size, A, B, C side by side (the clump of three is one cell); the row
+  of all five with each pixel 4 by 4, A over B over C; my list of faults under it
+  (dev/status-ways-faults.txt, laid by the script).
+- MEASURED by the script before it wrote each sheet (pixel by pixel; it writes none otherwise):
+  computer, grass: A differs from the still without marks in 17,185 px and C in 17,185 px, each in every
+  body's row and 0 outside; B differs from it in 24,506 px; A and B in 26,851 px, A and C in 5,250 px, B and
+  C in 26,851 px, and in every row (the least 814, 121, 814).
+  upright phone, grass: 24,949 and 24,949; B 34,537; A and B 37,964, A and C 7,562, B and C 37,964 (the
+  least of a row 1,109, 187, 1,109).
+  pale ground: 17,185 and 17,185; B 24,642; 26,934, 5,250, 26,932. Dark ground: 17,185 and 17,185; B 24,038;
+  26,368, 5,250, 26,368.
+  The cuts as pasted, broad by high: computer bleed 28x43, burn 34x43, chill 38x43, rot 41x43, shock 41x43
+  (box 42.7 px; reduced from 323, 344, 358, 295 and 268 px: one in 6.3 to one in 8.4); phone 34x51, 41x51,
+  46x51, 50x51, 49x51 (box 51.4 px; one in 5.2 to one in 7.0).
+- WHAT THE CUT LOSES (said on the sheets): strokes under about six of the reference's pixels are under one
+  pixel (the spore's small knobs, the flake's side twigs, the fine lights); the star loses its badge and its
+  outline is the badge's ground cut by a ring; the soft edge is smoothed by the script and not by the game's
+  drawer (how a pack's picture of that size lands in the game was NOT TRIED); B fills the box by its longer
+  side where A's Rot and Shock are drawn smaller than their box, so B's row is fuller than A's.
+- STATED (a probe of mine, no test holds it): the parts a mark, A to C: bleed 5 to 8, burn 10 to 15, chill
+  19 to 31, rot 19 to 27, shock 6 to 9.
+- WHAT A FRESH EYE WOULD FAULT (the list on the sheets, by the kinds of kit/FAULTS.md):
+  A: flat material (one tone and a dot: stickers beside painted bodies); stairs on every slanted side; the
+  drop reads as water and on the pale ground as an empty outline, Rot as a leaf on grass, the star as a
+  glint.
+  B: soft where it should be sharp (knobs and inner lights are specks); its outline thin, and lost on the
+  dark ground; marks of a row all but touch and in the clump the flame lies on the spore; the star is the
+  broadest thing of the row and reads as a compass star, the spore as a green ball. It is a generated
+  picture cut by a script: nothing of it is fit to ride as it stands.
+  C: three flat tones in bands with A's stairs; the gain shows on the drop, the flame and the star, hardly
+  on the spore; the flake's arms split lengthwise read greyer and busier than A's; the lit patch is a hard
+  round; the spore's shade breaks into crumbs.
+  ALL: none approved, none wired, none seen in motion, on a real GPU or on a phone's screen.
+- LOOKED AT at true size (100 percent, crops of 1000 px): the computer's sheet on grass whole; the phone's:
+  its head, the cells of its right and lower half, the enlarged A and B and the top of C; the pale and the
+  dark ground: the lower cells and the enlarged rows. NOT LOOKED AT at true size: the phone's upper left
+  cells and the lower part of its enlarged C; the upper cells of the pale and the dark sheet.
+- QUESTIONS, each with my pick:
+  Q1, which way to Brandon as the recommendation: my pick A NOW, C NOT (C's gain is small at 43 px and it
+  hurts the flake; it costs half as many parts again), and B's LOOK as the aim if a painted set is wanted:
+  that is a take or a hand-painted pack of five, and not mine by "YOU GENERATE NO PICTURE" and "No generated
+  picture in a pack": the lead's to rule whose.
+  Q2, if B's look is picked, the size: my pick the box as it stands (0.40 L), each mark fitted so that the
+  row keeps its gap (the star and the spore a little under the box).
+- MEASURED on this tree (dev files alone moved over 30fd8189; no file of the game, no test): the quick list
+  (tests/world/marks and the twelve others named in my earlier sections, with tests/engine-math.test.ts and
+  tests/no-clock.test.ts) 199 files, 3,456 passed, 0 failed, 0 skipped, 183 s, alone on my machine and niced;
+  tsc 0; build 0. NOT RUN: the whole npm test. Free space 7.0 GB at the run.
+- NOT DONE: a like-for-like on a painted floor of another land; the three ways in motion; B drawn by the
+  game's drawer from a pack; C's cure of the flake; Chill's stack pips; the row under a boss's bar; a faint
+  body; a real GPU; a phone's own screen.
+
+### The lane's round end: SET DOWN at 6:16 PM MT on the lead's order (NOT DONE, no sheet)
+
+- Built and committed (2b6bfb27, dev alone): dev/edge-lay.ts, LANE_END_LAY and the word `lane` of layEdge;
+  dev/pack-state.ts `laneEnd`; dev/edge-still.mjs --lane-end round|square: on the edge lay a lane in place
+  of the disk, as broad as the Pack Flanker's Cut-in (by name), four breadths from middle to middle, its
+  right end where the disk's outline was; `round` says the footprint of a Bolt line (round at both ends),
+  `square` none (square ends, four round corners). MEASURED: tsc 0.
+- FOUND while laying it (read in the code, STATED): a lane with no footprint's word is square-ended; the
+  round end the row names stands on a Bolt line's footprint alone; and every mark is painted grown by the
+  plan's outset (`mark_paint_outset_L`), so the Cut-in's lane is drawn far broader than its card's breadth.
+- Stills made and NOT committed (out/work/marks/ways/lane-after-round, lane-after-square, lane-before-round,
+  lane-before-square: 12 steps, both windows, HELD): AFTER this tree; BEFORE this tree with
+  src/world/marks/edge-fade.ts as of e161af19 (MARKS 118, the cut's painter: the one file of the game in
+  which the two differ), put back after (git status clean of it, MEASURED). No sheet was made and no still
+  was compared: nothing is claimed of them.
+- NEXT for it, when the lead gives the row back: the sheet by dev/edge-stray-sheet.py (its lay's words must
+  say the lane), both windows, both ends.
+
+
+## MARKS 125: THE FIVE STATUS MARKS ON A PALE AND ON A DARK GROUND, COMPUTER, HELD: TWO SHEETS; DEV ALONE (Dec 7, 2026; written 6:04 PM MT, clock read)
+
+The row I named in the mail of MARKS 124 ("the stills on a pale floor" for these five). Over 69c2f212 this
+sha moves ONE dev script (dev/status-sheet.py: --floor of another level, said on the sheet and in its name),
+two pictures and this section: no code of the game, no test.
+
+- The stills: dev/status-still.mjs --floors LA2.1,LA5.1,LA6.1, both windows (12 stills, HELD; the page's
+  faults none). THE FLOORS ARE NOT THE GAME'S PAINTED ONES: the dev page enters the painted pack of land 1
+  alone, and every other land's floor is drawn there as the scene codes it (flat); each sheet says so. They
+  stand for a ground of that light, no more: LA5.1 a pale blue, LA2.1 a dark grey (seen; not measured as
+  the palest and the darkest of the game).
+- assets-src/marks/proof/Dusk Knight - the five status marks over a foe by code, floor LA5.1, computer,
+  HELD - 1360x1786.png (260,969 bytes); the same, floor LA2.1 (256,997 bytes).
+- MEASURED by the script before it wrote, each floor: the still with the marks and the still without differ
+  in 17,185 pixels, all in the bodies' rows, 0 outside (the same count as on land 1's floor: the marks cover
+  the same pixels and none of them is the floor's colour to the bit). The sheet of MARKS 124 made again by
+  the changed script is the committed file byte for byte (cmp, MEASURED).
+- SEEN at true size, both sheets whole in crops (100 percent):
+  on the pale blue ground Bleed's silver body is the floor's own colour and its own grey: the drop is held by
+  its dark rim alone and reads as an empty outline; Shock's blue is near the floor's, held by the rim and the
+  white heart; Chill's white is held by the rim. On the dark ground the dark rim is lost in the floor and
+  each mark is held by its fill: the star's points and the snowflake's arms look thinner there.
+  Burn and Rot hold on both.
+- A CURE I HAVE NOT BUILT (a question to the lead, my pick NOT NOW): a hair of pale outside the dark rim, as
+  a danger mark's two lines hold on every floor; it would lay each mark's outline a second time (about half
+  as many parts again a mark) and no reference shows it.
+- NOT RUN on this sha: the LIST, tsc, the build, the whole npm test (the game's code and the tests are those
+  of 69c2f212, measured there). NOT DONE: the upright phone's sheets of the two grounds (the stills are made,
+  out/work/marks/status-floors/, not committed); LA6.1's sheet; a painted floor of another land.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,514 at 6:04 PM MT.
+TWO STAMPS MENDED (6:05 PM MT, clock read): this section's heading and its minutes said 6:06 PM and 6,516
+in the sha 131c19d2: typed ahead of the clock, which read 6:04:42 PM. The mail of MARKS 124 says 6:02 PM:
+the clock was last read at 6:01:39 PM before it, not at its sending.
+
+
+## MARKS 124: THE FIVE STATUS MARKS OVER A FOE (BLEED, BURN, CHILL, ROT, SHOCK), BY CODE, RED TO GREEN, ON A DEV LAY THAT HANDS THE WORD BY HAND; TWO SHEETS, HELD; DEV ALONE, NOTHING WIRED (Dec 7, 2026; written 6:01 PM MT, clock read)
+
+The row is work/OWED.md O1755 (l.2721) and kit/PROGRESS.md item 298: the lead's ruling of Dec 6, 4:37 AM MT
+gives the five status marks to the marks' painter. The effects painter (5:29 PM MT) holds none of them and
+makes no take; the kit builder (5:12 PM MT) passed the kit's wording on. I named the row as my next in the
+mail of MARKS 123 (the lead's word of Dec 6, 8:56 AM MT) and build on my pick: BY CODE, no take (the task:
+"YOU GENERATE NO PICTURE"; Dec 5, 3:56 AM MT: "No takes are needed for marks by code; none without my word").
+Branch agent/world-marks-status, cut from f9cd0d39 (MARKS 123). It rides no round: the lead looks first.
+
+What the plan and the kit say (read, STATED by them): references/kit/KIT-PARTS.md l.282: "Bleed (a falling
+drop), Burn (a flame), Chill (a snowflake), Shock (a spark), Rot (a cracked spore) ... Each in its element's
+hue and bold enough for the small size over a foe; not the element icon made small. Told apart by shape. No
+icon for Smite or Freeze"; game-plan/GAME-PLAN-systems.md l.173 to l.178 and l.182: "Icons sit in a short row
+above the foe and under a boss's bar. Each is told apart by its shape, never by colour alone";
+kit/PROGRESS.md item 198: "ST1 (bare shapes) with ST2's four-pointed star for Shock is in use by name ...
+the mark's size is named by the data (status_icon_L ...)"; game-plan/BALANCE-feel.md l.451 (the floor in
+points).
+
+- rev 1, a539eef4, RED: tests/world/marks/status-marks.test.ts, 13 clauses, and tests/world/marks/raster.ts
+  reads the unit lozenge. MEASURED red: 1 file failed, no test run (the module was missing).
+- rev 2, 0db5eabe, GREEN: src/world/marks/status.ts. Each mark is laid of the sink's unit shapes (disc, box,
+  tri, diamond) with a dark rim: bleed 5 parts, burn 10, chill 19, rot 19, shock 6 (MEASURED by
+  dev/status-parts.ts). statusMarkSizeL reads `status_icon_L` and `status_icon_min_pt` by name; layStatusRow
+  lays the five of a body's words in the order of the rules' SHOWN_STATUSES, side by side; statusRowFoot sets
+  the row over the head of the body's own pictures (WorldSink.laidBox), else over its place.
+  THE TEST'S OWN LAW WAS MOVED ONCE, AND IT IS SAID IN THE TEST: "covered" (the least of its box a mark
+  covers) stood at 0.3 in the red rev and is 0.25: a four-pointed star as broad as its points leave it
+  covers 0.26 of its box. Nothing else of the red rev's laws moved; the shapes were moved to them.
+- rev 3 (this sha): the dev lay `status` (dev/status-lay.ts, dev/pack-state.ts, dev/pack.ts), the hand
+  (dev/status-hand.ts), the still maker (dev/status-still.mjs), the sheet's script (dev/status-sheet.py), the
+  test's named limit (READ_LIMIT_MS: limits.test.ts was red without it, MEASURED, 1 failed of 3,456, cured),
+  the two sheets and this section.
+
+THE DEV LAY (HAND-SET, HELD): twelve bodies of the pack stand still in a grid about the knight; each
+carries the rules' own word of what it shows (Enemy.shown) written by hand; no weapon struck, no status runs.
+The page's painter stands about each body's painter and lays the row once the body has laid. A BODY THAT
+WEARS A HEALTH MARK gets its row when its health mark is laid, the row's foot over the mark's top
+(field.ts, healthTopL): the first still had the elite's health mark lying ON his row (seen by me, cured in
+the hand; in the game it is the scene that knows where a health mark stands). A throw in the hand is caught
+after the body is laid: the picture stands.
+
+THE SHEETS (assets-src/marks/proof/, each said HELD and DEV ALONE on it):
+- Dusk Knight - the five status marks over a foe by code, computer, HELD - 1360x2048.png (1,734,604 bytes)
+- Dusk Knight - the five status marks over a foe by code, upright phone, HELD - 1528x2308.png (2,266,950 bytes)
+Each: the reference reduced (the effects painter's ST1 and ST2 of Dec 3: generated, made for a pick, never
+picked; not mine and no part of the game); each mark alone cut from the DRAWN still at true size, each pixel
+4 by 4, and the same in grey; the bodies at true size (a plain hound, an elite with his health mark, the
+knight, a boar, a row of all five, three hounds in a clump).
+MEASURED by the script before it wrote (it stops otherwise): the still with the marks and the still of the
+same 12 bodies without differ in 17,185 pixels (computer) and 24,949 (upright phone), every one in a body's
+row, 0 outside, and every row changed pixels (the least 480 and 689). READ BACK FROM THE DRAWN STILL (the
+script draws no mark): a mark's box by the data's names is 0.40 L = 42.7 px on the computer and 51.4 px on
+the upright phone; drawn, broad by high: bleed 23x43, burn 36x42, chill 40x42, rot 37x37, shock 32x38 px
+(computer); 27x51, 43x51, 49x51, 45x45, 41x47 px (upright phone).
+LOOKED AT by me: both sheets in crops at true size (100 percent), the computer's whole but for the paper
+right of the bodies, the upright phone's from its marks alone down. NOT looked at: the head of the phone's
+sheet at true size (the same words and reference as the computer's).
+
+MEASURED on this tree before the commit, each alone, niced, nothing beside it, 8.7 GB free: the LIST 199
+files, 3,456 passed / 0 failed / 0 skipped, 202 s; tsc exit 0; build exit 0. Drawn in software (SwiftShader):
+the GPU stays UNKNOWN. NOT RUN: the whole npm test; any ride; any film; the danger-colour check of the five
+colours (its tool lies in research/, not in this checkout).
+
+PICKS (each to undo in one place):
+1. By code, no take (the task; Dec 5, 3:56 AM MT). ST1's shapes with ST2's star (kit/PROGRESS.md item 198).
+2. The five colours are read off ST1 by eye and a pixel read, named in STATUS_MARK (status.ts l.50 on):
+   paint, no number of the game. Bleed is the silver of ST1, not red (the effects' recipe, STATED by it).
+3. The rim's share of the mark (STATUS_MARK.rim, paint), the gap between two marks a tenth of a mark (the
+   effects' recipe: 0.04 L of 0.40 L), the row over a body with no picture by `above` of its radius.
+4. The row's order is the rules' draw order (SHOWN_STATUSES): bleed, burn, chill, rot, shock.
+5. The row of a body with a health mark stands over the mark, not under it (GAME-PLAN-systems.md l.182 says
+   "above the foe and under a boss's bar": a boss's bar is the large one at the top; no line places the row
+   by an elite's own mark).
+6. The page lays a row right after its body (plain bodies) or with its health mark: where the game lists
+   them is the lead's to rule.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds), seen at true size:
+- flat or plastic material: flat fills and hard stepped edges beside painted bodies; no shade but one light
+  part a mark. The reference is shaded and glossy.
+- one thing reads as another: the silver drop reads as water (the effects painter named it of ST1 too); Rot,
+  olive on LA1's grass, reads as a leaf or a tuft, and in grey its body is the floor's grey: the rim and the
+  crack alone hold it; the four-pointed star reads as a glint (the gold carrier's glint is the effects').
+- one thing reads as another, in a crowd: in the clump of three the rows run into one row; whose mark is
+  whose is not told.
+- does not match the approved picture: none is approved; ST1 and ST2 are references never picked.
+- a row of five is about three bodies broad over a hound (MEASURED on the sheet by eye, not by a test).
+
+NOT DONE: the plan's "stack pips" of Chill (GAME-PLAN-systems.md l.175; no word of the contract says a
+stack's count); the row "under a boss's bar"; a body that cannot be aimed at (faint: the parts of a mark
+would show through each other); the rows on a pale floor and in other lands; the row beside a number or an
+aura; a film; the game itself (nothing is wired: the scene lists no item for the five).
+ASKED OF THE LEAD for kit/REQUESTS.md (his pen), one line, in the mail.
+Takes 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,511 at 6:01 PM MT.
+
+
+## MARKS 123: THE SHEETS OF MARKS 122 OVER THE CUT OF TRIAL T58, BOTH WINDOWS, HELD: WHAT THE TRIAL RIDES BESIDE THE CANDIDATE (Dec 7, 2026; written 5:32 PM MT, clock read; this stamp said 5:33 PM until MARKS 124 mended it: the clock had read 5:32)
+
+The lead's word of 5:18 PM MT: "MARKS 122 stands as the candidate for the round after, once your sheet of
+the merged tree is in and I have looked at it at true size ... Build it on the cut 4b557790 so that it shows
+what the trial will ride." Two pictures and this section alone over 8a0cabe1: no code moved.
+
+- BEFORE: the cut itself, 4b557790d5103bb5955f4bfdff0d945d3be4b9aa (fetched by its full sha with 9.5 GB
+  free; MARKS 118 e161af19 and main d84a114e are in it: git merge-base, MEASURED), checked out detached.
+- AFTER: a357382531a6e746c6b443da6aa73f1965291a16, branch agent/world-marks-ring-on-cut: 8a0cabe1 merged
+  over the cut, no conflict. It is the tree of the sheet's AFTER side alone: no hand-in, rides no round.
+  Over the cut it moves 3 files of src/world/marks, 5 of tests/world/marks, 9 proofs and this report; my two
+  folders are the same in it as in 8a0cabe1 (git diff, MEASURED).
+- MEASURED on a3573825, each alone, niced, nothing beside it: the LIST 198 files, 3,444 passed / 0 failed /
+  0 skipped, 197 s; tsc exit 0; build exit 0. NOT RUN: the whole npm test; any ride; any film.
+- The stills: dev/edge-still.mjs --walk 12 (EDGE_LAY, HELD), both windows, on each tree. The script
+  dev/edge-stray-sheet.py PROVED before it wrote: ONE SCENE (the picture with the listing not laid and the
+  picture with the lines uncut the same in both folders at all 12 steps); the steps shown differ as built
+  (computer 92, 43, 228 px; upright phone 138, 73, 323 px); the counts differ.
+- MEASURED by it: stray pixels on the cut, computer 431 over 12 steps (33 to 41 a step), upright phone 807
+  (65 to 71); with MARKS 122 over it 0 and 0. The price 506 and 653 pixels (60 / 62 the picture with the
+  lines uncut, 134 / 157 the picture with the listing not laid, 84 / 75 over a quarter of the scale). The
+  figures of the sheets over main (rev 2) to the pixel: the cut changes nothing of this picture's lines.
+- assets-src/marks/proof/Dusk Knight - marks 122 over the cut of trial t58, the single pixels where the
+  lines of a cut ring are laid, before and after, computer, HELD - 1632x1726.png (916,433 bytes); the same,
+  upright phone, HELD - 1936x1891.png (1,168,545 bytes).
+- LOOKED AT at true size, in four tiles a sheet (each under 1000 px): both sheets whole on their first
+  writing (its title named the window twice: remade, the stills the same); of the remade the title of both
+  and the computer's right upper and left lower tiles. NOT LOOKED AT again: the phone's four tiles and two
+  of the computer's as remade. The maps read by pixel on the remade: red (214, 40, 40) on the BEFORE map
+  alone, 3,401 and 6,040 px with the squares; none on the AFTER map; blue 254 and 328 px, on the AFTER map
+  alone. The squares that show dark in a reader are red by the pixel read.
+- A fresh eye (kit/FAULTS.md): the two pictures of a step read as one; no kind named anew. Carried, not of
+  this cure: the pale line over a hound where the dark stops at his box (ruled LEAVE IT). Software drawer:
+  the GPU is UNKNOWN.
+
+THE FIVE STATUS MARKS (row O1755): CORRECTED. My line of 5:19 PM said "mine or the effects painter's is the
+lead's word". Read 5:31 PM MT after the effects painter's mail of 5:29 PM: work/OWED.md l.2721 and
+kit/PROGRESS.md item 298 hold the lead's ruling of 4:37 AM MT Dec 6 (STATED there): "the 5 status marks
+through him to the marks' painter". They are MINE. The look in use by name (kit/PROGRESS.md item 198):
+ST1's bare shapes with ST2's four-pointed star for Shock; the size by name `status_icon_L` (DV19); no mark
+for root, frozen, smite. My package generates no picture, so my pick: the five by CODE in src/world/marks,
+red first on a dev lay, the sheet to the lead first, nothing wired. That is my next row.
+
+NOT DONE: the five status marks; the rows of MARKS 120's and 121's lists; all older rows.
+
+## MARKS 122: MARKS 117, 119, 120, 121 WITH THE LANDED MAIN OF T57 MERGED UNDER THEM, ONE SHA, MEASURED ANEW (Dec 7, 2026; written 5:11 PM MT, clock read)
+
+The lead's words: 3:58 PM MT on MARKS 117 ("when you hand it for a round it comes as ONE sha with the landed
+main merged under it"); 5:04 PM MT on MARKS 120, after his look at both sheets ("No no from me: Q1 KEEP and
+Q2 KEEP stand as your picks ... it stays dev alone until you bring main under it and say so"). His look, in
+his words: both sheets whole, reduced to about six tenths, not at true size.
+
+WHAT IT IS. Branch agent/world-marks-ring-law (a branch of its own: the handed shas of
+agent/world-marks-slivers stand as they were). The merge 69633c46aed98bd264283ce2037b6d4a7116b640: MARKS
+118 e161af19e297d84c5cb86f74e59f775afea13a65 (the landed main d84a114ef638213131950148c2f37b699f84ab89 with
+MARKS 115 over it, taken for the round of the tougher foes) merged under MARKS 121 7b12a99371093261e4f848bd547d290088e0549a.
+No fetch was made (the sha stood in this clone); main on the remote was d84a114e at 5:05 PM (git ls-remote).
+One conflict, closed by hand: this report (both sides kept). Against MARKS 118 the tree differs in 16
+files, all of the marks' own (src/world/marks, tests/world/marks, assets-src/marks/proof, this report);
+against MARKS 121 in no file of src/world/marks or tests/world/marks.
+
+WHAT RIDES IN IT OVER MARKS 118: MARKS 117 (the lap across on a straight piece; KEEP ruled 3:58 PM), MARKS
+119 (law 3, the test), MARKS 120 (the cure of law 3 on a ring; Q1 and Q2 KEEP, 5:04 PM), MARKS 121 (law 3
+on a lane's rounds, a test alone). Their prices and named faults are in their sections below, unchanged.
+
+MEASURED on 69633c46aed98bd264283ce2037b6d4a7116b640, each run alone, niced, nothing beside it:
+- the quick list (the command of MARKS 115's section): 198 files, 3,442 passed / 0 failed / 0 skipped
+  (184 s). MARKS 118: 196 files, 3,394 passed: 2 files and 48 clauses more, all of the marks' own.
+- tsc exit 0; build exit 0. Free space 9.7 GB.
+- the trailer check over d84a114e..HEAD: 40 commits, none without the trailer, the merge included.
+- NOT RUN: the whole npm test (the lead's rule of 3:36 AM MT Dec 6); any ride; any film.
+
+THE SHEETS OF THE MERGED TREE (added 5:19 PM MT, clock read; rev 2 of this hand-in: two pictures and this
+section alone over 3bac853906f80fc682f5d096bdac51ea1fabec7c, no code). The row I named in the mail of
+5:11 PM. The stills of MARKS 120's sheets are NOT one scene with the merged tree's (the script refused:
+main's scene draws the lay's picture with the listing not laid otherwise in 69 pixels on the computer and
+106 on the upright phone, by 1 of 255 each: my scratch read of step 0). So both sides were made anew, the
+same walk of 12 steps (dev/edge-still.mjs --walk 12, EDGE_LAY, HELD): BEFORE on MARKS 118's tree e161af19
+(checked out detached, the branch taken back after, git status clean), AFTER on 3bac8539.
+- assets-src/marks/proof/Dusk Knight - marks 122 the single pixels where the lines of a cut ring are laid,
+  marks 118 beside marks 122, computer, HELD - 1632x1726.png; the same, upright phone, HELD - 1936x1871.png.
+- The script PROVED before it wrote: one scene; the steps shown differ as built (computer 92, 43, 228 px;
+  upright phone 138, 73, 323 px); the counts differ.
+- MEASURED by it: stray pixels computer 431 over 12 steps -> 0; upright phone 807 -> 0. The price: 506 and
+  653 pixels, 60 / 62 of them holes of before closed, 84 / 75 moved by more than a quarter of the scale:
+  the figures of MARKS 120's sheets, to the pixel.
+- LOOKED AT at true size in crops of at most 1000 px: the phone's rows of steps 0 and 6 whole (the two not
+  looked at for MARKS 120) and the computer's head. NOT LOOKED AT: the phone's head and its row of step 11,
+  the computer's three rows (about two thirds of the two sheets). Red and blue on the maps read by pixel on
+  every row of both: red before 1,065 to 2,070 px a row, none after; blue 55, 9, 190 and 67, 7, 254.
+- A fresh eye (kit/FAULTS.md): before and after read as one picture at true size; nothing new named.
+  Software drawer: the GPU is UNKNOWN.
+
+THE ONE LINE FOR kit/REQUESTS.md (the lead's pen; the cheaper way of MARKS 120's Q1, not built, not
+needed by this sha): "marks_painter asks of the scene builder: the scene's shape `fade` takes the strength
+of its weak end too, so a fading run that does not end in nothing is ONE part, not a flat box under a
+fading one (MARKS 120: about half the parts of a cut ring's fade back)."
+
+NOT DONE: the rows of MARKS 120's and 121's lists; all older rows. LOGGED: the kit builder's pass-on of 5:12 PM MT (row O1755, the five status marks over a foe); whose they are: see MARKS 123 above (mine, by the lead's ruling of 4:37 AM MT Dec 6).
+TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,461 at the writing. PICKS: 0 new.
+
+## MARKS 121: LAW 3 HELD ON A LANE'S ROUND ENDS AND ROUND CORNERS; A TEST ALONE; DEV ALONE (Dec 7, 2026; written 5:05 PM MT, clock read)
+
+The row I named in the mail of MARKS 120 ("the clause of law 3 for a lane's round ends, red first if it
+counts any, dev alone"). Branch agent/world-marks-slivers, over MARKS 120 e8b31e4c5921b4bba7a40cfc130849c8267a31a7
+(main NOT merged). RIDES NOWHERE. No file of the game moves.
+
+THE REVS, each with the trailer:
+- 4f5d393a9d tests/world/marks/edge-fade-ring-pixels.test.ts: a lane with round ends and a lane with square
+  ends (its corners are rounds), the body about the lane's far end; 12 clauses more.
+- this commit: this section.
+
+IT COUNTED NONE on the cure's tree: the clauses were GREEN at once, so this rev is NOT red first. That
+they can be red: MEASURED by one run of the file with the cure undone by hand (edge-fade.ts, roundOf giving
+null; restored after, git diff empty): 36 of 37 red, the lane's twelve among them; stray pixels over the
+four places of the body: round ends 83 to 85 on the computer, 131 to 132 on the upright phone; square ends
+60 to 66 and 85 to 91.
+
+MEASURED on 4f5d393a9df5a14e71590261bfdbbb34397c2616, each run alone, niced, nothing beside it: the quick
+list 194 files, 3,424 passed / 0 failed / 0 skipped (186 s; 12 more than MARKS 120's 3,412); tsc exit 0
+(on the same files before the commit); build exit 0. Free space 9.7 GB.
+NOT RUN: the whole npm test; any ride; any film; no still and no sheet was made for this rev.
+
+NOT DONE: a still of a body on a lane's round end before and after (the count above is the reader's, by
+outlines; no drawn picture); a card's round corners in the game itself; all rows of MARKS 120's list.
+TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,455 at the writing. PICKS: 0.
+
+## MARKS 120: THE CURE OF LAW 3: A CUT RING'S LINES LAID ON THE RING'S OWN CORNERS; GREEN; DEV ALONE (Dec 7, 2026; written 4:56 PM MT, clock read)
+
+The lead's word of 4:09 PM MT on MARKS 119 (Q1 YES): "build the cure dev alone on your branch, red to green,
+sectors on the rings own corners and the straight runs on its own sides, the sheet before and after to me
+first, nothing rides a round before I have looked." Branch agent/world-marks-slivers, over MARKS 119
+508305505e0d72c463f8fbec3fe30cf9b4f39429 (main NOT merged). RIDES NOWHERE.
+
+THE REVS, each with the trailer:
+- 2ab7778a0a rev 1: RING_MADE (numbers.ts) and the cure (edge-fade.ts); law 3 green, 24 older clauses red.
+- e1d9393a33 rev 2: the cure's ends (square, and on the line's own breadth), law 9's sharing; the older laws
+  said anew in four test files; all of tests/world/marks green.
+- d2c4c8276f the sheet script (two folders of a walk; --title; one count more) and the two proofs.
+- this commit: this section. No code moves in it.
+
+WHAT WAS BUILT (src/world/marks/edge-fade.ts; the scene's making read in src/scenes/level/shapes.ts l.202 to
+224, not edited; its three figures said again by name as RING_MADE in numbers.ts with the file and line):
+- A WHOLE STRETCH of a cut ring's line is sectors that begin and end on corners of the ring's own outline,
+  each a span the scene makes into the very steps of the ring there (so its outline IS the ground's), and
+  at each end a straight run on the ring's own side in the step the cut falls in.
+- A FADE on a ring is a run a step of the ring's corners, each on the ring's own side, drawn in across by
+  the lap as a straight piece's (MARKS 117). A run ends OUT (to its corner's way), IN (at a box) or SQUARE
+  (two fades that meet in the midst of one step lie side by side).
+- An end out or in meets the corner's way on the breadth of the LINE LAID, not of the whole band: the
+  sliver two runs share at a corner is no broader than its line.
+- To undo: roundOf gives null, and the ladder of before is laid, part for part (checked by a scratch count
+  of the day against the old tables: the same).
+
+MEASURED on d2c4c8276f65eb42ba5860a258eeddad3ec9b128, each run alone, niced, nothing beside it:
+- the quick list (tests/world/marks and the lent and named files, tests/engine-math.test.ts and
+  tests/no-clock.test.ts in it): 194 files, 3,412 passed / 0 failed / 0 skipped (188 s).
+  On MARKS 119: 3,388 / 24 / 0: the 24 reds of law 3 are green, no clause was taken out.
+- tsc exit 0; build exit 0. Free space 9.7 GB.
+- NOT RUN: the whole npm test (the lead's rule of 3:36 AM MT Dec 6); any ride; any film.
+
+THE STILLS (dev/edge-still.mjs --walk 12, EDGE_LAY, HELD; software drawer: the GPU is UNKNOWN), read by
+dev/edge-stray-sheet.py from the drawn pictures; it PROVED one scene, that the steps shown differ, that the
+counts differ, before it wrote:
+- stray pixels (the cut listing paints a pixel the whole listing does not change): computer 431 over 12
+  steps (33 to 41 a step) -> 0; upright phone 807 (65 to 71) -> 0.
+- THE PRICE IN PIXELS (after differs from before and was no stray pixel): computer 506 over 12 steps (9 to
+  190 a step), upright phone 653 (7 to 254). All lie where the whole lines' listing shows. In 60 / 62 of
+  them the picture after is the picture with the lines uncut (holes of before, closed). 84 / 75 moved by
+  more than a quarter of the scale: 7 and 6 to 8 single pixels a step on the border of dark and pale (my
+  scratch read of step 5: five of nine on the computer were holes of before in the dark line, now dark as
+  the whole line; three stand as the picture with the listing not laid where a fade is drawn in by the
+  lap: the quarter pixel of MARKS 117, now on a ring too; one moved by 2 of 255). The many of steps 0 and 9 to 11 are the
+  fades under the Greatsword's bright cut: there the pictures differ by 33 to 40 of 255 at most, 2 to 3
+  in the mean (my scratch read of step 11 on the computer, STATED).
+
+THE PRICE IN PARTS (held by tests/world/marks/edge-fade-cost.test.ts and edge-fade-worst.test.ts, both
+figures named in their heads). A fade on a ring is a run a step now, and a run that does not end in nothing
+is two parts (the flat box under its fading one):
+- the greatest of the eight shapes, before -> after: one body 34 -> 44; six 78 -> 204; six with their
+  health marks 94 -> 220; twelve 104 -> 240; beside the outline, six 148 -> 322, twelve 280 -> 612.
+- the worst rim (the Quake Stomp's tell): along the outline under a cap 40-46 -> 114-130 (MORE than the
+  square cut's 58-62 now); over the band 160-200 -> 352-368; the dearest crowd 182 (37 bodies) -> 341
+  (40); the crowd ruled on (24) 166 -> 314.
+- the laying's time by the scratch count (STATED; the test holds only "no more than 2 ms over the square
+  one"): dearest crowd square 1.37 ms, faded 1.50; over the band 8.33 and 2.74.
+- the slivers laid twice (edge-fade-pixels.test.ts, ceilings unchanged; the figures a scratch print's,
+  STATED): computer / upright phone at most 22 / 42 pixels a lay, 4 / 7 at one meeting; before: 36 / 48
+  and 11 / 15. With the ends on the band's whole breadth it was 39 / 69 and was not kept.
+
+THE OLDER LAWS SAID ANEW (each in its file's head; no clause taken out):
+- edge-fade.test.ts law 6: at each end and line a fading part A STEP of the ring's corners, none twice on
+  a step, the steps side by side (was: one part an end). Law 9: the flat steps of a fade shared among its
+  runs. The closed ring's lap: across by the cosine of half a step; a run's ends by the lap's tangent of
+  half a step. The dark box and the pale one of an end: turned alike, side on side, AS LONG BUT FOR the
+  two lines' breadth by the tangent of half a step at an end (each meets the corner's way on its own
+  breadth). THIS BENDS the word of 5:44 AM ("one shared straight side") on a ring by that much along, as
+  the ruling of 3:58 PM bent it across on a straight piece: QUESTION 2.
+- edge-fade-pixels.test.ts: the quarter pixel across the line between the dark fade and the pale one is no
+  gap between two runs.
+- edge-fade-cost.test.ts, edge-fade-worst.test.ts: ceilings and tables, above.
+
+THE SHEETS (assets-src/marks/proof/, made HELD, true size, three steps of twelve each; a row: before, its
+map, after, its map):
+- Dusk Knight - marks 120 the single pixels where the lines of a cut ring are laid, before and after law
+  3, computer, HELD - 1632x1726.png
+- the same, upright phone, HELD - 1936x1871.png
+LOOKED AT at true size in crops of at most 1000 px: the computer's sheet, the three rows whole and its
+head as first made (one note changed after: read on the phone's head); the phone's sheet, its head and
+the row of step 11. NOT LOOKED AT: the phone's rows of steps 0 and 6 (about half of that sheet). Red on a
+map read by pixel: before 1,158 / 1,065 / 1,178 px of red (squares and pixels) a row on the computer, after
+none; blue 55 / 9 / 190. Two places of step 11 on the computer close up at eight times, before beside after.
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): at true size nothing in the after picture that is not in
+the before one: the two read as one picture. Close up: the fade under the bright cut is one flat dim
+patch (one thing reads as another; ruled, stays); before, a darker dot stood in it (the sliver laid
+twice), after none at that place. Not shown and UNKNOWN: a real GPU; the game itself; motion.
+
+QUESTIONS, each with my pick:
+- Q1. THE PRICE IN PARTS (about two to three times on a ring's faded cut). PICK: KEEP as built: the time
+  of the laying did not move by the count, and the stray pixels are gone. Two cheaper ways, neither built:
+  (a) one line for kit/REQUESTS.md: "the scene's shape `fade` takes the strength of its weak end too, so a
+  run that does not end in nothing is one part" (about half the parts of a fade back); (b) flat steps a
+  run in place of fading ones (bands in the fade: flicker or pop where a body moves).
+- Q2. The dark and the pale box of a ring's fade are as long but for the lines' breadth by the tangent of
+  half a step at an end (some hundredths of a device pixel). PICK: KEEP: it is what makes the sliver at a
+  corner no broader than its line.
+
+NOT DONE: law 3 on a lane's round ends and a card's round corners in a test (the code lays every sector so;
+no clause holds it: UNKNOWN); the same stills on a pale floor, with elites, on the closing lay; the phone
+sheet's two rows looked at; the price in pixels held by a test (the sheet's script counts it, no test);
+the laying's time on a real GPU and a phone; all older rows of this report.
+
+TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; working minutes 6,446 at the writing.
+PICKS: 2 (the questions above), both in src/world/marks/edge-fade.ts and its tests; the order's line is the
+lead's mail of 4:09 PM MT Dec 7 (kit/03 l.114: this part is code).
+
+## MARKS 119: THE SINGLE PIXELS WHERE THE LINES OF A CUT RING ARE LAID, COUNTED, RED, A SHEET BEFORE ANY CURE; DEV ALONE (Dec 7, 2026; written 4:05 PM MT, clock read)
+
+The row I named with MARKS 117 ("the same count where a body crosses an ARC, a sheet before any cure, red
+first if it counts any; dev alone on this branch"); the lead's word of 3:34 PM MT: "yes, your pick". Branch
+agent/world-marks-slivers, over MARKS 117 70cc85bc4d4f853c8173dd1a22a810e7e8c247c3 (main NOT merged). NO
+CURE IS BUILT. NO FILE OF THE GAME IS TOUCHED: a test, a dev script, two proofs, this section.
+The lead's ruling of 3:58 PM MT on MARKS 117 is logged here: KEEP (the dark and the pale of a cut straight
+piece need not share a side to less than a quarter of a device pixel); 70cc85bc stays dev alone, and comes
+for a round as ONE sha with the landed main merged under it.
+
+THE REVS, each with the trailer:
+- ce51a768fa RED: tests/world/marks/edge-fade-ring-pixels.test.ts, new: law 3.
+- 192c24b092 RED: the same law at a drawer's rounding of corners too (a 16th and a 256th of a device pixel).
+- 6c65b13244 dev/edge-stray-sheet.py with a mode of one folder (--one); the two proofs.
+- this commit: this section. No code moves in it.
+
+THE FAULT. Where the edges' listing lays a ring's two lines less the boxes, single pixels on the three rims
+of the two lines (the pale line's inner rim, the border of pale and dark, the dark line's outer rim) stand
+another colour than the ground's own line paints them, ALL ROUND THE RING, far from every body too. They
+stand from step to step (they do not crawl); a few come and go where a body moves.
+
+THE CAUSE (read in src/scenes/level/shapes.ts l.199 to 227, makeDynamicShape; read, not edited). The scene
+makes a ring and a sector as OUTLINES OF STRAIGHT STEPS: a ring in 8 bands of 12 steps from the way 0 (96
+corners, a step of a 48th of a half turn); a sector in steps of its OWN span from its own first way. The
+ground's line is the ring's outline. Of a cut line the painter (edge-fade.ts l.455 to 518) lays the whole
+stretch as ONE sector between two ways of a ladder of its own, and as straight boxes about their own
+middles; a fade is a straight box about its own middle. None has its corners where the ring's outline has
+them: its sides cross the ring's by a part of a device pixel (at most the bow of a step, about a tenth of a
+device pixel at this disk on the computer: my sum, STATED), and a device pixel whose middle lies between
+the two is painted in a colour the ground's line does not paint it in.
+MARKS 96 met the same once: a sector of a span that is whole steps of the ring, begun on a corner of the
+ring, IS the ring's outline (shapes.ts l.211 to 215 says so; hole.ts lays such).
+
+LAW 3, RED (tests/world/marks/edge-fade-ring-pixels.test.ts): WHAT IS LAID OF A CUT RING'S LINE PAINTS NO
+DEVICE PIXEL IN A COLOUR THE WHOLE LINE DOES NOT PAINT IT IN. No picture and no rasteriser: the parts are
+read as the outlines THE SCENE MAKES of them (the scene's own made shape is asked; a box and a fade are four
+corners), and each device pixel's middle is asked which line lies on top, as the whole lines lie and as the
+lines less one body's box lie. Four marks, two windows, four places of a body on the outer rim, three
+roundings of the corners. MEASURED (the file alone, niced, this tree): 25 tests, 1 passed (the guard), 24
+failed. Stray pixels over the 4 places, as made / a 16th / a 256th of a device pixel:
+- the computer: a disk 376 / 404 / 370; a ring 438 / 488 / 439; a cone 131 / 146 / 130; a ring with its
+  gap 706 / 755 / 690.
+- the upright phone: a disk 460 / 491 / 461; a ring 676 / 673 / 674; a cone 190 / 202 / 190; a ring with
+  its gap 988 / 997 / 982.
+- a disk on the computer, one body: 87 to 101 a place as made, 65 to 75 of them farther from the body than
+  the body is high. A cone's are near the body (1 to 7 far): its far arc is short.
+The count is one at every rounding: THE FAULT IS THE OUTLINES', NOT A DRAWER'S ROUNDING. So a real GPU is
+likely to show as many, at other pixels: STATED from the reader; a real GPU stays UNKNOWN until a still.
+
+THE STILLS (dev/edge-still.mjs --windows wide,phoneUpright --walk 12 --steps 4; dev/edge-lay.ts, EDGE_LAY:
+a hound's disk, the knight and the hound on its outline, one cut of the Greatsword held, three plain hounds
+walking in over the outline; 12 steps; built, off, whole; a software drawer, SwiftShader). MEASURED by the
+sheet's script from the drawn pictures (a stray pixel: as built it differs from the picture with the listing
+not laid, and the picture of the whole lines does not):
+- computer: 431 over 12 steps (33 to 41 a step; 37 35 35 37 34 36 34 33 34 37 41 38); 29 the same pixel at
+  all 12 steps; new against the step before 24 over 11 steps (most 5); 280 differ by more than a quarter
+  of the scale.
+- upright phone: 807 (65 to 71 a step); 55 the same at all 12 steps; new 22 (most 4); 545 strong.
+A PART OF THE COUNT: on a line under the weapon's look the pictures cannot tell a stray pixel from a fade's.
+
+MY PROBE OF THE READER AGAINST THE STILLS (STATED: a scratch test not kept, the stills are no file of the
+repo; the stills' own lay read into the reader: the disk at the still's place, the knight's box and the five
+boxes of the still's facts; the reader's stray pixels laid over the stills', pixel by pixel, 12 steps):
+- corners rounded to a 16th of a device pixel: the reader names ALL 431 of the computer's stray pixels and
+  795 of the phone's 807; and 100 and 126 more on the lines under the weapon's look, EVERY one of which
+  differs in the stills from the picture of the whole lines (the part the stills' count cannot ask); and 91
+  and 142 more that the stills do not show (the reader counts a fade of any strength; a faint one moves no
+  level: my reading, not checked).
+- as made, or rounded to a 256th: it names 275 / 274 of the 431 and 566 / 554 of the 807, and as many
+  others beside (538 / 537 and 928 / 905 in all).
+So: the cause is the one read; and THIS drawer rounds corners to a 16th of a device pixel. That fits what
+is written of it: SwiftShader's subpixel bits are 4 in its legacy precision and 8 else
+(https://swiftshader.googlesource.com/SwiftShader/+/e3d910c94d3334bf47319e0bc2f8d48f16063e42/src/Vulkan/VkPhysicalDevice.cpp ;
+https://github.com/deoxynet/stealth-chromium/blob/4dcc7a7c89e2cd9237bb4a58366124c7b9ec5655/series/0046-swiftshader-subpixel-snap.patch).
+
+WHAT THIS SAYS OF MARKS 117 (the single pixels along a cut STRAIGHT side; STATED, a scratch probe of 8
+places of a body on a long lane's sides, a small sample): BEFORE the cure of MARKS 117 (edge-fade.ts of
+1db8eb28 laid in for the one run and taken out again) the reader counts 0 stray pixels as made, 3 with
+corners rounded to a 16th, 0 to a 256th on the computer (0 / 0 / 0 on the phone); AFTER it 0 at every
+rounding. So the straight sides' stray pixels are the DRAWER'S ROUNDING of two sides that are one line as
+made; a drawer that rounds finer is likely to show fewer of them (about a 16th as many if it rounds to a
+256th: my sum, STATED). The cure's price stays whatever the drawer. The lead ruled KEEP at 3:58 PM MT on
+his look; this line is for his log, not a new question. A real GPU: UNKNOWN.
+
+SEEN BESIDE (not counted, no order asked): the picture of the WHOLE lines differs from the picture with
+the listing not laid in single pixels off the weapon's look too (pale blue single pixels on the sheets'
+maps): the listing's whole lines do not lie on the ground's own to the pixel either. And the round corners
+of a lane are arcs: a body near one strays as a ring does (13 to 22 over 8 places on a short lane, STATED).
+
+THE SHEETS (assets-src/marks/proof/, made by dev/edge-stray-sheet.py --one, HELD, true size, the place close
+up at 800 percent; ONE state, so no proof that two states differ is owed; the script stops if the count is
+nothing or if the place close up is one picture as built and with the listing not laid: 11 and 19 px):
+- Dusk Knight - marks 119 the single pixels where the lines of a cut ring are laid, before any cure, computer, HELD - 1780x1988.png
+- Dusk Knight - marks 119 the single pixels where the lines of a cut ring are laid, before any cure, upright phone, HELD - 1780x2213.png
+LOOKED AT at 100 percent in cuts: the computer's head, its three rows, its place close up; the phone's head
+(left part), its first row, the left part of its place close up. NOT LOOKED AT: the phone's rows of the
+steps 6 and 11 and the right part of its place close up. The red squares are one red in the file (read).
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): at true size I find no stray pixel by eye in a still, with the
+map beside it; at 800 percent the dark line's rim steps a pixel off the ground's (a visible seam or edge,
+faint). In motion, the moment a first body touches a ring's line about 90 pixels round the whole ring
+change at once on the computer (the reader's 87 to 101; flicker or pop, faint): NOT WATCHED, no film made.
+
+A CURE, NOT BUILT (my pick, for the lead's look first): lay a ring's whole stretch as sectors ON THE RING'S
+OWN CORNERS (each a whole number of the ring's steps, begun on a corner, a quarter turn at most, so that
+the scene makes the ring's own outline of it), and every straight run (the rest of a step beside a cut,
+and the fades) ON THE RING'S OWN SIDE of that step, drawn in by the lap across as MARKS 117 draws a
+straight piece. To watch: the parts' ceilings (edge-fade-cost.test.ts, edge-fade-worst.test.ts), the count
+of made shapes, and the step of the ring being the scene's number (SWEEP.sliceRad names the same in my
+folder; a test must hold the two as one).
+
+MEASURED on this tree (6c65b13244e428c2976c5c4dfc56db164b21d8dd, each alone and niced, nothing beside it):
+- LIST (the files of my folder and the lent ones, with tests/engine-math.test.ts and tests/no-clock.test.ts):
+  194 files, 3,388 passed / 24 failed / 0 skipped (173 s). The 24 reds are law 3, all in
+  tests/world/marks/edge-fade-ring-pixels.test.ts (every clause but the guard), RED BY PLAN.
+- tsc --noEmit: exit 0. npm run build: exit 0 (dist 996 files).
+- NOT RUN: the whole npm test (the lead's rule of Dec 6, 3:36 AM MT); a ride; a film; a real GPU.
+Free space 11 GB. Takes 0 made, 0 kept.
+
+
+## MARKS 117: THE SINGLE PIXELS ALONG A CUT SIDE CURED BY THE LAP ACROSS; THE SLIVER ON A BEND COUNTED; DEV ALONE (Dec 7, 2026; written 3:32 PM MT, clock read)
+
+The row I named with MARKS 115 ("the slivers of 1 to 3 px on tight bends and the single pixels along a cut
+side, counted in a test of my folder, red first"); the lead's word of 2:13 PM MT: YES, on its own branch over
+1db8eb28; his word of 3:05 PM MT: "MARKS 117 stays dev alone on agent/world-marks-slivers and rides nowhere
+without my word; mail it when it has a sheet at true size of before and after on both windows, with your
+count." Branch agent/world-marks-slivers over MARKS 115 1db8eb28a8287f99031b5fc81ad386cefd597ecd. Main
+d84a114e (T57) is NOT merged here (MARKS 118 e161af19, TAKEN, is the head that holds it; this branch stands
+beside it, not over it). The sections MARKS 116 and MARKS 118 of this report live on their own branches.
+
+THE REVS, each with the trailer (the hand-in is the last, this commit):
+- 15d02b03ab RED: tests/world/marks/edge-fade-pixels.test.ts: law 1 (a whole stretch of a cut straight piece
+  lies inside the line by the lap across) on a lane with square ends, a cone and a lane with round ends, at
+  the computer's and the upright phone's device pixels; the sliver on a bend counted.
+- 27a444383a the first cure. WRONG, and said: each stretch was drawn inside its WHOLE piece, so the dark
+  stretch still lay under the pale one, and the pale one drawn in bared it. STATED (my stills of the walk
+  over the sides, the computer, step 0): 28 pixels pale in the picture with the lines not listed stood dark
+  as built; the strip script's short pieces of the edge went from 201 to 530 over the 48 steps.
+- 05feea05a2 RED again: law 1 asks the BARE part of a line (what no later line covers).
+- ecedf82b8e the second cure (short pieces 201 to 146; stray pixels 539 to 321, the rest at the fades).
+- b2bfae63ed RED: law 2, the fades of a cut straight piece too.
+- 5b88e98404c0e198538ac13ed69111c961f09bef the cure of law 2.
+- this commit: dev/edge-stray-sheet.py, three proofs and this section. No painter or test moves in it.
+
+THE CAUSE (STATED; no test can hold a rasteriser): the edges' listing lays the two lines over the ground's
+own lines. A piece no box reaches is laid as it came, number for number: the same pixels as the ground's line
+under it. Of a piece a box cuts, the stretches left whole were laid as SHORTER boxes as broad as the piece:
+another part on the same sides, whose long sides the rasteriser rounds its own way, so single pixels whose
+middle lies on a side were painted by the listing and not by the ground's line, far up the side and far from
+the body, at places that change with the body's step.
+
+THE LAWS AS BUILT (src/world/marks/edge-fade.ts alone: the helper `inside`; numbers.ts, STRIP.lap, the lap
+the whole stretches already reach along the line; nothing typed anew):
+- (1) a whole stretch of a cut straight piece, and the boxes beyond its ends, lie inside the BARE part of the
+  line as it came by the lap on either side across, and by no more.
+- (2) a fade of a cut straight piece, and every flat step of one, lies inside the bare part by the lap too.
+- only where a device pixel is said (a sink with no pixelL lays as before); arcs, rings and the shapes of a
+  join (`tri`) are untouched.
+PICK (no line of the plan or the kit names a hairline of the listing; kit/FAULTS.md, "flicker or pop" and
+"visible seam or edge"): the lap across. To undo: lay the stretches and fades `over` as broad as before in
+edge-fade.ts (fadedLine, `inside`).
+
+MEASURED ON THIS TREE (5b88e984's painter and tests; each run alone and niced, nothing beside it; free space
+11 GB at 3:31 PM MT):
+- the LIST: 193 files, 3,386 passed, 0 failed, 0 skipped (168 s). It holds tests/world/marks whole, with the
+  new file's 9 tests. tsc exit 0. The build exit 0 (dist 996 files, 153 MB by du).
+- NOT RUN: the whole npm test (the lead's rule of Dec 6, 3:36 AM MT); no ride played or stored; no still on
+  a real GPU (UNKNOWN); the LIST over main d84a114e (this branch does not hold it).
+- A time red met once on the way, on the first cure's tree, in the folder's run: edge-fade-worst.test.ts,
+  "37 bodies ... OVER_SQUARE_MS": faded 5.95 ms against the square one's 2.46, the limit 4.46; run again
+  alone green (11 passed; the time not printed). It did not come back in the LIST above.
+
+THE COUNT (MEASURED by dev/edge-stray-sheet.py on dev stills, a software GPU; a figure of my own probe, so
+STATED until a test holds it; the test holds the laws place by place, not these pictures). The lay: HELD,
+HAND-SET (dev/edge-lay.ts, CLOSING_LAY): a disk with a notch, the knight in the notch, one cut of the
+Greatsword held at one step of its own time, one plain hound walking the way `side`, 48 steps. A STRAY pixel:
+the listing less the boxes paints it and the listing of the whole lines changes nothing there.
+- the script stops unless the two folders are ONE SCENE: the picture with the listing not laid and the
+  picture with the lines uncut are the same in both at all 48 steps, pixel for pixel; and unless the steps
+  shown differ as built (computer 73, 85, 72, 73 px at the steps -8, 0, 10, 24; upright phone 93, 113, 90,
+  95) and the counts differ.
+- computer (106.7 px to one L): 539 stray pixels before (8 to 16 a step; 99 new against the step before; 462
+  off by more than a quarter of the scale), 0 after at every step.
+- upright phone (128.6 px to one L): 590 before (9 to 16 a step; 168 new; 476 strong), 0 after.
+- the strip script's own counts over the same 48 steps, before to after (computer / upright phone): pieces
+  of the edge of 40 px or fewer 201 to 3 / 297 to 3; pixels that jump by more than a tenth of the scale
+  from a step to the next 168 to 38 / 292 to 50; edge pixels changing step to step 916 to 820 / 1,359 to
+  1,195.
+
+THE PRICE (MEASURED by the same script; STATED likewise): pixels in which the picture after differs from the
+picture before and that were no stray pixel: computer 3,240 over the 48 steps (58 to 91 a step), upright
+phone 4,077 (70 to 104). ALL of them lie where a weapon's look lies over the line; in 2,712 / 3,189 of them
+the picture after is the picture with the listing not laid (the weapon's look shows where the line stood);
+301 / 507 moved by more than a quarter of the scale. So over a weapon's look each line is narrower by a
+quarter of a device pixel a side, and between the dark and the pale a quarter of a device pixel shows the
+look.
+
+WHAT A FRESH EYE WOULD FAULT (the three sheets looked at whole: the two at true size in crops of 1,000 px,
+shown to me at 100 percent; the 400 percent sheet shown at about 365):
+- before, at true size: the stray pixels are not seen in the picture without the map; they are single
+  pixels on the lines' sides ("visible seam or edge", slight;
+  in motion "flicker or pop": NOT WATCHED as a film).
+- after: lighter single pixels on the lines' rims and between dark and pale under the weapon's look ("visible
+  seam or edge", slight; the price above). At 400 percent before and after are not told apart by eye.
+- the squares of the maps are all one red in the file (counted); a reduced view shows some of them dark.
+- stays as ruled and is in both halves: the pale line over the hound while the dark stops at his box; the
+  line dim beside a body.
+
+THE SLIVER WHERE TWO STRAIGHT RUNS OF A FADE MEET ON A BEND, COUNTED (MEASURED by edge-fade-pixels.test.ts):
+pixels laid twice a lay at most 36 on the computer and 48 on the upright phone, at one meeting 11 and 15;
+such a pixel stands over the stronger run alone by less than a quarter of the scale; no pixel deep in the
+line is left bare between two runs. The test's own ceilings: 60 a lay, 16 a meeting. The report's old "about
+1 to 3 px" was too small. NO CURE (a box cannot be cut askew; a mitre is the sliver again); the lead's ruling
+of 2:55 PM MT: it stays.
+
+STATED, a probe of the walk ACROSS (stills since thrown away): the steps -3 to -2 and 20 to 21 that the strip
+named move 161 and 155 px whose strength goes 0.045 to 0.001 and 0.005 to 0.042 (nothing an eye meets); the
+step 7 to 8 moves 181 px from 0.000 to 0.132: the box's frame jump, Q1, ruled LEAVE IT.
+
+QUESTION TO THE LEAD, with my pick: where a device pixel is said, the dark and the pale of a cut straight
+piece no longer share a side by a quarter of a device pixel (his word of 5:44 AM MT: "the dark box as broad
+as the dark line alone, the pale box beside it, one shared straight side"). PICK: keep the cure (strays 539
+and 590 to 0), the price being the lighter single pixels under a weapon's look.
+
+PROOFS (assets-src/marks/proof/, made by dev/edge-stray-sheet.py, HELD said on each):
+- Dusk Knight - marks 117 the single pixels along a cut side, before and after, computer, HELD - 1436x1484.png
+- Dusk Knight - marks 117 the single pixels along a cut side, before and after, upright phone, HELD - 1552x1556.png
+- Dusk Knight - marks 117 the single pixels along a cut side, before and after, computer, step 0 at 400 percent, HELD - 5564x1266.png
+
+NOT DONE: arcs', rings' and the join's shapes against the ground's line (not drawn in; what the scene's made
+shape rounds off a ring is UNKNOWN here); a ladder for bars; the same count on a lane, a cone, with elites,
+on a pale floor; a film; a real GPU; and the older rows below. Takes: 0 made, 0 kept.
+
+## MARKS 118: MARKS 115 WITH THE LANDED MAIN OF T57 MERGED UNDER IT, ONE SHA, MEASURED ANEW (Dec 7, 2026; written 3:01 PM MT, clock read)
+
+The lead's order of Dec 7, 2:55 PM MT: "MARKS 115 1db8eb28... is taken for the round of the tougher foes ...
+NEXT FOR YOU: ONE new sha, main d84a114ef638213131950148c2f37b699f84ab89 merged under 1db8eb28 (one merge, no
+rebase), your LIST, tsc and the build on it, each alone and niced; the mail names what moves against main
+(MANIFEST, stored rides, the judged stills by your reading)." His rulings of that mail, kept here: my four
+picks of MARKS 115 (NEAR_LAW a part in 32, OVER_SQUARE_MS 2, the test's own hairs, the film's ways) YES as
+working picks; Q1 LEAVE IT (no steady box is asked of the scene builder, no second law is built; it comes
+back only if a film of the game itself shows it to an eye); the faults named as the cure's own (the line dim
+beside a body, the flat dim patch of a join partly faded, the sliver laid twice on a tight bend) stay as
+they are; MARKS 116 stays dev alone on its branch and rides no round.
+
+WHAT THIS SHA IS. Branch `agent/world-marks-gap-law`: ONE merge commit, its parents 1db8eb28 (MARKS 115) and
+d84a114e (main, T57; fetched by its full sha, 13 GB free read before the fetch). The merge went with no
+conflict. It holds the merge and this section of the report, nothing else.
+- Main brought nothing into `src/world/marks/`, `tests/world/marks/`, `assets-src/marks/proof/` nor this
+  report (git diff of the merged tree against 1db8eb28 over those paths: no line). The lines lent to others
+  stand as main has them (tests/world/marks/rim.test.ts l.120, the scene builder's; I read it).
+- AGAINST MAIN d84a114e the merged tree moves 38 files (2,754 lines in, 414 out), every one in
+  `src/world/marks/`, `tests/world/marks/`, `assets-src/marks/proof/` or this report (git diff --name-only,
+  none outside): MARKS 114 and MARKS 115 together, as their sections below say (edge-ends.ts, edge-fade.ts,
+  numbers.ts, paint.ts, the dev tools, the tests, the proofs).
+
+MEASURED on the merged tree, each alone and niced, nothing beside on my machine:
+- MY LIST (the command in MARKS 115's section): 196 files, 3,394 passed / 0 failed / 0 skipped, 180 s.
+  (On 1db8eb28 it was 192 files, 3,376: main brought four files and 18 tests into tests/sim/contract.)
+- tsc --noEmit: exit 0, no line. npm run build: exit 0 (dist/ 996 files, 150.85 MiB).
+- NOT RUN: the whole npm test (the lead, 3:36 AM MT Dec 6); no ride; no still, no sheet, no film made on
+  this tree; no real GPU (UNKNOWN). Stored rides: NOT PLAYED.
+
+WHAT MOVES AGAINST MAIN.
+- src/data/MANIFEST.json: NOT MOVED (git diff of the merged tree against d84a114e and against 1db8eb28 over
+  that path: no line). package.json and the lock: not moved.
+- Stored rides: none moves (STATED: the files touched are painters, tests, dev tools, proofs alone; the paint
+  moves no step of the game). None played, none stored by me.
+- The judged stills, by my reading (STATED, no ride): as MARKS 115's section says under "THE JUDGED STILLS
+  THAT WOULD MOVE": five WOULD MOVE where a live danger mark's edge line lies under a weapon's look within
+  the fade's length of a box (sample still2, land-1 still2, land-1 still3, game still3, screens-run still1);
+  the crowd stills and the stills under a screen UNKNOWN until played; the menus and the views with no
+  second do not move. The judged rides main recorded anew in T57 are main's (13 files of judged/ and
+  config/showcase.json differ between 1db8eb28 and the merged tree, all by main); I read none of them.
+
+TAKES: 0 made, 0 kept. No picture made for this sha.
+
+MY NEXT ROW (named in the mail): MARKS 117, the single pixels along a cut side, on its own branch
+`agent/world-marks-slivers` over 1db8eb28 (four revs pushed, not handed in: a red, a first cure that the
+drawn check showed WRONG, a red again, a second cure). It rides nowhere without the lead's word.
+
+
+## MARKS 115: THE POP CURED BY THE NEAREST-BOX LAW; THE LAYING'S TIME CURED; ONE FILM, AS BUILT BESIDE THE CURE (Dec 7, 2026; written 1:40 PM MT, clock read)
+
+The lead's order of Dec 7, 11:01 AM MT: "THE POP ... BUILD IT, YOUR PICK. The strength of a place by the nearest
+BOX (the gap from the box to the line, then the way along the line, over the fades length), the going and the
+coming alike, on every mark; code in edge-ends.ts and edge-fade.ts alone; no shape of the contract, no picture
+memory, no number of the plan, the fades length stays; paint alone, no ride and no MANIFEST moves." With its
+five conditions; his additions of 11:53 AM (the two cases worked by hand, shown) and his ruling of 12:26 PM on
+my stop mail ((a) go on; (b) the laying's time cured before the hand-in, red first, a ceiling in milliseconds).
+Branch agent/world-marks-gap-law, ONE sha over MARKS 114 d0ec21b48a50712a0230d567dae69485d26df074 (TAKEN), which
+holds the landed main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (T56). Nothing of main was merged anew.
+
+THE REVS, each with the trailer (the hand-in is the last, this commit):
+- c7f3a1fe1029e92e5406e77de376e80a24ed5207 dev alone: the closing lay's hound walks four ways.
+- a79e1474679f110e22c43b10ac14ae3351732d4d RED: the law's clauses (mailed 11:40 AM): the lead's clause (no step
+  of the walk out moves the strength of a place by more than the greatest step of the walk in), a body beside
+  a rim, a box off a bar straight and askew, a join a box stands near, law 7 anew, and the ceiling of parts for
+  bodies beside an outline (edge-fade-cost.test.ts, MOST_BESIDE: 200 parts with six beside, 320 with twelve).
+- 70c6f9f8796cb4a30291615f45a6033662c901c6 the law, green.
+- 04fea5924d519d0a24e012ec27ac8a345c6ec4c9 RED: the laying's time (edge-fade-worst.test.ts, 11 tests, 9 passed,
+  2 failed: the faded laying 4.31 and 6.85 ms against the square one's 0.96 and 1.28; run again alone 4.30 and
+  6.89 against 0.88 and 1.30).
+- 8df262b3f117eedacc4932d59ae372df2d628088 the time, green.
+- c19ddcb81e7699b12b6f160128a5277ad127840f, 3206be4e430ee6f1682df4a2a844663b0716c97d dev alone (the ways `under`,
+  `square`, `beside`; --closing-shows; dev/edge-film.py), and the ceiling's reason written into the test.
+- this commit: a slip of mine in dev/edge-walk-strip.py righted (c7f3a1fe named a second thing `way`; the strip
+  of the closing lay died on its head line), six proofs and this section.
+
+THE LAW AS BUILT (src/world/marks/edge-ends.ts and edge-fade.ts alone; no shape of the contract, no picture
+memory, no number of the plan; the fade's length is the data's as before):
+- every place of a line wears ITS OWN gap to the nearest box (nothing where a box covers it), then the way
+  along the line, which counts through a join alone; its strength is that way over the fade's length, whole
+  from the length on. The lead's YES of 11:53 AM as a working pick.
+- so a box that leaves a line a step moves no place by more than that step over the length; a box that
+  stands beside a line and not on it dims the line beside it (it did not before); the knight's own box and a
+  health mark do so too.
+- round a bend and askew a fade is still straight fading boxes, FITTED to the law: a run is cut where the law
+  leaves the straight ramp by more than a part in 32 of the strength (NEAR_LAW, edge-ends.ts; the painter's own).
+  A finer fit costs parts: a part in 128 gives 48 and 214 where 1/32 gives 44 and 182 to 200 (STATED, probes).
+- the time (8df262b3): a place is asked of the boxes of its own room alone (rooms a fade's length long); a
+  covered stretch is found by halving; the even places are asked once along the reached stretches.
+
+THE CLAUSES RIGHTED SINCE THE RED REV a79e1474 (the lead holds that sha; all in tests/world/marks/):
+edge-fade.test.ts:
+- places are asked at the middle of stretches, not at their ends; `expect(seen.inside).toBe(0)` removed (a
+  stretch's end may lie a hair inside a box);
+- law 7's box stands by the lines' leftmost place; the join-whole clause got a small box about the longest piece;
+- the walks count a place once where straight runs lie over one another on a bend (`lap()`, SLIVERS 0.02 of
+  the places: 113 of 39,566 steps, my figure of noon, STATED); the beside-a-rim walk begins and ends a length clear of the ring;
+- the lead's clause is asked of every step and of single steps, both with a hair (NEAR / 4): it HOLDS, the
+  worst excess 0.0010 of the strength (my figure of noon, STATED; the clause itself is MEASURED green);
+- MY OWN bound (no step by more than the step over the length) holds with a fit beside it (3 x NEAR / 4):
+  MEASURED 0.198 of the strength in a step where the law says 0.148. That is the price of the straight boxes.
+edge-fade-worst.test.ts:
+- the tables recorded anew (parts of one mark's two lines, the six caps in the test's order): bodies ALONG
+  the band 44, 44, 44, 40, 40, 46 (were 28, 26, 26, 26, 26, 26); a crowd OVER the band 160, 192, 192, 182, 182,
+  200 (were 156, 44, 44, 42, 42, 40); the dearest row 182 with 37 along (was 186 with 38); the crowd ruled on,
+  24 along, 166 (was 152);
+- "one part an end" righted to: no more dim flat boxes than fading boxes (a rise from above nothing is a flat
+  box under a fading box);
+- the time clause: OVER_SQUARE_MS, 1 in the red rev, 2 now. See THE CEILING.
+
+THE CEILING IN MILLISECONDS (the ruling of 12:26 PM asks its name): OVER_SQUARE_MS = 2 (edge-fade-worst.test.ts
+l.129): with 24 and with 37 bodies along the outer outline the faded laying may take at most 2 ms more than
+the square laying of the same crowd, the middle of nine runs each, on the test's machine. Red at 3.4 and 5.6
+over; after the cure 0.4 to 1.6 over from run to run (MEASURED by the test's own message), so 1 would be red
+on some runs and 2 is the least whole number that stands. MY PICK (kit/03 l.114, "this part is code"; no line
+of the plan names a time for a painter's laying).
+
+THE PARTS AND THE PAGE, BEFORE AND AFTER (condition 2). The heaviest JUDGED still of a thick fight needs a
+ride and none was played (the lead's word of Dec 7, 4:25 AM: no ride without his word): NOT REACHED. What I
+could reach is the drawn page of dev/edge-cost.mjs: a hand-set HELD lay of the worst rim (the Quake Stomp's
+tell band), ONE mark, the caps of the phone and the computer, software drawing (SwiftShader). Each run alone
+and niced, 11 minutes each: out/work/marks/cost/gap-before.json (the painter of d0ec21b4, 11:41 to 11:52 AM),
+gap-after.json (the law, 12:13 to 12:24 PM), gap-after2.json (the time cure, 12:38 to 12:49 PM). MEASURED.
+The pictures of the law and of the time cure are one, row for row (the same sha256 of every still).
+
+    indices of the view          computer                       upright phone
+                                 before   after                 before   after
+    nobody                       12,582   12,582                12,474   12,474
+    6 along                      12,606   12,654                12,498   12,546
+    24 along                     12,666   12,726                12,594   12,654
+    150 over                     12,834   13,170                12,510   12,822
+    300 over                     13,734   14,022                13,614   13,914
+
+The lines' own share (less the same page with the lines not laid) rises at most 1.32 times (the phone, 300
+over: 936 to 1,236). Nowhere double: no stop by condition 2 on the page. In the TEST's table of the whole band
+(a crowd of a whole cap over the band, no window) the rise is 40 to 44 parts to 182 to 200 on five caps (the
+phone's cap 156 to 160), and 26 to 28 to 40 to 46 with the cap along the band: said in my stop mail of 12:26 PM
+and ruled (a) the price of the cure.
+
+    the view's own drawing,      computer                       upright phone
+    middle of 30, ms             before  the law  the time cure before  the law  the time cure
+    nobody                       2.98    3.95     3.38          2.90    2.29     2.17
+    6 along                      3.02    4.20     4.36          2.25    2.70     2.23
+    24 along                     3.87    6.46     4.95          2.51    6.10     3.25
+    150 over                     4.16    6.99     5.49          2.81    5.03     3.70
+    300 over                     4.93    7.47     6.98          3.85    6.87     4.93
+    the square laying, same run
+    24 along                                      5.14                           3.43
+    150 over                                      7.63                           5.07
+    300 over                                      10.57                          8.40
+
+THE LONGEST FRAME of the marks' own paint on the page (the worst of 30; the machine is noisy: a row in
+which nothing changed, the square laying with 150 over on the computer, reads 18.71, 78.77 and 26.34 ms worst
+in the three runs): computer 300 over 10.41 before, 23.98 the law,
+49.04 the time cure; 24 along 10.92, 15.59, 11.07; phone 300 over 5.54, 13.25, 17.21. I do not call the 49 a
+fault of the cure nor clear it: one run each, UNKNOWN whether it is the machine. The middle is the figure I
+trust. After the time cure the faded laying stands UNDER the square one on every crowded row and 1.3 to 1.4
+times the laying as built on the crowded rows (was 1.5 to 2.4 with the law alone).
+The laying alone, off a page (STATED, probes): as built 0.7 to 0.9 ms; the law 4 to 7; the time cure about 2.2.
+
+THE FILM (condition 3; NOT committed, mailed): `Dusk Knight - marks 115 the edge lines beside a body as built
+and the cure, HELD - 1920x1080.mp4`, 2,384 pictures at 60 a second, 39.7 s, 12.2 MB, made by dev/edge-film.py
+from the stills of dev/edge-still.mjs on two trees: AS BUILT (edge-ends.ts and edge-fade.ts of d0ec21b4 put
+into the tree for the stills and taken out again; the tree was checked equal after) and THE CURE (8df262b3).
+Four ways of one plain hound, each three times at true speed (one picture a step of the game's clock) and
+once at a quarter, the computer above and the upright phone under, as built left and the cure right, a crop
+about the place with each pixel 2 by 2:
+- `down`: THE WALK IN AND THE WALK OUT, down the notch onto the join and out under it;
+- `beside`: BESIDE A RIM, NOT TOUCHING IT: down the screen beside the upright side, his box 16 px (0.15 L)
+  off the line all the way (FACTS.json, `cover`; STATED);
+- `square`: case 1 worked by hand, the flat side of his box leaving a line square on;
+- `under`: case 2, the nearest place of his box passing from a corner to its top side to the other corner,
+  under the join. The lay is A DISK WITH A NOTCH, not a ring, and his box stands under the join's place,
+  0.12 to 0.21 L off it; his head, drawn above his box, lies over the tip.
+HELD and HAND-SET, said on the film and on every sheet: the window does not move, the cut's look stands at
+one step of its own time; not the game itself.
+MEASURED by the script before it wrote (it writes nothing else): in every way and window no two steps next
+to each other are one picture in either tree; as built and the cure differ in 48 of 48 steps (`down`, `under`),
+35 of 48 (`beside`), 34 of 48 (`square`), by at most 661 to 1,221 px of the crop.
+LOOKED AT: eight pictures of the film taken out at its true size and seen at about 75 percent (two after the
+last change of the side words); the sheets cut in pieces of 1,000 px and seen at about 90 percent: `down`
+whole, `beside` its lower two thirds, `square` its upper two thirds, `under` its middle third. NOT LOOKED AT:
+the film in motion (I have no player; whether an eye catches what is left at true speed is UNKNOWN), the other
+pieces of the sheets, the phone's strip.
+
+WHAT THE DRAWN STILLS SAY OF THE POP NOW (dev/edge-walk-strip.py on 32 steps of `down` drawn on this tree; its
+own figures, no test holds them: STATED):
+- as built (MARKS 114): on the walk out the tip came from a quarter to whole in ONE step, 353 px on the
+  computer and 513 on the phone, and 98 and 150 px three steps before.
+- the cure: the greatest jump of the walk is 42 px on the computer and 67 on the phone, from the step 7 to 8.
+  The place's strength a step, from -16: 0.96 0.88 0.73 0.58 0.44 0.30 0.17 0.05, nothing for thirteen steps,
+  then 0.01 0.03 0.08 0.46 0.62 0.66 0.73 0.85 0.94 0.95 0.99.
+- THE ONE STEP LEFT (0.08 to 0.46) IS THE BOX'S, NOT THE LAW'S: the hound's box follows his drawn frame, and
+  from the step 7 to 8 its upper side moves 11.3 px where his walk moves him 4.3 (FACTS.json, `maker`; the
+  same 11.2 px at -14 to -13, where the upper side is not the near one). The test's body is a rigid box and
+  there the lead's clause holds; in the DRAWN walk out the greatest step (0.38) is more than the walk in's
+  (0.15). I did not build round it: the box is the view's (src/scenes/), not mine. If it is to go, my pick is
+  a box that does not change with the frame (the scene builder's), not a second law here.
+
+THE JUDGED STILLS THAT WOULD MOVE (condition 3). NOT PLAYED: no ride was run, so this is by the law and by
+each view's own rule (config/showcase.json, judged/README.md of c1274b26), STATED. A still moves if and only
+if a live danger mark's edge line lies under a weapon's look (the lines show there alone) and a box of a
+body, the knight or a health mark stands within the fade's length of a place of it: beside it, or across it
+askew (square across, the old strength and the new are one).
+- WOULD MOVE where that holds, and it is likely in each: sample still2 (wide, the level's last boss with its
+  marks on the ground), land-1 still2 (wide, a boss fight with its marks), land-1 still3 (iPad, the lord in a
+  later phase), game still3 (wide, the first boss), screens-run still1 (wide, the HUD in a boss fight).
+- UNKNOWN until played: the crowd stills (sample still1, land-1 still1, rider still1 and still3, arsenal
+  still1, still2, still3, still4), land-1 still4, the stills under a screen over the field (sample still3 and
+  still4, screens-run still2, still3, still4, game still2, still4), the knight thrown (screens-run still11 to
+  still14): each moves only if a danger mark is live under a weapon's look beside a box at its second.
+- DO NOT MOVE: the menus (screens-menus) and every view with no second yet (lands 2 to 8, the Stable, the
+  drake, Defeat inside a ring): nothing is drawn of them.
+What moves in such a still: edge-line pixels within the fade's length of a box, and single pixels along a
+line's side (12 to 21 px a still on the dev page, far from any body: the lines are laid in other pieces; one
+corner looked at with each pixel 4 by 4, no gap seen).
+src/data/MANIFEST.json: NOT MOVED against d0ec21b4 nor c1274b26 (git diff, no line). Stored rides: NOT PLAYED;
+the paint moves no step of the game, so no stored ride moves (STATED: the files touched are painters alone).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md), the cure's own:
+- flicker or pop: the one step named above as the hound's box changes with his frame (slight beside what it was).
+- one thing reads as another: a line beside a body that does not touch it is now dim there (`beside`: the dark
+  outer line thins along the hound all the way down); a player may read a gap in the mark's edge where
+  nothing stands on it. This is the law as ordered; it shows over a weapon's look alone.
+- visible seam or edge: a join partly faded is one flat dim patch (`under`, the cure's tip stands grey while
+  the hound passes under it); and where straight runs of a fade lie over one another on a tight bend a sliver
+  of about 1 to 3 px is laid twice (STATED), which now moves with a body.
+- the faults named and left in MARKS 114 stand (the grey rim under the bright cut; the dark piece behind a
+  hound; the pale line over the hound; single pixels far up a cut side).
+
+MEASURED on this tree (each run alone, niced, nothing beside it; this section and no code came after):
+- tests/world/marks: 83 files, 2,524 passed, 0 failed, 0 skipped, 148 s (1:17 PM, on the tree less the strip script's three lines and the proofs).
+- the LIST (tests/world/marks, the two of every quick list, the scene's and sim's files that read the marks):
+  192 files, 3,376 passed, 0 failed, 0 skipped, 161 s (1:34 PM; MARKS 114: 3,360).
+- tsc: 0 errors. Build: exit 0, dist/ 996 files.
+- the whole npm test: NOT RUN (the lead's rule of Dec 6, 3:36 AM MT). No ride. No real GPU: UNKNOWN.
+- free space 8.6 GB, after my own old stills of MARKS 114 were thrown away (out/ alone, no file of the repo).
+
+PROOFS (assets-src/marks/proof/, six, each under 3 MB, HELD said on each):
+- `Dusk Knight - marks 115 down as built and the cure, HELD - 1408x2493.png`
+- `Dusk Knight - marks 115 beside as built and the cure, HELD - 1408x2982.png`
+- `Dusk Knight - marks 115 square as built and the cure, HELD - 1408x2747.png`
+- `Dusk Knight - marks 115 under as built and the cure, HELD - 1408x2512.png`
+- `Dusk Knight - marks 115 the walk across the join step by step, the cure, HELD - 3440x880.png`
+- `Dusk Knight - marks 115 the walk across the join step by step, the cure, HELD - 4122x966.png`
+
+PICKS (four; the law itself and its own-gap reading are the lead's rulings):
+- NEAR_LAW, a part in 32 of the strength (edge-ends.ts): kit/03 l.114, "this part is code"; no line of the plan.
+- OVER_SQUARE_MS = 2 (above): the same line.
+- the tests' own hairs: SLIVERS 0.02, NEAR / 4, 3 x NEAR / 4 (edge-fade.test.ts): the same line.
+- the film's ways, its crop and that true speed runs three times and a quarter once (dev/edge-film.py): the
+  lead's order of 11:01 AM names what it shows, not how.
+
+TIME (condition 4): the cure began 11:02 AM; red rev mailed 11:40 AM; the law green 12:12 PM; stop mailed
+12:26 PM; the time cure green about 12:38 PM; this hand-in in the third hour.
+TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 6,250 working minutes at this writing.
+
+NOT DONE (new rows; the older rows below stand):
+- the parts and the longest frame on a JUDGED still: no ride.
+- the film watched in motion; a film of the GAME ITSELF.
+- a box that does not change with the hound's frame (not mine).
+- the hound's ways `up`, `across`, `side` on sheets (the lead's YES of 11:01 AM, their own branch, dev alone):
+  my next row.
+- the laying's time on a real GPU and on a phone: UNKNOWN.
+
+
+## MARKS 114: A CLAUSE FOR EACH STANDING MUTANT OF MARKS 111; THE HOUND'S WALK ACROSS THE JOIN STEP BY STEP; THE DARK FLOOR PLACE (Dec 7, 2026; written 10:44 AM MT, clock read)
+
+The lead's order of Dec 7, 9:35 AM MT: "Before 113 rides I want two things from you: the dark floor place on a
+sheet, and the walk of the hound across the join as a film or as stills step by step (the pop is UNKNOWN in
+motion). ... YOUR NEXT (a clause for each standing mutant of MARKS 111, each red against its mutant): YES."
+Branch agent/world-marks-edge-clauses, over MARKS 113 7df48c508b94154fb80287b24a6d27f289779b26, which holds the
+landed main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (T56) under MARKS 111, 112 and 113. Nothing of main was
+merged anew. NO LINE OF THE PAINTER MOVED: this rev is tests, dev tools, proofs and this section.
+
+THE REVS, each with the trailer:
+- cf91cd5226845b16ca4d3365c4bc38561bbbbfd0 five clauses in tests/world/marks/edge-fade.test.ts. The painter
+  already did what they ask, so they were green at once; each is red against its mutant (the table below).
+- 2240252692c0dfcd3ffbe9af3d2f5a0e8f02e7f9 the lap clause on a closed ring back to one box. MY SLIP, OWNED:
+  cf91cd52 held a sweep over two boxes written to catch the mutant F8a; it caught nothing and was removed.
+- f609b2cdb97ab069c96c8f7012667165d6c21da2 the dev lay walks a hound INTO the join: dev/edge-lay.ts (layClosing
+  takes a walk under nothing; the mark is then as long live as at the step 0), dev/pack-state.ts (the clock
+  goes back with such a walk where the word is `closing`), dev/edge-still.mjs (--closing-from F; a still of a
+  step under nothing is named closing-mNN).
+- 3c2ce688b188cab433ce2626ea4516534a687e28 dev/edge-walk-strip.py (--lay closing, --to N, WHAT JUMPS and THE
+  PLACE OF THE GREATEST JUMP) and ten proofs.
+- this commit: this section, and the four dark floor sheets written once more with an exact head. MY SLIP,
+  OWNED: their first head (in 3c2ce688) said "the mark's and the cut's time held"; the mark's own time runs with
+  the clock from the step 0 on. The head now says what is held: the window and the cut's time. The pictures in
+  them are the same to the count (MARKS 111's three stills were drawn once more for it).
+
+THE FIVE CLAUSES (edge-fade.test.ts; the test's own numbers STEP_BOX, STEPS_SEEN, FAR_POINT_L, STRAIGHT_MOST,
+none a number of the game):
+1. "a fade that runs into the mark's own cut: flat parts in the fade's steps, each at the strength of its
+   middle, and no fading box there (law 9)" (a holed disk, a small box on the rim).
+2. "a closed ring cut at one place far from its seam: what is left is ONE stretch, one `sector` a colour".
+3. "a lane, the sink saying a device pixel's length: each whole stretch reaches under the fade beside it by the
+   lap, and nothing else moves" (the widths with and without the pixel's length are asked equal).
+4. "a closed ring, the same: every straight part of its whole stretch is longer by the lap at each end, about
+   the same middle".
+5. "a small ring in a far view, where the lines are broad against it: no straight part stands for more than a
+   sixteenth of a turn" (the far view is the test's own, 1/10 L a point: no view of the game).
+
+THE MUTATION TABLE (a tool of mine outside the tree; MEASURED on the tree of 3c2ce688, each mutant alone and
+niced against tests/world/marks/edge-fade.test.ts alone, 70 tests; the tree read back clean after):
+- F6 "the stretch across a closed ring's seam left two": CAUGHT, 1 failed / 69 passed, by clause 2.
+- F7 "a whole bar stretch not laid out over the fade": CAUGHT, 1 / 69, by clause 3.
+- F7a "a whole bar stretch laid out at its first end alone": CAUGHT, 1 / 69, by clause 3.
+- F8 "a whole straight box on a bend not laid out over its neighbour": CAUGHT, 1 / 69, by clause 4.
+- F8b "no lap of a straight box under the sector": CAUGHT, 1 / 69, by clause 4.
+- F10 "beside the mark's own cut one flat step": CAUGHT, 1 / 69, by clause 1.
+- F10a "each step at the strength of its first end": CAUGHT, 1 / 69, by clause 1.
+- F11 "a fade laid whole through a cutting sink (law 9)": CAUGHT, 1 / 69, by clause 1.
+- F12 "the widest straight run four times as wide": CAUGHT, 1 / 69, by clause 5.
+- F12a "the widest straight run a half wider": CAUGHT, 1 / 69, by clause 5.
+- F8a, F8c, F14: STAND, 70 passed.
+The seven that stood in MARKS 111's run were F6, F7, F8, F10, F11, F12, F14; the lettered ones are mutants I
+added beside them to try the new clauses.
+STAND, each named equal or poor, STATED (read in code, held by no test):
+- F14 (`/ 4` to `/ 4096`, the nearness at which two sides are one): no law of the painter is reached through
+  its door by it; I found no shape on which the parts differ.
+- F8a (no lap between two straight boxes of one chain): the joint is still lapped from one side; equal to an
+  eye, and the clause asks each box's own length, which the other side's lap keeps.
+- F8c (`out0 = a > 0 || closed` to `a > 0`): differs only where a cut ends exactly on a closed ring's seam.
+- of MARKS 113: J11, J18, equal today, as that section says.
+STATED on clause 5: with the pale line at its floor the cap of a sixteenth of a turn binds only on a ring of
+outer radius under about 0.39 L, and the outline alone stands 0.47 L out, so it binds in no view of the game
+where the lines are at their floor. With broader lines (attacks highlighted, far views): UNKNOWN.
+
+TWO WORDING ERRORS OF MINE IN THE SECTION OF MARKS 113 BELOW, OWNED (the section is left as it was written):
+- it lists the seven as "a whole sector on a ring; the lap of a whole stretch, twice; flat steps beside a hole;
+  no `fade` through a cutting sink; two tolerances". The first is wrong: F6 is "the stretch across a closed
+  ring's seam left two".
+- "STATED: that run was on the two edge files' tests alone" is wrong: that run was on the seven edge files
+  (7 files passed, 206 tests).
+
+THE STILLS (dev/edge-still.mjs --windows wide,phoneUpright --closing 16 [--closing-from -16] --steps 4, alone and
+niced; software card, the GPU is UNKNOWN): 32 steps of the game's clock, the hound from above the place to
+under it (his box about 4.3 px a step on the computer, STATED), three stills a step (as built, the listing not
+laid, nobody's box), the dark and the pale place of LA1.1, the computer 1920x1080 and the upright phone
+1179x2556: 384 stills. For the dark floor sheets the same lay was drawn once more with MARKS 111's painter
+(edge-fade.ts, edge-ends.ts, paint.ts of bf6d1606 checked out over the tree, the stills made, the three files
+restored, the tree read back clean). The stills are thrown away; the sheets stay.
+
+THE SHEETS (assets-src/marks/proof/, the same ten mailed; every one HAND-SET and HELD, said in its head):
+Six strips by dev/edge-walk-strip.py, which PROVED before it wrote that no two neighbouring steps are one
+picture and that every step has an edge (MEASURED by the script); each floor two rows, the picture as built
+and under it the edge read from the drawn stills (black stood, red came, blue went):
+- Dusk Knight - closing wedge walk in computer HELD - 2510x1538.png (steps -16 to -1, true size)
+- Dusk Knight - closing wedge walk out computer HELD - 2510x1538.png (steps 0 to 15, true size)
+- Dusk Knight - closing wedge walk in upright phone HELD - 3006x1750.png
+- Dusk Knight - closing wedge walk out upright phone HELD - 3006x1750.png
+- Dusk Knight - closing wedge walk in at 200 percent computer HELD - 2158x2690.png (steps -9 to -3)
+- Dusk Knight - closing wedge walk out at 200 percent computer HELD - 2158x2690.png (steps 7 to 13)
+Four sheets of the dark floor place by dev/edge-pair-sheet.py, which PROVED before it wrote that the two stills
+differ (MEASURED by the script, on the sheet); three stills side by side: this rev, MARKS 111, nobody's box:
+- Dusk Knight - closing wedge dark floor hound on the join computer HELD - 1744x795.png: 443 px differ between
+  this rev and 111 (119 by more than a tenth of the scale).
+- Dusk Knight - closing wedge dark floor join partly faded computer HELD - 1744x795.png: 639 (131).
+- Dusk Knight - closing wedge dark floor hound gone by computer HELD - 1744x795.png: 267 (76); the still with
+  nobody's box IS this rev's, pixel for pixel.
+- Dusk Knight - closing wedge dark floor join partly faded upright phone HELD - 1684x790.png: 926 (186).
+These four counts are the counts of the pale place's sheets of MARKS 113 to the pixel: the listing lays the
+same lines on either floor. STATED (a probe of mine, no test): in the sheets' box the dark place differs from
+the pale one in 11,800 to 12,711 of 14,700 px on the computer, 2,300 to 2,575 of them by more than a tenth of
+the scale; its mean light is 146 to 148 of 255 against 152 to 155. The dark place is the darkest FLOOR of
+LA1.1 (light 111 against 141, tools/mark-floor), but the join lies under the mark's fill and the cut's look,
+so the box is only a little darker. A darker ground under the join than this (land 2): NOT MADE.
+
+WHAT THE STRIPS SAY OF THE POP. Figures of the strip's script, read from the drawn stills; no test holds them,
+so by the rule of Dec 5, 2:20 AM MT they are STATED. A step is one step of the game's clock.
+- THE WALK IN (the hound comes down the notch onto the join): NO POP. The tip of the V (the join and the ends
+  of its two sides, 353 px on the computer, 513 on the phone) dims step by step as his box comes near:
+  1.00 1.00 1.00 0.97 0.90 0.79 0.61 0.42 0.25 0.12 0.03, then nothing from the step -5 on. When his box
+  reaches the join and takes it, it stands at 0.03. No more than 5 px jump in any step of the walk in.
+- THE WALK OUT (his box leaves the tip downward): THE POP IS THERE, twice.
+  From the step 7 to 8 a piece comes at once at a sixth of its strength (98 px jump on the computer, 150 on
+  the phone); the tip stands at 0.17, 0.25, 0.25 for three steps (the join's one flat strength); from the step
+  10 to 11 the whole tip goes from a quarter to full in ONE step: 353 px on the computer, 513 on the phone.
+  His box's upper side stands at the pixel row 554 at the step 10 and 558 at the step 11; the lowest pixel
+  that jumps is in the row 552.
+  WHY (STATED, read in code, not probed further): a fade is laid from where a box cuts a line. When his box
+  touches neither line any more there is no cut and so no fade: the last touch ends in one step. I take it to
+  be the pop the lead ruled LEFT on Dec 7, 4:48 AM MT, at the place where it shows most (two sides and the kite
+  at once); whether it is the same in every part: UNKNOWN.
+- The two floors give the same counts but for 1 px in a few steps. The edge uncut does not change from the
+  step -4 to 15 (0 px a step): the mark's own lines do not move with its time over the walk out.
+- At the data's walking speed the hound crosses the fade's whole length in about seven steps of the clock.
+  Whether an eye catches one step's jump at that speed: UNKNOWN. NO FILM was made; nobody watched it move.
+
+LOOKED AT by me: the six strips whole (made small by my viewer), the dark rows of the two computer strips and
+of the phone's walk out in crops at 100 percent, both 200-percent strips' dark rows at 100 percent of the sheet,
+the four dark floor sheets whole at 100 percent. NOT LOOKED AT: the pale rows closely (the counts say they are
+the dark rows' twins), the phone's walk in closely, any still on a phone, anything in motion.
+WHAT A FRESH EYE WOULD FAULT, by kit/FAULTS.md:
+- flicker or pop: the tip of the V turns from grey-brown to black in one step as the hound steps off it (the
+  walk out, step 10 to 11); plain at 200 percent, slight at true size; in motion UNKNOWN.
+- visible seam or edge: for the three steps before, the tip is one flat dim patch against the two ramped
+  sides (named in MARKS 113; by design, the join has no length).
+- one thing reads as another: the thin pale line runs across the hound while the dark edge stops at his box
+  (the lead's ruling of Dec 7, 4:25 AM MT, (c): LEAVE IT).
+- flicker or pop, slight: single pixels far up the two sides come and go with his step (the dots of the edge
+  rows; 0 to 6 px a step are edge for one step alone). Named in MARKS 113; not counted in a test.
+NOT A FAULT, said so that it is not read as one: in the edge rows a short piece of the right side stands at
+the upper right through the whole walk and the left side is bare there. The edge rows show the listing only
+where it lies over the weapon's look, and the cut's look lies so; in the picture both sides run whole.
+
+MEASURED on the tree of 3c2ce688 (alone on the machine, niced, nothing beside; this section and the four sheets' heads are all that came after):
+- the marks' list (tests/world/marks and the twelve named paths beside it): 192 files, 3,360 passed / 0 failed /
+  0 skipped, 167 s. MARKS 113's tree: 3,355; the five more are the clauses.
+- tsc: 0 errors. Build: exit 0, dist/ 996 files.
+- the whole npm test: NOT RUN (the lead's rule of Dec 6, 3:36 AM MT).
+- src/data/MANIFEST.json: NOT MOVED against c1274b26 (git diff, no line). Stored rides: NOT PLAYED.
+- free space 12 GB, after my own old stills of landed rounds were thrown away (out/ alone, no file of the repo).
+
+A SCARE, OWNED: a probe of mine (/tmp, outside the tree) loaded every still whole and took 7.6 of the 7.9 GB;
+I killed it. Nothing ran beside it and nothing was lost. It now reads a crop about the join.
+
+PICKS (three):
+- the far view of clause 5 is the test's own (1/10 L a point): the cap binds in no view of the game at the
+  lines' floor (kit/03 l.114, "this part is code"; no line of the plan names a view for it).
+- a jump is a change of more than a tenth of the scale in a channel from a step to the next, and the place
+  measured is the place of the greatest jump (dev/edge-walk-strip.py, MUCH; the strip's own, no number of the
+  game; the same tenth as dev/edge-pair-sheet.py).
+- a walk under nothing lays the mark as long live as at the step 0 (dev/edge-lay.ts, layClosing), so that the
+  walk in shows the mark the walk out starts with.
+
+TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 6,074 working minutes at this writing.
+
+NOT DONE (new rows; the older rows below stand):
+- a FILM of the walk across the join (stills step by step alone); the pop in motion stays UNKNOWN.
+- the hound coming at the tip from under it, or across one side: the walk here is straight down the notch.
+- a cure of the pop: none is ordered and none is built. If one is wanted, my pick is a fade that also runs from
+  a box standing within the fade's length of the line without touching it; it would move the live painter.
+- clauses for F14, F8a, F8c, J11, J18 (named equal or poor above, STATED).
+- the Toll Returns' own mark in the game itself with the join; elites; the closing ring with an open hole on a
+  sheet; a darker ground under the join; the single pixels along a cut side counted in a test.
+
+
+
+## MARKS 113: THE FADE ON A CLOSING WEDGE AS ONE PART (Dec 7, 2026; written 9:26 AM MT, clock read)
+
+The lead's order of Dec 7, 8:09 AM MT: "YES, the fade on a closing wedge as ONE part, red first." Branch
+agent/world-marks-edge-held, over MARKS 112 fdc9cd60bbfe0545d4630e851a47631c8d045f49, which holds the landed main
+c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (T56) merged under MARKS 111. Nothing of main was merged anew.
+
+WHAT IT IS. A closing wedge (a ring whose gap closes behind its middle, a disk with a notch) lays, where its two
+grown sides meet, a kite of two triangles a line (shapes.ts, stroke l.451-457, kite l.335): no piece of a line.
+Until now such a mark kept the three flat steps of before (box-fade.ts) whenever a box stood near. Now:
+- the kite is a JOIN: one place of the line with no length, on which two straight sides end (edge-ends.ts,
+  `Joint`, `linesOf`, `edgeEnds(..., joints)`). The way along the line runs through it.
+- a box that meets a triangle of the kite (asked exactly: no line parts the two, edge-fade.ts `triMeets`) takes
+  the join: nothing of it is laid, and both sides fade from it, one fading box a colour a side.
+- else the join wears ONE strength, the line's at that place: whole, every stroke's kite as it came; faded, of
+  every stroke its kite bare of the later strokes at that one strength (law 8: no dark under a faded pale
+  line), with what the pale line reaches beyond the band's side into the join.
+- paint.ts, edgesLess: the dark edge is handed bare too where the band holds a shape that is no piece.
+- a line that holds any other shape that is no piece still keeps the steps of before (edge-fade.ts returns
+  false); which strokes lay one is NOT WALKED.
+WHY IT MATTERS (STATED, read in code, not ridden): src/sim/boss/lords/baron.ts, tollReturns (card B5) lays
+`gapped(ring, 0, reach, dir, notch)`, a disk with a notch. His own mark is printed with a front that moves and
+was NOT ridden here.
+
+THE REVS, each with the trailer:
+- 80b97d5a83159651c292d4cd792b8cc7a22e9b71 RED: tests/world/marks/edge-walk.ts (the oracle walks a join),
+  edge-ends.test.ts (law 5 with joints), edge-fade.test.ts (law 10: five clauses a shape, two shapes),
+  edge-fade-cost.test.ts (the closing shapes under the fading box's ceilings, no steps' ceilings).
+  MEASURED red before the painter: 7 files, 3 failed / 4 passed; 207 passed / 24 failed / 0 skipped.
+- f8e9e578ef8eb6ff6b0cd017b45003be9830591e RED corrected. MY SLIP, OWNED: one clause of the red rev asked a
+  fading box of BOTH colours on one place of a side, against law 8. Found when the green painter failed it
+  alone. It now asks two places across the side, one fading box each, both colours between them.
+- ebeff4d073acedc7653e8ec2abdf79313e5e7b1b GREEN 1 (edge-ends.ts) and
+  2072d289e92f829696a4c54aeac789539e0149e4 GREEN 2 (edge-fade.ts, paint.ts).
+- 13ea063063734458645f2f36774c67374b08b003 two more clauses (see the mutation run).
+- afc595f12c94276d1ffcc16ccc226e30729334a8 the dev lay, the tool's word, the words of EDGE_FADE in numbers.ts
+  (a closing wedge no longer keeps the steps), five sheets.
+
+MEASURED on the tree of afc595f12c (alone on the machine, niced, nothing beside; this section and the sheets'
+names are all that came after):
+- the marks' list (tests/world/marks and the twelve named paths beside it): 192 files, 3,355 passed / 0 failed /
+  0 skipped, 182 s. MARKS 111's tree, as its section says: 3,326.
+- tsc: 0 errors. Build: exit 0, dist/ 996 files.
+- the whole npm test: NOT RUN (the lead's rule of Dec 6, 3:36 AM MT).
+- src/data/MANIFEST.json: NOT MOVED against c1274b26 (git diff, no line). Stored rides: NOT PLAYED.
+- free space 7.3 GB after the stills were thrown away.
+
+THE MUTATION RUN (a tool of mine outside the tree; each mutant against edge-fade.test.ts and edge-ends.test.ts):
+14 mutants of the new lines. CAUGHT at once: 10. STOOD: 4.
+- "the reach beyond at a first end not laid on a whole join" and "a box in the bounds of a triangle takes it"
+  stood: a clause each written (13ea063063), run again, both CAUGHT (2 failed each).
+- "the reach beyond at a last end" stands: both sides of a closing wedge are laid outward from the join
+  (shapes.ts l.435-443), so no last end lies on a join today. STATED from reading; no test holds it.
+- "a faded join's reach beyond laid at the whole breadth" stands: the pale line alone reaches beyond and it is
+  the last stroke, so its faded breadth is its whole. STATED from reading; no test holds it.
+The seven lines of MARKS 111 that a mutation run of its code left standing this morning (as my notes name
+them: a whole sector on a ring; the lap of a whole stretch, twice; flat steps beside a hole; no `fade` through
+a cutting sink; two tolerances) are STILL held by no test: NOT DONE. STATED: that run was on the two edge
+files' tests alone.
+
+THE DEV LAY (HAND-SET, every part): dev/edge-lay.ts, CLOSING_LAY and layClosing; dev/pack-state.ts, the ask word
+`closing`; dev/edge-still.mjs --closing N [--steps S]. A disk with a notch whose reach and notch are read by
+name from the card "B5. The Toll Returns, The Drowned Baron" (enemyCardNumber), laid live and plain, no lord;
+the notch looks up the screen, the knight in it; one cut of the Greatsword over the place, its time HELD; one
+plain hound walks down across the place where the sides meet. MY SLIP ON THE WAY, OWNED: the first lay held no
+weapon's look, so its stills showed no edge line of the listing at all (they show over a weapon's look alone);
+the stills of that lay were made for nothing and thrown away.
+
+THE SHEETS (assets-src/marks/proof/, the same files mailed; made by dev/edge-pair-sheet.py, which PROVES its
+two stills differ before it writes; each HELD and HAND-SET, said in its head; software card, GPU UNKNOWN; the
+pale floor place alone, the dark one NOT made; three stills side by side: this rev, MARKS 111, nobody's box):
+- Dusk Knight - closing wedge hound on the join computer HELD - 1744x829.png: 443 pixels of the place differ
+  between this rev and 111 (119 by more than a tenth of the scale).
+- Dusk Knight - closing wedge join partly faded computer HELD - 1744x863.png: 639 (131).
+- Dusk Knight - closing wedge hound gone by computer HELD - 1744x863.png: 267 (76); the still with nobody's box
+  IS this rev's, pixel for pixel, in the place.
+- Dusk Knight - closing wedge hound on the join upright phone HELD - 1594x862.png: 612 (167).
+- Dusk Knight - closing wedge join partly faded upright phone HELD - 1594x862.png: 926 (186).
+All figures MEASURED by the script on the sheet.
+LOOKED AT by me: all five whole at 100 percent of the sheet (the stills in them stand 4 by 4 on the computer,
+3 by 3 on the phone). NOT LOOKED AT: any still at the phone's true size on a phone; steps other than 2, 9, 13
+beside 111 (steps 0 to 15 of this rev were looked at small, one strip, the computer alone).
+WHAT A FRESH EYE WOULD FAULT, by kit/FAULTS.md:
+- visible seam or edge: with the join partly faded its kite is one flat dim patch at the tip while the two sides
+  run on in a smooth ramp; the patch's own outline can be made out at 4 by 4. By design (the join has no
+  length). Whether an eye catches it at true size: UNKNOWN.
+- flicker or pop: a body that reaches the kite takes the whole join at once, from its strength to nothing in
+  one step. Stills only, NO film: UNKNOWN whether an eye catches it.
+- one thing reads as another: on the hound the thin pale line runs across his body while the dark edge stops
+  at his box (the scene's own pale line above bodies; the lead's ruling of Dec 7, 4:25 AM MT, (c): LEAVE IT).
+- flicker or pop, STATED (a probe of mine on stills since thrown away, held by no test): while the hound's box
+  cuts a side, 4 to 6 single pixels far up the two sides (60 to 210 px above his box) differ from the whole
+  lines, each by 101 to 219 of 255 in a channel, at places that change with his step (none at step 3): a whole stretch laid as a shorter box falls on other
+  pixels at its long edges. MARKS 111 lays stretches the same way. NOT LOOKED AT in motion.
+THE STEPS OF MARKS 111 ON THE SAME LAY (what the sheets set beside): with the hound gone by, his box 25 px under
+the place, the tip still stands dimmed (the steps are measured straight out from the box); this rev lays it
+whole, for his box covers no place of the line.
+
+PICKS (three):
+- the join is ONE place with no length and wears one strength (edge-fade.ts, head, "A JOIN"; no line of the
+  plan names it; kit/03 l.114 "this part is code").
+- a box that meets the kite takes the whole of it, asked exactly against the triangles (edge-fade.ts
+  `triMeets`); the oracle of the tests samples it (tests/world/marks/edge-walk.ts).
+- the lay stands in for the lord's mark with a plain live sector and the Greatsword's first cut (dev/edge-lay.ts,
+  CLOSING_LAY).
+
+TAKES: 0 made, 0 kept. Start 2:32 AM MT Dec 3; 5,996 working minutes at this writing.
+
+NOT DONE (new rows; the older rows below stand):
+- the Toll Returns' own mark in the game itself with the join; no ride without the lead's word.
+- a film or a strip of the walk across the join; the dark floor place; elites; a closing wedge with an open
+  hole (the ring whose gap closes) on a sheet: the tests hold it, no still shows it.
+- the single pixels along a cut side: counted in a test, looked at in motion.
+- clauses for the two mutants that stand and for MARKS 111's seven.
+- the fault as it stands of fill-join.test.ts l.338 (a closing wedge with an open hole lays its inner sector
+  ending on the side of its closed part): not mine now, untouched.
+
+
+## MARKS 112: A SHEET ONLY: THE RIM UNDER THE GREATSWORD'S BRIGHT CUT BESIDE HOUNDS WHO HAVE WALKED OFF IT (Dec 7, 2026; written 7:56 AM MT, clock read)
+
+My own next row (the lead's rule of Dec 6, 8:56 AM MT), named in the mail of MARKS 111 as fault (1) of my fresh
+eye. NO CODE: two proofs and this section over MARKS 111 bf6d16067ececf053d866085c5b70800bb60212c, on the branch
+agent/world-marks-grey-rim. It rides in no round (the rule of Dec 6, 7:49 AM MT).
+
+WHAT WAS RUN: dev/edge-pair-sheet.py, twice, on the stills of MARKS 111's walk (out/work/marks/walk-cure/, made
+on the merged tree by dev/edge-still.mjs --walk 12 --steps 4; not made anew), step 10, the dark floor.
+NOT RUN: the marks' list, tsc, the build, the whole npm test (no code moved; the figures of MARKS 111 stand for
+its tree).
+
+THE SHEETS, each HAND-SET, HELD (said in its head), software card, GPU UNKNOWN; three stills side by side, above
+at true size and below each pixel 3 by 3:
+- assets-src/marks/proof/Dusk Knight - the rim under the bright cut beside hounds who walked off it as built and with no box computer HELD - 3034x1116.png
+- assets-src/marks/proof/Dusk Knight - the rim under the bright cut beside hounds who walked off it as built and with no box upright phone HELD - 3574x1042.png
+MEASURED by the script before it wrote: as built against the lines with nobody's box, 2,059 pixels of the place
+differ on the computer (1,021 by more than a tenth of the scale), 2,913 on the upright phone (1,468); the third
+still, no edge lines laid, is NOT the first: 292 and 422 pixels differ.
+
+LOOKED AT by me: both sheets whole, each in two halves at 100 percent of the sheet.
+WHAT A FRESH EYE WOULD FAULT, by kit/FAULTS.md:
+- does not match the approved picture: as built, the dark and the pale line are washed pale grey under the
+  bright cut for about two hounds' lengths, from the left hound's head to past the middle hound's tail, and no
+  hound's body stands on the line there. With nobody's box the line holds dark all the way. The three hounds'
+  boxes of the view lie corner to corner along the rim; the rim crosses each box at a corner where the hound's
+  picture is not. The fade adds a length at either end, no more. It is the ruled leaving-out (Dec 7, 3:12 AM MT)
+  on boxes; a box is coarse for a line that passes a body aslant.
+- one thing reads as another: with nobody's box the dark line runs over the middle hound's tail and the right
+  hound's hind paw; that is what the leaving-out is for.
+- visible seam or edge: none found at the ends as built; the line comes back soft beside the left hound.
+NOT SHOWN: the pale floor; other steps; a lane, a cone; elites; the game itself; a real GPU.
+
+PICK (the plan names no shape of the leaving-out; to undo: nothing is built): LEAVE IT, named, as the pop was
+left, until a film of the game says an eye catches it. A finer leaving-out than a box would be the scene's
+shape (coverBox), not mine; I ask for none.
+
+Takes 0 made, 0 kept.
+
 ## MARKS 111: THE CURE: EACH CUT END OF A MARK'S EDGE LINES IS ONE FADING BOX ALONG THE LINE; LAW 8 GREEN; THE ROW AND THE TWO HELD STRIPS ANEW (Dec 7, 2026; written 7:50 AM MT, amended 7:53 AM MT, each a clock read)
 
 The lead's mails: 5:20 AM MT ("RULED: THE CURE IS THE FADING BOX, your pick, red first, as soon as the scene has

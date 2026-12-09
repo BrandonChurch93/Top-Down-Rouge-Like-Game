@@ -476,6 +476,26 @@ export function densestSpot(f: Fire, radius: number, skipSpots: readonly Vec[] =
 }
 
 /**
+ * The spots of the densest search's grid that lie nearer than `gap` to a spot already taken: the search
+ * leaves them out when they are handed to it (densestSpot, `skipSpots`). The grid is the search's own:
+ * aim_densest_grid_L round the knight within aim_reach_densest_L. Read by the Plague Mire's pools
+ * (w_mire_place_rule) and by the Fireball's Quiver balls (w_fireball_quiver_rule).
+ */
+export function spotsNear(f: Fire, taken: readonly Vec[], gap: number): Vec[] {
+  const grid = num('aim_densest_grid_L');
+  const n = Math.floor(num('aim_reach_densest_L') / grid);
+  const at = f.state.rider.pos;
+  const out: Vec[] = [];
+  for (let iy = -n; iy <= n; iy++) {
+    for (let ix = -n; ix <= n; ix++) {
+      const spot = { x: at.x + ix * grid, y: at.y + iy * grid };
+      if (taken.some((t) => dist(t, spot) < gap)) out.push(spot);
+    }
+  }
+  return out;
+}
+
+/**
  * THE WAY FORWARD (GAME-PLAN-systems.md l.92: "Facing is the last direction ridden; he keeps it while standing
  * still. Forward weapons use it. Each run starts facing right"; l.93, the option; kit/addenda/036, rules 2 and
  * 5): the direction the knight's forward weapons take, of length 1. It is THE CONTRACT'S ONE FUNCTION,
@@ -1510,6 +1530,66 @@ function bare(s: StatusBag): boolean {
 }
 
 /**
+ * THE FIVE STATUSES OF THE ROW UNDER A BOSS'S BAR (row O2008; the lead's order of Dec 8, 2026, 3:31 AM MT;
+ * game-plan/GAME-PLAN-systems.md l.182, "Icons sit in a short row above the foe and under a boss's bar";
+ * l.556): Bleed, Burn, Chill, Rot and Shock, the statuses that stand on a body for a time, in the order of
+ * the contract's SHOWN_STATUSES.
+ * PICK (the order names five; GAME-PLAN-systems.md l.170 to l.178 has six statuses and the Freeze): `frozen`,
+ * `smite`, `slow` and `root` are no word of this read; a binder that wants one reads Enemy.shown, which has
+ * them. To undo: a name more in `IN_ROW`.
+ */
+export type RowStatus = Extract<ShownStatus, 'bleed' | 'burn' | 'chill' | 'rot' | 'shock'>;
+const IN_ROW: Record<RowStatus, true> = { bleed: true, burn: true, chill: true, rot: true, shock: true };
+export const ROW_STATUSES: readonly RowStatus[] = SHOWN_STATUSES.filter((name): name is RowStatus => name in IN_ROW);
+
+/** Which of the five stand in a body's bag at a tick: THE ONE SENTENCE each, read by `showStatuses` and by `statusRow`. */
+function standing(s: StatusBag, now: Tick): Record<RowStatus, boolean> {
+  return {
+    bleed: s.bleed?.some((d) => d.until > now) === true,
+    burn: s.burn?.shots.some((x) => x.until > now) === true,
+    chill: s.chill?.some((until) => until > now) === true,
+    rot: s.rot?.some((m) => m.until > now) === true,
+    shock: s.shock !== undefined && s.shock.until > now,
+  };
+}
+
+/** What a binder reads of one enemy for the row: the five that stand, in the contract's order, and the stacks of Chill. */
+export interface StatusRow {
+  /** Those of ROW_STATUSES that stand on the body, in the order of SHOWN_STATUSES. A list of the caller's own. */
+  stand: RowStatus[];
+  /**
+   * The stacks of Chill that stand: none while `chill` is not in `stand`. AT MOST ONE FEWER THAN
+   * status_chill_stacks_to_freeze, on every body (`addChill`: the stack that makes that many calls `freeze`,
+   * which takes them all, also where a giant, a boss or a lord under a tell of its own takes the slow in
+   * place of the Freeze; while the body cannot be frozen again the newest stack takes the place of the
+   * earliest at one fewer, BALANCE-build.md l.87; none is laid while it is Frozen, and none on a part that
+   * is a thing).
+   */
+  chill: number;
+}
+
+/**
+ * THE STATUSES OF ONE ENEMY AT A TICK, FOR A SCREEN (row O2008). A READ ALONE: it writes nothing on the body
+ * and nothing in the state, and no rule reads it, so no ride, hash or recording moves by it. `now` is the
+ * tick of the state the binder draws (state.clock.tick: after a step, the tick `showStatuses` wrote
+ * Enemy.shown on), so `stand` is the five of what the body shows.
+ * PICK (the order does not say; `showStatuses` passes a gone body by, and nothing tends its bag after): a
+ * body that is gone reads none. To undo: the first line.
+ * PICK (BALANCE-build.md l.87, "Chill stacks independently"; a stack weakened at its source, `chillShare`, is
+ * one stack on the road to a Freeze in `addChill`): every stack that stands counts one, whatever its slow.
+ * To undo: the sum of `chillShare` in place of the count.
+ */
+export function statusRow(e: Enemy, now: Tick): StatusRow {
+  if (e.gone) return { stand: [], chill: 0 };
+  const s = bag(e);
+  const holds = standing(s, now);
+  return {
+    stand: ROW_STATUSES.filter((name) => holds[name]),
+    chill: s.chill?.reduce((sum, until) => sum + (until > now ? 1 : 0), 0) ?? 0,
+  };
+}
+
+/**
  * Contract 3 (E14): what every body shows now, written once a tick at the end of step 7 from the status
  * bags, in the order of SHOWN_STATUSES; absent = none.
  * PICK (BALANCE-build.md l.89, "Flag of this hit, not a debuff"): `smite` is shown on the tick a hit on
@@ -1529,12 +1609,8 @@ export function showStatuses(state: State, ctx: Ctx): void {
     if (e.shown === undefined && !(e.slowMult < 1) && bare(s) && !smitten.includes(e.id)) continue;
     const before = e.shown ?? [];
     const holds: Record<ShownStatus, boolean> = {
-      bleed: s.bleed?.some((d) => d.until > now) === true,
-      burn: s.burn?.shots.some((x) => x.until > now) === true,
-      chill: s.chill?.some((until) => until > now) === true,
+      ...standing(s, now),
       frozen: (s.frozenUntil ?? 0) > now,
-      rot: s.rot?.some((m) => m.until > now) === true,
-      shock: s.shock !== undefined && s.shock.until > now,
       smite: smitten.includes(e.id),
       slow: e.slowMult < 1,
       root: (s.rootUntil ?? 0) > now,

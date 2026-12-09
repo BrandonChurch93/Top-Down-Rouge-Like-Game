@@ -26,6 +26,15 @@ const ROOT = '.';
 const SRC = 'assets-src';
 /** The time a test here may take: it reads carried files and hashes two small pictures a body. A time of the test runner, no number of the game. */
 const READ_MS = 60_000;
+/**
+ * The time the one test that books every take may take. It reads every take's original whole to hash it (Dec 7,
+ * 2026: 330 files, 526,305,500 bytes), so its time is the disk's: MEASURED 1,023 ms with the files in the machine's
+ * memory, and by the bodies' builder 49,431 and 55,372 ms alone and 60,429 and 67,934 ms in a run of the folder
+ * tests/world/bodies on a busy machine, the last two over READ_MS (the lead's order of Dec 7, 2026, 7:29 PM MT:
+ * "that ONE test gets a limit of its own or hashes less"). No check is dropped: the limit alone is its own. A time
+ * of the test runner, no number of the game.
+ */
+const BOOK_MS = 240_000;
 
 interface Quote { file: string; line: number; quote: string }
 interface Cut { file: string; w: number; h: number; bytes: number; sha256: string }
@@ -403,7 +412,7 @@ describe('the giants prepared up to the take', () => {
         expect(n.length, `${folder} ${piece}: the tripwire`).toBeLessThanOrEqual(12);
       }
     }
-  }, READ_MS);
+  }, BOOK_MS);
 
   it('have a recipe that says what is prepared and what is made', () => {
     for (const { folder, plan } of plans) {

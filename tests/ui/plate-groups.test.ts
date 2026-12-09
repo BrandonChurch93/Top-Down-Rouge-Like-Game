@@ -41,7 +41,7 @@ const MARK_PX = 2;
 const HAIR = 0.01;
 const LAYOUTS = new URL('../../src/ui/layouts/', import.meta.url);
 const GROUPS = (tailPlates as unknown as { groups: Record<string, string[]> }).groups;
-const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; flat?: [number, number]; flat_ends?: [number, number] }> }).parts;
+const EDGES = (edges as unknown as { parts: Record<string, { size: [number, number]; flat?: [number, number]; flat_ends?: [number, number]; face?: [number, number, number, number] }> }).parts;
 const LINE = ink as unknown as { rise: number; fall: number };
 type Rect = { x: number; y: number; width: number; height: number };
 type Box = [number, number, number, number];
@@ -273,7 +273,37 @@ describe('the pictures before a plate\'s words and the words are one group in th
     expect(anew).toEqual([]);
   }, GROUPS_MS);
 
-  it('RED CONTROL: a plate of the table whose word is not set left after its pictures (the pictures over the words) is left as the file lays it', () => {
+  it('THE PICTURES OVER THE WORDS: a word on more lines than one under its pictures has the middle of its ink, from its first line\'s capitals\' top to its last line\'s baseline, within the mark of the middle of the room they leave on the lit flat face (the ruling (C))', () => {
+    const under = plates.filter((p) => !p.group && p.lines.length > 1 && p.laid.align !== 'left' && p.laid.pieces.every((piece) => piece[1] + piece[3] <= p.laid.word[1] + HAIR));
+    const off = under.map((p) => {
+      const face = faceOf(p.plate)!;
+      // The room the pictures leave: from the foot of the lowest picture the window draws (else the face's first row) to the face's foot.
+      const top = Math.max(face.top, ...p.pieces.filter((_, i) => p.seen[i]).map((piece) => piece.rect.y + piece.rect.height));
+      const rows = inkRows(p);
+      return { file: p.file, by: (rows.top + rows.base) / HALF - (top + face.foot) / HALF, room: face.foot - top, ink: rows.base - rows.top };
+    });
+    console.log(`plate-groups: the pictures over the words, the ink's middle under the room's (px): ${off.map((o) => `${o.file} ${o.by.toFixed(2)} (the room ${o.room.toFixed(1)}, the ink ${o.ink.toFixed(1)})`).join('; ')}`);
+    expect(off.length).toBeGreaterThan(0);
+    expect(off.filter((o) => Math.abs(o.by) > MARK_PX).map((o) => `${o.file}: ${o.by.toFixed(1)} px`)).toEqual([]);
+  }, GROUPS_MS);
+
+  it('THE PICTURES OVER THE WORDS ARE LAID, NOT MET: the composer sets the middle of such a word\'s ink on the middle of the room its pictures leave on the PAINTED face (src/ui/part-edges.json `face`: the face the check reads a word under a picture on, tests/ui/words-middle.mjs), as it sets a group\'s on the middle of its face', () => {
+    const under = plates.filter((p) => !p.group && p.lines.length > 1 && p.laid.align !== 'left' && p.laid.pieces.every((piece) => piece[1] + piece[3] <= p.laid.word[1] + HAIR));
+    const off = under.map((p) => {
+      // The painted face's first and last row: a plate in slices is drawn on its whole box at one scale (as `faceOf` reads the lit flat face).
+      const laid = p.plate.kind === 'text' || p.plate.piece === undefined ? null : lay(COMMITTED, p.plate.piece, p.plate.rect);
+      const edge = laid !== null && laid.kind === 'slices' ? EDGES[laid.part] : undefined;
+      if (laid === null || laid.kind !== 'slices' || edge?.face === undefined) return { file: p.file, by: Number.NaN };
+      const face = { top: p.plate.rect.y + edge.face[1] * laid.scale, foot: p.plate.rect.y + p.plate.rect.height - edge.face[3] * laid.scale };
+      const top = Math.max(face.top, ...p.pieces.filter((_, i) => p.seen[i]).map((piece) => piece.rect.y + piece.rect.height));
+      const rows = inkRows(p);
+      return { file: p.file, by: (rows.top + rows.base) / HALF - (top + face.foot) / HALF };
+    });
+    expect(off.length).toBeGreaterThan(0);
+    expect(off.filter((o) => !(Math.abs(o.by) <= HAIR)).map((o) => `${o.file}: ${o.by.toFixed(2)} px`)).toEqual([]);
+  }, GROUPS_MS);
+
+  it('RED CONTROL: a plate of the table whose word is not set left after its pictures (the pictures over the words) is left across as the file lays it', () => {
     const others = plates.filter((p) => !p.group);
     const moved = others.flatMap((p) => {
       const px = p.plate.rect.width / p.laid.plate[2];

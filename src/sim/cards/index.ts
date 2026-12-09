@@ -115,6 +115,8 @@ function grant(state: State, ctx: Ctx, item: DataId): void {
   }
   place(state, item);
   ctx.modules.weapons.rebuild(state, ctx);
+  // The knight's most follows the build at the pick, not at the world's next tick (the lead's ruling of Dec 8, 2026; BALANCE-build.md l.40).
+  ctx.modules.rider.follow(state, ctx);
   checkHold(state);
 }
 

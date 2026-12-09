@@ -252,6 +252,12 @@ interface Memo {
   radius: number;
   body: string;
   form: Enemy['form'];
+  /**
+   * Whether it carries the word of a body that came in its tougher form (src/sim/contract/types.ts,
+   * Enemy.tougher, read bare: `=== true`), as it stood at the tick it was last seen alive. The rules write
+   * the word at the spawn alone, so it is the same at every tick the body lived.
+   */
+  tougher: boolean;
   /** Whether the rules showed it held in ice (Enemy.shown, STATUS_FROZEN of kinds.ts) at the tick it was last seen alive. */
   frozen: boolean;
   /** The first tick of the hold in ice that stands, as the scene saw it; undefined while it is not held. */
@@ -260,6 +266,8 @@ interface Memo {
   heldSince: number | undefined;
   /** Whether its owner said it aloft (Enemy.pose, 'air') at the tick it was last seen alive. */
   air: boolean;
+  /** Whether it stood open at the tick it was last seen alive: its fight open on it (State.boss: `open`, and the fight's own body, `enemyId`) and its living item's word of state the opening's (STATE_OPENING). Kept for its death alone. */
+  open: boolean;
   /**
    * Where its owner said it is at the tick it was last seen alive (Enemy.pose; undefined on the ground, the
    * word 'ground' and no word being one), and the first tick the scene saw it with that word.
@@ -311,6 +319,24 @@ export const POSE_ALOFT: EnemyPose = 'air';
  */
 export const DEAD_ALOFT = 'aloft';
 
+/**
+ * The word of a stand open: the fight's pose, and so the `state` of its living body's item, while the body
+ * stands open to the knight (src/sim/boss/index.ts, showFight: the phase 'opening'; a role's bag says the same
+ * word; src/contracts/world.ts, WorldItem.state lists it). A fight is open under other words too (an open
+ * recovery, a wall stun, a signature's earned opening under its own word): those are not this word.
+ */
+export const STATE_OPENING = 'opening';
+
+/**
+ * The word of state the living item of the fight's own body says (model.ts, the living bodies: "the fight's
+ * pose for a body of the fight, else its own act"): the fight's pose where it says one, else the state of the
+ * body's own act, else none. For the body `fight.enemyId` alone; read here for the memory of its death.
+ */
+export function saidState(e: Enemy, fight: NonNullable<State['boss']>): string | undefined {
+  if (fight.pose !== undefined && fight.pose !== '') return fight.pose;
+  return e.act !== undefined ? e.act.state : undefined;
+}
+
 /** The pose of a body under the ground (src/sim/contract/types.ts, EnemyPose: "'under' the ground (a Burrower)"). */
 export const POSE_UNDER: EnemyPose = 'under';
 
@@ -325,6 +351,12 @@ export interface DeadBody {
   radius: number;
   body: string;
   form: Enemy['form'];
+  /**
+   * Whether it lived in its tougher form (Enemy.tougher): the state's own body where the list still holds it
+   * on the tick of the death, else the word as the scene last saw it alive. A dead body keeps the picture
+   * it lived with (model.ts, pictureOf).
+   */
+  tougher: boolean;
   facing: 1 | -1;
   since: number | undefined;
   hitAt: number | undefined;
@@ -340,6 +372,20 @@ export interface DeadBody {
    * and "A BODY DOES NOT CHANGE ITS SIDE OF A SOLID WHEN IT DIES" (BUILD-57, point 9 (e)).
    */
   air: boolean;
+  /**
+   * Whether it died in its opening (the lead's order of Dec 8, 2026, 3:31 AM MT: "the dead item of a giant, a
+   * boss and a lord carries the state the body was in at its last step alive (at the least whether it was in
+   * its opening), in the words the scene already has"; his yes of 3:34 AM MT: "the bit open of flags"): at
+   * the last tick the scene saw it alive its fight was open on it AND its living item's word of state was
+   * the opening's (STATE_OPENING). His order of 4:45 AM MT, on the giants' painter's measure: "the scene
+   * keeps the bit for the death ONLY where the living item's state on its last step alive was the word
+   * opening"; a fight is open in an open recovery and in a wall stun too, which a living body shows by their
+   * own keys, and a death in one of those "stays the death of before". The fight's own body alone (a giant,
+   * a boss, a lord): no other body's item says the bit. An opening that began on the very tick of the death
+   * is not seen, as a Freeze is not (`frozen`, above). The scene chooses no pose: what a painter draws of it
+   * is the painter's.
+   */
+  open: boolean;
   /** On a part that died with its boss alone (partFell): how it stood at the last tick the scene saw it alive (Enemy.stand); undefined with no word. */
   stand: PartStand | undefined;
 }
@@ -360,6 +406,8 @@ export interface BlastBody {
   radius: number;
   body: string;
   form: Enemy['form'];
+  /** Whether it lived in its tougher form (Enemy.tougher), as the scene last saw it alive (DeadBody.tougher). */
+  tougher: boolean;
   facing: 1 | -1;
   since: number | undefined;
   hitAt: number | undefined;
@@ -393,6 +441,8 @@ export interface AshBody {
   radius: number;
   body: string;
   form: Enemy['form'];
+  /** Whether it lived in its tougher form (Enemy.tougher), as the scene last saw it alive (DeadBody.tougher). */
+  tougher: boolean;
   facing: 1 | -1;
   since: number | undefined;
   hitAt: number | undefined;
@@ -431,7 +481,7 @@ export class BodyMoments {
     const m = this.memo.get(id);
     if (!m || m.body === '' || m.facing === 0) return null;
     for (const b of this.blasts) if (b.id === id) return null;
-    const kept: BlastBody = { id, at: tick, strikeUntil, recoverUntil, x, y, radius: m.radius, body: m.body, form: m.form, facing: m.facing, since: m.since, hitAt: m.hitAt, card: m.card, aim: m.aim, air: m.air };
+    const kept: BlastBody = { id, at: tick, strikeUntil, recoverUntil, x, y, radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, card: m.card, aim: m.aim, air: m.air };
     this.blasts.push(kept);
     return kept;
   }
@@ -445,7 +495,7 @@ export class BodyMoments {
     const m = this.memo.get(id);
     if (!m || m.body === '' || m.facing === 0) return null;
     for (const a of this.ashes) if (a.id === id) return null;
-    const kept: AshBody = { id, at: tick, until: tick + ashListedTicks(), x, y, radius: m.radius, body: m.body, form: m.form, facing: m.facing, since: m.since, hitAt: m.hitAt, air: m.air };
+    const kept: AshBody = { id, at: tick, until: tick + ashListedTicks(), x, y, radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, air: m.air };
     this.ashes.push(kept);
     return kept;
   }
@@ -460,7 +510,7 @@ export class BodyMoments {
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', frozen: false, frozenSince: undefined, heldSince: undefined, air: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
+      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, open: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
@@ -481,11 +531,14 @@ export class BodyMoments {
       radius: known ? known.radius : body!.radius,
       body: known ? known.body : body!.body,
       form,
+      // The word is written at the spawn alone: the state's own body says it where the list still holds it.
+      tougher: body ? body.tougher === true : known!.tougher,
       facing,
       since: known ? known.since : body!.onScreenTick >= 0 ? body!.onScreenTick : undefined,
       hitAt: m ? m.hitAt : undefined,
       frozen: m !== undefined && m.frozen,
       air: m !== undefined && m.air,
+      open: m !== undefined && m.open,
       stand: undefined,
     };
     this.dead.push(dead);
@@ -532,8 +585,8 @@ export class BodyMoments {
       if (!by) continue;
       const dead: DeadBody = {
         id: d.enemyId, at: d.tick, until: d.tick + deadBodyListedTicks(by.form), x: d.pos.x, y: d.pos.y,
-        radius: m.radius, body: m.body, form: m.form, facing: m.facing, since: m.since, hitAt: m.hitAt,
-        frozen: m.frozen, air: m.air, stand: m.stand,
+        radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt,
+        frozen: m.frozen, air: m.air, open: false, stand: m.stand,
       };
       let at = this.dead.length;
       for (let k = 0; k < this.dead.length; k++) {
@@ -555,16 +608,21 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
+        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, open: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
         this.memo.set(e.id, m);
       }
       m.seen = now;
       m.radius = e.radius;
       m.body = e.body;
       m.form = e.form;
+      m.tougher = e.tougher === true;
       m.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       m.frozen = e.shown !== undefined && e.shown.includes(STATUS_FROZEN);
       m.air = e.pose === POSE_ALOFT;
+      // Whether it stands open: the condition of its living item's bit (model.ts, FLAG.open) and the word of
+      // the opening as that item's `state` (saidState), kept for its death.
+      const fight = state.boss;
+      m.open = fight ? fight.open && fight.enemyId === e.id && saidState(e, fight) === STATE_OPENING : false;
       // Where it is: a word that changed began on this tick (the ground's too).
       const pose = poseWord(e.pose);
       if (pose !== m.pose) {

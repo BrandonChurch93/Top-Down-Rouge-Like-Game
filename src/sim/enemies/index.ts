@@ -8,8 +8,8 @@
 // ./frame.ts): the module keeps such a body (its place, its motion between attacks, the push, the guard, the
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, hitKindTold, hudOverGround, insideBounds, moveRound, noteDeparture, pausedAt, sentTo, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wayForward, wholeOf } from '../contract/index';
-import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
+import { GATE_PASSER, addEnemy, addHazard, crossingAt, enemyById, firstHit, fliersSolids, hitGuarded, hitKindTold, hudOverGround, insideBounds, lessonOf, moveRound, noteDeparture, pausedAt, promisedBodies, ringGapAt, sentTo, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wayForward, wholeOf } from '../contract/index';
+import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, ToldBlow, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
 import { burrower, underground } from './burrower';
@@ -30,7 +30,7 @@ import { carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSn
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { escapes, gatePass, gateRunner, passesGates } from './plunderer';
-import { classOrNone, marked } from './reads';
+import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
 import { oneWeight, openPack, packMoved, packStep, weightOf } from './pack';
 import type { Pack } from './pack';
 import { onPost, outward, postOf } from './post';
@@ -232,6 +232,9 @@ function setPose(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand | un
  */
 function landsAt(h: Hazard): Vec {
   // Where the shape is: the whole shape's own middle, a hole filled (contract 3, wholeOf).
+  // NAMED, row O1850: FILLED. Why: this is a place for the sound of a strike and nothing a player stands
+  // on; a hole moves no middle, as the contract's own readers have it (clip.ts, hits.ts) and the boss's
+  // beat (src/sim/boss/beats.ts).
   const s = wholeOf(h.shape);
   if (s.kind === 'capsule') return { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
   if (s.kind === 'sector') {
@@ -359,19 +362,6 @@ let pack: Pack | null = null;
 /** True for a land rule's follow-up that holds a place of the land's count on a tick (Host.follow, l.519). */
 const holdsPlace = (h: Hazard, tick: number): boolean => h.owner === 'enemies' && h.own['place'] === true && h.phase !== 'spent' && tick < h.endAt;
 
-/** The bodies the director's running warnings have promised: the sizes in its own bag (`pending`); none = 0. */
-function promisedBodies(state: State): number {
-  const warned = state.director.own['pending'];
-  if (!Array.isArray(warned)) return 0;
-  let n = 0;
-  for (const p of warned) {
-    if (typeof p !== 'object' || p === null || Array.isArray(p)) continue;
-    const size = p['size'];
-    if (typeof size === 'number') n += size;
-  }
-  return n;
-}
-
 /**
  * The key of a body's bag under which the births it has promised lie (Host.promise): their places, x then y,
  * a pair a birth. The bag is this module's alone: the director asks the contract's word for the count
@@ -401,9 +391,9 @@ function promisedBirths(state: State, but: Enemy | null): number {
  * the field's on this tick, the event's while an event's bodies stand on it (BALANCE.md l.297 to l.301),
  * counted over every body of the enemies' own, as the director counts its arrivals.
  * The manager's ruling BUILD-47 (b), Dec 4, 2026: "no warning is shown for a body that is not born". No child
- * takes the room a running warning has promised its bodies under the event's cap. A stand-in (the contract
- * holds no word of a promise): the sizes of the director's warnings are read in its own bag, as the ring's
- * gap is. BUILD-53, point 10 (b): nor the room another cast has promised its births (Host.promise).
+ * takes the room a running warning has promised its bodies under the event's cap: the sizes of the
+ * director's warnings, by the contract's one reading of them (promisedBodies), as the ring's gap is read.
+ * BUILD-53, point 10 (b): nor the room another cast has promised its births (Host.promise).
  */
 function birthRoom(state: State, but: Enemy | null): number {
   const mine = state.enemies.filter((o) => o.owner === 'enemies' && !o.gone && !isPart(o));
@@ -415,15 +405,13 @@ function birthRoom(state: State, but: Enemy | null): number {
 
 function openBook(state: State, ctx: Ctx): Book {
   const tick = state.clock.tick;
-  // The lesson's beat, as the director keeps it in its own bag (a stand-in, as `lessonUntil` is for the
-  // Cut-in's lesson cap: the contract names no field for it): its end, its role, its first tell.
-  const bag = state.director.own;
-  const until = bag['lessonUntil'];
-  const role = bag['lessonRole'];
-  const beat = typeof until === 'number' && tick < until && typeof role === 'string' ? role : '';
+  // The lesson's beat that runs, by the contract's one reading of the director's words (lessonOf: its role,
+  // '' where it names none, and whether its first tell was seen). With no beat running there is no role, and
+  // `told` is read of a beat with a role alone (takePlace).
+  const lesson = lessonOf(state);
   const b: Book = {
     budget: warningBudget(state.meta.level.land), gap: ctx.ticks(startGapS()), used: 0, stage: [], claims: [], starts: new Map(),
-    beat, told: bag['lessonTold'] !== undefined, held: 0,
+    beat: lesson === null ? '' : lesson.role, told: lesson !== null && lesson.told, held: 0,
   };
   for (const o of state.enemies) {
     if (o.owner !== 'enemies' || o.gone) continue;
@@ -824,11 +812,8 @@ function speedOf(state: State, ctx: Ctx, e: Enemy, def: BodyDef): number {
 function capOf(state: State, e: Enemy, card: CardDef): number {
   if (e.form === 'elite' || e.form === 'namedElite') return warningBudget(state.meta.level.land);
   if (card.kind === 'lane') {
-    // The first lesson beat of the role: the director keeps its end in its own bag (a stand-in: the contract
-    // holds no field for it).
-    const lesson = state.director.own['lessonUntil'];
-    const inLesson = typeof lesson === 'number' && state.clock.tick < lesson;
-    return inLesson ? planNumber('cut_in_active_cap_lesson') : planNumber('cut_in_active_cap');
+    // The first lesson beat of the role: any beat that runs, by the contract's reading (lessonOf).
+    return lessonOf(state) !== null ? planNumber('cut_in_active_cap_lesson') : planNumber('cut_in_active_cap');
   }
   return hookCap(state.meta.level.land);
 }
@@ -934,10 +919,18 @@ function shareOf(state: State, ctx: Ctx, e: Enemy): number {
   return ai.rallyPush !== undefined && rallied(state, ai) ? Math.min(own, ai.rallyPush) : own;
 }
 
-/** The rider's place a lead time ahead, the lead capped (ENEMIES-behaviours.md l.125). */
-function leadPoint(state: State): Vec {
+/**
+ * The rider's place a lead time ahead, the lead capped (ENEMIES-behaviours.md l.125), as the body `e` reckons
+ * it: a tougher Pack Flanker by the tougher tier's lead time (l.137, "Tougher tier Light to Medium, lead time
+ * 0.52 s with the same cap"; the lead's ruling of Dec 7, 2026, 9:37 AM MT; ./reads.ts, tougher: the
+ * director's word of the body).
+ * PICK (l.137 stands in the Cut-in's Changes and says "lead time"; the plan holds one lead time of the role,
+ * l.125, which its pursuit and its Cut-in's lock, l.129, both read): the tougher lead time is read by both, as
+ * the plain one is. To undo: the plain time at the call of `goal`.
+ */
+function leadPoint(state: State, e: Enemy): Vec {
   const v = state.rider.vel;
-  const t = planNumber('flanker_lead_time_s');
+  const t = planNumber(tougher(e) ? 'flanker_tougher_lead_time_s' : 'flanker_lead_time_s');
   let lx = v.x * t;
   let ly = v.y * t;
   const len = hypot(lx, ly);
@@ -1094,14 +1087,17 @@ function wayRound(solids: readonly Solid[], e: Enemy, ai: Ai, to: Vec, ux: numbe
 }
 
 /**
- * The half angle of a body's guard on the level being ridden: the tougher tier's from the level tier2_from_level
- * of a land on (BALANCE.md l.230, "level 6 of each land"; ENEMIES-rosters.md l.23).
- * PICK (BALANCE.md l.958, "Tougher tier (not modelled separately; inside the level step)"): the rules hold no
- * tier of a body; of the tougher tier they take this one line, the wider arc, by the level's number alone.
+ * The half angle of a body's guard: the tougher tier's wider arc for a tougher body (ENEMIES-behaviours.md
+ * l.175; ./reads.ts, tougher: the director's word of the body, by its clock of the tier, l.717 to l.719), the
+ * regular's for a plain one. No number of the level is read: on a level of the tier a body sent plain keeps
+ * the regular's arc.
+ * PICK (BALANCE.md l.958, "Tougher tier (not modelled separately; inside the level step)"; the lead's ruling
+ * of Dec 7, 2026, 9:22 AM MT, reading (a)): a tougher body takes what its cards change and nothing of
+ * health, damage or experience; `tier2_hp`, `tier2_dmg` and `tier2_xp` are read by no rule. To undo: a
+ * multiplier at the spawn, by the same word of the body.
  */
-function guardHalfOf(state: State, ctx: Ctx, def: BodyDef): number {
-  if (def.guardHalfTough === def.guardHalf) return def.guardHalf;
-  return state.meta.level.level >= ctx.data.number('tier2_from_level') ? def.guardHalfTough : def.guardHalf;
+function guardHalfOf(e: Enemy, def: BodyDef): number {
+  return tougher(e) ? def.guardHalfTough : def.guardHalf;
 }
 
 /**
@@ -1131,7 +1127,7 @@ function goal(state: State, e: Enemy, def: BodyDef): Vec {
   // PICK (ENEMIES-behaviours.md l.125, "within 1.70 L seek the attack or continue at Run toward that side"):
   // inside flank_near_L the body heads for its side of the rider himself; outside it, for its side of the
   // lead point, to cut the riding line off.
-  const to = dist(e.pos, rider.pos) <= planNumber('flank_near_L') ? rider.pos : leadPoint(state);
+  const to = dist(e.pos, rider.pos) <= planNumber('flank_near_L') ? rider.pos : leadPoint(state, e);
   return { x: to.x - hy * off, y: to.y + hx * off };
 }
 
@@ -1264,7 +1260,7 @@ function aim(state: State, e: Enemy, card: CardDef, second: boolean, solids: rea
     const across = (e.pos.y - rider.y) * line.x - (e.pos.x - rider.x) * line.y;
     if (!(across * ai.side > 0)) return null;
   }
-  const to = second ? rider : leadPoint(state);
+  const to = second ? rider : leadPoint(state, e);
   const len = dist(e.pos, to);
   const dir = len > 0 ? { x: (to.x - e.pos.x) / len, y: (to.y - e.pos.y) / len } : { x: ai.fx, y: ai.fy };
   // "If the intercept would cross a blocked surface, wait and use the next sampled location" (l.129); the
@@ -1283,20 +1279,22 @@ function begin(state: State, e: Enemy): void {
   e.prev = { x: e.pos.x, y: e.pos.y };
   if (e.onScreenTick < 0 && onScreen(state, e)) e.onScreenTick = tick;
   if (e.form === 'event' && tick === e.spawnTick && ai.lane !== 1) {
-    // A stand-in of the same kind: the director notes the tick a ring landed and the bearing of its open gap
-    // in its own bag; a body of that landing keeps out of the gap (BALANCE.md l.326, "a 2 L gap always open").
-    const gap = state.director.own['gap'] as { tick: number; x: number; y: number } | undefined;
-    if (gap && gap.tick === tick) {
+    // The director notes the tick a ring landed and the bearing of its open gap; a body of that landing asks
+    // the contract's reading of it (ringGapAt) and keeps out of the gap (BALANCE.md l.326, "a 2 L gap always
+    // open").
+    const gap = ringGapAt(state, tick);
+    if (gap !== null) {
       ai.gap = 1;
       ai.gx = gap.x;
       ai.gy = gap.y;
     }
   }
   if (e.form === 'event' && tick === e.spawnTick && ai.lane === 1) {
-    // A stand-in of the same kind: on a level with walls the director notes the tick a ground stampede
-    // landed and the length of its crossing in its own bag; a body of that landing runs that far (runLane).
-    const crossing = state.director.own['crossing'] as { tick: number; len: number } | undefined;
-    if (crossing && crossing.tick === tick) ai.laneLeft = crossing.len;
+    // On a level with walls the director notes the tick a ground stampede landed and the length of its
+    // crossing; a body of that landing asks the contract's reading of it (crossingAt) and runs that far
+    // (runLane).
+    const crossing = crossingAt(state, tick);
+    if (crossing !== null) ai.laneLeft = crossing;
   }
 }
 
@@ -1627,7 +1625,9 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       if (card.pair && ai.cut === 0) cardEnded(state, ctx, e, card, short);
       ai.st = 'move';
       ai.cut = 0;
-      ai.cds[ai.card] = tick + ctx.ticks(card.cooldownS);
+      // A tougher body waits the tougher tier's cooldown where its card names one (l.88, the Hook: "Tougher
+      // tier ... with a 1.85 s recovery-to-next-tell cooldown"; ./reads.ts, tierNum: the body's own word).
+      ai.cds[ai.card] = tick + ctx.ticks(tougher(e) && has(card.heading, 'tougher_cooldown_s') ? num(card.heading, 'tougher_cooldown_s') : card.cooldownS);
       active.set(card.name, (active.get(card.name) ?? 1) - 1);
     }
   }
@@ -1962,6 +1962,8 @@ export function hostOf(state: State, ctx: Ctx): Host {
         child.contactClass = 'Graze';
         child.carriesGold = false;
         ai.small = 1;
+        // The tier of the brood (./splitter.ts, childClassOf): the child of a tougher body carries the word.
+        if (small.tough) markTougher(child);
       } else if (hpClass !== undefined && classHp !== null && hpClass !== child.hpClass) {
         // A child of a class the caller names (ENEMIES-elites.md l.77, "Kennel Call raises Fodder Gargoyle
         // Hounds at Run speed with Pack Flanker pursuit and Cut-in").
@@ -2426,6 +2428,9 @@ export const enemies: EnemiesModule = {
       spawnTick: state.clock.tick, onScreenTick: -1, targetable: true, contact: false, contactClass: def.contactClass,
       slowMult: 1, stunUntil: 0, carriesGold: carries, gone: false, status: {}, ai: ai as unknown as Enemy['ai'],
     });
+    // The word of the body (the contract's SpawnRequest.tougher, copied to Enemy.tougher here and nowhere
+    // after): who asks says it, the director by its clock of the tier (ENEMIES-behaviours.md l.717 to l.719).
+    if (request.tougher === true) markTougher(e);
     // A hand's body: its hand keeps each card's cooldown by the card's place in its own list, from one on.
     if (handOf(e)) ai.cds = [0];
     // Contract 3 (E1, SpawnRequest.heading; ENEMIES-behaviours.md l.117): the way the body rides in from its
@@ -2505,7 +2510,7 @@ export const enemies: EnemiesModule = {
     // Captain's does.
     // A named elite's cards are the second hand's, and so is the pose of his guard on this tick (GuardPose,
     // in its bag): down in the recovery of a card that opens him, up through his Rally's.
-    const half = guardHalfOf(state, ctx, def);
+    const half = guardHalfOf(e, def);
     const pose = handOf(e) ? (e.ai['elite'] as unknown as EliteBag | undefined)?.guard ?? 'up' : ai.st === 'recover' ? 'down' : 'up';
     const up = half > 0 && pose === 'up';
     const guarded = up && hitGuarded(state, hit, e.pos, ai.fx, ai.fy, half);
@@ -2624,6 +2629,52 @@ export const enemies: EnemiesModule = {
       // `+ 0`: a pull along an axis would leave a minus zero in the state (plainZeros says why none is kept).
       shared.push = { x: ux * d + 0, y: uy * d + 0, tick };
     }
+  },
+
+  /**
+   * The blows to come (the contract's EnemiesModule.toldBlows; the lead's order of Dec 7, 2026, 7:19 PM MT
+   * and its correction of 7:20 PM, on the boss builder's J 89): an entry for each hurting shape that the
+   * strike of a body in its tell will lay and that the tell did not lay. A card that lays no mark lays its
+   * hazard on the strike's first tick (strikeHazard, from think), so through the whole tell nothing of it
+   * stands in state.hazards; "On its first frame, a tell locks its origin, facing vector and endpoint"
+   * (ENEMIES-behaviours.md l.37), so the blow can be said from that frame: the card's shape at the body's
+   * place along the locked bearing, live on the tick the tell ends, for the card's strike.
+   * Who has one: a body of the module's own cards in the tell of a card that lays no mark for it (the Hook,
+   * the Cut-in, the Shield Shove of a regular); a body of a hand that says its own (Hand.told: the Back
+   * Kick, the Shell Snap, the Single Bolt and the Acid Glob). A lane is its card's whole lane, as
+   * strikeHazard lays it and as cardLaid gives it to Keep a way out; a shot the whole ground of its flight.
+   * Who has none: a body that moves, strikes or recovers; a body that is gone (l.28, "Death cancels the
+   * tell"); a part; a card that laid its mark in its tell.
+   * A body held in its tell (a Freeze, a stun: Enemy.stunUntil) keeps its entry with the thaw counted in
+   * (l.28, "it resumes from exactly there on thaw"): the tell's end stands one tick for each tick the body
+   * is held (standStill), and the held ticks still to come after this tick's move are added, so the entry
+   * says the tick the strike will be laid. It is counted from after the enemies' move of the tick, where
+   * the boss asks it; asked before that move, a held body is read one tick early. It holds while no later
+   * hand moves stunUntil: a second hold makes the blow later than said, a hold cut short sooner.
+   * A hit and a root change nothing of an entry (l.28: "A normal flinch does not cancel or aim a strike";
+   * "Root stops a regular's or elite's travel, not its tell"), and no push moves a body through the tell
+   * of one of these cards (planted, above; Hand.planted). The shape is said from where the body stands on
+   * the tick it is asked, as the strike lays it from where the body stands then.
+   * It reads only: nothing of the state is written and no stream is drawn from.
+   */
+  toldBlows(state: State, ctx: Ctx): ToldBlow[] {
+    const tick = state.clock.tick;
+    const out: ToldBlow[] = [];
+    for (const e of state.enemies) {
+      if (e.owner !== 'enemies' || e.gone || isPart(e)) continue;
+      const ai = aiOf(e);
+      if (ai.st !== 'tell') continue;
+      const liveAt = ai.until + Math.max(e.stunUntil - tick - 1, 0);
+      const hand = handOf(e);
+      if (hand) {
+        for (const told of hand.told?.(state, ctx, e) ?? []) out.push({ ownerId: e.id, shape: told.shape, liveAt, endAt: liveAt + told.ticks });
+        continue;
+      }
+      const card = bodyDef(ctx.data, e.body, e.form).cards[ai.card]!;
+      if (card.mark) continue;
+      out.push({ ownerId: e.id, shape: cardShape(card, e.pos.x, e.pos.y, ai.dx, ai.dy), liveAt, endAt: liveAt + ctx.ticks(card.strikeS) });
+    }
+    return out;
   },
 
   // R89's door (src/sim/contract/modules.ts, EnemiesModule: "the four calls by which a boss's body asks its

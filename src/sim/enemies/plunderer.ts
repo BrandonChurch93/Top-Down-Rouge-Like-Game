@@ -33,9 +33,11 @@ export interface Burst { within_L: number; burst_s: number; rest_s: number }
 
 /**
  * The burst as the data names it (l.488; l.500, "Tougher tier ... shortens `plunderer_burst_rest_s`"), or
- * null while the data names no part of it.
+ * null while the data names no part of it. The rest is the body's own: the shorter one of a tougher body
+ * (./reads.ts, tougher: the director's word, no number of the level), the data's of a plain one and where
+ * no body is asked of.
  */
-export function burstOf(state: State, ctx: Ctx): Burst | null {
+export function burstOf(_state: State, ctx: Ctx, e?: Enemy): Burst | null {
   const settings = ctx.data.tables.settings as Record<string, { value: unknown } | undefined>;
   const setting = (name: string): number | null => {
     const v = settings[name]?.value;
@@ -44,7 +46,7 @@ export function burstOf(state: State, ctx: Ctx): Burst | null {
   const burst = setting('plunderer_burst_s');
   const rest = setting('plunderer_burst_rest_s');
   if (burst === null || rest === null || !has(KICK, 'burstWithin_L')) return null;
-  return { within_L: num(KICK, 'burstWithin_L'), burst_s: burst, rest_s: tougher(state, ctx) ? num(KICK, 'tougher_burstRest_s') : rest };
+  return { within_L: num(KICK, 'burstWithin_L'), burst_s: burst, rest_s: e !== undefined && tougher(e) ? num(KICK, 'tougher_burstRest_s') : rest };
 }
 
 /**
@@ -338,6 +340,13 @@ export const plunderer: Hand = {
     return e.role === ROLE && tierOf(e) !== null;
   },
 
+  // The Back Kick of a body it lays no mark for (l.493): the cone behind it, as the strike lays it below.
+  told(state: State, ctx: Ctx, e: Enemy) {
+    const k = keysOf(e);
+    if (k.st !== 'tell' || hazardBy(state, k.hz)) return [];
+    return [{ shape: coneOf(e), ticks: ctx.ticks(num(KICK, 'strike_s')) }];
+  },
+
   think(state: State, ctx: Ctx, e: Enemy, host: Host) {
     const k = keysOf(e);
     const play = playOf(e);
@@ -383,7 +392,7 @@ export const plunderer: Hand = {
       return 'busy';
     }
     const d = dist(e.pos, rider);
-    const burst = burstOf(state, ctx);
+    const burst = burstOf(state, ctx, e);
     const gait = gaitAt(play, tick, burst !== null && d <= burst.within_L, burst ? ctx.ticks(burst.burst_s) : 0, burst ? ctx.ticks(burst.rest_s) : 0);
     const len = host.stride(e, gait);
     // PICK (ENEMIES-behaviours.md l.488, "Start `gold_runner_escape_s` on first visible entry", says nothing

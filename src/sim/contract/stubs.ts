@@ -9,9 +9,9 @@
 import type {
   BossModule, CardsModule, ChestsModule, Ctx, DirectorModule, EnemiesModule, FieldModule, Modules, RiderModule, WeaponsModule,
 } from './modules';
-import { addEnemy, barrierEnd, enemyById, takeId } from './state';
-import { solidGap } from './solids';
-import { PROP_CLASSES } from './types';
+import { addEnemy, barrierEnd, enemyById, sharedStatus, takeId } from './state';
+import { liesInSolid, solidGap } from './solids';
+import { PROP_CLASSES, RIDER_PASSING } from './types';
 import type { Barrier, EndRoute, RunPhase, Solid, State } from './types';
 
 function nothing(): void {}
@@ -37,6 +37,7 @@ export const stubRider: RiderModule = {
   overlayInput: nothing,
   hurt: () => ({ landed: false, taken: 0, waived: false }),
   heal: () => 0,
+  follow: nothing,
   rewardsClosed: nothing,
   /** Contract 3 (R2): no rise is made; what the rise's source takes is taken, the rise is counted and told. */
   rise(state, ctx, source) {
@@ -47,7 +48,7 @@ export const stubRider: RiderModule = {
   },
 };
 
-/** The stub field's own count of the barriers it laid, in field.own: its ids rise from 1 and are never used twice. */
+/** The stub field's own count of the barriers it laid, in field.own: its ids fall from -1 as the real field's and are never used twice. */
 const STUB_BARRIERS = 'stubBarriers';
 
 export const stubField: FieldModule = {
@@ -66,13 +67,28 @@ export const stubField: FieldModule = {
     if (state.clock.tick >= state.run.settleUntil) endOf(state, ctx, 'clear', 'victory');
   },
   collect: nothing,
-  /** Contract 3 (S1): a barrier is taken off at its `until`. */
+  /**
+   * Contract 3 (S1): a barrier is taken off at its `until`; of a barrier that is passed until clear, a body
+   * that is gone or once clear of it, and the knight once clear of it, pass it no longer (as the real
+   * field's step 15: src/sim/field/barriers.ts, barriersStep; by the contract's one measure, liesInSolid).
+   */
   cleanUp(state, ctx) {
     const barriers = state.field.barriers;
-    if (barriers === undefined || !barriers.some((b) => b.until <= state.clock.tick)) return;
-    // T49: each one taken off is told once, as spent.
-    for (const b of barriers) if (b.until <= state.clock.tick) ctx.emit(barrierEnd(b, 'spent'));
-    state.field.barriers = barriers.filter((b) => b.until > state.clock.tick);
+    if (barriers === undefined || barriers.length === 0) return;
+    if (barriers.some((b) => b.until <= state.clock.tick)) {
+      // T49: each one taken off is told once, as spent.
+      for (const b of barriers) if (b.until <= state.clock.tick) ctx.emit(barrierEnd(b, 'spent'));
+      state.field.barriers = barriers.filter((b) => b.until > state.clock.tick);
+    }
+    const body = ctx.data.number('rider_body_radius_L');
+    for (const b of state.field.barriers ?? []) {
+      if (b.passing === undefined || b.passing.length === 0) continue;
+      b.passing = b.passing.filter((who) => {
+        if (who === RIDER_PASSING) return liesInSolid(b.shape, state.rider.pos.x, state.rider.pos.y, body);
+        const e = state.enemies.find((x) => x.id === who);
+        return e !== undefined && !e.gone && liesInSolid(b.shape, e.pos.x, e.pos.y, e.radius);
+      });
+    }
   },
   drop: nothing,
   place: nothing,
@@ -81,15 +97,32 @@ export const stubField: FieldModule = {
     endOf(state, ctx, route, route === 'death' ? 'defeat' : 'ended');
   },
   hitProp: () => false,
-  /** Contract 3 (S1): the barrier is laid as asked, with the stub's own id; nothing under it is moved and nobody is noted as passing. */
-  raise(state, _ctx, ask) {
+  /**
+   * Contract 3 (S1): the barrier is laid as asked; nothing under it is moved. WHO PASSES is noted as the
+   * real field notes it (src/sim/field/barriers.ts, raiseBarrier; THE READ, F2; tests/sim/integration/
+   * stub-beside-real.test.ts): a barrier laid `passUntilClear` holds `passing` always, the bodies that lie
+   * in it in the list's order and then the knight, an empty list where nobody does (liesInSolid: over it
+   * by more than a rounding); cleanUp takes out who is gone or once clear.
+   * Its id is as the real field's (types.ts, Barrier, THE SIGN OF THE ID; the lead's ruling of Dec 7, 2026,
+   * 1:43 PM MT): under zero, the first of a level -1 and each later one lower by one. Until that day the
+   * stub's ids rose from 1, and a module that read `id >= 0` as "there is one" was green on the stub and
+   * wrong on the real field. tests/sim/integration/barrier-id-sign.test.ts holds the two fields together.
+   */
+  raise(state, ctx, ask) {
     const laid = state.field.own[STUB_BARRIERS];
-    const id = (typeof laid === 'number' ? laid : 0) + 1;
-    state.field.own[STUB_BARRIERS] = id;
+    const count = (typeof laid === 'number' ? laid : 0) + 1;
+    state.field.own[STUB_BARRIERS] = count;
+    const id = -count;
     // T49: the tick of the raise, and the maker's word of what it is where the ask says one.
     const barrier: Barrier = { id, class: 'barrier', shape: { ...ask.shape }, until: ask.until, owner: ask.owner, from: state.clock.tick };
     if (ask.ownerId !== undefined) barrier.ownerId = ask.ownerId;
     if (ask.passUntilClear !== undefined) barrier.passUntilClear = ask.passUntilClear;
+    if (ask.passUntilClear) {
+      const passing: number[] = [];
+      for (const e of state.enemies) if (!e.gone && liesInSolid(barrier.shape, e.pos.x, e.pos.y, e.radius)) passing.push(e.id);
+      if (liesInSolid(barrier.shape, state.rider.pos.x, state.rider.pos.y, ctx.data.number('rider_body_radius_L'))) passing.push(RIDER_PASSING);
+      barrier.passing = passing;
+    }
     if (ask.stopsShots !== undefined) barrier.stopsShots = ask.stopsShots;
     if (ask.what !== undefined) barrier.what = ask.what;
     (state.field.barriers ??= []).push(barrier);
@@ -137,19 +170,50 @@ export const stubEnemies: EnemiesModule = {
     if (state.enemies.some((e) => e.gone)) state.enemies = state.enemies.filter((e) => !e.gone);
     if (state.hazards.some((h) => h.phase === 'spent')) state.hazards = state.hazards.filter((h) => h.phase !== 'spent');
   },
-  spawn(state, _ctx, request) {
+  // The stub beside the real spawn (src/sim/enemies/index.ts, spawn; tests/sim/integration/
+  // stub-beside-real.test.ts holds the two side by side). THE SAME as the real one: the body's number, name,
+  // form, owner and place as asked, its clocks and flags, who summoned it (SpawnRequest.parent, copied to
+  // Enemy.parent where one is asked) and the word of its birth (`enemySpawned`). NOT FILLED, for the stub
+  // reads no body of the data: no role, no class, no size, the lightest contact, the ask's multiplier as the
+  // health, an empty bag. It bears a name the data does not hold, moves no body to a free place and draws
+  // no stream. A test that needs a body's size or health lays the real enemies.
+  spawn(state, ctx, request) {
     const hp = request.hp ?? request.hpMult;
-    return addEnemy(state, {
+    const e = addEnemy(state, {
       body: request.body, role: '', hpClass: '', form: request.form, owner: 'enemies',
       pos: { ...request.pos }, prev: { ...request.pos }, vel: { x: 0, y: 0 }, radius: 0, hurtRadius: 0,
       hp, maxHp: hp, spawnTick: state.clock.tick, onScreenTick: -1, targetable: true, contact: false, contactClass: 'Graze',
       slowMult: 1, stunUntil: 0, carriesGold: false, gone: false, status: {}, ai: {},
     });
+    if (request.parent !== undefined) e.parent = request.parent;
+    ctx.emit({ type: 'enemySpawned', id: e.id, body: e.body, form: e.form, pos: { x: e.pos.x, y: e.pos.y } });
+    return e;
   },
   damage: () => ({ dealt: 0, killed: false }),
-  kill(state, _ctx, enemyId) {
+  // The stub beside the real kill and remove (src/sim/enemies/index.ts; tests/sim/integration/
+  // stub-beside-real.test.ts holds the two side by side; THE READ, E2 and E3). THE SAME as the real ones: a
+  // body already gone is left as it is; a kill leaves it no health, counts in stats.kills and in the minute's
+  // kills and tells `enemyKilled`; a removal tells no kill. NOT DONE, for the stub holds no hand and reads
+  // no body of the data: no drop of a gem, a coin or a chest, no card of a death (a split, a fuse), no
+  // timers kept for a withdrawn elite; it takes a part ('part') off the field as any body, where the real
+  // enemies leave a part of their own to its holder; and it WRITES NO RECORD of the leaving
+  // (state.departed), which the real ones write: a module that takes a body off through the stub notes it
+  // itself where none is noted (the boss does: src/sim/boss/index.ts, its record of a body that left; its
+  // tests/sim/boss/death.test.ts lays the real ones' note over the stub by hand). A test that needs one of
+  // these lays the real enemies and the real field.
+  kill(state, ctx, enemyId, weapon) {
     const e = enemyById(state, enemyId);
-    if (e) e.gone = true;
+    if (!e || e.gone) return;
+    e.hp = 0;
+    e.gone = true;
+    state.stats.kills += 1;
+    const minute = state.clock.minute;
+    while (state.stats.killsByMinute.length <= minute) state.stats.killsByMinute.push(0);
+    state.stats.killsByMinute[minute]! += 1;
+    ctx.emit({
+      type: 'enemyKilled', id: e.id, body: e.body, form: e.form, weapon, credit: true, helper: e.form === 'helper',
+      ...(sharedStatus(e).burning === true ? { burning: true } : {}), pos: { x: e.pos.x, y: e.pos.y },
+    });
   },
   remove(state, _ctx, enemyId) {
     const e = enemyById(state, enemyId);

@@ -190,7 +190,7 @@
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 7, 2026, 11:21 AM MT on the data set 136ea754261b by `node tools/judged.mjs --set sample`, recorded again: the data set is the one of the replays before (136ea754261b), the build moved from 0e7026a4d to c7b52d260; views moved: still3: second 557.5 to 680.833. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set sample`, recorded again: the data set moved from 136ea754261b to facc23d8644e, the build moved from c7b52d260 to 4b557790d; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands."
     },
     "land-1": {
       "name": "Borderland Keep",
@@ -219,7 +219,7 @@
           "shows": "iPad: the land's lord in a later phase",
           "seed": 20261203,
           "level": "LA1.10",
-          "second": 980.833,
+          "second": 987.8,
           "replay": "judged/la1-10-all-seed-20261203-ipad.json"
         },
         "still4": {
@@ -240,7 +240,7 @@
           "replay": "judged/la1-5-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 7, 2026, 11:21 AM MT on the data set 136ea754261b by `node tools/judged.mjs --set land-1`, recorded again: the data set is the one of the replays before (136ea754261b), the build moved from 0e7026a4d to c7b52d260; every view was found again by its rule where it stood. By the lead's ruling of Dec 4, 2026, 3:27 PM MT (the land's lord in a later phase: \"a ride by a rider of the plan that meets the land's lord in a later phase\"), still3 (seed 20261203, rider all) rides apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set land-1`, recorded again: the data set moved from 136ea754261b to facc23d8644e, the build moved from c7b52d260 to 4b557790d; views moved: still3: second 980.833 to 987.8. By the lead's ruling of Dec 4, 2026, 3:27 PM MT (the land's lord in a later phase: \"a ride by a rider of the plan that meets the land's lord in a later phase\"), still3 (seed 20261203, rider all) rides apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands."
     },
     "land-2": {
       "name": "Blackwood Weald",
@@ -641,7 +641,7 @@
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         }
       },
-      "viewsNote": "Set Dec 7, 2026, 11:21 AM MT on the data set 136ea754261b by `node tools/judged.mjs --set rider`, recorded again: the data set is the one of the replays before (136ea754261b), the build moved from 0e7026a4d to c7b52d260; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set rider`, recorded again: the data set moved from 136ea754261b to facc23d8644e, the build moved from c7b52d260 to 4b557790d; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands."
     },
     "arsenal": {
       "name": "The arsenal",
@@ -691,7 +691,7 @@
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         }
       },
-      "viewsNote": "Set Dec 7, 2026, 11:21 AM MT on the data set 136ea754261b by `node tools/judged.mjs --set arsenal`, recorded again: the data set is the one of the replays before (136ea754261b), the build moved from 0e7026a4d to c7b52d260; views moved: still3: second 643.717 to 701.533. By the manager's ruling BUILD-40, point 6 (Dec 4, 2026, 12:10 AM MT), still1 (seed 20261203, rider none) and still2 (seed 20261203, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set arsenal`, recorded again: the data set moved from 136ea754261b to facc23d8644e, the build moved from c7b52d260 to 4b557790d; every view was found again by its rule where it stood. By the manager's ruling BUILD-40, point 6 (Dec 4, 2026, 12:10 AM MT), still1 (seed 20261203, rider none) and still2 (seed 20261203, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands."
     },
     "screens-run": {
       "name": "The screens of a run",
@@ -744,52 +744,64 @@
         "still5": {
           "window": "wide",
           "shows": "wide screen: Defeat inside a boss's ring",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "a ride of the level that ends in a death inside a boss's ring, in this window: on the movers' join f53f743e (data 136ea754261b) the rider who has bought nothing passes the Powder-Badger's fight of LA1.5 on seed 20261202 and dies later outside a ring (measured on the wide ride: step 43117, the moment defeat_standard), so the seed's ride lacks the view; by the lead's word of Dec 7, 2026, 2:54 AM MT the seed stays, the view waits this round and rides apart from a later seed in the round after (the capture agent)"
+          "seed": 20261203,
+          "level": "LA1.8",
+          "second": 244.5,
+          "end": "Defeat",
+          "endMoment": "defeat_boss_ring",
+          "replay": "judged/la1-8-none-seed-20261203-wide.json"
         },
         "still6": {
           "window": "ipad",
           "shows": "iPad: Defeat inside a boss's ring",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "a ride of the level that ends in a death inside a boss's ring, in this window: on the movers' join f53f743e (data 136ea754261b) the rider who has bought nothing passes the Powder-Badger's fight of LA1.5 on seed 20261202 and dies later outside a ring (measured on the wide ride: step 43117, the moment defeat_standard), so the seed's ride lacks the view; by the lead's word of Dec 7, 2026, 2:54 AM MT the seed stays, the view waits this round and rides apart from a later seed in the round after (the capture agent)"
+          "seed": 20261207,
+          "level": "LA1.8",
+          "second": 291.217,
+          "end": "Defeat",
+          "endMoment": "defeat_boss_ring",
+          "replay": "judged/la1-8-none-seed-20261207-ipad.json"
         },
         "still7": {
           "window": "phoneUpright",
           "shows": "upright phone: Defeat inside a boss's ring",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "a ride of the level that ends in a death inside a boss's ring, in this window: on the movers' join f53f743e (data 136ea754261b) the rider who has bought nothing passes the Powder-Badger's fight of LA1.5 on seed 20261202 and dies later outside a ring (measured on the wide ride: step 43117, the moment defeat_standard), so the seed's ride lacks the view; by the lead's word of Dec 7, 2026, 2:54 AM MT the seed stays, the view waits this round and rides apart from a later seed in the round after (the capture agent)"
+          "seed": 20261206,
+          "level": "LA1.8",
+          "second": 261.183,
+          "end": "Defeat",
+          "endMoment": "defeat_boss_ring",
+          "replay": "judged/la1-8-none-seed-20261206-phone-upright.json"
         },
         "still8": {
           "window": "phoneSideways",
           "shows": "sideways phone: Defeat inside a boss's ring",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "a ride of the level that ends in a death inside a boss's ring, in this window: on the movers' join f53f743e (data 136ea754261b) the rider who has bought nothing passes the Powder-Badger's fight of LA1.5 on seed 20261202 and dies later outside a ring (measured on the wide ride: step 43117, the moment defeat_standard), so the seed's ride lacks the view; by the lead's word of Dec 7, 2026, 2:54 AM MT the seed stays, the view waits this round and rides apart from a later seed in the round after (the capture agent)"
+          "seed": 20261204,
+          "level": "LA1.8",
+          "second": 241.283,
+          "end": "Defeat",
+          "endMoment": "defeat_boss_ring",
+          "replay": "judged/la1-8-none-seed-20261204-phone-sideways.json"
         },
         "still9": {
           "window": "phoneUpright",
           "shows": "upright phone: Defeat inside a boss's ring, the list turned to its end",
           "scroll": "end",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "a ride of the level that ends in a death inside a boss's ring, in this window: on the movers' join f53f743e (data 136ea754261b) the rider who has bought nothing passes the Powder-Badger's fight of LA1.5 on seed 20261202 and dies later outside a ring (measured on the wide ride: step 43117, the moment defeat_standard), so the seed's ride lacks the view; by the lead's word of Dec 7, 2026, 2:54 AM MT the seed stays, the view waits this round and rides apart from a later seed in the round after (the capture agent)"
+          "seed": 20261206,
+          "level": "LA1.8",
+          "second": 261.183,
+          "end": "Defeat",
+          "endMoment": "defeat_boss_ring",
+          "replay": "judged/la1-8-none-seed-20261206-phone-upright.json"
         },
         "still10": {
           "window": "phoneSideways",
           "shows": "sideways phone: Defeat inside a boss's ring, the list turned to its end",
           "scroll": "end",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "a ride of the level that ends in a death inside a boss's ring, in this window: on the movers' join f53f743e (data 136ea754261b) the rider who has bought nothing passes the Powder-Badger's fight of LA1.5 on seed 20261202 and dies later outside a ring (measured on the wide ride: step 43117, the moment defeat_standard), so the seed's ride lacks the view; by the lead's word of Dec 7, 2026, 2:54 AM MT the seed stays, the view waits this round and rides apart from a later seed in the round after (the capture agent)"
+          "seed": 20261204,
+          "level": "LA1.8",
+          "second": 241.283,
+          "end": "Defeat",
+          "endMoment": "defeat_boss_ring",
+          "replay": "judged/la1-8-none-seed-20261204-phone-sideways.json"
         },
         "still11": {
           "window": "wide",
@@ -828,7 +840,7 @@
           "afterEnd": 16
         }
       },
-      "viewsNote": "Set Dec 7, 2026, 11:21 AM MT on the data set 136ea754261b by `node tools/judged.mjs --set screens-run`, recorded again: the data set is the one of the replays before (136ea754261b), the build moved from 0e7026a4d to c7b52d260; views moved: still1: second 776.85 to 776.733; still3: second 458.483 to 453.433. By the manager's ruling BUILD-41A, point 5 (b) (Dec 4, 2026, 12:42 AM MT), clip moved once, by its rule and by no hand: from the first chest of the ride that opens into an evolution to the one of them whose clip holds the most hands opened and closed, for the ruling's reason: a clip that shares its twenty seconds with the rider's shows the judge one thing twice; the move is logged as that ruling's. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set screens-run`, recorded again: the data set moved from 136ea754261b to facc23d8644e, the build moved from c7b52d260 to 4b557790d; every view was found again by its rule where it stood. By the lead's words of Dec 7, 2026, 2:54 AM MT (\"Seed 20261202 stays in every window\": the Defeat inside a ring by way A) and 12:39 PM MT (on the level whose first boss is the Warlord), still5 (seed 20261203, rider none) and still6 (seed 20261207, rider none) and still7 (seed 20261206, rider none) and still8 (seed 20261204, rider none) and still9 (seed 20261206, rider none) and still10 (seed 20261204, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. By the manager's ruling BUILD-41A, point 5 (b) (Dec 4, 2026, 12:42 AM MT), clip moved once, by its rule and by no hand: from the first chest of the ride that opens into an evolution to the one of them whose clip holds the most hands opened and closed, for the ruling's reason: a clip that shares its twenty seconds with the rider's shows the judge one thing twice; the move is logged as that ruling's. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands."
     },
     "screens-menus": {
       "name": "The menu screens",
@@ -884,7 +896,7 @@
           "ride": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 7, 2026, 11:21 AM MT on the data set 136ea754261b by `node tools/judged.mjs --set screens-menus`. Of clip, the route returning: its level LA1.1 is ridden by the tape of judged/la1-1-none-seed-20261202-phone-upright.json. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set screens-menus`. Of clip, the route returning: its level LA1.1 is ridden by the tape of judged/la1-1-none-seed-20261202-phone-upright.json. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands."
     },
     "game": {
       "name": "The whole game",
@@ -936,7 +948,7 @@
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 7, 2026, 11:21 AM MT on the data set 136ea754261b by `node tools/judged.mjs --set game`, recorded again: the data set is the one of the replays before (136ea754261b), the build moved from 0e7026a4d to c7b52d260; views moved: still4: second 802.833 to 803.283. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set game`, recorded again: the data set moved from 136ea754261b to facc23d8644e, the build moved from c7b52d260 to 4b557790d; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands."
     },
     "film": {
       "name": "The showcase film",

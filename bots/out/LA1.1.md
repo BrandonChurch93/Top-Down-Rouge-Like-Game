@@ -1,16 +1,16 @@
 # Dusk Knight riders, LA1.1 (land 1, level 1)
 
-20 seeds a rider (seeds 0 to 19), data 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, build be07ff522, cap row computer.
+20 seeds a rider (seeds 0 to 19), data 0147251edfa00ea45c7914f4270b10c3afccd85b8761c5821986d469b2a330ef, build 8d3a343f02, cap row computer.
 
-The rider of these rows (bots/policy.ts, the mends of Dec 2, 2026 after the first table): he rides for the nearest loose thing no body stands over; with nothing loose in sight he rides back to the nearest thing he left (the ground holds no more than `gem_merge_over` gems, and past it a kill's XP joins a gem already lying, however far); after a hit that landed he rides out through the bodies while the grace of that hit runs (BALANCE-feel.md l.251; the manager's word of 8:05 PM MT); every loose thing in sight pulls him, so a pile outweighs one gem; with nothing free to gather he fights an elite in sight, standing inside his first weapon's reach of it, and else rides round the crowd that stands over the gems. By the mends of Dec 3, 2026: a mark that carries an effect and never hurts is no attack to him; a food, a horn, a keg or a phial is his goal until he touches it, and a thing that lies nearer than his look ahead he rides onto; inside a locked ring a thing his look ahead cannot come to is no goal, and he rides round the boss. The rider of the first table (bots/out at c314eb5) did none of these but the first.
+The rider of these rows (bots/policy.ts, the mends of Dec 2, 2026 after the first table): he rides for the nearest loose thing no body stands over; with nothing loose in sight he rides back to the nearest thing he left (the ground holds no more than `gem_merge_over` gems, and past it a kill's XP joins a gem already lying, however far); after a hit that landed he rides out through the bodies while the grace of that hit runs (BALANCE-feel.md l.251; the manager's word of 8:05 PM MT); every loose thing in sight pulls him, so a pile outweighs one gem; with nothing free to gather he fights an elite in sight, standing inside his first weapon's reach of it, and else rides round the crowd that stands over the gems. By the mends of Dec 3, 2026: a mark that carries an effect and never hurts is no attack to him; a food, a horn, a keg or a phial is his goal until he touches it, and a thing that lies nearer than his look ahead he rides onto; inside a locked ring a thing his look ahead cannot come to is no goal, and he rides round the boss. He reckons his way through the body of a fight's boss, which the rules hold him at the rim of (the switch bossBody, which reckons that body as a solid of the field, is built and OFF in every ride of bots/ by the lead's ruling of Dec 7, 2026: with it on he cleared LA1.5 less often). The rider of the first table (bots/out at c314eb5) did none of these but the first.
 
 The harm these rows count is that of a test rider who is blind to a wind-up with no mark: he steers by a mark on the ground and by a shot alone, so a strike whose only warning is the body's wind-up (game-plan/ENEMIES-behaviours.md l.168, "No ground mark for a regular") lands on him where a player who reads the wind-up rides clear (the lead's ruling of Dec 6, 2026, 3:56 PM MT; a rider that draws for such a tell is a row of the balance pass of Phase 3).
 
-The window: 24 by 13.5 L (the wide window of config/showcase.json), its top HUD strip 19.2% of the height (src/ui/hud-top.ts l.375, hudTopShareOf, the block composed with the boss's bar, at Text 100%, last commit ba6d0dc61; a run is told the strip of the bar ahead by barOwedNow of the same file, as the app's step() tells it, and every view is the app's whole one (windowView of the same file: the HUD's parts over the field with it); the plan's share is 12%, game-plan/BALANCE-feel.md l.57), so hudTop 2.6 L in the start.
+The window: 24 by 13.5 L (the wide window of config/showcase.json), its top HUD strip 19.2% of the height (src/ui/hud-top.ts l.375, hudTopShareOf, the block composed with the boss's bar, at Text 100%, last commit 8d3a343f02; a run is told the strip of the bar ahead by barOwedNow of the same file, as the app's step() tells it, and every view is the app's whole one (windowView of the same file: the HUD's parts over the field with it); the plan's share is 12%, game-plan/BALANCE-feel.md l.57), so hudTop 2.6 L in the start.
 
 In the rules of this table when the line of the rules below shows main f4cdce11 or later (the lead's mails of Dec 2, 2026, 8:51 PM and 9:28 PM MT; trial t14): the field camera (B CAMERA 3 d78f899 and 4 fc82daf, B FIELD 2 85a7fec), and the boss's way-out mend (J WAY OUT 2e8c95c), which moves the check of the giant's Rally at the wall (STATED by the manager, not run here: it passes from 3.18 L where it passed from 2.79 L), so the giant's and the last boss's rows may have moved with it. The top HUD strip is the block as composed with the boss's bar (the manager's ruling of Dec 2, 2026, 9:16 PM MT).
 
-The rules under the riders: every module of src/sim/ is the real one. The tree holds main 82bb6099; the last commit of each module: rider e414482ad, field 511738627, weapons 56d2424af, enemies 469f1f447, director 24155e83a, boss d69dd2baa, cards 019ad5ff6, chests a8da4efba. The start of expected equals that of a rider played before it (on a new save the expected rider holds no rank, as the model's own cell reads): its rows are of the same runs, played once.
+The rules under the riders: every module of src/sim/ is the real one. The tree holds main c367cc51; the last commit of each module: rider 2e4d80291d, field 5117386277, weapons 25aebe5de1, enemies f5536d9f55, director dc3dc89ec3, boss 34061cb74b, cards 2e4d80291d, chests a8da4efba5. The start of expected equals that of a rider played before it (on a new save the expected rider holds no rank, as the model's own cell reads): its rows are of the same runs, played once.
 
 The words of LR93: met, the reading is inside its band; at the edge, it is outside but its 95% interval reaches the band; not met, the whole interval is outside. A row that reads not met is no failed check: it is listed with its lever and not tuned. The interval of a rate is Wilson's; the interval of a median is of its order statistics.
 
@@ -26,8 +26,8 @@ The words of LR93: met, the reading is inside its band; at the edge, it is outsi
 | Clear rate, lord, first attempt (l.48) | every rider | - | - | - | not this level | - |
 | Clear rate, lord, first attempt, a rider who skips the Revive and puts its 15,000 into ranks (l.49) | every rider | - | - | - | not this level | - |
 | Defeats before a lord falls, expected rider (l.50) | every rider | - | - | - | not this level | - |
-| Health lost per minute (median, before healing, share of maximum) (l.51) | none | 25 to 40% | 15.4 (300 seeds, l.24); the plan's file: 15.5 (l.24) | 10.3% (20 seeds, 95% 8 to 15; least 2.6, most 38.7) | not met | `graze`, `hit`, `heavy`, `crushing` (game-plan/BALANCE.md l.882) |
-| Health lost per minute (median, before healing, share of maximum) (l.51) | expected | 15 to 30% | 15.4 (300 seeds, l.25); the plan's file: 15.5 (l.25) | 10.3% (20 seeds, 95% 8 to 15; least 2.6, most 38.7) | at the edge | `wave_dmg_land_mult`, `lord_wave_dmg_land_mult`, `lord_hit_land_mult` (game-plan/BALANCE.md l.879) |
+| Health lost per minute (median, before healing, share of maximum) (l.51) | none | 25 to 40% | 15.4 (300 seeds, l.24); the plan's file: 15.5 (l.24) | 11.0% (20 seeds, 95% 8 to 15; least 2.6, most 38.7) | not met | `graze`, `hit`, `heavy`, `crushing` (game-plan/BALANCE.md l.882) |
+| Health lost per minute (median, before healing, share of maximum) (l.51) | expected | 15 to 30% | 15.4 (300 seeds, l.25); the plan's file: 15.5 (l.25) | 11.0% (20 seeds, 95% 8 to 15; least 2.6, most 38.7) | at the edge | `wave_dmg_land_mult`, `lord_wave_dmg_land_mult`, `lord_hit_land_mult` (game-plan/BALANCE.md l.879) |
 | Health lost per minute (median, before healing, share of maximum) (l.51) | all | 5 to 30% | 4.6 (300 seeds, l.26) | 1.1% (20 seeds, 95% 0.2 to 1.9; least 0, most 3.4) | not met | `lord_wave_dmg_land_mult` (game-plan/BALANCE.md l.885) |
 | Worst single minute (median) (l.52) | none | 60 to 90% | 39.5 (300 seeds, l.24); the plan's file: 40.0 (l.24) | 33.5% (20 seeds, 95% 20 to 50; least 9, most 56.4) | not met | none named (game-plan/BALANCE.md, "Targets met or not") |
 | Worst single minute (median) (l.52) | expected | 50 to 100% (lord levels may go over) | 39.5 (300 seeds, l.25); the plan's file: 40.0 (l.25) | 33.5% (20 seeds, 95% 20 to 50; least 9, most 56.4) | at the edge | `level_dmg_step`, `lord_hit_land_mult` (game-plan/BALANCE.md l.880) |
@@ -44,8 +44,8 @@ The words of LR93: met, the reading is inside its band; at the edge, it is outsi
 | Boss kill time, middle boss (l.56) | none | - | 25 s (300 seeds, l.24); the plan's file: 31 s (l.24) | 49 s (17 runs that won it of 20 seeds, 95% 25.8 to 100.1; least 18.8, most 117.5) | no band for this rider | - |
 | Boss kill time, middle boss (l.56) | expected | 30 to 70 s | 25 s (300 seeds, l.25); the plan's file: 31 s (l.25) | 49 s (17 runs that won it of 20 seeds, 95% 25.8 to 100.1; least 18.8, most 117.5) | met | - |
 | Boss kill time, middle boss (l.56) | all | 20 to 60 s | 14 s (300 seeds, l.26); the plan's file: 17 s (l.26) | 11.3 s (20 seeds, 95% 9.3 to 17.5; least 6.8, most 21.8) | not met | `giant_hp_share` first, then `hp_boss` or `boss_slot_mult` (the manager's addendum 004, Dec 2, 2026, 6:49 PM MT, rule 7; ruling O8) |
-| Boss kill time, last boss of a level (l.57) | none | - | 29 s (300 seeds, l.24); the plan's file: 28 s (l.24) | 30.8 s (17 runs that won it of 20 seeds, 95% 19.4 to 47.5; least 17.3, most 91) | no band for this rider | - |
-| Boss kill time, last boss of a level (l.57) | expected | 25 to 60 s | 29 s (300 seeds, l.25); the plan's file: 28 s (l.25) | 30.8 s (17 runs that won it of 20 seeds, 95% 19.4 to 47.5; least 17.3, most 91) | met | - |
+| Boss kill time, last boss of a level (l.57) | none | - | 29 s (300 seeds, l.24); the plan's file: 28 s (l.24) | 29.6 s (17 runs that won it of 20 seeds, 95% 19.4 to 47.2; least 17.3, most 91) | no band for this rider | - |
+| Boss kill time, last boss of a level (l.57) | expected | 25 to 60 s | 29 s (300 seeds, l.25); the plan's file: 28 s (l.25) | 29.6 s (17 runs that won it of 20 seeds, 95% 19.4 to 47.2; least 17.3, most 91) | met | - |
 | Boss kill time, last boss of a level (l.57) | all | 15 to 45 s | 15 s (300 seeds, l.26) | 14.1 s (20 seeds, 95% 10.7 to 18.3; least 7.8, most 22.4) | at the edge | none named (game-plan/BALANCE.md, "Targets met or not") |
 | Lord kill time (l.58) | every rider | - | - | - | not this level | - |
 | First level-up card (l.59) | none | - | 11 s (200 seeds, l.165) | 12.4 s (20 seeds, 95% 10.2 to 13.7; least 7.9, most 20.3) | no band for this rider | - |
@@ -86,10 +86,10 @@ An attack met is one that would have landed as the rider saw it; really avoided 
 | --- | --- | --- | --- | --- | --- | --- |
 | none | contact | 17460 | 13978 (80.1%) | 302 | 98.3% (98.1 to 98.5) | 0.8 |
 | none | tell | 510 | 427 (83.7%) | 26 | 94.9% (92.6 to 96.5) | 0.85 |
-| none | boss | 453 | 389 (85.9%) | 44 | 90.3% (87.2 to 92.7) | 0.86 |
+| none | boss | 454 | 390 (85.9%) | 45 | 90.1% (87.0 to 92.5) | 0.86 |
 | expected | contact | 17460 | 13978 (80.1%) | 302 | 98.3% (98.1 to 98.5) | 0.8 |
 | expected | tell | 510 | 427 (83.7%) | 26 | 94.9% (92.6 to 96.5) | 0.85 |
-| expected | boss | 453 | 389 (85.9%) | 44 | 90.3% (87.2 to 92.7) | 0.86 |
+| expected | boss | 454 | 390 (85.9%) | 45 | 90.1% (87.0 to 92.5) | 0.86 |
 | all | contact | 12401 | 9865 (79.6%) | 60 | 99.5% (99.4 to 99.6) | 0.8 |
 | all | tell | 345 | 298 (86.4%) | 11 | 96.8% (94.4 to 98.2) | 0.85 |
 | all | boss | 144 | 129 (89.6%) | 7 | 95.1% (90.3 to 97.6) | 0.86 |
@@ -156,11 +156,11 @@ The ground holds no more than `gem_merge_over` gems (400); past it the XP of a k
 | Event | none, all runs | expected, all runs | all, all runs | none, median a run | expected, median a run | all, median a run |
 | --- | --- | --- | --- | --- | --- | --- |
 | enemySpawned | 77583 | 77583 | 132717 | 4178.5 | 4178.5 | 6568 |
-| enemyHit | 177958 | 177958 | 215270 | 9447.5 | 9447.5 | 9990 |
+| enemyHit | 177955 | 177955 | 215270 | 9441 | 9441 | 9990 |
 | enemyKilled | 72712 | 72712 | 129983 | 3892 | 3892 | 6422.5 |
-| riderHit | 372 | 372 | 78 | 18 | 18 | 3 |
-| riderHealed | 3534 | 3534 | 290 | 157 | 157 | 4 |
-| pickupCollected | 58857 | 58857 | 131233 | 2843 | 2843 | 6592.5 |
+| riderHit | 373 | 373 | 78 | 18.5 | 18.5 | 3 |
+| riderHealed | 3533 | 3533 | 290 | 157 | 157 | 4 |
+| pickupCollected | 58856 | 58856 | 131233 | 2843 | 2843 | 6592.5 |
 | xpGained | 56865 | 56865 | 127769 | 2748 | 2748 | 6431.5 |
 | levelEarned | 463 | 463 | 661 | 25 | 25 | 33 |
 | handOpened | 408 | 408 | 622 | 21 | 21 | 31 |
@@ -182,28 +182,28 @@ The ground holds no more than `gem_merge_over` gems (400); past it the XP of a k
 | bossWarning | 34 | 34 | 40 | 2 | 2 | 2 |
 | fieldCleared | 34 | 34 | 40 | 2 | 2 | 2 |
 | ringLocked | 34 | 34 | 40 | 2 | 2 | 2 |
-| bossOpen | 504 | 504 | 162 | 24 | 24 | 8 |
+| bossOpen | 506 | 506 | 162 | 24 | 24 | 8 |
 | bossKilled | 34 | 34 | 40 | 2 | 2 | 2 |
 | quarterReached | 54 | 54 | 60 | 3 | 3 | 3 |
 | checkpoint | 2156 | 2156 | 2582 | 119 | 119 | 129 |
 | revivePrompt | 0 | 0 | 0 | 0 | 0 | 0 |
 | revived | 0 | 0 | 0 | 0 | 0 | 0 |
 | runEnded | 20 | 20 | 20 | 1 | 1 | 1 |
-| attackBeat | 21133 | 21133 | 7100 | 1057 | 1057 | 342.5 |
+| attackBeat | 21134 | 21134 | 7100 | 1057 | 1057 | 342.5 |
 | enemyBeat | 25 | 25 | 15 | 1 | 1 | 0.5 |
-| hazardEnded | 457 | 457 | 145 | 24 | 24 | 7 |
-| bossBeat | 355 | 355 | 169 | 14 | 14 | 8.5 |
+| hazardEnded | 458 | 458 | 145 | 24 | 24 | 7 |
+| bossBeat | 357 | 357 | 169 | 15 | 15 | 8.5 |
 | lordPhase | 0 | 0 | 0 | 0 | 0 | 0 |
 | lordKilled | 0 | 0 | 0 | 0 | 0 | 0 |
 | bossEscaped | 0 | 0 | 0 | 0 | 0 | 0 |
 | ringChanged | 0 | 0 | 0 | 0 | 0 | 0 |
 | ringFell | 34 | 34 | 40 | 2 | 2 | 2 |
-| weaponFired | 74740 | 74740 | 114820 | 3038 | 3038 | 5496.5 |
-| statusLaid | 33636 | 33636 | 42042 | 1662 | 1662 | 1963 |
-| riderMoved | 2969 | 2969 | 4289 | 143.5 | 143.5 | 206.5 |
-| riderTurned | 24742 | 24742 | 29662 | 1341.5 | 1341.5 | 1494 |
-| riderBumped | 471 | 471 | 110 | 23 | 23 | 4 |
-| propBroken | 294 | 294 | 375 | 16 | 16 | 19 |
+| weaponFired | 74700 | 74700 | 114820 | 3038 | 3038 | 5496.5 |
+| statusLaid | 33632 | 33632 | 42042 | 1660.5 | 1660.5 | 1963 |
+| riderMoved | 2973 | 2973 | 4289 | 144.5 | 144.5 | 206.5 |
+| riderTurned | 24743 | 24743 | 29668 | 1341.5 | 1341.5 | 1495 |
+| riderBumped | 473 | 473 | 110 | 23 | 23 | 4 |
+| propBroken | 293 | 293 | 375 | 16 | 16 | 19 |
 | itemDropped | 254 | 254 | 413 | 12 | 12 | 19.5 |
 | freezeEnded | 30 | 30 | 87 | 1 | 1 | 4 |
 | auraEnded | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -230,7 +230,7 @@ Rider none, 20 runs:
 | 7:00 to 8:00 | 6 | 0 | 11 | 51 | the touch of enemy_la1_gargoyle_hound (7, 30); the touch of enemy_la1_boar_raider (3, 15); the touch of enemy_la1_ironclad_captain (1, 6) |
 | 8:00 to 9:00 | 9 | 0 | 12 | 65 | the touch of enemy_la1_gargoyle_hound (11, 60); the touch of enemy_la1_boar_raider (1, 5) |
 | 9:00 to 10:00 | 6 | 0 | 16 | 90 | the touch of enemy_la1_gargoyle_hound (15, 80); Cut-in of enemy_la1_gargoyle_hound (1, 10) |
-| 10:00, the boss warning and fight | 13 | 0 | 26 | 309 | Overhead Smash of enemy_la1_siege_breaker_ogre (8, 145); Quake Stomp of enemy_la1_siege_breaker_ogre (16, 143); Breaker Charge of enemy_la1_siege_breaker_ogre (1, 16); the touch of enemy_la1_gargoyle_hound (1, 5) |
+| 10:00, the boss warning and fight | 13 | 0 | 27 | 323 | Overhead Smash of enemy_la1_siege_breaker_ogre (9, 162); Quake Stomp of enemy_la1_siege_breaker_ogre (16, 140); Breaker Charge of enemy_la1_siege_breaker_ogre (1, 16); the touch of enemy_la1_gargoyle_hound (1, 5) |
 
 Rider expected, 20 runs:
 
@@ -247,7 +247,7 @@ Rider expected, 20 runs:
 | 7:00 to 8:00 | 6 | 0 | 11 | 51 | the touch of enemy_la1_gargoyle_hound (7, 30); the touch of enemy_la1_boar_raider (3, 15); the touch of enemy_la1_ironclad_captain (1, 6) |
 | 8:00 to 9:00 | 9 | 0 | 12 | 65 | the touch of enemy_la1_gargoyle_hound (11, 60); the touch of enemy_la1_boar_raider (1, 5) |
 | 9:00 to 10:00 | 6 | 0 | 16 | 90 | the touch of enemy_la1_gargoyle_hound (15, 80); Cut-in of enemy_la1_gargoyle_hound (1, 10) |
-| 10:00, the boss warning and fight | 13 | 0 | 26 | 309 | Overhead Smash of enemy_la1_siege_breaker_ogre (8, 145); Quake Stomp of enemy_la1_siege_breaker_ogre (16, 143); Breaker Charge of enemy_la1_siege_breaker_ogre (1, 16); the touch of enemy_la1_gargoyle_hound (1, 5) |
+| 10:00, the boss warning and fight | 13 | 0 | 27 | 323 | Overhead Smash of enemy_la1_siege_breaker_ogre (9, 162); Quake Stomp of enemy_la1_siege_breaker_ogre (16, 140); Breaker Charge of enemy_la1_siege_breaker_ogre (1, 16); the touch of enemy_la1_gargoyle_hound (1, 5) |
 
 Rider all, 20 runs:
 

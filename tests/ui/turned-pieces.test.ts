@@ -30,8 +30,14 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * Counted anew by G2 on Dec 6, 2026 with the build's own 24 files of the Banish prompt (the key caps, the lead's
  * ruling of 10:23 PM MT; `banish_confirm` in CARRY.json's `build`): they hold 72 more (the field's turned tiles,
  * as the planning's 24 do), none with children.
+ * Counted anew by G2 on Dec 6, 2026 with chest_lock_in back in the carry (the lead's ruling of 9:43 PM MT, "comes
+ * back into the carry AS ONE PIECE WITH YOUR ROW when the show is wired", and his YES of 10:49 PM MT): its twelve
+ * files hold the 36 again, none with children.
+ * Counted anew by G2 on Dec 8, 2026 with the build's own 24 files of the Land view's open and cleared level that
+ * holds a weapon (the lead's ruling of 5:56 AM MT; `land_view` in CARRY.json's `build`): they hold 452 more (the
+ * dashes of the land's way, as the planning's 36 do), none with children.
  */
-const TURNED = 3791;
+const TURNED = 4279;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 

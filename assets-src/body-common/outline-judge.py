@@ -163,6 +163,8 @@ def main():
     said = json.load(open(os.path.join(OUT, 'OUTLINE.json')))
     if not said.get('judge') or said['hows'] != ['pair']:
         sys.exit('STOPPED: the stills are not of the judge\'s run (outline-still.mjs --judge)')
+    if said.get('only') or said.get('standing'):
+        sys.exit('STOPPED: the stills are of a measure\'s own run (--only or --standing), not of the judge\'s whole run')
     floors = json.load(open(os.path.join(ROOT, said['floors'])))
     settings = json.load(open(os.path.join(ROOT, 'src', 'data', 'settings.json')))
     strength = settings['edge_ivory_strength']['value']

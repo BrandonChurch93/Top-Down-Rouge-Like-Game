@@ -1,0 +1,308 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_stone_shadow.py out/work/floors/stone-mark/before out/work/floors/stone-mark/after \"main d84a114e (T57, Dec 7, 2:13 PM MT)\"",
+ "the_tree": "01c4febce402851fa7d195d71e0489969090a425",
+ "the_mend": "01c4febce402851fa7d195d71e0489969090a425",
+ "before_is": "the tree of the mend with src/world/floors/solids.ts of db72ec095f7b3a54fe4128e5c2137c01a80cafea",
+ "not_as_committed_when_the_stills_were_made": [
+  "?? assets-src/walls-la1/proof/block-shadow-faults.txt",
+  "?? assets-src/walls-la1/proof_block_shadow.py",
+  "?? tests/world/floors/dev/block-mark-still.mjs",
+  "?? tests/world/floors/dev/stone-mark-still.mjs",
+  "M src/world/floors/solids.ts",
+  "M tests/world/floors/dev/block.ts"
+ ],
+ "painters": {
+  "before": {
+   "src/world/floors/solids.ts": "10f5aa74057f6b5a2912c419785e338cc6ddcf8208bc5c04ec531a79eec3116c",
+   "src/world/floors/raised.ts": "8936ecce49b0e7ae0c0142534e13625c14f3c0154919627f0c202d631838326b",
+   "src/world/floors/look.ts": "f2eba004248da05c2b55c33627c6407dc3baba56b2f27ba9fb3e413cb2a2a424",
+   "src/world/floors/things.ts": "b7ae49a42a36a134fd7be3691a41381efce34b41d9a08abaf54a33f7305cf923"
+  },
+  "after": {
+   "src/world/floors/solids.ts": "7254f08dec12394133d8b93a0781baab4e4aa60b07ab58775a115ec0baaa2bdd",
+   "src/world/floors/raised.ts": "8936ecce49b0e7ae0c0142534e13625c14f3c0154919627f0c202d631838326b",
+   "src/world/floors/look.ts": "f2eba004248da05c2b55c33627c6407dc3baba56b2f27ba9fb3e413cb2a2a424",
+   "src/world/floors/things.ts": "b7ae49a42a36a134fd7be3691a41381efce34b41d9a08abaf54a33f7305cf923"
+  }
+ },
+ "main": "main d84a114e (T57, Dec 7, 2:13 PM MT)",
+ "GROW_px": 3,
+ "PLACE_px": 16,
+ "windows": [
+  {
+   "window": "wide",
+   "tick": 120,
+   "px_a_L": 106.667,
+   "the_stones_sizes_L": {
+    "small": 0.55,
+    "medium": 1,
+    "long": {
+     "half": 0.8,
+     "r": 0.5
+    }
+   },
+   "the_stones_at_px": {
+    "small": [
+     800.0,
+     433.9
+    ],
+    "medium": [
+     1199.9,
+     607.3
+    ],
+    "long": [
+     992.0,
+     785.9
+    ]
+   },
+   "the_knight_at_px": [
+    960.0,
+    583.2
+   ],
+   "the_knights_round_and_the_marked_stones_are_apart_L": 0.9,
+   "px_of_the_mark": 166228,
+   "px_of_each_stone_after": {
+    "small": 13531,
+    "medium": 39275,
+    "long": 63753
+   },
+   "px_of_the_stones_before": 65743,
+   "px_of_the_stones_after": 65710,
+   "px_that_differ_before_to_after": 645,
+   "of_them_at_each_stone": {
+    "small": 0,
+    "medium": 645,
+    "long": 0
+   },
+   "they_lie_in_px": [
+    1077,
+    573,
+    1135,
+    620
+   ],
+   "the_shadows_boxes_px": {
+    "small": [
+     713.5,
+     393.3,
+     886.5,
+     474.5
+    ],
+    "medium": [
+     1058.2,
+     549.1,
+     1341.5,
+     665.6
+    ],
+    "long": [
+     813.5,
+     715.8,
+     1170.5,
+     855.9
+    ]
+   },
+   "the_shadows_ovals_L": {
+    "small": [
+     1.265,
+     0.405
+    ],
+    "medium": [
+     2.3,
+     0.736
+    ],
+    "long": [
+     2.99,
+     0.957
+    ]
+   },
+   "their_light_before_of_255": 97.6,
+   "their_light_after_of_255": 98.8,
+   "lighter_after": 625,
+   "darker_after": 8,
+   "px_of_the_mark_in_the_marked_shadows_box_left_of_the_stones_middle": 9638,
+   "px_of_the_mark_right_of_it": 237,
+   "px_of_that_box_right_of_it": 9796,
+   "px_of_the_mark_in_each_shadows_box": {
+    "small": 0,
+    "medium": 16848,
+    "long": 0
+   },
+   "enemies_in_the_run": 8,
+   "the_levels_own_stones_within_6_L_of_the_knight": [],
+   "the_scenes_stand_in_painters_on_the_page": [
+    "level.enemy",
+    "level.enemy.form",
+    "level.enemy.flash",
+    "level.elite.going",
+    "level.weapon.trace"
+   ],
+   "px_of_each_shadows_box_darker_with_the_stones_than_without_after": {
+    "small": 5362,
+    "medium": 11901,
+    "long": 18204
+   },
+   "before": "out/work/floors/stone-mark/before/wide-stones.png",
+   "after": "out/work/floors/stone-mark/after/wide-stones.png",
+   "before_sha256": "d7066abe6cca14115a13b06ef90180783db743048f7b217f1bcda02537eb226c",
+   "after_sha256": "7acde6e39648b208a3b55149877eefcdf69d9f64885d09272b4ebc62a99d9f1a"
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 120,
+   "px_a_L": 128.589,
+   "the_stones_sizes_L": {
+    "small": 0.55,
+    "medium": 1,
+    "long": {
+     "half": 0.8,
+     "r": 0.5
+    }
+   },
+   "the_stones_at_px": {
+    "small": [
+     396.6,
+     1021.3
+    ],
+    "medium": [
+     878.7,
+     1230.4
+    ],
+    "long": [
+     628.1,
+     1445.6
+    ]
+   },
+   "the_knight_at_px": [
+    589.5,
+    1201.3
+   ],
+   "the_knights_round_and_the_marked_stones_are_apart_L": 0.9,
+   "px_of_the_mark": 207834,
+   "px_of_each_stone_after": {
+    "small": 17324,
+    "medium": 64491,
+    "long": 97288
+   },
+   "px_of_the_stones_before": 101242,
+   "px_of_the_stones_after": 101231,
+   "px_that_differ_before_to_after": 246,
+   "of_them_at_each_stone": {
+    "small": 0,
+    "medium": 246,
+    "long": 0
+   },
+   "they_lie_in_px": [
+    731,
+    1201,
+    760,
+    1250
+   ],
+   "the_shadows_boxes_px": {
+    "small": [
+     296.3,
+     976.3,
+     496.9,
+     1066.3
+    ],
+    "medium": [
+     711.8,
+     1164.1,
+     1045.5,
+     1296.7
+    ],
+    "long": [
+     416.8,
+     1365.1,
+     839.3,
+     1526.2
+    ]
+   },
+   "the_shadows_ovals_L": {
+    "small": [
+     1.265,
+     0.405
+    ],
+    "medium": [
+     2.3,
+     0.736
+    ],
+    "long": [
+     2.99,
+     0.957
+    ]
+   },
+   "their_light_before_of_255": 89.7,
+   "their_light_after_of_255": 90.3,
+   "lighter_after": 233,
+   "darker_after": 9,
+   "px_of_the_mark_in_the_marked_shadows_box_left_of_the_stones_middle": 14060,
+   "px_of_the_mark_right_of_it": 285,
+   "px_of_that_box_right_of_it": 14155,
+   "px_of_the_mark_in_each_shadows_box": {
+    "small": 0,
+    "medium": 22610,
+    "long": 0
+   },
+   "enemies_in_the_run": 8,
+   "the_levels_own_stones_within_6_L_of_the_knight": [],
+   "the_scenes_stand_in_painters_on_the_page": [
+    "level.enemy",
+    "level.enemy.form",
+    "level.enemy.flash",
+    "level.elite.going",
+    "level.weapon.trace"
+   ],
+   "px_of_each_shadows_box_darker_with_the_stones_than_without_after": {
+    "small": 9269,
+    "medium": 17832,
+    "long": 26242
+   },
+   "before": "out/work/floors/stone-mark/before/phoneUpright-stones.png",
+   "after": "out/work/floors/stone-mark/after/phoneUpright-stones.png",
+   "before_sha256": "46d40224d6784a542e29dbca8ee9d4d2505f6d5cb7240011dc3dc5cce0a0dc07",
+   "after_sha256": "655452e091104cdb73dbf01c3ccc4424725eef24887d56a7776611b8372d9c9f"
+  }
+ ],
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The standing stones' shadows under a mark, BEFORE (the painter of db72ec09) beside AFTER (01c4febc), LA1.4, the computer and the upright phone, main d84a114e (T57, Dec 7, 2:13 PM MT) - 3466x2771.jpg",
+   "bytes": 2823557,
+   "quality": 92,
+   "size": [
+    3466,
+    2771
+   ]
+  }
+ ],
+ "the_panels_cuts": [
+  {
+   "window": "wide",
+   "cut_px": [
+    692,
+    297,
+    1364,
+    862
+   ],
+   "near_cut_px": [
+    1000,
+    462,
+    1363,
+    697
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "cut_px": [
+    266,
+    856,
+    1076,
+    1538
+   ],
+   "near_cut_px": [
+    638,
+    1055,
+    1075,
+    1338
+   ]
+  }
+ ]
+}

@@ -12,7 +12,7 @@ import {
   EVENT_TYPES, MODULE_NAMES, NO_TICK, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, directorWordsStray, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
   figureStrays, frontStrays, gatePassStrays, groundStrays, makerStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, riderHitPosStrays, seenStrays, sentStrays, shapeShowStrays, shotStrays, sinceTurnStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
 } from '../../../src/sim/index';
-import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
+import type { CapRowName, InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
 import type { FillFacts } from './fills';
 import { markFaults, markLine, newMarkFacts, newMarkWatch } from './marks';
@@ -1098,11 +1098,20 @@ export class HandRider implements BedRider {
   }
 }
 
-/** The steer at the nearest body, at full tilt on the steer's grid (the first of the list where two are as near); null with no body on the field. */
+/**
+ * The steer at the nearest body, at full tilt on the steer's grid (the first of the list where two are as
+ * near); null with no body on the field.
+ * A PART THAT IS NO TARGET IS NO BODY HERE (Enemy.form 'part', Enemy.targetable false): it cannot be struck,
+ * and a rider who steers at it stands on it to the ride's end (found Dec 7, 2026, on LA3.8: the Drowned
+ * Bell-Captain's clapper stands through his whole fight and is a target only in its window). A part that is
+ * a target is ridden at, and every other body as before, a target or not.
+ * tests/sim/integration/fight-rider-part.test.ts holds it.
+ */
 function bodyWay(state: State): (InputBody & { type: 'steer' }) | null {
   let near = Infinity;
   let way: readonly [number, number] | null = null;
   for (const enemy of state.enemies) {
+    if (enemy.form === 'part' && !enemy.targetable) continue;
     const dx = enemy.pos.x - state.rider.pos.x;
     const dy = enemy.pos.y - state.rider.pos.y;
     const d = hypot(dx, dy);
@@ -1116,8 +1125,8 @@ function bodyWay(state: State): (InputBody & { type: 'steer' }) | null {
 
 /**
  * THE BED'S FIGHTER: a rider who is in every fight a level sends. At every asking with no reward open he
- * says one thing, the steer at the nearest body at full tilt on the steer's grid (bodyWay), to the ride's
- * end; with no body on the field he says nothing; a hand, a chest and the prompt he answers as the bed's
+ * says one thing, the steer at the nearest body at full tilt on the steer's grid (bodyWay: a part that is
+ * no target is no body to him), to the ride's end; with no body on the field he says nothing; a hand, a chest and the prompt he answers as the bed's
  * riders do, and gives no steer under them. He seeks no gem and turns from no body and round no solid: a
  * ride of his that is not kept alive ends where the bodies end it. HandRider is NOT he: that rider steers
  * at the nearest body only until the reward he waits for and gives no steer after it.
@@ -1420,13 +1429,15 @@ export interface BedOptions {
   modules?: Modules;
   /** The start of the run; firstRideStart() when not given. */
   start?: RunStart;
+  /** The cap row of the run's window (BALANCE.md l.303); the computer's when not given. */
+  capRow?: CapRowName;
 }
 
 /** Ride a whole run of the first level and watch every tick. */
 export function bedRun(name: string, seed: number, rider: BedRider, options: BedOptions = {}): BedRun {
   const spy = spyOn(options.modules ?? buildModules());
   const cap = options.capSteps ?? CAP_STEPS;
-  const sim = createSim(options.start ?? start, seed, 'computer', spy.modules);
+  const sim = createSim(options.start ?? start, seed, options.capRow ?? 'computer', spy.modules);
   spy.take(); // the inits
   const facts = newFacts();
   const faults: string[] = [];

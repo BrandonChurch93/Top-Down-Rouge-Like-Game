@@ -23,16 +23,35 @@
 //   the gold (game-plan/BALANCE.md l.391 to l.403): banked is the sum of the lines and what the end says;
 //     `quarter_bonus` times the marks, `clear_bonus`, `first_clear_bonus` (the start says the level was not
 //     cleared before), and `boss_gold_pile` times the fights KILLED (an escape pays no pile), each times
-//     what gold is multiplied by (`land_gold_step` and the rider's Gold gain, read at every step).
+//     what gold is multiplied by (`land_gold_step` and the rider's Gold gain, read at every step);
+//   the gems (game-plan/BALANCE.md l.947, "Experience per kill"; game-plan/BALANCE-build.md l.126; watched
+//     and asked by tests/data/gems-asked.ts, which says at its head what is asked of each kind of step): at
+//     every step of live play the experience on the ground, with what was told collected, moves by the
+//     setting of each body he killed and by nothing else; and what the first level cannot show, the step a
+//     Runner escapes (game-plan/BALANCE.md l.407: "the ring breaks into gems worth 0.75 of a level
+//     (`runner.escape_payout_levels`"): it lays that setting times the cost of the level he stands at, the
+//     cost as the plan's model printed it (game-plan/model/balance_model_output.txt l.5);
+//   the health a body comes with (game-plan/BALANCE.md l.236 to l.240, l.939, l.940, l.959; kept and asked
+//     by tests/data/health-asked.ts, which says at its head what is asked of each kind of body): its class's
+//     setting times the clock's, the level's and the land's factor, and what the first level cannot show: a
+//     level's factor that is no 1, a body of every regular class, and an elite that withdraws at a warning
+//     and returns (game-plan/ENEMIES-bosses.md l.70: "each keeping its own health") with the full health
+//     and the health it withdrew with, not grown anew;
+//   the hits on him (game-plan/BALANCE.md l.87 to l.93, l.242, l.936; asked by tests/data/hits-asked.ts,
+//     which says at its head what is asked and on which lands): every hit, whoever struck, carries its
+//     class's setting (`graze`, `hit`, `heavy`, `crushing`) times the level's and the land's step of damage
+//     (`level_dmg_step`, `land_dmg_step`), which on this level is no 1.
 //
 // THE BED: the game's own first start laid on that level, kept alive (CONTRACT 3, RunStart.keptAlive), the
 // real modules, a knight who gives no steer, an overlay answered as the test bed's rider does
 // (tests/sim/integration/bed.ts, EveryTickRider). One seed, the test's own: some fifty thousand ticks.
 //
 // NOT held here, MEASURED on Dec 7, 2026 and printed by the test: how long each fight takes a knight who
-// stands (53.2 s, an escape 36.5 s after its warning, 160.4 s), the gold banked (916), the chests dropped
-// (4: he kills three of the five elites; the plan's 7 is the expected rider's, the riders' table's to
-// judge). A knight who steers. What a screen shows.
+// stands (53.2 s, an escape 36.5 s after its warning, 123.3 s), the gold banked (916), the chests dropped
+// (4; the level has 5 elites and 2 fights before its last, and the plan's 7 is the expected rider's, the
+// riders' table's to judge). A knight who steers. What a screen shows. Of the gems: 64 kills of a called
+// body that paid nothing, 99 steps in which a body gone by no kill of his laid 342 in all, 8 steps not asked
+// (a body that came and was killed inside one step), the escape's 160.50 (0.75 of level 13's 214).
 // No number of the game is typed.
 import { describe, expect, it } from 'vitest';
 import { bossTimesS, eliteTimesS, quarterBonusMarksS, settingNumber, settings, views } from '../../src/data/index';
@@ -41,6 +60,12 @@ import type { EndRoute, Gold, RunEnd, RunStart, SimEvent } from '../../src/sim/c
 import { ticksOf } from '../../src/sim/contract/ticks';
 import { buildModules, createSim } from '../../src/sim/index';
 import { EveryTickRider } from '../sim/integration/bed';
+import { GemWatch, askGems, gemsTold } from './gems-asked';
+import type { GemStep } from './gems-asked';
+import { HealthWatch, askHealth, healthTold } from './health-asked';
+import type { Born } from './health-asked';
+import { askHits, hitsTold } from './hits-asked';
+import { KnightWatch, askKnight, knightTold } from './knight-asked';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit. This runs the game's own loop.
 const RUNS_THE_LOOP_MS = 240_000;
@@ -68,7 +93,7 @@ describe('the first level of three fights comes to its end where the data says, 
   const seconds = (ticks: number): string => (ticks / ticksOf(1)).toFixed(1);
 
   /** The one ride, kept: every event, each with the wave clock of its step; the end; the gold; the least and the most the gold was multiplied by. */
-  interface Ride { events: Stamped[]; end: RunEnd | null; gold: Gold; least: number; most: number }
+  interface Ride { events: Stamped[]; end: RunEnd | null; gold: Gold; least: number; most: number; gems: GemStep[]; born: Born[]; knight: KnightWatch }
   let kept: Ride | null = null;
   function ride(): Ride {
     if (kept) return kept;
@@ -84,14 +109,25 @@ describe('the first level of three fights comes to its end where the data says, 
     const land = 1 + settingNumber('land_gold_step') * (state.meta.level.land - 1);
     let least = land * state.build.derived.goldMult;
     let most = least;
+    // The experience on the ground, watched step by step (tests/data/gems-asked.ts).
+    const watch = new GemWatch(state);
+    // The health each body comes with, kept as it comes (tests/data/health-asked.ts).
+    const health = new HealthWatch(state);
+    // The knight's own health, watched step by step (tests/data/knight-asked.ts).
+    const knight = new KnightWatch(state);
     for (let steps = 0; state.run.end === null && steps < cap; steps += 1) {
+      watch.before();
+      knight.before();
       const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [{ type: 'steer', x: 0, y: 0 }]);
+      watch.after(report.events);
+      health.after(report.events);
+      knight.after(report.events);
       for (const e of report.events) events.push({ e, wave: state.clock.wave });
       const by = land * state.build.derived.goldMult;
       if (by < least) least = by;
       if (by > most) most = by;
     }
-    kept = { events, end: state.run.end, gold: state.gold, least, most };
+    kept = { events, end: state.run.end, gold: state.gold, least, most, gems: watch.steps, born: health.born, knight };
     return kept;
   }
 
@@ -196,5 +232,54 @@ describe('the first level of three fights comes to its end where the data says, 
       const next = warnings.find((w) => w.e.tick > s.e.tick);
       if (next) expect(next.wave - s.wave, `${s.e.kind} at ${seconds(s.wave)} s`).toBeGreaterThanOrEqual(clear);
     }
+  }, RUNS_THE_LOOP_MS);
+
+  it('lays for each body he kills a gem of its own setting, and for each escape runner.escape_payout_levels of a level', () => {
+    const { events, gems } = ride();
+    // Every step is asked by tests/data/gems-asked.ts (askGems), which says at its head what is asked of each kind of step.
+    const tally = askGems(gems);
+    expect(tally.exact).toBeGreaterThan(0);
+    expect(tally.settlingSteps).toBeGreaterThan(0);
+    expect(tally.settled).toBeCloseTo(0, 6);
+    // Every escape the ride told is asked: none fell past the end of the model's list of levels.
+    expect(tally.escapes.length).toBe(of(events, 'bossEscaped').length);
+    console.log(`three-fight level whole, seed ${SEED}: the gems: ${gemsTold(tally)}`);
+  }, RUNS_THE_LOOP_MS);
+
+  it('lets every hit on him carry its class\'s setting times the level\'s and the land\'s step of damage, whoever struck', () => {
+    const { events } = ride();
+    // Every hit is asked by tests/data/hits-asked.ts (askHits), which says at its head what is asked and on which lands.
+    const tally = askHits(of(events, 'riderHit').map((h) => ({ wave: h.wave, class: h.e.class, raw: h.e.raw, attack: h.e.attack })), level);
+    console.log(`three-fight level whole, seed ${SEED}: the hits: ${hitsTold(tally)}`);
+    // A knight who stands is hit: every hit the ride told is asked.
+    expect(of(events, 'riderHit').length).toBeGreaterThan(0);
+    expect([...tally.names.values()].reduce((a, b) => a + b, 0)).toBe(of(events, 'riderHit').length);
+    // Of use on this level: it is no first level of its land, so the level's step makes more than 1.
+    expect(tally.factor).toBeGreaterThan(1);
+  }, RUNS_THE_LOOP_MS);
+
+  it('moves his health by nothing but the hits and the heals it tells, each hit taking what the plan\'s formula gives and each kind of heal within its cap', () => {
+    const { events, knight } = ride();
+    // The account is asked by tests/data/knight-asked.ts (askKnight), which says at its head what is asked.
+    const tally = askKnight(knight, start.keptAlive === true);
+    console.log(`three-fight level whole, seed ${SEED}: the knight: ${knightTold(tally)}; ${knight.steps.length} steps touched his health, ${knight.quiet} did not`);
+    expect(tally.hits).toBe(of(events, 'riderHit').length);
+    expect([...tally.heals.values()].reduce((a, h) => a + h.count, 0)).toBe(of(events, 'riderHealed').length);
+    expect(tally.hits).toBeGreaterThan(0);
+  }, RUNS_THE_LOOP_MS);
+
+  it('brings each body with its class\'s health times the clock\'s, the level\'s and the land\'s factor, an elite with its share of hp_elite, and a returned elite with what it withdrew with', () => {
+    const { events, born } = ride();
+    // Every body is asked by tests/data/health-asked.ts (askHealth), which says at its head what is asked of each kind.
+    const tally = askHealth(born, level);
+    console.log(`three-fight level whole, seed ${SEED}: the health: ${healthTold(tally)}`);
+    expect([...tally.names.values()].reduce((a, b) => a + b, 0)).toBeGreaterThan(0);
+    // Every elite the ride told arrived is asked, and every one it told returned.
+    const shared = [...tally.shared.values()].reduce((a, b) => a + b, 0);
+    expect(shared + tally.unshared).toBe(of(events, 'eliteArrived').length);
+    expect(tally.returns).toBe(of(events, 'eliteReturned').length);
+    // Of use on this level: it is no first level of its land, so the level's factor is no 1, and the clock's grew.
+    expect(level.level).toBeGreaterThan(first.level);
+    expect(tally.most).toBeGreaterThan(tally.least);
   }, RUNS_THE_LOOP_MS);
 });

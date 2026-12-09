@@ -1,0 +1,125 @@
+KIT 107, the red before the cure. Run on the head 45b5b7d6 of agent/world-kit-boss-plate with the new file tests/world/kit/ui_kit.let_go.test.ts alone in the tree, Dec 7, 2026, 1:40 PM MT (the clock read before the run): npx vitest run tests/world/kit/ui_kit.let_go.test.ts
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.let_go.test.ts (10 tests | 6 failed) 2711ms
+   ❯ the pictures a ride's screen waits for and no code draws yet are let go (5)
+     × the list is the lead's four, each with his ruling, what proves it undrawn and what takes it off the list 7ms
+     × each is a row a ride's screen waits for, named by no carried layout, and it is held for the menus, the pack's word too 732ms
+     ✓ no other row of the register names one of them in a field, as banner.danger names its taller plate; and that plate and the three the show draws stay of a run 9ms
+     ✓ no file of code under src names one of them by its whole name 384ms
+     × the working out refuses a list that is no longer true: a name with no row, one nothing waits for, one another row names 708ms
+   ❯ the kept chest ribbon, which the composer lays as its tall kind, is let go (5)
+     × the script reads the composer's own table of tall kinds, and the table names the tall ribbon on every screen of a ride that lays the kept one 1ms
+     ✓ every such plate of those screens has a box, so the composer's swap takes it (src/ui/strip-words.ts tallKinds leaves a plate with no box as laid) 38ms
+     ✓ the register holds both pictures, the tall one the higher, as the composer asks before it swaps 0ms
+     × the kept file is held for the menus by both its rows, the tall one for a run; no screen over a land lays the kept one 823ms
+     × on a made tree: a screen of a ride that lays the kept plate with no tall kind in the table holds it for a run, and with one holds the tall picture 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.let_go.test.ts > the pictures a ride's screen waits for and no code draws yet are let go > the list is the lead's four, each with his ruling, what proves it undrawn and what takes it off the list
+AssertionError: pipeline/art/ui_kit.mjs exports NOT_DRAWN_YET: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.let_go.test.ts:72:76
+     70| describe('the pictures a ride\'s screen waits for and no code draws ye…
+     71|   it('the list is the lead\'s four, each with his ruling, what proves …
+     72|     expect(NOT_DRAWN_YET, 'pipeline/art/ui_kit.mjs exports NOT_DRAWN_Y…
+       |                                                                            ^
+     73|     expect(Object.keys(NOT_DRAWN_YET!).sort()).toEqual(THE_FOUR);
+     74|     for (const [name, row] of Object.entries(NOT_DRAWN_YET!)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.let_go.test.ts > the pictures a ride's screen waits for and no code draws yet are let go > each is a row a ride's screen waits for, named by no carried layout, and it is held for the menus, the pack's word too
+AssertionError: icon.chevrons.danger: expected 'run' to be 'menus' // Object.is equality
+
+Expected: "menus"
+Received: "run"
+
+ ❯ tests/world/kit/ui_kit.let_go.test.ts:90:31
+     88|       expect(held.askedBy.get(row!.file), `${name}: no carried layout …
+     89|       expect((row!.built_into ?? []).length, name).toBe(0);
+     90|       expect(row!.hold, name).toBe(MENUS);
+       |                               ^
+     91|       expect(holdOfFile.get(row!.file), name).toBe(MENUS);
+     92|       // The file is its own: no other row lays it, so the word is not…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.let_go.test.ts > the pictures a ride's screen waits for and no code draws yet are let go > the working out refuses a list that is no longer true: a name with no row, one nothing waits for, one another row names
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/world/kit/ui_kit.let_go.test.ts:129:76
+    127|     };
+    128|     const one = THE_FOUR[3]!;
+    129|     expect(faults((p) => { delete p[one]; }).some((f) => f.includes(on…
+       |                                                                            ^
+    130|     expect(faults((p) => { delete p[one]!.awaited_by; }).some((f) => f…
+    131|     expect(faults((p) => { p['banner.danger']!.words!.taller = one; })…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.let_go.test.ts > the kept chest ribbon, which the composer lays as its tall kind, is let go > the script reads the composer's own table of tall kinds, and the table names the tall ribbon on every screen of a ride that lays the kept one
+AssertionError: pipeline/art/ui_kit.mjs exports TALL_TABLE: expected undefined to be 'src/ui/tail-plates.json' // Object.is equality
+
+- Expected:
+"src/ui/tail-plates.json"
+
++ Received:
+undefined
+
+ ❯ tests/world/kit/ui_kit.let_go.test.ts:144:70
+    142|
+    143|   it('the script reads the composer\'s own table of tall kinds, and th…
+    144|     expect(TALL_TABLE, 'pipeline/art/ui_kit.mjs exports TALL_TABLE').t…
+       |                                                                      ^
+    145|     expect(laying.length).toBeGreaterThan(0);
+    146|     for (const s of laying) expect(table[s]?.[key], `${s} lays ${key}`…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.let_go.test.ts > the kept chest ribbon, which the composer lays as its tall kind, is let go > the kept file is held for the menus by both its rows, the tall one for a run; no screen over a land lays the kept one
+AssertionError: section.strip: expected 'run' to be 'menus' // Object.is equality
+
+Expected: "menus"
+Received: "run"
+
+ ❯ tests/world/kit/ui_kit.let_go.test.ts:163:83
+    161|     const held = holdsOf(ROOT, parts) as Held;
+    162|     expect(parts[RIBBON.row]!.file).toBe(parts[RIBBON.part]!.file);
+    163|     for (const name of [RIBBON.part, RIBBON.row]) expect(parts[name]!.…
+       |                                                                                   ^
+    164|     expect(holdOfFile.get(parts[RIBBON.row]!.file)).toBe(MENUS);
+    165|     expect(parts[RIBBON.tall]!.hold).toBe(RUN);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.let_go.test.ts > the kept chest ribbon, which the composer lays as its tall kind, is let go > on a made tree: a screen of a ride that lays the kept plate with no tall kind in the table holds it for a run, and with one holds the tall picture
+AssertionError: expected 'run' to be 'menus' // Object.is equality
+
+Expected: "menus"
+Received: "run"
+
+ ❯ tests/world/kit/ui_kit.let_go.test.ts:191:48
+    189|       mkdirSync(join(root, 'src/ui'), { recursive: true });
+    190|       writeFileSync(join(root, TALL_TABLE ?? 'src/ui/tail-plates.json'…
+    191|       expect(hold().get('kit/strip.iron.png')).toBe(MENUS);
+       |                                                ^
+    192|       expect(hold().get('kit/strip.iron.tall.png')).toBe(RUN);
+    193|       // Another screen of a ride lays the kept one and the table name…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 4 passed (10)
+   Start at  20:40:57
+   Duration  6.94s (import 59%, tests 40%, transform 1%)
+

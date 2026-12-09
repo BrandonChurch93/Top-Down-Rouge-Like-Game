@@ -250,8 +250,8 @@ export interface DrawItem {
   bounds: Bounds | undefined;
   /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as (src/contracts/world.ts,
-   * WorldItem.picture; OWED O722): undefined = the first (FIRST_PICTURE). A regular on a level of the tougher
-   * tier: the further one (FURTHER_PICTURE). A lord: the fight's phase from the second on. The stand-ins
+   * WorldItem.picture; OWED O722): undefined = the first (FIRST_PICTURE). A body that carries the word of its
+   * tougher form (Enemy.tougher, read bare; model.ts, pictureOf): the further one (FURTHER_PICTURE). A lord: the fight's phase from the second on. The stand-ins
    * read it not at all (the lead's order of Dec 3, 2026, 8:33 PM MT: "the page draws the first picture
    * until a painter has a further one (no stand-in tint of your own for it)").
    */
@@ -349,6 +349,16 @@ export interface DrawItem {
    * the cap". The scene's own word: no painter reads it. Undefined on every other item; there is no false.
    */
   noCap: true | undefined;
+  /**
+   * kind warning: THE EVENT IT WARNS OF. On the warning of an event of the level (model.ts, hazard: a mark
+   * that deals nothing and has no effect), the director's own word of the event, `own.event` of the hazard
+   * as it stands (src/sim/director/index.ts, EVENT_KINDS, markEvent): 'stampede' on the lane, 'ring' on the
+   * Ring and on each of its arcs, 'ambush' on a Landing ring. By it the dim and `sink.inMark` know the
+   * warning that thins the listed looks as a danger mark does (in-mark.ts, isEventMark; row O2126, the
+   * lead's rulings of Dec 8, 2026, 2:32 and 2:55 PM MT). The scene's own word: no painter reads it.
+   * Undefined where the hazard says no event, and on every other item.
+   */
+  event: string | undefined;
   /**
    * kind hazard: THE EDGES OVER THE WEAPONS' SHAPES (the lead's rulings of Dec 6, 2026, 9:57 and 10:03 PM MT,
    * on game-plan/ENEMIES-lords.md l.31: "draw marks above weapon effects, never over the rider"; the fault:
@@ -538,8 +548,10 @@ export function isLined(h: Hazard): boolean {
 export const FIRST_PICTURE = 1;
 export const FURTHER_PICTURE = FIRST_PICTURE + 1;
 /**
- * The level of a land from which its regulars are of the tougher tier (game-plan/BALANCE.md l.958, the
- * setting `tier2_from_level`; the rules read the same setting, src/sim/enemies/reads.ts).
+ * The level of a land from which its tougher forms come (game-plan/BALANCE.md l.958, the setting
+ * `tier2_from_level`; the rules read the same setting, src/sim/enemies/reads.ts). Since Dec 7, 2026 it says
+ * the picture of no body (a body's own word does, Enemy.tougher; model.ts, pictureOf): it says from which
+ * level the list of a level's bodies holds both pictures of a regular (level-looks.ts).
  */
 export function tougherFromLevel(): number {
   return settingNumber('tier2_from_level');
@@ -551,7 +563,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined, spin: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
   };
 }
 
@@ -1260,6 +1272,24 @@ export function shuffleDustTicks(): number {
   return ticksOf(Number(soundCues[SHUFFLE_STEP_CUE].length_s));
 }
 /**
+ * THE BADGER'S HOOF DUST (the lead's row of Dec 7, 2026, 12:39 PM MT, on the effects' painter's word of 12:30
+ * PM MT; game-plan/boss-cards/LA1-borderland-keep.md l.93, "Through each throw's tell its nose and whiskers
+ * twitch toward the rider's hoofbeats, and a small ring of hoof-dust puffs under the horse with every stride.
+ * When the horse stops, the puffs stop"):
+ * "a ring of the look hoofDust for each stride of the gallop that falls while a tell of the Keg Lob is on and
+ * the knight is not still; the stride by the exported pair of the effects painter, strideFallsOn(tick) and
+ * strideTicks() of src/world/effects/hoof.ts ..., no formula copied; the still knight read through the reader
+ * of the boss builder, holdStillOwn(fight), never the bag by its key ...; x, y his ground place on that step,
+ * never moved; size his radius; facing that of his item; stateSince the step of the stride; listed under the
+ * danger marks and the bodies, over the floor, as shuffleDust; NONE born from the step he stands."
+ * THE ITEM: kind `ring`, look `hoofDust`, a look of its own on the kind and in no list of the effects' (as
+ * RING_SHUFFLE_DUST is; a painter is named for it by ('ring', RING_HOOF_DUST)): `x`, `y` the knight's place of
+ * the stride's tick; `size` his radius; `facing` the facing his own item says on that tick; `stateSince` the
+ * stride's tick; `t` the share gone of one stride of the gallop (strideTicks(), the item's life); `id` its
+ * own; `flags` 0, under Reduce motion too. What decides a stride is born is hoof-dust.ts, with its PICKS.
+ */
+export const RING_HOOF_DUST = 'hoofDust';
+/**
  * WHETHER `angle` TELLS A WAY, in `size2` of a ring of the look `stoneBounce` (src/contracts/world.ts, the
  * sentence at that look: "`size2` 1 where `angle` is told, `size2` 0 and `angle` 0 where it is not. So a
  * painter reads `size2` before `angle`"): the contract's two words, no number of the game.
@@ -1747,9 +1777,39 @@ export function wingOpenSteps(): number {
   return Math.ceil(to);
 }
 
-/** True for a weapon's shape that lies on the ground (GROUND_SHAPE_LOOKS). */
-export function isGroundShape(look: string): boolean {
-  return GROUND_SHAPE_LOOKS.includes(look);
+/** The Cathedral of Dawn: the look of its shapes, the fusion's id (src/sim/weapons/cathedral_of_dawn.ts). */
+export const CATHEDRAL_LOOK = 'cathedral_of_dawn';
+
+/**
+ * The knight's weapons' shapes that lie on the ground by their look AND the kind of their shape, where the
+ * look alone does not say it (GROUND_SHAPE_LOOKS holds the looks that lie on the ground whatever their
+ * shape). Written as SHAPES_UNDER_THE_KNIGHT is.
+ * THE CATHEDRAL OF DAWN'S SMOKE (the keeper's row O2110; the lead's order of Dec 8, 2026, 12:09 PM MT, term
+ * (a): "known apart by what the rules say, the look and the kind of the shape, as SHAPES_UNDER_THE_KNIGHT
+ * pairs them ..., by no guess from a size or a place"): the fusion says its smoke as a circle that goes with
+ * the knight and every beam of its star, and every tell of one, as a box (cathedral_of_dawn.ts: `show(f,
+ * 'smoke', circle)`, `flash(f, 'beam…', shapeBox)`, `show(f, 'tell…', shapeBox)`), all by the one look. The
+ * circle lies with the ground looks: under the bodies, in the ground looks' one layer under their one cap
+ * (game-plan/BALANCE-weapons.md l.1211, "never draw above this opacity anywhere"), by their stand-in (term
+ * (d)), and inside a danger mark as they lie; never in the Censer's smoke's own layer (isSmokeLook is the
+ * Censer's alone; kit/addenda/049, rule 3). The boxes stay over the bodies as they were (term (b)).
+ * tests/scenes/level/cathedral-ground.test.ts reads the kinds from the rules' own shapes. To undo: an empty
+ * list.
+ */
+export const SHAPES_ON_THE_GROUND: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  [CATHEDRAL_LOOK, 'circle'],
+];
+
+/**
+ * True for a weapon's shape that lies on the ground: by its look alone (GROUND_SHAPE_LOOKS), or by its look
+ * and the kind of its shape (SHAPES_ON_THE_GROUND). The kind is the rules' own (WeaponShape.shape.kind), as
+ * the item keeps it (DrawItem.shape); asked without one, a look of the pairs is no ground look.
+ */
+export function isGroundShape(look: string, kind?: string): boolean {
+  if (GROUND_SHAPE_LOOKS.includes(look)) return true;
+  if (kind === undefined) return false;
+  for (const [l, k] of SHAPES_ON_THE_GROUND) if (l === look && k === kind) return true;
+  return false;
 }
 
 /**
@@ -1927,6 +1987,67 @@ export const CHANNEL_WHOLE = 255;
  */
 export function groundShownAt(): number {
   return Math.floor(groundAlphaMax() * CHANNEL_WHOLE) / CHANNEL_WHOLE;
+}
+
+/**
+ * THE CENSER'S SMOKE OUTSIDE A MARK (kit/addenda/022, rule 1, and 049, rules 1 and 5; the lead's order of
+ * Dec 8, 2026, 11:17 AM MT: "look censer, base and Thurible, not mutation_holy"). The look its smoke is listed
+ * by: the Censer's id of the data, in both its forms (GROUND_SHAPE_LOOKS holds it).
+ */
+export const SMOKE_LOOK = 'censer';
+
+/** True for the look of the Censer's smoke. */
+export function isSmokeLook(look: string): boolean {
+  return look === SMOKE_LOOK;
+}
+
+/**
+ * The most the Censer's smoke is drawn at where no danger mark as painted lies under it
+ * (`censer_smoke_alpha_max_outside_mark`). A share above 0, 1 at most.
+ */
+export function smokeAlphaMax(): number {
+  const most = settingNumber('censer_smoke_alpha_max_outside_mark');
+  if (!(most > 0) || most > 1) throw new Error(`The most opacity of the Censer's smoke outside a mark is a share above 0 and 1 at most, got ${most}`);
+  return most;
+}
+
+/**
+ * The strength the smoke's own layer is shown at (view.ts, SMOKE_LAYER): its most brought down to a whole
+ * step of a screen's channel, as the ground looks' is (groundShownAt) and for its reason.
+ */
+export function smokeShownAt(): number {
+  return Math.floor(smokeAlphaMax() * CHANNEL_WHOLE) / CHANNEL_WHOLE;
+}
+
+/**
+ * The strength the ground looks' texture is drawn at INTO the smoke's, where a smoke's layer stands (the
+ * lead's word of Dec 8, 2026, 11:31 AM MT on rule 4 of addendum 022: "nest them ... so that the others alone
+ * stand at 0.35, the smoke alone at 0.45, and the two together never over 0.45"): the ground looks' most over
+ * the strength the smoke's texture is shown at, brought down to a whole step of a channel. The two strengths
+ * one after the other are then at or under the ground looks' most on every pixel.
+ * Where the smoke's setting is not over the ground looks' most the share is the whole, and the other ground
+ * looks stand under the smoke's setting while a smoke stands: never over either.
+ */
+export function groundUnderSmokeAt(): number {
+  return Math.min(1, Math.floor((groundAlphaMax() / smokeShownAt()) * CHANNEL_WHOLE) / CHANNEL_WHOLE);
+}
+
+/**
+ * The share of what a part of the Censer's smoke asks that its second laying is laid at, inside a mark, in
+ * the ground looks' layer (view.ts, endRun; rule 2 of addendum 022: inside a mark "the smoke there at 0.18 at
+ * most", the smoke's most times `effect_in_mark_alpha`). The share of R88 (listedInMarkShare) brought down so
+ * that a part that asks the smoke's most reaches the screen at that product's floor on a screen's channel:
+ * the product is no whole number of steps, and the share itself read one step over it on the pixels
+ * (MEASURED on the dev page, dev/smoke-cap.mjs, Dec 8, 2026: 46 of 255 where 45.9 is the most). What the
+ * ground looks' texture reaches the screen at while a smoke's stands is groundUnderSmokeAt() times
+ * smokeShownAt(), and a part of that layer is laid at its strength over groundAlphaMax(). Never over R88's share.
+ */
+export function smokeInMarkShare(): number {
+  const most = smokeAlphaMax();
+  const share = listedInMarkShare();
+  const onScreen = Math.floor(most * share * CHANNEL_WHOLE) / CHANNEL_WHOLE;
+  const reach = groundUnderSmokeAt() * smokeShownAt();
+  return Math.min(share, (onScreen * groundAlphaMax()) / (most * reach));
 }
 
 // ---------------------------------------------------------------------------------------------------
