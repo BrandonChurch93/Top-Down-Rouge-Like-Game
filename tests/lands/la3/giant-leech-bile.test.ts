@@ -13,13 +13,10 @@
 // before every step (the case asks what the cut leaves, not who lives). Every number of the game is read
 // from the data; the span of the ride is a length of the test's own.
 // The cure is the owner's of the rule's file (enemies_builder), with the giant's owner (boss_builder) told.
-// THE DIFFERENCE IS CARRIED AS EXPECTED FAILS (the lead's rule R47 of 3:41 PM MT, Dec 9, 2026: "a land head
-// rides a round only green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan
-// lines; whose cure it is): what it holds"; "the owner of the cure takes mark and row out in the sha of the
-// cure"). The two clauses below assert what the plan asks and fail today for that reason alone (the first
-// test holds that the ride is the case); each has its row in tests/tools/skips.list.ts.
-// TO FLIP ONE: write `it` for `it.fails`, take "EXPECTED FAIL D1 (...): " off its name and its row out of the
-// list; once the cure makes a clause pass, vitest reds its expected fail until that is done.
+// THE DIFFERENCE WAS CARRIED AS EXPECTED FAILS (the lead's rule R47 of 3:41 PM MT, Dec 9, 2026: "the owner
+// of the cure takes mark and row out in the sha of the cure") AND IS CURED: the rule's file answers the end
+// of the giant's Cut-in (src/sim/enemies/lands/la3.ts, `bile`; the enemies builder, Dec 9, 2026). The two
+// clauses below are plain tests since that sha, and their rows are out of tests/tools/skips.list.ts.
 import { describe, expect, it, vi } from 'vitest';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { LevelId } from '../../../src/sim/index';
@@ -125,12 +122,12 @@ describe(`Land 3: the ${GIANT} carries Lingering Bile (boss-cards/LA3-blighted-m
     expect(got.others, 'bodies beside the giant in the ring').toBe(0);
   });
 
-  it.fails(`EXPECTED FAIL D1 (game-plan/boss-cards/LA3-blighted-mire.md l.200, ENEMIES-bosses.md l.612; the cure is enemies_builder's): a completed ${CUT} leaves the regular's pool: one at least over the ride`, () => {
+  it(`a completed ${CUT} leaves the regular's pool: one at least over the ride`, () => {
     expect(got.cuts).toBeGreaterThan(0);
     expect(got.pools.length, `pools of ${BILE_RULE} laid over ${got.cuts} completed ${CUT}s`).toBeGreaterThan(0);
   });
 
-  it.fails("EXPECTED FAIL D1 (game-plan/boss-cards/LA3-blighted-mire.md l.200, ENEMIES-behaviours.md l.548 to l.557; the cure is enemies_builder's): the giant's pool is the unscaled rule's: its ring, its tell, its live time, one Graze", () => {
+  it("the giant's pool is the unscaled rule's: its ring, its tell, its live time, one Graze", () => {
     const m = bileMeasures();
     expect(got.pools.length).toBeGreaterThan(0);
     for (const p of got.pools) {
