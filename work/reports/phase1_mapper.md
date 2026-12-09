@@ -1,5 +1,22 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 5:42 PM MT, Dec 8: OWED rev 191 handed in
+
+- HAND-IN: rev 191 is 0219b4ae582c4d2cd33e9414400fedd01d5c20cc on `agent/phase2-map`, written 5:33 PM MT, pushed 5:41 PM MT, mailed to the lead at 5:41 PM MT (each a clock read). MEASURED by `git rev-list --parents` and `git diff --name-only`: one parent, rev 190 de9ccf64d3015fb9786754e5c405842328de1db4; one path, `work/OWED.md`. `src/data/MANIFEST.json` does not move; no stored ride moves.
+- STATED (the lead's mail of 5:13 PM MT): rev 190 is taken for the round's final head; a later rev does not ride in T60 unless he says so. STATED (his mail of 5:22 PM MT): the final head is 5e30cdf82ffc3b87254bf1597776b7d05c6d98cf, pushed as `trial/t60f`, with rev 190 in it. MEASURED by `git ls-remote` at 5:23 PM and 5:40 PM MT, no fetch: `trial/t60f` is that sha; main is c367cc51 still.
+- WHAT IT HOLDS: three mails that came after the stamp of rev 190: the lead's of 5:13 PM MT (his answers to rev 190, things 105 to 108), the bodies' builder's of 5:15 PM MT (his correction on O1604), the lead's of 5:22 PM MT (things 109 to 112). Nothing I could not place.
+- MEASURED by the list's own script on the pushed store: 1,115 open rows of 2,146 ids; 2 new (O2145, O2146), 0 closed, 3 under another wait (O1604 the lead to nothing; O1808 and O1815 nothing to the lead). By wait: the lead 383, nothing 372, another owner 183, Brandon 73, not owed 72, UNKNOWN 30, the data 2. The cut holds 246 rows as in rev 190; the mark of the first ten minutes stands on 47 rows as in rev 190.
+- MEASURED on 0219b4ae, my own list alone: `npm run parts -- --check` exit 0; `npx vitest run tests/tools/parts`: 7 files, 54 passed, 0 failed, 0 skipped. NOT RUN: the whole npm test, tsc, the build, by the lead's order. Free disk 1,264 MB at 5:41 PM MT (MEASURED by `df`).
+- MY PICKS (none marked with a plan line: each is a placing in the list, said on its row, the lead's to undo by one line):
+  - of the five things the bodies' builder says a fresh eye would fault on the Phial's three sheets: three told on O1216, by my reading of the lines it quotes; new row O2145, the elite's gold rim warm in the ice, under the bodies' builder, waiting on the lead's look at the sheets; new row O2146, the game's floating number on the sideways phone's darkest cut, under no owner named, wait UNKNOWN, to be folded into O1633 if the lead holds them one. Neither marked for the first ten minutes.
+  - the prober's finding that the iPad's change of level was not ridden: no row holds it by its words; by my reading it is of the stale stored rides, O2109, KEPT until the landing (rule G2), the cure reading on a making that is no main.
+  - the red of the README of the stored rides and the ruled pick that each ride keeps the build it names (things 110, 111): no new row; both told on O2109.
+  - O1604 is its owner's own, by his pick and the lead's ruling of 5:22 PM MT; O1808 and O1815 go under the lead on his words that he owes their owner his word on them.
+  - things 105, 107, 108, 110 and 112 open no row: told on O2144, O2137, O2133, O2134, O2008 and on the round's row O1685.
+- UNKNOWN to me, said on the rows: whether an elite's gold rim is meant to keep its warmth under the ice (O2145); whose the floating number is and what is drawn (O2146); the prober's finding in his own words (O2109); what word the lead owes on O1808 and O1815; why three of five files skip in the second reader's quarter (O1685).
+- NOT LAID, for the next rev: the third screens' helper's low mail of 5:40 PM MT on O2132, which came after the stamp. STILL OWED BY THE LEAD: his answer on thing 64 and the four strips (rev 185).
+- NOT DONE: no sweep of the open rows against main for this rev; the reading of the 230 open rows of the cut that carry no reading (O2010).
+
 ## 5:26 PM MT, Dec 8: note: rev 191 of the list in the making, three mails
 
 - STATED: the lead's mail of 5:13 PM MT takes rev 190, de9ccf64d3015fb9786754e5c405842328de1db4, for the round's final head; a later rev does not ride in T60 unless he says so. His mail of 5:22 PM MT names the final head 5e30cdf82ffc3b87254bf1597776b7d05c6d98cf, pushed as `trial/t60f`, with rev 190 in it.
