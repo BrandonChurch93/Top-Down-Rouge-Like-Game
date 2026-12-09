@@ -1,5 +1,12 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 10:09 AM MT, Dec 9: note, OWED rev 213 under way; rev 212 is taken
+
+- STATED by the lead's mail of 10:08 AM MT (his things 329 to 341): rev 212 15b9b39b is taken for the round after T61 in the place of rev 211; my pick of the owner of row O2307 is yes.
+- REV 213, NOT DONE, nothing committed: its scope is four mails so far: the second screens' helper's of 9:35 AM MT, the weapons' builder's of 9:37 AM MT, the rider and field's builder's of 9:57 AM MT, the lead's of 10:08 AM MT. Each is kept as a file.
+- MEASURED so far: the heads of origin read by `git ls-remote`, no fetch, at 10:09 AM MT. The whole `npm test`, `tsc` and the build: NOT RUN.
+- Free disk, MEASURED by `df` at 10:09 AM MT: 1,247 MB. No new tree.
+
 ## 9:39 AM MT, Dec 9: OWED rev 212 handed in, 15b9b39b55edcf3943261a240af3085d6b75360b
 
 - THE REV: `agent/phase2-map` 15b9b39b55edcf3943261a240af3085d6b75360b, one commit over rev 211 2613ca4d, `work/OWED.md` alone; written 9:28 AM MT, pushed 9:36 AM MT, handed in by mail at 9:38 AM MT, Dec 9 (each a clock read). `src/data/MANIFEST.json` does not move; no stored ride moves under it and none is stored.
