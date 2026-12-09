@@ -1,5 +1,21 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 10:43 PM MT, Dec 8: OWED rev 197 handed in; three owners mailed; two mails wait for rev 198
+
+- HAND-IN (mailed to the lead at 10:41 PM MT): rev 197 is 98fd4e4d71c9fc4ac723553d6f98fe5ec9c8e696 on `agent/phase2-map`, pushed 10:40 PM MT: one commit over rev 196 44ec5dda, `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` does not move (MEASURED by `git diff --quiet` against main 8c47a60e); no ride is stored or moved.
+- LAID: four mails, each kept as a file and quoted: the lead's things 129 (10:02 PM) and 130 (10:23 PM MT), the contract's builder's of 10:13 PM MT, the screens app's builder's of 10:17 PM MT. Thing 130 came while the rev was being made and names itself for rev 197; the body was run again with it.
+- COUNTS (MEASURED by the rev's script): 1,087 open of 2,181 ids; nothing 378, the lead 349, another owner 181, Brandon 74, not owed 74, UNKNOWN 29, the data 2; 5 closed, 3 new, 9 under another wait. Marks of the first ten minutes: 42 (16 by a line, 26 by my reading); one taken off (O2161), none new.
+- CLOSED: O1229, O576, O358, O1901, each on a test of main named on its row, read at its lines by `git show` and not run (MY PICK, by the lead's rule of 9:25 PM MT, Dec 6); O2068 on the lead's word that the term of his yes is met.
+- NEW: O2179 (the lead: the state of his order of the rider who chases); O2180 (the contract's builder, nothing: his eighth test of the file of the restless ride, one sha over 1302d710; a row of its own, MY PICK); O2181 (the cards' owner, nothing: the credit of experience summed as a fraction, no cure now; the lines of `src/sim/cards/index.ts` read on main, MEASURED as words).
+- MOVED: O16 and O2167 from another owner to nothing; O2161 from the lead to not owed; O2166, O2177, O2088, O2089, O2154, O2091 from nothing to the lead.
+- TOLD, no move: O1947, O1060, O2168 (its owner is the lead), O2170 to O2174 (they wait on three rulings of the lead), O2169, O2111, O2155, O1685 (rev 196 taken; the lead's yes to its picks; the browser step of the trial; two lines held for `kit/PROGRESS.md`).
+- MY OWN LIST on 98fd4e4d (MEASURED, alone on my machine, niced, a detached checkout and back to `agent/parts`): `npm run parts -- --check` exit 0; `npx vitest run tests/tools/parts` 7 files, 54 passed, 0 failed, 0 skipped. The whole npm test, tsc and the build: NOT RUN, by the lead's order. Free disk 1,415 MB (MEASURED by `df -m`, 10:41 PM MT).
+- PICKS (12, all in `work/OWED.md`, each marked on its row): the four closures on a named test; O1901 closes with the look not read; O16 to nothing; O1947 stays nothing until its sha is handed in; O1060 no mark; O2179 a row; O2180 a row of its own; O2177 whole in 1302d710; O2167 to nothing; bba379a4 read as riding the round after T61; O2154 closes at that landing on what the sha holds; no row for the sound W034.
+- COULD NOT PLACE: which round bba379a4 rides in; whether the clause of the pausing player is in 1302d710 by its own words; whether a stored ride moves with 19795882 (the lead's UNKNOWN).
+- OWNERS MAILED at 10:42 PM MT, once each, low: the weapons' builder (O16, O1947; the closures), the contract's builder (O2180, O2167; O2177 as held), the cards' owner (O2181).
+- NOT DONE: the 18 reports and `work/INTEGRATION.md` read anew; the 41 sweep rows; `kit/PROGRESS.md`; no branch fetched; none of the shas of these mails is in my clone (each a failed check, said on its row).
+- FOR REV 198: the third screens' helper's mail of 10:35 PM MT and the scene's builder's of 10:37 PM MT, both kept as files, neither laid yet.
+
 ## 10:30 PM MT, Dec 8: rev 197 in the making; not out yet (a note for the push of the half hour)
 
 - STATED by the lead (his mail of 10:23 PM MT, thing 130): rev 196, 44ec5dda13d320df28aed460418b7cf56ef427af, is measured and taken for the round after in the place of d44a63f3; his yes to its picks; O2168's owner is the lead until he rules.
