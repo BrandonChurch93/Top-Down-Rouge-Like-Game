@@ -182,7 +182,8 @@ describe('(iv) a marked word on a seated plate stands by its capitals, as it doe
         if (plate === null || !sockets.has(plate)) return;
         const from = seatIn(plate.rect, of!, HAIR_PX).from;
         const label = paint.wordLabel(item, paint.STAND_IN_FACE);
-        const mine = drawn.filter((node) => node.label === label && node.y >= plate.rect.y && node.y <= bottom(plate.rect) && node.x >= plate.rect.x && node.x <= right(plate.rect));
+        // A line's canvas begins over its letters: on a plate too short for two lines (the larger text sizes) the upper line's canvas begins over the plate's top, by less than the word's size.
+        const mine = drawn.filter((node) => node.label === label && node.y >= plate.rect.y - item.sizePx && node.y <= bottom(plate.rect) && node.x >= plate.rect.x && node.x <= right(plate.rect));
         if (mine.length !== 1) { faults.push(`${name}: "${item.text}": ${mine.length} such words drawn on its plate`); return; }
         const want = painter.wordOf({ ...item, icon: undefined, rect: { ...item.rect, x: from, width: Math.max(0, right(item.rect) - from) } } as Word);
         judged.set(held.file.shape, (judged.get(held.file.shape) ?? 0) + 1);
