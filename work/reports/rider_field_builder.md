@@ -1,3 +1,82 @@
+## Dec 9, 2026, 3:43 PM MT: rf24, THE LORD UNDER THE TOP STRIP (a look, my pick: NOTHING in knightRoom), AND THREE PICKS BY RULE 24
+
+Branch `agent/rider-field-first-ten-sweep`, over 06e742666c8bae3e9e0bf27fb1ec9a440e7ac7af and main
+988badfcc1f3260a6bc346f61221a67cef699955 (T61). No file under src moved, no MANIFEST, no stored ride. Free disk
+2342 MB (MEASURED 3:41 PM).
+
+THE QUESTION (the lead's rf24, 3:10 PM, from the scene builder): when a lord stands at the top of his ring, is
+his picture cut by the top strip on any window; does knightRoom (src/sim/rider/index.ts l.248 to l.255) want
+room for a lord's picture too.
+
+MEASURED (probes of mine, not committed; a probe's figure is STATED until a test holds it):
+ - 3:31 PM, ringFit for a ring of lord_arena_radius_L in the four windows of config/showcase.json under each of
+   the five kinds of bar (tools/lib/judged-ride.mjs windowStart, viewOfKind): NO FIT in 20 of 20. The three
+   wider windows miss by height (need 1.357 to 2.011 against the cap boss_camera_max_zoom_out), the upright
+   phone by width (need 1.374 against boss_camera_phone_portrait_max_zoom_out). ringFit asks the room only where
+   the need is within the cap (l.301), so knightRoom is asked for NO lord's ring in any window. Room for a
+   lord's picture there would move nothing of a lord's fight; it would move the lock of a standard ring that
+   fits (the zoom of addendum 018, a figure of the plan, and the stored rides with a boss in them).
+ - 3:27 to 3:31 PM, the stored ride judged/la1-10-all-seed-20261203-ipad.json played by the rules of this tree
+   (tools/lib/replay-run.mjs): the lord's fight is Castellan Vane, ring 8 L, locked from step 57940; 4,244
+   steps with ring and lord (the scene builder's count), 4,044 after the warning; the zoom is the cap on each;
+   the lord's foot is above the window's top on 0. His highest place is 4.478 L above the ring's centre (the
+   ring's top for his body is 7.28 L), at step 61285, the knight beside him: the ride never has him at the top.
+   His head (the scene's box, drawnHeightL of his radius) is above the strip's foot on 40 of the 4,044 steps,
+   most 0.282 L at step 57940, the fight's FIRST step: he stands 4 L above the centre, the knight on it.
+ - 3:32:18 to 3:38 PM, alone on the machine, niced: `npm run view -- --replay judged/la1-10-all-seed-20261203-ipad.json
+   --tick 57940 --window all --out out/work/view/lord-top`: PASS, 4 of 4 stills, 367.98 s, the build made from
+   this tree (commit 06e74266, not dirty), the interface on. sha256 (first 12): wide 72fa5fbd2d56, ipad
+   14fad6294ed2, phoneUpright 8653388c7286, phoneSideways ee3ffdbfcf88. Not committed (5.3 to 7.9 MB each).
+
+WHAT A PLAYER SEES at the first step of the lord's fight (LOOKED, the four stills):
+ - sideways phone: the lord is WHOLLY under the clock, the name plate and the bar; only the frost of a weapon's
+   hit shows around the plates.
+ - computer: his head and the head of his halberd are under the bar.
+ - iPad: whole; the halberd's tip at the bar's lower side, the phase plate beside him.
+ - upright phone: whole, clear under the bar.
+At the ring's very top he would stand 3.28 L higher: by the sum, with the knight on the centre or lower, inside
+the strip's depth on all four windows. STATED, a sum: no step of the ride shows it and no still was made of it.
+
+THE PLAN: game-plan/SCREENS-run.md l.993, the boss's bar, "What it must never cover: Never covers the knight,
+lord silhouette or body change, arena floor". BALANCE-feel.md l.176, a ring past the cap: the weighted blend on
+the narrower axis. l.172 rests the knight 54% down the window "below the 11% to 14% top HUD"; under the lord's
+bar the strip as built is 24.7% of the computer's window, 26.9% of the iPad's, 31.4% of the sideways phone's,
+23.8% of the upright phone's (MEASURED, the probe of 3:31 PM: hudTop over the window's height).
+
+PICK (rf24; rule 24, inside my piece): NOTHING in knightRoom. Reason: it is asked for no lord's ring, so room
+there cures nothing of what the stills show and would move a figure of the plan and stored rides for no gain.
+What the stills show is not the room's: it is the blend of l.176 under a strip twice as deep as the plan's
+line counted. Three cures would mend it; each reaches beyond my piece, so none is built and they go to the lead:
+ (1) the bar's plates drawn at UNDER_BODY_SHARE over a big body, as the slots' rows are today
+     (src/ui/hud-top.ts, partsUnderBody; the HUD's owner; a drawing alone: no rule, no camera, no stored ride).
+     MY PICK of the three, the least.
+ (2) the blend and the knight's rest counted on the HUD-clear rectangle, not the window, at a ring that misses
+     by height (src/sim/rider/index.ts, mine; it moves the stored ride of LA1.10 and the reading of l.172).
+ (3) the lord's gate elsewhere than above the knight (the boss module's and the plan's).
+
+PICK (OWED O1393, the mapper's rev 219, "your pick stands"): the wall's jump at a strip change is left as
+built (the ease heldFoot of 4a42802a; landed with T46 by the row's word, STATED). The knight's paint over the
+told foot's line in the ease's first ticks is not cured in the rules: my pick of Dec 5, 3:09 AM, stands, "leave
+it; the cure, if one is wanted, is the app's (show the deeper bar the ease's time after it is told)". Reason:
+the rules ease the held edge from the tick the strip is told, and they cannot know when the app draws the
+deeper bar; the order of the two is the app's to keep. That paint is a sum of mine, not ridden: STATED. To
+undo: nothing was built.
+
+PICK (OWED O2267, the same rev): no cure now for freePlace giving a thing back on a raised solid where the
+ground between it and a wall is narrower than the thing. Reason: the plan's line (game-plan/ENEMIES-behaviours.md
+l.561) is the Sand Ridges of land 4 and names no width at a wall; the enemies' law (a place past a bound is
+never given back unmoved) is kept as it is, since the thing is given back inside the walls. Whether any enemy
+of today's code raises a solid that near a wall is UNKNOWN (the row's word). It is built with land 4's first
+raised solid, a failing test first. The figures of the row are a probe's, STATED.
+
+THE LOOK SAMPLE (the lead's rf21): no id of the sample's list is mine (rules only; no picture of the rider or of
+the weapons is in my folders): said to the keeper of the sample at 1:59 PM.
+
+THE SWEEP, BATCH Y (src/sim/rider/way-out.ts, 104 exact changes): RUN, MEASURED 2:30:43 to 3:26:44 PM against
+the 52 rider files and the clause file (735 tests), src clean after it: 69 red, 35 survive. NOT DONE: the
+survivors against the two files outside the fast set (way-out-door.test.ts, way-out-door-rides.test.ts), the
+reading beside the plan's lines, the tests. Batches L, Q, U: not run.
+
 ## Dec 9, 2026, 1:21 PM MT: THE SWEEP, BATCH P (the way round a boss's body; OWED O2269), TESTS ALONE, AND ONE FINDING, over 5842fb1d
 
 Branch `agent/rider-field-first-ten-sweep`, over 5842fb1d97a34a192ad07fdf070e27a7f56ac98c (batch I), 038879fc
