@@ -19,7 +19,7 @@
 // are the fallbacks the list names as asking no pack, and no other (the marks' painter's own proof is
 // tests/world/marks/sample-standins.test.ts); with every painter that asks no land's pack named as the game
 // names it (the floors', the marks', the field's, the effects' and the rider's over the committed shared pack),
-// the ids that leave are the fallbacks and the two lines named here as not yet said; with none named each is on
+// the ids that leave are the fallbacks and the one line named here as not yet said; with none named each is on
 // the list.
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -73,11 +73,12 @@ afterEach(() => {
 /** The fallbacks the list names as asking no pack, read as they come: a list that names none reads as none. */
 const NO_PACK: readonly string[] = (list as { FALLBACKS_NO_PACK?: readonly string[] }).FALLBACKS_NO_PACK ?? [];
 /**
- * The lines that leave with these painters too and are not yet said (the lead's sc46: nine rows; the effects'
- * painter asked for his four at 1:56 PM and not for the shots; the health mark is the field's with the digits).
- * When its owner asks, a line leaves this list for the fallbacks.
+ * The line that leaves with these painters too and is not yet said (the lead's sc46: nine rows; the health
+ * mark is the field's with the digits, and its owner has not asked). When its owner asks, it leaves this list
+ * for the fallbacks, as the shots did (the effects' painter's yes of Dec 9, 2026, 3:10 PM MT: his line of
+ * src/world/effects/index.ts names a painter for every shot of every look).
  */
-const NOT_YET_SAID: readonly string[] = ['level.shot', 'level.enemy.health'];
+const NOT_YET_SAID: readonly string[] = ['level.enemy.health'];
 /** The rows the field's painters are named for (src/world/marks/index.ts, installField): they are named on the register itself. */
 const FIELD_ROWS: readonly WorldKind[] = ['number', 'health'];
 
@@ -174,7 +175,7 @@ describe('the stand-ins the look sample found laid by a painter', () => {
     for (const id of NO_PACK) expect(FALLBACKS, id).toContain(id);
   }, TEST_MS);
 
-  it('every painter that asks no land\'s pack named as the game names it: the ids that leave the list of every land are the fallbacks and the two lines not yet said, and no other', () => {
+  it('every painter that asks no land\'s pack named as the game names it: the ids that leave the list of every land are the fallbacks and the one line not yet said, and no other', () => {
     const before = listed();
     // RED CONTROL: no painter named (a page with no pack): every fallback is on the list of any land.
     for (const id of FALLBACKS) expect(before[0]!.has(id), id).toBe(true);
