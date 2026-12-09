@@ -4,6 +4,45 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE COMING CUE AT A CORNER: THE SECOND PLACE HELD INSIDE THE SIDE EDGES ACROSS HIS WAY (the lead's ruling of Dec 9, 2:52 AM MT and word of 2:59 AM MT; written Dec 9, 3:17 AM MT by my clock)
+
+The cure is 8467a8e98da (src/scenes/level/model.ts) over the red test 9d15f692ad0
+(tests/scenes/level/coming-corner.test.ts), over 0813d6d0, with main 988badfcc1f3260a6bc346f61221a67cef699955
+under it. src/data/MANIFEST.json does not move. No ride is stored.
+
+WHAT IS CHANGED. The item of the cue (the kind `ring`, the look `coming`) keeps his own place, his way, his
+radius. Its second place (`x2`, `y2`): along his way, on the edge he comes through, as before; across his
+way, inside each side edge of the same rectangle (the view less the top strip) by his radius. So within his
+radius of a side edge the second place is no longer his own across his way.
+
+PICK: the length of the hold is his radius (the ruling names none). The stand-in's point reaches 0.7 of it
+to a side, the marks' painter's heads 0.62 of it (MEASURED under node: 0.266 L for a radius of 0.43 L).
+To undo: `inset` 0 in model.ts at the cue's item.
+
+MEASURED
+- Red: 3 of the 4 cases of coming-corner.test.ts fail on 9d15f692ad0 (the control holds); 4 of 4 hold on
+  8467a8e98da. The cases: three windows, no strip and a strip at two zooms, both elite forms, the four
+  edges, both ends of each; an elite put on the side edge and 0.25, 0.5, 0.75 of his radius inside it.
+- tests/scenes/level, tests/world/marks and tests/app/guide-arrows-scene.test.ts on 8467a8e98da: 341 files,
+  4,081 passed, 3 skipped, 0 failed. tsc: 0. The build: 0.
+- The wide ride judged/la1-1-none-seed-20261202-wide.json at step 5500, under node: the cue of elite 147,
+  his place x -9.30 (half width 9.33), y 7.17; second place x2 -8.90 (was -9.30), y2 5.25.
+- The same step on the built page of 8467a8e98da (software Chrome, 0 page faults): the two gold heads still
+  stand half out through the left edge. The marks' painter lays his heads across his way from the item's
+  own place, not the second place (src/world/marks/paint.ts, heads: `px = it.x + ax * d`). His line, not
+  mine; the lead's word of 2:59 AM MT: he mends it over this sha.
+
+SAID, NOT CURED (the ruling: no cure at an upper corner without the lead's word)
+- Through a side edge near the top, I hold the second place under the strip's edge by his radius. The
+  marks' painter lays his heads over the middle of the body he paints, above the item's place by half that
+  body: for a radius of 0.43 L his heads reach 0.94 L up from the place they are laid from (MEASURED under
+  node). Laid from the held place with that same lift they would reach 0.51 L over the strip's edge. The
+  test does not ask that corner of his heads; it asks the other six.
+- The weapons tray, where it hangs lower than the strip at the upper left, is not in the rectangle: a cue
+  there lies under it, as before.
+
+NOT RUN: the whole `npm test`; the other three windows on the built page; a device; a graphics card.
+
 ## THE ONE LIST: MY EARLIER ROWS THAT ARE BUILT ON MAIN AND WANT A STILL OR A COUNT ON A BUILT PAGE (the lead's order of Dec 9, 1:13 AM MT; written Dec 9, 2:43 AM MT by my clock)
 
 WHAT IT STANDS ON: 1a18063d56a545119c504c8575f671acde4893f9 (taken by the lead, 1:52 AM), with main
