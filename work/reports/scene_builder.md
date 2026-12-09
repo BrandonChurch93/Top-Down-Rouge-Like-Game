@@ -4,6 +4,123 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## ROWS O2191 (O2162 WIDENED) AND O2188: EVERY STAND-IN OF A WEAPON'S SHAPE THINS IN A MARK AND ROUND A DRAWN MISSILE; THE SECOND LAYING OF A RUN KNOWS ITS PAINTER (the lead's ruling and order of Dec 8, 11:51 PM MT; written Dec 9, 12:58 AM MT by my clock)
+
+THE HAND-IN: d3ee35635b46c8364fc63e4d90d9213865781983 on scene-o2138 (pushed as agent/scene-dead), ONE sha over
+38536cf6 with main 988badfcc1f3260a6bc346f61221a67cef699955 merged under it (the merge f2e17194; not rebased,
+not forced). The commit over it holds this file alone. Five commits over the merge: a5c61d88 the failing test
+of the clause, 66f0a9fa the clause, f10f40c6 the failing test of endRun, 4c6e3082 its cure, d3ee3563 older
+tests moved.
+
+(1) THE WIDENED CLAUSE, A FAILING TEST FIRST (MEASURED). a5c61d88: a new block of six cases in
+    tests/scenes/level/dim-view.test.ts; on the code of the merge three failed by their own assertions (the
+    line of a stand-in over the bodies was laid once, whole) and the controls passed. 66f0a9fa, the clause, in
+    src/scenes/level/view.ts alone: `thins` answers a painter's word for a thing with a painter, as before; for
+    a thing with no painter it answers yes when the thing is a weapon's shape (kind `shape`), where it was
+    "a ground look" before. Such a shape is laid twice about the dim's bit, as a listed look: as asked
+    outside, at effect_in_mark_alpha inside a mark's paint and within the clear radius of a drawn missile, in
+    the layer where it lay (the picture's own layer over the bodies for a line; the ground looks' layer for a
+    ground look, as in 38536cf6). No second list of names. THE WORKING PICK stands at the word
+    (STAND_INS_THIN): a weapon outside the plan's list that has no painter thins too; a stand-in stands only
+    until its painter is named, whose word then rules. To undo the pick: one list read from one place, asked
+    there in place of the constant. To undo the clause: false.
+    THE CASES OF MY OWN TESTS THAT THE WIDENING MOVES (MEASURED: on the clause 9 cases failed in 5 files of
+    2,026, each by a count of laid parts or by the second asking of a mark's painter; none by a wrong picture):
+    - dim-view.test.ts, 1 case of the first block (in a5c61d88): now "lays a thing whose painter does not say
+      the word once"; its stand-in half is the new block's.
+    - view.test.ts, 2: "lays exactly the parts the table gives...", "lays the flag colour over every
+      stand-in...": they read the parts as asked (run.ts, asAsked).
+    - seam.test.ts, 1: "draws a picture part as a pooled sprite...": reads as asked; the dim's turns allowed.
+    - wash.test.ts, 4: "opens the gate for the wash parts...", "leaves the graphics card alone where a mask
+      holds the stencil...", "lays every wash part of a cast at one depth...", "the red control: the same
+      patches with no cast...": the count and the walk leave out what the dim lays; the gate's turns still counted.
+    - ground-layer.test.ts, 1: "lays every part of a ground look in one layer...": the dev page's count adds
+      the own layer's parts of the dim.
+    - mark-line.test.ts, 1 (R123, "answers a mark's painter on the view's sink in every window..."): the dim
+      is laid off by name for the case and on again after it, because with the dim on a mark's painter is
+      asked once more for the bit wherever the picture holds a thing that thins.
+(2) THE CURE OF endRun (row O2188), A FAILING TEST FIRST (MEASURED). f10f40c6: two cases; one failed (in the
+    stand-ins view the coded shape of a painted listed look wore the flag's colour in its second laying,
+    inside a mark), the control (a stand-in flagged in both layings) passed. 4c6e3082: a kept part remembers
+    whether a painter laid it, and endRun lays it again as that one. STATED: the game's own picture was never
+    touched by the fault (the stand-ins view is a dev view).
+(3) THE EIGHT: WHAT NOW THINS. That none of the eight has a painter is MEASURED on this sha (the game's packs,
+    LA1.10 entered, both forms asked of the register; out/work/scene/o2162/painters.mjs). Their shapes are
+    STATED, read in src/sim/weapons; each is of kind `shape`, so each thins:
+    - Storm Falcons: circles (the bolt, the dive, the tell).
+    - Saint's Ray: boxes (the tell, the beam).
+    - Plague Mire: circles (the pools; a line over the bodies, no ground look).
+    - Stormward Snares: circles (the bolts).
+    - Frostfire Maelstrom: the tell's circle, the rings of fire and of ice.
+    - The Wild Hunt: capsules (the arrows).
+    - Cathedral of Dawn: boxes (the beams and their tells), new; its circle (the smoke) since 38536cf6.
+    - Comet Flail: circles (the Flail's ball, the Fireball's blasts).
+    HOW FAR MEASURED: by the test, every kind of shape (circle, capsule, sector, ring, box) with a look that has
+    no painter, in the picture's own layer, at the share, with the same tint, place, size and turn; on stills,
+    the Cathedral's boxes and the Mire's circle. NOT MEASURED weapon by weapon in a ride: no ride of mine holds
+    one of the eight.
+    WHAT DOES NOT THIN, AND WHY: the trace of a hit (kind `trace`, of every weapon alike, its look a slot's
+    number) and sparks, bursts and numbers: they are no shapes of a weapon and the ruling names shapes. A
+    shape's second listing in the state `reach` lays no stand-in at all (the Sword and the Lance alone say it,
+    both painted).
+    THE PICTURE MEMORY (MEASURED as in point 6 of the entry below; a scratch page with the game's own view on
+    the game's packs, the four stills, the Cathedral's circle and six beams laid by hand; before = the code of
+    f2e17194, after = d3ee3563): it moves by 0 bytes. The picture's own layer is drawn to the canvas, whose
+    stencil was asked when the stage was made (asked, 8 bits, before and after), so the lines over the bodies
+    ask no new buffer. The ground looks' one stencil buffer is the same both ways (256x256, 262,144 bytes in
+    three stills; 384x384, 589,824 bytes on the phone's darkest floor); the ride's own buffers too (2,097,152
+    bytes on the palest paving, 3,276,800 on the darkest floor).
+    WHAT MOVES IS THE LAYING: parts laid a second time 31 to 55, 11 to 35, 11 to 35, 5 to 29 (24 more in each:
+    six beams of four edge parts); parts of the picture 1,597 to 1,618, 625 to 649, 1,296 to 1,317, 585 to
+    606; the marks' parts laid for the bit 122, 80, 122, 78, the same; runs of the dim 4 to 3, 2 to 2, 4 to
+    3, 4 to 3. THE TIME to lay one picture and hand it to the card, the median of 120, in software: 4.3 to
+    4.8, 2.0 to 1.9, 4.3 to 2.6, 1.7 to 1.9 ms (the lows 2.2 to 2.2, 1.3 to 1.2, 2.0 to 1.7, 1.3 to 1.4): no
+    cost that stands out of the noise; I took it for a trifle and built on. NOT RUN: a device; a graphics card.
+(4) THE SHEET (out/, mailed): O2191-lines-in-a-mark-before-after.jpg, 2500x3082: A, the Cathedral's six beams
+    and its circle across a mark; B, the Plague Mire's pool (a circle of r 1.2 L, as the rules say it at rank
+    1; my choice among the seven) across a mark; before (f2e17194) beside after (d3ee3563), computer
+    1920x1080 and upright phone 1179x2556, the palest paving (LA1.5) and the darkest floor (LA1.1), cuts of
+    600 px at true size from the BUILT page, software drawing; the shapes laid by hand in a bot's ride.
+    MEASURED on the cuts, before against after, pixels that differ: the beams 3,139 / 3,728 / 10,845 / 13,877;
+    the pool 1,517 / 2,282 / 2,251 / 3,652; a channel moves by 138 of 255 at the most; 0 pixels lie outside
+    the mark's said shape grown by its painted outset (0.47 L) in all eight.
+    MY FAULTS ON IT (the sheet lists eight); the ones that matter: a line now breaks in strength at the
+    mark's dark border, so a beam or a ring reads as two pieces where it crosses; on the computer a beam's
+    line is two to four pixels wide and at the share it is close to lost on the mark's wash over the palest
+    paving; the line thins over a body that stands inside the mark too; not shown: a missile's round (held
+    by the test alone), a shape in its tell, a slot's colour other than the first, a land other than land 1,
+    the other six weapons.
+(5) src/data/MANIFEST.json does not move. No stored ride and no judged ride moves (MEASURED: git diff
+    --name-only 988badfc HEAD is ten files: src/scenes/level/view.ts, eight under tests/scenes/level, this
+    file; 0 under judged/, 0 of a ride, 0 under src/data). No ride stored. Nothing painted, kinds.ts not
+    changed, nothing in the plan.
+
+MEASURED ON d3ee3563 (my own machine): my list (tests/scenes/level, tests/world/effects and the five beside
+them) 270 files passed, 2,018 passed, 5 expected fail, 3 skipped, 0 failed, exit 0 (706 s); 2,010 passed on
+38536cf6, the 8 more are the new cases. tsc --noEmit exit 0. The build exit 0 (dist 1,008 files). NOT RUN: the
+whole `npm test`; a device.
+
+THE SENTENCE FOR src/contracts/world.ts (l.1271 on main still reads "A stand-in (no painter) is never
+listed."), sent to the contracts' builder and to the lead, laid by him and not by me: "A stand-in (no painter)
+says no word: the scene thins every stand-in of a weapon's shape inside a danger mark and round a drawn
+missile by its own rule (src/scenes/level/view.ts, STAND_INS_THIN)."
+
+TWO ANSWERS ASKED (STATED, read, nothing run or built):
+- The Fireball's scorch (the plan's l.1211): no scorch is drawn today, in any layer. src/world/effects/open.ts
+  l.89 to 124 lays the ball, the blast and the blast's dying ring of flame from the pictures of fx-fireball
+  (ball, blast, embers); the pack holds no picture of a scorch; `fireball` is not among GROUND_SHAPE_LOOKS
+  (kinds.ts l.1691), so all of it lies in the picture's own layer over the bodies, thinned in a mark by its
+  painter's word, not under the cap of the ground effects.
+- Row O2190: the lead's reading is so; no fault of the dev page or of the scene (his stills not seen by me).
+  His stills come from the marks' dev page (src/world/marks/dev/sweep-still.mjs, dev/pack.ts), which enters
+  land 1's pack alone (pack.ts l.78; public/assets holds no la2). Land 2's floor is the scene's coded
+  stand-in floor (src/scenes/level/lands.ts); a lord with no painter is the stand-in's two purple rings with
+  ten spikes (table.ts l.322 to 326, standin-style.ts). Which part the yellow bar is: UNKNOWN (a winding
+  body's striking part, or the dev page's own stand-in of a boss's bar, pack.ts l.222).
+
+Free disk 1,206 MB.
+
+
 ## ROW O2162: THE STAND-IN OF A GROUND LOOK THINS INSIDE A DANGER MARK AND ROUND A DRAWN MISSILE (the lead's ruling and order of Dec 8, 9:43 PM MT; written Dec 8, 11:28 PM MT by my clock)
 
 THE HAND-IN: 38536cf61618834874fa9295757f8c7744e5ad5f on scene-o2138 (pushed as agent/scene-dead), ONE sha over
