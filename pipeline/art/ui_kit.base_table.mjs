@@ -132,6 +132,8 @@ async function table(root = ROOT) {
       whens.set(`${screen}/${stem}`, when);
       momentOf.set(`${screen}/${stem}`, at > 0 ? stem.slice(0, at) : stem);
       const walk = (e) => {
+        // (KIT 120: the ground of the menu landscape is not read here, by rule: `stoodFor` knows it and this list does
+        // not. Over a ride no painting is laid and none is loaded; pipeline/art/ui_kit.mjs `LANDSCAPE_AT`.)
         const stood = e.part === undefined && typeof e.name === 'string' && Object.hasOwn(EVERY_STOOD_FOR, e.name) ? EVERY_STOOD_FOR[e.name] : e.part;
         const byRole = roledOf(e);
         const built = e.part === undefined && typeof e.role === 'string' && Object.hasOwn(BUILT_FOR_ROLE, e.role) ? BUILT_FOR_ROLE[e.role] : [];

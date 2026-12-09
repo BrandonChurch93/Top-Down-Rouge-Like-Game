@@ -158,6 +158,53 @@ export const STOOD_FOR = DEFEAT_STOOD_FOR;
 export const TITLE_STOOD_FOR = titleStoodFor(ROOT);
 export const EVERY_STOOD_FOR = { ...STOOD_FOR, ...TITLE_STOOD_FOR };
 /**
+ * KIT 120, THE MENU LANDSCAPE BEHIND SETTINGS AND THE SAVE'S SCREENS (the look sample's line settings.170; the
+ * second screens helper's ask of Dec 9, 2026, 2:09 PM MT; the lead's yes of 2:15 PM MT: "the painting held for the
+ * moments opened from a menu alone, so that the holds of a ride do not grow ... over a ride no painting is laid and
+ * none is loaded. For the save notices you apply the same by the plans rows"). The plan makes the Title's painting
+ * and the ground behind Settings ONE picture (game-plan/SCREENS-menus.md l.496: "Title, Settings and save states |
+ * Use the kept menu landscape"). The carried layouts of Settings, Delete save, Import save and the save's notices
+ * hold that ground as a placeholder named by its window's size in px ("PLACEHOLDER ART OWED: the kept menu
+ * landscape, 1920 x 1080 px"), one name a family, and those of Remap keys by the words alone, with no size
+ * (pipeline/compose/moments/remap_keys.py l.176). Each stands for the painting of its file's OWN family,
+ * `art.title.<family>`: a sized name by its size (the family whose reference window has it, src/data/ui/rules.json
+ * `shapes`; no size is typed here), the name with no size by the file's `shape`.
+ * A LIST OF ITS OWN, as the Title's is beside the Defeat's: the app holds its list equal to `TITLE_STOOD_FOR`
+ * (tests/app/title-art.test.ts, "the kit's own list"), so the ground is in neither that list nor
+ * `EVERY_STOOD_FOR`; the kit reads all three by `stoodFor`.
+ * WHAT THE GROUND DOES NOT DO (`holdsOf`): it never makes a painting a picture of a ride. Where it stands is the
+ * plan's (game-plan/rulings/LR508.md (2)(a): "Opened from a menu it stands on the menu landscape under black 60%;
+ * opened from Pause on the stopped run under black 75%, Pause not drawn"; game-plan/GAME-PLAN-exact-rules.md l.131,
+ * H7, of the save's banner: "it is not drawn over live play (LR408)", and over a prompt of a ride the ride stands
+ * under it; research/round7/compose/STAND-INS.md l.348, "The ground behind Settings ... the menu's painting, as on
+ * Settings (LR508)").
+ */
+export const LANDSCAPE_AT = 'PLACEHOLDER ART OWED: the kept menu landscape';
+/** The placeholder a family's layouts hold for the ground: named by the px of the family's reference window. */
+export function landscapeAt(family, root = ROOT) {
+  const shape = JSON.parse(readFileSync(join(root, RULES), 'utf8')).shapes[family];
+  return `${LANDSCAPE_AT}, ${shape.pt[0] * shape.px_per_pt} x ${shape.pt[1] * shape.px_per_pt} px`;
+}
+export const LANDSCAPE_STOOD_FOR = Object.fromEntries(familiesOf(ROOT).map((family) => [landscapeAt(family, ROOT), TITLE_ROW(family)]));
+const FAMILIES_OF_THE_RULE = new Set(familiesOf(ROOT));
+/** Whether an element is the ground of the menu landscape (KIT 120), under either of its names. */
+export function isLandscape(e) {
+  return e.part === undefined && typeof e.name === 'string' && (e.name === LANDSCAPE_AT || Object.hasOwn(LANDSCAPE_STOOD_FOR, e.name));
+}
+/**
+ * The row a placeholder stands for: an element that names no part and whose name is of the Defeat's list, the
+ * Title's or the ground's (KIT 120). `shape` is its file's own (`layout.shape`): the ground with no size stands
+ * for the painting of that family, and for nothing in a file of no family.
+ * @returns {string | undefined}
+ */
+export function stoodFor(e, shape) {
+  if (e.part !== undefined || typeof e.name !== 'string') return undefined;
+  if (Object.hasOwn(EVERY_STOOD_FOR, e.name)) return EVERY_STOOD_FOR[e.name];
+  if (Object.hasOwn(LANDSCAPE_STOOD_FOR, e.name)) return LANDSCAPE_STOOD_FOR[e.name];
+  if (e.name === LANDSCAPE_AT && FAMILIES_OF_THE_RULE.has(shape)) return TITLE_ROW(shape);
+  return undefined;
+}
+/**
  * KIT 29, PARTS DRAWN FOR AN ELEMENT'S ROLE (the lead's question of Dec 4, 2026, 11:03 PM MT, (B): the probe of
  * T44 found that Settings, Sound draws a name and a value and no slider, track or switch). A carried layout asks
  * a slider and a toggle by `role` alone, with no `part` (settings/group_sound_computer.json: `"role": "slider",
@@ -1245,15 +1292,17 @@ export function asksOf(root = ROOT) {
   for (const screen of SCREENS) {
     const dir = join(root, LAYOUTS, screen);
     for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
+      const layout = readJson(join(dir, f));
       const walk = (e) => {
         standIn(e, screen);
         if (typeof e.part === 'string') add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
-        else if (typeof e.name === 'string' && Object.hasOwn(EVERY_STOOD_FOR, e.name)) add(EVERY_STOOD_FOR[e.name], 'part', undefined, screen);
+        // A placeholder that stands for a part (`stoodFor`: the Defeat's, the Title's, and the ground of the menu landscape, KIT 120).
+        else if (stoodFor(e, layout.shape) !== undefined) add(stoodFor(e, layout.shape), 'part', undefined, screen);
         roled(e, screen);
         if (typeof e.icon === 'string') icon(e, screen);
         for (const c of e.children ?? []) walk(c);
       };
-      for (const e of readJson(join(dir, f)).elements ?? []) walk(e);
+      for (const e of layout.elements ?? []) walk(e);
     }
   }
   // The names taken ahead (AHEAD): asked by the screens outside the order, each read the same way.
@@ -1278,18 +1327,19 @@ export function asksOf(root = ROOT) {
   for (const screen of ahead.size ? others : []) {
     const dir = join(root, LAYOUTS, screen);
     for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
+      const layout = readJson(join(dir, f));
       const walk = (e) => {
         standIn(e, screen);
         roled(e, screen);
         if (typeof e.part === 'string' && ahead.has(e.part)) add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
-        // A placeholder that stands for a part (EVERY_STOOD_FOR: the Title's painting and its rider) asks that part on a screen outside the order too.
-        else if (e.part === undefined && typeof e.name === 'string' && Object.hasOwn(EVERY_STOOD_FOR, e.name)) add(EVERY_STOOD_FOR[e.name], 'part', undefined, screen);
+        // A placeholder that stands for a part (`stoodFor`: the Title's painting and its rider, and the ground of the menu landscape, KIT 120) asks that part on a screen outside the order too.
+        else if (stoodFor(e, layout.shape) !== undefined) add(stoodFor(e, layout.shape), 'part', undefined, screen);
         else if (typeof e.part === 'string' && typeof e.state === 'string' && held.has(e.part)) elsewhere(e.part, e.state, screen);
         else if (typeof e.part === 'string' && held.has(e.part)) asks.get(e.part).bare = true;
         if (typeof e.icon === 'string') icon(e, screen);
         for (const c of e.children ?? []) walk(c);
       };
-      for (const e of readJson(join(dir, f)).elements ?? []) walk(e);
+      for (const e of layout.elements ?? []) walk(e);
     }
   }
   for (const name of AHEAD) if (!asks.has(name)) throw new Error(`AHEAD names ${name}, which no carried layout asks`);
@@ -1613,8 +1663,13 @@ export function holdsOf(root, parts) {
       const moment = at > 0 ? stem.slice(0, at) : stem;
       const stands = runScreens.has(screen) || (over.has(screen) && (over.get(screen) === null || over.get(screen).includes(moment)));
       const walk = (e) => {
-        // A placeholder that stands for a part (EVERY_STOOD_FOR) holds that part's picture where it stands, as the part will.
-        const stood = e.part === undefined && typeof e.name === 'string' && Object.hasOwn(EVERY_STOOD_FOR, e.name) ? EVERY_STOOD_FOR[e.name] : e.part;
+        // A placeholder that stands for a part (`stoodFor`) holds that part's picture where it stands, as the part will.
+        const stood = stoodFor(e, layout.shape) ?? e.part;
+        // KIT 120: but the ground of the menu landscape is ASKED and never HELD BY A RIDE. Over a ride no painting is
+        // laid and none is loaded: Settings opened from Pause stands on the stopped run (game-plan/rulings/LR508.md
+        // (2)(a)), and the save's banner over a ride has the ride under it (game-plan/GAME-PLAN-exact-rules.md l.131,
+        // H7). The lead's ruling of Dec 9, 2026, 2:15 PM MT: "so that the holds of a ride do not grow".
+        const ground = isLandscape(e);
         // An icon named by a path into the record's part pictures holds that part's picture (iconName), as asksOf reads it.
         // An element that asks a part by its role alone (ROLED) holds the role's part's pictures, every state's.
         const byRole = roledOf(e);
@@ -1642,7 +1697,7 @@ export function holdsOf(root, parts) {
             if (!list.includes(screen)) list.push(screen);
             askedBy.set(file, list);
           }
-          if (stands) for (const file of [...picturesOf(drawn), floor?.file]) if (file) (standing(screen) === 'ride' ? inRun : overLand).add(file);
+          if (stands && !(ground && name === stood)) for (const file of [...picturesOf(drawn), floor?.file]) if (file) (standing(screen) === 'ride' ? inRun : overLand).add(file);
         }
         for (const c of e.children ?? []) walk(c);
       };
