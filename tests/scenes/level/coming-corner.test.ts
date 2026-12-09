@@ -112,22 +112,22 @@ const reachY = (p: Part): number => (Math.abs(Math.sin(p.rot)) * p.sx + Math.abs
 /** Every case of the test: a window, its screen or none, a strip or none, a form, an edge and one of its ends. */
 function eachCorner(run: (said: string, state: () => State, form: string, edge: Edge, end: number, screen: Screen) => void): void {
   for (const n of PHASE_1_WINDOWS) {
-   for (const screen of [null, windowPx(n)]) {
-    for (const zoom of [0, ...ZOOMS]) {
-      for (const form of ELITE_FORMS) {
-        for (const edge of EDGES) {
-          for (const end of ENDS) {
-            const fresh = (): State => {
-              const state = demoScene(aspectOf(n)).state;
-              if (zoom > 0) withStrip(state, zoom);
-              return state;
-            };
-            run(`window ${n}, ${screen === null ? 'no screen' : 'its screen'}, ${zoom > 0 ? `a strip at x${zoom}` : 'no strip'}, ${form}, through ${edge}, end ${end}`, fresh, form, edge, end, screen);
+    for (const screen of [null, windowPx(n)]) {
+      for (const zoom of [0, ...ZOOMS]) {
+        for (const form of ELITE_FORMS) {
+          for (const edge of EDGES) {
+            for (const end of ENDS) {
+              const fresh = (): State => {
+                const state = demoScene(aspectOf(n)).state;
+                if (zoom > 0) withStrip(state, zoom);
+                return state;
+              };
+              run(`window ${n}, ${screen === null ? 'no screen' : 'its screen'}, ${zoom > 0 ? `a strip at x${zoom}` : 'no strip'}, ${form}, through ${edge}, end ${end}`, fresh, form, edge, end, screen);
+            }
           }
         }
       }
     }
-   }
   }
 }
 
