@@ -19,15 +19,15 @@ import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { layItem, standInIdsLeft } from './table';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
 import { frame as worldFrame, lookFor } from '../../world/index';
-import { endGateTick, isKnight, shotLiftL, groundAlphaMax, groundShownAt, isGroundShape, listedInMarkShare, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
+import { endGateTick, isKnight, shotLiftL, groundAlphaMax, groundShownAt, groundUnderSmokeAt, isGroundShape, isSmokeLook, listedInMarkShare, markWashCap, smokeAlphaMax, smokeInMarkShare, smokeShownAt, MARK_OVERLAP_PAINT } from './kinds';
 import type { DrawItem } from './kinds';
 import type { GroundRect, HiddenDanger } from './hidden-mark';
 import { WashGate, WASH_TURN } from './wash';
 import { DIM_MODES, DIM_TURN, turnDim } from './dim';
 import type { DimMode } from './dim';
-import { hazardsOf, inMark, markOutsetL, markOver, shotClearL } from './in-mark';
+import { hazardsOf, inMark, isThinningMark, markOutsetL, markOver, shotClearL } from './in-mark';
 import { FlatPicture } from './flat-picture';
-import { GroundCap } from './ground-cap';
+import { GroundCap, SMOKE_SHOWN, SMOKE_TURN } from './ground-cap';
 import { GrownBoxes, LaidBoxes } from './laid-box';
 import { StoodPictures, standsWhole } from './stood-cut';
 import { OwnMarks } from './own-marks';
@@ -64,17 +64,67 @@ function canMakeACanvas(): boolean {
  */
 export const GROUND_LAYER = 'ground looks';
 
+/**
+ * THE CENSER'S SMOKE OUTSIDE A MARK: A SECOND LAYER, A SECOND TEXTURE (kit/addenda/022 and 049; the lead's
+ * order of Dec 8, 2026, 11:17 AM MT, and its word of 11:31 AM MT on rules 2 and 4 of addendum 022, the way
+ * taken at 11:57 AM MT). The label of the smoke's own layer, in the tick's own picture.
+ *
+ * Where a LISTED look of the Censer stands (kinds.ts, isSmokeLook; its painter says the word of R88), its
+ * parts are laid in this layer, each at its strength over the smoke's most (kinds.ts, smokeAlphaMax), and the
+ * layer is drawn into a second texture of the scene's own (ground-cap.ts). In the picture's box, in this order:
+ *   the ground looks' layer between its two turns (drawn into its texture, as ever);
+ *   the smoke's first turn (its texture bound, cleared);
+ *   the picture of the ground looks' texture, drawn INTO the smoke's at the share groundUnderSmokeAt();
+ *   the smoke's layer, over it;
+ *   the smoke's second turn, and the picture of the smoke's texture, shown ONCE at smokeShownAt().
+ * So the other ground looks alone stand at or under `weapon_ground_alpha_max`, the smoke alone at or under
+ * `censer_smoke_alpha_max_outside_mark`, and the two together never over the smoke's setting (RULE 4 of
+ * addendum 022, which wants them no stronger than 0.55 together).
+ *
+ * INSIDE A MARK (RULE 2 of addendum 022; R88): the smoke is a run of the dim as every listed look. Its first
+ * laying, where the bit is not set, lies in this layer. Its second laying, where the bit is set, at the smoke's
+ * share of `effect_in_mark_alpha` (kinds.ts, smokeInMarkShare), lies in the GROUND LOOKS' layer with the
+ * others, each part at its strength over the ground looks' most. So inside a mark as painted every ground effect is in the one texture of the ground
+ * looks and nothing of the smoke's own layer lies there: together at or under `weapon_ground_alpha_max`, the
+ * smoke at or under the share of its setting (a part that asks over the setting is held to the setting before
+ * the share: the share of what it shows outside a mark). The bit is written from the picture's
+ * marks into each of the two textures' own stencil.
+ *
+ * WHAT KEEPS THE ONE CAP, as before this piece: a smoke whose painter does not say the word, and a smoke
+ * with no painter (nothing dims them inside a mark, so nothing shows them stronger outside one); every
+ * other ground look, in every place (rule 3 of addendum 049); the picture before a cut; a picture laid with
+ * the dim or the cap switched off (a dev page's two controls).
+ * PICK (the order names no order of the two): outside a mark the smoke lies OVER the other ground looks
+ * whatever the list's order of them. To undo: nothing short of a third texture.
+ * PICK (the picture before a cut, shown for `cut_fade_s` under Reduce motion and going out, is laid with no
+ * dim: lay's own pick): it keeps the one cap, the smoke in it at the ground looks' most. To undo: the
+ * `layer === this.world` of `smokes` in lay.
+ */
+export const SMOKE_LAYER = 'smoke of the Censer';
+
 /** True for an item of the list that is laid in the ground looks' layer. */
-/** Whether a list holds a danger mark or a drawn enemy missile at all (in-mark.ts, inMark: what counts). */
+/**
+ * Whether a list holds a danger mark, an event's warning that counts as one (row O2126) or a drawn enemy
+ * missile at all (in-mark.ts, inMark: what counts).
+ */
 function holdsMark(list: readonly DrawItem[]): boolean {
-  for (const it of list) if ((it.kind === 'hazard' && it.line !== true) || it.kind === 'shot') return true;
+  for (const it of list) if (isThinningMark(it) || it.kind === 'shot') return true;
   return false;
 }
 
 function isGroundLook(it: DrawItem): boolean {
   // But the light of the wing sweep, which is listed outside the cap (kinds.ts, DrawItem.noCap).
-  return it.kind === 'shape' && isGroundShape(it.look) && it.noCap !== true;
+  // By the look, or by the look and the kind of the shape (kinds.ts, SHAPES_ON_THE_GROUND: the Cathedral's smoke).
+  return it.kind === 'shape' && isGroundShape(it.look, it.shape) && it.noCap !== true;
 }
+
+/** True for an item of the list that is the Censer's smoke (kinds.ts, isSmokeLook): of the ground looks. */
+function isSmoke(it: DrawItem): boolean {
+  return isSmokeLook(it.look) && isGroundLook(it);
+}
+
+/** Where an item of the list is laid: the picture's own layer, the ground looks' layer, the smoke's own layer (SMOKE_LAYER). */
+type Where = 0 | 1 | 2;
 
 /**
  * Whether the ground looks' layer is shown once at the most (the game, always) or its parts are laid plainly
@@ -228,6 +278,10 @@ interface Layer {
   head?: Turn;
   /** Whether the picture being laid has opened its ground looks' layer yet. */
   grounded: boolean;
+  /** The smoke's own layer of the tick's own picture (SMOKE_LAYER): made when the first listed smoke is laid. `own`: the scene's second texture. */
+  smoke?: Layer;
+  /** Whether the picture being laid has opened its smoke's layer yet. */
+  smoked: boolean;
   /**
    * Of the ground looks' layer of the tick's own picture: the scene's one texture it is drawn into and shown
    * from (ground-cap.ts). Of the ground looks' layer of the picture before a cut alone: `cap`, the engine's
@@ -238,8 +292,16 @@ interface Layer {
   capped?: boolean;
 }
 
+/** A picture's layer and the layers it holds: the ground looks', the smoke's. */
+function layersOf(own: Layer): Layer[] {
+  const out = [own];
+  if (own.ground) out.push(own.ground);
+  if (own.smoke) out.push(own.smoke);
+  return out;
+}
+
 function makeLayer(most = 0): Layer {
-  return { box: new Container(), parts: [], turns: [], gate: 0, washed: false, pics: [], dims: [], dimWritten: false, cuts: [], used: 0, shown: 0, pictures: 0, most, grounded: false };
+  return { box: new Container(), parts: [], turns: [], gate: 0, washed: false, pics: [], dims: [], dimWritten: false, cuts: [], used: 0, shown: 0, pictures: 0, most, grounded: false, smoked: false };
 }
 
 export class LevelView implements LevelScene {
@@ -426,6 +488,8 @@ export class LevelView implements LevelScene {
   private readonly warmCap = new Container();
   /** The one texture the ground looks of the tick's own picture are drawn into, and its three nodes (ground-cap.ts). */
   private readonly groundCap = new GroundCap();
+  /** The second texture, of the Censer's smoke outside a mark (SMOKE_LAYER). */
+  private readonly smokeCap = new GroundCap(SMOKE_TURN, SMOKE_SHOWN);
 
   constructor() {
     this.root.addChild(this.world.box);
@@ -611,6 +675,23 @@ export class LevelView implements LevelScene {
     this.toldSinceEnd = steps;
     // The model's marks age by the same count after the end (model.ts, stoodFor): a body's flash, a spark, a number.
     this.model.setSinceEnd(steps);
+  }
+
+  /**
+   * A screen of the app's own that halts the field stands (true) or stands no more (false): the
+   * lost-controller prompt over live play, which the state carries no word of (the lead's order of Dec 8,
+   * 2026, 10:09 AM MT, row O1734's sixth screen). The app tells it at the step the prompt opens and at the
+   * step it closes; the field's own numbers are gone at the call and none is listed while it stands, as
+   * under a screen of the rules (model.ts, setFieldHalted and numbersCut). Nothing of the state is read or
+   * written by it; the same word told again changes nothing; it stands through reset().
+   */
+  setFieldHalted(on: boolean): void {
+    this.model.setFieldHalted(on);
+  }
+
+  /** Whether a screen of the app's own that halts the field is told to stand (setFieldHalted): for a test of the app's that opens its prompt and reads it on the field. */
+  fieldHalted(): boolean {
+    return this.model.fieldHalted();
   }
 
   /** The word of the Damage numbers in force (setDamageNumbers; the setting's start where none was handed): for a test that sets it in Settings and reads it on the field. */
@@ -870,6 +951,7 @@ export class LevelView implements LevelScene {
     layer.gate = 0;
     layer.washed = false;
     layer.grounded = false;
+    layer.smoked = false;
     this.washItem = -1;
     this.marks = 0;
     this.washNumber = 0;
@@ -888,6 +970,7 @@ export class LevelView implements LevelScene {
     if (grown) grown.begin();
     layer.dimWritten = false;
     if (layer.ground) layer.ground.dimWritten = false;
+    if (layer.smoke) layer.smoke.dimWritten = false;
     dimFacts.runs = 0; dimFacts.relaid = 0; dimFacts.stencilParts = 0; dimFacts.turns = 0;
     // The dim (dim.ts; R88) is laid where the picture holds a mark or a missile at all.
     // PICK (R88 names the picture; the picture before a cut, shown for the cross-fade's `cut_fade_s` under
@@ -895,12 +978,16 @@ export class LevelView implements LevelScene {
     // alone; in the fading one the listed looks are whole. To undo: drop the layer's check.
     const dims = inMarkDim && layer === this.world && holdsMark(list);
     this.dimMarks = list;
+    // The smoke's own layer (SMOKE_LAYER) stands in the tick's own picture alone, with the cap and the dim on.
+    const smokes = groundCapped && inMarkDim && layer === this.world;
     for (let i = 0; i < list.length; i++) {
       const it = list[i]!;
       // A run of listed things that follow each other in one layer is laid twice, about the dim's bit.
       const ground = isGroundLook(it);
       const listed = dims && isListed(it);
-      if (this.run && (!listed || this.runGround !== ground)) this.endRun();
+      // A listed smoke of the Censer has its own layer; every other ground look the ground looks' one.
+      const where: Where = !ground ? 0 : smokes && isSmoke(it) && (listed || isListed(it)) ? 2 : 1;
+      if (this.run && (!listed || this.runWhere !== where)) this.endRun();
       this.item = i;
       this.bodyLaying = it.kind === 'enemy';
       this.bodyId = it.id;
@@ -912,9 +999,10 @@ export class LevelView implements LevelScene {
       // A mark with a maker stands in this picture: its maker's box is kept from picture to picture (GrownBoxes).
       if (grown && it.kind === 'hazard' && it.maker !== undefined) grown.stands(it.maker);
       // The ground looks are laid in their one layer (R70), everything else in the picture's own.
-      if (ground) this.into = this.groundOf(layer);
+      if (where === 2) this.into = this.smokeOf(layer);
+      else if (where === 1) this.into = this.groundOf(layer);
       else this.into = layer;
-      if (listed && !this.run) this.beginRun(layer, ground);
+      if (listed && !this.run) this.beginRun(layer, where);
       // A mark's line is laid less what the standing solids laid before it (stood-cut.ts).
       layItem(it, it.line === true && this.lineCut ? this.stood.lineSink(this.sink) : this.sink, this.onPainter);
       // A maker's item has laid: its kept box grows by the pictures of this picture, about the body's place.
@@ -931,6 +1019,10 @@ export class LevelView implements LevelScene {
     // After the last part of a layer that wrote the dim's bit, the bit is cleared.
     if (layer.ground && layer.ground.dimWritten) {
       this.into = layer.ground;
+      this.dimTurn('clear');
+    }
+    if (layer.smoke && layer.smoke.dimWritten) {
+      this.into = layer.smoke;
       this.dimTurn('clear');
     }
     this.into = layer;
@@ -963,6 +1055,21 @@ export class LevelView implements LevelScene {
         if (ground.box.visible && groundCapped) own.aim(ground.box, layer.box, this.root, this.width, this.height, groundShownAt());
         else own.drop();
       }
+    }
+    // The smoke's own layer and the scene's second texture (SMOKE_LAYER): sized to the smoke's rectangle and
+    // the ground looks' together, since the picture of the ground looks' texture is drawn into it, at the
+    // share that leaves the others at or under their own most; destroyed where no listed smoke stands.
+    const smoke = layer.smoke;
+    if (smoke) {
+      if (!layer.smoked) smoke.used = 0;
+      this.hide(smoke, smoke.used);
+      smoke.shown = smoke.used;
+      smoke.box.visible = layer.smoked && smoke.used > 0;
+      const own = smoke.own!;
+      const under = ground!.own!;
+      if (smoke.box.visible && groundCapped && own.aim(smoke.box, layer.box, this.root, this.width, this.height, smokeShownAt(), under.at)) {
+        if (under.at) under.shown.alpha = groundUnderSmokeAt();
+      } else own.drop();
     }
     return k;
   }
@@ -1009,18 +1116,29 @@ export class LevelView implements LevelScene {
     const head = ground.head!;
     // In the picture's box, in this order: the head's turn, [the cap's turn that begins its texture], the
     // layer's box, [the cap's turn that ends it, the picture that shows it], the shape of the next place.
+    // And where a smoke's layer was ever made (SMOKE_LAYER), about the picture that shows the ground looks'
+    // texture: the smoke's first turn before it; after it the smoke's layer, its second turn and its picture.
     const own = ground.own;
-    if (box.children[box.getChildIndex(next) - 1] !== (own ? own.shown : ground.box)) {
+    const smoke = layer.smoke;
+    const over = smoke?.own;
+    if (box.children[box.getChildIndex(next) - 1] !== (over ? over.shown : own ? own.shown : ground.box)) {
       if (ground.box.parent === box) {
         box.removeChild(head.node, ground.box);
         if (own) box.removeChild(own.begin, own.end, own.shown);
+        if (smoke && over && smoke.box.parent === box) box.removeChild(over.begin, smoke.box, over.end, over.shown);
       }
       box.addChildAt(head.node, box.getChildIndex(next));
       if (own) box.addChildAt(own.begin, box.getChildIndex(next));
       box.addChildAt(ground.box, box.getChildIndex(next));
       if (own) {
         box.addChildAt(own.end, box.getChildIndex(next));
+        if (smoke && over) box.addChildAt(over.begin, box.getChildIndex(next));
         box.addChildAt(own.shown, box.getChildIndex(next));
+        if (smoke && over) {
+          box.addChildAt(smoke.box, box.getChildIndex(next));
+          box.addChildAt(over.end, box.getChildIndex(next));
+          box.addChildAt(over.shown, box.getChildIndex(next));
+        }
       }
     }
     // The gate, where it stands open, is shut right before the layer, in the picture the wash is counted
@@ -1029,6 +1147,35 @@ export class LevelView implements LevelScene {
     head.node.visible = layer.gate !== 0;
     layer.gate = 0;
     return ground;
+  }
+
+  /**
+   * The smoke's own layer of the tick's own picture (SMOKE_LAYER), opened at the first listed smoke of the
+   * picture. It stands with the ground looks' layer, at that layer's place of the order (groundOf, which it
+   * opens where no ground look was laid before it), and is made once.
+   */
+  private smokeOf(layer: Layer): Layer {
+    const ground = this.groundOf(layer);
+    let smoke = layer.smoke;
+    if (!smoke) {
+      smoke = makeLayer(smokeAlphaMax());
+      smoke.box.label = SMOKE_LAYER;
+      smoke.own = this.smokeCap;
+      layer.smoke = smoke;
+      // About the picture that shows the ground looks' texture, which stands in the box since groundOf.
+      const box = layer.box;
+      const own = smoke.own;
+      const under = ground.own!.shown;
+      box.addChildAt(own.begin, box.getChildIndex(under));
+      box.addChildAt(smoke.box, box.getChildIndex(under) + 1);
+      box.addChildAt(own.end, box.getChildIndex(smoke.box) + 1);
+      box.addChildAt(own.shown, box.getChildIndex(own.end) + 1);
+    }
+    if (layer.smoked) return smoke;
+    layer.smoked = true;
+    smoke.used = 0;
+    smoke.pictures = 0;
+    return smoke;
   }
 
   /** Hides every part of a layer from a place of the order on, up to the last one shown. */
@@ -1051,6 +1198,13 @@ export class LevelView implements LevelScene {
       layer.ground.head!.node.visible = false;
       // No ground look stands: the scene's texture of them is destroyed (ground-cap.ts).
       if (layer.ground.own) layer.ground.own.drop();
+    }
+    if (from === 0 && layer.smoke) {
+      this.hide(layer.smoke, 0);
+      layer.smoke.shown = 0;
+      layer.smoke.pictures = 0;
+      layer.smoke.box.visible = false;
+      layer.smoke.own!.drop();
     }
   }
 
@@ -1198,9 +1352,10 @@ export class LevelView implements LevelScene {
   // -------------------------------------------------------------------------------------------------
   // The dim of the listed looks inside a mark and round a missile (dim.ts; kit/REQUESTS.md R88)
 
-  /** The run of listed parts being laid (null: none), whether it lies in the ground looks' layer, and whether its parts are being kept. */
+  /** The run of listed parts being laid (null: none), which layer it lies in, the picture's layer it is of, and whether its parts are being kept. */
   private run: Kept[] | null = null;
-  private runGround = false;
+  private runWhere: Where = 0;
+  private runOwn: Layer = this.world;
   private keeping = false;
   /** The parts kept, pooled from picture to picture. */
   private readonly keptPool: Kept[] = [];
@@ -1210,6 +1365,10 @@ export class LevelView implements LevelScene {
   /** The list whose marks and missiles the bit is written from: the one being laid. */
   private dimMarks: readonly DrawItem[] = NO_ITEMS;
   private readonly dimShare = listedInMarkShare();
+  /** The most of the Censer's smoke outside a mark (kinds.ts, smokeAlphaMax): what a smoke's part is held to before its share inside one (endRun). */
+  private readonly smokeMost = smokeAlphaMax();
+  /** The share a smoke's part is laid at inside a mark (kinds.ts, smokeInMarkShare). */
+  private readonly smokeShare = smokeInMarkShare();
   /**
    * What the marks are laid through for the bit: every shape a mark's painter (or its stand-in) lays, wash
    * and edge alike, at full strength and in no colour that is seen (the colour is off); a part the painter
@@ -1278,7 +1437,18 @@ export class LevelView implements LevelScene {
    * The ground looks' layer has a stencil of its own where it is drawn into its own texture (the cap's
    * filter); where it is not (a dev page's control), the picture's own is written once more with the same.
    */
-  private beginRun(own: Layer, ground: boolean): void {
+  private beginRun(own: Layer, where: Where): void {
+    this.writeBit(own, where !== 0);
+    this.dimTurn('out');
+    this.run = [];
+    this.runWhere = where;
+    this.runOwn = own;
+    this.keeping = true;
+    dimFacts.runs++;
+  }
+
+  /** The marks and the missiles' rounds laid for the dim's bit in the layer being laid into, where it does not hold the bit of this picture yet. */
+  private writeBit(own: Layer, ground: boolean): void {
     const layer = this.into;
     if (!layer.dimWritten) {
       layer.dimWritten = true;
@@ -1295,8 +1465,9 @@ export class LevelView implements LevelScene {
       const sink = this.stencilSinkNow();
       const clear = this.shotClear;
       for (const it of this.dimMarks) {
-        // A mark's second item (kinds.ts, DrawItem.line) is the mark the first already said (in-mark.ts, inMark).
-        if (it.kind === 'hazard') { if (it.line !== true) layItem(it, sink); }
+        // A mark's second item (kinds.ts, DrawItem.line) is the mark the first already said, and an event's
+        // warning that counts is laid by its own painter as a mark is (in-mark.ts, isThinningMark; row O2126).
+        if (isThinningMark(it)) layItem(it, sink);
         else if (it.kind === 'shot') this.part('discBig', it.x, it.y - this.shotLift, clear, clear, 0, WHITE, 1, 0, 0, 0);
       }
       this.stencilling = false;
@@ -1309,11 +1480,6 @@ export class LevelView implements LevelScene {
       // Where the ground looks' layer is drawn into the picture's own target, its clearing at the end is the picture's.
       if (ground && !own.dimWritten && !groundCapped) own.dimWritten = true;
     }
-    this.dimTurn('out');
-    this.run = [];
-    this.runGround = ground;
-    this.keeping = true;
-    dimFacts.runs++;
   }
 
   /** After the last listed thing of a run: the run laid a second time where the bit is set, at the share. */
@@ -1326,12 +1492,28 @@ export class LevelView implements LevelScene {
     this.bodyLaying = false;
     this.riderLaying = false;
     this.coverLaying = false;
+    if (this.runWhere === 2) {
+      // The smoke (SMOKE_LAYER): its own layer holds its first laying alone. Its second, where the bit is
+      // set, lies in the ground looks' layer with the others, under their cap (rule 2 of addendum 022):
+      // the bit is written there where it is not yet, and the test is turned on there before it is turned.
+      this.dimTurn('off');
+      this.into = this.groundOf(this.runOwn);
+      this.writeBit(this.runOwn, true);
+      this.dimTurn('out');
+    }
     this.dimTurn('in');
-    const share = this.dimShare;
+    // The smoke's second laying is the share of what the smoke SHOWS outside a mark, and a part that asks
+    // over the smoke's most shows there at the most: so the share is taken of the lesser of the two, and
+    // it is the smoke's own (kinds.ts, smokeInMarkShare: R88's, brought down to a whole step of a channel).
+    // Inside a mark no part of the smoke stands over the share of its setting, whatever its painter asks.
+    const smoke = this.runWhere === 2;
+    const share = smoke ? this.smokeShare : this.dimShare;
+    const most = smoke ? this.smokeMost : 1;
     for (const k of run) {
-      if (k.how === 0) this.part(k.name as ShapeName, k.x, k.y, k.sx, k.sy, k.rot, k.colour, k.alpha * share, k.p0, k.p1, 0);
-      else if (k.how === 1) this.picture(k.name, k.x, k.y, k.sx, k.sy, k.rot, k.colour, k.alpha * share, k.ax, k.ay, k.add, k.flat);
-      else this.piece(k.name, k.x, k.y, k.sx, k.sy, k.rot, k.colour, k.alpha * share, k.ax, k.ay, k.add, k.x0, k.y0, k.x1, k.y1);
+      const alpha = Math.min(k.alpha, most) * share;
+      if (k.how === 0) this.part(k.name as ShapeName, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.p0, k.p1, 0);
+      else if (k.how === 1) this.picture(k.name, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.ax, k.ay, k.add, k.flat);
+      else this.piece(k.name, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.ax, k.ay, k.add, k.x0, k.y0, k.x1, k.y1);
     }
     dimFacts.relaid += run.length;
     this.dimTurn('off');
@@ -1620,7 +1802,7 @@ export class LevelView implements LevelScene {
       this.dynamic.delete(key);
     }
     if (gone.size === 0) return;
-    for (const own of [this.world, this.ghost]) for (const layer of own.ground ? [own, own.ground] : [own]) for (const g of layer.parts) if (gone.has(g.context)) g.context = this.shapes.disc;
+    for (const own of [this.world, this.ghost]) for (const layer of layersOf(own)) for (const g of layer.parts) if (gone.has(g.context)) g.context = this.shapes.disc;
     for (const ctx of gone) ctx.destroy();
   }
 
@@ -1671,7 +1853,13 @@ export class LevelView implements LevelScene {
   /** How many parts the last picture laid, and how many the pool holds: for the measure of the dev page. */
   counts(): { parts: number; pool: number; dynamicShapes: number; pictures: number } {
     const ground = this.world.ground;
-    return { parts: this.world.shown + (ground ? ground.shown : 0), pool: this.world.parts.length + (ground ? ground.parts.length : 0), dynamicShapes: this.dynamic.size, pictures: this.world.pictures + (ground ? ground.pictures : 0) };
+    const smoke = this.world.smoke;
+    return {
+      parts: this.world.shown + (ground ? ground.shown : 0) + (smoke ? smoke.shown : 0),
+      pool: this.world.parts.length + (ground ? ground.parts.length : 0) + (smoke ? smoke.parts.length : 0),
+      dynamicShapes: this.dynamic.size,
+      pictures: this.world.pictures + (ground ? ground.pictures : 0) + (smoke ? smoke.pictures : 0),
+    };
   }
 
   /**
@@ -1683,13 +1871,19 @@ export class LevelView implements LevelScene {
     return { now: this.groundCap.facts(), made: this.groundCap.made, gone: this.groundCap.gone };
   }
 
+  /** The same of the second texture, of the Censer's smoke outside a mark (SMOKE_LAYER). For a test and a dev page. */
+  smokeTexture(): { now: ReturnType<GroundCap['facts']>; made: number; gone: number } {
+    return { now: this.smokeCap.facts(), made: this.smokeCap.made, gone: this.smokeCap.gone };
+  }
+
   destroy(): void {
     if (this.destroyed) return;
     this.destroyed = true;
     this.groundCap.drop();
+    this.smokeCap.drop();
     this.root.destroy({ children: true });
     // The places' own textures (piece): windows on the packs' sheets, which are not this view's to destroy.
-    for (const own of [this.world, this.ghost]) for (const layer of own.ground ? [own, own.ground] : [own]) for (const cut of layer.cuts) if (cut) cut.destroy(false);
+    for (const own of [this.world, this.ghost]) for (const layer of layersOf(own)) for (const cut of layer.cuts) if (cut) cut.destroy(false);
     for (const ctx of Object.values(this.shapes)) ctx.destroy();
     for (const ctx of this.dynamic.values()) ctx.destroy();
     this.dynamic.clear();

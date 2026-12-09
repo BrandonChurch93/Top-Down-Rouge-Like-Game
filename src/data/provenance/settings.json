@@ -13387,6 +13387,17 @@
     "source": "table",
     "tableLine": 441
   },
+  "status_icon_plain_min_px": {
+    "file": "kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 21
+    }
+  },
   "status_rot_damage_taken": {
     "file": "game-plan/BALANCE-build.md",
     "line": 90,

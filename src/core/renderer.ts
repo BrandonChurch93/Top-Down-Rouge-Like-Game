@@ -2,6 +2,7 @@
 // (kit/05-ARCHITECTURE.md, Stack). The WebGL renderer is made by name, so WebGPU is never tried.
 import { WebGLRenderer } from 'pixi.js';
 import { waitDrawn, watchContext, type ContextWatch } from './context';
+import { freshTextCanvases } from './text-canvas';
 
 export { watchContext, type ContextEvent, type ContextTarget, type ContextWatch } from './context';
 
@@ -14,6 +15,9 @@ export interface Stage {
 }
 
 export async function createStage(canvas: HTMLCanvasElement, width: number, height: number): Promise<Stage> {
+  // Before the first text is drawn: every canvas a text is drawn on is handed out in its first state, so
+  // the picture of a text hangs on nothing its canvas drew before (./text-canvas).
+  freshTextCanvases();
   const renderer = new WebGLRenderer();
   await renderer.init({
     canvas,

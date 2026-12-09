@@ -45,6 +45,7 @@ import { cardOf, paintNumbers } from '../../../src/world/marks/index';
 import { ACCENT_TICKS, EDGE_FADE } from '../../../src/world/marks/numbers';
 import { edgesLess } from '../../../src/world/marks/paint';
 import { item, recorder, type Part } from './raster';
+import { leastTimes } from './least-time';
 import { READ_LIMIT_MS } from './limits';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
@@ -123,8 +124,10 @@ const RULED_ON = { n: 24, square: 1030, faded: 314 } as const;
 // THE WORK OF THE LAYING, IN TIME (MEASURED on a page of the day, Dec 7, 2026, software card: with the
 // largest cap of a window over the band the faded laying took 57 ms a picture where the square one took 9:
 // the reading of the boxes grew with the square of the crowd). No law of the game: a guard of the test's
-// own. How many times each laying is timed (the middle one counts), and how many times the square laying's
-// time the faded one may take, the crowd being the largest cap over the band.
+// own. How many rounds the two layings are timed, in turn, the least time of each counting (./least-time,
+// MARKS 157: until then each was timed so many times on end and the middle counted, and the clause of 24
+// bodies was red three times in a list run side by side, green alone each time), and how many times the
+// square laying's time the faded one may take, the crowd being the largest cap over the band.
 const TIMED = 9;
 const TIMES_SQUARE = 2;
 // THE LAYING WITH BODIES ALONG THE OUTLINE (the lead's ruling of Dec 7, 2026, 12:26 PM MT: "the time of the
@@ -134,18 +137,10 @@ const TIMES_SQUARE = 2;
 // here from under 1 ms to 6. How many milliseconds more than the square laying of the same crowd the faded
 // one may take, the crowd being the one ruled on and the dearest. A guard of the test's own machine: red at
 // 3.4 and 5.6 over (the red rev, ceiling 1), and after the cure of the time 0.4 to 1.6 over from run to run
-// (the first runs of a code are its slowest, and nine are timed), so the ceiling stands at 2.
+// (the first runs of a code are its slowest, and nine are timed), so the ceiling stands at 2. Those figures
+// are of the middle time; by the least time of MARKS 157 the faded laying stands nearer the square one, and
+// the ceiling is left where it was.
 const OVER_SQUARE_MS = 2;
-/** The middle time of `TIMED` runs of a piece of work, in milliseconds of the test's own machine. */
-function middle(work: () => void): number {
-  const took: number[] = [];
-  for (let i = 0; i < TIMED; i++) {
-    const t = performance.now();
-    work();
-    took.push(performance.now() - t);
-  }
-  return took.sort((a, b) => a - b)[TIMED >> 1]!;
-}
 
 describe('the worst rim of the game with and without the fade, in parts (the Quake Stomp\'s tell under each cap of bodies)', () => {
   it('the mark is the kit card\'s: a band from its inner radius to the ring wall with its gap, and its outline is whole with nobody on it', () => {
@@ -192,8 +187,7 @@ describe('the worst rim of the game with and without the fade, in parts (the Qua
       const boxes = along(crowd.n, OUTER + N.outsetL);
       lay(boxes, 0);
       lay(boxes, EDGE_FADE.steps);
-      const square = middle(() => lay(boxes, 0));
-      const faded = middle(() => lay(boxes, EDGE_FADE.steps));
+      const [square, faded] = leastTimes([() => lay(boxes, 0), () => lay(boxes, EDGE_FADE.steps)], TIMED) as [number, number];
       expect(faded, `faded ${faded.toFixed(2)} ms, square ${square.toFixed(2)} ms`).toBeLessThanOrEqual(square + OVER_SQUARE_MS);
     });
   }
@@ -203,8 +197,7 @@ describe('the worst rim of the game with and without the fade, in parts (the Qua
     // Once each before the count, so that neither pays for the first run of its code.
     lay(boxes, 0);
     lay(boxes, EDGE_FADE.steps);
-    const square = middle(() => lay(boxes, 0));
-    const faded = middle(() => lay(boxes, EDGE_FADE.steps));
+    const [square, faded] = leastTimes([() => lay(boxes, 0), () => lay(boxes, EDGE_FADE.steps)], TIMED) as [number, number];
     expect(faded, `faded ${faded.toFixed(2)} ms, square ${square.toFixed(2)} ms`).toBeLessThanOrEqual(square * TIMES_SQUARE);
   });
 });

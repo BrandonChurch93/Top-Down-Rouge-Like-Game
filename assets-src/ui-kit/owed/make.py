@@ -20,10 +20,15 @@ WHAT IS READ, all of it files of the tree:
   assets-src/ui-kit/owed/picks.json   the picks, by hand.
 
 WHAT IS HELD, each a fault (exit 1):
-  the picks are those of the icons with no row, no more and no fewer;
+  the picks are those of the icons with no row, no more and no fewer (but see IN_NOW);
   no name of picks.json is a row of the register;
   no element of a layout, and no word of the code, asks an icon by a name of picks.json (so no player meets a
   plate for one of them);
+  IN_NOW, the fourth pick (KIT 117): the kit has made a row of the icon and the list, another seat's file, still
+  says none. The first of its names IS a row of the register (a fault when it is not) and may be asked and named;
+  its other names are held as every name. The day the list's keeper writes the row, the pick may stay until it is
+  taken out here: a pick of an icon the list gives a row is held only as IN_NOW, the list's row the first of its
+  names;
   every name a carried layout asks as a part or an icon is a row of the register;
   every line of `stands` counts above none, and where it says `no_icon` not one of the elements carries an icon;
   the register lacks nothing.
@@ -40,7 +45,8 @@ PARTS = 'src/data/ui/kit_parts.json'
 PICKS = f'{HERE}/picks.json'
 TABLE = f'{HERE}/ICONS-OWED.md'
 KIT_PICTURES = 'references/kit/parts/'
-PICKS_OF = ('drawn by another row', 'not laid', "another painter's")
+IN_NOW = 'a row of the kit now'
+PICKS_OF = ('drawn by another row', 'not laid', "another painter's", IN_NOW)
 ASKS = ('part', 'icon')
 
 
@@ -127,7 +133,13 @@ def make():
     glyphs = read(GLYPHS)
     words = code_words()
 
-    if sorted(r['icon'] for r in owed) != sorted(picks['picks']):
+    # A pick of an icon the list gives a row: held only as IN_NOW, the list's row the first of its names.
+    given = {r['icon']: r['row'] for r in listed['icons'] if r['row'] is not None}
+    ahead = sorted(i for i in picks['picks'] if i in given)
+    for i in ahead:
+        if picks['picks'][i]['pick'] != IN_NOW or picks['picks'][i]['names'][0] != given[i]:
+            faults.append(f"{i}: the list gives it the row `{given[i]}`, and its pick is not `{IN_NOW}` with that row first")
+    if sorted(r['icon'] for r in owed) != sorted(i for i in picks['picks'] if i not in ahead):
         faults.append('the picks are not those of the icons with no row')
     if register['lacking']:
         faults.append(f"the register lacks {len(register['lacking'])}")
@@ -156,7 +168,12 @@ def make():
             faults.append(f"{r['icon']}: the pick `{pick['pick']}` is none of the three")
         tally[pick['pick']] += 1
         names = pick['names']
+        made = names[0] if pick['pick'] == IN_NOW else None
+        if made is not None and made not in rows:
+            faults.append(f"{r['icon']}: `{made}` is no row of the register, and its pick is `{IN_NOW}`")
         for n in names:
+            if n == made:
+                continue
             if n in rows:
                 faults.append(f"{r['icon']}: `{n}` is a row of the register")
             for tree in TREES:
@@ -178,8 +195,10 @@ def make():
         alias = [f"`{g}` read as `{glyphs['aliases'][g]}`" for g in short if g in glyphs['aliases']]
         data = '; '.join(([f"a glyph by strokes `{g}`, asked by no layout" for g in glyph]) + alias) or 'none'
         why = picks['whys'].get(pick['why'], pick['why'])
-        lines.append(f"| `{r['icon']}` | {r['is']} | {', '.join('`' + n + '`' for n in names)} | 0 | 0 | 0 | {data} | "
-                     f"{'; '.join(stands) or 'nothing'} | **{pick['pick']}** | {why} |")
+        counts = (asked['carried'][made], asked['packs'][made], len(words.get(made, ()))) if made is not None else (0, 0, 0)
+        stood = '; '.join(stands) or (f'the row `{made}` of the register' if made is not None else 'nothing')
+        lines.append(f"| `{r['icon']}` | {r['is']} | {', '.join('`' + n + '`' for n in names)} | {' | '.join(str(c) for c in counts)} | {data} | "
+                     f"{stood} | **{pick['pick']}** | {why} |")
 
     # Beside the list: what a layout or the code asks and the register has no row of.
     beside = []
@@ -217,7 +236,8 @@ def make():
         '',
         'The three columns of noughts are held by the script: an icon of this table asked by an element or named by',
         'the code would be a plate a player could meet, and is a fault. So of these icons NONE is owed to a screen',
-        'as the screens are carried today.',
+        f'as the screens are carried today. An icon whose pick is `{IN_NOW}` is counted by its row\'s name, the first',
+        'of its names, which may be asked and named: the kit has the row and the list does not say so yet.',
         '',
         '| the list\'s icon | the plan\'s words | the names looked for | asked by the carried layouts | asked by the layouts of the packs | named by the code | in the data\'s glyphs | what stands in its place today | pick | why |',
         '|---|---|---|---|---|---|---|---|---|---|',
@@ -232,6 +252,7 @@ def make():
         '- `not laid`: no carried layout has a place for it. Nothing is owed until a layout lays one; the day one',
         '  does, the register\'s `lacking` names it and the kit\'s own tests go red.',
         '- `another painter\'s`: ruled to another seat; the kit paints none of them.',
+        f'- `{IN_NOW}`: the kit holds a row of it; the list (`{LIST}`, its keeper\'s by hand) still says none.',
         '',
         '## Beside the list: asked, and no row of the register',
         '',

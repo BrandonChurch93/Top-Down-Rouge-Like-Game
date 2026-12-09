@@ -44,13 +44,23 @@
 // No rim, no colour of the danger palette, no picture: boxes of one pale steel in thin layers of one
 // strength, strong at the front and nothing at the back, which says which way the row marches.
 //
+// THE ROUND WALL'S CUT (the lead's order of Dec 8, 2026, 6:12 AM MT and his lending of these lines to the
+// scene's builder of 6:32 AM MT; plan l.524: "where the round wall cuts the row short, those beyond the wall
+// do not show"): the scene says the locked ring's fence on the band (src/contracts/world.ts,
+// WorldItem.paintCut), and the layers are laid through the marks' own cut (src/world/marks/wall-cut.ts,
+// wallsOf; hole.ts, cutSink), as the marks' painter ends a danger mark there: nothing of the band is painted
+// beyond the wall. A layer the cut does not meet is laid as it came, number for number, and so is every
+// layer of a band that carries no such word.
+//
 // WHAT IT READS: the item and the sink's screen (the marks' own numbers of the paint). No clock, no tick, no
 // frame of a pack, no state; it changes nothing. It does not move of itself: it stands where the rules' row
 // stands on the tick. PICK: it is NOT dimmed by the player's Effect brightness and is the same under Reduce
 // Motion and with Flashing off: it says where a row hurts, as a danger mark does, and nothing of it flashes.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import { paintNumbers } from '../marks/numbers';
+import { allOf, cutSink, type Cutter } from '../marks/hole';
+import { STRIP, paintNumbers } from '../marks/numbers';
 import { widths } from '../marks/paint';
+import { wallsOf } from '../marks/wall-cut';
 import { REACH } from './reach';
 
 /** The scene's words of the item (its answer of Dec 6, 2026, 4:15 PM MT). */
@@ -74,6 +84,9 @@ export const MUSTER = {
   /** ... and the back over this share of the WHOLE depth (strong at the front, nothing at the back: which way it marches). */
   softBack: 0.8,
 } as const;
+
+/** A band no word cuts. */
+const NO_CUT: readonly Cutter[] = [];
 
 /** The strength of one of `n` layers that together make `whole`. */
 function each(whole: number, n: number): number {
@@ -109,6 +122,11 @@ export function musterBand(): WorldPainter {
     const round = (y: number): number => Math.sqrt(Math.max(0, (y < 0 ? back * back : front * front) - y * y));
     // the end at the gap: the aisle's edge (the first middle less the radius), less what it is grown by there
     const near = -r - qe;
+    // what cuts the band's paint (the round wall's cut, above): a round cut may lie off its circle as far as the marks' own does
+    const off = w.pale * STRIP.rimOff;
+    const cuts = item.paintCut ? wallsOf(item, false, r + q, off) : NO_CUT;
+    if (cuts === null) return;
+    const into = cuts.length > 0 ? cutSink(sink, allOf(cuts), off) : sink;
     for (let i = 0; i < n; i++) {
       const s = n > 1 ? i / (n - 1) : 0;
       const lo = back + MUSTER.softBack * s * depth;
@@ -118,7 +136,7 @@ export function musterBand(): WorldPainter {
       const far = long + Math.min(round(lo), round(hi));
       if (!(far > near)) continue;
       const mid = (lo + hi) / 2, along = (near + far) / 2;
-      sink.add('box', item.x + ux * along + mx * mid, item.y + uy * along + my * mid, far - near, hi - lo, rot, MUSTER.colour, a);
+      into.add('box', item.x + ux * along + mx * mid, item.y + uy * along + my * mid, far - near, hi - lo, rot, MUSTER.colour, a);
     }
   };
 }

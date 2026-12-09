@@ -4,7 +4,7 @@ BUILT here means "every listed piece is a painted piece of the pack": every item
 
 THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 20. TWO, not built by by-code rows not judged final alone: 26 (hud, teach_captions, found_banner, land_rules, boss_bar, level_up, banish_confirm, chest, evolve_fuse_choice, evolution, fusion, pause, leave_prompt, end_run_confirm, restart_confirm, post_revive, controller_lost, defeat, title, resume_panel, settings, save_notices, codex_armoury, codex_achievements, credits, kit_swatch); the rows: bar.fill.cyan (not judged) 633 pieces, bar.fill.gold (not judged) 394 pieces, bar.fill.red (no status) 927 pieces, bar.fill.steel (not judged) 12 pieces, button.tool.spent (not judged) 48 pieces, icon.arrow (no status) 69 pieces, icon.plus (no status) 45 pieces. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
 
-Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3447 carried files, 140756 pieces listed, 138628 laid painted; 2128 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
+Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3471 carried files, 142288 pieces listed, 140160 laid painted; 2128 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
 
 | Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | delete_save | 24 | 656 of 656 | 0 | 0 | every listed piece painted | - |
 | save_notices | 84 | 1716 of 1754 | 38 | 0 | 38 of 1754 listed pieces are not painted pieces | bar.fill.gold, by code, not judged: 38 |
 | world_map | 78 | 3059 of 3059 | 0 | 0 | every listed piece painted | - |
-| land_view | 36 | 2258 of 2258 | 0 | 0 | every listed piece painted | - |
+| land_view | 60 | 3790 of 3790 | 0 | 0 | every listed piece painted | - |
 | loadout | 24 | 859 of 859 | 0 | 0 | every listed piece painted | - |
 | outfitter | 120 | 3669 of 3669 | 0 | 0 | every listed piece painted | - |
 | store | 362 | 9473 of 9473 | 0 | 0 | every listed piece painted | - |

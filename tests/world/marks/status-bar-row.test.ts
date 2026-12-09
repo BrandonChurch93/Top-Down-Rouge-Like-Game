@@ -15,7 +15,7 @@ import { visibleArea } from '../../../src/core/window';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { referenceWindow } from '../../../src/ui/window-rule';
 import { barOfWindow, barRowPlace, layBarRow } from '../../../src/world/marks/dev/status-bar';
-import { STATUS_MARK, STATUS_MARK_LOOKS, layStatusRow, statusChipSizeL, statusMarkSizeL, statusRowFootUnder, statusRowStands } from '../../../src/world/marks/status';
+import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PIP, layStatusRow, statusChipSizeL, statusMarkSizeL, statusRowFootUnder, statusRowStands } from '../../../src/world/marks/status';
 import { inPart, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
@@ -172,10 +172,10 @@ describe('the row under a boss\'s bar', () => {
       const three = screen(w, pt, px);
       expect(layBarRow(three.sink, VIEW, ['chill', 'shock', 'rot'], { chill: 2 })).toEqual({ bar: true, marks: 3 });
       expect(three.parts.length).toBeGreaterThan(none.parts.length);
-      // The row as the module lays it at the place said: part for part.
+      // The row as the module lays it by `step` at the place said: part for part (the game's own row over a foe is `even` since MARKS 160; the dev page's row under a bar is built on `step`).
       const place = barRowPlace(three.sink, VIEW)!;
       const own: Part[] = [];
-      layStatusRow({ add(shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) { own.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); } }, ['chill', 'shock', 'rot'], place.x, place.foot, place.size, 1, false, { chill: 2 });
+      layStatusRow({ add(shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) { own.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); } }, ['chill', 'shock', 'rot'], place.x, place.foot, place.size, 1, false, { chill: 2 }, STATUS_PIP.way, STATUS_PIP.look, 'step');
       expect(three.parts.slice(none.parts.length)).toEqual(own);
     }
     // No screen: nothing is laid.

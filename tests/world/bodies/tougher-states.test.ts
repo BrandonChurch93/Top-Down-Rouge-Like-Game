@@ -125,8 +125,9 @@ describe('A TOUGHER BODY THROUGH ITS STATES, THE PAINTER: an item of the further
 });
 
 // ---- 2. the real level ----
-type Tag = 'flash' | 'hit' | 'held' | 'heldFlash' | 'dying' | 'dyingHeld' | 'leaving' | 'other';
-const TAGS: readonly Tag[] = ['flash', 'hit', 'held', 'heldFlash', 'dying', 'dyingHeld', 'leaving', 'other'];
+type Tag = 'flash' | 'hit' | 'held' | 'heldFlash' | 'dying' | 'dyingHeld' | 'spent' | 'leaving' | 'other';
+/** `spent`: a dead body whose own death is spent, which the scene lists on and its painter lays nothing of (src/world/bodies/dev/dev.ts, statesOf; the row O2081 of work/OWED.md). */
+const TAGS: readonly Tag[] = ['flash', 'hit', 'held', 'heldFlash', 'dying', 'dyingHeld', 'spent', 'leaving', 'other'];
 /** The draws of the bodies of one look, one word and one state under one Flashing: how many, of how many bodies, how many went wrong or laid nothing, the `picture` they carried, the part of every frame and made shape. */
 type Note = { draws: number; bodies: number; wrong: number; nothing: number; pictures: Record<string, number>; parts: Record<string, number>; firstTick: number | null };
 type Still = { level: string; id: number; tick: number; side: number; near: number; files: Record<string, { file: string; sha256: string }> };
@@ -205,12 +206,33 @@ describe('A TOUGHER BODY THROUGH ITS STATES, THE REAL LEVEL: every draw noted, t
             expect(n.wrong, at).toBe(0);
             expect(n.parts[l.first] ?? 0, `${at}: frames of ${l.first} under the word`).toBe(0);
             if (n.draws > 0) expect(n.pictures, at).toEqual({ [String(f.picture)]: n.draws });
-            if (n.draws > n.nothing) expect(n.parts[f.part] ?? 0, `${at}: frames of ${f.part}`).toBeGreaterThan(0);
+            if (tag !== 'spent' && n.draws > 0) expect(n.parts[f.part] ?? 0, `${at}: frames of ${f.part}`).toBeGreaterThan(0);
           }
         }
         expect(draws, `${name} ${f.id}: draws of a body with the word`).toBeGreaterThan(0);
       }
     }
+  });
+
+  it('THE SPENT ARE NAMED APART: a dead body whose own death is spent lays nothing, with the word or without it, and in every other state no draw lays nothing: a body that should be drawn is drawn', () => {
+    let spent = 0;
+    for (const { name, w } of each()) {
+      for (const f of ALL) {
+        for (const said of ['plain', 'tougher'] as const) {
+          for (const word of WORDS) {
+            for (const tag of TAGS) {
+              const n = w.looks[f.id]![said].said[word]![tag], at = `${name} ${f.id} ${said}, Flashing ${word}, ${tag}`;
+              expect(n, `${at}: the record names no such state (the record is of the page before the lever: run it anew)`).toBeDefined();
+              if (tag === 'spent') {
+                spent += n.draws;
+                expect({ nothing: n.nothing, parts: n.parts }, `${at}: a spent body laid a frame`).toEqual({ nothing: n.draws, parts: {} });
+              } else expect(n.nothing, `${at}: draws that laid no frame of either part`).toBe(0);
+            }
+          }
+        }
+      }
+    }
+    expect(spent, 'draws of a spent body in the whole record: the case is real').toBeGreaterThan(0);
   });
 
   it('THE CONTROL: in no state a body without the word carried a picture or laid a frame of the further part', () => {

@@ -38,6 +38,9 @@
 // Gone, with the joined head: two todos of tests/sim/boss/beat and one of tests/sim/boss/run-stop. The owners
 // of the five are READ from the commits that wrote the places and confirmed by no owner yet.
 //
+// LIFTED (Dec 7, 2026, screens helper 3, with the cure of the words in their boxes, the lead's order of
+// 1:00 PM MT): the fails of tests/ui/ink-middle ("up and down") is gone: the clause holds, and its row is out
+// of this list.
 // REFILLED (Dec 7, 2026, on the first cut of round T58, 4b557790, by the lead's order of 5:27 PM MT): 1 place
 // new and 3 gone, all of the boss roles' piece. New: a todo of tests/sim/boss/warlord (no guard may cut off the
 // rider's way out), its owner READ from the commits that wrote the place and confirmed by no owner yet. Gone,
@@ -143,6 +146,7 @@ export const KEPT = [
   { file: 'tests/ui/binders/chest-show.test.ts', how: 'it.skipIf', name: 'the locked tile wears the lock\\\'s own cut of its well, by the cut\\\'s own name, only where the kit has cut it', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/chest-show.test.ts', how: 'it.skipIf', name: 'the page of the lock never lays the menus\\\' large picture of the well where the kit holds the lock\\\'s cut: in every file, for every count of the chest and every count of locks, the composed tiles name the cut alone', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/hud-figures.test.ts', how: 'it.fails', name: 'OWED: a level of three digits, gold and kills of six are never wider than their boxes', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
+  { file: 'tests/ui/binders/land_view-panel.test.ts', how: 'it.skipIf', name: 'the made table of the rules\\\' figures is what the planning\\\'s module gives now: the maker\\\'s own --check, where python3 answers with the planning\\\'s composer', owner: 'screens_helper_2', lifts: 'none: a bound of the host, said in the test\'s own title (python3 with the planning\'s composer checked out and Pillow, uharfbuzz and fontTools)' },
   { file: 'tests/ui/binders/results-figures.test.ts', how: 'it.fails', name: 'OWED: KILLS of five digits is never wider than its box at the largest Text size', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/results-short-total.test.ts', how: 'it.fails', name: 'NOTHING SCROLLS AT TEXT 100 at seven digits in the iPad\\\'s window (RULED Dec 6, 2026, 8:25 AM MT: left as it is, no total of a won level reaches seven digits by the plan\\\'s model)', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/wallet-room.test.ts', how: 'it.fails', name: 'OWED: the grown pill meets no word and no control at all', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
@@ -154,7 +158,7 @@ export const KEPT = [
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'every copy equals its source: the planning\\\'s in research/round7/compose/layouts, a copy named not approved in pipeline/compose/layouts (skipped where research/ is not checked out)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'where both sources hold a file of one name the planning\\\'s is the copy (skipped where research/ is not checked out)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'the carry writes nothing under pipeline/compose/, research/, references/, game-plan/ or prompts/: a whole carry into a folder aside leaves them as they were (skipped where there is no commit to compare with)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
-  { file: 'tests/ui/ink-middle.test.ts', how: 'it.fails', name: 'up and down: the middle of the capitals\\\' height of a one-line word is within half a point of the middle of its plate. TODAY: laid for a word alone on a plate; the rest T52', owner: 'screens_helper_3', lifts: 'UNKNOWN' },
+  { file: 'tests/ui/frame-faces.test.ts', how: 'it.skipIf', name: 'the carried table is what the script reads from the kit\\\'s own pictures', owner: 'screens_helper_3', lifts: 'none: a bound of the host (the test rides where python3 with Pillow answers; tests/ui/frame-faces.py reads the pictures of the kit; the row was owed by the hand-in that brought the test and is laid by the lead over the second cut of T61, Dec 8, 2026)' },
   { file: 'tests/ui/tall-kinds.test.ts', how: 'describe.skipIf', name: 'a plate the table names a tall kind for is drawn as the tall kind', owner: 'screens_helper_3', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/big/top.test.ts', how: 'it.skipIf', name: 'holds every frame of the committed sheet, and the sheet reaches it', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/big/top.test.ts', how: 'it.skipIf', name: 'is the frames\\\' reach with the code\\\'s stretch and lean, key by key, and no pose of the painter draws above it', owner: 'bodies_builder', lifts: 'UNKNOWN' },

@@ -55,8 +55,9 @@ export interface PackPart {
   /**
    * THE WORD OF THE CLOSER CUT (PACK.md, The closer view): the name of the start of the view the part was cut
    * for (`field_zoom_start`), where its manifest says `size.closer`. Its `pxPerL` is then the pack's over that
-   * setting's value. Absent: cut for the view at 1.00, as before the word. A frame's size on the ground
-   * (`wL`, `hL`) is the same either way.
+   * setting's value. Or the name of the LIST of the starts a ride may begin at (`field_zoom_start_choices`):
+   * its `pxPerL` is then the pack's over the least row of the list (the five status marks). Absent: cut for
+   * the view at 1.00, as before the word. A frame's size on the ground (`wL`, `hL`) is the same either way.
    */
   readonly closer?: string;
 }
