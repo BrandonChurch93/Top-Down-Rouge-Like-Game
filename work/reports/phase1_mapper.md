@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 9:46 PM MT, Dec 8: rev 196 in the making; the lead's thing 127 came at 9:43 PM MT and is laid in it
+
+- STATED by the lead (thing 127, 9:43 PM MT, kept as a file): rev 195 d44a63f3 is TAKEN for the round after T61; yes to each of its seven picks; yes to the new row of the first hand's time; O2103 closes at the landing of the round d6d03824 rides in if both its files are green in that trial's whole test.
+- IN THE MAKING, not pushed: rev 196, one commit over rev 195, `work/OWED.md` alone, with no fetch. It lays five mails: the lead's things 126 (9:17 PM MT) and 127 (9:43 PM MT), the scene's builder's of 9:12 PM and 9:27 PM MT and the third screens' helper's of 9:24 PM MT.
+- MEASURED by the script before thing 127 came (it is run anew with thing 127 and these counts will move): 1,078 open rows of 2,167 ids; new 2; closed 0.
+- MEASURED at 9:37 PM MT by `git ls-remote origin`, with no fetch: main 8c47a60e; `trial/t61` 8e7dcf70; `agent/door-cover` 9eb4c8f0; `agent/screens-3-reader` 12b2b641; `agent/scene-dead` 591de060. None of those four shas but main is in my clone (a failed check, never a no).
+- NOT DONE: rev 196 itself; the reading anew of the 18 reports and `work/INTEGRATION.md` that T60 moved; the 41 rows of the sweep. NOT RUN: the whole npm test, tsc, the build. Free disk 1,445 MB at 9:41 PM MT (by `df`).
+
 ## 9:27 PM MT, Dec 8: OWED rev 195 handed in; three owners mailed; three late mails open rev 196
 
 - HAND-IN (mailed to the lead at 9:25 PM MT): rev 195 is d44a63f36a77e8a54eaf759300a8783b8f66bda3 on `agent/phase2-map`, pushed 9:25 PM MT: one commit, `work/OWED.md` alone, over 1a007296. `src/data/MANIFEST.json` does not move; no ride is stored or moved by me.
