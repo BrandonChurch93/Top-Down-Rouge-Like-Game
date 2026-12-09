@@ -3,6 +3,102 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BF: THE RIDERS START A LEVEL WITH THE FIND IT LENDS; THE HEAD NAMES ITS MAIN WHOLE (Dec 9, 2026, 4:00 PM MT)
+
+Asked by three land teams and ordered by the lead (3:42 PM MT, ld6d: "In bots/: FIRST the loan laid as the app
+lays it (Lands 3 and 5 hold tests on it, Land 4 names it its D2)"; 2:26 PM MT: "mend the heads word in your next
+sha of bots/ so that it names by sha the main it measured, your pick how"). Built on
+80837e566f20bf26ff07136bce843b9247b104b7 (RIDERS-BE, taken as thing 438, not on main at 3:35 PM), which holds main
+988badfcc1f3260a6bc346f61221a67cef699955. bots/, tests/bots/ and this report alone.
+
+### 1. The loan
+
+- THE FAULT (STATED by Land 3 at 2:45 PM, Land 5 at 3:35 PM with a failing test, Land 7 at 3:40 PM; MEASURED by
+  my own red test, below): `riderStart` (bots/riders.ts) laid no `RunStart.loan`, so no rider of any table met
+  the find of a reveal level (LA1.5, LA1.8, the third level of Lands 2 to 7), where a player of the app is lent
+  it (src/app/core.ts, `start.loan = loanAt(start.level, start.poolUnlocks)`).
+- THE CURE: `riderStart` lays `loan: loanAt(level, poolUnlocks of a new save)`, by the rules' own function
+  (src/sim/cards/index.ts). Every maker of a start of bots/ goes through it (run.mjs, levels.mjs, stand.mjs,
+  campaign.mjs, record.ts), so all ride with it. `withUnlocks` (bots/command.ts, `--unlock`) ends the loan of a
+  weapon it unlocks. `--holds` (levels-ride.ts) puts its weapon in the loan's place, as before.
+- PICK 1 (bots/riders.ts, riderStart): game-plan/GAME-PLAN-exact-rules.md l.67 (E1) and l.75 (E5) speak of a
+  Ride of the game; no line says a rider of the tables is lent the find. Taken: he starts as a player does. To
+  undo: drop `loan` from `base`.
+- PICK 2 (bots/riders.ts imports `loanAt` of src/sim/cards/): until now the TypeScript of bots/ read the rules by
+  the contract and the data alone. Taken: one reader of the reveal schedule, the rules' own, as the app has it,
+  and no second reading of the weapons table in bots/. To undo: hand `loanAt` in by `RiderStartOptions`.
+- ONE EXPECT OF MINE CHANGED, NOT WEAKENED, named for the lead: tests/bots/held.test.ts, "leaves a ride of the
+  first table as it was: no loan" read `expect(starts[0].loan).toBeNull()` on the first of the held levels,
+  LA1.5, which is a reveal level. It now reads `toBe(loanAt(level, starts[0].poolUnlocks))` and that this is
+  the reveal schedule's weapon for the level: an equality still, of the new truth. Its title says so.
+- WHAT WAS MADE BEFORE THIS SHA IS OF A RIDER WITHOUT THE LOAN and is not moved by me: every table of a reveal
+  level (the lands' own LAx.3 tables, mine of LA6.3 among them; bots/out/levels.md and held.md at their reveal
+  levels) and the stored ride replays/la1-5-all-seed-0.json (it plays again from its own start; I record no
+  stored ride). bots/out/LA1.1.md, the gate's table, is of a level that lends nothing.
+
+### 2. The head's word
+
+- THE FAULT (MEASURED Dec 9 in my clone, RIDERS-BE section 5): the head read `git merge-base HEAD origin/main`
+  and printed eight letters; a clone that fetches by full sha alone never moves that ref, and the head said
+  82bb6099 while the tree held 988badfc.
+- THE MEND: bots/main-held.ts, new (it makes no sim: no row owed to signs A). `mainHeld(git)`: the newer of the
+  merge base with the clone's ref and the newest commit under HEAD whose message opens a line with main's own
+  landing words (`^Land round .* on main: merge `); `rulesLine` prints it whole, forty letters, in the words
+  the line had. run.mjs, levels.mjs and campaign.mjs read it there; their three copies of the old reading are
+  gone. PICK 3, marked in the file's head: the how is mine by the lead's word. To undo: the merge base alone.
+- The gate's comparison is not moved: `comparable` reads `main <7 to 40 hex>` as a commit, and the test holds
+  that the committed bots/out/LA1.1.md's own line compares equal with a whole sha in its place.
+
+### 3. MEASURED
+
+- RED first, 3:39:21 PM, `NO_COLOR=1 npx vitest run tests/bots/riders.test.ts` with the two new tests over the
+  old bots/: 2 failed, 5 passed ("none: expected null to be 'cinder_hatchets'"). GREEN after, 3:39:40 PM: 7 of 7.
+- LAND 5'S TEST (tests/lands/la5/find.test.ts at b9dffb18, copied to a scratch file of tests/bots/ with its
+  `./ride` landData swapped for the data of tests/bots/files, not committed): 4 passed of 4, 3:39:47 PM. On his
+  head it was 1 green, 3 red (STATED by him).
+- THE WHOLE OF MY PART on this tree but for the words of this report and of the README:
+  `npx tsc --noEmit -p .` 3:42:43 to 3:42:55 PM, alone, exit 0. `NO_COLOR=1 npx vitest run tests/bots` 3:43:03
+  to 3:48:01 PM, exit 0: 37 files passed of 37, 426 tests passed of 426; beside it I read files only (gh api,
+  git show, rg), no ride and no compiler.
+- OTHERS' TESTS THAT RIDE THROUGH riderStart, run to see that the loan turns none red (3:40:04 to 3:41:53 PM,
+  beside my edits, counts alone): tests/sim/enemies/sapper-boss-wave.test.ts (LA7.3, a reveal level; it seeks
+  its case over seeds) and tests/data/caught-runner-in-play.test.ts: 2 files, 17 tests passed of 17.
+- OTHERS' TESTS THAT READ bots/ AND tests/tools/skips.test.ts (3:48:18 to 3:56:54 PM, alone but for my writing
+  of this report): tests/capture/barrier-rides.test.ts, tests/capture/judged-set.test.ts,
+  tests/world/rider/ride-view.test.ts, tests/tools/skips.test.ts: 4 files passed of 4, 119 tests passed of 119.
+- A RIDE OF THE REAL RULES ON A REVEAL LEVEL (3:56:54 to 3:59:00 PM, alone): `node bots/run.mjs --level LA6.3
+  --seeds 1 --rider all --out out/t62/LA6.3.md` (scratch, deleted): exit 0, PASS 1 of 1 rides, 123.0 s; the
+  ride's file holds `"loan":"saints_ray"` in its start; played again from its file, equal at 147 of 147
+  checkpoints and at the end; the table's head: "The tree holds main 988badfcc1f3260a6bc346f61221a67cef699955".
+- By reading (STATED, not run): tests/sim/rider/way-out-door-rides, tests/sim/enemies/flanker-weight,
+  tests/data/gold-gain-in-play, food-in-play and tactical-items-in-play, tests/bots/lane-ride ride levels that
+  lend nothing (first levels, LA7.7, the ridge land's middle and last); tests/sim/boss/runner-chase.measure is
+  a measure ridden only when asked.
+- NOT RUN: the whole `npm test` (no owner runs it before handing in); `npm run build`; `node bots/run.mjs
+  --check` (the gate's ride); `npm run levels`; no stored ride recorded; no table of bots/out/ made anew.
+
+### 4. Rows of the owed list that are mine, by the mapper's word of 2:50 PM MT ("YOUR PICK STANDS: build on it and write it with its reason in your record")
+
+- O808 (the levels' table of main fc03d98d was not ridden). MY PICK: it is not ridden and will not be. Reason:
+  that main is many landings gone; a table of it measures rules no one plays. The levels are ridden on the
+  main of the day: Land 6's ten by me on 80837e56 over main 988badfc (tests/lands/la6/rides/levels.md on
+  agent/land-6: 10 of 10 end, 0 threw), the other lands' by their teams (rule 24).
+- O1941 (at the rim of a boss that lays marks about itself the test rider's cheapest place is inside one mark:
+  bots/policy.ts, placeCost, `margin`). MY PICK: not mended in this sha or the next. Reason: the mend moves
+  every ride of a boss's fight, so every table the seven land teams ride today; the loan (this sha) already
+  asks them to ride level 3 anew, and RIDES_WITH stays empty by the lead's standing word. Its turn is after R4
+  and the gold of the rider `expected` (the lead's order of 3:42 PM) and after O1847's readers. Until then every
+  table that counts harm carries the blind line, and this row stays owed under my name.
+- O1847 (the readers that fill a hazard's hole: `wholeOf` in bots/policy.ts, shapeDistance, threatShape,
+  laneOf): mine, waits on nothing, NOT DONE in this sha.
+
+### 5. Owed, named
+
+- R4: on a lord's level the lord's kill time is printed under "Boss kill time, last boss of a level"
+  (BALANCE.md l.57) and not under "Lord kill time" (l.58). Next sha (the lead: "in the same sha or the next").
+- The gold of the rider `expected` carried into a level ridden alone (RIDERS-BE, PICK 2). Next sha.
+- The land teams ride their reveal level anew over this sha when it is on their line.
+
 ## RIDERS-BE: `bots/run.mjs` RIDES A LEVEL THE MODEL PRINTS NO CELL FOR (Dec 9, 2026, 2:20 PM MT)
 
 The lead's order of 1:51 PM MT (rule 24, a team a land): each team rides "each level of" its land "by the bots on

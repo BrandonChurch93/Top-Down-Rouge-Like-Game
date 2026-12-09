@@ -365,10 +365,15 @@ export function startWindow(_sim: unknown, io: Pick<CommandIo, 'read'>, data: Si
   return { view: viewOfKind(), share, hud, viewOfKind };
 }
 
-/** A start with the items of `--unlock` in its pool beside what it held; the start itself when none is asked. */
+/**
+ * A start with the items of `--unlock` in its pool beside what it held; the start itself when none is asked.
+ * A find the level lends is lent no more once it is among them (game-plan/GAME-PLAN-exact-rules.md l.75, E5:
+ * "Before purchase, every later Ride on this reveal level lends it again").
+ */
 export function withUnlocks(start: RunStart, unlock: readonly string[] | undefined): RunStart {
   if (!unlock || unlock.length === 0) return start;
-  return { ...start, poolUnlocks: [...start.poolUnlocks, ...unlock.filter((item) => !start.poolUnlocks.includes(item))] };
+  const poolUnlocks = [...start.poolUnlocks, ...unlock.filter((item) => !start.poolUnlocks.includes(item))];
+  return { ...start, poolUnlocks, loan: start.loan !== null && poolUnlocks.includes(start.loan) ? null : start.loan };
 }
 
 /** The line a table of `--unlock` carries in its head; '' for a table of the riders' own starts. */
