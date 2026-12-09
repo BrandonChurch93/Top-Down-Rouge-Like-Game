@@ -6,6 +6,17 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## THE SHEET OF THE FIVE BY-CODE ROWS WENT TO THE LEAD; the list stands at its eighth text, 38 of the 74 lines still stand (Dec 9, 2026, 2:47 PM MT, clock read)
+
+- ORDER, STATED: the lead's mails of 2:26 PM (sm2: one line at the head of the list on what still stands, kept true at every text) and 2:33 PM (sm3: I am the second hand for the stills of the sheet of the five by-code rows of the kit; yes to my pick on F5, one line of `RULED` for the kind `screen_stand_in`, written by the keeper of what is owed).
+- DONE, the sheet: ONE JPG (4176 x 8461), mailed to the lead at 2:46 PM, no picture laid in the repo. Eight lines in the four judged windows on the built page of main `988badfcc1f3260a6bc346f61221a67cef699955`: each part at true size, a part of it at 300 percent, the approved picture beside it where one shows it, one line on how it was reached.
+- MEASURED by me: `bar.fill.red` (the HUD's health bar, the giant's bar of the first fight) and `bar.fill.cyan` (the experience bar) reached by the four judged tapes of LA1.1; the five approved pictures fetched at main have the sha256 of `references/approved/MANIFEST.sha256`.
+- NOT REACHED by a tape or by hand, opened by the page's own door `openScreen` at the carried moment: `bar.fill.gold` (a slider of Settings; the Runner's gate clock running), `bar.fill.steel` (that clock paused), `button.tool.spent` (a spent tool of the Level up hand; the chest summary's Redraw with none left). No approved picture shows a gold fill, a steel fill or a spent tool (UI3-1 looked; the chest pictures UI13 not opened).
+- STATED, my own probe, held by no test: where a ride's HUD stood off its carried file on the iPad and the phones, the sheet finds the bar by the fill's colour and says so under the cell.
+- DONE, the list: texts three to eight on `agent/look-sample`, the eighth at `78bc03eaf02875dddb55a2b00610ed2a0a9a6635`; the two scripts of the sheet (`work/reports/look-sample-sheet.mjs`, `work/reports/look-sample-sheet.py`) at `b02644394386169d61012c36031ceedfe57f5184`. The count: built or gone 34, wait on a rule 4, stand-ins by the rule of the by-code rows 14, stand-ins met 20, not met on level 1 two. The latest forecast among the owners: the kit builder's KIT 121, "ONE sha by 10:30 PM MT tonight"; six lines wait on the lead's word and have none.
+- NOT RUN: no test of the repo, no lint or typecheck over the two scripts, no ride by hand.
+- OPEN: the owners' heads as they are named to me; the rule's rev of the keeper of what is owed; round A's landing, then the measure again and the four stills of level 1 on the then main; O1882 (owed by me; the enemies' builder is carving `landrule.ts`, so it waits for his carve to land). Update 38, reader 6's table 28 and the effects painter's line for `kit/REQUESTS.md` still wait for the lead's order.
+
 ## WOKEN AS THE KEEPER OF THE LOOK SAMPLE: the first list of the 74 stands on `agent/look-sample` (Dec 9, 2026, 2:24 PM MT, clock read)
 
 - STATED, the lead's order of 1:51 PM MT Dec 9 (sm1): keep the one list of the look sample (Borderland Keep level 1) in `work/reports/look-sample.md` on a line of my own; name each id its owner; measure on the built page of main what a player of level 1 still meets as a stand-in; no painting by me, no stored ride and no MANIFEST moved.
