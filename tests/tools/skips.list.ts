@@ -55,6 +55,10 @@
 // (c03d26d4, aeb08e57, 69042cf9, de7a4605, by their titles) and confirmed by no owner yet; what lifts them
 // is UNKNOWN.
 //
+// ADDED (Dec 8, 2026, the boss builder, with J 95 over main 17fae168, by the rule above, TO ADD A SKIP): 1 place
+// new, the measure of tests/sim/boss/ring-locks-rides (addendum 007, rule 9: the locks of real rides of land 1),
+// ridden only when asked.
+//
 // ADDED (Dec 9, 2026, the Land 5 team, by the lead's rule R47 in his mail ld5a of 3:42 PM MT: "each difference
 // is an expected fail (it.fails) named EXPECTED FAIL Dn ...; each place has its row in tests/tools/skips.list.ts
 // in the same sha (owner: the owner of the cure; lifts: the row of the keeper)"): 3 places new, 0 gone, the
@@ -103,6 +107,7 @@ export const KEPT = [
   { file: 'tests/sim/boss/lords/section.test.ts', how: 'it.skipIf', name: 'land ${land}, ${section.name}: the built lord\'s helpers are the section\'s', owner: 'lords_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/marks-in-window.measure.test.ts', how: 'describe.runIf', name: 'a measure: the warning marks of the bosses of the first land in the window under the top strip', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/marksman-la7-lure.test.ts', how: 'it.todo', name: 'on the real loop, in her fight of a level, her burst is bent bolts (a ride of the Courtier\\\'s fight by the riders: the lead\\\'s word of Dec 6, 2026, 12:19 PM MT; asked of the riders\\\' builder)', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/boss/ring-locks-rides.test.ts', how: 'describe.skipIf', name: 'MEASURE: addendum 007, rule 9, the locks of real rides of land 1, every fight that is no lord\\\'s', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by RING_LOCK_RIDES=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/ringshown.test.ts', how: 'it.runIf', name: 'const slides = it.runIf(RING_SLIDES_OFF_PROPS);', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/ringshown.test.ts', how: 'it.runIf', name: 'const stays = it.runIf(!RING_SLIDES_OFF_PROPS);', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/ringspot.test.ts', how: 'it.runIf', name: 'const slides = it.runIf(RING_SLIDES_OFF_PROPS);', owner: 'boss_builder', lifts: 'UNKNOWN' },
@@ -212,5 +217,5 @@ export const KEPT = [
   { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if ((item.flags & bit) === 0) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if (item.endAt === undefined) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
   { file: 'tests/lands/la5/low-diamonds-chevrons.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D3 (game-plan/ENEMIES-lords.md l.420; the cure is the Land 5 team\\\'s, lords_builder): each of the two cuts of the tell carries the mark of the kind chevrons', owner: 'lords_builder', lifts: 'O2260' },
-{ file: 'tests/lands/la5/spike-cluster-what.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (the contract\\\'s T49, src/sim/contract/types.ts BARRIER_WHATS; game-plan/boss-cards/LA5-frostpeak-pass.md l.79; the cure is the Land 5 team\\\'s, lords_builder): every solid the Mortarman raises in his ring carries the word cluster', owner: 'lords_builder', lifts: 'the keeper\'s row for LAND 5 R6 (D4); number not yet given' },
+  { file: 'tests/lands/la5/spike-cluster-what.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (the contract\\\'s T49, src/sim/contract/types.ts BARRIER_WHATS; game-plan/boss-cards/LA5-frostpeak-pass.md l.79; the cure is the Land 5 team\\\'s, lords_builder): every solid the Mortarman raises in his ring carries the word cluster', owner: 'lords_builder', lifts: 'the keeper\'s row for LAND 5 R6 (D4); number not yet given' },
 ];
