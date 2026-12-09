@@ -5,6 +5,7 @@ import { proseNumber, settingNumber, settingWord } from '../../../src/data/index
 import { ANY, lookFor, unregister } from '../../../src/world/index';
 import { MARK_ROWS, STATUS_ROWS, cardOf, dangerPalette, fill, guarded, installMarks, painterFaults, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
 import { casesOf } from '../../../src/scenes/level/table';
+import { comingHold, type ComingPart } from '../../../src/scenes/level/model';
 import * as sceneKinds from '../../../src/scenes/level/kinds';
 import { CUT_BEHIND, keptLane, laneOf } from '../../../src/scenes/level/footprint';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
@@ -1135,9 +1136,16 @@ describe('the gold edge cue of an elite coming back', () => {
   // rectangle inset 0.50 L from left, right, and bottom edges and 0.30 L below the bottom of the top HUD
   // strip"). The cure is the scene's (its 2cf75d12, src/scenes/level/model.ts): no line of the painter changed
   // for it. The scene gives the border's two insets as a function (kinds.ts, edgeMarkerInsetsL): asked here,
-  // no figure copied. Its hold of the second place is no function there (it stands in the model's list of
-  // the cue), so the helper below says it over: UNTIL THIS LINE the helpers held the place to the view's own
+  // no figure copied. Its hold of the second place was no function there (it stood in the model's list of
+  // the cue), so the helper below said it over: UNTIL THAT LINE the helpers held the place to the view's own
   // edge (and across his way by his radius alone), which the scene no longer lists.
+  // THE HOLD IS THE SCENE'S OWN FUNCTION NOW (the lead's order of Dec 9, 2026, 5:57 AM MT, row O2262: "the hold
+  // as ONE exported function of the scene", then "one small sha of yours, tests alone, in which your helper
+  // asks his function"; src/scenes/level/model.ts, comingHold, the scene's 291224cb, and with the HUD's parts
+  // over the field its 5bf1c992): the helper below asks it and says no line of the hold over. The asserts of
+  // these tests are as they were, the one of MARKS 183 too (the lead's word of 7:00 AM MT). ONE THING the
+  // helper's own lines answered otherwise, READ and laid by no test here: a field narrower than its two holds
+  // (the helper gave the far hold, the scene gives the field's middle).
   const border = sceneKinds.edgeMarkerInsetsL();
   /** The point of the recorder these tests lay on, in L (`laid` below). */
   const POINT_L = 1 / 32;
@@ -1146,14 +1154,13 @@ describe('the gold edge cue of an elite coming back', () => {
    * His place as the scene holds it for the cue's second place: inside the plan's rectangle at every edge and
    * inside the holds of 2:52 AM (across his way, his radius) and of 3:31 AM (on a level way, comingTopL under
    * the top), at each edge the inner of the two. `angle`: his way (upright through the top or the bottom
-   * edge, level through a side edge); `strip`: the foot of the app's top strip in the view (none: its top).
+   * edge, level through a side edge); `strip`: the foot of the app's top strip in the view (none: its top);
+   * `parts`: the HUD's parts that lie over the field (none: the field alone holds the place).
    */
-  const held = (x: number, y: number, angle = 0, strip = 0, size = r): [number, number] => {
+  const held = (x: number, y: number, angle = 0, strip = 0, size = r, parts: readonly ComingPart[] = []): [number, number] => {
     const upright = Math.abs(Math.sin(angle)) > Math.abs(Math.cos(angle));
-    const under = Math.max(border.underStrip, upright ? 0 : Math.max(size, comingTopL(size, POINT_L)));
-    const sideIn = Math.max(border.sides, upright ? size : 0);
-    const footIn = Math.max(border.sides, upright ? 0 : size);
-    return [between(x, sideIn, view.w - sideIn), between(y, strip + under, view.h - footIn)];
+    const at = comingHold({ x, y, upright, radius: size, field: { left: 0, right: view.w, top: strip, bottom: view.h }, pointL: POINT_L, over: parts, angle });
+    return [at.x, at.y];
   };
   /** The cue of an elite at a place, coming the way `angle`, as the scene lists it: the second place is his place held so. */
   const cue = (x: number, y: number, angle: number, over: Partial<WorldItem> = {}): WorldItem => {
@@ -1351,6 +1358,52 @@ describe('the gold edge cue of an elite coming back', () => {
         }
         expect(mean(parts)[1], `${x} ${y}`).toBeCloseTo(y2 - half, 9);
       }
+    }
+  });
+
+  // UNDER A PART OF THE HUD THAT LIES OVER THE FIELD (the lead's order of Dec 9, 2026, 7:00 AM MT, S1, row O2289,
+  // on a made ride at 1920 by 1080, where the tray of slots hangs under the strip's foot at the upper left and
+  // lay over a cue held there: "the hold of the cues place stands clear of every part of the HUD that lies
+  // over the field"; the scene's 5bf1c992, comingHold with `over`). UNTIL THE HELPER ASKED THE SCENE'S OWN
+  // FUNCTION (the lead's order of 5:57 AM MT, row O2262: "one small sha of yours, tests alone, in which your
+  // helper asks his function") it said the hold's lines over and knew of no part, so these tests laid a cue
+  // where the scene lists none: under the tray's width the cue's paint lay over the tray (the red of this test).
+  // HAND-SET, the test's own: a part at the upper left of the view, about the tray's place and size in L at
+  // 1920 by 1080 (the scene builder's mail of 9:06 AM MT: x 20 to 482 px, rows 115 to 279; 80 px an L); no
+  // figure of the contract is asked here, the scene's own tests ask the contract (tests/scenes/level/coming-tray.test.ts).
+  it('under a part of the HUD that lies over the field stands clear of it, as the scene lists it; beside it and under it nothing moves', () => {
+    const tray = { x: 0.25, y: 0, w: 5.775, h: 2.05 };
+    const foot = tray.y + tray.h;
+    const down = Math.PI / 2;
+    /** The box of all the cue lays. */
+    const boxOf = (parts: Part[]) => {
+      const all = parts.flatMap((p) => corners(p));
+      return { x0: Math.min(...all.map(([cx]) => cx)), x1: Math.max(...all.map(([cx]) => cx)), y0: Math.min(...all.map(([, cy]) => cy)), y1: Math.max(...all.map(([, cy]) => cy)) };
+    };
+    const over = (b: { x0: number; x1: number; y0: number; y1: number }): boolean => b.x0 < tray.x + tray.w && b.x1 > tray.x && b.y0 < foot && b.y1 > tray.y;
+    let lowered = 0;
+    // Down through the top over the tray's width, in through the left edge at the tray's rows, and inside
+    // the view at the tray's own place: every step of his way in.
+    for (const [x0, y0, angle] of [[1.2, -out, down], [3, -out, down], [5.4, -out, down], [-out, 0.6, 0], [-out, 1.5, 0], [-out, foot - 0.1, 0]] as const) {
+      for (let d = 0; d <= out + foot + 1; d += out / 32) {
+        const x = x0 + Math.cos(angle) * d;
+        const y = y0 + Math.sin(angle) * d;
+        const [x2, y2] = held(x, y, angle, 0, r, [tray]);
+        const [px, py] = held(x, y, angle);
+        const box = boxOf(laid(cue(x, y, angle, { x2, y2 })));
+        expect(over(box), `${x0} ${y0} ${d}`).toBe(false);
+        // Nothing moves sideways, and the place is never higher than the field alone holds it.
+        expect(x2, `${x0} ${y0} ${d}`).toBe(px);
+        expect(y2, `${x0} ${y0} ${d}`).toBeGreaterThanOrEqual(py);
+        if (y2 > py) lowered += 1;
+      }
+    }
+    // The test is no empty one: the tray lowered a place.
+    expect(lowered).toBeGreaterThan(0);
+    // Beside the tray (down through the top right of it, in through the right edge) and under it (in through
+    // the left edge below its foot by more than the cue stands up): the place the field alone holds.
+    for (const [x, y, angle] of [[tray.x + tray.w + 2, -out, down], [12, -0.2, down], [view.w + out, 1, Math.PI], [-out, foot + 3, 0], [2, foot + 3, 0]] as const) {
+      expect(held(x, y, angle, 0, r, [tray]), `${x} ${y}`).toEqual(held(x, y, angle));
     }
   });
 

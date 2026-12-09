@@ -1439,8 +1439,14 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
     const ask = { boxes, length, pad: tol, lap, steps };
     const dark = accent && flashes(sink.flashing) ? n.palette.bright : n.edge;
     // A Flier's Dive (dive.ts): each line with the break; its two closed ends a line of their own, laid after.
+    // EVERY LINE ENDS UNDER THE MIDDLE OF THE CLOSED END (the lead's order of Dec 9, 2026, 10:08 AM MT, point 4:
+    // "the same cure there if the pale line ends bare"; MEASURED on a kept still of 590289e7: one pale pixel
+    // bare in the break beside a closed end, where a body's box reached the ring): the pale line as edgeLines
+    // ends it, and the band and the dark line with it, for the fading box lays no stroke that is not, end
+    // for end, the band's (edge-fade.ts, fadedLine). The closed end is dark over both lines' breadth, so the
+    // dark line's own end shows nowhere.
     const line = (lay: Lay, g: number, wide: number): void => {
-      if (broken && card.kind === 'round') rimStroke(lay, card, g, wide, broken);
+      if (broken && card.kind === 'round') rimStroke(lay, card, g, wide, broken, 0.5);
       else stroke(lay, card, g, wide);
     };
     const band = recorded((lay) => line(lay, n.outsetL, w.dark + w.pale));
