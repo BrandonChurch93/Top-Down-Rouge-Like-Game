@@ -8,6 +8,7 @@ import type { DataId, State } from '../../sim/contract/index';
 import { bindHud, each, kids, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
+import { layLights } from '../change-light';
 import { hasWords, nameOf } from '../words';
 import { chestOf, itemName } from './chest';
 
@@ -137,6 +138,9 @@ export const bind: Binder = (elements, { state }) => {
     const change = changes[at];
     if (change === undefined || change === null) { card.hidden = true; continue; }
     bindChange(card, change, state, overlay.choices);
+    // The light behind what the change makes (the look sample's line 147; src/ui/change-light.ts): under every
+    // picture the card still shows, so not under a cue's that was taken off above.
+    layLights(card);
     card.control = `card:${at}`;
   }
   // The new names are given last, so that a file's own two names of one card were still told apart above.

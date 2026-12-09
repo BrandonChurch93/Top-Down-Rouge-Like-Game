@@ -16,7 +16,7 @@ import { chestOf } from '../../../src/ui/binders/chest';
 import { bind, screens } from '../../../src/ui/binders/evolve_fuse_choice';
 import { CHANGE_LIGHT, LIGHT, layLights, lightBehind } from '../../../src/ui/change-light';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { RIDES_LOOP_MS } from '../fit/patience';
+import { READS_FILES_MS, RIDES_LOOP_MS } from '../fit/patience';
 import { WINDOWS, boundBy, everyFile, inWindow, momentsOf } from './screens3_helpers';
 
 const SCREEN = screens[0];
@@ -82,15 +82,15 @@ const cardsOf = (elements: LayoutElement[]): LayoutElement[] => {
 const middle = (box: number[]): { x: number; y: number } => ({ x: box[0]! + box[2]! / HALF, y: box[1]! + box[3]! / HALF });
 
 describe('the light behind the new weapon on the choice of a change', () => {
-  it('every card on show of every carried file has ONE light, laid just before its picture, about the middle of the picture\'s box; a card the binder hides and a cue it takes off have none', () => {
+  it('every picture a card of every carried file shows has ONE light, laid just before it, about the middle of the picture\'s box; a cue the binder takes off and a card with no picture have none', () => {
     const state = atChoice();
     let cards = 0;
     for (const { moment, family, size, file } of everyFile(SCREEN)) {
       const at = `${moment} ${family}${size}`;
       const elements = boundBy(bind, SCREEN, file, state);
       for (const card of cardsOf(elements)) {
+        // (A file too narrow for whole cards sets a card's words apart with no picture: no light there.)
         const found = pictures(card);
-        expect(found.length, `${at}: ${card.name} shows a picture`).toBeGreaterThan(0);
         for (const { picture, before } of found) {
           expect(before !== undefined && isLight(before), `${at}: ${card.name}: ${picture.name} has its light just before it`).toBe(true);
           const [m, p] = [middle(before!.box!), middle(picture.box!)];
@@ -101,7 +101,7 @@ describe('the light behind the new weapon on the choice of a change', () => {
         const walk = (el: LayoutElement): void => { if (isLight(el)) lights.push(el); else (el.children ?? []).forEach(walk); };
         walk(card);
         expect(lights.length, `${at}: ${card.name}: as many lights as pictures on show`).toBe(found.length);
-        cards += 1;
+        cards += found.length;
       }
     }
     expect(cards).toBeGreaterThan(0);
@@ -146,7 +146,8 @@ describe('the light behind the new weapon on the choice of a change', () => {
         const page = inWindow(bind, SCREEN, moment, window, state);
         if (page === null) continue;
         const items = page.items;
-        const arts = items.map((item, n) => ({ item, n })).filter(({ item }) => item.kind !== 'text' && item.art !== undefined && /\/items\//.test(JSON.stringify(item.art)));
+        // The pictures of what the test's changes make (the build's own pictures in the top band are not a card's).
+        const arts = items.map((item, n) => ({ item, n })).filter(({ item }) => item.kind !== 'text' && item.art !== undefined && RECIPES.some((r) => item.art!.address.includes(`/${r.into}.`)));
         for (const { item: art, n } of arts) {
           const at = `${window} ${moment} item ${n}`;
           // The light's items are the run of washes and glows that ends just before the picture.
@@ -189,5 +190,5 @@ describe('the light behind the new weapon on the choice of a change', () => {
     expect(layLights(holder)).toBe(1);
     expect(layLights(holder)).toBe(0);
     expect(holder.children!.map((k) => k.name)).toEqual([`shown ${LIGHT}`, 'shown', 'not shown']);
-  });
+  }, READS_FILES_MS);
 });

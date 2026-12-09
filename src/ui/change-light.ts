@@ -30,23 +30,26 @@ import type { LayoutElement } from './layouts';
 /** The look of the light: shares of the shorter side of the picture's box, turns in degrees clockwise, colours as the layouts write them. */
 export const CHANGE_LIGHT = {
   /** The glow: its side, and its fill from the middle out. */
-  glow: { side: 1, fill: 'radial-gradient(closest-side,#fdf5b4b8,#db922d4d 32%,#db922d00)' },
+  glow: { side: 1, fill: 'radial-gradient(closest-side,#fdf5b4f2,#eda634b3 26%,#db922d5c 58%,#db922d00)' },
   /** A ray's colour at the middle of the light and at its tip. */
-  ray: { lit: '#fdf5b48a', out: '#fdf5b400' },
+  ray: { lit: '#ffe9a6d9', out: '#ffe9a600' },
   /**
    * The spokes, each a line through the middle: its turn, how far it reaches one way, the share of that reach
    * it has the other way (so the light is not the same on both sides of its middle), and how thick it is.
    */
   spokes: [
-    { turn: 12, reach: 0.58, back: 0.72, thick: 0.013 },
-    { turn: 34, reach: 0.4, back: 0.9, thick: 0.009 },
-    { turn: 51, reach: 0.52, back: 0.64, thick: 0.011 },
-    { turn: 73, reach: 0.36, back: 1, thick: 0.008 },
-    { turn: 92, reach: 0.6, back: 0.8, thick: 0.013 },
-    { turn: 111, reach: 0.38, back: 0.88, thick: 0.009 },
-    { turn: 128, reach: 0.5, back: 0.7, thick: 0.011 },
-    { turn: 149, reach: 0.42, back: 0.95, thick: 0.009 },
-    { turn: 167, reach: 0.34, back: 0.82, thick: 0.008 },
+    { turn: 9, reach: 0.58, back: 0.72, thick: 0.014 },
+    { turn: 24, reach: 0.4, back: 0.9, thick: 0.009 },
+    { turn: 38, reach: 0.5, back: 0.64, thick: 0.012 },
+    { turn: 55, reach: 0.37, back: 1, thick: 0.009 },
+    { turn: 69, reach: 0.46, back: 0.78, thick: 0.01 },
+    { turn: 86, reach: 0.6, back: 0.8, thick: 0.014 },
+    { turn: 101, reach: 0.38, back: 0.88, thick: 0.009 },
+    { turn: 116, reach: 0.5, back: 0.7, thick: 0.012 },
+    { turn: 131, reach: 0.4, back: 0.95, thick: 0.009 },
+    { turn: 147, reach: 0.54, back: 0.68, thick: 0.012 },
+    { turn: 162, reach: 0.36, back: 0.9, thick: 0.009 },
+    { turn: 174, reach: 0.44, back: 0.82, thick: 0.01 },
   ],
 } as const;
 
