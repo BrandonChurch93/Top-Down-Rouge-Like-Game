@@ -26,7 +26,7 @@ import type { BindOptions, Container, Renderer } from 'pixi.js';
 import { FlatPicture } from './flat-picture';
 import { CAP_SHOWN, CAP_TURN, capSide } from './ground-step';
 
-export { CAP_SHOWN, CAP_STEP_PX, CAP_TURN, capSide } from './ground-step';
+export { CAP_SHOWN, CAP_STEP_PX, CAP_TURN, SMOKE_SHOWN, SMOKE_TURN, capSide } from './ground-step';
 
 export interface CapRect { x: number; y: number; w: number; h: number; widePx: number; highPx: number }
 
@@ -70,12 +70,13 @@ export class GroundCap {
   made = 0;
   gone = 0;
 
-  constructor() {
+  /** `turn`, `shown`: the names of its two turns and of its picture (the ground looks' own; the smoke's cap says its own: ground-step.ts). */
+  constructor(turn: string = CAP_TURN, shown: string = CAP_SHOWN) {
     this.begin = new RenderContainer((renderer) => this.beginNow(renderer));
     this.end = new RenderContainer((renderer) => this.endNow(renderer));
-    this.begin.label = CAP_TURN;
-    this.end.label = CAP_TURN;
-    this.shown.label = CAP_SHOWN;
+    this.begin.label = turn;
+    this.end.label = turn;
+    this.shown.label = shown;
     // Laid plainly over what stands under it, as the engine's filter laid its picture, whatever its parents say.
     this.shown.blendMode = 'normal';
     this.hide();
@@ -89,6 +90,9 @@ export class GroundCap {
 
   /** Whether a texture stands. */
   get stands(): boolean { return this.texture !== null; }
+
+  /** The rectangle of the last picture laid, on the screen, or null where the layer is not shown: the cap's own object, read and not kept. */
+  get at(): CapRect | null { return this.rect; }
 
   private hide(): void {
     this.begin.visible = false;
@@ -113,20 +117,29 @@ export class GroundCap {
    * the picture's): the rectangle is read, the texture is made or sized to it, and the flat picture is set
    * on the rectangle's own pixels at the strength `alpha`. `root` holds the canvas, `widthPx` by `heightPx`
    * from its own corner (LevelView.resize). Where the box lies on no pixel of the canvas nothing is drawn
-   * and no texture stands.
+   * and no texture stands, and the answer is false.
+   * `also`: a rectangle of the screen, on whole pixels and inside the canvas (another cap's own, `at`), that
+   * the texture holds too: the rectangle is then the two together (the smoke's cap, into which the picture
+   * of the ground looks' texture is drawn: view.ts, SMOKE_LAYER).
    */
-  aim(box: Container, parent: Container, root: Container, widthPx: number, heightPx: number, alpha: number): void {
+  aim(box: Container, parent: Container, root: Container, widthPx: number, heightPx: number, alpha: number, also: CapRect | null = null): boolean {
     const k = this.resolution;
     const b = box.getBounds(false, this.bounds);
     const c = this.canvas;
     c.clear();
     c.addFrame(0, 0, widthPx, heightPx, root.getGlobalTransform(this.matrix, false));
     // On whole pixels of the screen, as the engine's filter sets its own rectangle (FilterSystem, _calculateFilterBounds).
-    const x0 = Math.floor(Math.max(b.minX, c.minX) * k) / k;
-    const y0 = Math.floor(Math.max(b.minY, c.minY) * k) / k;
-    const x1 = Math.ceil(Math.min(b.maxX, c.maxX) * k) / k;
-    const y1 = Math.ceil(Math.min(b.maxY, c.maxY) * k) / k;
-    if (!(x1 > x0) || !(y1 > y0)) { this.drop(); return; }
+    let x0 = Math.floor(Math.max(b.minX, c.minX) * k) / k;
+    let y0 = Math.floor(Math.max(b.minY, c.minY) * k) / k;
+    let x1 = Math.ceil(Math.min(b.maxX, c.maxX) * k) / k;
+    let y1 = Math.ceil(Math.min(b.maxY, c.maxY) * k) / k;
+    if (!(x1 > x0) || !(y1 > y0)) { this.drop(); return false; }
+    if (also) {
+      if (also.x < x0) x0 = also.x;
+      if (also.y < y0) y0 = also.y;
+      if (also.x + also.w > x1) x1 = also.x + also.w;
+      if (also.y + also.h > y1) y1 = also.y + also.h;
+    }
     const widePx = capSide(Math.round((x1 - x0) * k));
     const highPx = capSide(Math.round((y1 - y0) * k));
     let t = this.texture;
@@ -155,6 +168,7 @@ export class GroundCap {
     this.begin.visible = true;
     this.end.visible = true;
     this.shown.visible = true;
+    return true;
   }
 
   private beginNow(renderer: Renderer): void {

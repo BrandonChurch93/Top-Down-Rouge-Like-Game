@@ -56,7 +56,8 @@
 // KIT 117 (the lead's yes of Dec 8, 2026, 4:01 AM MT): the measure is mended in three things it took wrongly (the
 // room on gold to the rivet and not to the face's end, by his ruling of 1:54 AM MT; the greyed face read to the end
 // of its flat; the rule read at Text 150), so that the row turns for the right reason the day the helper's cure is
-// in: lay_measure.mjs, `seated`, THE MEND. Until then it fails on this tree's painter for its own reason.
+// in: lay_measure.mjs, `seated`, THE MEND. Until then it failed on the tree's painter for its own reason; it turned
+// with KIT 119 (CURED, below).
 //
 // A BROWSER STANDS BEHIND THIS FILE. Before its tests the stills tool (tests/world/kit/stills.mjs --source) draws
 // the rows' moments in the four windows at Text 100, with their words and without (--wordless), and the level
@@ -166,7 +167,13 @@ const TODAY: Record<string, string> = {
 // 0d6bce169, on the kit's plate of KIT 105), and the row holds in every cell. The red that said so:
 // tests/ui/boss-name-wide.test.ts (its red commit e2b497af7); this row's own "Expect test to fail" on the head
 // before this commit is quoted in work/reports/screens_helper_3.md, the entry of Dec 7, 1:18 PM MT.
-const CURED: string[] = ['a', 'c', 'e', 'h', 'r'];
+// (k), Dec 8, 2026, 6:44 AM MT (KIT 119, by the lead's word of 6:32 AM MT): the third screens helper's seat cure
+// (src/ui/seat.ts, commit 50624b49e) lies under the round on trial ff4d1634 (trial/t59), and with that round merged
+// under KIT 118 the row holds in both cells: the word and the line under it stand on the middle of the room from
+// the rule's gap to the rivet (gold) or to the end of the face's flat (greyed), 0.6 px left of it at the most, and
+// no ink on a rivet (18 px of ground on gold, 15 on the greyed plate; lay_measure.mjs --from, on stills of the
+// merged tree). The red that said so: assets-src/ui-kit/red/, KIT 119 ("Expect test to fail", 1 failed of 42).
+const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'r'];
 
 describe('the page\'s own faults of lay, measured on the painted still (KIT 53)', { timeout: READS_MS }, () => {
   const measured = new Map<string, Measured>();

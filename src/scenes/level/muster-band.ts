@@ -9,8 +9,9 @@
 // Dec 6, 2026, 3:23 PM MT): the row is two hazards of the boss, one a side of the aisle, each named by the
 // kit card W4. In the TELL a side's shape is the way-out check's lane, a capsule ALONG the march and far wider
 // than the ring: no row. LIVE it is the row on that side on that tick: a capsule ACROSS the march from the
-// aisle's edge to the ring's wall, its radius half the row's depth (less on the march's first ticks and
-// where the wall leaves less room); a side with no floor is a point without size, its mark `none`. SPENT, it
+// aisle's edge to the ring's wall, its radius half the row's depth (less where the wall leaves less room;
+// the row stands whole at the start wall from the strike's first step, the role's cure of Dec 8, 2026, under
+// the lead's ruling of 6:12 AM MT); a side with no floor is a point without size, its mark `none`. SPENT, it
 // keeps its last shape and is not drawn. Each side's printed mark (Hazard.mark, a Stampede's box) is the
 // floor still to be struck, from the row's back to the far wall: the scene lists it as before.
 //
@@ -18,8 +19,9 @@
 // every body: kind `hazard`, the hazard's own id, the capsule's two ends and its radius, `form` 'live', `t`
 // 1, the danger look of a capsule of the hazard's class, the hazard's two ticks, and NO word of a printed
 // mark: a plain live capsule, which the marks' painter lays as it lays every strike of a lane with no card.
-// It is a STAND-IN (rowOf: "a STAND-IN, a capsule across the march whose far round end touches the wall
-// from inside"), never shown as art: the band's own picture is the effects' painter's, in a round he names.
+// It is a STAND-IN (rowOf: "a STAND-IN, a capsule across the march whose far round tip lies on the wall on
+// the row's middle line"; its round end lies in part beyond the round wall, and the band says the locked
+// ring's fence, model.ts, musterBands), never shown as art: the band's own picture is the effects' painter's.
 //
 // THE BAND'S OWN PICTURE (the answers to the effects' painter of Dec 6, 2026, 4:16 PM MT; his ask of 4:50 PM
 // MT): where a painter answers the kind `burst`, the look 'muster.band' and the form 'live', the band is

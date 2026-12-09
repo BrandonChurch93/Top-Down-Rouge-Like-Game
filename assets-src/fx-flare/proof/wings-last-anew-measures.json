@@ -1,0 +1,321 @@
+{
+ "stored": {
+  "file": "wings-last-measures.json",
+  "main": "82bb60995024b81c7349015be89c2c66b506280a",
+  "head": "073d1adf1db73319253dec9e443bd7530a5110a8",
+  "rigReadFrom": "5f26f224846cf9afe27d534b971d953e257502fb"
+ },
+ "anew": {
+  "file": "wings-last-measures-main-c367cc51.json",
+  "main": "c367cc5158ffb162fb0c11c1d3a884822a9460e4",
+  "head": "c367cc5158ffb162fb0c11c1d3a884822a9460e4",
+  "rigReadFrom": "c367cc5158ffb162fb0c11c1d3a884822a9460e4"
+ },
+ "held": [
+  "the beat, the kept steps, the lit ages of the built light and the ages each offer is as built: equal",
+  "every cell lit in both or dark in both"
+ ],
+ "failed": [],
+ "cases": {
+  "d g": {
+   "cells": 114,
+   "litCells": 76,
+   "cellsEqual": 51,
+   "pxMost": 5,
+   "pxMostAt": "on, built, age 3",
+   "pxMostShare": 0.0004,
+   "sumMostShare": 0.0001,
+   "sumMostAt": "reduced, second, age 21",
+   "boxMostPx": 0,
+   "boxMostAt": "",
+   "offMost": 0.1,
+   "wayForward": {
+    "stored": {
+     "x": 0.983500017329478,
+     "y": 0.18090803164292227
+    },
+    "anew": {
+     "x": 0.983500017329478,
+     "y": 0.18090803164292227
+    }
+   },
+   "pxPerL": {
+    "stored": 106.67,
+    "anew": 106.67
+   },
+   "secondPassPeakOfFirst": {
+    "stored": 0.43,
+    "anew": 0.43
+   },
+   "builtPxByAge": {
+    "stored": [
+     3375,
+     3307,
+     8323,
+     12285,
+     12295,
+     12175,
+     11757,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "anew": [
+     3374,
+     3305,
+     8327,
+     12290,
+     12295,
+     12179,
+     11757,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "d s": {
+   "cells": 114,
+   "litCells": 76,
+   "cellsEqual": 38,
+   "pxMost": 34,
+   "pxMostAt": "on, fade, age 12",
+   "pxMostShare": 0.0036,
+   "sumMostShare": 0.0187,
+   "sumMostAt": "reduced, fade, age 31",
+   "boxMostPx": 2,
+   "boxMostAt": "reduced, second, age 31",
+   "offMost": 0.1,
+   "wayForward": {
+    "stored": {
+     "x": 0.9987498444920088,
+     "y": 0.04998747970430475
+    },
+    "anew": {
+     "x": 0.9986480385886667,
+     "y": 0.05198167968629696
+    }
+   },
+   "pxPerL": {
+    "stored": 106.67,
+    "anew": 106.67
+   },
+   "secondPassPeakOfFirst": {
+    "stored": 0.46,
+    "anew": 0.46
+   },
+   "builtPxByAge": {
+    "stored": [
+     2308,
+     2294,
+     6322,
+     10170,
+     10202,
+     10808,
+     10415,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "anew": [
+     2328,
+     2297,
+     6325,
+     10197,
+     10185,
+     10808,
+     10425,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "p g": {
+   "cells": 114,
+   "litCells": 76,
+   "cellsEqual": 50,
+   "pxMost": 4,
+   "pxMostAt": "reduced, built, age 6",
+   "pxMostShare": 0.0005,
+   "sumMostShare": 0.0005,
+   "sumMostAt": "reduced, second, age 11",
+   "boxMostPx": 0,
+   "boxMostAt": "",
+   "offMost": 0.0,
+   "wayForward": {
+    "stored": {
+     "x": 0.9971825010980796,
+     "y": 0.07501372876866196
+    },
+    "anew": {
+     "x": 0.9971825010980796,
+     "y": 0.07501372876866196
+    }
+   },
+   "pxPerL": {
+    "stored": 106.67,
+    "anew": 106.67
+   },
+   "secondPassPeakOfFirst": {
+    "stored": 0.48,
+    "anew": 0.48
+   },
+   "builtPxByAge": {
+    "stored": [
+     3154,
+     3151,
+     7945,
+     11517,
+     11431,
+     11234,
+     11122,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "anew": [
+     3153,
+     3153,
+     7943,
+     11516,
+     11432,
+     11234,
+     11121,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "p s": {
+   "cells": 114,
+   "litCells": 76,
+   "cellsEqual": 38,
+   "pxMost": 159,
+   "pxMostAt": "reduced, fade, age 11",
+   "pxMostShare": 0.0201,
+   "sumMostShare": 0.0619,
+   "sumMostAt": "reduced, fade, age 31",
+   "boxMostPx": 127,
+   "boxMostAt": "on, second, age 12",
+   "offMost": 0.4,
+   "wayForward": {
+    "stored": {
+     "x": 0.9894225736777107,
+     "y": 0.14506195468480085
+    },
+    "anew": {
+     "x": 0.9845816416845427,
+     "y": 0.1749256723805025
+    }
+   },
+   "pxPerL": {
+    "stored": 106.65,
+    "anew": 106.65
+   },
+   "secondPassPeakOfFirst": {
+    "stored": 0.4,
+    "anew": 0.39
+   },
+   "builtPxByAge": {
+    "stored": [
+     2640,
+     2647,
+     6478,
+     10569,
+     10530,
+     10463,
+     10295,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "anew": [
+     2628,
+     2647,
+     6475,
+     10582,
+     10645,
+     10531,
+     10390,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

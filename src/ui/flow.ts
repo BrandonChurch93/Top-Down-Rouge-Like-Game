@@ -215,6 +215,17 @@ export function formMoment(id: string, moment: string, family: Parameters<typeof
   return BUILT_FORMS.includes(id) && hasLayout(id, built, family, textPct) ? built : moment;
 }
 
+/**
+ * The lost-controller prompt stands over live play: the run not ended, the prompt up, and no screen of the
+ * rules nor a Pause under it (the moment `ctrl_lost_live` below; over a hand, a chest or a Pause it is
+ * `ctrl_lost_over_overlay`). The one word of it: `runScreen` names its moment by it, and the page tells the
+ * scene by it that its field is halted (src/app/world.ts `tellFieldHalted`; row O1734's sixth screen).
+ */
+export function lostOverLive(state: State, ui: Pick<RunUi, 'controllerLost'>): boolean {
+  const run = state.run;
+  return run.end === null && ui.controllerLost && run.overlay === null && run.pause === null;
+}
+
 /** The screen of a run on hand. Every id and moment is a file of src/ui/layouts/. */
 export function runScreen(state: State, ui: RunUi): ScreenNow {
   const run = state.run;
@@ -233,7 +244,7 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     const ring = state.boss !== null && bossStands(state) && state.boss.ring !== null;
     return at('defeat', ring ? 'defeat_boss_ring' : revealed ? 'defeat_weapon_revealed' : 'defeat_standard');
   }
-  if (ui.controllerLost) return at('controller_lost', run.overlay !== null || run.pause !== null ? 'ctrl_lost_over_overlay' : 'ctrl_lost_live');
+  if (ui.controllerLost) return at('controller_lost', lostOverLive(state, ui) ? 'ctrl_lost_live' : 'ctrl_lost_over_overlay');
   if (run.pause !== null) {
     switch (run.pause.stage) {
       case 'leave': return at('leave_prompt');

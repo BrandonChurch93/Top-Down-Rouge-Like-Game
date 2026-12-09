@@ -1141,7 +1141,7 @@ type Laid4 = { at: number; a: number; r: number; g: number; b: number };
 
 /** What the painter reads of the seat a word stands by (`ScreenPainter.seatUnder`): the seat, its plate, where it is laid, where the room after its rule ends, and how far the plate's face is clear in a word's rows. */
 /** The lines of a seated plate: each made once; how far they are moved together (`lead`), and of the line that is pushed that far its lean and the middle of its own room. */
-type Stack = { lead: number; lean: number; middle: number; texts: Map<Item, Text> };
+type Stack = { lead: number; lean: number; middle: number; clear: number; texts: Map<Item, Text> };
 type SeatUnder = { of: SeatOf; plate: Item; laid: Seated; to: number | null; clearTo: ((top: number, foot: number) => number) | null };
 const laidStops = (stops: Radial['stops']): Laid4[] => stops.map(({ at, paint }) => ({ at, a: paint.alpha, r: ((paint.color >> 16) & BYTE_TOP) * paint.alpha, g: ((paint.color >> 8) & BYTE_TOP) * paint.alpha, b: (paint.color & BYTE_TOP) * paint.alpha }));
 
@@ -2172,16 +2172,24 @@ export class ScreenPainter {
     const had = this.stacks.get(on.plate);
     if (had !== undefined) return had;
     const from = on.laid.from;
-    const stack: Stack = { lead: 0, lean: 0, middle: 0, texts: new Map<Item, Text>() };
+    const stack: Stack = { lead: 0, lean: 0, middle: 0, clear: Number.POSITIVE_INFINITY, texts: new Map<Item, Text>() };
+    const lines: (Item & { kind: 'text' })[] = [];
     items.forEach((one, i) => {
       if (one.kind !== 'text' || (one.icon !== undefined && !this.seatFor(one.icon)) || this.seatUnder(one, items, i)?.plate !== on.plate) return;
       const text = this.word({ ...one, rect: { ...one.rect, x: from, width: Math.max(0, one.rect.x + one.rect.width - from) } }, true);
       stack.texts.set(one, text);
+      lines.push(one);
+      // THE LINES OF A PLATE STAND IN ONE ROOM (`roomAfter`): it ends at what is painted on the face in the rows of any of them.
+      const rows = this.rowsAfter(one, text);
+      stack.clear = Math.min(stack.clear, on.clearTo?.(rows.top, rows.foot) ?? Number.POSITIVE_INFINITY);
+    });
+    for (const one of lines) {
+      const text = stack.texts.get(one)!;
       const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
-      const room = this.roomAfter(one, on, width, text);
+      const room = this.roomAfter(one, on, width, stack.clear, text);
       const pushed = wordFrom(one.rect, from, width, one.align, room.to, room.lean) - wordFrom(one.rect, Number.NEGATIVE_INFINITY, width, one.align);
       if (pushed > stack.lead) [stack.lead, stack.lean, stack.middle] = [pushed, room.lean, one.rect.x + one.rect.width / 2];
-    });
+    }
     this.stacks.set(on.plate, stack);
     return stack;
   }
@@ -2189,30 +2197,40 @@ export class ScreenPainter {
   /**
    * THE ROOM AFTER A SEAT'S RULE FOR A LINE (the lead's order of Dec 8, 2026, 12:16 AM MT: "the ink's middle of a
    * pushed word, and of the line under it, on the middle of the room between rule plus gap and the end of the
-   * plate's face"). `to`: where it ends, the inner rim of the plate's face (`on.to`), never past the line's own
-   * room. `lean`: how far the middle of a one-line word's ink stands right of the middle of its letters as drawn
-   * (`wordFrom`'s `lean`), nothing where the face's ink is not told.
+   * plate's face"). `to`: where the room the line is set in ends, the inner rim of the plate's face (`on.to`) or
+   * what is painted on the face in the rows of the plate's lines (`clear`, the least of them all: `stackOn`).
+   * `end`: where the line itself may end at the furthest, never past its own room. `lean`: how far the middle of
+   * a one-line word's ink stands right of the middle of its letters as drawn (`wordFrom`'s `lean`), nothing
+   * where the face's ink is not told.
    * AS IT WAS LAID BEFORE THAT ORDER, to its own room's end and by its letters: a line on a plate the table tells
    * no face of, and a line `width` wide that the room between the rule and that rim does not hold at its size
    * ("where a word would not fit that room at its size: ... make nothing smaller").
    */
-  private roomAfter(item: Item & { kind: 'text' }, on: SeatUnder, width: number, text: Text): { to: number; lean: number } {
+  private roomAfter(item: Item & { kind: 'text' }, on: SeatUnder, width: number, clear: number, text: Text): { to: number; end: number; lean: number } {
     const own = item.rect.x + item.rect.width;
     const from = on.laid.from;
-    const to = on.to === null ? own : Math.min(own, on.to);
-    if (on.to === null || width > to - from) return { to: own, lean: 0 };
+    if (on.to === null || width > Math.min(own, on.to) - from) return { to: own, end: own, lean: 0 };
     const size = item.sizePx * text.scale.y;
     const ink = item.lines === 1 ? wordInk(item.text, size, item.weight) : null;
     const lean = ink === null ? 0 : (ink.left - ink.right) / 2;
     // THE RIVET ENDS THE ROOM AT EVERY TEXT SIZE (the lead's ruling of Dec 8, 2026, 1:54 AM MT, (b): "on a plate
     // whose face bears a picture in the rows of the word (ruling (C) at 100, 125 and 150 alike, one rule and no
-    // case by size)"): where a thing is painted on the face in the line's rows, the room ends where the face is
-    // clear of it in them, and the line stands in the middle of the room it leaves. Its rows: those of the body
-    // of its capitals (`rowsAfter`). A line that room does not hold at its size stays in the room to the face's end.
-    const rows = this.rowsAfter(item, text);
-    const clear = on.clearTo?.(rows.top, rows.foot) ?? to;
-    if (clear < to && width <= clear - from) return { to: clear, lean };
-    return { to, lean };
+    // case by size)"): where a thing is painted on the face in the lines' rows, the room ends where the face is
+    // clear of it in them, and the line stands in the middle of the room it leaves. Their rows: those of the body
+    // of the capitals of every line of the plate (`clear`, `stackOn`: the lines are moved together, so a rivet in
+    // the rows of the word ends the room of the line that is pushed under it). A line that room does not hold at
+    // its size stays in the room to the face's end.
+    const face = clear < on.to && width <= clear - from ? clear : on.to;
+    // THE ROOM IS THE PLATE'S, NOT THE LINE'S OWN: a line set in the middle stands in the middle of the room
+    // between the rule's gap and that end, and no further right than its own room ends (`most`: the room whose
+    // middle lays its last letter on its own room's end). Set in the middle of the room to its OWN end instead, a
+    // line the layout lays in a room short of the face's end stood left of the room's middle, and its word with
+    // it (MEASURED on the built page of 7faa1b4a, iPad, Main Menu at Text 150: "LEVEL SELECT" 6.3 px left on the
+    // gold plate, the line under it in a room that ends 8 px before the rivet).
+    const end = Math.min(own, face);
+    if (item.align !== 'center') return { to: end, end, lean };
+    const most = own + lean + (own + lean - from - width);
+    return { to: Math.min(face, Math.max(own, most)), end, lean };
   }
 
   /**
@@ -2246,11 +2264,13 @@ export class ScreenPainter {
     const text = stack.texts.get(item) ?? this.word({ ...item, rect: { ...item.rect, x: from, width: Math.max(0, item.rect.x + item.rect.width - from) } }, true);
     const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
     // The lines go together by their ink: a line is moved as far as the one pushed furthest, less what its own ink leans more than that one's.
-    const room = this.roomAfter(item, on, width, text);
+    const room = this.roomAfter(item, on, width, stack.clear, text);
     // A line the layout lays on the middle of that one (within a hair: a line under its word, its box a part of a point aside) stands on it by its ink.
     const aside = item.rect.x + item.rect.width / 2 - stack.middle;
     const lead = stack.lead > 0 ? stack.lead + stack.lean - room.lean - (item.align === 'center' && Math.abs(aside) <= HAIR_PX ? aside : 0) : 0;
-    text.position.set(Math.round(lineFrom(item.rect, from, width, item.align, lead, room.to, room.lean)), this.rowsAfter(item, text).y);
+    // No line ends past its own room (`end`), however far it goes with the others: the room it is set in the middle of may end after it (`to`).
+    const at = lineFrom(item.rect, from, width, item.align, lead, room.to, room.lean);
+    text.position.set(Math.round(Math.min(at, Math.max(from, room.end - width))), this.rowsAfter(item, text).y);
     return text;
   }
 

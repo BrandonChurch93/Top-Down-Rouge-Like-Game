@@ -1,0 +1,726 @@
+{
+ "before": "e07e912b3d09e24d1c0da5d29a12dcb6e8dea33a",
+ "code": "bd602b0d677e565c3c7a3d5a6fc7c01c10eecca4",
+ "main": "d84a114ef638213131950148c2f37b699f84ab89",
+ "packs": "The la1 pack of both builds is that of the second pack (the sheets builder's 8dfcc4aa7e5ea494206edc4d6c5d91445dd22b93, handed in and not yet on main; its four files that differ read by gh api and laid into public/assets/la1 for the stills, then taken out, committed by no one here): the committed la1 pack holds the steep layer as first painted, with no handle and no turn; every other pack is the committed one.",
+ "sheets": [
+  {
+   "which": "down",
+   "window": "wide",
+   "replay": "la1-4-all-seed-20261202-wide.json",
+   "from": 13578,
+   "ticks": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "measures": {
+    "on": {
+     "differs": {
+      "0": 85,
+      "2": 107,
+      "4": 161,
+      "6": 206
+     },
+     "strongly": {
+      "0": 45,
+      "2": 55,
+      "4": 87,
+      "6": 108
+     },
+     "outside": {
+      "0": 0,
+      "2": 0,
+      "4": 0,
+      "6": 0
+     },
+     "most": {
+      "0": 242,
+      "2": 236,
+      "4": 246,
+      "6": 239
+     }
+    },
+    "reduced": {
+     "differs": {
+      "0": 84,
+      "2": 85,
+      "4": 84,
+      "6": 87
+     },
+     "strongly": {
+      "0": 38,
+      "2": 31,
+      "4": 39,
+      "6": 33
+     },
+     "outside": {
+      "0": 0,
+      "2": 0,
+      "4": 0,
+      "6": 0
+     },
+     "most": {
+      "0": 184,
+      "2": 185,
+      "4": 184,
+      "6": 179
+     }
+    },
+    "off": {
+     "differs": {
+      "0": 84,
+      "2": 85,
+      "4": 84,
+      "6": 87
+     },
+     "strongly": {
+      "0": 38,
+      "2": 31,
+      "4": 39,
+      "6": 33
+     },
+     "outside": {
+      "0": 0,
+      "2": 0,
+      "4": 0,
+      "6": 0
+     },
+     "most": {
+      "0": 184,
+      "2": 185,
+      "4": 184,
+      "6": 179
+     }
+    }
+   },
+   "calmer": {
+    "reduced": {
+     "0": 31,
+     "2": 50,
+     "4": 81,
+     "6": 97
+    },
+    "off": {
+     "0": 31,
+     "2": 50,
+     "4": 81,
+     "6": 97
+    }
+   },
+   "spot": [
+    54,
+    55,
+    82,
+    75
+   ],
+   "stills": [
+    {
+     "flashing": "on",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13578-wide.png",
+     "sha256": "35656945a6f8b1231a01dd855cb137c99ae31eae667f87a42dd3bfa1b2c9972c",
+     "tick": 0,
+     "step": 13578,
+     "frame": "bowdown-1",
+     "word": "recovery"
+    },
+    {
+     "flashing": "on",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13580-wide.png",
+     "sha256": "41d837913640d088a665b7683f4c42322c0bf19de1bca8c38ac49adc4e651111",
+     "tick": 2,
+     "step": 13580,
+     "frame": "bowdown-2",
+     "word": "recovery"
+    },
+    {
+     "flashing": "on",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13582-wide.png",
+     "sha256": "1b253c6ebcdae113a8fe8b52412abe3d42fca57dfea841f832cf5ef9ba00b010",
+     "tick": 4,
+     "step": 13582,
+     "frame": "bowdown-3",
+     "word": "recovery"
+    },
+    {
+     "flashing": "on",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13584-wide.png",
+     "sha256": "102c2660584d25de20a09db1dab41f95cbb4e35e0f2abd243cafbfbd7b2ce2f5",
+     "tick": 6,
+     "step": 13584,
+     "frame": "bowdown-4",
+     "word": "recovery"
+    },
+    {
+     "flashing": "on",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13578-wide.png",
+     "sha256": "ebb0c2549593cefc6b232d753c21c46eae26d5dc909932c1e2109e34f3c787be",
+     "tick": 0,
+     "step": 13578,
+     "frame": "bowdown-1",
+     "word": "recovery"
+    },
+    {
+     "flashing": "on",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13580-wide.png",
+     "sha256": "996ec8e9fd7a15c4cd3437212564d2e60ad649f23571d2107c2e3dddf15172a2",
+     "tick": 2,
+     "step": 13580,
+     "frame": "bowdown-2",
+     "word": "recovery"
+    },
+    {
+     "flashing": "on",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13582-wide.png",
+     "sha256": "bf50ece33f647a70d681edebd7d591cf57b5ecc7c07d406a830d131753c02d66",
+     "tick": 4,
+     "step": 13582,
+     "frame": "bowdown-3",
+     "word": "recovery"
+    },
+    {
+     "flashing": "on",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13584-wide.png",
+     "sha256": "0c965bdf62eaf8e29f6321bc3c1213e64b75bef945eb92a548d621dc32e3ba23",
+     "tick": 6,
+     "step": 13584,
+     "frame": "bowdown-4",
+     "word": "recovery"
+    },
+    {
+     "flashing": "reduced",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13578-wide-flashing-reduced.png",
+     "sha256": "d90941380029b52b3335003e07a66483e0c8db9776799168c09fcc8a2551defe",
+     "tick": 0,
+     "step": 13578,
+     "frame": "bowdown-1",
+     "word": "recovery"
+    },
+    {
+     "flashing": "reduced",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13580-wide-flashing-reduced.png",
+     "sha256": "df8e10f8f9b47a1fee3ecd2de8a03d696c39f37955166aad640b7026f0f9017d",
+     "tick": 2,
+     "step": 13580,
+     "frame": "bowdown-2",
+     "word": "recovery"
+    },
+    {
+     "flashing": "reduced",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13582-wide-flashing-reduced.png",
+     "sha256": "51d2cc20b1ac620f4968affaacc15d3c32c3ff7f6ad3f6cb712f8fda266ae10b",
+     "tick": 4,
+     "step": 13582,
+     "frame": "bowdown-3",
+     "word": "recovery"
+    },
+    {
+     "flashing": "reduced",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13584-wide-flashing-reduced.png",
+     "sha256": "0b587f6faa91cccccbec1c817d759cd93fe3314fdf45488cf072f122b11c1903",
+     "tick": 6,
+     "step": 13584,
+     "frame": "bowdown-4",
+     "word": "recovery"
+    },
+    {
+     "flashing": "reduced",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13578-wide-flashing-reduced.png",
+     "sha256": "069f85d9d71955a3106da9cdeefcd2f9910a6c7530be0b2df2f4643dff95b873",
+     "tick": 0,
+     "step": 13578,
+     "frame": "bowdown-1",
+     "word": "recovery"
+    },
+    {
+     "flashing": "reduced",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13580-wide-flashing-reduced.png",
+     "sha256": "ae1e6d3607c96970ec76fee0246eace8ef708986d3032db6d2cceb1c1cf62471",
+     "tick": 2,
+     "step": 13580,
+     "frame": "bowdown-2",
+     "word": "recovery"
+    },
+    {
+     "flashing": "reduced",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13582-wide-flashing-reduced.png",
+     "sha256": "af137ab48ec6fe2270c920d0e0fd486e1cc718713d9e23a7d5a05ce792f9c15a",
+     "tick": 4,
+     "step": 13582,
+     "frame": "bowdown-3",
+     "word": "recovery"
+    },
+    {
+     "flashing": "reduced",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13584-wide-flashing-reduced.png",
+     "sha256": "1acf3351549a937a1789cdd7b5e9b9d0289b7163f1a0ebc745585c869505600e",
+     "tick": 6,
+     "step": 13584,
+     "frame": "bowdown-4",
+     "word": "recovery"
+    },
+    {
+     "flashing": "off",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13578-wide-flashing-off.png",
+     "sha256": "d90941380029b52b3335003e07a66483e0c8db9776799168c09fcc8a2551defe",
+     "tick": 0,
+     "step": 13578,
+     "frame": "bowdown-1",
+     "word": "recovery"
+    },
+    {
+     "flashing": "off",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13580-wide-flashing-off.png",
+     "sha256": "df8e10f8f9b47a1fee3ecd2de8a03d696c39f37955166aad640b7026f0f9017d",
+     "tick": 2,
+     "step": 13580,
+     "frame": "bowdown-2",
+     "word": "recovery"
+    },
+    {
+     "flashing": "off",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13582-wide-flashing-off.png",
+     "sha256": "51d2cc20b1ac620f4968affaacc15d3c32c3ff7f6ad3f6cb712f8fda266ae10b",
+     "tick": 4,
+     "step": 13582,
+     "frame": "bowdown-3",
+     "word": "recovery"
+    },
+    {
+     "flashing": "off",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-wide-s13584-wide-flashing-off.png",
+     "sha256": "0b587f6faa91cccccbec1c817d759cd93fe3314fdf45488cf072f122b11c1903",
+     "tick": 6,
+     "step": 13584,
+     "frame": "bowdown-4",
+     "word": "recovery"
+    },
+    {
+     "flashing": "off",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13578-wide-flashing-off.png",
+     "sha256": "069f85d9d71955a3106da9cdeefcd2f9910a6c7530be0b2df2f4643dff95b873",
+     "tick": 0,
+     "step": 13578,
+     "frame": "bowdown-1",
+     "word": "recovery"
+    },
+    {
+     "flashing": "off",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13580-wide-flashing-off.png",
+     "sha256": "ae1e6d3607c96970ec76fee0246eace8ef708986d3032db6d2cceb1c1cf62471",
+     "tick": 2,
+     "step": 13580,
+     "frame": "bowdown-2",
+     "word": "recovery"
+    },
+    {
+     "flashing": "off",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13582-wide-flashing-off.png",
+     "sha256": "af137ab48ec6fe2270c920d0e0fd486e1cc718713d9e23a7d5a05ce792f9c15a",
+     "tick": 4,
+     "step": 13582,
+     "frame": "bowdown-3",
+     "word": "recovery"
+    },
+    {
+     "flashing": "off",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-wide-s13584-wide-flashing-off.png",
+     "sha256": "1acf3351549a937a1789cdd7b5e9b9d0289b7163f1a0ebc745585c869505600e",
+     "tick": 6,
+     "step": 13584,
+     "frame": "bowdown-4",
+     "word": "recovery"
+    }
+   ],
+   "file": "Dusk Knight - Quarrelmaster crank glint on the steep aim down, Flashing reduced and off in the game computer - 2052x1946.jpg",
+   "width": 2052,
+   "height": 1946,
+   "bytes": 1466399,
+   "sha256": "6342643a991a1dd9b1491f92fde04d2101d31fa5bf2e03516d5cb744b1b51c2b"
+  },
+  {
+   "which": "down",
+   "window": "phoneUpright",
+   "replay": "la1-4-all-seed-20261202-phone-upright.json",
+   "from": 13728,
+   "ticks": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "measures": {
+    "on": {
+     "differs": {
+      "0": 188,
+      "2": 238,
+      "4": 354,
+      "6": 465
+     },
+     "strongly": {
+      "0": 103,
+      "2": 133,
+      "4": 186,
+      "6": 229
+     },
+     "outside": {
+      "0": 0,
+      "2": 0,
+      "4": 0,
+      "6": 0
+     },
+     "most": {
+      "0": 241,
+      "2": 243,
+      "4": 246,
+      "6": 241
+     }
+    },
+    "reduced": {
+     "differs": {
+      "0": 184,
+      "2": 182,
+      "4": 180,
+      "6": 176
+     },
+     "strongly": {
+      "0": 88,
+      "2": 88,
+      "4": 75,
+      "6": 73
+     },
+     "outside": {
+      "0": 0,
+      "2": 0,
+      "4": 0,
+      "6": 0
+     },
+     "most": {
+      "0": 184,
+      "2": 185,
+      "4": 185,
+      "6": 184
+     }
+    },
+    "off": {
+     "differs": {
+      "0": 184,
+      "2": 182,
+      "4": 180,
+      "6": 176
+     },
+     "strongly": {
+      "0": 88,
+      "2": 88,
+      "4": 75,
+      "6": 73
+     },
+     "outside": {
+      "0": 0,
+      "2": 0,
+      "4": 0,
+      "6": 0
+     },
+     "most": {
+      "0": 184,
+      "2": 185,
+      "4": 185,
+      "6": 184
+     }
+    }
+   },
+   "calmer": {
+    "reduced": {
+     "0": 77,
+     "2": 114,
+     "4": 177,
+     "6": 220
+    },
+    "off": {
+     "0": 77,
+     "2": 114,
+     "4": 177,
+     "6": 220
+    }
+   },
+   "spot": [
+    172,
+    75,
+    214,
+    112
+   ],
+   "stills": [
+    {
+     "flashing": "on",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13728-phoneUpright.png",
+     "sha256": "7107c9ac2c34b7a7203cc9dbc5942bb1c7eaafef1160d8f9801b9064d871574b",
+     "tick": 0,
+     "step": 13728,
+     "frame": "bowdown-1",
+     "word": "recovery"
+    },
+    {
+     "flashing": "on",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13730-phoneUpright.png",
+     "sha256": "1ff1af5c37dfa286c5e587b30f0ac12bfc5a6d04ef508f4bca2e23eeb5e9fd37",
+     "tick": 2,
+     "step": 13730,
+     "frame": "bowdown-2",
+     "word": "recovery"
+    },
+    {
+     "flashing": "on",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13732-phoneUpright.png",
+     "sha256": "5db51bf38b40cab1951f6daf4255fc9fd440ffb71e715091e79a4ac36cb20bfe",
+     "tick": 4,
+     "step": 13732,
+     "frame": "bowdown-3",
+     "word": "recovery"
+    },
+    {
+     "flashing": "on",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13734-phoneUpright.png",
+     "sha256": "22ff630d4400552494b955c803a5164922d95061489629a885cd4f968341538f",
+     "tick": 6,
+     "step": 13734,
+     "frame": "bowdown-4",
+     "word": "recovery"
+    },
+    {
+     "flashing": "on",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13728-phoneUpright.png",
+     "sha256": "eaa396175c2e20622bb204035452c2a987b5b5302616bad8b86c1b3b20a0009b",
+     "tick": 0,
+     "step": 13728,
+     "frame": "bowdown-1",
+     "word": "recovery"
+    },
+    {
+     "flashing": "on",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13730-phoneUpright.png",
+     "sha256": "ab1ce29b7779998808a99be9ea2e8055bee4deb23cdc8aa0a22aca4185aa7d88",
+     "tick": 2,
+     "step": 13730,
+     "frame": "bowdown-2",
+     "word": "recovery"
+    },
+    {
+     "flashing": "on",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13732-phoneUpright.png",
+     "sha256": "27be10495f5d5f14d43860f76d63b0d185e243e171ac44af562cdbc5bc0891ba",
+     "tick": 4,
+     "step": 13732,
+     "frame": "bowdown-3",
+     "word": "recovery"
+    },
+    {
+     "flashing": "on",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13734-phoneUpright.png",
+     "sha256": "90e626c5aeeffd74fb3945f49c43e5ec10786e90b32b2662a2c1ceb324b30efb",
+     "tick": 6,
+     "step": 13734,
+     "frame": "bowdown-4",
+     "word": "recovery"
+    },
+    {
+     "flashing": "reduced",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13728-phoneUpright-flashing-reduced.png",
+     "sha256": "fad402ed51b00d65062fd359f1212d9cc2aaacd3f65718ef0bc8a95983685512",
+     "tick": 0,
+     "step": 13728,
+     "frame": "bowdown-1",
+     "word": "recovery"
+    },
+    {
+     "flashing": "reduced",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13730-phoneUpright-flashing-reduced.png",
+     "sha256": "290e7c6d95912a92d94536b71ce31966558c61cc0bc36468a15650c394cd135a",
+     "tick": 2,
+     "step": 13730,
+     "frame": "bowdown-2",
+     "word": "recovery"
+    },
+    {
+     "flashing": "reduced",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13732-phoneUpright-flashing-reduced.png",
+     "sha256": "5db51bf38b40cab1951f6daf4255fc9fd440ffb71e715091e79a4ac36cb20bfe",
+     "tick": 4,
+     "step": 13732,
+     "frame": "bowdown-3",
+     "word": "recovery"
+    },
+    {
+     "flashing": "reduced",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13734-phoneUpright-flashing-reduced.png",
+     "sha256": "22ff630d4400552494b955c803a5164922d95061489629a885cd4f968341538f",
+     "tick": 6,
+     "step": 13734,
+     "frame": "bowdown-4",
+     "word": "recovery"
+    },
+    {
+     "flashing": "reduced",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13728-phoneUpright-flashing-reduced.png",
+     "sha256": "ed9eba9aec4f2cc3f36adcb5a2865823dd154c2017042219d6eae7349a9c0797",
+     "tick": 0,
+     "step": 13728,
+     "frame": "bowdown-1",
+     "word": "recovery"
+    },
+    {
+     "flashing": "reduced",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13730-phoneUpright-flashing-reduced.png",
+     "sha256": "22e92fb7973cd55f32fe4e7a962af3d12cebb403246e01dffdc7f32047e3f08d",
+     "tick": 2,
+     "step": 13730,
+     "frame": "bowdown-2",
+     "word": "recovery"
+    },
+    {
+     "flashing": "reduced",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13732-phoneUpright-flashing-reduced.png",
+     "sha256": "35c660f74b870dd1f3043b68e903e5ad4ed67cc8ce510783c83ae2c52d306109",
+     "tick": 4,
+     "step": 13732,
+     "frame": "bowdown-3",
+     "word": "recovery"
+    },
+    {
+     "flashing": "reduced",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13734-phoneUpright-flashing-reduced.png",
+     "sha256": "33abaa1bbdd29ebbb84d07d38c896ecff90aae9a219faab909bd9738d045b100",
+     "tick": 6,
+     "step": 13734,
+     "frame": "bowdown-4",
+     "word": "recovery"
+    },
+    {
+     "flashing": "off",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13728-phoneUpright-flashing-off.png",
+     "sha256": "fad402ed51b00d65062fd359f1212d9cc2aaacd3f65718ef0bc8a95983685512",
+     "tick": 0,
+     "step": 13728,
+     "frame": "bowdown-1",
+     "word": "recovery"
+    },
+    {
+     "flashing": "off",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13730-phoneUpright-flashing-off.png",
+     "sha256": "290e7c6d95912a92d94536b71ce31966558c61cc0bc36468a15650c394cd135a",
+     "tick": 2,
+     "step": 13730,
+     "frame": "bowdown-2",
+     "word": "recovery"
+    },
+    {
+     "flashing": "off",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13732-phoneUpright-flashing-off.png",
+     "sha256": "5db51bf38b40cab1951f6daf4255fc9fd440ffb71e715091e79a4ac36cb20bfe",
+     "tick": 4,
+     "step": 13732,
+     "frame": "bowdown-3",
+     "word": "recovery"
+    },
+    {
+     "flashing": "off",
+     "side": "BEFORE",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13734-phoneUpright-flashing-off.png",
+     "sha256": "22ff630d4400552494b955c803a5164922d95061489629a885cd4f968341538f",
+     "tick": 6,
+     "step": 13734,
+     "frame": "bowdown-4",
+     "word": "recovery"
+    },
+    {
+     "flashing": "off",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13728-phoneUpright-flashing-off.png",
+     "sha256": "ed9eba9aec4f2cc3f36adcb5a2865823dd154c2017042219d6eae7349a9c0797",
+     "tick": 0,
+     "step": 13728,
+     "frame": "bowdown-1",
+     "word": "recovery"
+    },
+    {
+     "flashing": "off",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13730-phoneUpright-flashing-off.png",
+     "sha256": "22e92fb7973cd55f32fe4e7a962af3d12cebb403246e01dffdc7f32047e3f08d",
+     "tick": 2,
+     "step": 13730,
+     "frame": "bowdown-2",
+     "word": "recovery"
+    },
+    {
+     "flashing": "off",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13732-phoneUpright-flashing-off.png",
+     "sha256": "35c660f74b870dd1f3043b68e903e5ad4ed67cc8ce510783c83ae2c52d306109",
+     "tick": 4,
+     "step": 13732,
+     "frame": "bowdown-3",
+     "word": "recovery"
+    },
+    {
+     "flashing": "off",
+     "side": "AFTER",
+     "file": "la1-4-all-seed-20261202-phone-upright-s13734-phoneUpright-flashing-off.png",
+     "sha256": "33abaa1bbdd29ebbb84d07d38c896ecff90aae9a219faab909bd9738d045b100",
+     "tick": 6,
+     "step": 13734,
+     "frame": "bowdown-4",
+     "word": "recovery"
+    }
+   ],
+   "file": "Dusk Knight - Quarrelmaster crank glint on the steep aim down, Flashing reduced and off in the game upright phone - 2780x2412.jpg",
+   "width": 2780,
+   "height": 2412,
+   "bytes": 2073985,
+   "sha256": "834b236cfab37e09b4563993a8668371d8ca7e612cf8892ed7e7733b8febc528"
+  }
+ ]
+}

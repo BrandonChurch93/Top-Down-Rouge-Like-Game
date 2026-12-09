@@ -29,7 +29,7 @@ import { ELITE_FORMS, GROUND_SHAPE_LOOKS, bodyLook, isMutationLine } from '../..
 import type { PictureSink } from '../../../src/scenes/level/table';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { lookFor, register, unregister } from '../../../src/world/index';
-import { PHASE_1_WINDOWS, aspectOf, capShownOf, windowPx } from './run';
+import { PHASE_1_WINDOWS, aspectOf, capShownOf, smokeShownOf, windowPx } from './run';
 
 vi.mock('../../../src/world/sheets/load', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/world/sheets/load')>();
@@ -280,8 +280,13 @@ describe('no wait inside a ride: the program of a shape in one colour, and the g
     // tick's own picture is drawn into the scene's own texture and shown by a picture, with no filter and
     // so no program of its own to be made inside the ride). No input: the knight stands. The loop's bound is
     // the stored ride's count of steps, a number of that file and none of the game.
+    // SINCE ADDENDUM 049 (the Censer's smoke outside a mark has a cap of its own; view.ts, SMOKE_LAYER): where
+    // the look carried is the Censer's and its listed painter stands, as here with the packs entered, the
+    // ride's first ground look lies in the smoke's own layer and is shown by the smoke's picture. The same is
+    // asked of that picture and of its texture as of the ground looks'.
     const still: InputBody[] = [];
     let cap: Container | null = null;
+    let smoked = false;
     let steps = 0;
     for (let step = 0; step < file.steps && cap === null; step++) {
       const report = sim.step(still);
@@ -291,7 +296,9 @@ describe('no wait inside a ride: the program of a shape in one colour, and the g
       expect(filtered(scene.root).map((n) => n.label), `step ${steps}`).toEqual([]);
       const box = scene.root.children[0] as Container;
       const layer = (box.children as Container[]).find((c) => c.label === viewModule.GROUND_LAYER && c.visible);
-      if (layer) cap = capShownOf(box, layer);
+      const smoke = (box.children as Container[]).find((c) => c.label === viewModule.SMOKE_LAYER && c.visible);
+      if (smoke) { cap = smokeShownOf(box, smoke); smoked = true; }
+      else if (layer) cap = capShownOf(box, layer);
     }
     // The test stands on a ground look: the ride showed one, after its first step.
     expect(cap, `the ride that carries "${carried}" from its start showed no ground look in ${steps} steps`).not.toBeNull();
@@ -302,7 +309,7 @@ describe('no wait inside a ride: the program of a shape in one colour, and the g
     expect(cap).toBeInstanceOf(flat.FlatPicture);
     expect((cap as Picture).renderPipeId).toBe(flat.FLAT_PIPE);
     expect((cap as Picture).flat).toBe(false);
-    expect(scene.groundTexture().now).not.toBeNull();
+    expect((smoked ? scene.smokeTexture() : scene.groundTexture()).now).not.toBeNull();
     // And on: for the time of the data's `arrival_grace_s` after its first ground look the ride holds no box
     // under a filter (the stored ride rode some hundreds of steps to its look; this one's stands at once).
     for (let step = 0; step < ticksOf(settingNumber('arrival_grace_s')); step++) {

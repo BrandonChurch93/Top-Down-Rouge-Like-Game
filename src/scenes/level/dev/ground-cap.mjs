@@ -13,6 +13,8 @@
 //    The greatest is to be at or under the cap, read from the data, with no allowance: by the letter of the
 //    plan no pixel reads over it (the lead's order of Dec 3, 2026, 4:28 PM MT; before it one step of an
 //    8-bit channel was allowed, and the layer shown at the cap itself read one step over on some pixels).
+//    Where a listed smoke of the Censer is among the shapes the cap is the smoke's own, outside a mark
+//    (kit/addenda/022 and 049; dev.ts, loadGroundCap, `smoke`); what holds under it is dev/smoke-cap.mjs's.
 // 3. RED CONTROL: the same with the layer's cap switched off (view.ts, setGroundCapped: the looks laid
 //    plainly, as a view with no such layer lays them) is to read over the cap.
 // 4. --time: the time of a picture on the crowd of the cap row (dev.ts, load 'cap') with the same shapes,

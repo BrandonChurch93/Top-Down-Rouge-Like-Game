@@ -1,11 +1,11 @@
 {
  "body": "Giant Gloam Hound",
- "tree": "on the T55 trial head 9909ab68 over main 6315bbcc, addendum 047 wired, a giant not yet capped",
+ "tree": "the game's code of bd602b0d over main d84a114e, a giant capped",
  "sheets": [
   {
-   "file": "Dusk Knight - Giant Gloam Hound at play, on the T55 trial head 9909ab68 over main 6315bbcc, addendum 047 wired, a giant not yet capped, wide and upright phone, level LA7.2, 100 and 300 percent - 3588x2010.jpg",
-   "bytes": 1009302,
-   "sha256": "e064b3f96f1c43284d930afa065cdf8715c0772b27f2b4cfa8844619dc9dca4f"
+   "file": "Dusk Knight - Giant Gloam Hound at play, the game's code of bd602b0d over main d84a114e, a giant capped, wide and upright phone, level LA7.2, 100 and 300 percent - 3588x2010.jpg",
+   "bytes": 975628,
+   "sha256": "6842763f5d6649177b8bd130c82af863022208f1f9b10b97703b996d6f63e5fa"
   }
  ],
  "windows": [
@@ -13,192 +13,203 @@
    "window": "wide",
    "level": "LA7.2",
    "seed": "0",
-   "tree": "9b812a92bf5f0e60fa6f7014e9c5e2c10dc08a47",
+   "tree": "f80ba4ab0fc93a0225b41c59a423bd287a0e1138",
    "rides": [
-    "31b004daa64f"
+    "6347d32b7f84"
    ],
    "boxes": [
     [
-     702,
-     635,
-     900,
-     800
+     903,
+     381,
+     1101,
+     546
     ],
     [
-     510,
+     1212,
      516,
-     708,
+     1410,
      681
     ],
     [
-     510,
+     1212,
      516,
-     708,
+     1410,
      681
     ],
     [
-     510,
+     1212,
      516,
-     708,
+     1410,
      681
     ],
     [
-     641,
-     492,
-     839,
-     657
+     1034,
+     372,
+     1232,
+     537
     ]
    ],
    "pairs": [
     {
      "a": "hit, Flashing on",
      "b": "hit, Flashing reduced",
-     "step": 18430,
-     "differ": 5666,
+     "step": 18370,
+     "differ": 484,
      "of": 32670
     },
     {
      "a": "hit, Flashing on",
      "b": "hit, Flashing off",
-     "step": 18430,
-     "differ": 5683,
+     "step": 18370,
+     "differ": 5452,
      "of": 32670
     },
     {
      "a": "hit, Flashing reduced",
      "b": "hit, Flashing off",
-     "step": 18430,
-     "differ": 5448,
+     "step": 18370,
+     "differ": 5442,
      "of": 32670
     }
    ],
    "stills": [
     {
      "moment": "Gloam Hound giant tell",
-     "file": "la7-2-none-seed-0-wide-s18821-wide.png",
-     "sha256": "af96886ee45b",
-     "step": 18821,
-     "said": "Giant Gloam Hound: tell of pounce, loop 0 step 2, 85 percent through (tell from tick 18525 to 18591); time 1 of 23: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+     "file": "la7-2-none-seed-0-wide-s18702-wide.png",
+     "sha256": "ebfb5dbf7215",
+     "step": 18702,
+     "said": "Giant Gloam Hound: tell of cutin, loop 0 step 1, 85 percent through (tell from tick 18486 to 18552); time 1 of 22: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
     },
     {
      "moment": "Gloam Hound giant hit, Flashing on",
-     "file": "la7-2-none-seed-0-wide-s18430-wide.png",
-     "sha256": "33520cd10d2b",
-     "step": 18430,
-     "said": "Giant Gloam Hound: the rules sent enemyHit of it, not guarded, at this step (world tick 18210); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2874.776 left; the fight's phase entry; time 0 of 5: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+     "file": "la7-2-none-seed-0-wide-s18370-wide.png",
+     "sha256": "af8b8d1dfd26",
+     "step": 18370,
+     "said": "Giant Gloam Hound: the rules sent enemyHit of it, not guarded, at this step (world tick 18210); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2874.776 left; the fight's phase entry; time 0 of 3: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
     },
     {
      "moment": "Gloam Hound giant hit, Flashing reduced",
-     "file": "la7-2-none-seed-0-wide-s18430-wide-flashing-reduced.png",
-     "sha256": "eafd01a530e7",
-     "step": 18430,
-     "said": "Giant Gloam Hound: the rules sent enemyHit of it, not guarded, at this step (world tick 18210); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2874.776 left; the fight's phase entry; time 0 of 5: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+     "file": "la7-2-none-seed-0-wide-s18370-wide-flashing-reduced.png",
+     "sha256": "d513ee500044",
+     "step": 18370,
+     "said": "Giant Gloam Hound: the rules sent enemyHit of it, not guarded, at this step (world tick 18210); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2874.776 left; the fight's phase entry; time 0 of 3: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
     },
     {
      "moment": "Gloam Hound giant hit, Flashing off",
-     "file": "la7-2-none-seed-0-wide-s18430-wide-flashing-off.png",
-     "sha256": "f90f34f9e702",
-     "step": 18430,
-     "said": "Giant Gloam Hound: the rules sent enemyHit of it, not guarded, at this step (world tick 18210); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2874.776 left; the fight's phase entry; time 0 of 5: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+     "file": "la7-2-none-seed-0-wide-s18370-wide-flashing-off.png",
+     "sha256": "dc747866de11",
+     "step": 18370,
+     "said": "Giant Gloam Hound: the rules sent enemyHit of it, not guarded, at this step (world tick 18210); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2874.776 left; the fight's phase entry; time 0 of 3: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
     },
     {
      "moment": "Gloam Hound giant flinch, Flashing off",
-     "file": "la7-2-none-seed-0-wide-s18508-wide-flashing-off.png",
-     "sha256": "e859c7f81eb4",
-     "step": 18508,
-     "said": "Giant Gloam Hound: the rules sent enemyHit of it, not guarded, at this step (world tick 18268); its hit before stands 58 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2858.576 left; the fight's phase approach; time 0 of 3: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+     "file": "la7-2-none-seed-0-wide-s18473-wide-flashing-off.png",
+     "sha256": "4443fea09d78",
+     "step": 18473,
+     "said": "Giant Gloam Hound: the rules sent enemyHit of it, not guarded, at this step (world tick 18313); its hit before stands 103 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2858.576 left; the fight's phase approach; time 0 of 1: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
     }
    ],
-   "pxPerL": 64.918
+   "pxPerL": [
+    64.918,
+    64.918,
+    64.918,
+    64.918,
+    64.918
+   ]
   },
   {
    "window": "phoneUpright",
    "level": "LA7.2",
    "seed": "0",
-   "tree": "9b812a92bf5f0e60fa6f7014e9c5e2c10dc08a47",
+   "tree": "f80ba4ab0fc93a0225b41c59a423bd287a0e1138",
    "rides": [
-    "d84e42c59ab9"
+    "f1199dc3a107"
    ],
    "boxes": [
     [
-     57,
-     853,
-     351,
-     1098
+     299,
+     1254,
+     593,
+     1499
     ],
     [
-     79,
-     1202,
-     373,
-     1447
+     788,
+     978,
+     1082,
+     1223
     ],
     [
-     79,
-     1202,
-     373,
-     1447
+     788,
+     978,
+     1082,
+     1223
     ],
     [
-     79,
-     1202,
-     373,
-     1447
+     788,
+     978,
+     1082,
+     1223
     ]
    ],
    "pairs": [
     {
      "a": "hit, Flashing on",
      "b": "hit, Flashing reduced",
-     "step": 18500,
-     "differ": 11038,
+     "step": 18385,
+     "differ": 1077,
      "of": 72030
     },
     {
      "a": "hit, Flashing on",
-     "b": "hit and flinch, Flashing off",
-     "step": 18500,
-     "differ": 11040,
+     "b": "hit, Flashing off",
+     "step": 18385,
+     "differ": 11041,
      "of": 72030
     },
     {
      "a": "hit, Flashing reduced",
-     "b": "hit and flinch, Flashing off",
-     "step": 18500,
-     "differ": 10386,
+     "b": "hit, Flashing off",
+     "step": 18385,
+     "differ": 11040,
      "of": 72030
     }
    ],
    "stills": [
     {
      "moment": "Gloam Hound giant tell",
-     "file": "la7-2-none-seed-0-phone-upright-s18736-phoneUpright.png",
-     "sha256": "dba2443fbe7d",
-     "step": 18736,
-     "said": "Giant Gloam Hound: tell of cutin, loop 0 step 1, 85 percent through and 2 ticks on, its flash of a hit ended (tell from tick 18438 to 18504); time 1 of 24: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+     "file": "la7-2-none-seed-0-phone-upright-s18669-phoneUpright.png",
+     "sha256": "51c65cdab98b",
+     "step": 18669,
+     "said": "Giant Gloam Hound: tell of cutin, loop 0 step 1, 85 percent through (tell from tick 18413 to 18479); time 0 of 23: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
     },
     {
      "moment": "Gloam Hound giant hit, Flashing on",
-     "file": "la7-2-none-seed-0-phone-upright-s18500-phoneUpright.png",
-     "sha256": "e7e7d84a1efb",
-     "step": 18500,
-     "said": "Giant Gloam Hound: the rules sent enemyHit of it, not guarded, at this step (world tick 18260); its hit before stands 50 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2858.576 left; the fight's phase approach; time 1 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+     "file": "la7-2-none-seed-0-phone-upright-s18385-phoneUpright.png",
+     "sha256": "216eaec0add8",
+     "step": 18385,
+     "said": "Giant Gloam Hound: the rules sent enemyHit of it, not guarded, at this step (world tick 18205); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2874.776 left; the fight's phase entry; time 0 of 1: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
     },
     {
      "moment": "Gloam Hound giant hit, Flashing reduced",
-     "file": "la7-2-none-seed-0-phone-upright-s18500-phoneUpright-flashing-reduced.png",
-     "sha256": "19dd2bc1e957",
-     "step": 18500,
-     "said": "Giant Gloam Hound: the rules sent enemyHit of it, not guarded, at this step (world tick 18260); its hit before stands 50 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2858.576 left; the fight's phase approach; time 1 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+     "file": "la7-2-none-seed-0-phone-upright-s18385-phoneUpright-flashing-reduced.png",
+     "sha256": "0ce287068de1",
+     "step": 18385,
+     "said": "Giant Gloam Hound: the rules sent enemyHit of it, not guarded, at this step (world tick 18205); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2874.776 left; the fight's phase entry; time 0 of 1: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
     },
     {
      "moment": "Gloam Hound giant hit, Flashing off",
-     "file": "la7-2-none-seed-0-phone-upright-s18500-phoneUpright-flashing-off.png",
-     "sha256": "0090f57e5512",
-     "step": 18500,
-     "said": "Giant Gloam Hound: the rules sent enemyHit of it, not guarded, at this step (world tick 18260); its hit before stands 50 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2858.576 left; the fight's phase approach; time 1 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+     "file": "la7-2-none-seed-0-phone-upright-s18385-phoneUpright-flashing-off.png",
+     "sha256": "d5c34a865007",
+     "step": 18385,
+     "said": "Giant Gloam Hound: the rules sent enemyHit of it, not guarded, at this step (world tick 18205); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2874.776 left; the fight's phase entry; time 0 of 1: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
     }
    ],
-   "pxPerL": 96.442
+   "pxPerL": [
+    96.442,
+    96.442,
+    96.442,
+    96.442
+   ]
   }
  ]
 }

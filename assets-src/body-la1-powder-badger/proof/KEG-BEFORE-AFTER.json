@@ -1,0 +1,66 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Powder-Badger, the keg of his death laid in death-1 and death-2, the keys before beside after, laid by script at the size of the iPad and enlarged 3 times, main 17fae168 - 2984x1448.jpg",
+ "bytes": 785881,
+ "sha256": "f3eaf844a7c26cf1526ace777d9e76dbfcf751ae24cb37759a290688eb57cf20",
+ "madeFrom": "main 17fae168",
+ "window": "iPad",
+ "pxAL": 97.6661,
+ "pxALReadFrom": "AT-PLAY-bd.json",
+ "laidBy": "src/world/bodies/big/dev/keys-before-after-sheet.py: by script from keys/ and edge/, not by the game's painter",
+ "before": "the keys of b99eff3d, the same files as main 17fae168 holds",
+ "times": 3,
+ "keys": [
+  "open-1",
+  "death-1",
+  "death-2",
+  "death-3"
+ ],
+ "theSameFileBeforeAndAfter": {
+  "open-1": true,
+  "death-1": false,
+  "death-2": false,
+  "death-3": true
+ },
+ "sha256OfEachFile": {
+  "open-1": {
+   "keys": {
+    "before": "01ff52e9e641af495f1b1479bcfea5764bea8d3fd758afbe7a1752a059a5cd0c",
+    "after": "01ff52e9e641af495f1b1479bcfea5764bea8d3fd758afbe7a1752a059a5cd0c"
+   },
+   "edge": {
+    "before": "9b850cf0ac3cf771594341604ebcad5c9fdb2f6767dba7e56d6e87104abbece0",
+    "after": "9b850cf0ac3cf771594341604ebcad5c9fdb2f6767dba7e56d6e87104abbece0"
+   }
+  },
+  "death-1": {
+   "keys": {
+    "before": "66e514c0b2814220133ab214d5de269511036f39737d0df364ed4c941452d7f9",
+    "after": "70f929b431e5ad796d6390160ec87ea316ad2f66fe7a5046609cbb52dac4bf51"
+   },
+   "edge": {
+    "before": "af48ec84221e0610ae2870647d40c742ad13b14001bcd87443329eef22ac0e08",
+    "after": "d4325efa7cf1cc789c71c78d657e071cf7761bad492f98def0edd328130d5a8b"
+   }
+  },
+  "death-2": {
+   "keys": {
+    "before": "1a8325bbb9dac99d16d4e1da934f14c2e4b4adda533df0cf73622abeee8e35dc",
+    "after": "c6f4d74c7b9d483744179ed9c4a1c671c33ba35aa1af8b374144f01c1cf168b0"
+   },
+   "edge": {
+    "before": "f5ea5ff8985a8b9ec8642d6fef3230d824b8766c48ee6fd12629a8bb7f13b986",
+    "after": "f663ddcf153c18e12cfefbb81f6c3cd1c747993d125be87c3c0a025e1f91f10f"
+   }
+  },
+  "death-3": {
+   "keys": {
+    "before": "d7353a7e745ea50e5be22dd9b5b8304afd4ae08fbc9668f10a56866378dce346",
+    "after": "d7353a7e745ea50e5be22dd9b5b8304afd4ae08fbc9668f10a56866378dce346"
+   },
+   "edge": {
+    "before": "c76b3d7152660437ea84d9a6aaddd8c6d3266e05f0dd31b4b9851d12652507f4",
+    "after": "c76b3d7152660437ea84d9a6aaddd8c6d3266e05f0dd31b4b9851d12652507f4"
+   }
+  }
+ }
+}

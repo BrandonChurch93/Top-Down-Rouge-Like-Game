@@ -22,7 +22,7 @@ import { COMMITTED } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import edges from '../../src/ui/part-edges.json';
 import ink from '../../src/ui/face-ink.json';
-import { capsOf, litRows, TAIL_CLEAR_PX, tailOf, tallKinds, tailRow } from '../../src/ui/strip-words';
+import { capsOf, litRows, TAIL_CLEAR_PX, TAIL_LIFT_MOST_PX, tailOf, tallKinds, tailRow } from '../../src/ui/strip-words';
 import tailPlates from '../../src/ui/tail-plates.json';
 import { referenceSize } from '../../src/ui/window-rule';
 import { itemName } from '../../src/ui/binders/chest';
@@ -57,7 +57,7 @@ const keptRow = (kind: string): string => kind.split(' ').join('.');
 
 interface Ribbon { file: string; tall: string; laidTop: number; laidHigh: number; grown: number; up: number; turned: boolean }
 /** A name on a tall ribbon: the clear rows of the lit flat face over its capitals, under its baseline, and under its own tail (none: a word with no tail). */
-interface Name { file: string; text: string; over: number; below: number; under: number | null }
+interface Name { file: string; text: string; over: number; below: number; under: number | null; /** How far the composer lifts the name for a tail, in px; and how far under the middle of its plate or of the plate's lit flat face (the lower of the two) the middle of its capitals' body then stands. */ lift?: number; down?: number }
 const ribbons: Ribbon[] = [];
 const names: Name[] = [];
 /** By file: the kept parts still drawn, the tall parts drawn and the ribbons the file lays. */
@@ -148,7 +148,8 @@ beforeAll(async () => {
           const tail = tailOf(word.text, size, word.weight);
           if (caps === null || word.caps !== true) { names.push({ file: `${screen}/${name}`, text: `${word.text}: not set by its capitals`, over: -Infinity, below: -Infinity, under: null }); continue; }
           const base = Math.round(word.rect.y + word.rect.height / HALF + caps / HALF) - (word.lift ?? 0);
-          names.push({ file: `${screen}/${name}`, text: word.text, over: base - Math.round(caps) - lit.first, below: lit.last - base, under: tail === null ? null : lit.last - tailRow(base, tail) });
+          names.push({ file: `${screen}/${name}`, text: word.text, over: base - Math.round(caps) - lit.first, below: lit.last - base, under: tail === null ? null : lit.last - tailRow(base, tail), lift: word.lift ?? 0,
+            down: Math.max(base - (Math.round(caps) + WHOLE_PX) / HALF - (plate.rect.y + plate.rect.height / HALF), base - (Math.round(caps) + WHOLE_PX) / HALF - (plate.rect.y + edge.flat[0] * scale + foot) / HALF) });
         }
       }
     }
@@ -284,13 +285,22 @@ describe.skipIf(Object.keys(TALL).length === 0)('a plate the table names a tall 
     expect({ count: moved.length, first: moved.slice(0, SHOWN).map((b) => `${b.file}: ${b.text}: ${b.over} rows over its capitals, ${b.under} clear under its tail`) }).toEqual({ count: 0, first: [] });
   }, TALL_MS);
 
-  it('the tall ribbon is not too low for its letters: a name of one line on an upright one keeps 2 rows of the lit flat face clear over its capitals and, where it has a tail, 2 under the tail', () => {
+  // THE LIFT FOR A TAIL IS CAPPED (the lead's ruling (B) of Dec 7, 2026, 1:05 PM MT: "the lift for a tail is capped at 2 px [...] A tail that then keeps fewer than 2 clear rows to the last row
+  // of the lit face is LISTED as a row of the kit (plate too low for its letters, D2), not lifted further"): the rule of the words in their boxes (his mail of 1:00 PM MT) holds the
+  // middle of the capitals within 2 px of the middle of the face, and a name with a tail then keeps fewer than 2 rows under it on the ribbons listed here.
+  it('the tall ribbon is not too low for its letters: a name of one line on an upright one keeps 2 rows of the lit flat face clear over its capitals and, where it has a tail, 2 under the tail, or is lifted as far as the cap of ruling (B) gives and listed', () => {
     // How high each stands, as a reader counts it: half of the clear rows under the baseline less those over the capitals. Told, not judged here: the line is the rule of every plate (tests/ui/caps-on-plates.test.ts, tests/ui/like-plates-line.test.ts).
     const marks = new Map<number, number>();
     for (const n of names) marks.set((n.below - n.over) / HALF, (marks.get((n.below - n.over) / HALF) ?? 0) + 1);
     console.log(`tall-kinds: ${names.length} names of one line on upright tall ribbons, ${names.filter((n) => n.under !== null).length} of them with a tail; least over ${Math.min(...names.map((n) => n.over))}, least under a tail ${Math.min(...names.flatMap((n) => (n.under === null ? [] : [n.under])))}; rows high, the names: ${[...marks].sort((p, q) => p[0] - q[0]).map(([high, count]) => `${high}: ${count}`).join(', ')}`);
     expect(names.length).toBeGreaterThan(0);
     expect(names.some((n) => n.under !== null)).toBe(true);
-    expect(names.filter((n) => n.over < TAIL_CLEAR_PX || (n.under !== null && n.under < TAIL_CLEAR_PX)).map((n) => `${n.file}: ${n.text}: ${n.over} over, ${n.under} under its tail`)).toEqual([]);
+    // Lifted as far as the cap, or as far as keeps the middle of its capitals within the cap of the middle of its plate or of the plate's lit flat face, in px as these are laid (a row higher would stand further off).
+    const held = (n: Name): boolean => (n.lift ?? 0) >= TAIL_LIFT_MOST_PX || (n.down ?? 0) - WHOLE_PX < -TAIL_LIFT_MOST_PX - HAIR;
+    const capped = names.filter((n) => n.under !== null && n.under < TAIL_CLEAR_PX && held(n));
+    const by = new Map<number, number>();
+    for (const n of capped) by.set(n.under!, (by.get(n.under!) ?? 0) + 1);
+    console.log(`tall-kinds: THE KIT'S ROW BY RULING (B), names of one line with a tail lifted as far as the cap gives, fewer than ${TAIL_CLEAR_PX} clear rows under the tail: ${capped.length} of ${names.filter((n) => n.under !== null).length} (${[...by].sort((p, q) => p[0] - q[0]).map(([rows, count]) => `${rows} clear: ${count}`).join(', ')}) in ${new Set(capped.map((n) => n.file)).size} files`);
+    expect(names.filter((n) => n.over < TAIL_CLEAR_PX || (n.under !== null && n.under < TAIL_CLEAR_PX && !held(n))).map((n) => `${n.file}: ${n.text}: ${n.over} over, ${n.under} under its tail`)).toEqual([]);
   }, TALL_MS);
 });

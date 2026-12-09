@@ -13,11 +13,12 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { proseNumber } from '../../../src/data/views';
 import { settingNumber } from '../../../src/data/settings';
 import { SOLID_CLASSES, blankItem } from '../../../src/scenes/level/kinds';
+import { STONE_FOOT_CLASSES, STONE_FOOT_FORM } from '../../../src/scenes/level/wall-foot';
 import { lookFor } from '../../../src/world/index';
 import meta from '../../../src/world/floors/frames.json';
 import { PACK } from '../../../src/world/floors/layout';
 import { PILLAR_SHADOW, SHADOW_STEPS, SOLID_SHADOW } from '../../../src/world/floors/look';
-import { SOLIDS, SOLIDS_PACK, leftOf, registerSolids, turnBetween, unregisterSolids, wayFor } from '../../../src/world/floors/solids';
+import { SOLIDS, SOLIDS_PACK, STONE_FOOT, STONE_FOOT_CLASSES as FOOTED, leftOf, registerSolids, turnBetween, unregisterSolids, wayFor } from '../../../src/world/floors/solids';
 import solids from '../../../src/world/floors/solids.json';
 import things from '../../../src/world/floors/things.json';
 import { drop, hold } from '../../../src/world/sheets/pack';
@@ -124,6 +125,19 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
   const solid = (cls: string, id: number, more: Record<string, number> = {}): WorldItem =>
     Object.freeze({ ...blankItem(), kind: 'solid', id, look: cls, form: '', x: 3, y: -2, size: 0.5, ...more }) as unknown as WorldItem;
   const paintOne = (item: WorldItem, now = 0): Laid[] => { laid.length = 0; lookFor('solid', item.look, '')!(item, sink(now)); return [...laid]; };
+  // THE FOOT OF A STANDING STONE (the lead's order of Dec 7, 2026, 4:05 PM MT; his ruling of 3:00 PM MT, (5): "the
+  // grounds painter lays those shadows flat with the ground and the solids painters lay none ... no width changes
+  // and no new picture"): the scene lists a small, a medium and a long solid once more with the foot's form, after
+  // the ground and before the danger marks, where a painter of its own answers for it (src/scenes/level/wall-foot.ts,
+  // STONE_FOOT_FORM, STONE_FOOT_CLASSES). What that painter lays of the same item:
+  const paintFoot = (item: WorldItem, now = 0): Laid[] => {
+    laid.length = 0;
+    const foot = lookFor('solid', item.look, STONE_FOOT_FORM);
+    if (foot !== null && foot !== lookFor('solid', item.look, '')) foot(Object.freeze({ ...item, form: STONE_FOOT_FORM }) as WorldItem, sink(now));
+    return [...laid];
+  };
+  /** How strong all the steps of a shadow are together, of 1. */
+  const strength = (steps: readonly Laid[]): number => 1 - steps.reduce((clear, x) => clear * (1 - x.alpha), 1);
   const walls = SOLIDS.filter((s) => s.class === 'long');
   const ways = walls.flatMap((row) => [{ row, mirror: false, angle: row.angleDeg! * DEG }, { row, mirror: true, angle: HALF_TURN - row.angleDeg! * DEG }]);
 
@@ -140,28 +154,54 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
     for (const c of OWED) expect(lookFor('solid', c, ''), c).toBeNull();
   });
 
-  it('lays the plan\'s shadow, then one picture at the pack\'s size with its pivot on the solid\'s place; the same solid, the same picture', { timeout: SUMS_MS }, () => {
+  it('names a painter of its own for the foot of each class the scene lists a foot of (small, medium, long), for as long as the solids are named, and none for the pillar; with no picture in the pack the foot lays nothing, as the stone lays nothing', { timeout: READ_MS }, () => {
+    // the painter's word and classes are the scene's (src/scenes/level/wall-foot.ts): one word of a foot, the three classes of the order
+    expect(STONE_FOOT).toBe(STONE_FOOT_FORM);
+    expect([...FOOTED]).toEqual([...STONE_FOOT_CLASSES]);
+    const footOf = (c: string): unknown => lookFor('solid', c, STONE_FOOT_FORM);
+    for (const c of STONE_FOOT_CLASSES) expect(footOf(c), c).toBeNull();
+    registerSolids();
+    try {
+      for (const c of STONE_FOOT_CLASSES) {
+        // the classes the scene lists a foot of are painted by this part
+        expect(PAINTED, c).toContain(c);
+        expect(footOf(c), `${c}: a painter answers for the foot`).not.toBeNull();
+        expect(footOf(c), `${c}: a painter of its own, not the stone's`).not.toBe(lookFor('solid', c, ''));
+        // no pack is held here: no picture, no shadow under no picture
+        expect(paintOne(solid(c, 2)), c).toEqual([]);
+        expect(paintFoot(solid(c, 2)), c).toEqual([]);
+      }
+      for (const c of PAINTED) if (!(STONE_FOOT_CLASSES as readonly string[]).includes(c)) expect(footOf(c), c).toBe(lookFor('solid', c, ''));
+    } finally { unregisterSolids(); }
+    for (const c of STONE_FOOT_CLASSES) expect(footOf(c), c).toBeNull();
+  });
+
+  it('lays one picture at the pack\'s size with its pivot on the solid\'s place and NO shadow in its own call; its foot\'s painter lays the plan\'s shadow there and nothing else; the same solid, the same picture', { timeout: SUMS_MS }, () => {
     hold(json as never); registerSolids();
     try {
       for (const c of ['small', 'medium']) {
         const seen = new Set<string>();
         for (let id = 0; id < 12; id++) {
           const got = paintOne(solid(c, id));
-          expect(got).toHaveLength(SHADOW_STEPS + 1);
-          for (const s of got.slice(0, SHADOW_STEPS)) {
+          expect(got, `${c} ${id}: the stone's own call lays its one picture`).toHaveLength(1);
+          const foot = paintFoot(solid(c, id));
+          expect(foot, `${c} ${id}: the foot lays the shadow's steps`).toHaveLength(SHADOW_STEPS);
+          for (const s of foot) {
             expect(s.what).toBe('disc');
             expect([s.x, s.y]).toEqual([3, -2]);
             expect(s.sx).toBeLessThanOrEqual(BODY_L[c]! / 2 * SOLID_SHADOW.wide + 1e-9);
           }
-          expect(1 - got.slice(0, SHADOW_STEPS).reduce((clear, s) => clear * (1 - s.alpha), 1)).toBeCloseTo(things.shadow.alphaPct / 100, 9);
-          const pic = got[SHADOW_STEPS]!;
+          // as wide as every solid's (look.ts, SOLID_SHADOW: the width does not change), as strong as the plan's
+          expect(Math.max(...foot.map((s) => s.sx))).toBeCloseTo(BODY_L[c]! / 2 * SOLID_SHADOW.wide, 9);
+          expect(strength(foot)).toBeCloseTo(things.shadow.alphaPct / 100, 9);
+          const pic = got[0]!;
           const row = SOLIDS.find((s) => s.frame === pic.what)!;
           expect(row.class).toBe(c);
           expect([pic.x, pic.y, pic.rot, pic.alpha]).toEqual([3, -2, 0, 1]);
           expect([pic.sx, pic.sy]).toEqual([json.frames[pic.what]!.wL, json.frames[pic.what]!.hL]);
           expect([pic.ax, pic.ay]).toEqual([0.5, 0.7]);
           // the same solid at another moment wears the same picture
-          expect(paintOne(solid(c, id), 977)[SHADOW_STEPS]!.what).toBe(pic.what);
+          expect(paintOne(solid(c, id), 977)[0]!.what).toBe(pic.what);
           seen.add(pic.what);
         }
         // every picture of the class is worn by some solid
@@ -178,11 +218,14 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
   // four drawings of one state, assets-src/floor-la1/proof_pillar_cut.py). So the pillar's painter lays the
   // pillar ALONE, and the ground's painter lays the pillars' shadows with the ground, under every mark and
   // every body (pillar-shadow.test.ts holds that half). Every other solid keeps its shadow in its own call.
-  it('lays a Courtyard\'s pillar as its picture alone, with no shadow in its own call (the ground lays it: pillar-shadow.test.ts); the other solids keep theirs, narrower than the pillar\'s', { timeout: SUMS_MS }, () => {
+  it('lays a Courtyard\'s pillar as its picture alone, with no shadow in its own call (the ground lays it: pillar-shadow.test.ts) and no foot of its own; the other solids\' shadows, their feet\'s, are narrower than the pillar\'s', { timeout: SUMS_MS }, () => {
     expect(PILLAR_SHADOW.wide).toBeGreaterThan(SOLID_SHADOW.wide);
     hold(json as never); registerSolids();
     try {
-      const widest = (c: string, id: number): number => Math.max(...paintOne(solid(c, id)).slice(0, SHADOW_STEPS).map((s) => s.sx));
+      // the pillar: no painter of its own answers for a foot (the painter of every form answers, which the scene reads as none)
+      expect(lookFor('solid', 'pillar', STONE_FOOT_FORM)).toBe(lookFor('solid', 'pillar', ''));
+      expect(paintFoot(solid('pillar', 0))).toEqual([]);
+      const widest = (c: string, id: number): number => Math.max(...paintFoot(solid(c, id)).map((s) => s.sx));
       for (let id = 0; id < 12; id++) {
         const got = paintOne(solid('pillar', id));
         expect(got).toHaveLength(1);
@@ -247,8 +290,11 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
       for (let i = 0; i < steps; i++) {
         const spine = (i / steps) * 2 * Math.PI;
         const half = proseNumber('prop_long_length_L') / 2;
-        const got = paintOne(solid('long', 5, { x2: Math.cos(spine) * half, y2: Math.sin(spine) * half }));
-        const pic = got[SHADOW_STEPS]!;
+        const wall = solid('long', 5, { x2: Math.cos(spine) * half, y2: Math.sin(spine) * half });
+        const foot = paintFoot(wall);
+        const got = paintOne(wall);
+        expect(got).toHaveLength(1);
+        const pic = got[0]!;
         const row = walls.find((s) => s.frame === pic.what)!;
         const painted = pic.sx < 0 ? HALF_TURN - row.angleDeg! * DEG : row.angleDeg! * DEG;
         // the picture's own way and the turn the painter gives it are the spine's way, round the half turn
@@ -256,8 +302,9 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
         // and no other painted way lay nearer
         for (const w of ways) expect(Math.abs(pic.rot)).toBeLessThanOrEqual(Math.abs(turnBetween(w.angle, spine)) + 1e-9);
         expect(wayFor(ways, spine).turn).toBeCloseTo(pic.rot, 12);
-        // the shadow runs along the spine
-        expect(Math.abs(turnBetween(got[0]!.rot, spine))).toBeLessThan(1e-9);
+        // the shadow, the foot's, runs along the spine
+        expect(foot).toHaveLength(SHADOW_STEPS);
+        for (const s of foot) expect(Math.abs(turnBetween(s.rot, spine))).toBeLessThan(1e-9);
         most = Math.max(most, Math.abs(pic.rot));
       }
       // PICK held: no wall is turned from its painting by more than a fifth of a quarter turn
@@ -271,8 +318,14 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
       // the painted classes: an owed class has no painter of this part to leave by
       expect(PAINTED.length).toBeGreaterThan(0);
       for (const c of PAINTED) {
-        // the solid is the LAST its painter lays; before it the shadow of its own call (a pillar has none there: the ground lays it)
-        const under = c === 'pillar' ? 0 : SHADOW_STEPS;
+        // the solid is ALL its painter lays: a pillar's shadow is the ground's to lay, every other solid's its foot's
+        const under = 0;
+        // THE FOOT GOES WITH THE STONE (the scene hands the foot the same `clearedAt` and `t`): whole at the lock's tick, fainter each step, gone with it
+        const footed = (STONE_FOOT_CLASSES as readonly string[]).includes(c);
+        const wholeFoot = paintFoot(solid(c, 4), 500);
+        expect(wholeFoot.length, c).toBe(footed ? SHADOW_STEPS : 0);
+        expect(paintFoot(solid(c, 4, { clearedAt: 500, t: 0 }), 500)).toEqual(wholeFoot);
+        let footBefore = strength(wholeFoot);
         const whole = paintOne(solid(c, 4), 500)[under]!;
         // `t` without `clearedAt` is no leaving: a solid that stands is whole whatever its `t`
         expect(leftOf(solid(c, 4, { t: 0.7 }))).toBe(1);
@@ -289,8 +342,17 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
           expect(pic.alpha).toBeLessThan(before);
           expect(pic.sy / whole.sy).toBeCloseTo(pic.alpha, 12);
           before = pic.alpha;
+          if (footed) {
+            const foot = paintFoot(solid(c, 4, { clearedAt: 500, t: k / steps }), 500 + k);
+            // the same steps in the same place, as wide, each by the share that is left
+            expect(foot.map((x) => [x.what, x.x, x.y, x.sx, x.sy, x.rot])).toEqual(wholeFoot.map((x) => [x.what, x.x, x.y, x.sx, x.sy, x.rot]));
+            foot.forEach((x, i) => expect(x.alpha / wholeFoot[i]!.alpha).toBeCloseTo(pic.alpha, 12));
+            expect(strength(foot)).toBeLessThan(footBefore);
+            footBefore = strength(foot);
+          }
         }
         expect(paintOne(solid(c, 4, { clearedAt: 500, t: 1 }), 530)).toEqual([]);
+        expect(paintFoot(solid(c, 4, { clearedAt: 500, t: 1 }), 530)).toEqual([]);
       }
     } finally { unregisterSolids(); drop(json as never); }
   });
