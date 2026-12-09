@@ -166,30 +166,30 @@ export function isListed(it: DrawItem): boolean {
 }
 
 /**
- * THE STAND-IN INSIDE A MARK (the keeper's row O2162; the lead's ruling of Dec 8, 2026, 9:43 PM MT: "The
- * stand-in of a weapon's ground look (no painter) thins inside a danger mark as a listed look does, and where
- * the listed looks give way round a drawn missile"; game-plan/BALANCE-weapons.md l.1208 names the weapons that
- * "must hold their brightness down inside a mark" and all six fusions, weapons, not painters, and l.1210 the
- * share): the scene's stand-in of a ground look (table.ts, weaponShape: a fill) is laid twice about the dim's
- * bit, as a listed painter's look is, in the ground looks' layer where it lay. A look with a painter is ruled
- * by its painter's word alone, as before.
- * A WORKING PICK OF THE LEAD BEYOND THE PLAN'S LIST (the same ruling: "If your clause can know the listed
- * weapons only by a second list of names, lay no second list: thin EVERY ground look's stand-in ... a
- * stand-in stands only until its painter is named, whose word then rules"): the plan's list is prose and the
- * painters' list (src/world/effects/weapons.ts, DIM_IN_MARK) holds painted looks alone, so the scene could
- * know the listed weapons by a second list of names only; it thins every ground look's stand-in, the unlisted
- * ones with them. To undo the pick: one list read from one place, asked here in place of the constant.
+ * THE STAND-IN INSIDE A MARK (the keeper's row O2162; the lead's rulings of Dec 8, 2026, 9:43 PM and 11:51 PM
+ * MT, the second widening the first: "Every shape of a weapon that has no painter thins inside the paint of a
+ * danger mark and within the clear radius of a drawn missile, as a listed look does, the lines over the bodies
+ * too"; game-plan/BALANCE-weapons.md l.1208 names the weapons that "must hold their brightness down inside a
+ * mark" and all six fusions, weapons, not painters, and l.1210 the share): the scene's stand-in of a weapon's
+ * shape (table.ts, weaponShape) is laid twice about the dim's bit, as a listed painter's look is, in the layer
+ * where it lay: the fill of a ground look in the ground looks' layer, the line of every other shape in the
+ * picture's own, over the bodies. A look with a painter is ruled by its painter's word alone, as before.
+ * A WORKING PICK OF THE LEAD BEYOND THE PLAN'S LIST (the ruling of 9:43 PM, standing with the second: "no
+ * second list of names; a weapon outside the plan's list that has no painter thins too; a stand-in stands only
+ * until its painter is named, whose word then rules"): the plan's list is prose and the painters' list
+ * (src/world/effects/weapons.ts, DIM_IN_MARK) holds painted looks alone, so the scene could know the listed
+ * weapons by a second list of names only; it thins every stand-in of a weapon's shape, the unlisted ones with
+ * them. To undo the pick: one list read from one place, asked here in place of the constant.
  * To undo the clause: false.
- * NOT REACHED: the stand-in of a look that is no ground look (a line about the shape, over the bodies) is laid
- * once, whole, as it was.
+ * NOT REACHED: the trace of a hit (the kind `trace`), which is no shape of a weapon.
  */
 export const STAND_INS_THIN = true;
 
-/** Whether a thing of the list is laid twice about the dim's bit: a listed look, or the stand-in of a ground look. */
+/** Whether a thing of the list is laid twice about the dim's bit: a listed look, or the stand-in of a weapon's shape. */
 function thins(it: DrawItem): boolean {
   const painter = lookFor(it.kind, it.look, it.form);
   if (painter) return painter.dimInMark === true;
-  return STAND_INS_THIN && isGroundLook(it);
+  return STAND_INS_THIN && it.kind === 'shape';
 }
 
 /** The name of a dim turn's node: `DIM_TURN`, a space, and the turn's word (dim.ts, DIM_MODES). */
