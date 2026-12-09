@@ -1250,8 +1250,21 @@ export type HazardShape = AnyShape | HoledShape;
  * WRITER of 'sweep.against.head': none yet (`kind: 'sweep.against.head'`).
  * WRITER of 'cone.front': `kind: 'cone.front'` in src/sim/boss/lords/baron.ts, src/sim/boss/lords/sovereign.ts, src/sim/boss/lords/monarch.ts, src/sim/boss/lords/queen.ts.
  * WRITER of 'ring.front': `kind: 'ring.front'` in src/sim/boss/lords/monarch.ts.
+ * The Landing ring of a Dive (the lead's order of Dec 9, 2026, 10:08 AM MT; the marks' painter has built
+ * the ring for an item whose mark is the word):
+ *  - 'dive': the Landing ring of a Flier's Dive, whose tell is the plan's way A of a Landing ring, rotating
+ *    ticks (game-plan/ENEMIES-behaviours.md l.50, "Flier Dive: Landing ring", "**A**: rotating ticks,
+ *    FX6-6"; l.441, the Dive's Tell: "Two bright ticks turn clockwise across a still outer edge"). It says
+ *    the way of the tell and nothing of how the ring lands. Its maker writes it on the ring of a Dive, and
+ *    on each of the two rings of an Echo Dive (l.452, "Each has turning ticks around its own fixed rim"). A
+ *    Landing ring of way B keeps the word it has (l.51). The word is a family of its own (markFamilyOf of
+ *    marks.ts), as 'fuse' is; its maker will be startDive of src/sim/enemies/flier.ts.
+ * PICK (the order names the word and no place in the list): right behind 'ring.front', the ring's kin
+ * together; 'chevrons' stays the list's last word, where tests of two owners read it. To undo: take the
+ * word out; no maker writes it yet.
+ * WRITER of 'dive': none yet (`kind: 'dive'`).
  */
-export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'sweep.beam', 'sweep.head', 'sweep.against.head', 'cone.front', 'lane', 'ring', 'ring.front', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
+export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'sweep.beam', 'sweep.head', 'sweep.against.head', 'cone.front', 'lane', 'ring', 'ring.front', 'dive', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
 
 /**
@@ -1450,6 +1463,11 @@ export interface Hazard {
    * maker's, taken once for the whole cast (a hazard id of the cast serves). The rider keeps a group spent
    * until `groupUntil`, so a mark laid under the same number after the hit landed is spent from its first
    * tick; with no `groupUntil` a group is spent until no live hazard carries its number.
+   * A maker who lays a later `once` mark of the same cast (one that goes live after another of the cast
+   * may have landed) sets `groupUntil` past the step that mark goes live: the duty is the maker's. With
+   * none, such a mark still in its tell when the hit lands is spent with it only where it stands behind
+   * the landing hazard in state.hazards; before it, it lands a second hit when it goes live (found by the
+   * rider's builder, Dec 9, 2026; no maker is shown to lay a cast so).
    */
   group?: number;
   groupUntil?: Tick;
