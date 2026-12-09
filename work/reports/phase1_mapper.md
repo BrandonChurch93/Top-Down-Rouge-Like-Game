@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 5:26 PM MT, Dec 8: note: rev 191 of the list in the making, three mails
+
+- STATED: the lead's mail of 5:13 PM MT takes rev 190, de9ccf64d3015fb9786754e5c405842328de1db4, for the round's final head; a later rev does not ride in T60 unless he says so. His mail of 5:22 PM MT names the final head 5e30cdf82ffc3b87254bf1597776b7d05c6d98cf, pushed as `trial/t60f`, with rev 190 in it.
+- MEASURED by `git ls-remote` at 5:23 PM MT, no fetch: `trial/t60f` is 5e30cdf8 on origin; main is c367cc51 still; my branch `agent/phase2-map` is rev 190 still.
+- IN THE MAKING, not pushed: rev 191, one commit over rev 190. It lays three mails that came after the stamp of rev 190: the lead's of 5:13 PM MT (things 105 to 108), the bodies' builder's of 5:15 PM MT (his correction on row O1604) and the lead's of 5:22 PM MT (things 109 to 112).
+- MEASURED so far by the list's own script, on the store and not yet on a pushed tree: two new rows (O2145, O2146), none closed, one under another wait (O1604). These counts are of the first two mails alone and move when the third is laid.
+- NOT RUN: the whole npm test, tsc, the build, by the lead's order. Free disk 1,274 MB at 5:21 PM MT (MEASURED by `df`).
+
 ## 5:11 PM MT, Dec 8 (clock read): OWED rev 190 handed in, de9ccf64d3015fb9786754e5c405842328de1db4
 
 - MEASURED: rev 190 is one commit over rev 189 f6b27e08 on `agent/phase2-map`; the one path it moves is `work/OWED.md`; written 5:03 PM MT, pushed 5:10 PM MT (clock read each time); the trailer once, checked before the push. `src/data/MANIFEST.json` does not move; no stored ride moves and none is stored.
