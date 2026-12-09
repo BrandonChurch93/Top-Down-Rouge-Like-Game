@@ -7,6 +7,14 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## ROUND T60: THE FINAL HEAD 5e30cdf8, TWO FILES RUN ON IT BY THE LEAD'S ORDER; written Dec 8, 2026, 5:40 PM MT (sandbox clock by `TZ=America/Boise date`)
+
+The lead, 5:22 PM: 841c0531 TAKEN for the final head `5e30cdf82ffc3b87254bf1597776b7d05c6d98cf` (trial/t60f, tree 0aea7d38…); the PICK of the build each ride names stands for T60. Ordered on it, alone: two files. Mailed 5:40 PM.
+
+- MEASURED on 5e30cdf8, each alone: `npx vitest run tests/bots/replays.test.ts` 14 passed of 14, 0 failed, 0 skipped, exit 0, 4 s (5:22 PM); `npx vitest run tests/capture/players-ride.test.ts` 33 passed of 33, 0 failed, 0 skipped, exit 0, 1,062 s (5:22 to 5:40 PM).
+- players-ride does NOT read the bodies builder's ride: MEASURED in the run's record (21 tests name a file: 6 of replays/, 15 of judged/; none under src/world/bodies/; 12 are the guard's own cases); by reading, its list is `committedReplays()` of tools/lib/replay-run.mjs l.81 to l.83 over `REPLAY_DIRS` (l.18).
+- NOT RUN by me on the final head: tsc, the build, the plain replay, judged --check, the rest of tests/capture.
+
 ## ROUND T60: THE 21 STORED RIDES MADE ANEW FROM THEIR STORED INPUTS; HAND-IN 841c0531; written Dec 8, 2026, 5:13 PM MT (sandbox clock by `TZ=America/Boise date`)
 
 HAND-IN (mailed 5:13 PM to the lead, floor reader 6, the bodies builder and the sandbox prober): `841c053123a4a87d916ba40e7d37014d3d707088` on `agent/capture-t60`, tree `03c4ad62080598444e94ef16ad57c75574185ea9`. Two commits over the head the lead named at 4:00 PM, `8d3a343f0235b216f9b64c8d69a96586ac76c4ff` (trial/t60p): the making `53802fe89f5d759f2c5e74332164cbdba3650ebe` (named at 4:20 PM as the making, not yet proved; 21 files) and the notes over it. 24 paths, each M: 6 of replays/, 15 of judged/, replays/README.md, judged/README.md, config/showcase.json (7 `viewsNote` lines alone). MANIFEST not moved by me. This report is not in that sha (the lead's order: the stored things alone).
