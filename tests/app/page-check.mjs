@@ -2456,6 +2456,27 @@ try {
     const RIDDEN_TICKS = 90;
     const WATCH_MS = 700;
     /**
+     * HOW THE PAGES OF THIS PART RIDE (the lead's ruling of Dec 9, 2026, 12:53 AM MT, on the capture agent's measure
+     * of 12:35 AM and proposal of 12:47 AM). Drawn without a graphics card a picture's length goes with its count of
+     * pixels (about 120 to 190 ms a million), and a reference window at its full size (2 to 3 million) stalls over
+     * the plan's line: the ride pauses itself, and the door was opened under that Pause in 22 pages of 28, so that
+     * at the iPad's and the upright phone's size no page proved the plate over a field that runs.
+     *   - THE FIRST INPUT of each window rides as before: the reference window at its full size, the door at
+     *     RIDDEN_TICKS or at the first Pause. The plate is proven there at the window's own pixels a point.
+     *   - EVERY OTHER INPUT rides the same window IN POINTS, one pixel a point: the window the page itself reads
+     *     for the name, its width, its height and its insets divided by its own deviceScale. The page gives it the
+     *     same family and the same scale. A window that is one pixel a point already (the wide screen) rides at the
+     *     page's own size instead, with that window's touch and insets, and the line says its family.
+     *     There the door waits for the tick, and A PAUSE BEFORE THE TICK IS RED: said with its tick, its length
+     *     and the page's own code in its picture. One ride more is allowed (RIDES_MORE), the line says each time
+     *     it was used, and the second Pause is the FAIL. A Pause of the page's own making is red besides, as in
+     *     every page that rides by the clock (tests/app/stall-watch.mjs).
+     * `fault-pause=hand` (an argument of this check, for its own proof): in the pages that ride in points the check
+     * takes the window's focus away once the ride stands, which pauses it before the tick: those pages must FAIL.
+     */
+    const RIDES_MORE = 1;
+    const handPause = process.argv.includes('fault-pause=hand');
+    /**
      * Where the plate may draw, in the window's pixels: the box of the form's panel with what its head lays
      * outside it (the crest), from the carried file of the window's family (src/ui/fault-plate.ts: the plate is
      * that panel, shorter by the rows it does not lay, about the same middle).
@@ -2473,7 +2494,10 @@ try {
     const oneWindow = process.argv.find((a) => a.startsWith('window='))?.slice('window='.length) ?? null;
     for (const [name, size] of windows) {
       if (oneWindow !== null && oneWindow !== name) continue;
-      for (const input of INPUTS) {
+      const pages = INPUTS.map((input) => ({ input, early: [] }));
+      for (const ridden of pages) {
+        const { input, early } = ridden;
+        const full = input === INPUTS[0];
         const tag = `${name}: fault, ${input}`;
         const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1, hasTouch: input === 'a tap' });
         const page = await context.newPage();
@@ -2495,8 +2519,24 @@ try {
           return { screen: g.screen(), controls: g.controls().map((c) => [c.id, c.enabled]), tick: g.state()?.clock.tick ?? null, door: window.__door ?? null, halted: g.core.halted(), sounds: JSON.stringify(g.core.soundCounts()), store: JSON.stringify(Object.entries(localStorage).sort()) };
         });
         await page.goto(`${site.url}?mode=live`);
-        // The page by the clock, laid for the reference window by its name (the page's own window is the check's).
-        const laid = await run(async (name) => { await window.showcase.ready; window.game.setWindow(name); return window.game.layout(); }, name);
+        // The page by the clock, laid for the reference window by its name (the page's own window is the check's):
+        // at its full size for the window's first input, in points for the others (HOW THE PAGES OF THIS PART RIDE).
+        const laid = await run(async ([name, full]) => {
+          await window.showcase.ready;
+          const g = window.game;
+          g.setWindow(name);
+          const whole = g.layout();
+          const told = { whole: { family: whole.family, scale: whole.scale, widthPx: whole.widthPx, heightPx: whole.heightPx } };
+          if (full) return { ...whole, ...told, asked: null };
+          const w = g.core.window();
+          const points = w.deviceScale !== 1;
+          const k = w.deviceScale;
+          const asked = points
+            ? { width: w.width / k, height: w.height / k, deviceScale: 1, touch: w.touch, insets: Object.fromEntries(Object.entries(w.insets).map(([side, px]) => [side, px / k])) }
+            : { width: window.innerWidth, height: window.innerHeight, deviceScale: 1, touch: w.touch, insets: { ...w.insets } };
+          g.setWindow(asked);
+          return { ...g.layout(), ...told, asked: { width: asked.width, height: asked.height, points, pixelsAPoint: k } };
+        }, [name, full]);
         await until(() => window.game.controls().some((c) => c.id === 'menu.title.ride' && c.enabled), 30000);
         const ride = await middle('menu.title.ride');
         if (ride !== null && !ride.fault) await page.mouse.click(ride.x, ride.y);
@@ -2504,22 +2544,38 @@ try {
         // action is told in focus (a pointer has no ring: src/app/game.ts `focus`).
         const keys = input === 'Enter' || input === 'Escape';
         if (keys) { await until(() => window.game.state() !== null, 30000); await page.keyboard.press('KeyD'); }
+        if (handPause && !full) { await until(() => (window.game.state()?.clock.tick ?? 0) > 0, 30000); await run(() => { window.dispatchEvent(new Event('blur')); }); }
         // The ride is ridden RIDDEN_TICKS, or to the Pause the game itself takes at a stalled frame (src/app/core.ts
         // `frame`: "A stalled frame is a focus lost"; a large window drawn without a graphics card stalls): a paused
         // ride is a ride, and its loop steps on. THE DOOR IS OPENED IN THE SAME TASK that reads the ride, so that
         // nothing steps between the reading and the door; the page is marked, so that a page loaded again is known
         // from this one; the door counts its own calls.
-        const riding = await until(([ticks, words]) => {
+        // IN POINTS the door waits for the tick: a Pause that stands before it opens no door; it is read, with the
+        // page's own record of why it paused (`core.ui().selfPause`: the frame's length and the tick, or none where
+        // no stalled frame laid it), and the page is ridden once more or is red (below).
+        const riding = await until(([ticks, words, full]) => {
           const g = window.game;
           const s = g.state();
           if (s === null || s.run.end !== null || (s.clock.tick < ticks && s.run.pause === null) || s.clock.tick === 0) return false;
           window.__before = { screen: g.screen(), tick: s.clock.tick, paused: s.run.pause !== null };
+          if (!full && s.clock.tick < ticks) { window.__before.early = { tick: s.clock.tick, own: g.core.ui().selfPause ?? null }; return true; }
           window.__thrown = true;
           window.__door = 0;
           g.core.onStep = () => { window.__door += 1; throw new Error(words); };
           return true;
-        }, 90000, [RIDDEN_TICKS, DOOR]);
+        }, 90000, [RIDDEN_TICKS, DOOR, full]);
         const before = await run(() => window.__before ?? { screen: window.game.screen(), tick: null, paused: null });
+        if (before.early) {
+          // The Pause's picture as the watch of the stalls measured it (its length, the page's own code in it): the
+          // watch sees a Pause of the page's own at its look after, so it is given a moment.
+          await until(() => window.__stalls && window.__stalls.paused.length > 0, WATCH_MS);
+          const picture = await run(() => { const last = window.__stalls ? window.__stalls.paused[window.__stalls.paused.length - 1] ?? null : null; return last === null ? null : { tick: last.tick, lengthMs: Math.round(last.lengthMs ?? last.toldMs), ownMs: last.ownMs === null ? null : Math.round(last.ownMs) }; });
+          early.push({ tick: before.early.tick, lengthMs: picture && !picture.fault ? picture.lengthMs : before.early.own === null ? null : Math.round(before.early.own.seconds * 1000), ownMs: picture && !picture.fault ? picture.ownMs : null, cause: before.early.own === null ? 'no stalled frame of the page: a Pause of another making' : 'a stalled frame' });
+          await context.close();
+          if (early.length <= RIDES_MORE) { pages.splice(pages.indexOf(ridden) + 1, 0, { input, early }); continue; }
+          say(false, `${tag}: the ride paused before tick ${RIDDEN_TICKS} in ${early.length} rides of ${early.length} (one ride more is allowed): ${JSON.stringify({ family: laid.family, window: [laid.widthPx, laid.heightPx], pauses: early })}`);
+          continue;
+        }
         const halted = await until(() => window.game.core.halted() === true, 30000);
         const at = await read();
         // The page put away, a focus lost, the page hidden: each a road that paused and wrote before.
@@ -2560,10 +2616,17 @@ try {
         }, plateRoom(laid));
         say(under.outside === 0 && under.inside > 0, `${tag}: nothing of the screens stands under the plate: outside the plate's room the picture with the plate is the stilled field's alone, pixel for pixel: ${JSON.stringify(under)}`);
         const doorTold = told.filter((line) => line.includes(DOOR)).length;
-        say(laid.widthPx === size.width && laid.heightPx === size.height && riding && halted && at.screen?.id === PLATE && JSON.stringify(at.controls) === JSON.stringify([[ACTION, true]]) && at.tick !== null && at.tick >= before.tick
+        const windowHeld = laid.whole !== undefined && laid.whole.widthPx === size.width && laid.whole.heightPx === size.height
+          && (full ? laid.widthPx === size.width && laid.heightPx === size.height
+            : laid.asked !== null && laid.widthPx === laid.asked.width && laid.heightPx === laid.asked.height && laid.family === laid.whole.family
+              && (laid.asked.points ? laid.scale === laid.whole.scale && laid.widthPx * laid.asked.pixelsAPoint === size.width && laid.heightPx * laid.asked.pixelsAPoint === size.height : true));
+        const rode = full ? `the reference window at its full size, the door at tick ${RIDDEN_TICKS} or at the first Pause`
+          : laid.asked?.points ? `the reference window in points, one pixel a point of its ${laid.asked.pixelsAPoint}, the door at tick ${RIDDEN_TICKS}`
+            : `the page's own size in the reference window's family (${laid.family}), the door at tick ${RIDDEN_TICKS}`;
+        say(windowHeld && (full || before.tick >= RIDDEN_TICKS) && riding && halted && at.screen?.id === PLATE && JSON.stringify(at.controls) === JSON.stringify([[ACTION, true]]) && at.tick !== null && at.tick >= before.tick
           && later.tick === at.tick && drawn.tick === at.tick && at.door === 1 && later.door === 1 && drawn.door === 1 && focus === (keys ? ACTION : input === 'a click' || input === 'a tap' ? null : focus) && later.store === at.store && drawn.store === at.store && later.sounds === at.sounds && later.screen?.id === PLATE
           && faults.length === 0 && doorTold === 1,
-          `${tag}: the throw of the test door in a ride is caught: the plate is the screen with its one control${keys ? ', in focus' : ''}, the loop steps no more: the door is called once and the tick stands (${WATCH_MS} ms watched, the page put away and a focus lost in them), the store and the sounds' counts stand as at the throw, the fault's words are told in the console once and are no fault of the page: ${JSON.stringify({ family: laid.family, window: [laid.widthPx, laid.heightPx], riding, halted, before, at: { screen: at.screen, controls: at.controls, tick: at.tick, door: at.door }, later: { tick: later.tick, door: later.door, store: later.store === at.store, sounds: later.sounds === at.sounds }, drawn: drawn.tick, focus, faults, doorTold, told: told.length, fault: at.fault ?? later.fault })}`);
+          `${tag}: the throw of the test door in a ride is caught: the plate is the screen with its one control${keys ? ', in focus' : ''}, the loop steps no more: the door is called once and the tick stands (${WATCH_MS} ms watched, the page put away and a focus lost in them), the store and the sounds' counts stand as at the throw, the fault's words are told in the console once and are no fault of the page; ridden in ${rode}${early.length > 0 ? `, ONCE MORE after a Pause before the tick (${JSON.stringify(early)})` : ''}: ${JSON.stringify({ family: laid.family, window: [laid.widthPx, laid.heightPx], scale: laid.scale, whole: laid.whole, riding, halted, before, at: { screen: at.screen, controls: at.controls, tick: at.tick, door: at.door }, later: { tick: later.tick, door: later.door, store: later.store === at.store, sounds: later.sounds === at.sounds }, drawn: drawn.tick, focus, faults, doorTold, told: told.length, fault: at.fault ?? later.fault })}`);
         // The one action, by this input.
         let pressed = true;
         if (input === 'Enter' || input === 'Escape') await page.keyboard.press(input);
