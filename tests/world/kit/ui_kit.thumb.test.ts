@@ -15,7 +15,8 @@
 //   - LAID_BY_CODE names scroll.thumb, a part, on exactly the screens that hold a list the composer's rule gives a bar;
 //   - the row is asked by the screen whose layouts name it and awaited by the others; it is on no list of what is not
 //     drawn yet; and it is held for a ride (`run`), its file's row of pack.json with it;
-//   - the picture is the one that stood: no byte of it moves, nor its size, caps or turn.
+//   - the picture is the one that stood, its size, caps and turn: held for a ride it ships as its PNG, no longer as that
+//     PNG's lossless WebP (the kit's rule for what a ride holds); no px moves.
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -27,8 +28,9 @@ const { HOLDS, LAID_BY_CODE, LAYOUTS, NOT_DRAWN_YET, ROOT, build } = kitScript;
 /** The limit of a test that reads the built kit or a carried file (the lead's rule: a named number of its own). */
 const READS_MS = 60_000;
 const THUMB = 'scroll.thumb';
-/** The picture as it stood on main 988badfc: this rev moves its hold alone. */
-const STOOD = { file: 'kit/scroll.thumb.webp', size: [36, 127], caps: [17, 17] };
+/** The picture as it stood on main 988badfc. This rev moves its hold alone, and with the hold the file's kind: a picture held for
+ * a ride ships as the PNG it is made of, one let go as that PNG's lossless WebP, px for px (pipeline/art/ui_kit.lossless.mjs). */
+const STOOD = { png: 'kit/scroll.thumb.png', webp: 'kit/scroll.thumb.webp', size: [36, 127], caps: [17, 17] };
 
 type Part = { file: string; size: [number, number]; kind: string; caps?: number[]; turned?: boolean; status?: string; hold?: string; asked_by?: string[]; awaited_by?: string[] };
 type Element = { clip?: unknown; content_h?: unknown; scrollbar?: unknown; part?: unknown; children?: Element[] };
@@ -74,8 +76,9 @@ describe('the scroll bar\'s thumb, laid by the composer\'s rule on every list lo
     expect(pack.sheets.find((s) => s.file === row.file)?.hold).toBe(RUN);
   });
 
-  it('the picture is the one that stood: its file, size, caps and turn', () => {
-    expect(row.file).toBe(STOOD.file);
+  it('the picture is the one that stood, its size, caps and turn; held for a ride it ships as its PNG and its lossless WebP leaves the pack', () => {
+    expect(row.file).toBe(STOOD.png);
+    expect(made.files.has(STOOD.webp), 'the lossless WebP of a picture now held for a ride leaves the pack').toBe(false);
     expect(row.size).toEqual(STOOD.size);
     expect(row.caps).toEqual(STOOD.caps);
     expect(row.turned).toBe(true);
