@@ -58,8 +58,9 @@ function within(b: Barrier, x: number, y: number, radius: number): boolean {
  * CHEST_PLACE_RADIUS: a chest is placed as a point, as the field places its own floor pickups).
  * PICK (game-plan/BALANCE-feel.md l.193 names chests among the direct floor pickups and gives a chest no
  * body; the lead's order of Dec 8, 2026, 9:43 PM MT: "how the field reads it is your pick"): the field holds
- * the figure under a name of its own. No module of src/sim reads another module's file (they meet in the
- * contract, which holds no word for it), and tests/sim/field/chest-under-raise.test.ts asks every moved
+ * the figure under a name of its own. The field reads no other module's file and takes none on for one
+ * figure (the chests' index brings the cards' and the weapons' with it; the contract, where the field meets
+ * the others, holds no word for it), and tests/sim/field/chest-under-raise.test.ts asks every moved
  * place of the chests' own CHEST_PLACE_RADIUS, so a change of theirs is red there until this follows.
  * To undo: read the chests' name here, or a word of the contract once it holds one.
  */
