@@ -4,7 +4,8 @@
 // first such thing, the marks' own shapes and a round about each missile between the turns `write` and
 // `written` (dim.ts), and every run of listed things twice: between `out` and `in` as asked, between `in`
 // and `off` at the share `effect_in_mark_alpha`. A picture with no mark and no missile, a thing whose painter
-// does not say the word, and a stand-in are laid once, as before.
+// does not say the word, and the stand-in of a look that is no ground look are laid once, as before. The
+// stand-in of a ground look is laid twice, as a listed look (row O2162; the last block of this file).
 // What the pixels look like is measured on the built dev page (work/reports/scene_builder.md).
 // No number of the game is typed: the share and the clear radius are read from the data.
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -16,7 +17,7 @@ import type { WorldPainter } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { DIM_MODES, DIM_TURN } from '../../../src/scenes/level/dim';
 import { shotClearL } from '../../../src/scenes/level/in-mark';
-import { GROUND_SHAPE_LOOKS, SHAPES_ON_THE_GROUND, isSmokeLook, riderRadius } from '../../../src/scenes/level/kinds';
+import { GROUND_SHAPE_LOOKS, SHAPES_ON_THE_GROUND, isGroundShape, isSmokeLook, riderRadius } from '../../../src/scenes/level/kinds';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
 import { lookFor, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, ofTheCap, windowPx } from './run';
@@ -175,13 +176,15 @@ describe('the view lays a listed look twice about the dim\'s bit where the pictu
     expect(viewModule.dimFacts.runs).toBe(0);
   }, TEST_MS);
 
-  it('lays a thing whose painter does not say the word once, and a stand-in once', () => {
+  it('lays a thing whose painter does not say the word once, and the stand-in of a look that is no ground look once', () => {
     paint(PLAIN, twoDiscs);
     const { scene } = bed((state, x, y) => {
       mark(state);
       shape(state, 1, PLAIN, x, y);
       shape(state, 2, NOBODYS, x, y);
     });
+    // The test's look with no painter is no ground look of the scene (row O2162 thins a ground look's stand-in).
+    expect(isGroundShape(NOBODYS, 'circle')).toBe(false);
     expect(turnsOf(boxOf(scene))).toEqual([]);
     expect(viewModule.dimFacts.runs).toBe(0);
     expect(viewModule.dimFacts.stencilParts).toBe(0);
@@ -346,7 +349,8 @@ describe('the view lays the stand-in of a ground look twice about the dim\'s bit
   }, TEST_MS);
 
   it('a stand-in and a listed painter\'s look that follow each other in the layer are one run', () => {
-    const [first, second] = GROUND;
+    // Two ground looks of the ground looks' one layer (a painted smoke of the Censer has a layer of its own).
+    const [first, second] = GROUND.filter((look) => !isSmokeLook(look));
     paint(second!, listed());
     const { scene } = bed((state, x, y) => {
       mark(state);

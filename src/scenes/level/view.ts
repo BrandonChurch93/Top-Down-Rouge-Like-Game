@@ -158,10 +158,38 @@ export function setInMarkDim(on: boolean): void {
 
 /**
  * Whether a thing of the list is a listed look (src/contracts/world.ts, WorldPainter.dimInMark; R88): its
- * painter says the word. A stand-in (no painter) is never listed.
+ * painter says the word. A stand-in (no painter) carries no word: whether it thins is the scene's rule
+ * (STAND_INS_THIN, below).
  */
 export function isListed(it: DrawItem): boolean {
   return lookFor(it.kind, it.look, it.form)?.dimInMark === true;
+}
+
+/**
+ * THE STAND-IN INSIDE A MARK (the keeper's row O2162; the lead's ruling of Dec 8, 2026, 9:43 PM MT: "The
+ * stand-in of a weapon's ground look (no painter) thins inside a danger mark as a listed look does, and where
+ * the listed looks give way round a drawn missile"; game-plan/BALANCE-weapons.md l.1208 names the weapons that
+ * "must hold their brightness down inside a mark" and all six fusions, weapons, not painters, and l.1210 the
+ * share): the scene's stand-in of a ground look (table.ts, weaponShape: a fill) is laid twice about the dim's
+ * bit, as a listed painter's look is, in the ground looks' layer where it lay. A look with a painter is ruled
+ * by its painter's word alone, as before.
+ * A WORKING PICK OF THE LEAD BEYOND THE PLAN'S LIST (the same ruling: "If your clause can know the listed
+ * weapons only by a second list of names, lay no second list: thin EVERY ground look's stand-in ... a
+ * stand-in stands only until its painter is named, whose word then rules"): the plan's list is prose and the
+ * painters' list (src/world/effects/weapons.ts, DIM_IN_MARK) holds painted looks alone, so the scene could
+ * know the listed weapons by a second list of names only; it thins every ground look's stand-in, the unlisted
+ * ones with them. To undo the pick: one list read from one place, asked here in place of the constant.
+ * To undo the clause: false.
+ * NOT REACHED: the stand-in of a look that is no ground look (a line about the shape, over the bodies) is laid
+ * once, whole, as it was.
+ */
+export const STAND_INS_THIN = true;
+
+/** Whether a thing of the list is laid twice about the dim's bit: a listed look, or the stand-in of a ground look. */
+function thins(it: DrawItem): boolean {
+  const painter = lookFor(it.kind, it.look, it.form);
+  if (painter) return painter.dimInMark === true;
+  return STAND_INS_THIN && isGroundLook(it);
 }
 
 /** The name of a dim turn's node: `DIM_TURN`, a space, and the turn's word (dim.ts, DIM_MODES). */
@@ -984,9 +1012,10 @@ export class LevelView implements LevelScene {
       const it = list[i]!;
       // A run of listed things that follow each other in one layer is laid twice, about the dim's bit.
       const ground = isGroundLook(it);
-      const listed = dims && isListed(it);
-      // A listed smoke of the Censer has its own layer; every other ground look the ground looks' one.
-      const where: Where = !ground ? 0 : smokes && isSmoke(it) && (listed || isListed(it)) ? 2 : 1;
+      const listed = dims && thins(it);
+      // A listed smoke of the Censer has its own layer (its painter says the word); every other ground look,
+      // and the smoke's stand-in, the ground looks' one.
+      const where: Where = !ground ? 0 : smokes && isSmoke(it) && isListed(it) ? 2 : 1;
       if (this.run && (!listed || this.runWhere !== where)) this.endRun();
       this.item = i;
       this.bodyLaying = it.kind === 'enemy';
