@@ -1,0 +1,16 @@
+{
+ "note": "Made by tests/ui/frame-faces.py from the pictures of public/assets/ui/kit: of every frame that paints its own middle, how many rows in from the picture's top and from its foot its face begins, in the picture's own pixels, walked as the check of the words' middles walks the built page. Not typed by hand.",
+ "parts": {
+  "button.iconbox": {"size": [176, 176], "top": 5.0, "foot": 14.0},
+  "button.iconbox.pause": {"size": [250, 245], "top": 20.0, "foot": 21.0},
+  "field.text": {"size": [969, 154], "top": 14.0, "foot": 16.0},
+  "panel.gold": {"size": [1283, 861], "top": 34.0, "foot": 36.0},
+  "plaque.land": {"size": [1927, 681], "top": 16.0, "foot": 17.0},
+  "plate.lesson": {"size": [1189, 133], "top": 8.0, "foot": 8.0},
+  "plate.notice": {"size": [1391, 139], "top": 7.0, "foot": 7.0},
+  "plate.row": {"size": [748, 176], "top": 9.0, "foot": 10.0},
+  "well.art.field": {"size": [564, 540], "top": 12.0, "foot": 13.0},
+  "well.art.field.chosen": {"size": [564, 540], "top": 14.5, "foot": 13.0},
+  "well.art.field.locked": {"size": [564, 540], "top": 13.0, "foot": 13.0}
+ }
+}
