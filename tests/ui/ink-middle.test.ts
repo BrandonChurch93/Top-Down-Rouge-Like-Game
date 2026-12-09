@@ -40,6 +40,8 @@ const STAT_PLATE = 'plate.stat';
 const HALF_PT = 0.5;
 /** A quarter of a point: a box cut on half points stands in the middle of its plate to this. */
 const QUARTER_PT = 0.25;
+/** Half a pixel: the painter puts a word's canvas on a whole pixel, so the middle of its ink is within this of its box's. */
+const HALF_PX = 0.5;
 /** What a sum of the table's rounded lengths may add, in px: far under a pixel. */
 const HAIR_PX = 0.01;
 /** How many faults a red test shows of all it found. */
@@ -71,6 +73,8 @@ interface Read { file: string; text: string; plate: string; unit: number; offY: 
 interface Pair { file: string; text: string; unit: number; offX: number }
 const read: Read[] = [];
 const pairs: Pair[] = [];
+/** The marked words set in the middle across, each alone in its box. */
+const solo: Pair[] = [];
 /** The files that lay a stat's plate inside another element (the list that scrolls). */
 const deep = new Set<string>();
 const left: Record<Class, number> = { unseen: 0, dash: 0, lines: 0, edge: 0, top: 0, bare: 0, panel: 0, seat: 0, unmeasured: 0 };
@@ -105,7 +109,9 @@ function inkDrawn(item: Word, el: LayoutElement): { y: number; height: number; a
     : item.icon !== undefined ? Math.round(item.rect.y + (item.rect.height - box.height * fit) / HALF - box.top * fit)
     : placed.y;
   const base = y + Math.round(row) * fit;
-  return { y: base - caps * fit, height: caps * fit, across: of === null || item.icon !== undefined ? null : { x: placed.x + of.left * fit, width: (letters - spacing - of.left - of.right) * fit } };
+  // Across: the painter's own sum of where a word alone is put (src/ui/paint.ts `wordSpot`).
+  const spot = paint.wordSpot({ ...item, rect: room }, item.text, letters, spacing, box, fit, true, false);
+  return { y: base - caps * fit, height: caps * fit, across: of === null || item.icon !== undefined ? null : { x: spot.x + of.left * fit, width: (letters - spacing - of.left - of.right) * fit } };
 }
 
 beforeAll(async () => {
@@ -139,6 +145,8 @@ beforeAll(async () => {
         const drawn = inkDrawn(item, el);
         if (drawn === null) { left.unmeasured += 1; continue; }
         if (drawn.across !== null) across.set(k, drawn.across);
+        // A word the composer marks, set in the middle across, with no icon beside it: its ink against its own box.
+        if (drawn.across !== null && item.caps === true && item.align === 'center') solo.push({ file: `${folder}/${name}`, text: item.text, unit: item.unit!, offX: drawn.across.x + drawn.across.width / HALF - midX(item.rect) });
         if (!/[\p{L}\p{N}]/u.test(item.text)) { left.dash += 1; continue; }
         if (item.valign !== 'middle') { left.edge += 1; continue; }
         if (item.icon?.side === 'top') { left.top += 1; continue; }
@@ -228,6 +236,18 @@ describe('a word in the middle of its plate stands there by its ink', () => {
     expect(pairs.some((r) => deep.has(r.file))).toBe(true);
     const faults = pairs.filter((r) => Math.abs(r.offX) > HALF_PT * r.unit + HAIR_PX).sort((a, b) => Math.abs(b.offX / b.unit) - Math.abs(a.offX / a.unit))
       .map((r) => `${r.file}: "${r.text}": ${pt(r.offX, r.unit)} off the middle`);
+    expect(told(faults)).toEqual(told([]));
+  }, INK_MS);
+
+  // ACROSS, THE TWIN OF THE CAPITALS (the rule of Dec 7, 2026, 1:00 PM MT: "up and down and across"): the painter set a
+  // marked word across by its letters, the letter spacing after its last letter counted, so its ink stood left of the
+  // middle of its box, the more the larger the word (MEASURED on the built page Dec 8, 2026: 2.5 px, the gold button's
+  // word of Title and Credits on the upright phone). A word's box is the room the composer gives it (`capRooms`).
+  it('across: the middle of the ink of a marked one-line word, set in the middle with no icon beside it, is within half a pixel of the middle of its box', () => {
+    expect(solo.length).toBeGreaterThan(FOLDERS.length * seen.size);
+    const faults = solo.filter((r) => Math.abs(r.offX) > HALF_PX + HAIR_PX).sort((a, b) => Math.abs(b.offX) - Math.abs(a.offX))
+      .map((r) => `${r.file}: "${r.text}": ${r.offX.toFixed(2)} px off the middle`);
+    console.log(`ink-middle: ${solo.length} marked words of one line set in the middle across, ${faults.length} with the ink's middle more than half a pixel off their box's`);
     expect(told(faults)).toEqual(told([]));
   }, INK_MS);
 });
