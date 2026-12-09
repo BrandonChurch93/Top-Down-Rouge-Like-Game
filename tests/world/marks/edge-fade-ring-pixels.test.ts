@@ -207,7 +207,9 @@ describe('what is laid of a cut ring\'s line paints no device pixel in a colour 
   // (the row named with MARKS 120: "law 3 on a lane's round ends held by a test") a lane with round ends
   // and one with square ends, whose corners are rounds: the body stands about the lane's FAR END, the ways
   // counted from the lane's own way, so far from the end's middle (`r`) that its box crosses the round end,
-  // and the corners of the square one.
+  // and the corners of the square one. And two marks AIMED STRAIGHT UP the picture (row O2140 of
+  // work/OWED.md: no mark of this test was aimed so): a cone, and a lane with round ends, the body about its
+  // far end as on the lane askew.
   const LANE = { x2: AT.x + 1.6, y2: AT.y + 0.6, size: 0.3 } as const;
   const LANE_WAY = Math.atan2(LANE.y2 - AT.y, LANE.x2 - AT.x);
   const FAR = { about: { x: LANE.x2, y: LANE.y2 }, from: LANE_WAY } as const;
@@ -218,6 +220,8 @@ describe('what is laid of a cut ring\'s line paints no device pixel in a colour 
     'a ring with its gap': { mark: item('hazard', { look: 'sector.Heavy', ...AT, size: 2.4, size2: 1.3, angle: 2.2, arc: 2.75, ...LIVE }), r: 2.4 },
     'a lane with round ends': { mark: { ...item('hazard', { look: 'capsule.Hit', ...AT, ...LANE, ...LIVE }), mark: 'boltLine' } as WorldItem, r: LANE.size, ...FAR },
     'a lane with square ends': { mark: item('hazard', { look: 'capsule.Heavy', ...AT, ...LANE, ...LIVE }), r: LANE.size * 2, ...FAR },
+    'a cone aimed straight up': { mark: item('hazard', { look: 'sector.Hit', ...AT, size: 1.5, angle: -Math.PI / 2, arc: 0.6, ...LIVE }), r: 1.5 },
+    'a lane with round ends aimed straight up': { mark: { ...item('hazard', { look: 'capsule.Hit', ...AT, x2: AT.x, y2: AT.y - 1.7, size: LANE.size, ...LIVE }), mark: 'boltLine' } as WorldItem, r: LANE.size, about: { x: AT.x, y: AT.y - 1.7 }, from: -Math.PI / 2 },
   };
   // The test's own: the ways round the mark's middle (radians, from the mark's own way) at which the body's middle stands on the outer rim.
   const WAYS = [-0.41, -0.13, 0.08, 0.37] as const;
@@ -225,7 +229,7 @@ describe('what is laid of a cut ring\'s line paints no device pixel in a colour 
   // The test's own: the drawer's roundings asked, in parts of a device pixel (0: the outlines as made).
   const ROUNDINGS: [string, number][] = [['the outlines as made', 0], ['every corner rounded to a 16th of a device pixel', 16], ['every corner rounded to a 256th of a device pixel', 256]];
 
-  // THE ONE BEND (the lead's ruling of Dec 9, 2026, 12:32 AM MT, "CURE B", (b)). It stood at 0 for every
+  // THE FIRST BEND OF TWO (the lead's ruling of Dec 9, 2026, 12:32 AM MT, "CURE B", (b)). It stood at 0 for every
   // mark at every rounding before that ruling. Since it a whole stretch of a cut STRAIGHT piece is laid as
   // broad as its piece came (edge-fade-pixels.test.ts, laws 1 and 1b, and THE PRICE in its head), so at the
   // rounding to a 16th of a device pixel ALONE a side of a shorter box may fall on a pixel the whole
@@ -233,10 +237,30 @@ describe('what is laid of a cut ring\'s line paints no device pixel in a colour 
   // this test's own run): a cone on the computer 1 pixel at one of the four places of the body (of 7396
   // asked there), a cone on the upright phone 2 pixels at one (of 10761); every other mark, window and
   // rounding 0, and the two cones 0 by the outlines as made and at a 256th. No more than this is let: the
-  // marks named here, at a 16th, at most STRAYS_16TH at the four places together; all else stays at 0.
+  // marks named here, at a 16th, at most STRAYS_16TH at the four places together; all else stays at 0, but
+  // for the second bend under this one.
   const STRAYS_16TH = 2;
   const BENT_AT_16TH: readonly string[] = ['a cone on the computer', 'a cone on the upright phone'];
-  const most = (name: string, window: string, parts: number): number => (parts === 16 && BENT_AT_16TH.includes(`${name} on ${window}`) ? STRAYS_16TH : 0);
+  // THE BEND FOR A CONE AIMED STRAIGHT UP (row O2140 of work/OWED.md; the lead's word of Dec 9, 2026, 2:35 AM
+  // MT: "a ceiling of the tests own for the up cone ALONE as counted on the day (6 at a 16th, 1 at a 256th)
+  // ... the lane at 0; every other clause stays where it is, nothing else loosened"). IT IS THE PRICE OF
+  // CURE B ON THAT AIM, the price of the bend above on another way: a side of a shorter box may fall on a
+  // pixel the whole line's side does not. WHY more stray on this aim than on the cone aimed 0.5, and why
+  // one at a 256th, is NOT SOUGHT. IT STOOD AT 0 WITH THE PAINTER OF MAIN (988badfc's edge-fade.ts in the
+  // tree's place: this test's two marks aimed up, both windows, every rounding, 0).
+  // COUNTED on the day with cure B (MARKS 179 and 180, this test's own run), the four places of the body
+  // together: at a 16th, the computer 5 (1 of 7458; 0; 0; 4 of 7492; 4 of the 5 far from the body) and the
+  // upright phone 6 (4 of 10876; 0; 0; 2 of 10914; 5 of the 6 far from the body); at a 256th, the computer 1
+  // (of 7466) and the upright phone 1 (of 10901), neither far from the body; by the outlines as made 0 in
+  // both. No more than this is let: for the mark named here ALONE, in both windows, at most
+  // STRAYS_UP_CONE[parts] at the four places together; the lane with round ends aimed up stays at 0 at
+  // every rounding, and every other mark where it stood.
+  const UP_CONE = 'a cone aimed straight up';
+  const STRAYS_UP_CONE: Readonly<Record<number, number>> = { 16: 6, 256: 1 };
+  const most = (name: string, window: string, parts: number): number => {
+    if (name === UP_CONE) return STRAYS_UP_CONE[parts] ?? 0;
+    return parts === 16 && BENT_AT_16TH.includes(`${name} on ${window}`) ? STRAYS_16TH : 0;
+  };
 
   for (const [window, px, points] of WINDOWS) {
     for (const [name, { mark, r, about, from }] of Object.entries(MARKS)) {
