@@ -153,7 +153,7 @@ export function periodS(f: Fire, rowSeconds: number): number {
 
 /**
  * The scale of an attack's timings: 1 unless the period is shorter than the attack's end time, then
- * period / end (weapon_anim_scale_rule, BALANCE-weapons.md l.76).
+ * period / end (weapon_anim_scale_rule, BALANCE-weapons.md l.79).
  */
 export function animScale(period: number, endS: number): number {
   return period < endS ? period / endS : 1;
@@ -162,7 +162,7 @@ export function animScale(period: number, endS: number): number {
 /**
  * The cooldown, start to start. True on the tick an attack starts. `ready` false holds the cooldown full
  * (aim_hold_when_empty): the attack starts on the first tick it is true.
- * PICK (BALANCE-weapons.md l.71): a weapon's first attack starts on the first tick it is carried.
+ * PICK (BALANCE-weapons.md l.75): a weapon's first attack starts on the first tick it is carried.
  */
 export function cycle(f: Fire, rowSeconds: number, ready = true, named: WeaponBeat | null = 'fire'): boolean {
   const next = typeof f.own['nextAt'] === 'number' ? f.own['nextAt'] : f.now;
