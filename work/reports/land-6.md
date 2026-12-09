@@ -2,6 +2,43 @@
 
 Newest on top. Every claim is MEASURED (run by me, on the tree named), STATED (read, not run) or UNKNOWN.
 
+## THE LAND'S HEAD GREEN BY RULE R47, Dec 9, 2026, 4:05 PM MT: D1 and D2 carried as expected fails, each with its row
+
+The lead's ld6d of 3:42 PM MT: "RULE R47 for every land (ruled 3:41 PM): a land head rides a round only green.
+Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan lines; whose cure it is): what it
+holds ... each place has its row in tests/tools/skips.list.ts in the same sha (owner: the owner of the cure;
+lifts: the row of the keeper) ... ONE sha over 1c34d419". Tree: this line's head, over 1c34d419 (main 988badfc
+and RIDERS-BE 80837e56 under it).
+
+WHAT MOVED: tests/lands/la6/giant-cinder-fall.test.ts, first-meetings.test.ts, tests/tools/skips.list.ts (two
+rows and a note of the day; lent by R47) and this report. No expect is weakened or dropped: each test that was
+red is cut in two on one ride, its premises a plain test (green), the clause that is the difference alone the
+expected fail, so that it fails for its own reason.
+
+| No | The expected fail | Where | Owner of the cure | The row |
+| --- | --- | --- | --- | --- |
+| D1 | "EXPECTED FAIL D1 (game-plan/ENEMIES-bosses.md l.612, ENEMIES-behaviours.md l.159, l.583, boss-cards/LA6-ashen-citadel.md l.193, l.207; the cure is enemies_builder's): the Giant ... killed by a hit: the ring of Cinder Fall is told at its final feet", one place, two tests (the Giant Hellhound of LA6.1, the Giant Iron Juggernaut of LA6.4) | giant-cinder-fall.test.ts | enemies_builder | in the kept list; lifts: the keeper's row of Land 6 D1 (sent 3:35 PM MT; no number at rev 220 of work/OWED.md, MEASURED by reading 159b34c0) |
+| D2 | "EXPECTED FAIL D2 (game-plan/ENEMIES-behaviours.md l.703, l.711, l.646; the cure is enemies_builder's, the director): LA6.4, "Flier, War Banner": first met in that order, each lesson in the row that names it", one place, one test | first-meetings.test.ts | enemies_builder (the director) | in the kept list; lifts: the keeper's row of Land 6 D2 (the same) |
+
+HOW D2'S LEVEL IS FOUND, no level typed: the expected fail is laid on a level whose lessons the land's roster
+(the catalogue's bestiary order) writes in another order than the plan's cell (`shows`). MEASURED: of the six
+levels of the table it is LA6.4 alone; the five others are plain tests and green.
+
+TO FLIP ONE (the owner of the cure, in the sha of the cure): written at the head of each file. Vitest reds an
+expected fail from the day the cure makes it pass.
+
+MEASURED on this tree but for the words of this report:
+- `node tools/skips.mjs --check`, 4:01 PM: exit 0, "PASS: the kept list holds every one, and every row of it
+  stands in the code"; 140 places, 140 rows (138 before; 18 fails).
+- `npx tsc --noEmit -p .`, 4:01:18 PM, alone: exit 0.
+- `NO_COLOR=1 npx vitest run tests/lands/la6 tests/tools/skips.test.ts`, 4:01:31 to 4:02:52 PM, alone: exit 0,
+  4 files passed of 4, 35 tests: 32 passed, 3 expected fail, 0 failed. Of them tests/lands/la6: 3 files, 21
+  tests, 18 passed, 3 expected fail (it was 13 tests, 10 passed, 3 failed at 1c34d419: each of the 3 red is now
+  a green premise and an expected fail, and each of the 5 green levels of the first meetings is two tests).
+- NOT RUN: the whole npm test; tests/bots; tests/sim; any ride of a table (none moved; the ten tables stand as
+  ridden, without the loan on LA6.3: the riders' cure of the loan is 6b83ebfc on agent/riders-t62, not under
+  this line, and LA6.3's table is ridden anew when it is).
+
 ## PIECES 2, 3 AND 4, Dec 9, 2026, 3:35 PM MT: the plan's pages of Land 6 read against the rides and the data; the differences; the parts
 
 The lead's order of Dec 9, 1:51 PM MT, (2) to (4). Tree: this line's head over main 988badfc (RIDERS-BE 80837e56

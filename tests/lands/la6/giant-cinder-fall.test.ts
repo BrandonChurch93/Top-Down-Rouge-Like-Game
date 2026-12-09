@@ -31,6 +31,14 @@
 // only that the mark is laid in its tell; how long it then lives beside the fall of the ring is the cure's
 // to read with the plan's keeper.
 //
+// CARRIED AS AN EXPECTED FAIL (the lead's rule R47 of Dec 9, 2026, 3:41 PM MT: "a land head rides a round only
+// green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan lines; whose cure it is):
+// what it holds"; its row is in tests/tools/skips.list.ts). Each giant has two tests on one ride: its premise,
+// a plain test, green today; and the rule's clause alone as the expected fail, so that it fails FOR ITS OWN
+// REASON and for no fault of the ride. TO FLIP IT (the owner of the cure, in the sha of the cure): write `it`
+// for `it.fails`, take `EXPECTED FAIL D1 (...): ` off the title, and take the row out of the kept list;
+// vitest reds the expected fail from the day the cure makes it pass.
+//
 // No number of the game is typed: the rule's name and its carriers are the data's table of the lands'
 // lessons, the fights the data's levels, the tell the card's own measure, the view the contract's view of 1
 // BY NAME (./ride.ts, VIEW_OF_ONE; the lead's rule of Dec 5, 2026, 7:55 PM MT, (ii)).
@@ -152,16 +160,26 @@ describe(`Land ${LAND}: a giant whose regular carries ${RULE} carries it (ENEMIE
     expect(others.length).toBeGreaterThan(0);
   });
 
+  /** The rides of this file by the giant's level: a giant's two tests read one ride. */
+  const rides = new Map<LevelId, Played>();
+  const playedOf = (giant: GiantFight): Played => {
+    if (!rides.has(giant.id)) rides.set(giant.id, play(giant));
+    return rides.get(giant.id)!;
+  };
+
   for (const giant of carriers) {
-    it(`the ${giant.name} of ${giant.id}, killed by a hit: the ring of ${RULE} is told at its final feet`, () => {
-      const played = play(giant);
-      // The premise: the ride threw nothing, regular carriers showed the rule, and the giant died by a weapon's hit.
+    it(`the premise of the ${giant.name} of ${giant.id}: the ride threw nothing, regular carriers showed the rule, and the giant died by a weapon's hit`, () => {
+      const played = playedOf(giant);
       expect(played.thrown).toBeNull();
       expect(played.regulars.shown).toBeGreaterThan(0);
       expect(played.fell, 'the giant was not killed').not.toBeNull();
       expect(played.byWeapon).toBe(true);
+    }, FIGHT_RIDE_MS);
+
+    it.fails(`EXPECTED FAIL D1 (game-plan/ENEMIES-bosses.md l.612, ENEMIES-behaviours.md l.159, l.583, boss-cards/LA6-ashen-citadel.md l.193, l.207; the cure is enemies_builder's): the ${giant.name} of ${giant.id}, killed by a hit: the ring of ${RULE} is told at its final feet`, () => {
+      const played = playedOf(giant);
       // The rule: its mark in its tell at the final feet, of the card's radius.
-      const atFeet = played.marks.filter((m) => same(m, played.fell!));
+      const atFeet = played.marks.filter((m) => played.fell !== null && same(m, played.fell));
       expect(atFeet.length).toBeGreaterThan(0);
       for (const m of atFeet) expect(m.r).toBeCloseTo(RADIUS_L);
     }, FIGHT_RIDE_MS);
