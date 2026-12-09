@@ -1,6 +1,6 @@
 # effects_painter: report (newest on top)
 
-## Dec 9, 2026, 9:05 AM MT: THE IRON SNARES, REV 1 (O2234; the lead's order of 3:57 AM: one weapon at a time, base and evolved together; ONE sheet of stills of the game and my own list of faults)
+## Dec 9, 2026, 9:04 AM MT: THE IRON SNARES, REV 1 (O2234; the lead's order of 3:57 AM: one weapon at a time, base and evolved together; ONE sheet of stills of the game and my own list of faults)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
