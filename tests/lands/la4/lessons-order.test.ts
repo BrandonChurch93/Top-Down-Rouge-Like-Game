@@ -18,6 +18,11 @@
 // inside those minutes at all, MEASURED Dec 9, 2026: this file asks the order as a player meets it.)
 // No number of the game is typed: the land is found by its code, the levels and their entries are the plan's
 // table as the data carries it, the roles of a body are the state's, and the rows are the data's.
+// CARRIED AS AN EXPECTED FAIL (the lead's rule R47 of Dec 9, 2026, 3:41 PM MT: "a land head rides a round only
+// green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan lines; whose cure it is):
+// what it holds"; its row stands in tests/tools/skips.list.ts). The clause asserts what the plan asks and fails
+// FOR ITS OWN REASON; no expect is loosened. THE OWNER OF THE CURE takes the mark and the row out in the sha of
+// the cure: write `it` for `it.fails`; vitest reds the expected fail once the cure has made the clause hold.
 import { describe, expect, it, vi } from 'vitest';
 import { minuteRows } from '../../../src/data/index';
 import { planTable } from '../../../src/data/plan-tables';
@@ -72,6 +77,9 @@ function pairs(): { level: number; first: string; second: string }[] {
   return out;
 }
 
+/** The cell of the plan's table of first meetings that D1 is about (ENEMIES-behaviours.md l.709, the land's fourth level). */
+const OWED_ENTRY = 'Flier, Summoner';
+
 describe(`${LAND}: the two lessons of a level come in the order of its first-meeting entry (ENEMIES-behaviours.md l.646, l.703, l.709)`, () => {
   const asked = pairs();
 
@@ -79,7 +87,8 @@ describe(`${LAND}: the two lessons of a level come in the order of its first-mee
     expect(asked.length).toBeGreaterThan(NONE);
   });
 
-  it.each(asked)('level $level: the first $first comes before the first $second', ({ level, first, second }) => {
+  /** What the clause holds of one level of two lessons: the first of the entry's two roles is met before the second. */
+  const held = ({ level, first, second }: { level: number; first: string; second: string }): void => {
     const id = `${LAND}.${level}` as LevelId;
     const from: RunStart = { ...start, level: id, firstRun: false, keptAlive: true, fieldZoomStart: ZOOM_NONE };
     const sim = createSim(from, SEED, 'computer', buildModules());
@@ -102,5 +111,18 @@ describe(`${LAND}: the two lessons of a level come in the order of its first-mee
     expect(seen[first], says).not.toBe(NEVER);
     expect(seen[second], says).not.toBe(NEVER);
     expect(seen[first]!, says).toBeLessThan(seen[second]!);
+  };
+  /** The entry whose order the built director turns today (D1): the plan's own cell of the table, in its words. */
+  const owed = asked.filter((p) => `${p.first}, ${p.second}` === OWED_ENTRY);
+  const plain = asked.filter((p) => !owed.includes(p));
+
+  it('the entry that D1 names stands in the plan\'s table of this land', () => {
+    expect(owed.map((p) => `${p.first}, ${p.second}`)).toEqual([OWED_ENTRY]);
   });
+
+  it.each(plain)('level $level: the first $first comes before the first $second', held);
+
+  for (const p of owed) {
+    it.fails('EXPECTED FAIL D1 (game-plan/ENEMIES-behaviours.md l.646, l.703, l.709; the cure is of the enemies builder, in the director): on the level whose entry is "Flier, Summoner" the first Flier comes before the first Summoner', () => held(p));
+  }
 });

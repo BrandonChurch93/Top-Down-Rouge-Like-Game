@@ -55,6 +55,11 @@
 // (c03d26d4, aeb08e57, 69042cf9, de7a4605, by their titles) and confirmed by no owner yet; what lifts them
 // is UNKNOWN.
 //
+// ADDED (Dec 9, 2026, the team of Land 4, by the lead's rule R47 of 3:41 PM MT: "a land head rides a round only
+// green. Each difference is an expected fail ... each place has its row in tests/tools/skips.list.ts in the same
+// sha (owner: the owner of the cure; lifts: the row of the keeper)"): 4 places new, the four differences of
+// Land 4 (D1 to D4) in tests/lands/la4/. The owner of the cure takes mark and row out in the sha of the cure.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -69,6 +74,10 @@ export const KEPT = [
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 2 to 4): no picture is worked out in script and laid on the card in the picture a hand opens in', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 39 to 45): the textures made in the picture a hand opens in are within their line', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 186 to 218): the texts written on a canvas in the picture a hand opens in are within their line', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
+  { file: 'tests/lands/la4/giants-ridges.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D3 (game-plan/ENEMIES-bosses.md l.612, LR74; game-plan/boss-cards/LA4-scorched-wastes.md l.233, l.254; the cure is of the Land 4 team, src/sim/enemies/ridges.ts by the loan of the lords builder): the ${card}: a Sand Ridge is told for its body after its inherited attack ended', owner: 'sandbox_prober', lifts: 'O2378 of the mappers\' list (Land 4, D3)' },
+  { file: 'tests/lands/la4/lessons-order.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D1 (game-plan/ENEMIES-behaviours.md l.646, l.703, l.709; the cure is of the enemies builder, in the director): on the level whose entry is "Flier, Summoner" the first Flier comes before the first Summoner', owner: 'enemies_builder', lifts: 'O2359 of the mappers\' list (Land 4, D1)' },
+  { file: 'tests/lands/la4/riders-loan.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D2 (game-plan/GAME-PLAN-exact-rules.md l.67, l.69, l.75; the cure is of the riders builder, bots/riders.ts): the start of the rider with nothing bought on the reveal level of the land holds the loan of the weapon found there', owner: 'riders_builder', lifts: 'O2357 of the mappers\' list (Land 4, D2)' },
+  { file: 'tests/lands/la4/sandkhan-outriders.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA4-scorched-wastes.md l.157; the cure is of the Land 4 team, src/sim/boss/warlord-la4.ts, once the seam of src/sim/boss/warlord.ts (the boss roles builder) names the helpers of a land card): every Outrider of a fork is a Jackal Raider', owner: 'sandbox_prober', lifts: 'O2379 of the mappers\' list (Land 4, D4)' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },

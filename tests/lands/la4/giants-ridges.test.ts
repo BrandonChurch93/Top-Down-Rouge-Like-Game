@@ -21,6 +21,11 @@
 // the inherited attack is heard by a wrap of the door that hands every word on.
 // No number of the game is typed: the giants are named by the plan's words, their levels and fights are the
 // data's, the warning's length is the data's, the ridge is known by the rule's own names.
+// CARRIED AS AN EXPECTED FAIL (the lead's rule R47 of Dec 9, 2026, 3:41 PM MT: "a land head rides a round only
+// green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan lines; whose cure it is):
+// what it holds"; its row stands in tests/tools/skips.list.ts). The clause asserts what the plan asks and fails
+// FOR ITS OWN REASON; no expect is loosened. THE OWNER OF THE CURE takes the mark and the row out in the sha of
+// the cure: write `it` for `it.fails`; vitest reds the expected fail once the cure has made the clause hold.
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { RIDGE, RIDGE_RULE } from '../../../src/sim/enemies/ridges';
@@ -105,12 +110,14 @@ function ride(card: string): Seen {
 }
 
 describe('LA4: the giants that carry Sand Ridges raise a ridge after their inherited attack (ENEMIES-bosses.md l.612, LR74; boss-cards/LA4-scorched-wastes.md l.233, l.254)', () => {
-  it.each(GIANTS.map((card) => ({ card })))('the $card: a Sand Ridge is told for its body after its inherited attack ended', ({ card }) => {
-    const seen = ride(card);
-    const says = `${card} on ${seen.id}: ${seen.ends} ends of its inherited attack said to the land's rules, ${seen.ridges} Sand Ridges told for its body`;
-    console.log(`  ${says}`);
-    expect(seen.reached, says).toBe(true);
-    expect(seen.ends, says).toBeGreaterThan(NONE);
-    expect(seen.ridges, says).toBeGreaterThan(NONE);
-  });
+  for (const card of GIANTS) {
+    it.fails(`EXPECTED FAIL D3 (game-plan/ENEMIES-bosses.md l.612, LR74; game-plan/boss-cards/LA4-scorched-wastes.md l.233, l.254; the cure is of the Land 4 team, src/sim/enemies/ridges.ts by the loan of the lords builder): the ${card}: a Sand Ridge is told for its body after its inherited attack ended`, () => {
+      const seen = ride(card);
+      const says = `${card} on ${seen.id}: ${seen.ends} ends of its inherited attack said to the land's rules, ${seen.ridges} Sand Ridges told for its body`;
+      console.log(`  ${says}`);
+      expect(seen.reached, says).toBe(true);
+      expect(seen.ends, says).toBeGreaterThan(NONE);
+      expect(seen.ridges, says).toBeGreaterThan(NONE);
+    });
+  }
 });

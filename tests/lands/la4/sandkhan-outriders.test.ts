@@ -23,6 +23,11 @@
 // no guard falls. A call is read on the first tick the signature's own state holds its Outriders.
 // No number of the game is typed: the bodies are named by the plan's words, the level, the fight and the
 // warning's length are the data's.
+// CARRIED AS AN EXPECTED FAIL (the lead's rule R47 of Dec 9, 2026, 3:41 PM MT: "a land head rides a round only
+// green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan lines; whose cure it is):
+// what it holds"; its row stands in tests/tools/skips.list.ts). The clause asserts what the plan asks and fails
+// FOR ITS OWN REASON; no expect is loosened. THE OWNER OF THE CURE takes the mark and the row out in the sha of
+// the cure: write `it` for `it.fails`; vitest reds the expected fail once the cure has made the clause hold.
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { forkOwn, OUTRIDER_FORK_KEY } from '../../../src/sim/boss/warlord-la4';
@@ -116,7 +121,7 @@ const told = (r: { id: LevelId; calls: Call[] }): string =>
   `${KHAN} on ${r.id}, ${r.calls.length} calls: ${r.calls.map((c, i) => `call ${i + 1} Outriders [${c.riders.join(', ')}], guards [${c.guards.join(', ')}]`).join('; ')}`;
 
 describe('LA4: the Outrider Summons of the Sand-Khan of the Jackals (boss-cards/LA4-scorched-wastes.md l.148, l.157)', () => {
-  it('every Outrider of a fork is a Jackal Raider (l.157)', () => {
+  it.fails('EXPECTED FAIL D4 (game-plan/boss-cards/LA4-scorched-wastes.md l.157; the cure is of the Land 4 team, src/sim/boss/warlord-la4.ts, once the seam of src/sim/boss/warlord.ts (the boss roles builder) names the helpers of a land card): every Outrider of a fork is a Jackal Raider', () => {
     const r = ride();
     const says = told(r);
     console.log(`  ${says}`);
