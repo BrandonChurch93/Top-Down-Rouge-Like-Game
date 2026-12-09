@@ -25,6 +25,10 @@
 //  - game-plan/BALANCE-build.md l.134: "merge new raw XP into the nearest large gem (tie: older, then ID)".
 //  - game-plan/BALANCE-build.md l.126, l.127: a gem for each "elite death", "one elite pouch"
 //    (src/sim/contract/types.ts, EnemyForm: a named elite is an elite).
+//  - game-plan/BALANCE-build.md l.122: food, "One opportunity every `food_every_s` ... `food_field_cap` = 3
+//    reserved+loose"; l.132: "Food due while its limit is full skips that scheduled opportunity"; "An
+//    on-screen ordinary killed by the warning only emits its F2 gem and carried coin, not a reserved
+//    tactical; lifts the reservation".
 //  - game-plan/BALANCE-feel.md l.132: the ring's wall is "a `0.40 L` outer stake/wall band"; the lead's
 //    ruling of Dec 6, 2026, 12:49 AM MT: "a pickup or a chest in the band is moved to the nearest free place
 //    inside".
@@ -391,5 +395,95 @@ describe('the band of a locked ring is as wide as the plan says and no wider (BA
     expect(fromMiddle(f, f.state.field.chests[0]!.pos)).toBeLessThanOrEqual(RING - BODY + hair(RING));
     expect(keg.pos).toEqual(past);
     expect(f.state.field.chests[1]!.pos).toEqual(past);
+  });
+});
+
+describe('food at its limit (BALANCE-build.md l.122, l.132)', () => {
+  const FOOD = ticksOf(settingNumber('food_every_s'));
+  const WAIT = ticksOf(settingNumber('food_carrier_fallback_s'));
+  const CAP = settingNumber('food_field_cap');
+  const foodProps = (f: FieldFixture): number => f.state.field.props.filter((p) => p.kind === PROP.food).length;
+  const looseFood = (f: FieldFixture): number => f.state.field.pickups.filter((p) => p.kind === PICKUP.food).length;
+  /** The regulars marked to carry food, of the field's own part. */
+  const carriers = (f: FieldFixture): number[] => (f.state.field.own as unknown as { foodCarriers: number[] }).foodCarriers;
+  /** Food laid loose, out of his touch and each on a place of its own, until `n` lie loose. */
+  function layFood(f: FieldFixture, n: number): void {
+    for (let i = looseFood(f); i < n; i++) {
+      field.place(f.state, f.ctx, { kind: 'pickup', pos: { x: f.state.rider.pos.x + REACH * (i + TWO), y: f.state.rider.pos.y + REACH }, pickup: PICKUP.food, amount: settingNumber('food_heal') });
+    }
+    expect(looseFood(f)).toBe(n);
+  }
+  /** A regular that comes, far from the knight and on the screen's far side of nothing: an eligible carrier. */
+  const comes = (f: FieldFixture): Enemy => body(f, f.state.rider.pos.x - REACH * CAP, f.state.rider.pos.y - REACH * CAP);
+
+  it('(14) food due while the limit is full of loose food skips that opportunity: no food prop then, and none of it later when the food is gone', () => {
+    const f = fieldFixture();
+    layFood(f, CAP);
+    f.state.clock.wave = FOOD - 1;
+    tick(f);
+    expect(foodProps(f)).toBe(0);
+    // The food is gone; the opportunity that was skipped is not made up: nothing comes of it in the wait of a mark and a tick more.
+    f.state.field.pickups = [];
+    comes(f);
+    tick(f, WAIT + 1);
+    expect(foodProps(f)).toBe(0);
+    expect(carriers(f)).toEqual([]);
+    expect(looseFood(f)).toBe(0);
+  });
+
+  it('(15) a food prop that stands is counted to the limit with the loose food: the next opportunity, a mark, is skipped', () => {
+    const f = fieldFixture();
+    f.state.clock.wave = FOOD - 1;
+    tick(f);
+    expect(foodProps(f)).toBe(1);
+    layFood(f, CAP - 1);
+    f.state.clock.wave = FOOD + FOOD - 1;
+    tick(f);
+    // No mark waits: one who comes is not marked, and no prop falls back from it.
+    comes(f);
+    tick(f, WAIT + 1);
+    expect(carriers(f)).toEqual([]);
+    expect(foodProps(f)).toBe(1);
+    expect(looseFood(f)).toBe(CAP - 1);
+  });
+
+  it('(16) a marked carrier is counted to the limit with the food prop and the loose food: the next opportunity, a prop, is skipped', () => {
+    const f = fieldFixture();
+    f.state.clock.wave = FOOD + FOOD - 1;
+    tick(f);
+    expect(foodProps(f)).toBe(1);
+    const carrier = comes(f);
+    tick(f);
+    expect(carriers(f)).toEqual([carrier.id]);
+    layFood(f, CAP - TWO);
+    f.state.clock.wave = FOOD + FOOD + FOOD - 1;
+    tick(f);
+    expect(foodProps(f)).toBe(1);
+    expect(carriers(f)).toEqual([carrier.id]);
+    // The bed holds: with one place free under the limit the same opportunity is a food prop.
+    const free = fieldFixture();
+    free.state.clock.wave = FOOD + FOOD - 1;
+    tick(free);
+    const other = comes(free);
+    tick(free);
+    expect(carriers(free)).toEqual([other.id]);
+    free.state.clock.wave = FOOD + FOOD + FOOD - 1;
+    tick(free);
+    expect(foodProps(free)).toBe(TWO);
+  });
+
+  it('(17) a food carrier cleared by a warning leaves its gem and no food, and its reservation is lifted', () => {
+    const f = fieldFixture();
+    f.state.clock.wave = FOOD + FOOD - 1;
+    tick(f);
+    const carrier = comes(f);
+    tick(f);
+    expect(carriers(f)).toEqual([carrier.id]);
+    // On the screen, so that the clearing leaves its gem.
+    carrier.pos = { x: f.state.view.x, y: f.state.view.y };
+    field.drop(f.state, f.ctx, carrier, false);
+    expect(looseFood(f)).toBe(0);
+    expect(f.state.field.gems.map((g) => g.xp)).toEqual([settingNumber('xp_fodder')]);
+    expect(carriers(f)).toEqual([]);
   });
 });
