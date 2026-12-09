@@ -34,7 +34,7 @@ import { composedPicture } from '../../../src/ui/item-art';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { needOf, over, panesOf, widestPiece, widths, wordWidth } from '../../../src/ui/own-words';
 import type { State } from '../../../src/sim/contract/index';
-import { carried, plain } from './g2-kit';
+import { G2_READS_FILES_MS, carried, plain } from './g2-kit';
 
 const SCREEN = 'defeat';
 /** The moment of a defeat inside a boss's or a giant's ring (src/ui/flow.ts). */
@@ -120,7 +120,10 @@ function laid(withForm: boolean): Laid[] {
 
 describe('Defeat inside a ring: the rows of Damage by weapon in the form of a defeat outside one', () => {
   let all: Laid[] = [];
-  beforeAll(async () => { await widths(); all = laid(true); });
+  // The hook's own time limit, by its name (the lead's ruling of Dec 9, 2026, 3:57 AM MT: "Every beforeAll of
+  // tests/ui/binders that READS THE CARRIED FILES carries the named limit G2_READS_FILES_MS as its second argument"):
+  // it binds the carried files, as the tests do.
+  beforeAll(async () => { await widths(); all = laid(true); }, G2_READS_FILES_MS);
 
   it('every file of the ring has its form of the same family and Text size, and the form holds a picture and a damage a second', () => {
     const files = ringFiles();
