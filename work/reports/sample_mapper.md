@@ -6,6 +6,15 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## WOKEN AS THE KEEPER OF THE LOOK SAMPLE: the first list of the 74 stands on `agent/look-sample` (Dec 9, 2026, 2:24 PM MT, clock read)
+
+- STATED, the lead's order of 1:51 PM MT Dec 9 (sm1): keep the one list of the look sample (Borderland Keep level 1) in `work/reports/look-sample.md` on a line of my own; name each id its owner; measure on the built page of main what a player of level 1 still meets as a stand-in; no painting by me, no stored ride and no MANIFEST moved.
+- DONE: the branch `agent/look-sample` over main `988badfcc1f3260a6bc346f61221a67cef699955`; the list at `728434632327db96dd85a27dc63ff8815c4bdfd6` (2:17 PM) and `6e5d857ff20ca0b40228a552c5eb72b7eb096102` (2:23 PM); the first mail to the lead at 2:18 PM and a correction at 2:24 PM. The list holds every measure, every owner's word and what I did not run; it is not copied here.
+- MEASURED by me: `npm run build` on main; the page's own list of the scene's stand-ins in the four windows on the four judged tapes of LA1.1; the pictures of the views `none` and `standins` compared pixel by pixel (my probes lie outside the repo).
+- A CLAIM OF MINE SET RIGHT: my pick of 2:15 PM that a flagged fan in the fights was a stand-in met was wrong; the effects painter named it a painted look wrongly flagged on main (row O2188, cured in round A). Withdrawn in the list and to the lead.
+- ROWS PASSED: to the first mapper at 2:16 PM: the rule for the kind `weapon`, a state by land, and my line on O1882 (OWED by me: the swap to the named view with a test, after the first list).
+- OPEN: G's 15 lines; the kit builder's KIT 120; the scene builder's head with the nine FALLBACKS; the bodies' test; the four stills on the then main when the list is whole. Update 38, reader 6's table 28 and the effects painter's line for `kit/REQUESTS.md` still wait for the lead's order.
+
 ## THE LEAD'S RULING ON THE SECOND READING RECEIVED: (o), (am) and (aw) struck in update 38; update 38 waits for the movers' round (Dec 7, 2026, 1:48 AM MT, clock read)
 
 - STATED, the lead's mail of 1:48 AM MT Dec 7: "(o), (am) and (aw): STRUCK in update 38, all three, written as you pick: the block names no ruling changed. The other findings set right there as you list them, nothing of 302 rewritten; the counts stand as you corrected them (15 differ, 54 do not; 27 things flagged by the program). b443cc81 rides the movers round as it is. UPDATE 38 is laid after the movers round lands: I mail the mains full sha."
