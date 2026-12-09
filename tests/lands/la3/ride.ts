@@ -59,8 +59,10 @@ export interface SeenBody {
   form: string;
   owner: string;
   tougher: boolean;
-  /** The data id of the body that bore it, or null. */
+  /** The data id of the body that bore it, or null (null too for one whose bearer was gone when it was first seen). */
   parentBody: DataId | null;
+  /** The id of the body that bore it, as the state names it; null for a body nothing bore. */
+  parent: number | null;
   /** The world's tick and the wave clock's tick it was first seen on. */
   tick: number;
   wave: number;
@@ -103,6 +105,12 @@ export interface SeenHazard {
   wave: number;
   liveAt: number;
   endAt: number;
+  /**
+   * The tick its tell began, as its maker wrote it (the contract's Hazard.tellAt: a hazard may be laid
+   * before its tell begins, as a pool "after parent damage ends"); the tick it was first seen where the
+   * maker wrote none.
+   */
+  tellAt: number;
   shape: unknown;
   /** The words of the hazard's own bag that are plain text, as its owner wrote them (a rule's name, a part's). */
   words: Record<string, string>;
@@ -166,6 +174,11 @@ export class Watcher implements BedRider {
   private readonly hazardById = new Map<number, SeenHazard>();
   private readonly handNos = new Set<number>();
   private lastCall = '';
+  /**
+   * The state the watcher was last asked on: the rules' own, which the loop steps in place, so that after
+   * the ride it is the state at the ride's end. Read, never written.
+   */
+  last: State | null = null;
   readonly seen: Seen = { bodies: [], hazards: [], hands: [], calls: [], mostOfRule: {}, mostHelpers: {}, asked: NONE };
 
   inputs(state: State): InputBody[] {
@@ -175,6 +188,7 @@ export class Watcher implements BedRider {
 
   private read(state: State): void {
     const seen = this.seen;
+    this.last = state;
     seen.asked += ONE;
     const tick = state.clock.tick;
     const wave = state.clock.wave;
@@ -214,7 +228,7 @@ export class Watcher implements BedRider {
       const ring = fight === null || fight.ring === null || !fight.ring.locked ? null : fight.ring;
       seen.bodies.push({
         id: e.id, body: e.body, role: e.role, hpClass: e.hpClass, form: e.form, owner: e.owner, tougher: e.tougher === true,
-        parentBody: parent?.body ?? null, tick, wave, maxHp: e.maxHp, radius: e.radius, x: e.pos.x, y: e.pos.y,
+        parentBody: parent?.body ?? null, parent: e.parent ?? null, tick, wave, maxHp: e.maxHp, radius: e.radius, x: e.pos.x, y: e.pos.y,
         fight: fightNo, stage: fight?.stage ?? null, markOff, markToldBefore,
         wallOff: ring === null ? null : Math.sqrt((ring.x - e.pos.x) ** 2 + (ring.y - e.pos.y) ** 2) - ring.r,
         riderOff: Math.sqrt((state.rider.pos.x - e.pos.x) ** 2 + (state.rider.pos.y - e.pos.y) ** 2),
@@ -236,7 +250,7 @@ export class Watcher implements BedRider {
         was = {
           id: h.id, attack: h.attack, owner: h.owner, class: h.class, effect: h.effect ?? null, once: h.once, phase: h.phase,
           makerBody: maker?.body ?? null, makerForm: maker?.form ?? null, makerRole: maker?.role ?? null, makerTougher: maker?.tougher === true,
-          tick, wave, liveAt: h.liveAt, endAt: h.endAt, shape: JSON.parse(JSON.stringify(h.shape)) as unknown, words,
+          tick, wave, liveAt: h.liveAt, endAt: h.endAt, tellAt: h.tellAt ?? tick, shape: JSON.parse(JSON.stringify(h.shape)) as unknown, words,
           fight: fightNo, lastTick: tick, lastPhase: h.phase, liveSeen: NO_TICK,
           clearedSeen: NO_TICK, clearedStage: null, clearedBy: NONE,
         };
@@ -271,6 +285,8 @@ export interface LandRide {
   run: BedRun;
   seen: Seen;
   cap: number;
+  /** The rules' state as the ride left it (the watcher's last); null for a ride that was never asked. */
+  ended: State | null;
 }
 
 /**
@@ -287,7 +303,7 @@ export function landRide(place: number): LandRide {
   const cap = CAP_LENGTHS * ticksOf(level.lengthS);
   const watcher = new Watcher();
   const run = bedRun(`the fighter on ${level.id}, seed ${SEED}, a view of 1, watched`, SEED, watcher, { start: startOf(level), capSteps: cap });
-  return { level, run, seen: watcher.seen, cap };
+  return { level, run, seen: watcher.seen, cap, ended: watcher.last };
 }
 
 /** The wave clock's ticks as seconds of the level: a unit, read from the data's step. */
