@@ -40,6 +40,7 @@ import { join } from 'node:path';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { config } from '../../tools/lib.mjs';
 import { STALL_WATCH, stallsHeld, stallsOf } from './stall-watch.mjs';
+import { trueWindow } from './true-window.mjs';
 
 // The check's own patience, in ms (no number of the game): each wait's far limit.
 const PATIENCE_MS = 240000;
@@ -96,7 +97,7 @@ try {
     const win = config().windows[name];
     if (typeof win !== 'object') throw new Error(`No window named ${name} in config/showcase.json.`);
     const tag = `${end} ${name}`;
-    const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+    const context = await browser.newContext(trueWindow(name).context);
     await context.addInitScript(STALL_WATCH);
     await context.addInitScript(WATCH_SCRIPT);
     const page = await context.newPage();
@@ -139,6 +140,9 @@ try {
     await page.goto(`${site.url}?mode=live&window=${name}`);
     await run(async (ride) => { await window.showcase.ready; window.game.pressControl(ride); }, RIDE);
     const riding = await until(() => window.game.state() !== null && window.game.state().clock.tick > 0 && !window.game.world().entering && window.game.state().run.pause === null);
+    // The window is the judged one AS ITS DEVICE OPENS IT (tests/app/true-window.mjs): the family the page lays is the window's own.
+    const laidFamily = await run(() => window.game.layout().family);
+    say(laidFamily === trueWindow(name).family, `${tag}: the page lays the family of the window, ${trueWindow(name).family} (it lays ${JSON.stringify(laidFamily)})`);
     // The run's end: the rider's death, or the end of the settling (src/sim/field `settle`).
     await run((how) => {
       const s = window.game.state();
@@ -215,7 +219,7 @@ try {
     await context.close();
 
     // THE SECOND VISIT: THE PRESS WHILE THE SCREEN RISES (O1928).
-    const early = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+    const early = await browser.newContext(trueWindow(name).context);
     await early.addInitScript(STALL_WATCH);
     await early.addInitScript(WATCH_SCRIPT);
     const second = await early.newPage();

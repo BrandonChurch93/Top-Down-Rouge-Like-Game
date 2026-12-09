@@ -17,7 +17,7 @@
 // No number of the game is typed: the figures are the test's own digits, the widest of the face.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { makeCore, WINDOW_NAMES } from '../../app/helpers';
+import { makeCore, WINDOW_NAMES, toDefeat } from '../../app/helpers';
 import { dataTableIds } from '../../../src/data/index';
 import { mutationId } from '../../../src/sim/weapons/frame';
 import rules from '../../../src/data/ui/rules.json';
@@ -30,13 +30,12 @@ import type { State } from '../../../src/sim/contract/index';
 import { layoutsOf } from '../fit/walk';
 import { FAMILIES, composedOf } from './g2-kit';
 
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 /** A ride ended by End the run: a state with its end, for the binder. */
 function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui']> } {
   const core = makeCore(WINDOW_NAMES[0]!);
   core.act('menu.title.ride');
   core.step();
-  for (const id of END) { core.act(id); core.step(); }
+  toDefeat(core);
   const state = core.state()!;
   expect(state.run.end).not.toBeNull();
   return { state: structuredClone(state), ui: core.ui() };

@@ -94,6 +94,9 @@ interface Laid extends Lent { of: Carried; stand: Stand; what: string; elements:
 const LAID: Laid[] = [];
 
 describe('the found weapon once it is revealed: the seal\'s icon and the named row (LR418)', () => {
+  // The hook's own time limit, by its name (the lead's ruling of Dec 9, 2026, 3:57 AM MT: "Every beforeAll of
+  // tests/ui/binders that READS THE CARRIED FILES carries the named limit G2_READS_FILES_MS as its second argument"):
+  // it binds the carried files, as the tests do.
   beforeAll(async () => {
     await widths();
     for (const lent of LENT) {
@@ -105,7 +108,7 @@ describe('the found weapon once it is revealed: the seal\'s icon and the named r
         }
       }
     }
-  });
+  }, G2_READS_FILES_MS);
 
   it('reads the plan\'s words of the named row with their blank, the made figures of the revealed badge, and every level of the schedule open and won on a file of each window at each Text size; each weapon has a picture of the site', () => {
     expect(hasWords(NAMED)).toBe(true);
