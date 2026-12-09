@@ -220,9 +220,10 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     installEffects({ paint: (_pack, kind, look, _form, painter) => { out.set(`${kind}|${look}`, painter); }, frameInfo: none, ANY: '*' });
     return out;
   };
-  it('the plan\'s list (game-plan/BALANCE-weapons.md l.1206: "must hold their brightness down inside a mark: Greatsword (Crimson Oath circle), Knight\'s Lance (Sunderlance line and burst), Fireball, ... Frost Horn, Iron Bulwark, Thunder Bell, ... Censer"): the seven looks of it this folder paints, the Lance\'s two pictures under its one look', () => {
+  it('the plan\'s list (game-plan/BALANCE-weapons.md l.1208: "must hold their brightness down inside a mark: Greatsword (Crimson Oath circle), Knight\'s Lance (Sunderlance line and burst), Fireball, ... Frost Horn, Iron Bulwark, Thunder Bell, ... Censer"): the seven looks of it this folder paints, the Lance\'s two pictures under its one look', () => {
     // and the Rune Stones, which the plan's line does not name: a working pick of the lead (Dec 7, 2026, 1:13 AM MT, on the sheet of row O1895)
-    expect([...DIM_IN_MARK]).toEqual(['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones']);
+    // and the Storm Falcons, the same line's "Storm Falcons (Storm Eagles' bolts)", since Dec 9, 2026 (falcons.ts)
+    expect([...DIM_IN_MARK]).toEqual(['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones', 'storm_falcons']);
     for (const l of weaponLines(none)) expect(l.painter.dimInMark, l.look).toBe(DIM_IN_MARK.includes(l.look) ? true : undefined);
     // the weapons of the opening that the plan's line does not name are drawn as they are
     for (const look of ['spiked_flail', 'longbow', 'blight_curse']) expect('dimInMark' in weaponLines(none).find((l) => l.look === look)!.painter, look).toBe(false);
@@ -242,8 +243,8 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     }
     expect(shapes).toBe(weaponLines(none).length + mutationLines(none).length - WAITS_ON_A_LOOK.length);
   });
-  it('a look whose sheets wait on the lead\'s look is built and tested and NOT in the game\'s register (the lead, Dec 6, 2026, 2:27 and 3:29 AM MT: the Pyre Nova); every other line is', () => {
-    expect([...WAITS_ON_A_LOOK]).toEqual(['pyre_nova']);
+  it('a look whose sheets wait on the lead\'s look is built and tested and NOT in the game\'s register (the lead, Dec 6, 2026, 2:27 and 3:29 AM MT: the Pyre Nova; Dec 9, 2026, 3:57 AM MT: the Storm Falcons); every other line is', () => {
+    expect([...WAITS_ON_A_LOOK]).toEqual(['pyre_nova', 'storm_falcons']);
     const got = named();
     for (const l of [...weaponLines(none), ...mutationLines(none)]) expect(got.has(`shape|${l.look}`), l.look).toBe(!WAITS_ON_A_LOOK.includes(l.look));
     expect(got.has('shape|rune_stones')).toBe(true);
