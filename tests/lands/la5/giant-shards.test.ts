@@ -9,22 +9,18 @@
 // Shatter Shards)", "calls up to 6 Frost Draugr helpers (... no Shatter Shards on called helpers ...)",
 // "Giant Ram (... no Shatter Shards)".
 //
-// The ride (the Land 5 team's probe of Dec 9, 2026, on main 988badfc: STATED until this file holds it): the
-// Giant Snow Stalker of LA5.2 ended its Giant Cut-in five times and no ray of the rule was laid in its ring.
-// The rule's file (src/sim/enemies/shards.ts) answers for a regular and an elite of the enemies alone; the
-// four calls by which a boss's body asks its land's rule (the contract's EnemiesModule.landRuleAim,
-// landRuleStart, landRuleCarry, landRuleEnded; src/sim/enemies/ruleland.ts) are not answered by it.
+// The ride as it stood before the cure (the Land 5 team's probe of Dec 9, 2026, on main 988badfc; this file
+// held it red at b9dffb18): the Giant Snow Stalker ended its Giant Cut-in and no ray of the rule was laid in
+// its ring, because the rule's file (src/sim/enemies/shards.ts) answered for a regular and an elite of the
+// enemies alone.
 // THE CURE IS THE LAND 5 TEAM'S OWN (src/sim/enemies/shards.ts, by the lead's ld5b of Dec 9, 2:01 PM MT).
 //
 // The two giants that carry none are held beside it, so that the cure does not reach them.
 //
-// CARRIED AS AN EXPECTED FAIL (the lead's rule R47 by his mail ld5a of Dec 9, 2026, 3:42 PM MT: "a land head
-// rides a round only green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan
-// lines; whose cure it is): what it holds ...; each place has its row in tests/tools/skips.list.ts in the
-// same sha ... The owner of the cure takes mark and row out in the sha of the cure"). It fails for its own
-// reason: it asserts what the plan asks. TO LIFT IT: write `it` for `it.fails`, take EXPECTED FAIL and its
-// brackets out of the name, and take its row out of the kept list; once the cure holds, vitest reds the
-// expected fail until that is done.
+// CURED (Dec 9, 2026, the Land 5 team): the rule's file names the giant that carries it (SHARD_GIANTS) and
+// answers the end the boss says for its inherited Giant Cut-in; the clause below is a plain test again, and
+// its row is out of the kept list (the lead's R47). The rule's own tests of it: tests/sim/enemies/
+// shards.giant.test.ts.
 // No number of the game is typed: the levels are found by their giant's name in the data.
 import { describe, expect, it } from 'vitest';
 import type { LevelId } from '../../../src/sim/contract/index';
@@ -90,7 +86,7 @@ function levelOf(giant: string): LevelId {
 }
 
 describe('Land 5: the giants and Shatter Shards (ENEMIES-bosses.md l.612, LR74; boss-cards/LA5-frostpeak-pass.md l.3)', () => {
-  it.fails('EXPECTED FAIL D1 (game-plan/ENEMIES-bosses.md l.612, boss-cards/LA5-frostpeak-pass.md l.3; the cure is the Land 5 team\'s, lords_builder): the Giant Snow Stalker casts the shards at the end of a Giant Cut-in, in its own ring', { timeout: RIDE_LIMIT_MS }, () => {
+  it('the Giant Snow Stalker casts the shards at the end of a Giant Cut-in, in its own ring', { timeout: RIDE_LIMIT_MS }, () => {
     const f = giantFight(levelOf('Giant Snow Stalker'));
     expect(f.card).toBe('Giant Snow Stalker');
     expect(f.struck['Giant Cut-in'] ?? 0, 'the ride saw a Giant Cut-in come to its strike').toBeGreaterThan(0);

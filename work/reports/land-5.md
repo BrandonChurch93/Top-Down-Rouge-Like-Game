@@ -37,7 +37,7 @@ my probe of one kept-alive ride a level on the real loop saw the body born and i
 ### The three giants (behaviour: src/sim/boss/index.ts, the boss builder's; cards: boss-cards/LA5-frostpeak-pass.md l.170 to l.211)
 
 17. `enemy_la5_giant_frost_draugr` [built]: LA5.1 at 5:00; rode: Giant Hook, G1 Warcry Rally, up to 6 Frost Draugr helpers, no shards (MEASURED green: tests/lands/la5/giant-shards.test.ts). Needs: nothing of behaviour I found.
-18. `enemy_la5_giant_snow_stalker` [built]: LA5.2 at 5:00; rode: Giant Cut-in. DIFFERENCE D1: it casts no Shatter Shards (MEASURED red, same file). Needs: the cure in src/sim/enemies/shards.ts (mine). Whether G2 Pounce Chain played in my ride is UNKNOWN: the events name every lunge Giant Cut-in.
+18. `enemy_la5_giant_snow_stalker` [built]: LA5.2 at 5:00; rode: Giant Cut-in. DIFFERENCE D1, CURED: it cast no Shatter Shards (MEASURED red at b9dffb18); the rule's file now names the giant that carries it (`SHARD_GIANTS`) and casts at the end the boss says for its inherited Giant Cut-in (MEASURED green: tests/lands/la5/giant-shards.test.ts, a plain test again; tests/sim/enemies/shards.giant.test.ts). Needs: a picture later. Whether G2 Pounce Chain played in my ride is UNKNOWN: the events name every lunge Giant Cut-in.
 19. `enemy_la5_giant_glacial_ram` [built]: LA5.4 at 3:30; rode: Giant Ram, no shards (MEASURED green). Whether G3 Wall Breaker played is UNKNOWN by the events' names.
 
 ### The six bosses (behaviour: src/sim/boss/<role>-la5.ts, the land team's, on the roles of the boss roles builder; data: boss-cards.json, kit-cards.json, BALANCE.md l.1206 to l.1224)
@@ -68,14 +68,26 @@ my probe of one kept-alive ride a level on the real loop saw the body born and i
 
 ## The rule of the land and its finds
 
-- Shatter Shards (src/sim/enemies/shards.ts, mine). STATED by the probe: one cast live at most on LA5.1 to LA5.3, two from LA5.4; three rays a cast; none from a helper, none in a boss's ring; `landRuleMet` fires once a level. D1 above is its one difference.
+- Shatter Shards (src/sim/enemies/shards.ts, mine). STATED by the probe: one cast live at most on LA5.1 to LA5.3, two from LA5.4; three rays a cast; none from a helper, none in a boss's ring; `landRuleMet` fires once a level. D1 above was its one difference and is cured: the Giant Snow Stalker casts the regular's own cast (the same three rays, cap, site, place and way out) at the stop of a Giant Cut-in; the Giant Frost Draugr and the Giant Glacial Ram cast none (MEASURED).
 - The find: Rime Glaive on LA5.3 (GAME-PLAN-systems.md l.152, l.188). The reveal schedule lends it there (MEASURED green: tests/lands/la5/find.test.ts). DIFFERENCE D2: the riders of the tables start with no loan (MEASURED red, three riders); cure the riders builder's.
 - The mount: the War Bear on the lord's fall (GAME-PLAN-systems.md l.387): `lordKilled` named `mount_war_bear` in my ride (STATED).
 
 ## Questions of the plan, each with my pick (rows R4 and R5 to the keeper of the list, 3:35 PM MT)
 
 - Q1. By the slot rule (ENEMIES-behaviours.md l.645) and the rows of l.653 to l.668, the waves of LA5.7 to LA5.10 send no Ice Burrower, and those of LA5.5 to LA5.9 no Runecarver and no Crag Wyvern (STATED: my probe of the director's resolved rows and one ride a level). The build does what the rule says. PICK: no failing test until the lead rules.
-- Q2. Field casts of Shatter Shards run to 22 in a minute on LA5.1 and 50 on LA5.10 (STATED, one ride a level) against the land rule table's "3 to 5 starts a minute"; l.535 calls the row a play-review target. PICK: this line for the play review, no test.
+- Q2. Field casts of Shatter Shards run to 22 in a minute on LA5.1 and 50 on LA5.10 (STATED, one ride a level) against the land rule table's "3 to 5 starts a minute"; l.535 calls the row a play-review target. PICK: this line for the play review, no test. THE PLAN NUMBERS THAT GIVE THE RATE (the lead's ld5a, 3:42 PM MT; read from game-plan/ENEMIES-behaviours.md on main 988badfc): l.530, the row itself, "`LandRule.ShatterShardsCap` = 2 | 40 to 60% of completed carrier attack sequences | 3 to 5"; l.523, "Levels 1 to 3 use a cap of one across the land" and "`LandRule.SiteRest` 1.50 s from the end of the live phase before the same footprint may host another instance"; l.573, the tell "0.75 s"; l.575, the flight "over 0.50 s"; l.572, "Parent range/cooldown unchanged" and the three parents (a Cut-in's stop, a javelin's terminal point, a Lit Fuse's centre); l.535, "not measured frequencies or per-source RNG". How they give it: the build rolls nothing, so every completed attack of a carrier casts unless the cap, the site's rest, the land's place or the way out refuses it; a cast holds its place of the cap for its tell and flight, so the cap alone lets through sixty seconds over that length for each place of the cap, far above the row's figure; the rate a ride shows is then the carriers' completed attacks a minute (their own cooldowns and how many the waves send), which the row's two figures (a share of 40 to 60% and 3 to 5 starts) do not bound by any number the build can read. The arithmetic of this line is mine and STATED.
+
+## The differences as they are carried (the lead's rule R47, ld5a)
+
+- D1: cured in this piece; its mark and its row of tests/tools/skips.list.ts are out.
+- D2 (the riders' loan of the find): an expected fail of one place and three riders, tests/lands/la5/find.test.ts, row in the kept list under riders_builder; he takes mark and row out with his cure.
+- D3 (the chevrons of F4 Low Diamonds, the keeper's row O2260): an expected fail, tests/lands/la5/low-diamonds-chevrons.test.ts, row in the kept list under lords_builder; the cure is mine in src/sim/boss/lords/sovereign.ts after the merge of round B (the lead's ld5b).
+
+## Picks that stand by rule 24 (the keeper's rev 219, rows O126, O1773, O2260: "build on it and write it with its reason in your record")
+
+- O126, a lord's call is said once off the body though its marks are hazards now. PICK: left so. Reason, as I gave it with the pick (the keeper's row quotes it: "leave it so in this rev, a small rev on the lead's word with a note to scene and sound first"): where a call is said is heard by the scene and the sound, so it moves only with a word to both first; no line of the plan I hold asks the move. Whether the scene or the sound would break is not tried by me: UNKNOWN.
+- O1773, the word `sweep.against.head` has no writer. PICK: the row is closed for `sweep.head` by what stands on main (src/sim/boss/lords/monarch.ts writes it on A6 Hung Chain); `sweep.against.head` stays a word of the contract with no writer owed. Reason: the card (ENEMIES-lords.md l.533) words one way of the swing, "he swings the lance from the hip ... the opposite elbow catches the shaft at the far edge", and names no side by the rider's place, so no rule of the card turns the head the other way.
+- O2260, the lanes that carry the word chevrons. PICK: F4 Low Diamonds (l.420) is built in Land 5's turn, this piece, as D3; W1 Antler Rush (l.142) is of another land and waits on that land's team (the lead's ld5b: a land's team writes its own lord's file). Reason: the lead's ruling on the row, "each waits on its lands turn".
 
 ## Rides (MEASURED; the tables are in tests/lands/la5/rides/)
 
@@ -89,3 +101,4 @@ my probe of one kept-alive ride a level on the real loop saw the body born and i
 - The rider expected is not ridden (the riders' word: past a land's first level he and none are the same runs).
 - kit/shared/HOUSE-RULES.md and quality-bar.md are not read through.
 - NOT RUN: the whole npm test, the build, tests/capture/players-ride.test.ts (NOT PLAYED).
+- The cure of D1 moves what a ride of LA5.2 lays in the giant's ring: the twenty tables of tests/lands/la5/rides/ were ridden before it and are not ridden anew. No stored ride starts in Land 5 (the six files of replays/ start on LA1.1, LA1.5 and LA7.5, read by me).

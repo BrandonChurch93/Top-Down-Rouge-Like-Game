@@ -61,6 +61,9 @@
 // three differences of tests/lands/la5 (D1 the giant's shards, D2 the riders' loan of the find, one place of
 // three riders, D3 the chevrons of F4). The owner of each cure takes mark and row out in the sha of the cure.
 //
+// LIFTED (Dec 9, 2026, the Land 5 team, with the cure of D1 in src/sim/enemies/shards.ts): the fails of
+// tests/lands/la5/giant-shards is gone: the Giant Snow Stalker casts the shards, and its row is out of this list.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -203,6 +206,5 @@ export const KEPT = [
   { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if ((item.flags & bit) === 0) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if (item.endAt === undefined) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
   { file: 'tests/lands/la5/find.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D2 (game-plan/GAME-PLAN-exact-rules.md l.67, l.75; the cure is riders_builder\\\'s): the rider %s of the tables starts the level of the find with its loan, as a Ride of the app does', owner: 'riders_builder', lifts: 'the keeper\'s row for LAND 5 R2 (D2); number not yet given' },
-  { file: 'tests/lands/la5/giant-shards.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D1 (game-plan/ENEMIES-bosses.md l.612, boss-cards/LA5-frostpeak-pass.md l.3; the cure is the Land 5 team\\\'s, lords_builder): the Giant Snow Stalker casts the shards at the end of a Giant Cut-in, in its own ring', owner: 'lords_builder', lifts: 'the keeper\'s row for LAND 5 R1 (D1); number not yet given' },
   { file: 'tests/lands/la5/low-diamonds-chevrons.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D3 (game-plan/ENEMIES-lords.md l.420; the cure is the Land 5 team\\\'s, lords_builder): each of the two cuts of the tell carries the mark of the kind chevrons', owner: 'lords_builder', lifts: 'O2260' },
 ];
