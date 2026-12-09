@@ -205,6 +205,85 @@ describe('the line of what a Restart kept, a passing notice at the Found banner\
   }, RIDES_LOOP_MS);
 });
 
+// NO NOTICE WHERE NOTHING WAS KEPT (the lead's ruling of Dec 9, 2026, 8:56 AM MT, sa16 (3): "NO notice where
+// nothing was kept. The line exists to answer a gold box that would read 0 a moment later (the plan:
+// SCREENS-run.md l.89 rule PN and l.1100, GAME-PLAN-text.md l.282, row LR367); where the figure is 0 there is
+// nothing to answer and the plate says a thing that reads as a fault").
+describe('where the Restart kept nothing, no notice', () => {
+  /** What a ride that held no gold keeps. */
+  const NOTHING = 0;
+  /** A registry whose field credits the gold of a chest on the first ride of the core alone. */
+  const goldOnce = (): (() => Modules) => {
+    let given = false;
+    return () => {
+      const quiet = quietField();
+      const [, gold] = settingNumbers('chest_gold');
+      return {
+        ...quiet,
+        field: {
+          ...quiet.field,
+          collect: (state, ctx) => {
+            if (!given) { given = true; ctx.modules.field.addGold(state, ctx, gold!, 'coin'); }
+            quiet.field.collect(state, ctx);
+          },
+        },
+      };
+    };
+  };
+  /** The Found banner's carried file bound to the ride as it stands: whether its plate is drawn. */
+  const plateDrawn = (core: Core): boolean => {
+    const file = bound(SCREEN, layoutFile(SCREEN, SCREEN, core.layout().family), core.state(), core.ui(), true);
+    return named(file.elements, BANNER)?.hidden !== true;
+  };
+
+  it('a ride that held no gold restarts under no notice: the ride\'s own screen stands and no plate is drawn', () => {
+    const core = makeCore('wide', undefined, quietField);
+    core.act('menu.title.ride');
+    core.step();
+    expect(core.state()!.gold.collected, 'the ride holds no gold').toBe(NOTHING);
+    expect(restart(core), 'the Restart banked nothing').toBe(NOTHING);
+    expect(core.state()!.clock.wave, 'the level opens at its start').toBe(START);
+    expect(RIDING).toContain(core.screen().id);
+    expect(plateDrawn(core), 'the plate of the notice').toBe(false);
+    // Nor at any tick of the time a notice would have stood.
+    while (core.state()!.clock.tick < stays() + fades()) {
+      expect(RIDING, `tick ${core.state()!.clock.tick}`).toContain(core.screen().id);
+      expect(plateDrawn(core), `tick ${core.state()!.clock.tick}`).toBe(false);
+      core.step();
+    }
+  }, RIDES_LOOP_MS);
+
+  it('where the level lends a weapon the Found banner stands at once, for its own stay and fade from the level\'s start', () => {
+    const core = makeCore('wide', undefined, quietField, before());
+    core.openScreen('title', 'returning_main');
+    for (const id of ['menu.title.main_menu', 'level_select', 'menu.map.enter', 'menu.land.start', RIDE_OUT]) expect(core.act(id), id).toBe('screen');
+    core.step();
+    expect(restart(core), 'the Restart banked nothing').toBe(NOTHING);
+    expect(core.state()!.meta.start.loan, 'the restarted level lends again').toBe(LENT.weapon);
+    expect(core.screen()).toEqual({ id: SCREEN, moment: SCREEN });
+    const found = plate(shown(core));
+    expect(found).toMatchObject({ keys: [FOUND_KEY], lead: true });
+    expect(found.banner.opacity ?? 1, 'whole as it opens').toBe(1);
+    const from = core.state()!.clock.tick;
+    expect(from + stood(core, SCREEN, FOUND_KEY), 'gone at the end of its own stay and fade').toBe(stays() + fades());
+    expect(RIDING).toContain(core.screen().id);
+  }, RIDES_LOOP_MS);
+
+  it('a Restart that kept nothing, after one that kept gold, shows no notice of the first', () => {
+    const core = makeCore('wide', undefined, goldOnce());
+    core.act('menu.title.ride');
+    core.step();
+    const first = restart(core);
+    expect(first).toBeGreaterThan(NOTHING);
+    expect(plate(shown(core)).figures).toEqual([count(first)]);
+    core.step();
+    expect(core.state()!.gold.collected, 'the second ride holds no gold').toBe(NOTHING);
+    expect(restart(core), 'the second Restart banked nothing').toBe(NOTHING);
+    expect(RIDING).toContain(core.screen().id);
+    expect(plateDrawn(core), 'the plate of the notice').toBe(false);
+  }, RIDES_LOOP_MS);
+});
+
 describe('the kept line in the Found banner\'s plate, in every carried file', () => {
   beforeAll(async () => { await widths(); });
 
