@@ -90,6 +90,13 @@ my probe of one kept-alive ride a level on the real loop saw the body born and i
 - O1773, the word `sweep.against.head` has no writer. PICK: the row is closed for `sweep.head` by what stands on main (src/sim/boss/lords/monarch.ts writes it on A6 Hung Chain); `sweep.against.head` stays a word of the contract with no writer owed. Reason: the card (ENEMIES-lords.md l.533) words one way of the swing, "he swings the lance from the hip ... the opposite elbow catches the shaft at the far edge", and names no side by the rider's place, so no rule of the card turns the head the other way.
 - O2260, the lanes that carry the word chevrons. PICK: F4 Low Diamonds (l.420) is built in Land 5's turn, this piece, as D3 (cured, above); W1 Antler Rush (l.142) is of another land and waits on that land's team (the lead's ld5b: a land's team writes its own lord's file). Reason: the lead's ruling on the row, "each waits on its lands turn".
 
+## The giants' added moves (the lead's ld5c of 4:26 PM MT; Land 8's mail of 4:39 PM MT)
+
+- FOUND: in the kept-alive rides the Giant Snow Stalker told no Pounce Chain (card G2, ENEMIES-bosses.md l.637 "the rider is 2 to 6 L away") and the Giant Glacial Ram no Wall Breaker (card G3, l.648 "the rider is 3 L or more away"). Land 8's cause to try: the kept-alive rider stands nearer than the move's range at the slot (its figures, not mine).
+- TRIED, MEASURED 4:56:17 to 4:57:56 PM MT, tests/lands/la5/giants-added-move.test.ts, 5 passed: LA5.2 and LA5.4 ridden from their first step on every real module by the bed's every-tick rider (a kiter), two seeds each, to the first mark of the added move. Each ride came to the fight, the giant told its added move, and on that step the rider stood in the range of the card's When, middle to middle. The distances and ticks are printed by the test, not typed here.
+- SO: the two moves are built and are told at a rider who stands in range; the kept-alive rides show them never asked in range. By the manager's addendum 010, rule 4, as src/sim/boss/index.ts quotes it, a giant too near for its added move tells its inherited move in that place: the kept-alive rides agree with that (READ, not held by a test of mine). No cure is owed. Lines 18 and 19 above are answered by this: G2 and G3 play.
+- NOT MEASURED: the rider's distance at the slot in my own kept-alive rides (I did not read it); a ride of the kept-alive rider that stands in range.
+
 ## Rides (MEASURED; the tables are in tests/lands/la5/rides/)
 
 - node bots/levels.mjs --land 5, main 988badfc, 1:53:55 to 2:23:20 PM MT, EXIT 0: 40 rides, 10 of 10 levels to their own end, 0 threw.
