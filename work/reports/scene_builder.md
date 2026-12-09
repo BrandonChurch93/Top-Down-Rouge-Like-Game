@@ -4,6 +4,51 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## A PART IS LISTED WHERE A MAKER BEARS ONE, IN EVERY LAND (rows O2273, O2272; Rule 24 (6), my own pick) (written Dec 9, 4:15 PM MT by my clock)
+
+The head of the code is 695bd701f0d: the red test 2b4cebcb469 and the cure, over
+a8d40a124d792fc7ad8323f2ba16eda6a2606eea (TAKEN, the lead's sc49 of 3:42 PM), main
+988badfcc1f3260a6bc346f61221a67cef699955 under all. src/data/MANIFEST.json does not move. No ride is stored.
+No stored ride and no stored picture moves.
+
+- O2273 (lands 2 to 8 not traced for parts): traced. src/scenes/level/kinds.ts, PART_BEARERS names all 8 lands.
+  LA1 Warlord (src/sim/boss/warlord.ts l.1549; warlord-la1.ts l.92). LA3 Warlord (warlord.ts l.1630;
+  warlord-la3.ts l.196). LA6 Bombardier (bombardier.ts l.754; bombardier-la6.ts l.247) and Skylord (skylord.ts
+  l.1276 under `landed?.target` l.1275; skylord-la6.ts l.119, the target l.128). LA7 Skylord: none
+  (skylord-la7.ts l.157 answers a life alone, l.169). LA2, LA4, LA5, LA8: no boss and no lord.
+- O2272 (a part made by another hand than addPart): the elites' plant (src/sim/enemies/elites/play.ts l.829 to
+  l.831) makes one for a card with a `prop`; one card has one, the Chime Caller's
+  (src/sim/enemies/elites/cards.ts l.1433; game-plan/ENEMIES-elites.md l.538). kinds.ts, PART_PLANTERS names it;
+  the test asks the cards by code (eliteCards, plain and veteran). The boss makers are still read by text: no
+  export of the rules says which land's role makes a part.
+- The list (kinds.ts, landBodies; scratch out/work/scene/rows/parts-by-land.mjs): bodies with a part, before:
+  LA1 1, LA2 to LA8 7 each (49). After: LA1 1, LA3 1, LA6 2, LA8 1 (the Chime Caller, new), LA2 LA4 LA5 LA7 0.
+- O2257 (the Chime Caller's part): the scene's side alone is done here, the body is listed with it. The
+  painter's side (O1022) is the bodies' builder's.
+
+PICKS.
+- The planter's name is written in the scene (PART_PLANTERS), not asked of the cards at the scene's start, as
+  PART_BEARERS writes the roles. To undo: the name off the list.
+- The test reads the field an `if` asks of the seam's answer (`landed?.target`) and holds the land's seam to
+  write it; without it the test would name the Skylord of LA7, who makes no part. To undo: the gate back to
+  the seam's name alone in partGates and givesSeam of tests/scenes/level/forms-narrow.test.ts.
+
+MEASURED.
+- RED (2b4cebcb469): tests/scenes/level/forms-narrow.test.ts, 1 of 8 fails. tsc on it: exit 0.
+- CURE (695bd701f0d): the 8 pass. tests/scenes/level, tests/world/marks, tests/world/sheets,
+  tests/world/effects, tests/app/guide-arrows-scene.test.ts, tests/tools, tests/sim/cards: 476 files, 6,492
+  passed, 0 failed, 5 expected fail, 4 skipped, exit 0 (one test fewer than a737e41b: two tests of the part
+  became one). `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0. `npm run parts -- --check`: PASS.
+NOT RUN: the whole npm test; a ride; a still (nothing of the drawing moves).
+
+WHAT A PLAYER SEES: nothing new. The list counts the cases the scene can be asked to show
+(src/scenes/level/table.ts l.1699 to l.1701); no drawing, no rule and no look moves.
+
+READ, NOT YET TAKEN: the keeper's ask of 4:06 PM (a list FALLBACKS_BY_LAND in src/scenes/level/standins.ts,
+his 9ba6603663eb46823093167a1de2bc5b587add00, not on main); the contract builder's
+25420c13c1a546c34822640d2a5e7615770cd56f of 4:14 PM (WeaponShape.what, the clause on the item's what, `ticks`),
+the round of the lead's sc47.
+
 ## THE SHOTS ARE A FALLBACK (the effects' painter's yes and the keeper's lend, Dec 9, 3:10 PM MT) (written Dec 9, 3:28 PM MT by my clock)
 
 The head of the code is a737e41b91a2606cb2388734432fa27ec0e10b7d: the red test a807f592892 and the cure, over
