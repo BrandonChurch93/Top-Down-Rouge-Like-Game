@@ -9,6 +9,11 @@
 // painter's cue reaches up from it (his lift and his heads' reach), not by his radius; at the foot his radius
 // stands. THAT REACH IS THE PAINTER'S NUMBER ... you take it from him ... and copy no figure of his": the
 // marks' painter's read `comingTopL` (src/world/marks/paint.ts), asked here as the model asks it.
+// And his ruling of 4:55 AM MT (game-plan/BALANCE-feel.md l.405, the HUD-safe edge-marker boundary): "the
+// second place is held inside the plan's rectangle at every edge AND inside what my rulings of 2:52 and 3:31
+// AM hold; at each edge the inner of the two ... ALONG his way the place lies on the plan's border ... ACROSS
+// his way nothing is loosened ... where the plan's inset is the greater, it holds." The border asked here is
+// the other markers' own read (src/ui/edge-marker.ts, hudSafe): no inset is typed.
 // The state is the scene's demo state with an elite put outside an edge by hand, as far out as the rules
 // bring one on. Every length is his own radius times a share of the test's, and no number of the game is
 // typed.
@@ -20,6 +25,7 @@ import { ELITE_FORMS, RING_COMING, asWorldItem } from '../../../src/scenes/level
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { rowOf } from '../../../src/scenes/level/table';
+import { hudSafe } from '../../../src/ui/edge-marker';
 import { comingTopL, coming as marksComing } from '../../../src/world/marks/paint';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder, windowPx } from './run';
 import type { Part } from './run';
@@ -61,11 +67,16 @@ type Screen = { width: number; height: number } | null;
  * The hold of a corner: how far inside the end `end` of the edge he comes through the second place is held
  * across his way. Beside the top, for one who comes through a side edge: the whole of what the marks'
  * painter's cue reaches up from the place it is laid from (his read, asked with the picture's point), and
- * his radius at the least. At every other corner: his radius.
+ * his radius at the least. At every other corner: his radius. And at every corner the plan's border where it
+ * lies farther in (the inner of the two).
  */
 function holdOf(state: State, e: Enemy, edge: Edge, end: number, screen: Screen): number {
-  const upper = INTO[edge].dx !== 0 && end < 0;
-  return upper ? Math.max(e.radius, comingTopL(e.radius, pointLOf(state, screen))) : e.radius;
+  const b = boxOf(state);
+  const s = hudSafe(state.view);
+  const sideways = INTO[edge].dx !== 0;
+  const plan = sideways ? (end < 0 ? s.top - b.top : b.bottom - s.bottom) : end < 0 ? s.left - b.left : b.right - s.right;
+  const upper = sideways && end < 0;
+  return Math.max(plan, e.radius, upper ? comingTopL(e.radius, pointLOf(state, screen)) : 0);
 }
 
 /**
@@ -132,22 +143,22 @@ function eachCorner(run: (said: string, state: () => State, form: string, edge: 
 }
 
 describe('the gold cue of an elite coming on at a corner of the view', () => {
-  it('RED CONTROL: clear of the corner by its hold or more, the second place across his way is his own, and along it the edge he comes through', () => {
+  it('RED CONTROL: clear of the corner by its hold or more, the second place across his way is his own, and along it the plan\'s border', () => {
     eachCorner((said, fresh, form, edge, end, screen) => {
       for (const share of CLEAR) {
         const state = fresh();
         const e = eliteOf(state, form);
         putAtCorner(state, e, edge, end, holdOf(state, e, edge, end, screen) * share);
         const cue = cueOf(state, screen);
-        const b = boxOf(state);
+        const s = hudSafe(state.view);
         expect([cue.x, cue.y], said).toEqual([e.pos.x, e.pos.y]);
-        const want = edge === 'left' ? [b.left, e.pos.y] : edge === 'right' ? [b.right, e.pos.y] : edge === 'up' ? [e.pos.x, b.top] : [e.pos.x, b.bottom];
+        const want = edge === 'left' ? [s.left, e.pos.y] : edge === 'right' ? [s.right, e.pos.y] : edge === 'up' ? [e.pos.x, s.top] : [e.pos.x, s.bottom];
         expect([cue.x2, cue.y2], `${said}, ${share} holds in`).toEqual(want);
       }
     });
   });
 
-  it('nearer the corner than its hold, his own place and his way stand, the second place stays on the edge he comes through, and across his way it lies inside the side edge', () => {
+  it('nearer the corner than its hold, his own place and his way stand, the second place stays on the plan\'s border along his way, and across his way it lies inside the side edge', () => {
     eachCorner((said, fresh, form, edge, end, screen) => {
       for (const share of NEAR) {
         const state = fresh();
@@ -155,15 +166,15 @@ describe('the gold cue of an elite coming on at a corner of the view', () => {
         const hold = holdOf(state, e, edge, end, screen);
         putAtCorner(state, e, edge, end, hold * share);
         const cue = cueOf(state, screen);
-        const b = boxOf(state);
+        const s = hudSafe(state.view);
         const into = INTO[edge];
         const at = `${said}, ${share} holds in`;
         expect([cue.x, cue.y], at).toEqual([e.pos.x, e.pos.y]);
         expect(Math.cos(cue.angle), at).toBeCloseTo(into.dx, 12);
         expect(Math.sin(cue.angle), at).toBeCloseTo(into.dy, 12);
-        // Along his way: on the edge he comes through, as before.
-        if (into.dx !== 0) expect(cue.x2, at).toBe(edge === 'left' ? b.left : b.right);
-        else expect(cue.y2, at).toBe(edge === 'up' ? b.top : b.bottom);
+        // Along his way: on the plan's border inside the edge he comes through.
+        if (into.dx !== 0) expect(cue.x2, at).toBe(edge === 'left' ? s.left : s.right);
+        else expect(cue.y2, at).toBe(edge === 'up' ? s.top : s.bottom);
         // Across it: moved off his own place, toward the middle of the view, and no farther than the hold.
         const own = into.dx !== 0 ? e.pos.y : e.pos.x;
         const held = into.dx !== 0 ? cue.y2 : cue.x2;
