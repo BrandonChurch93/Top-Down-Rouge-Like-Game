@@ -1,0 +1,11 @@
+KIT 117, written 4:12 AM MT by the clock, Dec 8, 2026, on eea967016 (the cure, the pack and the base table in), before the list is mended.
+python3 assets-src/ui-kit/owed/make.py --check
+
+FAULT: status_marks.bleed: `icon.status.bleed` is a row of the register
+FAULT: status_marks.burn: `icon.status.burn` is a row of the register
+FAULT: status_marks.chill: `icon.status.chill` is a row of the register
+FAULT: status_marks.shock: `icon.status.shock` is a row of the register
+FAULT: status_marks.rot: `icon.status.rot` is a row of the register
+FAULT: assets-src/ui-kit/owed/ICONS-OWED.md is not what the tree gives now
+owed icons: 6 faults
+exit 1

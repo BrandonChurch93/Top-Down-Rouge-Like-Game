@@ -1,0 +1,1127 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Brigand Quarrelmaster, the crank turning in the rest of the Crank Wind at play in the game itself, wide screen at 200 percent, main 17fae168 - 4450x1752.jpg",
+ "bytes": 2527246,
+ "sha256": "432b8005134edfd52acb468cc1491819efbe6f8f0b86635a3a4135793a412254",
+ "madeFrom": "17fae1689f179d3a9914e6574024154ef6e00274",
+ "build": {
+  "commit": "6d5a5a79b3ed85e61742d0dd815ce6003cffcd09",
+  "dirty": true,
+  "capRow": "computer",
+  "flashing": "on",
+  "interface": false,
+  "drawing": "software (SwiftShader)",
+  "builtNow": true,
+  "stepHz": 60
+ },
+ "ride": {
+  "path": "out/work/giants/t58/crank/la1-4-all-seed-20261202-wide.json",
+  "sha256": "09308a6289f8e19d44964389df7d46b9605860842df7cad835ffb72b6ec4fbaa",
+  "steps": 44718,
+  "level": null,
+  "seed": 20261202
+ },
+ "window": "wide",
+ "times": 2,
+ "pack": "this tree's own dry pack of land 1 (pipeline/art/pack.mjs over assets-src/, made in memory), laid into public/assets/la1 for the build alone and taken out after. Two files of it differ from main 17fae168's (pack.json, la1-10.webp); its pack.json is byte for byte the sheets builder's of 4ee5ee4a (sha256 1444d3c15bcb...), which no main holds yet. Every other pack is main's.",
+ "seen": "SEEN by the painter's eye in these cells and in the same cells at 300 and 400 percent (STATED): through the rest the rules give him inside the Crank Wind he walks with the bow low while the handle goes round at the stock's end, in another place every second step, dark-edged, the glint on its joint; the glint pales through the window's last steps and is gone at its end; in the steps shown after the window the handle stands in one place. NO FAULT SEEN.",
+ "rows": [
+  {
+   "name": "crankrest-wide",
+   "row": "THE CRANK WIND RUNS ON INTO THE REST (the rules' word: rest; he walks): every second step of the 24 steps of rest the rules still count",
+   "steps": [
+    13221,
+    13223,
+    13225,
+    13227,
+    13229,
+    13231,
+    13233,
+    13235,
+    13237,
+    13239,
+    13241,
+    13243
+   ],
+   "cell": [
+    180,
+    177
+   ],
+   "feetInTheCell": [
+    90,
+    147
+   ],
+   "mostPxAL": 64.9182,
+   "clip": {
+    "window": "wide",
+    "width": 1920,
+    "height": 1080,
+    "firstStep": 13217,
+    "lastStep": 13252,
+    "firstTick": 12956,
+    "lastTick": 12991,
+    "pictures": 36,
+    "ridePictures": 36,
+    "held": [],
+    "fps": 60,
+    "sha256": "116b0986535a6a92d3249b0e3737d5ecb93951b0a14091dbda297319326466b8",
+    "replaySha256": "09308a6289f8e19d44964389df7d46b9605860842df7cad835ffb72b6ec4fbaa",
+    "flashingTold": "on",
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 42
+   },
+   "everySteps": 1,
+   "cells": [
+    {
+     "step": 13221,
+     "file": "s13221.png",
+     "frame": "frame-00004.png",
+     "frameSha256": "86a5eca076b4563b45fbb05fc61aac14aa943ab886abfea9650fa2d5719b5419",
+     "box": [
+      511,
+      509,
+      711,
+      698
+     ],
+     "feetPx": [
+      610.75,
+      662.29
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12960,
+      "word": "rest",
+      "key": "move-2",
+      "clip": "move",
+      "crank": {
+       "left": 24,
+       "picture": "bow-1",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13223,
+     "file": "s13223.png",
+     "frame": "frame-00006.png",
+     "frameSha256": "3d9b56f510a2ed6144b3f13d1a659bda99a23316ac5316636c0ddcd8164af88d",
+     "box": [
+      513,
+      505,
+      713,
+      694
+     ],
+     "feetPx": [
+      613.34,
+      657.78
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12962,
+      "word": "rest",
+      "key": "move-3",
+      "clip": "move",
+      "crank": {
+       "left": 22,
+       "picture": "bow-2",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13225,
+     "file": "s13225.png",
+     "frame": "frame-00008.png",
+     "frameSha256": "ee6d3740bb69f43d9c67cff940975a8ca60da252b4a9d5dcd28a01d201d3cf46",
+     "box": [
+      516,
+      500,
+      716,
+      689
+     ],
+     "feetPx": [
+      615.88,
+      653.25
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12964,
+      "word": "rest",
+      "key": "move-3",
+      "clip": "move",
+      "crank": {
+       "left": 20,
+       "picture": "bow-3",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13227,
+     "file": "s13227.png",
+     "frame": "frame-00010.png",
+     "frameSha256": "eb6184b086284517398d01010af97c86cafd3256be84426955cc7fa7886ce30a",
+     "box": [
+      518,
+      496,
+      718,
+      685
+     ],
+     "feetPx": [
+      618.37,
+      648.69
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12966,
+      "word": "rest",
+      "key": "move-3",
+      "clip": "move",
+      "crank": {
+       "left": 18,
+       "picture": "bow-4",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13229,
+     "file": "s13229.png",
+     "frame": "frame-00012.png",
+     "frameSha256": "c06952218c2e005603fead5ac4c1669c5c935a71c3174d86508a5047e8168d72",
+     "box": [
+      521,
+      491,
+      721,
+      680
+     ],
+     "feetPx": [
+      620.8,
+      644.1
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12968,
+      "word": "rest",
+      "key": "move-3",
+      "clip": "move",
+      "crank": {
+       "left": 16,
+       "picture": "bow-3",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13231,
+     "file": "s13231.png",
+     "frame": "frame-00014.png",
+     "frameSha256": "240d1daa4b7e93b13d935f13b2b8374efb93063231fa98caae2888e8a3dd7c50",
+     "box": [
+      523,
+      486,
+      723,
+      675
+     ],
+     "feetPx": [
+      623.18,
+      639.49
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12970,
+      "word": "rest",
+      "key": "move-4",
+      "clip": "move",
+      "crank": {
+       "left": 14,
+       "picture": "bow-2",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": true,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13233,
+     "file": "s13233.png",
+     "frame": "frame-00016.png",
+     "frameSha256": "80e1d3d4346b8398cfe517cd466a53a2688df483f48e303fa3d19cb3bb16404d",
+     "box": [
+      526,
+      482,
+      726,
+      671
+     ],
+     "feetPx": [
+      625.51,
+      634.84
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12972,
+      "word": "rest",
+      "key": "move-4",
+      "clip": "move",
+      "crank": {
+       "left": 12,
+       "picture": "bow-1",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13235,
+     "file": "s13235.png",
+     "frame": "frame-00018.png",
+     "frameSha256": "f8093fffd4652185eea9f95ba25082f4f0b7ee9f06473f2fa9c472a9f9ea4fd9",
+     "box": [
+      528,
+      477,
+      728,
+      666
+     ],
+     "feetPx": [
+      627.77,
+      630.17
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12974,
+      "word": "rest",
+      "key": "move-4",
+      "clip": "move",
+      "crank": {
+       "left": 10,
+       "picture": "bow-2",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13237,
+     "file": "s13237.png",
+     "frame": "frame-00020.png",
+     "frameSha256": "e36ff48f1b870606ea619409b203b19f24c24295077378525999931e4966b9ae",
+     "box": [
+      530,
+      472,
+      730,
+      661
+     ],
+     "feetPx": [
+      629.99,
+      625.48
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12976,
+      "word": "rest",
+      "key": "move-4",
+      "clip": "move",
+      "crank": {
+       "left": 8,
+       "picture": "bow-3",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13239,
+     "file": "s13239.png",
+     "frame": "frame-00022.png",
+     "frameSha256": "35f4fa7ed0ce8801e2ee715524a521ad1d0826bb9804fe40725ba5f0bc4a7972",
+     "box": [
+      532,
+      468,
+      732,
+      657
+     ],
+     "feetPx": [
+      632.15,
+      620.75
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12978,
+      "word": "rest",
+      "key": "move-1",
+      "clip": "move",
+      "crank": {
+       "left": 6,
+       "picture": "bow-4",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13241,
+     "file": "s13241.png",
+     "frame": "frame-00024.png",
+     "frameSha256": "565e5b0305effc4b77d67b5c279329fb9995492e78af9ed713da27d2ffa5c1d9",
+     "box": [
+      534,
+      463,
+      734,
+      652
+     ],
+     "feetPx": [
+      634.25,
+      616.01
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12980,
+      "word": "rest",
+      "key": "move-1",
+      "clip": "move",
+      "crank": {
+       "left": 4,
+       "picture": "bow-3",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13243,
+     "file": "s13243.png",
+     "frame": "frame-00026.png",
+     "frameSha256": "0cff8943f4e370c6fb225f64fce2ca1ca6f551a65ca4af432c04bf83be705932",
+     "box": [
+      536,
+      458,
+      736,
+      647
+     ],
+     "feetPx": [
+      636.3,
+      611.23
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12982,
+      "word": "rest",
+      "key": "move-1",
+      "clip": "move",
+      "crank": {
+       "left": 2,
+       "picture": "bow-2",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    }
+   ],
+   "neighbours": [
+    {
+     "steps": [
+      13221,
+      13223
+     ],
+     "pxThatDiffer": 30957,
+     "byMoreThanSeen": 21063
+    },
+    {
+     "steps": [
+      13223,
+      13225
+     ],
+     "pxThatDiffer": 31269,
+     "byMoreThanSeen": 21050
+    },
+    {
+     "steps": [
+      13225,
+      13227
+     ],
+     "pxThatDiffer": 30896,
+     "byMoreThanSeen": 19694
+    },
+    {
+     "steps": [
+      13227,
+      13229
+     ],
+     "pxThatDiffer": 31233,
+     "byMoreThanSeen": 21312
+    },
+    {
+     "steps": [
+      13229,
+      13231
+     ],
+     "pxThatDiffer": 30788,
+     "byMoreThanSeen": 21602
+    },
+    {
+     "steps": [
+      13231,
+      13233
+     ],
+     "pxThatDiffer": 31304,
+     "byMoreThanSeen": 20778
+    },
+    {
+     "steps": [
+      13233,
+      13235
+     ],
+     "pxThatDiffer": 30704,
+     "byMoreThanSeen": 17807
+    },
+    {
+     "steps": [
+      13235,
+      13237
+     ],
+     "pxThatDiffer": 30735,
+     "byMoreThanSeen": 20166
+    },
+    {
+     "steps": [
+      13237,
+      13239
+     ],
+     "pxThatDiffer": 30791,
+     "byMoreThanSeen": 21445
+    },
+    {
+     "steps": [
+      13239,
+      13241
+     ],
+     "pxThatDiffer": 30645,
+     "byMoreThanSeen": 19258
+    },
+    {
+     "steps": [
+      13241,
+      13243
+     ],
+     "pxThatDiffer": 30660,
+     "byMoreThanSeen": 19684
+    }
+   ],
+   "neighboursThatAreOnePicture": 0
+  },
+  {
+   "name": "crankends-wide",
+   "row": "INTO THE REST AND OUT OF THE WINDOW: the recovery's last two steps and the rest's first two; the window's last four steps; four steps after it (no count)",
+   "steps": [
+    13219,
+    13220,
+    13221,
+    13222,
+    13241,
+    13242,
+    13243,
+    13244,
+    13245,
+    13246,
+    13249,
+    13252
+   ],
+   "cell": [
+    180,
+    177
+   ],
+   "feetInTheCell": [
+    90,
+    147
+   ],
+   "mostPxAL": 64.9182,
+   "clip": {
+    "window": "wide",
+    "width": 1920,
+    "height": 1080,
+    "firstStep": 13217,
+    "lastStep": 13252,
+    "firstTick": 12956,
+    "lastTick": 12991,
+    "pictures": 36,
+    "ridePictures": 36,
+    "held": [],
+    "fps": 60,
+    "sha256": "116b0986535a6a92d3249b0e3737d5ecb93951b0a14091dbda297319326466b8",
+    "replaySha256": "09308a6289f8e19d44964389df7d46b9605860842df7cad835ffb72b6ec4fbaa",
+    "flashingTold": "on",
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 42
+   },
+   "everySteps": 1,
+   "cells": [
+    {
+     "step": 13219,
+     "file": "s13219.png",
+     "frame": "frame-00002.png",
+     "frameSha256": "9051fafba0215351ea787917e3f3d2c0e2096f5ca97c5b36003b1aa6c2be6ab2",
+     "box": [
+      509,
+      512,
+      709,
+      701
+     ],
+     "feetPx": [
+      609.44,
+      664.52
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12958,
+      "word": "recovery",
+      "key": "rest-1",
+      "clip": "fan-recovery",
+      "crank": {
+       "left": 26,
+       "picture": "bow-2",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 0
+     }
+    },
+    {
+     "step": 13220,
+     "file": "s13220.png",
+     "frame": "frame-00003.png",
+     "frameSha256": "aece1a84ac484646d3870f37049ab743bef7229652f40e77fca474e4b41d525f",
+     "box": [
+      509,
+      512,
+      709,
+      701
+     ],
+     "feetPx": [
+      609.44,
+      664.52
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12959,
+      "word": "recovery",
+      "key": "rest-1",
+      "clip": "fan-recovery",
+      "crank": {
+       "left": 25,
+       "picture": "bow-2",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 0
+     }
+    },
+    {
+     "step": 13221,
+     "file": "s13221.png",
+     "frame": "frame-00004.png",
+     "frameSha256": "86a5eca076b4563b45fbb05fc61aac14aa943ab886abfea9650fa2d5719b5419",
+     "box": [
+      511,
+      509,
+      711,
+      698
+     ],
+     "feetPx": [
+      610.75,
+      662.29
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12960,
+      "word": "rest",
+      "key": "move-2",
+      "clip": "move",
+      "crank": {
+       "left": 24,
+       "picture": "bow-1",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13222,
+     "file": "s13222.png",
+     "frame": "frame-00005.png",
+     "frameSha256": "7460d35d79cd13e45f3909b004c2449c528269d14d79fe67115436b809730865",
+     "box": [
+      512,
+      507,
+      712,
+      696
+     ],
+     "feetPx": [
+      612.06,
+      660.04
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12961,
+      "word": "rest",
+      "key": "move-2",
+      "clip": "move",
+      "crank": {
+       "left": 23,
+       "picture": "bow-1",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13241,
+     "file": "s13241.png",
+     "frame": "frame-00024.png",
+     "frameSha256": "565e5b0305effc4b77d67b5c279329fb9995492e78af9ed713da27d2ffa5c1d9",
+     "box": [
+      534,
+      463,
+      734,
+      652
+     ],
+     "feetPx": [
+      634.25,
+      616.01
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12980,
+      "word": "rest",
+      "key": "move-1",
+      "clip": "move",
+      "crank": {
+       "left": 4,
+       "picture": "bow-3",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13242,
+     "file": "s13242.png",
+     "frame": "frame-00025.png",
+     "frameSha256": "00e9b70181f43b4f3b4faa03ca51dbcf800948b4dc605dd0b51148ace441880d",
+     "box": [
+      535,
+      461,
+      735,
+      650
+     ],
+     "feetPx": [
+      635.29,
+      613.62
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12981,
+      "word": "rest",
+      "key": "move-1",
+      "clip": "move",
+      "crank": {
+       "left": 3,
+       "picture": "bow-3",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13243,
+     "file": "s13243.png",
+     "frame": "frame-00026.png",
+     "frameSha256": "0cff8943f4e370c6fb225f64fce2ca1ca6f551a65ca4af432c04bf83be705932",
+     "box": [
+      536,
+      458,
+      736,
+      647
+     ],
+     "feetPx": [
+      636.3,
+      611.23
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12982,
+      "word": "rest",
+      "key": "move-1",
+      "clip": "move",
+      "crank": {
+       "left": 2,
+       "picture": "bow-2",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13244,
+     "file": "s13244.png",
+     "frame": "frame-00027.png",
+     "frameSha256": "de3b05bd83ca5aa441435c74c97531f3d1b6bb83abb3be029f1a7a7d5d3df123",
+     "box": [
+      537,
+      456,
+      737,
+      645
+     ],
+     "feetPx": [
+      637.3,
+      608.83
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12983,
+      "word": "rest",
+      "key": "move-1",
+      "clip": "move",
+      "crank": {
+       "left": 1,
+       "picture": "bow-2",
+       "steep": false
+      },
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13245,
+     "file": "s13245.png",
+     "frame": "frame-00028.png",
+     "frameSha256": "b5c476238a40e206abe2fd846e8169148add35ea30a73389f23c99efba42573d",
+     "box": [
+      538,
+      453,
+      738,
+      642
+     ],
+     "feetPx": [
+      638.29,
+      606.43
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12984,
+      "word": "rest",
+      "key": "move-2",
+      "clip": "move",
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13246,
+     "file": "s13246.png",
+     "frame": "frame-00029.png",
+     "frameSha256": "0af538ce6aef8105965582c24c1944f371b1d458279f5b912f6dd2b876c906f9",
+     "box": [
+      539,
+      451,
+      739,
+      640
+     ],
+     "feetPx": [
+      639.27,
+      604.03
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12985,
+      "word": "rest",
+      "key": "move-2",
+      "clip": "move",
+      "hit": false,
+      "flash": false,
+      "status": true,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13249,
+     "file": "s13249.png",
+     "frame": "frame-00032.png",
+     "frameSha256": "879759fcf63a42e76480a11f63b5e3cd0757e78e5c2b273919d2a622752babf9",
+     "box": [
+      542,
+      444,
+      742,
+      633
+     ],
+     "feetPx": [
+      642.1,
+      596.77
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12988,
+      "word": "rest",
+      "key": "move-2",
+      "clip": "move",
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    },
+    {
+     "step": 13252,
+     "file": "s13252.png",
+     "frame": "frame-00035.png",
+     "frameSha256": "8d35d6dfa9deced231573a2a50c9fb0bc6d592c705721e408f06e3657401cc90",
+     "box": [
+      545,
+      436,
+      745,
+      625
+     ],
+     "feetPx": [
+      644.8,
+      589.47
+     ],
+     "pxAL": 64.9182,
+     "hand": null,
+     "rules": {
+      "tick": 12991,
+      "word": "rest",
+      "key": "move-2",
+      "clip": "move",
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 2.4
+     }
+    }
+   ],
+   "neighbours": [
+    {
+     "steps": [
+      13219,
+      13220
+     ],
+     "pxThatDiffer": 7094,
+     "byMoreThanSeen": 2035
+    },
+    {
+     "steps": [
+      13220,
+      13221
+     ],
+     "pxThatDiffer": 31214,
+     "byMoreThanSeen": 21632
+    },
+    {
+     "steps": [
+      13221,
+      13222
+     ],
+     "pxThatDiffer": 30478,
+     "byMoreThanSeen": 16796
+    },
+    {
+     "steps": [
+      13222,
+      13241
+     ],
+     "pxThatDiffer": 31649,
+     "byMoreThanSeen": 25358
+    },
+    {
+     "steps": [
+      13241,
+      13242
+     ],
+     "pxThatDiffer": 30279,
+     "byMoreThanSeen": 13618
+    },
+    {
+     "steps": [
+      13242,
+      13243
+     ],
+     "pxThatDiffer": 30434,
+     "byMoreThanSeen": 18505
+    },
+    {
+     "steps": [
+      13243,
+      13244
+     ],
+     "pxThatDiffer": 30214,
+     "byMoreThanSeen": 15352
+    },
+    {
+     "steps": [
+      13244,
+      13245
+     ],
+     "pxThatDiffer": 30461,
+     "byMoreThanSeen": 19144
+    },
+    {
+     "steps": [
+      13245,
+      13246
+     ],
+     "pxThatDiffer": 30336,
+     "byMoreThanSeen": 16026
+    },
+    {
+     "steps": [
+      13246,
+      13249
+     ],
+     "pxThatDiffer": 30708,
+     "byMoreThanSeen": 20848
+    },
+    {
+     "steps": [
+      13249,
+      13252
+     ],
+     "pxThatDiffer": 30695,
+     "byMoreThanSeen": 21232
+    }
+   ],
+   "neighboursThatAreOnePicture": 0
+  }
+ ]
+}

@@ -217,20 +217,29 @@ function sight(kind: WorldKind, look: string, form: string): void {
 //                     (their deaths are drawn out) AND the run stands under a screen that takes no step (a
 //                     hand, a chest, a prompt, the Pause): the middle fights' groups (`early`) leave the card
 //                     and the last fight's group is decoded from its kept bytes. NO CARD WORK ON A RUNNING FIELD.
-//   THE LAST STAGE    the last fight's sheets are given back to be sent at the first picture where such a
-//                     screen stands, and at the picture of its warning's first step at the latest.
+//   THE LAST STAGE    the last fight's sheets are given back to be sent, all in one picture, at the first
+//                     picture where such a screen STANDS AT REST (a hand whose input has opened, the
+//                     Treasure show past its reveal, a prompt at once: the page's word, the third thing of
+//                     `tend`; the lead's ruling of Dec 8, 2026, 2:35 AM MT, (2)): the long picture then
+//                     falls in no film of the screen. A screen that fell before it rested sent nothing.
+//                     PICK (the same ruling: "the sending waits until the screen stands at rest"): the
+//                     sheets go in the picture AFTER the first one at rest, a prompt's too, so that the
+//                     picture which stands on the glass through the long one is the screen at rest.
 //   THE LAST RESORT   where no such screen stood: one warning's length before the last fight's hour the
 //                     middle groups leave and the decode begins (the one piece of card work on a running
-//                     field); at the picture of the warning's first step the sheets are sent, before the
-//                     scene draws it (game-plan/ENEMIES-lords.md l.26: the lord stands at the gate from
-//                     the warning's first step).
+//                     field); the sheets are given back ONE A PICTURE once they are decoded, inside the
+//                     warning's length (the lead's ruling of Dec 8, 2026, 2:35 AM MT, (3)); what is not
+//                     yet sent at the picture of the warning's first step is sent in that picture, before
+//                     the scene draws it (game-plan/ENEMIES-lords.md l.26: the lord stands at the gate
+//                     from the warning's first step). No work of it is done while the Pause stands (the
+//                     wave clock stands there too): it goes on at the Resume.
 //   THE NET           a look of a staged group that is asked for while its group is not there is asked for
 //                     at once (`sight`) and sent as soon as it stands: NO PICTURE EVER MISSING.
 //   THE WAY BACK      a ride of the level begun anew (Retry, Restart) after the turn: the last fight's sheets
 //                     leave and the middle groups are decoded from their kept bytes, at the door's `enter`
 //                     (awaited before the ride's first step) or, where the page did not enter again, at the
 //                     ride's first `tend`.
-// The stage is read from the state alone (`fightsDone`, `boss`, `clock.wave`, `run.overlay`):
+// The stage is read from the state alone (`fightsDone`, `boss`, `clock.wave`, `run.overlay`, `run.pause`):
 // the door keeps no memory of events, so a ride taken up again lands in its stage. The door sends nothing
 // itself: `tend` gives the sheets back to the one who holds the renderer. A level entered with no ride (the
 // driven drive, a dev page, a test of before) is loaded whole and has no stages.
@@ -252,6 +261,8 @@ interface Staging {
   readonly fresh: Set<Texture>;
   /** What is fresh is due at the next `tend` whatever the field does: an `enter` brought it, or a sight asked for it. */
   atOnce: boolean;
+  /** The picture before this one stood under a screen the page called at rest: that picture was drawn and shown. */
+  rested: boolean;
 }
 const stagings = new Map<string, Staging>();
 const NO_SHEETS: readonly Texture[] = [];
@@ -330,7 +341,7 @@ function toFirst(pack: string, st: Staging): void {
  * ONE PICTURE OF A STAGED LEVEL (the door's `tend`): the stage is read from the state, the work that is due
  * is done where the rules of the stages allow it, and the sheets that are due on the card now are given back.
  */
-function tendStage(pack: string, st: Staging, state: State): readonly Texture[] {
+function tendStage(pack: string, st: Staging, state: State, atRest: boolean): readonly Texture[] {
   const after = afterOf(st.plan, state);
   // a ride begun anew that the page did not enter the door for again
   if (!after && st.last) toFirst(pack, st);
@@ -343,8 +354,11 @@ function tendStage(pack: string, st: Staging, state: State): readonly Texture[] 
   // stages is done under the Pause: a ride that meets no hand, chest or prompt goes by the last resort.
   const stands = state.run.overlay !== null;
   const lordHere = state.boss !== null && state.boss.fight === st.plan.last;
+  // THE LAST RESORT'S HOUR: the lord at the gate, or one warning's length before his hour. Under a Pause that
+  // stands (and no screen under it) no work of it is done: the wave clock stands there, so the warning's length
+  // is whole at the Resume; the lord at the gate waits for no one.
+  const resort = after && (lordHere || ((stands || state.run.pause === null) && state.clock.wave >= ticksOf(st.plan.atS) - ticksOf(st.plan.leadS)));
   if (after) {
-    const resort = lordHere || state.clock.wave >= ticksOf(st.plan.atS) - ticksOf(st.plan.leadS);
     // an early group that came back at a sight of its body (a death that was out of the window when its
     // group left: the net) is to leave again
     for (const group of st.plan.early) if (!st.leaving.has(group) && st.here.loaded.has(group)) { st.leaving.add(group); if (st.watching) watch(st, false); }
@@ -361,11 +375,26 @@ function tendStage(pack: string, st: Staging, state: State): readonly Texture[] 
       if (!st.lateAsked && (st.leaving.size === 0 || lordHere)) { st.lateAsked = true; for (const group of st.plan.late) fetchGroup(pack, st.here, group); }
     }
   }
-  if (st.fresh.size === 0 || !(stands || lordHere || st.atOnce)) return NO_SHEETS;
-  const due = [...st.fresh];
-  st.fresh.clear();
-  st.atOnce = false;
-  return due;
+  // THE PICTURE AFTER THE FIRST AT REST. What stands on the glass through a long picture is the picture before
+  // it. Sent in the first picture the page calls at rest, the sheets held the LAST FRAME OF THE SCREEN'S FILM
+  // there (STATED by the probe's strip: a hand's third card half faded in for 0.8 s). So the first picture at
+  // rest is drawn and shown, and the sheets go in the next one: the screen that stands still is the rested one.
+  const shown = st.rested;
+  st.rested = stands && atRest;
+  if (st.fresh.size === 0) return NO_SHEETS;
+  // ALL IN ONE PICTURE: under a screen that stands at rest and was shown so (no step is taken there and no film
+  // of it runs), for the lord at the gate, and for what an `enter` or a sight brought (the net: no picture missing)
+  if (st.atOnce || lordHere || (stands && atRest && shown)) {
+    const due = [...st.fresh];
+    st.fresh.clear();
+    st.atOnce = false;
+    return due;
+  }
+  // THE LAST RESORT ON A RUNNING FIELD: one sheet a picture, so that no one picture carries them all
+  if (resort && !stands) {
+    for (const sheet of st.fresh) { st.fresh.delete(sheet); return [sheet]; }
+  }
+  return NO_SHEETS;
 }
 
 function stand(pack: string, loaded: LoadedPack): void {
@@ -478,7 +507,7 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
 function stage(pack: string, level: string, plan: Stages, here: Standing, after: boolean): Staging {
   const before = stagings.get(pack);
   if (before) watch(before, false);
-  const st: Staging = { level, plan, here, last: after, leaving: new Set(after ? [] : plan.early), lateAsked: after, watching: false, fresh: new Set(), atOnce: false };
+  const st: Staging = { level, plan, here, last: after, leaving: new Set(after ? [] : plan.early), lateAsked: after, watching: false, fresh: new Set(), atOnce: false, rested: false };
   stagings.set(pack, st);
   return st;
 }
@@ -650,15 +679,22 @@ export interface WorldDoor {
    * renderer, in the played game alone, for EVERY picture of a ride whose land has entered and whose card is
    * there, also while a hand, a chest, a prompt or the Pause stands (those are the pictures the work is done
    * in): AFTER the picture's steps and BEFORE the scene is drawn. Handed: the ride's level and the rules' own
-   * state, to read; the door reads `fightsDone`, `boss`, `clock.wave` and `run.overlay` and
-   * decides the moment itself. GIVEN BACK: the sheets that stand newly and are due on the card NOW, on almost
+   * state, to read; the door reads `fightsDone`, `boss`, `clock.wave`, `run.overlay` and `run.pause` and
+   * decides the moment itself. `atRest` (the lead's ruling of Dec 8, 2026, 2:35 AM MT, (2)): THE PAGE'S WORD
+   * THAT THE SCREEN OF `run.overlay` STANDS AT REST in this picture: a Level Up hand whose input has opened
+   * (its entrance, its choice and its swap are over: the page counts that film, the state does not hold it), the
+   * Treasure show past its reveal, a prompt at once. Under a screen that does not rest the door sends nothing,
+   * so that the long picture of the sending falls in no film; it sends in the picture AFTER the first one at
+   * rest, which is thus drawn and shown before the long one; a page that hands nothing has not said so, and
+   * the sheets then go by the last resort. False and absent are the same; it means nothing where no screen
+   * stands. GIVEN BACK: the sheets that stand newly and are due on the card NOW, on almost
    * every picture none: the caller sends each in that same picture, in this order, and tells `carded` for
    * each one sent, as for `sheets(level)`; it keeps none for a later picture and leaves none out.
    * The door never throws here, writes nothing into the state, reads no clock and no chance, sends nothing
    * itself, and costs a few reads where nothing is due. A level without stages, a level entered with no ride,
    * a level that is not the one entered, and Node: none, ever.
    */
-  tend?(level: string, state: State): readonly Texture[];
+  tend?(level: string, state: State, atRest?: boolean): readonly Texture[];
   /** Release the land of a level: its textures are freed, the stand-ins show again. Safe where nothing was entered. */
   leave(level: string): void;
   /** The loads that failed, one line each (`<pack>: <why>`), oldest first: empty where every pack asked for stands. */
@@ -827,10 +863,10 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     },
     faults: () => failed,
     sheets: (level) => of(level).flatMap((pack) => standing.get(pack)?.loaded.sheets ?? []),
-    tend: (level, state) => {
+    tend: (level, state, atRest) => {
       const pack = packOf(level);
       const st = stagings.get(pack);
-      return !st || st.level !== level || standing.get(pack) !== st.here ? NO_SHEETS : tendStage(pack, st, state);
+      return !st || st.level !== level || standing.get(pack) !== st.here ? NO_SHEETS : tendStage(pack, st, state, atRest === true);
     },
     carded: (sheet) => {
       // a sheet that is on the card is owed to it no more (a sending of every sheet that stands: the land's lay, a card that came back)

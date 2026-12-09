@@ -17,6 +17,7 @@ import { lessonNow } from './binders/teach_captions';
 import type { ChestShowShares } from './chest-show-look';
 import type { LessonNow } from './binders/teach_captions';
 import { fightOf } from './binders/boss_warning';
+import { BUILT } from './binders/remap_keys';
 import { barKindOf, barMomentsOf } from './hud-top';
 import { hasLayout } from './layouts';
 import type { RunUiFacts } from './run-moments';
@@ -193,6 +194,38 @@ function showFile(part: ShowPart, overlay: ChestOverlay): string {
   return own;
 }
 
+/** The screens of a run whose moments a live ride lays from the build's own files, where a shape holds one (`formMoment`). */
+const BUILT_FORMS: readonly string[] = ['banish_confirm'];
+/**
+ * THE FILE A LIVE RIDE LAYS A MOMENT FROM. The flow names the planning's moment (`banish_new`,
+ * `banish_carried`); the caps of the Banish prompt's two buttons are laid in the build's own files of those
+ * moments, not approved (the second screens helper's rev 85adbeb7: `<moment>_not_approved`, the planning's
+ * files beside them untouched; the lead's order of Dec 7, 2026, 9:45 PM MT: "the Banish panels caps binder over
+ * the landed pieces"). This names the build's file where the shape holds one at the Text size, the moment's own
+ * everywhere else, and for every other screen.
+ * PICK (game-plan/SCREENS-run.md l.1051: "Inside the Banish confirmation box, Back (`Escape`, controller `B`,
+ * Android Back ...) activates `Cancel`", which names the keys and no file; no line of the plan says which of
+ * two files of one moment a ride lays): the moment the flow names stays the planning's, so all that reads it
+ * (the ring, the lists' places, the tests of the flow) is untouched, and the page alone lays the built file,
+ * in a live ride (src/app/game.ts `refresh`); a screen opened from outside with its fixed state keeps the
+ * planning's file. Easiest to undo: the screen's name out of the list above.
+ */
+export function formMoment(id: string, moment: string, family: Parameters<typeof hasLayout>[2], textPct: number): string {
+  const built = `${moment}${BUILT}`;
+  return BUILT_FORMS.includes(id) && hasLayout(id, built, family, textPct) ? built : moment;
+}
+
+/**
+ * The lost-controller prompt stands over live play: the run not ended, the prompt up, and no screen of the
+ * rules nor a Pause under it (the moment `ctrl_lost_live` below; over a hand, a chest or a Pause it is
+ * `ctrl_lost_over_overlay`). The one word of it: `runScreen` names its moment by it, and the page tells the
+ * scene by it that its field is halted (src/app/world.ts `tellFieldHalted`; row O1734's sixth screen).
+ */
+export function lostOverLive(state: State, ui: Pick<RunUi, 'controllerLost'>): boolean {
+  const run = state.run;
+  return run.end === null && ui.controllerLost && run.overlay === null && run.pause === null;
+}
+
 /** The screen of a run on hand. Every id and moment is a file of src/ui/layouts/. */
 export function runScreen(state: State, ui: RunUi): ScreenNow {
   const run = state.run;
@@ -211,7 +244,7 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     const ring = state.boss !== null && bossStands(state) && state.boss.ring !== null;
     return at('defeat', ring ? 'defeat_boss_ring' : revealed ? 'defeat_weapon_revealed' : 'defeat_standard');
   }
-  if (ui.controllerLost) return at('controller_lost', run.overlay !== null || run.pause !== null ? 'ctrl_lost_over_overlay' : 'ctrl_lost_live');
+  if (ui.controllerLost) return at('controller_lost', lostOverLive(state, ui) ? 'ctrl_lost_live' : 'ctrl_lost_over_overlay');
   if (run.pause !== null) {
     switch (run.pause.stage) {
       case 'leave': return at('leave_prompt');

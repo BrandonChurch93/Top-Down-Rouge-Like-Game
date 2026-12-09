@@ -703,3 +703,9 @@ Fully transparent background. No ground, no floor, no cast shadow, no dust, no d
 
 COLOUR RULE: no magenta, pink, rose or crimson anywhere but the boar's own snout and tongue; warm glows are amber, orange or gold.
 ```
+
+## His freeze where he is killed in his opening (Dec 8, 2026, 4:49 AM MT): CODE ALONE, NO PICTURE MADE OR CHANGED, NO TAKE
+
+The lead's ruling of Dec 8, 2026, 3:41 AM MT: "The Fox Plunder-Rider, whose own code in fox.ts keeps flinch-1: mended in the same sha, YES." His own pose (`src/world/bodies/big/fox.ts`, `poseAt`) read the opening by the state's word, and a dead item says none: killed in his opening he showed flinch-1, the boar thrown up, through the freeze. MENDED: where the dead item says the scene's bit `open` and no state, the word of the opening is said for it, and the freeze holds his opening's key. No key is named for his fall: it begins on death-1. HELD BY `tests/world/bodies/big/death-in-opening.test.ts` (red first at 3:46 AM MT on b08553d4). NOT SEEN AT PLAY: no ride of mine holds him killed in his opening.
+
+A FAULT THAT REMAINS, NAMED (MEASURED by `src/world/bodies/big/dev/flinch-count.mjs` on rides of land 1): the scene's dead item says the bit `open` wherever its fight was open, and a fight is open in a stand open, in an open recovery and in a wall stun; a body killed open outside its stand is laid in its opening's key through the freeze, and one that names a key falls from it though it stood. RULED by the lead on Dec 8, 2026, 4:45 AM MT: "The scene keeps the bit for the death only where the living items state on its last step alive was the word opening; ordered now of the scene builder". No file of this folder changes for it.

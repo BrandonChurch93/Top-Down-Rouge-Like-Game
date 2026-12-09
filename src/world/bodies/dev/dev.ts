@@ -1433,14 +1433,21 @@ function wordsNow(): { tick: number; waveS: number; inView: { plain: number; tou
  *   `hit`        no flag, and the tick lies in its hit clip from the item's `hitAt` (the recoil after the flag, and
  *                the whole of it under Flashing off, where the scene sets no flag);
  *   `held`       the ice holds it (regular.ts, frozenOf); `heldFlash`: and its item carries the flag of a hit;
- *   `dying`      the item carries `deadAt`; `dyingHeld`: and the bit of the hold (it died inside a Freeze);
+ *   `dying`      the item carries `deadAt` and its own death is not spent; `dyingHeld`: and the bit of the hold (it
+ *                died inside a Freeze);
+ *   `spent`      the item carries `deadAt` and its own death is spent: the tick stands at or past `deadAt` and the
+ *                ticks of the death clip of its own row of the plan's table, under the bit of a hold or not. The scene
+ *                lists it on (src/scenes/level/bodies.ts, deadBodyListedTicks) and its painter lays NOTHING of it
+ *                (src/contracts/world.ts, WorldItem.deadAt; ../regular.ts). Named apart, so that `nothing` in any
+ *                other state is a body that should have been drawn and was not (the lead's YES of Dec 7, 2026,
+ *                10:36 PM MT; the mapper's row O2081). Told by the clock and the plan, not by what the painter laid;
  *   `leaving`    the item carries the flag of a body going off; `other`: none of these.
  * `wrong`: the draws whose `picture` is not the one the body's word asks, or that lay a frame or a made shape of the
  * other picture's part (a tougher body FALLEN to its first picture; a plain one risen to the further). `nothing`: the
  * draws that laid no frame of either part.
  */
-type StateTag = 'flash' | 'hit' | 'held' | 'heldFlash' | 'dying' | 'dyingHeld' | 'leaving' | 'other';
-const STATE_TAGS: readonly StateTag[] = ['flash', 'hit', 'held', 'heldFlash', 'dying', 'dyingHeld', 'leaving', 'other'];
+type StateTag = 'flash' | 'hit' | 'held' | 'heldFlash' | 'dying' | 'dyingHeld' | 'spent' | 'leaving' | 'other';
+const STATE_TAGS: readonly StateTag[] = ['flash', 'hit', 'held', 'heldFlash', 'dying', 'dyingHeld', 'spent', 'leaving', 'other'];
 type FlashWord = 'on' | 'reduced' | 'off';
 const FLASH_WORDS: readonly FlashWord[] = ['reduced', 'off', 'on'];
 type StateNote = { draws: number; bodies: number; wrong: number; nothing: number; pictures: Record<string, number>; parts: Record<string, number>; firstTick: number | null };
@@ -1489,7 +1496,7 @@ function statesOf(): { look: string; form: string; first: string; further: strin
       const dead = it.deadAt !== undefined, flag = (it.flags & FLAG.flash) !== 0, held = frozenOf(it);
       if (held && !statesHeld.has(it.id)) statesHeld.set(it.id, now);
       if (!held) statesHeld.delete(it.id);
-      const tag: StateTag = dead ? ((it.flags & FLAG.stunned) !== 0 ? 'dyingHeld' : 'dying') : held ? (flag ? 'heldFlash' : 'held') : flag ? 'flash'
+      const tag: StateTag = dead ? (now - it.deadAt! >= line.body.clips.death.ticks ? 'spent' : (it.flags & FLAG.stunned) !== 0 ? 'dyingHeld' : 'dying') : held ? (flag ? 'heldFlash' : 'held') : flag ? 'flash'
         : it.hitAt !== undefined && now - it.hitAt < line.body.clips.hit.ticks ? 'hit' : (it.flags & FLAG.leaving) !== 0 ? 'leaving' : 'other';
       const into = dead ? now - it.deadAt! : held ? now - statesHeld.get(it.id)! : it.hitAt !== undefined ? now - it.hitAt : 0;
       statesSeen.push({ id: it.id, look: f.id, word, tag, picture: it.picture, x: it.x, y: it.y, into, of: dead ? line.body.clips.death.ticks : 0 });

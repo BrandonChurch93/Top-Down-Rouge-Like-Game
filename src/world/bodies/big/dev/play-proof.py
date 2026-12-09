@@ -58,6 +58,9 @@ BODIES = [
     ('Giant Redcap Cutthroat', 'body-la7-giant-redcap-cutthroat', 'Redcap', GIANT),
     ('Giant Gloam Hound', 'body-la7-giant-gloam-hound', 'Gloam Hound', GIANT),
     ('Giant Blackthorn Knight', 'body-la7-giant-blackthorn-knight', 'Blackthorn Knight', GIANT),
+    ('Giant Brazen Eye-Wheel', 'body-la8-giant-brazen-eye-wheel', 'Eye-Wheel', GIANT),
+    ('Giant Dawn Lancer', 'body-la8-giant-dawn-lancer', 'Dawn Lancer', GIANT),
+    ('Giant Marble Acolyte', 'body-la8-giant-marble-acolyte', 'Marble Acolyte', GIANT),
 ]
 
 

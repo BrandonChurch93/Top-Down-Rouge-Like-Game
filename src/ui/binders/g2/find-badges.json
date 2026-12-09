@@ -1,0 +1,13 @@
+{
+  "_note": "THE FIND BADGE OF EACH FOUND WEAPON, by the weapon's id of the data (the lead's order of Dec 8, 2026, 4:39 AM MT: \"Build against those names from a small table ... beside the schedule, not sentences in the binder ... no land draws another lands badge\"). Which level lends which weapon is NOT here: it is the rules' reveal schedule (src/sim/cards/pool.ts REVEAL_SCHEDULE, game-plan/GAME-PLAN-exact-rules.md E1). The lane's seal of that level bears this badge and the level panel's found weapon row shows it (src/ui/binders/land_view.ts). The first two are the kit's pictures the carried files of the Land view compose; the six after them are the names the lead ordered of the kit's builder in the same mail, in the lands' order: until the kit holds a picture of a name the painter draws it by its own stand-in of an icon the kit has not cut (src/ui/paint.ts). PICK: keyed by the weapon and not by the land, since the first land lends two; tests/ui/binders/land_view-lane.test.ts holds that every weapon of the schedule has one badge here and no two share one.",
+  "badges": {
+    "pyre_nova": "icon.land_badge.flame",
+    "rune_stones": "icon.land_badge.tower",
+    "iron_snares": "icon.land_badge.snare",
+    "plague_mire": "icon.land_badge.mire",
+    "cinder_hatchets": "icon.land_badge.hatchet",
+    "rime_glaive": "icon.land_badge.glaive",
+    "saints_ray": "icon.land_badge.ray",
+    "storm_falcons": "icon.land_badge.falcon"
+  }
+}

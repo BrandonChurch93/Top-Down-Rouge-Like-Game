@@ -4,6 +4,7 @@
 import { NO_VALUE, count, each, kids, named, setText, share } from '../bind';
 import { nameOf, words } from '../words';
 import type { Binder } from '../bind';
+import { titleInRoom } from '../head-room';
 import type { LayoutElement } from '../layouts';
 import { catalogue, settingNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
@@ -227,7 +228,11 @@ export function show(elements: LayoutElement[], view: AchievementsView, other?: 
   if (tally !== null) tally.vars = { ...tally.vars, granted: count(view.granted.length), total: count(rows.length) };
 }
 
-export const bind: Binder = (elements, ctx) => show(elements, shownView(), ctx.sibling === undefined ? undefined : (moment) => ctx.sibling!(moment)?.elements ?? null);
+export const bind: Binder = (elements, ctx) => {
+  // The title of the short header stands in the middle of its room (src/ui/head-room.ts).
+  titleInRoom(elements);
+  show(elements, shownView(), ctx.sibling === undefined ? undefined : (moment) => ctx.sibling!(moment)?.elements ?? null);
+};
 
 /**
  * A press on the Achievements (src/ui/road.ts). A tab; a task's row (the row is chosen and its panel shows it).

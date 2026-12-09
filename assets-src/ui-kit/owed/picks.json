@@ -26,11 +26,11 @@
       "pick": "not laid",
       "why": "As Critical chance."
     },
-    "status_marks.bleed": { "names": ["icon.status.bleed", "icon.bleed"], "stands": [], "pick": "another painter's", "why": "STATUS" },
-    "status_marks.burn": { "names": ["icon.status.burn", "icon.burn"], "stands": [], "pick": "another painter's", "why": "STATUS" },
-    "status_marks.chill": { "names": ["icon.status.chill", "icon.chill"], "stands": [], "pick": "another painter's", "why": "STATUS" },
-    "status_marks.shock": { "names": ["icon.status.shock", "icon.shock"], "stands": [], "pick": "another painter's", "why": "STATUS" },
-    "status_marks.rot": { "names": ["icon.status.rot", "icon.rot"], "stands": [], "pick": "another painter's", "why": "STATUS" },
+    "status_marks.bleed": { "names": ["icon.status.bleed", "icon.bleed"], "stands": [], "pick": "a row of the kit now", "why": "STATUS" },
+    "status_marks.burn": { "names": ["icon.status.burn", "icon.burn"], "stands": [], "pick": "a row of the kit now", "why": "STATUS" },
+    "status_marks.chill": { "names": ["icon.status.chill", "icon.chill"], "stands": [], "pick": "a row of the kit now", "why": "STATUS" },
+    "status_marks.shock": { "names": ["icon.status.shock", "icon.shock"], "stands": [], "pick": "a row of the kit now", "why": "STATUS" },
+    "status_marks.rot": { "names": ["icon.status.rot", "icon.rot"], "stands": [], "pick": "a row of the kit now", "why": "STATUS" },
     "roast_haunch.roast_haunch": {
       "names": ["icon.roast_haunch", "icon.haunch"],
       "stands": [
@@ -132,7 +132,7 @@
     }
   },
   "whys": {
-    "STATUS": "Ruled by the lead (Dec 6, 2026, 4:37 AM MT, on the mapper's pick): the five status marks go to the marks' painter through the kit's builder. They are no part of a screen: a mark stands over a foe in a ride. src/world/effects/status.ts says of them that they \"wait for Brandon's pick of their reference (assets-src/fx-status/)\".",
+    "STATUS": "Ruled by the lead (Dec 6, 2026, 4:37 AM MT, on the mapper's pick): the five status marks go to the marks' painter through the kit's builder. They are no part of a screen: a mark stands over a foe in a ride. src/world/effects/status.ts says of them that they \"wait for Brandon's pick of their reference (assets-src/fx-status/)\". SINCE KIT 117 (the lead's order of Dec 8, 2026, 3:31 AM MT: \"THE FIVE STATUS MARKS AS PARTS OF THE KIT, for the row under the bar of a boss\"): a row of the kit's register, the marks painter's file byte for byte, WORKING PICTURES, NOT APPROVED. The kit paints none of them still. The list's line says no row until its keeper writes it.",
     "HAUNCH": "Ruled by the lead (the same mail): the Roast Haunch goes to the painter of the 54 item pictures. The Heal card's picture today, public/assets/items/pickup_heal.webp, is cut from the planning's PA4 and is, looked at, the red heart vial; KIT-PARTS.md l.283 says of it \"The PA4 heart vial is withdrawn (G21; MEASURED by the lead: 4.69% of its pixels within dE76 20 of the danger colours)\" and asks \"warm brown meat on a bone, no red\".",
     "TAB": "KIT-PARTS.md l.286: a menu icon is \"Used on a tab only where word and icon both fit (LR244 (2))\"; the carried Settings lay every tab as a word alone."
   }

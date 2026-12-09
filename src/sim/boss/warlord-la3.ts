@@ -41,10 +41,14 @@
 // place is inside the approach circle of line 141 and the open sign shows." Built as his ruling, read by
 // its name (`clapper`, `rung`).
 //
+// The guards' walk to the indicated bank, harmless, their attacks held until the signature ends (l.141,
+// l.145): the beat names the bank (`guardsTo`) and the role keeps it and the hold's clock in its bag. Since
+// OWED O297 the role writes it on each living guard (warlord.ts, its head): the bank as `Enemy.goTo`, the
+// touch that deals nothing as `Enemy.harmlessUntil`, the attacks held as `Enemy.holdAttackUntil`. The walk
+// is the enemies' own on that word (`sentTo`, src/sim/enemies/index.ts, pursue) and the touch is passed
+// over by the rider's hits (`harmlessAt`, src/sim/rider/index.ts). Nothing of it waits here.
+//
 // WAITS:
-// - The guards' walk to the indicated bank, harmless, their attacks held until the signature ends (l.141,
-//   l.145): the beat names the bank (`guardsTo`) and the role keeps it and the hold's clock in its bag;
-//   nothing is written on a guard yet (the role's own WAITS, warlord.ts: CONTRACT 3 and after).
 // - "if the clapper cannot be reached during the window from a clear route" (l.142): the contract measures
 //   no route. Held here by the straight line only (see `beat`); a route round live marks waits for a rule.
 import { hypot } from '../../core/math';
