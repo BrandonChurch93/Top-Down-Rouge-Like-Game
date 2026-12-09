@@ -160,7 +160,7 @@ export function landLevel(place: number): void {
 
     it('the land\'s rule, D4: no slowing patch waits or stands after the field\'s clearing of a fight\'s warning', () => {
       const stood = ride.seen.hazards.filter((h) => h.effect === 'slow' && h.clearedSeen !== NO_TICK);
-      const said = stood.map((h) => `${h.attack} of ${String(h.makerBody)} (${String(h.makerForm)}) laid on tick ${h.tick}, seen ${h.clearedBy} ticks past the clearing in the fight's ${String(h.clearedStage)}, last seen ${h.lastPhase} on tick ${h.lastTick}`);
+      const said = stood.map((h) => `${h.attack} of ${String(h.makerBody)} (${String(h.makerForm)}) laid on tick ${h.tick}, first seen past the clearing on tick ${h.clearedSeen} (${h.clearedBy} past it) in the fight's ${String(h.clearedStage)}, last seen ${h.lastPhase} on tick ${h.lastTick}`);
       console.log(`  ${level.id}: ${stood.length} slowing patches seen past a fight's clearing${stood.length > NONE ? `: ${said.join('; ')}` : ''}`);
       expect(said).toEqual([]);
     }, BED_MS);
