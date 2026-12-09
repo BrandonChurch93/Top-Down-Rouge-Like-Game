@@ -1,5 +1,5 @@
 // LAND 3, A DIFFERENCE: THE ORDER OF THE TWO LESSONS OF LEVEL 4.
-// The plan: game-plan/ENEMIES-behaviours.md l.692 to l.705, "First meetings in the ten levels of each land":
+// The plan: game-plan/ENEMIES-behaviours.md l.701 to l.714, "First meetings in the ten levels of each land", l.703:
 // "In each two-item cell the comma is order, not simultaneity", and the land's row reads on level 4
 // "Flier, War Banner"; l.646: "`Lesson A` means the first new regular role in that level's first-meeting
 // entry (Pack Flanker on level 1, because minute zero teaches Swarmer); `Lesson B` means the second".
@@ -30,7 +30,7 @@ vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 const data = buildData();
 const LAND = 'LA3';
 const SEED = 20261209;
-/** The plan's table, by the words of its section and of its first column (ENEMIES-behaviours.md l.692, l.696). */
+/** The plan's table, by the words of its section and of its first column (ENEMIES-behaviours.md l.701, l.705). */
 const SECTION = 'First meetings in the ten levels of each land';
 const FIRST_COLUMN = 'Land';
 
@@ -71,7 +71,7 @@ function lessonsOf(level: number, roles: readonly string[]): string[] {
   return roles.filter((role) => regular.has(role) && !first.includes(role));
 }
 
-describe(`Land 3: the lessons of a level come in the order of its first-meeting cell (ENEMIES-behaviours.md l.692, "the comma is order")`, () => {
+describe(`Land 3: the lessons of a level come in the order of its first-meeting cell (ENEMIES-behaviours.md l.703, "the comma is order")`, () => {
   const land = cells();
 
   it('the table of the data names the land, and a cell of two lessons at least', () => {
