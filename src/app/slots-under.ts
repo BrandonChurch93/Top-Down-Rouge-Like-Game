@@ -1,25 +1,39 @@
-// The app's memory of how strongly each row of slots is drawn while a big body stands under it (src/ui/hud-top.ts
-// `partsUnderBody`, `UNDER_BODY_SHARE`; the lead's ruling of Dec 5, 2026, 12:51 PM MT): eased a step of the page
-// a step, down to the share and back up, over UNDER_BODY_EASE_STEPS; under Reduce motion with no ease. Nothing
-// of the rules reads this, and it reads the rules' state alone: a replay shows the same rows, as its steps
-// stand the same bodies in the same places.
+// The app's ONE memory of how strongly each part of the HUD is drawn while a body stands under it: the rows of
+// slots under a big body (src/ui/hud-top.ts `partsUnderBody`, `UNDER_BODY_SHARE`; the lead's ruling of Dec 5,
+// 2026, 12:51 PM MT) and the pieces of the top strip under an elite in his tell (src/ui/slots-thin.ts
+// `piecesUnderTell`; his ruling of Dec 6, 2026, 12:57 AM MT), eased a step of the page a step, down to the share
+// and back up, over UNDER_BODY_EASE_STEPS; under Reduce motion with no ease. Nothing of the rules reads this,
+// and it reads the rules' state and the window's own rectangles alone: a replay shows the same strengths in the
+// same window, as its steps stand the same bodies in the same places. Nothing of it is written to the state.
 import type { State } from '../sim/contract/index';
-import { HUD_OVER_PARTS, partsUnderBody, UNDER_BODY_EASE_STEPS, UNDER_BODY_SHARE } from '../ui/hud-top';
+import { topFileOf, UNDER_BODY_EASE_STEPS, UNDER_BODY_SHARE } from '../ui/hud-top';
+import { partsUnder, stripShares, THIN_PARTS } from '../ui/slots-thin';
+import type { WindowLayout } from '../ui/window-rule';
+
+/** The window the HUD is laid in now: where the pieces of its top stand. */
+export interface TopNow {
+  lay: WindowLayout;
+  /** The Text size that stands, in percent. */
+  textPct: number;
+}
 
 export interface SlotsUnder {
-  /** After a step of the rules: each row a step nearer to where it belongs; `calm` (Reduce motion): there at once. */
-  note(state: State, calm: boolean): void;
-  /** A run begins: every row at its whole strength. */
+  /**
+   * After a step of the rules: each part a step nearer to where it belongs; `calm` (Reduce motion): there at
+   * once. With no window told, the rows of slots alone (their rectangles are the state's own).
+   */
+  note(state: State, calm: boolean, top?: TopNow): void;
+  /** A run begins: every part at its whole strength. */
   reset(): void;
-  /** The strength of each row, by its part's name: the whole is 1. The same object until a strength changes. */
+  /** The strength of each part, by its name: the whole is 1. The same object until a strength changes. */
   strengths(): Readonly<Record<string, number>>;
 }
 
 const FULL = 1; // the whole of a share: a unit
-const PARTS = Object.keys(HUD_OVER_PARTS);
+const PARTS = THIN_PARTS;
 
 export function createSlotsUnder(): SlotsUnder {
-  // How many steps of the ease each row has gone down: none at its whole strength, all of them at the share.
+  // How many steps of the ease each part has gone down: none at its whole strength, all of them at the share.
   let down: Record<string, number> = {};
   let said: Readonly<Record<string, number>> = Object.fromEntries(PARTS.map((part) => [part, FULL]));
   const whole = said;
@@ -27,8 +41,9 @@ export function createSlotsUnder(): SlotsUnder {
     said = Object.fromEntries(PARTS.map((part) => [part, FULL - ((down[part] ?? 0) / UNDER_BODY_EASE_STEPS) * (FULL - UNDER_BODY_SHARE)]));
   };
   return {
-    note(state, calm) {
-      const under = partsUnderBody(state);
+    note(state, calm, top) {
+      const hud = top === undefined ? null : topFileOf(top.lay, top.textPct);
+      const under = partsUnder(state, hud === null ? [] : stripShares(hud, top!.lay));
       let moved = false;
       for (const part of PARTS) {
         const at = down[part] ?? 0;

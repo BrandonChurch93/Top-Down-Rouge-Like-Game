@@ -107,6 +107,17 @@ export function barMomentFile(lay: WindowLayout, textPct: number, moment: string
 }
 
 /**
+ * The composed file of a top bar that stands on a screen of live play, for a window at a Text size: the HUD's
+ * own (hud/hud_wave) or a moment of the boss's bar; null for any other screen, and where the page does not
+ * hold the file yet. For the app's memory of what a body stands under (src/app/slots-under.ts): the pieces of
+ * the top strip are laid alike in the HUD's file and in every bar's (tests/ui/bar-under-body.test.ts holds it).
+ */
+export function topFileOf(lay: WindowLayout, textPct: number, id: string = HUD[0], moment: string = HUD[1]): LayoutFile | null {
+  if (id === HUD[0] ? moment !== HUD[1] : id !== SCREEN || !moment.startsWith(BAR_HEAD)) return null;
+  return barAt(layoutPath(id, moment, lay.family, textPct)) ?? null;
+}
+
+/**
  * The composed layout a kind of bar is measured on, for a family at a text size: of the kind's moments the
  * one whose block ends lowest in this window (the first of them where they end alike).
  */
