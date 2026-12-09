@@ -1,3 +1,63 @@
+## TESTS ALONE: THE FIRE TRAIL UNDER THE REAR HOOF POINT (O16), THE GUARD OF THE MIRE'S UNREAD w_mire_anim_s (O1947), THE COMET'S STEP 60 NAMED (the lead's order of 10:02 PM MT, Dec 8, 2026)
+
+Written at 22:28:08 MT, Dec 8, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED.
+
+- THE SHA MEASURED: 8962aeb93051813c9ff5a2fd39310bfdf99d0dab (the tests), over 0d0cd1a30a26265f5bec2ce03b1bfc918a39a27d (taken by the lead for the round after T61), with main 8c47a60e7bf0c8662b0ecb8d8a61f4b473061a6d merged under (never rebased, never forced). The head of the branch is this report's commit over it.
+- FILES of this piece: tests/sim/weapons/fire_trail_hoof.test.ts (new, 6 tests), tests/sim/weapons/mire_anim_guard.test.ts (new, 13 tests), tests/sim/weapons/windup_tells.test.ts (a comment of 6 lines, no assertion moved) and this report. NO FILE UNDER src MOVED. No stored ride moved or recorded. No PICK taken.
+- NO TEST WENT RED BY ITSELF ON MAIN: the trail is laid on the rear hoof point as the plan says, so no cure was owed, in my files or the field builder's.
+
+### MEASURED on 8962aeb9, each run alone on my machine (nothing beside it; the tree clean before and after; free disk 2,344 MB after)
+
+| run | command | result | start to end (MT) |
+|---|---|---|---|
+| the three files, as the data stands (0.75) | `npx vitest run` of fire_trail_hoof, mire_anim_guard, windup_tells | 3 files, 45 of 45 passed | 22:05:22 to 22:05:25 |
+| the three files, the ONE line 1.00 laid over src/data/settings.json l.2758 and put back | the same | 3 files, 45 of 45 passed | 22:05:25 to 22:05:28 |
+| types | `npx tsc --noEmit` | exit 0 | 22:05:28 to 22:05:49 |
+| the plan's values | `node tools/plan-values.mjs --check` | exit 0 | 22:05:49 |
+| the build | `npm run build` | exit 0 (dist/ 1008 files) | 22:05:49 to 22:07:13 |
+| my folder, as the data stands (0.75) | `npx vitest run tests/sim/weapons` | 122 files, 3,505 passed, 1 skipped (before: 120 files, 3,486 passed, 1 skipped; the 19 are the two new files') | 22:07:13 to 22:27:08 |
+| the lead's question (3), by name | `npx vitest run tests/sim/weapons/iron_snares.test.ts -t "a boss" --reporter=verbose` | 6 passed (36 skipped by the filter), the four named below among them | 22:27:28 to 22:27:33 |
+
+### WHAT THE TESTS HOLD (every expected number read from the data or computed from settings; beds on the view of 1 by name, BED_VIEW; every loop a count of ticks)
+
+- O16, fire_trail_hoof.test.ts (time limit LOOP_MS, the named 240,000 ms, for the whole file: one test rides the real loop). The plan: BALANCE-build.md l.149 and the contract's Rider.rearHoof ("Absent until the rider writes it: a reader then takes rider.pos").
+  - Stages 1, 2 and 3 (three tests): the test writes the point by hand as the contract words it, rider_rear_hoof_back_L behind the knight; every piece is born with its newer end on that point; the first piece begins there; each later one begins where the one before ended; the beat `fire` is said there.
+  - The point never written (one test): a piece is born at the knight's own place.
+  - Two sizeless bodies (one test): on the tick the trail begins, the body under the hoof point is in the fire and takes the line's Burn, the body under the knight's own middle is not; it is once the hoof point has come to it. The premise (a piece's radius is less than the hoof's length behind) is itself asserted.
+  - The real loop, the rider the real one (one test, bound levelTicks): each of four pieces is born on the point the rider wrote on that step (state.rider.rearHoof), the setting's length behind his place.
+- O1947, mire_anim_guard.test.ts (time limit a named 120,000 ms). The plan: BALANCE-weapons.md l.79, l.141, l.968, l.1375. NO CURE, as ruled; the name of each guard says what it guards.
+  - One premise test: the check holds the five ranks and the evolved row, and w_mire_anim_s is a length above nothing.
+  - THE GUARD, a row each (6): at the most attack speed the game's own `rebuild` makes (every rank of up_attack_speed the forge sells and the Hourglass at the rank cap), the Mire's shortest period is not shorter than w_mire_anim_s, and the plan's scale is 1. Red the day the data can make a shorter period: the cast is then owed the scale.
+  - AS BUILT, a row each (6): the casts are the row's cooldown divided by the rate apart, and a pool opens the whole of w_mire_windup_s after its cast (a tell before, live from then).
+  - As the data stands (STATED by my reading, held by the tests only as relations): the cooldown 3 s at every row, the most rate 1.45, the shortest period 125 ticks against an animation of 0.25 s.
+- THE COMET'S STEP 60: the comment above that line of windup_tells.test.ts names the slip (the kind LR86 names) and the lead's ruling of 9:43 PM (not cured now; the count goes on whole numbers the day a piece opens comet_flail.ts for another cause, and that line changes with it). The keeper's row for it is O2175 (rev 196).
+
+### EACH NEW TEST SEEN RED ONCE, on a throwaway change put back before the commit (`git checkout --`; the tree clean after each)
+
+| throwaway change | red |
+|---|---|
+| src/sim/weapons/mutation.ts l.376: the trail laid at rider.pos, not at the hoof point | 5 of 6: the three stages, the two bodies, the real loop |
+| the same line: the absent point read as rider.prev, not rider.pos | 1 of 6: the point never written |
+| the trail's beat `fire` said at rider.pos | 3 of 6: the three stages |
+| a piece begun at the new point, not where the last one ended | 4 of 6: the three stages, the two bodies |
+| src/data/settings.json w_mire_anim_s laid 2.5 | 6 of 13: the six GUARDs |
+| the same value laid 0 | 1 of 13: the premise test |
+| src/sim/weapons/plague_mire.ts l.43: the pool opened one tick late | 6 of 13: the six AS BUILT |
+| src/sim/weapons/frame.ts: the period without the attack rate | 6 of 13: the six AS BUILT |
+
+### THE LEAD'S QUESTION (3): DOES A TEST OF MY FOLDER HOLD THAT THE EVOLVED SNARES HIT A BOSS THAT SPRINGS THEM IN FULL
+
+YES, held already, no test added. tests/sim/weapons/iron_snares.test.ts, the evolved row (the Maw of the Pit):
+- l.311, for enemy_giant_hurt_radius_L and for enemy_boss_hurt_radius_L: "a boss that stands on a jaw is bitten by every bite of it, each the row's hit" (the hits on the boss are the row's bites, each the row's damage). MEASURED green by name (the last row of the table above) and in the folder run.
+- l.321, for the same two sizes: "a boss the knight stands on is struck by no jaw: the ring lies round it" (the evolved ring's radius is greater than the trigger and the boss's hurt circle together). MEASURED green likewise. That this is the ground of O1060's "deal none" where the knight rides onto the boss is STATED, not ridden.
+
+### NOT RUN, NOT DONE
+
+- NOT RUN on this sha: the whole `npm test` (the folders of the other agents), my folder with the line 1.00 laid, the replays, `npm run bots`, the play proof, the page in a browser. None was asked ("NOT ASKED: any whole run, any ride").
+- UNKNOWN: whether any test outside tests/sim/weapons moves; none can by this piece's files (tests of my folder and a report alone), STATED.
+- NOT DONE: O1060 (held by the lead); O158 (waits on the round of O154 and O156).
+- SEEN, said here once: the keeper's rows O1832 (the effects painter's tell) and O1504 (a comment of J2) still name waits on me that read as met on main. STATED by reading, no test run for it.
+
 ## TESTS ALONE: THE LONGBOW'S LEAVE TICK, THE TELLS OF THE COMET FLAIL AND THE STORMWARD SNARES, AND THE LOOK AT comet_flail.ts l.39 (the lead's order of 8:52 PM MT, Dec 8, 2026, (3) and (4); the keeper's rows O2158 and O2160)
 
 Written at 21:28:08 MT, Dec 8, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED.
