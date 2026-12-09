@@ -704,7 +704,8 @@ export function bodyIds(): string[] {
  *    PICK. To undo: the word back on the Regular's row.
  *  - AN ELITE WHERE A SLOT NAMES IT (landBodies, slottedOf): the elite slots of a land name four of its
  *    Regulars and no other (game-plan/ENEMIES-behaviours.md, "Body per clock slot": the letters A to D).
- *  - A PART WHERE A MAKER BEARS ONE (landBodies, PART_BEARERS).
+ *  - A PART WHERE A MAKER BEARS ONE (landBodies, PART_BEARERS), AND WHERE A CARD OF THE BODY'S OWN PLANTS ONE
+ *    (PART_PLANTERS).
  * HELD FROM BOTH SIDES: tests/scenes/level/forms-held.test.ts plays the stored rides and a ride of each land
  * headless and turns red on a pair of body and form the rules put on the field that these rows lack (the
  * manager's BUILD-33, point 3); tests/scenes/level/forms-narrow.test.ts reads the director's slots and the
@@ -730,12 +731,44 @@ const PART_FORM: EnemyForm = 'part';
  * `standard` that src/sim/boss/warlord-la1.ts gives). The Bombardier's and the Skylord's calls stand behind
  * seams other lands give (`twin`, `landed`), the Warlord's second behind `clapper`; the Breaker, the Marksman,
  * the Runner and the lords call it nowhere. So the Lord of the first land, who has no role, bears none.
+ * LANDS 2 TO 8 TRACED (row O2273; Rule 24, my own pick of Dec 9, 2026), each maker by file and line:
+ *  - LA3, the Warlord: src/sim/boss/warlord.ts l.1630 on the seam `clapper`, src/sim/boss/warlord-la3.ts l.196.
+ *  - LA6, the Bombardier: src/sim/boss/bombardier.ts l.754 on the seam `twin`, src/sim/boss/bombardier-la6.ts l.247.
+ *  - LA6, the Skylord: src/sim/boss/skylord.ts l.1276 on the seam `landed`, where its answer holds a
+ *    `target` (l.1275); src/sim/boss/skylord-la6.ts l.119 answers one (l.128).
+ *  - LA7, the Skylord: NONE. The seam `landed` of src/sim/boss/skylord-la7.ts l.157 answers a life alone
+ *    (l.169) and no target, so the call is not reached.
+ *  - LA2, LA4, LA5, LA8: no file of a role of these lands gives one of the four seams; no lord's file calls
+ *    addPart. No boss and no lord of them bears a part.
+ * Held by tests/scenes/level/forms-narrow.test.ts, which reads the same files and is red on a row too wide or
+ * too narrow in every land.
  * PICK (the ruling names land 1): a land this table does not name keeps the wide reading, every boss and
- * lord with a part, until its makers are traced. To undo: the land's row off the table.
+ * lord with a part, until its makers are traced. All 8 lands are named now. To undo: the land's row off the
+ * table.
  */
 const PART_BEARERS: Readonly<Record<string, readonly string[]>> = {
   'LA1': ['Warlord'],
+  'LA2': [],
+  'LA3': ['Warlord'],
+  'LA4': [],
+  'LA5': [],
+  'LA6': ['Bombardier', 'Skylord'],
+  'LA7': [],
+  'LA8': [],
 };
+
+/**
+ * THE BODIES A CARD OF WHOSE OWN PLANTS A PART, by the shown name the elites' cards know them by (rows O2272,
+ * O2257). The other hand that makes a part is the elites' plant (src/sim/enemies/elites/play.ts l.829 to
+ * l.831: a card with a `prop`; the part carries its holder's body id). One card has one: the Chime Caller's
+ * planted Chime-Staff (src/sim/enemies/elites/cards.ts l.1433; game-plan/ENEMIES-elites.md l.538). So that
+ * body is listed with a part beside its own form, whatever its kind word.
+ * Held by tests/scenes/level/forms-narrow.test.ts, which asks the cards by code (eliteCards, plain and veteran).
+ * PICK (Rule 24; the row of a Named elite is the scene's): the name is written here and not asked of the
+ * cards at the scene's start, as PART_BEARERS writes the roles. To undo: the name off this list; the list of
+ * land 8 then lacks a pair the rules can field.
+ */
+const PART_PLANTERS: readonly string[] = ['Chime Caller'];
 
 /**
  * The shown names of the Regulars an elite slot of the land names, over every level of it (the director's
@@ -783,6 +816,7 @@ export function landBodies(land?: string): readonly LandBody[] {
           if (form === PART_FORM) return bearers === undefined || bearers.includes(role);
           return true;
         });
+        if (PART_PLANTERS.includes(shown) && !forms.includes(PART_FORM)) forms.push(PART_FORM);
         rows.push({ id, land: code, forms });
       }
     }
