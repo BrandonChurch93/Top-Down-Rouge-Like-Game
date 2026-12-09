@@ -4,6 +4,73 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE CUE'S TIME RUNS FROM THE FIRST TICK HIS PLACE IS IN THE FIELD (the lead's YES of Dec 9, 7:56 AM MT, point (4), row O2303; written Dec 9, 8:40 AM MT by my clock)
+
+The head of the code is dd44339d698c4b3ffc7d8b1dbd55dbead51ac579: the red test 86eea3ff5b4b4fd2537fb591cf174d4f1d29a6b7
+and the cure, over 291224cb4211abf97ef005714b252bede329ac89 (the hold as one function), with main
+988badfcc1f3260a6bc346f61221a67cef699955 under all.
+src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (the scene's model alone;
+MEASURED: the tests of the stored rides in the set below pass). No file of the rules touched.
+Three files: src/scenes/level/model.ts, tests/scenes/level/coming-field.test.ts (red), tests/scenes/level/coming.test.ts.
+
+WHAT IT DOES. The time of the cue begins on the first tick the rules have him on screen and his PLACE is
+inside the field (the view less the top strip). Before, it began when some of his box was in the field. The
+way is as before: set anew while none of his box is in the field, kept from the tick some of it is.
+SO, THROUGH EVERY EDGE, the time begins his radius later than the rules' tick, where his place crosses the
+edge. MEASURED on the five rides, 43 cues: it begins 2 to 2,738 ticks after the rules' tick, the middle one 8.
+UNDO: `placeIn` is `inField` (model.ts, tick()).
+
+MEASURED.
+- RED (86eea3ff): coming-field.test.ts asks the time by his place; 1513 stands with the foot of his box under
+  the strip's foot for longer than his grace, his cue at 0. On 0a240f96's model 7 cases, 7 fail, each on the
+  time. `npx tsc --noEmit -p .` on the red commit: exit 0.
+- CURE (dd44339d): the 7 pass. Three tests of coming.test.ts held the old rule (the rules' own tick at the
+  three other edges; the box under the strip) and failed on the cure; they ask the place now. No test of
+  the marks' painter failed or was touched.
+- `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets tests/app/guide-arrows-scene.test.ts`:
+  369 files, 4,431 passed, 3 skipped, 0 failed. `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+
+THE FIVE RIDES AFTER IT (the judged LA1.5 wide and LA1.1 ipad of seed 20261202, LA1.10 ipad of seed
+20261203; the two made anew and removed after the read, LA1.1 upright phone seed 20261210 and LA1.1 computer
+seed 20261214; scratch `out/work/scene/rows/ends.mjs`, no picture). 43 cues; 42 done by the grace, 1 by the
+rules holding him no more (his place in the field).
+CUES WHOSE LAST LISTED STEP HAS HIS PLACE OUTSIDE THE FIELD: 7 of 43 (before this sha: 9). One of the 7 has
+his box wholly outside then (307). EVERY ONE OF THE 7 IS ONE WHO CAME IN AND WENT OUT AGAIN: the time began
+as his place crossed into the field, and his place crossed out again before the grace was spent. Six went
+out through the edge they came by; one (675) came by the left at the upper corner and went out over the
+strip's foot. WHY he crossed back (his own step, or the view going with the rider): NOT READ.
+Each, with the steps of the ride (distances of his place to the field's edge, L, under 0 outside):
+1. LA1.1 ipad 20261202, 307 (Boar Raider), way right: began 11139; out 11142 through the right; last listed
+   11162 at right -0.54, his box wholly out; 21 of 24 steps out.
+2. The same ride, 675 (Ironclad Captain), way left: began 35371 at left 0.03, 0.52 under the strip's foot;
+   out 35386 over the strip's foot; last listed 35394, 0.35 over it; 9 steps out.
+3. LA1.1 upright phone 20261210, 1222 (Gargoyle Hound), way left: began 47864; out 47880 through the left;
+   last listed 47887 at left -0.10; 8 steps out.
+4. LA1.1 computer 20261214, 1513 (Gargoyle Hound), way top: began 26114 with his place 0.04 under the
+   strip's foot (before this sha: 26080, his place 0.40 over it); back over the foot at 26130; last listed
+   26137, 0.42 over it; 8 steps out. SO 1513 STILL ENDS BEHIND THE STRIP: he is one who comes in and goes
+   out again.
+5. LA1.10 ipad 20261203, 1237 (Ironclad Captain), way right: began 15018; out 15021 through the right; last
+   listed 15041 at right -0.14; 21 steps out.
+6. The same ride, 7546 (Houndmaster), way right: began 46816; out 46834; last listed 46839 at right -0.19;
+   6 steps out.
+7. LA1.5 computer 20261202, 356 (Ironclad Captain), way bottom: began 20585; out 20593 through the foot;
+   last listed 20608 at bottom -0.20; 16 steps out.
+An eighth went out and was back by the end: 2296 (computer 20261214), 2 steps out.
+ELITE 445 (upright phone): began 43064, last listed 43087 with his place in the field for all 24 steps.
+
+THE ONE WHO COMES IN AND GOES OUT AGAIN: WHAT HOLDING HIM WOULD COST (MEASURED on the same rides, NOT BUILT).
+Two ways to hold him, each counted on the 8 above from where they stood, watched on after the cue's end:
+- (H1) the time runs on the steps his place is in the field and rests on the others. The 8 cues would stand
+  2, 10, 10, 20, 27, 39, 94 and 801 steps longer (60 steps a second; the 801 is 675, who went behind the
+  strip for that long). Each would end on a step with his place in the field.
+- (H2) the time begins anew when his place leaves the field. The 8 would stand 4, 26, 28, 36, 52, 97, 222
+  and 816 steps longer.
+The other 35 cues do not change by either. In code: H1 is one more number kept for a cue and a few lines of
+tick(); H2 a few lines. Either wants a failing test first. NOT MEASURED: other rides; the marks' painter's 21.
+
+NOT RUN: the whole `npm test`; a still; a device; a graphics card; the two phone windows of the judged rides.
+
 ## THE HOLD OF THE GOLD CUE IS ONE EXPORTED FUNCTION, comingHold (the lead's order of Dec 9, 5:57 AM MT, row O2261; written Dec 9, 8:02 AM MT by my clock)
 
 The head of the code is 0a240f962326f6d5ed7566ec83cfeb1bd514cd38, one commit over b3d446fc3ba0edc48439478457d8ca78400c849a
