@@ -4,6 +4,110 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE CUE OF ONE OVER THE TOP READS OUTSIDE BY THE FIELD (the lead's ruling of Dec 9, 5:46 AM MT, part (B), row O2244; his two cases of 7:00 AM MT; written Dec 9, 7:41 AM MT by my clock)
+
+The head of the code is e163a457bc98dfbe647db1090aa9984bac56fa1f: the red test 47ce5074e25 and the cure, over my
+97ad7040753d0dfef6861f749f8d34f3eaa550d3 (taken 6:30 AM), with main
+988badfcc1f3260a6bc346f61221a67cef699955 under all (main had not moved; no rebase, no force).
+src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (MEASURED: `git diff
+--name-only 97ad7040 HEAD -- src/data/MANIFEST.json replays judged public src/sim` names no file). Two
+files: src/scenes/level/model.ts and the new tests/scenes/level/coming-field.test.ts.
+
+WHAT IS BUILT (model.ts, tick() and comingWay). The field is the view less the top strip. While none of
+an elite's box is in it, his way is set anew at every tick from the four distances to its edges, the top
+being the strip's foot. From the tick some of his box is in it the way is kept, and the time runs from the
+first such tick on which the rules have him on screen. Before, the way was kept from the rules' own tick,
+which they count by the view's own top, and the time began when the foot of his box passed the strip's
+foot, whether or not he was beside the field. No file of the rules is touched.
+
+PICK (the ruling names the rectangle, not what a cue does for one the rules have had on screen who has
+never been in the field): he keeps his cue at time 0, the way set anew, for as long as the rules hold him
+and he is listed. UNDO: comingWay asked only while Enemy.onScreenTick is under 0, the way kept from that
+tick.
+READ, two small things the code does and the ruling does not name: (a) on a tick where some of his box is
+in the field and the rules have him not yet (they ask before he moves), the way he has is kept; (b) one
+first met already in the field has his way set once from the same distances, as before.
+
+### The failing test and the cure (MEASURED)
+
+- RED 47ce5074e25: tests/scenes/level/coming-field.test.ts, 7 cases (cues 1, 4, 2, 3 of the trace, the 35th,
+  elites 445 and 1513), 7 fail, each on the way (a side edge named where the ruling names the top); the
+  three other files of the coming, 19 cases, pass; `npx tsc --noEmit -p .` exit 0.
+- Each case is laid by hand in the demo state as the trace found it, in three windows, at two zooms, for
+  both elite forms, and walked tick by tick; every tick is asked for the way, the time and one cue. Each
+  case says first that it is the trace's: none of his box in the field, the rules not yet having him, the
+  view's own edges naming a side edge and the field's the top. No number of the game is typed.
+- Cure e163a457bc98dfbe647db1090aa9984bac56fa1f: the 7 pass. `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets
+  tests/app/guide-arrows-scene.test.ts`: 368 files, 4,429 passed, 3 skipped, 0 failed (4,422 before, and the 7). `npx tsc --noEmit -p .` exit 0. `npm run build` exit
+  0.
+
+### The rides read after the cure (MEASURED by out/work/scene/rows/comingtrace.mjs, a scratch read of a ride; no picture)
+
+THE FOUR RIDES OF THE TRACE, 35 cues: 35 came into sight with the cue held (before 34), 35 through the edge
+named (before 31).
+- 3391 (computer, seed 20261203), 675 (tablet, born at step 28866) and 677 (tablet, born 26721): each named
+  right before, each names the top now, and each is first seen crossing the strip's foot (steps 29499,
+  30084, 26804).
+- The 35th (675, tablet, born 32482): names the top at the rules' tick (step 32500) and while he goes along
+  behind the strip; out past the left edge the way turns to the left; he is first seen at step 34657 coming
+  on through the left edge (left -0.40, top 11.36), the cue naming left, and the cue is done at 34681.
+  Before, it was done unseen at step 33339. Listed 594 steps (before 394).
+- Cue 1 (660, computer, seed 20261202) at step 37658, right -2.04 and top -1.95, the rules not yet having
+  him: the way is the top (before, right). Cue 4 (677, tablet) at step 29135, right -0.48 and top -0.45:
+  the top (before, right).
+
+THE LEAD'S TWO CASES. I made both rides anew (`node tools/judged.mjs --ride LA1.1 --rider none --window
+<w> --seed <n> --out out/work/scene/...`, kept in a folder git ignores, not stored): the upright phone's
+ends in clear at step 56861, end hash 1c62b73ebe8db8ac; the computer's at step 41832, end hash
+963e48e73a974049. The marks' painter's steps are found in both.
+- ELITE 445 (upright phone, seed 20261210; Ironclad Captain, radius 0.43; strip 5.96): CURED. His cue
+  (born at step 40202) names the top while he is behind the strip. From step 42328 (left -0.88, top 5.11)
+  it names the LEFT; from 42396 (left -0.96, top 4.98) the top again. At step 42357 he stands at left
+  -1.14, 0.39 over the strip's foot: the way is left and the time does not run. At 42378, left -1.72, 0.16
+  over: the same, the cue still listed at time 0. He is first seen at step 43052 over the strip's foot
+  (left 0.98, top 5.55), the cue naming the top, and the cue is done at 43076 with him in the field (left
+  0.19, 0.84 under the strip's foot). Listed 1,715 steps in all.
+- ELITE 1513 (computer, seed 20261214; Gargoyle Hound, radius 0.43; strip 2.59): THE WAY CURED, THE END
+  NOT. His cue names the TOP from its first step (26004, outside at left -1.14, top 0.36) to its last; no
+  step names the left. The rules have him at step 26041 (left -0.34, top 1.16, behind the strip). The time
+  begins at step 26080, when 0.03 L of the foot of his box is under the strip's foot (left 0.13, top 2.19:
+  his place 0.40 over it), and the cue is done at step 26104 with his place 0.21 over the strip's foot and
+  0.16 beyond the left edge: 0.22 L of his box under the foot, his place still behind the strip. That is
+  the ruling's own word (none of his box).
+
+THE COUNT BY THE END, five rides read with it (the two above; LA1.5 computer and LA1.1 tablet, seed
+20261202; LA1.10 tablet, seed 20261203): 43 cues, all 43 seen with the cue held and through the edge named.
+- 3 end with none of his box in the field: 418 (LA1.10, 0.73 beyond the bottom), 675 (0.78 beyond the
+  right) and 1426 (0.52 beyond the bottom). Each had come into the field, so that the time ran, and went
+  out again through the edge he came by.
+- 9 end with his PLACE outside the field, the 3 among them: 1513 above; 675 again (0.03 over the strip's
+  foot, having come on from the left); four more with the place 0.04 to 0.38 beyond the edge named and
+  some of the box inside.
+A CHOICE FOR THE LEAD, NAMED AND NOT BUILT: the time counted from the first tick his PLACE is in the field
+(the way still read by his box). By it the time of 1513 would not have begun at step 26080. What it does
+for the five others whose place stood outside at the end is not measured, and it does not hold one who
+comes in and goes out again.
+
+A CUE WHILE A BAR'S BLOCK SHOWS (the lead's one line of 7:00 AM MT). NO, as READ: the block shows in the
+stages fight, break and dying alone (src/ui/bind.ts l.78 to l.80); every elite is withdrawn on the
+warning's first tick (src/sim/boss/index.ts l.4083; lords/frame.ts l.803), which ends a coming cue with his
+body; the first comes back on the tick the boss is dead or the Runner gone (boss/index.ts l.3544, l.3689;
+director/index.ts l.1773). MEASURED on the five rides and the computer's of LA1.1, seed 20261202 (51 cues; each level has fights
+and each ride ends in clear): 0 steps with a coming cue listed while the stage was one of the three. NOT READ: whether the page fades the
+block out over steps after that tick.
+
+### Not run, not done
+
+- The whole `npm test`; a still of the built page for (B) (the rides are read by numbers, no picture); a
+  device; a graphics card.
+- The rides of the two other phone windows and the marks' painter's 21 other rides are not read.
+- The words of the PICK of the cue's time in tick() (model.ts, "not the whole of his box is above the
+  strip's lower side") still say the foot alone; the code asks the field. I set the words right in the next
+  sha (the hold as one function), where the file is touched anyway.
+- NEXT: the hold of the cue as ONE exported function, a sha of its own over this; then the tray (the lead's
+  order (1) of 7:00 AM MT), a failing test first, a sha of its own over that.
+
+
 ## THE 22 BODIES BY FORM: THE TRACE, AND THE FORMS NARROWED TO WHAT THE DATA AND THE MAKERS SAY (the lead's ruling of Dec 9, 3:57 AM MT, point (2); his YES to the four picks at 5:46 AM MT; written Dec 9, 6:19 AM MT by my clock)
 
 The head of the code is 3165548fb2047c35b7b49ac84a3b80dab9e157f2: the red test 1c44f09f41b and the cure
