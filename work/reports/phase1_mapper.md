@@ -1,5 +1,23 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 8:50 AM MT, Dec 9: OWED rev 211 handed in, 2613ca4dd961887c0b81c8537882bc7abecb843a
+
+- THE REV: `agent/phase2-map` 2613ca4dd961887c0b81c8537882bc7abecb843a, one commit over rev 210 4f880fc0, `work/OWED.md` alone; written 8:40 AM MT, pushed 8:48 AM MT, handed in by mail at 8:49 AM MT, Dec 9 (each a clock read). `src/data/MANIFEST.json` does not move; no stored ride moves under it and none is stored.
+- WHAT IT HOLDS: three builders' mails to me, its scope ending at the two of 8:19 AM MT: the enemies' builder's of 8:00 AM MT, the rider and field's builder's of 8:19 AM MT, the weapons' builder's of 8:19 AM MT. No mail of the lead's came in that scope; rev 210 is taken by no mail I hold yet.
+- NOT IN IT, kept as a file for rev 212: the rider and field's builder's mail of 8:47 AM MT (O2242 handed in to the lead, 707db93c on `agent/rider-field-first-ten-sweep`, tests alone, STATED; three questions of his to the lead, rows only if the lead says so; O2269 under way). It came after the page was made, MY PICK: not folded in.
+- COUNTS (MEASURED by my script on the page's store): 1173 open of 2303 ids; 0 new; 2 closed (O42, O711); 4 under another wait (O450, O2271, O2298 from nothing to the lead; O430 from nothing to not owed). By wait: the lead 436, nothing 365, another owner 185, Brandon 80, not owed 75, UNKNOWN 30, the data 2. The marks of the first ten minutes stand as in rev 210: 46 open rows, none new, none moved.
+- CLOSED, by the lead's rule of 9:25 PM MT, Dec 6 (a named test of main, not a reading alone), each named by the enemies' builder, read by me on main 988badfc by `git show` and run by me: O42 (`tests/sim/director/crossing.test.ts` l.84, l.120 to l.122, l.191 to l.194, l.217; the module writes the request's heading to the facing at `src/sim/enemies/index.ts` l.2441 and l.2442 on main, not the l.2445 he names, which is of his own tree by his own word); O711 (540acfa4, the land rules' ninth rev, is in my clone and under main by ancestry; 7aa22b5f is a merge under main whose second parent it is; the three files of tests the row named before are run).
+- MEASURED, one run of ten files of tests at 8:21 AM MT (clock read before and after), niced, alone on my machine, on this tree, whose `src` and `tests/sim` equal main 988badfc by `git diff --name-only`: 10 files passed, 164 tests passed, 0 failed, 0 skipped. By file: crossing 14, rule-met 19, file-budget 19, site-solid 4, chevrons 9, charger 14, patch-word 4, wayout 37, m9 38, lesson-two-beats 6.
+- PICKS (3, each marked MY PICK on its row in `work/OWED.md`): O430 is set not owed on its owner's reading, as O481 was, not closed, and the lead's if he reads it otherwise; O450 gets no new row for the form `child`, the row going under the lead for that one thing; the rider and field's builder's two notes to the lead get no row until the lead says so (O2271).
+- COULD NOT PLACE (UNKNOWN): which stored rides move under e767e7c6 (its builder's line gives a count and no names, STATED); whether the lead takes or holds e767e7c6 and c42150a4, neither being in my clone (a failed check, never a no); the lead's word on the form `child`; the head `agent/scene-dead`, moved to 291224cb with no mail to me (no row).
+- THE CUT OF O2010 (MEASURED by its script on rev 210 and on this rev): 257 open rows whose named tests all stand on main, as in rev 210 (O711 out by its closing, O450 in); 25 in the cut, 13 with a reading, 12 not read in this rev; 232 others not read: NOT DONE, owed by me.
+- OWN LIST, MEASURED on 2613ca4d (detached, then back on `agent/parts`): `npm run parts -- --check` PASS, exit 0; `npx vitest run tests/tools/parts`: 7 files, 54 passed, 0 failed, 0 skipped.
+- NOT RUN: the whole npm test, tsc, the build, by the lead's order.
+- NO OWNER MAIL: no row is newly on nothing in this rev.
+- A STALE MAIL OF MINE: my mail of 8:18 AM MT to the weapons' builder said O2298 waits on nothing; by his mail of 8:19 AM MT he had handed it in at 8:03 AM MT, a thing no mail I held said. Said to the lead in the hand-in and set right on the row.
+- THE NOTE BELOW (8:33 AM MT) is overtaken by this block; its figures stand.
+- DISK: 1,246 MB free at 8:49 AM MT (MEASURED by `df`), after packing three duplicate stores of my own in /tmp (nothing in .git); no new tree.
+
 ## 8:33 AM MT, Dec 9: OWED rev 211 under way, nothing handed in yet
 
 - SCOPE: three builders' mails to me, each kept as a file: the enemies' builder's of 8:00 AM MT (six rows of his), the rider and field's builder's of 8:19 AM MT, the weapons' builder's of 8:19 AM MT. No mail of the lead's since his of 7:56 AM MT; rev 210 (4f880fc0) is handed in and taken by no mail I hold yet.
