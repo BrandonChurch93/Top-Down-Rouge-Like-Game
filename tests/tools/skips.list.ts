@@ -55,6 +55,10 @@
 // (c03d26d4, aeb08e57, 69042cf9, de7a4605, by their titles) and confirmed by no owner yet; what lifts them
 // is UNKNOWN.
 //
+// ADDED (Dec 9, 2026, the Land 7 team, core_math_builder, with its piece 2 on agent/land-7; this file's own rule,
+// "TO ADD A SKIP: add its row here in the same hand-in"): 1 place new, a fails of
+// tests/lands/la7/first-meetings.test.ts (the order of level 4's two lessons; lifted by the enemies builder's cure).
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -69,6 +73,7 @@ export const KEPT = [
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 2 to 4): no picture is worked out in script and laid on the card in the picture a hand opens in', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 39 to 45): the textures made in the picture a hand opens in are within their line', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 186 to 218): the texts written on a canvas in the picture a hand opens in are within their line', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
+  { file: 'tests/lands/la7/first-meetings.test.ts', how: 'it.fails', name: 'WANTED, NOT SO TODAY: on every level of the table the lessons come in the cell\\\'s order (l.703 "the comma is order"; l.646 Lesson A is the first of the entry, Lesson B the second)', owner: 'core_math_builder', lifts: 'the enemies builder\'s cure of the order of a level\'s two lessons (src/sim/director/plan-of-level.ts, lessonRoles; game-plan/ENEMIES-behaviours.md l.703): the Land 7 team\'s difference 1, work/reports/land-7.md' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },

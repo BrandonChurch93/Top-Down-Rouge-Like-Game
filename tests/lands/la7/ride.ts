@@ -103,8 +103,16 @@ const TOUGHER = 'tougher';
 /** The key of a body born: its name, its form, its tier, its owner. */
 export const bornKey = (body: string, form: string, tougher: boolean, owner: string): string => [body, form, tougher ? TOUGHER : PLAIN, owner].join(' | ');
 
-/** One ride of a level, listened to. */
-export function rideOf(level: LevelId, seed: number = SEED): Facts {
+/** The word of a ride its watcher ended: the ride's end where the watcher said "enough" (no end of the rules). */
+export const WATCHED = 'watched';
+class Enough extends Error {}
+
+/**
+ * One ride of a level, listened to. `watch`: asked after each world tick with the state as it stands; when it
+ * answers true the ride ends there (`end` reads WATCHED), so that a test of one fight need not ride the level
+ * out. It may read the state and must change nothing.
+ */
+export function rideOf(level: LevelId, seed: number = SEED, watch?: (state: State) => boolean): Facts {
   const facts: Facts = {
     level, seed, end: null, thrown: null, ticks: 0, waveS: 0, fightsWon: 0,
     born: {}, bornByMinute: [], bodies: {}, elites: [], fights: [], field: [],
@@ -193,6 +201,7 @@ export function rideOf(level: LevelId, seed: number = SEED): Facts {
           const out = made.step(inputs);
           for (const event of out.events) hear(event, made.state);
           if (out.worldTick) look(made.state);
+          if (out.worldTick && watch?.(made.state) === true) throw new Enough(WATCHED);
           return out;
         },
         replay: () => made.replay(),
@@ -204,8 +213,9 @@ export function rideOf(level: LevelId, seed: number = SEED): Facts {
   if (!window) throw new Error(`config/showcase.json names no window ${WINDOW}`);
   const setup = levelsSetup(listened, { read }, RIDER, undefined, '', rule);
   const ride: LevelRide = levelRide(setup, level, window, seed);
-  facts.end = ride.end?.route ?? null;
-  facts.thrown = ride.thrown ? JSON.stringify(ride.thrown) : null;
+  const enough = ride.thrown?.message === WATCHED;
+  facts.end = enough ? WATCHED : (ride.end?.route ?? null);
+  facts.thrown = ride.thrown && !enough ? JSON.stringify(ride.thrown) : null;
   facts.ticks = ride.ticks;
   facts.waveS = ride.waveS;
   facts.fightsWon = ride.end?.fightsWon ?? 0;
