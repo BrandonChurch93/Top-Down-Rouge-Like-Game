@@ -330,7 +330,7 @@ export interface WorldItem {
    * `lanedAt`: on a block of the Skylord, in (A), (B) and (C), the first tick a lane ended at it, the same
    * tick while it lies and once it is gone; absent while no lane has, and on every other thing.
    * `what`: the rules' word of what the barrier is (Barrier.what, a word of BARRIER_WHATS), on each of the
-   * four where its maker said one; absent where none was said, and on every other thing. A field of its
+   * four where its maker said one, and on kind shape the weapon's word of which of its shapes it is (WeaponShape.what) where the weapon said one; absent where none was said, and on every other thing. A field of its
    * own and not the form (the scene's pick of 11:42 AM MT: the foot and the fall hold the form).
    */
   readonly lanedAt?: number | undefined;

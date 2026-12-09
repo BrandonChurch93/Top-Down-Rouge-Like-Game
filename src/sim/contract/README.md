@@ -1487,3 +1487,24 @@ The plan: `ENEMIES-bosses.md` l.161 ("When a boss dies, everything it made is cl
 - NOT IN THIS CUT, said to the lead: the ORDER of `state.field.barriers`. The real field keeps the list in rising id order, so the barrier laid last stands FIRST; the stub adds at the END, so on the stub the list is in the order laid. Six tests of the boss's folder read the list in the order of the raise.
 
 How it is held: `tests/sim/integration/barrier-id-sign.test.ts` (2 tests; red first `b3bb49ac`: 1 failed of 2, the stub's ids 1 to 10 against the field's -1 to -10): the same raises give the same ids on the stub field and on the real one, each a barrier's by `isBarrierId`, none twice; and no solid of the real field's own list has a barrier's id.
+
+### Which of its shapes a weapon's shape is: `WeaponShape.what` (Dec 9, 2026; the lead's order ct31 on the effects' painter's finding Q7; `kit/REQUESTS.md` R208)
+
+- WHY: the Frostfire Maelstrom lays its ice ring and its fire ring as two rings of one weapon and one form (`src/sim/weapons/frostfire_maelstrom.ts`; `BALANCE-weapons.md` l.1115, "Each cooldown sends an ice ring, then a fire ring"), and no word of the shape told a painter which of the two a ring is.
+- THE KEY (`types.ts`, on `WeaponShape`): `what?: string`, the weapon's own word, the same on every tick the shape is listed. The Maelstrom says `ice` and `fire`. Absent on every other shape: as before the word. The weapons fill it; no rule reads it.
+- THE GUARD (`shapes.ts`, `shapeWhatStrays(shapes)`): a shape that holds the key holds a word of one letter or more; a shape that says no word holds no key. A row of the bed.
+- THE SEAM (`src/contracts/world.ts`, the item's `what`; the lead's yes and loan ct32 of 2:39 PM MT, one clause of the sentence, no key): on kind shape the scene carries the weapon's word as it is; on a barrier the key says what it said before.
+- PICK (`types.ts`, at the bullet of `what`; the order names "an optional string said by the weapon" and no list of words): no list of words in the contract. To undo: a list beside `BARRIER_WHATS`, and the guard asks it.
+- WHAT MOVES: nothing by this cut. No weapon says the word yet, and a shape with no word hashes as before the key. The word is hashed where given (`hash.ts`, rule 9), so a ride that lays the Maelstrom's rings moves from the commit of the weapon that first says it. `src/data/MANIFEST.json` does not move.
+- Who: the weapons' builder says the two words (`src/sim/weapons/frostfire_maelstrom.ts`), the scene's builder carries them to the item, the effects' painter reads them. No line of theirs is moved here.
+- Held by `tests/sim/contract/shape-what.test.ts` (11 tests). Red first: 9 failed of 11 on `a099957e`.
+
+### One word more of a hazard's footprint: `ticks` (Dec 9, 2026; the lead's order ct33 of 2:55 PM MT, "as dive was ruled"; the marks' painter's piece `0b9bcb70`)
+
+- THE WORD (`types.ts`, `DANGER_MARK_KINDS`, right behind `dive`): the Shockwave ring of a boss or a lord whose tell is the plan's way A, ticks (`game-plan/ENEMIES-behaviours.md` l.52, "Boss or lord Shockwave ring", "**A/B**: tick or radial fill"; `game-plan/ENEMIES-bosses.md` l.280, the Quake Stomp's Tell: "Short ticks run outward along the band"). It says the way of the tell and nothing of how the band strikes.
+- WHO WRITES IT: the maker of the hazard, in `Hazard.mark.kind`, on the band of a card whose Tell says way A, with `mark.shape` the band as told (a fan with its hole and its way out, or a whole ring). No maker writes it yet (`types.ts`, the line of who writes it: none yet); the boss' builder writes it on the Ogre's Quake Stomp by the lead's order. A Shockwave ring of way B keeps the word it has, or none.
+- A family of its own with no front (`markFamilyOf('ticks')` is `'ticks'`, `markFrontOf` null), as `dive` is: no reader takes it for a ring or a cone by its word.
+- PICK (`types.ts`, beside the list; the order names the word and no place): right behind `dive`, the ring's kin together; `chevrons` stays the list's last word. To undo: take the word out, and its maker's line with it.
+- WHAT MOVES: nothing by this cut: no hazard carries the word. The word is state, so a ride moves from the commit of the maker that first writes it. `src/data/MANIFEST.json` does not move.
+- THE PAINTER'S KEY CAME FIRST: `tests/world/marks/footprints.test.ts` types every word of the list (with the word in the list and no key there tsc is red at its `KINDS`); the marks' painter laid the key ahead of the contract in `78f019ec` (asked 3:05 PM MT, his sha of 3:10 PM MT), which stands under this cut by a merge.
+- Held by `tests/sim/contract/mark-ticks.test.ts` (6 tests). Red first: 3 failed of 6 on `a099957e`; the other 3 red by throwaways (the journal).
