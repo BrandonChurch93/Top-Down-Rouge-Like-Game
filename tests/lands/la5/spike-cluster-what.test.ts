@@ -6,15 +6,15 @@
 // WHAT it is"; BARRIER_WHATS): "'cluster', the Bombardier's land's spikes (bombardier-la5)"; "A new thing a
 // module raises gets its word here first"; the scene hands the word on as the item's `what`, for the painters.
 //
-// The build: src/sim/boss/bombardier-la5.ts raises its cluster with no `what`, so the scene is told a barrier
-// and not which (the elites' builder's line to this team of Dec 9, 2026, 4:00 PM MT, read on main 988badfc;
+// The build as it stood (held red at 09fcddef): src/sim/boss/bombardier-la5.ts raised its cluster with no
+// `what`, so the scene was told a barrier and not which (the elites' builder's line to this team of Dec 9, 2026, 4:00 PM MT, read on main 988badfc;
 // Land 2's stake has the same gap, their D5). THE CURE IS THE LAND 5 TEAM'S OWN (src/sim/boss/
 // bombardier-la5.ts, by the lead's ld5b of Dec 9, 2:01 PM MT), after the merge of round B.
 //
-// CARRIED AS AN EXPECTED FAIL (the lead's rule R47, his mail ld5a of Dec 9, 2026, 3:42 PM MT), with its row
-// in tests/tools/skips.list.ts. It fails for its own reason: it asserts what the contract's word asks.
-// TO LIFT IT: write `it` for `it.fails`, take EXPECTED FAIL and its brackets out of the name, and take its
-// row out of the kept list; once the cure holds, vitest reds the expected fail until that is done.
+// CURED (Dec 9, 2026, the Land 5 team, over the boss builder's head named for round B, fac5da5b, merged under
+// its line by the lead's ld5b): the raise of the cluster says `what: 'cluster'`. The clause below is a plain
+// test again and its row is out of the kept list (the lead's R47). The file's own test of it:
+// tests/sim/boss/bombardier-la5.test.ts, "a cluster says what it is".
 //
 // The ride: the land's own level where the Mortarman first stands in the order of fights, on the real loop,
 // from his warning to the fall of his ring. No number of the game is typed.
@@ -38,7 +38,7 @@ function levelOf(name: string): LevelId {
 }
 
 describe('Land 5: the spike cluster of Ice-Spike Box-In says what it is (the contract\'s T49, BARRIER_WHATS; boss-cards/LA5-frostpeak-pass.md l.79)', () => {
-  it.fails('EXPECTED FAIL D4 (the contract\'s T49, src/sim/contract/types.ts BARRIER_WHATS; game-plan/boss-cards/LA5-frostpeak-pass.md l.79; the cure is the Land 5 team\'s, lords_builder): every solid the Mortarman raises in his ring carries the word cluster', { timeout: RIDE_LIMIT_MS }, () => {
+  it('every solid the Mortarman raises in his ring carries the word cluster', { timeout: RIDE_LIMIT_MS }, () => {
     const whats = new Map<number, string | undefined>();
     let fight: number | null = null;
     rideLevel(levelOf(BOSS), (state, events) => {

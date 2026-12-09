@@ -71,6 +71,9 @@
 // ADDED (Dec 9, 2026, the Land 5 team, the lead's R47): 1 place new, D4 of tests/lands/la5, the spike cluster
 // of Ice-Spike Box-In that says no `what` (tests/lands/la5/spike-cluster-what); the cure is that team's own.
 //
+// LIFTED (Dec 9, 2026, the Land 5 team, with the cure of D4 in src/sim/boss/bombardier-la5.ts over the boss
+// builder's head of round B): the fails of tests/lands/la5/spike-cluster-what is gone, and its row is out.
+//
 // LIFTED (Dec 9, 2026, the Land 5 team, over the riders' builder's cure of D2, 6b83ebfc, merged under its line):
 // the fails of tests/lands/la5/find is gone: a rider of the tables starts the level of the find with its loan.
 //
@@ -217,5 +220,4 @@ export const KEPT = [
   { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if ((item.flags & bit) === 0) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if (item.endAt === undefined) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
   { file: 'tests/lands/la5/low-diamonds-chevrons.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D3 (game-plan/ENEMIES-lords.md l.420; the cure is the Land 5 team\\\'s, lords_builder): each of the two cuts of the tell carries the mark of the kind chevrons', owner: 'lords_builder', lifts: 'O2260' },
-  { file: 'tests/lands/la5/spike-cluster-what.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (the contract\\\'s T49, src/sim/contract/types.ts BARRIER_WHATS; game-plan/boss-cards/LA5-frostpeak-pass.md l.79; the cure is the Land 5 team\\\'s, lords_builder): every solid the Mortarman raises in his ring carries the word cluster', owner: 'lords_builder', lifts: 'the keeper\'s row for LAND 5 R6 (D4); number not yet given' },
 ];
