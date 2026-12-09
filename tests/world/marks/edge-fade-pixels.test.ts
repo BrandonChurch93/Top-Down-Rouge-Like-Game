@@ -43,11 +43,18 @@
 //     where pale and dark changed places 295 / 172 / 313 (0 / 1 / 4 on main); pixels of a line where the
 //     listing with no box lays none 288 / 161 / 303 (76 / 12 / 69 on main); the first at most 8 / 5 / 8
 //     a step, the second 5 / 4 / 9; nearly every one at another place at the next step (the same pixel
-//     changed places at two steps next to each other 4 / 8 / 1 times in all). STATED AND MEASURED BY NO
-//     ONE (the lead's subtraction from the figures of law 2 below): of the 539 pixels of the stills of
-//     Dec 7, about 218 were the whole stretches'. WHY IT IS TAKEN (his words): the plan says enemy danger
-//     marks must stay
-//     readable over every weapon effect and that the mark itself is never dimmed
+//     changed places at two steps next to each other 4 / 8 / 1 times in all).
+//     THE WALK OF DEC 7 (the stills named under law 2 below: the computer, 48 steps), COUNTED WITH THIS
+//     LAW ON DEC 9, 2026 (MEASURED, MARKS 178: dev/edge-still.mjs, the closing lay, the way `side`,
+//     counted by dev/edge-stray-sheet.py; a software GPU): 225 pixels that stand off the picture with
+//     the lines not listed where the whole lines' listing changes nothing (2 to 11 a step, 64 new
+//     against the step before); main 988badfc on the same day: 0. THE GAMES OF THE TWO DAYS DIFFER (the
+//     lay and the words are the same; the picture with the lines not listed is another file than that
+//     of Dec 7), so the 225 stands beside the figures of Dec 7 and is not taken from them. Before the
+//     count the lead's subtraction stood here, measured by no one: of the 539 pixels of Dec 7 about 218
+//     the whole stretches' (539 less the 321 of law 2 below). His ruling of Dec 9, 2026, 1:24 AM MT, with
+//     the 225 before him: the price stands as taken. WHY IT IS TAKEN (his words): the plan says enemy
+//     danger marks must stay readable over every weapon effect and that the mark itself is never dimmed
 //     (game-plan/BALANCE-weapons.md l.1208 and l.1210); a hole in the mark's own line over such a look
 //     works against that, while a line one pixel broader on bare ground hides nothing; and by the counts
 //     main flickers far more than this law does.
