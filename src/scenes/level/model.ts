@@ -2493,6 +2493,11 @@ export class SceneModel {
     return this.landCode;
   }
 
+  /** The name of the level last listed, as the rules write it ("LA1.3"); empty before the first list. */
+  levelInHand(): string {
+    return this.landId;
+  }
+
   /** The code of the land the run's level lies in ("LA2" for the level "LA2.7"): read once a level, by its id. */
   private landOf(state: State): string {
     const id = state.meta.start.level;

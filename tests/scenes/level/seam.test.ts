@@ -299,7 +299,8 @@ describe('the picture seam of a level\'s scene', () => {
       expect(casesOf('solid', land).map(([cls]) => cls)).toEqual(SOLID_CLASSES.filter((cls) => cls !== 'pillar'));
     }
     expect(casesOf('solid').map(([cls]) => cls)).toEqual([...SOLID_CLASSES]);
-    // The scene's own list follows the level it lists: none before the first, the land's after it.
+    // The scene's own list follows the level it lists: none before the first, the level's after it (the
+    // lead's ruling of Dec 9, 2026, 3:57 AM MT, (1): the level in hand, where it was the land).
     const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
     const scene = new viewModule.LevelView();
     expect(scene.standIns()).toBe(STAND_INS);
@@ -307,9 +308,22 @@ describe('the picture seam of a level\'s scene', () => {
     scene.resize(px.width, px.height);
     scene.tick(dev.state, dev.events);
     scene.draw(dev.state, 0);
+    const level = String(dev.state.meta.start.level);
     const land = landCodeOf(parseLevelId(dev.state.meta.start.level).land);
-    expect(scene.standIns().map((s) => s.id).sort()).toEqual([...standInIdsLeft(land)].sort());
+    expect(scene.standIns().map((s) => s.id).sort()).toEqual([...standInIdsLeft(level)].sort());
     expect(scene.standIns().length).toBeLessThan(STAND_INS.length);
+    // The level's and not the land's: with every body of the level painted and no other, the body's
+    // stand-in has left the scene's list, and the land's list still holds it for the bodies shown later.
+    const none: WorldPainter = () => {};
+    const shown = new Set(casesOf('enemy', level).map(([look]) => look));
+    expect(shown.size).toBeGreaterThan(0);
+    expect(shown.size).toBeLessThan(landBodies(land).length);
+    const body = DRAW_TABLE.enemy.standIns[0]!;
+    expect(scene.standIns().map((s) => s.id)).toContain(body);
+    for (const look of shown) paint('enemy', look, ANY, none);
+    expect(scene.standIns().map((s) => s.id)).not.toContain(body);
+    expect(scene.standIns().map((s) => s.id).sort()).toEqual([...standInIdsLeft(level)].sort());
+    expect([...standInIdsLeft(land)]).toContain(body);
     scene.destroy();
   });
 

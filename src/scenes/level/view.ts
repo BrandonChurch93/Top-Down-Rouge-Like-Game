@@ -1887,13 +1887,14 @@ export class LevelView implements LevelScene {
   }
 
   /**
-   * The stand-ins the scene can still lay, true to what is drawn in the land in hand: an id leaves when
-   * every look of its kind that the land can show has a painter of src/world/ (table.ts, standInIdsLeft; the
-   * lead's ruling of Dec 3, 2026, 9:02 AM MT). Before the first level is listed there is no land in hand:
-   * then every land's. With nothing registered and no land: all of them.
+   * The stand-ins the scene can still lay, true to what is drawn in the level in hand: an id leaves when
+   * every look of its kind that the level can show has a painter of src/world/ (table.ts, standInIdsLeft; the
+   * lead's ruling of Dec 9, 2026, 3:57 AM MT, (1), which changes his words of Dec 3, 2026, 9:02 AM MT: the
+   * level in hand, where it was the land). Before the first level is listed there is no level in hand: then
+   * every land's. With nothing registered and no level: all of them. To undo: `landInHand()` here.
    */
   standIns(): readonly SceneStandIn[] {
-    const left = standInIdsLeft(this.model.landInHand() || undefined);
+    const left = standInIdsLeft(this.model.levelInHand() || undefined);
     return left.size === STAND_INS.length ? STAND_INS : STAND_INS.filter((s) => left.has(s.id));
   }
 
