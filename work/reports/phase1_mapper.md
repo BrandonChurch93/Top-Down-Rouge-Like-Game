@@ -1,5 +1,22 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 6:12 PM MT, Dec 8: OWED rev 192 handed in
+
+- HAND-IN: rev 192 is bb233b479e8823321e7ef53382ba471862345998 on `agent/phase2-map`, written 6:03 PM MT, pushed 6:10 PM MT, mailed to the lead at 6:11 PM MT (each a clock read). MEASURED by `git rev-list --parents` and `git diff --name-only`: one parent, rev 191 0219b4ae582c4d2cd33e9414400fedd01d5c20cc; one path, `work/OWED.md`. `src/data/MANIFEST.json` does not move; no stored ride moves.
+- STATED (the lead's mail of 5:52 PM MT): rev 191 is read; it does not go into T60 and comes with the first cut of the round after; its five picks stand. Rev 192 stands over it, so it is for the round after too (MY READING).
+- WHAT IT HOLDS: two mails that came after the stamp of rev 191: the lead's of 5:52 PM MT (his word on rev 191 and thing 113, eleven items) and the third screens' helper's low mail of 5:40 PM MT (one line of O2132). Nothing of thing 113 that I could not place.
+- ONE FACT NOT AS THE LEAD TOOK IT, said to him: his mail takes the helper's own words on the fault of item 8 to be with me; they are not. The helper's 5:40 PM mail to me holds the Codex's head alone. O2148 is laid on the lead's line.
+- MEASURED by the list's own script on the pushed store: 1,117 open rows of 2,148 ids; 2 new (O2147, O2148), 0 closed, 1 under another wait (O2146, UNKNOWN to the lead). By wait: the lead 386, nothing 372, another owner 183, Brandon 73, not owed 72, UNKNOWN 29, the data 2. The cut holds 246 rows and the mark of the first ten minutes stands on 47 rows, each as in rev 191.
+- MEASURED on bb233b47, my own list alone: `npm run parts -- --check` exit 0; `npx vitest run tests/tools/parts`: 7 files, 54 passed, 0 failed, 0 skipped. NOT RUN: the whole npm test, tsc, the build, by the lead's order. Free disk 1,230 MB at 6:11 PM MT (MEASURED by `df`).
+- MEASURED by `git ls-remote` at 5:53 PM and 6:10 PM MT, no fetch: main c367cc51 still; `trial/t60f` 5e30cdf8, `trial/t60` 5264aa07, `trial/t60p` 8d3a343f.
+- MY PICKS (none marked with a plan line: each is a placing in the list, said on its row, the lead's to undo by one line):
+  - O2147, new, item 7, laid as the lead asks: owner the lead, wait the lead, not for this round, not marked; two lines, the name the page gives its build and the landing check. MEASURED on main c367cc51 by `git show`: `src/app/game.ts` l.253 holds the line (the lead reads l.278 on the final head, not in my clone); `src/contracts/game.ts` l.72 to l.76; `vite.config.ts` l.23.
+  - O2148, new, item 8: owner the third screens' helper, wait the lead (his look at the sheet and his ruling), not marked, told on O2136.
+  - O2146: UNKNOWN to the lead, on his words that it stays its own row until his look at the Phial's sheets.
+  - item 9: no new row; the smoke's own box rides on O2138. Items 1, 2, 3, 10, 11: no row, laid on O1685; item 2 told on O2109 and O2008; item 4 on O2141, open, named as not proven.
+  - O2132: the Codex's head line told as needing no cure by its owner's word; the row stays open for its eight other lines.
+- NOT DONE: the lead's thing 114 of 6:05 PM MT (six items, no new row asked) came after the stamp of rev 192 and is laid in rev 193. Still owed by the lead: thing 64 and the four strips (rev 185).
+
 ## 5:56 PM MT, Dec 8: OWED rev 192 in the making
 
 - STATED (the lead's mail of 5:52 PM MT): rev 191 0219b4ae is read; it does not go into T60 and comes with the first cut of the round after; my five picks of it stand; thing 113, eleven items, with one new row asked of me (the page names its build by the sum of `config/showcase.json`; owner the lead, wait the lead, not for this round, not marked for the first ten minutes).
