@@ -18,7 +18,9 @@
       "kit/addenda/043-a-results-screen-rises.md",
       "kit/addenda/044-the-level-up-paint-keeps-time.md",
       "kit/addenda/045-the-chests-show-on-a-darker-ground.md",
-      "kit/addenda/047-a-hits-pulse-is-warm-white.md"
+      "kit/addenda/047-a-hits-pulse-is-warm-white.md",
+      "kit/addenda/049-the-censers-smoke-outside-a-mark-is-set-at-0-45.md",
+      "kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md"
     ],
     "addendaSetAnew": [
       {
@@ -153,7 +155,7 @@
       "textKeys": 79
     },
     "placeholders": 58,
-    "planFilesRead": 80,
+    "planFilesRead": 82,
     "planSettingsBeforeOverrides": 1114,
     "planTableRows": 4690,
     "planTables": 370,
@@ -162,7 +164,7 @@
       "relics": 12
     },
     "settingRowsWithNoSetting": 13,
-    "settings": 1357,
+    "settings": 1359,
     "settingsByFile": {
       "game-plan/BALANCE-build.md": 90,
       "game-plan/BALANCE-feel.md": 129,
@@ -204,14 +206,16 @@
       "kit/addenda/043-a-results-screen-rises.md": 3,
       "kit/addenda/044-the-level-up-paint-keeps-time.md": 4,
       "kit/addenda/045-the-chests-show-on-a-darker-ground.md": 1,
-      "kit/addenda/047-a-hits-pulse-is-warm-white.md": 1
+      "kit/addenda/047-a-hits-pulse-is-warm-white.md": 1,
+      "kit/addenda/049-the-censers-smoke-outside-a-mark-is-set-at-0-45.md": 1,
+      "kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md": 1
     },
-    "settingsFromAddenda": 76,
+    "settingsFromAddenda": 78,
     "settingsFromProse": 167,
     "settingsFromSentences": 349,
     "settingsFromTables": 765,
     "settingsNotParsed": 24,
-    "settingsParsed": 1333,
+    "settingsParsed": 1335,
     "soundCues": 1356,
     "soundEnds": {
       "byHand": 16,
@@ -361,12 +365,12 @@
     "textsWithAnOutsideAddressDropped": 744,
     "uiFiles": 6,
     "views": {
-      "proseValues": 192,
+      "proseValues": 193,
       "views": 56
     },
     "wordOverrideRows": 1
   },
-  "dataSetHash": "136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7",
+  "dataSetHash": "0147251edfa00ea45c7914f4270b10c3afccd85b8761c5821986d469b2a330ef",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -419,18 +423,18 @@
     "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
-    "provenance/settings.json": "b640d0e74ee584ac640ea944d62d59e61756fb03f41c708beb9934e908bc4dd3",
+    "provenance/settings.json": "54ca70ed15b78a66e83ada7636cdb34604715e4510d47ad4d23b44e78f76d14f",
     "provenance/sound-ends.json": "a313226beac237f410789036cac98526e06ece12682c6cd5311d786242f3db6c",
     "provenance/sound-triggers.json": "a01756037a147236a8c3323d870888c7f2706485f18d43cd349fbe5bbc06585c",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
     "provenance/tables.json": "3ef15ff5a74738db813cf7f3a4ee2250429b2148155053c24783cdfe55c29b05",
     "provenance/text.json": "6185d6a3ac68e4459c616c0e3f1c67ecb9ca22f1cfd01051cb94fbba1b63fd23",
     "provenance/ui.json": "46476ea1c679d9f740ca6e5b8141a71610f5cf7535b8b6c95d9105c09da2a006",
-    "provenance/views.json": "09ce765bba0eb5d9ccb07c1251be0a899840e936a092492ca8c9da845587e097",
+    "provenance/views.json": "c9297394d7a2acddbd0caeb039488c29a89aa0284bac56e05325d5737afb6dd2",
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
-    "settings.json": "bf3f673bd2796debf10921554d4a550c4dc930d3a0cfc822d918f8c21b4dd661",
+    "settings.json": "13c34ea65d62684ca2ac16bf0cbde8a97433d709b4d0a565bcb7438dff6ff041",
     "sound-ends.json": "213c94c81e00c782ad8564eea6b08bc958c74c0ededfb5f71799edf9a12c235c",
     "sound-triggers.json": "0f98c0b78f6b69731444c546aa39957e296b122bc29a96eb7df7733da3b512ca",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
@@ -442,7 +446,7 @@
     "ui/screens_menus.json": "1ec89e8b3972facb66aa68aec73fb4aca6fb661b289ef119e73b706491a9d35a",
     "ui/screens_run.json": "41c4eee25d261fbb41d2f6183e71307869176ca30f9c1373269380c5e30aa334",
     "ui/styles.json": "db3bd1f2695c0c558f133f08f70f2166a07fda630fdf5631be0c76072c8e907f",
-    "views.json": "b2e4c212beabf88be1f3c7601d716355d26e35a9263d9d13dc705decf718e27d",
+    "views.json": "a1934fa614cea9e69bc15bc52a17cc52a9146adfb8239dfba0545d48aa8e04a1",
     "weapons.json": "d5b19685b8a351d2f8d2fb8c1bca12e4c798415137c372464a01a0cf207ff7c7"
   },
   "indexTsSha256": "91c13c10b38521179a9da2bb2b9dee64ad9d2d48ce8816dbc81d670a431532bd",
@@ -460,7 +464,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "c9c581f4f3360582176fbcf3d6e131c7b3dd1238c3d47ec5c4dbb07151dc812e",
+  "provenanceHash": "8c12f5c3151b44f43e9230c6d89a218ed534fe2b0423d3cef21dfd7736639a55",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -812,6 +816,16 @@
       "bytes": 5002,
       "sha256": "fa8c134a45356e6880d0e8a7420e5af4966482f50e81d9a67098f6089be7cacc"
     },
+    "kit/addenda/049-the-censers-smoke-outside-a-mark-is-set-at-0-45.md": {
+      "atPlanCommit": false,
+      "bytes": 7285,
+      "sha256": "e7b3e9bcb0dd65f76efe45f811d0656b72164a9c80ef70433c053dab673e9a64"
+    },
+    "kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md": {
+      "atPlanCommit": false,
+      "bytes": 6793,
+      "sha256": "72a1bd0c091d32dba5830b5bd0cbd67e4cb4a84333a67ba98a730bedf166f03d"
+    },
     "references/kit/kit_parts.json": {
       "atPlanCommit": true,
       "bytes": 144020,
@@ -877,14 +891,14 @@
     "plan-tables.ts": "1fc029e56a0367a7386cf09037c680cd6f39039ceaba93d091d1dd4fa2967833",
     "relics.ts": "721b63bead03def01dc26844cf0156018ce50199a1886ab5fbdc2596310c0973",
     "rosters.ts": "c1832ee7b490792e2fc9bb1ad3b18bf3f086da1099cad4f9c70330d6078d59d1",
-    "settings.ts": "80f8a90a32baf3dc4389030cc3fe18e2b0c34b134a89dc0c6613ba4363fbd7ea",
+    "settings.ts": "b6582b60aa704f9e2ea1083955370f5c9494ce936a17ffdb686b31a840aeaa5b",
     "sound-ends.ts": "b6e092484ef7a6b7133e82e436b78fcf4040d308663b997e91360e174f439ae3",
     "sound-triggers.ts": "784650bb76474f18a13ecd3bc989efe0beca7ddf141e784797d7bcc5eb1ea2e2",
     "sound.ts": "910f790f17177abde85e4c68667b78fc4f6bacde4b1a55c04c1f40000cda610b",
     "tables.ts": "99ae27ed6efa78dafeecbcb279bfb9eda8884b8f00d436cc6b05c8cad6b188ab",
     "text.ts": "d29ba44df10ef2b7e2e7b0ea37c2296fed0374056eaf63fc59e1f9975c186aa3",
     "types.ts": "7cf87026f0e6101703e08e792cf10de3d3e95682bf515e25b4eb3a44551b319f",
-    "views.ts": "7a63f25c8c0fb64ee23ea9bdd855d39a5686d48a3dc3ea16c73ad405ebadfdab",
+    "views.ts": "5ede68752af6e69f0b44fbc66fdadec5643bd32107f15051640305a2d2070278",
     "weapons.ts": "25af2340f599810ff6f57c1db6767c77b75d7e4d450bce30005e6f60d6877915"
   }
 }

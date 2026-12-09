@@ -29,7 +29,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { LAID_BY_CODE, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
+import { HOLDS, LAID_BY_CODE, NOT_DRAWN_YET, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
 import * as trim from '../../../pipeline/art/ui_kit.trim.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms
@@ -84,7 +84,8 @@ const THIN_SHARE = 1 / 4;
 /** The share of the ray's rows, from its foot up, that are its root. */
 const ROOT_SHARE = 1 / 100;
 
-const made = build(ROOT) as { register: { parts: Record<string, Row> }; faults: string[]; files: Map<string, Uint8Array> };
+/** The kit as it is cut (`lossless: false`): a picture let go at a land's load ships as the lossless WebP of the PNG read here, the same pixels (pipeline/art/ui_kit.mjs LOSSLESS; tests/world/kit/ui_kit.lossless.test.ts holds it px for px). */
+const made = build(ROOT, { lossless: false }) as { register: { parts: Record<string, Row> }; faults: string[]; files: Map<string, Uint8Array> };
 const parts = made.register.parts;
 const picture = (name: string): Img => {
   expect(parts[name], `the register's row ${name}`).toBeDefined();
@@ -106,7 +107,7 @@ const sides = (img: Img, y: number): [number, number] => {
 const cut = (name: string): Cut => ((trim as unknown as { CUT_TO?: Record<string, Cut> }).CUT_TO ?? {})[name] ?? {};
 
 describe('the treasure show\'s four working pieces: a coin face on and edge on, a ray of light, the chest half open', { timeout: READS_MS }, () => {
-  it('builds with no fault; each is a row of its own, a piece from its kept take, not approved in its name and in its row, laid by the chest\'s show and by no layout, held through a ride', () => {
+  it('builds with no fault; each is a row of its own, a piece from its kept take, not approved in its name and in its row, laid by the chest\'s show and by no layout, held through a ride where the show draws it', () => {
     expect(made.faults).toEqual([]);
     for (const name of ROWS) {
       const row = parts[name]!;
@@ -122,7 +123,10 @@ describe('the treasure show\'s four working pieces: a coin face on and edge on, 
       expect(laid.screens, name).toEqual([SCREEN]);
       expect(row.asked_by ?? [], name).toEqual([]);
       expect(row.awaited_by ?? [], name).toEqual([SCREEN]);
-      expect(row.hold, name).toBe(parts[OPEN]!.hold);
+      // KIT 107 (the lead's ruling of Dec 7, 2026, 1:33 PM MT, way A; the apps' builder's mail of 1:38 PM MT: the show draws the two
+      // coins and the half open chest, "the show's lights are meshes filled in code, no kit picture"): the ray, which no code
+      // draws yet, is let go at a land's load (pipeline/art/ui_kit.mjs NOT_DRAWN_YET); the three the show draws are held as the open chest is.
+      expect(row.hold, name).toBe(Object.hasOwn(NOT_DRAWN_YET as Record<string, unknown>, name) ? HOLDS.at(-1) : parts[OPEN]!.hold);
     }
   });
 
@@ -205,8 +209,11 @@ describe('the treasure show\'s four working pieces: a coin face on and edge on, 
       expect(shipped[name], `${REGISTER}: ${name}`).toBeDefined();
       expect(shipped[name]!.sha256, name).toBe(parts[name]!.sha256);
       expect(shipped[name]!.size, name).toEqual(parts[name]!.size);
-      expect(asked[shipped[name]!.file], `${ASKED}: ${name}`).toBeDefined();
-      expect(asked[shipped[name]!.file]!.size, name).toEqual(parts[name]!.size);
+      // (The plan is keyed by the file as it is cut; one let go at a land's load ships as the lossless WebP of it, KIT 108.)
+      const cutAs = parts[name]!.file;
+      expect([cutAs, cutAs.replace(/\.png$/, '.webp')], name).toContain(shipped[name]!.file);
+      expect(asked[cutAs], `${ASKED}: ${name}`).toBeDefined();
+      expect(asked[cutAs]!.size, name).toEqual(parts[name]!.size);
     }
   });
 });

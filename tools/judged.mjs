@@ -20,6 +20,8 @@
 //                                                      out/work/rides, a folder git ignores) with rides.json
 //                                                      beside them: each ride's end and every barrier that
 //                                                      stands in it, with the step it first stands after.
+//                                                      The rider waits through the show of the ride's first
+//                                                      chest, as the judged rider does.
 //                                                      Nothing of the judged list is read or written: no view
 //                                                      is set, no seed is passed over, a ride is kept as it ends
 //   --seed N        the first seed tried (default: `seed` of the config); with --ride, the one seed ridden
@@ -42,7 +44,7 @@ import { dirname } from 'node:path';
 import { args, at, mt, readJson } from './lib.mjs';
 import { ensureBuilt, launch, serveDist } from './browser.mjs';
 import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
-import { CLIP_ROUTES, CONFIG, configWindows, kindOf, secondOfStep, stepOfSecond, viewLacks } from './lib/views-read.mjs';
+import { CLIP_ROUTES, CONFIG, configWindows, kindOf, ROUTE_LEVEL_SECOND, secondOfStep, stepOfSecond, viewLacks } from './lib/views-read.mjs';
 import { ROUTE_PAGE_NEEDS, routeWalk } from './views.mjs';
 import { JUDGED_DIR, REPLAY_DIRS, checkFile, differenceWords, knownWords, openRules } from './lib/replay-run.mjs';
 import { findMoment } from './lib/judged-find.mjs';
@@ -62,8 +64,16 @@ const SECOND_PLACES = 3;
 export const MIDDLE_OF_LAND = 'middleOfFirstLand';
 /** The word of a plan's `level` for the level of the first land that ends with the land's lord. */
 export const LORD_OF_LAND = 'lordOfFirstLand';
+/**
+ * The word of a plan's `level` for the lowest level of the first land whose first boss is the land's Warlord in
+ * his plain form (the lead's ruling of Dec 7, 2026, 1:33 PM MT; game-plan/ENEMIES-bosses.md l.919 and l.921: one
+ * level of the land opens with the Warlord, a later one with his stronger form).
+ */
+export const WARLORD_OF_LAND = 'plainWarlordFirstOfFirstLand';
+/** The role of the boss the word WARLORD_OF_LAND asks for, as the data's rows of a level's fights name it (`row.role`). A name, no number. */
+export const WARLORD_ROLE = 'Warlord';
 /** The words a plan may name a level by. */
-export const LEVEL_WORDS = [MIDDLE_OF_LAND, LORD_OF_LAND];
+export const LEVEL_WORDS = [MIDDLE_OF_LAND, LORD_OF_LAND, WARLORD_OF_LAND];
 
 /**
  * Which rider rides each unit's views, which rule finds each view, and how long each clip is.
@@ -172,21 +182,35 @@ export const PLAN = {
     rider: 'none',
     views: {
       still1: 'lastBossMidFight', still2: 'lastHand', still3: 'chestSummary', still4: 'results', clip: 'chestIntoEvolution',
-      // THE DEFEAT INSIDE A RING WAITS (the lead's word of Dec 7, 2026, 2:54 AM MT, "C": "Seed 20261202 stays in
-      // every window; the four views of Defeat in a ring (screens-run still5 to still8) WAIT this round, waitsOn
-      // written back in the config ... made by your way A in the round after"): on the movers' join f53f743e the
-      // rider who has bought nothing passes the Powder-Badger's fight of the middle level on seed 20261202 (wide)
-      // and dies later outside a ring, so the seed's ride lacks the view, and by the rule of the one seed the
-      // seed would be passed over in every window. still5 to still8 (`defeatInRing`, one a window) and still9
-      // and still10 (the same rule with the list turned, on the two phones) are out of the plan; the config says
-      // on what each waits. To undo: write the six back here, each `defeatInRing`, and in `level` below, each
-      // MIDDLE_OF_LAND, and set `screens-run` again; way A is to let them ride apart (`apart`), each from the
-      // first later seed whose ride of the level in its window ends in a ring.
+      // THE DEFEAT INSIDE A RING, BY WAY A (the lead's words of Dec 7, 2026: 2:54 AM MT, "Seed 20261202 stays in
+      // every window; the four views of Defeat in a ring (screens-run still5 to still8) WAIT this round ... made
+      // by your way A in the round after"; 12:39 PM MT, "the pick of the boss builder ... taken by me as the
+      // working pick: level 8 of Land 1, its first boss, the Warlord at 3:30, rider none"). The six (still5 to
+      // still8, one a window; still9 and still10, the same rule with the list turned, on the two phones) ride
+      // APART (`apart` below), each from the first seed after the one seed whose ride of the level in its window
+      // ends in a ring, as the unit's own rider; the one seed stays in every window. A turned still's ride is
+      // its window's plain still's: the same level, rider, window and rule. The level is named by a word and no
+      // number (`level`, WARLORD_OF_LAND, the lead's ruling of 1:33 PM MT: the lowest level of the first land
+      // whose first boss is the land's Warlord in his plain form; no fall to another level where none is).
+      // WHY NOT THE MIDDLE LEVEL: there the search found the wide's ride at seed 20261206 and none for the iPad
+      // in the fifteen seeds 20261203 to 20261217 (eleven deaths outside a ring, four Clears; MEASURED Dec 7,
+      // 2026, 9:30 to 10:42 AM MT on the joined head c7b52d26 by `--set all --tries 20`, stopped by the lead's
+      // word; T57 went without the six).
+      // PICK (the words name way A and no more): a seed AFTER the one seed, as for every view that rides apart,
+      // also where the one seed's own ride ends in a ring; to undo, let the search begin at the one seed.
+      // PICK (the lead's word of 12:39 PM names "the working pick"; kit/07-QUALITY-BAR.md gives the Defeat in a
+      // ring no level): the level by the Warlord's role in the data's rows; to undo, name another word in
+      // `level` below. To undo way A: take the six out of `views`, `level` and `apart`, write their `waitsOn`
+      // back in the config and set `screens-run` again.
+      still5: 'defeatInRing', still6: 'defeatInRing', still7: 'defeatInRing', still8: 'defeatInRing', still9: 'defeatInRing', still10: 'defeatInRing',
       still11: 'knightThrown', still12: 'knightThrown', still13: 'knightThrown', still14: 'knightThrown',
     },
     level: {
+      still5: WARLORD_OF_LAND, still6: WARLORD_OF_LAND, still7: WARLORD_OF_LAND, still8: WARLORD_OF_LAND, still9: WARLORD_OF_LAND, still10: WARLORD_OF_LAND,
       still11: MIDDLE_OF_LAND, still12: MIDDLE_OF_LAND, still13: MIDDLE_OF_LAND, still14: MIDDLE_OF_LAND,
     },
+    apart: { still5: { rider: 'none' }, still6: { rider: 'none' }, still7: { rider: 'none' }, still8: { rider: 'none' }, still9: { rider: 'none' }, still10: { rider: 'none' } },
+    apartSaid: 'the lead\'s words of Dec 7, 2026, 2:54 AM MT ("Seed 20261202 stays in every window": the Defeat inside a ring by way A) and 12:39 PM MT (on the level whose first boss is the Warlord)',
     clipSeconds: 20,
     ruled: {
       clip: {
@@ -218,14 +242,20 @@ export const PLAN = {
  * The level a planned view rides: the data's first level, a new save's first Ride, unless the plan gives the
  * view a word (`level`). MIDDLE_OF_LAND is, of the levels of the first level's land in the data's order, the
  * middle one, the earlier of the two where the count is even. LORD_OF_LAND is the first of them that ends
- * with a lord, as `lordOf` reads a level (the riders' own reading: bots/command.ts, levelFactsOf). No level
- * is typed: a word the plan does not know is refused, and so is a land that does not hold the first level.
+ * with a lord, as `lordOf` reads a level (the riders' own reading: bots/command.ts, levelFactsOf).
+ * WARLORD_OF_LAND is the first of them, the land's lowest, whose first fight is the Warlord's in his plain
+ * form, as `firstBossOf` reads a level's first fight from the data's rows: its role (WARLORD_ROLE) and its
+ * flag of the stronger form (`row.strongerForm`; the data gives the two forms one role and one card, and
+ * tells them apart by the flag alone). A land with no such level is refused in a plain sentence, with no fall
+ * to another level, and so is a Warlord's row that does not say its form. No level is typed: a word the plan
+ * does not know is refused, and so is a land that does not hold the first level.
  * @param {string | undefined} word the plan's word for the view, or none
  * @param {string} first the data's first level
  * @param {string[]} land the levels of the first level's land, in the data's order
  * @param {(level: string) => boolean} [lordOf] whether a level ends with a lord; asked for LORD_OF_LAND alone
+ * @param {(level: string) => { role?: string, strongerForm?: boolean } | null} [firstBossOf] the row of a level's first fight, or null where it has none; asked for WARLORD_OF_LAND alone
  */
-export function levelOfWord(word, first, land, lordOf) {
+export function levelOfWord(word, first, land, lordOf, firstBossOf) {
   if (word === undefined) return first;
   if (!LEVEL_WORDS.includes(word)) throw new Error(`The plan names a level by the word "${word}", and the words there are for a level beyond the first are ${LEVEL_WORDS.join(', ')}.`);
   if (!Array.isArray(land) || !land.includes(first)) throw new Error(`The levels of the first land (${Array.isArray(land) ? land.join(', ') : 'none'}) do not hold the data's first level ${first}.`);
@@ -235,8 +265,26 @@ export function levelOfWord(word, first, land, lordOf) {
     if (lords === undefined) throw new Error(`No level of the first land (${land.join(', ')}) ends with a lord.`);
     return lords;
   }
+  if (word === WARLORD_OF_LAND) {
+    if (typeof firstBossOf !== 'function') throw new Error(`The word "${WARLORD_OF_LAND}" is asked with no reader of a level's first boss.`);
+    const his = land.find((level) => {
+      const row = firstBossOf(level);
+      if (row === null || row === undefined || row.role !== WARLORD_ROLE) return false;
+      if (typeof row.strongerForm !== 'boolean') throw new Error(`The first fight of the level ${level} is the ${WARLORD_ROLE}'s, and its row does not say whether he stands in his stronger form.`);
+      return row.strongerForm === false;
+    });
+    if (his === undefined) throw new Error(`No level of the first land (${land.join(', ')}) begins its fights with the ${WARLORD_ROLE} in his plain form.`);
+    return his;
+  }
   return land[Math.floor((land.length - 1) / 2)];
 }
+
+/**
+ * The reader of a level's first fight that WARLORD_OF_LAND is asked with: the fight's row as the data holds it
+ * (its `role`, its `strongerForm`), or null for a level with no fight.
+ * @param {{ level(id: string): { fights: { row: object }[] } }} data the rules' data
+ */
+export const firstBossRowOf = (data) => (level) => data.level(level).fights[0]?.row ?? null;
 
 /** The plan's word for the level of a unit's view, or undefined where it rides the data's first. */
 export const levelWordOf = (unit, view) => PLAN[unit]?.level?.[view];
@@ -337,7 +385,7 @@ const takesFingerIn = (cfg) => (name) => {
 
 /**
  * The planned clips of a route as the check holds them: for each, what the config holds (route, window, seed,
- * length, the ride of its level), the screens the plan says the route passes, and `fault`: null, or in words what the config lacks
+ * the level its route enters, length, the ride of its level), the screens the plan says the route passes, and `fault`: null, or in words what the config lacks
  * or where it parts from the plan. No browser is opened here.
  * @param {object} cfg config/showcase.json
  * @param {(window: string) => boolean} takesFinger
@@ -354,6 +402,7 @@ export function routeViews(cfg, takesFinger) {
         route: typeof held.route === 'string' ? held.route : null,
         window: typeof held.window === 'string' ? held.window : null,
         seed: Number.isInteger(held.seed) ? held.seed : null,
+        level: typeof held.level === 'string' ? held.level : null,
         lengthSeconds: typeof held.lengthSeconds === 'number' ? held.lengthSeconds : null,
         ride: typeof held.ride === 'string' ? held.ride : null,
         passes: [...(plan.passes?.[view] ?? [])],
@@ -413,9 +462,9 @@ export function ridesNamed(cfg, except = []) {
 
 /**
  * The page's walk held against a clip of a route: null where the built page passes every screen the plan names,
- * in the plan's order, enters a level on the config's seed, and the config holds for that level the ride the
- * rule gives (routeRideOf: a ride where a view names one, else none); else the words.
- * @param {{ unit: string, window: string | null, route: string | null, seed: number | null, ride?: string | null, passes: string[] }} view routeViews()
+ * in the plan's order, enters a level on the config's seed, that level the one the config holds, and the config
+ * holds for that level the ride the rule gives (routeRideOf: a ride where a view names one, else none); else the words.
+ * @param {{ unit: string, window: string | null, route: string | null, seed: number | null, level?: string | null, ride?: string | null, passes: string[] }} view routeViews()
  * @param {{ walked: string[], level: string | null, seed: number | null }} stands tools/views.mjs, routeWalk
  * @param {string[]} [named] the paths of the replays the views of a ride name (ridesNamed)
  */
@@ -427,6 +476,8 @@ export function routeFault(view, stands, named = []) {
   if (places.some((at, i) => i > 0 && at < places[i - 1])) return `the route ${view.route} in ${view.window} does not pass ${view.passes.join(', ')} in that order: ${went}`;
   if (stands.level === null) return `the route ${view.route} in ${view.window} enters no level: ${went}`;
   if (stands.seed !== view.seed) return `the route ${view.route} in ${view.window} enters ${stands.level} on the seed ${stands.seed}, and the config holds the seed ${view.seed}`;
+  // The level the config holds for the clip (routeViews; the set's own row holds none yet and writes the page's).
+  if (view.level !== undefined && view.level !== stands.level) return `the route ${view.route} in ${view.window} enters ${stands.level}, and the config holds ${view.level === null ? 'no level' : `the level ${view.level}`} for it; set ${view.unit} again`;
   const held = view.ride ?? null;
   const ride = routeRideOf(view, stands.level, named);
   if (held !== ride) {
@@ -595,7 +646,7 @@ async function ride(units, cfg, rules, ask) {
   const level = rules.sim.firstRideStart(rules.data).level;
   const bots = await rules.load(BOTS);
   const land = landOf(rules.data, bots.everyLevel, level);
-  const levelOf = (unit, view) => levelOfWord(levelWordOf(unit, view), level, land, (l) => bots.levelFactsOf(l, rules.data).lord);
+  const levelOf = (unit, view) => levelOfWord(levelWordOf(unit, view), level, land, (l) => bots.levelFactsOf(l, rules.data).lord, firstBossRowOf(rules.data));
   const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
   const measures = { ...(await traceMeasures(rules)), ...(await flashMeasures(rules)), picture: await pictureMeasures(rules), chestShow: await chestShowOf(rules) };
   // What the rule of the knight thrown is asked with: the death moment and the call of his flight, of the data and the rig.
@@ -680,6 +731,10 @@ async function ride(units, cfg, rules, ask) {
   // view's window, with the rider its line names, shows it. A ride two of them share is ridden once.
   const oneSeed = rides.length > 0 ? rides[0].seed : ask.seed;
   const others = [];
+  // What a ride that was let go lacked, by the ride's name, the rule and what the rule was asked: a view that
+  // asks the same of the same ride (a still with its list turned beside its window's plain still) is answered
+  // from here, and the ride is not ridden a second time.
+  const lackedBefore = new Map();
   for (const unit of units) {
     for (const [view, rule] of Object.entries(PLAN[unit].views)) {
       const apart = apartOf(unit, view);
@@ -691,6 +746,11 @@ async function ride(units, cfg, rules, ask) {
       for (let n = 1; n <= ask.tries && kept === null; n++) {
         const seed = oneSeed + n;
         const name = replayName(ofLevel, apart.rider, seed, window);
+        const asked = `${name}\n${rule}\n${JSON.stringify(askOf(unit, hz, view))}`;
+        if (lackedBefore.has(asked)) {
+          lacked.push(`seed ${seed}: ${lackedBefore.get(asked)}`);
+          continue;
+        }
         const known = others.find((r) => r.name === name);
         const made = known ?? await rideOnce(apart.rider, window, seed, ofLevel);
         try {
@@ -698,6 +758,7 @@ async function ride(units, cfg, rules, ask) {
           kept = made;
         } catch (e) {
           lacked.push(`seed ${seed}: ${e.message}`);
+          lackedBefore.set(asked, e.message);
           if (!known) say(made, `; LACKS ${unit} ${view} (${rule}): ${e.message}`);
         }
         if (kept !== null && !known) sayKept(made);
@@ -816,7 +877,10 @@ export function viewsSet(unit, cfg, found, folder) {
     else if (isRouteRule(f.rule)) {
       // The ride of the level is of this set alone: an earlier one goes where this set finds none.
       const { ride: _rode, ...rest } = kept;
-      out[name] = { ...rest, window: f.window, seed: f.seed, lengthSeconds: f.lengthSeconds, route: f.route, ...(typeof f.ride === 'string' ? { ride: f.ride } : {}) };
+      // The level the route enters on the built page and the second of it the clip first shows (ROUTE_LEVEL_SECOND):
+      // a view with a seed names its level and its second (kit/07-QUALITY-BAR.md l.97; the gate's reader holds
+      // one without them as set in part).
+      out[name] = { ...rest, window: f.window, seed: f.seed, level: f.level, second: ROUTE_LEVEL_SECOND, lengthSeconds: f.lengthSeconds, route: f.route, ...(typeof f.ride === 'string' ? { ride: f.ride } : {}) };
     }
     else {
       out[name] = { ...kept, window: f.window, seed: f.seed, level: f.level, second: f.second, ...(kindOf(name) === 'clip' ? { lengthSeconds: f.lengthSeconds ?? PLAN[unit].clipSeconds } : {}), ...(Number.isInteger(f.afterEnd) ? { afterEnd: f.afterEnd } : {}), ...(typeof f.end === 'string' ? { end: f.end } : {}), ...(typeof f.endMoment === 'string' ? { endMoment: f.endMoment } : {}), ...(typeof f.limit === 'string' ? { limit: f.limit } : {}), replay: `${folder}/${f.ride.name}` };
@@ -842,12 +906,22 @@ export function readmeEntries(text) {
   return out;
 }
 
+/** The words a README's last line begins with: when the folder's replays were last recorded, on which build and data. */
+export const LAST_RECORDED = 'Last recorded: ';
+/** The line of a README of this command that says when its replays were last recorded, or null where it holds none. */
+export function lastRecordedOf(text) {
+  return String(text).split('\n').findLast((line) => line.startsWith(LAST_RECORDED)) ?? null;
+}
+
 /**
  * The folder's README: a line a replay. `kept` are the lines of replays this run did not ride and a view of
  * the config still names (Map(name -> lines), as readmeEntries gives them), so that setting one unit keeps
- * the others' lines.
+ * the others' lines. `last` is the line of the README before that says when its replays were last recorded
+ * (lastRecordedOf): it stands where this run rode nothing, since a set of screens and routes alone records no
+ * replay and the line names the build that recorded them.
+ * @param {string | null} [last]
  */
-export function readme(rides, found, hz, buildCommit, dataHash, kept = new Map()) {
+export function readme(rides, found, hz, buildCommit, dataHash, kept = new Map(), last = null) {
   const lines = [
     '# The replays of the judged list',
     '',
@@ -865,7 +939,7 @@ export function readme(rides, found, hz, buildCommit, dataHash, kept = new Map()
     entries.set(r.name, [rideLine(r, hz, views), ...(r.wayOut === undefined ? [] : [wayOutWords(r.wayOut)]), ...(r.passedOver?.length ? [`  - Seeds passed over, in every window at once: ${r.passedOver.join(' | ')}.`] : []), ...(r.apart ?? []).map(apartLine)]);
   }
   for (const name of [...entries.keys()].sort()) lines.push(...entries.get(name));
-  lines.push('', `Last recorded: ${mt()}, build ${buildCommit || 'not said'}, data ${dataHash}.`, '');
+  lines.push('', rides.length === 0 && typeof last === 'string' && last.startsWith(LAST_RECORDED) ? last : `${LAST_RECORDED}${mt()}, build ${buildCommit || 'not said'}, data ${dataHash}.`, '');
   return lines.join('\n');
 }
 
@@ -931,9 +1005,10 @@ async function set(a) {
     const readmeFile = trial === null ? README : `${trial}/README.md`;
     const named = replaysNamed(cfg, folder);
     const ridden = new Set(made.rides.map((r) => r.name));
-    const earlier = existsSync(at(readmeFile)) ? readmeEntries(readFileSync(at(readmeFile), 'utf8')) : new Map();
+    const stood = existsSync(at(readmeFile)) ? readFileSync(at(readmeFile), 'utf8') : '';
+    const earlier = readmeEntries(stood);
     const kept = new Map([...earlier].filter(([name]) => named.includes(name) && !ridden.has(name)));
-    writeFileSync(at(readmeFile), readme(made.rides, made.found, made.hz, buildCommit, rules.data.hash, kept));
+    writeFileSync(at(readmeFile), readme(made.rides, made.found, made.hz, buildCommit, rules.data.hash, kept, lastRecordedOf(stood)));
     for (const file of readdirSync(at(folder))) {
       if (!file.endsWith('.json') || named.includes(file)) continue;
       rmSync(at(folder, file));
@@ -1112,23 +1187,48 @@ export function rideAsk(a, cfg, levels, riders) {
 export async function rideKept(rules, cfg, io, ask) {
   const hz = rules.data.stepHz;
   const start = await windowStart(rules, cfg, ask.window);
-  const replay = await recordRide(rules, io, { level: ask.level, rider: ask.rider, seed: ask.seed, start, buildCommit: ask.buildCommit ?? '' });
+  // The rider of a kept ride waits through the show of the ride's first chest, as the judged rider does (the
+  // lead's ruling of Dec 7, 2026, 5:54 AM MT: "made by your --ride (taught first to wait through the first
+  // chests show, red first)"; tools/lib/judged-ride.mjs, waitingRun), and the ride played again from its file
+  // must say so: a kept ride is a ride a player could have made, who sees a chest's show before he collects.
+  // To undo: drop `waitsFirstChest` here and the reading of the first chest below.
+  const replay = await recordRide(rules, io, { level: ask.level, rider: ask.rider, seed: ask.seed, start, buildCommit: ask.buildCommit ?? '', waitsFirstChest: true });
   const again = checkFile(rules, replay);
   if (!again.equal) throw new Error(`The ride of ${ask.level} (rider ${ask.rider}, seed ${ask.seed}, ${ask.window}) does not play again from its file: ${differenceWords(again)}`);
-  const { raises, hash, state } = raisesOf(rules, replay);
+  const { raises, hash, state, firstChest } = raisesOf(rules, replay, { chestShow: await chestShowOf(rules) });
+  const unwaited = firstChestFault(firstChest);
+  if (unwaited !== null) throw new Error(`The ride of ${ask.level} (rider ${ask.rider}, seed ${ask.seed}, ${ask.window}): ${unwaited}`);
   const end = await endScreen(rules, io, state);
   const name = replayName(ask.level, ask.rider, ask.seed, ask.window);
   const record = {
     file: name, level: ask.level, rider: ask.rider, seed: ask.seed, window: ask.window, capRow: start.capRow,
     dataHash: rules.data.hash, buildCommit: ask.buildCommit ?? '', steps: replay.steps, lengthSeconds: roundSecond(replay.steps, hz),
     end: { ...replay.end }, endScreen: end.title, hash, checkpoints: again.checkpoints, barriers: raises,
+    // The ride's first chest as the file played again shows it: the step it opens on, its places, how long a
+    // rider who waits leaves its reveal standing (`due`; null where it owes no show) and how long it stood
+    // (`stood`; null where the ride ends on it). null: no chest opens in the ride.
+    firstChest: firstChest === null ? null : { step: firstChest.step, places: firstChest.places, due: firstChest.due, stood: firstChest.stood },
   };
   return { name, replay, record };
 }
 
-/** One kept ride in a line: where it lies, how it ended, how many checkpoints it met again, how many barriers stood in it. */
+/**
+ * What a kept ride's record says of the ride's first chest (rideKept, `firstChest`), in words; '' for a record
+ * that says nothing of it (one written before the rider of a kept ride waited).
+ * @param {{ step: number, places: number, due: number | null, stood: number | null } | null | undefined} seen
+ */
+export function firstChestWords(seen) {
+  if (seen === undefined) return '';
+  if (seen === null) return 'no chest opens in it';
+  if (seen.due === null) return `its first chest (it opens on step ${seen.step}) owes no show`;
+  if (seen.stood === null) return `the ride ends on the reveal of its first chest (it opens on step ${seen.step})`;
+  return `the show of its first chest waited through (it opens on step ${seen.step}, its reveal stood ${seen.stood} steps)`;
+}
+
+/** One kept ride in a line: where it lies, how it ended, how many checkpoints it met again, how many barriers stood in it, and what became of its first chest. */
 export function keptLine(record, folder) {
-  return `${folder}/${record.file}: ${record.level}, rider ${record.rider}, seed ${record.seed}, ${record.window} (cap row ${record.capRow}): ${record.end.route} at step ${record.steps} (${record.lengthSeconds} s, world tick ${record.end.tick}), the screen ${record.endScreen}; ${record.checkpoints} checkpoints equal from its file, end hash ${record.hash}; ${record.barriers.length === 0 ? 'no barrier stands in it' : `${record.barriers.length} barrier${record.barriers.length === 1 ? '' : 's'} stood in it`}`;
+  const chest = firstChestWords(record.firstChest);
+  return `${folder}/${record.file}: ${record.level}, rider ${record.rider}, seed ${record.seed}, ${record.window} (cap row ${record.capRow}): ${record.end.route} at step ${record.steps} (${record.lengthSeconds} s, world tick ${record.end.tick}), the screen ${record.endScreen}; ${record.checkpoints} checkpoints equal from its file, end hash ${record.hash}; ${record.barriers.length === 0 ? 'no barrier stands in it' : `${record.barriers.length} barrier${record.barriers.length === 1 ? '' : 's'} stood in it`}${chest === '' ? '' : `; ${chest}`}`;
 }
 
 /**

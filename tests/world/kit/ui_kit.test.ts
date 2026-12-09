@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, PLACED, REDRAWN_STATUS, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, PLACED, REDRAWN_STATUS, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, cutOf as kitCutOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 import { licencesBesideFonts } from '../../../tools/lib/outside.mjs';
 
@@ -91,7 +91,11 @@ type Trimmed = { trimmed?: { from: [number, number] } };
  * that was cut at (`from`) and what the record's row held (`before`): as cut, it is the record's file too
  * (tests/world/kit/ui_kit.redrawn.test.ts holds the made picture and its row). */
 type Redrawn = { redrawn?: { from: [number, number]; of: string; before: Record<string, unknown> } };
-const asCut = (row: { file: string }): Uint8Array | undefined => ((row as Trimmed).trimmed === undefined && (row as Redrawn).redrawn === undefined ? files : untrimmed).get(row.file);
+/** A PICTURE LET GO AT A LAND'S LOAD SHIPS AS THE LOSSLESS WEBP OF ITS PNG (KIT 108; pipeline/art/ui_kit.mjs LOSSLESS;
+ * tests/world/kit/ui_kit.lossless.test.ts holds it px for px): as cut it is that PNG (`cutOf`), under the PNG's name (`made.was`). */
+const cutOf = (file: string): Uint8Array | undefined => (kitCutOf as (made: unknown, file: string) => Uint8Array | undefined)(made, file);
+const wasOf = (file: string): string => (made as unknown as { was?: Map<string, string> }).was?.get(file) ?? file;
+const asCut = (row: { file: string }): Uint8Array | undefined => ((row as Trimmed).trimmed === undefined && (row as Redrawn).redrawn === undefined ? cutOf(row.file) : untrimmed.get(wasOf(row.file)));
 /** The size a row's picture was cut at: its own, or what its row says it was before the trim or before it was painted again. */
 const sizeCut = (row: { size: [number, number] }): [number, number] => (row as Trimmed).trimmed?.from ?? (row as Redrawn).redrawn?.from ?? row.size;
 /** The height a piece cut again from its take is made at (assets-src/ui-kit/trim/asked.json, `recut`: its widest draw). */
@@ -562,18 +566,26 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     // KIT 53: the two-line name plate of a boss is one more, the kept name plate made taller of its own px with its studs at the middle (ui_kit.tall.test.ts).
     // KIT 71: the tall chest ribbon is one more, the kept ribbon as shipped made higher of its own px, pieces moved and cut, none mirrored (ui_kit.face_inset.test.ts).
     const TALLER = ['banner.danger.tall', 'plate.boss_name.tall', 'section.strip.iron.tall'];
+    // KIT 105: the name plate of the boss's bar with a larger lit face is one more, the record's own picture cut anew higher of its own px under the record's name; its `take` is the kit's own picture (ui_kit.lit.test.ts).
+    const LIT = ['plate.boss_name'];
     // KIT 101: the treasure show's four working pieces, each from a kept take: the coin's two views, the ray of light, the chest half open (ui_kit.treasure.test.ts).
     const TREASURE = ['chest.front.half.not_approved', 'coin.edge.not_approved', 'coin.face.not_approved', 'light.ray.not_approved'];
+    // KIT 110: the cut of a chosen tile for the chest's locks is one more, the kit's own picture of a chosen tile under a name of its own; its `take` is that picture (ui_kit.lock.test.ts).
+    const LOCK = ['well.art.chosen.lock'];
+    // KIT 117: the five status marks for the row under a boss's bar are five more, the marks painter's files byte for byte; the `take` of each is the reference it was cut from, a picked picture's byte copy (ui_kit.status.test.ts).
+    const STATUS = ['icon.status.bleed', 'icon.status.burn', 'icon.status.chill', 'icon.status.rot', 'icon.status.shock'];
+    // KIT 118: the six land badges of the found weapons are six more, the kit's own coin of the flame badge with the dark shape of the weapon's own shipped icon; the `take` of each is the kit's own picture of the flame badge (ui_kit.land_badges.test.ts).
+    const BADGES = ['icon.land_badge.falcon', 'icon.land_badge.glaive', 'icon.land_badge.hatchet', 'icon.land_badge.mire', 'icon.land_badge.ray', 'icon.land_badge.snare'];
     const PORTRAITS = Object.keys(PLACED as Record<string, unknown>);
     const TITLE = ['art.title.computer', 'art.title.ipad', 'art.title.rider', 'art.title.sideways_phone', 'art.title.upright_phone'];
-    const PICKED = [...CUT, 'art.title.rider', ...PORTRAITS];
-    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, ...TALLER, ...TREASURE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.guide_arrow.elite', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS].sort());
+    const PICKED = [...CUT, 'art.title.rider', ...PORTRAITS, ...STATUS];
+    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, ...TALLER, ...LIT, ...LOCK, ...STATUS, ...BADGES, ...TREASURE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.guide_arrow.elite', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS].sort());
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {
       const take = `${SRC}/${b.take}`;
-      // The take lies with the tool's files, and is the file the kit holds. A mirrored piece's is a picture of the kit, and so are a restyled one's and a taller one's.
-      expect(b.take, name).toMatch(PICKED.includes(name) ? /^original\/picked\// : MIRRORED.includes(name) || RESTYLED.includes(name) || TALLER.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
+      // The take lies with the tool's files, and is the file the kit holds. A mirrored piece's is a picture of the kit, and so are a restyled one's, a taller one's, the lock's cut's and a land badge's.
+      expect(b.take, name).toMatch(PICKED.includes(name) ? /^original\/picked\// : MIRRORED.includes(name) || RESTYLED.includes(name) || TALLER.includes(name) || LIT.includes(name) || LOCK.includes(name) || BADGES.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
       expect(sha(readFileSync(join(ROOT, take))), name).toBe(kit[name]!.take_sha256);
       // The game's file is the piece, byte for byte; its original, in the register and in the pack, is the take.
       const row = register.parts[name]!;
@@ -619,7 +631,7 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       expect(b.take, name).toBe(binds[CUT[0]!]!.take);
       picked ??= decodePng(readFileSync(join(ROOT, SRC, b.take)), b.take) as { width: number; height: number; data: Uint8Array };
       // Pixel for pixel a box of it: the piece's every px is the picture's px at one place, the same for all of them.
-      const cut = decodePng(Buffer.from(files.get(row.file)!), row.file) as { width: number; height: number; data: Uint8Array };
+      const cut = decodePng(Buffer.from(cutOf(row.file)!), row.file) as { width: number; height: number; data: Uint8Array };
       expect([cut.width, cut.height], name).toEqual(row.size);
       const places: string[] = [];
       for (let y0 = 0; y0 + cut.height <= picked.height && places.length < 2; y0++) for (let x0 = 0; x0 + cut.width <= picked.width && places.length < 2; x0++) {
@@ -700,7 +712,7 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       const rings = holds.map((held) => outline.outlines[held]!);
       expect(rings.every((ring) => Array.isArray(ring) && ring.length > 0), `${name}: its outlines ${holds.join(', ')}`).toBe(true);
       expect(outline.picture, name).toBe(b.take);
-      const cut = decodePng(Buffer.from(files.get(row.file)!), row.file) as { width: number; height: number; data: Uint8Array };
+      const cut = decodePng(Buffer.from(cutOf(row.file)!), row.file) as { width: number; height: number; data: Uint8Array };
       const [x0, y0] = placed.get(name)!;
       // THE BOX HOLDS HIM WHOLE: every point of the outlines lies in the box, deeper than the cleared rim from each side.
       const points = rings.flat();

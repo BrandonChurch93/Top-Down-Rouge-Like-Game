@@ -40,7 +40,9 @@ const LAY = a.lay === 'every' ? 'every' : a.lay === 'dense' ? 'dense' : a.lay ==
 const LINES = typeof a.lines === 'string' ? a.lines.split(',') : [];
 const capOf = (name) => (/phone/i.test(name) ? 'cap_phone' : /ipad|tablet/i.test(name) ? 'cap_ipad' : 'cap_computer');
 const OUT = typeof a.out === 'string' ? a.out : LAY === 'every' ? 'out/work/marks/pack-every' : LAY === 'dense' ? 'out/work/marks/pack-dense' : LAY === 'thin' ? 'out/work/marks/pack-thin' : LAY === 'bar' ? 'out/work/marks/pack-bar' : LAY === 'holed' ? 'out/work/marks/pack-holed' : LAY === 'slabs' ? 'out/work/marks/pack-slabs' : 'out/work/marks/pack';
-const PAGE = '/src/world/marks/dev/pack.html';
+// `--point-one`: the page at one pixel a point in every window, as it stood before MARKS 132 (pack.ts,
+// `?point=one`), for a proof of what that did to an older sheet; left out, the game's point of the window.
+const PAGE = '/src/world/marks/dev/pack.html' + (a['point-one'] === true || a['point-one'] === 'true' ? '?point=one' : '');
 
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',
@@ -94,7 +96,7 @@ try {
         const file = `${OUT}/${land}-${name}-${marks}-${pack}${line ? `-rim-${line}` : ''}.${STILL_KIND}`;
         writeFileSync(at(file), bytes);
         const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
-        facts.push({ file, land, window: name, width, height, marks, pack, line: line ?? null, rims, lay: LAY, cap: capOf(name), enemies: loaded.enemies, hazards: loaded.hazards, makers: loaded.makers, pxPerL: loaded.pxPerL, packs: loaded.packs, bytes: bytes.length, sha256: sha });
+        facts.push({ file, land, window: name, width, height, marks, pack, line: line ?? null, rims, lay: LAY, cap: capOf(name), enemies: loaded.enemies, hazards: loaded.hazards, makers: loaded.makers, pxPerL: loaded.pxPerL, pxPerPt: loaded.pxPerPt, packs: loaded.packs, bytes: bytes.length, sha256: sha });
         console.log(`pack still: ${file} ${width}x${height}, ${loaded.enemies} bodies, ${loaded.hazards} hazards, ${rims} rims over the bodies, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }

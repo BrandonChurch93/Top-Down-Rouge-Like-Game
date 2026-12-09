@@ -353,7 +353,7 @@ describe('Loose Drum: the push and the roll (l.57, l.59)', () => {
     b.pos = { x: ring.x, y: ring.y - ring.r / 2 };
     pushWest(f);
     expect(barriers(f)).toHaveLength(0);
-    expect(dr.solid).toBe(-1);
+    expect(dr.solid).toBeUndefined();
     expect(dr.shown).toBe(true);
     expect(dr.x).toBeCloseTo(x0, NEAR);
     const n = 20;
@@ -959,6 +959,44 @@ describe('Loose Drum: the Titan it strikes (l.57; ENEMIES-bosses.md l.161)', () 
     expect(f.state.clock.tick).toBeGreaterThanOrEqual(dr.until);
   });
 
+  it('a Charge whose run ends on a lying drum ends where its lane ends: the Titan is not set out of the drum, and stands to the bit where it stands with no drum there', () => {
+    // The run's end on the rim of the solid that stopped it (index.ts, endOnRim) is over the solids the run
+    // was asked by: the drum is low, the run goes over it, and it sets the Titan out of nothing.
+    const end = (withDrum: boolean): { at: Vec; gap: number; lying: number } => {
+      const f = titan();
+      smashed(f);
+      const dr = { ...drum(f) };
+      if (withDrum) {
+        // The drum's time is the test's own here, so that it still lies as the run ends: the bag's and the barrier's.
+        const longer = f.ctx.ticks(f.data.number('level_length_s'));
+        drum(f).until += longer;
+        barriers(f).find((x) => x.id === dr.solid)!.until += longer;
+      } else {
+        f.state.field.barriers = [];
+        tick(f);
+        expect(d(f).drums).toHaveLength(0);
+      }
+      until(f, () => own(f).phase === 'opening' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the opening');
+      const b = bossBody(f);
+      // The Titan west of the drum, its body a hair off the drum's side; the rider east, past the drum.
+      b.pos = { x: dr.x - half(f) - b.radius - NEAR, y: dr.y };
+      b.prev = { ...b.pos };
+      rideTo(f, { x: dr.x + half(f) + knight(f) * 2, y: dr.y });
+      tick(f);
+      expect(own(f).attack).toBe('charge');
+      untilPhase(f, 'strike', 'charge');
+      until(f, () => own(f).phase !== 'strike', 'the run\'s end');
+      return { at: { ...b.pos }, gap: solidGap(drumShape(f.ctx, dr), b.pos.x, b.pos.y, b.radius), lying: d(f).drums.filter((x) => x.way === 0).length };
+    };
+    const over = end(true);
+    const clear = end(false);
+    // The case meant: the drum still lies, and the Titan's body stands on it, deeper than a hair.
+    expect(over.lying).toBe(1);
+    expect(over.gap).toBeLessThan(-NEAR);
+    expect(over.at.x).toBe(clear.at.x);
+    expect(over.at.y).toBe(clear.at.y);
+  });
+
   it('a second drum on a Titan already staggered: one stagger, open to the later end, the times not added, and the next attack is told as it ends', () => {
     const f = titan();
     smashed(f);
@@ -970,7 +1008,7 @@ describe('Loose Drum: the Titan it strikes (l.57; ENEMIES-bosses.md l.161)', () 
     // The second drum is the test's own, rolling west at the Titan from a few ticks east of it.
     const b = bossBody(f);
     const ticksAway = [f, b, d(f)].length;
-    d(f).drums.push({ solid: -1, x: b.pos.x + b.radius + half(f) + stride(f) * (ticksAway + 0.5), y: b.pos.y, rollsX: true, until: f.state.clock.tick + staggerTicks(f), shown: true, way: -1 });
+    d(f).drums.push({ x: b.pos.x + b.radius + half(f) + stride(f) * (ticksAway + 0.5), y: b.pos.y, rollsX: true, until: f.state.clock.tick + staggerTicks(f), shown: true, way: -1 });
     until(f, () => d(f).drums.length === 0, 'the second drum breaks');
     const second = f.state.clock.tick;
     expect(d(f).brokeOn).toBe('titan');
@@ -1006,7 +1044,7 @@ describe('Loose Drum: the Titan it strikes (l.57; ENEMIES-bosses.md l.161)', () 
     expect(d(f).drums).toHaveLength(0);
     // The drum is the test's own (a Smash's own drum lies only from its end), rolling west at the Titan.
     const b = bossBody(f);
-    d(f).drums.push({ solid: -1, x: b.pos.x + b.radius + half(f) + stride(f) / 2, y: b.pos.y, rollsX: true, until: mark.endAt, shown: true, way: -1 });
+    d(f).drums.push({ x: b.pos.x + b.radius + half(f) + stride(f) / 2, y: b.pos.y, rollsX: true, until: mark.endAt, shown: true, way: -1 });
     tick(f);
     expect(d(f).brokeOn).toBe('titan');
     expect(d(f).hit).toBe(true);
@@ -1017,7 +1055,7 @@ describe('Loose Drum: the Titan it strikes (l.57; ENEMIES-bosses.md l.161)', () 
     expect(f.state.clock.tick).toBe(mark.endAt);
     expect(mark.phase).toBe('spent');
     // The Smash's own drum lies, as after any Smash.
-    expect(drum(f).solid).toBeGreaterThanOrEqual(0);
+    expect(drum(f).solid).toBeDefined();
     expect(drum(f).way).toBe(0);
     // The stagger, on the tick after the strike's last, over the Smash's open recovery.
     staggered(f);

@@ -15,12 +15,15 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { RIDES_OUT, RIDES_RECORD, WORDS, keptLine, main, rideAsk, rideKept, ridesRecord } from '../../tools/judged.mjs';
-import { barriersOf, factsOf, raiseBook, raiseWords, raisesOf, replayName } from '../../tools/lib/judged-ride.mjs';
+import { barriersOf, chestShowOf, factsOf, firstChestFault, raiseBook, raiseWords, raisesOf, replayName } from '../../tools/lib/judged-ride.mjs';
 import { REPLAY_DIRS, checkFile } from '../../tools/lib/replay-run.mjs';
 import { configWindows } from '../../tools/lib/views-read.mjs';
 import * as bots from '../../bots/index';
 import { CAP_ROW } from '../../bots/command';
+import * as showData from '../../src/app/chest-show/data';
+import * as showPlayer from '../../src/app/chest-show/player';
 import * as dataIndex from '../../src/data/index';
+import * as simState from '../../src/sim/contract/state';
 import * as sim from '../../src/sim/index';
 import { BARRIER_WHATS, solidCapsule, solidCircle } from '../../src/sim/contract/index';
 import type { BarrierAsk, Ctx, Modules, ReplayFile, State } from '../../src/sim/contract/index';
@@ -31,9 +34,12 @@ import * as windowRule from '../../src/ui/window-rule';
 /**
  * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
  * game: its last test rides a whole level through the real loop and plays the ride three times more (the
- * lead's rule of Dec 4, 2026, 1:22 AM MT: at least 240,000 for a test that rides the real loop).
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: at least 240,000 for a test that rides the real loop). Raised from
+ * 600,000 by the lead's ruling of Dec 7, 2026, 2:21 PM MT: the ride took 521.2 s run alone (MEASURED Dec 7,
+ * 11:38 to 11:55 AM MT, tests/capture on 2d99baa9) and 793.9 s beside a whole npm test (STATED by the floors
+ * builder, on 8915e724), so the old limit stood fifteen percent over the run alone. To undo: this one constant.
  */
-const RIDE_LIMIT_MS = 600_000;
+const RIDE_LIMIT_MS = 1_200_000;
 vi.setConfig({ testTimeout: RIDE_LIMIT_MS, hookTimeout: RIDE_LIMIT_MS });
 
 const ROOT = join(import.meta.dirname, '..', '..');
@@ -45,7 +51,10 @@ const levels = bots.everyLevel(data) as string[];
 const riders = [...bots.RIDER_NAMES] as string[];
 const firstLevel = sim.firstRideStart(data).level;
 const io = { read: (file: string) => readFileSync(join(ROOT, file), 'utf8') };
-const modules: Record<string, object> = { 'src/ui/window-rule.ts': windowRule, 'src/ui/hud-top.ts': hudTop, 'src/data/index.ts': dataIndex, 'bots/index.ts': bots, 'src/ui/flow.ts': flow };
+const modules: Record<string, object> = {
+  'src/ui/window-rule.ts': windowRule, 'src/ui/hud-top.ts': hudTop, 'src/data/index.ts': dataIndex, 'bots/index.ts': bots, 'src/ui/flow.ts': flow,
+  'src/app/chest-show/player.ts': showPlayer, 'src/app/chest-show/data.ts': showData, 'src/sim/contract/state.ts': simState,
+};
 const rules = { sim, data, load: async (file: string) => modules[file]! };
 
 type Raise = { id: number; what: string | null; owner: string; step: number; tick: number | null; until: number; x: number; y: number; inViewStep: number | null; endStep: number | null };
@@ -282,7 +291,7 @@ describe('the word that rides a level outside the judged list: one ride through 
   const folder = join(ROOT, 'out', 'work', 'tests', 'barrier-rides');
 
   it('rides the level in the window, keeps the replay under the judged name of its level, rider, seed and window, and its record says the end and the barriers the file holds', async () => {
-    const made = await rideKept(rules, cfg, io, { level, rider, seed: cfg.seed, window, buildCommit: 'a-test' }) as { name: string; replay: ReplayFile; record: Record<string, unknown> & { barriers: Raise[]; end: { route: string; tick: number } } };
+    const made = await rideKept(rules, cfg, io, { level, rider, seed: cfg.seed, window, buildCommit: 'a-test' }) as { name: string; replay: ReplayFile; record: Record<string, unknown> & { barriers: Raise[]; end: { route: string; tick: number }; firstChest: { step: number; places: number; due: number | null; stood: number | null } | null } };
     expect(made.name).toBe(replayName(level, rider, cfg.seed, window));
     expect(made.replay.start.level).toBe(level);
     expect(made.replay.seed).toBe(cfg.seed);
@@ -296,7 +305,8 @@ describe('the word that rides a level outside the judged list: one ride through 
     const again = checkFile(rules, file) as { equal: boolean; checkpoints: number };
     expect(again.equal).toBe(true);
     expect(again.checkpoints).toBeGreaterThan(0);
-    const read = raisesOf(rules, file) as { raises: Raise[]; hash: string; end: { route: string; tick: number } };
+    // Played once more for its barriers and, in the same play, for what became of its first chest.
+    const read = raisesOf(rules, file, { chestShow: await chestShowOf(rules) });
     const record = (JSON.parse(readFileSync(join(folder, RIDES_RECORD), 'utf8')) as { rides: (typeof made.record)[] }).rides[0]!;
     expect(record).toMatchObject({
       file: made.name, level, rider, seed: cfg.seed, window, dataHash: data.hash, buildCommit: 'a-test', steps: file.steps,
@@ -310,10 +320,25 @@ describe('the word that rides a level outside the judged list: one ride through 
       expect(raise.step).toBeLessThanOrEqual(file.steps);
       expect(Number.isInteger(raise.tick)).toBe(true);
     }
+    // THE RIDER OF A KEPT RIDE WAITS THROUGH THE SHOW OF ITS FIRST CHEST, as the judged rider does (the lead's
+    // ruling of Dec 7, 2026, 5:54 AM MT: "made by your --ride (taught first to wait through the first chests
+    // show, red first)"): the file played again says how long that chest's reveal stood, and it is the length
+    // a rider who waits leaves it standing; the record says the same. This ride must hold such a chest, or the
+    // lines below would prove nothing.
+    const seen = read.firstChest;
+    expect(seen).not.toBeNull();
+    expect(seen!.due).not.toBeNull();
+    expect(seen!.stood).toBe(seen!.due);
+    expect(firstChestFault(seen)).toBeNull();
+    expect(record.firstChest).toEqual({ step: seen!.step, places: seen!.places, due: seen!.due, stood: seen!.stood });
     const line = keptLine(record, 'a/folder') as string;
     expect(line.startsWith(`a/folder/${made.name}: ${level}, rider ${rider}, seed ${cfg.seed}, ${window}`)).toBe(true);
     expect(line).toContain(`${record.end.route} at step ${file.steps}`);
     expect(line).toContain(record.barriers.length === 0 ? 'no barrier stands in it' : `${record.barriers.length} barrier`);
+    expect(line).toContain(`the show of its first chest waited through (it opens on step ${seen!.step}, its reveal stood ${seen!.stood} steps)`);
+    // A ride in which no chest opens says so, and one whose first chest owes no show.
+    expect(keptLine({ ...record, firstChest: null }, 'a/folder')).toContain('no chest opens in it');
+    expect(keptLine({ ...record, firstChest: { ...record.firstChest, due: null, stood: null } }, 'a/folder')).toContain(`its first chest (it opens on step ${seen!.step}) owes no show`);
     rmSync(folder, { recursive: true, force: true });
   });
 });

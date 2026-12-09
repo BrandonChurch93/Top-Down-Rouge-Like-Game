@@ -1,3 +1,592 @@
+## Dec 8, 2026, 12:08 PM MT: THE KNIGHT'S MOST FOLLOWS THE BUILD AT THE PICK (the lead's order of 10:28 AM and its three lines of 10:30 AM), ONE SHA OVER MAIN c367cc51
+
+Branch `agent/rider-field-most-at-pick`, made from main c367cc5158ffb162fb0c11c1d3a884822a9460e4 (T59; my
+57363615 is an ancestor of it, MEASURED `git merge-base --is-ancestor`). MANIFEST not moved (MEASURED, `git diff
+--name-only c367cc51 HEAD -- src/data`: 0 paths). Never rebased, never forced. No ride stored. Free disk 3011 MB
+(MEASURED, `df -m`, 12:06 PM; under 4 GB, over 1,500 MB).
+
+THE COMMITS
+1. 51a607c86, THE RED FIRST: tests/sim/rider/most-at-pick.test.ts, on a made state (the real cards, weapons and
+   rider; a full build with Troll's Heart one rank under its cap, so the hand is Heart, Heal, Gold; two hands
+   queued, the second stands while the first is answered). MEASURED red on main c367cc51: 4 failed of 4, clauses (1) to (4) (the
+   most stood at the old figure at the gate of the pick; the Heal of the second hand gave the old most's share).
+2. 2e4d80291d81a07b17bc3c4ad97a9b18ce6039f5, THE CURE and clause (5) of the test:
+   - src/sim/rider/index.ts: the door `follow(state, ctx)`, which calls the rider's own followMaxHp (the lines his
+     doors of the world's tick already call; ruling O11 is in them: at zero health or under nothing is gained).
+     It tells no event and draws no number.
+   - the one call: src/sim/cards/index.ts, `grant`, after `weapons.rebuild` (the lead's reading, kept).
+3. this entry.
+
+THE CLAUSES OF THE TEST (one clause, one test; every expected number computed from the data and the build)
+(1) Troll's Heart taken from a hand while a second hand is owed: with the second hand standing and the world's
+    clock unmoved, rider.maxHp equals build.derived.maxHp and the health has risen by the same amount;
+(2) a Heal picked from that second hand gives full_build_heal of the NEW most (one riderHealed, its amount and
+    its source), and it is not the old most's share;
+(3) ruling O11 kept: a rider at zero health gains nothing by the rise, and his most follows all the same;
+(4) a grant as a chest makes it (the cards' door grant), the Heart new at its first rank: the most and the
+    health follow at once;
+(5) the door by the rider's own hand: follow after a rebuild moves the most and the health and tells no event;
+    a second call moves nothing of the state.
+The overflow (health never over the most) is not a clause of this file: it is followMaxHp's own line, held by
+the rider's older tests. STATED.
+
+FILES OUTSIDE MY FOLDERS (moved by the lead's order; the stubs' line lent by name at 10:30 AM)
+- src/sim/contract/modules.ts: `follow(state: State, ctx: Ctx): void;` beside heal, with the contract builder's
+  wording; not optional.
+- src/sim/contract/stubs.ts: `follow: nothing,` beside heal on the stub knight.
+- src/sim/cards/index.ts: `ctx.modules.rider.follow(state, ctx);` in grant after weapons.rebuild, and its comment.
+
+THE WAYS THE MOST CAN RISE WHILE THE WORLD STANDS, looked for by reading on c367cc51 (STATED)
+build.derived.maxHp is knight_health times min(max_health_mult_cap, 1 + the permanent health + the percent of
+relic_trolls_heart) (src/sim/weapons/stats.ts l.89). What can move it:
+- a rank of Troll's Heart: a rank rises only in the cards' `place` (src/sim/cards/hand.ts l.152), reached
+  through `grant` alone: a hand's pick, and a chest's rank (src/sim/chests/index.ts l.314 calls cards.grant; the
+  `slot.rank += 1` of chests l.148 is on a copy, for the legality of a row). Both are held by the one call.
+- a recipe (weapons.applyRecipe, makeRecipe): leaves a relic at its rank; it does not move the most.
+- the permanent ranks: the start's, set before the first tick (init); none is bought in a run.
+So grant, after the rebuild, holds every way I found. UNKNOWN: a way through a path I did not read (a dev page or
+a tool that writes build.slots by hand is not a player's way and is not looked at).
+
+WHAT MOVES IN PLAY (STATED by reading; the readers of rider.hp and rider.maxHp outside the rider are the field
+l.877 (hp <= 0), the cards l.157 (the Heal) and weapons/censer.ts l.30 (most less health, in step 7, after the
+rider's step 5 had followed anyway)):
+- a Heal picked from a hand that stands right after a pick of Troll's Heart now gives the new most's share;
+- the hash at a gate between the pick and the world's next tick (afterPick, a chest's gate) now holds the
+  followed most and health. From the world's next tick on the state is what it was, but for the next line.
+- TWO SUMS WHERE THERE WAS ONE: two ranks of the Heart taken in two hands in a row at one world tick were
+  health + (most2 - most0) once and are now (health + (most1 - most0)) + (most2 - most1). In floats the two can
+  differ in the last bit of the health (the most itself is the build's and does not differ); the cap
+  min(most, health + rise) makes no other difference. So YES, a last bit of the health can move on such a ride.
+  STATED, no test holds a case of it; none of the 21 stored rides shows it (below).
+
+MEASURED, each run alone on exactly 2e4d80291d81a07b17bc3c4ad97a9b18ce6039f5 (beside each only readings of its
+own log and of the clock)
+- `npx vitest run tests/capture/players-ride.test.ts`, 10:33:28 to 10:51:10 AM: 1 file, 33 passed, 0 failed,
+  0 skipped. The 21 stored rides (6 of replays/, 15 of judged/) are each played whole against their own
+  checkpoints there: NO STORED RIDE MOVES.
+- `/tmp/o-box/w1.sh`, 10:51:42 AM to 12:05:31 PM: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim
+  tests/no-clock.test.ts`: 968 files: 962 passed, 1 FAILED, 5 skipped (the five *.measure.test.ts of
+  tests/sim/boss, their owners' skips); 19132 tests: 19029 passed, 8 FAILED, 1 expected fail
+  (tests/sim/rider/way-out-door.test.ts l.143), 79 skipped, 15 todo; `npm run build` exit 0.
+  In it: tests/sim/rider and tests/sim/field 102 files of 102 passed (2097 tests, the one expected fail among
+  them); tests/sim/boss whole, no red; tests/sim/integration/stub-beside-real.test.ts 28 passed;
+  tests/no-clock.test.ts 2 passed; tests/sim/rider/most-at-pick.test.ts 5 passed.
+- THE ONE RED WAS MY CHECKOUT'S, NOT THE TREE'S: tests/sim/cards/outside-rides.test.ts, 8 failed of 52, each
+  on a script of assets-src ("assets-src: expected 0 to be greater than 0"; five *.mjs "gone and still has a
+  row"). My sparse checkout held of assets-src the *.json alone, so the walk found no script there. I added
+  the code files of assets-src to the checkout (22 files, 152,970 bytes: *.mjs, *.ts; no file of the repo
+  moved, `git status` empty) and ran the file again alone, 12:06:04 to 12:06:10 PM: 1 file, 52 passed,
+  0 failed, 0 skipped. The whole run was not run a second time: its count above is the count it gave.
+NOT RUN: npm test whole (the plan-values check and the tests outside tests/sim, but for the three files
+named); npm run bots and every table; the play proof; no film, no still; the bed of the contract builder
+(fc4f8f9e is not under me), so his 21 faults are not seen gone by me; a ride with two Hearts in two hands.
+UNKNOWN: whether a ride recorded after this lands differs from one recorded before in a checkpoint between a
+Heart's pick and the next tick (it must, where such a gate is hashed; none of the 21 stored has one that moves).
+
+LANDS WITH: nothing; it stands on main c367cc51 alone. The contract builder's bed guard
+(tests/sim/integration/bed.ts l.357, on his fc4f8f9e) is the test that asks it of every gate.
+PICKS: none new (the time of the follow is the lead's ruling, not a pick of mine).
+
+OWED FROM DEC 7, said here so that it stands in one history: the gate on 57363615 (the hand-in of 8:24 AM over
+the joined head c7b52d26), alone, 8:24:20 to 8:36:53 AM Dec 7 (STATED here from my mail of 8:37 AM; the log is
+gone): tsc exit 0; tests/sim/rider and tests/sim/field 101 files passed, 2091 passed, 1 expected fail, 0 failed;
+build exit 0.
+
+THE CONTRACT BUILDER'S OFFER (his mail of 12:23 AM Dec 8: `liesInSolid` of src/sim/contract/solids.ts in place
+of my own lines of `within`, src/sim/field/barriers.ts l.51). It is on main (solids.ts l.258) and reads the
+same sum as mine (STATED, the two read side by side). MY CHOICE: I take it, so there is one copy, with my pick
+and its comment kept at `within`; NOT in this sha, which is the order's one small piece. It is a piece of its
+own (barriers.ts alone, the gate run on it) for the round the lead names.
+
+O1880 (the mapper's, 11:22 PM Dec 7: the rider sends riderHit.pos): closed by 7e84529b, which is in db3a56ce
+and landed with main.
+
+## Dec 7, 2026, 8:23 AM MT: OVER THE JOINED HEAD c7b52d26: THE ONE LINE (RIDES_WITH), THE THREE COMMENTS, AND THE MEASURES OF THE MERGE eab57615
+
+Branch `agent/rider-field-over-t56`. MANIFEST not moved (as the joined head has it). Never rebased, never
+forced. Free disk 3139 MB (MEASURED, `df -m`, 8:23 AM; under 4 GB, over 1,500 MB). No ride stored by me.
+
+THE COMMITS over eab57615 (the hand-in of 8:00 AM, which is in the joined head)
+1. 93f199cc, three comments, "22 of 25 warnings" turned to "22 of 26" as kit/addenda/048 l.46 reads (the slip
+   was mine): src/sim/rider/index.ts l.344, tests/sim/rider/camera-shown.test.ts l.10,
+   tests/sim/rider/camera-warning-aim.test.ts l.8. Comments alone.
+2. 1bfd5f97, the merge of the joined head c7b52d2602a17839a6836648be77210ce1a33e25 (trial/t57-join) under
+   them: automatic, no path closed by hand; the merged tree differs from c7b52d26 in those three comments alone
+   (MEASURED, `git diff --cached --name-status c7b52d26` before the commit).
+3. the one line: tests/sim/rider/way-out-door-rides.test.ts, `makeMind({ ...RIDES_WITH, data, seed: r.seed,
+   ...` with RIDES_WITH imported beside makeMind from bots/policy, and a comment at the call that says why it
+   takes it (the lead's ruling of 5:54 AM and yes of 6:01 AM; the riders builder's ask of 5:56 AM): the measure
+   is of the askings of the way out on the rides the riders ride and needs no knight at the boss's body.
+   STATED from bots/policy.ts l.248 of this tree: RIDES_WITH is `{}` in this round, so the ride of this file
+   is the ride it was; no count of a ride is an expected number there.
+4. this entry.
+
+MEASURED ON THIS TREE (1bfd5f97 with the one line; alone, 8:22:41 to 8:23:14 AM): `npx tsc --noEmit` exit 0;
+`npx vitest run tests/sim/rider/way-out-door-rides.test.ts tests/sim/rider/camera-shown.test.ts
+tests/sim/rider/camera-warning-aim.test.ts`: 3 files passed, 37 passed, 0 failed, 0 skipped.
+NOT RUN on this tree when this entry was written: the gate (rider and field whole, build), integration,
+contract, npm test whole. The gate is run after the hand-in and its end mailed.
+
+THE MEASURES OF THE MERGE eab576154f8b77a0fce9f6f7b47957d955928b07 (c1274b26, the landed main of T56, merged
+under 81ac4f03; they stood only in my mails of 7:43, 8:00 and 8:04 AM until now), each run alone:
+- The gate, 7:42:58 to 7:55:46 AM: tsc exit 0; `npx vitest run tests/sim/rider tests/sim/field`: 101 files
+  passed, 2091 passed, 1 expected fail (way-out-door.test.ts l.143), 0 failed, 0 skipped; `npm run build` exit 0.
+- `npx vitest run tests/sim/integration tests/sim/contract`, 7:55:57 to 8:03:50 AM: 138 files passed, 1121
+  passed, 0 failed, 37 skipped, 4 todo.
+- `tests/sim/integration/stored-rides.test.ts` alone, 7:19:59 to 7:20:22 AM: 1 file, 2 passed, 0 failed,
+  0 skipped. It plays the shortest ride of the data set (replays/la1-1-death.json, 13,599 steps): green under
+  the side rule.
+- THE 17 STORED RIDES UNDER THE SIDE RULE, a probe (a vitest file of mine, not committed), each ride played
+  from its file by playReplay with the real modules and held against its own checkpoints and end, 7:21:06 to
+  7:37:30 AM: 17 of 17 are of this tree's data set (136ea754, build 0e7026a4d); ends 17 of 17 the same; 14
+  rides meet every checkpoint; THREE MOVE, one checkpoint each, every later checkpoint the same again:
+  - judged/la1-1-none-seed-20261202-ipad.json, checkpoint 62 of 118 (counted from 0), gate tick 27129, beforeChest;
+  - judged/la1-1-none-seed-20261202-phone-sideways.json, 34 of 115, gate tick 14251, livePlay;
+  - judged/la1-1-none-seed-20261203-wide.json, 118 of 121, gate tick 39317, livePlay.
+  None of replays/ moves (6 of 6).
+- THE MOVER IS THE SIDE RULE ALONE: those three and two more (judged/la1-5-none-seed-20261202-ipad.json,
+  judged/la1-5-none-seed-20261202-phone-sideways.json) played with src/sim/rider/index.ts of db3a56ce put over
+  the merged tree (O297's reader and O199's sender in, the side rule out), 7:37:57 to 7:42:28 AM: every
+  checkpoint met, ends the same. Taken out again.
+STATED: the three are the wider hash (the kept steps' sides, own.rode f and t, held for rider_stop_s after a
+turn) falling on a checkpoint; all later checkpoints and the ends agree, so nothing of the ride itself moved.
+UNKNOWN: the rides the capture builder records on the joined head (the boss cure moves them too, the lead's
+word of 7:59 AM); none of them is played here.
+PICKS: none new.
+
+## Dec 7, 2026, 5:19 AM MT: THE HOLED HAZARD'S RIDE TESTS (the lead's word of 3:37 AM, item 4), ONE SHA OVER 0c7d8544, TESTS ALONE
+
+Branch `agent/rider-field-holed-rides`, made from 0c7d8544e5d89bb0cdb1551bd7db3919e36d3c8d (the side at the
+let-go). MANIFEST not moved. No file of src/ touched: tests alone. Never rebased, never forced. Free disk
+3214 MB (MEASURED, `df -m`, 5:19 AM; under 4 GB, over 1,500 MB).
+
+NO FAULT SHOWN. Every clause is green on the rider as he stands, and each is shown to bite by a mutant (below).
+
+WHAT IT HOLDS
+1. `tests/sim/rider/holed-ride.test.ts`, new, 5 tests, on the real loop (createSim, every real module, the
+   bed's start and first seed; limits RIDE_LIMIT_MS and TEST_LIMIT_MS by name). The plan: game-plan/boss-cards/
+   LA7-gloaming-glade.md l.53 (the strip `boggart.lee_width_L` wide) and l.54 ("the band passes on both sides
+   of the stone and the strip behind it stays safe"). No module lays a holed shape yet, so the band is laid by
+   the file's own hand with the contract's maker (addHazard, no cast): a pool about his place with the strip
+   cut through it, laid on the call after his first steer (addendum 042), his health filled before each call.
+   - the plan's lines: the two sentences are read off the card; his hurt circle is narrower than the strip.
+   - (a) THE STILL KNIGHT in the strip: wholly in it on every tick of the band's life (three safety windows),
+     not hit by it once; the same ride under the band with the hole filled (wholeOf) hits him on every tick
+     his safety has run out, more than once.
+   - (b) THE STILL KNIGHT under the band beside the strip is hit the same way: the hole spares nothing outside.
+   - (c) he rides ACROSS (band, strip, band): a hit of the band lands only on a tick he does not lie wholly in
+     the strip (bodyInBox of the hole at his place, his hurt radius); on every tick he does not and his safety
+     has run out a hit lands; hit before the strip, not once in it though his safety had run out there, hit
+     again past it.
+   - (d) O199 on those rides: every hit of the band carries `pos` equal to the contract's hitPlace of the
+     shape at his place on that tick, and no `pos` strays (riderHitPosStrays).
+   - (e) a slow patch with the same hole (BriarSpeedShare): against the same steers with no patch, his speed
+     on each tick is the share of his own while his ground pivot (radius none, the place the tick began at) is
+     under the patch, and his own while it is in the strip; both kinds of tick are met.
+2. `tests/sim/rider/helpers.ts`: `hazard` takes a HazardShape (it took AnyShape). `tests/sim/rider/
+   holed.test.ts`: the cast `past` is gone, 9 calls hand the holed shape as it is. `tests/sim/rider/
+   hit-pos.test.ts`: `laid as AnyShape` is gone. No expect of these files moved; tsc holds that no cast is
+   needed since the contract's flip.
+
+MEASURED (my machine, each run alone, nothing beside it)
+- The ride's own figures, read by a probe line in the test and taken out again (STATED until a test holds
+  them, and the tests hold each as a clause, not as a typed number): (a) filled, 3 hits in 90 ticks, the first
+  on the band's first tick; (b) 3 hits; (c) 111 ticks, 22 wholly in the strip, hits at ticks 2 and 32
+  (standing), 76 (the first tick past the strip) and 106; (e) 119 steers, 56 ticks slowed, 32 at his own speed.
+- THE CLAUSES BITE, five mutants of src/sim/rider, each put in, the file run, and taken out (the tree is
+  clean of them: `git status` shows tests alone):
+  - the hole ignored (geometry.ts, shapeTouchesRider reads shape.of): (a), (c), (e) red; 3 failed, 2 passed.
+  - the hole spares the whole shape: (b), (c), (e) red; 3 failed, 2 passed.
+  - the hole asked at the tick's first place, not his place: (c) red; 1 failed, 4 passed.
+  - the hole asked of his pivot, not his hurt circle: (c) red; 1 failed, 4 passed.
+  - the hazard's hit names no place (index.ts): (a), (b), (c) red; 3 failed, 2 passed.
+- The file alone on the finished tree: `npx vitest run tests/sim/rider/holed-ride.test.ts
+  tests/sim/rider/holed.test.ts tests/sim/rider/hit-pos.test.ts`: 3 files, 27 passed, 0 failed.
+- The gate, alone, 5:06:57 to 5:18:54 AM: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/rider
+  tests/sim/field`: 101 files passed, 2091 passed, 1 expected fail (way-out-door.test.ts l.143, a named limit),
+  0 failed, 0 skipped; `npm run build` exit 0.
+
+NOT RUN: `npm test` whole (the plan-values check and the other seats' folders); tests/sim/integration and
+tests/sim/contract (no file of src/ moved; they were run on 0c7d8544: 135 files, 134 passed, 1 failed, the
+stored-rides red the lead holds). No stored ride played: no rule moved.
+UNKNOWN: the Boggart's own band (the boss builder's): its shape is a ring's band with the strip behind a
+stone, not this file's pool; the rider's rule is asked through the contract's one reading (touchesHoled)
+either way, but the real band has not ridden here.
+PICKS: none new.
+STATED, for the contract builder (a low line sent): tests/sim/integration/hazard-holed-ride.test.ts steers
+with COMPASS[0] (1, 0) as the input's x, y; the input is on the grid of STEER_GRID (1000), so that knight
+rides at a thousandth of a tilt. His clauses hold; the ride is nearly a stand.
+
+## Dec 7, 2026, 5:00 AM MT: THE SIDE AT THE LET-GO, SAID WHOLE (the lead's rulings of 3:58 AM and 4:11 AM), ONE SHA OVER db3a56ce
+
+Branch `agent/rider-field-let-go-side`, made from db3a56ceeab307efed7e095e6ecaa36d96befc7b (O199's sender).
+MANIFEST not moved. No word of the contract. Never rebased, never forced. Free disk 3215 MB (MEASURED, `df -m`,
+5:00 AM; under 4 GB). For the round after, to be joined BEFORE that round's one recording of the stored rides.
+
+THE COMMITS
+1. 92e5a4fe, RED FIRST: `tests/sim/rider/let-go.test.ts` gains (k) to (o).
+2. 77a20b36, the rule: `src/sim/rider/index.ts` (Rode, letGo, remember, three lines of move) and R102 (c)'s
+   narrowed compare in `tests/sim/rider/face-told.test.ts`.
+3. 300618e2, the lead's clause of 4:11 AM: two more tests in face-told.test.ts.
+4. this entry.
+
+THE RULE (the lead, 3:58 AM: "Each kept step remembers the side his PICTURE showed at its end and the side
+told on it if any; at the let-go his picture is the one of the step looked back at, with any telling since
+laid over it; a side told that stands rules after it, as now.")
+- Rode.f is now rider.facing as the step left it (it was the steering's own carried side, or none); Rode.t is
+  rider.faceTold on that step, a key absent where none was told. NO_SIDE is gone.
+- letGo: where he is turned back (as before: his last step steered, the step rider_stop_s before it ridden),
+  his picture is the side of that step, or the last side told on a step since. Where the way is kept as built
+  (a tap, the first ride after a carry, one who never rode) nothing of his picture is touched.
+- It is rule 5 of addendum 046 said whole and closes its line 41. One rule for: a turn to the other side (as
+  before), THE CASE SEEN (a ride straight up or down, a sideways roll at the lift), and the two I named at
+  3:56 AM: a side a telling left him, with a roll toward the side he once rode to (i) and toward the side the
+  telling left (ii; there the old letGo itself turned his picture, a fault of my pick 2 of Dec 6).
+PICKS: none new. ONE PICK RETIRED: the second PICK of letGo's comment (the side goes back with the way) is now
+the lead's ruling, quoted there; the first (the way kept is his heading whole) stands as it was.
+
+THE TESTS
+`tests/sim/rider/let-go.test.ts` (16 tests; (a) to (j) untouched):
+- (k) THE CASE SEEN: he stood with the start's side, or with a side he rode to and stood on; straight up and
+  straight down; every roll of the file's steerings that shows a side; 1 to rider_stop_s steps: his picture
+  shows the roll's side while he steers and the side he stood with from the lift on; the way is the straight.
+- (l) rode to a side, a telling left him the other, straight on, a roll toward the side once ridden: the side
+  the telling left. (m) the same with a roll toward the side the telling left: nothing turns (no riderTurned).
+- (n) THE STILL KNIGHT: he who never rode, with either side, nothing told: his side, his way and no memory
+  through twice the longest look back; no riderTurned. It holds on the old tree too (a guard, not a red).
+- (o) a telling since is laid over it: a side told for some of his last steps and taken away, then a roll or
+  straight on, all inside the look back: he keeps the told side.
+`tests/sim/rider/face-told.test.ts`, R102 (c) (the lead's (A) of 4:11 AM; MY OWN test, ONE EXPECT NARROWED):
+- as written the compare is RED under the rule (MEASURED 4:11 AM, the file alone: 1 failed, 9 passed): the
+  memory lies in state.rider.own and holds the told side. The compare now leaves out, by name, `f` and `t`
+  of each kept step, and nothing else; the ways of the kept steps and every other key of him stay compared,
+  and the test counts that there were kept steps to compare. R102 (c)'s words stand: his place, his speed,
+  his heading, his rear hoof point and the view are the ride's.
+- new: on a ride with NO side told all of state.rider compares equal on every tick, the memory whole with it.
+- new: on a ride with a side told every kept step holds that side as `f` and as `t`.
+MY WRONG LINE OF 3:56 AM (corrected 4:07 AM): I wrote that R102 (c)'s test does not read the memory. It does.
+
+MEASURED (Dec 7, 2026, MT; each run alone, niced, nothing beside it)
+- RED on db3a56ce, 4:09 AM, let-go.test.ts alone: 4 failed ((k), (l), (m), (o)), 12 passed.
+- GREEN, 4:13 AM, face-told and let-go: 2 files, 28 passed.
+- THE GATE on 300618e2, 4:40:28 to 4:52:28 AM: `npx tsc --noEmit` 0; `npx vitest run tests/sim/rider
+  tests/sim/field` 100 files passed, 2086 tests passed, 1 expected fail, 0 failed; `npm run build` 0.
+- `npx vitest run tests/sim/integration tests/sim/contract` on 300618e2, 4:52:41 to 4:59:30 AM: 135 files,
+  134 passed, 1 failed; 1113 tests: 1071 passed, 37 skipped, 4 todo, 1 failed. THE ONE RED is
+  stored-rides.test.ts, replays/la1-1-death.json, 18 against 40: the red already under this branch, the
+  let-go of Dec 6 against rides recorded before it (MEASURED 4:12 AM: with letGo and remember made to do
+  nothing, a mutant thrown away, that file is green, 2 passed). The lead's word of 4:17 AM: leave it; the
+  rides recorded with the let-go land with the round; after the landing I merge main and run it alone.
+
+THE STORED RIDES, MEASURED BY A PROBE I PLAYED (never committed; I recorded none)
+The inputs of all 16 stored rides of my tree (11 of judged/, 5 of replays/; all of data set 0d23a57c, recorded
+before the let-go) through createSim with every real module, the state's hash and his facing taken at EVERY
+step, on db3a56ce's rider (4:27:10 to 4:39:51 AM) and on this rule (4:13:57 to 4:27:00 AM); 540,683 steps.
+- THE ENDS: 16 of 16 the same (route, tick, gold, level, kills), and the last step's hash the same.
+- A CHECKPOINT MOVES IN 1 OF 16: replays/la1-5-all-seed-0.json, 1 of its 50 (gate tick 6925, livePlay): it
+  falls on a step where the memory differs. In the other 15, 0 checkpoints move.
+- THE STATE'S HASH DIFFERS on 513 of 540,683 steps, in 10 of the 16 rides, in runs of 7 to 34 steps (42 runs):
+  judged/ la1-1 ipad 16, la1-1 phone-upright (1202) 10, la1-1 wide (1202) 13, la1-1 phone-upright (1203) 29,
+  la1-10 ipad 111, la1-5 phone-upright 7, la1-5 wide 31; replays/ la1-1-all 106, la1-1-none 16, la1-5-all 174.
+  No step differs in 6: judged/ la1-1 phone-sideways, la1-1 wide (1203), la1-5 ipad, la1-5 phone-sideways;
+  replays/ la1-1-death-revive, la1-1-death.
+- HIS PICTURE DIFFERS on 18 steps of one ride: replays/la1-5-all-seed-0.json, steps 7367 to 7384 (the case
+  seen, met once: the old rule showed the roll's side, this rule the side he had), until his next sideways
+  steering. In the other 15 his facing is the same on every step. No ride tells a side (0 inputs `face`).
+- MY GUESS OF 3:56 AM ("most of the eleven" move) WAS WRONG: one checkpoint of one ride.
+- WHAT THIS DOES NOT MEASURE: these rides are already parted from their files by the let-go of Dec 6, on both
+  trees, so I measured tree against tree, not tree against file. The 17 rides recorded with the let-go (the
+  capture builder's, build 0e7026a4d, data set 136ea754) are not on my tree: NOT PLAYED, UNKNOWN which of
+  them move; by the above I expect few, a guess.
+
+THE WIDER HASHES, in my own words (STATED from the code, and the probe above agrees)
+- Every step of a ride from rest while his steering has shown no side yet, and for rider_stop_s + 1 steps
+  more at most: the memory holds his picture's side there where it held none before.
+- Every let-go that meets a case: his facing is other than the old rule's from that step until his next
+  sideways steering past facing_flip_deadzone.
+- Every kept step on which a side is told (the key `t`), and every kept step where his picture's side is not
+  the side his steering last showed (a telling, or one that left).
+- A state in which he has stood for more than rider_stop_s steps holds no memory, as before ((i) holds).
+
+NOT RUN: the whole `npm test` (the plan-values check, and vitest beyond tests/sim/rider, tests/sim/field,
+tests/sim/integration, tests/sim/contract); the contract builder's tests/sim/integration/let-go-ride.test.ts
+(not on this tree; his clause turns on this sha); `npm run replay`; `npm run bots`; no page, no film.
+UNKNOWN: how it looks under a thumb; which of the 17 rides recorded with the let-go move.
+
+## Dec 7, 2026, 4:05 AM MT: O199, THE SENDER OF THE PLACE A HIT CAME FROM (riderHit.pos), ONE SHA OVER 65b58c12 (the lead's word of 3:37 AM)
+
+Branch `agent/rider-field-o199-sender`, made from 65b58c120118d92e9f44601d5adc5f103433a8ef. The contract's part
+4b88ec4a6ef1dd6015eb6b20e7ff6af3637d2ede ALREADY LIES UNDER it (MEASURED, `git merge-base --is-ancestor`: true;
+it came in by my merge 1b830a09b); nothing was merged for this row. MANIFEST not moved. Never rebased, never
+forced. Free disk 3242 MB (MEASURED, `df -m`, 4:05 AM; under 4 GB). For the round after the movers round.
+
+THE COMMITS
+1. fc1f552f, RED FIRST: `tests/sim/rider/hit-pos.test.ts` alone.
+2. 7e84529b, the sender: `src/sim/rider/index.ts`, three places and one import, nothing else.
+3. this entry.
+
+THE RULE AS BUILT (the contract's words: src/sim/contract/events.ts at `riderHit`, modules.ts at
+`RiderHit.pos`, hits.ts `hitPlace`; the plan: game-plan/BALANCE-feel.md l.252, "away from the attacker";
+kit/REQUESTS.md l.25, R9)
+- `land` sends the event riderHit with `pos`, a pair of the event's own, where the hit names a place; with
+  none the key is left out. The place is read for nothing else: no damage, no timer, no state.
+- A body's touch (takeHits, the contact caller): the place of the body whose touch it was, on that tick.
+- A mark or a shot (takeHits, the hazard caller): `hitPlace(h.shape, r.pos.x, r.pos.y)` of the contract, the
+  one reading, at his place on the tick it lands. An owner that stands, one that is gone and none read alike.
+- `rider.hurt`: the hit is passed on as handed, so a place its maker names is sent, and none stays none. No
+  module calls rider.hurt today (MEASURED by rg over src, 3:38 AM).
+PICKS: none new.
+
+THE TEST (`tests/sim/rider/hit-pos.test.ts`, seven tests; limits named: RIDE_LIMIT_MS 240,000 for the ride,
+TEST_LIMIT_MS 60,000 for the read of the plan and the contract)
+- the plan's line and the contract's words are read from their files;
+- a touch names the body's place, a pair of its own (the body moved after: the event's pair stands);
+- a mark or a shot names hitPlace for a circle, a ring, a sector, a capsule, a box and a holed shape, each with
+  an owner that stands, one that is gone and none;
+- at his place on the tick it lands: one lane, two knights, two places;
+- rider.hurt: a place is sent on as a pair of the event's own; with none the event holds no key `pos`;
+- the same state hash with a place and with none;
+- THE REAL LOOP, with the still knight: the bed's start and first seed, one steer, then none, health filled
+  each tick, until five touches land: no riderHit strays (riderHitPosStrays), every touch names a place within
+  the touching body's radius and rider_hurt_radius_L of him.
+No expected number is typed: places are the bodies' own or hitPlace's, sizes are settings.
+
+MEASURED (Dec 7, 2026, MT; each run alone, niced, nothing beside it)
+- RED on 65b58c12, 3:40 AM, the file alone: 5 failed, 2 passed (the two that pass hold the words read and
+  that no state moves, which a tree with no sender also meets).
+- GREEN on the sender's tree, 3:41 AM, the file alone: 7 passed.
+- THE GATE on the sender's tree (uncommitted then, the same bytes as 7e84529b), 3:42:41 to 3:54:47 AM:
+  `npx tsc --noEmit` 0; `npx vitest run tests/sim/rider tests/sim/field` 100 files passed, 2078 tests passed,
+  1 expected fail, 0 failed; `npm run build` 0.
+- `npx vitest run tests/sim/integration tests/sim/contract/rider-hit-pos.test.ts` on 7e84529b, 3:57:27 to
+  4:04:12 AM: 42 files, 41 passed, 1 FAILED; 427 tests: 385 passed, 37 skipped, 4 todo, 1 failed. The bed asks
+  riderHitPosStrays of every event of every ride there: no fault of it.
+- THE ONE RED IS NOT THE SENDER'S: `tests/sim/integration/stored-rides.test.ts`, "checkpoints of
+  replays/la1-1-death.json: expected 18 to deeply equal 40". Run again alone at 4:04 AM with
+  src/sim/rider/index.ts as 65b58c12 has it (the rest of the tree as 7e84529b): the same red, and the lines it
+  receives are the same to the byte (md5 of the received lines of both logs: 7bc1ed98...; 17 hashes each). It
+  stands on the tree under this row (J2's rules ahead of the stored rides, which wait for the round's one
+  recording). I did not go further into it: no file of it is mine.
+
+DOES A STORED RIDE MOVE? NO.
+- STATED from the code: an event is no part of the state (the contract's events.ts at riderHit: "the key moves
+  no hash"); `land` and its callers read the place for nothing; hitPlace reads the shape and his place and
+  writes nothing; the scene's reader on this tree (src/scenes/level/model.ts, riderHit) reads `from` alone, so
+  no picture moves until the scene builder's own commit.
+- MEASURED by a probe, never committed, which I PLAYED (I recorded none): the inputs of
+  judged/la1-5-none-seed-20261202-wide.json (15,861 steps) and judged/la1-5-none-seed-20261202-ipad.json
+  (18,166 steps) through createSim with every real module, the state's hash taken every 300 steps and at the
+  end, on 65b58c12 (3:40 AM) and on the sender's tree (3:41 AM): 54 of 54 and 62 of 62 hashes the same, the
+  same end (death at tick 5,517 and 7,575). The hits on him: 25 and 20, all touches; 0 named a place before,
+  25 of 25 and 20 of 20 after.
+- NOT PLAYED: the other nine rides of judged/ and the rides of replays/ (but for stored-rides.test.ts's
+  la1-1-death above, the same with and without the sender).
+
+NOT RUN: the whole `npm test` (the plan-values check, and vitest beyond tests/sim/rider, tests/sim/field,
+tests/sim/integration and the contract's one file: tests/sim/boss, enemies, weapons, scenes, sound, app, world,
+bots, tools); `npm run replay`; `npm run bots`; no page, no film.
+UNKNOWN: how his flinch looks with the place read; the reader is the scene builder's and is not on this tree.
+
+## Dec 7, 2026, 3:35 AM MT: O297, THE READER OF A SENT GUARD'S HARMLESS TOUCH, ONE SHA OVER J2 a001a4c3 (the lead's row of 3:02 AM; the boss roles builder's mail of 3:06 AM)
+
+Branch `agent/rider-field-o297-reader`, made from J2 a001a4c30cc51c16e211ed8bd723ea5ca40c0e51 (fetched by its full
+sha). MANIFEST not moved. Never rebased, never forced. Free disk 3244 MB (MEASURED, `df -m`, 3:34 AM; under 4 GB).
+For the round after the movers round. It is over J2 AND over fd2eb7d2 (B rev 3, taken): see THE SHAPE.
+
+THE SHAPE (my pick, mailed to the lead at 3:05 AM, built on with no word against it)
+The reader was written before this row: `src/sim/rider/index.ts`, takeHits, `if (!e.contact || e.gone ||
+harmlessAt(e, now)) continue;` (red 4b6a81cb, line e414482a, held by `tests/sim/rider/harmless.test.ts`, eight
+tests on a made state; taken as fd2eb7d2 and in the joined head f53f743e). J2's own tree does not hold it.
+So the branch is three commits over J2:
+1. ca81d73c, RED FIRST: the new test alone over J2 (`tests/sim/rider/harmless-sent.test.ts`), red there.
+2. c896157f, the merge of my head 09e7955a (fd2eb7d2 and two report commits): it brings files of the rider
+   alone (MEASURED, `git diff --cached --name-status` before the commit: src/sim/rider/index.ts, five files of
+   tests/sim/rider, this report). The reader comes in with it, word for word as taken. No line of it changed.
+3. this entry.
+No new line of code of the game is in this sha beyond fd2eb7d2's: the row's new thing is the test in the real
+loop.
+
+THE TEST (`tests/sim/rider/harmless-sent.test.ts`, five tests; its time limits are named: RIDE_LIMIT_MS 240,000
+for the rides, TEST_LIMIT_MS 60,000 for the read of the card)
+- It names the plan's line and reads it: game-plan/boss-cards/LA3-blighted-mire.md l.141, "Already risen guards
+  walk to the indicated bank, harmless while moving" (one test holds that the card has the words once; the
+  land is read off the card's name).
+- The real loop with every real module, land 3's Warlord in both forms, the bed's first seed, through the
+  fight's first sending. THE HAND, all of it said in the file's head: the fight is set up as
+  tests/sim/boss/warlord-sent-ride.test.ts sets it; health filled before every tick; THE STILL KNIGHT is put
+  on a bank on the tick the sending names it and steers nowhere from then on. One ride for each bank.
+- (1) a guard on its way by a sending does not hurt by touch: on every tick the sending stood, every touch of
+  a guard that reached him was harmless (harmlessAt) and none landed; guards did reach him in each ride.
+- (2) THE STILL KNIGHT: on the second bank the guards walk to him and stand on him; on the tick the sending
+  ends the guard that touched him harmlessly the tick before still touches him, no living guard carries the
+  word, his two timers are run out, and that guard's touch lands on that very tick; through the longer of
+  his timers after it, no tick on which his timers are run out and a guard touches him is without a hit.
+- No number of the game is typed: the radii and timers are settings, the ticks are read off the ride.
+
+WHY THE SECOND BANK AND NOT THE FIRST FROM THE START (read in src/sim/boss/warlord-la3.ts on J2, and MEASURED by
+a probe, never committed): the first toll sends the guards to the first bank, the second to the other, where
+the clapper is. A knight who stands on the clapper's bank from the first toll rings it: the sending ends early
+(tick 790 in place of 963) with every guard walking away from him. A knight who stands on the first bank is
+left by the guards at the second toll: at the sending's end they are 6.9 to 8.9 L from him. So case (2) puts
+him on the second bank on the tick it is named, when the clapper's window is shut.
+
+MEASURED, mine (each run alone on this machine, niced; beside each only my wait for its end)
+| what | tree | result | when (MT) |
+|---|---|---|---|
+| the new file alone | J2 a001a4c3 (no reader) | RED: 4 failed, 1 passed. (1): touches of a sent guard land on ticks 715 and 745 (first form), 681 and 711 (stronger). (2): his timers are not run out on the tick the sending ends (a touch landed inside the sending) | 3:12:53 to 3:12:57 AM |
+| the new file, tests/sim/rider/harmless.test.ts, tests/sim/boss/warlord-sent-ride.test.ts | c896157f | GREEN: 3 files, 21 passed, 1 todo (his, waiting for this sha), 0 failed | 3:13:24 to 3:13:29 AM |
+| the new file, with J2's writer changed in my tree to keep the word ONE TICK past the sending (never committed; `git checkout` after) | c896157f + that change | (2) RED in both forms ("expected [ 4, 5 ] to deeply equal []", "[ 3, 4, 5 ]"), (1) green: 2 failed, 3 passed | 3:13:41 to 3:13:44 AM |
+| `npx tsc --noEmit` | c896157f | exit 0 | 3:14:29 AM on |
+| `npx vitest run tests/sim/rider tests/sim/field` | c896157f | 99 files passed; 2072 tests: 2071 passed, 1 expected fail, 0 failed, 0 skipped | to 3:26:04 AM |
+| `npm run build` | c896157f | exit 0 | to 3:26:28 AM |
+| `npx vitest run tests/sim/boss tests/sim/integration/enemy-sent-ride.test.ts` (where his writer and my reader meet) | c896157f | 289 files: 285 passed, 4 skipped; 4783 tests: 4735 passed, 37 skipped, 11 todo, 0 failed | 3:26:44 to 3:34:31 AM |
+A first start of the tsc, rider and field run at 3:13:57 AM was killed by me after some seconds (I had read
+files beside it) and is thrown away; the run above is the one started alone at 3:14:29 AM.
+
+NOT RUN on this tree: the whole `npm test` (the plan-values check and the whole vitest list); every test
+outside tests/sim/rider, tests/sim/field, the filter `tests/sim/boss` and the one file of
+tests/sim/integration named above; the stored rides' replays (none played, none recorded by me); `npm run bots`.
+UNKNOWN: whether any other test of the joined head reads a sent guard's touch.
+
+DOES A STORED RIDE MOVE
+- The reader: NONE. STATED by the code, with two things MEASURED on this tree: `ls judged` holds eleven rides and
+  every name begins `la1-`; `rg "guardsTo:" src/sim/boss` finds one place that names a bank,
+  src/sim/boss/warlord-la3.ts l.167, land 3's signature, and `rg -l harmlessUntil src` finds one writer,
+  src/sim/boss/warlord.ts. A ride of land 1 holds no tick on which the word stands, so the reader's clause is
+  never true in it. NOT PLAYED.
+- The sha as a whole carries fd2eb7d2, which MOVES EVERY STORED RIDE WITH A FIGHT (the O902 cure; said in the
+  entries below; STATED). J2's own word for its piece is in its report. No stored ride was recorded by me.
+
+PICKS: none new (0 in the new file). The reader's own comment in src/sim/rider/index.ts stands as taken.
+
+FOR THE BOSS ROLES BUILDER: his `it.todo` of tests/sim/boss/warlord-sent-ride.test.ts (a sent guard's touch
+lands no hit in the real loop) can be turned over this sha; no file of his was touched.
+
+STILL OPEN, not of this row: the lead's word on the three differences of addendum 048 and on the slip "22 of
+25" (it is 22 of 26; three comments and one report entry, not cured); O199's sender; the holed hazard's ride
+tests.
+
+## Dec 7, 2026, 2:51 AM MT: THE BED'S THREE REDS ON THE JOINED HEAD f53f743e (the lead's orders of 2:23, 2:29 and 2:35 AM): all five cases lie inside the warning; the tests are turned by their owner; no code of mine moves
+
+Branch `agent/rider-field-o447`. NO CODE CHANGED: fd2eb7d222b7dc3debe54c289bcab66e5816e452 stands as taken; this
+entry alone is over the entry below. MANIFEST not moved. Never rebased, never forced. Free disk 3266 MB
+(MEASURED, `df -m`, 2:51 AM; under 4 GB). The joined head f53f743e7c0ea3d1e0f1402cf2f5981d4dc941b8 was fetched by
+its full sha (406 blobs of my sparse cone) and checked out detached for its runs; my branch is checked out
+again. RULED by the lead at 2:42 AM: "no code of yours moves; the contract builder turns the three files of
+the bed with your pick as the clause."
+
+MEASURED, mine (each file alone, one run at a time, niced; beside them only file reads, a python read of rows
+and, beside the first, the writing of a probe file)
+| file | on fd2eb7d2 (my head 4829e909) | on the joined head f53f743e |
+|---|---|---|
+| tests/sim/integration/run-held.test.ts | GREEN: 23 tests, 19 passed, 4 skipped (2:24:12 to 2:26:13 AM) | RED: 3 failed, 16 passed, 4 skipped (2:28:37 to 2:31:51 AM) |
+| tests/sim/integration/run-wide.test.ts | GREEN: 22 tests, 18 passed, 4 skipped (2:46:22 to 2:48:12 AM) | RED: 1 failed, 17 passed, 4 skipped (2:40:45 to 2:43:36 AM) |
+| tests/sim/integration/run-wide-block.test.ts | GREEN: 22 tests, 18 passed, 4 skipped (2:48:13 to 2:50:55 AM) | RED: 1 failed, 17 passed, 4 skipped (2:43:40 to 2:46:13 AM) |
+The reds of run-held are the lead's to the digit: l.76 "expected 0.012924120768047942 to be +0"; l.82 "tick
+18090 (fight 0, warning, its tick 91): the lower edge lies 0.4130829394938331 L past the ring's lowest point";
+l.96 "expected 1.1499578699767596 to be less than or equal to 0.7368750000007338". The red of each wide file
+is its "from the ease's end to the fight's end the whole outer ring lies inside the HUD-clear rectangle"
+(run-wide l.79, run-wide-block l.78), first at "tick 18090 (fight 0, warning, its tic...".
+MEASURED by git diff --quiet between fd2eb7d2 and f53f743e: src/sim/rider, src/sim/field and their tests are
+the same; tests/sim/integration/ring.ts, suite.ts and the three test files are the same. 38 other files of
+src/sim and src/data differ (git diff --stat), so the ride differs.
+
+THE CAUSE
+The bed's watch (tests/sim/integration/ring.ts, watchRing: cx, cy are the fight's shown spot) holds the
+HUD-clear rectangle on the DRAWN ring from the ease's end, which is the warning's tick 91 of 180. In the
+joined head's ride a prop is in reach through the fight's ticks 91 to 108 and the faint ring stands off the
+aim (the knight) by its slide, up to 0.78 L. That is addendum 048, rules 1 and 2: the cost the ruling takes.
+On my own tree's ride the faint ring never left him in the 90 watched warning ticks, so the same files were
+green there. 657fe240 holds no cure.
+
+THE FIVE CASES (probes of mine on f53f743e, never committed: the bed's own ride played again from its file,
+every world tick of the fight read; STATED, no test holds a figure; copies in /tmp/o-box/bedred)
+1. run-held, rule 1, side to side: 18 ticks, 18090 to 18107, all of the warning; the most 0.01292 L at tick
+   18100. After the lock the side-off is 0 in all 4,292 watched ticks.
+2. run-held, rule 3, the lower edge: 10 ticks, 18090 to 18099, all of the warning; the most 0.4131 L at 18090.
+3. run-held, rule 2 (1.150 against 0.737): the least "above" (-0.510) is a warning tick. Over the locked
+   ticks alone it runs -0.0614 to 0.6400, a span of 0.701 L, under what the frame lacks (0.737).
+4. run-wide l.79: the drawn ring is cut in 18 ticks, 18090 to 18107, all of the warning, by 0.787 L at most;
+   the wall is cut in no tick after the lock; the least slack over the locked ticks is 0 at the zoom 1.1313.
+5. run-wide-block l.78: the same 18 ticks, all of the warning, by 0.783 L at most; no wall cut after the lock;
+   the zoom 1.2323.
+In all three rides the lock is at tick 18180 (the fight's tick 181), the gap between the aim and the locked
+centre on that tick is 0 (the slide had ended before the lock), and aim, drawn ring and wall are one place
+from there on: these rides hold NO glide after the lock. In general (STATED, by glideOf, src/sim/rider/index.ts
+l.201 to 204) the aim rests gap / glide ticks after the lock, 0.13333 L a tick at r 6; a watch begun at the
+lock itself would meet those ticks in a ride that locks with a gap.
+MY PICK FOR THE TURN (taken by the lead as the clause; the bed is the contract builder's): through the warning
+hold the rectangle on the knight (held in the walls) and the drawn ring off it by no more than its slide; from
+the lock hold the old clauses from the tick the gap is spent.
+
+THE 12 LINES OF tests/sim/integration/bed.ts against 657fe240 (STATED, from the diff and the log): the
+contract builder's, four commits: 0e18bf10 (O297, sentStrays), 4b88ec4a (O199, riderHitPosStrays), 6da2950b
+(makerStrays), 7dc78b21 (directorWordsStray). Two import lines turned, eight lines of four guards added. They
+read the state and write nothing into it; none touches the ring's watch or the view.
+
+MY MISS: the 10:35 PM entry of Dec 6 named the scene's ring-spot test alone as the one to turn and said "The
+bed's cut counts (run-wide, run-wide-block, run-held, run-wall) PASS: the drawn ring's cut in a warning did
+not rise there." They passed by that ride, not by the rule: I did not read the bed's watch to see that it
+holds the drawn ring through the second half of every warning. The lead takes it as his too (2:42 AM).
+NOT RUN: tests/sim/integration/run-wall.test.ts on either tree (its watch is the same watchRing; whether it
+reds on the join is UNKNOWN); the whole npm test; any ride of the play proof.
+
+## Dec 7, 2026, 12:04 AM MT: ADDENDUM 048 READ AGAINST THE CODE AT fd2eb7d2 (the lead's order of Dec 6, 11:58 PM): three places where its words and the code differ, and three figures of mine said wrongly, one by my own slip
+
+Branch `agent/rider-field-o447`. NO CODE CHANGED: fd2eb7d222b7dc3debe54c289bcab66e5816e452 stands as taken; this
+entry alone is over it. MANIFEST not moved. Never rebased, never forced. Free disk 3312 MB (MEASURED, `df -m`,
+12:04 AM; under 4 GB). Read: kit/addenda/048-the-camera-keeps-the-knight-through-a-warning.md at 3d968b3d (by gh
+api, no pack) against src/sim/rider/index.ts at fd2eb7d2. Everything below is STATED (lines read, rows of my
+own probes counted again); NOT RUN: any test, any ride.
+
+AS BUILT, no difference (STATED)
+- Rule 1: l.494 (`slides ? heldInWalls(state, ctx, ring.r) : r.pos`), heldInWalls l.180 to 194.
+- Rule 2: nothing of the faint ring is the rider's; of the boss's offset only whether one is written (l.491).
+- Rule 3: l.502 to 512, glideOf l.201 to 204 (the boss's sum, src/sim/boss/index.ts l.570, as 048 quotes it).
+- Rule 5: `slides` l.491 and l.494. `rg ringShownOff src/sim/boss/lords/`: no hit (MEASURED by that grep).
+- Rule 6: l.502 (no faint, no slip: the aim is the ring's place at once).
+- The quotes: l.343 and 344, and l.201 to 204, are as the file has them.
+
+WHERE THE WORDS AND THE CODE DIFFER (my pick for each: the words, the code left)
+1. Rule 4, its last sentence, "So each comes to its place by the glide's length a tick". The AIM does. The
+   picture does not: on the blend the picture takes the aim's move by the ring's share on the axis that misses
+   (l.482 to 484, 1 - camera_ring_follow_weight; l.698 and 699), so 0.35 of the glide a tick; on the upright
+   phone the stop (l.677) moves by the glide a tick and the picture comes to it by the follow's catch-up
+   (l.682, l.693). My words: "So the aim each reads goes by the glide's length a tick."
+2. A THIRD READER of the aim, which rule 4 does not name, in a window of rule 3: addendum 019's held ring. His
+   place across the floor is read from the aim (l.576, cam.ay), not from the locked ring, for the glide's
+   ticks, so that the stand takes no step at the lock. It is a PICK logged at l.567 to 570 in the cure's own
+   commit ac9ae0c7, with its undo ("read it from fight.ring once the ring is locked"). So the cure carries
+   THREE picks, not two: those of rules 5 and 6, and this one. Whether my rev 1 mail counted it: UNKNOWN (I do
+   not hold the mail's words); if it said two, it was short by this one.
+3. Rule 1, "through the warning": the camera runs in step 5 of a tick and the boss in step 14, so on the
+   warning's FIRST tick the camera has seen no ring (l.437 and 438, l.514 to 517): the plain follow of the
+   knight, not yet held by the walls. The hold begins on the second tick. 048 says the like only of the
+   lock's tick.
+A reading, not a difference: rule 1's hold reads state.field.bounds alone (l.182). The boss's wall and gate
+solids are props to its ringSpot, so the aim is ringSpot given NO solid, a wall's too (held to the bit on the
+courtyard's first warning by tests/sim/rider/camera-warning-aim.test.ts); the Runner's gates are not read.
+
+FIGURES SAID WRONGLY (rows of /tmp/o-box/o902 and /tmp/o-box/o902-after, my probes, never committed, held by
+no test; counted again 12:04 AM)
+a. MY SLIP: "22 of 25 warnings" before the cure is 22 of 26. The 15 stored rides hold 25 warnings, 21 of them
+   with a jump of the would-be spot over 0.5 L; the Runner's ride holds one more, with jumps. The slip stands
+   in this report (the 10:35 PM entry, "25 warnings", "In 22 of the 25"), in src/sim/rider/index.ts l.344, in
+   tests/sim/rider/camera-shown.test.ts l.10 and tests/sim/rider/camera-warning-aim.test.ts l.8 (three
+   comments; no test reads the figure). NOT CURED HERE: the lead's word first.
+b. After the cure, "22 of 25 warnings reached; in the 22 no jump": 23 were reached, 22 of the stored 25 and
+   the Runner's (four rides part from their stored inputs after the cure and three of them end before their
+   second warning). No jump of the aim over 0.5 L in any of the 23 (the largest step of the aim against him
+   0.074 L). The would-be spot still jumps in 19 of them.
+c. "8.7 px", "6.45 px", "4.97 px where it was 14.99 px" are the picture's move AGAINST THE KNIGHT in a tick at
+   1,920 px wide: not the picture's whole move, and not the spot's jump (the largest 4.94 L). 8.66 px is the
+   glide's own length there, the common top; like for like with the 6.45 px, the most before was 9.69 px
+   (replays/la1-1-all-seed-0, the second fight). 2.51 L is right (judged la1-1 20261202 upright phone, the
+   second fight).
+d. "10:04 PM MT" as the minute of my mail: UNKNOWN to me.
+The rest of 048's figures of mine are as I measured or stated them (29f6bdf9: 36 tests, 27 failed; 98 files,
+2,066 passed, 1 expected fail; 8.656 px a tick for 8 ticks and a ninth of 1.264 px, a way of 1.086 L).
+
 ## Dec 6, 2026, 11:46 PM MT: ONE SHA OVER THE SECOND T55 HEAD: 657fe240 merged under in the place of 9909ab68; nothing of my piece moved
 
 Branch `agent/rider-field-o447`. Over e414482a (taken by the lead at 11:07 PM) and the report commits after

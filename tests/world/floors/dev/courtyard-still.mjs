@@ -26,6 +26,13 @@
 //                    with the base tile laid at TILE_L times the data's start of the view (...-dense-whole,
 //                    -dense-bare), for the sheet of assets-src/floor-la1/proof_dense.py; then the whole once
 //                    more, which must be the still to the byte.
+//   --tufts          THE TUFTS NOT ALL ALIKE, an offer (courtyard.ts, pngTufts and TUFTS_OFFER): the same state
+//                    drawn three times more: the bare field as the game lays it (...-today-bare), the whole and the
+//                    bare field with the offer's row of small stones and flowers (...-tufts-whole, -tufts-bare), for
+//                    the sheet of assets-src/floor-la1/proof_tufts.py; then the whole once more, which must be the
+//                    still to the byte. FACTS names the tufts of each lay in the still's box.
+//                    With --offer <folder> whose offer.json names `more` (assets-src/floor-la1/offer_tufts.py):
+//                    MORE PICTURES OF TUFTS, the game's row with those pictures at its end (courtyard.ts, MORE).
 //   --offer <folder> AN OFFER FOR A SHEET (assets-src/floor-la1/offer_base.py): assets-src/ as it is
 //                    but for the files of the offer's part found in <folder> (a folder under out/: its PNGs, and its
 //                    part.json where it brings frames more), laid under out/ by links and packed by the game's own
@@ -34,6 +41,28 @@
 //   --packed         the packs as the run before left them under out/ (the game's files' and the offer's): nothing
 //                    is packed again; for one sheet's further windows and views on the one tree.
 //   --packed game    the pack of the game's files as the run before left it; the offer's is packed anew.
+//   --shadow a,b     THE PILLARS' SHADOW AT OTHER WIDTHS, an offer (courtyard.ts, pngShadow): the same state drawn
+//                    once more for each width named (a share of the body's width, where the game's is look.ts,
+//                    SOLID_SHADOW.wide), the game's own painter with the shadow's sides alone changed
+//                    (...-shadow-<width>), for the sheet of assets-src/floor-la1/proof_shadow.py; then the whole
+//                    once more, which must be the still to the byte. FACTS names each shadow laid.
+//                    `solids` for a width: every other solid's (look.ts, SOLID_SHADOW.wide), the pillar's own
+//                    until the lead's ruling of Dec 7, 2026; `0`: no shadow laid.
+//   --beside 1.2     the knight rides toward the FIRST pillar of --toward until he stands that many L from its
+//                    middle (in place of --share): his shadow and the pillar's in one picture. The names say -beside.
+//   --on-shadow who  A BODY ON THE PILLAR'S SHADOW (courtyard-ride.ts, onShadow; the way of courtyard-on-shadow.json):
+//                    `foe`: after the ride, the crowd's closer ring by the first pillar of --toward until a foe's
+//                    feet stand on the shadow's oval and the knight's do not; `knight`: in place of the ride, the
+//                    knight's own way onto the shadow from beside the pillar. FACTS names who stands on it
+//                    (onShadow), read from the state the still is drawn from. The names say -<who>-on-shadow.
+//   --mark [share]   A DANGER MARK ACROSS THE PILLAR'S SHADOW (courtyard-ride.ts, rideToMark; the way of
+//                    courtyard-mark.json): after the ride, the crowd's wide ring by the first pillar of --toward
+//                    until an enemy's hazard in its tell is in the field, then the way's own close ring until
+//                    such a mark, `share` of its tell run (default the way's), lies on the shadow and beside it.
+//                    Then the one state in four drawings (courtyard.ts, pngMark): the whole (...-mark-whole), no
+//                    mark listed (-mark-bare), and both with no pillar's shadow laid (-mark-whole-no-shadow,
+//                    -mark-bare-no-shadow), for the measure of assets-src/floor-la1/proof_pillar_cut.py; then the
+//                    whole once more, which must be the first to the byte. FACTS names the mark of the rules.
 //   --paving         THE PAVING'S OWN PX, for the proof of assets-src/floor-la1/proof_lots.py (courtyard.ts,
 //                    pngNoSlabs): the same state drawn as the bare field (-bare) and as the bare field with the
 //                    paving's slabs left out, its worn earth kept (-earth): the px in which the two differ are the
@@ -63,7 +92,17 @@ const wayAll = a.crowd ? JSON.parse(readFileSync(at(`tests/world/floors/dev/cour
 /** The stills' word for the crowd's kind in a file's name. */
 const CROWD = CLOSER ? '-crowd-closer' : '-crowd';
 /** The stills' word for the start of the field asked by --view. */
-const AT = !a.crowd && typeof a.view === 'string' ? `-at-${a.view}` : '';
+const BESIDE = typeof a.beside === 'string' ? Number(a.beside) : null;
+/** --mark: the way to a danger mark across the pillar's shadow (the rider's way; no number of the game). */
+const markWay = a.mark ? JSON.parse(readFileSync(at('tests/world/floors/dev/courtyard-mark.json'), 'utf8')) : null;
+const MARK = a.mark ? (typeof a.mark === 'string' ? Number(a.mark) : markWay.tell) : null;
+/** --on-shadow foe|knight: a body on the pillar's shadow (the way of courtyard-on-shadow.json; the rider's way, no number of the game). */
+const ON = typeof a['on-shadow'] === 'string' ? a['on-shadow'] : null;
+if (ON !== null && ON !== 'foe' && ON !== 'knight') { console.error(`courtyard still: --on-shadow is foe or knight, not "${ON}"`); process.exit(1); }
+const onWay = ON !== null ? JSON.parse(readFileSync(at('tests/world/floors/dev/courtyard-on-shadow.json'), 'utf8')) : null;
+const AT = (!a.crowd && typeof a.view === 'string' ? `-at-${a.view}` : '') + (BESIDE !== null ? '-beside' : '') + (ON !== null ? `-${ON}-on-shadow` : '');
+/** --mark: the wide ring before it is the crowd's closer way's, for the window. */
+const markFirst = MARK !== null || ON === 'foe' ? JSON.parse(readFileSync(at('tests/world/floors/dev/courtyard-crowd-closer.json'), 'utf8')) : null;
 const PACK_OUT = 'out/work/floors/assets';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/floors/courtyard';
 const PAGE = '/tests/world/floors/dev/courtyard.html';
@@ -146,9 +185,33 @@ try {
       crowd = rode.crowd;
       if (rode.to.end !== 'reached') { failed = true; console.error(`courtyard still: ${name}: the rider did not reach his place (${rode.to.end})`); }
       if (got.end !== 'stopped') { failed = true; console.error(`courtyard still: ${name}: no crowd stood about pillar ${way.pillar} within ${way.capS} s (${got.end} at tick ${got.tick})`); }
+    } else if (ON === 'knight') {
+      got = { end: 'reached' };
     } else {
-      got = await page.evaluate(([ids, sh, sec]) => window.courtyardDev.rideToward(ids, sh, sec), [toward, share, seconds]);
+      got = BESIDE !== null ? await page.evaluate(([id, l, sec]) => window.courtyardDev.rideBeside(id, l, sec), [toward[0], BESIDE, seconds])
+        : await page.evaluate(([ids, sh, sec]) => window.courtyardDev.rideToward(ids, sh, sec), [toward, share, seconds]);
       if (got.end !== 'reached') { failed = true; console.error(`courtyard still: ${name}: the rider did not reach his place (${got.end})`); }
+    }
+    let marked = null;
+    if (MARK !== null) {
+      const first = markFirst.rings && markFirst.rings[name] ? markFirst.rings[name] : markFirst.ring;
+      marked = await page.evaluate(([id, f, r, cap, sh]) => window.courtyardDev.rideToMark(id, f, r, cap, sh), [toward[0], first, markWay.ring, markWay.capS, MARK]);
+      got = marked.round;
+      if (marked.mark === null) { failed = true; console.error(`courtyard still: ${name}: no mark lay across the shadow of pillar ${toward[0]} within ${markWay.capS} s (${got.end} at tick ${got.tick})`); }
+      else console.log(`courtyard still: ${name}: the mark "${marked.mark.attack}" (${marked.mark.kind}) lies across the shadow of pillar ${toward[0]} at tick ${marked.mark.tick}, ${(marked.mark.tellShare * 100).toFixed(0)} percent of its tell, on the ${marked.mark.side < 0 ? 'left' : 'right'}`);
+    }
+    // A body on the pillar's shadow: the foe's ride on the crowd's closer ring, or the knight's own way onto it.
+    let stood = null;
+    if (ON !== null) {
+      const ring = markFirst && markFirst.rings && markFirst.rings[name] ? markFirst.rings[name] : markFirst ? markFirst.ring : null;
+      const rode = ON === 'foe'
+        ? await page.evaluate(([id, r, cap, inner]) => window.courtyardDev.rideToFoeOnShadow(id, r, cap, inner), [toward[0], ring, onWay.capS, onWay.inner])
+        : await page.evaluate(([id, side, off, near, sec, inner]) => window.courtyardDev.rideOntoShadow(id, side, off, near, sec, inner), [toward[0], onWay.side, onWay.offL, onWay.nearL, onWay.seconds, onWay.inner]);
+      got = rode.round;
+      stood = rode.on;
+      const ok = stood.whole && (ON === 'foe' ? stood.foes.length > 0 && !stood.knight : stood.knight);
+      if (!ok) { failed = true; console.error(`courtyard still: ${name}: no ${ON} stood on the shadow of pillar ${toward[0]} (${got.end} at tick ${got.tick})`); }
+      else console.log(`courtyard still: ${name}: ${ON === 'foe' ? `${stood.foes.length} foe(s) stand` : 'the knight stands'} on the shadow of pillar ${toward[0]} at tick ${got.tick} (${got.end}), ${(ON === 'foe' ? Math.min(...stood.foes.map((f) => f.at)) : stood.knightAt).toFixed(3)} of the oval's half sides from its middle`);
     }
     const before = await page.evaluate(() => ({ counts: window.courtyardDev.show(0.5), url: window.courtyardDev.png(0.5) }));
     errors.length = 0;
@@ -160,7 +223,7 @@ try {
       const bytes = pngBytes(shot.url);
       const file = `${OUT}/courtyard-${name}${way ? CROWD : AT}-${kind.replace(/ /g, '-')}.png`;
       writeFileSync(at(file), bytes);
-      facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view: got.view, crowd, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standInIds, door: kind === 'stand-ins' ? null : door, pillars: kind === 'stand-ins' ? null : after.pillars, sha256: createHash('sha256').update(bytes).digest('hex') });
+      facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view: got.view, crowd, onShadow: stood, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standInIds, door: kind === 'stand-ins' ? null : door, pillars: kind === 'stand-ins' ? null : after.pillars, sha256: createHash('sha256').update(bytes).digest('hex') });
       console.log(`courtyard still: ${file}  ${width}x${height}  ${started.level}, seed ${seed}, tick ${got.tick} (${Number(got.clockS).toFixed(2)} s), rider at ${got.x.toFixed(2)}, ${got.y.toFixed(2)}, bodies ${got.enemies}; ${kind}: parts ${shot.counts.parts}, of them pictures ${shot.counts.pictures}, stand-ins ${shot.counts.standInIds.join(' ')}${crowd ? `; about pillar ${crowd.pillar} within ${way.reachL} L: ${crowd.within} bodies (${crowd.left} left, ${crowd.right} right, ${crowd.over} lower on the screen, ${crowd.under} higher; the nearest ${crowd.nearestL.toFixed(2)} L), in view ${crowd.inView}` : ''}`);
     }
     // The crowd's still in parts (courtyard-ride.ts, partOf), for the sheet's measure on the drawn pictures:
@@ -205,6 +268,80 @@ try {
       if (again !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn again after the denser lay is not the still (${again} against ${whole})`); }
       else console.log(`courtyard still: ${name}: the whole drawn again after the denser lay is the still to the byte`);
     }
+    // The tufts not all alike, an offer: the same state, the same alpha, through the same door.
+    if (a.tufts) {
+      const id = way ? way.pillar : toward[0];
+      for (const [word, call, part] of [['today-bare', 'pngOf', 'bare'], ['tufts-whole', 'pngTufts', 'whole'], ['tufts-bare', 'pngTufts', 'bare']]) {
+        const drawn = await page.evaluate(([c, p, i, m]) => (c === 'pngTufts' ? window.courtyardDev[c](0.5, p, i, m) : window.courtyardDev[c](0.5, p, i)), [call, part, id, offered?.more ?? []]);
+        const bytes = pngBytes(typeof drawn === 'string' ? drawn : drawn.url);
+        const file = `${OUT}/courtyard-${name}${way ? CROWD : AT}-${word}.png`;
+        writeFileSync(at(file), bytes);
+        const lays = typeof drawn === 'string' ? {} : { tufts: { today: drawn.today, offer: drawn.offer, others: drawn.others, rows: drawn.rows } };
+        facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, rider: { x: got.x, y: got.y }, view: got.view, zoom: started.view.zoom, kind: `the tufts, an offer: ${word}`, ...lays, sha256: createHash('sha256').update(bytes).digest('hex') });
+        console.log(`courtyard still: ${file}  ${width}x${height}  "${word}" of tick ${got.tick}${typeof drawn === 'string' ? '' : `; ${drawn.today.length} tufts as the game lays them, ${drawn.offer.length} by the offer, ${drawn.others} other pictures of the ground`}`);
+      }
+      const again = createHash('sha256').update(pngBytes(await page.evaluate(() => window.courtyardDev.png(0.5)))).digest('hex');
+      const whole = createHash('sha256').update(pngBytes(after.url)).digest('hex');
+      if (again !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn again after the offer's lay is not the still (${again} against ${whole})`); }
+      else console.log(`courtyard still: ${name}: the whole drawn again after the offer's lay is the still to the byte`);
+    }
+    // The pillars' shadow at other widths, an offer: the same state, the same alpha, through the same door.
+    if (typeof a.shadow === 'string') {
+      const id = toward[0];
+      const whole = createHash('sha256').update(pngBytes(after.url)).digest('hex');
+      const solidsWide = await page.evaluate(() => window.courtyardDev.solidsShadow());
+      for (const word of a.shadow.split(',')) {
+        const wide = word === 'solids' ? solidsWide : Number(word);
+        const drawn = await page.evaluate(([i, w]) => window.courtyardDev.pngShadow(0.5, 'whole', i, w), [id, wide]);
+        const bytes = pngBytes(drawn.url);
+        const file = `${OUT}/courtyard-${name}${AT}-shadow-${word === 'solids' ? 'solids' : String(wide).replace('.', '_')}.png`;
+        writeFileSync(at(file), bytes);
+        facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view: got.view, zoom: started.view.zoom, kind: `the pillars' shadow, an offer: ${wide}`, shadow: { today: drawn.today, wide: drawn.wide, laid: drawn.laid }, pillars: after.pillars, sha256: createHash('sha256').update(bytes).digest('hex') });
+        console.log(`courtyard still: ${file}  ${width}x${height}  the pillars' shadow ${wide} of the body's width (the game's ${drawn.today}), ${drawn.laid.length} laid, of tick ${got.tick}`);
+      }
+      const again = createHash('sha256').update(pngBytes(await page.evaluate(() => window.courtyardDev.png(0.5)))).digest('hex');
+      if (again !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn again after the shadow's offer is not the still (${again} against ${whole})`); }
+      else console.log(`courtyard still: ${name}: the whole drawn again after the shadow's offer is the still to the byte`);
+    }
+    // A body on the pillar's shadow: the one state in three parts (courtyard-ride.ts, partOf: the whole, no enemy,
+    // no enemy and no solid), each with the shadow as the game lays it and with none laid (courtyard.ts, pngShadow),
+    // for the measure of assets-src/floor-la1/proof_pillar_cut.py: which px of the shadow a body covers, and that
+    // they are not darkened. Then the whole once more, which must be the still to the byte.
+    if (ON !== null && stood !== null) {
+      const whole = createHash('sha256').update(pngBytes(after.url)).digest('hex');
+      const today = await page.evaluate(() => window.courtyardDev.shadowWide());
+      for (const part of ['whole', 'pillars', 'bare']) {
+        for (const [word, wide] of [['shadow', today], ['no-shadow', 0]]) {
+          const drawn = await page.evaluate(([p, id, w]) => window.courtyardDev.pngShadow(0.5, p, id, w), [part, toward[0], wide]);
+          const bytes = pngBytes(drawn.url);
+          const file = `${OUT}/courtyard-${name}${AT}-part-${part}-${word}.png`;
+          writeFileSync(at(file), bytes);
+          const sha = createHash('sha256').update(bytes).digest('hex');
+          if (part === 'whole' && word === 'shadow' && sha !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn with the game's shadow is not the still`); }
+          facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view: got.view, zoom: started.view.zoom, kind: `a body on the shadow: the part "${part}", ${word === 'shadow' ? 'the shadow as the game lays it' : 'no pillar\'s shadow laid'}`, onShadow: stood, shadow: { today: drawn.today, wide: drawn.wide, laid: drawn.laid }, pillars: after.pillars, sha256: sha });
+          console.log(`courtyard still: ${file}  ${width}x${height}  the part "${part}", ${word}, of tick ${got.tick}`);
+        }
+      }
+      const again = createHash('sha256').update(pngBytes(await page.evaluate(() => window.courtyardDev.png(0.5)))).digest('hex');
+      if (again !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn again after the parts is not the still (${again} against ${whole})`); }
+      else console.log(`courtyard still: ${name}: the whole drawn again after the parts is the still to the byte`);
+    }
+    // A danger mark across the pillar's shadow: the one state in four drawings, through the same door.
+    if (marked !== null && marked.mark !== null) {
+      const whole = createHash('sha256').update(pngBytes(after.url)).digest('hex');
+      const drawn = await page.evaluate(() => window.courtyardDev.pngMark(0.5));
+      for (const [word, key, kind] of [['whole', 'whole', 'the whole, as the game draws it'], ['bare', 'bare', 'no mark listed'], ['whole-no-shadow', 'wholeNoShadow', 'the whole with no pillar\'s shadow laid'], ['bare-no-shadow', 'bareNoShadow', 'no mark listed and no pillar\'s shadow laid']]) {
+        const bytes = pngBytes(drawn[key]);
+        const file = `${OUT}/courtyard-${name}${AT}-mark-${word}.png`;
+        writeFileSync(at(file), bytes);
+        facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view: got.view, zoom: started.view.zoom, kind: `the mark on the shadow: ${kind}`, mark: marked.mark, halfL: marked.halfL, shadow: { today: drawn.today, laid: drawn.laid }, pillar: toward[0], pillars: after.pillars, sha256: createHash('sha256').update(bytes).digest('hex') });
+        console.log(`courtyard still: ${file}  ${width}x${height}  ${kind}, of tick ${got.tick}`);
+      }
+      if (createHash('sha256').update(pngBytes(drawn.whole)).digest('hex') !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn by the mark's four is not the still`); }
+      const again = createHash('sha256').update(pngBytes(await page.evaluate(() => window.courtyardDev.png(0.5)))).digest('hex');
+      if (again !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn again after the mark's four is not the still (${again} against ${whole})`); }
+      else console.log(`courtyard still: ${name}: the whole drawn again after the mark's four is the still to the byte`);
+    }
     // The paving's own px: the same state, the same alpha, through the same door, as the bare field with and without the slabs.
     if (a.paving) {
       const id = toward[0];
@@ -227,7 +364,7 @@ try {
     if (outside.length) failed = true;
     await context.close();
   }
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/courtyard-still.mjs --windows ${names.join(',')} ${wayAll ? (CLOSER ? '--crowd closer' : '--crowd') : `--toward ${toward.join(',')} --share ${share} --seconds ${seconds}`}${a.paving ? `${typeof a.view === 'string' ? ` --view ${a.view}` : ''} --paving` : ''}${offer !== null ? ` --offer ${offer}` : ''}${KEPT ? ' --packed' : ''}`, way: wayAll, offer: offered, packed: KEPT ? 'the packs of the run before' : 'packed by this run', browser: version, drawing, seed, stills: facts }, null, 2) + '\n');
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/courtyard-still.mjs --windows ${names.join(',')} ${wayAll ? (CLOSER ? '--crowd closer' : '--crowd') : `--toward ${toward.join(',')} ${BESIDE !== null ? `--beside ${BESIDE}` : `--share ${share}`} --seconds ${seconds}${typeof a.view === 'string' && !a.paving ? ` --view ${a.view}` : ''}${MARK !== null ? ` --mark ${MARK}` : ''}${ON !== null ? ` --on-shadow ${ON}` : ''}${typeof a.shadow === 'string' ? ` --shadow ${a.shadow}` : ''}`}${a.paving ? `${typeof a.view === 'string' ? ` --view ${a.view}` : ''} --paving` : ''}${offer !== null ? ` --offer ${offer}` : ''}${KEPT ? ' --packed' : ''}`, way: wayAll, offer: offered, packed: KEPT ? 'the packs of the run before' : 'packed by this run', browser: version, drawing, seed, stills: facts }, null, 2) + '\n');
   console.log(`courtyard still: ${version}, ${drawing}`);
 } catch (e) {
   failed = true;

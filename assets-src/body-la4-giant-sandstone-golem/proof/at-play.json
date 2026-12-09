@@ -1,11 +1,11 @@
 {
  "body": "Giant Sandstone Golem",
- "tree": "on main 739c642a",
+ "tree": "the game's code of bd602b0d over main d84a114e, a giant capped",
  "sheets": [
   {
-   "file": "Dusk Knight - Giant Sandstone Golem at play, on main 739c642a, wide and upright phone, level LA4.4, 100 and 300 percent - 5052x2306.jpg",
-   "bytes": 1494669,
-   "sha256": "edc66159048a391fe1b9ba392c4290987205d73538b5ff5c1ce9e0c6e0d12575"
+   "file": "Dusk Knight - Giant Sandstone Golem at play, the game's code of bd602b0d over main d84a114e, a giant capped, wide and upright phone, level LA4.4, 100 and 300 percent - 5052x2306.jpg",
+   "bytes": 1603215,
+   "sha256": "39885f7134b79309ee0d0bdcd20448a1a49d507b1f4d168f024dd5ce614d8470"
   }
  ],
  "windows": [
@@ -13,205 +13,217 @@
    "window": "wide",
    "level": "LA4.4",
    "seed": "0",
-   "tree": "936cb358a14f98b7963af280fedc31f6c93bfd43",
+   "tree": "45680d58bb2fd39a46f1a7c60daf3c79ea91fa0a",
    "rides": [
-    "915e6d6856c5"
+    "cf1334257ea2"
    ],
    "boxes": [
     [
-     1057,
-     546,
-     1281,
-     741
+     548,
+     447,
+     772,
+     642
     ],
     [
-     1199,
+     497,
      486,
-     1423,
+     721,
      681
     ],
     [
-     1199,
+     497,
      486,
-     1423,
+     721,
      681
     ],
     [
-     1199,
+     497,
      486,
-     1423,
+     721,
      681
     ],
     [
-     1138,
-     496,
-     1362,
-     691
+     534,
+     461,
+     758,
+     656
     ]
    ],
    "pairs": [
     {
      "a": "hit, Flashing on",
      "b": "hit, Flashing reduced",
-     "step": 12992,
-     "differ": 11679,
+     "step": 12966,
+     "differ": 575,
      "of": 43680
     },
     {
      "a": "hit, Flashing on",
      "b": "hit, Flashing off",
-     "step": 12992,
-     "differ": 11679,
+     "step": 12966,
+     "differ": 9825,
      "of": 43680
     },
     {
      "a": "hit, Flashing reduced",
      "b": "hit, Flashing off",
-     "step": 12992,
-     "differ": 11385,
+     "step": 12966,
+     "differ": 9812,
      "of": 43680
     }
    ],
    "stills": [
     {
      "moment": "Golem giant tell",
-     "file": "la4-4-none-seed-0-wide-s13165-wide.png",
-     "sha256": "f03036562a87",
-     "step": 13165,
-     "said": "Giant Sandstone Golem: tell of shove, loop 0 step 0, 85 percent through and 4 ticks on, its flash of a hit ended (tell from tick 12925 to 12991); time 0 of 6: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+     "file": "la4-4-none-seed-0-wide-s13080-wide.png",
+     "sha256": "fd21b6f4b58d",
+     "step": 13080,
+     "said": "Giant Sandstone Golem: tell of shove, loop 0 step 0, 85 percent through (tell from tick 12864 to 12930); time 0 of 24: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
     },
     {
      "moment": "Golem giant hit, Flashing on",
-     "file": "la4-4-none-seed-0-wide-s12992-wide.png",
-     "sha256": "5fde7d26c482",
-     "step": 12992,
-     "said": "Giant Sandstone Golem: the rules sent enemyHit of it, not guarded, at this step (world tick 12812); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2632.424 left; the fight's phase entry; time 0 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+     "file": "la4-4-none-seed-0-wide-s12966-wide.png",
+     "sha256": "3d5e4fd3238b",
+     "step": 12966,
+     "said": "Giant Sandstone Golem: the rules sent enemyHit of it, not guarded, at this step (world tick 12806); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2632.424 left; the fight's phase entry; time 0 of 5: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
     },
     {
      "moment": "Golem giant hit, Flashing reduced",
-     "file": "la4-4-none-seed-0-wide-s12992-wide-flashing-reduced.png",
-     "sha256": "11da60866e99",
-     "step": 12992,
-     "said": "Giant Sandstone Golem: the rules sent enemyHit of it, not guarded, at this step (world tick 12812); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2632.424 left; the fight's phase entry; time 0 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+     "file": "la4-4-none-seed-0-wide-s12966-wide-flashing-reduced.png",
+     "sha256": "a4374f9701aa",
+     "step": 12966,
+     "said": "Giant Sandstone Golem: the rules sent enemyHit of it, not guarded, at this step (world tick 12806); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2632.424 left; the fight's phase entry; time 0 of 5: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
     },
     {
      "moment": "Golem giant hit, Flashing off",
-     "file": "la4-4-none-seed-0-wide-s12992-wide-flashing-off.png",
-     "sha256": "db70031792c5",
-     "step": 12992,
-     "said": "Giant Sandstone Golem: the rules sent enemyHit of it, not guarded, at this step (world tick 12812); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2632.424 left; the fight's phase entry; time 0 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+     "file": "la4-4-none-seed-0-wide-s12966-wide-flashing-off.png",
+     "sha256": "c19eb62e0423",
+     "step": 12966,
+     "said": "Giant Sandstone Golem: the rules sent enemyHit of it, not guarded, at this step (world tick 12806); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2632.424 left; the fight's phase entry; time 0 of 5: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
     },
     {
      "moment": "Golem giant flinch, Flashing off",
-     "file": "la4-4-none-seed-0-wide-s13040-wide-flashing-off.png",
-     "sha256": "e699291769eb",
-     "step": 13040,
-     "said": "Giant Sandstone Golem: the rules sent enemyHit of it, not guarded, at this step (world tick 12860); its hit before stands 48 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2616.224 left; the fight's phase approach; time 0 of 2: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+     "file": "la4-4-none-seed-0-wide-s13010-wide-flashing-off.png",
+     "sha256": "7b1e5a7ae0f9",
+     "step": 13010,
+     "said": "Giant Sandstone Golem: the rules sent enemyHit of it, not guarded, at this step (world tick 12850); its hit before stands 44 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2616.224 left; the fight's phase approach; time 0 of 1: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
     }
    ],
-   "pxPerL": 64.918
+   "pxPerL": [
+    64.918,
+    64.918,
+    64.918,
+    64.918,
+    64.918
+   ]
   },
   {
    "window": "phoneUpright",
    "level": "LA4.4",
    "seed": "0",
-   "tree": "936cb358a14f98b7963af280fedc31f6c93bfd43",
+   "tree": "45680d58bb2fd39a46f1a7c60daf3c79ea91fa0a",
    "rides": [
-    "39667cdfd06e"
+    "ed78a9840ab3"
    ],
    "boxes": [
     [
-     427,
-     1234,
-     759,
-     1523
+     286,
+     1014,
+     618,
+     1303
     ],
     [
-     800,
-     946,
-     1132,
-     1235
+     33,
+     1080,
+     365,
+     1369
     ],
     [
-     800,
-     946,
-     1132,
-     1235
+     33,
+     1080,
+     365,
+     1369
     ],
     [
-     800,
-     946,
-     1132,
-     1235
+     33,
+     1080,
+     365,
+     1369
     ],
     [
-     787,
-     719,
-     1119,
-     1008
+     176,
+     1053,
+     508,
+     1342
     ]
    ],
    "pairs": [
     {
      "a": "hit, Flashing on",
      "b": "hit, Flashing reduced",
-     "step": 13025,
-     "differ": 21476,
+     "step": 12966,
+     "differ": 1256,
      "of": 95948
     },
     {
      "a": "hit, Flashing on",
      "b": "hit, Flashing off",
-     "step": 13025,
-     "differ": 21519,
+     "step": 12966,
+     "differ": 21596,
      "of": 95948
     },
     {
      "a": "hit, Flashing reduced",
      "b": "hit, Flashing off",
-     "step": 13025,
-     "differ": 21041,
+     "step": 12966,
+     "differ": 21570,
      "of": 95948
     }
    ],
    "stills": [
     {
      "moment": "Golem giant tell",
-     "file": "la4-4-none-seed-0-phone-upright-s13323-phoneUpright.png",
-     "sha256": "327842af7c19",
-     "step": 13323,
-     "said": "Giant Sandstone Golem: tell of shove, loop 0 step 1, 85 percent through (tell from tick 13046 to 13112); time 0 of 18: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+     "file": "la4-4-none-seed-0-phone-upright-s13189-phoneUpright.png",
+     "sha256": "cd7be6b9d171",
+     "step": 13189,
+     "said": "Giant Sandstone Golem: tell of shove, loop 0 step 1, 85 percent through (tell from tick 12973 to 13039); time 0 of 23: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
     },
     {
      "moment": "Golem giant hit, Flashing on",
-     "file": "la4-4-none-seed-0-phone-upright-s13025-phoneUpright.png",
-     "sha256": "2265ca1274e9",
-     "step": 13025,
-     "said": "Giant Sandstone Golem: the rules sent enemyHit of it, not guarded, at this step (world tick 12804); its first hit, the flash and the rest between two are 23 ticks; 21.6 of its health taken, 2627.024 left; the fight's phase entry; time 0 of 16: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+     "file": "la4-4-none-seed-0-phone-upright-s12966-phoneUpright.png",
+     "sha256": "e74f2b04d184",
+     "step": 12966,
+     "said": "Giant Sandstone Golem: the rules sent enemyHit of it, not guarded, at this step (world tick 12806); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2632.424 left; the fight's phase entry; time 0 of 6: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
     },
     {
      "moment": "Golem giant hit, Flashing reduced",
-     "file": "la4-4-none-seed-0-phone-upright-s13025-phoneUpright-flashing-reduced.png",
-     "sha256": "c99d0f347a06",
-     "step": 13025,
-     "said": "Giant Sandstone Golem: the rules sent enemyHit of it, not guarded, at this step (world tick 12804); its first hit, the flash and the rest between two are 23 ticks; 21.6 of its health taken, 2627.024 left; the fight's phase entry; time 0 of 16: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+     "file": "la4-4-none-seed-0-phone-upright-s12966-phoneUpright-flashing-reduced.png",
+     "sha256": "70456c065109",
+     "step": 12966,
+     "said": "Giant Sandstone Golem: the rules sent enemyHit of it, not guarded, at this step (world tick 12806); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2632.424 left; the fight's phase entry; time 0 of 6: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
     },
     {
      "moment": "Golem giant hit, Flashing off",
-     "file": "la4-4-none-seed-0-phone-upright-s13025-phoneUpright-flashing-off.png",
-     "sha256": "ddb333498081",
-     "step": 13025,
-     "said": "Giant Sandstone Golem: the rules sent enemyHit of it, not guarded, at this step (world tick 12804); its first hit, the flash and the rest between two are 23 ticks; 21.6 of its health taken, 2627.024 left; the fight's phase entry; time 0 of 16: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+     "file": "la4-4-none-seed-0-phone-upright-s12966-phoneUpright-flashing-off.png",
+     "sha256": "d678dee7a579",
+     "step": 12966,
+     "said": "Giant Sandstone Golem: the rules sent enemyHit of it, not guarded, at this step (world tick 12806); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2632.424 left; the fight's phase entry; time 0 of 6: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
     },
     {
      "moment": "Golem giant flinch, Flashing off",
-     "file": "la4-4-none-seed-0-phone-upright-s13071-phoneUpright-flashing-off.png",
-     "sha256": "f01524ebacbf",
-     "step": 13071,
-     "said": "Giant Sandstone Golem: the rules sent enemyHit of it, not guarded, at this step (world tick 12850); its hit before stands 46 ticks back, the flash and the rest between two are 23 ticks; 21.6 of its health taken, 2605.424 left; the fight's phase approach; time 0 of 8: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+     "file": "la4-4-none-seed-0-phone-upright-s13113-phoneUpright-flashing-off.png",
+     "sha256": "2e4efead021a",
+     "step": 13113,
+     "said": "Giant Sandstone Golem: the rules sent enemyHit of it, not guarded, at this step (world tick 12953); its hit before stands 42 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 2583.824 left; the fight's phase rest; time 2 of 3: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
     }
    ],
-   "pxPerL": 96.442
+   "pxPerL": [
+    96.442,
+    96.442,
+    96.442,
+    96.442,
+    96.442
+   ]
   }
  ]
 }

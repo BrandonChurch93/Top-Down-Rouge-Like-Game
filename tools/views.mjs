@@ -553,6 +553,7 @@ async function routeClip(opened, window, view, { hz, fps, file, framesDir, pictu
   const replay = await call(page, 'gameReplay');
   if (now === null || replay === null) throw new Error('no run stands at the clip\'s end');
   if (replay.seed !== view.seed) throw new Error(`the run the route began has the seed ${replay.seed}, not the view's ${view.seed}`);
+  if (typeof view.level === 'string' && view.level !== replay.start.level) throw new Error(`the route enters the level ${replay.start.level}, not the view's ${view.level}`);
   if (tape !== null && tape.level !== replay.start.level) throw new Error(`the ride ${ride.path} is of the level ${tape.level}, and the route enters ${replay.start.level}`);
   if (now.step !== level.lastStep) throw new Error(`the run stands at step ${now.step} after the clip's last picture of step ${level.lastStep}`);
   if (!headless) throw new Error('a clip of a route is held against the rules played headless, and none are given');

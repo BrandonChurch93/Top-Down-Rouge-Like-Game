@@ -31,6 +31,14 @@ interface Stone extends JsonObject {
   back: number; last: number; left: number; nextAt: Tick;
   /** The tick it was thrown, and its own number for the scene (frame.ts, nameOf). */
   born: Tick; n: number;
+  /**
+   * The place its way last turned at; the knight's place at the throw where it has never turned. The near end
+   * of the word its shape says (src/sim/contract/types.ts, WeaponShape.sinceTurn: "the length of the straight
+   * way from the place it last turned (the place it was released, where it has never turned) to its place on
+   * this tick"; the lead's yes of Dec 7, 2026, 2:23 AM MT, to its writer here). Kept with the stone, so it is
+   * hashed with it.
+   */
+  tx: number; ty: number;
 }
 
 const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gone && e.hp > 0;
@@ -92,9 +100,15 @@ function loose(f: Fire, stones: Stone[]): void {
       radius: sized(f, num('w_runestones_radius_L')), shock: rowFlag(f, 'shock'),
       share: i < own ? 1 : f.d.more['quiverHitShare'] ?? 1, extra: i >= own, shot: ownNumber(f.own, 'attackNo', 0),
       back: -1, last: -1, left: 0, nextAt: 0, born: f.now, n: nameOf(f),
+      // The release: the knight's place at the throw. The stone flies its first step in this same tick, so the
+      // first word its shape says is that step.
+      tx: at.x, ty: at.y,
     });
   });
 }
+
+/** `edge`, its `since`: this axis neither turned the stone nor set it on this tick. */
+const UNTOUCHED = Infinity;
 
 /**
  * One axis of the box, from its edge `lo` to its edge `hi`, each the nearest to the knight of three: a stone
@@ -103,11 +117,24 @@ function loose(f: Fire, stones: Stone[]): void {
  * is the nearest of the three, outside them where the plan's is). A stone past such an edge and not flying
  * outward (the window's edge passed it, the knight outriding it; or it left his hand at a wall with its rim
  * past the face) is set on that edge and keeps its way.
+ * `from` is the stone's place on this axis before its step. `since` (for WeaponShape.sinceTurn): the length
+ * the stone has flown along its way since this axis's edge turned it, the piece of its step that lay past the
+ * edge (the piece gone out along the axis over the way's share of the axis); nought where the axis SET the
+ * stone (it was held on an edge; or it was past the edge before its step, the edge having come to it; or the
+ * box was too narrow for the piece and the stone was set on its far edge), since it has flown no straight way
+ * to a place it is set on; UNTOUCHED where the axis did neither.
  */
-function edge(place: number, way: number, lo: number, hi: number, heldLo: number, heldHi: number): { place: number; way: number } {
-  if (place > hi && way > 0) return { place: Math.max(lo, hi + hi - place), way: -way };
-  if (place < lo && way < 0) return { place: Math.min(hi, lo + lo - place), way: -way };
-  return { place: Math.min(Math.max(place, heldLo), heldHi), way };
+function edge(from: number, place: number, way: number, lo: number, hi: number, heldLo: number, heldHi: number): { place: number; way: number; since: number } {
+  if (place > hi && way > 0) {
+    const back = hi + hi - place;
+    return { place: Math.max(lo, back), way: -way, since: from <= hi && back >= lo ? (place - hi) / way : 0 };
+  }
+  if (place < lo && way < 0) {
+    const back = lo + lo - place;
+    return { place: Math.min(hi, back), way: -way, since: from >= lo && back <= hi ? (place - lo) / way : 0 };
+  }
+  const held = Math.min(Math.max(place, heldLo), heldHi);
+  return { place: held, way, since: held === place ? UNTOUCHED : 0 };
 }
 
 /**
@@ -212,8 +239,17 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
       if (stop) s[EDGE] = true;
       const far = hypot(next.pos.x - s.x, next.pos.y - s.y);
       if (far > 0) {
-        s.dx = (next.pos.x - s.x) / far;
-        s.dy = (next.pos.y - s.y) / far;
+        const dx = (next.pos.x - s.x) / far;
+        const dy = (next.pos.y - s.y) / far;
+        // WeaponShape.sinceTurn: the stone's way turns at the place it stands, and its shape says nought on this
+        // tick ("Nought on a tick it stands on its turn"). A stone whose way to the next foe is the way it
+        // already flies by has not turned: its straight way runs on from its last turn.
+        if (dx !== s.dx || dy !== s.dy) {
+          s.tx = s.x;
+          s.ty = s.y;
+        }
+        s.dx = dx;
+        s.dy = dy;
       }
       // The beat `bounce` (game-plan/SOUND.md l.313, "A stone hits a foe and turns to the next"), with the
       // stone's NEW way (events.ts, weaponFired.way): the way to that foe. A stone that stands on the next
@@ -286,8 +322,8 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   const right = Math.min(v.x + v.w / 2, wx.hi);
   const top = Math.max(v.y - v.h / 2, wy.lo);
   const foot = Math.min(v.y + v.h / 2, wy.hi);
-  const x = edge(s.x, s.dx, Math.max(at.x - halfSide, left), Math.min(at.x + halfSide, right), left, right);
-  const y = edge(s.y, s.dy, Math.max(at.y - halfSide, top), Math.min(at.y + halfSide, foot), top, foot);
+  const x = edge(from.x, s.x, s.dx, Math.max(at.x - halfSide, left), Math.min(at.x + halfSide, right), left, right);
+  const y = edge(from.y, s.y, s.dy, Math.max(at.y - halfSide, top), Math.min(at.y + halfSide, foot), top, foot);
   // The beat `bounce` (game-plan/SOUND.md l.313, "or turns at the edge of the 10 L box round the knight"): a
   // turn at the window's edge or a wall's is a turn at an edge of that box.
   // The stone's NEW way is told (events.ts, weaponFired.way): at a corner both axes turn, in one beat. A stone
@@ -297,6 +333,23 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   s.dx = x.way;
   s.y = y.place;
   s.dy = y.way;
+  // WeaponShape.sinceTurn, the place of the turn.
+  // PICK (types.ts, "the length of the straight way from the place it last turned ... to its place on this
+  // tick", says the place of a turn and not where it lies for a stone an edge turned in the middle of its
+  // step; README.md of the contract says shorter "Nought on the tick of a turn"): the turn's place is where
+  // the stone's old way met the edge, the piece it has flown since laid back along its NEW way from the place
+  // it stands. So on the tick of an edge's turn the shape says that piece, under one step, and the trace
+  // behind the stone ends at the edge itself and not short of it; at a corner the later of the two edges is
+  // the turn. To undo: the turn's place is the stone's own place on that tick (`since` of nought).
+  // PICK (the word names a turn and a release, and not a stone that an edge SET on itself, `edge`): such a
+  // stone has flown no straight way to the place it is set on, so that place is the near end from then, and
+  // its shape says nought on that tick, as on a turn. To undo: leave the kept place where the axis set the
+  // stone and turned nothing.
+  const since = Math.min(x.since, y.since);
+  if (since !== UNTOUCHED) {
+    s.tx = s.x - s.dx * since;
+    s.ty = s.y - s.dy * since;
+  }
   return true;
 }
 
@@ -319,7 +372,8 @@ function tick(f: Fire): void {
     if (!fly(f, s, quiver)) ended.push(s);
     else {
       // For the scene (contract 3, W1): a stone in flight; one whose returns are being drawn has no place.
-      if (flies(s)) show(f, `stone${s.n}`, { kind: 'circle', x: s.x, y: s.y, r: s.radius }, { from: s.born, until: s.until - 1, flight: true });
+      // WeaponShape.sinceTurn, on every tick the stone is listed: the straight way from its last turn to its place.
+      if (flies(s)) show(f, `stone${s.n}`, { kind: 'circle', x: s.x, y: s.y, r: s.radius }, { from: s.born, until: s.until - 1, flight: true, sinceTurn: hypot(s.x - s.tx, s.y - s.ty) });
       kept.push(s);
     }
   }

@@ -7,13 +7,16 @@ Each dir is what dev/window-moments.mjs --hits wrote on ONE tree for ONE level (
 stills/GIANTS-STILLS.md and the stills that table names (each drawn by tools/view.mjs in the ride's own window). This
 script
 (1) reads the table and refuses a still whose bytes are not its table's;
-(2) cuts the body out of every still of a window by one size of box (its place in the table, its drawn top and side
-    of tops.json and a margin of the sheet's own), each still's box round the body's own place in that still (a box
-    that would cross the still's edge is moved inside it, never made smaller); a moment whose still is an earlier
-    moment's own file is laid once, under both names;
+(2) cuts the body out of every still of a window by one box in L (its place in the table, its drawn top and side
+    of tops.json and a margin of the sheet's own), each still's box round the body's own place in that still and at
+    that still's OWN px a L (the field's zoom moves the width of the view through a level, src/sim/rider/
+    field-zoom.ts: two stills of two steps may be of two scales, and each is laid as the game drew it, none
+    resized; a box that would cross the still's edge is moved inside it, never made smaller); a moment whose still
+    is an earlier moment's own file is laid once, under both names;
 (3) PROVES inside the boxes that the cuts of a window differ from each other pixel for pixel (a sheet that sets
     states side by side: the lead's rule of Dec 3, 2026, 11:33 PM MT), with how many pixels each pair of one step
-    differs by; a window where two cuts are one picture is not laid and the script ends in a fault;
+    differs by (two cuts of two scales are two sizes of picture and differ by that); a window where two cuts are
+    one picture is not laid and the script ends in a fault;
 (4) lays a sheet a body, JPEG at quality 92, into the part's proof/: a window a group, the moments side by side in
     the order of MOMENTS at 100 percent and under them at 300 percent (nearest neighbour: the game's own pixels,
     none made up), each with its words and its step; where the sheet of all windows is over 3 MB (the proof rule's
@@ -55,6 +58,9 @@ BODIES = [
     ('Giant Redcap Cutthroat', 'body-la7-giant-redcap-cutthroat', 'Redcap', GIANT),
     ('Giant Gloam Hound', 'body-la7-giant-gloam-hound', 'Gloam Hound', GIANT),
     ('Giant Blackthorn Knight', 'body-la7-giant-blackthorn-knight', 'Blackthorn Knight', GIANT),
+    ('Giant Brazen Eye-Wheel', 'body-la8-giant-brazen-eye-wheel', 'Eye-Wheel', GIANT),
+    ('Giant Dawn Lancer', 'body-la8-giant-dawn-lancer', 'Dawn Lancer', GIANT),
+    ('Giant Marble Acolyte', 'body-la8-giant-marble-acolyte', 'Marble Acolyte', GIANT),
 ]
 
 
@@ -115,24 +121,26 @@ def lay(body, groups, tree_words):
     except OSError:
         font = ImageFont.load_default()
     head = f'{body} at play, {tree_words}. The game\'s own stills (tools/view.mjs), the body cut out.'
-    lines = [f'{g["label"]}: level {g["level"]}, seed {g["seed"]}, {g["px"]:.2f} px a L; above at 100 percent, under it at {ENLARGE * 100} percent' for g in groups]
-    pitch = [max([g['cuts'][0].width * ENLARGE] + [int(font.getlength(t)) + 1 for t in g['words']]) + GAP for g in groups]
+    scale = lambda g: (f'{g["px"][0]:.2f} px a L' if len(set(g['px'])) == 1 else f'{min(g["px"]):.2f} to {max(g["px"]):.2f} px a L (the field\'s zoom moves the view; each cut at its still\'s own)')
+    lines = [f'{g["label"]}: level {g["level"]}, seed {g["seed"]}, {scale(g)}; above at 100 percent, under it at {ENLARGE * 100} percent' for g in groups]
+    most = [(max(c.width for c in g['cuts']), max(c.height for c in g['cuts'])) for g in groups]
+    pitch = [max([m[0] * ENLARGE] + [int(font.getlength(t)) + 1 for t in g['words']]) + GAP for g, m in zip(groups, most)]
     width = max([GAP + len(g['cuts']) * p for g, p in zip(groups, pitch)] + [int(font.getlength(t)) + 1 + GAP * 2 for t in [head, *lines]])
-    height = LABEL + sum(LABEL * 3 + g['cuts'][0].height * (1 + ENLARGE) + GAP * 2 for g in groups)
+    height = LABEL + sum(LABEL * 3 + m[1] * (1 + ENLARGE) + GAP * 2 for m in most)
     sheet = Image.new('RGB', (width, height), (0, 0, 0))
     d = ImageDraw.Draw(sheet)
     d.text((GAP, 6), head, fill=(255, 255, 255), font=font)
     y = LABEL
-    for g, line, p in zip(groups, lines, pitch):
-        w, h = g['cuts'][0].size
+    for g, line, p, (_, h) in zip(groups, lines, pitch, most):
         d.text((GAP, y + 6), line, fill=(255, 220, 120), font=font)
         y += LABEL
         for k, cut in enumerate(g['cuts']):
             x = GAP + k * p
             d.text((x, y + 6), g['words'][k], fill=(255, 255, 255), font=font)
-            d.text((x, y + LABEL + 6), f'step {g["steps"][k]}', fill=(190, 190, 190), font=font)
-            sheet.paste(cut, (x, y + LABEL * 2))
-            sheet.paste(cut.resize((w * ENLARGE, h * ENLARGE), Image.NEAREST), (x, y + LABEL * 2 + h + GAP))
+            d.text((x, y + LABEL + 6), f'step {g["steps"][k]}' + ('' if len(set(g['px'])) == 1 else f', {g["px"][k]:.2f} px a L'), fill=(190, 190, 190), font=font)
+            # a smaller cut (a wider view at its step) stands on the row's floor, so that the feet of the cuts line up
+            sheet.paste(cut, (x, y + LABEL * 2 + h - cut.height))
+            sheet.paste(cut.resize((cut.width * ENLARGE, cut.height * ENLARGE), Image.NEAREST), (x, y + LABEL * 2 + h + GAP + (h - cut.height) * ENLARGE))
         y += LABEL * 2 + h * (1 + ENLARGE) + GAP * 2
     return sheet
 
@@ -176,15 +184,12 @@ def main():
                     print(f'play proof: {body}: {label}: NOT PROVED: a still is not the window\'s size of the config: not laid')
                     ok = False
                     continue
-                if len({row['w'] for row, _ in found}) != 1:
-                    print(f'play proof: {body}: {label}: NOT PROVED: the stills are not of one width of view (one scale): not laid')
-                    ok = False
-                    continue
                 top = tops[part]
-                px = first.width / found[0][0]['w']
-                bw, bh = round(2 * (top['sideL'] + MARGIN_L) * px), round((top['topL'] + 2 * MARGIN_L) * px)
-                cuts, boxes = [], []
+                cuts, boxes, pxs = [], [], []
                 for (row, _), im in zip(found, ims):
+                    px = im.width / row['w']  # this still's own scale: the field's zoom moves the view's width
+                    bw, bh = round(2 * (top['sideL'] + MARGIN_L) * px), round((top['topL'] + 2 * MARGIN_L) * px)
+                    pxs.append(px)
                     cx, feet = (row['dx'] / row['w'] + 0.5) * im.width, (row['dy'] / row['h'] + 0.5) * im.height
                     x0 = min(max(0, round(cx - bw / 2)), im.width - bw)
                     y0 = min(max(0, round(feet + MARGIN_L * px) - bh), im.height - bh)
@@ -194,17 +199,22 @@ def main():
                 differ, pairs = True, []
                 for i in range(len(cuts)):
                     for j in range(i + 1, len(cuts)):
+                        if cuts[i].size != cuts[j].size:
+                            if found[i][0]['step'] == found[j][0]['step']:
+                                print(f'play proof: {body}: {label}: NOT PROVED: two stills of one step are of two scales: not laid')
+                                differ = False
+                            continue  # two scales, two sizes of picture
                         n = differing(cuts[i], cuts[j])
                         differ = differ and n > 0
                         if found[i][0]['step'] == found[j][0]['step']:
-                            pairs.append({'a': found[i][1], 'b': found[j][1], 'step': found[i][0]['step'], 'differ': n, 'of': bw * bh})
-                print(f'play proof: {body}: {label}: level {t["level"]}, seed {t["seed"]}, tree {t["tree"]}, the box {bw}x{bh} px, {px:.2f} px a L; {len(cuts)} cuts, every one differs from every other: {"yes" if differ else "NO"}; '
+                            pairs.append({'a': found[i][1], 'b': found[j][1], 'step': found[i][0]['step'], 'differ': n, 'of': cuts[i].width * cuts[i].height})
+                print(f'play proof: {body}: {label}: level {t["level"]}, seed {t["seed"]}, tree {t["tree"]}, the boxes {' '.join(sorted({f'{c.width}x{c.height}' for c in cuts}))} px, {min(pxs):.2f} to {max(pxs):.2f} px a L; {len(cuts)} cuts, every one differs from every other: {"yes" if differ else "NO"}; '
                       + '; '.join(f'{p["a"]} and {p["b"]} (one step) differ in {p["differ"]} of {p["of"]} px' for p in pairs))
                 if not differ:
                     print(f'play proof: {body}: {label}: NOT PROVED: two cuts are one picture inside the box: not laid')
                     ok = False
                     continue
-                groups.append({'window': window, 'label': label, 'level': t['level'], 'seed': t['seed'], 'tree': t['tree'], 'px': px, 'cuts': cuts, 'boxes': boxes,
+                groups.append({'window': window, 'label': label, 'level': t['level'], 'seed': t['seed'], 'tree': t['tree'], 'px': pxs, 'cuts': cuts, 'boxes': boxes,
                                'words': [words for _, words in found], 'steps': [row['step'] for row, _ in found], 'rides': sorted({row['ride'] for row, _ in found}), 'pairs': pairs,
                                'stills': [{'moment': row['moment'], 'file': os.path.basename(row['file']), 'sha256': row['sha'], 'step': row['step'], 'said': row['said']} for row, _ in found]})
         if not groups:
@@ -244,7 +254,7 @@ def main():
                 ok = False
         with open(os.path.join(proof, 'at-play.json'), 'w', newline='\n') as f:
             json.dump({'body': body, 'tree': tree_words, 'sheets': written,
-                       'windows': [{k: g[k] for k in ('window', 'level', 'seed', 'tree', 'rides', 'boxes', 'pairs', 'stills')} | {'pxPerL': round(g['px'], 3)} for g in groups]}, f, indent=1)
+                       'windows': [{k: g[k] for k in ('window', 'level', 'seed', 'tree', 'rides', 'boxes', 'pairs', 'stills')} | {'pxPerL': [round(v, 3) for v in g['px']]} for g in groups]}, f, indent=1)
             f.write('\n')
     sys.exit(0 if ok else 1)
 

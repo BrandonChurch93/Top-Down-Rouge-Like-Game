@@ -1,6 +1,7 @@
 // The marks on the ground (Q6; work/SAMPLE-MAP.md 3.2, P7): the painters of the scene's rows `hazard`,
 // `warning`, `arena` and `ring` (its looks `going` and `coming`), registered through the seam of src/world/index.ts so that the scene's
-// stand-ins of those rows are no longer laid. All of it is code: nothing of this part ships as a file.
+// stand-ins of those rows are no longer laid; and of the row `status` the 31 looks of a body's row of status
+// marks (status-item.ts, STATUS_ROWS below). All of it is code: nothing of this part ships as a file.
 //
 //   import { installField, installMarks } from './marks/index';
 //   installMarks();          // in `install()` of src/world/index.ts; safe to call twice
@@ -10,6 +11,7 @@ import { ANY, register as world } from '../index';
 import { FACING, FACING_KIND, facing } from './facing';
 import { fieldPictures, health, number } from './field';
 import { COMING_LOOK, GOING_LOOK, arena, coming, going, hazard, warning } from './paint';
+import { STATUS_ITEM_LOOKS, statusItem } from './status-item';
 
 export { paintDanger, cardOf, strikesNow, unknownLooks, widths, WARNING_CASES, ENTRY_LOOK, SOLID_LOOK, NEUTRAL_LOOK, NEUTRAL_WORDS, GOING_LOOK, COMING_LOOK } from './paint';
 export { fill, stroke, arcLine, wedgeBuild, type Card, type Lay } from './shapes';
@@ -84,7 +86,21 @@ export const MARK_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] 
   // The facing blade (facing.ts): the scene's item of the kind `warning` with a look of its own. It is no
   // danger: where it throws nothing stands in its place. Last, so that the kind's first row stays the kind's own.
   [FACING_KIND, FACING.look, guarded(FACING_KIND, facing, false)],
+  // THE ROWS OF THE STATUS MARKS OVER A FOE (status-item.ts; MARKS 165, the lead's order of Dec 8, 2026, 8:57
+  // AM MT): the kind `status`, each of the 31 looks of a body's row (its words of bleed, burn, chill, rot,
+  // shock with one space between), ONE guarded painter, each for every form. The scene lists the item only
+  // where the register answers its look, so every look is a row; the kind's other looks (slowed, stunned,
+  // gold, frozen, rallied) are other painters'. It is no danger: where it throws nothing stands in its place.
+  // Rows of THIS list, so that who installs the marks and takes them off again by this list (the scene's
+  // tests, the dev pages) takes these too.
+  ...STATUS_ITEM_LOOKS.map((look) => ['status', look, guarded('status', statusItem, false)] as const),
 ];
+
+/**
+ * The rows of the status marks over a foe, of MARK_ROWS (status-item.ts; MARKS 165): the 31 looks of a body's
+ * row, one guarded painter.
+ */
+export const STATUS_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] = /* @__PURE__ */ (() => MARK_ROWS.filter(([kind, look]) => kind === 'status' && STATUS_ITEM_LOOKS.includes(look)))();
 
 /** Registers the painters of the marks; gives how many rows it registered. */
 export function installMarks(register: Register = world): number {

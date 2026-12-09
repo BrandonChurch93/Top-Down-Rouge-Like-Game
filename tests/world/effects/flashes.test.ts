@@ -5,13 +5,13 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
-import { arcsOfTheData, cursePainter, deathPainter, mutationLines, sunderLifeTicks, swingPaintedForL, weaponLines, wingArcDeg } from '../../../src/world/effects/index';
-import { MUTATION_BLIGHT, MUTATION_HOLY, MUTATION_STORM, PUFF, ROT_BURST, SPARKS, WINGS, rotBurst, sporePuff, stormSparks, wingsOf } from '../../../src/world/effects/mutations';
+import { arcsOfTheData, cursePainter, deathFacts, deathPainter, mutationLines, sunderLifeTicks, swingPaintedForL, weaponLines, wingArcDeg } from '../../../src/world/effects/index';
+import { MUTATION_BLIGHT, MUTATION_HOLY, MUTATION_STORM, PUFF, PUFF_FRAME, ROT_BURST, SPARKS, WINGS, rotBurst, sporePuff, stormSparks, wingsOf } from '../../../src/world/effects/mutations';
 import type { BodyBox } from '../../../src/world/effects/mutations';
 import { BELL_PART, CENSER, CENSER_PART, CENSER_PART_SETTING, CURSE, CURSE_PART } from '../../../src/world/effects/open';
 import { PART as STEEL_PART } from '../../../src/world/effects/steel';
 import type { EffectSettings, FrameBook, FrameFacts } from '../../../src/world/effects/steel';
-import { LIFE_S } from '../../../src/scenes/level/standin-style';
+import { deathBurstTicks } from '../../../src/scenes/level/kinds';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { eliteClipTable, regularClipTable } from '../../../src/world/bodies/plan';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
@@ -150,12 +150,12 @@ describe('the blight line\'s puff and its spread', () => {
   const puff = item({ look: MUTATION_BLIGHT, shape: 'circle', id: 4, x: 1, y: 1, x2: 1, y2: 1, size: puffR, stateSince: 300, until: 300, t: 1 });
   const spread = item({ look: MUTATION_BLIGHT, shape: 'circle', id: 5, x: 4, y: 2, x2: 1, y2: 1, size: spreadR, stateSince: 300, until: 300, t: 1 });
   it('throw the Censer\'s curls out to the rules\' radius in the blight\'s green, never past it, thinning to nothing: one picture, paint, no closed rim and no added light (BUILD-37 4, the lead, Dec 3, 2026, 11:13 PM MT)', () => {
-    const smoke = book(`${CENSER_PART}/curls`)!;
+    const smoke = book(PUFF_FRAME)!;
     expect(book(`${CENSER_PART}/smoke`)).toBeNull();
     let before = 0, lit = Infinity;
     for (let now = 300; now < 300 + LIFE; now++) {
       const laid = run(by(MUTATION_BLIGHT), { ...puff, ...(now > 300 ? { endAt: 300 } : {}) } as WorldItem, now);
-      expect(laid.map((p) => p.frame)).toEqual([`${CENSER_PART}/curls`]);
+      expect(laid.map((p) => p.frame)).toEqual([PUFF_FRAME]);
       expect(laid.map((p) => p.add)).toEqual([false]);
       for (const p of laid) { expect(p.tint).toBe(PUFF.tint); expect([p.x, p.y]).toEqual([1, 1]); }
       // the farthest curl ends at the part's radius from its anchor: laid, at this radius of the game
@@ -175,7 +175,7 @@ describe('the blight line\'s puff and its spread', () => {
     for (const one of [puff, spread]) {
       for (let now = 300; now < 300 + LIFE; now++) {
         const curls = run(by(MUTATION_BLIGHT), { ...one, ...(now > 300 ? { endAt: 300 } : {}) } as WorldItem, now)[0]!;
-        expect(curls.frame).toBe(`${CENSER_PART}/curls`);
+        expect(curls.frame).toBe(PUFF_FRAME);
         expect(curls.add).toBe(false);
         expect(curls.alpha).toBeLessThanOrEqual(most + 1e-12);
       }
@@ -191,7 +191,7 @@ describe('the blight line\'s puff and its spread', () => {
       for (let now = 300; now < 300 + kept; now++) {
         const laid = at(now);
         // the curls at the share of the kept time that is left, of their most: the life is the item's, not a length of the painter's
-        expect(laid[0]!.frame).toBe(`${CENSER_PART}/curls`);
+        expect(laid[0]!.frame).toBe(PUFF_FRAME);
         expect(laid[0]!.alpha).toBeCloseTo(most * (1 - (now - 300) / kept), 12);
         expect(laid[0]!.alpha).toBeLessThan(before);
         before = laid[0]!.alpha;
@@ -215,7 +215,7 @@ describe('the blight line\'s puff and its spread', () => {
     let seen = 0;
     for (let now = 300; now < 300 + LIFE; now++) {
       const laid = run(by(MUTATION_BLIGHT), { ...spread, ...(now > 300 ? { endAt: 300 } : {}) } as WorldItem, now);
-      expect(laid[0]!.frame).toBe(`${CENSER_PART}/curls`);
+      expect(laid[0]!.frame).toBe(PUFF_FRAME);
       expect(laid.every((p) => !p.add)).toBe(true);
       const stain = laid.slice(1);
       expect(stain.length).toBeLessThanOrEqual(1);
@@ -364,10 +364,44 @@ describe('the rot\'s burst at a death', () => {
     expect(rot.length).toBeGreaterThan(plain.length);
     expect(rot.slice(plain.length).every((p) => p.frame === `${CURSE_PART}/strike`)).toBe(true);
   });
-  it('lasts no longer than the death: the scene shows a burst no longer than the shortest death of the plan\'s Clip table (game-plan/ENEMIES-behaviours.md l.629), so the last picture of the burst is no later than the body\'s', () => {
+  it('lasts no longer than the death, where the scene shows the burst LONGER than it: a death\'s burst lives the plan\'s Steel fade (game-plan/ENEMIES-behaviours.md l.63, `steel_blood_fade_s`; src/scenes/level/kinds.ts, deathBurstTicks), past the shortest death of the plan\'s Clip table (l.629); the one who names the painter says the share of that life the death takes, and the rot lays nothing from the death\'s last tick on, tick for tick as when the burst lived the death alone', () => {
     const shortest = Math.min(ticksOf(regularClipTable().deathS), ticksOf(eliteClipTable().deathS));
+    const life = deathBurstTicks();
     expect(shortest).toBeGreaterThan(0);
-    expect(ticksOf(LIFE_S.burst)).toBeLessThanOrEqual(shortest);
+    expect(life).toBe(ticksOf(settingNumber('steel_blood_fade_s')));
+    expect(life).toBeGreaterThan(shortest);
+    const share = deathFacts().clipShare;
+    expect(share).toBeCloseTo(shortest / life, 12);
+    let laidAny = 0;
+    for (const box of BOXES) {
+      const turned = rotBurst(book, bright, () => box, share), was = rotBurst(book, bright, () => box);
+      for (const flashing of [undefined, 'reduced', 'off']) {
+        for (let n = 0; n <= life; n++) {
+          const got = run(turned, burst({ t: n / life }), 0, flashing);
+          if (n >= shortest) { expect(got, `tick ${n}`).toEqual([]); continue; }
+          const want = run(was, burst({ t: n / shortest }), 0, flashing);
+          expect(got.map((p) => p.frame), `tick ${n}`).toEqual(want.map((p) => p.frame));
+          got.forEach((p, k) => {
+            laidAny++;
+            const w = want[k]!;
+            for (const key of ['x', 'y', 'sx', 'sy', 'rot', 'alpha', 'ax', 'ay'] as const) expect(p[key], `tick ${n}, ${key}`).toBeCloseTo(w[key], 9);
+            expect(p.add).toBe(w.add);
+          });
+        }
+      }
+    }
+    expect(laidAny).toBeGreaterThan(0);
+    // as the game names it (deathPainter): from the death's last tick on a body the blight burst from lays what a plain death lays, the spray alone
+    const game = deathPainter(book, () => BOXES[0]!);
+    const SPRAY = [`${STEEL_PART}/blood-1`, `${STEEL_PART}/blood-2`, `${STEEL_PART}/grit`];
+    let late = 0;
+    for (let n = shortest; n < life; n++) {
+      const laid = run(game, burst({ t: n / life }));
+      expect(laid.filter((p) => !SPRAY.includes(p.frame)).map((p) => p.frame), `tick ${n}`).toEqual([]);
+      late += laid.length;
+    }
+    expect(late).toBeGreaterThan(0);
+    expect(run(game, burst({ t: 1 }))).toEqual([]);
   });
 });
 

@@ -25,7 +25,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { flareLaid } from './flare';
 import { BELL_PART, CENSER, CENSER_PART, CURSE_PART } from './open';
-import { shareOf } from './steel';
+import { clipShareOf, shareOf } from './steel';
 import { listed } from './weapons';
 import frostPlaces from './frost.json';
 import type { FrameBook, SettingsOf } from './steel';
@@ -306,8 +306,12 @@ export const WINGS = {
   /** The colour the blade's light is laid in: the gold of the holy line (the level's ring and the pickup's glint of fx-rings are of this gold). A colour, not a number of the game. */
   tint: 0xffdc82,
   /**
-   * A wing is light before paint: the upper one lies over the knight (a shape is listed over the bodies and
-   * the knight, src/contracts/world.ts), and paint at the blade's own share veiled him in the real level.
+   * A wing is light before paint. WHERE IT LIES: under every body and under the knight, in both of the scene's
+   * listings (src/scenes/level/kinds.ts, WING_LOOK, PICKS (d) and (e): with Flashing on the sweep is listed
+   * where the Pyre Nova's ring lies, under the danger marks and outside the cap; under Reduced and Off with
+   * the ground looks, in their capped layer). The paint's share was set when a shape of the look was listed
+   * over the bodies and the knight, where paint at the blade's own share veiled him in the real level; the
+   * share stands as it was built, by no ruling since.
    */
   body: 0.2,
   glow: 0.85,
@@ -329,8 +333,11 @@ export function wingsOf(cut: WorldPainter, facts: MutationFacts): WorldPainter {
     if (item.shape !== 'box') return;
     const half = ((facts.wingArcDeg ?? 0) * DEG) / 2;
     if (!(half > 0) || !(half < Math.PI / 2)) return;
-    const t = flashT(item, sink, facts);
+    // THE SWEEP LISTED TO THE STEP THE KNIGHT'S WING BEGINS TO CLOSE (sweepListed, below): the sweep, then the whole crescent thinning to nothing
+    const listed = sweepListed(item, facts);
+    const t = listed ? listed.t : flashT(item, sink, facts);
     if (t < 0) return;
+    const to = listed && listed.left < 1 ? thinned(sink, listed.left) : sink;
     const hx = item.x2 - item.x, hy = item.y2 - item.y;
     const halfLong = Math.hypot(hx, hy);
     if (!(halfLong > 0)) return;
@@ -343,9 +350,50 @@ export function wingsOf(cut: WorldPainter, facts: MutationFacts): WorldPainter {
     // the side one crescent bulges to: the long way turned a quarter against the clock (y down)
     const nx = uy, ny = -ux;
     const turn = Math.atan2(ny, nx);
-    cut({ ...item, shape: 'sector', x: mx - nx * back, y: my - ny * back, size: radius, arc: half, angle: turn, facing: 1, t }, sink);
-    cut({ ...item, shape: 'sector', x: mx + nx * back, y: my + ny * back, size: radius, arc: half, angle: turn + Math.PI, facing: -1, t }, sink);
+    cut({ ...item, shape: 'sector', x: mx - nx * back, y: my - ny * back, size: radius, arc: half, angle: turn, facing: 1, t }, to);
+    cut({ ...item, shape: 'sector', x: mx + nx * back, y: my + ny * back, size: radius, arc: half, angle: turn + Math.PI, facing: -1, t }, to);
   };
+}
+
+/**
+ * THE WING SWEEP'S LIGHT LISTED TO THE STEP THE KNIGHT'S WING BEGINS TO CLOSE (the lead's rows of Dec 7, 2026, 5:29 AM MT; row (3), the fade, is this
+ * painter's: assets-src/fx-flare/faults/wing-film.txt l.37). With Flashing on the scene lists a wing's box from the sweep's tick on every step before
+ * the closing step, anew at the knight's place: `state` live, `stateSince` the sweep's tick, `until` the closing step, `t` the share of that life gone,
+ * no `endAt` and no `keptUntil` (src/contracts/world.ts at `shape`, THE LIGHT OF THE WING SWEEP). Such an item is told from a box of one tick by its
+ * own words: it names no end, and its life (`until` less `stateSince`) is longer than a flash's.
+ * WHAT IS LAID, by the item's `t` and never by the clock (where the world stands the scene moves the item's ticks and `t` goes on):
+ *   the SWEEP over the first `flashLifeTicks`, as a box of one tick is swept (the key by the age; the cut ends it at SWING.fadeTo, greatsword.ts);
+ *   then THE WHOLE CRESCENT stands at that strength and thins evenly to nothing at `t` 1, the closing step, on which the scene lists it no more
+ *   (the film of offer A, looked at by the lead: "OFFER A goes on, riding with him, ended at the step the wing begins to close", 3:45 AM MT).
+ * PICK (the row says "over the first SHAPE_KEPT_S, as today"; that is a constant of the scene's drawing, src/scenes/level/kinds.ts, which no painter
+ * reads and the item does not say): the sweep runs the life the data names for a flash of one tick (`flashLifeTicks`: index.ts, sunderLifeTicks, the
+ * same life a box that names no kept time is swept over today). No number of the game is typed here.
+ * Answers null for every other item; `left` is the share of the crescent's strength still laid.
+ */
+function sweepListed(item: WorldItem, facts: MutationFacts): { t: number; left: number } | null {
+  if (item.endAt !== undefined || item.keptUntil !== undefined || item.stateSince === undefined || item.until === undefined) return null;
+  const life = item.until - item.stateSince;
+  const sweep = facts.flashLifeTicks;
+  if (!(sweep > 0) || !(life > sweep)) return null;
+  const age = clamp01(item.t) * life;
+  if (age < sweep) return { t: age / sweep, left: 1 };
+  const left = 1 - (age - sweep) / (life - sweep);
+  return left > 0 ? { t: 1, left } : { t: -1, left: 0 };
+}
+
+/** A sink that lays every picture at `share` of its strength, paint and light alike, and is the sink itself in every other word. */
+function thinned(sink: WorldSink, share: number): WorldSink {
+  return new Proxy(sink, {
+    get(target, key) {
+      if (key === 'picture') {
+        return (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean, cutFoot?: number): void => {
+          target.picture(frame, x, y, sx, sy, rot, tint, alpha * share, ax, ay, add, cutFoot);
+        };
+      }
+      const v = Reflect.get(target, key) as unknown;
+      return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(target) : v;
+    },
+  });
 }
 
 // PICKS of the blight line's puff: shares and a colour.
@@ -393,8 +441,15 @@ export const PUFF = {
   own: 0.3,
 } as const;
 
-/** The puff's frame: the Censer's curls (open.ts, CENSER_FRAME), separate inked shapes with no rim. */
-export const PUFF_FRAME = `${CENSER_PART}/curls`;
+/**
+ * The puff's frame: the Censer's curls AS INKED, separate inked shapes with no rim: the part's frame
+ * `curls-inked` (assets-src/fx-censer/part.json), the cut of the take as it was before the Censer's own frame
+ * (open.ts, CENSER_FRAME) had its line paled to a third. The lead, Dec 8, 2026, 11:41 AM MT, on the sheet of the
+ * puff with both: "The puff keeps todays line: with the line at a third it is a smudge of no colour and no
+ * longer reads as the blight; my ruling was on the Censers smoke and on its sheets alone." The two frames are of
+ * one size and one anchor (tests/world/effects/censer-setting.test.ts), so the puff lies as it lay.
+ */
+export const PUFF_FRAME = `${CENSER_PART}/curls-inked`;
 
 /**
  * The blight line's puff and its spread (Plague Hide: a puff of spores when the knight is hurt, mutation.ts
@@ -538,10 +593,13 @@ export const ROT_BURST = {
  * UNDER THE LIVING BODIES is the scene's (R108 of kit/REQUESTS.md): this painter lays the splash where the scene
  * lists the death's burst.
  */
-export function rotBurst(book: FrameBook, settings: SettingsOf, boxOf: BodyBoxOf): WorldPainter {
+export function rotBurst(book: FrameBook, settings: SettingsOf, boxOf: BodyBoxOf, clipShare?: number): WorldPainter {
+  // `clipShare` (steel.ts, DeathFacts.clipShare): the share of the burst's shown life the death takes; the rot runs
+  // over that share and lays nothing after it ("last no longer than the death", O1056)
+  const share = clipShareOf(clipShare);
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.state !== MUTATION_BLIGHT) return;
-    const t = clamp01(item.t);
+    const t = clamp01(clamp01(item.t) / share);
     if (t >= 1) return;
     const bright = clamp01(settings(sink).brightness);
     if (bright <= 0) return;

@@ -1,4 +1,4 @@
-// node tests/doorways/stand-in-check.mjs
+// node tests/doorways/stand-in-check.mjs [--window=NAME] [trace]
 // The check of row O732 (the lead's rulings of Dec 3, 2026, 3:07 and 3:30 PM MT): "a stand-in a person can see
 // on Results, the death screen or the menu is a FAULT of the rev that lets the pictures go". The menus' pictures
 // (a pack's field `hold: "menus"`, read by the ledger) are let go when a land is loaded; the cure is ruled in two
@@ -54,12 +54,17 @@
 //
 // Last line: `stand-in: PASS` or `stand-in: FAIL`; exit code 0 only on PASS. The rows are kept in
 // out/work/stand-in/check.json.
+// `--window=NAME` plays one window of the window rule alone (tests/doorways/window-asked.mjs). A name that is no
+// window's is a FAIL with a non-zero exit, said before the page is built or a browser opened: the check that
+// plays no window proves nothing and never ends PASS (the kit builder's finding of Dec 7, 2026, 4:59 PM MT;
+// tests/doorways/window-asked.test.ts).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { LEDGER, MENUS, TALLY_SCRIPT, landCodes } from '../../src/app/doorways/picture-memory.mjs';
 import { heldTogether, ofLands, ownSizes } from './held-together.mjs';
 import { liveScreens } from './live-screens.mjs';
+import { windowsAsked } from './window-asked.mjs';
 
 // The check's own numbers (none of the game's). The slowed network: bytes a second down and up, and the
 // latency of each request, in ms (about a poor phone line; the stand-ins of O732 were measured on it).
@@ -84,17 +89,24 @@ const ROADS = [
 // The frames of the menu that are looked at, at least, once it stands.
 const FRAMES_SEEN = 10;
 
+// The windows asked for, judged before anything is built or opened.
+const ASKED = windowsAsked(process.argv.slice(2), Object.entries(config().windows).filter(([, w]) => typeof w === 'object'));
+if (ASKED.fault !== null) {
+  console.log(`stand-in: FAIL  ${ASKED.fault}`);
+  console.log('stand-in: FAIL');
+  process.exit(1);
+}
+
 ensureBuilt();
 const site = await serveDist();
 const { browser } = await launch({});
 let bad = 0;
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`stand-in: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
-const windows = Object.entries(config().windows).filter(([, w]) => typeof w === 'object');
+const windows = ASKED.windows;
 let patienceLeft = PATIENCE_MS;
 // With `trace` each step's time is told on the error stream (for the reading of a red; no line of the proof).
 const began = Date.now();
 const trace = process.argv.includes('trace') ? (word) => console.error(`  ${((Date.now() - began) / 1000).toFixed(1)} s  ${word}`) : () => {};
-const only = process.argv.find((a) => a.startsWith('--window='))?.slice('--window='.length) ?? null;
 const record = [];
 
 try {
@@ -111,7 +123,7 @@ try {
   say(lands.length > 0 && landOwn.length > 0, `the ledger holds ${lands.length} pictures of the lands (${[...new Set(lands.map((r) => r.group))].join(', ') || 'none'}); ${landOwn.length} of their sizes are no other picture's, and by these the page's count tells them`);
   const ofMenus = (address) => { const path = decodeURIComponent(new URL(address).pathname); return menus.some((r) => path.endsWith(`/${r.file}`)); };
 
-  for (const [name, win] of menus.length > 0 && menusOwn.length > 0 ? windows.filter(([n]) => only === null || n === only) : []) {
+  for (const [name, win] of menus.length > 0 && menusOwn.length > 0 ? windows : []) {
     const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
     await context.addInitScript(TALLY_SCRIPT);
     const page = await context.newPage();

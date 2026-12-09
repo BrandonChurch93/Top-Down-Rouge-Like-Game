@@ -81,6 +81,15 @@ export interface BigClips {
   readonly openKeys?: number | undefined;
   /** The painted keys of the death: each stands `times.deathKey`, or its even share of the fall where that is shorter; the last fades to the fall's end (deathShares). */
   readonly deathKeys: number;
+  /**
+   * THE FALL OUT OF AN OPENING: the death key its fall begins on where it died in its opening, counted from 1 as
+   * the frames name it (`death-<n>`). RULED by the lead on Dec 8, 2026, 3:41 AM MT: "the first key of the fall
+   * BODY BY BODY through ONE door in big.ts (the clips of a body may name the key its fall begins on out of an
+   * opening; absent: death-1, as today)." A body that kneels in its opening and stands in its first death key
+   * would stand up to die; which key of a fall kneels no data says, so a body is named here only after its own
+   * sheet was looked at. Absent: the first key, as every death (`bigPoseAt`, below).
+   */
+  readonly openFall?: number | undefined;
   readonly attacks: readonly BigAttack[];
   /**
    * The clips of the states of its own, by the word the rules say for the state (the boss module's phase:
@@ -179,6 +188,12 @@ export interface BigMoment {
    * or attack"): it stands in one key with no motion of the code's (`alive`, below). Absent: it is not held.
    */
   readonly held?: boolean | undefined;
+  /**
+   * The ticks the rules still count of a spin of the body's crank, this one counted (the Quarrelmaster's Crank
+   * Wind: src/sim/boss/marksman-la1.ts, `crankWindOwn(fight).left` on every tick `crankSpins(fight)` is true).
+   * Absent: the rules count none. A count of the rules' ticks, no tick of a clock.
+   */
+  readonly spin?: number | undefined;
 }
 
 /**
@@ -190,6 +205,8 @@ export interface BigMoment {
 export const STRONGER_PICTURE = 2;
 
 export function bigMomentOf(item: WorldItem, openFlag: number, heldFlag = 0): BigMoment {
+  // `spin` is the contract's own word (src/contracts/world.ts: the ticks a body's crank still spins, the rules' own
+  // count on every tick the crank spins, absent otherwise) and is read off the item as it stands, by no cast.
   const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown; run?: unknown };
   return {
     id: item.id,
@@ -204,6 +221,8 @@ export function bigMomentOf(item: WorldItem, openFlag: number, heldFlag = 0): Bi
     picture: item.picture,
     // a caller that names no bit of a hold asks none (the Captain of ../battlement.ts): its body plays as before
     held: (item.flags & heldFlag) !== 0,
+    // a whole count above none; anything else is no word
+    spin: typeof item.spin === 'number' && Number.isInteger(item.spin) && item.spin > 0 ? item.spin : undefined,
   };
 }
 
@@ -471,10 +490,19 @@ export function bigPoseAt(clips: BigClips, at: BigMoment, now: number): BigPose 
   const times = clips.times, t = Math.max(now - at.deadAt, 0);
   // the hitstop, "a tiny freeze" (ENEMIES-bosses.md l.223): the picture of the tick it died, held without motion.
   // PICK (the line names the freeze and not its picture): the pose the body had on that tick.
+  // KILLED IN ITS OPENING the dead item keeps the scene's bit `open` (src/scenes/level/model.ts, layDead; it says
+  // no state), and `alive` shows a moment that is open and says no state in the opening's key: so the key of the
+  // opening is held here, recoiled by the blow that killed it, and no body stands up for the freeze.
   if (t < times.deathHitstop) return { ...alive(clips, { ...at, deadAt: undefined }, at.deadAt), clip: 'hitstop', t };
   const u = t - times.deathHitstop, [stand] = deathShares(clips);
   // PICK (the card's last death key is "a short spray, fading": an effect and no pose): once the painted keys
   // are through, the last of them lies and fades to nothing by the end of the fall (l.231).
-  const key = Math.min(Math.floor(u / stand), clips.deathKeys - 1);
+  // THE FALL OUT OF AN OPENING (BigClips.openFall): the key the body names stands through the ticks of the keys
+  // before it and its own, so the fall takes the ticks it took and pales as it paled. PICK (no key is painted of a
+  // fall begun low; the lead's ruling of Dec 8, 2026, 3:31 AM MT, "the fall begun on the kneeling key reads
+  // right"): the named key the longer, and no key of the fall the shorter.
+  const last = clips.deathKeys - 1;
+  const from = at.open && clips.openFall !== undefined ? Math.min(Math.max(Math.floor(clips.openFall) - 1, 0), last) : 0;
+  const key = Math.max(Math.min(Math.floor(u / stand), last), from);
   return { frame: `death-${key + 1}`, clip: 'death', key, t, squash: 0, tilt: 0, alpha: deathStrength(clips, u) };
 }

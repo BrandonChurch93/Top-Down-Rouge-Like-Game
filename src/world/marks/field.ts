@@ -180,7 +180,7 @@ export function healthHalfWideL(radius: number): number {
 // PICK (src/scenes/level/standin-style.ts l.83, `ALPHA.untargetable`: the scene's stand-in draws a body that
 // cannot be aimed at, and its bar, at this strength; no line of the plan sizes it): the painted mark of
 // such a body is as faint as the stand-in's.
-const UNTARGETABLE_STRENGTH = 0.45;
+export const UNTARGETABLE_STRENGTH = 0.45;
 
 /**
  * The row `health` (kit/REQUESTS.md R38): the health mark of one living body that has one, an item

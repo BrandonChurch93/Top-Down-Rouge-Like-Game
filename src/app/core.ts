@@ -12,6 +12,7 @@ import { redrawDim, spareGold } from '../ui/binders/chest';
 import { showData } from './chest-show/data';
 import { asked as showAsked, begin as showBegin, moved as showMoved, skipped as showSkipped } from './chest-show/player';
 import type { Opening as ShowOpening, Player as ShowPlayer, Settings as ShowSettings } from './chest-show/player';
+import { chestShow as showSchedule } from './chest-show/index';
 import type { Cue as ShowCue } from './chest-show/index';
 import { madeChange, momentOf as evolutionMoment } from '../ui/binders/evolution';
 import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '../ui/binders/fusion';
@@ -138,6 +139,9 @@ export interface CoreOptions {
 /** Whether a press was taken, and what it became: an input of the rules, a move between screens, or nothing. */
 export type Taken = 'input' | 'screen' | 'none';
 
+/** Core.fading: how much of the calm frame's fade has gone (over 0, to 1), and the decision it fades into. */
+export interface Fading { share: number; screen: ScreenNow; state: State; ui: RunUiFacts }
+
 export interface Core {
   readonly data: SimData;
   readonly store: Store;
@@ -261,11 +265,24 @@ export interface Core {
    */
   handRest(control: { id: string; name: string }): boolean;
   /**
+   * THE REST BY THE CLOCK OF THE PAGE (the lead's order of Dec 7, 2026, 3:22 AM MT, on floor reader 6's table
+   * 28: "the hold is counted by the clock of the page"; his YES of 3:33 AM: "counted in the seconds of the
+   * pictures"): the seconds the finger of `handRest` has rested, told by the page at each picture. From the
+   * telling at which they reach `level_up_long_press_s` the fact `RunFacts.handDetail` stands, however few
+   * steps the page took meanwhile (a picture longer than `sim_max_frame_dt_s` steps less than its own time).
+   * Nothing where no finger rests or the hand takes no press. A page that tells no clock (a test, the driven
+   * drive) is counted in steps, as before.
+   */
+  handRested(seconds: number): void;
+  /**
    * The finger of `handRest` lifted. `tap`: it lifted before the rest was whole, and the press is the caller's
    * to act now. `read`: the detail stood; nothing is chosen. `none`: no finger rested (the hand closed under it).
    * The detail is gone in every case.
+   * `seconds`: the time the finger rested by the page's clock, where the page knows it: a finger lifted at or
+   * after `level_up_long_press_s` says `read`, whether or not a picture came to show the sheet ("A long press
+   * never chooses").
    */
-  handLift(): 'tap' | 'read' | 'none';
+  handLift(seconds?: number): 'tap' | 'read' | 'none';
   /**
    * WHAT HAS THE FOCUS ON THE OPEN HAND (kit/addenda/037, rule 4: "the detail strip, wherever a card or a tool
    * has the focus of a mouse, keys or a controller, on every shape"): the page tells the control its mouse is
@@ -273,6 +290,12 @@ export interface Core {
    * control is a card or a tool of a hand that takes presses, and nothing else. It presses nothing.
    */
   handFocus(control: { id: string; name: string } | null): void;
+  /**
+   * THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS (`RunFacts.promptCaps`): the page tells the device whose caps
+   * are drawn and the control its ring stands on; null for none (a finger). Kept while the prompt stands and
+   * dropped with it, whatever is told. It presses nothing.
+   */
+  promptCaps(caps: RunUiFacts['promptCaps']): void;
   /**
    * The device that last steered, as the ride's lesson draws it (game-plan/SCREENS-run.md l.889: "the icon of
    * the device last used ... it changes at once when the player changes device"). The page tells it; until it
@@ -297,6 +320,14 @@ export interface Core {
   /** The page's own loop: one picture's worth of steps by the accumulator. Returns the alpha of the drawing. */
   frame(frameS: number): number;
   ui(): RunUiFacts;
+  /**
+   * THE CALM FRAME'S FADE (game-plan/GAME-PLAN-settings.md l.98, Reduce Motion's row of the Chest reveal: "a calm
+   * open-chest frame and a 0.20 s opacity fade straight into the chest summary"; kit/addenda/030, rule 10): while
+   * the calm frame of a chest's show stands past its first step, the share of the fade that has gone and the
+   * decision it fades into, as the screen, the state and the app's word that decision is composed from. Null on
+   * every other step. The one who draws lays the two screens as one picture (src/ui/cross-fade.ts).
+   */
+  fading(): Fading | null;
   state(): State | null;
   /** The things of the owned packs the ride on hand began with (PACKS.md l.169); none with `packs` off or no ride from a screen. */
   packThings(): readonly string[];
@@ -405,6 +436,8 @@ const GROUP = 'group_', FROM_PAUSE = '_from_pause';
 /** The screen of the lessons (src/ui/binders/teach_captions.ts) and the setting of the marks' palette (game-plan/GAME-PLAN-settings.md; SCREENS-run.md l.900). */
 const LESSONS = lessonScreens[0];
 const MARK_PALETTE = 'danger_mark_palette';
+/** The calm frame of a chest's show (src/app/chest-show/index.ts, its moment `calm`), the chest's screen, and a fade gone whole. */
+const CALM = 'calm', CHEST_SCREEN = 'chest', FADED = 1;
 /** The screen of the land's rule, told once (src/ui/binders/land_rules.ts). */
 const RULE_NOTICE = ruleScreens[0];
 /** The Save group, and the end of the moment composed for it after an Export (`save_export_done`). */
@@ -515,6 +548,21 @@ export function createCore(options: CoreOptions): Core {
    */
   let chestShow: { chestId: number; reveal: boolean; player: ShowPlayer; owed: readonly ShowCue[]; arm: number } | null = null;
   const showOf = showData();
+  /**
+   * The calm frame's fade (rule 10: "The chest stands as the calm open-chest frame, which fades for
+   * `chest_reduce_motion_fade_s` into the next decision"): the share of the frame's steps that has gone, by the
+   * player's own count of the moment, and the decision the schedule says the part comes to. Null while no calm
+   * frame stands.
+   * PICK (rule 10: "The rules' guard is longer than the fade ...: no press acts before the guard is over, and
+   * how the two meet is the app's builder's to lay and to say at the hand-in"; the lead's order of Dec 6, 2026,
+   * 10:49 PM MT: "the summary comes whole on step 21 where the schedule says 12, and no fade is drawn, a pop"):
+   * the fade is drawn on the schedule's own steps, from the frame's first, so the decision stands whole on the
+   * step the frame ends; from there to the step the rules take the skip it stands drawn and takes no press
+   * (the rules still stand on their `reveal`, whose one press is Skip, and the calm frame has none). Nothing of
+   * the rules and no step of a ride moves by it: the app sends the skip it sent before, on the step it sent it.
+   * Easiest to undo: `fading` answering null draws the frame whole to the rules' step, as before.
+   */
+  let calmFade: { share: number; to: 'choice' | 'summary' } | null = null;
   /** While the step of `away` runs: where its checkpoint's reason is kept, in place of the save's `checkpoint`. */
   let leaving: { why: string | null } | null = null;
   /** What `away` gave last, until the rules step again by any other road. */
@@ -1261,8 +1309,20 @@ export function createCore(options: CoreOptions): Core {
       if (handShut()) return 'none';
       if (overlay.banishAsk !== null) {
         if (control === 'run.card.banish_confirm') { ui.handMode = 'pick'; return send({ type: 'confirm' }); }
-        if (control === 'run.card.cancel' || control === 'run.card.tool_banish') { ui.handMode = 'pick'; return send({ type: 'cancel' }); }
+        // BACK ON THE CONFIRM IS ITS CANCEL (the lead's ruling of Dec 7, 2026, 3:33 AM MT: "the confirm is the last
+        // part of the Banish pick step, so Back on it does what its CANCEL does: the panel closes, no charge is
+        // spent, the same hand stands; it never closes the hand").
+        if (control === 'run.card.cancel' || control === 'run.card.tool_banish' || control === BACK) { ui.handMode = 'pick'; return send({ type: 'cancel' }); }
         return 'none';
+      }
+      // BACK INSIDE THE PICK STEP (game-plan/LEAD-RULINGS.md LR349 (4): "Inside the step, Back (`Esc`, controller
+      // `B`, Android Back) does what the step's `Cancel` does and nothing else; it never closes the hand (exact
+      // rules C6)"): the step's Cancel is the tool that was pressed, pressed again (the cases below). On the
+      // hand that waits for nothing Back does nothing, as it did.
+      if (control === BACK) {
+        if (ui.handMode === 'pick') return 'none';
+        ui.handMode = 'pick';
+        return 'screen';
       }
       const card = HAND_CARD.exec(control);
       if (card) {
@@ -1411,10 +1471,24 @@ export function createCore(options: CoreOptions): Core {
     const { player, now } = showAsked(show.player.step === 0 ? show.player : showMoved(show.player, showSettings(state)), showOf);
     show.player = player;
     for (const cue of now.cues) sounds.signal(cue);
+    // The calm frame's fade: the share of its steps gone on this step, and whole on the step it ends.
+    const to = showSchedule(player.ask, showOf).then.shows;
+    if (now.moment !== null) calmFade = now.moment.name === CALM && to !== 'reveal' ? { share: now.moment.step / now.moment.steps, to } : null;
+    else if (now.end !== null && now.end.by === 'skip' && calmFade !== null) calmFade = { ...calmFade, share: FADED };
     if (now.moment !== null) {
-      const { name, place } = now.moment;
+      const { name, place, step, steps } = now.moment;
       const gold = now.gold.word === 'none' ? null : now.gold.word === 'stops' || player.gold <= 0 ? 1 : (now.gold.figure ?? 0) / player.gold;
-      ui.chestShow = { part: name, locked: name === 'lock' && place !== null ? place + 1 : name === 'peak' ? player.ask.places : 0, gold };
+      // What the look's drawer reads beside them (src/ui/chest-show-look.ts, ChestShowShares; the lead's order of
+      // Dec 6, 2026, 10:49 PM MT: "ui.chestShow gains the step inside the moment"): the moment's own step and
+      // length, the place that locks, the chest's count, the steps since the schedule's newest flash (its own
+      // list, Show.flashes: none at or before this step, null), the schedule's word of the rays, and whether
+      // nothing moves (Reduce Motion as the part holds it). No rule is worked out here: each is the player's word.
+      const lit = showSchedule(player.ask, showOf).flashes.filter((at) => at <= now.step);
+      ui.chestShow = {
+        part: name, locked: name === 'lock' && place !== null ? place + 1 : name === 'peak' ? player.ask.places : 0, gold,
+        step, steps, place: name === 'lock' ? place : null, count: player.ask.places,
+        sinceFlash: lit.length === 0 ? null : now.step - Math.max(...lit), rays: now.rays, steady: player.ask.reduceMotion,
+      };
     }
     const end = now.end;
     if (end === null) return;
@@ -1473,6 +1547,7 @@ export function createCore(options: CoreOptions): Core {
       };
       chestShow = { chestId: chest.chestId, reveal: chest.stage === 'reveal', player: showBegin(opening, showOf), owed: [], arm: 0 };
       ui.chestShow = null;
+      calmFade = null;
       showAsk(state);
       return;
     }
@@ -1778,6 +1853,14 @@ export function createCore(options: CoreOptions): Core {
     const on = control === null || !restable(sim === null ? null : sim.state) ? null : handOn(control);
     if (on !== null || (ui.handFocus ?? null) !== null) ui.handFocus = on;
   }
+  /** The fact of the prompt's caps stands only while the Banish prompt does (`Core.promptCaps`). */
+  function promptCaps(caps: RunUiFacts['promptCaps']): void {
+    const overlay = sim === null ? null : sim.state.run.overlay;
+    const up = overlay !== null && overlay.kind === 'hand' && overlay.banishAsk !== null;
+    const next = up ? caps ?? null : null;
+    const was = ui.promptCaps ?? null;
+    if (next === null ? was !== null : was === null || was.by !== next.by || was.on !== next.on) ui.promptCaps = next;
+  }
   /**
    * The rest, counted once a page step; from the step it is whole (`level_up_long_press_s`, read by the
    * moment's one reader, src/app/hand-moment/data.ts `restData`) the fact says what the finger rests on.
@@ -1805,8 +1888,18 @@ export function createCore(options: CoreOptions): Core {
     resting = { on, steps: 0 };
     return true;
   }
-  function handLift(): 'tap' | 'read' | 'none' {
+  /**
+   * The rest by the page's clock (`Core.handRested`): whole at the setting's seconds, whatever the steps say.
+   * The count in steps (`restStep`) stays beside it for a page that tells no clock; it never runs ahead of the
+   * clock by more than the picture the finger landed in, since a picture steps at most its own time.
+   */
+  function handRested(seconds: number): void {
+    if (resting === null || !restable(sim === null ? null : sim.state)) return;
+    if (seconds >= restData().longPressS) ui.handDetail = resting.on;
+  }
+  function handLift(seconds?: number): 'tap' | 'read' | 'none' {
     if (resting === null) return 'none';
+    if (seconds !== undefined) handRested(seconds);
     const read = (ui.handDetail ?? null) !== null;
     resting = null;
     ui.handDetail = null;
@@ -1958,6 +2051,21 @@ export function createCore(options: CoreOptions): Core {
     if (sim.state.run.pause === null && !playback) { held.push({ type: 'pause' }); stepThrough(); }
     if (event === ASKED && sim !== null) await saves.checkpoint(sim.saved(), PAUSED);
   });
+
+  /** Core.fading. */
+  function fading(): Fading | null {
+    if (calmFade === null || calmFade.share <= 0 || chestShow === null || sim === null) return null;
+    const state = sim.state;
+    const open = state.run.overlay;
+    if (open === null || open.kind !== 'chest' || open.stage !== 'reveal' || open.chestId !== chestShow.chestId || ui.chestShow?.part !== CALM) return null;
+    // Only over the calm frame itself: Pause, a lost controller or a plate over it is its own screen.
+    const stands = core.screen();
+    if (stands.id !== CHEST_SCREEN || stands.moment !== runScreen(state, ui).moment) return null;
+    // The decision as the rules will hold it on the step they take the skip: their stage, and no show over it.
+    const next: State = { ...state, run: { ...state.run, overlay: { ...open, stage: calmFade.to } } };
+    const word: RunUiFacts = { ...ui, chestShow: null };
+    return { share: calmFade.share, screen: runScreen(next, word), state: next, ui: word };
+  }
 
   /** The screen that stands, the plate of a land that did not load aside. */
   function beneath(): ScreenNow {
@@ -2127,8 +2235,10 @@ export function createCore(options: CoreOptions): Core {
     },
     setRideDevice(device) { deviceTold = device; },
     handRest,
+    handRested,
     handLift,
     handFocus,
+    promptCaps,
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback || halted) return;
       ui.controllerLost = lost;
@@ -2162,6 +2272,7 @@ export function createCore(options: CoreOptions): Core {
       return carry;
     },
     ui: () => ui,
+    fading,
     view: () => (fixed !== null || (sim !== null && !aside) ? undefined : menu.id === SETTINGS ? settingsView() : menuView),
     state: () => (sim === null ? null : sim.state),
     packThings: () => packThings ?? [],

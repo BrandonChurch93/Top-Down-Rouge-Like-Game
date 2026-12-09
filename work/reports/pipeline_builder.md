@@ -2,6 +2,701 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 8, 2026, 1:16 PM MT: addendum 050, the plain size of a status mark: `status_icon_plain_min_px` in the data, ONE sha over e71b5045
+
+**The order.** The lead's mail of 1:04 PM MT Dec 8: "ADDENDUM 050, THE PLAIN SIZE OF A STATUS MARK: YOUR ROW, ONE sha ... over your e71b5045a22d1bb8d1c063a68f016f314910a646"; two files rode with it. One line back at 1:05 PM (forecast about 1:50 PM, 2,321 MB free). No fetch and no merge: my tree stood on e71b5045, clean; this piece is one commit over it. Never rebased, never forced.
+
+**The two files of kit/addenda/, an exception to "never edit kit/" by the lead's order alone ("for kit/addenda/, byte for byte"; "word for word, after the line of 049"):** kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md (6,793 bytes; cmp against the attachment: the same bytes) and one line at the end of kit/addenda/README.md after the line of 049. No word of either is mine; nothing else of kit/ is touched.
+
+**MANIFEST MOVED.** DATA SET HASH 0147251edfa00ea45c7914f4270b10c3afccd85b8761c5821986d469b2a330ef (e71b5045: 181cd31fb484a4a1ca2601bd66e3158131e0d678f67d61f6d64cdd7f1370223b; main c367cc51: facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b). Additive only (MEASURED by git diff): src/data/settings.json 7 lines more (`status_icon_plain_min_px`: kind number, raw "24 px", unitInValue px, value 24), src/data/provenance/settings.json 11 lines more (the addendum's file, line 11, heading `## The setting`, source addendum, by pipeline/addenda.where.tsv line 21), src/data/settings.ts one name more, src/data/MANIFEST.json. The build writes nothing else beside them. No entry already there changed its shape or kind; no export of src/data/index.ts is renamed.
+
+**The reader takes the addendum as written (MEASURED):** one row for 050 at the end of pipeline/addenda.where.tsv (line 21); npm run data exit 0 (1:06:35 to 1:07:12 PM): 1,359 settings read (78 from the addenda), 0 differ from the plan plus the overrides, 0 between two places of the plan, 3 set anew as before.
+
+**RED FIRST (MEASURED, times read from the clock):** tests/data/status-mark-plain-size.test.ts, 4 tests. 1:06:13 PM, the two files laid and no row: 4 of 4 failed ("the one row of pipeline/addenda.where.tsv that names addendum 050: expected [] to have a length of 1"). 1:06:27 PM, the row laid and the data not built: npm run data:check exit 1 (4 files differ: MANIFEST.json, provenance/settings.json, settings.json, settings.ts) and 4 of 4 failed ("status_icon_plain_min_px: expected undefined to be defined"). After npm run data: 4 of 4 passed.
+
+**What the test asks, no number and no name of the addendum typed:** (1) the one line of the addendum's list ("One, new") is a setting of the data at the line's writing, file, line, heading and row, and no other setting of that file (the shared holder of tests/data/addendum-list.ts); (2) a length in pixels of the screen: a whole number above nought, the number its line opens with, the unit its line and its name end with; (3) the count both rulings of the lead give in the addendum's words, the size the rule gives on the computer, and not more than it gives on the iPad; (4) smaller than the plan's own size on the computer and larger than the size it took the place of, both read from the addendum; the two settings of the plan that the rule of the size names (read from the rule, not typed) are the plan's, lengths in points, and held by the data at the numbers the addendum quotes.
+- Perturbed 13 ways through the test's own asking (the addendum's words are not mine to change; src is never edited to perturb): 13 of 13 red. NOT perturbed: the addendum's line itself; the two red runs above stand for the data's side.
+- What the test does NOT ask: that a file of the game reads the name (rule 6: the marks' painter's line, over this sha), nor the sizes on a window (his tests).
+
+**The stored rides: stale by the MANIFEST's move alone, the same 22 as with 049 and no ride more** (MEASURED 1:07 PM: the dataHash of each of the 22 files read on this tree is facc23d8, the set of main c367cc51; src/sim/loop/replay.ts l.23 refuses another set): all 6 of replays/, all 15 of judged/, and the bodies builder's src/world/bodies/dev/rides/la1-1-none-seed-20261203-phone-sideways.json (each named in the block of 049 below). One recording on the set 0147251e pays for both addenda; a recording on 181cd31f would be stale again. Said to the lead at 1:07 PM. I stored none; no ride played here, so that a recording anew moves the hash alone is NOT MEASURED (the addendum's rule 7: no step of the rules reads the size; no file of the game holds the name on this tree). Texts that name the old set, their owners', touched in nothing: replays/README.md, judged/README.md, bots/out/LA1.1.md, bots/out/held.md, bots/out/levels.md, work/OWED.md.
+
+**The lists.** pipeline/settings-unread.read.tsv: one row for the new setting (kind unbuilt: named by no file of the game until the painter's line); 137 of 137 stand; 22 names named by no file of the game. words-unread and data-unread: not run again (no file of src/ outside src/data moved since their run on e71b5045, where 128 of 128 and 21 of 21 stood). pipeline/README.md: one paragraph on the setting of 050.
+
+**MEASURED ALONE on this tree (nothing beside it on my machine):**
+- data:check 0; plan-values 0; tsc 0; my own list (tests/data whole, tests/engine-math.test.ts, tests/no-clock.test.ts) 123 files, 848 passed, 0 failed, 0 skipped (1:09:43 to 1:14:35 PM, 290 s); build 0 (1:15:25 PM); node --test pipeline/tests/ 288 of 288, 0 failed, 0 skipped (1:16 PM).
+- NOT DONE: the whole npm test (the lead's rule); no stored ride played; tests of other owners that pin the data set's hash or count the settings are NOT MEASURED on this set. Nothing of src/world or src/scenes.
+- Disk: 2320M free at the writing.
+
+## Dec 8, 2026, 11:35 AM MT: addendum 049, the Censer's setting: `censer_smoke_alpha_max_outside_mark` in the data, ONE sha over main c367cc51
+
+**The order.** The lead's mail of 11:17 AM MT Dec 8: "ADDENDUM 049, THE CENSERS SETTING: YOUR ROW, ONE sha"; two files rode with it. One line back at 11:18 AM (forecast about 12:20 PM, 2,731 MB free). Main c367cc5158ffb162fb0c11c1d3a884822a9460e4 (round T59) fetched by its full sha; it holds my last head 01ab572d (the API's compare: 0 ahead), so agent/data-views went forward to it with no merge and this piece is one commit over it. Never rebased, never forced.
+
+**The two files of kit/addenda/, an exception to "never edit kit/" by the lead's order alone (his words: "for kit/addenda/, byte for byte"; "word for word, after the line of 048"):** kit/addenda/049-the-censers-smoke-outside-a-mark-is-set-at-0-45.md (7,285 bytes; cmp against the attachment: the same bytes) and one line at the end of kit/addenda/README.md after the line of 048. No word of either is mine; nothing else of kit/ is touched.
+
+**MANIFEST MOVED.** DATA SET HASH 181cd31fb484a4a1ca2601bd66e3158131e0d678f67d61f6d64cdd7f1370223b (main c367cc51: facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b). Additive only (MEASURED by git diff): src/data/settings.json 6 lines more (`censer_smoke_alpha_max_outside_mark`: kind number, raw "0.45", value 0.45), src/data/provenance/settings.json 11 lines more (the addendum's file, line 11, heading `## The setting`, source addendum, by pipeline/addenda.where.tsv line 20), src/data/settings.ts one name more, src/data/MANIFEST.json. No entry already there changed its shape or kind; no export of src/data/index.ts is renamed.
+
+**The reader takes the addendum as written (MEASURED):** one row for 049 at the end of pipeline/addenda.where.tsv (line 20); npm run data exit 0: 1,358 settings read (77 from the addenda), 0 differ from the plan plus the overrides, 0 between two places of the plan, 3 set anew as before. Addendum 022 gets no row (the lead: "022 GETS NO ROW"); its line stands unedited and is read by nothing, so the name is not in the list of lines set anew.
+
+**RED FIRST (MEASURED, times read from the clock):** tests/data/censer-smoke-setting.test.ts, 4 tests. 11:20:56 AM, the two files laid and no row: 4 of 4 failed ("the one row of pipeline/addenda.where.tsv that names addendum 049: expected [] to have a length of 1"). Then the row laid and the data not built: npm run data:check exit 1 (4 files differ) and 4 of 4 failed ("expected undefined to be defined"). After npm run data (11:21:22 to 11:21:58 AM): 4 of 4 passed.
+
+**What the test asks, no number and no name of the addendum typed:** (1) the one line of the addendum's list is a setting of the data by its name, at the line's value, with the file, the line, the heading and the row in its provenance, kind number, no other setting of that file, the addendum a source of the data set; (2) a share of 1: above nought, under 1, no unit, the number its rule 1 says; (3) the older addendum is the one the sentence under the heading names: its line stands under the same name and opens with the value the newer says it had, it has no row, is no source, is not listed as set anew, and the data's value is not its; (4) the value is above `weapon_ground_alpha_max`, under the strength the older addendum does not take, and rule 2's sum is the setting by `effect_in_mark_alpha`, under the cap.
+- Perturbed 12 ways through the test's own asking (the addendum's words are not mine to change; src is never edited to perturb): 12 of 12 red. NOT perturbed: the addendum's line itself; the two red runs above stand for the data's side.
+
+**The stored rides, all stale by the MANIFEST's move alone (MEASURED: src/sim/loop/replay.ts refuses a ride whose dataHash is not the data set's; each file's field read on main c367cc51):** replays/ all 6 (la1-1-none-seed-0, la1-1-death, la1-1-death-revive, la1-1-all-seed-0, la1-5-all-seed-0, la7-5-all-seed-0); judged/ all 15 (la1-1-none-seed-20261202-{ipad, phone-sideways, phone-upright, wide}, la1-1-none-seed-20261203-{phone-upright, wide}, la1-5-none-seed-20261202-{ipad, phone-sideways, phone-upright, wide}, la1-8-none-seed-20261203-wide, la1-8-none-seed-20261204-phone-sideways, la1-8-none-seed-20261206-phone-upright, la1-8-none-seed-20261207-ipad, la1-10-all-seed-20261203-ipad); and the bodies builder's src/world/bodies/dev/rides/la1-1-none-seed-20261203-phone-sideways.json. I stored none. Said to the lead at 11:22 AM; his answer of 11:31 AM: the 21 are the capture builder's on the head he names, the one under src/world is the bodies builder's. Texts that name the old set, their owners' to renew, touched by me in nothing: replays/README.md, judged/README.md, bots/out/LA1.1.md, bots/out/held.md, bots/out/levels.md, work/OWED.md. No file of the game reads the name in this sha, so no rule of play moves: that a recording anew moves the hash alone is NOT MEASURED (no ride played here).
+
+**The hand readings set right on main c367cc51 (the lines moved with rounds T58 and T59; each line found by its words and read again, 11:35 AM MT):** pipeline/settings-unread.read.tsv: a row for the new setting (kind unbuilt: the addendum's rule 5 gives the reading to the scene and the smoke's painter); 38 rows whose words stand on another line, the line column and a dated note alone (src/sim/boss/runner.ts 30 rows, l.359, l.365, l.366, l.423 to l.371, l.377, l.378, l.435; warlord.ts l.300 to l.318; plague_mire.ts l.62 to l.43 and l.41 to l.22; enemies/index.ts l.1099 to l.1091, three rows; fireball.ts l.77 to l.134; frame.ts l.626 to l.646); 3 rows gone, their names now read by code (`hud_status_chip_pt` src/world/marks/status.ts, `steel_blood_fade_s` src/scenes/level/kinds.ts, `tier_first_beat_s` src/sim/director/tier.ts). pipeline/words-unread.read.tsv: 3 rows l.35 to l.36 of src/ui/binders/land_view.ts; `menu.land.event_rule` written anew as shown (the binder's PICK (2) is undone by its owner; the owner's test named, not run by me). pipeline/data-unread.read.tsv: the row of `views.landRuleNames` gone (the binder takes the view). After: 136 of 136, 128 of 128 and 21 of 21 stand. pipeline/README.md: one paragraph on the setting of 049.
+
+**MEASURED ALONE on this tree (nothing beside it on my machine):**
+- data:check 0; plan-values 0; tsc 0; my own list (tests/data whole, tests/engine-math.test.ts, tests/no-clock.test.ts) 122 files, 844 passed, 0 failed, 0 skipped (11:28:23 to 11:33:26 AM, 297 s); build 0 (11:34:05 AM); node --test pipeline/tests/ 288 of 288, 0 failed, 0 skipped.
+- The three lists: settings-unread 21 named by no file of the game (the new setting is one); words-unread 7; data-unread 8 views and 38 exports.
+- NOT DONE: the whole npm test (the lead's rule); no stored ride played; tests of other owners that pin the data set's hash or count the settings are NOT MEASURED on this set. Nothing of src/scenes or src/world.
+- kit/addenda of main c367cc51 read for a setting with no row: 046 quotes the plan's `rider_stop_s` (no new setting), 047 has its row, 048 names none. None owed.
+- Disk: 2323M free at the writing.
+
+## Dec 7, 2026, 2:27 PM MT: the pipeline's piece of the round of the tougher foes: the landed main d84a114e (round T57) merged under agent/data-views
+
+**The landing.** The lead's mail of 2:13 PM: T57 is origin main d84a114ef638213131950148c2f37b699f84ab89 (tree 2e0fbcbe, read back here: the same). The df line went to him before the fetch (2:13 PM, 3,021 MB free, under 4 GB). Fetched by its full sha, nothing beside it. Merged under f95aee1b in the merge commit da85271ff5fe28543a97e9e09236b69f63ba7a5f (no conflict; never rebased, never forced; the trailer is on it). Disk after the merge and the measures: 2732M free, UNDER the 3 GB I keep: said in the mail.
+
+**What this piece holds over main d84a114e** (MEASURED by git diff --name-only d84a114e HEAD): 4 files of src/data and 2 where-files (pipeline/attacks.where.tsv, pipeline/views.where.tsv): the tougher tier's two numbers of 3e9f8709, TAKEN 10:50 AM; 21 files of tests/data; this report; and, new in this sha, five rows of two hand-reading lists set right (below). No file of src/ outside src/data, nothing of work/PICKS.md, no ride.
+
+**src/data/MANIFEST.json:** MOVED over main (by a3434cc0 and 3e9f8709, as handed in and taken); NOT moved by this merge nor since 3e9f8709. DATA SET HASH facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b (main's: 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7).
+
+**kit/addenda:** 49 files on main d84a114e, the same 49 by their shas as on the base 236d9b5b (MEASURED by the API's listing of both): no new addendum, no row to write.
+
+**Stored rides that move, all 17 on the merged tree, each names the old data set 136ea754 and is refused on this one** (MEASURED: the field dataHash of each file read; round T57 recorded all 17 anew, on the old set): replays/ la1-1-none-seed-0, la1-1-death, la1-1-death-revive, la1-1-all-seed-0, la1-5-all-seed-0, la7-5-all-seed-0; judged/ la1-1-none-seed-20261202-{ipad, phone-sideways, phone-upright, wide}, la1-1-none-seed-20261203-{phone-upright, wide}, la1-10-all-seed-20261203-ipad, la1-5-none-seed-20261202-{ipad, phone-sideways, phone-upright, wide}. I stored none. Texts that name the old set, their owners': replays/README.md, judged/README.md, bots/out/LA1.1.md, work/lead/ledger-dec5-e.txt, and two proofs of the mount, assets-src/mount-destrier/proof/holy-sweep-film.json and holy-game.json (a record of what they were measured on; not judged by me).
+
+**MEASURED ALONE on the merged tree with the five rows (nothing beside it on my machine):**
+- npm run data (2:15 PM): 1,357 settings read; 0 differ from the plan plus the overrides; 0 between two places of the plan; data:check 0 (src/data equals a fresh build, 99 files); plan-values 0.
+- tsc 0; my own list (tests/data, tests/engine-math.test.ts, tests/no-clock.test.ts) 121 files, 840 passed, 0 failed, 0 skipped (2:18:46 to 2:24:02 PM, 312 s); build 0 (2:24:52 PM); pipeline tests 288 of 288, 0 failed, 0 skipped (2:26 to 2:27 PM).
+- The three lists on the merged tree: settings-unread 20 named by no file of the game, 138 hand rows; words-unread 7, 128 rows, all stand; data-unread 9 views and 39 exports (40 before the merge), 22 rows.
+- NOT run: the whole npm test (the lead's rule); the stored rides (refused, above). So the count of tests of other owners that are red on this data set is NOT MEASURED on this tree (38 on 3e9f8709, said then).
+
+**Five rows set right, the line column and a dated note alone (the words stand; the lines moved with round T57):** pipeline/settings-unread.read.tsv: `warlord.guards_per_kind` src/sim/boss/warlord.ts l.286 to l.300; `aim_strongest_rule` src/sim/weapons/frame.ts l.619 to l.626; `rider_turn_instant` src/sim/rider/index.ts l.2196 to l.2199; `w_glaive_pierce` src/sim/weapons/rime_glaive.ts l.144 to l.152. pipeline/data-unread.read.tsv: `groundMarkCounts` tests/sim/boss/m9.test.ts l.293 to l.301. After: 138 of 138 and 22 of 22 stand. The tests' lines those notes name were read again and stand (part_aim.test.ts l.90, l.161; rime_glaive.test.ts l.114; rider/dir.test.ts l.88).
+
+**The held asks this sha carries, tests only, none red first unless its own block below says so:** 742ca0d5 (the knight's health), d1a9abc2 (his ranks), 288e83ea (the Revive), d265ee9a (the Flail's ball, the Lance's couch), 659b1e31 (the stick's curve), 58b7f014 (boss health), d05f8fc9 (Gold gain), c088aed3 (the settlement at every level), 7f95d8e9 (the Bell's live time, the Ray's width, the bodies' radii), cef6c0e9 (the Splitter's children, the Greatsword's cuts at speed). tests/data/fireball-quiver-in-play.test.ts is as it was: the weapons helper's turn of it (9de36d5e, my YES of 12:19 PM) is not on this main and not in this sha.
+
+## Dec 7, 2026, 1:38 PM MT: HELD, not handed in: two asks in play, no new ride (cef6c0e9bd8a3a656a97d438a26f1e9c1156a260)
+
+Over 554151b1 on agent/data-views (main c1274b26, unchanged by ls-remote). Tests only: no file of src/, no setting, no stored ride moved. DATA SET HASH facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b, src/data/MANIFEST.json NOT moved.
+
+- `tests/data/splitter-children-every-land.test.ts` (15 tests). `splitter_children` (game-plan/BALANCE.md l.192, l.1093; ENEMIES-behaviours.md l.340; the rosters' own lines through the view `rosterChildren`). The Splitter of every land's roster (LA2 to LA8, seven bodies found by the roster field Behaviour), a regular killed in the enemies' bed of hands (tests/sim/enemies/handbed.ts) at the plain tier and at `tier2_from_level`: as many birth circles as its roster lines name children, none born one tick short of the tell's end, that many at its end, each of the parent's body. MEASURED: LA2 Bramble Pod 3, LA3 Leech Broodmother 3, LA4 to LA8 2 each. The count asked is the data's reading of the roster; the game reads the roster's lines by itself (src/sim/enemies/splitter.ts). NOT RED FIRST. Perturbations: 9 of 9 red (1:28 PM; one of the nine was written twice: its first writing broke the file at load, which is no red of an ask). NOT asked: the elite's Backlog Brood; the children's class, place, grace, reward; a boss's clear or a road's despawn; the LA7 copy.
+- `tests/data/greatsword-cuts-at-speed.test.ts` (50 tests). `weapon_anim_scale_rule` (BALANCE-weapons.md l.79) on the later cuts of the starting weapon (l.124; views `w_greatsword_cut<n>_hit_from_s`, `_hit_to_s`, `w_greatsword_cut3_end_s`). WHY: tests/data/anim-scale-all-weapons.test.ts asks the rule by the first hit, which on the Greatsword is cut 1; cut 2, the Evolved circle and every window's end were asked at the authored length only. Every row of the check (ranks 1 to 5, Evolved), the plain speed and a period of 3/4, 1/2 and 1/4 of the end time, three attacks, a still foe left, right and behind: each takes its cut on the tick the window opens in every attack; a foe that comes on a window's last tick is hit on it, one that comes the tick after is not. MEASURED, ticks from the attack's start: ranks 1 to 5 cuts open 8/24 at scale 1, 6/18 at 0.75, 4/12 at 0.5, 2/6 at 0.25; Evolved 8/24/42, 6/18/32, 4/12/21, 2/6/11. NOT RED FIRST: the build holds the plan here. Perturbations: 13 of 13 red (1:31 to 1:32 PM). STANDS ON THE OWNER'S PICKS, said in the file: the first attack starts on the first tick carried and one every ctx.ticks(period) after; the circle's whole round and a side cut's whole arc are live for the whole window. NOT asked: damage, Bleed, tells, the facing kept through a turn, reach.
+
+MEASURED ALONE on this tree (nothing beside it on my machine), 1:32:23 to 1:37:41 PM: data:check 0, plan-values 0, tsc 0, own list (tests/data, engine-math, no-clock) 121 files, 840 passed, 0 failed, 0 skipped (1:32:36 to 1:37:22 PM, 284 s), build 0; pipeline tests 288 of 288. The whole npm test NOT run (the lead's rule).
+
+## Dec 7, 2026, 1:22 PM MT: HELD, not handed in: the Bell's bolt, the Ray's beam, every body's two radii (7f95d8e90f51d53fa9e1c8c5b848ee3a3591f18f)
+
+**WHY:** `w_bell_hit_s`, `w_ray_width_L`, `enemy_lord_hurt_radius_L` and the hurt radii of Fodder, Light, Medium, Heavy and Elite were named in no test (the game reads the radii by a name it builds from the class's word, so a search for the names finds no reader either).
+
+**WHAT (three new files, no file of src/ moved):**
+- `tests/data/bell-bolt-live-time.test.ts` (13 tests; game-plan/BALANCE-weapons.md l.1364, l.1365, l.658, l.669), the weapons' own bed, every row of the Bell's check, its first two peals: a second foe kept out of reach and laid on the bolts' place for ONE tick is hit once by each bolt on every tick sooner than the setting's time after the landing, and by none on every tick later than it (to twice the time); the foe under the bolts for all their time is hit once by each, on the tick they land. The tick exactly the time after the landing is printed (0 hits, every row) and NOT asked: it is the weapon's reading of "how long".
+- `tests/data/ray-beam-width.test.ts` (16 tests; BALANCE-weapons.md l.858, l.1320, l.846; BALANCE-feel.md l.488 to l.502). A beam that turns a full circle meets every foe in its length whatever its width, so the width shows beside the beam where it appears, on the side it turns away from: a foe one part in 1,024 of half the width inside the edge is hit on the tick the beam appears; one that much outside it only when a beam has come round (later than half the way to the next beam's coming, within the circle). Every row of the check; then the first row with the foes given each size's `enemy_<size>_hurt_radius_L` in turn: the edge lies half the width and that radius from the line.
+- `tests/data/body-sizes-every-level.test.ts` (17 tests; BALANCE-feel.md l.487 to l.502, BALANCE.md l.231): every ordinary body of every level's roster laid by the enemies' own module (1,010 bodies: a regular body carries its class's two radii, an elite form and a named elite the Elite's); every boss and giant of every level in the bosses' bed (192 and 24); every land's lord in the lords' bed (8).
+
+**MEASURED (1:16:09 to 1:21:27 PM, the run ALONE on this machine):**
+- data:check 0; plan-values 0; tsc 0; own list 119 files, 775 passed, 0 failed, 0 skipped (1:16:22 to 1:21:09 PM); build 0. Pipeline tests 288 of 288. The whole npm test NOT run. The three files alone: under two seconds each.
+- NOT red first (the game already does this). Shown able to fail on scratch copies (removed, not committed): the Bell 12 of 12 red (1:06:37 to 1:07:09 PM); the Ray 15 of 15 and the sizes 10 of 10 (1:14:52 to 1:16:01 PM). The Ray's width asked x1.02 and x0.98 are both red.
+- SAID PLAINLY: the Giant's and the Boss's rows hold the same pair (0.6 and 0.8), so the sizes' test cannot tell a giant given the Boss's rows from one given its own. Two of the Bell's twelve perturbations (the "sooner" ask stretched to the edge tick; the foe laid a tick late) are red through the edge tick the file itself leaves open.
+- NOT asked: the Bell's time scaled by a period shorter than its animation, its windup, the Doom Bell's jump, Quiver's bolts; Area on the Ray's width, the width drawn; the Splitter's children and a boss's parts and helpers; any fusion.
+
+**DATA SET:** stands, facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b; src/data/MANIFEST.json NOT moved; no stored ride moves.
+
+## Dec 7, 2026, 1:03 PM MT: HELD, not handed in: what a run banks at its end, at every level of every land (c088aed33954950c6d83a7f33501a1ce29890755)
+
+**WHY:** `lord_clear_bonus` was named in no test, and `lord_first_clear_bonus` in none of the game's own (a screen's test asks the reward shown). The field's test of the settlement asks the first level of the first land, where the land's factor is one and no lord stands: a lord's level and a later land were settled in no test.
+
+**WHAT:** NEW `tests/data/settlement-every-level.test.ts` (33 tests), the field's own bed (tests/sim/field/helpers.ts) laid on each of the 80 levels; game-plan/BALANCE.md l.401 to l.403, l.412, l.1011; game-plan/GAME-PLAN-exact-rules.md l.97 (G3) and l.107 to l.115. Every quarter reached, an odd raw sum credited as coins (the test's own, so that parts of a gold are left to round), the run ended four ways. Asked of the receipt, the bank and the run's end: a first Clear banks the gold whole, the quarters, the clear's bonus and the first clear's, the lord's kind in the level whose row names a lord and the plain kind elsewhere, each times the land's factor and rounded down apart; a Clear of a level cleared before, no first clear's bonus and all the rest; a death, the death's share, the quarters and the floor; End the run, the share alone; each land has one lord's level, its last, and it pays more than a plain one.
+
+**MEASURED (12:57:00 to 1:02:16 PM, the run ALONE on this machine):**
+- data:check 0; plan-values 0; tsc 0; own list 116 files, 729 passed, 0 failed, 0 skipped (12:57:13 to 1:01:58 PM); build 0. Pipeline tests 288 of 288. The whole npm test NOT run. The file alone: under a second.
+- A first Clear with 77 raw gold and three quarters: LA1.1 banks 502 (77, 75, 150, 200); LA1.10, the lord's, 852 (77, 75, 300, 400); LA8.1 (factor 2.75) 1,379 (211, 206, 412, 550); LA8.10 2,342 (211, 206, 825, 1,100).
+- NOT red first (the game already does this). Shown able to fail on scratch copies (removed, not committed; 12:56:24 to 12:56:54 PM), 11 of 11 red: no level told a lord's, every level told a lord's, the land's factor left out, the land's step x1.02, the lord's clear asked 1 more, the lord's first clear asked as the plain one, a line rounded up, the sum rounded once and not each line, the floor without the land, the death's share x1.02, one quarter less reached.
+- NOT asked: the Gold gain on these lines (the bed's build is the stand-in's); a chest left closed; a WHOLE GAME ridden to a lord's Clear: no ride of tests/data reaches one, a lord's level is settled in this bed alone.
+
+**DATA SET:** stands, facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b; src/data/MANIFEST.json NOT moved; no stored ride moves; no file of src/ moves.
+
+## Dec 7, 2026, 12:54 PM MT: HELD, not handed in: the Gold gain and its cap, in play (d05f8fc98c20c062702ee4f4a8abea904efc0087)
+
+**WHY:** `gold_gain_mult_cap` was named in no test. The field's own tests set the build's gain by hand (`derived.goldMult = 1 + rank * up_gold`), so no test asked what the game itself makes of a rank of `up_gold`, and none the cap.
+
+**WHAT:** NEW `tests/data/gold-gain-in-play.test.ts` (8 tests), the whole game; game-plan/BALANCE.md l.110, l.395, l.412, l.1003; game-plan/BALANCE-build.md l.43. The knight is the bots' rider of no upgrades, kept alive, ranks of `up_gold` laid on his start; one seed; the first level of the first land and of the last, each for the first quarter of its wave clock.
+- The table: the full rank (read from the table's header) times `up_gold` is the table's "Full" cell, and one and that is the cap ("These mirror present upgrade totals").
+- The build the game makes: 1 + rank x `up_gold` at every rank to the full one; the cap, no more, at three ranks the table does not sell (laid by the test).
+- In play, rides at no rank, rank 1, the full rank and one over it: the same ride event for event and the same spot at the end; every line of the run's gold is the no-rank ride's times the gain; the coins' line at no rank is the coins taken times `coin` times the land's factor; the ride over the table collects what the full one collects.
+- "before land": in the last land at the full rank a coin pays `coin` x the land's factor x the cap, over the cap.
+
+**SAID PLAINLY:** the full rank comes to the cap exactly (1 + 5 x 0.06 = 1.30), so no rank the Store sells is cut by it: the cap is met only by a rank the test lays over the table. AN ASK OF MINE WAS WRONG FIRST: I held the rides to tell the same events whole, and the `checkpoint` events differed; they are a hash of the whole state, the start's ranks and the gold in it. The ask now leaves the checkpoints aside and says so; the game was not at fault.
+
+**MEASURED (12:47:30 to 12:52:51 PM, the run ALONE on this machine):**
+- data:check 0; plan-values 0; tsc 0; own list 115 files, 696 passed, 0 failed, 0 skipped (12:47:44 to 12:52:31 PM); build 0. Pipeline tests 288 of 288. The whole npm test NOT run.
+- LA1.1, seed 3, 9,000 ticks of the wave clock in 9,180 steps: 9 coins and 2 breakables: at no rank coin 9, breakable 2; rank 1 (gain 1.06) 9.54 and 2.12; rank 5 (1.3) 11.7 and 2.6; rank 6 (1.3) 11.7 and 2.6. LA8.1 (the land's factor 2.75): at no rank coin 2.75, breakable 5.5; at the full rank 3.575 and 7.15.
+- THE COST, said because it grows: this file 58 s alone (six rides), the bosses' file 84 s alone; my own list took 3 min 59 s at 12:11 PM, 4 min 24 s at 12:29 PM and 4 min 47 s now. If the whole test's time is short, the last land's two rides here and the last land's two there are the ones to cut: say so and I cut them.
+- NOT red first (the game already does this). Shown able to fail on scratch copies (removed, not committed; 12:42:11 to 12:47:25 PM), 9 of 9 red: the asked cap x1.02 and x0.98, the asked worth x1.02, a build with no cap, a ride's gold 1% high, a ride with no cap over the table, a ride that tells one event less, one coin more counted (my first writing of this one changed nothing and stayed green; written again, red), the land's factor left out.
+- NOT asked: the settlement's lines; a chest's gold, a boss's pile, a Runner's spill at a rank (the rides end before the first fight); `xp_mult_cap`.
+
+**DATA SET:** stands, facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b; src/data/MANIFEST.json NOT moved; no stored ride moves; no file of src/ moves.
+
+## Dec 7, 2026, 12:35 PM MT: HELD, not handed in: the health a boss or a giant enters with, every level; the stronger form in the whole game (58b7f014e797148f95171c88b8e565146cd4df67)
+
+**WHY:** `strong_boss_mult` was named in no test. The boss's own test of health (tests/sim/boss/health.test.ts) asks the two bosses of the first level of the first land, where none is of the stronger form: the stronger form's health and every level past the first were asked nowhere.
+
+**WHAT:** NEW `tests/data/boss-health-in-play.test.ts` (18 tests); game-plan/BALANCE.md l.177, l.232, l.239 to l.242, l.943, l.944.
+- EVERY LEVEL, the boss's own bed (tests/sim/boss/helpers.ts, the real boss module): 216 fights of 80 levels (27 a land: 12 of the stronger form, 3 giants) are warned and run to the tick the body stands in the ring; its health is asked to be the plan's product written out in the test (`hp_boss`, the share `boss_scaling_share` of the level's and the land's growth, the place of `boss_slot_mult`, `last_boss_hp_mult_l12`, `strong_boss_mult`, `giant_hp_share`), whole, of the Boss class, a boss or a giant as its row says.
+- OF THE DATA, by the plan's letter, the two level numbers read from the settings' own rows (a fault when a row no longer reads so, shown): no fight under "from level 5" is of the stronger form; the levels of two fights are "levels 1 and 2" in every land (the build tells a two-boss level by the count of its fights, a PICK of src/sim/boss/kit.ts: the two readings are held to be one).
+- THE WHOLE GAME (real modules, the game's first start laid on the level, kept alive, an EveryTickRider answers what stops the clock): LA1.6 and LA8.6 (first boss plain), LA1.7 and LA8.7 (first boss of the stronger form) each ridden to the tick that boss stands in the ring: the same product; and the stronger beside the plain, each one's share of growth taken out, is `strong_boss_mult`.
+
+**MEASURED (12:29:02 to 12:33:58 PM, the run ALONE on this machine):**
+- data:check 0; plan-values 0; tsc 0; own list 114 files, 688 passed, 0 failed, 0 skipped (12:29:16 to 12:33:40 PM); build 0. Pipeline tests 288 of 288. The whole npm test NOT run.
+- The stronger form is first met at level 5 in lands 1 to 3 and at level 6 in lands 4 to 8. In the ring on tick 12,780: LA1.6 Fox Plunder-Rider 2,794; LA1.7 Battlement Gargoyle (stronger) 3,641; LA8.6 Smoke-Chain Bearer 4,803.7; LA8.7 Hierarch of the Host (stronger) 6,309.05.
+- THE FILE'S COST: 84 s alone (four whole rides of 16 to 29 s each); the own list took 4 min 24 s with it (3 min 59 s the run before).
+- NOT red first (the game already does this). Shown able to fail on scratch copies (removed, not committed; 12:25:20 to 12:28:54 PM), 13 of 13 red: the asked strong factor x1.02 and left out, the giant share left out, the two-boss factor left out, second and last swapped, a lord level's second boss asked as its last, the share of growth x1.02, the whole growth taken, the stronger form asked from one level later (1 test red: the data's), the two-boss levels read wrong, the row's words changed (the named fault); in the whole game the health read 1% high (4 red) and the strong factor left out (2 red). A 14th change of mine was the same reading written another way and stayed green: no perturbation.
+- NOT asked: a lord's health (tests/sim/boss/lords/); the second and the last boss in the whole game (the boss's bed alone); a helper's health; the length of a fight.
+
+**DATA SET:** stands, facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b; src/data/MANIFEST.json NOT moved; no stored ride moves; no file of src/ moves.
+
+**THE LEAD'S NOTICE OF 11:58 AM, ANSWERED 12:19 PM:** YES to the weapons helper and to the lead on the part tests/data/fireball-quiver-in-play.test.ts of his 9de36d5e6c124728fe8282b27bb361adf23fa6cc (read by gh api, not run, not merged): the cap read from the data; lone foe and evolved middle foe at min(extras, cap); the two mirrored foes at max <= cap and the sum = min(extras, cap + cap). I leave that file alone until his commit is on main.
+
+## Dec 7, 2026, 12:16 PM MT: HELD, not handed in: the speed a tilted stick asks, in play (659b1e3169be0ccc2b1ffc69cb212a732b784edb)
+
+**WHY:** `steer_analog_curve` was named in no test (my list of settings named in src/ and in no test). The rider's own test (tests/sim/rider/motion.test.ts, "a stick") asks the two ends and sets one ridden speed beside the rider's own function, so it holds whatever the exponent is.
+
+**WHAT:** NEW `tests/data/stick-curve-in-play.test.ts` (8 tests), the whole game (real modules, the game's first start); game-plan/BALANCE-feel.md l.261 and l.515. For each tilt of a ladder over the grid of `steer` (the least tilt, 50 rungs, the grid's steps beside the full tilt) a new run steered at that tilt for twice `rider_accel_s`; the speed is read from the state and asked to be the step he took on the last tick. Asked by the plan's words: the whole speed at `steer_full_tilt` and past it, less one step of the grid under it; at the least tilt `steer_min_speed_ratio` or over; rising from rung to rung; the exponent over 1 and every speed between the ends under the straight line between them; the direction no part of it (the other axis, both signs, a diagonal). Asked by the rider's PICK of the formula (src/sim/rider/index.ts, speedShareOfTilt): min + (1 - min) x (tilt / full) ^ curve at every tilt, and the exponent measured back.
+
+**SAID PLAINLY:** the plan gives the two ends and the exponent, not the formula between them. The five asks on the plan's words hold ANY exponent over 1; the number 1.2 itself is held only by the ask that stands on the rider's PICK. If the lead reads another formula from l.261, that one ask turns.
+
+**MEASURED (12:10:50 to 12:15:23 PM, the run ALONE on this machine):**
+- data:check 0; plan-values 0; tsc 0; own list 113 files, 670 passed, 0 failed, 0 skipped (12:11:04 to 12:15:03 PM); build 0. Pipeline tests 288 of 288. The whole npm test NOT run.
+- 44 tilts between the ends: 0.25 of the mount's speed (1.00 L/s) at the least, the whole (4 L/s) from tilt 0.85; under the straight line by 0.0502 at the most, at tilt 0.34.
+- NOT red first (the game already does this). Shown able to fail on scratch copies (removed, not committed), 11 of 11 red (12:10:04 to 12:10:40 PM): the asked exponent x1.02 and x0.98 (1 test red each: the PICK's, as said above), the exponent 1 (2), the asked least share x1.02 and x0.98 (2 each), the asked full tilt +0.01 (4) and -0.01 (2), the speed read 1% high (4), a straight line ridden (3), all-or-nothing ridden (6), the other axis 1% less (1).
+- NOT measured: the dead zone and the sensitivity (the app's), the keys, a slow patch under him, a gamepad in a browser.
+
+**DATA SET:** stands, facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b; src/data/MANIFEST.json NOT moved; no stored ride moves; no file of src/ moves.
+
+## Dec 7, 2026, 12:06 PM MT: HELD, not handed in: the Flail's ball (re-hit gate, Rot timer) and the Lance's couch asked in play (d265ee9a410e25144e019375f323f8a3e7556daa)
+
+**WHY:** four settings a weapon reads were named in no test (a list of mine, made anew between my clock reads of 11:48 AM and 11:54 AM; an earlier line here said 11:50 AM, a time I had read from no clock: 43 settings named in a file of src and in no file of tests/ or bots/): `weapon_rehit_gate_s`, `w_flail_rot_s`, `w_lance_couch_min_speed_share`, `w_lance_couch_turn_deg`. The weapons' own tests hold whatever those numbers are (a still foe under the ball a few ticks a circle; a hit a circle after a hit; a knight dead straight at full speed, or standing). Tests only, on the weapons' own bed (tests/sim/weapons/helper.ts), no stored ride.
+
+**WHAT:**
+- NEW `tests/data/flail-ball-in-play.test.ts` (36 tests). A foe is CARRIED WITH THE BALL: before every tick it is laid where the weapon itself shows its ball (the state's shapes), so the gate alone says when it is hit. The gate (game-plan/BALANCE-weapons.md l.84), on the six rows of the Spiked Flail and on the Comet Flail: hit on the first tick and again exactly the setting's time after each hit; a second foe laid under the ball while the first is shut out is hit at once; a foe laid back before its time ran out is hit on the tick it has. The Rot timer (l.244, l.254, l.255; BALANCE-build.md l.90), on the six rows of the Spiked Flail: the first hit bare; laid back one tick before the row's timer ran out, raised by Rot's share (the evolved row's own); one tick after, bare; hit several times a gate apart, still raised one tick before the timer ran out since the LAST hit.
+- NEW `tests/data/lance-couch-in-play.test.ts` (32 tests), the six rows of the Knight's Lance (l.193, l.207, l.208). Every ride is asked beside a dead straight one (the tick B the weapon tells `couched`), so the test takes no side on which tick a clock is full: a hair over the share of the riding speed couches on B, a hair under never; one slow tick starts the couch again; a turn a hair under the angle keeps B, a hair over starts it again from the turn, both ways; three turns each inside the angle, together past it, break it at the third ("of the heading when the couch began").
+- NOT asked, and said in the files: the glaive and the stone, which l.84 names with the ball: the build holds their hits by a list a leg and a hit list, so no setting of the gate could turn a test of them red; the Comet Flail's Rot (its time is the weapon's own PICK); the plan's "or more" and "inside" at the number itself (a hair is the test's own, a millionth of the setting).
+
+**MEASURED (12:00:56 to 12:05:30 PM, the run ALONE on this machine):**
+- data:check 0; plan-values 0; tsc 0; own list 112 files, 662 passed, 0 failed, 0 skipped (12:01:10 to 12:05:09 PM); build 0. Pipeline tests 288 of 288. The whole npm test NOT run.
+- The gate is 30 ticks. Rot: rank 1 and 2 timer 3 s (180 ticks), rank 3 and 4 3.5 s (210), rank 5 and evolved 4 s (240); bare 8, 9, 11, 12, 15, 13; raised 8.64, 9.72, 11.88, 12.96, 16.2, 14.56. SEEN, printed and not asked: a hit on the very tick the timer runs out is bare on every row (the weapon's own reading).
+- The couch: told on tick 60, 60, 48, 48, 36, 30 of a straight ride (rows of 1, 1, 0.8, 0.8, 0.6, 0.5 s): the row's time to the tick.
+- NOT red first (the game already does this). Shown able to fail on scratch copies (removed, not committed): the game's gate changed five ways through the bed's clock (half, twice, one tick more, one tick less, none), 11:57:43 to 11:57:54 AM, each red (27, 20, 20, 27, 27 of 36); the game's Rot timer changed four ways (two ticks less, two more, `status_rot_s` for every row, no renewal), 11:57:57 to 11:58:05 AM, each red (13, 7, 9, 6 of 36); the Lance's asked share and angle moved by 2 in 100 each way, 12:00:28 to 12:00:35 PM, each red (13, 13, 12, 12 of 32). NOT SHOWN: a game that counts the angle from the tick before (it would need a change of src); the ask of three turns stands on two turns keeping B and three breaking it.
+
+**DATA SET:** stands, facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b; src/data/MANIFEST.json NOT moved; no stored ride moves.
+
+**OPEN, the lead's notice of 11:58 AM (item 197):** `tests/data/fireball-quiver-in-play.test.ts` holds one Quiver hit for EACH extra on a lone foe; BALANCE-build.md l.24 says "On a single target, `quiver_extra_same_target_cap` = 1 Quiver hit per weapon cycle, in spawn order; unused extras can still hit other enemies". I read l.24 as the lead does. The weapons helper turns those lines with the cure and mails the diff; I answer yes or no on that part alone.
+
+## Dec 7, 2026, 11:48 AM MT: HELD, not handed in: the Revive asked in play (288e83ea87f2ec99d80f21c11f8e5cf639e64849)
+
+**WHY:** no ride of tests/data bought the Revive: the fall with a charge and the rise (game-plan/GAME-PLAN-exact-rules.md l.93, G1, and l.95, G2) were asked of no whole game, and five settings (`revive_charges`, `revive_health`, `revive_safety_s`, `revive_push_radius_l`, `revive_push_distance_l`) stood in no test of play. Tests only, no new stored ride, under the lead's YES of 8:21 AM (item 190). It stands on the head of my line while I stand for the landing of T57.
+
+**WHAT:**
+- NEW `tests/data/revive-in-play.test.ts` (24 tests: 8 on each of three lands). The bed: the game's own first start with the Revive bought, not kept alive, the real modules, a knight who gives no steer, six seeds; the same on the first level of the land after the first and of the last land of the rosters. Asked of every fall with a charge and every rise: he starts with `revive_charges`, and a start that bought none with none; the prompt comes on the step a hit leaves him at nothing, the run is not ended, nothing is banked, and while it stands no clock, body, gold, hand, chest or event stirs; he rises where he fell, by the Revive, with one charge fewer, at `revive_health` of his maximum, the wave clock one tick past where the fall left it; no body is taken off or gains health, and one no weapon hit holds its health; every body within `revive_push_radius_l` is moved `revive_push_distance_l` times its share (the enemies' own `pushShare` on the state the rise finds), straight away from him, none farther, none outside pushed, a short push only against a solid; every tell and every strike spent by its first hit is cleared; the safety stands `revive_safety_s` past the rise and no hit lands before it; prompts no more than charges, rises as many as prompts, and the fall after the last ends the run as a death with no prompt.
+- `tests/data/knight-asked.ts`: a rise (the event `revived`) is a line of his health's account: it finds him at nothing and leaves him at `revive_health` of his maximum; the tally counts rises.
+- A DECISION in the ask of the push (tests/data/revive-in-play.test.ts, the comment over `own`): the step of the rise is a tick of the world, so a pushed body also goes its own step and may be pressed by the crowd. The ask allows the body's own step and one tick of the separation's cap (game-plan/BALANCE-feel.md l.248, "capped at `enemy_sep_push_L_s`", read from the data), and no more. My first ask allowed the own step alone and was red on land 1, seed 5 (a Fodder at 0.49 L moved 1.958 L of 2): the ask was wrong, not the game; src/sim/enemies/index.ts l.2103 caps the separation at that setting a tick.
+
+**MEASURED (11:43:22 to 11:47:58 AM, the run ALONE on this machine):**
+- data:check 0; plan-values 0; tsc 0; own list (tests/data, tests/engine-math.test.ts, tests/no-clock.test.ts) 110 files, 594 passed, 0 failed, 0 skipped (11:43:34 to 11:47:36 AM); build 0. Pipeline tests 288 of 288. The whole npm test NOT run (the lead's rule).
+- 18 rides (3 lands, 6 seeds): 18 falls with a charge, 18 prompts, 18 rises, 18 deaths after. Each prompt stood 20 steps with nothing stirring. Land 1: fell at 24.1 to 73.7 s, rose to 50.00 of 100 (seed 2 to 55.00 of 110), death at 37.4 to 94.8 s. Land 2: fell at 17.8 to 31.9 s. Land 8: fell at 10.8 to 19.9 s.
+- The push (radius 3 L, distance 2 L): 73 bodies pushed whole (27, 18, 28), 23 of no share by class or pose (6, 6, 11), 157 outside not pushed (56, 45, 56); the farthest pushed stood 2.978 L from him, the nearest not pushed 3.004 L. Marks standing at a rise and cleared: 0, 5, 2.
+- NOT red first (the game already does this). Shown able to fail on a scratch copy (land 2 alone, removed, not committed), 11:36:05 to 11:42:37 AM: 32 of 32 changes of what a ride recorded turned it red: his health after the rise, the charge, the wave clock, the tick, where he stands, what paid the rise, the run's count of rises, a stir under the prompt, a run ended at the prompt, gold banked, health left at the fall, no hit at the fall, gold moved under the prompt, a body pushed 0.5 L too far, 0.5 L too little, not at all, sideways by the same length, a body outside pushed 1 L, a body gaining health, losing health with no hit, leaving with no kill, a mark left standing, the safety one tick short, a hit one tick early, a prompt too many, a rise too many, a charge too many at the start, and four of the knight's account (health after the rise off by 1, the rise not told, told twice, a heal after the last hit). One of my changes (sideways) was wrong at first, passed, and was corrected and run again red at 11:42:37 AM.
+
+**NOT EXERCISED by these rides (the asks stand, nothing met them):** a body pushed by a lesser share (0 of 96 within the radius), a push cut short at a solid (0), a body killed in the step of the rise (0), Fall chosen at the prompt, a rise inside a boss's fight (`revive_boss_rest_s`), the Runner's clock, a pool. UNKNOWN: whether a reward opened behind any rise (the branch is written, not counted).
+
+**DATA SET:** stands, facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b; src/data/MANIFEST.json NOT moved; no stored ride moves.
+
+## Dec 7, 2026, 11:25 AM MT: HELD, not handed in: the knight's permanent ranks of health, Armour and healing asked in play, and his health to the hit he falls by (d1a9abc23c7fdccb4891c1dc467585fe51dd03b0, tests only, over 34410c62). The MANIFEST does not move by it.
+
+**WHY:** the block below said the two whole rides hold no Armour, no regeneration and no rise of his maximum, so the ask was thin there. This sha rides the knight the plan sells and the knight who falls (the lead's YES of 8:21 AM MT to asks with no new ride; no ride is stored).
+
+**WHAT:**
+- NEW `tests/data/knight-ranks-in-play.test.ts` (4 tests). The full rank is read from the table's own header (game-plan/BALANCE.md l.99, "Full (rank <n>)", through the data's table `upgrades`; it stops by name where the header no longer reads so), and each of `up_health`, `up_armour`, `up_healing` has as many prices. At every rank from none to the full one the build holds the kind's worth times the rank (BALANCE-build.md l.40, l.41) and the other two stand; at the full rank it holds what the table's own column says (the health in the brackets of "+50% (150)", "3.0", "+0.5 per second"), each within its cap. Then four rides (seeds 1 to 4) of a knight of the full ranks who stands and can fall, asked by the helper.
+- `tests/data/knight-asked.ts` asks more of every step: on a step the wave clock moved, with his regeneration unchanged and not held (the contract's isRegenHeld), what the hits and heals leave over IS one step's regeneration, or what he lacked where that is less (BALANCE-build.md l.40: "Regen adds after damage and healing events for the tick and never exceeds missing HP"); no such step on which he lacked health passes with his health unmoved; from the first step on his maximum is his build's. The tally tells the hits lessened by Armour apart from those held at the plan's share (BALANCE.md l.74).
+- `tests/data/first-level-defeat-in-play.test.ts` (+1 test on each of its three lands, now 18): the account asked of all 24 knights who can fall; one who falls falls by a hit, on the tick the run's end names, with his health at nothing and not under it, and at nothing on no step before (exact-rules G1, l.93).
+
+**NOT RED FIRST, AND SAID SO:** every new test was green once its own asks were right: no fault of the game found. Shown able to fail (MEASURED 11:19:26 to 11:19:52 AM MT by the run's own start line on a scratch copy, removed, never committed; the ride unchanged passes. CORRECTED in the commit after 74a2995a: this line first said 11:17 AM, a time I had not read from a clock): ten of ten changes red by name: a step of regeneration giving nothing, half, a tenth more; a quiet step that owed regeneration; a hit on no Armour; a hit taking raw less Armour under the share; a hit taking the share where Armour takes less; his maximum not followed in the first step; a rise that does not raise his health; his health under nothing at the end. Two asks of mine were wrong at first and were corrected, not the game: I asked his maximum to be his build's BEFORE the first step, and one rise a ride.
+
+**SEEN, not a fault by my reading (the rider's own PICK, src/sim/rider/index.ts, init, about l.2114):** before the first step a start with Health ranks holds `rider.maxHp` and `rider.hp` at `knight_health` (100) while `build.derived.maxHp` is 150; the first tick raises both to 150. UNKNOWN: whether a screen draws the state before the first step (I ran no browser); if one does, it would show 100 of 100 for that frame.
+
+**MEASURED (the run's own lines, own list of 11:20 AM MT):**
+- the full rank 5: maximum health 150 (the table: 150), Armour 3, regeneration 0.5 a second; with no rank 100, 0, 0.
+- the four rides of the full ranks: seed 1 falls at 83.1 s (77 hits), seed 2 at 102.0 s (47 hits; 2 rises: his maximum 150, then 160, his regeneration 0.6: a relic his hands gave him), seed 3 at 97.3 s (36), seed 4 at 69.3 s (71). 231 hits, every one lessened by Armour, 191 of them to the plan's share and 40 by Armour off the hit; 17,762 steps mended to the number; 5 rises of his maximum.
+- beside a knight of no rank on the same seeds (printed, not asked: the plan lays no number on it): no rank falls at 31.9, 70.2, 73.7, 24.1 s; the full ranks at 83.1, 102.0, 97.3, 69.3 s.
+- the knights who fall, seed 1 of each land: land 1, 24 and 21 hits; land 2, 19 and 19; land 8, 12 and 12; each with 1 hit leaving him at nothing.
+
+**STILL NOT EXERCISED by any ride of tests/data (UNKNOWN in play):** a regeneration that fills the last of what he lacks (0 of 17,762), a Crushing hit at its cap, food, a carried weapon's heal, the full build's heal, the Revive, a knight who steers with ranks. Barding was met by no ride; Troll's Heart by one.
+
+**MEASURED on d1a9abc2's tree:** my own list ALONE (nothing beside it on this machine), 11:20:04 to 11:24:26 AM MT: data:check 0, plan-values 0, tsc 0, build 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 109 files, 570 passed, 0 failed, 0 skipped. Pipeline tests 288 of 288. The data set stands: facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b. The whole npm test: NOT run (the lead's rule).
+
+**NOT DONE:** no merge of main; no fetch (disk 3,030 MB, under 4 GB); no ride stored; nothing mailed for this sha.
+
+## Dec 7, 2026, 11:04 AM MT: HELD, not handed in: the knight's own health asked in play (742ca0d5468704cc747b403e9ca8fb8b9521d76b, tests only, over the taken 3e9f8709). The MANIFEST does not move by it.
+
+**WHY:** the lead's YES of 8:21 AM MT to more asks of tests/data with no new ride, while this line stands for the landing of round T57 (the lead, 10:50 AM MT: 3e9f8709 TAKEN for the round of the tougher foes; "No build is ordered of you now"). This sha is not a hand-in: it is named in the next one.
+
+**WHAT:** `tests/data/knight-asked.ts` (a helper, no ride of its own) and one test more in each of `tests/data/first-level-end-in-play.test.ts` (now 18) and `tests/data/three-fight-level-in-play.test.ts` (now 10): "moves his health by nothing but the hits and the heals it tells, each hit taking what the plan's formula gives and each kind of heal within its cap". Asked of every step of the ride:
+- each hit told takes what game-plan/BALANCE-build.md l.41 gives (`after_armour = max(raw x armour_floor_share, raw - (p_armour + Barding))`, a Crushing one `min(after_armour, max_HP x crushing_cap_share)`), the two formulas read from the plan's own line and the file stopping by name where the line no longer writes them;
+- his health after a step is his health before it, less the hits and more the heals in the order told; with the start's keptAlive no lower than the floor the contract's own words name (src/sim/contract/types.ts); a risen maximum raises his health by as much; what is left is one step's regeneration at the most;
+- his maximum from `knight_health` to `knight_health` x `max_health_mult_cap`, his Armour within `armour_cap`, his regeneration within `regen_cap_per_s`;
+- the heals by source: a mutation's within `mutation_heal_cap_per_s` over the rolling window its own row gives (BALANCE-build.md l.192), a carried weapon's within `kill_heal_cap_per_s` so (l.193), food's within `food_heal`, the full build's within `full_build_heal` of his maximum; a heal of another source stops the ask by name.
+No number of the game is typed; no data file moves; src/data untouched.
+
+**NOT RED FIRST, AND SAID SO:** both tests were green at their first run: an ask of the game as it stands, no fault found. Shown able to fail (MEASURED about 10:55 AM MT on scratch copies, removed, never committed): eleven of eleven changes went red by name (a heal not told, a hit not told, a hit taking a tenth less, an Armour of 2, his health 0.01 over and 0.01 under, two mutation heals on one tick, a source nobody knows, a start not whole, a ride not kept alive, a maximum over its cap).
+
+**MEASURED (the run's own lines, own list of 10:59 AM MT):**
+- first level whole, seed 1: 489 hits took what the formula gives (0 lessened by Armour, 0 by the cap of a Crushing one, 469 leaving him at the floor 1); 536 heals of a mutation giving 134.00, at the most 0.25 in a window (the cap binds); windows of 1 s and 1 s; 0 steps of regeneration; 0 rises of his maximum; 1,019 steps touched his health, 42,467 did not.
+- level of three fights whole, seed 1: 839 hits (0 by Armour, 0 Crushing, 821 at the floor 1); 557 heals of a mutation giving 139.25, at the most 0.25 in a window; 0 steps of regeneration; 0 rises; 1,391 steps touched his health, 47,781 did not.
+
+**WHAT THESE TWO RIDES DO NOT EXERCISE (so the ask is thin there, and I say so):** Armour over nothing, a Crushing hit at its cap, regeneration, a rise of his maximum, a weapon's heal, food, the full build's heal: the rides hold none. The branches stand and went red on the scratch changes named above where a change could reach them (Armour, the maximum's cap); the others are UNKNOWN in play until a ride holds them. One seed each.
+
+**MEASURED on 742ca0d5's tree:** my own list ALONE (nothing beside it on this machine), 10:59:03 to 11:03:19 AM MT: data:check 0, plan-values 0, tsc 0, build 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 108 files, 563 passed, 0 failed, 0 skipped. Pipeline tests 288 of 288 (11:04 AM MT). The data set stands: facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b. The whole npm test: NOT run (the lead's rule).
+
+**NOT DONE:** no merge of main (none landed since c1274b26 that I was told of; no fetch made, disk under 4 GB); no ride stored; nothing mailed for this sha.
+
+## Dec 7, 2026, 10:45 AM MT: THE MANIFEST MOVED. The tougher tier's two numbers of the Swarmer and the Pack Flanker are in the data (code a3434cc0ac15641161ded81dd73f26787d6e1891, over the taken 236d9b5b on this line; for a round of its own, NOT round T57); and the hits on the rider asked in play (f00deec2, tests only)
+
+**THE ORDER:** the lead, 9:37 AM MT, on a find of the enemies builder on the joined head c7b52d26: two numbers of the plan for the tougher tier stood in no data and were read by no hand. The lead's YES to my pick at 9:42 AM MT: one sha over 236d9b5b on the head of my own line, carrying the tests of tests/data I held. The two names were settled with the enemies builder (his mail of 9:42 AM MT) and copied to the lead at 9:43 AM MT.
+
+**WHAT (a3434cc0):**
+- `tougher_cooldown_s` = 1.85 on the card "Hook, Swarmer" of the view of the enemy attacks (`views.enemyAttacks`): game-plan/ENEMIES-behaviours.md l.88, the card's own Changes ("Tougher tier Fodder to Light, with a 1.85 s recovery-to-next-tell cooldown, geometry unchanged."), read by pipeline/attacks.where.tsv l.2 (the card's names) and l.35 (the words, anchored at the start of the field). The name is the one cards of the behaviours' view hold already for their own tougher tier. The card's regular `cooldown_s` 2.1 stands as it stood.
+- `flanker_tougher_tier_lead_time_s` = 0.52 s, a number of the prose (`views.prose`): ENEMIES-behaviours.md l.137, the Changes of "Cut-in, Pack Flanker" ("Tougher tier Light to Medium, lead time 0.52 s with the same cap."), read by pipeline/views.where.tsv l.142. PICK: the plan gives this number no name in code marks; the name is the where file's, made beside the plan's own `flanker_lead_time_s` as `heavy_shieldbearer_tougher_tier_GuardArc_deg` is (views.where.tsv l.91), and the enemies builder took it. The row is the file's last, so no other row's record of its line moved. `flanker_lead_time_s` 0.40 and `flanker_lead_cap_L` stand as they stood.
+- `tests/data/tougher-tier-numbers.test.ts` (2 tests): each number is read again from the plan's own line by the test's own reading, the line is asked to be the Changes of the card it is said of, and nothing is typed.
+
+**RED FIRST (MEASURED, 9:43 AM MT, before the rows):** 2 of 2 failed: "the card "Hook, Swarmer" names no tougher_cooldown_s"; "flanker_tougher_tier_lead_time_s: no value of the prose has this name". Green with the rows.
+
+**ADDITIVE ONLY (MEASURED by git diff of src/data):** views.json gains one number and one name on the card and one prose value; views.ts gains one member in each of two union types; provenance/views.json gains the two records; MANIFEST.json: proseValues 192 to 193 and the hashes. No entry already there changed shape or kind; no export of src/data/index.ts renamed; settings.json not touched (1,357 settings, 0 differ).
+
+**THE DATA SET:** was 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; IS facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b.
+
+**STOPS BY NAME (MEASURED on a changed where line each, restored after):** "pipeline/attacks.where.tsv line 2: the card "Hook, Swarmer" (game-plan/ENEMIES-behaviours.md:78) no longer gives tougher_cooldown_s"; "pipeline/views.where.tsv line 142: the words ... stand 0 times in game-plan/ENEMIES-behaviours.md; once is needed". Not measured on a changed plan line: the plan is not mine to change, and the pipeline's own tests hold the reader's stops (288 of 288).
+
+**MEASURED on a3434cc0's tree:** npm run data: 0 settings differ from the plan plus the overrides, 0 between two places, pipeline tests 288 of 288, 0 failed, 0 skipped (again at 10:45 AM MT, 288 of 288). My own list ALONE (nothing beside it on this machine), 9:48:36 to 9:53:10 AM MT: data:check 0, plan-values 0, tsc 0, build 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 108 files, 561 passed, 0 failed, 0 skipped. The three lists (settings-unread, words-unread, data-unread) ran and set no reading; none of them names either new number. The whole npm test: NOT run (the lead's rule).
+
+**READ BY NO HAND YET, SO PLAY DOES NOT MOVE BY THIS SHA:** the two numbers are read by no file of the game in this sha (MEASURED by rg of src outside src/data: neither name stands there; src/sim/enemies/reads.ts l.73 makes the name `tougher_<name>` of a card for a hand that asks `tierNum`, and no call of `tierNum` in src is of the card "Hook, Swarmer": its calls stand in burrower, flier, banner, charger, splitter, sapper, summoner and skirmisher, each of its own cards). Not measured by a ride against a ride: the stored rides are refused on the new data set. The enemies builder reads them in his own sha over this one; he was mailed the sha, the hash and the two records at 10:19 AM MT.
+
+**WHAT MOVES BY THE MANIFEST ALONE (MEASURED: the 65 test files outside tests/data that name a stored ride, the folders replays/ or judged/, or the data set's hash, or a helper that does, run together on a3434cc0's tree, 9:53:32 to 10:27:02 AM MT; a push of this branch ran beside it at 10:11 AM MT, no other run): 61 files passed, 3 failed, 1 skipped; 1,258 tests passed, 38 failed, 11 skipped, 1 todo.**
+- Stored rides, all 17, each names the old data set and is refused on this one (src/sim/loop/replay.ts l.23): replays/ la1-1-none-seed-0, la1-1-death, la1-1-all-seed-0, la1-1-death-revive, la1-5-all-seed-0, la7-5-all-seed-0; judged/ la1-1-none-seed-20261202-{ipad, phone-sideways, phone-upright, wide}, la1-1-none-seed-20261203-{phone-upright, wide}, la1-10-all-seed-20261203-ipad, la1-5-none-seed-20261202-{ipad, phone-sideways, phone-upright, wide}. I stored none: one recording by the capture builder.
+- Texts that name the old data set: replays/README.md, judged/README.md, bots/out/LA1.1.md, config/showcase.json (its viewsNote and waitsOn words; the lead's file).
+- RED by the manifest alone, 3 files, 38 tests: tests/ui/ride-list.test.ts 6 of 30 and tests/ui/words-made.test.ts 6 of 6 (each: "expected '136ea754...' to be 'facc23d8...'"); tests/capture/players-ride.test.ts 26 of 29 (the 17 tests "passes the guard, played whole", one for each stored ride, and 9 more that stand on a stored ride; 4 name ReplayDataSetError; on the old data the file is 29 of 29, MEASURED 10:28 to 10:44 AM MT with src/data of 158cf200 in the working tree, set back after, data:check 0).
+- SKIPPED BY NAME by the manifest, 7 tests in passing files (each a skipIf on "a ride of this tree's data set"): tests/sim/boss/runner-wall-what.test.ts no. 5 (1), tests/sim/boss/skylord-block-what.test.ts no. 7 (5), tests/sim/integration/stored-rides.test.ts (1). And tests/sim/director/walls-ride.test.ts passes while it prints "REFUSED as a ride of another data set, NOT JUDGED here"; tests/sim/boss/warlord-stored-rides.test.ts passes, playing the hands of the 17 rides on this data set and saying so.
+- The other 4 skips and the todo are standing ones, not the manifest's (BAR_SAY, SAY, the asked list of the marks' measure, a todo of run-stop).
+- UNKNOWN: a test outside those 65 files that reads the hash another way; the whole npm test was not run. Records of the gate and the bots' tables (out/, work/) are of the old data set by their nature and were not read.
+
+**CARRIED UNDER IT (tests only, src/data untouched by them, no ride stored):** 27bad54c (gems asked), 73ad463d (health asked, the curve), both reported below; and f00deec2, reported here:
+- `tests/data/hits-asked.ts` (no test and no ride of its own): `askHits` asks every hit the rider took (the loop's riderHit event: wave, class, raw, attack) to be its class's setting (`dmg_graze`, `dmg_hit`, `dmg_heavy`, `dmg_crushing`, game-plan/BALANCE.md l.87 to l.93 and l.936) times (1 + `level_dmg_step` x (level - 1)) x (1 + `land_dmg_step` x (land - 1)) (l.242); it stops by name on a land that holds a cell in `wave_dmg_land_mult`, `boss_hit_land_mult` or `lord_wave_dmg_land_mult`, which it does not ask.
+- MEASURED on the two rides the files already ride: level 3 seed 1: 839 hits, each x 1.06, 17 attacks; level 1: 489 hits, each x 1, 10 attacks. Five of five scratch changes went red (scratch copies removed). A rallied Swarmer's Hook lands as a Hit by the plan (game-plan/ENEMIES-elites.md l.25, `rally_strike_class`).
+- first-level-end-in-play.test.ts 17 tests; three-fight-level-in-play.test.ts 9 tests. Own list alone on f00deec2's tree, 9:35:55 to 9:40:13 AM MT: 107 files, 559 passed, 0 failed, 0 skipped; tsc 0, build 0.
+
+**PICKS:** the name `flanker_tougher_tier_lead_time_s` (above). Standing from 73ad463d: the plan's "time" of the three factors is the wave clock (tests/data/health-asked.ts).
+
+**NOT DONE:** no ride stored (the capture builder's). The third number the enemies builder named (ENEMIES-behaviours.md l.717, "From minute 3") is not in this sha: the lead has not ordered it. No hand of the game reads the two numbers yet. main is not merged anew: c1274b26 stands under this line, and round T57 had not landed when this was written.
+
+## Dec 7, 2026, 9:29 AM MT: the health a body comes with, asked in play on two whole levels, and the model's level costs asked against the curve's three settings (code 73ad463d, over 60b6c352; HELD FOR THE ROUND AFTER T57, not handed in; no ride added, no data moved)
+
+**WHY:** I stand for round T57 (236d9b5b taken). While standing I read which settings the game reads that no test names: 76 of 1,357 are named in a file of src (outside src/data) and in no file of tests/ or bots/ (MEASURED by a scan of the names as whole words; a test that reaches a setting through a table without its name is not seen by it). Among them `hp_elite`, `elite_version_hp_by_class`, `xp_first`, `xp_step`, `xp_curve`: asked here, on rides the files hold already. Four files of tests/data, none of the game; src/data untouched (MANIFEST NOT MOVED; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7); no stored ride moved or stored.
+
+**WHAT:**
+- `tests/data/health-asked.ts` (new; no test and no ride of its own): `HealthWatch` keeps every body on the step it first stands on the field; `askHealth` asks each. An ordinary body and an event's: its class's `hp_<class>` times the three factors of game-plan/BALANCE.md l.238 to l.240 (`hp_clock_growth`, `level_hp_step`, `land_hp_step`). An elite told arrived: `hp_elite` (l.940) times the factors, and times the share `elite_version_hp_by_class` (l.959) gives the class the roster writes for its body; a body the roster writes Elite (a named elite) takes no share. An elite told returned: the full health and the health it was told withdrawn with (game-plan/ENEMIES-bosses.md l.70, "each keeping its own health"), not grown anew.
+- How it reads the plan: the three formulas are typed as the plan writes them and the file stops by name where BALANCE.md no longer holds each in code marks; the order of the shares is read from the words of the setting's own line by the data's provenance ("by Fodder, Light, Medium, Heavy base") and stops by name where the line no longer reads so.
+- `tests/data/first-level-end-in-play.test.ts` (+2 tests, 16 in the file): the health on its ride; and, with no ride, the model's list of level costs (game-plan/model/balance_model_output.txt l.5, which the experience in play is asked against) is level by level the curve of BALANCE.md l.354 on `xp_first`, `xp_step`, `xp_curve` (`curveCost` in tests/data/gems-asked.ts; it stops by name where the plan no longer writes the curve so).
+- `tests/data/three-fight-level-in-play.test.ts` (+1 test, 8 in the file): the health on its ride.
+
+**PICK (marked in health-asked.ts):** the plan's "time" of the clock's factor is asked as the wave clock of the step the body came on, over the level's length. The game reads it so on every ordinary body of both levels; the world's clock in its place falls (below). To undo: ask the world's clock where the lead rules the plan's "time" is that one.
+
+**MEASURED, seed 1 (all asked, none fell):**
+- Level 3 (three fights): 5,758 bodies to their class's setting (`hp_fodder` 3,357, `hp_light` 1,399, `hp_medium` 869, `hp_heavy` 133); 3 elites with a share (base Fodder 1, Light 2), 2 named with none; 1 elite returned (the Houndmaster, withdrawn with 1,012.26 of 1,102.56 and back with the same at wave tick 25,201, where a body grown anew on that wave clock would hold 1,142.8 by the three factors); the three factors made 1.1814 to 2.0058. Not asked: 64 called bodies, 3 bosses, 35 helpers.
+- Level 1: 6,682 bodies (`hp_fodder` 4,063, `hp_light` 2,619); 4 elites with a share (Fodder 2, Light 2), 1 named; 0 returns; the factors 1.0012 to 1.6999. Not asked: 1 giant, 1 boss, 12 helpers.
+- The curve: 30 of 30 levels of the model's list.
+
+**SHOWN ABLE TO FAIL on scratch copies (removed; nothing was red first, the game was right):** one ordinary body a thousandth over; the level one lower; the land one higher; the world's clock in place of the wave clock (falls at tick 15,841, after the first fight); an elite form with the whole of `hp_elite`; a named elite with a share; a returned elite grown anew; one healed by 1; one nobody withdrew: nine of nine red. The curve with no floor misses 24 of 30 levels, with n in place of n - 1 30, with no curve part 28.
+
+**NOT ASKED, said:** a called body's health (no line of the plan read here gives it; MEASURED: a Summoner's comes with its caller's factors, 0.848 to 0.997 of the clock's own); a helper, a giant, a boss (`boss_scaling_share`: tests/sim/boss); the order and the gap of the returns (`elite_return_gap_s`); whether a return happens at all (one seed's luck, so the count is asked against the events and not against a number).
+
+**STILL NAMED BY NO TEST (the scan's list, for the owners; not rows of mine):** src/sim/weapons 32 (among them `weapon_rank_mult`, `weapon_evolved_mult`, `weapon_rehit_gate_s`, `gold_gain_mult_cap`, the `w_*_anim_s` of seven weapons), src/world/bodies 10, src/world/effects 7, src/sim/boss 4 (`strong_boss_mult`, `breaker.charge.range_min_L`, `marksman.fan.angle_deg`, `enemy_lord_hurt_radius_L`), `lord_clear_bonus` (src/sim/field), `steer_analog_curve`, `column_release_L`, `camera_shake_max_deg`, `touch_stick_rest_strength`. The scan is /tmp/untested.mjs on my machine, not committed.
+
+**MEASURED on this tree (own list alone, 9:24:09 to 9:28:34 AM MT; no other run beside it):** data:check 0, plan-values 0, tsc 0, build 0; 107 files, 557 passed, 0 failed, 0 skipped; the pipeline's own tests 288 of 288. The whole npm test NOT run. To be measured anew on the merged tree when round T57 lands.
+
+## Dec 7, 2026, 9:10 AM MT: the gems asked of the three-fight level too, with the Runner's escape, by one shared reader (code 27bad54c, over 236d9b5b which the lead took for round T57; HELD FOR THE ROUND AFTER T57, not handed in; no ride added, no data moved)
+
+**WHY:** the lead took 236d9b5b at 8:56 AM and I stand for round T57. This is work for the round after it: more asked of a ride the file already made. Three files of tests/data, none of the game; src/data untouched (MANIFEST NOT MOVED; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7); no stored ride moved or stored.
+
+**WHAT:**
+- `tests/data/gems-asked.ts` (new; no test of its own): the watch of the experience on the ground (`GemWatch`: `before` ahead of a step, `after` behind it) and its asks (`askGems`), moved out of first-level-end-in-play.test.ts, with the reading of the model's list of the levels' costs (`levelCosts`; it stops by name where the line no longer reads so).
+- `tests/data/first-level-end-in-play.test.ts`: its gems test and its experience test read the shared file; what they ask of the first level is unchanged (3,654 steps asked to the setting, 0 otherwise but the 2 clearings and the settling).
+- `tests/data/three-fight-level-in-play.test.ts`: one test more on its one ride (7 in the file).
+
+**WHAT LEVEL 3 BROUGHT THAT THE FIRST LEVEL DID NOT (each red on my first writing; each by the plan, none a fault of the game):**
+- A body another body called pays nothing: game-plan/ENEMIES-behaviours.md l.343 (a split's children: "They give no experience so the same parent does not pay twice"), l.369 (a Summoner's: "give no independent experience or loot"). Known here by the contract's `parent` (Enemy: "the id of the body that summoned it ... absent when none did"). 64 such kills.
+- A body gone by no kill of the rider's may leave its gem: l.283, the Sapper's blast ("Self dies at S1 and leaves its normal experience ... A self-detonation is not a rider kill"); no event of a kill tells it (src/sim/enemies/index.ts, `fall`, a marked pick of its owner for the blast's other dead). Such a step is asked between nothing and the settings of the bodies that so left: 99 steps, 342.0 laid in all.
+- A body that came and was killed inside one step did not stand before it, so its kind is not known to the watch: 8 steps not asked, counted and printed.
+- The Runner's escape (game-plan/BALANCE.md l.407, l.1069, `runner.escape_payout_levels`): the step that tells `bossEscaped` lays, over its kills, the setting times the cost of the level he stands at: 160.50 = 0.75 of level 13's 214 (the cost from the model's list).
+
+**MEASURED, level 3, seed 1:** 3,141 steps of live play asked to the setting; kills by `xp_fodder` 3,239, `xp_light` 1,225, `xp_medium` 810, `xp_heavy` 133, `xp_elite` 2: all five settings of BALANCE.md l.947 are now asked in play (the first level asks three). 3 clearings laid 325.0; 1 escape; 2 steps of the settling, nothing made or lost.
+
+**SHOWN ABLE TO FAIL on scratch copies (removed):** the payout read from another setting falls at tick 30582 ("the escape laid 160.5; ... is 21.4"); `parent` not read falls at tick 25957 ("expected 4 to be close to 6").
+
+**ALSO SET RIGHT:** the head of three-fight-level-in-play.test.ts said the last fight took 160.4 s; on the tree of today it takes 123.3 s (printed by the test; not asked). The note of how many elites he kills is dropped (not measured anew).
+
+**SEEN, not mine:** the Summoner's summons carry the form `regular`, where the contract's EnemyForm gives `child` for "a body another body summoned"; the mapper's row O450 names the form `child` as NOT DONE already.
+
+**MEASURED on the tree before the last comment-only edit of three-fight-level's head (own list alone, 9:02:29 to 9:06:54 AM MT; no other run beside it):** data:check 0, plan-values 0, tsc 0, build 0; 107 files, 554 passed, 0 failed, 0 skipped. After the comment edit: tsc 0, that file alone 7 of 7, the pipeline's own tests 288 of 288. The whole npm test NOT run. To be measured anew on the merged tree after round T57 lands.
+
+## Dec 7, 2026, 8:45 AM MT: MY OWN ASK SET RIGHT: the safety after a reward no longer stands on the luck of one hit (code d8e5fc36, over the hand-in 088bfbd0; no ride added, no data moved)
+
+**WHAT WAS WRONG IN 088bfbd0 (mine, found by reading my own tests for asks that stand on one seed's luck):** the second half of the `overlay_safety_s` test, "the nearest hit of the ride lands exactly the setting later", held on this seed because 3 of 14 closes were followed by a hit on the first tick it could land. That is luck: when another builder's work moves the spawns, none may land so, and the test would go red with no fault in the game. It is the lesson of the Keg's seed (7:26 AM today), and I wrote the same kind of ask an hour later.
+
+**THE CURE, one file (`tests/data/first-level-end-in-play.test.ts`, 14 tests as before):** "no longer than the setting" is asked now of every close, by the game's own word and not by a lucky hit: the contract's `safetyUntil` (src/sim/contract/types.ts: "No hit of any kind lands before this tick") stands, after the step that closes a hand or a chest, at the larger of where it stood before and the close's tick plus the setting. Of use: at one close at the least the reward's own safety is the one that holds him. The ask in play stays: the first hit after a close lands no sooner than the setting. How many land on the first tick is printed, not asked.
+- MEASURED, seed 1: 15 closes; at 12 of them the reward's own safety holds him (at 3 a safety after a hit ends later); 14 followed by a hit before the next close; the nearest 24 ticks after, 3 on the first tick.
+- SHOWN ABLE TO FAIL both ways on a scratch copy (removed): 30 ticks asked falls ("the 4. close that a hit followed: expected 29 to be greater than or equal to 30"); 23 asked falls ("the close on tick 490: expected 514 to be 513").
+- THE SAME QUESTION ASKED OF `safety_after_hit_s` in tests/data/rider-hit-push-in-play.test.ts ("the nearest two hits lie exactly the setting apart"): MEASURED by a scratch count (removed), 69 of the 136 gaps of seed 1 and 48 of the 77 of seed 2 are exactly the setting. That is a knight in a crowd, not luck; left as it is.
+- The other asks of today (the experience curve, the gems) hold at every step of the ride and need nothing of the ride but that it is won, which the file's first test asks.
+
+**MEASURED on d8e5fc36's tree, the own list alone (8:39:30 to 8:44:01 AM MT; no other run beside it):** data:check 0, plan-values 0, tsc 0, build 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 107 files, 553 passed, 0 failed, 0 skipped; the pipeline's own tests 288 of 288. The whole npm test NOT run (the lead's rule). src/data untouched (MANIFEST NOT MOVED; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7).
+
+## Dec 7, 2026, 8:34 AM MT: two asks more on the whole first level's one ride: the gems by their settings and the safety after a reward (code 3c11d023, over the hand-in a31d7ad4; no ride added, no data moved)
+
+**WHY:** the lead's YES of 8:21 AM to my next ("more such asks with no new ride: the gem values of BALANCE.md l.947, overlay_safety_s after a hand closes"). One file touched, `tests/data/first-level-end-in-play.test.ts` (14 tests, 12 before). No file of the game is touched; src/data is untouched (MANIFEST NOT MOVED; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7); no stored ride is moved or stored.
+
+**1. The gems, in play.** The plan: game-plan/BALANCE.md l.947, "`xp_fodder`, `xp_light`, `xp_medium`, `xp_heavy`, `xp_elite` | 1, 2, 4, 8, 30 | Experience per kill"; game-plan/BALANCE-build.md l.126, "One per eligible ordinary, Plunderer or elite death; boss or lord pays the one ring-break reward ... no helper or no-loot child drops". The ask, at every step of live play: the experience that lies on the ground after the step less before it, with what the step told collected (the event `pickupCollected` that carries a gem's `size`), is the sum of the settings of the bodies the step told killed with the rider's credit: an ordinary body's and an event's by its health class (`xp_<class>`, the name made from the body's own class; the test stops by name where the data holds no such number), an elite's `xp_elite`, a helper's, a giant's, a boss's and a part's nothing. The words of the kinds are the contract's (EnemyForm; tsc holds them). Two kinds of step are asked otherwise: the step that tells the field cleared (exact rules F2, l.81; the event `fieldCleared`) lays no less than nothing and no more than the settings of the bodies that left in it; the settling after the last kill, where a gem is told collected on one step and leaves the ground on a later one, makes and loses nothing over all its steps together.
+- MEASURED, seed 1: 3,654 steps of live play asked to the setting (kills by `xp_fodder` 4,014, `xp_light` 2,565, `xp_elite` 5); 2 clearings of the field laid 99.0 in all; 2 steps of the settling, 0.000000 made or lost; 0 steps left unasked.
+- NOT red first (the game does it). SHOWN ABLE TO FAIL on a scratch copy (removed): an elite read by `xp_heavy` falls at tick 7583 ("expected 32 to be close to 10").
+- NOT asked: `xp_medium` and `xp_heavy` (the first level brings no body of those classes to this knight); a kind `child` (none met; such a step would be left unasked and counted); how much a clearing must leave (which bodies stood on screen is not read); the gem's colour (`gem_tier_breaks`).
+- SEEN, not judged (MEASURED by a scratch probe, removed): the gems on the ground reach the merge count (400 objects), and 8,394 of this standing knight's experience is told collected on the tick of the last kill, after which no hand is owed (exact rules F4). A knight who rides picks his gems up as he goes; this is the standing knight's own.
+
+**2. `overlay_safety_s`, in play.** The plan: game-plan/BALANCE.md l.1059, "After a hand or a chest closes and play starts again, the knight cannot be hurt this long; not after Pause (LR60)". The ask: after each step that closes a hand or a chest and lets play go on, the first landed hit (the event `riderHit`) lands no fewer ticks of the world after the close than the setting; and the nearest such hit of the ride lands exactly the setting after, so a safety made longer is seen as one made shorter is.
+- MEASURED, seed 1: 0.4 s is 24 ticks; 15 closes, 14 followed by a hit before the next close; the nearest hit 24 ticks after its close, 3 of them so near.
+- RED FIRST BY MY OWN MEASURE, NOT THE GAME'S FAULT: my first writing counted from the tick after the closing step and read "expected 23 to be greater than or equal to 24". A probe (removed) showed the step that closes a reward also moves the world one tick on (the hand closes on tick 6016, the step ends on 6017, `safetyUntil` 6040 = 6016 + 24, the hit lands on 6040). The test counts from the tick that stood before the closing step, and says so in a comment. SHOWN ABLE TO FAIL both ways on a scratch copy (removed): 30 ticks asked falls ("expected 29 to be greater than or equal to 30"); 23 asked falls ("expected 24 to be 23").
+- NOT asked: Pause (this knight never pauses); the rise after a fall (`revive_safety_s`; he is kept alive).
+
+**MEASURED on 3c11d023's tree, the own list alone (8:28:41 to 8:33:04 AM MT; no other run beside it):** data:check 0, plan-values 0, tsc 0, build 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 107 files, 553 passed, 0 failed, 0 skipped (551 before); the pipeline's own tests 288 of 288. The whole npm test NOT run (the lead's rule).
+
+## Dec 7, 2026, 8:15 AM MT: two asks more on rides already ridden: the experience curve and the safety after a hit (code 4085f388, over the report-only dabd57c0; no ride added, no data moved)
+
+**WHY:** the lead took cee67c2a at 8:09 AM and said YES to my next; no ride may be added to tests/data without his word, so these two ask more of rides the files already make. No file of the game is touched. src/data is untouched (MANIFEST NOT MOVED; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7). No stored ride is moved or stored.
+
+**1. The experience curve, in play** (`tests/data/first-level-end-in-play.test.ts`, one test more, 12 in the file). The plan: game-plan/BALANCE.md l.354, "Experience curve (`experience_curve`) | XP for the next level from level n"; the numbers as the plan's model printed them, game-plan/model/balance_model_output.txt l.5, "XP needed for each level-up (level 1 to 30)", read by the test from that file (it stops by name when the file holds no one line that starts so). The ask: he starts at the list's first level holding nothing; after every step of the standing knight's whole first level that tells experience (the event `xpGained`), all the experience told so far is what the levels he has left cost by the list plus what he holds toward the next; he never holds a level's whole cost; each level earned is one more than the one before.
+- MEASURED, seed 1: 10,348.6 experience told in 578 steps (gems 9,812.7, the fights 536.0); he ends at level 31 holding 637.6; 578 of 578 steps asked. Level 31 lies one past the list's end: the sum is still asked there, the "less than the cost" is not.
+- NOT red first (the game charges by the curve already; the owners' tests/sim/cards/xp.test.ts holds `xpNeed` to the same list). SHOWN ABLE TO FAIL on a scratch copy (removed): one cost of the list made one more, and the test fell at tick 3512, level 5 ("expected 99 to be close to 100").
+- NOT asked: the curve by its three settings (`xp_first`, `xp_step`, `xp_curve`) worked by a formula of the test's own: that would type the plan's formula by hand; the model's list is the plan's own print of it. What a gem of each kind gives.
+
+**2. `safety_after_hit_s`, in play** (`tests/data/rider-hit-push-in-play.test.ts`, the two rides it had, one test more, 4 in the file). The plan: game-plan/BALANCE.md l.72, "After any hit the knight cannot be hurt again for this long, from any source". The ask, on each seed: a step tells one landed hit at the most (the event `riderHit`, sent by src/sim/rider/index.ts l.1807 for a hit that landed and no other), and two such steps lie no fewer ticks apart than the setting; over the two seeds together the nearest two lie exactly the setting apart, so a safety made longer is seen as one made shorter is.
+- MEASURED: 0.5 s is 30 ticks; seed 1, 137 hits landed, the nearest two 30 ticks apart; seed 2, 78 hits, the nearest two 30 ticks apart.
+- NOT red first. SHOWN ABLE TO FAIL both ways on a scratch copy (removed): with the setting read as `lord_hit_grace_s` (45 ticks) three tests fall ("expected 30 to be greater than or equal to 45"); read as `overlay_safety_s` (24 ticks) the last test falls ("expected 30 to be 24").
+- NOT asked: a lord's own grace (no lord in the first level); a knight who steers; the hit before the first steer (addendum 042). The last test reads the two rides before it and stops by name when the file is not run whole.
+
+**MEASURED on 4085f388's tree, the own list alone (8:09:42 to 8:14:12 AM MT; no other run beside it; a note was written and one mail sent while it ran):** data:check 0, plan-values 0, tsc 0, build 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 107 files, 551 passed, 0 failed, 0 skipped (549 before); the pipeline's own tests 288 of 288. The whole npm test NOT run (the lead's rule).
+
+**ALSO:** the food taken by a whole knight was named once to the mapper as a row (the lead's word of 8:09 AM; no ruling now).
+
+## Dec 7, 2026, 8:02 AM MT: my three lists read against the mapper's OWED rev 167 (report only, over cee67c2a5; no code, no data)
+
+**WHAT I READ (MEASURED, by a script over the three hand-reading lists and work/OWED.md of the mapper's head 86ca4995, read by gh):** every setting, word and offer that my lists call `unbuilt`, `typed` or `moment` on the landed main c1274b26.
+
+- Settings: `unbuilt` 5 (`mark_preview_dash_L`, `mark_preview_gap_L`, `hud_status_chip_pt`, `tier_first_beat_s`, `chest_show_ground_black`) and `typed` 1 (`steel_blood_fade_s`): each named by a row of his. The 20 "named by no file of the game" are each read by hand as followed another way (by place on a card, by a worked value held equal by a test, or outside the game), not as owed.
+- Words: `unbuilt` 8 and `moment` 8: named by his rows O1786, O1788 and O1789 (my one line of Dec 6, laid by him as five rows) or by their own key. The 9 of kind `plan` are the plan's own (version 1.1, or hidden by its line).
+- Data: `typed` 1 (`views.composeDefaults`, his O654), `pick` 1 (`views.landRuleNames`, named).
+
+**IN NO ROW OF HIS, sent low to the mapper at 8:01 AM MT (two):** `w_mire_anim_s` (BALANCE-weapons.md l.1375; read by no file of the game; no effect at the plan's periods, by reading src/sim/weapons/plague_mire.ts l.62, not measured in play) and `packsPlaceholders` (the blanks of the pack list; the build setting packs is off in the showcase build). Neither is a thing a player meets.
+
+**ALSO TOLD HIM:** the three rows dropped at 7:39 AM (`HitFlash_rgb`, `views.landRuleAttacks`, `views.rosterRaises`) are built now.
+
+**NOT DONE:** I did not read each of his rows for whether its words still hold on c1274b26: only that the name stands in his file.
+
+## Dec 7, 2026, 7:59 AM MT: the rides of the bots' riders in tests/data ride on through a list of seeds (code 69a4e42c0 on d75668331; no data moved, no file of the game touched)
+
+**WHY.** The red of 7:26 AM (above) was a ride's luck, not a rule of the game, and a trial in a fresh clone would have met it. Three of my files ride the bots' own riders (bots/policy.ts decide), whose rides move with every cure of the game: each of their asks "of use" stood on one seed.
+
+**WHAT.** Each such file names its own list of seeds. Every ask rides the first; an ask (or, for the Runner, a level) whose ride brought it nothing to ask rides on, a seed at a time, and is red only when no seed of the list brought it anything. The rule's own asks are made of every ride ridden.
+
+- `tests/data/food-in-play.test.ts`, seeds 3, 1, 2: "a Roast Haunch was taken" and "one was taken while he missed `food_heal`" ride on. MEASURED on this tree: seed 3 brings 5 meals, each the whole 30 (he had 15.0, 1.0, 31.0, 23.0, 57.8 of 100); seed 1 one; seeds 2 and 4 take meals at 80 of 100 or more and get 20.0, 6.5, 4.5, 2.3, 0.0: the lesser of `food_heal` and what he missed, as the plan's row has it (BALANCE-build.md l.122). Scratch (not committed, removed): the list [2, 4, 3] passed by riding on twice; the list [2, 4] failed "expected 0 to be greater than 0", as it should.
+- `tests/data/caught-runner-in-play.test.ts`, seeds 1, 2, 3: a level whose ride lost the boss that leaves, or left its war chest unopened or uncollected in the seconds after, is ridden again on the seed after; a boss that died with NO war chest dropped is ridden no further (that is the rule asked, and stays red). MEASURED: seed 1 catches it on all three levels (14.8, 20.3, 18.9 s). Scratch: with the first seed forced "lost", each level rode on to seed 2 and 15 passed (caught 17.3, 18.7, 26.6 s; the same gold); with the knight steered AWAY from the boss, all three seeds lost it on all three levels and 15 failed, as it should.
+- `tests/data/tactical-items-in-play.test.ts`: the Phial's and the Horn's ask ride on as the Keg's does (while no Phial met a regular body, no Horn a gem). NOT shown riding on: I found no seed that brings a Phial or a Horn nothing; the loop is the Keg's, shown at 7:39 AM.
+
+**NOT GIVEN A LIST, and why:** first-level-end, three-fight-level and gold-runner ride a knight who stands and answers every hand by one fixed rule (no mind of the bots): their asks hold on the merged tree, and of first-level-end the prints I can lay beside my earlier blocks are the same (the first chest at 126.4 s, the events' times, 13 hands and 17 levels on the Clear's tick, 5 elites and 6 chests, the last boss warned at 625.2 s of the world's clock: MEASURED in the list). Of three-fight-level and gold-runner I laid no print beside an earlier one: NOT MEASURED that they did not move. first-level-defeat and first-level-beats and rider-hit-push ride several seeds already.
+
+**MEASURED on this tree, own list alone (nothing beside it), 7:53:24 to 7:57:59 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; 107 files, 549 passed, 0 failed, 0 skipped (the list 7:53:43 to 7:57:34; caught-runner 111.0 s, tactical-items 113.5 s, food 62.5 s inside it: no ride more than before). Pipeline tests 288 of 288. src/data untouched (MANIFEST not moved, data set 136ea754…bdf6ab7). The whole `npm test` NOT run (the lead's rule).
+
+**NOT DONE:** a seed list is no proof against every move: three seeds that all bring nothing are a red still, and then the list is read again by hand.
+
+## Dec 7, 2026, 7:40 AM MT: the landed main c1274b26 (round T56) merged under my work; one red of mine on the merged tree, cured; nine hand readings set right (code ea99d4f10 over the merge 2a06f1e33; no data moved)
+
+**THE MERGE.** Main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (tree 8119653c, MEASURED by `git rev-parse`), fetched by its sha alone with 3,384 MB free (said to the lead before the fetch; 3,094 MB after the merge), merged under 259009eb with a merge commit (2a06f1e33, trailer on it), no rebase, no conflict. `src/data/` on this branch is main's own to the byte (`git diff c1274b26 -- src/data` empty, MEASURED): **src/data/MANIFEST.json NOT MOVED by me**, data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, 1,357 settings, 0 that differ from the plan plus the overrides, 0 between two places of the plan (`node pipeline/data.mjs`, MEASURED).
+
+**STORED RIDES.** I store none and I move none: this rev over main holds only files of tests/data, two lists of pipeline/ and this report (`git diff --name-only c1274b26 HEAD`, MEASURED: 8 paths, none under src/, bots/ or replays/).
+
+**THE RED, MEASURED on the merged tree before the cure (own list alone, 7:21:48 to 7:26:30 AM MT): 107 files, 1 failed of 549.** `tests/data/tactical-items-in-play.test.ts`, the Keg's test, "expected 0 to be greater than 0" at its own ask of use: on seed 1 no Keg was taken while an elite stood on the screen (rider of no upgrade: 2 Kegs at 430.8, 567.0 s; of every upgrade: 3 at 168.3, 356.2, 439.8 s; no hit of the Keg on an elite). No rule of the game failed: the rides of the bots' riders moved with the round's cures, and whether a Keg meets an elite is the ride's luck. I said at 4:03 AM that the file stood on its seed; here it fell on it.
+
+**THE CURE.** Every ask rides the first seed of the test's own list (now 3, 2, 1). The Keg's ask alone rides on through the list, a seed at a time, until a Keg met an elite, and is red only when no seed of the list brought one; that test names its own limit of 600,000 ms. On this tree no ride more than before is ridden (two, seed 3). MEASURED by scratch copies (not committed, removed), side by side with one another and so not timed: seeds 2 and 3 each 6 passed; seed 4 failed the same ask (none met); the list [1, 2, 3] passed after riding on to seed 2 by the rider of no upgrade (hits 86.190 of 718.250 and 83.265 of 693.875); the list [1, 4] failed, as it should, with none met on four rides.
+
+**MEASURED on seed 3, the test's own print:** rider of no upgrade: 2 Kegs at 125.3, 408.9 s (16, 31 ordinary bodies well inside, all killed), an elite hit 86.190 of 718.250; 4 Phials, the least regular stopped 2.0 s, 4 ends told; 6 Horns, gems off the ground in 0.5 to 0.8 s; at most 1 Keg, 1 Phial, 2 Horns lying. Rider of every upgrade: 2 Kegs at 103.7, 594.3 s (10, 33), an elite hit 86.190 of 718.250; 3 Phials, 2.0 s, 3 ends; 6 Horns, 0.5 to 0.7 s; at most 2, 2, 2 (caps 2, 2, 2).
+
+**WHAT ELSE MOVED IN MY RIDES ON THE MERGED TREE (the tests pass; said because my earlier blocks hold the old figures):** the caught Runner: land 1 level 3 caught 14.8 s after its warning (was 13.3), level 7 20.3 s (was 19.0), land 2 level 3 18.9 s (was 19.2); what each stores, holds and pays is as before (450/3/+585.0; 550/5/+715.0; 450/3/+731.25). The Roast Haunch, rider of no upgrade, seed 1: ONE taken, at 326.0 s (was four); the three asks hold on it, and the file is thin on this seed: its ask "gives min(food_heal, missing)" now stands on one meal. NOT cured in this rev (no ask of use fails); my pick below.
+
+**THE THREE LISTS on the merged tree (MEASURED, each exit 0):**
+- `pipeline/settings-unread.mjs`: 20 named by no file of the game; hand readings 139 rows, 133 stood and 6 did not (their lines had moved: `warlord.guards_per_kind` l.283 to 286, `summoner_raise_every_s` 237 to 272, `w_greatsword_windup_s` 53 to 65, `steel_blood_fade_s` 125 to 128, `summoner_raise_count` 99 to 100, `rider_turn_instant` 2004 to 2196); each read again by hand at its new line and its row written anew. The `unbuilt` row of `HitFlash_rgb` DROPPED: the list places it now (src/scenes/level/kinds.ts l.2071, src/world/bodies/plan.ts l.430, src/world/bodies/big/plan.ts l.47 read it by `settingWord`). Now 138 rows, 138 stand.
+- `pipeline/words-unread.mjs`: 7 named by no file; 128 rows, 128 stand; nothing to set right.
+- `pipeline/data-unread.mjs`: 9 views and 40 exports no file of the game takes; 24 rows, 22 stood; the rows of `views.landRuleAttacks` and `views.rosterRaises` DROPPED: the game takes both now (the stand-ins they named are gone from src/sim/enemies/landrule.ts and summoner.ts). Now 22 rows, 22 stand.
+
+**THE ADDENDA NEW ON THIS MAIN, read for a setting:** 046 (at a let-go he keeps the way he rode): "None new"; it reads `rider_stop_s`, which the data holds (0.06 s, BALANCE-feel.md l.262). 047 (a hit's pulse is warm white): `HitFlash_rgb` = #FFF4DE, in the data since my row of Dec 6 (pipeline/addenda.where.tsv l.19); read by the painters now. 048 (the camera keeps the knight through a warning): "No setting is made and no number is new".
+
+**MEASURED on ea99d4f10's tree, own list alone (nothing beside it), 7:33:56 to 7:38:43 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; 107 files, 549 passed, 0 failed, 0 skipped (the list 7:34:14 to 7:38:15; tactical-items 116.5 s, caught-runner 109.2 s, food 69.6 s inside it). Pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule).
+
+**NOT DONE:** the Roast Haunch file is not widened; the other "of use" asks of my in-play files still stand on one seed each (caught-runner, hands, elite's chest, food): each can fall the same way at a later move of the game. PICK, unless the lead says no: I give each such ask the same list of seeds ridden on only when the first brings nothing, so that a move of the riders is no red of mine; no ride more on a tree where the first seed serves.
+
+## Dec 7, 2026, 4:02 AM MT: the Powder Keg, the Stillwater Phial and the Rallying Horn in play (code 00c7bb73f on a0baa20f; no data moved by this rev)
+
+**`tests/data/tactical-items-in-play.test.ts`, a new file, 6 tests, two rides (118.9 s in the list; each ride its own test, about 60 s):** the three tactical items in the whole game against BALANCE-build.md l.118 (one snapshot of the view on contact), l.123 (Horn), l.124 (Keg), l.125 (Phial). The bed is the bots' riders of no upgrade and of every upgrade (read, not changed), kept alive, the first level to its end. The items' words are the field's own list (PICKUP), the forms the contract's (EnemyForm, typed so that tsc holds them). Held:
+
+- **the Keg:** every body that is no elite, giant, boss or part, that can be aimed at and lay well inside the view before the step, is gone after it; no body killed by no weapon on that step lay well outside the view; an elite well inside takes one hit named the keg's, of the lesser of its most health times the first share of `keg_large_hit_by_class` and that pair's cap (more only up to the cap, and one hit at the least is that amount itself);
+- **the Phial:** every regular body well inside the view after the step neither moves nor attacks (the contract's `Enemy.stunUntil`) for `phial_freeze_s` at the least; the field's event of the freeze's end comes `phial_freeze_s` of the world's clock after a touch, once for each touch no later touch overtook, and no end comes at another time;
+- **the Horn:** every gem well inside the view before the step is off the ground within the test's own 3 s of the world's clock;
+- **the caps:** never more Kegs, Phials or Horns lying than `keg_field_cap`, `phial_field_cap`, `horn_field_cap`.
+
+"Well inside" and "well outside" are the view of the step before drawn in or out by the test's own 1 L: the view moves with the knight inside the step. FIRST I ASKED IT OF THE VIEW AS IT STOOD, with no margin, on a scratch probe: exact for the rider of no upgrade (23 of 23, 51 of 51, 45 of 45 killed and none else), and off by 1 to 3 bodies at the edge for the faster rider of every upgrade (3 of 36 not killed at 372.7 s; 1 killed that lay just out at 299.2 s). That is the step's own motion, not a fault I can name: the plan's "one camera-viewport snapshot on contact" is the view at the contact, and my reading is the view one step before.
+
+**MEASURED, seed 1 (the test's own print):**
+
+| | rider of no upgrade | rider of every upgrade |
+|---|---|---|
+| Kegs taken, at | 3: 188.8, 422.6, 468.1 s | 5: 223.6, 299.2, 303.9, 372.7, 469.9 s |
+| ordinary bodies well inside, all killed | 21, 44, 33 | 15, 23, 9, 25, 23 |
+| the Keg's hits on an elite | 66.066 of 550.550, 83.265 of 693.875 (0.12 of each) | none met |
+| Phials taken, at | 2: 49.5, 519.2 s | 2: 51.7, 490.6 s |
+| regular bodies well inside, the least stopped | 9, 40; 2.0 s | 8, 36; 2.0 s |
+| ends of the freeze told | 2, each 2.0 s after its touch | 2, each 2.0 s after its touch |
+| Horns taken, at | none | 4: 283.0, 492.1, 499.8, 535.1 s |
+| gems well inside, off the ground after | | 54, 81, 50, 94; 0.8, 0.7, 0.7, 0.7 s |
+| most lying at once (caps 2, 2, 2) | 2 Kegs, 1 Phial, 1 Horn | 2 Kegs, 2 Phials, 1 Horn |
+
+**Scratch copies on seeds 2 and 3 (not committed, removed), said as they came:** seed 3: 6 passed (an elite hit 86.190 of 718.250; 14 Horns, every one's gems off the ground in 0.5 to 0.8 s; 8 Phials, each 2.0 s). Seed 2: 5 passed and 1 FAILED, on the test's own ask that the rides be of use ("expected 0 to be greater than 0": no Keg met an elite on seed 2), not on a rule of the game; every Keg, Phial and Horn of seed 2 that was asked a rule passed it. So the file stands on its seed (1), as its header says.
+
+**NOT RED FIRST:** the game agrees. Shown able to fail on a scratch copy (not committed, removed): with the second pair of `keg_large_hit_by_class` asked of an elite, "expected 0 to be greater than 0" (no hit is that pair's own); with a Keg's touch read as a Horn's, "the Horn of 188.8 s: expected 2430 to be less than or equal to 180" (without a Horn the gems in view lie 40 s and more: the Horn's ask does tell a Horn).
+
+**MEASURED on this tree, own list alone (nothing beside it), 3:57:48 to 4:02:11 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; 107 files, 549 passed, 0 failed, 0 skipped (the list ran 3:58:03 to 4:01:44 AM: 3 min 41 s, where it ran 2 min 36 s two revs ago; the two new files ride 3 rides of about 60 s each); pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule). Data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved.
+
+**NOT DONE, said plainly:** the giant's, the boss's and the lord's pair of the Keg (none met one); Rot on a Keg's hit; the Phial on an elite (the plan's half) and on a hard body (`phial_hard_body_slow`); that a gem outside the screen is not pulled; the XP of a pulled gem; the reserved places of the caps; `drop_chances` (the views hold the shares; no ride counts them); stored rides not played.
+
+## Dec 7, 2026, 3:44 AM MT: the Roast Haunch in play on the first level (code a58c7a9b4 on b55559af; no data moved by this rev)
+
+**`tests/data/food-in-play.test.ts`, a new file, 3 tests, one ride (64.6 s alone):** the food of the whole game against BALANCE.md l.69 (`knight_health`), l.76 (`food_every_s`), l.77 (`food_heal`) and BALANCE-build.md l.122 ("`food_heal` = 30 HP of missing health, not a percent ... One opportunity every `food_every_s` = 70 wave s ... `food_field_cap` = 3 reserved+loose"). The bed is the plan's rider with no upgrade, by the riders' own start and mind (bots/riders.ts, bots/policy.ts, read and not changed), kept alive, the first level ridden to its end: he is the rider who is hit, so he misses health when he takes food. Held:
+
+- he starts whole, his health and his most at `knight_health`;
+- the first Roast Haunch he takes comes no sooner than the first opportunity of `food_every_s` on the wave clock, the second no sooner than the second, and so on;
+- never more than `food_field_cap` of them lie (the field's pickups) or stand (its food breakables) at once;
+- each one taken names `food_heal`; what it gives back is no more than that and never over his most; on a step with no hit and no other heal it is the lesser of `food_heal` and what he missed before the step, and his health after is his health before and that.
+
+The words `food` of a pickup, a breakable and a heal's source are read from the field's own lists (PICKUP, PROP of src/sim/field/index.ts), not typed.
+
+**MEASURED (the test's own print), seed 1:** 4 taken at 214.6, 228.9, 289.7 and 440.5 s of the wave clock; at most 3 lying or standing at once; he had 40.0 of 100 and got 30.0; 70.0 of 100 and got 30.0; 110.0 of 110.0 and got 0.0; 115.8 of 120.0 and got 4.2. **Scratch copies on seeds 2 and 3 (not committed, removed): 6 passed.** Seed 2: 2 taken (270.3, 299.3 s), 66.3 of 100 got 30.0, 97.0 of 100 got 3.0. Seed 3: 6 taken (145.0, 239.6, 297.0, 300.0, 370.1, 592.6 s), four of them the whole 30.0, then 81.0 of 100 got 19.0, and one at full health got 0.0. At most 3 on the ground on all three seeds.
+
+**SEEN, not a fault of the food:** on seed 3 the rider of no upgrades stood at 1.0 of 100 at 239.6 s: he is kept alive by the bed (RunStart.keptAlive), so a real ride of his would have ended before. The plan's own measures name level 1 for that rider (BALANCE.md l.882); I judge nothing from one seed.
+
+**NOT RED FIRST:** the game agrees. Shown able to fail on a scratch copy (not committed, removed): asked for the whole `food_heal` whatever he misses, it fails with "the Roast Haunch of 289.7 s: expected +0 to be close to 30".
+
+**MEASURED on this tree, own list alone (nothing beside it), 3:40:15 to 3:43:57 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; 106 files, 543 passed, 0 failed, 0 skipped (the list ran 3:40:32 to 3:43:28 AM); pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule). Data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved.
+
+**NOT DONE, said plainly:** which opportunity places a breakable and which marks a carrier; `food_carrier_fallback_s`; the reserved places of the cap (a marked carrier is not seen from outside the field); a step where a hit and a food meet (bounded only; none met on seeds 1 to 3: every one taken was on a step of its own); the horn, the keg and the phial; stored rides not played.
+
+## Dec 7, 2026, 3:32 AM MT: the hands of the first level ridden whole, in play (code 3720e0c87 on 913c9669; no data moved by this rev)
+
+**`tests/data/first-level-end-in-play.test.ts`, 11 tests (one new, on the ride already kept: no ride more):** exact rules B1 (l.21), B2 (l.23), B3 (l.25) and F4 (l.85), in the whole game. Before this my tests asked of a hand only that the first one opens before the first elite. Now:
+
+- the hands' numbers run 1, 2, 3 ... with none left out;
+- the ticks of the hands opened are the ticks of the levels earned before the Clear, one for one (a level earned in live play opens its hand on its own tick), and the levels of the Clear's tick open none (F4: "Do not queue or open any hand here.");
+- a hand is closed once, by a pick or a skip, before the next opens;
+- a hand holds `hand_size` places where it holds an item, never more; no item twice; a fallback kind once at most;
+- a card that is new is of no carried item, and a card's rank is the carried rank and one, read from the build on the step the hand opened;
+- each of the first `early_new_weapon_hands` hands holds a new weapon;
+- a pick names the card at its position, and after it the build holds that item at the rank the card showed.
+
+**MEASURED, seed 1 (the test's own print):** 13 hands opened, one for each of the 13 levels earned before the Clear and none for the 17 of its tick; 13 picked (13 an item's), 0 skipped, 0 fallback places shown; the first 2 each held a new weapon. By a scratch print (removed): the levels' ticks 490, 1149, 2257, 3512, 4347, 5093, 6016, 6791, 7606, 9026, 10703, 19510, 19510 and the hands' the same; the Clear at tick 43030 with 17 levels on it (a standing knight leaves his gems lying; the Clear settles them).
+
+**NOT RED FIRST:** the game agrees. Shown able to fail on a scratch copy (not committed, removed): the new weapon asked of six hands more fails at "hand 3: expected false to be true"; so the first 2 are the plan's, not every hand's.
+
+**MEASURED on this tree, own list alone (nothing beside it), 3:28:38 to 3:31:56 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; 105 files, 540 passed, 0 failed, 0 skipped (the list ran 3:28:55 to 3:31:30 AM); pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule). Data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved.
+
+**NOT DONE, said plainly:** B2's carried upgrade from the third hand on (not asked: which upgrade is legal I cannot tell from outside the cards); a fallback place, a skip, a Reroll, a Hold, a Banish in play (the bed's rider picks every hand; none met); `card_weights`; stored rides not played.
+
+## Dec 7, 2026, 3:21 AM MT: each killed elite's one chest on the tick he dies, in play (code 86153e3ec on f46a2ce5; no data moved by this rev)
+
+**`tests/data/first-level-end-in-play.test.ts`, 10 tests (one new):** exact rules D1 (l.47): "Each killed elite and middle boss drops its one chest, not the last boss." Before this the file held the count from above only ("no more chests than the level has elites and fights before its last") and a fight's chest on its kill's tick. Now, of the first level ridden whole: for each elite that came (`eliteArrived`), no more than one death; if he died, one `chestDropped` of the contract's source `elite` on the tick of his death; the chests of that source are as many as the elites that died; the chests of the source `boss` are as many as the fights killed before the last; and there is no chest of another kind. The two sources are the contract's words (ChestSource), typed so that tsc holds them.
+
+**MEASURED, seed 1 (the test's own print):** 5 elites came, 5 died, each with his one chest on that tick; 1 of a fight's; 6 chests in all.
+
+**NOT RED FIRST:** the game agrees. Shown able to fail on a scratch copy (not committed, removed): asked for the source `war` in place of `elite`, it fails with "elite enemy_la1_ironclad_captain: expected +0 to be 1". An ask I wrote and took out before the commit: that the chest lies where the elite died (it does, MEASURED on seed 1); no line of the plan I found says where a chest lies, so the test does not ask it.
+
+**MEASURED on this tree, own list alone (nothing beside it), 3:17:37 to 3:20:57 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; 105 files, 539 passed, 0 failed, 0 skipped (the list ran 3:17:53 to 3:20:30 AM); pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule). Data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved.
+
+**NOT DONE:** an elite that leaves and is not killed (none on seed 1: all 5 died); the same ask on a level of three fights; stored rides not played.
+
+## Dec 7, 2026, 3:13 AM MT: a caught boss that leaves, in the land after the first ride's (code def5da7b6 on 88b9a065; no data moved by this rev)
+
+**`tests/data/caught-runner-in-play.test.ts`, 15 tests (10 were there, the same 5 on a third ride):** the land after the first ride's, its first level of more fights than the first level's (land 2's level 3, read, not typed: the home land's number and one). A gold amount is credited times the land's factor (BALANCE.md l.412, `land_gold_step` 0.25) and the gold's multiplier of that step. The pile's ask is now exact in its count: the fights won are the caught one's place and one (none got away, none stands), where it asked for more than one before; in land 2 the caught one is the level's first fight.
+
+**MEASURED, seed 1 (the test's own print):** land 2, level 3: Reliquary Hart caught 19.2 s of steps after its warning; the war chest holds 3 and stores 450; the line `chest_gold` rose by 731.3 at its Collect (450 x 1.625 = 731.25; 1.625 is 1.25 of the land times 1.3 of the build); `boss_gold_pile` 65.0 for 1 fight won (40 x 1.625). Lands 1's two rides print as before (585.0 and 715.0; 104.0).
+
+**NOT RED FIRST:** the game agrees. Shown able to fail on a scratch copy (not committed, removed): with the land's factor left out of what the test expects, the land after fails twice ("expected 731.25 to be close to 585", "expected 65 to be less than or equal to 52.000000001"); its other 3 pass.
+
+**MEASURED on this tree, own list alone (nothing beside it), 3:09:23 to 3:12:42 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; 105 files, 538 passed, 0 failed, 0 skipped (the list ran 3:09:40 to 3:12:16 AM); pipeline tests 288 of 288. The file alone ran 101.7 s for its 15. The whole `npm test` NOT run (the lead's rule). Data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved.
+
+**Two rows sent low to the mapper at 3:05 AM MT**, and one correction of my own words after: (1) BALANCE.md l.406's "in the land 8 lord level" against ENEMIES-bosses.md l.1164 and l.1156 (the plan's wording); (2) the order among events waiting on the gap on the lord level. THE CORRECTION: my block of 2:48 AM below says the ambush and the ring both "had been due" less long than the gold runner; by the plan's own table (BALANCE.md l.326 and l.327: ring first at 4:00 then every 150 s, ambush first at 5:00 then every 120 s) the ambush of 680.0 s was due at 660 s, before his 675 s, and the ring of 700.0 s at 690 s, after it. So one event went out of due order, the ring. The due times are the plan's cadence counted from its first time, STATED; whether the director counts so I did not read.
+
+**NOT DONE:** stored rides not played; a plain war chest of 5 in play; the stronger form on a land other than the first; a land past the second; what a screen shows.
+
+## Dec 7, 2026, 3:04 AM MT: the stronger form of the boss that leaves, caught on its own level, in play (code ab3e34f6b on 17825a77; no data moved by this rev)
+
+**`tests/data/caught-runner-in-play.test.ts`, 10 tests (5 were there, the same 5 on a second level):** the five asks are now made twice, once on the plain form's level (land 1's level 3, as before) and once on the home land's level whose fight of that role is in its stronger form. The level is read, not typed: the role from the data's levels at the fight the plain ride met, then the one level of the home land whose fight of that role has `strongerForm` (one such row is asked for). There the count the chest may hold is `runner.dread_chest` alone (BALANCE.md l.1072: "Items in the stronger Runner's chest, always 5 (LR66)"; exact rules D1, l.47; ENEMIES-bosses.md l.186 and l.585), and its stored gold is `chest_gold` of that count with `war_chest_gold` over it. The rides are kept by level, so the stronger form's tests ride the plain level once and no more.
+
+**MEASURED, seed 1 (the test's own print):**
+
+| | plain form (level 3) | stronger form (level 7) |
+|---|---|---|
+| caught, of steps after its warning | 13.3 s | 19.0 s |
+| the war chest holds | 3 (the plan's counts 3, 5) | 5 (the plan's count 5) |
+| it stores | 450 (150 + 300) | 550 (250 + 300) |
+| the line `chest_gold` at its Collect | + 585.0 (gold x 1.3) | + 715.0 (gold x 1.3) |
+| `boss_gold_pile` for 2 fights won | 104.0 | 104.0 |
+
+**NOT RED FIRST:** the game agrees. Shown able to fail on a scratch copy (not committed, removed): with the stronger form asked for the first count of `war_chest_odds` in place of `runner.dread_chest`, the ask of what it stores fails with "expected [ 450 ] to include 550"; the other 9 pass. Scratch copies on seeds 2 and 3 (not committed, removed): 20 passed; the stronger form held 5 and stored 550 on both (caught 22.9 s and 21.2 s), the plain form held 3 and stored 450 on both. A plain chest of 5 (15 points of 100) was not met on seeds 1 to 3: NOT SEEN in play.
+
+**SEEN in the plan, not judged, no change by me (a low row to the mapper):** BALANCE.md l.406 words the dread chest "in the land 8 lord level the Runner's chest is a dread chest of 5". ENEMIES-bosses.md l.1164 gives land 8's level 10 a Bombardier and a Breaker and no Runner; the stronger Runner stands on level 7 of every land (l.1156 for land 8; the data's levels hold 8 such fights, one a land). The game and the data follow the bosses file, which BALANCE.md l.1072 names the owner, and D1; l.406's own words name a level that holds no such boss.
+
+**MEASURED on this tree, own list alone (nothing beside it), 3:00:21 to 3:03:42 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; 105 files, 533 passed, 0 failed, 0 skipped (the list ran 3:00:41 to 3:03:13 AM); pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule). Data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved.
+
+**NOT DONE:** stored rides not played; a plain war chest of 5 in play; the stronger form on a land other than the first; what a screen shows.
+
+## Dec 7, 2026, 2:54 AM MT: no other test of mine steers off the grid; the first chest of a later run in play (code ebc565434 on b85bfc13; no data moved by this rev)
+
+**The same fault looked for in every test of mine.** MEASURED by a search of tests/data: 7 `steer` inputs in all; 5 are the standing knight's (0, 0); the 2 that steer are on the grid (`first-level-defeat-in-play.test.ts` l.97, `caught-runner-in-play.test.ts` l.117). No other test of mine steered, so none had the fault.
+
+**`tests/data/first-level-end-in-play.test.ts`, 9 tests (one new):** exact rules D2 (l.49) is the first run's alone (BALANCE.md l.1055: "later runs and later chests roll as usual"). The same start with the first run behind it (`firstRun: false`), ridden to its first chest opened, about 4 s: the count it holds is the count its stored gold is the gold of. MEASURED, seed 1: opened at 126.4 s, holds 1, stored 60. In the first run the same chest holds 3 for the same 60 (`first_chest_rank_count`; the test of 2:21 AM prints "opened 3 for 60"), which is what this ask would fail on: so the two tests together hold D2 from both sides. NOT RED FIRST; no scratch copy was run for this one, the first run's own print is the showing.
+
+My NEXT of 2:49 AM ("the chests' count of a first run on seeds where the first chest is a 150") is not needed: seed 1 is already the telling case (3 items for a chest that stored the gold of 1).
+
+**MEASURED on this tree, alone, 2:50:23 to 2:53:22 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; own list 105 files, 528 passed, 0 failed, 0 skipped; pipeline tests 288 of 288. The whole npm test NOT run (the lead's rule). The data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved by this rev.
+
+## Dec 7, 2026, 2:48 AM MT: A FAULT OF MINE MENDED (the defeat test's knight rode at the least speed); a caught Runner in play; the lord level's third gold runner (code a0b873207 on fd59f054; no data moved by this rev)
+
+**THE FAULT, mine, found by me while reading the boss roles builder's measure test.** A `steer` holds whole numbers on the contract's grid (src/sim/contract/inputs.ts l.10 to l.13, `STEER_GRID`; the rider rounds what it is given, src/sim/rider/index.ts l.1976). My `tests/data/first-level-defeat-in-play.test.ts` of the revs 944816d2 to fd59f054 gave the cosine and the sine themselves, so the game took a tilt of one step of the grid. MEASURED now: that knight did ride his circle, at the game's least speed (`steer_min_speed_ratio`), and came 1.8 L from his start at the farthest; at full tilt he comes 7.6 L. What I wrote of him in the mails of 1:36, 1:56 and 2:07 AM ("a circling knight") was true in the letter and wrong in what it let a reader think: he was nearly a standing knight. No figure of those mails was wrong as a figure: each is that slow knight's, and the test prints the same ones still. No assertion was wrong: every one held the plan's sum.
+
+**The mend, 15 tests still:** the steer is laid on the grid; two knights a seed (the whole tilt, and one step of the grid, said so in the file); each knight is asked to have ridden more than 1 L from his start (the test's own measure); and on the first land one knight at least must have passed a quarter mark, so the quarters' part of the sum is asked with a mark earned (it was asked with none before). NOT RED FIRST. Shown able to fail on a scratch copy (the quarters' part dropped from the sum): "seed 1: expected 35 to be 10"; the copy removed.
+
+| Land | Gold x | Full tilt: falls at (seeds 1 to 4) | Collected | Banked | The least tilt: falls at | Collected | Banked |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 | 155.3, 143.2, 101.9, 176.7 s | 0, 2, 4, 0 | 35, 11, 13, 35 | 30.6, 98.7, 85.3, 36.2 s | 0, 6, 3, 3 | 10, 14, 12, 12 |
+| 2 | 1.25 | 139.9, 74.1, 73.5, 98.3 s | 1, 13, 0, 0 | 12, 22, 12, 12 | 14.6, 28.5, 42.4, 15.7 s | 0, 1, 0, 1 | 12, 12, 12, 12 |
+| 8 | 2.75 | 63.5, 72.8, 65.0, 85.9 s | 0, 0, 0, 0 | 27, 27, 27, 27 | 13.2, 19.8, 10.5, 11.7 s | 0, 2, 0, 2 | 27, 29, 27, 29 |
+
+MEASURED, all of it, by the test's own print. The 35 of land 1 is 10 (`defeat_floor`) and 25 (`quarter_bonus`, the mark of 150 s passed). In land 8 no knight at full tilt had gold in hand when he fell, so a pickup's credit there (2.75) is asked of the slow knights alone. The test takes about 76 s now (it was 12 s).
+
+**The same fault in a scratch ride of 2:23 to 2:30 AM, never mailed:** a "chaser" of mine at the Fox Plunder-Rider on level 3 steered off the grid too, so he was no chaser; its figures are dropped and none is used anywhere.
+
+**A caught Runner in play (the lead's YES of 2:32 AM): `tests/data/caught-runner-in-play.test.ts`, new, 5 tests, about 41 s.** The plan's rider with every upgrade, by the riders' own start and mind, read and not changed (`bots/riders.ts` riderStart, `bots/policy.ts` makeMind and decide; the boss roles builder's `tests/sim/boss/runner-chase.measure.test.ts` rides him so), kept alive; while the boss that leaves can be fought he steers straight at it, on the grid. The level is found from the view of `boss_times_s` (the home land's first level of three fights) and the fight from the contract's escape clock (`BossFight.escapeLeft`), so no name of the game is typed. HELD: one boss that leaves is met, not the last, killed and never escaped; one chest drops on that step and its source is the war chest's, the only one of the ride; it stores `chest_gold` of a count of `war_chest_odds` plus `war_chest_gold` (BALANCE.md l.406, l.400; exact rules D1, l.47; ENEMIES-bosses.md l.544); opened, it holds the count its gold is the gold of; at Collect the line `chest_gold` rises by what it stored times the gold's multiplier of that step (G3, l.97); the boss's pile is paid for each fight won (l.399).
+
+MEASURED, seed 1 (the committed) and seeds 2 and 3 (scratch copies, removed): the Fox caught 13.3, 18.6 and 15.2 s of steps after its warning; the war chest stores 450 (150 for 3 items and 300) and holds 3 on all three; the line rose by 585.0 (450 x 1.3, this rider's Gold gain); `boss_gold_pile` 104.0 for 2 fights won. By his own mind with no chase (scratch, seed 1) he caught it about 24 s after the warning. NOT RED FIRST: the game agrees. Shown able to fail on a scratch copy (the extra left out of what a war chest may store): "expected [ 150, 250 ] to include 450". NOT MEASURED: a chest of 5; the stronger form's chest; the odds.
+
+**The lord level's third gold runner (the lead's ask of 2:32 AM: "say in your next report which event stood before it").** MEASURED, a scratch ride of level 10 of land 1 to 740 s of the wave clock (seed 1, a kept-alive knight who stands; removed). The plan's times are 180, 510 and 675 s; `ev_min_gap_s` 20, `ev_boss_clear_s` 20; the fights at 300, 600, 900 s.
+
+| Wave clock | Event |
+|---|---|
+| 600.0 s | the second fight's warning; the stampede starts on the tick the fight ends |
+| 660.0 s | stampede |
+| 675 s | the gold runner is due: 15 s after the stampede, inside the gap |
+| 680.0 s | ambush (the gap is over; the gold runner, due for 5 s, is passed) |
+| 700.0 s | ring (the gold runner is passed again) |
+| 720.0 s | gold runner, 45 s after its time |
+
+So TWO things stood before it: the gap after the stampede of 660.0 s (5 s of the 45), and then an ambush and a ring that started before it though it had been due longer (40 s of the 45). The first is the rule the lead ruled on (l.330). The second is the order among events that are due together: SEEN, not judged; which line of the plan gives that order, if any, I did not read. The first two times were met (180.0 and 510.0 s). The whole list of the ride to 720 s: stampede 120, gold runner 180, stampede 210, ring 240, stampede 300, ambush 320, stampede 390, ring 410, ambush 430, stampede 480, gold runner 510, ring 540, ambush 560, stampede 600, stampede 660, ambush 680, ring 700, gold runner 720.
+
+**The row to the mapper** (ruled by the lead at 2:32 AM): sent low at 2:35 AM MT, the gold runner's times against the plan's own gap, the plan's wording, no builder owes a change.
+
+**MEASURED on this tree, alone, 2:44:29 to 2:47:26 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; own list 105 files, 527 passed, 0 failed, 0 skipped (129 s); pipeline tests 288 of 288. The whole npm test NOT run (the lead's rule). The data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved by this rev.
+
+## Dec 7, 2026, 2:21 AM MT: the joined head of the movers round checked; seeds 2 and 3; each chest's stored gold in play (code f446950b6 on 6615d12b; no data moved by this rev)
+
+**The lead's order of 2:10 AM, on the joined head f53f743e7c0ea3d1e0f1402cf2f5981d4dc941b8** (tree eb853338, fetched by its full name, checked out detached; my f0350a49 is an ancestor of it). MEASURED, the five lists alone on my machine, 2:11:20 to 2:13:47 AM MT, the tree clean after:
+
+| List | Exit | Counts |
+|---|---|---|
+| `npm run data:check` | 0 | src/data/ equals a fresh build, 99 files; 1,357 settings |
+| `node tools/plan-values.mjs --check` | 0 | 13 settings, 4 windows, 5 enemy classes; the 12 named settings equal settings.json; the plan commit equals MANIFEST |
+| `node --test pipeline/tests/` | 0 | 288 tests, 288 passed, 0 failed, 0 skipped |
+| `npx vitest run tests/data` | 0 | 102 files, 500 passed, 0 failed, 0 skipped |
+| `node pipeline/mutation-pictures.mjs --check` | 0 | PASS, 37 files (1,799,554 B as files) |
+
+The data set on that head: 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7. NOT run on it: tsc, build, the whole npm test, the stored rides. Mailed 2:14 AM. Disk fell from 3,695 MB to 3,389 MB by the fetch and the checkout.
+
+**Addendum 048** (the camera keeps the knight through a warning; on the joined head, not on main yet): read whole. No setting, no new number, in its own words; MEASURED that what it quotes of BALANCE-feel.md l.176 is already carried (`camera_ring_follow_weight` in settings.json, the ring share and the 3.0 L in views.json). No row. Mailed 2:15 AM.
+
+**Seeds 2 and 3** (my pick of 2:07 AM, YES by the lead at 2:10 AM): scratch copies, removed, nothing committed. MEASURED on 6615d12b: `first-level-end`, `three-fight-level`, `gold-runner` on seeds 2 and 3: 6 files, 30 passed, 0 failed; `first-level-beats` on seeds 3 and 4: 11 passed. No test stood on seed 1's luck; nothing mended. What the other seeds showed:
+
+| Ride | Seed 1 | Seed 2 | Seed 3 |
+|---|---|---|---|
+| Level 1: clear at | 718.4 s | 697.2 s | 718.2 s |
+| Level 1: banked | 1,056 | 1,157 | 1,326 |
+| Level 1: chests dropped / opened | 6 / 3 | 6 / 3 | 6 / 3 |
+| Level 1: closed chests paid at the clear | 180 | 270 | 360 |
+| Level 3: clear at | 851.3 s | 798.2 s | 830.6 s |
+| Level 3: banked | 916 | 1,041 | 1,252 |
+| Level 3: the Runner | escaped 36.5 s after his warning | the same | the same |
+| Level 6: the gold runner's first event | 140.0 s | 140.0 s | 140.0 s |
+
+The events of level 1 fall on the same wave times on all three seeds (stampede 120, 210, 300, 390, 480; ring 240, 410, 540; ambush 320, 430, 560).
+
+**What the seeds showed that no test of mine held:** three closed chests paid 180, 270 and 360, so a chest's gold is not one number, and my test asked only "no less than the least". Now held, `tests/data/first-level-end-in-play.test.ts`, 8 tests (one new): the gold each chest stores is read on the step it drops (exact rules D1, l.47); it is one of `chest_gold` (BALANCE.md l.400 and l.1007: 60 for 1 item, 150 for 3, 250 for 5; no Runner is fought on this level, so none is a war chest); the first chest opened in the first run holds `first_chest_rank_count` (D2, l.49) and every other chest opened holds the count its stored gold is the gold of; a collected chest pays no less than it stored; the line `chest_gold` is the stored sum of the opened and `chest_gold_at_end` the stored sum of the closed (D9, l.63), each by the gold's multiplier.
+
+MEASURED: seed 1 stores 60 six times; seed 2 stores 60, 60, 150, 60, 60, 60; seed 3 stores 150, 60, 150, 150, 60, 60. NOT RED FIRST: the game agrees. Shown able to fail on a scratch copy (seed 3, the closed sum taken as the count times the least gold): "expected 360 to be less than or equal to 180"; the copy removed. The committed test rides seed 1 alone, where every chest stores 60: it holds the rule, and the 150s were seen only on the scratch seeds.
+
+SEEN, not judged: 4 of 18 chests stored 150 on three seeds (`chest_odds` gives 20% to a chest of 3 or 5); too few to say anything of the odds.
+
+**MEASURED on this tree, alone, 2:18:04 to 2:20:40 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; own list 104 files, 522 passed, 0 failed, 0 skipped; pipeline tests 288 of 288. The whole npm test NOT run (the lead's rule). The data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7, not moved by this rev.
+
+## Dec 7, 2026, 2:07 AM MT: OWED rev 165 read for the data's rows; a defeat in the last land (code 7c5b9dcc3 on 2c45cb57; no data moved by this rev)
+
+My pick of the 2:01 AM mail. **OWED rev 165** (the mapper's, written 1:25 AM MT, read by the API from `agent/phase2-map` e85d5845, no fetch): the section "DATA pipeline_builder (7)" holds O143 (not owed, by its own words), O445 and O819 (the sound side's and the lead's after my answers), O1074 (not built by my decision, which stands by the lead), O1254 (built and handed in), O1448 (my pick stands, the name is no setting) and O1858 (the view `views.landRuleNames` is built and rides the movers round; the binder's line is G2's after it lands). **No row of the seven is open for me to build.** STATED by that file; the rows' own state is the mapper's reading, not measured again by me.
+
+**tests/data/first-level-defeat-in-play.test.ts, now 15 tests (about 12 s alone):** the five tests on land 1, land 2 and the roster's last land (land 8, the land's gold factor 2.75, BALANCE.md l.412: "land 8 pays 2.75 times land 1").
+
+| Land | Gold x | MEASURED: falls at (seeds 1 to 4) | Gold collected (whole) | Banked |
+|---|---|---|---|---|
+| 1 | 1 | 30.6, 98.7, 85.3, 36.2 s | 0, 6, 3, 3 | 10, 14, 12, 12 |
+| 2 | 1.25 | 14.6, 28.5, 42.4, 15.7 s | 0, 1, 0, 1 | 12, 12, 12, 12 |
+| 8 | 2.75 | 13.2, 19.8, 10.5, 11.7 s | 0, 2, 0, 2 | 27, 29, 27, 29 (floor(2.75 x 0.75) 2 + floor(10 x 2.75) 27) |
+
+The two asks that need gold in hand (the share makes whole gold less; a pickup is credited by its setting) are required of land 1 and held wherever a later land's knight has any. Not red first; the same scratch moves as at 1:56 AM would fail it (not run again for this rev: the tests' bodies did not change, the list of lands did).
+
+**ABOUT THE PIECE AS A WHOLE, said once more so that no mail of mine misleads:** "MANIFEST not moved" in my mails of this night means not moved by that rev over the sha taken before it. The piece over main 82bb6099 DOES move src/data/MANIFEST.json, by the revs handed in and taken before the landing (`views.landRuleNames` and the others; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7), which is why the stored rides are recorded anew on the lead's join.
+
+**MEASURED own list on this tree, alone (nothing beside it on my machine), 2:03:33 to 2:05:54 AM MT:** data:check 0, plan-values 0, tsc 0, build 0; tests/data with the two of every quick list: 104 files, 521 passed, 0 failed, 0 skipped; pipeline tests 288 of 288. The whole `npm test` NOT run (the lead's rule).
+
+## Dec 7, 2026, 2:01 AM MT: the lord level of land 1 measured whole by a scratch ride (report only, on f0350a49; no code, no data moved)
+
+My pick of the 1:56 AM mail ("the lord level of land 1 measured whole by a scratch ride ... committed as a test only if it rides in about 90 s, else its figures in the report"). It rides in 207.6 s here (106,372 steps), so NO test is committed: the figures stand here, MEASURED once, seed 1, the first start laid on level 10 of land 1, kept alive, real modules, a knight who stands; the scratch file is removed.
+
+| What | The data's word | MEASURED, seed 1 | Agrees |
+|---|---|---|---|
+| The fights | `bossTimesS(10)`: 300, 600, 900 | warnings with the wave clock on 300.0, 600.0, 900.0 s: Skull-Banner Warchief (killed 154.0 s after), Siege-Breaker Ogre (127.3 s), Castellan Vane, the lord (phase 2 at 147.6 s, phase 3 at 433.7 s, killed 579.6 s after; `last`) | yes |
+| A boss's chest | ENEMIES-behaviours.md l.697 | one on each of the two middle kills, none at the lord's | yes |
+| Chests of a clear | BALANCE.md l.55: 7 | 7 dropped (all five elites and the two middle bosses) | yes |
+| Elites | `eliteTimesS(10)`: 120, 240, 450, 720, 810 | on those seconds of the wave clock, and no other | yes |
+| Quarter marks | `quarterBonusMarksS(900)`: 225, 450, 675 | on those seconds; `gold.quarters` 3 | yes |
+| The gold runner | `goldRunnerTimesS(900)`: 180, 510, 675 | 180.0, 510.0 and 720.0 s | the third NOT on its time: see below |
+| The end | the contract's EndRoute | `clear` at 1,765.1 s of the world's clock | yes |
+| The gold | BALANCE.md l.399 to l.403 | banked 1,631 = coin 174 + pouch 50 + chest_gold 240 + boss_gold_pile 120 (3 x 40: the two bosses and the lord) + breakable 2 + chest_gold_at_end 270 + quarter_bonus 75 + clear_bonus 300 (`lord_clear_bonus`) + first_clear_bonus 400 (`lord_first_clear_bonus`) | yes |
+
+**The gold runner's third time (the question already with the lead, one measure more).** The plan's 11:15 (675 s) falls 15 s after the stampede of 660.0 s; when the gap is over (680 s) the ambush that was due at 660 s goes first, at 700.0 s the ring that was due at 690 s, and he comes at 720.0 s, 45 s after his time: among events due on one tick he is the last served. The same thing as on the 10 minute level (2:20 for 2:15, 8:20 for 8:00), by the director's marked pick of BALANCE.md l.330; my pick stands (the game and the data stay; the plan's line is the lead's).
+
+**FOUND, a test that is missing, not a fault:** no test of the repo holds that a lord's clear is paid `lord_clear_bonus` and `lord_first_clear_bonus` at the settlement (`rg` over tests/: only tests/ui/binders/land_view.test.ts names them, for the reward the land's view shows). MEASURED here in play that it is (300 and 400). A whole ride is too long for a test; the field's own fixture (tests/sim/field/settle.test.ts asks the clear of an ordinary level) could ask it in a moment. Not my folder: a line to the lead with my pick (a low row for the field's owner).
+
+**NOT MEASURED:** another seed; a knight who steers; any screen; nothing of this is held by a committed test of mine.
+
+**No list run for this rev:** the report alone moved since f0350a49, whose own list was green (104 files, 516 passed; pipeline tests 288 of 288; 1:53:01 to 1:55:28 AM MT).
+
 ## Dec 7, 2026, 1:56 AM MT: the gold runner in play, and a defeat in land 2 (code 2afcfa79d on be9f7f2b; no data moved)
 
 The lead's YES of 1:48 AM ("the gold runner in play on the first level that has one, and the lands gold factor on a defeat in land 2; no mover"). No value changed: no file of src/, no stored ride, no setting; MANIFEST not moved; data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7 as before. be9f7f2b TAKEN for the movers round (1:48 AM).

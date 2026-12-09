@@ -739,11 +739,27 @@ describe('the haul-back\'s shape, one for the rider and for the picture (the lea
     // The picture: the scene's one item of the hazard, as the marks' painter reads it.
     const model = new SceneModel();
     model.tick(f.state, []);
-    const items = model.list(f.state, [].length).filter((it) => it.id === h.id && (it.kind === 'hazard' || it.kind === 'warning' || it.kind === 'shot'));
+    const listed = model.list(f.state, [].length).filter((it) => it.id === h.id && (it.kind === 'hazard' || it.kind === 'warning' || it.kind === 'shot'));
+    // The mark's own listing, the one on the ground: exactly one, a hazard. The scene may list a mark that hurts
+    // once more after the last weapon's shape, the same id and shape with `edges` true (DrawItem.edges; the
+    // lead's rulings of Dec 6, 2026, 11:22 PM MT and Dec 7, 2026, 11:24 AM MT): that listing is held below.
+    const items = listed.filter((it) => it.edges !== true);
     expect(items.map((it) => it.kind)).toEqual(['hazard']);
     const card = cardOf(asWorldItem(items[0]!));
     if (card.kind !== 'lane') throw new Error(`the painter reads a ${card.kind}; a lane was read`);
     expect(card).toMatchObject({ x: s.x0, y: s.y0, x2: s.x1, y2: s.y1, r: s.r });
+    // Every other listing of the hazard (none where the scene lists no edges, one where it does): at most
+    // one, a hazard, and the painter's card of it a lane with the same two ends and half width as the first,
+    // so that the one shape of the rider's reader and the marks' painter is held on both listings.
+    const others = listed.filter((it) => it.edges === true);
+    expect(others.length).toBeLessThanOrEqual(items.length);
+    for (const it of others) {
+      expect(it.kind).toBe('hazard');
+      const again = cardOf(asWorldItem(it));
+      if (again.kind !== 'lane') throw new Error(`the painter reads a ${again.kind} of the listing with edges; a lane was read`);
+      expect(again).toMatchObject({ x: s.x0, y: s.y0, x2: s.x1, y2: s.y1, r: s.r });
+      expect(again).toMatchObject({ x: card.x, y: card.y, x2: card.x2, y2: card.y2, r: card.r });
+    }
     // The rider: his hurt circle against the same hazard, at places read from the painter's lane.
     const long = Math.hypot(card.x2 - card.x, card.y2 - card.y);
     expect(long).toBeGreaterThan([].length);

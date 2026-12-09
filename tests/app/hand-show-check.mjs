@@ -22,13 +22,17 @@
 //   4. the hand at rest is not one still picture: two stills through the page's own door, some pictures apart,
 //      differ (the rays turn and the halo breathes; the field under the hand stands);
 //   5. after the choice, off the hand, none of the four is in the picture and no part holds a light;
-//   6. the page threw nothing.
+//   6. the page threw nothing;
+//   7. the page lays the family of the window it is opened in (the window as its device opens it,
+//      tests/app/true-window.mjs), so a line of the upright phone is a line of the upright phone's hand.
 // Last line: `hand-show: PASS` or `hand-show: FAIL`; exit code 0 only on PASS.
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { config } from '../../tools/lib.mjs';
+import { STALL_WATCH, stallsHeld, stallsOf } from './stall-watch.mjs';
+import { trueWindow } from './true-window.mjs';
 
 // The check's own patience, in ms (no number of the game): each wait's far limit, and the rest between two askings.
 const PATIENCE_MS = 240000;
@@ -83,9 +87,9 @@ const WATCH_SCRIPT = `(() => {
         }
       }
     } catch (e) { W.faults.push(String(e && e.message ? e.message : e).slice(0, 200)); }
-    requestAnimationFrame(look);
+    (window.__watchRaf ?? requestAnimationFrame)(look);
   };
-  requestAnimationFrame(look);
+  (window.__watchRaf ?? requestAnimationFrame)(look);
 })()`;
 
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? null;
@@ -96,6 +100,8 @@ ensureBuilt();
 const site = await serveDist();
 const { browser, drawing } = await launch({});
 let bad = 0;
+/** The stalls of each window's ride, said before the last line (tests/app/stall-watch.mjs). */
+const stallLines = [];
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`hand-show: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
 console.log(`hand-show: drawing with ${drawing}`);
 
@@ -103,7 +109,9 @@ try {
   const win = config().windows[only];
   if (typeof win !== 'object') throw new Error(`No window named ${only} in config/showcase.json.`);
   const name = only;
-  const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+  // The window as its device opens it: the points, the px a point and the touch of its family (tests/app/true-window.mjs).
+  const context = await browser.newContext(trueWindow(name).context);
+  await context.addInitScript(STALL_WATCH);
   await context.addInitScript(WATCH_SCRIPT);
   const page = await context.newPage();
   const faults = [];
@@ -137,6 +145,9 @@ try {
   const title = await until('the Title', () => !!window.game && window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === 'menu.title.ride'));
   const began = title && await page.evaluate(() => window.game.pressControl('menu.title.ride'));
   say(began === true, `${name}: RIDE pressed on the Title of a fresh save`);
+  // The window is the judged one AS ITS DEVICE OPENS IT (tests/app/true-window.mjs): the family the page lays is the window's own.
+  const laidFamily = title ? await page.evaluate(() => window.game.layout().family) : null;
+  say(laidFamily === trueWindow(name).family, `${name}: the page lays the family of the window, ${trueWindow(name).family} (it lays ${laidFamily})`);
 
   // The first hand, to its rest; two stills of it, some pictures apart.
   const rested = began === true && await atRest();
@@ -191,10 +202,12 @@ try {
   const told = await page.evaluate(() => ({ resumed: window.__handShow.resumed, hastened: window.__handShow.hastened, faults: window.__handShow.faults }));
   console.log(`hand-show: NOTE  ${name}: the ride before the first hand was hastened by ${told.hastened} steps of the page's own core; the page paused itself on a stalled picture and was resumed ${told.resumed} times (software drawing)`);
   say(faults.length === 0 && told.faults.length === 0, `${name}: the page threw nothing (${JSON.stringify([...faults, ...told.faults].slice(0, 3))})`);
+  stallsHeld(say, stallLines, 'hand-show', name, await stallsOf(page));
   await context.close();
 } finally {
   await browser.close();
   await site.close();
 }
+for (const line of stallLines) console.log(line);
 console.log(`hand-show: ${bad === 0 ? 'PASS' : 'FAIL'}`);
 process.exit(bad === 0 ? 0 : 1);

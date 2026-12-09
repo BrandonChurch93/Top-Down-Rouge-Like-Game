@@ -16,8 +16,8 @@
  * HOW MUCH OF A MARK IS HIDDEN (addendum 041, rule 3: "the share of its paint that the player is not shown
  * on that step"): hiddenShare, the paint itself read on a grid, of the window given.
  */
-import { NEUTRAL_MARK_KINDS, wholeOf } from '../../../src/sim/index';
-import type { AnyShape, Hazard, State } from '../../../src/sim/index';
+import { NEUTRAL_MARK_KINDS, bodyInBox, isHoled, wholeOf } from '../../../src/sim/index';
+import type { AnyShape, Hazard, HazardShape, State } from '../../../src/sim/index';
 
 /** A rectangle with upright sides, in L; y grows down. */
 export interface Rect { left: number; right: number; top: number; bottom: number }
@@ -76,7 +76,13 @@ export function outBy(e: Rect, win: Rect): number {
   return Math.max(0, win.left - e.left, e.right - win.right, win.top - e.top, e.bottom - win.bottom);
 }
 
-/** The warning mark a hazard shows on this tick of its tell; null where it shows none. */
+/**
+ * The warning mark a hazard shows on this tick of its tell; null where it shows none.
+ * A shape with a hole is read WHOLE, by name (the contract's 3C, wholeOf; row O1849): what is asked of the
+ * answer is where the mark lies against the window (partIn, hiddenShare, the marker's reach), its reach
+ * and not whether a place of it hurts. The hole is a straight strip of the band, narrower than the band is
+ * round, with the band on both its sides: no window holds the strip and none of the band beside it.
+ */
 export function warningMark(h: Hazard, tick: number): AnyShape | null {
   if (h.phase !== 'tell') return null;
   const m = h.mark;
@@ -312,6 +318,24 @@ export function hiddenShare(s: AnyShape, win: Rect): number {
     }
   }
   return paint > 0 ? out / paint : 0;
+}
+
+/**
+ * How far a round body lies from the floor a hazard's shape hurts, from its rim, in L: 0 or less where the
+ * shape reaches it. THE HOLE IS TESTED (the contract's 3C; row O1849: "does this hurt the knight" is asked):
+ * a body that lies wholly inside the hole is not reached (shapes.ts, bodyInBox, as touchesHoled reads it),
+ * and its gap is its rim's way to the hole's nearest edge, or the whole's own gap where that is more. That
+ * is never more than the truth (the band may not lie on that edge), so a strike is never counted farther
+ * from him than it passed. A rim on the hole's very edge reads 0: reached by this count, a place of no width.
+ */
+export function bodyGap(shape: HazardShape, x: number, y: number, r: number): number {
+  const whole = gapTo(wholeOf(shape), x, y) - r;
+  if (!isHoled(shape) || !bodyInBox(shape.hole, x, y, r)) return whole;
+  const box = shape.hole;
+  const len = Math.hypot(box.hx, box.hy);
+  const along = ((x - box.x) * box.hx + (y - box.y) * box.hy) / len;
+  const across = ((y - box.y) * box.hx - (x - box.x) * box.hy) / len;
+  return Math.max(whole, Math.min(len - Math.abs(along), box.w - Math.abs(across)) - r);
 }
 
 /** How far a point lies from a shape, in L: 0 where the shape holds it. */

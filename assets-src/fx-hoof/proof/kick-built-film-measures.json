@@ -1,0 +1,2815 @@
+{
+ "main": "c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9",
+ "head": "1b6cbeb1a7b7d0596a068770fdc513aae3e35977",
+ "way": "B",
+ "margin_px": 40,
+ "leave_px": 1.0,
+ "windows": {
+  "wide": {
+   "said": "computer",
+   "size": [
+    1920,
+    1080
+   ],
+   "box": [
+    800,
+    700,
+    600,
+    380
+   ],
+   "pane_of_the_film_in_the_cut": [
+    0,
+    40,
+    600,
+    340
+   ],
+   "level": "1.5",
+   "seed": 20261202,
+   "px_per_L": 80,
+   "ticks": [
+    13676,
+    13805
+   ],
+   "stride_ticks": 25,
+   "per_second": 60,
+   "reins_let_go_at_tick": 13766,
+   "cut_equals_the_whole_picture": true,
+   "the_knight_is_inside_the_cut_on_every_tick": true,
+   "no_px_differs_further_from_the_root_than_the_piece_reaches": true,
+   "the_growth_and_the_going_hold_on_the_drawn_pictures": true,
+   "the_furthest_a_px_differs_past_that_reach_px": 0.0,
+   "strides_that_wear_a_kick": [
+    13685,
+    13710,
+    13736,
+    13762
+   ],
+   "strides": [
+    {
+     "stride_tick": 13685,
+     "pictures": [
+      {
+       "tick": 13685,
+       "drawn_ticks_after_the_stride": 1,
+       "piece": "kick-2-young",
+       "root_px_in_the_cut": [
+        505.56,
+        197.97
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 40.94,
+       "laid_high_px": 29.51,
+       "differing_px": 741,
+       "sum_of_what_differs": 81053,
+       "differing_wide_px": 41,
+       "differing_high_px": 30,
+       "mean_difference_of_them": 109.4,
+       "differing_box_in_the_cut": [
+        495,
+        170,
+        535,
+        199
+       ]
+      },
+      {
+       "tick": 13686,
+       "drawn_ticks_after_the_stride": 2,
+       "piece": "kick-2-young",
+       "root_px_in_the_cut": [
+        505.56,
+        197.97
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 44.97,
+       "laid_high_px": 32.1,
+       "differing_px": 943,
+       "sum_of_what_differs": 102680,
+       "differing_wide_px": 45,
+       "differing_high_px": 32,
+       "mean_difference_of_them": 108.9,
+       "differing_box_in_the_cut": [
+        494,
+        168,
+        538,
+        199
+       ]
+      },
+      {
+       "tick": 13687,
+       "drawn_ticks_after_the_stride": 3,
+       "piece": "kick-2-young",
+       "root_px_in_the_cut": [
+        505.56,
+        197.97
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 49,
+       "laid_high_px": 34.7,
+       "differing_px": 1201,
+       "sum_of_what_differs": 135836,
+       "differing_wide_px": 47,
+       "differing_high_px": 35,
+       "mean_difference_of_them": 113.1,
+       "differing_box_in_the_cut": [
+        495,
+        165,
+        541,
+        199
+       ]
+      },
+      {
+       "tick": 13688,
+       "drawn_ticks_after_the_stride": 4,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        505.56,
+        197.97
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 1094,
+       "sum_of_what_differs": 122692,
+       "differing_wide_px": 51,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 112.1,
+       "differing_box_in_the_cut": [
+        495,
+        164,
+        545,
+        200
+       ]
+      },
+      {
+       "tick": 13689,
+       "drawn_ticks_after_the_stride": 5,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        505.56,
+        197.97
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 1170,
+       "sum_of_what_differs": 128114,
+       "differing_wide_px": 52,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 109.5,
+       "differing_box_in_the_cut": [
+        494,
+        164,
+        545,
+        200
+       ]
+      },
+      {
+       "tick": 13690,
+       "drawn_ticks_after_the_stride": 6,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        505.56,
+        197.97
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 1210,
+       "sum_of_what_differs": 140022,
+       "differing_wide_px": 53,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 115.7,
+       "differing_box_in_the_cut": [
+        493,
+        164,
+        545,
+        200
+       ]
+      },
+      {
+       "tick": 13691,
+       "drawn_ticks_after_the_stride": 7,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        505.56,
+        197.97
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 1277,
+       "sum_of_what_differs": 147653,
+       "differing_wide_px": 53,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 115.6,
+       "differing_box_in_the_cut": [
+        493,
+        164,
+        545,
+        200
+       ]
+      },
+      {
+       "tick": 13692,
+       "drawn_ticks_after_the_stride": 8,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        505.56,
+        197.97
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 1388,
+       "sum_of_what_differs": 156425,
+       "differing_wide_px": 53,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 112.7,
+       "differing_box_in_the_cut": [
+        493,
+        164,
+        545,
+        200
+       ]
+      },
+      {
+       "tick": 13693,
+       "drawn_ticks_after_the_stride": 9,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        505.56,
+        197.97
+       ],
+       "left_of_it": 0.8,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 1370,
+       "sum_of_what_differs": 125961,
+       "differing_wide_px": 53,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 91.9,
+       "differing_box_in_the_cut": [
+        493,
+        164,
+        545,
+        200
+       ]
+      },
+      {
+       "tick": 13694,
+       "drawn_ticks_after_the_stride": 10,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        505.56,
+        197.97
+       ],
+       "left_of_it": 0.6,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 1358,
+       "sum_of_what_differs": 95414,
+       "differing_wide_px": 53,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 70.3,
+       "differing_box_in_the_cut": [
+        493,
+        164,
+        545,
+        200
+       ]
+      },
+      {
+       "tick": 13695,
+       "drawn_ticks_after_the_stride": 11,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        505.56,
+        197.97
+       ],
+       "left_of_it": 0.4,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 1338,
+       "sum_of_what_differs": 63967,
+       "differing_wide_px": 53,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 47.8,
+       "differing_box_in_the_cut": [
+        493,
+        164,
+        545,
+        200
+       ]
+      },
+      {
+       "tick": 13696,
+       "drawn_ticks_after_the_stride": 12,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        505.56,
+        197.97
+       ],
+       "left_of_it": 0.2,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 1284,
+       "sum_of_what_differs": 32328,
+       "differing_wide_px": 53,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 25.2,
+       "differing_box_in_the_cut": [
+        493,
+        164,
+        545,
+        200
+       ]
+      }
+     ],
+     "last_tick_a_px_differs": 13696,
+     "the_growth_read_from_the_drawn_px": {
+      "young_pictures": 3,
+      "spans_px": [
+       [
+        41,
+        30
+       ],
+       [
+        45,
+        32
+       ],
+       [
+        47,
+        35
+       ]
+      ],
+      "the_opened_piece_spans_px": [
+       51,
+       37
+      ],
+      "lowest_differing_px_under_the_root_px": [
+       1.03,
+       1.03,
+       1.03
+      ],
+      "it_moves_at_most_px": 0.0
+     },
+     "the_going_read_from_the_drawn_px": {
+      "whole_pictures_of_the_opened_piece": 5,
+      "pictures_of_the_going": 4,
+      "left_as_the_page_says": [
+       0.8,
+       0.6,
+       0.4,
+       0.2
+      ],
+      "share_of_the_last_whole_pictures_difference": [
+       0.81,
+       0.61,
+       0.41,
+       0.21
+      ],
+      "the_picture_after_is_the_game_as_it_is": true
+     }
+    },
+    {
+     "stride_tick": 13710,
+     "pictures": [
+      {
+       "tick": 13710,
+       "drawn_ticks_after_the_stride": 1,
+       "piece": "kick-2-young",
+       "root_px_in_the_cut": [
+        400.12,
+        272.39
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 40.94,
+       "laid_high_px": 29.51,
+       "differing_px": 605,
+       "sum_of_what_differs": 36658,
+       "differing_wide_px": 41,
+       "differing_high_px": 29,
+       "mean_difference_of_them": 60.6,
+       "differing_box_in_the_cut": [
+        389,
+        245,
+        429,
+        273
+       ]
+      },
+      {
+       "tick": 13711,
+       "drawn_ticks_after_the_stride": 2,
+       "piece": "kick-2-young",
+       "root_px_in_the_cut": [
+        400.12,
+        272.39
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 44.97,
+       "laid_high_px": 32.1,
+       "differing_px": 811,
+       "sum_of_what_differs": 49625,
+       "differing_wide_px": 45,
+       "differing_high_px": 32,
+       "mean_difference_of_them": 61.2,
+       "differing_box_in_the_cut": [
+        388,
+        242,
+        432,
+        273
+       ]
+      },
+      {
+       "tick": 13712,
+       "drawn_ticks_after_the_stride": 3,
+       "piece": "kick-2-young",
+       "root_px_in_the_cut": [
+        400.12,
+        272.39
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 49,
+       "laid_high_px": 34.7,
+       "differing_px": 991,
+       "sum_of_what_differs": 62375,
+       "differing_wide_px": 49,
+       "differing_high_px": 34,
+       "mean_difference_of_them": 62.9,
+       "differing_box_in_the_cut": [
+        387,
+        240,
+        435,
+        273
+       ]
+      },
+      {
+       "tick": 13713,
+       "drawn_ticks_after_the_stride": 4,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        400.12,
+        272.39
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 1110,
+       "sum_of_what_differs": 75213,
+       "differing_wide_px": 54,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 67.8,
+       "differing_box_in_the_cut": [
+        387,
+        238,
+        440,
+        274
+       ]
+      },
+      {
+       "tick": 13714,
+       "drawn_ticks_after_the_stride": 5,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        400.12,
+        272.39
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 942,
+       "sum_of_what_differs": 62416,
+       "differing_wide_px": 52,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 66.3,
+       "differing_box_in_the_cut": [
+        389,
+        238,
+        440,
+        274
+       ]
+      },
+      {
+       "tick": 13715,
+       "drawn_ticks_after_the_stride": 6,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        400.12,
+        272.39
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 1021,
+       "sum_of_what_differs": 63552,
+       "differing_wide_px": 54,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 62.2,
+       "differing_box_in_the_cut": [
+        387,
+        238,
+        440,
+        274
+       ]
+      },
+      {
+       "tick": 13716,
+       "drawn_ticks_after_the_stride": 7,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        400.12,
+        272.39
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 1071,
+       "sum_of_what_differs": 70781,
+       "differing_wide_px": 54,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 66.1,
+       "differing_box_in_the_cut": [
+        387,
+        238,
+        440,
+        274
+       ]
+      },
+      {
+       "tick": 13717,
+       "drawn_ticks_after_the_stride": 8,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        400.12,
+        272.39
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 1112,
+       "sum_of_what_differs": 74166,
+       "differing_wide_px": 54,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 66.7,
+       "differing_box_in_the_cut": [
+        387,
+        238,
+        440,
+        274
+       ]
+      },
+      {
+       "tick": 13718,
+       "drawn_ticks_after_the_stride": 9,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        400.12,
+        272.39
+       ],
+       "left_of_it": 0.8,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 1099,
+       "sum_of_what_differs": 59397,
+       "differing_wide_px": 54,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 54.0,
+       "differing_box_in_the_cut": [
+        387,
+        238,
+        440,
+        274
+       ]
+      },
+      {
+       "tick": 13719,
+       "drawn_ticks_after_the_stride": 10,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        400.12,
+        272.39
+       ],
+       "left_of_it": 0.6,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 1067,
+       "sum_of_what_differs": 44100,
+       "differing_wide_px": 54,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 41.3,
+       "differing_box_in_the_cut": [
+        387,
+        238,
+        440,
+        274
+       ]
+      },
+      {
+       "tick": 13720,
+       "drawn_ticks_after_the_stride": 11,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        400.12,
+        272.39
+       ],
+       "left_of_it": 0.4,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 1020,
+       "sum_of_what_differs": 28356,
+       "differing_wide_px": 54,
+       "differing_high_px": 37,
+       "mean_difference_of_them": 27.8,
+       "differing_box_in_the_cut": [
+        387,
+        238,
+        440,
+        274
+       ]
+      },
+      {
+       "tick": 13721,
+       "drawn_ticks_after_the_stride": 12,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        400.12,
+        272.39
+       ],
+       "left_of_it": 0.2,
+       "laid_wide_px": 53.03,
+       "laid_high_px": 37.3,
+       "differing_px": 965,
+       "sum_of_what_differs": 13887,
+       "differing_wide_px": 54,
+       "differing_high_px": 35,
+       "mean_difference_of_them": 14.4,
+       "differing_box_in_the_cut": [
+        387,
+        240,
+        440,
+        274
+       ]
+      }
+     ],
+     "last_tick_a_px_differs": 13721,
+     "the_growth_read_from_the_drawn_px": {
+      "young_pictures": 3,
+      "spans_px": [
+       [
+        41,
+        29
+       ],
+       [
+        45,
+        32
+       ],
+       [
+        49,
+        34
+       ]
+      ],
+      "the_opened_piece_spans_px": [
+       54,
+       37
+      ],
+      "lowest_differing_px_under_the_root_px": [
+       0.61,
+       0.61,
+       0.61
+      ],
+      "it_moves_at_most_px": 0.0
+     },
+     "the_going_read_from_the_drawn_px": {
+      "whole_pictures_of_the_opened_piece": 5,
+      "pictures_of_the_going": 4,
+      "left_as_the_page_says": [
+       0.8,
+       0.6,
+       0.4,
+       0.2
+      ],
+      "share_of_the_last_whole_pictures_difference": [
+       0.8,
+       0.59,
+       0.38,
+       0.19
+      ],
+      "the_picture_after_is_the_game_as_it_is": true
+     }
+    },
+    {
+     "stride_tick": 13736,
+     "pictures": [
+      {
+       "tick": 13736,
+       "drawn_ticks_after_the_stride": 1,
+       "piece": "kick-1-young",
+       "root_px_in_the_cut": [
+        272.71,
+        314.86
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 37.69,
+       "laid_high_px": 28.37,
+       "differing_px": 504,
+       "sum_of_what_differs": 35789,
+       "differing_wide_px": 37,
+       "differing_high_px": 28,
+       "mean_difference_of_them": 71.0,
+       "differing_box_in_the_cut": [
+        264,
+        289,
+        300,
+        316
+       ]
+      },
+      {
+       "tick": 13737,
+       "drawn_ticks_after_the_stride": 2,
+       "piece": "kick-1-young",
+       "root_px_in_the_cut": [
+        272.71,
+        314.86
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 41.98,
+       "laid_high_px": 29.96,
+       "differing_px": 697,
+       "sum_of_what_differs": 49677,
+       "differing_wide_px": 42,
+       "differing_high_px": 29,
+       "mean_difference_of_them": 71.3,
+       "differing_box_in_the_cut": [
+        262,
+        288,
+        303,
+        316
+       ]
+      },
+      {
+       "tick": 13738,
+       "drawn_ticks_after_the_stride": 3,
+       "piece": "kick-1-young",
+       "root_px_in_the_cut": [
+        272.71,
+        314.86
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 46.27,
+       "laid_high_px": 31.55,
+       "differing_px": 842,
+       "sum_of_what_differs": 63891,
+       "differing_wide_px": 46,
+       "differing_high_px": 31,
+       "mean_difference_of_them": 75.9,
+       "differing_box_in_the_cut": [
+        261,
+        286,
+        306,
+        316
+       ]
+      },
+      {
+       "tick": 13739,
+       "drawn_ticks_after_the_stride": 4,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        272.71,
+        314.86
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 50.56,
+       "laid_high_px": 33.14,
+       "differing_px": 780,
+       "sum_of_what_differs": 41496,
+       "differing_wide_px": 51,
+       "differing_high_px": 33,
+       "mean_difference_of_them": 53.2,
+       "differing_box_in_the_cut": [
+        260,
+        284,
+        310,
+        316
+       ]
+      },
+      {
+       "tick": 13740,
+       "drawn_ticks_after_the_stride": 5,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        272.71,
+        314.86
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 50.56,
+       "laid_high_px": 33.14,
+       "differing_px": 856,
+       "sum_of_what_differs": 47442,
+       "differing_wide_px": 51,
+       "differing_high_px": 33,
+       "mean_difference_of_them": 55.4,
+       "differing_box_in_the_cut": [
+        260,
+        284,
+        310,
+        316
+       ]
+      },
+      {
+       "tick": 13741,
+       "drawn_ticks_after_the_stride": 6,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        272.71,
+        314.86
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 50.56,
+       "laid_high_px": 33.14,
+       "differing_px": 931,
+       "sum_of_what_differs": 54219,
+       "differing_wide_px": 51,
+       "differing_high_px": 33,
+       "mean_difference_of_them": 58.2,
+       "differing_box_in_the_cut": [
+        260,
+        284,
+        310,
+        316
+       ]
+      },
+      {
+       "tick": 13742,
+       "drawn_ticks_after_the_stride": 7,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        272.71,
+        314.86
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 50.56,
+       "laid_high_px": 33.14,
+       "differing_px": 971,
+       "sum_of_what_differs": 55482,
+       "differing_wide_px": 50,
+       "differing_high_px": 33,
+       "mean_difference_of_them": 57.1,
+       "differing_box_in_the_cut": [
+        261,
+        284,
+        310,
+        316
+       ]
+      },
+      {
+       "tick": 13743,
+       "drawn_ticks_after_the_stride": 8,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        272.71,
+        314.86
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 50.56,
+       "laid_high_px": 33.14,
+       "differing_px": 1013,
+       "sum_of_what_differs": 59523,
+       "differing_wide_px": 51,
+       "differing_high_px": 33,
+       "mean_difference_of_them": 58.8,
+       "differing_box_in_the_cut": [
+        260,
+        284,
+        310,
+        316
+       ]
+      },
+      {
+       "tick": 13744,
+       "drawn_ticks_after_the_stride": 9,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        272.71,
+        314.86
+       ],
+       "left_of_it": 0.8,
+       "laid_wide_px": 50.56,
+       "laid_high_px": 33.14,
+       "differing_px": 992,
+       "sum_of_what_differs": 46580,
+       "differing_wide_px": 51,
+       "differing_high_px": 33,
+       "mean_difference_of_them": 47.0,
+       "differing_box_in_the_cut": [
+        260,
+        284,
+        310,
+        316
+       ]
+      },
+      {
+       "tick": 13745,
+       "drawn_ticks_after_the_stride": 10,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        272.71,
+        314.86
+       ],
+       "left_of_it": 0.6,
+       "laid_wide_px": 50.56,
+       "laid_high_px": 33.14,
+       "differing_px": 980,
+       "sum_of_what_differs": 34729,
+       "differing_wide_px": 51,
+       "differing_high_px": 33,
+       "mean_difference_of_them": 35.4,
+       "differing_box_in_the_cut": [
+        260,
+        284,
+        310,
+        316
+       ]
+      },
+      {
+       "tick": 13746,
+       "drawn_ticks_after_the_stride": 11,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        272.71,
+        314.86
+       ],
+       "left_of_it": 0.4,
+       "laid_wide_px": 50.56,
+       "laid_high_px": 33.14,
+       "differing_px": 950,
+       "sum_of_what_differs": 22846,
+       "differing_wide_px": 51,
+       "differing_high_px": 33,
+       "mean_difference_of_them": 24.0,
+       "differing_box_in_the_cut": [
+        260,
+        284,
+        310,
+        316
+       ]
+      },
+      {
+       "tick": 13747,
+       "drawn_ticks_after_the_stride": 12,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        272.71,
+        314.86
+       ],
+       "left_of_it": 0.2,
+       "laid_wide_px": 50.56,
+       "laid_high_px": 33.14,
+       "differing_px": 910,
+       "sum_of_what_differs": 11289,
+       "differing_wide_px": 50,
+       "differing_high_px": 33,
+       "mean_difference_of_them": 12.4,
+       "differing_box_in_the_cut": [
+        260,
+        284,
+        309,
+        316
+       ]
+      }
+     ],
+     "last_tick_a_px_differs": 13747,
+     "the_growth_read_from_the_drawn_px": {
+      "young_pictures": 3,
+      "spans_px": [
+       [
+        37,
+        28
+       ],
+       [
+        42,
+        29
+       ],
+       [
+        46,
+        31
+       ]
+      ],
+      "the_opened_piece_spans_px": [
+       51,
+       33
+      ],
+      "lowest_differing_px_under_the_root_px": [
+       1.14,
+       1.14,
+       1.14
+      ],
+      "it_moves_at_most_px": 0.0
+     },
+     "the_going_read_from_the_drawn_px": {
+      "whole_pictures_of_the_opened_piece": 5,
+      "pictures_of_the_going": 4,
+      "left_as_the_page_says": [
+       0.8,
+       0.6,
+       0.4,
+       0.2
+      ],
+      "share_of_the_last_whole_pictures_difference": [
+       0.78,
+       0.58,
+       0.38,
+       0.19
+      ],
+      "the_picture_after_is_the_game_as_it_is": true
+     }
+    },
+    {
+     "stride_tick": 13762,
+     "pictures": [
+      {
+       "tick": 13762,
+       "drawn_ticks_after_the_stride": 1,
+       "piece": "kick-3-young",
+       "root_px_in_the_cut": [
+        138.33,
+        317.93
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 44.52,
+       "laid_high_px": 34.38,
+       "differing_px": 736,
+       "sum_of_what_differs": 100693,
+       "differing_wide_px": 44,
+       "differing_high_px": 35,
+       "mean_difference_of_them": 136.8,
+       "differing_box_in_the_cut": [
+        127,
+        288,
+        170,
+        322
+       ]
+      },
+      {
+       "tick": 13763,
+       "drawn_ticks_after_the_stride": 2,
+       "piece": "kick-3-young",
+       "root_px_in_the_cut": [
+        138.33,
+        317.93
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 48.74,
+       "laid_high_px": 35.87,
+       "differing_px": 892,
+       "sum_of_what_differs": 126287,
+       "differing_wide_px": 48,
+       "differing_high_px": 36,
+       "mean_difference_of_them": 141.6,
+       "differing_box_in_the_cut": [
+        126,
+        287,
+        173,
+        322
+       ]
+      },
+      {
+       "tick": 13764,
+       "drawn_ticks_after_the_stride": 3,
+       "piece": "kick-3-young",
+       "root_px_in_the_cut": [
+        138.33,
+        317.93
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 52.97,
+       "laid_high_px": 37.37,
+       "differing_px": 1075,
+       "sum_of_what_differs": 154021,
+       "differing_wide_px": 53,
+       "differing_high_px": 38,
+       "mean_difference_of_them": 143.3,
+       "differing_box_in_the_cut": [
+        124,
+        285,
+        176,
+        322
+       ]
+      },
+      {
+       "tick": 13765,
+       "drawn_ticks_after_the_stride": 4,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        138.33,
+        317.93
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 57.19,
+       "laid_high_px": 38.86,
+       "differing_px": 1073,
+       "sum_of_what_differs": 121445,
+       "differing_wide_px": 57,
+       "differing_high_px": 38,
+       "mean_difference_of_them": 113.2,
+       "differing_box_in_the_cut": [
+        124,
+        282,
+        180,
+        319
+       ]
+      },
+      {
+       "tick": 13766,
+       "drawn_ticks_after_the_stride": 5,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        138.33,
+        317.93
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 57.19,
+       "laid_high_px": 38.86,
+       "differing_px": 1138,
+       "sum_of_what_differs": 128589,
+       "differing_wide_px": 57,
+       "differing_high_px": 38,
+       "mean_difference_of_them": 113.0,
+       "differing_box_in_the_cut": [
+        124,
+        282,
+        180,
+        319
+       ]
+      },
+      {
+       "tick": 13767,
+       "drawn_ticks_after_the_stride": 6,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        138.33,
+        317.93
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 57.19,
+       "laid_high_px": 38.86,
+       "differing_px": 1186,
+       "sum_of_what_differs": 137168,
+       "differing_wide_px": 57,
+       "differing_high_px": 38,
+       "mean_difference_of_them": 115.7,
+       "differing_box_in_the_cut": [
+        124,
+        282,
+        180,
+        319
+       ]
+      },
+      {
+       "tick": 13768,
+       "drawn_ticks_after_the_stride": 7,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        138.33,
+        317.93
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 57.19,
+       "laid_high_px": 38.86,
+       "differing_px": 1215,
+       "sum_of_what_differs": 141672,
+       "differing_wide_px": 57,
+       "differing_high_px": 38,
+       "mean_difference_of_them": 116.6,
+       "differing_box_in_the_cut": [
+        124,
+        282,
+        180,
+        319
+       ]
+      },
+      {
+       "tick": 13769,
+       "drawn_ticks_after_the_stride": 8,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        138.33,
+        317.93
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 57.19,
+       "laid_high_px": 38.86,
+       "differing_px": 1287,
+       "sum_of_what_differs": 158467,
+       "differing_wide_px": 57,
+       "differing_high_px": 38,
+       "mean_difference_of_them": 123.1,
+       "differing_box_in_the_cut": [
+        124,
+        282,
+        180,
+        319
+       ]
+      },
+      {
+       "tick": 13770,
+       "drawn_ticks_after_the_stride": 9,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        138.33,
+        317.93
+       ],
+       "left_of_it": 0.8,
+       "laid_wide_px": 57.19,
+       "laid_high_px": 38.86,
+       "differing_px": 1283,
+       "sum_of_what_differs": 130539,
+       "differing_wide_px": 57,
+       "differing_high_px": 38,
+       "mean_difference_of_them": 101.7,
+       "differing_box_in_the_cut": [
+        124,
+        282,
+        180,
+        319
+       ]
+      },
+      {
+       "tick": 13771,
+       "drawn_ticks_after_the_stride": 10,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        138.33,
+        317.93
+       ],
+       "left_of_it": 0.6,
+       "laid_wide_px": 57.19,
+       "laid_high_px": 38.86,
+       "differing_px": 1270,
+       "sum_of_what_differs": 97757,
+       "differing_wide_px": 57,
+       "differing_high_px": 38,
+       "mean_difference_of_them": 77.0,
+       "differing_box_in_the_cut": [
+        124,
+        282,
+        180,
+        319
+       ]
+      },
+      {
+       "tick": 13772,
+       "drawn_ticks_after_the_stride": 11,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        138.33,
+        317.93
+       ],
+       "left_of_it": 0.4,
+       "laid_wide_px": 57.19,
+       "laid_high_px": 38.86,
+       "differing_px": 1225,
+       "sum_of_what_differs": 64138,
+       "differing_wide_px": 56,
+       "differing_high_px": 38,
+       "mean_difference_of_them": 52.4,
+       "differing_box_in_the_cut": [
+        124,
+        282,
+        179,
+        319
+       ]
+      },
+      {
+       "tick": 13773,
+       "drawn_ticks_after_the_stride": 12,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        138.33,
+        317.93
+       ],
+       "left_of_it": 0.2,
+       "laid_wide_px": 57.19,
+       "laid_high_px": 38.86,
+       "differing_px": 1162,
+       "sum_of_what_differs": 31457,
+       "differing_wide_px": 54,
+       "differing_high_px": 38,
+       "mean_difference_of_them": 27.1,
+       "differing_box_in_the_cut": [
+        124,
+        282,
+        177,
+        319
+       ]
+      }
+     ],
+     "last_tick_a_px_differs": 13773,
+     "the_growth_read_from_the_drawn_px": {
+      "young_pictures": 3,
+      "spans_px": [
+       [
+        44,
+        35
+       ],
+       [
+        48,
+        36
+       ],
+       [
+        53,
+        38
+       ]
+      ],
+      "the_opened_piece_spans_px": [
+       57,
+       38
+      ],
+      "lowest_differing_px_under_the_root_px": [
+       4.07,
+       4.07,
+       4.07
+      ],
+      "it_moves_at_most_px": 0.0
+     },
+     "the_going_read_from_the_drawn_px": {
+      "whole_pictures_of_the_opened_piece": 5,
+      "pictures_of_the_going": 4,
+      "left_as_the_page_says": [
+       0.8,
+       0.6,
+       0.4,
+       0.2
+      ],
+      "share_of_the_last_whole_pictures_difference": [
+       0.82,
+       0.62,
+       0.4,
+       0.2
+      ],
+      "the_picture_after_is_the_game_as_it_is": true
+     }
+    }
+   ],
+   "rules_count_him_standing_from_tick": 13770,
+   "last_kick_gone_from_tick": 13774,
+   "ticks_of_a_tell_still_on_after_the_last_kick": 9,
+   "stride_ticks_that_fell_with_no_kick": [
+    13788
+   ],
+   "the_rules_words_of_those": [
+    {
+     "tick": 13788,
+     "told": false,
+     "rode": false,
+     "standing_ticks": 19
+    }
+   ],
+   "keg_lob_rings_from_liveAt": [
+    [
+     12876,
+     12948
+    ],
+    [
+     12900,
+     12972
+    ],
+    [
+     12924,
+     12996
+    ],
+    [
+     13675,
+     13735
+    ],
+    [
+     13699,
+     13759
+    ],
+    [
+     13723,
+     13783
+    ]
+   ]
+  },
+  "phoneUpright": {
+   "said": "upright phone",
+   "size": [
+    1179,
+    2556
+   ],
+   "box": [
+    480,
+    1940,
+    400,
+    460
+   ],
+   "pane_of_the_film_in_the_cut": [
+    30,
+    36,
+    300,
+    340
+   ],
+   "level": "1.5",
+   "seed": 20261202,
+   "px_per_L": 96.44169222903548,
+   "ticks": [
+    13676,
+    13805
+   ],
+   "stride_ticks": 25,
+   "per_second": 60,
+   "reins_let_go_at_tick": 13766,
+   "cut_equals_the_whole_picture": true,
+   "the_knight_is_inside_the_cut_on_every_tick": true,
+   "no_px_differs_further_from_the_root_than_the_piece_reaches": true,
+   "the_growth_and_the_going_hold_on_the_drawn_pictures": true,
+   "the_furthest_a_px_differs_past_that_reach_px": 0.0,
+   "strides_that_wear_a_kick": [
+    13685,
+    13710,
+    13736,
+    13762
+   ],
+   "strides": [
+    {
+     "stride_tick": 13685,
+     "pictures": [
+      {
+       "tick": 13685,
+       "drawn_ticks_after_the_stride": 1,
+       "piece": "kick-2-young",
+       "root_px_in_the_cut": [
+        170.51,
+        182.2
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 49.36,
+       "laid_high_px": 35.57,
+       "differing_px": 1052,
+       "sum_of_what_differs": 115650,
+       "differing_wide_px": 50,
+       "differing_high_px": 35,
+       "mean_difference_of_them": 109.9,
+       "differing_box_in_the_cut": [
+        157,
+        149,
+        206,
+        183
+       ]
+      },
+      {
+       "tick": 13686,
+       "drawn_ticks_after_the_stride": 2,
+       "piece": "kick-2-young",
+       "root_px_in_the_cut": [
+        175.32,
+        182.2
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 54.22,
+       "laid_high_px": 38.7,
+       "differing_px": 1364,
+       "sum_of_what_differs": 148910,
+       "differing_wide_px": 54,
+       "differing_high_px": 38,
+       "mean_difference_of_them": 109.2,
+       "differing_box_in_the_cut": [
+        161,
+        146,
+        214,
+        183
+       ]
+      },
+      {
+       "tick": 13687,
+       "drawn_ticks_after_the_stride": 3,
+       "piece": "kick-2-young",
+       "root_px_in_the_cut": [
+        180.17,
+        182.2
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 59.07,
+       "laid_high_px": 41.84,
+       "differing_px": 1719,
+       "sum_of_what_differs": 197369,
+       "differing_wide_px": 58,
+       "differing_high_px": 41,
+       "mean_difference_of_them": 114.8,
+       "differing_box_in_the_cut": [
+        166,
+        143,
+        223,
+        183
+       ]
+      },
+      {
+       "tick": 13688,
+       "drawn_ticks_after_the_stride": 4,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        185.06,
+        182.2
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1581,
+       "sum_of_what_differs": 179139,
+       "differing_wide_px": 62,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 113.3,
+       "differing_box_in_the_cut": [
+        172,
+        141,
+        233,
+        185
+       ]
+      },
+      {
+       "tick": 13689,
+       "drawn_ticks_after_the_stride": 5,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        190,
+        182.2
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1717,
+       "sum_of_what_differs": 187297,
+       "differing_wide_px": 63,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 109.1,
+       "differing_box_in_the_cut": [
+        176,
+        141,
+        238,
+        185
+       ]
+      },
+      {
+       "tick": 13690,
+       "drawn_ticks_after_the_stride": 6,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        194.99,
+        182.2
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1771,
+       "sum_of_what_differs": 203950,
+       "differing_wide_px": 64,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 115.2,
+       "differing_box_in_the_cut": [
+        180,
+        141,
+        243,
+        185
+       ]
+      },
+      {
+       "tick": 13691,
+       "drawn_ticks_after_the_stride": 7,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        200.01,
+        182.2
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1842,
+       "sum_of_what_differs": 214980,
+       "differing_wide_px": 64,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 116.7,
+       "differing_box_in_the_cut": [
+        185,
+        141,
+        248,
+        185
+       ]
+      },
+      {
+       "tick": 13692,
+       "drawn_ticks_after_the_stride": 8,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        205.09,
+        182.2
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 2011,
+       "sum_of_what_differs": 227765,
+       "differing_wide_px": 64,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 113.3,
+       "differing_box_in_the_cut": [
+        190,
+        141,
+        253,
+        185
+       ]
+      },
+      {
+       "tick": 13693,
+       "drawn_ticks_after_the_stride": 9,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        210.2,
+        182.2
+       ],
+       "left_of_it": 0.8,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1980,
+       "sum_of_what_differs": 183314,
+       "differing_wide_px": 64,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 92.6,
+       "differing_box_in_the_cut": [
+        195,
+        141,
+        258,
+        185
+       ]
+      },
+      {
+       "tick": 13694,
+       "drawn_ticks_after_the_stride": 10,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        215.36,
+        182.2
+       ],
+       "left_of_it": 0.6,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1949,
+       "sum_of_what_differs": 138162,
+       "differing_wide_px": 64,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 70.9,
+       "differing_box_in_the_cut": [
+        200,
+        141,
+        263,
+        185
+       ]
+      },
+      {
+       "tick": 13695,
+       "drawn_ticks_after_the_stride": 11,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        220.56,
+        182.2
+       ],
+       "left_of_it": 0.4,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1920,
+       "sum_of_what_differs": 92895,
+       "differing_wide_px": 64,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 48.4,
+       "differing_box_in_the_cut": [
+        205,
+        141,
+        268,
+        185
+       ]
+      },
+      {
+       "tick": 13696,
+       "drawn_ticks_after_the_stride": 12,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        225.79,
+        182.2
+       ],
+       "left_of_it": 0.2,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1840,
+       "sum_of_what_differs": 46861,
+       "differing_wide_px": 63,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 25.5,
+       "differing_box_in_the_cut": [
+        211,
+        141,
+        273,
+        185
+       ]
+      }
+     ],
+     "last_tick_a_px_differs": 13696,
+     "the_growth_read_from_the_drawn_px": {
+      "young_pictures": 3,
+      "spans_px": [
+       [
+        50,
+        35
+       ],
+       [
+        54,
+        38
+       ],
+       [
+        58,
+        41
+       ]
+      ],
+      "the_opened_piece_spans_px": [
+       62,
+       45
+      ],
+      "lowest_differing_px_under_the_root_px": [
+       0.8,
+       0.8,
+       0.8
+      ],
+      "it_moves_at_most_px": 0.0
+     },
+     "the_going_read_from_the_drawn_px": {
+      "whole_pictures_of_the_opened_piece": 5,
+      "pictures_of_the_going": 4,
+      "left_as_the_page_says": [
+       0.8,
+       0.6,
+       0.4,
+       0.2
+      ],
+      "share_of_the_last_whole_pictures_difference": [
+       0.8,
+       0.61,
+       0.41,
+       0.21
+      ],
+      "the_picture_after_is_the_game_as_it_is": true
+     }
+    },
+    {
+     "stride_tick": 13710,
+     "pictures": [
+      {
+       "tick": 13710,
+       "drawn_ticks_after_the_stride": 1,
+       "piece": "kick-2-young",
+       "root_px_in_the_cut": [
+        175.89,
+        271.96
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 49.36,
+       "laid_high_px": 35.57,
+       "differing_px": 900,
+       "sum_of_what_differs": 52821,
+       "differing_wide_px": 49,
+       "differing_high_px": 35,
+       "mean_difference_of_them": 58.7,
+       "differing_box_in_the_cut": [
+        163,
+        239,
+        211,
+        273
+       ]
+      },
+      {
+       "tick": 13711,
+       "drawn_ticks_after_the_stride": 2,
+       "piece": "kick-2-young",
+       "root_px_in_the_cut": [
+        181.65,
+        271.96
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 54.22,
+       "laid_high_px": 38.7,
+       "differing_px": 1158,
+       "sum_of_what_differs": 71641,
+       "differing_wide_px": 55,
+       "differing_high_px": 39,
+       "mean_difference_of_them": 61.9,
+       "differing_box_in_the_cut": [
+        167,
+        235,
+        221,
+        273
+       ]
+      },
+      {
+       "tick": 13712,
+       "drawn_ticks_after_the_stride": 3,
+       "piece": "kick-2-young",
+       "root_px_in_the_cut": [
+        187.44,
+        271.96
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 59.07,
+       "laid_high_px": 41.84,
+       "differing_px": 1440,
+       "sum_of_what_differs": 90633,
+       "differing_wide_px": 59,
+       "differing_high_px": 42,
+       "mean_difference_of_them": 62.9,
+       "differing_box_in_the_cut": [
+        172,
+        232,
+        230,
+        273
+       ]
+      },
+      {
+       "tick": 13713,
+       "drawn_ticks_after_the_stride": 4,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        193.26,
+        271.96
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1636,
+       "sum_of_what_differs": 108147,
+       "differing_wide_px": 64,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 66.1,
+       "differing_box_in_the_cut": [
+        178,
+        231,
+        241,
+        275
+       ]
+      },
+      {
+       "tick": 13714,
+       "drawn_ticks_after_the_stride": 5,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        199.1,
+        271.96
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1398,
+       "sum_of_what_differs": 89634,
+       "differing_wide_px": 64,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 64.1,
+       "differing_box_in_the_cut": [
+        184,
+        231,
+        247,
+        275
+       ]
+      },
+      {
+       "tick": 13715,
+       "drawn_ticks_after_the_stride": 6,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        204.97,
+        271.96
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1482,
+       "sum_of_what_differs": 91398,
+       "differing_wide_px": 64,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 61.7,
+       "differing_box_in_the_cut": [
+        190,
+        231,
+        253,
+        275
+       ]
+      },
+      {
+       "tick": 13716,
+       "drawn_ticks_after_the_stride": 7,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        210.87,
+        271.96
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1566,
+       "sum_of_what_differs": 100965,
+       "differing_wide_px": 64,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 64.5,
+       "differing_box_in_the_cut": [
+        196,
+        231,
+        259,
+        275
+       ]
+      },
+      {
+       "tick": 13717,
+       "drawn_ticks_after_the_stride": 8,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        216.79,
+        271.96
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1621,
+       "sum_of_what_differs": 105200,
+       "differing_wide_px": 63,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 64.9,
+       "differing_box_in_the_cut": [
+        202,
+        231,
+        264,
+        275
+       ]
+      },
+      {
+       "tick": 13718,
+       "drawn_ticks_after_the_stride": 9,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        222.74,
+        271.96
+       ],
+       "left_of_it": 0.8,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1587,
+       "sum_of_what_differs": 83950,
+       "differing_wide_px": 63,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 52.9,
+       "differing_box_in_the_cut": [
+        208,
+        231,
+        270,
+        275
+       ]
+      },
+      {
+       "tick": 13719,
+       "drawn_ticks_after_the_stride": 10,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        228.71,
+        271.96
+       ],
+       "left_of_it": 0.6,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1564,
+       "sum_of_what_differs": 62866,
+       "differing_wide_px": 64,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 40.2,
+       "differing_box_in_the_cut": [
+        213,
+        231,
+        276,
+        275
+       ]
+      },
+      {
+       "tick": 13720,
+       "drawn_ticks_after_the_stride": 11,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        234.7,
+        271.96
+       ],
+       "left_of_it": 0.4,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1491,
+       "sum_of_what_differs": 40403,
+       "differing_wide_px": 64,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 27.1,
+       "differing_box_in_the_cut": [
+        219,
+        231,
+        282,
+        275
+       ]
+      },
+      {
+       "tick": 13721,
+       "drawn_ticks_after_the_stride": 12,
+       "piece": "kick-2-late",
+       "root_px_in_the_cut": [
+        240.71,
+        271.96
+       ],
+       "left_of_it": 0.2,
+       "laid_wide_px": 63.93,
+       "laid_high_px": 44.97,
+       "differing_px": 1417,
+       "sum_of_what_differs": 19870,
+       "differing_wide_px": 64,
+       "differing_high_px": 43,
+       "mean_difference_of_them": 14.0,
+       "differing_box_in_the_cut": [
+        225,
+        233,
+        288,
+        275
+       ]
+      }
+     ],
+     "last_tick_a_px_differs": 13721,
+     "the_growth_read_from_the_drawn_px": {
+      "young_pictures": 3,
+      "spans_px": [
+       [
+        49,
+        35
+       ],
+       [
+        55,
+        39
+       ],
+       [
+        59,
+        42
+       ]
+      ],
+      "the_opened_piece_spans_px": [
+       64,
+       45
+      ],
+      "lowest_differing_px_under_the_root_px": [
+       1.04,
+       1.04,
+       1.04
+      ],
+      "it_moves_at_most_px": 0.0
+     },
+     "the_going_read_from_the_drawn_px": {
+      "whole_pictures_of_the_opened_piece": 5,
+      "pictures_of_the_going": 4,
+      "left_as_the_page_says": [
+       0.8,
+       0.6,
+       0.4,
+       0.2
+      ],
+      "share_of_the_last_whole_pictures_difference": [
+       0.8,
+       0.6,
+       0.38,
+       0.19
+      ],
+      "the_picture_after_is_the_game_as_it_is": true
+     }
+    },
+    {
+     "stride_tick": 13736,
+     "pictures": [
+      {
+       "tick": 13736,
+       "drawn_ticks_after_the_stride": 1,
+       "piece": "kick-1-young",
+       "root_px_in_the_cut": [
+        179.42,
+        323.2
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 45.44,
+       "laid_high_px": 34.2,
+       "differing_px": 737,
+       "sum_of_what_differs": 52813,
+       "differing_wide_px": 45,
+       "differing_high_px": 34,
+       "mean_difference_of_them": 71.7,
+       "differing_box_in_the_cut": [
+        168,
+        292,
+        212,
+        325
+       ]
+      },
+      {
+       "tick": 13737,
+       "drawn_ticks_after_the_stride": 2,
+       "piece": "kick-1-young",
+       "root_px_in_the_cut": [
+        185.68,
+        323.2
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 50.61,
+       "laid_high_px": 36.12,
+       "differing_px": 1010,
+       "sum_of_what_differs": 72713,
+       "differing_wide_px": 50,
+       "differing_high_px": 36,
+       "mean_difference_of_them": 72.0,
+       "differing_box_in_the_cut": [
+        173,
+        290,
+        222,
+        325
+       ]
+      },
+      {
+       "tick": 13738,
+       "drawn_ticks_after_the_stride": 3,
+       "piece": "kick-1-young",
+       "root_px_in_the_cut": [
+        191.94,
+        323.2
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 55.78,
+       "laid_high_px": 38.04,
+       "differing_px": 1253,
+       "sum_of_what_differs": 93402,
+       "differing_wide_px": 56,
+       "differing_high_px": 38,
+       "mean_difference_of_them": 74.5,
+       "differing_box_in_the_cut": [
+        178,
+        288,
+        233,
+        325
+       ]
+      },
+      {
+       "tick": 13739,
+       "drawn_ticks_after_the_stride": 4,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        198.21,
+        323.2
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 60.95,
+       "laid_high_px": 39.96,
+       "differing_px": 1120,
+       "sum_of_what_differs": 59878,
+       "differing_wide_px": 61,
+       "differing_high_px": 40,
+       "mean_difference_of_them": 53.5,
+       "differing_box_in_the_cut": [
+        183,
+        286,
+        243,
+        325
+       ]
+      },
+      {
+       "tick": 13740,
+       "drawn_ticks_after_the_stride": 5,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        204.49,
+        323.2
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 60.95,
+       "laid_high_px": 39.96,
+       "differing_px": 1242,
+       "sum_of_what_differs": 68995,
+       "differing_wide_px": 61,
+       "differing_high_px": 40,
+       "mean_difference_of_them": 55.6,
+       "differing_box_in_the_cut": [
+        190,
+        286,
+        250,
+        325
+       ]
+      },
+      {
+       "tick": 13741,
+       "drawn_ticks_after_the_stride": 6,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        210.77,
+        323.2
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 60.95,
+       "laid_high_px": 39.96,
+       "differing_px": 1357,
+       "sum_of_what_differs": 78607,
+       "differing_wide_px": 61,
+       "differing_high_px": 40,
+       "mean_difference_of_them": 57.9,
+       "differing_box_in_the_cut": [
+        196,
+        286,
+        256,
+        325
+       ]
+      },
+      {
+       "tick": 13742,
+       "drawn_ticks_after_the_stride": 7,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        217.06,
+        323.2
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 60.95,
+       "laid_high_px": 39.96,
+       "differing_px": 1400,
+       "sum_of_what_differs": 81050,
+       "differing_wide_px": 61,
+       "differing_high_px": 40,
+       "mean_difference_of_them": 57.9,
+       "differing_box_in_the_cut": [
+        202,
+        286,
+        262,
+        325
+       ]
+      },
+      {
+       "tick": 13743,
+       "drawn_ticks_after_the_stride": 8,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        223.35,
+        323.2
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 60.95,
+       "laid_high_px": 39.96,
+       "differing_px": 1458,
+       "sum_of_what_differs": 86610,
+       "differing_wide_px": 61,
+       "differing_high_px": 40,
+       "mean_difference_of_them": 59.4,
+       "differing_box_in_the_cut": [
+        208,
+        286,
+        268,
+        325
+       ]
+      },
+      {
+       "tick": 13744,
+       "drawn_ticks_after_the_stride": 9,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        229.65,
+        323.2
+       ],
+       "left_of_it": 0.8,
+       "laid_wide_px": 60.95,
+       "laid_high_px": 39.96,
+       "differing_px": 1448,
+       "sum_of_what_differs": 67584,
+       "differing_wide_px": 61,
+       "differing_high_px": 40,
+       "mean_difference_of_them": 46.7,
+       "differing_box_in_the_cut": [
+        215,
+        286,
+        275,
+        325
+       ]
+      },
+      {
+       "tick": 13745,
+       "drawn_ticks_after_the_stride": 10,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        235.95,
+        323.2
+       ],
+       "left_of_it": 0.6,
+       "laid_wide_px": 60.95,
+       "laid_high_px": 39.96,
+       "differing_px": 1420,
+       "sum_of_what_differs": 50376,
+       "differing_wide_px": 61,
+       "differing_high_px": 40,
+       "mean_difference_of_them": 35.5,
+       "differing_box_in_the_cut": [
+        221,
+        286,
+        281,
+        325
+       ]
+      },
+      {
+       "tick": 13746,
+       "drawn_ticks_after_the_stride": 11,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        242.25,
+        323.2
+       ],
+       "left_of_it": 0.4,
+       "laid_wide_px": 60.95,
+       "laid_high_px": 39.96,
+       "differing_px": 1381,
+       "sum_of_what_differs": 33155,
+       "differing_wide_px": 61,
+       "differing_high_px": 40,
+       "mean_difference_of_them": 24.0,
+       "differing_box_in_the_cut": [
+        227,
+        286,
+        287,
+        325
+       ]
+      },
+      {
+       "tick": 13747,
+       "drawn_ticks_after_the_stride": 12,
+       "piece": "kick-1-late",
+       "root_px_in_the_cut": [
+        248.54,
+        323.2
+       ],
+       "left_of_it": 0.2,
+       "laid_wide_px": 60.95,
+       "laid_high_px": 39.96,
+       "differing_px": 1312,
+       "sum_of_what_differs": 16312,
+       "differing_wide_px": 60,
+       "differing_high_px": 40,
+       "mean_difference_of_them": 12.4,
+       "differing_box_in_the_cut": [
+        234,
+        286,
+        293,
+        325
+       ]
+      }
+     ],
+     "last_tick_a_px_differs": 13747,
+     "the_growth_read_from_the_drawn_px": {
+      "young_pictures": 3,
+      "spans_px": [
+       [
+        45,
+        34
+       ],
+       [
+        50,
+        36
+       ],
+       [
+        56,
+        38
+       ]
+      ],
+      "the_opened_piece_spans_px": [
+       61,
+       40
+      ],
+      "lowest_differing_px_under_the_root_px": [
+       1.8,
+       1.8,
+       1.8
+      ],
+      "it_moves_at_most_px": 0.0
+     },
+     "the_going_read_from_the_drawn_px": {
+      "whole_pictures_of_the_opened_piece": 5,
+      "pictures_of_the_going": 4,
+      "left_as_the_page_says": [
+       0.8,
+       0.6,
+       0.4,
+       0.2
+      ],
+      "share_of_the_last_whole_pictures_difference": [
+       0.78,
+       0.58,
+       0.38,
+       0.19
+      ],
+      "the_picture_after_is_the_game_as_it_is": true
+     }
+    },
+    {
+     "stride_tick": 13762,
+     "pictures": [
+      {
+       "tick": 13762,
+       "drawn_ticks_after_the_stride": 1,
+       "piece": "kick-3-young",
+       "root_px_in_the_cut": [
+        180.54,
+        326.94
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 53.67,
+       "laid_high_px": 41.45,
+       "differing_px": 1056,
+       "sum_of_what_differs": 144625,
+       "differing_wide_px": 54,
+       "differing_high_px": 41,
+       "mean_difference_of_them": 137.0,
+       "differing_box_in_the_cut": [
+        166,
+        291,
+        219,
+        331
+       ]
+      },
+      {
+       "tick": 13763,
+       "drawn_ticks_after_the_stride": 2,
+       "piece": "kick-3-young",
+       "root_px_in_the_cut": [
+        186.73,
+        326.94
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 58.76,
+       "laid_high_px": 43.25,
+       "differing_px": 1309,
+       "sum_of_what_differs": 184438,
+       "differing_wide_px": 59,
+       "differing_high_px": 43,
+       "mean_difference_of_them": 140.9,
+       "differing_box_in_the_cut": [
+        171,
+        289,
+        229,
+        331
+       ]
+      },
+      {
+       "tick": 13764,
+       "drawn_ticks_after_the_stride": 3,
+       "piece": "kick-3-young",
+       "root_px_in_the_cut": [
+        192.92,
+        326.94
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 63.85,
+       "laid_high_px": 45.05,
+       "differing_px": 1563,
+       "sum_of_what_differs": 224723,
+       "differing_wide_px": 64,
+       "differing_high_px": 45,
+       "mean_difference_of_them": 143.8,
+       "differing_box_in_the_cut": [
+        176,
+        287,
+        239,
+        331
+       ]
+      },
+      {
+       "tick": 13765,
+       "drawn_ticks_after_the_stride": 4,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        199.09,
+        326.94
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 68.94,
+       "laid_high_px": 46.85,
+       "differing_px": 1591,
+       "sum_of_what_differs": 177183,
+       "differing_wide_px": 68,
+       "differing_high_px": 47,
+       "mean_difference_of_them": 111.4,
+       "differing_box_in_the_cut": [
+        182,
+        283,
+        249,
+        329
+       ]
+      },
+      {
+       "tick": 13766,
+       "drawn_ticks_after_the_stride": 5,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        205.24,
+        326.94
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 68.94,
+       "laid_high_px": 46.85,
+       "differing_px": 1683,
+       "sum_of_what_differs": 187774,
+       "differing_wide_px": 69,
+       "differing_high_px": 47,
+       "mean_difference_of_them": 111.6,
+       "differing_box_in_the_cut": [
+        188,
+        283,
+        256,
+        329
+       ]
+      },
+      {
+       "tick": 13767,
+       "drawn_ticks_after_the_stride": 6,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        209.13,
+        326.94
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 68.94,
+       "laid_high_px": 46.85,
+       "differing_px": 1746,
+       "sum_of_what_differs": 200459,
+       "differing_wide_px": 68,
+       "differing_high_px": 47,
+       "mean_difference_of_them": 114.8,
+       "differing_box_in_the_cut": [
+        192,
+        283,
+        259,
+        329
+       ]
+      },
+      {
+       "tick": 13768,
+       "drawn_ticks_after_the_stride": 7,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        210.94,
+        326.94
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 68.94,
+       "laid_high_px": 46.85,
+       "differing_px": 1784,
+       "sum_of_what_differs": 207532,
+       "differing_wide_px": 69,
+       "differing_high_px": 47,
+       "mean_difference_of_them": 116.3,
+       "differing_box_in_the_cut": [
+        193,
+        283,
+        261,
+        329
+       ]
+      },
+      {
+       "tick": 13769,
+       "drawn_ticks_after_the_stride": 8,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        210.74,
+        326.94
+       ],
+       "left_of_it": 1,
+       "laid_wide_px": 68.94,
+       "laid_high_px": 46.85,
+       "differing_px": 1904,
+       "sum_of_what_differs": 232114,
+       "differing_wide_px": 69,
+       "differing_high_px": 47,
+       "mean_difference_of_them": 121.9,
+       "differing_box_in_the_cut": [
+        193,
+        283,
+        261,
+        329
+       ]
+      },
+      {
+       "tick": 13770,
+       "drawn_ticks_after_the_stride": 9,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        208.56,
+        326.94
+       ],
+       "left_of_it": 0.8,
+       "laid_wide_px": 68.94,
+       "laid_high_px": 46.85,
+       "differing_px": 1910,
+       "sum_of_what_differs": 189940,
+       "differing_wide_px": 69,
+       "differing_high_px": 47,
+       "mean_difference_of_them": 99.4,
+       "differing_box_in_the_cut": [
+        191,
+        283,
+        259,
+        329
+       ]
+      },
+      {
+       "tick": 13771,
+       "drawn_ticks_after_the_stride": 10,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        206.58,
+        326.94
+       ],
+       "left_of_it": 0.6,
+       "laid_wide_px": 68.94,
+       "laid_high_px": 46.85,
+       "differing_px": 1877,
+       "sum_of_what_differs": 142136,
+       "differing_wide_px": 69,
+       "differing_high_px": 47,
+       "mean_difference_of_them": 75.7,
+       "differing_box_in_the_cut": [
+        189,
+        283,
+        257,
+        329
+       ]
+      },
+      {
+       "tick": 13772,
+       "drawn_ticks_after_the_stride": 11,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        204.77,
+        326.94
+       ],
+       "left_of_it": 0.4,
+       "laid_wide_px": 68.94,
+       "laid_high_px": 46.85,
+       "differing_px": 1822,
+       "sum_of_what_differs": 94213,
+       "differing_wide_px": 68,
+       "differing_high_px": 47,
+       "mean_difference_of_them": 51.7,
+       "differing_box_in_the_cut": [
+        187,
+        283,
+        254,
+        329
+       ]
+      },
+      {
+       "tick": 13773,
+       "drawn_ticks_after_the_stride": 12,
+       "piece": "kick-3-late",
+       "root_px_in_the_cut": [
+        203.12,
+        326.94
+       ],
+       "left_of_it": 0.2,
+       "laid_wide_px": 68.94,
+       "laid_high_px": 46.85,
+       "differing_px": 1710,
+       "sum_of_what_differs": 45983,
+       "differing_wide_px": 65,
+       "differing_high_px": 47,
+       "mean_difference_of_them": 26.9,
+       "differing_box_in_the_cut": [
+        186,
+        283,
+        250,
+        329
+       ]
+      }
+     ],
+     "last_tick_a_px_differs": 13773,
+     "the_growth_read_from_the_drawn_px": {
+      "young_pictures": 3,
+      "spans_px": [
+       [
+        54,
+        41
+       ],
+       [
+        59,
+        43
+       ],
+       [
+        64,
+        45
+       ]
+      ],
+      "the_opened_piece_spans_px": [
+       68,
+       47
+      ],
+      "lowest_differing_px_under_the_root_px": [
+       4.06,
+       4.06,
+       4.06
+      ],
+      "it_moves_at_most_px": 0.0
+     },
+     "the_going_read_from_the_drawn_px": {
+      "whole_pictures_of_the_opened_piece": 5,
+      "pictures_of_the_going": 4,
+      "left_as_the_page_says": [
+       0.8,
+       0.6,
+       0.4,
+       0.2
+      ],
+      "share_of_the_last_whole_pictures_difference": [
+       0.82,
+       0.61,
+       0.41,
+       0.2
+      ],
+      "the_picture_after_is_the_game_as_it_is": true
+     }
+    }
+   ],
+   "rules_count_him_standing_from_tick": 13770,
+   "last_kick_gone_from_tick": 13774,
+   "ticks_of_a_tell_still_on_after_the_last_kick": 9,
+   "stride_ticks_that_fell_with_no_kick": [
+    13788
+   ],
+   "the_rules_words_of_those": [
+    {
+     "tick": 13788,
+     "told": false,
+     "rode": false,
+     "standing_ticks": 19
+    }
+   ],
+   "keg_lob_rings_from_liveAt": [
+    [
+     12876,
+     12948
+    ],
+    [
+     12900,
+     12972
+    ],
+    [
+     12924,
+     12996
+    ],
+    [
+     13675,
+     13735
+    ],
+    [
+     13699,
+     13759
+    ],
+    [
+     13723,
+     13783
+    ]
+   ]
+  }
+ },
+ "film_px_at_a_whole_kick_against_the_stills_mean_of_255": {
+  "true, wide": {
+   "pictures": 32,
+   "mean": 12.96,
+   "worst": 15.05
+  },
+  "true, phoneUpright": {
+   "pictures": 32,
+   "mean": 11.71,
+   "worst": 13.9
+  },
+  "quarter, wide": {
+   "pictures": 32,
+   "mean": 11.89,
+   "worst": 14.67
+  },
+  "quarter, phoneUpright": {
+   "pictures": 32,
+   "mean": 10.91,
+   "worst": 13.58
+  }
+ },
+ "film": {
+  "name": "Dusk Knight - The Badgers hoof-dust BUILT, the growth and the eased going, beside the game as it is, through a tell and stopping, computer and upright phone at true size - main c1274b26 - 1818x458.mp4",
+  "bytes": 2710620,
+  "seconds": 10.83,
+  "pictures_a_second": 60,
+  "kbit_a_second_asked": 2126,
+  "order": "the ride 1 times at true speed, then 1 time at a quarter (each picture 4 times)"
+ },
+ "strip": {
+  "name": "Dusk Knight - The Badgers hoof-dust BUILT, the kick with the growth and the eased going picture by picture beside the game as it is, under a fill and on bare earth, computer and upright phone at true size - main c1274b26 - 1664x1020.png",
+  "bytes": 1880241
+ }
+}

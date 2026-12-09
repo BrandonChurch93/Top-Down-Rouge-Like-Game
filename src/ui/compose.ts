@@ -10,12 +10,13 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { artAddress } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { besideInk, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
+import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
 import { seatOf } from './seat';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
+import { capRoomLines } from './cap-lines';
 import { clearOf, COMMITTED, lay as layPart, plateRooms, rowOf } from './kit-register';
 import type { Piece, PlateRooms } from './kit-register';
 import type { Family, Pin, Rect, WindowLayout } from './window-rule';
@@ -124,7 +125,7 @@ export interface Line { from: { x: number; y: number }; to: { x: number; y: numb
 
 export type Item =
   | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; line?: Line }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** How many pixels to the right the painter moves a word and the icon beside it, as one group, so that their ink has its middle at the middle of `rect` (src/ui/strip-words.ts `besideInk`). */ across?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** How many pixels to the right the painter moves a word and the icon beside it, as one group, so that their ink has its middle at the middle of `rect` (src/ui/strip-words.ts `besideInk`). */ across?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; /** How many pixels higher than the middle of `rect` the painter stands the picture beside a one-line word that is not set by its capitals, so that the picture's middle is on the middle of the word's capitals (src/ui/strip-words.ts `besideRows`). */ iconRise?: number; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -660,6 +661,10 @@ export function deadLabel(state: string | undefined): string | null {
  * toggle, which is pressed by its row (game-plan/rulings/LR515.md l.17, (f)). A stepper is its two arrows.
  */
 const CONTROL_ROLES = Object.keys((rules.shapes as unknown as Record<string, { sizes: Record<string, unknown> }>)[FAMILIES[0]]!.sizes).filter((role) => role !== 'toggle');
+/** An element of a role that takes a press (`CONTROL_ROLES`): what is laid ahead of the hand keeps a control's own word (src/app/hand-ahead.ts `aheadFile`). */
+export function takesPress(el: LayoutElement): boolean {
+  return el.role !== undefined && CONTROL_ROLES.includes(el.role);
+}
 /** The roles of the header's own controls (game-plan/SCREENS-menus.md l.571, LR242: "an arrow in an icon box", "an X icon box"). */
 const ASIDE_ROLES = ['iconbox', 'icon'];
 /** The two arrows of a stepper, from its left end to its right, as the ends of its control's id. */
@@ -744,6 +749,12 @@ export const quietSize = (family: Family): number => {
   const shape = (rules.shapes as unknown as Record<string, { display_face_min: number; text_min: number }>)[family]!;
   return Math.max(shape.display_face_min, shape.text_min);
 };
+/**
+ * The floor of text in a family, in the layout's own units (rules.json shapes.<family>.text_min; LR125, the text floor; LR515 (g): "smallest
+ * text 11 pt or more" promised on a touch window): the smallest size a boss's name is set at on one line on its plate
+ * (src/ui/strip-words.ts `namePlates`; the lead's order of Dec 7, 2026, 10:39 AM MT: "down to the floor of the text size and no further").
+ */
+export const textFloor = (family: Family): number => (rules.shapes as unknown as Record<string, { text_min: number }>)[family]!.text_min;
 /** How high the kit's groove is drawn in a family, in the layout's own units (rules.json shapes.<family>.sizes.slider.groove). */
 export const grooveHigh = (family: Family): number => roledSizes(family).slider.groove;
 /**
@@ -1039,6 +1050,18 @@ function crosses(part: Rect, box: Rect): boolean {
   return out && on;
 }
 
+/**
+ * THE CHEST'S SHOW STANDS ON ITS OWN GROUND (kit/addenda/045-the-chests-show-on-a-darker-ground.md, rule 1: "On
+ * every moment of the chest's show, from the chest landing to the close of its summary, and under a lesson laid
+ * over it, the ground between the field and the show is black at `chest_show_ground_black`"; rule 4: "the page
+ * answering the layouts' `"dim": "play"` with the chest's value on a chest moment"). The carried files of the
+ * chest's screen say live play's ground; where the ground is laid, the styles' row of the chest is taken in its
+ * place (src/data/ui/styles.json `dim_layer_chest`, made by the data from the setting: no strength is typed
+ * here). Level up, Evolve and Pause are other screens and keep the word their files carry (rule 2). It is done
+ * here and not on the file: a screen opened from outside is its file as it stands (src/ui/bound.ts).
+ */
+export const CHEST_GROUND = { screen: 'chest', says: 'play', lays: 'chest' } as const;
+
 export function compose(carried: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
   // A plate that holds a name and its kind word lays them by the rooms its row of the register names, on the
   // taller plate where the name needs two lines (the lead's order of Dec 5, 2026, 7:55 PM MT; `platedWords`):
@@ -1065,12 +1088,12 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // one line higher, what hangs under the plate moved with its foot (the lead's ruling of Dec 6, 2026, 5:41 PM MT; src/ui/strip-words.ts `namePlates`).
   /** The lines a trial box is told so that the breaker wraps the words in it: more than one. */
   const WRAPPED = 2;
-  const wideOf = (el: LayoutElement): { said: string; wide: number; size: number; weight: number; line: number } | null => {
+  const wideOf = (el: LayoutElement): { said: string; wide: number; size: number; weight: number; line: number; least: number } | null => {
     const said = el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null;
     const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
     if (said === null || el.size === undefined || measure === null) return null;
     const size = sizeAt(el, platedAs);
-    return { said, wide: measure(said, size), size, weight: textPaint(el.style).weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1) };
+    return { said, wide: measure(said, size), size, weight: textPaint(el.style).weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1), least: textFloor(carried.shape) };
   };
   const named = namePlates(platedAs, wideOf);
   // Then the got-away notice and its plate: the plate as wide as its sentence and the carry's margin, a sentence too wide for the bar on the lines the record's breaker
@@ -1157,6 +1180,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   const shutEls = new Set<LayoutElement>();
   /** The plates drawn dead in the place of a live one (`DEAD_PLATE`: a control its binder turned off), each with the part it stood as alive. */
   const stoodAs = new Map<Item, string>();
+  /** How wide a word's letters are on one line with the picture beside it and their gap, by the breaker's measure, in the window's pixels (`PlateWords.wide`). */
+  const wides = new WeakMap<Item, number>();
   const isOff = (el: LayoutElement): boolean => el.off === true || shutEls.has(el);
   /** The stand-in faces that are a plain light or dark ground: readFaces gives each the one its words read on. */
   const plainFaces = new Set<Item>();
@@ -1245,7 +1270,10 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     let own: Piece | null = null;
 
     if (el.dim !== undefined && el.dim !== false) {
-      const key = el.dim === true ? 'dim_layer' : `dim_layer_${el.dim}`;
+      // The chest's show stands on its own ground (`CHEST_GROUND`): a file of the chest's screen that says live
+      // play's ground is answered with the chest's row, bound or opened from outside; the file is not changed.
+      const ground = el.dim === CHEST_GROUND.says && carried.screen_id === CHEST_GROUND.screen ? CHEST_GROUND.lays : el.dim;
+      const key = ground === true ? 'dim_layer' : `dim_layer_${ground}`;
       const row = st[key] as { color: string } | undefined;
       if (!row) throw new Error(`The layout asks for the dim layer "${key}", which styles.json does not hold.`);
       // A layer told the light its ground keeps (`light`, a binder's word on a frame of a moment) is its style's
@@ -1463,6 +1491,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
           ...((el.tracking_em ?? paint.tracking) !== null ? { tracking: (el.tracking_em ?? paint.tracking)! } : {}),
           ...((ink !== null ? inkOf : paint.treatment) !== null ? { treatment: (ink !== null ? inkOf : paint.treatment)! } : {}),
         });
+        const wideOf = mark !== null ? null : lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+        if (wideOf !== null) wides.set(items[items.length - 1]!, wideOf(words, sizeAt(el, file)) * scale + (beside === null || beside.side === 'top' ? 0 : iconWidth(COMMITTED, beside.piece, beside.h) + beside.gap));
       }
       if (el.role !== undefined && CONTROL_ROLES.includes(el.role)) {
         const id = controlId(el, cards);
@@ -1626,6 +1656,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // LINE); the word on a lit plate's empty twin (a plate painted dead) stands on the lit plate's line.
   const plateWords: PlateWords = {
     screen: carried.screen_id,
+    window: { width: lay.widthPx, height: lay.heightPx },
     plate: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.kind === 'plate',
     well: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.well !== undefined,
     dead: (item) => item.kind !== 'text' && item.piece !== undefined && PAINTED_DEAD.includes(item.piece.part),
@@ -1636,15 +1667,24 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     },
     ground: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect, true) : null),
     ends: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceEnds(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+    frame: (item) => (item.kind !== 'text' && item.piece !== undefined ? frameRows(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+    wide: (item) => wides.get(item) ?? null,
+    rows: (item) => {
+      const drawn = item.kind !== 'text' && item.piece !== undefined ? layPart(COMMITTED, item.piece, item.rect) : null;
+      return drawn !== null && drawn.kind === 'whole' ? { top: drawn.y, foot: drawn.y + drawn.height } : null;
+    },
     across: (item) => {
       const drawn = item.kind !== 'text' && item.piece !== undefined ? layPart(COMMITTED, item.piece, item.rect) : null;
       return drawn !== null && drawn.kind === 'whole' ? { left: drawn.x, right: drawn.x + drawn.width } : { left: item.rect.x, right: item.rect.x + item.rect.width };
     },
   };
-  capsOnPlates(items, plateWords);
+  const byCapitals = capsOnPlates(items, plateWords);
   // A key cap on the plate ends the word's room: the word stands in the middle between the inner rim of the plate's lit
   // flat face and the cap (the lead's ruling (A) of Dec 6, 2026, 10:35 AM MT, the computer's tool row; `capRooms`).
   capRooms(items, plateWords);
+  // The lines of a plate that holds more than one beside its key cap stand in the same room (reader 6's table 27,
+  // C4: Skip's two lines; src/ui/cap-lines.ts, the stand-in in the screens' own file).
+  capRoomLines(items, plateWords);
   // Then an icon and its word that stand alone in the middle of a plate are one group by their ink (the lead's
   // rule of a word in its box, point 2; his order of Dec 6, 2026, 9:11 AM MT, (b); `besideInk`): by the kit's
   // whole picture of the icon. An icon of a plate's seat stands in its socket (src/ui/seat.ts) and is no group.
@@ -1653,5 +1693,11 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const row = rowOf(COMMITTED, icon.piece)?.row;
     return row === undefined || row.bleed !== undefined || row.turned === true || seat.includes(icon.piece.part) ? null : iconWidth(COMMITTED, icon.piece, icon.h);
   });
+  // Every other one-line word on a container is laid by its capitals too (the lead's ruling (A) of Dec 7, 2026, 1:05 PM MT;
+  // `capsOnPlates` gives them back): marked here, after the passes that read the mark as a word alone on its plate.
+  for (const word of byCapitals) word.caps = true;
+  // And the picture beside a one-line word that is not set by its capitals comes up to the middle of the word's
+  // capitals (the lead's yes of Dec 7, 2026, 2:29 AM MT: "the word holds, the picture comes to it"; `besideRows`).
+  besideRows(items, (item) => wides.get(item) ?? null, (icon) => seat.includes(icon.piece.part));
   return depths.length > 0 ? { items, controls, scrolls, depths } : { items, controls, scrolls };
 }

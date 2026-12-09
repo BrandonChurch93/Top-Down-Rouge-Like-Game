@@ -87,9 +87,15 @@ export function shapeHits(state: State, ctx: Ctx, shape: WeaponShape): boolean {
 }
 
 /**
- * WeaponShape.sinceTurn: what a list's shapes break of the form of the word, a line a fault, each naming
- * its shape; none where no shape says the key. A fault: a word that is no length (a number that is not
- * finite, or no number) or a length under nought; and the word on a shape that does not say `flight`.
+ * WeaponShape.sinceTurn: what a list's shapes break of the word, a line a fault, each naming its shape;
+ * none where no shape is in flight and none says the key. A fault: a word that is no length (a number
+ * that is not finite, or no number) or a length under nought; the word on a shape that does not say
+ * `flight`; and WHO OWES IT (the lead's ruling of Dec 7, 2026, 10:37 AM MT, and his yes of 11:53 AM MT to
+ * the guard taking both halves): a CIRCLE in flight that says none, and a CAPSULE in flight that says one
+ * (its two ends tell its way on the tick).
+ * PICK (game-plan/BALANCE-weapons.md l.703 names the turn and no kind of shape; the ruling names circles
+ * and capsules alone): a sector in flight owes nothing and may say the word; it is asked for the form
+ * alone. To undo: one line of this guard.
  * Not asked: that the length is the true one (the turn is its weapon's own). The bed asks it of every
  * state of every ride. It reads the list and writes nothing.
  */
@@ -97,10 +103,14 @@ export function sinceTurnStrays(shapes: readonly WeaponShape[]): string[] {
   const faults: string[] = [];
   for (const shape of shapes) {
     const said: unknown = shape.sinceTurn;
-    if (said === undefined) continue;
     const name = `shape ${shape.id} (${shape.weapon})`;
+    if (said === undefined) {
+      if (shape.flight === true && shape.shape.kind === 'circle') faults.push(`${name}: it is a circle in flight and says no way since its turn: a circle in flight owes the word on every tick it is listed`);
+      continue;
+    }
     if (typeof said !== 'number' || !Number.isFinite(said) || said < 0) faults.push(`${name}: its way since its turn is ${typeof said === 'number' ? String(said) : JSON.stringify(said)}: the word is a length in L, nought or more`);
     else if (shape.flight !== true) faults.push(`${name}: it says a way since its turn (${said}) and says no flight: the word is a shape's in flight alone`);
+    else if (shape.shape.kind === 'capsule') faults.push(`${name}: it is a capsule in flight and says a way since its turn (${said}): a capsule in flight says none, its two ends tell its way on the tick`);
   }
   return faults;
 }

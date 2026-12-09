@@ -7,7 +7,7 @@ import type { Container, Texture } from 'pixi.js';
 import type { WorldKind, WorldPainter } from '../../../src/contracts/world';
 import { dataTableIds, fusions, settingNumber, settingNumbers, weapons } from '../../../src/data/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { DAMAGE_CLASSES, ELITE_FORMS, ENEMY_FORMS, FLAG, ITEM_KINDS, PICKUP_LOOKS, RING_COMING, RING_GOING, RING_LOOKS, RING_STONE_BOUNCE, SOLID_CLASSES, SPARK_LOOKS, STATUS_LOOKS, STATUS_MARKS, blankItem, bodyIds, landBodies } from '../../../src/scenes/level/kinds';
+import { DAMAGE_CLASSES, ELITE_FORMS, ENEMY_FORMS, FLAG, ITEM_KINDS, PICKUP_LOOKS, RING_COMING, RING_GOING, RING_LOOKS, RING_HOOF_DUST, RING_SHUFFLE_DUST, RING_STONE_BOUNCE, SOLID_CLASSES, SPARK_LOOKS, STATUS_LOOKS, STATUS_MARKS, blankItem, bodyIds, landBodies } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { FIRST_LAND, LAND_FLOORS, landCodeOf } from '../../../src/scenes/level/lands';
 import { measuresTop } from '../../../src/scenes/level/measure';
@@ -266,7 +266,8 @@ describe('the picture seam of a level\'s scene', () => {
     expect(looksOf('trace')).toEqual(Array.from({ length: settingNumbers('slot_counts')[0]! }, (_, slot) => String(slot)));
     expect(looksOf('spark')).toEqual([...SPARK_LOOKS].sort());
     // The Rune Stones' bounce is a look of its own on the kind, in no list of the effects' (kinds.ts, RING_STONE_BOUNCE).
-    expect(looksOf('ring')).toEqual([...RING_LOOKS, RING_STONE_BOUNCE, RING_GOING, RING_COMING].sort());
+    // The Ogre's shuffle dust and the Badger's hoof dust, each a look of its own too (kinds.ts, RING_SHUFFLE_DUST, RING_HOOF_DUST).
+    expect(looksOf('ring')).toEqual([...RING_LOOKS, RING_STONE_BOUNCE, RING_SHUFFLE_DUST, RING_HOOF_DUST, RING_GOING, RING_COMING].sort());
     for (const cue of [RING_GOING, RING_COMING]) expect(casesOf('ring').filter(([look]) => look === cue).map(([, form]) => form)).toEqual([...ELITE_FORMS]);
     expect(casesOf('number')).toEqual([['', '']]);
     expect(looksOf('burst')).toEqual(bodyIds().sort());

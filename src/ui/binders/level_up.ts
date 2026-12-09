@@ -10,7 +10,7 @@ import { bindHud, byKey, each, kids, setPips, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import type { RunUiFacts } from '../run-moments';
-import { needOf } from '../own-words';
+import { needOf, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
 import { bodyLines, partnerItems, partnerLine } from '../card-lines';
@@ -19,7 +19,7 @@ import type { Line } from '../card-lines';
 import { LINES } from './stable';
 import { handDetail, handStrip } from './hand-detail';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
-import { HAND_DEPTHS } from '../hand-moment';
+import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
 
 export const screens = ['level_up', 'banish_confirm'] as const;
 
@@ -35,7 +35,7 @@ function cardParts(card: LayoutElement): Record<string, LayoutElement | undefine
     if (/ name$/.test(el.name)) out['name'] = el;
     else if (/ kind$/.test(el.name)) out['kind'] = el;
     else if (/ art$/.test(el.name) && el.picture !== undefined) out['art'] = el;
-    else if (/ rank words$/.test(el.name)) out['rankWords'] = el;
+    else if (RANK_WORDS.test(el.name)) out['rankWords'] = el;
     else if (/ rank$/.test(el.name)) { out['rank'] = el; pips = kids(el); }
     else if (/^badge /.test(el.name)) badges.push(el);
     else if (/ (stat \d+|description)$/.test(el.name)) body.push(el);
@@ -91,7 +91,7 @@ export interface CardFit { card: string; share: number; /** `risen`: with the fo
 /** The head of a card of the file as the file holds it: its name's box and how the name is set, its element's pill where it has one, its rank words' box. */
 interface HeadSample { name: Box; align: string | undefined; pill: LayoutElement | undefined; rankWords: Box | undefined }
 
-interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The file's own tag of a word, from any card of it (the horseshoe of `Mutation` is its sample's). */ tags: Record<string, LayoutElement>; /** The file's own line of the mount's stage, from any card of it. */ mountFoot: LayoutElement | undefined; /** The room the file keeps between two feet of one card. */ footGap: number; /** The lines an element's own words take in its box and how high they stand, by the faces' own widths (src/ui/own-words.ts); null where they are not told. */ need(el: LayoutElement): { lines: number; height: number } | null; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number }
+interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The file's own tag of a word, from any card of it (the horseshoe of `Mutation` is its sample's). */ tags: Record<string, LayoutElement>; /** The file's own line of the mount's stage, from any card of it. */ mountFoot: LayoutElement | undefined; /** The room the file keeps between two feet of one card. */ footGap: number; /** The lines an element's own words take in its box and how high they stand, by the faces' own widths (src/ui/own-words.ts); null where they are not told. */ need(el: LayoutElement): { lines: number; height: number } | null; /** How wide an element's own words are on one line at the file's Text size, by the faces' own widths (src/ui/own-words.ts `wordWidth`); null where they are not told. */ told(el: LayoutElement): number | null; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number }
 
 /** The foot rule lies under the body (the upright forms), not beside it (the sideways phone's row). */
 function footsUnderBody(p: ReturnType<typeof cardParts>): boolean {
@@ -145,6 +145,7 @@ function formOf(cards: LayoutElement[], file: BindContext['file'], all: LayoutEl
     pad: Number.isFinite(pad) ? Math.max(0, pad) : 0, ruleGap: Number.isFinite(ruleGap) ? Math.max(0, ruleGap) : 0, picStep, tagWidths, tags, mountFoot, footGap: Number.isFinite(footGap) ? Math.max(0, footGap) : 0,
     drawn: (el, size) => sizeAt(el, file, size),
     need: (el) => needOf(el, file),
+    told: (el) => wordWidth(el, file),
   };
 }
 
@@ -236,7 +237,10 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
   const gap = form.picStep !== undefined && form.picStep > picW ? form.picStep - picW : sampleGap ?? size * GLYPH_SHARE;
   const lead = count === 0 ? 0 : count * picW + count * gap;
   const room = areaW - lead;
-  const width = wide(partner, form.drawn(foot, size));
+  // The words as wide as the face draws them where its widths have come, else the stand-in face's share: the group
+  // of the picture and the words stands in the middle by what the page draws (reader 6's table 27, C2: the line
+  // stood 3.5 to 14.5 px right on the computer, the stand-in the narrower).
+  const width = form.told({ ...foot, size, text: undefined, text_key: partner.key, vars: partner.vars }) ?? wide(partner, form.drawn(foot, size));
   const takes = linesIn(width, room, foot.lines ?? 1);
   const wordsH = (form.footLine ?? footBox[HEIGHT]) * share * takes;
   const rowH = Math.max(wordsH, picH);
@@ -765,6 +769,39 @@ function layPaint(elements: LayoutElement[]): void {
 /** The word of a filled pip's state in the hand's files (src/ui/bind.ts `setPips`). */
 const FILLED = 'filled';
 
+/** The devices whose caps a button of the prompt holds, as the build's files name them: `<button> cap keys`, `<button> cap pad` (pipeline/compose/moments/banish_confirm.py). */
+const CAP_DEVICES = ['keys', 'pad'] as const;
+const capName = (button: LayoutElement, by: (typeof CAP_DEVICES)[number]): string => `${button.name} cap ${by}`;
+/** The button Back acts as, by its words' key (game-plan/SCREENS-run.md l.1051: "Back (`Escape`, controller `B`, Android Back ...) activates `Cancel`"). */
+const BACK_BUTTON = 'run.card.cancel';
+/**
+ * THE CAPS OF THE PROMPT'S TWO BUTTONS (the lead's order of Dec 7, 2026, 9:45 PM MT: "the Banish panels caps
+ * binder over the landed pieces, as ruled before (Esc on CANCEL and Enter on BANISH with keys; with a
+ * controller the buttons the game binds for Back and for confirm)"; his ruling of Dec 6, 10:23 PM MT: "CANCEL
+ * the cap of Back always, BANISH the cap of the confirm key only in focus"; "by the finger no cap is drawn").
+ * The pieces are the second screens helper's, laid in the build's files of the prompt (his rev 85adbeb7): each
+ * button holds a cap of the keyboard and a cap of the controller, of which this shows one or none and works out
+ * nothing else: by the fact the app says (`RunFacts.promptCaps`), the cap of the device that leads on Back's
+ * button, and on any other button only while the ring stands on it. A button on which no cap stands gives up
+ * the room its file kept for one (`pad`), and its word stands in the middle of the whole plate, as the
+ * composer lays a button whose sample shows none; beside a cap shown, the word's room ends at the cap by the
+ * composing's own rule (src/ui/strip-words.ts `capRooms`), with the file's room or without. A file that holds
+ * no caps (the two phones) is left as it is.
+ * PICK (game-plan/GAME-PLAN-settings.md l.309: "controller `A` Confirm and `B` Back stay fixed in menus"; l.303,
+ * the keys that can be remapped, name neither Back nor the confirm): the letters on the caps are the file's
+ * own (Esc, Enter, B, A), and none is set here. The app tells no make of controller apart (the Remap view
+ * shows one set of caps): a controller's caps are the file's A and B whatever is attached.
+ */
+function bindCaps(panel: LayoutElement[], caps: RunUiFacts['promptCaps']): void {
+  for (const button of each(panel)) {
+    const held = (button.children ?? []).filter((kid) => CAP_DEVICES.some((by) => kid.name === capName(button, by)));
+    if (held.length === 0) continue;
+    const led = caps === null || caps === undefined || (button.text_key !== BACK_BUTTON && button.text_key !== caps.on) ? null : capName(button, caps.by);
+    for (const cap of held) { if (cap.name === led) delete cap.hidden; else cap.hidden = true; }
+    if (!held.some((cap) => cap.name === led)) delete button.pad;
+  }
+}
+
 /** The layer a file of the Banish prompt lays between its hand and its panel, by its word in a layout file (src/data/ui/styles.json `dim_layer_panel`). */
 const PANEL_DIM = 'panel';
 /**
@@ -789,6 +826,7 @@ function bindBanish(elements: LayoutElement[], ctx: BindContext & { state: NonNu
   for (const key of ['run.card.banish_title', 'run.card.banish_carried', 'run.card.banish_new']) setVars(elements, key, { item: name, name, weapon: name });
   // The panel's own picture is the item's (src/ui/item-art.ts `showItem`; the rules ask for no fallback, exact-rules C4).
   if (c.item !== null) for (const el of each(elements.slice(hand.length))) showItem(el, c.item);
+  bindCaps(elements.slice(hand.length), (ctx.ui as RunUiFacts).promptCaps);
 }
 /**
  * The hand bound as `bind` binds it, and what the fitting of each card shown came to, in the cards' order. `tell`

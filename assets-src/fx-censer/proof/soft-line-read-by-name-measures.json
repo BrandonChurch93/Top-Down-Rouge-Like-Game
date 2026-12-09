@@ -1,0 +1,23 @@
+{
+ "label": "LAID OVER THE OLD CAP: a still of the dev page on the painter's own tree, the scene's cap for the setting not in it (the lead, Dec 8, 2026, 11:57 AM MT); it proves nothing of the smoke at its setting, only that the read by name moves the drawn smoke no further than the old cap's whole",
+ "tick": 300,
+ "seed": 20261202,
+ "stored_ride": null,
+ "still_px": [
+  1920,
+  1080
+ ],
+ "px_per_L": 106.667,
+ "censer_listed_at_px": [
+  965.8,
+  848.3
+ ],
+ "censer_radius_px": 149.3,
+ "px_differ": 12781,
+ "px_differ_outside_the_listed_circle": 0,
+ "deepest_step": 4,
+ "px_differ_seen": 0,
+ "seen_steps": 8,
+ "old": "out/work/sl_read_old/level-wide-t300-painted.png",
+ "new": "out/work/sl_read_new/level-wide-t300-painted.png"
+}

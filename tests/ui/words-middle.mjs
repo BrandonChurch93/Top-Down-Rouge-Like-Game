@@ -1,0 +1,326 @@
+// THE VERDICT OF A WORD ON ITS CONTAINER, from one look of the built page as tests/ui/words-middle-inpage.js measures it (the lead's rule of
+// Dec 7, 2026, 1:00 PM MT, for Brandon's first point of Dec 5: "every word judged on a container stands with the middle
+// of its capitals body within 2 px of the middle of the painted face of its container, up and down and across, in the
+// four windows at Text 100 percent; where a plate carries two lines, the lines taken together"; "the measure of a word is
+// the body of its CAPITALS ...; a tail or a comma under the line is not counted").
+//
+// A LOOK is what `__measure` gives: the composed items (the page's own, read through the door of capture mode), and for
+// every word its INK (the box of the pixels that differ between the look drawn with its words and without), the rows of
+// its capitals' top and of the line it stands on, and the FACE (how far the ground runs from the ink on the picture with
+// no word before the paint steps).
+//
+// THE CONTAINER of a word: the last thing drawn before it that holds the middle of its room and is a plate, a frame or a
+// piece of the kit, or a filled shape; no picture. THE READINGS, down: by the paint (the face), by the box (the container
+// as composed), and on a plate by the lit flat face of the kit's table (src/ui/part-edges.json); a word that shares its
+// container with a picture over or under it is read in the room the picture leaves, by the paint alone. A word is OFF only where every
+// reading says so in one direction; its figure is the least of them. Set aside, with their counts: words under a thing
+// drawn over them, bare words, words cut by a list's window, tilted things, ink that is no word, and words in a box of
+// several rows that is no plate (a panel).
+const OFF_PX = 2;
+const PICTURES = ['icon.', 'art.', 'item.', 'portrait.'];
+const LETTER = /[A-Za-z0-9]/;
+const HANGING = ['Q'];
+const HALF = 2;
+const SMALL_TIMES = 3;
+const ONE_ROW_SHARE = 0.5;
+const PICTURE_SHARE = 0.6;
+const GROUND_SHARE = 0.5;
+const SEEN_ALPHA = 0.2;
+/** The least a seat's rule is drawn thick, in px (src/ui/seat.ts `seatIn`'s `hair`, as the painter passes it). */
+const RULE_HAIR_PX = 1;
+
+const area = (r) => r.width * r.height;
+const holds = (r, x, y) => r.x <= x && x <= r.x + r.width && r.y <= y && y <= r.y + r.height;
+const meets = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+const within = (a, b, e = 1) => a.x >= b.x - e && a.y >= b.y - e && a.x + a.width <= b.x + b.width + e && a.y + a.height <= b.y + b.height + e;
+const least = (list) => list.reduce((a, b) => (Math.abs(b) < Math.abs(a) ? b : a));
+const agreed = (list) => (Math.max(...list) < 0 || Math.min(...list) > 0 ? least(list) : 0);
+
+/**
+ * The words of one look, judged. `register`: the kit's register's parts; `edges`: the parts of src/ui/part-edges.json.
+ * Gives `rows` (one a word or a row of words on a container; `down` the capitals' body from the face's middle, more than
+ * 0 too low; `judged` whether the rule judges it down), `aside` (the counts of what is set aside) and `unread` (the words with no ink that the screen
+ * shown between the look's two pictures holds too, `look.between`: not drawn anew, so not read). `grouped`: the parts the table of groups names for the look's screen
+ * (src/ui/tail-plates.json `groups`).
+ */
+export function judge(look, register, edges, faces = /** @type {Record<string, { caps: number }> | null} */ (null), grouped = /** @type {readonly string[]} */ ([])) {
+  // THE BODY OF THE CAPITALS: of a word on one line, no more rows over its line than a capital of its size and weight stands on (src/ui/face-ink.json `caps`, and the row
+  // over them that holds their ink too). A stem of a small letter, the flag of a figure and an accent stand over the capitals and are not counted, as a tail under the line is not.
+  // A word the composer tells on several lines is a block: its body runs from its first capitals to its last line, as read.
+  const capOf = (k, t) => {
+    const face = faces?.[String(t.weight)];
+    return face === undefined || face === null || (t.told?.length ?? 1) > 1 ? k.cap : Math.max(k.cap, k.base - (Math.round(face.caps * t.sizePx * (t.fit ?? 1)) + 1));
+  };
+  const { items, inks, w: W, h: H } = look;
+  /** The words of this look that the screen shown between its two pictures holds too (`look.between`: that screen's composed items), and those of them left unread. */
+  const kept = new Set(look.between === undefined || look.between === null ? [] : sharedWords(items, look.between));
+  const unread = [];
+  const NOT_READ = 'not read: the screen shown between holds the same word';
+  /** The kit's seat: the word `seat` of the one row of the register that carries it (the plates it stands on, the icons it is for, its lengths as shares of the plate's height). */
+  const seat = Object.values(register).find((row) => row?.seat !== undefined)?.seat;
+  const kindOf = (it) => {
+    if (it.piece === undefined || it.piece === null) return (it.fill?.alpha ?? 0) > 0 ? 'shape' : null;
+    return register[it.piece.part]?.kind ?? 'piece';
+  };
+  const partOf = (c) => (c.piece ? c.piece.part + (c.piece.state ? `.${c.piece.state}` : '') : c.art === true ? 'picture of the game' : 'filled shape');
+  const seen = (c) => c.kind !== 'text' && (c.alpha ?? 1) > 0 && ((c.piece !== undefined && c.piece !== null) || (c.fill?.alpha ?? 0) >= SEEN_ALPHA);
+  /** The pictures over or under ink that runs from `x0` to `x1` on the rows `y0` to `y1`, on the container `cr` (the thing `j` of the look), of what is drawn before `upto`; `bars`: a bar's parts too. */
+  // A PICTURE OF THE GAME ON A PLATE OF A GROUP (`grouped`: the parts src/ui/tail-plates.json `groups` names for the look's screen, the mount's plate of Evolution and Fusion,
+  // whose pictures and words are one group by the lead's order of Dec 6, 2026, 4:12 PM MT) is a picture of the plate as a piece of the kit is: over the words it ends their
+  // room (the ruling (C); the page tells such a picture as `art`). On every other container a picture of the game is none of the word's, as before.
+  const onGroup = (j) => items[j].piece !== undefined && items[j].piece !== null && grouped.includes(items[j].piece.part);
+  const picturesOver = (j, upto, x0, x1, y0, y1, cr, bars = false) => items.slice(j + 1, upto).filter((p) => p.kind !== 'text' && (p.alpha ?? 1) > 0 && (p.piece || (p.art === true && onGroup(j))) && (bars || !partOf(p).startsWith('bar.')) && area(p.rect) < PICTURE_SHARE * area(cr)
+    && p.rect.x < x1 && p.rect.x + p.rect.width > x0 && (p.rect.y >= y1 - OFF_PX || p.rect.y + p.rect.height <= y0 + OFF_PX)
+    && cr.y - OFF_PX <= p.rect.y + p.rect.height / HALF && p.rect.y + p.rect.height / HALF <= cr.y + cr.height + OFF_PX && cr.x <= p.rect.x + p.rect.width / HALF && p.rect.x + p.rect.width / HALF <= cr.x + cr.width);
+  const aside = {};
+  // What is set aside is counted by its reason; of the words under a shade, apart too (`dim`), so that a check may say what it did not judge there.
+  const dim = {};
+  let now = false;
+  const count = (why, n = 1, shaded = now ? n : 0) => { aside[why] = (aside[why] ?? 0) + n; if (shaded > 0) dim[why] = (dim[why] ?? 0) + shaded; };
+  const found = new Map();
+  /** By container: the rooms of its words that are set aside (a row of it is then not all of its rows). */
+  const lost = new Map();
+  /** By container: whether a word of it is hidden by a thing drawn over it (what is left is then not the whole of what it carries). */
+  const hidden = new Set();
+  const lose = (cont, t, under = false) => { if (cont !== null) { lost.set(cont[0], [...(lost.get(cont[0]) ?? []), t.rect]); if (under) hidden.add(cont[0]); } };
+  for (const k of inks) {
+    const n = k.n; const t = items[n]; const tr = t.rect;
+    now = false;
+    if (k.out) { count('out of the window'); continue; }
+    const mx = tr.x + tr.width / HALF; const my = tr.y + tr.height / HALF;
+    let cont = null;
+    for (let j = n - 1; j >= 0; j -= 1) {
+      const c = items[j];
+      if (c.kind === 'text' || (c.alpha ?? 1) <= 0) continue;
+      const kd = kindOf(c);
+      if (kd === null || !holds(c.rect, mx, my)) continue;
+      if (PICTURES.some((p) => partOf(c).startsWith(p))) continue;
+      if (kd !== 'plate') {
+        // A bar's fill is no second plate: a thing inside a bar's track drawn before it stands for the track.
+        let q = -1;
+        for (let i = j - 1; i >= 0 && q < 0; i -= 1) if (items[i].kind !== 'text' && kindOf(items[i]) === 'plate' && partOf(items[i]).startsWith('bar.') && holds(items[i].rect, mx, my) && within(c.rect, items[i].rect)) q = i;
+        if (q >= 0) { cont = [q, 'plate']; break; }
+      }
+      cont = [j, kd]; break;
+    }
+    const base = cont ? area(items[cont[0]].rect) : HALF * HALF * area(tr);
+    // WHAT IS DRAWN OVER THE WORD: a thing as large as its container or larger, drawn after it, that holds the middle of its room or meets its ink (a
+    // plate whose edge only reaches into the room hides nothing of the word). A SHADE is a filled shape that is no piece, part seen through, over the
+    // whole room: the word under shades alone is read through them (the measure in the page lowers its levels by what the shades leave of the light) and
+    // judged as any other; under anything else it is set aside.
+    // Where the word stands: its ink as read, and over it the rows up to where a capital of its size and weight begins over its line (what hides the head of a word
+    // leaves its ink read from under it: the ink as read does not meet what hides it). A word on several lines, or of a face with no table, by its ink alone.
+    const face = faces?.[String(t.weight)];
+    const head = k.ink && face !== undefined && face !== null && (t.told?.length ?? 1) <= 1 ? Math.min(k.ink[1], k.base - (Math.round(face.caps * t.sizePx * (t.fit ?? 1)) + 1)) : k.ink?.[1];
+    const ir = k.ink ? { x: k.ink[0], y: head, width: k.ink[2] - k.ink[0], height: k.ink[3] - head } : tr;
+    const covers = items.slice(n + 1).filter((c) => seen(c) && area(c.rect) >= base && (holds(c.rect, mx, my) || meets(c.rect, ir)));
+    const shade = (c) => !c.piece && (c.fill?.alpha ?? 0) * (c.alpha ?? 1) < 1 && within(tr, c.rect);
+    if (covers.some((c) => !shade(c))) { lose(cont, t, true); count('under a thing drawn over them'); continue; }
+    // What is drawn after a shade lies on the shade, not on the word's container: where it meets the word's ink the word is hidden in part, and set aside.
+    const shaded = covers.length > 0 ? items.indexOf(covers[0]) : -1;
+    now = shaded >= 0;
+    if (shaded >= 0 && items.slice(shaded + 1).some((c) => seen(c) && !shade(c) && meets(c.rect, ir))) { lose(cont, t, true); count('under a thing drawn over them'); continue; }
+    // A word with no ink that the screen between holds too was not drawn anew: it is not read, whatever stands over it.
+    if (k.none && kept.has(n)) { lose(cont, t); count(NOT_READ); unread.push({ text: t.text, rect: t.rect }); continue; }
+    if (shaded >= 0 && k.none) { lose(cont, t); count('under a shade, too dim to read'); continue; }
+    if (k.none) { lose(cont, t); count('no ink found'); continue; }
+    if (t.clip && !within(tr, t.clip)) { count('cut by the window of a list'); continue; }
+    if (cont === null || area(items[cont[0]].rect) >= GROUND_SHARE * W * H) { count('bare words'); continue; }
+    if (items[cont[0]].turn || t.turn) { count('on a tilted thing'); continue; }
+    if (k.edge) { lose(cont, t); count('ink at the edge of where it was looked for'); continue; }
+    if (inks.some((o) => o.n !== n && o.ink !== undefined && o.ink[0] < k.ink[2] && o.ink[2] > k.ink[0] && o.ink[1] < k.ink[3] && o.ink[3] > k.ink[1]
+      && (Math.max(o.ink[1], k.ink[1]) < tr.y || Math.min(o.ink[3], k.ink[3]) > tr.y + tr.height || Math.max(o.ink[0], k.ink[0]) < tr.x || Math.min(o.ink[2], k.ink[2]) > tr.x + tr.width))) { count('ink outside its room where another word\'s ink stands'); continue; }
+    const high = k.ink[3] - k.ink[1]; const wide = k.ink[2] - k.ink[0];
+    if (high > (HALF * SMALL_TIMES) * t.sizePx || high > tr.height + t.sizePx || wide > tr.width + t.sizePx || (high < t.sizePx / (HALF * HALF) && LETTER.test(t.text))) { lose(cont, t); count('ink that is not the word'); continue; }
+    // A capital that hangs under its line alone on its container (Q): its tail is the fullest of its rows and reads as its line.
+    if (HANGING.includes(t.text.trim())) { count('a lone capital with a tail'); continue; }
+    const key = `${cont[0]} ${cont[1]}`;
+    if (!found.has(key)) found.set(key, { j: cont[0], kd: cont[1], words: [] });
+    found.get(key).words.push([k, t, shaded]);
+  }
+  now = false;
+  const rows = [];
+  for (const { j, kd, words } of found.values()) {
+    const c = items[j]; const cr = c.rect; const part = partOf(c);
+    if ((c.clip && !within(cr, c.clip)) || words.some(([, t]) => t.clip && !within(cr, t.clip))) { count('on a plate cut by the window of a list', words.length, words.filter(([, , shaded]) => shaded >= 0).length); continue; }
+    const by = cr.y + cr.height / HALF;
+    const from = rows.length;
+    // The rows of the container: words whose inks share their rows.
+    const groups = [];
+    for (const [k, t, shaded] of [...words].sort((a, b) => a[0].ink[0] - b[0].ink[0])) {
+      let g = groups.find((o) => Math.min(k.ink[3], o.y1) - Math.max(k.ink[1], o.y0) > ONE_ROW_SHARE * Math.min(k.ink[3] - k.ink[1], o.y1 - o.y0));
+      if (g === undefined) { g = { words: [], y0: k.ink[1], y1: k.ink[3] }; groups.push(g); }
+      g.words.push([k, t, shaded]); g.y0 = Math.min(g.y0, k.ink[1]); g.y1 = Math.max(g.y1, k.ink[3]);
+    }
+    // WORDS SIDE BY SIDE OF WHICH ONE STANDS UNDER OR OVER A PICTURE (a row's name at its left, its value under its pips at its right): the picture leaves
+    // its room to the word it stands over alone, so the two are not one row: each is read for itself, the one in its room, the other on the face.
+    const lines = groups.length;
+    for (let g = groups.length - 1; g >= 0; g -= 1) {
+      const row = groups[g];
+      if (row.words.length < 2) continue;
+      const key = ([k, , shaded]) => picturesOver(j, shaded >= 0 ? shaded : items.length, k.ink[0], k.ink[2], k.ink[1], k.ink[3], cr, true).map((p) => items.indexOf(p)).join(' ');
+      const keys = row.words.map(key);
+      // Only where a word of the row has no picture over or under it: words that all stand over a thing (a name and its value over a slider's bar) are one row.
+      if (new Set(keys).size < 2 || !keys.includes('')) continue;
+      const split = [...new Set(keys)].map((one) => { const words = row.words.filter((w, q) => keys[q] === one); return { words, y0: Math.min(...words.map(([k]) => k.ink[1])), y1: Math.max(...words.map(([k]) => k.ink[3])), side: true }; });
+      groups.splice(g, 1, ...split);
+    }
+    const Y0 = Math.min(...groups.map((g) => g.y0)); const Y1 = Math.max(...groups.map((g) => g.y1));
+    // A row whose container holds another row that is set aside is not the whole of what the container carries.
+    const partial = lines === 1 && (lost.get(j) ?? []).some((r) => Math.min(r.y + r.height, Y1) - Math.max(r.y, Y0) < ONE_ROW_SHARE * Math.min(r.height, Y1 - Y0));
+    const small = kd !== 'plate' && lines === 1 && cr.height <= SMALL_TIMES * (Y1 - Y0);
+    const airDown = (ws, y0, y1) => {
+      const Ts = []; const Bs = [];
+      for (const [k] of ws) {
+        let T = k.ink[1] - k.face[1]; let B = k.face[3] - (k.ink[3] - 1);
+        const Tc = k.ink[1] - cr.y; const Bc = cr.y + cr.height - k.ink[3];
+        // A walk that stops inside the ink's own rows met a step of the ground itself (the fill of a bar): the container's edges stand for it.
+        if ((T < 0 || B < 0) && Tc >= 0 && Bc >= 0) { T = Tc; B = Bc; }
+        if (Tc >= 0 && Tc <= T) T = Tc;
+        if (Bc >= 0 && Bc <= B) B = Bc;
+        if (k.ink[1] - y0 <= OFF_PX) Ts.push(T);
+        if (y1 - k.ink[3] <= OFF_PX) Bs.push(B);
+      }
+      return [Math.min(...Ts), Math.min(...Bs)];
+    };
+    const entries = groups.map((g) => [g.words, g.y0, g.y1, false]);
+    if (kd === 'plate' && lines > 1) entries.push([groups.flatMap((g) => g.words), Y0, Y1, true]);
+    for (const [ws, y0, y1, block] of entries) {
+      const x0 = Math.min(...ws.map(([k]) => k.ink[0])); const x1 = Math.max(...ws.map(([k]) => k.ink[2]));
+      const dy = (y0 + y1) / HALF - by;
+      // A picture over or under the word on the same container (a lock under a number, a seal over a name): the two share it.
+      // Under a shade, only what is drawn before the shade: what is drawn after lies on the shade.
+      const upto = Math.min(...ws.map(([, , shaded]) => (shaded >= 0 ? shaded : items.length)));
+      const stack = block ? [] : picturesOver(j, upto, x0, x1, y0, y1, cr);
+      const overs = stack.map((p) => `${partOf(p)} ${[p.rect.x, p.rect.y, p.rect.width, p.rect.height].join(' ')}`);
+      const stacked = stack.length > 0;
+      // A plate of the kit beside the word on the container (a banner's lines over its button) makes it a panel of several rows, not a word and a picture.
+      const panel = stack.some((p) => kindOf(p) === 'plate');
+      let [T, B] = airDown(ws, y0, y1);
+      for (const { rect: p } of stack) {
+        if (p.y >= y1 - OFF_PX) B = Math.min(B, Math.max(0, p.y - y1));
+        else T = Math.min(T, Math.max(0, y0 - (p.y + p.height)));
+      }
+      const fy = (T - B) / HALF;
+      const e = c.piece ? edges[c.piece.part] : undefined;
+      const flat = e !== undefined && kd === 'plate' ? (e.flat ?? (e.face ? [e.face[1], e.face[3]] : null)) : null;
+      // The room a picture leaves is the word's container (the lead's ruling (C) of Dec 7, 2026, 1:05 PM MT): such a word is read by the paint alone.
+      const downs = stacked ? [fy] : [fy, dy];
+      if (flat !== null && flat !== undefined && !stacked) downs.push(dy - ((flat[0] - flat[1]) / HALF) * (cr.height / e.size[1]));
+      // The capitals' body (from the capitals' top to the line the letters stand on) in place of the ink box.
+      const cap = Math.min(...ws.filter(([k]) => k.ink[1] - y0 <= OFF_PX).map(([k, t]) => (block ? k.cap : capOf(k, t))));
+      const line = Math.max(...ws.filter(([k]) => y1 - k.ink[3] <= OFF_PX).map(([k]) => k.base));
+      const shift = (cap + line) / HALF - (y0 + y1) / HALF;
+      const down = agreed(downs.map((d) => d + shift));
+      // ACROSS. The pictures beside the words on the container (a seal, an icon, a key's cap): pieces of the kit that reach onto its rows, no part of a bar,
+      // and the word's own picture (laid with it by the composer). The readings: by the paint (the air left and right of the ink), by the paint no further
+      // than the plate's flat ends (its studs stand outside them, src/ui/part-edges.json), by the box; and, beside a picture, the word with the picture
+      // against the box, and the word in the room the pictures leave.
+      const bx = cr.x + cr.width / HALF; const cx = (x0 + x1) / HALF;
+      const pics = block ? [] : items.map((p, q) => [p, q]).filter(([p, q]) => q !== j && q < upto && p.kind !== 'text' && (q > j ? seen(p) : (p.piece !== undefined && p.piece !== null && (p.alpha ?? 1) > 0)) && !partOf(p).startsWith('bar.')
+        && Math.min(p.rect.x + p.rect.width, cr.x + cr.width) - Math.max(p.rect.x, cr.x) < PICTURE_SHARE * cr.width
+        && p.rect.x < cr.x + cr.width && p.rect.x + p.rect.width > cr.x && p.rect.y < y1 && p.rect.y + p.rect.height > y0
+        && p.rect.y + p.rect.height / HALF >= cr.y && p.rect.y + p.rect.height / HALF <= cr.y + cr.height && !holds(p.rect, cx, (y0 + y1) / HALF)).map(([p]) => p.rect);
+      // The word's OWN picture (the composer lays the two as one group, src/ui/beside.ts): by its ink where the page read it (`icon`), else by its room.
+      const own = [];
+      for (const [k, t] of ws) {
+        const ic = t.icon;
+        const reg = ic && (ic.alpha ?? 1) > 0 ? register[ic.piece?.part] : undefined;
+        if (reg?.size === undefined) continue;
+        const wd = (ic.h * reg.size[0]) / reg.size[1];
+        own.push(k.icon ? { x: k.icon[0], y: y0, width: k.icon[1] - k.icon[0], height: y1 - y0 }
+          : (ic.side ?? 'left') === 'left' ? { x: k.ink[0] - ic.gap - wd, y: y0, width: wd, height: y1 - y0 } : { x: k.ink[2] + ic.gap, y: y0, width: wd, height: y1 - y0 });
+      }
+      const ends = e !== undefined && kd === 'plate' ? (e.flat_ends ?? (e.face ? [e.face[0], e.face[2]] : null)) : null;
+      const sc = ends ? cr.height / e.size[1] : 0;
+      const [il, irr] = ends && (ends[0] + ends[1]) * sc < ONE_ROW_SHARE * cr.width ? [cr.x + ends[0] * sc, cr.x + cr.width - ends[1] * sc] : [cr.x, cr.x + cr.width];
+      // The room a set of pictures leaves about a place `at`: from the last of them left of it to the first right of it, no further than the flat ends.
+      const roomOf = (set, at) => [Math.max(il, ...set.filter((p) => p.x + p.width / HALF < at).map((p) => p.x + p.width)), Math.min(irr, ...set.filter((p) => p.x + p.width / HALF >= at).map((p) => p.x))];
+      const all = [...pics, ...own];
+      const [roomL, roomR] = roomOf(all, cx);
+      const kl = ws.reduce((m, w) => (w[0].ink[0] < m[0].ink[0] ? w : m))[0]; const kr = ws.reduce((m, w) => (w[0].ink[2] > m[0].ink[2] ? w : m))[0];
+      let L = kl.ink[0] - kl.face[0]; let R = kr.face[2] - (kr.ink[2] - 1);
+      if (x0 - cr.x >= 0 && x0 - cr.x < L) L = x0 - cr.x;
+      if (cr.x + cr.width - x1 >= 0 && cr.x + cr.width - x1 < R) R = cr.x + cr.width - x1;
+      const paint = [(L - R) / HALF, cx - (Math.max(x0 - L, il) + Math.min(x1 + R, irr)) / HALF];
+      // A word alone on its row: on the middle of the face, by the paint and by the box, where they agree. BESIDE A PICTURE there are places a word may
+      // rightly stand: on the middle of the face (`face`, by the box); in the middle of the room the pictures leave (`room`, ruling (C); by the paint, which
+      // ends at a picture, and by the pictures' boxes); WITH ITS OWN PICTURE as one on the middle of the face (`pair`) or of the room the other pictures leave
+      // (`pairRoom`); with every picture of its row as one on the middle of the face (`row`). It is off only where it stands in none; its figure is the least.
+      const span = (set) => (Math.min(x0, ...set.map((p) => p.x)) + Math.max(x1, ...set.map((p) => p.x + p.width))) / HALF;
+      let places = all.length === 0 ? { face: agreed([...paint, cx - bx]) } : { face: cx - bx, room: agreed([...paint, cx - (roomL + roomR) / HALF]) };
+      if (own.length > 0) {
+        places.pair = span(own) - bx;
+        if (pics.length > 0) { const [oL, oR] = roomOf(pics, span(own)); places.pairRoom = span(own) - (oL + oR) / HALF; }
+      }
+      if (pics.length > 0) places.row = span(all) - bx;
+      // A WORD THE KIT SEATS (src/ui/seat.ts: one of the seat's icons at its left, on one of the seat's plates; the painter draws a socket and a rule at the
+      // plate's left end) THAT THE RULE PUSHES (its own room, as composed, would lay its ink before the rule's gap) has ONE place: the middle of the room between
+      // the rule plus the gap and the end of the plate's face (the lead's order of Dec 8, 2026, 12:16 AM MT), which ends at a thing painted on the face in the
+      // word's rows where the page reads one (`stud`; his ruling of 1:54 AM MT, (b)). The rule's place is reckoned here from the register's own lengths, as the
+      // kit lays a seat (pipeline/art/ui_kit.mjs `seatGrows`); the face's end is the table's. A seated word clear of the gap, on a plate none of whose lines the
+      // rule pushes, is judged as any word beside its picture.
+      const st = !block && ws.length === 1 ? ws[0][1] : null;
+      if (st !== null && seat !== undefined && st.icon && (st.icon.alpha ?? 1) > 0 && (st.icon.side ?? 'left') === 'left' && seat.icons.includes(st.icon.piece?.part) && c.piece && seat.on.includes(c.piece.part)) {
+        const along = cr.height * Math.max(1, seat.across_least !== undefined ? (seat.across_least * cr.width) / (seat.across * cr.height) : 1);
+        const after = cr.x + seat.rule_in * along + Math.max(seat.rule_thick * along, RULE_HAIR_PX) / HALF + seat.gap * along;
+        // THE LINES OF A SEATED PLATE ARE MOVED TOGETHER (src/ui/seat.ts `lineFrom`, src/ui/paint.ts `stackOn`): a seated word its own room lays clear of the gap, on a
+        // plate with a line that has no picture, set in the middle, whose own room would lay ITS ink before the gap (the line under the word, the wider of the two),
+        // goes with that line; it stands in the seat's room as a pushed word does and has the same one place.
+        const pushes = (rect, wide) => rect.x + rect.width / HALF - wide / HALF < after;
+        const led = groups.some((g) => g.words.some(([k, t]) => t !== st && !t.icon && t.align === 'center' && pushes(t.rect, k.ink[2] - k.ink[0])));
+        if (pushes(st.rect, x1 - x0) || led) places = { seat: cx - (after + Math.min(irr, ws[0][0].stud ?? irr)) / HALF };
+      }
+      const acrosses = all.length === 0 ? [...paint, cx - bx] : [...paint, ...Object.values(places)];
+      const across = least(Object.values(places));
+      const place = Object.keys(places).find((name) => places[name] === across) ?? '';
+      // A word set aside on the same rows of the container (too dim to read, out of the window): the row is not the whole of what stands there.
+      const halved = !block && (lost.get(j) ?? []).some((r) => r.y < y1 && r.y + r.height > y0 && (r.x + r.width <= x0 || r.x >= x1));
+      const text = ws.map(([, t]) => t.text).join(block ? ' / ' : ' + ');
+      const low = !LETTER.test(text) || (block && ws.some(([, t]) => !LETTER.test(t.text)));
+      const cls = kd === 'plate' ? 'P' : small ? 'S' : '-';
+      // The rows together, where a word of the container is hidden by a thing drawn over it, are not the whole of what it carries.
+      const cut = block && hidden.has(j);
+      const judged = !low && !partial && !cut && !panel && cls !== '-' && (block || lines === 1);
+      // Under a shade, counted apart once: a row of a plate whose rows are read together is counted with them, not alone.
+      const under = ws.some(([, , shaded]) => shaded >= 0) && (block || kd !== 'plate' || lines === 1) ? 1 : 0;
+      if (!judged) count(low ? 'no letter or figure' : panel ? 'on a container that holds a plate beside the word' : partial || cut ? 'one row of a container whose other row is set aside' : 'in a box of several rows that is no plate', 1, under);
+      rows.push({ text, part, kind: kd, block, stacked, shade: ws.some(([, , shaded]) => shaded >= 0), size: ws[0][1].sizePx, caps: ws[0][1].caps === true, lift: ws[0][1].lift ?? 0, box: [cr.x, cr.y, cr.width, cr.height], over: overs, rooms: ws.map(([, t]) => ({ box: [t.rect.x, t.rect.y, t.rect.width, t.rect.height], valign: t.valign, lines: t.lines, told: t.told?.length ?? 0, caps: t.caps === true, lift: t.lift ?? 0, icon: t.icon?.side ?? null, size: t.sizePx })), ink: [x0, y0, x1, y1], cap, line, readings: downs.map((d) => Math.round((d + shift) * 10) / 10), down: Math.round(down * 10) / 10, judged, off: judged && Math.abs(down) > OFF_PX, pics: pics.length, own: own.length, places, align: ws.map(([, t]) => t.align).join(' '), readingsAcross: acrosses.map((d) => Math.round(d * 10) / 10), across: Math.round(across * 10) / 10, place,
+        judgedAcross: !low && !block && !cut && !panel && !halved && cls !== '-' && ws.length === 1 && ws[0][1].align === 'center', offAcross: false });
+    }
+    // THE LINES OF ONE PLATE STAND OVER ONE ANOTHER: a line with no picture of its own, under or over a line of the same container that stands beside
+    // pictures, is right where the two share their middle (a fault of that line is told on it, once) (the kit's seat moves a plate's lines together, src/ui/seat.ts `lineFrom`).
+    const mine = rows.slice(from).filter((r) => !r.block && r.judgedAcross);
+    for (const r of mine) {
+      if (Math.abs(r.across) <= OFF_PX || r.pics + r.own > 0) continue;
+      const mid = (r.ink[0] + r.ink[2]) / HALF;
+      const over = mine.filter((o) => o !== r && o.pics + o.own > 0 && o.place !== 'under').map((o) => mid - (o.ink[0] + o.ink[2]) / HALF);
+      if (over.length === 0) continue;
+      r.places.under = least(over); r.readingsAcross.push(Math.round(r.places.under * 10) / 10);
+      if (Math.abs(r.places.under) < Math.abs(r.across)) { r.across = Math.round(r.places.under * 10) / 10; r.place = 'under'; }
+    }
+    for (const r of rows.slice(from)) r.offAcross = r.judgedAcross && Math.abs(r.across) > OFF_PX;
+  }
+  return { rows, aside, dim, unread };
+}
+
+export const OFF = OFF_PX;
+
+// A WORD THE SCREEN SHOWN BETWEEN HOLDS TOO. The page's painter keeps a word made for one screen for the next that shows the same word (src/ui/paint.ts
+// `wordLabel`: by its text, size, weight, colour and so on, wherever it stands). The measure in the page draws a look with its words and again without; a
+// word kept from the screen shown between the two is not drawn anew, so it stands in both pictures and its ink is not read.
+/** What two words are one by, to this check: its text, its size in whole px and its weight. Wider than the painter's own label, so that no kept word is missed. */
+export const wordKey = (it) => JSON.stringify([it.text, Math.round(it.sizePx), it.weight]);
+const isWord = (it) => it.kind === 'text' && typeof it.text === 'string';
+/** The words of a look (their places in `items`) that the screen `other` holds too. */
+export function sharedWords(items, other) {
+  const held = new Set((other ?? []).filter(isWord).map(wordKey));
+  return items.flatMap((it, n) => (isWord(it) && held.has(wordKey(it)) ? [n] : []));
+}
+/** Of the screens that may be shown between, the one that holds the fewest words of the look, the first of equals: its place and the look's words it holds. */
+export function pickBetween(items, candidates) {
+  let best = null;
+  candidates.forEach((other, at) => { const shared = sharedWords(items, other); if (best === null || shared.length < best.shared.length) best = { at, shared }; });
+  return best;
+}
+

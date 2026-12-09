@@ -15,8 +15,8 @@
 // - `warlord.keep_L` (l.477 "hangs back at Slow, keeping 5 L away"; named since DV16): in its rests the
 //   Warlord backs off at Slow to that far from the rider (`move`).
 // - `warlord.banner_radius_L` (l.477 "Guards inside 3 L of the planted banner"): read by `writeGuards`, below.
-// - `warlord.guard_keep_L` (l.485 "guards keep their distance (2 L)"): read into the kit; a guard's walk is
-//   the enemies' own, with no word of the contract for it (the last line of this head).
+// - `warlord.guard_keep_L` (l.485 "guards keep their distance (2 L)"): read into the kit; in the Warlord's
+//   own tells each living guard is sent to the place that far from the knight (`keepPlace`, `writeGuards`).
 // WAITS FOR THE DATA:
 // - The guards of each land (l.477 "Keep: two Ogre-Knights, two Boar Raiders, two Gargoyle Hounds"; l.495
 //   "later lands use their own guards"): see GUARDS below.
@@ -33,16 +33,40 @@
 //   the damage less `warlord.banner_guard_share`; not in the Warlord's opening (l.483), not while a stagger
 //   took its glow (Stagger.noGlow).
 // - `Enemy.holdAttackUntil` (l.485): the tick the hold of the Warlord's own tells ends, a beat's walk
-//   (Beat.guardsTo), a stagger's pause (Stagger.hold) and a beat's grace (Beat.helpers.graceS): the latest.
+//   (Beat.guardsTo), a stagger's pause (Stagger.hold), a beat's grace (Beat.helpers.graceS) and the turn of
+//   the guards (below): the latest.
 // - The guards' walk to a place a beat names (Beat.guardsTo; LA3-blighted-mire.md l.141 "Already risen guards
 //   walk to the indicated bank, harmless while moving"): the place stands in the bag (`guardsTo`) and the
-//   guards begin no attack (`Enemy.holdAttackUntil`). A guard is the enemies' body: the contract has no word
-//   by which its boss names it a place to walk to or takes its touch away (asked of the mapper for
-//   CONTRACT 4).
-// - A paused guard (Stagger.hold; LA4-scorched-wastes.md l.158) begins no attack (`Enemy.holdAttackUntil`);
-//   that it stands still has no word of the contract (asked of the mapper for CONTRACT 4).
-// - "guards keep their distance (2 L)" in the Warlord's tells (l.485): `warlord.guard_keep_L` is read into
-//   the kit; a guard's walk is the enemies' own, with no word of the contract for it.
+//   guards begin no attack (`Enemy.holdAttackUntil`, held at each guard's next step). Since OWED O297 (the
+//   contract's words, src/sim/contract/types.ts and sent.ts) each living guard carries the place as
+//   `Enemy.goTo`, a pair of its own, on every tick the sending stands, and a touch that deals nothing on
+//   that tick, `Enemy.harmlessUntil`, a tick ahead; both are taken off (deleted, never nulled) on the tick
+//   the sending ends, at a Rise again and at the Warlord's death. The walk is the enemies' own, on the word;
+//   the touch is the rider's, which passes over a helper its boss holds harmless where a body's touch is
+//   tested against him (src/sim/rider/index.ts, the reader of `harmlessAt`).
+// - A paused guard (Stagger.hold; LA4-scorched-wastes.md l.158) begins no attack (`Enemy.holdAttackUntil`)
+//   and, since O297, carries the tick its pause ends as `Enemy.pausedUntil` from the stagger's tick: the
+//   bag's own tick (`paused`), so that it stands where it stood through the pause's seconds as the state
+//   shows them; taken off on the tick the bag forgets the pause, at a Rise again and at the death.
+// - "guards keep their distance (2 L)" in the Warlord's tells (l.485): on every tick of a tell of its own
+//   each living guard carries, as `Enemy.goTo`, the place `warlord.guard_keep_L` from the knight on its own
+//   side of him (`keepPlace`) and a harmless touch (`Enemy.harmlessUntil`, a tick ahead); both are taken off
+//   on the tick the tell ends, at a Rise again and at the death. A beat that sends the guards (Beat.guardsTo)
+//   stands before the keep. From the knight, and harmless: the lead's rulings of Dec 7, 2026, 3:08 AM and
+//   3:11 AM MT. The walk is the enemies' own, on the word. A card a guard had under way when the tell
+//   began runs out as it stands (the hold is asked where a card begins; his ruling of 3:11 AM MT: l.485 is
+//   read as BEGIN NO ATTACK).
+// - "Only one guard attack is allowed at a time" (l.485; `turnOf`; the lead's rulings of Dec 7, 2026,
+//   4:44 AM and 4:50 AM MT): while the card of any guard is under way (`Enemy.act`, E15: its tell, its
+//   strike, its recovery) every other guard begins none; when none is, one guard is free at each step and
+//   the turn passes down the bag's order, a guard a step. The turn is given by the hold
+//   (`Enemy.holdAttackUntil`: each guard but the one whose turn it is carries the tick after its next step)
+//   and refuses the BEGINNING of a card only. A guard that stands still (a Freeze or a stun,
+//   `Enemy.stunUntil`) is passed over, as a card under way and for the turn: its card runs on at the thaw
+//   (BALANCE-build.md l.94, LR80), beside a card begun in the freeze if there is one, and no third begins
+//   beside two. The plan names no order of the turns: the bag's is the role's own.
+//   The end of l.485, "and none may cut off the rider's way out", is not built: the plan names no measure
+//   of a way cut off.
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById } from '../contract/index';
@@ -51,9 +75,9 @@ import { beats, beatsOwn } from './beat';
 import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { bodyIdOf, rad } from './kit';
-import { angleTo, dist, footingOf, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
+import { angleTo, dist, footingOf, freeSpot, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
 import { addPart, fadePart, isTick, keepEntryMarks, laneBox, seamsOf, tellEntryMarks } from './role';
-import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
+import type { Footing, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The word of the standard's body, as a part of the Warlord (role.ts, partName). */
 export const STANDARD = 'standard';
@@ -88,6 +112,15 @@ const SPLASHES = 'B148';
  * name a land card's own helpers, where one does.
  */
 const GUARDS = ['Swarmer', 'Pack Flanker', 'Heavy Shieldbearer'];
+
+/**
+ * One tick ahead: the order of a step, no number of the game (src/sim/loop/sim.ts: in a tick enemies.move
+ * runs before boss.move, and rider.takeHits after it). A word this role writes on a guard in boss.move of a
+ * tick is read by the rider's hits on the same tick and by the guard's own walk and its cards on the tick
+ * after. So a touch that is to be harmless on this tick names the tick after it (`Enemy.harmlessUntil`: "a
+ * tick ahead"), and a hold that is to stand at the guard's next step names the tick after that step.
+ */
+const AHEAD = 1;
 
 export type WarlordAttack = 'call' | 'roar' | 'reave' | 'muster';
 
@@ -388,6 +421,11 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
   hasted: { id: number; until: Tick }[];
   /** The guards hold their attacks and keep their distance before this tick (l.485). */
   guardsHeldUntil: Tick;
+  /**
+   * The guard whose turn it last was to begin an attack (l.485 "Only one guard attack is allowed at a
+   * time"; `turnOf`): its id; null before the first turn.
+   */
+  guardTurn: number | null;
   /**
    * Call to Arms: the neutral trails the land's signature runs to the entry marks (WarlordSeams.marksOf),
    * from the lock to the tick they end. Null: none.
@@ -835,14 +873,21 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   }
 
   /**
-   * The row along the march from the ring's middle, its front that far along it: from its back (`from`), the
-   * card's depth behind its front, to its front (`to`), each cut at the two walls (l.522 "1.2 L deep from
-   * front to back"; l.524).
+   * The row along the march from the ring's middle, the march's front that far along it: from its back
+   * (`from`), the card's depth behind its front, to its front (`to`) (l.522 "1.2 L deep from front to back";
+   * l.524). The row stands whole at the start wall from the strike's first step, the card's depth inside
+   * that wall, while the march's front would have come there, and marches from then on (l.522 "form side by
+   * side in one straight row along the wall behind the Warlord"; the lead's ruling of Dec 8, 2026, 6:12 AM
+   * MT, (a): "the row whole at the start wall from the strike's first step, standing while its front would
+   * have come there, then marching; the march's length and every later step as now"). Before the ruling the
+   * row grew out of the start wall, as deep as its front had gone, while its guards stood before it on the
+   * line they had formed on: a guard a rider could stand on unhurt (tests/sim/boss/warlord-muster-row.test.ts).
    */
   function rowReach(fight: BossFight, kit: WarlordKit, front: number): { from: number; to: number } {
     const ring = fight.ring!;
-    const to = Math.min(Math.max(front, -ring.r), ring.r);
-    return { from: Math.min(Math.max(front - kit.muster.deepL, -ring.r), to), to };
+    // No nearer the start wall than the row's depth inside it, and no farther than the far wall.
+    const to = Math.min(Math.max(front, kit.muster.deepL - ring.r, -ring.r), ring.r);
+    return { from: Math.min(Math.max(to - kit.muster.deepL, -ring.r), to), to };
   }
 
   /**
@@ -881,40 +926,44 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   }
 
   /**
-   * The row on one side of the gap, its front that far along the march: a band the card's depth deep from
-   * the aisle's edge to the ring's wall, and nothing of it beyond the wall (l.522 "reaches from wall to wall
-   * of the ring wherever it stands", l.524 "where the round wall cuts the row short, those beyond the wall
-   * do not show"; BUILD-36, the lead's word of Dec 3, 2026, 5:25 PM MT: "cut at the wall").
+   * The row on one side of the gap, the march's front that far along it: a band the card's depth deep from
+   * the aisle's edge to the ring's wall (l.522 "reaches from wall to wall of the ring wherever it stands",
+   * l.524 "The row hurts (Hit) along its whole length, between the guards as well as on them; the gap does
+   * not", "where the round wall cuts the row short, those beyond the wall do not show").
    * PICK (l.524 "The row hurts ... along its whole length ...; the gap does not" names no shape of the row's
    * end at the gap): the band's end at the aisle is round and touches the aisle's edge, so that no part of
    * the row reaches into the gap.
    * PICK (l.522, l.524 name no shape of the row's end at a round wall; no reader takes a box yet, BUILD-36
-   * 1 (e)): a STAND-IN, a capsule across the march whose far round end touches the wall from inside. At the
-   * march's first ticks the band is as deep as the way its front has gone from the wall behind the Warlord.
-   * Where the wall leaves less room beside the aisle than the band is deep, it is the largest disc that
-   * touches the aisle's edge and the wall; where the aisle's edge lies at or beyond the wall on the row's
-   * middle line, the side has no floor on that tick: a point without size on that edge, which is no floor.
+   * 1 (e)): a STAND-IN, a capsule across the march whose far round tip lies on the wall on the row's middle
+   * line (the lead's ruling of Dec 8, 2026, 6:12 AM MT, (b): "the stand-in capsule's far tip on the wall on
+   * the row's middle line, at both ends", which changes his word of Dec 3, 2026, 5:25 PM MT under BUILD-36,
+   * "cut at the wall", by which the capsule was drawn in to touch the wall from inside: "as built it was
+   * wrong against l.522", a guard that showed near the wall stood clear of what hurt). So the row hurts on
+   * its middle line from the aisle's edge to the wall, where its guards stand, and the capsule's round end
+   * lies in part beyond the round wall, where no body can stand; inside the wall it lies inside the row's
+   * strip, so nothing hurts beyond the row where a body can stand (BUILD-36, one, as the ruling reads it).
+   * Where the wall leaves less floor on that line beside the aisle than the band is deep, it is the disc
+   * from the aisle's edge to the wall on that line; where the aisle's edge lies at or beyond the wall on
+   * the row's middle line, the side has no floor on that tick: a point without size on that edge, which is
+   * no floor. The row's true shape, its strip cut by the round wall, is owed (a shape the contract's keeper
+   * has not given) and not built here. To undo: `far` below is the farthest middle of a disc of the band's
+   * radius that lies inside the wall.
    */
   function rowOf(fight: BossFight, kit: WarlordKit, aim: number, gap: number, side: number, front: number): Shape {
     const ring = fight.ring!;
-    // Along the march from the ring's middle: the band from its back to its front, cut at the two walls.
+    // Along the march from the ring's middle: the band from its back to its front.
     const { from, to } = rowReach(fight, kit, front);
     let r = (to - from) / 2;
     const along = to - r;
-    // Across the march, counted outward on this side: the aisle's edge, and the farthest middle of a disc
-    // of that radius that lies inside the wall.
-    const edge = side * gap + kit.muster.gapL / 2;
-    let far = Math.sqrt(Math.max(0, (ring.r - r) * (ring.r - r) - along * along));
-    let near = edge + r;
-    if (near > far) {
-      // No room for the band's depth between the aisle's edge and the wall: the disc that touches both.
-      const room = edge + ring.r > 0 ? (ring.r * ring.r - along * along - edge * edge) / ((edge + ring.r) * 2) : 0;
-      r = Math.max(0, Math.min(r, room));
-      near = edge + r;
-      far = near;
-    }
-    // A side that holds the whole ring (an aisle beyond the far wall): from wall to wall.
-    near = Math.max(near, -far);
+    // Across the march, counted outward on this side: the wall on the row's middle line, and the aisle's
+    // edge, no nearer than the other wall on that line (a side that holds the whole ring, the aisle beyond
+    // the far wall: from wall to wall).
+    const end = Math.sqrt(Math.max(0, ring.r * ring.r - along * along));
+    const edge = Math.max(side * gap + kit.muster.gapL / 2, -end);
+    // Less floor on the line than the band is deep: the disc from the aisle's edge to the wall; none: a point.
+    r = Math.max(0, Math.min(r, (end - edge) / 2));
+    const near = edge + r;
+    const far = Math.max(end - r, near);
     const a = ringPoint(fight, aim, along, side * near);
     const b = ringPoint(fight, aim, along, side * far);
     return { kind: 'capsule', x0: a.x + 0, y0: a.y + 0, x1: b.x + 0, y1: b.y + 0, r };
@@ -937,14 +986,47 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * the march are long, to the nearest whole guard (the left side's count rounded, the right side the
    * rest), and each side's guards stand evenly over their own floor, half a space of theirs from the
    * aisle's edge and half a space from the wall: so all six show where the row is widest, and no guard
-   * stands in the aisle. To undo: one space for both sides (the line's length by six), counted outward
-   * from each edge of the aisle, where a side's last guard may stand in the wall at every place of the march.
+   * stands in the aisle. These are a guard's WIDE place and its side, which it keeps (none crosses the
+   * gap). To undo: one space for both sides (the line's length by six), counted outward from each edge of
+   * the aisle, where a side's last guard may stand in the wall at every place of the march.
+   * THE GUARDS IN THE TELL (the lead's rulings of Dec 7, 2026, on the sheet of the row, where two of the
+   * six showed at the start wall; 1:23 AM MT: "In the tell the six stand evenly on the chord the row has
+   * at the start wall, outside the gap, none in the gap and none through the wall; as the row marches they
+   * spread without a jump to the even spacing of l.524; at the far side those beyond the round wall do not
+   * show, as l.524 says. The hurt, the band, the gap and the mark do not move by it: the guards are a
+   * picture"; and 1:35 AM MT, way (B), on the measure that six on the chord with none in the gap and no
+   * jump leave a side of the march with no guard: "l.524 to the letter: evenly on the widest row, a guard
+   * with no floor on the chord not shown until the wall lets it"; the head of the seat's words of 1:34 AM
+   * MT: "the sides as on 0c9cf86c; in the tell each side's guards stand evenly on that side's floor of the
+   * chord at the start wall, none in the gap, none through the wall, a side with no floor on the chord
+   * shows none until the wall lets it; no jump from the tell's last tick through the march"). So a guard
+   * of a side with floor on the chord forms there (`start`) and moves to its wide place as the row
+   * marches; a guard of a side with no floor there stands at its wide place from the first tick and shows
+   * where the wall lets it, as before the ruling.
+   * PICK (the rulings' "the chord the row has at the start wall", "none in the gap and none through the
+   * wall" name no measure of a body): the chord of the row's middle line as it stands whole at the start
+   * wall (the pick of the line, below), read for the middle of the WIDEST of the land's guard looks, its
+   * whole body inside the round wall; on it a side's floor runs from the aisle's edge and that radius
+   * more (the whole body outside the gap; no nearer than the chord's other end) to the chord's end, and
+   * the side's guards stand evenly on it from end to end, the first body at the aisle's edge and the last
+   * at the wall, one alone in its middle. So whichever look stands at a place, no body lies in the gap or
+   * through the wall; on a short floor the guards lie over one another. To undo: `widest` is nothing (the
+   * ground points alone), or each look's own radius.
+   * PICK (the ruling's "as the row marches they spread without a jump" names no pace of the spread): by
+   * the share the row's line has grown longer between the walls since it formed, from the chord at the
+   * start wall (the ground's, l.522 "reaches from wall to wall of the ring wherever it stands") to the
+   * ring's whole width at its middle; from the middle to the far wall the wide places stand as they did
+   * before the ruling, and the round wall cuts the row short (l.524). A place moves on a straight line of
+   * that share, so a side's guards are evenly spaced on every tick, and no body leaves the round wall
+   * before the middle: the line's length grows fastest at the wall. To undo: `share` below is one from
+   * the strike's first tick (a jump at the tell's end).
    * PICK (l.524 "the land's guard looks" names no order): the kinds in turn along the row from the march's
    * left end to its right, in the order of GUARDS, so each stands twice among six. To undo: `p` below.
    * PICK (l.522 "along the wall behind the Warlord", "1.2 L deep from front to back"; l.524 names no line
    * of the guards within the row's depth): they stand on the row's middle line; through the tell, and in
    * the strike until the row's front has gone the card's depth from the start wall, on the middle line of
-   * the row as it stands whole at that wall. To undo: `along` below is the hazard's own middle (rowOf).
+   * the row as it stands whole at that wall; since the lead's ruling of Dec 8, 2026, 6:12 AM MT, (a), what
+   * hurts stands there with them (rowReach). To undo: the guards stand off the hazard's own middle (rowOf).
    * PICK (l.524 "those beyond the wall do not show" names no measure of beyond): a figure shows where its
    * whole body, by the radius of its look, lies inside the round wall. To undo: the radius is nothing.
    */
@@ -963,10 +1045,26 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     if (mine <= 0) return [];
     const edge = ring.r - floors[k]!;
     const space = floors[k]! / mine;
+    // The row's middle line along the march: where it forms at the start wall, and where it stands now.
+    const formed = m.deepL - ring.r - m.deepL / 2;
     const along = Math.max(front, m.deepL - ring.r) - m.deepL / 2;
+    // This side's floor on the chord at the start wall, for the middle of the widest body: from the
+    // aisle's edge and its radius more, no nearer than the chord's other end, to the chord's end.
+    let widest = 0;
+    for (const look of looks) widest = Math.max(widest, look.radius);
+    const reach = Math.sqrt(Math.max(0, (ring.r - widest) * (ring.r - widest) - formed * formed));
+    const nearest = Math.max(edge + widest, -reach);
+    const chord = Math.max(0, reach - nearest);
+    // How far the guards of the chord have spread: as the row's line has grown longer between the walls.
+    const span = (at: number): number => (at < 0 ? Math.sqrt(Math.max(0, ring.r * ring.r - at * at)) : ring.r);
+    const grown = ring.r - span(formed);
+    const share = grown > 0 ? Math.min(1, Math.max(0, (span(along) - span(formed)) / grown)) : 1;
     const figures: HazardFigure[] = [];
     for (let turn = 0; turn < mine; turn++) {
-      const out = edge + (turn + 1 / 2) * space;
+      const wide = edge + (turn + 1 / 2) * space;
+      const start = chord <= 0 ? wide : mine > 1 ? nearest + (turn * chord) / (mine - 1) : nearest + chord / 2;
+      // From the ring's middle on the wide place itself, to the last bit as before the ruling.
+      const out = share < 1 ? start + (wide - start) * share : wide;
       // The place's turn along the whole row, from the march's left end.
       const p = k === 0 ? left - 1 - turn : left + turn;
       const look = looks[p % looks.length]!;
@@ -1422,6 +1520,10 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
             topple(state, ctx, fight, fall.openS);
             // T51: it lies from this tick, the hit's own (Enemy.stand).
             sayStand(state, ctx, fight, own, body, part, lieOf(spec));
+            // And it is no target from this tick, the hit's own (the lead's row of Dec 7, 2026, 10:10 AM MT:
+            // the weapons fire after the role's step, so a standard at no health was named a target until
+            // the role's next step). What follows writes the same word every tick it lies (below, `up`).
+            part.targetable = false;
           }
         } else {
           part.hp = own.standardHp;
@@ -1562,20 +1664,108 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   }
 
   /**
+   * Where a guard keeps off in the Warlord's own tells (ENEMIES-bosses.md l.485 "During the Warlord's own
+   * tells, guards keep their distance (2 L) and do not attack"; `warlord.guard_keep_L`): the place that far
+   * from the knight on the guard's own side of him, as near it as the ground lets a body of its size stand
+   * (freeSpot: clear of a prop, inside the map's walls). It is written as the guard's `Enemy.goTo` (O297: "a
+   * place for each", the contract's own word), read anew on every tick of the tell, so a guard nearer than
+   * that walks off, one farther comes no nearer than it, and each stands on its side of a knight who rides.
+   * A guard that stands on the knight's own place has no side: it takes the side of the ring's middle.
+   * From the knight: the lead's ruling of Dec 7, 2026, 3:08 AM MT on l.485 ("the sentence before it is about
+   * the way out of the rider; the line keeps guards off him while he reads a tell of the Warlord"). Harmless
+   * by touch for as long as it is kept off so, as a guard a beat sends is (`writeGuards`): his ruling of
+   * 3:11 AM MT ("a guard sent off in a tell of the Warlord hurts nobody by touch, the knight who rides into
+   * it included").
+   * PICK (ENEMIES-bosses.md l.485 names no place for a guard whose side of the knight ends at the ring's wall
+   * nearer than the keep): the place on the wall where its body meets it, on the line from the ring's middle
+   * through the place asked; the guard stands there, nearer him than the keep, since the wall leaves it no
+   * more. To undo: the lines of `keepPlace` that ask `ring`.
+   */
+  function keepPlace(state: State, fight: BossFight, footing: Footing, e: Enemy, keepL: number): Vec {
+    const k = state.rider.pos;
+    const ring = fight.ring ?? null;
+    const side = unitOf(angleTo(k, e.pos, ring ? angleTo(k, ring, 0) : 0));
+    let at = { x: k.x + side.x * keepL, y: k.y + side.y * keepL };
+    if (ring) {
+      const out = dist(at, ring);
+      const most = ring.r - e.radius;
+      if (out > most && out > 0) at = { x: ring.x + ((at.x - ring.x) / out) * most, y: ring.y + ((at.y - ring.y) / out) * most };
+    }
+    return freeSpot(footing, ring, e.radius, at);
+  }
+
+  /**
+   * The turn of the guards (l.485 "Only one guard attack is allowed at a time"): the id of the one guard
+   * that may begin an attack at its next step, or null when none may. The lead's rulings of Dec 7, 2026,
+   * 4:44 AM and 4:50 AM MT.
+   * A card is UNDER WAY from the first step of its tell to the last of its recovery, as the enemies tell it
+   * (Enemy.act, E15: every state but 'move'). While the card of any guard is under way no guard has the
+   * turn; when none is, one guard has it at each step and the turn passes down the bag's order, a guard a
+   * step, round to the first again. The turn refuses the BEGINNING of a card only, as the hold of a tell
+   * does: a card under way runs out.
+   * A guard that stands still at its next step (a Freeze or a stun of the weapons: `tick < Enemy.stunUntil`
+   * there) is passed over, both as a card under way and for the turn: its card is not broken off, it stops
+   * with its body and runs on at the thaw from the same point (BALANCE-build.md l.94, LR80), so one cast of
+   * ice does not hold the whole guard. From the step it runs on it is under way again: a card another guard
+   * began in the freeze then stands beside it (the knight's own cast; taken by the lead), and no third
+   * begins beside the two.
+   * PICK (ENEMIES-bosses.md l.485 names no turn for a guard that may not begin a card): a guard a pause or a
+   * beat's grace already holds at that step is passed over for the turn too, and no turn is given while
+   * the hold of a tell or of a beat's walk holds them all, so the turn is not spent on a guard that may not
+   * begin. To undo: the two conditions of `turnOf` that read the bag's holds.
+   * The order is the order the guards were born in, which is the bag's (State.nextId gives the ids rising
+   * and a guard joins the bag as it is born): after the guard that last had the turn (`guardTurn`, its
+   * id) comes the living guard with the next greater id, and after the greatest the least. A guard that
+   * falls takes no turn from the one behind it.
+   */
+  function turnOf(state: State, own: WarlordOwn): number | null {
+    const next = state.clock.tick + AHEAD;
+    if (own.guardsHeldUntil > next) return null;
+    let first: number | null = null;
+    let after: number | null = null;
+    for (const g of own.guards) {
+      const e = enemyById(state, g.id);
+      if (!e || e.gone || next < e.stunUntil) continue;
+      if (e.act !== undefined && e.act.state !== 'move') return null;
+      if (own.paused.some((p) => p.id === g.id && p.until > next) || own.graced.some((p) => p.id === g.id && p.until > next)) continue;
+      if (first === null || g.id < first) first = g.id;
+      if (own.guardTurn !== null && g.id > own.guardTurn && (after === null || g.id < after)) after = g.id;
+    }
+    const mine = after ?? first;
+    if (mine !== null) own.guardTurn = mine;
+    return mine;
+  }
+
+  /**
    * What the Warlord writes on its living guards, last thing on a tick (CONTRACT 3, E7 (b) and (c)).
    * `holdAttackUntil` (l.485 "During the Warlord's own tells, guards ... do not attack"): the latest of the
-   * hold of its own tells and its beats' walks, a stagger's pause and a beat's grace; taken off the guard
-   * when none of them stands. `takenMult` (l.477 "Guards inside 3 L of the planted banner glow at the rim and
+   * hold of its own tells and its beats' walks, a stagger's pause and a beat's grace, and, on every guard
+   * but the one whose turn it is (`turnOf`; l.485 "Only one guard attack is allowed at a time"), the tick
+   * after the guard's next step; taken off the guard when none of them stands. `takenMult` (l.477 "Guards inside 3 L of the planted banner glow at the rim and
    * take less damage"; l.483 "The guards' glow fades while it leans"): what is left of a hit when the share
    * `warlord.banner_guard_share` is taken off it; taken off the guard when it does not glow. With `off`
    * (the Warlord died) both are taken off. The share is held as a share (heldShare): what is left of a hit
    * is never under nothing and never over the whole, whatever the data says.
+   * Since OWED O297, the contract's three words of a helper its boss sends or stands still (types.ts; read
+   * through sentTo, harmlessAt and pausedAt of sent.ts): `goTo`, the place a beat names (Beat.guardsTo;
+   * LA3-blighted-mire.md l.141), a pair of the guard's own, and `harmlessUntil`, the tick after this one,
+   * on every tick the sending stands; `pausedUntil`, the tick the bag says a stagger's pause ends
+   * (Stagger.hold; LA4-scorched-wastes.md l.158). In a tell of the Warlord's own with no beat's sending the
+   * place is the guard's keep from the knight (`keepPlace`; l.485), with the same harmless touch, on every
+   * tick of the tell. Each is deleted, never nulled, when what it says stands no
+   * more, and with `off`. Only the Warlord's own guards are written: a helper of another's is left as it is.
    */
   function writeGuards(state: State, ctx: Ctx, fight: BossFight, off: boolean): void {
     const kit = kitFor(state, ctx);
     const own = warlordOwn(fight);
     const tick = state.clock.tick;
     const glows = !off && own.planted && !own.toppled && own.phase !== 'opening' && kit.bannerL !== null;
+    const to = off ? null : own.guardsTo;
+    // The keep of its own tells (l.485): where the hold of a tell stands and no beat sends the guards.
+    const keepL = off || to !== null || own.phase !== 'tell' ? null : kit.guardKeepL;
+    const footing = keepL === null ? null : footingOf(state);
+    // The turn (l.485 "Only one guard attack is allowed at a time"): see the doc above.
+    const free = off ? null : turnOf(state, own);
     for (const g of own.guards) {
       const e = enemyById(state, g.id);
       if (!e || e.gone) continue;
@@ -1583,11 +1773,27 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       if (!off) {
         for (const p of own.paused) if (p.id === g.id && p.until > hold) hold = p.until;
         for (const p of own.graced) if (p.id === g.id && p.until > hold) hold = p.until;
+        // Not its turn: held at its next step, the enemies' of the tick after this one (AHEAD twice).
+        if (g.id !== free && tick + AHEAD + AHEAD > hold) hold = tick + AHEAD + AHEAD;
       }
       if (hold > tick) e.holdAttackUntil = hold;
       else if (e.holdAttackUntil !== undefined) delete e.holdAttackUntil;
       if (glows && !own.noGlow.includes(g.id) && dist(e.pos, own.banner) <= kit.bannerL!) e.takenMult = 1 - heldShare(kit.bannerGuardShare);
       else if (e.takenMult !== undefined) delete e.takenMult;
+      // O297: the place it is sent to and its harmless touch, for as long as the sending stands; in the
+      // Warlord's own tells the place it keeps off at (l.485), harmless on its way as a sent guard is.
+      const at = to ?? (keepL === null ? null : keepPlace(state, fight, footing!, e, keepL));
+      if (at) {
+        if (e.goTo === undefined || e.goTo.x !== at.x || e.goTo.y !== at.y) e.goTo = { x: at.x, y: at.y };
+        e.harmlessUntil = tick + AHEAD;
+      } else {
+        if (e.goTo !== undefined) delete e.goTo;
+        if (e.harmlessUntil !== undefined) delete e.harmlessUntil;
+      }
+      // O297: its pause, with the tick the bag says it ends.
+      const pause = off ? undefined : own.paused.find((p) => p.id === g.id && p.until > tick);
+      if (pause) e.pausedUntil = pause.until;
+      else if (e.pausedUntil !== undefined) delete e.pausedUntil;
     }
   }
 
@@ -1595,6 +1801,11 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * The guards of a beat (Beat.guardsTo): while the Warlord is in its beats and one of them named a place,
    * the place stands in the bag and the guards' hold runs tick for tick; the tick it leaves its beats both
    * end. A beat that follows at the same joint and names no place holds them where the last sent them.
+   * The hold names the tick after the guards' next step (AHEAD twice): that step is the enemies' of the tick
+   * after this one and asks `tick < holdAttackUntil` there. Before O297 it named the tick after this one and
+   * no further, which held nothing at that step: a sent guard began its cards on the way (MEASURED in the
+   * real loop, tests/sim/boss/warlord-sent-ride.test.ts, red before). On the tick the Warlord leaves its
+   * beats the hold is written no more, so the guards' step after that tick is free.
    */
   function sendGuards(state: State, own: WarlordOwn): void {
     if (own.phase !== 'beat') {
@@ -1603,7 +1814,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     }
     const to = own.inter?.guardsTo ?? null;
     if (to) own.guardsTo = { x: to.x, y: to.y };
-    if (own.guardsTo) own.guardsHeldUntil = Math.max(own.guardsHeldUntil, state.clock.tick + 1);
+    if (own.guardsTo) own.guardsHeldUntil = Math.max(own.guardsHeldUntil, state.clock.tick + AHEAD + AHEAD);
   }
 
   /** What the body does in its phase on this tick. */
@@ -1756,6 +1967,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         passed: [],
         hasted: [],
         guardsHeldUntil: 0,
+        guardTurn: null,
         trails: null,
         noGlow: [],
         paused: [],

@@ -2,7 +2,7 @@
 
 Kept by knight_painter (Q4, P5 of `work/SAMPLE-MAP.md` 3.2). Every claim below is MEASURED on the files of this folder unless it says otherwise.
 
-Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Generated pictures are in the game by Partner's ruling of Dec 4, 2026 (the hold on whether they may ship ended with it; the rest of Decision 132 stands). Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
 ## What is here
 
@@ -384,6 +384,14 @@ Fully transparent background. No ground, no floor, no cast shadow, no dust, no m
   2. on the tree WITH the change, the same with `--out out/work/rider/death-white/after` (the tool builds `dist/` where it is older than its sources)
   3. `python3 -B assets-src/rider/struck-outline-strip.py`
 - AS RUN on Dec 6, 2026: before on the tree of agent/knight-t54 30302ca5 (its `src/` is main d76bc4f5's), after on agent/knight-t55. The stills (some 5 MB each) are scratch and are not kept.
+
+## The knight's own flash at a hit in the colour of addendum 047, a look (the mapper's row O1889; the lead's order of Dec 6, 2026, 11:45 PM MT; a SHEET, nothing wired, nothing in the pack, no take)
+
+- WHAT IT IS: the flash as built (the typed `WHITE` of `src/world/rider/index.ts`, laid over all his layers at a hit) beside the same flash in `HitFlash_rgb` of `kit/addenda/047-a-hits-pulse-is-warm-white.md`, with Flashing on and reduced, at the halt and at the gallop, on the palest and the darkest floor of land 1, in the wide screen and the upright phone at their closer start. The addendum's rule 4 leaves the knight as built until this sheet is ruled on.
+- THE ORDER, from the repo's root: `python3 assets-src/rider/flash-colour-look.py`. Python alone: no build, no stills of the game, no packer. It reads `flash-colour-marks.json` (the addendum's value, typed there until the data holds the setting; the windows, the keys, the cut) and `flash-colour-sheet.json` (the words), and writes four pages of stills, a page of words and `proof/flash-colour-look.json` under `proof/`.
+- HOW IT LAYS: the rig by `rigdraw.py`; under it the hurt's outline at the tick of the hit, over it every layer's own shape in one flat colour at the share of the setting, in the order of `index.ts`. STATED: laid by the script, not drawn by the game.
+- WHAT IT PROVES before it writes: every pair of the five stills of a row differs; the two colours differ on his shape and on no pixel off it; the still before the hit is the rig alone. It stops with NOT PROVEN otherwise, and when a page is 3 MB or more.
+- NOT SHOWN: facing left, the iPad, the sideways phone, the throw of the hit, a hit under Frost, the lethal hit's white.
 
 ## What a fresh eye would fault (by the kinds of `kit/FAULTS.md`; no picture gets a number)
 - THE GOLD AFTER A RISE AS RULED AND BUILT (RIDER 21; the sheet `proof/Dusk Knight - Gold after a rise, the look of BUILD-43 ... - 2708x2291.jpg`, looked at whole and in quarters at its own size):

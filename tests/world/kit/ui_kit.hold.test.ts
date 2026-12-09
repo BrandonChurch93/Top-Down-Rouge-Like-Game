@@ -15,7 +15,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { AWAITED, HALVES, HOLDS, LAID_BY_CODE, LAYOUTS, OFFERED, OVER_A_RUN, PLACED, RIDE_OVER, ROOT, SRC, asksOver, build, holdsOf, picturesOf } from '../../../pipeline/art/ui_kit.mjs';
+import { AWAITED, HALVES, HOLDS, LAID_AS, LAID_BY_CODE, LAYOUTS, NOT_DRAWN_YET, OFFERED, OVER_A_RUN, PLACED, RIDE_OVER, ROOT, SRC, TALL_TABLE, asksOver, build, cutOf, holdsOf, picturesOf } from '../../../pipeline/art/ui_kit.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -24,7 +24,7 @@ import { AWAITED, HALVES, HOLDS, LAID_BY_CODE, LAYOUTS, OFFERED, OVER_A_RUN, PLA
 const READS_MS = 60_000;
 
 type Part = { file: string; kind: string; size: [number, number]; hold?: string; copy_of?: string; well_mask?: string; states?: Record<string, string>; built_into?: string[]; awaited_by?: string[]; asked_by?: string[]; caps?: unknown; slice?: unknown; slice_pt?: number; floor?: string; fixed?: boolean; narrowed?: unknown };
-type El = { part?: string; state?: string; icon?: string; floor?: string | false; children?: El[] };
+type El = { part?: string; state?: string; icon?: string; floor?: string | false; box?: number[]; hidden?: boolean; children?: El[] };
 type KitRow = { original?: string; take?: string; kind?: string };
 
 const made = build(ROOT);
@@ -47,9 +47,30 @@ const THE_LEADS = ['hud', 'teach_captions', 'found_banner', 'boss_bar', 'level_u
 const THE_LEADS_OVER = ['defeat', 'victory'];
 const holdOfFile = new Map(pack.sheets.filter((s) => s.hold !== undefined).map((s) => [s.file, s.hold!]));
 
-/** Every file the layouts of a screen name, by this file's own walk (the moments wanted, or all). */
+/**
+ * KIT 107: the composer's table of tall kinds, by screen, read here by this file itself (src/ui/tail-plates.json `tall`, the
+ * third screens helper's; src/ui/strip-words.ts `tallKinds`): a part the table names a tall kind for on a screen is DRAWN there
+ * as the tall part with no state, where the element names the part itself and has a box. The kept part's picture is then
+ * drawn by no frame of that screen (the lead's ruling of Dec 7, 2026, 1:33 PM MT, way A: such a picture is let go).
+ */
+const TALL = (JSON.parse(readFileSync(join(ROOT, TALL_TABLE as string), 'utf8')) as { tall: Record<string, Record<string, string>> }).tall;
+/**
+ * KIT 116: the kit's list of a part a screen's binder lays under another row's name on one moment (pipeline/art/ui_kit.mjs
+ * `LAID_AS`; the lead's ruling of Dec 8, 2026, 1:59 AM MT: "the large picture goes back to the screens outside a ride and a
+ * ride holds the cut alone"), applied here by this file's own walk: on a file of that moment an element that names the part
+ * itself, with no state, is DRAWN as the other row where the register holds it. That the binder does so on every such
+ * element is held by tests/world/kit/ui_kit.lock.test.ts, which runs the game's own binder on every file of the moment.
+ */
+const LAID = LAID_AS as { part: string; screen: string; moment: string; as: string }[];
+const drawnOf = new Map<string, Set<string>>();
+
+/** Every file the layouts of a screen draw, by this file's own walk (the moments wanted, or all): as named, but a part laid as its tall kind by that kind's picture, and a part its binder lays under another row's name (LAID) by that row's. */
 function filesAsked(screen: string, moments?: string[]): Set<string> {
+  const key = `${screen}\n${(moments ?? []).join('\n')}`;
+  if (drawnOf.has(key)) return drawnOf.get(key)!;
   const out = new Set<string>();
+  drawnOf.set(key, out);
+  const kinds = TALL[screen];
   const dir = join(ROOT, LAYOUTS, screen);
   for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
     const layout = JSON.parse(readFileSync(join(dir, f), 'utf8')) as { shape?: string; elements?: El[] };
@@ -58,7 +79,10 @@ function filesAsked(screen: string, moments?: string[]): Set<string> {
       for (const [name, state] of [[e.part, e.state], [e.icon, undefined]] as const) {
         if (typeof name !== 'string' || !parts[name]) continue;
         const to = typeof state === 'string' ? parts[name]!.states?.[state] : undefined;
-        const row = to && parts[to] ? parts[to]! : parts[name]!;
+        const kept = to && parts[to] ? parts[to]! : parts[name]!;
+        const tall = name === e.part && e.hidden !== true && Array.isArray(e.box) && e.box[2]! > 0 && e.box[3]! > 0 ? kinds?.[typeof state === 'string' ? `${name} ${state}` : name] : undefined;
+        const swap = name === e.part && state === undefined ? LAID.find((l) => l.part === name && l.screen === screen && f.startsWith(`${l.moment}_${layout.shape}`)) : undefined;
+        const row = swap !== undefined && parts[swap.as] ? parts[swap.as]! : tall !== undefined && parts[tall] ? parts[tall]! : kept;
         out.add(row.file);
         if (row.well_mask) out.add(row.well_mask);
         // A frame draws its floor behind it: another row's picture, named by the element or by the frame's row
@@ -182,7 +206,9 @@ describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
       expect(holdOfFile.get(file), file).toBe(word);
       if (word !== MENUS) continue;
       menus += 1;
-      for (const s of held.askedBy.get(file) ?? []) expect(run.has(s), `${file} is of the menus and ${s} names it`).toBe(false);
+      // (KIT 107: a screen of a run may NAME it where the composer draws every such plate there as its tall kind: then no frame of that screen draws it.
+      // KIT 116: and where the screen's binder lays every such element of one moment under another row's name, LAID.)
+      for (const s of held.askedBy.get(file) ?? []) expect(run.has(s) && filesAsked(s).has(file), `${file} is of the menus and ${s} draws it`).toBe(false);
     }
     expect(menus).toBeGreaterThan(0);
     for (const [name, row] of Object.entries(parts)) if ((row.built_into ?? []).length > 0) expect(row.hold, name).toBe(RUN);
@@ -205,7 +231,8 @@ describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
         if (row.copy_of !== undefined && held.askedBy.has(row.file)) {
           expect(row.hold, `${name}: holds as ${row.copy_of}, whose file it lays`).toBe(parts[row.copy_of]!.hold);
           expect(RISING.indexOf(row.hold!), `${name}: no weaker than its waiters ask (${byWaiters})`).toBeGreaterThanOrEqual(RISING.indexOf(byWaiters));
-        } else expect(row.hold, name).toBe(byWaiters);
+        // KIT 107: but a row whose painter no code of the game holds yet (NOT_DRAWN_YET, the lead's ruling of Dec 7, 2026, 1:33 PM MT) is let go until it is drawn.
+        } else expect(row.hold, name).toBe(Object.hasOwn(NOT_DRAWN_YET as Record<string, unknown>, name) ? MENUS : byWaiters);
       } else if (!held.askedBy.has(row.file) && (row.built_into ?? []).length === 0) expect(row.hold, name).toBe(MENUS);
     }
     // Every awaited name of the script has a row that says so, or a carried layout names it by now.
@@ -306,7 +333,8 @@ describe('one file for two rows of one original', { timeout: READS_MS }, () => {
       expect(one.copy_of, first).toBeUndefined();
       expect(files.has(one.file), one.file).toBe(true);
       // (A picture baked narrower, KIT 27, is not its original byte for byte: tests/world/kit/ui_kit.side.test.ts holds it.)
-      if (one.narrowed === undefined) expect(sha(files.get(one.file)!)).toBe(sha(readFileSync(join(ROOT, SRC, kit[first]!.original!))));
+      // (And one let go at a land's load ships as the lossless WebP of it, KIT 108: the PNG as cut is the original's copy, pipeline/art/ui_kit.mjs `cutOf`.)
+      if (one.narrowed === undefined) expect(sha(cutOf(made, one.file)!)).toBe(sha(readFileSync(join(ROOT, SRC, kit[first]!.original!))));
       for (const name of rest) {
         const row = parts[name]!;
         expect(row.file, name).toBe(one.file);

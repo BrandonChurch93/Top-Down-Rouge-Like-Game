@@ -1,0 +1,89 @@
+KIT 117, THE RED, written before the cure.
+MEASURED Dec 8, 2026, 4:02 AM MT, on a child of agent/world-kit-boss-plate ba98ab4d538d838d42e360778621fc01a4ebf1a6 (KIT 116b), which holds main 17fae1689f179d3a9914e6574024154ef6e00274: that tree with tests/world/kit/ui_kit.status.test.ts as it will stand, no line of the kit changed, no piece in the tree.
+The run: npx vitest run tests/world/kit/ui_kit.status.test.ts (5 failed of 5).
+
+WHAT STANDS BEFORE THE CURE: public/assets/ui/kit/register.json of this tree holds 0 rows named icon.status.*; assets-src/ui-kit/status/ is not there; the third screens helper's row lays a plain square of the chip for a part the register does not hold (his mail of 3:46 AM MT, STATED).
+
+THE OUTPUT, whole (the colour codes taken out):
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.status.test.ts (5 tests | 5 failed) 30ms
+   ❯ the five status marks as parts of the kit: Bleed, Burn, Chill, Rot, Shock (5)
+     × builds with no fault; each is a row of its own, a piece, not approved, traced to the reference it was cut from, laid by the boss's bar by code and by no layout, held through a ride 12ms
+     × ships each as the marks painter's file byte for byte: the same pixels as the mark over a foe, a PNG, not reduced, with no well and no bleed 1ms
+     × cuts each to its drawn px: a drawn px on each of its four edges, and the row's size and frame are the file's px 1ms
+     × is drawn in no window larger than it is cut: the tallest of the five is no lower than the chip of the plan in the window of the most px to a point 12ms
+     × is in the pack as committed, each as it is built and byte for byte the marks painter's file 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.status.test.ts > the five status marks as parts of the kit: Bleed, Burn, Chill, Rot, Shock > builds with no fault; each is a row of its own, a piece, not approved, traced to the reference it was cut from, laid by the boss's bar by code and by no layout, held through a ride
+AssertionError: the register's row icon.status.bleed: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.status.test.ts:105:49
+    103|       const name = nameOf(look);
+    104|       const row = parts[name]!;
+    105|       expect(row, `the register's row ${name}`).toBeDefined();
+       |                                                 ^
+    106|       expect(row.kind, name).toBe('piece');
+    107|       expect(row.status, name).toBe(STATUS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.status.test.ts > the five status marks as parts of the kit: Bleed, Burn, Chill, Rot, Shock > ships each as the marks painter's file byte for byte: the same pixels as the mark over a foe, a PNG, not reduced, with no well and no bleed
+AssertionError: the register's row icon.status.bleed: expected undefined to be defined
+ ❯ fileOf tests/world/kit/ui_kit.status.test.ts:92:53
+     90| const fileOf = (look: string): Uint8Array => {
+     91|   const row = parts[nameOf(look)];
+     92|   expect(row, `the register's row ${nameOf(look)}`).toBeDefined();
+       |                                                     ^
+     93|   const bytes = made.files.get(row!.file);
+     94|   expect(bytes, `the kit's file ${row!.file}`).toBeDefined();
+ ❯ tests/world/kit/ui_kit.status.test.ts:131:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.status.test.ts > the five status marks as parts of the kit: Bleed, Burn, Chill, Rot, Shock > cuts each to its drawn px: a drawn px on each of its four edges, and the row's size and frame are the file's px
+AssertionError: the register's row icon.status.bleed: expected undefined to be defined
+ ❯ fileOf tests/world/kit/ui_kit.status.test.ts:92:53
+     90| const fileOf = (look: string): Uint8Array => {
+     91|   const row = parts[nameOf(look)];
+     92|   expect(row, `the register's row ${nameOf(look)}`).toBeDefined();
+       |                                                     ^
+     93|   const bytes = made.files.get(row!.file);
+     94|   expect(bytes, `the kit's file ${row!.file}`).toBeDefined();
+ ❯ tests/world/kit/ui_kit.status.test.ts:147:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.status.test.ts > the five status marks as parts of the kit: Bleed, Burn, Chill, Rot, Shock > is drawn in no window larger than it is cut: the tallest of the five is no lower than the chip of the plan in the window of the most px to a point
+TypeError: Cannot read properties of undefined (reading 'size')
+ ❯ tests/world/kit/ui_kit.status.test.ts:169:74
+    167|     // The third helper's row lays all five at ONE scale, the tallest …
+    168|     // tallest is no lower than the chip's px, that scale is at most 1…
+    169|     const tallest = Math.max(...LOOKS.map((look) => parts[nameOf(look)…
+       |                                                                          ^
+    170|     for (const window of windows) {
+    171|       const px = (chip!.value as number) * shapes[window]!.px_per_pt;
+ ❯ tests/world/kit/ui_kit.status.test.ts:169:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.status.test.ts > the five status marks as parts of the kit: Bleed, Burn, Chill, Rot, Shock > is in the pack as committed, each as it is built and byte for byte the marks painter's file
+AssertionError: public/assets/ui/kit/register.json: icon.status.bleed: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.status.test.ts:180:53
+    178|     for (const look of LOOKS) {
+    179|       const name = nameOf(look);
+    180|       expect(shipped[name], `${REGISTER}: ${name}`).toBeDefined();
+       |                                                     ^
+    181|       expect(shipped[name]!.file, name).toBe(parts[name]!.file);
+    182|       expect(shipped[name]!.size, name).toEqual(parts[name]!.size);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  11:01:37
+   Duration  4.20s (import 94%, transform 5%, tests 1%)
+
