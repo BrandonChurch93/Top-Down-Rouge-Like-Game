@@ -1,5 +1,12 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 11:10 AM MT, Dec 9: OWED rev 214 in the making (a note, no hand-in)
+
+- SCOPE: three mails: the lead's k183 of 10:31 AM MT (his things 347 to 359), the second screens' helper's of 10:49 AM MT, the weapons' builder's of 10:59 AM MT.
+- MEASURED on my working store, not on a pushed page yet: 1194 open of 2329 ids; the lead 452, nothing 370, another owner 186, Brandon 80, not owed 75, UNKNOWN 29, the data 2; 5 new (O2325 to O2329), 8 moved (O2108, O2278, O2288, O2294, O2295, O2304, O2311, O2322), 0 closed.
+- NOT DONE: the page of rev 214 is not written, not committed, not pushed and not handed in. Heads of origin read by `git ls-remote` at 11:00 AM MT, no fetch.
+- Free disk, MEASURED by `df` at 11:03 AM MT: 1,230 MB. No new tree.
+
 ## 10:52 AM MT, Dec 9: OWED rev 213 handed in
 
 - REV 213: `3e35a0c0508f4ca9eecb499a1a00aa6a8f07eb5f` on `agent/phase2-map`, one commit over rev 212 (`15b9b39b`), `work/OWED.md` alone; pushed 10:50 AM MT, handed in to the lead by mail at 10:51 AM MT. `src/data/MANIFEST.json` not moved; no ride stored, none moved.
