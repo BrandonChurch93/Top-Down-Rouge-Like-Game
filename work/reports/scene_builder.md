@@ -4,6 +4,35 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE SHOTS ARE A FALLBACK (the effects' painter's yes and the keeper's lend, Dec 9, 3:10 PM MT) (written Dec 9, 3:28 PM MT by my clock)
+
+The head of the code is a737e41b91a2606cb2388734432fa27ec0e10b7d: the red test a807f592892 and the cure, over
+db2154690d44e39b4cdbf3d763d0bd31847579b6 (TAKEN, the lead's sc48 of 3:10 PM), main
+988badfcc1f3260a6bc346f61221a67cef699955 under all. src/data/MANIFEST.json does not move. No ride is stored.
+No stored ride and no stored picture moves.
+
+- level.shot: fallback; src/world/effects/index.ts l.615 names a painter for every shot of every look, with
+  the shared pack. Proof: tests/scenes/level/fallbacks.test.ts, the fourth test.
+- The files: src/scenes/level/standins.ts (FALLBACKS, 11 ids), src/scenes/level/STAND-INS.md, parts/PARTS.json
+  (by `npm run parts -- --state scene_stand_in:level.shot=fallback`; by state built 248, stand-in 2051,
+  fallback 11; `npm run parts -- --check`: PASS).
+- level.enemy.health: leaves by the same measure and stays a stand-in; the test names it (NOT_YET_SAID). Its
+  owner, the marks' painter, was asked at 3:07 PM and has not answered. The keeper lent its row for his yes.
+
+MEASURED.
+- RED (a807f592892): tests/scenes/level/fallbacks.test.ts, 1 of 4 fails. tsc on it: exit 0.
+- CURE (a737e41b91a): the 4 pass. tests/scenes/level, tests/world/marks, tests/world/sheets,
+  tests/world/effects, tests/app/guide-arrows-scene.test.ts, tests/tools, tests/sim/cards: 476 files, 6,493
+  passed, 0 failed, 5 expected fail, 4 skipped, exit 0. `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+NOT RUN: the whole npm test; a ride; a still (nothing of the drawing moves).
+
+NOTED FOR THE ROUND OF THE WORD `what` (after round B; the lead's sc47, sc48): the contract builder writes one
+clause on WorldItem.what (src/contracts/world.ts l.332 to l.337) in the one sha with WeaponShape.what and
+`ticks`, forecast 4:50 PM; the scene carries the word to the item (model.ts). The effects' painter's need of
+3:19 PM: the look `stormward_snares` with no word is a ground shape (as iron_snares: GROUND_SHAPE_LOOKS, the
+ground looks' layer and cap, `noCap` as the Iron Snares' item says it); with the word `bolt` it stays over
+the bodies.
+
 ## THE REGISTER OF THE LOOK SAMPLE: NINE LINES OF THE SCENE'S LIST ARE FALLBACKS (row O2353; the lead's sc44 of Dec 9, 1:51 PM MT, sc45 of 2:08 PM, sc46 of 2:26 PM); O2342; THE TWO CAMERA FIGURES (written Dec 9, 3:06 PM MT by my clock)
 
 The head of the code is 1339bb2eb1f66c987499974c13f71d33f1ac0be8: the merge efd12356046 (the marks' painter's
