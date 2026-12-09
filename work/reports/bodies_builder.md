@@ -8,6 +8,67 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 9, 2026, 3:29 PM MT, ONE HEAD FOR THE BATCH AFTER ROUND A (the lead's b5 of 1:51 PM MT; rows O1604, O1808, O1815; rule 24 of 1:08 PM MT)
+
+THE HEAD OF MY CODE: 1d3678d2a233de39dca96896e547f5b1fdc1c611 on agent/world-bodies-lord-pulse, a fast-forward of 439a8922, over main 988badfc. It holds 8ab446f2 (round A), a5437fe3 (the lord's top), 439a8922 (the flinch), e178e078 (O1808). Working minutes 8985. Start Dec 3, 12:53 AM MT. Takes 0 made, 0 kept.
+
+WHAT IT ADDS OVER 439a8922, a line a commit:
+- 573308e1: merge of e178e078, the Ogre-Knight's three wind-up keys as the lead ruled them Dec 6, 7:09 PM and 7:19 PM MT. 4 conflicts closed by hand: src/world/bodies/dev/dev.ts ours; assets-src/body-la1-ogre-knight/windup-proof.py theirs; assets-src/body-common/proof/outline-judge.json ours; this report both sides.
+- 0a1164f6: assets-src/body-common/proof/baked-ledger.json and outline-judge.json made anew on the merge. Ledger 1:47:24 to 2:14:56 PM exit 0: 15 parts; land 1 baked 187,278,544 B. Judge 2:14:56 to 2:42:08 PM exit 0: 28 bodies, 112 numbers of the whole floor, lowest 2.18 (body-la1-warhorn-herald-tougher.regular, sideways phone); 15 (body, window) under the gate against a solid, as before.
+- 423282d4: RED. tests/world/bodies/lord.test.ts 1 failed (`expected ['p2-flinch-1'] to deeply equal ['p2-flinch-2','p2-rest-1']`); tests/world/bodies/sample-cases.test.ts 1 failed, 3 cases open. MEASURED 2:43 PM MT.
+- 862d6912: src/world/bodies/lord.ts l.190 hands on the item's `flinchAt`; sample-cases.test.ts reads the forms a rule lists. MEASURED 2:46 PM MT: the two files 35 passed, 0 failed.
+- efb5362a, f70f31c5: the words of windup-proof.py's sheet read anew at 3:06 PM MT and cut short (the first sheet stood 6,323 B over its limit of 3,000,000).
+- 1d3678d2: the two sheets and assets-src/body-la1-ogre-knight/proof/windup-ruled.json made anew; the two sheets named main d76bc4f5 leave.
+
+MEASURED on 1d3678d2, 3:08:47 to 3:27:25 PM MT, niced, alone, in my scratch clone:
+- `npm run art` exit 0. It changes public/assets/la1/la1-24.webp and public/assets/la1/pack.json (Q1's to commit; asked of /root/sheets_builder 3:28 PM MT).
+- tsc --noEmit exit 0.
+- tests/world/bodies: 103 files, 1,812 passed, 0 failed, 53 skipped.
+- The six heavy files 104 passed. tests/tools/skips 14 passed.
+- The quick list (tests/world/sheets, tests/engine-math.test.ts, tests/no-clock.test.ts): 24 files, 328 passed, 2 FAILED: tests/world/sheets/groups.test.ts (pipeline/art/LEVELS.tsv) and tests/world/sheets/staged.test.ts (pipeline/art/STAGES.tsv). Both are Q1's tables of the pack. In my scratch after `node pipeline/art/dev/levels.mjs --write`: those 2 files 67 passed, 0 failed. Not committed by me.
+- 4 files of tests/scenes/level: 17 passed. `npm run build` exit 0.
+- Free disk 1,410 MB at the end, 1,258 MB at the lowest read.
+- NOT RUN: the whole `npm test`. The stored rides: not read, not moved. references/approved/MANIFEST.sha256: not touched.
+
+PICKS (rule 24 (1)), each with its reason:
+1. src/world/bodies/lord.ts l.196 to l.201, type `FlinchSaid`: the painter reads `flinchAt` off the item before main's contract names it (074740b1, src/contracts/world.ts). Reason: the head builds over main 988badfc and over the contract's head alike.
+2. src/world/bodies/lord.ts l.250 to l.264: where the item says no `flinchAt`, the flinch runs from `hitAt` (439a8922). Reason: the lead's ruling of 12:24 PM MT, "a hit inside a flinch in course does not begin it anew"; game-plan/ENEMIES-lords.md l.40.
+3. tests/world/bodies/sample-cases.test.ts l.19: the forms `child` and `part` are not read. Reason: no rule lists a body in the form child (src/sim/enemies/index.ts l.1808); the part is the giants' painter's.
+4. src/world/bodies/index.ts is not edited for the form `child`. Reason: its sha256 is pinned by 4 records, each a ride made anew; the scene builder's 3165548f narrows the list (his mail of 2:49 PM MT: build no line for child).
+5. O1808: key 2's upper rim leans back, where game-plan/ENEMIES-behaviours.md l.170 says the upper edge forward. Reason: the lead's ruling of Dec 6; 15 takes made of this body and no more. A working picture.
+6. O1815 (cd7e8d35): no lift of the tougher Crossbowman's darks by script; nothing merged. Reason: the guard of 1:08 PM MT; the part's folder is the knight's painter's.
+7. The register's state is not moved by me. Reason: level.enemy.flash is not mine whole.
+8. O1448 (the data's painter, 3:31 PM MT): src/world/bodies/plan.ts l.127 keeps its pattern over the plan's words for `regular_move_pose_rate_per_s`. Reason: plan.ts's sha256 is pinned by assets-src/body-common/proof/boss-flash.json, a stored ride made anew. It moves to views.regularMovePoseRate with the next change of plan.ts that makes that record anew.
+9. The data's list of 3 settings no test names (3:31 PM MT): one test added, tests/world/bodies/plan-names.test.ts, for `edge_dark_outside_max_L` (game-plan/BALANCE-feel.md l.214; read by no painter before). No test of letters for `hold_shift_min_px` (held by clip.test.ts l.153) nor `veteran_ring_dark_rgb` (held by hit-colour.test.ts l.42, painter.test.ts l.228). Commit 9d3f82ed, over 1d3678d2; MEASURED 3:39 PM MT: the file 4 passed, 0 failed.
+
+THE LOOK SAMPLE, level.enemy.flash, a line a part (the keeper /root/sample_mapper has each, 2:01 PM and 2:48 PM MT):
+- The Boar Raider, the hit flash and the faint body, forms regular, elite, event, helper: BUILT. tests/world/bodies/sample-cases.test.ts l.75.
+- The Gargoyle Hound, the same four forms: BUILT. The same test.
+- The frozen item (`status frozen`): BUILT. The same test.
+- The Ironclad Captain, the Giant Boar Raider, the Siege-Breaker Ogre (boss): BUILT through my door by the giants' painter. The same test.
+- STATED by my scratch probe on main 988badfc, held by no test: 22 cases of land 1 stay open after every door: 10 of the form child, 6 of the form part, 6 elites with no painter (Siege Sapper, Warhorn Herald, Battering Rammer, Rookery Gargoyle, Carrion Crow-Swarm, Camp Looter). None of the 6 is in level 1.
+- The scene builder, 2:49 PM MT, MEASURED by him on his 3165548f and e8983df5 (under 27fdbee6, round A): at LA1.1 to LA1.10 the level's list has 0 open cases of level.enemy.flash, level.enemy, level.enemy.form, level.elite.going. Not run by me.
+
+THE TWO SHEETS (working pictures; assets-src/body-la1-ogre-knight/proof/, `... as the lead ruled them ..., the body alone, upright phone, main 988badfc - 3608x2443.jpg` 2,942,670 B and `..., computer, main 988badfc - 3068x2036.jpg` 2,275,716 B). Looked at whole at half size and the ruled rows of the upright phone at full size, 3:05 PM MT.
+WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md:
+1. One thing reads as another: key 2 opens the guard and shows the chest; it reads as a body leaning back, not yet as a shove.
+2. Flicker or pop: the keys swap whole at tick 21 and 42 of the tell (ruled to stay).
+3. Flicker or pop: the strike's first still is a taller figure than key 3 before it.
+4. Does not match the approved picture: key 2's tunic is a brighter red and its head paler than key 1's.
+NOT LOOKED AT: the sideways phone, the iPad, the tell among a crowd, the tell in motion, the today rows at full size.
+
+THE KEEPER'S 11 ROWS OF 2:50 PM MT (OWED rev 219), my pick a row:
+- O174: nothing built in this head. The elites' head layer stands as built; the 6 elites not painted wait on a take, and a take waits on the lead's word.
+- O789: STATED cured by O535 (this record, the entry that holds "THE ROWS OF OWED 40": the page rides its window's cap row). Not measured anew.
+- O1483, O1498, O1573: no take and no mend before Brandon approves the look sample (the guard of 1:08 PM MT). None of the three bodies is in level 1.
+- O1610: the flier's height stays the body's own drawn length, read by name. Nothing built in this head.
+- O1808: BUILT in this head (573308e1).
+- O1815: pick 6 above.
+- O1914, O1915: as the plan has it; nothing built. Both stay on the look list for after the sample.
+- O1996: no mend before the look sample is approved; the plain Warhorn Herald on the upright phone is my next look after it.
+
+A SLIP OF MINE, 3:08 PM MT: a chained command checked out an old FETCH_HEAD (7f2f2a0d) in my own clone, detached, tree clean; put back on agent/world-bodies-ogre-windup-2 at efb5362a at once. No file lost, nothing pushed by it.
+
 ## Dec 9, 2026, 1:16 PM MT, THE LORD'S TOP (the mapper's row O1604, "the lord's `top`"; my pick of the next, mailed 12:51 PM MT; rule 24 of 1:08 PM MT: decided inside my piece)
 
 Code: a5437fe38a4c9b66e7bea3e76351657e2468d8e6 on agent/world-bodies-lord-pulse, two commits over 8ab446f2 (9f691c13, a5437fe3).
