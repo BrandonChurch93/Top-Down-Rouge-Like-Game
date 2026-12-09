@@ -1,5 +1,66 @@
 # effects_painter: report (newest on top)
 
+## Dec 9, 2026, 2:24 PM MT: THE PYRE NOVA AND THE PYRE OF KINGS LEAVE THE LIST OF LOOKS THAT WAIT, AS BUILT (row O2235; the lead's fx20 of 1:51 PM: "my hold is lifted; your pick stands"; fx21 of 2:08 PM: "The Pyre Nova next: right."); AND THE KEEPER'S FAN OF 2:15 PM ANSWERED
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (Partner, 1:08 PM, in the lead's fx20): this is a WORKING LOOK. Nothing here is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+THE TREE: the commit of this entry on `agent/world-effects-looks`, over the Saint's Ray's hand-in 65e3da029c37794d8b4a0878420795a0a91d6bb0 (taken as thing 434 by fx21); main is not merged anew (it stands at 988badfc). Under it: 5d3b9b730 (RED: the tests) and c0df73e5413f198d2abcdaa5214c36a02a4e26a5 (GREEN: the one line of code; the stills of the sheet are of the build of this commit, the page's record says so, not dirty). src/data/MANIFEST.json does NOT move. No stored ride moves (STATED: the change is of paint alone, one name off a list in src/world/effects/index.ts, and a painter reads the state and changes nothing in it; I measured no stored ride myself, the landing's trial is the measure).
+
+WHAT IT HOLDS.
+- `src/world/effects/index.ts`: `pyre_nova` is off `WAITS_ON_A_LOOK`; four looks wait still (iron_snares, plague_mire, comet_flail, cathedral_of_dawn). The painter itself (pyre.ts) is not touched: the look is AS BUILT, the one of the five sheets of Dec 4 to 6 and of this morning's sheet.
+- `tests/world/effects/pyre.test.ts`, a new describe "the Pyre Nova in the game's register", two clauses, both red before the line moved: the look HAS LEFT THE LIST (installEffects with the common pack's frames lays the ring's pictures for the shape of the look, base and evolved, and dims them in a mark); EVERY PICTURE IT LAYS STANDS IN THE COMMON PACK OF THIS TREE (`fx-trail/front`, `fx-fireball/embers`, read from the pack's own file).
+- `tests/world/effects/weapons.test.ts`: the list of four, and the Pyre's shape among what the register answers.
+- `assets-src/fx-pyre/pyre_same.py` (new): draws every still of this morning's sheet anew on a head's built page, from the sheet's own record (the ride by its sha256, the step, the cut), and says a cell SAME or CHANGED by the sha256 of its pixels. `pyre_sheet.py`: `--rev N --head <sha>` (the leaves' names say the rev, the record is pyre-in-game-rev<N>.measures.json; the rev before stands untouched). RECIPE.md says both.
+- The sheet, rev 2: eight leaves and `pyre-in-game-rev2.measures.json` in assets-src/fx-pyre/proof/.
+
+MEASURED ON THE RED COMMIT 5d3b9b730: the two files of the clauses: 2 failed; 44 tests, 42 passed, 2 failed (the two clauses named above).
+MEASURED ON THE TREE OF THIS COMMIT (the words of this entry and of the recipe written, but for this line and the disk's; no line of src or tests moved after c0df73e54; 2:26 PM MT): the quick list (tests/world/effects, engine-math, no-clock, the scene's ground-snares-pools and weapon-shapes, tools/skips): 60 files, 987 passed, 0 failed, 0 skipped, 5 expected fail; `node tools/skips.mjs --check` exit 0 (138 rows); the 18 other files that read src/world/effects: 17 passed, 1 failed; 204 tests, 203 passed, 1 failed; `npx tsc --noEmit` exit 0; `node tools/build.mjs` exit 0. NOT RUN: the whole npm test (the lead's rule).
+- THE ONE RED, NOT MINE TO CURE: tests/tools/parts-rule.test.ts, "counts no part a stand-in that the rule holds built", names `weapon_effect:pyre_nova` and `weapon_effect:storm_falcons`: parts/PARTS.json is the lead's, and by his fx20 the register "moves at the trial of the round". Its cure in his words of the test: `npm run parts -- --state weapon_effect:pyre_nova=built weapon_effect:storm_falcons=built`. MY PICK (rule 24 (2): it is not my file): I do not write it; I say it in the mail. With that line run the file is green (STATED: it was so for the Falcons).
+
+THE SHEET, WHY IT WAS MADE ANEW. This morning's eight leaves were made on a scratch with the list emptied, over a head that did not yet hold the scene's 3bf2b9b0 nor the packer's D 179327d9. pyre_same.py on the build of c0df73e54, 112 cells in 11 rides: SAME 0, CHANGED 112 (every floor's pack was made anew by the packer and the scene's own drawing moved under my head since). So the morning's leaves are not this head's picture pixel for pixel, and the sheet was made anew from the 112 cells drawn on this head, the same rides, steps and cuts. HOW FAR THEY MOVED, MEASURED by the two records side by side: the floor's light of a cell by 0.08 of 255 at the most; the drawn ring's middle by 0.33 px at the most (126 rings read in both); the worst offset is the same ring in both, 17.51 px.
+
+MEASURED BY THE SHEET'S SCRIPT BEFORE A LEAF WAS WRITTEN (pyre-in-game-rev2.measures.json; a single state a leaf, no twin: the proofs are the morning's):
+- 112 stills, no two cells equal pixel for pixel; each stood at the step and the world tick the ride's own reading names, its state held by the page against the replay's checkpoints.
+- THE RING READ ON THE STILL ITSELF (72 rays from the knight's place, a circle through the fire): 128 rings, 126 read; COVERED and not read for the place: 0 of 64 pictures of the computer, 1 of 48 of the phone (the script breaks over a tenth), each named on its leaf with its raw offset. THE OFFSET of the drawn ring's middle from the knight's place (0 wanted): worst 17.51 px (a ring read on 60 of 72 rays with 35 degrees of its round empty: a part-read ring's middle leans), mean 3.79 px.
+- THE SIZE: the drawn bright line against the rules' inner edge, mean +3.6 px; the flames' reach against the rules' outer edge, mean +3.9 px.
+- THE FLOORS' LIGHT (median of a cell without the fire, 0 to 255): the darkest floor 119 to 127; the palest paving 132 to 141 on the computer, 90 to 141 on the phone (the dense crowd's row with the wall and the HUD in the cell, and the marks' row, as this morning).
+
+THE LEAVES (assets-src/fx-pyre/proof/, each a JPG at the highest quality under 3,000,000 B; every cell the window's own pixels):
+- "Dusk Knight - Pyre Nova in the game, base, rev 2, the darkest floor, computer - main 988badfc - 3218x3842.jpg", 2,921,275 B, quality 73
+- "Dusk Knight - Pyre Nova in the game, base, rev 2, the darkest floor, upright phone - main 988badfc - 3549x4482.jpg", 2,916,584 B, quality 65
+- "Dusk Knight - Pyre Nova in the game, base, rev 2, the palest paving, computer - main 988badfc - 3218x3842.jpg", 2,957,184 B, quality 71
+- "Dusk Knight - Pyre Nova in the game, base, rev 2, the palest paving, upright phone - main 988badfc - 3549x4482.jpg", 2,919,883 B, quality 62
+- "Dusk Knight - Pyre Nova in the game, evolved, rev 2, the darkest floor, computer - main 988badfc - 3218x3842.jpg", 2,907,675 B, quality 69
+- "Dusk Knight - Pyre Nova in the game, evolved, rev 2, the darkest floor, upright phone - main 988badfc - 3549x4482.jpg", 2,945,586 B, quality 60
+- "Dusk Knight - Pyre Nova in the game, evolved, rev 2, the palest paving, computer - main 988badfc - 3218x3842.jpg", 2,955,206 B, quality 67
+- "Dusk Knight - Pyre Nova in the game, evolved, rev 2, the palest paving, upright phone - main 988badfc - 3549x4482.jpg", 2,940,124 B, quality 60
+
+WHAT A FRESH EYE WOULD FAULT (no number; by the kinds of kit/FAULTS.md). OWNED UP: of the eight new leaves I looked at two (base, the darkest floor, the computer; evolved, the palest paving, the phone), both at half size, not at their own pixels; the list is this morning's, which was read at the cells' own pixels, and the measures above say how little the cells moved. I saw nothing on the two that the morning's list does not name.
+1. VISIBLE SEAM OR EDGE, inside a foe's mark: the ring all but goes out where a mark lies on it and is cut hard at the mark's border, a ring with a bite out of it; under the Powder Ring's four rounds on the phone it is all but gone. It is the plan's rule (game-plan/BALANCE-weapons.md l.1208, l.1210) and the mark reads clean. MY PICK: leave it.
+2. ONE THING READS AS ANOTHER, full grown: a perfect thin hoop, a bright line with flames outside it, more a hoop of fire than a blast that spreads (ruled Dec 6, 9:11 AM: the build stands until an eye at a play review faults it at the game's own size; these leaves are that size).
+3. MOTION THAT FLOATS, to be judged in motion: the ring is about the knight at every step, so at the gallop a fire on the ground travels with the rider. The rules', not the paint's.
+4. PARTS PASS THROUGH EACH OTHER, slight: on the first steps the knight's health bar and his heading mark lie over the young ring's flames; the horse's legs stand in the flames with no light of them on him.
+5. EMPTY OR UNFINISHED AREA, in a thick crowd: under a knot of bodies the ring's line is lost and the hit's sparks and the numbers alone carry the blow.
+6. NOT A KIND OF THE LIST, a size for the look: on the upright phone the base ring ends two thirds of the window wide every volley.
+7. PARTS PASS THROUGH EACH OTHER, at a wall: by the arena's top wall the wall and the HUD lie over the ring (the evolved crowd's row on the phone shows it now: the ring stops at the wall). Fire that stops at a wall reads right; named so it is known.
+8. THE SHEET'S OWN LIMITS: JPG at quality 60 to 73 softens the finest flame; "alone" is alone in the ring's ground, not in the window; the evolved form is not shown at the closest camera because the rides did not meet it there; no film, so no fault of motion is judged.
+
+MY PICKS (rule 24 (1); each stands unless the lead says no).
+1. The look leaves the list AS BUILT: no line of pyre.ts moved. Reason: the lead's own words of fx20 ("it leaves the list as built"); the faults above are named, none cured here.
+2. R192 stays struck, as said this morning (the ring lies under every body as the scene lays it): the near half over the bodies would put flames across the knight's hooves and his health bar.
+3. The sheet made anew and not the morning's leaves handed again: 0 of 112 cells the same on this head. The morning's eight leaves and their record stand untouched beside the new ("no sheet already made is made again for the line" is kept: the new sheet is made for the head, not for the line).
+4. The register's line for the Pyre (and the Falcons) is the lead's at the trial; I do not write parts/PARTS.json.
+
+THE KEEPER'S FAN (the look sample; /root/sample_mapper, 2:15 PM: on main 988badfc a faint filled fan at the rider wears the stand-in flag inside both fights of level 1, steps 25186 to 25204 and 46388 to 46402 of the judged wide tape). ANSWERED 2:22 PM to him, a copy to the scene builder: it is the Greatsword's REACH (kind shape, look greatsword, state `reach`, a sector; src/scenes/level/kinds.ts l.1997), PAINTED by my greatswordReach (weapons.ts l.330), no stand-in. In a fight only because the rider stands inside the boss's danger mark there: the scene lays the part of a look inside a mark a second time at the mark's share, and on main that second laying wore the flag whoever laid the first: the scene's row O2188, cured by his 4c6e3082b, which is in 3bf2b9b0 under my cure ecc0c7a7 of round A. MEASURED on the build of c0df73e54 (it holds the cure), his tape, wide, steps 25150, 25186, 25196, the view none against the view standins inside the flag's frame (24 px left out), threshold 6: 0 pixels differ on all three. STATED from the code that main lacks the cure (main's view.ts read by gh api holds no line of O2188). MY PICK: it leaves his list of stand-ins met when round A lands. Nothing built.
+
+NOT DONE: no film; the iPad and the sideways phone; levels of land 1 other than 1 and 5; parts/PARTS.json (not mine).
+
+THE DISK: free fell to 1,257 MB at 2:15 PM while the 112 stills were drawn (under the 1,600 MB I am to keep, over the 1,200 MB at which I start nothing); the three stills for the keeper's fan were started at 1,322 MB. The cells, the stills and the proofs' scratch copy were removed after the sheet: 1,675 MB free at 2:26 PM MT, the build removed. No fetch ran in that time.
+
+TAKES: none in this piece; 41 in all since Dec 3, 2026, 2:32 AM MT; working minutes 9,352.
+
 ## Dec 9, 2026, 2:05 PM MT: THE SAINT'S RAY AND THE EYE OF DAWN LEAVE THE LIST OF LOOKS THAT WAIT, REV 2, WITH TWO CURES (row O2234; rule 24 (6), my own pick of 1:41 PM (3)); AND THE LOOK SAMPLE'S IDS THAT ARE EFFECTS (the lead's fx20 of 1:51 PM)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

@@ -16,6 +16,10 @@ PROVES before a leaf is written, and breaks if a proof fails:
      with what was read. The script breaks when more than a tenth of a window's pictures are covered.
 Then the leaves: a floor, a window and a form a leaf; a case a row; a step of the growth a column; every cell
 at the window's own pixels. A leaf is a JPG at the highest quality that stays under 3,000,000 B.
+
+REV 2 ON (--rev 2 --head <sha>): the look has left the list of looks that wait and the stills are of that head's
+own build, no scratch; the leaves' names say the rev and the record is pyre-in-game-rev<N>.measures.json, so the
+leaves and the record of the rev before stand untouched.
 """
 import glob
 import hashlib
@@ -129,6 +133,11 @@ def main():
     src = sys.argv[1]
     main_sha = sys.argv[sys.argv.index('--main') + 1]
     out = sys.argv[sys.argv.index('--out') + 1]
+    rev = int(sys.argv[sys.argv.index('--rev') + 1]) if '--rev' in sys.argv else 1
+    head_sha = sys.argv[sys.argv.index('--head') + 1] if '--head' in sys.argv else None
+    if rev > 1 and not head_sha:
+        raise SystemExit('pyre sheet: --rev 2 on needs --head <sha>, the head whose build the stills are of')
+    stem = 'pyre-in-game' if rev == 1 else f'pyre-in-game-rev{rev}'
     os.makedirs(out, exist_ok=True)
     records = []
     page = None
@@ -190,8 +199,9 @@ def main():
         dr.text((16, 12), title, font=fit_text(dr, title, BOLD, 36, W - 32), fill=INK)
         lights = [c['floorLight'] for c in cells]
         lines = [
-            (f"The game's own built page over main {main_sha} with the name off the list of looks that wait (a scratch never pushed), stills by the page's own call, seed 20261202, a ride of the rules with the Pyre Nova as the starting weapon.", DIM),
-            (f"Every cell is the window's own pixels, at no other scale; the leaf is a JPG for its size limit, the cells' own pixels are held by sha256 in pyre-in-game.measures.json. The floor's light in these cells (median of the cell without the fire, 0 to 255): {min(lights):.0f} to {max(lights):.0f}.", DIM),
+            ((f"The game's own built page over main {main_sha} with the name off the list of looks that wait (a scratch never pushed), stills by the page's own call, seed 20261202, a ride of the rules with the Pyre Nova as the starting weapon." if rev == 1 else
+              f"REV {rev}. The game's own built page of my head {head_sha} over main {main_sha}: THE LOOK HAS LEFT THE LIST OF LOOKS THAT WAIT and the game draws it as built, no scratch; stills by the page's own call, seed 20261202, a ride of the rules with the Pyre Nova as the starting weapon. A WORKING LOOK until Brandon has approved the look sample."), DIM),
+            (f"Every cell is the window's own pixels, at no other scale; the leaf is a JPG for its size limit, the cells' own pixels are held by sha256 in {stem}.measures.json. The floor's light in these cells (median of the cell without the fire, 0 to 255): {min(lights):.0f} to {max(lights):.0f}.", DIM),
             ("Over each cell: the step and world tick the page stood at; the ring's age in steps; the rules' band; bodies on the ring's ground; the share of the ring a mark covers; and what the STILL ITSELF measures:", DIM),
             ("middle off = the drawn ring's middle against the knight's place (0 wanted);  line a/b = the drawn bright line / the rules' inner edge;  flames a/b = the flames' reach / the rules' outer edge;  rays = how many of 72 rays from the knight found the ring (fewer: the ring is covered there, and a part-read ring's middle leans).", DIM),
             (PARTNER, INK),
@@ -225,7 +235,7 @@ def main():
                         t = f"MEASURED {which}COVERED, not read for the place: {m['rays']}/{m['of']} rays find the ring"
                     dr.text((x + 8, y + 50 + mi * 22), t, font=fit_text(dr, t, FONT, 16, cw - 16), fill=INK if m['read'] else WARN)
                 im.paste(Image.fromarray(c['_rgb']), (x, y + strip))
-        what = f"Pyre Nova in the game, {form}, {FLOOR_NAME[level]}, {WINDOW_WORDS[window].split(' (')[0].replace('the ', '')}"
+        what = f"Pyre Nova in the game, {form}{'' if rev == 1 else f', rev {rev}'}, {FLOOR_NAME[level]}, {WINDOW_WORDS[window].split(' (')[0].replace('the ', '')}"
         tmp = os.path.join(out, '_leaf.jpg')
         q = save_under(im, tmp)
         name = f"Dusk Knight - {what} - main {main_sha} - {W}x{H}.jpg"
@@ -238,10 +248,10 @@ def main():
         print(f"pyre sheet: {name}: {leaves[-1]['bytes']} B, quality {q}, {len(cells)} cells")
     for c in records:
         del c['_rgb']
-    json.dump({'main': main_sha, 'page': page, 'partner': PARTNER, 'leaves': leaves,
+    json.dump({'main': main_sha, **({} if rev == 1 else {'rev': rev, 'head': head_sha}), 'page': page, 'partner': PARTNER, 'leaves': leaves,
                'covered': {w: [sum(f), len(f)] for w, f in covered.items()},
                'offsets': {'ringsRead': len(reads), 'worstPx': worst['offsetPx'], 'meanPx': float(np.mean([m['offsetPx'] for m in reads]))},
-               'cells': records}, open(os.path.join(out, 'pyre-in-game.measures.json'), 'w'), indent=1)
+               'cells': records}, open(os.path.join(out, f'{stem}.measures.json'), 'w'), indent=1)
 
 
 if __name__ == '__main__':
