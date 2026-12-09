@@ -263,8 +263,12 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     expect(shapes).toBe(handed.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, 0));
   });
   it('a look whose sheets wait on the lead\'s look is built and tested and NOT in the game\'s register (the lead, Dec 6, 2026, 2:27 and 3:29 AM MT: the Pyre Nova; Dec 9, 2026, 3:57 AM MT: the Storm Falcons, the Saint\'s Ray and the Iron Snares; 9:11 AM MT: the Plague Mire; 3:57 AM MT, the fusions: the Comet Flail and the Cathedral of Dawn); every other line is', () => {
-    expect([...WAITS_ON_A_LOOK]).toEqual(['pyre_nova', 'storm_falcons', 'saints_ray', 'iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn']);
-    const got = named();
+    const got0 = named();
+    // the Storm Falcons have left it, base and evolved together (the lead, Dec 9, 2026, 9:05 AM MT, row O2275; tests/world/effects/falcons.test.ts)
+    expect([...WAITS_ON_A_LOOK]).toEqual(['pyre_nova', 'saints_ray', 'iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn']);
+    expect(got0.has('shape|storm_falcons')).toBe(true);
+    expect(got0.has('shape|storm_falcons|evolved')).toBe(true);
+    const got = got0;
     for (const l of [...weaponLines(none), ...mutationLines(none)]) expect(got.has(`shape|${l.look}`), l.look).toBe(!WAITS_ON_A_LOOK.includes(l.look));
     expect(got.has('shape|rune_stones')).toBe(true);
     for (const look of WAITS_ON_A_LOOK) expect(weaponLines(none).filter((l) => l.look === look).length, look).toBe(1);
