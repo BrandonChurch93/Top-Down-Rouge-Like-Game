@@ -2,6 +2,28 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 9, 2026, 2:01 PM MT: THE LOOK SAMPLE, MY LOT (the lead's order of 1:51 PM "LOOK SAMPLE FIRST"; G's division of 1:54 PM; the keeper's asking of 1:58 PM; main 988badfcc)
+
+MY LOT by G's division (who holds the binder): the screens boss_bar, banish_confirm, evolve_fuse_choice and the lines boss_bar.132, boss_bar.133, banish_confirm.78, banish_confirm.79, evolve_fuse_choice.145, .146, .147 of research/round7/compose/STAND-INS.md, Part 2. I hold the three binders: no "no" said.
+
+ONE LINE A PART (what a player of Borderland Keep level 1 meets; nothing of it is mine to build, so no row of mine is put before the others for it)
+- boss_bar.132 (the floor under the Dread frame's well, `bar.boss.dread.floor`, not judged): NOT MET on level 1. MEASURED by tests/ui/sample-level1.test.ts (new, 2 passed): both fights of the level have the plain bar; of 120 carried files 24 are of the moments the level can show (bar_giant, bar_level_clear) and none of them lays the piece. Beyond level 1 it stands in still: a judged floor piece, the kit builder's.
+- boss_bar.133 (the paused gate clock's steel, `bar.fill.steel`, by code, not judged): NOT MET on level 1, by the same test (no Runner on the level; the fill is laid only by moments of the other kinds of bar). Beyond level 1: a steel fill in the kit, the kit builder's.
+- banish_confirm.78 (the divider under the title): STAND-IN, MET (both moments, four windows; a new save holds a banish, read in src/data by its name). The carried files lay two hair lines by code and one diamond of `pips` (not judged). Needs: the kit's divider in a form that passes (the kit builder: `divider` is fault; `divider.arm` and `divider.star`, KIT 24, are a working look not approved and no carried file of this screen lays them), then the carried files of the screen laid with it (the composing tool's writer; the layouts stay byte for byte the carry's, so not in my binder).
+- banish_confirm.79 (the panel's frame): PAINTED WITH A FAULT, MET (both moments, four windows): `panel.frame` is laid by the kit as a picture, its row says fault. Needs a redraw of `panel.frame`, the kit builder's; nothing of the binder.
+- evolve_fuse_choice.145 (the rule with its diamond under the title): STAND-IN, MET where a chest offers a change (upright phone, iPad): two hair lines by code and a diamond of `pips`. Needs the same as banish_confirm.78.
+- evolve_fuse_choice.146 (the thin gold rules inside a card, the diamond divider under the name): STAND-IN, MET where a chest offers a change (every card): one hair line by code over the closing line only. Needs the same as banish_confirm.78.
+- evolve_fuse_choice.147 (the light behind the new weapon's picture): STAND-IN, MET where a chest offers a change (every card, every window): the picture's own glow only. Art owed, not kit (research/round7/lead/kit-redraw/KIT-REDRAW-ORDER.md, "Art owed, not kit": "vortex, rays, cracks and shards (evolution, fusion)"); WHOSE: UNKNOWN to me, the order names no painter.
+- THE THREE SCREENS (parts/SCREENS.md at main): STILL SO, held from built only by fills drawn by code by rows not judged final: boss_bar 192 of 5076 (red 132, cyan 36, gold 12, steel 12), banish_confirm 76 of 4638 (red 44, cyan 32), evolve_fuse_choice 63 of 1402 (red 36, cyan 27). On the moments of level 1 the boss's bar lays only the red and the cyan (the gold and the steel are laid only by the other kinds' moments: the same test's second clause prints them). No state moves in parts/PARTS.json by me: the rows are the register's, not a binder's.
+
+PICKS (rule 24, with the reason)
+- No painted piece is swapped in by a binder of mine for a divider or a frame: the pieces are the kit's and not judged, the layouts are the carry's byte for byte, and the guard forbids calling a painted look finished before the look sample is approved. Reason: a swap in the binder would be a second place that lays the rule, apart from the carried file every other screen reads.
+- The claim "level 1 has no Runner and no stronger form" is held by a test, not by my probe (Brandon: "a figure of a builders own probe is STATED until a test holds it"): tests/ui/sample-level1.test.ts reads the first level of the first land from src/data, the kinds of bar from src/ui/hud-top.ts, the pieces from the carried files; no word and no number of the game typed; its limit its own (60,000 ms).
+
+STILLS LOOKED AT (fixed look, Text 100, the built page of my head; scratch, not committed): banish_new upright phone, banish_carried wide, choice_one_evolution upright phone, choice_two_changes wide, bar_giant upright phone and wide. Seen: the panel's frame painted, the rule under BANISH? as two hair lines and a small diamond, the rule under EVOLUTION READY the same, one hair line in each card over the closing line, no light behind the weapon's picture but its own glow, the boss's bar with the red fill.
+
+MEASURED: tests/ui/sample-level1.test.ts 2 passed; tsc 0 (2:01 PM, nothing beside it). The test rides with the next head of `agent/screens-3-rows` (piece 3 of O2130), under its whole run. Free disk 1,545 MB.
+
 ## Dec 9, 2026, 12:56 PM MT: THE TITLE OF A SHORT HEADER OF THE CODEX STANDS IN ITS ROOM IN THE LOOK NO BINDER LAYS TOO (row O2130, piece 2; the lead's yes of 12:33 PM; branch `agent/screens-3-rows`, over 20e698f7a, main 988badfcc)
 
 WHAT WAS OWED FROM THE ENTRY BELOW
