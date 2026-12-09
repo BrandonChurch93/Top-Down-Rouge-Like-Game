@@ -1381,13 +1381,19 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // before his 0.85 s unguarded Recovery" (l.525). The four arms are the four cardinal ways turned by the
     // trim's angle: a turn of the four by it either way lays the same four diagonals.
     // PICK (l.525 names no strike time for the star): the card's own. To undo: `m('strike_s')` in the trim's act.
+    // THE STAR-TURN'S FOUR ARMS ARE A HIT OF THEIR OWN: "Heavy once" (l.521, the Cross) and "Hit once" (l.525, the
+    // star) are two hits of one cast, so the star's arms go under a group of their own and not the Cross's. Under
+    // the Cross's group a Cross that LANDED spent the star on the tick it was laid (the contract's H2, Hazard.group:
+    // "a mark laid under the same number after the hit landed is spent from its first tick"; ./play.ts `tend`,
+    // "its group lands once"): its tell was said and nothing stood or struck. Found by the team of Land 8 in a
+    // ride of LA8.6 (Dec 9, 2026); held by ./judicator-star-after-hit.test.ts in tests/sim/enemies/elites/.
     const t = trimOf(c);
     const star: Act[] = t ? [{
       tell: ticks(t.n('trimTell_s')), strike: ticks(m('strike_s')), rush: 0, rest: 0, recovery: ticks(t.n('trimRecovery_s')),
       gate: (look) => (look.d <= t.n('trimWithin_L') ? look.lock() : null),
       marks: CARDINALS.map((a) => {
         const u = turn(a.x, a.y, radians(t.n('trimTurn_deg')));
-        return mark({ form: 'strip', cls: trimCls(c, t), group: 1, tell: ticks(t.n('trimTell_s')), live: ticks(m('strike_s')), make: (l) => strip(l.ox, l.oy, u.x, u.y, t.n('trimReach_L'), t.n('trimLaneWidth_L')) });
+        return mark({ form: 'strip', cls: trimCls(c, t), group: 2, tell: ticks(t.n('trimTell_s')), live: ticks(m('strike_s')), make: (l) => strip(l.ox, l.oy, u.x, u.y, t.n('trimReach_L'), t.n('trimLaneWidth_L')) });
       }),
     }] : [];
     add({
