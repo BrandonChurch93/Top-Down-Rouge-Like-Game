@@ -5,7 +5,7 @@
  "note": "Single pictures a screen places by name, made by pipeline/art/items.mjs inside npm run art from assets-src/items/recipe.json; never by hand. Each is a plain crop of its original by the planning's own index; nothing is repainted. `sheets[]` is the list of the files, `frames{}` traces each to its original (tools/marks.mjs).",
  "maxPx": 432,
  "sources": {
-  "assets-src/items/recipe.json": "abb5ba57fd410090404fd8e6b59f7aba6e7cc35c4a733b0dfa78b03ab50d5a0a"
+  "assets-src/items/recipe.json": "2c4113149963a39d601458834f910ed3b8d0744240bc72a143836f31d20a2682"
  },
  "originals": {
   "assets-src/items/original/Rouge lite Game - Round 3 WE2 Icons - Clean - 1672x941.png": "b5e2ad11e5749887240fd8dfc8b574053d3b8c3bc9796d5392cbca0575ebf168",
@@ -34,7 +34,7 @@
   "assets-src/items/original/Rouge lite Game - Round 4 WE-FU3-3 - Clean - 1254x1254.png": "17307b04a2c77bf6462950f4d16ac897dd8efa50c35840935f101a281fa17dd3",
   "assets-src/items/original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png": "d3edd91204ef9ffc43ff4d520e6173e82d078717b6c80f535bf2e6c6545f5141",
   "assets-src/items/original/Rouge lite Game - Round 3 PA3 - Clean - 1672x941.png": "767ebeaa14840f883407bc456991b1603853cac05dca41dd01ffd93443d8f2db",
-  "assets-src/items/original/Rouge lite Game - Round 3 PA4 - Clean - 1672x941.png": "acbd1e8f008d721a4fb043be96d360950f0cbb42148afe5e098349ee49ae4e59",
+  "assets-src/items/original/pickup_sheet_t1.png": "0349b5b857f81185a928df5b681d522a8977f240732beed70a1f7e7ba8101c91",
   "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png": "872faaa51d83d533905656b752b9327c7c859e60ea23e13f59f505592babe9b0",
   "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png": "44fb64aecbfb3318a617fbd670aa370de3b9fea1b0a78144121b5a5c3573f7f1",
   "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png": "6c29db7efee03456f893b1259ef95296fc25e432a6165d630a5f20d9c4013d49",
@@ -301,10 +301,10 @@
   },
   {
    "file": "pickup_heal.webp",
-   "width": 283,
-   "height": 375,
-   "bytes": 41798,
-   "sha256": "ebdb0d76fe0a52239ef38dcc4c884fd5d7e25026ca9e6b324893c91235a5da9d",
+   "width": 432,
+   "height": 360,
+   "bytes": 39508,
+   "sha256": "d58db2aa383fc5269295ff681bc4576062173c18bb5fd0e97eb47fb21ff8cd00",
    "hold": "asked"
   },
   {
@@ -688,7 +688,7 @@
   "pickup_heal/whole": {
    "sheet": 32,
    "from": [
-    "assets-src/items/original/Rouge lite Game - Round 3 PA4 - Clean - 1672x941.png"
+    "assets-src/items/original/pickup_sheet_t1.png"
    ]
   },
   "plague_mire/whole": {
@@ -830,5 +830,5 @@
    ]
   }
  },
- "memoryBytes": 36341620
+ "memoryBytes": 36539200
 }

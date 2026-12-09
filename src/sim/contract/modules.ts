@@ -316,6 +316,12 @@ export interface RiderModule {
   hurt(state: State, ctx: Ctx, hit: RiderHit): RiderHitResult;
   /** For the field and the cards: heal by an amount; gives what was healed. None at zero health or under. */
   heal(state: State, ctx: Ctx, amount: number, source: string): number;
+  /**
+   * For the cards and the chests, where a grant lands: the build changed; rider.maxHp follows
+   * build.derived.maxHp now and health rises by the same amount, without overflow (BALANCE-build.md l.40).
+   * A rider at zero health or under gains nothing (ruling O11).
+   */
+  follow(state: State, ctx: Ctx): void;
   /** For the loop: the reward overlays have closed and live play goes on (overlay_safety_s; none after Pause). */
   rewardsClosed(state: State, ctx: Ctx): void;
   /**
@@ -747,11 +753,13 @@ export interface EnemiesModule {
    * Each answer is the very hazard the strike will lay: its maker, its shape, its `liveAt` and its `endAt`.
    * THE CARDS IN IT, as the enemies name them (their word of Dec 7, 2026, 7:38 PM MT): the Hook, the Cut-in
    * and the Shield Shove (of a regular, a helper and an event's body); the Plunderer's Back Kick and the
-   * Splitter's Shell Snap, of a body they lay no mark for; the Skirmisher's Single Bolt and the Toad's Acid
-   * Glob, of every tier (a shot is laid at its release). A shot is ONE ENTRY A RAY, so one `ownerId` may
-   * stand more than once in the list. No hand's card of the enemies' fails to say its shape; the elites'
-   * hands say no entry (every hurting hazard of theirs is laid in the phase 'tell': read by the enemies'
-   * builder, by a search alone).
+   * Splitter's Shell Snap, of a body they lay no mark for; the Skirmisher's Single Bolt, the Fan Shot that
+   * the elite of a Skirmisher's body plays, and the Toad's Acid Glob, of every tier (a shot is laid at its
+   * release). A shot is ONE ENTRY A RAY, so one `ownerId` may stand more than once in the list. No hand's
+   * card of the enemies' fails to say its shape. The hands of the enemies' folder elites/ say no entry
+   * (every hurting hazard of theirs is laid in the phase 'tell': read by the enemies' builder, by a search
+   * alone); the elite of a shooting body (the Fan Shot bodies, the elite venom toad's Acid Glob) is played
+   * by the Skirmisher's hand and HAS entries (his word of 10:59 PM MT; his test holds the Fan Shot).
    * WHO IS NOT IN IT, with no entry and never an empty place in the list: a body that moves, strikes or
    * recovers; a body in the tell of a card that lays its mark (its hazard stands in `state.hazards` in the
    * phase 'tell' and is read there: an entry would count it twice); a tell that lays nothing that hurts (a
@@ -767,11 +775,13 @@ export interface EnemiesModule {
    *      body reads one tick early). It holds while no later hand moves `stunUntil`: a second hold makes
    *      the blow later than said, a hold cut short sooner. Why it matters: a reader that takes a frozen
    *      body's blow as live earlier than it can be refuses a way out that is open, one that takes it as
-   *      live later than it will be passes a way that is shut;
+   *      live later than it will be passes a way that is shut. A STUN IS THE SAME HOLD (the enemies'
+   *      word of 8:03 PM MT): with the enemies a stun and a Freeze are one clock, `Enemy.stunUntil`, so
+   *      a body stunned in its tell is read as a frozen one, the held ticks still to come counted in;
    *  (c) "A normal flinch does not cancel or aim a strike", "Root stops a regular or elite's travel, not
-   *      its tell": a flinch, a hit or a root changes no entry. A body stunned or pushed in its tell
-   *      answers what the strike would lay from where it stands now, with the timers as they are now
-   *      (the enemies: no push moves these bodies through such a tell).
+   *      its tell": a flinch, a hit or a root changes no entry. A body pushed in its tell answers what
+   *      the strike would lay from where it stands now, with the timers as they are now (the enemies:
+   *      no push moves these bodies through such a tell).
    * Reads only: it writes nothing of the state, lays nothing, draws from no stream, and answers the same
    * asked twice on one tick. The boss asks it in its own step, after `enemies.move` of that tick, and
    * leaves out an entry whose `ownerId` is the fight's own body.

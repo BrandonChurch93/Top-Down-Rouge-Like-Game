@@ -1730,7 +1730,13 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     },
 
     /**
-     * The Skylord dies: the targets of its fallen blocks go with it, with no kill and no reward.
+     * The Skylord dies: its fallen blocks go with it on this step, solid and all (ENEMIES-bosses.md l.161
+     * "When a boss dies, everything it made is cleared at once"; the lead's ruling of Dec 7, 2026, 5:01 PM
+     * MT: l.161 governs at a boss's death, and the 6.0 s of l.444 is the block's life while its maker
+     * lives), their targets with them, with no kill and no reward. The way-out check counts a block by the
+     * field's solids, so it counts none from here.
+     * PICK (l.161 names no word of such a block's end): the bag's `gone` says it `spent`, as one whose
+     * time is over, and the field tells its barrier lowered. To undo: a word of its own in BlockEnd.
      * Killed out of the view (a tick of a status pays on it there: BUILD-57 point 3 (a), state 6), it is
      * set where it is next seen: in the air over its shadow's place, a target again, so that its death is
      * played and the frame lays what it pays where it is seen (BUILD-57 point 3 (d) "A BOSS'S DEATH IS
@@ -1745,11 +1751,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         aloft(mine, body, 'air');
         body.targetable = true;
       }
-      for (const block of skylordOwn(fight).blocks) {
-        const part = block.part === undefined ? undefined : enemyById(state, block.part);
-        if (part) fadePart(state, ctx, part);
-        delete block.part;
-      }
+      keepBlocks(state, ctx, mine, () => false, 'spent');
     },
   }, { swoop: 'S1', drop: 'S2', call: 'S3', cross: 'S4' }, { recovery: 'call' });
 }

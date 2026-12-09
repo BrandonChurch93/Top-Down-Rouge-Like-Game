@@ -1,0 +1,12 @@
+KIT 110, A SECOND RED OF THE JOIN: THE LAY TEST'S ROW (g) IS BLINDED BY THE CHEST'S DARKER GROUND. Written 6:58 PM MT by the clock, Dec 7, 2026, before the cure.
+
+FOUND by the second screens helper (his mail of 6:55 PM MT, MEASURED by him on a015b1f7230eae54a94e2627648bf70521445e1a): tests/world/kit/ui_kit.lay.test.ts, row (g) "the seal's wax clear of a painted experience bar: holds in every cell. TODAY: on the phone held sideways 28 px of the seal stand on the painted experience bar": 1 failed, "Expect test to fail".
+
+MEASURED by me on 2e1eb66a0 (the kit's head over main d84a114e with a015b1f7 merged in), the page served from the source, the one cell drawn by tests/world/kit/stills.mjs --source --windows phoneSideways chest/chest_summary_one (with its words and --wordless) and read by node tests/world/kit/lay_measure.mjs --from <the folder>; the 18 other rows NOT MEASURED there (their stills not drawn):
+
+(g) Text 100: HOLDS: the TREASURE plate's seal and the experience bar (the phone held sideways)
+    holds chest/chest_summary_one phoneSideways: seal's wax y38..164, the experience bar's box y36..66, not painted beside the seal: clear
+
+MEASURED on the same wordless still, px by px (x 1150 left of the seal, x 1420 right of it; the ground of the screen's edge 3, 2, 1): the bar's fill on its middle rows is 1, 25, 37 to 6, 28, 37, at most 36 levels off the ground; the measure called the bar painted over 40 (STEP). The bar stands where it stood (its box y36..66) and the seal's wax where it stood (y38..164): 28 px of the seal lie on the bar as before. The row was blinded, nothing was cured.
+
+WHY: the apps builder's show gives the chest's page its own darker ground (src/ui/compose.ts CHEST_GROUND, a015b1f7), which dims the ride under the page and moves nothing.

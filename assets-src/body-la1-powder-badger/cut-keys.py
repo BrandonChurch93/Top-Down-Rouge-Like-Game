@@ -16,15 +16,22 @@ What it does, and nothing else:
      stands on the ground beside the boots, keys.json names the boots' own columns on the sheet (`stance`),
      or the ground line's row where a pose lies below its neighbours (`ground`); the keys of a clip keys.json
      names `steady` (the walk) stand by their upper body where it stands over the boots on the mean of the clip's keys;
-  5. writes keys/<name>.png and keys/index.json (the box of the paint, the factor, the sheet, its sha256).
+  5. writes keys/<name>.png and keys/index.json (the box of the paint, the factor, the sheet, its sha256);
+  6. lays what keys.json names in `laid` (THE KEG OF THE DEATH, O2024, the lead's order of Dec 8, 2026, 5:59 AM MT: the
+     keg his death's last key slumps over stood in neither key before it). A thing is cut from a key of his own that
+     holds it WHOLE and apart from him (`of`; the island of paint that holds the point `at` of that key's canvas, less
+     the boxes of `leaveOut`: the flame of its fuse), turned (`turn`, degrees, counter-clockwise), scaled (`scale`) and
+     laid OVER the key with the middle of its lowest row on `foot`. No pixel of the key's own paint is changed where the
+     thing does not lie; keys/index.json says on such a key what was laid, of which key, of which sheet and where.
 HIS STRONGER FORM (EN9, EN9-3: one great barrel on his back): the scale figure of its sheets (keys.json `byBody`) is the
 pose of EN9-3, taller than EN4-3 by its barrel and its fuses, so such a sheet is scaled by the height of his BODY, the
 cap's top to the ground: the top of the paint in the first column right of the greatest leap down of the figure's top
 (`body_top`: where the barrel ends and the cap shows). What a body's height is at the part's scale is measured, not
 typed: on the approved crop of EN4-3 (passed-in/, keys.json `reference.crop`) the top of the paint within the cap's own
 columns (`reference.cap`), over the crop's whole height, times `reference.heightPx`.
-No colour is changed and nothing is painted in; the only paint left out is a stray mark of the tool that is no part
-of a figure, named by its box in keys.json (`leaveOut`).
+No colour is changed and nothing is painted in but what `laid` names, which is the tool's own paint of another key of
+his; the only paint left out is a stray mark of the tool that is no part of a figure, named by its box in keys.json
+(`leaveOut`).
 """
 import hashlib, json, os, sys
 from PIL import Image
@@ -99,6 +106,59 @@ def upper(pa):
     half = pa[rows_b[0]:rows_b[0] + (rows_b[-1] + 1 - rows_b[0]) // 2, :]
     xs = np.where((half > ALPHA_MIN).sum(axis=0) > 0)[0]
     return (int(xs[0]) + int(xs[-1]) + 1) / 2
+
+
+def lay(spec, index):
+    """Step 6: lays on a key the thing keys.json names for it in `laid`, cut whole from another key of his."""
+    from scipy import ndimage as nd
+    bad = 0
+    for name, how in spec.get('laid', {}).items():
+        if name == 'note':
+            continue
+        if name not in index or how['of'] not in index or how['of'] in spec['laid']:
+            print(f'{name}: laid of {how["of"]}, which is no key cut here or is itself laid on', file=sys.stderr)
+            bad += 1
+            continue
+        src = np.array(Image.open(os.path.join(HERE, 'keys', how['of'] + '.png')).convert('RGBA'))
+        lab, _ = nd.label(src[:, :, 3] > ALPHA_MIN)
+        ax, ay = how['at']
+        own = lab[ay, ax]
+        if own == 0:
+            print(f'{name}: the point {how["at"]} of {how["of"]} holds no paint', file=sys.stderr)
+            bad += 1
+            continue
+        if nd.sum(np.ones_like(lab), lab, own) > BODY_MIN * 4:
+            print(f'{name}: the island at {how["at"]} of {how["of"]} is a body: the thing does not stand apart there', file=sys.stderr)
+            bad += 1
+            continue
+        src[lab != own] = 0
+        for (bx0, by0, bx1, by1) in how.get('leaveOut', []):
+            src[by0:by1, bx0:bx1] = 0
+        ys, xs = np.where(src[:, :, 3] > 0)
+        cut = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
+        # turned and scaled on colour multiplied by its alpha, so no dark rim is drawn in from the clear ground
+        thing = Image.fromarray(src, 'RGBA').crop(cut).convert('RGBa')
+        if how.get('turn'):
+            thing = thing.rotate(how['turn'], resample=Image.BICUBIC, expand=True)
+        if how.get('scale', 1) != 1:
+            thing = thing.resize((max(1, round(thing.width * how['scale'])), max(1, round(thing.height * how['scale']))), Image.LANCZOS)
+        thing = thing.convert('RGBA')
+        thing = thing.crop(thing.getbbox())
+        fx, fy = how['foot']
+        ox, oy = round(fx - thing.width / 2), fy - thing.height
+        path = os.path.join(HERE, 'keys', name + '.png')
+        key = Image.open(path).convert('RGBA')
+        if ox < 0 or oy < 0 or ox + thing.width > key.width or oy + thing.height > key.height:
+            print(f'{name}: the thing laid does not fit the canvas ({ox},{oy},{thing.width},{thing.height})', file=sys.stderr)
+            bad += 1
+            continue
+        over = Image.new('RGBA', key.size, (0, 0, 0, 0))
+        over.paste(thing, (ox, oy))
+        Image.alpha_composite(key, over).save(path, optimize=True)
+        index[name]['laid'] = {'of': how['of'], 'sheet': index[how['of']]['sheet'], 'sheetSha256': index[how['of']]['sheetSha256'],
+                               'cut': list(cut), 'turn': how.get('turn', 0), 'scale': how.get('scale', 1),
+                               'box': [ox, oy, thing.width, thing.height]}
+    return bad
 
 
 def main():
@@ -214,8 +274,9 @@ def main():
                            'factor': round(factor, 5), 'box': [ox, oy, w, h], 'stance': round(float(stance), 1)}
             if turned:
                 index[name]['mirrored'] = True
+    bad += lay(spec, index)
     json.dump({'canvas': cv, 'keys': index}, open(os.path.join(HERE, 'keys', 'index.json'), 'w'), indent=1)
-    print(f'{len(index)} keys written')
+    print(f'{len(index)} keys written, {sum(1 for k in index.values() if "laid" in k)} of them laid on')
     sys.exit(1 if bad else 0)
 
 

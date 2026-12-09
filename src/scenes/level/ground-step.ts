@@ -8,6 +8,14 @@ export const CAP_TURN = 'ground cap turn';
 export const CAP_SHOWN = 'ground cap shown';
 
 /**
+ * The same of the Censer's smoke outside a mark, which has a second texture of its own (kit/addenda/022 and
+ * 049; view.ts, SMOKE_LAYER): the name of each of the two turns about the smoke's layer, and of the sprite
+ * that shows the smoke's texture.
+ */
+export const SMOKE_TURN = 'smoke cap turn';
+export const SMOKE_SHOWN = 'smoke cap shown';
+
+/**
  * The step of the texture's sides, in pixels of the screen. PICK (the lead's order of Dec 5, 2026, 8:18 PM MT:
  * "sized to the rectangle in steps (not powers of two), grown when needed", names no step): 128, so that a
  * look that breathes by a few pixels makes no new texture at every picture, and the texture is never more

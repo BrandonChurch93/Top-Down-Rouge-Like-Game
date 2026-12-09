@@ -49,7 +49,8 @@ const UNLIKE = 1 / 100;
 const EDGE = 2;
 
 const sha = (b: Uint8Array): string => createHash('sha256').update(b).digest('hex');
-const made = build(ROOT) as { register: { parts: Record<string, Row>; originals: Record<string, string> }; files: Map<string, Uint8Array>; faults: string[] };
+/** The kit as it is cut (`lossless: false`): a picture let go at a land's load ships as the lossless WebP of the PNG read here, the same pixels (pipeline/art/ui_kit.mjs LOSSLESS; tests/world/kit/ui_kit.lossless.test.ts holds it px for px). */
+const made = build(ROOT, { lossless: false }) as { register: { parts: Record<string, Row>; originals: Record<string, string> }; files: Map<string, Uint8Array>; faults: string[] };
 /** The kit before any trim: the piece as pieces/make.py made it. */
 const cut = build(ROOT, { trim: {} }) as typeof made;
 const parts = made.register.parts;

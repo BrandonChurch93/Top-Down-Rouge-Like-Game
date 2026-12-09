@@ -306,8 +306,12 @@ export const WINGS = {
   /** The colour the blade's light is laid in: the gold of the holy line (the level's ring and the pickup's glint of fx-rings are of this gold). A colour, not a number of the game. */
   tint: 0xffdc82,
   /**
-   * A wing is light before paint: the upper one lies over the knight (a shape is listed over the bodies and
-   * the knight, src/contracts/world.ts), and paint at the blade's own share veiled him in the real level.
+   * A wing is light before paint. WHERE IT LIES: under every body and under the knight, in both of the scene's
+   * listings (src/scenes/level/kinds.ts, WING_LOOK, PICKS (d) and (e): with Flashing on the sweep is listed
+   * where the Pyre Nova's ring lies, under the danger marks and outside the cap; under Reduced and Off with
+   * the ground looks, in their capped layer). The paint's share was set when a shape of the look was listed
+   * over the bodies and the knight, where paint at the blade's own share veiled him in the real level; the
+   * share stands as it was built, by no ruling since.
    */
   body: 0.2,
   glow: 0.85,
@@ -437,8 +441,15 @@ export const PUFF = {
   own: 0.3,
 } as const;
 
-/** The puff's frame: the Censer's curls (open.ts, CENSER_FRAME), separate inked shapes with no rim. */
-export const PUFF_FRAME = `${CENSER_PART}/curls`;
+/**
+ * The puff's frame: the Censer's curls AS INKED, separate inked shapes with no rim: the part's frame
+ * `curls-inked` (assets-src/fx-censer/part.json), the cut of the take as it was before the Censer's own frame
+ * (open.ts, CENSER_FRAME) had its line paled to a third. The lead, Dec 8, 2026, 11:41 AM MT, on the sheet of the
+ * puff with both: "The puff keeps todays line: with the line at a third it is a smudge of no colour and no
+ * longer reads as the blight; my ruling was on the Censers smoke and on its sheets alone." The two frames are of
+ * one size and one anchor (tests/world/effects/censer-setting.test.ts), so the puff lies as it lay.
+ */
+export const PUFF_FRAME = `${CENSER_PART}/curls-inked`;
 
 /**
  * The blight line's puff and its spread (Plague Hide: a puff of spores when the knight is hurt, mutation.ts

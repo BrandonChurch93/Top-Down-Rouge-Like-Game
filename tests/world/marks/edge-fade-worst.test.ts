@@ -24,6 +24,15 @@
 // became 182 (37), and the crowd ruled on 152 became 166. The lead's ruling of 12:26 PM MT: "That rise is
 // named in the status as the price of the cure."
 //
+// LAW 3 ON A RING (Dec 7, 2026; edge-fade.ts, "ON THE RING'S OWN CORNERS"; the lead's word of 4:09 PM MT:
+// "sectors on the rings own corners and the straight runs on its own sides"): a fade on a ring is a run a
+// step of the ring's corners, and a run that does not end in nothing is two parts (the flat box under its
+// fading one); so the tables below were recorded anew: along the outline under a cap 40-46 parts became
+// 114-130 (MORE than the square cut's 58-62 now), over the band 160-200 became 352-368, the dearest crowd
+// along the outline 182 (37 bodies) became 341 (40), and the crowd ruled on 166 became 314. The square
+// counts are as they were but the dearest crowd's, which is another crowd. THE PRICE OF THAT CURE, said
+// in the report (MARKS 120) and asked of the lead there.
+//
 // HELD: the counts of the day, part for part (the report: the square cut as counted for MARKS 108; the fade
 // since the cure of Dec 7, 2026, 5:20 AM MT, the fading box of src/world/marks/edge-fade.ts, MARKS 111:
 // before it the fade was the steps of box-fade.ts, 300 to 356 parts along the outline under a cap, 1,063 to
@@ -36,6 +45,7 @@ import { cardOf, paintNumbers } from '../../../src/world/marks/index';
 import { ACCENT_TICKS, EDGE_FADE } from '../../../src/world/marks/numbers';
 import { edgesLess } from '../../../src/world/marks/paint';
 import { item, recorder, type Part } from './raster';
+import { leastTimes } from './least-time';
 import { READ_LIMIT_MS } from './limits';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
@@ -91,31 +101,33 @@ const count = (boxes: readonly LaidBox[]): { square: number; faded: number } => 
 // The counts of the day (the head), the caps in the order of CAPS.
 const WHOLE = 16;
 const ALONG: Record<string, { square: number; faded: number }> = {
-  cap_phone: { square: 62, faded: 44 },
-  cap_ipad: { square: 58, faded: 44 },
-  cap_event_phone: { square: 58, faded: 44 },
-  cap_computer: { square: 58, faded: 40 },
-  cap_event_ipad: { square: 58, faded: 40 },
-  cap_event_computer: { square: 62, faded: 46 },
+  cap_phone: { square: 62, faded: 130 },
+  cap_ipad: { square: 58, faded: 126 },
+  cap_event_phone: { square: 58, faded: 126 },
+  cap_computer: { square: 58, faded: 122 },
+  cap_event_ipad: { square: 58, faded: 122 },
+  cap_event_computer: { square: 62, faded: 114 },
 };
 const OVER: Record<string, { square: number; faded: number }> = {
-  cap_phone: { square: 1020, faded: 160 },
-  cap_ipad: { square: 104, faded: 192 },
-  cap_event_phone: { square: 104, faded: 192 },
-  cap_computer: { square: 128, faded: 182 },
-  cap_event_ipad: { square: 128, faded: 182 },
-  cap_event_computer: { square: 108, faded: 200 },
+  cap_phone: { square: 1020, faded: 360 },
+  cap_ipad: { square: 104, faded: 360 },
+  cap_event_phone: { square: 104, faded: 360 },
+  cap_computer: { square: 128, faded: 352 },
+  cap_event_ipad: { square: 128, faded: 352 },
+  cap_event_computer: { square: 108, faded: 368 },
 };
 // The dearest count of bodies along the outer outline by its faded parts, of every count from one to the
 // largest cap; and the crowd that was the dearest by the steps of before, which the lead's ruling of
 // Dec 7, 2026, 5:20 AM MT was made on ("24 along the rim").
-const DEAREST = { n: 37, square: 1219, faded: 182 } as const;
-const RULED_ON = { n: 24, square: 1030, faded: 166 } as const;
+const DEAREST = { n: 40, square: 1130, faded: 341 } as const;
+const RULED_ON = { n: 24, square: 1030, faded: 314 } as const;
 // THE WORK OF THE LAYING, IN TIME (MEASURED on a page of the day, Dec 7, 2026, software card: with the
 // largest cap of a window over the band the faded laying took 57 ms a picture where the square one took 9:
 // the reading of the boxes grew with the square of the crowd). No law of the game: a guard of the test's
-// own. How many times each laying is timed (the middle one counts), and how many times the square laying's
-// time the faded one may take, the crowd being the largest cap over the band.
+// own. How many rounds the two layings are timed, in turn, the least time of each counting (./least-time,
+// MARKS 157: until then each was timed so many times on end and the middle counted, and the clause of 24
+// bodies was red three times in a list run side by side, green alone each time), and how many times the
+// square laying's time the faded one may take, the crowd being the largest cap over the band.
 const TIMED = 9;
 const TIMES_SQUARE = 2;
 // THE LAYING WITH BODIES ALONG THE OUTLINE (the lead's ruling of Dec 7, 2026, 12:26 PM MT: "the time of the
@@ -125,18 +137,10 @@ const TIMES_SQUARE = 2;
 // here from under 1 ms to 6. How many milliseconds more than the square laying of the same crowd the faded
 // one may take, the crowd being the one ruled on and the dearest. A guard of the test's own machine: red at
 // 3.4 and 5.6 over (the red rev, ceiling 1), and after the cure of the time 0.4 to 1.6 over from run to run
-// (the first runs of a code are its slowest, and nine are timed), so the ceiling stands at 2.
+// (the first runs of a code are its slowest, and nine are timed), so the ceiling stands at 2. Those figures
+// are of the middle time; by the least time of MARKS 157 the faded laying stands nearer the square one, and
+// the ceiling is left where it was.
 const OVER_SQUARE_MS = 2;
-/** The middle time of `TIMED` runs of a piece of work, in milliseconds of the test's own machine. */
-function middle(work: () => void): number {
-  const took: number[] = [];
-  for (let i = 0; i < TIMED; i++) {
-    const t = performance.now();
-    work();
-    took.push(performance.now() - t);
-  }
-  return took.sort((a, b) => a - b)[TIMED >> 1]!;
-}
 
 describe('the worst rim of the game with and without the fade, in parts (the Quake Stomp\'s tell under each cap of bodies)', () => {
   it('the mark is the kit card\'s: a band from its inner radius to the ring wall with its gap, and its outline is whole with nobody on it', () => {
@@ -183,8 +187,7 @@ describe('the worst rim of the game with and without the fade, in parts (the Qua
       const boxes = along(crowd.n, OUTER + N.outsetL);
       lay(boxes, 0);
       lay(boxes, EDGE_FADE.steps);
-      const square = middle(() => lay(boxes, 0));
-      const faded = middle(() => lay(boxes, EDGE_FADE.steps));
+      const [square, faded] = leastTimes([() => lay(boxes, 0), () => lay(boxes, EDGE_FADE.steps)], TIMED) as [number, number];
       expect(faded, `faded ${faded.toFixed(2)} ms, square ${square.toFixed(2)} ms`).toBeLessThanOrEqual(square + OVER_SQUARE_MS);
     });
   }
@@ -194,8 +197,7 @@ describe('the worst rim of the game with and without the fade, in parts (the Qua
     // Once each before the count, so that neither pays for the first run of its code.
     lay(boxes, 0);
     lay(boxes, EDGE_FADE.steps);
-    const square = middle(() => lay(boxes, 0));
-    const faded = middle(() => lay(boxes, EDGE_FADE.steps));
+    const [square, faded] = leastTimes([() => lay(boxes, 0), () => lay(boxes, EDGE_FADE.steps)], TIMED) as [number, number];
     expect(faded, `faded ${faded.toFixed(2)} ms, square ${square.toFixed(2)} ms`).toBeLessThanOrEqual(square * TIMES_SQUARE);
   });
 });

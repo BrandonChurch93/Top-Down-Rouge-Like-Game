@@ -1,0 +1,80 @@
+KIT 111, THE RED, written 8:08 PM MT by the clock, Dec 7, 2026, before the cure.
+THE TREE: 96f838045e8b53469acac200fab149be0fcff595 (KIT 110, handed in; main d84a114ef638213131950148c2f37b699f84ab89 with a015b1f7 merged in) with the two tests changed and nothing else.
+WHY: KIT 110 holds the row well.art.chosen.lock on the list of the undrawn, so it is of the menus and let go at a land's load. The second screens helper's binder (aeb08e57, built ahead, READ by gh api and not fetched: src/ui/binders/chest.ts l.975 LOCK_WELL = `${CHOSEN_WELL}.lock`, l.983 layLockWell) gives a locked tile that name where the register holds the row. The kit's check and tests/world/kit/ui_kit.let_go.test.ts see a name only where it is written whole. REASONED, not run (no tree here holds both): his piece over KIT 110 alone draws a let-go picture on a ride's screen and nothing of the kit goes red. The lead, 8:07 PM MT: "QUESTION 1: YES, the child first, the lock held for a ride."
+
+=== npx vitest run tests/world/kit/ui_kit.lock.test.ts tests/world/kit/ui_kit.let_go.test.ts (the tests as they will stand, before the cure: 2 failed, 12 passed), MEASURED ===
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.lock.test.ts (4 tests | 1 failed) 31ms
+   ❯ the chosen tile of the chest's locks: the large picture rides while the layouts name it, its cut stands beside it and is held for a ride before the binder's piece joins (4)
+     ✓ builds with no fault; the carried layouts of the locks name the menus' picture on a screen of a ride, so it is held through a ride and ships as it is cut, a PNG 13ms
+     × holds a row of the cut: a piece of its own file from the kit's own picture, not approved, its well the large picture's, laid by the chest's binder and by no layout, off the list of the undrawn and held through a ride as its waiter holds it 7ms
+     ✓ cuts it once, from the large picture's own px, to the widest draw of a tile of the locks: no smaller than any tile of a judged window, smaller than the large picture, its sides and its well in the large picture's proportion 5ms
+     ✓ is in the pack as committed, as it is built, and the large picture there as a PNG 4ms
+ ❯ tests/world/kit/ui_kit.let_go.test.ts (10 tests | 1 failed) 9077ms
+   ❯ the pictures a ride's screen waits for and no code draws yet are let go (5)
+     × the list is the lead's four and not the lock's cut, each with his ruling, what proves it undrawn and what takes it off the list 10ms
+     ✓ each is a row a ride's screen waits for, named by no carried layout, and it is held for the menus, the pack's word too 913ms
+     ✓ no other row of the register names one of them in a field, as banner.danger names its taller plate; and that plate and the three the show draws stay of a run 9ms
+     ✓ no file of code under src names one of them by its whole name 2047ms
+     ✓ the working out refuses a list that is no longer true: a name with no row, one nothing waits for, one another row names 5101ms
+   ✓ the kept chest ribbon, which the composer lays as its tall kind, is let go (5)
+     ✓ the script reads the composer's own table of tall kinds, and the table names the tall ribbon on every screen of a ride that lays the kept one 0ms
+     ✓ every such plate of those screens has a box, so the composer's swap takes it (src/ui/strip-words.ts tallKinds leaves a plate with no box as laid) 43ms
+     ✓ the register holds both pictures, the tall one the higher, as the composer asks before it swaps 0ms
+     ✓ the kept file is held for the menus by both its rows, the tall one for a run; no screen over a land lays the kept one 908ms
+     ✓ on a made tree: a screen of a ride that lays the kept plate with no tall kind in the table holds it for a run, and with one holds the tall picture 42ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.let_go.test.ts > the pictures a ride's screen waits for and no code draws yet are let go > the list is the lead's four and not the lock's cut, each with his ruling, what proves it undrawn and what takes it off the list
+AssertionError: expected [ 'icon.chevrons.danger', …(4) ] to deeply equal [ 'icon.chevrons.danger', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "icon.chevrons.danger",
+    "icon.guide_arrow.elite",
+    "light.ray.not_approved",
+    "plate.boss_name.tall",
++   "well.art.chosen.lock",
+  ]
+
+ ❯ tests/world/kit/ui_kit.let_go.test.ts:81:48
+     79|   it('the list is the lead\'s four and not the lock\'s cut, each with …
+     80|     expect(NOT_DRAWN_YET, 'pipeline/art/ui_kit.mjs exports NOT_DRAWN_Y…
+     81|     expect(Object.keys(NOT_DRAWN_YET!).sort()).toEqual(NOT_DRAWN);
+       |                                                ^
+     82|     expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_LOCK);
+     83|     for (const [name, row] of Object.entries(NOT_DRAWN_YET!)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/world/kit/ui_kit.lock.test.ts > the chosen tile of the chest's locks: the large picture rides while the layouts name it, its cut stands beside it and is held for a ride before the binder's piece joins > holds a row of the cut: a piece of its own file from the kit's own picture, not approved, its well the large picture's, laid by the chest's binder and by no layout, off the list of the undrawn and held through a ride as its waiter holds it
+AssertionError: NOT_DRAWN_YET: well.art.chosen.lock: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/world/kit/ui_kit.lock.test.ts:114:101
+    112|     expect(row.awaited_by ?? []).toEqual([SCREEN]);
+    113|     // KIT 111: a painter may draw it as soon as the register holds it…
+    114|     expect(Object.hasOwn(NOT_DRAWN_YET as Record<string, unknown>, LOC…
+       |                                                                                                     ^
+    115|     expect(row.hold).toBe(RUN);
+    116|     expect(row.hold).not.toBe(MENUS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 12 passed (14)
+   Start at  03:07:37
+   Duration  13.34s (import 52%, tests 47%, transform 1%)
+
+exit 1

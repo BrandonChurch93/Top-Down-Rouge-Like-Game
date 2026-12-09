@@ -25,12 +25,20 @@
 //      prompt, no charge is spent, the cards are as they were, the same hand stands at rest.
 //   7. CONFIRM ACTS ON THE RING: with the ring on CANCEL it cancels (no charge spent); with the ring on BANISH
 //      it banishes (the prompt closes, the charge is spent, the hand stands).
+//   8. THE CAPS OF THE TWO BUTTONS (the lead's order of Dec 7, 2026, 9:45 PM MT; his ruling of Dec 6, 10:23 PM
+//      MT: "CANCEL the cap of Back always, BANISH the cap of the confirm key only in focus"; "by the finger no
+//      cap is drawn"), read by the page's door `capsShown` against the build's file of the window's shape
+//      (src/ui/layouts/banish_confirm/banish_new_not_approved_<shape>.json): with the ring on CANCEL the cap
+//      of the device pressed by stands on CANCEL alone; with the ring on BANISH on both; back on CANCEL on
+//      CANCEL alone again; after a press of the mouse on no control, the keyboard's cap on CANCEL alone; after
+//      a finger's, none; and the prompt stands through both. A shape whose file holds no caps shows none at all.
 // Last line: `banish-panel: PASS` or `banish-panel: FAIL`; exit code 0 only on PASS.
 import { createHash } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { config } from '../../tools/lib.mjs';
+import { STALL_WATCH, stallsHeld, stallsOf } from './stall-watch.mjs';
 import { trueWindow } from './true-window.mjs';
 
 // The check's own patience, in ms (no number of the game): each wait's far limit, and the rest between two askings.
@@ -46,6 +54,10 @@ const CARD = 'card:0';
 const CANCEL = 'run.card.cancel';
 const CONFIRM = 'run.card.banish_confirm';
 const TWO = [CANCEL, CONFIRM];
+/** The pointer of the check's own presses on no control (its number is the check's own). */
+const POINTER = 7;
+/** The places tried across and down the picture for one that lies on no control (the check's own). */
+const GRID = 24;
 /** The keys of the plan's default map (game-plan/GAME-PLAN-settings.md l.276 to l.295), by what they do. */
 const KEYS = { back: 'Escape', banish: 'KeyB', hold: 'KeyH', confirm: 'Enter', left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown' };
 /** The Gamepad API's standard mapping, as the page reads it (src/app/inputs/gamepad.ts `PAD`), and how many buttons a standard controller has. */
@@ -76,9 +88,9 @@ const WATCH_SCRIPT = `(() => {
         } else if (state.run.overlay !== null && state.run.overlay.kind === 'hand') W.met = true;
       }
     } catch (e) { W.faults.push(String(e && e.message ? e.message : e).slice(0, 200)); }
-    requestAnimationFrame(look);
+    (window.__watchRaf ?? requestAnimationFrame)(look);
   };
-  requestAnimationFrame(look);
+  (window.__watchRaf ?? requestAnimationFrame)(look);
 })()`;
 
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? null;
@@ -91,6 +103,8 @@ ensureBuilt();
 const site = await serveDist();
 const { browser, drawing } = await launch({});
 let bad = 0;
+/** The stalls of each window's ride, said before the last line (tests/app/stall-watch.mjs). */
+const stallLines = [];
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`banish-panel: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
 console.log(`banish-panel: drawing with ${drawing}; pressed by ${by}`);
 
@@ -99,6 +113,7 @@ try {
   if (typeof win !== 'object') throw new Error(`No window named ${name} in config/showcase.json.`);
   // The window as its device opens it: the points, the px a point and the touch of its family (tests/app/true-window.mjs).
   const context = await browser.newContext(trueWindow(name).context);
+  await context.addInitScript(STALL_WATCH);
   await context.addInitScript(WATCH_SCRIPT);
   const page = await context.newPage();
   const faults = [];
@@ -176,6 +191,29 @@ try {
     await pictures(AFTER);
     return up;
   };
+  /** The caps the page draws on the prompt's two buttons, as "control part", sorted (the hand behind the panel keeps the caps of its own cards and tools: not the prompt's). */
+  const capsNow = async () => (await page.evaluate(() => window.game.capsShown())).filter((c) => TWO.includes(c.on)).map((c) => `${c.on} ${c.part}`).sort();
+  /** A press and a lift of a pointer on a place of the picture that lies on no control; false where there is none. */
+  const pressNowhere = async (pointerType) => {
+    const done = await page.evaluate(({ pointerType, pointer, grid }) => {
+      const canvas = document.getElementById('stage');
+      if (!canvas) return false;
+      const boxes = window.game.controls();
+      for (let j = 1; j < grid; j++) for (let i = 1; i < grid; i++) {
+        const [x, y] = [canvas.width * i / grid, canvas.height * j / grid];
+        if (boxes.some((b) => x >= b.x && x <= b.x + b.width && y >= b.y && y <= b.y + b.height)) continue;
+        const r = canvas.getBoundingClientRect();
+        const at = { clientX: r.left + r.width * x / canvas.width, clientY: r.top + r.height * y / canvas.height };
+        const made = (type) => new PointerEvent(type, { pointerId: pointer, pointerType, isPrimary: true, bubbles: true, cancelable: true, button: 0, ...at });
+        canvas.dispatchEvent(made('pointerdown'));
+        window.dispatchEvent(made('pointerup'));
+        return true;
+      }
+      return false;
+    }, { pointerType, pointer: POINTER, grid: GRID });
+    await pictures(AFTER);
+    return done;
+  };
   const same = (a, b) => a.hand === b.hand && a.cards === b.cards && a.charges === b.charges;
   const stands = (r) => r.hand !== null && r.part === 'rest' && !r.paused && r.ask === null && r.screen === 'level_up';
   const brief = (r) => (r === null || r === undefined ? null : { screen: r.screen, mode: r.mode, ask: r.ask, focus: r.focus, part: r.part, paused: r.paused, charges: r.charges });
@@ -186,6 +224,18 @@ try {
   // The window is the judged one AS ITS DEVICE OPENS IT (tests/app/true-window.mjs): the family the page lays is the window's own.
   const laidFamily = await page.evaluate(() => window.game.layout().family);
   say(laidFamily === trueWindow(name).family, `${name}: the page lays the family of the window, ${trueWindow(name).family} (it lays ${laidFamily})`);
+  // The caps the build laid on the two buttons for this shape, read off its own file: by button, by device, the cap's part; none on a shape that holds none.
+  const builtFile = JSON.parse(readFileSync(new URL(`../../src/ui/layouts/banish_confirm/banish_new_not_approved_${trueWindow(name).family}.json`, import.meta.url), 'utf8'));
+  const everyEl = (els) => els.flatMap((el) => [el, ...everyEl(el.children ?? [])]);
+  const capPart = (id, device) => {
+    const button = everyEl(builtFile.elements).filter((el) => el.text_key === id).pop();
+    const cap = button === undefined ? undefined : (button.children ?? []).find((kid) => kid.name === `${button.name} cap ${device}`);
+    return cap === undefined ? null : `${id} ${cap.part}`;
+  };
+  const capped = capPart(CANCEL, by) !== null;
+  /** What the ruling asks to stand: Back's cap on CANCEL, and the confirm's on BANISH where the ring is said to stand on it. */
+  const asked = (device, ringOnConfirm) => (!capped || device === null ? [] : [capPart(CANCEL, device), ...(ringOnConfirm ? [capPart(CONFIRM, device)] : [])].sort());
+  const sameCaps = (got, want) => JSON.stringify(got) === JSON.stringify(want);
   const met = began === true && await atRest();
   const before = met ? await read() : null;
   say(met && before !== null && before.mode === 'pick', `${name}: the first hand stands at rest and waits for nothing (${JSON.stringify(brief(before))})`);
@@ -216,9 +266,17 @@ try {
     if (up) {
       // 4 and 5. The walk and the two pictures. Whatever stood, the ring is brought to CANCEL first where a step can.
       const onCancel = await still('ring-on-cancel');
+      const capsFirst = await capsNow();
       const right = await press('right');
       const onBanish = await still('ring-on-banish');
+      const capsRight = await capsNow();
       const left = await press('left');
+      const capsLeft = await capsNow();
+      // 8. The caps, by the ring.
+      console.log(`banish-panel: NOTE  ${name}: the build's file of ${trueWindow(name).family} ${capped ? `lays the caps (${capPart(CANCEL, by)}; ${capPart(CONFIRM, by)})` : 'lays no caps: none is asked'}.`);
+      say(first.focus === CANCEL && sameCaps(capsFirst, asked(by, false)), `${name}: with the ring on CANCEL the cap of Back stands on CANCEL alone (${JSON.stringify(capsFirst)})`);
+      say(right.focus === CONFIRM && sameCaps(capsRight, asked(by, true)), `${name}: with the ring on BANISH the cap of the confirm stands on BANISH beside Back's on CANCEL (${JSON.stringify(capsRight)})`);
+      say(left.focus === CANCEL && sameCaps(capsLeft, asked(by, false)), `${name}: the ring back on CANCEL, the cap of the confirm is gone (${JSON.stringify(capsLeft)})`);
       say(first.focus === CANCEL && right.focus === CONFIRM, `${name}: Right from CANCEL is BANISH (${JSON.stringify({ from: first.focus, to: right.focus })})`);
       say(right.focus === CONFIRM && left.focus === CANCEL, `${name}: Left from BANISH is CANCEL (${JSON.stringify({ from: right.focus, to: left.focus })})`);
       const walked = [];
@@ -226,6 +284,18 @@ try {
       const off = walked.filter((w) => !TWO.includes(w.focus));
       say(off.length === 0 && new Set(walked.map((w) => w.focus)).size === TWO.length, `${name}: through ${WALK.length} steps of Left, Right, Up and Down the ring stood on the two buttons alone, and on both (${JSON.stringify(off.length === 0 ? walked.map((w) => w.focus === CANCEL ? 'C' : 'B').join('') : off.slice(0, 4))})`);
       say(onCancel !== onBanish && !onCancel.startsWith('fault') && !onBanish.startsWith('fault') && first.focus === CANCEL && right.focus === CONFIRM, `${name}: the picture with the ring on CANCEL is not the picture with the ring on BANISH (${onCancel.slice(0, 12)}, ${onBanish.slice(0, 12)})`);
+
+      // 8. The caps, by the pointer: a press on no control, by the mouse and by a finger; the ring is put on BANISH first, so each has a cap to take away.
+      let ring = await read();
+      for (let i = 0; i < TWO.length && ring.focus !== CONFIRM; i++) ring = await press('right');
+      const moused = await pressNowhere('mouse');
+      const capsMouse = await capsNow();
+      const afterMouse = await read();
+      say(moused && ring.focus === CONFIRM && afterMouse.ask !== null && sameCaps(capsMouse, asked('keys', false)), `${name}: after a press of the mouse on no control the keyboard's cap of Back stands on CANCEL alone, and the prompt stands (${JSON.stringify({ caps: capsMouse, ask: afterMouse.ask })})`);
+      const fingered = await pressNowhere('touch');
+      const capsFinger = await capsNow();
+      const afterFinger = await read();
+      say(fingered && afterFinger.ask !== null && sameCaps(capsFinger, asked(null, false)), `${name}: after a finger's press on no control no cap stands, and the prompt stands (${JSON.stringify({ caps: capsFinger, ask: afterFinger.ask })})`);
 
       // 6. Back with the ring on BANISH. The ring is walked there by steps of Right until it says so, at most as many as the page has controls.
       let on = await read();
@@ -257,10 +327,12 @@ try {
   const told = await page.evaluate(() => window.__banishPanel);
   console.log(`banish-panel: NOTE  ${name}: the ride before the first hand was hastened by ${told.hastened} steps of the page's own core; the page paused itself on a stalled picture and was resumed ${told.resumed} times.`);
   say(faults.length === 0 && told.faults.length === 0, `${name}: the page threw nothing (${JSON.stringify([...faults, ...told.faults].slice(0, 3))})`);
+  stallsHeld(say, stallLines, 'banish-panel', name, await stallsOf(page));
   await context.close();
 } finally {
   await browser.close();
   await site.close();
 }
+for (const line of stallLines) console.log(line);
 console.log(`banish-panel: ${bad === 0 ? 'PASS' : 'FAIL'}`);
 process.exit(bad === 0 ? 0 : 1);

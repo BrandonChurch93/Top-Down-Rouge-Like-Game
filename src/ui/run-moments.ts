@@ -87,6 +87,17 @@ export interface RunFacts {
    * screens helper's binder.
    */
   handFocus?: { card: number } | { tool: string } | null;
+  /**
+   * THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS (the lead's ruling of Dec 6, 2026, 10:23 PM MT: "CANCEL the cap
+   * of Back always, BANISH the cap of the confirm key only in focus"; game-plan/SCREENS-run.md l.1050 to l.1051;
+   * "by the finger no cap is drawn"): `by` is the device whose caps are drawn, the keyboard's or the
+   * controller's; `on` is the control its ring stands on, by the control's id, null where no ring stands (a
+   * mouse). The page tells it (src/app/game.ts), the core keeps it while the prompt stands (src/app/core.ts
+   * `promptCaps`). The app's alone: no state of the rules, in no save. Null or absent: no cap is drawn (a
+   * finger; a state bound by hand). Drawn by src/ui/binders/level_up.ts `bindCaps`, over the pieces the second
+   * screens helper laid in the build's files of the prompt.
+   */
+  promptCaps?: { by: 'keys' | 'pad'; on: string | null } | null;
 }
 export type RunUiFacts = RunUi & RunFacts;
 

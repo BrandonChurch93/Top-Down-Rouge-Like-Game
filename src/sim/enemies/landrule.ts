@@ -135,12 +135,23 @@ function disksOf(shape: AnyShape): { x: number; y: number; r: number }[] {
 export function siteFree(state: State, footprint: HazardShape): boolean {
   // A shape with a hole is read whole, the hole filled (contract 3, wholeOf: wrong toward a site held back
   // only), the footprint asked for and every shape it is read against.
+  // NAMED, row O1850, the footprint asked for: FILLED. Why: no rule of this folder lays a footprint with a
+  // hole; were one asked, a wall to be, a site at rest or a mark that lies in its hole holds it back, which
+  // costs a follow-up and never a safe place (l.519, "If a follow-up cannot meet the tests, use the plain
+  // parent result").
   const shape = wholeOf(footprint);
   const disks = disksOf(shape);
   // Both ways (the box readers' table of Dec 3, 2026, work/INTEGRATION.md: a chain of discs leaves a box's
   // corners and the rim between two discs unread): the footprint's disks against the other shape, and the
   // other shape's against the footprint, each by the exact test of a shape and a disk. A disk or a point
   // is its own chain, so a footprint against one is read whole, corners and all.
+  // NAMED, row O1850, the shape it is read against: FILLED. Why, by what the shape is:
+  //  - a mark of an attack in its tell (l.519, "or obscure another mark"): its hole is the floor the mark
+  //    shows clear, the one place it leaves safe; an effect laid there stands on the way out and paints
+  //    over what the mark shows, so the hole is no room for a site: filled is the rule's own reading here;
+  //  - a rule's effect that stands, a site at rest, a wall to be: filled holds a site back and no more.
+  // The first hole on main, the Quake's strip of LA7 (the boss's, a mark that hurts and no solid), is not
+  // read here at all: see the PICK below.
   const meets = (holed: HazardShape): boolean => {
     const other = wholeOf(holed);
     return disks.some((d) => shapeTouches(other, d, d.r))
@@ -149,6 +160,13 @@ export function siteFree(state: State, footprint: HazardShape): boolean {
   for (const h of state.hazards) {
     // A solid to be or a standing one, of any owner: no rule's effect is laid where a wall rises.
     if (h.effect === 'solid' && (h.phase === 'tell' || h.phase === 'live') && meets(h.shape)) return false;
+    // PICK (ENEMIES-behaviours.md l.519, "or obscure another mark", names no owner of the mark): the marks
+    // of the enemies' own attacks, as built since siteFree was first written. A boss's mark that hurts bars
+    // no site, so the Quake's strip holds no foe's mark back. The plan's lines beside it (l.517): "Drop
+    // pending or live land effects on an arena boundary or stage end"; "arena helpers keep the plain attack
+    // unless the fight explicitly calls for the land variant". Whether a body of the field ever lays a
+    // rule's effect beside a boss's mark is not measured here. To undo: read every owner's mark in its
+    // tell at this line.
     if (h.owner !== 'enemies' || h.phase === 'spent') continue;
     if (typeof h.own['rule'] === 'string') {
       if (h.own['rest'] === true) {
@@ -209,6 +227,8 @@ export const carriesSnags = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, SNA
 export function restSite(state: State, ctx: Ctx, e: Pick<Enemy, 'id'>, rule: string, card: string | undefined, footprint: HazardShape, endAt: number, of: number): Hazard {
   const until = endAt + ctx.ticks(eliteAttackNumber(SHARED, 'snagSiteRest_s'));
   // The footprint that rests is the whole shape, a hole filled (wholeOf): only its reach is kept.
+  // NAMED, row O1850: FILLED. Why: l.523, "any intersection of shapes counts as the same site": the rest is
+  // of the site, and a site is where the shape reaches; siteFree reads the rest filled too.
   const shape = wholeOf(footprint);
   const at = disksOf(shape)[0]!;
   return addHazard(state, {

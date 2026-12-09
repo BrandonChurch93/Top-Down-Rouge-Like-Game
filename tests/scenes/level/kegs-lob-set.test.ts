@@ -15,7 +15,7 @@ import type { Hazard, SimEvent, State } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { POSE_ALOFT } from '../../../src/scenes/level/bodies';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { BEAT_STRIKE, KEG_BLAST, KEG_KIND, KEG_LOB, KEG_SET } from '../../../src/scenes/level/kegs';
+import { BEAT_STRIKE, KEG_BLAST, KEG_KIND, KEG_LOB, KEG_SET, isKegShadow } from '../../../src/scenes/level/kegs';
 import { FLAG } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -44,7 +44,9 @@ afterEach(() => {
   named = false;
 });
 
-const of = (list: readonly DrawItem[], look: string): DrawItem[] => list.filter((o) => o.kind === KEG_KIND && o.look === look);
+// A keg in the air is listed once more as its shadow, under the bodies (kegs.ts, KEG_SHADOW_FORM; the lead's
+// ruling of Dec 7, 2026, 4:20 PM MT; tests/scenes/level/keg-shadow.test.ts): this file counts the kegs.
+const of = (list: readonly DrawItem[], look: string): DrawItem[] => list.filter((o) => o.kind === KEG_KIND && o.look === look && !isKegShadow(o));
 /** A body of the list that is laid in the bodies' order by its place: not the struck part of one that winds up, and not one that winds up (it is laid over the pack). */
 const standsInOrder = (o: DrawItem): boolean => o.kind === 'enemy' && o.windPart !== true && o.wind === 0;
 

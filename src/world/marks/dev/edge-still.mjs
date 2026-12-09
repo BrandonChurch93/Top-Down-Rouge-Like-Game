@@ -71,7 +71,10 @@ try {
       // the picture as built, the edges' listing not laid (`off`) and laid uncut (`whole`) (dev/edges-game.ts).
       const walk = Math.max(0, Math.round(Number(a.walk ?? 0)));
       const walked = [];
-      for (let w = 0; w < walk; w++) for (const show of [null, 'off', 'whole']) walked.push([`walk-${String(w).padStart(2, '0')}${show ? `-${show}` : ''}`, { step: steps[0], walk: w }, show]);
+      // --lane-end round|square: the walk on a lane's end in place of the disk (dev/edge-lay.ts, LANE_END_LAY); the stills are named lane-<word>-walk-NN and FACTS.json says `laneEnd`.
+      const laneEnd = a['lane-end'] === 'round' || a['lane-end'] === 'square' ? a['lane-end'] : null;
+      if (a['lane-end'] !== undefined && laneEnd === null) throw new Error(`edge still: --lane-end ${a['lane-end']} is neither round nor square`);
+      for (let w = 0; w < walk; w++) for (const show of [null, 'off', 'whole']) walked.push([`${laneEnd ? `lane-${laneEnd}-` : ''}walk-${String(w).padStart(2, '0')}${show ? `-${show}` : ''}`, { step: steps[0], walk: w, ...(laneEnd ? { laneEnd } : {}) }, show]);
       // --worst N [--over] [--elite]: the worst rim of the game (dev/edge-lay.ts, WORST_LAY) with N plain hounds along its
       // outer outline (or over its band), five stills: as built, `off`, `whole`, `square`, `faded`.
       const worst = a.worst === undefined ? -1 : Math.max(0, Math.round(Number(a.worst)));
@@ -92,7 +95,8 @@ try {
       if (!['down', 'up', 'across', 'side', 'under', 'square', 'beside'].includes(closingWay)) throw new Error(`edge still: --closing-way ${closingWay} is no way of the closing lay`);
       for (let w = closingFrom; w < closingFrom + closing; w++) for (const show of closingShows) closings.push([`closing-${w < 0 ? 'm' : ''}${String(Math.abs(w)).padStart(2, '0')}${show ? `-${show}` : ''}`, { step: steps[0], closing: true, closingWay, walk: w }, show]);
       const shots = closing > 0 ? closings : worst >= 0 ? worsts : walk > 0 ? walked : crowd > 0 ? [['crowd', { step: steps[0], crowd }]] : [...steps.map((t) => [steps.length > 1 ? `cut-${t}` : 'cut', { step: t }]), ['nocut', { cut: false }]];
-      const bodies = closing > 0 ? 1 : 1 + (walk > 0 ? 3 : crowd);
+      // On a lane's end one walker (dev/edge-lay.ts, LANE_END_LAY); on the disk three.
+      const bodies = closing > 0 ? 1 : 1 + (walk > 0 ? (laneEnd ? 1 : 3) : crowd);
       for (const [shot, ask, show = null] of shots) {
         const asked = { land: floor.land, level: floor.level, lay: 'edge', pack: 'none', marks: 'live', still: true, place: floor.place, ...ask };
         const loaded = await page.evaluate((q) => window.packDev.load(q), asked);
@@ -108,7 +112,7 @@ try {
         if (!boxes.rider) throw new Error(`${file}: the view says no box of the knight`);
         if (worst < 0 && boxes.laid.length !== bodies) throw new Error(`${file}: the view says ${boxes.laid.length} boxes of bodies, not ${bodies}`);
         const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
-        facts.push({ file, name: floor.id, floor: floor.floor, window: name, width, height, shot, show, walk: ask.walk ?? null, way: ask.closingWay ?? null, worst: ask.worst ?? null, over: ask.over ?? null, bodiesDrawn: boxes.laid.length, pxPerL: px, rider: toPx(boxes.rider), maker: toPx(boxes.laid[0]), cover: boxes.cover ? boxes.cover.map(toPx) : null, at: loaded.packs, hazards: loaded.hazards, makers: loaded.makers, draws: cost.draws, indices: cost.indices, sha256: sha });
+        facts.push({ file, name: floor.id, floor: floor.floor, window: name, width, height, shot, show, walk: ask.walk ?? null, laneEnd: ask.laneEnd ?? null, way: ask.closingWay ?? null, worst: ask.worst ?? null, over: ask.over ?? null, bodiesDrawn: boxes.laid.length, pxPerL: px, rider: toPx(boxes.rider), maker: toPx(boxes.laid[0]), cover: boxes.cover ? boxes.cover.map(toPx) : null, at: loaded.packs, hazards: loaded.hazards, makers: loaded.makers, draws: cost.draws, indices: cost.indices, sha256: sha });
         console.log(`edge still: ${file} ${width}x${height}, ${loaded.hazards} hazards (${loaded.makers} of a body), ${cost.draws} draws ${cost.indices} indices, ${bytes.length} bytes, sha256 ${sha}`);
       }
     }

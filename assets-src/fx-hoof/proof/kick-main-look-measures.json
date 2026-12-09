@@ -1,0 +1,357 @@
+{
+ "main": "c367cc5158ffb162fb0c11c1d3a884822a9460e4",
+ "what": "the dev page of the effects on main itself: the hoof-dust's kick drawn by the game from main's own pack, beside the same main with the six frames of fx-hoof taken out of a copy of the pack",
+ "ticks_with_a_kick": [
+  13686,
+  13690,
+  13695,
+  13763,
+  13768,
+  13773
+ ],
+ "ticks_with_none": [
+  13684,
+  13702,
+  13780,
+  13790
+ ],
+ "windows": {
+  "wide": {
+   "said": "computer",
+   "size": [
+    1920,
+    1080
+   ],
+   "the_scan_tells_the_strides_at": [
+    13685,
+    13710,
+    13736,
+    13762
+   ],
+   "no_kick_ticks_are_pixel_for_pixel_one": true,
+   "kick_ticks_all_differ": true,
+   "px_that_differ_least_and_most": [
+    736,
+    1358
+   ],
+   "largest_box_of_the_px_that_differ": [
+    57,
+    38
+   ],
+   "near_px": 200,
+   "ticks_whose_count_is_the_count_of_dec_7": [
+    13684,
+    13702,
+    13780,
+    13790
+   ],
+   "ticks_whose_count_is_not": [
+    13686,
+    13690,
+    13695,
+    13763,
+    13768,
+    13773
+   ],
+   "on_a_kicks_ticks_the_count_parts_from_dec_7s_a_tick_earlier_by_px_least_and_most": [
+    1,
+    6
+   ],
+   "tick_by_tick": [
+    {
+     "tick": 13684,
+     "px_that_differ": 0,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 0,
+     "and_a_tick_earlier_there": 0
+    },
+    {
+     "tick": 13686,
+     "px_that_differ": 741,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 942,
+     "and_a_tick_earlier_there": 735,
+     "box_of_the_px_that_differ": {
+      "x": 1295,
+      "y": 870,
+      "w": 41,
+      "h": 30
+     },
+     "its_middle_from_the_windows_middle_px": {
+      "right": 355.5,
+      "down": 345.0
+     }
+    },
+    {
+     "tick": 13690,
+     "px_that_differ": 1173,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 1210,
+     "and_a_tick_earlier_there": 1170,
+     "box_of_the_px_that_differ": {
+      "x": 1294,
+      "y": 864,
+      "w": 52,
+      "h": 37
+     },
+     "its_middle_from_the_windows_middle_px": {
+      "right": 360.0,
+      "down": 342.5
+     }
+    },
+    {
+     "tick": 13695,
+     "px_that_differ": 1358,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 1337,
+     "and_a_tick_earlier_there": 1356,
+     "box_of_the_px_that_differ": {
+      "x": 1293,
+      "y": 864,
+      "w": 53,
+      "h": 37
+     },
+     "its_middle_from_the_windows_middle_px": {
+      "right": 359.5,
+      "down": 342.5
+     }
+    },
+    {
+     "tick": 13702,
+     "px_that_differ": 0,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 0,
+     "and_a_tick_earlier_there": 0
+    },
+    {
+     "tick": 13763,
+     "px_that_differ": 736,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 891,
+     "and_a_tick_earlier_there": 734,
+     "box_of_the_px_that_differ": {
+      "x": 927,
+      "y": 988,
+      "w": 44,
+      "h": 35
+     },
+     "its_middle_from_the_windows_middle_px": {
+      "right": -11.0,
+      "down": 465.5
+     }
+    },
+    {
+     "tick": 13768,
+     "px_that_differ": 1186,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 1213,
+     "and_a_tick_earlier_there": 1184,
+     "box_of_the_px_that_differ": {
+      "x": 924,
+      "y": 982,
+      "w": 57,
+      "h": 38
+     },
+     "its_middle_from_the_windows_middle_px": {
+      "right": -7.5,
+      "down": 461.0
+     }
+    },
+    {
+     "tick": 13773,
+     "px_that_differ": 1225,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 1161,
+     "and_a_tick_earlier_there": 1224,
+     "box_of_the_px_that_differ": {
+      "x": 924,
+      "y": 982,
+      "w": 56,
+      "h": 38
+     },
+     "its_middle_from_the_windows_middle_px": {
+      "right": -8.0,
+      "down": 461.0
+     }
+    },
+    {
+     "tick": 13780,
+     "px_that_differ": 0,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 0,
+     "and_a_tick_earlier_there": 0
+    },
+    {
+     "tick": 13790,
+     "px_that_differ": 0,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 0,
+     "and_a_tick_earlier_there": 0
+    }
+   ]
+  },
+  "phoneUpright": {
+   "said": "upright phone",
+   "size": [
+    1179,
+    2556
+   ],
+   "the_scan_tells_the_strides_at": [
+    13685,
+    13710,
+    13736,
+    13762
+   ],
+   "no_kick_ticks_are_pixel_for_pixel_one": true,
+   "kick_ticks_all_differ": true,
+   "px_that_differ_least_and_most": [
+    1052,
+    1950
+   ],
+   "largest_box_of_the_px_that_differ": [
+    68,
+    47
+   ],
+   "near_px": 200,
+   "ticks_whose_count_is_the_count_of_dec_7": [
+    13684,
+    13702,
+    13780,
+    13790
+   ],
+   "ticks_whose_count_is_not": [
+    13686,
+    13690,
+    13695,
+    13763,
+    13768,
+    13773
+   ],
+   "on_a_kicks_ticks_the_count_parts_from_dec_7s_a_tick_earlier_by_px_least_and_most": [
+    0,
+    4
+   ],
+   "tick_by_tick": [
+    {
+     "tick": 13684,
+     "px_that_differ": 0,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 0,
+     "and_a_tick_earlier_there": 0
+    },
+    {
+     "tick": 13686,
+     "px_that_differ": 1052,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 1363,
+     "and_a_tick_earlier_there": 1048,
+     "box_of_the_px_that_differ": {
+      "x": 637,
+      "y": 2089,
+      "w": 50,
+      "h": 35
+     },
+     "its_middle_from_the_windows_middle_px": {
+      "right": 72.5,
+      "down": 828.5
+     }
+    },
+    {
+     "tick": 13690,
+     "px_that_differ": 1717,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 1770,
+     "and_a_tick_earlier_there": 1716,
+     "box_of_the_px_that_differ": {
+      "x": 656,
+      "y": 2081,
+      "w": 63,
+      "h": 45
+     },
+     "its_middle_from_the_windows_middle_px": {
+      "right": 98.0,
+      "down": 825.5
+     }
+    },
+    {
+     "tick": 13695,
+     "px_that_differ": 1950,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 1915,
+     "and_a_tick_earlier_there": 1947,
+     "box_of_the_px_that_differ": {
+      "x": 680,
+      "y": 2081,
+      "w": 64,
+      "h": 45
+     },
+     "its_middle_from_the_windows_middle_px": {
+      "right": 122.5,
+      "down": 825.5
+     }
+    },
+    {
+     "tick": 13702,
+     "px_that_differ": 0,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 0,
+     "and_a_tick_earlier_there": 0
+    },
+    {
+     "tick": 13763,
+     "px_that_differ": 1056,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 1309,
+     "and_a_tick_earlier_there": 1055,
+     "box_of_the_px_that_differ": {
+      "x": 646,
+      "y": 2231,
+      "w": 54,
+      "h": 41
+     },
+     "its_middle_from_the_windows_middle_px": {
+      "right": 83.5,
+      "down": 973.5
+     }
+    },
+    {
+     "tick": 13768,
+     "px_that_differ": 1746,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 1781,
+     "and_a_tick_earlier_there": 1742,
+     "box_of_the_px_that_differ": {
+      "x": 672,
+      "y": 2223,
+      "w": 68,
+      "h": 47
+     },
+     "its_middle_from_the_windows_middle_px": {
+      "right": 116.5,
+      "down": 968.5
+     }
+    },
+    {
+     "tick": 13773,
+     "px_that_differ": 1822,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 1707,
+     "and_a_tick_earlier_there": 1822,
+     "box_of_the_px_that_differ": {
+      "x": 667,
+      "y": 2223,
+      "w": 68,
+      "h": 47
+     },
+     "its_middle_from_the_windows_middle_px": {
+      "right": 111.5,
+      "down": 968.5
+     }
+    },
+    {
+     "tick": 13780,
+     "px_that_differ": 0,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 0,
+     "and_a_tick_earlier_there": 0
+    },
+    {
+     "tick": 13790,
+     "px_that_differ": 0,
+     "px_that_differed_on_dec_7_with_the_grafted_pack": 0,
+     "and_a_tick_earlier_there": 0
+    }
+   ]
+  }
+ },
+ "strip": {
+  "file": "assets-src/fx-hoof/proof/Dusk Knight - The Badgers hoof-dust drawn by the game on main c367cc51 from mains own pack, beside the same main with no frame of it, computer and upright phone at true size - 1746x1236.png",
+  "size": [
+   1746,
+   1236
+  ],
+  "bytes": 2435140,
+  "every_cell_differs_between_its_two_rows": true
+ }
+}

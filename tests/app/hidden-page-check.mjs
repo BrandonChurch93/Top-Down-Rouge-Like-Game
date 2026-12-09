@@ -25,6 +25,7 @@ if (typeof globalThis.WebSocket !== 'function') {
 
 const { findBrowser, serveDist } = await import('../../tools/browser.mjs');
 const { at } = await import('../../tools/lib.mjs');
+const { STALL_WATCH, stallsHeld } = await import('./stall-watch.mjs');
 
 const RED = process.argv.slice(2).includes('red');
 const NAME = RED ? 'hidden-page-check (red control)' : 'hidden-page-check';
@@ -35,6 +36,8 @@ mkdirSync(profile, { recursive: true });
 const site = await serveDist(at('dist'));
 
 let bad = 0;
+/** The stalls of the live page's ride, said before the last line (tests/app/stall-watch.mjs). */
+const stallLines = [];
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`${NAME}: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
 /** The check's own waits, in milliseconds of the machine: no number of the game. */
 const WAIT_MS = RED ? 3000 : 20000;
@@ -87,7 +90,7 @@ const DEAF = `for (const [where, type] of [[document, 'visibilitychange'], [wind
 const SEEN = `window.seen = []; document.addEventListener('visibilitychange', () => window.seen.push(document.visibilityState), true); window.addEventListener('pagehide', () => window.seen.push('pagehide'), true);`;
 
 /** A tab: its target, and a way to ask its page. */
-async function tab(targetId) {
+async function tab(targetId, stalls = false) {
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
   await send('Runtime.enable', {}, sessionId);
   await send('Network.enable', {}, sessionId);
@@ -95,6 +98,8 @@ async function tab(targetId) {
   // First set, first told: the page's account stands whether or not the control then stops the event.
   await send('Page.addScriptToEvaluateOnNewDocument', { source: SEEN }, sessionId);
   if (RED) await send('Page.addScriptToEvaluateOnNewDocument', { source: DEAF }, sessionId);
+  // The live page's stalls (tests/app/stall-watch.mjs): watched where the clock steps the ride.
+  if (stalls) await send('Page.addScriptToEvaluateOnNewDocument', { source: STALL_WATCH }, sessionId);
   const ask = async (expression) => {
     const answer = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId);
     if (answer.exceptionDetails) throw new Error(`The page threw at ${expression.slice(0, 80)}: ${answer.exceptionDetails.exception?.description ?? answer.exceptionDetails.text}`);
@@ -177,7 +182,7 @@ try {
   // 4. The page ended while hidden; the live page opened again in a new tab of the same profile.
   await send('Target.closeTarget', { targetId: a.targetId });
   const { targetId: third } = await send('Target.createTarget', { url: 'about:blank', newWindow: false, background: false });
-  const c = await tab(third);
+  const c = await tab(third, true);
   const again = await c.load(LIVE);
   const keptAgain = (await c.ask(KEPT)).filter((r) => r.why === 'background');
   const main = await c.ask(`(async () => { const g = window.game; g.pressControl('menu.title.main_menu'); await g.draw(); return g.screen(); })()`);
@@ -202,6 +207,7 @@ try {
   say(live.id === 'title' && live.moment === 'first_ride' && riding && liveHid && livePaused && liveWrote && same(liveLater, liveRide),
     `the live page, hidden while its ride ran by the clock: paused, saved for "background", and nothing steps after: ${JSON.stringify({ live, ride: liveRide, kept: (await c.ask(KEPT)).filter((r) => r.why === 'background') })}`);
 
+  stallsHeld(say, stallLines, NAME, 'the live page', await c.ask('window.__stalls ?? null').catch(() => null));
   if (RED) console.log(`${NAME}: the events kept from the pages: ${JSON.stringify(await c.ask('window.stopped ?? []'))}`);
   say(faults.length === 0, `no fault of the page${faults.length ? ': ' + faults.join(' | ').slice(0, 400) : ''}`);
   say(outside.length === 0, `nothing asked of another site${outside.length ? ': ' + outside.join(', ') : ''}`);
@@ -215,6 +221,7 @@ try {
   await site.close();
   rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: LOOK_MS });
 }
+for (const line of stallLines) console.log(line);
 if (RED) {
   console.log(`${NAME}: ${bad > 0 ? `${bad} FAILED, as it must with the page deaf to its hiding: the check sees the wiring` : 'NOTHING FAILED: the check does not see the wiring'}`);
   process.exit(bad > 0 ? 0 : 1);

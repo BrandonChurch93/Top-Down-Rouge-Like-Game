@@ -1,0 +1,331 @@
+{
+ "pack": "status",
+ "packer": 1,
+ "format": "png",
+ "pxPerL": 147.06633722641214,
+ "note": "DEV ALONE: the five status marks cut by src/world/marks/dev/status-cut.mjs from the two references of Dec 3, 2026 (generated pictures, their rows in ASSETS.md; working pictures, not approved). No pack of the game holds them; a dev page enters this list by hand. The sheets builder packs them in the pack he picks after the lead has looked.",
+ "sheets": [
+  {
+   "file": "bleed.png",
+   "width": 32,
+   "height": 48,
+   "bytes": 2845,
+   "sha256": "e02e41f16fd02a252d682a34c38de2c381f88b8c549b4640f2620ab1bc615ab1"
+  },
+  {
+   "file": "burn.png",
+   "width": 48,
+   "height": 59,
+   "bytes": 4772,
+   "sha256": "fe7dfaa16afb9878d16600aa9782ba9c4ffd083b18b9c8ddf46616414f4bfcb8"
+  },
+  {
+   "file": "chill.png",
+   "width": 53,
+   "height": 58,
+   "bytes": 6668,
+   "sha256": "597587afda8cc89e6901c394098f6c47a320f68017bb99cc1c23657b0119aa76"
+  },
+  {
+   "file": "rot.png",
+   "width": 50,
+   "height": 52,
+   "bytes": 6042,
+   "sha256": "775b935325e67bd5d1b55b35e47ee4ec7537369cd0c5e80a495ea2b3fe4111e8"
+  },
+  {
+   "file": "shock.png",
+   "width": 48,
+   "height": 51,
+   "bytes": 3075,
+   "sha256": "dd0cd74aba07c7deb410e60c737750c40073f327c5fc535d3e8b5bac599de84f"
+  }
+ ],
+ "parts": {
+  "status-mark": {
+   "sizeL": 0.4,
+   "pxPerL": 147.06633722641214
+  }
+ },
+ "frames": {
+  "status-mark/bleed": {
+   "sheet": 0,
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 48,
+   "wL": 0.21600000000000003,
+   "hL": 0.32400000000000007,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db"
+   ]
+  },
+  "status-mark/burn": {
+   "sheet": 1,
+   "x": 0,
+   "y": 0,
+   "w": 48,
+   "h": 59,
+   "wL": 0.3246816058300345,
+   "hL": 0.39908780716608405,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db"
+   ]
+  },
+  "status-mark/chill": {
+   "sheet": 2,
+   "x": 0,
+   "y": 0,
+   "w": 53,
+   "h": 58,
+   "wL": 0.3582068965517241,
+   "hL": 0.392,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db"
+   ]
+  },
+  "status-mark/rot": {
+   "sheet": 3,
+   "x": 0,
+   "y": 0,
+   "w": 50,
+   "h": 52,
+   "wL": 0.3344444214513234,
+   "hL": 0.34782219830937633,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db"
+   ]
+  },
+  "status-mark/shock": {
+   "sheet": 4,
+   "x": 0,
+   "y": 0,
+   "w": 48,
+   "h": 51,
+   "wL": 0.32564723311531907,
+   "hL": 0.34600018518502645,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6"
+   ]
+  }
+ },
+ "looks": [],
+ "sources": {},
+ "originals": {
+  "3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db": "assets-src/fx-status/original/st1_marks_bare.png",
+  "68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6": "assets-src/fx-status/original/st2_marks_badge.png"
+ },
+ "memoryBytes": 49960,
+ "cut": {
+  "boxPx": 58.82653489056486,
+  "windows": [
+   {
+    "name": "wide",
+    "width": 1920,
+    "height": 1080,
+    "pxAPoint": 1,
+    "views": [
+     {
+      "zoom": 0.67,
+      "pxPerL": 119.40298507462686,
+      "markPx": 47.76119402985074
+     },
+     {
+      "zoom": 0.75,
+      "pxPerL": 106.66666666666667,
+      "markPx": 42.66666666666667
+     },
+     {
+      "zoom": 0.83,
+      "pxPerL": 96.3855421686747,
+      "markPx": 38.55421686746988
+     },
+     {
+      "zoom": 1,
+      "pxPerL": 80,
+      "markPx": 32
+     }
+    ]
+   },
+   {
+    "name": "ipad",
+    "width": 2048,
+    "height": 1536,
+    "pxAPoint": 2,
+    "views": [
+     {
+      "zoom": 0.67,
+      "pxPerL": 147.06633722641214,
+      "markPx": 58.82653489056486
+     },
+     {
+      "zoom": 0.75,
+      "pxPerL": 131.37926125559486,
+      "markPx": 52.551704502237946
+     },
+     {
+      "zoom": 0.83,
+      "pxPerL": 118.71619992975438,
+      "markPx": 47.48647997190176
+     },
+     {
+      "zoom": 1,
+      "pxPerL": 98.53444594169613,
+      "markPx": 39.41377837667846
+     }
+    ]
+   },
+   {
+    "name": "phoneUpright",
+    "width": 1179,
+    "height": 2556,
+    "pxAPoint": 3,
+    "views": [
+     {
+      "zoom": 0.67,
+      "pxPerL": 143.94282422244098,
+      "markPx": 57.57712968897639
+     },
+     {
+      "zoom": 0.75,
+      "pxPerL": 128.5889229720473,
+      "markPx": 51.435569188818924
+     },
+     {
+      "zoom": 0.83,
+      "pxPerL": 116.19480991450057,
+      "markPx": 46.47792396580023
+     },
+     {
+      "zoom": 1,
+      "pxPerL": 96.44169222903547,
+      "markPx": 42
+     }
+    ]
+   },
+   {
+    "name": "phoneSideways",
+    "width": 2556,
+    "height": 1179,
+    "pxAPoint": 3,
+    "views": [
+     {
+      "zoom": 0.67,
+      "pxPerL": 143.94282422244098,
+      "markPx": 57.57712968897639
+     },
+     {
+      "zoom": 0.75,
+      "pxPerL": 128.5889229720473,
+      "markPx": 51.435569188818924
+     },
+     {
+      "zoom": 0.83,
+      "pxPerL": 116.19480991450057,
+      "markPx": 46.47792396580023
+     },
+     {
+      "zoom": 1,
+      "pxPerL": 96.44169222903547,
+      "markPx": 42
+     }
+    ]
+   }
+  ],
+  "filmWideWindow": "not set: config/showcase.json, film, every value null; the four judged windows alone were read",
+  "marks": {
+   "bleed": {
+    "pixels": "32x48",
+    "drawnAtMostPx": [
+     31.766,
+     47.649
+    ],
+    "sourceBox": [
+     109,
+     183,
+     220,
+     329
+    ],
+    "timesSmallerThanItsSource": 6.854,
+    "bytesOnceLoaded": 6144
+   },
+   "burn": {
+    "pixels": "48x59",
+    "drawnAtMostPx": [
+     47.75,
+     58.692
+    ],
+    "sourceBox": [
+     491,
+     174,
+     283,
+     351
+    ],
+    "timesSmallerThanItsSource": 5.949,
+    "bytesOnceLoaded": 11328
+   },
+   "chill": {
+    "pixels": "53x58",
+    "drawnAtMostPx": [
+     52.68,
+     57.65
+    ],
+    "sourceBox": [
+     918,
+     180,
+     329,
+     364
+    ],
+    "timesSmallerThanItsSource": 6.276,
+    "bytesOnceLoaded": 12296
+   },
+   "rot": {
+    "pixels": "50x52",
+    "drawnAtMostPx": [
+     49.186,
+     51.153
+    ],
+    "sourceBox": [
+     1804,
+     219,
+     293,
+     301
+    ],
+    "timesSmallerThanItsSource": 5.788,
+    "bytesOnceLoaded": 10400
+   },
+   "shock": {
+    "pixels": "48x51",
+    "drawnAtMostPx": [
+     47.892,
+     50.885
+    ],
+    "sourceBox": [
+     1384,
+     204,
+     269,
+     281
+    ],
+    "timesSmallerThanItsSource": 5.51,
+    "bytesOnceLoaded": 9792
+   }
+  },
+  "outlineDrawnPx": 2.391,
+  "outlineTone": [
+   1,
+   0,
+   0
+  ],
+  "starLineInBadgePx": 13.429
+ }
+}
