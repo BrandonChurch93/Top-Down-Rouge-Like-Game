@@ -23,6 +23,10 @@
 // THE GROUPS (the lead's ruling of Dec 9, 2026, 6:47 AM MT): the lines and a picture laid with them as one stack or one pair on one plate, where the table
 // tests/ui/words-middle-groups.json names them for the look's screen, are read under clause (3) as ONE GROUP, from its head to its foot; the check says under
 // clause (3) how many rows it read so, and names each one that is off as a group.
+// WHERE AN OFF WORD IS MET (the lead's order of Dec 9, 2026, 10:17 AM MT; tests/ui/words-middle.mjs `metWhere`): no player meets a fixed look (the composed
+// file drawn unbound, shown by the door from outside alone), so the check says of each off row whether it is off AS THE ROAD SHOWS IT or IN THE FIXED LOOK ONLY,
+// and counts each kind by window. It judges nothing by it: a word that is off stays off and fails its clause as before. Of a screen the door opens with no
+// ride (tests/ui/words-middle-road.json: its binder writes nothing, so the look is the file again) it reads no look of the road, and says whose reading stands.
 //   --window  a judged window of config/showcase.json, or `all` (the default)
 //   --only    the looks of one screen, or one moment of it (clause (2) is then not judged)
 //   --looks   another table of looks, of the form of the repo's own, for a wider measure than a round's (the default is the repo's)
@@ -36,7 +40,7 @@
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { OFF, judge, pickBetween, sharedWords } from './words-middle.mjs';
+import { MET, MET_SAID, OFF, judge, metWhere, pickBetween, sharedWords } from './words-middle.mjs';
 
 const arg = (name, otherwise) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? otherwise;
 const WINDOW = arg('window', 'all');
@@ -63,6 +67,8 @@ const faces = JSON.parse(readFileSync(at('src', 'ui', 'face-ink.json'), 'utf8'))
 const groups = JSON.parse(readFileSync(at('src', 'ui', 'tail-plates.json'), 'utf8')).groups;
 // The lines and the picture that are laid as one stack or one pair on one plate, by screen (the lead's ruling of Dec 9, 2026, 6:47 AM MT): read as one group.
 const together = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-groups.json'), 'utf8')).groups;
+// The screens the door opens with no ride, and whose reading stands for each (the lead's order of Dec 9, 2026, 10:17 AM MT).
+const noRide = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-road.json'), 'utf8')).no_ride;
 const judgedWindows = Object.entries(config().windows).filter(([, w]) => typeof w === 'object').map(([name]) => name);
 const windows = WINDOW === 'all' ? judgedWindows.filter((name) => LOOKS[name] !== undefined) : [WINDOW];
 
@@ -144,7 +150,7 @@ for (const name of windows) {
         wordsAcross += 1;
         if (!row.judged) kept.push({ window: name, screen: look.screen, moment: look.moment, live: look.live === true, ...row });
         if (row.offAcross) {
-          offAcross.push({ look: title, row });
+          offAcross.push({ look: title, row, of: look });
           if (CROPS !== null) {
             const url = await page.evaluate(([x, y, w, h]) => globalThis.__cropLast(x, y, w, h), [row.box[0] - CROP_MARGIN, row.box[1] - CROP_MARGIN, row.box[2] + CROP_MARGIN * 2, row.box[3] + CROP_MARGIN * 2]);
             writeFileSync(`${CROPS}/${name}--${look.screen}--${look.moment}${look.live ? '--live' : ''}--${row.part}--${row.text.replace(/[^A-Za-z0-9]+/g, '_').slice(0, 40)}--across.png`, Buffer.from(url.split(',')[1], 'base64'));
@@ -158,7 +164,7 @@ for (const name of windows) {
       if (row.shade) { shaded += 1; shadedKinds.add(row.part); }
       kept.push({ window: name, screen: look.screen, moment: look.moment, live: look.live === true, ...row });
       if (!row.off) continue;
-      off.push({ look: title, row });
+      off.push({ look: title, row, of: look });
       if (CROPS !== null) {
         const url = await page.evaluate(([x, y, w, h]) => globalThis.__cropLast(x, y, w, h), [row.box[0] - CROP_MARGIN, row.box[1] - CROP_MARGIN, row.box[2] + CROP_MARGIN * 2, row.box[3] + CROP_MARGIN * 2]);
         writeFileSync(`${CROPS}/${name}--${look.screen}--${look.moment}${look.live ? '--live' : ''}--${row.part}--${row.text.replace(/[^A-Za-z0-9]+/g, '_').slice(0, 40)}.png`, Buffer.from(url.split(',')[1], 'base64'));
@@ -180,9 +186,19 @@ for (const name of windows) {
   }
   say(offAcross.length === 0, `${name}: (5) ACROSS: ${wordsAcross} words judged (one word of its row, set in the middle); ${offAcross.length} stand more than ${OFF} px off across in every place such a word may stand`);
   say(unread.length === 0, `${name}: (6) EVERY WORD IS READ: ${anew} looks measured again with another screen between; ${unread.length} words stand unread, the screen shown between holding the same word`);
+  // WHERE EACH OFF WORD IS MET: by the looks measured in this window, the off words of both directions together.
+  const keyOf = ({ row, of }, across) => ({ screen: of.screen, moment: of.moment, live: of.live === true, across, text: row.text, part: row.part, box: row.box });
+  const offs = [...off.map((o) => keyOf(o, false)), ...offAcross.map((o) => keyOf(o, true))];
+  const shownLooks = looks.map((look) => ({ screen: look.screen, moment: look.moment, live: look.live === true }));
+  const metOf = (o, across) => metWhere(keyOf(o, across), offs, shownLooks, noRide.map((row) => row.screen));
+  const saidOf = (o, across) => { const kind = metOf(o, across); return `${MET_SAID[kind]}${kind === MET.noRide ? `: ${noRide.find((row) => row.screen === o.of.screen).stands} stand for it` : ''}`; };
+  const met = Object.fromEntries(Object.values(MET).map((kind) => [kind, 0]));
+  for (const o of off) met[metOf(o, false)] += 1;
+  for (const o of offAcross) met[metOf(o, true)] += 1;
+  console.log(`words-middle:        ${name}: (7) WHERE THE ${offs.length} OFF ARE MET (it judges nothing; no player meets a fixed look): as the road shows it ${met[MET.road]}; in the fixed look and as the road shows it too ${met[MET.both]}; IN THE FIXED LOOK ONLY ${met[MET.fixed]}; in a fixed look of a moment the table holds no look of the road for ${met[MET.unshown]}; on a screen the door opens with no ride (${noRide.map((row) => row.screen).join(', ')}) ${met[MET.noRide]}`);
   for (const { look, text } of unread.slice(0, UNREAD_SAID)) console.log(`words-middle:        ${look}: "${text.slice(0, 48)}" not read`);
-  for (const { look, row } of offAcross) console.log(`words-middle:        ${look}: "${row.text.slice(0, 48)}" on ${row.part} (${row.size} px${row.own > 0 ? ', with its own picture' : ''}${row.pics > 0 ? `, beside ${row.pics} of the plate` : ''}${row.shade ? ', under a shade' : ''}): ${Math.abs(row.across)} px too far ${row.across > 0 ? 'RIGHT' : 'LEFT'} (${Object.entries(row.places).map(([place, by]) => `${place} ${Math.round(by * 10) / 10}`).join(', ')})`);
-  for (const { look, row } of off) console.log(`words-middle:        ${look}: "${row.text.slice(0, 48)}" on ${row.part} (${row.size} px${row.caps ? `, by its capitals${row.lift ? `, lifted ${row.lift}` : ''}` : ''}${row.group ? `, ONE GROUP with ${row.group.with.join(', ')} (a ${row.group.as})` : row.stacked ? ', with a picture over or under it' : ''}${row.block ? ', the rows together' : ''}${row.shade ? ', under a shade' : ''}): ${Math.abs(row.down)} px too ${row.down < 0 ? 'HIGH' : 'LOW'} (the readings ${row.readings.join(', ')})`);
+  for (const { look, row, of } of offAcross) console.log(`words-middle:        ${look}: "${row.text.slice(0, 48)}" on ${row.part} (${row.size} px${row.own > 0 ? ', with its own picture' : ''}${row.pics > 0 ? `, beside ${row.pics} of the plate` : ''}${row.shade ? ', under a shade' : ''}): ${Math.abs(row.across)} px too far ${row.across > 0 ? 'RIGHT' : 'LEFT'} (${Object.entries(row.places).map(([place, by]) => `${place} ${Math.round(by * 10) / 10}`).join(', ')}); ${saidOf({ row, of }, true)}`);
+  for (const { look, row, of } of off) console.log(`words-middle:        ${look}: "${row.text.slice(0, 48)}" on ${row.part} (${row.size} px${row.caps ? `, by its capitals${row.lift ? `, lifted ${row.lift}` : ''}` : ''}${row.group ? `, ONE GROUP with ${row.group.with.join(', ')} (a ${row.group.as})` : row.stacked ? ', with a picture over or under it' : ''}${row.block ? ', the rows together' : ''}${row.shade ? ', under a shade' : ''}): ${Math.abs(row.down)} px too ${row.down < 0 ? 'HIGH' : 'LOW'} (the readings ${row.readings.join(', ')}); ${saidOf({ row, of }, false)}`);
 }
 try { await browser?.close(); } catch { /* gone */ }
 await site.close();

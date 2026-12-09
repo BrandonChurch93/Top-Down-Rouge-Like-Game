@@ -952,6 +952,20 @@ describe('the looks of the page check of the words on their containers', () => {
     }
   }, LIMIT_MS);
 
+  it('holds, beside every fixed look of the World Map, the look of the same moment as the road shows it, so that the check can say where a word off in the fixed look is met', () => {
+    // The lead's order of Dec 9, 2026, 10:17 AM MT: "your page check says of each off row whether it is off as the road shows it or in the fixed look only".
+    const SCREEN = 'world_map';
+    let fixed = 0;
+    for (const name of judged) {
+      const looks = table.looks[name]!.filter((one) => one.screen === SCREEN);
+      for (const one of looks.filter((look) => look.live !== true)) {
+        fixed += 1;
+        expect(looks.some((look) => look.live === true && look.moment === one.moment), `${name}: ${one.moment}`).toBe(true);
+      }
+    }
+    expect(fixed).toBeGreaterThan(0);
+  }, LIMIT_MS);
+
   it('names no look twice in a window', () => {
     for (const [name, looks] of Object.entries(table.looks)) {
       const keys = looks.map((one) => `${one.screen}/${one.moment}/${one.live === true}`);

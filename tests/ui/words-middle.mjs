@@ -399,11 +399,30 @@ export const OFF = OFF_PX;
 // WHERE A WORD THAT IS OFF IS MET (the lead's order of Dec 9, 2026, 10:17 AM MT: "your page check says of each off row whether it is off as the road shows it
 // or in the fixed look only"). No player meets a fixed look: it is the composed file drawn unbound, shown by the door from outside alone. The kinds:
 export const MET = { road: 'road', both: 'both', fixed: 'fixed', unshown: 'unshown', noRide: 'noRide' };
-/** What the check says of each kind, in plain words. A stub. */
-export const MET_SAID = {};
-/** Where the off word `one` is met. A stub: the rule follows its tests. */
+/** What the check says of each kind, in plain words. */
+export const MET_SAID = {
+  [MET.road]: 'OFF AS THE ROAD SHOWS IT',
+  [MET.both]: 'off in the fixed look, and AS THE ROAD SHOWS IT TOO',
+  [MET.fixed]: 'off IN THE FIXED LOOK ONLY (the road shows the same moment with no such word off; no player meets a fixed look)',
+  [MET.unshown]: 'off in a fixed look; the table holds no look of the road of this moment, so where a player meets it is NOT READ',
+  [MET.noRide]: 'off in the file; the door opens this screen with NO RIDE, so this check reads no look of the road of it',
+};
+/**
+ * Where the off word `one` is met. `one` and each of `offs` (the off words of the window, `one` among them): `{ screen, moment, live, across, text, part, box }`,
+ * `live` true for a look as the road shows it, `across` true for a word off across and false for one off up and down, `box` the container as [x, y, w, h].
+ * `looks`: the looks of the window's table, `{ screen, moment, live }`. `noRide`: the screens the door opens with no ride (tests/ui/words-middle-road.json).
+ * A word off in a fixed look is the same word as one off on the road where the two are of one screen, one moment and one direction, and of one text, one
+ * part or one place (their containers meet): the three are tried because a binder may write another text, another state of the part, or move the row; a
+ * doubt falls to the road, never to the fixed look alone.
+ */
 export function metWhere(one, offs, looks, noRide) {
-  return '';
+  if (noRide.includes(one.screen)) return MET.noRide;
+  if (one.live === true) return MET.road;
+  if (!looks.some((look) => look.live === true && look.screen === one.screen && look.moment === one.moment)) return MET.unshown;
+  const rect = (box) => ({ x: box[0], y: box[1], width: box[2], height: box[3] });
+  const twin = offs.some((o) => o.live === true && o.screen === one.screen && o.moment === one.moment && o.across === one.across
+    && (o.text === one.text || o.part === one.part || meets(rect(o.box), rect(one.box))));
+  return twin ? MET.both : MET.fixed;
 }
 
 // A WORD THE SCREEN SHOWN BETWEEN HOLDS TOO. The page's painter keeps a word made for one screen for the next that shows the same word (src/ui/paint.ts
