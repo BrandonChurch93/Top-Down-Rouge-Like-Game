@@ -1,3 +1,68 @@
+## A LOOK, NO CODE: THE WIND-UP OF NINE WEAPONS THAT WRITE NO TELL IN THEIR OWN FILE (the lead's order of 8:33 PM MT, Dec 8, 2026)
+
+Written at 20:39:40 MT, Dec 8, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src/ or tests/ moved; no sha of code. Read on my tree b7b9d739, whose src/sim/weapons/ is main 8c47a60e7bf0c8662b0ecb8d8a61f4b473061a6d's to the blob (MEASURED: the 33 names and shas of the folder by the GitHub contents API against git ls-tree, equal).
+
+### How it was made
+
+- STATED: every file and line below is read from the weapon's own file and its test.
+- MEASURED by a throwaway look of mine (one test file, run alone 20:38 MT, 1 passed, deleted, committed nowhere; the tree clean after): each of 14 weapons at its first check row (a fusion at its row), 150 steps of step 7 on a bed of the view of 1 with three still bodies 2 to 2.8 L ahead and one 0.8 L behind; the first tick of every phase in state.shapes and of the first hit. A figure of a probe: STATED until a test holds it, where no test is named beside it.
+
+| weapon | ticks(wind-up) by the data | first shape, tick | first hit, tick | a shape in a tell |
+|---|---|---|---|---|
+| longbow | 9 (0.15 s) | 9, in flight | 11 | none |
+| cinder_hatchets | 6 (0.1 s) | 6, in flight | 16 | none |
+| rime_glaive | 6 (0.1 s) | 6, in flight | 9 | none |
+| thunder_bell | 15 (0.25 s) | 15, live | 15 | none |
+| rune_stones | 8 (0.12 s) | 8, in flight | 22 | none |
+| blight_curse | 12 (0.2 s) | 12, live (a thread of one step) | 12 | none |
+| spiked_flail, censer | 0 (plan l.126, l.138) | 0, live | 0 (censer) | none |
+| iron_snares | 6 (0.1 s) | 6, a TELL (to arming), live 24 | 24 | yes, from the drop |
+| fireball | 12 (0.2 s) | 0, a TELL (to landing), live 42 | 42 | yes, from the cast |
+| storm_falcons | 18 (0.3 s) | 0, a TELL; flight 18; live 28 | 28 | yes |
+| comet_flail | the Fireball's (l.1239) | the comet live 0; a TELL at 60 (the first full circle) | 0 (comet) | YES, the blast's circle |
+| stormward_snares | the Snares' (l.1239) | 6, a TELL; armed and live 24 | 24 | YES, each snare |
+| the_wild_hunt | the Falcons' and the Longbow's (l.1239) | 0, a TELL (the dive); an arrow in flight 9; live 28 | 11 | YES, the dive |
+
+### The six starters: (a) the wind-up is kept as built, each
+
+- longbow: src/sim/weapons/longbow.ts l.58-59 (`f.now >= startAt + ticks(w_longbow_windup_s x scale)`, scale = animScale of the period by w_longbow_anim_s). Test: NONE in tests/sim/weapons names the tick the arrow leaves on. tests/data/anim-scale-in-play.test.ts (the data's folder) holds it by the difference between four attack speeds (the first arrow lands earlier by ticks(windup) - ticks(windup x scale)).
+- cinder_hatchets: cinder_hatchets.ts l.93-94. Test: tests/sim/weapons/cinder_hatchets.test.ts l.129 ("the row's hatchets leave at the wind-up's end": none after ticks(windup) steps, the row's count a step later).
+- rime_glaive: rime_glaive.ts l.80-81. Test: rime_glaive.test.ts l.86 (l.100-102: the out pass no sooner than ticks(windup)).
+- thunder_bell: thunder_bell.ts l.92-93. Test: thunder_bell.test.ts l.94 (every hit's tick is the toll's, l.101).
+- rune_stones: rune_stones.ts l.361-362. Test: rune_stones.test.ts l.120 (no stone after ticks(windup) steps, the row's count a step later).
+- blight_curse: blight_curse.ts l.184-189 (`nextAt = startAt + ticks(w_curse_windup_s x scale)`). Test: blight_curse.test.ts l.115 (the hits' ticks are windup + i x gap, l.120).
+
+### (b) By which ruling none of the six lays a tell
+
+- The lead's ruling of Dec 6, 2026, 5:41 PM MT on my reading of 5:32 PM (this report, "A READING FOR THE LEAD: WHERE EACH WEAPON STRIKES"; kit/PROGRESS.md Decision 301: "GROUPS C AND E GET A TELL, D stays").
+- thunder_bell and blight_curse are GROUP D by name ("Thunder Bell, Blight Curse, the Stormward bolt choose their foe as the strike lands"; "A THING FOR BRANDON IN STATUS 91 ... recommendation: leave as built").
+- longbow, cinder_hatchets, rime_glaive, rune_stones: NO RULING NAMES THEM. They are the second group of that reading ("the thing itself is seen on its way"), for which I asked nothing and the ruling ordered nothing. They lay none because the plan's row has the missile LEAVE at the wind-up's end (BALANCE-weapons.md l.127, l.129, l.132, l.136) and no order laid one.
+
+### (c) My pick, each
+
+- longbow, rime_glaive: NO TELL, and none can be laid without a rule's change: the foe is chosen at release by the plan's letter (l.127, "straight at the target's position at release"; l.132, "Thrown at 0.10 s toward the target's position"), so no place is known in the wind-up.
+- cinder_hatchets, rune_stones: a tell COULD be laid (the way is the facing: the fan's lanes from the knight, going with him, as group C). My pick is NO: 6 and 8 ticks of three to five lanes 6 L long for a shot that is seen in flight at once; a stone's way after its first bounce is not known; and every ride that carries one moves its hash. If it is wanted: mine, one `show` in each file; the look the effects painter's.
+- thunder_bell, blight_curse: D stays as ruled; Brandon's (status 91).
+- WHAT THE TIME HAS ALREADY: each of the six says the beat `fire` (weaponFired) at the knight's place on the attack's FIRST tick (frame.ts `cycle`, l.167-180). The plan gives that time a picture at the knight, not on the ground: "Draw 0.15 s" (l.127), "The bell tolls over the knight for 0.25 s" (l.135), "Cast 0.20 s" (l.140). If anything is owed for the wind-up it is that picture, off that beat: the look's (the scene builder's and the effects painter's; the knight's pose the knight painter's). UNKNOWN to me whether one is drawn.
+
+### The three fusions: EACH LAYS A TELL, written by its parent's function (the contract builder's reading by file is right of the file and not of the weapon)
+
+- comet_flail. Plan: no wind-up line of its own; l.1239, "Comet Flail as Flail for the comet and Fireball for the blast"; the Fireball's is l.128 (0.2 s, then a lob of 0.5 s). (a) comet_flail.ts l.39: the blast lands ticks(w_fireball_windup_s) + ticks(w_fireball_lob_s / flightSpeedMult) after the full circle. The tell: the blast's circle from the cast to the landing, fireball.ts l.67 (`burst`, called at comet_flail.ts l.52). Test: tests/sim/weapons/fusions.test.ts l.144 holds the time from above only (the blasts have landed by then); NO test names the tell or the tick. (b) Group A of the reading (the place is handed ahead): nothing was owed. (c) Nothing owed of the rules; one measuring test owed, mine.
+- stormward_snares. Plan: l.1239, "Stormward Snares as Snares (bolts as Bell ...)"; the Snares' is l.134 (dropped at 0.10 s, armed 0.30 s after); the bolt has no wind-up (l.1107, "Each snap calls a bolt on the snared spot"). (a) iron_snares.ts l.163-164 (`dropOnCooldown`, called at stormward_snares.ts l.139); test stormward_snares.test.ts l.48, l.131 (dropAt). The tell: each snare from its drop to its arming, iron_snares.ts l.202 (`spring`, called at stormward_snares.ts l.146); NO test names the fusion's tell. For the 6 ticks before the drop nothing is shown, as the Iron Snares'. (b) The snares: group A. The bolt: group D by name. (c) Nothing owed of the rules; one measuring test owed, mine.
+- the_wild_hunt. Plan: l.1239, "The Wild Hunt as Longbow for arrows and Falcons for falcons"; l.137 (rise 0.30 s) and l.127 (0.15 s). (a) The dive: storm_falcons.ts l.222 (flyAt = now + ticks(w_falcons_windup_s x scale)), in `flock`, called at the_wild_hunt.ts l.155; two tells: at the bird (storm_falcons.ts l.254) and at the foe (l.270; group E of the ruling); test tests/sim/weapons/dive_tell.test.ts (its FLOCKS hold the_wild_hunt). The arrows: the_wild_hunt.ts l.183-184; test the_wild_hunt.test.ts l.143-146 (no arrow after looseAt steps, the row's count a step later). (b) The dives: group E, a tell ordered and built. The arrows: as the Longbow's, no ruling by name. (c) Nothing owed.
+
+### FAULTS AND HOLES NAMED, NOT MENDED
+
+1. A HOLE OF MY TESTS: the Longbow's wind-up is held by no test of my folder by its tick (above).
+2. A HOLE OF MY TESTS: the Comet Flail's blast tell and the Stormward Snares' tell are held by no test under the fusion's name; the Comet's wind-up is held from above only.
+3. A TRAP OF WORDS, no fault of code: addendum 051 (not on main), rule 6, "a weapon with no tell fires on the tick its first shape is born". The event weaponFired with the beat `fire` is NOT that tick for these six: the beat is said on the attack's first tick, the first shape ticks(windup x scale) later (9, 6, 6, 15, 8, 12 at the first row). As built the way is read on the first shape's tick (cinder_hatchets.ts `loose`, the fan on the facing of that tick; rune_stones.ts `loose`), which is rule 6. A reader who takes the beat for the firing is a wind-up early.
+4. STATED, not a fault as the data stands: comet_flail.ts l.39 does not scale the Fireball's wind-up by the attack's scale as fireball.ts l.128-129 does; the scale would bite only at a circle shorter than w_fireball_anim_s (0.3 s) against f_comet_period_s (1 s).
+5. Still mine and not begun: O1947 (`w_mire_anim_s` read by no file).
+
+### NOT RUN
+
+- No test of the tree for this look but the throwaway file; no ride on the real loop; nothing on the page.
+
 ## O2008: THE STATUSES OF ONE ENEMY, READ FOR THE ROW UNDER A BOSS'S BAR (the lead's order of 3:31 AM MT, Dec 8, 2026; the mapper's row O2020)
 
 Written at 04:36:50 MT, Dec 8, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. Over main 17fae1689f179d3a9914e6574024154ef6e00274. Code and test: 25aebe5de12a46df839ed3db5af652025f86882b (red first: 4f805b6d6, the test alone, 25 failed and 1 passed of 26 on a src with no reader). Two files written: src/sim/weapons/frame.ts and tests/sim/weapons/status_row.test.ts (new). Nothing of src/sim/contract, of src/data or of another owner. No stored ride made anew.
