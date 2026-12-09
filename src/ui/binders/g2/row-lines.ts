@@ -68,10 +68,13 @@ const LINE = ink as unknown as { rise: number; fall: number; weights: Record<str
 export interface Body { top: number; base: number; lined: boolean }
 
 /**
- * The body of a word as the painter sets the word in its box, in the units of the box. Null where it cannot be
- * told (see the head of this file).
+ * The body of a word as the painter sets the word in its box, in the units of the box. `origin`: where the nought
+ * of the box's units stands in the window, down from its top (`topIn`): the painter stands a baseline on a whole
+ * unit of the WINDOW (src/ui/paint.ts `wordPlace`), and a row that begins on a half unit has its lines half a
+ * unit off where they would stand counted from the row. Null where the body cannot be told (see the head of this
+ * file).
  */
-export function bodyOf(el: LayoutElement, file: Room): Body | null {
+export function bodyOf(el: LayoutElement, file: Room, origin: number = 0): Body | null {
   const row = el.style === undefined ? undefined : STYLES[el.style];
   if (el.box === undefined || el.size === undefined || row === undefined || el.pad !== undefined || el.icon !== undefined || el.part !== undefined) return null;
   const said = saidBy(el);
@@ -100,14 +103,29 @@ export function bodyOf(el: LayoutElement, file: Room): Body | null {
     // last baseline"); the painter then stands the first baseline on a whole unit.
     const px = referenceSize(file.shape as Family).pxPerPt;
     const rows = (Math.round(caps * px) + UNIT) / px;
-    const base = Math.round((top + tall / HALF + rows / HALF - more / HALF) / UNIT) * UNIT;
+    const base = Math.round((origin + top + tall / HALF + rows / HALF - more / HALF) / UNIT) * UNIT - origin;
     return { top: base - stems, base: base + more, lined: true };
   }
   // A word that names its place in its box stands by its lines (the painter's sum, `lineBox`, `wordPlace`): from
   // the box's top or its foot, the first baseline under the line's top by what the face keeps, then on a whole unit.
   const first = el.valign === 'top' ? top : top + tall - all;
-  const base = Math.round((first + baseUnder(line, { rise: Math.round(LINE.rise * size), fall: Math.round(LINE.fall * size), unit: UNIT })) / UNIT) * UNIT;
+  const base = Math.round((origin + first + baseUnder(line, { rise: Math.round(LINE.rise * size), fall: Math.round(LINE.fall * size), unit: UNIT })) / UNIT) * UNIT - origin;
   return { top: base - stems, base: base + more, lined: true };
+}
+
+/**
+ * Where the top of `el` stands in the window, in the file's units: its own top under the tops of all the boxes it
+ * stands in, each told from the box that holds it (src/ui/compose.ts lays an element's children from its own
+ * corner). Null where `el` is not of `elements` or has no box.
+ */
+export function topIn(elements: readonly LayoutElement[], el: LayoutElement, from: number = 0): number | null {
+  for (const one of elements) {
+    const top = from + (one.box?.[Y] ?? 0);
+    if (one === el) return one.box === undefined ? null : top;
+    const under = topIn(one.children ?? [], el, top);
+    if (under !== null) return under;
+  }
+  return null;
 }
 
 /**
@@ -115,10 +133,11 @@ export function bodyOf(el: LayoutElement, file: Room): Body | null {
  * the body of the words (the highest top to the lowest baseline) has its middle on the middle
  * of the painted face of `row`, the frame they stand on. `from`: where the row's top stands in the units the
  * group's boxes are told in: nought for the row's own children, the row's own top for what is laid after it
- * beside it. Returns how far the group moved, in the file's units: nought where it stands so already or cannot
+ * beside it. `origin`: where the nought of the group's boxes stands in the window (`topIn` of the row for its own
+ * children). Returns how far the group moved, in the file's units: nought where it stands so already or cannot
  * be told.
  */
-export function layLines(row: LayoutElement, group: readonly LayoutElement[], file: Room, from: number = 0): number {
+export function layLines(row: LayoutElement, group: readonly LayoutElement[], file: Room, from: number = 0, origin: number = 0): number {
   const face = row.part === undefined ? undefined : FACES[row.part];
   if (face === undefined || row.hidden === true || row.box === undefined) return 0;
   const piece = { part: row.part!, pt: UNIT, ...(row.state === undefined ? {} : { state: row.state }), ...(row.slice_pt === undefined ? {} : { slice_pt: row.slice_pt }) };
@@ -126,7 +145,7 @@ export function layLines(row: LayoutElement, group: readonly LayoutElement[], fi
   if (laid.kind !== 'slices') return 0;
   const seen = group.filter((el) => el.hidden !== true && el.box !== undefined);
   const words = seen.filter((el) => el.text !== undefined || el.text_key !== undefined || el.name_id !== undefined);
-  const bodies = words.map((el) => bodyOf(el, file));
+  const bodies = words.map((el) => bodyOf(el, file, origin));
   if (words.length === 0 || bodies.some((body) => body === null)) return 0;
   const told = bodies as Body[];
   const on = from + (face.top * laid.scale + row.box[H]! - face.foot * laid.scale) / HALF;
