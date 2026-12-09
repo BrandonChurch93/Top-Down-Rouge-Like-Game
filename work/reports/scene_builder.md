@@ -4,6 +4,84 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## ROW O1452: THREE THINGS THE SCENE MAKES ON THE CARD INSIDE A RIDE; THE CAP'S PROGRAM AFTER A LOST CONTEXT IS CURED, THE TWO ROOMS ARE COUNTED AND LEFT FOR THE LEAD'S WORD (the lead's yes of Dec 9, 1:13 AM MT; written Dec 9, 1:48 AM MT by my clock)
+
+THE HAND-IN: 1a18063d56a545119c504c8575f671acde4893f9 on scene-o2138 (pushed as agent/scene-dead), ONE sha over
+d3ee35635b46c8364fc63e4d90d9213865781983; main 988badfcc1f3260a6bc346f61221a67cef699955 is still under it and
+origin's main had not moved at my read (git ls-remote). Three commits over d3ee3563: 855e27ad the report of the
+last piece, 1f0ac688 the failing test, 1a18063d the cure. The commit over it holds this file alone.
+
+(2) THE CAP'S PROGRAM AFTER A LOST CONTEXT: CURED, A FAILING TEST FIRST (MEASURED).
+    What it is today: a tick's own picture uses no filter; the engine's filter (its program is named
+    alpha-filter) is the cap of the PICTURE BEFORE A CUT alone, Reduce motion's ghost. Its program is made
+    before a ride's first step by one warm pixel (view.ts, `warm cap`: shown at reset, hidden at the first
+    tick). A lost context drops the program, and it was made again at the next cut, inside the ride.
+    1f0ac688, the test: a new block of two cases in tests/scenes/level/no-wait.test.ts ("the context comes
+    back inside a ride: the cap's one pixel stands again in every picture until the next step, and in none
+    after it"; "a drive that steps on (the driven drive is not told of a lost context): ..."). On the code of
+    d3ee3563 both failed by their own assertions (the list of the cap's pixels laid was empty where one was
+    asked); the five older cases of the file passed.
+    1a18063d, the cure, in src/scenes/level/flat-picture.ts and view.ts alone: the flat picture's pipe hears
+    the engine's own word that a context was made or made again (the runner `contextChange`) and counts it
+    (`contextsTold`); the view reads the count in draw and, where it moved since the last picture, shows the
+    warm pixel again; the tick hides it as before. The game holds its steps after a lost context until a
+    press (src/app/game.ts l.1821, l.1891 to 1897: STATED), so the program is made in the pictures held; a drive that is not told
+    has it made in the picture of its next step. No word of the contract or of the app is used.
+    To undo: take the lines of draw that read the count out (view.ts, `contextsSeen`); the pipe's count
+    then stands unread.
+    ON THE BUILT PAGE (MEASURED; out/work/scene/o1452/back.mjs, a scratch tool, not in the tree; computer
+    window 1920x1080, LA1.1, software drawing, the context lost and given back by the browser's own
+    WEBGL_lose_context at step 120, the page's errors 0, the page told "back"): programs linked in the first
+    picture held after the return, with no step taken:
+    - before (the build of d3ee3563): the batch program and the mask's; the alpha-filter's NOT.
+    - after (the build of 1a18063d's tree): the batch program, the mask's and the alpha-filter's.
+    In both, no program was linked in the two held pictures after that one, in the first step after the
+    return, nor in the 29 steps after it.
+    NOT MEASURED: a cut with Reduce motion on after the return (that the old code made the program there is
+    STATED from the code and held by the test, not seen on the page); a real loss of a card's context (a
+    browser's test word stood in for it); a device; a graphics card.
+
+(1) THE ROOM OF THE GROUND LOOKS AT THE FIRST GROUND LOOK: NOT CURED, COUNTED, LEFT FOR THE LEAD'S WORD.
+    The row's words are older than the code: since the lead's own order of Dec 5, 8:18 PM MT
+    (src/scenes/level/ground-cap.ts, its header) the ground looks are drawn into ONE texture the scene owns,
+    which "grows and shrinks with the rectangle, is destroyed when no ground look stands and at reset, and
+    made again at the next ground look". So a room is still given inside a ride, by that order.
+    MEASURED on the built page of d3ee3563 (node src/scenes/level/dev/programs.mjs --windows
+    wide,phoneUpright --seconds 20; the stored ride la1-1-all-seed-0, 1,200 steps, software, exit 0; facts in
+    out/work/scene/programs/PROGRAMS-wide-phoneUpright.json):
+    - Programs: NONE made after the first step, in either window (14 at boot, 18 before the first step). The
+      two programs of rev 129 (step 133, step 699) did not show in this ride; whether they show in another
+      is UNKNOWN.
+    - Rooms: the cap's first room at step 863 in both windows (640x640 on the computer, 1280x1280 on the
+      upright phone), then 9 more by step 1155 (computer: 640x512, 512x512, 512x384, 384x384 and on) and 9
+      more by step 1179 (phone), as the rectangle grows and shrinks. Other rooms at steps 128, 302, 567, 603
+      and 842 (strips 32 high, and textures given bytes): whose they are is UNKNOWN, not traced.
+    - Frame buffers 14 at the first picture, 25 at the end; textures 254 to 284 (computer), 245 to 278 (phone).
+    - The time of a step and its picture, in software: median 272.9 ms (computer), 429.1 ms (phone); at step
+      863: 303.5 and 588.2 ms; the worst 624.8 ms at step 842 (computer) and 1,044 ms at step 862 (phone).
+      Software times spread wide; the cost on a card is UNKNOWN.
+    THE CHOICE IS THE LEAD'S: leave it (my pick: the texture's size follows the looks, so a fixed room made
+    before the ride would be as large as the window all ride long), or one room of the window's size made at
+    reset and kept. Nothing built.
+
+(3) THE ROOM OF REDUCE MOTION'S GHOST AT A CUT: NOT BUILT, LEFT FOR THE LEAD'S WORD (STATED, read in view.ts,
+    `fade`: `cacheAsTexture` on the picture's box, a texture no larger than the canvas's longer side, made at
+    the cut and dropped at the fade's end). Made before the ride it would hold a texture of the canvas's size
+    all ride long. Its cost at the cut: UNKNOWN, not measured in software either (no cut with Reduce motion
+    on was ridden). My pick: leave.
+
+src/data/MANIFEST.json does not move. No stored ride and no judged ride moves (MEASURED: git diff --name-only
+d3ee3563 HEAD is four files: src/scenes/level/flat-picture.ts, src/scenes/level/view.ts,
+tests/scenes/level/no-wait.test.ts, this file). No ride stored. Nothing painted; kinds.ts, the contract and
+the app not touched; STAND_INS_THIN not renamed.
+
+MEASURED ON 1a18063d (my own machine): my list (tests/scenes/level, tests/world/effects and the five beside
+them) 270 files passed, 2,020 passed, 5 expected fail, 3 skipped, 0 failed, exit 0 (657 s); 2,018 on d3ee3563,
+the 2 more are the new cases. tsc --noEmit exit 0. The build exit 0 (dist 1,008 files), made from the cure's
+tree before it was committed (git status clean after the commit: the same tree). NOT RUN: the whole
+`npm test`; a device; a graphics card.
+
+
 ## ROWS O2191 (O2162 WIDENED) AND O2188: EVERY STAND-IN OF A WEAPON'S SHAPE THINS IN A MARK AND ROUND A DRAWN MISSILE; THE SECOND LAYING OF A RUN KNOWS ITS PAINTER (the lead's ruling and order of Dec 8, 11:51 PM MT; written Dec 9, 12:58 AM MT by my clock)
 
 THE HAND-IN: d3ee35635b46c8364fc63e4d90d9213865781983 on scene-o2138 (pushed as agent/scene-dead), ONE sha over
