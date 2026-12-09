@@ -3,6 +3,80 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BH: THE RIDER READS THE HOLE OF A MARK WITH A HOLE (O1847) (Dec 9, 2026, 4:58 PM MT)
+
+The next of my owed list (the lead's ld6f, 4:37 PM MT: "Your owed list stands in its order"). Two commits over
+RIDERS-BG e0ea5c44c86bd11e9e7ab7cd85155f1bb78ec379 (TAKEN for B2), which holds main
+988badfcc1f3260a6bc346f61221a67cef699955: 53790fcd (the code and its test) and this head (README, this report).
+bots/, tests/bots/ and this report alone.
+
+### 0. The order of the owed list, said
+
+- The first of the list, the riders' own campaign of Lands 1 to 5, is NOT STARTED and waits on B2 by my pick:
+  it is hours of rides a land (MEASURED today: a ride of LA6.1 143 s, of LA6.10 409 s, of LA7.6 178 s; a land
+  of the campaign is some hundreds of rides), and its gold would be of rules that B2 moves. It is ridden once
+  B2 is on main, with the re-ride of the tables, at the lead's word. Nothing is lost by the wait: the gold on
+  arrival stays the model's (RIDERS-BG, PICK 2), and every head says so.
+
+### 1. The hole
+
+- THE ROW (O1847, the contract's builder, Dec 6, 8:55 PM MT): bots/policy.ts filled a hazard's hole (`wholeOf`)
+  in three readers, shapeDistance, threatShape and laneOf: "A bot never shelters in the strip; no player sees
+  it; the rides' figures of LA7 read harder than the play." By the lead, as the row has it: no reader is
+  turned before the Quake lays the first hole. THE WAIT IS OVER (MEASURED by a read of the tree, main
+  988badfc): src/sim/boss/index.ts, `quakeMark`, lays the Quake's band as one mark with the strip as its hole
+  (src/sim/boss/breaker-la7.ts, the Briar Boggart's stone).
+- THE CURE: `shapeDistance` measures a shape with a hole by the contract's rule of it
+  (src/sim/contract/shapes.ts, touchesHoled: a body touches it when it touches the whole and does not lie
+  wholly inside the hole): the larger of the whole shape's distance and the depth in the hole. `threatShape`
+  gives the hazard's shape as it lies, `laneOf` remembers it so, and two shapes with holes are one by their
+  whole and their hole. No reader of bots/ fills a hole now (`wholeOf` is read nowhere in bots/).
+- PICK 1 (bots/policy.ts, shapeDistance; boss-cards/LA7-gloaming-glade.md l.53 says what floor is clear and
+  gives the rider no rule): he asks of the hole's edge the same width he asks of every mark's edge (his hurt
+  radius and his body's). To undo: fill the hole again in shapeDistance and threatShape.
+- ONE TEST OF MINE REWRITTEN, named for the lead: tests/bots/policy.test.ts, "fills the hole of a shape with a
+  hole: it threatens whole ..." held the old reading (the distance of the whole; he leaves the strip). It is
+  now "reads the hole of a shape with a hole ...": the distance in the hole is the depth in it, the hazard
+  threatens as it lies, he steers in the strip as on a field with no mark, and from the band beside it he
+  rides for it. The old truth is ended by the row's own cure; no expect of another test moved.
+- A shape with no hole is measured by the same lines as before: no ride of a level without a holed mark moves
+  (STATED by the code; MEASURED only as far as the rides below: the two rides of LA7.6 are equal to the old
+  through the third minute, before the Boggart's fight).
+
+### 2. MEASURED
+
+- RED first, 4:39:36 PM, `NO_COLOR=1 npx vitest run tests/bots/policy.test.ts -t "reads the hole"` over the
+  bots/ of e0ea5c44: 1 failed ("expected -8 to be 2": the hole filled). GREEN after, with the lanes' and the
+  pieces' tests beside it: 57 of 57 in 5 files, 4:40 PM.
+- THE WHOLE OF MY PART on this tree but for the words of this report: `npx tsc --noEmit -p .` 4:53:23 to
+  4:53:35 PM, alone, exit 0. `NO_COLOR=1 npx vitest run tests/bots` 4:53:35 to 4:58:34 PM, alone, exit 0: 39
+  files, 439 passed of 439 (the count of RIDERS-BG: one test rewritten, none added).
+- TWO REAL RIDES of LA7.6 (the Briar Boggart is its first fight, at 3:30 by the data), one after the other,
+  nothing beside them, `node bots/run.mjs --level LA7.6 --rider all --seeds 2`, written under out/t62/ and
+  deleted after: with this policy 4:41:03 to 4:47:02 PM, exit 0, 2 clears of 2, the replay of seed 0 equal at
+  141 of 141 checkpoints and at the end; with the policy of e0ea5c44 put in its place for the ride and taken
+  out after (git status clean of it after, MEASURED) 4:47:02 to 4:53:00 PM, exit 0, 2 clears of 2, the replay
+  equal at 138 of 138. THE TWO TABLES: the kills by minute are equal at 1:00, 2:00 and 3:00 (165, 380, 661)
+  and differ from 4:00 on (983 against 970.5), so a mark with a hole was met in the Boggart's fight and he
+  steered otherwise by it. In that fight, both seeds together: with the hole read 3 hits, 95.5 health (Overhead
+  Smash 1, Quake Stomp 2); with the hole filled 4 hits, 144.8 (Overhead Smash 2, Quake Stomp 2). TWO SEEDS:
+  no reading of the balance, and no proof that he shelters; the Quake hit him twice either way. The test
+  rider is blind to a wind-up with no mark; each table's head says so.
+
+### 3. NOT RUN, UNKNOWN, owed
+
+- NOT RUN: the whole `npm test`, `npm run build`, `node bots/run.mjs --check` (the gate's level holds no mark
+  with a hole), `npm run levels`.
+- UNKNOWN: how often he stands in the strip while the band passes. No count of it is made by any table; the
+  two rides show only that his ride changes. A count belongs in the fight table of Land 7's team if they ask.
+- NOT MOVED: every table of Land 7 made before this sha is of a rider who kept clear of the strip (LA7.2,
+  LA7.6, LA7.9 and LA7.10 hold the Boggart by the data's rows as far as I read them; the list is not whole).
+  The one stored ride of Land 7, replays/la7-5-all-seed-0.json, is of a level whose three fights are the
+  Marksman's, the Runner's and the Bombardier's by the data: no Boggart; it is not recorded anew by me.
+- OWED, mine, in order: O1941 (the rider's place cost at a boss's rim); after B2 lands: levels-ride.ts and
+  record.ts with the gold (the row given to the keeper at 4:38 PM), the riders' own campaign of Lands 1 to 5,
+  the re-ride of Land 6's tables, the table mail with LA1.1 against its band (the lead's R50).
+
 ## RIDERS-BG: THE LORD'S KILL TIME IS READ UNDER ITS OWN ROW (R4); THE RIDER EXPECTED COMES TO A LAND WITH THE MODEL'S GOLD (O2356) (Dec 9, 2026, 4:26 PM MT)
 
 Ordered by the lead (3:42 PM MT, ld6d: "your R4 and the gold of the rider expected in the same sha or the
