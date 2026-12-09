@@ -41,8 +41,8 @@ describe('the lines of the weapons', () => {
     const looks = shapeLines(spies([]), bright, FACTS).map((l) => l.look);
     expect(new Set(looks).size).toBe(looks.length);
     for (const l of looks) expect([...Object.keys(weapons), ...Object.keys(fusions)]).toContain(l);
-    expect(looks.filter((l) => l in fusions)).toEqual(['unbroken_charge', 'comet_flail', 'cathedral_of_dawn', 'the_wild_hunt']);
-    expect(looks.sort()).toEqual(['blight_curse', 'cathedral_of_dawn', 'censer', 'cinder_hatchets', 'comet_flail', 'fireball', 'frost_horn', 'greatsword', 'iron_bulwark', 'iron_snares', 'knight_lance', 'longbow', 'plague_mire', 'pyre_nova', 'rime_glaive', 'rune_stones', 'saints_ray', 'spiked_flail', 'storm_falcons', 'the_wild_hunt', 'thunder_bell', 'unbroken_charge']);
+    expect(looks.filter((l) => l in fusions)).toEqual(['unbroken_charge', 'comet_flail', 'cathedral_of_dawn', 'the_wild_hunt', 'stormward_snares']);
+    expect(looks.sort()).toEqual(['blight_curse', 'cathedral_of_dawn', 'censer', 'cinder_hatchets', 'comet_flail', 'fireball', 'frost_horn', 'greatsword', 'iron_bulwark', 'iron_snares', 'knight_lance', 'longbow', 'plague_mire', 'pyre_nova', 'rime_glaive', 'rune_stones', 'saints_ray', 'spiked_flail', 'storm_falcons', 'stormward_snares', 'the_wild_hunt', 'thunder_bell', 'unbroken_charge']);
   });
   it('the numbers of the fit are read from the data by name', () => {
     const f = shapeFacts();
@@ -238,7 +238,8 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     // and the Comet Flail, of the same line's "and all six fusions", whole (comet.ts; tests/world/effects/comet.test.ts)
     // and the Cathedral of Dawn, of the same words, whole (cathedral.ts; tests/world/effects/cathedral.test.ts)
     // and The Wild Hunt, of the same words, whole (hunt.ts; tests/world/effects/hunt.test.ts)
-    expect([...DIM_IN_MARK]).toEqual(['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones', 'saints_ray', 'plague_mire', 'comet_flail', 'cathedral_of_dawn', 'the_wild_hunt']);
+    // and the Stormward Snares, of the same words, whole (weapons.ts, stormwardOf; tests/world/effects/stormward.test.ts)
+    expect([...DIM_IN_MARK]).toEqual(['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones', 'saints_ray', 'plague_mire', 'comet_flail', 'cathedral_of_dawn', 'the_wild_hunt', 'stormward_snares']);
     expect(weaponLines(none).filter((l) => l.forms !== undefined).map((l) => [l.look, Object.keys(l.forms!)])).toEqual([['storm_falcons', ['evolved']]]);
     for (const p of Object.values(weaponLines(none).find((l) => l.look === 'storm_falcons')!.forms!)) expect(p.dimInMark).toBe(true);
     for (const l of weaponLines(none)) expect(l.painter.dimInMark, l.look).toBe(DIM_IN_MARK.includes(l.look) ? true : undefined);
@@ -268,7 +269,8 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     // the Storm Falcons have left it, base and evolved together (the lead, Dec 9, 2026, 9:05 AM MT, row O2275; tests/world/effects/falcons.test.ts)
     // the Saint's Ray has left it, base and evolved together (my pick by the lead's Rule 24 of Dec 9, 2026, 1:08 PM MT; tests/world/effects/ray.test.ts)
     // the Pyre Nova has left it, base and evolved together (the lead's fx20 of Dec 9, 2026, 1:51 PM MT: "my hold is lifted; your pick stands"; tests/world/effects/pyre.test.ts)
-    expect([...WAITS_ON_A_LOOK]).toEqual(['iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn']);
+    // the Stormward Snares have joined it: they wait on the trap's frame in the pack and on the word `bolt` of the rules (tests/world/effects/stormward.test.ts)
+    expect([...WAITS_ON_A_LOOK]).toEqual(['iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn', 'stormward_snares']);
     expect(got0.has('shape|pyre_nova')).toBe(true);
     expect(got0.has('shape|saints_ray')).toBe(true);
     expect(got0.has('shape|storm_falcons')).toBe(true);
