@@ -1,5 +1,72 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 9, 2026, 12:33 PM MT (clock read 12:33:41). en6 (4) / en7 (4) (row O2312): the word `dive` on a Dive's Landing ring and on the two rings of an Echo Dive
+
+By the lead's order en6 (4) of Dec 9, 10:08 AM MT and en7 (4) of 11:14 AM MT. Branch agent/enemies-dive, made
+from the held 432fa6b306a54df392e767d75f376ce068d58a26: first a MERGE of the contract builder's
+c24d3336ea4b43893b392d9758f69ca84b806fd3 (the word in the contract; fetched by its full sha, automatic, no
+clash, nothing of mine in it): 9cbc8dfa0f332881cefc12ec63ac5ed97884d720; then ONE code commit,
+84d5878a3cb5f763da21f635e00a8f411dfb9d9e; the commit over it holds this file alone. Nothing rebased, nothing
+forced.
+
+WHAT IT HOLDS (two paths, both mine)
+- src/sim/enemies/flier.ts, `startDive`: the hazard it lays carries `mark: { kind: 'dive', shape: the ring's
+  own circle, from: the tick its tell began }`, as my other makers write their marks. Both the one ring of a
+  regular's Dive and each of the two of an elite's Echo Dive are laid by `startDive`, so all three wear it.
+  ENEMIES-behaviours.md l.50, l.441, l.452; the contract's DANGER_MARK_KINDS, 'dive'.
+- tests/sim/enemies/dive-mark.test.ts, 3 tests, WRITTEN FIRST, 3 of 3 red without the writer (MEASURED about
+  11:20 AM and again after the last edit of the test: "the ring's mark: expected undefined to deeply equal
+  { kind: 'dive', shape: {...}, ... }"), on the hand's bed at a view of 1 by name (the rule reads no view):
+  1. a regular's Dive: the word on the ring's own circle from the first tick of its tell, unmoved on every
+     tick the ring stands, before its touchdown and from it on (the rider steps off the locked disk so the
+     ring, a thing of one touch, stands its whole strike);
+  2. a tougher regular's Dive: the mark's circle is the tougher ring's;
+  3. an elite's Echo Dive: each of the two rings, on its own circle, from the first tick of its own tell.
+  On every tick read, the ring breaks no rule of the contract's marks (neutralMarkStrays, frontStrays,
+  sweepStrays).
+
+MEASURED, alone on 84d5878a (nothing beside it on my machine; 11:21:46 AM to 12:32:22 PM MT)
+- tsc: 0.
+- my own list (tests/sim/enemies, tests/sim/director, the elites' and the other owners' files under them
+  included) at field_zoom_start 0.75: 236 files passed, 6362 tests passed, 1 skipped, 1 todo, 0 failed
+  (804.57 s). At 1.00: 236 files passed, 6359 passed, 2 skipped, 1 todo, 0 failed (803.84 s).
+- npm run build: 0.
+- seven files of others that read my rules (the list of en5): 7 files, 204 passed.
+- the marks' group: tests/sim/contract (whole), tests/world/marks (whole), tests/world/bodies/flier and
+  rookery, tests/sim/integration/marks, tests/scenes/level/hazard-mark, mark-fronts, hidden-mark,
+  tests/sim/weapons/shape_hits and dive_tell: 238 files, 3912 passed, 1 FAILED (below).
+- the stored rides by tools/replay.mjs: 6 of 21 equal, 15 move, and they are the SAME 15 of the held line:
+  for every one of the 21 the end hash is the one played on 432fa6b3 and the first differing checkpoint is
+  word for word the same (/tmp/zz126/replay-r.json against replay-d.json). NO STORED RIDE MOVES BY THIS REV.
+  Why none (no Dive's ring stands at a checkpoint or an end of those rides, or no Flier is in them): UNKNOWN,
+  not read.
+- the 48 files that read a stored ride: 43 passed, 4 failed, 1 skipped; the four are the four known reds of
+  the held line (tests/capture/players-ride 15 tests, tests/ui/ride-list, tests/ui/words-made,
+  tests/scenes/level/numbers-cut), the same rows as on 432fa6b3.
+
+ONE RED IT MAKES, NOT MINE TO CURE (the contract's folder), to land together
+- tests/sim/contract/writers-named.test.ts > "a word with no writer yet has none: no file of the rules
+  outside the contract holds the text in its code": "expected [ Array(1) ] to deeply equal []". The
+  contract's line src/sim/contract/types.ts l.1265 reads "WRITER of 'dive': none yet (`kind: 'dive'`)." and
+  the writer now stands. PROBED (not committed, the file restored): with that one line as
+  "WRITER of 'dive': `kind: 'dive'` in src/sim/enemies/flier.ts." the whole of tests/sim/contract is green,
+  108 files, 806 tests. It is the contract builder's line to write.
+
+NOT MOVED: src/data/MANIFEST.json, any stored ride, tests/sound/owed.json (no sender added or moved).
+PICKS: none new (216 in 25 files of mine, as on the held line).
+NOT RUN: the whole `npm test`; the scene's picture of the ring with the word (the marks' painter's).
+
+en7 (5), READ ONLY, no cure: the sentence is not in a file of mine: src/sim/enemies/elites/cards.ts l.782
+(the elites' builder's folder), the code l.790: `side = was.ux * (l.ay - l.oy) - was.uy * (l.ax - l.ox) > 0
+? 1 : -1`. With the body and the rider standing, that cross is (dx/d)*dy - (dy/d)*dx, zero on paper and a
+rounding remainder in the machine. STATED by a probe of my own (100,000 made pairs, not a test): 68,633
+exactly zero, 15,706 above, 15,661 below; so about one second lane in six beside a standing rider turns to
+the side the sentence does not name, which fits the contract builder's 2 of 9. It is the same on every
+machine (no sign of a zero is read; the remainder is IEEE's). My pick: the SENTENCE changes ("the side is the
+sign of the cross as the machine gives it; a cross of exactly zero turns to the -1 side"): a rider on the
+line has no side by the plan, either turn is as just to him, no ride moves, and a code cure would need a
+width for "on the line" that the plan does not give.
+
 ## Dec 9, 2026, 10:41 AM MT (clock read 10:41:12). en5 (row O2306): the first held elite returns elite_return_gap_s after a middle boss ends
 
 By the lead's order en5 of Dec 9, 8:58 AM MT (ruled a fault of the code against the plan; found by the
