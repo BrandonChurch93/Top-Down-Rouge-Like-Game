@@ -1,5 +1,129 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 101: O1512's REST: R89 IN A WHOLE RIDE AND THE STORED RIDES, A WATCH OF THE DOOR HELD BY A TEST; THE LEAD'S LINE IN THE HEAD OF six-rides
+
+WRITTEN 3:01 PM, Dec 9, 2026 MT (the clock read: 15:01:23). THE HEAD: agent/boss-39, this report's commit
+over b15f997dd898a5ae2b39259de47d157535a01beb (the test, measured), over b319bc90 (J 100, taken by the lead for
+round B as thing 436, his bb9 of 2:26 PM). Main 988badfc is under it. Row taken by my own pick (rule 24 (6)),
+the lead's "O1512 next: right" (bb9).
+
+### WHAT THE HEAD HOLDS OVER b319bc90 (`git diff --stat b319bc90 b15f997d`, MEASURED: 3 files, 331 insertions)
+
+- `tests/sim/boss/land-rule-stored.test.ts`, NEW, 309 lines, 7 tests: 4 with every `npm test`, 3 the measure
+  (LAND_RULE_RIDES=1). No file of src/ moves; MANIFEST does not move; no stored ride moves.
+- `tests/tools/skips.list.ts`: a note and two rows (143 rows): the measure, and the stored rides' clause
+  (skipped by name where a stored ride is of another data set; it makes no test today).
+- `tests/sim/boss/six-rides.test.ts`: 15 comment lines in its head, by the lead's bb10 of 2:33 PM: "the giant
+  killed or not" is of the bed's riders and not of a player's ride, with his ruling, the riders' figures as
+  the Land 6 team STATED them to him (bots/out/LA1.1.md, made at 99d9c622: rider none 17 of 20, median 49 s;
+  rider all 20 of 20, median 11.3 s) and what is NOT MEASURED (why the bed's kiter no longer kills it; the
+  riders' table on today's main).
+
+### THE ROW AND MY READING OF IT
+
+O1512 stood open "for the one thing its wait names and he names not done still: a stored ride on the join,
+not recorded by him", and by the lead (Dec 8, 12:17 AM): "whether a stored ride carries a lands rule stays
+open until the rides are recorded anew". The step cut by a Rise again and the real loop with the module's own
+door were tested in J 57 (land-rule-ask.test.ts, land-rule-real.test.ts); those play a fight from one tick
+before its mark with the knight's health filled. No test rode a LEVEL to a giant that carries its land's rule.
+
+THE READING, MEASURED by the test's third clause: of the 21 stored rides (6 of replays/, 15 of judged/) NONE
+starts in a level whose giant carries a rule at the door. Twenty are Land 1's (no rule), one is LA7.5 (no
+giant in its fights). The levels that would: LA7.2 (the Giant Gloam Hound, the Fae Glamour), LA8.2 (the
+Giant Dawn Lancer) and LA8.4 (the Giant Marble Acolyte, the Geometric Formation), found by the names the
+rules' own files export (GLAMOUR_GIANTS, FORMATION_GIANTS). replays/ and judged/ are the capture builder's:
+the ride is not mine to record, and he is told direct with the measure below.
+
+### WHAT THE TEST HOLDS
+
+THE WATCH: the enemies' own four calls wrapped, answering as they answer, each ask read as it is made. Held of
+every ride it plays: WHOSE (asked while a fight stands, for that fight's body alone), ONCE (a tick's carry and
+start each asked once, the start after the carry), STEP (on a tick the rule carries the body nothing more is
+asked), ENDS (no more ends said than aims asked).
+1. The data holds such levels; each name of the rules' files is a fight of the data; each stored ride's start
+   names a level.
+2. THE WATCH BITES: asked by a hand that is no fight's, each of the four asks is named with its tick, the start
+   without its carry, the carry twice, the end with no aim; and the door is the module's own again after.
+3. A RIDE MADE HERE on LA7.2 as the capture builder would store one (the all-upgrades rider's start of
+   bots/riders.ts, the bed's view, the bed's kiter, the bed's first seed, from the level's first tick to the
+   fight's end): the giant's fight is reached, the door is asked for a step, a start and an aim in it, the watch
+   names nothing; its file is of this tree's data set and, played anew under the same watch, reads the same to
+   the last count.
+4. The stored rides that start in such a level: 0 of 21, said in the title; each that comes is played anew
+   under the watch (skipIf of another data set, as word-watch.ts has it).
+MUTANT (MEASURED, then restored, `git status` clean but the new file): src/sim/boss/index.ts asking the carry
+twice a tick: clause 3 fails, "tick 18225: the carry is asked twice on one tick" and seven more. (Ridden on the
+file before one clause of the watch was taken out, "asked in a fight whose body carries no rule": the boss asks
+the door for every giant, so it was no rule. The clause that bit stands as it was.)
+No red came first: the row's rest was a reading and a missing ride, and the watch found no fault in the rules.
+
+### THE MEASURE (MEASURED: `LAND_RULE_RIDES=1 nice npx vitest run tests/sim/boss/land-rule-stored.test.ts`, 7 passed (7), 160.42 s, on b15f997d)
+
+A made ride of each level, the all-upgrades rider's start, seed 20261202, the bed's kiter; no ride ended
+before its giant's fight was over:
+| level | steps | ticks fought | carry | start | aim | ended | steps begun | aims turned | marks for the body |
+|---|---|---|---|---|---|---|---|---|---|
+| LA7.2 | 32072 | 13872 | 10415 | 3974 | 51 | 15 | 0 | 0 | 1 |
+| LA8.2 | 23126 | 4926 | 3379 | 1346 | 8 | 8 | 0 | 1 | 0 |
+| LA8.4 | 21642 | 8862 | 6838 | 2776 | 8 | 8 | 0 | 0 | 0 |
+No wait was answered and no tick was carried in any. No fault of the watch in any. WHAT IT SAYS: the door is asked thousands of times
+in a ridden fight and breaks no clause. The Giant Gloam Hound showed one mark of the enemies' (its copy, "Once
+per life", ENEMIES-behaviours.md l.594) and began NO step in a fight of 231 s; why the copy ended without a
+step (popped by a weapon, l.597, or failed its retest, l.595) is NOT READ. The Giant Dawn Lancer's Ram was
+turned once in eight. Whether that is how often a player should meet the rule is the rules' owner's and the
+plan's, not asked by me: no line of l.592 to l.612 names a count.
+
+### MY PICKS (rule 24 (1)), each with its reason
+
+1. THE ROW'S REST IS BUILT AS A WATCH AND A CLAUSE THAT PLAYS EVERY STORED RIDE THAT COMES, not as a ride I
+   record: replays/ is not mine, and a clause that waits holds the join the day a ride is stored (the pattern
+   of runner-wall-what.test.ts, clause 5, the lead's ruling of Dec 6, 9:08 AM: "the clause must hold THAT ...
+   and not forbid the ride").
+2. THE MADE RIDE'S RIDER IS `all` of bots/riders.ts: a first ride's knight dies on LA7.2 before the giant
+   (my probe, STATED: death at tick 11762, the fight is at 300 s), and `all` is the rider of the stored rides
+   of that name.
+3. WHAT THE DOOR ANSWERS IS READ, NOT HELD: a copy is once a life and may pop; a count would be a number of
+   mine.
+4. "No more ends than aims" is held as the contract's two lines together (an end "once for each completed
+   inherited attack", an aim "where the body takes the aim of its inherited card"): no line says it in one.
+5. The carriers at the door are the names the rules' files export. The other seven giants of LR74 (Briar
+   Snags, Lingering Bile, Sand Ridges twice, Shatter Shards, Cinder Fall twice) are answered by no rule's file
+   today (`rg isGiant src/sim/enemies`: glamour.ts, formation.ts, ruleland.ts alone): row O502 names the
+   first; not built here.
+
+### MEASURED (the tree clean; on b15f997d but where said)
+
+- `nice npx tsc --noEmit`: exit 0.
+- The list, alone, niced (as J 100's): Test Files 1 failed | 311 passed | 5 skipped (317); Tests 7 failed |
+  5370 passed | 97 skipped | 10 todo (5484); 1216.00 s; LISTDONE 1, no ENOSPC. Over J 100's list (316 files,
+  5477 tests, 94 skipped): one file, 7 tests, 4 ridden and 3 the measure's. The seven that fail are the same
+  seven stored rides of tests/capture/players-ride by name (`cmp` of the two sorted lists of FAIL lines: equal);
+  they ride round B and are recorded anew there.
+- `nice npm run build`: exit 0, dist 1008 files.
+- `node tools/plan-values.mjs --check`: the 12 named settings equal, the plan commit equal. `node tools/skips.mjs --check`: PASS, 143 rows.
+- `node tools/picks.mjs --check`: red as a branch's: 14 in the code and not in the file (as J 100: index.ts 11,
+  six-rides.test.ts 3), 2 in the file and no more in the code. The new file marks no PICK.
+- The whole `npm test` was NOT run (the lead's rule of Dec 6). Free disk 4,765 MB.
+
+### WHAT A PLAYER SEES
+
+Nothing: a test and a measure. No rule, no picture, no stored ride moves.
+
+### NOT DONE, AND NEXT
+
+- A stored ride on the join: not recorded (the capture builder's; told with this hand-in).
+- Why the Giant Gloam Hound's one copy ended with no step: not read.
+- NEXT, by my pick: none of my four rows is open with me now (O954, O2097, O2005 handed; O1512 this). Row O502 (the
+  Giant Briar Thrall's snag, "is J's") was written before R89's door: the boss's half is the end it says at the
+  fan's tip (index.ts, ruleEnded; land-rule-ask.test.ts holds it), the fill is the rule's file's. SEVEN of the ten
+  giants of LR74 are answered by no rule's file (`rg -i giant` over ridges.ts, shards.ts, landrule.ts: no line):
+  told to the enemies' builder at 2:47 PM with the whole count, after Land 3's team sent me the Giant Marsh
+  Leech's (tests/lands/la3/giant-leech-bile.test.ts at 805406d5, STATED by them: 20 completed cuts, 0 pools).
+  Cinder Fall plays at a death and the door holds no word of a giant's death: the contract's, asked when the
+  enemies' builder says he needs it.
+- THEN, by the lead's bb11 of 2:55 PM: the word `ticks` on the mark of the Siege-Breaker Ogre's Quake Stomp,
+  when the contract builder names the sha that holds it; a failing test first; one sha.
+
 ## J 100: O2005, THE SIX RIDES OF ADDENDUM 007, RULE 9, AS A MEASURE HELD BY A TEST; NO LINE OF THE RULES, NO STORED RIDE
 
 WRITTEN 2:18 PM, Dec 9, 2026 MT (the clock read: 14:18:07). THE HEAD: agent/boss-39, this report's commit
