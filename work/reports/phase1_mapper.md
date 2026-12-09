@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 9:39 AM MT, Dec 9: OWED rev 212 handed in, 15b9b39b55edcf3943261a240af3085d6b75360b
+
+- THE REV: `agent/phase2-map` 15b9b39b55edcf3943261a240af3085d6b75360b, one commit over rev 211 2613ca4d, `work/OWED.md` alone; written 9:28 AM MT, pushed 9:36 AM MT, handed in by mail at 9:38 AM MT, Dec 9 (each a clock read). `src/data/MANIFEST.json` does not move; no stored ride moves under it and none is stored.
+- WHAT IT HOLDS: eight mails, its scope ending, firm, at the lead's mail of 9:11 AM MT: the rider and field's builder's of 8:47 AM MT; the lead's of 8:56 AM, 8:58 AM, 9:05 AM, 9:06 AM, 9:07 AM and 9:11 AM MT (his things 302 to 328); the screens app's builder's of 9:00 AM MT. Each is kept as a file.
+- NOT IN IT, kept as files for rev 213: the second screens' helper's mail of 9:35 AM MT (handed in to the lead, 4a74cc2f on `agent/screens-2-chest-show`, STATED) and the weapons' builder's of 9:37 AM MT (O2300 handed in to the lead, 83dcaac4 on `agent/weapons-fireball-clauses`, STATED).
+- COUNTS, MEASURED by the page's script on this sha: 1178 rows open of 2310 ids; by wait: the lead 434, nothing 372, another owner 185, Brandon 80, not owed 75, UNKNOWN 30, the data 2. Rev 211 held 1173 open of 2303.
+- NEW, 7 rows, all on nothing: O2304 (weapons: the Longbow where nothing is in reach), O2305 (contract: the words on the form `child`, comments alone), O2306 (enemies: a held elite comes back on the step of resume), O2307 (contract: the hounds cleared with no drops, not held), O2308 (field: no lead on a blended axis), O2309 (scene: H1), O2310 (app: no notice where nothing was kept).
+- MOVED, 5 rows: O450, O2263 and O2302 from the lead to nothing; O2242 and O2289 from nothing to the lead (handed in and taken, 707db93c and 5bf1c992, STATED by the lead).
+- CLOSED, 2 rows: O2264 on the lead's word (ruled); O2285 on `tests/app/rest-word.test.ts`, read on main 988badfc at l.90, l.91, l.98 and l.106 and run by me at 9:01 AM MT, niced, alone: 1 file, 10 passed, 0 failed, 0 skipped (MEASURED).
+- PICKS, 8, each marked MY PICK in `work/OWED.md`: O2305, O2309 and O2310 as rows of their own; O2307 under the contract's builder, on nothing, asked of the lead with this pick; the order A1 laid on O2263; O2302 to nothing on the order C; no row for the question of the flier's shadow, which was answered before the rev; O2246 stays on nothing.
+- COULD NOT PLACE, said to the lead in the hand-in: the two pieces his line takes in the place of a sha other than the one this list held as the last taken (the contract's 91d85411, the app's 9d2fb936); what bdd235cc, 91d85411, 3a12312f and 9d2fb936 hold over the piece before (O2261, O2303, O2201, O2277 stay open); no head of origin at 9d2fb936 at 9:07 AM MT; where the trial 0da53a32 lies against 742cb148; which rides move under O2304, O2306 and O2308. None of the taken shas is in my clone: a failed check, not a no.
+- MEASURED on 15b9b39b at 9:37 AM MT, niced, alone on my machine: `npm run parts -- --check` PASS, exit 0; `npx vitest run tests/tools/parts`: 7 files, 54 passed, 0 failed, 0 skipped. NOT RUN: the whole `npm test`, `tsc`, the build.
+- MAILS OUT: the hand-in to the lead (13 lines, one question with my pick: whose O2307 is); once each, low, their rows of this rev to the rider and field's builder, the scene's builder, the screens app's builder, the contract's builder, the weapons' builder, the enemies' builder, the marks' painter and the sheets' builder.
+- Free disk, MEASURED by `df` at 9:39 AM MT: 1,241 MB. No new tree; nothing deleted inside `.git`; old working files of mine outside the trees were gzipped.
+
 ## 9:29 AM MT, Dec 9: note, OWED rev 212 is being written; its scope is eight mails
 
 - REV 212, NOT DONE, nothing committed yet: its scope is eight mails and ends, FIRM, at the lead's mail of 9:11 AM MT (his things 302 to 328); what comes later is rev 213's. The eighth mail is the lead's of 9:11 AM MT; the seven before it are named in the note of 9:08 AM MT below. Each is kept as a file.
