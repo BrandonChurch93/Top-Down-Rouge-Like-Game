@@ -2,6 +2,71 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE BOSS'S BLOCK THINNED OVER A BIG BODY (R48, the lead's sa24), AS THE SCREENS AND APP BUILDER'S HAND (Dec 9, 2026, 4:55 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. No stored ride moves (a drawing alone: nothing of it is written
+to the state; `rg -n "from '(\.\./)+ui/" src/sim --glob '*.ts' | wc -l` gives 0, MEASURED). ONE sha for the
+builder: c34b2394527eb681c56506ef46562345f6ab54ae (branch agent/helper-head-rule); this section is a later
+commit that touches this file alone. A WORKING PICTURE, called no more.
+
+THE SIX COMMITS over d0c725c4 (each RED and each GREEN: `npx tsc --noEmit -p .` exit 0, MEASURED):
+- FIRST, a cure of its own (the builder's yes, 4:01 PM): the strip's pieces over an elite in his tell (the
+  lead's ruling of Dec 6) were thinned by src/ui/slots-thin.ts but never wired into the app: the page kept no
+  strength for them. RED 04e949cf: `npx vitest run tests/ui/bar-under-body.test.ts` 9 failed of 9. GREEN
+  1ecd6e4a: src/app/slots-under.ts `note(state, calm, top)` takes the window (`TopNow`), the one call in
+  src/app/core.ts hands it.
+- The block. RED 827fda61: 29 failed, 9 passed of 38. GREEN 0a2a893e: src/ui/hud-top.ts gains `BLOCK_PIECES`,
+  `blockPieceOf`, `blockShares`, `blockUnderBody`, `bigBodyStands`, `topFileOf`; src/ui/slots-thin.ts in three
+  places (the second screens helper's yes, 4:03 PM): `THIN_PARTS` gains the block's pieces, `thinPartOf` finds
+  one, `partsUnder` takes the block's rectangles. Same memory, same ease, same share: no second rule, no new
+  number.
+- The block where the scene shows it. RED de360199: 1 failed, 38 passed of 39 (B5). GREEN c34b2394:
+  `blockAsShown` in src/ui/hud-top.ts, called once in src/app/slots-under.ts; slots-thin.ts not touched again.
+
+MEASURED, the builder's list alone on c34b2394, 4:40:21 to 4:47:09 PM (`nice npx vitest run tests/ui/binders
+tests/app/hand-moment` + his 26 files + 24 more, named in the hand-in; then `npm run build`): 175 test files,
+1,920 tests, 1,918 passed, 0 failed, 1 skipped, 1 todo, exit 0; build exit 0. tests/ui/bar-under-body.test.ts
+39 of 39, tests/ui/strip-thin.test.ts 25 of 25, tests/app/slots-under.test.ts 24 of 24. `ls
+tests/ui/slots-thin*.test.ts`: no such file. The same list on 0a2a893e, 4:13 to 4:19 PM: 1,919 tests, 1,917
+passed, 0 failed. NOT RUN: the whole `npm test`; no stored ride was replayed by a test of mine.
+MEASURED, the cost (a scratch bench, deleted): per 60,000 steps the screen's asking is about 211 to 249 ms
+beside about 4,600 to 5,300 ms of the steps themselves; it is asked only on a step a big body stands.
+
+THE SHEET (in no commit; sha256 5fac8d62cfa0fe5e6e70cafdadf5c637851c8ad64b85423ac0d595dde6f30d54, 1,280,377
+B): the four windows at step 57940 of judged/la1-10-all-seed-20261203-ipad.json, BEFORE (d0c725c4) beside
+AFTER (c34b2394) at 57940 and at 57946, by `npm run view -- --replay judged/la1-10-all-seed-20261203-ipad.json
+--tick 57940 --window all --clip 0.2 --keep-frames --out <folder>` (before 4:29 to 4:35 PM, after 4:47 to
+4:54 PM, each exit 0, alone). MEASURED by looking:
+- sideways phone: the name plate, the bar and the phase tag thinned by 57946; the clock whole, the top of the
+  lord's ice and his damage number under it (NOT WIDENED: the clock and Pause stay whole).
+- computer: the bar and the phase tag thinned; the name plate whole, the lord's box clear of it.
+- iPad (the ride's own window): the phase tag thinned; the lord stands below the bar.
+- upright phone: nothing thinned; the before and the after at 57940 are the same bytes (sha256 90cbb87a...).
+- at 57940 itself the ease has gone one step of six: the pieces stand at 0.9, hard to tell from whole.
+
+THREE FINDINGS:
+(a) Only the iPad is this ride's own window. The other three stills are the iPad's ride played in a window it
+    was not recorded in (tools/view.mjs says "NOT this window's own replay" on each file): the camera is the
+    iPad's and the scene fits it by the larger scale (src/scenes/level/view.ts `lay`). R48's two named
+    pictures (sideways phone, computer) are such stills; a ride of the sideways phone's own was not looked at.
+(b) The app's other readers lay the window on the view's whole rectangle (src/ui/edge-marker.ts `place`,
+    src/app/inputs/mouse.ts `groundOf`, src/ui/slots-thin.ts `piecesUnderTell`, the rows' hudOverGround). In a
+    window's own ride the two layings are one. In a foreign window they part: before c34b2394 only the phase
+    tag thinned on the sideways phone though the lord was drawn under the plate and the bar. The block now lies
+    as the scene shows it; the rows of slots and the strip's pieces are left as they were (not mine).
+(c) The rule's box is the plan's drawn length of the class (`drawnHeightL(radius)`, the rows' own box). The
+    lord's raised halberd and the ice block of a Freeze stand taller (src/world/bodies/top.ts `bodyTopL` says
+    the ice is not in it): on the upright phone and the iPad the spire's tip touches the bar or the tag with
+    the piece whole. Not widened: it is the rows' box too (the ruling of Dec 5), the builder's to put.
+
+PICKS (each marked in the code or named to the builder): (1) the one call is src/app/core.ts, not game.ts (his
+yes); (2) the pieces: the name with its plate; the bar with its floor, notches, hatch and Twin pin; each
+caption its own (phase tag, Guarded, the Twins' line, Level clear); the Runner's gate as ONE; the passing
+notice its own (his yes); (3) the elite's wire as a cure of its own (his yes); (4) the screen asked only on a
+step a big body stands (the cost above); (5) the strip's rectangles from the HUD's own file (MEASURED by a
+node script: the strip's pieces are the same in the 60 bar files compared, difference 0); (6) the block laid
+as the scene shows it (finding b), with its undo in the comment. NOT WIDENED: the clock and Pause.
+
 ## THE HAND'S BUILD STRIP LAID AS THE HUD LAYS A SLOT (level_up.132), AS THE SCREENS AND APP BUILDER'S HAND (Dec 9, 2026, 3:54 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. No stored ride moves. Handed in to the screens and app builder
