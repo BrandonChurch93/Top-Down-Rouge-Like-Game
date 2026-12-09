@@ -4,6 +4,49 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O2294: THE CHEST'S LIGHT LIES UNDER THE HEAD (Dec 9, 2026, 10:48 AM MT, clock read)
+
+The lead's s2j of Dec 9, 7:28 AM MT, ruling (1): "where a peak holds no chest, the light of the chest does not
+lie over the head; the banner, its seal and its word read as at Text 100 in every window at the three sizes ...
+read the cause before you cure."
+
+- THE CAUSE, READ. The light behind the items (the beam behind each card, the wheel of rays: the list `back` of
+  src/ui/chest-show-look.ts) is drawn by a guest seated at the mark `CHEST_SHOW_DEPTHS.under`, which the chest's
+  binder lays (`layShowDepths`, src/ui/binders/chest.ts). With a chest the mark stands straight over it, and
+  all 111 carried files that hold a chest lay it first of the chest's own page, under the head. With NO chest
+  in the file the binder laid the mark under the first item, and every file lays its items over the head: the
+  light lay on the banner. The sideways phone with one was not washed because a peak of one with no chest draws
+  no light at all (`peakLight`: one column needs a chest). A chest the cards hide is hidden after the depths
+  are laid, so its mark already stood under the head: the fault was the seven files with no chest alone.
+- THE CURE (chest.ts, 1 place): where no chest is drawn from the file the mark stands where a chest would lie:
+  under the first thing the file lays over the layer that dims the run and does not pin.
+- PICK (the ruling: "whether no light is drawn there or a light is kept under the head behind the cards is yours
+  to pick"): THE LIGHT IS KEPT, behind the cards and under the head.
+- RED FIRST, MEASURED: tests/ui/binders/chest-show-under-head.test.ts, new: every file, the five moving parts,
+  the three counts, bound with the sibling files: 7 of 180 shows red (iPad five at 150; upright three and five
+  at 125 and 150; sideways one at 125 and 150), then 0 of 180.
+- SEEN ON THE BUILT PAGE (STATED, my probe; stills before and after of six cells): the peaks' pictures differ
+  in the head's box alone (upright (168,309) to (1011,611) px, iPad (624,154) to (1424,434)); the summaries, the
+  sideways phone with one at 150 and the upright phone with three at 100 are pixel for pixel as before. One sheet
+  (not committed), heads at true size and whole stills, 15 stills each proved unlike every other.
+- MEASURED on the code of this sha (3e14e7d9; the commit after it is this record alone): tsc 0, plan-values 0,
+  build 0, carry 0, panel_rules 0, frame-faces 0, skips 0; vitest of tests/ui whole and my list: 395 files, 394
+  passed, 0 failed, 1 skipped (tests/ui/boxed-plates.test.ts); 4,738 passed, 20 expected fail, 5 skipped.
+  NOT RUN: the whole npm test, the page check, the kit's scripts.
+- A BLEMISH OF MINE: the red commit 9508fd0d imported a type from the wrong module (tsc red on that commit
+  alone); mended in 3e14e7d9.
+- ALSO SEEN, not in the bound: the light lies over the run's own pinned pieces under the head (the level, the
+  health), on every peak, with a chest or without, as before.
+
+## s2j: UNDER THE FOLD ON VICTORY (row O1833; the same stamp)
+
+STATED (my probe on the build of 4a74cc2f's code, the page's own wheel; a sheet of six stills, not committed):
+on the upright phone at 125 and 150 and the sideways phone at 150 the list scrolled to its end shows Already in
+your purse, the head Damage by weapon and its row whole inside their frames. The runs were ended by the probe's
+hand at five seconds, so every gold line reads 0: a ride truly won is still owed. The bare band under the last
+row at the end is laid by the binder on purpose (the list's top is a whole row's top, results.ts); the lead's
+s2l (7) of 10:08 AM rules it down to no more than the room over the first row at rest: a row of its own.
+
 ## s2j: THE THREE CELLS OF THE CHEST ON THE iPAD, AND THE LIST OF PICK L3 (row O2295; Dec 9, 2026, 9:35 AM MT, clock read)
 
 The lead's s2j of Dec 9, 7:28 AM MT, ruling (2) and (3): reads by mail, no code. STATED: my probe (a scratch test,
