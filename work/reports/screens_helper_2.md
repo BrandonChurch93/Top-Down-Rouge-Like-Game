@@ -4,6 +4,66 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## EVERY HOOK OF tests/ui/binders THAT READS THE CARRIED FILES CARRIES THE NAMED LIMIT (Dec 9, 2026, 4:03 AM MT, clock read)
+
+The lead's ruling of Dec 9, 3:57 AM MT on my question: "YES, AND WIDER THAN YOUR PICK. Every beforeAll of
+tests/ui/binders that READS THE CARRIED FILES carries the named limit G2_READS_FILES_MS as its second argument, the
+four you name first ...; a hook that reads no carried file keeps the runners own limit. ONE sha of its own over
+f5cc6a7b, tests alone, no number typed; tests/ui/binders whole after it; say how many hooks moved and how many stay,
+and why each that stays."
+NOT APPROVED: Brandon has seen none.
+
+THE CODE: this commit, over f5cc6a7b2bf85bc04b2f88cad99e1666aff3356b, main 988badfcc1f3260a6bc346f61221a67cef699955
+under it. Five test files and this record; no file of src; src/data/MANIFEST.json not moved; no number typed.
+
+### The count, MEASURED by a reading of the folder's files (a scratch script, each `beforeAll(` to its closing)
+
+40 `beforeAll` hooks stand in tests/ui/binders (no `beforeEach`, `afterAll` or `afterEach` in the folder). 20 carried
+a limit of their own before this (land_view-found's since f5cc6a7b). 5 MOVED here, 15 STAY on the runner's own.
+
+MOVED (5), each closes with `G2_READS_FILES_MS` and a comment says why; the hook's time in the run of the folder:
+
+| file | what the hook does | the hook |
+|---|---|---|
+| land_view-ring.test.ts | binds the carried files of the Land view for every lent level, stand and look | 6,064 ms |
+| land_view-named.test.ts | binds the carried files of the Land view for every lent level and stand | 4,715 ms |
+| upgrades-stack.test.ts | binds the carried files of Upgrades, Buy Confirm and Refund Confirm | 2,379 ms |
+| results-ring-wide.test.ts | `laid()`: a ride ended, then every carried file of the ring bound | 983 ms |
+| results-ring-rows.test.ts | `laid(true)`: the same, in the other form | 606 ms |
+
+results-ring-wide and results-ring-rows did not import the name: the import line of each from ./g2-kit takes it (one
+line moved in each beside the hook's own).
+
+STAY (15), and why each:
+- 14 hooks whose whole body is `await widths();`: chest-lines, chest-list, chest-parchment, chest-tile, hud-figures,
+  land_view-event, land_view-rule, results-amounts, results-figures, results-first-buy, results-sum-in-view,
+  sweep-held, wallet-room, words-with-gold (.test.ts each). The hook asks for the table of the faces' widths (a chunk
+  of the code, src/ui/own-words.ts `widths`) and reads no carried file; the files are read in the tests. 3 to 26 ms
+  each in the run.
+- hud-sideways-hand.test.ts: the hook makes a core and rides it to the first hand (tests/app/helpers.ts `makeCore`,
+  `toHand`) and keeps the state; it reads no carried file, the tests bind them. 447 ms in the run. It is a ride, not
+  a reading: if a ride's hook should carry the limit of a ride, that is another rule, said here and not built.
+
+### MEASURED on the tree of this commit but for this record (3:59 to 4:03 AM MT)
+
+- tests/ui/binders whole in one run: 107 files: 107 passed, 0 failed, 0 skipped; 856 tests: 851 passed, 0 failed,
+  5 expected fail; 210.00 s by vitest's own line. land_view-found's hook in it: 9,447 ms, 9 of 9 passed.
+- `npx tsc --noEmit -p .` exit 0. NOT RUN: the whole `npm test`, the build, my longer list (no file of src moved).
+- The hooks' times by the scratch reporter outside the repo (/tmp/one/hook/hook-reporter.mjs), as in the part below.
+- NO RED FIRST: none of the five has failed in a run I know of; the proof that the second argument is the hook's
+  limit is the scratch copy of the part below (land_view-found), not made again for each.
+
+### PICK, said first in the mail: two of the five are of the 15 files lent this once to the screens app builder
+
+The lead's same mail (a notice): the screens app builder moves "the one line in each of your 15 files" of the
+results where End the run is the road to Defeat, in his own sha; "lay it under yours before you touch those files
+again. Do not move them yourself meanwhile." results-ring-wide and results-ring-rows are two of the 15, and the same
+mail names results-ring-wide among the four hooks to move first. MY PICK: both hooks move here, as the order names
+them: the lines moved (the import from ./g2-kit and the hook's own) are not the road's lines (`END` and the loop
+over it in `ended`), and the road's lines are not moved by me. In each of the two the import stands 9 lines over
+`END` and the hook more than 50 lines under the loop, so the two shas meet in no line.
+If the pick is wrong the cure is to take those two files out of this sha.
+
 ## THE HOOK OF tests/ui/binders/land_view-found.test.ts CARRIES ITS OWN TIME LIMIT (Dec 9, 2026, 3:44 AM MT, clock read)
 
 The lead's order of Dec 9, 3:31 AM MT: "give the hook its own limit, as files of that weight carry theirs (the figure

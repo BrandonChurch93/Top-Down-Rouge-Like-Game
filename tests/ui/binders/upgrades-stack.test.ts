@@ -130,6 +130,9 @@ function readOf(screen: string, of: Carried, what: string, elements: LayoutEleme
 }
 
 describe('a price under its pips stands in the middle of the room the pips leave', () => {
+  // The hook's own time limit, by its name (the lead's ruling of Dec 9, 2026, 3:57 AM MT: "Every beforeAll of
+  // tests/ui/binders that READS THE CARRIED FILES carries the named limit G2_READS_FILES_MS as its second argument"):
+  // it binds the carried files, as the tests do.
   beforeAll(async () => {
     await widths();
     // PixiJS reads the browser's name when it is loaded; the test runs in node, which has none (tests/ui/warning-walk.ts `ready`).
@@ -141,7 +144,7 @@ describe('a price under its pips stands in the middle of the room the pips leave
         if (screen === forge.screens[0]) readOf(screen, of, 'the file\'s own', boundOf(bind, screen, of, forgeOn(structuredClone(of.file.elements))));
       }
     }
-  });
+  }, G2_READS_FILES_MS);
 
   it('the rows are read: each of the three screens carries prices under pips, and every row plate is laid by its picture', () => {
     const by = SHOWS.map(({ screen }) => `${screen} ${READ.filter((r) => r.screen === screen).length}`);

@@ -30,7 +30,7 @@ import { bind as bindResults } from '../../../src/ui/binders/results';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { panesOf, widths, wordWidth } from '../../../src/ui/own-words';
 import type { State } from '../../../src/sim/contract/index';
-import { carried, plain } from './g2-kit';
+import { G2_READS_FILES_MS, carried, plain } from './g2-kit';
 
 const SCREEN = 'defeat';
 /** The moment of a defeat inside a boss's or a giant's ring (src/ui/flow.ts). */
@@ -134,7 +134,10 @@ function laid(): Laid[] {
 describe('Defeat inside a ring: the two boxes at the widths of a defeat outside one, where the file composes no window about them', () => {
   let all: Laid[] = [];
   let open: Laid[] = [];
-  beforeAll(async () => { await widths(); all = laid(); open = all.filter((l) => composesNoWindow(l.file)); });
+  // The hook's own time limit, by its name (the lead's ruling of Dec 9, 2026, 3:57 AM MT: "Every beforeAll of
+  // tests/ui/binders that READS THE CARRIED FILES carries the named limit G2_READS_FILES_MS as its second argument"):
+  // it binds the carried files, as the tests do.
+  beforeAll(async () => { await widths(); all = laid(); open = all.filter((l) => composesNoWindow(l.file)); }, G2_READS_FILES_MS);
 
   it('some files of the ring compose no window about a part of their two boxes, and each holds every part, as its form does', () => {
     const names = [...new Set(open.map((l) => l.name))];
