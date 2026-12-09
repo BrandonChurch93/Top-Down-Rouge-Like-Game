@@ -423,6 +423,10 @@ export const RULED = [
   // The lead's word of Dec 9, 2026, 2:26 PM MT, on the ask of the look sample's keeper: "the kind weapon has no
   // picture of its own and is built when its effect and its icon are built". Neither leg alone builds it.
   { kind: 'weapon', table: 'no picture of its own: two lines of this register, weapon_effect:<id> and the icon of the weapons\' class under the same id, each built by its own rule; the weapon is built when both are', test: RULE_TEST },
+  // The lead's word of Dec 9, 2026, 3:05 PM MT, on the mapper's ask: "the same rule for evolved_form and fusion: no
+  // picture of its own, built when the rule of its effect and the rule of its icon both say built, neither alone".
+  { kind: 'evolved_form', table: 'no picture of its own: two lines of this register, weapon_effect:<id> and the icon of the evolved weapons\' class under the same id, each built by its own rule; the evolved form is built when both are', test: RULE_TEST },
+  { kind: 'fusion', table: 'no picture of its own: two lines of this register, weapon_effect:<id> and the icon of the fused weapons\' class under the same id, each built by its own rule; the fusion is built when both are', test: RULE_TEST },
   // The lead's order of Dec 9, 2026, 2:33 PM MT (thing 450): the state is read from the owners' tables (STRUCK_DIR).
   { kind: 'screen_stand_in', table: `${STRUCK_DIR}/<owner>.tsv: a file an owner, a line an id: built with the path of the test that holds it, or gone (no stand-in in the game) with its reason; the register reads the state from it`, test: 'tests/tools/parts-struck.test.ts' },
 ];
