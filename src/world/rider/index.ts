@@ -95,16 +95,21 @@ interface Wing { states: string[]; word: string; fromStage: number; cue: string;
  * and 6:44 AM MT): three pictures of the mount, ONE EACH, laid by the rig and never drawn larger than they are
  * held (assets-src/mount-destrier/holycut.py): `near`, the raised near wing; `far`, the far wing; `ring`, the rayed
  * ring. `at`, a key of the horse: each picture's place in L from his place on the ground (for a rider looking
- * right) and its turn in radians, clockwise; `stop`: what is added to it on a key of the gallop by the share of
- * his riding speed he has lost (`RiderPose.slack`), so that the wing rises as the cape falls. THE SWEEP'S BEAT AT
+ * right) and its turn in radians, clockwise; `stop`: what is added to it on a key of the gallop by the share the
+ * wings are raised (`wingRaised`: where his item tells no `gaitFrom`, the share of his riding speed he has lost,
+ * `RiderPose.slack`), so that the wing rises as the cape falls; a whole `stop` is the place and turn of the halt's
+ * keys, and on a key of the halt the share NOT yet raised is taken off. `swingS`: how long the three take from laid
+ * to raised and back (the marks' pick; the lead's order of Dec 9, 2026, 4:26 PM MT). THE SWEEP'S BEAT AT
  * THIS STAGE (the lead's ruling of Dec 7, 2026, 7:25 AM MT: `the ONE picture turned further by the rig through the
  * beat, no new picture`; which way and how far: his ruling of 8:50 AM MT on the film): `sweep`, a key of the horse: what is added to each picture's place and turn where the wing
- * is whole in its beat (`wingOpen`), and `sweepStop`, what is added to that on a key of the gallop by the speed lost.
+ * is whole in its beat (`wingOpen`), and `sweepStop`, what is added to that on a key of the gallop by the share the wings are raised.
  * The far wing is moved by no beat, at the halt as at the gallop (his ruling of 9:58 AM MT), and the near wing has the
  * arc shorter at the gallop (his ruling of 10:43 AM MT): the rig's figures say so, no line of code here.
  */
-interface Raised { fromStage: number; near: string; far: string; ring: string; at: Record<string, Record<string, number[]>>; stop: Record<string, number[]>; sweep: Record<string, Record<string, number[]>>; sweepStop: Record<string, number[]> }
+interface Raised { fromStage: number; near: string; far: string; ring: string; swingS: number; at: Record<string, Record<string, number[]>>; stop: Record<string, number[]>; sweep: Record<string, Record<string, number[]>>; sweepStop: Record<string, number[]> }
 const RIG_WING = RIG.wing;
+/** UNTIL THE SCENE'S SHA NAMES THE WORD IN THE CONTRACT (R54): read off the item by its name. */
+const GAIT_FROM = (item: WorldItem): number | undefined => (item as WorldItem & { gaitFrom?: number }).gaitFrom;
 /**
  * THE NEAR WING AT THE DESTRIER'S SHOULDER (the Holy line's stage of the wings, Wings of Light; the lead's rulings
  * of Dec 6, 2026, 11:45 PM MT and Dec 7, 12:28 AM MT). `HOLY`: the word of that line in the item's `look`, as the
@@ -158,6 +163,33 @@ export function wingOpen(since: number | undefined): number {
   if (since < opened) return smooth(since / opened);
   if (since <= closing) return 1;
   return since < over ? smooth((over - since) / (over - closing)) : 0;
+}
+/** The length of the swing of the raised wings between the gaits in ticks of the rules: the rig's `wing.raised.swingS`, the painter's eye. */
+export function wingSwingTicks(): number {
+  return RIG_WING.raised.swingS * stepHz();
+}
+/**
+ * THE SWING OF THE RAISED WINGS BETWEEN THE GAITS (the lead's order of Dec 9, 2026, 4:26 PM MT on the sheet of the
+ * halt, the gallop and the halt: `THE SNAP of the wing between raised and laid, inside the 5 steps of the setting off
+ * and the 4 of the stop, is cured now ... Slow the swing in the rig (the time is your pick)`; and his ruling R54 of
+ * 4:37 PM MT: `The scene keeps the memory, as turnFrom and sweepAt were: one optional word on the item of the rider
+ * ... read by no rule; the swing is a plain function of that step and sink.now, with the time of the swing in the
+ * rig`). How far the wings are raised, a share: none, laid as at the whole riding speed; whole, raised as at a stand.
+ * `from` is his item's `gaitFrom` (src/contracts/world.ts): the tick a whole swing to the gait he is in would have
+ * begun for the wings to stand where they stand now, the scene's own count, so a gait changed inside a swing turns
+ * the wings back from where they stand. The swing lasts `wingSwingTicks()`, however fast the rules bring him to his
+ * speed (`rider_accel_s`) or to a stand (`rider_stop_s`), and starts and ends slowly (the curve of a smooth step: a
+ * form, no number of the game). Between two ticks it runs on by the part of the tick (`now` is then no whole number).
+ * Where the item tells no `gaitFrom` (before his first setting off; a still by a page's hand; a scene that keeps no
+ * such count) the wings lie as they did before: whole at a stand, else by `slack`, the share of his riding speed
+ * he has lost. A plain function of its arguments: no memory, no clock.
+ */
+export function wingRaised(halted: boolean, slack: number, from: number | undefined, now: number): number {
+  if (from === undefined) return halted ? 1 : slack;
+  const ticks = wingSwingTicks();
+  const done = ticks > 0 ? Math.min(1, Math.max(0, (now - from) / ticks)) : 1;
+  const run = done * done * (3 - 2 * done);
+  return halted ? run : 1 - run;
 }
 /**
  * How the death moment plays (rig-marks.json, `fall.play`, where each is told): the painter's eye, no number of
@@ -1091,7 +1123,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // PICK, as the frost: the gold light of a rise is not laid on it, which has no `rim-` frame.
     // THE STAGE AFTER (`Raised`): the raised near wing in the place of the stage's wing, the far wing and the rayed
     // ring, one picture each, laid by the rig where `at` tells it for the horse's key, moved by `stop` times the
-    // pose's slack, and carried round the hind hoof with the horse in the death moment. Each is laid where its
+    // share the wings are raised (below), and carried round the hind hoof with the horse in the death moment. Each is laid where its
     // frame is in the book; where the raised wing is in none, he wears the stage before. PICK: a higher stage wears
     // this one until it is cut.
     // THE SWEEP (src/contracts/world.ts, WorldItem.sweepAt: the tick of his last sweep of the Wings of Light, earlier
@@ -1099,10 +1131,16 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // plays its beat by that age. At the stage of the wing, the state's frame (`wingState`); at the stage after, the
     // ONE picture moved and turned by the rig's `sweep` times the share the wing is in its beat (`wingOpen`), each
     // wing by its own figures and the ring not at all. RULED: under every word of Flashing alike (his picture moving, no light).
+    // THE SWING BETWEEN THE GAITS (`wingRaised`; the lead's order of Dec 9, 2026, 4:26 PM MT): `stop` and `sweepStop` are
+    // laid by the share the wings are RAISED, told by the item's `gaitFrom` and the sink's tick: added by it on a key
+    // of the gallop, and on a key of the halt (whose `at` is the raised place) taken off by what is not yet raised.
+    // On the rearing keys of the death moment nothing is added, as before.
     const holy = holyStage(item);
     const high = RIG_WING.raised;
     const swept = item.sweepAt === undefined ? undefined : (sink.now ?? 0) - item.sweepAt;
     const open = wingOpen(swept);
+    const up = pose.fall !== null ? 1 : wingRaised(pose.halted, pose.slack, GAIT_FROM(item), sink.now ?? 0);
+    const lifted = pose.halted ? up - 1 : up;
     const lift = (name: string): [string, number[], number] | null => {
       if (holy < high.fromStage || !frames(`${MOUNT}/${name}`) || !frames(`${MOUNT}/${high.near}`)) return null;
       const beat = proof.sweep ?? high;
@@ -1110,8 +1148,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       if (!at || !at[name] || !stop || !sweep || !sweep[name] || !more) return null;
       const [x, y, rot] = at[name] as [number, number, number];
       const [sx, sy, srot] = sweep[name] as [number, number, number];
-      const beatX = (sx + more[0]! * pose.slack) * open, beatY = (sy + more[1]! * pose.slack) * open, beatRot = (srot + more[2]! * pose.slack) * open;
-      return [name, turnedAbout([x + stop[0]! * pose.slack + beatX, y + stop[1]! * pose.slack + beatY], pose.pivot, pose.turn), rot + stop[2]! * pose.slack + beatRot + pose.turn];
+      const beatX = (sx + more[0]! * lifted) * open, beatY = (sy + more[1]! * lifted) * open, beatRot = (srot + more[2]! * lifted) * open;
+      return [name, turnedAbout([x + stop[0]! * lifted + beatX, y + stop[1]! * lifted + beatY], pose.pivot, pose.turn), rot + stop[2]! * lifted + beatRot + pose.turn];
     };
     const farWing = lift(high.far), nearWing = lift(high.near), halo = lift(high.ring);
     let wing = '';
