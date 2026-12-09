@@ -63,6 +63,11 @@
 // new, both of tests/sim/boss/six-rides (addendum 007, rule 9: the six rides with rule 1 alone and with rules 1
 // and 2; work/OWED.md row O2005): the measure and its scout of seeds, each ridden only when asked.
 //
+// ADDED (Dec 9, 2026, the boss builder, with J 101 over main 988badfc, TO ADD A SKIP): 2 places new, both of
+// tests/sim/boss/land-rule-stored (R89 in a whole ride; work/OWED.md row O1512): a stored ride that starts in a
+// level whose giant carries its land's rule, of another data set than the tree's (none starts in one today, so
+// the place makes no test yet), and the measure of a made ride of every such level, ridden only when asked.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -86,6 +91,8 @@ export const KEPT = [
   { file: 'tests/sim/boss/giant-last-resort.test.ts', how: 'it.todo', name: 'pinned with a lane shorter than one tick of the lunge, it still attacks the knight who stands still', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/giant-no-room.measure.test.ts', how: 'describe.skipIf', name: 'MEASURE: the places of knight and giant that leave a refused giant no room to back off, land 1', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by GIANT_NO_ROOM=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/giant-no-room.measure.test.ts', how: 'it.skipIf', name: '${w.what} of ${w.level} fight ${w.fight} (${w.shape})', owner: 'boss_builder', lifts: 'none: under the measure above; a fight whose giant has no plain attack that is a lunge is not measured' },
+  { file: 'tests/sim/boss/land-rule-stored.test.ts', how: 'describe.skipIf', name: 'MEASURE: a made ride of every level whose giant carries its land\\\'s rule at the door, and what the door was asked and answered', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by LAND_RULE_RIDES=1 (the head of the file says so)' },
+  { file: 'tests/sim/boss/land-rule-stored.test.ts', how: 'it.skipIf', name: '${s.name}, which starts in a level with such a giant, played anew: nothing of the watch is broken, and where the giant\'s fight stood the door was asked in it', owner: 'boss_builder', lifts: 'none: a stored ride of another data set than the tree\\\'s is skipped by name until the capture builder records it anew (tests/sim/boss/word-watch.ts, ofThisDataSet)' },
   { file: 'tests/sim/boss/lands-moments.test.ts', how: 'it.todo', name: 'the eye-spots on "Lost in the Dust key 3" (LA7-gloaming-glade.md l.141): the key\\\'s tick stands in the signature\\\'s file and the plan names no time of a key of that stand', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/lords/live-shape.measure.test.ts', how: 'describe.runIf', name: 'a measure: what every lord\\\'s danger hazard is told with, hurts with and prints', owner: 'lords_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/lords/lord-ride-by-play.test.ts', how: 'it.runIf', name: 'the figures of LORD 39\'s mail for ${MAILED.window}: the block ${MAILED.blockPct} per cent, clear ${MAILED.clearL} L, need ${MAILED.need} against the cap boss_camera_max_zoom_out, the ring fitting only under a strip of ${MAILED.fitsUnderL} L or less', owner: 'lords_builder', lifts: 'UNKNOWN' },
