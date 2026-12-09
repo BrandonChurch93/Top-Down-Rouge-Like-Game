@@ -5,7 +5,7 @@ Written at 20:39:40 MT, Dec 8, 2026 (24-hour clock, read at the writing). src/da
 ### How it was made
 
 - STATED: every file and line below is read from the weapon's own file and its test.
-- MEASURED by a throwaway look of mine (one test file, run alone 20:38 MT, 1 passed, deleted, committed nowhere; the tree clean after): each of 14 weapons at its first check row (a fusion at its row), 150 steps of step 7 on a bed of the view of 1 with three still bodies 2 to 2.8 L ahead and one 0.8 L behind; the first tick of every phase in state.shapes and of the first hit. A figure of a probe: STATED until a test holds it, where no test is named beside it.
+- MEASURED by a throwaway look of mine (one test file, run alone at about 20:38 MT (between clock reads of 20:37:02 and 20:39:42), 1 passed, deleted, committed nowhere; the tree clean after): each of 14 weapons at its first check row (a fusion at its row), 150 steps of step 7 on a bed of the view of 1 with three still bodies 2 to 2.8 L ahead and one 0.8 L behind; the first tick of every phase in state.shapes and of the first hit. A figure of a probe: STATED until a test holds it, where no test is named beside it.
 
 | weapon | ticks(wind-up) by the data | first shape, tick | first hit, tick | a shape in a tell |
 |---|---|---|---|---|
