@@ -46,18 +46,26 @@
 //   Reduce motion may play another level, and each ride played again is itself (the lead's word of Dec 8,
 //     2026, 9:51 PM MT: no fault, as the plan has it): here the ride with it ends in another state than the
 //     ride without, the option aside, and each of the two ridden a second time ends in its own;
+//   a save made at a Pause or at the background comes back (exact-rules l.121, H2: "Checkpoint at ... Pause,
+//     background"; l.103, G6: "Save and leave writes the current paused checkpoint"): the pauser's ride kept
+//     what a save would write at every checkpoint; the last save of each kind (why it was made, and whether a
+//     hand or a chest stood open under it), read back from its text and taken up by resumeSim with the rest
+//     of the ride's inputs, ends in the state the ride that went on ended in, checkpoints and all; and it
+//     comes back PAUSED (l.195, I6: "do not auto-ride: require Resume"): the save holds Pause's own rows, and
+//     taken up and stepped with no input it runs no tick of the world, again and again;
 //   and the bed's guards on every ride.
 // NOT HELD HERE: a whole level so ridden (a throwaway look of Dec 8, 2026, rode LA1.1 whole both ways, to
 // the same Clear, kills and gold, and is STATED in work/INTEGRATION.md); what Quick chests does; the save
-// that Pause and the background write (the loop's own tests); what the page does with the focus and the
+// that Pause and the background write, as a file on the machine (Phase 2); a save taken up from an earlier
+// one of its kind than the last; what the page does with the focus and the
 // stick; a prompt confirmed (it ends the run: the loop's own tests).
 // No number of the game is typed: the window's sizes are sums of the start's own, the level's time is the
 // data's, the seed is the bed's first, and every count is of what the rides met.
 import { describe, expect, it } from 'vitest';
-import { VIEW_UNITS_PER_L, ZOOM_NONE, hashState, ticksOf } from '../../../src/sim/index';
+import { VIEW_UNITS_PER_L, ZOOM_NONE, buildModules, hashState, resumeSim, ticksOf } from '../../../src/sim/index';
 import type { InputBody, RunStart, State } from '../../../src/sim/index';
-import { BED_SEEDS, FightRider, bedRun, data, level, orderFault, start } from './bed';
-import type { BedRider, BedRun } from './bed';
+import { BED_SEEDS, FightRider, bedRun, data, level, orderFault, resumeFrom, start } from './bed';
+import type { BedRider, BedRun, BedSave } from './bed';
 import { rideLimit } from './limits';
 
 rideLimit();
@@ -251,8 +259,8 @@ class Turner extends Calm {
 
 interface Ride<R extends Calm> { run: BedRun; rider: R; state: State }
 
-function ride<R extends Calm>(name: string, rider: R, from: RunStart, steps: number): Ride<R> {
-  const run = bedRun(name, BED_SEEDS[NONE], rider, { start: from, capSteps: steps });
+function ride<R extends Calm>(name: string, rider: R, from: RunStart, steps: number, keepSaves = false): Ride<R> {
+  const run = bedRun(name, BED_SEEDS[NONE], rider, { start: from, capSteps: steps, keepSaves });
   return { run, rider, state: rider.state! };
 }
 
@@ -268,7 +276,7 @@ function partsOff(a: State, b: State): string[] {
 
 let pausing: Ride<Pauser> | null = null;
 function pauser(): Ride<Pauser> {
-  pausing ??= ride(PAUSER, new Pauser(), AT_ONE, LONG_STEPS);
+  pausing ??= ride(PAUSER, new Pauser(), AT_ONE, LONG_STEPS, true);
   return pausing;
 }
 /** The calm one, for as many steps, read at the pauser's marks. */
@@ -375,6 +383,28 @@ describe('a restless player on the real loop', () => {
     expect(parts).toContain('options');
     expect(parts).toContain('view');
     expect(parts).toContain('rider');
+  });
+
+  it('a save made at a Pause or at the background, under an open decision too, read back from its text and taken up, ends as the ride that went on (exact-rules H2, G6)', () => {
+    const p = pauser();
+    for (const save of p.run.saves) expect(p.run.file.checkpoints[save.checkpoint]!.why).toBe(save.why);
+    // The last save of each kind: why it was made, and whether a hand or a chest stood open under it.
+    const kinds = new Map<string, BedSave>();
+    for (const save of p.run.saves) kinds.set(`${save.why}, ${save.overlay ? 'a decision open' : 'live play'}`, save);
+    for (const kind of ['pause, live play', 'pause, a decision open', 'background, live play', 'background, a decision open']) expect([...kinds.keys()]).toContain(kind);
+    for (const [kind, save] of kinds) {
+      const sim = resumeFrom(save, p.run.file);
+      expect([kind, sim.hash()]).toEqual([kind, p.run.hash]);
+      expect(sim.state.log.checkpoints, kind).toEqual(p.run.file.checkpoints);
+      expect(sim.state.clock.tick, kind).toBe(p.state.clock.tick);
+      // It comes back paused, and does not ride on by itself.
+      if (save.why !== 'pause' && save.why !== 'background') continue;
+      const kept = JSON.parse(save.json) as State;
+      expect([kind, kept.run.pause]).toEqual([kind, { stage: 'menu' }]);
+      const waiting = resumeSim(JSON.parse(save.json) as State, buildModules());
+      for (let step = NONE; step < PAUSES.length; step++) expect([kind, waiting.step().worldTick]).toEqual([kind, false]);
+      expect(waiting.state.clock.tick, kind).toBe(kept.clock.tick);
+    }
   });
 
   it('the bed\'s guards find no fault on the pauser\'s ride or the calm one\'s', () => {
