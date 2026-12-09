@@ -24,7 +24,7 @@ import { describe, expect, it } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { buildData, levelId } from '../../../src/sim/contract/index';
 import type { EnemyForm, LevelId } from '../../../src/sim/contract/index';
-import { levelBodies } from '../../../src/sim/director/index';
+import { eliteSlots, levelBodies } from '../../../src/sim/director/index';
 import { FORMS_WITH_HEALTH, SWING_FORMS, bodyLook, landBodies } from '../../../src/scenes/level/kinds';
 import { FIRST_LAND } from '../../../src/scenes/level/lands';
 import { levelLooks } from '../../../src/scenes/level/level-looks';
@@ -56,6 +56,9 @@ function listLooks(kind: 'enemy' | 'health' | 'swing' | 'burst', at?: string): s
 
 const pair = (look: string, form: string): string => `${look} as ${form}`;
 
+/** The form of a Regular in an elite slot. */
+const ELITE: EnemyForm = 'elite';
+
 describe('the list of stand-ins asks the bodies of the level in hand', () => {
   it('for every level of every land, the bodies of the list are the ones the loader loads: its own and those the scene says the level can show', () => {
     expect(LEVELS.length).toBeGreaterThan(0);
@@ -66,10 +69,15 @@ describe('the list of stand-ins asks the bodies of the level in hand', () => {
     }
   });
 
-  it('each body of a level stands in the list in the forms its kind can show: the land\'s own rows of it', () => {
-    for (const { name, code } of LEVELS) {
+  // The lead's ruling of Dec 9, 2026, 5:07 AM MT (the residue of (1) "rides with (2)"): the one form a level
+  // narrows is the elite, which the rules send from the level's own slot alone (the director's eliteSlots).
+  it('each body of a level stands in the list in the forms its kind can show: the land\'s own rows of it, an elite where the level\'s own slot names it', () => {
+    const data = buildData();
+    for (const { name, id, code } of LEVELS) {
       const looks = new Set(loaderLooks(name));
-      const want = landBodies().filter((body) => looks.has(body.id)).flatMap((body) => body.forms.map((form) => pair(body.id, form))).sort();
+      const slotted = new Set(eliteSlots(data, data.level(id)).filter((slot) => slot.form === ELITE).map((slot) => bodyLook(slot.body).id));
+      const want = landBodies().filter((body) => looks.has(body.id))
+        .flatMap((body) => body.forms.filter((form) => form !== ELITE || slotted.has(body.id)).map((form) => pair(body.id, form))).sort();
       expect(casesOf(BODY, name).map(([look, form]) => pair(look, form)).sort(), name).toEqual(want);
       // No pair of the level is one the land's own list lacks: a level narrows, it adds nothing.
       const land = new Set(casesOf(BODY, code).map(([look, form]) => pair(look, form)));

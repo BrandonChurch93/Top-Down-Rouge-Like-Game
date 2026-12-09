@@ -4,6 +4,619 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## openIds: THE SECOND BODIES OF A FIGHT THAT STAND OPEN SAY THE BIT `open` (row O954, O2343; the lead's order sc43 of Dec 9, 12:29 PM MT); AND THE PASS OVER replays/la7-5-all-seed-0 (sc42 (b)) (written Dec 9, 1:34 PM MT by my clock)
+
+The head of the code is 8754b6c0010e164a5b8d93c7b341e957b06645ab: the red test c47730147c4 and the cure, over
+467fea402e99518a96eb839e8a8410b8d4a7eb3b (flinchAt, handed in 1:04 PM, not yet taken), main
+988badfcc1f3260a6bc346f61221a67cef699955 under all. src/data/MANIFEST.json does not move. No ride is stored.
+No stored ride and no stored picture moves (MEASURED: `git grep openIds -- src` names src/sim/contract/types.ts
+l.2165 and its README alone outside the scene; no file writes the key on this tree).
+
+THE CURE, one file, src/scenes/level/model.ts (the living body's item, after l.4248): FLAG.open on each body
+the fight's `openIds` names, whatever the fight's `open` says (src/sim/contract/types.ts l.2156 to l.2165).
+The key absent: nothing changes.
+PICK: the dead item of a second body says no bit, as before. Reason: DeadBody.open is the word of a death in
+the stand open, read from the first body's said state (bodies.ts l.646 to l.649; dead-open.test.ts); the order
+names the living flag. UNDO: the list read in bodies.ts where `m.open` is set.
+
+MEASURED.
+- RED (c47730147c4): tests/scenes/level/open-ids.test.ts, new, 6 cases, the key set by the test's hand on the
+  demo scene's fight: 4 fail, 2 pass (the control with the key absent; no fight). tsc on it: exit 0.
+- CURE (8754b6c0010): the 6 pass; with dead-open.test.ts 22 of 22.
+- The five paths of the scene's measure: 421 files, 5,246 passed, 0 failed, 5 expected fail, 3 skipped, exit 0.
+  `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+NOT RUN: the whole npm test; a ride. NO SHEET: no fight on this tree writes the key, and public/assets holds no
+pack of land 6 (la1, la4, la5, la7, la8), so no still of the Twin Forge-Wardens can be made here.
+
+THE PASS OVER replays/la7-5-all-seed-0.json (sc42 (b); 46,401 steps played whole under node on the wide window,
+read at every step; scratch out/work/scene/rows/la7.mjs, la7b.mjs, la7c.mjs; 5 stills of the built page of
+ec1a69f1, software drawing, state untouched, out/work/scene/la7/SHEET-la7.png). One line a row.
+- O760: the ride holds a fight of the role `boss` on 9,675 steps and no lord: lordProps gives a prop on 0
+  steps, BossFight.figures stands on 0, ring.next on 0, a warning of a prop is listed 0 times. It shows
+  nothing of the row.
+- O825: no lord. The same listing shows on an enemy's boltLine (Armillary Ring-Volley, 68 marks, `once` true):
+  in the tell 3,876 mark-steps, each listed as 3 `hazard` items (fill, line, line with edges); live 2,640
+  mark-steps, each those 3 and 1 `shot`, 2,640 of 2,640. SEEN at step 28082: the lanes filled, the shot at the
+  maker's end. A lord's own: not shown.
+- O781: 9 boxes (Glamour Spear-Vault, mark `chevrons`): in the tell 2.1 L half long, 0.3 L half wide; live,
+  the rules' box is 0.075 to 0.425 L half long, shorter than wide on 28 mark-steps (3 or 4 a box), and the
+  scene lists the mark's whole lane on 28 of 28 (size2 2.1). Shapes of the kind `holed`: 0. SEEN at steps
+  10280 and 10306: a lane with flat ends and round corners.
+- O407: the stand-ins `level.hazard` and `level.warning` are live on 0 of 5 stills (14 stand-ins live there,
+  neither among them); every mark in the stills is the marks' painter's. It shows nothing of the row.
+
+
+## flinchAt: THE ITEM OF A BOSS AND OF A LORD CARRIES THE TICK OF THE HIT THAT BEGAN THE FLINCH IN COURSE (the lead's order sc42 of Dec 9, 12:24 PM MT; written Dec 9, 1:03 PM MT by my clock)
+
+The head of the code is ec1a69f18068ec2b6bc69b4058c79f58cf62a5af: the red test e3eb9f2807b and the cure, over
+8a199b39020bbbdc5f05f166ddd20684d204e3fd (taken by the lead at 11:27 AM), main
+988badfcc1f3260a6bc346f61221a67cef699955 under all. src/data/MANIFEST.json does not move. No ride is stored
+and no stored ride moves (STATED: the rules are not touched).
+
+THE FIELD: `flinchAt` on DrawItem (src/scenes/level/kinds.ts), a tick of the rules as `hitAt` is.
+- Set on the item of the form `boss` alone, living and dead. A lord's body has that form
+  (src/sim/contract/types.ts l.678), so a boss and a lord carry it.
+- Begun by the hits `hitAt` counts: none a guard halved, no tick of a status.
+- THE RULING (the lead, 12:24 PM): a hit inside a flinch in course does not begin it anew. A flinch is in
+  course on the ticks of `boss_flinch_s` (game-plan/ENEMIES-bosses.md l.228) from the tick of the hit that
+  began it, that tick the first. A hit on one of them moves `hitAt` and not `flinchAt`. The first hit after
+  them begins the next. Once the flinch has run out `flinchAt` stays the old tick until that hit.
+- Absent where the body was never hit, and on every other form.
+- `hitAt` is not changed: the tick of the last hit.
+- The clock runs by the hits alone, whatever the body does and whatever its painter shows.
+
+WHERE: src/scenes/level/bodies.ts (flinchTicks; the memo's flinchAt; BodyMoments.hit and flinchAtOf; DeadBody),
+src/scenes/level/kinds.ts (the field and its words), src/scenes/level/model.ts (the living item and the dead
+item, the form `boss`).
+
+PICKS, each with its undo.
+- A lord's flinch is as long as a boss's, `boss_flinch_s` (game-plan/ENEMIES-lords.md l.40 names no time; the
+  lords' painter picked the same, src/world/bodies/lord.ts l.126 to l.127). UNDO: another setting's name in
+  flinchTicks, read by the fight's role.
+- The form `boss` alone: a giant, a part, a helper say none (the order names a lord and a boss). UNDO: one
+  condition to widen, at the two places of model.ts.
+- A dead body's item keeps `flinchAt` as it keeps `hitAt`. UNDO: the one line in layDead.
+
+NOT DONE, NOT MINE: src/contracts/world.ts (WorldItem) does not hold the field; a painter that reads WorldItem
+does not see it by type until the contract's builder adds it. The sentence is sent to him and to the lead.
+
+MEASURED.
+- RED (e3eb9f2807b): tests/scenes/level/flinch-at.test.ts, new, 7 cases, a boss's fight and a lord's each:
+  6 fail on `flinchAt` absent, the control passes. `npx tsc --noEmit -p .` on it: exit 0.
+- CURE (ec1a69f1806): the 7 pass.
+- `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets tests/world/effects tests/app/guide-arrows-scene.test.ts`:
+  420 files, 5,240 passed, 0 failed, 5 expected fail, 3 skipped, exit 0. `npx tsc --noEmit -p .`: exit 0.
+  `npm run build`: exit 0.
+- A FAULT OF MINE ON THE WAY, cured before the commit: the first whole measure gave tsc exit 1, one line,
+  src/scenes/level/bodies.ts l.610 (the dead item of a part lacked the new key). The key was added there; tsc,
+  the build and the five paths were then run again whole on the tree that is committed. The figures above are
+  the second run's.
+NOT RUN: the whole npm test; a ride; a still; a device. No painter reads the field yet, so no picture moves
+(STATED: `git grep flinchAt` names src/scenes/level and the test alone).
+
+
+## THE CUE THAT GOES ON AND OFF: SLACK ON THE LINE A COMING CUE IS LISTED FROM (the lead's sc37 of Dec 9, 10:31 AM MT, his YES of 11:14 AM; written Dec 9, 11:22 AM MT by my clock)
+
+The head of the code is d0917104fd2: the red test 12fbc235332 and the cure, over
+3bf2b9b0d8ae6c51614387bf1b18ec425ff4c0c7 (taken by the lead at 10:17 AM), main
+988badfcc1f3260a6bc346f61221a67cef699955 under all. src/data/MANIFEST.json does not move. No ride is stored
+and no stored ride moves (STATED: the rules are not touched). No row of the keeper holds it (work/OWED.md
+rev 213, READ by search; the mapper lays it in rev 214).
+
+THE READ OF WHY (MEASURED by scratch out/work/scene/rows/onoff.mjs on judged/la1-1-none-seed-20261202-phone-upright,
+elite 645, steps 33300 to 33970; it gives the marks' painter's twelve pieces). A cue is listed while his place is
+within ONE line outside the view: comingFrom (0.75 L, the data's spawn_ring_margin_L) and his radius times
+RATIO.cull (0.43 by 3), 2.04 L. Elite 645 stood 1.977 to 2.089 L outside the right edge, on that line, his
+time resting at 0.750 (H1): each step he was a hair inside it he was listed, each step a hair outside he was not.
+
+THE CURE, one file, src/scenes/level/model.ts (tick(), the comings' loop): a cue that is listed stays listed
+out to the line and his radius more; one that is not listed is listed from the line, as before.
+PICK (the lead's YES of 11:14 AM: "the line and its slack are the scenes"): the slack is his radius.
+UNDO: slack 0.
+WHAT IT CHANGES FOR ANY OTHER ELITE: on the way out his cue is listed one radius farther; none is listed sooner.
+
+HOW MANY STEPS LONGER A CUE CAN STAND LISTED BY IT (the lead's ask of 11:14 AM).
+- By the code: no bound in steps. One who stands inside the band stays listed while he stands there; that is
+  the cure itself (elite 645). One who goes straight out is listed for the steps he takes to cross one radius.
+- MEASURED on the 23 rides (scratch out/work/scene/rows/pieces.mjs: the model of 3bf2b9b0 and the model in
+  hand in one playing, read at EVERY step): 83 stretches that are listed now and were not, 1,403 steps over
+  the 18,275 listed before; the longest 91 steps (elite 161, s12q/la1-5-none-seed-20261212-phone-upright, from
+  step 5518), then 83, 52, 52, 45; the middle one 14 steps. No step listed before is lost.
+
+MEASURED.
+- RED (12fbc235332): tests/scenes/level/coming-line.test.ts, new, 4 cases, one for each edge: a body laid on
+  the line, moved a quarter radius in and out of it by turns, as elite 645 stood (the ride itself is not played
+  in the test). 4 of 4 fail ("expected null to be close to 0.625"). `npx tsc --noEmit -p .` on it: exit 0.
+- CURE (d0917104fd2): the 4 pass; coming-line, coming-rests, cued and coming-tray together 20 of 20.
+- `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets tests/world/effects tests/app/guide-arrows-scene.test.ts`
+  on d0917104fd2: 419 files, 5,233 passed, 5 expected fail, 3 skipped, 0 failed. `npx tsc --noEmit -p .`: exit 0.
+  `npm run build`: exit 0.
+- THE COUNT OF CUES ON THE 23 RIDES (the 8 judged and the marks' painter's 15, sent by him at 10:43 AM).
+  | counter | before | after |
+  | the marks' painter's (scan3.mjs, grace-count.py; before is his own count at ee32f91a, STATED) | 225 | 192 |
+  | of those: end by the grace / outside the field | 124 / 0 | 124 / 0 |
+  | of those: end at time 0 / with a time between | 84 / 17 | 60 / 8 |
+  | mine (pieces.mjs: a piece is one elite's steps listed with no step missing, every step read) | 209 | 175 |
+  | mine: pieces of 24 steps or fewer | 29 | 5 |
+  | mine: elites in more than one piece | 36 | 31 |
+  Before by mine is the model of 3bf2b9b0; the comings' code is the same at ee32f91a (READ: git diff --stat
+  ee32f91a 3bf2b9b0 -- src names kinds.ts alone).
+  Elite 645 on his ride: 18 pieces before, 8 after, by mine; on the stretch 33300 to 33970 twelve before, four after.
+- WHY THE TWO COUNTERS DIFFER (READ: scan3.mjs l.26 skips a step on which the world's clock does not tick): a
+  cue that stands through a screen that halts the field is two cues to his counter. Elite 638 on
+  s10/la1-1-none-seed-20261210-wide: his rows end at step 26295 and take up at 26445, the time 0.917 then 0.958;
+  the model lists him at every step between (MEASURED, onoff.mjs). The pieces of 1 to 4 steps his counter still
+  shows after the cure (638, 660, 661, 959, 961) are of that kind and no flicker.
+
+WHAT IS LEFT, NAMED AND NOT CURED: five pieces of 24 steps or fewer after the cure, by mine.
+- elite 645, judged/la1-1-none-seed-20261202-phone-upright, steps 33402 to 33417 (16 steps);
+- elite 660, judged/la1-1-none-seed-20261202-wide, 37658 to 37677 and 37734 to 37753 (20 steps each; 4 and 2 before);
+- elite 1154, judged/la1-5-none-seed-20261202-wide, 42288 to 42310 (23 steps; 11 before);
+- elite 824, s11/la1-1-none-seed-20261211-phone-upright, 11148 to 11168 (21 steps; 2 before).
+Each came in over the line and went out past the line and a radius within those steps. Why each: UNKNOWN, not traced.
+A cue of a third of a second that goes again: whether that is a fault is the lead's to say; nothing is built for it.
+
+THE MARKS' PAINTER'S TWO THINGS ON comingHold (the lead's 11:14 AM, point 2). Nothing built.
+(a) ROW 279 IS NOT THE TRAY'S. MEASURED (scratch out/work/scene/rows/tray209.mjs, his ride
+s14/la1-1-none-seed-20261214-wide at step 5502, 1920 by 1080, zoom 0.777, 102.9 px to a L): the part `relics` is
+y 207.000 to 279.000, so its rows are 207 to 278; the paint of elite 209's cue is y 279.000 to 333.717, its
+first row 279. They touch and neither lies on the other: his rows 278 and 279 are those. MY WORD WAS LOOSE:
+"rows 207 to 279" in the entry of the tray gave the two edges; the tray's last row is 278. No row to spare is
+as built and as said there (ONE THING TO KNOW): a gap over the paint would be a new rule, not built.
+(b) A FIELD NARROWER THAN ITS TWO HOLDS DOES NOT COME ON THE FOUR REFERENCE WINDOWS. MEASURED (scratch
+out/work/scene/rows/narrow.mjs: wide, ipad, upright and sideways phone; text sizes 1, 1.25, 1.5; zooms 0.6,
+0.67, 1, 1.25; both elite forms, one radius, the data's enemy_elite_body_radius_L): the least room left
+between the two holds is 6.34 L across (upright phone, zoom 0.6) and 3.67 L down under the lowest part
+(sideways phone, zoom 0.6). A window that is none of the four shapes: UNKNOWN, not measured. No test built.
+The far hold of his old lines against the middle of mine: mine is as the function's comment says; unchanged.
+
+FOR THE KEEPER: O2261 (the hold as one function) is 0a240f96 and O2303 (the time from the first step in the
+field) is dd44339d; both lie in bdd235cc, which the lead took at 8:56 AM.
+
+NOT RUN: the whole suite (the folders above alone); no ride stored or made; no still (nothing new is drawn);
+the app's own marker of an elite's cue is not looked at with the slack.
+
+## THE IRON SNARES' SNARE AND THE PLAGUE MIRE'S POOL ARE LISTED WITH THE GROUND LOOKS (the effects' painter's ask of Dec 9, 7:43 AM MT; written Dec 9, 10:11 AM MT by my clock)
+
+The head of the code is fce82c42d0b3d6eb854e4182d16acc8a20defb62: the red test b25de863907 and the cure, over
+ee32f91a6c274fa2ae4f2a42c9924bf18525d74a (H1, taken by the lead at 10:08 AM), with main
+988badfcc1f3260a6bc346f61221a67cef699955 under all (READ by git ls-remote before this entry: unmoved).
+src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (STATED: the rules are not
+touched; the list is read by the scene and by the effects' painter's dev page alone).
+
+THE ASK (his words): "two looks listed with the ground looks by the look alone (GROUND_SHAPE_LOOKS; each
+lists one kind of shape and no other), both forms: iron_snares ... plague_mire ... SO THAT each lies under
+the bodies in the ground looks' one capped layer (game-plan/BALANCE-weapons.md l.1211), by their stand-in
+while the look is on the list of looks that wait. NOT IN THIS ASK: stormward_snares."
+
+WHAT MOVED, three files:
+- src/scenes/level/kinds.ts: GROUND_SHAPE_LOOKS gains `iron_snares` and `plague_mire` at its END (the tests
+  take the list's first looks by their place), with the ask and the plan's line in its comment.
+- tests/scenes/level/ground-snares-pools.test.ts, new, 3 cases: the rules' own shapes read off each weapon
+  fired on the weapons' bed (one word, one kind, the plain form and the evolved); the two looks are ground
+  looks and not the Censer's smoke; the model lists such a shape under every body, in the four windows.
+- tests/scenes/level/weapon-shapes.test.ts: the pinned list is the six.
+Nothing of the effects' painter's is touched; stormward_snares is not of the list.
+
+MEASURED:
+- RED at b25de863907: ground-snares-pools.test.ts 2 of 3 fail ("expected [...] to include 'iron_snares'";
+  "a body is laid over it: expected 30 to be greater than 97"), weapon-shapes.test.ts 1 fails (the list as
+  pinned); `npx tsc --noEmit -p .` exit 0.
+- At fce82c42: `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets tests/world/effects
+  tests/app/guide-arrows-scene.test.ts`: 418 files passed, 5,229 tests passed, 5 expected fail, 3 skipped,
+  exit 0. `npx tsc --noEmit -p .` exit 0. `npm run build` exit 0.
+NOT RUN: the whole suite, tools, a ride, a still. NOT LOOKED AT: a snare or a pool in the game's own still
+(both draw by the stand-in wash; no look of theirs is painted yet, STATED from the effects' painter's ask).
+
+FOR THE LEAD'S (4) OF 10:08 AM (STATED, read, not run): the model hands the hazard's mark word on to the item
+as it stands, with no list of words between: footprint.ts l.44-47 (printedOf: every word but `none`), model.ts
+l.5481 (`if (printed) it.mark = printed.kind`), the item's `mark` a string (kinds.ts l.238; world.ts l.570).
+A new word `dive` is carried for a hazard that is no shot. What the scene does not do for a new word: it
+gives it no place of its own in the order and no reach; it is listed as any mark of the ground.
+
+## THE CUE'S TIME RESTS WHILE HIS PLACE IS OUT OF THE FIELD (H1, the lead's ruling of Dec 9, 8:56 AM MT, row O2309); AND THE SHEET OF THE TRAY (written Dec 9, 9:50 AM MT by my clock)
+
+The head of the code is 2cabf631c0d65246d3663f6f613e0f818d996fc7: the red test 15deff62486 and the cure, over
+5bf1c9923209c996a349a3be16f6a7f3f28ccfdb (the tray, taken by the lead at 9:07 AM), with main
+988badfcc1f3260a6bc346f61221a67cef699955 under all.
+src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (the scene's model alone;
+MEASURED: the tests of the stored rides in the set below pass). No file of the rules or of another builder touched.
+Two files: src/scenes/level/model.ts, tests/scenes/level/coming-rests.test.ts (new).
+
+WHAT IT DOES. Once the cue's time has begun, a tick his place is out of the field is not counted: the time
+stands at the whole ticks counted, and runs on at the next tick his place is in the field. The cue is done
+when the ticks counted are his grace, so never on a tick his place is outside. One who is never in the field
+keeps his cue at time 0, as before.
+PICK: the way he has is kept while the time rests, also with none of his box in the field, as it was kept
+from the tick the time began. UNDO: the way set anew there by a setter that leaves the time.
+
+MEASURED.
+- RED (15deff62): coming-rests.test.ts, through each of the four edges: in for a third of his grace, out
+  again the way he came (some of his box in the field, and none), standing outside longer than his grace, in
+  again. On a9b4cc56's model 4 cases, 4 fail, each on the time at the first tick his place is out again.
+  `npx tsc --noEmit -p .` on the red commit: exit 0.
+- CURE (2cabf631): they pass (laid as 8 cases, one for each zoom, so that none runs long).
+- `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets tests/app/guide-arrows-scene.test.ts`:
+  371 files, 4,444 passed, 3 skipped, 0 failed. `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+- Three rides at 2cabf631 (scratch `out/work/scene/rows/ends.mjs`; the judged LA1.1 and LA1.5 on the computer
+  of seed 20261202, and LA1.1 on the computer of seed 20261213, made anew and removed): 24 cues, 0 whose last
+  listed step has his place outside the field.
+
+THE TWO THROUGH THE FOOT (the lead's sc32). MEASURED on two judged rides; whether they are the two of the
+marks' painter's count is UNKNOWN (asked of him at 9:07 AM, not yet named).
+| the cue | at b3d446fc | at bdd235cc | at 2cabf631 (H1) |
+| 1183, LA1.1 computer seed 20261202 | began 35879, done 35903, place 0.00 L inside the foot | began 35883, done 35907, 0.02 L under the foot | done 35911, 0.05 L inside |
+| 356, LA1.5 computer seed 20261202 | began 20568, done 20592, place 0.01 L inside the foot | began 20585, done 20609, 0.15 L under the foot | done 20637, 0.02 L inside |
+WHY THEY CAME: each walks along the foot and dips out through it (first out at 35904 and at 20593). At
+b3d446fc the time began with his box, 4 and 17 steps sooner, and was done one step before he dipped out. At
+bdd235cc it began with his place, so it was done after. GONE WITH H1: both are done with his place in the field.
+
+THE SHEET OF THE TRAY (the lead's order of 9:07 AM, sc33 point 3): `out/work/scene/rows/SHEET-tray.png`
+(scratch, sent with the mail; 1156 by 786). The game's own stills at 1920 by 1080, zoom 1.00, true size,
+LA1.1 on the computer, seed 20261213, elite 2336: step 24807 (from the left, held high) and step 24862 (down
+from the top over the tray). BEFORE: the build of bdd235cc's scene. AFTER: the build of 2cabf631.
+SEEN by me on the sheet: before, from the left no cue is seen (it lies under a slot); before, from the top a
+sliver shows between two slots; after, both cues stand whole under the tray's lower row.
+
+NOT RUN: the whole suite (the set above only); no phone; the five rides of (4) not all run again (two of them).
+
+
+## THE GOLD CUE STANDS CLEAR OF THE HUD'S TRAY OF SLOTS ON THE COMPUTER (the lead's order of Dec 9, 7:00 AM MT, S1, row O2289; written Dec 9, 9:05 AM MT by my clock)
+
+The head of the code is a9b4cc56109a2f4496dffa700f84d41ccdea6e36: the red test 7b8205e9a609301d23b6e9869ceca6a329abc850
+and the cure, over bdd235cc78fcf08e247b8fd710c62b5a126f0693 (taken by the lead at 8:56 AM), with main
+988badfcc1f3260a6bc346f61221a67cef699955 under all.
+src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (the scene's model alone;
+MEASURED: the tests of the stored rides in the set below pass). No file of the rules, of the HUD or of the
+marks' painter touched.
+Three files: src/scenes/level/model.ts, src/scenes/level/measure.ts, tests/scenes/level/coming-tray.test.ts (new).
+
+THE TRAY IS A MEMBER OF hudOverGround ON THE COMPUTER (the lead's "NOT CHECKED BY ME"). MEASURED by the test's
+RED CONTROL and by scratch (`out/work/scene/rows/tray.mjs`, the demo state with the app's windowView at
+1920 by 1080): two parts, `weapons` x 20 to 482, rows 115 to 200, and `relics` x 20 to 482, rows 207 to 279;
+the strip's foot at 207.5. The part that hangs into the field is `relics`, 71.5 px under the strip's foot.
+On the upright phone the parts are members and none hangs under the strip.
+
+WHAT IT DOES. comingHold is still the one function. Its ask has three new members, all optional:
+`over` (the parts as rectangles on the ground of the picture, x and y the upper left corner),
+`angle` (his way, radians), `size2` (the top of his health mark, as on the item).
+Where the paint of the cue as held would lie over a part, the place is held again with that part's foot for
+the field's top: the same inset (the plan's 0.30 L, through edgeMarkerInsetsL, the number hudSafe takes) and
+the same hold across his way as under the strip. A cue that meets no part is not moved. Nothing moves sideways.
+The list hands hudOverGround's rectangles, laid in the view of the picture.
+PICK (the lead's YES of 8:56 AM, point 3): clear by the box of the cue's PAINT, measured off what the marks'
+painter's own coming() lays (measure.ts, paintedBoxOf, new); no number of his read. UNDO: a read of his own
+in its place, or `over` not handed.
+
+MEASURED.
+- RED (7b8205e9): coming-tray.test.ts, the computer's view as the app hands it, three zooms, a screen and
+  none, both elite forms. On dd44339d's model 4 cases, 2 fail: a cue from the left held high, and a cue down
+  from the top over a part's width, each on "a head over the part relics". The RED CONTROL and the case of a
+  cue that meets no part pass. `npx tsc --noEmit -p .` on the red commit: exit 0.
+- CURE (a9b4cc56): the 4 pass, and a fifth (the exported hold asked with the contract's rectangles gives the
+  place the list lists; asked with none, the place over the part).
+- `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets tests/app/guide-arrows-scene.test.ts`:
+  370 files, 4,436 passed, 3 skipped, 0 failed. `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+- By the scratch, at 1920 by 1080, the HUD on, the rows of the cue's paint (the same for both elite forms):
+  | zoom | cue | before | now |
+  | 1.00 | from the left, held high | 208 to 250 | 279 to 322 |
+  | 1.00 | down from the top over the tray | 231 to 285 | 303 to 357 |
+  | 0.78 | from the left, held high | 208 to 262 | 279 to 334 |
+  | 0.78 | down from the top over the tray | 238 to 307 | 310 to 379 |
+  The tray's foot is row 279.
+
+ONE THING TO KNOW. From the left the top of the cue's paint stands ON the tray's foot (row 279), as it stands
+on the strip's foot under the strip (the hold the lead took with (A)): its place is 0.94 L under the foot, the
+paint has no gap over it. Down from the top its place is the plan's 0.30 L under the foot, the paint 24 px
+clear at 1.00x. A gap of 0.30 L over the paint from the side would be a new rule for the strip and the tray
+alike: not built.
+
+NOT RUN: no ride, no still, no picture looked at; the whole suite (the set above only); no phone.
+
+
+## THE CUE'S TIME RUNS FROM THE FIRST TICK HIS PLACE IS IN THE FIELD (the lead's YES of Dec 9, 7:56 AM MT, point (4), row O2303; written Dec 9, 8:40 AM MT by my clock)
+
+The head of the code is dd44339d698c4b3ffc7d8b1dbd55dbead51ac579: the red test 86eea3ff5b4b4fd2537fb591cf174d4f1d29a6b7
+and the cure, over 291224cb4211abf97ef005714b252bede329ac89 (the hold as one function), with main
+988badfcc1f3260a6bc346f61221a67cef699955 under all.
+src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (the scene's model alone;
+MEASURED: the tests of the stored rides in the set below pass). No file of the rules touched.
+Three files: src/scenes/level/model.ts, tests/scenes/level/coming-field.test.ts (red), tests/scenes/level/coming.test.ts.
+
+WHAT IT DOES. The time of the cue begins on the first tick the rules have him on screen and his PLACE is
+inside the field (the view less the top strip). Before, it began when some of his box was in the field. The
+way is as before: set anew while none of his box is in the field, kept from the tick some of it is.
+SO, THROUGH EVERY EDGE, the time begins his radius later than the rules' tick, where his place crosses the
+edge. MEASURED on the five rides, 43 cues: it begins 2 to 2,738 ticks after the rules' tick, the middle one 8.
+UNDO: `placeIn` is `inField` (model.ts, tick()).
+
+MEASURED.
+- RED (86eea3ff): coming-field.test.ts asks the time by his place; 1513 stands with the foot of his box under
+  the strip's foot for longer than his grace, his cue at 0. On 0a240f96's model 7 cases, 7 fail, each on the
+  time. `npx tsc --noEmit -p .` on the red commit: exit 0.
+- CURE (dd44339d): the 7 pass. Three tests of coming.test.ts held the old rule (the rules' own tick at the
+  three other edges; the box under the strip) and failed on the cure; they ask the place now. No test of
+  the marks' painter failed or was touched.
+- `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets tests/app/guide-arrows-scene.test.ts`:
+  369 files, 4,431 passed, 3 skipped, 0 failed. `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+
+THE FIVE RIDES AFTER IT (the judged LA1.5 wide and LA1.1 ipad of seed 20261202, LA1.10 ipad of seed
+20261203; the two made anew and removed after the read, LA1.1 upright phone seed 20261210 and LA1.1 computer
+seed 20261214; scratch `out/work/scene/rows/ends.mjs`, no picture). 43 cues; 42 done by the grace, 1 by the
+rules holding him no more (his place in the field).
+CUES WHOSE LAST LISTED STEP HAS HIS PLACE OUTSIDE THE FIELD: 7 of 43 (before this sha: 9). One of the 7 has
+his box wholly outside then (307). EVERY ONE OF THE 7 IS ONE WHO CAME IN AND WENT OUT AGAIN: the time began
+as his place crossed into the field, and his place crossed out again before the grace was spent. Six went
+out through the edge they came by; one (675) came by the left at the upper corner and went out over the
+strip's foot. WHY he crossed back (his own step, or the view going with the rider): NOT READ.
+Each, with the steps of the ride (distances of his place to the field's edge, L, under 0 outside):
+1. LA1.1 ipad 20261202, 307 (Boar Raider), way right: began 11139; out 11142 through the right; last listed
+   11162 at right -0.54, his box wholly out; 21 of 24 steps out.
+2. The same ride, 675 (Ironclad Captain), way left: began 35371 at left 0.03, 0.52 under the strip's foot;
+   out 35386 over the strip's foot; last listed 35394, 0.35 over it; 9 steps out.
+3. LA1.1 upright phone 20261210, 1222 (Gargoyle Hound), way left: began 47864; out 47880 through the left;
+   last listed 47887 at left -0.10; 8 steps out.
+4. LA1.1 computer 20261214, 1513 (Gargoyle Hound), way top: began 26114 with his place 0.04 under the
+   strip's foot (before this sha: 26080, his place 0.40 over it); back over the foot at 26130; last listed
+   26137, 0.42 over it; 8 steps out. SO 1513 STILL ENDS BEHIND THE STRIP: he is one who comes in and goes
+   out again.
+5. LA1.10 ipad 20261203, 1237 (Ironclad Captain), way right: began 15018; out 15021 through the right; last
+   listed 15041 at right -0.14; 21 steps out.
+6. The same ride, 7546 (Houndmaster), way right: began 46816; out 46834; last listed 46839 at right -0.19;
+   6 steps out.
+7. LA1.5 computer 20261202, 356 (Ironclad Captain), way bottom: began 20585; out 20593 through the foot;
+   last listed 20608 at bottom -0.20; 16 steps out.
+An eighth went out and was back by the end: 2296 (computer 20261214), 2 steps out.
+ELITE 445 (upright phone): began 43064, last listed 43087 with his place in the field for all 24 steps.
+
+THE ONE WHO COMES IN AND GOES OUT AGAIN: WHAT HOLDING HIM WOULD COST (MEASURED on the same rides, NOT BUILT).
+Two ways to hold him, each counted on the 8 above from where they stood, watched on after the cue's end:
+- (H1) the time runs on the steps his place is in the field and rests on the others. The 8 cues would stand
+  2, 10, 10, 20, 27, 39, 94 and 801 steps longer (60 steps a second; the 801 is 675, who went behind the
+  strip for that long). Each would end on a step with his place in the field.
+- (H2) the time begins anew when his place leaves the field. The 8 would stand 4, 26, 28, 36, 52, 97, 222
+  and 816 steps longer.
+The other 35 cues do not change by either. In code: H1 is one more number kept for a cue and a few lines of
+tick(); H2 a few lines. Either wants a failing test first. NOT MEASURED: other rides; the marks' painter's 21.
+
+NOT RUN: the whole `npm test`; a still; a device; a graphics card; the two phone windows of the judged rides.
+
+## THE HOLD OF THE GOLD CUE IS ONE EXPORTED FUNCTION, comingHold (the lead's order of Dec 9, 5:57 AM MT, row O2261; written Dec 9, 8:02 AM MT by my clock)
+
+The head of the code is 0a240f962326f6d5ed7566ec83cfeb1bd514cd38, one commit over b3d446fc3ba0edc48439478457d8ca78400c849a
+(taken 7:56 AM), with main 988badfcc1f3260a6bc346f61221a67cef699955 under all.
+src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (STATED: the lines of the
+hold are moved into a function and say the same; MEASURED: the tests of the stored rides in the set below
+pass). Nothing drawn otherwise.
+
+WHAT IT IS. `comingHold(ask, out?)` in src/scenes/level/model.ts, with the types `ComingHoldAsk` and
+`ComingField`. Asked with his drawn place (`x`, `y`), `upright` (his way is through the top or the bottom
+edge; else level), his `radius`, the `field` of the picture (`left`, `right`, `top`, `bottom` in L of the
+ground, the top being the strip's foot) and `pointL` (one point of the screen in L; 0 for no screen). It
+answers the second place `{ x, y }`. The model's list asks it for every cue.
+PICK: it stands in model.ts and not in kinds.ts (the lead: "or where you judge it belongs"), since it asks
+the marks' painter's comingTopL and kinds.ts reads no painter. UNDO: move it and the import.
+
+MEASURED.
+- tests/scenes/level/coming-border.test.ts is unchanged (`git diff b3d446fc -- ` it: empty) and green
+  before (in the set measured on e163a457) and after (in the set below).
+- New: tests/scenes/level/coming-hold.test.ts, 2 cases: what the list lists as the second place is the
+  function's answer (four windows, a screen and none, a strip and none, every elite form, four edges,
+  outside and inside, the middle and a corner). CONTROL: with the list asking the function at twice his
+  radius, 1 of the 2 fails.
+- `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets tests/app/guide-arrows-scene.test.ts`:
+  369 files, 4,431 passed, 3 skipped, 0 failed. `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+ALSO IN IT: the words of the PICK of the cue's time in tick() are set right (they said the strip's lower
+side; since e163a457 the code asks the field). No line of code there.
+NOT RUN: the whole `npm test`; a still; a ride; a device; a graphics card.
+NOT A RED FIRST: no fault is cured here; the lines are moved.
+
+## THE CUE OF ONE OVER THE TOP READS OUTSIDE BY THE FIELD (the lead's ruling of Dec 9, 5:46 AM MT, part (B), row O2244; his two cases of 7:00 AM MT; written Dec 9, 7:41 AM MT by my clock)
+
+The head of the code is e163a457bc98dfbe647db1090aa9984bac56fa1f: the red test 47ce5074e25 and the cure, over my
+97ad7040753d0dfef6861f749f8d34f3eaa550d3 (taken 6:30 AM), with main
+988badfcc1f3260a6bc346f61221a67cef699955 under all (main had not moved; no rebase, no force).
+src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (MEASURED: `git diff
+--name-only 97ad7040 HEAD -- src/data/MANIFEST.json replays judged public src/sim` names no file). Two
+files: src/scenes/level/model.ts and the new tests/scenes/level/coming-field.test.ts.
+
+WHAT IS BUILT (model.ts, tick() and comingWay). The field is the view less the top strip. While none of
+an elite's box is in it, his way is set anew at every tick from the four distances to its edges, the top
+being the strip's foot. From the tick some of his box is in it the way is kept, and the time runs from the
+first such tick on which the rules have him on screen. Before, the way was kept from the rules' own tick,
+which they count by the view's own top, and the time began when the foot of his box passed the strip's
+foot, whether or not he was beside the field. No file of the rules is touched.
+
+PICK (the ruling names the rectangle, not what a cue does for one the rules have had on screen who has
+never been in the field): he keeps his cue at time 0, the way set anew, for as long as the rules hold him
+and he is listed. UNDO: comingWay asked only while Enemy.onScreenTick is under 0, the way kept from that
+tick.
+READ, two small things the code does and the ruling does not name: (a) on a tick where some of his box is
+in the field and the rules have him not yet (they ask before he moves), the way he has is kept; (b) one
+first met already in the field has his way set once from the same distances, as before.
+
+### The failing test and the cure (MEASURED)
+
+- RED 47ce5074e25: tests/scenes/level/coming-field.test.ts, 7 cases (cues 1, 4, 2, 3 of the trace, the 35th,
+  elites 445 and 1513), 7 fail, each on the way (a side edge named where the ruling names the top); the
+  three other files of the coming, 19 cases, pass; `npx tsc --noEmit -p .` exit 0.
+- Each case is laid by hand in the demo state as the trace found it, in three windows, at two zooms, for
+  both elite forms, and walked tick by tick; every tick is asked for the way, the time and one cue. Each
+  case says first that it is the trace's: none of his box in the field, the rules not yet having him, the
+  view's own edges naming a side edge and the field's the top. No number of the game is typed.
+- Cure e163a457bc98dfbe647db1090aa9984bac56fa1f: the 7 pass. `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets
+  tests/app/guide-arrows-scene.test.ts`: 368 files, 4,429 passed, 3 skipped, 0 failed (4,422 before, and the 7). `npx tsc --noEmit -p .` exit 0. `npm run build` exit
+  0.
+
+### The rides read after the cure (MEASURED by out/work/scene/rows/comingtrace.mjs, a scratch read of a ride; no picture)
+
+THE FOUR RIDES OF THE TRACE, 35 cues: 35 came into sight with the cue held (before 34), 35 through the edge
+named (before 31).
+- 3391 (computer, seed 20261203), 675 (tablet, born at step 28866) and 677 (tablet, born 26721): each named
+  right before, each names the top now, and each is first seen crossing the strip's foot (steps 29499,
+  30084, 26804).
+- The 35th (675, tablet, born 32482): names the top at the rules' tick (step 32500) and while he goes along
+  behind the strip; out past the left edge the way turns to the left; he is first seen at step 34657 coming
+  on through the left edge (left -0.40, top 11.36), the cue naming left, and the cue is done at 34681.
+  Before, it was done unseen at step 33339. Listed 594 steps (before 394).
+- Cue 1 (660, computer, seed 20261202) at step 37658, right -2.04 and top -1.95, the rules not yet having
+  him: the way is the top (before, right). Cue 4 (677, tablet) at step 29135, right -0.48 and top -0.45:
+  the top (before, right).
+
+THE LEAD'S TWO CASES. I made both rides anew (`node tools/judged.mjs --ride LA1.1 --rider none --window
+<w> --seed <n> --out out/work/scene/...`, in a folder git ignores, not stored, and removed after the
+read: the word here was `kept` until 8:03 AM, a fault of my report and of nothing else): the upright phone's
+ends in clear at step 56861, end hash 1c62b73ebe8db8ac; the computer's at step 41832, end hash
+963e48e73a974049. The marks' painter's steps are found in both.
+- ELITE 445 (upright phone, seed 20261210; Ironclad Captain, radius 0.43; strip 5.96): CURED. His cue
+  (born at step 40202) names the top while he is behind the strip. From step 42328 (left -0.88, top 5.11)
+  it names the LEFT; from 42396 (left -0.96, top 4.98) the top again. At step 42357 he stands at left
+  -1.14, 0.39 over the strip's foot: the way is left and the time does not run. At 42378, left -1.72, 0.16
+  over: the same, the cue still listed at time 0. He is first seen at step 43052 over the strip's foot
+  (left 0.98, top 5.55), the cue naming the top, and the cue is done at 43076 with him in the field (left
+  0.19, 0.84 under the strip's foot). Listed 1,715 steps in all.
+- ELITE 1513 (computer, seed 20261214; Gargoyle Hound, radius 0.43; strip 2.59): THE WAY CURED, THE END
+  NOT. His cue names the TOP from its first step (26004, outside at left -1.14, top 0.36) to its last; no
+  step names the left. The rules have him at step 26041 (left -0.34, top 1.16, behind the strip). The time
+  begins at step 26080, when 0.03 L of the foot of his box is under the strip's foot (left 0.13, top 2.19:
+  his place 0.40 over it), and the cue is done at step 26104 with his place 0.21 over the strip's foot and
+  0.16 beyond the left edge: 0.22 L of his box under the foot, his place still behind the strip. That is
+  the ruling's own word (none of his box).
+
+THE COUNT BY THE END, five rides read with it (the two above; LA1.5 computer and LA1.1 tablet, seed
+20261202; LA1.10 tablet, seed 20261203): 43 cues, all 43 seen with the cue held and through the edge named.
+- 3 end with none of his box in the field: 418 (LA1.10, 0.73 beyond the bottom), 675 (0.78 beyond the
+  right) and 1426 (0.52 beyond the bottom). Each had come into the field, so that the time ran, and went
+  out again through the edge he came by.
+- 9 end with his PLACE outside the field, the 3 among them: 1513 above; 675 again (0.03 over the strip's
+  foot, having come on from the left); four more with the place 0.04 to 0.38 beyond the edge named and
+  some of the box inside.
+A CHOICE FOR THE LEAD, NAMED AND NOT BUILT: the time counted from the first tick his PLACE is in the field
+(the way still read by his box). By it the time of 1513 would not have begun at step 26080. What it does
+for the five others whose place stood outside at the end is not measured, and it does not hold one who
+comes in and goes out again.
+
+A CUE WHILE A BAR'S BLOCK SHOWS (the lead's one line of 7:00 AM MT). NO, as READ: the block shows in the
+stages fight, break and dying alone (src/ui/bind.ts l.78 to l.80); every elite is withdrawn on the
+warning's first tick (src/sim/boss/index.ts l.4083; lords/frame.ts l.803), which ends a coming cue with his
+body; the first comes back on the tick the boss is dead or the Runner gone (boss/index.ts l.3544, l.3689;
+director/index.ts l.1773). MEASURED on the five rides and the computer's of LA1.1, seed 20261202 (51 cues; each level has fights
+and each ride ends in clear): 0 steps with a coming cue listed while the stage was one of the three. NOT READ: whether the page fades the
+block out over steps after that tick.
+
+### Not run, not done
+
+- The whole `npm test`; a still of the built page for (B) (the rides are read by numbers, no picture); a
+  device; a graphics card.
+- The rides of the two other phone windows and the marks' painter's 21 other rides are not read.
+- The words of the PICK of the cue's time in tick() (model.ts, "not the whole of his box is above the
+  strip's lower side") still say the foot alone; the code asks the field. I set the words right in the next
+  sha (the hold as one function), where the file is touched anyway.
+- NEXT: the hold of the cue as ONE exported function, a sha of its own over this; then the tray (the lead's
+  order (1) of 7:00 AM MT), a failing test first, a sha of its own over that.
+
+
+## THE 22 BODIES BY FORM: THE TRACE, AND THE FORMS NARROWED TO WHAT THE DATA AND THE MAKERS SAY (the lead's ruling of Dec 9, 3:57 AM MT, point (2); his YES to the four picks at 5:46 AM MT; written Dec 9, 6:19 AM MT by my clock)
+
+The head of the code is 3165548fb2047c35b7b49ac84a3b80dab9e157f2: the red test 1c44f09f41b and the cure
+3165548fb20, over my 2ca477cea6053ed55a2eeb8f20fe7837be8db88d (taken 5:46 AM), with main
+988badfcc1f3260a6bc346f61221a67cef699955 under all (main had not moved; no rebase, no force).
+src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (MEASURED: `git diff
+--name-only 2ca477ce HEAD -- src/data/MANIFEST.json replays public` names no file). No file of the rules
+is touched: the five files are src/scenes/level/kinds.ts, level-looks.ts, table.ts and two tests of
+tests/scenes/level.
+
+THE TRUE LIST FOR THE BODIES BUILDER, LAND 1: EMPTY. Of the 22 pairs of body and form with no painter's
+line in land 1, no rule of land 1 can put one on the field.
+
+### The trace (READ, by file and line; mailed 5:39 AM MT)
+
+THE MAKERS OF A BODY. Every body is made by addEnemy (src/sim/contract/state.ts l.402). Its callers:
+src/sim/enemies/index.ts l.2424 (the form is the request's), src/sim/boss/index.ts l.620 (l.625: giant or
+boss), src/sim/boss/role.ts l.1502 (addPart; l.1503: part), src/sim/boss/lords/frame.ts l.706 (l.714: boss).
+The requests: src/sim/director/index.ts l.969 (from l.995 and l.1790 an elite slot's form; l.1318, l.1600,
+l.1691 regular; l.1357, l.1551, l.1567 event), src/sim/boss/index.ts l.2726 and lords/frame.ts l.584
+(helper), src/sim/enemies/index.ts l.1951 (spawnChild), src/sim/enemies/elites/play.ts l.831 (part).
+
+(a) `child` OF THE TEN REGULARS: none, in any land. No line of src/sim writes the form. spawnChild
+(enemies/index.ts l.1900) takes its form from childForm (l.1808): `helper` where the parent is a helper,
+else `regular`. Its three callers: summoner.ts l.191 (the raise), splitter.ts l.181 (the split),
+elites/play.ts l.922 (a named elite's summon). The word is read once (weapons/mutation.ts l.297) and typed
+(contract/types.ts l.681).
+
+(b) `elite` OF THE SIX: none. eliteSlotBodies (src/sim/director/plan.ts l.29) reads
+game-plan/ENEMIES-behaviours.md l.678 (the letters by level) and l.686 to l.688 (the bodies by letter):
+four letters beside the two named; for LA1 A Boar Raider, B Gargoyle Hound, C Ogre-Knight, D Brigand
+Crossbowman. MEASURED by eliteSlots (plan-of-level.ts l.567) over LA1.1 to LA1.10: boar_raider (levels 1
+to 5, 10), gargoyle_hound (1, 3 to 10), ogre_knight (2, 6 to 10), brigand_crossbowman (2 to 9); no other.
+siege_sapper, warhorn_herald, battering_rammer, rookery_gargoyle, carrion_crow_swarm and camp_looter have
+no letter.
+
+(c) `part` OF THE BOSSES: land 1 has seven boss and lord bodies. One bears a part and it is painted
+already: the Warchief's standard (src/sim/boss/warlord-la1.ts l.92 gives the seam `standard`; warlord.ts
+l.1549 makes it). The other callers of addPart: warlord.ts l.1630 (seam `clapper`, given by warlord-la3.ts
+l.196 alone), bombardier.ts l.754 (seam `twin`, bombardier-la6.ts l.247 alone), skylord.ts l.1276 (seam
+`landed`, skylord-la6.ts l.119 and skylord-la7.ts l.157). breaker.ts, marksman.ts, runner.ts and
+boss/lords/ call it nowhere. So siege_breaker_ogre, brigand_quarrelmaster, powder_badger,
+battlement_gargoyle, fox_plunder_rider and castellan_vane bear no part in land 1.
+
+### What is built (the four picks, each with its undo where it stands)
+
+1. `child` off the Regular's row, all lands (kinds.ts, FORMS_OF_KIND). A body sent in the form all the
+   same is drawn as before (PLAIN_FORMS is not touched). Undo: the word back on the row.
+2. `elite` on a Regular only where an elite slot of its land names it (kinds.ts, landBodies, slottedOf,
+   by the director's eliteSlotBodies over every level of the land). Undo: the filter's line.
+3. `part` on a Boss or Lord of land 1 only where its role's maker bears one (kinds.ts, PART_BEARERS:
+   LA1, the Warlord). Lands 2 to 8 keep the wide reading. Undo: the land's row off the table.
+4. At a level, `elite` of a body is asked only where that level's own slot names it (level-looks.ts,
+   levelEliteLooks; table.ts, bodyCases). Undo: `slotted` out of bodyCases.
+regular, helper and event are as they were.
+
+### The test (tests/scenes/level/forms-narrow.test.ts, 9 cases)
+
+It reads the director's slots, and reads the files of src/sim for who writes a form and who calls
+addPart. RED on 1c44f09f41b: 4 of 8 fail (MEASURED): an elite no slot names (LA1: 10 listed, 4 slotted);
+an elite at a level whose slot does not name it (LA1.2: 4 asked, 3 slotted); `child`, written by no line
+(80 pairs listed); a part of the first land no maker bears (7 listed, 1 borne). GREEN on 3165548fb20: 9
+pass. One case was added with the cure for the lead's condition of 5:46 AM ("it fails the day a maker
+writes child or a new caller of addPart stands in land 1"): a form a line writes that no body is listed
+in is named; a boss of the first land a maker bears a part for that the list lacks is named. The red
+commit's test did not compile under tsc (a land's code may be absent by its type); mended in the cure.
+NOT HELD by this test: a part made by another hand than addPart (the elites' plant, elites/play.ts l.831;
+no named elite of land 1 has a card with a `prop`). The reading of the files is by text and errs wide: a
+line it cannot place counts as a maker.
+tests/scenes/level/level-list.test.ts is brought to pick 4 (one case reworded, its want read from the
+director's eliteSlots).
+
+### Measured on 3165548fb20
+
+- `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets tests/app/guide-arrows-scene.test.ts`:
+  367 files, 4,422 passed, 3 skipped, 0 failed (MEASURED). `npx tsc --noEmit -p .`: exit 0 (MEASURED).
+- `npm run build`: exit 0 (MEASURED, on the cure's own tree).
+- THE OPEN CASES BY THE PACKS' LISTS, no picture (MEASURED, out/work/scene/rows/why2.mjs): the land's
+  list of level.enemy falls from 69 cases to 47, and none of them is without a painter's line (before:
+  22). With a level in hand, level.enemy, level.enemy.flash, level.enemy.form and level.elite.going have
+  no open case at any of LA1.1 to LA1.10 (before, level.enemy: 3, 6, 12, 15, 18, 19, 20, 19, 19, 19).
+  level.weapon.trace: 15 at every level, as before (the effects painter's, ordered).
+- THE BUILT PAGE (MEASURED, three rides at step 5500: LA1.1 wide, LA1.5 wide, LA1.10 ipad): the list of
+  stand-ins holds ONE id at each, level.weapon.trace (before: three, five, five); faults 0.
+
+### Found, not mine, not built (mailed 5:39 AM; the lead's word of 5:46 AM)
+
+- The contract's text (src/sim/contract/types.ts l.656 to l.660) says a summoned body is `child`; the
+  rules bear it as `regular` or `helper`. The lead READ the pay (isSummon, paysNothing) and found no fault
+  of play; a row to the contract builder.
+- LA8: the Chime Caller plants a part (elites/cards.ts l.1433, play.ts l.831) and the scene's row for a
+  Named elite holds no `part`. A row of land 8 for the keeper.
+
+### Not run, not done
+
+The whole `npm test`; other windows and other levels on the built page; a device; a graphics card. The
+stills of the three rides were not looked at: the narrowing draws nothing. No ride was stored. Lands 2 to
+8 are not traced for parts. (B) and the hold of the cue as one exported function come next, each as
+ordered.
+
+
 ## THE GOLD CUE OF AN ELITE COMING ON STANDS ON THE PLAN'S BORDER (the lead's ruling of Dec 9, 4:55 AM MT, part (A); written Dec 9, 5:32 AM MT by my clock)
 
 The head of the code is 2cf75d126794d80dcada0a1a5aa8b0b8e5929668: the red test c02e98368c5 and the cure

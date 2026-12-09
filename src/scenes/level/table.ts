@@ -14,7 +14,7 @@ import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 // On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
 import { figurePale } from './row-figures';
 import type { LandBody } from './kinds';
-import { levelBodyLooks } from './level-looks';
+import { levelBodyLooks, levelEliteLooks } from './level-looks';
 import { SHAPE_REACH, gateWidthL, hitFlashColour, shotLiftL, shotShadow } from './kinds';
 import { FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, rampOver, rampUnder } from './give-way';
 import type { GivePart, GiveWay } from './give-way';
@@ -1701,10 +1701,26 @@ function bodiesAt(at: string | undefined): readonly LandBody[] {
   return looks === null ? landBodies(landOfWord(at)) : landBodies().filter((body) => looks.has(body.id));
 }
 
-/** Each body the word asks in each form it can show (bodiesAt), kept where `keep` says so. */
+/** The form a level's own slot alone gives a body (level-looks.ts, levelEliteLooks). */
+const SLOT_FORM: EnemyForm = 'elite';
+
+/**
+ * Each body the word asks in each form it can show (bodiesAt), kept where `keep` says so.
+ * With a level's name, a body is asked as an elite only where that level's own slot names it (the lead's
+ * ruling of Dec 9, 2026, 5:07 AM MT: the residue of (1) "rides with (2)"; level-looks.ts, levelEliteLooks).
+ * PICK (the ruling of (1) reads the list "by the body"; the forms neither list names, a boss's helper
+ * among them, stay by the body): the one form narrowed by the level is the one the rules send from the
+ * level's slot alone. To undo: `slotted` out of the line below.
+ */
 function bodyCases(at: string | undefined, keep: (form: EnemyForm) => boolean): [string, string][] {
   const out: [string, string][] = [];
-  for (const body of bodiesAt(at)) for (const form of body.forms) if (keep(form)) out.push([body.id, form]);
+  const slotted = at === undefined ? null : levelEliteLooks(at);
+  for (const body of bodiesAt(at)) {
+    for (const form of body.forms) {
+      if (form === SLOT_FORM && slotted !== null && !slotted.has(body.id)) continue;
+      if (keep(form)) out.push([body.id, form]);
+    }
+  }
   return out;
 }
 
