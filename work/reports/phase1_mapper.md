@@ -1,5 +1,13 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 5:00 PM MT, Dec 8 (clock read): a note, rev 190 of OWED still in work; no hand-in yet
+
+- MEASURED: the store of rev 190 is patched and green by its own asserts: 1,113 open of 2,144 ids; five new rows (O2140 to O2144), two closed on a read of main (O1605, O1668), none under another wait. The file `work/OWED.md` is not yet generated, committed or pushed.
+- STATED (the lead's mail of 4:55 PM MT, thing 104, kept as a file): four facts; laid in this same rev, MY PICK, the rev not being stamped when it came: (a) a new row O2144 under the second screens' helper, one made table of the painted faces and not two, waits on the lead; (b) told on O2130; (c) told on O2137; (d) on the round's row O1685, its last line on O2109.
+- MEASURED by `git ls-remote` at 4:55 PM MT, no fetch: main c367cc51 still; `trial/t60` 5264aa07 and `trial/t60p` 8d3a343f still; `agent/screens-3-card` 7faa1b4a (was ffd36b70 at 4:41 PM MT); `agent/packs-t60` 279b5d56 (not on origin at 4:41 PM MT).
+- MEASURED by GitHub's compare, asked at 4:58 PM MT, no object fetched: 7faa1b4a is four commits over ffd36b70, seven paths; 279b5d56 is one commit over 53802fe8, three paths.
+- NOT RUN: the whole npm test, tsc, the build. Free disk 1,293 MB at 4:55 PM MT (MEASURED by `df`), under the 1,300 the lead named: said in the hand-in line.
+
 ## OWED rev 190 in work: two mails after the stamp of rev 189; three low mails sent with two slips of mine (4:43 PM MT, Dec 8, 2026)
 
 - NOT A HAND-IN. Rev 189 (f6b27e0843375ae9abf0427e4a410601f1d66c94) stands as handed in; the lead's mail of 4:40 PM MT says it is received (STATED).
