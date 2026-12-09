@@ -305,8 +305,8 @@ describe('the bubbles (l.141: "A pool bubbles for 0.30 s ... then ticks every 0.
         for (let now = from + 1; now < to; now++) {
           const it = pool(now, form);
           for (const b of bubbles(lay(it, now))) {
-            // a bubble is known by its place in the pool, as shares of the pool's radius
-            const key = `${((b.x - AT.x) / it.size).toFixed(6)},${((b.y - AT.y) / it.size).toFixed(6)}`;
+            // a bubble is known by the way it lies from the pool's middle (the pool wells up and the Fen grows under it)
+            const key = Math.atan2(b.y - AT.y, b.x - AT.x).toFixed(6);
             expect(b.sx / it.size, `${form} ${now}`).toBeGreaterThanOrEqual((seen.get(key) ?? 0) - 1e-9);
             expect(b.sy).toBe(b.sx);
             seen.set(key, b.sx / it.size);

@@ -49,6 +49,7 @@ import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
 import { SHUFFLE_DUST_LOOK, shuffleDust } from './ogre';
 import { saintsRay } from './ray';
+import { MIRE_AREA_CAP_SETTING, MIRE_PART_SETTING, MIRE_SPREAD_SETTING, plagueMire } from './mire';
 import { MAW_PART_SETTING, SNARE_PART_SETTING, ironSnare } from './snares';
 import { STONE_BOUNCE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from './stones';
 import { unbrokenWave } from './unbroken';
@@ -304,8 +305,18 @@ export function shapeFacts(): ShapeFacts {
  * "Each new look goes on the list of looks that wait on my look and rides in no round before it").
  * AND THE SAINT'S RAY, by the same order, since the same day (ray.ts).
  * AND THE IRON SNARES, by the same order, since the same day (snares.ts).
+ * AND THE PLAGUE MIRE, since the same day (mire.ts; the lead, 9:11 AM MT: "plague_mire goes on the list of looks
+ * that wait, so the game draws as today").
  */
-export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova', 'storm_falcons', 'saints_ray', 'iron_snares'];
+export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova', 'storm_falcons', 'saints_ray', 'iron_snares', 'plague_mire'];
+/**
+ * The radius the Plague Mire's part is cut for, in L (assets-src/fx-mire/part.json, `size.setting` by
+ * `size.times`, written by its cut from the same three rows; held to this by tests/world/effects/mire.test.ts):
+ * the largest pool the rules can lay, the Fen's radius and its growth by the cap of Area.
+ */
+export function mirePartRadiusL(): number {
+  return (settingNumber(MIRE_PART_SETTING) + settingNumber(MIRE_SPREAD_SETTING)) * settingNumber(MIRE_AREA_CAP_SETTING);
+}
 export function weaponLines(book: FrameBook): ShapeLine[] {
   return shapeLines({
     greatsword: (s) => greatswordCut(book, s, arcsOfTheData(), swingPaintedForL()),
@@ -337,6 +348,10 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
       armTicks: ticksOf(proseNumber('w_snares_armed_after_s')), hitTicks: ticksOf(settingNumber('w_snares_hit_s')),
       bites: settingNumber('w_snares_bites_evolved'), biteGapTicks: ticksOf(settingNumber('w_snares_bite_gap_s_evolved')),
       pullTicks: ticksOf(proseNumber('w_snares_pull_s_evolved')), pullRadiusL: settingNumber('w_snares_pull_radius_L_evolved'),
+    }),
+    mire: (s) => plagueMire(book, s, {
+      most: settingNumber('weapon_ground_alpha_max'), partRadiusL: mirePartRadiusL(),
+      windupTicks: ticksOf(settingNumber('w_mire_windup_s')), tickTicks: ticksOf(settingNumber('w_mire_tick_s')),
     }),
   }, effects, shapeFacts());
 }
