@@ -4,6 +4,141 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O2129, A PRICE UNDER ITS PIPS STANDS IN THE MIDDLE OF THE ROOM THE PIPS LEAVE IT (Dec 9, 2026, 2:14 AM MT, clock read)
+
+The lead's row of Dec 8, 2:32 PM MT: "on the upright phone the prices of Upgrades on plate.row stand 4 px high in all
+72 looks, and the same prices on Buy Confirm (2) and Refund Confirm (2). A NEW row by my reading ..., yours, a failing
+test first, for the round after". The figures are the third helper's, on the built page of a1e435a4 at Text 150.
+NOT APPROVED: Brandon has seen none.
+
+THE CODE: 2450dcb9e0cd14ef465be45466a7b0311b44cc85 on `agent/screens-2-chest-show`, over main
+988badfcc1f3260a6bc346f61221a67cef699955 (round T61; merged under at 1:16 AM MT Dec 9 by the merge's own stamp, never
+rebased; it holds the third helper's a1e435a4 and 7faa1b4a). Under it the RED a0554d3534b6647f38159f0af6b49e230c653499
+and the cure c788a5d3aea7df882b9eaa0f0969a77210f6c291. The hand-in sha is the commit of this report over it (no file of
+src/ or tests/ differs from 2450dcb9). Against main six files differ: src/ui/binders/g2/row-ink.ts (`layStack`, 52
+lines added, no line of `layHead` or `layPrice` moved), src/ui/binders/upgrades.ts (one call and its comment), the new
+tests/ui/binders/upgrades-stack.test.ts, and three older tests of mine (tests/ui/binders/g2-kit.ts `stackLaid`,
+upgrades.test.ts, refund_confirm.test.ts: each compares with the file's boxes as `layStack` leaves them).
+tests/ui/binders/g2-row-ink.test.ts is NOT touched (its `inkOf` is lent to the third helper, the lead 1:24 AM MT).
+src/data/MANIFEST.json not moved; no ride moved, none stored; no carry, no `asked_by`, no skipIf, no made table
+moved; no file outside my folders.
+
+### The rule
+
+The lead, Dec 7, 2026, 1:00 PM MT: "every word judged on a container stands with the middle of its capitals body
+within 2 px of the middle of the painted face of its container, up and down"; his ruling (C) of 1:05 PM MT: "a word
+that shares its plate with a picture stands in the middle of the room the picture leaves; that room is its container";
+his rule of Dec 6, 1:50 AM MT: "the flat face the eye sees inside the rim, the bevel [...], and not in the middle of
+the picture's box" (the last two as the third helper's src/ui/strip-words.ts and my test's head quote them).
+
+### The fault, as found (MEASURED by the RED test on a0554d35)
+
+A row with no room for its name, its five pips and its price on one line carries the pips OVER the price at its right
+end. The planning's files lay the two as one group whose BOXES have their middle on the row's box, so the price's box
+stands high in the room the pips leave it, the more the taller the row. Where: the computer and the upright phone at
+Text 125 and 150 (at Text 100, and on the iPad and the sideways phone at every size, a row is one line). 351 words
+under pips in the carried files of the three screens (Upgrades 302, Buy Confirm 25, Refund Confirm 24), all 351 off:
+
+| window and size | words | files | the boxes, px | the capitals, px (on main c367cc51) |
+|---|---|---|---|---|
+| computer, Text 125 | 140 | 16 | -6.51 | -10.96 |
+| computer, Text 150 | 15 | 8 | -12.01 | -16.51 |
+| upright phone, Text 125 | 112 | 16 | -1.54 | -9.70 to -8.20 |
+| upright phone, Text 150 | 84 | 16 | -3.79 | -11.52 |
+
+(under nought is high). The judge's "4 px high" on the upright phone at Text 150 is the boxes' -3.79 on a page that
+sets a one-line word by its capitals (a1e435a4). The computer at Text 150 is not in the figures the lead's line names:
+there only a row with a short name is laid so (see FAULTS, 1).
+
+### The cure
+
+`layStack` (src/ui/binders/g2/row-ink.ts), called at the end of `show` of Upgrades and so by the two prompts that show
+Upgrades under them: in each row on a frame whose face the table tells, a word whose box begins at the foot of the
+row's pips or lower and laps them across moves, up or down only, so that the middle of its box stands in the middle of
+the room from the pips' foot to the foot of the frame's painted face. The face's foot is the row's foot less the foot
+rim of the picture at the scale the frame is laid at (src/ui/kit-register.ts `lay`); the rim is read from
+the one table of the frames' faces, src/ui/frame-faces.json (the third helper's, made from the shipped pictures by
+tests/ui/frame-faces.py and held by tests/ui/frame-faces.test.ts). No number of the game and no word is typed.
+
+### MEASURED on 2450dcb9 (this tree, over main 988badfc)
+
+- tests/ui/binders/upgrades-stack.test.ts: 3 of 3 passed. 351 words under pips read, 0 not read, 0 of 351 more than
+  2 px off: computer Text 125 the capitals 0.04 px (140 words, 16 files); computer Text 150 0.49 px (15, 8 files);
+  upright phone Text 125 -0.20 to 0.30 px (112, 16 files); upright phone Text 150 0.48 px (84, 16 files); the boxes
+  0.00 px in all. The capitals are read by the painter's own sums (no canvas in Node), as tests/ui/ink-middle.test.ts.
+- THE LIST (tests/ui and the files of tests/app, tests/sim, tests/tools, tests/world/kit that I run before a hand-in):
+  387 files: 386 passed, 0 failed, 1 skipped (tests/ui/boxed-plates.test.ts); 4,707 tests: 4,682 passed, 0 failed,
+  20 expected fail, 5 skipped. The whole `npm test` was NOT run (the lead's rule of the disk).
+- Exit 0 each: `npx tsc --noEmit -p .`, `node tools/plan-values.mjs --check`, `npm run build`,
+  `node src/ui/carry-layouts.mjs --check`, `node tools/skips.mjs --check`,
+  `python3 -B pipeline/compose/panel_rules.py --check`, `python3 tests/ui/frame-faces.py --check`.
+- The trailer check over origin/main: no line with an empty middle field.
+
+ON THE BUILT PAGE, STATED (my probe: the judge tests/ui/words-middle-page-check.mjs run with a scratch table of looks
+of my own, the repo's table with the one look of Upgrades read `live` or fixed and added for the upright phone; no
+test holds these figures):
+
+| look of upgrades/first_defeat_buy | read live (the screen a player meets) | read FIXED (the file, no binder) |
+|---|---|---|
+| upright phone, Text 150 | 2 words under pips judged, down 0 | 3 judged, down -4, all 3 off |
+| upright phone, Text 125 | 3 judged, down -0.2 to 0 | 4 judged, down -2 and -1.2, none off |
+| computer, Text 125 | the judge lists no word of the rows (why: UNKNOWN); by the look's kept ink the first price's capitals run from row 325 to 356, middle 340.5, and its room from the pips' foot 300.5 to the face's foot 380.5, middle 340.5 | 4 judged, down -7.2, all 4 off |
+
+THE FIXED READING IS A KNOWN READING OF THE TABLE, not a fault left open (the lead's ruling of Dec 8, 4:49 PM MT: the
+row "is judged on the look read live, the screen a player meets"): a fixed look reads 4 px high on the upright phone
+at Text 150 and 7.2 px on the computer at Text 125, before and after this cure, until the look of the third helper's
+table is read live (his file; the lead orders it of him). Nobody need cure it a second time.
+
+### THE SHEETS (not committed; mailed)
+
+/tmp/one/sheets/stack-phone.png and /tmp/one/sheets/stack-computer.png, made by a script that counts the pixels that
+differ inside each pair's cut and stops where a pair said unlike is alike: each row BEFORE (row-ink.ts and upgrades.ts
+as on main 988badfc) | AFTER (this tree) | where they differ, true size, the page opened as the road shows it on a new
+save. Upright phone: Upgrades at Text 150 (8,223 px differ in the cut), at Text 125 (4,604), Buy Confirm at 150
+(2,225), Refund Confirm at 150 (4,238); in each the whole still differs only in the column of the prices. Computer:
+Upgrades at Text 125 (18,126), at Text 150 (5,938, the picked row alone); Buy Confirm at Text 125 is ALIKE, said by
+name: the whole still is alike, the prompt's panel stands over the whole list there and no row is in sight (seen by
+me on the still).
+/tmp/one/sheets/upgrades-computer-t150-two-layings.png: the still the lead asked for, the list as main lays it.
+
+### PICKS
+
+1. A BINDER'S CURE (the ruling (C) names the room and not the place of the cure): the player meets these screens only
+   bound, as the road shows them, and there the price stands by the rule. A FIXED look (window.game.openScreen: the
+   file laid as it stands, with no binder) keeps the planning's laying, and the planning's files are carried byte for
+   byte. The lead ruled so (below).
+2. THE ONE TABLE OF THE FRAMES' FACES (the lead's ruling of Dec 8, 4:52 and 5:03 PM MT: "ONE table of the frames
+   faces in the game, not two"): `layStack` and the test read `parts["plate.row"].foot` of the third helper's
+   src/ui/frame-faces.json (his sha 7faa1b4aecc7a282bd2759620893b3d93ca1f1de under this one with main 988badfc, where the lead landed it). My own table of the RED
+   (src/ui/binders/g2/frame-face.json, its maker and its test) is gone: in a0554d35 and c788a5d3, out in 2450dcb9. The two told the same foot (10 rows of the
+   picture) and differed at the top (his 9, mine 10: row 9 of the picture, the rim's inner bevel by my reading,
+   STATED; 0.15 px on a middle as the row is laid); the lead ruled his figure stands. This row reads the foot alone.
+3. THE RULE HOLDS EVERY ROW LAID SO, in every window and size where one is: the lead's line names the upright phone at
+   Text 150; the same laying stands on the upright phone at Text 125 and on the computer at Text 125 and 150.
+
+### RULED by the lead (Dec 8, 4:49 PM MT), on my question of the fixed look
+
+The judge's table reads Upgrades as a FIXED look (tests/ui/words-middle-looks.json, the wide window, `live` not set),
+and a fixed look is laid with no binder. RULED: "row O2129 is judged on the look read live, the screen a player
+meets"; the word on the look in the third helper's table is his to set, ordered of him by the lead. THE OTHER WAY (the
+composer's rule of the pictures over the words, src/ui/strip-words.ts, widened to a one-line word under parts of the
+kit) is "NOT ordered" and "stands on the row as an offer, and layStack stays".
+
+### FAULTS I SEE ON THE SHEETS (mine to say; none cured here)
+
+1. ON THE COMPUTER THE PRICE NOW STANDS LOWER THAN ITS NAME. The name stands in the middle of the row, the price in
+   the middle of the room under the pips: by eye some 10 px under the name's line at Text 125 and some 14 px at Text
+   150 (before: some 4 px; STATED, by eye on the sheets). It is what the ruling (C) gives; the planning laid pips and price as one group on the
+   row's middle. On the upright phone the move is small (1.5 to 3.8 px) and reads well.
+2. COMPUTER, TEXT 150: TWO LAYINGS IN ONE LIST (the lead's new row of Dec 8, 4:49 PM MT, his): the row of a short
+   name (MIGHT) carries pips over price beside the name, the others the name over pips and price. The planning's
+   files; the still is mailed. `layStack` moves only the first kind.
+3. The judge lists no word of the rows of Upgrades read live on the computer at Text 125, though it lists them fixed
+   and lists them live on the upright phone. UNKNOWN why; the third helper's judge, said to the lead.
+4. Computer, Text 125, Buy Confirm: the prompt's own seal and laurels stand close under the dimmed head (seal and
+   UPGRADES) of the screen below it, two seals one over the other. Before and after alike; not of this row.
+5. My sheets: the line over each row is small beside the cuts.
+
 ## O2074, THE RING OF THE PICKED SEAL PASSES UNDER ITS FIND BADGE; AND THE EIGHT PICTURES ON THE PLATE, NO BUILD (Dec 8, 2026, 2:12 PM MT, clock read)
 
 The lead's order of Dec 8, 1:04 PM MT: "the find badge is drawn over the ring of the picked seal, in every window, at
