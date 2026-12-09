@@ -1,6 +1,6 @@
 # Report of /root/enemies_builder (D), newest on top
 
-## Dec 9, 2026, 10:44 AM MT (clock read 10:42). en5 (row O2306): the first held elite returns elite_return_gap_s after a middle boss ends
+## Dec 9, 2026, 10:41 AM MT (clock read 10:41:12). en5 (row O2306): the first held elite returns elite_return_gap_s after a middle boss ends
 
 By the lead's order en5 of Dec 9, 8:58 AM MT (ruled a fault of the code against the plan; found by the
 contract builder's probe on LA1.6, seed 20261203: the fight over at step 14,789, the held Houndmaster on the
