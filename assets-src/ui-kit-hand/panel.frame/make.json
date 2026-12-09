@@ -1,0 +1,59 @@
+{
+  "what": "The numbers of make.py: panel.frame of the UI kit, drawn anew by script from the approved kit sheet's own pixels. A working picture, not finished before Brandon approves the look sample.",
+  "source": {
+    "file": "references/approved/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png",
+    "sha256": "d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af",
+    "size": [1671, 941],
+    "panel": { "left": 46, "top": 48, "right": 753, "bottom": 635 },
+    "panel_why": "The big panel of the sheet: the outer edge of its four corner plates in the sheet's px, right and bottom one past the last px."
+  },
+  "register": {
+    "file": "public/assets/ui/kit/register.json",
+    "id": "panel.frame",
+    "why": "Size, slice, slice_pt and floor_inset_pt are read from the register's row, never typed here."
+  },
+  "out": { "file": "panel.frame.png" },
+  "scale": 1.2,
+  "scale_why": "One scale for the whole picture, from the sheet's px to the picture's px: chosen so that the tallest corner plate ends before its slice line with room for the fade; make.py stops where a plate does not end before its fade.",
+  "matte": {
+    "over": 4,
+    "dark_outside": 29,
+    "dark_inside": 48,
+    "grow_outside": 5,
+    "grow_inside": 9,
+    "margin": 6,
+    "clear_under": 0.02,
+    "why": "The cut of the frame from the sheet: the sheet's ground outside and the floor inside are flooded where the largest channel is under dark_outside or dark_inside, at `over` times the sheet's size; what the flood leaves and holds the frame's seed is the frame, grown by grow_outside px of that size into the ground and by grow_inside px into the floor to keep its dark lines."
+  },
+  "corners": {
+    "top_left":     { "outside": [[42, 44]],  "inside": [[120, 110], [110, 120]], "frame": [72, 77] },
+    "top_right":    { "outside": [[757, 44]], "inside": [[679, 110], [689, 120]], "frame": [727, 77] },
+    "bottom_left":  { "outside": [[42, 639]], "inside": [[120, 585], [110, 575]], "frame": [72, 601] },
+    "bottom_right": { "outside": [[757, 639]], "inside": [[679, 585], [689, 575]], "frame": [727, 601] }
+  },
+  "rails": {
+    "reach": 64,
+    "left":   { "spans": [[135, 555]], "outside": 42,  "inside": 100, "frame": 64 },
+    "right":  { "spans": [[135, 555]], "outside": 757, "inside": 700, "frame": 735 },
+    "top":    { "spans": [[142, 250], [560, 655]], "paint_spans": [[142, 275], [445, 655]], "outside": 44,  "inside": 88,  "frame": 68 },
+    "bottom": { "spans": [[142, 650]], "outside": 639, "inside": 588, "frame": 615 },
+    "why": "Each rail's cross-section is the median of the sheet's rail over the spans named (the sheet's px along the rail, clear of the seal, of the leaves and of the plates); paint_spans, where they are named, are the wider spans the paint of the run is read from. outside, inside and frame are where the flood and the frame's seed stand across the rail."
+  },
+  "paint": {
+    "gain": 1.0,
+    "blur": 2,
+    "ramp": 48,
+    "seam": 24,
+    "to": 31,
+    "to_soft": 3,
+    "step_most": 40,
+    "why": "The paint of a run: what the sheet's own rail holds over the cross-section, times gain (0 leaves every line of the run the same), blurred along the run by a Gaussian of `blur` px, nil at each slice line and whole from `ramp` px in, nil where two spans meet and whole `seam` px from there; laid on the iron alone, whole to `to` less `to_soft` px across from the picture's edge and nil from `to` on, so the gold line and its dark lines stay the cross-section. step_most: the largest change of a colour from one line of a run to the next the proof lets pass, of 255."
+  },
+  "fade": {
+    "along_top_and_bottom": [110, 118],
+    "down_top_corners": [90, 95],
+    "up_bottom_corners": [84, 92],
+    "plate_off": 1,
+    "why": "Inside each corner, px from the picture's corner along the rail: before the first the corner's own pixels, from the second on the rail's cross-section, a straight fade between. The plate ends before the first (its outline within plate_off px of the rail's from there on); the second is before the slice line."
+  }
+}

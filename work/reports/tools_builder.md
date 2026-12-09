@@ -1,5 +1,81 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## TL1: panel.frame OF THE UI KIT, DRAWN ANEW BY SCRIPT (Dec 9, 2026; written 3:27 PM MT)
+
+The lead's order of 3:00 PM MT (tl1), as the kit builder's second hand: panel.frame drawn anew, its fault the
+joins (banish_confirm.79 of the look sample). A WORKING PICTURE: not called finished before Brandon approves the
+look sample. Built on main 988badfc. All of it stands in one new folder of mine, assets-src/ui-kit-hand/panel.frame/
+(the kit builder's yes, 3:07 PM); nothing of binds.json, pipeline/art/ui_kit.*, public/assets/ui or assets-src/ui-kit
+is written. src/data/MANIFEST.json does not move; no ride is touched; no file of src/, tests/, tools/ changes.
+
+THE FILES (each one's sha256 stands in the mail, taken on the pushed tree):
+- make.py: the script. No clock, no random number. `--check` makes the picture again in memory and compares it
+  px for px with the one kept.
+- make.json: every number of the drawing. Size (752 x 701), slice (120, 96, 120, 93), slice_pt and floor_inset_pt
+  are read from the row panel.frame of public/assets/ui/kit/register.json, never typed.
+- panel.frame.png: the picture, PNG, RGBA, 752 x 701, no text chunk.
+- look.py, look.json: the look sheet's script and numbers (the boxes read from the four layouts
+  src/ui/layouts/banish_confirm/banish_carried_<shape>.json, the windows from config/showcase.json, the lay by the
+  rule of src/ui/kit-register.ts l.471-490). `--check` as above.
+- "Dusk Knight - panel.frame drawn anew, at the sizes of banish_confirm, joins at 300 percent, not approved -
+  1694x3166.png": the sheet. Seven boxes (computer 992.5 x 128 and 505.5 x 483.5; iPad 693 x 90 and 361 x 324;
+  sideways phone 361 x 237.5; upright phone 361 x 689.5 and 323 x 252.5), the kept picture above and the new one
+  below, each whole and with its eight joins at 300 percent, the slice line at the ticks.
+
+WHAT THE FAULT IS, AS READ. The kit builder's word (3:07 PM): the joins are the seams at the slice lines, where
+a corner laid at its shape meets a stretched run. MEASURED on the kept picture (public/assets/ui/kit/panel.frame.webp,
+by the same rule as make.py's: the last line whose outline stands more than 1 px from the rail's own): its plates
+end at px 96 and 97 down the side rails where the slice is 96, and at px 94 up them where the slice is 93: at the
+slice line or 1 px over it, with no room; along the top and bottom rails at px 102 to 109 of 120. And its paint
+changes right up to each line. SEEN on the sheet at the upright phone's size: the plate's end stands in the join.
+
+HOW THE NEW ONE IS MADE (all from the big panel of the approved sheet UI17-1, its own pixels, scaled once by 1.2):
+- The four corner plates are cut from the sheet and laid at the picture's four corners. Each ends inside its slice.
+- Each rail has ONE cross-section: the median of the sheet's own rail over spans clear of the plates, the seal and
+  the leaves. Inside each corner the plate's own pixels fade into that cross-section before the slice line.
+- The cut (alpha) of a rail is the same along its whole run. The gold line and its dark lines are the cross-section
+  along the whole run.
+- The iron of a run holds the sheet's own paint over the cross-section (what the sheet's rail differs by from its
+  median, blurred 2 px along the run), nil at each slice line and whole from 48 px in. make.json, paint.gain 0,
+  leaves every line of a run the same (MEASURED: the largest change from a line to the next is then 0).
+- The cut is a flood of the sheet's ground outside and of its floor inside; the window inside is clear.
+
+MEASURED by `python3 assets-src/ui-kit-hand/panel.frame/make.py` (its own proofs; it stops where one fails):
+- each run, 514 lines with one px past each slice line: the cut the same in all; no px changes over either slice
+  line; the largest change of a colour from a line to the next: top 23, bottom 13, left 21, right 19 of 255.
+- the window inside the slice lines: clear (alpha 0).
+- reach of the paint from the picture's edge at the middle of each run (one past the last px that is not clear),
+  left, top, right, bottom: 44, 41, 41, 43 px (the kept one: 46, 46, 47, 46). The floor's inset is 34.76 px
+  (10.5 pt at slice_pt 29 over 96 px). The rail begins at px 7, 10, 6, 10; no px between its edges is less than whole.
+- the plates end, in px from the picture's corner: top left 107 along and 88 down (fades begin 111 and 91; the
+  slices are 120 and 96); top right 108 and 89; bottom left 104 and 82 (fades 111 and 85; slices 120 and 93);
+  bottom right 106 and 82.
+- `make.py --check` PASS and `look.py --check` PASS (Pillow 13.0.0, numpy 2.5.5, Python 3 of this machine).
+
+WHAT MOVES IN THE LOOK, SEEN on the sheet (mine, not judged by anyone yet): the new frame is the approved sheet's
+own: grey iron with rust, a thin gold line, a white upper edge on the top rail. Beside the kept one it is greyer
+and its gold line is about half as thick; at the computer's size (corners at 0.302 of the picture) the gold line
+is about 1 px. The plate is smaller than the kept one's (the sheet's plate is 76 px tall on a rail 27 px thick, and
+it must end inside a slice of 96 px).
+
+PICKS (inside the piece, by the lead's "you decide inside it"; none marked in code, there is no plan line for them):
+1. The folder assets-src/ui-kit-hand/panel.frame/ (the kit builder: yes).
+2. The source: UI17-1's big panel alone; UI3-1 holds no frame with corner plates (SEEN on the picture).
+3. One scale, 1.2: the plates end inside their slices with 3 px or more before the fade.
+4. The iron of the runs keeps the sheet's paint, nil at the slice lines, in place of a rail the same in every line
+   (which I showed the kit builder first and which make.json gives again with paint.gain 0). Why: at the phone's
+   size a rail with no paint read as a drawn bar beside painted plates (SEEN on my own look, not judged).
+5. The cut keeps the frame's dark lines: 1.25 px of the sheet outside, 2.25 px inside.
+
+NOT DONE, NOT MEASURED:
+- No webp, no register row, no bind: the kit builder's.
+- No test in tests/ runs make.py: `--check` is the proof asked. Whether another machine's Pillow gives the same
+  px is UNKNOWN (the resampling is Pillow's).
+- The look sheet's lay is mine, by the rule's words: it is not the game's painter; the floor is a plain fill and
+  no shadow is drawn. The frame in the game itself: not seen.
+- The whole `npm test` and `npm run build`: not run (no file of src/, tests/, tools/, public/ changes; what was
+  run stands in the mail).
+
 ## T58 ROWS REV 2: THE GIANTS PAINTER'S HEAD MERGED UNDER, AND A ROW FOR HIS SHEET (Dec 7, 2026; written 6:35 PM MT)
 
 The lead's order of 6:33 PM MT: over rev 1 (93d6b213) the giants painter's head
