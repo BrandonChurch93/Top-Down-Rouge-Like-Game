@@ -37,8 +37,8 @@ THE ROWS
    after and shows none).
 
 2. O578 (the gold cue of an elite coming on, look `coming` on the kind `ring`).
-   COUNT, MEASURED: listed in all 20 rides; in the wide ride above 1,476 listings in 12 comings, the first at
-   step 5480.
+   COUNT, MEASURED: listed in all 20 rides; in the wide ride above 1,476 listings, the first at step 5480
+   (how many comings that is: not counted).
    STILLS: B, step 10925: the two gold points stand whole in the view ahead of the elite as he comes up
    through the lower edge. A, step 5500: the same cue of an elite who comes on at the lower left corner.
    A FAULT SEEN, NAMED, NOT CURED: in A the cue is cut by the view's left edge, about half its width out.
@@ -86,7 +86,7 @@ THE ROWS
 6. O869 (the manager's ask: the plan's ring table, `game-plan/BALANCE-feel.md` l.141 to l.149, as built).
    MEASURED in the rides (the view at its widest zoom in the fight; "fits" = the plan's outer span, the ring
    and 0.4 L a side, is no wider than the view and no taller than the view less the strip):
-   - Computer, boss 6 L (plan 1.08x, fits): zoom 1.232, view 29.58 x 16.64 L, strip 3.20 L; fits on 8,150
+   - Computer, boss 6 L (the giant's fight; plan 1.08x, fits): zoom 1.232, view 29.58 x 16.64 L, strip 3.20 L; fits on 8,150
      of 8,211 steps; the outer span whole in the view on 8,156.
    - iPad, boss 6 L (plan 1.00x, fits): zoom 1.085, view 22.56 x 16.92, strip 3.48; fits on 8,471 of 8,510.
      In LA1.10: zoom 1.141, view 23.71 x 17.78, strip 4.34; fits on 1,186 of 1,249.
@@ -113,8 +113,8 @@ THE ROWS
    `boltLine` (marks listed: lane, stampede, sweep, teeth, chevrons, spot, aura). These wait on lands whose
    packs `public/assets` does not hold and which no ride reaches. I stop there: no stand-in look built.
 
-9. O585 (a neutral hazard). COUNT, MEASURED in LA1.10 ipad: 6,786 warnings listed with the look `neutral`
-   (among them 528 auras and 618 spots). The row's ask of "the same pixels" is overtaken by the later ruling
+9. O585 (a neutral hazard). COUNT, MEASURED in LA1.10 ipad: 7,932 warnings listed with the look `neutral`
+   (528 with the mark aura, 618 with the mark spot, 6,786 with no mark). The row's ask of "the same pixels" is overtaken by the later ruling
    that such a mark is painted as neutral on purpose: STATED, the ruling not read again today.
 
 ROWS THAT A TEST HOLDS (no still or count is the proof; STATED: the cases stand in my tree, and every file
