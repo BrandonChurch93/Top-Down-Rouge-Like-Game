@@ -1,5 +1,19 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 5:12 AM MT, Dec 9: OWED rev 206 handed in, 6b46879e9aa16b320aae892ea793feebd51b6613
+
+- THE REV: `agent/phase2-map` 6b46879e9aa16b320aae892ea793feebd51b6613, one commit over rev 205 8bed2132, `work/OWED.md` alone; written 5:03 AM MT, pushed 5:10 AM MT, handed in by mail at 5:12 AM MT, Dec 9 (each a clock read). `src/data/MANIFEST.json` does not move; no stored ride moves and none is stored.
+- WHAT IT HOLDS: nine mails, its scope ending at the lead's of 4:37 AM MT: the effects' painter's of 4:02 AM, the lead's of 4:11 AM (things 191 to 197), 4:20 AM (thing 198), 4:21 AM (thing 199) and 4:37 AM (things 200 to 207), the second screens' helper's of 4:13 AM, the weapons' builder's of 4:19 AM, the contract's builder's of 4:28 AM, the field's builder's of 4:30 AM. The lead's mails of 4:55 AM (things 208 to 214) and 5:07 AM (things 215 to 222) came after that scope, are kept as files, and go into rev 207.
+- COUNTS (MEASURED by my script on the page): 1123 open rows of 2244 ids; 2 closed (O2059, O2239); 5 new (O2240 to O2244); 9 moved to another wait (O2231, O1920, O1895, O2230, O2224, O2157, O578 from nothing to the lead; O1832 from another owner to the lead; O2236 from nothing to another owner, its owner now the lead). By wait: the lead 393, nothing 365, another owner 183, Brandon 77, not owed 73, UNKNOWN 30, the data 2. The cut holds 240 rows.
+- THE CLOSES: O2059 on the lead's line (his thing 193), with my own measure (2e47c081 is in my clone and under main 988badfc by ancestry) and my read by `git show` of the two comments on main; a comment's words can be held by no test. O2239 on the lead's line (his thing 201): he says the correction is made; nothing of it is seen by me.
+- PICKS OF MINE IN IT: O2243 and O2244, the two parts the lead left to my pick (his thing 203), are rows of their own and not parts of O578. O2236 is marked for the first ten minutes by my reading of the lead's line of 4:20 AM MT; asked of the lead with that pick. O2224 and O2157 are not closed by me though their owner hands them to me to close: their tests are not on main, so they stand under the lead until the landing. O1832 stands under the lead on its owner's pick, not ruled. O1895 stands under the lead until he says whose wait it is.
+- MEASURED on 6b46879e, alone on my machine, niced: `npm run parts -- --check` PASS, exit 0; `npx vitest run tests/tools/parts` 7 files, 54 passed, 0 failed, 0 skipped. NOT RUN: the whole npm test, tsc, the build.
+- NOT MEASURED, STATED by mails and by `git ls-remote` alone, none in my clone: 7e5f7176, 889d53be, a36b67e8, c2542e52, 7aad03e7, f9c7f2ab. c56116f9 on `agent/screens-t58-one` is named by no mail I hold. THE TWO THINGS REV 185 COULD NOT PLACE stand not placed (O1685). Nothing of the nine mails is left unplaced.
+- THE FAULT OF MY OWN TOOL (the note below) is said to the lead in the hand-in; it is not yet said in `work/OWED.md` and is owed to the block of rev 207.
+- OWNERS' MAILS, low, once each: the second screens' helper (O2240), the scene's builder (O2244).
+- NOT DONE: the reading of the other open rows whose named tests stand on main (O2010).
+- THE DISK (MEASURED, `df -m /home/user`): 1,288 MB free at 5:12 AM MT.
+
 ## 5:03 AM MT, Dec 9: a fault of mine in my own working files, mended and checked; rev 206 is being written
 
 - THE FAULT (mine): the old copies I deleted at 4:43 AM MT to free the disk included the working stores of revs 190 to 202 under `/tmp/o`, which the script that writes the page reads again at every rev to check each older rev's facts. No file of the repo, nothing inside `.git` and nothing pushed was touched; the pages of those revs stand on `agent/phase2-map` as pushed.
