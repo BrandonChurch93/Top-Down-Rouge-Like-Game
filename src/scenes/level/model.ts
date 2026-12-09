@@ -1711,7 +1711,17 @@ export class SceneModel {
     for (const [id, c] of this.comings) {
       const e = enemyById(state, id);
       if (!e || e.gone) { this.comings.delete(id); continue; }
-      const out = this.comingFrom + e.radius * RATIO.cull;
+      // SLACK ON THE LINE (the lead's ruling of Dec 9, 2026, 10:31 AM MT, on the marks' painter's count of 23
+      // rides and the scene's read of the same ride: elite 645 of judged/la1-1-none-seed-20261202-phone-upright
+      // stood 1.977 to 2.089 L outside the right edge with his time resting (H1), on this line, and his one
+      // cue was listed in 12 pieces, two of them one step long: "A cue that shows for one step or a few and
+      // goes again reads as a flicker at the edge, and that is a fault"). A cue not listed is listed first
+      // inside the line, as before; a cue once listed stays listed until his place is the slack beyond it.
+      // So one who stands on the line has one cue, and the app's own marker waits as long (cuedBodies).
+      // PICK (the ruling: "the form is your pick"; said to the lead at 10:41 AM MT before it was built): the
+      // slack is his radius. To undo: `slack` 0.
+      const slack = c.listed ? e.radius : 0;
+      const out = this.comingFrom + e.radius * RATIO.cull + slack;
       c.listed = Math.abs(e.pos.x - v.x) <= v.w / 2 + out && Math.abs(e.pos.y - v.y) <= v.h / 2 + out;
       if (c.listed) this.cued.push(id);
     }
