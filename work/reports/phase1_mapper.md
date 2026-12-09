@@ -1,5 +1,11 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 7:36 PM MT, Dec 8: rev 194 in the making: the sweep read, the body being written; no hand-in yet
+
+- MEASURED: every open row that names a sha landed with T60 is read against main 8c47a60e by ancestry and by the test files its commits move (by `git diff-tree` and `git ls-tree`); no test is run by me.
+- STATED until the rev stands: about forty rows close by rule G2 on a named test of main; six marks of the first ten minutes go with their rows; five new rows come of the lead's thing 117.
+- NOT DONE: the rev itself, the sixteenth cut of LAND1, the read anew of the moved reports. NOT RUN: the whole npm test, tsc, the build.
+
 ## 7:28 PM MT, Dec 8: rev 194 (the landing rev of T60) in the making; no hand-in yet
 
 - MEASURED: the 116 open rows of rev 193 that name a sha landed with T60 (main 8c47a60e) are read one by one against the landed tree, each by ancestry and by the test files its commits move; the closing form is that of T59's landing (rule G2: a named test of main, not run by me).
