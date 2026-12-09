@@ -1099,13 +1099,13 @@ const isPeak = (file: Pick<LayoutFile, 'elements'>): boolean => byKey(file.eleme
  * A file that holds no chest is given none. With no file but its own to hand (a test that binds by hand; the
  * page asks for the others and lays the screen when they have come) the chest keeps its own file's width.
  */
-function oneChest(elements: LayoutElement[], file: LayoutFile, sibling: ((moment: string) => LayoutFile | null) | undefined): LayoutElement | null {
+function oneChest(elements: LayoutElement[], file: LayoutFile, sibling: ((moment: string) => LayoutFile | null) | undefined, peak: boolean): LayoutElement | null {
   const own = chestOn(elements);
   if (own === null) return null;
   // THE PEAK (the lead's ruling of Dec 9, 2026, 10:08 AM MT, which turns his of Dec 6, 2:52 AM, for the peak:
   // "Landing and opening keep the landing size. At the peak the chest stands by the files own box, and none
   // where the file holds none"): the box the file gives it is kept, whole.
-  if (isPeak(file)) return own.el;
+  if (peak) return own.el;
   own.el.box = oneBox(own, file, sibling);
   return own.el;
 }
@@ -1133,11 +1133,16 @@ function oneBox(own: ChestStand, file: LayoutFile, sibling: ((moment: string) =>
  * composer tells its place (src/ui/compose.ts `Depth`) and the look's drawer moves the chest from it
  * (src/ui/chest-show-look.ts, the peak). With no landing to hand (a test that binds by hand) none is laid.
  */
-function layDrawnFrom(elements: LayoutElement[], stand: LayoutElement | null, { file, ui, sibling }: BindContext): void {
-  if (stand === null || stand.hidden === true || !elements.includes(stand) || showAt(ui) === null || !isPeak(file)) return;
+function layDrawnFrom(elements: LayoutElement[], stand: LayoutElement | null, from: number[] | null, { ui }: BindContext): void {
+  if (from === null || stand === null || stand.hidden === true || !elements.includes(stand) || showAt(ui) === null) return;
+  elements.splice(elements.indexOf(stand), 0, { name: CHEST_SHOW_DEPTHS.from, depth: CHEST_SHOW_DEPTHS.from, box: from });
+}
+/** The box `layDrawnFrom` lays, read from the file BEFORE the binder writes on it (`bind`): null off a peak, and with no landing to hand. */
+function boxBefore({ file, sibling }: BindContext, peak: boolean): number[] | null {
+  if (!peak) return null;
   const own = chestOn(file.elements);
-  if (own === null || sibling === undefined || chestOn(sibling(LANDING)?.elements ?? []) === null) return;
-  elements.splice(elements.indexOf(stand), 0, { name: CHEST_SHOW_DEPTHS.from, depth: CHEST_SHOW_DEPTHS.from, box: oneBox(own, file, sibling) });
+  if (own === null || sibling === undefined || chestOn(sibling(LANDING)?.elements ?? []) === null) return null;
+  return oneBox(own, file, sibling);
 }
 
 /**
@@ -1386,7 +1391,7 @@ function covered(elements: LayoutElement[], chest: LayoutElement): boolean {
     && besideX(boxOf(el), at) && boxOf(el)[Y]! < bottom(chest) - HAIR && at[Y]! < bottom(el) - HAIR);
 }
 /** Whether a file's chest is not to be drawn as the file stands bound: by the peak's rule on a peak, by the half on every other file. */
-const hides = (elements: LayoutElement[], chest: LayoutElement, file: Pick<LayoutFile, 'elements'>): boolean => (isPeak(file) ? covered(elements, chest) : halfHidden(elements, chest));
+const hides = (elements: LayoutElement[], chest: LayoutElement, peak: boolean): boolean => (peak ? covered(elements, chest) : halfHidden(elements, chest));
 
 /**
  * The summary a chest's showing ends on, by the words the flow names it with (src/ui/flow.ts `runScreen`, which
@@ -1423,8 +1428,8 @@ const CALM_PART: ShowPart = 'calm';
  * PICK (the ruling names the show's order; a file of the screen that is not of this state's showing, as a test
  * may bind one, has no place in it): it is judged as the last, after every file of the showing.
  */
-function goneThisShowing(elements: LayoutElement[], stand: LayoutElement, ctx: BindContext): boolean {
-  if (hides(elements, stand, ctx.file)) return true;
+function goneThisShowing(elements: LayoutElement[], stand: LayoutElement, ctx: BindContext, peak: boolean): boolean {
+  if (hides(elements, stand, peak)) return true;
   const overlay = ctx.state === null ? null : chestOf(ctx.state);
   if (overlay === null || ctx.sibling === undefined) return false;
   // A chest of a count the data does not name has no peak composed: its showing holds none.
@@ -1436,26 +1441,33 @@ function goneThisShowing(elements: LayoutElement[], stand: LayoutElement, ctx: B
     if (other.screen === ctx.file.screen) return false;
     const rest = structuredClone(other.elements);
     const chest = lay(rest, { ...ctx, file: other });
-    if (chest === null || hides(rest, chest, other)) return true;
+    if (chest === null || hides(rest, chest, isPeak(other))) return true;
   }
   return false;
 }
 
 export const bind: Binder = (elements, ctx) => {
+  // READ BEFORE ANYTHING IS WRITTEN: the page hands the binder the copy it writes on as the file
+  // (src/ui/bound.ts), so what is asked of the file as carried is asked here, first
+  // (tests/ui/binders/chest-as-the-page-binds.test.ts).
+  const peak = isPeak(ctx.file);
+  const from = boxBefore(ctx, peak);
   const stand = lay(elements, ctx);
   // Said last, when everything over the chest stands.
-  if (stand !== null) stand.hidden = goneThisShowing(elements, stand, ctx);
-  layDrawnFrom(elements, stand, ctx);
+  if (stand !== null) stand.hidden = goneThisShowing(elements, stand, ctx, peak);
+  layDrawnFrom(elements, stand, from, ctx);
 };
 
 /** The file bound, all but whether its chest is drawn; the chest it holds, or null. */
 function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContext): LayoutElement | null {
   if (state === null) return null;
+  // Read before anything is written (`bind`): the file may be the list being bound.
+  const peak = isPeak(file);
   bindHud(elements, state);
   const overlay = chestOf(state);
   if (overlay === null) return null;
   // The chest at its one size and on its one foot line, before the cards are laid over it.
-  const stand = oneChest(elements, file, sibling);
+  const stand = oneChest(elements, file, sibling, peak);
   const chest = state.field.chests.find((c) => c.id === overlay.chestId);
   // The gold block: the chest's own gold and the gold of the places with no rank to give, each as Collect credits
   // its line (the composed chest_overflow: 175 beside a note of 25 on a chest of 150).
@@ -1531,7 +1543,7 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
     // text table names it "on the reveal", not the peak): on a peak the plate gives way to the chest in its
     // file's own box as it does to a card (the upright phone, whose plate stands under the landing's chest).
     const meets = (other: LayoutElement): boolean => boxOf(plate!)[X]! < right(other) - HAIR && boxOf(other)[X]! < right(plate!) - HAIR && boxOf(plate!)[Y]! < bottom(other) - HAIR && boxOf(other)[Y]! < bottom(plate!) - HAIR;
-    if (plate !== null && (cards.some(meets) || (stand !== null && isPeak(file) && meets(stand)))) elements.splice(elements.indexOf(plate), 1);
+    if (plate !== null && (cards.some(meets) || (stand !== null && peak && meets(stand)))) elements.splice(elements.indexOf(plate), 1);
   }
   // The calm frame of Reduce Motion holds no Skip (addendum 030, rule 10: "No moment moves. The chest stands as
   // the calm open-chest frame, which fades ... into the next decision"; rule 8 gives Skip to "every moving
