@@ -19,7 +19,7 @@
  * WHAT IS LAID. A TELL: NOTHING (weapons.ts, notTell: a shape on the floor before a blow lands is danger's
  * language, LEAD-RULINGS l.377). THE BEAM: inside the rules' box and nowhere else, a gold glow as wide as the
  * box that hits, in layers that narrow to a thin pale core; every layer rises out of nothing at the knight (he
- * is not painted over) and falls to nothing at the tip. BEHIND IT: a faint gold light on the ground the beam has
+ * is not painted over) and falls to nothing at the tip. BEHIND IT: a faint pale light on the ground the beam has
  * crossed, back against its turn, never wider than it has turned. IT KINDLES on its first ticks (thin and
  * faint, then whole) and GOES OUT, closing, over the time the scene lists it on after the rules let it go.
  *
@@ -50,11 +50,11 @@ export const RAY = {
    * own width: what glows is what hits), `alpha` the layer's strength. Laid over each other they are strongest
    * on the beam's own line.
    */
-  glow: [{ wide: 1, alpha: 0.16 }, { wide: 0.66, alpha: 0.22 }, { wide: 0.4, alpha: 0.34 }],
+  glow: [{ wide: 1, alpha: 0.2 }, { wide: 0.62, alpha: 0.38 }, { wide: 0.38, alpha: 0.6 }],
   /** The pale core ("thin", catalogue l.27): a share of the box's width, laid last. */
-  core: { wide: 0.2, alpha: 0.95 },
+  core: { wide: 0.18, alpha: 0.95 },
   /** The share of the beam's length, from the knight, over which every layer rises out of nothing: the knight is not painted over. */
-  root: 0.12,
+  root: 0.18,
   /** The share of the beam's length, at its far end, over which every layer falls to nothing: no cut end in the air. */
   tip: 0.1,
   /**
@@ -67,7 +67,7 @@ export const RAY = {
    * circle and never wider than the beam has turned, each at `alpha`: laid over each other they are strongest
    * at the beam and stay under the plan's cap of a ground look (BALANCE-weapons.md l.1211).
    */
-  after: { steps: 3, ofTurn: 1 / 16, alpha: 0.07 },
+  after: { steps: 3, ofTurn: 1 / 12, alpha: 0.1 },
 } as const;
 
 const TURN = Math.PI * 2;
@@ -110,7 +110,7 @@ export function saintsRay(settings: SettingsOf): WorldPainter {
     if (span > 0 && strength > 0) {
       for (let k = RAY.after.steps; k >= 1; k--) {
         const halfAngle = (span * k) / RAY.after.steps / 2;
-        sink.add('sector', rx, ry, length, length, way - CLOCKWISE * halfAngle, RAY_COLOURS.gold, RAY.after.alpha * strength, halfAngle, RAY.root);
+        sink.add('sector', rx, ry, length, length, way - CLOCKWISE * halfAngle, RAY_COLOURS.pale, RAY.after.alpha * strength, halfAngle, RAY.root);
       }
     }
 

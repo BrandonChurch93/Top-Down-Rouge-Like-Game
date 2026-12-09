@@ -218,7 +218,7 @@ describe('the beam', () => {
 });
 
 describe('the light the beam leaves behind it', () => {
-  it('lies in the ground the beam has crossed and nowhere else: sectors about the knight, as long as the beam, from the beam BACK against its turn (clockwise: the angle grows on a ground whose y grows down), never ahead of it; gold, laid first, under the beam', () => {
+  it('lies in the ground the beam has crossed and nowhere else: sectors about the knight, as long as the beam, from the beam BACK against its turn (clockwise: the angle grows on a ground whose y grows down), never ahead of it; pale (the pale of the icon: a gold light is lost on the grass and on the paving alike, seen on the stills of Dec 9, 2026), laid first, under the beam', () => {
     const it = beam(Math.round(LIFE / 2));
     const l = lay(it, FROM + Math.round(LIFE / 2) - 1);
     const g = glows(l);
@@ -228,7 +228,7 @@ describe('the light the beam leaves behind it', () => {
     for (const p of g) {
       expect(near(p.x, rx) && near(p.y, ry)).toBe(true);
       expect(near(p.sx, LENGTH) && near(p.sy, LENGTH)).toBe(true);
-      expect(p.colour).toBe(RAY_COLOURS.gold);
+      expect(p.colour).toBe(RAY_COLOURS.pale);
       // its leading edge is the beam, its other edge behind it
       expect(near(turnOf(p.rot + p.p0! - it.angle!), 0, 1e-9)).toBe(true);
       expect(p.p0!).toBeGreaterThan(0);

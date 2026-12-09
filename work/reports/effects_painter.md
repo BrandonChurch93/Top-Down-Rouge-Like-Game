@@ -1,5 +1,51 @@
 # effects_painter: report (newest on top)
 
+## Dec 9, 2026, 7:03 AM MT: THE SAINT'S RAY, BASE AND EVOLVED (THE EYE OF DAWN) (O2234, the second weapon of the lead's order of 3:57 AM): THE LOOK BUILT, ONE SHEET OF SEVEN LEAVES OF THE GAME FOR THE LEAD'S LOOK, MY LIST OF FAULTS. NO TAKE. NO RIDE STORED. THE LOOK WAITS ON THE LEAD'S LOOK AND IS NOT IN THE GAME'S REGISTER.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+OWNED UP: my low mail to the lead stamped "6:32 AM MT (clock read)" (the one line on who orders the falcon's frame of the packer) was typed WITHOUT reading the clock. It went out between 6:30 and 6:34 AM MT. The stamp was not measured and should not have said it was.
+
+THE TREE. agent/world-effects-looks over 8a4d90ba6 (the Storm Falcons' hand-in, itself over main 988badfcc1f3260a6bc346f61221a67cef699955; main is NOT merged anew: 8a4d90ba is handed in): 7c039877e (the tests first, red: 3 files, 2 failed; 71 tests, 50 passed / 21 failed / 0 skipped; the two colours measured on the icon), e24b99c6d (the beam built and wired; waits on the lead's look), and the commit of this entry (the picks tuned on the first stills and ONE clause of the test changed with them, said below; the sheet's tools, leaves, measures, moments; RECIPE.md; this entry). src/data/MANIFEST.json does not move. No stored ride moves; none is stored.
+
+WHAT THE PLAN SAYS (read first). game-plan/BALANCE-weapons.md l.843 to l.886, Weapon 16: "A beam that starts on the facing and sweeps a full circle clockwise round the rider, then rests. Eye of Dawn has two beams opposite each other, each turning a full circle."; `w_ray_width_L`, "Area scales it and the length"; l.139 its timing; l.1208 names "Saint's Ray" among the weapons held down inside a danger mark, l.1210 near a drawn missile, l.1212 never the danger colour. GAME-PLAN-catalogue.md l.27: "A thin gold-white beam that sweeps outward.", the picture WE5-2; l.193 the Eye of Dawn. SOUND.md l.324 to l.327 (W050 to W053): "A narrow beam of light kindling", "the beam goes out".
+
+WHAT IS BUILT (src/world/effects/ray.ts; tests/world/effects/ray.test.ts, 18 tests; the lists of weapons.ts, index.ts and their tests):
+- THE BEAM, inside the rules' box and nowhere else: a gold glow in three layers, the widest as wide as the box that hits, under a thin pale core; every layer rises out of nothing at the knight (he is not painted over) and falls to nothing at the tip. The two colours are MEASURED on the weapon's own icon (assets-src/fx-ray/measure.py: gold 0xe29d48 of 30,708 px, pale 0xfdfcf1 of 2,168 px, of 74,971 solid px). No frame of a pack, no added light, nothing that flashes.
+- BEHIND IT: a faint pale light on the ground the beam has crossed, three wedges back against its turn, never wider than it has turned, all of them together under the plan's cap of a ground look (weapon_ground_alpha_max, l.1211).
+- IT KINDLES on its first ticks (thin and faint, then whole) and GOES OUT, closing, over the time the scene lists it on after the rules let it go.
+- THE EYE OF DAWN: each of the rules' two boxes a beam of its own, the same beam turned half a circle.
+- THE TELL (the beam where it will appear, through the wind-up): nothing laid.
+- HELD DOWN IN A MARK and near a drawn missile, whole (DIM_IN_MARK names it; l.1208 names the weapon with no bracket). Answers to the player's Effect brightness.
+- ON THE LIST OF LOOKS THAT WAIT (WAITS_ON_A_LOOK): the game draws as today.
+
+CHANGED AFTER THE FIRST STILLS (this commit; the first stills are not on the sheet): the gold layers stronger (the first were lost on the grass: the beam read as a white pole), the core a little thinner, the rise from the knight longer (0.12 to 0.18 of the length: the first crossed his body), the light behind the beam PALE and no longer gold (a gold light was lost on the grass and on the paving alike) and wider (a twelfth of a circle). One clause of ray.test.ts changed with it (the light's colour: gold to pale); the others read the picks by name. This was NOT red first: the clause and the code changed in one commit.
+
+THE SHEET (assets-src/fx-ray/proof/, seven leaves, each a JPG under 3,000,000 B; RECIPE.md says how each is made again): the game's own built page; WITH the look on scratch/ray-look, NEVER PUSHED (one line: the name off the list), WITHOUT on the head. Both builds were made on e24b99c6d with the tuned picks of this commit in the working tree (the page's record says commit e24b99c6d, dirty). A leaf: a floor, a window and a form. A row: ONE sweep (alone; in a crowd; across a foe's danger mark) at four steps (its first; two of its turn; three steps after its last). Every cell the window's own pixels about the knight, as wide as the beam's whole reach (720 and 800 px on the computer, 860 and 956 px on the phone).
+MEASURED by ray_sheet.py before a leaf was written: 84 cells, none equal to another pixel for pixel, each unlike its twin (the same step of the same ride drawn without the look; the fewest pixels that differ 17,534). THE PLACE, each beam on the still itself against the box the rules list on that step (0 wanted): the strong pixels' middle off the box's middle line: the first step worst 0.97 px, mean 0.27 px (30 beams); in its turn worst 2.17 px, mean 0.34 px (56); let go worst 0.72 px, mean 0.22 px (30). Turned against the box's way: worst 0.51 degrees. The farthest strong pixel at 0.73 to 1.00 of the box's length (never past it). Pixels laid AHEAD of a box in its turn, more than 2 px outside its edge: 2 in all, in one beam (0 wanted). 4 of 120 beams FAINT and not read for the place, each inside a foe's danger mark (held down), named on their cells with the raw offset.
+THE MEASURE'S OWN RULE CHANGED ONCE, said as it was: the first run broke (8 of 72 beams on the computer faint): seven of the faint were the last column, where the beam is closed by design. The bar of the last column is now a third of the core closed to the share the painter closes it to (RAY.kindle.from), no longer a third of the whole core. The marks' beams stay faint and are named.
+THE MOMENTS, as the picker named them: a sweep on which the camera stands at another scale than the level's usual is left out (it draws back at a lord's coming and is closer early in a run). So on the upright phone on level 1 the base form's rows all stand at the lord, and its row "in a crowd" has three bodies in reach at the most. The marks crossed: Stampede lane, Landing ring, Giant Hook, Swoop, Crow Sweep, Chain-Collar Lash, Ram.
+
+MY LIST OF FAULTS (what a fresh eye would fault, by the kinds of kit/FAULTS.md; no number given):
+1. FLAT OR PLASTIC MATERIAL: the beam is a ruled straight line of two flat colours: no shimmer, no flare where it leaves the knight or at its tip, no light on what it crosses. It reads as a rod as much as a light.
+2. VISIBLE SEAM OR EDGE: the light behind the beam is three flat wedges: their steps show as bands and its far arc is a hard edge (worst over the dark beyond the level's wall, and on the grass).
+3. PARTS PASS THROUGH EACH OTHER: the beam and its light lie over the level's wall and the dark beyond it, and over bodies; the rules' box crosses the wall too.
+4. EMPTY OR UNFINISHED AREA: the beam begins a little away from the knight and nothing ties it to him: no source, no halo. The Eye of Dawn shows nothing of an eye: it is told from the base by its second beam and its length alone.
+5. ONE THING READS AS ANOTHER: the outer gold band is faint: the eye reads the beam about half as wide as the box that hits, so a foe can be hit beside the beam it sees. In a crowd, beside the Storm line's blue crackles and a white slash, the thin beam is easily lost; the pale light behind it can be read as the slash's sweep.
+6. ONE THING READS AS ANOTHER (in a mark): held down, the gold is gone over the mark's red and the beam is a faint pale line; the mark stays readable (seen on the leaves).
+7. FLICKER OR POP (UNKNOWN in motion, no film made): on its first step the beam stands at its whole length at once, thin and faint, and is whole three ticks later.
+8. DOES NOT MATCH THE APPROVED PICTURE: nothing of the icon's own shape is in the look, only its two colours.
+
+NOT DONE: the eighth leaf (the Eye of Dawn on the upright phone on the palest paving: the ride holds two evolved sweeps there, each with a hand of cards or a chest standing in it; no other seed is allowed); a film of it moving; picture against sound (SOUND.md W050 to W053) is UNKNOWN.
+
+NO GROUND LOOK ASKED OF THE SCENE: the beam is the rules' box as the scene hands it today.
+
+TAKES: none new. 37 in all since Dec 3, 2026, 2:32 AM MT; 8,911 working minutes at 7:03 AM.
+PICKS: 26: ray.ts RAY (14 values: the glow's layers, the core, root, tip, kindle, after); ray_ride.mjs (2: SAMPLES, TRAIL); ray_moments.py (5: AFTER, FROM, TO, GAP, TOP, and the usual scale); ray_stills.py (1: MARGIN); ray_sheet.py (4: SEEN, WIDE, AHEAD_PX, the third of the core). Each is marked in its file with the plan's line where one stands.
+MEASURED at the commit of this entry's code (before the entry itself was written; the entry and RECIPE.md are words alone): npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts: 53 files, 865 passed / 0 failed / 0 skipped (5 expected fail); npx tsc --noEmit -p . exit 0; node tools/build.mjs exit 0.
+
+THE LEAD'S MAIL OF 6:47 AM, written down: the packer packs the part fx-falcon in ONE commit over my 8a4d90ba; the lead names his sha to me once he has checked it; I lay it under my next and take storm_falcons off the list there, base and evolved, with the test that holds it. Rev 2 of the Storm Falcons after this, as ruled (two takes: a diving eagle, a violet lightning).
+
 ## Dec 9, 2026, 6:17 AM MT: THE STORM FALCONS, BASE AND EVOLVED (O2234, the first weapon of the lead's order of 3:57 AM): THE LOOK BUILT, ONE SHEET OF FOUR LEAVES OF THE GAME FOR THE LEAD'S LOOK, MY LIST OF FAULTS. NO TAKE. NO RIDE STORED. THE LOOK WAITS ON THE LEAD'S LOOK AND IS NOT IN THE GAME'S REGISTER.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
