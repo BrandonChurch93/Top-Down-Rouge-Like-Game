@@ -18,7 +18,8 @@ import { lordKit, lordSection } from '../../../src/sim/boss/lords/numbers';
 import { FLAG } from '../../../src/world/index';
 import { tellKeys } from '../../../src/world/bodies/clip';
 import { bodyLines } from '../../../src/world/bodies/index';
-import { HELD_WITHOUT_ACT, LORDS, lordBody, lordPainter } from '../../../src/world/bodies/lord';
+import type { LordMoment } from '../../../src/world/bodies/lord';
+import { HELD_WITHOUT_ACT, LORDS, lordBody, lordPainter, lordPoseAt } from '../../../src/world/bodies/lord';
 import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, lineNumber } from '../../../src/world/bodies/plan';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { SHADOW_FRAME } from '../../../src/world/bodies/regular';
@@ -353,6 +354,57 @@ describe('ONCE HE IS DEAD: the scene lists his dead body with `deadAt` and no st
   it('a part that holds no key of the death lays nothing for his dead body: no guard stands in', () => {
     const noDeath: FrameBook = (name) => (name.includes('/death-') || name.includes('/edge-death-') ? null : book(name));
     for (const t of [0, 1, fall - 1, fall, listed - 1]) expect(laidWith(dead, deadAt + t, noDeath), `tick ${t}`).toEqual([]);
+  });
+});
+
+describe('A HIT INSIDE A FLINCH IN COURSE DOES NOT BEGIN IT ANEW (the lead\'s ruling of Dec 9, 2026, 12:24 PM MT, his order sc42; the mapper\'s row O1604: "under a weapon that hits often his rest is the flinch\'s first key again and again")', () => {
+  const keys = (set: string): number => SETS[set] ?? 0;
+  const whole = body.times.flinch, n = SETS['p2-flinch']!;
+  /**
+   * The moment of his rest in his second phase on the tick `now` under a weapon that hits every `every` ticks from
+   * tick 0, as the scene says it (src/scenes/level/kinds.ts at the scene builder's 467fea40, `flinchAt`): `hitAt` the
+   * last hit, `flinchAt` the hit that began the flinch in course; a hit inside the flinch from it moves `hitAt` alone.
+   * `field` false: the item of a scene that says no `flinchAt`.
+   */
+  const under = (every: number, now: number, field: boolean): LordMoment => {
+    let flinchAt = 0;
+    for (let h = 0; h <= now; h += every) if (h - flinchAt >= whole) flinchAt = h;
+    return { id: 0, state: 'rest', phase: 2, open: false, hitAt: now - (now % every), ...(field ? { flinchAt } : {}) };
+  };
+  const keyOf = (at: LordMoment, now: number): string => lordPoseAt(body, keys, at, now).frame;
+
+  it('the flinch is longer than a tick and his part holds two keys of it: the fault can show', () => {
+    expect(whole).toBeGreaterThan(1);
+    expect(n).toBeGreaterThan(1);
+  });
+
+  it('under a hit on every tick both keys of the flinch show, in order, each for its share of the flinch, flinch after flinch', () => {
+    for (let now = 0; now < whole * (n + 1); now++) {
+      const since = now % whole;
+      expect(keyOf(under(1, now, true), now), `tick ${now}`).toBe(`p2-flinch-${Math.min(Math.floor((since * n) / whole), n - 1) + 1}`);
+    }
+  });
+
+  it('a hit on the flinch\'s last tick begins none: on the tick after it he rests, and the next hit begins the next flinch', () => {
+    const late = whole - 1;
+    expect(keyOf({ id: 0, state: 'rest', phase: 2, open: false, hitAt: late, flinchAt: 0 }, late)).toBe(`p2-flinch-${n}`);
+    expect(keyOf({ id: 0, state: 'rest', phase: 2, open: false, hitAt: late, flinchAt: 0 }, whole)).toBe('p2-rest-1');
+    expect(keyOf({ id: 0, state: 'rest', phase: 2, open: false, hitAt: whole, flinchAt: whole }, whole)).toBe('p2-flinch-1');
+  });
+
+  it('the same in his march', () => {
+    expect(keyOf({ id: 0, state: 'approach', speed: 1, phase: 2, open: false, hitAt: whole - 1, flinchAt: 0 }, whole - 1)).toBe(`p2-flinch-${n}`);
+    expect(keyOf({ id: 0, state: 'approach', speed: 1, phase: 2, open: false, hitAt: whole - 1, flinchAt: 0 }, whole).startsWith('p2-move-')).toBe(true);
+  });
+
+  it('an item that says no `flinchAt` (a scene without the field) is read as before: the flinch from his last hit', () => {
+    for (let now = 0; now < whole * (n + 1); now++) expect(keyOf(under(1, now, false), now), `tick ${now}`).toBe('p2-flinch-1');
+    expect(keysOver({ state: 'rest', hitAt: 0, picture: 2 }, 0, whole + 1)).toEqual(['p2-flinch-1', 'p2-flinch-2', 'p2-rest-1']);
+  });
+
+  it('in a tell the key stays the card\'s own whatever the two ticks say', () => {
+    const c = ticksOf(timesOf(section.cardHeading['V1']!).tellS);
+    expect(keyOf({ id: 0, state: 'tell', card: 'V1', stateSince: 0, until: c, phase: 1, open: false, hitAt: 0, flinchAt: 0 }, 0)).toBe('p1-v1-tell-1');
   });
 });
 
