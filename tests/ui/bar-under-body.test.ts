@@ -39,7 +39,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { planTable } from '../../src/data/index';
-import { addEnemy } from '../../src/sim/contract/index';
+import { addEnemy, setViewBase } from '../../src/sim/contract/index';
 import type { Enemy, EnemyAct, EnemyForm, HudRect, State } from '../../src/sim/contract/index';
 import { drawnHeightL } from '../../src/scenes/level/bodies';
 import type { Core } from '../../src/app/core';
@@ -456,4 +456,65 @@ describe('the boss\'s block over a big body, as the app keeps its strength and t
       expect(strength(core, piece.part)).toBeCloseTo(FULL);
     });
   }
+});
+
+/**
+ * The ground the scene shows in a window: "The logical view fills the canvas with no bar: where the two shapes
+ * differ the larger scale holds" (src/scenes/level/view.ts, `lay`), about the view's middle. In a window's own
+ * ride the two shapes are one and this is the view's own rectangle.
+ */
+function shownOf(state: State, lay: WindowLayout): { x: number; y: number; w: number; h: number } {
+  const v = state.view;
+  const k = Math.max(lay.widthPx / v.w, lay.heightPx / v.h);
+  const [w, h] = [lay.widthPx / k, lay.heightPx / k];
+  return { x: v.x - w / HALF, y: v.y - h / HALF, w, h };
+}
+/** A share of the window on the ground the scene shows under it. */
+function onShown(state: State, r: HudRect, lay: WindowLayout): HudRect {
+  const on = shownOf(state, lay);
+  return { part: r.part, x: on.x + r.x * on.w, y: on.y + r.y * on.h, w: r.w * on.w, h: r.h * on.h };
+}
+/** The rule by this file's own hand on the ground the scene shows: the pieces the box of a body meets. */
+function metShown(state: State, pieces: readonly HudRect[], feet: { x: number; y: number }, high: number, lay: WindowLayout): string[] {
+  const [left, up, right, down] = [feet.x - high / HALF, feet.y - high, feet.x + high / HALF, feet.y];
+  return pieces.map((r) => onShown(state, r, lay)).filter((r) => left < r.x + r.w && right > r.x && up < r.y + r.h && down > r.y).map((r) => r.part).sort();
+}
+/** The two ways a body is stood at a piece as the scene shows it: its head in the piece's middle, and its feet there. */
+const SHOWN_STANCES = [FULL, 0].map((heads) => (state: State, r: HudRect, high: number, lay: WindowLayout): { x: number; y: number } => {
+  const on = onShown(state, r, lay);
+  return { x: on.x + on.w / HALF, y: on.y + on.h / HALF + heads * high };
+});
+
+describe('the boss\'s block in a view of another window\'s shape, as the scene shows it', () => {
+  it('B5. a ride whose view is another window\'s (a replay played in a window it was not recorded in, tools/view.mjs) thins the pieces of the block the body is DRAWN under: the block lies on the ground the scene shows, the larger scale holding', () => {
+    // The pairs of windows in which the two layings tell a stance apart: the case is a case.
+    const parted: string[] = [];
+    for (const window of WINDOWS) for (const from of WINDOWS) {
+      if (from === window) continue;
+      const { core, lay, body, file } = fightOn(window, BAR_KINDS[0]!, WAYS[0]!);
+      // The view of the other window, as its own ride is handed it, laid by the rules' own door.
+      const base = ride(from).state.view.base;
+      setViewBase(core.state()!, base.w, base.h, base.hudTop, base.hudOver, base.hudTray, base.hudRow);
+      // The camera takes its place in the view laid at the next step of the rules.
+      core.step();
+      const block = blockOf(file, lay);
+      expect(block.length).toBeGreaterThan(0);
+      const high = drawnHeightL(body.radius);
+      for (const piece of block) for (const stance of SHOWN_STANCES) {
+        body.pos = stance(core.state()!, piece, high, lay);
+        body.prev = { ...body.pos };
+        core.step();
+        const state = core.state()!;
+        const what = `${window} with the view of ${from}, ${piece.part}, stance ${SHOWN_STANCES.indexOf(stance)}`;
+        // The view stands as it was laid: the page sent no view of its own over it.
+        expect([state.view.base.w, state.view.base.h], what).toEqual([base.w, base.h]);
+        const want = metShown(state, block, body.pos, high, lay);
+        expect(want, what).toContain(piece.part);
+        // The same stance by the other laying (each share of the window a share of the view's rectangle).
+        if (want.join() !== met(state, block, body.pos, high).join() && !parted.includes(`${window} ${from}`)) parted.push(`${window} ${from}`);
+        holds(core, want, what);
+      }
+    }
+    expect(parted.length, 'pairs of windows the two layings tell apart').toBeGreaterThan(0);
+  }, BAR_UNDER_MS);
 });
