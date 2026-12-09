@@ -4,11 +4,12 @@
 // left end and the foot of the block of its kind lie in the window.
 import { enemyById } from '../sim/contract/index';
 import type { State } from '../sim/contract/index';
+import { statusRow } from '../sim/weapons/frame';
 import { bossStands, named } from './bind';
 import { barKindOf, bossBarFile, stripBottomPx } from './hud-top';
 import type { BarFight } from './hud-top';
 import type { LayoutElement, LayoutFile } from './layouts';
-import { chipPx, layRow, rowElements, ROW_KINDS } from './status-row';
+import { chipPx, layRow, PIP_KIND, rowElements, ROW_KINDS } from './status-row';
 import type { Stacks } from './status-row';
 import { layoutWindow, pinnedRect, referenceSize, referenceWindow } from './window-rule';
 import type { Family, Pin, WindowLayout } from './window-rule';
@@ -38,15 +39,16 @@ export function referenceLayout(family: Family): WindowLayout {
 /** Who knows the stacks of a body's statuses: the body's id in, the stacks by the status's word out. */
 export type StacksReader = (state: State, enemyId: number) => Stacks;
 /**
- * A STAND-IN for the weapons builder's reader of the statuses of one enemy with the stacks of Chill (ordered
- * of him by the lead on Dec 8, 2026, 3:31 AM MT; the contract tells what a body shows, Enemy.shown, and no
- * stack): no stack is known, so a Chill that shows carries one pip.
- * HIS READER IS WRITTEN AND NOT IN THIS BASE (the keeper's row O2020; `statusRow(enemy, tick)` of
- * src/sim/weapons/frame, which gives `{ stand, chill }`; his mail of Dec 8, 2026, 4:37 AM MT, his head
- * b7b9d739d on agent/weapons-o2008). To undo, once it has landed, this one line:
- *   (state, id) => { const body = enemyById(state, id); return body === undefined ? {} : { chill: statusRow(body, state.clock.tick).chill }; }
+ * THE STACKS OF A BODY, BY THE WEAPONS BUILDER'S READER (the keeper's row O2020; `statusRow(enemy, tick)` of
+ * src/sim/weapons/frame, a read alone, which gives `{ stand, chill }`; ordered of him by the lead on Dec 8,
+ * 2026, 3:31 AM MT; on main since round T60): the stacks of Chill that stand on the body now, under the word
+ * of the mark that carries pips. Nothing of a body that is not there. The contract tells what a body shows
+ * (Enemy.shown) and no stack; the most a mark shows is the row's own (`pipMost`, read from src/data).
  */
-export const stacksOf: StacksReader = () => ({});
+export const stacksOf: StacksReader = (state, id) => {
+  const body = enemyById(state, id);
+  return body === undefined ? {} : { [PIP_KIND]: statusRow(body, state.clock.tick).chill };
+};
 
 /**
  * What the bodies of the bar show now: the fight's own bodies (BossFight.enemyIds where bodies share one bar,
