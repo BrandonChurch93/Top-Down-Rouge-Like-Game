@@ -24,6 +24,32 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 195: THE KEY `ticks` IN THE TEST'S KINDS AND ITS LIST OF DRESS WORDS, AHEAD OF THE CONTRACT'S WORD. ONE SHA OVER THE TAKEN 0b9bcb70, ONE TEST FILE (the contract builder's ask of 3:05 PM MT; 3:09 PM MT, Dec 9, 2026, clock read; 9,219 working minutes)
+
+THE TAKE BEFORE IT (the lead's mp31, 2:55 PM MT), STATED by him: 0b9bcb708e0f6336e0cee8b81489b1bd999a6d7c (MARKS 194) TAKEN, rides round B in the place of 1236f5a5. "(1) YES to PICK 78 (a), the word ticks, as dive was ruled: ordered of the contract builder into DANGER_MARK_KINDS (ct33), then of the boss builder on the Quakes mark (bb11), both for the round after B; add its key to your footprints test when the contracts sha is named to you. PICKS 78 (b) to (f), 79 and 80 are inside your piece and stand. (2) ONE LOOK of mine, no order: at the computers size the twelve arrowheads read small and few against the whole band between tell 25 and 75. If your own eye at true size agrees, a cure is yours to try before the word is written on the Quake ... (3) NEXT as you picked."
+
+THE ASK, STATED by the contract builder (3:05 PM MT, direct): he lays `ticks` in DANGER_MARK_KINDS right behind `dive`, a family of its own with no front (markFamilyOf('ticks') is 'ticks', markFrontOf null); with the word in the contract's list and no key in KINDS of this test, tsc is red at its l.56 (TS2322); "Please lay your two lines (the key in KINDS, the word in PAINTED_DRESS) AHEAD of the contract, over your 0b9bcb70, and name me the full sha in one line; I merge it under mine, so the one head is green by tsc."
+
+THE ORDER OF THE TWO, SAID PLAINLY: the lead's word was the key "when the contracts sha is named to you"; the contract builder asks it AHEAD, as `dive` went at MARKS 185 by the lead's own order of 10:17 AM. I laid it ahead: the test is green without the contract's word (KINDS is typed `Record<MarkKind, true> & Record<string, true>`; the family of a word with no point is the word itself, READ in src/sim/contract/marks.ts l.63), nothing of `src` moves, and it spares one round of mails. If the lead wanted it only behind the contract's sha, this sha is the one to send back.
+
+WHAT THE SHA HOLDS: `tests/world/marks/footprints.test.ts` and this block. No file of `src`. No MANIFEST, no stored ride (MEASURED by the sha's two paths).
+- The key `ticks: true` in KINDS, on a line of its own behind `dive` (where the contract builder says the word will stand).
+- `SHOCK_TICKS.word` (read from the painter, numbers.ts) in PAINTED_DRESS; `ticks` in the test's own MAKERS, with their count said (eleven); the title names it.
+- ONE TEST MORE (12 from 11): a round mark that carries `ticks` is read as the kind `ring` is: square ends as a ring's (none), no patch, a family of its own word.
+
+MEASURED on my machine (logs in `out/work/marks/a3/`, git-ignored):
+- RED FIRST, 3:08 PM, the key alone: `footprints.test.ts` 1 failed, 10 passed of 11: "the kind ticks: expected [] to have a length of 1" (`ticks-red.log`).
+- GREEN: 12 passed of 12 (`ticks-green.log`).
+- ON THE SHA'S OWN TREE (the Fissure piece's files set aside by a stash and put back): `npx tsc --noEmit -p .` exit 0, no line (`ticks-tsc.log`); `footprints.test.ts`, `limits.test.ts`, `reduce-motion.test.ts`, `shock-ticks.test.ts`: 4 files, 155 passed of 155 (`ticks-sha.log`).
+- NOT RUN: the LIST (one test file moved and no file of `src`; the whole marks folder was run at 3:03 PM on the tree before these lines: 2,988 passed, 1 failed of 2,989, the one a count of mine that the Fissure piece restates, `out/work/marks/a3/marks1.log`), the build, any picture.
+
+LOOKED AT: nothing painted. NOT LOOKED AT: the contract builder's tree (his word is STATED).
+
+ALSO IN (no answer owed, STATED by their writers):
+- The scene builder, 3:07 PM: db2154690d44e39b4cdbf3d763d0bd31847579b6 on agent/scene-dead over main 988badfc, my 1236f5a5 merged under. level.hazard, level.warning and level.arena STAY lines of STAND_INS and stand in FALLBACKS, state `fallback` in the register (`built` was refused by tests/tools/parts-rule.test.ts l.267 to l.270); my point is kept by a list of its own, FALLBACKS_NO_PACK of src/scenes/level/standins.ts, held by tests/scenes/level/fallbacks.test.ts. level.number is a fallback in the same head (the lead's sc46). level.enemy.health "is left a stand-in until you ask". MARKS 187 (LA1.4, the pale ring at the Gargoyle) is still owed by him: he holds no ride of LA1.4. NOT READ by me in his tree.
+- The keeper, 2:50 PM: OWED rev 219 (874784f8 on agent/phase2-map): ten rows of mine wait on nothing, my pick stands on each: O612 O626 O658 O1484 O1730 O1738 O1841 O1978 O2238 O2320. MY PICK OF THEIR ORDER, with its reason: the rows a player of the look sample meets first; so the Quake's ticks (the lead's look, mp31 (2)) behind the Fissure that was under my hand, then O2238's next (A4 CLAMP), and the nine others behind those.
+
+
 ## MARKS 194: THE TICKS OF A SHOCKWAVE RING, WAY A, BUILT ON A WORD OF MY OWN (`ticks`) AND NOT WIRED: THE OGRE'S QUAKE STOMP, THE ONE DANGER MARK OF THE LOOK SAMPLE'S LEVEL WHOSE TELL IS NOT PAINTED IN THE PLAN'S FORM. A FAILING TEST FIRST. ONE SHA OVER THE TAKEN 1236f5a5
 
 Written 2:41 PM MT, Dec 9, 2026 (clock read; 9,191 working minutes). Over 1236f5a5eb551bf4750d7b75e19c66c9302408a8 (MARKS 193; TAKEN, thing 432, by the lead's mp30), which stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (fetched 2:31 PM MT and again at 2:41 PM before the push: unmoved both times, so there is nothing to merge).
