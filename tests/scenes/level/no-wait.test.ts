@@ -325,3 +325,98 @@ describe('no wait inside a ride: the program of a shape in one colour, and the g
     expect(filtered(scene.root).map((n) => n.label)).toContain(viewModule.WARM_CAP);
   }, RIDE_MS);
 });
+
+// AFTER A LOST DRAWING CONTEXT (row O1452, the second of its three: "after a lost context inside a ride the cap's
+// program is made again at the next ground look"; view.ts said it of itself, NOT CURED). The card forgets every
+// program with its context. The batch's and the word's are made again by the first picture drawn, for they
+// stand in every picture; the cap's stood before a ride's first step alone, so it was made again inside the
+// ride, at the next picture before a cut that held a ground look. HELD HERE, with no card: the engine tells
+// its systems of a context made or made again by its own runner (`contextChange`); from that telling the
+// cap's one pixel stands in every picture until the next step, as before a ride's first step. The game holds
+// its steps after a lost context until a press (src/app/game.ts, loop), so those pictures lie before the ride
+// goes on. No number of the game is typed: the ride and the window are the stored ride's.
+describe('no wait inside a ride: the ground cap\'s program after a lost drawing context (row O1452)', () => {
+  /** The steps ridden before the context is lost, and after it comes back: the test's own, any number over one. No number of the game. */
+  const STEPS = 3;
+  /** Every box of a tree that is shown under a filter, in the order drawn. */
+  const underFilter = (box: Container, into: Container[] = []): Container[] => {
+    if (!box.visible) return into;
+    if (((box.filters as unknown as unknown[] | null) ?? []).length > 0) into.push(box);
+    for (const child of box.children as Container[]) underFilter(child, into);
+    return into;
+  };
+  /** A card with the engine's own runner of a context made or made again, and the scene's pipe made on it as the engine makes it. */
+  const cardWithRunner = (): { back: () => void } => {
+    const runner = new pixi.SystemRunner('contextChange');
+    const renderer = { uid: 1, limits: { maxBatchableTextures: MAX_TEXTURES }, renderPipes: {} as Record<string, unknown>, runners: { contextChange: runner }, _roundPixels: 0 };
+    renderer.renderPipes.batch = new pixi.BatcherPipe(renderer as never, {} as never);
+    renderer.renderPipes[flat.FLAT_PIPE] = new flat.FlatPicturePipe(renderer as never);
+    return { back: () => { runner.emit(); } };
+  };
+
+  it('the context comes back inside a ride: the cap\'s one pixel stands again in every picture until the next step, and in none after it', () => {
+    const sim = createSim(file.start, file.seed, file.capRow, buildModules());
+    const px = windowOf(file.start.view);
+    const scene = new viewModule.LevelView();
+    scene.resize(px.width, px.height);
+    scene.reset();
+    const c = cardWithRunner();
+    // The engine tells of its first context as it starts: before the land's first picture.
+    c.back();
+    scene.draw(sim.state, 0);
+    expect(underFilter(scene.root).map((b) => b.label)).toEqual([viewModule.WARM_CAP]);
+    const still: InputBody[] = [];
+    const step = (): void => {
+      const report = sim.step(still);
+      scene.tick(sim.state, report.events);
+      scene.draw(sim.state, 1);
+    };
+    for (let i = 0; i < STEPS; i++) {
+      step();
+      expect(underFilter(scene.root).map((b) => b.label), `step ${i + 1}`).toEqual([]);
+    }
+    // CONTROL: a picture with no step before it and no context lost (a display faster than the step) holds none.
+    scene.draw(sim.state, 1);
+    expect(underFilter(scene.root).map((b) => b.label), 'a picture with no step, no context lost').toEqual([]);
+    // The context is lost and comes back. The game holds its steps: pictures are drawn, none stepped.
+    c.back();
+    for (let picture = 0; picture < STEPS; picture++) {
+      scene.draw(sim.state, 1);
+      const shown = underFilter(scene.root);
+      expect(shown.map((b) => b.label), `picture ${picture + 1} after the context came back`).toEqual([viewModule.WARM_CAP]);
+      // As before a ride's first step: it lays nothing, and it lies on the canvas, so the filter is run.
+      const cap = (shown[0]!.filters as unknown as InstanceType<Pixi['AlphaFilter']>[])[0]!;
+      expect(cap).toBeInstanceOf(pixi.AlphaFilter);
+      expect(cap.alpha).toBe(0);
+      const b = shown[0]!.getBounds();
+      expect(b.width > 0 && b.height > 0 && b.minX >= 0 && b.minY >= 0 && b.maxX <= px.width && b.maxY <= px.height).toBe(true);
+    }
+    // The ride goes on: from its next step no box stands under a filter.
+    for (let i = 0; i < STEPS; i++) {
+      step();
+      expect(underFilter(scene.root).map((b) => b.label), `step ${i + 1} after the context came back`).toEqual([]);
+    }
+  }, RIDE_MS);
+
+  it('a drive that steps on (the driven drive is not told of a lost context): the picture of the step after the context came back holds the pixel, the next none', () => {
+    const sim = createSim(file.start, file.seed, file.capRow, buildModules());
+    const px = windowOf(file.start.view);
+    const scene = new viewModule.LevelView();
+    scene.resize(px.width, px.height);
+    scene.reset();
+    const c = cardWithRunner();
+    c.back();
+    scene.draw(sim.state, 0);
+    const still: InputBody[] = [];
+    const step = (): string[] => {
+      const report = sim.step(still);
+      scene.tick(sim.state, report.events);
+      scene.draw(sim.state, 1);
+      return underFilter(scene.root).map((b) => b.label);
+    };
+    for (let i = 0; i < STEPS; i++) expect(step(), `step ${i + 1}`).toEqual([]);
+    c.back();
+    expect(step(), 'the step after the context came back').toEqual([viewModule.WARM_CAP]);
+    expect(step(), 'the step after that').toEqual([]);
+  }, RIDE_MS);
+});

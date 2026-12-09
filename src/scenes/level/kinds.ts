@@ -1,10 +1,11 @@
 // The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
-import { catalogue, dataTableIds, enemyCards, soundCues, fusions, hitFlashMostPerS as planHitFlashMostPerS, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
+import { catalogue, dataTableIds, enemyCards, soundCues, fusions, hitFlashMostPerS as planHitFlashMostPerS, levels, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
 import type { FlashingWord, SoundCueId } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES, stepSeconds, ticksOf } from '../../sim/contract/index';
 import { stepHz } from '../../sim/contract/ticks';
+import { eliteSlotBodies } from '../../sim/director/plan';
 import riderRig from '../../world/rider/rig.json';
 import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, NeutralMarkKind, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
@@ -671,26 +672,70 @@ export function bodyIds(): string[] {
 
 /**
  * The forms a body of the bestiary can be listed in, by the kind word of its row (the column "Kind and role",
- * game-plan/GAME-PLAN-catalogue.md l.218: the word before the colon).
+ * game-plan/GAME-PLAN-catalogue.md l.218: the word before the colon), before the two narrowings below.
  * PICK (GAME-PLAN-catalogue.md l.218; src/sim/contract/types.ts l.454, "a lord is form 'boss'"): the data has
- * no table of the forms a body can be listed in, so the kind word is read the widest way the rules allow: a
- * Regular as itself, as an elite, as a boss's helper, as an event's body and as a body another summoned
- * (`child`, CONTRACT 3, E2; game-plan/ENEMIES-rosters.md l.198); a Named elite and a Giant each in the one
- * form of that name; a Boss and a Lord as the boss and as its part that is a target (`part`, CONTRACT 3, B15:
- * "drawn by its `body`"; src/sim/boss/role.ts, addPart: a part carries its boss's id). Too wide keeps a
- * stand-in on the list a little longer; too narrow would take one off that can still show. To undo: the
- * rows below, or a table of the data in their place.
- * HELD FROM THE OTHER SIDE (the manager's BUILD-33, point 3): tests/scenes/level/forms-held.test.ts plays the
- * stored rides and a ride of each land headless and turns red on a pair of body and form the rules put on
- * the field that these rows lack.
+ * no table of the forms a body can be listed in, so the kind word is read as the makers of the rules write
+ * it: a Regular as itself, as an elite, as a boss's helper and as an event's body; a Named elite and a Giant
+ * each in the one form of that name; a Boss and a Lord as the boss and as its part that is a target (`part`,
+ * CONTRACT 3, B15: "drawn by its `body`"; src/sim/boss/role.ts, addPart: a part carries its boss's id).
+ * To undo: the rows below, or a table of the data in their place.
+ *
+ * NARROWED TO WHAT THE DATA AND THE MAKERS SAY (the lead's ruling of Dec 9, 2026, 3:57 AM MT, (2): "until the
+ * data holds such a table, the forms are read from the rosters and the makers, held by a test"; the trace is
+ * in work/reports/scene_builder.md):
+ *  - NO `child`. No line of src/sim writes that form: a body another summoned is born by the enemies'
+ *    spawnChild (src/sim/enemies/index.ts, childForm) as a `helper` where its parent is one and as a
+ *    `regular` else: a Summoner's raise, a Splitter's children, a named elite's summon. A body sent in the
+ *    form all the same is drawn as before (PLAIN_FORMS, below); it is only not asked of a painter.
+ *    PICK. To undo: the word back on the Regular's row.
+ *  - AN ELITE WHERE A SLOT NAMES IT (landBodies, slottedOf): the elite slots of a land name four of its
+ *    Regulars and no other (game-plan/ENEMIES-behaviours.md, "Body per clock slot": the letters A to D).
+ *  - A PART WHERE A MAKER BEARS ONE (landBodies, PART_BEARERS).
+ * HELD FROM BOTH SIDES: tests/scenes/level/forms-held.test.ts plays the stored rides and a ride of each land
+ * headless and turns red on a pair of body and form the rules put on the field that these rows lack (the
+ * manager's BUILD-33, point 3); tests/scenes/level/forms-narrow.test.ts reads the director's slots and the
+ * makers' files and turns red on a pair these rows hold that no rule can put there.
  */
 const FORMS_OF_KIND: Readonly<Record<string, readonly EnemyForm[]>> = {
-  'Regular': ['regular', 'elite', 'helper', 'event', 'child'],
+  'Regular': ['regular', 'elite', 'helper', 'event'],
   'Named elite': ['namedElite'],
   'Giant': ['giant'],
   'Boss': ['boss', 'part'],
   'Lord': ['boss', 'part'],
 };
+
+/** The form of a Regular in an elite slot, and the form of a boss's part. */
+const ELITE_FORM: EnemyForm = 'elite';
+const PART_FORM: EnemyForm = 'part';
+
+/**
+ * THE ROLES WHOSE BOSS BEARS A PART, by the land's code, for the lands whose makers are traced (the lead's
+ * ruling of Dec 9, 2026, 3:57 AM MT, (2): "the makers of parts for the six bosses (src/sim), each named by
+ * file and line, read and not guessed"). A boss's part is made by addPart alone (src/sim/boss/role.ts). In
+ * the first land one maker reaches it: the Warlord's standard (src/sim/boss/warlord.ts, tend, on the seam
+ * `standard` that src/sim/boss/warlord-la1.ts gives). The Bombardier's and the Skylord's calls stand behind
+ * seams other lands give (`twin`, `landed`), the Warlord's second behind `clapper`; the Breaker, the Marksman,
+ * the Runner and the lords call it nowhere. So the Lord of the first land, who has no role, bears none.
+ * PICK (the ruling names land 1): a land this table does not name keeps the wide reading, every boss and
+ * lord with a part, until its makers are traced. To undo: the land's row off the table.
+ */
+const PART_BEARERS: Readonly<Record<string, readonly string[]>> = {
+  'LA1': ['Warlord'],
+};
+
+/**
+ * The shown names of the Regulars an elite slot of the land names, over every level of it (the director's
+ * own reading of the plan's two tables, src/sim/director/plan.ts, eliteSlotBodies; the named elites are
+ * left out: their kind has its own row).
+ */
+function slottedOf(code: string): ReadonlySet<string> {
+  const out = new Set<string>();
+  for (const land of levels) {
+    if (land.code !== code) continue;
+    for (const row of land.levels) for (const slot of eliteSlotBodies(code, row.level)) if (!slot.named) out.add(slot.name);
+  }
+  return out;
+}
 
 export interface LandBody {
   /** The body's id of the data. */
@@ -710,11 +755,20 @@ export function landBodies(land?: string): readonly LandBody[] {
     for (const [groupName, group] of Object.entries(catalogue)) {
       if (!groupName.startsWith(BESTIARY_OF_A_LAND)) continue;
       const code = groupName.slice(BESTIARY.length).split(':')[0]!.trim();
+      let slotted: ReadonlySet<string> | null = null;
       for (const id of group.order) {
         const kindAndRole = group.items[id]!['Kind and role']?.raw ?? '';
         const word = kindAndRole.split(':')[0]!.trim();
-        const forms = FORMS_OF_KIND[word];
-        if (!forms) throw new Error(`The scene has no forms for the kind "${word}" of the body ${id} (${groupName}): its rows are ${Object.keys(FORMS_OF_KIND).join(', ')}`);
+        const wide = FORMS_OF_KIND[word];
+        if (!wide) throw new Error(`The scene has no forms for the kind "${word}" of the body ${id} (${groupName}): its rows are ${Object.keys(FORMS_OF_KIND).join(', ')}`);
+        const role = kindAndRole.split(':')[1]?.trim() ?? '';
+        const shown = group.items[id]!['Shown name']?.raw ?? '';
+        const bearers = PART_BEARERS[code];
+        const forms = wide.filter((form) => {
+          if (form === ELITE_FORM) return (slotted ??= slottedOf(code)).has(shown);
+          if (form === PART_FORM) return bearers === undefined || bearers.includes(role);
+          return true;
+        });
         rows.push({ id, land: code, forms });
       }
     }
@@ -1671,6 +1725,22 @@ export function eliteComingS(): number {
  */
 export function eliteComingFromL(): number {
   return settingNumber('spawn_ring_margin_L');
+}
+
+/**
+ * The plan's border for a marker on the edge of the view, as its two insets in L of the ground
+ * (game-plan/BALANCE-feel.md l.405, the HUD-safe edge-marker boundary: "an inner rectangle inset 0.50 L
+ * from left, right, and bottom edges and 0.30 L below the bottom of the top HUD strip"): `sides`, inside the
+ * left, the right and the foot edge; `underStrip`, under the foot of the top strip.
+ * Read where the other markers read them (src/ui/edge-marker.ts, hudSafe: the data's two names), so that the
+ * chest's marker and the gold cue of an elite coming on stand on one border (the lead's ruling of Dec 9,
+ * 2026, 4:55 AM MT: "Whether you call it or read the two numbers where it reads them is yours; copy no
+ * figure"). PICK: the two numbers read here and not hudSafe called, since no file of the scene reads the
+ * HUD's (src/ui/ reads the scene's); tests/scenes/level/coming-border.test.ts holds the cue's place to
+ * hudSafe's own rectangle in the four windows. To undo: hudSafe called in model.ts.
+ */
+export function edgeMarkerInsetsL(): { sides: number; underStrip: number } {
+  return { sides: proseNumber('edge_marker_inset_sides_bottom_L'), underStrip: proseNumber('edge_marker_inset_below_top_hud_L') };
 }
 
 /**

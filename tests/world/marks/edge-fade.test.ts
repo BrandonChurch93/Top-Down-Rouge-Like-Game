@@ -971,9 +971,11 @@ describe('the whole stretches beside a fade: one across a ring\'s seam, laid ove
     for (const colour of [N.edge, N.palette.bright]) expect(cut.filter((p) => p.shape === 'sector' && p.colour === colour).length).toBe(1);
   });
 
-  it('a lane, the sink saying a device pixel\'s length: each whole stretch reaches under the fade beside it by the lap, stretch and fade lie inside the line by the lap on either side, and nothing else moves', () => {
+  it('a lane, the sink saying a device pixel\'s length: each whole stretch reaches under the fade beside it by the lap and is as broad as its piece, a fade lies inside the line by the lap on either side, and nothing else moves', () => {
     // The lines are as broad with the pixel said as without: the two listings differ by the lap alone
-    // (along: out under the fade; across: inside the line as it came, edge-fade-pixels.test.ts, law 1).
+    // (along: a whole stretch out under the fade; across: a FADE inside the line as it came,
+    // edge-fade-pixels.test.ts, law 2; a WHOLE STRETCH as broad as its piece, law 1 as it stands since the
+    // lead's ruling of Dec 9, 2026, 12:32 AM MT: until then it lay inside the line by the lap as a fade does).
     expect(widths(N, POINT_L, true, POINT_L)).toEqual(W);
     const mark = SHAPES['a lane with square ends']!;
     const card = cardOf(mark);
@@ -1003,16 +1005,15 @@ describe('the whole stretches beside a fade: one across a ring\'s seam, laid ove
       expect(wholeBox(p)).toBe(true);
       butPlace({ ...p, sy: 0 }, { ...b, sy: 0 });
       expect(p.sx - b.sx).toBeCloseTo(LAP, 9);
-      // Across: each side of the stretch is drawn in by the lap, or by what a later line covers of it and
-      // the lap (the dark line's side under the pale one): the pale stretch by the lap on either side.
+      // Across: the stretch is as broad as its piece, on either side (the dark one under the pale one as
+      // the whole lines lie): nothing is drawn in.
       const ux = Math.cos(b.rot);
       const uy = Math.sin(b.rot);
       const along = (p.x - b.x) * ux + (p.y - b.y) * uy;
       const across = -(p.x - b.x) * uy + (p.y - b.y) * ux;
       const less = (Math.abs(b.sy) - Math.abs(p.sy)) / 2;
-      expect(Math.min(less + across, less - across)).toBeCloseTo(LAP, 9);
-      if (p.colour === N.palette.bright) expect(Math.max(less + across, less - across)).toBeCloseTo(LAP, 9);
-      else expect(Math.max(less + across, less - across)).toBeGreaterThan(LAP);
+      expect(less + across).toBeCloseTo(0, 9);
+      expect(less - across).toBeCloseTo(0, 9);
       // The end that moved: the place half the lap beyond the stretch's end lies in a fading box of its colour.
       expect(Math.abs(along)).toBeCloseTo(LAP / 2, 9);
       const far = Math.sign(along) * (b.sx / 2 + LAP / 2);
@@ -1308,4 +1309,169 @@ describe('a body that walks onto a line and off it: the line comes back as evenl
     expect(Math.max(...pass.single)).toBeLessThanOrEqual(STEP / LENGTH + FIT);
     expect(pass.lapped / pass.asked, 'the share of the steps in a sliver').toBeLessThan(SLIVERS);
   });
+});
+
+// A MARK AIMED STRAIGHT UP (row O2140 of work/OWED.md, the scene builder's UNKNOWN of his row O1693: "UNKNOWN
+// whether a painter that reads `edges` cuts his box right for a danger mark aimed straight up (a sector's dir
+// of -PI/2)"; the scene lists a sector's `dir` as the item's `angle`: src/scenes/level/model.ts). Up the
+// picture is the way a body is painted from its feet: a mark laid from its maker's feet and aimed up runs
+// through his own painted box, its middle line up the box, and a lane aimed up has its two sides as the
+// box has its own. No mark of this folder's tests was aimed so before this row (the ways 0.3, 0.4, 0.5 and
+// 2.2, and lanes askew). ASKED of five marks aimed up, each with a maker's box painted up from the mark's
+// place and with the knight's box on its sides, on its far end and low beside its place:
+//   (a) the law of this file's head, place by place (held): nothing in a box, the whole lines beyond the
+//       fade's length, the strength by the way between;
+//   (b) THE QUARTER TURN: the same mark aimed along the picture (the way 0), with the same box turned a
+//       quarter about the mark's place, is laid the same, each place turned with it: the cut knows no way
+//       of the picture. Held to a millionth of a strength;
+//   (c) THE MIRROR: with a box whose middle stands on the mark's middle line, the one half of the picture
+//       is the other, turned over that line. NOT TO A MILLIONTH, AND SAID: a fade that lies on a round (a
+//       ring's inner rim beside the maker's box, a lane's round end and a square lane's round corners under
+//       the knight's) is laid in the steps of the round's own corners (law 6), and where a step is parted
+//       the two halves are parted at other places, so a place of the one half and its fellow in the other
+//       wear strengths apart by a little. COUNTED on Dec 9, 2026 by a scratch line of this test (the worst
+//       place of each of the ten lays, to a millionth): a ring with its gap and the maker's box 0.0254, a
+//       lane with square ends and the knight on its far end 0.0274, a lane with round ends and the same
+//       0.0095; the other seven 0 (of them three fade nothing: the maker's box on a fan broader than half a
+//       turn and on the two lanes stands farther from every line than the fade's length). Both halves
+//       stand within the law (a) of the oracle. The ceiling MIRROR_NEAR is this test's own, set over that
+//       count: a difference that grows past it is a red to look at, not a law of the game.
+// The sizes and the places are the test's own and reach no picture of the game.
+describe('a mark aimed straight up the picture is cut at a box as on every other way (row O2140)', () => {
+  // The test's own: the two ways, each with its unit step; a lane's length; a body painted up from its feet
+  // (how far its box stands over them, how high and half how broad it is, and how far aside of the mark's
+  // middle line the one stands); where the knight stands on a side (aside of the middle line and up it) and
+  // low beside the mark's place (a share of the mark's reach out, and under the place); how near two
+  // strengths of one place are one under the quarter turn, and under the mirror (the head, (c)).
+  const UP = { angle: -Math.PI / 2, ux: 0, uy: -1 } as const;
+  const ALONG = { angle: 0, ux: 1, uy: 0 } as const;
+  type Way = typeof UP | typeof ALONG;
+  const LANE_LONG = 1.7;
+  const MAKER_BODY = { over: 0.1, high: 1.1, half: 0.39, aside: 0.07 } as const;
+  const KNIGHT = { aside: 0.45, up: 0.8, half: 0.39, high: 0.26, low: { out: 0.6, under: 0.15 } } as const;
+  const ONE_STRENGTH = 1e-6;
+  const MIRROR_NEAR = 0.05;
+  const AIMED: Record<string, (way: Way) => WorldItem> = {
+    'a cone': (way) => item('hazard', { look: 'sector.Hit', ...AT, size: 1.5, angle: way.angle, arc: 0.6, ...LIVE }),
+    'a fan broader than half a turn': (way) => item('hazard', { look: 'sector.Heavy', ...AT, size: 1.5, angle: way.angle, arc: 1.9, ...LIVE }),
+    'a ring with its gap': (way) => item('hazard', { look: 'sector.Heavy', ...AT, size: 2.4, size2: 1.3, angle: way.angle, arc: 2.75, ...LIVE }),
+    'a lane with square ends': (way) => item('hazard', { look: 'capsule.Heavy', ...AT, x2: AT.x + way.ux * LANE_LONG, y2: AT.y + way.uy * LANE_LONG, size: 0.3, ...LIVE }),
+    'a lane with round ends': (way) => ({ ...item('hazard', { look: 'capsule.Hit', ...AT, x2: AT.x + way.ux * LANE_LONG, y2: AT.y + way.uy * LANE_LONG, size: 0.3, ...LIVE }), mark: 'boltLine' }) as WorldItem,
+  };
+  /** How far up its middle line a mark aimed up reaches from its place. */
+  const reachOf = (mark: WorldItem): number => (cardOf(mark).kind === 'lane' ? LANE_LONG : cardOf(mark).r);
+  /**
+   * The boxes about a mark aimed up: its maker's, painted up from the mark's place, aside of the middle line
+   * and on it; the knight's on either side, on the far end (on the grown rim there) and low beside the
+   * mark's place (where the side of a fan broader than half a turn runs).
+   */
+  const boxesUp = (mark: WorldItem): Record<'maker' | 'makerMid' | 'left' | 'right' | 'end' | 'low', LaidBox> => {
+    const body = (aside: number): LaidBox => ({ x0: AT.x + aside - MAKER_BODY.half, y0: AT.y - MAKER_BODY.over - MAKER_BODY.high, x1: AT.x + aside + MAKER_BODY.half, y1: AT.y - MAKER_BODY.over });
+    return {
+      maker: body(MAKER_BODY.aside),
+      makerMid: body(0),
+      left: boxAbout(AT.x - KNIGHT.aside, AT.y - KNIGHT.up, KNIGHT.half, KNIGHT.high),
+      right: boxAbout(AT.x + KNIGHT.aside, AT.y - KNIGHT.up, KNIGHT.half, KNIGHT.high),
+      end: boxAbout(AT.x, AT.y - reachOf(mark) - N.outsetL, KNIGHT.half, KNIGHT.high),
+      low: boxAbout(AT.x + reachOf(mark) * KNIGHT.low.out, AT.y + KNIGHT.low.under, KNIGHT.half, KNIGHT.high),
+    };
+  };
+  /** A place turned a quarter about the mark's place, up onto along; and a box so turned. */
+  const turned = (x: number, y: number): [number, number] => [AT.x - (y - AT.y), AT.y + (x - AT.x)];
+  const turnedBox = (b: LaidBox): LaidBox => {
+    const [xa, ya] = turned(b.x0, b.y0);
+    const [xb, yb] = turned(b.x1, b.y1);
+    return { x0: Math.min(xa, xb), y0: Math.min(ya, yb), x1: Math.max(xa, xb), y1: Math.max(ya, yb) };
+  };
+  /** The strength of a colour on a place: its parts laid over one another. */
+  const strongAt = (on: readonly Part[], colour: number, x: number, y: number): number => {
+    let bare = 1;
+    for (const p of on) if (p.colour === colour) bare *= 1 - strengthAt(p, x, y);
+    return 1 - bare;
+  };
+  /**
+   * Two lays held place for place, the second read where `to` sends a place of the first: how many places
+   * wear a line in either, the places where a colour's strength differs by more than `near` (asked again a
+   * hair to either side: on the very side of a part a place holds it or not), and the greatest such
+   * difference.
+   */
+  const alike = (mark: WorldItem, one: readonly Part[], other: readonly Part[], to: (x: number, y: number) => [number, number], near: number): { lined: number; differ: string[]; worst: number } => {
+    const a = lister(one);
+    const b = lister(other);
+    const off = (x: number, y: number): number => {
+      const [u, v] = to(x, y);
+      const pa = a(x, y);
+      const pb = b(u, v);
+      let most = 0;
+      for (const colour of [N.edge, N.palette.bright, IVORY]) most = Math.max(most, Math.abs(strongAt(pa, colour, x, y) - strongAt(pb, colour, u, v)));
+      return most;
+    };
+    let lined = 0;
+    let worst = 0;
+    const differ: string[] = [];
+    for (const [x, y] of grid(cardOf(mark), REACH, W.pale * STEP_SHARE)) {
+      const [u, v] = to(x, y);
+      if (a(x, y).length > 0 || b(u, v).length > 0) lined++;
+      const by = off(x, y);
+      if (by <= near) continue;
+      const beside = Math.min(by, off(x + SIDE, y + SIDE * SKEW), off(x - SIDE, y - SIDE * SKEW));
+      if (beside <= near) continue;
+      worst = Math.max(worst, beside);
+      if (differ.length < 8) differ.push(`(${x.toFixed(4)}, ${y.toFixed(4)}) by ${by.toFixed(4)}`);
+    }
+    return { lined, differ, worst };
+  };
+
+  for (const [shape, make] of Object.entries(AIMED)) {
+    const mark = make(UP);
+    it(`${shape}: with its maker's box up from its place and the knight's on its sides, its far end and low beside it, nothing in a box, the whole lines beyond the fade's length, the strength by the way between (a)`, () => {
+      const whole = edges(mark, LATER, NO_RIDER);
+      expect(whole.length).toBeGreaterThan(0);
+      const boxes = boxesUp(mark);
+      let inside = 0;
+      let wholeSeen = 0;
+      let faded = 0;
+      let covered = 0;
+      for (const box of Object.values(boxes)) {
+        const seen = held(mark, whole, edges(mark, LATER, rider(box)), [box]);
+        inside += seen.inside;
+        wholeSeen += seen.whole;
+        faded += fadedIn(seen);
+        if (seen.covered) covered++;
+      }
+      expect(inside, 'places inside a box were asked').toBeGreaterThan(0);
+      expect(wholeSeen, 'places of the whole lines were asked').toBeGreaterThan(0);
+      expect(faded, 'places of a fade were asked').toBeGreaterThan(0);
+      expect(covered, 'boxes that cover a place of a line').toBeGreaterThan(0);
+      // The maker's box said by the maker's word, the knight on the far end: the law of both.
+      const two = [boxes.end, boxes.maker];
+      const seen = held(mark, whole, edges(mark, LATER, both(two[0]!, two[1]!), { maker: MAKER }), two);
+      expect(seen.inside).toBeGreaterThan(0);
+      expect(seen.whole).toBeGreaterThan(0);
+      expect(fadedIn(seen)).toBeGreaterThan(0);
+    });
+
+    it(`${shape}: aimed along the picture with the same boxes turned a quarter, it is laid the same, each place turned with it (b)`, () => {
+      const along = make(ALONG);
+      let cuts = 0;
+      for (const [name, box] of Object.entries(boxesUp(mark))) {
+        const cut = edges(mark, LATER, rider(box));
+        if (cut.some((p) => fadedPart(p))) cuts++;
+        const got = alike(mark, cut, edges(along, LATER, rider(turnedBox(box))), turned, ONE_STRENGTH);
+        expect(got.lined, `${name}: places of a line were asked`).toBeGreaterThan(0);
+        expect(got.differ, `${name}: places where the two lays differ`).toEqual([]);
+      }
+      expect(cuts, 'boxes that fade a line of the mark').toBeGreaterThan(0);
+    });
+
+    it(`${shape}: with a box whose middle stands on its middle line, the one half of the picture is the other turned over, to the test's own nearness on a round (c)`, () => {
+      const boxes = boxesUp(mark);
+      for (const [name, box] of [['the maker', boxes.makerMid], ['the knight on the far end', boxes.end]] as const) {
+        const cut = edges(mark, LATER, rider(box));
+        const got = alike(mark, cut, cut, (x, y) => [AT.x - (x - AT.x), y], MIRROR_NEAR);
+        expect(got.lined, `${name}: places of a line were asked`).toBeGreaterThan(0);
+        expect(got.differ, `${name}: places where the two halves differ by more than the test's nearness`).toEqual([]);
+      }
+    });
+  }
 });
