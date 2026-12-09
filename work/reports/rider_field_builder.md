@@ -1,3 +1,174 @@
+## Dec 9, 2026, 2:06 AM MT: THE FIRST TEN MINUTES, THE SWEEP OF MY OWN FILES (the lead's order of 12:32 AM; OWED O2193), TESTS ALONE, over main 988badfc
+
+Branch `agent/rider-field-first-ten-sweep`, made from my taken hand-in d0f8cc196f770e26a16cb6782a9d7f75f3eba5a8
+with main 988badfcc1f3260a6bc346f61221a67cef699955 (T61) merged under it (the merge 1a8a04e5, the trailer on
+it; never rebased, never forced). The paths of mine that move: tests/sim/field/first-ten.test.ts (new) and
+this report. NO FILE UNDER src MOVED, no MANIFEST, no stored ride, no PICK new. Free disk 2898 MB
+(MEASURED `df -m`, 2:06 AM).
+
+THE METHOD (the weapons builder's, his report on 77f365dd, top entry): one exact change at a time laid over
+the file, my folder's fast tests run against it, the file put back and compared equal ("src clean: true" at
+each batch's end, MEASURED), each change that left the tests green read beside the plan's line, then one test
+for each clause of the plan that no test held, each seen red on its throwaway change. The tool and the lists
+are probes of mine outside the repo (/tmp/o-box/sw: mut.mjs, a.mjs, h.mjs, v.mjs, n.mjs and their logs); a
+figure below is MEASURED where the log holds it.
+
+THE BATCHES (MEASURED, each alone, niced, one at a time; two batches never ran at once)
+- A, 12:36 to 1:21 AM: 95 changes over src/sim/field/index.ts (the pull and the take, P01 to P42; the three
+  tactical items, U01 to U10; the laying of gems, coins and pickups and the merge, G, C, K; the gold's
+  credit, R; a body's drop and a prop's, D; the band of a locked ring, B01 to B18) against 28 files of
+  tests/sim/field (all but lands-ride and court-ride; 389 tests): 71 red, 24 green.
+  Of the 71 red, two are not fair reds and are said so: P11 named a setting that is not there (it throws;
+  149 red say nothing of the clause), and G02 (the merge one gem late) made cleanUp turn without end: I
+  killed that run at 1:09 AM after 17 minutes; the tool has had a limit of 150 s a change since. Run again
+  at 1:43 AM against the new file alone it is red on test (11) with no hang (the count stays at the cap).
+  UNKNOWN which of the 28 files it hung in.
+- H, 1:21 to 1:22 AM: 12 changes over src/sim/rider/index.ts, the ring's wall alone (holdInRing, the bump's
+  telling, freeAt's ring line), against ring, contract3, inside and motion (86 tests): 8 red, 4 green
+  (H04, H06, H11, H12). The four again against carry, corner, solids, walls, map-walls and holed (102
+  tests), 1:26 AM: H11 and H12 red (carry.test.ts, "is false where the place lies outside a locked ring,
+  and true in it"); H04 and H06 green.
+- V, 1:28 to 1:30 AM: 5 changes over the field's inView (the rectangle shown: twice as wide, twice as high,
+  by x alone, by y alone, about the knight and not the view) against the 28 files and the new one (408
+  tests): 5 red.
+- N, 1:24 to 1:26 AM: 26 throwaway changes against tests/sim/field/first-ten.test.ts alone (19 tests), to see
+  each new test red: 25 red, 1 green (N10, the bound itself, below). Every one of the 19 tests was red on
+  at least one change.
+- The 24 survivors of A again, against the new file alone, 1:27 to 1:28 AM: 9 red now (P09, P40, U03, U06,
+  U09, G05, D01, D03, B03), 15 green still, each read below.
+- E, 1:43 to 1:51 AM, after the first gate: 26 changes over where the pickups come from (the tactical
+  reservation and its limit, who may carry, the marks, the schedule of breakables and food, the food count,
+  a carrier's drop) against the 28 files and the new one (408 tests): 20 red, 6 green (E10, E13, E17, E21,
+  E22, E23). Four tests more were written for them; then, 1:53 AM, the six and two changes more (N27, N28)
+  against the new file alone (23 tests): 6 red, 2 green (E10, E23, read below).
+In all 166 changes: 95 + 12 + 5 + 26 over src, 26 + 2 to see the new tests red.
+
+NO CLAUSE WAS RED BY ITSELF: every new test is green on the code as it stands. No finding of a fault, so no
+mail before a cure and no cure.
+
+THE NEW TESTS, tests/sim/field/first-ten.test.ts (23 tests, 17 clauses; every expected number read from the
+data: settings, the level's length, proseNumber, sums of them; none typed)
+ (1) what lies on the ground stays: a gem, a coin and a pickup of every kind he does not come to lie where
+     they fell for the whole length of level 1, each the same thing, and are his when he comes
+     (BALANCE-build.md l.118; ENEMIES-bosses.md l.70). No test rode a thing on the ground past a few ticks
+     before: a timeout of gems, coins, pickups or of the Keg alone, and a gem that drifts, were all green
+     in my folder's tests by the code's own lack of any such line; they are red on this test now (N01, N02,
+     N03, N05, N06).
+ (2) the chest waits: the level's whole length with the knight far off, it lies where it fell, not noted
+     and not opened (GAME-PLAN-systems.md l.281). Red on N04 (the chests time out), N07 (it opens alone).
+ (3) the chest is his by touch and not by reach: he rides round it inside his pickup reach and a hair past
+     his touch, as long as the pull's ramp and a round more, not noted, not moved, not opened; the tick his
+     touch reaches it, noted once (BALANCE-feel.md l.193; systems l.281). Red on N08, N09.
+ (4) the Horn starts no flight anew for a gem already flying to him (BALANCE-feel.md l.194, the ramp is of
+     the gem's own flight; BALANCE-build.md l.123). Survivor U03; red on N11.
+ (5) after the clear step 9 takes nothing: a gem and a coin in his touch, food at his feet and a chest in
+     his touch are left to the settling on every tick of the fly-in (exact-rules F4 l.85, F5 l.87).
+     Survivor P09; red on N12, N13.
+ (6) three tests, by endRun, by restart, by leave: after a non-victory end nothing is pulled, paid, eaten
+     or noted (exact-rules G3 l.97). Survivor P09; red on N12, N14.
+ (7) a prop breaks by his body's circle, not by his middle: one his body reaches breaks though his middle
+     is clear of it, one a hair past his body stands (BALANCE-feel.md l.191). Survivor P40; red on N15, N16.
+ (8) the Keg kills a body whose circle reaches the screen though its middle is off it, and not one whole
+     off it (BALANCE-build.md l.118, l.124). Survivor U06; red on N17, N18.
+ (9) the Phial asks the Freeze of the same body and not of the one whole off it (l.118, l.125). Survivor
+     U09; red on N19, N20.
+(10) at a warning's clearing a body whose circle reaches the screen leaves its gem and its carried coin
+     where it stood; one whole off it leaves nothing (exact-rules F2 l.81). Survivor D03; red on N21, N22.
+(11) two tests, the older on his right and on his left: at the cap, of two large gems as far from the
+     source one as the other, the new experience joins the older (BALANCE-build.md l.134, "tie: older, then
+     ID"). Survivor G05; red on N23, both.
+(12) a named elite leaves what an elite leaves: one gem of xp_elite and one pouch on the pouch's line,
+     where it fell (BALANCE-build.md l.126, l.127). Survivor D01; red on N24.
+(13) four tests, one a way: the band of a locked ring is as wide as the plan says and no wider: a pickup
+     and a chest a hair inside its outer reach are moved inside the wall, a hair past it they lie where
+     they fell (BALANCE-feel.md l.132; the lead's ruling of Dec 6, 12:49 AM). Survivor B03; red on N25
+     (twice as wide) and N26 (half).
+
+(14) food due while the limit is full of loose food skips that opportunity: no food prop then, and none of
+     it later when the food is gone, no mark either (BALANCE-build.md l.132, "skips that scheduled
+     opportunity"; l.122). Survivor E13: no fast test held the food limit at the schedule at all (the test
+     of ground.test.ts l.372 holds the limit at a laying by hand). Red on E13 and on N28 (the opportunity
+     waits and is made up).
+(15) a food prop that stands is counted to the limit with the loose food ("reserved+loose", l.122): the
+     next opportunity, a mark, is skipped. Survivor E21; red on E13, E21.
+(16) a marked carrier is counted to the limit too: the next opportunity, a prop, is skipped; the bed is
+     shown to give a prop with one place free. Survivor E22; red on E21, E22.
+(17) a food carrier cleared by a warning leaves its gem and no food, and its reservation is lifted (l.132,
+     "only emits its F2 gem and carried coin"; exact-rules F2 l.81). Survivor E17; red on E17, N27.
+
+THE SURVIVORS THAT GET NO TEST, each read beside the plan (STATED: a reading, not a run)
+- The bound itself, where the plan gives a length and not which side the exact length falls: P07 (arrival
+  at exactly touch + step), P41 (a prop at exactly his body's reach), B07 (a thing exactly on the rim), B08
+  (exactly on the band's outer reach), N10 (a chest at exactly his touch), H04 (he stands exactly on the
+  wall). No number of a ride lands on one but by a bed built to; a test of one would hold my choice, not a
+  clause. MY PICK: none written.
+- Where an event says a thing happened, with no line of the plan for the place: P18 (the gem's event at the
+  knight), P21 (the coin's at the knight), P28 (the pickup's at the pickup), K06 (itemDropped where it came
+  to lie, not where it was asked), U10 (the Keg's hit says it came from the Keg). P20: the coin's event
+  says the gold as credited, not the raw coin; no plan line names the event's amount. These are the
+  contract's and the scene's to read (src/sim/contract/events.ts); UNKNOWN whether a test of the scene or
+  the sound holds any: not run.
+- The same in every state the game can reach, by reading: U04 (the Horn's list sorted: the gems are walked
+  in the list's order, which is the order of their ids); K02 (the `reserved` word: a reservation is taken
+  out of the count before its pickup is laid, and nothing but a reservation fills the cap, so the count is
+  under the cap there with or without the word); K03 (food counted as a tactical: no prop item and no
+  carrier is ever food, so the two counts are one).
+- E23 (a food mark that waits is not counted to the limit): a mark waits food_carrier_fallback_s at most
+  and the next opportunity is food_every_s later, the longer of the two by the settings; the wave clock
+  moves one tick a tick, so no opportunity is weighed while a mark waits. The same in every state the
+  game reaches while that order of the two settings stands; a test would need a jump of the clock that the
+  game never makes.
+- E10 (props and food fall due with the wave clock held; BALANCE-build.md l.132, "No tactical or food
+  source is created by time spent in a fight with the wave clock stopped"): the wave clock does not move
+  in a hold, so nothing new falls due; the one thing the line stops is a prop OWED from before (one that
+  found no legal place), laid in the hold. On the Open Field a prop is never owed (placeProp cannot fail
+  with no walls, by reading), and level 1 of land 1 is that by my reading. On a walled map the clause is
+  held by NO fast test: a row for later, not of the first ten minutes. MY PICK: said here, not written
+  tonight.
+- Guards against a thing no caller sends: G01 (a gem of no experience), C03 (a coin of no gold).
+- H06 (the wall takes the inward part of his speed too): only where he is past the wall and already riding
+  in, on the tick a ring locks or slides over him; ENEMIES-bosses.md l.84 says he is stopped against it
+  and slides along it, and gives no speed for that one tick. No clause; none written.
+
+MEASURED, the gate, twice, each niced and with no test, no build and no batch beside it on my machine (beside
+it: the writing of this entry's text and of probe lists, and readings of files by rg and sed):
+- the first, on 041be2e1fa7aa024ab0662c332b2d782c7886b68 (the 19 tests; tree
+  9448ce3e2069837a488cb495ef3433d2bb5bd685), 1:31:17 to 1:43:31 AM: `npx tsc --noEmit` exit 0; `npx vitest
+  run tests/sim/rider tests/sim/field`: 105 files passed, 0 failed; 2,124 tests = 2,123 passed, 1 expected
+  fail (STATED: the one of way-out-door.test.ts l.143, as in the measures before; this log does not name it); 711.25 s. Disk 2907 MB before, 2906 after.
+- the second, on 267f9236357cc1b57085b30388c7eb47db94b55f (the 23 tests; tree
+  2dd54850368e252c6655ca1c1b67f2ec2dd63ff7; the head differs from it by this report alone):
+  1:53:44 to 2:06:07 AM: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/rider tests/sim/field`: 105
+  files passed, 0 failed; 2,128 tests = 2,127 passed, 1 expected fail; 725.56 s. Disk 2898 MB before and
+  after.
+
+ALSO, AS THE LEAD ASKED AT 12:32 AM ("the counts go into your report with your next piece"): THE WHOLE
+MEASURE ON d0f8cc196f770e26a16cb6782a9d7f75f3eba5a8 (tree b4851f753b732cfebd7787a20e28b2965412707a), mailed
+12:23 AM and taken as stated. STATED here from that mail and my notes of the run, not run again:
+- run 1, the whole of vitest but players-ride, with the no-clock check, 10:47:20 PM Dec 8 to 12:03:35 AM
+  Dec 9, 4,571.65 s: 982 files = 977 passed, 0 failed, 5 skipped; 19,330 tests = 19,235 passed, 1 expected
+  fail, 79 skipped, 15 todo.
+- run 2, players-ride, to 12:22:04 AM, 1,106.19 s: 33 passed.
+- the 21 stored rides: none moved.
+
+NOT RUN
+- npm test whole, npm run build, the stored rides, the bots, the play proof: the order asks "your folder and
+  tsc green"; a test file alone moved.
+- No change was run against a ride file: lands-ride and court-ride of the field and the rider's ride tests
+  (the camera's, the loops) saw no change. A survivor above is a survivor of the fast files named.
+- src/sim/field/barriers.ts, maps.ts, solids.ts and the rest of src/sim/rider/index.ts were not swept: by my
+  reading no body of level 1 of land 1 raises a barrier (STATED), and the order names the pickups, the
+  chest and the ring. The chest's drop and its opening are the chests module's, not mine: my file holds its
+  wait and its noting by touch, and those were swept.
+- The six survivors of E were not run against the ride files either; the changes of E that were red were
+  red in ground, tactical, contract3 and ring-band.
+- The clear's own fly-in and payout (beginClear, settle) were not swept: they are the level's end, past the
+  first ten minutes.
+UNKNOWN
+- Which of the 28 fast files G02 hung in. Whether a walled map's owed prop is laid in a hold (E10). Whether any test outside my folders reads the events of P18,
+  P20, P21, P28, K06, U10.
+PICKS: 0 new.
+
 ## Dec 8, 2026, 10:33 PM MT: WHO LIES IN A BARRIER, ONE COPY OF THE SUM: THE FIELD READS THE CONTRACT'S liesInSolid (the lead's yes of 10:23 PM), ONE SHA OVER 19795882
 
 Branch `agent/rider-field-one-measure`, made from my hand-in 197958823034e60137bedce1122c187f5d324b28 (a chest
