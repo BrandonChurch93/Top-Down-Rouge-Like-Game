@@ -61,6 +61,7 @@ import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './ro
 import type { CutPiece } from './wall-clip';
 import { statusRowLook, statusRowStacks } from './status-row';
 import { lookFor } from '../../world/index';
+import { comingTopL } from '../../world/marks/paint';
 import { aimAt } from '../../world/rider/index';
 import { strideTicks } from '../../world/effects/hoof';
 import { MOUNT_BAR_ID, MOUNT_BAR_LOOK, mountBar, mountBarAtStart, mountBarWay } from './mount-bar';
@@ -313,11 +314,9 @@ const NO_BODIES: readonly number[] = Object.freeze([]);
 
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 const clamp01 = (t: number): number => (t < 0 ? 0 : t > 1 ? 1 : t);
-/** `v` held between `lo` and `hi`, each drawn in by `inset`; where they would cross, the middle of the two. */
-function heldBetween(v: number, lo: number, hi: number, inset: number): number {
-  const a = lo + inset;
-  const b = hi - inset;
-  return a > b ? (lo + hi) / 2 : v < a ? a : v > b ? b : v;
+/** `v` held between `lo` and `hi`; where the two cross, their middle. */
+function heldBetween(v: number, lo: number, hi: number): number {
+  return lo > hi ? (lo + hi) / 2 : v < lo ? lo : v > hi ? hi : v;
 }
 
 /** 1 for a mark that is laid under every other mark (the look `neutral`), 0 for the others. */
@@ -4593,15 +4592,22 @@ export class SceneModel {
       // PICK (the ruling names no length): his radius. It is more than the stand-in's point reaches to a
       // side (table.ts, goingCue: RATIO.leavingPoint of his radius) and more than the marks' painter's
       // heads do (numbers.ts, GOING: an arm of armR of his radius at armDeg, and half a line), both held
-      // by tests/scenes/level/coming-corner.test.ts. A view narrower than two of them: its middle.
+      // by tests/scenes/level/coming-corner.test.ts. A view narrower than its two holds: its middle.
       // To undo: `inset` 0.
+      // UNDER THE TOP, for one who comes through a side edge (the lead's ruling of Dec 9, 2026, 3:31 AM
+      // MT: "the whole cue stands under the strip's edge ... the place is held under the top by the whole
+      // of what the painter's cue reaches up from it (his lift and his heads' reach), not by his radius;
+      // at the foot his radius stands ... you take it from him ... and copy no figure of his"): the marks'
+      // painter's read (src/world/marks/paint.ts, comingTopL, of his radius and one point of the screen
+      // in L at this picture; the name agreed by mail, 3:31 to 3:35 AM MT), which holds on a level way,
+      // the only way it is asked for here. His radius at the least, so that the stand-in's point stands
+      // whole whatever his number is. To undo: `under` to `inset`.
       const inset = e.radius;
-      const level = c.dy !== 0;
-      const left = cam.x - halfW;
-      const right = cam.x + halfW;
-      const bottom = cam.y + halfH;
-      it.x2 = heldBetween(x, left, right, level ? inset : 0);
-      it.y2 = heldBetween(y, top, bottom, level ? 0 : inset);
+      // His way is upright (through the top or the bottom edge) or level (through a side edge).
+      const upright = c.dy !== 0;
+      const under = upright ? 0 : Math.max(inset, comingTopL(e.radius, this.pointLOf(cam)));
+      it.x2 = heldBetween(x, cam.x - halfW + (upright ? inset : 0), cam.x + halfW - (upright ? inset : 0));
+      it.y2 = heldBetween(y, top + under, cam.y + halfH - (upright ? 0 : inset));
       // How far over his place the top of his health mark is, in L, by the painters registered now (asked
       // by the marks' painter; the lead's yes of the same mail): a cue laid over him starts clear of it.
       // 0 on a form with no health mark.
