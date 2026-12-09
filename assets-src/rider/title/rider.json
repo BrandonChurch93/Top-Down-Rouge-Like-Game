@@ -1,0 +1,63 @@
+{
+  "what": "The Title's painted rider, a WORKING PICTURE, bound nowhere (kp1; work/OWED.md O1615). Made by assets-src/rider/title-rider.py; the kit's row and binds.json are the kit builder's.",
+  "file": "assets-src/rider/title/rider.png",
+  "size": [
+    1382,
+    1050
+  ],
+  "bleed": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 103
+  },
+  "inner": [
+    1382,
+    947
+  ],
+  "take": "assets-src/rider/original/t11_title.png",
+  "take_sha256": "ec2162b62a26f8ee2a5ef0573abb0a9af2f8362180a3b42819146f1375a89e06",
+  "model": "gpt-image-2.6-flare",
+  "read": {
+    "painting": "assets-src/ui-kit/title/art.title.wide.webp",
+    "painting_sha256": "1bb73cec749ddce3408d1182636fdedb2cf82aa1f017984debc052276629a450",
+    "layout": "src/ui/layouts/title/first_ride_computer.json",
+    "layer": "rider layer (knight; Greatsword rider owed)",
+    "box_px": [
+      908.0,
+      622.5
+    ],
+    "sun_px": [
+      1653.0,
+      286.0
+    ],
+    "sun_in_box": [
+      0.7874,
+      0.0562
+    ]
+  },
+  "picks": {
+    "ALPHA_FLOOR": 8,
+    "SHADE": [
+      0.74,
+      0.66,
+      0.86
+    ],
+    "SHADE_K": 0.85,
+    "SHADE_NEAR": 0.35,
+    "SHADE_REACH": 0.9,
+    "SATURATION": 0.9,
+    "RIM": [
+      1.0,
+      0.66,
+      0.3
+    ],
+    "RIM_K": 1.5,
+    "RIM_REACH": 12,
+    "RIM_SOFT": 0.8,
+    "BRIGHTEST": 0.998,
+    "FOOT": 22,
+    "LOWER": 30
+  },
+  "sha256": "49db9bc4b232eed643e19255c1351867c2edac54743d85d9ce551dc634f876a2"
+}
