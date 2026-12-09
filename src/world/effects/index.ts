@@ -43,11 +43,16 @@ import type { StrayFacts } from './strays';
 import type { KegFacts } from './kegs';
 import { shotPainter } from './shots';
 import { pyreRing } from './pyre';
-import { FALCON_PART_SETTING, stormFalcon } from './falcons';
+import { EAGLE_BOLT_SETTING, FALCON_PART_SETTING, stormFalcon } from './falcons';
 import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
 import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
 import { SHUFFLE_DUST_LOOK, shuffleDust } from './ogre';
+import { saintsRay } from './ray';
+import { CATHEDRAL, CATHEDRAL_AREA_CAP_SETTING, CATHEDRAL_MOST_SETTING, CATHEDRAL_PART_SETTING, CATHEDRAL_TICK_SETTING, cathedralSmoke, cathedralStar } from './cathedral';
+import { COMET_AREA_CAP_SETTING, COMET_BLAST_SETTING, COMET_PART_SETTING, cometFlail } from './comet';
+import { MIRE_AREA_CAP_SETTING, MIRE_PART_SETTING, MIRE_SPREAD_SETTING, plagueMire } from './mire';
+import { MAW_PART_SETTING, SNARE_PART_SETTING, ironSnare } from './snares';
 import { STONE_BOUNCE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from './stones';
 import { unbrokenWave } from './unbroken';
 import { lightLeft, shapeLines } from './weapons';
@@ -300,8 +305,47 @@ export function shapeFacts(): ShapeFacts {
  * looked; until then the game draws that look as it did before the painter was written.
  * AND THE STORM FALCONS, since Dec 9, 2026 (the lead, 3:57 AM MT, of the looks of the weapons that had no line:
  * "Each new look goes on the list of looks that wait on my look and rides in no round before it").
+ * AND THE SAINT'S RAY, by the same order, since the same day (ray.ts).
+ * AND THE IRON SNARES, by the same order, since the same day (snares.ts).
+ * AND THE PLAGUE MIRE, since the same day (mire.ts; the lead, 9:11 AM MT: "plague_mire goes on the list of looks
+ * that wait, so the game draws as today").
+ * AND THE COMET FLAIL, by the order of 3:57 AM, since the same day (comet.ts).
+ * AND THE CATHEDRAL OF DAWN, by the same order, since the same day (cathedral.ts).
+ * THE STORM FALCONS HAVE LEFT IT, base and evolved together (the lead's ruling of Dec 9, 2026, 9:05 AM MT, row
+ * O2275: "storm_falcons leaves the list base and evolved TOGETHER, in ONE sha of yours over the packers C, with
+ * the test that holds it, and never before the pictures of the evolved bird stand in the common pack"): over
+ * the packer's head 179327d9a7dac1ce9a6aa2e32ebc666600573517, whose common pack holds the Eagles' five frames
+ * (tests/world/effects/falcons.test.ts holds both). His word on the look is given on the sheet of that sha.
  */
-export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova', 'storm_falcons'];
+export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova', 'saints_ray', 'iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn'];
+/**
+ * The radius the Plague Mire's part is cut for, in L (assets-src/fx-mire/part.json, `size.setting` by
+ * `size.times`, written by its cut from the same three rows; held to this by tests/world/effects/mire.test.ts):
+ * the largest pool the rules can lay, the Fen's radius and its growth by the cap of Area.
+ */
+export function mirePartRadiusL(): number {
+  return (settingNumber(MIRE_PART_SETTING) + settingNumber(MIRE_SPREAD_SETTING)) * settingNumber(MIRE_AREA_CAP_SETTING);
+}
+/**
+ * The radius the Comet Flail's part is cut for, in L (assets-src/fx-comet/part.json, `size.setting` by
+ * `size.times`, written by its cut from the same two rows; held to this by tests/world/effects/comet.test.ts):
+ * the largest ball the rules can lay, the comet's radius by the cap of Area.
+ */
+export function cometPartRadiusL(): number {
+  return settingNumber(COMET_PART_SETTING) * settingNumber(COMET_AREA_CAP_SETTING);
+}
+/**
+ * The radius the Cathedral of Dawn's part is sized for, in L (assets-src/fx-cathedral/part.json, `size.setting` by
+ * `size.times`, written by its cut from the same two rows; held to this by tests/world/effects/cathedral.test.ts):
+ * the largest smoke the rules can lay, the smoke's radius by the cap of Area.
+ */
+export function cathedralPartRadiusL(): number {
+  return settingNumber(CATHEDRAL_PART_SETTING) * settingNumber(CATHEDRAL_AREA_CAP_SETTING);
+}
+/** The ticks of the rules in which the Cathedral's smoke turns once: so many of its own ticks of damage (cathedral.ts, CATHEDRAL.ticksATurn). */
+export function cathedralTurnTicks(): number {
+  return ticksOf(settingNumber(CATHEDRAL_TICK_SETTING)) * CATHEDRAL.ticksATurn;
+}
 export function weaponLines(book: FrameBook): ShapeLine[] {
   return shapeLines({
     greatsword: (s) => greatswordCut(book, s, arcsOfTheData(), swingPaintedForL()),
@@ -325,8 +369,22 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     glaive: () => rimeGlaive(book, settingNumber(GLAIVE_PART_SETTING), ticksOf(1), glaiveStepL()),
     falcon: (s) => stormFalcon(book, s, {
       partRadiusL: settingNumber(FALCON_PART_SETTING), hitTicks: ticksOf(settingNumber('w_falcons_hit_s')), bellRadiusL: settingNumber(BELL_PART_SETTING),
-      sky: bellBolt(book, s, settingNumber(BELL_PART_SETTING)), crown: stormSparks(book, s),
+      sky: bellBolt(book, s, settingNumber(BELL_PART_SETTING)), crown: stormSparks(book, s), boltRadiusL: settingNumber(EAGLE_BOLT_SETTING),
     }),
+    ray: (s) => saintsRay(s),
+    snare: (s) => ironSnare(book, s, {
+      most: settingNumber('weapon_ground_alpha_max'), trapRadiusL: settingNumber(SNARE_PART_SETTING), mawRadiusL: settingNumber(MAW_PART_SETTING),
+      armTicks: ticksOf(proseNumber('w_snares_armed_after_s')), hitTicks: ticksOf(settingNumber('w_snares_hit_s')),
+      bites: settingNumber('w_snares_bites_evolved'), biteGapTicks: ticksOf(settingNumber('w_snares_bite_gap_s_evolved')),
+      pullTicks: ticksOf(proseNumber('w_snares_pull_s_evolved')), pullRadiusL: settingNumber('w_snares_pull_radius_L_evolved'),
+    }),
+    mire: (s) => plagueMire(book, s, {
+      most: settingNumber('weapon_ground_alpha_max'), partRadiusL: mirePartRadiusL(),
+      windupTicks: ticksOf(settingNumber('w_mire_windup_s')), tickTicks: ticksOf(settingNumber('w_mire_tick_s')),
+    }),
+    comet: (s, blast) => cometFlail(book, s, { partRadiusL: cometPartRadiusL(), ballRadiusL: settingNumber(COMET_PART_SETTING), blastRadiusL: settingNumber(COMET_BLAST_SETTING) }, blast),
+    cathedralSmoke: (s) => cathedralSmoke(book, s, cathedralPartRadiusL(), cathedralTurnTicks(), settingNumber(CATHEDRAL_MOST_SETTING)),
+    cathedralStar: (s) => cathedralStar(book, s),
   }, effects, shapeFacts());
 }
 
@@ -624,7 +682,11 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Built in your own part with what the scene hands a shot today"): the scene's bright head and tail stood in
   // for it (src/scenes/level/STAND-INS.md), and are laid no more for a shot this line answers.
   paint(PACK, 'shot', any, any, shotPainter(frameInfo));
-  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + 1 + 1 + KEG_LOOKS.length + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
+  // a line is one painter for every form and one more for each form it names a painter of its own for (the
+  // Storm Falcons' evolved form, the first such line the register is handed: until it left the list of looks
+  // that wait, `lines.length` answered the same)
+  const shapeLines = lines.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, 0);
+  return DEATH_AND_HIT_LINES + shapeLines + 1 + RING_LOOKS.length + 1 + 1 + KEG_LOOKS.length + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
 }
 
 export { PART };

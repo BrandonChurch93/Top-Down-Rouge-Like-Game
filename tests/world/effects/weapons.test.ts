@@ -23,7 +23,7 @@ function spies(seen: Seen[]): ShapePainters {
     // the reach's two painters (reach.ts; tests/world/effects/reach.test.ts holds them) say nothing here: this file reads what the blow's own painters are given
     greatswordReach: () => () => undefined, lanceBand: () => () => undefined,
     greatsword: spy('greatsword'), lance: spy('lance'), sunder: spy('sunder'), flail: spy('flail'), arrow: () => spy('arrow')(), fireballBlast: spy('blast'),
-    fireballFlight: spy('flight'), horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'), curse: spy('curse'), unbrokenWave: spy('unbrokenWave'), pyre: spy('pyre'), stone: () => spy('stone')(), hatchet: () => spy('hatchet')(), glaive: () => spy('glaive')(), falcon: spy('falcon'),
+    fireballFlight: spy('flight'), horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'), curse: spy('curse'), unbrokenWave: spy('unbrokenWave'), pyre: spy('pyre'), stone: () => spy('stone')(), hatchet: () => spy('hatchet')(), glaive: () => spy('glaive')(), falcon: spy('falcon'), ray: spy('ray'), snare: spy('snare'), mire: spy('mire'), comet: spy('comet'), cathedralSmoke: spy('cathedralSmoke'), cathedralStar: spy('cathedralStar'),
   };
 }
 const bright = (): EffectSettings => ({ blood: true, brightness: 1 });
@@ -37,12 +37,12 @@ function lay(look: string, it: Partial<WorldItem>, now: number): Seen[] {
 }
 
 describe('the lines of the weapons', () => {
-  it('each is named by a weapon id or a fusion id of the data, once: the ten weapons of the look sample that lay a shape, the Pyre Nova and the Rune Stones (the lead\'s order of Dec 6, 2026, 12:30 AM MT), the Cinder Hatchets and the Rime Glaive (his ruling of 4:30 AM MT), the Unbroken Charge (O961) and the Storm Falcons (his order of Dec 9, 2026, 3:57 AM MT)', () => {
+  it('each is named by a weapon id or a fusion id of the data, once: the ten weapons of the look sample that lay a shape, the Pyre Nova and the Rune Stones (the lead\'s order of Dec 6, 2026, 12:30 AM MT), the Cinder Hatchets and the Rime Glaive (his ruling of 4:30 AM MT), the Unbroken Charge (O961), the Storm Falcons, the Saint\'s Ray, the Iron Snares, the Comet Flail and the Cathedral of Dawn (his order of Dec 9, 2026, 3:57 AM MT)', () => {
     const looks = shapeLines(spies([]), bright, FACTS).map((l) => l.look);
     expect(new Set(looks).size).toBe(looks.length);
     for (const l of looks) expect([...Object.keys(weapons), ...Object.keys(fusions)]).toContain(l);
-    expect(looks.filter((l) => l in fusions)).toEqual(['unbroken_charge']);
-    expect(looks.sort()).toEqual(['blight_curse', 'censer', 'cinder_hatchets', 'fireball', 'frost_horn', 'greatsword', 'iron_bulwark', 'knight_lance', 'longbow', 'pyre_nova', 'rime_glaive', 'rune_stones', 'spiked_flail', 'storm_falcons', 'thunder_bell', 'unbroken_charge']);
+    expect(looks.filter((l) => l in fusions)).toEqual(['unbroken_charge', 'comet_flail', 'cathedral_of_dawn']);
+    expect(looks.sort()).toEqual(['blight_curse', 'cathedral_of_dawn', 'censer', 'cinder_hatchets', 'comet_flail', 'fireball', 'frost_horn', 'greatsword', 'iron_bulwark', 'iron_snares', 'knight_lance', 'longbow', 'plague_mire', 'pyre_nova', 'rime_glaive', 'rune_stones', 'saints_ray', 'spiked_flail', 'storm_falcons', 'thunder_bell', 'unbroken_charge']);
   });
   it('the numbers of the fit are read from the data by name', () => {
     const f = shapeFacts();
@@ -54,9 +54,19 @@ describe('the lines of the weapons', () => {
     expect(f.curseLifeTicks).toBeGreaterThan(ticksOf(settingNumber('w_curse_jump_gap_s')));
     expect(f.fireballLobShare).toBeCloseTo(settingNumber('w_fireball_lob_s') / (settingNumber('w_fireball_lob_s') + settingNumber('w_fireball_windup_s')), 12);
   });
-  it('over a book with no frame every line lays nothing and throws nothing', () => {
+  it('over a book with no frame every line lays nothing and throws nothing; but the Saint\'s Ray, which is laid by code alone and asks no frame (ray.ts; tests/world/effects/ray.test.ts holds that it lays no picture), and the Plague Mire, which lays a pool of code where the pack holds no picture (the lead\'s yes of Dec 9, 2026, 9:11 AM MT, 4; mire.ts) and no picture', () => {
     const none: FrameBook = () => null;
+    const coded = ['saints_ray'];
+    const pooled = ['plague_mire'];
     for (const l of weaponLines(none)) {
+      if (coded.includes(l.look)) continue;
+      if (pooled.includes(l.look)) {
+        const shapes: string[] = [];
+        l.painter(item({ look: l.look, shape: 'circle', x2: 3, size: 1, arc: 1, state: 'live', stateSince: 0, until: 99 }), { now: 40, add: (shape) => { shapes.push(shape); }, picture: () => { throw new Error('laid a picture without a frame'); } });
+        expect(shapes.length, l.look).toBeGreaterThan(0);
+        expect(shapes.every((sh) => sh === 'disc'), l.look).toBe(true);
+        continue;
+      }
       for (const shape of ['circle', 'capsule', 'sector', 'ring', 'box']) {
         l.painter(item({ look: l.look, shape, x2: 3, size: 1, arc: 1, state: 'live', stateSince: 0, until: 9 }), { now: 4, add: () => { throw new Error('no stand-in shape'); }, picture: () => { throw new Error('laid a picture without a frame'); } });
       }
@@ -223,7 +233,11 @@ describe('R88: the looks that are held down inside a danger mark say so on their
   it('the plan\'s list (game-plan/BALANCE-weapons.md l.1208: "must hold their brightness down inside a mark: Greatsword (Crimson Oath circle), Knight\'s Lance (Sunderlance line and burst), Fireball, ... Frost Horn, Iron Bulwark, Thunder Bell, ... Censer"): the seven looks of it this folder paints, the Lance\'s two pictures under its one look', () => {
     // and the Rune Stones, which the plan's line does not name: a working pick of the lead (Dec 7, 2026, 1:13 AM MT, on the sheet of row O1895)
     // the Storm Falcons, the same line's "Storm Falcons (Storm Eagles' bolts)", are NOT listed whole: their evolved form alone says the word (falcons.ts, FALCON_HELD_FORM; tests/world/effects/falcons.test.ts)
-    expect([...DIM_IN_MARK]).toEqual(['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones']);
+    // and the Saint's Ray, the same line's "Saint's Ray", whole (ray.ts; tests/world/effects/ray.test.ts)
+    // and the Plague Mire, the same line's "Plague Mire", whole (mire.ts; tests/world/effects/mire.test.ts)
+    // and the Comet Flail, of the same line's "and all six fusions", whole (comet.ts; tests/world/effects/comet.test.ts)
+    // and the Cathedral of Dawn, of the same words, whole (cathedral.ts; tests/world/effects/cathedral.test.ts)
+    expect([...DIM_IN_MARK]).toEqual(['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones', 'saints_ray', 'plague_mire', 'comet_flail', 'cathedral_of_dawn']);
     expect(weaponLines(none).filter((l) => l.forms !== undefined).map((l) => [l.look, Object.keys(l.forms!)])).toEqual([['storm_falcons', ['evolved']]]);
     for (const p of Object.values(weaponLines(none).find((l) => l.look === 'storm_falcons')!.forms!)) expect(p.dimInMark).toBe(true);
     for (const l of weaponLines(none)) expect(l.painter.dimInMark, l.look).toBe(DIM_IN_MARK.includes(l.look) ? true : undefined);
@@ -248,9 +262,13 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     const handed = [...weaponLines(none), ...mutationLines(none)].filter((l) => !WAITS_ON_A_LOOK.includes(l.look));
     expect(shapes).toBe(handed.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, 0));
   });
-  it('a look whose sheets wait on the lead\'s look is built and tested and NOT in the game\'s register (the lead, Dec 6, 2026, 2:27 and 3:29 AM MT: the Pyre Nova; Dec 9, 2026, 3:57 AM MT: the Storm Falcons); every other line is', () => {
-    expect([...WAITS_ON_A_LOOK]).toEqual(['pyre_nova', 'storm_falcons']);
-    const got = named();
+  it('a look whose sheets wait on the lead\'s look is built and tested and NOT in the game\'s register (the lead, Dec 6, 2026, 2:27 and 3:29 AM MT: the Pyre Nova; Dec 9, 2026, 3:57 AM MT: the Storm Falcons, the Saint\'s Ray and the Iron Snares; 9:11 AM MT: the Plague Mire; 3:57 AM MT, the fusions: the Comet Flail and the Cathedral of Dawn); every other line is', () => {
+    const got0 = named();
+    // the Storm Falcons have left it, base and evolved together (the lead, Dec 9, 2026, 9:05 AM MT, row O2275; tests/world/effects/falcons.test.ts)
+    expect([...WAITS_ON_A_LOOK]).toEqual(['pyre_nova', 'saints_ray', 'iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn']);
+    expect(got0.has('shape|storm_falcons')).toBe(true);
+    expect(got0.has('shape|storm_falcons|evolved')).toBe(true);
+    const got = got0;
     for (const l of [...weaponLines(none), ...mutationLines(none)]) expect(got.has(`shape|${l.look}`), l.look).toBe(!WAITS_ON_A_LOOK.includes(l.look));
     expect(got.has('shape|rune_stones')).toBe(true);
     for (const look of WAITS_ON_A_LOOK) expect(weaponLines(none).filter((l) => l.look === look).length, look).toBe(1);

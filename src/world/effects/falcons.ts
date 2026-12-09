@@ -33,15 +33,23 @@
  * THE PICTURE is the weapon's own icon, cut by script (assets-src/fx-falcon/cut.py, no take): its solid paint
  * stands inside the circle that hits. The lightning and the crackle are the Thunder Bell's frames, which the
  * common pack holds already (assets-src/fx-bell). This file reads no clock and keeps no memory.
+ *
+ * REV 2 (the lead's ruling of Dec 9, 2026, 6:30 AM MT, 4; two takes, assets-src/fx-eagle and fx-eaglebolt): THE
+ * EAGLES FLY AS THEIR OWN PICTURE, a larger bird, over their own violet crackle, and call their own violet
+ * lightning; EACH BIRD WEARS A PALE EDGE of storm light through its flight, at its strike and as it leaves, so
+ * that it is told from a foe's body; the trace has a faint halo under its line. UNTIL THE PACK HOLDS THE TWO
+ * PARTS (the packer's alone) every bit of this falls back to what rev 1 laid, frame for frame.
  */
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/index';
 import { flareLaid } from './flare';
 import { eased, layShotShadow } from './hatchets';
+import { BELL } from './open';
 import { ringLeft } from './pyre';
 import type { FrameBook, SettingsOf } from './steel';
 import { planShadow } from './stones';
 import type { StoneShadow } from './stones';
+import { FALCON_HELD_FORM } from './weapons';
 
 export const FALCON_LOOK = 'storm_falcons';
 /** The form whose painter says the word of a look held down inside a danger mark: the Eagles (weapons.ts, where the line is named). */
@@ -53,6 +61,22 @@ export const FALCON_FRAME = `${FALCON_PART}/dive`;
 /** The Thunder Bell's crackle on the ground and its bolt from the sky (assets-src/fx-bell): the bolt's anchor is its foot. */
 export const FALCON_STRIKE = 'fx-bell/strike';
 export const FALCON_BOLT = 'fx-bell/bolt';
+/**
+ * REV 2 (the lead's ruling of Dec 9, 2026, 6:30 AM MT, 4: "the Eagles own picture and lightning: YES, your two
+ * takes (a diving eagle, a violet lightning) ... on the computer the bird keeps through its flight the pale blue
+ * edge it wears at the strike on the phone leaf, so that it is told from a hound"). THE EAGLES' PART
+ * (assets-src/fx-eagle, cut for the same radius as the falcon's): the eagle in its dive, its edge, and the
+ * falcon's edge; THE EAGLES' LIGHTNING (assets-src/fx-eaglebolt, cut for the lightning's own radius): its bolt,
+ * whose anchor is its foot, and its strike.
+ */
+export const EAGLE_PART = 'fx-eagle';
+export const EAGLE_FRAME = `${EAGLE_PART}/dive`;
+export const EAGLE_RIM = `${EAGLE_PART}/rim`;
+export const FALCON_RIM = `${EAGLE_PART}/falcon-rim`;
+export const EAGLE_BOLT_PART = 'fx-eaglebolt';
+export const EAGLE_BOLT_SETTING = 'w_falcons_bolt_radius_L_evolved';
+export const EAGLE_BOLT = `${EAGLE_BOLT_PART}/bolt`;
+export const EAGLE_STRIKE = `${EAGLE_BOLT_PART}/strike`;
 
 /**
  * The picture's own facts, MEASURED by the cut (assets-src/fx-falcon/pieces/index.json; held to it by
@@ -61,6 +85,12 @@ export const FALCON_BOLT = 'fx-bell/bolt';
  * Colours of the picture, not numbers of the game; never the danger colour (BALANCE-weapons.md l.1212).
  */
 export const FALCON_CUT = { ownRad: 0.702957, violet: 0x6e53b2, pale: 0xf2f6fa } as const;
+/**
+ * The Eagles' pictures' own facts, MEASURED by their cuts (assets-src/fx-eagle/pieces/index.json, `ownRad` and
+ * the edge's colour; assets-src/fx-eaglebolt/pieces/index.json, the lightning's own colour; held to both by the
+ * tests): the eagle's trace is laid in `light` and `pale`. Colours of the pictures; never the danger colour.
+ */
+export const EAGLE_CUT = { ownRad: 0.64471, light: 0x7a17ff, pale: 0xd697ff } as const;
 
 /** THE PICKS of the look, each the painter's and each one line (none is a number of the game: shares, counts and multiples of the strike's radius). */
 export const FALCONS = {
@@ -89,6 +119,17 @@ export const FALCONS = {
   awayR: 1.5,
   /** PICK: the Eagles' bolt from the sky stands at this share of the size the pack holds the Thunder Bell's at (a share of a dive's hit, l.780; never larger than its file). */
   boltScale: 0.75,
+  /**
+   * REV 2. PICK: the bird's pale edge is laid at this share of the bird's own strength. REV 3 (the lead's pick of
+   * Dec 9, 2026, 8:56 AM MT, "THE SOFT LIGHT, on both birds"): the edge's picture is a soft light, whole nowhere
+   * (assets-src/fx-eagle/cut.py, PEAK); this share is as it was on the leaf he picked from.
+   */
+  edge: 0.9,
+  /** REV 2. PICK: a wide faint halo under the trace's line: its width in strike radii, and its share of the line's strength. */
+  haloWide: 0.6,
+  haloAlpha: 0.35,
+  /** REV 2. PICK: the Eagles' own strike is this share of the size its part is cut at on its first tick and whole on its last (never larger than its file); the rest of its life is the Thunder Bell's (open.ts, BELL). */
+  flashFrom: 0.7,
 } as const;
 
 const WHITE = 0xffffff;
@@ -102,9 +143,11 @@ export interface FalconFacts {
   readonly hitTicks: number;
   /** The radius the Thunder Bell's frames are cut for (its part's setting): the bolt's own size. */
   readonly bellRadiusL: number;
-  /** The Thunder Bell's bolt (open.ts, bellBolt) and the storm line's crackles (mutations.ts, stormSparks), for the Eagles' lightning. */
+  /** The Thunder Bell's bolt (open.ts, bellBolt) and the storm line's crackles (mutations.ts, stormSparks), for the Eagles' lightning while the pack does not hold the Eagles' own. */
   readonly sky: WorldPainter;
   readonly crown: WorldPainter;
+  /** REV 2. The radius the Eagles' lightning is cut for (EAGLE_BOLT_SETTING). */
+  readonly boltRadiusL: number;
 }
 
 /** A turn that is a shape's own: two strikes side by side do not show one crackle the same way up. The numbers are a hash's, not the game's. */
@@ -133,31 +176,72 @@ function boltShare(item: WorldItem, sink: Pick<WorldSink, 'now'>): number {
  * the dive's strike at its foe. `shadow`: the plan's shadow of a shot, by its names.
  */
 export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: FalconFacts, shadow: () => StoneShadow = planShadow): WorldPainter {
-  /** The bird, beak first along `way`; flying left it is mirrored top to bottom, so it is never on its back. */
-  const layBird = (sink: WorldSink, f: { wL: number; hL: number; ax: number; ay: number }, x: number, y: number, k: number, way: number, alpha: number): void => {
+  type Frame = { wL: number; hL: number; ax: number; ay: number };
+  /**
+   * WHICH BIRD (rev 2): the Eagles (the evolved form) fly as their own picture where the pack holds it, and as
+   * the falcon's until it does (rev 1). Each bird's edge is the frame made of its own outline; the eagle's
+   * trace and crackle are its own lightning's. `own`: the way the picture's bird flies.
+   */
+  const wears = (item: WorldItem): { name: string; f: Frame; own: number; rim: string; crackle: string; line: number; pale: number } | null => {
+    const eagle = item.form === FALCON_HELD_FORM ? book(EAGLE_FRAME) : null;
+    if (eagle) return { name: EAGLE_FRAME, f: eagle, own: EAGLE_CUT.ownRad, rim: EAGLE_RIM, crackle: book(EAGLE_STRIKE) ? EAGLE_STRIKE : FALCON_STRIKE, line: EAGLE_CUT.light, pale: EAGLE_CUT.pale };
+    const falcon = book(FALCON_FRAME);
+    return falcon ? { name: FALCON_FRAME, f: falcon, own: FALCON_CUT.ownRad, rim: FALCON_RIM, crackle: FALCON_STRIKE, line: FALCON_CUT.violet, pale: FALCON_CUT.pale } : null;
+  };
+  /**
+   * The bird, beak first along `way`, over its pale edge; flying left both are mirrored top to bottom, so it is
+   * never on its back. The edge is the bird's own outline in storm light, laid as PAINT just under it: it is no
+   * flash and stays under every word of the player's `flashing`; it is told from a foe's body by it.
+   */
+  const layBird = (sink: WorldSink, w: NonNullable<ReturnType<typeof wears>>, x: number, y: number, k: number, way: number, alpha: number): void => {
     const flying = Math.cos(way) < 0 ? -1 : 1;
-    sink.picture(FALCON_FRAME, x, y, f.wL * k, f.hL * k * flying, flying > 0 ? way - FALCON_CUT.ownRad : way + FALCON_CUT.ownRad, WHITE, alpha, f.ax, f.ay, false);
+    const rot = flying > 0 ? way - w.own : way + w.own;
+    const rim = book(w.rim);
+    if (rim) sink.picture(w.rim, x, y, rim.wL * k, rim.hL * k * flying, rot, WHITE, alpha * FALCONS.edge, rim.ax, rim.ay, false);
+    sink.picture(w.name, x, y, w.f.wL * k, w.f.hL * k * flying, rot, WHITE, alpha, w.f.ax, w.f.ay, false);
+  };
+  /** A picture as paint at `body`, then, where the player's `flashing` lays a blow's light, as light added at `glow`. */
+  const twice = (sink: WorldSink, name: string, f: Frame, x: number, y: number, sx: number, sy: number, rot: number, alpha: number): void => {
+    if (!(alpha > 0)) return;
+    sink.picture(name, x, y, sx, sy, rot, WHITE, alpha * FALCONS.body, f.ax, f.ay, false);
+    if (flareLaid(sink)) sink.picture(name, x, y, sx, sy, rot, WHITE, alpha * FALCONS.glow, f.ax, f.ay, true);
   };
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'circle' || !(item.size > 0) || !(facts.partRadiusL > 0)) return;
     const now = sink.now ?? item.endAt ?? item.until ?? 0;
-    // THE EAGLES' LIGHTNING: the Thunder Bell's bolt, its foot on the place, at the pick's share of its own size,
-    // and the storm's crackles inside the lightning's radius; each reads the share of the shown life as its `t`.
+    const bright = clamp01(settings(sink).brightness);
+    // THE EAGLES' LIGHTNING, read as the share of its shown life that is spent.
     if (!(item.size2 > 0) && item.stateSince !== undefined && item.until === item.stateSince) {
       const t = boltShare(item, sink);
-      if (t > 1 || !book(FALCON_BOLT) || !book(FALCON_STRIKE)) return;
+      if (t > 1) return;
+      const sky = book(EAGLE_BOLT), round = book(EAGLE_STRIKE);
+      if (sky && round && facts.boltRadiusL > 0) {
+        // REV 2, THE EAGLES' OWN: the violet strike about the place, growing to the size its part is cut at
+        // (never larger than its file at the data's radius) and thinning as the Thunder Bell's does; over it
+        // the violet bolt, upright, its foot on the place, whole and then gone as the Thunder Bell's, mirrored
+        // from the flip on so that one piece flickers as two.
+        const k = item.size / facts.boltRadiusL;
+        const u = clamp01(t);
+        const s = k * (FALCONS.flashFrom + (1 - FALCONS.flashFrom) * u);
+        twice(sink, EAGLE_STRIKE, round, item.x, item.y, round.wL * s, round.hL * s, turnOf(item.id), (1 - clamp01((u - BELL.fadeFrom) / (1 - BELL.fadeFrom))) * bright);
+        const stands = 1 - clamp01((u - BELL.boltUntil) / (BELL.boltGone - BELL.boltUntil));
+        twice(sink, EAGLE_BOLT, sky, item.x, item.y, sky.wL * k * (u < BELL.flip ? 1 : -1), sky.hL * k, 0, stands * bright);
+        return;
+      }
+      // UNTIL THE PACK HOLDS THEM, as rev 1: the Thunder Bell's bolt at the pick's share of its own size, and
+      // the storm's crackles inside the lightning's radius; each reads the share of the shown life as its `t`.
+      if (!book(FALCON_BOLT) || !book(FALCON_STRIKE)) return;
       facts.crown({ ...item, t }, sink);
       facts.sky({ ...item, t, size: facts.bellRadiusL * FALCONS.boltScale }, sink);
       return;
     }
-    const f = book(FALCON_FRAME);
-    if (!f) return;
+    const w = wears(item);
+    if (!w) return;
     const left = ringLeft(item, sink);
     if (!(left > 0)) return;
     const r = item.size;
     const k = r / facts.partRadiusL;
     const height = settingNumber('shot_flight_height_L');
-    const bright = clamp01(settings(sink).brightness);
     if (item.size2 > 0) {
       // IN FLIGHT: at the rules' place of this tick, lifted; whole once it has flown the ease from its perch
       const way = item.angle;
@@ -167,12 +251,14 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
       const long = Math.min(item.arc, FALCONS.traceR * r);
       const alpha = FALCONS.traceAlpha * left * on * bright;
       if (long > 0 && alpha > 0) {
-        // the shape `fade` falls from its near end to nothing at its far end: the near end on the bird, the far end behind it
+        // the shape `fade` falls from its near end to nothing at its far end: the near end on the bird, the far
+        // end behind it. A wide faint halo, the line, its pale core.
         const mx = bx - (Math.cos(way) * long) / 2, my = by - (Math.sin(way) * long) / 2;
-        sink.add('fade', mx, my, long, FALCONS.traceWide * r, way + Math.PI, FALCON_CUT.violet, alpha);
-        sink.add('fade', mx, my, long, FALCONS.traceWide * r * FALCONS.traceCore, way + Math.PI, FALCON_CUT.pale, alpha);
+        sink.add('fade', mx, my, long, FALCONS.haloWide * r, way + Math.PI, w.line, alpha * FALCONS.haloAlpha);
+        sink.add('fade', mx, my, long, FALCONS.traceWide * r, way + Math.PI, w.line, alpha);
+        sink.add('fade', mx, my, long, FALCONS.traceWide * r * FALCONS.traceCore, way + Math.PI, w.pale, alpha);
       }
-      if (left * on > 0) layBird(sink, f, bx, by, k, way, left * on);
+      if (left * on > 0) layBird(sink, w, bx, by, k, way, left * on);
       return;
     }
     // THE STRIKE at the foe, and the bird let go after it. The way the dive came in is not told on a circle of
@@ -184,17 +270,12 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
     const spent = gone || !(facts.hitTicks > 1) ? 1 : clamp01((now - opened) / (facts.hitTicks - 1));
     const away = gone && item.keptUntil !== undefined ? eased(clamp01((now - item.endAt!) / (item.keptUntil - item.endAt! + 1))) : 0;
     const sx = item.x, sy = item.y - height * FALCONS.strikeLow;
-    const crackle = book(FALCON_STRIKE);
+    const crackle = book(w.crackle);
     if (crackle && crackle.wL > 0) {
       const c = ((2 * r * FALCONS.burst) / crackle.wL) * (FALCONS.burstFrom + (1 - FALCONS.burstFrom) * spent);
-      const rot = turnOf(item.id);
-      const a = left * bright;
-      if (a > 0) {
-        sink.picture(FALCON_STRIKE, sx, sy, crackle.wL * c, crackle.hL * c, rot, WHITE, a * FALCONS.body, crackle.ax, crackle.ay, false);
-        if (flareLaid(sink)) sink.picture(FALCON_STRIKE, sx, sy, crackle.wL * c, crackle.hL * c, rot, WHITE, a * FALCONS.glow, crackle.ax, crackle.ay, true);
-      }
+      twice(sink, w.crackle, crackle, sx, sy, crackle.wL * c, crackle.hL * c, turnOf(item.id), left * bright);
     }
     const go = FALCONS.awayR * r * away;
-    layBird(sink, f, sx + Math.cos(way) * go, sy + Math.sin(way) * go - height * (1 - FALCONS.strikeLow) * away, k, way, left);
+    layBird(sink, w, sx + Math.cos(way) * go, sy + Math.sin(way) * go - height * (1 - FALCONS.strikeLow) * away, k, way, left);
   };
 }

@@ -16,7 +16,11 @@
 // the step, the world's tick, the weapon's form, every shape as the rules list it (the dive's circle with its
 // phase and its word of a shot in flight, the tell at the foe, the lightning's one-tick circle), the knight's
 // place and speed, the view, and for each shape the bodies about it and the foes' DANGER marks its middle
-// lies in. No number of the game is typed here: every size is read from the state.
+// lies in. A box (a beam of the Cathedral of Dawn's star: assets-src/fx-cathedral) is written with its half
+// length as a way (hx, hy) and its half width (w) as well. A ride whose starter is a FUSION dies where a chest
+// draws the fusion a rank (src/sim/cards/pool.ts: a fusion is no base weapon of the catalogue): the script says
+// the step it died on, and the ride is made again with --until one step before it.
+// No number of the game is typed here: every size is read from the state.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { args, at, config } from '../../tools/lib.mjs';
 import { openRules } from '../../tools/lib/replay-run.mjs';
@@ -27,7 +31,9 @@ const level = typeof a.level === 'string' ? a.level : 'LA1.1';
 const windowName = typeof a.window === 'string' ? a.window : 'wide';
 const seed = typeof a.seed === 'string' ? Number(a.seed) : 20261202;
 const riderName = typeof a.rider === 'string' ? a.rider : 'none';
-const weapon = 'storm_falcons';
+// --weapon <id> --name <word>: the same ride for another weapon's sheet (the Iron Snares: assets-src/fx-snare); the files are named by the word
+const weapon = typeof a.weapon === 'string' ? a.weapon : 'storm_falcons';
+const fileWord = typeof a.name === 'string' ? a.name : 'falcon';
 const out = typeof a.out === 'string' ? a.out : 'out/work/falcon/rides';
 const stand = typeof a.stand === 'string' ? a.stand.split(',').map(Number) : null;
 const until = typeof a.until === 'string' ? Number(a.until) : Infinity;
@@ -93,7 +99,7 @@ try {
     const told = tell ? tell(state) : null;
     let inputs = bots.decide(state, mind);
     if (stand && steps >= stand[0] && steps < stand[1] && inputs.length === 1 && inputs[0].type === 'steer') inputs = [{ type: 'steer', x: 0, y: 0 }];
-    run.step(told === null || told === undefined ? inputs : [...inputs, told]);
+    try { run.step(told === null || told === undefined ? inputs : [...inputs, told]); } catch (e) { console.log(`DIED AT STEP ${steps + 1}: ${e.message}`); throw e; }
     steps++;
     const slot = state.build.weapons.find((w) => w.item === weapon) ?? null;
     const form = slot ? `${slot.form}/${slot.rank}` : 'none';
@@ -108,12 +114,14 @@ try {
       // The bodies' gaps from the shape's middle, the nearest first, to an eighth of the view's height.
       const gaps = state.enemies.map((e) => Math.hypot(e.pos.x - c.x, e.pos.y - c.y)).filter((g) => g <= v.h / 8).sort((p, q) => p - q).map((g) => Math.round(g * 100) / 100);
       const marks = [];
+      // every hazard not spent whose shape holds the middle, a danger or not (a sheet's row named ALONE stands under none of them)
+      const under = state.hazards.filter((h) => h.phase !== 'spent' && inShape(h.shape, c.x, c.y)).length;
       for (const h of state.hazards) {
         // A hazard with an effect never hurts and is no danger mark, whatever its word (src/sim/contract/types.ts, THE RULE under NEUTRAL_MARK_KINDS).
         if (h.phase === 'spent' || h.effect !== undefined || (h.mark && NOT_A_DANGER.has(h.mark.kind))) continue;
         if (inShape(h.shape, c.x, c.y)) marks.push({ id: h.id, attack: h.attack, phase: h.phase, kind: h.shape.kind, mark: h.mark ? h.mark.kind : null });
       }
-      return { id: s.id, phase: s.phase, from: s.from, until: s.until, flight: s.flight === true, show: s.show === true, sinceTurn: s.sinceTurn ?? null, kind: c.kind, x: c.x, y: c.y, r: c.r, gaps, marks };
+      return { id: s.id, phase: s.phase, from: s.from, until: s.until, flight: s.flight === true, show: s.show === true, sinceTurn: s.sinceTurn ?? null, kind: c.kind, x: c.x, y: c.y, r: c.r, ...(c.kind === 'box' ? { hx: c.hx, hy: c.hy, w: c.w } : {}), gaps, marks, under };
     });
     lines.push({
       step: steps, tick: state.clock.tick, phase: state.run.phase, overlay: state.run.overlay ? state.run.overlay.kind ?? true : null, form: slot ? slot.form : null, rank: slot ? slot.rank : null,
@@ -121,11 +129,11 @@ try {
     });
   }
   const replay = run.replay();
-  const name = `falcon-${level.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${windowName}-seed-${seed}-${riderName}${kept ? '-kept' : ''}${stand ? `-stand-${stand[0]}-${stand[1]}` : ''}${Number.isFinite(until) ? `-until-${until}` : ''}`;
+  const name = `${fileWord}-${level.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${windowName}-seed-${seed}-${riderName}${kept ? '-kept' : ''}${stand ? `-stand-${stand[0]}-${stand[1]}` : ''}${Number.isFinite(until) ? `-until-${until}` : ''}`;
   mkdirSync(at(out), { recursive: true });
   writeFileSync(at(out, `${name}.json`), JSON.stringify(replay));
   writeFileSync(at(out, `${name}.scan.json`), JSON.stringify({ level, window: windowName, seed, rider: riderName, kept, stand, until: Number.isFinite(until) ? until : null, weapon, steps, end: state.run.end, forms, view: { w: state.view.w, h: state.view.h }, lines }));
-  console.log(`falcon ride: ${out}/${name}.json  ${steps} steps, end ${JSON.stringify(state.run.end)}, forms ${forms.map((f) => `${f.form}@${f.step}`).join(' ')}; ${lines.length} steps with a shape`);
+  console.log(`${fileWord} ride: ${out}/${name}.json  ${steps} steps, end ${JSON.stringify(state.run.end)}, forms ${forms.map((f) => `${f.form}@${f.step}`).join(' ')}; ${lines.length} steps with a shape`);
 } finally {
   await rules.close();
 }

@@ -1,0 +1,22 @@
+{
+  "part": "fx-maw",
+  "pack": "common",
+  "size": {
+    "px": 488.97,
+    "setting": "w_snares_snap_radius_L_evolved",
+    "closer": "field_zoom_start"
+  },
+  "anchor": "centre",
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "open",
+      "anchor": [
+        445.9,
+        398.2
+      ],
+      "file": "pieces/open.png",
+      "from": "original/Rouge lite Game - Round 4 WE-EV9-3 - Clean - 1254x1254.png"
+    }
+  ]
+}

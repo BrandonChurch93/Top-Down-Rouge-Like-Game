@@ -4,7 +4,20 @@ THE STORM FALCONS AS THE GAME DRAWS THEM, the sheet for the lead's look (his ord
 "ONE sheet of stills of the game (the darkest floor and the palest paving, the computer and the upright phone
 at true size, alone, in a crowd, under a foes danger mark)").
 
-  python3 assets-src/fx-falcon/falcon_sheet.py out/work/falcon/cells --main 988badfc --out assets-src/fx-falcon/proof
+  python3 assets-src/fx-falcon/falcon_sheet.py out/work/falcon/cells --main 988badfc --out assets-src/fx-falcon/proof [--rev 2]
+
+--rev 4 --head <sha>: THE SHEET FROM THE PACK (the lead's ruling of Dec 9, 2026, 9:05 AM MT, row O2275: "With that
+sha one sheet of the games own stills from the pack: computer and upright phone at true size, each bird alone and
+at a crowds edge, palest paving and darkest floor, in flight and at the strike"). <cells>/with is cut from the
+build of the handed sha ITSELF: the look off the list of looks that wait, its frames those of the common pack as
+the packer committed it; no scratch pack. <cells>/without is the same sha with the name put back on the list (a
+scratch, never pushed): the twin of the measure. The same dives at the same steps as the leaves of rev 1 and 2,
+the cases alone and in a crowd. The edge is counted and printed and breaks nothing: since rev 3 it is a soft light.
+
+--rev 2: THE SHEET OF REV 2 (the Eagles' own bird and lightning, the pale edge both birds keep; the lead's
+ruling of Dec 9, 2026, 6:30 AM MT, 4): the same dives at the same steps as the sheet of rev 1, so that a leaf of
+rev 2 is laid beside the leaf of rev 1 of the same name; its leaves and its measures are named rev 2 and the
+sheet of rev 1 is not made again; an evolved bird is measured against the eagle's own solid paint.
 
 Reads the cells cut by falcon_stills.py from TWO builds of the game's own page at the same steps of the same
 rides: <cells>/with (the look's name off the list of looks that wait) and <cells>/without (the list as the head
@@ -48,6 +61,8 @@ WARN = (236, 190, 96)
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 BOLD = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 LIMIT = 3_000_000
+EDGE_NEAR = 56  # of 255, each channel: a pixel this near the edge's own colour is counted as the edge (the sheet's pick)
+EDGE_REACH = 1.5  # circles that hit, about the place: where the edge is looked for (the sheet's pick)
 SEEN = 24   # PICK: a pixel is the look's where it differs from the twin by more than this of 255 on a channel
 CASES = ['alone', 'crowd', 'mark']
 CASE_WORDS = {'alone': 'ALONE', 'crowd': 'IN A CROWD', 'mark': "IN A FOE'S DANGER MARK"}
@@ -66,8 +81,11 @@ def named():
     src = open(os.path.join(ROOT, 'src/world/effects/falcons.ts')).read()
     pick = lambda name: float(re.search(r'^\s+' + name + r': ([0-9.]+),$', src, re.M).group(1))
     index = json.load(open(os.path.join(HERE, 'pieces/index.json')))
+    eagle = json.load(open(os.path.join(ROOT, 'assets-src/fx-eagle/pieces/index.json')))
     return {'height': settings['shot_flight_height_L']['value'], 'low': pick('low'), 'strikeLow': pick('strikeLow'),
-            'solid': index['solidAreaPx'], 'partRadiusPx': index['partRadiusPx']}
+            'solid': index['solidAreaPx'], 'partRadiusPx': index['partRadiusPx'],
+            'eagleSolid': eagle['solidAreaPx'], 'eaglePartRadiusPx': eagle['partRadiusPx'],
+            'edgeColour': {'base': eagle['edge']['falcon-rim']['colour'], 'evolved': eagle['edge']['rim']['colour']}}
 
 
 def fit_text(draw, text, font_path, size, width):
@@ -86,10 +104,27 @@ def save_under(im, path):
     raise SystemExit(f'falcon sheet: {path} does not come under {LIMIT} B at any quality kept')
 
 
+# REV 4: what the painter says on the leaf itself of the faults the lead named (his ruling of Dec 9, 2026, 9:05 AM MT:
+# "say on that sheet in a line each whether a player sees them"), written after the cells were looked at. STATED, not measured.
+SAID = []
+
+
 def main():
     src = sys.argv[1]
+    if '--rev' in sys.argv and int(sys.argv[sys.argv.index('--rev') + 1]) >= 4:
+        SAID.extend([
+            "THE THREE FAULTS THE LEAD NAMED, whether a player sees them (STATED by the painter from these cells; no cure ordered):",
+            "5, the violet bolt is thin and lost in the round strike: A PLAYER DOES NOT SEE THE BOLT; he sees the round violet strike, which carries the hit. He misses nothing unless he is told a bolt falls.",
+            "6, the trace is a ruled line and no bird circles or rises: A PLAYER SEES IT. The bird is there at the knight and gone at the foe; between dives no bird is in the picture. The straight trace itself reads as speed.",
+            "7, the heading turns at the strike and a pale ghost flies on: A PLAYER HARDLY SEES IT. The ghost is faint and is still there three steps after the bird is let go (the last column); the turn is under the light of the strike.",
+        ])
     main_sha = sys.argv[sys.argv.index('--main') + 1]
     out = sys.argv[sys.argv.index('--out') + 1]
+    rev = int(sys.argv[sys.argv.index('--rev') + 1]) if '--rev' in sys.argv else 1
+    head_sha = sys.argv[sys.argv.index('--head') + 1] if '--head' in sys.argv else None
+    if rev >= 4 and head_sha is None:
+        raise SystemExit('falcon sheet: --rev 4 wants --head <the sha the stills are built from>')
+    stem = 'falcons-in-game' if rev == 1 else ('falcons-from-the-pack-in-game' if rev >= 4 else f'falcons-rev{rev}-in-game')
     os.makedirs(out, exist_ok=True)
     n = named()
     records, twins, pages = [], {}, {}
@@ -141,6 +176,8 @@ def main():
         ys, xs = np.nonzero(laid)
         inside = np.hypot(xs + 0.5 - ex, ys + 0.5 - ey) <= radius
         own = n['solid'] * (radius / n['partRadiusPx']) ** 2
+        if rev > 1 and c['form'] == 'evolved':
+            own = n['eagleSolid'] * (radius / n['eaglePartRadiusPx']) ** 2
         m = {'wanted': [ex, ey], 'radiusPx': radius, 'liftPx': lift, 'inCircle': int(inside.sum()), 'birdSolidPx': own}
         if c['col'] == 'after':
             m['read'] = None
@@ -152,6 +189,16 @@ def main():
             if inside.sum() > 0:
                 cx, cy = float(xs[inside].mean() + 0.5), float(ys[inside].mean() + 0.5)
                 m.update({'offset': [cx - ex, cy - ey], 'offsetPx': math.hypot(cx - ex, cy - ey)})
+        if rev > 1:
+            # REV 2, THE EDGE (the lead's ruling of Dec 9, 2026, 6:30 AM MT, 4: the bird keeps through its flight the
+            # pale edge): pixels about the place (EDGE_REACH circles that hit) that stand within EDGE_NEAR of the
+            # edge's own colour (measured by fx-eagle/cut.py, pieces/index.json), on the still and on its twin.
+            hexc = int(n['edgeColour']['evolved' if c['form'] == 'evolved' else 'base'], 16)
+            col = np.array([(hexc >> 16) & 255, (hexc >> 8) & 255, hexc & 255])
+            yy, xx = np.mgrid[0:rgb.shape[0], 0:rgb.shape[1]]
+            about = np.hypot(xx + 0.5 - ex, yy + 0.5 - ey) <= EDGE_REACH * radius
+            m['edgePx'] = int((about & (np.abs(rgb.astype(int) - col).max(axis=2) <= EDGE_NEAR)).sum())
+            m['twinEdgePx'] = int((about & (np.abs(bare.astype(int) - col).max(axis=2) <= EDGE_NEAR)).sum())
         c['measured'] = m
         lum = 0.2126 * bare[..., 0] + 0.7152 * bare[..., 1] + 0.0722 * bare[..., 2]
         c['floorLight'] = float(np.median(lum))
@@ -171,6 +218,22 @@ def main():
             offsets[k] = {'pictures': len(cs), 'worstPx': max(offs), 'meanPx': float(np.mean(offs))}
             print(f"falcon sheet: {k}: {len(cs)} pictures read; the laid paint's middle against the rules' place lifted: worst {max(offs):.2f} px, mean {np.mean(offs):.2f} px (0 wanted)")
     print(f"falcon sheet: {len(records)} cells, none equal to another, each unlike its twin: the fewest pixels that differ {min(c['differPx'] for c in records)}")
+    edge = None
+    if rev > 1:
+        edge = {}
+        for form in ('base', 'evolved'):
+            for where, cs in (('clear of a mark', [c for c in records if c['flight'] and c['form'] == form and not c['marks']]),
+                              ('in a mark', [c for c in records if c['flight'] and c['form'] == form and c['marks']])):
+                if not cs:
+                    continue
+                e = {'pictures': len(cs), 'fewestPx': min(c['measured']['edgePx'] for c in cs), 'mostPx': max(c['measured']['edgePx'] for c in cs),
+                     'mostInTheTwinPx': max(c['measured']['twinEdgePx'] for c in cs), 'colour': n['edgeColour'][form], 'nearOf255': EDGE_NEAR, 'reachCircles': EDGE_REACH}
+                edge[f'{form}, in flight, {where}'] = e
+                print(f"falcon sheet: the edge, {form}, in flight, {where}: {e['pictures']} pictures; pixels within {EDGE_NEAR} of 255 of {e['colour']} about the place: {e['fewestPx']} to {e['mostPx']}; in the twins at most {e['mostInTheTwinPx']}")
+                if where == 'clear of a mark' and rev < 4:
+                    bad = [c['file'] for c in cs if c['measured']['edgePx'] <= c['measured']['twinEdgePx']]
+                    if bad:
+                        raise SystemExit(f'falcon sheet: no edge read on {bad}')
     over = {w: f for w, f in covered.items() if sum(f) > len(f) / 10}
     if over:
         raise SystemExit(f"falcon sheet: BROKEN: more than a tenth of the pictures are faint or covered in {', '.join(over)}")
@@ -182,23 +245,30 @@ def main():
     for (level, window), cells in sorted(groups.items()):
         cw, ch = cells[0]['cut'][2], cells[0]['cut'][3]
         rows = [(form, case) for form in ('base', 'evolved') for case in CASES if any(c['form'] == form and c['case'] == case for c in cells)]
-        head, strip, gap = 264, 70, 6
+        head, strip, gap = 264 + 32 * len(SAID), 70, 6
         kept = any(c['replay'].endswith('-kept.json') for c in cells)
         W = len(COLS) * cw + (len(COLS) - 1) * gap
         H = head + len(rows) * (strip + ch) + (len(rows) - 1) * gap
         im = Image.new('RGB', (W, H), GROUND)
         dr = ImageDraw.Draw(im)
-        title = f"DUSK KNIGHT  ·  THE STORM FALCONS AS THE GAME DRAWS THEM, BASE AND EVOLVED (Storm Eagles)  ·  {FLOOR_WORDS[level]}  ·  {WINDOW_WORDS[window]}, true size"
+        title = f"DUSK KNIGHT  ·  THE STORM FALCONS{'' if rev == 1 else (' FROM THE PACK' if rev >= 4 else f' REV {rev}')} AS THE GAME DRAWS THEM, BASE AND EVOLVED (Storm Eagles)  ·  {FLOOR_WORDS[level]}  ·  {WINDOW_WORDS[window]}, true size"
         dr.text((16, 12), title, font=fit_text(dr, title, BOLD, 36, W - 32), fill=INK)
         lights = [c['floorLight'] for c in cells]
+        first = [
+            (f"The game's own built page of {head_sha} (over main {main_sha}; under it the packer's head 179327d9 and the scene's 3bf2b9b0): the look is OFF the list of looks that wait and its frames are those of the common pack as the packer committed it, no scratch pack; stills by the page's own call; seed 20261202; a ride of the rules with the Storm Falcons as the starting weapon" + (", the knight under the contract's switch of a test (he is hurt and does not die: the plain ride died before the weapon evolved)." if kept else "."), DIM),
+            ("AS TAKEN IN REV 3 (742cb148): each bird its own picture with the soft light at its outline, the Eagles' own violet lightning; the same dives at the same steps as the leaves of rev 1 and rev 2 of this floor and window. NOT IN THESE PICTURES: the birds that circle and the rise (the rules list neither apart: asked for kit/REQUESTS.md). THE TWIN, not shown: the same sha with the name back on the list (a scratch, never pushed), which draws the scene's thin white stand-in circle.", DIM),
+        ] if rev >= 4 else None
         lines = [
-            (f"The game's own built page, my head over main {main_sha} with the look's name off the list of looks that wait and its one frame laid in the common pack by the packer's own hands (a scratch, never pushed); stills by the page's own call; seed 20261202; a ride of the rules with the Storm Falcons as the starting weapon" + (", the knight under the contract's switch of a test (he is hurt and does not die: the plain ride died before the weapon evolved)." if kept else "."), DIM),
-            ("NOT IN THESE PICTURES: the birds that circle and the rise (the rules list neither apart: asked for kit/REQUESTS.md). THE TWIN, not shown: the same step in today's game, which draws a thin white stand-in circle for the dive, for its tell at the foe and for the lightning.", DIM),
-            (f"Every cell is the window's own pixels about the place the rules list for the dive on that step, at no other scale; the leaf is a JPG for its size limit, the cells' own pixels are held by sha256 in falcons-in-game.measures.json. The floor's light in these cells without the look (median, 0 to 255): {min(lights):.0f} to {max(lights):.0f}.", DIM),
+            (f"The game's own built page, my head over main {main_sha} with the look's name off the list of looks that wait and {'its one frame' if rev == 1 else 'the frames of its three parts (fx-falcon, fx-eagle, fx-eaglebolt)'} laid in the common pack by the packer's own hands (a scratch, never pushed); stills by the page's own call; seed 20261202; a ride of the rules with the Storm Falcons as the starting weapon" + (", the knight under the contract's switch of a test (he is hurt and does not die: the plain ride died before the weapon evolved)." if kept else "."), DIM),
+            (("" if rev == 1 else "REV 2: the Eagles fly as their own picture (one take) and call their own violet lightning (one take); each bird wears a pale edge made of its own outline by code; the trace has a halo. The same dives at the same steps as the leaf of rev 1 of this name. ") + "NOT IN THESE PICTURES: the birds that circle and the rise (the rules list neither apart: asked for kit/REQUESTS.md). THE TWIN, not shown: the same step in today's game, which draws a thin white stand-in circle for the dive, for its tell at the foe and for the lightning.", DIM),
+            (f"Every cell is the window's own pixels about the place the rules list for the dive on that step, at no other scale; the leaf is a JPG for its size limit, the cells' own pixels are held by sha256 in {stem}.measures.json. The floor's light in these cells without the look (median, 0 to 255): {min(lights):.0f} to {max(lights):.0f}.", DIM),
             ("A row is ONE dive of one bird at six of its steps. Over each cell: the step and world tick the page stood at; bodies near the place; the foe's mark the place lies in; and what the STILL ITSELF measures against its twin, the same step drawn without the look:", DIM),
             (f"laid = pixels the look changes by more than {SEEN} of 255;  middle off = the middle of those not darker than the twin (no shadow, no stand-in circle of the twin) inside the circle that hits, against the rules' place lifted by the flight's height (0 wanted; the trace and the crackle are in it).", DIM),
             (PARTNER, INK),
         ]
+        if first is not None:
+            lines[0:2] = first
+        lines[-1:-1] = [(t, INK) for t in SAID]
         for li, (t, ink) in enumerate(lines):
             dr.text((16, 62 + li * 32), t, font=fit_text(dr, t, FONT, 22, W - 32), fill=ink)
         for ri, (form, case) in enumerate(rows):
@@ -224,7 +294,7 @@ def main():
                 dr.text((x + 6, y + 25), l2, font=fit_text(dr, l2, FONT, 15, cw - 12), fill=DIM)
                 dr.text((x + 6, y + 46), l3, font=fit_text(dr, l3, FONT, 15, cw - 12), fill=INK if m['read'] is not False else WARN)
                 im.paste(Image.fromarray(c['_rgb']), (x, y + strip))
-        what = f"Storm Falcons in the game, base and evolved, {FLOOR_NAME[level]}, {WINDOW_WORDS[window].split(' (')[0].replace('the ', '')}"
+        what = f"Storm Falcons{'' if rev == 1 else (' from the pack' if rev >= 4 else f' rev {rev}')} in the game, base and evolved, {FLOOR_NAME[level]}, {WINDOW_WORDS[window].split(' (')[0].replace('the ', '')}"
         tmp = os.path.join(out, '_leaf.jpg')
         q = save_under(im, tmp)
         name = f"Dusk Knight - {what} - main {main_sha} - {W}x{H}.jpg"
@@ -237,9 +307,9 @@ def main():
         print(f"falcon sheet: {name}: {leaves[-1]['bytes']} B, quality {q}, {len(cells)} cells")
     for c in records:
         del c['_rgb']
-    json.dump({'main': main_sha, 'pages': pages, 'partner': PARTNER, 'named': n, 'seen': SEEN, 'leaves': leaves,
-               'covered': {w: [sum(f), len(f)] for w, f in covered.items()}, 'offsets': offsets,
-               'fewestPxUnlikeTheTwin': min(c['differPx'] for c in records), 'cells': records}, open(os.path.join(out, 'falcons-in-game.measures.json'), 'w'), indent=1)
+    json.dump({'main': main_sha, **({'head': head_sha} if head_sha else {}), 'pages': pages, 'partner': PARTNER, 'named': n, 'seen': SEEN, 'leaves': leaves,
+               'covered': {w: [sum(f), len(f)] for w, f in covered.items()}, 'offsets': offsets, **({'edge': edge} if edge is not None else {}),
+               'fewestPxUnlikeTheTwin': min(c['differPx'] for c in records), 'cells': records}, open(os.path.join(out, stem + '.measures.json'), 'w'), indent=1)
 
 
 if __name__ == '__main__':

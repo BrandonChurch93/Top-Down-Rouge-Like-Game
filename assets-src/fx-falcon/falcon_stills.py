@@ -12,6 +12,10 @@ wait) and WITHOUT it (the list as the head holds it); the cuts are the same boxe
 what the look lays as the difference of the two. Writes <out>/<level>-<window>-<form>-<case>-<n>-<column>.png
 and <out>/<level>-<window>.cells.json. The whole stills are removed as soon as their cells are cut (the disk).
 Two page jobs at a time at most.
+
+The same script cuts the stills of another weapon's sheet (the Iron Snares: assets-src/fx-snare/snare_moments.py
+writes the same shape of moments): --cell <W>x<H> sets the cell for both windows; a moment's keys the falcons
+alone have (flight, sinceTurn, the dive's counts) are carried where they stand and left empty where they do not.
 """
 import hashlib
 import json
@@ -44,7 +48,17 @@ def run_views(replay, window, steps, out):
 
 def main():
     out = sys.argv[sys.argv.index('--out') + 1]
-    files = [a for a in sys.argv[1:] if not a.startswith('--') and a != out]
+    cell = None
+    if '--cell' in sys.argv:
+        word = sys.argv[sys.argv.index('--cell') + 1]
+        cell = tuple(int(v) for v in word.split('x'))
+    # --cases a,b,c: the rows another weapon's sheet names (the Plague Mire: assets-src/fx-mire/mire_moments.py)
+    cases_asked = CASES
+    cases_word = None
+    if '--cases' in sys.argv:
+        cases_word = sys.argv[sys.argv.index('--cases') + 1]
+        cases_asked = cases_word.split(',')
+    files = [a for a in sys.argv[1:] if not a.startswith('--') and a != out and (cell is None or a != word) and a != cases_word]
     os.makedirs(os.path.join(ROOT, out), exist_ok=True)
     jobs = []
     for f in files:
@@ -53,7 +67,7 @@ def main():
         tag = f"{m['level'].lower().replace('.', '-')}-{window}"
         by_replay = {}
         for form, cases in m['cases'].items():
-            for case in CASES:
+            for case in cases_asked:
                 if case not in cases:
                     continue
                 d = cases[case]
@@ -69,7 +83,7 @@ def main():
         views = run_views(replay, window, sorted({a[1]['step'] for a in asks}), tmp)
         by_step = {s['step']: s for s in views['stills']}
         cells = []
-        cw, ch = CELL[window]
+        cw, ch = cell or CELL[window]
         for n, st, form, case, d in asks:
             still = by_step[st['step']]
             if still['run']['tick'] != st['tick'] or still['run']['step'] != st['step']:
@@ -89,8 +103,9 @@ def main():
                 'replay': replay, 'replaySha256': still['replaySha256'], 'stillSha256': still['sha256'], 'stillSize': [W, H],
                 'stateEqual': still.get('stateEqual'), 'screen': still['screen'].get('id') if isinstance(still.get('screen'), dict) else still.get('screen'),
                 'cut': [x0, y0, cw, ch], 'place': [bx - x0, by - y0], 'knight': [W / 2 + (st['knight'][0] - cam['x']) * s - x0, H / 2 + (st['knight'][1] - cam['y']) * H / cam['h'] - y0],
-                'pxPerL': s, 'r': st['r'], 'flight': st['flight'], 'sinceTurn': st['sinceTurn'], 'near': st['near'], 'marks': st['marks'], 'speed': st['speed'],
-                'dive': {k: d[k] for k in ('id', 'firstStep', 'flightSteps', 'strikeSteps', 'flown', 'near', 'markSteps', 'bolt')},
+                'pxPerL': s, 'r': st['r'], 'flight': st.get('flight'), 'sinceTurn': st.get('sinceTurn'), 'state': st.get('state'), 'into': st.get('into'), 'near': st['near'], 'marks': st['marks'], 'speed': st['speed'],
+                'dive': {k: d[k] for k in ('id', 'firstStep', 'flightSteps', 'strikeSteps', 'flown', 'near', 'markSteps', 'bolt', 'tellSteps', 'armedSteps', 'liveSteps', 'markAt') if k in d},
+                'pool': {k: st[k] for k in ('others', 'pool', 'mate', 'inside', 'pools', 'view', 'x', 'y') if k in st},
                 'cellSha256': sha(os.path.join(ROOT, out, name)),
             })
         shutil.rmtree(os.path.join(ROOT, tmp))
