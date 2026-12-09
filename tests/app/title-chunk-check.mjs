@@ -22,6 +22,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
 import { ensureBuilt, launch } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
+import { trueWindow } from './true-window.mjs';
 
 // The check's own, in ms (no number of the game): how long the chunk is held back, each wait's far limit, the
 // rest between two looks of the page and between two askings of it, and how long it is watched after the chunk.
@@ -114,6 +115,9 @@ try {
     const held = told.rows.filter((r) => first !== null && r.t >= first.t && r.t < at1);
     say(first !== null && first.t < at1 && held.length > 0 && held.every((r) => painted(r) && r.ride),
       `${name}: from the painting to the chunk's coming RIDE could be pressed at every look (${held.length} changes seen: ${JSON.stringify(held.slice(0, 4).map((r) => ({ t: ms(r.t), laid: r.laid, ride: r.ride })))})`);
+    // The window is the judged one AS ITS DEVICE OPENS IT (tests/app/true-window.mjs): the family the page lays is the window's own.
+    const laidFamily = await v.page.evaluate(() => window.game?.layout().family ?? null);
+    say(laidFamily === trueWindow(name).family, `${name}: the page lays the family of the window, ${trueWindow(name).family} (it lays ${laidFamily})`);
     const last = told.rows[told.rows.length - 1];
     const boxes = [...new Set(told.rows.filter((r) => first !== null && r.t >= first.t).map((r) => r.box))];
     say(come && last !== undefined && painted(last) && last.ride && last.t <= at1 + AFTER_MS && boxes.length === 1 && boxes[0] !== null,

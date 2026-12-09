@@ -34,6 +34,7 @@
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config, readJson } from '../../tools/lib.mjs';
 import { STALL_WATCH, stallsHeld, stallsOf } from './stall-watch.mjs';
+import { trueWindow } from './true-window.mjs';
 
 // The check's own patience, in ms (no number of the game): each wait's far limit, and the rest between two askings.
 const PATIENCE_MS = 240000;
@@ -138,6 +139,9 @@ try {
   const title = await until('the Title', () => !!window.game && window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === 'menu.title.ride'));
   const began = title && await page.evaluate(() => window.game.pressControl('menu.title.ride'));
   say(began === true, `${name}: RIDE pressed on the Title of a fresh save`);
+  // The window is the judged one AS ITS DEVICE OPENS IT (tests/app/true-window.mjs): the family the page lays is the window's own.
+  const laidFamily = title ? await page.evaluate(() => window.game.layout().family) : null;
+  say(laidFamily === trueWindow(name).family, `${name}: the page lays the family of the window, ${trueWindow(name).family} (it lays ${laidFamily})`);
   const over = began === true && await until('the first hand and its choice', () => window.__handPage.done);
   const told = await page.evaluate(() => window.__handPage);
   const rows = told.rows;
