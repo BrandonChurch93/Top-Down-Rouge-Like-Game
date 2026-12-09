@@ -19,16 +19,12 @@ import { choiceValue, flagWords, settingRow } from '../ui/settings-rows';
 /** The part of a scene that takes the five (the level's view; each absent on a scene that has none). */
 export type TakesDisplay = Pick<LevelScene, 'setDamageNumbers' | 'setScreenShake' | 'setBrightness' | 'setBlood' | 'setMountHealthBar'>;
 /**
- * The part of a scene that takes the two of the danger marks.
- * A STAND-IN: the two members are not in the contract yet (src/contracts/level-scene.ts is the scene builder's;
- * his YES by mail, Dec 7, 2026, 12:29 AM MT, to these two forms: he writes them in a sha of his own, and this
- * type is then the contract's `Pick<LevelScene, 'setHighlightAttacks' | 'setMarkPalette'>`). The forms are the
- * level's own view's (src/scenes/level/view.ts): null takes a word back, and is never handed here.
+ * The part of a scene that takes the two of the danger marks: the contract's two members (the scene builder
+ * wrote them into src/contracts/level-scene.ts in a sha of his own, as his YES of Dec 7, 2026, 12:29 AM MT
+ * said; the stand-in that stood here until then is gone, row O2090). Null takes a word back, and is never
+ * handed here.
  */
-export interface TakesMarks {
-  setHighlightAttacks?(on: boolean | null): void;
-  setMarkPalette?(word: string | null): void;
-}
+export type TakesMarks = Pick<LevelScene, 'setHighlightAttacks' | 'setMarkPalette'>;
 /** A scene as the teller takes it: the five and the two, each absent on a scene that has none. */
 export type TakesDoors = TakesDisplay & TakesMarks;
 /** A setting as its door takes it: a word, a number as the setting writes it, or a flag as on or off. */

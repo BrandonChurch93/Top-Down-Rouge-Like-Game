@@ -970,7 +970,9 @@ function weaponShape(it: DrawItem, s: PartSink): void {
   const colour = COLOUR.weapon[((Math.trunc(it.value) % n) + n) % n]!;
   const strength = it.state === 'live' && it.endAt === undefined ? 1 : 0.5;
   const r = it.size;
-  if (isGroundShape(it.look)) {
+  // The Cathedral's smoke with them, by its look and its circle (kinds.ts, SHAPES_ON_THE_GROUND; row O2110,
+  // term (d): "its stand-in is the other ground looks stand-in, nothing new drawn for it").
+  if (isGroundShape(it.look, it.shape)) {
     const alpha = ALPHA.tellFill * strength;
     switch (it.shape) {
       case 'circle':

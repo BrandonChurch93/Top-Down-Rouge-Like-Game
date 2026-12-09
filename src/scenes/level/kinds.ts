@@ -350,6 +350,16 @@ export interface DrawItem {
    */
   noCap: true | undefined;
   /**
+   * kind warning: THE EVENT IT WARNS OF. On the warning of an event of the level (model.ts, hazard: a mark
+   * that deals nothing and has no effect), the director's own word of the event, `own.event` of the hazard
+   * as it stands (src/sim/director/index.ts, EVENT_KINDS, markEvent): 'stampede' on the lane, 'ring' on the
+   * Ring and on each of its arcs, 'ambush' on a Landing ring. By it the dim and `sink.inMark` know the
+   * warning that thins the listed looks as a danger mark does (in-mark.ts, isEventMark; row O2126, the
+   * lead's rulings of Dec 8, 2026, 2:32 and 2:55 PM MT). The scene's own word: no painter reads it.
+   * Undefined where the hazard says no event, and on every other item.
+   */
+  event: string | undefined;
+  /**
    * kind hazard: THE EDGES OVER THE WEAPONS' SHAPES (the lead's rulings of Dec 6, 2026, 9:57 and 10:03 PM MT,
    * on game-plan/ENEMIES-lords.md l.31: "draw marks above weapon effects, never over the rider"; the fault:
    * the Greatsword's arc drawn over a lord's mark greyed its two lines). True on the item a danger mark is
@@ -553,7 +563,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined, spin: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
   };
 }
 
@@ -1767,9 +1777,39 @@ export function wingOpenSteps(): number {
   return Math.ceil(to);
 }
 
-/** True for a weapon's shape that lies on the ground (GROUND_SHAPE_LOOKS). */
-export function isGroundShape(look: string): boolean {
-  return GROUND_SHAPE_LOOKS.includes(look);
+/** The Cathedral of Dawn: the look of its shapes, the fusion's id (src/sim/weapons/cathedral_of_dawn.ts). */
+export const CATHEDRAL_LOOK = 'cathedral_of_dawn';
+
+/**
+ * The knight's weapons' shapes that lie on the ground by their look AND the kind of their shape, where the
+ * look alone does not say it (GROUND_SHAPE_LOOKS holds the looks that lie on the ground whatever their
+ * shape). Written as SHAPES_UNDER_THE_KNIGHT is.
+ * THE CATHEDRAL OF DAWN'S SMOKE (the keeper's row O2110; the lead's order of Dec 8, 2026, 12:09 PM MT, term
+ * (a): "known apart by what the rules say, the look and the kind of the shape, as SHAPES_UNDER_THE_KNIGHT
+ * pairs them ..., by no guess from a size or a place"): the fusion says its smoke as a circle that goes with
+ * the knight and every beam of its star, and every tell of one, as a box (cathedral_of_dawn.ts: `show(f,
+ * 'smoke', circle)`, `flash(f, 'beam…', shapeBox)`, `show(f, 'tell…', shapeBox)`), all by the one look. The
+ * circle lies with the ground looks: under the bodies, in the ground looks' one layer under their one cap
+ * (game-plan/BALANCE-weapons.md l.1211, "never draw above this opacity anywhere"), by their stand-in (term
+ * (d)), and inside a danger mark as they lie; never in the Censer's smoke's own layer (isSmokeLook is the
+ * Censer's alone; kit/addenda/049, rule 3). The boxes stay over the bodies as they were (term (b)).
+ * tests/scenes/level/cathedral-ground.test.ts reads the kinds from the rules' own shapes. To undo: an empty
+ * list.
+ */
+export const SHAPES_ON_THE_GROUND: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  [CATHEDRAL_LOOK, 'circle'],
+];
+
+/**
+ * True for a weapon's shape that lies on the ground: by its look alone (GROUND_SHAPE_LOOKS), or by its look
+ * and the kind of its shape (SHAPES_ON_THE_GROUND). The kind is the rules' own (WeaponShape.shape.kind), as
+ * the item keeps it (DrawItem.shape); asked without one, a look of the pairs is no ground look.
+ */
+export function isGroundShape(look: string, kind?: string): boolean {
+  if (GROUND_SHAPE_LOOKS.includes(look)) return true;
+  if (kind === undefined) return false;
+  for (const [l, k] of SHAPES_ON_THE_GROUND) if (l === look && k === kind) return true;
+  return false;
 }
 
 /**

@@ -3066,7 +3066,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
-    it.line = undefined; it.noCap = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.path = undefined;
+    it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.path = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -5291,6 +5291,9 @@ export class SceneModel {
       // two keys the lead named (own.gapDir, own.gapL of src/sim/director/index.ts): a need of the contract.
       it.kind = 'warning';
       it.look = warningLook(shape);
+      // The event it warns of, in the director's own word (kinds.ts, DrawItem.event; row O2126).
+      const event = h.own['event'];
+      if (typeof event === 'string') it.event = event;
       if (s.kind === 'ring') {
         // The ring's open gap: its bearing, and half its arc at the ring's middle (the gap's width over the radius).
         const gapDir = h.own['gapDir'];
@@ -6093,11 +6096,12 @@ type ShapeLayer = (typeof SHAPE_LAYER)[keyof typeof SHAPE_LAYER];
  * The place of a weapon's shape of that look and that kind of geometry: on the ground under every body
  * (kinds.ts, GROUND_SHAPE_LOOKS), under the knight and over the enemies (SHAPES_UNDER_THE_KNIGHT, R124), or
  * over the bodies, the knight and the shots as every other shape is. A ground look is on the ground whatever
- * its geometry, as before R124. The kind is the rules' own (WeaponShape.shape.kind), as the item keeps it
- * for a kept shape.
+ * its geometry, as before R124; the Cathedral of Dawn's smoke by its look and its circle (kinds.ts,
+ * SHAPES_ON_THE_GROUND; row O2110), its beams' boxes over the bodies as before. The kind is the rules' own
+ * (WeaponShape.shape.kind), as the item keeps it for a kept shape.
  */
 function shapeLayer(look: string, kind: string | undefined): ShapeLayer {
-  if (isGroundShape(look)) return SHAPE_LAYER.ground;
+  if (isGroundShape(look, kind)) return SHAPE_LAYER.ground;
   // On the ground under the danger marks (kinds.ts, SHAPES_UNDER_THE_MARKS): the Pyre Nova's ring.
   if (isShapeUnderTheMarks(look, kind)) return SHAPE_LAYER.underMarks;
   return isShapeUnderTheKnight(look, kind) ? SHAPE_LAYER.underKnight : SHAPE_LAYER.over;
