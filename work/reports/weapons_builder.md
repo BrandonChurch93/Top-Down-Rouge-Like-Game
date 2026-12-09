@@ -47,6 +47,49 @@ THE LEAD'S ORDER OF 3:31 AM, POINT (4), "say which did": NO test of the folder h
 
 NOT DONE: the cure of the fault above (ordered at 3:57 AM as its own sha over this one: begun after this record); O1060 held by the lead's order; O158 waits on O154 and O156; the next weapon of the plan's list (Weapon 4, the Longbow) is not begun.
 
+## TESTS ALONE: THE CLAUSES OF THE FIREBALL'S PLAN LINES, EACH HELD BY A TEST (the lead's order of 7:36 AM MT Dec 9, wb16: "the same sweep of Weapon 5, the Fireball")
+
+Written at 09:36:45 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. This section stands below the first one for the reason the Longbow's does.
+
+- THE SHA MEASURED: 731111413465ba8251261ad9ce950078553a793f, ONE commit over c42150a445e30cd0058f841b240c1c5f9d04c8e9 (the Longbow line, taken by the lead 8:56 AM), a line of its own; main 988badfcc1f3260a6bc346f61221a67cef699955 under it (merged under, never rebased, never forced). 30de230f (the gate's cure, held) is NOT under it.
+- FILE (tests alone, no line of the rules): tests/sim/weapons/fireball_clauses.test.ts (new, 193 tests over the six rows; its own limit by name, 120,000 ms; beds at the view of 1 by name, no test reads the view; every loop a count of ticks).
+- No stored ride moves by it (STATED: no path under src/ changes). node tools/replay.mjs NOT RUN on it.
+
+MEASURED on 73111141, alone (tree clean before and after; free 2,281 MB after). BESIDE THE RUN: nothing; I waited on its end marker.
+- 54 files (the 53 of the sweep's list: the files that name the Fireball or Hellfire Barrage, but tests/sim/weapons/made_7e_grid.test.ts, and the 27 of the folder that ride every weapon; and the new file) as the data stands (0.75): 1,586 passed and 1 expected fail of 1,587, exit 0 (09:08:08 to 09:10:28); with the ONE line 1.00 laid at l.2758 of src/data/settings.json and put back: the same 1,586 and 1 of 1,587, exit 0 (09:10:29 to 09:12:52). The one expected fail is another file's own (a test marked to fail), as before this commit: 1,393 and 1 without the new file (a probe, 08:03:44 to 08:06:09).
+- npx tsc --noEmit exit 0 (09:12:53 to 09:13:08); node tools/plan-values.mjs --check exit 0; npm run build exit 0 (09:13:08 to 09:13:39).
+- npx vitest run tests/sim/weapons: 128 files, 4,461 passed, 1 skipped, exit 0 (09:13:40 to 09:35:49). 4,268 of c42150a4 and the 193.
+NOT RUN: the whole npm test (the whole vitest list), the folder at 1.00, tests/sim/weapons/made_7e_grid.test.ts apart from the folder run, npm run bots, node tools/replay.mjs, the play proof, the page.
+
+HOW THE CLAUSES WERE FOUND (a PROBE of mine, STATED: its counts are held by no test). src/sim/weapons/fireball.ts changed a line at a time, 97 changes, 48 files run on each (1,335 tests; 08:07:15 to 08:53:03; tsc was run once beside it at about 08:17, said). THE 48 ARE NOT THE 53: the five slowest files of the list were left out of the sweep (tests/sim/weapons/fireball_quiver_spots.test.ts, comet_flail_quiver_spots.test.ts, burrower_loop.test.ts, made_7d_share_zero.test.ts, tests/world/sheets/items.test.ts), so "green" below is green on 48 files and NOT RUN on those five. 74 changes went red, 23 stayed green. The new file was then run alone on the same 97 (08:58:59 to 09:06:10): red on 88; one more of the 9 went red after the last line was added to a test (run by hand): 89 of 97.
+
+THE CLAUSES NOW HELD, each with the wrong line that was green before (0 red of 1,335) and the tests of the new file red on it now (probe, of 193; the counts of the run of 08:58:59, made before one line was added to one test and the file's header was changed):
+- l.128 "Cast 0.20 s": the cast twice as long: 138 red. (No test of the 48 held the cast's length.)
+- l.128 "a lob that always takes 0.50 s", l.358 "Attack speed": the lob shortened by Attack speed: 12 red.
+- l.333, l.345 "in a plus turned to the facing": the plus an eighth of a turn off the facing: 9 red; the plus laid the other way round (seen only with the Quiver's diagonals): 1.
+- l.333 "lands five blasts at once": the four outer blasts a tick late: 8 red.
+- l.346 "each Quiver extra throws one more ball", thrown together: the Quiver's balls a tick late: 12 red.
+- l.346 "one child blast on a diagonal", the order as built (the PICK of fireball.ts): the diagonals taken from the last: 1 red.
+- l.358 "Area scales blast radius and child offset": the radius not scaled: 12 red; the aim's radius not scaled: 6; the offset not scaled: 3; the offset halved: 16; the push scaled by Area (the plan names no Area on the push): 6.
+- l.333 "pushes", BALANCE-build.md l.112 "along the line away from the source": the push away from the knight: 12 red; the push turned to a pull: 12.
+- l.71 "keeps its cooldown full and fires on the first frame a foe enters reach": the cooldown running on with nothing in reach: 12 red.
+- BALANCE-build.md l.81 "its local hit after rider/rank bonuses, including an added shot's coefficient": the Burn laid at the row's own number: 8 red.
+- SOUND.md l.287, l.288 (the PICK of fireball.ts: the beat `land` once a landing): the beat at every blast: 6 red; on every live tick: 30.
+- A prop in a live blast (as built): no prop struck: 6 red; at half the radius: 6.
+The other tests of the file hold clauses of the same lines that other files held already, written so that the lines are whole in one file. The 8 changes the new file alone stays green on: 5 that other files hold (the hit said to a guard as coming from the blast's centre and as an area hit, 3 red of 1,335 each; the gap between the Quiver's balls doubled and halved, 11 each; the fallback of the Quiver's search, 18: the lead's ruling of Dec 7, held by other files of the 48) and the 3 below.
+
+NO BEHAVIOUR AS THE DATA STANDS (green on the 48 and on the new file; no test):
+- The cast's time not scaled under a short period, and the lob scaled by it: no row's period comes under w_fireball_anim_s (the shortest, ranks 4 and 5 with the most Attack speed, is 54 ticks).
+- The Quiver's cap counted over the blasts of every cast in place of one cast's: no two casts' blasts stand at once (below).
+
+THE GAPS AND THE READINGS, with their plan lines. Nothing is cured; each is undone by its one test.
+- GAP A, l.348 "Most bodies alive: 1 ball in flight and 1 blast (5 blasts evolved, 8 with Quiver +3)": THE LINE NAMES NO COUNT for a row before evolving WITH the Quiver. As built and as l.346 gives it ("each Quiver extra throws one more ball"): 4 balls and 4 blasts at once at every rank with the Quiver at its last rank. HELD, named as following from the rows, in the test of the blasts that stand at once (the pattern of the lead's ruling on the Longbow's GAP 1); to undo, cut the two Quiver builds from that one loop for the rows before evolving.
+- l.348 UNDER ATTACK SPEED HOLDS, with nothing to spare: the counts of the test's own titles (now held): no gain 1, 1, 1, 1, 1 and 5 by row; the Quiver 4, 4, 4, 4, 4 and 8; the same with the most Attack speed a build holds. A blast stands 54 ticks from its cast (12 the cast, 30 the lob, 12 live) and ranks 4 and 5 cast every 54 ticks at the most Attack speed, the evolved row every 56: one tick less of cooldown, or a longer live time, and two casts' blasts stand at once.
+- READING B, l.358 "Densest group within 6.0 L" beside l.67 "reaches spots whose centre is within this distance": read by l.67. A foe up to a blast's radius past 6.0 L is cast at (held: a foe past the reach that a spot at the reach's edge holds is hit; one a hair further is not and the Fireball holds).
+- SEEN, AS RULED (the lead's ruling of Dec 7, 11:53 AM, the Quiver's balls at least 1.5 radii from each other's SPOTS): a tie of spots goes to the nearer, so a tight group stands at the far edge of the first ball's blast, and the next balls, 1.5 radii from that spot, can hold the same group again. In my first draft three foes on one point were held by 3 of the cast's 4 circles (PROBE, STATED). Each foe takes of the Quiver's balls no more than quiver_extra_same_target_cap. Not a fault of the code against the ruling; said because a player sees the balls bunch on one group while other foes stand free. Held by no test of mine.
+- PICKS OF fireball.ts THE TESTS HOLD AS BUILT (none new): the spot chosen on the tick the cast starts (l.128 names no moment); the blast's circle shown as a tell from the cast and live while it hits; the first of the Quiver's diagonals an eighth of a turn on from the facing.
+- A body of the form giant or boss stands for the plan's "giants, bosses, lords" (the contract has no form lord).
+
 ## THE LONGBOW: THE LEAD'S TWO RULINGS OF 7:36 AM MT DEC 9 HELD BY TESTS (tests alone), AND HIS QUESTION ANSWERED
 
 Written at 08:03:08 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. This section stands below the first one of the file, above the Longbow's first record, for the same reason as that one.
