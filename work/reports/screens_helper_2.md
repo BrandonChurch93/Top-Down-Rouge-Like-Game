@@ -4,6 +4,78 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O2316: THE CHEST AT THE PEAK STANDS BY ITS FILE'S OWN BOX (Dec 9, 2026, 12:45 PM MT, clock read)
+
+The lead's s2l of Dec 9, 10:08 AM MT, (5): "Landing and opening keep the landing size. At the peak the chest
+stands by the files own box, and none where the file holds none ... The change from the landing size to the
+files box is a drawn move within the cards rise, never in one step; under Reduce Motion your pick, named in the
+mail. A failing test first: at every peak the chest is drawn whole and clear of every card and of the note, or
+it is not drawn." It turns his rulings of Dec 6 (2:52 AM, one chest one size; 8:38 AM, more than half covered)
+for the peak alone. One sha over 7eb51e8c: b630b9fc (code) and this record after it.
+
+- WHAT IS BUILT (src/ui/binders/chest.ts, src/ui/chest-show-look.ts):
+  1. A peak (a file that holds Skip and reward rows, read from the file as carried) keeps the box its file gives
+     the chest; the cards stand as composed (the lift `clearOfChest` is gone). The chest is not drawn where
+     anything with table words meets that box (0 such peaks today), and none where the file holds none (7).
+  2. The drawn move: at a peak the app counts, the binder lays a mark of no paint (`CHEST_SHOW_DEPTHS.from`)
+     straight under the chest with the box the chest had on the part before; the look's drawer moves the chest
+     from there to the piece as it stands in the file's box (uniform, about the middle of its foot) by a
+     smoothstep over the peak's first share `LOOK.peak.draw`, and lays the mouth's light and the pillar on the
+     chest as drawn on that step.
+  3. The landing, the opening, the rise, the locks, the calm frame and the summaries are as before.
+- RED FIRST, MEASURED: chest-peak-own-box.test.ts 158 faults of 108 peaks bound, then 0 (21 of a file with no
+  chest, 87 drawn, 0 not drawn); chest-peak-draw.test.ts red on the names, then 5 of 5 (58 peaks hold the mark,
+  14 none); chest-as-the-page-binds.test.ts 29 of 396 pages unlike, then 0.
+- A FAULT OF MINE, FOUND ON THE BUILT PAGE AND CURED IN THIS SHA: with every test of the move green the built
+  game drew no move (0 moves on all 72 steps of the peak, my probe). The page binds through `bound`
+  (src/ui/bound.ts): the file it hands the binder is the copy being written on. `isPeak` and the box the chest
+  is drawn from were read after the binder had written; the tests hand the carried file beside a copy, so they
+  read the file unwritten. Both are now read first, in `bind` and in `lay`. The new test binds every chest file
+  both ways (396 pages) and holds the two pages equal. After it, on the built page (STATED, my probe, iPad one
+  at 150): 1 move on the peak's steps 0 to 15, none from 18 on.
+- TURNED TESTS (the ruling turns them): chest-one-size.test.ts ONE WIDTH and ONE FOOT hold off the peak (the
+  printed foot lines are unchanged: the peak's files are still counted in the line); chest-lesson.test.ts lets
+  the lesson's plate give way to the chest at a peak and holds one foot off the peak.
+- PICKS:
+  (a) "within the cards rise": the show draws no rise of the cards on the peak (they stand with its file on its
+      first step), so the move takes the peak's first share, `LOOK.peak.draw` (18 of the 72 steps as the app
+      counts the peak today; STATED, my probe).
+  (b) Reduce Motion: nothing is drawn moving; the chest stands in its file's box from the peak's first step.
+  (c) The first chest's lesson (`run.teach.first_chest`) gives way to the chest in its file's box at a peak as
+      it does to a card: the upright phone, one, three and five at 100, one at 125 and at 150. The plate stood
+      through the four parts before. The other way (the plate kept, no chest on those five peaks) was not taken.
+  (d) The piece is fitted whole and centred in the file's box (the kit's open piece is higher than the composed
+      box, so it is drawn a little narrower than the box).
+- L3, A KNOWN DEPARTURE (the lead's s2l (6): "name it so in your record"): on a first chest the lesson's plate
+  is not laid at the peak where a card, or now the chest, stands in its place: 19 of 36 peaks (STATED, my probe
+  of the bound pages: the 14 of 7eb51e8c and the five of pick (c)). By the text table the peak's lesson is
+  `run.teach.first_chest`, "on the reveal, where Skip is"; LR340's `Press Collect to take it.` is
+  `run.teach.first_chest_collect`, "on the summary before Collect", and no summary is changed here.
+- SEEN ON THE BUILT PAGE (STATED; one sheet, not committed, 15 stills each proved unlike every other): iPad one
+  at 150 (before: no chest; after: the chest in its box under the card, clear); iPad one at 125 and five at 125
+  (before: the landing's chest with the card over it; after: clear); upright five at 100 (before: no chest and
+  the lesson; after: the chest, no lesson). On the move's first steps the card lies over the top of the chest
+  still at the landing's size, as the lock's last picture had it under no card: the cards come in one step at
+  the peak, as before.
+- NOT CHANGED, ASKED: the summary keeps the landing's size and the half rule, so the chest grows back in one
+  step from the peak to the summary. My pick: the summary by its file's own box too, a later sha.
+- MEASURED on b630b9fc: tsc 0, plan-values 0, build 0, carry 0, panel_rules 0, frame-faces 0, skips 0; vitest of
+  tests/ui whole and my list: 398 files, 397 passed, 0 failed, 1 skipped (tests/ui/boxed-plates.test.ts); 4,745
+  passed, 20 expected fail, 5 skipped. NOT RUN: the whole npm test, the page check, the kit's scripts.
+  MANIFEST not moved; no ride moved or stored; no carry or asked_by moved.
+
+## O2337: THE RIDE'S LEVEL AND HEALTH UNDER THE HEAD DURING THE SHOW (the lead's s2m (4); no change made)
+
+- THE LINE: research/round7/compose/look/chest/RULES.md rule 3 (l.92), "The run under the chest: the field
+  dimmed and sharp, the HUD's readouts bright above the dim (G2R-13 Part 1 points 34, 35)", and its table
+  (l.23), the readouts at "the HUD's own pins". In the layout every chest file lays the bars, the level plate,
+  the clock and the gold AFTER its `dim layer`, pinned (e.g. chest_peak_five_upright_phone.json, elements 3 to
+  13). The plan's own line names only the field: SCREENS-run.md l.20, "True play-view scale dimmed behind modal".
+- SEEN (STATED, one cut at true size of the upright phone and the iPad, the peak beside the summary): on the
+  built page the level, the health, the clock and the gold read dim on the peak and on the summary alike (the
+  summary holds no light), the iPad's slots bright; the light adds a yellow wash over them at the peak. Whether
+  the readouts are meant dim on the built page is not mine to say.
+
 ## O2294: THE CHEST'S LIGHT LIES UNDER THE HEAD (Dec 9, 2026, 10:48 AM MT, clock read)
 
 The lead's s2j of Dec 9, 7:28 AM MT, ruling (1): "where a peak holds no chest, the light of the chest does not
