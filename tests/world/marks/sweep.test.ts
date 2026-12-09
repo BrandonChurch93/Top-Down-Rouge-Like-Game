@@ -34,6 +34,21 @@
 //     steps the tell has reached.
 //   Its strike, and every mark that is no cone without a hole, are laid as without the word.
 //
+// THE EDGE'S INNER END (MARKS 175, Dec 8, 2026; the painter's pick mailed 2:08 PM MT, the lead's word of 3:12 PM
+// MT: "GO ON as you wrote, a failing test first ... my ruling on the pick itself comes with that look"; RULED
+// by the lead at 4:11 PM MT on his look at the held sheet: "(a) YES: the edge is the whole chord of the painted
+// fan and its inner end lies under the rims pale line at the round corner about the apex. (b) YES: on a cone
+// wider than a quarter turn the line carried back ends at the other sides painted line."). THE
+// FAULT: on a cone with no hole the edge ended SQUARE IN THE OPEN: at the apex while it turned, and while it
+// slid beside a side on the back line of the fan's middle, each a free end of a pale line in its dark surround
+// inside the fan, short of the rim (Castellan Vane's V1 and V5). THE LAW NOW: the edge is the WHOLE CHORD of the
+// painted fan along its line. Its inner end is carried back along the line to under the rim's pale line: at
+// the round corner about the apex, and on a fan wider than a quarter turn, where the line carried back leaves
+// the fan beside a side, at that side's painted line. Its far end, its place and its direction are what they
+// were, and so is the fill. A cone with a hole is not touched: its inner end lay under the hole's own pale line.
+// The test finds the inner end by halving on the distance outside the card (raster.ts, outside): it reads none
+// of the painter's figures.
+//
 // Written BEFORE the painter (red first). The items carry the word by hand: no builder writes it. No picture
 // is read. The cones' places and sizes are the test's own (V1's and V5's angles and reaches as the cards
 // say them, l.66 and l.110) and reach no picture of the game.
@@ -186,30 +201,48 @@ function standAt(c: Cone, t: number): Stand {
   if (t > 1 - slide) return { lam: 0, span: 2 * c.half, mu: Math.min(under, (under * (t - (1 - slide))) / slide) };
   return { lam: 0, span: (2 * c.half * (t - slide)) / (1 - 2 * slide), mu: 0 };
 }
+/**
+ * How far back from a place inside the painted fan, against a line's way, the middle of the rim's pale line
+ * lies: where the place is `under` outside the card (raster.ts, outside: the true distance). Found by halving:
+ * the distance outside a shape with no dent grows no slower the farther a straight way leaves it, so the way
+ * crosses that distance once. None of the painter's figures is read.
+ */
+function carriedBack(c: Cone, x: number, y: number, line: number): number {
+  const card = cardOf(c);
+  let lo = 0;
+  let hi = 2 * (c.r + under) + 1;
+  for (let i = 0; i < 64; i++) {
+    const mid = (lo + hi) / 2;
+    if (outside(card, x - Math.cos(line) * mid, y - Math.sin(line) * mid) <= under) lo = mid;
+    else hi = mid;
+  }
+  return lo;
+}
 /** The edge's middle line at a share, from its near end to its far end. */
 function lineAt(c: Cone, t: number, turn: 1 | -1): { ax: number; ay: number; bx: number; by: number } {
   const st = standAt(c, t);
   const from = c.dir - turn * c.half;
   const far = c.dir + turn * c.half;
-  // How far behind the apex and beyond the card's reach a line beside a side runs inside the painted outline.
-  // A side of a cone with a hole ends on the hole with a round corner: the line runs that far short of it.
-  const back = (off: number): number => c.hole > 0 ? c.hole - Math.sqrt(Math.max(0, under * under - off * off)) : -Math.min(Math.sqrt(Math.max(0, under * under - off * off)), off / Math.tan(c.half));
+  // How far beyond the card's reach a line beside a side runs inside the painted outline; and how far short
+  // of the hole: a side of a cone with a hole ends on the hole with a round corner. With no hole the line is
+  // carried back from beside the apex to under the rim's pale line (MARKS 175; the head of this file).
+  const back = (off: number, line: number, across: number): number => c.hole > 0 ? c.hole - Math.sqrt(Math.max(0, under * under - off * off)) : -carriedBack(c, c.x + Math.cos(across) * off, c.y + Math.sin(across) * off, line);
   const fore = (off: number): number => c.r + Math.sqrt(Math.max(0, under * under - off * off));
   if (st.lam > 0) {
     const at = frame(c, from, from - turn * (Math.PI / 2));
-    const [ax, ay] = at(back(st.lam), st.lam);
+    const [ax, ay] = at(back(st.lam, from, from - turn * (Math.PI / 2)), st.lam);
     const [bx, by] = at(fore(st.lam), st.lam);
     return { ax, ay, bx, by };
   }
   if (st.mu > 0) {
     const at = frame(c, far, far + turn * (Math.PI / 2));
-    const [ax, ay] = at(back(st.mu), st.mu);
+    const [ax, ay] = at(back(st.mu, far, far + turn * (Math.PI / 2)), st.mu);
     const [bx, by] = at(fore(st.mu), st.mu);
     return { ax, ay, bx, by };
   }
   const head = from + turn * st.span;
-  // Turning: from the apex, or from under the hole's edge, out to under the rim.
-  const near = c.hole > 0 ? c.hole - under : 0;
+  // Turning: from under the rim's pale line behind the apex, or from under the hole's edge, out to under the rim.
+  const near = c.hole > 0 ? c.hole - under : -carriedBack(c, c.x, c.y, head);
   return { ax: c.x + Math.cos(head) * near, ay: c.y + Math.sin(head) * near, bx: c.x + Math.cos(head) * (c.r + under), by: c.y + Math.sin(head) * (c.r + under) };
 }
 const toLine = (l: { ax: number; ay: number; bx: number; by: number }, x: number, y: number): number => {
@@ -405,6 +438,212 @@ describe("a swept cone's edge: the line (cure a)", () => {
       // A place on the crescent well aside of the edge (the edge stands on the middle line at half the tell).
       for (const side of [-1, 1]) expect(on(mine, c.x + Math.cos(c.dir + side * c.half * 0.6) * r, c.y + Math.sin(c.dir + side * c.half * 0.6) * r)).toBe(0);
     });
+  }
+});
+
+describe("a swept cone's edge: its inner end is carried back to under the rim's pale line (MARKS 175)", () => {
+  const TELL = 75;
+  /** The two ends of a box on its middle line: the one nearer the cone's apex first. */
+  const endsOf = (c: Cone, p: Part): [{ x: number; y: number }, { x: number; y: number }] => {
+    const hx = (Math.cos(p.rot) * p.sx) / 2;
+    const hy = (Math.sin(p.rot) * p.sx) / 2;
+    const ends = [{ x: p.x - hx, y: p.y - hy }, { x: p.x + hx, y: p.y + hy }];
+    ends.sort((a, b) => Math.hypot(a.x - c.x, a.y - c.y) - Math.hypot(b.x - c.x, b.y - c.y));
+    return [ends[0]!, ends[1]!];
+  };
+  /** The edge's pale line and its surround at a tick of a tell of 75, or null where the fade has left none. */
+  const edgeAt = (c: Cone, i: number, word: string): { pale: Part; dark: Part } | null => {
+    const strength = strengthAt(i / TELL);
+    if (!(strength > 0)) return null;
+    const parts = swept(c, i / TELL, word);
+    const pale = parts.filter((p) => p.colour === n.palette.bright && Math.abs(p.alpha - strength) < EPS);
+    const dark = parts.filter((p) => p.colour === n.edge && Math.abs(p.alpha - strength) < EPS);
+    expect(pale.length, `tick ${i}`).toBe(1);
+    expect(dark.length, `tick ${i}`).toBe(1);
+    return { pale: pale[0]!, dark: dark[0]! };
+  };
+
+  it('a guard against a green for nothing: the search finds the round corner behind a narrow cone\'s apex and the far side\'s painted line behind a wide one\'s; the apex itself lies under no rim', () => {
+    const thin = PIES.thin!;
+    const v5 = PIES.v5!;
+    // A narrow cone's middle line carried back: the round corner about the apex, as far behind it as the rim lies outside the card.
+    expect(carriedBack(thin, thin.x, thin.y, thin.dir)).toBeCloseTo(under, 9);
+    // V5 is wider than a quarter turn: its entering side's line carried back leaves the fan beside the far side, farther off.
+    const back = carriedBack(v5, v5.x, v5.y, v5.dir - v5.half);
+    expect(back).toBeCloseTo(under / Math.sin(2 * v5.half), 9);
+    expect(back).toBeGreaterThan(under * 1.5);
+    for (const c of Object.values(PIES)) {
+      expect(outside(cardOf(c), c.x, c.y)).toBe(0);
+      expect(under).toBeGreaterThan(w.pale * 4);
+    }
+  });
+
+  for (const [name, c] of Object.entries(PIES)) {
+    for (const [word, turn] of WAYS) {
+      it(`${name}, "${word}": at every tick of a tell of 75 both ends of the pale line lie on the middle of the rim's pale line: no end of it stands in the open`, () => {
+        const card = cardOf(c);
+        let seen = 0;
+        for (let i = 0; i <= TELL; i += 1) {
+          const edge = edgeAt(c, i, word);
+          if (edge === null) continue;
+          seen += 1;
+          const [near, far] = endsOf(c, edge.pale);
+          expect(Math.abs(outside(card, near.x, near.y) - under), `tick ${i}: the inner end lies ${outside(card, near.x, near.y).toFixed(4)} L outside the card, the rim's pale line ${under.toFixed(4)} L`).toBeLessThanOrEqual(1e-6);
+          expect(Math.abs(outside(card, far.x, far.y) - under), `tick ${i}: the far end`).toBeLessThanOrEqual(1e-6);
+        }
+        expect(seen).toBeGreaterThan(TELL * (1 - SWEEP.fadeOf) - 1);
+      });
+
+      it(`${name}, "${word}": its far end, its place and its direction are what they were: through the apex while it turns, beside the side at the stand's distance while it slides, out to under the rim`, () => {
+        const from = c.dir - turn * c.half;
+        const end = c.dir + turn * c.half;
+        for (let i = 0; i <= TELL; i += 1) {
+          const edge = edgeAt(c, i, word);
+          if (edge === null) continue;
+          const st = standAt(c, i / TELL);
+          const [, far] = endsOf(c, edge.pale);
+          // The place the line passes beside the apex (the apex itself while it turns), and its far end, by the stand alone.
+          let through: [number, number];
+          let reach: [number, number];
+          if (st.lam > 0 || st.mu > 0) {
+            const off = st.lam > 0 ? st.lam : st.mu;
+            const at = st.lam > 0 ? frame(c, from, from - turn * (Math.PI / 2)) : frame(c, end, end + turn * (Math.PI / 2));
+            through = at(0, off);
+            reach = at(c.r + Math.sqrt(Math.max(0, under * under - off * off)), off);
+          } else {
+            const head = from + turn * st.span;
+            through = [c.x, c.y];
+            reach = [c.x + Math.cos(head) * (c.r + under), c.y + Math.sin(head) * (c.r + under)];
+          }
+          expect(Math.hypot(far.x - reach[0], far.y - reach[1]), `tick ${i}: the far end`).toBeLessThanOrEqual(1e-9);
+          const len = Math.hypot(reach[0] - through[0], reach[1] - through[1]);
+          const ux = (reach[0] - through[0]) / len;
+          const uy = (reach[1] - through[1]) / len;
+          // The box's own middle line lies on the line from that place to the far end.
+          expect(Math.abs((edge.pale.x - through[0]) * uy - (edge.pale.y - through[1]) * ux), `tick ${i}: the line's place`).toBeLessThanOrEqual(1e-9);
+          expect(Math.abs(Math.cos(edge.pale.rot) * uy - Math.sin(edge.pale.rot) * ux), `tick ${i}: the line's direction`).toBeLessThanOrEqual(1e-9);
+          // That place lies on the line, between its two ends: no nearer its far end than its inner end is.
+          const [near] = endsOf(c, edge.pale);
+          expect((through[0] - near.x) * ux + (through[1] - near.y) * uy, `tick ${i}: the line passes the place beside the apex`).toBeGreaterThanOrEqual(-1e-9);
+        }
+      });
+
+      it(`${name}, "${word}": the surround is the line's box the surround longer at each end and broader at each side, about the same middle, and no corner of it lies outside the painted outline`, () => {
+        const card = cardOf(c);
+        for (let i = 0; i <= TELL; i += 1) {
+          const edge = edgeAt(c, i, word);
+          if (edge === null) continue;
+          expect(edge.dark.sx, `tick ${i}`).toBeCloseTo(edge.pale.sx + w.surround * 2, 9);
+          expect(edge.dark.sy, `tick ${i}`).toBeCloseTo(edge.pale.sy + w.surround * 2, 9);
+          expect(Math.hypot(edge.dark.x - edge.pale.x, edge.dark.y - edge.pale.y), `tick ${i}`).toBeLessThanOrEqual(1e-9);
+          expect(edge.dark.rot, `tick ${i}`).toBe(edge.pale.rot);
+          for (const q of corners(edge.dark)) expect(outside(card, q.x, q.y), `tick ${i}: a corner of the surround`).toBeLessThanOrEqual(n.outsetL + EPS);
+          // The pale line's own corners lie under the rim's pale line or inside it.
+          for (const q of corners(edge.pale)) expect(outside(card, q.x, q.y), `tick ${i}: a corner of the line`).toBeLessThanOrEqual(under + w.pale / 2 + EPS);
+        }
+      });
+    }
+
+    it(`${name}: carried back the inner end lies behind the apex at every tick of the turn, at the round corner where both sides lie no more than a quarter turn from the line, else beside a side and farther off`, () => {
+      for (const [word, turn] of WAYS) {
+        const from = c.dir - turn * c.half;
+        let round = 0;
+        let beside = 0;
+        for (let i = 0; i <= TELL; i += 1) {
+          const edge = edgeAt(c, i, word);
+          const st = standAt(c, i / TELL);
+          if (edge === null || st.lam > 0 || st.mu > 0) continue;
+          const [near] = endsOf(c, edge.pale);
+          const head = from + turn * st.span;
+          const along = (near.x - c.x) * Math.cos(head) + (near.y - c.y) * Math.sin(head);
+          expect(along, `tick ${i}`).toBeLessThan(0);
+          if (Math.max(st.span, 2 * c.half - st.span) <= Math.PI / 2 + EPS) { round += 1; expect(-along, `tick ${i}: at the round corner`).toBeCloseTo(under, 9); }
+          else { beside += 1; expect(-along, `tick ${i}: beside a side`).toBeGreaterThan(under); }
+        }
+        expect(round).toBeGreaterThan(0);
+        // Castellan Vane's two fans are wider than a quarter turn: there the line leaves the fan beside a side too.
+        if (2 * c.half > Math.PI / 2) expect(beside).toBeGreaterThan(0);
+        else expect(beside).toBe(0);
+      }
+    });
+  }
+
+  // A fan near a half turn (no card of the game is so wide; the cone is the test's own): carried back, the line
+  // runs beside the other side past that side's whole reach, and ends at the round corner of its far end.
+  for (const [word, turn] of WAYS) {
+    it(`a fan of 176 degrees, "${word}": at every tick both ends of the pale line lie on the middle of the rim's pale line, the inner end at some ticks at the round corner of the other side's far end`, () => {
+      const c: Cone = { x: -0.3, y: 0.8, r: 1.2, half: 88 * DEG, dir: 1.1, hole: 0 };
+      const card = cardOf(c);
+      let seen = 0;
+      let corner = 0;
+      let apex = 0;
+      for (let i = 0; i <= TELL; i += 1) {
+        const edge = edgeAt(c, i, word);
+        if (edge === null) continue;
+        seen += 1;
+        const [near, far] = endsOf(c, edge.pale);
+        expect(Math.abs(outside(card, near.x, near.y) - under), `tick ${i}: the inner end lies ${outside(card, near.x, near.y).toFixed(4)} L outside the card, the rim's pale line ${under.toFixed(4)} L`).toBeLessThanOrEqual(1e-6);
+        expect(Math.abs(outside(card, far.x, far.y) - under), `tick ${i}: the far end`).toBeLessThanOrEqual(1e-6);
+        // The far ends of the two sides, and the apex: which round corner the inner end lies on.
+        for (const side of [c.dir - turn * c.half, c.dir + turn * c.half]) {
+          if (Math.abs(Math.hypot(near.x - c.x - Math.cos(side) * c.r, near.y - c.y - Math.sin(side) * c.r) - under) <= 1e-6) corner += 1;
+        }
+        if (Math.abs(Math.hypot(near.x - c.x, near.y - c.y) - under) <= 1e-6) apex += 1;
+      }
+      expect(seen).toBeGreaterThan(TELL * (1 - SWEEP.fadeOf) - 1);
+      expect(corner).toBeGreaterThan(0);
+      expect(apex).toBeGreaterThan(0);
+    });
+  }
+
+  for (const [name, c] of Object.entries(BANDS)) {
+    it(`${name}: a cone with a hole is not touched: while it turns the inner end lies under the hole's own pale line`, () => {
+      for (const [word] of WAYS) {
+        let seen = 0;
+        for (let i = 0; i <= TELL; i += 1) {
+          const edge = edgeAt(c, i, word);
+          const st = standAt(c, i / TELL);
+          if (edge === null || st.lam > 0 || st.mu > 0) continue;
+          seen += 1;
+          const [near, far] = endsOf(c, edge.pale);
+          expect(Math.hypot(near.x - c.x, near.y - c.y), `tick ${i}`).toBeCloseTo(c.hole - under, 9);
+          expect(Math.hypot(far.x - c.x, far.y - c.y), `tick ${i}`).toBeCloseTo(c.r + under, 9);
+        }
+        expect(seen).toBeGreaterThan(0);
+      }
+    });
+
+    // THE SAME FAULT SOUGHT ON THE CONE WITH THE HOLE (MARKS 176, Dec 8, 2026; the painter's own row after the
+    // lead's ruling of 4:11 PM MT on MARKS 175). The clause above holds the inner end by the painter's own
+    // reckoning (the hole less `under`); this one MEASURES both ends by the distance outside the card
+    // (raster.ts, outside: inside the pocket, how far from the hole's edge), while the edge turns AND while
+    // it slides beside a side. No end may stand in the open: each lies under the middle of a pale line of the
+    // painted outline, the inner end the hole's, the far end the rim's.
+    for (const [word] of WAYS) {
+      it(`${name}, "${word}": at every tick of a tell of 75 both ends of the pale line lie under the middle of a pale line of the outline, turning and sliding: no end of it stands in the open (MARKS 176)`, () => {
+        const card = cardOf(c);
+        // A guard against a green for nothing: the measure sees the pocket. The apex stands in the open, far
+        // from any line; the hole's edge on the cone's middle lies on the card.
+        expect(outside(card, c.x, c.y)).toBeGreaterThan(under * 2);
+        expect(outside(card, c.x + Math.cos(c.dir) * c.hole, c.y + Math.sin(c.dir) * c.hole)).toBeLessThanOrEqual(EPS);
+        let turning = 0;
+        let sliding = 0;
+        for (let i = 0; i <= TELL; i += 1) {
+          const edge = edgeAt(c, i, word);
+          if (edge === null) continue;
+          const st = standAt(c, i / TELL);
+          if (st.lam > 0 || st.mu > 0) sliding += 1; else turning += 1;
+          const [near, far] = endsOf(c, edge.pale);
+          expect(Math.abs(outside(card, near.x, near.y) - under), `tick ${i}: the inner end lies ${outside(card, near.x, near.y).toFixed(4)} L outside the card, the pale line ${under.toFixed(4)} L`).toBeLessThanOrEqual(1e-6);
+          expect(Math.abs(outside(card, far.x, far.y) - under), `tick ${i}: the far end lies ${outside(card, far.x, far.y).toFixed(4)} L outside the card`).toBeLessThanOrEqual(1e-6);
+          // The inner end lies at the hole, the far end at the rim: not both at one line.
+          expect(Math.hypot(near.x - c.x, near.y - c.y), `tick ${i}`).toBeLessThan(c.hole + under + EPS);
+          expect(Math.hypot(far.x - c.x, far.y - c.y), `tick ${i}`).toBeGreaterThan(c.r - EPS);
+        }
+        expect(turning).toBeGreaterThan(0);
+        expect(sliding).toBeGreaterThan(0);
+      });
+    }
   }
 });
 

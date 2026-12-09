@@ -25,7 +25,7 @@ import type { GroundRect, HiddenDanger } from './hidden-mark';
 import { WashGate, WASH_TURN } from './wash';
 import { DIM_MODES, DIM_TURN, turnDim } from './dim';
 import type { DimMode } from './dim';
-import { hazardsOf, inMark, markOutsetL, markOver, shotClearL } from './in-mark';
+import { hazardsOf, inMark, isThinningMark, markOutsetL, markOver, shotClearL } from './in-mark';
 import { FlatPicture } from './flat-picture';
 import { GroundCap, SMOKE_SHOWN, SMOKE_TURN } from './ground-cap';
 import { GrownBoxes, LaidBoxes } from './laid-box';
@@ -103,15 +103,19 @@ export const GROUND_LAYER = 'ground looks';
 export const SMOKE_LAYER = 'smoke of the Censer';
 
 /** True for an item of the list that is laid in the ground looks' layer. */
-/** Whether a list holds a danger mark or a drawn enemy missile at all (in-mark.ts, inMark: what counts). */
+/**
+ * Whether a list holds a danger mark, an event's warning that counts as one (row O2126) or a drawn enemy
+ * missile at all (in-mark.ts, inMark: what counts).
+ */
 function holdsMark(list: readonly DrawItem[]): boolean {
-  for (const it of list) if ((it.kind === 'hazard' && it.line !== true) || it.kind === 'shot') return true;
+  for (const it of list) if (isThinningMark(it) || it.kind === 'shot') return true;
   return false;
 }
 
 function isGroundLook(it: DrawItem): boolean {
   // But the light of the wing sweep, which is listed outside the cap (kinds.ts, DrawItem.noCap).
-  return it.kind === 'shape' && isGroundShape(it.look) && it.noCap !== true;
+  // By the look, or by the look and the kind of the shape (kinds.ts, SHAPES_ON_THE_GROUND: the Cathedral's smoke).
+  return it.kind === 'shape' && isGroundShape(it.look, it.shape) && it.noCap !== true;
 }
 
 /** True for an item of the list that is the Censer's smoke (kinds.ts, isSmokeLook): of the ground looks. */
@@ -1461,8 +1465,9 @@ export class LevelView implements LevelScene {
       const sink = this.stencilSinkNow();
       const clear = this.shotClear;
       for (const it of this.dimMarks) {
-        // A mark's second item (kinds.ts, DrawItem.line) is the mark the first already said (in-mark.ts, inMark).
-        if (it.kind === 'hazard') { if (it.line !== true) layItem(it, sink); }
+        // A mark's second item (kinds.ts, DrawItem.line) is the mark the first already said, and an event's
+        // warning that counts is laid by its own painter as a mark is (in-mark.ts, isThinningMark; row O2126).
+        if (isThinningMark(it)) layItem(it, sink);
         else if (it.kind === 'shot') this.part('discBig', it.x, it.y - this.shotLift, clear, clear, 0, WHITE, 1, 0, 0, 0);
       }
       this.stencilling = false;
