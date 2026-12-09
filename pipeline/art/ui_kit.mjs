@@ -426,6 +426,10 @@ export const LAID_BY_CODE = {
   // where a chest's names stand on it. NOT WIRED: the kept ribbon stays until the third screens helper has wired every place,
   // and nothing is wired before the lead has looked (his word of Dec 6, 2026, 10:42 AM MT).
   'section.strip.iron.tall': { screens: ['chest'], what: 'part', by: 'src/ui/compose.ts, where a chest\'s names stand on the ribbon (the layouts of chest); the lead\'s row of Dec 6, 2026, 10:17 AM MT, and his word of 10:42 AM MT' },
+  // KIT 120: the chest's ribbon with no rivets, the tall chest ribbon with the field of another stretch of itself laid over each
+  // stud and its shade (assets-src/ui-kit/bare/make.py): to be laid in the place of `section.strip.iron.tall` on the chest, where
+  // the approved picture shows a ribbon with no rivets (the look sample's line chest.282). NOT WIRED and not approved: see NOT_DRAWN_YET.
+  'section.strip.iron.tall.bare': { screens: ['chest'], what: 'part', by: 'the chest\'s binder or the composer\'s table of tall kinds, where a chest\'s names stand on the ribbon (the layouts of chest); the look sample\'s line chest.282, and the lead\'s yes of Dec 9, 2026, 2:15 PM MT, (B)' },
   // KIT 85: the close mark in a light ink, the dark mark `icon.close`'s own picture drawn by code in the ink of the kit's other
   // light copies (kit.json, `copy_of`, `ink`): for the kit's dark icon box, where the dark mark is 1.26 to 1 on the face and is
   // nearly lost (KIT 82, fault 5; the lead's word of Dec 6, 2026, 2:32 PM MT: "icon.close.light, a copy by code in the light ink
@@ -739,6 +743,10 @@ export const NOT_DRAWN_YET = {
   'light.ray.not_approved': { by: A_RULED, proof: 'the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "the show\'s lights are meshes filled in code, no kit picture"; no row of the register names it and no file of code under src does', until: 'the Treasure show draws its rays from this picture' },
   'icon.chevrons.danger': { by: A_RULED, proof: 'src/ui/edge-marker.ts lays the attack-entry chevron from the composed marker of the carried HUD, not from this row; the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "named in src/ui/part-edges.json alone"; no row of the register names it and no file of code under src does', until: 'the HUD\'s painter lays the chevron from this picture' },
   'icon.guide_arrow.elite': { by: A_RULED, proof: 'src/ui/edge-marker.ts lays the elite\'s marker as "a dark rounded square by code with the tool\'s icon.guide_arrow", not from this row; the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "named in src/ui/part-edges.json alone"; no row of the register names it and no file of code under src does', until: 'the HUD\'s painter lays the elite\'s marker from this picture' },
+  // KIT 120: the chest's ribbon with no rivets, a working look no code lays yet (the lead's yes of Dec 9, 2026, 2:15 PM MT, (B): "you and
+  // the screens helper who lays the ribbon decide between you"). By the rule of this list it is of the menus until the rev that lays it,
+  // and it is taken off IN THAT REV: the base of a ride does not grow by a picture no ride draws.
+  'section.strip.iron.tall.bare': { by: 'the rule of this list (' + A_RULED + '), kept for a row that came after it: the lead\'s yes of Dec 9, 2026, 2:15 PM MT, (B), a working look under the guard', proof: 'the composer draws the chest\'s ribbon as section.strip.iron.tall (src/ui/tail-plates.json `tall`, read by src/ui/strip-words.ts `tallKinds`); no row of the register names it and no file of code under src does', until: 'the chest\'s binder, or the composer\'s table of tall kinds, lays the chest\'s ribbon as this picture' },
   // KIT 110 held the cut of a chosen tile for the chest's locks (well.art.chosen.lock) here, "not drawn yet". KIT 111 took it off
   // BEFORE the binder's piece joins (the lead, Dec 7, 2026, 8:07 PM MT: "YES, the child first, the lock held for a ride"): that
   // binder gives a tile the name where the register holds the row and builds the name from pieces (src/ui/binders/chest.ts

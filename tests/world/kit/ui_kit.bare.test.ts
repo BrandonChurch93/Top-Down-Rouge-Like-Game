@@ -10,7 +10,8 @@
 //   - the file that ships is the script's, byte for byte, and the script finds it what the tall ribbon gives now,
 //     with no free stud on it;
 //   - NO RIDE HOLDS IT YET: the chest waits for it, no code lays it, so it stands on NOT_DRAWN_YET and is of the
-//     menus until the rev that lays it (KIT 107's rule), and the table of a ride's base does not name it;
+//     menus until the rev that lays it (KIT 107's rule), and the table of a ride's base names it on the list of what
+//     is let go alone;
 //   - its face is MEASURED, not copied: with no stud the face begins nearer the rim than the tall ribbon's, at both
 //     ends; up and down it is the tall ribbon's.
 import { spawnSync } from 'node:child_process';
@@ -58,7 +59,7 @@ describe('the chest\'s ribbon with no rivets, the tall ribbon\'s own px, a worki
     expect(Buffer.from(made.files.get(row.file)!).equals(Buffer.from(made.files.get(parts[TALL]!.file)!))).toBe(false);
   });
 
-  it('NO RIDE HOLDS IT YET: the chest waits for it, no code lays it, it is of the menus, and the table of a ride\'s base does not name it', () => {
+  it('NO RIDE HOLDS IT YET: the chest waits for it, no code lays it, it is of the menus, and the table of a ride\'s base names it as let go alone', () => {
     const row = parts[BARE]!;
     expect(row).toBeDefined();
     expect((LAID_BY_CODE as Record<string, { screens: string[]; what?: string }>)[BARE]).toMatchObject({ screens: ['chest'], what: 'part' });
@@ -68,7 +69,10 @@ describe('the chest\'s ribbon with no rivets, the tall ribbon\'s own px, a worki
     expect(notYet).toBeDefined();
     for (const word of ['by', 'proof', 'until'] as const) expect(notYet[word].length, word).toBeGreaterThan(0);
     expect(row.hold).toBe(HOLDS.at(-1));
-    expect(readFileSync(join(ROOT, SRC, 'BASE-TABLE.md'), 'utf8').includes(row.file)).toBe(false);
+    // The table of a ride's base names it on the list of what is let go alone: every line that holds its file says why.
+    const named = readFileSync(join(ROOT, SRC, 'BASE-TABLE.md'), 'utf8').split('\n').filter((line) => line.includes(row.file));
+    expect(named.length).toBe(1);
+    expect(named[0]).toContain('NOT_DRAWN_YET');
   });
 
   it('its face is measured on its own picture: nearer the rim than the tall ribbon\'s at both ends, the tall ribbon\'s up and down', () => {
