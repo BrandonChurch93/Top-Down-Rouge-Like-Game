@@ -1,5 +1,11 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 10:30 PM MT, Dec 8: rev 197 in the making; not out yet (a note for the push of the half hour)
+
+- STATED by the lead (his mail of 10:23 PM MT, thing 130): rev 196, 44ec5dda13d320df28aed460418b7cf56ef427af, is measured and taken for the round after in the place of d44a63f3; his yes to its picks; O2168's owner is the lead until he rules.
+- IN REV 197, not pushed yet: four mails, each kept as a file: the lead's things 129 (10:02 PM) and 130 (10:23 PM MT), the contract's builder's of 10:13 PM MT, the screens app's builder's of 10:17 PM MT. The body of the rev was run once for the first three (MEASURED by its script: it ended 0) and is being run again with thing 130; the counts of the rev are not final and are not said here.
+- NOT DONE: the rev's commit, its push, my own list on its sha, the hand-in, the owners' mails. No whole run; no fetch typed since the one of 10:05 PM MT.
+
 ## 10:07 PM MT, Dec 8: OWED rev 196 handed in; three owners mailed; thing 129 opens rev 197
 
 - HAND-IN (mailed to the lead at 10:06 PM MT): rev 196 is 44ec5dda13d320df28aed460418b7cf56ef427af on `agent/phase2-map`, pushed 10:05 PM MT: one commit over rev 195 d44a63f3, `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` does not move; no ride is stored or moved by me.
