@@ -4,7 +4,7 @@ Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mou
 
 ## LAND 8, PIECE 3: what each part of unit land-8 needs to be built (the lead's order of 1:51 PM MT, Dec 9, 2026, point 4)
 
-Written 4:13 PM to 4:20 PM MT, Dec 9, 2026. The parts are the 38 rows of `parts/PARTS.json` whose unit is
+Written 4:13 PM to 4:17 PM MT, Dec 9, 2026 (the end is its first commit's push, read from the clock). The parts are the 38 rows of `parts/PARTS.json` whose unit is
 `land-8` (MEASURED by a script on the file: 22 bodies, 12 attacks, 1 land_ground, 1 scene_stand_in, 2 music
 lines). "Behaviour" is what the rules do in a ride today; "data" is what `src/data/` holds; "picture" is the
 part's state in the register. No picture of this land is judged here: the look waits for Brandon's word on the
