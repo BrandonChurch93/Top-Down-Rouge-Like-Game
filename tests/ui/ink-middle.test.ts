@@ -71,6 +71,8 @@ interface Read { file: string; text: string; plate: string; unit: number; offY: 
 interface Pair { file: string; text: string; unit: number; offX: number }
 const read: Read[] = [];
 const pairs: Pair[] = [];
+/** The files that lay a stat's plate inside another element (the list that scrolls). */
+const deep = new Set<string>();
 const left: Record<Class, number> = { unseen: 0, dash: 0, lines: 0, edge: 0, top: 0, bare: 0, panel: 0, seat: 0, unmeasured: 0 };
 const seen = new Set<string>();
 
@@ -163,11 +165,13 @@ beforeAll(async () => {
       }
       if (!STAT_FOLDERS.includes(folder)) continue;
       // A stat's plate holds its icon, its rule, then its label and its figure. The room right of the icon: from the last thing drawn before the words to the plate's inner right edge.
-      for (const el of file.elements) {
+      // AT ANY DEPTH: where the results do not fit their window the files lay the stats' plates inside the list that scrolls (seven files at Text 125 and 150 on the phones).
+      for (const el of flat) {
         const kids = (el as { children?: LayoutElement[] }).children ?? [];
         if (el.part !== STAT_PLATE || !kids.some((kid) => kid.icon !== undefined && kid.text_key === undefined && (kid as { text?: unknown }).text === undefined)) continue;
         const mine = kids.map((kid) => where.get(kid)).filter((k): k is number => k !== undefined && across.has(k));
         if (mine.length === 0) continue;
+        if (!file.elements.includes(el)) deep.add(`${folder}/${name}`);
         const first = Math.min(...mine);
         const centre = { x: midX(items[first]!.rect), y: midY(items[first]!.rect) };
         let p = -1;
@@ -220,6 +224,8 @@ describe('a word in the middle of its plate stands there by its ink', () => {
   }, INK_MS);
 
   it('across: on a stat\'s plate the label and the figure stand, as one, in the middle of the room right of the icon, within half a point', () => {
+    expect(deep.size).toBeGreaterThan(0);
+    expect(pairs.some((r) => deep.has(r.file))).toBe(true);
     const faults = pairs.filter((r) => Math.abs(r.offX) > HALF_PT * r.unit + HAIR_PX).sort((a, b) => Math.abs(b.offX / b.unit) - Math.abs(a.offX / a.unit))
       .map((r) => `${r.file}: "${r.text}": ${pt(r.offX, r.unit)} off the middle`);
     expect(told(faults)).toEqual(told([]));
