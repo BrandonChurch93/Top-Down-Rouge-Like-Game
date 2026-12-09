@@ -2,6 +2,43 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 9, 2026, 4:09 PM MT: O2349, THE DARKENED ROW OF THE SETTINGS: THE CHECK MISREAD ITS FACE (piece 5; local over ff0ea0e73, main 988badfcc; no file of src moves)
+
+WHAT WAS OWED FROM THE ENTRY OF 3:12 PM
+- THE WHOLE RUN OF ff0ea0e73 (piece 4; that entry was committed before it): MEASURED alone, niced, 3:13:29 to 3:41:09 PM: plan-values 0, tsc 0, build 0, skips 0; my own 2 files, 10 passed; tests/ui + tests/app in ONE run, 405 files: 404 passed, 0 failed, 1 skipped (5,108 tests passed, 5 expected fail, 6 skipped, 1 todo); tests/tools 35 files, 692 passed. Pushed 3:41 PM; TAKEN by the lead 3:52 PM for B2 as a working look.
+
+THE ROW. Settings, upright phone, Text 125, the fixed look `slider_forced_zero`: the label and the value of the screen shake over the knob, on the row drawn darkened (it cannot be used with Reduce Motion on), read "3 px too LOW".
+
+WHAT IT IS (MEASURED on the built page of ff0ea0e73, 3:43 PM, and on the pixels of two stills of it)
+- The row's box begins at 1662. On every lit row of the screen the page's walk reads the face 8 px in; on the darkened row 3 px in. The pixels down the top edge: lit, the band's dark rows about 58 and the face about 13 (a step of about 45); darkened, the band about 26 and the face about 6 (a step of about 20). The walk asks a step of 40 (tests/ui/words-middle-inpage.js `STEP`), so on the darkened row it runs on through the band to the rim. The band is the same on both: the kit's table of the frames' faces (src/ui/frame-faces.json, 9 rows of the picture, 8 px as laid) is right.
+- The words are laid in the middle of the room between the face the table tells and the knob (src/ui/strip-words.ts `capsOnPlates`, the cure of Dec 8): room 1670 to 1902, middle 1786; the body of the capitals 1719 to 1854, middle 1786.5: half a pixel. The 3 px were the check's, not the laying's.
+- CORRECTION OF MY OWN DETOUR. The entry of 12:00 PM guessed "the check's walk reads a dimmed frame's face higher than a lit one's". At 3:44 PM I tried it on a KEPT look (the row made lit in the kept items) and the reading stayed 3, and I took the guess for wrong and looked for a fault in the laying. That trial said nothing: a kept look carries the face as the page READ it, so a change of the kept items cannot move it. The pixels settle it: the guess of 12:00 PM was right.
+- A SECOND FLAW OF THE CHECK, HIDDEN BEHIND THE FIRST. At Text 100 on the upright phone the same row read 0.3 and was not off, by two errors that cancelled: the face 2.5 px too high, and the LINE of the row taken 4 px too high. The judge took the line of the words whose INK ends lowest; the value "(...)" in brackets, smaller than the label beside it, ends lowest by its bracket, and its higher line was read as the row's. With the face cured alone the row would have turned off at Text 100 (-2.2) by the check's own second error. Both are cured together.
+
+WHAT THE PIECE HOLDS (the check's change, each clause failing first; RED c15c13c1d, CURE e7508cafc)
+1. THE FACE OF A FRAME THE KIT TELLS. tests/ui/words-middle.mjs: `toldFace(piece, rect, register, frames)` tells the first and the last row of a frame's face as the composer lays it; the judge takes a seventh thing, `frames` (the parts of src/ui/frame-faces.json), and a walk that ran MORE THAN A PIXEL past the told face, up or down, is held to it. A walk that stopped at the face or inside it stands. tests/ui/words-middle-page-check.mjs hands the table.
+2. THE LINE OF A ROW is the lowest line of all its words, whichever word's ink ends lowest.
+- The four new clauses of tests/ui/words-middle.test.ts: (a) the judge tells the face as the composer does (`frameRows` of the part as laid), of all 11 parts of the table, at made boxes and scales, lit and in a state of the styles: RED then green; (b) a word over a picture on such a frame whose walk ran past the face is read against the told face, and with no table handed is off by half of what the walk ran past, as before: RED then green; (c) a walk that stopped inside the face stands, and a word laid by the told face with its walk stopped inside is OFF by as much (no reading is moved toward the table): green before and after, the guard that no tolerance widened; (d) a tail under the smaller of two words side by side does not make its line the row's: RED then green.
+
+PICKS (rule 24, each with its reason)
+- P1 THE CURE IS IN THE CHECK, NOT IN THE LAYING. Reason: the pixels show the same band on the lit and the darkened row, and the words stand half a pixel from the middle of the true room; a move of the words would have put them 2.5 px off to satisfy a wrong reading.
+- P2 THE FACE IS HELD TO THE KIT'S TABLE, not found by a lower step of the walk on a darkened part. Reason: the table is made from the kit's pictures "as the check of the words' middles walks the built page" and is held by its own test; the composer lays by the same table, so the check and the laying now read one face; a plate of the kit already has such a second reading beside the walk (its flat face of src/ui/part-edges.json) and a frame had none where a picture stands under the word. A lower step in the page would move the reading of every darkened plate of the game and wants every look measured anew.
+- P3 ONE PIXEL BETWEEN THE WALK AND THE TABLE IS LEFT AS READ (`ONE_PX`). Reason: both are whole pixels of the window and the box may begin on a half; it leans to the reading as it was, so no row moves where the two agree. It is no tolerance of the rule: OFF stays 2 px.
+- P4 THE CAPITALS' TOP OF A ROW IS LEFT AS IT WAS (of the words whose ink begins highest). Reason: the mirror flaw is thinkable (a small word with a bracket over its capitals beside a larger one), but on 70,003 kept rows taking the highest capitals of all words moves 13 rows and none of them judged; no case, no clause.
+- P5 ACROSS IS NOT TOUCHED. Reason: the table tells a frame's face up and down only; no row is off across by it.
+
+MEASURED
+- tests/ui/words-middle.test.ts: 115 passed (111 before, the 4 new). tsc 0 (read before each commit, not beside a browser).
+- THE BUILT PAGE, this head, alone, niced, 3:56:22 to 4:05:08 PM (tests/ui/words-middle-page-check.mjs, only=settings): upright phone Text 125: 33 of 33 looks, 354 words judged, 0 off (before: 354 judged, 1 off, this row); upright phone Text 100: 392 judged, 0 off; Text 150: 341 judged, 0 off; iPad Text 100: 350, 0 off; wide Text 100: 317, 0 off; sideways phone Text 100: 302, 0 off. Across 0 off in all six. The row now reads 0.5 at Text 125 and -0.2 at Text 100 on the upright phone, 0 on the iPad.
+- STATED (a probe on kept looks, no browser; the judge of ff0ea0e73 against this one): 5,047 looks, 70,003 rows (today's whole Text 100 of the four windows from piece 3, the Dec 8 whole Text 125 and 150 of the four windows, today's Settings): 179 rows move; of the judged, 29 stay not off (the largest move 1.5 px), 1 was off and is not (this row), 1 is off before and after (a Dec 8 look, a laying since cured); 148 are not judged before or after. NO ROW TURNS OFF.
+- THE SHEET (/tmp, mailed, in no sha; 0.3 MB; its name says main 988badfc): the row with the face as walked, the face as told, the knob's top, the capitals' top and the line; under it the top edge of the darkened row and of a lit row 8 times as large (the script proves the two differ: 74,752 of 92,160 px). No pixel of the game moves in this piece, so there is no before and after of the game.
+
+NOT DONE / NOT RUN
+- A whole measure of the built page in the four windows at the three sizes with the changed judge (12 runs): NOT RUN; the probe on the kept looks stands for it and is STATED, not MEASURED.
+- The walk itself still runs past the band of a darkened frame: where a word stands on one with NO picture under it the box's reading beside the walk kept it right before and does now; a darkened frame the table does not tell (it tells 11 parts) is read as before.
+
+NEXT: the pointed rules (.145, .78 and every binder of mine whose files hold one) when main holds src/ui/pointed-rule.ts (not at 3:56 PM: main 988badfcc); then the keeper's rows O2171, O2172, O2174, O915, O1097, O1409, O1582, O2165.
+
 ## Dec 9, 2026, 3:12 PM MT: THE LIGHT BEHIND THE NEW WEAPON, AND THE PICTURE THE SIDEWAYS PHONE DID NOT DRAW (look sample line evolve_fuse_choice.147, piece 4; the lead's order of 2:26 PM; local over 656ebafb2, main 988badfcc)
 
 WHAT WAS OWED FROM THE ENTRY OF 2:20 PM
