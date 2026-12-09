@@ -313,6 +313,12 @@ const NO_BODIES: readonly number[] = Object.freeze([]);
 
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 const clamp01 = (t: number): number => (t < 0 ? 0 : t > 1 ? 1 : t);
+/** `v` held between `lo` and `hi`, each drawn in by `inset`; where they would cross, the middle of the two. */
+function heldBetween(v: number, lo: number, hi: number, inset: number): number {
+  const a = lo + inset;
+  const b = hi - inset;
+  return a > b ? (lo + hi) / 2 : v < a ? a : v > b ? b : v;
+}
 
 /** 1 for a mark that is laid under every other mark (the look `neutral`), 0 for the others. */
 function underMarks(h: Hazard): number {
@@ -4567,8 +4573,9 @@ export class SceneModel {
       // The player's word on motion, as on the going's cue (O817).
       if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
       // His drawn place held to the view of this picture (asked by the marks' painter, Dec 3, 2026, 10:27 AM
-      // MT): equal to `x`, `y` once he is inside; while he is outside, the place on the view's edge nearest
-      // him, where a painter lays the cue so that it is seen before he is.
+      // MT): equal to `x`, `y` once he is inside and clear of the side edges (ACROSS HIS WAY, below); while
+      // he is outside, the place on the view's edge nearest him, where a painter lays the cue so that it
+      // is seen before he is.
       // PICK (game-plan/ENEMIES-bosses.md l.71, "through the screen edge ... with an edge cue", names no
       // rectangle): the view of this picture, the camera's, without the shake, less the top HUD strip as
       // the rules hold it (State.view.base.hudTop, in L at 1.00x, times the zoom that stands: the strip's
@@ -4576,8 +4583,25 @@ export class SceneModel {
       // word for the field). So a cue of an elite that comes from above lies under the strip, not behind
       // it. To undo: `top` back to the view's own edge.
       const top = cam.y - halfH + state.view.base.hudTop * state.view.zoom;
-      it.x2 = Math.min(Math.max(x, cam.x - halfW), cam.x + halfW);
-      it.y2 = Math.min(Math.max(y, top), cam.y + halfH);
+      // ACROSS HIS WAY (the lead's ruling of Dec 9, 2026, 2:52 AM MT, on a still of the built page where
+      // the cue of an elite who came on at a corner stood half out through the side edge: "the place of
+      // the cue across the line he comes on is held to the view as its place along that line is, so that
+      // the whole cue stands inside the side edge"): along his way the second place is held to the edge
+      // he comes through, as before; across it, inside each side edge of the same rectangle by `inset`.
+      // So within `inset` of a side edge the second place is not his own across his way, inside the view
+      // or out of it; a painter lays the cue from the second place across his way and stands it whole.
+      // PICK (the ruling names no length): his radius. It is more than the stand-in's point reaches to a
+      // side (table.ts, goingCue: RATIO.leavingPoint of his radius) and more than the marks' painter's
+      // heads do (numbers.ts, GOING: an arm of armR of his radius at armDeg, and half a line), both held
+      // by tests/scenes/level/coming-corner.test.ts. A view narrower than two of them: its middle.
+      // To undo: `inset` 0.
+      const inset = e.radius;
+      const level = c.dy !== 0;
+      const left = cam.x - halfW;
+      const right = cam.x + halfW;
+      const bottom = cam.y + halfH;
+      it.x2 = heldBetween(x, left, right, level ? inset : 0);
+      it.y2 = heldBetween(y, top, bottom, level ? 0 : inset);
       // How far over his place the top of his health mark is, in L, by the painters registered now (asked
       // by the marks' painter; the lead's yes of the same mail): a cue laid over him starts clear of it.
       // 0 on a form with no health mark.
