@@ -225,7 +225,11 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       // a key, its label over two buttons): such a row is a panel of several things and is laid as one; its lines taken together are not all it carries, and they
       // are set aside and counted as a word over a plate is. A row that carries lines and pictures alone (a name over its pips and price) is judged together.
       // Nor is a line of such a row judged across for itself: it stands in a column of the panel (the reward's name under its picture at the right of the row).
-      const held = lines > 1 && named(c) ? items.slice(j + 1, upto).filter((p) => p.kind !== 'text' && (p.alpha ?? 1) > 0 && kindOf(p) === 'plate' && holds(cr, p.rect.x + p.rect.width / HALF, p.rect.y + p.rect.height / HALF)) : [];
+      // ONE LINE OF SUCH A ROW with a plate of the kit clear over or under it and clear of its columns (the label of a key at the left over its button at the
+      // right, at a larger Text size) is of a panel too. Beside a plate on its own rows (a label beside its slider) it is the one line of the row, judged on the
+      // face; over a plate that crosses its columns (a label over its slider) it is read by the paint in the room the plate leaves, as before.
+      const held = named(c) ? items.slice(j + 1, upto).filter((p) => p.kind !== 'text' && (p.alpha ?? 1) > 0 && kindOf(p) === 'plate' && holds(cr, p.rect.x + p.rect.width / HALF, p.rect.y + p.rect.height / HALF)
+        && (lines > 1 || ((p.rect.y >= y1 || p.rect.y + p.rect.height <= y0) && (p.rect.x >= x1 || p.rect.x + p.rect.width <= x0)))) : [];
       const panel = stack.some((p) => kindOf(p) === 'plate') || held.length > 0;
       let [T, B] = airDown(ws, y0, y1);
       for (const { rect: p } of stack) {
