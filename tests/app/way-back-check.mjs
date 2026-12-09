@@ -39,6 +39,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { config } from '../../tools/lib.mjs';
+import { STALL_WATCH, stallsHeld, stallsOf } from './stall-watch.mjs';
 
 // The check's own patience, in ms (no number of the game): each wait's far limit.
 const PATIENCE_MS = 240000;
@@ -70,9 +71,9 @@ const WATCH_SCRIPT = `(() => {
       const state = g && g.state ? g.state() : null;
       if (state && state.run.pause !== null && (g.core.ui().selfPause ?? null) !== null && g.pressControl('run.pause.resume')) W.resumed += 1;
     } catch (e) { /* the page's own faults are heard by the check */ }
-    requestAnimationFrame(look);
+    (window.__watchRaf ?? requestAnimationFrame)(look);
   };
-  requestAnimationFrame(look);
+  (window.__watchRaf ?? requestAnimationFrame)(look);
 })()`;
 
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? null;
@@ -84,6 +85,8 @@ ensureBuilt();
 const site = await serveDist();
 const { browser, drawing } = await launch({});
 let bad = 0;
+/** The stalls of each window's ride, said before the last line (tests/app/stall-watch.mjs). */
+const stallLines = [];
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`way-back: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
 const note = (text) => console.log(`way-back: NOTE  ${text}`);
 console.log(`way-back: drawing with ${drawing}`);
@@ -94,6 +97,7 @@ try {
     if (typeof win !== 'object') throw new Error(`No window named ${name} in config/showcase.json.`);
     const tag = `${end} ${name}`;
     const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+    await context.addInitScript(STALL_WATCH);
     await context.addInitScript(WATCH_SCRIPT);
     const page = await context.newPage();
     const faults = [];
@@ -207,10 +211,12 @@ try {
       `${tag}: the files let through, the menu is laid and the picture of the field is let go: ${JSON.stringify(last ?? settled)}`);
     await still('menu');
     say(faults.length === 0, `${tag}: the page threw nothing${faults.length ? `: ${faults.join(' | ').slice(0, 300)}` : ''}`);
+    stallsHeld(say, stallLines, 'way-back', tag, await stallsOf(page).catch(() => null));
     await context.close();
 
     // THE SECOND VISIT: THE PRESS WHILE THE SCREEN RISES (O1928).
     const early = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+    await early.addInitScript(STALL_WATCH);
     await early.addInitScript(WATCH_SCRIPT);
     const second = await early.newPage();
     const thrown = [];
@@ -262,11 +268,13 @@ try {
     }
     say(thrown.length === 0, `${tag}, pressed while it rises: the page threw nothing${thrown.length ? `: ${thrown.join(' | ').slice(0, 300)}` : ''}`);
     for (const route of kept) void route.abort().catch(() => undefined);
+    stallsHeld(say, stallLines, 'way-back', `${tag}, pressed while it rises`, await stallsOf(second).catch(() => null));
     await early.close();
   }
 } finally {
   await browser.close();
   await site.close();
 }
+for (const line of stallLines) console.log(line);
 console.log(`way-back: ${bad === 0 ? 'PASS' : `FAIL (${bad})`}`);
 process.exit(bad === 0 ? 0 : 1);
