@@ -2,7 +2,7 @@
 
 Newest on top. Every claim is MEASURED (run by me, on the tree named), STATED (read, not run) or UNKNOWN.
 
-## PIECE 1, Dec 9, 2026, 3:30 PM MT: the rides of the ten levels of Land 6 by the bots on main
+## PIECE 1, Dec 9, 2026, 3:26 PM MT: the rides of the ten levels of Land 6 by the bots on main
 
 The lead's order of Dec 9, 1:51 PM MT, (1). The tree: main 988badfc with RIDERS-BE 80837e56 over it (taken by the
 lead 2:26 PM, thing 438: without it bots/run.mjs throws on a level the model prints no cell for); nothing of
