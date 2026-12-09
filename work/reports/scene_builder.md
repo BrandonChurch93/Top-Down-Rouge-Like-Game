@@ -4,6 +4,36 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE HOLD OF THE GOLD CUE IS ONE EXPORTED FUNCTION, comingHold (the lead's order of Dec 9, 5:57 AM MT, row O2261; written Dec 9, 8:02 AM MT by my clock)
+
+The head of the code is 0a240f962326f6d5ed7566ec83cfeb1bd514cd38, one commit over b3d446fc3ba0edc48439478457d8ca78400c849a
+(taken 7:56 AM), with main 988badfcc1f3260a6bc346f61221a67cef699955 under all.
+src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (STATED: the lines of the
+hold are moved into a function and say the same; MEASURED: the tests of the stored rides in the set below
+pass). Nothing drawn otherwise.
+
+WHAT IT IS. `comingHold(ask, out?)` in src/scenes/level/model.ts, with the types `ComingHoldAsk` and
+`ComingField`. Asked with his drawn place (`x`, `y`), `upright` (his way is through the top or the bottom
+edge; else level), his `radius`, the `field` of the picture (`left`, `right`, `top`, `bottom` in L of the
+ground, the top being the strip's foot) and `pointL` (one point of the screen in L; 0 for no screen). It
+answers the second place `{ x, y }`. The model's list asks it for every cue.
+PICK: it stands in model.ts and not in kinds.ts (the lead: "or where you judge it belongs"), since it asks
+the marks' painter's comingTopL and kinds.ts reads no painter. UNDO: move it and the import.
+
+MEASURED.
+- tests/scenes/level/coming-border.test.ts is unchanged (`git diff b3d446fc -- ` it: empty) and green
+  before (in the set measured on e163a457) and after (in the set below).
+- New: tests/scenes/level/coming-hold.test.ts, 2 cases: what the list lists as the second place is the
+  function's answer (four windows, a screen and none, a strip and none, every elite form, four edges,
+  outside and inside, the middle and a corner). CONTROL: with the list asking the function at twice his
+  radius, 1 of the 2 fails.
+- `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets tests/app/guide-arrows-scene.test.ts`:
+  369 files, 4,431 passed, 3 skipped, 0 failed. `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+ALSO IN IT: the words of the PICK of the cue's time in tick() are set right (they said the strip's lower
+side; since e163a457 the code asks the field). No line of code there.
+NOT RUN: the whole `npm test`; a still; a ride; a device; a graphics card.
+NOT A RED FIRST: no fault is cured here; the lines are moved.
+
 ## THE CUE OF ONE OVER THE TOP READS OUTSIDE BY THE FIELD (the lead's ruling of Dec 9, 5:46 AM MT, part (B), row O2244; his two cases of 7:00 AM MT; written Dec 9, 7:41 AM MT by my clock)
 
 The head of the code is e163a457bc98dfbe647db1090aa9984bac56fa1f: the red test 47ce5074e25 and the cure, over my
@@ -57,7 +87,8 @@ named (before 31).
   the top (before, right).
 
 THE LEAD'S TWO CASES. I made both rides anew (`node tools/judged.mjs --ride LA1.1 --rider none --window
-<w> --seed <n> --out out/work/scene/...`, kept in a folder git ignores, not stored): the upright phone's
+<w> --seed <n> --out out/work/scene/...`, in a folder git ignores, not stored, and removed after the
+read: set right at 8:10 AM, the word here was `kept`): the upright phone's
 ends in clear at step 56861, end hash 1c62b73ebe8db8ac; the computer's at step 41832, end hash
 963e48e73a974049. The marks' painter's steps are found in both.
 - ELITE 445 (upright phone, seed 20261210; Ironclad Captain, radius 0.43; strip 5.96): CURED. His cue
