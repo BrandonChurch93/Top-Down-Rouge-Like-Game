@@ -1,12 +1,13 @@
 // The app's ONE memory of how strongly each part of the HUD is drawn while a body stands under it: the rows of
 // slots under a big body (src/ui/hud-top.ts `partsUnderBody`, `UNDER_BODY_SHARE`; the lead's ruling of Dec 5,
-// 2026, 12:51 PM MT) and the pieces of the top strip under an elite in his tell (src/ui/slots-thin.ts
-// `piecesUnderTell`; his ruling of Dec 6, 2026, 12:57 AM MT), eased a step of the page a step, down to the share
+// 2026, 12:51 PM MT), the pieces of the top strip under an elite in his tell (src/ui/slots-thin.ts
+// `piecesUnderTell`; his ruling of Dec 6, 2026, 12:57 AM MT) and the pieces of the boss's block under a big
+// body (src/ui/hud-top.ts `blockUnderBody`; R48, his sa24 of Dec 9, 3:52 PM MT), eased a step of the page a step, down to the share
 // and back up, over UNDER_BODY_EASE_STEPS; under Reduce motion with no ease. Nothing of the rules reads this,
 // and it reads the rules' state and the window's own rectangles alone: a replay shows the same strengths in the
 // same window, as its steps stand the same bodies in the same places. Nothing of it is written to the state.
 import type { State } from '../sim/contract/index';
-import { topFileOf, UNDER_BODY_EASE_STEPS, UNDER_BODY_SHARE } from '../ui/hud-top';
+import { bigBodyStands, blockShares, topFileOf, UNDER_BODY_EASE_STEPS, UNDER_BODY_SHARE } from '../ui/hud-top';
 import { partsUnder, stripShares, THIN_PARTS } from '../ui/slots-thin';
 import type { WindowLayout } from '../ui/window-rule';
 
@@ -15,6 +16,12 @@ export interface TopNow {
   lay: WindowLayout;
   /** The Text size that stands, in percent. */
   textPct: number;
+  /**
+   * The screen the rules' state stands on (src/ui/flow.ts `runScreen`): the boss's block is laid on the boss's
+   * bar alone, by its moment. Asked only on a step a big body stands on the field (a ride's every other step
+   * does not pay for it).
+   */
+  screen?: () => { id: string; moment: string | null };
 }
 
 export interface SlotsUnder {
@@ -43,7 +50,9 @@ export function createSlotsUnder(): SlotsUnder {
   return {
     note(state, calm, top) {
       const hud = top === undefined ? null : topFileOf(top.lay, top.textPct);
-      const under = partsUnder(state, hud === null ? [] : stripShares(hud, top!.lay));
+      const stands = top?.screen === undefined || !bigBodyStands(state) ? null : top.screen();
+      const bar = stands === null || stands.moment === null ? null : topFileOf(top!.lay, top!.textPct, stands.id, stands.moment);
+      const under = partsUnder(state, hud === null ? [] : stripShares(hud, top!.lay), bar === null ? [] : blockShares(bar, top!.lay));
       let moved = false;
       for (const part of PARTS) {
         const at = down[part] ?? 0;

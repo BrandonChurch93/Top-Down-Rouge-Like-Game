@@ -1805,7 +1805,7 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null) ruleStep(state, report.events);
     if (sim !== null) handShows(state);
     cues.note(state, report.events);
-    rowsUnder.note(state, optionsNow().reduceMotion, { lay, textPct: store.textSizePct() });
+    rowsUnder.note(state, optionsNow().reduceMotion, { lay, textPct: store.textSizePct(), screen: () => runScreen(state, ui) });
     core.onStep?.(state, report.events);
     return true;
   }
