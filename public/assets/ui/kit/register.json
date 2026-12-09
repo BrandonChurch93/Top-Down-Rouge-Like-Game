@@ -3993,7 +3993,7 @@
       "hold": "run"
     },
     "icon.guide_arrow.elite": {
-      "file": "kit/icon.guide_arrow.elite.webp",
+      "file": "kit/icon.guide_arrow.elite.png",
       "size": [
         112,
         112
@@ -4019,7 +4019,7 @@
         "found_banner",
         "land_rules"
       ],
-      "hold": "menus"
+      "hold": "run"
     },
     "icon.hits_taken": {
       "file": "kit/icon.hits_taken.png",
@@ -7468,7 +7468,7 @@
       "hold": "over"
     },
     "scroll.thumb": {
-      "file": "kit/scroll.thumb.webp",
+      "file": "kit/scroll.thumb.png",
       "size": [
         36,
         127
@@ -7496,7 +7496,39 @@
       "asked_by": [
         "world_map"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "abandon_confirm",
+        "buy_confirm",
+        "chest",
+        "codex_achievements",
+        "codex_armoury",
+        "codex_bestiary",
+        "controller_lost",
+        "credits",
+        "defeat",
+        "delete_save",
+        "end_run_confirm",
+        "evolution",
+        "fusion",
+        "import_save",
+        "land_view",
+        "leave_prompt",
+        "loadout",
+        "outfitter",
+        "pause",
+        "refund_confirm",
+        "remap_keys",
+        "restart_confirm",
+        "resume_panel",
+        "save_notices",
+        "settings",
+        "stable",
+        "store",
+        "teach_captions",
+        "upgrades",
+        "victory"
+      ],
+      "hold": "run"
     },
     "scroll.track": {
       "file": "kit/scroll.track.webp",
