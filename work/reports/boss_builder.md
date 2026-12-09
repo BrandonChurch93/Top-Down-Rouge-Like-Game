@@ -1,5 +1,96 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 98: O2097, THE BOSS'S FIXTURE BESIDE THE FIELD (THE READ, F2, F4, F5): A'S THREE THINGS, ALL THREE; NO STORED RIDE MOVES; ONE TEST OF J2'S RED BY F4, NAMED, NOT TOUCHED
+
+WRITTEN 11:59 AM, Dec 9, 2026 MT (the clock read). THE HEAD: agent/boss-39, this commit (the report alone)
+over dc74f2340517c704e9208ae579b80a1bf58687f7 (the cure), over 3e7cc75116ef3fe3116b3cd0b1d71aefff61f446 (RED:
+the tests alone), over J 97 1d187494f451b9bdd83e79235e030bcb34ac6756, main 988badfc under it. Everything below
+was MEASURED on the tree of dc74f234. Ordered by the lead's bb3 of 11:14 AM (3).
+
+### WHAT THE SHA HOLDS OVER 1d187494 (`git diff --stat 1d187494 dc74f234`, 2 files, MEASURED)
+
+- tests/sim/boss/helpers.ts (+37, -30) and tests/sim/boss/field-option.test.ts (new, 469 lines, 21 tests).
+- No line of src/ moves. src/data/MANIFEST.json DOES NOT MOVE. No ride stored. No PICK is new.
+
+### WHICH OF A'S THREE I CHOSE: ALL THREE (A's word of Dec 8, 12:25 AM MT; work/INTEGRATION.md l.1814, l.1902)
+
+- F2, the two looser copies are gone: the `raise` laid over the stub's (it noted who passes by the bare
+  `solidGap < 0` and left the list absent where nobody is) and the copy in `fieldStep`. Who passes a barrier
+  is the stub's own note, by the contract's one measure (liesInSolid).
+- F4, `fieldStep` (helpers.ts l.263) is the stub's `field.cleanUp` of the fixture's own modules, then the
+  window where the fixture holds the real reader: a barrier that ends at its `until` is told once
+  (`barrierEnded`, 'spent').
+- F5, `bossFixture({ field: true })` (helpers.ts l.59): the real field's five readers over the stub
+  (solidsWindow, solidsNear, gatesNear, freePlace, freePlaceAlong), and what the real init writes for them:
+  `state.field.bounds` on a walled map, then the window. Every other door stays the stub's.
+
+### THE TESTS (tests/sim/boss/field-option.test.ts; 21, each named by what it holds)
+
+- F4 (2): told nothing to the tick before `until`, taken off and told once as spent in the tick of it; the
+  step asked is the fixture's own field's.
+- F2 (5): the list there and empty where nobody is; bodies in the list's order, then the knight; a knight and
+  a body resting on the edge but for a rounding (the bare gap says over, liesInSolid says not: both asserted)
+  are not noted; the step takes out a body gone, a body clear, the knight clear by the same measure.
+- F5, the option (4): the five are the real field's own functions, absent without it; the other doors are
+  not the real field's; bounds as `field.bounds` on the first walled level of the data, none on the Open
+  Field; the window written at the making and again by each step.
+- F5, each guarded call of the frame (src/sim/boss/index.ts), on the option, beside a field without it:
+  lockSpot reads solidsNear (3): the ring locks where the exported `ringSpot` puts it for the field's own
+  list, off the knight at some places of a lattice of his places; without the option it locks round him at
+  every place, a pocket standing at as many; with solidsNear alone taken off it reads the state's list.
+  entryPlace reads freePlace (3): the boss enters in no solid, where the real field would leave him, inside
+  the ring, boss_entry_min_L from the knight, at every place; without the option he enters over a solid at
+  some; with freePlace alone taken off he enters where the field would not leave him at some.
+  gemPlace reads freePlaceAlong and freePlace (4): a Runner's fight played to its escape, a barrier of the
+  test's laid one tick before it over a place on the circle: that gem is moved straight toward the middle
+  and every gem lies where the field lets one lie; without the option it lies under the barrier; each of the
+  two calls alone (the other taken off) still moves it, freePlaceAlong to the place that call says.
+- The lattice, the grains, the tolerance and the limits are the test's own, named; every number of the game
+  is read by name. One wording of mine was set right before the RED commit: the field's pad is the field's
+  (modules.ts, freePlace), so "clear" is asked of the real `freePlace` and no half of a setting is typed.
+
+### MEASURED
+
+- RED FIRST: with helpers.ts as on 1d187494 (`git diff --quiet HEAD -- tests/sim/boss/helpers.ts`, 0),
+  `nice npx vitest run tests/sim/boss/field-option.test.ts`: Tests 15 failed | 6 passed (21). The 6 that
+  pass there are the controls and the two the stub held already. Committed so as 3e7cc751 (tsc is red on
+  that commit by the option's name alone, TS2353). With the cure: Tests 21 passed (21).
+- `nice npx tsc --noEmit` on dc74f234: exit 0.
+- THE LIST, alone, niced (tests/sim/boss, tests/sound/owed.test.ts, tests/sim/contract/enemy-hit-kind.test.ts,
+  tests/sim/contract/enemies-told-blows.test.ts, tests/sim/enemies/told-blows.test.ts,
+  tests/capture/players-ride.test.ts, tests/tools/skips.test.ts): Test Files 2 failed | 306 passed |
+  5 skipped (313); Tests 8 failed | 5345 passed | 68 skipped | 10 todo (5431); 1185.59 s; it ended whole
+  (LISTDONE, no ENOSPC). The whole `npm test` was NOT RUN (the lead's rule of Dec 6).
+- THE 8 REDS: (a) the 7 stored rides of J 97, accepted by the lead (bb3 (2)), which stand until the capture
+  builder records them anew; (b) ONE test of J2's, below.
+- DOES ANY STORED RIDE MOVE BY O2097: NO. tests/capture/players-ride.test.ts: 7 failed, 26 passed of 33; the
+  7 are the same 7 as on J 97's tree, and the 35 lines of their failures (name, assertion, expected, received)
+  are equal byte for byte to those of J 97's run (`cmp`, equal). The other 14 stored rides pass. The helper is
+  a test's file: no ride reads it.
+- `nice npm run build`: exit 0, dist 1008 files. `node tools/plan-values.mjs --check`: equal. `node
+  tools/skips.mjs --check`: PASS, 139 rows of 139. `node tools/picks.mjs --check`: red as a branch's, the same
+  rows as J 97 (src/sim/boss/index.ts, 10 in the code and not in the file, 2 gone); none by this rev.
+- DISK: 4,780 MB free (`df -m /tmp`, read 11:59 AM).
+
+### THE ONE RED THAT IS NOT MINE TO MEND (said to the lead at 11:35 AM, and to J2)
+
+- tests/sim/boss/bombardier-la5.test.ts l.266, "a cluster stands its life and is forgotten when it melts;
+  nothing is laid and nothing is said at its end": it counts every event over my `fieldStep` (l.262) and now
+  meets the field's own one, `barrierEnded` 'spent' of the cluster's barrier (2 for 1). T49 says the field
+  tells it; the old helper told nothing, which is F4.
+- Of the files that call `fieldStep` (bombardier-la5, marksman-la2, runner-wall) it is the only red:
+  `nice npx vitest run tests/sim/boss` on the uncommitted cure, Test Files 1 failed | 300 passed | 5 skipped
+  (306), Tests 1 failed | 5044 passed | 68 skipped | 10 todo (5123).
+- MY PICK: J2 moves that line to hold "the events since are exactly the field's one barrierEnded 'spent' of
+  that barrier" (the boss says none), or the lead lets me move that one line in this line's next sha. I do
+  not touch it. The sha is not handed to A with it red.
+
+### NOT DONE
+
+- O954 (BossFight.openIds): next, a failing test first, its own sha over 1d187494.
+- O2005 (the six rides of rule 9): not ordered.
+- warlord-la8.ts l.509 (J2's guarded call of the field) has no test on the option here: J2's file.
+
 ## J 97: O2095, THE BOSS READS THE TOLD BLOWS: BUILT ON THIS LINE SINCE J 92; MAIN 988badfc MERGED UNDER J 96 IN ONE SHA, MEASURED ANEW; 7 STORED RIDES MOVE, NAMED; NO NEW CURE
 
 WRITTEN 10:56 AM, Dec 9, 2026 MT (the clock read). THE HEAD: agent/boss-39, this commit (the report alone)
