@@ -1167,8 +1167,16 @@ export function inkRow(room: Rect, caps: number, baseline: number, fit: number):
  * is put on a whole pixel (its letters are drawn on whole rows), so the ink's middle is within half a pixel of the room's.
  */
 export function inkPlace(room: Rect, of: WordInk, letters: number, baseline: number, fit: number): { x: number; y: number } {
-  const x = room.x + room.width / HALF - ((of.left + letters - of.right) / HALF) * fit;
-  return { x: Math.round(x), y: inkRow(room, of.caps, baseline, fit) };
+  return { x: inkColumn(room, of, letters, fit), y: inkRow(room, of.caps, baseline, fit) };
+}
+
+/**
+ * The column a word's canvas is put on so that the middle of its ink stands at the middle of its room, across
+ * (the across of `inkPlace`; the rule of the lead of Dec 7, 2026, 1:00 PM MT: "up and down and across"). `letters`:
+ * the width of the word's letters in the canvas, with no room after the last letter. A whole pixel.
+ */
+export function inkColumn(room: Rect, of: WordInk, letters: number, fit: number): number {
+  return Math.round(room.x + room.width / HALF - ((of.left + letters - of.right) / HALF) * fit);
 }
 
 /** The parts of a point the browser lays a line's leading in. */

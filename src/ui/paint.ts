@@ -43,7 +43,7 @@ import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf,
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
-import { baseUnder, capsOf, faceEnds, inkPlace, inkRow, paintedClear, wordInk } from './strip-words';
+import { baseUnder, capsOf, faceEnds, inkColumn, inkPlace, inkRow, paintedClear, wordInk } from './strip-words';
 import type { Family, Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
@@ -872,8 +872,14 @@ export function wordSpot(item: Pick<Item & { kind: 'text' }, 'rect' | 'align' | 
   // A word in the middle of its box (the composer's mark, `caps`) that is drawn on one line: up and down, the middle of its
   // capitals' height at the middle of its box, where the canvas's baseline is known (the same ruling, (1)).
   const caps = inked === null && !byLine && item.caps === true && oneLine && box.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
+  // ACROSS THE SAME (the rule of the lead of Dec 7, 2026, 1:00 PM MT: "up and down and across"): a word so marked
+  // and set in the middle has the middle of its INK at the middle of its box. By its letters, the spacing after the
+  // last one counted, its ink stood left by half that spacing and half of what its last letter's own margin is more
+  // than its first's (MEASURED Dec 8, 2026 on the built page: 2.5 px, the gold button's word of Title and Credits
+  // on the upright phone). Left by its letters: a word whose first or last letter the face's table does not tell.
+  const across = caps !== null && item.align === 'center' ? wordInk(drawn, item.sizePx, item.weight) : null;
   // A word with a tail is set `lift` higher, clear of the foot of its plate's face (the composer's tail rule).
-  return { x: at.x, y: caps !== null ? inkRow(item.rect, caps, box.top + box.base!, fit) - (item.lift ?? 0) : at.y };
+  return { x: across !== null ? inkColumn(item.rect, across, letters - spacing, fit) : at.x, y: caps !== null ? inkRow(item.rect, caps, box.top + box.base!, fit) - (item.lift ?? 0) : at.y };
 }
 
 /** How a word's lines are made and its letters spaced. */
