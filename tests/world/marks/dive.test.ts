@@ -416,4 +416,44 @@ describe('MARKS 184: the Landing ring of a Flier\'s Dive (numbers.ts, DIVE; dive
       }
     }
   });
+
+  // THE SAME PIXEL IN THE EDGES' LISTING (the lead's order of Dec 9, 2026, 10:08 AM MT, point 4: "one still at 300
+  // percent of the break where the edges listing above a weapon draws it, and the same cure there if the pale
+  // line ends bare"). MEASURED on the kept stills of 590289e7 (the upright phone, LA2, the rider standing in the
+  // ring, the tell's tick 14): one pale pixel bare in the break beside the left closed end, at (846, 1134) of the
+  // picture. With a body's box by the ring the listing is laid by the fading box (edge-fade.ts, fadedLine), whose
+  // lines were laid to the break's own edge, the pale one too: MARKS 184 cured the first listing alone.
+  // The fading box asks every stroke shape for shape the band's, so the band and both lines end under the
+  // middle of the closed end, and the closed ends are laid over them, after.
+  it('the edges\' listing ends its lines under each closed end too, on neither of its two edges, a body by the ring or none', () => {
+    for (const r of RADII) {
+      const { R, breakHalf, capRad } = measures(r);
+      // A body at the head of the ring, far from the break; one at its side; and none.
+      const head: LaidBox = { x0: AT.x - 0.3, y0: AT.y - R - 0.3, x1: AT.x + 0.3, y1: AT.y - R + 0.3 };
+      const side: LaidBox = { x0: AT.x + R - 0.3, y0: AT.y - 0.3, x1: AT.x + R + 0.3, y1: AT.y + 0.3 };
+      for (const steps of [3, 0]) for (const boxes of [[head], [side], []]) {
+        const rec = recorder(POINT_L, 0);
+        edgesLess(ring(r, 0.4, DIVE.word, { line: true, edges: true }), rec.sink, boxes, steps);
+        const rim = rec.parts.filter((p) => p.shape === 'sector' && Math.hypot(p.x - AT.x, p.y - AT.y) < EPS);
+        const pale = rim.filter((p) => p.colour === BRIGHT);
+        expect(pale.length, `r ${r}, ${steps} steps, ${boxes.length} boxes`).toBeGreaterThan(0);
+        // The pale line's two ends at the break, as angles from the foot of the ring: the nearest end on either side.
+        const ends = pale.flatMap((p) => [near(p.rot - p.p0 - SIX), near(p.rot + p.p0 - SIX)]);
+        const after = Math.min(...ends.filter((e) => e > 0));
+        const before = Math.min(...ends.filter((e) => e < 0).map((e) => -e));
+        for (const end of [after, before]) {
+          expect(end, `r ${r}, ${steps} steps, ${boxes.length} boxes`).toBeGreaterThan(breakHalf + capRad * 0.25);
+          expect(end, `r ${r}, ${steps} steps, ${boxes.length} boxes`).toBeLessThan(breakHalf + capRad * 0.75);
+        }
+        // The closed ends lie over those ends, laid after every line: the last two parts of the rim, whole.
+        const caps = rim.slice(-2);
+        for (const cap of caps) {
+          expect(cap.colour).toBe(DARK);
+          expect(cap.alpha).toBe(1);
+          expect(cap.p0).toBeCloseTo(capRad / 2, 9);
+          expect(Math.abs(near(cap.rot - SIX))).toBeCloseTo(breakHalf + capRad / 2, 9);
+        }
+      }
+    }
+  });
 });

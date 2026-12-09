@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DIVE, DROP, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DIVE, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
@@ -293,7 +293,6 @@ function edgeLines(card: Card, sink: WorldSink, n: PaintNumbers, w: Widths, acce
 /**
  * A danger mark: the grown footprint, its wash, its front at the share `t` of the tell, its two edges.
  * `accent`: the strike's first frame (numbers.ts, the rim accent): the dark outer edge is laid pale.
- * `shade`: the falling block's shadow (shadeOf), laid on the wash and under the front and the edges.
  * `wayA`: a lane's tell wears travelling chevrons in place of the band, asked so (wayAOf; chevrons.ts).
  * `track`: a Bolt line's tell wears its track in place of the band, asked so (trackOf; track.ts).
  * `sweep`: a cone's tell wears a swept edge in place of the crescent, and its strike the fill of the part
@@ -302,7 +301,7 @@ function edgeLines(card: Card, sink: WorldSink, n: PaintNumbers, w: Widths, acce
  * `dive`: a whole round mark's tell wears the Landing ring's one break and turning pair in place of the
  * disk's growing head, asked so (diveOf; dive.ts).
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0, dive: DiveAsk | null = null): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0, dive: DiveAsk | null = null): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   // A share that is no number is the tell's first frame (found by the track's test: it gave every mark a wash
@@ -312,8 +311,6 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   const under = n.outsetL - w.dark - w.pale / 2;
   const strength = n.washFrom + n.washClimb * p;
   fill(washLayer(sink, n.palette.fill, strength), card, under, cutBands(sink, card, under, n.palette.fill, strength, true));
-  // The falling block's shadow falls on the wash and under every line of the mark (numbers.ts, DROP, PICK 50).
-  if (shade) blockShade(card, shade, sink);
   // A Flier's Dive (dive.ts): the turning pair in place of the disk's growing head; where the ring cannot
   // hold the form, the head as every disk without the word wears it.
   const turning = dive && !live && card.kind === 'round' ? diveRoom(card, n.outsetL, w) : null;
@@ -515,47 +512,6 @@ function fusesOf(it: WorldItem, card: Card, sink: WorldSink): Fuses | null {
   if (liveAt !== undefined && Number.isFinite(liveAt) && sink.now !== undefined) left = (liveAt - sink.now) / of.ticks;
   else left = of.count * (1 - (it.t > 0 ? (it.t < 1 ? it.t : 1) : 0));
   return { count: of.count, left: left > 0 ? left : 0 };
-}
-
-/** The falling block's shadow at a moment: how broad (its radius), how dark its heart, how soft its rim and in how many discs, its colour. */
-export interface Shade { readonly r: number; readonly heart: number; readonly featherL: number; readonly steps: number; readonly colour: number }
-
-/**
- * THE FALLING BLOCK'S SHADOW (card S2, game-plan/ENEMIES-bosses.md l.442: "the block's shadow grows inside
- * it as the fill closes"; numbers.ts, DROP, PICK 49 and 50): the shade a whole round mark wears whose item
- * says the word of the block; null for every other item, where the data names no block and where the mark
- * has no size. Over the tell it grows from a share of the block's footprint to the footprint, darkens from
- * a share of the block's own strength to that strength (the lead's ruling, DROP.deeper), and its rim
- * firms from a soft one to the contact shadow's feather (DROP.softFrom: a thing nearing the ground), each
- * straight with the tell's share `t` (the same share the mark's front closes by: it reads no clock); in the
- * strike it is whole and its rim the last frame's. Never broader than the mark, its rim never more than
- * its own radius. Never a throw.
- */
-function shadeOf(it: WorldItem, card: Card): Shade | null {
-  if (it.mark !== DROP.word || card.kind !== 'round' || card.hole > 0 || !(card.r > 0)) return null;
-  const of = dropCard();
-  if (!of) return null;
-  const p = it.form === 'live' ? 1 : it.t > 0 ? (it.t < 1 ? it.t : 1) : 0;
-  const whole = of.blockR < card.r ? of.blockR : card.r;
-  const r = whole * (DROP.from + (1 - DROP.from) * p);
-  const soft = DROP.softFrom + (1 - DROP.softFrom) * p;
-  const feather = of.featherL * soft;
-  // As many more discs as the rim is wider: no step of it coarser than at the tell's end.
-  return { r, heart: of.full * (DROP.faintFrom + (1 - DROP.faintFrom) * p), featherL: feather < r ? feather : r, steps: 1 + Math.ceil((DROP.steps - 1) * soft - 1e-9), colour: of.colour };
-}
-
-/**
- * The shade laid: a round shade about the mark's middle, its rim soft: `steps` discs of one strength, one
- * in another over the feather, all of them one on another the heart's strength. Discs alone: a shade that
- * grows asks no new shape of the sink from frame to frame.
- */
-function blockShade(card: Card, shade: Shade, sink: WorldSink): void {
-  const steps = shade.steps;
-  const each = 1 - Math.pow(1 - shade.heart, 1 / steps);
-  for (let i = 0; i < steps; i++) {
-    const ri = shade.r - (steps > 1 ? (shade.featherL * i) / (steps - 1) : 0);
-    if (ri > 0) sink.add('disc', card.x, card.y, ri, ri, 0, shade.colour, each);
-  }
 }
 
 /**
@@ -1228,7 +1184,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const paint = (into: WorldSink): void => {
     if (spent) paintSpent(card, into);
     else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
-    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null);
+    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null);
   };
   const cuts = share.length > 0 ? [...all, ...share] : all;
   if (cuts.length === 0) {
@@ -1439,8 +1395,14 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
     const ask = { boxes, length, pad: tol, lap, steps };
     const dark = accent && flashes(sink.flashing) ? n.palette.bright : n.edge;
     // A Flier's Dive (dive.ts): each line with the break; its two closed ends a line of their own, laid after.
+    // EVERY LINE ENDS UNDER THE MIDDLE OF THE CLOSED END (the lead's order of Dec 9, 2026, 10:08 AM MT, point 4:
+    // "the same cure there if the pale line ends bare"; MEASURED on a kept still of 590289e7: one pale pixel
+    // bare in the break beside a closed end, where a body's box reached the ring): the pale line as edgeLines
+    // ends it, and the band and the dark line with it, for the fading box lays no stroke that is not, end
+    // for end, the band's (edge-fade.ts, fadedLine). The closed end is dark over both lines' breadth, so the
+    // dark line's own end shows nowhere.
     const line = (lay: Lay, g: number, wide: number): void => {
-      if (broken && card.kind === 'round') rimStroke(lay, card, g, wide, broken);
+      if (broken && card.kind === 'round') rimStroke(lay, card, g, wide, broken, 0.5);
       else stroke(lay, card, g, wide);
     };
     const band = recorded((lay) => line(lay, n.outsetL, w.dark + w.pale));
