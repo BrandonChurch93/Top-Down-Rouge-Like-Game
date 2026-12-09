@@ -108,6 +108,25 @@ export async function stillBytes(page, options = {}) {
   return { png, bytes: png.length, sha256: sha256(png), ...pngSize(png) };
 }
 
+/**
+ * A ride loaded for a picture, DRAWN ONCE BEFORE ITS STEPS ARE TAKEN. The page asks for files at a ride's load
+ * (the layouts of the window's family, 76 of them in the upright phone, MEASURED Dec 9, 2026, MT), and the
+ * scene lays a damage number at its birth by what the page holds then (src/scenes/level/model.ts,
+ * stackNumbers): steps taken before the files came gave another picture of the same step than steps taken
+ * after them, and by turns where the two raced (tests/capture/ride-load.test.ts has the figures). A picture
+ * waits for what the page asked for (src/app/game.ts, draw), so after one the ride is stepped as a player's
+ * page plays it. The picture is kept nowhere: `before` says its bytes, sha256, width and height, `info` what
+ * the page said of the ride. `picture` are gamePng's options, as the view's own pictures are asked.
+ * Every tool that draws a ride loads it here and by no call of its own.
+ * @param {{ evaluate(f: unknown, given?: unknown): Promise<unknown> }} page
+ * @param {unknown} replay the replay's file as it was read
+ */
+export async function loadRide(page, replay, picture = {}) {
+  const info = await call(page, 'loadReplay', replay);
+  const { png: _png, ...before } = await stillBytes(page, picture);
+  return { info, before };
+}
+
 // A still with its list turned to its end (the lead's row for T53, Dec 6, 2026, 8:51 AM MT). The list is moved
 // as a player's mouse wheel moves it (src/app/game.ts, onWheel: the list under the pointer), and nothing of the
 // game is set from outside.

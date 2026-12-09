@@ -28,7 +28,7 @@ import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:f
 import { dirname, relative } from 'node:path';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
-import { SCROLLS, afterEndSaid, call, keepStill, openGamePage, pngSize, sha256, stillBytes, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from './lib/game-page.mjs';
+import { SCROLLS, afterEndSaid, call, keepStill, loadRide, openGamePage, pngSize, sha256, stillBytes, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from './lib/game-page.mjs';
 import { isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
 import { raiseBook, raiseWords } from './lib/judged-ride.mjs';
 import { SEAM, fingerDevice, fingerPress, stickRules, tapeOf } from './playproof.mjs';
@@ -750,7 +750,9 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
         const sameRow = replay.capRow === layout.capRow;
         const ownWindow = sameRow && (replay.start.view === undefined || replayFitsWindow(replay, window));
         if (!ownWindow && job.anyWindow !== true) throw new Error(sameRow ? `${path} was recorded in a field of ${replay.start.view.w} by ${replay.start.view.h}, which is not the shape of the window ${window.name}` : `${path} was recorded on the cap row ${replay.capRow}; the window ${window.name} plays on ${layout.capRow}`);
-        if (loaded !== path) { await call(opened.page, 'loadReplay', replay); loaded = path; }
+        // Loaded and drawn once before any step (tools/lib/game-page.mjs, loadRide): the steps are taken when
+        // what the page asked for at the load has come, so a step's picture is one picture, run after run.
+        if (loaded !== path) { await loadRide(opened.page, replay, picture); loaded = path; }
         // The view's place: a second of the steps' clock, or a tick the page goes to on the clock named.
         let step;
         if (view.tick !== undefined) step = (await call(opened.page, 'toTick', view.tick, view.clock ?? 'step')).step;
