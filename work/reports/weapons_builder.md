@@ -1,3 +1,61 @@
+## TESTS ALONE: THE LONGBOW'S LEAVE TICK, THE TELLS OF THE COMET FLAIL AND THE STORMWARD SNARES, AND THE LOOK AT comet_flail.ts l.39 (the lead's order of 8:52 PM MT, Dec 8, 2026, (3) and (4); the keeper's rows O2158 and O2160)
+
+Written at 21:28:08 MT, Dec 8, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED.
+
+- THE SHA MEASURED: 33cee468223d02307e5b25b2144a3e18bd40117a (the tests), with main 8c47a60e7bf0c8662b0ecb8d8a61f4b473061a6d merged under it (the merge eef1223771d2968d2c83e32e222e2504627e7807; never rebased, never forced). The head of the branch is this report's commit over it.
+- FILES: tests/sim/weapons/windup_tells.test.ts (new, 26 tests) and this report. NO FILE UNDER src MOVED (MEASURED: `GIT_NO_LAZY_FETCH=1 git diff --no-renames --name-only 8c47a60e HEAD` names those two alone). No stored ride moved or recorded.
+
+### MEASURED on 33cee468, each run alone on my machine (nothing beside it; the tree clean before and after)
+
+| run | command | result | start to end (MT) |
+|---|---|---|---|
+| the file, as the data stands (0.75) | `npx vitest run tests/sim/weapons/windup_tells.test.ts` | 26 of 26 passed | 21:06:04 to 21:06:08 |
+| the file, the ONE line 1.00 laid over src/data/settings.json l.2758 and put back | the same | 26 of 26 passed | 21:06:08 to 21:06:12 |
+| types | `npx tsc --noEmit` | exit 0 | 21:06:12 to 21:06:29 |
+| the plan's values | `node tools/plan-values.mjs --check` | exit 0 | 21:06:29 |
+| the build | `npm run build` | exit 0 (dist/ 1008 files) | 21:06:29 to 21:07:11 |
+| my folder, as the data stands (0.75) | `npx vitest run tests/sim/weapons` | 120 files, 3,486 passed, 1 skipped (before: 119 files, 3,460 passed, 1 skipped; the 26 are the new file's) | 21:07:11 to 21:27:06 |
+
+### WHAT THE TESTS HOLD (every expected number read from the data or computed from settings; beds on the view of 1 by name; every loop a count of ticks; the file's time limit a named 120,000 ms)
+
+- (a) THE LONGBOW, every row of its check (ranks 1 to 5 and Evolved), three tests a row: no shape at all in the wind-up; the row's arrows born on the tick ticks(w_longbow_windup_s x scale) after each of two attacks' starts, at the knight, in flight; the beat `fire` said that many ticks before the first shape (the lead's ruling (2): the event is not the firing of addendum 051, rule 6). As the data stands the tick is 9 on every row. One test more: an arrow flies at the place its foe stands on the tick it leaves, not at a place he stood on in the wind-up (the ground of ruling (1): the foe is chosen at the release).
+- (b) THE COMET FLAIL'S TELL, three tests. FROM WHICH TICK: the ball is hurled on the tick the circle closes (the beat `fire`), the circles a period apart, and the blast's circle is born on that tick as a tell; as the data stands ticks 60 and 120. HOW LONG: a tell for ticks(w_fireball_windup_s) + ticks(w_fireball_lob_s) (12 + 30 = 42 ticks), live for ticks(w_fireball_hit_s) (12 ticks) under the same id, gone on the tick after; it says its last tick from its first. WHERE: the row's blast radius (1.3 L), one place for its whole life, within the aim's reach of the knight and holding the foe; the beat `land` at its middle and the blast's hit on the foe on the tick the tell ends (tick 102 for the first). This holds the Comet's wind-up by its tick, which fusions.test.ts held from above only.
+- (c) THE STORMWARD SNARES' TELL, three tests: no shape before the drop (ticks 0 to 5); FROM WHICH TICK: on the tick of the drop, ticks(w_snares_windup_s) after the attack's start (tick 6), each of the row's three snares is born as a tell, a circle of the trigger radius on the snare's place, a tell on every tick until it arms; ARMED WHEN: ticks(w_snares_armed_after_s) after the drop (tick 24) each is armed under the id of its tell, stays so with no foe, and says the last tick of its armed life from its first.
+- (4) THE GUARD, one test, NOT ASKED BY NAME (it holds the figure of the look so that it is not a probe's): a build with every rank of up_attack_speed the forge sells and the Hourglass at the rank cap is made by the game's own `rebuild`; the shortest circle it gives the Comet Flail is not shorter than w_fireball_anim_s, and the plan's scale is 1.
+
+### EACH TEST SEEN RED ONCE, on a throwaway change put back before the commit (`git checkout --`; the tree clean after each)
+
+| throwaway change | red |
+|---|---|
+| longbow.ts l.59: the wait one tick longer | 13 of 26: the six rows' "arrows are born" and "beat `fire`" tests, and the aim test |
+| longbow.ts l.59: no wait at all | 19 of 26: the six rows' three tests each, and the aim test |
+| longbow.ts `loose`: the aim taken at the foe's place of the tick before | 1 of 26: the aim test |
+| comet_flail.ts l.39: the Fireball's wind-up left out of the landing | 2 of 26: HOW LONG, WHERE |
+| fireball.ts l.67: the blast's circle said live from its first tick | 2 of 26: FROM WHICH TICK, HOW LONG |
+| comet_flail.ts l.40: the blast laid a blast radius beside its spot | 1 of 26: WHERE |
+| iron_snares.ts l.202: a waiting snare said armed from its first tick | 1 of 26: the Stormward's FROM WHICH TICK |
+| iron_snares.ts `drop`: the arming one tick later | 1 of 26: ARMED WHEN |
+| iron_snares.ts l.164: the drop with no wind-up | 3 of 26: the Stormward's three |
+| src/data/settings.json: f_comet_period_s 1 laid as 0.4 | 1 of 26: the guard (expected 0.2759 to be at least 0.3); the Comet's three tell tests stayed green on that data |
+
+### THE LOOK AT comet_flail.ts l.39 (the order's (4)): THE DATA CANNOT REACH THE CASE; NO FAILING TEST WRITTEN; NO CURE
+
+- The case: comet_flail.ts l.39 waits ticks(w_fireball_windup_s) with no scale; fireball.ts l.128 to l.129 multiplies it by animScale(period, w_fireball_anim_s). The two differ only where the Comet's circle is shorter than w_fireball_anim_s, 0.3 s.
+- The shortest circle the data can give: the period is max(cooldown_min_s, f_comet_period_s / attack rate) (BALANCE-build.md l.35) = max(0.12, 1 / attack rate). The attack rate has one writer (src/sim/weapons/stats.ts l.82: 1 + p_attack_speed + Hourglass, no cap of its own). The most by the data: 5 ranks of up_attack_speed at 0.03 (the table `upgrades`, five prices) and the Hourglass at rank 5, 30 per cent: 1 + 0.15 + 0.30 = 1.45 (MEASURED: the guard makes that build and reads derived.attackRateMult). The shortest circle is 1 / 1.45 = 0.690 s, more than twice 0.3 s. The case needs an attack rate above 1 / 0.3 = 3.33.
+- So the scale is 1 on every circle the data can give, and a cure (the multiplier written in) would move no tick as the data stands: STATED by that arithmetic, not ridden.
+- THE STORED RIDES THAT CARRY THE COMET FLAIL (MEASURED by a search of the 21 stored files, replays/ 6 and judged/ 15, for the chest's choice `"choice":"comet_flail"` in the ride's inputs; none played by me): judged/la1-1-none-seed-20261203-phone-upright.json (chosen at tick 30,443 of 39,553), judged/la1-1-none-seed-20261203-wide.json (tick 30,314 of 39,739), judged/la1-10-all-seed-20261203-ipad.json (tick 29,598 of 62,056). No file of replays/ names it. bots/records/campaign-la1-0d23a57c-2026-12-07.json names it 14 times (a record, no replay).
+
+### FOUND WHILE MEASURING, NAMED AND NOT MENDED
+
+- THE FIRST CIRCLE OF THE COMET FLAIL CLOSES ONE TICK LATER THAN A WHOLE COUNT (MEASURED, held by the test's FROM WHICH TICK): the ball is first hurled on tick 60, the 61st tick of the fusion, and then every 60 ticks (120, 180). The sum of 60 shares of a turn (TURN x step / period, comet_flail.ts l.28) falls a hair short of TURN in floating point, so the circle is counted full a tick later; what is over is kept, so every later circle is a period long. By a whole count of ticks the first ball would leave on tick 59. One tick, once a fusion; no player would meet it. The test reckons the tick by the same sum from the settings (60), holds it to the period's last tick or the one after, and holds every later circle to the exact period.
+- PICK in a test, none in code: none. No pick of the plan was taken for this piece.
+
+### NOT RUN, NOT DONE
+
+- NOT RUN: the whole `npm test` (not asked); my folder at the view of 1.00 (the new file alone was run there); `node tools/replay.mjs` (no file under src moved); the bots; the play proof; the page.
+- NOT DONE: no cure of comet_flail.ts l.39 (none until the lead rules); the first circle's tick (above); O1947 (`w_mire_anim_s` read by no file) still mine and not begun.
+- THE KEEPER'S ROWS: O2158 is held by 33cee468 (tests/sim/weapons/windup_tells.test.ts); O2160 is answered by the look above (the data cannot reach the case), and the guard in the same file goes red the day it can.
+
 ## A LOOK, NO CODE: THE WIND-UP OF NINE WEAPONS THAT WRITE NO TELL IN THEIR OWN FILE (the lead's order of 8:33 PM MT, Dec 8, 2026)
 
 Written at 20:39:40 MT, Dec 8, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src/ or tests/ moved; no sha of code. Read on my tree b7b9d739, whose src/sim/weapons/ is main 8c47a60e7bf0c8662b0ecb8d8a61f4b473061a6d's to the blob (MEASURED: the 33 names and shas of the folder by the GitHub contents API against git ls-tree, equal).
