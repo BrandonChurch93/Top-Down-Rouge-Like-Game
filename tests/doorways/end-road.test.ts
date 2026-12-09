@@ -60,8 +60,10 @@ describe('the roads of the played checks out of a ride', () => {
     // The fall, where the road names one: the fields of the rider it lays to nothing.
     const state = core.state();
     if (state !== null) for (const field of DOORS.fall ?? []) (state.rider as unknown as Record<string, number>)[field] = 0;
+    // Stepped whatever a step answers: a ride that has ended takes no step of the rules, and the app still
+    // counts its death moment out before Defeat opens (src/app/core.ts; tests/app/helpers.ts, pastDeathMoment).
     let n = 0;
-    while (core.screen().id !== DOORS.defeat && n < handLimit() && core.step()) n += 1;
+    while (core.screen().id !== DOORS.defeat && n < handLimit()) { core.step(); n += 1; }
     expect(HEAVY.at(-1)).toBe(DOORS.defeat);
     expect(core.screen().id).toBe(DOORS.defeat);
   }, RIDES_LOOP_MS);
