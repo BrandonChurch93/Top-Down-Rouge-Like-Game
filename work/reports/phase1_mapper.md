@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 3:28 PM MT, Dec 9: THE LIST, rev 220 under way (no hand-in: a note of where it stands, and my picks in it)
+
+- BOTH RULE REVS OF THE REGISTER ARE TAKEN, by the lead's mails of 3:05 PM MT (`c25d6ba9`) and 3:17 PM MT (`5669a0be`, which rides B1 in place of the first). STATED by his mails, kept as files.
+- REV 220 OF `work/OWED.md` is being made on `agent/phase2-map` over rev 219 `874784f8`, which the lead took at 2:55 PM MT. Its store is built and its asserts pass (MEASURED by the script of the rev): 1226 open rows of 2377; 22 rows new (O2356 to O2377), none closed, 13 under another wait. The page is not yet written; no sha yet.
+- PICK, with its reason: the scope of rev 220 is every mail stamped through 3:18 PM MT, twenty-nine mails; it was widened twice before a line of the rev was written, because the lead's mail of 3:17 PM MT names as taken four hand-ins I would else have laid as UNKNOWN. Every later mail goes to rev 221 (the Land 2 team's of 3:19 PM MT is the first).
+- PICK, with its reason: an owner's line that he read his rows and his picks stand moves no row; a head taken by the lead goes under the lead; a thing said done at a sha with no hand-in stays its owner's.
+- PICK, with its reason: no close in this rev. No mail of the scope names a test of main for a close, and the one row a builder calls no fault goes to not owed on his line and the lead's.
+- PLACED ON NO ROW, UNKNOWN to me: the lists of the look sample (its keeper asks no row), the bare chest ribbon of KIT 120, the two camera figures the scene's builder names of the bodies' builder, the Toadback Smuggler seen again by the Land 3 team.
+- NEXT, in this order: rev 220's page, its push and its hand-in; then the state by land for `level.enemy.flash` in a rev of the parts of its own, a failing test first, by 6:00 PM MT; then rev 221.
+- NOT RUN in this note: any test. Free disk 1331 MB at 3:28 PM MT, after nine folders of old copies of reports, each a copy of a pushed file, were taken out of my scratch folder outside the trees.
+
 ## 3:08 PM MT, Dec 9: PARTS, two more lines of RULED: the kinds `evolved_form` and `fusion` (a hand-in); and a word of mine on a join set right
 
 - THE LEAD'S WORD, his k199 of 3:05 PM MT: the rule rev `c25d6ba9` is TAKEN; "YES, the same rule for evolved_form and fusion: no picture of its own, built when the rule of its effect and the rule of its icon both say built, neither alone; a failing test first, ONE sha, and the look sample keeper told which lines of his move." And: "the state by land for level.enemy.flash stays open under you; say its hour in your coming-in."
