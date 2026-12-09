@@ -176,15 +176,13 @@ describe('the view lays a listed look twice about the dim\'s bit where the pictu
     expect(viewModule.dimFacts.runs).toBe(0);
   }, TEST_MS);
 
-  it('lays a thing whose painter does not say the word once, and the stand-in of a look that is no ground look once', () => {
+  it('lays a thing whose painter does not say the word once', () => {
+    // The stand-in of a look with no painter left this case when the clause was widened (the last block of this file).
     paint(PLAIN, twoDiscs);
     const { scene } = bed((state, x, y) => {
       mark(state);
       shape(state, 1, PLAIN, x, y);
-      shape(state, 2, NOBODYS, x, y);
     });
-    // The test's look with no painter is no ground look of the scene (row O2162 thins a ground look's stand-in).
-    expect(isGroundShape(NOBODYS, 'circle')).toBe(false);
     expect(turnsOf(boxOf(scene))).toEqual([]);
     expect(viewModule.dimFacts.runs).toBe(0);
     expect(viewModule.dimFacts.stencilParts).toBe(0);
@@ -387,6 +385,104 @@ describe('the view lays the stand-in of a ground look twice about the dim\'s bit
       shape(state, 1, GROUND[0]!, x, y);
     });
     expect(turnsOf(groundOf(boxOf(off.scene))!)).toEqual([]);
+    expect(viewModule.dimFacts.runs).toBe(0);
+  }, TEST_MS);
+});
+
+describe('the view lays every stand-in of a weapon\'s shape twice about the dim\'s bit, the lines over the bodies too (row O2162, the clause widened)', () => {
+  /** A weapon's shape of every kind the rules know, about a place: none of them a ground look under the test's name. */
+  const KINDS: readonly AnyShape[] = [
+    { kind: 'circle', x: 0, y: 0, r: R },
+    { kind: 'capsule', x0: -R, y0: 0, x1: R, y1: 0, r: R / 2 },
+    { kind: 'sector', x: 0, y: 0, rInner: 0, rOuter: R, dir: 0, halfAngle: Math.PI / 4 },
+    { kind: 'ring', x: 0, y: 0, rInner: R / 2, rOuter: R },
+    { kind: 'box', x: 0, y: 0, hx: R, hy: 0, w: R / 2 },
+  ];
+  function shapeAt(state: State, id: number, weapon: string, of: AnyShape, x: number, y: number): WeaponShape {
+    const sh = shape(state, id, weapon, x, y);
+    sh.shape = of.kind === 'capsule' ? { ...of, x0: x + of.x0, y0: y + of.y0, x1: x + of.x1, y1: y + of.y1 } : { ...of, x, y };
+    return sh;
+  }
+
+  it('names a look that is no ground look in any kind of shape, and no painter answers for it', () => {
+    for (const of of KINDS) expect(isGroundShape(NOBODYS, of.kind), of.kind).toBe(false);
+    expect(lookFor('shape', NOBODYS, 'base')).toBeNull();
+  });
+
+  it('inside a mark: the line of the stand-in as asked outside and at the share inside, in the picture\'s own layer, for every kind of shape', () => {
+    for (const of of KINDS) {
+      const { scene } = bed((state, x, y) => {
+        mark(state);
+        shapeAt(state, 1, NOBODYS, of, x, y);
+      });
+      const box = boxOf(scene);
+      expect(turnsOf(box), of.kind).toEqual(['write', 'written', 'out', 'in', 'off', 'clear']);
+      const out = between(box, 'out');
+      const inside = between(box, 'in');
+      expect(out.length, of.kind).toBeGreaterThan(0);
+      expect(inside.length, of.kind).toBe(out.length);
+      inside.forEach((g, i) => {
+        const o = out[i]!;
+        expect(g.alpha, of.kind).toBe(o.alpha * SHARE);
+        expect(g.tint, of.kind).toBe(o.tint);
+        expect(g.position.x).toBe(o.position.x);
+        expect(g.position.y).toBe(o.position.y);
+        expect(g.scale.x).toBe(o.scale.x);
+        expect(g.scale.y).toBe(o.scale.y);
+        expect(g.rotation).toBe(o.rotation);
+      });
+      expect(viewModule.dimFacts.runs, of.kind).toBe(1);
+      expect(viewModule.dimFacts.relaid, of.kind).toBe(out.length);
+    }
+  }, TEST_MS);
+
+  it('round a drawn missile: the line of the stand-in gives way as a listed look does', () => {
+    const clear = shotClearL();
+    const { scene } = bed((state, x, y) => {
+      mark(state, { shape: { kind: 'capsule', x0: x - clear, y0: y, x1: x, y1: y, r: clear / 4 }, once: true, own: { vx: clear, vy: 0 } });
+      shapeAt(state, 1, NOBODYS, KINDS[0]!, x, y);
+    });
+    const box = boxOf(scene);
+    expect(turnsOf(box)).toEqual(['write', 'written', 'out', 'in', 'off', 'clear']);
+    const bit = between(box, 'write');
+    expect(bit.length).toBe(1);
+    expect(bit[0]!.scale.x).toBe(clear);
+  }, TEST_MS);
+
+  it('a line stand-in and a listed painter\'s look that follow each other are one run, the bit written once', () => {
+    paint(LISTED, listed());
+    const { scene } = bed((state, x, y) => {
+      mark(state);
+      shapeAt(state, 1, NOBODYS, KINDS[0]!, x, y);
+      shape(state, 2, LISTED, x + R, y);
+    });
+    const box = boxOf(scene);
+    expect(turnsOf(box)).toEqual(['write', 'written', 'out', 'in', 'off', 'clear']);
+    expect(viewModule.dimFacts.runs).toBe(1);
+    expect(between(box, 'in').length).toBeGreaterThan(ASKED.length);
+    expect(between(box, 'in').length).toBe(between(box, 'out').length);
+  }, TEST_MS);
+
+  it('CONTROL: a shape whose painter does not say the word is laid once still (the painter\'s word rules)', () => {
+    paint(PLAIN, twoDiscs);
+    const { scene } = bed((state, x, y) => {
+      mark(state);
+      shape(state, 1, PLAIN, x, y);
+    });
+    expect(turnsOf(boxOf(scene))).toEqual([]);
+    expect(viewModule.dimFacts.runs).toBe(0);
+  }, TEST_MS);
+
+  it('CONTROL: with no mark and no missile the line is laid once, and with the dim off it is laid once inside a mark', () => {
+    const none = bed((state, x, y) => { shapeAt(state, 1, NOBODYS, KINDS[0]!, x, y); });
+    expect(turnsOf(boxOf(none.scene))).toEqual([]);
+    expect(viewModule.dimFacts.runs).toBe(0);
+    viewModule.setInMarkDim(false);
+    const off = bed((state, x, y) => {
+      mark(state);
+      shapeAt(state, 1, NOBODYS, KINDS[0]!, x, y);
+    });
+    expect(turnsOf(boxOf(off.scene))).toEqual([]);
     expect(viewModule.dimFacts.runs).toBe(0);
   }, TEST_MS);
 });
