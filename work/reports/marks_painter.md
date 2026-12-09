@@ -24,6 +24,92 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 188: THE MARKS' SHADE OF THE FALLING BLOCK GOES (THE LEAD'S PICK: THE GAME TODAY). ONE SHA OF ITS OWN OVER af3ca024
+
+Written 12:36 PM MT, Dec 9, 2026 (clock read; 9,066 working minutes). Over af3ca02495f8956a3c9bc90f941c15cacfc2921c (MARKS 186, taken for the round after), which stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (fetched again before the push; unmoved, so no merge).
+
+THE ORDER, STATED by the lead (mp26, Dec 9, 2026, 12:24 PM MT) on the strip of MARKS 187: "MY PICK: THE GAME TODAY, your row 1. WHY, by the plan: ENEMIES-bosses.md l.442 asks that the shadow of the block grows inside the ring as the fill closes. The flat shadow of the floors does that already; it is the contact shadow of the lying block itself, so the block lands exactly into it; and it is ONE shadow. ... So no word is asked of the rules or of the scene, and row O1470 CLOSES on this pick. ... THEY GO, as ONE sha of their own, no hurry, when your paper allows: DROP (src/world/marks/numbers.ts l.923) and the shade of the block in paint.ts; tests/world/marks/block.test.ts; the lay by hand (dev/block-lay.ts, dev/block-still.mjs) with its import in dev/pack-state.ts and your own entry of it in tests/sim/cards/outside-rides.list.ts l.88. WHY: nothing in the game reaches them, and a later reader would take the shade for drawn. One line of your record says where the shadow is drawn (the floors: raised.ts l.244, look.ts l.522). On that sha: tsc, your tests, node tools/skips.mjs --check. If the going would change a line of a file that is not yours, other than that one entry, stop and name the file."
+
+WHERE THE SHADOW OF THE FALLING BLOCK IS DRAWN: by the floors' painter, `src/world/floors/raised.ts` l.244 (the lying block's own flat contact shadow grown through the tell), by `FALLEN_BLOCK.fall` of `src/world/floors/look.ts` l.522 (`{ fromL: 3, shadowFrom: 0.2 }`); the scene's item of the lead's row of Dec 5, 4:11 PM MT. THE MARKS DRAW NONE.
+
+WHAT THE SHA HOLDS (ten files; NO line of a file that is not mine but the one entry the lead named)
+- `src/world/marks/numbers.ts`: `DROP`, `DropRead`, `dropCard` and their comment (PICK 49, PICK 50, the ruling of the strength) are gone; in their place fourteen lines of comment: where the shadow is drawn, "PICKS 49 AND 50 ARE TAKEN OUT" with the lead's pick in his words, and the test that holds it (as PICK 51 was taken out). At PICK 77 the three words "as DROP's word above" are gone.
+- `src/world/marks/paint.ts`: `Shade`, `shadeOf`, `blockShade` are gone; `paintDanger` has no `shade` any more (it stood between `fuses` and `wayA`; READ: no caller in the tree handed it or anything after it by place but the painter's own line, which is changed with it; the floors' `tests/world/floors/dev/mark-on-floor.ts` calls with four things and is untouched).
+- `tests/world/marks/block.test.ts`: gone (14 tests).
+- `src/world/marks/dev/block-lay.ts`, `block-still.mjs`: gone, as named. WITH THEM, AND I SAY IT, two files of mine the lead did not name, which read or tell of nothing else: `dev/block-strip.py` (reads the stills of block-still.mjs alone) and `dev/block-faults.txt` (my own faults of the round shade's sheet).
+- `src/world/marks/dev/pack-state.ts`: the import, the lay `block` (its word in `lay`, its branch, its own figures `BLOCK`), and the two asks of that lay alone, `stays` and `aloft`; `share` stays (five other lays read it) under one line of its own.
+- `tests/sim/cards/outside-rides.list.ts`: my one entry of `block-lay.ts` (four lines).
+- `tests/world/marks/marks.test.ts`: ONE new test, red first, in "the scene's words of a mark": 'the word `block` on the Block Drop's whole round mark lays no shadow of the marks: the mark is painted as it is with no word, part for part, through the tell and in the strike, and no part wears the contact shadow's colour' (the card's own radius; seven shares of the tell and the strike).
+- `work/reports/marks_painter.md`: this block and MARKS 187.
+
+NOT TOUCHED, and why: `work/PICKS.md` l.2674, l.2675 name PICK 49 and PICK 50 by their lines; the file is the lead's, written anew on main at a landing (tools/picks.mjs: "never by an agent"), so `npm run picks -- --check` is red on this branch as on every branch that moves a pick (NOT RUN here). The plan and the kit: no line.
+
+MEASURED on my machine (logs in `out/work/marks/m187/`, git-ignored):
+- RED FIRST (`red.log`), the new test alone, before a line of the painter went: 1 failed: "{"form":"tell","t":0}: expected [ ... (66) ] to deeply equal [ ... (59) ]" (67 parts with the word, 60 with none: the seven discs of the shade at the tell's first frame).
+- After: `marks.test.ts` 222 of 222 (`green-marks.log`).
+- THE LIST: 242 files, 3,898 tests passed, exit 0 (`list.log`). Against MARKS 186's 243 files and 3,913: 14 fewer by `block.test.ts`, one fewer in `outside-rides.test.ts` (51 where 52: a test an entry), one fewer in `limits.test.ts` (123 where 124: a test a file of the folder), one more in `marks.test.ts` (222 where 221); file by file nothing else differs.
+- `npx tsc --noEmit -p .` exit 0 (`tsc.log`). `node tools/skips.mjs --check`: PASS, exit 0 (`skips.log`: 138 places in 88 files, the kept list 138 rows, "the kept list holds every one, and every row of it stands in the code"). `npm run build`: exit 0 (`build.log`), `dist/` removed after.
+
+LOOKED AT: the tree's every file for the gone names (`DROP`, `dropCard`, `shadeOf`, `blockShade`, `block-lay`, `block-still`, `block-strip`, `block-faults`, `block.test`, the lay `block`): none left in `src/`, `tests/`, `tools/` but in the new comment and the new test. NOT LOOKED AT: a still of the game after the going (the painter's parts for a mark with no word are untouched, and no builder wrote the word, so no picture of the game can differ; held by the new test and by the strip's row THE GAME TODAY, not by a new still); the whole `npm test`.
+
+THE COUNT OF CARDS IS NOT RECOUNTED. Row 19 of my old table (LA1's "Landing ring FX6-6 with the block's shadow growing inside it", l.116: "mine: the growing shadow") is the floors' by this pick.
+
+
+## MARKS 187: THE STRIP OF THE FALLING BLOCK'S SHADE, THREE WAYS, FOR THE LEAD'S PICK (NO LINE OF THE TREE CHANGED, NO SHA); THE CORRECTION OF MY COUNTS OF THE COMING CUE (BY THE RULES' TICK, NOT BY THE STEP)
+
+Written 12:12 PM MT, Dec 9, 2026 (clock read; 9,042 working minutes). The tree: af3ca02495f8956a3c9bc90f941c15cacfc2921c (MARKS 186, taken for the round after), on main 988badfcc1f3260a6bc346f61221a67cef699955 (fetched 12:11 PM MT, unmoved). This block was in no sha when the strip was mailed (12:13 PM MT); it is in the sha of MARKS 188 (the lead, 12:24 PM MT: "MARKS 187 goes into your record with your next sha; none for the record alone"). THE LEAD'S PICK on it, 12:24 PM MT: THE GAME TODAY (MARKS 188 above).
+
+THE ORDER, STATED by the lead: Dec 5, 9:03 AM MT: "ROUND STANDS for your shade now; once the chunk is in land 1s pack, ONE strip from you of the shade drawn from the chunks own foot outline beside the round one, wide and upright phone at 100 percent, and I pick." mp25 (4), Dec 9, 11:27 AM MT: the Echo Dive's two rings when the enemies' builder's sha is in (not named to me yet); "then the older ones of your paper in your own order". This is the oldest.
+
+SAID FIRST, READ in the tree af3ca024: THE MARKS' SHADE OF THE BLOCK IS WIRED NOWHERE IN THE GAME.
+- The rules write no `mark` on the drop's hazard: `src/sim/boss/skylord.ts` l.956 hands the ground the block will cover in the ring's own bag as `footprint`, no word. `block` is no word of DANGER_MARK_KINDS. The scene hands `it.mark = printed.kind` alone (`src/scenes/level/model.ts` l.5481). So `DROP` of `src/world/marks/numbers.ts` and `blockShade` of `paint.ts` are reached by my tests and my dev lay alone.
+- The floors' builder's item grows the lying block's own flat contact shadow under the ring through the tell (`src/world/floors/look.ts` l.522, `fall: { fromL: 3, shadowFrom: 0.2 }`; `raised.ts` l.244; the lead's row of Dec 5, 4:11 PM MT). So with the word laid, TWO shadows lie on one another.
+
+THE THREE WAYS (rows of the strip):
+- THE GAME TODAY: no word on the ring; the floors' flat shadow alone.
+- ROUND: the word `block` laid BY HAND on the scene's side; the marks' shade as built (four discs, r 0.5 L at its end, DROP as it stands).
+- THE CHUNK'S OWN SHAPE: the word by hand; in the place of each disc the frame `walls-la1/block_whole` by `sink.shapeOf` in the shade's colour, at the block's pivot, the same number of copies, the same strength of each, the same growth. MY READING of "foot outline", and I say it: the pack holds no picture of the foot alone, so the shape is the WHOLE lying chunk's (its top edge too): the shade is the silhouette the block's picture then fills.
+
+HOW, MEASURED (scratch `out/work/marks/blockfoot/`, git-ignored): `game-still.mjs` is a COPY of the floors' builder's `tests/world/floors/dev/block-game-still.mjs` (his file untouched) with one vite plugin that changes two files IN THE SERVER'S MEMORY ALONE (`--shade none|round|foot`): one line of the scene's model (the word, where the hazard is the boss's, carries `own.footprint` and is a circle) and, for the chunk, `blockShade`. The real rules, the page's own rider, LA1.4, seed 20261202, kept alive, the pack `public/assets`, software drawing (SwiftShader), `--tell 15 --fall 4 --leave --ends 2 --after 0,6,36`. Six runs, exit 0 each.
+- The computer 1920x1080, 64.918 px to one L: the ride's second drop, mark 933 at (0.152, 3.773), r 1.6; tell 43439 to 43498, fall 43499 to 43507, lies 43508.
+- The upright phone 1179x2556, 96.442 px to one L: mark 1025; tell 43944 to 44003, fall 44004 to 44012, lies 44013.
+- CHECKED: the facts (fight, view, bag, drop, leave) of every common still are equal between the three ways (0 differ, both windows); on the phone 40 of 48 stills are byte-equal in all three and the 8 that differ are the 8 of the tell and the fall; the still "the block lies" is byte-equal in all three in both windows (03fa6df7f3c73b52, 91bc50dd3b685d0a): the shade goes with the mark.
+
+THE STRIP: `out/work/marks/blockfoot/MARKS 187 - the falling block's shade three ways (the game today, round, the chunk's own shape) - tree af3ca024 - computer 1920x1080 and upright phone 1179x2556 at 100 percent.png` (3164x3246; sha256 601055a3d31bce83...; the same pixels in two halves, `... - computer.png` 2192x1327 and `... - phone.png` 3164x1909). Three rows by eight moments (the tell's first tick, 15, 30, 45 ticks run, the tell's last tick, the fall's tick 5 of 9, the fall's last tick, the block lies), tiles 3.5 L wide by 4.4 L at 100 percent; under them the shade's middle at 300 percent (each pixel three times), round and chunk at three moments. No letter on a picture.
+
+FIGURES
+- The frame, READ in `public/assets/la1/pack.json` and MEASURED on the sheet: 99x88 px, 1.005 by 0.893 L, pivot 0.498, 0.451; its shape (alpha over half) 0.504 L2; from the pivot 0.495 L left, 0.500 right, 0.398 up, 0.485 down; its farthest pixel 0.618 L (the loose stones at the lower left).
+- Against the round shade's last disc (r 0.5 L, 0.785 L2; the barrier of the rules is r 0.5, MEASURED in the still's facts): the chunk's shape covers 63 in 100 of the disc; 2.6 in 100 of the shape lie beyond it.
+- What the word darkens against THE GAME TODAY at the tell's last tick, MEASURED in the stills (pixels darker by more than 6 of 255, within 1.2 L of the mark): the computer: ROUND 2,825 px (0.67 L2, to 0.51 L, deepest 59), CHUNK 1,972 px (0.47 L2, to 0.62 L, deepest 50). The phone: ROUND 6,963 px (0.75 L2, deepest 56), CHUNK 4,559 px (0.49 L2, deepest 52). At 45 ticks run: the computer 1,907 and 1,321 px; the phone 4,309 and 3,012 px.
+
+SEEN by me in the strip
+- THE GAME TODAY: a flat dark oval, well over 1 L wide at its end, grows under the ring; it reads as the shadow of a thing coming down.
+- ROUND: a dark red disc on that oval; at the tell's end it is the darkest thing in the ring and reads as a hole or a scorch (my own fault B4 of `dev/block-faults.txt`).
+- CHUNK: a ragged darker blot on the oval, smaller and less deep; on the phone its corners and the three loose stones are seen; on the computer at 100 percent it is little more than a rough round blot, and the loose stones read as specks.
+- IN EVERY WAY a pale blue ring of about 0.34 L stands at the Gargoyle's place in the rules, which is the mark's middle from 45 ticks run on (READ in the facts: the lord's x, y equal the mark's at tick 43484 and lie within 0.05 L of it at 43508), and it covers the shade's heart. Not mine. By my reading it is the scene's stand-in of the rider's weapon striking the lord (`level.weapon.trace`, the one stand-in the stills list); NOT CHECKED further.
+- The falling block's picture is aloft at the fall's tick 5 and not in the picture at the fall's last tick (the floors' tool's known whole-tick thing; no still between ticks here).
+
+LOOKED AT: both windows, one ride, one seed, land 1 level 4, the second drop of the ride, eight moments, software drawing. NOT LOOKED AT: motion; a real GPU; another seed; the block on a path or on stone (here it falls on grass); the long block of land 2 (no frame of it tried); the tall phone, the iPad; a drop by a body or by the ring's wall.
+
+NO TEST, NO SHA: no line of the tree is changed. IF THE PICK IS THE CHUNK: red first in `tests/world/marks/block.test.ts` and then `blockShade`; `shapeOf` is optional on the sink (the contract says: ask before calling), so the round shade stays for a sink without it; the frame's name per land is to come from the scene or the floors (no name of a frame is in my folder today). IN EITHER PICK the word must come from the rules or the scene before anything is seen in the game, and that is not mine.
+
+THE CORRECTION OF MY COUNTS OF THE COMING CUE (mailed to the lead, low, 11:50 AM MT, Dec 9; the scene builder's reading of 11:24 AM is RIGHT: my counter skipped the steps on which the clock is held, so a cue standing through a halting screen was two to it). MEASURED again, the cues joined by the rules' tick, the same 23 rides:
+
+| sha | mailed (by step) | right (by tick) | cues in all, mailed / right |
+|---|---|---|---|
+| 690361d4 | 17 of 122 | 17 of 122 | 200 / 189 |
+| b3d446fc | 16 of 124 | 16 of 124 | 209 / 196 |
+| bdd235cc | 9 of 125 | 9 of 124 | 213 / 197 |
+| ee32f91a | 0 of 124 | 0 of 123 | 225 / 209 |
+| 8a199b39 (the scene's cure; counted in a second worktree, removed) | - | 0 of 123 | 192 / 175 |
+
+- ee32f91a by tick: least room 0.03 L; 72 end at t 0; 14 end with t between (12 side, 1 in, 1 top); the one cue that falls away is elite 638 (s10, la1-1, seed 20261210, the computer, 26249 to 26295 and 26445).
+- Elite 645's on-and-off is real: 11 pieces on 33300 to 33970 by tick at ee32f91a. At 8a199b39: 8 pieces on his ride where 18 were, 3 where 11; cues of 24 ticks or less 6 where 31; 5 cues end with t between.
+- 175 and 209 equal the scene builder's own counter (READ in his report).
+- CHECKS: the new scans equal the kept ones row for row (23 of 23); the tick table agrees with every row (15,624 mine; 17,007 at 8a199b39); the logs' only error lines are 17 times "Port 24678 is already in use".
+- Scratch: `out/work/marks/look/` (scan4.mjs, halts.mjs, grace-count3.py, recount-ticks/, recount-8a199b39/).
+
+
 ## MARKS 186: THE TESTS OF O2262 (THE HELPER ASKS THE SCENE'S `comingHold`), THE SAME CURE IN THE EDGES' LISTING (THE PALE LINE ENDED BARE BY ONE PIXEL), THE STILL AT 300 PERCENT ABOVE A WEAPON, THE COUNT AT ee32f91a, S1 LOOKED AT AGAIN. ONE SHA OVER THE MERGE OF THE SCENE'S ee32f91a UNDER THE TAKEN 7391af1e (the lead's mails of 5:57 AM, 7:00 AM, 10:08 AM and 10:31 AM MT; 10:47 AM MT, Dec 9, 2026, clock read; 8,957 working minutes)
 
 THE ORDERS, STATED by the lead: 5:57 AM MT (row O2262): the scene builder exports the hold as one function, then "one small sha of yours, tests alone, in which your helper asks his function. No hurry". 7:00 AM MT, S1: "WHEN HIS SHA COMES IN you look again at 2a-3 and 2a-4 with the HUD on, and at a cue DOWN from the top over the trays width if a ride holds one"; "Your test MARKS 183 stays as it is." 10:08 AM MT (mp22), point 4: "ONE SMALL THING with your next sha: one still at 300 percent of the break where the edges listing above a weapon draws it, and the same cure there if the pale line ends bare"; point 5: the count at the scene's ee32f91a, "The same 23 rides, the same counter", and whether the scene builder's two cues through the foot are my two. 10:31 AM MT (mp24): 7391af1ef6dfe71cc9a81ddd3d86867d785b42fe (MARKS 185) TAKEN in the place of 590289e7, nothing cut down; "Your merge of ee32f91a under your head: YES"; the cure "in the sha of the O2262 tests, with the still at 300 percent before and after".

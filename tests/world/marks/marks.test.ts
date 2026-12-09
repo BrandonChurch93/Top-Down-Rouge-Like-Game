@@ -1,7 +1,7 @@
 // The marks on the ground (Q6): what the painters lay, read as true shapes (raster.ts).
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { proseNumber, settingNumber, settingWord } from '../../../src/data/index';
+import { kitCardNumber, proseNumber, settingNumber, settingWord } from '../../../src/data/index';
 import { ANY, lookFor, unregister } from '../../../src/world/index';
 import { MARK_ROWS, STATUS_ROWS, cardOf, dangerPalette, fill, guarded, installMarks, painterFaults, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
 import { casesOf } from '../../../src/scenes/level/table';
@@ -732,6 +732,28 @@ describe('the scene\'s words of a mark', () => {
     const cueLit = recorder(point);
     arena(item('arena', { size: 6, form: 'fight', flags: 128, t: 1 }), { ...cueLit.sink, highlightAttacks: true } as WorldSink);
     expect(cueLit.parts).toEqual(cue.parts);
+  });
+
+  // THE FALLING BLOCK'S SHADOW IS NOT THE MARKS' (game-plan/ENEMIES-bosses.md l.442: "the block's shadow grows
+  // inside it as the fill closes"). The lead's pick of Dec 9, 2026, 12:24 PM MT on the strip of MARKS 187:
+  // "MY PICK: THE GAME TODAY ... The flat shadow of the floors does that already; it is the contact shadow of
+  // the lying block itself, so the block lands exactly into it; and it is ONE shadow." It is drawn by the
+  // floors' painter (src/world/floors/raised.ts, by FALLEN_BLOCK.fall of look.ts). Written BEFORE the going
+  // (red first): the painter laid a round shade for the word `block`, which no builder ever wrote.
+  it('the word `block` on the Block Drop\'s whole round mark lays no shadow of the marks: the mark is painted as it is with no word, part for part, through the tell and in the strike, and no part wears the contact shadow\'s colour', () => {
+    const point = 1 / 80;
+    const shadow = parseInt(settingWord('contact_shadow_rgb').slice(1), 16);
+    const ring = { x: -2.3, y: 1.9, size: kitCardNumber('S2', 'Tell', 'radius_L'), look: 'circle.Heavy' };
+    const moments = [...[0, 0.1, 0.25, 0.5, 0.75, 0.9, 1].map((t) => ({ form: 'tell', t })), { form: 'live', t: 0 }];
+    for (const m of moments) {
+      const worded = recorder(point);
+      hazard(item('hazard', { ...ring, ...m, mark: 'block' as WorldItem['mark'] }), worded.sink);
+      const plain = recorder(point);
+      hazard(item('hazard', { ...ring, ...m }), plain.sink);
+      expect(plain.parts.length, JSON.stringify(m)).toBeGreaterThan(0);
+      expect(worded.parts, JSON.stringify(m)).toEqual(plain.parts);
+      expect(worded.parts.filter((q) => q.colour === shadow).length, JSON.stringify(m)).toBe(0);
+    }
   });
 });
 

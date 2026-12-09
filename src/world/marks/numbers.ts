@@ -876,76 +876,20 @@ export function fuseCard(): { count: number; ticks: number } | null {
   return fuseRead;
 }
 
-// THE FALLING BLOCK'S SHADOW (card S2, game-plan/ENEMIES-bosses.md l.442: "Landing ring of radius 1.6 L at the
-// rider's position; the block's shadow grows inside it as the fill closes, 1.0 s"; l.444 "the block lands.
-// Heavy. The block stays where it fell as a solid obstacle 1 L across"; game-plan/boss-cards/
-// LA1-borderland-keep.md l.116 "Landing ring FX6-6 with the block's shadow growing inside it"). The tell of
-// a whole round mark whose item says the word `word` in `mark` wears it: a round shade about the mark's
-// middle that grows to the ground the block will stand solid on. `card`: the kit card whose `Strike.across_L` is the block's breadth,
-// read by the name the role reads (src/sim/boss/skylord.ts, `drop.blockR`).
-// THE SHADE IS OF THE GAME'S CONTACT SHADOW (game-plan/BALANCE-feel.md l.216: "Contact shadow: neutral sRGB
-// `#101112` ... opacity up to 35%, feathering to zero over `0.052 L`"): its colour and its feather at the
-// tell's end by the data's names (`contact_shadow_rgb`, `contact_shadow_feather_L`), and its strength that
-// shadow's (`contact_shadow_alpha_pct`) times `deeper`.
-// `deeper`: THE LEAD'S RULING of Dec 5, 2026, 8:55 AM MT on sheet 6, not a pick of mine: "YES TO THE OFFER,
-//   the deeper shade (1.8 times, 63 in 100 at its end in place of the contact shadows 35). As built the
-//   shade is a stain on the wash until the last frames; the approved FX6-6 blot is plainly darker, and the
-//   shade is the tells news (where a solid block will stand for 6 seconds), so it must be read at a quarter
-//   run. The plans 35 in 100 is a bodys contact shadow and no line gives the blocks; the figure is the
-//   leads ruling of today, lives in your numbers as the blocks own, and goes into the log under Decisions
-//   made by the Builder (BALANCE-feel.md is not edited)." A body's contact shadow is untouched.
-// PICK 49 (no line of the plan gives the shadow's first size, its first strength, or its shape):
-//   ROUND, not the flat ellipse of a body's contact shadow: the ground is not foreshortened (the Landing
-//     ring itself is a circle), and the shade at the tell's end is the ground the block stands solid on
-//     ("a solid obstacle 1 L across"), so it tells no lie about where the rider can not ride.
-//   `from`: the shadow's breadth at the tell's first frame, a share of the block's.
-//   `faintFrom`: the strength of its heart at the tell's first frame, a share of the contact shadow's.
-//   `steps`: the discs it is at the tell's end, one in another over the feather, each of one strength: its
-//     soft rim.
-//   `softFrom` (the lead, the same ruling, (3), on my fault B7 "nothing says height": "YES if it costs no new
-//     pass: the shades rim soft at the lock and firmer at the tells last frames (a thing nearing the
-//     ground), your figures"): the feather at the tell's first frame, in the contact shadow's feathers; it
-//     narrows straight with the tell's share to that feather at the end, and is never more than the shade's
-//     own radius. The discs are as many more as the feather is wider, so that no step of the rim is coarser
-//     than at the end: 2 is the widest whole figure that leaves the first frame's shade a heart (its radius
-//     there is the block's times `from`, 0.15 L, the feather 0.104 L). No new pass and no new shape: the
-//     same discs in the same place among the mark's parts, four more of them at the lock.
-// PICK 50 (where the shade lies among the mark's parts; no line of the plan says): ON THE WASH AND UNDER
-//   EVERY LINE of the mark: after the wash, before the front, the fuse marks and both edges. So it is in
-//   the approved pictures of the airdrop ring (references/approved, FX6-6_m2, FX6-6_m3, FX6-7_m2: a dark
-//   blot on the wash at the ring's middle, the ring's lines whole over it), and a shadow falls on what lies
-//   on the ground. Laid under the wash instead, the wash hides it (the first stills of the dev sheet: its
-//   heart 1.23:1 to 1.29:1 against the wash about it, a tool's figure off stills, STATED; the approved
-//   pictures' blot about 2.1:1 to 2.7:1, the same). No line of the mark is shaded: the front, the fuse
-//   marks, the dark and the pale edge lie over it whole (BUILD-56 "the mark itself is never dimmed" is held
-//   for every line; the wash's tint under the block is shaded, as approved: a question to the lead).
-// To undo: these words and the block of paint.ts that reads them.
-export const DROP = { word: 'block', card: 'S2', from: 0.3, faintFrom: 0.5, steps: 4, deeper: 1.8, softFrom: 2 } as const;
-/** What the data says of the falling block and its shade; null where it names none (never a throw). */
-export interface DropRead {
-  readonly blockR: number;
-  readonly colour: number;
-  /** The shade's most strength: the contact shadow's times `DROP.deeper`, never more than 1. */
-  readonly full: number;
-  readonly featherL: number;
-}
-let dropRead: DropRead | null | undefined;
-export function dropCard(): DropRead | null {
-  if (dropRead !== undefined) return dropRead;
-  try {
-    const blockR = kitNumber(DROP.card, 'Strike', 'across_L') / 2;
-    const word = settingWord('contact_shadow_rgb');
-    const contact = settingNumber('contact_shadow_alpha_pct') / 100;
-    const full = contact > 0 ? Math.min(1, contact * DROP.deeper) : 0;
-    const featherL = settingNumber('contact_shadow_feather_L');
-    dropRead = blockR > 0 && /^#[0-9A-Fa-f]{6}$/.test(word) && full > 0 && full <= 1 && featherL >= 0
-      ? { blockR, colour: parseInt(word.slice(1), 16), full, featherL }
-      : null;
-  } catch {
-    dropRead = null;
-  }
-  return dropRead;
-}
+// THE FALLING BLOCK'S SHADOW IS NOT THE MARKS' (card S2, game-plan/ENEMIES-bosses.md l.442: "Landing ring of
+// radius 1.6 L at the rider's position; the block's shadow grows inside it as the fill closes, 1.0 s"). It is
+// drawn by the floors' painter: the lying block's own flat contact shadow, grown through the tell
+// (src/world/floors/raised.ts, by `FALLEN_BLOCK.fall` of src/world/floors/look.ts; the scene's item of the
+// lead's row of Dec 5, 2026, 4:11 PM MT). A whole round mark with any word or none wears no shade here.
+// PICKS 49 AND 50 ARE TAKEN OUT (a round shade of the marks for the word `block`, on the wash and under the
+// mark's lines; its numbers `DROP`, the lead's ruling of Dec 5, 2026, 8:55 AM MT on its strength among them;
+// built for sheets and never in the game: no builder wrote the word): the lead's pick of Dec 9, 2026,
+// 12:24 PM MT on the strip of MARKS 187 (the game today, the round shade, the chunk's own shape): "MY PICK:
+// THE GAME TODAY ... The flat shadow of the floors does that already; it is the contact shadow of the lying
+// block itself, so the block lands exactly into it; and it is ONE shadow"; and "THEY GO ... nothing in the
+// game reaches them, and a later reader would take the shade for drawn". Gone with them: the shade of
+// paint.ts, tests/world/marks/block.test.ts and the lay by hand (dev/block-lay.ts, its stills and strip).
+// The test that holds it: marks.test.ts, "the word `block` ... lays no shadow of the marks".
 
 // PICK (mark_paint.py, fixture FX9-4, "for a in (8, 128, 248): s.arc(.35, a, a + 70, 18)"): a neutral
 // circle is three arcs of 70 degrees, a third of a turn apart, 18 px wide at the plate's scale, which is
@@ -1537,7 +1481,7 @@ export const TEETH = {
 //   base); `breakAtDeg` (the middle of the break: 90, the foot of the ring, the angle growing clockwise from
 //   3 o'clock with y down); one break; one turn clockwise; inside the rim; no shadow.
 // PICK 77 (mine until ruled; NOTHING IS WIRED: no builder writes the word, and it is no word of the
-//   contract's list, src/sim/contract/types.ts, DANGER_MARK_KINDS; as DROP's word above):
+//   contract's list, src/sim/contract/types.ts, DANGER_MARK_KINDS):
 //   `word`: the word of an item's `mark` that asks the form in the TELL of a whole round mark: the break and
 //     the pair in place of the disk's growing head and its glow; the wash stays. In the strike, on a ring
 //     with a hole, on every other shape and on a ring too small for the pair (`mostTurn`): what the mark
