@@ -16,7 +16,7 @@
 // sheets' own reading of the plan (src/world/sheets/levels.ts, needsOf), their forms the scene's own cases of that
 // land (table.ts, casesOf): no name of a body is typed.
 //
-// TWO FORMS ARE NOT READ (MEASURED on the first run of this file, Dec 9, 2026, 2:47 PM MT: open after both doors were
+// TWO FORMS ARE NOT READ (MEASURED on the first run of this file, Dec 9, 2026, 2:43 PM MT: open after both doors were
 // the form `child` of each of the level's two regulars and the form `part` of its boss, and no other): the scene's
 // list asks every regular in the form `child` and every boss in the form `part` (src/scenes/level/kinds.ts l.688,
 // l.691). STATED by reading, held by no test: no rule of today lists a body in the form `child` (a child is born a
