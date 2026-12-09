@@ -21,14 +21,14 @@ import boltPart from '../../../assets-src/fx-eaglebolt/part.json';
 import cut from '../../../assets-src/fx-falcon/pieces/index.json';
 import falconPart from '../../../assets-src/fx-falcon/part.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
-import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, weapons } from '../../../src/data/index';
 import { edgeAndShadow } from '../../../src/world/bodies/plan';
 import {
   EAGLE_BOLT, EAGLE_BOLT_PART, EAGLE_BOLT_SETTING, EAGLE_CUT, EAGLE_FRAME, EAGLE_PART, EAGLE_RIM, EAGLE_STRIKE, FALCONS, FALCON_BOLT, FALCON_CUT, FALCON_FRAME,
   FALCON_HELD_FORM, FALCON_LOOK, FALCON_PART, FALCON_PART_SETTING, FALCON_RIM, FALCON_STRIKE,
 } from '../../../src/world/effects/falcons';
-import { WAITS_ON_A_LOOK, weaponLines } from '../../../src/world/effects/index';
+import { WAITS_ON_A_LOOK, installEffects, weaponLines } from '../../../src/world/effects/index';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { planShadow } from '../../../src/world/effects/stones';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
@@ -69,6 +69,8 @@ const book: FrameBook = (name) => {
   const f = FRAMES.get(name) ?? COMMON[name];
   return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null;
 };
+/** The pack of this tree alone, as the game reads it: no frame of the look read from assets-src. */
+const packed: FrameBook = (name) => { const f = COMMON[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
 /** The pack as it stood before rev 2: it holds the falcon and the Thunder Bell's frames, and none of the Eagles' own. */
 const rev1: FrameBook = (name) => (name.startsWith(`${EAGLE_PART}/`) || name.startsWith(`${EAGLE_BOLT_PART}/`) ? null : book(name));
 const R = settingNumber(FALCON_PART_SETTING);
@@ -143,8 +145,60 @@ describe('the Storm Falcons in the weapons\' register', () => {
     }
   });
 
-  it('waits on the lead\'s look: built and tested, and not handed to the game\'s register (the lead, Dec 9, 2026, 3:57 AM MT)', () => {
-    expect(WAITS_ON_A_LOOK).toContain(FALCON_LOOK);
+  // THE LEAD'S RULING of Dec 9, 2026, 9:05 AM MT, row O2275: "storm_falcons leaves the list base and evolved
+  // TOGETHER, in ONE sha of yours over the packers C, with the test that holds it, and never before the pictures
+  // of the evolved bird stand in the common pack." The packer's head is his D of 12:24 PM MT
+  // (179327d9a7dac1ce9a6aa2e32ebc666600573517), merged under this one. His word on the look is given on the sheet
+  // of the game's own stills that comes with this sha, and not before.
+  it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT, base and evolved together: the game\'s register is handed the look\'s painter for every form and the evolved form\'s own, both for the common pack', () => {
+    expect(WAITS_ON_A_LOOK).not.toContain(FALCON_LOOK);
+    const got = new Map<string, { pack: string; painter: WorldPainter }>();
+    installEffects({ paint: (pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, { pack, painter }); }, frameInfo: packed, ANY: '*' });
+    const every = got.get(`shape|${FALCON_LOOK}|*`), held = got.get(`shape|${FALCON_LOOK}|${FALCON_HELD_FORM}`);
+    expect(every).toBeDefined();
+    expect(held).toBeDefined();
+    expect(every!.pack).toBe(falconPart.pack);
+    expect(held!.pack).toBe(eaglePart.pack);
+    expect('dimInMark' in every!.painter).toBe(false);
+    expect(held!.painter.dimInMark).toBe(true);
+    // what the register holds lays what this file's clauses measure: a flight and a strike of each bird, and the lightning
+    for (const [it, now] of [[flight(WHOLE), BORN + 18 + WHOLE], [strike(), STRIKE_FROM + 2], [flight(WHOLE, 0, evolved), BORN + 18 + WHOLE], [strike(evolved), STRIKE_FROM + 2], [bolt(), STRIKE_FROM]] as [WorldItem, number][]) {
+      const a = sink(now); (it.form === FALCON_HELD_FORM ? held! : every!).painter(it, a.sink);
+      expect(a.laid, `${it.form} ${now}`).toEqual(lay(it, now, {}, packed));
+      expect(a.laid.pics.length, `${it.form} ${now}`).toBeGreaterThan(0);
+    }
+  });
+
+  it('NEVER BEFORE THE PICTURES OF THE EVOLVED BIRD STAND IN THE COMMON PACK: with the pack of this tree alone for a book (public/assets/common/pack.json; no frame read from assets-src) the falcon is the falcon and the eagle the eagle, each with its own rim and the Eagles\' own lightning, and every picture either form lays is a frame of that pack, on a sheet it names, and the pack is on the game\'s list (src/world/sheets/packs.json)', () => {
+    const listed = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
+    for (const part of [falconPart, eaglePart, boltPart]) expect(listed, part.pack).toContain(part.pack);
+    const pack = JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { sheets: unknown[]; parts: Record<string, unknown>; frames: Record<string, { sheet: number }> };
+    for (const part of [FALCON_PART, EAGLE_PART, EAGLE_BOLT_PART]) expect(pack.parts[part], part).toBeDefined();
+    const seen = new Set<string>();
+    const cases: [string, WorldItem, number][] = [
+      ['the falcon in flight', flight(WHOLE), BORN + 18 + WHOLE], ['the falcon at the strike', strike(), STRIKE_FROM + 2],
+      ['the eagle in flight', flight(WHOLE, 0, evolved), BORN + 18 + WHOLE], ['the eagle at the strike', strike(evolved), STRIKE_FROM + 2],
+      ['the Eagles\' lightning', bolt(), STRIKE_FROM],
+    ];
+    for (const [what, it, now] of cases) {
+      const l = lay(it, now, {}, packed);
+      expect(l.pics.length, what).toBeGreaterThan(0);
+      for (const pic of l.pics) {
+        seen.add(pic.frame);
+        expect(COMMON[pic.frame], `${what}: ${pic.frame}`).toBeDefined();
+        // on a sheet the pack names
+        expect(pack.sheets[pack.frames[pic.frame]!.sheet], `${what}: ${pic.frame}`).toBeDefined();
+      }
+    }
+    // each bird its own picture and its own rim (no falcon laid for an eagle, as the pack before the packer's C made it)
+    expect(bird(lay(flight(WHOLE), BORN + 18 + WHOLE, {}, packed)).frame).toBe(FALCON_FRAME);
+    expect(bird(lay(flight(WHOLE, 0, evolved), BORN + 18 + WHOLE, {}, packed)).frame).toBe(EAGLE_FRAME);
+    for (const f of [FALCON_FRAME, FALCON_RIM, EAGLE_FRAME, EAGLE_RIM, EAGLE_BOLT, EAGLE_STRIKE]) expect(seen.has(f), f).toBe(true);
+    // and the pack's frames are the ones this folder's cut makes (the same size and the same pin, to a thousandth of an L)
+    for (const f of [FALCON_FRAME, FALCON_RIM, EAGLE_FRAME, EAGLE_RIM, EAGLE_BOLT, EAGLE_STRIKE]) {
+      const mine = FRAMES.get(f)!, theirs = COMMON[f]!;
+      for (const k of ['wL', 'hL', 'ax', 'ay'] as const) expect(Math.abs(mine[k] - theirs[k]), `${f} ${k}`).toBeLessThan(1e-3);
+    }
   });
 
   it('the part is cut for the strike radius of the data, for the common pack, and the pack makes its one frame; the bird\'s solid paint stands inside the circle that hits; no take', () => {
