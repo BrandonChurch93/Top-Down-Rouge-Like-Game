@@ -59,6 +59,10 @@
 // new, the measure of tests/sim/boss/ring-locks-rides (addendum 007, rule 9: the locks of real rides of land 1),
 // ridden only when asked.
 //
+// ADDED (Dec 9, 2026, the boss builder, with J 100 over main 988badfc, by the rule above, TO ADD A SKIP): 2 places
+// new, both of tests/sim/boss/six-rides (addendum 007, rule 9: the six rides with rule 1 alone and with rules 1
+// and 2; work/OWED.md row O2005): the measure and its scout of seeds, each ridden only when asked.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -105,6 +109,8 @@ export const KEPT = [
   { file: 'tests/sim/boss/runner-wall-what.test.ts', how: 'it.skipIf', name: '5. ${s.name}, which starts in a level with a Runner\'s fight, played anew: every disc the role holds lies as a barrier with the word, no other barrier carries it, and each end of such a barrier is told with it', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/runner.test.ts', how: 'it.todo', name: 'the escape bar ticks "faster as the bar empties" (game-plan/sound/cues.tsv, the Runner\\\'s escape bar): the plan names no rate', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/signs-b-helpers.ts', how: 'it.todo', name: 'if (unnamed(name)) it.todo(title);', owner: 'scaffold_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/boss/six-rides.test.ts', how: 'describe.skipIf', name: 'MEASURE: the seeds on from the bed\\\'s first whose giant\\\'s ring rule 2 slides (the scout of the six rides)', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by SIX_RIDES_SCOUT=n (the head of the file says so)' },
+  { file: 'tests/sim/boss/six-rides.test.ts', how: 'describe.skipIf', name: 'MEASURE: addendum 007, rule 9, the six rides with rule 1 alone and with rules 1 and 2', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by SIX_RIDES=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/skylord-block-what.test.ts', how: 'it.skipIf', name: '7. ${s.name}, which starts in a level with a Skylord\'s fight, played anew: every block the role holds lies as a barrier with the word, no other barrier carries it, and each end of such a barrier is told with it', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/skylord-la7.test.ts', how: 'it.todo', name: 'any mark inside the cloud is drawn on top of the haze (l.140): the picture\\\'s', owner: 'scaffold_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/still-knight.test.ts', how: 'it.todo', name: 'the Runner and a knight who stands still: no bound on its time with no tell (ruled: he wins nothing by standing, the Runner leaves)', owner: 'boss_builder', lifts: 'UNKNOWN' },
