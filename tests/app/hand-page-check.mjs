@@ -24,6 +24,9 @@
 //   6. after the choice the hand is gone, the moment is told no more, and the ride goes on unpaused (a Pause
 //      the page lays itself on a stalled picture is resumed by the watch and told; `--stall` holds a picture
 //      there to prove it).
+//   7. the hand's painting ahead (src/app/hand-ahead.ts) was made, and in no picture the ride's clock ran in
+//      but under the hand (the lead's ruling of Dec 8, 2026, 2:30 AM MT: "never in a picture that makes a
+//      step"; tests/app/hand-ahead.test.ts holds the rule picture by picture).
 // Last line: `hand-page: PASS` or `hand-page: FAIL`; exit code 0 only on PASS.
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config, readJson } from '../../tools/lib.mjs';
@@ -174,6 +177,10 @@ try {
     say(told.held !== undefined && own.length > 0 && told.resumed > 0,
       `${name}: --stall: the picture after the choice was held ${STALL_MS} ms by the watch; the page paused itself on it (${own.length} pictures) and the watch resumed it (${told.resumed} times)`);
   }
+  // 7. The painting ahead: made, and never in a picture that makes a step but the hand's.
+  const ahead = await page.evaluate(() => window.game.aheadLaid());
+  say(ahead.length > 0 && ahead.every((made) => !made.clocked || made.hand),
+    `${name}: the hand's painting ahead was made ${ahead.length} times, none in a picture the ride's clock ran in but under the hand (${JSON.stringify(ahead)}; the ride's first row at the rules' step ${rows[0]?.clock}, the hand's at ${rows[first]?.clock})`);
   say(faults.length === 0 && told.faults.length === 0, `${name}: the page threw nothing (${JSON.stringify([...faults, ...told.faults].slice(0, 3))})`);
   await context.close();
 } finally {

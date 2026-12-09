@@ -18,12 +18,12 @@ import { layoutWindow, referenceWindow, textScales } from '../../../ui/window-ru
 import type { CapRowName, EnemyAct, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
-import { dimFacts, GROUND_LAYER, setGroundCapped, setInMarkDim } from '../view';
-import { CAP_SHOWN, CAP_TURN } from '../ground-cap';
+import { dimFacts, GROUND_LAYER, setGroundCapped, setInMarkDim, SMOKE_LAYER } from '../view';
+import { CAP_SHOWN, CAP_TURN, SMOKE_SHOWN, SMOKE_TURN } from '../ground-cap';
 import type { LevelView } from '../view';
 import { ANY, install as installWorld, lookFor, register, unregister } from '../../../world/index';
 import type { WorldPainter } from '../../../contracts/world';
-import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, RING_HOOF_DUST, isGroundShape, shotLiftL } from '../kinds';
+import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, RING_HOOF_DUST, SMOKE_LOOK, isGroundShape, isSmokeLook, listedInMarkShare, shotLiftL, smokeAlphaMax } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
 import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FORMS_WITH_HEALTH, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
 import type { DrawItem } from '../kinds';
@@ -840,7 +840,8 @@ function moved(shape: AnyShape, dx: number, dy: number): AnyShape {
  * `rider`), moved so that they lie about this scene's knight as they lay about the ride's, their ticks
  * kept as far from this state's tick as they were from the ride's. `bare`: no hazard, so nothing of
  * danger's lies near. `capped` false lays the ground looks plainly (view.ts, setGroundCapped): the red
- * control. Gives the parts of the picture with no shape of a weapon and with them, and the cap.
+ * control. Gives the parts of the picture with no shape of a weapon and with them, and the cap: the ground
+ * looks' most, or the smoke's where a listed smoke of the Censer is among the shapes (`smoke` 1).
  */
 function loadGroundCap(which: string, row: string, shapes: readonly WeaponShape[], rider: { x: number; y: number }, at: number, capped: boolean, bare: boolean): Record<string, number> {
   setGroundCapped(capped);
@@ -856,7 +857,10 @@ function loadGroundCap(which: string, row: string, shapes: readonly WeaponShape[
   state.shapes = shapes.map((s) => ({ ...s, from: tick + (s.from - at), until: tick + (s.until - at), shape: moved(s.shape, dx, dy) }));
   scene.tick(state, []);
   const withAll = sceneDev.show(0, 'none').parts;
-  return { shapes: state.shapes.length, groundShapes: state.shapes.filter((s) => GROUND_SHAPE_LOOKS.includes(s.weapon)).length, partsWithout: without, partsWith: withAll, most: groundAlphaMax() };
+  // The most a pixel of the ground looks may read: the ground looks' own, and where a listed smoke of the
+  // Censer stands (view.ts, SMOKE_LAYER: its painter says the word of R88) the smoke's, which is the greater.
+  const smoke = state.shapes.some((s) => isSmokeLook(s.weapon) && lookFor('shape', s.weapon, s.form)?.dimInMark === true);
+  return { shapes: state.shapes.length, groundShapes: state.shapes.filter((s) => GROUND_SHAPE_LOOKS.includes(s.weapon)).length, partsWithout: without, partsWith: withAll, most: smoke ? Math.max(groundAlphaMax(), smokeAlphaMax()) : groundAlphaMax(), smoke: smoke ? 1 : 0 };
 }
 
 /**
@@ -868,28 +872,10 @@ function loadGroundCap(which: string, row: string, shapes: readonly WeaponShape[
  * the looks lie on, how many are over `over`, the parts shown in the box, and the place of the greatest.
  */
 function groundOpacity(over: number): Record<string, number> {
-  sceneDev.show(0, 'none');
-  const box = scene.root.children[0] as Container;
-  const layer = box.children.find((c) => c.label === GROUND_LAYER);
-  if (!layer) throw new Error('The picture has no layer of the ground looks: the loaded state holds none');
-  // The layer and what shows it: its box, and the cap's two turns and its picture about it (ground-cap.ts).
-  const others = [...scene.root.children.filter((c) => c !== box), ...box.children.filter((c) => c !== layer && c.label !== CAP_TURN && c.label !== CAP_SHOWN)].filter((c) => c.renderable);
-  for (const c of others) c.renderable = false;
-  const { gl, renderer } = stage;
-  const read = (colour: number): Uint8Array => {
-    renderer.background.color = colour;
-    renderer.render(top);
-    finish(stage);
-    const px = new Uint8Array(width * height * 4);
-    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, px);
-    return px;
-  };
-  const black = read(0x000000);
-  const white = read(0xffffff);
-  renderer.background.color = 0x000000;
-  for (const c of others) c.renderable = true;
+  const { black, white, layer, smoke } = groundRead();
   const WHOLE = 255;
-  const out = { pixels: width * height, covered: 0, overCount: 0, greatest: 0, greatestMean: 0, x: -1, y: -1, layerParts: layer.children.filter((c) => c.visible).length };
+  // The parts shown in the ground looks' layer, and in the smoke's own where one stands (view.ts, SMOKE_LAYER).
+  const out = { pixels: width * height, covered: 0, overCount: 0, greatest: 0, greatestMean: 0, x: -1, y: -1, layerParts: layer.children.filter((c) => c.visible).length + (smoke && smoke.visible ? smoke.children.filter((c) => c.visible).length : 0) };
   for (let i = 0; i < black.length; i += 4) {
     let most = 0;
     let sum = 0;
@@ -909,6 +895,101 @@ function groundOpacity(over: number): Record<string, number> {
       out.y = height - 1 - Math.floor(i / 4 / width);
     }
   }
+  return out;
+}
+
+/** The ground looks of the loaded state alone, drawn over black and over white and read from the card (groundOpacity), and their layer. */
+function groundRead(): { black: Uint8Array; white: Uint8Array; layer: Container; smoke: Container | null } {
+  sceneDev.show(0, 'none');
+  const box = scene.root.children[0] as Container;
+  const layer = box.children.find((c) => c.label === GROUND_LAYER) as Container | undefined;
+  if (!layer) throw new Error('The picture has no layer of the ground looks: the loaded state holds none');
+  // The layer and what shows it: its box, and the cap's two turns and its picture about it (ground-cap.ts);
+  // and the same of the Censer's smoke where one stands (view.ts, SMOKE_LAYER), which lies about the cap's.
+  const kept: readonly string[] = [CAP_TURN, CAP_SHOWN, SMOKE_LAYER, SMOKE_TURN, SMOKE_SHOWN];
+  const others = [...scene.root.children.filter((c) => c !== box), ...box.children.filter((c) => c !== layer && !kept.includes(c.label))].filter((c) => c.renderable);
+  for (const c of others) c.renderable = false;
+  const { gl, renderer } = stage;
+  const read = (colour: number): Uint8Array => {
+    renderer.background.color = colour;
+    renderer.render(top);
+    finish(stage);
+    const px = new Uint8Array(width * height * 4);
+    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    return px;
+  };
+  const black = read(0x000000);
+  const white = read(0xffffff);
+  renderer.background.color = 0x000000;
+  for (const c of others) c.renderable = true;
+  return { black, white, layer, smoke: (box.children.find((c) => c.label === SMOKE_LAYER) as Container | undefined) ?? null };
+}
+
+/** The look of the smoke's probe that is not the smoke's: the first ground look of the list that is another. */
+const SMOKE_PROBE_OTHER = GROUND_SHAPE_LOOKS.find((look) => !isSmokeLook(look))!;
+/** The probe's mark: a round one about the knight, so many of the view's heights across (the page's own). */
+const SMOKE_PROBE_MARK = 1 / 4;
+/** How far from a pixel its neighbours are asked whether they lie in the mark too, in pixels: a pixel whose neighbours do not agree is the mark's edge. */
+const SMOKE_PROBE_EDGE = 2;
+
+/**
+ * THE CENSER'S CAP ON THE PIXELS (dev/smoke-cap.mjs; kit/addenda/022 and 049; view.ts, SMOKE_LAYER). On the
+ * loaded state: no hazard but one round mark about the knight (`marked`), and as the only shapes of the
+ * knight's weapons one of the Censer's look (`what` smoke or both) and one of another ground look (`what`
+ * other or both), each with a painter of the page's own that says the word of a listed look and lays one
+ * flat round, WHOLE, over the whole window: the most a painter can ask. The ground looks alone are then
+ * drawn over black and over white (groundRead) and every pixel's opacity read in whole steps of a channel
+ * (the whole less (white - black), the greatest of the three): the least and the greatest outside the mark
+ * and inside it as `sink.inMark` answers, and the greatest on the mark's edge (a pixel whose neighbours do
+ * not agree). `sink.inMark` answers by the mark AS PAINTED (in-mark.ts, R87), so the marks' painter has to
+ * stand (enterWorld): a stand-in mark is laid at the card's shape and the two differ by the outset.
+ * The painters that stood before are put back, and the state's shapes and hazards.
+ * Gives the readings and what the data allows, in steps: the smoke's most outside a mark, the ground looks'
+ * most, and the share of the smoke's most inside a mark (not rounded).
+ */
+function smokeProbe(what: string, marked: boolean): Record<string, number> {
+  if (what !== 'smoke' && what !== 'other' && what !== 'both') throw new Error(`smokeProbe: what is smoke, other or both, got ${what}`);
+  const state = need();
+  const tick = state.clock.tick;
+  const reach = state.view.w + state.view.h;
+  const painter: WorldPainter = Object.assign((it: Parameters<WorldPainter>[0], sink: Parameters<WorldPainter>[1]) => {
+    sink.add('discBig', it.x, it.y, reach, reach, 0, PROBE_COLOUR, 1);
+  }, { dimInMark: true as const });
+  const looks = [...(what !== 'other' ? [SMOKE_LOOK] : []), ...(what !== 'smoke' ? [SMOKE_PROBE_OTHER] : [])];
+  const before = looks.map((look) => lookFor('shape', look, 'base'));
+  for (const look of looks) register('shape', look, 'base', painter);
+  const keptShapes = state.shapes;
+  const keptHazards = state.hazards;
+  state.hazards = [];
+  if (marked) addHazard(state, { ownerId: -1, owner: 'enemies', attack: 'the smoke probe\'s mark', class: 'Hit', phase: 'live', shape: { kind: 'circle', x: state.rider.pos.x, y: state.rider.pos.y, r: state.view.h * SMOKE_PROBE_MARK }, liveAt: tick, endAt: tick + 2, once: false, raw: 1, own: {} });
+  state.shapes = looks.map((look, i): WeaponShape => ({ id: i + 1, slot: i, weapon: look, form: 'base', from: tick, until: tick + 1, phase: 'live', shape: { kind: 'circle', x: state.view.x, y: state.view.y, r: reach } }));
+  scene.tick(state, []);
+  const { black, white } = groundRead();
+  const box = scene.root.children[0] as Container;
+  const at = new Point();
+  const inMark = new Uint8Array(width * height);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) inMark[y * width + x] = pixelInMark(box, at, x, y) ? 1 : 0;
+  const WHOLE = 255;
+  const out = { pixels: width * height, outCount: 0, inCount: 0, edgeCount: 0, outLeast: WHOLE, outMost: 0, inLeast: WHOLE, inMost: 0, inMostX: -1, inMostY: -1, edgeMost: 0, layers: 0, smokeMost: smokeAlphaMax() * WHOLE, groundMost: groundAlphaMax() * WHOLE, smokeInMark: smokeAlphaMax() * listedInMarkShare() * WHOLE };
+  const d = SMOKE_PROBE_EDGE;
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    // The graphics card counts the rows from the bottom.
+    const i = ((height - 1 - y) * width + x) * 4;
+    let steps = 0;
+    for (let ch = 0; ch < 3; ch++) steps = Math.max(steps, WHOLE - (white[i + ch]! - black[i + ch]!));
+    const here = inMark[y * width + x]!;
+    const x0 = Math.max(0, x - d), x1 = Math.min(width - 1, x + d), y0 = Math.max(0, y - d), y1 = Math.min(height - 1, y + d);
+    const edge = inMark[y0 * width + x0] !== here || inMark[y0 * width + x1] !== here || inMark[y1 * width + x0] !== here || inMark[y1 * width + x1] !== here
+      || inMark[y * width + x0] !== here || inMark[y * width + x1] !== here || inMark[y0 * width + x] !== here || inMark[y1 * width + x] !== here;
+    if (edge) { out.edgeCount++; if (steps > out.edgeMost) out.edgeMost = steps; }
+    else if (here) { out.inCount++; if (steps > out.inMost) { out.inMost = steps; out.inMostX = x; out.inMostY = y; } if (steps < out.inLeast) out.inLeast = steps; }
+    else { out.outCount++; if (steps > out.outMost) out.outMost = steps; if (steps < out.outLeast) out.outLeast = steps; }
+  }
+  out.layers = box.children.filter((c) => c.visible && (c.label === GROUND_LAYER || c.label === SMOKE_LAYER)).length;
+  looks.forEach((look, i) => { if (before[i]) register('shape', look, 'base', before[i]!); else unregister('shape', look, 'base'); });
+  state.shapes = keptShapes;
+  state.hazards = keptHazards;
+  scene.tick(state, []);
   return out;
 }
 
@@ -2475,6 +2556,7 @@ const sceneDev = {
   dimCompare,
   dimProbe,
   groundOpacity,
+  smokeProbe,
   setGroundCapped,
   zoom,
   floors,

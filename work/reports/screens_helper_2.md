@@ -4,6 +4,1116 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O2074, THE RING OF THE PICKED SEAL PASSES UNDER ITS FIND BADGE; AND THE EIGHT PICTURES ON THE PLATE, NO BUILD (Dec 8, 2026, 2:12 PM MT, clock read)
+
+The lead's order of Dec 8, 1:04 PM MT: "the find badge is drawn over the ring of the picked seal, in every window, at
+every text size, on every land; the ring passes under it. Sheets of the four windows before and after at 100 and at
+150, with your own list of faults. WITH IT, NO BUILD, ONE SHEET: the own pictures of the eight found weapons on the
+plate of the seal ..." NOT APPROVED: Brandon has seen none.
+
+THE CODE: 75847dd82f6e7b50baa73378e5a023a5bee362fa on `agent/screens-2-chest-show`, over e6be53ab52143c1a8406f165e1d023733fba7dfc
+(TAKEN); under it the RED 8be7704510adbb2ba70b61f4d08719372db5c16f. The hand-in sha is the commit of this report over
+it (no file of src/ or tests/ differs from 75847dd8). Two files moved: src/ui/binders/land_view.ts (10 lines added in
+`bindLane`) and the new tests/ui/binders/land_view-ring.test.ts. src/data/MANIFEST.json not moved; no ride moved, none
+stored; no carry, no `asked_by`, no skipIf, no made table moved.
+
+### The plan's lines and the ruling
+
+The ruling is the mail's own, quoted above (O2074). The badge it speaks of stands by game-plan/LEAD-RULINGS.md l.183,
+LR126: found-weapon silhouettes "sit on dark badges with at least 3:1 contrast between silhouette and badge attached to
+those numbered seals", and l.541, LR418: "Once the weapon of a level is revealed, the dark shape on that level's seal
+becomes the weapon's own icon and stays, bought or not."
+
+### The fault, as found (MEASURED by the RED test)
+
+Every carried file of the Land view lays the ring directly before the seal its own sample picks (the test reads this
+of all the files), so that seal and its badge are drawn over the ring. `bindLane` moved the ring's BOX to the seal the
+player picks and left the ring where it stood in the file's ORDER. A seal picked BEFORE the sample's is then drawn
+before the ring: the ring crosses its badge. A seal picked on or after the sample's was fine, which is why levels 5
+and 8 of Land 1 looked right and level 3 of Land 4 did not. It was no matter of Text size or of the land: the fault
+stood at 100 too wherever level 3 was picked (the sheets show it at 100 and at 150).
+
+RED (8be77045): tests/ui/binders/land_view-ring.test.ts, 2 of 3 failed: the ring drawn over the badge in 576 of 768
+cases; the ring not directly before its seal in 672 of 768. The cases: every level of the rules' reveal schedule (8),
+picked locked, to win, won and with the whole land won (4), its weapon dark and revealed (2), on each carried file of
+the moment (the 4 windows at 3 Text sizes). The order is read from the COMPOSED list (the things the painter is told,
+in their order): what the ring draws and what the badge draws are told apart by composing with each left out.
+
+### The cure
+
+After the ring's box is moved, the ring takes its place in the order directly before the seal the player picks, as
+every file lays it for its own sample. The seal, and what it bears, is drawn after it. 3 of 3 on 75847dd8.
+
+### The sheets (scratch scripts, not committed; each pair proved by the script)
+
+/tmp/one/sheets/ring-{wide,ipad,phoneUpright,phoneSideways}.jpg, mailed. 48 stills of the game's own page by the
+road's own walk (BEFORE = the binder of e6be53ab, AFTER = 75847dd8, same save): Land 4 level 3 to win with Cinder
+Hatchets revealed; Land 2 level 3 locked with its weapon dark; Land 1 level 8 to win with Rune Stones revealed; each
+at Text 100 and 150 in the four windows. Each cell: the picked seal at true size and its badge enlarged 4 times.
+THE PROOF, by the script: the 16 pairs of Land 4 and Land 2 differ, every differing pixel inside the cut of the picked
+seal and inside the cut of its badge (wide 464 and 469 px, iPad 937 and 945, upright phone 724 and 732, sideways phone
+781 and 792 at 100, 726 and 735 at 150); the 8 pairs of Land 1 level 8 are ALIKE, the same picture to the pixel (the
+ring already passed under), and are said so on the sheet by name.
+
+### My own list of faults seen on the sheets
+
+1. NONE LEFT OF O2074 in the 24 pairs: after the cure the badge stands whole over the ring in each.
+2. The ring and the gold plate are nearly one colour: where the ring runs under the badge only the plate's thin dark
+   edge parts them. As the kit draws both; not moved.
+3. Sideways phone at Text 150: the seal and its badge are laid smaller than at 100 (badge 75 px for 81 px), as the
+   carried file lays them. Before and after alike; not of this row.
+4. The pictures of the weapons on the plate are coarse at true size (see the next part): the page brings a picture of
+   some 400 px down to 44 to 54 px in one step.
+5. The black ground of Land 4 on the computer and the phones: the land's ground with no picture drawn (the lead's
+   reading of 12:15 PM, which I confirmed). Not of this row.
+
+### THE EIGHT PICTURES ON THE PLATE (no build; one sheet, mailed: /tmp/one/sheets/weapons-on-plate.png)
+
+HOW IT WAS MADE. Today's rows are cuts of the game's own page (14 stills: each land of the schedule with every land
+won, level 1 picked, all eight revealed), the computer and the upright phone, true size and enlarged 4 times.
+THE SHARE is of the picture's opaque pixels (alpha one half or more, at the size drawn) those whose contrast against
+the mean colour of the plate's opaque pixels is 3 to 1 or more, by (L1 + 0.05) / (L2 + 0.05) of relative luminance
+(the formula of the 3:1 the plan asks of a badge, LEAD-RULINGS l.183, which cites Xbox Accessibility Guideline 102).
+It is measured on the script's own laying of the picture, one step down with two-by-two sampling as the canvas does,
+and that laying is proved against the page: over the middle of each of the 16 badges the mean difference from the
+page's pixels is 0.8 to 1.8 of 255. ALL FIGURES OF THIS PART ARE STATED: a probe of mine, no test holds them.
+
+| window | weapon | today, gold plate | pale face, whole plate | pale face alone | dark face, whole plate | dark face alone | laid vs page |
+|---|---|---|---|---|---|---|---|
+| computer | cinder_hatchets | 0.62 | 0.73 | 0.80 | 0.24 | 0.39 | 1.7 |
+| computer | pyre_nova | 0.31 | 0.47 | 0.64 | 0.44 | 0.71 | 1.1 |
+| computer | rime_glaive | 0.53 | 0.61 | 0.68 | 0.34 | 0.48 | 1.6 |
+| computer | iron_snares | 0.78 | 0.85 | 0.90 | 0.12 | 0.23 | 1.3 |
+| computer | rune_stones | 0.63 | 0.79 | 0.86 | 0.18 | 0.38 | 1.5 |
+| computer | storm_falcons | 0.59 | 0.69 | 0.78 | 0.27 | 0.41 | 1.3 |
+| computer | saints_ray | 0.43 | 0.51 | 0.60 | 0.45 | 0.57 | 1.1 |
+| computer | plague_mire | 0.66 | 0.77 | 0.88 | 0.17 | 0.35 | 1.8 |
+| upright_phone | cinder_hatchets | 0.64 | 0.72 | 0.78 | 0.25 | 0.36 | 1.1 |
+| upright_phone | pyre_nova | 0.32 | 0.46 | 0.62 | 0.45 | 0.69 | 1.2 |
+| upright_phone | rime_glaive | 0.49 | 0.56 | 0.67 | 0.39 | 0.52 | 1.2 |
+| upright_phone | iron_snares | 0.77 | 0.84 | 0.90 | 0.12 | 0.24 | 1.5 |
+| upright_phone | rune_stones | 0.64 | 0.79 | 0.86 | 0.18 | 0.38 | 1.1 |
+| upright_phone | storm_falcons | 0.60 | 0.69 | 0.78 | 0.26 | 0.41 | 0.9 |
+| upright_phone | saints_ray | 0.45 | 0.51 | 0.59 | 0.46 | 0.56 | 1.0 |
+| upright_phone | plague_mire | 0.64 | 0.77 | 0.87 | 0.19 | 0.37 | 0.8 |
+
+UNDER ONE HALF TODAY: Pyre Nova (0.31 and 0.32) and Saint's Ray (0.43 and 0.45) in both windows; Rime Glaive on the
+upright phone (0.49; 0.53 on the computer). The lead's eye and the figure agree: Pyre Nova is the faintest; Rune
+Stones (0.63, 0.64) and Cinder Hatchets (0.62, 0.64) read.
+
+THE LEAD'S FIRST THOUGHT, MEASURED: a dark face (#120e03, the colour of the kit's own dark shapes) inside the gold
+rim. Against the face alone it lifts Pyre Nova (0.69 to 0.71) and Saint's Ray (0.56 to 0.57), holds Rime Glaive about
+where it is (0.48 to 0.52) and drops the other five under one half (Iron Snares 0.23 to 0.24, Plague Mire 0.35 to
+0.37, Cinder Hatchets 0.36 to 0.39, Rune Stones 0.38, Storm Falcons 0.41): most of the eight pictures are
+dark things with dark edges. Against the mean of the whole plate (rim and face) all eight are under one half.
+
+MY ONE OFFER: a PALE face (#fffdda, the lightest tone of the kit's own find badges, read from
+public/assets/ui/kit/icon.land_badge.hatchet.webp) inside the gold rim, on all eight (a face for three weapons alone
+would give the map two kinds of badge). Against the face every picture stands over one half (lowest Saint's Ray 0.59,
+Pyre Nova 0.62 to 0.64); against the mean of the whole offered plate, which still holds the gold rim, Pyre Nova
+stays at 0.46 to 0.47 and Saint's Ray at 0.51. No ground of my scan from black to white lifted Pyre Nova past about
+0.64 (STATED). The rim on the sheet is one fifth of the plate's half width: my pick for
+the sheet, a figure of the script, not of the plan.
+
+SEEN WHILE MAKING IT, NOT ASKED: the page brings each picture (315 to 432 px) down to 44.5 px (computer) or 54 px
+(upright phone) in ONE step, and it speckles: the 4-times cells of today's rows show broken edges and lone pixels. A
+small cut of each picture would cure it. Not built, and not mine to build: the painter's (src/ui/paint.ts) or the art
+pack's.
+
+### What I ran (MEASURED on 75847dd8, the tree of this hand-in but for this file)
+
+THE LIST (the 32 paths of my standing list, tests/tools/git-reads.test.ts and tests/tools/skips.test.ts among them),
+one run, 2,500 s: 379 files: 375 passed, 3 failed, 1 skipped; 4,539 tests: 4,510 passed, 3 failed, 21 expected fail,
+5 skipped. `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0;
+`node src/ui/carry-layouts.mjs --check` exit 0; `node tools/skips.mjs --check` exit 0;
+`python3 -B pipeline/compose/panel_rules.py --check` exit 0. The whole `npm test` was NOT run (the lead's disk rule).
+
+THE THREE FAILED, BY NAME, the same three as on f5e0348b and on e085a7a8 (the kit's made files, made anew at the cut by
+the lead; "noted, not yours", his mail of 1:04 PM): tests/tools/parts-screens.test.ts ("the committed table is what is
+read here"), tests/world/kit/ui_kit.owed.test.ts ("is whole by its own script ..."), tests/world/kit/ui_kit.lay.test.ts
+(row (k)). THE SKIPPED FILE: tests/ui/boxed-plates.test.ts, as before. No file of mine is among them.
+
+The Land view's own: tests/ui/binders/land_view-ring.test.ts 3 of 3; all 12 files of `tests/ui/binders/land_view*` and
+tests/ui/land-revealed.test.ts, 77 of 77 (run alone before the list, and in the list).
+
+### PICKS
+
+P1. The ring is laid directly before its seal (under the whole seal, not only under the badge), since that is how
+every carried file lays it for its sample: the ruling asks the badge over the ring; the file's own order gives the
+seal over it too, and the stills show no change but at the badge.
+P2. On the sheet of the pictures: opaque = alpha one half or more; the plate's mean = of its opaque pixels; the rim
+of an offered face = one fifth of the half width. All three are the script's.
+
+### NOT DONE
+
+Nothing of the pale or the dark face is built. No small cuts of the pictures. The knight's picture (the keeper's row
+since 1:04 PM) is untouched.
+
+## THE FOUND WEAPON ONCE REVEALED, LR418: found_named AND THE SEAL'S OWN ICON (Dec 8, 2026, 12:47 PM MT, clock read)
+
+The lead's order of Dec 8, 11:41 AM MT ("found_named and the seals icon of LR418, on the fact the app builder
+hands the Land view (LandView.revealed, O2049) ... Failing test first, ONE sha"). NOT APPROVED: Brandon has seen none.
+
+THE CODE: f5e0348b86b2bab6b69a914149fda6da6d38d75e on `agent/screens-2-chest-show`; under it the RED
+642bc69d7b1895c5af082b27dc0f0bed3d5b2992 and the merge bb77f7af85c9546be2ac01ab3536c231f1456ac1. The hand-in sha is the
+commit of this report over it (no file of src/ or tests/ differs from f5e0348b).
+
+### The plan's lines, as they stand
+
+game-plan/LEAD-RULINGS.md l.541, LR418, its ruling cell: "Once the weapon of a level is revealed, the dark shape on
+that level's seal becomes the weapon's own icon and stays, bought or not. In the Level Panel `menu.land.found_hint`
+gives way to `Found here: {weapon}` (new key `menu.land.found_named`, 312/16/2). Owed: the new key in the text file."
+
+game-plan/GAME-PLAN-text.md l.431: "| `menu.land.found_named` | `Found here: {weapon}` | PROPOSAL (LR418) | 312/16/2 |
+Takes the place of `menu.land.found_hint` once the level's weapon is revealed |"
+
+game-plan/GAME-PLAN-text.md l.430, of `menu.land.found_hint`: "Dark found-weapon shape. A found weapon is told by this
+row with the seal's badge, then by `menu.land.found_named` once revealed, on every level that holds one (LR502
+P2C-106 (b)): Levels 5 and 8 of land 1 and Level 3 of lands 2 to 7 (`GAME-PLAN-systems.md` lines 187 and 684). It
+stands over FEATURED EVENT where a level holds both rows (LR502 P2C-112 (f))"
+
+### How the two heads were laid together
+
+da0180ed27517350dc7de450301680078de03f28 (the app builder's; it holds ef02ba82) was fetched by its full sha (5,494 MB
+free before) and merged into e085a7a8 with `git merge --no-ff`: commit bb77f7af, two parents, the trailer once. Never
+rebased, never forced. In src/ui/binders/land_view.ts git laid the two together itself and stopped on no line: his
+lines stand in `LandView` (the key `revealed`), `revealedIn` and `viewOf`; mine of the level panel in `ownRows` and
+`ownPane`. No line of his was changed by hand at the merge. In the cure I changed ONE sentence of his comment on
+`LandView.revealed` ("this file binds nothing to it yet" now names `lay` and `revealedOn`), since it was no longer
+true. His test tests/ui/land-revealed.test.ts passes on the cure (MEASURED, in THE LIST).
+
+### What was built
+
+- src/ui/binders/land_view.ts. `show` hands `revealedIn(view)` to `lay`. `revealedOn(level, revealed)`: the weapon
+  the rules' schedule (src/sim/cards/pool.ts REVEAL_SCHEDULE) lends on the level, where the view holds it as revealed.
+  On such a level: (1) the seal's badge and the row's badge lose the dark shape and become the kit's plate with the
+  weapon's own picture whole in its middle (`ownIcon`); (2) the row's line takes the key `menu.land.found_named` with
+  the blank `weapon` filled by the weapon's shown name (src/ui/words.ts `nameOf`); (3) the row is laid to its own
+  words (`ownFound`): the lines the record's tool breaks them into, the row as high as they are or as its badge, the
+  badge in the row's middle directly before the widest line, what stands under moved by what the row grew or closed.
+  The window and the panel are then laid by the plan's rules as for any level (`panelRules`, LR502 (4)).
+- pipeline/compose/panel_rules.py and its made file src/ui/binders/g2/level-panel.json, key `found`: the plate's name,
+  the picture's share of the plate, its fit, the room added to the widest line. Read by three regexes from the
+  planning's own `badge()` and `_found()` (research/round7/compose/screens/land_view.py); the script stops where a
+  line no longer says so. None is typed in the binder. `--check` exit 0 (MEASURED).
+- src/ui/binders/g2/level-panel.ts: `FOUND_RULES`, `smallPad`, and `nearHalf` now exported.
+- tests/ui/binders/land_view-named.test.ts (new, 7 tests) and tests/ui/binders/land_view-panel.test.ts (the levels
+  of the schedule once more to win and won with their weapon revealed join the five sentences: 2,976 panels laid,
+  192 more than before; MEASURED).
+
+No file outside my folders was touched but pipeline/compose/panel_rules.py, which the lead lent me (10:28 AM MT).
+src/data/MANIFEST.json NOT moved. No carried layout, no kit file, no made file of the kit touched.
+
+### RED first (MEASURED)
+
+On 642bc69d (the test alone, over the merge): tests/ui/binders/land_view-named.test.ts 7 tests, 6 failed, 1 passed
+(the one that holds a view with nothing revealed as it was). First lines of the failures: "the row says \"A weapon
+can be found on this level\" for \"Found here: Pyre Nova\"", "the seal still wears the dark shape
+icon.land_badge.flame", "the made table names the revealed badge: expected undefined to be defined".
+On f5e0348b: 7 of 7 pass.
+
+### What the test holds
+
+192 laid panels: the 8 levels of the schedule, to win and won, on a file of each of the 4 windows at each of the 3
+Text sizes. (1) the row says the plan's words with the weapon's own name, no brace open, the hint nowhere on the
+screen; (2) the seal's badge bears no dark shape, is the made plate where the shape stood and as large, with the
+weapon's picture whole in its middle at the made share, and the composed screen tells the picture's file of the
+site (which exists on disk); (3) the row's badge is the seal's; (4) in land 1 (two found weapons) with one revealed
+the other level keeps the hint and its dark shape; (5) a view with nothing revealed, or a weapon of another land
+alone, is laid to the byte as the view with no such key; (6) the row holds the lines its words take (one line and
+two lines both occur), the badge stands in the row's middle before the widest line by the made pad, inside the pane,
+and nothing shown begins inside the row.
+
+### MEASURED on f5e0348b (its own tree)
+
+THE LIST (the same command as the hand-in before, with tests/tools/skips.test.ts): 378 files: 374 passed, 3 failed,
+1 skipped; 4,536 tests: 4,507 passed, 3 failed, 21 expected fail, 5 skipped. Duration 2,111 s.
+The 3 failed, BY NAME, the same three as on bcf6038c and with the same words (the kit's made files, made anew at
+the cut by the lead's cut rule; not mine):
+- tests/tools/parts-screens.test.ts > the committed table is what is read here ("parts/SCREENS.md is stale")
+- tests/world/kit/ui_kit.owed.test.ts > is whole by its own script ("ICONS-OWED.md is not what the tree gives now")
+- tests/world/kit/ui_kit.lay.test.ts > (k) ("Expect test to fail")
+The skipped file: tests/ui/boxed-plates.test.ts (as before). 4 files more than on bcf6038c: my tests/ui/binders/land_view-named.test.ts and the app
+builder's three the merge brought under tests/ui (banish-caps-bind, banish-caps-form, land-revealed); all four pass.
+tsc --noEmit exit 0; plan-values --check exit 0; npm run build exit 0; carry-layouts --check exit 0;
+node tools/skips.mjs --check exit 0 (no new skipIf); panel_rules.py --check exit 0. The whole `npm test` NOT RUN
+(the lead's disk rule). The built weight was NOT measured anew.
+
+### The sheets (scratch, on my disk; mailed as attachments, not committed)
+
+/tmp/one/sheets/named-{ipad,phoneUpright,wide,phoneSideways}.jpg, each under 3 MB. Four cases a window, BEFORE (the
+binder of the merge bb77f7af) over AFTER (f5e0348b), the same save: land 1 level 5 to win and won with Pyre Nova
+revealed; land 1 level 8 to win with Pyre Nova and Rune Stones revealed; land 4 level 3 to win at Text 150 with
+Cinder Hatchets revealed. The reveal flags are given to the account the dev page reads (a scratch plugin on
+`emptyKept`); the walk is the road's own (World map, the land, Enter, the seal). The script PROVES each pair: the
+two stills differ inside the panel's cut, and outside it at exactly as many places as seals hold a revealed weapon
+(1, 1, 2, 1), each no larger than a badge (61 to 88 px square), and nowhere else; 32 stills, all apart (MEASURED).
+
+MY OWN LIST OF FAULTS, from the sheets:
+1. The weapon's picture on the plate is small: 72% of a 44-unit plate (the planning's share). Pyre Nova's orange
+   ring on the pale gold plate has little contrast; Rune Stones and Cinder Hatchets read better.
+2. At Text 150 the badge does not grow with the words (the planning's badge is a share of the seal, not of the
+   text): beside two large lines it looks small.
+3. The row is now one line where the hint took two (iPad, wide, sideways at Text 100), so the block is 4 units
+   lower and every row under it moved; on the iPad and the wide window the spare went to the rules as LR502 (4)
+   says, and on the wide window the won level reads airy.
+4. Sideways phone, land 4 level 3 at Text 150: a rule's diamond stands whole straight over START (the lead's ruling
+   of 12:15 PM MT on the same thing at 125: stands).
+5. A brown shape shows behind the top left of the seal to win (the knight's base; the knight's picture is not
+   drawn by the page). Not of this piece; seen in every still, before and after.
+6. My sheet: the head line of the third and fourth cells is cut short at the cell's width in some windows.
+
+### Text 150 seen once (the lead's ask of 12:15 PM MT, no build)
+
+/tmp/one/sheets/t150-{ipad,phoneUpright}.jpg: land 4 level 7 to win at Text 150, BEFORE (the binder of 07e75ada) beside
+AFTER (bcf6038c), true size, mailed. MEASURED by the sheet's script: the iPad pair differs in 290 px inside the cut
+and 0 outside (the rows already scrolled and stood whole at the foot; the cure moves almost nothing there); the
+upright pair in 234,974 px inside and 0 outside (before: the third boss's row cut at the window's foot, "Dread"
+alone with its clock; after: the window ends under the second boss's whole row). Faults I see: on the iPad the
+clock 07:00 stands close over START in both; on the upright phone after, a little bare room under the last row.
+On the lead's reading (3) of the black ground of the upright phone: I read it the same way. The layout's first
+element is `backdrop (painted art)`, picture `art/cache/LA1_2560.webp`, and the page tells an address only for an
+item's picture or a mutation's stage (src/ui/item-art.ts `artAddress`), so nothing is drawn there (STATED by those
+two files; no test of mine holds it).
+
+### PICKS
+
+1. The revealed badge is the weapon's own picture on the kit's gold plate `node.badge`, as the planning's module
+   lays it (land_view.py `badge`). LR418 says "the weapon's own icon" and not on what. The planning's moment of a
+   revealed weapon was never drawn, so there is no composed file to hold the port to: the figures are read from the
+   module's code by the maker (STATED by the module, held by the maker's --check), and no port test exists for this
+   row. To undo: `ownIcon`.
+2. The row's badge follows the seal's (GAME-PLAN-text.md l.430 "with the seal's badge").
+3. "bought or not": the view carries no word of what is bought; nothing is bound to it, the icon stays.
+4. A locked level whose weapon the view holds as revealed shows it too: the binder follows the view's fact. STATED
+   by GAME-PLAN-exact-rules.md E3 (the flag is written in a ride of the level), a save should not reach that state;
+   it is not among the test's 192 panels.
+
+### NOT DONE
+
+- No carried file of the revealed case (none was composed by the planning; none made here).
+- The built weight; the whole `npm test`.
+
+## THE LEVEL PANEL BY THE PLAN'S OWN RULES, LR502 (4): THE CURE (Dec 8, 2026, 11:34 AM MT, clock read)
+
+The lead's order of Dec 8, 10:03 AM MT ("ONE piece, ONE sha over 07e75ada, failing test first") and his terms of
+10:28 AM MT on my pick. The RED and its counts are the section under this one. NOT APPROVED: Brandon has seen none.
+
+THE CODE: bcf6038ce4151dfe81ea871cbdb3fdf8c3f42c6d on `agent/screens-2-chest-show`, over 07e75adabfed85149286550994d40e7ece73256e (TAKEN); the RED
+6c3bd6db stands in the chain under it. THE HAND-IN is the commit of this report on top of it (no other file), its
+full sha by mail. `src/data/MANIFEST.json` NOT MOVED. No ride moved, none stored.
+
+WHAT IT HOLDS
+- `src/ui/binders/g2/level-panel.ts` (new): `panelRules`, the planning's own rules of the panel's window
+  (research/round7/compose/screens/land_view.py `level_panel`, l.896 to l.1120) run on the rows of the level the
+  binder lays: (1) every rule row at its least, (2) the upright phone's panel as high as its rows up to its most,
+  its foot fixed, (3) the gives: the foot edge, the top edge, then the rule rows in equal parts, (4) the spare
+  shared at the rules on the iPad and the computer, (5) where the rows scroll, the rest: the edges, the gaps in
+  half units, a tail of bare ground at the list's end, and last the window's foot moved up.
+- `src/ui/binders/land_view.ts`: `ownPane` calls it once the rows hold the level's own words. Until the widths'
+  table has come the pane ends where its rows end, as before. AND a boss row of more lines than one is as high as
+  the planning's module makes it (`rowTall`, the module's l.781): until now the lines were rounded before the
+  room was added and a name of two lines stood half a unit low in some windows (the computer at Text 125: 91.5
+  for 92). That is the half unit I named as standing before this order; it is cured here because term (b)
+  cannot hold without it.
+- `pipeline/compose/panel_rules.py` (lent) and the made `src/ui/binders/g2/level-panel.json`: besides the rules'
+  figures, what the planning's library reads a line's ink with (`ink`: every sign of the plan's words and names
+  at each weight a style names, by the library's own `_face_y`; the layers by its `_layers`; the face's rise and
+  fall; and per window the device's pixels to a unit, `px`). Three figures `_text_ink` holds in two lines of code
+  under no name (the 64 parts of a line's height, the one pixel more, its threshold) are read from those lines
+  and the script stops where a line no longer says so, as it does for the two of `level_panel`.
+- `tests/ui/binders/land_view-panel.test.ts`: 8 tests (6 were RED-first; 2 new for the terms, below).
+- `tests/ui/binders/g2-kit.ts`: `rulesClosed`, a pane with its rule rows closed. Four older tests of mine
+  (`land_view-rows`, `-event`, `-found`, `-rule`) held the file's own rule rows and the file's own window; they
+  now read the rows with the rule rows closed, the page's and the file's alike, and hold the pane's place across
+  only. What they no longer hold (a rule row's height, the window's place and height) is held by the panel test
+  for every level and by the port for the 60 files. `land_view-rows`: the pane ends where its rows end, or at its
+  own foot, or less than its highest row past them (the tail of bare ground the plan allows at the list's end).
+- `tests/tools/skips.list.ts`: ONE row (outside my folders; named to the lead by mail before it was touched).
+
+THE LEAD'S FOUR TERMS
+(a) EVERY FIGURE FROM THE MADE TABLE, NONE TYPED; THE MAKER'S --check AMONG THE TESTS. What the binder still
+    types, ALL NAMED HERE so that you may rule them figures: the half unit (`HALF`, 2 to a unit), three
+    tolerances of the arithmetic (`HAIR` 0.01, its square, `GRAIN` 1e-6: guards against a float's
+    noise), the memo's size (`KEPT_MOST`, 4,096 answers; no figure of the game), and in land_view.ts
+    `ROW_UP` 0.249, the module's l.781 nudge that rounds a row's height UP to the half unit. MY PICK: they are
+    arithmetic and stay typed; the port test holds them (a change of one in the module shows as a difference on
+    the 60 files). If you rule `ROW_UP` a figure, the maker reads it from that line as it reads the three of
+    `_text_ink`: a small piece. The
+    test `the made table of the rules' figures is what the planning's module gives now` runs
+    `python3 -B pipeline/compose/panel_rules.py --check`; it is an `it.skipIf` where python3 does not answer with
+    the planning's composer checked out and Pillow, uharfbuzz and fontTools, with its row in the kept list.
+    MEASURED here: it ran and passed; `node tools/skips.mjs --check` exit 0 (138 rows).
+(b) THE PORT HELD TO THE 60 COMPOSED FILES. The test `the binder lays each of the files, for the level it was
+    composed for, as the planning's composer laid it` reads the level from the file itself (the land its title
+    names, the seal its ring stands on, the state its moment names), lays it by `bind`, and compares the panel,
+    the window, the fixed foot, the lock, every row and rule (all four of a box), the rows hidden and the list's
+    length. THE ALLOWANCE, one named number: `PORT_ALLOWANCE`, NOTHING. THE GREATEST DIFFERENCE, MEASURED by the
+    test's own line: 0, on 60 of 60 files. (My probe of 10:25 AM, STATED then: 24 of 60 exact, up to 33.5 units
+    off on one. The causes were two: my reading of the ink by the face's figures with a unit of slack, and the
+    half unit of a two-line boss row. Both are gone: the ink is read the library's way from the made table.)
+(c) EVERY FILE IN MY OWN FOLDERS: yes, but `tests/tools/skips.list.ts` (one row, named before) and
+    `pipeline/compose/panel_rules.py` (lent).
+(d) WHAT THE MADE TABLE WEIGHS IN THE BUILT PAGE, MEASURED on the build of bcf6038c (`npm run build`, exit 0):
+    the table stands ONCE, as one literal of 6,431 bytes (1,622 gzipped alone) in the chunk `data~game-*.js`.
+    Against the build I held of the tree before this piece (made 8:49 AM MT; STATED to be 07e75ada's, I did not
+    rebuild it): two chunks of 594 moved and no other. `data~game` 459,973 to 466,409 bytes (+6,436: the table and
+    its binding); `game` 567,066 to 574,472 (+7,406: the binder's code). All the page's js: 59,172,808 to
+    59,186,650 bytes, +13,842. The file itself: 7,757 bytes minified, of which `ink` 6,193.
+
+YOUR TWO WORKING READINGS, AS THEY STAND NOW
+- THE INK: no longer by src/ui/face-ink.json with a unit of slack in the BINDER: it is the library's own reading
+  (`_text_ink`: each baseline on a whole unit, each sign's own ink, the layers, the device's pixel and one more),
+  from the made table. The TEST's five sentences keep their own reading by face-ink.json with one unit of slack
+  (a second reading, not the binder's); the 60 files as composed and all 2,784 panels hold by it.
+- SPARE is held at every Text size where nothing scrolls, as the planning's module does (its l.939 to l.946),
+  though the sentence says "at 100%".
+
+THE 21 OPEN PANELS AT TEXT 100 THAT THE PLAN'S GIVES CANNOT HOLD WHOLE (the lead's ruling of 10:28 AM: a working
+rule, they scroll by the REST rule; a row for the keeper). MEASURED by the test, which counts them apart and
+prints each: the list's length and its window as the binder lays them, in the layout's units, and what scrolls.
+
+| level | state | window | the list | its window | scrolls by |
+|---|---|---|---|---|---|
+| LA1 level 5 | to win | iPad | 449.5 | 349 | 100.5 |
+| LA1 level 5 | to win | upright phone | 318 | 246.5 | 71.5 |
+| LA1 level 5 | won | iPad | 388.5 | 349 | 39.5 |
+| LA1 level 8 | to win | iPad | 444 | 349 | 95 |
+| LA1 level 8 | to win | upright phone | 320 | 248.5 | 71.5 |
+| LA1 level 8 | won | iPad | 402.5 | 356 | 46.5 |
+| LA2 level 3 | to win | iPad | 425 | 349 | 76 |
+| LA2 level 3 | to win | upright phone | 320 | 248.5 | 71.5 |
+| LA2 level 8 | to win | iPad | 425 | 349 | 76 |
+| LA3 level 3 | to win | iPad | 425 | 349 | 76 |
+| LA3 level 3 | to win | upright phone | 320 | 248.5 | 71.5 |
+| LA3 level 7 | to win | iPad | 425 | 349 | 76 |
+| LA4 level 3 | to win | iPad | 425 | 349 | 76 |
+| LA4 level 3 | to win | upright phone | 320 | 248.5 | 71.5 |
+| LA4 level 8 | to win | iPad | 425 | 349 | 76 |
+| LA5 level 3 | to win | iPad | 425 | 349 | 76 |
+| LA5 level 3 | to win | upright phone | 320 | 248.5 | 71.5 |
+| LA6 level 3 | to win | iPad | 425 | 349 | 76 |
+| LA6 level 3 | to win | upright phone | 320 | 248.5 | 71.5 |
+| LA7 level 3 | to win | iPad | 425 | 349 | 76 |
+| LA7 level 3 | to win | upright phone | 320 | 248.5 | 71.5 |
+By kind: 8 levels to win, on the iPad and on the upright phone alike (16: LA1 level 5, LA1 level 8 and level 3
+of LA2 to LA7); LA2 level 8, LA3 level 7 and LA4 level 8 to win, on the iPad only (3); LA1 level 5 and LA1 level 8
+won, on the iPad (2). THREE OF THE 21 ARE THE PLANNING'S OWN COMPOSED FILES: `level_open_found_not_approved_ipad`
+(the list 449.5 in a window of 349), `..._upright_phone` (318 in 246.5) and `level_cleared_found_not_approved_ipad`
+(388.5 in 349): its composer scrolls them itself, the test prints them "as composed", and the port lays them the
+same. So the plan's sentence stands against its own figures in its own files too: the keeper's row.
+
+MEASURED ON bcf6038c (this machine, one job at a time)
+- The panel test alone: 8 tests, 8 passed. Its lines: 2,784 panels laid; WHOLE 0 (21 counted apart), GIVES 0,
+  UPRIGHT 0, SPARE 0, REST 0; the port 60 files, greatest difference 0.
+- `npx vitest run tests/ui/binders/land_view`: 9 files, 60 tests, 60 passed.
+- THE LIST (my folders' tests and the app's and the tools' that read them; one run, 2,384 s): 374 files: 370
+  passed, 3 failed, 1 skipped; 4,512 tests: 4,483 passed, 3 failed, 21 expected fail, 5 skipped. (372 files at
+  4e1bddac; the two more are the panel test and `tests/tools/skips.test.ts`, which I added to the list because
+  the kept list of skips moved: 14 tests, passed.)
+- THE THREE REDS, BY NAME, none mine, the standing ones of the kit's made files (counted to the cut by the lead's
+  word of 7:28 AM): `tests/tools/parts-screens.test.ts` (the committed table is what is read here),
+  `tests/world/kit/ui_kit.owed.test.ts` (is whole by its own script), `tests/world/kit/ui_kit.lay.test.ts` row (k).
+  The one file skipped: `tests/ui/boxed-plates.test.ts` (as before).
+- `npx tsc --noEmit -p .` exit 0. `node tools/plan-values.mjs --check` exit 0. `npm run build` exit 0.
+  `node src/ui/carry-layouts.mjs --check` exit 0. `node tools/skips.mjs --check` exit 0.
+  `python3 -B pipeline/compose/panel_rules.py --check` exit 0.
+- The whole `npm test` was NOT run (the lead's disk rule). Free disk after: 4.8 GB.
+
+THE SHEETS (scratch, not committed; each under 3 MB; made by /tmp/one/sheet-panel.py, which PROVES each pair of
+stills differs inside the cut shown and that no two stills are alike). BEFORE = the binder `land_view.ts` of
+07e75ada on today's tree; AFTER = bcf6038c; both from the game's own page by the road's own walk.
+Four cases a window: Land 1 level 4 WON (the moment `land_view/level_cleared_found_not_approved`, the build's
+file for a level won that tells its featured event), Land 4 level 7 to win, Land 1 level 2 LOCKED, Land 4 level
+7 to win at Text 125. 32 stills; no fault of the page in any (`faults` empty in each still's facts).
+- /tmp/one/sheets/panel-phoneUpright.jpg (2,479,694 bytes): the four pairs differ (1,048,259; 238,871;
+  1,217,225; 8 px inside the cut). Level 4 won: the panel is as high as its rows, the bare room over START is
+  gone. Level 7: holds whole with its reward. Locked level 2: shorter, the lock line in its place. Text 125:
+  scrolls as before; 8 px moved.
+- /tmp/one/sheets/panel-ipad.jpg (2,110,095 bytes): the four pairs differ (131,388; 152,120; 74,708; 153,033
+  px). Level 7: the reward that the fold cut now stands whole, nothing scrolls. Level 4 won and locked level 2:
+  the spare height shared at the rules. Text 125: scrolls, a whole line of words at the window's foot.
+- /tmp/one/sheets/panel-wide.jpg (1,521,544 bytes): three pairs differ (69,791; 38,126; 109,166 px). Text 125:
+  the reward that was cut stands whole and nothing scrolls. LAND 4 LEVEL 7 AT TEXT 100 IS ALIKE TO THE PIXEL
+  before and after: it held whole already; the sheet says so on the cell and shows no change.
+- /tmp/one/sheets/panel-phoneSideways.jpg (2,045,955 bytes): three pairs differ (83,707; 72,547; 34,580 px):
+  the window's foot and the rule rows by the REST rule. LAND 4 LEVEL 7 AT TEXT 125 IS ALIKE TO THE PIXEL, said
+  on the cell.
+WHAT I SAW AND DID NOT TOUCH (not of this order): on the sideways phone the locked level 2 breaks "Brigand
+Quarrelmaster" in two lines though the line looks to have room beside the time; it is so before and after.
+
+LIMITS, SAID
+- The plan's sentence names "the best lord bar with its line". No carried file of the Land view holds that row
+  (STATED: none of the 60 files names it), so the binder does not read it; the planning's module has the rule
+  (BAR_WHOLE) and the port will need it the day the row is carried.
+- Where a file's sample rows are ALL of more lines than one, the room over a one-line name is read from them
+  and may stand up to half a unit off the module's; no carried file is so (STATED by the port: 0 on 60).
+- `panelRules` keeps its answers by the rows it is given (a map of at most 4,096); the page lays the screen again
+  and again and the search is counted once a level.
+- The apps builder's ef02ba825a4aba1b267a381cfb9c5ff39c8769da (O2049, taken) also edits
+  `src/ui/binders/land_view.ts` (`LandView.revealed`, `revealedIn`). I did not merge it (not ordered): a clash
+  at the join is possible in that one file; his lines are in `show`/the view, mine in `ownRows`/`ownPane`.
+- NOT DONE: `menu.land.found_named` and the seal's icon of LR418 (a piece of its own after this, by the lead).
+
+PICKS (2, both said by mail before): the rules run in the binder, not more files (the lead: YES on four terms);
+the 21 scroll by the REST rule and are counted apart (the lead: YES, a working rule).
+
+## THE LEVEL PANEL BY THE PLAN'S OWN RULES, LR502 (4): THE RED TEST AND ITS COUNTS (10:16 AM MT, Dec 8, 2026, clock read)
+
+The lead's order of Dec 8, 10:03 AM: "a test that lays the panel by your binder for every level of the game, the
+three states, the four windows and the three Text sizes, and holds the sentences of LR502 (4) ... FIRST mail me
+the counts of what fails (by sentence, window, Text size, state) with a forecast, BEFORE the cure." This section
+is the counts; NOTHING IS CURED YET and the head is RED on purpose. NOT APPROVED: Brandon has seen none of it.
+
+WHAT STANDS OVER 07e75adabfed85149286550994d40e7ece73256e (one RED commit, this report in it):
+- `tests/ui/binders/land_view-panel.test.ts` (new), 6 tests. MEASURED alone: 1 passed, 5 failed.
+- `pipeline/compose/panel_rules.py` (new): the maker of the table under it, with `--check`; it reads the
+  planning's own module and shapes (EDGE, GAP_MOST, RULE_MOST, GAP_GIVE, the shapes that share, and per window and
+  Text size the gap, the diamond, the pad, the head's height, the most the panel may be). MEASURED: made and
+  `--check` exit 0. It needs `research/round7/compose` checked out; no test runs it (STATED).
+- `src/ui/binders/g2/level-panel.json` (new, made): those figures, so neither the test nor the binder types one.
+
+WHAT THE TEST READS (MEASURED by its own line): 2,784 panels = (80 levels x 3 states - 8, a land's first level
+is never locked) x 12 (4 windows x 3 Text sizes), each laid by `bind` on the file its moment names. The 60 files
+AS COMPOSED hold every sentence by this reading but 3 counted apart (see WHOLE): so the reading is the
+planning's, not a stricter one of mine.
+
+THE SENTENCES AND WHAT FAILS (MEASURED, panels of 2,784; a panel may fail several):
+- WHOLE (an open level's panel holds whole at 100% on the upright phone, the iPad, the computer; the lord's
+  level left out): 36 fail (iPad 35, upright phone 1; to win 27, won 9). COUNTED APART, 21 more that the plan's
+  gives cannot hold (see the QUESTION).
+- GIVES (the edges give, then the rule rows, and nothing scrolls): 285 scroll where the gives would hold them
+  (iPad 109, computer 84, upright 79, sideways 13; Text 100: 168, 125: 82, 150: 35; locked 143, won 73, to win 69).
+- UPRIGHT (as high as its rows up to the room under the route, foot fixed): 93 (Text 100: 90, 125: 3; won 72,
+  to win 18, locked 3). The foot is fixed everywhere; the fault is the window higher than its rows.
+- SPARE (iPad and computer, shared at the rules, each at most three times its least, the rest over START): 442
+  (computer 338, iPad 104; Text 100: 227, 125: 187, 150: 28; won 240, locked 125, to win 77). The plan's sentence
+  says "at 100%"; the planning's module shares at every Text size where nothing scrolls, and the test holds what
+  the module does (STATED by its code, l.939-946 of screens/land_view.py).
+- REST (where the rows scroll, whole or not at all at the window's foot and top): 1,701 (iPad 547, sideways 461,
+  upright 436, computer 257; Text 100: 370, 125: 494, 150: 837; locked 701, won 553, to win 447).
+
+EVERY COUNT, by sentence, window with its Text size, state (MEASURED, the test's own lines):
+- GIVES computer_t125 locked: 24
+- GIVES computer_t125 to win: 24
+- GIVES computer_t125 won: 1
+- GIVES computer_t150 locked: 3
+- GIVES computer_t150 to win: 7
+- GIVES computer_t150 won: 25
+- GIVES ipad locked: 52
+- GIVES ipad to win: 32
+- GIVES ipad won: 9
+- GIVES ipad_t125 locked: 1
+- GIVES ipad_t125 to win: 2
+- GIVES ipad_t125 won: 13
+- GIVES sideways_phone to win: 2
+- GIVES sideways_phone won: 10
+- GIVES sideways_phone_t125 won: 1
+- GIVES upright_phone locked: 62
+- GIVES upright_phone to win: 1
+- GIVES upright_phone_t125 locked: 1
+- GIVES upright_phone_t125 to win: 1
+- GIVES upright_phone_t125 won: 14
+- REST computer_t125 locked: 43
+- REST computer_t125 to win: 30
+- REST computer_t125 won: 1
+- REST computer_t150 locked: 113
+- REST computer_t150 to win: 65
+- REST computer_t150 won: 5
+- REST ipad locked: 69
+- REST ipad to win: 49
+- REST ipad won: 19
+- REST ipad_t125 locked: 72
+- REST ipad_t125 to win: 35
+- REST ipad_t125 won: 70
+- REST ipad_t150 locked: 95
+- REST ipad_t150 to win: 30
+- REST ipad_t150 won: 108
+- REST sideways_phone locked: 82
+- REST sideways_phone to win: 51
+- REST sideways_phone won: 37
+- REST sideways_phone_t125 locked: 35
+- REST sideways_phone_t125 to win: 60
+- REST sideways_phone_t125 won: 39
+- REST sideways_phone_t150 locked: 28
+- REST sideways_phone_t150 to win: 28
+- REST sideways_phone_t150 won: 101
+- REST upright_phone locked: 62
+- REST upright_phone to win: 1
+- REST upright_phone_t125 locked: 21
+- REST upright_phone_t125 to win: 21
+- REST upright_phone_t125 won: 67
+- REST upright_phone_t150 locked: 81
+- REST upright_phone_t150 to win: 77
+- REST upright_phone_t150 won: 106
+- SPARE computer locked: 64
+- SPARE computer won: 70
+- SPARE computer_t125 locked: 46
+- SPARE computer_t125 to win: 54
+- SPARE computer_t125 won: 76
+- SPARE computer_t150 locked: 5
+- SPARE computer_t150 to win: 6
+- SPARE computer_t150 won: 17
+- SPARE ipad locked: 9
+- SPARE ipad to win: 17
+- SPARE ipad won: 67
+- SPARE ipad_t125 locked: 1
+- SPARE ipad_t125 won: 10
+- UPRIGHT upright_phone locked: 2
+- UPRIGHT upright_phone to win: 17
+- UPRIGHT upright_phone won: 71
+- UPRIGHT upright_phone_t125 locked: 1
+- UPRIGHT upright_phone_t125 to win: 1
+- UPRIGHT upright_phone_t125 won: 1
+- WHOLE ipad to win (beyond the gives): 11
+- WHOLE ipad to win: 26
+- WHOLE ipad won (beyond the gives): 2
+- WHOLE ipad won: 9
+- WHOLE upright_phone to win (beyond the gives): 8
+- WHOLE upright_phone to win: 1
+
+THE QUESTION (WHOLE, the 21 counted apart): the rows of these ask more than both edges (6 pt each) and the rule
+rows (each keeping its diamond and half its air) can give, so no rule of the plan holds them whole at 100%:
+- the 8 levels that hold a weapon, to win: 8 on the iPad, 8 on the upright phone; LA1 levels 5 and 8 won, iPad: 2;
+- LA2 level 8, LA3 level 7, LA4 level 8 to win, iPad: 3 (rows end at 415 in a window of 349).
+The planning's own composer scrolls three of its files the same way (level_open_found_not_approved on the iPad
+and the upright phone, level_cleared_found_not_approved on the iPad). MY PICK: they scroll, by the REST rule, as
+the planning's files do; the test counts them apart and prints them. The other way costs a new rule of the plan
+(a smaller size or a row left out), which is not mine to make.
+
+THE READING'S LIMITS (STATED): the letters' ink is read by the face's own figures (`src/ui/face-ink.json`, the
+breaker's own lines, the last line's hang), not by each glyph and the device's pixel as the planning's
+`ink_lines` does; a text counts as cut only where an edge stands deeper than one unit in its ink. With that slack
+the 60 composed files pass; without it 4 of them failed by this reading alone.
+
+MY PICK FOR THE CURE, with its cost: the plan's rules RUN IN THE BINDER when the rows are laid (a port of the
+planning's `level_panel` window rules to `land_view.ts`, about 250 lines, its figures from the made table), not
+more composed files. More files would be a file for every level, state, window and Text size (2,784 against 60)
+and a second source of the rows beside the binder; the port's cost is that a change of the planning's rules must
+be made twice, held by this test's calibration on the files as composed.
+
+## A LEVEL WON TELLS ITS FEATURED EVENT, LR129 (Dec 8, 2026, 9:27 AM MT, clock read)
+
+The lead's ruling of Dec 8, 7:49 AM on my point 11: "a cleared level without its FEATURED EVENT row is A FAULT
+AGAINST LR129, and its cure is YOURS ... (a) a CLEARED level that has a featured event by LR129 or holds a weapon
+is shown on level_cleared_found_not_approved, the found row taken off and its room closed where the level holds
+none ... (b) a cleared level with neither (Keep Levels 2 and 3) STAYS on the plannings level_cleared ... (c) OPEN
+levels stay". NOT APPROVED: Brandon has seen none of it. It stands on the O2069 sha (c535f090), as ruled.
+
+THE COMMITS over c535f090347cf3a49bbfb43c556eeb977ff34091:
+- 28fa2819bc0bfe4941acee146972f2f5095c69b9 RED: `tests/ui/binders/land_view-event.test.ts` (new); MEASURED alone
+  4 tests, 3 failed, 1 passed: "70 faults on 78 levels won that have an event ... LA1.1 won, level_cleared: its
+  files hold no row of the event".
+- 4e1bddace2c77b483dc44ff1d67f75769d77d959 GREEN: `momentOf`, and two lines of two tests of mine.
+- this report.
+
+WHAT IS BUILT:
+- `src/ui/binders/land_view.ts`, `momentOf`: ONE condition, so (b) is kept as ruled and I did not take every
+  level won on my file. A level won is `level_cleared_found_not_approved` where it holds a weapon OR has an event
+  (`featuredKey`: the binder's reading of the plan's own table, the same that fills the row); else the planning's
+  `level_cleared`. A level to win and a locked level are as they were. Nothing else: the binder's `lay` already
+  takes the found row off and closes its room on a level that holds none, and already writes the event's words.
+- MEASURED by the test's own line: 80 levels won read; no event on LA1 level 2 and LA1 level 3 (so LR129's two,
+  found from the data and typed nowhere); an event and no weapon on 70; an event and a weapon on 8.
+- `tests/ui/binders/land_view-event.test.ts`, 4 tests: what is read; (a) every level won that has an event stands
+  on files that hold the row, one of each window and Text size, and the panel shows the head, the event's own
+  words and the line of a level won; (a) where it holds no weapon the found row is off, no rule begins the rows,
+  no two rules meet, no stretch stands emptier than the file composed its widest, the pane's box does not move;
+  (b) a level won with neither stays on the planning's moment and only such a level stands there, (c) a level to
+  win that holds no weapon stays on files that hold no found row.
+- TWO LINES OF MY OWN TESTS MOVED WITH THE RULING (said, as a test's model that moves must be):
+  `land_view-found.test.ts`, the routing clause: a level won that holds no weapon is on files that hold no found
+  row only where it has no event; `land_view-road.test.ts` l.134: the first level won is on the build's file.
+
+THE STILLS (scratch, not committed; the road's look, a save that has won levels 1 to 4 of the first land; the
+script stops where a pair that must differ does not, and where a pair that must not differ does). Level 4 won
+(its event, no weapon), before c535f090 and after, in the four windows:
+- event-wide.jpg: before no row; after FEATURED EVENT and its words between the line of a level won and BOSSES;
+  62,798 px differ.
+- event-ipad.jpg: the same; 117,390 px differ.
+- event-phoneSideways.jpg: the same; 119,193 px differ. FOR THE LEAD'S LOOK: this pane scrolled before (its bar
+  stands in both stills); with the event's block over them the third boss and LENGTH lie under the fold now.
+- event-phoneUpright.jpg: the same; 1,050,011 px differ. FOR THE LEAD'S LOOK: on the upright phone the build's
+  file composes a TALLER panel than the planning's (it was composed with room for the found row and the event),
+  so the panel begins higher; with the found row off, the rows close up and the spare room stands between LENGTH
+  and START. It is the frame Level 5 won already wears since 5856cb61.
+- level2-wide.jpg, level2-ipad.jpg, level2-phoneSideways.jpg, level2-phoneUpright.jpg: Level 2 won (no event, no
+  weapon): 0 px differ in each of the four windows, the planning's case as it was.
+
+MEASURED on 4e1bddac plus this report:
+- THE LIST (the same paths), on 4e1bddac: 372 files: 368 passed, 3 failed, 1 skipped; 4,490 tests: 4,461 passed,
+  3 failed, 21 expected to fail, 5 skipped. THE THREE REDS BY NAME, the same three as on c535f090, none of a
+  file of mine: `tests/tools/parts-screens.test.ts` and `tests/world/kit/ui_kit.owed.test.ts` (the two made
+  files of the cut), `tests/world/kit/ui_kit.lay.test.ts` row (k) (the lead: cured by KIT 119 8b6a50de, which is
+  not under this head).
+- `npx tsc --noEmit -p .` exit 0; `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0;
+  `node src/ui/carry-layouts.mjs --check` exit 0; `node tools/skips.mjs --check` exit 0. The tree clean after.
+- No file of a layout, no carry and no asked_by moved. src/data/MANIFEST.json did not move. No ride stored, none
+  moved.
+
+PICKS: none new of the game's.
+
+NOT DONE: the named row after the reveal (`menu.land.found_named`, LR418), as before, waits for the lead's word.
+
+## THE HEAD'S ROW AND THE BUY PROMPT'S PRICE BY THEIR INK, O2069 (Dec 8, 2026, 8:41 AM MT, clock read)
+
+The lead's order of Dec 8, 6:57 AM (the two offs of screens_helper_3's WORDS-MIDDLE rev 3, 8fc9c6cf) and his
+ruling of 7:50 AM: "the seal and the title move together, the gap kept, so the rows ink has its middle on the
+plates"; the same row in store, stable, upgrades and under the two prompts "IN BINDERS THAT ARE YOURS"; "the
+amount alone moves to the middle of the room after the coins rule". NOT APPROVED: Brandon has seen none of it.
+
+THE COMMITS over 5856cb6100483840f8a2664d4ade6bd80d0cb5d1 (taken for T60):
+- 19fa755a369dd3231804a6d53918c44210d8d1b4: the merge of main c367cc5158ffb162fb0c11c1d3a884822a9460e4 (round
+  T59), once, no clash.
+- dc94fe3ee5bf4fae7a45c2efc8477234d57888ec RED: `tests/ui/binders/g2-row-ink.test.ts`; MEASURED alone 3 tests,
+  2 failed, 1 passed: (1) the head, 603 of 603 files over 1 px (the computer -2.36, the iPad -3.68, the sideways
+  phone -3.67 px on the World Map, by reckoning from the widths table); (2) the price, 78 of 132 files of
+  buy_confirm, -1.14 to -1.26 px.
+- 98e8732fa0f1839174ee4f36aefa16545253b846 GREEN: the cure and the test's clause that the move is made once.
+- this report.
+
+THE CAUSE (MEASURED by a probe, then held by the test): the composer centres the row of seal and title on the
+plate BY THEIR BOXES. The title's box is wider than its ink at the right (the advance of the last letter and the
+letter spacing after it), so the ink of the row, from the seal's left to the title's last ink, stands left of
+the plate's middle. The price: the amount's box is centred in the room after the rule by its box, and the figures'
+ink is not centred in their box.
+
+WHAT IS BUILT:
+- `src/ui/binders/g2/row-ink.ts` (new). `layHead`: where `header plate`, `header seal` and `screen title` are
+  siblings and their boxes are one row centred on the plate, the seal and the title take one shift, unrounded,
+  so the row's ink has its middle on the plate's; the gap is kept; a second call moves nothing. Not such a row,
+  so left as laid: the upright phone (a title alone) and land_view. `layPrice`: in each `price plate` the box of
+  `price amount` moves so its ink has its middle between the right of `price line` and the pill's inner rim
+  (src/ui/part-edges.json, `flat_ends`, at the height the pill is laid); the coin and the rule do not move
+  (LR502 (1)).
+- The six binders of mine that hold such a row call it after their own lay: world_map, store, stable, upgrades,
+  refund_confirm (`headed`), buy_confirm (`priced(headed(...))`). No binder that is not mine was edited. NAMED TO
+  THE LEAD, not mine and not touched: the heads of codex_* (screens_helper_3 named CODEX apart in his report).
+- `tests/ui/binders/g2-row-ink.test.ts`: 4 tests (the pieces are found; the head; once; the price), the mark one
+  px. `tests/ui/binders/g2-view.test.ts`: its model of what a binder shows takes the two moves (MY OWN test's
+  model moved: said here).
+
+A FINDING THE LEAD MUST KNOW (MEASURED): A SCREEN OPENED FROM OUTSIDE AT A FIXED MOMENT RUNS NO BINDER.
+`src/ui/bound.ts` l.24 returns the file as it stands when `live` is false (Game.openScreen: a still's or a
+check's door; the road opens by the binder). screens_helper_3's list (tests/ui/words-middle-looks.json at
+8fc9c6cf) reads `world_map/focus_land`, `world_map/fog_lifting` and `buy_confirm/found_weapon_over_loadout` at
+the FIXED moment. So his three figures are of the composed files, which no binder of mine can move; what a
+player meets on the road had the same off on the head (the binder kept the file's places) and it is that which
+this sha cures. On the road the price reads the weapon's own (200 on the stills), not the file's sample 400.
+Whoever wants the fixed looks to move too must move the composer or the fixed door (compose.ts, bound.ts: not
+mine). MY PICK: his list reads these looks as the road shows them (`live: true`, his file), since no player
+meets a fixed look.
+
+THE JUDGE'S FIGURES, BEFORE AND AFTER. His judge is not on main; I did not build on his branch. I read three of
+his files at 8fc9c6cf by gh api into /tmp (tests/ui/words-middle.mjs, its in-page measure, his looks) and ran
+them as scratch on THIS tree through the dev server, his one door of src/app/game.ts (`__composed`) given by a
+vite plugin, BEFORE being this tree with the two calls of row-ink taken out by a plugin. So: figures of his judge,
+run by me, STATED until his own page check runs on a joined tree. Px across, minus is left; OFF is his mark.
+
+| window | look | door | part | words | before | after |
+|---|---|---|---|---|---|---|
+| ipad | world_map/focus_land | road | header.bar | WORLD MAP | -3.5 (row) OFF | 0.4 (row) |
+| ipad | world_map/fog_lifting | road | header.bar | WORLD MAP | -3.5 (row) OFF | 0.4 (row) |
+| ipad | store/item_short_gold | road | header.bar | STORE | 0 (row) | 0 (row) |
+| ipad | buy_confirm/found_weapon_over_loadout | road | pill.dark.riveted | 200 | -1.2 (room) | -0.2 (room) |
+| ipad | buy_confirm/focus_trap | road | header.bar | STORE | 0 (row) | 0 (row) |
+| ipad | buy_confirm/focus_trap | road | pill.dark.riveted | 200 | 0 (room) | 0 (room) |
+| ipad | world_map/focus_land | fixed | header.bar | WORLD MAP | -3.5 (row) OFF | -3.5 (row) OFF |
+| ipad | world_map/fog_lifting | fixed | header.bar | WORLD MAP | -3.5 (row) OFF | -3.5 (row) OFF |
+| ipad | store/item_short_gold | fixed | header.bar | STORE | 0 (row) | 0 (row) |
+| ipad | buy_confirm/found_weapon_over_loadout | fixed | pill.dark.riveted | 400 | -2.2 (room) OFF | -2.2 (room) OFF |
+| ipad | buy_confirm/focus_trap | fixed | header.bar | STORE | 0 (row) | 0 (row) |
+| ipad | buy_confirm/focus_trap | fixed | pill.dark.riveted | 400 | 0 (room) | 0 (room) |
+| phoneSideways | world_map/focus_land | road | header.bar | WORLD MAP | -3.7 (row) OFF | -0.3 (row) |
+| phoneSideways | world_map/fog_lifting | road | header.bar | WORLD MAP | -3.7 (row) OFF | -0.3 (row) |
+| phoneSideways | store/item_short_gold | road | header.bar | STORE | 0 (row) | 0 (row) |
+| phoneSideways | buy_confirm/found_weapon_over_loadout | road | pill.dark.riveted | 200 | 0 (room) | 0 (room) |
+| phoneSideways | buy_confirm/focus_trap | road | pill.dark.riveted | 200 | -0.6 (room) | -0.6 (room) |
+| phoneSideways | world_map/focus_land | fixed | header.bar | WORLD MAP | -3.7 (row) OFF | -3.7 (row) OFF |
+| phoneSideways | world_map/fog_lifting | fixed | header.bar | WORLD MAP | -3.7 (row) OFF | -3.7 (row) OFF |
+| phoneSideways | store/item_short_gold | fixed | header.bar | STORE | 0 (row) | 0 (row) |
+| phoneSideways | buy_confirm/found_weapon_over_loadout | fixed | pill.dark.riveted | 400 | 0 (room) | 0 (room) |
+| phoneSideways | buy_confirm/focus_trap | fixed | pill.dark.riveted | 400 | -1.1 (room) | -1.1 (room) |
+| wide | world_map/focus_land | road | header.bar | WORLD MAP | -2 (row) | 0.1 (row) |
+| wide | world_map/fog_lifting | road | header.bar | WORLD MAP | -2 (row) | 0.1 (row) |
+| wide | store/item_short_gold | road | header.bar | STORE | 0 (row) | 0 (row) |
+| wide | buy_confirm/found_weapon_over_loadout | road | pill.dark | 200 | -1.1 (room) | -0.1 (room) |
+| wide | buy_confirm/focus_trap | road | header.bar | STORE | 0 (row) | 0 (row) |
+| wide | buy_confirm/focus_trap | road | pill.dark | 200 | -1.1 (room) | -0.1 (room) |
+| wide | world_map/focus_land | fixed | header.bar | WORLD MAP | -2 (row) | -2 (row) |
+| wide | world_map/fog_lifting | fixed | header.bar | WORLD MAP | -2 (row) | -2 (row) |
+| wide | store/item_short_gold | fixed | header.bar | STORE | 0 (row) | 0 (row) |
+| wide | buy_confirm/found_weapon_over_loadout | fixed | pill.dark | 400 | -1.6 (room) | -1.6 (room) |
+| wide | buy_confirm/focus_trap | fixed | header.bar | STORE | 0 (row) | 0 (row) |
+| wide | buy_confirm/focus_trap | fixed | pill.dark | 400 | -1.6 (room) | -1.6 (room) |
+| phoneUpright | world_map/focus_land | road | header.bar | WORLD MAP | 0 (face) | 0 (face) |
+| phoneUpright | world_map/fog_lifting | road | header.bar | WORLD MAP | 0 (face) | 0 (face) |
+| phoneUpright | store/item_short_gold | road | header.bar | STORE | 0 (face) | 0 (face) |
+| phoneUpright | buy_confirm/found_weapon_over_loadout | road | pill.dark.riveted | 200 | -1.2 (room) | -0.2 (room) |
+| phoneUpright | buy_confirm/focus_trap | road | header.bar | STORE | 0 (face) | 0 (face) |
+| phoneUpright | buy_confirm/focus_trap | road | pill.dark.riveted | 200 | -1.2 (room) | -0.2 (room) |
+| phoneUpright | world_map/focus_land | fixed | header.bar | WORLD MAP | 0 (face) | 0 (face) |
+| phoneUpright | world_map/fog_lifting | fixed | header.bar | WORLD MAP | 0 (face) | 0 (face) |
+| phoneUpright | store/item_short_gold | fixed | header.bar | STORE | 0 (face) | 0 (face) |
+| phoneUpright | buy_confirm/found_weapon_over_loadout | fixed | pill.dark.riveted | 400 | -1.7 (room) | -1.7 (room) |
+| phoneUpright | buy_confirm/focus_trap | fixed | header.bar | STORE | 0 (face) | 0 (face) |
+| phoneUpright | buy_confirm/focus_trap | fixed | pill.dark.riveted | 400 | -1.7 (room) | -1.7 (room) |
+
+READ: on the road the World Map's head goes from -3.5 to +0.4 (iPad), -3.7 to -0.3 (sideways phone), -2.0 to
++0.1 (wide); the upright phone has no such row and does not move. The price on the road goes from -1.2 to -0.2
+(iPad), -1.1 to -0.1 (wide), -1.2 to -0.2 (upright phone); on the sideways phone it stood at 0 and at -0.6 and
+does not move (under one px by my reckoning: left as laid). The fixed looks read as before, as the finding says.
+STORE's head reads 0 before and after by his judge (he takes the least of several places); by my pixel measure
+it moved from -3.0 to 0.0 on the iPad.
+
+MY PIXEL MEASURE ON MY STILLS (MEASURED by a scratch script, masks of my own, within half a px; no test holds
+it): the head's row off the plate's middle, before to after: wide -2.0 to 0.0; iPad World Map -3.0 to +1.0 by
+the seal's paint (+0.4 by its box, which is what the judge and the rule read), iPad Store -3.0 to 0.0; sideways
+phone -3.5 to 0.0; upright phone the same still. The price: wide -1.22 to -0.22; iPad -1.20 to -0.20; sideways
+phone -0.37 to -0.37; upright phone -1.24 to -0.24.
+
+THE SHEETS (scratch, not committed; the script stops where a pair does not differ in the crop, but for the one
+said): head-ipad.png (41,959 px of the plate differ), head-phoneSideways.png (35,729), price-ipad.png (2,283),
+price-phoneSideways.png (0: THE SAME STILL, nothing moves there, and the sheet says so). Each: before and after
+at true size and enlarged 4 times, a line at the middle judged against. The stills are of the road's look.
+
+MEASURED on 98e8732f plus this report:
+- THE LIST (the same paths as at 5856cb61, `npx vitest run tests/ui ... tests/capture/walk-braces.test.ts`), on
+  98e8732f: 371 files: 367 passed, 3 failed, 1 skipped; 4,486 tests: 4,457 passed, 3 failed, 21 expected to
+  fail, 5 skipped. THE THREE REDS BY NAME, none of a file of mine:
+  (1) `tests/tools/parts-screens.test.ts` "the committed table is what is read here" and (2)
+  `tests/world/kit/ui_kit.owed.test.ts` "is whole by its own script": the two made files the lead makes at the
+  cut (his word of 7:28 AM: "counted to the cut and not to you").
+  (3) NEW ON THIS JOIN, `tests/world/kit/ui_kit.lay.test.ts` row (k) (LEVEL SELECT on its seated plate, the Main
+  Menu on the sideways phone): "Expect test to fail". The row HOLDS now: the kit's mended measure (KIT 117, in
+  KIT 118 under my head) meets the third screens helper's cure of the seat (in main since T59) for the first
+  time on a tree that has both. The kit's test names (k) in no `CURED`: its `it.fails` turns red when the rule
+  holds. Not of this sha (the Main Menu calls nothing of row-ink); the cure is one letter in the kit's own file.
+- `npx tsc --noEmit -p .` exit 0; `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0;
+  `node src/ui/carry-layouts.mjs --check` exit 0; `node tools/skips.mjs --check` exit 0. The tree clean after.
+- No carry and no asked_by moved. src/data/MANIFEST.json did not move. No ride stored, none moved.
+
+PICKS: none new of the game's. The mark of my test is one px (a whole px of the screen; his judge's mark is his).
+
+NOT DONE: the fixed looks (the finding above); the heads of codex_* (not mine); his own page check, not run (not
+on main).
+
+## THE FOUND ROW ON AN OPEN AND ON A CLEARED LEVEL, O2011, with KIT 118 merged (Dec 8, 2026, 7:21 AM MT, clock read)
+
+The lead's ruling of Dec 8, 5:56 AM ("you compose the two moments level_open_found_not_approved and
+level_cleared_found_not_approved by the builds own way ... red first, as ONE sha over 458ae2cb ... found_hint
+ONLY NOW") and his order of 6:27 AM ("merge 1974625e ONCE under your work (no rebase)"). NOT APPROVED: Brandon
+has seen none of it.
+
+THE FAULT THAT STANDS, in plain words: AFTER THE REVEAL THE PANEL STILL GIVES THE HINT AND THE SEAL STILL WEARS
+THE DARK SHAPE. The named row (`menu.land.found_named`) and the weapon's own icon (LR418, O2041) are a second
+piece, once the reveal fact reaches the Land view. The five sheets say so in their third line.
+
+THE FAULT CURED: game-plan/GAME-PLAN-text.md l.430 wants the found weapon's row "on every level that holds one".
+The row stood under a lock only (the planning's list lays it on `level_locked`): an open or a cleared level that
+holds a weapon said nothing of it.
+
+THE COMMITS over 458ae2cb72b0f213bf42f734114d4542f447ca2c:
+- 52fdf00fd57cfcb721f89ba49ed47e7abd73f11d RED: `tests/ui/binders/land_view-found.test.ts`, three new cases;
+  MEASURED 3 failed, 5 passed.
+- 1359a5a5 GREEN (the full sha is in the log): the moments, the lay, the carry, `momentOf`, the tests.
+- 8d7343d409662382b7577454675dcc49d8da6a87: the merge of KIT 118 1974625e71634a0cc633a7b465d4c457b860a941, once,
+  no clash (72 files of the kit's, none of mine).
+- this report.
+
+WHAT IS BUILT:
+- `pipeline/compose/moments/land_view.py` (new): the two moments, asked of the planning's module unchanged. The
+  level is the first of save A's land that holds a weapon (read from the module's own table, typed nowhere). The
+  panel is given a save A that stands one level, or two, further on; EVERYTHING ELSE of the file is save A's own:
+  `build()` wraps `mod.level_panel` and nothing more.
+- WHY THE LANE IS SAVE A'S: my first lay gave the whole module the further save, and the stills showed another
+  fog and another way when a player picked another seal: the binder lays one lane on every file (`bindLane`), so
+  every file must compose one lane. A test now holds it ("the files of the open and of the cleared level that
+  holds a weapon are the locked moment's files but for the panel's rows and START"): every other top-level
+  element is equal to the locked file's of the same window and Text size.
+- 24 files laid (`python3 -B pipeline/compose/lay.py land_view`, exit 0, its lint PASS; `--prove` before the lay:
+  142 equal, 0 differ), carried by `build.land_view` of `src/ui/layouts/CARRY.json`
+  (`node src/ui/carry-layouts.mjs`: 1104 layouts, 204 the build's own; `--check` exit 0). `pipeline/compose/README.md`
+  has the row. Nothing written under research/.
+- `src/ui/binders/land_view.ts`: `momentOf` gives the build's two moments where `REVEAL_SCHEDULE` holds the level
+  picked and the level is open or cleared; every other view is shown as before. New exported type `LandMoment`.
+  No other line of the binder moved: the found row, its badge and the room it closes were built for the locked
+  moment (f1c3e4a8) and serve the two new ones as they are.
+- Tests: `land_view-found` (4 new cases in all), `land_view-road` (a file of the build is one lane under another
+  save's panel: its view is read off its panel, `viewBy`; what it shows is its own rows and, for all else, what a
+  file of one save shows of the same view), `land_view-rows` (see the 4 points below), `land_view-rule`
+  (`closedFor`: what stood over the found row keeps its place, Cleared stands over it), `turned-pieces` (the count
+  of turned pieces, 452 more on the 24 files).
+
+THE SIX BADGES (the order of 6:27 AM): NO TEST OF MINE HELD THE STAND-IN AND NO CLAUSE MOVED. MEASURED: the eight
+files (seven of `tests/ui/binders/land_view*` and `tests/ui/turned-pieces.test.ts`) were 101 passed on 1359a5a5
+before the merge and 101 passed on 8d7343d4 after it, no line edited between. My tests hold the badge's NAME
+(`src/ui/binders/g2/find-badges.json` against the schedule); the picture was the painter's stand-in until the kit
+cut it and is the kit's now, by the same name. Sheet `six-badges-wide.jpg`: lands 2 to 7, level 3 open, each
+badge on its seal and in its row beside the kit's own picture.
+
+SEEN, NOT BUILT:
+1. A CLEARED LEVEL LOSES ITS FEATURED EVENT. The planning composes `level_cleared` on Level 3 of Land 1, which
+   has no event (LR129), so its files hold no FEATURED EVENT row, and the binder hides rows and adds none. Every
+   cleared level is shown on those files. MEASURED on the before stills: Land 1 level 5 open says Crow Sweep,
+   cleared it says nothing. After this piece a cleared level that holds a weapon shows its event again (the new
+   file holds the row); a cleared level that holds none still does not (READ, not measured by a still: Land 1
+   levels 1, 4, 6, 7, 9 and 10 by LR129, and the levels of lands 2 to 8 but their level 3). A player meets it on
+   his first cleared level. MY PICK: `momentOf` shows every cleared level on `level_cleared_found_not_approved`
+   and every open one on `level_open_found_not_approved` (the binder already takes the found row off a level that
+   holds none and closes its room), a small row of its own, red first. Asked in the mail.
+2. THE 4 POINTS: `level_cleared_found_not_approved_sideways_phone_t150.json` composes `content_h` 590.5 against
+   rows that end at 586.5. The binder sets the pane's length by the rows' end (the lead's earlier order), so the
+   4 points are dropped when bound. `land_view-rows` now allows a file a few points past its last row (less than
+   its lowest text row) and names the file.
+3. THE LANE UNDER ANOTHER LEVEL TO WIN (old, not of this piece): the fog band of every file is composed for
+   level 4 to win and lies where it was composed; with level 6 to win it lies over the row of seal 6. Seen on
+   every still of this piece, before and after alike.
+4. On the upright phone the open panel of level 5 now scrolls (one row more than it holds): FIRST CLEAR REWARD
+   is under the fold, as on the sideways phone and the iPad before this piece.
+
+FOR THE CUT (what the lead asked to be named):
+- The kit's two scripts, whole commands: `node pipeline/art/ui_kit.mjs` (writes public/assets/ui/kit/register.json
+  and public/assets/ui/pack.json) and `PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts`
+  (writes parts/SCREENS.md). I ran neither and committed none of the three files.
+- A THIRD MADE FILE OF THE KIT'S goes stale by any new carried layout: `assets-src/ui-kit/owed/ICONS-OWED.md`, made by
+  `python3 assets-src/ui-kit/owed/make.py` (it counts the carried files; it stood on 458ae2cb too, where no
+  carried file was new). I did not run it for a commit.
+  MEASURED in memory, nothing written: 3 lines move, counts alone (3447 to 3471 files, 381268 to 384270 elements;
+  the one coin 8239 to 8275 elements; the seal's stars 4361 to 4401); its faults: none.
+- `node pipeline/art/ui_kit.mjs --check` on this tree: exit 0, "253 parts on 251 pictures, 7 by code, 0 lacking,
+  256 files, whole": NO asked_by AND NO carry of the register moves by this sha, so the first script has nothing
+  to write for it. `node pipeline/parts.mjs --check`: exit 0.
+- THE REDS I EXPECT, by name, both of a made file I may not write:
+  `tests/tools/parts-screens.test.ts` "the committed table is what is read here" (standing; parts/SCREENS.md);
+  `tests/world/kit/ui_kit.owed.test.ts` "is whole by its own script: no layout and no code asks one of them, every
+  asked name has a row, the table is fresh" (new by this sha: the 24 files; ICONS-OWED.md).
+- A JUDGED VIEW: none moves. `tools/judged.mjs` holds the Land view in one place, the clip of `screens-menus`
+  (`route:returning`, passes main_menu, world_map, land_view): the page's account is new, the Land view shows
+  Land 1 level 1 open, which holds no weapon, on `level_open` as before (held by the case "an open or a cleared
+  level that holds none is shown on files that hold none"). The four stills of that group are of other screens.
+- A STORED RIDE: draws nothing else; the Land view is no part of a ride, and I recorded nothing.
+- THE REVIEW DOOR of the play copy (`view.open`): a level that holds a weapon now shows the row there too, on
+  `level_open_found_not_approved`. READ in `momentOf`; `tests/app/review-door.test.ts` passed in the list.
+- `src/data/MANIFEST.json` does not move (`git diff --quiet 458ae2cb HEAD -- src/data/MANIFEST.json`, exit 0).
+  `src/ui/layouts/MANIFEST.json` moves (the 24 files), by `node src/ui/carry-layouts.mjs`.
+- `node tools/skips.mjs --check`: exit 1 by the two rows of `tests/ui/binders/chest-show.test.ts` (l.414, l.462)
+  that stood before; no new skipIf is in this sha.
+
+MEASURED on 8d7343d409662382b7577454675dcc49d8da6a87 (this head less this report), Dec 8:
+- THE LIST (the command of the entries below; 2178 s): 368 files: 365 passed, 2 failed, 1 skipped; 4422 tests:
+  4393 passed, 2 failed, 22 expected fail, 5 skipped. The two failed are the two named above.
+- `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0;
+  `node src/ui/carry-layouts.mjs --check` exit 0. The whole `npm test` NOT run (the disk order).
+- The eight files of the Land view and the turned pieces: 101 passed, before the merge and after it.
+
+THE SHEETS (scratch, mailed, not committed; `/tmp/one/sheet-free.py` proves each pair differs and that every pixel
+that differs lies inside the cut shown; 22 stills, no two alike; each sheet under 1.4 MB):
+- `free-before-after-wide.jpg`, `-ipad.jpg`, `-phoneUpright.jpg`, `-phoneSideways.jpg`: the panel of Land 1,
+  level 5, open and cleared, at true size, before (the binder of 458ae2cb on the same tree) beside after.
+  Pixels that differ, open / cleared: wide 105,760 / 69,748; iPad 170,992 / 139,095; upright phone 240,486 /
+  1,047,503 (the cleared sheet stands taller); sideways phone 183,788 / 135,070. The lane: none.
+- `six-badges-wide.jpg`: lands 2 to 7, level 3 open, the wide window.
+The walks end on `land_view/level_open_found_not_approved` and `land_view/level_cleared_found_not_approved`
+(before: `level_open`, `level_cleared`); the page's faults: none.
+
+PICKS (3): (1) the level composed is the first of save A's land that holds a weapon, read from the module's table
+(GAME-PLAN-text.md l.430); (2) the lane of the two moments is save A's own and the panel alone stands further on,
+a fixture of the layout (rule FX; LR502: the composed layouts govern the arrangement); (3) the pane's length stays
+the rows' end, the composer's 4 points on one file dropped (the lead's earlier order on content_h).
+
+NOT DONE: the named row and the weapon's own icon (O2041, the lead's word); SEEN 1 (asked); the whole `npm test`.
+
+## THE LANE'S FIND BADGES BY THE REVEAL SCHEDULE, O2029 (Dec 8, 2026, 5:38 AM MT, clock read)
+
+The lead's order of Dec 8, 4:39 AM ("THE LANE ROW: YES, a row of its own, YOURS: bindLane by the schedule
+(REVEAL_SCHEDULE), red first ... Build against those names from a small table (land to icon) beside the schedule,
+not sentences in the binder; UNTIL THE KIT HOLDS A PICTURE the badge of that land draws by the kits own stand-in
+rule, your pick how, said in your report with a still of Land 2; no land draws another lands badge. Land 8 marks
+none"). Over f1c3e4a8181ffb6deaeb891c6b9f7737792f155e. The keeper has its low line (4:40 AM).
+
+THE FAULT: the 36 carried files of the Land view lay a find badge on seals 5 and 8 (icon.land_badge.flame,
+icon.land_badge.tower: the first land's two levels that lend a weapon) and `bindLane` kept a seal's badge as the
+file has it. The lane of lands 2 to 8 marked seals 5 and 8 with Land 1's badges and never its own level 3
+(exact-rules E1, l.67); Land 8, which lends none, marked two.
+
+THE TWO COMMITS:
+- 30019d1ac3a2bdea107da6d1f4d88d02d7d6a471 RED: new `tests/ui/binders/land_view-lane.test.ts`, 3 failed, 2
+  passed ("7920 faults on 3168 lanes"; "5544 of 6336 find badges are not their weapon's"; "72 of 96 rows do
+  not show their weapon's badge"), with the table the cure reads, `src/ui/binders/g2/find-badges.json`.
+- 990cc31ea9e2a36db2b530a364abc3694d64366b GREEN: `src/ui/binders/land_view.ts`; 5 passed.
+
+THE TABLE (src/ui/binders/g2/find-badges.json): the weapon's id to its badge, eight rows: the two the files
+compose (pyre_nova flame, rune_stones tower) and the six names the lead ordered of the kit's builder
+(iron_snares snare, plague_mire mire, cinder_hatchets hatchet, rime_glaive glaive, saints_ray ray,
+storm_falcons falcon). PICK: keyed by the WEAPON and not by the land, since Land 1 lends two; which level lends
+which weapon is the schedule's alone and is typed nowhere. The test holds that the table's weapons are the
+schedule's, one badge each, no two the same, and that the files' own badges are the table's for Land 1.
+
+THE CURE:
+- `bindLane` takes what badge each level bears (`findBadge`: the schedule, then the table). Before a seal takes
+  another look: the seal of a level that lends a weapon bears that badge, laid as the file lays one (a copy of
+  the file's find badge: its size, as far from the seal's middle, the last of the seal's pieces, named by its
+  seal); a seal whose level lends none loses its find badge. A badge that is no find badge (the lord's crown on
+  the last seal) is not touched.
+- `lay`: the found weapon row's badge is `findBadge` of its level, the same the seal bears (the pick the lead
+  ruled YES: "the plans own word").
+- Land 1 is as it was: MEASURED, the stills of Land 1 level 5 locked on both phones are the stills of
+  46574cb4 pixel for pixel.
+
+THE STAND-IN, PICK (the lead: "your pick how"): the binder names the badge by the ordered name and does
+nothing more. A name the committed kit holds no picture of is drawn by the painter's own stand-in of an icon
+the kit has not cut (src/ui/compose.ts l.1424, "every other icon is a ring until the kit's icons are cut"), and
+the picture draws with no line of mine changed the day the kit's register holds the name. SEEN on the stills
+of Land 2: the stand-in is a pale square with a round hole, on seal 3 and on the panel's row; it reads as a
+missing picture, which it is. UNKNOWN whether the painter means a square under its ring (paint.ts is not
+mine). The other way, not built: the kit's wax `seal` as the badge until the picture comes, as the files do
+for the crown's ground (one line of the binder by the committed register); it would read as a lord's badge
+with no crown.
+
+WHAT THE TEST HOLDS (nothing typed: 36 files x 8 lands x every level to win and all won = 3168 lanes):
+- a land's lane marks the levels the schedule lends a weapon on and no other, whatever is won; a land that
+  lends none marks none;
+- the badge of a seal is its weapon's, by the table; no two lands draw one badge. MEASURED and printed: LA1 5
+  flame and 8 tower; LA2 3 snare; LA3 3 mire; LA4 3 hatchet; LA5 3 glaive; LA6 3 ray; LA7 3 falcon; LA8 none;
+- a find badge stands on its seal as the files lay one (name, size, place from the seal's middle, over the
+  seal's other pieces, not hidden); the badges that are no find badge are where the file has them;
+- the panel's row shows the badge of its level's weapon on every land (96 rows).
+
+NOT DONE, NOT ORDERED: exact-rules E1 "once the weapon of a level is revealed, the dark shape on that level's
+seal becomes the weapon's own icon and stays, bought or not (LR418)". The view carries no `revealed` yet (the
+same field found_named waits on) and the lane would need the weapon's own picture at the badge's size. My
+pick: with found_named, when the lead routes the composed files; about 1 hour more then.
+
+MEASURED ON 990cc31ea9e2a36db2b530a364abc3694d64366b (the tree of this hand-in but for this file):
+- THE LIST (as before, with the new file): 366 files: 364 passed, 1 failed, 1 skipped; 4404 tests: 4377
+  passed, 1 failed, 21 expected fail, 5 skipped; 2579 s. THE ONE RED, standing by the lead's ruling of Dec 7,
+  12:10 AM: tests/tools/parts-screens.test.ts "the committed table is what is read here"; what it prints is
+  what it printed on 46574cb4, line for line (the two logs compared): no asked_by moved. tests/world/kit green.
+- tsc 0, plan-values --check 0, build 0, carry-layouts --check 0.
+- node tools/skips.mjs --check: exit 1 on this tree by the two places the lead laid rows for on main
+  (0f63be16) alone; this sha adds no skip.
+- src/data/MANIFEST.json not moved; src/ui/layouts/MANIFEST.json not moved; no carried file, no ride, no carry
+  and no asked_by moved; src/ui/item-ink.json not touched. Files of this sha over f1c3e4a8:
+  src/ui/binders/land_view.ts, src/ui/binders/g2/find-badges.json (new),
+  tests/ui/binders/land_view-lane.test.ts (new), this file.
+- Free disk 6093 MB.
+
+THE STILLS (not committed; the road's own walk, Text 100; before = the binder of f1c3e4a8): Land 2, level 3
+picked and locked (Land 1 won), the sideways and the upright phone; Land 8, level 3 picked and locked (lands 1
+to 7 won), the sideways phone. Two sheets by a script that proves the stills: Land 2 differs (sideways 23,093
+px, upright 19,691 px, all inside the cut: seals 5 and 8 bare, seal 3 and the row with the stand-in); Land 8
+differs (10,790 px: seals 5 and 8 bare, no badge on the lane but the lord's); Land 1 level 5 the same pixels as
+46574cb4 in both windows. Each cut LOOKED AT (Land 2 at true size, Land 8 reduced by half).
+
+## THE FOUND WEAPON ROW OF THE LAND PANEL, O2011 (Dec 8, 2026, 4:02 AM MT, clock read)
+
+The lead's order of Dec 8, 3:07 AM ("THE FOUND WEAPON ROW OF THE LAND PANEL. (a) on a level that holds no weapon
+to find, the row and its badge do not stand and their room closes as a missing boss rows does now; (b) on a level
+that holds one the row stands by l.430, and once that weapon is revealed in the save menu.land.found_named
+stands in its place by l.431. Which level holds one is read from the data, not typed. If (b) on an open panel
+needs an element the carried files of the open moments do not hold, build (a) alone, hand it in, and say in one
+line what (b) needs and from whom"). Over b2b37037b194c4240a0ed10edc4274d254c5f2de. The mapper has the row (my
+low line of 3:09 AM); the keeper's O1788 passes to me with it.
+
+THE FAULT: the twelve carried files of the moment level_locked hold `found weapon badge` and `found weapon line`
+(menu.land.found_hint), composed for their sample level, and the binder never touched them: every locked panel
+said a weapon can be found on its level, with the flame badge.
+
+THE TWO COMMITS:
+- 8c4f650018b5ae1f69f95a08656b9e8341ec868d RED: new `tests/ui/binders/land_view-found.test.ts`; 3 failed, 2
+  passed: "768 faults on 768 locked panels of a level that holds no weapon" (the row stands), the same 768 (its
+  room is not closed), "12 of 24 panels do not show their seal's badge".
+- 46574cb479b44cfd3711ce3f549731cd8024bd6b GREEN: the cure; 5 passed. Two cases of
+  `tests/ui/binders/land_view-rule.test.ts` amended in the same commit: they compare the page with the file's
+  own places, and what stands over the bosses now stands higher by the room a row that is not shown closed.
+
+THE CURE (src/ui/binders/land_view.ts alone; no carried file is touched):
+- `lay`: the row and its badge stand on a level the rules' reveal schedule lends a weapon on (`REVEAL_SCHEDULE`
+  of src/sim/cards/pool.ts, exact-rules E1: read, not typed) and are hidden on every other.
+- `closeBlock` (the `closeEvent` of the rows row, made to serve both blocks): a block whose every box is hidden
+  hides the rule under it and what stands under moves up to where the block began. The event's block is closed
+  first, then the row's, so each is closed while what stands over it is where the file composed it.
+- PICK (GAME-PLAN-text.md l.430 "told by this row with the seal's badge"; the files compose one badge, the
+  flame of their sample level): the row's badge takes the icon of the badge the lane lays on that level's seal;
+  a seal that bears none leaves the file's. Land 1 level 8 now shows the tower its seal bears, not the flame.
+  To undo: drop the one line of `icon` in `lay`.
+- A file laid with no view (no road: a capture's page) shows the first ride's level as before, which holds no
+  weapon: its row is closed too.
+
+WHAT THE NEW TEST HOLDS (nothing typed: every land and level of the data, the schedule, the twelve files of the
+locked moment, a save that has won nothing of the land so every level past the first is locked; 864 panels):
+- the schedule names levels of the data and not all of them; the files that hold the row are the files of one
+  moment and begin their rows with it; NO FILE OF ANOTHER MOMENT HOLDS THE ROW OR ITS WORDS (the fact (b) waits
+  on: the case turns red when composed files bring it);
+- (a) on a level that holds none the row and its badge do not stand, no rule begins the rows, no two rules stand
+  with nothing between; what stood under the row begins where the row began, no stretch of the pane is emptier
+  than the file's widest, the pane's own box is kept (its end is held by land_view-rows.test.ts);
+- (b) on a level that holds one the row stands in the boxes the file composed, with the hint's words and its
+  rule; MEASURED and printed: LA1 5 and 8; LA2 to LA7 3; LA8 none; 96 of 864 panels tell one;
+- the row's badge is its seal's badge where the lane lays one, and two levels of one land show two badges.
+
+NOT BUILT, AND WHY:
+- (b) ON AN OPEN OR A CLEARED PANEL: the 24 carried files of level_open and level_cleared hold no element of
+  the row (held by the test). It needs composed files of those two moments with the row, its badge and a rule
+  over FEATURED EVENT (l.430, P2C-112 (f)), from the composer of the Land view's files: the moments of
+  land_view are carried from the planning's source (research/round7/compose/layouts, CARRY.json `screens`),
+  which no builder writes; the build's own composer is pipeline/compose/lay.py (CARRY.json `build`, the files
+  named not approved). The lead's to route.
+- menu.land.found_named: NOT in this sha, against my forecast line of 3:09 AM. READ: the reveal flag is written
+  when the first loan card is shown in a ride on that level (GAME-PLAN-exact-rules.md l.71, E3), and a level
+  that was ridden is open or cleared and never locks again (`frontierOf`): no locked panel can hold a revealed
+  weapon, so on the twelve files that hold the row found_named can never stand. It rides the composed files of
+  the open and cleared moments with (b). The view does not yet carry the save's `revealed` (src/ui/binders/
+  g2/account.ts `Kept.revealed` holds it): one field of `LandView` when the row exists.
+FORECAST for (b) and found_named once the composed files are carried: about 2 hours (red, the view's field, the
+words with the weapon's name, the badge by the row, stills, the list).
+
+O1788, THE OTHER TWO STRINGS (read, not ordered, nothing built):
+- menu.land.longest (GAME-PLAN-text.md l.424, `Longest survived {clock}`, room 290/16/1, "Left off until a run on
+  that level has ended"; SCREENS-menus.md l.188: before the first clear only; the files' own proposal: under
+  LENGTH with a hairline between). The save keeps `records.longest` by level (src/app/save/account.ts l.110); MEASURED
+  by rg over src/app, src/sim and src/ui: nothing writes it (the save's shape and its check alone name it), so it
+  needs the app's settle to write it (not mine) beside the composed files. No carried file holds an element of
+  it. FORECAST for my half about 1.5 hours once both are there.
+- menu.land.best_lord (l.428, `Best lord fight`, room 290/16/1, "Best lord health bar with phase marks under
+  it"; SCREENS-menus.md l.18 and l.487: on a lord's level, the lowest remaining health share). The save keeps
+  `records.lord_best` by land; MEASURED the same way: nothing writes it. No carried file holds the words or the
+  bar. FORECAST for my half about 2.5 hours once both are there (a bar and its phase marks are new on this
+  panel).
+  Both wait on the same composed files as (b).
+
+A FAULT SEEN, NOT OF THIS ORDER, NOT BUILT (my pick: a row of its own, mine, `bindLane`): THE LANE'S FIND BADGES
+ARE LAND 1'S ON EVERY LAND. The files lay a badge on seals 5 and 8 (icon.land_badge.flame, icon.land_badge.tower)
+and the binder keeps a seal's badge as the file has it, so the lane of lands 2 to 8 marks levels 5 and 8 and
+leaves level 3 bare; exact-rules E1 gives lands 2 to 7 one weapon at level 3 and land 8 none. MEASURED by look
+on one still (Land 2, sideways phone, the code of 50290fbc); STATED for the rest (read of the files and of
+`bindLane`). Not in the first ten minutes: a player meets it at Land 2. What it needs beside the binder: the
+icon of each land's weapon shape (the files hold two), UNKNOWN from whom. Until then a locked level 3 of lands 2
+to 7 shows the row with the files' flame, and its seal bears no badge.
+
+MEASURED ON 46574cb479b44cfd3711ce3f549731cd8024bd6b (the tree of this hand-in but for this file):
+- THE LIST (tests/ui whole and the app's, sim's, tools' and world's files named in my notes, with
+  tests/capture/walk-braces.test.ts): 365 files: 363 passed, 1 failed, 1 skipped; 4399 tests: 4372 passed, 1
+  failed, 21 expected fail, 5 skipped; 2292 s. THE ONE RED, standing by the lead's ruling of Dec 7, 12:10 AM:
+  tests/tools/parts-screens.test.ts "the committed table is what is read here".
+- tsc 0, plan-values --check 0, build 0, carry-layouts --check 0.
+- node tools/skips.mjs --check: exit 1 ON THIS TREE, "2 new without a row": the two places of
+  tests/ui/binders/chest-show.test.ts the lead laid rows for on main (0f63be16, his mail of 3:41 AM); this sha
+  adds no skip and does not touch tests/tools/skips.list.ts.
+- src/data/MANIFEST.json not moved; src/ui/layouts/MANIFEST.json not moved; no carried file, no ride, no carry
+  and no asked_by moved; src/ui/item-ink.json not touched. Files of this sha over b2b37037:
+  src/ui/binders/land_view.ts, tests/ui/binders/land_view-found.test.ts,
+  tests/ui/binders/land_view-rule.test.ts, this file.
+- Free disk 6131 MB.
+
+THE STILLS (not committed; out/work/g2-show/rulestills.mjs, a fresh save, the road's own walk; before = the
+binder of b2b37037): Land 1 levels 2, 5 and 8, locked, the sideways phone and the upright phone, Text 100.
+Two sheets made by a script that proves the stills: level 2 differs (sideways 163,700 px, upright 199,276 px,
+all inside the cut: the row is gone, BOSSES begins the rows, on the sideways phone LENGTH and FIRST CLEAR
+REWARD come into view); level 5 the same pixels before and after in both windows; level 8 differs (sideways
+5,274 px, upright 4,545 px: the badge alone, flame to tower). Each pair LOOKED AT at true size.
+
 ## THE LEVEL PANEL'S ROWS COMPOSED TO THE LEVEL'S OWN WORDS, O1985 (Dec 8, 2026, 2:48 AM MT, clock read)
 
 The lead's word of Dec 8, 1:56 AM ("YES, YOUR PICK: a row of its own, red first, src/ui/binders/land_view.ts and

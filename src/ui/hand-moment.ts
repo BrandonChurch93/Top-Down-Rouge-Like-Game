@@ -104,6 +104,13 @@ export interface HandMomentNow {
 }
 
 /**
+ * A card's rank words (`Rank 2 to 3`, `New`), by the name the carried files give them (`<card> rank words`): the
+ * hand's binder finds them by it (src/ui/binders/level_up.ts), and what is laid ahead of the hand keeps them
+ * (src/app/hand-ahead.ts `aheadFile`).
+ */
+export const RANK_WORDS = / rank words$/;
+
+/**
  * THE DEPTHS OF THE MOMENT'S PAINT (kit/addenda/037, rule 11; kit/addenda/044, rule 5: the ring over the field
  * at the knight's place, the rays and the sparks behind the words, the sweep on the words, the halo behind the
  * newest pip), by the names the hand's binder lays them under (src/ui/binders/level_up.ts `layPaint`,

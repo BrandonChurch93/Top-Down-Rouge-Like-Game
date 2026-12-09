@@ -232,6 +232,9 @@ function setPose(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand | un
  */
 function landsAt(h: Hazard): Vec {
   // Where the shape is: the whole shape's own middle, a hole filled (contract 3, wholeOf).
+  // NAMED, row O1850: FILLED. Why: this is a place for the sound of a strike and nothing a player stands
+  // on; a hole moves no middle, as the contract's own readers have it (clip.ts, hits.ts) and the boss's
+  // beat (src/sim/boss/beats.ts).
   const s = wholeOf(h.shape);
   if (s.kind === 'capsule') return { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
   if (s.kind === 'sector') {

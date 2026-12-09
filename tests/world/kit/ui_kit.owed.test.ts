@@ -31,25 +31,42 @@ const PICKS = 'picks.json';
 const TABLE = 'ICONS-OWED.md';
 /** The mapper's list of the kit's icons: an icon with no row of the register has `row` null. */
 const LIST = 'parts/ICONS.json';
+/** The kit's register as shipped. */
+const REGISTER = 'public/assets/ui/kit/register.json';
 /** The script's last line when nothing is at fault. */
 const WHOLE = 'owed icons: whole';
-/** The three picks. */
-const PICKS_OF = ['drawn by another row', 'not laid', "another painter's"];
+/** The fourth pick (KIT 117): the kit has made a row of the icon, the first of its names, and the list still says none. */
+const IN_NOW = 'a row of the kit now';
+/** The picks. */
+const PICKS_OF = ['drawn by another row', 'not laid', "another painter's", IN_NOW];
 
 type Listed = { icons: { icon: string; is: string; row: string | null }[] };
+type Registered = { parts: Record<string, unknown>; by_code: Record<string, unknown> };
 type Picked = { picks: Record<string, { names: string[]; stands: unknown[]; pick: string; why: string }> };
 
 const read = <T>(path: string): T => JSON.parse(readFileSync(join(ROOT, path), 'utf8')) as T;
 
 describe('the icons the list names and no row draws (O1755): the list first', { timeout: READS_MS }, () => {
-  const owed = read<Listed>(LIST).icons.filter((one) => one.row === null);
+  const listed = read<Listed>(LIST).icons;
+  const owed = listed.filter((one) => one.row === null);
   const picks = read<Picked>(join(SRC, OWED, PICKS)).picks;
 
   it('has a pick for each icon with no row, and for no other', () => {
     expect(owed.length).toBeGreaterThan(0);
-    expect(Object.keys(picks).sort()).toEqual(owed.map((one) => one.icon).sort());
+    // A pick of an icon the list gives a row stands only as IN_NOW, the list's row the first of its names: so the
+    // list's keeper may write the row of a part the kit has made, and this file does not go red at the join.
+    const given = new Map(listed.filter((one) => one.row !== null).map((one) => [one.icon, one.row]));
+    const ahead = Object.keys(picks).filter((icon) => given.has(icon));
+    for (const icon of ahead) {
+      expect(picks[icon].pick, icon).toBe(IN_NOW);
+      expect(picks[icon].names[0], icon).toBe(given.get(icon));
+    }
+    expect(Object.keys(picks).filter((icon) => !ahead.includes(icon)).sort()).toEqual(owed.map((one) => one.icon).sort());
+    const register = read<Registered>(REGISTER);
     for (const [icon, pick] of Object.entries(picks)) {
       expect(PICKS_OF, icon).toContain(pick.pick);
+      // IN_NOW says a row is made: the first name is a row of the register as shipped. Every other pick says none is.
+      expect(pick.names[0] in register.parts || pick.names[0] in register.by_code, icon).toBe(pick.pick === IN_NOW);
       expect(pick.names.length, icon).toBeGreaterThan(0);
       expect(pick.why.length, icon).toBeGreaterThan(0);
     }

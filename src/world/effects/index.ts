@@ -149,8 +149,15 @@ export function bulwarkPainter(book: FrameBook): WorldPainter {
 export function bellPainter(book: FrameBook): WorldPainter {
   return bellBolt(book, effects, settingNumber(BELL_PART_SETTING));
 }
+/**
+ * The most the Censer's smoke is laid at where no danger mark lies under it: its own setting, by name
+ * (kit/addenda/049, rule 5: "the smoke's painter is handed this setting by name"; rule 1: base and evolved).
+ * Every other ground effect of this folder is handed `weapon_ground_alpha_max` (rule 3). What the scene shows
+ * of it, and how it holds the smoke down inside a mark, is the scene's (rules 2 and 5).
+ */
+export const CENSER_MOST_SETTING = 'censer_smoke_alpha_max_outside_mark';
 export function censerPainter(book: FrameBook): WorldPainter {
-  return censerSmoke(book, effects, settingNumber(CENSER_PART_SETTING), censerTurnTicks(), settingNumber('weapon_ground_alpha_max'));
+  return censerSmoke(book, effects, settingNumber(CENSER_PART_SETTING), censerTurnTicks(), settingNumber(CENSER_MOST_SETTING));
 }
 /**
  * The ticks one strike of the Blight Curse is shown, for the fit of weapons.ts. PICK (the rules give a
@@ -306,7 +313,7 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     horn: (s) => hornGust(book, s, hornAnglesOfTheData(), settingNumber(HORN_PART_SETTING)),
     bulwark: (s) => bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING)),
     bell: (s) => bellBolt(book, s, settingNumber(BELL_PART_SETTING)),
-    censer: (s) => censerSmoke(book, s, settingNumber(CENSER_PART_SETTING), censerTurnTicks(), settingNumber('weapon_ground_alpha_max')),
+    censer: (s) => censerSmoke(book, s, settingNumber(CENSER_PART_SETTING), censerTurnTicks(), settingNumber(CENSER_MOST_SETTING)),
     curse: (s) => curseVine(book, s, settingNumber(CURSE_PART_SETTING)),
     unbrokenWave: (s) => unbrokenWave(book, s, settingNumber(BULWARK_PART_SETTING), proseNumber('w_bulwark_wave_from_L')),
     pyre: (s) => pyreRing(book, s, trailBandL(), settingNumber(FIREBALL_PART_SETTING)),

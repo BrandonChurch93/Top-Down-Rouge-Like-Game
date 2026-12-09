@@ -245,8 +245,15 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     const at = { ...item, since: undefined };
     if (at.deadAt === undefined) return living(at, now);
     const t = Math.max(now - at.deadAt, 0);
-    // the hitstop: the picture of the tick he died (./big.ts, bigPoseAt)
-    if (t < times.deathHitstop) return { ...living({ ...at, deadAt: undefined }, at.deadAt), clip: 'hitstop', t };
+    // the hitstop: the picture of the tick he died (./big.ts, bigPoseAt). KILLED IN HIS OPENING the dead item keeps
+    // the scene's bit `open` and says no state (src/scenes/level/model.ts, layDead): `living` reads the opening by
+    // its word, so the word is said for it here; without it a body that stands and was hit showed the flinch's
+    // first key, the boar thrown up, for the freeze (the lead's ruling of Dec 8, 2026, 3:41 AM MT: "The Fox
+    // Plunder-Rider, whose own code in fox.ts keeps flinch-1: mended in the same sha, YES").
+    if (t < times.deathHitstop) {
+      const died = { ...at, deadAt: undefined, state: at.state ?? (at.open ? OPENING : undefined) };
+      return { ...living(died, at.deadAt), clip: 'hitstop', t };
+    }
     return bigPoseAt(clips, at, now);
   };
   return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt };

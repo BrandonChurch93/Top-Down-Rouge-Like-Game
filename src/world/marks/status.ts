@@ -1,7 +1,8 @@
 // THE FIVE STATUS MARKS OVER A FOE, BY CODE (Q6; row O1755 of work/OWED.md, the lead's ruling of Dec 6, 2026,
-// 4:37 AM MT: "the 5 status marks through him to the marks' painter"). NOT WIRED: no row of the scene lists
-// a mark of these five yet, and nothing here is registered (index.ts). A dev page hands the word by hand
-// (dev/status-hand.ts) until the lead has looked at the sheet.
+// 4:37 AM MT: "the 5 status marks through him to the marks' painter"). WIRED since MARKS 165 (the lead's order
+// of Dec 8, 2026, 8:57 AM MT): the scene's item of a body's row is answered by status-item.ts, which lays
+// layStatusRow of this file; its rows of the register are index.ts, STATUS_ROWS. The dev pages hand the
+// words by hand (dev/status-hand.ts).
 //
 // What the plan and the kit ask (STATED):
 //   references/kit/KIT-PARTS.md l.282: "Bleed (a falling drop), Burn (a flame), Chill (a snowflake), Shock
@@ -33,10 +34,10 @@
 import type { WorldShape, WorldSink } from '../../contracts/world';
 import { proseNumber, settingNumber } from '../../data/index';
 import { frameInfo } from '../index';
+import { STATUS_MARK_LOOKS, type StatusMarkLook } from './status-words';
 
-/** The five, in the order the rules show them (src/sim/contract/types.ts, SHOWN_STATUSES), which is the row's. */
-export const STATUS_MARK_LOOKS = ['bleed', 'burn', 'chill', 'rot', 'shock'] as const;
-export type StatusMarkLook = (typeof STATUS_MARK_LOOKS)[number];
+// The five and their order: status-words.ts (a file with no import), said outward here as before.
+export { STATUS_MARK_LOOKS, type StatusMarkLook };
 
 /** The half breadth of the scene's unit lozenge (src/scenes/level/shapes.ts, `diamond`: 0.36 of its length each way). */
 const LOZENGE = 0.36;
@@ -463,20 +464,91 @@ export function statusRowOf(shown: readonly string[]): StatusMarkLook[] {
 }
 
 /**
- * Lays the short row of a body's marks: the five of `shown` in the row's order, side by side with `gap`
- * between them, the row's middle over x and its foot at `foot`, each `size` long and high. Gives the
- * marks laid. `pictured` (dev alone until the lead's look): each mark from its picture where the register
- * holds it and the sink lays pictures (layStatusPicture); absent or false, by code, as before the word.
+ * THE WAYS OF A ROW ACROSS, by name (MARKS 160; the lead's ruling of Dec 8, 2026, 5:48 AM MT on the sheet of
+ * MARKS 159: "EVEN IS THE WAY of the row over a foe").
+ * `even`: ONE LENGTH (statusRowGap) between the ROOMS (statusRowRoom) of two neighbours, and the rooms of the
+ * row, from the first's left edge to the last's right, with their middle over x. The marks are not as broad
+ * as each other: a step from middle to middle left about twice the bare room beside the narrow drop, and a
+ * row that began with the drop stood to the right of its foe.
+ * `step`: the row before that ruling, kept by name: a step of one size and the gap (STATUS_MARK.gap) from
+ * middle to middle, the middles' middle over x. The dev page's rows under a boss's bar are built on it.
+ * `way` the way laid where none is asked.
  */
-export function layStatusRow(sink: Pick<WorldSink, 'add'> & Partial<Pick<WorldSink, 'picture'>>, shown: readonly string[], x: number, foot: number, size: number, alpha = 1, pictured = false, stacks: StatusStacks = {}, way: StatusPipWay = STATUS_PIP.way, pip: StatusPipLook = STATUS_PIP.look): number {
+export const STATUS_ROW_WAYS = ['even', 'step'] as const;
+export type StatusRowWay = (typeof STATUS_ROW_WAYS)[number];
+export const STATUS_ROW = { way: 'even' } as const satisfies { way: StatusRowWay };
+
+/**
+ * The box a mark is drawn in, in shares of its size about its middle: its picture's fitted box where
+ * pictures are asked and the register holds its frame (as layStatusPicture lays it), else the box of the
+ * mark by code; with `count` pips of a mark that carries them (Chill), the box about that and its pips in
+ * the look `pip`, laid the working way (STATUS_PIP.way): a round each, its radius each way, in the corners
+ * of the mark's box by code, so beside a picture narrower than that box.
+ */
+export function statusRowBox(look: StatusMarkLook, pictured = false, count = 0, pip: StatusPipLook = STATUS_PIP.look): StatusBox {
+  const f = pictured ? frameInfo(statusFrame(look)) : undefined;
+  const mark = f && f.w > 0 && f.h > 0 ? statusPictureBox(look, f.w, f.h) : statusMarkBox(look);
+  let { x0, y0, x1, y1 } = mark;
+  for (const p of statusPipParts(look, count, STATUS_PIP.way, pip)) {
+    const r = Math.max(Math.abs(p.sx), Math.abs(p.sy));
+    x0 = Math.min(x0, p.x - r); x1 = Math.max(x1, p.x + r); y0 = Math.min(y0, p.y - r); y1 = Math.max(y1, p.y + r);
+  }
+  return x0 === mark.x0 && x1 === mark.x1 && y0 === mark.y0 && y1 === mark.y1 ? mark : { x0, y0, x1, y1 };
+}
+/**
+ * THE ROOM OF A MARK IN A ROW OF EVEN GAPS: the box about what is drawn of it and the most pips it may carry,
+ * in the look `pip`: one breadth for a mark whatever stacks it bears, so that no mark of a row moves as
+ * Chill's stacks grow.
+ */
+export function statusRowRoom(look: StatusMarkLook, pictured = false, pip: StatusPipLook = STATUS_PIP.look): StatusBox {
+  return statusRowBox(look, pictured, statusPipMost(look), pip);
+}
+/**
+ * THE ONE LENGTH BETWEEN THE ROOMS OF TWO NEIGHBOURS IN A ROW OF EVEN GAPS, in shares of a mark's size: the
+ * least room the row of `step` leaves between two different marks of the five. PICK: no two marks stand
+ * nearer than the nearest two did before, so no row is broader than it was.
+ */
+export function statusRowGap(pictured = false): number {
+  let least = Infinity;
+  for (const a of STATUS_MARK_LOOKS) for (const b of STATUS_MARK_LOOKS) if (a !== b) least = Math.min(least, 1 + STATUS_MARK.gap - statusRowRoom(a, pictured).x1 + statusRowRoom(b, pictured).x0);
+  return least;
+}
+/**
+ * The middle across of each mark of `shown` in a row about x, in the row's order, each `size` long, in a way
+ * (STATUS_ROW_WAYS; none, or a word that is none: the working way). `pictured`: the rooms from the pictures.
+ */
+export function statusRowPlaces(shown: readonly string[], x: number, size: number, pictured = false, pip: StatusPipLook = STATUS_PIP.look, way: StatusRowWay = STATUS_ROW.way): { look: StatusMarkLook; x: number }[] {
   const row = statusRowOf(shown);
-  if (row.length === 0 || !(size > 0)) return 0;
-  const pitch = size * (1 + STATUS_MARK.gap);
-  const first = x - (pitch * (row.length - 1)) / 2;
+  if (way === 'step') {
+    const pitch = size * (1 + STATUS_MARK.gap);
+    const first = x - (pitch * (row.length - 1)) / 2;
+    return row.map((look, i) => ({ look, x: first + pitch * i }));
+  }
+  const gap = statusRowGap(pictured);
+  const rooms = row.map((look) => statusRowRoom(look, pictured, pip));
+  // The rooms and the one length between two of them, in shares of the size: half of it to each side of x.
+  const broad = rooms.reduce((sum, room) => sum + room.x1 - room.x0, 0) + gap * Math.max(0, row.length - 1);
+  let from = x - (broad * size) / 2;
+  return row.map((look, i) => {
+    const at = from - rooms[i]!.x0 * size;
+    from = at + (rooms[i]!.x1 + gap) * size;
+    return { look, x: at };
+  });
+}
+
+/**
+ * Lays the short row of a body's marks: the five of `shown` in the row's order, side by side, the row's
+ * middle over x and its foot at `foot`, each `size` long and high. Gives the marks laid. `pictured`: each
+ * mark from its picture where the register holds it and the sink lays pictures (layStatusPicture); absent or
+ * false, by code. `row`: the way of the row across (STATUS_ROW_WAYS); none, the working way. The rooms of a
+ * row are those of the pips' working way whatever way of the pips is asked.
+ */
+export function layStatusRow(sink: Pick<WorldSink, 'add'> & Partial<Pick<WorldSink, 'picture'>>, shown: readonly string[], x: number, foot: number, size: number, alpha = 1, pictured = false, stacks: StatusStacks = {}, way: StatusPipWay = STATUS_PIP.way, pip: StatusPipLook = STATUS_PIP.look, row: StatusRowWay = STATUS_ROW.way): number {
+  if (!(size > 0)) return 0;
   const picture = pictured ? sink.picture : undefined;
+  const places = statusRowPlaces(shown, x, size, picture !== undefined, pip, row);
   const handed = stacks ?? {};
-  row.forEach((look, i) => {
-    const cx = first + pitch * i;
+  places.forEach(({ look, x: cx }) => {
     const cy = foot - size / 2;
     // A mark that carries pips (Chill's stacks): the mark as its way lays it, then its pips over it.
     const count = statusPipCount(look, handed[look]);
@@ -485,7 +557,7 @@ export function layStatusRow(sink: Pick<WorldSink, 'add'> & Partial<Pick<WorldSi
     else layStatusMark(sink, look, cx, cy + fit.dy * size, size * fit.k, alpha);
     if (count > 0) layStatusPips(sink, look, cx, cy, size, count, alpha, way, pip);
   });
-  return row.length;
+  return places.length;
 }
 
 /**

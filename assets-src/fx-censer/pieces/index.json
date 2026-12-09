@@ -70,7 +70,27 @@
       316,
       360
     ],
-    "mostOfARoundPainted": 0.811
+    "mostOfARoundPainted": 0.811,
+    "line": {
+      "line": 0.33,
+      "inkLight": 10.3,
+      "bodyLight": 236.5,
+      "inkPx": 68174,
+      "darkestLightLeft": 151.6,
+      "featherPx": 10.72,
+      "paintedPx": 171035,
+      "pxPaintedIn": 0,
+      "pxWhoseAlphaRose": 0,
+      "alphaSumOfTodays": 0.8645,
+      "pxAtOneStepOfAlpha": 5972,
+      "picks": {
+        "LINE_BUILT": 0.33,
+        "BODY_BLUR": 14,
+        "FEATHER": 16,
+        "INK_AT": 2,
+        "BODY_AT": 60
+      }
+    }
   },
   "pieces": {
     "smoke": {
@@ -89,12 +109,20 @@
         881
       ]
     },
-    "curls": {
+    "curls-inked": {
       "paintBox": [
         116,
         116,
         909,
         908
+      ]
+    },
+    "curls": {
+      "paintBox": [
+        116,
+        118,
+        907,
+        906
       ]
     }
   }

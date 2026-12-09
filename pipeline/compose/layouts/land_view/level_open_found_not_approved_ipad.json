@@ -1,0 +1,1766 @@
+{
+ "screen": "Land view and Level Panel, level_open_found_not_approved",
+ "screen_id": "land_view",
+ "shape": "ipad",
+ "proposals": [
+  "The route is shown whole on every shape and does not pan; on the upright phone its lane is as high as its two tiers ask with their rise and fall, and no higher. Why: a player who sees all ten levels at once knows how far the lord is, and the Level Panel keeps the most room.",
+  "The route is laid in tiers, two of five seals (three of four, three and three on the iPad), and the knight stands behind and above the open level's seal, drawn under every seal. Why: ruled by the lead (P2C-169, Dec 1, 2026, 2:55 PM MT, PROPOSAL of Project Planner): one place that reads at once at every level; the painted winding route and the painted place at seal 4's right are given up.",
+  "A seal stands up to 0.08 of a seal over or under its tier's line, by a fixed pattern; less where the lane is short. Why: the way then reads as laid by hand (P2C-169 (f)).",
+  "What the lane has more than its tiers ask is shared evenly over the tiers, between them and under them. Why: the route then fills its lane.",
+  "Where his own seal bears a badge the knight stands left only as far as he keeps 1 pt off the next seal's ring. Why: a knight on a neighbour's ring is a MISS (T2); a badge that laps him is not.",
+  "The selected seal carries a thin gold ring; the knight marks the level that is open. Why: agreed with the World Map: the marker says where you are, gold says what is selected.",
+  "Longest survived and Best lord fight stand under LENGTH in `body` Bold with a hairline between. Why: the rows of the panel are one size (P2C-72 (b)), and the hairline is painted on the lord's level.",
+  "Where one word of any boss name is wider than the room beside the clock at a larger Text size, the clock stands under the name at the right, on every level of that shape and Text size. Why: the name keeps its role and the clock stays whole.",
+  "Where the rows ask for more than the panel's room they scroll and START stays fixed (M42); no rail where nothing scrolls. Why: `land_view 5`; the painted rail on a panel with every row in view says something scrolls when nothing does.",
+  "On the sideways phone and the computer the panel's top edge stands under the page's top by the lap of its head seal. Why: the seal then stays inside the design box.",
+  "Extra moments beyond the list: one panel per featured-event word, and the focus ring on START. Why: every event word is seen once, and one focus ring stands in one picture.",
+  "The fog is a band over the tiers that lie wholly locked and a soft patch at each locked seal, drawn by code. Why: no fog layer is painted yet; the patches follow the levels, so the fog draws back as levels open.",
+  "Where the lane under the header does not hold the tiers at S.node_seal, the seals fall to S.seal (52 pt, the floor). Why: each tier keeps the knight's height free over its seals.",
+  "Where the rows ask half a point more than their window, the gap over START gives it. Why: a rail for a scroll of half a point says something scrolls when nothing does.",
+  "The rule between two blocks of the panel is a row of S.pip + S.gap at its least; where P2C-87 (c) shares spare height, each rule row takes an equal share. Why: the painted rules stand close to their rows, and equal gaps read as one rhythm.",
+  "The badge of a seal with a wide number (10) stands further out along its line, clear of the digits. Why: on the rim it lay over the `0`."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "backdrop (painted art)",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "picture": "art/cache/LA1_2560.webp",
+   "bleed": true
+  },
+  {
+   "name": "fog layer (white on black)",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "bleed": true,
+   "clip": true,
+   "note": "STAND-IN (K): fog (art owed, not kit): painters, one fog layer per land, a white on black mask; dense cool grey-blue as UI12-1 (LR126). Drawn by code here. Ground of the lane, marked `bleed` (P2C-161 (b), P2C-169 (c) and (i), P2C-170 (e)): drawn under every seal, takes no tap. The Land view is a page of one block: in a window this piece goes with its block (P2C-170 (b) (2))",
+   "children": [
+    {
+     "name": "fog band",
+     "box": [
+      0.0,
+      0.0,
+      1024.0,
+      545.0
+     ],
+     "fill": "linear-gradient(180deg, rgba(126,134,146,0.86) 0%, rgba(126,134,146,0.86) 80%, rgba(126,134,146,0) 100%)"
+    },
+    {
+     "name": "fog patch (seal 5)",
+     "box": [
+      376.5,
+      371.5,
+      337.5,
+      227.5
+     ],
+     "shape": "ellipse",
+     "fill": "radial-gradient(closest-side, rgba(126,134,146,0.86) 0%, rgba(126,134,146,0.82) 52%, rgba(126,134,146,0) 100%)"
+    },
+    {
+     "name": "fog patch (seal 6)",
+     "box": [
+      147.5,
+      371.5,
+      337.5,
+      227.5
+     ],
+     "shape": "ellipse",
+     "fill": "radial-gradient(closest-side, rgba(126,134,146,0.86) 0%, rgba(126,134,146,0.82) 52%, rgba(126,134,146,0) 100%)"
+    },
+    {
+     "name": "fog patch (seal 7)",
+     "box": [
+      -81.5,
+      371.5,
+      337.5,
+      227.5
+     ],
+     "shape": "ellipse",
+     "fill": "radial-gradient(closest-side, rgba(126,134,146,0.86) 0%, rgba(126,134,146,0.82) 52%, rgba(126,134,146,0) 100%)"
+    },
+    {
+     "name": "fog patch (seal 8)",
+     "box": [
+      -81.5,
+      174.5,
+      337.5,
+      227.5
+     ],
+     "shape": "ellipse",
+     "fill": "radial-gradient(closest-side, rgba(126,134,146,0.86) 0%, rgba(126,134,146,0.82) 52%, rgba(126,134,146,0) 100%)"
+    },
+    {
+     "name": "fog patch (seal 9)",
+     "box": [
+      147.5,
+      174.5,
+      337.5,
+      227.5
+     ],
+     "shape": "ellipse",
+     "fill": "radial-gradient(closest-side, rgba(126,134,146,0.86) 0%, rgba(126,134,146,0.82) 52%, rgba(126,134,146,0) 100%)"
+    },
+    {
+     "name": "fog patch (seal 10)",
+     "box": [
+      376.5,
+      174.5,
+      337.5,
+      227.5
+     ],
+     "shape": "ellipse",
+     "fill": "radial-gradient(closest-side, rgba(126,134,146,0.86) 0%, rgba(126,134,146,0.82) 52%, rgba(126,134,146,0) 100%)"
+    },
+    {
+     "name": "fog drift 1",
+     "box": [
+      315.0,
+      484.0,
+      276.0,
+      66.0
+     ],
+     "shape": "ellipse",
+     "fill": "radial-gradient(closest-side, rgba(172,180,192,.42) 0%, rgba(172,180,192,.16) 60%, rgba(172,180,192,0) 100%)"
+    },
+    {
+     "name": "fog drift 2",
+     "box": [
+      261.0,
+      401.5,
+      276.0,
+      66.0
+     ],
+     "shape": "ellipse",
+     "fill": "radial-gradient(closest-side, rgba(172,180,192,.42) 0%, rgba(172,180,192,.16) 60%, rgba(172,180,192,0) 100%)"
+    },
+    {
+     "name": "fog drift 3",
+     "box": [
+      -143.0,
+      401.5,
+      276.0,
+      66.0
+     ],
+     "shape": "ellipse",
+     "fill": "radial-gradient(closest-side, rgba(172,180,192,.42) 0%, rgba(172,180,192,.16) 60%, rgba(172,180,192,0) 100%)"
+    },
+    {
+     "name": "fog drift 4",
+     "box": [
+      32.0,
+      287.0,
+      276.0,
+      66.0
+     ],
+     "shape": "ellipse",
+     "fill": "radial-gradient(closest-side, rgba(172,180,192,.42) 0%, rgba(172,180,192,.16) 60%, rgba(172,180,192,0) 100%)"
+    },
+    {
+     "name": "fog drift 5",
+     "box": [
+      86.0,
+      204.5,
+      276.0,
+      66.0
+     ],
+     "shape": "ellipse",
+     "fill": "radial-gradient(closest-side, rgba(172,180,192,.42) 0%, rgba(172,180,192,.16) 60%, rgba(172,180,192,0) 100%)"
+    },
+    {
+     "name": "fog drift 6",
+     "box": [
+      490.0,
+      204.5,
+      276.0,
+      66.0
+     ],
+     "shape": "ellipse",
+     "fill": "radial-gradient(closest-side, rgba(172,180,192,.42) 0%, rgba(172,180,192,.16) 60%, rgba(172,180,192,0) 100%)"
+    }
+   ]
+  },
+  {
+   "name": "route dashes",
+   "box": [
+    24.0,
+    150.0,
+    602.0,
+    579.0
+   ],
+   "bleed": true,
+   "note": "Ground of the lane, marked `bleed` (P2C-161 (b), P2C-169 (c) and (i), P2C-170 (e)): drawn under every seal, takes no tap. The Land view is a page of one block: in a window this piece goes with its block (P2C-170 (b) (2))",
+   "children": [
+    {
+     "name": "way 1 to 2",
+     "box": [
+      120.0,
+      529.0,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "travelled",
+     "rotate": 0.0
+    },
+    {
+     "name": "way 1 to 2",
+     "box": [
+      143.0,
+      529.0,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "travelled",
+     "rotate": 0.0
+    },
+    {
+     "name": "way 2 to 3",
+     "box": [
+      273.0,
+      529.0,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "travelled",
+     "rotate": 0.0
+    },
+    {
+     "name": "way 2 to 3",
+     "box": [
+      295.5,
+      529.0,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "travelled",
+     "rotate": 0.0
+    },
+    {
+     "name": "way 3 to 4",
+     "box": [
+      426.0,
+      538.0,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "travelled",
+     "rotate": 10.2
+    },
+    {
+     "name": "way 3 to 4",
+     "box": [
+      450.5,
+      542.0,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "travelled",
+     "rotate": 7.3
+    },
+    {
+     "name": "way 4 to 5 (ahead)",
+     "box": [
+      534.0,
+      465.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": -81.5
+    },
+    {
+     "name": "way 4 to 5 (ahead)",
+     "box": [
+      536.5,
+      441.0,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": -85.9
+    },
+    {
+     "name": "way 4 to 5 (ahead)",
+     "box": [
+      537.5,
+      416.0,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": -90.5
+    },
+    {
+     "name": "way 4 to 5 (ahead)",
+     "box": [
+      536.0,
+      391.0,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": -96.1
+    },
+    {
+     "name": "way 5 to 6 (ahead)",
+     "box": [
+      449.0,
+      317.0,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 179.1
+    },
+    {
+     "name": "way 5 to 6 (ahead)",
+     "box": [
+      424.5,
+      318.0,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 175.5
+    },
+    {
+     "name": "way 5 to 6 (ahead)",
+     "box": [
+      399.5,
+      320.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 173.7
+    },
+    {
+     "name": "way 5 to 6 (ahead)",
+     "box": [
+      375.0,
+      323.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 173.0
+    },
+    {
+     "name": "way 5 to 6 (ahead)",
+     "box": [
+      350.5,
+      326.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 173.3
+    },
+    {
+     "name": "way 6 to 7 (ahead)",
+     "box": [
+      218.0,
+      336.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 173.3
+    },
+    {
+     "name": "way 6 to 7 (ahead)",
+     "box": [
+      193.5,
+      339.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 173.0
+    },
+    {
+     "name": "way 6 to 7 (ahead)",
+     "box": [
+      169.0,
+      342.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 173.7
+    },
+    {
+     "name": "way 6 to 7 (ahead)",
+     "box": [
+      144.0,
+      345.0,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 175.6
+    },
+    {
+     "name": "way 6 to 7 (ahead)",
+     "box": [
+      119.5,
+      346.0,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 179.1
+    },
+    {
+     "name": "way 7 to 8 (ahead)",
+     "box": [
+      29.5,
+      271.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": -99.1
+    },
+    {
+     "name": "way 7 to 8 (ahead)",
+     "box": [
+      27.0,
+      246.0,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": -92.8
+    },
+    {
+     "name": "way 7 to 8 (ahead)",
+     "box": [
+      27.0,
+      220.0,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": -87.2
+    },
+    {
+     "name": "way 7 to 8 (ahead)",
+     "box": [
+      29.5,
+      194.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": -80.9
+    },
+    {
+     "name": "way 8 to 9 (ahead)",
+     "box": [
+      144.0,
+      121.0,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 4.4
+    },
+    {
+     "name": "way 8 to 9 (ahead)",
+     "box": [
+      169.0,
+      123.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 6.3
+    },
+    {
+     "name": "way 8 to 9 (ahead)",
+     "box": [
+      193.5,
+      126.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 7.0
+    },
+    {
+     "name": "way 8 to 9 (ahead)",
+     "box": [
+      218.0,
+      129.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 6.7
+    },
+    {
+     "name": "way 9 to 10 (ahead)",
+     "box": [
+      350.5,
+      134.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 0.0
+    },
+    {
+     "name": "way 9 to 10 (ahead)",
+     "box": [
+      375.0,
+      134.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 0.0
+    },
+    {
+     "name": "way 9 to 10 (ahead)",
+     "box": [
+      399.5,
+      134.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 0.0
+    },
+    {
+     "name": "way 9 to 10 (ahead)",
+     "box": [
+      424.5,
+      134.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 0.0
+    },
+    {
+     "name": "way 9 to 10 (ahead)",
+     "box": [
+      449.0,
+      134.5,
+      15.5,
+      7.0
+     ],
+     "part": "path.dash",
+     "state": "ahead",
+     "rotate": 0.0
+    }
+   ]
+  },
+  {
+   "name": "knight base",
+   "box": [
+    501.0,
+    632.0,
+    87.5,
+    32.0
+   ],
+   "part": "base.knight",
+   "bleed": true,
+   "note": "Ground of the lane, marked `bleed` (P2C-161 (b), P2C-169 (c) and (i), P2C-170 (e)): drawn under every seal, takes no tap. The Land view is a page of one block: in a window this piece goes with its block (P2C-170 (b) (2))"
+  },
+  {
+   "name": "knight marker (crimson rider on bay horse, UI12-2)",
+   "box": [
+    480.5,
+    545.0,
+    146.0,
+    100.0
+   ],
+   "picture": "art/cache/knight.webp",
+   "fit": "contain",
+   "bleed": true,
+   "note": "Ground of the lane, marked `bleed` (P2C-161 (b), P2C-169 (c) and (i), P2C-170 (e)): drawn under every seal, takes no tap. The Land view is a page of one block: in a window this piece goes with its block (P2C-170 (b) (2))"
+  },
+  {
+   "name": "seal 1",
+   "box": [
+    41.0,
+    636.5,
+    92.0,
+    92.0
+   ],
+   "role": "seal",
+   "part": "node",
+   "state": "cleared",
+   "children": [
+    {
+     "name": "seal 1 number",
+     "box": [
+      0.0,
+      14.0,
+      92.0,
+      45.5
+     ],
+     "style": "number",
+     "size": 38,
+     "scales": false,
+     "text": "1",
+     "free": true
+    },
+    {
+     "name": "seal 1 tick",
+     "box": [
+      33.5,
+      57.5,
+      25.0,
+      25.0
+     ],
+     "icon": "icon.tick",
+     "icon_h": 25.0,
+     "icon_color": "#f6c95a"
+    }
+   ]
+  },
+  {
+   "name": "seal 2",
+   "box": [
+    194.0,
+    636.5,
+    92.0,
+    92.0
+   ],
+   "role": "seal",
+   "part": "node",
+   "state": "cleared",
+   "children": [
+    {
+     "name": "seal 2 number",
+     "box": [
+      0.0,
+      14.0,
+      92.0,
+      45.5
+     ],
+     "style": "number",
+     "size": 38,
+     "scales": false,
+     "text": "2",
+     "free": true
+    },
+    {
+     "name": "seal 2 tick",
+     "box": [
+      33.5,
+      57.5,
+      25.0,
+      25.0
+     ],
+     "icon": "icon.tick",
+     "icon_h": 25.0,
+     "icon_color": "#f6c95a"
+    }
+   ]
+  },
+  {
+   "name": "seal 3",
+   "box": [
+    346.0,
+    636.5,
+    92.0,
+    92.0
+   ],
+   "role": "seal",
+   "part": "node",
+   "state": "cleared",
+   "children": [
+    {
+     "name": "seal 3 number",
+     "box": [
+      0.0,
+      14.0,
+      92.0,
+      45.5
+     ],
+     "style": "number",
+     "size": 38,
+     "scales": false,
+     "text": "3",
+     "free": true
+    },
+    {
+     "name": "seal 3 tick",
+     "box": [
+      33.5,
+      57.5,
+      25.0,
+      25.0
+     ],
+     "icon": "icon.tick",
+     "icon_h": 25.0,
+     "icon_color": "#f6c95a"
+    }
+   ]
+  },
+  {
+   "name": "seal 4",
+   "box": [
+    499.0,
+    636.5,
+    92.0,
+    92.0
+   ],
+   "role": "seal",
+   "part": "node",
+   "state": "current",
+   "text": "4",
+   "free": true,
+   "style": "number",
+   "size": 38,
+   "scales": false
+  },
+  {
+   "name": "selected ring (seal 5)",
+   "box": [
+    492.0,
+    432.0,
+    106.0,
+    106.0
+   ],
+   "shape": "ring",
+   "stroke": "#f6c95a",
+   "stroke_w": 5.0,
+   "effect": "glow_gold_soft"
+  },
+  {
+   "name": "seal 5",
+   "box": [
+    499.0,
+    439.0,
+    92.0,
+    92.0
+   ],
+   "role": "seal",
+   "part": "node",
+   "state": "locked",
+   "children": [
+    {
+     "name": "seal 5 number",
+     "box": [
+      0.0,
+      14.0,
+      92.0,
+      45.5
+     ],
+     "style": "number",
+     "size": 38,
+     "scales": false,
+     "text": "5",
+     "free": true
+    },
+    {
+     "name": "seal 5 padlock",
+     "box": [
+      33.5,
+      57.5,
+      25.0,
+      25.0
+     ],
+     "icon": "icon.padlock",
+     "icon_h": 25.0,
+     "icon_color": "#f6c95a"
+    },
+    {
+     "name": "seal 5 badge",
+     "box": [
+      59.0,
+      -5.5,
+      44.0,
+      44.0
+     ],
+     "icon": "icon.land_badge.flame",
+     "icon_h": 44.0
+    }
+   ]
+  },
+  {
+   "name": "seal 6",
+   "box": [
+    270.0,
+    439.0,
+    92.0,
+    92.0
+   ],
+   "role": "seal",
+   "part": "node",
+   "state": "locked",
+   "children": [
+    {
+     "name": "seal 6 number",
+     "box": [
+      0.0,
+      14.0,
+      92.0,
+      45.5
+     ],
+     "style": "number",
+     "size": 38,
+     "scales": false,
+     "text": "6",
+     "free": true
+    },
+    {
+     "name": "seal 6 padlock",
+     "box": [
+      33.5,
+      57.5,
+      25.0,
+      25.0
+     ],
+     "icon": "icon.padlock",
+     "icon_h": 25.0,
+     "icon_color": "#f6c95a"
+    }
+   ]
+  },
+  {
+   "name": "seal 7",
+   "box": [
+    41.0,
+    439.0,
+    92.0,
+    92.0
+   ],
+   "role": "seal",
+   "part": "node",
+   "state": "locked",
+   "children": [
+    {
+     "name": "seal 7 number",
+     "box": [
+      0.0,
+      14.0,
+      92.0,
+      45.5
+     ],
+     "style": "number",
+     "size": 38,
+     "scales": false,
+     "text": "7",
+     "free": true
+    },
+    {
+     "name": "seal 7 padlock",
+     "box": [
+      33.5,
+      57.5,
+      25.0,
+      25.0
+     ],
+     "icon": "icon.padlock",
+     "icon_h": 25.0,
+     "icon_color": "#f6c95a"
+    }
+   ]
+  },
+  {
+   "name": "seal 8",
+   "box": [
+    41.0,
+    242.0,
+    92.0,
+    92.0
+   ],
+   "role": "seal",
+   "part": "node",
+   "state": "locked",
+   "children": [
+    {
+     "name": "seal 8 number",
+     "box": [
+      0.0,
+      14.0,
+      92.0,
+      45.5
+     ],
+     "style": "number",
+     "size": 38,
+     "scales": false,
+     "text": "8",
+     "free": true
+    },
+    {
+     "name": "seal 8 padlock",
+     "box": [
+      33.5,
+      57.5,
+      25.0,
+      25.0
+     ],
+     "icon": "icon.padlock",
+     "icon_h": 25.0,
+     "icon_color": "#f6c95a"
+    },
+    {
+     "name": "seal 8 badge",
+     "box": [
+      59.0,
+      -5.5,
+      44.0,
+      44.0
+     ],
+     "icon": "icon.land_badge.tower",
+     "icon_h": 44.0
+    }
+   ]
+  },
+  {
+   "name": "seal 9",
+   "box": [
+    270.0,
+    242.0,
+    92.0,
+    92.0
+   ],
+   "role": "seal",
+   "part": "node",
+   "state": "locked",
+   "children": [
+    {
+     "name": "seal 9 number",
+     "box": [
+      0.0,
+      14.0,
+      92.0,
+      45.5
+     ],
+     "style": "number",
+     "size": 38,
+     "scales": false,
+     "text": "9",
+     "free": true
+    },
+    {
+     "name": "seal 9 padlock",
+     "box": [
+      33.5,
+      57.5,
+      25.0,
+      25.0
+     ],
+     "icon": "icon.padlock",
+     "icon_h": 25.0,
+     "icon_color": "#f6c95a"
+    }
+   ]
+  },
+  {
+   "name": "seal 10",
+   "box": [
+    499.0,
+    242.0,
+    92.0,
+    92.0
+   ],
+   "role": "seal",
+   "part": "node",
+   "state": "locked",
+   "children": [
+    {
+     "name": "seal 10 number",
+     "box": [
+      0.0,
+      14.0,
+      92.0,
+      45.5
+     ],
+     "style": "number",
+     "size": 38,
+     "scales": false,
+     "text": "10",
+     "free": true
+    },
+    {
+     "name": "seal 10 padlock",
+     "box": [
+      33.5,
+      57.5,
+      25.0,
+      25.0
+     ],
+     "icon": "icon.padlock",
+     "icon_h": 25.0,
+     "icon_color": "#f6c95a"
+    },
+    {
+     "name": "seal 10 badge",
+     "box": [
+      64.0,
+      -9.5,
+      44.0,
+      44.0
+     ],
+     "part": "seal",
+     "icon": "icon.crown",
+     "icon_h": 22.0,
+     "note": "STAND-IN (K): icon.crown, its ground: painted on a dark red disc with a gold rim, not in the kit; the wax `seal` stands in (P2C-147 (i))"
+    }
+   ]
+  },
+  {
+   "name": "header plate",
+   "box": [
+    24.0,
+    46.0,
+    976.0,
+    96.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "Back",
+   "box": [
+    38.0,
+    66.0,
+    56.0,
+    56.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 28.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    825.5,
+    68.0,
+    160.5,
+    52.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 30.0,
+   "gap": 4.0,
+   "pad": [
+    20.0,
+    20.0
+   ],
+   "style": "number_gold",
+   "size": 30,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "header seal",
+   "box": [
+    130.0,
+    63.0,
+    62.0,
+    62.0
+   ],
+   "part": "seal",
+   "children": [
+    {
+     "name": "header seal star",
+     "box": [
+      16.0,
+      15.5,
+      29.5,
+      31.0
+     ],
+     "part": "seal.star.wax"
+    }
+   ]
+  },
+  {
+   "name": "screen title",
+   "box": [
+    200.0,
+    63.0,
+    556.0,
+    62.5
+   ],
+   "style": "title",
+   "size": 52.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.map.land_name",
+   "vars": {
+    "land_caps": "BORDERLAND KEEP"
+   }
+  },
+  {
+   "name": "level panel",
+   "box": [
+    640.0,
+    172.5,
+    360.0,
+    556.5
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "level panel head crest",
+     "box": [
+      74.0,
+      -22.5,
+      212.5,
+      56.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "level panel head crest sprig left",
+       "box": [
+        0.0,
+        31.5,
+        88.0,
+        24.5
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "level panel head crest sprig right",
+       "box": [
+        124.5,
+        31.5,
+        88.0,
+        24.5
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "level panel head crest seal",
+       "box": [
+        78.0,
+        0.0,
+        56.0,
+        56.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "level panel head crest seal star",
+         "box": [
+          14.5,
+          14.0,
+          27.0,
+          28.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "level panel head word",
+     "box": [
+      79.5,
+      36.0,
+      201.0,
+      44.0
+     ],
+     "style": "title",
+     "size": 44.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.land.level",
+     "vars": {
+      "level": 5
+     }
+    },
+    {
+     "name": "level panel head rule",
+     "box": [
+      40.0,
+      73.0,
+      280.0,
+      10.0
+     ],
+     "children": [
+      {
+       "name": "level panel head rule left",
+       "box": [
+        0.0,
+        4.5,
+        131.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "level panel head rule right",
+       "box": [
+        149.0,
+        4.5,
+        131.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "level panel head rule diamond",
+       "box": [
+        135.0,
+        0.0,
+        10.0,
+        10.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "START",
+   "box": [
+    664.5,
+    621.0,
+    311.0,
+    88.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 50.0,
+   "scales": false,
+   "kind": "hero",
+   "text_key": "menu.land.start"
+  },
+  {
+   "name": "level panel rows",
+   "clip": "y",
+   "box": [
+    660.0,
+    264.0,
+    320.0,
+    349.0
+   ],
+   "content_h": 449.5,
+   "children": [
+    {
+     "name": "found weapon badge",
+     "box": [
+      17.0,
+      2.0,
+      44.0,
+      44.0
+     ],
+     "icon": "icon.land_badge.flame",
+     "icon_h": 44.0
+    },
+    {
+     "name": "found weapon line",
+     "box": [
+      52.0,
+      0.0,
+      252.0,
+      48.0
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": true,
+     "lines": 2,
+     "own_words": true,
+     "note": "The lead's ruling of 2:57 AM MT, Dec 2 (for P2C-194): a text that shows one entry's own value, in a pane filled anew when the entry changes, takes the lines of its own words; P2C-71: marked as sized to its own words",
+     "text_key": "menu.land.found_hint"
+    },
+    {
+     "name": "block rule",
+     "box": [
+      0.0,
+      57.0,
+      304.0,
+      10.0
+     ],
+     "children": [
+      {
+       "name": "block rule left",
+       "box": [
+        0.0,
+        4.0,
+        143.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "block rule right",
+       "box": [
+        161.0,
+        4.0,
+        143.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "block rule diamond",
+       "box": [
+        147.0,
+        0.0,
+        10.0,
+        10.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    },
+    {
+     "name": "featured head rule 1",
+     "box": [
+      0.0,
+      91.0,
+      28.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "featured head",
+     "box": [
+      36.5,
+      75.5,
+      231.0,
+      31.5
+     ],
+     "style": "item_name",
+     "size": 26,
+     "scales": true,
+     "text_key": "menu.land.featured",
+     "at_edge": "whole"
+    },
+    {
+     "name": "featured head rule 2",
+     "box": [
+      275.5,
+      91.0,
+      28.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "featured event",
+     "box": [
+      0.0,
+      107.0,
+      304.0,
+      24.0
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": true,
+     "own_words": true,
+     "note": "The lead's ruling of 2:57 AM MT, Dec 2 (for P2C-194): a text that shows one entry's own value, in a pane filled anew when the entry changes, takes the lines of its own words; P2C-71: marked as sized to its own words",
+     "text_key": "menu.land.event_crow_sweep"
+    },
+    {
+     "name": "block rule",
+     "box": [
+      0.0,
+      140.0,
+      304.0,
+      10.0
+     ],
+     "children": [
+      {
+       "name": "block rule left",
+       "box": [
+        0.0,
+        4.0,
+        143.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "block rule right",
+       "box": [
+        161.0,
+        4.0,
+        143.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "block rule diamond",
+       "box": [
+        147.0,
+        0.0,
+        10.0,
+        10.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    },
+    {
+     "name": "bosses head rule 1",
+     "box": [
+      21.0,
+      174.0,
+      73.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "bosses head",
+     "box": [
+      102.5,
+      158.5,
+      99.0,
+      31.5
+     ],
+     "style": "item_name",
+     "size": 26,
+     "scales": true,
+     "text_key": "menu.land.bosses",
+     "at_edge": "whole"
+    },
+    {
+     "name": "bosses head rule 2",
+     "box": [
+      209.5,
+      174.0,
+      73.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "boss 1",
+     "box": [
+      0.0,
+      190.0,
+      234.0,
+      26.5
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "line_height": 1.1,
+     "own_words": true,
+     "note": "P2C-72 (a): a boss row is as high as its own name; P2C-71: marked as sized to its own words",
+     "text_key": "menu.land.boss_row",
+     "vars": {
+      "boss": "Powder-Badger"
+     }
+    },
+    {
+     "name": "boss 1 clock",
+     "box": [
+      242.0,
+      186.5,
+      62.0,
+      26.5
+     ],
+     "style": "number",
+     "size": 24,
+     "scales": true,
+     "role": "read",
+     "align": "right",
+     "line_height": 1.1,
+     "text_key": "menu.land.boss_time",
+     "vars": {
+      "clock": "03:30"
+     }
+    },
+    {
+     "name": "boss 2",
+     "box": [
+      0.0,
+      216.5,
+      234.0,
+      26.5
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "line_height": 1.1,
+     "own_words": true,
+     "note": "P2C-72 (a): a boss row is as high as its own name; P2C-71: marked as sized to its own words",
+     "text_key": "menu.land.boss_row",
+     "vars": {
+      "boss": "Battlement Gargoyle"
+     }
+    },
+    {
+     "name": "boss 2 clock",
+     "box": [
+      242.0,
+      213.0,
+      62.0,
+      26.5
+     ],
+     "style": "number",
+     "size": 24,
+     "scales": true,
+     "role": "read",
+     "align": "right",
+     "line_height": 1.1,
+     "text_key": "menu.land.boss_time",
+     "vars": {
+      "clock": "07:00"
+     }
+    },
+    {
+     "name": "boss 3",
+     "box": [
+      0.0,
+      243.0,
+      234.0,
+      48.5
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "lines": 2,
+     "line_height": 1.1,
+     "own_words": true,
+     "note": "P2C-72 (a): a boss row is as high as its own name; P2C-71: marked as sized to its own words",
+     "text_key": "menu.land.boss_row",
+     "vars": {
+      "boss": "Dread Siege-Breaker Ogre"
+     }
+    },
+    {
+     "name": "boss 3 clock",
+     "box": [
+      242.0,
+      239.5,
+      62.0,
+      26.5
+     ],
+     "style": "number",
+     "size": 24,
+     "scales": true,
+     "role": "read",
+     "align": "right",
+     "line_height": 1.1,
+     "text_key": "menu.land.boss_time",
+     "vars": {
+      "clock": "10:00"
+     }
+    },
+    {
+     "name": "block rule",
+     "box": [
+      0.0,
+      300.0,
+      304.0,
+      10.0
+     ],
+     "children": [
+      {
+       "name": "block rule left",
+       "box": [
+        0.0,
+        5.0,
+        143.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "block rule right",
+       "box": [
+        161.0,
+        5.0,
+        143.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "block rule diamond",
+       "box": [
+        147.0,
+        0.0,
+        10.0,
+        10.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    },
+    {
+     "name": "length",
+     "box": [
+      0.0,
+      319.0,
+      304.0,
+      24.0
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": true,
+     "text_key": "menu.land.length",
+     "vars": {
+      "clock": "10:00"
+     }
+    },
+    {
+     "name": "block rule",
+     "box": [
+      0.0,
+      352.0,
+      304.0,
+      10.0
+     ],
+     "children": [
+      {
+       "name": "block rule left",
+       "box": [
+        0.0,
+        4.0,
+        143.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "block rule right",
+       "box": [
+        161.0,
+        4.0,
+        143.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "block rule diamond",
+       "box": [
+        147.0,
+        0.0,
+        10.0,
+        10.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    },
+    {
+     "name": "first_clear head",
+     "box": [
+      0.0,
+      370.5,
+      304.0,
+      31.5
+     ],
+     "style": "item_name",
+     "size": 26,
+     "scales": true,
+     "text_key": "menu.land.first_clear",
+     "at_edge": "whole"
+    },
+    {
+     "name": "first clear coins",
+     "box": [
+      50.0,
+      402.0,
+      66.0,
+      47.5
+     ],
+     "icon": "icon.coin",
+     "icon_h": 47.5
+    },
+    {
+     "name": "first clear rule",
+     "box": [
+      129.5,
+      402.0,
+      1.0,
+      47.5
+     ],
+     "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+    },
+    {
+     "name": "first clear reward",
+     "box": [
+      144.0,
+      402.0,
+      160.0,
+      47.5
+     ],
+     "style": "number_gold",
+     "size": 38,
+     "scales": false,
+     "role": "read",
+     "align": "left",
+     "text_key": "menu.land.first_clear_value",
+     "vars": {
+      "amount": "200"
+     }
+    }
+   ]
+  }
+ ]
+}
