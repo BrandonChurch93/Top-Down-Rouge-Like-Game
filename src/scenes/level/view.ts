@@ -1050,10 +1050,17 @@ export class LevelView implements LevelScene {
       // The scene's one texture: sized to the layer's rectangle on the screen and aimed where a ground look
       // stands in this picture; destroyed where none does (ground-cap.ts). Laid plainly (a dev page's
       // control), the layer is drawn into the picture's own target and no texture stands.
+      // WHERE THE CAP FINDS NO RECTANGLE THE BOX IS NOT SHOWN (the keeper's row O2138; the lead's ruling of
+      // Dec 8, 2026, 4:11 PM MT): the layer lays no part on a pixel of the canvas (a kept look whose painter
+      // lays nothing past its end, a look off the view), so nothing of it could be seen; shown, it was drawn
+      // into the picture's OWN target under no cap, and its dim turns wrote and cleared the bit the picture
+      // had written for a listed look laid before it, so that every listed look after it stood whole inside
+      // a danger mark. To undo: show the box whatever the cap answers.
       const own = ground.own;
       if (own) {
-        if (ground.box.visible && groundCapped) own.aim(ground.box, layer.box, this.root, this.width, this.height, groundShownAt());
-        else own.drop();
+        if (ground.box.visible && groundCapped) {
+          if (!own.aim(ground.box, layer.box, this.root, this.width, this.height, groundShownAt())) ground.box.visible = false;
+        } else own.drop();
       }
     }
     // The smoke's own layer and the scene's second texture (SMOKE_LAYER): sized to the smoke's rectangle and
@@ -1069,7 +1076,12 @@ export class LevelView implements LevelScene {
       const under = ground!.own!;
       if (smoke.box.visible && groundCapped && own.aim(smoke.box, layer.box, this.root, this.width, this.height, smokeShownAt(), under.at)) {
         if (under.at) under.shown.alpha = groundUnderSmokeAt();
-      } else own.drop();
+      } else {
+        own.drop();
+        // The smoke's box the same (row O2138, named to the lead on Dec 8, 2026, 5:27 PM MT): where its cap
+        // is asked and finds no rectangle it is not shown. MY PICK, with the ground looks' line; to undo: this line.
+        if (groundCapped) smoke.box.visible = false;
+      }
     }
     return k;
   }
