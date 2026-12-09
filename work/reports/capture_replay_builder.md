@@ -7,6 +7,16 @@
 - For a stored ride: `npm run view -- --replay <file> --tick <n> --window <name>` (tools/view.mjs: loadReplay, toTick, gamePng). Its record out/work/view/view.json names the step, the world tick and the second.
 - My own stills: the play proof's are `gamePng` (alpha 1), with `renderGame` and the browser's screenshot as its fallback (tools/playproof.mjs, `still`); the frames leg's one still is the browser's screenshot of the live page between two of its own frames (whatever alpha the page's loop drew last); `npm run view` and the judged views are `gamePng`.
 
+## ROW O2120: THE WHOLE PAGE CHECK ON THE HEAD OF T61 IS GREEN; 22 PAGES LOADED A SECOND TIME STILL HALT THEMSELVES; written Dec 9, 2026, 12:01 AM MT (sandbox clock by `TZ=America/Boise date`)
+
+T61 landed at 11:37 PM Dec 8 (the lead's notice: main 988badfcc1f3260a6bc346f61221a67cef699955 = the tested head 8e7dcf70 and work/PICKS.md over it). Taken by the standing rule for a seat with nothing in hand (one line to the lead, 11:21 PM); the count mailed 12:01 AM Dec 9 with the log (out/work/t61/page-check-8e7dcf70.txt).
+
+- MEASURED, alone, on my own build (exit 0) of 8e7dcf707bf8b089d8b6e7ae214ddb16498b3913: `node tests/app/page-check.mjs` 812 PASS lines, 0 FAIL, "all passed", exit 0, 2,346 s (11:21:07 PM Dec 8 to 12:00:13 AM Dec 9). The block "wide: mouse" (red three times on 829d9dce and on main c367cc51 on Dec 8): 14 lines, all PASS.
+- MEASURED by the check's own watch in that run (tests/app/stall-watch.mjs, the app builder's; 43 STALLS lines): 21 of 43 pages that ride by the clock laid no Pause on themselves (all 15 pages of one document; 6 of the 28 pages loaded a second time). 22 of the 28 laid one Pause each: ticks 1 to 86 (10 at tick 13 or before, 5 at tick 1), the picture 517 to 817 ms, the page's own code in it 3 to 71 ms. The check rules each the machine's (own code under half the picture), takes the Pause off and rides on.
+- NOT MEASURED: whether the Pause of a page loaded a second time is the machine alone or a cost of the ride's start after a reload. UNKNOWN: a graphics card, a device.
+- NOT RUN on this head by me: tsc, the plain replay, judged --check, the rest of tests/capture, the whole npm test.
+- A CORRECTION of my block of T60: out/work/dist-review (about 150 MB) is no old proof of mine; the page check lays it anew at each run. Thrown away again after this run.
+
 ## ROUND T61: THE HEAD 8e7dcf70, TWO FILES RUN ON IT BY THE LEAD'S ORDER; written Dec 8, 2026, 11:03 PM MT (sandbox clock by `TZ=America/Boise date`)
 
 T60 landed at 7:01 PM (the lead's notice: main 8c47a60e7bf0c8662b0ecb8d8a61f4b473061a6d). The lead, 10:45 PM: on the head of T61, `8e7dcf707bf8b089d8b6e7ae214ddb16498b3913` (trial/t61, tree e57ab399…), alone, two files; record nothing anew. Mailed 11:02 PM.
