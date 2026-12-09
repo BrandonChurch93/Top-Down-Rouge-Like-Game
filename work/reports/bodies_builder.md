@@ -8,6 +8,177 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 9, 2026, 1:16 PM MT, THE LORD'S TOP (the mapper's row O1604, "the lord's `top`"; my pick of the next, mailed 12:51 PM MT; rule 24 of 1:08 PM MT: decided inside my piece)
+
+Code: a5437fe38a4c9b66e7bea3e76351657e2468d8e6 on agent/world-bodies-lord-pulse, two commits over 8ab446f2 (9f691c13, a5437fe3).
+
+WHAT WAS FOUND
+- src/world/bodies/top.ts: bodyTopL and bodyTopOf answered nothing for Castellan Vane. He is no line of PAINTED and none of the big bodies' TOPS.
+
+WHAT IT HOLDS
+- tests/world/bodies/lord-top.test.ts: 6 tests. It lays every pose of lordPainter in each phase, 4 moments a tick, both ways.
+- src/world/bodies/lord-tops.json: his number, written by BODIES_WRITE=1 of that test.
+- src/world/bodies/top.ts: lordTopL; bodyTopL and bodyTopOf ask it before the big bodies' lines.
+
+THE NUMBER (MEASURED by the test, held by it)
+- 3.5126 L, at edge-p2-v6-tell-4, phase 2, card V6, tell, tick 66.
+- Highest frame as packed: 3.4319 L. The breath of a held key adds the rest.
+- 186 frames laid of 186: the looking reaches every key of his part and its outline frame.
+
+PICKS
+- His number is kept in src/world/bodies/lord-tops.json, not in assets-src/body-la1-castellan-vane/top.json. Reason: that folder is the knight's painter's (rule 47). Marked in top.ts at lordTopL. To undo: his top.json there with its owner's yes.
+- No skip where the pack is not made: the test fails and says so. Reason: tools/skips.mjs keeps the tree's list of skips and is not mine.
+
+RED FIRST: on 8ab446f2 with the test alone: 5 failed, 1 passed of 6.
+A RED OF MY OWN, cured before the push: 9f691c13 held 5 skipIf; tests/tools/skips.test.ts 2 failed, 12 passed of 14. a5437fe3 rides the 5 always.
+
+MEASURED on a5437fe3 in /tmp/wt-x, alone, niced, 1:05:36 to 1:15:20 PM MT
+- tsc 0.
+- tests/world/bodies: 102 files, 1,803 passed, 0 failed, 53 skipped.
+- Six heavy files 104 passed. tests/tools/skips 14 passed.
+- Quick list: 24 files, 330 passed.
+- Four files that read a body's top outside my folder (seam-marks, status-row-rest, lord-mark-under-body, bar-over-body): 4 files, 17 passed.
+- Build 0.
+NOT RUN: the whole npm test. No stored ride read. MANIFEST not touched.
+
+WHAT A PLAYER SEES: nothing new. STATED by reading src/scenes/level/model.ts l.5879 to l.5882 and l.5966 to l.5969: the scene asks bodyTopL only where restTopOf is 0, and his painter lays his guard key there. No sheet made.
+
+Takes 0. Free disk 1,497 MB. Working minutes 8852.
+
+## Dec 9, 2026, 12:50 PM MT, CASTELLAN VANE'S KEYS IN HIS OWN LEVEL, HELD BY A TEST, FOUR WINDOWS (the mapper's row O1604; the lead's b4 of Dec 9, 12:24 PM MT, point 4)
+
+Code and record: 0d5ec5a69689e5ab2b82c909f62ae0b0134fa386 on agent/world-bodies-lord-pulse, over 5d9bb5fb, over main 988badfc.
+Two commits: 12710a9d (assets-src/body-common/lord-proof.py) and 0d5ec5a6 (record, test, four sheets).
+
+WHAT IT HOLDS
+- assets-src/body-common/lord-proof.py: writes assets-src/body-common/proof/lord-level.json, one window a run, merged; height and top read from the pack's frame; removes only this run's windows' old sheets.
+- assets-src/body-common/proof/lord-level.json: level LA1.10, seed 20261202, card Castellan Vane; 4 windows, 29 stills a window; each still: phase, step, tick, card, key, foot point, height, top, px a L, pulse on or off. Made on tree 12710a9d.
+- tests/world/bodies/lord-level.test.ts: 7 tests.
+- 4 sheets for main 988badfc in assets-src/body-common/proof/; the 2 sheets for main 5c604899 removed.
+
+MEASURED (in /tmp/wt-x, alone, niced)
+- Red first, record moved aside: lord-level.test.ts 7 failed of 7. With the record: 7 passed of 7.
+- 0d5ec5a6, 12:40:38 PM to 12:50:10 PM: tsc 0; tests/world/bodies 101 files, 1,797 passed, 0 failed, 53 skipped; quick list 24 files, 330 passed; six heavy files 104 passed; skips file 14 passed; build 0.
+- NOT RUN: the whole npm test.
+
+FIGURES OF THE RECORD (MEASURED by the browser; the test holds them to the pack and config/showcase.json)
+- Keys laid on every window: entry-1; tell, strike, recovery of V1 (phase 1), V3 (phase 2), V5 (phase 3); open recovery of V2, V2, V4; gate1-1 to 3; gate2-1 to 3; death-1 to 6 in order.
+- wide 1920x1080: ticks 63,842 to 78,549; 269 steps; 64 to 79.97 px a L; height 36 to 235 px; pulse on 3 stills; end's foot at y 606.
+- iPad 2048x1536: ticks 62,805 to 86,370; 446 steps; 88.07 to 98.52 px a L; height 49 to 289 px; pulse on 4; top in the fight as low as 14 px; end's foot at y 155.
+- sideways phone 2556x1179: ticks 63,014 to 86,757; 452 steps; 77.15 to 96.41 px a L; height 43 to 283 px; pulse on 4; end's foot at y 438.
+- upright phone 1179x2556: ticks 63,335 to 86,794; 444 steps; 96.44 px a L; height 54 to 283 px; pulse on 5; end's foot at y 1,229.
+- Outside the window: the entry still alone. wide top -242, foot -8; iPad top -188; sideways top -314, foot -31; upright none.
+- A rest or approach still in a flinch key: wide 3, iPad 2, sideways 2, upright 2. This is O1604's first thing; it waits on the scene's field (sc42). Nothing built on it.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md l.7)
+- empty or unfinished area: on 3 windows the entry still holds him cut by the window's top.
+- one thing reads as another: on iPad the fight stands 14 px under the top edge, under the game's top counter in 2 cuts of phase 3.
+- one thing reads as another: the page's rider and the scene's marks lie over him in many cuts.
+- does not match the approved picture: a rest still shows the flinch key (counts above).
+- Where he stands in the window is the scene's camera, not this folder.
+
+LOOKED AT: wide, sideways phone, upright phone sheets whole; iPad sheet whole and 2 tiles at true size.
+NOT LOOKED AT at true size: the other tiles of the 4 sheets.
+
+Takes this stretch: 0. Free disk 1,498 MB. Working minutes 8826; start Dec 3, 12:53 AM MT.
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+## Dec 9, 2026, 11:57 AM MT, THE LORD'S HIT IN THE PULSE'S COLOUR, TYPED NOWHERE (the mapper's row O1604; the lead's ruling of Dec 8, 5:22 PM MT and his b3 of Dec 9, 11:14 AM MT: go on with what needs neither O1808 nor O1815). Branch agent/world-bodies-lord-pulse, over 659db406 (the sheets builder's 7f2f2a0d and main 988badfc under it). Working minutes 8773. Takes 0 made, 0 kept.
+
+WHAT MOVED: src/world/bodies/lord.ts, tests/world/bodies/hit-colour.test.ts, this report.
+
+WHAT WAS FOUND, MEASURED by the test:
+- As a line of the register Castellan Vane is of the form boss, a capped form. With Flashing on he was laid the softer pulse already: the setting's colour at the reduced strength (0.35). That was right before this commit.
+- His painter asked by itself, under no form of the register, laid the whole shape in a typed white (16777215 against the setting's 16774366). That was the fault of l.346.
+- In the game he is drawn as a line of the register. So no player saw the typed white: STATED by reading index.ts, not by a played level.
+
+THE CHANGE: lord.ts reads plan.ts's hitPulseRgb() once a painter and lays the whole shape in it. The comment says so. The untinted white of his own picture (l.338, l.340) is no pulse and stays.
+
+RED FIRST, MEASURED 11:46 AM MT on 659db406 with the new test: hit-colour.test.ts 2 failed, 5 passed of 7.
+- "each lord lays his hit in the setting's colour": expected 16777215 to be 16774366.
+- "no file of the four types a colour for the pulse": the line of lord.ts named WHITE.
+- My first draft of the test asked the whole shape of the register's line and was wrong (0.35 is right there); mended before the red was read.
+
+MEASURED on 50c3096f (the code's commit), alone, niced, 11:48 to 11:56 AM MT:
+- tsc 0.
+- tests/world/bodies: 100 files, 1,790 passed, 0 failed, 53 skipped.
+- The six heavy files: 6 files, 104 passed. tests/tools/skips: 1 file, 14 passed.
+- Quick list (tests/world/sheets, engine-math, no-clock): 24 files, 330 passed.
+- npm run build 0.
+NOT RUN: the whole npm test. No sheet made: the change shows in no picture of the game.
+Free disk 1,661 MB.
+
+O1604, WHAT IS LEFT (four things):
+- Under a weapon that hits often his rest is the flinch's first key again and again. The item says the last hit's tick alone, so the painter cannot tell a flinch in course. ASKED of the lead (see the mail).
+- His death at the window's top edge on the wide window, and the short cut. Not looked at anew.
+- The lord's top. Not begun.
+- His height on the picture not measured; the probe's figures held by no test of a played level.
+
+## Dec 9, 2026, 11:42 AM MT, THE RECORD'S SCRIPT LETS THE DANGER LINE THROUGH ON THE TWO-LAYERED SIDE (the lead's b3 of Dec 9, 11:14 AM MT: YES to my pick). Branch agent/world-bodies-ledger-lay, ONE commit over 1c61f75b21b9366c5a7ef07f2400c1e359cc1916. Working minutes 8758. Takes 0 made, 0 kept.
+
+WHAT MOVED: assets-src/body-common/baked-ledger.sh (15 lines in, 2 out) and this report. No other file.
+
+THE CHANGE:
+- The picture ledger's words go to out/work/baked-ledger-pictures.log.
+- On the two-layered side alone, where its every fault is the peak at or over the danger line, the script goes on.
+- It prints LET THROUGH with the picture ledger's own sentence: the figure, the line, the plan's file and line. No number is typed.
+- On the baked side, on the last pack, and for any other fault or a fall with no fault said: STOPPED, exit 1, as before.
+
+NO TEST READS THE SCRIPT: MEASURED by a search of the tree for its name (references/ and research/ not searched). So no failing test first.
+
+THE WHOLE SCRIPT RUN, MEASURED, alone, niced, 11:16:49 to 11:41:54 AM MT (25 min 5 s), exit 0:
+- Run on a trial commit not pushed, 76617772: 1c61f75b and this script. The handed commit holds the same script (sha256 d208ebec...) and this report besides.
+- It printed: LET THROUGH on the two-layered side, the peak 301.4 MB at or over the danger line of 300 MB (game-plan/STORES.md l.175).
+- It ended: 15 parts; baked land 1 187,274,576 B, peak 287.8 MB; two-layered land 1 202,906,128 B, peak 301.4 MB.
+- The record it wrote equals the committed one but for the two lines of the tree's sha. I put the committed record back: it says 7f2f2a0d, where it was made.
+- After it git status named the record alone: public/assets/, packs.json, LEVELS.tsv, STAGES.tsv, PICTURE-MEMORY.tsv as git holds them.
+
+THE STRICT SIDES, STATED (my own probe, held by no test): the script's two functions under stand-ins for npm, node and python3, 12 cases.
+- baked and the last pack: pass 0; danger line 1; danger line and another fault 1; a fall with no word 1.
+- two-layered: pass 0; danger line 0 with LET THROUGH; danger line and another fault 1; a fall with no word 1.
+- NOT MEASURED on a real tree: the baked side over the line. No such tree stands.
+
+MEASURED on the commit: see the mail (baked.test.ts, tsc, the two quick tests). NOT RUN: the whole npm test, the build, the rest of tests/world/bodies.
+Free disk 1,664 MB.
+
+## Dec 9, 2026, 11:02 AM MT, THE BAKED EDGE'S RECORD MADE ANEW OVER THE TIGHTER LAY (the lead's order b2 of Dec 9, 10:31 AM MT). Branch agent/world-bodies-ledger-lay, ONE commit over the sheets builder's 7f2f2a0d40d9cc76be2e4188d365bdd75da1679c (main 988badfc under it). Working minutes 8718. Takes 0 made, 0 kept.
+
+WHAT MOVED: assets-src/body-common/proof/baked-ledger.json and this report. No other file.
+
+RED FIRST, MEASURED on 7f2f2a0d, 10:33 AM MT: tests/world/bodies/baked.test.ts 1 failed, 25 passed, at l.284.
+- The red is the stored figures of the lay alone: MEASURED by a reading of the pack against the old record, part by part.
+- 15 parts held; frames and edge frames equal on all 15; 6 parts cut at the record's size, each with other bytes; 9 cut finer than the record (131.379261 px a L against 98.534446), which l.284 does not hold.
+
+THE SIX FIGURES, baked side, bytes of the part's sheets, before -> after (MEASURED; after equals the sheets builder's six):
+- body-la1-boar-raider-elite 5,865,472 -> 5,550,912
+- body-la1-brigand-crossbowman-elite 2,260,992 -> 2,092,480
+- body-la1-gargoyle-hound-elite 4,079,616 -> 3,829,760
+- body-la1-ogre-knight-elite 7,012,352 -> 6,656,000
+- body-la1-brigand-crossbowman-tougher 512,000 -> 448,000
+- body-la1-warhorn-herald-tougher 753,664 -> 670,144
+The same six, two-layered side: 7,798,784 -> 7,361,536; 4,341,760 -> 4,136,832; 5,488,640 -> 5,131,840; 9,797,632 -> 9,045,248; 966,656 -> 855,680; 1,392,640 -> 1,307,840.
+
+THE NINE REGULAR PARTS, now recorded at the finer cut (baked; two-layered), MEASURED:
+- Boar Raider 456,192; 874,368. Brigand Crossbowman 783,360; 1,516,032. Camp Looter 697,856; 1,387,776.
+- Carrion Crow-Swarm 325,248; 619,200. Gargoyle Hound 503,808; 946,176. Ogre-Knight 2,365,440; 4,661,312.
+- Rookery Gargoyle 645,632; 1,231,872. Siege Sapper 496,640; 955,968. Warhorn Herald 1,194,816; 2,316,160.
+
+THE WHOLE, MEASURED by the pack and the picture ledger (record of Dec 6 on 76b5123e -> this tree):
+- Baked: land 1 192,239,760 -> 187,274,576 B; peak 280.3 -> 287.8 MB of 300.
+- Two-layered: land 1 205,874,320 -> 202,906,128 B; peak 291.4 -> 301.4 MB of 300.
+- Baked saves 15,631,552 B of land 1 and 13.6 MB of the peak.
+
+A FAULT OF MY SCRIPT, said and not cured here (the order moves two files only):
+- assets-src/body-common/baked-ledger.sh stopped at "the picture ledger (two)", exit 1, 10:51 AM MT.
+- Cause, MEASURED: on the two-layered tree the picture ledger says FAIL, peak 301.4 MB at or over the danger line of 300 MB (game-plan/STORES.md l.175), and exits 1. It wrote its table first.
+- The two-layered tree is no tree of the game: it is the record's other side. The baked tree's picture ledger passed, 287.8 MB.
+- What I did: the script's own steps by hand from where it stopped (bake.py --undo of the 15 parts, baked-proof.py ledger two on the two-layered pack and table already made, sha256 of that pack.json b57b3978..., the sources back by git, npm run art, the levels, the picture ledger: exit 0).
+- After it: git status names the record alone. public/assets/, packs.json, LEVELS.tsv, STAGES.tsv and PICTURE-MEMORY.tsv are as 7f2f2a0d holds them.
+- OWED: one line in baked-ledger.sh that lets the picture ledger's exit through on the two-layered side and says so. My pick: a commit of its own after the lead's yes.
+
+MEASURED on the commit: see the mail (baked.test.ts, tsc). NOT RUN: the whole npm test, the build, the rest of tests/world/bodies, the quick list.
+TIMES: script 10:34:37 to 10:51:00 AM; the rest by hand 10:52:50 to 11:00:24 AM MT. Free disk 1,664 MB.
+
 ## Dec 8, 2026, 5:07 PM MT, THE BODIES' ONE RIDE AND THE PHIAL'S RECORD MADE ANEW FOR T60 (the lead's BD4 to BD7; choice (a) of 4:00 PM MT). Branch agent/world-bodies-t60-ride-2, over the capture builder's making 53802fe8 (over the cured head 8d3a343f). Working minutes 7643. Takes 0 made, 0 kept.
 
 WHAT IT HOLDS, two commits and this report:
@@ -623,6 +794,61 @@ WHAT THE BRANCH HOLDS: tools, three sheets and three records; no key, no picture
 TOOLS (dev only, the game loads none): `src/world/bodies/dev/dev.ts` `formsOf`, `rideToSeen` with `waveS`, `rideToHeldHit`; `tougher-level.mjs --only/--seed/--seeds/--ride meet`; `held-hit-still.mjs`; `assets-src/body-common/held-hit-proof.py` (proves the stills differ before it lays them; skips a cell whose box left the window); `tougher-level-proof.py --name`.
 
 NOT RUN: the whole `npm test` (the lead's order); the built site; the iPad and the sideways phone; a Phial's Freeze; the ride and the tick the knight's painter saw (not known to me); the outline judge (no key changed). The stills of all three sheets were made on trees over main d76bc4f5, not over 6315bbcc: the names say so.
+## Dec 6, 2026, 7:52 PM MT, THE OGRE-KNIGHT'S WIND-UP: KEY 2'S OFFERS, THE LEAD'S RULING, THE RULED KEYS CUT, EDGED, BAKED AND JUDGED; THEIR SHEET BEFORE Q1 PACKS. Branch agent/world-bodies-ogre-windup over main d76bc4f5. Working minutes 4928. Takes of this body 15 made (takes 6 and 7 since the last entry); no more (the lead, 7:19 PM MT).
+
+1. THE OFFERS OF KEY 2 (owed since my 7:16 PM MT mail; head 52508290). The lead's ruling of 7:09 PM MT: keys 1 and 3 of take 5 stay, 2 takes for a key 2 planted, the weight on the rear heel, the rim forward; "If neither of the 2 takes gives the rim forward, STOP and send the sheet". Take 6 (7:11 PM MT) and take 7 (7:13 PM MT, with a paste-up by script passed in as a guide, `passed-in/t7-guide.png`) both gave him planted and neither the rim forward: STOPPED. The sheet `assets-src/body-la1-ogre-knight/proof/Dusk Knight - The Ogre-Knight's wind-up, the offers of key 2 for a ruling (take 5, take 6, take 7, a paste-up with the rim forward, and the tell of two keys), reduced by script to the game's size, upright phone, main d76bc4f5 - 3200x3794.jpg` (`windup-key2-offers.py`, record `proof/windup-key2-offers.json`): A take 5's key 2, B take 6's, C take 7's, D a paste-up by script (not painted), E the tell of two keys. Its figures are reduced by script, not drawn by the game's painter.
+2. THE RULING (the lead, 7:19 PM MT): B RIDES as a working picture; key 1 cut to the idle's height; D a row behind B, not built; E not taken; A dropped; no more takes.
+3. BUILT ON IT (5298b0a8): `original/t5_windup.png` (keys 1 and 3) and `original/t6_windup.png` (key 2; its other figures named `unused` in keys.json and cut off); `keys.json` `toHeightOf` and its rule in `cut-keys.py`: after its sheet's one factor `windup-1` is brought to the height of `idle-1` (475 px of the keys' canvas; the index says both factors). `derive.py` (edge/, flash/, marks.json, part.json's `from`) and `body-common/bake.py --again` made the rest. `windup-take5/` is gone (its files are the part's own again); `not-kept/` holds takes 2, 3, 4, 7. ASSETS.md: three rows (take 5, take 6, and take 1's sheet from which no key is cut any more).
+4. A PICK, NAMED (RECIPE.md, the row of take 6; the lead names it to Brandon, who may say no): KEY 2'S RIM LEANS BACK where game-plan/ENEMIES-behaviours.md l.170 says W2 "angles the upper edge forward"; it keeps l.36 (the body planted) and l.170's back heel.
+5. THE SHEETS OF THE RULED KEYS, by the game's own painter (`windup-proof.py --stage ruled`, `--sheet --ruled`; record `proof/windup-ruled.json`): `assets-src/body-la1-ogre-knight/proof/Dusk Knight - The Ogre-Knight's wind-up of the Shield Shove, today's three keys beside the three as the lead ruled them (take 5's keys 1 and 3, take 6's key 2), the body alone, upright phone, main d76bc4f5 - 3608x2443.jpg` and `..., computer, main d76bc4f5 - 3068x2036.jpg`: the idle, then the tell a still every 3 ticks with its key's number, then the strike's first still, on the palest and the darkest place of land 1's painted floor at 100 percent, and the first still of each key at 3 times. The script stops where today's still and the ruled one of a tick are one picture.
+6. MEASURED by the sheet's script on the page's flat ground (STATED until a test holds it: no test does): upright phone, the body's box at the first still of key 1, 2, 3: today 133x132, 128x132, 128x124; ruled 119x138, 140x131, 119x115 px; the idle 132x138 (key 1 stands at the idle's height: no step up). Of the body's shape, changed from the idle to key 1, 2, 3: today 13, 26, 45 percent; ruled 27, 24, 51. From key 1 to key 2: today 27, ruled 32. Keys first drawn at tick 0, 21, 42 of the tell; the strike's first still at tick 51.
+7. WHETHER KEY 2 IS TOLD APART FROM THE IDLE AT THE GAME'S SIZE ON THE UPRIGHT PHONE, WITHOUT THE 3 TIMES (my look at the sheet at its full size; no measure): YES, by the slab's line (upright and closed in the idle, swung out and slanted in key 2) and the opened chest; NOT by the body's height, and the share of the shape changed from the idle is no greater than with today's key 2. A fresh eye would fault: (1) one thing reads as another: key 2 reads as an opened guard, not yet as a shove toward the knight (the named pick); (2) flicker or pop: the keys are swapped whole at tell 21 and 42 (the clip's hard swap, ruled to stay); (3) the strike's first still is a larger figure than key 3 before it (the strike's keys are take 1's).
+8. THE JUDGE of the outline on bb1a1f8c (alone, 7:38 to 7:52 PM MT): 28 bodies, 224 numbers, none under the gate 2 standing, beside a cut or on the whole floor; against a solid 15 (a body, a window) under the gate, as before; its own test 25 passed of 25. `body-common/proof/outline-judge.json` holds the Ogre-Knight's new sum of edge frames. THE JUDGE MEASURES THE OGRE-KNIGHT ON HIS FIRST MOVE KEY ALONE: the three wind-up keys enter its sum, not its numbers (NOT MEASURED: a wind-up key against the floor).
+9. NOT DONE: the crowd and three Ogre-Knights of one escort on the upright phone (the lead: with the judged keys; needs a ride on the phone, the tape of LA1.10 is of the computer); D (take 6's key 2 mended by hand, the rim forward), a row behind B; the elite Ogre-Knight's wind-up is its own sheet (`body-la1-ogre-knight-elite/original/e2_windup.png`) and is not changed: the elite still winds up in his own three keys.
+
+## Dec 6, 2026, 6:53 PM MT, THE OGRE-KNIGHT'S WIND-UP OF THE SHIELD SHOVE: A SHEET FIRST, NOTHING RIDES (the lead's order of 4:55 PM MT; the mapper's row O1808)
+
+The enemies builder's fault of 4:54 PM MT: on the riders' tape of LA1.10 (seed 9) the Ogre-Knight who helps the Warchief shows "ONE pose through the 0.85 s of the wind-up". The plan gives a regular and a helper no ground mark (game-plan/ENEMIES-behaviours.md l.168); its words for the three moments: l.164 to 172, and ENEMIES-rosters.md l.61.
+
+TAKES (all gpt_image_2_6_flare, the lead's word for up to 6; 4 made, 2 left; the piece stands at 13 made): take 2 (5:16 PM MT, sha256 825dc2ec..., not kept: the mace swung back reads as a mace blow); take 3 (5:17 PM, 8eb946b9..., not kept: two spiked balls); take 4 (5:48 PM, 1f3765c7..., not kept: the slab floats free of the arm); take 5 (5:49 PM, 6a8c2c57..., original/t5_windup.png, WORKING). Each looked at at its full size. Cut, edged and baked by the part's own scripts (cut-keys.py, derive.py, body-common/bake.py --again).
+
+THE SHEETS (assets-src/body-la1-ogre-knight/windup-proof.py --stage today|new, src/world/bodies/dev/shove-still.mjs on the tape, then --sheet; record proof/windup.json; the stills of today on the tree 45709ae8, of the new keys on bcc40d06, the sheets on 3afebacc, all over main d76bc4f5):
+- the body alone, upright phone (128.59 px a L) and computer (106.67 px a L), at 100 percent on the palest and the darkest place of land 1's floor and each pixel 3 times, the tell played a still every 3 ticks;
+- in the real level, computer (64 px a L): the tape played step for step by the rules in the bodies' page, the helper (enemy 743) at his two shoves (steps 18940 and 19678; the rules' ticks 18700 and 19438), the tell 51 steps.
+MEASURED on the stills of the page's flat ground (upright phone): TODAY the body's box at the first still of key 1, 2, 3 is 133x132, 128x132, 128x124 px (the idle's 132x138); ANEW 124x143, 155x142 and the third lower still (the sheet's legend holds each). The share of the shape changed from still to still is weak evidence (the clip's lean alone moves it): said on the sheet.
+
+WHAT A FRESH EYE SEES (my word after the look at the three sheets at their full size, no measure; by the kinds of kit/FAULTS.md): TODAY, no: one stance, moved by the clip's lean and sink alone. ANEW: that something comes, yes: the outline changes plainly at tell 21 and he drops low at tell 42. That it is a shove, no: key 2 reads as a stagger or a kick (`one thing reads as another`), its front foot is off the ground where the plan keeps the body planted (l.36; `motion that stutters or floats`), its upper rim leans back, not forward (l.170); the keys are swapped hard at tell 21 and 42 and the strike's first key pops back to a tall figure (`flicker or pop`); key 1 stands 8 percent taller than today's. In the real level he stands against the knight's horse under the knight's blows: in shove 1 the three new figures are seen, in shove 2 the hits' white and the knight's sweep cover him and neither set is read.
+
+MY PICK, asked of the lead: key 1 and key 3 of take 5 stay; key 2 is not ridden as it is; the 2 takes left go to a key 2 with both feet on the ground, the weight on the rear heel, the slab's upper rim tipped forward.
+
+NOT DONE, and why: (1) THREE Ogre-Knights of one escort: the tape holds no such moment (MEASURED by a scratch scan by the rules alone, STATED: nine Shield Shoves in it, one or two Ogre-Knights in view at each). (2) THE CROWD ON THE UPRIGHT PHONE: the tape was ridden in the computer's view and the field of view is a rule; a ride of LA1.10 made on the phone is needed. (3) The outline judge and the pack on the new keys: not run, they wait on the lead's look (the pack is Q1's).
+
+WHERE THE NEW KEYS LIE: on 5f3ecb00 they lay in the part's own folders and the quick list was RED, MEASURED: 3 files failed of 101, 4 tests failed, 1615 passed, 53 skipped (outline-judge.test.ts twice: the Ogre-Knight baked after the judge's run; tests/world/sheets/held.test.ts and passed.test.ts: the pack la1 older than its source). A red rev is not mailed: on fcf0d556 take 5 and all cut of it lie in assets-src/body-la1-ogre-knight/windup-take5/, which no manifest names, and the part's own keys, marks and manifest are take 1's again, as on main.
+
+MEASURED on fcf0d556abeadc5e3cd8245f2e480aa75a4a9932 (the full worktree, clean, niced, ALONE; over main d76bc4f5, NOT over T54's landing head, which is not named yet): tsc 0; the quick list (tests/world/bodies tests/world/sheets tests/engine-math.test.ts tests/no-clock.test.ts) 101 files passed, 1672 tests: 1619 passed, 0 failed, 53 skipped; npm run build 0. THE WHOLE npm test: NOT RUN (the lead's rule). Free disk 1.3 GB after dist/ was dropped (1.2 GB during the build).
+
+## Dec 6, 2026, 6:44 PM MT, THE TRIAL OF ROUND T54 (trial/t54 e962ba75), the judge on its head and my own list
+
+The lead's order of 5:49 PM MT ("as for T53: the judge on this head, and your own list"). Said to him before the fetch: 1.4 GB free; fetched by the full sha.
+
+MEASURED on e962ba75c77e4f9792a787d091bdc48c9725fc5b (tree 1f30d5d2, no uncommitted file), full tree, alone, niced, 5:51 to 6:09 PM MT:
+- tsc exit 0; build exit 0; the quick list (tests/world/bodies, tests/world/sheets, tests/engine-math.test.ts, tests/no-clock.test.ts): 101 files, 100 passed, 1 failed; 1681 tests, 1627 passed, 1 failed, 53 skipped. The whole npm test: NOT RUN.
+- THE RED: tests/world/bodies/boss-flash.test.ts, "the measure is of this look": proof/boss-flash.json holds the sha256 of src/world/bodies/big/index.ts as my hand-in 31991643 had it (cd9e2517); on the trial the file is 32cf8e9c, the giants painter's 7fa8033e (the standard's death box, bigDeathBoxL) merged into the same file. READ: his lines touch the death box alone.
+- THE JUDGE (floor stills, cuts, outline stills, outline-judge.py; 5:51 to 6:05 PM): 28 bodies, 224 numbers; none under the gate 2 standing, the lowest 2.29 (body-la1-boar-raider.regular, sideways phone, the darkest place; on the closer trial 2.21); the cuts a L smaller and larger, 448 numbers, the lowest 2.28 (was 2.17); the whole floor, 112 numbers, the lowest 2.12 (was 2.13), 0 of 112 under the gate; in front of a solid 15 (a body, a window) under the gate, the same fifteen names as on the closer trial.
+- With the fresh record the judge's own test was 24 passed, 1 failed of 25. Of the fifteen: three figures and one place moved (warhorn-herald.regular, ipad 1.84 to 1.86; carrion-crow-swarm.regular, phoneUpright 1.94 to 1.91; brigand_quarrelmaster.boss, phoneUpright 1.84 to 1.88; warhorn-herald.regular, phoneSideways 1.88 at (1263, 540), was (1199, 572)). My 6:11 PM mail said one figure (the test stops at its first); corrected at 6:16 PM.
+- WHY: MEASURED, the four stills of land 1's painted floor have another sha256 on the trial's head than on main d76bc4f5. READ by name: public/assets/la1/la1-31.webp and pack.json differ (Q1's repack over the Warchief's standard).
+
+THE CURE, by the lead's rulings of 6:13 and 6:16 PM MT (records alone over the trial's head):
+- agent/world-bodies-t54-records 012fdf534da0d671d12365ab7c20156a678d7a95: assets-src/body-common/proof/outline-judge.json of the run above, and tests/world/bodies/outline-judge.test.ts (the named list and its line of why). MEASURED on it (tree d00c76c8, clean), alone, niced, 6:16 to 6:19 PM MT: tsc exit 0; build exit 0; quick list 101 files, 100 passed, 1 failed (boss-flash, the known one); 1681 tests, 1627 passed, 1 failed, 53 skipped; outline-judge.test.ts 25 of 25; node pipeline/data.mjs --check prints the trial's own data set 0d23a57c.
+- boss-flash.json and its sheet: NOT MEASURED on e962ba75. MEASURED: node src/world/bodies/dev/boss-flash.mjs stops there with ReplayDataSetError (the stored ride judged/la1-5-none-seed-20261202-phone-upright.json is of the data set 133022e5; the head's is 0d23a57c). It waits on the ride recorded anew.
+- DISK: 1.1 GB free at the end of the first run; dropped my own dist/, the judge's stills, pack-two, two stale wind-up stages, three scratch files and the floor's over-stills: 1.4 GB.
+- THE RIDE CAME at 6:20 PM MT (the capture builder's agent/capture-t54-child 64695506, the judged rides recorded anew on 0d23a57c), merged into my branch at 7f6bf9d2 (no conflict; fetched by its full sha at 1.4 GB free). The measure of a boss's flash began at 6:24 PM MT on 7f6bf9d2, alone, niced: the ride plays (the same fight: enemy_la1_powder_badger, id 351, 545 hits not guarded, the thickest second from step 15699), 240 stills drawn by 6:34 PM, and boss-flash-proof.py STOPPED: "under the whole white the boss is white in the frames 15741 to 15747, the scene flags 15745 to 15747".
+- WHY, LOOKED AT on the stills: a white sweep of the knight's blow (a picture new on the trial's head, not mine) crosses the box cut about the boss in the steps 15741 to 15747, with Flashing on, reduced and off alike; at most 2.45 percent of the box white by the script's line (250 of 255). READ from the ride's start: the starter is the greatsword; which weapon draws the sweep is UNKNOWN.
+- bd3ceda5, assets-src/body-common/boss-flash-proof.py (the lead's yes of 6:36 PM MT): a pixel is the flash's white where it is white in the frame and not white in the frame of Flashing off at the same step; the level's own white goes into the record (whiteNotOfTheFlash) and the sheet's legend. Of Flashing off itself that count is nought by its making: what holds off is the script's 2c and its frames on the sheet.
+- 180dd5d1, the record and its sheet (the stills' tree 7f6bf9d2; the sheet's tree bd3ceda5, clean): as built white in 0 of 60 frames, the spread in the shape 0.175 to 0.219; the lever's whole white in 9 of 60 (the 9 flagged), at most 9.5 percent of the box, spread 0.004 to 0.006; reduced 0 of 60 (0.121 to 0.198); off 0 of 60 (0.096 to 0.182). The flag: 507 of 4636 steps of the fight under on, 216 under reduced, 0 under off.
+- RED on 180dd5d1: boss-flash.test.ts 1 failed of 6, "expected 0.1825 to be greater than 0.2193": my line that set off's widest spread over the capped pulse's. It held on the old head (0.2763 to 0.2666) only by the level's white inside the shape; a wash toward white does not narrow a spread of linear luminance, so the order is no measure. 6489469b: the line now says that under reduced and off his least spread is over the whole white's most. One path more than the lead ruled; said in the hand-in.
+- MEASURED on 6489469bad274e53482512626d56c09308aa65b0 (tree 18e150d7, clean), full tree, alone, niced, 6:40 to 6:43 PM MT: tsc exit 0; build exit 0; quick list 101 files, 101 passed; 1681 tests, 1628 passed, 0 failed, 53 skipped; boss-flash.test.ts 6 of 6; outline-judge.test.ts 25 of 25; the data set 0d23a57c. The whole npm test: NOT RUN. Handed in at 6:44 PM MT with the sheet and the sweep's still (the still is scratch, not committed).
+- THE FLOOR, MEASURED on the four stills of land 1's painted floor, main d76bc4f5 against e962ba75, pixel by pixel: computer 53.97 percent of the pixels differ, 16.59 percent by more than 15 of 255, the largest 169; iPad 50.42 / 15.71 / 171; upright phone 54.81 / 16.54 / 164; sideways phone 56.23 / 16.98 / 168. LOOKED AT at 300 percent: the plain grass is the same pixel for pixel; the patches and the small dressing (stone slabs, flowers) are drawn a little smaller and softer on the trial's head. Whose commit: UNKNOWN.
 
 ## Dec 6, 2026, 5:14 PM MT, THE TOUGHER FORM IN THE REAL LEVEL (the mapper's rows O1438 and O1426; my NOT RUN of 12:56 PM MT): the regular Crossbowman MEASURED, the Herald NOT MET. Branch agent/world-bodies-t56 = the offer A hand-in 652a809c with main d76bc4f5 merged (cccfcd97)
 
