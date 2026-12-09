@@ -311,6 +311,17 @@ describe('the verdict of a word on a frame the kit names a plate', () => {
     expect(rowsOf([piece(NAMED, tall), piece(PICTURE, left), first, second]).rows.filter((r) => r.judgedAcross).length).toBe(2);
   }, LIMIT_MS);
 
+  it('two lines under a picture on such a frame are judged together in the room the picture leaves, as a word under a picture is, and not against the whole face', () => {
+    const picture = { x: 280, y: tall.y + 4, width: 40, height: 20 };
+    const room = (picture.y + picture.height + tall.y + tall.height) / 2;
+    const gap = 4;
+    const lines = (at: number): ReturnType<typeof onTall>[] => [onTall(word('ABC', at - gap / 2 - BODY, at - gap / 2)), onTall(word('DEF', at + gap / 2, at + gap / 2 + BODY))];
+    const inRoom = rowsOf([piece(NAMED, tall), piece(PICTURE, picture), ...lines(room)]).rows.filter((r) => r.judged);
+    expect(inRoom.map((r) => [r.block, r.stacked, r.off, r.down])).toEqual([[true, true, false, 0]]);
+    const onFace = rowsOf([piece(NAMED, tall), piece(PICTURE, picture), ...lines(middle)]).rows.filter((r) => r.judged);
+    expect(onFace.map((r) => [r.block, r.stacked, r.off, r.down])).toEqual([[true, true, true, middle - room]]);
+  }, LIMIT_MS);
+
   it('a word alone on a frame the kit names no plate, many times as high as its ink, is set aside as before', () => {
     const { rows, aside } = rowsOf([piece(OTHER, tall), onTall(word('ABC', middle - BODY / 2, middle + BODY / 2))]);
     expect(rows.filter((r) => r.judged)).toEqual([]);
