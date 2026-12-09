@@ -1,5 +1,39 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 4:01 PM MT, Dec 9: `divider.plain`, THE PLAIN RULE WITH NO STAR, for the kit builder (KIT 121): 4d9fc696 on agent/signs-b-b319 over main 988badfc; O1389 read
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main 988badfc's, by `git diff --quiet`).
+
+### 1. The piece (the kit builder's order of 3:56 PM MT; the look sample's lines defeat.98, victory.103, evolve_fuse_choice.146)
+
+- THE HEAD MEASURED: 4d9fc696159be9f90c26bd2b460090b9b64261e1 = 7cb4f983 (O1968, over main 988badfc) + one commit, the folder assets-src/ui-kit-hand/divider.plain/ alone. The commit after it holds this report alone. Main read by ls-remote at 4:01 PM MT: 988badfc.
+- WHAT IT IS: part `divider.plain`, file divider.plain.png, PNG, RGBA, 1840 x 44 px, a PLATE, caps [6, 6] (the arm's own left cap, read from the kit's row), status "not approved". A WORKING PICTURE: not called finished before Brandon approves the look sample.
+- HOW (his pick (3), kept): the kit's divider.arm (assets-src/ui-kit/pieces/divider.arm.png, 961 x 155, sha256 8d7a4165...17306f, held in the record) cut at COLUMN 920 and the columns 0 to 919 mirrored left to right and joined. Nothing scaled; px for px the arm's but for the cut. Each column equals its mirror, so the join has no step of its own (the step across the join is 0 by construction).
+- WHY 920: the largest column-to-column step of the arm is at column 945 (21.54, the mean change of a px between two columns: the notch). Read leftward from it, the first column whose step is no more than 0.15 of that is 927, so the notched end begins at 928; the cut lies 8 columns before it. The step at the cut is 1.46; the largest step among the kept columns is 2.57. His read was "near column 950" for the outline; the facet of the notch begins about 20 columns earlier.
+- ROWS (his (4)): rows 54 to 97 of the arm, 44 rows, one run: the rows in which a kept px has an alpha of at least 0.1 of the whole. His read was drawn rows 45 to 154 at any alpha above nil; the rows cut away hold the arm's soft shadow alone.
+- THE MIDDLE, for the composer (in px from the picture's top edge, at the rule's middle column): the whole body (alpha at least 0.5: the gold and the dark line round it) rows 0 to 42, its middle at 21.5; the lit gold (colour at least 0.5 of the column's strongest) rows 5 to 33, its middle at 19.5, 29 of 44 px = 0.6591 of a box's height. The picture's own middle is 22. At the cap (column 6) the body and the gold are rows 19 to 26, middle 23.0. So a box centred on the hairline puts the body within 0.5 px of 44 of it, and the lit gold 2.5 of 44 above (0.06 of the box's height).
+- MY PICKS, each said in make.py and held in make.json: (a) the cut by the largest step and `still_share` 0.15, `clear_px` 8; (b) `row_alpha_share` 0.1; (c) the body at `solid_alpha_share` 0.5, the gold at `gold_chroma_share` 0.5; (d) --check compares the px and the record as written, not the PNG's bytes (the px sha256 is in the record: 276f3714...1bc004).
+- THE SCRIPT reads no clock and no random number; it holds its numbers in make.json. `python3 assets-src/ui-kit-hand/divider.plain/make.py --check`: PASS on 4d9fc696. make.py and look.py run again on the commit: `git status` empty (the PNG, the record and both sheets byte for byte).
+
+### 2. The look (his (6)); two sheets under proof/, looked at by me whole and in parts: no word clipped, none over another
+
+- WHAT IS LAID: the layout's own element, by name, of defeat_boss_ring, victory_weapon_revealed and choice_two_changes in each shape, at the shape's px per pt (src/data/ui/rules.json), on the kit's floor.iron at that scale. Widths: computer 596.5, 800.5, 369 pt = 596, 800, 369 px; ipad 352, 415.5, 278.5 pt = 704, 831, 557 px; sideways phone 263.5, 309, 330 pt = 790, 927, 990 px; upright phone 295, 295, 207 pt = 885, 885, 621 px. BY CODE: the element's own fill, 1 pt high. THE PIECE: a plate as src/ui/kit-register.ts `lay` lays one, in a box 2, 3 and 4 pt high, the box's middle on the hairline's to the whole px.
+- THE CLOSE SHEET: the left tip and the middle of the Defeat rule in each shape at 300 percent; on the computer a second way too (a linear sampler with no smaller copies), the other bound of what the engine can draw.
+- WHAT I SEE (a look, mine): at 2 pt it reads as a rule in all four shapes; at 3 pt as a rule with weight; at 4 pt the middle reads as a bar (12 px on the phones). The piece is a spindle: thickest in the middle and thin at both tips over its whole length, not an even line that fades at its ends; and its gold is lit far brighter than the hairline's #8b6a25. On the computer a box 2 pt high is 2 px for 44 rows of picture.
+- NOT MEASURED: how the engine reduces a 44 px picture to 2 to 12 px (the sheet reduces by whole areas; the linear sampler at 4 px on the computer shows the tip dark and broken, so a reduction with no smaller copies would not do); no screen of the game was opened; the Evolve or Fuse card's own face (the look stands on floor.iron throughout).
+
+### 3. Measured on 4d9fc696, niced 15, one at a time, nothing beside
+
+- `npm run -s marks`: PASS, exit 0: 1163 pictures read (1138 named by a row, 25 with no row), the same counts as on aee6f02c before this folder: marks does not read assets-src/ui-kit-hand/.
+- `npm run -s art -- --check`: exit 0. `npx vitest run tests/tools/marks.test.ts tests/tools/after-push.test.ts`: 2 files, 83 passed, 0 failed.
+- NOT RUN: tsc (no .ts moved), tests/sim, the whole `npm test`, replay, the build, the gate. NOT TOUCHED: kit.json, binds.json, pipeline/art/ui_kit.*, public/assets/ui, src/, ASSETS.md (no row from me: the lead's pen).
+
+### 4. O1389 (OWED rev 219)
+
+- 4d30ea5fd4f390d489583c65d2785d503664d20b IS under main 988badfc: `git merge-base --is-ancestor` exit 0. Nothing more is owed by me on that row; one line goes to the mapper.
+
+Free disk 4,104 MB. STILL OWED BY ME: O264 and O705 next; warlord-la8.ts back after J2's child; O1360 waits on the lead; no gate before the lead names a head.
+
 ## 3:43 PM MT, Dec 9: O1968, THE CITADEL'S SLAM THAT ENDS IN THE KEG LOB: 27bc4931 on agent/signs-b-b319 over main 988badfc; the kit builder took `well.lined`; my pick of O1110 written
 
 Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main 988badfc's, by `git diff --quiet`).
