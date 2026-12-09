@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 4:06 AM MT, Dec 9: rev 205 opened once more, to hold eight mails (a note for the half-hour push, no hand-in)
+
+- NOT A HAND-IN. The page of rev 205 made for five mails was never committed and never pushed; it is thrown away, MY PICK, because the lead's mail of 3:57 AM MT names its things 178 to 190 "each a fact for rev 205". Rev 205 now lays eight mails: the five of the note below, the marks' painter's of 3:46 AM MT, the contract's builder's of 3:51 AM MT and the lead's of 3:57 AM MT, Dec 9. Its scope ends at the lead's of 3:57 AM MT.
+- REV 204, e83aa1d9, IS TAKEN for the round after T61 in the place of rev 203, by the lead's mail of 3:57 AM MT (STATED).
+- MEASURED by me, alone on the machine and niced, on this branch's 292dd0ce, which differs from main 988badfc in this report alone (`git diff --name-only`): at 4:02 AM MT `tests/scenes/level/rider-mutation.test.ts`, `seam.test.ts` and `parts.test.ts`, run by themselves: 3 files, 19 passed, 0 failed, 0 skipped (row O62, which the lead rules closes on them read and run by me); at 4:04 AM MT `tests/world/marks/marks.test.ts` and `field.test.ts`: 2 files, 233 passed, 0 failed, 0 skipped (row O440); after it the marks' painter's dev ride, by the line of his mail, its replay written to memory and deleted: exit 0 (row O1442).
+- THE HEADS, MEASURED at 4:01 AM MT by `git ls-remote origin`, no fetch: `agent/door-cover` c3eb6fa4, `agent/world-marks-status` e2d2ee5f, `agent/screens-2-chest-show` f5cc6a7b, `agent/scene-dead` 0c229e32, `agent/screens-t58-one` c56116f9 (moved past the taken a69d4173, named by no mail I hold), `agent/world-effects-looks` f9c7f2ab. None is in my clone.
+- KEPT FOR REV 206, a file written out as it came, not laid in rev 205: the effects' painter's mail of 4:02 AM MT.
+- NOT RUN: the whole `npm test`, `tsc`, the build. FREE DISK, MEASURED at 4:03 AM MT: 1314 MB.
+
 ## 3:53 AM MT, Dec 9: rev 205 in the making, five mails (a note for the half-hour push, no hand-in)
 
 - NOT A HAND-IN. Rev 205 of `work/OWED.md` is being made: a plain rev, one commit over rev 204 e83aa1d9, no fetch. It lays five mails, each kept as a file and quoted: the third screens' helper's of 3:22 AM MT, the contract's builder's of 3:24 AM MT, the field's builder's of 3:25 AM MT, the lead's of 3:31 AM MT (things 168 to 177) and the scene's builder's of 3:32 AM MT, Dec 9. Its scope ends there, MY PICK.
