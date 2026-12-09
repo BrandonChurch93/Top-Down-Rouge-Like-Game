@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 5:11 PM MT, Dec 8 (clock read): OWED rev 190 handed in, de9ccf64d3015fb9786754e5c405842328de1db4
+
+- MEASURED: rev 190 is one commit over rev 189 f6b27e08 on `agent/phase2-map`; the one path it moves is `work/OWED.md`; written 5:03 PM MT, pushed 5:10 PM MT (clock read each time); the trailer once, checked before the push. `src/data/MANIFEST.json` does not move; no stored ride moves and none is stored.
+- MEASURED on de9ccf64: `npm run parts -- --check` exit 0, PASS; `tests/tools/parts` 7 files, 54 tests passed, 0 failed, 0 skipped. NOT RUN: the whole npm test, tsc, the build (the lead's order).
+- MEASURED counts of the store: 1,113 open of 2,144 ids; new 5 (O2140 to O2144), closed 2 (O1605, O1668), moved 0; by wait: the lead 381, nothing 373, another owner 183, Brandon 73, not owed 72, UNKNOWN 29, the data 2. The cut of rows whose named tests all stand on main is 246, two more than in rev 189 (O2139, O2140), 16 with a wait that names a test.
+- STATED, four mails kept as files and quoted on their rows: the scene builder's of 4:31 PM MT (the unknown of O1693 is the new O2140, marks painter, waits on nothing); the lead's of 4:40 PM MT (thing 100 on O1604; thing 101 is O2141), of 4:49 PM MT (thing 102 on O2129 and the new O2142; thing 103 is O2143) and of 4:55 PM MT (thing 104: the new O2144; O2130; O2137; O1685 and O2109).
+- MY PICKS, each said on its row: O1605 and O1668 closed on my read of `tests/world/bodies/lord.test.ts` of main c367cc51 by `git show`, not run, the owner's or the lead's to undo; O1604 stays open under its owner; O2144 waits on the lead (the landing and his taking of 7faa1b4a); thing 104 laid in this rev, having come before its stamp.
+- MEASURED by `git show` on main c367cc51: `src/sim/boss/lords/frame.ts` l.1663 writes `body.act`; the bodies builder's one stored ride under `src/world/bodies/dev/rides/` names the set the lead's line names, once.
+- MEASURED by `git ls-remote` (4:41 PM and 4:55 PM MT) and by GitHub's compare (4:42 PM and 4:58 PM MT), no object fetched: `agent/world-marks-status` 5bd83d21 is two commits over 94e07e6a; `agent/screens-3-card` 7faa1b4a is four commits over ffd36b70, seven paths; `agent/packs-t60` 279b5d56 is one commit over 53802fe8, three paths. None is in my clone.
+- FAULTS OF MINE, said in the rev: two rows stood open while main held their things; rev 189's read of main on O1604 was of one line; two slips in low mails after rev 189.
+- Free disk 1,283 MB at 5:10 PM MT (MEASURED by `df`), under 1,300 and said once in the hand-in; no new tree, nothing deleted inside .git.
+- NOT DONE: the reading of the 230 unread rows of the cut (O2010); the G2 sweep and LAND1 at T60's landing; the lead's answer on the two things rev 185 could not place is still owed by him.
+
 ## 5:00 PM MT, Dec 8 (clock read): a note, rev 190 of OWED still in work; no hand-in yet
 
 - MEASURED: the store of rev 190 is patched and green by its own asserts: 1,113 open of 2,144 ids; five new rows (O2140 to O2144), two closed on a read of main (O1605, O1668), none under another wait. The file `work/OWED.md` is not yet generated, committed or pushed.
