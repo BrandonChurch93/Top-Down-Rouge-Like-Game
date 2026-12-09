@@ -13,6 +13,7 @@ import type { RunUiFacts } from '../run-moments';
 import { needOf, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
+import { layPointedRules } from '../pointed-rule';
 import { bodyLines, partnerItems, partnerLine } from '../card-lines';
 import { showItem, shownItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
@@ -861,9 +862,23 @@ function dimHand(elements: LayoutElement[], ui: BindContext['ui']): void {
   const light = (ui as RunUiFacts).handMoment?.parts.field ?? settingNumber('level_up_field_light');
   for (const el of elements) if (el.dim === PLAY_DIM) el.light = light;
 }
+/**
+ * THE RULE UNDER THE PANEL'S HEAD IS THE KIT'S POINTED RULE (the look sample's line level_up.134,
+ * research/round7/compose/STAND-INS.md: "The divider under the head | Upright phone, every moment | The library's
+ * rule with a diamond"; the piece as the screens and app builder named it, Dec 9, 2026, 3:11 PM MT: "that rule is
+ * laid by the kit's pointed rule: `divider.arm`, `divider.star`, the arm mirrored"). A WORKING PICTURE: the kit's
+ * two rows are not approved. The helper is the second screens helper's (src/ui/pointed-rule.ts), told the whole
+ * tree once after it is laid, as his binders tell it (the lead's ruling of Dec 9, 3:17 PM MT): it finds a
+ * stand-in by its shape (two hairlines by code and a diamond of `pips`), lays the kit's three parts in the
+ * rule's own box and moves no box; a rule laid already is left. With a state and with none: the rule is no
+ * content of a ride. In the files of the hand that shape is "panel head rule" of the upright phone alone
+ * (tests/ui/level-up-head-rule.test.ts holds it and that every other family's files stay as they are); in a file
+ * of the Banish prompt it is that rule of the hand under the prompt, and the prompt's own rules under `BANISH?`
+ * with it (the list's line banish_confirm 78), by the same call.
+ */
 export const bind: Binder = (elements, ctx) => {
   const { state } = ctx;
   dimHand(elements, ctx.ui);
-  if (state === null) return;
-  if (ctx.screen === 'banish_confirm') bindBanish(elements, { ...ctx, state }); else bindHand(elements, { ...ctx, state });
+  if (state !== null) { if (ctx.screen === 'banish_confirm') bindBanish(elements, { ...ctx, state }); else bindHand(elements, { ...ctx, state }); }
+  layPointedRules(elements);
 };
