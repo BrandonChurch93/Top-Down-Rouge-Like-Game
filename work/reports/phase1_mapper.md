@@ -1,5 +1,12 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 1:38 AM MT, Dec 9: OWED rev 202 in hand, not handed in (a note for the push clock)
+
+- STATED (the lead's mails to me of 1:13 AM, 1:24 AM, 1:35 AM and 1:36 AM MT, Dec 9, his things 140 to 143; the screens app's builder's mail of 1:26 AM MT): rev 201 60526a93 is taken; four more facts came in while rev 202 was being laid, and all are laid in the one rev.
+- MEASURED: the heads of origin read by `git ls-remote` at 1:36 AM MT, no fetch; main is 988badfc still.
+- SET RIGHT: the heading of the block of 1:21 AM below says five owners were mailed; four were (the screens app's builder, the field's builder, the third screens' helper, the weapons' builder).
+- NOT DONE: rev 202 itself (its commit, its own list, its hand-in); nothing of it is pushed.
+
 ## 1:21 AM MT, Dec 9: OWED rev 201 handed in; five owners' rows mailed
 
 - HAND-IN (mailed to the lead at 1:21 AM MT, Dec 9): rev 201 is 60526a938fc50d1b94e3277598c0df2c02bef8e1 on `agent/phase2-map`, pushed 1:19 AM MT: one commit over the cut af0a5b77, `work/OWED.md` alone (MEASURED by `git show --stat`). `src/data/MANIFEST.json` does not move; no stored ride moves; none stored.
