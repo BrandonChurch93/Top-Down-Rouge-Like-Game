@@ -27,7 +27,7 @@ import { BINDERS } from '../../../src/ui/bound';
 import type { Item } from '../../../src/ui/compose';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import edges from '../../../src/ui/part-edges.json';
-import { wordInk } from '../../../src/ui/strip-words';
+import { inkColumn, wordInk } from '../../../src/ui/strip-words';
 import { composed, oneLineWidth, ready, right, WHOLE_PX, type Word } from '../warning-walk';
 import { boundOf, carried, FAMILIES } from './g2-kit';
 import type { Carried } from './g2-kit';
@@ -79,6 +79,22 @@ function inkOf(word: Word, el: LayoutElement): [number, number] | null {
   const start = Math.round(word.align === 'left' ? word.rect.x : word.align === 'right' ? right(word.rect) - wide : word.rect.x + (word.rect.width - wide) / HALF);
   return [start + ink.left * fit, start + wide - ((word.tracking ?? 0) * word.sizePx + ink.right) * fit];
 }
+/**
+ * The ink of the price as the painter tells it now (the third helper's edit of clause (2) alone, by the second helper's yes of
+ * Dec 9, 2026, 1:16 AM MT; the lead's ruling (A) of Dec 8, 10:46 PM MT): a word the composer marks for its capitals, set in the
+ * middle, on one line, has the middle of its INK at the middle of its box, on the column the painter's own sum gives
+ * (src/ui/paint.ts `wordSpot`, src/ui/strip-words.ts `inkColumn`). `inkOf` for any other word.
+ */
+function inkAsPainted(word: Word, el: LayoutElement): [number, number] | null {
+  const ink = wordInk(word.text, word.sizePx, word.weight);
+  if (ink === null || word.caps !== true || word.align !== 'center' || word.lines !== 1) return inkOf(word, el);
+  const letters = oneLineWidth(word, el);
+  const fit = Math.min(1, word.rect.width / letters);
+  // The letters with no room after the last one, and the advance the canvas tells of them (`inkColumn`).
+  const bare = letters - (word.tracking ?? 0) * word.sizePx;
+  const start = inkColumn(word.rect, ink, bare, fit);
+  return [start + ink.left * fit, start + (bare + Math.min(0, ink.left + ink.right) - ink.right) * fit];
+}
 const middle = (box: readonly number[]): number => box[0]! + box[2]! / HALF;
 
 beforeAll(async () => {
@@ -113,7 +129,7 @@ beforeAll(async () => {
       const p = drawnOf(of, elements, whole(), pill).find((item) => item.kind !== 'text');
       const r = drawnOf(of, elements, whole(), rule).find((item) => item.kind !== 'text');
       const w = drawnOf(of, elements, whole(), amount).find((item): item is Word => item.kind === 'text');
-      const ink = w === undefined ? null : inkOf(w, amount);
+      const ink = w === undefined ? null : inkAsPainted(w, amount);
       const edge = pill.part === undefined ? undefined : EDGES[pill.part];
       const rim = edge?.flat_ends?.[1] ?? edge?.face?.[HALF];
       if (p === undefined || r === undefined || ink === null || edge === undefined || rim === undefined) { lost.push(`${place}: the price`); continue; }
