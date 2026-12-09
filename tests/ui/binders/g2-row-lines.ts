@@ -66,8 +66,8 @@ function bodyOf(paint: Paint, item: Word): { top: number; base: number } | null 
   return { top: first - stems * item.sizePx * fit, base: first + (lines - ONE) * line * fit };
 }
 
-/** A row plate with what it carries: the words on it as they say, and how far the middle of their body, taken together, stands off the middle of the plate's painted face (`off`, px; under nought is high; null where a word of it is not read). */
-export interface RowRead { texts: string[]; off: number | null; rect: Rect }
+/** A row plate with what it carries: the words on it as they say; how far the middle of their body, taken together, stands off the middle of the plate's painted face (`off`, px; under nought is high; null where a word of it is not read); and how far that body passes the face, over its top or under its foot (`out`, px; nought or less where it stands on the face). */
+export interface RowRead { texts: string[]; off: number | null; out: number | null; rect: Rect }
 
 /** Every row plate of a composed screen that carries words: what is drawn after the plate and inside it, up to the next row plate. Null where the table tells no face of the row's picture or a row is not laid by its picture. */
 export function rowsRead(paint: Paint, items: readonly Item[]): RowRead[] | null {
@@ -80,10 +80,9 @@ export function rowsRead(paint: Paint, items: readonly Item[]): RowRead[] | null
     const words = items.slice(at + ONE, end < NONE ? undefined : end).filter((item): item is Word => item.kind === 'text' && within(item.rect, plate.rect));
     if (words.length === NONE) continue;
     const bodies = words.map((word) => bodyOf(paint, word));
-    const on = plate.rect.y + (FACE.top * laid.scale + plate.rect.height - FACE.foot * laid.scale) / HALF;
-    const read = bodies.every((body) => body !== null)
-      ? (Math.min(...bodies.map((body) => body!.top)) + Math.max(...bodies.map((body) => body!.base))) / HALF - on : null;
-    out.push({ texts: words.map((word) => word.text), off: read, rect: plate.rect });
+    const [faceTop, faceFoot] = [plate.rect.y + FACE.top * laid.scale, plate.rect.y + plate.rect.height - FACE.foot * laid.scale];
+    const read = bodies.every((body) => body !== null) ? { top: Math.min(...bodies.map((body) => body!.top)), base: Math.max(...bodies.map((body) => body!.base)) } : null;
+    out.push({ texts: words.map((word) => word.text), off: read === null ? null : (read.top + read.base) / HALF - (faceTop + faceFoot) / HALF, out: read === null ? null : Math.max(faceTop - read.top, read.base - faceFoot), rect: plate.rect });
   }
   return out;
 }
