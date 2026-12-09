@@ -70,7 +70,7 @@ export const FEN_FRAME = `${MIRE_PART}/fen`;
 /**
  * The colours of the coded parts, MEASURED by the cut on each form's own take (assets-src/fx-mire/pieces/
  * index.json; held to it by tests/world/effects/mire.test.ts): pale, the middle colour of the brightest
- * yellow-green (the bubbles); murk, the middle colour of the purple (the pool of code where the pack holds no
+ * yellow-green (the bubbles' hearts); murk, the middle colour of the purple (the pool of code where the pack holds no
  * picture); deep, the middle colour of its darkest paint.
  */
 export const MIRE_CUT = {
@@ -91,8 +91,14 @@ export const MIRE = {
   bubbleWithin: 0.6,
   /** PICK: a bubble begins to swell no later than this share of the way from one tick to the next. */
   bubbleLate: 0.55,
-  /** PICK: a bubble's strength, a share of the pool's. */
-  bubbleAlpha: 0.75,
+  /**
+   * PICK: a bubble's strength, a share of the pool's. REV 1 (the game's own stills of Dec 9, 2026, both floors,
+   * computer and upright phone): at 0.75 and as a pale disc alone no bubble was seen on its pool, so a bubble is
+   * laid whole, as a dark drop of the take's own deep with a pale heart on it.
+   */
+  bubbleAlpha: 1,
+  /** PICK: the pale heart of a bubble, a share of the bubble's radius. */
+  bubbleHeart: 0.6,
   /** PICK: the Fen's swirl turns once in this many of the rules' tick times. */
   turnTickTimes: 24,
   /** PICK: let go, the base pool draws in to this share of its radius as it thins. */
@@ -175,7 +181,9 @@ export function plagueMire(book: FrameBook, settings: SettingsOf, facts: MireFac
       const size = r * (MIRE.bubbleFrom + (MIRE.bubbleTo - MIRE.bubbleFrom) * own(item.id, time, n, 2)) * eased((u - from) / (1 - from));
       if (!(size > 0)) continue;
       const a = own(item.id, time, n, 3) * TURN, d = r * MIRE.bubbleWithin * Math.sqrt(own(item.id, time, n, 4));
-      sink.add('disc', item.x + Math.cos(a) * d, item.y + Math.sin(a) * d, size, size, 0, paint.pale, strength * MIRE.bubbleAlpha);
+      const bx = item.x + Math.cos(a) * d, by = item.y + Math.sin(a) * d, heart = size * MIRE.bubbleHeart;
+      sink.add('disc', bx, by, size, size, 0, paint.deep, strength * MIRE.bubbleAlpha);
+      sink.add('disc', bx, by, heart, heart, 0, paint.pale, strength * MIRE.bubbleAlpha);
     }
   };
 }
