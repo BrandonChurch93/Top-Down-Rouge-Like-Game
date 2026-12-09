@@ -38,12 +38,8 @@ const SIXTH = 5;
 /**
  * NOT TO ITS END (MEASURED Dec 9, 2026, on main 988badfc: 72000 steps of a cap of 72000, the third fight begun
  * on tick 63427 and not ended): the clauses of the level's end are not asked of this ride (level.ts, `ends`).
- * The differences of the land's rule this ride shows today: expected fails until the cure.
  */
-landLevel(SIXTH, {
-  D6: (held) => it.fails('EXPECTED FAIL D6 (game-plan/ENEMIES-behaviours.md l.523, ENEMIES-elites.md l.143; the cure is the elites builder\'s, in src/sim/enemies/elites/play.ts, by restSite of the enemies builder\'s cure of D3 once that is merged under this line): the land\'s rule, the site\'s rest: a slowing patch laid on the site of one that stood before it is laid no sooner than the site\'s rest after the first one\'s end', held, BED_MS),
-  D3: (held) => it.fails('EXPECTED FAIL D3 (game-plan/ENEMIES-behaviours.md l.519, ENEMIES-elites.md l.143; the cure is enemies_builder\'s): the land\'s rule, D3: no slowing patch is laid where another slowing patch still waits or stands', held, BED_MS),
-}, 'kiter', false);
+landLevel(SIXTH, {}, 'kiter', false);
 
 /** The plan's words: her role (the level's row), her wolves' role and the heading of their card (l.141 "their plain Cut-in"), the lane's class. */
 const WARLORD = 'Warlord';
