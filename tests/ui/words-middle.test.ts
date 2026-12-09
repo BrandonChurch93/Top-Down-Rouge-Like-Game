@@ -302,6 +302,21 @@ describe('the verdict of a word on a frame the kit names a plate', () => {
     expect(rowsOf([piece(NAMED, tall), piece(PICTURE, beside), first, second]).rows.filter((r) => r.judged).map((r) => r.block)).toEqual([true]);
   }, LIMIT_MS);
 
+  it('one line on such a frame over a plate of the kit that stands clear under it (the label of a key over its button) is not judged against the whole face: it is a panel; beside the plate on its own rows it is judged', () => {
+    const top = tall.y + 10;
+    const label = onTall(word('ABC', top, top + BODY, 0, 120, 100));
+    const under = { x: 300, y: top + BODY + 20, width: 160, height: 40 };
+    const over = rowsOf([piece(NAMED, tall), piece(PLATE, under), label]);
+    expect(over.rows.filter((r) => r.judged)).toEqual([]);
+    expect(asideOf(over.aside)).toBe(1);
+    // The same plate on the rows of the word (a label beside its slider): one line of the frame, judged on its face.
+    const mid = onTall(word('ABC', middle - BODY / 2, middle + BODY / 2, 0, 120, 100));
+    const beside = { x: 300, y: middle - 20, width: 160, height: 40 };
+    expect(rowsOf([piece(NAMED, tall), piece(PLATE, beside), mid]).rows.map((r) => [r.judged, r.off, r.down])).toEqual([[true, false, 0]]);
+    // A picture of the kit clear under the word is no plate: the word is read in the room it leaves or on the face, and judged.
+    expect(rowsOf([piece(NAMED, tall), piece(PICTURE, under), label]).rows.filter((r) => r.judged).length).toBe(1);
+  }, LIMIT_MS);
+
   it('a line of several on such a frame that holds a plate of the kit too is not judged across, though it is set in the middle of its room: it stands in a column of the panel', () => {
     // Two lines set in the middle of a column at the right of the frame, a plate of the kit at its left; and the same two with a picture there, where each is judged across.
     const first = onTall(word('ABC', middle - 2 - BODY, middle - 2, 0, 340, 140));
