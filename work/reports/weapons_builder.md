@@ -47,6 +47,24 @@ THE LEAD'S ORDER OF 3:31 AM, POINT (4), "say which did": NO test of the folder h
 
 NOT DONE: the cure of the fault above (ordered at 3:57 AM as its own sha over this one: begun after this record); O1060 held by the lead's order; O158 waits on O154 and O156; the next weapon of the plan's list (Weapon 4, the Longbow) is not begun.
 
+## THE LONGBOW: THE LEAD'S TWO RULINGS OF 7:36 AM MT DEC 9 HELD BY TESTS (tests alone), AND HIS QUESTION ANSWERED
+
+Written at 08:03:08 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. This section stands below the first one of the file, above the Longbow's first record, for the same reason as that one.
+
+- THE SHA MEASURED: 7a476c8c150a5457ff8d35c942ea4f052de1163d, ONE commit over d5f70c9630c2676c849b94f4eb54b4ef1bf69e09 (the Longbow line; 889d53be and main 988badfcc1f3260a6bc346f61221a67cef699955 under it; 30de230f not under it; never rebased, never forced).
+- FILE (tests alone): tests/sim/weapons/longbow_clauses.test.ts, 308 to 327 tests (19 new). No line of src; no stored ride moves (STATED).
+- GAP 1 RULED ("THE ROWS HOLD AND l.302 GIVES WAY ... no cap is built"): 12 tests, each row under the most Attack speed, and under it with the Quiver at its last rank: the arrows alive at once are the arrows of a shot times the shots in flight, reckoned from the row's speed, w_longbow_range_L and the scaled cooldown (no number typed), and each test says the count in its name. THE FIGURE OF MY PROBE HOLDS AS A TEST: 2 at ranks 4 and 5 (a shot every 27 ticks, a flight of 32 and of 30), 8 with the Quiver; 1, 1, 1 at ranks 1 to 3 (4 with the Quiver); 3 evolved (6 with the Quiver). One premise test more: under the most Attack speed some row holds more shots than one in flight, with no gain none.
+- GAP 2 RULED ("AS BUILT STANDS ... the draw was made"): 6 tests, one a row: the foe in reach when the shot begins, a hair past the reach from the next tick through the tick of the release, back in reach on the tick after: no arrow on any tick until a whole cooldown and a draw after the first shot began, then the row's arrows.
+- PROVEN BY THROWAWAYS (a probe, STATED; each wrong line of longbow.ts put back, tree clean after): the release waiting for a foe in reach: 6 red of 327 (the six new); the cooldown given back when no arrow left: 6 red (the six); the reach doubled at the release: 15 red (the six among them); a cap of one shot alive: 6 red (four of the new at ranks 4 and 5, and two of the shots a cooldown apart).
+
+MEASURED on 7a476c8c, alone (tree clean before and after; free 2,286 MB after). BESIDE THE RUN, said: I read game-plan/BALANCE-weapons.md, src/sim/weapons/fireball.ts and frame.ts with sed and rg (four reads, for the Fireball); no test, no build, no git write, no other process of mine.
+- the 55 files as the data stands (0.75): 1,857 of 1,857, exit 0 (07:39:22 to 07:39:54); with the ONE line 1.00 laid at l.2758 of src/data/settings.json and put back: 1,857 of 1,857, exit 0 (07:39:54 to 07:40:24).
+- npx tsc --noEmit exit 0 (07:40:25 to 07:40:40); node tools/plan-values.mjs --check exit 0; npm run build exit 0 (07:40:40 to 07:41:13).
+- npx vitest run tests/sim/weapons: 127 files, 4,268 passed, 1 skipped, exit 0 (07:41:14 to 08:02:29).
+NOT RUN: the whole npm test (the whole vitest list), the folder at 1.00, npm run bots, node tools/replay.mjs, the play proof, the page.
+
+THE LEAD'S QUESTION ("is the foe picked when the draw begins and kept to the release, or picked anew at the release; and if the foe picked at the draw dies inside the draw while another stands in reach, does the arrow leave at the other"). STATED (read: longbow.ts, loose, calls nearestFirst on the tick of the release and keeps nothing from the draw's start; and a throwaway probe of mine on the six rows, held by no test): PICKED ANEW AT THE RELEASE. Nothing is kept from the draw's start but the shot itself. (a) A foe that was nearest when the draw began and is further off than another at the release: the arrow leaves at the other (ranks 1 to 5: 1 of 1; evolved: one at each of the two, the spare at the now nearer). (b) The foe of the draw's start gone inside the draw, another in reach and in view: every arrow leaves at the other (1 of 1; evolved 3 of 3). (c) Gone, and no other in reach: no arrow, the cooldown spent (the case of GAP 2).
+
 ## TESTS ALONE: THE CLAUSES OF THE LONGBOW'S PLAN LINES, EACH HELD BY A TEST (the lead's order of 5:46 AM MT Dec 9, said again 6:02 AM), AND THE RECORD OF THE RIDE-READING RUN ON 30de230f
 
 Written at 07:31:48 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. THIS SECTION STANDS BELOW THE FIRST ONE ON PURPOSE: the line of the gate's cure (30de230f) wrote its record at the top of this file, and a section laid here merges with it without a conflict.
