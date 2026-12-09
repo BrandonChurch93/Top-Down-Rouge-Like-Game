@@ -108,9 +108,13 @@ const stateOf = (r: Ride): State => r as unknown as State;
 const BEFORE_LAST = Array.from({ length: plan?.last ?? 0 }, (_, i) => i);
 /** The scene's picture: it asks for the looks of the bodies it draws. */
 const draw = (bodies: readonly { look: string; form: string }[] = []): boolean[] => bodies.map((b) => lookFor('enemy', b.look, b.form) !== null);
-/** One picture of the page: the call, the sending of what it gives back, the scene's drawing. */
-function picture(door: WorldDoor, r: Ride, bodies: readonly { look: string; form: string }[] = []): { sent: string[]; drawn: boolean[] } {
-  const due = door.tend!(LEVEL, stateOf(r));
+/**
+ * One picture of the page: the call, the sending of what it gives back, the scene's drawing. `rest` is the
+ * page's word that the standing screen stands at rest (a hand whose input has opened, the Treasure show past
+ * its reveal, a prompt): where a test does not say it, a screen that stands rests.
+ */
+function picture(door: WorldDoor, r: Ride, bodies: readonly { look: string; form: string }[] = [], rest: boolean = r.run.overlay !== null): { sent: string[]; drawn: boolean[] } {
+  const due = door.tend!(LEVEL, stateOf(r), rest);
   for (const sheet of due) door.carded(sheet);
   return { sent: sheetsOf(due), drawn: draw(bodies) };
 }
@@ -270,7 +274,129 @@ describe('the door: a staged level in the played game', () => {
     expect(picture(door, r).sent).toEqual([]);
     r.run.pause = null;
     r.run.overlay = 'chest';
+    // the next screen: its first picture at rest is shown, the sheets go in the one after
+    expect(picture(door, r).sent).toEqual([]);
     expect(picture(door, r).sent).toEqual(LATE);
+  });
+
+  it('(b) AT REST: under a screen that does not yet rest (a hand in its entrance, the Treasure show revealing) the middle groups leave and the lord\'s group is decoded, and NOTHING IS SENT; the sheets are sent in the first picture the page says the screen rests, all in that picture', async () => {
+    const door = await begun();
+    const r = ride(BEFORE_LAST);
+    picture(door, r);
+    r.run.overlay = 'hand';
+    picture(door, r, [], false);
+    expect(holdsNone(onCard(door), EARLY)).toBe(true);
+    await settle();
+    expect([...decoded].filter((f) => LATE.includes(f)).sort()).toEqual(LATE);
+    const MOVING = 60;
+    for (let i = 0; i < MOVING; i += 1) expect(picture(door, r, [], false).sent).toEqual([]);
+    // the first picture at rest is drawn and shown; the sheets go in the picture after it
+    expect(picture(door, r, [], true).sent).toEqual([]);
+    expect(picture(door, r, [], true).sent).toEqual(LATE);
+    expect(picture(door, r, [], true).sent).toEqual([]);
+    expect(draw([LORD])).toEqual([true]);
+    expect(door.faults()).toEqual([]);
+  });
+
+  it('(b) AT REST: a page that says nothing of rest has not said the screen rests: nothing is sent under it', async () => {
+    const door = await begun();
+    const r = ride(BEFORE_LAST);
+    r.run.overlay = 'chest';
+    expect(door.tend!(LEVEL, stateOf(r))).toEqual([]);
+    expect(door.tend!(LEVEL, stateOf(r))).toEqual([]);
+    await settle();
+    expect([...decoded].filter((f) => LATE.includes(f)).sort()).toEqual(LATE);
+    const SILENT = 10;
+    for (let i = 0; i < SILENT; i += 1) expect(door.tend!(LEVEL, stateOf(r))).toEqual([]);
+    expect(picture(door, r, [], true).sent).toEqual([]);
+    expect(picture(door, r, [], true).sent).toEqual(LATE);
+  });
+
+  it('(b) AT REST, THE PICTURE AFTER: the first picture the page calls at rest sends nothing, so that it is drawn and shown; the sheets go in the next one, and what stands on the glass through the long picture is the screen at rest', async () => {
+    for (const screen of ['hand', 'chest', 'revive'] as const) {
+      const door = await begun();
+      const r = ride(BEFORE_LAST);
+      picture(door, r);
+      r.run.overlay = screen;
+      picture(door, r, [], false);
+      await settle();
+      expect(picture(door, r, [], false).sent, screen).toEqual([]);
+      expect(picture(door, r, [], true).sent, screen).toEqual([]);
+      expect(picture(door, r, [], true).sent, screen).toEqual(LATE);
+      door.leave(LEVEL);
+    }
+  });
+
+  it('(b) AT REST, THE PICTURE AFTER: a screen that rests from its first picture (a prompt) sends in its second, and one that has rested for long sends in the picture the sheets stand in', async () => {
+    const door = await begun();
+    const r = ride(BEFORE_LAST);
+    picture(door, r);
+    r.run.overlay = 'revive';
+    // the prompt's first picture: at rest, the middle groups leave; nothing can be sent yet
+    expect(picture(door, r, [], true).sent).toEqual([]);
+    expect(picture(door, r, [], true).sent).toEqual([]);
+    await settle();
+    // the picture before stood at rest: the sheets go in the first picture they stand in
+    expect(picture(door, r, [], true).sent).toEqual(LATE);
+  });
+
+  it('(b) AT REST, THE PICTURE AFTER: a rest of one picture alone is no rest, and it is counted anew (at rest, moving again, at rest, at rest)', async () => {
+    const door = await begun();
+    const r = ride(BEFORE_LAST);
+    picture(door, r);
+    r.run.overlay = 'hand';
+    picture(door, r, [], false);
+    await settle();
+    expect(picture(door, r, [], true).sent).toEqual([]);
+    expect(picture(door, r, [], false).sent).toEqual([]);
+    expect(picture(door, r, [], true).sent).toEqual([]);
+    expect(picture(door, r, [], true).sent).toEqual(LATE);
+  });
+
+  it('(b) AT REST, THE PICTURE AFTER: the rest of one screen is not the rest of the next: a screen that fell and one that stands in the picture after sends nothing in its first picture', async () => {
+    const door = await begun();
+    const r = ride(BEFORE_LAST);
+    picture(door, r);
+    r.run.overlay = 'hand';
+    picture(door, r, [], true);
+    picture(door, r, [], true);
+    r.run.overlay = null;
+    expect(picture(door, r).sent).toEqual([]);
+    await settle();
+    expect(picture(door, r).sent).toEqual([]);
+    r.run.overlay = 'revive';
+    expect(picture(door, r, [], true).sent).toEqual([]);
+    expect(picture(door, r, [], true).sent).toEqual(LATE);
+  });
+
+  it('(b) AT REST: a screen that fell before it rested sent nothing; the sheets wait for the next screen that rests', async () => {
+    const door = await begun();
+    const r = ride(BEFORE_LAST);
+    picture(door, r);
+    r.run.overlay = 'hand';
+    picture(door, r, [], false);
+    await settle();
+    expect(picture(door, r, [], false).sent).toEqual([]);
+    r.run.overlay = null;
+    const RUNNING = 60;
+    for (let i = 0; i < RUNNING; i += 1) expect(picture(door, r).sent).toEqual([]);
+    r.run.overlay = 'chest';
+    expect(picture(door, r, [], false).sent).toEqual([]);
+    expect(picture(door, r, [], true).sent).toEqual([]);
+    expect(picture(door, r, [], true).sent).toEqual(LATE);
+  });
+
+  it('(b) AT REST: the page\'s word makes no screen: said on a running field and under the Pause it sends nothing', async () => {
+    const door = await begun();
+    const r = ride(BEFORE_LAST);
+    picture(door, r);
+    r.run.overlay = 'hand';
+    picture(door, r, [], false);
+    await settle();
+    r.run.overlay = null;
+    expect(picture(door, r, [], true).sent).toEqual([]);
+    r.run.pause = 'player';
+    expect(picture(door, r, [], true).sent).toEqual([]);
   });
 
   it('(c) the Ogre\'s group leaves only when the scene asks no line of it: his death is drawn whole', async () => {
@@ -380,27 +506,101 @@ describe('the door: a staged level in the played game', () => {
     expect(holds(onCard(door), LATE)).toBe(true);
   });
 
-  it('THE LAST RESORT: with no screen, one warning\'s length before the lord\'s hour the middle groups leave and the decode begins; the sheets are sent at the picture of the warning\'s first step', async () => {
+  it('THE LAST RESORT: with no screen, one warning\'s length before the lord\'s hour the middle groups leave and the decode begins; the lord\'s sheets are sent ONE A PICTURE as decoded, inside the warning\'s length: no one picture sends more than one sheet, and all are on the card before his hour', async () => {
     const door = await begun();
     const r = ride(BEFORE_LAST);
     const due = ticksOf(plan.atS) - ticksOf(plan.leadS);
+    const late = askedLate().length;
     r.clock.wave = due - 1;
     picture(door, r);
     picture(door, r);
     expect(holds(onCard(door), EARLY)).toBe(true);
     r.clock.wave = due;
-    expect(picture(door, r).sent).toEqual([]);
+    const sent: string[][] = [picture(door, r).sent];
     expect(holdsNone(onCard(door), EARLY)).toBe(true);
     await settle();
     expect([...decoded].filter((f) => LATE.includes(f)).sort()).toEqual(LATE);
-    // decoded, and held back while the field runs
-    r.clock.wave = ticksOf(plan.atS) - 1;
-    expect(picture(door, r).sent).toEqual([]);
-    // the warning's first step: the lord's fight stands; his sheets are given back before the scene draws him, all in that picture
+    // every picture of the warning's length before his hour, on a running field
+    for (let i = 1; i < ticksOf(plan.leadS); i += 1) { r.clock.wave = due + i; sent.push(picture(door, r).sent); }
+    expect(Math.max(...sent.map((x) => x.length))).toBe(1);
+    expect(sent.flat().sort()).toEqual(LATE);
+    // a sheet a picture from the first picture after the decode, no picture between
+    expect(sent.map((x, i) => (x.length > 0 ? i : -1)).filter((i) => i >= 0)).toEqual(LATE.map((_, i) => 1 + i));
+    expect(holds(onCard(door), LATE)).toBe(true);
+    // the warning's first step: the lord's fight stands; nothing is left to send, and the scene draws him
+    r.clock.wave = ticksOf(plan.atS);
     r.boss = { fight: plan.last };
     const first = picture(door, r, [LORD]);
-    expect(first.sent).toEqual(LATE);
+    expect(first.sent).toEqual([]);
     expect(first.drawn).toEqual([true]);
+    // the net was asked for nothing
+    expect(askedLate().length).toBe(late);
+    expect(door.faults()).toEqual([]);
+  });
+
+  it('THE LAST RESORT: what is not yet sent at the warning\'s first step is sent in that picture, before the scene draws him: no picture missing', async () => {
+    const door = await begun();
+    const r = ride(BEFORE_LAST);
+    picture(door, r);
+    r.clock.wave = ticksOf(plan.atS) - ticksOf(plan.leadS);
+    picture(door, r);
+    await settle();
+    const one = picture(door, r).sent;
+    expect(one.length).toBe(1);
+    r.boss = { fight: plan.last };
+    const first = picture(door, r, [LORD]);
+    expect([...one, ...first.sent].sort()).toEqual(LATE);
+    expect(first.sent.length).toBe(LATE.length - 1);
+    expect(first.drawn).toEqual([true]);
+  });
+
+  it('THE LAST RESORT: a screen that rests in the middle of it takes what is left in one picture, the one after its first at rest; one that does not rest takes nothing', async () => {
+    const door = await begun();
+    const r = ride(BEFORE_LAST);
+    picture(door, r);
+    r.clock.wave = ticksOf(plan.atS) - ticksOf(plan.leadS);
+    picture(door, r);
+    await settle();
+    const one = picture(door, r).sent;
+    expect(one.length).toBe(1);
+    r.run.overlay = 'hand';
+    expect(picture(door, r, [], false).sent).toEqual([]);
+    expect(picture(door, r, [], false).sent).toEqual([]);
+    expect(picture(door, r, [], true).sent).toEqual([]);
+    const rest = picture(door, r, [], true).sent;
+    expect([...one, ...rest].sort()).toEqual(LATE);
+    expect(rest.length).toBe(LATE.length - 1);
+  });
+
+  it('THE LAST RESORT is no work under the Pause: while it stands nothing leaves, nothing is decoded and nothing is sent; the work goes on at the Resume', async () => {
+    const door = await begun();
+    const r = ride(BEFORE_LAST);
+    picture(door, r);
+    r.clock.wave = ticksOf(plan.atS) - ticksOf(plan.leadS);
+    r.run.pause = 'player';
+    const PAUSED = 60;
+    for (let i = 0; i < PAUSED; i += 1) expect(picture(door, r).sent).toEqual([]);
+    await settle();
+    expect(holds(onCard(door), EARLY)).toBe(true);
+    expect(holdsNone(decoded, LATE)).toBe(true);
+    expect(destroyed).toEqual([]);
+    // the Resume: the middle groups leave, the decode begins
+    r.run.pause = null;
+    picture(door, r);
+    picture(door, r);
+    expect(holdsNone(onCard(door), EARLY)).toBe(true);
+    await settle();
+    const one = picture(door, r).sent;
+    expect(one.length).toBe(1);
+    // a Pause in the middle of the sending: nothing more is sent until the Resume
+    r.run.pause = 'player';
+    for (let i = 0; i < PAUSED; i += 1) expect(picture(door, r).sent).toEqual([]);
+    r.run.pause = null;
+    const sent = [...one];
+    for (let i = 1; i < LATE.length; i += 1) { const next = picture(door, r).sent; expect(next.length).toBe(1); sent.push(...next); }
+    expect(sent.sort()).toEqual(LATE);
+    // the lord at the gate waits for no Pause either: the net
+    expect(picture(door, r).sent).toEqual([]);
   });
 
   it('THE LAST RESORT: the leaving on a running field one group a picture, where that way is held', async () => {

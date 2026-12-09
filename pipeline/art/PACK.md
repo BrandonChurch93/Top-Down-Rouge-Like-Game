@@ -63,7 +63,7 @@ The name is `art`, not `pack` (the lead's word of 1:30 AM MT: kit/05-ARCHITECTUR
 | `size.px`, `size.setting`, `size.times` | `px` pixels of the source stand for `times` (1 if absent) times the setting of `src/data/settings.json`, which must be a length in L. No number of the game is typed. |
 | `size.L`, `size.pick` | for a look value the data does not hold: `px` pixels stand for `L`; `pick` must say why, with a file and a line, or the part is refused. |
 | `size.upTo` | optional: a second setting in L. The picture is also drawn for things up to that size (an elite of the same look), so the pack keeps more pixels, never more than the source has. |
-| `size.closer` | optional: the name of a start of the view, `"field_zoom_start"` (a plain number of `src/data/settings.json` above 0 and not over 1). The part is cut at the pack's size OVER that value, so the field's closest view draws it at its own pixels and does not enlarge it. The source must hold that many pixels a L, or the part is refused by name. See "The closer view". |
+| `size.closer` | optional: the name of a start of the view, `"field_zoom_start"` (a plain number of `src/data/settings.json` above 0 and not over 1). The part is cut at the pack's size OVER that value, so the field's closest view draws it at its own pixels and does not enlarge it. The source must hold that many pixels a L, or the part is refused by name. Or the name of a LIST of such starts, `"field_zoom_start_choices"`: the LEAST row of the list is taken, so the part is cut for the closest view of any start a ride may begin at (the five status marks). See "The closer view". |
 | `anchor` | the point of the picture that lies on the thing's x, y of the rules, its place on the ground. `"feet"`: the middle of the paint across (the alpha's centre of mass), the lowest painted row. `"centre"` (default): the middle of the painted box. `[x, y]`: pixels of the source file from its top left; in a `sheet`, of one cell. A frame may carry its own. |
 | `from` | THE MARK (the partner's ruling of 1:16 AM MT): the tool's untouched file, or a list of them, that the frames were made from, inside the part's folder (`original/...`). On the part for all its frames, or on a frame for that frame. The pack reads the file only to take its sha256; it never writes it. A frame with no `from` is refused. |
 | `edge` | optional, one word: `"baked"`. The dark edge of the part's bodies is painted into each key by its painter's script (the edge and the key on the key's own canvas), so the part lists NO frame named `edge-...`; the packer refuses such a frame on such a part, and any other word. The packer changes no pixel for it: it carries the word to `pack.json parts{}.edge`, and `frameInfo(name)` says `baked: true` on every frame of the part, so a painter draws the key alone. Absent: the edge, where the part has one, is a frame of its own (`edge-<key>`), as before the word. PICK (the lead's ruling of Dec 6, 2026, 12:49 AM MT, the bodies builder's way 5b: "behind one word of the pack that says whether the edge of a body is baked or a frame of its own, so every other body draws as today"; tests/world/sheets/baked.test.ts). To undo: take the word out of the part and list its `edge-` frames again. |
@@ -157,6 +157,8 @@ THE WORD OF THE CLOSER CUT, BUILT (the lead's row of Dec 5, 2026, 11:22 PM MT; h
 
 A CLOSER CUT THAT WAITS (Dec 6, 2026, 3:48 AM MT, the sheets builder's pick mailed to the lead; his line of 2:46 AM MT: nothing rides a landing that takes the ledger's peak over 297.0 MB on the built tree): `pipeline/art/held.json`, `"closer_waits"`, a list of `{ "part", "why" }`. The part keeps its word in its part.json, its painter's file; `npm run art` cuts it at the pack's own size and pack.json tells no `closer` of it, so the drawing reads the size the pack holds. A row that names a part with no word is a fault of the packer. Today one row: `props-la1`. MEASURED on the join of T51 by `node src/app/doorways/picture-memory.mjs`: 297,177,696 B with land 1's props at the closer cut, over the line by 177,696 B. The row leaves when the tool reads the room on the built tree. Held by tests/world/sheets/close.test.ts.
 
+THE WORD ALSO TAKES THE LIST OF THE STARTS, AND THE FIVE STATUS MARKS GO INTO `common` PIXEL FOR PIXEL (Dec 8, 2026; the lead's order of 8:57 AM MT: "the five frames status-mark/<look> (bleed, burn, chill, rot, shock) entered with a pack that every land loads, your pick which"; his ruling of 9:18 AM MT on my lines of 9:12 and 9:13 AM: the pack `common`, no sheet added, "THE FIVE GO IN PIXEL FOR PIXEL BY YOUR WAY (A): the packers word closer also takes field_zoom_start_choices and reads its least row by name", the folder `assets-src/status-mark/` mine). WHY: the marks painter's cut is held to "cut at no fewer px a length than the closest view of any window draws it" (kit/PROGRESS.md l.1284, as tests/world/marks/status-pictures.test.ts l.9 quotes it): it lies at the pack's size over the least row of `field_zoom_start_choices`, which is MORE than the pack's size over `field_zoom_start`, the one start the word took. With the old word the packer would have made each mark smaller once (bleed 32x48 to 29x43, MEASURED in a scratch pack) and a ride begun at the least start would have drawn it enlarged. THE WORD NOW: `"closer"` names a plain number above 0 and not over 1, as before, OR a list of such numbers, whose least row is taken (`startOf()` of pipeline/art/pack.mjs); every other row is refused by the part's name. No number is typed. NO OTHER PART MOVES: no part named a list (it was refused), and a part that names the one start is cut as before; MEASURED (the report of Dec 8): of 395 files under public/assets the two of `common` alone are other bytes, and the 301 older frames of `common` keep their pixels' sizes and their lengths. THE PART: `assets-src/status-mark/` is laid by `node pipeline/art/dev/status-mark.mjs` from the marks painter's list `assets-src/marks/status/pack.json` (which five, the file and the sha256 of each, the references each was cut from, his px a L): COPIES of his five cuts and of the two references, since the packer takes a part's files from the part's own folder alone. His files stay the ones of record; after a recut of his, the script lays the copies anew (`--check` says where they differ) and `npm run art` packs them. tests/world/sheets/status-marks.test.ts holds the copies to his files byte for byte and the frames of the shipped sheet to his cuts pixel for pixel. Working pictures, not approved. To undo: take the folder out and run `npm run art`; the word's list may stay, it changes no part that does not say it.
+
 THE EIGHT REGULARS OF LAND 1 AT THE CLOSER CUT (Dec 7, 2026, 9:53 PM MT; the lead's ruling of 9:35 PM MT on the forecast of 9:22 PM: "THE CLOSER CUT ... YES, hand it in for the round after as ONE sha over the pack 4ee5ee4a"). The eight rows of `closer_waits` have left `pipeline/art/held.json` (the Ogre-Knight, the Brigand Crossbowman, the Siege Sapper, the Battering Rammer, the Warhorn Herald, the Rookery Gargoyle, the Carrion Crow Swarm, the Camp Looter), and the list is empty: every part of land 1 that says the word is cut at 131.38 px a L, with the Boar Raider and the Gargoyle Hound of before. No part.json is touched and no picture is made anew: `npm run art` cuts the same originals denser. MEASURED on the pack: the eight groups 6,458,368 B of picture memory before and 11,370,496 B after (4,912,128 B more); land 1's pack 194,996,368 B and 199,908,496 B; its files 39,271,700 B and 40,454,530 B; eight sheets and `pack.json` written, no other file of `public/assets/`. MEASURED by `node src/app/doorways/picture-memory.mjs` on the tree: the peak 286,499,440 B before and 291,411,568 B after, with LA1.10; by level in `pipeline/art/LEVELS.tsv`. NOT cut closer: the two tougher pictures that are painted (`body-la1-brigand-crossbowman-tougher`, `body-la1-warhorn-herald-tougher`: their part.json says no word, their painter's file), the giants, the bosses and the lord (the lead's ruling of Dec 6, 6:26 AM MT: "Giants, bosses, the lord: never"). The sheet, today beside the closer cut in the four windows at true size: `pipeline/art/proof/Dusk Knight - the 8 bodies of land 1 today beside the closer cut, the four windows at true size - 4598x1677.png`, its record `pipeline/art/proof/closer-eight-sheet.json`, made by `src/world/sheets/dev/closer-eight-still.mjs` (once on each tree) and `closer-eight-sheet.py`.
 
 Same bytes on every run: no clock, no random number, a fixed order (by size, then by name), colour under a clear pixel set to 0. MEASURED by the test "gives the same bytes on a second run". STATED: the WebP bytes are those of this machine's libwebp; another version may write other bytes for the same pixels, so the check compares the committed files with `pack.json` and encodes nothing.
@@ -228,7 +230,8 @@ NOT DONE: the app leaves a level before it enters the next (`WorldBoot.begin` of
 
 RULED by the lead, Dec 7, 2026 (9:35 PM MT, (b): "STAGED LOADING: YES ..., in your narrow form, on LA1.10 alone";
 11:33 PM, the form and the test rows (a) to (f); 11:40 PM, the contract and the last resort; 11:43 PM, the way
-back). The door's own words are in `src/world/index.ts` (THE STAGES OF A LEVEL) and `src/world/sheets/levels.ts`
+back; Dec 8, 12:30 AM, not under the Pause; 2:35 AM, the screen at rest and the last resort one sheet a
+picture). The door's own words are in `src/world/index.ts` (THE STAGES OF A LEVEL) and `src/world/sheets/levels.ts`
 (`STAGED`, `stagesOf`); `tests/world/sheets/staged.test.ts` holds every line below.
 
 No two fights stand at once (game-plan/ENEMIES-bosses.md l.117; GAME-PLAN-exact-rules.md l.81), so the bodies of
@@ -241,7 +244,7 @@ anything else of the level needs stands the whole level.
 |---|---|---|
 | the first stage | the base and every group of the level but `late` | from the level's start |
 | the turn | `early` leaves; `late` is decoded from its kept bytes | once every fight before the last is in the state's `fightsDone`, at the first picture where the scene asked for no look of `early` for a whole picture AND a hand, a chest or a prompt stands (`run.overlay`; NOT the Pause, see below) |
-| the last stage | the base and every group of the level but `early` | `late`'s sheets are given back to be sent at the first picture such a screen stands in, and at the picture of the lord's warning's first step at the latest |
+| the last stage | the base and every group of the level but `early` | `late`'s sheets are given back to be sent, all in one picture, at the picture after the first one such a screen STANDS AT REST in (the page's word, see below); by the last resort one a picture inside the lord's warning's length; and at the picture of the warning's first step at the latest |
 
 - **The bytes.** The files of `early` and `late` are fetched with the level and kept packed (`LoadedPack.keep`:
   a Blob a file, plain memory, no picture memory) for the level's whole stay; a kept group is decoded from its
@@ -249,9 +252,24 @@ anything else of the level needs stands the whole level.
   the net for nothing. A level that is not staged keeps no bytes.
 - **No card work on a running field.** The leaving and the sending are done under a standing screen. THE LAST
   RESORT, where no such screen stood: one warning's length (`lord_entry_warning_s`, by name) before the lord's
-  hour (`at_s` of the last fight, by name) `early` leaves and the decode begins; at the picture of the warning's
-  first step the sheets are sent, before the scene draws it (ENEMIES-lords.md l.26: the lord stands at the gate
-  from the warning's first step).
+  hour (`at_s` of the last fight, by name) `early` leaves and the decode begins; the sheets are given back ONE A
+  PICTURE once they are decoded, inside the warning's length, so that no one picture of a running field carries
+  them all (the lead, Dec 8, 2:35 AM, (3); the group stands as one, the loader's answer, and its sheets then go
+  a picture each); what is not yet sent at the picture of the warning's first step is sent in that picture,
+  before the scene draws it (ENEMIES-lords.md l.26: the lord stands at the gate from the warning's first step).
+  A screen that rests in the middle of it takes what is left in one picture. While the Pause stands no work of
+  the last resort is done (the wave clock stands there too): it goes on at the Resume.
+- **The screen at rest** (the lead, Dec 8, 2:35 AM, (2)). The sending under a screen is one long picture (STATED:
+  0.5 to 0.9 s on a software card); under a Level Up hand it fell in the middle of the hand's entrance, which
+  stood still for it. So the sending waits until the screen stands at rest: a hand whose input has opened (its
+  entrance, choice and swap over), the Treasure show past its reveal, a prompt at once. The hand's film is
+  counted by the page (src/app/hand-moment), not held in the state: the page says it, the third thing of
+  `tend(level, state, atRest)`. PICK: the sheets go in the picture AFTER the first one the page calls at rest (a
+  prompt's too): what stands on the glass through a long picture is the picture before it, and sent in the first
+  picture at rest the sheets held the last frame of the hand's entrance there (STATED by the probe's strip). The
+  first picture at rest is drawn and shown, then the sheets go. The leaving of `early` and the decode do not wait for it. A screen that fell
+  before it rested sent nothing; a page that says nothing has not said the screen rests. NOT BUILT, the next step
+  if a real device or Brandon's eye shows a stand-still: one sheet a picture under the screen too.
 - **Not under the Pause.** The picture after a long one is a stalled frame (src/app/frame-clock.ts, `next`);
   under a hand, a chest or a prompt the page tells the rules nothing of it (src/app/core.ts, `standsUnder`), under
   a Pause that stands it does, and a Resume pressed during the long picture is taken back by it (STATED by
@@ -259,13 +277,14 @@ anything else of the level needs stands the whole level.
   ride that meets none of them goes by the last resort. Opened only by the lead's word on that stall.
 - **No picture ever missing.** A look of a staged group asked for while its group is not there is asked for in
   that asking (`sight`) and its sheets are given back as soon as they stand, whatever the field does.
-- **The stage is read from the state alone** (`fightsDone`, `boss`, `clock.wave`, `run.overlay`): a
+- **The stage is read from the state alone** (`fightsDone`, `boss`, `clock.wave`, `run.overlay`, `run.pause`): a
   ride taken up after the Ogre's death loads `late` at the start and not `early`. The same level again (Retry,
   Restart) after the turn is brought back to the first stage from the kept bytes, by the door's `enter` (awaited
   before the ride's first step) or, where the page did not enter again, at the new ride's first `tend`.
-- **The contract with the page** (`WorldDoor.enter(level, shown, ride)` and `WorldDoor.tend(level, state)`): the
-  played game hands the ride's state (null at the press) at every beginning of a ride and calls `tend` once a
-  picture before the scene is drawn, sending what it gives back and telling `carded`. The answer of `enter` is
+- **The contract with the page** (`WorldDoor.enter(level, shown, ride)` and `WorldDoor.tend(level, state, atRest)`):
+  the played game hands the ride's state (null at the press) at every beginning of a ride and calls `tend` once a
+  picture before the scene is drawn, with its word whether the standing screen rests, sending what it gives back
+  and telling `carded`. The answer of `enter` is
   waited for before the ride's first step and the page's clock begins anew at it (the picture its sheets are
   sent in is a first picture of `src/app/frame-clock.ts`: no step, the card waited for). THE DRIVEN DRIVE HANDS
   NOTHING: with no third thing the level is loaded whole, as before, and `tend` gives nothing.

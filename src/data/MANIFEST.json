@@ -19,7 +19,8 @@
       "kit/addenda/044-the-level-up-paint-keeps-time.md",
       "kit/addenda/045-the-chests-show-on-a-darker-ground.md",
       "kit/addenda/047-a-hits-pulse-is-warm-white.md",
-      "kit/addenda/049-the-censers-smoke-outside-a-mark-is-set-at-0-45.md"
+      "kit/addenda/049-the-censers-smoke-outside-a-mark-is-set-at-0-45.md",
+      "kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md"
     ],
     "addendaSetAnew": [
       {
@@ -154,7 +155,7 @@
       "textKeys": 79
     },
     "placeholders": 58,
-    "planFilesRead": 81,
+    "planFilesRead": 82,
     "planSettingsBeforeOverrides": 1114,
     "planTableRows": 4690,
     "planTables": 370,
@@ -163,7 +164,7 @@
       "relics": 12
     },
     "settingRowsWithNoSetting": 13,
-    "settings": 1358,
+    "settings": 1359,
     "settingsByFile": {
       "game-plan/BALANCE-build.md": 90,
       "game-plan/BALANCE-feel.md": 129,
@@ -206,14 +207,15 @@
       "kit/addenda/044-the-level-up-paint-keeps-time.md": 4,
       "kit/addenda/045-the-chests-show-on-a-darker-ground.md": 1,
       "kit/addenda/047-a-hits-pulse-is-warm-white.md": 1,
-      "kit/addenda/049-the-censers-smoke-outside-a-mark-is-set-at-0-45.md": 1
+      "kit/addenda/049-the-censers-smoke-outside-a-mark-is-set-at-0-45.md": 1,
+      "kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md": 1
     },
-    "settingsFromAddenda": 77,
+    "settingsFromAddenda": 78,
     "settingsFromProse": 167,
     "settingsFromSentences": 349,
     "settingsFromTables": 765,
     "settingsNotParsed": 24,
-    "settingsParsed": 1334,
+    "settingsParsed": 1335,
     "soundCues": 1356,
     "soundEnds": {
       "byHand": 16,
@@ -368,7 +370,7 @@
     },
     "wordOverrideRows": 1
   },
-  "dataSetHash": "181cd31fb484a4a1ca2601bd66e3158131e0d678f67d61f6d64cdd7f1370223b",
+  "dataSetHash": "0147251edfa00ea45c7914f4270b10c3afccd85b8761c5821986d469b2a330ef",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -421,7 +423,7 @@
     "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
-    "provenance/settings.json": "f02280b49dcc2ac1dfdee32e362f6605cd21d7ddf6716f198db9f49f0944d8d9",
+    "provenance/settings.json": "54ca70ed15b78a66e83ada7636cdb34604715e4510d47ad4d23b44e78f76d14f",
     "provenance/sound-ends.json": "a313226beac237f410789036cac98526e06ece12682c6cd5311d786242f3db6c",
     "provenance/sound-triggers.json": "a01756037a147236a8c3323d870888c7f2706485f18d43cd349fbe5bbc06585c",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
@@ -432,7 +434,7 @@
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
-    "settings.json": "d0c35d86ce3fa2cfad23eddb50e2a0373bebf0bb441d9b346b9e3857166631cd",
+    "settings.json": "13c34ea65d62684ca2ac16bf0cbde8a97433d709b4d0a565bcb7438dff6ff041",
     "sound-ends.json": "213c94c81e00c782ad8564eea6b08bc958c74c0ededfb5f71799edf9a12c235c",
     "sound-triggers.json": "0f98c0b78f6b69731444c546aa39957e296b122bc29a96eb7df7733da3b512ca",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
@@ -462,7 +464,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "25172ba193dcd44531563610de9bb64af0b85f9a9a727d8316b112624d16194a",
+  "provenanceHash": "8c12f5c3151b44f43e9230c6d89a218ed534fe2b0423d3cef21dfd7736639a55",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -819,6 +821,11 @@
       "bytes": 7285,
       "sha256": "e7b3e9bcb0dd65f76efe45f811d0656b72164a9c80ef70433c053dab673e9a64"
     },
+    "kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md": {
+      "atPlanCommit": false,
+      "bytes": 6793,
+      "sha256": "72a1bd0c091d32dba5830b5bd0cbd67e4cb4a84333a67ba98a730bedf166f03d"
+    },
     "references/kit/kit_parts.json": {
       "atPlanCommit": true,
       "bytes": 144020,
@@ -884,7 +891,7 @@
     "plan-tables.ts": "1fc029e56a0367a7386cf09037c680cd6f39039ceaba93d091d1dd4fa2967833",
     "relics.ts": "721b63bead03def01dc26844cf0156018ce50199a1886ab5fbdc2596310c0973",
     "rosters.ts": "c1832ee7b490792e2fc9bb1ad3b18bf3f086da1099cad4f9c70330d6078d59d1",
-    "settings.ts": "7c0a8fe40f640fd0ea6fdc751d64275e91816800c61fb2ac25b410bb754ce049",
+    "settings.ts": "b6582b60aa704f9e2ea1083955370f5c9494ce936a17ffdb686b31a840aeaa5b",
     "sound-ends.ts": "b6e092484ef7a6b7133e82e436b78fcf4040d308663b997e91360e174f439ae3",
     "sound-triggers.ts": "784650bb76474f18a13ecd3bc989efe0beca7ddf141e784797d7bcc5eb1ea2e2",
     "sound.ts": "910f790f17177abde85e4c68667b78fc4f6bacde4b1a55c04c1f40000cda610b",

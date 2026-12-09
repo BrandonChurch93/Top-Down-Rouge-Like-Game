@@ -1,0 +1,229 @@
+{
+ "body": "Giant Marble Acolyte",
+ "tree": "the game's code of bd602b0d over main d84a114e, a giant capped",
+ "sheets": [
+  {
+   "file": "Dusk Knight - Giant Marble Acolyte at play, the game's code of bd602b0d over main d84a114e, a giant capped, wide and upright phone, level LA8.4, 100 and 300 percent - 4872x2306.jpg",
+   "bytes": 1137634,
+   "sha256": "a042c58dc1acafa06221a3f205f9952baae5578fd5bd15aab7955d25bbf9bb78"
+  }
+ ],
+ "windows": [
+  {
+   "window": "wide",
+   "level": "LA8.4",
+   "seed": "0",
+   "tree": "752ce989099d5164c24d8b61aed28548e367abc4",
+   "rides": [
+    "ab17ca7733de"
+   ],
+   "boxes": [
+    [
+     971,
+     484,
+     1186,
+     679
+    ],
+    [
+     1203,
+     486,
+     1418,
+     681
+    ],
+    [
+     1203,
+     486,
+     1418,
+     681
+    ],
+    [
+     1203,
+     486,
+     1418,
+     681
+    ],
+    [
+     1112,
+     479,
+     1327,
+     674
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 12930,
+     "differ": 484,
+     "of": 41925
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing off",
+     "step": 12930,
+     "differ": 5315,
+     "of": 41925
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit, Flashing off",
+     "step": 12930,
+     "differ": 5306,
+     "of": 41925
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Marble Acolyte giant tell",
+     "file": "la8-4-none-seed-0-wide-s13259-wide.png",
+     "sha256": "3d791547c2f2",
+     "step": 13259,
+     "said": "Giant Marble Acolyte: tell of warcry, loop 0 step 2, 85 percent through (tell from tick 13083 to 13149); time 1 of 26: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Marble Acolyte giant hit, Flashing on",
+     "file": "la8-4-none-seed-0-wide-s12930-wide.png",
+     "sha256": "db8f2cb3c4ef",
+     "step": 12930,
+     "said": "Giant Marble Acolyte: the rules sent enemyHit of it, not guarded, at this step (world tick 12810); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3437.096 left; the fight's phase entry; time 0 of 7: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Marble Acolyte giant hit, Flashing reduced",
+     "file": "la8-4-none-seed-0-wide-s12930-wide-flashing-reduced.png",
+     "sha256": "4bd93ef335b3",
+     "step": 12930,
+     "said": "Giant Marble Acolyte: the rules sent enemyHit of it, not guarded, at this step (world tick 12810); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3437.096 left; the fight's phase entry; time 0 of 7: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Marble Acolyte giant hit, Flashing off",
+     "file": "la8-4-none-seed-0-wide-s12930-wide-flashing-off.png",
+     "sha256": "31ca3cd55180",
+     "step": 12930,
+     "said": "Giant Marble Acolyte: the rules sent enemyHit of it, not guarded, at this step (world tick 12810); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3437.096 left; the fight's phase entry; time 0 of 7: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Marble Acolyte giant flinch, Flashing off",
+     "file": "la8-4-none-seed-0-wide-s12984-wide-flashing-off.png",
+     "sha256": "e3d5bc4b3d20",
+     "step": 12984,
+     "said": "Giant Marble Acolyte: the rules sent enemyHit of it, not guarded, at this step (world tick 12864); its hit before stands 54 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3420.896 left; the fight's phase approach; time 0 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    }
+   ],
+   "pxPerL": [
+    64.918,
+    64.918,
+    64.918,
+    64.918,
+    64.918
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "level": "LA8.4",
+   "seed": "0",
+   "tree": "752ce989099d5164c24d8b61aed28548e367abc4",
+   "rides": [
+    "a95c0cb16d40"
+   ],
+   "boxes": [
+    [
+     380,
+     836,
+     700,
+     1125
+    ],
+    [
+     47,
+     931,
+     367,
+     1220
+    ],
+    [
+     47,
+     931,
+     367,
+     1220
+    ],
+    [
+     47,
+     931,
+     367,
+     1220
+    ],
+    [
+     31,
+     977,
+     351,
+     1266
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 12947,
+     "differ": 1060,
+     "of": 92480
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing off",
+     "step": 12947,
+     "differ": 10692,
+     "of": 92480
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit, Flashing off",
+     "step": 12947,
+     "differ": 10670,
+     "of": 92480
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Marble Acolyte giant tell",
+     "file": "la8-4-none-seed-0-phone-upright-s13217-phoneUpright.png",
+     "sha256": "e00b48bce3c0",
+     "step": 13217,
+     "said": "Giant Marble Acolyte: tell of hook, loop 0 step 1, 85 percent through (tell from tick 13021 to 13087); time 0 of 41: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Marble Acolyte giant hit, Flashing on",
+     "file": "la8-4-none-seed-0-phone-upright-s12947-phoneUpright.png",
+     "sha256": "4b9d2e32bd8d",
+     "step": 12947,
+     "said": "Giant Marble Acolyte: the rules sent enemyHit of it, not guarded, at this step (world tick 12807); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3437.096 left; the fight's phase entry; time 0 of 9: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Marble Acolyte giant hit, Flashing reduced",
+     "file": "la8-4-none-seed-0-phone-upright-s12947-phoneUpright-flashing-reduced.png",
+     "sha256": "7125417337e7",
+     "step": 12947,
+     "said": "Giant Marble Acolyte: the rules sent enemyHit of it, not guarded, at this step (world tick 12807); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3437.096 left; the fight's phase entry; time 0 of 9: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Marble Acolyte giant hit, Flashing off",
+     "file": "la8-4-none-seed-0-phone-upright-s12947-phoneUpright-flashing-off.png",
+     "sha256": "c6e6c0e73ad6",
+     "step": 12947,
+     "said": "Giant Marble Acolyte: the rules sent enemyHit of it, not guarded, at this step (world tick 12807); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3437.096 left; the fight's phase entry; time 0 of 9: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Marble Acolyte giant flinch, Flashing off",
+     "file": "la8-4-none-seed-0-phone-upright-s12992-phoneUpright-flashing-off.png",
+     "sha256": "841f169d32d5",
+     "step": 12992,
+     "said": "Giant Marble Acolyte: the rules sent enemyHit of it, not guarded, at this step (world tick 12852); its hit before stands 45 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3420.896 left; the fight's phase approach; time 0 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    }
+   ],
+   "pxPerL": [
+    96.442,
+    96.442,
+    96.442,
+    96.442,
+    96.442
+   ]
+  }
+ ]
+}

@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""THE TOUGHER FORM IN THE REAL LEVEL, BODY BY BODY: the record and the one sheet (the mapper's rows O1438 and O1426;
+"""THE TOUGHER FORM IN THE REAL LEVEL, BODY BY BODY: the record and the two sheets (the mapper's rows O1438 and O1426;
 the lead's order of Dec 7, 2026, 3:28 PM MT: "your proof that a tougher body is drawn with its further picture in the
-game on the computer and the upright phone at true size, one sheet").
+game on the computer and the upright phone at true size, one sheet"; the mapper's row O1995, by its owner's words:
+"The iPad and the sideways phone", a second sheet for those two).
 
 Reads what src/world/bodies/dev/tougher-level.mjs wrote under out/work/bodies/tougher-level/<window>/ for the
-computer (wide) and the upright phone: levels of land 1 played by the rules in the bodies' page with the game's own
+four windows: levels of land 1 played by the rules in the bodies' page with the game's own
 lines, the last level before the setting `tier2_from_level` and from the level it names upward; for each regular with
 a further picture, BY THE WORD OF THE BODY each drawn item names (Enemy.tougher), the `picture` the item carried and
 the part of every frame the register's painter laid, and a still at 100 percent of a body without the word and of one
 with it.
 
 The script STOPS, and writes nothing, where
-  - a measure was not made on a clean tree, or the two windows are not of one tree, seed and ride,
+  - a measure was not made on a clean tree, or the windows are not of one tree, seed and ride,
   - a drawn picture did not agree with the word of its body (THE GATE), or an item named no body of the state,
   - a body with the word laid a frame of the first part, or one without it a frame of the tougher part,
   - in the level before the setting's a body carried the word,
@@ -19,9 +20,11 @@ The script STOPS, and writes nothing, where
     record and on the sheet with the reason, and is not measured),
   - the two stills of one regular, set side by side, are one and the same picture (differ.py).
 
-Writes assets-src/body-common/proof/tougher-level.json (tests/world/bodies/tougher-level.test.ts holds it) and one sheet.
+Writes assets-src/body-common/proof/tougher-level.json (tests/world/bodies/tougher-level.test.ts holds it) and two
+sheets, one for two windows.
 
   python3 assets-src/body-common/tougher-level-proof.py [--bed "<what the tree is, beyond its main>"] [--fault "<line>"]
+       [--fault2 "<line>"] [--over "<what stands over the main in the tree the stills are of, not yet on main>"]
 """
 import hashlib, json, os, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -35,12 +38,18 @@ import differ as D
 OUT = os.path.join(ROOT, 'out', 'work', 'bodies', 'tougher-level')
 RECORD = 'tougher-level.json'
 PROOF = os.path.join(HERE, 'proof')
-STEM = "Dusk Knight - The tougher form in the real level, body by body, a regular without the word and one with it at 100 percent and enlarged, the computer and the upright phone"
+STEM = "Dusk Knight - The tougher form in the real level, body by body, a regular without the word and one with it at 100 percent and enlarged"
 STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 # what the measure stands on of the bodies' own: a change of it after the measure makes its test red
 SOURCES = ['src/world/bodies/index.ts']
-# the two windows of the order, by the names of config/showcase.json, in the sheet's order
-WINDOWS = {'wide': 'the computer (wide)', 'phoneUpright': 'the upright phone'}
+# the four windows, by the names of config/showcase.json, in the sheets' order
+WINDOWS = {'wide': 'the computer (wide)', 'phoneUpright': 'the upright phone', 'ipad': 'the iPad', 'phoneSideways': 'the sideways phone'}
+# a sheet is of two windows (the 3 MB of a proof sheet): its windows, what its name says them by, the flag of its fault line
+SHEETS = [
+    (('wide', 'phoneUpright'), 'the computer and the upright phone', '--fault'),
+    (('ipad', 'phoneSideways'), 'the iPad and the sideways phone', '--fault2'),
+]
+OVER = None
 LARGE = 3          # the enlarged cell: each pixel of the still this many times, no smoothing
 FIELD_RADII = 8    # the field cell: this many of his radii to each side of the body with the word, of the probe's wider cut (the sheet's 3 MB)
 PAD, GAP = 10, 16
@@ -183,56 +192,70 @@ def main(bed):
     saids = [g[0] for g in got.values()]
     for k in ('tree', 'seed', 'ride', 'within', 'after', 'stepHz', 'tier2FromLevel', 'browser', 'drawing', 'page'):
         if len({json.dumps(s[k]) for s in saids}) != 1:
-            stop(f"the two windows' measures are not of one {k}: {[s[k] for s in saids]}")
+            stop(f"the windows' measures are not of one {k}: {[s[k] for s in saids]}")
     said = saids[0]
-    rows = [r for g in got.values() for r in g[4]]
+    return said, got, [(keys, by, sheet_of(said, got, keys, bed), flag) for keys, by, flag in SHEETS]
+
+
+def sheet_of(said, got, keys, bed):
+    """One sheet's picture and its legend's words: the rows and the measures of its windows alone."""
+    rows = [r for key in keys for r in got[key][4]]
     body = Image.new('RGB', (max(r.width for r in rows) + 2 * PAD, sum(r.height for r in rows) + GAP * (len(rows) - 1) + 2 * PAD), GROUND)
     y = PAD
     for r in rows:
         body.paste(r, (PAD, y))
         y += r.height + GAP
     words = [
-        f"THE REAL LEVEL (the mapper's rows O1438 and O1426; the lead's order of Dec 7, 2026, 3:28 PM MT): land 1 as the game draws it, levels started by the rules themselves in the bodies' page with the game's own lines, seed {said['seed']}, the page's rider (he goes at a fight's giant or boss, so that the wave's clock goes on), the knight kept alive, each level ridden once for at most {said['within']} s of the rules' clock. No judged ride of a level of the tougher tier stands in judged/: the ride is the page's own.",
+        f"THE REAL LEVEL (the mapper's rows O1438, O1426 and O1995; the lead's orders of Dec 7, 2026, 3:28 PM MT and Dec 8, 1:04 PM MT: the four windows on one tree, two sheets): land 1 as the game draws it, levels started by the rules themselves in the bodies' page with the game's own lines, seed {said['seed']}, the page's rider (he goes at a fight's giant or boss, so that the wave's clock goes on), the knight kept alive, each level ridden once for at most {said['within']} s of the rules' clock. No judged ride of a level of the tougher tier stands in judged/: the ride is the page's own.",
         *([f"THE TREE IS A PROOF BED: {bed}."] if bed else []),
+        *([f"OVER THE MAIN ITS NAME SAYS THE TREE OF THE STILLS HOLDS, not on main at the making: {OVER}."] if OVER else []),
         f"THE WORD: a body is tougher by its own word (Enemy.tougher, written at its spawn; the director's tier turns one learned role a block of the minute pattern). The setting tier2_from_level is {said['tier2FromLevel']}: the level before it and the levels from it on were ridden. On the first tick a living body of the look stood well inside the view, without the word and with it, that tick and the {said['after']} steps after it were drawn, and a note round the register's own painter wrote down, by the word of the body each item names, the picture the item carried and the part of every frame laid.",
-        *[w for g in got.values() for w in g[5]],
+        *[w for key in keys for w in got[key][5]],
         "Each still is that first tick, cut at 100 percent of the game's window, four of his radii to each side (the view's scale is that tick's own, said over each cell): the two of a row are not the same pose and not the same place. The script stops where a drawn picture does not agree with the word of its body, where a frame of the wrong part is laid, and where the two stills of a row are one picture.",
         "WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (the painter's word, no measure): see the bodies' report of this sheet.",
         "THE SHEET'S FLOOR is land 1's painted floor as the game draws it.",
         STATUS,
     ]
-    return said, got, body, words
+    return body, words
 
 
-def write(said, got, body, words, bed, fault=None):
-    if fault:
-        words = [w if not w.startswith('WHAT A FRESH EYE') else fault for w in words]
-    if said['tree'] != S.tree().removeprefix('TREE: '):
-        words = [*words[:-1], f"THE STILLS are of the tree {said['tree']}; the sheet is laid from them by the tree named below.", words[-1]]
-    out = S.legend(body, "THE TOUGHER FORM IN THE REAL LEVEL, BODY BY BODY: a regular without the word and one with it, on the computer and the upright phone", words)
+def write(said, got, sheets, bed, faults):
     os.makedirs(PROOF, exist_ok=True)
     for f in os.listdir(PROOF):
         if f.startswith(STEM):
             os.remove(os.path.join(PROOF, f))
-    file = f"{STEM}, {S.main_of()}{' with the join' if bed else ''} - {out.width}x{out.height}.jpg"
-    size = S.write(out, os.path.join(PROOF, file))
+    files = []
+    for keys, by, (body, words), flag in sheets:
+        if faults.get(flag):
+            words = [w if not w.startswith('WHAT A FRESH EYE') else faults[flag] for w in words]
+        if said['tree'] != S.tree().removeprefix('TREE: '):
+            words = [*words[:-1], f"THE STILLS are of the tree {said['tree']}; the sheet is laid from them by the tree named below.", words[-1]]
+        out = S.legend(body, f"THE TOUGHER FORM IN THE REAL LEVEL, BODY BY BODY: a regular without the word and one with it, on {by}", words)
+        file = f"{STEM}, {by}, {S.main_of()}{' with the join' if bed else ''}{' with ' + OVER if OVER else ''} - {out.width}x{out.height}.jpg"
+        size = S.write(out, os.path.join(PROOF, file))
+        files.append(file)
+        print(f'WROTE {file} ({size} bytes)')
     record = {
-        'tree': said['tree'], **({'bed': bed} if bed else {}), 'browser': said['browser'], 'drawing': said['drawing'], 'page': said['page'],
+        'tree': said['tree'], **({'bed': bed} if bed else {}), **({'over': OVER} if OVER else {}), 'browser': said['browser'], 'drawing': said['drawing'], 'page': said['page'],
         'sources': {f: sha(os.path.join(ROOT, f)) for f in SOURCES},
         'seed': said['seed'], 'stepHz': said['stepHz'], 'tier2FromLevel': said['tier2FromLevel'], 'word': said['word'], 'ride': said['ride'], 'within': said['within'], 'after': said['after'],
         'windows': {key: g[1] for key, g in got.items()},
         'disagreements': sum(g[2] for g in got.values()),
         'stillsDiffer': {k: v for g in got.values() for k, v in g[3].items()},
-        'sheet': file,
+        'sheets': files,
     }
     json.dump(record, open(os.path.join(PROOF, RECORD), 'w'), indent=1)
     open(os.path.join(PROOF, RECORD), 'a').write('\n')
-    print(f'WROTE {file} ({size} bytes) and {RECORD}')
+    print(f'WROTE {RECORD}')
 
 
 if __name__ == '__main__':
-    # --fault "<the line of what a fresh eye would fault>": the painter's word, written after the sheet was looked at whole
-    fault = sys.argv[sys.argv.index('--fault') + 1] if '--fault' in sys.argv else None
+    # --fault "<the line of what a fresh eye would fault>" of the first sheet, --fault2 of the second: the painter's
+    # word, written after that sheet was looked at whole
+    faults = {flag: sys.argv[sys.argv.index(flag) + 1] for _keys, _by, flag in SHEETS if flag in sys.argv}
     # --bed "<words>": what the measured tree is beyond the main its name says (a join made for the proof)
     bed = sys.argv[sys.argv.index('--bed') + 1] if '--bed' in sys.argv else None
-    write(*main(bed), bed, fault=fault)
+    # --over "<words>": what the tree of the stills holds over that main and main does not yet (a hand-in under trial);
+    # the sheets' names and legends say it
+    OVER = sys.argv[sys.argv.index('--over') + 1] if '--over' in sys.argv else None
+    write(*main(bed), bed, faults)

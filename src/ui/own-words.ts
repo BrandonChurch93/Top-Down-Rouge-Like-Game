@@ -223,6 +223,20 @@ export function panesOf(elements: LayoutElement[]): LayoutElement[] {
   return out;
 }
 
+/**
+ * Close the room of an element of a pane that a binder shows no more: what stands under it comes up by its
+ * height, and what holds it (the panel behind it, its own box) closes by as much. An element of no pane stays
+ * as it is.
+ */
+export function closeRoom(elements: LayoutElement[], gone: LayoutElement): void {
+  for (const pane of panesOf(elements)) for (const p of placed(pane.children ?? [], 0, 0)) {
+    if (p.el !== gone) continue;
+    const tall = gone.box![H]!;
+    open(pane, p.top + tall, -tall, [{ left: p.left, right: p.left + gone.box![W]! }]);
+    return;
+  }
+}
+
 /** What the own words of a file's panes need as the file stands: taken before a binder lays another entry's words, and handed to `growOwnWords` after. */
 export type Composed = Map<LayoutElement, Need>;
 export function ownNeeds(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, own: (el: LayoutElement) => boolean): Composed {

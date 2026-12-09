@@ -944,6 +944,7 @@ export type SettingName =
   | "status_freeze_immunity_s"
   | "status_freeze_s"
   | "status_icon_min_pt"
+  | "status_icon_plain_min_px"
   | "status_rot_damage_taken"
   | "status_rot_s"
   | "status_shock_bonus"

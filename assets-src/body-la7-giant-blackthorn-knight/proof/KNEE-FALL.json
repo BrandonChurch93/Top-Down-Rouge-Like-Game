@@ -1,0 +1,52 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Giant Blackthorn Knight killed in its opening, the fall key by key from death-1 and from death-2, laid by script at the size of the upright phone, main 17fae168 - 2367x968.jpg",
+ "bytes": 458016,
+ "sha256": "6ef2f34a7cd2d39fe4f3fc63893b2cb5a0ad0425d78b986eaa612c2d98c0057c",
+ "madeFrom": "main 17fae168",
+ "window": "upright phone",
+ "pxAL": 96.4417,
+ "pxALReadFrom": "AT-PLAY-pjam-pdeath.json",
+ "laidBy": "src/world/bodies/big/dev/knee-fall-sheet.py: by script from keys/ and edge/, not by the game's painter",
+ "opening": "open-2",
+ "named": "death-2",
+ "paintHeightPx": {
+  "open-2": 447,
+  "death-1": 592,
+  "death-2": 460,
+  "death-3": 395
+ },
+ "shareOfTheOpening": {
+  "open-2": 1.0,
+  "death-1": 1.32,
+  "death-2": 1.03,
+  "death-3": 0.88
+ },
+ "rows": [
+  {
+   "row": "NO KEY NAMED: the fall from its first key",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-1",
+    "death-2",
+    "death-3"
+   ]
+  },
+  {
+   "row": "THE KEY death-2 NAMED: it stands through the shares before it and its own",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-2",
+    "death-2",
+    "death-3"
+   ]
+  }
+ ],
+ "keysSha256": {
+  "open-2": "fcfd98619ce47c18696f94a872ecb9629cff82188a06fdea93dda4e44068afd4",
+  "death-1": "32ab672653162371e218f1c9dc440d4103db688d7bff36ab27ab34999fe0d516",
+  "death-2": "90a4650946537422784f35a129d2d618789a156409b917500e69b89b8e1d210e",
+  "death-3": "6a74747380922a04bdf3c2647162f99747fa4fc8f384f4cab71ca9022e156ee7"
+ }
+}

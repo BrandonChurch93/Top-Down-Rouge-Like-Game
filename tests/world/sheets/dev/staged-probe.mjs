@@ -10,7 +10,7 @@
 // prompt by writing the contract's own overlay; `case=resort` moves the wave clock to the last resort's hour.
 //
 //   DIST=/dev/shm/staged SHOWCASE_BROWSER=/opt/pplx-chromium/chrome node tests/world/sheets/dev/staged-probe.mjs \
-//     window=<wide|phoneUpright|ipad|phoneSideways> case=<pause|prompt|hand|chest|retry|resort> [switch=on|off] [line=on|off] [leave=all|one] [runs=1] [json=FILE] [strip=DIR]
+//     window=<wide|phoneUpright|ipad|phoneSideways> case=<pause|prompt|hand|chest|retry|resort> [switch=on|off] [line=on|off] [leave=all|one] [rest=page|always] [runs=1] [json=FILE] [strip=DIR]
 //
 //   case=pause    the Pause is raised by Escape. (The door does no work under the Pause since the lead's ruling of
 //                 Dec 8, 2026, 12:30 AM MT: this case now waits for a turn that does not come.) Then Escape again.
@@ -26,8 +26,11 @@
 //                 src/app/core.ts `onRun`), with the app's re-enter line there (line=on) and not there (line=off).
 //                 The dev build's line holds its answer for one picture, so the page's clock begins anew.
 //   case=resort   no screen: the wave clock is set to one warning's length before the lord's hour; the leaving
-//                 on a running field all in one picture (leave=all) or one group a picture (leave=one); then the
-//                 lord's fight is waited for and the picture his sheets are sent in is read.
+//                 on a running field all in one picture (leave=all) or one group a picture (leave=one); the
+//                 lord's sheets sent one a picture once decoded (each sending with the length of its picture);
+//                 then the lord's fight is waited for and the pictures about its first step are read.
+//   rest=page     under a hand or the Treasure show the sending waits for the page's word that the screen rests
+//                 (the hand's input opened, the show past its reveal); rest=always: sent as soon as decoded.
 // MEASURED in the page by performance.now(), a stamp a picture (a requestAnimationFrame loop of the probe's
 // own) with the rules' tick, the Pause, the screen, what stands and what is owed to the card at it: THE LONGEST
 // PICTURE of each part, and WHETHER THE GAME'S OWN PAUSE WAS RAISED (the 0.50 s stall rule, src/app/core.ts
@@ -54,6 +57,8 @@ const OUT = arg('json');
 const STRIP = arg('strip');
 /** `turn=off`: a control, the fights are not written as over, so the stages do nothing under the screen. */
 const TURN = arg('turn', 'on');
+/** rest=page: the dev build's page says when the standing screen rests; rest=always: every standing screen rests (the way of before Dec 8, 2:35 AM MT). */
+const REST = arg('rest', 'page');
 const LEVEL = 'LA1.10', PACK = 'la1', SEED = config().seed;
 const RIDES = { wide: 'judged/la1-1-none-seed-20261202-wide.json', phoneUpright: 'judged/la1-1-none-seed-20261202-phone-upright.json', ipad: 'judged/la1-1-none-seed-20261202-ipad.json', phoneSideways: 'judged/la1-1-none-seed-20261202-phone-sideways.json' };
 /** The probe's own waits, in ms of this machine: no time of the game. */
@@ -85,7 +90,7 @@ await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
 const url = `http://127.0.0.1:${server.address().port}/`;
 
 // a stamp a picture: [ms, tick, Pause stands, the screen's kind, the lord's group stands, middle groups standing, sheets owed to the card, the land is waited for, the state's number]
-const FRAMES = `(() => { const f = []; window.__frames = f; let seen = null, n = 0; const loop = () => { let row = [performance.now(), -1, 0, '', 0, 0, 0, 0, 0]; try { const st = window.game?.core?.state?.() ?? null; const S = window.__staged; const p = S?.plan?.('la1') ?? null; if (st !== seen) { seen = st; n += 1; } row = [performance.now(), st?.clock?.tick ?? -1, st && st.run.pause !== null ? 1 : 0, st?.run?.overlay?.kind ?? '', p && p.late.every((g) => S.has('la1', g)) ? 1 : 0, p ? p.early.filter((g) => S.has('la1', g)).length : -1, p ? p.fresh : -1, window.game?.world?.().entering ? 1 : 0, n]; } catch (e) { row[1] = -2; } f.push(row); requestAnimationFrame(loop); }; requestAnimationFrame(loop); })();`;
+const FRAMES = `(() => { const f = []; window.__frames = f; let seen = null, n = 0; const loop = () => { let row = [performance.now(), -1, 0, '', 0, 0, 0, 0, 0]; try { const st = window.game?.core?.state?.() ?? null; const S = window.__staged; const p = S?.plan?.('la1') ?? null; if (st !== seen) { seen = st; n += 1; } row = [performance.now(), st?.clock?.tick ?? -1, st && st.run.pause !== null ? 1 : 0, st?.run?.overlay?.kind ?? '', p && p.late.every((g) => S.has('la1', g)) ? 1 : 0, p ? p.early.filter((g) => S.has('la1', g)).length : -1, p ? p.fresh : -1, window.game?.world?.().entering ? 1 : 0, n, window.game?.core?.ui?.()?.handMoment?.name ?? '', st?.run?.overlay?.stage ?? '']; } catch (e) { row[1] = -2; } f.push(row); requestAnimationFrame(loop); }; requestAnimationFrame(loop); })();`;
 
 const { browser, version, drawing } = await launch({});
 console.log(`staged-probe: Chromium ${version}, ${drawing}; ${dir}; window ${WINDOW} ${win.width}x${win.height}; case ${CASE}; switch ${SWITCH}; line ${LINE}; leave ${LEAVE}; ${LEVEL}, seed ${SEED}`);
@@ -172,8 +177,8 @@ try {
       const left = frames.find((f) => f[0] > t0 && f[5] === 0);
       const sent = frames.find((f) => f[0] > t0 && f[4] === 1 && f[6] === 0 && f[5] === 0);
       // every picture about the screen: [ms after it stood, ms since the picture before, the rules' tick, the screen]
-      const gaps = []; for (let i = 1; i < frames.length; i += 1) if (frames[i][0] > t0 - 1500 && frames[i][0] < t1 + 700) gaps.push([r1(frames[i][0] - t0), r1(frames[i][0] - frames[i - 1][0]), frames[i][1], frames[i][3]]);
-      return { turned: done !== null, turnMs: r1(t1 - t0), leftAtMs: left ? r1(left[0] - t0) : null, sentAtMs: sent ? r1(sent[0] - t0) : null, ...p, gaps, askedOfServer: files, t1 };
+      const gaps = []; for (let i = 1; i < frames.length; i += 1) if (frames[i][0] > t0 - 1500 && frames[i][0] < t1 + 700) gaps.push([r1(frames[i][0] - t0), r1(frames[i][0] - frames[i - 1][0]), frames[i][1], frames[i][3], frames[i][9] || frames[i][10] || '']);
+      return { turned: done !== null, turnMs: r1(t1 - t0), leftAtMs: left ? r1(left[0] - t0) : null, sentAtMs: sent ? r1(sent[0] - t0) : null, sentIn: sent ? { handMoment: sent[9] || null, chestStage: sent[10] || null, tick: sent[1] } : null, ...p, gaps, askedOfServer: files, t1 };
     };
     const state = () => page.evaluate(() => { const st = window.game.core.state(); return { tick: st.clock.tick, paused: st.run.pause !== null, pause: st.run.pause, overlay: st.run.overlay?.kind ?? null, end: st.run.end ?? null, selfPause: window.game.core.ui?.().selfPause ?? null, screen: window.game.core.screen?.().id ?? null, askedLate: window.__staged.askedLate() }; });
     const afterScreen = async (t) => {
@@ -185,7 +190,8 @@ try {
 
     if (CASE === 'pause' || CASE === 'prompt' || CASE === 'hand' || CASE === 'chest' || CASE === 'retry') {
       if (TURN === 'on') await over();
-      await page.evaluate(() => { window.__sent = []; });
+      await page.evaluate((always) => { window.__sent = []; window.__restAlways = always; }, REST === 'always');
+      row.rest = REST;
       let t0 = null;
       // the pictures of the page as the browser showed them, each with its stamp (strip=DIR): the browser's own
       // screencast, one picture a frame it presents, so nothing is asked of the page between two of them
@@ -281,15 +287,25 @@ try {
       await over();
       await page.waitForTimeout(1000);
       asked = [];
-      const t0 = await page.evaluate((all) => { const S = window.__staged; S.holdLeaving(all); const st = window.game.core.state(); st.clock.wave = S.plan('la1').resortAt; return performance.now(); }, LEAVE === 'all');
+      const t0 = await page.evaluate((all) => { const S = window.__staged; S.holdLeaving(all); window.__sent = []; const st = window.game.core.state(); st.clock.wave = S.plan('la1').resortAt; return performance.now(); }, LEAVE === 'all');
       row.hand += '; the wave clock written to the last resort\'s hour';
       const decoded = await until(page, 'S.plan("la1").late.every((g) => S.has("la1", g)) && S.plan("la1").early.every((g) => !S.has("la1", g))', TURN_MS);
       const t1 = decoded ?? await now(page);
-      await page.waitForTimeout(500);
+      // THE SENDING, one sheet a picture once the group is decoded, on the running field
+      const allSent = await until(page, 'S.plan("la1").late.every((g) => S.has("la1", g)) && S.plan("la1").fresh === 0', TURN_MS);
+      const t1b = allSent ?? await now(page);
+      // the pictures after the last sending are read too: a sheet's cost may fall in the picture after its own
+      await page.waitForTimeout(1500);
       let frames = await page.evaluate(() => window.__frames);
       const left = frames.filter((f) => f[0] > t0 && f[0] <= t1 + 100);
       const leftAt = left.find((f) => f[5] === 0);
       row.leaving = { way: LEAVE, decoded: decoded !== null, toDecodedMs: r1(t1 - t0), allLeftAtMs: leftAt ? r1(leftAt[0] - t0) : null, leavingPictures: part(frames, t0, (leftAt ? leftAt[0] : t1) + 1), toDecoded: part(frames, t0, t1 + 100), owedAfter: (await page.evaluate(() => window.__staged.plan('la1').fresh)), askedOfServer: asked.map((a) => `${a.file} ${a.bytes} B`), state: await state() };
+      {
+        // each sending: [ms after the resort's hour, the rules' tick, the sheets in it, the length of the picture it fell in, the steps of that picture]
+        const sent = (await page.evaluate(() => window.__sent)) ?? [];
+        const each = sent.map((x) => { const i = frames.findIndex((f) => f[0] >= x[0] - 1); return [r1(x[0] - t0), x[1], x[2], i > 0 ? r1(frames[i][0] - frames[i - 1][0]) : null, i > 0 ? frames[i][1] - frames[i - 1][1] : null, String(x[5] ?? '')]; });
+        row.sending = { allSent: allSent !== null, allSentAtMs: r1(t1b - t0), each, mostInOnePicture: each.reduce((m, x) => Math.max(m, x[2]), 0), longestPictureOfASending: each.reduce((m, x) => Math.max(m, x[3] ?? 0), 0), pictures: part(frames, t1 - 1, t1b + 100), fromTheHourToAllSent: part(frames, t0, t1b + 100), fromTheHourToASecondAfter: part(frames, t0, t1b + 1000), gaps: (() => { const g = []; for (let i = 1; i < frames.length; i += 1) if (frames[i][0] > t0 && frames[i][0] < t1b + 1000) g.push([r1(frames[i][0] - t0), r1(frames[i][0] - frames[i - 1][0]), frames[i][1] - frames[i - 1][1], frames[i][2]]); return g; })() };
+      }
       // the lord's hour: the wave clock is moved to a second before it, and his fight is waited for
       const t2 = await page.evaluate(() => { const S = window.__staged; const st = window.game.core.state(); if (st.run.pause === null) st.clock.wave = Math.max(st.clock.wave, S.plan('la1').dueAt - 60); return performance.now(); });
       const lord = await until(page, 'st.boss !== null && st.boss.fight === S.plan("la1").last', LORD_MS);
@@ -297,12 +313,12 @@ try {
         await page.waitForTimeout(1500);
         frames = await page.evaluate(() => window.__frames);
         const sent = frames.find((f) => f[0] > t2 && f[6] === 0 && f[4] === 1);
-        row.lord = { hand: 'the wave clock written to 60 ticks before the lord\'s hour', fightStoodAtMs: r1(lord - t2), sheetsSentAtMs: sent ? r1(sent[0] - t2) : null, around: part(frames, lord - 200, lord + 1500), state: await state() };
+        row.lord = { hand: 'the wave clock written to 60 ticks before the lord\'s hour', fightStoodAtMs: r1(lord - t2), sheetsStoodSentAtMs: sent ? r1(sent[0] - t2) : null, sentAfterTheHourWasMoved: (((await page.evaluate(() => window.__sent)) ?? []).filter((x) => x[0] > t2)).length, around: part(frames, lord - 200, lord + 1500), state: await state() };
       } else row.lord = { fault: 'the lord\'s fight did not stand in the probe\'s wait', state: await state() };
     }
     row.faults = faults;
     rows.push(row);
-    const brief = { screen: row.screen, under: row.under && { turned: row.under.turned, turnMs: row.under.turnMs, leftAtMs: row.under.leftAtMs, sentAtMs: row.under.sentAtMs, longest: row.under.longest, files: row.under.askedOfServer.length }, sendings: row.sendings, long: row.long, gaps: row.under?.gaps, overlayUnder: row.overlayUnder, strip: row.strip && { shots: row.strip.shots }, closedByKeys: row.closedByKeys, pauseRaisedOver: row.pauseRaisedOver, pauseRaisedAfter: row.pauseRaisedAfter, after: row.after && { longest: row.after.longest, tick: row.after.state.tick, paused: row.after.state.paused, selfPause: row.after.state.selfPause }, retry: row.retry && { line: row.retry.line, toFirstStepMs: row.retry.toFirstStepMs, waited: row.retry.picturesWithTheLandWaitedFor, stoodAt: row.retry.firstStageStoodAndSentAtMs, before: row.retry.beforeFirstStep.longest, after: row.retry.afterFirstStep.longest, pauseRaised: row.retry.pauseRaised, selfPause: row.retry.state.selfPause, files: row.retry.askedOfServer.length, at: row.retry.atFirstStep }, leaving: row.leaving && { way: row.leaving.way, allLeftAtMs: row.leaving.allLeftAtMs, toDecodedMs: row.leaving.toDecodedMs, leavingLongest: row.leaving.leavingPictures.longest, longest: row.leaving.toDecoded.longest, paused: row.leaving.state.paused, files: row.leaving.askedOfServer.length }, lord: row.lord && { fightStoodAtMs: row.lord.fightStoodAtMs, sheetsSentAtMs: row.lord.sheetsSentAtMs, longest: row.lord.around?.longest, askedLate: row.lord.state?.askedLate, fault: row.lord.fault }, faults };
+    const brief = { screen: row.screen, rest: row.rest, sending: row.sending, lord: row.lord && { around: row.lord.around, sentAfter: row.lord.sentAfterTheHourWasMoved }, under: row.under && { turned: row.under.turned, turnMs: row.under.turnMs, leftAtMs: row.under.leftAtMs, sentAtMs: row.under.sentAtMs, sentIn: row.under.sentIn, longest: row.under.longest, files: row.under.askedOfServer.length }, sendings: row.sendings, long: row.long, gaps: row.under?.gaps, overlayUnder: row.overlayUnder, strip: row.strip && { shots: row.strip.shots }, closedByKeys: row.closedByKeys, pauseRaisedOver: row.pauseRaisedOver, pauseRaisedAfter: row.pauseRaisedAfter, after: row.after && { longest: row.after.longest, tick: row.after.state.tick, paused: row.after.state.paused, selfPause: row.after.state.selfPause }, retry: row.retry && { line: row.retry.line, toFirstStepMs: row.retry.toFirstStepMs, waited: row.retry.picturesWithTheLandWaitedFor, stoodAt: row.retry.firstStageStoodAndSentAtMs, before: row.retry.beforeFirstStep.longest, after: row.retry.afterFirstStep.longest, pauseRaised: row.retry.pauseRaised, selfPause: row.retry.state.selfPause, files: row.retry.askedOfServer.length, at: row.retry.atFirstStep }, leaving: row.leaving && { way: row.leaving.way, allLeftAtMs: row.leaving.allLeftAtMs, toDecodedMs: row.leaving.toDecodedMs, leavingLongest: row.leaving.leavingPictures.longest, longest: row.leaving.toDecoded.longest, paused: row.leaving.state.paused, files: row.leaving.askedOfServer.length }, lord: row.lord && { fightStoodAtMs: row.lord.fightStoodAtMs, sheetsSentAtMs: row.lord.sheetsSentAtMs, longest: row.lord.around?.longest, askedLate: row.lord.state?.askedLate, fault: row.lord.fault }, faults };
     console.log(`staged-probe: ${WINDOW} ${CASE} switch ${sw.was}>${sw.now} run ${run}: ${JSON.stringify(brief)}`);
     await context.close();
   }

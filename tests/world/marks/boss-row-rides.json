@@ -1,0 +1,7291 @@
+{
+ "of": "the rides of replays/ and judged/ of main 17fae1689f179d3a9914e6574024154ef6e00274 (round T58), played by this tool at c66016f2 (that main merged under MARKS 147), Dec 8, 2026",
+ "stepHz": 60,
+ "rides": [
+  {
+   "ride": "replays/la1-1-all-seed-0.json",
+   "sha256": "60d74240bb231c6006211e8a5fb7d48b7f698d596862dfe7f6d2301cdbb95bb3",
+   "steps": 39304,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Giant Boar Raider",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 18180,
+     "lastTick": 19035,
+     "ticks": 856,
+     "shownTicks": 800,
+     "begins": 5,
+     "ends": 3,
+     "moments": 8,
+     "moves": 5,
+     "movesLeft": 1,
+     "most": 2,
+     "shortest": {
+      "ticks": 3,
+      "from": 18292,
+      "to": 18295
+     },
+     "middleGap": 35,
+     "goneWithBody": 2,
+     "left": 0,
+     "laid": 5,
+     "looks": [
+      "bleed",
+      "chill"
+     ],
+     "changes": [
+      {
+       "tick": 18208,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 18264,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 18292,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 18295,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 18558,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 18591,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 18865,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 18900,
+       "look": "chill",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "chill",
+       "ticks": 28,
+       "at": 18292
+      },
+      {
+       "look": "chill",
+       "ticks": 33,
+       "at": 18591
+      },
+      {
+       "look": "chill",
+       "ticks": 35,
+       "at": 18900
+      }
+     ],
+     "blinks": 0
+    },
+    {
+     "fight": 2,
+     "card": "Siege-Breaker Ogre",
+     "last": true,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 37216,
+     "lastTick": 38322,
+     "ticks": 1107,
+     "shownTicks": 1084,
+     "begins": 9,
+     "ends": 5,
+     "moments": 14,
+     "moves": 13,
+     "movesLeft": 10,
+     "most": 4,
+     "shortest": {
+      "ticks": 4,
+      "from": 38261,
+      "to": 38265
+     },
+     "middleGap": 35,
+     "goneWithBody": 4,
+     "left": 0,
+     "laid": 9,
+     "looks": [
+      "bleed",
+      "burn",
+      "chill",
+      "rot"
+     ],
+     "changes": [
+      {
+       "tick": 37239,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 37255,
+       "look": "burn",
+       "kind": "begins"
+      },
+      {
+       "tick": 37278,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 37348,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 37373,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 37473,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 37574,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 37609,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 37846,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 37879,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 38117,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 38152,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 38261,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 38265,
+       "look": "chill",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "chill",
+       "ticks": 70,
+       "at": 37348
+      },
+      {
+       "look": "chill",
+       "ticks": 35,
+       "at": 37609
+      },
+      {
+       "look": "chill",
+       "ticks": 33,
+       "at": 37879
+      },
+      {
+       "look": "chill",
+       "ticks": 35,
+       "at": 38152
+      },
+      {
+       "look": "chill",
+       "ticks": 4,
+       "at": 38265
+      }
+     ],
+     "blinks": 1
+    }
+   ]
+  },
+  {
+   "ride": "replays/la1-1-death-revive.json",
+   "sha256": "eb1426122072b71ea2f55132e4e1980dfcd8de1bc2aaa0efafdd07d327cb8747",
+   "steps": 15053,
+   "fights": []
+  },
+  {
+   "ride": "replays/la1-1-death.json",
+   "sha256": "d015845b3cf8631fc842b3d8dd3c6dd6b3562bf41fd922059b94ff6d66849e6e",
+   "steps": 13599,
+   "fights": []
+  },
+  {
+   "ride": "replays/la1-1-none-seed-0.json",
+   "sha256": "43b9759e82a5df020addef5edb8295ec020b133ad7e63e33a064069342f23f1e",
+   "steps": 42146,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Giant Boar Raider",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 18180,
+     "lastTick": 21318,
+     "ticks": 3139,
+     "shownTicks": 3111,
+     "begins": 9,
+     "ends": 7,
+     "moments": 16,
+     "moves": 15,
+     "movesLeft": 1,
+     "most": 2,
+     "shortest": {
+      "ticks": 22,
+      "from": 19752,
+      "to": 19774
+     },
+     "middleGap": 78,
+     "goneWithBody": 2,
+     "left": 0,
+     "laid": 9,
+     "looks": [
+      "bleed",
+      "chill"
+     ],
+     "changes": [
+      {
+       "tick": 18208,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 18279,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 18676,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 18862,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 19389,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 19419,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 19752,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 19774,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 19849,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 19877,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 20260,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 20389,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 20823,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 20846,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 20921,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 20999,
+       "look": "chill",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "chill",
+       "ticks": 186,
+       "at": 18862
+      },
+      {
+       "look": "chill",
+       "ticks": 30,
+       "at": 19419
+      },
+      {
+       "look": "chill",
+       "ticks": 22,
+       "at": 19774
+      },
+      {
+       "look": "chill",
+       "ticks": 28,
+       "at": 19877
+      },
+      {
+       "look": "chill",
+       "ticks": 129,
+       "at": 20389
+      },
+      {
+       "look": "chill",
+       "ticks": 23,
+       "at": 20846
+      },
+      {
+       "look": "chill",
+       "ticks": 78,
+       "at": 20999
+      }
+     ],
+     "blinks": 0
+    },
+    {
+     "fight": 2,
+     "card": "Siege-Breaker Ogre",
+     "last": true,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 39499,
+     "lastTick": 41344,
+     "ticks": 1846,
+     "shownTicks": 1834,
+     "begins": 11,
+     "ends": 8,
+     "moments": 19,
+     "moves": 18,
+     "movesLeft": 18,
+     "most": 3,
+     "shortest": {
+      "ticks": 12,
+      "from": 39511,
+      "to": 39523
+     },
+     "middleGap": 42.5,
+     "goneWithBody": 3,
+     "left": 0,
+     "laid": 11,
+     "looks": [
+      "bleed",
+      "chill",
+      "rot"
+     ],
+     "changes": [
+      {
+       "tick": 39511,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 39523,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 39559,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 39604,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 39748,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 39824,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 39864,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 40095,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 40135,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 40371,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 40410,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 40524,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 40544,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 40644,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 40683,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 40916,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 40955,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 41190,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 41230,
+       "look": "chill",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "chill",
+       "ticks": 45,
+       "at": 39604
+      },
+      {
+       "look": "chill",
+       "ticks": 40,
+       "at": 39864
+      },
+      {
+       "look": "chill",
+       "ticks": 40,
+       "at": 40135
+      },
+      {
+       "look": "chill",
+       "ticks": 39,
+       "at": 40410
+      },
+      {
+       "look": "chill",
+       "ticks": 20,
+       "at": 40544
+      },
+      {
+       "look": "chill",
+       "ticks": 39,
+       "at": 40683
+      },
+      {
+       "look": "chill",
+       "ticks": 39,
+       "at": 40955
+      },
+      {
+       "look": "chill",
+       "ticks": 40,
+       "at": 41230
+      }
+     ],
+     "blinks": 0
+    }
+   ]
+  },
+  {
+   "ride": "replays/la1-5-all-seed-0.json",
+   "sha256": "d57fb3eec6dfa65aa68677a389623437718fee5f461028a26cf4c455c72e4508",
+   "steps": 41835,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Powder-Badger",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 12780,
+     "lastTick": 14432,
+     "ticks": 1653,
+     "shownTicks": 1497,
+     "begins": 9,
+     "ends": 7,
+     "moments": 16,
+     "moves": 9,
+     "movesLeft": 1,
+     "most": 2,
+     "shortest": {
+      "ticks": 3,
+      "from": 13342,
+      "to": 13345
+     },
+     "middleGap": 38,
+     "goneWithBody": 2,
+     "left": 0,
+     "laid": 9,
+     "looks": [
+      "bleed",
+      "chill"
+     ],
+     "changes": [
+      {
+       "tick": 12808,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 12883,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 12977,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 13035,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 13063,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 13069,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 13310,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 13336,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 13342,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 13345,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 13606,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 13644,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 13883,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 13917,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 14155,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 14190,
+       "look": "chill",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "chill",
+       "ticks": 94,
+       "at": 12977
+      },
+      {
+       "look": "chill",
+       "ticks": 34,
+       "at": 13069
+      },
+      {
+       "look": "chill",
+       "ticks": 32,
+       "at": 13342
+      },
+      {
+       "look": "bleed",
+       "ticks": 9,
+       "at": 13345
+      },
+      {
+       "look": "chill",
+       "ticks": 38,
+       "at": 13644
+      },
+      {
+       "look": "chill",
+       "ticks": 34,
+       "at": 13917
+      },
+      {
+       "look": "chill",
+       "ticks": 35,
+       "at": 14190
+      }
+     ],
+     "blinks": 1
+    },
+    {
+     "fight": 2,
+     "card": "Battlement Gargoyle",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 27213,
+     "lastTick": 28679,
+     "ticks": 1467,
+     "shownTicks": 1455,
+     "begins": 11,
+     "ends": 8,
+     "moments": 19,
+     "moves": 18,
+     "movesLeft": 18,
+     "most": 3,
+     "shortest": {
+      "ticks": 9,
+      "from": 27391,
+      "to": 27400
+     },
+     "middleGap": 35,
+     "goneWithBody": 3,
+     "left": 0,
+     "laid": 11,
+     "looks": [
+      "bleed",
+      "chill",
+      "rot"
+     ],
+     "changes": [
+      {
+       "tick": 27225,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 27236,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 27311,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 27340,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 27370,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 27391,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 27400,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 27510,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 27546,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 27647,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 27681,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 27973,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 28015,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 28043,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 28084,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 28318,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 28351,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 28634,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 28650,
+       "look": "chill",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "chill",
+       "ticks": 29,
+       "at": 27340
+      },
+      {
+       "look": "chill",
+       "ticks": 30,
+       "at": 27400
+      },
+      {
+       "look": "chill",
+       "ticks": 36,
+       "at": 27546
+      },
+      {
+       "look": "chill",
+       "ticks": 34,
+       "at": 27681
+      },
+      {
+       "look": "chill",
+       "ticks": 42,
+       "at": 28015
+      },
+      {
+       "look": "chill",
+       "ticks": 41,
+       "at": 28084
+      },
+      {
+       "look": "chill",
+       "ticks": 33,
+       "at": 28351
+      },
+      {
+       "look": "chill",
+       "ticks": 16,
+       "at": 28650
+      }
+     ],
+     "blinks": 0
+    },
+    {
+     "fight": 3,
+     "card": "Siege-Breaker Ogre",
+     "last": true,
+     "stronger": true,
+     "phases": 1,
+     "firstTick": 39660,
+     "lastTick": 40750,
+     "ticks": 1091,
+     "shownTicks": 1079,
+     "begins": 3,
+     "ends": 1,
+     "moments": 4,
+     "moves": 3,
+     "movesLeft": 3,
+     "most": 3,
+     "shortest": {
+      "ticks": 45,
+      "from": 39672,
+      "to": 39717
+     },
+     "middleGap": 65,
+     "goneWithBody": 2,
+     "left": 0,
+     "laid": 3,
+     "looks": [
+      "bleed",
+      "chill",
+      "rot"
+     ],
+     "changes": [
+      {
+       "tick": 39672,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 39717,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 39898,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 39963,
+       "look": "chill",
+       "kind": "ends"
+      }
+     ],
+     "offs": [],
+     "blinks": 0
+    }
+   ]
+  },
+  {
+   "ride": "replays/la7-5-all-seed-0.json",
+   "sha256": "4531e96c353b0db8f0bdb19f42a13d6c13469a8f336d7803d5a3fc47aa89aed2",
+   "steps": 46401,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Lantern Courtier",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 12780,
+     "lastTick": 16829,
+     "ticks": 4050,
+     "shownTicks": 4023,
+     "begins": 9,
+     "ends": 7,
+     "moments": 16,
+     "moves": 15,
+     "movesLeft": 9,
+     "most": 2,
+     "shortest": {
+      "ticks": 10,
+      "from": 15806,
+      "to": 15816
+     },
+     "middleGap": 89,
+     "goneWithBody": 2,
+     "left": 0,
+     "laid": 9,
+     "looks": [
+      "bleed",
+      "chill"
+     ],
+     "changes": [
+      {
+       "tick": 12807,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 12902,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 13057,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 13077,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 13112,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 13231,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 14591,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 14618,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 14706,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 14787,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 15268,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 15293,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 15382,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 15486,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 15806,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 15816,
+       "look": "bleed",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "chill",
+       "ticks": 20,
+       "at": 13077
+      },
+      {
+       "look": "bleed",
+       "ticks": 119,
+       "at": 13231
+      },
+      {
+       "look": "chill",
+       "ticks": 27,
+       "at": 14618
+      },
+      {
+       "look": "bleed",
+       "ticks": 81,
+       "at": 14787
+      },
+      {
+       "look": "chill",
+       "ticks": 25,
+       "at": 15293
+      },
+      {
+       "look": "bleed",
+       "ticks": 104,
+       "at": 15486
+      },
+      {
+       "look": "bleed",
+       "ticks": 10,
+       "at": 15816
+      }
+     ],
+     "blinks": 1
+    },
+    {
+     "fight": 2,
+     "card": "Hob Horse-Thief",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 29610,
+     "lastTick": 31830,
+     "ticks": 2221,
+     "shownTicks": 1545,
+     "begins": 9,
+     "ends": 7,
+     "moments": 16,
+     "moves": 13,
+     "movesLeft": 2,
+     "most": 2,
+     "shortest": {
+      "ticks": 5,
+      "from": 30314,
+      "to": 30319
+     },
+     "middleGap": 37,
+     "goneWithBody": 2,
+     "left": 0,
+     "laid": 9,
+     "looks": [
+      "bleed",
+      "chill"
+     ],
+     "changes": [
+      {
+       "tick": 30262,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 30290,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 30314,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 30319,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 30554,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 30591,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 30825,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 30859,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 31107,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 31141,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 31200,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 31308,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 31370,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 31405,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 31646,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 31677,
+       "look": "chill",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "chill",
+       "ticks": 29,
+       "at": 30319
+      },
+      {
+       "look": "chill",
+       "ticks": 37,
+       "at": 30591
+      },
+      {
+       "look": "chill",
+       "ticks": 34,
+       "at": 30859
+      },
+      {
+       "look": "chill",
+       "ticks": 34,
+       "at": 31141
+      },
+      {
+       "look": "bleed",
+       "ticks": 108,
+       "at": 31308
+      },
+      {
+       "look": "chill",
+       "ticks": 35,
+       "at": 31405
+      },
+      {
+       "look": "chill",
+       "ticks": 31,
+       "at": 31677
+      }
+     ],
+     "blinks": 0
+    },
+    {
+     "fight": 3,
+     "card": "Spore Duchess",
+     "last": true,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 42811,
+     "lastTick": 45541,
+     "ticks": 2731,
+     "shownTicks": 2706,
+     "begins": 13,
+     "ends": 10,
+     "moments": 23,
+     "moves": 20,
+     "movesLeft": 19,
+     "most": 3,
+     "shortest": {
+      "ticks": 1,
+      "from": 42910,
+      "to": 42911
+     },
+     "middleGap": 34,
+     "goneWithBody": 3,
+     "left": 0,
+     "laid": 13,
+     "looks": [
+      "bleed",
+      "chill",
+      "rot"
+     ],
+     "changes": [
+      {
+       "tick": 42835,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 42910,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 42911,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 42929,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 42932,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 42953,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 42986,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 43226,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 43260,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 43492,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 43513,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 43768,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 43856,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 44042,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 44076,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 44314,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 44348,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 44584,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 44593,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 44857,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 44891,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 45124,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 45158,
+       "look": "chill",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "chill",
+       "ticks": 1,
+       "at": 42911
+      },
+      {
+       "look": "chill",
+       "ticks": 33,
+       "at": 42986
+      },
+      {
+       "look": "chill",
+       "ticks": 34,
+       "at": 43260
+      },
+      {
+       "look": "chill",
+       "ticks": 21,
+       "at": 43513
+      },
+      {
+       "look": "chill",
+       "ticks": 88,
+       "at": 43856
+      },
+      {
+       "look": "chill",
+       "ticks": 34,
+       "at": 44076
+      },
+      {
+       "look": "chill",
+       "ticks": 34,
+       "at": 44348
+      },
+      {
+       "look": "chill",
+       "ticks": 9,
+       "at": 44593
+      },
+      {
+       "look": "chill",
+       "ticks": 34,
+       "at": 44891
+      },
+      {
+       "look": "chill",
+       "ticks": 34,
+       "at": 45158
+      }
+     ],
+     "blinks": 2
+    }
+   ]
+  },
+  {
+   "ride": "judged/la1-1-none-seed-20261202-ipad.json",
+   "sha256": "1f5e1764389a8c20aa9b422d772dfb57c7b6ac86efd8a5cbaf70714ac7613ef4",
+   "steps": 48197,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Giant Boar Raider",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 18180,
+     "lastTick": 26489,
+     "ticks": 8310,
+     "shownTicks": 7992,
+     "begins": 8,
+     "ends": 7,
+     "moments": 15,
+     "moves": 0,
+     "movesLeft": 0,
+     "most": 1,
+     "shortest": {
+      "ticks": 17,
+      "from": 20914,
+      "to": 20931
+     },
+     "middleGap": 99,
+     "goneWithBody": 1,
+     "left": 0,
+     "laid": 8,
+     "looks": [
+      "bleed"
+     ],
+     "changes": [
+      {
+       "tick": 18373,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 20055,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 20073,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 20914,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 20931,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 21639,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 21657,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 22959,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 22977,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 23487,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 23505,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 23685,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 23703,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 24213,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 24231,
+       "look": "bleed",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 20073
+      },
+      {
+       "look": "bleed",
+       "ticks": 17,
+       "at": 20931
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 21657
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 22977
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 23505
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 23703
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 24231
+      }
+     ],
+     "blinks": 0
+    },
+    {
+     "fight": 2,
+     "card": "Siege-Breaker Ogre",
+     "last": true,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 44670,
+     "lastTick": 47279,
+     "ticks": 2610,
+     "shownTicks": 2580,
+     "begins": 4,
+     "ends": 2,
+     "moments": 6,
+     "moves": 5,
+     "movesLeft": 1,
+     "most": 2,
+     "shortest": {
+      "ticks": 29,
+      "from": 45422,
+      "to": 45451
+     },
+     "middleGap": 93,
+     "goneWithBody": 2,
+     "left": 0,
+     "laid": 4,
+     "looks": [
+      "bleed",
+      "chill"
+     ],
+     "changes": [
+      {
+       "tick": 44700,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 44793,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 45422,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 45451,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 46902,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 46944,
+       "look": "chill",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "chill",
+       "ticks": 29,
+       "at": 45451
+      },
+      {
+       "look": "chill",
+       "ticks": 42,
+       "at": 46944
+      }
+     ],
+     "blinks": 0
+    }
+   ]
+  },
+  {
+   "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+   "sha256": "9ae12429ea822bf71024b38786d4706ebac4f321a10421b6df5531ef070ed49d",
+   "steps": 49111,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Giant Boar Raider",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 18180,
+     "lastTick": 26463,
+     "ticks": 8284,
+     "shownTicks": 7557,
+     "begins": 13,
+     "ends": 12,
+     "moments": 25,
+     "moves": 0,
+     "movesLeft": 0,
+     "most": 1,
+     "shortest": {
+      "ticks": 2,
+      "from": 25813,
+      "to": 25815
+     },
+     "middleGap": 198,
+     "goneWithBody": 1,
+     "left": 0,
+     "laid": 13,
+     "looks": [
+      "bleed"
+     ],
+     "changes": [
+      {
+       "tick": 18307,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 18537,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 18571,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 18883,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 18901,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 19364,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 19419,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 20649,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 20683,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 21045,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 21063,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 21705,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 21723,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 22644,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 22795,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 23173,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 23389,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 24229,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 24247,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 25285,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 25303,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 25483,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 25501,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 25813,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 25815,
+       "look": "bleed",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "bleed",
+       "ticks": 34,
+       "at": 18571
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 18901
+      },
+      {
+       "look": "bleed",
+       "ticks": 55,
+       "at": 19419
+      },
+      {
+       "look": "bleed",
+       "ticks": 34,
+       "at": 20683
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 21063
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 21723
+      },
+      {
+       "look": "bleed",
+       "ticks": 151,
+       "at": 22795
+      },
+      {
+       "look": "bleed",
+       "ticks": 216,
+       "at": 23389
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 24247
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 25303
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 25501
+      },
+      {
+       "look": "bleed",
+       "ticks": 2,
+       "at": 25815
+      }
+     ],
+     "blinks": 1
+    },
+    {
+     "fight": 2,
+     "card": "Siege-Breaker Ogre",
+     "last": true,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 44644,
+     "lastTick": 48234,
+     "ticks": 3591,
+     "shownTicks": 3579,
+     "begins": 2,
+     "ends": 0,
+     "moments": 2,
+     "moves": 1,
+     "movesLeft": 1,
+     "most": 2,
+     "shortest": {
+      "ticks": 368,
+      "from": 44656,
+      "to": 45024
+     },
+     "middleGap": 368,
+     "goneWithBody": 2,
+     "left": 0,
+     "laid": 2,
+     "looks": [
+      "bleed",
+      "rot"
+     ],
+     "changes": [
+      {
+       "tick": 44656,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 45024,
+       "look": "bleed",
+       "kind": "begins"
+      }
+     ],
+     "offs": [],
+     "blinks": 0
+    }
+   ]
+  },
+  {
+   "ride": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "sha256": "1a5fdeb2bab6ea184adbde131bc1e4e4561c258c49a9fc694a249c5e6e61d82b",
+   "steps": 48260,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Giant Boar Raider",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 18180,
+     "lastTick": 26176,
+     "ticks": 7997,
+     "shownTicks": 7263,
+     "begins": 9,
+     "ends": 8,
+     "moments": 17,
+     "moves": 0,
+     "movesLeft": 0,
+     "most": 1,
+     "shortest": {
+      "ticks": 13,
+      "from": 20076,
+      "to": 20089
+     },
+     "middleGap": 266,
+     "goneWithBody": 1,
+     "left": 0,
+     "laid": 9,
+     "looks": [
+      "bleed"
+     ],
+     "changes": [
+      {
+       "tick": 18299,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 18783,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 18901,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 19322,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 19363,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 20076,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 20089,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 22167,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 22267,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 22626,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 22799,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 23767,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 23851,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 24361,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 24429,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 25797,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 25815,
+       "look": "bleed",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "bleed",
+       "ticks": 118,
+       "at": 18901
+      },
+      {
+       "look": "bleed",
+       "ticks": 41,
+       "at": 19363
+      },
+      {
+       "look": "bleed",
+       "ticks": 13,
+       "at": 20089
+      },
+      {
+       "look": "bleed",
+       "ticks": 100,
+       "at": 22267
+      },
+      {
+       "look": "bleed",
+       "ticks": 173,
+       "at": 22799
+      },
+      {
+       "look": "bleed",
+       "ticks": 84,
+       "at": 23851
+      },
+      {
+       "look": "bleed",
+       "ticks": 68,
+       "at": 24429
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 25815
+      }
+     ],
+     "blinks": 1
+    },
+    {
+     "fight": 2,
+     "card": "Siege-Breaker Ogre",
+     "last": true,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 44357,
+     "lastTick": 47383,
+     "ticks": 3027,
+     "shownTicks": 2974,
+     "begins": 9,
+     "ends": 7,
+     "moments": 16,
+     "moves": 13,
+     "movesLeft": 3,
+     "most": 2,
+     "shortest": {
+      "ticks": 1,
+      "from": 44579,
+      "to": 44580
+     },
+     "middleGap": 56,
+     "goneWithBody": 2,
+     "left": 0,
+     "laid": 9,
+     "looks": [
+      "bleed",
+      "chill"
+     ],
+     "changes": [
+      {
+       "tick": 44383,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 44552,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 44579,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 44580,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 44622,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 44672,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 44950,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 45124,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 45590,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 45646,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 45976,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 46009,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 46690,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 46722,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 47022,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 47071,
+       "look": "chill",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "chill",
+       "ticks": 27,
+       "at": 44579
+      },
+      {
+       "look": "chill",
+       "ticks": 50,
+       "at": 44672
+      },
+      {
+       "look": "bleed",
+       "ticks": 174,
+       "at": 45124
+      },
+      {
+       "look": "chill",
+       "ticks": 56,
+       "at": 45646
+      },
+      {
+       "look": "chill",
+       "ticks": 33,
+       "at": 46009
+      },
+      {
+       "look": "chill",
+       "ticks": 32,
+       "at": 46722
+      },
+      {
+       "look": "chill",
+       "ticks": 49,
+       "at": 47071
+      }
+     ],
+     "blinks": 0
+    }
+   ]
+  },
+  {
+   "ride": "judged/la1-1-none-seed-20261202-wide.json",
+   "sha256": "8ec5015bb3b0102ac9c1cf78bf797961115a3a600f283336d6ac0d3f5499fb17",
+   "steps": 48083,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Giant Boar Raider",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 18180,
+     "lastTick": 26210,
+     "ticks": 8031,
+     "shownTicks": 7704,
+     "begins": 7,
+     "ends": 6,
+     "moments": 13,
+     "moves": 0,
+     "movesLeft": 0,
+     "most": 1,
+     "shortest": {
+      "ticks": 2,
+      "from": 23701,
+      "to": 23703
+     },
+     "middleGap": 330,
+     "goneWithBody": 1,
+     "left": 0,
+     "laid": 7,
+     "looks": [
+      "bleed"
+     ],
+     "changes": [
+      {
+       "tick": 18373,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 19147,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 19157,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 20187,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 20205,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 21243,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 21261,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 23701,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 23703,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 24741,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 24759,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 25351,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 25419,
+       "look": "bleed",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "bleed",
+       "ticks": 10,
+       "at": 19157
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 20205
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 21261
+      },
+      {
+       "look": "bleed",
+       "ticks": 2,
+       "at": 23703
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 24759
+      },
+      {
+       "look": "bleed",
+       "ticks": 68,
+       "at": 25419
+      }
+     ],
+     "blinks": 2
+    },
+    {
+     "fight": 2,
+     "card": "Siege-Breaker Ogre",
+     "last": true,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 44391,
+     "lastTick": 47205,
+     "ticks": 2815,
+     "shownTicks": 2760,
+     "begins": 5,
+     "ends": 3,
+     "moments": 8,
+     "moves": 5,
+     "movesLeft": 1,
+     "most": 2,
+     "shortest": {
+      "ticks": 25,
+      "from": 44496,
+      "to": 44521
+     },
+     "middleGap": 51,
+     "goneWithBody": 2,
+     "left": 0,
+     "laid": 5,
+     "looks": [
+      "bleed",
+      "chill"
+     ],
+     "changes": [
+      {
+       "tick": 44421,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 44496,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 44521,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 44547,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 44778,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 44804,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 46232,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 46283,
+       "look": "chill",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "chill",
+       "ticks": 25,
+       "at": 44521
+      },
+      {
+       "look": "chill",
+       "ticks": 26,
+       "at": 44804
+      },
+      {
+       "look": "chill",
+       "ticks": 51,
+       "at": 46283
+      }
+     ],
+     "blinks": 0
+    }
+   ]
+  },
+  {
+   "ride": "judged/la1-1-none-seed-20261203-phone-upright.json",
+   "sha256": "2a170290ce5dbc3b9e4b3c4129a7d576623f66d2e937f8c8ba068d41a04b165a",
+   "steps": 39553,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Giant Boar Raider",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 18180,
+     "lastTick": 19210,
+     "ticks": 1031,
+     "shownTicks": 1016,
+     "begins": 21,
+     "ends": 18,
+     "moments": 37,
+     "moves": 34,
+     "movesLeft": 0,
+     "most": 3,
+     "shortest": {
+      "ticks": 1,
+      "from": 18238,
+      "to": 18239
+     },
+     "middleGap": 26.5,
+     "goneWithBody": 3,
+     "left": 0,
+     "laid": 21,
+     "looks": [
+      "bleed",
+      "rot",
+      "shock"
+     ],
+     "changes": [
+      {
+       "tick": 18195,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18232,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 18232,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18238,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18239,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 18239,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18270,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18293,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18345,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18367,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18373,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18386,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18420,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18456,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18495,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18521,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18570,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18651,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18698,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18705,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18720,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18750,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18795,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18797,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18818,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18843,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18870,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18889,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18938,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18981,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 19020,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 19027,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 19058,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 19073,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 19095,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 19167,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 19170,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 19202,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 19208,
+       "look": "shock",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "shock",
+       "ticks": 6,
+       "at": 18238
+      },
+      {
+       "look": "shock",
+       "ticks": 31,
+       "at": 18270
+      },
+      {
+       "look": "shock",
+       "ticks": 52,
+       "at": 18345
+      },
+      {
+       "look": "shock",
+       "ticks": 6,
+       "at": 18373
+      },
+      {
+       "look": "shock",
+       "ticks": 34,
+       "at": 18420
+      },
+      {
+       "look": "shock",
+       "ticks": 39,
+       "at": 18495
+      },
+      {
+       "look": "shock",
+       "ticks": 49,
+       "at": 18570
+      },
+      {
+       "look": "shock",
+       "ticks": 47,
+       "at": 18698
+      },
+      {
+       "look": "shock",
+       "ticks": 15,
+       "at": 18720
+      },
+      {
+       "look": "shock",
+       "ticks": 45,
+       "at": 18795
+      },
+      {
+       "look": "shock",
+       "ticks": 21,
+       "at": 18818
+      },
+      {
+       "look": "shock",
+       "ticks": 27,
+       "at": 18870
+      },
+      {
+       "look": "shock",
+       "ticks": 49,
+       "at": 18938
+      },
+      {
+       "look": "shock",
+       "ticks": 39,
+       "at": 19020
+      },
+      {
+       "look": "shock",
+       "ticks": 31,
+       "at": 19058
+      },
+      {
+       "look": "shock",
+       "ticks": 22,
+       "at": 19095
+      },
+      {
+       "look": "shock",
+       "ticks": 3,
+       "at": 19170
+      },
+      {
+       "look": "shock",
+       "ticks": 6,
+       "at": 19208
+      }
+     ],
+     "blinks": 5
+    },
+    {
+     "fight": 2,
+     "card": "Siege-Breaker Ogre",
+     "last": true,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 37391,
+     "lastTick": 38311,
+     "ticks": 921,
+     "shownTicks": 906,
+     "begins": 20,
+     "ends": 16,
+     "moments": 34,
+     "moves": 32,
+     "movesLeft": 1,
+     "most": 4,
+     "shortest": {
+      "ticks": 1,
+      "from": 37447,
+      "to": 37448
+     },
+     "middleGap": 24,
+     "goneWithBody": 4,
+     "left": 0,
+     "laid": 20,
+     "looks": [
+      "bleed",
+      "burn",
+      "rot",
+      "shock"
+     ],
+     "changes": [
+      {
+       "tick": 37406,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37437,
+       "look": "burn",
+       "kind": "begins"
+      },
+      {
+       "tick": 37437,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37443,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37447,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 37447,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37448,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 37469,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37486,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37532,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37534,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37595,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37631,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37658,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37679,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37721,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37728,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37778,
+       "look": "rot",
+       "kind": "ends"
+      },
+      {
+       "tick": 37784,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37873,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37886,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 37910,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37920,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37927,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37932,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37973,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38007,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38036,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38063,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38077,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38103,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38162,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38163,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38221,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38231,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38288,
+       "look": "shock",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "shock",
+       "ticks": 6,
+       "at": 37443
+      },
+      {
+       "look": "shock",
+       "ticks": 22,
+       "at": 37469
+      },
+      {
+       "look": "shock",
+       "ticks": 46,
+       "at": 37532
+      },
+      {
+       "look": "shock",
+       "ticks": 61,
+       "at": 37595
+      },
+      {
+       "look": "shock",
+       "ticks": 27,
+       "at": 37658
+      },
+      {
+       "look": "shock",
+       "ticks": 42,
+       "at": 37721
+      },
+      {
+       "look": "shock",
+       "ticks": 56,
+       "at": 37784
+      },
+      {
+       "look": "rot",
+       "ticks": 108,
+       "at": 37886
+      },
+      {
+       "look": "shock",
+       "ticks": 37,
+       "at": 37910
+      },
+      {
+       "look": "shock",
+       "ticks": 7,
+       "at": 37927
+      },
+      {
+       "look": "shock",
+       "ticks": 41,
+       "at": 37973
+      },
+      {
+       "look": "shock",
+       "ticks": 29,
+       "at": 38036
+      },
+      {
+       "look": "shock",
+       "ticks": 14,
+       "at": 38077
+      },
+      {
+       "look": "shock",
+       "ticks": 59,
+       "at": 38162
+      },
+      {
+       "look": "shock",
+       "ticks": 58,
+       "at": 38221
+      },
+      {
+       "look": "shock",
+       "ticks": 57,
+       "at": 38288
+      }
+     ],
+     "blinks": 3
+    }
+   ]
+  },
+  {
+   "ride": "judged/la1-1-none-seed-20261203-wide.json",
+   "sha256": "5a8b230c10857001f1dbee1e459059fe92a256a81e75cf7f86338adc58664528",
+   "steps": 39739,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Giant Boar Raider",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 18180,
+     "lastTick": 19290,
+     "ticks": 1111,
+     "shownTicks": 1096,
+     "begins": 15,
+     "ends": 13,
+     "moments": 26,
+     "moves": 24,
+     "movesLeft": 0,
+     "most": 3,
+     "shortest": {
+      "ticks": 2,
+      "from": 19215,
+      "to": 19217
+     },
+     "middleGap": 35,
+     "goneWithBody": 2,
+     "left": 0,
+     "laid": 15,
+     "looks": [
+      "bleed",
+      "rot",
+      "shock"
+     ],
+     "changes": [
+      {
+       "tick": 18195,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18371,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 18371,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18420,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 18420,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18518,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18570,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18663,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18720,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18755,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18782,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18801,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18870,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18893,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18902,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18929,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18945,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18985,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 19020,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 19031,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 19095,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 19152,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 19170,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 19215,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 19217,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 19231,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 19245,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 19282,
+       "look": "shock",
+       "kind": "ends"
+      }
+     ],
+     "offs": [
+      {
+       "look": "shock",
+       "ticks": 49,
+       "at": 18420
+      },
+      {
+       "look": "shock",
+       "ticks": 52,
+       "at": 18570
+      },
+      {
+       "look": "shock",
+       "ticks": 57,
+       "at": 18720
+      },
+      {
+       "look": "shock",
+       "ticks": 27,
+       "at": 18782
+      },
+      {
+       "look": "shock",
+       "ticks": 69,
+       "at": 18870
+      },
+      {
+       "look": "shock",
+       "ticks": 9,
+       "at": 18902
+      },
+      {
+       "look": "shock",
+       "ticks": 16,
+       "at": 18945
+      },
+      {
+       "look": "shock",
+       "ticks": 35,
+       "at": 19020
+      },
+      {
+       "look": "shock",
+       "ticks": 64,
+       "at": 19095
+      },
+      {
+       "look": "shock",
+       "ticks": 18,
+       "at": 19170
+      },
+      {
+       "look": "shock",
+       "ticks": 2,
+       "at": 19217
+      },
+      {
+       "look": "shock",
+       "ticks": 14,
+       "at": 19245
+      }
+     ],
+     "blinks": 3
+    },
+    {
+     "fight": 2,
+     "card": "Siege-Breaker Ogre",
+     "last": true,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 37471,
+     "lastTick": 38497,
+     "ticks": 1027,
+     "shownTicks": 1012,
+     "begins": 20,
+     "ends": 16,
+     "moments": 34,
+     "moves": 32,
+     "movesLeft": 1,
+     "most": 4,
+     "shortest": {
+      "ticks": 1,
+      "from": 37989,
+      "to": 37990
+     },
+     "middleGap": 25,
+     "goneWithBody": 4,
+     "left": 0,
+     "laid": 20,
+     "looks": [
+      "bleed",
+      "burn",
+      "rot",
+      "shock"
+     ],
+     "changes": [
+      {
+       "tick": 37486,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37553,
+       "look": "burn",
+       "kind": "begins"
+      },
+      {
+       "tick": 37553,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37612,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37646,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 37646,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37650,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 37675,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37747,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37801,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37843,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37864,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37989,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37990,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38003,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38010,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38037,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38053,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38085,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38116,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38134,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38179,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38182,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38207,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38231,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38242,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38245,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38305,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38318,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38368,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38374,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38402,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38411,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38431,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38470,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38494,
+       "look": "shock",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "shock",
+       "ticks": 59,
+       "at": 37612
+      },
+      {
+       "look": "shock",
+       "ticks": 29,
+       "at": 37675
+      },
+      {
+       "look": "shock",
+       "ticks": 54,
+       "at": 37801
+      },
+      {
+       "look": "shock",
+       "ticks": 21,
+       "at": 37864
+      },
+      {
+       "look": "shock",
+       "ticks": 1,
+       "at": 37990
+      },
+      {
+       "look": "shock",
+       "ticks": 7,
+       "at": 38010
+      },
+      {
+       "look": "shock",
+       "ticks": 16,
+       "at": 38053
+      },
+      {
+       "look": "shock",
+       "ticks": 31,
+       "at": 38116
+      },
+      {
+       "look": "shock",
+       "ticks": 45,
+       "at": 38179
+      },
+      {
+       "look": "shock",
+       "ticks": 25,
+       "at": 38207
+      },
+      {
+       "look": "shock",
+       "ticks": 11,
+       "at": 38242
+      },
+      {
+       "look": "shock",
+       "ticks": 60,
+       "at": 38305
+      },
+      {
+       "look": "shock",
+       "ticks": 50,
+       "at": 38368
+      },
+      {
+       "look": "shock",
+       "ticks": 28,
+       "at": 38402
+      },
+      {
+       "look": "shock",
+       "ticks": 20,
+       "at": 38431
+      },
+      {
+       "look": "shock",
+       "ticks": 24,
+       "at": 38494
+      }
+     ],
+     "blinks": 3
+    }
+   ]
+  },
+  {
+   "ride": "judged/la1-10-all-seed-20261203-ipad.json",
+   "sha256": "4401e938fbab72e55853678d95c3819facccea95b8f4128b378936be7a2f851e",
+   "steps": 62056,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Skull-Banner Warchief",
+     "last": false,
+     "stronger": true,
+     "phases": 1,
+     "firstTick": 18180,
+     "lastTick": 19248,
+     "ticks": 1069,
+     "shownTicks": 1019,
+     "begins": 22,
+     "ends": 20,
+     "moments": 40,
+     "moves": 36,
+     "movesLeft": 2,
+     "most": 3,
+     "shortest": {
+      "ticks": 1,
+      "from": 18443,
+      "to": 18444
+     },
+     "middleGap": 25,
+     "goneWithBody": 2,
+     "left": 0,
+     "laid": 22,
+     "looks": [
+      "bleed",
+      "rot",
+      "shock"
+     ],
+     "changes": [
+      {
+       "tick": 18195,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18222,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18257,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18283,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 18283,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18289,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 18319,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18349,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18381,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18399,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18443,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18444,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18493,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18500,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18505,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18518,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18567,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18592,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18629,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18636,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18640,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18664,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18691,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18693,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18753,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18776,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18815,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18830,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18877,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18884,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 18939,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 18958,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 18962,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 19001,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 19021,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 19021,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 19063,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 19087,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 19125,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 19184,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 19187,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 19209,
+       "look": "shock",
+       "kind": "ends"
+      }
+     ],
+     "offs": [
+      {
+       "look": "shock",
+       "ticks": 35,
+       "at": 18257
+      },
+      {
+       "look": "shock",
+       "ticks": 36,
+       "at": 18319
+      },
+      {
+       "look": "shock",
+       "ticks": 32,
+       "at": 18381
+      },
+      {
+       "look": "shock",
+       "ticks": 44,
+       "at": 18443
+      },
+      {
+       "look": "shock",
+       "ticks": 49,
+       "at": 18493
+      },
+      {
+       "look": "shock",
+       "ticks": 5,
+       "at": 18505
+      },
+      {
+       "look": "shock",
+       "ticks": 49,
+       "at": 18567
+      },
+      {
+       "look": "shock",
+       "ticks": 37,
+       "at": 18629
+      },
+      {
+       "look": "shock",
+       "ticks": 4,
+       "at": 18640
+      },
+      {
+       "look": "shock",
+       "ticks": 27,
+       "at": 18691
+      },
+      {
+       "look": "shock",
+       "ticks": 60,
+       "at": 18753
+      },
+      {
+       "look": "shock",
+       "ticks": 39,
+       "at": 18815
+      },
+      {
+       "look": "shock",
+       "ticks": 47,
+       "at": 18877
+      },
+      {
+       "look": "shock",
+       "ticks": 55,
+       "at": 18939
+      },
+      {
+       "look": "shock",
+       "ticks": 39,
+       "at": 19001
+      },
+      {
+       "look": "bleed",
+       "ticks": 63,
+       "at": 19021
+      },
+      {
+       "look": "shock",
+       "ticks": 42,
+       "at": 19063
+      },
+      {
+       "look": "shock",
+       "ticks": 38,
+       "at": 19125
+      },
+      {
+       "look": "shock",
+       "ticks": 3,
+       "at": 19187
+      }
+     ],
+     "blinks": 3
+    },
+    {
+     "fight": 2,
+     "card": "Siege-Breaker Ogre",
+     "last": false,
+     "stronger": true,
+     "phases": 1,
+     "firstTick": 37429,
+     "lastTick": 38377,
+     "ticks": 949,
+     "shownTicks": 937,
+     "begins": 19,
+     "ends": 16,
+     "moments": 35,
+     "moves": 34,
+     "movesLeft": 6,
+     "most": 5,
+     "shortest": {
+      "ticks": 2,
+      "from": 38017,
+      "to": 38019
+     },
+     "middleGap": 19,
+     "goneWithBody": 3,
+     "left": 0,
+     "laid": 19,
+     "looks": [
+      "bleed",
+      "burn",
+      "chill",
+      "rot",
+      "shock"
+     ],
+     "changes": [
+      {
+       "tick": 37441,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 37542,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37578,
+       "look": "burn",
+       "kind": "begins"
+      },
+      {
+       "tick": 37582,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37597,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 37601,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37609,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37635,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 37654,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37673,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37710,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 37719,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37763,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37851,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37867,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37910,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37928,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 37969,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 37980,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38005,
+       "look": "chill",
+       "kind": "begins"
+      },
+      {
+       "tick": 38017,
+       "look": "chill",
+       "kind": "ends"
+      },
+      {
+       "tick": 38019,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38022,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38028,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38034,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38087,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38098,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38146,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38169,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38203,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38206,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38264,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38273,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 38323,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 38361,
+       "look": "shock",
+       "kind": "ends"
+      }
+     ],
+     "offs": [
+      {
+       "look": "shock",
+       "ticks": 19,
+       "at": 37601
+      },
+      {
+       "look": "shock",
+       "ticks": 45,
+       "at": 37654
+      },
+      {
+       "look": "shock",
+       "ticks": 46,
+       "at": 37719
+      },
+      {
+       "look": "shock",
+       "ticks": 88,
+       "at": 37851
+      },
+      {
+       "look": "shock",
+       "ticks": 43,
+       "at": 37910
+      },
+      {
+       "look": "shock",
+       "ticks": 41,
+       "at": 37969
+      },
+      {
+       "look": "chill",
+       "ticks": 295,
+       "at": 38005
+      },
+      {
+       "look": "shock",
+       "ticks": 39,
+       "at": 38019
+      },
+      {
+       "look": "shock",
+       "ticks": 6,
+       "at": 38028
+      },
+      {
+       "look": "shock",
+       "ticks": 53,
+       "at": 38087
+      },
+      {
+       "look": "shock",
+       "ticks": 48,
+       "at": 38146
+      },
+      {
+       "look": "shock",
+       "ticks": 34,
+       "at": 38203
+      },
+      {
+       "look": "shock",
+       "ticks": 58,
+       "at": 38264
+      },
+      {
+       "look": "shock",
+       "ticks": 50,
+       "at": 38323
+      }
+     ],
+     "blinks": 1
+    },
+    {
+     "fight": 3,
+     "card": "Castellan Vane",
+     "last": true,
+     "stronger": false,
+     "phases": 3,
+     "firstTick": 56378,
+     "lastTick": 60601,
+     "ticks": 4224,
+     "shownTicks": 4039,
+     "begins": 71,
+     "ends": 69,
+     "moments": 135,
+     "moves": 134,
+     "movesLeft": 8,
+     "most": 4,
+     "shortest": {
+      "ticks": 1,
+      "from": 57314,
+      "to": 57315
+     },
+     "middleGap": 26.5,
+     "goneWithBody": 2,
+     "left": 0,
+     "laid": 71,
+     "looks": [
+      "bleed",
+      "burn",
+      "rot",
+      "shock"
+     ],
+     "changes": [
+      {
+       "tick": 56563,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 56570,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 56573,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 56585,
+       "look": "burn",
+       "kind": "begins"
+      },
+      {
+       "tick": 56585,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 56630,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 56634,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 56687,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 56690,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 56744,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 56754,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 56801,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 56830,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 56858,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 56875,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 56915,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 56925,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 56972,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 56975,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 57029,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 57038,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 57086,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 57090,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 57143,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 57162,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 57200,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 57217,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 57257,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 57272,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 57314,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 57315,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 57371,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 57375,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 57428,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 57433,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 57485,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 57488,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 57542,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 57558,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 57599,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 57610,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 57656,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 57660,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 57713,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 57714,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 57766,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 57766,
+       "look": "burn",
+       "kind": "ends"
+      },
+      {
+       "tick": 57890,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 57901,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 57917,
+       "look": "burn",
+       "kind": "begins"
+      },
+      {
+       "tick": 57917,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 57958,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 57963,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58015,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58025,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58072,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58075,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58129,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58135,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58186,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58190,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58243,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58245,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58300,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58308,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58357,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58366,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58414,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58418,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58471,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58475,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58528,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58540,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58585,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58590,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58642,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58653,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58699,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58725,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58756,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58775,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58813,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58825,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58870,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58875,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58927,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58938,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 58984,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 58990,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 59041,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 59042,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 59098,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 59121,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 59146,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 59146,
+       "look": "burn",
+       "kind": "ends"
+      },
+      {
+       "tick": 59275,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 59281,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 59285,
+       "look": "burn",
+       "kind": "begins"
+      },
+      {
+       "tick": 59285,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 59338,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 59340,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 59395,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 59425,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 59452,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 59473,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 59509,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 59516,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 59566,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 59575,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 59623,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 59625,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 59680,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 59689,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 59737,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 59746,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 59794,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 59798,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 59851,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 59858,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 59908,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 59942,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 59965,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 59975,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 60022,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 60030,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 60079,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 60090,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 60136,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 60140,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 60193,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 60203,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 60250,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 60266,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 60307,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 60318,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 60364,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 60366,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 60421,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 60422,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 60568,
+       "look": "burn",
+       "kind": "ends"
+      }
+     ],
+     "offs": [
+      {
+       "look": "shock",
+       "ticks": 45,
+       "at": 56630
+      },
+      {
+       "look": "shock",
+       "ticks": 53,
+       "at": 56687
+      },
+      {
+       "look": "shock",
+       "ticks": 54,
+       "at": 56744
+      },
+      {
+       "look": "shock",
+       "ticks": 47,
+       "at": 56801
+      },
+      {
+       "look": "shock",
+       "ticks": 28,
+       "at": 56858
+      },
+      {
+       "look": "shock",
+       "ticks": 40,
+       "at": 56915
+      },
+      {
+       "look": "shock",
+       "ticks": 47,
+       "at": 56972
+      },
+      {
+       "look": "shock",
+       "ticks": 54,
+       "at": 57029
+      },
+      {
+       "look": "shock",
+       "ticks": 48,
+       "at": 57086
+      },
+      {
+       "look": "shock",
+       "ticks": 53,
+       "at": 57143
+      },
+      {
+       "look": "shock",
+       "ticks": 38,
+       "at": 57200
+      },
+      {
+       "look": "shock",
+       "ticks": 40,
+       "at": 57257
+      },
+      {
+       "look": "shock",
+       "ticks": 42,
+       "at": 57314
+      },
+      {
+       "look": "shock",
+       "ticks": 56,
+       "at": 57371
+      },
+      {
+       "look": "shock",
+       "ticks": 53,
+       "at": 57428
+      },
+      {
+       "look": "shock",
+       "ticks": 52,
+       "at": 57485
+      },
+      {
+       "look": "shock",
+       "ticks": 54,
+       "at": 57542
+      },
+      {
+       "look": "shock",
+       "ticks": 41,
+       "at": 57599
+      },
+      {
+       "look": "shock",
+       "ticks": 46,
+       "at": 57656
+      },
+      {
+       "look": "shock",
+       "ticks": 53,
+       "at": 57713
+      },
+      {
+       "look": "bleed",
+       "ticks": 124,
+       "at": 57890
+      },
+      {
+       "look": "shock",
+       "ticks": 187,
+       "at": 57901
+      },
+      {
+       "look": "burn",
+       "ticks": 151,
+       "at": 57917
+      },
+      {
+       "look": "shock",
+       "ticks": 41,
+       "at": 57958
+      },
+      {
+       "look": "shock",
+       "ticks": 52,
+       "at": 58015
+      },
+      {
+       "look": "shock",
+       "ticks": 47,
+       "at": 58072
+      },
+      {
+       "look": "shock",
+       "ticks": 54,
+       "at": 58129
+      },
+      {
+       "look": "shock",
+       "ticks": 51,
+       "at": 58186
+      },
+      {
+       "look": "shock",
+       "ticks": 53,
+       "at": 58243
+      },
+      {
+       "look": "shock",
+       "ticks": 55,
+       "at": 58300
+      },
+      {
+       "look": "shock",
+       "ticks": 49,
+       "at": 58357
+      },
+      {
+       "look": "shock",
+       "ticks": 48,
+       "at": 58414
+      },
+      {
+       "look": "shock",
+       "ticks": 53,
+       "at": 58471
+      },
+      {
+       "look": "shock",
+       "ticks": 53,
+       "at": 58528
+      },
+      {
+       "look": "shock",
+       "ticks": 45,
+       "at": 58585
+      },
+      {
+       "look": "shock",
+       "ticks": 52,
+       "at": 58642
+      },
+      {
+       "look": "shock",
+       "ticks": 46,
+       "at": 58699
+      },
+      {
+       "look": "shock",
+       "ticks": 31,
+       "at": 58756
+      },
+      {
+       "look": "shock",
+       "ticks": 38,
+       "at": 58813
+      },
+      {
+       "look": "shock",
+       "ticks": 45,
+       "at": 58870
+      },
+      {
+       "look": "shock",
+       "ticks": 52,
+       "at": 58927
+      },
+      {
+       "look": "shock",
+       "ticks": 46,
+       "at": 58984
+      },
+      {
+       "look": "shock",
+       "ticks": 51,
+       "at": 59041
+      },
+      {
+       "look": "shock",
+       "ticks": 56,
+       "at": 59098
+      },
+      {
+       "look": "bleed",
+       "ticks": 129,
+       "at": 59275
+      },
+      {
+       "look": "shock",
+       "ticks": 160,
+       "at": 59281
+      },
+      {
+       "look": "burn",
+       "ticks": 139,
+       "at": 59285
+      },
+      {
+       "look": "shock",
+       "ticks": 53,
+       "at": 59338
+      },
+      {
+       "look": "shock",
+       "ticks": 55,
+       "at": 59395
+      },
+      {
+       "look": "shock",
+       "ticks": 27,
+       "at": 59452
+      },
+      {
+       "look": "shock",
+       "ticks": 36,
+       "at": 59509
+      },
+      {
+       "look": "shock",
+       "ticks": 50,
+       "at": 59566
+      },
+      {
+       "look": "shock",
+       "ticks": 48,
+       "at": 59623
+      },
+      {
+       "look": "shock",
+       "ticks": 55,
+       "at": 59680
+      },
+      {
+       "look": "shock",
+       "ticks": 48,
+       "at": 59737
+      },
+      {
+       "look": "shock",
+       "ticks": 48,
+       "at": 59794
+      },
+      {
+       "look": "shock",
+       "ticks": 53,
+       "at": 59851
+      },
+      {
+       "look": "shock",
+       "ticks": 50,
+       "at": 59908
+      },
+      {
+       "look": "shock",
+       "ticks": 23,
+       "at": 59965
+      },
+      {
+       "look": "shock",
+       "ticks": 47,
+       "at": 60022
+      },
+      {
+       "look": "shock",
+       "ticks": 49,
+       "at": 60079
+      },
+      {
+       "look": "shock",
+       "ticks": 46,
+       "at": 60136
+      },
+      {
+       "look": "shock",
+       "ticks": 53,
+       "at": 60193
+      },
+      {
+       "look": "shock",
+       "ticks": 47,
+       "at": 60250
+      },
+      {
+       "look": "shock",
+       "ticks": 41,
+       "at": 60307
+      },
+      {
+       "look": "shock",
+       "ticks": 46,
+       "at": 60364
+      },
+      {
+       "look": "shock",
+       "ticks": 55,
+       "at": 60421
+      }
+     ],
+     "blinks": 0
+    }
+   ]
+  },
+  {
+   "ride": "judged/la1-5-none-seed-20261202-ipad.json",
+   "sha256": "a860729ca30e6a5506ee0c84755ef1060c5292dff7cf57532f0ce14e7350eb76",
+   "steps": 26912,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Powder-Badger",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 12780,
+     "lastTick": 20336,
+     "ticks": 7557,
+     "shownTicks": 6332,
+     "begins": 11,
+     "ends": 10,
+     "moments": 21,
+     "moves": 0,
+     "movesLeft": 0,
+     "most": 1,
+     "shortest": {
+      "ticks": 16,
+      "from": 16095,
+      "to": 16111
+     },
+     "middleGap": 180,
+     "goneWithBody": 1,
+     "left": 0,
+     "laid": 11,
+     "looks": [
+      "bleed"
+     ],
+     "changes": [
+      {
+       "tick": 12829,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 13009,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 13098,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 14643,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 14677,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 14857,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 15123,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 15303,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 15387,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 15567,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 15651,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 16095,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 16111,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 16293,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 16443,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 17761,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 17956,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 18537,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 18695,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 20055,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 20155,
+       "look": "bleed",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "bleed",
+       "ticks": 89,
+       "at": 13098
+      },
+      {
+       "look": "bleed",
+       "ticks": 34,
+       "at": 14677
+      },
+      {
+       "look": "bleed",
+       "ticks": 266,
+       "at": 15123
+      },
+      {
+       "look": "bleed",
+       "ticks": 84,
+       "at": 15387
+      },
+      {
+       "look": "bleed",
+       "ticks": 84,
+       "at": 15651
+      },
+      {
+       "look": "bleed",
+       "ticks": 16,
+       "at": 16111
+      },
+      {
+       "look": "bleed",
+       "ticks": 150,
+       "at": 16443
+      },
+      {
+       "look": "bleed",
+       "ticks": 195,
+       "at": 17956
+      },
+      {
+       "look": "bleed",
+       "ticks": 158,
+       "at": 18695
+      },
+      {
+       "look": "bleed",
+       "ticks": 100,
+       "at": 20155
+      }
+     ],
+     "blinks": 0
+    }
+   ]
+  },
+  {
+   "ride": "judged/la1-5-none-seed-20261202-phone-sideways.json",
+   "sha256": "4a1509cc13e252cae6368f5908a04faac8d32fcac406de3bb46bbbb6fb8c9d5e",
+   "steps": 17327,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Powder-Badger",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 12780,
+     "lastTick": 17247,
+     "ticks": 4468,
+     "shownTicks": 3829,
+     "begins": 9,
+     "ends": 8,
+     "moments": 17,
+     "moves": 0,
+     "movesLeft": 0,
+     "most": 1,
+     "shortest": {
+      "ticks": 2,
+      "from": 16573,
+      "to": 16575
+     },
+     "middleGap": 180,
+     "goneWithBody": 0,
+     "left": 1,
+     "laid": 9,
+     "looks": [
+      "bleed"
+     ],
+     "changes": [
+      {
+       "tick": 12895,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 13075,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 13093,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 13917,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 13951,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 14313,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 14397,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 14659,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 14727,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 15517,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 15585,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 16375,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 16393,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 16573,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 16575,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 16821,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 17053,
+       "look": "bleed",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 13093
+      },
+      {
+       "look": "bleed",
+       "ticks": 34,
+       "at": 13951
+      },
+      {
+       "look": "bleed",
+       "ticks": 84,
+       "at": 14397
+      },
+      {
+       "look": "bleed",
+       "ticks": 68,
+       "at": 14727
+      },
+      {
+       "look": "bleed",
+       "ticks": 68,
+       "at": 15585
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 16393
+      },
+      {
+       "look": "bleed",
+       "ticks": 2,
+       "at": 16575
+      },
+      {
+       "look": "bleed",
+       "ticks": 232,
+       "at": 17053
+      }
+     ],
+     "blinks": 1
+    }
+   ]
+  },
+  {
+   "ride": "judged/la1-5-none-seed-20261202-phone-upright.json",
+   "sha256": "c57314ad8cc7660cff2e6d63ac14c4629422fcfbe7ff00cea2a03548eaf0ea0a",
+   "steps": 25457,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Powder-Badger",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 12780,
+     "lastTick": 20204,
+     "ticks": 7425,
+     "shownTicks": 6348,
+     "begins": 12,
+     "ends": 11,
+     "moments": 23,
+     "moves": 0,
+     "movesLeft": 0,
+     "most": 1,
+     "shortest": {
+      "ticks": 3,
+      "from": 19212,
+      "to": 19215
+     },
+     "middleGap": 203.5,
+     "goneWithBody": 1,
+     "left": 0,
+     "laid": 12,
+     "looks": [
+      "bleed"
+     ],
+     "changes": [
+      {
+       "tick": 12945,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 13207,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 13298,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 14181,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 14281,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 14659,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 14817,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 15517,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 15540,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 16177,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 16327,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 17019,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 17103,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 17817,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 18043,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 18339,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 18357,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 18538,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 18579,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 19212,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 19215,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 19857,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 19875,
+       "look": "bleed",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "bleed",
+       "ticks": 91,
+       "at": 13298
+      },
+      {
+       "look": "bleed",
+       "ticks": 100,
+       "at": 14281
+      },
+      {
+       "look": "bleed",
+       "ticks": 158,
+       "at": 14817
+      },
+      {
+       "look": "bleed",
+       "ticks": 23,
+       "at": 15540
+      },
+      {
+       "look": "bleed",
+       "ticks": 150,
+       "at": 16327
+      },
+      {
+       "look": "bleed",
+       "ticks": 84,
+       "at": 17103
+      },
+      {
+       "look": "bleed",
+       "ticks": 226,
+       "at": 18043
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 18357
+      },
+      {
+       "look": "bleed",
+       "ticks": 41,
+       "at": 18579
+      },
+      {
+       "look": "bleed",
+       "ticks": 3,
+       "at": 19215
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 19875
+      }
+     ],
+     "blinks": 1
+    }
+   ]
+  },
+  {
+   "ride": "judged/la1-5-none-seed-20261202-wide.json",
+   "sha256": "f904a2d0995ec82fc1900f9534c83a0618ee91f9d232e6f0e2b0013eb0e2dca5",
+   "steps": 43117,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Powder-Badger",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 12780,
+     "lastTick": 19917,
+     "ticks": 7138,
+     "shownTicks": 5950,
+     "begins": 12,
+     "ends": 11,
+     "moments": 23,
+     "moves": 0,
+     "movesLeft": 0,
+     "most": 1,
+     "shortest": {
+      "ticks": 18,
+      "from": 16821,
+      "to": 16839
+     },
+     "middleGap": 162,
+     "goneWithBody": 1,
+     "left": 0,
+     "laid": 12,
+     "looks": [
+      "bleed"
+     ],
+     "changes": [
+      {
+       "tick": 13143,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 14065,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 14192,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 14799,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 14925,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 15369,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 15403,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 16095,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 16201,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 16381,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 16525,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 16821,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 16839,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 17151,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 17185,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 18273,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 18373,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 18933,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 18951,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 19279,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 19363,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 19659,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 19693,
+       "look": "bleed",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "bleed",
+       "ticks": 127,
+       "at": 14192
+      },
+      {
+       "look": "bleed",
+       "ticks": 126,
+       "at": 14925
+      },
+      {
+       "look": "bleed",
+       "ticks": 34,
+       "at": 15403
+      },
+      {
+       "look": "bleed",
+       "ticks": 106,
+       "at": 16201
+      },
+      {
+       "look": "bleed",
+       "ticks": 144,
+       "at": 16525
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 16839
+      },
+      {
+       "look": "bleed",
+       "ticks": 34,
+       "at": 17185
+      },
+      {
+       "look": "bleed",
+       "ticks": 100,
+       "at": 18373
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 18951
+      },
+      {
+       "look": "bleed",
+       "ticks": 84,
+       "at": 19363
+      },
+      {
+       "look": "bleed",
+       "ticks": 34,
+       "at": 19693
+      }
+     ],
+     "blinks": 0
+    },
+    {
+     "fight": 2,
+     "card": "Battlement Gargoyle",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 32698,
+     "lastTick": 39855,
+     "ticks": 7158,
+     "shownTicks": 7015,
+     "begins": 10,
+     "ends": 8,
+     "moments": 18,
+     "moves": 15,
+     "movesLeft": 8,
+     "most": 2,
+     "shortest": {
+      "ticks": 2,
+      "from": 37402,
+      "to": 37404
+     },
+     "middleGap": 66,
+     "goneWithBody": 2,
+     "left": 0,
+     "laid": 10,
+     "looks": [
+      "bleed",
+      "rot"
+     ],
+     "changes": [
+      {
+       "tick": 32796,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 32829,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 33505,
+       "look": "rot",
+       "kind": "ends"
+      },
+      {
+       "tick": 33516,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 33561,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 33583,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 35076,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 35091,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 35392,
+       "look": "rot",
+       "kind": "ends"
+      },
+      {
+       "tick": 35396,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 36469,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 36621,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 37402,
+       "look": "rot",
+       "kind": "ends"
+      },
+      {
+       "tick": 37404,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 37983,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 38049,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 38901,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 38932,
+       "look": "bleed",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "bleed",
+       "ticks": 45,
+       "at": 33561
+      },
+      {
+       "look": "rot",
+       "ticks": 78,
+       "at": 33583
+      },
+      {
+       "look": "bleed",
+       "ticks": 15,
+       "at": 35091
+      },
+      {
+       "look": "rot",
+       "ticks": 4,
+       "at": 35396
+      },
+      {
+       "look": "bleed",
+       "ticks": 152,
+       "at": 36621
+      },
+      {
+       "look": "rot",
+       "ticks": 2,
+       "at": 37404
+      },
+      {
+       "look": "bleed",
+       "ticks": 66,
+       "at": 38049
+      },
+      {
+       "look": "bleed",
+       "ticks": 31,
+       "at": 38932
+      }
+     ],
+     "blinks": 3
+    }
+   ]
+  },
+  {
+   "ride": "judged/la1-8-none-seed-20261203-wide.json",
+   "sha256": "044d61232504465a2b74ebcd7a7db6edbb682e4824608a454e7a486b6d368eda",
+   "steps": 14670,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Skull-Banner Warchief",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 12780,
+     "lastTick": 14110,
+     "ticks": 1331,
+     "shownTicks": 1230,
+     "begins": 16,
+     "ends": 13,
+     "moments": 27,
+     "moves": 25,
+     "movesLeft": 0,
+     "most": 3,
+     "shortest": {
+      "ticks": 3,
+      "from": 13136,
+      "to": 13139
+     },
+     "middleGap": 37.5,
+     "goneWithBody": 0,
+     "left": 3,
+     "laid": 16,
+     "looks": [
+      "bleed",
+      "rot",
+      "shock"
+     ],
+     "changes": [
+      {
+       "tick": 12881,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13049,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 13049,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13053,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 13053,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13136,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13139,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13163,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13225,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13277,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13311,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13391,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13396,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13421,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13569,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13642,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13655,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13676,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13717,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13733,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13741,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13785,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13827,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13854,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13913,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13922,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13999,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 14006,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 14085,
+       "look": "shock",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "shock",
+       "ticks": 4,
+       "at": 13053
+      },
+      {
+       "look": "shock",
+       "ticks": 3,
+       "at": 13139
+      },
+      {
+       "look": "shock",
+       "ticks": 62,
+       "at": 13225
+      },
+      {
+       "look": "shock",
+       "ticks": 34,
+       "at": 13311
+      },
+      {
+       "look": "shock",
+       "ticks": 5,
+       "at": 13396
+      },
+      {
+       "look": "shock",
+       "ticks": 148,
+       "at": 13569
+      },
+      {
+       "look": "shock",
+       "ticks": 13,
+       "at": 13655
+      },
+      {
+       "look": "shock",
+       "ticks": 41,
+       "at": 13717
+      },
+      {
+       "look": "shock",
+       "ticks": 8,
+       "at": 13741
+      },
+      {
+       "look": "shock",
+       "ticks": 42,
+       "at": 13827
+      },
+      {
+       "look": "shock",
+       "ticks": 59,
+       "at": 13913
+      },
+      {
+       "look": "shock",
+       "ticks": 77,
+       "at": 13999
+      },
+      {
+       "look": "shock",
+       "ticks": 79,
+       "at": 14085
+      }
+     ],
+     "blinks": 5
+    }
+   ]
+  },
+  {
+   "ride": "judged/la1-8-none-seed-20261204-phone-sideways.json",
+   "sha256": "0e3a1e17a3e78ab3040c8e7035f168c1ddfe9bb0e6db6ae9650ece64f9be809f",
+   "steps": 14477,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Skull-Banner Warchief",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 12780,
+     "lastTick": 13937,
+     "ticks": 1158,
+     "shownTicks": 984,
+     "begins": 9,
+     "ends": 8,
+     "moments": 16,
+     "moves": 10,
+     "movesLeft": 0,
+     "most": 2,
+     "shortest": {
+      "ticks": 1,
+      "from": 13930,
+      "to": 13931
+     },
+     "middleGap": 40,
+     "goneWithBody": 0,
+     "left": 1,
+     "laid": 9,
+     "looks": [
+      "bleed",
+      "shock"
+     ],
+     "changes": [
+      {
+       "tick": 12822,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 12835,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 12875,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13032,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 13104,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 13135,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13167,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13255,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13275,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13630,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 13690,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13704,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 13704,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13810,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13817,
+       "look": "shock",
+       "kind": "ends"
+      },
+      {
+       "tick": 13930,
+       "look": "shock",
+       "kind": "begins"
+      },
+      {
+       "tick": 13931,
+       "look": "shock",
+       "kind": "ends"
+      }
+     ],
+     "offs": [
+      {
+       "look": "bleed",
+       "ticks": 72,
+       "at": 13104
+      },
+      {
+       "look": "shock",
+       "ticks": 260,
+       "at": 13135
+      },
+      {
+       "look": "shock",
+       "ticks": 88,
+       "at": 13255
+      },
+      {
+       "look": "shock",
+       "ticks": 415,
+       "at": 13690
+      },
+      {
+       "look": "bleed",
+       "ticks": 74,
+       "at": 13704
+      },
+      {
+       "look": "shock",
+       "ticks": 106,
+       "at": 13810
+      },
+      {
+       "look": "shock",
+       "ticks": 113,
+       "at": 13930
+      }
+     ],
+     "blinks": 0
+    }
+   ]
+  },
+  {
+   "ride": "judged/la1-8-none-seed-20261206-phone-upright.json",
+   "sha256": "62a84367a0c20d6738c244ea02c1d46103b0608baf69efa966118c6473b019fb",
+   "steps": 15671,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Skull-Banner Warchief",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 12780,
+     "lastTick": 15571,
+     "ticks": 2792,
+     "shownTicks": 2653,
+     "begins": 13,
+     "ends": 12,
+     "moments": 25,
+     "moves": 20,
+     "movesLeft": 18,
+     "most": 3,
+     "shortest": {
+      "ticks": 1,
+      "from": 15056,
+      "to": 15057
+     },
+     "middleGap": 41,
+     "goneWithBody": 0,
+     "left": 1,
+     "laid": 13,
+     "looks": [
+      "bleed",
+      "burn",
+      "rot"
+     ],
+     "changes": [
+      {
+       "tick": 12878,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 12887,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 13323,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 13348,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 13603,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 13687,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 13741,
+       "look": "burn",
+       "kind": "begins"
+      },
+      {
+       "tick": 13921,
+       "look": "burn",
+       "kind": "ends"
+      },
+      {
+       "tick": 14017,
+       "look": "burn",
+       "kind": "begins"
+      },
+      {
+       "tick": 14169,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 14197,
+       "look": "burn",
+       "kind": "ends"
+      },
+      {
+       "tick": 14199,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 14637,
+       "look": "rot",
+       "kind": "ends"
+      },
+      {
+       "tick": 14643,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 14667,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 14677,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 14857,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 14859,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 14877,
+       "look": "rot",
+       "kind": "ends"
+      },
+      {
+       "tick": 15039,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 15056,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 15057,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 15124,
+       "look": "burn",
+       "kind": "begins"
+      },
+      {
+       "tick": 15286,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 15304,
+       "look": "burn",
+       "kind": "ends"
+      }
+     ],
+     "offs": [
+      {
+       "look": "bleed",
+       "ticks": 25,
+       "at": 13348
+      },
+      {
+       "look": "bleed",
+       "ticks": 84,
+       "at": 13687
+      },
+      {
+       "look": "burn",
+       "ticks": 96,
+       "at": 14017
+      },
+      {
+       "look": "bleed",
+       "ticks": 30,
+       "at": 14199
+      },
+      {
+       "look": "rot",
+       "ticks": 30,
+       "at": 14667
+      },
+      {
+       "look": "bleed",
+       "ticks": 34,
+       "at": 14677
+      },
+      {
+       "look": "bleed",
+       "ticks": 2,
+       "at": 14859
+      },
+      {
+       "look": "rot",
+       "ticks": 179,
+       "at": 15056
+      },
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 15057
+      },
+      {
+       "look": "burn",
+       "ticks": 927,
+       "at": 15124
+      }
+     ],
+     "blinks": 1
+    }
+   ]
+  },
+  {
+   "ride": "judged/la1-8-none-seed-20261207-ipad.json",
+   "sha256": "eaab051fa7fc5b61b282e975a3328eac84c991e4b9e5dca4d5c8d8efb984d95d",
+   "steps": 17473,
+   "fights": [
+    {
+     "fight": 1,
+     "card": "Skull-Banner Warchief",
+     "last": false,
+     "stronger": false,
+     "phases": 1,
+     "firstTick": 12780,
+     "lastTick": 17353,
+     "ticks": 4574,
+     "shownTicks": 3685,
+     "begins": 21,
+     "ends": 19,
+     "moments": 37,
+     "moves": 18,
+     "movesLeft": 7,
+     "most": 2,
+     "shortest": {
+      "ticks": 1,
+      "from": 13323,
+      "to": 13324
+     },
+     "middleGap": 55,
+     "goneWithBody": 0,
+     "left": 2,
+     "laid": 21,
+     "looks": [
+      "bleed",
+      "rot"
+     ],
+     "changes": [
+      {
+       "tick": 12992,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 13011,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 13323,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 13324,
+       "look": "rot",
+       "kind": "ends"
+      },
+      {
+       "tick": 13341,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 13401,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 13829,
+       "look": "rot",
+       "kind": "ends"
+      },
+      {
+       "tick": 13851,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 13871,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 13877,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 14101,
+       "look": "rot",
+       "kind": "ends"
+      },
+      {
+       "tick": 14251,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 14366,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 14413,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 14624,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 14624,
+       "look": "rot",
+       "kind": "ends"
+      },
+      {
+       "tick": 14744,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 14772,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 14985,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 14985,
+       "look": "rot",
+       "kind": "ends"
+      },
+      {
+       "tick": 14991,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 15009,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 15171,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 15189,
+       "look": "rot",
+       "kind": "ends"
+      },
+      {
+       "tick": 15252,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 15255,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 15586,
+       "look": "rot",
+       "kind": "ends"
+      },
+      {
+       "tick": 15649,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 15667,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 15799,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 15979,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 16010,
+       "look": "rot",
+       "kind": "ends"
+      },
+      {
+       "tick": 16294,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 16294,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 16512,
+       "look": "rot",
+       "kind": "ends"
+      },
+      {
+       "tick": 16562,
+       "look": "rot",
+       "kind": "begins"
+      },
+      {
+       "tick": 16742,
+       "look": "rot",
+       "kind": "ends"
+      },
+      {
+       "tick": 16755,
+       "look": "bleed",
+       "kind": "ends"
+      },
+      {
+       "tick": 16789,
+       "look": "bleed",
+       "kind": "begins"
+      },
+      {
+       "tick": 16794,
+       "look": "rot",
+       "kind": "begins"
+      }
+     ],
+     "offs": [
+      {
+       "look": "bleed",
+       "ticks": 18,
+       "at": 13341
+      },
+      {
+       "look": "rot",
+       "ticks": 77,
+       "at": 13401
+      },
+      {
+       "look": "bleed",
+       "ticks": 20,
+       "at": 13871
+      },
+      {
+       "look": "rot",
+       "ticks": 48,
+       "at": 13877
+      },
+      {
+       "look": "rot",
+       "ticks": 265,
+       "at": 14366
+      },
+      {
+       "look": "bleed",
+       "ticks": 162,
+       "at": 14413
+      },
+      {
+       "look": "bleed",
+       "ticks": 120,
+       "at": 14744
+      },
+      {
+       "look": "rot",
+       "ticks": 148,
+       "at": 14772
+      },
+      {
+       "look": "bleed",
+       "ticks": 6,
+       "at": 14991
+      },
+      {
+       "look": "rot",
+       "ticks": 24,
+       "at": 15009
+      },
+      {
+       "look": "rot",
+       "ticks": 63,
+       "at": 15252
+      },
+      {
+       "look": "bleed",
+       "ticks": 84,
+       "at": 15255
+      },
+      {
+       "look": "rot",
+       "ticks": 81,
+       "at": 15667
+      },
+      {
+       "look": "bleed",
+       "ticks": 150,
+       "at": 15799
+      },
+      {
+       "look": "bleed",
+       "ticks": 315,
+       "at": 16294
+      },
+      {
+       "look": "rot",
+       "ticks": 284,
+       "at": 16294
+      },
+      {
+       "look": "rot",
+       "ticks": 50,
+       "at": 16562
+      },
+      {
+       "look": "bleed",
+       "ticks": 34,
+       "at": 16789
+      },
+      {
+       "look": "rot",
+       "ticks": 52,
+       "at": 16794
+      }
+     ],
+     "blinks": 1
+    }
+   ]
+  }
+ ]
+}

@@ -22,7 +22,7 @@
 // line, at both ends (src/sim/boss/warlord.ts, rowOf; the lead's ruling of Dec 8, 2026, 6:12 AM MT, built in
 // de73a091: no longer drawn in to touch the wall from inside), and the game's band is cut at the round wall
 // by the scene (its builder's e46f260c); a trial of this sheet cuts nothing. The page's own row (dev.ts,
-// musterHere) is still laid as the rule stood BEFORE that ruling, drawn in to touch the wall from inside.
+// musterHere, by dev/muster-row.ts) is laid as the rules lay it since that ruling: its far tip ON the wall.
 // No rim.
 // Every look is laid in thin layers of one strength so that no step of it is a ruled line.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';

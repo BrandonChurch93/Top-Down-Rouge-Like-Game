@@ -8,7 +8,7 @@ import { count, each, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { fusions, levels, views, weapons } from '../../../src/data/index';
 import { saveA, saveB } from '../../../src/ui/binders/fixtures/account';
-import { SHAPES, armouryMoment, entries, materialKey, recipesOf, sectionOf, wordsKey, bind, chosenIn, evolvedOf, foundAt, foundWeapons, isDark, isMet, nextToFind, pillHold, relicOf, screens, show, shownView, tilesOf } from '../../../src/ui/binders/codex_armoury';
+import { LINE_STYLES, SHAPES, armouryMoment, entries, materialKey, recipesOf, sectionOf, wordsKey, bind, chosenIn, evolvedOf, foundAt, foundWeapons, isDark, isMet, nextToFind, pillHold, relicOf, screens, show, shownView, tilesOf } from '../../../src/ui/binders/codex_armoury';
 import { widths, wordWidth } from '../../../src/ui/own-words';
 import type { ArmouryView } from '../../../src/ui/binders/codex_armoury';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
@@ -16,7 +16,7 @@ import { freshRunUi } from '../../../src/ui/flow';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
 import owed from './codex_owed.json';
-import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
+import { WINDOWS, asCarried, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
 import { BACK, FOUND_KIND, SECTION_CHIPS, TABS as TAB_SCREENS, closed, controlOf, linkOf, press } from '../../../src/ui/binders/codex_armoury';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
@@ -155,7 +155,7 @@ describe('the binder of the Armoury', () => {
       expect(named(laid(file.elements, { ...view, bought: [chosen] }), 'revealed')!.hidden).toBe(true);
       expect(() => laid(file.elements, { ...view, revealed: view.revealed.filter((id) => id !== chosen) })).toThrow();
       // Until the save exists the account is Save A, which has not met this entry: the file stays as composed.
-      expect(boundBy(bind, SCREEN, file)).toEqual(file.elements);
+      expect(boundBy(bind, SCREEN, file)).toEqual(asCarried(file.elements));
     }
   });
 
@@ -307,6 +307,260 @@ describe('every entry of the Armoury on the composed detail of its shape (the le
       try { changed = show(elements, viewIn(file.elements), file); } catch { continue; }
       expect(changed, `${sample} ${file.shape} ${file.text_scale}`).toEqual([]);
     }
+  });
+});
+
+// The keeper's row O1788 (the lead's order of Dec 8, 2026, 3:07 AM MT): `menu.codex.hint_evolve`, the plan's
+// words of an evolution not met (game-plan/GAME-PLAN-text.md l.597, "Unmet evolved form"), stood on no screen.
+// Where a player meets it: the detail of a relic whose weapon is a found weapon not yet revealed. The planner's
+// rule of that box (research/round7/compose/screens/codex_armoury.py, `evolve_group`: "A found weapon that is
+// still dark keeps its relic and its form dark too"; in the relic's own detail the relic is lit): the weapon
+// and its form dark, `menu.codex.unmet` and the hint under them, no rank note.
+describe('a relic\'s recipe of a found weapon not yet revealed says the hint of an evolution and names nothing (O1788)', () => {
+  const detailOf = (elements: LayoutElement[]): LayoutElement[] => [...each([named(elements, 'detail')!])].filter((el) => el.hidden !== true);
+  /** Every relic that evolves a found weapon, with each such weapon, on every file of its moment: the account has revealed none. */
+  const cases: { relic: string; weapon: string; file: LayoutFile; at: string }[] = [];
+  for (const relic of entries().filter((id) => sectionOf(id) === 'relic')) {
+    for (const weapon of recipesOf(relic).map((r) => r.id).filter((id) => foundAt(id) !== null)) {
+      for (const { moment, file } of files) if (moment === armouryMoment(relic)) cases.push({ relic, weapon, file, at: `${relic} | ${weapon} | ${file.shape} | ${file.text_scale}` });
+    }
+  }
+  const dark = (relic: string): ArmouryView => ({ ...a, revealed: [], made: [], chosen: relic });
+  const shown = (c: { relic: string; file: LayoutFile }, room = false): LayoutElement[] => {
+    const elements = structuredClone(c.file.elements);
+    if (room) show(elements, dark(c.relic), c.file); else show(elements, dark(c.relic));
+    return elements;
+  };
+  const by = (elements: LayoutElement[], name: string): LayoutElement | undefined => detailOf(elements).find((el) => el.name === name);
+  const pictureOf = (tile: LayoutElement): LayoutElement => tile.children!.find((k) => k.picture !== undefined)!;
+  const lockOf = (tile: LayoutElement): LayoutElement | undefined => tile.children!.find((k) => k.name.endsWith(' padlock'));
+  /** A tile the file composed dark in its detail: a recipe's link where one is, else the next weapon to find. */
+  const darkSample = (file: LayoutFile): LayoutElement | undefined => [...each([named(file.elements, 'detail')!])].find((el) => el.name.startsWith('tile ') && isDark(el));
+  const unlike = (x: unknown, y: unknown): boolean => JSON.stringify(x) !== JSON.stringify(y);
+
+  it('there is such a relic, and every one of them has a file of its moment', () => {
+    expect(cases.length).toBeGreaterThan(0);
+    expect(new Set(cases.map((c) => c.weapon)).size).toBe(foundWeapons().length);
+  });
+
+  it('`menu.codex.unmet` stands where the form\'s name stood, by its key and with no name', () => {
+    const off: string[] = [];
+    for (const c of cases) {
+      const line = by(shown(c), `evolve ${c.weapon} line 1`);
+      if (line?.text_key !== 'menu.codex.unmet' || line.name_id !== undefined) off.push(c.at);
+    }
+    expect(off).toEqual([]);
+  });
+
+  it('`menu.codex.hint_evolve` stands where the recipe stood, the plan\'s words whole', () => {
+    const off: string[] = [];
+    for (const c of cases) {
+      const line = by(shown(c), `evolve ${c.weapon} line 2`);
+      if (line?.text_key !== 'menu.codex.hint_evolve' || said(line) !== words('menu.codex.hint_evolve')) off.push(c.at);
+    }
+    expect(off).toEqual([]);
+  });
+
+  it('the rank note is not shown under the hint', () => {
+    const off: string[] = [];
+    for (const c of cases) {
+      const elements = shown(c);
+      const hidden = [...each([named(elements, 'detail')!])].find((el) => el.name === `evolve ${c.weapon} line 3`);
+      if (hidden !== undefined && hidden.hidden !== true) off.push(c.at);
+    }
+    expect(off).toEqual([]);
+  });
+
+  it('the weapon and its form stand dark under a padlock, and the relic lit', () => {
+    const off: string[] = [];
+    for (const c of cases) {
+      const elements = shown(c);
+      const lit = [1, 2, 3].map((n) => { const tile = by(elements, `tile evolve ${c.weapon} link ${n}`); return tile === undefined ? null : !isDark(tile); });
+      if (unlike(lit, [false, true, false])) off.push(`${c.at} | ${lit.join(' ')}`);
+    }
+    expect(off).toEqual([]);
+  });
+
+  it('no word the detail shows holds the name of the weapon or of its form', () => {
+    const off: string[] = [];
+    for (const c of cases) {
+      for (const el of detailOf(shown(c))) {
+        if (el.text_key === undefined && el.name_id === undefined && el.text === undefined) continue;
+        for (const id of [c.weapon, evolvedOf(c.weapon)]) if (said(el).includes(nameOf(id))) off.push(`${c.at} | ${el.name} | ${id}`);
+      }
+    }
+    expect(off).toEqual([]);
+  });
+
+  it('a dark link wears what a tile the file composed dark wears: its part, its darkening, its padlock', () => {
+    const off: string[] = [];
+    let held = 0;
+    for (const c of cases) {
+      const sample = darkSample(c.file);
+      if (sample === undefined) { off.push(`${c.at} | the file holds no dark tile in its detail`); continue; }
+      const elements = shown(c);
+      for (const n of [1, 3]) {
+        const tile = by(elements, `tile evolve ${c.weapon} link ${n}`);
+        if (tile === undefined) { off.push(`${c.at} | no link ${n}`); continue; }
+        const [lock, sampleLock] = [lockOf(tile), lockOf(sample)!];
+        const [picture, samplePicture] = [pictureOf(tile) as LayoutElement & Record<string, unknown>, pictureOf(sample) as LayoutElement & Record<string, unknown>];
+        // The sample is a tile of the link's own size in every file (the lists composed one size of recipe tile).
+        if (unlike(tile.box!.slice(2), sample.box!.slice(2))) { off.push(`${c.at} | link ${n} is not the sample's size`); continue; }
+        if (tile.part !== sample.part) off.push(`${c.at} | link ${n} part ${tile.part}`);
+        if (picture['darken'] === undefined || picture['darken'] !== samplePicture['darken']) off.push(`${c.at} | link ${n} darken ${String(picture['darken'])}`);
+        if (lock === undefined || unlike(lock.box, sampleLock.box) || lock.icon !== sampleLock.icon) off.push(`${c.at} | link ${n} padlock ${JSON.stringify(lock?.box)}`);
+        held += 1;
+      }
+    }
+    expect(off).toEqual([]);
+    expect(held).toBe(cases.length + cases.length);
+  });
+
+  it('the dark lines wear the styles of the dark lines the lists composed (a fusion not made), in every file that holds them', () => {
+    const off: string[] = [];
+    let held = 0;
+    for (const c of cases) {
+      const composed = [...each([named(c.file.elements, 'detail')!])];
+      const name = composed.find((el) => /^fuse \w+ line 1$/.test(el.name) && el.text_key === 'menu.codex.unmet');
+      const hint = composed.find((el) => /^fuse \w+ line 2$/.test(el.name) && el.text_key === 'menu.codex.hint_fuse');
+      if (name === undefined || hint === undefined) continue;
+      const elements = shown(c);
+      if (by(elements, `evolve ${c.weapon} line 1`)?.style !== name.style) off.push(`${c.at} | line 1 ${by(elements, `evolve ${c.weapon} line 1`)?.style}`);
+      if (by(elements, `evolve ${c.weapon} line 2`)?.style !== hint.style) off.push(`${c.at} | line 2 ${by(elements, `evolve ${c.weapon} line 2`)?.style}`);
+      held += 1;
+    }
+    expect(off).toEqual([]);
+    expect(held).toBeGreaterThan(0);
+  });
+
+  /** The boxes of a detail in their order, and the note (line 3) the file composed in each: a box composed for a fusion has none. */
+  const boxesOf = (elements: LayoutElement[]): LayoutElement[] => [...each([named(elements, 'detail')!])].filter((el) => / box$/.test(el.name));
+  const noteIn = (file: LayoutFile, box: number): number | null =>
+    [...each([named(file.elements, 'detail')!])].find((el) => el.name === boxesOf(file.elements)[box]?.name.replace(/ box$/, ' line 3'))?.box?.[3] ?? null;
+
+  it('the box closes by the room of the note it does not show', () => {
+    const off: string[] = [];
+    let held = 0;
+    for (const c of cases) {
+      const elements = shown(c);
+      const at = boxesOf(elements).findIndex((el) => el.name === `evolve ${c.weapon} box`);
+      if (at < 0) { off.push(`${c.at} | no box`); continue; }
+      const note = noteIn(c.file, at);
+      if (note === null) continue;
+      const closedBy = boxesOf(c.file.elements)[at]!.box![3]! - boxesOf(elements)[at]!.box![3]!;
+      if (Math.abs(closedBy - note) > 0.01) off.push(`${c.at} | the box closed by ${closedBy}, the note is ${note}`);
+      held += 1;
+    }
+    expect(off).toEqual([]);
+    expect(held).toBeGreaterThan(0);
+  });
+
+  it('what stands under a closed box comes up by as much', () => {
+    const off: string[] = [];
+    for (const c of cases) {
+      const elements = shown(c);
+      let gone = 0;
+      recipesOf(c.relic).forEach((r, at) => { if (foundAt(r.id) !== null) gone += noteIn(c.file, at) ?? 0; });
+      const up = named(c.file.elements, 'row next to find')!.box![1]! - named(elements, 'row next to find')!.box![1]!;
+      if (Math.abs(up - gone) > 0.01) off.push(`${c.at} | the row came up by ${up}, not ${gone}`);
+    }
+    expect(off).toEqual([]);
+  });
+
+  it('with its room given, no line of a recipe stands over another by more than the lists composed two lines (a guard: green before the cure too)', () => {
+    const off: string[] = [];
+    const [X, Y, W, H] = [0, 1, 2, 3] as const;
+    const linesOf = (elements: LayoutElement[]): LayoutElement[] => detailOf(elements).filter((el) => el.box !== undefined && (el.text_key !== undefined || el.name_id !== undefined) && / line \d$/.test(el.name));
+    const lap = (p: LayoutElement, q: LayoutElement): number => {
+      const [pb, qb] = [p.box!, q.box!];
+      if (!(pb[X]! < qb[X]! + qb[W]! && qb[X]! < pb[X]! + pb[W]!)) return 0;
+      return Math.max(0, Math.min(pb[Y]! + pb[H]!, qb[Y]! + qb[H]!) - Math.max(pb[Y]!, qb[Y]!));
+    };
+    const most = (lines: LayoutElement[]): number => Math.max(0, ...lines.flatMap((p) => lines.filter((q) => q !== p).map((q) => lap(p, q))));
+    for (const c of cases) {
+      const [composed, now] = [most(linesOf(c.file.elements)), most(linesOf(shown(c, true)))];
+      if (now > composed + 0.01) off.push(`${c.at} | ${now} over, the file ${composed}`);
+    }
+    expect(off).toEqual([]);
+  });
+
+  it('the styles of a recipe\'s lines are those of every line the lists composed in that state: a name and its recipe, `menu.codex.unmet` and its hint', () => {
+    const off: string[] = [];
+    const seen = { lit: 0, dark: 0 };
+    for (const { moment, file } of files) {
+      const detail = named(file.elements, 'detail');
+      if (detail === null) continue;
+      for (const el of each([detail])) {
+        const line = /^(?:evolve|fuse) \w+ line ([12])$/.exec(el.name);
+        if (line === null) continue;
+        const one = line[1] === '1';
+        const state = (one ? el.text_key === 'menu.codex.unmet' : el.text_key === 'menu.codex.hint_fuse' || el.text_key === 'menu.codex.hint_evolve') ? 'dark' : 'lit';
+        if (el.style !== LINE_STYLES[state][one ? 0 : 1]) off.push(`${moment} | ${file.shape} | ${file.text_scale} | ${el.name} | ${el.style}`);
+        seen[state] += 1;
+      }
+    }
+    expect(off).toEqual([]);
+    expect(seen.lit).toBeGreaterThan(0);
+    expect(seen.dark).toBeGreaterThan(0);
+  });
+
+  it('a recipe\'s lines wear the styles of the state they show, whatever state the file composed them in', () => {
+    const off: string[] = [];
+    const views: ArmouryView[] = [];
+    for (const id of entries().filter((e) => sectionOf(e) !== 'evolved' && sectionOf(e) !== 'fusion')) {
+      views.push({ ...a, revealed: foundWeapons(), made: [], chosen: id });
+      views.push({ ...a, revealed: foundWeapons(), made: entries().filter((e) => sectionOf(e) === 'evolved' || sectionOf(e) === 'fusion'), chosen: id });
+    }
+    for (const view of views) for (const { moment, file } of files) {
+      if (moment !== armouryMoment(view.chosen!)) continue;
+      const elements = structuredClone(file.elements);
+      show(elements, view);
+      for (const el of detailOf(elements)) {
+        const line = /^(?:evolve|fuse) \w+ line ([12])$/.exec(el.name);
+        if (line === null) continue;
+        const one = line[1] === '1';
+        const state = (one ? el.text_key === 'menu.codex.unmet' : el.text_key === 'menu.codex.hint_fuse' || el.text_key === 'menu.codex.hint_evolve') ? 'dark' : 'lit';
+        if (el.style !== LINE_STYLES[state][one ? 0 : 1]) off.push(`${view.chosen} | made ${view.made.length} | ${file.shape} | ${file.text_scale} | ${el.name} | ${el.style}`);
+      }
+    }
+    expect(off).toEqual([]);
+  });
+
+  it('a fusion\'s parent that is a found weapon not yet revealed stands dark in the other parent\'s detail', () => {
+    const off: string[] = [];
+    let held = 0;
+    for (const id of entries().filter((e) => sectionOf(e) === 'weapon' && foundAt(e) === null)) {
+      for (const fusion of recipesOf(id).filter((r) => r.kind === 'fuse').map((r) => r.id)) {
+        const parents = fusions[fusion]!.parents;
+        if (!parents.some((p) => foundAt(p) !== null)) continue;
+        for (const { moment, file } of files) {
+          if (moment !== armouryMoment(id)) continue;
+          const elements = structuredClone(file.elements);
+          show(elements, dark(id));
+          parents.forEach((p, n) => {
+            const tile = by(elements, `tile fuse ${fusion} link ${n + 1}`);
+            if (tile === undefined || isDark(tile) !== (foundAt(p) !== null)) off.push(`${id} | ${fusion} | link ${n + 1} | ${file.shape} | ${file.text_scale}`);
+          });
+          held += 1;
+        }
+      }
+    }
+    expect(off).toEqual([]);
+    expect(held).toBeGreaterThan(0);
+  });
+
+  it('once the weapon is revealed the form\'s name, the recipe and the note stand again, the three links lit', () => {
+    const off: string[] = [];
+    for (const c of cases) {
+      const elements = structuredClone(c.file.elements);
+      show(elements, { ...dark(c.relic), revealed: foundWeapons() });
+      const line = by(elements, `evolve ${c.weapon} line 1`);
+      const recipe = by(elements, `evolve ${c.weapon} line 2`);
+      if (line?.name_id !== evolvedOf(c.weapon) || line.text_key !== undefined) off.push(`${c.at} | line 1`);
+      if (recipe === undefined || said(recipe) !== words('menu.codex.recipe_evolve', { weapon: nameOf(c.weapon), relic: nameOf(c.relic) })) off.push(`${c.at} | line 2`);
+      if ([1, 2, 3].some((n) => { const tile = by(elements, `tile evolve ${c.weapon} link ${n}`); return tile === undefined || isDark(tile); })) off.push(`${c.at} | links`);
+    }
+    expect(off).toEqual([]);
   });
 });
 

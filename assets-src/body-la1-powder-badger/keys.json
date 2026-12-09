@@ -163,5 +163,50 @@
   "t3_barrelb.png",
   "t1_barrelc.png",
   "t1_barrelrun.png"
- ]
+ ],
+ "laid": {
+  "note": "THE KEG OF THE DEATH (O2024). What cut-keys.py lays on a key after it is cut: `of` the key of his that holds the thing whole and apart from him, `at` a point of that key's canvas inside the thing, `leaveOut` boxes of that canvas left out of it (the flame of the fuse: he has dropped the match and no dropped keg burns), `turn` degrees counter-clockwise, `scale`, `foot` the point of this key's canvas on which the middle of the thing's lowest row stands. The keg is the one that falls from his paw in hold-2 (original/t1_lobrec.png). death-1: as it falls there, beside the match he drops. death-2: turned upright and stood where death-3 holds the keg he slumps over; one scale for both, at which the stood keg is as wide as death-3's.",
+  "death-1": {
+   "of": "hold-2",
+   "at": [
+    860,
+    700
+   ],
+   "leaveOut": [
+    [
+     880,
+     610,
+     920,
+     649
+    ]
+   ],
+   "turn": 0,
+   "scale": 1.27,
+   "foot": [
+    912,
+    884
+   ]
+  },
+  "death-2": {
+   "of": "hold-2",
+   "at": [
+    860,
+    700
+   ],
+   "leaveOut": [
+    [
+     880,
+     610,
+     920,
+     649
+    ]
+   ],
+   "turn": 27,
+   "scale": 1.27,
+   "foot": [
+    762,
+    888
+   ]
+  }
+ }
 }
