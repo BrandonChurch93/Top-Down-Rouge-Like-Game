@@ -2,6 +2,42 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 9, 2026, 10:52 AM MT: THE CHECK OF THE WORDS SAYS OF EACH OFF ROW WHERE IT IS MET: AS THE ROAD SHOWS IT, OR IN THE FIXED LOOK ONLY (the lead's order of 10:17 AM; branch `agent/screens-3-rows`, over 555e4ecb8, main 988badfcc)
+
+WHAT WAS OWED FROM THE ENTRY BELOW
+- THE WHOLE RUN OF 555e4ecb8 (the entry below was committed before it): MEASURED alone, niced, 9:56:10 to 10:26:09 AM: plan-values 0, tsc 0, build 0, skips PASS (138 rows); my own 8 files, 141 passed; tests/ui + tests/app 403 files: 402 passed, 0 failed, 1 skipped (5,075 tests passed, 5 expected fail, 6 skipped, 1 todo); tests/tools 35 files, 692 passed; 1,247 MB free after.
+- The lead took 555e4ecb8 in the place of 3a12312f3 (his mail of 10:31 AM).
+- The lead's question of 10:08 AM on the five fixed looks still off (defeat_weapon_revealed, victory_weapon_revealed, pause_build, Outfitter grid_scrolled, Upgrades first_defeat_buy), my answer of 10:13 AM (STATED: all five are the planning's composed files; the one place to lay them anew is pipeline/compose, the second helper's by lend; `fixed` is set only in the door, core.ts openScreen, called only from outside the game; my pick: lay nothing anew, the check says where each off row is met), and his ruling of 10:17 AM: NOTHING IS LAID ANEW; the five rows stay listed off; no tolerance moves; this small piece is ordered. No door for a ride is ordered: for Defeat, Victory and Pause the second helper's readings of the live screens stand, and the check says so.
+- I freed about 370 MB of my own scratch (the lead's yes of 10:31 AM): /tmp/b/gd/dist-g2 and /tmp/b/st.
+
+THE COMMITS (each with the trailer once)
+- 034751fc7 RED: seven tests on a stub (MEASURED 7 failed, 101 passed; tsc 0), and the table tests/ui/words-middle-road.json: the screens the door opens with no ride (defeat, victory, pause), each with whose reading stands for it.
+- 4dc38492c the kinds, their plain words and `metWhere` in tests/ui/words-middle.mjs; clause (7) of the page check; and RED one test: beside every fixed look of the World Map in the check's table stands the look of the same moment as the road shows it (MEASURED 1 failed, 108 passed).
+- 1b12f8a4b the table holds three looks of the World Map as the road shows it (iPad focus_land, upright phone fog_lifting, sideways phone fog_lifting); and RED two tests (MEASURED 2 failed, 108 passed; tsc 0).
+- 3dc2593cb the sixth kind (MEASURED 110 passed; tsc 0).
+
+WHAT THE CHECK SAYS NOW
+- Clause (7) of tests/ui/words-middle-page-check.mjs, a line a window: WHERE THE n OFF ARE MET, the count of each kind. It judges nothing: a word that is off stays off and fails clause (3) or (5) as before; OFF stays 2 px; no row is set aside by it. Every off line ends with the words of its kind.
+- THE SIX KINDS (tests/ui/words-middle.mjs `MET`, `MET_SAID`, `metWhere`):
+  road: off in a look as the road shows it.
+  both: off in a fixed look, and the same word off in the look of the same moment as the road shows it (the same by its text, its part or its place: a binder may write another text, another state of the part, or move the row).
+  fixed: off IN THE FIXED LOOK ONLY: the road shows the same word (the same text on a container that meets its own) in the same moment, judged, in the middle.
+  absent: off in a fixed look; the road's look of the moment holds no such word judged (the binder wrote another, hid it, or the judge set it aside), so the road says nothing of it.
+  unshown: off in a fixed look of a moment the table holds no look of the road for: NOT READ.
+  noRide: off on a screen the door opens with no ride (its binder writes nothing, so the look is the file again): the check reads no look of the road of it and names whose reading stands (the second screens helper's, his sha 4a74cc2f).
+- WHY THE SIXTH KIND (my own first cut was wrong here, found by a count before the hand-in): the cut of 4dc38492c said "in the fixed look only" of every fixed look's off word whose moment the road shows with no such word off. The Stable's locked mount on the computer (Text 100, a stack with the padlock, -4) is off in its fixed look, and the road's look of the moment holds no such word at all; the cut said of it what the road never showed. Now a doubt falls to the road or is said as a doubt, never to the fixed look alone.
+
+THE COUNT OF EACH KIND
+- ON MAIN'S PAGE (988badfcc), MEASURED 10:46:07 to 10:51:16 AM alone: this sha's check and table (20, 30, 26 and 29 looks) on a build of main's src (main differs from my head in five files of src/ui, the coin and the gold of my taken shas; built by vite alone to /tmp, for the type check of my head's tests does not pass over main's src). 4 off: IN THE FIXED LOOK ONLY 2 ("WORLD MAP" on header.bar, across: iPad focus_land -3.5, sideways phone fog_lifting -3.7); unshown 1 (Buy, iPad, found_weapon_over_loadout, "400" on pill.dark.riveted, across -2.2: the figure beside its coin, in the middle on my taken head); no ride 1 (Pause, upright phone, pause_build, the three lines together -3); road 0; both 0; absent 0. The computer: 0 off.
+- ON MY HEAD'S PAGE (3dc2593cb), MEASURED 10:39:48 to 10:44:44 AM alone, the same table: 3 off: IN THE FIXED LOOK ONLY 2 (the same two, -3 and -3.2); no ride 1 (the same); the others 0. Clauses (1), (2), (4) and (6) pass in the four windows with the three looks added.
+- THE WHOLE TABLE, STATED (a scratch count, /tmp/b/gd/rows/met.mjs: this sha's judge and `metWhere` over the kept looks of the page of the coin's head 3463cb007, WITHOUT the second helper's cures; 1,618 looks a size; Text 100 measured 3:52 to 5:07 AM, 125 and 150 as the entries below say; in no test):
+  Text 100, 41 off: road 0; both 0; fixed only 17 (World Map head across: iPad 6, sideways phone 7; Codex head across, sideways phone 4); absent 7 (the Stable's locked mounts, computer 4; Outfitter 1 each on the computer and the two phones); unshown 14 (Codex head across, sideways phone); no ride 3 (Defeat, Victory, Pause, upright phone).
+  Text 125, 142 off: road 50 and both 50 (Upgrades on the computer 48 and 48; Settings on the upright phone 2 and 2); fixed only 17; absent 2; unshown 20; no ride 3.
+  Text 150, 164 off: road 48 and both 48 (Upgrades: upright phone 36 and 36, computer 7 and 7; Settings 3 and 3; Buy 1 and 1; Refund 1 and 1, upright phone); fixed only 17; absent 1; unshown 47 (of them the Main Menu 25: iPad 11 down, sideways phone 14 across); no ride 3.
+- READ WITH IT: at the rule's size, Text 100, no row of the whole table is off as the road shows it. The Main Menu counts as unshown only because that scratch table holds no look of it through the live door; my measure of 9:24 to 9:42 AM (the entry below) found every off row of it equal in the fixed look and through the live door, and the Main Menu has no ride in the game, so its rows at Text 125 and 150 are met by a player.
+
+NOT RUN: the whole table on main's page (four windows side by side, about 80 minutes alone): my pick is not to run it unless ordered, for the landing of the taken 555e4ecb8 replaces that page by the one the kept looks are of. tests/world, tests/sim, tests/capture, tests/data and the rest outside tests/ui, tests/app and tests/tools.
+
 ## Dec 9, 2026, 9:55 AM MT: THE WHOLE TABLE AT TEXT 150; O2132 CURED IN THE CHECK; O2278 FOR EVERY PLATE; DEFEAT, VICTORY, PAUSE AND THE MAIN MENU AS THE ROAD SHOWS THEM (branch `agent/screens-3-rows`, over 3a12312f3, main 988badfcc)
 
 WHAT WAS OWED FROM THE ENTRY BELOW
