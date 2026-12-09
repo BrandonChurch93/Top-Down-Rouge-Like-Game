@@ -4,6 +4,211 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## s2j: THE THREE CELLS OF THE CHEST ON THE iPAD, AND THE LIST OF PICK L3 (row O2295; Dec 9, 2026, 9:35 AM MT, clock read)
+
+The lead's s2j of Dec 9, 7:28 AM MT, ruling (2) and (3): reads by mail, no code. STATED: my probe (a scratch test,
+not committed) binds every peak of the 12 windows and sizes with a chest of one, three and five, the first
+chest's lesson standing, the sibling files given as the page gives them; no test holds these figures.
+In the file's units; a box is left, top, width, height.
+
+- (i) iPad, one, Text 150. The carried file HOLDS a chest, [437,564.5,150,117.5] (0.70 of the landing's 214),
+  clear under the card (foot 562). THE BUILD DROPS IT, in src/ui/binders/chest.ts (mine): `oneChest` gives the
+  chest the landing's width on the window's one foot line, [405,464.2,214,176.8]; the card [319,247,386.5,315]
+  then covers 55.3% of it, and `goneThisShowing` (`halfHidden`) draws it no more. Both by the lead's rulings of
+  Dec 6, 2026 (2:52 AM, ONE CHEST, ONE SIZE; 8:38 AM, the cards cover more than half: drawn no more).
+- (ii) iPad, one, Text 125. The file lays the chest clear: [416,531.5,192.5,150.5] (0.90), its top on the card's
+  foot 531.5. THE BUILD lays the card on the lid: the chest at [405,464.2,214,176.8], the card over 38.1% of it
+  (under the half: drawn; the ruling's way B, "the cards over the open top").
+- (iii) iPad, five, Text 125. The file lays the chest clear: [441,570.5,142.5,111.5] (0.67), the lower cards' foot
+  570. THE BUILD: the chest at [405,464.2,214,176.8]; `clearOfChest` lifts the lower cards 14 units (foot 556) and
+  they cover 50.0% of it: not MORE than half, so it is drawn, mostly under the two cards.
+- A FOURTH, the same cause: upright phone, five, Text 100. The file holds [135.5,628.5,122,95.5]; the build lays
+  [109,516.9,174.5,144.1], the cards cover 73.3%, and it is not drawn.
+- THE CAUSE OF ALL FOUR: `oneChest` overrules the file's own box of the chest (the table's share, clear of the
+  cards) with the landing's width, by the ruling of Dec 6. The table of RULES.md and that ruling do not agree at
+  the peaks, and the build follows the ruling.
+- The files hold no chest at seven peaks, the table's seven: upright three and five at 125 and 150, sideways one
+  at 125 and 150, iPad five at 150.
+- PICK L3, THE WHOLE LIST: the plate gives way to the cards on 14 of the 36 peaks: computer five at 125 and 150;
+  iPad five at 150; upright three and five at 125 and 150; sideways five at 100, one, three and five at 125 and
+  150. So the list HOLDS the iPad with five at Text 150 (the lower cards [195,464.5,313,187.5] and
+  [516,464.5,313,187.5] stand in the plate's place [24,573,363,84]). The four files my report of Dec 6 named
+  were those of the first ride's own chest alone.
+
+## ORDER s2h: THE LINES OF A ROW, TAKEN TOGETHER, IN THE MIDDLE OF THE ROW'S FACE (rows O2279 to O2282, O2301, O2291; Dec 9, 2026, 9:34 AM MT, clock read)
+
+The lead's order of Dec 9, 2026, 6:47 AM MT (and its addition of 7:00 AM): ONE sha over 25b71e47 with the screens app
+builder's a1b38453 and G3's b49edba7 (his judge of the words' middle, tests/ui/words-middle.mjs) laid under it by a
+plain merge; four cures in order, a failing test first for each; the nine stale comment lines turned.
+NOT APPROVED: Brandon has seen none.
+
+THE CODE: this commit, over the merge a6d2fcd4d5a44953b91a2137130b46049787382d (a1b38453 and b49edba7; 25b71e47 and
+main 988badfcc1f3260a6bc346f61221a67cef699955 under them). src/data/MANIFEST.json not moved; no carried file moved;
+no file of the composer, of G3 or of another builder; the lent `bindPrompt` lines of pause.ts and
+g2-row-ink.test.ts not touched; no number of the game and no English typed. No ride moved, none stored.
+The commits, each red before its cure:
+- 54ebffb01ab555fe41ba1a9bd9ddff0c7b28d8d4 RED (1), 2abbaf908bc21df3bfc4a7f52f249497022e7a3e cure (1),
+  2fe201abcf (the rows told where they stand in the window)
+- 084c313c0c7c938a54c3dee05e9a39725e00549c RED (2), d830fdc7a969e9ba525f24d69320ed886ae3d21d cure (2)
+- 725632837d0e77cece1c7bfdd6f08340c2bab537 RED (3), 5d6c96f145f519527e01ac3acd44bfd8a3d38632 cure (3)
+- 5c55d0b891f07fd5e9926acc149aa04890206b4c the nine stale comment lines (eight files of tests/ui/binders/results*)
+- 3e5a84537850bb676aa6f1da3caa902185e42d40 the last line as the judge reads it (see THE LAST LINE)
+
+### What was built
+
+- `src/ui/binders/g2/row-lines.ts` (new). `layLines(row, group, file, from, origin)`: the words of a row and what
+  rides with them move together, the room between them as the file lays it, until the body of their letters has
+  its middle on the middle of the row's PAINTED FACE (src/ui/frame-faces.json at the scale src/ui/kit-register.ts
+  `lay` gives). `bodyOf` tells where a word's letters stand in its box by the composer's and the painter's own sums
+  (strip-words.ts `capsOnPlates`, `baseUnder`; paint.ts `wordPlace`, `lineBox`; line-break.ts `linesTold`).
+  `topIn` tells where a thing's top stands in the window: the painter stands a lined word's baseline on a whole
+  unit of the WINDOW, so a row that begins on a half unit has its lines half a unit off a count from the row.
+- `src/ui/binders/results.ts` (cure 1): the two lines of the weapon revealed go through `layLines` on their row.
+- `src/ui/binders/pause.ts` (cure 2, and O2301): each row of the Build tab is as high as its OWN words need (the
+  file's room over a row's own words is closed), never lower than its picture between the row's pads; the rows
+  stand one under the other by the file's own gap; then `layLines` on each row.
+- `src/ui/binders/outfitter.ts` (cure 3): in the foot of a look an achievement opens, the task's room is closed to
+  the lines its words take, then `layLines` on the foot's bar. The lord's form (a padlock beside the words) and
+  the store's form are left as laid.
+- Tests (new): `tests/ui/binders/results-revealed-lines.test.ts`, `pause-row-lines.test.ts`,
+  `outfitter-foot-lines.test.ts`, and the reader they share, `tests/ui/binders/g2-row-lines.ts` (no test of its own).
+
+### PICKS (each where the order names the fault and the rule, not the step)
+
+- THE BODY: from the top of the first line's ink (the stems of its small letters, face-ink.json `ascent`) to the
+  last line's baseline, as the judge reads a block of lines. If wrong: one line of `bodyOf` and of the reader.
+- THE LAST LINE: where two words stand side by side on the last line at two sizes (Damage dealt and its figure on
+  the weapon's row at Text 125), the judge takes the baseline of the word whose INK reaches the foot (the label,
+  by the tail of its g), not the larger figure's, 5 px lower. Read by the lowest baseline the row was 1 px off and
+  was left; by the judge it stood 3 to 3.5 px high on both phones. So `layLines` and the reader take the judge's.
+- THE STEP: whole halves of a unit, as the files are laid; whole units where a word stands by its lines.
+- PAUSE, a row's height: its own words' need, the file's spare room closed (13 of 48 rows of the files hold a
+  line of room over their own words); the floor is the picture and the two pads.
+- OUTFITTER: the deed's form alone (the order's look).
+
+### THE LIVE SCREEN BY G3's JUDGE, BEFORE AND AFTER (STATED: my probe drives the built page and calls his judge; no test holds these figures)
+
+Before: a build of the merge a6d2fcd4 (his judge over 25b71e47 and a1b38453). After: a build of this sha's code.
+The rows the judge marks TOGETHER on plate.row; px; over nought is low; OFF is the judge's own word.
+```
+== defeat
+  wide          T100 | before +1.5 ok                            | after +0.0 ok
+  ipad          T100 | before +0.0 ok                            | after +0.0 ok
+  phoneUpright  T100 | before +14.3 OFF                          | after -0.5 ok
+  phoneSideways T100 | before +0.3 ok                            | after +0.3 ok
+  wide          T125 | before +2.0 ok                            | after +0.5 ok
+  ipad          T125 | before +1.0 ok                            | after +1.0 ok
+  phoneUpright  T125 | before +18.5 OFF                          | after +0.5 ok
+  phoneSideways T125 | before +0.0 ok                            | after +0.0 ok
+  wide          T150 | before +1.5 ok                            | after +0.0 ok
+  ipad          T150 | before +0.5 ok                            | after +0.5 ok
+  phoneUpright  T150 | before +0.5 ok                            | after +0.5 ok
+  phoneSideways T150 | before none judged                        | after none judged
+== victory
+  wide          T100 | before +1.5 ok                            | after +0.0 ok
+  ipad          T100 | before +0.0 ok                            | after +0.0 ok
+  phoneUpright  T100 | before +14.8 OFF                          | after +0.0 ok
+  phoneSideways T100 | before +0.3 ok                            | after +0.3 ok
+  wide          T125 | before +2.3 OFF                           | after +0.8 ok
+  ipad          T125 | before +1.0 ok                            | after +1.0 ok
+  phoneUpright  T125 | before +19.0 OFF                          | after +1.0 ok
+  phoneSideways T125 | before +0.0 ok                            | after +0.0 ok
+  wide          T150 | before +1.5 ok                            | after +0.0 ok
+  ipad          T150 | before +0.5 ok                            | after +0.5 ok
+  phoneUpright  T150 | before +0.0 ok                            | after +0.0 ok
+  phoneSideways T150 | before -5.0 OFF                           | after +0.0 ok
+== pause
+  wide          T100 | before +0.5 ok ; +0.5 ok                  | after +0.5 ok ; +0.5 ok ; +0.5 ok
+  ipad          T100 | before -1.0 ok ; -2.0 ok                  | after +0.0 ok ; +0.0 ok ; +0.0 ok ; +0.0 ok
+  phoneUpright  T100 | before -2.5 OFF ; -3.0 OFF                | after +0.0 ok ; +0.0 ok ; +0.0 ok
+  phoneSideways T100 | before -2.5 OFF ; -3.0 OFF                | after +0.0 ok
+  wide          T125 | before -0.5 ok ; -44.0 OFF                | after +1.5 ok ; +1.0 ok
+  ipad          T125 | before -1.0 ok ; -60.0 OFF                | after +1.5 ok ; +1.0 ok ; +0.5 ok
+  phoneUpright  T125 | before -3.5 OFF ; -70.0 OFF               | after -0.5 ok ; +1.0 ok
+  phoneSideways T125 | before -3.0 OFF                           | after +0.0 ok
+  wide          T150 | before +2.0 ok                            | after +0.0 ok
+  ipad          T150 | before +2.0 ok ; -59.0 OFF                | after +0.0 ok ; +1.0 ok
+  phoneUpright  T150 | before -1.0 ok                            | after +1.5 ok
+  phoneSideways T150 | before none judged                        | after +1.3 ok
+== deed
+  wide          T100 | before -6.5 OFF                           | after +0.0 ok
+  ipad          T100 | before +0.0 ok                            | after +0.0 ok
+  phoneUpright  T100 | before -12.0 OFF                          | after +0.0 ok
+  phoneSideways T100 | before -12.0 OFF                          | after +0.0 ok
+  wide          T125 | before -7.5 OFF                           | after +1.0 ok
+  ipad          T125 | before +2.0 ok                            | after +0.0 ok
+  phoneUpright  T125 | before +0.5 ok                            | after +0.5 ok
+  phoneSideways T125 | before +0.5 ok                            | after +0.5 ok
+  wide          T150 | before +1.5 ok                            | after +0.5 ok
+  ipad          T150 | before +0.5 ok                            | after +0.5 ok
+  phoneUpright  T150 | before -18.0 OFF                          | after +1.0 ok
+  phoneSideways T150 | before +0.0 ok                            | after +0.0 ok
+== upgrades (off of judged)
+```
+The Pause's "after" is the ride with Whetstone, Gilded Spurs and Grimoire held (a row a relic); "before" the same
+ride with Gilded Spurs alone. Defeat on the sideways phone at Text 150: the row is cut by its list's window in
+both and not judged. After: no row of plate.row OFF in the 72 looks (the sixty, and the Pause's twelve again
+with three relics); the three OFF rows left are the stat plates below.
+STILL OFF AFTER, NOT IN THE ORDER, seen: the Pause's stat plates (plate.stat, the eight words together):
+upright phone Text 125 -8.2, computer Text 150 -6.1, iPad Text 150 -8.7; the same before.
+
+### THE FOUR, ONE BY ONE
+
+(1) DEFEAT AND VICTORY. LIVE before: upright phone +14.3 and +14.8 (Text 100), +18.5 and +19.0 (Text 125);
+computer Victory Text 125 +2.3; sideways phone Victory Text 150 -5.0 (not in the order's list, same fault).
+LIVE after: all within 1 px. So the fault was live, as the fixed looks showed it: a player met it.
+The fixed looks `defeat_weapon_revealed` and `victory_weapon_revealed` are the composed files drawn unbound
+(src/ui/bound.ts returns the file for a fixed look): they stand as he measured, and now show what the binder no
+longer lays. What they need: the two rooms (115 and 51 px by his reading, for words of one line each) laid so
+that the lines together stand on the row's middle. Whose: the composer's files of research/round7/compose,
+carried into src/ui/layouts/defeat and /victory by pipeline/compose; not mine.
+(2) PAUSE. LIVE before: upright phone Text 100 -2.5 and -3.0; sideways phone Text 100 -2.5 and -3.0; and at Text
+125 and 150 a row of a relic stood 44 to 70 px HIGH in four looks (the row took the height of the first: the
+fault of O2301, mailed 7:35 AM). LIVE after: all within 1.5 px. The fixed look `pause_build` stands as he
+measured (-3 and -3.5) and no longer shows what the binder lays. Needs: each row's lines together on the row's
+middle; the composer's files (src/ui/layouts/pause/pause_build_*).
+(3) OUTFITTER. LIVE before (the look Unbroken Oath picked): computer -6.5 (Text 100) and -7.5 (125); upright
+phone -12 (100) and -18 (150); sideways phone -12 (100). LIVE after: all within 1 px. The fixed look
+`grid_scrolled` stands as measured and no longer shows what the binder lays. Needs: the task's room as high as
+the task's lines, the title and the task together on the bar's middle; the composer's files
+(src/ui/layouts/outfitter/grid_scrolled_*).
+(4) UPGRADES. No code. LIVE (`first_defeat_buy`), before and after: 0 off of the judged in all twelve looks (the
+binder's `layStack` of g2/row-ink.ts lays the figure). The 7 fixed looks off at the computer's Text 150 (the
+figure 280, -12.7) are the composed files drawn unbound: a fixed look alone. Needs: the figure laid as `layStack`
+lays it; the composer's files (src/ui/layouts/upgrades/*_computer_t150.json). His counts of fixed looks no
+binder lays (the computer at Text 125, the upright phone at Text 150) are not measured by me.
+
+### ALSO SEEN, NOT CURED
+
+- The painter stands a lined word's baseline on a whole unit of the WINDOW: in a list scrolled by a part of a
+  unit, lines stand up to half a unit off where they stand at rest. Every list; the painter's (src/ui/paint.ts).
+- `tests/ui/binders/words-with-gold.test.ts` l.5 says End the run: it names a prompt and is true as it stands; left.
+
+### MEASURED on this sha's tree
+
+- The red tests, each on the commit before its cure: (1) 46 of 250 rows off; (2) 22 of 48 rows of the files' own
+  builds not as laid, 20 of 336 rows with words past the face, 172 of 336 off; (3) 65 of 108 feet off, the
+  furthest -37.87 px.
+- On this sha's code, in one run (the gates, then vitest of tests/ui whole, tests/tools/git-reads.test.ts,
+  tests/tools/parts-screens.test.ts, tests/tools/skips.test.ts, tests/world/kit and the files of tests/app,
+  tests/sim, tests/doorways, tests/data and tests/capture of my list): tsc exit 0; plan-values --check exit 0;
+  npm run build exit 0; carry-layouts --check exit 0; panel_rules.py --check exit 0; frame-faces.py --check
+  exit 0; skips --check exit 0; vitest exit 0: 394 files, 393 passed, 0 failed, 1 skipped
+  (tests/ui/boxed-plates.test.ts, as before); 4,737 tests passed, 0 failed, 20 expected fail, 5 skipped.
+  In it: results-revealed-lines 0 of 250 rows off (264 looks; 14 with the row higher than its list's window, not
+  read); pause-row-lines 0 of 48, 0 of 335 past the face, 0 of 335 off (156 looks; 1 row higher than the list's
+  window, not read); outfitter-foot-lines 0 of 108 feet off (9 looks, 12 files); tests/ui/words-middle.test.ts
+  82 passed; tests/tools/git-reads.test.ts 39 passed.
+- tests/ui/binders/land_view-found.test.ts alone (the lead's s2k): 9 passed in 9.45 s; in the run above 9 passed.
+- THE FIXED LOOKS on the build of this sha (STATED, my probe with his judge), as he measured them: Defeat's
+  weapon revealed, upright phone, +14.3 (Text 100) and +18.5 (125); pause_build, upright phone Text 100, -3;
+  outfitter grid_scrolled, the computer Text 100, -6.5; Upgrades first_defeat_buy, the computer Text 150, the
+  figure 280 -12.7; the upright phone Text 150 three prices -4.0 each, where the live screen reads 0.0.
+NOT RUN: the whole `npm test` (the lead's disk rule), the page check, the kit's scripts.
+THE SHEET (not committed): Defeat's weapon revealed lines on the upright phone, Text 100 and 125, before beside
+after at true size; 2208x828, 374,552 bytes; made by a script that proves each of the four stills unlike every
+other; the after crops found pixel for pixel in the stills of this sha's build.
+
 ## A PROMPT'S SEAL STANDS CLEAR OF THE HEAD OF THE PANEL DIMMED UNDER IT (row O2240; Dec 9, 2026, 5:17 AM MT, clock read)
 
 The lead's order of Dec 9, 4:11 AM MT: "A FAULT OF THE LOOK (a bright seal over a word reads as a slip even where the
