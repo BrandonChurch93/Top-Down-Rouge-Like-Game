@@ -1,5 +1,12 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 8:16 PM MT, Dec 8: rev 194 in the making: the merge pushed, the body run clean, the list being written; a fault of my own script said; no hand-in yet
+
+- MEASURED: `agent/phase2-map` is a4078b02ee72c1d7376c8822072dcdc6344e8ef3 on origin (pushed 8:06 PM MT, read back by `git ls-remote` at 8:13 PM MT): the merge of main 8c47a60e under rev 193, which differs from main in `work/OWED.md` alone. It is not a hand-in; rev 194 is one commit over it.
+- MEASURED by my script on the store, STATED until the list stands: rev 194 lays the lead's things 116 to 119, the scene's builder's mail of 7:39 PM and the contract's builder's mail of 7:47 PM; 57 rows close by rule G2 on a named test of main (not run by me), 9 rows are new, 14 move.
+- A FAULT OF MINE, found and mended before any push: a helper of this rev's script passed paths to `git diff` without the `--` before them, so the call failed with exit 128 and my script read the empty answer as "no path differs". Mended (the paths go after `--`, and a non-zero exit stops the script). The one older use of that helper, in the merge check of rev 164, is measured again with the mended call: 0 paths, exit 0, as it said then.
+- NOT DONE: the rev itself, the sixteenth cut of LAND1, the read anew of the 18 moved reports and of INTEGRATION. NOT RUN: the whole npm test, tsc, the build. Free disk 1,485 MB at 8:13 PM MT (MEASURED by `df`).
+
 ## 7:56 PM MT, Dec 8: rev 194 in the making: three more mails laid in its body; the disk; no hand-in yet
 
 - STATED until the rev stands: the body of rev 194 is written and is being run against its own checks; it lays the lead's things 116, 117 and 118, the scene's builder's mail of 7:39 PM and the contract's builder's mail of 7:47 PM.
