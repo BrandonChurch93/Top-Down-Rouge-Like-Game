@@ -4,6 +4,262 @@ The team of Land 4 is `/root/sandbox_prober`, on the line `agent/land-4`. Newest
 read from the machine's clock (`TZ=America/Boise date`) before each stamp. A figure is MEASURED (a command of
 mine, with its exit), STATED (another's word, or a figure of my own probe that no test holds yet) or UNKNOWN.
 
+## Dec 9, 2026, 3:33 PM (clock read) MT: the rides of the land, the differences, and what each part needs
+
+The head of `agent/land-4` that holds this section (its full sha is in the mail) holds what it says. `src/data/MANIFEST.json` is NOT moved; no
+stored ride is moved or made; no file outside `tests/lands/la4/` and this record is touched. The riders
+builder's `80837e566f20bf26ff07136bce843b9247b104b7` (agent/riders-t61, not on main) is merged under this line
+(merge `48fef2da`), by his word of 2:21 PM, so that `bots/run.mjs` rides a level of Land 4.
+THE HEAD IS RED BY DESIGN in `tests/lands/la4/` alone: its failing tests are the order's step 3.
+
+### 1. THE RIDES (the order's step 1)
+
+MEASURED
+- `nice -n 15 node bots/levels.mjs --land 4 --jobs 4 --out tests/lands/la4/rides/levels-kept-alive.md`, on main
+  988badfc, alone on the machine, 2:00:28 to 2:19:56 PM MT, exit 0: "levels: PASS 10 of 10 levels reached their
+  own end in every ride; 0 of 40 rides threw; 0 sound cues fired that the list does not name", 1159.5 s. One
+  seed, four windows, the test rider `kept-alive`. Every level of Land 4 loads and is ridden to its own end.
+  Fights won 2 of 3 on LA4.5 and LA4.7: the Gold-Thief rode out (the riders builder's known: a Runner that
+  rides out ends with no kill).
+- `node bots/run.mjs --level LA4.<n> --seeds 5 --out tests/lands/la4/rides/LA4.<n>.md`, n 1 to 10, each exit 0
+  (`/tmp/k1-run.log`), 2:27:52 to 3:32:19 PM MT, three side by side and beside my probes and one build: THE
+  TIMES ARE NOT CLEAN, the tables are. Each table names the build it ran on (48fef2da2, d2f9179dc, 9a24435a2,
+  51b9a78bb, 1f4da33ff, b7b8c8ea6: six heads of this line; MEASURED by `git diff --name-only 48fef2da2
+  b7b8c8ea6`: every path between the first and the last is under `tests/lands/la4/` (24 paths), so the
+  rules under the ten tables are the same) and "The tree holds main 988badfc". Clear rate, 5 seeds a rider:
+
+  | Level | none | all | all's reading (LR93) |
+  | --- | --- | --- | --- |
+  | LA4.1 | 20% | 100% | met (95% or more) |
+  | LA4.2 | 20% | 100% | met |
+  | LA4.3 | 20% | 100% | met |
+  | LA4.4 | 0% | 100% | met |
+  | LA4.5 | 0% | 100% | met |
+  | LA4.6 | 0% | 100% | met |
+  | LA4.7 | 0% | 100% | met |
+  | LA4.8 | 0% | 100% | met |
+  | LA4.9 | 0% | 80% | at the edge (95% or more; 5 seeds, 95% 37.6 to 96.4) |
+  | LA4.10 | 0% (the plan's 0 to 5%: met) | 100% | met (85% or more) |
+
+  The rider `expected` is NOT RIDDEN AS THE PLAN MEANS HIM on any level of this land (the riders builder's word:
+  the campaign starts a land with no gold banked here; his rows are `none`'s under another name).
+- The probe `tests/lands/la4/probe/read-ride.mjs`, ten levels on the kept-alive ride (seed 0, wide), LA4.3 once
+  more as the rider none with the loan laid, LA4.9 once more on the ipad window, LA4.10 once more for the
+  fights' order: each exit 0; the reads are `tests/lands/la4/rides/read-*.json`. Every figure of a read is
+  STATED until a test holds it.
+
+### 2. THE DIFFERENCES (steps 2 and 3): each a failing test, each with its owner
+
+- D1, the director (owner `/root/enemies_builder`). PLAN: game-plan/ENEMIES-behaviours.md l.703 ("In each
+  two-item cell the comma is order, not simultaneity"), l.709 (LA4, L4: "Flier, Summoner"), l.646 (Lesson A is
+  the first new regular role of the entry, Lesson B the second). BUILT: `newRoles`
+  (src/sim/director/plan-of-level.ts l.101) takes the roster's order, so the Summoner is Lesson A at 1:00 and
+  the Flier Lesson B at 3:00. TEST: `tests/lands/la4/lessons-order.test.ts`, "level 4: the first Flier comes
+  before the first Summoner". MEASURED red, 1 of 5: "LA4.4: the entry "Flier, Summoner"; the first Flier at
+  180.2 s of the wave, the first Summoner at 60.0 s". STATED by `probe/lessons.mjs`: the same turn on level 4
+  of all eight lands (the other lands are their teams' to hold). The enemies builder's word of 3:25 PM MT:
+  the cure of all eight lands is the director's and "waits for the data's view on main".
+- D2, the riders (owner `/root/riders_builder`). PLAN: game-plan/GAME-PLAN-exact-rules.md l.67 (E1), l.69 (E2),
+  l.75 (E5): a level that reveals a weapon lends it for the run. BUILT: `riderStart` (bots/riders.ts) lays no
+  `loan`; the app lays it (src/app/core.ts l.867). TEST: `tests/lands/la4/riders-loan.test.ts`. MEASURED red, 1
+  of 1: "LA4.3: the riders' start holds the loan null, the schedule lends cinder_hatchets". So the riders'
+  tables of LA4.3 are of a knight without the lent Cinder Hatchets.
+- D3, the land's rule on the giants (THE CURE IS MINE BY LOAN: src/sim/enemies/ridges.ts is the lords
+  builder's, who lent it by name at 3:25 PM MT with a new test file of my own in tests/sim/enemies/, "your
+  failing test first; no expect of my ridge tests moved ... a giant raises a ridge only where its regular's
+  card does"; the door is `EnemiesModule.landRuleEnded` with `isGiant` and `giantName` of ruleland.ts, as
+  formation.ts and glamour.ts do; a head of its own after this one; the gate `carries` is the enemies
+  builder's, src/sim/enemies/landrule.ts
+  l.212). PLAN: game-plan/ENEMIES-bosses.md l.612 (LR74); game-plan/boss-cards/LA4-scorched-wastes.md l.233,
+  l.254 (the giant Jackal Raider and the giant Sandstone Golem carry Sand Ridges); ENEMIES-behaviours.md l.561,
+  l.568. BUILT: `carriesRidges` asks `carries()`, which wants the owner 'enemies' and the form regular or
+  elite: a giant never tells a ridge. TEST: `tests/lands/la4/giants-ridges.test.ts`. MEASURED red, 2 of 2:
+  "Giant Jackal Raider on LA4.1: 20 ends of its inherited attack said to the land's rules, 0 Sand Ridges told
+  for its body"; "Giant Sandstone Golem on LA4.4: 19 ends ..., 0 Sand Ridges". FOR THE CURE: the rule is
+  dropped at an arena's boundary (ridges.ts l.269 to 287), so a giant's ridge must be let through in its own
+  fight. The same gate on the other lands' giants is in their teams' hands by the enemies builder's and the
+  lords builder's mails of 3:25 PM MT (Lands 2 and 3 in the enemies builder's sha, Land 5 in shards.ts): not
+  mine, not tested by me.
+- D4, the Sand-Khan's call (the seam's owner `/root/boss_roles_builder`, src/sim/boss/warlord.ts: "WAITS for
+  the data to name a land card's own helpers"; then my cure in src/sim/boss/warlord-la4.ts, over the boss
+  builder's round B head fac5da5b by the lead's word of 2:01 PM). PLAN:
+  game-plan/boss-cards/LA4-scorched-wastes.md l.148 ("two linked Jackal Outriders and up to two regular guards
+  (Sand Skitterer or Sandstone Golem, cap 6)"), l.157 ("Each arm delivers one named Jackal Outrider (a Jackal
+  Raider ...) plus one regular guard"). BUILT: a call brings the kit's guards in the order Swarmer, Pack
+  Flanker, Heavy, and the Outrider of an arm is its first guard whatever its body. TEST:
+  `tests/lands/la4/sandkhan-outriders.test.ts`, "every Outrider of a fork is a Jackal Raider (l.157)". MEASURED
+  red, 1 of 2: "Sand-Khan of the Jackals on LA4.4, 2 calls: call 1 Outriders [Sand Skitterer, Jackal Raider],
+  guards [Sandstone Golem, Sand Skitterer]; call 2 Outriders [Jackal Raider, Sandstone Golem], guards []". The
+  second test of the file (the guards beside the Outriders are Skitterers or Golems, l.148) passes today and
+  stands for the cure.
+
+READ AND AGREEING (STATED by the probe unless a test is named; no test of mine)
+- The levels: ten load; the fights of each level come at the data's seconds; the three giants on levels 1, 2
+  and 4 (Jackal Raider, Sand Skitterer, Sandstone Golem), the six bosses and the lord as the data's levels name
+  them.
+- The first meetings (ENEMIES-behaviours.md l.709; the roster's "First met"): each role's body first comes on
+  its level, but for D1's order on level 4.
+- The lord: all seven cards told, phases 2 and 3 reached, killed in 122.8 s of the kept-alive ride. THE FIGHT
+  ORDER agrees with game-plan/ENEMIES-lords.md l.289 ("I: D1, D4, D2. II: D3, D6, D4, D1. III: D5, D4, D6,
+  D7"): read I Twin Pillar Sight, Sarcophagus Mouth, Sandstorm Wall; II Beneath the Crown, The Two Sand
+  Glasses, Sarcophagus Mouth, Twin Pillar Sight; III Crossed Horizons, Sarcophagus Mouth, The Two Sand Glasses,
+  Pillars of the Last Door (`read-LA4.10.json`, `read.fights[2].order`).
+- The bosses: every card's attacks told. Sun-Mirror Flank, Sand-Plunge Collapse and Buck the Downdraft show a
+  tell and no strike on this rider: signatures answered by the rider's place, by design.
+- The giants' added attacks play when their When holds (a throwaway ride with the rider laid 4 L off: 18 Pounce
+  Chain marks of the Giant Jackal Raider, 6 Bulwark Slams, 7 Warcry Rallies); the kept-alive rider stands
+  outside the When.
+- Helpers' live caps hold with a weaponless standing rider: Runner 2 Jackals, Giant Skitterer 6, Bombardier 3
+  (24 came), Skylord 4, Warlord 6; each enters at least 5.3 L from the rider.
+- The tougher tier: on LA4.6 the first tougher body at 180 s, then one role a minute; levels 7 to 10 by the
+  director's recorded picks 3 to 7 (src/sim/director/tier.ts).
+- The elites: all four attacks told; the Scarab-Guard tells ridges of its own. THE CARDS' NUMBERS WERE NOT
+  READ AGAINST THE RIDE BY ME: UNKNOWN.
+- The land's rule (row O951, a fresh measure): LA4.1 told 80, stood 27; a regular Jackal Raider's ridge on 60
+  of 115 completed Cut-ins (52%; the plan's band 40 to 60%); at most 1 in play on levels 1 to 3 and 2 on levels
+  4 to 10 (the cap); the rule first met at 64.8, 63.7, 127.7 and 123.1 s on levels 1 to 4. A ridge told in a
+  boss's warning is dropped at the warning's last tick: a recorded PICK of ridges.ts l.269 to 287.
+
+SEEN, NO DIFFERENCE CLAIMED
+- LA4.9 on the ipad window: 2 of 5 stampedes were not held (`eventNotHeld`, why `noPlace`, at 480 s and 570 s):
+  the level is walled; the lead's recorded pick (src/sim/enemies/events.ts l.57 to 64; director/index.ts
+  l.1011). A measure for the keeper of the list and the scene, no test.
+- By the plan's own slot rule (ENEMIES-behaviours.md l.644, l.659, l.661, l.662: alternatives are tried left to
+  right, a role not in the block before first) the Burrower is met on level 6 alone and the Summoner on levels
+  4 and 10 alone in the kept-alive rides: the Dune Wyrmling is a body of one level. The build follows the
+  plan's words; whether the plan means it is Brandon's.
+- The ride's log names a boss's attack by its kit card (Breaker Charge, Call to Arms, Fan Volley) where the
+  land's card names it (Pincer Lunge, Outrider Summons, Sun-Fan Volley; the land's names stand in
+  src/data/boss-cards.json and attack-cards.json). Whether a player ever reads an attack's name: UNKNOWN; no
+  test.
+- A summoned or split child is born with the form 'regular' (src/sim/enemies/index.ts `childForm`) though the
+  contract names a form 'child': a shared file of all lands; UNKNOWN whether a difference.
+
+NOT RUN: the rider `expected` as the plan means him; whole `npm test`; `npm run build`. `npx tsc --noEmit`
+MEASURED 2:59 to 3:01 PM MT, exit 1 with 75 lines, every one in tests/world/effects/*.test.ts and every one
+from `assets-src/` left out of my checkout (5,867 MiB whole; my disk holds about 7,000 MB free): NO LINE names
+a file of `tests/lands/la4/` or `bots/`. So tsc is not a clean measure on this machine; my four tests are run
+by vitest, each file by name.
+
+### 3. PICKS (rule 24: mine, inside my piece)
+
+- P4. A difference whose cure is another owner's is held by a test that fails by the plan's own line and names
+  it in its message, and a second test of the same file that passes today where the cure must not break what
+  agrees (D4). Reason: the lead's order, step 3; "no assertion is loosened".
+- P5. The giants' ridges (D3) are cured in src/sim/enemies/ridges.ts, the land's own file, not in landrule.ts,
+  by the lords builder's loan and his terms. Reason: "NO SHARED FILE TAKES A LAND'S if" (the boss builder,
+  1:56 PM); the plan lines are l.233 and l.254 of the land's own boss cards; his own cure of shards.ts goes by
+  the same door, so the two lands read alike.
+- P6. Rows O164 and O1587 (the keeper's rev 219, 2:50 PM: mine, waiting on nothing) are of my packs piece, not
+  of Land 4: O164, the store build's wordings stay in the made file until the data builder names a place
+  (reason: src/data is his); O1587, the draw cost tool's two prints and its switch are owed on the packs line.
+  Neither is built on this head.
+
+### 4. WHAT EACH PART OF UNIT land-4 NEEDS (parts/PARTS.json, 36 parts; the order's step 4)
+
+Each line: the part, its state in PARTS.json, then BEHAVIOUR (what runs it today and what the rides showed),
+DATA, and the PICTURE LATER (game-plan/GAME-PLAN-catalogue.md, its line). "Seen" is the ten kept-alive reads.
+
+Regular bodies (the role hands are the foes builder's, src/sim/enemies/)
+1. `enemy_la4_sand_skitterer` (stand-in). BEHAVIOUR: Swarmer, built (pack.ts); seen on levels 1 to 10, Hook
+   told. DATA: roster entry 37, there. PICTURE: EN16-1; tougher tier to draw (l.301).
+2. `enemy_la4_jackal_raider` (stand-in). BEHAVIOUR: Pack Flanker, built; seen 1 to 10, Cut-in and Crossing
+   Pair told; carries Sand Ridges (52% of completed Cut-ins). DATA: entry 38, there. PICTURE: EN16-2; tougher
+   to draw (l.302).
+3. `enemy_la4_sandstone_golem` (stand-in). BEHAVIOUR: Heavy Shieldbearer, built; seen 2 to 10, Shield Shove
+   and Braced Shove told; carries ridges. DATA: entry 39, there. PICTURE: EN16-3; tougher to draw (l.303).
+4. `enemy_la4_sun_cult_archer` (stand-in). BEHAVIOUR: Skirmisher, built (skirmisher.ts); seen 2 to 10, Single
+   Bolt and Fan Shot told. DATA: entry 40, there. PICTURE: EN16-4; tougher to draw (l.304).
+5. `enemy_la4_cinder_scarab` (stand-in). BEHAVIOUR: Sapper, built (sapper.ts); seen on 3 and 5 to 9, Lit Fuse
+   and Dead Fuse told. DATA: entry 41, there. PICTURE: EN16-5; tougher to draw (l.305).
+6. `enemy_la4_dune_scorpion` (stand-in). BEHAVIOUR: Telegraphed Charger, built (charger.ts); seen 3 to 10, Ram
+   told; carries ridges. DATA: entry 42, there. PICTURE: EN17-1; tougher to draw (l.306).
+7. `enemy_la4_sand_wraith` (stand-in). BEHAVIOUR: Splitter, built (splitter.ts); seen 5 to 10, Shell Snap
+   told. NEEDS a ruling on the children's form (see above, UNKNOWN). DATA: entry 43, there. PICTURE: EN17-2;
+   tougher to draw (l.307).
+8. `enemy_la4_mirage_priest` (stand-in). BEHAVIOUR: Summoner, built (summoner.ts); seen on 4 and 10 alone,
+   Raise told. NEEDS D1's cure (its lesson comes before the Flier's). DATA: entry 44, there. PICTURE: EN17-3;
+   tougher to draw (l.308).
+9. `enemy_la4_desert_roc_chick` (stand-in). BEHAVIOUR: Flier, built (flier.ts); seen on 4, 5, 7, 9, 10 as a
+   regular and as the Great Roc's helper, Dive told. NEEDS D1's cure. DATA: entry 45, there. PICTURE: EN17-4;
+   tougher to draw (l.309).
+10. `enemy_la4_dune_wyrmling` (stand-in). BEHAVIOUR: Burrower, built (burrower.ts); seen on level 6 alone
+    (89 bodies), Erupt told. DATA: entry 46, there. PICTURE: EN17-5; tougher to draw (l.310).
+
+Named elites (the elites builder's, src/sim/enemies/elites/)
+11. `enemy_la4_obsidian_scarab_guard` (stand-in). BEHAVIOUR: built; met in its slots on levels 1 to 10; tells
+    ridges of its own. NEEDS its card's numbers read against a ride (UNKNOWN today). DATA: entries 47 and
+    E 7, there. PICTURE: EN24-1; veteran to draw (l.311).
+12. `enemy_la4_sun_priestess` (stand-in). BEHAVIOUR: built; met on levels 2 to 10; Rally told. NEEDS the same
+    reading. DATA: entries 48 and E 8, there. PICTURE: EN24-2; veteran to draw (l.312).
+
+Giants (the frame is the boss builder's)
+13. `enemy_la4_giant_sand_skitterer` (built, no file). BEHAVIOUR: built; met on LA4.2, Giant Hook and Warcry
+    Rally told, 6 helpers at most. Carries no ridge by its card: nothing owed. DATA: boss card, there.
+    PICTURE: to draw, parent EN16-1; opening pose to draw (l.313).
+14. `enemy_la4_giant_jackal_raider` (built, no file). BEHAVIOUR: built; met on LA4.1, Giant Cut-in told; Pounce
+    Chain told only with the rider laid inside its When (a throwaway ride). NEEDS D3's cure: it must tell Sand Ridges (boss cards l.233). DATA: there. PICTURE: to draw,
+    parent EN16-2; opening pose to draw (l.314).
+15. `enemy_la4_giant_sandstone_golem` (built, no file). BEHAVIOUR: built; met on LA4.4, Giant Shield Shove and
+    Bulwark Slam told. NEEDS D3's cure (boss cards l.254). DATA: there. PICTURE: to draw, parent EN16-3;
+    opening pose to draw (l.315).
+
+Bosses (the land's files are mine: src/sim/boss/<role>-la4.ts)
+16. `enemy_la4_giant_dune_scorpion` (stand-in). BEHAVIOUR: Breaker, built (breaker-la4.ts); met on 1, 4, 6, 8,
+    10; five attacks told. Nothing owed found. DATA: card, there. PICTURE: EN24-3; stronger form to draw
+    (l.316).
+17. `enemy_la4_jackal_sun_archer` (stand-in). BEHAVIOUR: Marksman, built (marksman-la4.ts); met on 3, 5, 7, 9;
+    five attacks told. Nothing owed found. DATA: there. PICTURE: to draw; stronger to draw (l.317).
+18. `enemy_la4_cinder_dung_roller` (stand-in). BEHAVIOUR: Bombardier, built (bombardier-la4.ts); met on 3, 6,
+    8, 10; five attacks told; 3 helpers at most. Nothing owed found. DATA: there. PICTURE: to draw; stronger to
+    draw (l.318).
+19. `enemy_la4_great_roc` (stand-in). BEHAVIOUR: Skylord, built (skylord-la4.ts); met on 3, 5, 7, 9; five
+    attacks told; 4 Roc-Chicks at most. Nothing owed found. DATA: there. PICTURE: to draw; stronger to draw
+    (l.319).
+20. `enemy_la4_sand_khan_of_the_jackals` (stand-in). BEHAVIOUR: Warlord, built (warlord-la4.ts); met on 4, 6,
+    8, 9; four attacks told. NEEDS D4's cure: the call's Outriders are Jackal Raiders, the guards Skitterers
+    or Golems; first a seam or a datum that names a land card's helpers. DATA: the card names the bodies in
+    words; no field of the data gives them to the role. PICTURE: to draw; stronger to draw (l.320).
+21. `enemy_la4_gold_thief_on_a_sand_strider` (stand-in). BEHAVIOUR: Runner, built (runner-la4.ts); met on 2,
+    5, 7; six attacks told; rides out on 5 and 7 under the kept-alive rider. Nothing owed found. DATA: there.
+    PICTURE: to draw; stronger to draw (l.321).
+
+The lord (mine: src/sim/boss/lords/pharaoh.ts)
+22. `enemy_la4_pharaoh_of_dust` (stand-in). BEHAVIOUR: built; three phases reached, the fight order as the
+    plan's l.289. Nothing owed found. DATA: there. PICTURE: EN24-4 for phase I; phases II and III to draw
+    (l.322).
+
+The elites' attacks (catalogue l.454 to 457; cards in game-plan/ENEMIES-elites.md l.230 to 292)
+23. `attack_la4_obsidian_scarab_guard_obsidian_lance_charge` (stand-in). BEHAVIOUR: told 95 times in the
+    reads. NEEDS its numbers read against its card (UNKNOWN). DATA: attack card, there. PICTURE: its mark and
+    effect later.
+24. `attack_la4_obsidian_scarab_guard_horn_toss_fissure` (stand-in). As 23; told 46 times.
+25. `attack_la4_sun_priestess_solar_standard` (stand-in). As 23; told 70 times.
+26. `attack_la4_sun_priestess_sunburst_split_orb` (stand-in). As 23; told 281 times.
+
+The lord's attacks (catalogue l.492 to 498; cards D1 to D7 from game-plan/ENEMIES-lords.md l.295 on)
+27. `attack_la4_pharaoh_of_dust_twin_pillar_sight` (stand-in), D1. BEHAVIOUR: built, phases I and II; told.
+    DATA: there. PICTURE: its mark and effect later.
+28. `attack_la4_pharaoh_of_dust_sandstorm_wall` (stand-in), D2. Built, phase I; told. As 27.
+29. `attack_la4_pharaoh_of_dust_beneath_the_crown` (stand-in), D3. Built, phase II; told. As 27.
+30. `attack_la4_pharaoh_of_dust_sarcophagus_mouth` (stand-in), D4. Built, every phase, the plain fallback;
+    told. As 27.
+31. `attack_la4_pharaoh_of_dust_crossed_horizons` (stand-in), D5. Built, phase III; told. As 27.
+32. `attack_la4_pharaoh_of_dust_the_two_sand_glasses` (stand-in), D6. Built, phases II and III; told. As 27.
+33. `attack_la4_pharaoh_of_dust_pillars_of_the_last_door` (stand-in), D7, the signature. Built, phase III;
+    told. As 27.
+    FOR 27 TO 33: each card's numbers (its seconds, its reach, its harm) were NOT read against the ride by
+    me: UNKNOWN; tests/sim/boss/pharaoh-{cards,fight,seam}.test.ts hold what the lords builder held.
+
+The ground and the sound
+34. `LA4` (land_ground, stand-in). BEHAVIOUR: nothing of the rules hangs on it. NEEDS the painted ground of
+    the Scorched Wastes, after the look sample is approved. DATA: the land's row, there.
+35. `level.ground.LA4` (scene_stand_in, stand-in). BEHAVIOUR: the scene draws its stand-in under every ride
+    above; a walled level (LA4.9) leaves a stampede no place on the ipad window (a measure, above). NEEDS the
+    scene's own painted floor later.
+36. `S004` (music_line, stand-in, marked gone). Nothing to build: the row says the line is gone. NO SOUND WAS
+    MADE OR SPENT by me.
+
 ## Dec 9, 2026, 2:10 PM MT: the first note (no ride finished yet)
 
 WHAT STANDS ON THIS HEAD
