@@ -1,0 +1,91 @@
+# Land 5, Frostpeak Pass: the land team's report (agent lords_builder, branch agent/land-5)
+
+Newest on top. Times in Mountain Time, each read from the clock (TZ=America/Boise date) before it was
+written. MEASURED means I ran it and read the output; STATED means a line of the plan, of a mail, or a figure
+of my own probe that no test holds; UNKNOWN means neither. No look is judged here: no painted look of Land 5
+is called finished (the lead's guard of Dec 9).
+
+## What each part of unit land-5 needs to be built (written 3:36 PM MT, Dec 9, 2026)
+
+The parts are the 36 lines of unit `land-5` in parts/PARTS.json on main 988badfc (22 bodies, 11 attacks, the
+land's ground, the scene's stand-in, the music line). The state in brackets is that file's word. "Rode" means
+my probe of one kept-alive ride a level on the real loop saw the body born and its attacks told and struck
+(STATED: no test holds a probe's figure). "Picture later" is the lead's word for every look.
+
+### The ten regular bodies (behaviour: src/sim/enemies, the enemies builder's; data: src/data/rosters.json, enemy-cards.json, catalogue.json)
+
+1. `enemy_la5_frost_draugr` [stand-in]: Swarmer, Hook; rode from LA5.1. Behaviour and data stand. Needs: its picture later (EN18-1 is the plan's source), the tougher tier's picture from level 6.
+2. `enemy_la5_snow_stalker` [stand-in]: Pack Flanker, Cut-in; carries Shatter Shards from LA5.1; rode. Behaviour and data stand. Needs: picture later; the shard lanes' paint later.
+3. `enemy_la5_icebound_huskarl` [stand-in]: Heavy Shieldbearer, Shield Shove; rode from LA5.2. Stands. Needs: picture later.
+4. `enemy_la5_rime_javelineer` [stand-in]: Skirmisher, Single Bolt; carries Shatter Shards from LA5.2; rode. Stands. Needs: picture later.
+5. `enemy_la5_shatter_wisp` [stand-in]: Sapper, Lit Fuse and Dead Fuse; carries Shatter Shards from LA5.3 at the Lit Fuse centre; rode from LA5.3. Stands. My probe could not name the caster of a wisp's shards (the wisp is gone when the cast is read): UNKNOWN by the probe, held by tests/sim/enemies/shards tests. Needs: picture later.
+6. `enemy_la5_glacial_ram` [stand-in]: Telegraphed Charger, Ram; rode from LA5.3. Stands. Needs: picture later.
+7. `enemy_la5_frost_revenant` [stand-in]: Splitter, Shell Snap and its brood; rode from LA5.5. Stands. Needs: picture later.
+8. `enemy_la5_runecarver` [stand-in]: War Banner, Rally; rode on LA5.4 and LA5.10 only (plan question Q1 below). Stands. Needs: picture later; the lead's ruling on Q1.
+9. `enemy_la5_crag_wyvern` [stand-in]: Flier, Dive; rode on LA5.4 and LA5.10 only (Q1). Stands. Needs: picture later; Q1.
+10. `enemy_la5_ice_burrower` [stand-in]: Burrower, Erupt; rode on LA5.6 only, one minute of the land (Q1). Stands. Needs: picture later; Q1, or the land's own ask (ENEMIES-rosters.md l.484, "crossing Ice Burrower fissures") is met on one level alone.
+
+### The two named elites (behaviour: src/sim/enemies/elites, the elites builder's; data: catalogue.json, attack-cards.json)
+
+11. `enemy_la5_frost_giant_jarl` [stand-in]: rode from LA5.1 (first met as the roster says). Stands. Needs: picture later (EN25-1), the veteran trim's added part from level 6 (ENEMIES-elites.md, PROPOSAL).
+12. `enemy_la5_blizzard_caller` [stand-in]: rode from LA5.2. Stands. Needs: picture later (EN25-2), the veteran's staff head.
+13. `attack_la5_frost_giant_jarl_glacial_cleave` [stand-in]: rode, Heavy core and wave, then the Jarl Frost-Splinters as Graze. Not read clause by clause against its card (NOT DONE). Needs: the ring band and the double-notched splinter keys, later.
+14. `attack_la5_frost_giant_jarl_frost_wake_drag` [stand-in]: rode, Heavy cone. Not read clause by clause. Needs: the frost fan overlay, later.
+15. `attack_la5_blizzard_caller_crystal_hail_fan` [stand-in]: rode, Hit. Not read clause by clause (the veteran's Staggered Twin-Wave not looked at). Needs: the shard sprite, later.
+16. `attack_la5_blizzard_caller_drift_summon` [stand-in]: rode, no harm, calls Frost Draugr. Not read clause by clause. Needs: the neutral snow-swirl circle, later.
+
+### The three giants (behaviour: src/sim/boss/index.ts, the boss builder's; cards: boss-cards/LA5-frostpeak-pass.md l.170 to l.211)
+
+17. `enemy_la5_giant_frost_draugr` [built]: LA5.1 at 5:00; rode: Giant Hook, G1 Warcry Rally, up to 6 Frost Draugr helpers, no shards (MEASURED green: tests/lands/la5/giant-shards.test.ts). Needs: nothing of behaviour I found.
+18. `enemy_la5_giant_snow_stalker` [built]: LA5.2 at 5:00; rode: Giant Cut-in. DIFFERENCE D1: it casts no Shatter Shards (MEASURED red, same file). Needs: the cure in src/sim/enemies/shards.ts (mine). Whether G2 Pounce Chain played in my ride is UNKNOWN: the events name every lunge Giant Cut-in.
+19. `enemy_la5_giant_glacial_ram` [built]: LA5.4 at 3:30; rode: Giant Ram, no shards (MEASURED green). Whether G3 Wall Breaker played is UNKNOWN by the events' names.
+
+### The six bosses (behaviour: src/sim/boss/<role>-la5.ts, the land team's, on the roles of the boss roles builder; data: boss-cards.json, kit-cards.json, BALANCE.md l.1206 to l.1224)
+
+20. `enemy_la5_avalanche_ettin` [stand-in]: Breaker, Two-Head Quarrel (breaker-la5.ts); rode on LA5.3, 5, 6, 8, 10; Dread form's Twin Charge seen. Needs: picture (to be drawn) and the Dread add-ons, later.
+21. `enemy_la5_frostbow_draugr` [stand-in]: Marksman, Wall-Shatter Ricochet (marksman-la5.ts); rode on LA5.1, 4, 7, 9; Dread form's Bolt Wall seen. WAITS in the file (l.37): the role asks `staggers` on no tick of an opening, a beat or a Fall Back leap. Needs: that asking from the role's owner; picture later.
+22. `enemy_la5_icebound_mortarman` [stand-in]: Bombardier, Ice-Spike Box-In (bombardier-la5.ts); rode on LA5.3, 6, 8, 9; Dread form's Great Barrel seen. Needs: picture later.
+23. `enemy_la5_crag_wyvern_matriarch` [stand-in]: Skylord, Interruptible Frost Breath (skylord-la5.ts); rode on LA5.4, 6, 8, 10; Dread form's Cross Swoop seen. WAITS (l.29, l.138): the role's `hit` tells no place of the blow. Needs: that word from the role's owner; picture later.
+24. `enemy_la5_mammoth_bull` [stand-in]: Warlord, Platform Crew (warlord-la5.ts); rode on LA5.2, 5, 7, 9; Dread form's Muster Line seen. WAITS (l.43, l.217): the two platform Javelineers are no bodies; `hit` tells no place of the blow. Needs: those two; picture later (EN25-3 is drawn).
+25. `enemy_la5_draugr_sled_robber` [stand-in]: Runner, Cut Loose (runner-la5.ts); rode on LA5.3, 5, 7; it rode out on LA5.7 (`bossEscaped`), fell on LA5.3 and LA5.5; Dread form's Cart Fishtail seen. WAITS (l.28). Needs: picture later.
+
+### The lord and his seven attacks (behaviour: src/sim/boss/lords/sovereign.ts on the lords' frame, mine; data: ENEMIES-lords.md cards by name, views.lordNumbers when the pipeline's a1cc1611 is on main)
+
+26. `enemy_la5_the_winter_sovereign` [stand-in]: rode on LA5.10; ring locks after the two middle bosses; `lordPhase`, `ringChanged`, `lordKilled` with `mount_war_bear` seen; the rider all clears the level in 5 of 5 seeds (MEASURED, tests/lands/la5/rides/LA5.10-all.md). Needs: picture later; the calls of sovereign.ts moved to the data's names when they land.
+27. `attack_la5_the_winter_sovereign_boreal_sweep` (F1) [stand-in]: rode, Heavy. Needs: the beam's paint, later.
+28. `attack_la5_the_winter_sovereign_needles_in_the_snow` (F2) [stand-in]: rode, Hit. Needs: paint later.
+29. `attack_la5_the_winter_sovereign_glacier_draws_in` (F3) [stand-in]: rode once, no harm, the ring changes. Needs: paint later.
+30. `attack_la5_the_winter_sovereign_low_diamonds` (F4) [stand-in]: rode, Hit. DIFFERENCE D3: its two lanes print `lane`, not `chevrons` (MEASURED red: tests/lands/la5/low-diamonds-chevrons.test.ts). Needs: the cure in sovereign.ts (mine, after round B is merged under my line) and the contract's list of the word's writers.
+31. `attack_la5_the_winter_sovereign_glass_faults` (F5) [stand-in]: rode, Crushing. Needs: paint later.
+32. `attack_la5_the_winter_sovereign_avalanche_gate` (F6) [stand-in]: rode, Heavy. Needs: paint later.
+33. `attack_la5_the_winter_sovereign_crown_of_rime` (F7) [stand-in]: rode, Crushing. Needs: paint later.
+
+### The ground, the scene, the music
+
+34. `LA5` (land_ground) [stand-in]: the floor and props of the Glacial ridge (SPINE.md l.67). The ten levels load and ride to their ends on the stand-in (MEASURED, levels-la5.md). Needs: the floor and props, later; the ring's wall of the land's own material, later.
+35. `level.ground.LA5` (scene_stand_in) [stand-in]: the scene's stand-in ground. Not looked at by me (UNKNOWN beyond the rides above ending with no throw). Needs: the floor's picture, later.
+36. `S005` (music_line) [stand-in, and PARTS.json says `gone: true`]: the land track (SOUND.md l.1685). The levels ride fired no sound cue the list does not name (MEASURED). Why the parts list calls it gone is UNKNOWN to me. Needs: the track, later; a word of the parts' owner on `gone`.
+
+## The rule of the land and its finds
+
+- Shatter Shards (src/sim/enemies/shards.ts, mine). STATED by the probe: one cast live at most on LA5.1 to LA5.3, two from LA5.4; three rays a cast; none from a helper, none in a boss's ring; `landRuleMet` fires once a level. D1 above is its one difference.
+- The find: Rime Glaive on LA5.3 (GAME-PLAN-systems.md l.152, l.188). The reveal schedule lends it there (MEASURED green: tests/lands/la5/find.test.ts). DIFFERENCE D2: the riders of the tables start with no loan (MEASURED red, three riders); cure the riders builder's.
+- The mount: the War Bear on the lord's fall (GAME-PLAN-systems.md l.387): `lordKilled` named `mount_war_bear` in my ride (STATED).
+
+## Questions of the plan, each with my pick (rows R4 and R5 to the keeper of the list, 3:35 PM MT)
+
+- Q1. By the slot rule (ENEMIES-behaviours.md l.645) and the rows of l.653 to l.668, the waves of LA5.7 to LA5.10 send no Ice Burrower, and those of LA5.5 to LA5.9 no Runecarver and no Crag Wyvern (STATED: my probe of the director's resolved rows and one ride a level). The build does what the rule says. PICK: no failing test until the lead rules.
+- Q2. Field casts of Shatter Shards run to 22 in a minute on LA5.1 and 50 on LA5.10 (STATED, one ride a level) against the land rule table's "3 to 5 starts a minute"; l.535 calls the row a play-review target. PICK: this line for the play review, no test.
+
+## Rides (MEASURED; the tables are in tests/lands/la5/rides/)
+
+- node bots/levels.mjs --land 5, main 988badfc, 1:53:55 to 2:23:20 PM MT, EXIT 0: 40 rides, 10 of 10 levels to their own end, 0 threw.
+- node bots/run.mjs --level LA5.<n> --seeds 5 --rider none|all, 20 runs, 20 EXIT 0, 2:24:40 to 3:30:32 PM MT: rider all clears 100% on nine levels and 80% on LA5.8; rider none 20% on LA5.1 and 0% after.
+- My faults: a second copy of the levels ride ran beside the first until about 2:12 PM, and my probes ran beside the 20 runs; no wall time is clean.
+
+## Not done
+
+- The six boss cards and the two elites' cards are read by their signatures and attack tables, not clause by clause against the rides.
+- The rider expected is not ridden (the riders' word: past a land's first level he and none are the same runs).
+- kit/shared/HOUSE-RULES.md and quality-bar.md are not read through.
+- NOT RUN: the whole npm test, the build, tests/capture/players-ride.test.ts (NOT PLAYED).
