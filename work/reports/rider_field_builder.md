@@ -1,3 +1,50 @@
+## Dec 9, 2026, 2:30 PM MT: THE CURE OF THE RIM'S HAIR, AND ONE HEAD FOR ROUND B (the lead's rf21 of 1:51 PM): b9224720 MERGED INTO 351ff264
+
+Branch `agent/rider-field-round-b`: the merge 8b88c83b9b12f75905c0223f5ff3f88858170070 (tree 5c92e008) of
+b92247202854420374c22dd804fea6a945409843 (`agent/rider-field-rim-hair`: the cure, over the sweep's tests
+06e74266) into 351ff264d20524a233ff99c678a175993b72f3e2 (the one head of my held lines), and this record
+over it. It stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (T61). A merge, never a rebase, nothing
+forced. One clash, this record, mended by hand: every line of both sides is in it (counted), newest on top.
+No line of src or of tests changed by the merge itself (index.ts: the cure's 15 changed lines and no other,
+against 351ff264). MANIFEST not moved. Free disk 2432 MB (MEASURED).
+
+WHAT A PLAYER SEES. A boss, a giant or a lord stands over the knight at a wall, a prop shuts one side, the
+body's middle lies toward that side, and the player holds his thumb toward it. BEFORE: the knight crept out
+the free side to the body's rim and was thrown back under the body, a tenth of his own radius, 2.5 times a
+second, for as long as the thumb was held. AFTER: he comes to the rim and stays out. Nothing else changes.
+Not a fault of the first ten minutes.
+
+THE CURE (src/sim/rider/index.ts, sideOf, 15 lines with the comments). On the rim to a hair neither way round
+has a length, the way lies on no side, and the side was the fixed turn's; where that was the side of the
+body's middle, the step along the wall ended on the FAR rim, through the body. Now: the side that leads away
+from the body's middle, where the rim is a hair off (rule 2: "the way that brings him clear soonest").
+I SAID (a) IN MY MAIL rf20 AND BUILT ANOTHER, (c): (a) was "no side where both ways have no length". Both
+went green on the 52 fast files (738 tests, MEASURED 1:23 to 1:24:59 PM with the sweep's tool, src put back).
+Reason for (c), mine under rule 24: (a) leaves a knight a hair INSIDE the rim wherever the two ways have no
+length, also at a bare wall, where the build today steps him onto the rim; (c) changes only the case that
+threw him back. STATED, not measured: (a) was never ridden against the stored rides.
+
+A FAILING TEST FIRST: tests/sim/rider/shove-round-clauses.test.ts, "on the rim to a hair", 3 tests (one a
+wall: once clear of the body the way round never carries him back under it, whatever he steers and wherever
+a prop stands; 3 walls x 7 lays x 11 steers x 15 cases, twice the longest way round). MEASURED 1:23 PM on
+06e74266 with the test alone: 3 failed of 3, 76 scenes named. After the cure: 3 passed.
+
+MEASURED, each by one script, niced, ALONE on my machine (nothing beside it but two `git push` of 1:59 PM
+beside the second, with GIT_NO_LAZY_FETCH=1):
+ - On b9224720 (the cure over the taken src; tree 6f85a8b8), 1:26:04 to 1:58:17 PM: `npx tsc --noEmit` 0;
+   `npx vitest run tests/sim/rider tests/sim/field` 120 files, 2,334 = 2,333 passed + 1 expected fail,
+   771.65 s; `node tools/skips.mjs --check` PASS; `node tools/replay.mjs`: 21 of 21 stored rides equal at
+   every checkpoint and at the end. THE CURE ALONE MOVES NO STORED RIDE.
+ - On 8b88c83b (this head), 1:59:30 to 2:29:22 PM: tsc 0; the same folders 122 files, 2,356 = 2,355 passed
+   + 1 expected fail, 776.56 s; skips PASS (138 places, 138 rows); stored rides against main: 13 of 21
+   equal, 8 move: the eight of e767e7c6, record for record the same as on the head of 1:00 PM (c9372d66;
+   the two records compared ride by ride: 21 of 21 identical). THE CURE MOVES NO OTHER, AND NONE OTHERWISE.
+PICKS: no new mark. The pick of the side is said above; it reads rule 2's own words.
+NOT RUN: the whole `npm test`, the build, the bots. UNKNOWN: nothing I know of.
+THE LOOK SAMPLE (rf21): no id of the 74 is mine by my folders (the rules of the ride and of the field, no
+picture); said to the keeper of the look sample at 1:59 PM.
+THE SWEEP (O2269) goes on at `agent/rider-field-first-ten-sweep` 06e74266: batches Y, L, Q, U are not run.
+
 ## Dec 9, 2026, 1:21 PM MT: THE SWEEP, BATCH P (the way round a boss's body; OWED O2269), TESTS ALONE, AND ONE FINDING, over 5842fb1d
 
 Branch `agent/rider-field-first-ten-sweep`, over 5842fb1d97a34a192ad07fdf070e27a7f56ac98c (batch I), 038879fc
