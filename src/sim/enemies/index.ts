@@ -1951,6 +1951,13 @@ export function hostOf(state: State, ctx: Ctx): Host {
       const child = enemies.spawn(state, ctx, { body, form, pos, hpMult: small ? 1 : hpMult, hp: null, slot: -1, ...(of >= 0 ? { parent: of } : {}) });
       const ai = aiOf(child);
       ai.parent = of;
+      // A body born of another body carries no coin (ENEMIES-behaviours.md l.369, of a Summoner's summons:
+      // "give no independent experience or loot"; l.343, of a Small Child; ENEMIES-elites.md l.21, of an
+      // elite's: "zero experience, zero gold, zero chest"): it pays none at its death (paysNothing), so it
+      // shows none while it lives. The lead's order en1 of Dec 9, 2026, 6:18 AM MT: the flag is cleared here,
+      // after the birth, and the birth's draw on the coins' stream stands as every body's of the waves does
+      // (enemies.spawn), so that no later draw of a run is moved.
+      child.carriesGold = false;
       if (small) {
         // A Small Child (l.343): the class it is given, Walk, Graze on touch only, no experience, no coin.
         const size = small.hpClass.toLowerCase();
@@ -1960,7 +1967,6 @@ export function hostOf(state: State, ctx: Ctx): Host {
         child.radius = ctx.data.number(`enemy_${size}_body_radius_L` as SettingName);
         child.hurtRadius = ctx.data.number(`enemy_${size}_hurt_radius_L` as SettingName);
         child.contactClass = 'Graze';
-        child.carriesGold = false;
         ai.small = 1;
         // The tier of the brood (./splitter.ts, childClassOf): the child of a tougher body carries the word.
         if (small.tough) markTougher(child);
