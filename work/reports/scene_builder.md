@@ -4,6 +4,54 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE COMING CUE AT THE TWO UPPER CORNERS: HELD UNDER THE STRIP'S EDGE BY THE MARKS' PAINTER'S READ (the lead's ruling of Dec 9, 3:31 AM MT; written Dec 9, 4:24 AM MT by my clock)
+
+The head of the code is f0066f45a0ed036a88408002a46cdd0ae56e134c: the red test e01e6e3ebb2, the cure
+2409e32643b (src/scenes/level/model.ts), and f0066f45a0e (spaces alone in the test; `git diff -w` is empty).
+They stand over the merge ba3e37aefd7 of the marks' painter's e2d2ee5f09b4c13ece5aa0c5f3c5ba836ff40cb1
+under my 0c229e32139, with main 988badfcc1f3260a6bc346f61221a67cef699955 under all (a merge; no rebase, no
+force). Over his sha three files differ: model.ts, tests/scenes/level/coming-corner.test.ts, this report.
+src/data/MANIFEST.json does not move. No ride is stored and no stored ride moves (MEASURED: `git diff` from
+main on MANIFEST.json and judged/ is empty).
+
+WHAT IS CHANGED. For one who comes through a side edge, the second place of the cue is held under the
+strip's edge by the painter's read `comingTopL(his radius, one point of the screen in L)`
+(src/world/marks/paint.ts), his radius at the least. At the foot and at the two side edges his radius
+stands, as before. No figure of the painter's is in my file or my test: both call his read.
+
+PICK: his radius at the least (the `Math.max`), so that the stand-in's point stands whole whatever the
+painter's number is. To undo: `under` to `inset` in model.ts at the cue's item.
+
+MEASURED
+- Red: 2 of the 4 cases of coming-corner.test.ts fail on e01e6e3ebb2, both first at an upper corner. With
+  the two upper corners left out by hand (not committed) the other six hold on that sha. 4 of 4 hold on the
+  cure. The cases now: three windows, with no screen and with its screen, no strip and a strip at two
+  zooms, both elite forms, four edges, both ends; the painter's heads asked at all eight corners.
+- tests/scenes/level, tests/world/marks and tests/app/guide-arrows-scene.test.ts on f0066f45a0e: 342 files,
+  4,134 passed, 3 skipped, 0 failed (the same on 2409e32643b). tsc: 0. The build: 0, made on 2409e32643b;
+  src/ does not differ between that sha and the head.
+- The built page, software Chrome, 0 page faults, two stills LOOKED AT by me:
+  judged/la1-1-none-seed-20261202-wide.json, step 5500, the lower left: the two gold heads stand whole
+  inside the left edge (they stood half out before the painter's sha). The lower head's feet touch the
+  bottom edge, the edge he comes through.
+  judged/la1-1-none-seed-20261203-wide.json, step 24655, the upper right: elite 2278 comes through the right
+  edge 0.37 L under the strip's edge; the second place is held 0.94 L under it (under node), and the two
+  heads stand whole under the strip and inside the right edge, the nearer one's tips on that edge.
+- Under node, four rides scanned (3 wide, 1 ipad) for a cue whose second place is not his own across his
+  way: 9 cues, 5 of them through the right edge beside the top.
+
+SEEN, NOT TOUCHED
+- Along his way the painter's heads begin on the edge he comes through, so a head touches that edge (both
+  stills). The ruling holds the place across his way; along it nothing is ruled. With the lead.
+- Four of those five cues are of an elite who stands 3.7 to 5.2 L OVER the view's top while his way is
+  still "from the right" (seed 20261202 wide step 37658, seed 20261203 wide step 29387, ipad steps 28997
+  and 29135). His cue is held to the view as before, now under the strip by the read, and its heads point
+  left though he is above. Where his way is set and whether it should turn is not traced: UNKNOWN. No
+  still of it made. With the lead.
+- The weapons tray at the upper left: not cured, as ruled.
+
+NOT RUN: the whole `npm test`; the other windows on the built page; a device; a graphics card.
+
 ## O541: THE FIVE STAND-IN IDS LEFT IN LAND 1, A TRACING (the lead's order of Dec 9, 2:52 AM MT; written Dec 9, 3:30 AM MT by my clock)
 
 No code of the game is changed. The tracing was made on 8467a8e98da (the build of it for the page).
