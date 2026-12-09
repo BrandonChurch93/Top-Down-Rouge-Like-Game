@@ -15,7 +15,7 @@
 // No number of the game is typed here.
 import * as simIndex from '../../../src/sim/index';
 import { levelId, parseLevelId } from '../../../src/sim/contract/index';
-import type { Enemy, LevelId, SimEvent, State } from '../../../src/sim/contract/index';
+import type { DataId, Enemy, HandCard, LevelId, SimEvent, State } from '../../../src/sim/contract/index';
 import { MODEL_FILE, readModelSeeds } from '../../../bots/plan';
 import { TEST_RIDER, levelRide, levelsSetup, rideWindows } from '../../../bots/levels-ride';
 import type { LevelRide } from '../../../bots/levels-ride';
@@ -90,6 +90,8 @@ export interface Facts {
   /** The most hazards of each `own.hand` word alive at once (not spent), by the level's whole and by minute. */
   handsMost: Record<string, number>;
   handsMostByMinute: Record<string, number>[];
+  /** The Level up hands as they opened, in order: the hand's number, the world tick, its cards as shown. */
+  hands: { handNo: number; tick: number; cards: HandCard[] }[];
 }
 
 function note(bag: Record<string, Seen>, key: string, state: State): void {
@@ -108,16 +110,20 @@ export const WATCHED = 'watched';
 class Enough extends Error {}
 
 /**
- * One ride of a level, listened to. `watch`: asked after each world tick with the state as it stands; when it
- * answers true the ride ends there (`end` reads WATCHED), so that a test of one fight need not ride the level
- * out. It may read the state and must change nothing.
+ * One ride of a level, listened to. `watch`: asked after each world tick with the state as it stands and the
+ * facts gathered so far; when it answers true the ride ends there (`end` reads WATCHED), so that a test of
+ * one fight need not ride the level out. It may read both and must change nothing.
+ * `lends`: the level's loan of a found weapon as the app lays it at Ride (RunStart.loan; the answer of
+ * loanAt, src/sim/cards/pool.ts), handed to the riders' ride as the weapon the rider holds (bots/
+ * levels-ride.ts, levelRide: "a rider who holds a weapon starts with it as the level's loan"). Without it the
+ * ride is the riders' own, which lays no loan.
  */
-export function rideOf(level: LevelId, seed: number = SEED, watch?: (state: State) => boolean): Facts {
+export function rideOf(level: LevelId, seed: number = SEED, watch?: (state: State, facts: Facts) => boolean, lends?: DataId): Facts {
   const facts: Facts = {
     level, seed, end: null, thrown: null, ticks: 0, waveS: 0, fightsWon: 0,
     born: {}, bornByMinute: [], bodies: {}, elites: [], fights: [], field: [],
     attackBeats: {}, enemyBeats: {}, bossBeats: {}, riderHits: {}, kills: {}, chests: {}, drops: {},
-    bossLine: [], eliteLine: [], handsMost: {}, handsMostByMinute: [],
+    bossLine: [], eliteLine: [], handsMost: {}, handsMostByMinute: [], hands: [],
   };
   /** Each body's form and owner at its birth, by its number. */
   const bornAs = new Map<number, { form: string; owner: string }>();
@@ -173,6 +179,7 @@ export function rideOf(level: LevelId, seed: number = SEED, watch?: (state: Stat
       case 'enemyKilled': note(facts.kills, [event.body, event.form].join(' | '), state); break;
       case 'chestDropped': note(facts.chests, String(event.source), state); break;
       case 'itemDropped': note(facts.drops, String(event.kind), state); break;
+      case 'handOpened': facts.hands.push({ handNo: event.handNo, tick: state.clock.tick, cards: event.cards.map((card) => ({ ...card })) }); break;
       default: break;
     }
   };
@@ -201,7 +208,7 @@ export function rideOf(level: LevelId, seed: number = SEED, watch?: (state: Stat
           const out = made.step(inputs);
           for (const event of out.events) hear(event, made.state);
           if (out.worldTick) look(made.state);
-          if (out.worldTick && watch?.(made.state) === true) throw new Enough(WATCHED);
+          if (out.worldTick && watch?.(made.state, facts) === true) throw new Enough(WATCHED);
           return out;
         },
         replay: () => made.replay(),
@@ -212,7 +219,7 @@ export function rideOf(level: LevelId, seed: number = SEED, watch?: (state: Stat
   const window = rideWindows(listened, { read }, data, rule).find((w) => w.name === WINDOW);
   if (!window) throw new Error(`config/showcase.json names no window ${WINDOW}`);
   const setup = levelsSetup(listened, { read }, RIDER, undefined, '', rule);
-  const ride: LevelRide = levelRide(setup, level, window, seed);
+  const ride: LevelRide = levelRide(setup, level, window, seed, lends);
   const enough = ride.thrown?.message === WATCHED;
   facts.end = enough ? WATCHED : (ride.end?.route ?? null);
   facts.thrown = ride.thrown && !enough ? JSON.stringify(ride.thrown) : null;

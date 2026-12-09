@@ -3,6 +3,143 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 3: THE FINDS OF THE LAND HELD BY A TEST; ITS ELITES, GIANTS, BOSSES AND LORD READ TICK BY TICK AGAINST THE RIDES (Dec 9, 2026; written 4:05 PM MT, the clock read)
+
+The lead's word of 3:52 PM MT: "NEXT: what is left of unit land-7 that does not hang on round B, your pick;
+name it in one line with your next sha."
+
+THE PICK, in one line: the finds of Land 7 (the found weapon and its loan, the armour, the mount and the land
+the lord opens) held by `tests/lands/la7/finds.test.ts`, the loan ridden once on the real loop; and the tells,
+strikes, recoveries and rests of the land's two elites, three giants, six bosses and its lord read tick by tick
+out of the ten rides of piece 1. Why this and not the rest: it is the part of the order's step 2 ("the three
+giants, the bosses, the lord, the rule of the land, its finds") that piece 2 read by counts only, it needs no
+file of round B, and the loan was the one find no ride of the land had shown (row D).
+
+No difference was found in this piece: no expected fail is added. The one of piece 2 (D1) stands.
+
+### What the sha holds
+
+- `tests/lands/la7/finds.test.ts`, new, 10 tests, no number of the game typed:
+  - the reveal schedule of the rules (`REVEAL_SCHEDULE`, src/sim/cards/pool.ts) lends in the land exactly what
+    the store's locks say is found in it, on the same level (exact-rules l.67, E1; catalogue l.28);
+  - `loanAt` gives the weapon on that level while it is not bought and nothing once it is; no other level of
+    the land lends (l.75, E5);
+  - the found weapon's price in the catalogue is `price_found_weapon_base` + `price_found_weapon_step` for
+    each land past the first (BALANCE.md l.429, D32);
+  - the land's armour is opened by the first clear of the land's last level and its set price is the
+    catalogue's (catalogue l.43);
+  - the lord's first clear gives the one mount whose lock names the last level and the lord, and opens the
+    next land (catalogue l.149; ENEMIES-lords.md l.560);
+  - ON THE REAL LOOP: one ride of the reveal level started with the loan the rules give, ended at its first
+    hand: it throws nothing, the first hand holds the loan as a new weapon that met the guarantee, and it is
+    the hand's first card (l.69, E2).
+- `tests/lands/la7/ride.ts`: `Facts.hands` (each Level up hand as it opened: number, tick, cards), and a fourth
+  argument of `rideOf`, the weapon lent, handed to the riders' `levelRide` as the weapon held. No stored ride
+  and no table of piece 1 is rewritten.
+- `tests/tools/skips.list.ts`, my one row (the lead's YES of 3:42 PM): `lifts` now names O2359, the keeper's
+  number of 3:48 PM. Nothing else of the file is touched.
+
+### MEASURED (all on this tree, niced, each alone, nothing beside it on the machine)
+
+- `nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts`: 5 files passed, 33 tests passed, 1
+  expected fail (D1), 58.16 s, exit 0, ended 4:03 PM MT. `finds.test.ts` alone after its last comment: 10 of
+  10, 2.40 s, 4:04 PM MT.
+- RED FIRST, 4:00 PM MT: the same file with the loan not laid at the ride's start: 8 passed, 2 failed (the two
+  of E2). The test bites; the file was put back and ridden green after.
+- `node tools/skips.mjs --check`: PASS, 139 rows, exit 0.
+- `nice -n 15 npx tsc --noEmit`: exit 0 (4:04 PM MT). `nice -n 15 npm run build`: exit 0 (4:04 PM MT).
+- The found weapon is `storm_falcons`, level 3, 1,300 gold; the armour `armour_fae_court`, level 10, 1,500; the
+  mount `mount_ninth`; the land opened LA8: read by the test from the data, none typed in it.
+
+### The tick readings (MEASURED from the kept rides of piece 1, seed 0, `out/work/la7/LA7.N-met.json`; 60 ticks a second; every line AGREES with the plan)
+
+Elites (ENEMIES-elites.md l.426 to l.488):
+- Huntsman: Spear-Vault tell 57, strike 28, recovery 40, least gap between two of it 280 = 40 + 240 (cooldown
+  4.00 s); Chain-Snare Orbit tell 57, strike 15, recovery 42, least gap 306 = 42 + 264 (4.40 s); the veteran's
+  Inward Chain Snap told 15 ticks after the Orbit's strike, tell 51, strike 10.
+- Countess: Fairy Ring Snare tell 72, strike 11, the summon at the strike, recovery 32, least gap 392 = 32 +
+  360 (6.00 s); Ring-Volley 4 bolts, tell 57, strike 10, recovery 33, least gap 255 = 33 + 222 (3.70 s); the
+  veteran's Closing Rim Echo told 12 ticks after the Snare's strike, tell 51. She may tell a Volley while the
+  echo warns (the echo is a ring of its own). The echo is absent after some Snares: its gate was not read
+  (UNKNOWN to me; the elites builder's file).
+
+Giants (ENEMIES-bosses.md l.596 to l.660; kit addenda 005, 010, 011):
+- Hook tell 54, strike 6, recovery 30 and rest 36; Warcry Rally 54, 30, 36, then an opening of 120; Cut-in 54,
+  18, recovery 36 and rest 36; Shield Shove 54, 10, recovery 42 and rest 36; Bulwark Slam 60, 48, 60, then an
+  opening of 120. First-loop tells 12 longer (`boss_first_loop_extra_tell_s` 0.2). The land's rest is 36.
+- An extra 22 ticks on some waits (openings of 142) is a Freeze hold of the rider's weapon (LR67; `frozen`,
+  `holdClocks` in src/sim/boss/index.ts), not a rule of the land.
+- Gloam Hound, LA7.2: loop 1 Cut-in, Cut-in, opening (a slot passed, addendum 005); loop 2 three Cut-ins
+  (addendum 010 rule 4, the rider too near: the inherited move in the added attack's place). Pounce Chain was
+  told 0 times in the ten rides: row F, a question of the play test, not a difference.
+
+Bosses, first tell to first strike of every attack met in the ten rides, against the kit card's time
+(ENEMIES-bosses.md l.244 on; each also met 12 longer on a first loop):
+- Breaker: Charge 66 (1.1 s), Overhead Smash 60 (1.0), Quake Stomp 60 (1.0), Twin Charge 66 (1.1). On the
+  Boggart (LA7.2): Charge recovery 42 and rest 36; Smash strike 9, recovery 72 open; the Standing Stone told at
+  the Smash's strike; Quake strike 60, recovery 48, opening 120; Wall Stun 108 in the place of the next rest.
+- Marksman: Fan Volley 54 (0.9), Tracking Burst 54 (0.9), Fall Back 54 (0.9), Bolt Wall 72 (1.2).
+- Bombardier: Keg Lob 60 (1.0), Fuse Roll 60 (1.0), Powder Ring 120 (2.0), Great Barrel 144
+  (`bombardier.barrel.tell_s` 2.4).
+- Skylord: Swoop 72 (1.2), Block Drop 60 (1.0), Rookery Call 54 (0.9), Cross Swoop 72 (1.2).
+- Warlord: Call to Arms 60 (1.0), Rallying Roar 54 (0.9), Scimitar Reave 54 (0.9), Muster Line 72 (1.2).
+- Runner: Caltrop Spill 54, Knife Flick 54, Wheel and Gore 54, Cart Fishtail 54 (0.9 each).
+- Signatures met: the Duchess's wilt (B305) once on LA7.3, an opening of 142 = 120 + the 22 of a Freeze, in the
+  place of the next rest (`duchess.wilt_open_s` 2.0); the Horse-Thief's shadow pinned (B334) once on LA7.7, an
+  opening of 120 (`horsethief.pinned_open_s` 2.0); the Moth lost (B316, B317) on LA7.1, 4, 7 and 9.
+- NOT met in any ride: the Boggart's tantrum, the Courtier caught, the Herald's topple. The test rider does not
+  answer them; their own unit tests hold them (STATED, not ridden by me).
+- A naming note, no rule: the beats of a boss's attack carry the kit's Keep names (Keg Lob, Fuse Roll, Powder
+  Ring, Cart Fishtail, Wheel and Gore), not the land's dress names of the boss cards (Cap Lob, Coffer Swing).
+
+The lord, LA7.10 (ENEMIES-lords.md l.556 to l.649), first tell to first strike:
+- Thorn Courtesy 56 (0.93 s); Mirror Court 93 (1.55), 105 on the first loop (`lord_first_loop_tell_bonus_s`
+  0.2); Loose the Pale Hunt 66 (1.10), once; Thorn Through Glass 93 (1.55); Silver Footfall 93 (1.55); Last
+  Court 105 (1.75).
+- Bad Ground for Dancing 70, 82 on the first loop: the tell's 56 and the 0.22 s at which the thorns rise
+  (l.587); Kindly Lie 122: the tell's 105 and the 0.28 s at which the disk shutters (l.609). The strike beat of
+  these two is the moment the ground bites, as their cards say.
+- Phase I opened Bad Ground, Mirror Court, Bad Ground, then Thorn Courtesy, Mirror Court, Bad Ground round and
+  round: the first Thorn Courtesy fell to the plain fallback G3 (l.556), the rider being farther than its 2.6 L
+  (l.564). STATED as the reading; the rider's distance at that tick was not measured.
+
+### STATED or UNKNOWN
+
+- STATED (the riders builder's mail of 4:00 PM MT): his 6b83ebfc776b1153c629f098d7b5b259f7ceba24 on
+  agent/riders-t62, not on main, lays the loan in every start of the riders by `loanAt`: the cure of row D
+  (O2357). The tables of LA7.3 of piece 1 are of a rider without the loan and stand so named. Whether my
+  fourth argument of `rideOf` is still wanted over his head: UNKNOWN until it is on main and merged.
+- STATED: the store's lock of the armour by the lord's fall is the screens' binder
+  (src/ui/binders/store.ts, `lordFell`); read, not ridden.
+- UNKNOWN: a buy of the found weapon on the real store screen after the reveal (E3, E4: the reveal banked,
+  the weapon for sale after the level); no test of mine opens the store.
+
+### PICKS
+
+- The pick of the piece, above.
+- In `finds.test.ts`, marked PICK: E2's "before other draws" is read as the hand's first card. If the hand is
+  ever shown in another order, that one test goes and the test of the guarantee stands.
+- The ride of the reveal level is ended at its first hand: the hand is all the test reads, and a whole ride of
+  LA7.3 is already kept from piece 1.
+
+### NOT RUN
+
+- The whole `npm test`: NOT RUN (the standing word: no owner runs it before handing in).
+- No whole ride of a level was ridden again; the tick readings are of the rides kept from piece 1.
+
+### NOT DONE, and why
+
+- The todos of `marksman-la7-lure` and `runner-la7` and their rows: they wait for round B (a boss land file is
+  edited only over the boss builder's head fac5da5b).
+- O1380 step 3 (the play): waits for e16d85b0 to land. The Level Up cue: waits for Brandon's choice.
+- No painted look judged (addendum 052).
+
+### The rows with the keeper (/root/phase1_mapper)
+
+A O2359 (the order of a level's two lessons; D1); B O2380; C O2381; D O2357 (the riders lay no loan; cured on
+agent/riders-t62, STATED above); E O2382; F sent after piece 2 (Pounce Chain never told; a question of the play
+test), its number not yet given to me. O450 holds my sighting.
+
 ## LAND-7 2: THE PLAN'S PAGES OF LAND 7 AGAINST THE RIDES AND THE DATA; THE DIFFERENCES; A LINE A PART (Dec 9, 2026; written 3:41 PM MT, the clock read; the difference renamed by rule R47 at 3:44 PM MT, the clock read)
 
 The lead's order of 1:51 PM MT, steps 2 to 4: "(2) read the plans pages of Land 7 against the rides and the
