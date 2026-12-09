@@ -15,6 +15,12 @@
 //     function asks is the gate, and the part is borne in the lands whose file of that role gives that
 //     seam. A call with no seam before it is borne in every land. In the first land the list is exactly
 //     that; in every land nothing borne is left off.
+//   - THE LEAD'S CONDITION (his mail of Dec 9, 2026, 5:46 AM MT): the test "fails the day a maker writes
+//     child or a new caller of addPart stands in land 1, so that the list widens before a body can go
+//     unpainted": a form a line writes that no body is listed in is named, and so is a boss of the first
+//     land a maker bears a part for that the list lacks.
+// NOT HELD HERE: a part made by another hand than addPart (the elites' plant, src/sim/enemies/elites/play.ts,
+// a named elite's card with a `prop`; no named elite of the first land has one).
 // The reading of the files is the test's own aid and errs to the wide side: a line it cannot place counts
 // as a maker. The red controls stand at the foot.
 //
@@ -37,6 +43,12 @@ const PART = 'part';
 const BODY = 'enemy';
 
 const data = buildData();
+
+/** The lands of the data, each with its code. */
+const LANDS = levels.map((land) => {
+  if (!land.code) throw new Error(`The land ${land.number} of the data has no code`);
+  return { code: land.code, number: land.number, levels: land.levels };
+});
 
 /** A file's text with its comments taken out. */
 function code(text: string): string {
@@ -131,8 +143,8 @@ const listedAs = (code: string, form: string): string[] => landBodies(code).filt
 
 describe('the forms a body is listed in are no wider than the data and the makers say', () => {
   it('a Regular is listed as an elite where an elite slot of its land names it, and nowhere else', () => {
-    expect(levels.length).toBeGreaterThan(0);
-    for (const land of levels) {
+    expect(LANDS.length).toBeGreaterThan(0);
+    for (const land of LANDS) {
       const slotted = new Set<string>();
       for (const row of land.levels) {
         for (const slot of eliteSlots(data, data.level(levelId({ land: land.number, level: row.level })))) if (slot.form === ELITE) slotted.add(slot.body);
@@ -143,7 +155,7 @@ describe('the forms a body is listed in are no wider than the data and the maker
   });
 
   it('at a level, a body is asked as an elite where that level\'s own slot names it, and nowhere else', () => {
-    for (const land of levels) {
+    for (const land of LANDS) {
       for (const row of land.levels) {
         const id = levelId({ land: land.number, level: row.level });
         const slotted = [...new Set(eliteSlots(data, data.level(id)).filter((slot) => slot.form === ELITE).map((slot) => String(slot.body)))].sort();
@@ -159,8 +171,16 @@ describe('the forms a body is listed in are no wider than the data and the maker
     expect(listed, `listed in a form no line of ${SIM} writes (${unwritten.join(', ')})`).toEqual([]);
   });
 
+  // The lead's condition of Dec 9, 2026, 5:46 AM MT: "it fails the day a maker writes child ... so that the
+  // list widens before a body can go unpainted".
+  it('every form a line of the rules writes is one some body is listed in', () => {
+    const listed = new Set<string>(landBodies().flatMap((body) => body.forms));
+    const lacking = ENEMY_FORMS.filter((form) => written(form) && !listed.has(form));
+    expect(lacking, `written by a line of ${SIM} and listed for no body`).toEqual([]);
+  });
+
   it('in the first land a boss or a lord is listed with a part where a maker bears one, and nowhere else', () => {
-    const land = levels.find((l) => l.code === FIRST_LAND)!;
+    const land = LANDS.find((l) => l.code === FIRST_LAND)!;
     expect(land).toBeDefined();
     const bearers = partBearers(land.code, land.number);
     expect(bearers.length).toBeGreaterThan(0);
@@ -168,7 +188,7 @@ describe('the forms a body is listed in are no wider than the data and the maker
   });
 
   it('in every land, a boss or a lord a maker bears a part for is listed with it', () => {
-    for (const land of levels) {
+    for (const land of LANDS) {
       const listed = new Set(listedAs(land.code, PART));
       for (const id of partBearers(land.code, land.number)) expect(listed.has(id), `${land.code}: ${id}`).toBe(true);
     }
