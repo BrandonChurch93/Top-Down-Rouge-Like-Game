@@ -2503,3 +2503,38 @@ The boss tests ride `tests/sim/boss/helpers.ts` `bossFixture`: the contract's st
 ### Rule 24 (the lead, Dec 9, 2026, 1:08 PM MT): where my record is
 
 - My reading: this journal stays my record; `work/reports/contract_builder.md` points here and lists the picks made under the rule, each with its reason.
+
+### The bed's one ride that ends by a Clear, read again over the three cures (Dec 9, 2026, 3:23 PM MT; `tests/sim/integration/run-clear.test.ts`; the lead's order of Dec 6, 2026, 3:04 AM MT)
+
+- WHAT WAS SEEN (MEASURED in dk-t47 on `6493c5ca`, the whole list of 185 entries, alone, 2:32:24 to 3:05:38 PM MT): ONE file red of 594, `tests/sim/integration/run-clear.test.ts`, 3 tests of its 19 (the ride ends by a Clear; every boss of the level killed; the knight alive at the Clear). The gatherer's ride of seed 20261204 ended in the second fight at tick 56464 with 1 boss of 2 down (fights begun at 18180 and 48366, the first ended at 30186); bed faults 0. On `074740b1`, without the three cures, the same seed cleared at tick 57557 (fights ended at 30186 and 57485).
+- WHAT MOVED IT, as read (STATED: no test holds the cause): the three cures of the enemies' builder that came under this head with `d4f13ee6` (rows O2307, O2270, O2306: a body sent off the field pays nothing; a summoned body carries no coin; the director's half second after an elite's return). The ride had 7 hands where it had 8 and took 19 hits where it took 15.
+- THE ORDER'S OWN WAY (the lead, Dec 6, 3:04 AM MT: "find it by seed ...; the rules and the data are not touched to get it"; "if none of twenty seeds clears, stop and mail me the table"): the same twenty seeds read again, the gatherer on the wide window under the composed block at the data's own start, by a probe that is not committed (two processes side by side, 3:05:59 to 3:22:18 PM MT, dk-pair on `6493c5ca`; bed faults 0 in every ride):
+
+| seed | the gatherer on Dec 6 | the gatherer over the three cures |
+|---|---|---|
+| 20261202 | death at 40067 calls, 1 boss | death at 33636 calls, 1 boss |
+| 20261203 | death at 44132 calls, 1 boss | death at 43111 calls, 1 boss |
+| 20261204 | CLEAR at 50713 calls, 2 bosses | death at 56645 calls, 1 boss |
+| 20261205 | death at 42572 calls, 1 boss | death at 31605 calls, 1 boss |
+| 20261206 | capped at 72000 calls, 0 bosses | death at 55048 calls, 0 bosses |
+| 20261207 | death at 38974 calls, 0 bosses | capped at 72000 calls, 0 bosses |
+| 20261208 | capped at 72000 calls, 0 bosses | capped at 72000 calls, 0 bosses |
+| 20261209 | capped at 72000 calls, 0 bosses | capped at 72000 calls, 0 bosses |
+| 20261210 | CLEAR at 58508 calls, 2 bosses | death at 53166 calls, 1 boss |
+| 20261211 | capped at 72000 calls, 0 bosses | capped at 72000 calls, 0 bosses |
+| 20261212 | death at 47535 calls, 1 boss | death at 49897 calls, 1 boss |
+| 20261213 | death at 53882 calls, 1 boss | death at 54508 calls, 1 boss |
+| 20261214 | death at 52370 calls, 1 boss | death at 44529 calls, 1 boss |
+| 20261215 | capped at 72000 calls, 0 bosses | death at 67220 calls, 0 bosses |
+| 20261216 | death at 62441 calls, 1 boss | CLEAR at 71710 calls, 2 bosses |
+| 20261217 | capped at 72000 calls, 1 boss | death at 44531 calls, 0 bosses |
+| 20261218 | death at 60518 calls, 1 boss | death at 54061 calls, 1 boss |
+| 20261219 | capped at 72000 calls, 0 bosses | death at 32411 calls, 0 bosses |
+| 20261220 | capped at 72000 calls, 0 bosses | capped at 72000 calls, 0 bosses |
+| 20261221 | death at 42408 calls, 1 boss | death at 48914 calls, 1 boss |
+| in all | CLEAR 2, death 10, capped 8 | CLEAR 1, death 14, capped 5 |
+
+- My pick (rule 24, inside my piece): the test names seed 20261216, the one of the twenty that ends by a Clear (fights begun at 18180 and 59601, ended at 41421 and 71478; lowest health 12.75; no revive). The rules and the data are not touched. To undo: the seed's line.
+- THE RIDE IS NARROW, said to the lead: it ends 290 calls short of the bed's cap of 72,000 and at a low of 12.75 health; the Dec 6 columns are of other heads (many rounds lie between), so the two columns are not a measure of the three cures alone. My reading stands as in the round T60 (above): the ride is a guard of the bed, not a measure of balance.
+- GREEN (MEASURED in dk-pair, niced): `tests/sim/integration/run-clear.test.ts` and `tests/sim/integration/bed-gather.test.ts` with the two guards of the quick list: 4 files, 39 passed, 4 skipped, exit 0 (3:23:03 to 3:26:25 PM MT); the ride ended by a Clear at tick 71550, 71,710 calls. RED BEFORE the seed's line: the 3 tests named above, in the whole list.
+- NOT HELD: why a seed clears or not; any figure of balance.
