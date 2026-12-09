@@ -4,6 +4,55 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## flinchAt: THE ITEM OF A BOSS AND OF A LORD CARRIES THE TICK OF THE HIT THAT BEGAN THE FLINCH IN COURSE (the lead's order sc42 of Dec 9, 12:24 PM MT; written Dec 9, 1:03 PM MT by my clock)
+
+The head of the code is ec1a69f18068ec2b6bc69b4058c79f58cf62a5af: the red test e3eb9f2807b and the cure, over
+8a199b39020bbbdc5f05f166ddd20684d204e3fd (taken by the lead at 11:27 AM), main
+988badfcc1f3260a6bc346f61221a67cef699955 under all. src/data/MANIFEST.json does not move. No ride is stored
+and no stored ride moves (STATED: the rules are not touched).
+
+THE FIELD: `flinchAt` on DrawItem (src/scenes/level/kinds.ts), a tick of the rules as `hitAt` is.
+- Set on the item of the form `boss` alone, living and dead. A lord's body has that form
+  (src/sim/contract/types.ts l.678), so a boss and a lord carry it.
+- Begun by the hits `hitAt` counts: none a guard halved, no tick of a status.
+- THE RULING (the lead, 12:24 PM): a hit inside a flinch in course does not begin it anew. A flinch is in
+  course on the ticks of `boss_flinch_s` (game-plan/ENEMIES-bosses.md l.228) from the tick of the hit that
+  began it, that tick the first. A hit on one of them moves `hitAt` and not `flinchAt`. The first hit after
+  them begins the next. Once the flinch has run out `flinchAt` stays the old tick until that hit.
+- Absent where the body was never hit, and on every other form.
+- `hitAt` is not changed: the tick of the last hit.
+- The clock runs by the hits alone, whatever the body does and whatever its painter shows.
+
+WHERE: src/scenes/level/bodies.ts (flinchTicks; the memo's flinchAt; BodyMoments.hit and flinchAtOf; DeadBody),
+src/scenes/level/kinds.ts (the field and its words), src/scenes/level/model.ts (the living item and the dead
+item, the form `boss`).
+
+PICKS, each with its undo.
+- A lord's flinch is as long as a boss's, `boss_flinch_s` (game-plan/ENEMIES-lords.md l.40 names no time; the
+  lords' painter picked the same, src/world/bodies/lord.ts l.126 to l.127). UNDO: another setting's name in
+  flinchTicks, read by the fight's role.
+- The form `boss` alone: a giant, a part, a helper say none (the order names a lord and a boss). UNDO: one
+  condition to widen, at the two places of model.ts.
+- A dead body's item keeps `flinchAt` as it keeps `hitAt`. UNDO: the one line in layDead.
+
+NOT DONE, NOT MINE: src/contracts/world.ts (WorldItem) does not hold the field; a painter that reads WorldItem
+does not see it by type until the contract's builder adds it. The sentence is sent to him and to the lead.
+
+MEASURED.
+- RED (e3eb9f2807b): tests/scenes/level/flinch-at.test.ts, new, 7 cases, a boss's fight and a lord's each:
+  6 fail on `flinchAt` absent, the control passes. `npx tsc --noEmit -p .` on it: exit 0.
+- CURE (ec1a69f1806): the 7 pass.
+- `npx vitest run tests/scenes/level tests/world/marks tests/world/sheets tests/world/effects tests/app/guide-arrows-scene.test.ts`:
+  420 files, 5,240 passed, 0 failed, 5 expected fail, 3 skipped, exit 0. `npx tsc --noEmit -p .`: exit 0.
+  `npm run build`: exit 0.
+- A FAULT OF MINE ON THE WAY, cured before the commit: the first whole measure gave tsc exit 1, one line,
+  src/scenes/level/bodies.ts l.610 (the dead item of a part lacked the new key). The key was added there; tsc,
+  the build and the five paths were then run again whole on the tree that is committed. The figures above are
+  the second run's.
+NOT RUN: the whole npm test; a ride; a still; a device. No painter reads the field yet, so no picture moves
+(STATED: `git grep flinchAt` names src/scenes/level and the test alone).
+
+
 ## THE CUE THAT GOES ON AND OFF: SLACK ON THE LINE A COMING CUE IS LISTED FROM (the lead's sc37 of Dec 9, 10:31 AM MT, his YES of 11:14 AM; written Dec 9, 11:22 AM MT by my clock)
 
 The head of the code is d0917104fd2: the red test 12fbc235332 and the cure, over
