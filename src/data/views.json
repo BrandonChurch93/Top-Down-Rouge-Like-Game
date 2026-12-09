@@ -7466,6 +7466,511 @@
       "upright_phone": "pt"
     }
   },
+  "firstMeetings": {
+    "columns": [
+      {
+        "level": 1,
+        "name": "L1, pursuit",
+        "words": "pursuit"
+      },
+      {
+        "level": 2,
+        "name": "L2, block and shot",
+        "words": "block and shot"
+      },
+      {
+        "level": 3,
+        "name": "L3, blast plus one",
+        "words": "blast plus one"
+      },
+      {
+        "level": 4,
+        "name": "L4, air plus one",
+        "words": "air plus one"
+      },
+      {
+        "level": 5,
+        "name": "L5, specialist",
+        "words": "specialist"
+      },
+      {
+        "level": 6,
+        "name": "L6, roster complete and tougher tier",
+        "words": "roster complete and tougher tier"
+      }
+    ],
+    "heading": "First meetings in the ten levels of each land",
+    "lands": {
+      "LA1": {
+        "land": "LA1",
+        "levels": [
+          {
+            "event": null,
+            "level": 1,
+            "raw": "Swarmer, Pack Flanker",
+            "roles": [
+              "Swarmer",
+              "Pack Flanker"
+            ]
+          },
+          {
+            "event": null,
+            "level": 2,
+            "raw": "Heavy Shieldbearer, Skirmisher",
+            "roles": [
+              "Heavy Shieldbearer",
+              "Skirmisher"
+            ]
+          },
+          {
+            "event": null,
+            "level": 3,
+            "raw": "Sapper, Telegraphed Charger",
+            "roles": [
+              "Sapper",
+              "Telegraphed Charger"
+            ]
+          },
+          {
+            "event": null,
+            "level": 4,
+            "raw": "Flier, War Banner",
+            "roles": [
+              "Flier",
+              "War Banner"
+            ]
+          },
+          {
+            "event": {
+              "name": "Carrion Crow-Swarm",
+              "role": "Swarmer"
+            },
+            "level": 5,
+            "raw": "Carrion Crow-Swarm local event (Swarmer)",
+            "roles": []
+          },
+          {
+            "event": null,
+            "level": 6,
+            "raw": "Plunderer",
+            "roles": [
+              "Plunderer"
+            ]
+          }
+        ]
+      },
+      "LA2": {
+        "land": "LA2",
+        "levels": [
+          {
+            "event": null,
+            "level": 1,
+            "raw": "Swarmer, Pack Flanker",
+            "roles": [
+              "Swarmer",
+              "Pack Flanker"
+            ]
+          },
+          {
+            "event": null,
+            "level": 2,
+            "raw": "Heavy Shieldbearer, Skirmisher",
+            "roles": [
+              "Heavy Shieldbearer",
+              "Skirmisher"
+            ]
+          },
+          {
+            "event": null,
+            "level": 3,
+            "raw": "Sapper, Splitter",
+            "roles": [
+              "Sapper",
+              "Splitter"
+            ]
+          },
+          {
+            "event": null,
+            "level": 4,
+            "raw": "Flier, Summoner",
+            "roles": [
+              "Flier",
+              "Summoner"
+            ]
+          },
+          {
+            "event": null,
+            "level": 5,
+            "raw": "Burrower",
+            "roles": [
+              "Burrower"
+            ]
+          },
+          {
+            "event": null,
+            "level": 6,
+            "raw": "Plunderer",
+            "roles": [
+              "Plunderer"
+            ]
+          }
+        ]
+      },
+      "LA3": {
+        "land": "LA3",
+        "levels": [
+          {
+            "event": null,
+            "level": 1,
+            "raw": "Swarmer, Pack Flanker",
+            "roles": [
+              "Swarmer",
+              "Pack Flanker"
+            ]
+          },
+          {
+            "event": null,
+            "level": 2,
+            "raw": "Heavy Shieldbearer, Skirmisher",
+            "roles": [
+              "Heavy Shieldbearer",
+              "Skirmisher"
+            ]
+          },
+          {
+            "event": null,
+            "level": 3,
+            "raw": "Sapper, Splitter",
+            "roles": [
+              "Sapper",
+              "Splitter"
+            ]
+          },
+          {
+            "event": null,
+            "level": 4,
+            "raw": "Flier, War Banner",
+            "roles": [
+              "Flier",
+              "War Banner"
+            ]
+          },
+          {
+            "event": null,
+            "level": 5,
+            "raw": "Burrower",
+            "roles": [
+              "Burrower"
+            ]
+          },
+          {
+            "event": null,
+            "level": 6,
+            "raw": "Plunderer",
+            "roles": [
+              "Plunderer"
+            ]
+          }
+        ]
+      },
+      "LA4": {
+        "land": "LA4",
+        "levels": [
+          {
+            "event": null,
+            "level": 1,
+            "raw": "Swarmer, Pack Flanker",
+            "roles": [
+              "Swarmer",
+              "Pack Flanker"
+            ]
+          },
+          {
+            "event": null,
+            "level": 2,
+            "raw": "Heavy Shieldbearer, Skirmisher",
+            "roles": [
+              "Heavy Shieldbearer",
+              "Skirmisher"
+            ]
+          },
+          {
+            "event": null,
+            "level": 3,
+            "raw": "Sapper, Telegraphed Charger",
+            "roles": [
+              "Sapper",
+              "Telegraphed Charger"
+            ]
+          },
+          {
+            "event": null,
+            "level": 4,
+            "raw": "Flier, Summoner",
+            "roles": [
+              "Flier",
+              "Summoner"
+            ]
+          },
+          {
+            "event": null,
+            "level": 5,
+            "raw": "Splitter",
+            "roles": [
+              "Splitter"
+            ]
+          },
+          {
+            "event": null,
+            "level": 6,
+            "raw": "Burrower",
+            "roles": [
+              "Burrower"
+            ]
+          }
+        ]
+      },
+      "LA5": {
+        "land": "LA5",
+        "levels": [
+          {
+            "event": null,
+            "level": 1,
+            "raw": "Swarmer, Pack Flanker",
+            "roles": [
+              "Swarmer",
+              "Pack Flanker"
+            ]
+          },
+          {
+            "event": null,
+            "level": 2,
+            "raw": "Heavy Shieldbearer, Skirmisher",
+            "roles": [
+              "Heavy Shieldbearer",
+              "Skirmisher"
+            ]
+          },
+          {
+            "event": null,
+            "level": 3,
+            "raw": "Sapper, Telegraphed Charger",
+            "roles": [
+              "Sapper",
+              "Telegraphed Charger"
+            ]
+          },
+          {
+            "event": null,
+            "level": 4,
+            "raw": "Flier, War Banner",
+            "roles": [
+              "Flier",
+              "War Banner"
+            ]
+          },
+          {
+            "event": null,
+            "level": 5,
+            "raw": "Splitter",
+            "roles": [
+              "Splitter"
+            ]
+          },
+          {
+            "event": null,
+            "level": 6,
+            "raw": "Burrower",
+            "roles": [
+              "Burrower"
+            ]
+          }
+        ]
+      },
+      "LA6": {
+        "land": "LA6",
+        "levels": [
+          {
+            "event": null,
+            "level": 1,
+            "raw": "Swarmer, Pack Flanker",
+            "roles": [
+              "Swarmer",
+              "Pack Flanker"
+            ]
+          },
+          {
+            "event": null,
+            "level": 2,
+            "raw": "Heavy Shieldbearer, Skirmisher",
+            "roles": [
+              "Heavy Shieldbearer",
+              "Skirmisher"
+            ]
+          },
+          {
+            "event": null,
+            "level": 3,
+            "raw": "Sapper, Telegraphed Charger",
+            "roles": [
+              "Sapper",
+              "Telegraphed Charger"
+            ]
+          },
+          {
+            "event": null,
+            "level": 4,
+            "raw": "Flier, War Banner",
+            "roles": [
+              "Flier",
+              "War Banner"
+            ]
+          },
+          {
+            "event": null,
+            "level": 5,
+            "raw": "Splitter",
+            "roles": [
+              "Splitter"
+            ]
+          },
+          {
+            "event": null,
+            "level": 6,
+            "raw": "Summoner",
+            "roles": [
+              "Summoner"
+            ]
+          }
+        ]
+      },
+      "LA7": {
+        "land": "LA7",
+        "levels": [
+          {
+            "event": null,
+            "level": 1,
+            "raw": "Swarmer, Pack Flanker",
+            "roles": [
+              "Swarmer",
+              "Pack Flanker"
+            ]
+          },
+          {
+            "event": null,
+            "level": 2,
+            "raw": "Heavy Shieldbearer, Skirmisher",
+            "roles": [
+              "Heavy Shieldbearer",
+              "Skirmisher"
+            ]
+          },
+          {
+            "event": null,
+            "level": 3,
+            "raw": "Sapper, Splitter",
+            "roles": [
+              "Sapper",
+              "Splitter"
+            ]
+          },
+          {
+            "event": null,
+            "level": 4,
+            "raw": "Flier, War Banner",
+            "roles": [
+              "Flier",
+              "War Banner"
+            ]
+          },
+          {
+            "event": null,
+            "level": 5,
+            "raw": "Summoner",
+            "roles": [
+              "Summoner"
+            ]
+          },
+          {
+            "event": null,
+            "level": 6,
+            "raw": "Plunderer",
+            "roles": [
+              "Plunderer"
+            ]
+          }
+        ]
+      },
+      "LA8": {
+        "land": "LA8",
+        "levels": [
+          {
+            "event": null,
+            "level": 1,
+            "raw": "Swarmer, Pack Flanker",
+            "roles": [
+              "Swarmer",
+              "Pack Flanker"
+            ]
+          },
+          {
+            "event": null,
+            "level": 2,
+            "raw": "Heavy Shieldbearer, Skirmisher",
+            "roles": [
+              "Heavy Shieldbearer",
+              "Skirmisher"
+            ]
+          },
+          {
+            "event": null,
+            "level": 3,
+            "raw": "Sapper, Telegraphed Charger",
+            "roles": [
+              "Sapper",
+              "Telegraphed Charger"
+            ]
+          },
+          {
+            "event": null,
+            "level": 4,
+            "raw": "Flier, War Banner",
+            "roles": [
+              "Flier",
+              "War Banner"
+            ]
+          },
+          {
+            "event": null,
+            "level": 5,
+            "raw": "Splitter",
+            "roles": [
+              "Splitter"
+            ]
+          },
+          {
+            "event": null,
+            "level": 6,
+            "raw": "Summoner",
+            "roles": [
+              "Summoner"
+            ]
+          }
+        ]
+      }
+    },
+    "order": [
+      "LA1",
+      "LA2",
+      "LA3",
+      "LA4",
+      "LA5",
+      "LA6",
+      "LA7",
+      "LA8"
+    ],
+    "orderWords": "In each two-item cell the comma is order, not simultaneity"
+  },
   "frameStallPause": {
     "raw": "0.50 s",
     "readFromProse": true,

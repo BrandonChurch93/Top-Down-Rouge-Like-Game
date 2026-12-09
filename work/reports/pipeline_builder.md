@@ -2,6 +2,54 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 9, 2026, 3:05 PM MT: the first meetings of a level in their written order (`views.firstMeetings`), asked by the Land 2 team
+
+**The ask** (the elites' builder for the Land 2 team, Dec 9, 2:45 PM MT, STATED): "the data carries no first-meeting entry of a level in its written order ... so the director takes the roster's order and LA2.4 teaches the Summoner at 60 s before the Flier at 180 s." No answer owed but a sha when the table is in src/data.
+
+**The plan** (MEASURED, read on this branch): `game-plan/ENEMIES-behaviours.md` l.701 the heading "First meetings in the ten levels of each land"; l.703 "In each two-item cell the comma is order, not simultaneity"; l.705 the table's header (six levels, "L1, pursuit" to "L6, roster complete and tougher tier"); l.707 to l.714 a row a land (LA1 to LA8); l.646 the minute pattern's clause "Lesson slots": "`Lesson A` means the first new regular role in that level's first-meeting entry ...; `Lesson B` means the second."
+
+**What is in the data now** (additive; no entry already there changed its shape or kind, no export renamed):
+
+- `views.firstMeetings = { heading, orderWords, columns: [{ name, level, words }], order, lands: { <code>: { land, levels: [{ level, raw, roles, event }] } } }`. `roles` is the cell's regular roles in the order the words give them; `event` is null, or `{ name, role }` for a cell that reads "<name> local event (<role>)" (then `roles` is empty: l.646 "An event-only lesson does not fill a regular slot").
+- Readers of `src/data/index.ts`: `firstMeeting(land, level)` (null for a level the table has no column for; it stops for a land of no row) and `firstMeetingRoles(land, level)` (the roles in written order; empty for an event alone or a level of no column). Types `FirstMeetingLand`, `FirstMeeting`.
+- Provenance: the file, the heading's line, the table's line, the line of the sentence of the order, a line for each land's row, and how it was read.
+- The reader `pipeline/lib/firstmeetings.mjs` holds every entry against the rosters and stops by name (MEASURED: 17 stops in the reader; 14 of them are made, 16 ways, in `pipeline/tests/firstmeetings.test.mjs`; NOT made: no table or two under the heading, a table of one column, a table with no row). The 14 made: the heading gone; the sentence of the order gone; a column that is no "L<n>, <words>"; a column out of its place; a land of no roster; a land twice; a land of the rosters with no row; a row a cell short; a word that is no role of the file's headings; a role twice; an event of a role that is none; an entry whose roles are not the roles the land's roster first meets on that level (two ways: the cell moved, the roster moved); an event that is not the roster's (two ways); a regular role first met past the table's last column.
+
+**A finding wider than the ask** (MEASURED by a script from `src/data/views.json` and `src/data/rosters.json`, 2:55 PM MT): the table's order and the roster's order differ on 8 of the 48 entries, and they are level 4 of each of the 8 lands, not Land 2's alone:
+
+| Entry | The table (the plan's order) | The roster's order |
+|---|---|---|
+| LA1.4, LA3.4, LA5.4, LA6.4, LA7.4, LA8.4 | Flier, War Banner | War Banner, Flier |
+| LA2.4, LA4.4 | Flier, Summoner | Summoner, Flier |
+
+On the other 40 entries the two orders are the same. The director's side (`src/sim/director/plan-of-level.ts` l.102 `newRoles`, "in roster order") is not mine; said to the enemies' builder and to the Land 2 team in one line each.
+
+**RED FIRST** (MEASURED, times read from the clock):
+
+- 2:50:02 to 2:50:07 PM: `tests/data/first-meetings.test.ts` with no view: 3 of 3 failed.
+- 2:52:06 PM: `pipeline/tests/firstmeetings.test.mjs` with the reader and no view in the data: the file failed (0 passed).
+- 2:52:19 to 2:52:58 PM: `npm run data` exit 1: 293 of 294, the one red a fault of my own test (it compared two texts whose keys stand in another order); mended in the test, not in the reader.
+- 2:53:10 to 2:53:15 PM: both green (2 of 2; 3 of 3). 2:53:21 to 2:53:59 PM: `npm run data` exit 0: 1,359 settings, 0 differ; 294 of 294.
+- Perturbed 19 ways through the test's own asking, 19 red (2:57:07 to 2:57:55 PM).
+- A red of my own: the first own-list run (2:58:03 PM) had `tsc` 1 (TS7053 in my new test: a land's code, a plain word, used as a key of the typed view); the run was stopped, the test mended (it reads the view through a plain record), `tsc` 0 and 3 of 3 at 2:58:52 to 2:59:14 PM, and the whole own list run again alone from 2:59:20 PM.
+
+**MEASURED, the own list, alone on this machine** (2:59:20 to 3:05:20 PM): `npm run data:check` 0; `tools/plan-values.mjs --check` 0; `tsc --noEmit` 0; `tests/data` whole with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`: **127 files, 861 passed, 0 failed, 0 skipped**; `npm run build` 0. The three hand-reading lists (settings, words, data): exit 0, each "None." under "no reading" and "no longer stand".
+
+**DATA SET** (MEASURED): `8e601355deefbd0a480b25aa8244a9eec3355d58570042a7158c0cd47ff10569` (before, with lordNumbers: `fac95f40d533a16ab9b7a9b41735480a9beab653950a1225d328f97e1840eb8f`; e16d85b0's: `4ba0414776a984853099541ff6b71fe2fd1e9f82e96baeb9a5521665f5d3f92b`; main's: `0147251edfa00ea45c7914f4270b10c3afccd85b8761c5821986d469b2a330ef`). `src/data/MANIFEST.json` moved. The settings did not move: 1,359, 0 differ.
+
+**PICKS** (mine, marked here):
+
+- PICK: one view of its own beside `minutePattern`, not a new key inside it: the hard rule keeps the shape of an entry already there.
+- PICK: the land is named by its code as the table writes it (`LA2`), not by its number: the rule of the plan's own name.
+- PICK: an event's cell gives `roles: []` and `event: { name, role }`. Why: l.646 says an event-only lesson fills no regular slot, so a reader that takes `roles[0]` for Lesson A gets none on LA1.5, as the plan has it.
+- PICK: the form "<name> local event (<role>)" is read by a pattern in the reader; the words "local event" stay in `raw` and are no key.
+- PICK: `firstMeeting` gives null past the last column (levels 7 to 10 meet no new regular role) and stops for a land of no row.
+- PICK: the reader stops the build where the table and the rosters name different roles for a level. Today they agree on all 48 entries.
+
+**NOT DONE**: the director still takes the roster's order (not my folder); no whole `npm test`; no ride stored (all 22 stored rides name main's data set, and each data rev moves it: the lead names the rev for a round); the test of the Land 2 team (`tests/lands/la2/level-4-ride.test.ts` on agent/land-2 ffa751f2) was not run by me.
+
+**Texts that name the old data set, untouched, their owners' to renew at the cut**: replays/README.md, judged/README.md, bots/out/LA1.1.md, work/OWED.md.
+
 ## Dec 9, 2026, 2:46 PM MT: the lords' measures by name (`views.lordNumbers`, `lordNumber(card, key)`): the mapper's rows O375 and O397, the data's half
 
 **The ask.** The lead's mail of 1:51 PM MT Dec 9 (pb1): "NEXT by your own rows". After O1380 my open rows are O375 and O397 (work/OWED.md rev 218, agent/phase2-map 47c32272, l.2657 and l.2634, read through the API): "The seam of the data: calls of `measure(card, field, unit, nth)`, a measure read by its place and not by a name"; "Each waits for its measure's name". The lead's ruling of Dec 5, 2:38 AM MT (STATED, as I mailed it to the keeper then): they "STAY through the closing gate; names by card are a row of Phase 3 (one sha of the data, one of the lords)". MY PICK, asked of the lead in the hand-in of e16d85b0 (2:31 PM): the phase has come for this row; the view is new and nothing read today moves; he may say no and it waits.

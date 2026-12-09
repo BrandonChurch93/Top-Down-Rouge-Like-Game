@@ -13911,6 +13911,23 @@
     "sha256": "39fbb5537614c0825af13005331732cf69471d79c294b876ada418397e8654b1",
     "unitLine": 22
   },
+  "firstMeetings": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "how": "the table under the heading \"First meetings in the ten levels of each land\": a row by its land's code, a column by \"L<n>, <words>\", a cell as roles in the order written (\"<role>, <role>\") or as an event (\"<name> local event (<role>)\"); each entry held against the level the land's roster first meets its bodies on",
+    "line": 701,
+    "orderLine": 703,
+    "rows": {
+      "LA1": 707,
+      "LA2": 708,
+      "LA3": 709,
+      "LA4": 710,
+      "LA5": 711,
+      "LA6": 712,
+      "LA7": 713,
+      "LA8": 714
+    },
+    "table": 705
+  },
   "frameStallPause": {
     "file": "game-plan/BALANCE-feel.md",
     "how": "the measure in code marks right after the words; no setting holds it (pipeline/views.where.tsv)",

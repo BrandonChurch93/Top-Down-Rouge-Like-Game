@@ -894,6 +894,18 @@ export type RosterChildBody =
   | "Shattered Idol";
 /** The child of a roster body: the land's number, the child's name as the body's line writes it, how many, and the words read (twistWords: the Land twist's, where it says so too). */
 export interface RosterChild { land: number; body: RosterChildBody; child: string; count: number; words: string; twistWords: string | null }
+/** A land that has a row in the plan's table of first meetings (views.firstMeetings), by its code. */
+export type FirstMeetingLand =
+  | "LA1"
+  | "LA2"
+  | "LA3"
+  | "LA4"
+  | "LA5"
+  | "LA6"
+  | "LA7"
+  | "LA8";
+/** The first-meeting entry of a level of a land: the cell's own words (raw), its regular roles in the order the words give them (the first is the minute pattern's Lesson A, the second its Lesson B), and, where the cell is an event of the land, the event's name and the role its bodies bear (then roles is empty: an event fills no regular slot). */
+export interface FirstMeeting { level: number; raw: string; roles: MinuteRole[]; event: { name: string; role: MinuteRole } | null }
 /** A roster body that raises bodies by the card Raise (views.rosterRaises). */
 export type RosterRaiseBody =
   | "Coven Hexer"
@@ -1038,6 +1050,8 @@ export interface Views {
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   composeDefaults: { order: ComposeDefaultKey[]; defaults: Record<ComposeDefaultKey, ComposeDefault> };
   rosterChildren: { order: RosterChildBody[]; bodies: Record<RosterChildBody, RosterChild> };
+  /** The first meetings of a level in their written order: the plan's table of the lands by the levels (game-plan/ENEMIES-behaviours.md, "First meetings in the ten levels of each land"); the sentence that makes a cell's comma an order is orderWords. */
+  firstMeetings: { heading: string; orderWords: string; columns: { name: string; level: number; words: string }[]; order: FirstMeetingLand[]; lands: Record<FirstMeetingLand, { land: FirstMeetingLand; levels: FirstMeeting[] }> };
   rosterRaises: { order: RosterRaiseBody[]; bodies: Record<RosterRaiseBody, RosterRaise> };
   /** The sound of an elite form's move: the rate the regular's sound is played at (game-plan/SOUND.md, section 5.3) and, by cue, the lines that start it at that rate; the lines of the sound triggers stay as they are. */
   eliteMoveSounds: { rate: number; trigger: SoundTriggerName; order: EliteMoveCard[]; cards: Record<EliteMoveCard, EliteMoveSound>; cues: Record<string, SoundTriggerLine[]>; onDeath: { order: EliteMoveCard[]; cards: Partial<Record<EliteMoveCard, EliteMoveDeathSound>> }; counts: { cards: number; cardsWithLines: number; ownSounds: number; giantCards: number; cues: number; lines: number; onDeathCards: number } };
@@ -1418,6 +1432,16 @@ export function fieldNumberSize(face: FieldNumberFace, family: FieldNumberFamily
 /** The child a body of the rosters leaves when it dies, as the body's own lines name it; null where its lines name none. */
 export function rosterChild(body: string): RosterChild | null {
   return (views.rosterChildren.bodies as Record<string, RosterChild | undefined>)[body] ?? null;
+}
+/** The first-meeting entry of a level of a land, by the land's code as the plan's table writes it: the roles in their written order; null for a level the table has no column for (no role is first met there). It stops for a land the table has no row for. */
+export function firstMeeting(land: string, level: number): FirstMeeting | null {
+  const e = (views.firstMeetings.lands as Record<string, { levels: FirstMeeting[] } | undefined>)[land];
+  if (!e) throw new Error('the table of first meetings has no row for the land ' + land);
+  return e.levels.find((l) => l.level === level) ?? null;
+}
+/** The regular roles a level of a land first shows, in the order the plan writes them (the first is Lesson A, the second Lesson B); empty where the entry is an event alone or the table has no column for the level. */
+export function firstMeetingRoles(land: string, level: number): MinuteRole[] {
+  return firstMeeting(land, level)?.roles ?? [];
 }
 /** What a roster Summoner raises in one cast, by the body's name as the rosters write it: the swarm body of its land and how many, as its own roster line names them; null for a body that raises none by the card Raise. */
 export function rosterRaise(body: string): RosterRaise | null {

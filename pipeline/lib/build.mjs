@@ -42,6 +42,7 @@ import { readRosterRaises, RosterRaiseError } from './rosterraises.mjs';
 import { readEliteMoveSounds, EliteMoveSoundError } from './elitemovesounds.mjs';
 import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs';
 import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
+import { readFirstMeetings, FirstMeetingsError } from './firstmeetings.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
 import { readHitFlashMost, HitFlashMostError } from './hitflashmost.mjs';
@@ -468,6 +469,17 @@ export function buildData(root, opt = {}) {
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
   } catch (e) { if (e instanceof MinutePatternError) throw new BuildError(e.message); throw e; }
+  // The first meetings of a level in their written order: the plan's own table of the lands by the levels, each
+  // entry held against the rosters (views.firstMeetings). The minute pattern's two lessons are read from it.
+  try {
+    const behavioursFile = `${planDir}/ENEMIES-behaviours.md`, md = firstRun.byPath.get(behavioursFile);
+    if (!md) throw new BuildError(`view firstMeetings: the plan holds no file ${behavioursFile}`);
+    const r = readFirstMeetings({ file: behavioursFile, lines: md.lines, headings: md.headings, tables: md.tables }, firstRun.rosters.values, views.values.minutePattern.roles);
+    views.values.firstMeetings = r.value;
+    views.provenance.firstMeetings = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof FirstMeetingsError) throw new BuildError(e.message); throw e; }
   // How many roles a block of a level may hold: the numbers of two sentences of the rule of escalation
   // (views.roleCaps), by the rows of pipeline/role-caps.where.tsv.
   const roleCaps = (() => {
