@@ -33,7 +33,7 @@ import { isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.m
 import { raiseBook, raiseWords } from './lib/judged-ride.mjs';
 import { SEAM, fingerDevice, fingerPress, stickRules, tapeOf } from './playproof.mjs';
 import {
-  CLIP, CONFIG, clipPictures, configWindows, isCommitted, replayFitsWindow, replayMoments, replayOfView, secondOfStep, stepOfSecond,
+  CLIP, CONFIG, clipPictures, configWindows, isCommitted, replayFitsWindow, replayMoments, replayOfView, roadLacks, secondOfStep, stepOfSecond,
   unitViews, viewFile, viewLacks, viewsOf,
 } from './lib/views-read.mjs';
 
@@ -664,6 +664,111 @@ export async function routeWalk(opened, window, view) {
   return { walked, level: null, seed: null };
 }
 
+/**
+ * A ROAD WALKED TO A SCREEN, for a still of the screen as a player meets it (a view's `road`; the mapper's row
+ * O2324, by the lead's line of Dec 9, 2026, 10:17 AM MT: "each screen the film shows is taken as a player meets
+ * it and not as a fixed look"). The page is opened at the route's first screen as the play proof opens it
+ * (tools/playproof.mjs, SEAM.routes: the Title, which the app lays live), then each control of `presses` is
+ * pressed in its order, with one call of the loop after it, in which the app takes the press. Nothing is drawn
+ * but where the page waits for a picture: a screen that names no control yet is drawn once and asked again (the
+ * app lays a screen's controls with its first picture).
+ * Refused, by name: a page that opens on another screen than the route's first; a control the screen does not
+ * show; one that takes no press; a press that begins a ride (a road to a screen's still ends in the menus); a
+ * press after which the same screen and moment stand.
+ * Passed: a press that moves the moment alone (a locked row's line is a screen a player meets).
+ * Gives { first, passed: [{ pressed, from, to }], stands }: the route's first screen, each press with the
+ * screens before and after it as "id/moment", and the screen that stands at its end.
+ * @param {{ route: { screen: string, moment: string }, presses: string[], open: (screen: string, moment: string) => Promise<unknown>, screen: () => Promise<{ id: string, moment: string }>, run: () => Promise<unknown>, controls: () => Promise<{ id: string, enabled: boolean }[]>, draw: () => Promise<unknown>, press: (control: any) => Promise<unknown>, step: () => Promise<unknown> }} ask
+ */
+export async function roadWalk(ask) {
+  const { route, presses } = ask;
+  const said = (screen) => `${screen.id}/${screen.moment}`;
+  await ask.open(route.screen, route.moment);
+  const first = await ask.screen();
+  if (first.id !== route.screen || first.moment !== route.moment) throw new Error(`"${said(first)}" stands, not the road's first screen ${route.screen}/${route.moment}`);
+  const passed = [];
+  let stands = first;
+  for (const id of presses) {
+    let controls = await ask.controls();
+    if (controls.length === 0) { await ask.draw(); controls = await ask.controls(); }
+    const control = controls.find((c) => c.id === id) ?? null;
+    if (control === null) throw new Error(`${said(stands)} shows no control ${id} for the road's press ${passed.length + 1}; it shows ${controls.map((c) => c.id).join(', ') || 'none'}`);
+    if (control.enabled !== true) throw new Error(`the control ${id} of ${said(stands)} takes no press: the road's press ${passed.length + 1} is one no player can make`);
+    await ask.press(control);
+    await ask.step();
+    if ((await ask.run()) !== null) throw new Error(`the press of ${id} on ${said(stands)} began a ride: a road to a screen's still ends in the menus`);
+    const now = await ask.screen();
+    if (now.id === stands.id && now.moment === stands.moment) throw new Error(`${said(stands)} still stands after the press of ${id}: the road's press ${passed.length + 1} moves nothing`);
+    passed.push({ pressed: id, from: said(stands), to: said(now) });
+    stands = now;
+  }
+  return { first, passed, stands };
+}
+
+/**
+ * What a still says of its road: where it began and each control pressed with the screen it led to; of a
+ * screen with no road, that it was opened from outside (the app lays such a screen as the planning's composed
+ * file stands, but for the Title, which it lays live: src/app/core.ts, openScreen).
+ * @param {{ route: string, first: string, passed: { pressed: string, from: string, to: string }[] } | undefined} road
+ */
+export function roadWords(road) {
+  if (road === undefined || road === null) return ', opened from outside at that moment, by no road';
+  return `, as a player meets it by the road ${road.route}: ${road.first}${road.passed.map((p) => `, ${p.pressed} pressed: ${p.to}`).join('')}`;
+}
+
+/** The calls of the page a road is pressed on by, beside the views' own (NEEDS). */
+const ROAD_NEEDS = ['controls', 'advanceUntil'];
+
+/**
+ * One press of the mouse at a control's middle: the pointer moved there, the button down and up, a picture
+ * frame after each, as a finger's two events have one (tools/playproof.mjs, fingerPress).
+ * PICK (the windows' devices: the plan gives the wide screen no touch; game-plan names the mouse a device of
+ * the computer): where a window takes no finger a road is pressed by the mouse. To undo: refuse such a window,
+ * as a clip of a route does.
+ * @param {import('playwright-core').Page} page
+ * @param {{ x: number, y: number, width: number, height: number }} control its box in device pixels of the game's window
+ */
+async function mousePress(page, control) {
+  // A point of the canvas, given in device pixels of the game's window, as a point of the page.
+  const point = await page.evaluate(([px, py]) => {
+    const r = document.querySelector('canvas').getBoundingClientRect();
+    const layout = window.showcase.layout();
+    return { x: r.left + (px * r.width) / layout.widthPx, y: r.top + (py * r.height) / layout.heightPx };
+  }, [control.x + control.width / 2, control.y + control.height / 2]);
+  const frame = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(null))));
+  await page.mouse.move(point.x, point.y);
+  await page.mouse.down();
+  await frame();
+  await page.mouse.up();
+  await frame();
+}
+
+/**
+ * The road of a view walked on a page (roadWalk), pressed as the window's player presses: by a finger where
+ * the window takes one, by the mouse where it takes none. Gives roadWalk's record.
+ */
+async function roadOnPage(opened, window, view, picture) {
+  const { page } = opened;
+  const lacks = roadLacks(view.road);
+  if (lacks.length) throw new Error(`the view's road lacks ${lacks.join('; ')}`);
+  const route = SEAM.routes[view.road.route];
+  if (!route) throw new Error(`the play proof rides no route "${view.road.route}" (tools/playproof.mjs, SEAM.routes)`);
+  const missing = await page.evaluate((names) => names.filter((n) => typeof window.showcase[n] !== 'function'), ROAD_NEEDS);
+  if (missing.length) throw new Error(`window.showcase lacks ${missing.join(', ')}: a road can not be pressed on`);
+  const cdp = window.touch === true ? await opened.context.newCDPSession(page) : null;
+  return roadWalk({
+    route, presses: view.road.presses,
+    open: (screen, moment) => call(page, 'openScreen', screen, moment),
+    screen: () => call(page, 'screen'),
+    run: () => call(page, 'run'),
+    controls: () => call(page, 'controls'),
+    draw: () => stillBytes(page, picture),
+    press: (control) => (cdp !== null ? fingerPress(page, cdp, control) : mousePress(page, control)),
+    // One call of the loop, as after every press of the play proof: the app takes the press in it.
+    step: () => call(page, 'advanceUntil', 1),
+  });
+}
+
 /** The calls of the page a route is pressed on by, for a tool that opens the page itself. */
 export const ROUTE_PAGE_NEEDS = ['openScreen', 'screen', 'run', 'gamePng', ...ROUTE_NEEDS];
 
@@ -783,6 +888,19 @@ async function writePage(browser, baseUrl, window, order, hz, fps, out, keepFram
         if (kind === 'clip' && typeof view.route === 'string') {
           done.push({ ...base, ...(await routeClip(opened, window, view, { hz, fps, file, framesDir: keepFrames ? `${out}/${job.file ? `${job.file}-frames` : FRAMES}` : null, picture, headless, ride: job.ride ?? null })), seconds: secondsSince(startedAt) });
           loaded = null;
+          continue;
+        }
+        if (job.replay === null && view.road !== undefined) {
+          // The screen as a player meets it: reached by the road's presses, and no picture kept of a road that
+          // ends elsewhere than the view names.
+          loaded = null;
+          const walked = await roadOnPage(opened, window, view, picture);
+          const road = { route: view.road.route, first: `${walked.first.id}/${walked.first.moment}`, passed: walked.passed };
+          if (walked.stands.id !== view.screen || (typeof view.moment === 'string' && walked.stands.moment !== view.moment)) throw new Error(`"${walked.stands.id}/${walked.stands.moment}" stands after the road (${road.first}${road.passed.map((p) => `, ${p.pressed} pressed: ${p.to}`).join('')}), not the screen the view names, ${view.screen}${typeof view.moment === 'string' ? `/${view.moment}` : ''}`);
+          const still = await keepStill(opened.page, file, picture);
+          const stands = await call(opened.page, 'screen');
+          if (stands.id !== walked.stands.id || stands.moment !== walked.stands.moment) throw new Error(`"${stands.id}/${stands.moment}" stands after the picture, not the screen the road reached, ${walked.stands.id}/${walked.stands.moment}`);
+          done.push({ ...base, screen: stands, road, bytes: still.bytes, sha256: still.sha256, width: still.width, height: still.height, seconds: secondsSince(startedAt) });
           continue;
         }
         if (job.replay === null) {
@@ -1017,7 +1135,7 @@ export async function main(a = args()) {
     if (r.fault) console.log(`views:   FAIL  ${r.name}${r.window ? ` (${r.window})` : ''}: ${r.fault}`);
     else if (r.replay) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; seed ${r.seed} of ${r.level} at second ${r.second} (step ${r.step})${r.kind === 'clip' ? `, ${clipLength(r)}${heldWords(r.held, r.fps)}` : `, the screen ${r.screen.id}/${r.screen.moment}`}; ${r.stateEqual === 'headless' ? 'the state equal to the rules played headless to that step' : `${r.checkpointsMet} checkpoints met`}${turnedWords(r)}${afterEndSaid(r)}; from ${r.replay}${r.replayCommitted === true ? '' : ' (NOT committed)'}`);
     else if (r.route) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; ${r.lengthSeconds} s as ${r.pictures} pictures at ${r.fps} a second; ${routeWords({ route: r.route, fps: r.fps, walked: r.walked, level: r.levelPart, levelId: r.level, seed: r.seed, ride: r.ride, ridden: r.ridden })}${rideTakenWords(r)}; before its first picture ${r.before.screen.id}/${r.before.screen.moment} was pressed on by ${r.before.pressed}; each menu held ${r.heldSeconds} s; the state of its last step equal to the rules played headless from the run's own replay`);
-    else console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; the screen ${r.screen.id}/${r.screen.moment}`);
+    else console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; the screen ${r.screen.id}/${r.screen.moment}${roadWords(r.road)}`);
   }
   writeJson(`${out}/views.json`, record({ made: mt(), unit, from: where, trial, stepHz: hz, clipFps: fps, encoder, browser: launched?.version ?? null, drawing: launched?.drawing ?? null, pass, views: results }));
   const notSet = results.filter((r) => r.notSet).length;
