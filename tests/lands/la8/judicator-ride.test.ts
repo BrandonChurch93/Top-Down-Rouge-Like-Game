@@ -1,7 +1,7 @@
 // The Judicator of the Gate in a ride of Land 8: the marks of his Judgement Halberd-Cross and of the veteran's
-// 45-degree Star-Turn stand while they are told and struck (game-plan/ENEMIES-elites.md l.519, the Cross's
+// 45-degree Star-Turn stand while they are told and struck (game-plan/ENEMIES-elites.md l.521, the Cross's
 // Strike: "0.18 s, stationary feet, all four 2.60 L by 0.65 L cardinal arms burst simultaneously for Heavy
-// once"; l.523, its Changes: "Level 6 veteran trim adds 45-Degree Star-Turn ...: after S4, if rider stays
+// once"; l.525, its Changes: "Level 6 veteran trim adds 45-Degree Star-Turn ...: after S4, if rider stays
 // inside 2.60 L and safe route holds, Judicator twists the buried halberd 45 degrees clockwise to project a
 // fresh 0.95 s tell (4 Wind-up keys) on the four diagonal arms (NE/SE/SW/NW, 2.40 L by 0.60 L each, Hit once,
 // 4 Strike keys) before his 0.85 s unguarded Recovery"; src/sim/contract/events.ts, attackBeat: "one beat of
@@ -40,9 +40,9 @@ vi.setConfig({ testTimeout: RIDE_MS });
 const LAND = 'LA8';
 /** The elite, by the word of its data id. */
 const JUDICATOR = 'judicator_of_the_gate';
-/** The card (ENEMIES-elites.md l.515, the heading). */
+/** The card (ENEMIES-elites.md l.516, the heading). */
 const CROSS = 'Judgement Halberd-Cross';
-/** The classes of the two parts of the card (l.519 "Heavy once"; l.523 "Hit once"). */
+/** The classes of the two parts of the card (l.521 "Heavy once"; l.525 "Hit once"). */
 const CROSS_CLASS = 'Heavy';
 const STAR_CLASS = 'Hit';
 
@@ -81,18 +81,18 @@ describe('Land 8: the veteran Judicator\'s Cross and Star-Turn in a ride of the 
     expect(starTells.length).toBeGreaterThan(0);
   });
 
-  it('every strike beat of the Cross names a mark that stands on the step it is said (l.519)', () => {
+  it('every strike beat of the Cross names a mark that stands on the step it is said (l.521)', () => {
     expect(thrown).toBeNull();
     expect(crossStrikes.length).toBeGreaterThan(0);
     expect(crossStrikes.filter((s) => !s.stood).map((s) => `tick ${s.tick}: hazard ${s.hazard}`)).toEqual([]);
   });
 
-  it('every tell beat of the Star-Turn names a mark that stands on the step it is said (l.523, "a fresh ... tell")', () => {
+  it('every tell beat of the Star-Turn names a mark that stands on the step it is said (l.525, "a fresh ... tell")', () => {
     expect(thrown).toBeNull();
     expect(starTells.filter((s) => !s.stood).map((s) => `tick ${s.tick}: hazard ${s.hazard}`)).toEqual([]);
   });
 
-  it('every arm of a Star-Turn that ran to its recovery was struck: a strike beat for each tell beat, by the same mark (l.523, "Hit once, 4 Strike keys")', () => {
+  it('every arm of a Star-Turn that ran to its recovery was struck: a strike beat for each tell beat, by the same mark (l.525, "Hit once, 4 Strike keys")', () => {
     expect(thrown).toBeNull();
     const struck = new Set(starStrikes.map((s) => s.hazard));
     expect(starTells.filter((s) => s.recovered && !struck.has(s.hazard)).map((s) => `tick ${s.tick}: hazard ${s.hazard}`)).toEqual([]);

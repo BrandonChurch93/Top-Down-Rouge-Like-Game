@@ -5,7 +5,7 @@
 // Overrides: "`breaker.quake.gaps` = four, 40 degrees each, on the compass points (replaces the one turning
 // gap)"; l.108, the Lattice's Mark: "Four Landing rings in the kit's plus shape, turned to the compass points",
 // and its Overrides: "`bombardier.powder_ring.orientation` = compass (north, east, south, west, not his
-// facing)"; l.15: "the four compass points and the four between them", "north being the top of the screen").
+// facing)"; l.11: "the four compass points and the four between them", "north being the top of the screen").
 //
 // MEASURED Dec 9, 2026, in a ride of LA8.8 by the test rider (tests/lands/la8/ride.ts, the riders' first seed):
 // each of the Titan's six Quakes was told as ONE mark, a sector of half angle 145 degrees whose middle lay on
