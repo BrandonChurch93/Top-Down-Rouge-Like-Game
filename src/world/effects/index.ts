@@ -320,8 +320,13 @@ export function shapeFacts(): ShapeFacts {
  * YOU DECIDE INSIDE YOUR OWN PIECE by the kit and the plan: looks inside your files"; "(4) ... A question of
  * yours still open with me that lies inside your piece: your own pick stands, build on it"): MY PICK, written in
  * work/reports/effects_painter.md. It lays no frame of a pack (tests/world/effects/ray.test.ts holds it).
+ * THE PYRE NOVA HAS LEFT IT, base and evolved together, as built (the lead's fx20 of Dec 9, 2026, 1:51 PM MT:
+ * "THE PYRE NOVA: my hold is lifted; your pick stands (it leaves the list as built, one sha with its test and a
+ * sheet from the pack, after the Ray)"). Its two pictures, the one-sided flame and the Fireball's embers, stand
+ * in the common pack (tests/world/effects/pyre.test.ts holds both). A working look, as every look of this list
+ * that has left it: none is called finished before Brandon has approved the look sample (the same mail's guard).
  */
-export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova', 'iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn'];
+export const WAITS_ON_A_LOOK: readonly string[] = ['iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn'];
 /**
  * The radius the Plague Mire's part is cut for, in L (assets-src/fx-mire/part.json, `size.setting` by
  * `size.times`, written by its cut from the same three rows; held to this by tests/world/effects/mire.test.ts):
