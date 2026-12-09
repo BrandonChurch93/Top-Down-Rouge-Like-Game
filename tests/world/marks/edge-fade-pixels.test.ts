@@ -144,6 +144,8 @@ describe('a whole stretch of a cut straight piece is as broad as its piece came,
     'a lane with square ends': item('hazard', { look: 'capsule.Heavy', ...AT, x2: AT.x + 1.6, y2: AT.y + 0.6, size: 0.3, ...LIVE }),
     'a cone': item('hazard', { look: 'sector.Hit', ...AT, size: 1.5, angle: 0.5, arc: 0.6, ...LIVE }),
     'a lane with round ends': { ...item('hazard', { look: 'capsule.Hit', ...AT, x2: AT.x + 1.6, y2: AT.y + 0.6, size: 0.3, ...LIVE }), mark: 'boltLine' } as WorldItem,
+    'a cone aimed straight up': item('hazard', { look: 'sector.Hit', ...AT, size: 1.5, angle: -Math.PI / 2, arc: 0.6, ...LIVE }),
+    'a lane aimed straight up': item('hazard', { look: 'capsule.Heavy', ...AT, x2: AT.x, y2: AT.y - 1.7, size: 0.3, ...LIVE }),
   };
   // The test's own: where along a straight piece the body's middle stands, as shares of its length from its middle.
   const ALONG = [-0.3, -0.11, 0.07, 0.26] as const;
