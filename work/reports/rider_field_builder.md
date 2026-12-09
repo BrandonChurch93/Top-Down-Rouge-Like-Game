@@ -1,3 +1,73 @@
+## Dec 9, 2026, 4:11 PM MT: THE SWEEP, BATCH Y (the way out, src/sim/rider/way-out.ts; OWED O2269), TESTS ALONE; and the lead's rf27
+
+Branch `agent/rider-field-first-ten-sweep`, over 4f701a9f6c642b459566bae52a0b901cde1ebbfa and main
+988badfcc1f3260a6bc346f61221a67cef699955 (T61). No file under src moved, no MANIFEST, no stored ride. Free disk
+2363 MB (MEASURED 4:10 PM).
+
+THE LEAD'S rf27 (3:52 PM): my pick in knightRoom (nothing built) YES; cure (1) to the screens app builder (the
+stills and the step sent to him direct, 3:57 PM); cure (2) a row to the keeper with my measures (sent 3:57 PM),
+it waits on Brandon's eye at play review 2; cure (3) no. O1393 and O2267: my picks stand.
+
+METHOD (the lead's of 12:32 AM): one exact change at a time laid over the file and put back, the folder's fast
+tests run against it, each survivor read beside the plan's line; then one test for each clause no test held,
+each seen red on its change.
+
+MEASURED:
+ - 2:30:43 to 3:26:44 PM, 104 changes against the 52 rider files and the clause file (735 tests): 69 red, 35
+   survive; src clean after it.
+ - 3:44:30 to 3:54:34 PM, the 35 against the two files outside the fast set (way-out-door.test.ts,
+   way-out-door-rides.test.ts, 11 tests): Y53 (no pad on his body against solids, on a travel) is red there, 4
+   tests; 34 survive both; src clean.
+ - 4:07:54 to 4:09:19 PM, the 34 against the new file tests/sim/rider/way-out-clauses.test.ts: 28 red, each on
+   the test written for it; 6 green (below); src clean (`git diff --quiet -- src`).
+ - 4:10 PM: `npx vitest run tests/sim/rider/way-out-clauses.test.ts`: 1 file, 35 passed, 0 failed, 0 skipped;
+   `npx tsc --noEmit -p .`: 0 errors.
+NOT RUN at this rev: the two folders' whole fast set with the new file in it, the build, a whole `npm test`
+(they are run at the sweep's last rev).
+
+NO CLAUSE WAS RED BY ITSELF: every test here passes on the tree as it stands. No finding, no cure.
+
+THE 28, a clause a test (tests/sim/rider/way-out-clauses.test.ts; the plan's line is
+game-plan/ENEMIES-behaviours.md l.39, the ruling LR471 (1), game-plan/LEAD-RULINGS.md l.594):
+ - Y05 Y06 Y07 Y08, diskCounts: a damage shape nearer than EscapeGap / 2 does not count; a slow patch nearer
+   than way_out_clear_L / 2 does not; a solid nearer does not; "or more": a touch of the distance counts.
+   (Before: every test asked diskCounts only where it is true.)
+ - Y10: the ring of a dead boss is no wall to the probe. Y11: a barrier he still passes is no solid to it.
+ - Y18 Y19 Y22: a laid shape that has ended, a laid shape of no length, a hazard that has ended and is not yet
+   marked spent: nothing to get out of. Y24: a hazard in its tell hurts from liveAt and no sooner.
+ - Y35: a shape's last tick of hurt is the tick before its end (the step it ends one tick into is free).
+ - Y48, Y50: `ClearancePad` where he STANDS, on his hurt circle against a shape and on his body against a
+   solid to be. Y83: a hazard that ends before he arrives closes no floor, however wide.
+ - Y38 (two tests), Y39, Y41, Y100: a slow patch slows only while it is live, only where his pivot is in it,
+   on a bearing a Heavy holds too, and a patch that ends frees the points that stood.
+ - Y47: `ClearancePad` on his body against the map's wall. Y54: a leaning knight's first travel must END the
+   pad clear. Y86: a knight who does not lean has no bare-bodied first travel. Y93: the bare-bodied travel is
+   the leaning knight's first alone.
+ - Y55: the hurt circle is read ALONG a travel (a band jumped by a long stride). Y56: and where a later travel
+   starts.
+ - Y70 Y71 Y72: the disk's middle keeps way_out_clear_L / 2 from each of the map's four walls and from a
+   locked ring's wall.
+ - Y97: the square of a point that a shape felled is entered again when the shape has ended.
+
+THE 6 WITH NO TEST, each read beside the file (STATED, a reading; no test holds them):
+ - Y23 (a live hazard read from liveAt, not from now): equal wherever a live hazard's liveAt is not after the
+   asking, which is what live means in the contract; no clause.
+ - Y65 (a pivot too near a shape is tried all the same): equal: the middle would have to lie EscapeGap / 2
+   from the shape and so farther from the pivot than the disk's half; an early way out of the function.
+ - Y82 (a knight of no pace): equal: the look itself answers none for a square of no width.
+ - Y84 (the floor at or past the latest end): equal while the floor is one (no disk counts before it); an
+   early way out.
+ - Y32, Y92 (the pruning of points lost under a shape he cannot leave in time): a matter of cost. The file
+   says "Nothing of the answer changes by it" but for what the squares do; no clause of the plan names it.
+
+PICKS (rule 24, inside my piece): none new of the game. Of the tests: the hollow of the three "where he
+stands" tests is tighter than way-out.test.ts's (half a closer stride over his padded hurt circle), since by
+the closer look he can shift in the wider one; reason: the clause is about a knight who cannot move.
+
+WHAT A PLAYER SEES: nothing new. These tests hold what the build already does.
+
+NOT DONE: batches L, Q (src/sim/rider/index.ts) and U (src/sim/rider/geometry.ts).
+
 ## Dec 9, 2026, 3:43 PM MT: rf24, THE LORD UNDER THE TOP STRIP (a look, my pick: NOTHING in knightRoom), AND THREE PICKS BY RULE 24
 
 Branch `agent/rider-field-first-ten-sweep`, over 06e742666c8bae3e9e0bf27fb1ec9a440e7ac7af and main
