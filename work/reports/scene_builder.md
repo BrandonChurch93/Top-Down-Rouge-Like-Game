@@ -4,6 +4,80 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## ROW O2162: THE STAND-IN OF A GROUND LOOK THINS INSIDE A DANGER MARK AND ROUND A DRAWN MISSILE (the lead's ruling and order of Dec 8, 9:43 PM MT; written Dec 8, 11:28 PM MT by my clock)
+
+THE HAND-IN: 38536cf61618834874fa9295757f8c7744e5ad5f on scene-o2138 (pushed as agent/scene-dead), ONE sha over
+main 8c47a60e with 03144b5b under it (and 99aca610, which the lead took at 10:46 PM MT). Not rebased, not forced.
+The commit over it holds this file alone. Three commits: 9f7a6d19 the failing test, 504526c2 the clause,
+38536cf6 two older tests moved.
+
+(1) THE FAILING TEST FIRST (MEASURED): 9f7a6d19, seven new cases at the end of tests/scenes/level/dim-view.test.ts;
+    on the code of 03144b5b 4 failed by their own assertions (no turn of the dim stood for a stand-in) and the 3
+    controls passed. On the clause: 15 of 15.
+(2) THE CLAUSE: src/scenes/level/view.ts, the word STAND_INS_THIN and the function `thins`. A thing with a
+    painter is ruled by its painter's word alone, as before. A thing with no painter that is a ground look is
+    laid twice about the dim's bit, as a listed look: as asked outside, at effect_in_mark_alpha inside a mark's
+    paint and within the clear radius of a drawn missile; in the ground looks' layer where it lay (the smoke's
+    own layer stands for a painted smoke alone).
+    WHY EVERY GROUND LOOK'S STAND-IN (STATED): the plan's list (game-plan/BALANCE-weapons.md l.1208) is prose,
+    src/data holds the share and no list, and the painters' list (src/world/effects/weapons.ts, DIM_IN_MARK)
+    holds painted looks alone. So my clause could know the listed weapons by a second list of names only, and
+    by the ruling it lays none. THE LEAD'S WORKING PICK beyond the plan's list, written at the word. To undo the
+    pick: one list read from one place, asked there in place of the constant. To undo the clause: false.
+    ALSO in my sha, by the lead's line of 9:51 PM MT: the sentence over `isListed` in view.ts ("A stand-in (no
+    painter) is never listed") now says a stand-in carries no word and the scene's rule decides.
+(3) tests/scenes/level/dim-view.test.ts, the case of l.178, moved with it: it now says "the stand-in of a look
+    that is no ground look once" and asserts that its look is none. TWO OLDER TESTS MOVED TOO (38536cf6): they
+    lay ground looks' stand-ins in a picture with a mark and counted the layer's parts. tests/scenes/level/
+    ground-layer.test.ts (3 cases) and wash.test.ts (1 case) failed on the clause by their counts (MEASURED:
+    4 failed of 2,018); they now read the parts as asked (run.ts, asAsked: the dim's turns, the marks laid for
+    its bit and the second laying left out), and ground-layer's count of the dev page's parts holds them.
+(4) WHAT THE CLAUSE REACHES TODAY (MEASURED on the game's packs, LA1.10 entered, both forms asked of the
+    register; out/work/scene/o2162/painters.mjs):
+    - THINNED: the CATHEDRAL OF DAWN's circle (its smoke): a ground look with no painter. It is the only one:
+      the other four ground looks (the Censer, the three mutations' looks) have painters that say the word.
+    - NOT REACHED, each with no painter and no ground look, so its stand-in is a thin line about its shape,
+      laid over the bodies, whole inside a mark (their shapes STATED, read in src/sim/weapons):
+      the Storm Falcons (circles: bolt, dive, tell); the Saint's Ray (boxes: beam, tell); the Plague Mire
+      (circles: pools); the Stormward Snares (circles: bolts); the Frostfire Maelstrom (rings, a tell's
+      circle); The Wild Hunt (capsules: arrows); the Comet Flail; and the Cathedral's own beams and their
+      tells (boxes). The Unbroken Charge has its painter and is listed.
+      WHAT EACH WOULD NEED, one of three: its painter named, saying the word (then the painter rules); or its
+      look named a ground look in kinds.ts, which the clause then reaches at once (the plan's l.1211 calls the
+      Mire's pools and the snares ground effects; the scene's list holds neither; a ruling's, not mine); or
+      the clause widened to every weapon's shape with no painter, the lines over the bodies too (a ruling's).
+(5) THE SHEET (out/, mailed): O2162-cathedral-in-a-mark-before-after.jpg, 2500x1650: the Cathedral's circle
+    with a danger mark across it, before (the code of 03144b5b) beside after (504526c2), computer 1920x1080
+    and upright phone 1179x2556, the palest paving (LA1.5) and the darkest floor (LA1.1), cuts of 600 px at
+    true size from the BUILT page, software drawing. The fusion's shapes are laid by hand in a bot's ride (no
+    ride of mine reaches the fusion). MEASURED on the four whole pictures, before against after: 12,804 /
+    14,953 / 18,138 / 25,152 px differ (32 to 44 in 100 of the circle); every one lies within 1.21 L of the
+    knight and within the mark's said shape and its painted outset (0.47 L; 0 px beyond); none is brighter
+    after; a channel moves by 45 of 255 at the most. My own faults are listed on the sheet; the two that
+    matter: the disc now breaks in two at the mark's edge and is all but lost inside it; and the Cathedral's
+    BEAMS stand whole across the mark, before and after (not reached, point 4).
+(6) THE PICTURE MEMORY (MEASURED, a scratch page with the game's own view on the game's packs, every buffer
+    of the stencil the card is asked for written down; the four stills, before and after): it moves by 0
+    bytes. The ground looks' texture and its one stencil buffer are the same both ways (256x256, 262,144
+    bytes, in three stills; 384x384, 589,824 bytes, on the phone's darkest floor): in a picture with a mark
+    the texture had its stencil buffer already. What moves is the laying: the marks are laid once more for
+    the bit in the ground looks' layer where no listed ground look stood there before (40 to 61 parts with
+    no pixel of their own, in three of the four stills; 0 in the fourth), 6 turns, and the circle's one part a
+    second time. NOT RUN: the frame's time; a graphics card.
+(7) src/data/MANIFEST.json does not move. No stored ride and no judged ride moves (git diff --name-only
+    8c47a60e HEAD over the three: 0 lines; the piece is the view's and its tests'). No ride stored.
+
+MEASURED ON 38536cf6: my list (tests/scenes/level, tests/world/effects and the five beside them) 270 files,
+2,010 passed, 5 expected fail, 3 skipped, 0 failed (2,003 passed on 03144b5b; the 7 new cases); tsc 0; the
+build exit 0. NOT RUN: the whole `npm test`; src/scenes/level/dev/ground-cap.mjs and smoke-cap.mjs.
+
+A FAULT SEEN IN READING, NAMED, NOT CURED (STATED, not run): view.ts, endRun lays a run's second laying with
+no painter in hand, so in the `standins` view a PAINTED listed look's coded shapes wear the flag colour inside
+a mark (a stand-in's rightly do). The game's own picture is not touched by it.
+
+Free disk 1,164 MB.
+
+
 ## ROW O1693: THE MEASURE OF THE LAID BOX AGAINST CASTELLAN VANE'S PAINTED LEGS, ON MAIN 8c47a60e (the lead's order of Dec 8, 9:17 PM MT, point 5; written Dec 8, 10:36 PM MT by my clock)
 
 NO CHANGE TO THE GAME: figures and a sheet, no code sha. Every tool is scratch under out/ (git ignores it).
