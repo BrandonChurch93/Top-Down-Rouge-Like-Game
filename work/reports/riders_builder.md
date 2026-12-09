@@ -3,6 +3,89 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BG: THE LORD'S KILL TIME IS READ UNDER ITS OWN ROW (R4); THE RIDER EXPECTED COMES TO A LAND WITH THE MODEL'S GOLD (O2356) (Dec 9, 2026, 4:26 PM MT)
+
+Ordered by the lead (3:42 PM MT, ld6d: "your R4 and the gold of the rider expected in the same sha or the
+next"). Two commits over 6b83ebfc776b1153c629f098d7b5b259f7ceba24 (RIDERS-BF), which holds main
+988badfcc1f3260a6bc346f61221a67cef699955: c8cdfb7e (R4) and this head. bots/, tests/bots/ and this report alone.
+A word owed on RIDERS-BF: its heading's stamp, "4:00 PM", was written at 3:59:36 PM by the clock.
+
+### 1. R4: the lord's kill time
+
+- THE FAULT (found by the Land 6 team's ride of LA6.10, Dec 9; MEASURED by the red test): on a lord's level the
+  table printed the lord's fight under "Boss kill time, last boss of a level" (game-plan/BALANCE.md l.57) and
+  judged it against that row's band, while "Lord kill time" (l.58) read "no measure of the riders answers this
+  row".
+- THE CURE: a measure `lordS` (bots/plan.ts: MEASURE_OF, the model's column "Boss kill s", its last part;
+  bots/table.ts, readingOf: the median of the level's last fight). The band is the land's own of l.58, read by
+  bots/bands.ts as before.
+- PICK 1 (bots/plan.ts, rowHolds): l.57 and l.58 do not say which of them a lord's level answers with its last
+  fight. Taken: the lord's row alone; l.57 says `not this level` on a lord's level, so one fight is judged
+  against one band. To undo: one line.
+- The gate's table (LA1.1, no lord's level) holds no changed row: l.57 holds there and l.58 reads `not this
+  level` as before (STATED by the code; `node bots/run.mjs --check` NOT RUN).
+
+### 2. The gold of the rider `expected` (row O2356)
+
+- THE FAULT (mine, named at 2:21 PM): `campaign` (bots/riders.ts) started `banked` at nothing, so
+  `node bots/campaign.mjs --land N` came to Land N with no gold, and `node bots/run.mjs` started the rider
+  expected on a new save at every level: on Lands 2 to 8 he was the rider none under another name.
+- THE CURE: bots/plan.ts, `readLandArrival`: the gold a land is come to with. `runCommand` (bots/command.ts)
+  hands it to `riderStart` for the rider expected with the model's buy order, on a save that rode before;
+  `campaign` takes a start (`bankedAtStart`), and `rideCampaign` gives it the same gold. The head of both
+  tables names the gold, the land it is of and the line it is read on.
+- PICK 2 (bots/plan.ts, readLandArrival): BALANCE.md l.39 makes the expected rider the rider of the model's
+  campaign ("the model plays the 80 levels in order"), and no line says with what gold a land ridden without
+  the lands before it is come to. Taken: the gold the model's campaign has banked by the end of the land
+  before, "Gold banked by land end" of the campaign table of the corrected copy
+  (research/round8/model/balance_model_corrected_output.txt), the one gold on arrival the model prints. It is
+  the model's gold and not the riders': the riders' own campaign of Lands 1 to 5 is not ridden (hours of
+  rides). To undo: `banked: 0, after: null` for every land.
+- PICK 3 (bots/command.ts, runCommand; the old PICK there, reworded): a level ridden alone past the first of
+  its land starts him with the gold of the land's start alone, and the head still says he is NOT ridden as
+  the plan means him there, who has the gold of that land's levels before it too. The model prints no gold
+  inside a land. To undo: hand no `banked`.
+- WHAT THE READING IS HELD BY (MEASURED, tests/bots/arrival.test.ts): at every land the share of that gold buys
+  exactly the count the same table prints as "Ranks on arrival" (0, 14, 20, 25, 31, 36, 42, 48 by the corrected
+  copy; read, not typed in the test).
+- NOT CHANGED, named: bots/levels-ride.ts (`npm run levels`) and bots/record.ts (the stored rides) start their
+  rider without it. The first land is as it was: nothing banked, a first run; the gate's table does not move.
+  The Revive of a rider of the model's lords table, and the ranks its cells print for levels 5 and 10, are not
+  read: a lord's level ridden alone has the land's start gold, and the head says so.
+- OWED still on this row: the riders' own campaign through Lands 1 to 5 (so that the gold is the riders'), and
+  the re-ride of the land tables with the rider expected. Row O2356 is cured as it is worded (a land past the
+  first is come to with gold); whether it closes is the keeper's and the lead's.
+
+### 3. MEASURED
+
+- R4, RED first, 4:06:12 PM, `NO_COLOR=1 npx vitest run tests/bots/lord-time.test.ts` over the old bots/: 3
+  failed of 3. GREEN after: 3 of 3.
+- THE GOLD, RED first, 4:09:17 PM, `NO_COLOR=1 npx vitest run tests/bots/arrival.test.ts` over the bots/ of
+  c8cdfb7e: 6 failed, 2 passed (the two that hold the first land as it was). GREEN after: 8 of 8.
+- THE WHOLE OF MY PART on this tree but for the words of this report: `npx tsc --noEmit -p .` 4:20:46 to
+  4:20:59 PM, alone, exit 0. `NO_COLOR=1 npx vitest run tests/bots` 4:20:59 to 4:25:54 PM, alone, exit 0: 39
+  files, 439 passed of 439 (426 at RIDERS-BF; 3 and 8 in the two new files, and 2 more of
+  tests/bots/limits.test.ts, which holds a test a file).
+- TWO REAL RIDES through the loop, one after the other, nothing beside them, 4:11:15 to 4:20:33 PM, written
+  under out/t62/ and deleted after (no table of bots/out/ moved, no stored ride made):
+  `node bots/run.mjs --level LA6.1 --rider expected --seeds 1`: exit 0, clear, the replay equal at 124 of 124
+  checkpoints and at the end; the head: "The rider expected comes to this land with 122606 gold banked: the
+  gold the model's campaign has banked by the end of land 5 (... l.15) ... Its share buys him 36 ranks; the
+  Revive is owned." and the line of the rules names main 988badfcc1f3260a6bc346f61221a67cef699955.
+  `node bots/run.mjs --level LA6.10 --rider all --seeds 1`: exit 0, clear, the replay equal at 204 of 204
+  checkpoints and at the end; "Lord kill time (l.58) | all | 70 to 160 s | no cell of the model for this level
+  | 144.0 s (1 seeds ...) | met"; "Boss kill time, last boss of a level (l.57) | every rider | ... | not this
+  level". ONE SEED EACH: these two rides show that the command rides and words it, and are no reading of the
+  balance. The test rider is blind to a wind-up with no mark; the head of each table says so.
+
+### 4. NOT RUN, and owed
+
+- NOT RUN: the whole `npm test` (no owner runs it before handing in), `npm run build`, `node bots/run.mjs
+  --check`, `npm run levels`, `node bots/campaign.mjs` on a real land (its start is held by the test on made-up
+  rides and by the real ride of run.mjs below).
+- OWED, mine, later: O1847 (the readers `wholeOf` of bots/policy.ts), O1941 (the rider's place cost at a
+  boss's rim), the re-ride of LA6.3's table with the loan and of Land 6's tables with the rider expected.
+
 ## RIDERS-BF: THE RIDERS START A LEVEL WITH THE FIND IT LENDS; THE HEAD NAMES ITS MAIN WHOLE (Dec 9, 2026, 4:00 PM MT)
 
 Asked by three land teams and ordered by the lead (3:42 PM MT, ld6d: "In bots/: FIRST the loan laid as the app

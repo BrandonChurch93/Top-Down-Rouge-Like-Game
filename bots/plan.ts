@@ -536,6 +536,34 @@ export function readModelCampaign(text: string, file: string, land: number): Cit
   return { value: { seeds: Number(seeds[1]), ranksOnArrival: whole('Ranks on arrival'), firstAttemptPct, goldByLandEnd: whole('Gold banked by land end') }, file, line: row.line };
 }
 
+/** The gold the expected rider comes into a land with, and where it is read. */
+export interface LandArrival {
+  banked: number;
+  /** The land whose end the gold is of: null at the first land of the data, which is come to with nothing. */
+  after: number | null;
+  file: string;
+  line: number;
+}
+
+/**
+ * The gold the expected rider has banked when he comes to the first level of a land, from an output of the model.
+ * PICK (game-plan/BALANCE.md l.39, "the model plays the 80 levels in order and, before every attempt, spends 75%
+ * of all gold earned so far on upgrades", makes the expected rider the rider of the model's campaign; no line
+ * says with what gold a land ridden without the lands before it is come to): it is the gold the model's
+ * campaign has banked by the end of the land before ("Gold banked by land end" of its campaign table), the one
+ * gold on arrival the model prints, until the riders' own campaign of the lands before is ridden. Its share
+ * buys the count the same table prints as "Ranks on arrival" (tests/bots/arrival.test.ts). To undo: give
+ * `banked: 0, after: null` for every land.
+ */
+export function readLandArrival(text: string, file: string, lands: readonly number[], land: number): LandArrival {
+  const at = lands.indexOf(land);
+  if (at < 0) throw new Error(`The data holds no land ${land}: it holds ${lands.join(', ')}`);
+  if (at === 0) return { banked: 0, after: null, file, line: 0 };
+  const after = lands[at - 1]!;
+  const before = readModelCampaign(text, file, after);
+  return { banked: before.value.goldByLandEnd, after, file, line: before.line };
+}
+
 // ---------------------------------------------------------------------------------------------------
 // The recipes: which relic opens which weapon's evolution
 
