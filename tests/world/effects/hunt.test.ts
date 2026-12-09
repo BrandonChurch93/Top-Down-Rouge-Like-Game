@@ -221,7 +221,7 @@ describe('the Hunt\'s arrow (l.1121, "From the Longbow: arrows"; SOUND.md l.350,
     expect(near(shaft(still).rot, 0.6)).toBe(true);
   });
 
-  it('SPARKS RIDE WITH IT: over the arrow the storm\'s crackle, small, as paint and then as light added over it, each on the shaft between the head\'s root and the tail of the arrow\'s own picture and never behind it, never larger than its file; so many as the pick says', () => {
+  it('SPARKS RIDE WITH IT: over the arrow the storm\'s crackle, small, as paint and then as light added over it, each on the shaft behind the steel head (the pick\'s share of the shaft: the point stays an arrow\'s point) and never behind the tail of the arrow\'s own picture, never larger than its file; so many as the pick says', () => {
     const crackle = packed(HUNT_SPARK)!;
     const tail = ARROW.wL * ARROW.ax;
     for (const way of WAYS) {
@@ -238,7 +238,9 @@ describe('the Hunt\'s arrow (l.1121, "From the Longbow: arrows"; SOUND.md l.350,
           // on the shaft: back along the way from the arrow's place, no farther than the tail, and not off its line
           const dx = paint.x - AT.x, dy = paint.y - AT.y;
           const back = -(dx * Math.cos(way) + dy * Math.sin(way)), off = -dx * Math.sin(way) + dy * Math.cos(way);
-          expect(back, `${way} ${ticks}`).toBeGreaterThanOrEqual(0);
+          expect(back, `${way} ${ticks}`).toBeGreaterThanOrEqual(HUNT.sparkFrom * tail - 1e-9);
+          // ... and its paint, as wide as the pick says, does not reach past the head's root
+          expect(back - (HUNT.sparkWide * R) / 2, `${way} ${ticks}`).toBeGreaterThanOrEqual(0);
           expect(back, `${way} ${ticks}`).toBeLessThanOrEqual(tail + 1e-9);
           expect(near(off, 0), `${way} ${ticks}`).toBe(true);
           expect(Math.abs(paint.sx)).toBeLessThanOrEqual(crackle.wL);

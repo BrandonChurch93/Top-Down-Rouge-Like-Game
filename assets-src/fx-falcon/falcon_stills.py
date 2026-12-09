@@ -16,6 +16,7 @@ Two page jobs at a time at most.
 The same script cuts the stills of another weapon's sheet (the Iron Snares: assets-src/fx-snare/snare_moments.py
 writes the same shape of moments): --cell <W>x<H> sets the cell for both windows; a moment's keys the falcons
 alone have (flight, sinceTurn, the dive's counts) are carried where they stand and left empty where they do not.
+A moment's key `own` (The Wild Hunt: assets-src/fx-hunt/hunt_moments.py, an arrow's way and its steps flown) is carried as it is.
 """
 import hashlib
 import json
@@ -103,7 +104,7 @@ def main():
                 'replay': replay, 'replaySha256': still['replaySha256'], 'stillSha256': still['sha256'], 'stillSize': [W, H],
                 'stateEqual': still.get('stateEqual'), 'screen': still['screen'].get('id') if isinstance(still.get('screen'), dict) else still.get('screen'),
                 'cut': [x0, y0, cw, ch], 'place': [bx - x0, by - y0], 'knight': [W / 2 + (st['knight'][0] - cam['x']) * s - x0, H / 2 + (st['knight'][1] - cam['y']) * H / cam['h'] - y0],
-                'pxPerL': s, 'r': st['r'], 'flight': st.get('flight'), 'sinceTurn': st.get('sinceTurn'), 'state': st.get('state'), 'into': st.get('into'), 'near': st['near'], 'marks': st['marks'], 'speed': st['speed'],
+                'pxPerL': s, 'r': st['r'], 'flight': st.get('flight'), 'sinceTurn': st.get('sinceTurn'), 'state': st.get('state'), 'into': st.get('into'), 'own': st.get('own'), 'near': st['near'], 'marks': st['marks'], 'speed': st['speed'],
                 'dive': {k: d[k] for k in ('id', 'firstStep', 'flightSteps', 'strikeSteps', 'flown', 'near', 'markSteps', 'bolt', 'tellSteps', 'armedSteps', 'liveSteps', 'markAt') if k in d},
                 'pool': {k: st[k] for k in ('others', 'pool', 'mate', 'inside', 'pools', 'view', 'x', 'y') if k in st},
                 'cellSha256': sha(os.path.join(ROOT, out, name)),

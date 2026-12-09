@@ -16,7 +16,8 @@
 // the step, the world's tick, the weapon's form, every shape as the rules list it (the dive's circle with its
 // phase and its word of a shot in flight, the tell at the foe, the lightning's one-tick circle), the knight's
 // place and speed, the view, and for each shape the bodies about it and the foes' DANGER marks its middle
-// lies in. A box (a beam of the Cathedral of Dawn's star: assets-src/fx-cathedral) is written with its half
+// lies in. A capsule (an arrow of The Wild Hunt: assets-src/fx-hunt) is read at its far end and written with its
+// two ends (x0, y0, x1, y1). A box (a beam of the Cathedral of Dawn's star: assets-src/fx-cathedral) is written with its half
 // length as a way (hx, hy) and its half width (w) as well. A ride whose starter is a FUSION dies where a chest
 // draws the fusion a rank (src/sim/cards/pool.ts: a fusion is no base weapon of the catalogue): the script says
 // the step it died on, and the ride is made again with --until one step before it.
@@ -110,7 +111,9 @@ try {
     const v = state.view;
     const inView = state.enemies.filter((e) => Math.abs(e.pos.x - v.x) <= v.w / 2 && Math.abs(e.pos.y - v.y) <= v.h / 2).length;
     const shapes = mine.map((s) => {
-      const c = s.shape;
+      const c0 = s.shape;
+      // a capsule (an arrow of The Wild Hunt in flight: assets-src/fx-hunt) is read at its far end, where the arrow is on this step; its two ends are written as well
+      const c = c0.kind === 'capsule' ? { ...c0, x: c0.x1, y: c0.y1 } : c0;
       // The bodies' gaps from the shape's middle, the nearest first, to an eighth of the view's height.
       const gaps = state.enemies.map((e) => Math.hypot(e.pos.x - c.x, e.pos.y - c.y)).filter((g) => g <= v.h / 8).sort((p, q) => p - q).map((g) => Math.round(g * 100) / 100);
       const marks = [];
@@ -121,7 +124,7 @@ try {
         if (h.phase === 'spent' || h.effect !== undefined || (h.mark && NOT_A_DANGER.has(h.mark.kind))) continue;
         if (inShape(h.shape, c.x, c.y)) marks.push({ id: h.id, attack: h.attack, phase: h.phase, kind: h.shape.kind, mark: h.mark ? h.mark.kind : null });
       }
-      return { id: s.id, phase: s.phase, from: s.from, until: s.until, flight: s.flight === true, show: s.show === true, sinceTurn: s.sinceTurn ?? null, kind: c.kind, x: c.x, y: c.y, r: c.r, ...(c.kind === 'box' ? { hx: c.hx, hy: c.hy, w: c.w } : {}), gaps, marks, under };
+      return { id: s.id, phase: s.phase, from: s.from, until: s.until, flight: s.flight === true, show: s.show === true, sinceTurn: s.sinceTurn ?? null, kind: c.kind, x: c.x, y: c.y, r: c.r, ...(c.kind === 'capsule' ? { x0: c.x0, y0: c.y0, x1: c.x1, y1: c.y1 } : {}), ...(c.kind === 'box' ? { hx: c.hx, hy: c.hy, w: c.w } : {}), gaps, marks, under };
     });
     lines.push({
       step: steps, tick: state.clock.tick, phase: state.run.phase, overlay: state.run.overlay ? state.run.overlay.kind ?? true : null, form: slot ? slot.form : null, rank: slot ? slot.rank : null,
