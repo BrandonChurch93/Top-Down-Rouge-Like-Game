@@ -83,6 +83,35 @@ async function liveLays(page, tag) {
   say(laid !== null && laid.family === family, `${tag}: the live page lays the family of a computer's window, ${family}, in a window of the browser's own (${JSON.stringify(laid)})`);
 }
 
+/**
+ * A PAUSE THE PAGE LAYS ON ITSELF IS RESUMED, AND COUNTED, in the parts that ride by the page's own clock and
+ * wait for the rules to go on (menus, mouse, face). A picture drawn in software may pass the plan's stall line
+ * (game-plan/BALANCE-feel.md l.412) and the page then pauses the ride itself (src/app/core.ts,
+ * RunFacts.selfPause); under that Pause the rules take no step. MEASURED Dec 8, 2026, 8:19 PM MT, in the whole
+ * check on 47049215: in `menus` the page paused itself at tick 40 on a picture of 517 ms (its own code 38 ms),
+ * the knight never fell and four lines went red. The watch is put in the page before its own code; at every
+ * picture it resumes a Pause that is the page's own and no other (a Pause the player or the check pressed has
+ * no selfPause and is not touched), as tests/app/hand-page-check.mjs does. The stalls themselves are still
+ * counted and judged by tests/app/stall-watch.mjs: a Pause on a picture of the page's own making stays red.
+ */
+const OWN_PAUSE_WATCH = `(() => {
+  window.__ownResumed = 0;
+  const raf = (fn) => (window.__watchRaf ?? requestAnimationFrame)(fn);
+  const look = () => {
+    try {
+      const g = window.game;
+      if (g && g.state && g.state() !== null && g.screen().id === 'pause' && (g.core.ui().selfPause ?? null) !== null && g.pressControl('run.pause.resume')) window.__ownResumed += 1;
+    } catch { /* the page is not up yet */ }
+    raf(look);
+  };
+  raf(look);
+})()`;
+/** The line that says how often the watch resumed the page's own Pause in a part. */
+async function ownResumed(page, tag) {
+  const times = await page.evaluate(() => window.__ownResumed ?? null).catch(() => null);
+  console.log(`page-check: NOTE  ${tag}: the page paused itself on a stalled picture and was resumed by the check ${times} times (software drawing)`);
+}
+
 async function still(page, name) {
   if (!stills) return;
   const url = await page.evaluate(async () => { await window.game.draw(); return document.getElementById('stage').toDataURL('image/png'); });
@@ -1095,6 +1124,7 @@ try {
   if (only === null || only === 'menus') {
     const name = windows[0][0];
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    await context.addInitScript(OWN_PAUSE_WATCH);
     const page = await context.newPage();
     const faults = [];
     page.on('pageerror', (e) => faults.push(String(e.message)));
@@ -1121,6 +1151,7 @@ try {
     const inRide = await run(() => ({ held: window.game.world().held, holding: window.game.world().holding }));
     await run(() => { const s = window.game.state(); s.rider.reviveLeft = 0; s.rider.hp = 0; });
     const fell = await until(() => window.game.screen().id === 'defeat' && window.game.laid() !== null && window.game.laid().startsWith('defeat/'), 60000);
+    await ownResumed(page, 'menus');
     say(riding && fell && inRide.held === 'run' && inRide.holding === false, `menus: a live ride falls to Defeat; in the ride the kit holds the word run and nothing is waited for: ${JSON.stringify({ riding, fell, inRide })}`);
     // Defeat is a screen of the time over a ride (the register's own list): it is laid when the pictures of that
     // time have come (the lead's order of Dec 4, 2026, 12:57 PM MT; src/app/world.ts `timeOf`, `holds`).
@@ -1852,6 +1883,7 @@ try {
     for (const hold of [false, true]) {
       const tag = `${name}: mouse${hold ? ', Hold click to steer' : ''}`;
       const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      await context.addInitScript(OWN_PAUSE_WATCH);
       const page = await context.newPage();
       const faults = [];
       page.on('pageerror', (e) => faults.push(String(e.message)));
@@ -1909,6 +1941,9 @@ try {
         `${tag}: the route by clicks alone: ${route.map(([id, went]) => `${id}${went ? '' : ' (NOT LAID)'}`).join(', ')}; Hold click to steer took no press before Steer: ${dimmed}; the settings then: ${JSON.stringify(set)}; the ride begun: ${riding}`);
 
       // The ride's lesson draws the mouse's own icon, by the way it steers (the device told at the press of Ride).
+      // The ride's first pictures are the ones a software card stalls on (row O2009); a Pause of the page's own
+      // is resumed by the watch within a picture (OWN_PAUSE_WATCH), and the lesson is read when none stands.
+      await until(() => window.game.screen().id !== 'pause', 20000);
       const first = await ride();
       const lesson = `teach_ride_mouse_${hold ? 'hold' : 'point'}`;
       const device = await run(() => window.game.core.ui().lesson?.device ?? null);
@@ -1965,6 +2000,7 @@ try {
         say(paused && (hold ? tilt(under) === 0 && under.pos.x === before.pos.x && under.pos.y === before.pos.y : under.tick - before.tick <= r.settle),
           `${tag}: a press on ${pauseId}: the Pause opens${hold ? ' and the press steered nothing (he stands where he stood)' : ''}: ${JSON.stringify({ screen: under.screen, steer: under.steer, ticks: under.tick - before.tick })}`);
       }
+      await ownResumed(page, tag);
       say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
       await context.close();
     }
@@ -1981,6 +2017,7 @@ try {
     for (const by of ['mouse', 'stick']) {
       const tag = `${name}: face by the ${by === 'mouse' ? 'mouse' : 'right stick'}`;
       const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      await context.addInitScript(OWN_PAUSE_WATCH);
       const page = await context.newPage();
       const faults = [];
       page.on('pageerror', (e) => faults.push(String(e.message)));
@@ -2082,6 +2119,7 @@ try {
         say(gone.told === null && gone.last !== null && !('side' in gone.last) && gone.faces === left.faces + 1, `${tag}: the right stick let go: the told side is taken away by an input with no side: ${JSON.stringify(gone)}`);
         say(gone.steers === 0, `${tag}: the right stick steers nothing: steer inputs ${gone.steers}`);
       }
+      await ownResumed(page, tag);
       say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
       await context.close();
     }
