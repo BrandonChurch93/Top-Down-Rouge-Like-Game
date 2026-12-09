@@ -54,7 +54,7 @@ import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
 import { underCatch } from './ride-fault';
 import type { ReviewDoor } from './review-door';
-import { withPaintings } from './title-art';
+import { overRide, withPaintings } from './title-art';
 import { DisplayDoors, valuesOf } from './display-doors';
 import type { DoorTold, TakesDoors } from './display-doors';
 import { createDoorways } from './doorways/index';
@@ -965,7 +965,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // rows, on the five screens whose files hold their placeholders, outside a ride alone (the kit holds no
     // painting inside one, and over a ride the placeholder is left out as before, src/ui/compose.ts `overScene`);
     // before the review door reads the screen.
-    if (!plated && riding === null) laid = withPaintings(laid, cut);
+    // The menu landscape under Settings, Remap keys and the save's screens is that painting too; over a ride its
+    // placeholder is left out and the screen stands on the stopped run (`overRide`; LR508 (2)(a)).
+    if (!plated) laid = riding === null ? withPaintings(laid, cut) : overRide(laid);
     // The review door of the play copy lays its line, and on a fresh save's Title the way to Main, after the
     // screen's binder (src/app/review-door.ts); never on a screen opened from outside with its fixed state.
     if (!plated && !core.fixed() && core.review !== null) laid = core.review.lay(laid, screen, sibling);
