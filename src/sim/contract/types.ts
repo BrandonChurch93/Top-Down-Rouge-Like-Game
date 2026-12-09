@@ -1262,7 +1262,7 @@ export type HazardShape = AnyShape | HoledShape;
  * PICK (the order names the word and no place in the list): right behind 'ring.front', the ring's kin
  * together; 'chevrons' stays the list's last word, where tests of two owners read it. To undo: take the
  * word out; no maker writes it yet.
- * WRITER of 'dive': none yet (`kind: 'dive'`).
+ * WRITER of 'dive': `kind: 'dive'` in src/sim/enemies/flier.ts.
  */
 export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'sweep.beam', 'sweep.head', 'sweep.against.head', 'cone.front', 'lane', 'ring', 'ring.front', 'dive', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
