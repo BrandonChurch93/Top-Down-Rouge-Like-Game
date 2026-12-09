@@ -1,5 +1,183 @@
 # effects_painter: report (newest on top)
 
+## Dec 9, 2026, 3:14 PM MT: THE WILD HUNT, REV 1: THE FALCONS AS THE FALCONS' OWN, THE ARROWS THE LONGBOW'S WITH A STORM TRACE AND A CRACKLE (the lead's order of 3:57 AM, the eighth weapon by my order; RULE 24 (1), (3), (6)); AND THE CURE OF THE MARKS STEP OF 2:48 PM
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (Partner, 1:08 PM, in the lead's fx20): this is a WORKING LOOK. Nothing here is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+THE TREE: the commit of this entry on `agent/world-effects-looks`, over the round B cure ad547930f882137ae5644e9c7da2d7c2c1445403 (taken by fx25 in the place of d44c06d8); main is not merged anew (it stands at 988badfc). Under it: cb6c12771ddbffb2cb80bf32c6c1297c04c718b7 (RED: the tests), 3082c073d (the merge of the cure under my work), 2c680ff135fb1332eb4d0f93a79a08f3b7d7ab0c (GREEN: the code; the stills of the sheet are of the build of this commit, the page's record says so, not dirty). src/data/MANIFEST.json does NOT move. No stored ride moves (STATED: paint alone, a painter reads the state and changes nothing in it; I measured no stored ride myself, the landing's trial is the measure).
+
+WHAT IT HOLDS.
+- `src/world/effects/hunt.ts` (new), `huntArrow`: for every arrow the rules list in flight (a capsule from where it was to where it is, src/sim/weapons/the_wild_hunt.ts): a short faint storm trace straight back from the arrow's place (a wide halo, a line, a pale core; never longer than the arrow has flown, at most 11 arrow radii), the Longbow's own arrow picture laid as the Longbow's painter lays it, and two crackles on its shaft that jump every 4 ticks of the rules (paint, then a light added that is NOT LAID under Flashing reduced or off; the paint stays in both). The trace and the crackle answer Effect brightness; the arrow's own picture does not, as the Longbow's does not.
+- `src/world/effects/weapons.ts`: the look's line: a circle goes to the Falcons' own painter (the bird, its rise, its dive, its strike, as rev 3 of the Falcons), a capsule to `huntArrow`; the whole look is in `DIM_IN_MARK` (held down to `effect_in_mark_alpha` inside a foe's mark).
+- `src/world/effects/index.ts`: the painter is given the book and `w_longbow_arrow_radius_L` by name. No number of the game is typed.
+- `tests/world/effects/hunt.test.ts` (15 tests, RED first at cb6c1277: failed at import; weapons.test.ts 2 failed): the arrow is the Longbow's picture at the rules' place and way; the trace lies behind and never ahead, no longer than flown, its three layers and their strengths; the crackles stand on the shaft behind the head's root, jump by the tick alone (no wall clock, no Math.random), keep their place within a beat; Flashing reduced and off lay no added light; Effect brightness; nothing laid for an arrow that is over, of no size, or whose frame the pack lacks; no colour of the three danger palettes.
+- `assets-src/fx-hunt/`: `hunt_moments.py`, `hunt_sheet.py`, `RECIPE.md`, `proof/` (four leaves and the measures). `assets-src/fx-falcon/falcon_ride.mjs` reads a capsule at its far end; `falcon_stills.py` carries a moment's own key (both mine; the Falcons' sheets are not made again).
+
+MEASURED on the tree of this commit (Dec 9, 3:10 to 3:13 PM MT):
+- the quick list (tests/world/effects, engine-math, no-clock, ground-snares-pools, weapon-shapes, tools/skips): 61 files, 1002 passed / 0 failed / 0 skipped (5 expected fails, as before);
+- `node tools/skips.mjs --check`: PASS;
+- the 18 other files that name world/effects or installEffects: 17 passed, 1 failed; 203 passed / 1 failed / 0 skipped. THE RED: tests/tools/parts-rule.test.ts, "counts no part a stand-in that the rule holds built": it names weapon_effect:pyre_nova, weapon_effect:storm_falcons and now weapon_effect:the_wild_hunt, the register (parts/PARTS.json, not mine) lagging the rule; the lead cures it where the register is made anew at the trial (fx23);
+- `npx tsc --noEmit` exit 0; `node tools/build.mjs` exit 0; `node tools/marks.mjs` exit 0 (1173 pictures read, PASS). The five tests that read ASSETS.md and the pictures (tests/tools/marks.test.ts, tests/data/assets-rows.test.ts, tests/doorways/rights.test.ts, tests/world/sheets/items.test.ts, tests/tools/gate2.test.ts), with the leaves in the tree: 5 files, 188 passed / 0 failed / 0 skipped. The whole npm test: NOT RUN (the lead's rule).
+
+THE SHEET (assets-src/fx-hunt/proof, made 3:08 PM): four leaves, 3390x1806 each, a floor and a window a leaf (the darkest floor LA1.1 and the palest paving LA1.5; the computer 1920x1080 and the upright phone 1179x2556, true size), a case a row (alone, in a crowd, in a foe's danger mark), ONE arrow at four steps of its flight and the dive that strikes nearest in time to it at two. 72 cells of 560x440. THE TWIN: the same commit with the look's line laying nothing, a scratch never committed. MEASURED by the script before a leaf was written: no two cells equal; every cell unlike its twin (1,263 px at the fewest); the page stood at the ride's step and tick; THE ARROW, 48 pictures, 0 faint or covered: offset worst 3.13 px, mean 0.61 px (0 wanted); THE FALCON, 24 pictures, 0 faint or covered: worst 19.19 px, mean 3.75 px (0 wanted); the 19.19 is a bird in flight held down inside a mark, read from 419 of 961 px of its solid paint (a faint bird read from its brightest part; outside a mark the worst is 4.6 px). I looked at all four leaves whole, in two halves each at about six tenths of their size, and at four cells at true size (those four of the first build, before P5's two numbers were raised).
+A SLIP OF MINE, said: the first twin was no twin. I restored the scratch line before its stills were made, the still tool saw a source newer than the build and built the real look again, and the proof broke on the first cell ("is its twin without the look, pixel for pixel"). The twin was made again with the scratch line kept in the tree until its stills were done. The proof did its work; nothing of the first twin is in the sheet.
+
+MY OWN LIST OF FAULTS, by the kinds of kit/FAULTS.md (no number given; no comparison set exists):
+1. One thing reads as another: the crackle on the shaft is the same picture as the strike under the falcon and the Thunder Bell's strike. Where a volley leaves the knight, the crackles of its arrows pile into one bright cluster on him that can read as a hit on the knight (the palest paving, the computer, the row of the mark, the first cell).
+2. One thing reads as another: a crackle is three arrow radii wide and two ride at once, so at the computer the arrow reads as a blue spark on a stick more than as an arrow; and blue-white on an arrow that Chills may be read as frost, not storm.
+3. Empty or unfinished: the trace is faint and short; on the palest paving at the computer (64.9 px a L) it hardly shows. Its violet and the crackle's blue are two colours.
+4. Motion that stutters or floats (STATED from the code, no still shows it): the trace is straight back along the arrow's present way, so behind a hard turn (the rules turn it up to 360 degrees a second) it swings as a stiff tail and does not lie on the curve flown. The arrows of the sheet turned 0.00 to 1.23 rad over their whole flights; the median of a ride is 0.024 rad.
+5. Flicker or pop: the crackle jumps every 4 ticks; in motion it may read as a flicker. NOT SEEN MOVING by me: stills alone.
+6. Flicker or pop: on the edge of a foe's mark the arrow and the bird drop to 0.40 at once; deep in the Stampede lane on the darkest floor the arrow is all but gone (845 px laid). The rule is the plan's (l.1208).
+7. Parts pass through each other: an arrow at its first steps lies under the knight's own picture (the scene's order of layers), so the volley seems to come out from under the horse.
+8. Empty or unfinished: THE MARK A DIVE LAYS ON ITS FOE IS NOT SHOWN (l.1122, "A falcon dive marks its target for 4.0 s"): a player cannot see which foe the arrows curve to. The rules list no shape for it; see NOT DONE.
+9. Does not match the approved picture: UNKNOWN; no approved picture of the fusion's effect exists, the icon alone (GAME-PLAN-catalogue.md l.202).
+10. Picture and sound out of step: NOT MEASURED (SOUND.md W076, W077 are not laid).
+11. In a crowd the arrow is lost among the kills' bursts and the other weapons a ride picks up (the Flail, the Censer): it is found by its crackle alone.
+
+MY PICKS (RULE 24 (1); each stands unless the lead says no).
+- P1, THE ORDER OF MY ROWS: The Wild Hunt before the Frostfire Maelstrom, which waits on the contract's word for which of its two shapes a shape is (fx23: ordered, the round after). The lead's order of 3:57 AM names the Maelstrom third of the fusions; fx23: "Your order until then (The Wild Hunt next) is yours and right."
+- P2, WHAT THE FUSION WEARS: no new picture. The falcons are the Falcons' own, the arrow the Longbow's own, the storm on the arrow a trace and a crackle (game-plan/BALANCE-weapons.md l.1121, "Keeps from the Falcons ... From the Longbow: arrows"; game-plan/SOUND.md l.350, "two arrows hissing away on a curve, and a faint crackle of sparks riding with them"). A fusion that looks like its two parents is the plan's own word, and a take would be a third reading of two looks Brandon has not yet approved.
+- P3, THE WHOLE LOOK IS HELD DOWN INSIDE A MARK: game-plan/BALANCE-weapons.md l.1208, "and all six fusions" (src/world/effects/weapons.ts l.305, `DIM_IN_MARK`).
+- P4, THE LOOK NEVER STOOD ON THE LIST OF LOOKS THAT WAIT (src/world/effects/index.ts l.329): every picture of it is in the common pack already, and by the guard it is a working look as every other.
+- P5, THE NUMBERS OF THE LOOK, `HUNT` (src/world/effects/hunt.ts l.36 to l.57; none a number of the game): traceR 11, traceWide 0.9, traceCore 0.4, traceAlpha 0.7 (under the falcon's own 0.75: SOUND.md l.350, "faint"), haloWide 2.6, haloAlpha 0.45, sparks 2, sparkWide 3, sparkFrom 0.25 (the crackles keep off the steel head: an arrow's point stays an arrow's point), sparkTicks 4, sparkBody 0.6, sparkGlow 0.45. After the first stills I raised traceAlpha from 0.6 and haloAlpha from 0.35: the trace did not show on the pale paving.
+- P6, THE CRACKLE IS THE BELL'S STRIKE (`fx-bell/strike`), as under the striking falcon: one storm in the fusion. Fault 1 is its price.
+- P7, THE SHEET: one arrow a row and the dive nearest in time beside it; the case is judged on the ARROW; SEEN 24; a cell 560x440.
+
+NOT DONE.
+- THE MARK ON THE MARKED FOE (fault 8). It reaches beyond my piece (the rules list no shape for it; a new listed shape may move a stored ride): asked of the lead in the mail, with my pick: the weapons builder lists a circle on each marked foe that follows it, with the contract's new word saying `mark`; I paint it as a thin ring of the storm's pale violet under the foe, never the danger colour.
+- The curve behind a turning arrow (fault 4): the rules give the painter the last step alone. My pick: left as it is until the look is seen moving.
+- No film, no sound.
+
+THE CURE OF THE MARKS STEP (2:41 to 2:48 PM; the landing builder's stop of round A and the lead's fx24; TAKEN by fx25). a2ed7cef1d21a6fad60badf4c6ad3f80007696d0 (one commit over 14e0bc4c, ASSETS.md alone: the rows l.1137, l.1140, l.1141 name their model, `gpt_image_2_6_flare`) and ad547930f882137ae5644e9c7da2d7c2c1445403 (the merge of it under d44c06d8 for round B). MEASURED on each tree: `node tools/marks.mjs` exit 0, 1173 pictures, 0 faults; the five tests that read ASSETS.md: 188 passed / 0 failed / 0 skipped. WHY MY CHECKS DID NOT SHOW IT: my measure never ran the marks step; the three rows were written at 69ab66b9 and 848e2381 with a File cell that names an original copy and no model in the row. FROM NOW (ruled YES for every helper by fx25): `node tools/marks.mjs` exit 0 is named in every hand-in that moves ASSETS.md or a file under assets-src/*/original; it is the last step of my measure.
+
+MAILS READ SINCE THE LAST ENTRY.
+- The keeper, 2:50 PM (OWED rev 219): 19 rows of mine moved to "waits on nothing" (O234 O544 O688 O728 O888 O914 O990 O1416 O1447 O1499 O1612 O1683 O1813 O1832 O1912 O1919 O1920 O2121 O2235): my pick stands on each. NOT READ ROW BY ROW YET: each is written here with its reason as I reach it; a row that reaches beyond my piece goes back to the keeper in one line.
+- The scene builder, 3:07 PM: my four (level.weapon.spark, level.guard.spark, level.burst, level.ring) are FALLBACKS at db2154690d44e39b4cdbf3d763d0bd31847579b6. His finding, level.shot: answered YES at 3:09 PM (my line of 'shot' names a painter for every shot of every look; shots.ts lays the quarrel's picture or the round shot by code). A SLIP: I typed 3:10 PM on that mail before reading the clock, which stood at 3:08:57.
+
+THE DISK: 1,531 MB free at 3:13 PM, under my line of 1,600 and over the stop line of 1,200 (said to the lead at 2:48 PM; fx25: "clear before the Hunts stills"). Cleared before the stills: the rides' scans (160 MB) and the closed scratch of the Cathedral, the Comet, the Falcons, the Mire, the Ray and the Snares. I hold out/work/hunt (the rides, the moments and the cells with the look, 35 MB) until the lead has taken this sha. .git is 11 GB and is not mine to pack.
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new. Working minutes: 9,402.
+
+## Dec 9, 2026, 2:24 PM MT: THE PYRE NOVA AND THE PYRE OF KINGS LEAVE THE LIST OF LOOKS THAT WAIT, AS BUILT (row O2235; the lead's fx20 of 1:51 PM: "my hold is lifted; your pick stands"; fx21 of 2:08 PM: "The Pyre Nova next: right."); AND THE KEEPER'S FAN OF 2:15 PM ANSWERED
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (Partner, 1:08 PM, in the lead's fx20): this is a WORKING LOOK. Nothing here is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+THE TREE: the commit of this entry on `agent/world-effects-looks`, over the Saint's Ray's hand-in 65e3da029c37794d8b4a0878420795a0a91d6bb0 (taken as thing 434 by fx21); main is not merged anew (it stands at 988badfc). Under it: 5d3b9b730 (RED: the tests) and c0df73e5413f198d2abcdaa5214c36a02a4e26a5 (GREEN: the one line of code; the stills of the sheet are of the build of this commit, the page's record says so, not dirty). src/data/MANIFEST.json does NOT move. No stored ride moves (STATED: the change is of paint alone, one name off a list in src/world/effects/index.ts, and a painter reads the state and changes nothing in it; I measured no stored ride myself, the landing's trial is the measure).
+
+WHAT IT HOLDS.
+- `src/world/effects/index.ts`: `pyre_nova` is off `WAITS_ON_A_LOOK`; four looks wait still (iron_snares, plague_mire, comet_flail, cathedral_of_dawn). The painter itself (pyre.ts) is not touched: the look is AS BUILT, the one of the five sheets of Dec 4 to 6 and of this morning's sheet.
+- `tests/world/effects/pyre.test.ts`, a new describe "the Pyre Nova in the game's register", two clauses, both red before the line moved: the look HAS LEFT THE LIST (installEffects with the common pack's frames lays the ring's pictures for the shape of the look, base and evolved, and dims them in a mark); EVERY PICTURE IT LAYS STANDS IN THE COMMON PACK OF THIS TREE (`fx-trail/front`, `fx-fireball/embers`, read from the pack's own file).
+- `tests/world/effects/weapons.test.ts`: the list of four, and the Pyre's shape among what the register answers.
+- `assets-src/fx-pyre/pyre_same.py` (new): draws every still of this morning's sheet anew on a head's built page, from the sheet's own record (the ride by its sha256, the step, the cut), and says a cell SAME or CHANGED by the sha256 of its pixels. `pyre_sheet.py`: `--rev N --head <sha>` (the leaves' names say the rev, the record is pyre-in-game-rev<N>.measures.json; the rev before stands untouched). RECIPE.md says both.
+- The sheet, rev 2: eight leaves and `pyre-in-game-rev2.measures.json` in assets-src/fx-pyre/proof/.
+
+MEASURED ON THE RED COMMIT 5d3b9b730: the two files of the clauses: 2 failed; 44 tests, 42 passed, 2 failed (the two clauses named above).
+MEASURED ON THE TREE OF THIS COMMIT (the words of this entry and of the recipe written, but for this line and the disk's; no line of src or tests moved after c0df73e54; 2:26 PM MT): the quick list (tests/world/effects, engine-math, no-clock, the scene's ground-snares-pools and weapon-shapes, tools/skips): 60 files, 987 passed, 0 failed, 0 skipped, 5 expected fail; `node tools/skips.mjs --check` exit 0 (138 rows); the 18 other files that read src/world/effects: 17 passed, 1 failed; 204 tests, 203 passed, 1 failed; `npx tsc --noEmit` exit 0; `node tools/build.mjs` exit 0. NOT RUN: the whole npm test (the lead's rule).
+- THE ONE RED, NOT MINE TO CURE: tests/tools/parts-rule.test.ts, "counts no part a stand-in that the rule holds built", names `weapon_effect:pyre_nova` and `weapon_effect:storm_falcons`: parts/PARTS.json is the lead's, and by his fx20 the register "moves at the trial of the round". Its cure in his words of the test: `npm run parts -- --state weapon_effect:pyre_nova=built weapon_effect:storm_falcons=built`. MY PICK (rule 24 (2): it is not my file): I do not write it; I say it in the mail. With that line run the file is green (STATED: it was so for the Falcons).
+
+THE SHEET, WHY IT WAS MADE ANEW. This morning's eight leaves were made on a scratch with the list emptied, over a head that did not yet hold the scene's 3bf2b9b0 nor the packer's D 179327d9. pyre_same.py on the build of c0df73e54, 112 cells in 11 rides: SAME 0, CHANGED 112 (every floor's pack was made anew by the packer and the scene's own drawing moved under my head since). So the morning's leaves are not this head's picture pixel for pixel, and the sheet was made anew from the 112 cells drawn on this head, the same rides, steps and cuts. HOW FAR THEY MOVED, MEASURED by the two records side by side: the floor's light of a cell by 0.08 of 255 at the most; the drawn ring's middle by 0.33 px at the most (126 rings read in both); the worst offset is the same ring in both, 17.51 px.
+
+MEASURED BY THE SHEET'S SCRIPT BEFORE A LEAF WAS WRITTEN (pyre-in-game-rev2.measures.json; a single state a leaf, no twin: the proofs are the morning's):
+- 112 stills, no two cells equal pixel for pixel; each stood at the step and the world tick the ride's own reading names, its state held by the page against the replay's checkpoints.
+- THE RING READ ON THE STILL ITSELF (72 rays from the knight's place, a circle through the fire): 128 rings, 126 read; COVERED and not read for the place: 0 of 64 pictures of the computer, 1 of 48 of the phone (the script breaks over a tenth), each named on its leaf with its raw offset. THE OFFSET of the drawn ring's middle from the knight's place (0 wanted): worst 17.51 px (a ring read on 60 of 72 rays with 35 degrees of its round empty: a part-read ring's middle leans), mean 3.79 px.
+- THE SIZE: the drawn bright line against the rules' inner edge, mean +3.6 px; the flames' reach against the rules' outer edge, mean +3.9 px.
+- THE FLOORS' LIGHT (median of a cell without the fire, 0 to 255): the darkest floor 119 to 127; the palest paving 132 to 141 on the computer, 90 to 141 on the phone (the dense crowd's row with the wall and the HUD in the cell, and the marks' row, as this morning).
+
+THE LEAVES (assets-src/fx-pyre/proof/, each a JPG at the highest quality under 3,000,000 B; every cell the window's own pixels):
+- "Dusk Knight - Pyre Nova in the game, base, rev 2, the darkest floor, computer - main 988badfc - 3218x3842.jpg", 2,921,275 B, quality 73
+- "Dusk Knight - Pyre Nova in the game, base, rev 2, the darkest floor, upright phone - main 988badfc - 3549x4482.jpg", 2,916,584 B, quality 65
+- "Dusk Knight - Pyre Nova in the game, base, rev 2, the palest paving, computer - main 988badfc - 3218x3842.jpg", 2,957,184 B, quality 71
+- "Dusk Knight - Pyre Nova in the game, base, rev 2, the palest paving, upright phone - main 988badfc - 3549x4482.jpg", 2,919,883 B, quality 62
+- "Dusk Knight - Pyre Nova in the game, evolved, rev 2, the darkest floor, computer - main 988badfc - 3218x3842.jpg", 2,907,675 B, quality 69
+- "Dusk Knight - Pyre Nova in the game, evolved, rev 2, the darkest floor, upright phone - main 988badfc - 3549x4482.jpg", 2,945,586 B, quality 60
+- "Dusk Knight - Pyre Nova in the game, evolved, rev 2, the palest paving, computer - main 988badfc - 3218x3842.jpg", 2,955,206 B, quality 67
+- "Dusk Knight - Pyre Nova in the game, evolved, rev 2, the palest paving, upright phone - main 988badfc - 3549x4482.jpg", 2,940,124 B, quality 60
+
+WHAT A FRESH EYE WOULD FAULT (no number; by the kinds of kit/FAULTS.md). OWNED UP: of the eight new leaves I looked at two (base, the darkest floor, the computer; evolved, the palest paving, the phone), both at half size, not at their own pixels; the list is this morning's, which was read at the cells' own pixels, and the measures above say how little the cells moved. I saw nothing on the two that the morning's list does not name.
+1. VISIBLE SEAM OR EDGE, inside a foe's mark: the ring all but goes out where a mark lies on it and is cut hard at the mark's border, a ring with a bite out of it; under the Powder Ring's four rounds on the phone it is all but gone. It is the plan's rule (game-plan/BALANCE-weapons.md l.1208, l.1210) and the mark reads clean. MY PICK: leave it.
+2. ONE THING READS AS ANOTHER, full grown: a perfect thin hoop, a bright line with flames outside it, more a hoop of fire than a blast that spreads (ruled Dec 6, 9:11 AM: the build stands until an eye at a play review faults it at the game's own size; these leaves are that size).
+3. MOTION THAT FLOATS, to be judged in motion: the ring is about the knight at every step, so at the gallop a fire on the ground travels with the rider. The rules', not the paint's.
+4. PARTS PASS THROUGH EACH OTHER, slight: on the first steps the knight's health bar and his heading mark lie over the young ring's flames; the horse's legs stand in the flames with no light of them on him.
+5. EMPTY OR UNFINISHED AREA, in a thick crowd: under a knot of bodies the ring's line is lost and the hit's sparks and the numbers alone carry the blow.
+6. NOT A KIND OF THE LIST, a size for the look: on the upright phone the base ring ends two thirds of the window wide every volley.
+7. PARTS PASS THROUGH EACH OTHER, at a wall: by the arena's top wall the wall and the HUD lie over the ring (the evolved crowd's row on the phone shows it now: the ring stops at the wall). Fire that stops at a wall reads right; named so it is known.
+8. THE SHEET'S OWN LIMITS: JPG at quality 60 to 73 softens the finest flame; "alone" is alone in the ring's ground, not in the window; the evolved form is not shown at the closest camera because the rides did not meet it there; no film, so no fault of motion is judged.
+
+MY PICKS (rule 24 (1); each stands unless the lead says no).
+1. The look leaves the list AS BUILT: no line of pyre.ts moved. Reason: the lead's own words of fx20 ("it leaves the list as built"); the faults above are named, none cured here.
+2. R192 stays struck, as said this morning (the ring lies under every body as the scene lays it): the near half over the bodies would put flames across the knight's hooves and his health bar.
+3. The sheet made anew and not the morning's leaves handed again: 0 of 112 cells the same on this head. The morning's eight leaves and their record stand untouched beside the new ("no sheet already made is made again for the line" is kept: the new sheet is made for the head, not for the line).
+4. The register's line for the Pyre (and the Falcons) is the lead's at the trial; I do not write parts/PARTS.json.
+
+THE KEEPER'S FAN (the look sample; /root/sample_mapper, 2:15 PM: on main 988badfc a faint filled fan at the rider wears the stand-in flag inside both fights of level 1, steps 25186 to 25204 and 46388 to 46402 of the judged wide tape). ANSWERED 2:22 PM to him, a copy to the scene builder: it is the Greatsword's REACH (kind shape, look greatsword, state `reach`, a sector; src/scenes/level/kinds.ts l.1997), PAINTED by my greatswordReach (weapons.ts l.330), no stand-in. In a fight only because the rider stands inside the boss's danger mark there: the scene lays the part of a look inside a mark a second time at the mark's share, and on main that second laying wore the flag whoever laid the first: the scene's row O2188, cured by his 4c6e3082b, which is in 3bf2b9b0 under my cure ecc0c7a7 of round A. MEASURED on the build of c0df73e54 (it holds the cure), his tape, wide, steps 25150, 25186, 25196, the view none against the view standins inside the flag's frame (24 px left out), threshold 6: 0 pixels differ on all three. STATED from the code that main lacks the cure (main's view.ts read by gh api holds no line of O2188). MY PICK: it leaves his list of stand-ins met when round A lands. Nothing built.
+
+NOT DONE: no film; the iPad and the sideways phone; levels of land 1 other than 1 and 5; parts/PARTS.json (not mine).
+
+THE DISK: free fell to 1,257 MB at 2:15 PM while the 112 stills were drawn (under the 1,600 MB I am to keep, over the 1,200 MB at which I start nothing); the three stills for the keeper's fan were started at 1,322 MB. The cells, the stills and the proofs' scratch copy were removed after the sheet: 1,675 MB free at 2:26 PM MT, the build removed. No fetch ran in that time.
+
+TAKES: none in this piece; 41 in all since Dec 3, 2026, 2:32 AM MT; working minutes 9,352.
+
+## Dec 9, 2026, 2:05 PM MT: THE SAINT'S RAY AND THE EYE OF DAWN LEAVE THE LIST OF LOOKS THAT WAIT, REV 2, WITH TWO CURES (row O2234; rule 24 (6), my own pick of 1:41 PM (3)); AND THE LOOK SAMPLE'S IDS THAT ARE EFFECTS (the lead's fx20 of 1:51 PM)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (Partner, 1:08 PM, in the lead's fx20): this is a WORKING LOOK. Nothing here is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+THE TREE: the commit of this entry on `agent/world-effects-looks`, over the Cathedral's hand-in 14e0bc4c (taken for round A by fx20); main is not merged anew. Under it: 398f53ced (RED: the tests) and fdc4d208b (GREEN: the code; the stills of the sheet are of the build of this commit). src/data/MANIFEST.json NOT moved. No stored ride moves: no rule is touched (src/sim untouched), the painter reads the state and changes nothing. No take; no picture of a pack; nothing of public/assets or packs.json.
+
+WHAT IT HOLDS.
+- `src/world/effects/index.ts`: `saints_ray` is off `WAITS_ON_A_LOOK`; five looks wait still (pyre_nova, iron_snares, plague_mire, comet_flail, cathedral_of_dawn).
+- `src/world/effects/ray.ts`, two cures of my own faults of rev 1 (report of 7:00 AM): FAULT 5 (the beam read about half as wide as the box that hits): the gold's widest layer is as strong as the ground's cap `weapon_ground_alpha_max`, read by name, or stronger, and the inner layers stronger again. FAULT 2 (the light behind in three banded wedges): six steps, each no stronger than the cap over the count of steps.
+- `tests/world/effects/ray.test.ts` (three new clauses, red first: 2 files failed, 4 tests failed of 74 on 398f53ced; green on fdc4d208b) and `tests/world/effects/weapons.test.ts` (the list).
+- `assets-src/fx-ray/ray_sheet.py` (`--rev 2 --head <sha>`: the head's own build against a twin whose painter lays nothing; the new measure of the width the eye can see), `RECIPE.md` (rev 2), `proof/` seven leaves named `..., rev 2, ...` and `ray-in-game-rev2.measures.json`. The rev 1 leaves stay.
+
+MEASURED on the tree of this commit (the code is fdc4d208b's; after it only the sheet's script, the recipe, the leaves and this file): the quick list (tests/world/effects, engine-math, no-clock, ground-snares-pools, weapon-shapes, tools/skips) 60 files, 985 passed, 0 failed, 0 skipped, 5 expected fail; `node tools/skips.mjs --check` PASS, exit 0 (138 rows); `npx tsc --noEmit` exit 0; `node tools/build.mjs` exit 0. The 18 other test files that read src/world/effects: 17 passed, 1 failed; 204 tests, 203 passed, 1 failed: tests/tools/parts-rule.test.ts, "counts no part a stand-in that the rule holds built": `weapon_effect:storm_falcons`, the Falcons' red of 8b6bcf21, RULED in fx20 (the register moves at the trial of the round). The Ray adds no line to it (it lays no picture of a pack). The whole npm test: NOT RUN (the rule).
+
+THE SHEET, MEASURED by the script (assets-src/fx-ray/RECIPE.md, rev 2): 84 cells of the game's own built page, none equal to another pixel for pixel, each unlike its twin (the fewest pixels that differ 15,996). Offsets (0 wanted): off the box's middle line, the first step worst 0.97 px over 30 beams, in its turn worst 1.47 px over 57, let go worst 0.65 px over 28; turned against the box's way worst 0.28 degrees; ahead of a box in its turn 0 px. Faint or covered, not read for the place, named with their raw offset: 4 of 72 on the computer, 1 of 48 on the upright phone. THE WIDTH SEEN, as a share of the box that hits, in its turn outside a mark: the darkest floor 0.91 to 1.03 (computer) and 0.95 to 1.02 (upright phone); the palest paving 0.86 to 1.01 and 0.84 to 0.97; inside a foe's mark 0.36 to 1.03, the middle one 0.87. Rev 1's by this measure: UNKNOWN (its cells are removed).
+
+MY FAULTS, AS A FRESH EYE (kit/FAULTS.md's kinds; no number):
+1. Flat or plastic material: a ruled rod of two flat colours with no grain and nothing moving in it; a laser more than a saint's light. Stands from rev 1.
+2. Visible seam or edge: the light behind the beam is smooth now along its turn, but its far rim is a drawn arc and its last step a faint straight edge: a paper fan on the floor, clearest on the palest paving in the evolved form.
+3. Parts pass through each other: the beam lies over the keep's wall and over every body alike. Stands (the layer is the scene's).
+4. Empty or unfinished area: no source at the knight and no light on him; the Eye of Dawn shows no eye, only a second beam. Stands.
+5. One thing reads as another: CURED by the measure on the darkest floor; on the palest paving the gold edge is the weakest (gold on tan) and a beam can still be read a little thinner than it hits. In a crowd beside the white slash and the Storm line's blue the beam is one more bright line.
+6. Blurry where it should be sharp: inside a foe's mark the beam is thin and faint (the plan's own dimming, l.1210); a player may not see his own weapon there.
+7. Flicker or pop, motion: UNKNOWN: the kindling's first step and the six steps behind are judged on stills only; no film.
+8. Does not match the approved picture: nothing of the icon's shape is in the look. Stands.
+
+PICKS (rule 24 (1), each inside my files, each with its reason):
+1. The Ray leaves the list now, as a working look: a player of level 1 who finds it met the thin white stand-in box (level.weapon.trace); the cures are of my own faults.
+2. The gold's layers (ray.ts, `glow`): the widest at the cap or over it, since a beam is light in the air and what is seen must be what hits; the test holds the relation to the plan's number by name, not my numbers.
+3. Six steps behind the beam at a twentieth each: laid over each other they stay under the cap (BALANCE-weapons.md l.1211).
+4. The twin of the sheet is the same build with the painter laying nothing (not the scene's stand-in box): the look is in the game now, and the difference is then the look alone.
+5. The width is read over 0.4 to 0.8 of a beam's length (`MIDDLE`): clear of the knight's body and of the tip's fall.
+6. The Cathedral's beams read the Ray's layers and change with them; its handed sheet (14e0bc4c) shows the old layers; its next rev shows the new. No test of it moved (quick list green).
+7. Next: the Pyre Nova leaves the list as built (the hold is lifted by fx20), one sha with its test and a sheet from the pack; then each look whose pack arrives; then the Frostfire Maelstrom, the Stormward Snares, the Wild Hunt.
+
+THE LOOK SAMPLE, one line a part (fx20). MEASURED 1:53 to 1:56 PM on fdc4d208b (which holds main 988badfc with the packer's 179327d9 and the scene's work under it, not main alone): the built page at LA1.1 (seed 20261202, step 660, info().game.standIns) and standInCases('LA1.1') beside installEffects.
+- level.weapon.spark: mine; painted, 2 of 2 cases; not on the page's list; the register lags.
+- level.guard.spark: mine; painted, 1 of 1; not on the page's list; the register lags.
+- level.burst: mine; painted, 11 of 11 at LA1.1 (47 of 47 in LA1); not on the page's list; the register lags.
+- level.ring: mine (not in the lead's five); painted, 10 of 10; not on the page's list; the register lags.
+- level.enemy.flash: shared; my three marks (slowed, stunned, gold) painted, 3 of 3; it stays for the bodies' cases (11 `enemy` and status `frozen`, src/world/bodies/ice.ts).
+- level.number: not mine; not on the page's list.
+THE STRIKE is by src/scenes/level/standins.ts (FALLBACKS), the scene builder's file: asked direct at 1:56 PM; his answer of 2:00 PM: YES, into FALLBACKS in his next head, a failing test first. The keeper of the look sample was told (two mails). No stand-in of the sample that is mine is met by a player of level 1.
+
+OWN UP, two time stamps typed without reading the clock: (a) my low mail to the lead on the parts-rule red said "found 1:58 PM"; the clock read 1:49 PM just after it: sent about 1:47 PM. (b) my second mail to the keeper of the look sample said "2:01 PM (clock read)"; the clock was not read for it; by the files' own times it left about 1:58 PM. From here the clock is read in the same command as each mail is written.
+
+THE DISK: 1,482 MB free at 2:04 PM (the machine's, shared). Removed, my own closed scratch: out/work/mire/rides, out/work/cathedral/rides, /tmp/gs proofs of the Comet. Held: out/work/ray (the Ray's cells, removed when this piece is taken).
+
+NOT DONE: no film; faults 1, 3, 4, 8 not cured (4 and 8 would want a drawn source: a take, not asked); the Pyre Nova, the packs' looks and three fusions.
+
+MAILS: the scene builder (the FALLBACKS ask), the keeper of the look sample (two), the lead (this piece, one mail).
+
+Takes: 41 in all since Dec 3, 2026, 2:32 AM MT; none in this piece. Working minutes: 9,333.
+
 ## Dec 9, 2026, 1:41 PM MT: THE CATHEDRAL OF DAWN, REV 1, the second fusion (O2234; the lead's order of 3:57 AM: "the five fusions, the Comet Flail first, then the Cathedral of Dawn"; his fx19 of 12:44 PM: "then the twin stills, the sheet and the mail of the Cathedral"). ONE SHEET OF FIVE LEAVES OF THE GAME'S OWN STILLS. MY PICKS BY RULE 24. NO TAKE. NO RIDE STORED.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
