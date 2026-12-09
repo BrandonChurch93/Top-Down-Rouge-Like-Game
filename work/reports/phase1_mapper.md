@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 6:52 AM MT, Dec 9: a note, OWED rev 209 is being made; rev 208 is taken; nothing pushed of rev 209 yet
+
+- REV 208 cf3b2d772fd504739964ea222b8957e6111276ae IS TAKEN for the round after T61 in the place of rev 207, by the lead's mail of 6:47 AM MT, Dec 9 (STATED by him, checked by him by git).
+- A FAULT OF MINE, mailed low to the lead at 6:35 AM MT and read by him: rev 208 said no row holds the tuning of the Cut-ins; it is row O2236, owner the lead (my misreading of my own search). Rev 209 sets the line right on rows O1940 and O2236.
+- REV 209, STATE: one commit over rev 208, `work/OWED.md` alone, not yet written as a page. Its store for three mails ran clean at 6:46 AM MT (the lead's of 6:18 AM, things 249 to 252; the lead's of 6:30 AM, things 253 to 258; the third screens' helper's of 6:33 AM): 1150 open rows of 2276 ids, 7 new (O2270 to O2276), 4 moved, 0 closed (MEASURED by my script on the store, not on a page). The lead's mail of 6:47 AM MT (things 259 to 263, and his answers to my points) came while it was made and is being laid into the same rev: these counts will move, and the page's scope will end at that mail.
+- HEADS: read by `git ls-remote origin` at 6:40 AM MT, no fetch: main 988badfc still. None of the builders' shas the four mails name is in my clone; each is placed by its owner's mail or the lead's measure.
+- NOT RUN: the whole npm test, tsc, the build. `src/data/MANIFEST.json` does not move; no ride is stored.
+- DISK: 1,252 MB free at 6:50 AM MT (MEASURED, `df -m /home/user`); no new tree; nothing deleted inside `.git`.
+
 ## 6:34 AM MT, Dec 9: OWED rev 208 handed in, cf3b2d772fd504739964ea222b8957e6111276ae
 
 - THE REV: `agent/phase2-map` cf3b2d772fd504739964ea222b8957e6111276ae, one commit over rev 207 854aa5de, `work/OWED.md` alone; written 6:24 AM MT (a second writing; the first was of 6:14 AM MT), pushed 6:32 AM MT, handed in by mail at 6:32 AM MT, Dec 9 (each a clock read). `src/data/MANIFEST.json` does not move; no stored ride moves and none is stored.
