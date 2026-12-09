@@ -1,5 +1,58 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 9, 2026, 7:41 AM MT (clock read 7:40:37). en1 (row O2270): a body born of another body carries no coin
+
+By the lead's order en1 of Dec 9, 6:18 AM MT (found by the contract builder on LA2.4). Code commit
+57deb8fa73ebc90c088721be6bb173304d855ab0, ONE commit over main 988badfcc1f3260a6bc346f61221a67cef699955 on the
+branch agent/enemies-coin; the commit over it holds this file alone. Nothing merged, nothing rebased.
+
+WHAT IT HOLDS (two paths, both mine)
+- src/sim/enemies/index.ts, Host.spawnChild: the child's `carriesGold` is cleared after the birth, for every
+  child (a Summoner's summon, an elite's summon, a Small Child, whose own line of the same is now this one).
+  The lead's lean is taken, not overruled: the birth's draw on `gold.carrier` stands (enemies.spawn is not
+  touched), so no later draw of a run moves. src/sim/enemies/elites/play.ts is not touched.
+- tests/sim/enemies/child-coin.test.ts, 5 tests, written first, in the real module on a bed whose coins'
+  stream gives its least number at each draw (every body of the waves a carrier):
+  1. the bed: a regular and an event body carry a coin there for certain (a guard of the test itself);
+  2. a Summoner's summon, borne by the Coven Hexer's Raise, carries none (RED without the cure);
+  3. the birth of a child still takes its one draw (a guard of the lean; RED on a mutant that skips the draw);
+  4. an elite's summon, borne by the Houndmaster's Kennel Call through his own hand, carries none (RED
+     without the cure): my side reaches it, no test is owed of the elites' builder for it;
+  5. a child of a class the caller names, born with no parent alive, carries none (RED without the cure).
+  Red first, MEASURED 6:20 AM: 3 failed, 2 passed ("the summon 2: expected true to be false").
+
+MEASURED alone on 57deb8fa, nothing beside it, niced, 6:22:37 to 7:07:01 AM MT:
+- tsc --noEmit: exit 0.
+- my list (tests/sim/enemies, tests/sim/director) at 0.75: 234 files, 6355 passed, 0 failed, 1 skipped, 1 todo.
+- my list at 1.00: 234 files, 6352 passed, 0 failed, 2 skipped, 1 todo.
+- npm run build: exit 0.
+- the stored rides by tools/replay.mjs, file by file: 18 of 21 equal. THREE MOVE, each in its checkpoints
+  alone (the end hash of each is the one main plays):
+  - replays/la1-5-all-seed-0.json: first at checkpoint 84 of 137, step 25516 (end hash 492c96462ffddd10);
+  - replays/la7-5-all-seed-0.json: first at checkpoint 19 of 130, step 5822 (end hash 7289396250eb7452);
+  - judged/la1-8-none-seed-20261204-phone-sideways.json: first at checkpoint 30 of 40, step 11136 (end hash
+    91592a2dd497c1e1).
+  The other 18 (the four of replays/la1-1-*, the six judged la1-1, la1-10, the four judged la1-5, the judged
+  la1-8 of the seeds 20261203, 20261206, 20261207) PASS.
+MEASURED alone, 7:07:30 to 7:40:16 AM MT:
+- the same three rides with main's own src/sim/enemies/index.ts in the tree: PASS 3 of 3, the same end hashes.
+  So the three move by this cure and by nothing else.
+- the 48 test files of tests/ that read a stored ride (every *.test.ts that names replays/ or judged/), on
+  57deb8fa at the view as stored: 46 files passed, 1 failed, 1 skipped; 1012 tests passed, 3 failed, 4 skipped.
+  THE ONE THAT FAILS: tests/capture/players-ride.test.ts, 3 of its 33, exactly the three rides above
+  ("<ride> passes the guard, played whole", l.185, "expected [ Array(1) ] to deeply equal []"). The file
+  skipped is tests/sim/boss/marks-in-window.measure.test.ts (skipped on main as well by its own word, not read
+  by me further). tests/sim/integration/stored-rides.test.ts, tests/bots/replays.test.ts,
+  tests/sim/director/walls-ride.test.ts and the scene's, the ui's, the world's, the tools' passed.
+
+NOT RUN: tests/sim/boss whole, tests/sim/weapons, rider, sound, the whole npm test; the 48 files at a view
+of 1.00; the contract builder's ride test (his, over this sha after).
+src/data/MANIFEST.json: NOT MOVED. No ride stored. No new skip, todo or expected fail. PICKS: 216 lines in 25
+files of mine, none new. Files outside my folders: this report alone.
+MUST LAND WITH: the three rides above made anew by the capture builder (the round that stores the rides).
+SEEN, STATED by read: a ride moves only while a child that drew a coin lives or lies in the state; the plan's
+levels with a Summoner or a summoning elite are the ones that can.
+
 ## Dec 8, 2026, 4:44 AM MT (clock read). D ROWS: the Splitter's count is the data's; no cue asks a beat no card of mine says; my older rows read to their cause
 
 By the lead's yes of 3:48 AM MT ("your older rows of work/OWED.md that wait on nothing, each read against
