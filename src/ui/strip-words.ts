@@ -1173,10 +1173,15 @@ export function inkPlace(room: Rect, of: WordInk, letters: number, baseline: num
 /**
  * The column a word's canvas is put on so that the middle of its ink stands at the middle of its room, across
  * (the across of `inkPlace`; the rule of the lead of Dec 7, 2026, 1:00 PM MT: "up and down and across"). `letters`:
- * the width of the word's letters in the canvas, with no room after the last letter. A whole pixel.
+ * the width of the word's letters as the canvas tells it, with no room after the last letter. A whole pixel.
  */
 export function inkColumn(room: Rect, of: WordInk, letters: number, fit: number): number {
-  return Math.round(room.x + room.width / HALF - ((of.left + letters - of.right) / HALF) * fit);
+  // The canvas tells the GREATER of a word's advance and the width of its ink (PixiJS `CanvasTextMetrics._measureText`):
+  // where the last letter's ink hangs past its advance further than the first letter's margin (an "f" at the end:
+  // MEASURED Dec 8, 2026 in the build's browser, "Off", advance 95.6 px, ink 2 to 100.8 px) the width told is the
+  // ink's, and the advance is that much less.
+  const advance = letters + Math.min(0, of.left + of.right);
+  return Math.round(room.x + room.width / HALF - ((of.left + advance - of.right) / HALF) * fit);
 }
 
 /** The parts of a point the browser lays a line's leading in. */
