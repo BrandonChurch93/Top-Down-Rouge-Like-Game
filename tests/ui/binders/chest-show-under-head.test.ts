@@ -15,9 +15,8 @@
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { rankCards, settings } from '../../../src/data/index';
-import type { DataId } from '../../../src/data/index';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
-import type { ChestOverlay, ChestPlace, Modules, Sim, State } from '../../../src/sim/index';
+import type { ChestOverlay, ChestPlace, DataId, Modules, Sim, State } from '../../../src/sim/index';
 import { find } from '../../../src/ui/bind';
 import { bind, chestOf, showMoment } from '../../../src/ui/binders/chest';
 import type { ShowAt, ShowPart } from '../../../src/ui/binders/chest';
@@ -40,12 +39,12 @@ const MOVING: readonly ShowPart[] = ['lands', 'lid', 'rise', 'lock', 'peak'];
 /** A made-up length of a moment in steps: the test's own, not the game's. */
 const STEPS = 40;
 
-type RankCard = { weaponId: string; rank: number };
+type RankCard = { weaponId: DataId; rank: number };
 const counts = (): number[] => Object.keys(settings.chest_odds.value as Record<string, number>).map(Number).sort((a, b) => a - b);
 function ranks(n: number): { item: DataId; rank: number }[] {
   const out: { item: DataId; rank: number }[] = [];
   for (const card of Object.values(rankCards as unknown as Record<string, RankCard>)) {
-    if (out.length < n && !out.some((o) => o.item === card.weaponId)) out.push({ item: card.weaponId as DataId, rank: card.rank });
+    if (out.length < n && !out.some((o) => o.item === card.weaponId)) out.push({ item: card.weaponId, rank: card.rank });
   }
   return out;
 }
