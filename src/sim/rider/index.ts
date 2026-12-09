@@ -633,8 +633,14 @@ function camera(state: State, ctx: Ctx, rides = true): void {
     leadX *= leadMost / lead;
     leadY *= leadMost / lead;
   }
-  const toX = r.pos.x + rest.x + leadX * (1 - onX);
-  let toY = r.pos.y + rest.y + leadY * (1 - onY);
+  // NO LEAD ON A BLENDED AXIS (the lead's ruling of Dec 9, 2026, 8:56 AM MT, on BALANCE-feel.md l.173 and
+  // l.176; OWED O2308): "The blend of BALANCE-feel.md l.176 is of the knights PLACE and the rings centre and
+  // names no lead ... no ring that the camera fit frames carries a lead on either axis; the upright phone
+  // keeps the whole lead". So the lead is taken by how far the axis is framed (`framed` below), not by the
+  // ring's weight: a blended axis loses it whole, as a locked one does, and an axis the camera follows him
+  // on (the upright phone) keeps it whole.
+  const toX = r.pos.x + rest.x + leadX * (1 - framed(cam.onXTo, cam.onXFrom, onX));
+  let toY = r.pos.y + rest.y + leadY * (1 - framed(cam.onYTo, cam.onYFrom, onY));
   // THE TOP WALL OF A RING ON THE UPRIGHT PHONE (RING_TOP_STOP above; with the lever off none of this is
   // read): where the camera follows him in a ring (l.176, the upright phone), the place it goes to is never
   // so low that the top of the outer ring (the floor and its band, at the camera's aim: through a warning
@@ -829,6 +835,19 @@ function heldFoot(state: State, cam: CameraOwn, easeTicks: number, still: boolea
 function blended(to: number, from: number, now: number): number {
   const part = (weight: number): boolean => weight > 0 && weight < 1;
   const whole = part(to) ? to : to === 0 && part(from) ? from : 0;
+  return whole > 0 ? Math.min(1, now / whole) : 0;
+}
+
+/**
+ * How far a ring frames an axis, for the lead (BALANCE-feel.md l.173, l.176; the lead's ruling of Dec 9, 2026,
+ * 8:56 AM MT): none on an axis the camera follows him on, all on one a ring frames, by the lock or by the
+ * blend, and between the two the ease's own share, so that the lead goes and comes back by no jump. On the
+ * way in from the field it is the weight's share of the weight it goes to; on the way back, of the weight it
+ * left; and between a blend and a lock, either way, it stays all. An axis that goes from none to the lock
+ * and back is framed by its weight itself, as before the ruling.
+ */
+function framed(to: number, from: number, now: number): number {
+  const whole = to > 0 ? (from > 0 ? Math.min(to, from) : to) : from;
   return whole > 0 ? Math.min(1, now / whole) : 0;
 }
 
