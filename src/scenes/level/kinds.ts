@@ -1014,6 +1014,21 @@ export const STATUS_LOOKS: readonly StatusLook[] = /* @__PURE__ */ (() => [...ST
 export const STATUS_RALLIED = 'rallied';
 
 /**
+ * The look of the status item of a living body whose ice is gone (kit/REQUESTS.md R211, ordered by the lead's
+ * mail sc58 of Dec 9, 2026, 8:59 PM MT; kit/addenda/025-the-thaw-and-two-rules-for-a-mark.md l.23, "The ice
+ * never leaves a living body in one frame: it breaks and falls away"). The word and the form of the item are
+ * the bodies' painter's (src/world/bodies/ice.ts, THAWED_ITEM): one item right after the body and its marks,
+ * from the first tick the scene saw `frozen` gone from the Enemy.shown of a body it saw held, for
+ * thawTimes().ticks ticks (src/world/bodies/plan.ts): `id` the body's; `x`, `y` the place its ice stood (the
+ * body's shown place as the thaw's tick began); `x2`, `y2` its shown place in this picture; `size` its
+ * radius; `facing` its; `t` the share of the thaw's life that is spent; `flags` the body's, and
+ * FLAG.reduceMotion while the option is on; `stateSince` the thaw's tick and no `until`; `form` '' as the
+ * ice's (DrawItem.form). None for a dead body, a body held anew, a body under ground. It is no look of
+ * STATUS_LOOKS: the scene has no stand-in for it and lists it only where a painter answers it.
+ */
+export const STATUS_THAWED = 'thawed';
+
+/**
  * The swing of a regular's close strike (kit/REQUESTS.md R72; game-plan/ENEMIES-behaviours.md l.84, "One thin
  * crescent at the edge follows the swing"; the seam agreed with the effects' painter on Dec 3, 2026, 12:22
  * PM MT; the line of WorldKind lent by the lead's mail of 1:52 PM MT): one item of the kind `swing` for each
