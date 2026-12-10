@@ -197,7 +197,7 @@ describe('the menus\' theme (work/OWED.md O2602)', () => {
   /** The one piece of music the Title starts. */
   function theme(): string {
     const cues = cuesOf(sig('app.screen', SCREEN_KEYS['title']!)).filter(isMusic);
-    expect(cues.length).toBe([SCREEN_KEYS['title']].length);
+    expect(cues).toHaveLength(1);
     return cues[0]!;
   }
 
@@ -232,19 +232,19 @@ describe('the menus\' theme (work/OWED.md O2602)', () => {
     const menus = themeScreens();
     // The Title, and menus beside it: the list is not the Title alone.
     expect(menus).toContain('title');
-    expect(menus.length).toBeGreaterThan(['title'].length);
+    expect(menus.length).toBeGreaterThan(1);
     const faults: string[] = [];
     for (const id of menus) {
       const { heard, session, sent } = sitting();
       heard.stands(at('world_map'), undefined);
       const before = music(session);
       // The control: the map has a piece of its own, and it is not the theme.
-      expect(before.length, id).toBe(['world_map'].length);
+      expect(before, id).toHaveLength(1);
       expect(before).not.toContain(theme());
       heard.stands(at(id), undefined);
       keep(sent);
       const now = music(session);
-      if (now.length !== [id].length || now[0] !== theme()) faults.push(`${id}: ${now.join(', ') || 'no music'} sounds, not ${theme()} alone`);
+      if (now.length !== 1 || now[0] !== theme()) faults.push(`${id}: ${now.join(', ') || 'no music'} sounds, not ${theme()} alone`);
     }
     expect(faults, `the menus of ${theme()} (${menus.join(', ')}) on which it does not sound alone after the World Map:\n${faults.join('\n')}\n`).toEqual([]);
   });
@@ -344,10 +344,12 @@ describe('a press (app.press and the named moves)', () => {
     const made = make();
     expect(did(made, press(at('world_map'), 'a land', { role: 'row', view: { picked: WAS, lifting: null }, viewNow: { picked: NOW, lifting: null } }))).toEqual([sig('app.select', 'land')]);
     expect(did(made, press(at('land_view'), 'a seal', { role: 'seal', view: { land: 'a land', level: WAS }, viewNow: { land: 'a land', level: NOW } }))).toEqual([sig('app.select', 'level')]);
-    expect(did(made, press(at('main_menu'), 'codex', { role: 'secondary', now: at('codex_armoury') }))).toEqual([sig('app.codex', 'open'), sig('app.screen', 'codex_armoury')]);
+    expect(did(made, press(at('main_menu'), 'codex', { role: 'secondary', now: at('codex_armoury') }))).toEqual([sig('app.codex', 'open'), sig('app.screen', SCREEN_KEYS['codex_armoury']!)]);
     expect(did(made, press(at('codex_armoury'), 'tile', { role: 'row', view: {}, viewNow: { chosen: 'a thing' } }))).toEqual([sig('app.codex', 'entry')]);
-    // The Codex's tabs are screens of their own: a tab, not an entry, and not the Codex opening again.
-    expect(did(made, press(at('codex_armoury'), 'bestiary', { role: 'tab', view: { chosen: 'a thing' }, now: at('codex_bestiary'), viewNow: {} }))).toEqual([sig('app.press', 'tab'), sig('app.screen', 'codex_bestiary')]);
+    // The Codex's tabs are screens of their own and one key of the sound: a tab, not an entry, not the Codex
+    // opening again, and no screen sent (the menus' music goes on from one to the other).
+    expect(SCREEN_KEYS['codex_bestiary']).toBe(SCREEN_KEYS['codex_armoury']);
+    expect(did(made, press(at('codex_armoury'), 'bestiary', { role: 'tab', view: { chosen: 'a thing' }, now: at('codex_bestiary'), viewNow: {} }))).toEqual([sig('app.press', 'tab')]);
     expect(did(made, press(at('codex_bestiary'), 'tile', { role: 'row', view: {}, viewNow: { opened: 'a body' } }))).toEqual([sig('app.codex', 'entry')]);
     expect(did(made, press(at('codex_bestiary'), 'next land', { role: 'iconbox', view: { land: 'a land' }, viewNow: { land: 'another' } }))).toEqual([sig('app.codex', 'entry')]);
     for (const mount of MOUNTS) {
