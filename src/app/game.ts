@@ -60,6 +60,7 @@ import { fieldNumbersPt } from './field-numbers';
 import { underCatch } from './ride-fault';
 import type { ReviewDoor } from './review-door';
 import { overRide, withPaintings } from './title-art';
+import { underBanner } from './leave-banner';
 import { DISPLAY_DOORS, DisplayDoors, valuesOf } from './display-doors';
 import type { DoorTold, TakesDoors } from './display-doors';
 import { createDoorways } from './doorways/index';
@@ -1046,6 +1047,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // pivot as the view shows it, after the binder's work. The ride stands still under the prompt, so the place
     // holds for as long as the screen is laid.
     if (!plated && (REVIVE_SCREENS as readonly string[]).includes(screen.id) && state !== null) laid = { ...laid, elements: revivePatch(laid.elements, state.rider.pos, state.view, lay) };
+    // THE BANNER OF A STORE THAT REFUSES STANDS OVER THE LEAVE PROMPT (row O2619; src/app/leave-banner.ts; exact-rules
+    // l.103, G6; l.131, H7; LR365): the kit's own banner, laid last on the prompt as its binder left it. Until the
+    // banner's form has come the screen is not laid, as with a sibling's file; never on a screen opened from outside.
+    const bannered = plated || core.fixed() ? laid : underBanner(screen.id, core.saveStands(), laid, (id, from) => borrow(id, from, pct));
+    if (bannered === null) { stale = true; return; }
+    laid = bannered;
     // The Title's painting and its rider (R132; src/app/title-art.ts): laid where the kit's register holds their
     // rows, on the five screens whose files hold their placeholders, outside a ride alone (the kit holds no
     // painting inside one, and over a ride the placeholder is left out as before, src/ui/compose.ts `overScene`);

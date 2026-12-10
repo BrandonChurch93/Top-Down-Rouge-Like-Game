@@ -80,6 +80,7 @@ import type { Stages } from './earned-doors';
 import { CLEAR, settlementOf } from './settle';
 import { press as pressNotice } from '../ui/binders/save_notices';
 import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
+import { leaveOffer } from './leave-banner';
 import type { Banner } from '../ui/binders/g2/trouble';
 import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
 import { ABANDONED } from '../ui/binders/main_menu';
@@ -1605,6 +1606,11 @@ export function createCore(options: CoreOptions): Core {
         if (control === SAVE_AND_LEAVE) return saveAndLeave();
         if (control === 'run.pause.leave_end_btn') return send({ type: 'prompt', prompt: 'endRun', answer: 'ask' });
         if (control === 'run.pause.leave_cancel') return send({ type: 'prompt', prompt: 'leave', answer: 'cancel' });
+        // THE BANNER OF A STORE THAT REFUSES stands over the Leave prompt (row O2619; ./leave-banner.ts; exact-rules
+        // l.103, G6; l.131, H7, "Offer Retry save"): a press on one of its offers is the notices' reducer's and the
+        // save's own deed, as on the Title and on Main (`actInMenu`). The ride is told nothing and stays frozen.
+        const offer = leaveOffer(saves === null ? null : saves.status(), control);
+        if (offer !== null) return offer.kind === 'deed' && offered(offer.deed) ? 'screen' : 'none';
         return 'none';
       }
       if (stage === 'endRun') {

@@ -35,7 +35,7 @@ import { FAMILIES, textScales } from '../../src/ui/window-rule';
 import { READS_FILES_MS } from '../ui/fit/patience';
 import { RIDES_REAL_LOOP_MS, WINDOWS } from './hand-head';
 import { composed, layoutFile, stepTo } from './helpers';
-import { BANNER, CANCEL, LEAVE_SCREEN, PAUSED, RESUME, SAVE_AND_LEAVE, leaveOn, leaveRefused, said, settled } from './leave-refused';
+import { BANNER, LEAVE_SCREEN, PAUSED, RESUME, SAVE_AND_LEAVE, leaveOn, leaveRefused, said, settled } from './leave-refused';
 
 const NONE = [].length;
 const ONE = [NONE].length;
