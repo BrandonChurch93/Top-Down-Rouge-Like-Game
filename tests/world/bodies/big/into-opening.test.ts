@@ -14,10 +14,14 @@
 // evenly over its ticks; the opening's key is held; the keys left out show AS THE OPENING CLOSES, each through the
 // ticks it stands in the recovery as built, so that he comes up into the walk. The same painted keys in another
 // order: no key is added and none goes unseen.
-// BUILT ON MY PICK, NOT RULED (the lead's standing word: a held question comes with my pick and I build on it
-// unless told no; the question is held since my mail of Dec 9, 2026, 11:53 PM MT): asked into no round. The count
-// of each body is my pick from its own rows of the three sheets of Dec 10, 2026 (the same folder,
-// INTO-WAYS-1-4.json, INTO-WAYS-5-6.json, INTO-WAYS-7-8.json). To undo a body: its line of INTO_OPENING.
+// RULED by the lead on Dec 10, 2026, 1:08 AM MT on the three sheets of Dec 10, 2026 (the same folder,
+// INTO-WAYS-1-4.json, INTO-WAYS-5-6.json, INTO-WAYS-7-8.json): "RULED: ROAD C FOR EVERY GIANT, WITH YOUR OWN
+// COUNTS: keeping two: Boar Raider, Battering Rammer, Sandstone Golem, Snow Stalker, Glacial Ram, Hellhound,
+// Blackthorn Knight, Marble Acolyte, Dawn Lancer; keeping one: Frost Draugr, Ash Thrall, Iron Juggernaut, Gloam
+// Hound; as built: Gargoyle Hound, Sand Skitterer, Jackal Raider, Redcap Cutthroat, Brazen Eye Wheel. The giants of
+// lands 2 and 3 are not drawn now (held by pipeline/art/held.json): YES. A working look under the guard, not called
+// finished. HOW: a failing test first, in src/world/bodies/big/ alone". NAMED below is that list. (This test stood
+// red before the code, on my pick, before that word.) To undo a body: its line of INTO_OPENING.
 // WHAT STANDS AS BEFORE and is held here: the inherited attack's recovery (it goes into the rest, where coming up
 // is right); an opening that says no end (the scene's flag alone); the freeze of a body killed in its opening,
 // which holds the opening's key (tests/world/bodies/big/death-in-opening.test.ts: a dead item says no state).
@@ -39,7 +43,7 @@ const GIANTS: readonly BigBody[] = [
   ...[GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_LANCER_PART, GIANT_JUGGERNAUT_PART].map((p) => chargerGiantBody(p)),
 ];
 
-/** THE BODIES NAMED AND THE KEYS OF THE ADDED ATTACK'S RECOVERY EACH LAYS BEFORE ITS OPENING: my pick from each body's rows of the three sheets of Dec 10, 2026. */
+/** THE BODIES NAMED AND THE KEYS OF THE ADDED ATTACK'S RECOVERY EACH LAYS BEFORE ITS OPENING: the lead's ruling of Dec 10, 2026, 1:08 AM MT ("keeping two", "keeping one"). */
 const NAMED: ReadonlyMap<string, number> = new Map([
   [GIANT_BOAR_PART, 2],
   [GIANT_RAMMER_PART, 2],
@@ -55,7 +59,7 @@ const NAMED: ReadonlyMap<string, number> = new Map([
   [GIANT_JUGGERNAUT_PART, 1],
   [GIANT_GLOAM_PART, 1],
 ]);
-/** The five looked at on the same sheets and NOT named: each goes down in its recovery as built and is not brought up before its opening. */
+/** The five the same ruling leaves "as built": each goes down in its recovery as built and is not brought up before its opening. */
 const LOOKED_AT_AND_NOT_NAMED: readonly string[] = [GIANT_HOUND_PART, GIANT_SKITTERER_PART, GIANT_JACKAL_PART, GIANT_REDCAP_PART, GIANT_WHEEL_PART];
 /** The six of lands 2 and 3, on no sheet: the packer passes them by whole (pipeline/art/held.json: "la2 and la3 stay off the game's list"), so no pack holds a frame of them and none was looked at. */
 const ON_NO_SHEET: readonly string[] = [GIANT_THRALL_PART, GIANT_DROWNED_PART, GIANT_WOLF_PART, GIANT_LEECH_PART, GIANT_TREANT_PART, GIANT_TROLL_PART];

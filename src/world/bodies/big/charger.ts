@@ -36,9 +36,13 @@ const OPEN_FALL: ReadonlyMap<PartName, number> = new Map([
 /**
  * THE RECOVERY INTO THE OPENING (./big.ts, BigClips.openInto): the bodies of this file whose added attack's recovery
  * brings them up before the opening lays them low again, and how many keys of that recovery each lays BEFORE its
- * opening; the keys left out show as the opening closes. MY PICK from each body's own rows of the sheets at play of
- * Dec 10, 2026 (assets-src/body-la1-giant-boar-raider/proof/, INTO-WAYS-1-4.json, INTO-WAYS-5-6.json, INTO-WAYS-7-8.json), BUILT ON IT AND NOT RULED (the
- * lead's standing word: a held question comes with my pick and I build on it unless told no).
+ * opening; the keys left out show as the opening closes. The counts are my pick from each body's own rows of the
+ * sheets of Dec 10, 2026 (assets-src/body-la1-giant-boar-raider/proof/, INTO-WAYS-1-4.json, INTO-WAYS-5-6.json, INTO-WAYS-7-8.json).
+ * RULED by the lead on Dec 10, 2026, 1:08 AM MT on those sheets: "RULED: ROAD C FOR EVERY GIANT, WITH YOUR OWN COUNTS:
+ * keeping two: Boar Raider, Battering Rammer, Sandstone Golem, Snow Stalker, Glacial Ram, Hellhound, Blackthorn
+ * Knight, Marble Acolyte, Dawn Lancer; keeping one: Frost Draugr, Ash Thrall, Iron Juggernaut, Gloam Hound; as built:
+ * Gargoyle Hound, Sand Skitterer, Jackal Raider, Redcap Cutthroat, Brazen Eye Wheel. The giants of lands 2 and 3 are
+ * not drawn now (held by pipeline/art/held.json): YES. A working look under the guard, not called finished."
  * Every body of this file is named. The Battering Rammer and the Dawn Lancer by my eye where the sheet's measure
  * picked otherwise (the sheets' own words under their rows).
  * To undo a body: its line here.

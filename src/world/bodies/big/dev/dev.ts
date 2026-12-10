@@ -133,7 +133,26 @@ function info(): Record<string, unknown> {
     times: GIANT.clips.times,
     /** Whether its clips name the ease out of the opening's key (./big.ts, BigClips.openEase). */
     eases: GIANT.clips.openEase === true,
+    /** The keys of its added attack's recovery it lays before its opening (./big.ts, BigClips.openInto), null where it names none; and whether the page shows it as before that (`before`). */
+    into: GIANT.clips.openInto ?? null,
+    asBefore: BEFORE,
   };
+}
+
+/**
+ * THE BODY AS IT WAS BEFORE ITS RECOVERY INTO THE OPENING WAS NAMED (../big.ts, BigClips.openInto): the same body
+ * with no count named, which the painter draws as every body before (tests/world/bodies/big/into-opening.test.ts
+ * holds that a body with no count plays the recovery whole and the opening's key to its last tick). The page's
+ * own, for a strip or a clip of BEFORE beside AFTER from one tree; no code of the game reads it. While it is on,
+ * every body picked is so; `info()` says it (`asBefore`).
+ */
+let BEFORE = false;
+const asBefore = (b: BigBody): BigBody => (b.clips.openInto === undefined ? b : { ...b, clips: { ...b.clips, openInto: undefined } });
+function before(on: boolean): Record<string, unknown> {
+  BEFORE = on;
+  const whole = ALL.find((b) => b.id === GIANT.id);
+  if (whole) GIANT = on ? asBefore(whole) : whole;
+  return info();
 }
 
 /** Show the body of this id from now on (the id of the data, the item's `look`). Every other keeps the scene's own painter. */
@@ -143,7 +162,7 @@ function pick(look: string): Record<string, unknown> {
   const line = BODIES.find((b) => b.look === look);
   if (line && ABSENT.includes(line.pack)) throw new Error(`The pack "${line.pack}" of "${look}" does not stand in the folder the page was given: it has no painted look here`);
   says('item');
-  if (body) GIANT = body;
+  if (body) GIANT = BEFORE ? asBefore(body) : body;
   ELITE = elite ?? null;
   LINE = BODIES.find((b) => b.look === look)!;
   return info();
@@ -927,7 +946,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, elite, where, strip, moments, fall, into, intoKeys, giants, wind, pick, info, painted, flashing, calm, statuses, beside, besideEnter, hold, wall,
+  load, says, fight, elite, where, strip, moments, fall, into, intoKeys, giants, wind, pick, before, info, painted, flashing, calm, statuses, beside, besideEnter, hold, wall,
   /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
   giant: info(),
 };

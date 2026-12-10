@@ -115,9 +115,13 @@ export interface BigClips {
    * "3. Scrambles back onto all four claws into prowling rest") and the same line writes the first of them as
    * the opening itself ("1. Skids long across the basalt into the open Opening pose"): played whole before the
    * opening's key, the body went down, came up and was laid low again.
-   * BUILT ON MY PICK, NOT RULED (held since my mail of Dec 9, 2026, 11:53 PM MT; game-plan/ENEMIES-bosses.md
-   * l.230 says "Opening: one held pose for `boss_opening_s`", which this shortens by the keys left out: the
-   * lead's to rule). NAMED BY THE BODY, after its own rows of the sheets were looked at. Absent, or no whole
+   * RULED by the lead on Dec 10, 2026, 1:08 AM MT on the three sheets of every order of the painted keys (the
+   * same folder, INTO-WAYS-1-4.json, INTO-WAYS-5-6.json, INTO-WAYS-7-8.json): "RULED: ROAD C FOR EVERY GIANT,
+   * WITH YOUR OWN COUNTS ... A working look under the guard, not called finished." (The door was built on my
+   * pick before that word, by the lead's standing word that I build on a held pick unless told no.)
+   * game-plan/ENEMIES-bosses.md l.230 says "Opening: one held pose for `boss_opening_s`"; a body that names a
+   * count holds it for the opening less the ticks of the keys left out, which the rules still count open.
+   * NAMED BY THE BODY, after its own rows of the sheets were looked at. Absent, or no whole
    * number from 1 to the recovery's keys less one, or keys left out that stand as long as the opening: the
    * recovery whole and the opening's key to its last tick, as every body before.
    * KNOWN LIMIT: a body killed while the keys left out show is frozen in the opening's key (a dead item says no

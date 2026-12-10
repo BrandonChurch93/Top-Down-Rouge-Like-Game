@@ -135,7 +135,7 @@ def sheet(root, part, main, more, zoom, columns, word=''):
     named = [g for g in gs if g['closing']]
     if bool(named) != bool(word):
         sys.exit('into-all-sheet: a sheet of bodies that name a recovery into the opening is asked with as=<WORD>, and no other is')
-    laid = ([f"{len(named)} OF {len(gs)} NAME A RECOVERY INTO THE OPENING (src/world/bodies/big/big.ts, BigClips.openInto; my pick, built and NOT RULED): the first keys of the recovery before the opening, "
+    laid = ([f"{len(named)} OF {len(gs)} NAME A RECOVERY INTO THE OPENING (src/world/bodies/big/big.ts, BigClips.openInto; RULED by the lead on Dec 10, 2026, 1:08 AM MT, a working look not called finished): the first keys of the recovery before the opening, "
              "the opening's key held, and the keys left out as the opening closes, each through the ticks it stands in the recovery as built (cells said `closing`). The same painted keys in another order. "
              'Named, with the keys laid before: ' + '; '.join(f"{g['name']} {g['named']}" for g in named) + '. Not named: ' + ('; '.join(g['name'] for g in gs if not g['closing']) or 'none') + '.']
             if named else [])

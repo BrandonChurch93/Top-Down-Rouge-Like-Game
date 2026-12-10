@@ -53,6 +53,9 @@
 //   --into pounce:2:10:10               also an attack's RECOVERY AND THE OPENING the loop plays after it (dev.ts, into): as built, and by the
 //                                      page's two trials of which keys the recovery shows (so many kept; no code of the game draws them),
 //                                      a cell every so many ticks, so many cells a row: into-<way>-<window>-1x.png
+//   --as-before on                  a body that names a recovery into its opening (big.ts, BigClips.openInto) is drawn by the page WITH NO COUNT
+//                                      NAMED, as the painter drew it before (dev.ts, before): the stills, the strips and the clip of BEFORE, for a
+//                                      sheet or a film of before beside after from one tree; the facts say `asBefore`
 //   --into-all 4:la1+la6                also, of EVERY giant the page holds whose pack is entered (of the lands named alone; all where none is),
 //                                      its ADDED ATTACK'S RECOVERY INTO THE OPENING KEY BY KEY, AS BUILT (dev.ts, giants, intoKeys): a cell a key of
 //                                      the recovery, so many of the opening, one of the walk: <out>/into-all/<look>-<window>-1x.png (into-all-sheet.py)
@@ -164,6 +167,8 @@ const SAYS = ELITE ? 'elite' : 'fight';
 /** The name of what this run writes: the fight's number, or the elite's moment. */
 // --reduce-motion on: the browser says the device asks for reduced motion, which the game's `reduce_motion` at `auto` reads before its first frame (src/app/game.ts)
 const CALM = a['reduce-motion'] === 'on';
+/** --as-before on: every body the page shows is drawn with no recovery into its opening named (dev.ts, before). */
+const AS_BEFORE = a['as-before'] === 'on';
 const TAG = ELITE ? `elite-${M_PHASE}` : `fight${FIGHT}`;
 /** The ground of the strips: the page's own flat colour (the median of FX7-1's grass, as /root/bodies_builder's strips have it). */
 const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
@@ -263,6 +268,7 @@ try {
     // the fight asked: step to its warning (a fight stands, its number is the one asked)
     let seen = -1;
     let warning = null;
+    if (AS_BEFORE) await page.evaluate(() => window.bigDev.before(true));
     if (ELITE) await page.evaluate(([id]) => window.bigDev.pick(id), [ELITE]);
     for (let k = 0; k <= (ELITE ? 0 : FIGHT); k++) {
       if (k > 0) await until(page, info.steps, (f) => f === null);
@@ -432,7 +438,8 @@ try {
     }
     // --into: an attack's recovery and the opening the loop plays after it, as built and by the page's own trials (dev.ts, into), a strip each at 1x
     if (INTO) {
-      for (const way of ['built', 'low', 'late']) {
+      // the page's trials are of a body that names no count (dev.ts, into): one that names its own is shown as built alone
+      for (const way of giant.into === null ? ['built', 'low', 'late'] : ['built']) {
         const f = await page.evaluate(([w, c, k, e]) => window.bigDev.into(w, c, k, e), [way, INTO.card, INTO.kept, INTO.every]);
         const s = await page.evaluate(([m, px, g, n, room]) => window.bigDev.strip(m, px, 1, g, n, 1, room, true), [f.moments, pxPerL, GROUND, INTO.perRow, FALL_ROOM]);
         const out = `${OUT}/into-${way}-${name}-1x.png`;
@@ -531,7 +538,7 @@ try {
   }
   if (probeS <= 0 && keysS === 0) {
     const pack = JSON.parse(readFileSync(at(`${PACK_DIR}/la1/pack.json`), 'utf8'));
-    writeFileSync(at(`${OUT}/FACTS-${TAG}.json`), JSON.stringify({ browser: version, drawing, replay: REPLAY, pack: PACK_DIR, wall: WALL, fight: ELITE ? null : FIGHT, elite: ELITE || null, moment: [M_PHASE, M_ATTACK, M_SHARE], nth: NTH, seen: seenSaid, topStrip: SEEN ? TOP : null, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
+    writeFileSync(at(`${OUT}/FACTS-${TAG}.json`), JSON.stringify({ browser: version, drawing, replay: REPLAY, pack: PACK_DIR, wall: WALL, fight: ELITE ? null : FIGHT, elite: ELITE || null, moment: [M_PHASE, M_ATTACK, M_SHARE], asBefore: AS_BEFORE, nth: NTH, seen: seenSaid, topStrip: SEEN ? TOP : null, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
   }
   console.log(`big still: ${version}, ${drawing}`);
 } finally {
