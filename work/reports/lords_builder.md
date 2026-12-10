@@ -3,6 +3,61 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## THE SHARDS OF A CARRIER THAT DIES INSIDE THEIR WARNING (the lead's ld5zc): handed in; branch agent/shards-death over agent/lords-named c1248b72
+
+Written 3:07 PM MT, Dec 10, 2026 (clock read by the shell). The journal below holds the pieces. This is the close.
+
+THE RULE NOW (the lead's ruling on ENEMIES-behaviours.md l.37, l.517, l.571, l.576)
+- A living carrier (Snow Stalker, Rime Javelineer, the giant) that is killed or taken off inside the warning
+  of its shards loses them. The marks go as spent. No shard flies.
+- Shards already released fly on.
+- The Shatter Wisp's shards stand as before. Its attack is its own death.
+
+WHAT A PLAYER SEES: the three warning lines of a carrier he kills in time go out at once, and nothing strikes.
+
+THE FAILING TESTS THAT WERE FIRST
+- The bosses' builder's tests/sim/boss/giant-death-land-rule.test.ts on 84f83203: 1 failed of 2.
+- Mine, tests/sim/enemies/shards-death.test.ts on the old rule (5cfd296f): 12 failed of 22.
+
+PICKS (4)
+- src/sim/enemies/shards.ts: a carrier taken off the field with no death loses them too
+  (ENEMIES-behaviours.md l.37).
+- tests/lands/la5/boss-cards.ts: nothing asked of the way ridden in a signature's beat (ENEMIES-bosses.md l.161).
+- tests/lands/la5/boss-cards.ts: the strides of a card's own strike left out (ENEMIES-bosses.md l.154).
+- tests/lands/la5/elite-cards.test.ts: the steps of the fresh grace of a return left out of the band's
+  clause, and held by a new test (ENEMIES-elites.md l.18).
+
+THE STORED RIDES, PLAYED. tests/capture/players-ride.test.ts on b07e5199, run alone: 35 tests, 34 passed,
+1 failed; 1158.21 s. The one is judged/la1-10-all-seed-20261203-ipad.json, at checkpoint 182 of 187.
+It is NOT moved by this cure. MEASURED, that one ride played on four other heads: main 57b00891 passes;
+my merge 4496762c passes; agent/lords-nine 5acc37a8 fails; agent/lords-named c1248b72 fails. The played hash
+is the same on the three that fail. It is the ride the card row O2565 (f5d088e9) moves, named in the
+section of the ninth row below. So: THIS CURE MOVES NO STORED RIDE OF replays/ OR judged/. No stored ride
+starts in Land 5 (start.level read from the 23 files: LA1.1, LA1.5, LA1.8, LA1.10, LA7.5).
+THE RIDES OF LAND 5 IT MOVES are test rides, made by the tests as they run: LA5.3 of boss-cards-ride-1 and
+the veteran's LA5.6 of elite-cards. Their three pins are narrowed in piece 3. The bosses' builder's wide
+ride of LA5.2 (his attachment, not a stored file) is the ride of his red.
+
+MEASURED, each run alone (the journal has the times)
+- shards-death, giant-death-land-rule, shatter-shards: 3 files, 67 passed, 0 failed.
+- tests/sim/enemies whole with tests/engine-math.test.ts and tests/no-clock.test.ts: 215 files passed;
+  5972 passed, 3 expected fail, 1 skipped, 1 todo, 0 failed.
+- tests/lands/la5, tests/tools/skips.test.ts, eight files of tests/sim/boss, shards-death, shatter-shards:
+  26 files passed; 626 passed, 2 expected fail, 36 skipped, 0 failed.
+- node tools/skips.mjs --check: exit 0. tsc --noEmit: no error outside tests/world/effects.
+NOT RUN: the whole npm test; the build; the rest of tests/capture; tests/sim/boss/lords on this head; the
+rest of tests/sim/boss; tests/world.
+
+OPEN, named
+- A row to the keeper for the elites' builder: a Caller that came back walks at Slow inside her band in the
+  fresh grace of her return. The plan does not say she holds her band in it. My pick: the reading narrowed,
+  the rule untouched.
+- The data's reader (pb41, 2:50 PM MT, STATED): c1248b72 knots with the sample's 460cc2bd in archon.ts,
+  queen.ts and sovereign.ts. Not cured here.
+- The rider and field's builder (2:51 PM MT, STATED): tests/lands/la5/boss-cards-ride-2.test.ts is red on
+  his ac42d558, in the Ice-Caltrop Toss's ring. Not read yet. Next.
+DISK: 5682 MB free.
+
 ## JOURNAL: where the piece of ld5zc stands (the shards of a carrier that dies inside their warning)
 
 Written 1:28 PM MT, Dec 10, 2026 (clock read by the shell). The platform ended my turn about 1:24 PM MT (the
