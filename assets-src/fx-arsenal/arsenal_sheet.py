@@ -107,6 +107,8 @@ def main():
                 span = '' if c['span'] == 'the starter alone' else f" (NOT alone: {c['span']})"
                 lines.append((f"step {c['show']}" + (f" (the strike of step {c['picked']})" if c['show'] != c['picked'] else '') + f", rank {c['rank']}{span}; "
                               f"{c['liveShapes']} live of {c['shapesListed']} listed, {c['whollyIn']} wholly in the cell: {' '.join(c['kinds'])}", small, DIM))
+                if not c['how'].startswith('the knight and'):
+                    lines.append((c['how'], small, DIM))
                 if c['span'] != 'the starter alone':
                     for part in wrapped(probe, 'carried: ' + held_words(c['held'], weapons), small, tile_w):
                         lines.append((part, small, DIM))
@@ -151,7 +153,7 @@ def main():
         'proved': {'cells': len(cells), 'noTwoEqual': True, 'everyCellAsLargeAsItsCut': True, 'everyPageCleanAndOfTheHead': True,
                    'theLinesOfTheTwins': 'worked from the rules\' shape and the view of the step, not measured on the still'},
         'weaponsWithNoLiveShape': [c['weapon'] for c in none],
-        'cells': [{k: c[k] for k in ('number', 'weapon', 'shown', 'span', 'picked', 'show', 'run', 'liveShapes', 'shapesListed', 'whollyIn', 'form', 'rank', 'held', 'kinds',
+        'cells': [{k: c[k] for k in ('number', 'weapon', 'shown', 'span', 'picked', 'show', 'run', 'liveShapes', 'shapesListed', 'whollyIn', 'form', 'rank', 'held', 'kinds', 'how',
                                      'stepsWithALiveShape', 'stepsOfTheRide', 'cut', 'knightAt', 'per', 'page', 'sha256')} | {'verdict': verdicts.get(c['weapon'])} for c in cells],
         'leaves': made,
     }

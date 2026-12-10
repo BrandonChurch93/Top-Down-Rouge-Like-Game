@@ -9,9 +9,12 @@ lines, so that an eye can set the look against what hits.
 
 ONE browser at a time, a weapon after a weapon. Writes <weapon>.png, <weapon>.twin.png and cells.json.
 
-THE CUT: CELL px square of the window, never drawn larger than its file. Its middle stands LIFT over the
-knight's place on the ground (his picture in the middle), then half way toward the middle of the weapon's live
-shapes, no farther than REACH px on either axis, so that the knight is whole in every cell.
+THE CUT: CELL px square of the window, never drawn larger than its file. Three cases, said in each cell's
+record (`how`): (1) the knight's picture and every live shape of the weapon fit: the cell stands on the middle
+of both; (2) they do not, but the live shapes fit alone: the shapes whole, the cell drawn toward the knight as
+far as they stay whole; (3) the shapes are larger than a cell (a beam): the knight whole, the cell's middle LIFT
+over his place on the ground and half way toward the shapes' middle, no farther than REACH px on either axis.
+The whole still of each weapon is kept beside the cells (whole/), so that a cut made anew costs no browser.
 THE TWIN'S LINES are WORKED from the rules' shape and the view of that step (the scan's track), not measured on
 the still: a live shape cyan, a tell pale and thin, a small cross at the knight's place on the ground, worked the
 same way, so that the eye can check the working against his picture. A shape that runs out of the cell is cut by
@@ -31,6 +34,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 CELL = 440       # PICK, px of the window: the knight whole and a shape of the first rank about him
 REACH = 100      # PICK, px: how far the cell's middle may leave the knight toward the shapes
 LIFT = 0.4       # PICK, L: as assets-src/fx-curse/rooted_stills.py l.28
+HIM = (70, 120, 30)   # PICK, px: the knight's picture about his place on the ground: half its width, its height over it, its depth under it
+EDGE = 10        # PICK, px: the least room between a shape and the cell's edge
 LIVE = (0, 255, 255)
 TELL = (236, 232, 220)
 
@@ -77,25 +82,43 @@ def main():
         if m.get('none'):
             cells.append({'weapon': m['weapon'], 'number': m['number'], 'shown': m['shown'], 'none': True})
             continue
-        tmp = os.path.join(out, f"tmp-{m['weapon']}")
-        r = subprocess.run(['node', 'assets-src/fx-pyre/pyre_views.mjs', '--replay', m['ride'], '--window', m['window'], '--steps', str(m['show']), '--out', tmp],
-                           cwd=ROOT, capture_output=True, text=True)
-        if r.returncode != 0:
-            raise SystemExit(f"arsenal stills: the view of {m['ride']} failed:\n{r.stdout[-1500:]}\n{r.stderr[-1500:]}")
-        views = json.load(open(os.path.join(ROOT, tmp, 'views.json')))
-        page = {k: views[k] for k in ('commit', 'dirty', 'made', 'browser', 'drawing')}
-        im = Image.open(os.path.join(ROOT, tmp, f"s{m['show']}.png")).convert('RGB')
+        whole = os.path.join(ROOT, out, 'whole', f"{m['weapon']}-s{m['show']}.png")
+        if not os.path.exists(whole):
+            tmp = os.path.join(out, f"tmp-{m['weapon']}")
+            r = subprocess.run(['node', 'assets-src/fx-pyre/pyre_views.mjs', '--replay', m['ride'], '--window', m['window'], '--steps', str(m['show']), '--out', tmp],
+                               cwd=ROOT, capture_output=True, text=True)
+            if r.returncode != 0:
+                raise SystemExit(f"arsenal stills: the view of {m['ride']} failed:\n{r.stdout[-1500:]}\n{r.stderr[-1500:]}")
+            views = json.load(open(os.path.join(ROOT, tmp, 'views.json')))
+            os.makedirs(os.path.dirname(whole), exist_ok=True)
+            shutil.move(os.path.join(ROOT, tmp, f"s{m['show']}.png"), whole)
+            json.dump({k: views[k] for k in ('commit', 'dirty', 'made', 'browser', 'drawing')}, open(whole + '.json', 'w'))
+            shutil.rmtree(os.path.join(ROOT, tmp))
+        page = json.load(open(whole + '.json'))
+        im = Image.open(whole).convert('RGB')
         W, H = im.size
         cam = m['view']
         per, pery = W / cam['w'], H / cam['h']
         px = lambda p: (W / 2 + (p[0] - cam['x']) * per, H / 2 + (p[1] - cam['y']) * pery)
         kx, ky = px(m['knight'])
         live = [x['shape'] for x in m['shapes'] if x['phase'] == 'live']
-        cx = sum(px(middle(s))[0] for s in live) / len(live)
-        cy = sum(px(middle(s))[1] for s in live) / len(live)
-        clamp = lambda v: max(-REACH, min(REACH, v))
-        mx = kx + clamp((cx - kx) / 2)
-        my = ky - LIFT * per + clamp((cy - ky) / 2)
+        pts = [px(p) for s in live for ring in outline(s) for p in ring]
+        sx0, sy0, sx1, sy1 = min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts)
+        him = (kx - HIM[0], ky - HIM[1], kx + HIM[0], ky + HIM[2])
+        ux0, uy0, ux1, uy1 = min(sx0, him[0]), min(sy0, him[1]), max(sx1, him[2]), max(sy1, him[3])
+        room = CELL - 2 * EDGE
+        if ux1 - ux0 <= room and uy1 - uy0 <= room:
+            how, mx, my = 'the knight and the live shapes whole', (ux0 + ux1) / 2, (uy0 + uy1) / 2
+        elif sx1 - sx0 <= room and sy1 - sy0 <= room:
+            # the shapes whole, and the cell drawn toward him as far as they stay whole
+            how = 'the live shapes whole, the knight not whole in the cell'
+            lean = lambda lo, hi, k: min(max(k, hi + EDGE - CELL / 2), lo - EDGE + CELL / 2)
+            mx, my = lean(sx0, sx1, kx), lean(sy0, sy1, ky - LIFT * per)
+        else:
+            how = 'the knight whole, the live shapes larger than the cell'
+            clamp = lambda v: max(-REACH, min(REACH, v))
+            mx = kx + clamp(((sx0 + sx1) / 2 - kx) / 2)
+            my = ky - LIFT * per + clamp(((sy0 + sy1) / 2 - ky) / 2)
         x0 = min(max(int(round(mx - CELL / 2)), 0), W - CELL)
         y0 = min(max(int(round(my - CELL / 2)), 0), H - CELL)
         cut = im.crop((x0, y0, x0 + CELL, y0 + CELL))
@@ -113,11 +136,10 @@ def main():
         d.line([(gx, gy - 7), (gx, gy + 7)], fill=(255, 255, 255), width=1)
         cut.save(os.path.join(ROOT, out, f"{m['weapon']}.png"))
         twin.save(os.path.join(ROOT, out, f"{m['weapon']}.twin.png"))
-        shutil.rmtree(os.path.join(ROOT, tmp))
         cells.append({**{k: v for k, v in m.items() if k not in ('view',)}, 'file': f"{m['weapon']}.png", 'twin': f"{m['weapon']}.twin.png", 'page': page,
-                      'windowPx': [W, H], 'per': per, 'cut': [x0, y0, CELL, CELL], 'knightAt': [gx, gy], 'shapesListed': len(m['shapes']), 'whollyIn': wholly,
+                      'windowPx': [W, H], 'per': per, 'cut': [x0, y0, CELL, CELL], 'how': how, 'knightAt': [gx, gy], 'shapesListed': len(m['shapes']), 'whollyIn': wholly,
                       'sha256': hashlib.sha256(cut.tobytes()).hexdigest()})
-        print(f"arsenal stills: {m['number']:>2} {m['weapon']}: step {m['show']}, the page of {page['commit'][:8]} (dirty: {page['dirty']}), {wholly} of {len(m['shapes'])} shapes wholly in the cell", flush=True)
+        print(f"arsenal stills: {m['number']:>2} {m['weapon']}: step {m['show']}, the page of {page['commit'][:8]} (dirty: {page['dirty']}), {wholly} of {len(m['shapes'])} shapes wholly in the cell; {how}", flush=True)
     json.dump({'level': src['level'], 'window': src['window'], 'seed': src['seed'], 'after': src['after'], 'cell': CELL, 'reach': REACH, 'lift': LIFT, 'cells': cells},
               open(os.path.join(ROOT, out, 'cells.json'), 'w'))
     print(f'arsenal stills: {len([c for c in cells if not c.get("none")])} cells of {len(cells)} weapons')
