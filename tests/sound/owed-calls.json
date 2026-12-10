@@ -52,7 +52,6 @@
     "S032 app.screen ending",
     "S033 app.screen credits",
     "U003 app.notice ",
-    "U008 app.focusMove ",
     "U009 app.press gold",
     "U010 app.press iron",
     "U011 app.press tab",

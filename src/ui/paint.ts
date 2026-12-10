@@ -36,10 +36,10 @@ import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTe
 import styles from '../data/ui/styles.json';
 import { artSprite } from './art-fill';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
-import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
+import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type HeldOff, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
-import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
+import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellOf, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { wholeBox } from './whole-px';
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
@@ -1006,6 +1006,12 @@ export class Shaped extends Container {
     this.by = new AlphaMask({ mask: shape });
     this.addEffect(this.by);
   }
+  /** The shape, out of this holder and no longer its mask: the well of a bar is kept (`ScreenPainter.wellOver`); the holder is then let go. */
+  release(): Container {
+    this.removeEffect(this.by);
+    this.removeChild(this.shape);
+    return this.shape;
+  }
 }
 
 /**
@@ -1222,7 +1228,9 @@ const CHANNELS = 4;
  * The picture of a ground that fades round a middle (compose.ts `Radial`), over the item's rect: a square of
  * dots, each the gradient's colour at the dot's middle, as a page draws it (the colours are mixed with their
  * strength laid in, so a clear stop pulls no colour of its own into the fade). The bytes carry the strength laid
- * in; made of bytes, so it asks no canvas.
+ * in; made of bytes, so it asks no canvas. A ground that is held off an oval (compose.ts `Radial.hold`) lays
+ * nothing on a dot whose middle is inside the oval's clear radii, is whole at and past its whole radii, and
+ * comes in evenly between the two along the line from the oval's middle.
  */
 export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): Uint8Array {
   const bytes = new Uint8Array(side * side * CHANNELS);
@@ -1239,7 +1247,8 @@ export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): U
       if (t >= last.at) { from = last; to = last; }
       else if (t > first.at) for (let i = 1; i < laid.length; i += 1) if (t <= laid[i]!.at) { from = laid[i - 1]!; to = laid[i]!; break; }
       const share = to.at > from.at ? (t - from.at) / (to.at - from.at) : 0;
-      const mix = (a: number, b: number): number => a + (b - a) * share;
+      const kept = glow.hold === undefined ? 1 : keptBy(glow.hold, rect.x + ((col + 1 / 2) / side) * rect.width, rect.y + ((row + 1 / 2) / side) * rect.height);
+      const mix = (a: number, b: number): number => (a + (b - a) * share) * kept;
       const at = (row * side + col) * CHANNELS;
       bytes[at] = Math.round(mix(from.r, to.r));
       bytes[at + 1] = Math.round(mix(from.g, to.g));
@@ -1248,6 +1257,19 @@ export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): U
     }
   }
   return bytes;
+}
+
+/**
+ * The share of a held ground's strength a point keeps (compose.ts `HeldOff`): nothing inside the clear oval, all of
+ * it at and past the whole one, and between them the share of the way from the one to the other along the line
+ * from the middle (the point is `inner` clear radii and `outer` whole radii out, so the clear oval's edge lies
+ * 1 / inner of the way to the point and the whole one's 1 / outer).
+ */
+function keptBy(hold: HeldOff, x: number, y: number): number {
+  const inner = Math.hypot((x - hold.centre.x) / hold.clear.x, (y - hold.centre.y) / hold.clear.y);
+  if (inner <= 1) return 0;
+  const outer = Math.hypot((x - hold.centre.x) / hold.whole.x, (y - hold.centre.y) / hold.whole.y);
+  return outer >= 1 || outer >= inner ? 1 : (outer * (inner - 1)) / (inner - outer);
 }
 
 type Laid4 = { at: number; a: number; r: number; g: number; b: number };
@@ -1316,7 +1338,8 @@ function inBox(rect: Rect, ground: Radial | Wash): string {
   const DIGITS = 6;
   const near = (n: number): number => Number(n.toFixed(DIGITS));
   const px = (p: { x: number; y: number }) => [near((p.x - rect.x) / rect.width), near((p.y - rect.y) / rect.height)];
-  const one = (layer: Radial | Sweep) => ('radii' in layer ? ['r', px(layer.centre), near(layer.radii.x / rect.width), near(layer.radii.y / rect.height), layer.stops] : ['s', px(layer.from), px(layer.to), layer.stops]);
+  const held = (hold: HeldOff | undefined) => (hold === undefined ? [] : [px(hold.centre), near(hold.clear.x / rect.width), near(hold.clear.y / rect.height), near(hold.whole.x / rect.width), near(hold.whole.y / rect.height)]);
+  const one = (layer: Radial | Sweep) => ('radii' in layer ? ['r', px(layer.centre), near(layer.radii.x / rect.width), near(layer.radii.y / rect.height), layer.stops, ...held(layer.hold)] : ['s', px(layer.from), px(layer.to), layer.stops]);
   return JSON.stringify('layers' in ground ? [ground.layers.map(one), ground.ground] : one(ground));
 }
 
@@ -1598,6 +1621,18 @@ export class ScreenPainter {
   private glows = new Map<string, Texture>();
   private glowsUsed = new Set<string>();
   /**
+   * THE WELL OF A BAR IS PUT TOGETHER ONCE AND KEPT (row O1664 of work/OWED.md; tests/ui/bar-well-kept.test.ts,
+   * floor reader 4's red): the shapes of the wells of the screen that stands, each in its holder (`wellsOn`),
+   * and between a screen let go and the one laid after it the shapes taken out of their holders, by the well
+   * they are the shape of (`wellsIdle`: the register's laying of it, whole, so a well in another place or of
+   * another size is another well). A bar that stands in the screen laid after takes its own shape again
+   * (`wellOver`); a shape no bar took is let go (`drain`).
+   */
+  private wellsOn: Shaped[] = [];
+  private wellsIdle = new Map<string, Container[]>();
+  /** The well a kept shape is the shape of, and the picture it was made with: a picture loaded anew makes a new shape. */
+  private readonly wellKept = new WeakMap<Container, { key: string; texture: Texture }>();
+  /**
    * WHAT WAS MADE AHEAD OF A SCREEN (`ahead`): every word made then, on the stage or off it (`aheadWords`);
    * those of them that lie off the stage, by their label (`aheadIdle`); the fading grounds, by their keys of
    * `glows` (`aheadGlows`). While a screen is laid ahead the kit hears nothing of it (`quiet`).
@@ -1802,6 +1837,15 @@ export class ScreenPainter {
       if (child instanceof Faded || child instanceof Ended) { child.removeEffect(child.by); for (const inner of child.removeChildren()) free(inner); }
       put(child);
     };
+    // The wells come out of their holders before the holders are let go with what they hold (O1664).
+    for (const holder of this.wellsOn) {
+      const shape = holder.release();
+      const key = this.wellKept.get(shape)!.key;
+      const idle = this.wellsIdle.get(key) ?? [];
+      idle.push(shape);
+      this.wellsIdle.set(key, idle);
+    }
+    this.wellsOn = [];
     for (const child of this.root.removeChildren()) free(child);
     this.holders = [];
     this.used.clear();
@@ -1905,7 +1949,9 @@ export class ScreenPainter {
       // multiplies the holder by the shape's alpha, so the two are made clear as one picture (a fill made clear
       // alone under a whole rim, or each made clear by itself, shows the track's dark row by the share it is clear).
       if (shape !== null && rim !== null) shape.alpha = item.alpha;
-      const inWell = shape !== null ? [new Shaped(shape, rim !== null ? [...made, rim.over()] : made)] : made;
+      const held = shape !== null ? new Shaped(shape, rim !== null ? [...made, rim.over()] : made) : null;
+      if (held !== null) this.wellsOn.push(held);
+      const inWell = held !== null ? [held] : made;
       const flipped = item.kind !== 'text' && item.flip !== undefined ? [mirrored(item.rect, item.flip, inWell)] : inWell;
       const drawn = item.turn !== undefined ? [turned(item.about ?? { x: item.rect.x + item.rect.width / 2, y: item.rect.y + item.rect.height / 2 }, item.turn, flipped)] : flipped;
       if (item.clip !== undefined) into.addChild(new Cut(item.clip, drawn));
@@ -1938,10 +1984,12 @@ export class ScreenPainter {
       // A ground that fades round a middle: its own picture, made of bytes.
       if (item.kind === 'rect' && item.glow !== undefined) { add(item, [this.glow(item.rect, item.glow, item.alpha)]); continue; }
       if ((item.kind === 'rect' || item.kind === 'ellipse') && item.wash !== undefined) { add(item, [this.glow(item.rect, item.wash, item.alpha)]); continue; }
-      // A fill under its track's rim is painted whole in its grown box; the rim goes into its holder with it.
-      const rim = item.kind === 'rect' ? this.rimOver(item) : null;
-      const painted = item.kind === 'rect' ? this.painted(rim !== null ? { ...item, rect: rim.rect, alpha: 1 } : item) : null;
-      if (painted !== null) { add(item, painted, rim); continue; }
+      // A fill lies in its track as the track is drawn (`inTrack`), and under its track's rim it is painted whole
+      // in its grown box; the rim goes into its holder with it.
+      const fill = item.kind === 'rect' ? this.inTrack(item) : item;
+      const rim = fill.kind === 'rect' ? this.rimOver(fill) : null;
+      const painted = fill.kind === 'rect' ? this.painted(rim !== null ? { ...fill, rect: rim.rect, alpha: 1 } : fill) : null;
+      if (painted !== null) { add(fill, painted, rim); continue; }
       // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
       const stroked = item.kind === 'rect' ? this.stroked(item, items[i + 1]) : null;
       if (stroked !== null) { add(item, [stroked.drawn]); if (stroked.ring) i += 1; continue; }
@@ -2212,11 +2260,19 @@ export class ScreenPainter {
       this.aheadIdle.set(label, kept);
     }
     this.pool.clear();
+    // A well no bar of the screen laid took again is let go (O1664: kept while its bar stands, no longer).
+    for (const list of this.wellsIdle.values()) for (const shape of list) shape.destroy({ children: true });
+    this.wellsIdle.clear();
     for (const [key, crop] of this.crops) {
       if (this.used.has(key)) continue;
       crop.destroy(false);
       this.crops.delete(key);
     }
+  }
+
+  /** A fill in its track as the track is drawn (`fillDrawn`), by the register this painter draws by. */
+  private inTrack<T extends Exclude<Item, { kind: 'text' }>>(item: T): T {
+    return fillDrawn(this.kit.register, item);
   }
 
   /**
@@ -2233,8 +2289,19 @@ export class ScreenPainter {
     const texture = laid === null ? undefined : this.kit.texture(laid.address);
     const rim = rimOf(this.kit.register, track.piece, on);
     if (laid === null || texture === undefined || (rim !== null && this.kit.texture(rim.address) === undefined)) return null;
+    // The well this bar had in the screen let go, made with the picture that stands, is its well again (O1664).
+    const key = JSON.stringify(laid);
+    const idle = this.wellsIdle.get(key);
+    const at = idle?.findIndex((one) => this.wellKept.get(one)!.texture === texture) ?? -1;
+    if (idle !== undefined && at !== -1) {
+      const [kept] = idle.splice(at, 1);
+      // The strength a fill under a rim laid on it is the laying's, not the well's (`add`).
+      kept!.alpha = 1;
+      return kept!;
+    }
     const shape = pictureOf(laid, texture);
     shape.label = `${laid.part}:well`;
+    this.wellKept.set(shape, { key, texture });
     return shape;
   }
 
@@ -2706,6 +2773,8 @@ export class ScreenPainter {
     // A guest is its owner's: taken out before the root is let go with all it holds.
     for (const { layer } of this.guests.values()) layer.parent?.removeChild(layer);
     this.guests.clear();
+    // The wells that stand are let go with the root, in their holders.
+    this.wellsOn = [];
     this.root.destroy({ children: true });
   }
 }
@@ -2755,6 +2824,29 @@ function boxDrawn(register: KitRegister, piece: Piece | undefined, rect: Rect): 
   if (lay(register, piece, rect).kind !== 'slices') return rect;
   const to = wholeBox(rect);
   return to === rect || lay(register, piece, to).kind !== 'slices' ? rect : to;
+}
+
+/**
+ * A FILL LIES IN ITS TRACK AS THE TRACK IS DRAWN (tests/ui/fill-whole-px.test.ts, tests/ui/fill-in-track-walk.test.ts;
+ * the kit builder's finding of Dec 10, 2026: one dark row of the track's floor under a full slider's fill, since
+ * the tracks stand on whole pixels). The composer gives a fill the well of its track's box as the box came
+ * (./compose.ts); the track, the shape of its well and its rim are drawn on the box of whole pixels
+ * (`boxDrawn`). So the fill is laid from the one well into the other, side for side: a side on the well's wall
+ * stands on the wall as drawn (and is grown under the rim there, `fillUnder`), and a bar's own end stands at
+ * its own share of the run. The item itself where it names no track, or its track is drawn on its box as it came.
+ */
+export function fillDrawn<T extends Exclude<Item, { kind: 'text' }>>(register: KitRegister, item: T): T {
+  const track = trackOf(item);
+  if (track === undefined) return item;
+  const on = boxDrawn(register, track.piece, track.rect);
+  if (on === track.rect) return item;
+  const from = wellOf(register, track.piece, track.rect);
+  const to = wellOf(register, track.piece, on);
+  if (!(from.width > 0) || !(from.height > 0)) return item;
+  const across = (x: number): number => to.x + ((x - from.x) / from.width) * to.width;
+  const down = (y: number): number => to.y + ((y - from.y) / from.height) * to.height;
+  const [x, y] = [across(item.rect.x), down(item.rect.y)];
+  return { ...item, rect: { x, y, width: across(item.rect.x + item.rect.width) - x, height: down(item.rect.y + item.rect.height) - y } };
 }
 
 /** A picture laid as the register lays it: by its slices or whole, turned where the row is. */

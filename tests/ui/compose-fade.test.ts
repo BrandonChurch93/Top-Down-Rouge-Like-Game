@@ -18,12 +18,15 @@ import { patience } from './fit/patience';
 /** Less than this of a pixel is the arithmetic's own. */
 const NEAR = 1e-6;
 
-function composed(file: LayoutFile): { out: Composed; pxPerUnit: number } {
+function composed(file: LayoutFile, stood: boolean = false): { out: Composed; pxPerUnit: number } {
   const family = file.shape as Family;
   const ref = referenceSize(family);
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
   const lay = layoutWindow(win);
-  return { out: compose(file, lay, { overScene: false, words, nameOf, deviceScale: win.deviceScale }), pxPerUnit: lay.pxPerUnit };
+  // WHERE THE RECORD'S ROW STOOD (`scroll_x`, src/ui/layouts.ts): the composer tells a fade at the sides where more of
+  // the row lies where the page's place stands it (row O2662), so a file is asked with its row where its record stood it.
+  const scroll = stood ? Object.fromEntries(everyElement(file).map(({ el }) => el).filter((el: LayoutElement) => Array.isArray(el.fade) && el.scroll_x !== undefined).map((el) => [el.name, el.scroll_x! * lay.pxPerUnit])) : {};
+  return { out: compose(file, lay, { overScene: false, words, nameOf, deviceScale: win.deviceScale, scroll }), pxPerUnit: lay.pxPerUnit };
 }
 /** The fades told in what was composed, each once, with how many things carry it. */
 function fadesOf(out: Composed): Map<Fade, number> {
@@ -80,7 +83,7 @@ describe('the fade of a row that scrolls sideways', () => {
     for (const screen of screenFolders()) {
       for (const held of layoutsOf(screen)) {
         const asked = everyElement(held.file).map(({ el }) => el).filter((el: LayoutElement) => Array.isArray(el.fade) && (el.fade[0] > 0 || el.fade[1] > 0));
-        const { out, pxPerUnit } = composed(held.file);
+        const { out, pxPerUnit } = composed(held.file, true);
         const fades = fadesOf(out);
         if (asked.length === 0) { expect(fades.size, `${screen}/${held.name}`).toBe(0); plain += 1; continue; }
         files += 1;

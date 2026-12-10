@@ -20,6 +20,7 @@ import { chestFile, pctOf } from '../ui/chest-extras';
 import { dangerOnBorder } from '../ui/border-danger';
 import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
+import { screens as REVIVE_SCREENS } from '../ui/binders/revive_prompt';
 import { barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
 import { thinUnder } from '../ui/slots-thin';
 import { markerBodies, smallBarParts } from '../ui/small-bar-part';
@@ -66,7 +67,7 @@ import { HeardSession, createSoundDoor } from './sound-door';
 import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { Focus, listens, oneEach, tabbed, takeIntent } from './inputs/intents';
-import { alongOf, barDragged, carriedFrom, barPressed, dragged, openedAt, placesFor, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
+import { alongOf, barDragged, carriedFrom, barPressed, dragged, openedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
@@ -83,6 +84,7 @@ import { crossFade } from '../ui/cross-fade';
 import { CHEST_SHOW_SEATS, chestShowLayers, chestShowPaint, chestShowShares, chestShowShown, coinPictures } from './chest-show-paint';
 import type { ChestShowLayers } from './chest-show-paint';
 import { HAND_DEPTHS, RANK_WORDS } from '../ui/hand-moment';
+import { revivePatch } from '../ui/revive-patch';
 import type { RunUiFacts } from '../ui/run-moments';
 import type { StickCircle } from './stick-look';
 import { TapWatch } from './inputs/tap';
@@ -148,6 +150,21 @@ export interface AppGame extends Game {
    * screen showing waits for its file or its pictures.
    */
   lists(): ListBox[];
+  /**
+   * The fades told on what is composed, each once: the window's box and how far in its row fades at its left and
+   * at its right, in the canvas's pixels (src/ui/compose.ts `Fade`). A door for the checks (floor reader 8's
+   * tests/app/codex-chips-page-check.mjs, row O2662: the fade stands at the side where the row has more): it
+   * reads what is laid and changes nothing. None while the screen showing waits for its file or its pictures.
+   */
+  fades(): { x: number; y: number; width: number; height: number; left: number; right: number }[];
+  /**
+   * A control as it stands composed, or null where the screen has none of the name: its DRAWN box (`controls()`
+   * tells the hit box, which ends at a window's edge and is grown to a touch side), the list that holds it, how
+   * far that list must have moved to show it whole (null where it asks none), whether a window cuts it, whether
+   * it waits out of sight, whether it is the one picked. A door for the checks (the same check, row O2663 (b):
+   * a chip pressed stands whole in sight after): it reads what is laid and changes nothing.
+   */
+  placed(id: string): { x: number; y: number; width: number; height: number; list: string | null; reach: number | null; cut: boolean; unseen: boolean; picked: boolean } | null;
   /**
    * Every making of the hand's painting ahead since the page began (src/app/hand-ahead.ts), for a check of the
    * built page: the rules' step it fell at, whether the ride's clock ran in its picture, whether the hand stood.
@@ -466,6 +483,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let scrollAt: Record<string, number> = {};
   /** The control the lists were last moved for (screen, moment, id): the focus is followed once as it comes to a control. */
   let followed: string | null = null;
+  /**
+   * The control a press acted on and the screen it stood on, until the screen composed after the press has been
+   * asked for its place, once (rows O65 and O2663; src/app/inputs/lists.ts `pressedAt`): a press that opens
+   * another screen brings nothing there, though a control of that screen bear the same id.
+   */
+  let pressed: { id: string; on: string } | null = null;
+  const pressedOn = (id: string | null): void => { pressed = id === null ? null : { id, on: core.screen().id }; };
   /** The screen whose places were last stood for its opening (src/app/inputs/lists.ts `openedAt`): once a screen, as it comes. */
   let openedOn = '';
   let scrollOf = '';
@@ -786,7 +810,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function tendForms(): void {
     forms.picture();
     if (barsLeft > 0) barsLeft -= 1;
-    if (core.state() === null) { formsOwed = false; keptFor = null; return; }
+    // THE PLATE'S FORM IS HELD BEFORE A PRESS CAN BE MADE (row O1494 (A); floor reader 4's page check
+    // tests/app/net-gone-press-check.mjs): R119 (b) lays the plate over the screen when a land does not come at
+    // the press of a ride, and the plate's own form is a file of the site like every layout. Asked for at that
+    // press alone, with the net gone, it did not come either: the Title's picture stayed with its loading line,
+    // no control took a press, and a finger had no way back. While no ride stands it is asked for through the
+    // forms' door (given at once where held; a file that did not come waits on its slowing clock), for the
+    // window's family and the player's Text size, so it stands held by the time a press can refuse a land.
+    if (core.state() === null) { formsOwed = false; keptFor = null; plateForm(); return; }
     const lay = core.layout();
     if (formsOwed) {
       if (forms.state(lay.family, textPct()) === 'held') formsOwed = false;
@@ -1010,6 +1041,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const told = fades ? fade.ui : core.ui();
     const facts = state !== null && state === wholeFor ? atRest(told) : told;
     let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, facts, !core.fixed(), sibling, core.view(), core.flashing());
+    // UNDER THE FALLEN PROMPT THE CLEAR PATCH STANDS ON THE RIDER (row O1381; src/ui/revive-patch.ts, floor reader
+    // 7's; SCREENS-run.md l.1129): the carried ground's clear patch is written with its middle on the rider's ground
+    // pivot as the view shows it, after the binder's work. The ride stands still under the prompt, so the place
+    // holds for as long as the screen is laid.
+    if (!plated && (REVIVE_SCREENS as readonly string[]).includes(screen.id) && state !== null) laid = { ...laid, elements: revivePatch(laid.elements, state.rider.pos, state.view, lay) };
     // The Title's painting and its rider (R132; src/app/title-art.ts): laid where the kit's register holds their
     // rows, on the five screens whose files hold their placeholders, outside a ride alone (the kit holds no
     // painting inside one, and over a ride the placeholder is left out as before, src/ui/compose.ts `overScene`);
@@ -1338,6 +1374,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const opened = openedAt(composed.controls, composed.scrolls, scrollAt);
       if (opened !== null) { scrollAt = opened; refresh(); }
     }
+    // AFTER A PRESS, whichever device pressed: the control pressed is brought whole into its list's view, once, on
+    // the screen as it stands after the press (rows O65 and O2663: a press that grew a list left the row pressed
+    // under the list's foot; a chip pressed while its row's edge cut it stayed cut). A wheel or a drag after it
+    // moves the list freely. Not asked while the screen that stands waits on its file (`stale`: a step of the Text
+    // size asks the file of the next size, and what is composed until it comes is the screen before the press).
+    if (pressed !== null && composed !== null && !stale) {
+      const moved = pressed.on === core.screen().id ? pressedAt(pressed.id, composed.controls, scrollAt) : null;
+      pressed = null;
+      if (moved !== null) { scrollAt = moved; refresh(); }
+    }
     const id = lastDevice === 'pointer' || composed === null ? null : focus.on(core.screen(), controlsNow());
     let on = id === null ? undefined : composed!.controls.find((c) => c.id === id && c.enabled);
     // The keys' and the pad's focus on a control its list does not show whole: the list is moved to it, once as
@@ -1418,6 +1464,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   function intent(i: Intent): void {
     refresh();
+    if (i.kind === 'confirm') pressedOn(focus.peek(core.screen(), controlsNow()));
     takeIntent(core, focus, controlsNow(), i);
   }
   /** The hand that stands, as one word: a key lifted under another hand, or under none, chooses nothing. */
@@ -1455,6 +1502,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (on === undefined || !onHandCard(on)) return;
     lifts.clear();
     focus.press(core.screen(), on.id);
+    pressedOn(on.id);
     core.act(on.id);
   }
 
@@ -1758,6 +1806,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     if (hit !== null) {
       focus.press(core.screen(), hit.id);
+      pressedOn(hit.id);
       core.act(hit.id, along);
       // A finger that pressed a slider carries it from here on (row O1523; src/app/inputs/lists.ts `carriedFrom`); a second finger takes none.
       if (carriedFrom(composed?.items ?? [], hit, !byMouse) !== null && !secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) slide = { pointer: e.pointerId, id: hit.id, screen: screenKey() };
@@ -1884,7 +1933,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       pick = null;
       if (e.type === 'pointerup' && e.button === MOUSE_LEFT && core.pressed() && was.screen === screenKey()) {
         const hit = controlAt(toCanvas(e));
-        if (hit !== null && hit.id === was.id) { focus.press(core.screen(), hit.id); core.act(hit.id, was.along); }
+        if (hit !== null && hit.id === was.id) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, was.along); }
       }
       return;
     }
@@ -1898,7 +1947,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       taps.drop();
       if (how === 'tap' && tap !== null && core.pressed() && tap.screen === screenKey()) {
         const hit = controlAt(tap);
-        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); core.act(hit.id, tap.along); }
+        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, tap.along); }
       }
       return;
     }
@@ -1908,7 +1957,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       taps.drop();
       if (tap !== null && core.pressed() && tap.screen === screenKey()) {
         const hit = controlAt(tap);
-        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); core.act(hit.id, tap.along); }
+        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, tap.along); }
       }
       return;
     }
@@ -1922,7 +1971,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       taps.drop();
       if (tap !== null && core.pressed() && tap.screen === screenKey()) {
         const hit = controlAt(tap);
-        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); core.act(hit.id, tap.along); }
+        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, tap.along); }
       }
       return;
     }
@@ -2176,6 +2225,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     shownTexts: () => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'text' && item.alpha > 0 ? [item.text] : []))),
     drawn: (part) => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'rect' && item.piece?.part === part ? [{ y: item.rect.y, alpha: item.alpha }] : []))),
     lists() { refresh(); return stale ? [] : listBoxes(composed, kit.register.list_fade?.pt); },
+    fades() {
+      refresh();
+      if (stale || composed === null) return [];
+      return [...new Set(composed.items.flatMap((item) => (item.fade === undefined ? [] : [item.fade])))].map((f) => ({ x: f.rect.x, y: f.rect.y, width: f.rect.width, height: f.rect.height, left: f.left, right: f.right }));
+    },
+    placed(id) {
+      refresh();
+      const c = controlsNow().find((k) => k.id === id);
+      return c === undefined ? null : { x: c.drawn.x, y: c.drawn.y, width: c.drawn.width, height: c.drawn.height, list: c.list ?? null, reach: c.reach ?? null, cut: c.stop !== undefined, unseen: c.unseen, picked: c.picked === true };
+    },
     capsShown() {
       refresh();
       if (composed === null) return [];
