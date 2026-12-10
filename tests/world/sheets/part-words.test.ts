@@ -228,12 +228,16 @@ describe('the manifest is refused by its path and the fault', () => {
     const others = (m: Json): void => { m.looks = []; };
     for (const f of [null, 5, 'a.png', ['a']]) expect(wordsOf((m) => { (m.frames as unknown[])[0] = f; others(m); }), JSON.stringify(f)).toEqual(['a frame is no { } of its own (with its "name" and its "file" or "sheet")']);
     for (const name of [undefined, 5, '', 'A', 'a b', '-a']) expect(wordsOf((m) => { frame(m, 0).name = name; others(m); }), String(name)).toEqual([`a frame's "name" ${JSON.stringify(name)} must be small letters, digits, - and _`]);
+    // a frame of a refused name is no frame of the part
+    expect(read(changed((m) => { frame(m, 0).name = 'A'; others(m); })).part!.frames.map((f) => f.name)).toEqual(['walk']);
     const one = 'the frame a must name one "file" or one "sheet"';
     expect(wordsOf((m) => { delete frame(m, 0).file; others(m); })).toEqual([one]);
     expect(wordsOf((m) => { frame(m, 0).file = 5; others(m); })).toEqual([one]);
     expect(wordsOf((m) => { frame(m, 0).sheet = 'walk.png'; others(m); })).toEqual([one]);
-    for (const file of ['a.jpg', 'a', '../a.png', 'x/../../a.png', '/a.png']) expect(wordsOf((m) => { frame(m, 0).file = file; others(m); }), file).toEqual([`the frame a: "${file}" must be a PNG inside the part's folder`]);
+    for (const file of ['a.jpg', 'a', 'a.png.txt', '../a.png', 'x/../../a.png', '/a.png']) expect(wordsOf((m) => { frame(m, 0).file = file; others(m); }), file).toEqual([`the frame a: "${file}" must be a PNG inside the part's folder`]);
     expect(wordsOf((m) => { frame(m, 0).file = 'none.png'; others(m); })).toEqual(['the frame a: there is no file assets-src/thing/none.png']);
+    // the file is read before the sheet: an empty one beside a sheet is refused as the file it is
+    expect(wordsOf((m) => { Object.assign(frame(m, 0), { file: '', sheet: 'walk.png', grid: '2x2' }); others(m); })).toEqual(['the frame a: "" must be a PNG inside the part\'s folder']);
     for (const anchor of ['left', [1], 5]) expect(wordsOf((m) => { frame(m, 0).anchor = anchor; }), JSON.stringify(anchor)).toEqual(['the frame a: "anchor" must be "feet", "centre" or [x, y]']);
     // a frame that is refused is no frame: a look that names it says so too
     expect(wordsOf((m) => { frame(m, 0).file = 'none.png'; })).toEqual(['the frame a: there is no file assets-src/thing/none.png', 'the look thing: the set still names the frame a, which "frames" does not make']);
@@ -286,6 +290,7 @@ describe('the manifest is refused by its path and the fault', () => {
     const cells = 'the frame walk: a sheet of cells says no "lies" and no "top" (one picture a frame)';
     expect(wordsOf((m) => { frame(m, 1).lies = 'flat'; })).toEqual([cells]);
     expect(wordsOf((m) => { Object.assign(frame(m, 1), { lies: 'stands', top: [1] }); })).toEqual([cells]);
+    expect(wordsOf((m) => { frame(m, 1).top = [1]; })).toEqual([top.replace('the frame a:', 'the frame walk:'), cells]);
   });
 
   it('the looks: a list where they are said; a look a { } of its own, of a kind of the world\'s, with its look and form, and sets of frames the part makes', () => {

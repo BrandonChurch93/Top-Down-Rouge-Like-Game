@@ -181,9 +181,9 @@ export function closeView(root = ROOT, start) {
 export function heldOf(root = ROOT) {
   const file = join(root, 'pipeline/art/held.json');
   if (!existsSync(file)) return [];
-  const rows = JSON.parse(readFileSync(file, 'utf8')).held;
+  const rows = heldFile(file).held;
   if (!Array.isArray(rows)) throw new Error('pipeline/art/held.json must hold "held", a list of { part, frames, why }');
-  for (const r of rows) if (typeof r.part !== 'string' || !Array.isArray(r.frames) || !r.frames.length || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row needs "part", "frames" (names) and "why"');
+  for (const r of rows) if (typeof r?.part !== 'string' || !Array.isArray(r.frames) || !r.frames.length || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row needs "part", "frames" (names) and "why"');
   return rows;
 }
 
@@ -195,9 +195,9 @@ export function heldOf(root = ROOT) {
 export function passedOf(root = ROOT) {
   const file = join(root, 'pipeline/art/held.json');
   if (!existsSync(file)) return [];
-  const rows = JSON.parse(readFileSync(file, 'utf8')).passed ?? [];
+  const rows = heldFile(file).passed ?? [];
   if (!Array.isArray(rows)) throw new Error('pipeline/art/held.json: "passed" must be a list of { part, why }');
-  for (const r of rows) if (typeof r.part !== 'string' || !r.part || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row of "passed" needs "part" (a folder of assets-src) and "why"');
+  for (const r of rows) if (typeof r?.part !== 'string' || !r.part || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row of "passed" needs "part" (a folder of assets-src) and "why"');
   return rows;
 }
 
@@ -211,9 +211,9 @@ export function passedOf(root = ROOT) {
 export function closerWaitsOf(root = ROOT) {
   const file = join(root, 'pipeline/art/held.json');
   if (!existsSync(file)) return [];
-  const rows = JSON.parse(readFileSync(file, 'utf8')).closer_waits ?? [];
+  const rows = heldFile(file).closer_waits ?? [];
   if (!Array.isArray(rows)) throw new Error('pipeline/art/held.json: "closer_waits" must be a list of { part, why }');
-  for (const r of rows) if (typeof r.part !== 'string' || !r.part || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row of "closer_waits" needs "part" (a folder of assets-src) and "why"');
+  for (const r of rows) if (typeof r?.part !== 'string' || !r.part || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row of "closer_waits" needs "part" (a folder of assets-src) and "why"');
   return rows;
 }
 
@@ -246,7 +246,7 @@ export function readPart(dir, root = ROOT) {
   const folder = posix(relative(root, dir));
   const file = join(dir, 'part.json');
   let m;
-  try { m = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { return { part: null, faults: [`${folder}/part.json: ${e.message}`] }; }
+  try { m = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { return { part: null, faults: [`${folder}/part.json: ${e.message}`] }; } if (m === null || typeof m !== 'object' || Array.isArray(m)) return { part: null, faults: [`${folder}/part.json: holds no manifest (a { } with "part", "pack", "size" and "frames")`] };
   const say = (t) => faults.push(`${folder}/part.json: ${t}`);
   const name = dir.split(/[\\/]/).pop();
   if (m.part !== name) say(`"part" is ${JSON.stringify(m.part)}; it must be the folder's name, "${name}"`);
@@ -255,14 +255,14 @@ export function readPart(dir, root = ROOT) {
   // the size: how many L a count of the source's pixels stands for
   let sizeL = null, unitL = null;
   const s = m.size;
-  if (!s || !(s.px > 0)) say('"size" must hold "px", the count of source pixels that stands for the size');
+  if (!s || typeof s.px !== 'number' || !(s.px > 0)) say('"size" must hold "px", the count of source pixels that stands for the size');
   else if (typeof s.setting === 'string') {
     const settings = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'));
     const row = settings[s.setting];
     if (!row || row.kind !== 'number' || row.unit !== 'L') say(`"size.setting" ${s.setting} is no length in L of src/data/settings.json`);
     else { unitL = row.value; sizeL = row.value * (s.times ?? 1); }
-    if (s.times !== undefined && !(s.times > 0)) say('"size.times" must be above 0');
-  } else if (s.L > 0) {
+    if (s.times !== undefined && !(typeof s.times === 'number' && s.times > 0)) say('"size.times" must be above 0');
+  } else if (typeof s.L === 'number' && s.L > 0) {
     if (typeof s.pick !== 'string' || !s.pick.trim()) say('"size.L" is a value typed by hand: "size.pick" must say why, with the file and the line');
     sizeL = s.L;
   } else say('"size" must hold "setting" (a name of src/data/settings.json, unit L) or "L" with "pick"');
@@ -287,7 +287,7 @@ export function readPart(dir, root = ROOT) {
   const seen = new Set();
   if (!Array.isArray(m.frames) || !m.frames.length) say('"frames" must name at least one frame');
   for (const f of Array.isArray(m.frames) ? m.frames : []) {
-    if (typeof f.name !== 'string' || !NAME.test(f.name)) { say(`a frame's "name" ${JSON.stringify(f.name)} must be small letters, digits, - and _`); continue; }
+    if (f === null || typeof f !== 'object' || Array.isArray(f)) { say('a frame is no { } of its own (with its "name" and its "file" or "sheet")'); continue; } if (typeof f.name !== 'string' || !NAME.test(f.name)) { say(`a frame's "name" ${JSON.stringify(f.name)} must be small letters, digits, - and _`); continue; }
     const src = f.file ?? f.sheet;
     if (typeof src !== 'string' || (f.file && f.sheet)) { say(`the frame ${f.name} must name one "file" or one "sheet"`); continue; }
     if (!/\.png$/i.test(src) || src.includes('..') || src.startsWith('/')) { say(`the frame ${f.name}: "${src}" must be a PNG inside the part's folder`); continue; }
@@ -316,9 +316,9 @@ export function readPart(dir, root = ROOT) {
     if (f.sheet && (f.lies !== undefined || f.top !== undefined)) say(`the frame ${f.name}: a sheet of cells says no "lies" and no "top" (one picture a frame)`);
     frames.push({ from, name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0, repeat: f.repeat === true || f.repeat === 'x' || f.repeat === 'y' ? f.repeat : false, lies: f.lies, top: f.top });
   }
-  const looks = [];
+  const looks = []; if (m.looks !== undefined && !Array.isArray(m.looks)) say('"looks" is a list of looks, or is not said');
   for (const l of Array.isArray(m.looks) ? m.looks : []) {
-    if (!KINDS.includes(l.kind)) { say(`a look's "kind" ${JSON.stringify(l.kind)} is no kind of src/contracts/world.ts`); continue; }
+    if (l === null || typeof l !== 'object' || Array.isArray(l)) { say('a look is no { } of its own (with its "kind", "look", "form" and "sets")'); continue; } if (!KINDS.includes(l.kind)) { say(`a look's "kind" ${JSON.stringify(l.kind)} is no kind of src/contracts/world.ts`); continue; }
     if (typeof l.look !== 'string' || typeof l.form !== 'string') { say('a look needs "look" and "form" ("*" for every one)'); continue; }
     const sets = {};
     for (const [set, list] of Object.entries(l.sets ?? {})) {
@@ -338,7 +338,7 @@ export function readPart(dir, root = ROOT) {
   if (m.size?.upTo !== undefined) {
     const settings = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'));
     const row = settings[m.size.upTo];
-    if (!row || row.unit !== 'L' || !unitL) say('"size.upTo" must be a length in L of src/data/settings.json, beside "size.setting"');
+    if (!row || row.kind !== 'number' || row.unit !== 'L' || !unitL) say('"size.upTo" must be a length in L of src/data/settings.json, beside "size.setting"');
     else upTo = Math.max(1, row.value / unitL);
   }
   // THE WORD OF THE CLOSER CUT (the lead's order of Dec 6, 2026, 1:56 AM MT, on the knight painter's proposal;
@@ -371,7 +371,7 @@ export function readPart(dir, root = ROOT) {
   // the frames held back (pipeline/art/held.json): out of the part, with every look that shows one of them
   const held = [];
   let rows = [];
-  try { rows = heldOf(root).filter((r) => r.part === name); } catch (e) { faults.push(e.message); }
+  try { rows = heldOf(root).filter((r) => r.part === name); } catch (e) { if (!faults.includes(e.message)) faults.push(e.message); }
   for (const r of rows) {
     for (const n of r.frames) {
       const at = frames.findIndex((f) => !f.isSheet && f.name === n);
@@ -724,6 +724,14 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
     }
   }
   return { faults, notes, parts: parts.length, packs: want.size, sheets, frames, bytes, read };
+}
+
+/** pipeline/art/held.json as it is written: refused by the file's name where it is no JSON or holds no { } of its own. */
+function heldFile(file) {
+  let json;
+  try { json = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { throw new Error(`pipeline/art/held.json is not JSON (${e.message})`); }
+  if (json === null || typeof json !== 'object' || Array.isArray(json)) throw new Error('pipeline/art/held.json holds no { } of its own (with "held", a list of { part, frames, why })');
+  return json;
 }
 
 /** The flags of the command that take a word after them, each with what the word is. */

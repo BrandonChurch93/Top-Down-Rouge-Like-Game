@@ -12,6 +12,31 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a tree whose packs are of its sources.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE COUNTED PASS: THE WORDS OF A part.json AND OF held.json, 36 CLAUSES AND SEVEN CURES (`tests/world/sheets/part-words.test.ts`, `pipeline/art/pack.mjs`), Dec 10, 2026, 4:46 PM MT
+
+Tenth piece of the pass: `readPart` of `pipeline/art/pack.mjs` and the three lists of `pipeline/art/held.json` (`heldOf`, `passedOf`, `closerWaitsOf`). The game's parts are all well written, so no test had heard one of the words a painter meets when a manifest is not; the new test brings each about on a tree it makes itself (one part's folder, its own settings, windows and held.json; no number of the game typed).
+
+WHAT A PAINTER MEETS NOW (each MEASURED red first, then cured):
+1. A `part.json` that holds no `{ }` (`null`, a list, a number, a word): was a TypeError out of `readPart`, which the pack and the check call unguarded, so the whole command died with a stack and no path. Now one fault: `<folder>/part.json: holds no manifest (a { } with "part", "pack", "size" and "frames")`.
+2. A frame or a look that is no `{ }`: was the same TypeError. Now `a frame is no { } of its own (with its "name" and its "file" or "sheet")`, `a look is no { } of its own (with its "kind", "look", "form" and "sets")`, and the reading goes on to the next.
+3. `"looks"` that is no list (a `{ }`, a word): was passed over with NO word, the part packed with no look. Now `"looks" is a list of looks, or is not said`.
+4. A row of held.json that is `null`: was a TypeError; now the row's own word, in all three lists.
+5. `size.px`, `size.times`, `size.L` typed in quotes (`"40"`): were taken, the string carried into the part and into every sum. Now refused by the word each already had.
+6. `size.upTo` naming a LIST of lengths in L (the game's settings hold such rows, the weapons' radii): was taken, and the part's `upTo` read NaN, so its cut was no number. Now refused by the word it had (`must be a length in L ...`).
+7. A held.json that is no JSON or holds no `{ }`: the parser's bare word (`Unexpected end of JSON input`) stood among the part's faults with no file named, or a TypeError. Now `pipeline/art/held.json is not JSON (<the parser's word>)` and `pipeline/art/held.json holds no { } of its own (with "held", a list of { part, frames, why })`, from each of the three lists, and ONCE in a part's reading (the same word is not said twice).
+
+No part of the game is refused by any of it: MEASURED `node pipeline/art/pack.mjs --check` after the cures: 85 parts, 6 packs, 65 sheets, 3,247 frames, 62,727,726 bytes: whole; items 56 pictures, menus 2 pictures: whole (the figures of before). READ by a scan of the 94 `assets-src/*/part.json` and of the five manifests that wait for the ONE pack (the knight painter's two, the bodies builder's elite, the effects painter's fx-trail in its two takes): none holds a manifest, a frame or a look that is no `{ }`, a `looks` that is no list, a size in quotes, or an `upTo` that names a list.
+
+HELD NOW, 36 clauses (7, 18, 3 and 8): what a well written part reads to, field by field (the size by a setting and by a hand's L, anchors, alpha, a part made by code, references of the part and of a frame, a frame's own words, a look's own words, the baked edge); every word of the manifest; `upTo` and the closer cut with both figures of a source too small and the exact cut taken; held.json's three lists, absent, as written, refused; a closer cut that waits; a frame held back with its looks; a name that is no frame of its own file; every frame held back.
+
+SHOWN TO BITE: 202 source changes of `pack.mjs` taken back one at a time (`/tmp/sc/bite-part.py`, log `/tmp/sc/bite-part.log`), each fails the file: 158 fail one clause, 27 two, 8 three, 1 four, 1 nineteen, 2 twenty-six, 4 twenty-eight, 1 twenty-nine. Five of them passed at first (a frame of a refused name still a frame; the sheet read before the file; `.png` anywhere in a name; a top on a sheet of cells; and one change of mine that did not parse): four clauses were added and the change righted, and the five were run again, each fails one. `cmp` of the source against the kept copy after: the same.
+
+LINES: no line added or taken above l.728 of `pack.mjs` (the words are folded into the lines that were there; `pack.mjs l.109`, `l.156`, `l.284` cited elsewhere stand where they stood, READ by rg). The one new function, `heldFile`, stands below `checkAll`, at l.730. PACK.md: three sentences folded into rows that were there (l.63, l.65, l.79), no line added.
+
+MEASURED after: the file alone 36 passed; with pack.test, held.test, passed.test, close.test, baked.test, pack-command.test and tests/tools: 48 files, 850 passed, 0 failed; tsc exit 0. NOT RUN: the whole `npm test`, the build, the sheets folder whole (they ride the hand-in).
+
+READ AND LEFT (said, not cured): a look's `sets` written as a list is read by its indexes (`the set 0 is empty`); a set that names a number says `names the frame 5`: both are refused, by a word a painter can follow. A frame with an empty `"file": ""` beside a `sheet` is refused as the file it is (held by a clause).
+
 ## THE COUNTED PASS: THE PACK'S COMMAND AS IT IS TYPED, 20 CLAUSES AND A CURE OF ITS FLAGS (`tests/world/sheets/pack-command.test.ts`, `pipeline/art/pack.mjs`), Dec 10, 2026, 4:22 PM MT
 
 Ninth piece of the pass: `main` of `pipeline/art/pack.mjs` and its flags, which no test typed (the pass: "`main` and its flags are run by `npm run art`, not by a test").
