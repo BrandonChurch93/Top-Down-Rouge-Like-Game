@@ -14,6 +14,16 @@ Laid Dec 3, 2026, 10:45 AM MT (the lead's ruling of 10:41 AM MT, a PICK, told by
 is the planning's `view_victory` in the planning's own state, nothing added. The planning's 12 files name the seal
 of VIEW VICTORY by a file of the kit (`references/kit/parts/redraw/seal.seal.png`), which the game cannot load; a
 file laid by lay.py names the kit's row (`seal`) instead. The planning's 12 stay byte for byte as they are.
+
+Laid Dec 10, 2026 (row O2418; RULE 24, my pick inside the lent composer): the menu with no ride saved and no
+presentation owed while the Store holds a new thing, six moments (`*_new_not_approved`): the menu alone and each
+lock tip, under no banner and under the storage banner. The planning lays NEW on STORE only in the views of a
+kept ride and of VIEW VICTORY (its VIEWS: `new=True` on `saved`, `victory` and their kin, none on `early`), so a
+Main at rest had no file with the badge's room: the module keeps that room over the doors' row only where the
+view says `new` (screens/main_menu.py, `badge_room`), and a badge laid on a file without it stands on UPGRADES
+(computer, iPad). The view here is the module's own `early` told `new`, handed to it for the build and taken
+back: no code of the module is changed. Under the other tab's banner the module lays no NEW (its line "a STORE
+that cannot be opened carries no NEW"), so no moment is laid there.
 """
 
 
@@ -49,6 +59,13 @@ def more(mod):
                    'open. PICK (H6, "can view the last saved menu and settings read-only"; P2C-189 (d), "looking stays open"): a locked '
                    'door still tells why it is locked in a read-only tab.'}
           for door, end, twin in TIPS],
+        *[{'id': f'{under}{what}_new{MARK}',
+           'entry': f'{entry}, a thing of the Store not yet seen (LEAD-RULINGS.md LR430; row O2418)',
+           'state': {'view': NEW_VIEW, **state},
+           'note': f'NOT APPROVED. PROPOSAL moment (not in the list): `{twin}` with the gold NEW across STORE\'s top edge, as `saved` '
+                   'and `view_victory` lay it, and the room the module keeps over the doors\' row for it. LR430 (2): the badge '
+                   'stands "on Main\'s entry to that screen"; SCREENS-menus.md l.113: "gold `NEW` over Store". Nothing else differs.'}
+          for under, what, entry, state, twin in NEW_ON],
         {'id': 'view_victory_not_approved',
          'entry': 'Save B after the first lord clear, the reveal not yet seen (the planning\'s `view_victory`, its seal named by the kit\'s row)',
          'state': {'view': 'victory'},
@@ -73,12 +90,28 @@ def more(mod):
 # The locked doors: (the door, the end of its moment's id, the planning's moment that lays its tooltip without a banner)
 TIPS = (('stable', '', 'locked_row_tooltip'), ('codex', '_codex', 'locked_row_tooltip_codex'))
 VICTORY = 'VIEW VICTORY'      # the name the module gives the button (screens/main_menu.py l.597)
+MARK = '_not_approved'
+# The early menu with a thing of the Store not yet seen: the module's view `early`, told `new` (its own key, read at
+# `doors()` for the badge and at `badge_room` for the room over the doors' row). Handed to the module in build().
+NEW_VIEW = 'early_new'
+# (the banner's part of the id, the tip's, the entry, the state beside the view, the twin that lays it without NEW)
+NEW_ON = (
+    ('early', '', 'The early menu', {}, 'early_locked'),
+    *[('', f'tooltip{end}', f'The early menu, the locked {door.capitalize()} selected', {'tip': door}, twin) for door, end, twin in TIPS],
+    ('cannot_save', '', 'The early menu, storage refuses a write', {'banner': 'cannot_save'}, 'cannot_save_not_approved'),
+    *[('cannot_save_', f'tooltip{end}', f'The early menu, storage refuses a write, the locked {door.capitalize()} selected',
+       {'banner': 'cannot_save', 'tip': door}, f'cannot_save_tooltip{end}_not_approved') for door, end, _ in TIPS],
+)
 
 
 def build(mod, S, m):
     """mod.build; where the page is read-only, LEVEL SELECT is laid by the module's own level_select with its iron
     face (no planning moment lays the gold face disabled, and the composer's own measure tells it a MISS), and View
     victory by the library's own button in rule DR's state: the module hands that button no state."""
+    if m['state']['view'] == NEW_VIEW and NEW_VIEW not in mod.VIEWS:      # the module's own `early`, told `new`, for this build alone
+        mod.VIEWS[NEW_VIEW] = dict(mod.VIEWS['early'], new=True)
+        try: return build(mod, S, m)
+        finally: del mod.VIEWS[NEW_VIEW]
     if not m['state'].get('read_only'): return mod.build(S, m)
     real = mod.level_select; lib = mod.w; button = lib.button
 
