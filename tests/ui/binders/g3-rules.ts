@@ -5,8 +5,10 @@ import { each, kids } from '../../../src/ui/bind';
 import { COMMITTED } from '../../../src/ui/kit-register';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { layPlainRule } from '../../../src/ui/plain-rule';
-import { RULE_ARM, RULE_STAR, layPointedRules } from '../../../src/ui/pointed-rule';
+import { RULE_ARM, RULE_STAR, layPointedRules, pointedParts } from '../../../src/ui/pointed-rule';
 
+/** The kit's first divider, whose row says `fault`. */
+const FIRST_DIVIDER = 'divider';
 /** The kit's piece of the diamond a rule by code holds, and the word of its state. */
 const PIPS = 'pips';
 const DIAMOND = /diamond/;
@@ -27,6 +29,12 @@ export function isByCode(el: LayoutElement): boolean {
   return diamonds.length === ONE && rest.length === ONE + ONE && rest.every(isLine);
 }
 export const isPointed = (el: LayoutElement): boolean => kids(el).some((k) => k.part === RULE_ARM || k.part === RULE_STAR);
+/** An element of the kit's first `divider` (its row says `fault`): the pointed rule's other stand-in in the carried files. */
+export const isFirst = (el: LayoutElement): boolean => el.part === FIRST_DIVIDER && kids(el).length === 0;
+/** Every stand-in of the pointed rule in a tree, of both forms, in the file's order. */
+export const standIns = (elements: LayoutElement[]): LayoutElement[] => [...each(elements)].filter((el) => isByCode(el) || isFirst(el));
+/** Whether a rule's box is wide enough for its star and two arms: a narrower one stays as the file lays it (src/ui/pointed-rule.ts). */
+export const fits = (el: LayoutElement): boolean => el.box !== undefined && pointedParts(el.name, el.box[W]!, el.box[H]!) !== null;
 /** Every rule by code of a tree, in the file's order. */
 export const byCode = (elements: LayoutElement[]): LayoutElement[] => [...each(elements)].filter(isByCode);
 /** Every pointed rule of the kit in a tree, in the file's order. */
