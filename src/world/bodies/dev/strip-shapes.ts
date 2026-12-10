@@ -7,5 +7,5 @@
 /** Drawn by the strip itself: a unit square about its middle and a unit point along its x (the ice of code, ../ice.ts). */
 export const STRIP_OWN: readonly string[] = ['box', 'tri'];
 /** Drawn from the scene's own contexts (src/scenes/level/shapes.ts, makeStaticShapes; read, not written). */
-export const STRIP_SCENE: readonly string[] = [];
+export const STRIP_SCENE: readonly string[] = ['diamond', 'disc'];
 export const STRIP_SHAPES: readonly string[] = [...STRIP_OWN, ...STRIP_SCENE];

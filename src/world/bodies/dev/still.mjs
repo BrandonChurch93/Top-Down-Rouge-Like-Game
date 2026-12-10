@@ -57,6 +57,8 @@
 //                          the strike), its death, a hit, its arrival and its idle; each on the page's flat ground with
 //                          no shadow (for the measure of the body's own height above its feet) and on each floor of
 //                          <folder>/floors.json (play-<window>-<clip>-<nn>-<ground>.png, PLAY.json)
+//                          PLAY.json says of each still `headShiftL`: how far the painter laid a head of its own
+//                          layer from its place in its key (null: the key drawn whole)
 //   --every 3              with --play: a still every that many ticks (3 where none is given)
 //   --level LA1.2          the stills, --probe, --act and --death in that level and not in the first ride's (a body the
 //                          roster first sends later: the Ogre-Knight at Level 2)
@@ -239,7 +241,7 @@ try {
             if (layered) st.frames = [whole(st.frames[0])];
             if (st.frames.length !== 1) { failed = true; console.error(`bodies still: ${name}: ${clip}, tick ${Object.values(m)[0]}, on ${ground}: the painter laid ${st.frames.length} keys, not one (${st.frames.join(', ')}; is the part in the pack the page reads, out/work/bodies/pack?)`); }
             const file = `${OUT}/play-${name}-${clip}-${String(k + 1).padStart(2, '0')}-${ground}.${STILL_KIND}`;
-            plays.push({ file, window: name, width: st.width, height: st.height, capRow: row, body: b.id, part: b.part, clip, tick: Object.values(m)[0], key: st.frames[0] ?? null, ground: floor ? null : GROUND, floor, shadow: floor !== null, footPx: st.cell.footL * cam.pxPerL, cellL: st.cell, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, sha256: save(file, st.url) });
+            plays.push({ file, window: name, width: st.width, height: st.height, capRow: row, body: b.id, part: b.part, clip, tick: Object.values(m)[0], key: st.frames[0] ?? null, ground: floor ? null : GROUND, floor, shadow: floor !== null, headShiftL: st.heads.length === 1 ? st.heads[0].shiftL : null, footPx: st.cell.footL * cam.pxPerL, cellL: st.cell, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, sha256: save(file, st.url) });
           }
         }
       }
