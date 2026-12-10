@@ -14,7 +14,7 @@
 // is never mended by hand. To write it: SOUND_PAIRING_WRITE=1 npx vitest run tests/sound/pairing.test.ts
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { attackCardsOf, bossAttackCards, catalogue, dataTable, fusions, kitCards, levels, soundCues, weapons } from '../../../src/data/index';
+import { attackCardsOf, bossAttackCards, catalogue, dataTable, fusions, kitCards, levels, soundCues, unlockOf, weapons } from '../../../src/data/index';
 import type { SoundCueId } from '../../../src/data/index';
 import type { WeaponBeat } from '../../../src/sim/contract/index';
 import { LINE, PICKUP } from '../../../src/sim/field/index';
@@ -468,7 +468,9 @@ export function makePairing(): Made {
       if (voice) {
         const mount = mountOf(voice[1]!);
         if (!mount) throw new Error(`${id}: "${voice[1]}" is no mount of the Stable`);
-        out = [pair('runEnded.mount', key('death', mount)), pair('app.mountWon', mount), pair('app.stablePick', mount)];
+        // O2601 (the lead's ruling pm179, Dec 10, 2026, 4:10 AM MT): the reveal is paired only for a mount a land gives
+        // (`unlockOf(mount).land`, the data's own); the mount of the start is won from no lord and has no reveal.
+        out = [pair('runEnded.mount', key('death', mount)), ...(unlockOf(mount).land !== null ? [pair('app.mountWon', mount)] : []), pair('app.stablePick', mount)];
       } else {
         const mounts = (members.get(id) ?? []).map((m) => mountOf(m.thing)).filter((m): m is string => !!m);
         if (mounts.length > 0) out = each('riderMoved.mount', mounts);

@@ -5,7 +5,6 @@
     "A063 app.screen main",
     "A064 app.screen upgrades",
     "A065 app.screen stable",
-    "M014 app.mountWon mount_destrier",
     "M014 app.stablePick mount_destrier",
     "M015 app.mountWon mount_giant_boar",
     "M015 app.stablePick mount_giant_boar",

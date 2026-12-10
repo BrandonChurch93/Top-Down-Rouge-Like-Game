@@ -116,7 +116,6 @@ export const SENT_BY_THE_CORE: readonly string[] = linesFrom('app')
  * of the sound is sent here, sent by the core, or named here.
  */
 export const NOT_SENT_YET: Readonly<Record<string, string>> = {
-  [lineName(sig('app.mountWon', MOUNTS.find((mount) => !WON.includes(mount)) ?? ''))]: 'The mount of the start is won from no lord (src/ui/binders/mount_won.ts, WON): no reveal of it is ever shown.',
   [lineName(sig('app.purchase', 'pack'))]: 'A pack is bought on the pack pages of a store build (src/app/doorways/pack-pages.ts): their builder\'s to send where the store answers yes.',
   [lineName(sig('app.newMark'))]: 'No screen tells the core that a NEW badge or an opened door stands for the first time.',
   [lineName(sig('app.bestiaryReveal'))]: 'The first true kill of a body is the save\'s to know (the Bestiary\'s entries); nothing tells the core of it in a ride.',
