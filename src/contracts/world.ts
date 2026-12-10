@@ -1019,6 +1019,28 @@ export interface WorldItem {
    */
   readonly strikeBeat?: number | undefined;
   /**
+   * kind enemy, a living body that is held (the rules' Enemy.stunUntil past the picture's tick: a stun, a
+   * Freeze), by the two ticks of its hold (kit/REQUESTS.md R212, the bodies' builder's ask of Dec 9, 2026,
+   * 8:08 PM MT for the last of row O1222 of work/OWED.md; the lead's yes of 8:36 PM MT and the file lent
+   * by name at 8:59 PM MT for these two words; the plan:
+   * kit/addenda/025-the-thaw-and-two-rules-for-a-mark.md l.30, "A long hold tells its end before it comes.").
+   * `heldSince`: the first tick of this hold on which the scene saw the body held; the picture's own tick
+   * where the scene saw none before it. `heldUntil`: the body's Enemy.stunUntil as the state holds it on
+   * the picture's tick, the tick the hold ends. The ticks left are `heldUntil` - `sink.now`; the hold's
+   * whole length, as far as the scene saw it, `heldUntil` - `heldSince`. A hold made longer while it runs
+   * moves `heldUntil` and never `heldSince`. Both or neither: an item that says one says the other, and
+   * wears the bit `stunned` of `flags`. On a body that shows 'frozen' they are the `stateSince` and
+   * `until` of its status item `frozen`, where the scene saw the Freeze begin the hold. With them a body's
+   * painter that lays its own ice tells the end of a long hold; how long a hold is long, and the telling,
+   * are the painter's. Written by the scene; a reader reads them and never writes them. No rule reads them.
+   * Absent: a body that nothing holds, a dead body, an elite going off, an item of a scene that does not
+   * write the words yet, and every other item.
+   * PICK (the ask names "a held living body's item" and says nothing of an elite going off): none on it, as
+   * no mark of health is listed for it (the sentence at `value`). To undo: strike four words above.
+   */
+  readonly heldSince?: number | undefined;
+  readonly heldUntil?: number | undefined;
+  /**
    * The fox's dust trail (the lead's row of Dec 6, 2026, 1:14 PM MT, the file lent by name for this
    * second word; the marks painter's sentence and his yes on the shape, 1:19 PM MT). On an item of the
    * row `warning` with the look `trail` alone: the places the Runner will stand on, in L of the world,

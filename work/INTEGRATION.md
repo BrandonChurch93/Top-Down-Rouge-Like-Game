@@ -2741,3 +2741,16 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - THE TEST: 4 tests; it reads THAWED_ITEM of the bodies' file, so the word and the painter cannot part without a red. RED FIRST on `7775d63d`: 2 failed of 4.
 - GREEN (MEASURED, dk-pair, niced): `tests/sim/contract`, the two guards of the quick list and `tests/tools/picks.test.ts`: 122 files, 919 passed (9:17:04 to 9:17:21 PM MT); the filtered tsc: no error.
 - NOT HELD here: that the scene lists the item (the scene builder's, the same row R211); the other words of the item the row names (`x2`, `y2`, `t`, the bit `reduceMotion`): not lent, not written.
+
+### The hold a living body stands in, by its two ticks (`WorldItem.heldSince`, `WorldItem.heldUntil`; `tests/sim/contract/world-held.test.ts`; Dec 9, 2026, 9:20 PM MT; kit/REQUESTS.md R212; the last of row O1222 of work/OWED.md; the lead's lend of the two words in his ct39 of 8:59 PM MT, "their final form yours")
+
+- THE PLAN: `kit/addenda/025-the-thaw-and-two-rules-for-a-mark.md` l.30, "A long hold tells its end before it comes."
+- THE ASK, the bodies' builder's, by the kit's row: "a held living body's item says `heldSince` and `heldUntil` (the scene's heldSinceOf, Enemy.stunUntil)"; his reason: a painted body lays its own ice before the `frozen` item that knows the end is painted.
+- WHAT IS WRITTEN: `heldSince?: number` and `heldUntil?: number` on `WorldItem` (`src/contracts/world.ts`, behind `strikeBeat`), one sentence over the two: kind enemy, a living body that is held (the rules' Enemy.stunUntil past the picture's tick); `heldSince` the first tick of this hold the scene saw, `heldUntil` the body's Enemy.stunUntil; both or neither, with the bit `stunned`; on a body that shows 'frozen' they are the `stateSince` and `until` of its status item `frozen`, where the Freeze began the hold. Lines added alone, 22 of them.
+- My pick: two plain ticks, by the bodies' builder's own names, and no object of the two. Reason: his painter reads both fields by those names already (the kit's row), and every other moment of an item is a tick of its own (`hitAt`, `flinchAt`, `sweepAt`). To undo: one type.
+- A PICK, in the sentence: absent on an elite going off, as no mark of health is listed for it. To undo: four words.
+- My reading: how long a hold is long, and the telling itself, are the painter's (his picks stand in the kit's row); the contract says the two ticks and no length.
+- THE TEST: 5 tests. RED FIRST on `252a2345`: 2 failed of 5, tsc red on 9 lines.
+- GREEN (MEASURED, dk-pair, niced): `tests/sim/contract`, the two guards of the quick list and `tests/tools/picks.test.ts`: 123 files, 924 passed (9:18:50 to 9:19:08 PM MT); the filtered tsc: no error.
+- RED BY THROWAWAY: `heldUntil` typed as a word: 1 failed of 5 and tsc red on 3 lines; put back.
+- NOT HELD here: that the scene writes them (the scene builder's, next by the kit's row); the bit `reduceMotion` on a held body's item and on the thaw's item (the sentence of that bit says the rider's item alone: not lent, not written; said to the lead); the painted telling, no finished look.
