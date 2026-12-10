@@ -3,7 +3,7 @@
  "stillsBy": "open-stills.mjs",
  "clipsOf": "open-stills.json",
  "was": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
- "tree": "42254fb4",
+ "tree": "66ed52ab",
  "cured": [
   "p3-v2-recopen-1"
  ],
@@ -171,8 +171,8 @@
  },
  "sheets": [
   {
-   "file": "Dusk Knight - Castellan Vane, the thrust's open recovery of Phase III as it was and as cut, the game's own stills, wide window and upright phone at 100 percent - 1500x1724.jpg",
-   "bytes": 531388,
+   "file": "Dusk Knight - Castellan Vane, the thrust's open recovery of Phase III as it was and as cut, the game's own stills, wide window and upright phone at 100 percent - 1500x1796.jpg",
+   "bytes": 566827,
    "percent": 100,
    "holds": [
     [
@@ -194,8 +194,8 @@
    ]
   },
   {
-   "file": "Dusk Knight - Castellan Vane, the thrust's open recovery of Phase III as it was and as cut, the game's own stills, wide window and upright phone at 300 percent - 1500x3440.jpg",
-   "bytes": 1248633,
+   "file": "Dusk Knight - Castellan Vane, the thrust's open recovery of Phase III as it was and as cut, the game's own stills, wide window and upright phone at 300 percent - 1500x3512.jpg",
+   "bytes": 1283101,
    "percent": 300,
    "holds": [
     [
@@ -217,5 +217,6 @@
    ]
   }
  ],
- "covered": []
+ "covered": [],
+ "cutOff": []
 }
