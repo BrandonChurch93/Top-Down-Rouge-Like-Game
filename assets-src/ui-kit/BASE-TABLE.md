@@ -109,7 +109,7 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/button.disabled.png` | 2048 x 210 | 1.54 (3840 x 2160; title/first_ride_other_tab_not_approved_computer) | 1.23 (1179 x 2556) | `original/redraw/button.disabled.plate.png` | 2083 x 210 | no |
 | `kit/icon.horseshoe.png` | 49 x 51 | 1.53 (3840 x 2160; banish_confirm/banish_carried_computer_t150) | 1.06 (2556 x 1179) | `original/redraw/icon.horseshoe.png` | 49 x 51 | no |
 | `kit/badge.gold.png` | 652 x 72 | 1.50 (3840 x 2160; codex_achievements/one_done_computer_t150) | 1.25 (2556 x 1179) | `original/redraw/badge.gold.png` | 652 x 72 | no |
-| `kit/banner.save.png` | 1337 x 285 | 1.47 (1290 x 2796; main_menu/cannot_save_not_approved_upright_phone_t150) | 1.35 (1179 x 2556) | `original/redraw/banner.save.plate.png` | 1337 x 285 | no |
+| `kit/banner.save.png` | 1337 x 285 | 1.47 (1290 x 2796; main_menu/cannot_save_new_not_approved_upright_phone_t150) | 1.35 (1179 x 2556) | `original/redraw/banner.save.plate.png` | 1337 x 285 | no |
 | `kit/timer.flourish.png` | 200 x 99 | 1.41 (3840 x 2160; teach_captions/teach_ride_computer_t150) | 0.88 (1179 x 2556) | `original/redraw/timer.flourish.flourish.png` | 200 x 99 | no |
 | `kit/icon.skip.png` | 75 x 62 | 1.39 (2752 x 2064; chest/chest_burst_ipad) | 1.26 (2556 x 1179) | `original/redraw/icon.skip.png` | 75 x 62 | no |
 | `kit/button.iron.png` | 1500 x 156 | 1.38 (2752 x 2064; abandon_confirm/abandon_and_ride_ipad) | 1.08 (1179 x 2556) | `original/redraw/button.iron.normal.png` | 1500 x 156 | no |
@@ -208,7 +208,7 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/section.strip.iron.tall.bare.webp` | 1896 x 230 | 1,744,320 | not drawn by the page |  |  |  | chest (awaited) |  |  |  |
 | `kit/section.strip.iron.tall.webp` | 1896 x 230 | 1,744,320 | 1905 (1.004; 2556 x 1179; chest/chest_peak_three_sideways_phone_t150) | 1905 | -9 |  | chest (awaited) |  |  |  |
 | `kit/button.disabled.png` | 2048 x 210 | 1,720,320 | 3160 (1.543; 3840 x 2160; title/first_ride_other_tab_not_approved_computer) | 2517 | -1112 |  | banish_confirm, level_up | save_notices, settings | buy_confirm, upgrades |  |
-| `kit/banner.save.png` | 1337 x 285 | 1,524,180 | 1972 (1.474; 1290 x 2796; main_menu/cannot_save_not_approved_upright_phone_t150) | 1802 | -635 |  | save_notices | save_notices, settings |  |  |
+| `kit/banner.save.png` | 1337 x 285 | 1,524,180 | 1972 (1.474; 1290 x 2796; main_menu/cannot_save_new_not_approved_upright_phone_t150) | 1802 | -635 |  | save_notices | save_notices, settings |  |  |
 | `kit/header.plate.png` | 1390 x 240 | 1,334,400 | 1732 (1.246; 3840 x 2160; chest/chest_burst_computer) | 1390 | -342 |  | banish_confirm, chest, evolution, evolve_fuse_choice, fusion, level_up, teach_captions |  | mount_won |  |
 | `kit/well.art.png` | 564 x 540 | 1,218,240 | 1030 (1.826; 3840 x 2160; codex_bestiary/land_filter_selected_computer_t125) | 930 | -466 |  | banish_confirm, chest (awaited), controller_lost, level_up, pause, teach_captions | end_run_confirm, leave_prompt, restart_confirm | buy_confirm |  |
 | `kit/button.gold.png` | 842 x 300 | 1,010,400 | 910 (1.080; 3840 x 2160; kit_swatch/swatch_computer) | 725 | -68 |  | banish_confirm, chest, controller_lost, evolution, fusion, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm | buy_confirm, defeat, mount_won, refund_confirm, upgrades, victory |  |
