@@ -77,10 +77,18 @@ function under(core: Core, p: { x: number; y: number }): string | null {
   const on = composed(core).controls.filter((c) => c.enabled && p.x >= c.hit.x && p.x <= c.hit.x + c.hit.width && p.y >= c.hit.y && p.y <= c.hit.y + c.hit.height).pop();
   return on === undefined ? null : on.id;
 }
-/** A finger's press on the middle of a button, as the page makes it: the press told, then the control under it acted on. */
+/**
+ * A finger's press on the middle of a button, as the page makes it: the press told, then the control under it acted on.
+ * TURNED, one line (floor reader 7, Dec 10, 2026, on the screens app builder's brief of 5:25 AM MT: "the red
+ * file you may turn only where a line of it is wrong, said"): the press was told with no place, as a key tells
+ * it, and the reading taken hears a key at once ("keys, controller, mouse and a tap outside the zone answer at
+ * once"); a finger tells the core where it landed (src/app/deaf-moment.ts). On a core that reads no place the
+ * file is red as it was. The widening of the type falls with the core's lines (`Core.pressed(finger?)`).
+ */
 function tap(core: Core, b: Button): string {
-  if (!core.pressed()) return 'none';
-  const on = under(core, { x: b.hit.x + b.hit.width / HALF, y: b.hit.y + b.hit.height / HALF });
+  const at = { x: b.hit.x + b.hit.width / HALF, y: b.hit.y + b.hit.height / HALF };
+  if (!(core as Core & { pressed(finger?: { x: number; y: number }): boolean }).pressed(at)) return 'none';
+  const on = under(core, at);
   return on === null ? 'none' : core.act(on);
 }
 const box = (r: Rect): string => `x ${Math.round(r.x)} to ${Math.round(r.x + r.width)}, y ${Math.round(r.y)} to ${Math.round(r.y + r.height)}`;

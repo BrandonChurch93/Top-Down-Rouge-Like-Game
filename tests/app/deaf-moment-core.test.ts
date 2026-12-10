@@ -16,7 +16,9 @@ import '../ui/fit/limit-loop';
 // HELD: that the moment is deaf to the one landing and ENDS with it (the first red of the row, commit 42bec982
 // of the second floor reader, says "NOT HELD HERE: how long the deaf moment is and that it ends"); that
 // nothing else is dropped; that the Pause of a page gone out of sight is not deaf (the PICK of
-// src/app/deaf-moment.ts); that the player's own Pause stays as it is; that each such Pause has its own moment.
+// src/app/deaf-moment.ts); that the player's own Pause stays as it is; that each such Pause has its own moment;
+// that the Pause of a window turned on its side is such a Pause too (tests/app/pause-unasked-deaf.test.ts names
+// "a Pause by the window's turn" among what it does not hold).
 // NOT HELD: the page's own line in src/app/game.ts (a browser's event: the page checks'); the fingers that
 // were down as the Pause opened (they press nothing today, by the screen their press was made on: STATED by
 // the prober, "the lift presses nothing").
@@ -146,6 +148,29 @@ describe('the deaf moment of a Pause the player did not ask for, through the cor
       expect(core.state()!.run.pause, window).not.toBeNull();
       expect(lands(core, thumb(core)), `${window}: the first landing after the page came back`).toBe(true);
     }
+  }, RIDES_REAL_LOOP_MS);
+
+  it('RED UNTIL THE CURE: the Pause of a window turned on its side under the thumb is deaf to the first landing in the new window\'s zone, and hears the next', () => {
+    const lies: string[] = [];
+    const turns: string[] = [];
+    for (const from of TOUCHED) for (const to of TOUCHED) {
+      if (to === from) continue;
+      const core = riding(from);
+      const spec = windowOf(to);
+      core.setWindow(spec);
+      // The run rests, then the window is laid (src/app/core.ts `setWindow`); the step that lays it tells the rules.
+      while (core.window().width !== spec.width || core.window().height !== spec.height) core.step();
+      core.step();
+      // A turn that keeps the window's side asks no Pause: nothing to hold.
+      if (core.state()!.run.pause === null) continue;
+      turns.push(`${from} to ${to}`);
+      expect(core.screen().id, `${from} to ${to}`).toBe(PAUSE);
+      const at = thumb(core);
+      if (lands(core, at)) lies.push(`${from} to ${to}: the first landing at the stick's rest (${Math.round(at.x)}, ${Math.round(at.y)}) is taken; the button under it is ${under(core, at) ?? 'none'}`);
+      expect(lands(core, at), `${from} to ${to}: the second landing`).toBe(true);
+    }
+    expect(turns.length, 'the bed bites: a turn of these windows lays a Pause').toBeGreaterThan([0].length);
+    expect(lies).toEqual([]);
   }, RIDES_REAL_LOOP_MS);
 
   it('RED UNTIL THE CURE: each such Pause has its own moment: after one ended by Resume the player\'s own Pause hears at once, and the next one the ride lays is deaf again', () => {
