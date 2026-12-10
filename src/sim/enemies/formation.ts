@@ -19,7 +19,7 @@
 import { CLOCKWISE, addHazard } from '../contract/index';
 import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { hypot } from '../../core/math';
-import { enemyCardNumber, proseNumber } from '../../data/index';
+import { enemyCardNumber, landRuleAttackNumber, proseNumber } from '../../data/index';
 import { measure, rosterBody } from './bodies';
 import type { Gait, Host, LandRule } from './frame';
 import { bagOf, inLesson, keysOf } from './hand';
@@ -87,14 +87,12 @@ export function formationMeasures(): { boltSide: number; ramSide: number; ramFro
 
 /**
  * How near the rider a file is let go (l.608, "release each member to its usual chase within 2.00 L of
- * rider"; the table at l.734 names it `column_release_L`). PICK (the data holds that name in the plan's
- * table alone, as prose, and names no measure of the card's Strike): it is read as the first length of the
- * Strike, by place. To undo: this place, when the data names it.
+ * rider"; the table at l.734 names it `column_release_L`): asked of the data by its name
+ * (views.landRuleAttacks, `landRuleAttackNumber`; the map's row O1882), not read by its place in the card's
+ * Strike (tests/sim/enemies/land-rule-measures-by-name.test.ts).
  */
 export function fileRelease(): number {
-  const v = measure(cardOf(CARD), 'Strike', 'L', 0);
-  if (v === null) throw new Error(`The card "${CARD}" holds no length in its Strike`);
-  return v;
+  return landRuleAttackNumber(CARD, 'release_L');
 }
 
 /** "up to three bodies per file" (l.605): the count, by its word on the card. */
