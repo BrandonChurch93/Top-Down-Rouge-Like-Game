@@ -941,9 +941,9 @@ describe('the verdict of a word on its container, across', () => {
   // THE END OF A BAR'S FILLING IS NOT THE END OF ITS FACE (MEASURED on the built page, the sideways phone, the level 8 ride at step 14400: "21 / 100" on the HUD's
   // bar.health.track said to stand 2.4 px off across, where "51 / 100" in the same room, 1,200 steps before, read 0.5. The ground left of the ink ended at px 491, the
   // end of the red filling, where it had run to px 453, the end of the level's plate over the track). A filling is what the composer lays in a container as its WELL.
-  /** A bar's track of the kit; a piece of the kit that is no picture and no plate, for its filling. */
+  /** A bar's track of the kit; a piece of the kit's bars that is no plate, for its filling (a bar's own piece is no picture beside the word, as the game's fillings are none). */
   const TRACK = Object.keys(register).find((part) => register[part]!.kind === 'plate' && part.startsWith('bar.') && edges[part] !== undefined)!;
-  const FILL = Object.keys(register).find((part) => register[part]!.kind === 'piece' && !['icon.', 'art.', 'item.', 'portrait.'].some((head) => part.startsWith(head)))!;
+  const FILL = Object.keys(register).find((part) => register[part]!.kind === 'piece' && part.startsWith('bar.'))!;
   /** A filling of the track `BOX` from its left end to `to`, as the composer tells one: with the container it fills as its WELL. */
   const filling = (to: number, well: typeof BOX | null = BOX) => ({ kind: 'rect', rect: { x: BOX.x, y: BOX.y, width: to - BOX.x, height: BOX.height }, piece: { part: FILL }, fill: { color: 0, alpha: 1 }, alpha: 1, ...(well !== null ? { well: { piece: { part: TRACK }, rect: well } } : {}) });
   /** As on the HUD: a picture at the track's left end, and the word left of the middle of the track and of the room the boxes tell, in the middle of the ground as the page reads it where no filling ends in it (`WHOLE`). `CUT`: the same ground ended at the filling. */
