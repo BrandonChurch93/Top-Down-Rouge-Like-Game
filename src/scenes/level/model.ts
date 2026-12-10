@@ -3315,7 +3315,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
+    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.path = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined;
@@ -4012,13 +4012,19 @@ export class SceneModel {
       // 'aloft' alone (above).
       // To undo: this one line.
       if (d.open) it.flags |= FLAG.open;
-      // With the bit, the two ticks of the state it stood in, as its living item said them at that tick
-      // (bodies.ts, DeadBody.openSince: the lead's ct46 of Dec 10, 2026, 2:02 AM MT), so that its painter
-      // goes on from the key the opening's show stood on at the blow. Absent where the living item said none
-      // and on every dead body with no bit; no word of `state` beyond 'aloft' and no `card` comes with them.
-      // To undo: these two lines.
-      it.stateSince = d.openSince;
-      it.until = d.openUntil;
+      // What a body of a fight did as it died (bodies.ts, DeadBody.diedIn: the lead's ct46 and ct47 of Dec 10,
+      // 2026; src/contracts/world.ts at the contract builder's 55453da8, l.416 to l.428): the word of state
+      // its living item said at its last living tick, in `diedIn`, and with it that item's two ticks, its
+      // card and its aim, so that its painter goes on from the picture the body showed at the blow. `state`
+      // stays 'aloft' or none (above) and `spin` is not laid: a count that runs is not kept.
+      // To undo: this block.
+      if (d.diedIn !== undefined) {
+        it.diedIn = d.diedIn;
+        it.stateSince = d.didSince;
+        it.until = d.didUntil;
+        it.card = d.didCard;
+        it.angle = d.didAim;
+      }
       // A part that died with its boss says how it stood (T51; bodies.ts, partsFell).
       it.stand = d.stand;
       it.picture = this.pictureOf(d.tougher, d.id, fight);

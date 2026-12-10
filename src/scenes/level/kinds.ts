@@ -241,6 +241,14 @@ export interface DrawItem {
   until: number | undefined;
   card: string | undefined;
   /**
+   * kind enemy, a dead body of a fight alone (an item with `deadAt`; the fight's `enemyId` or one of its
+   * `enemyIds`): the word of `state` its living item said at the last tick the scene saw it alive
+   * (src/contracts/world.ts at the contract builder's 55453da8, WorldItem.diedIn, l.434; the lead's ct46 and
+   * ct47 of Dec 10, 2026). With it `stateSince`, `until` and `card` as that item said them, and `angle` its
+   * aim. Undefined where the living item said no state and on every other item.
+   */
+  diedIn: string | undefined;
+  /**
    * kind enemy, a living body of the form `boss`: where its body is, the body's own word (src/sim/contract/
    * types.ts, Enemy.pose: 'air' aloft, 'out' of the view, 'under' the ground), and nothing on the ground; and
    * in `poseSince` the first tick the scene saw the body with the word it has now, the ground's too (the
@@ -643,7 +651,7 @@ export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
-    state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
+    state: undefined, stateSince: undefined, until: undefined, card: undefined, diedIn: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined, spin: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, board: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, entryForm: undefined, strikeBeat: undefined, heldSince: undefined, heldUntil: undefined, path: undefined,
   };
