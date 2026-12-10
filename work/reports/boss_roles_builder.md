@@ -10,8 +10,8 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | Interface | File | Seams |
 | --- | --- | --- |
 | `BeatSeams` (every role's seams extend it) | `src/sim/boss/beat.ts` | `begin`, `tick`, `beat`, `beatTick`, `hit`, `beatLaid` (SEAMS A, below: the role's word on the tick a beat is laid), `groundLaid` (THE DOORS AFTER HOOK 2, below: told of every Ground asked for, its ids and clock, or null); `hit` takes one more word since THE HIT ITSELF, below, 99c49e7e: the `EnemyHit` the frame handed, absent where it hands none) |
-| `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed` (answers `target?: { radiusL }`: the hot slab's part, `BLOCK_PART`), `struck`, `before`, `laneOf` |
-| `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard` (may answer `lieL?` since the wall, O1810: the lying pole's far end from the standard's place, in L; none named: the wall is not asked), `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`), `guardAt` (asked by Land 4, O2379: who steps out at an entry mark of a Call to Arms, by the roster's word of a behaviour; null or none named: the kit's rule; THE WARLORD'S SEAM `guardAt` below) |
+| `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed` (answers `target?: { radiusL }`: the hot slab's part, `BLOCK_PART`), `struck`, `before`, `laneOf`, `quiet` (since THE THREE ROWS, below, a993e530: while it answers true the role holds every living helper of the fight from beginning an attack, by `Enemy.holdAttackUntil` at the helper's next step; absent or false: the role writes nothing) |
+| `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard` (may answer `lieL?` since the wall, O1810: the lying pole's far end from the standard's place, in L; none named: the wall is not asked), `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf` (may answer `ground?` since THE THREE ROWS, below, 16a8116c: the look's word of the trails; the role shows each trail as a ground of `BossFight.grounds` while the word is given), `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`), `guardAt` (asked by Land 4, O2379: who steps out at an entry mark of a Call to Arms, by the roster's word of a behaviour; null or none named: the kit's rule; THE WARLORD'S SEAM `guardAt` below) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill` (may answer `what?`, the contract's word of the wall, since T50's child 97ef27f6; none named: `bramble`), `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
 | `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` (may answer `{ unseen: true }`, DOOR B5), `lays` (DOOR A1, below: asked every tick, answers `Ground[]`), `ended` (A7), `drops` (Q2); the answer of `lines` may hold `pieceOf?: number[]` (THE LURE BOLTS' ARC, below: the bolt each answered line is a piece of; consecutive lines of one number are ONE bolt; the role writes the contract's `Hazard.pieceOf`, the first piece's id, on every further piece it lays: FOR T54, below) |
 | `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below; `{ skip: true }`; `{ plain: true }` since THE PLAIN ANSWER, below, f2973803: the Keg Lob takes the attack's place at once, l.144, l.145, the attack not asked again), `rings`, `locked`, `calls` and `called` (THE CALL'S TWO SEAMS, below: asked at a call of helpers for the marks; told each helper born), `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below; its answer holds `run?` and `open?` since 2802558e, HOOK 5 below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught), `raises` (SIGNS A's A1, A1 BY THE CARD'S READING below: the solids a ring's blast is about to raise; `burst`'s blast then holds `shut?: true` where the marks alone leave a counted way out and the solids would take it) |
@@ -99,6 +99,130 @@ so by name. On a role without `entryPoints` (the Bombardier, the Runner, the Mar
 the beat names its places in `at`, or the beat throws on its first tick. The signature writes the one word
 and never the key. The Bombardier's own loop-start helpers and land 5's Runner's Cut Loose tell no mark and
 write no key (the lead's ruling of 2:37 AM MT).
+
+## J2: THE THREE ROWS AFTER THE HIT: the Queen's helpers keep out of her Feeding Reach (D4 of Land 3, row O2447); the Sand-Khan's trails stand among the fight's grounds (row O2238, asked by the marks' painter); a cluster with no solid says none (row O1987) (the lead's ld3r of 1:48 AM MT, Dec 10, 2026: "NEXT by your own order: D4 (O2447), the trails as grounds (O2238), O1987"; written 2:36 AM MT, Dec 10, 2026)
+
+ONE HEAD, THREE PIECES, each with its red first. The head is `f9012560ffa38d3b6acfb592380f0c7f59423473` over
+`62666c8e013d3f7a75a5c0bb9516bf647b91e128` (taken for the round after the third); the commit of this record
+stands over it and moves words only. Under the line, as the order of ld3b asks before a boss land file is
+edited (skylord-la3.ts, warlord-la4.ts, bombardier-la5.ts): main `817cc4b7e9933ebde92fd85ac76a8306f95982e7`,
+which holds round B; it came under with 62666c8e, and nothing is merged anew here.
+
+THE MEASURE OF THE HEAD (MEASURED on f9012560's tree, 2:09:57 to 2:34:13 AM MT; no other run on the machine;
+beside it I read files with rg, sed and git diff, wrote /tmp and two mails, nothing more): tsc exit 0; vitest
+tests/sim/boss + tests/lands/la3 + tests/lands/la4/sandkhan-outriders.test.ts +
+tests/lands/la5/sign-hit-place.test.ts + tests/tools/skips.test.ts: 343 files (338 passed, 5 skipped), 5550
+tests (5439 passed, 0 failed, 3 expected fail, 98 skipped, 10 todo), 1396.03 s; `node tools/skips.mjs --check`
+exit 0 (159 rows); `npm run build` exit 0; free 5,334 MB. The three expected fails are not of this head: D3
+of Land 3 (the enemies' builder's cure) and D4 of Land 4 (the Land 4 team's cure, below).
+NOT RUN: the whole `npm test` (T51); tests/lands/la4 and la5 but the files named; `npm run replay`.
+THE DATA SET AND THE STORED RIDES: not moved. No file of src/data, replays/ or judged/ is touched;
+tests/sim/boss/warlord-stored-rides.test.ts is among the files of the measure and passed. STATED, not
+measured by a replay: the new keys (`holdAttackUntil` on a Skylord's helper, `BossFight.grounds` and
+`trails.grounds` of a Warlord) are written only where a land's signature gives the seam, which are Land 3
+and Land 4, and the stored rides are of Land 1 and LA7.5.
+
+### 1. D4 of Land 3 (O2447): the Queen's helpers keep out of her Feeding Reach
+
+WHAT A PLAYER SEES: the Plague Mosquitoes of a Rookery Call circle and begin no Dive from the moment they
+arrive until the Feeding Reach and its opening are over; after that they dive as Fliers do.
+THE FAULT (the Land 3 team's D4, LA3-blighted-mire.md l.96, l.116): the Skylord's role held its helpers back
+from nothing, so a called helper's Dive was told and struck while the cone was told.
+RED FIRST: `1a0d3f1bbb48892db2481e9bca4a64da8b5ddb85`, tests/sim/boss/skylord-quiet.test.ts, 7 holds.
+MEASURED on that tree (run again at 2:35 AM MT for this record): 7 tests, 4 failed, 3 passed.
+THE CURE: `a993e530cb8cec94c0b5459ecb1e5c7a983588ef`.
+- src/sim/boss/skylord.ts: one seam, `SkylordSeams.quiet?(state, ctx, fight, body): boolean`. While it
+  answers true the role writes `Enemy.holdAttackUntil` on every living helper of the fight, at the helper's
+  next step (in a tick the enemies move before the boss), each tick anew; a longer hold of another's is never
+  shortened and never taken off; with no such seam nothing is written. No land's `if` in the role.
+- src/sim/boss/skylord-la3.ts: the Mire's signature answers true through the Rookery Call (tell, strike,
+  recovery) and through the Feeding Reach with its opening.
+- By R47 mark and row go out in the cure's sha: tests/lands/la3/queen-call-ride.test.ts is `it` again, its
+  row is out of tests/tools/skips.list.ts (159 rows).
+A CHECK OF MINE CHANGED, SAID PLAINLY (no check is taken away, one is put in the place of another): the
+ride's first test asked "her helpers made a mark" to show the ride is a case of the fault. With the cure no
+helper of this ride makes a mark at all, so that line can no longer hold; in its place the ride now counts,
+tick by tick, the askings a living helper stood on while a Feeding Reach was told or live (it must be over
+none) and those among them held by no hold (it must be none). The head words of the test say why.
+MEASURED on the real loop (tests/lands/la3/queen-call-ride.test.ts, alone, 1:54 to 1:56 AM MT, the tree of
+a993e530; and again inside the measure of the head): 4 passed, 119.99 s; LA3.2, 43126 steps, 4 of the
+Rookery Call, each followed by a Feeding Reach, 12 helpers, 0 marks of theirs, 606 askings a living helper
+stood on under a Feeding Reach, 0 of them held by no hold. BEFORE THE CURE (the same ride, the tree of
+62666c8e): 42352 steps, 3 calls, 9 helpers, 8 marks of theirs on ticks of a Feeding Reach.
+SEEN ON THAT RIDE, FOR THE LEAD'S EYE, NOT A FAULT BY MY READING: "of 12 helpers seen living in her fight 0
+lived a tick free of the hold" (MEASURED). The knight of this ride fells every helper before the hold ends,
+so on it a called mosquito never attacks. STATED by a probe that is not in the sha: the hold from a
+helper's arrival to the beat's end is 318 ticks where the opening is earned; the longest-lived helper of the
+ride lived 209. A helper that outlives the hold dives again: hold 6 of skylord-quiet.test.ts holds the
+lapse on a fixture; NOT SHOWN on the real loop. My pick: left as the card says.
+PICKS (2), both in src/sim/boss/skylord-la3.ts at `quiet`:
+- PICK (LA3-blighted-mire.md l.116 says what may not overlap the beat and names no moment the hold begins):
+  the hold begins on the first tick of the Rookery Call, not of the Feeding Reach, since a Dive told during
+  the call's strike or recovery would still stand when the cone is told (hold 7 of the test reads the three
+  lengths from the data).
+- PICK (l.114, l.96): the hold stands through the feeding opening too, the opening being the beat's own end.
+
+### 2. The trails as grounds (O2238): the Sand-Khan's entry trails stand in `BossFight.grounds`
+
+WHAT A PLAYER SEES: nothing yet. The scene lists a ground only where a painter names a line for its look
+(src/scenes/level/model.ts, `fightGrounds`, by `lookFor('warning', kind, '')`), and no line names
+`forkTrail` today; the marks' painter asked for the word so that he can.
+THE FAULT (READ): the Warlord kept the trails of a call in its own bag (`WarlordOwn.trails`) and no scene
+could read them.
+RED FIRST: `a751a1bb5d8ec4f0c1ed2bf5532dd822c9d7113e`, tests/sim/boss/warlord-trail-grounds.test.ts.
+MEASURED on that tree (run again at 2:35 AM MT): 9 tests, 8 failed, 1 passed.
+THE CURE: `16a8116cbb8d634e93809b04328dde4b8a0c551c`, and `0ffdc5d6309f792a5ce4e62d49a2bd85f8f5d6d4` (hold
+10, the real loop; hold 6 mended: a default parameter of the test had handed the word where it meant none).
+- src/sim/boss/warlord.ts: `WarlordSeams.marksOf` may answer `ground?: string`, the look's word. At the
+  call's lock each trail of one of the four first shapes joins `BossFight.grounds` as one FightGround: `kind`
+  the word, `shape` a copy of the trail's, `since` the lock's tick, `until` the trails' own end, `id` the
+  lowest whole number free in the list. They are taken out where the trails are: at `until`, at a new call's
+  lock, at a stagger in the tell, at Rise again, and at his death (the last is new: the bag was left as it
+  stood before).
+- src/sim/boss/warlord-la4.ts: `FORK_TRAIL_KIND = 'forkTrail'`, answered by `marksOf`.
+MEASURED (tests/sim/boss/warlord-trail-grounds.test.ts, run again alone at 2:35 AM MT on f9012560): 10
+passed; hold 10: "the Sand-Khan on LA4.4, the real loop: 3600 ticks of his fight, 4 grounds of the look
+forkTrail seen, 0 faults of the contract's guard".
+PICKS (3):
+- PICK (LA4-scorched-wastes.md l.157 names the trails and no word of the picture's): 'forkTrail', after the
+  data's name of their length, `sandkhan.fork_trail_s`; the land gives the word, the role shows.
+  src/sim/boss/warlord-la4.ts, at `FORK_TRAIL_KIND`.
+- PICK (FightGround: "no two grounds of one list say the same" id, "a whole number its owner gives"): the
+  lowest whole number free in the fight's list, so that a ground of the signature's own keeps its id.
+  src/sim/boss/warlord.ts, at `showTrails`.
+- PICK (FightGround.shape is one of the four first shapes): a trail of a box or of a holed shape is shown by
+  no ground; none is laid today. Same place.
+
+### 3. O1987: a cluster of Ice-Spike Box-In that the field raised no solid for says no solid
+
+WHAT A PLAYER SEES: nothing. STATED: the game's field always has `raise`; the fault stood only where a field
+without it is handed in (a test's field).
+THE FAULT (READ, then held red): `Spike.solid` took minus one where the field raised none, and `ended`
+lowered every spike's id unread. The field's barrier ids lie under zero and minus one is the id of a level's
+first barrier (types.ts, Barrier, THE SIGN OF THE ID), so the signature's end would lower a barrier that was
+never its own.
+RED FIRST: `3b3f48c2603c222e046d558cbddb25cf73661e4f`, tests/sim/boss/bombardier-la5-no-solid.test.ts.
+MEASURED on that tree (run again at 2:35 AM MT): 3 tests, 2 failed, 1 passed.
+THE CURE: `f9012560ffa38d3b6acfb592380f0c7f59423473`, src/sim/boss/bombardier-la5.ts: the key `solid` is
+absent where the field raised none, `ended` lowers only a solid that is there; a cluster with its solid is
+written with its keys in the order they stood in.
+MEASURED before the measure of the head, not in it: tests/lands/la5/spike-cluster-what.test.ts 1 passed on the real
+loop (66 s, alone, about 2:08 AM MT, the cure's tree; the file reads
+research/round8/model/balance_model_corrected_output.txt, which my sparse clone does not hold: written by
+`git show HEAD:<path>` for the run and taken away after, the tree clean again).
+PICK (1): PICK (no line of the plan; the lead's yes of Dec 8, 2026, 2:20 AM MT to "the absent key, as the
+five"): the absent key, no number for "none". src/sim/boss/bombardier-la5.ts, at `Spike.solid`.
+READ, NOT OF THE ROW'S FAULT, NOT TOUCHED: `NO_LOB = -1`, `gave: -1`, `glint: -1` in the same file are minus
+one as none of a count or of a tick, never an id of the field. The row's other places (`lords/frame.ts`
+`BODY_AS_SOLID`, `index.ts`) are other owners' files.
+
+NOT DONE, by name: the cue's three places (`cueNumber`) and the finding on `entryKeyOf` wait for the main of
+the third round, one head (the lead's ld3r); the doubles of `bossOpen` in the Bombardier and the Runner of
+Land 3.
+SEEN BESIDE THE WORK, NOT MINE: tests/lands/la4/sandkhan-outriders.test.ts stands as EXPECTED FAIL D4 of Land
+4 "once the seam of src/sim/boss/warlord.ts ... names the helpers of a land card". That seam stands:
+`WarlordSeams.guardAt` is on main 817cc4b7 (src/sim/boss/warlord.ts l.212; THE WARLORD'S SEAM `guardAt`
+below). The cure in warlord-la4.ts is the Land 4 team's; one line sent to it.
 
 ## J2: THE HIT ITSELF: a signature's seam `hit` is told the hit the frame handed (the keeper's row O2432; the difference D5 of Land 5; the lead's ld3p of 1:08 AM MT, Dec 10, 2026: "Go on by your own picks"; written 1:44 AM MT, Dec 10, 2026)
 
