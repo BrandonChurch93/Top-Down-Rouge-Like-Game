@@ -3,6 +3,61 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## O2398 held: the finds of Land 2 through the app and the save; O2396's remainder named test by test (7:31 PM MT Dec 9, clock read)
+
+O2398. tests/lands/la2/finds-app-save.test.ts: the app's own core (src/app/core.ts) on a save in memory
+(createSaves over memoryDoor), three tests, each with a time limit of its own; what is the land's is read
+from the data (unlockOf, the reveal schedule, the land after), the plan's three ids named once.
+1. The data's unlocks of Land 2 are the plan's three (GAME-PLAN-catalogue.md l.23, l.38, l.144): one found
+   weapon on the schedule's level, a mount and an armour of the lord's first fall on the last level.
+2. THE FOUND WEAPON (exact-rules l.67 E1, l.71 E3). A save with Land 1 whole and LA2's levels before the
+   lending one; by the road of the screens (Title, Main, the map, the land's plaque, Enter, the Loadout, Ride
+   out) the ride is the lending level with the loan; nothing is revealed at the ride's first step; on the step
+   the first hand shows the loan the save holds `revealed` and `fresh`, the weapon is not owned, and the
+   Store of the same page stocks it at a price. HOLDS, MEASURED.
+3. THE LORD'S FIRST FALL (ENEMIES-lords.md l.137; exact-rules l.89 F6, l.127 H5). A save with Land 1 whole
+   and LA2.1 to LA2.9; before, the armour stands under the lord's lock and the mount is not owned. LA2.10 is
+   begun by core.rideAt (as the Ride screen begins it, with the rules' test switch keptAlive) and ridden by
+   the bed's fighter through core.press and core.step to its end. HOLDS, MEASURED: the end is a Clear; the
+   lord's module names the data's mount and the next land; one receipt with mount_awarded_id; the mount
+   owned; the level in the clears; the Victory owed; CONTINUE shows the mount won, its CONTINUE the World Map
+   with the fog lifting over the next land, which is open; nothing owed after; the armour for sale at a price.
+   What the log said (STATED until a test holds a figure): 70,968 steps of at most 108,000, "The Horned
+   Warden", mount_war_wolf, opensLand 3.
+A NOTE, no difference: on the first form of test 2 the road without the plaque rode LA1.10: the knight of a
+save with no ride settled stands on the land of the first ride (src/ui/binders/world_map.ts viewOf), the
+shape of my laid save. The road now presses the land's plaque.
+THE VIEW: the rides are the app's, at the data's field_zoom_start as it stands (the app lays the start);
+NOT RUN at the other view (an overlay on src/data/settings.json was not made).
+NOT HELD HERE: the Stable's tile of the mount, the Armoury and the Loadout's sale of the found weapon, the
+results' line of the reveal (tests/app/reveal-flag.test.ts holds it for Land 1's level; not run by me), the
+price's figure against the plan's cell (the data's own tests).
+
+O2396, THE REMAINDER. No rider of mine does the deed each clause asks (strike the Thane in a wolf's
+recovery, ride across the Sentinel's seam and back, hit the Hart's hinge from the inside flank, stand beyond
+the Huntmistress's tether), so none is ridden on the level rides. Each is held by a test of its role on the
+role's own bed, the boss builder's and the Land 2 team's, MEASURED green on this head (7:19 PM MT: the eight
+files tests/sim/boss/*-la2*.test.ts, 167 passed, 0 failed):
+- Broken Hunt Count: the second wolf, the first loop's extra, the hit, the blanked count, the opening:
+  warlord-la2.test.ts ("with two living wolves the second lane shows only after the first wolf's whole
+  recovery", "after her Rallying Roar the first living wolf shows its lane for wolfmother.hunt.tell_s and the
+  first loop's extension", "struck in the first wolf's recovery she blanks the count: open for
+  wolfmother.hunt.open_s from the hit, and no second lane").
+- Crossed Graft, the opening of the crossed roots: breaker-la2.test.ts ("a ride across the seam and back
+  before the fill ends opens the Sentinel for sentinel.graft.open_s as the fill ends"); breaker-la2-ride
+  rides the seam among the grounds on the real loop.
+- Thorn Stakes, both darts miss and the tether's cut: marksman-la2.test.ts ("both miss: ...", "through the
+  role: the rider on the far side of the tether; the Burst's first shot flies across the vine: the tether is
+  cut on the tick its flight is over").
+- Bramble Cutoff, the gap and the hinge: runner-la2.test.ts ("the gap is way_out_clear_L clear of the ring's
+  wall", "a hit on the hinge from the inside flank ... open for hart.cutoff.open_s").
+MY PICK for the row: it stands as "held on the roles' beds, not ridden on the real loop by a bot"; a bot that
+plays to a card is the riders builder's to make, not a rider of a test of mine.
+
+MEASURED for this head (7:28 to 7:31 PM MT, niced, alone): tsc exit 0; tests/lands/la2/finds-app-save.test.ts
+3 passed, 0 failed (164 s). No other file changed since 830794c8 (the 17 level files and the rest as measured
+there, not run again). Free disk 2523 MB.
+
 ## O2397, the rest: the Relic Stag's burst and its kick ridden; a clause of mine put right by one tick (7:18 PM MT Dec 9, clock read)
 
 WHAT WAS NOT RIDDEN at 516d1b57 (0 bursts on 17 runners, no kick) is ridden now on a chase of its own:
