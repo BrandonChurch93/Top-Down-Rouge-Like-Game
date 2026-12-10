@@ -1,5 +1,120 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 10, 2026, 9:32 AM MT (clock read 9:32:28). After en32 (Rule 24, 6): ONE head of ALL my movers: the boxes in the place of the last stand-in capsules (O778, O780), the planted strike (O708), the chase that ends at touch (O969); the helpers' tests taken in
+
+Branch agent/enemies-boxes, over my handed head 2861646944794e09520502308da5027dff080d3f (itself over main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c by one merge, never rebased). The sha and the WHOLE MEASURE of it
+stand in the hand-in mail: this record is written before the head it names is measured.
+src/data/MANIFEST.json NOT MOVED. NO RIDE STORED. EVERY STORED RIDE MOVES (23 of 23: the boxes hurt at their
+corners, a planted strike takes no push, a chase stops at the touch): they are made anew ONCE, by the capture
+builder, at the laying together of a round with the other movers (the lead's en32). No file of work/ but this.
+
+THE FIGURES OF THE HEAD BEFORE (2861646944794e09520502308da5027dff080d3f, agent/enemies-toad-lesson, handed
+8:04 AM MT; the record of 5:12 AM owed them): MEASURED alone, 5:13:12 to 8:02:41 AM MT: tsc 0; own
+(tests/sim/enemies, tests/sim/director) 260 files, 6,543 passed at the view 0.75 and 6,540 at 1.00, 0 failed;
+build 0; the stored rides 23 of 23 equal; tests/lands 85 files, 1,572 passed, 5 expected fail; integration
+105 files, 1,196 passed; the ride tests 47 files, 1,074 passed; the marks 261 files, 4,138 passed; skips PASS.
+The lead's form check of it ended 8:25 AM MT and it IS LISTED for the round in hand (en32).
+
+WHAT THIS HEAD HOLDS, a row a line:
+
+1. O778, THE BOXES IN THE PLACE OF THE STAND-INS: every lane and strip of the regulars hurts by its card's
+   rectangle, corner to corner; what hurts, what is told and the hazard's mark are one rectangle.
+   src/sim/enemies/charger.ts l.77, l.105, l.138 (Ram, Turnback Ram); crow.ts l.111, l.188 (Crow Sweep);
+   index.ts `laneShape` (Cut-in, Crossing Pair; `laneMark` folded into it); splitter.ts `boxOf` l.125 (Shell
+   Snap, Elite Shell Snap); burrower.ts `stripBox` l.90, `stripsTouch` (Fissure). hand.ts: `laneStandIn` and
+   `LaneCapsule` are gone (to undo: git, 4a108afd).
+   Failing tests first: the helper's tests/sim/enemies/lane-boxes.test.ts (8967056a, 24 cases) and my
+   card-marks.test.ts (a96eb53a: 2 failed of 4 before efffb715). Tests of mine that held the capsule by name
+   read the rectangle now: charger, crow, burrower, burrower-walls, burrower-root, burrower-root-push, lanes,
+   splitter, land-calls (the Ram's three), director/sweep.
+   PICK (two strips of a Fissure are asked whether they touch; the contract has no test of box on box): the
+   separating-axis test of two rectangles, in burrower.ts `stripsTouch`. Reason: it is exact for two
+   rectangles and adds no number. Controls MEASURED: `stripsTouch` always false, and always true, each reds one
+   test of burrower.test.ts.
+   NOT TURNED, said as it is: src/sim/director/index.ts l.793, the Stampede's lane in its tell is a capsule
+   still (it never hurts: endAt is liveAt; its mark is the box already); at a wall it is drawn in by its
+   half width. Not a row of mine yet: named to the keeper.
+2. O780: src/sim/enemies/lands/shared.ts `disksOf` l.70 reads a box shorter than wide along its longer side;
+   the helper's tests/sim/enemies/box-readers-held.test.ts (28f3b4ba) holds every reader of a box, a case a
+   reader.
+3. O708, THE STRIKE'S HALF: src/sim/enemies/skirmisher.ts l.440, `planted` says the tell and the strike. A
+   push moves no Skirmisher or Toad in the strike of its shot. The failing test first is the weapons'
+   helper's tests/sim/enemies/strike-planted.test.ts (c10110e7: 2 failed of 2; 2 passed with 43165bc0).
+   MY READING, by Rule 24 (1): a fault, by BUILD-34 point 2 ("through the tell and the strike of the moves
+   l.36 names").
+4. O969, THE CHASE ENDS AT TOUCH (the lead's ruling of 8:47 AM MT, en32). src/sim/enemies/index.ts `touching`
+   and `pursue`: a body whose chase heads for the knight himself takes no stride while its circle is on his
+   hurt circle. No new setting. tests/sim/enemies/chase-touch.test.ts, 10 cases: 3 red without the cure.
+   PICK 1 (the ruling: "at touch ... the touch itself stays as l.27 has it"; my line of 8:05 AM had said the
+   sum of the two body radii): the knight's HURT circle (`rider_hurt_radius_L`), l.27's own. His body circle
+   is the larger of his two, so a body stopped at it would stand clear of the hurt circle and never touch
+   him. To undo: the radius asked in `touching`.
+   PICK 2 (l.125: a Pack Flanker heads "toward that side", not for the knight): it walks as it did. A way
+   round the knight was tried and taken out: with a prop beside him an elite hound stood still (its tells 6
+   to 2 in 1,500 ticks of a probe, STATED). To undo: `to === state.rider.pos` in pursue.
+   FIGURES, STATED (a probe of mine, every roster body of the eight lands, regular and elite, 1,500 ticks
+   beside a knight who stands; no test holds them): nearest centre in pursuit, before 0.000 L and after:
+   Swarmer 0.520 (elite 0.720), Heavy Shieldbearer 0.650 (elite 0.740); the tells each body began are the
+   same before and after for every body. On the real loop (elite-boar-reach.test.ts, printed, held as
+   counts only): the elite Boar Raider against the knight who stands, nearest 0.715 L on seed 20261202
+   (before: 0.000, inside his body circle 381 of 793 ticks).
+   Three cases of mine turned, each read to its cause first: tests/sim/enemies/pack.test.ts l.96 (the front
+   stood on the rider's own spot); cards.test.ts l.110 (before, the elite Boar chased the test's re-set
+   rider off the field and laid four marks in the watch; now it stands at touch, lays ten, and the tenth's
+   live tick, 1,223, lies past the watch's 1,200: a mark still in its tell at the watch's end is not read
+   for a live tick); land-frame.test.ts l.136 (the body that must walk stood inside the touch: it is set
+   down at the far end of its card's reach).
+5. THE HELPERS' TESTS, taken as handed, each sha named in its commit: O780 28f3b4ba (floor reader), O778
+   8967056a, O748 c054c2dc (helpers-budget.test.ts), O969 efc4c42f and O645 fa819034 (the elites' builder:
+   elite-boar-reach, elite-boar-la1), O559 185ddb8f (floor reader 9: glamour-reservation.test.ts, 7 passed
+   and ONE NEW EXPECTED FAIL to my name, "O559 OWED: through a Glamour step that a Freeze holds past
+   StartGap no other body of the card begins a tell", with its row in tests/tools/skips.list.ts), O708
+   c10110e7 (the weapons' helper), O35 f8fc8887 and O575 114e3df0 (floor reader 5: tier-health.test.ts,
+   toad-pool-place.test.ts, the two files alone), O1035 787a6756 (floor reader 7:
+   rally-under-strip-count.test.ts, the file alone).
+   O1035's FIGURE, MEASURED by floor reader 7 on main's tree (RALLY_STRIP_RIDES=all, 8:18:58 to 8:38:25 AM
+   MT, 24 passed of 24, 23 of 23 stored rides): every card tells 11,410, under the HUD 182; Shield-Wall Rally
+   tells 455, under 82 (wholly 61, partly 19, part 2); Rally tells 412, under 73; Crow Sweep tells 579, under
+   26, all 26 off the view above its top; Pin the Shadow 2, under 1. O559's figure, his floor reader 9's:
+   StartGap 15 ticks against a step of 14 keeps the clause without a Freeze; 0 of 41 steps broke it.
+
+KNOWN RED ON THIS HEAD, word for word, and nothing else: the tests that replay a stored ride (they are equal
+again when the rides are made anew). In my folders, two:
+- tests/sim/director/walls-ride.test.ts, "WALLS: the stored ride replays/la1-1-death.json of LA1.1 plays
+  equal at every checkpoint and at its end";
+- tests/sim/enemies/rally-under-strip-count.test.ts, "judged/la1-5-none-seed-20261203-phone-sideways.json:
+  played from its file to its last checkpoint, equal to the file's; its tells are counted and printed".
+The others, outside my folders, are named in the hand-in mail from the whole measure.
+
+WHAT A PLAYER SEES:
+- A charging boar's lane, a crow flock's lane, a hound's cut, a burrower's crack and a pod's snap hurt
+  everywhere inside the rectangle that is drawn, its four corners too, and nowhere outside it.
+- A crossbowman or a toad that has begun its shot is not shoved aside by a blow before the shot leaves.
+- A boar, an ogre-knight or an elite that has caught a knight who stands stops against him and hurts him by
+  its touch; it stands in him no more. When he rides off it follows.
+
+PICKS OF THIS HEAD: 4 (burrower.ts `stripsTouch`; skirmisher.ts O708 by reading; index.ts `touching`;
+index.ts pursue, the Pack Flanker), and 2 in tests (chase-touch.test.ts). PICK count of my files: 225 in 29 files (223 before the chase).
+
+LENT, by my yes: O827's fourth clause (the SAFE of an optional slot; ruled by the lead 8:47 AM MT: "the
+plans own Keep a way out ... as built, asked when an optional slot is resolved; no new rule and no new
+number") to the weapons' helper, 9:00 AM MT: src/sim/director/plan-of-level.ts and index.ts where the slot
+is resolved, a new test under tests/sim/director/, minute-rows.test.ts l.133 alone. The three carrier lists
+of src/sim/enemies/lands/la2.ts, la3.ts, la6.ts to the data's builder, 8:50 AM MT, for the swap to the
+table's cells alone (over his data head agent/data-views-carriers by his word of 9:01 AM). He handed it to
+the lead 9:20 AM MT: agent/pipeline_builder-lent-carriers e86d4dfc3a44b8eff0fef062adc4ba671565e7cf (his
+measure, not mine; this head touches none of the three files, so the two join without a clash).
+
+NOT DONE: O559's rest (the reservation; the lead's word); O2014; O2333's cure; O2253's sides; the Small
+Child's form; O1035's cure (the figure alone is in); the Crow Sweep's 26 tells above the view's top, to read
+(`underHud` has no upper line); the Stampede's tell capsule (row 1); a way round the knight for a Pack
+Flanker (row 4); the fileBody swap of src/sim/director/file.ts l.31 to l.35 after the pipeline's 67f3bb8f
+lands, and the unread `_data` of fileGapL and fileMost after 3e4dfc09.
+
+SLIPS, owned: two stamps of this morning were written without a clock read (8:08 and 8:12 for about 8:05
+and 8:06 AM MT; said to the lead, noted by him in en32).
+
 ## Dec 10, 2026, 5:12 AM MT (clock read 5:12:44). en28: ONE head for the round after round C: the Toad's lesson (O33's last clause), O34 closes, Land 3's helpers clause; the record's order mended (en25)
 
 Branch agent/enemies-toad-lesson, over main 57b00891ece29f0883179de1aeb3f2093a1a3a6c (round C of T63, merged
