@@ -27,7 +27,7 @@
 //
 // No number of the game is typed: the yard's walls, the ring, the body and the level's length are the
 // state's and the data's.
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { BREAK_THE_SQUARE_KEY, squareOwn } from '../../../src/sim/boss/warlord-la8';
 import { standardStray, ticksOf } from '../../../src/sim/contract/index';
@@ -36,14 +36,15 @@ import { mapShape, walledLevel } from '../../../src/sim/field/maps';
 import { buildModules, createSim } from '../../../src/sim/index';
 import type { State } from '../../../src/sim/index';
 import { BED_SEEDS, bedRun, data, factLines, realModules, start } from './bed';
+import { rideLimit } from './limits';
 import { STANDARD, newPlaceFacts, notePlace, placeLines } from './place';
 import type { PlaceFacts, StandardReader } from './place';
 import { postLine } from './posts';
 
-// THE TIME LIMIT of every test of this file, in milliseconds: a named number of the file's own (the lead's
-// rule 1: at least 240,000 for a test that rides the real loop). No number of the game.
-const REAL_RIDE_MS = 240_000;
-vi.setConfig({ testTimeout: REAL_RIDE_MS });
+// THE TIME LIMIT of every test and every hook of this file: the ride's, RIDE_MS of limits.ts, said once at
+// the file's head as limits.test.ts asks of every file of the bed (the lead's rule 1: at least 240,000
+// milliseconds for a test that rides the real loop). No number of the game.
+rideLimit();
 
 const SEED = BED_SEEDS[0];
 /** The land of the Hierarch: where the Warlord's signature seeks a place for its standard. */
