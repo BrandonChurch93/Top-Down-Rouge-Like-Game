@@ -5721,7 +5721,7 @@
       "floor_inset_pt": 10.5,
       "inner_shadow_pt": 31.5,
       "status": "not approved",
-      "bound": "KIT 121, THE SWAP (the lead's order of Dec 9, 2026, 2:26 PM MT: \"redraw panel.frame\"; his ruling R56 of 4:53 PM MT: \"the redraw of panel.frame takes the place of the faulty picture under the ONE row panel.frame in KIT 121, and the faulty take leaves in the same sha; no second row panel.frame.anew stands in the kit\"; the look sample's lines level_up.138 and banish_confirm.79, the fault being the piece's own: its joins). A WORKING PICTURE, NOT APPROVED, made by the tools builder (the hand, his SECOND take: assets-src/ui-kit-hand/panel.frame/make.py, by script from the approved kit sheet's own pixels, no picture generated; his sha ff510755) and bound here as it lies in his folder, no copy and no hand of the kit in it. The take is the approved sheet itself, UI17-1. The picture is of the size the record's picture shipped at after its trim (752 x 701) and its slices are those that one shipped with (left 120, top 96, right 120, bottom 93), so it lies in every box the row lay in; the scale of the slices, the floor, its inset, the soft dark edge and the effect are the record's row's own, read from it and typed nowhere here. The record's picture (a fault: \"The joins failed the phone-size test.\") stays untouched under original/ and ships no more; the row says what the record held (record_row). The lead's word on the hand's first take (\"reads greyer and thinner in its gold than the kept one: weigh it beside the other rims of the kit\") is why the SECOND take is the one bound; the weighing is the sheet in assets-src/ui-kit/proof/ and RECIPE.md, KIT 121.",
+      "bound": "KIT 121, THE SWAP (the lead's order of Dec 9, 2026, 2:26 PM MT: \"redraw panel.frame\"; his ruling R56 of 4:53 PM MT: \"the redraw of panel.frame takes the place of the faulty picture under the ONE row panel.frame in KIT 121, and the faulty take leaves in the same sha; no second row panel.frame.anew stands in the kit\"; the look sample's lines level_up.138 and banish_confirm.79, the fault being the piece's own: its joins). A WORKING PICTURE, NOT APPROVED, made by the tools builder (the hand, his THIRD take: assets-src/ui-kit-hand/panel.frame/make.py and third.py, by script from the approved kit sheet's own pixels, no picture generated; his sha 1383eafa) and bound here as it lies in his folder, no copy and no hand of the kit in it. The take is the approved sheet itself, UI17-1. The picture is of the size the record's picture shipped at after its trim (752 x 701) and its slices are those that one shipped with (left 120, top 96, right 120, bottom 93), so it lies in every box the row lay in; the scale of the slices, the floor, its inset, the soft dark edge and the effect are the record's row's own, read from it and typed nowhere here. The record's picture (a fault: \"The joins failed the phone-size test.\") stays untouched under original/ and ships no more; the row says what the record held (record_row). The lead's word on the hand's first take (\"reads greyer and thinner in its gold than the kept one: weigh it beside the other rims of the kit\") is why the SECOND take was the one bound in KIT 121; the weighing is the sheet in assets-src/ui-kit/proof/ and RECIPE.md, KIT 121. KIT 123: THE THIRD TAKE STANDS IN ITS PLACE, of the same size and slices. Five readers named one fault of the second on every frame (the corners keep the cracked stone and the runs lay smooth, the grain stopping in a straight step at the end of each corner plate, the gold inner line flat on the runs and shaded on the corner); the lead's kt14 of Dec 9, 2026, 5:44 PM MT: \"Ask the third take of the tools builder direct (runs that keep the grain of the stone, the gold line of one tone through the corner); ... it rides a later head\". The second take's file stays in the hand's folder, bound nowhere.",
       "take": "original/picked/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png",
       "record_row": {
         "kind": "frame",
@@ -5751,16 +5751,16 @@
         "fault": "The joins failed the phone-size test."
       },
       "band_pt": [
+        14.2,
         13.29,
-        12.39,
-        12.39,
-        12.99
+        14.2,
+        14.2
       ],
       "band_px": [
+        47,
         44,
-        41,
-        41,
-        43
+        47,
+        47
       ],
       "band_from": "picture",
       "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png",
