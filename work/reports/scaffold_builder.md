@@ -1,5 +1,29 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 10, 2026, 3:29 AM MT: sb13, O2223 AND O495 LAID IN core.ts FOR THE SCREENS APP BUILDER (3735d0a4, red first, floor reader 9's tests)
+
+MANIFEST not moved. Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED or READ.
+
+**The head:** 3735d0a43b8bac1b25a229e95d5b7ff752fe42f8 on `agent/signs-b-b319`, two commits over 3ec856f4 (sb12, read by the lead at 3:19 AM MT): RED 5180cefe, GREEN 3735d0a4. Main 817cc4b7 is under it since sb12. `git diff --numstat 3ec856f4 3735d0a4`: `src/app/core.ts` 23 added, 5 removed; `tests/app/next-open.test.ts` 91 new; `tests/app/retry-level.test.ts` 97 new.
+
+- WHY MINE: core.ts is in my hand (the lead's sb12); the screens app builder sent floor reader 9 to me with both rows (STATED by the reader, 2:40 AM MT).
+- THE TESTS are floor reader 9's, byte for byte as they stand at cef6284d (retry-level) and 6a00b9ae (next-open), read with no pack (`gh api`, raw) and compared with his head e9b52e77: the same. No line of them moved by me.
+- RED (5180cefe, tsc 0): 5 failed, 3 passed, as he measured on main.
+- O2223, THE CURE, his lines: Retry where this window's family holds no Loadout rides the level, the starter and the mount of the ride that ended (`state.meta.start`), not the first ride's.
+- O495, THE CURE, the app builder's pick (STATED: "the account in memory takes the clear at the step that ends the ride"): with no save, a ride a screen began is the account's (`keepRide` marks it with or without a save), and `settle` writes the level won into the account kept in memory, once. A run given from outside stays none of the account's (tests/app/save-wiring.test.ts holds it: green). NOT DONE, and no line asks it of a page with no save: the wallet, the receipt, a lord's mount.
+- With a save nothing moves by my reading (READ): `keepRide` and `settle` do there what they did.
+
+MEASURED on 3735d0a4, niced 15, one at a time, nothing else running beside each, tree clean:
+- `npx tsc --noEmit -p .` exit 0.
+- `tests/app` whole: 130 files passed, 1,993 tests passed, 1 todo, 0 failed, 258 s (128 files, 1,985 before: his two files, 8 tests).
+- The quick list (as in sb12): 73 files passed, 1,065 passed, 3 expected fail, exit 0.
+- `node tools/skips.mjs --check` PASS.
+- NOT RUN on this head: the build, the browser checks, the whole `npm test`, replay.
+
+NOT LAID: floor reader 9's lines for the remapped keys (`bindings()`, `heard(key)`, the deed `bind`). They need `bound` and `ownKeys` of src/app/inputs/keyboard.ts as it stands on his line over aadd5988 (the hands' head), which is not under mine. MY PICK, said to the app builder at 3:14 AM MT: he names me the sha to merge under, or lays them on the hands' head himself.
+
+Free disk 2,765 MB.
+
 ## Dec 10, 2026, 3:13 AM MT: sb12, O1360 THE KEPT RIDE, THE REST, WITH O2563 (be2f8aef, red first): SAVE AND LEAVE, RESUME, ABANDON, ABANDON-AND-RIDE, A RIDE THE BUILD CANNOT READ; STILLS OF THE BUILT PAGE
 
 MANIFEST not moved. Stored rides not moved (replays/, judged/); none recorded. Every count is MEASURED on this machine unless it says STATED, READ, SEEN or UNKNOWN. SEEN is a still of the built page that I looked at.
