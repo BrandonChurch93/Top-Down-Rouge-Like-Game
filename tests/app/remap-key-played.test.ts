@@ -5,10 +5,11 @@
 // one no more; and after RESET the default again").
 //
 // THE PLAN: game-plan/GAME-PLAN-settings.md l.303 (the seventeen remappable actions of the keyboard, "with primary
-// and secondary key slots and a `RESET TO DEFAULTS` button"); l.304 ("Selecting a slot opens a small prompt over
-// the view, `Press any key, or Esc to cancel`"); l.306 ("Every on-screen prompt ... updates immediately to show
-// the bound key"); l.307 ("`Esc` always cancels key-capture mode", "`Enter` always confirms inside the Remap
-// view"); l.266 and l.286 (Pause: "`Esc` or `P`").
+// and secondary key slots and a `RESET TO DEFAULTS` button"); l.306 ("Selecting a slot opens a small prompt over
+// the view, `Press any key, or Esc to cancel`"); l.307 ("Assigning a key already used in the same screen context
+// swaps the two bindings"); l.308 ("Every on-screen prompt ... updates immediately to show the bound key");
+// l.309 ("`Esc` always cancels key-capture mode", "`Enter` always confirms inside the Remap view"); l.266 and
+// l.280 (Pause: "`Esc` or `P`").
 //
 // WHAT STOOD, READ on aadd5988 before this file was written: the view's binder answers a key heard while a slot
 // listens with the deed `bind` (src/ui/binders/remap_keys.ts, `heard`), and nothing hands it a key: the page's
@@ -31,11 +32,13 @@ import { BACK, SETTINGS } from '../../src/app/core';
 import type { Core, Taken } from '../../src/app/core';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import type { Intent } from '../../src/app/inputs/intents';
+import * as keyboard from '../../src/app/inputs/keyboard';
 import { KeySteer, capCode, keyIntent } from '../../src/app/inputs/keyboard';
 import { SETTINGS_OPENS } from '../../src/app/roads';
-import { CONTROL, keysOn, slotControl } from '../../src/ui/binders/remap_keys';
+import { BUILT, CONTROL, keysOn, slotControl } from '../../src/ui/binders/remap_keys';
 import type { Bindings, Keys, RemapView } from '../../src/ui/binders/remap_keys';
 import { LIVE_SCREENS } from '../../src/ui/flow';
+import { layoutMoments } from '../../src/ui/layouts';
 import { READS_FILES_MS, RIDES_LOOP_MS } from '../ui/fit/patience';
 import { WINDOW_NAMES, composed, layoutFile, makeCore } from './helpers';
 
@@ -53,16 +56,21 @@ const PAUSE = 'pause';
 const PAUSE_SETTINGS = 'run.pause.settings';
 /** The row played on the ride: Pause, the one action of the list a ride with no hand open takes from a key that does not steer. */
 const PLAYED = 'pause';
-/** The keys the plan holds fixed (l.307), by the keyboard's own names: never a slot's to lose, never handed to a slot. */
+/** The keys the plan holds fixed (l.309), by the keyboard's own names: Esc cancels the capture and Enter confirms, so neither is handed to a slot. */
 const ESCAPE = 'Escape';
 const ENTER = 'Enter';
 const GROUNDS = ['ride', 'hand', 'page'] as const;
 
-// ---- the page's two doors that are not there yet, named so the compiler holds the file while it is red ----
+// ---- the doors that are not there yet, named so the compiler holds the file while it is red ----
 /** The reader of the keys, asked on any ground: `listen` is the ground of a slot that listens. */
 const readKey = keyIntent as unknown as (code: string, ground: string, shift?: boolean, bindings?: Bindings) => Intent | null;
 /** What the core holds of the bindings, as it says it; nothing held where it says nothing. */
 const held = (core: Core): Bindings => (core as Core & { bindings?: () => Bindings }).bindings?.() ?? {};
+
+/** The keys that steer, asked with the bindings the app holds as the second word. */
+const steerKey = (steer: KeySteer, code: string, bindings?: Bindings): boolean => (steer.press as (code: string, bindings?: Bindings) => boolean).call(steer, code, bindings);
+/** The reader's own two words of the rows: the keys each row has with nothing set, and a key set on a slot of them. */
+const reader = keyboard as unknown as { ownKeys?: () => Keys; bound?: (keys: Keys, action: string, slot: number, key: string) => Keys };
 
 const view = (core: Core): RemapView => core.view() as RemapView;
 /** The ground a key falls on (src/app/game.ts, `ground`), on the screens this file stands on: none of them is a hand. */
@@ -129,14 +137,14 @@ describe('a key set on a row of Remap keys is the key that plays', () => {
       toRemap(core, `${window}, from the Title`);
       const own = borne(core);
       const row = own[PLAYED]!;
-      // The slot of the row whose key is not the plan's fixed one (l.307): the key a player may take from the row.
+      // The slot of the row whose key is not the plan's fixed one (l.309): the key a player may take from the row.
       const slot = row.findIndex((cap) => cap !== null && codeOf(cap) !== ESCAPE);
       expect(slot, `${window}: the row ${PLAYED} of the list bears a key beside Esc: ${JSON.stringify(row)}`).toBeGreaterThanOrEqual(0);
       const oldCap = row[slot]!, newCap = freeLetter(own);
       const oldCode = codeOf(oldCap), newCode = codeOf(newCap);
       const at = `${window}, ${PLAYED} slot ${slot}, ${oldCap} -> ${newCap}`;
 
-      // The slot listens; Esc cancels the capture and Enter is no key for a slot (l.307): nothing is set.
+      // The slot listens; Esc cancels the capture and Enter is no key for a slot (l.309): nothing is set.
       for (const fixed of [ESCAPE, ENTER]) {
         expect(core.act(slotControl(PLAYED, slot)), `${at}: the slot`).toBe('screen');
         expect(view(core).listening, at).toEqual({ action: PLAYED, slot });
@@ -151,7 +159,7 @@ describe('a key set on a row of Remap keys is the key that plays', () => {
       expect(key(core, newCode), `${at}: the key pressed while the slot listens is taken`).toBe('screen');
       expect(view(core).listening, `${at}: the prompt is closed`).toBeNull();
       const set = row.map((cap, i) => (i === slot ? newCap : cap));
-      expect(view(core).keys.keyboard?.[PLAYED], `${at}: the view shows the key on the slot (l.306)`).toEqual(set);
+      expect(view(core).keys.keyboard?.[PLAYED], `${at}: the view shows the key on the slot (l.308)`).toEqual(set);
       expect(held(core).keyboard?.[PLAYED], `${at}: the core holds the key for the readers`).toEqual(set);
       // Every other row is as the list bore it, and still takes a press.
       for (const [action, caps] of Object.entries(own)) if (action !== PLAYED) expect(view(core).keys.keyboard?.[action] ?? caps, `${at}: the row ${action}`).toEqual(caps);
@@ -207,34 +215,79 @@ function rowSays(action: string): Intent | null {
 }
 
 describe('the reader of the keys reads every row it plays from what the app holds', () => {
-  it('each key of each row the reader plays: set to another key, that key says what the row said and the old one says it no more', () => {
-    const own = keysOn(layoutFile(REMAP, 'list', 'computer').elements);
-    const letter = freeLetter(own), free = codeOf(letter);
+  const own = keysOn(layoutFile(REMAP, 'list', 'computer').elements);
+  const letter = freeLetter(own), free = codeOf(letter);
+  /** The list's keys with one slot of one row set to the free letter. */
+  const withSet = (action: string, slot: number): Bindings => ({ keyboard: { ...own, [action]: own[action]!.map((c, i) => (i === slot ? letter : c)) } });
+
+  it('each key of each row: set to another key, that key says what the row said (or steers as it steered) and the old one no more', () => {
     const read: string[] = [], steered: string[] = [], unread: string[] = [];
     for (const [action, caps] of Object.entries(own)) {
       const says = rowSays(action);
       caps.forEach((cap, slot) => {
         if (cap === null) return;
         const code = codeOf(cap), name = `${action}[${slot}] ${cap}`;
+        const bindings = withSet(action, slot);
         // The grounds where the row's key says the row's deed with nothing set.
         const on = says === null ? [] : GROUNDS.filter((g) => JSON.stringify(readKey(code, g)) === JSON.stringify(says));
-        if (on.length === 0) {
-          // No ground: a key that steers (a Move row's; KeySteer holds it), or a row no reader of the keys plays.
-          (says === null && new KeySteer().press(code) ? steered : unread).push(name);
-          return;
-        }
-        const bindings: Bindings = { keyboard: { ...own, [action]: caps.map((c, i) => (i === slot ? letter : c)) } };
         for (const g of on) {
           expect(readKey(free, g), `${letter} says nothing on the ${g} with nothing set`).toBeNull();
           expect(readKey(free, g, false, bindings), `${name} on the ${g}: ${letter}, set on the slot, says what the row says`).toEqual(says);
           expect(readKey(code, g, false, bindings), `${name} on the ${g}: ${cap}, set no more, says it no more`).not.toEqual(says);
         }
-        read.push(`${name} (${on.join(', ')})`);
+        if (on.length > 0) { read.push(`${name} (${on.join(', ')})`); return; }
+        // A row that says no intent: a Move row, whose key steers (KeySteer holds it), or a row no reader of the keys plays.
+        const plain = new KeySteer();
+        if (says !== null || !plain.press(code)) { unread.push(name); return; }
+        const set = new KeySteer(), old = new KeySteer();
+        expect(steerKey(set, free), `${letter} steers nothing with nothing set`).toBe(false);
+        expect(steerKey(set, free, bindings), `${name}: ${letter}, set on the slot, steers`).toBe(true);
+        expect(set.steer(), `${name}: ${letter} steers the way ${cap} steered`).toEqual(plain.steer());
+        expect(steerKey(old, code, bindings), `${name}: ${cap}, set no more, steers no more`).toBe(false);
+        steered.push(name);
       });
     }
     console.log(`remap-key-played: keys the reader plays from what the app holds: ${read.join('; ')}`);
-    console.log(`remap-key-played: keys that steer, held by KeySteer and not asked here: ${steered.join('; ') || 'none'}`);
+    console.log(`remap-key-played: keys that steer from what the app holds: ${steered.join('; ') || 'none'}`);
     console.log(`remap-key-played: keys of rows no reader of the keys plays: ${unread.join('; ') || 'none'}`);
     expect(read.length, 'the reader plays rows of the list').toBeGreaterThan(0);
+    expect(steered.length, 'the keys that steer are rows of the list').toBeGreaterThan(0);
+  }, REMAP_READ_MS);
+
+  it('the keys the reader gives each row with nothing set are the caps the composed list bears, in every family that holds a list', () => {
+    expect(reader.ownKeys, 'the reader says the rows\' own keys (ownKeys)').toBeTypeOf('function');
+    const told: string[] = [];
+    for (const window of WINDOWS) {
+      const family = makeCore(window).layout().family;
+      const moment = [`list`, `list${BUILT}`].find((m) => layoutMoments(family).includes(`${REMAP}/${m}`));
+      expect(moment, `${window}: the family ${family} holds a list of Remap keys`).toBeDefined();
+      expect(reader.ownKeys!(), `${window}: ${REMAP}/${moment} of ${family}`).toEqual(keysOn(layoutFile(REMAP, moment!, family).elements));
+      told.push(`${family} ${moment}`);
+    }
+    console.log(`remap-key-played: the rows' own keys are the list's caps: ${told.join('; ')}`);
+  }, REMAP_READ_MS);
+
+  it('a key set that another row of the same screens holds changes places with it (l.307); a row of other screens keeps its key', () => {
+    expect(reader.bound, 'the reader says the keys after one is set (bound)').toBeTypeOf('function');
+    const bound = reader.bound!;
+    // Reroll and Skip are two tools of the one hand (l.282, l.285): Skip's key set on Reroll's slot.
+    const [taker, giver] = ['reroll', 'skip'] as const;
+    const wasTaker = own[taker]![0]!, wasGiver = own[giver]![0]!;
+    const after = bound(own, taker, 0, wasGiver);
+    expect(after[taker]![0], `${taker} holds ${wasGiver}`).toBe(wasGiver);
+    expect(after[giver]![0], `${giver} holds ${wasTaker}: the two changed places`).toBe(wasTaker);
+    // A row read on other screens that bears the same key keeps it (the plan's own S: Move Down on the ride, Skip on a hand).
+    const elsewhere = Object.entries(own).filter(([action, caps]) => action !== giver && action !== taker && caps.includes(wasGiver));
+    expect(elsewhere.length, `a row of other screens bears ${wasGiver} too`).toBeGreaterThan(0);
+    for (const [action, caps] of elsewhere) expect(after[action], `${action} keeps its keys`).toEqual(caps);
+    // Every other row is as it was.
+    for (const [action, caps] of Object.entries(own)) if (action !== taker && action !== giver) expect(after[action], action).toEqual(caps);
+    // The two slots of one row: the key of the one set on the other changes their places.
+    const two = Object.entries(own).find(([, caps]) => caps.length > 1 && caps.every((c) => c !== null))!;
+    const [action, caps] = two;
+    expect(bound(own, action, 0, caps[1]!)[action], `${action}: its two keys change places`).toEqual([caps[1], caps[0], ...caps.slice(2)]);
+    // A key no row holds changes the one slot.
+    const one = bound(own, taker, 0, letter);
+    for (const [row, was] of Object.entries(own)) expect(one[row], row).toEqual(row === taker ? was.map((c, i) => (i === 0 ? letter : c)) : was);
   }, REMAP_READ_MS);
 });
