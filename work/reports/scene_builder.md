@@ -4,6 +4,40 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## SC176: O2706, THE BAND UNDER A DEAD BOSS IS NOT HIS (a holding test, no cure in the scene); O2716 MEASURED (written Dec 10, 2026, 10:51 AM MT)
+
+Over 9d46a69b4387e328f0ecb6679f2a83379b8d812e, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. No file of src moved. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored.
+
+### O2706 (the lead's sc176, 10:13 AM MT)
+- MEASURED, replays/la1-5-all-seed-0.json by the real rules and SceneModel (tests/scenes/level/dead-boss-band.test.ts): the Powder Badger dies at step 15428, tick 15088, in a tell of four hazards of owner `boss` (ids 108 to 111, look circle.Heavy). At that step and at every step after, the scene lists none of the four; the world stands on tick 15088 through the steps of the hit stop and the list holds 0 hazards there.
+- MEASURED: at step 15470, tick 15089, the rules bear hazard 112: attack "Crow Sweep", owner `enemies`, ownerId -1, hand crow.band (src/sim/enemies/crow.ts), a capsule with a stampede mark, tellAt 15089, liveAt 15179, endAt 15435. The scene lists it as the rules hold it; it fills as a tell fills and goes live while the boss's death is shown. This is the band of the clip.
+- So the reading sent with the row (model.ts keptAfter) is NOT the cause: keptAfter is of the weapons' shapes (state.shapes), no hazard is kept (the test's second rule: 0 listed that the rules do not hold).
+- PICK: no cure in the scene. Reason: the band is a live danger of another owner; the scene shows every danger that can hurt. Whether a level's event may begin while a boss dies is the rules' (src/sim/enemies/crow.ts; game-plan/BALANCE.md l.325, l.332): said to the lead and to the enemies' builder. Undo: none (nothing moved).
+- THE TEST (green, 1 of 1): no hazard of a dead boss listed; none listed that the rules do not hold; a hazard born after his death is not of owner `boss`. It follows from the death to the end of the first hazard born after it.
+- NOT MEASURED: the second witness (the Fox Plunder-Rider, a dev ride under out/ of the giants' painter, seed 20261202): not a stored ride; UNKNOWN whose the two discs are.
+
+### O2716 (the first cone's slow picture), MEASURED, cure not begun
+- The built page of 9d46a69b (npm run build exit 0; dist 156 MB), software card, replays/la1-1-all-seed-0.json, a scratch probe (out/work/scene/cone-probe.mjs, not committed): 1920x1080, step 5770 (the first sector) 560 ms against a middle of 326.3 ms; upright phone 1179x2556, 939.6 ms against 582.6 ms.
+- At that step the page's own code is a few ms (the rules' step 5.7 ms; ten shapes, 28,020 bytes); the rest is the wait for the card. First asked of the card there: the dim's stencil words (src/scenes/level/dim.ts), the wash at a cap of two (src/scenes/level/wash.ts), a texture of 512x512 with its stencil buffer (src/scenes/level/ground-cap.ts), the ramp of 2x1 (src/scenes/level/shapes.ts). Nothing of src/world/marks is made on the card.
+- A later first sector (step 6148, the cap's texture made anew, 384x384) costs 425 ms, as the pictures beside it with the dim on (427 to 502 ms): the cost is the FIRST USE, not the making of the texture.
+- Also MEASURED: while the dim stands a picture costs 427 to 467 ms against 326.3 ms (the dim's second laying): a standing cost on the software card.
+- dev/programs.mjs, la1-1-none-seed-0, 1920x1080, 6,600 steps: 18 programs before the first step, none after; R134 holds.
+- PICK: the cure is a warming before the ride's first step (as R134's `warm`, view.ts l.512), after O2706; then O407. NOT MEASURED: a real card.
+
+### Others' words taken into my line (no file moved for them yet)
+- The giants' painter, 7f1e7f3e62276f29d79d0bf53e1e510bb604f0f5 (not landed): `bigDeathFadeTicks(look, form)` of src/world/bodies/big/fade.ts, the last tick the body is laid whole. When it stands on main: deadFightLastKeyTicks (bodies.ts) reads it by the look, a failing test first (his finding: my count is early for the three giants of the desert land).
+- The rider and field's builder, 3d92348371b4bb8b0c3d130cc6b8ead574fb808d (not handed in): `bossChestWaitTicks()` of src/sim/field/chest-wait.ts; when landed my deadFightLastKeyTicks may return it.
+- The data agent: kinds.ts l.838 (PART_PLANTERS, O2257): my yes; I swap the typed name when the data gives the read.
+- tests/scenes/level/lane-read.ts backOf: lent to the boss roles' builder (O783), the bosses' builder's bytes of 0fbaa776.
+- R4's second runs on 9d46a69b (his MEASURE): stood-tops 6 of 6, chest-after-death 12 of 12, sweep-under 7 of 7, under-knight-shapes 3 of 3. His O407 red 51fb1b992a54dab839c3d1098b5a76b8ebadb0c2 waits on my cure.
+
+### Measures of this head
+- tests/scenes/level/dead-boss-band.test.ts: 1 passed of 1. `npx tsc --noEmit -p .`: 0.
+- NOT RUN: the whole test list, the wide set (no file of src moved), the pipeline, the packer, paint.
+
+### What a player sees
+Nothing new: no picture moved. The warning band under a dying Powder Badger is a Crow Sweep that the rules begin on the tick after his death; it hurts when it goes live.
+
 ## SC173: A FIGHT'S CHEST IS SHOWN FROM THE FADE OF THE LAST DEATH PICTURE (O2702); O1620, A MARK'S LINE CUT BY THE STRIPS OF A STANDING FRAME; THE SHEET OF PIECE (b) (written Dec 10, 2026, 9:51 AM MT by the machine's clock)
 
 Asked: the lead's sc173 of Dec 10, 8:47 AM MT (the sheet of piece (b); "Then O1620: yes"; the chest of the first giant); the lead's sc174 of 9:50 AM MT.
