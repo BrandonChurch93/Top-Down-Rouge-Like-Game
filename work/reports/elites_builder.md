@@ -2,6 +2,54 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 81: the knight at the feet held for the Obsidian Scarab-Guard too; the body hits said in the log (Dec 10, 2026, written 2:22 PM Mountain Time)
+
+By the lead's el29 (2), my own pick by rule 24, named to the keeper at 2:03 PM. Beside O2499 (a plan's question
+by the lead's ruling of Dec 9: no cure).
+
+HEAD: agent/elites-feet-held 6a4a5de7e5b30822cd7efa8591e674b648f6ad5a, one file over main 57b00891,
+tests/sim/enemies/elites/knight-at-the-feet-real-loop.test.ts. No file of src. Mailed as el46 at 2:21 PM.
+
+WHAT CHANGED IN THE FILE
+- It rides two elites, each on the first level the director's reading sends him (Houndmaster LA1.2,
+  Obsidian Scarab-Guard LA4.1), each by the knight at the feet and by the bed's plain fighter. Four rides.
+- The watcher counts each rise of State.rider.contactUntil (a body hit that landed), and of those the ones
+  where the elite's circle lay on the knight's within BODY_L and TOUCH_STRIDES (2) strides of the knight,
+  and where no other body's did (ALONE 1). Log only; no expect stands on it.
+- One expect more: the plain fighter on the Scarab-Guard's level comes nearer than every least range of his
+  cards on more than no asking. A pin of a seeded ride; the header says what to do if the weapons move it.
+
+MEASURED (niced, alone, with tests/engine-math.test.ts)
+- 2:13:04 to 2:20:44 PM: 2 files, 18 passed, 0 failed, 0 skipped. Rides 111 to 121 s under 480,000 ms.
+- A run before the last expect, 2:04:25 to 2:12:20 PM: 1 file, 4 passed. The same figures to the digit.
+- tsc --noEmit exit 0; node tools/skips.mjs --check exit 0.
+
+FIGURES (seed 20261202, a view of 1 by name; every ride ends clear with faults 0)
+| ride | steps | body hits in the ride | the elite seen | askings nearer than every least range | idle of them | hits with his circle on the knight (alone) | his cards |
+|---|---|---|---|---|---|---|---|
+| knight at the feet, LA1.2, Houndmaster | 40,544 | 663 | 1:30 to 1:49 | 1,076 (1.2 L) | 1,009 | 31 (1) | Kennel Call at 1:30 |
+| fighter, LA1.2, Houndmaster | 40,729 | 680 | 1:30 to 2:18 | 471 | 456 | 16 (15) | 12 cards |
+| knight at the feet, LA4.1, Scarab-Guard | 40,816 | 749 | 1:30 to 1:55 | 1,436 (1 L) | 1,341 | 44 (12) | Obsidian Lance-Charge at 1:31 |
+| fighter, LA4.1, Scarab-Guard | 40,501 | 777 | 1:30 to 2:01 | 1,437 | 1,424 | 43 (7) | Lance-Charge 1:33, Horn-Toss Fissure 1:35 |
+The Ironclad Captain of LA1.2 (no least range on his cards) came at 6:36 on both rides: 19 hits (18 alone)
+and 21 (19 alone).
+
+READING (for the recommendation that goes to Brandon with O2499)
+- Standing on an elite silences his cards (the plan's least ranges do what their lines say) but is not free:
+  each is of "Hit contact" and a body hit lands on the knight about every contact interval.
+- On the Scarab-Guard a plain close fighter meets it unsought, so it is not a trick of a knight who knows the
+  ranges. This was a STATED probe of ELITES 59 (third); the test now holds it.
+- The attribution of a hit to a body is the watcher's reading after the tick, a figure of the log.
+
+NOT RUN: whole npm test, build, the elites folder whole, a second seed, a view of 0.75, a mutant (the new
+expects were not shown red). The Alpha Dire Wolf, Elder Briar Witch and Armillary Countess stay STATED.
+
+PICKS (3, in that file): TOUCH_STRIDES 2 and ALONE 1 (counts of the test's own, no number of the game); the
+two elite names (ENEMIES-elites.md l.64, l.230). Cost: about 4 minutes more of one core for the folder.
+
+OPEN OF THE ELITES AFTER THIS: nothing in my notes that does not hang on the look or wait on another owner
+(O520, O1336, O681, O683, O740, O942, O971, O2449, O2499, O2519, O2550). Said to the lead in el46.
+
 ## ELITES 80: why four giants show one attack alone in the bed of O2796: the stub's knight lies under the giant after his first rush and has no way out the check may count (2:01 PM MT, Dec 10, 2026)
 
 The lead's el29 (1:57 PM), (1): "first the UNKNOWN of your mail, a measure in one line: why the four giants show one attack alone in this bed". Listed by the same mail for the round after: fa329ad241c0ba27b16658d4db297b90bc90ab3a. No src and no test in this sha; a scratch test, not kept (a copy at /tmp only), `git status --short` empty after. Said to the lead as el45 at 1:59 PM.
