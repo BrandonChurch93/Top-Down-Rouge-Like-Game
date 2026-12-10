@@ -351,6 +351,26 @@ export const ridges: LandRule = {
   },
 
   /**
+   * A middle boss's death (l.517, "Drop pending or live land effects on an arena boundary or stage end"; the
+   * lead's ruling of Dec 10, 2026, 1:39 PM MT, row O2805: "the end of a giants ring fight is an arena
+   * boundary, so l.517 reaches his death: his told Sand Ridge (pending) is dropped on the tick of his death,
+   * AND a crest already raised (live) is dropped then too"). A giant's fight is ended inside the killing hit
+   * (the boss asks the module's kill and writes `state.boss` null), so atBoundary, which reads the fight's
+   * stage, never sees it: the death itself is read here, by the body's owner, as the module's kill reads it
+   * for the snag, the pool and the pulse (index.ts, kill, `e.owner === 'boss'`; landrule.ts, effectsCleared).
+   * Every ridge that is not spent crumbles on this tick, the rest of its site with it; its crest is lowered
+   * in this tick's clean-up (`spent`, below), as on the boundary of the last boss's arena.
+   * PICK (the enemies' builder's, Dec 10, 2026, 1:41 PM MT; the lead left to him "how a raised crest goes
+   * (crumble or gone at once)"; l.517 names no manner): a raised crest is gone at once on the tick of his
+   * death, with no crumble shown over ticks, and every ridge of the arena goes, not his own alone, the same
+   * as at the last boss's boundary (tick, atBoundary). To undo: this method.
+   */
+  died(state: State, _ctx: Ctx, _host: Host, e: Enemy): void {
+    if (e.owner !== 'boss') return;
+    for (const h of state.hazards) if (h.own['hand'] === RIDGE && h.phase !== 'spent') crumble(state, h);
+  },
+
+  /**
    * The tell's end (l.564): "recheck no rider or ground body overlaps and at least one complete reachable
    * route stays open through the full 2.00 s solid window. If either fails, go straight to harmless crumble;
    * do not delay or displace anything." The route is asked twice: of the ground as it is on this tick

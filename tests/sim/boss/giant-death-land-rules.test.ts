@@ -4,7 +4,8 @@
 // Giant Jackal Raider and the Giant Sandstone Golem; the giants of lands 6 to 8 are the elites' builder's; the
 // Giant Snow Stalker is held by tests/sim/boss/giant-death-land-rule.test.ts, the pattern of this file). The
 // bosses' builder's yes for a file beside his: his mail of 1:32 PM MT. No file of src and no other test is
-// touched. Written 1:36 PM MT, Dec 10, 2026, over main 57b00891.
+// touched. Written 1:32 PM MT, Dec 10, 2026, over main 57b00891 (this line first said 1:36: a stamp typed
+// and not read from the clock, mended here).
 //
 // THE PLAN. game-plan/ENEMIES-bosses.md l.612 (LR74) names the carriers. game-plan/ENEMIES-behaviours.md l.37:
 // "Cancel an unlaunched strike when the enemy dies"; l.59: "cancel unreleased harmful attacks"; l.517: "Drop
@@ -28,14 +29,11 @@
 //    the knight set aside in a probe of mine, in no file, the crest is raised as the Jackal Raider's is.)
 // WHY: the ridge reads an arena's end from the fight's stage (src/sim/enemies/ridges.ts, atBoundary: 'dying',
 // 'dead'), and a giant's fight is ended inside the killing hit (state.boss is null on the next tick), so the
-// ridge never sees it; the snag and the pool are spent at the module's kill instead. The cure is the
-// enemies' owner's.
+// ridge never sees it; the snag and the pool are spent at the module's kill instead.
 //
-// A PICK OF MINE (rule 24), to undo by striking the two cases of the ridge: a ridge is no strike (l.564, "No
-// damage or speed status"), so l.37 and l.59 do not name it; this file holds it by l.517, as the ridge's own
-// file reads that line ("every ridge, pending or live, crumbles" at "the fight's end"). Only the tell is held
-// here, as the row asks: a ridge already raised at his death also stands on to its end (MEASURED by the same
-// probe on the Giant Jackal Raider); the block of row O2805, below, holds that.
+// WHY THE RIDGE IS HELD HERE: a ridge is no strike (l.564, "No damage or speed status"), so l.37 and l.59 do
+// not name it; l.517 does. This was a pick of mine when the file was written; it is one no longer: the lead
+// ruled it on Dec 10, 2026, 1:39 PM MT (his pb38, below).
 //
 // THE CREST ALREADY RAISED (row O2805; the lead's ruling of Dec 10, 2026, 1:39 PM MT, his pb38, on l.517 read
 // by him on main: "the end of a giants ring fight is an arena boundary, so l.517 reaches his death: his told
@@ -46,6 +44,12 @@
 // own centre turned about the giant's feet, no number of mine. MEASURED on main 57b00891: the ridge and its
 // crest stand on the tick of his death (tick 409, the Giant Jackal Raider; tick 441, the Giant Sandstone
 // Golem). FAILS.
+//
+// THE CURE (row O2805, on the enemies' builder's yes and place, his mail of 1:41 PM MT): a `died` on the rule
+// in src/sim/enemies/ridges.ts and no other line of src: at the death of a body of owner 'boss' every ridge
+// that is not spent crumbles, and its crest is lowered in that tick's clean-up. His pick, marked there: gone
+// at once, and every ridge of the arena, not the giant's own alone. MEASURED 1:47 PM MT with the cure: the four
+// clauses that FAILED above pass, 12 of 12 in this file alone.
 //
 // Every name and number is read from the modules' own exports, the data or the fixture; none is typed.
 import { describe, expect, it, vi } from 'vitest';
