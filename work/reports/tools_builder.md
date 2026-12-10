@@ -1,6 +1,6 @@
 # Reports of tools (/root/tools_builder), newest on top
 
-## O1934, THE FIRST REAL RIDE OF THE STEP AFTER A PUSH: TWO SMALL RIDES ON MAIN caf5e0f3, BOTH GREEN, RIDDEN ON THE BODIES BUILDER'S SEAT (the lead's tb188). Dec 10, 2026, 4:16 to 4:51 PM MT
+## O1934, THE FIRST REAL RIDE OF THE STEP AFTER A PUSH: TWO SMALL RIDES ON MAIN caf5e0f3, BOTH GREEN, RIDDEN ON THE BODIES BUILDER'S SEAT (the lead's tb188). Dec 10, 2026, 4:16 to 4:50 PM MT
 
 No rev: nothing committed but this report. I rode nothing: my disk is under the line (1,286 MB). The lead named the bodies builder's seat; I mailed him the lines at 4:16 PM; he rode both alone (ps read before each, his word) on a worktree at caf5e0f39584da7758476ae93e2bed3e05424660, detached, `git status --porcelain` empty before, between and after, and mailed the two logs at 4:49 PM (bod185). What follows is READ BY ME from his two logs (the lines led by `after-push: `), so MEASURED by him, STATED by me.
 
