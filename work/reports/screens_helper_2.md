@@ -4,6 +4,96 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE PAIR OVER THE KIT'S CHILD (5600b358), and controller_lost read (Dec 9, 2026, 8:39 PM MT, clock read)
+
+The kit builder's mail of 7:50 PM MT: the child of KIT 121, 5600b358b22e1ba84877ed5350c84ef7f05054f0, over main
+c0a13e39, "goes in the place of b5ff7055 (the lead's word of 7:35 PM)"; register, pack and the kit's tables byte
+for byte b5ff7055's (his word). The lead's s2x of 7:58 PM MT: "Your new ONE sha over the kit child 5600b358
+takes its place; it rides the round after B2 TOGETHER with the kit child and the ONE head of screens helper 3,
+who cures the two reds of codex_bestiary and the red of frame-faces there. B2 was cut by 7:52 PM with your
+92c50eba."
+
+- 2a48c8b9: the child merged under d7fe042b (`git merge -X no-renames --no-ff`, fetched by its full sha at
+  2,362 MB free, said to the lead before the fetch). Four files came: the kit's red-first note under
+  assets-src/ui-kit/red/, tests/tools/skips.list.ts (merged by git, no conflict), tests/world/kit/
+  ui_kit.hands.test.ts, work/reports/kit_builder.md. parts/PARTS.json conflicted again: taken by my side, then
+  `npm run parts`; the file is byte-same as my side's (305 built, 2,021 stand-in, 11 fallback of 2,337), and of
+  the child's 290 built parts none is lost (compared by kind and id).
+- No file of mine changed with it: src/ui and tests/ui are those of d7fe042b.
+
+### Measures (MEASURED on 2a48c8b9dd2e2a2918cc3419156ae6698c4f9421, this record's parent)
+
+- The same list as the record below (its line there, word for word), one run, 8:02 to 8:38 PM MT, vitest
+  2,106 s: Test Files 2 failed, 443 passed, 1 skipped (446); Tests 3 failed, 5,290 passed, 20 expected fail,
+  6 skipped (5,319). One test more passed and one more skipped than on 2f66ce1e: the kit's hands' test in two.
+  It is NOT the whole `npm test`.
+- The three reds are the three of the record below, none in a file of mine: tests/ui/frame-faces.test.ts (1;
+  `python3 tests/ui/frame-faces.py --check` exit 1) and tests/ui/binders/codex_bestiary.test.ts (2). G3's cures
+  of all three stand on his ONE head 440bf72782ee4e5038310e2c3a4bd26883c51899 (his mail of 8:35 PM MT: 4c07f5dd5
+  the band, 9a3dc7705 the table made anew), which the lead lands together with the child and this head (s2x). I
+  did not merge his head: no mail names it for mine.
+- `npx tsc --noEmit -p .` exit 0; `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0;
+  `node src/ui/carry-layouts.mjs --check` exit 0; `python3 -B pipeline/compose/panel_rules.py --check` exit 0;
+  `node tools/skips.mjs --check` exit 0; `node pipeline/parts.mjs --check` exit 0. Tree clean after the run.
+- Before the list, on the same sha: tests/world/kit, tests/tools/parts*, tests/tools/skips.test.ts and
+  tests/tools/git-reads.test.ts: 62 files passed; 486 passed, 15 expected fail, 1 skipped.
+
+### controller_lost (the lead's s2u of 6:38 PM MT): read, nothing composed anew, by the plan
+
+- WHOSE: the first composing library is the planning's (`research/round7/compose/`, `screens/controller_lost.py`),
+  nobody's of the build (the manager's BUILD-27: nothing is laid under research/). The 24 files of
+  `src/ui/layouts/controller_lost/` are its files byte for byte (carry --check exit 0).
+- THE PLAN, READ: game-plan/LEAD-RULINGS.md l.657, LR498 (6): "On the sideways phone at 125% and 150% it is 309
+  pt wide (P2C-68 (4)), in the order of giving way of `pause 10` (P2-31)"; LR498 (1): the arrangement of the
+  screen is that of its composed layouts. The order, READ in research/round7/compose/look/controller_lost/
+  RULES.md l.40 and in the module's `lost_panel`: the spare padding down to its least, the panel's wider named
+  value, the rule of the head, only then the controller icon; the seal, the title, the words and RESUME stay; no
+  word shrinks and nothing scrolls. RULES.md l.55 says of the sideways phone at 150 that the icon is given up
+  "by `pause 10`'s order, a ruling".
+- MEASURED in the 24 carried files (every element at any depth, by name): SIX lack a piece, not the four of the
+  app builder's list: both moments (`ctrl_lost_live`, `ctrl_lost_over_overlay`) on the sideways phone at 125 (no
+  head rule, the icon stands), on the sideways phone at 150 (no head rule, no icon), on the upright phone at 150
+  (no head rule, the icon stands). The other 18 hold both.
+- UNKNOWN: why the upright phone at 150 gives up its rule. The module runs the same order on every shape (its
+  room there is the lesser of the room under Pause and the room under the rider); RULES.md l.23 and LR498 (6)
+  name the sideways phone only.
+- MY PICK, asked of the lead because a change is a thing the plan forbids (rule 24 (2)): the six stand. To hold
+  icon and rule on the sideways phone at 150 the panel would have to be far wider and lie over the rider
+  (LR153), or a word shrink or scroll. THE LEAD (s2x, 7:58 PM MT): "YES to your pick. The six files stand as the
+  plan lays them (LR498 (6)); the keepers row closes as by the plan, not as a fault; the upright phone at 150
+  without its rule is NOT looked into now (LR498 (1)); one line of it stays in the keepers row as unknown."
+  Said to the app builder and the parts keeper (7:50 PM MT).
+
+### The price on Upgrades at Text 125, the wide window (G3's finding of 7:37 PM MT; the lead's s2x: mine)
+
+- READ, before a line was written: G3's page 7b5d6766aaef7596f34a2d5ad1f565df6b649ab8 stood 576 commits behind
+  main c0a13e39 (gh compare: ahead 8, behind 576) and its src/ui/binders/upgrades.ts held no `layStack`: the
+  finding was of a tree before my cure c788a5d3 (Dec 8, on main). Said to him at 8:14 PM MT.
+- HIS READING ANEW (his mail of 8:35 PM MT, MEASURED by him at 8:31 PM on the page of his head 440bf727, main
+  c0a13e39 under it, wide, Text 125, 297 words): as the road shows it the price "reads -0.2, judged, not off";
+  "every price of the road's looks -0.2. Your cure holds for a player."
+- LEFT, his words: "IN THE FIXED LOOKS 48 prices are still off, -7.2 (the box unmoved ...): the laying does not
+  run with no state on hand. A player never meets them; yours to weigh." READ by me: my binder lays the stack
+  whenever it is called, with an account or with the view of a new save (`laid` of src/ui/binders/upgrades.ts);
+  a look whose boxes are the file's own is one the page laid without the binder. UNKNOWN to me which door of the
+  page lays a fixed look so (src/app and src/ui/bound.ts are the app builder's).
+- MY PICK (rule 24): no red test and no cure in my files: there is no fault a player meets and none in a file
+  of mine; the row closes on G3's reading of the road. Said to the lead with this head.
+
+### What the lead said of the head before (s2x)
+
+- d7fe042b's form checked by him at 7:51 PM MT. The pair's sheet looked at by him at 7:55 PM MT: "the names
+  ribbon, the war chests pill and the rule over the gold read right on the eight stills; working looks under the
+  guard, none called finished."
+- The lined well: "your call stands; well and line ride your next head with the painters cure."
+- The price on Upgrades at Text 125 on the wide window (G3's finding of 7:37 PM MT): mine, a failing test first.
+  Read and closed by his own reading anew: see above.
+
+### A slip of mine, said as the rule asks
+
+- My disk line to the lead before the fetch was stamped "7:51 PM MT (clock read at 7:50, mail a minute on)": a
+  stamp reckoned, not read. The clock read 7:50 PM right after it. A stamp is the clock's figure and no other.
+
 ## THE PAIR WITH KIT 121: the chest's bare ribbon (chest.282), the war chest's pill (chest.283), the plain rule over the gold (defeat.98, victory.103), the lock's four skips lifted, my struck file (Dec 9, 2026, 7:46 PM MT, clock read)
 
 By the lead's word of Dec 9, 4:26 PM MT (chest.282: "Merge it under your head ... a failing test first, and you
