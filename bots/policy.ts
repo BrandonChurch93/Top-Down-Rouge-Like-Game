@@ -163,6 +163,8 @@ export interface Mind {
   aimArc: boolean;
   /** Whether the body of the fight's boss stops him in his own sums of where a heading takes him (MindOptions.bossBody); false: he reckons through it, the rider of every stored ride. */
   bossBody: boolean;
+  /** Whether a place no mark reaches by the rules is charged for the nearest mark alone (MindOptions.rulesReach); false: for every mark within his own width, the rider of every stored ride. */
+  rulesReach: boolean;
 }
 
 export interface MindOptions {
@@ -229,6 +231,16 @@ export interface MindOptions {
    * it on.
    */
   bossBody?: boolean;
+  /**
+   * A named switch, off when absent (row O1941 of work/OWED.md, the riders' builder's own row RIDERS-BD-ii: "at
+   * the rim of a boss that lays marks about itself the test rider's cheapest place is inside one mark"). Off,
+   * every mark within his own width of a place charges it, so a pocket the rules reach from no mark that lies
+   * within his width of two marks costs more than a place inside one, and he rides into the one. On, a place
+   * is charged in full by every mark that reaches it by the rules (the hurt radius alone) and, of the marks
+   * that do not, by the one that charges it most (placeCost). It is his mind's alone: nothing of the rules
+   * moves. No command of bots/ turns it on.
+   */
+  rulesReach?: boolean;
 }
 
 /**
@@ -268,6 +280,7 @@ export function makeMind(options: MindOptions): Mind {
     keptArc: options.keptArc ?? false,
     aimArc: options.aimArc ?? false,
     bossBody: options.bossBody ?? false,
+    rulesReach: options.rulesReach ?? false,
   };
 }
 
@@ -766,8 +779,23 @@ export function bodyGap(from: Vec, to: Vec, b: Seen['bodies'][number], senses: S
  * The cost of riding from where he is to a place after the look ahead: the marks on the way there (so that of
  * two ways out of a mark the shorter one costs less), the bodies and the locked ring at the place itself.
  */
-function placeCost(x: number, y: number, seen: Seen, state: State, senses: Senses, laneClock: boolean, laneDread: boolean): number {
+function placeCost(x: number, y: number, seen: Seen, state: State, senses: Senses, laneClock: boolean, laneDread: boolean, rulesReach: boolean): number {
   let cost = 0;
+  // THE RULES' REACH (the switch Mind.rulesReach, off in every stored, judged and table ride; row O1941 of
+  // work/OWED.md). The rules hurt him by his hurt radius alone (game-plan/BALANCE-feel.md l.188: "used for
+  // all enemy damage hits, projectiles, danger marks"); he keeps his body's radius more about a mark (margin).
+  // Off, every mark within that width charges a place, and the charges add up: a pocket no mark reaches by
+  // the rules, within his width of two marks, costs more than a place inside one of them, and he chooses the
+  // place the rules hit him at. On, a moment of the way is charged in full by every mark that reaches it by
+  // the rules and, of the marks that do not, by the one that charges it most (`near`, one sum for each
+  // moment of the way): however many marks he passes between, a moment no mark reaches by the rules costs
+  // less than a moment one does.
+  // PICK (game-plan/BALANCE-feel.md l.188 says what the rules hurt him by, and the plan gives the rider no
+  // rule of steering): the nearest mark alone, and not a share of each, since no share holds for every count
+  // of marks; a place no mark reaches still costs what his width charges it for one mark, so he keeps his
+  // width where he can. With laneClock or laneDread on beside it the charges are theirs, and the order of the
+  // two moments holds only between marks they charge alike. To undo: the switch off.
+  const near: number[] = [];
   const margin = senses.hurtR + senses.bodyR;
   const p = state.rider.pos;
   // The ticks of the whole way, and of the stretch between two places a mark is judged at: he may be inside a
@@ -800,10 +828,12 @@ function placeCost(x: number, y: number, seen: Seen, state: State, senses: Sense
       // not yet hurt as far apart as the other does. To undo: the switch off.
       const at = state.clock.tick + t * way;
       const safe = at < clock.from - between || at > clock.to + between;
-      if (safe) cost += laneClock ? whole * OWN.earlyShare : whole;
-      else cost += laneDread ? whole / OWN.earlyShare : whole;
+      const charge = safe ? (laneClock ? whole * OWN.earlyShare : whole) : laneDread ? whole / OWN.earlyShare : whole;
+      if (rulesReach && d >= senses.hurtR) near[i] = Math.max(near[i] ?? 0, charge);
+      else cost += charge;
     }
   }
+  for (const charge of near) cost += charge ?? 0;
   // A body is judged along the way too, where it will be at each moment if it holds its course: the nearest the
   // two come counts (bodyGap). While his grace runs no body holds him and none can hurt him: he rides through
   // the pack, and a body counts only from the moment the grace is over (the place at the end always counts).
@@ -1019,7 +1049,7 @@ export function steerOf(state: State, mind: Mind): Vec {
   let bestCost = Infinity;
   const judge = (sx: number, sy: number) => {
     const { x, y } = landsAt(about, p, senses.bodyR, reach, sx, sy);
-    let cost = placeCost(x, y, seen, state, senses, mind.laneClock, mind.laneDread);
+    let cost = placeCost(x, y, seen, state, senses, mind.laneClock, mind.laneDread, mind.rulesReach);
     for (const t of loose) if (dist(x, y, t.x, t.y) < t.at) cost -= OWN.gatherPull;
     for (const t of far) {
       const d = dist(x, y, t.x, t.y);
