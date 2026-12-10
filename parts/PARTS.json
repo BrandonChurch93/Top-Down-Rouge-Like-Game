@@ -232,8 +232,8 @@
       ],
       "parts": 85,
       "by_state": {
-        "stand-in": 66,
-        "built": 19
+        "stand-in": 65,
+        "built": 20
       }
     },
     {
@@ -371,8 +371,8 @@
       "film": 1
     },
     "by_state": {
-      "built": 253,
-      "stand-in": 2056,
+      "built": 254,
+      "stand-in": 2055,
       "fallback": 1
     }
   },
@@ -727,7 +727,7 @@
     {"id":"evolved_storm_eagles","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"evolved_doom_bell","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"cathedral_of_dawn","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"comet_flail","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"comet_flail","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"frostfire_maelstrom","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"stormward_snares","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"the_wild_hunt","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
