@@ -16,15 +16,30 @@
 //   (3) a lane that has a chevron has it on every tick of its tell (game-plan/BALANCE-feel.md l.105: "for the
 //       full tell duration");
 //   (4) THE FIRST END IS THE ENTRY END, MEASURED: over the strike the body that hurts runs along the line from
-//       the rectangle's first end toward its far end, never back.
+//       the rectangle's first end toward its far end, never back; and it sets out from the RECTANGLE's first end,
+//       nearer to it at the strike's first tick than to the first end of the capsule the lane is told by.
 // And the fault the row's mend answers is seen in the ride itself: ticks on which the chevron stands while what
 // is told (the STAND-IN's capsule, drawn in by half the lane's width) begins ON the screen, where a reading of
 // the shape lays none.
+//
+//
+// THE SECOND CASE, THE LANE UNDER THE CROSS-SCREEN WORD (the screens app builder's ask of Dec 10, 2026: the
+// Skylord's Swoop, where the reading of the rectangle lays a chevron on more ticks than the reading of the
+// shape, "one case that holds which is right by the plan's l.105"). l.105: "Only bosses, lords, and authored
+// cross-screen events ... can originate off screen, and every off-screen attack MUST paint an always-on HUD-safe
+// attack-entry chevron plus its lane/line danger mark for the full tell duration"; l.127 names "Skylord Swoop"
+// among those lanes. So the question is where the attack ORIGINATES, and the ride answers it by (4): the strike
+// sets out from the rectangle's first end (the ring's wall), not from the told capsule's, which is a STAND-IN
+// drawn in from it. The case is the first fight of the data with such a lane that DIVIDES the two readings: its
+// rectangle begins off the screen, its told capsule on it. By l.105 it originates off the screen and has its
+// chevron for the whole of its tell. The rectangle of such a lane is read here by the same arithmetic as the
+// rules' laneOfMark, which reads the word 'lane' alone.
 //
 // No number of the game is typed: the level, the fight and the lane are the data's and the loop's.
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { laneOfMark } from '../../src/sim/boss/lane';
+import type { Lane } from '../../src/sim/boss/lane';
 import { levelId } from '../../src/sim/contract/index';
 import type { Hazard, LevelId, State } from '../../src/sim/contract/index';
 import { bossMarkerForm, CHEVRON, CHEVRON_SOURCE, entryOf, hudSafe, markerSource } from '../../src/ui/edge-marker';
@@ -42,8 +57,23 @@ const windows = showcase.windows as unknown as Record<string, { width: number; h
 /** The narrowest window of the showcase: the least width for its height. */
 const NARROWEST = WINDOW_NAMES.filter((name) => typeof windows[name] === 'object').reduce((least, name) => (windows[name]!.width / windows[name]!.height < windows[least]!.width / windows[least]!.height ? name : least));
 
+/** The word of a cross-screen lane (src/sim/contract/types.ts, DANGER_MARK_KINDS; the Skylord's Swoop is laid under it, src/sim/boss/skylord.ts, laneMark). */
+const CROSS_SCREEN = 'stampede';
+
 type Point = { x: number; y: number };
-const onScreen = (v: State['view'], p: Point): boolean => Math.abs(p.x - v.x) <= v.w / HALF && Math.abs(p.y - v.y) <= v.h / HALF;
+const away = (a: Point, b: Point): number => Math.hypot(a.x - b.x, a.y - b.y);
+/** The card's rectangle a boss's lane carries in its mark: the rules' own reading under 'lane' (laneOfMark), the same arithmetic under the cross-screen word. */
+function cardLane(h: Hazard): Lane | null {
+  const lane = laneOfMark(h);
+  if (lane !== null) return lane;
+  const m = h.mark;
+  if (m === undefined || m.kind !== CROSS_SCREEN || m.shape.kind !== 'box') return null;
+  const s = m.shape;
+  return { x0: s.x - s.hx, y0: s.y - s.hy, x1: s.x + s.hx, y1: s.y + s.hy, r: s.w };
+}
+/** How far outside the view's rectangle a point stands, in L; 0 or less on the screen. */
+const offBy = (v: State['view'], p: Point): number => Math.max(Math.abs(p.x - v.x) - v.w / HALF, Math.abs(p.y - v.y) - v.h / HALF);
+const onScreen = (v: State['view'], p: Point): boolean => offBy(v, p) <= 0;
 /** The middle of what a hazard hurts by, where it has one middle. */
 function middleOf(shape: Hazard['shape']): Point | null {
   if (shape.kind === 'capsule') return { x: (shape.x0 + shape.x1) / HALF, y: (shape.y0 + shape.y1) / HALF };
@@ -51,10 +81,31 @@ function middleOf(shape: Hazard['shape']): Point | null {
 }
 
 /** What one lane was seen to do. */
-interface Seen { attack: string; from: Point; to: Point; tell: number; pinned: number; toldOnScreen: number; live: number; first: number | null; last: number | null; back: number }
+interface Seen {
+  attack: string;
+  /** The word of its mark. */
+  word: string;
+  from: Point;
+  to: Point;
+  /** The first end of the capsule it is told by; null where it is told by another shape. */
+  toldFrom: Point | null;
+  tell: number;
+  pinned: number;
+  /** Ticks with a chevron on which the told capsule begins on the screen. */
+  toldOnScreen: number;
+  /** The least, over its tell, that the rectangle's first end stood off the screen by, in L. */
+  off: number;
+  live: number;
+  first: number | null;
+  last: number | null;
+  back: number;
+  /** At the strike's first tick, how far the middle of what hurts is from the rectangle's first end and from the told capsule's. */
+  setOut: { fromCard: number; fromTold: number } | null;
+}
 
-/** One fight ridden: its lanes that had a chevron, and the ticks the fault's case was seen on. */
-function ride(level: LevelId, at: number): { lanes: Map<number, Seen>; ticks: number } {
+/** One fight ridden: its lanes that had a chevron, and how many ticks of it were ridden. */
+interface Ridden { level: LevelId; at: number; lanes: Map<number, Seen>; ticks: number }
+function ride(level: LevelId, at: number): Ridden {
   const core = makeCore(NARROWEST);
   core.rideAt(level, true);
   core.state()!.due.bossWarning = at;
@@ -72,7 +123,7 @@ function ride(level: LevelId, at: number): { lanes: Map<number, Seen>; ticks: nu
     const names: string[] = [];
     for (const h of state.hazards) {
       if (h.owner !== 'boss') continue;
-      const lane = laneOfMark(h);
+      const lane = cardLane(h);
       if (lane === null) continue;
       const from = { x: lane.x0, y: lane.y0 };
       const to = { x: lane.x1, y: lane.y1 };
@@ -83,10 +134,12 @@ function ride(level: LevelId, at: number): { lanes: Map<number, Seen>; ticks: nu
         expect(bossLaneEntry(h, v, safe), `${level} fight ${at}, tick ${state.clock.tick}, ${h.attack} (hazard ${h.id})`).toEqual(pin);
         if (pin !== null) names.push(`${CHEVRON}, ${pin.side}`);
         if (pin === null && known === undefined) continue;
-        const seen = known ?? { attack: h.attack, from, to, tell: 0, pinned: 0, toldOnScreen: 0, live: 0, first: null, last: null, back: 0 };
+        const toldFrom = h.shape.kind === 'capsule' ? { x: h.shape.x0, y: h.shape.y0 } : null;
+        const seen: Seen = known ?? { attack: h.attack, word: h.mark!.kind, from, to, toldFrom, tell: 0, pinned: 0, toldOnScreen: 0, off: Infinity, live: 0, first: null, last: null, back: 0, setOut: null };
         seen.tell += 1;
         if (pin !== null) seen.pinned += 1;
-        if (pin !== null && h.shape.kind === 'capsule' && onScreen(v, { x: h.shape.x0, y: h.shape.y0 })) seen.toldOnScreen += 1;
+        seen.off = Math.min(seen.off, offBy(v, from));
+        if (pin !== null && toldFrom !== null && onScreen(v, toldFrom)) seen.toldOnScreen += 1;
         lanes.set(h.id, seen);
       } else if (known !== undefined && h.phase === 'live') {
         // (4) How far along the line, from its first end (0) to its far end (1), the middle of what hurts stands.
@@ -96,6 +149,7 @@ function ride(level: LevelId, at: number): { lanes: Map<number, Seen>; ticks: nu
         const dy = known.to.y - known.from.y;
         const t = ((mid.x - known.from.x) * dx + (mid.y - known.from.y) * dy) / (dx * dx + dy * dy);
         if (known.last !== null && t < known.last) known.back += 1;
+        if (known.live === 0 && known.toldFrom !== null) known.setOut = { fromCard: away(mid, known.from), fromTold: away(mid, known.toldFrom) };
         known.first ??= t;
         known.last = t;
         known.live += 1;
@@ -106,7 +160,7 @@ function ride(level: LevelId, at: number): { lanes: Map<number, Seen>; ticks: nu
     const source = markerSource(state) ?? CHEVRON_SOURCE;
     form ??= bossMarkerForm(layoutFile(source.id, source.moment, lay.family))!;
     const laneNames = bossLaneChevrons(form, state, lay).map((c) => c.name);
-    // A lane of another word than 'lane' (a lord's family, a lunge's) is not read by laneOfMark: those of 'lane' are all among the laid ones, in their order.
+    // A lane of another word than the two read here (a lord's family, a lunge's) may be laid besides: those read here are all among the laid ones, in their order.
     let next = 0;
     for (const name of names) {
       const found = laneNames.indexOf(name, next);
@@ -114,41 +168,74 @@ function ride(level: LevelId, at: number): { lanes: Map<number, Seen>; ticks: nu
       next = found + 1;
     }
   }
-  return { lanes, ticks };
+  return { level, at, lanes, ticks };
 }
+
+/** The fights of the data in the data's order, each ridden once and kept, so the two cases share the rides to the first of them. */
+let fights: { level: LevelId; at: number }[] | null = null;
+const kept: Ridden[] = [];
+function fightsInOrder(): { level: LevelId; at: number }[] {
+  if (fights !== null) return fights;
+  const probe = makeCore(NARROWEST);
+  fights = [];
+  for (const land of probe.data.tables.levels) for (const row of land.levels) {
+    const level = levelId({ land: land.number, level: row.level });
+    const count = probe.data.level(level).fights.length;
+    for (let at = 0; at < count; at++) fights.push({ level, at });
+  }
+  return fights;
+}
+/** The first fight of the data that `wanted` holds of, and how many fights were ridden to it. */
+function firstFight(wanted: (got: Ridden) => boolean): { found: Ridden | null; ridden: number } {
+  const all = fightsInOrder();
+  for (let i = 0; i < all.length; i++) {
+    const got = (kept[i] ??= ride(all[i]!.level, all[i]!.at));
+    if (wanted(got)) return { found: got, ridden: i + 1 };
+  }
+  return { found: null, ridden: all.length };
+}
+
+/** What every lane with a chevron is held to: (3) the chevron for its whole tell, (4) the strike from the rectangle's first end. */
+function held(lane: Seen): void {
+  expect(lane.pinned, `${lane.attack}: a chevron on every tick of its tell`).toBe(lane.tell);
+  expect(lane.live, `${lane.attack}: its strike was ridden`).toBeGreaterThan(0);
+  expect(lane.back, `${lane.attack}: never back toward the first end`).toBe(0);
+  expect(lane.last!, `${lane.attack}: from the first end toward the far end`).toBeGreaterThan(lane.first!);
+  expect(lane.setOut, `${lane.attack}: told by a capsule, its strike's first tick seen`).not.toBeNull();
+  expect(lane.setOut!.fromCard, `${lane.attack}: the strike sets out from the rectangle's first end, not from the told capsule's`).toBeLessThan(lane.setOut!.fromTold);
+}
+const PLACES = 3; // the places a logged measure is written to
+const said = (seen: Seen[]): string => {
+  const ran = [...new Set(seen.map((lane) => `${lane.first!.toFixed(PLACES)} to ${lane.last!.toFixed(PLACES)}`))].join('; ');
+  const setOut = [...new Set(seen.map((lane) => `${lane.setOut!.fromCard.toFixed(PLACES)} against ${lane.setOut!.fromTold.toFixed(PLACES)}`))].join('; ');
+  return `ticks of tell ${seen.map((l) => l.tell).join(',')}, with a chevron ${seen.map((l) => l.pinned).join(',')}, of them with the told capsule begun on the screen ${seen.map((l) => l.toldOnScreen).join(',')}; the strike along the line ${ran}; at its first tick from the rectangle's first end against from the told capsule's, in L: ${setOut}`;
+};
 
 describe('O877: the chevron of a boss\'s lane from off the screen, seen in a ridden fight', () => {
   it(`${NARROWEST}: the first fight of the data whose boss tells a lane from off the screen: each such lane has its chevron through its whole tell, where its card's rectangle comes in, and its strike runs from that end`, () => {
-    const probe = makeCore(NARROWEST);
-    let ridden = 0;
-    let found: { level: LevelId; at: number; lanes: Map<number, Seen>; ticks: number } | null = null;
-    search: for (const land of probe.data.tables.levels) for (const row of land.levels) {
-      const level = levelId({ land: land.number, level: row.level });
-      const fights = probe.data.level(level).fights;
-      for (let at = 0; at < fights.length; at++) {
-        ridden += 1;
-        const got = ride(level, at);
-        if (got.lanes.size === 0) continue;
-        found = { level, at, ...got };
-        break search;
-      }
-    }
+    const { found, ridden } = firstFight((got) => got.lanes.size > 0);
     expect(found, `a fight of the data tells a lane from off the screen (${ridden} fights ridden)`).not.toBeNull();
     const { level, at, lanes, ticks } = found!;
     const seen = [...lanes.values()];
-    for (const lane of seen) {
-      // (3) For the full tell.
-      expect(lane.pinned, `${lane.attack}: a chevron on every tick of its tell`).toBe(lane.tell);
-      // (4) The strike was seen, and ran from the first end toward the far end, never back.
-      expect(lane.live, `${lane.attack}: its strike was ridden`).toBeGreaterThan(0);
-      expect(lane.back, `${lane.attack}: never back toward the first end`).toBe(0);
-      expect(lane.last!, `${lane.attack}: from the first end toward the far end`).toBeGreaterThan(lane.first!);
-    }
+    for (const lane of seen) held(lane);
     // The fault's case, in the ride itself: the chevron stands while what is told begins on the screen.
     const fault = seen.reduce((sum, lane) => sum + lane.toldOnScreen, 0);
     expect(fault, 'ticks with a chevron for a lane whose told capsule begins on the screen').toBeGreaterThan(0);
-    const attacks = [...new Set(seen.map((lane) => lane.attack))].join(', ');
-    const ran = seen.map((lane) => `${lane.first!.toFixed(HALF + 1)} to ${lane.last!.toFixed(HALF + 1)}`);
-    console.log(`[lane-chevron ride] ${NARROWEST} ${level} fight ${at} (${ridden} fights ridden to it, ${ticks} ticks of it): ${seen.length} lanes of ${attacks} with a chevron; ticks of tell ${seen.map((l) => l.tell).join(',')}, with a chevron ${seen.map((l) => l.pinned).join(',')}, of them with the told capsule begun on the screen ${fault}; the strike along the line ${[...new Set(ran)].join('; ')}`);
+    console.log(`[lane-chevron ride] ${NARROWEST} ${level} fight ${at} (${ridden} fights ridden to it, ${ticks} ticks of it): ${seen.length} lanes of ${[...new Set(seen.map((lane) => `${lane.attack} ('${lane.word}')`))].join(', ')} with a chevron; ${said(seen)}`);
+  }, RIDES_LOOP_MS);
+
+  it(`${NARROWEST}: the first fight of the data whose boss tells a lane under the cross-screen word that divides the two readings (its rectangle begun off the screen, its told capsule on it): the strike sets out from the rectangle's first end, so by the plan's l.105 it originates off the screen and has its chevron through its whole tell`, () => {
+    const divides = (lane: Seen): boolean => lane.word === CROSS_SCREEN && lane.toldOnScreen > 0;
+    const { found, ridden } = firstFight((got) => [...got.lanes.values()].some(divides));
+    expect(found, `a fight of the data tells such a lane (${ridden} fights ridden)`).not.toBeNull();
+    const { level, at, lanes, ticks } = found!;
+    const seen = [...lanes.values()].filter((lane) => lane.word === CROSS_SCREEN);
+    for (const lane of seen) held(lane);
+    const dividing = seen.filter(divides);
+    // Where the readings part, every tick of the tell is such a tick: the chevron the shape's reading would not lay.
+    for (const lane of dividing) expect(lane.toldOnScreen, `${lane.attack}: the told capsule begins on the screen through the whole tell`).toBe(lane.tell);
+    const all = seen.reduce((sum, lane) => sum + lane.pinned, 0);
+    const parted = dividing.reduce((sum, lane) => sum + lane.toldOnScreen, 0);
+    console.log(`[lane-chevron ride] ${NARROWEST} ${level} fight ${at} (${ridden} fights ridden to it, ${ticks} ticks of it): ${seen.length} lanes of ${[...new Set(seen.map((lane) => lane.attack))].join(', ')} under '${CROSS_SCREEN}' with a chevron on ${all} ticks, ${dividing.length} of them dividing the readings on ${parted} ticks (a reading of the shape lays ${all - parted}), its rectangle begun ${dividing.map((lane) => lane.off.toFixed(PLACES)).join(', ')} L off the screen at the least; ${said(seen)}`);
   }, RIDES_LOOP_MS);
 });
