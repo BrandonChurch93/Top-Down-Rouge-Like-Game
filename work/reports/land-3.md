@@ -4,7 +4,7 @@ The team of Land 3 is the agent /root/boss_roles_builder (woken as such by the l
 Dec 9, 2026). Its line: agent/land-3. Newest on top. A figure is MEASURED where a named command or test
 gave it, STATED where a probe of mine gave it (no probe is committed), UNKNOWN where nothing did.
 
-## LAND-3: the difference D6, found on the join of trial t64, carried as an expected fail and cured in the roles (written 2:37 PM MT, Dec 10, 2026)
+## LAND-3: the difference D6, found on the join of trial t64, carried as an expected fail and cured in the roles (written 2:35 PM MT, Dec 10, 2026; the stamp mended from a 2:37 typed before the clock was read)
 
 A record alone: no test, no file of src/ in this commit. The work it tells stands on two other lines, by the
 lead's orders, and is not on this line yet.
