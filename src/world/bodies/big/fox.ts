@@ -294,6 +294,8 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
 
 /** The colour a picture is laid in where nothing tints it. */
 const WHITE = 0xffffff;
+/** The clip a falling body's pose names (./big.ts, bigPoseAt): the freeze of the blow names another. */
+const DEATH = 'death';
 
 /**
  * HIS LOOSE COINS, ONE SMALL LAYER BEHIND THE CHEST (O1497 of work/OWED.md; the card, l.160: "Painted apart: ...
@@ -327,7 +329,8 @@ const WHITE = 0xffffff;
 function layCoins(part: PartName, coins: NonNullable<Saddles['coins']>, last: string, frames: FrameBook, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
   const name = `${part}/${coins.frame}`, f = frames(name);
   if (!f) return;
-  if (item.deadAt !== undefined && pose.frame === last) { layRing(part, coins.frame, frames, item, sink, pose, scale, alpha); return; }
+  // the fall's last key, by the pose (a painter told its moment by another than the item says the death there alone)
+  if (pose.clip === DEATH && pose.frame === last) { layRing(part, coins.frame, frames, item, sink, pose, scale, alpha); return; }
   const edgeName = `${part}/edge-${coins.frame}`, edge = frames(edgeName);
   const hit = (item.flags & FLAG.flash) !== 0 ? hitLookOf(sink.flashing) : undefined;
   const tint = reducedHitTint(), now = sink.now ?? 0;

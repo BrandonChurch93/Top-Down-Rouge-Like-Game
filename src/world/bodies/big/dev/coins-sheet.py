@@ -10,9 +10,9 @@ window, one device pixel a pixel, and FACTS-fight0.json (the step, the body's pl
           packed before the knight's painter cut the coins out of them, and no coin to hang
   layer   the packs this tool made of assets-src/ under out/ (NOT the game's pack: the sheets' builder packs it):
           the cut keys, and the one coin hung by fox.ts at each place of the key shown
-Laid for each window, the same step in both: the still at TRUE SIZE, cut to one box round the Fox and the knight
+Laid, ONE SHEET A WINDOW, the same step in both: the still at TRUE SIZE, cut to one box round the Fox and the knight
 (the whole still where it is no wider than the box), today beside the layer; then the Fox alone, each pixel laid
-`times` times (nearest: no pixel is made here), today beside the layer.
+so many times (`times` at the most; nearest: no pixel is made here), today beside the layer.
 `knight.<window>=dx,dy`: how far the knight stands from the Fox's feet in L, as the run said it (`seen`): the
 true-size box is then laid round both.
 `fall=<folder>`: also his death out of the strips every run writes beside its stills (strip-wide-1x.png and -4x.png:
@@ -31,6 +31,7 @@ PART = 'la1-fox-plunder-rider'
 MOST = 3_000_000   # the lead's rule: a proof file of no more bytes than this
 INK, PAPER, DIM, MARK = (236, 232, 222), (24, 22, 26), (170, 164, 176), (232, 176, 84)
 PAD = 14
+NAMES = {'wide': 'computer', 'phoneUpright': 'upright phone', 'phoneSideways': 'sideways phone', 'ipad': 'iPad'}
 # the box round the Fox alone, in shares of his drawn length about his feet (left, up, right, down): the code's own
 FOX_BOX = (1.2, 1.7, 1.2, 0.45)
 # the widest a true-size cut is laid, in px: a still wider than this is cut to the box round the Fox and the knight
@@ -54,7 +55,7 @@ def font(size):
 
 def still(folder, window):
     facts = json.load(open(os.path.join(ROOT, folder, 'FACTS-fight0.json')))
-    s = [x for x in facts['stills'] if x['painter'] == 'rules' and x['window'] == window]
+    s = [x for x in facts['stills'] if x.get('painter') == 'rules' and x['window'] == window]
     if len(s) != 1:
         raise SystemExit(f'coins sheet: {folder} holds {len(s)} stills of the rules in the window {window}')
     s = s[0]
@@ -72,7 +73,7 @@ def main():
     if len(sys.argv) < 3 or len(more) != len(sys.argv) - 2:
         raise SystemExit(__doc__)
     main_sha = sys.argv[1]
-    times = int(more.pop('times', '4'))
+    most = int(more.pop('times', '4'))
     fall = more.pop('fall', None)
     # knight.<window>=dx,dy: how far the knight stands from the Fox's feet in L, as the run said it (`seen`)
     knights = {k.split('.', 1)[1]: tuple(float(v) for v in more.pop(k).split(',')) for k in [k for k in more if k.startswith('knight.')]}
@@ -88,7 +89,8 @@ def main():
         if sa['body'] != sb['body'] or sa['view'] != sb['view']:
             raise SystemExit(f'coins sheet: {window}: the two stills do not show the same body in the same view')
         per = sa['pxPerL']
-        fx, fy = (sa['body']['x'] - sa['view']['x']) * per, (sa['body']['y'] - sa['view']['y']) * per
+        # the view's place is its middle (still.mjs says the body's place from the view's middle by the same two)
+        fx, fy = a.width / 2 + (sa['body']['x'] - sa['view']['x']) * per, a.height / 2 + (sa['body']['y'] - sa['view']['y']) * per
         if not (0 <= fx <= a.width and 0 <= fy <= a.height):
             raise SystemExit(f'coins sheet: {window}: the body is not inside the still by its facts')
         unit = drawn * per
@@ -117,61 +119,65 @@ def main():
             cut = (round(max(x0, 0)), round(max(y0, 0)), round(min(x1, a.width)), round(min(y1, a.height)))
             what = 'cut to one box round the Fox and the knight' if window in knights else 'cut to a box round the Fox'
         record['windows'][window]['trueSizeCut'] = list(cut)
+        # the Fox alone, each pixel so many times: `times` at the most, fewer where the tile would be wider than the true-size cut may be
+        times = max(1, min(most, WIDEST // (fox[2] - fox[0])))
+        record['windows'][window]['times'] = times
         big = lambda im: im.crop(fox).resize(((fox[2] - fox[0]) * times, (fox[3] - fox[1]) * times), Image.NEAREST)
         tiles = [(a.crop(cut), 'TODAY, true size'), (b.crop(cut), 'THE LAYER, true size'), (big(a), f'TODAY, the Fox, each pixel {times} times'), (big(b), f'THE LAYER, the Fox, each pixel {times} times')]
         title = f"{window}: {s['width']}x{s['height']} px, {per:g} px a L; step {s['step']}, tick {s['tick']}: the rules say {s['phase']} {s['attack']}".rstrip() + f"; {what}"
-        blocks.append((title, f"ride {s['replay']}   today's pack {fa['pack']}   the layer's pack {fb['pack']}", tiles))
-    fall_tiles = fall_cells(fall, 'wide', record) if fall else []
+        blocks.append((window, title, f"ride {s['replay']}   today's pack {fa['pack']}   the layer's pack {fb['pack']}", tiles))
     record['knights'] = {k: list(v) for k, v in knights.items()}
-    width = max([sum(t.width for t, _ in tiles) + PAD * (len(tiles) + 1) for _, _, tiles in blocks] + [sum(t.width for t, _ in fall_tiles) + PAD * (len(fall_tiles) + 1), 1200])
-    lines = [
-        "DUSK KNIGHT, WORK IN PROGRESS: the Fox Plunder-Rider's loose coins, today beside the layer (O1497)",
-        f"The game itself playing a ride, the painter told by the rules. Made on the tree {record['tree']}; the main under it {main_sha}.",
-        "TODAY: the game's packs (public/assets/), keys as packed before the coins were cut out. THE LAYER: packs made of assets-src/ by this tool under out/,",
-        "NOT the game's pack (the sheets' builder packs it): the cut keys, and the one coin hung by fox.ts behind the chest at each place of the key shown.",
-    ]
-    height = PAD + 30 + 22 * (len(lines) - 1) + PAD
-    for _, _, tiles in blocks:
-        height += 24 + 20 + max(t.height for t, _ in tiles) + 22 + PAD
-    if fall_tiles:
-        height += 24 + 20 + max(t.height for t, _ in fall_tiles) + 22 + PAD
-    sheet = Image.new('RGB', (width, height), PAPER)
-    d = ImageDraw.Draw(sheet)
-    y = PAD
-    d.text((PAD, y), lines[0], font=head, fill=MARK)
-    y += 30
-    for l in lines[1:]:
-        d.text((PAD, y), l, font=small, fill=INK)
-        y += 22
-    y += PAD
-    def lay(title, under, tiles, y):
-        d.text((PAD, y), title, font=body, fill=INK)
-        y += 24
-        d.text((PAD, y), under, font=small, fill=DIM)
-        y += 20
-        x, tall = PAD, max(t.height for t, _ in tiles)
-        for t, label in tiles:
-            sheet.paste(t, (x, y))
-            d.text((x, y + tall + 3), label, font=small, fill=MARK if 'LAYER' in label or 'ring' in label else DIM)
-            x += t.width + PAD
-        return y + tall + 22 + PAD
-    for title, under, tiles in blocks:
-        y = lay(title, under, tiles, y)
-    if fall_tiles:
-        y = lay("His death, key by key, and the ring of coins of the last (O2607): ONE body alone on a flat ground, the game's painter through the page's own sink",
-                f"NO RULES AND NO SCENE, no claim at play; the ring is a working look, not yet seen by Brandon. The strips of {record['fall']['folder']}", fall_tiles, y)
-    name = f"Dusk Knight - Work In Progress - Fox Plunder-Rider, the loose coins at play, today beside the layer - {sheet.width}x{sheet.height}.jpg"
     for f in os.listdir(os.path.join(ROOT, OUT)):
         if f.startswith('Dusk Knight - Work In Progress - Fox Plunder-Rider, the loose coins at play'):
             os.remove(os.path.join(ROOT, OUT, f))
-    path = os.path.join(ROOT, OUT, name)
-    sheet.save(path, 'JPEG', quality=92)
-    size = os.path.getsize(path)
-    if size > MOST:
-        raise SystemExit(f'coins sheet: {name} is {size} B, more than {MOST}')
-    record['sheet'] = {'file': f'{OUT}/{name}', 'bytes': size, 'sha256': hashlib.sha256(open(path, 'rb').read()).hexdigest(), 'times': times}
+    record['sheets'] = []
+    for window, title, under, tiles in blocks:
+        # one sheet a window; the death's keys ride on the computer's
+        fall_tiles = fall_cells(fall, window, record) if fall and window == 'wide' else []
+        width = max(sum(t.width for t, _ in tiles) + PAD * (len(tiles) + 1), sum(t.width for t, _ in fall_tiles) + PAD * (len(fall_tiles) + 1), 1200)
+        lines = [
+            f"DUSK KNIGHT, WORK IN PROGRESS: the Fox Plunder-Rider's loose coins at play, {NAMES.get(window, window)}, today beside the layer (O1497)",
+            f"The game itself playing a ride, the painter told by the rules. Made on the tree {record['tree']}; the main under it {main_sha}.",
+            "TODAY: the game's packs (public/assets/), keys as packed before the coins were cut out. THE LAYER: packs made of assets-src/ by this tool under out/,",
+            "NOT the game's pack (the sheets' builder packs it): the cut keys, and the one coin hung by fox.ts behind the chest at each place of the key shown.",
+        ]
+        height = PAD + 30 + 22 * (len(lines) - 1) + PAD + 24 + 20 + max(t.height for t, _ in tiles) + 22 + PAD
+        if fall_tiles:
+            height += 24 + 20 + max(t.height for t, _ in fall_tiles) + 22 + PAD
+        sheet = Image.new('RGB', (width, height), PAPER)
+        d = ImageDraw.Draw(sheet)
+        y = PAD
+        d.text((PAD, y), lines[0], font=head, fill=MARK)
+        y += 30
+        for l in lines[1:]:
+            d.text((PAD, y), l, font=small, fill=INK)
+            y += 22
+        y += PAD
+
+        def lay(title, under, tiles, y):
+            d.text((PAD, y), title, font=body, fill=INK)
+            y += 24
+            d.text((PAD, y), under, font=small, fill=DIM)
+            y += 20
+            x, tall = PAD, max(t.height for t, _ in tiles)
+            for t, label in tiles:
+                sheet.paste(t, (x, y))
+                d.text((x, y + tall + 3), label, font=small, fill=MARK if 'LAYER' in label or 'ring' in label else DIM)
+                x += t.width + PAD
+            return y + tall + 22 + PAD
+        y = lay(title, under, tiles, y)
+        if fall_tiles:
+            lay("His death, key by key, and the ring of coins of the last (O2607): ONE body alone on a flat ground, the game's painter through the page's own sink",
+                f"NO RULES AND NO SCENE, no claim at play; the ring is a working look, not yet seen by Brandon. The strips of {record['fall']['folder']}", fall_tiles, y)
+        name = f"Dusk Knight - Work In Progress - Fox Plunder-Rider, the loose coins at play, {NAMES.get(window, window)}, today beside the layer - {sheet.width}x{sheet.height}.jpg"
+        path = os.path.join(ROOT, OUT, name)
+        sheet.save(path, 'JPEG', quality=92)
+        size = os.path.getsize(path)
+        if size > MOST:
+            raise SystemExit(f'coins sheet: {name} is {size} B, more than {MOST}')
+        record['sheets'].append({'window': window, 'file': f'{OUT}/{name}', 'bytes': size, 'sha256': hashlib.sha256(open(path, 'rb').read()).hexdigest(), 'coding': 'JPEG, quality 92'})
+        print(f'coins sheet: {OUT}/{name}  {size} B')
     json.dump(record, open(os.path.join(ROOT, OUT, f'COINS-{PART}.json'), 'w'), indent=1)
-    print(f'coins sheet: {OUT}/{name}  {size} B')
 
 
 def fall_cells(folder, window, record):

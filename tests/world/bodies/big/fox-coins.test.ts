@@ -268,6 +268,13 @@ describe('the Fox Plunder-Rider\'s painter hangs his loose coins', () => {
       expect(first).toBeDefined();
       expect(faded).toBeGreaterThan(0);
     }
+    // a painter told its moment by another than the item (a dev page's strip) lays the ring by the pose
+    const told = foxPainter(body, book, () => ({ id: 0, open: false, deadAt: 0 }));
+    const at = times.deathHitstop + times.deathFall - Math.ceil(times.deathFall / (2 * clips.deathKeys));
+    expect(pose(item({ deadAt: 0 }), at).frame).toBe(LAST);
+    expect(coinsIn(lays(told, item(), at))).toHaveLength(FOX_RING.coins);
+    // and through the freeze of the blow no ring is laid, whatever key the freeze holds
+    for (let now = 0; now < times.deathHitstop; now++) expect(coinsIn(lays(paint, item({ deadAt: 0 }), now)).length).toBeLessThan(FOX_RING.coins);
     // a pack that holds no coin lays none
     const fall = item({ deadAt: 0 }), plain = bigPainter(body, old), mine = foxPainter(body, old);
     for (let now = 0; now < times.deathHitstop + times.deathFall; now++) expect(lays(mine, fall, now)).toEqual(lays(plain, fall, now));
