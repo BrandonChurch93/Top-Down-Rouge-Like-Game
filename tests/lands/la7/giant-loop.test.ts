@@ -31,6 +31,15 @@
 // AN ATTACK is read off the event attackBeat: from a tell of the giant's to the recovery said after it (a
 // Pounce Chain tells a lane at a time: its tells before its recovery are one attack). A beat of another
 // name's (the land rule's word, Fae Glamour, has class `none`) is no attack and is left out, counted.
+// THE KNIGHT KEPT FAR (the second way; kit/addenda/005-a-giants-loop.md, rules 1 to 4): he rides to FAR of the
+// giant, beyond the far end of its inherited move's When, as the ring's wall lets him. "An inherited slot is
+// a length of the loop and not a wait. It stays open for as long as its own move lasts: the tell, the strike
+// and the recovery of the giant's inherited card, at their plain values"; "A slot that closes with no move
+// started is passed. The loop goes on as it does after a move: the land's rest, then its next place"; "The
+// added attack and the opening stay as written". So where a loop's first told attack is its added one, both
+// slots were passed, and it is told two slots and two rests after the loop began. The boss builder holds the
+// rider who only rides away on its own bed and, as a reading, on the real loop for the Heavy
+// (tests/sim/boss/giant*.test.ts); here it is held on this land's three, on the real loop, to the tick.
 // THE OPENING is read off the state (`state.boss.open`), tick by tick. NOT HELD, said so: the event bossOpen,
 // which is sent false and true on one tick between an open recovery and the opening (the report, LAND-7 13;
 // a row for the keeper).
@@ -68,18 +77,31 @@ interface Giant {
   added: AttackTimes;
   /** True where the inherited move's strike follows a lane, which a solid may cut short. */
   lane: boolean;
-  /** Where the knight keeps, from the giant's middle. */
+  /** Where the knight keeps, from the giant's middle; and where the knight kept far does. */
   nearL: number;
+  farL: number;
 }
 /**
  * NEAR. PICK (no line of the plan: the test's own knight): the middle of the ground between the giant's body,
  * or the near end of the added attack's When where it has one, and the far end of the inherited move's When.
  */
 const near = (from: number, to: number): number => (Math.max(G.bodyR, from) + to) / 2;
+/**
+ * FAR. PICK (no line of the plan: the test's own knight): as far beyond the far end of the inherited move's
+ * When as NEAR is inside it.
+ */
+const far = (from: number, to: number): number => to + (to - near(from, to));
 const GIANTS: readonly Giant[] = [
-  { kind: 'Swarmer', own: G.hook, added: G.warcry, lane: false, nearL: near(0, G.hook.rangeL) },
-  { kind: 'Pack Flanker', own: G.cutin, added: G.pounce, lane: true, nearL: near(G.pounce.fromL, G.cutin.toL) },
-  { kind: 'Heavy', own: G.shove, added: G.bulwark, lane: false, nearL: near(0, G.shove.rangeL) },
+  { kind: 'Swarmer', own: G.hook, added: G.warcry, lane: false, nearL: near(0, G.hook.rangeL), farL: far(0, G.hook.rangeL) },
+  {
+    kind: 'Pack Flanker',
+    own: G.cutin,
+    added: G.pounce,
+    lane: true,
+    nearL: near(G.pounce.fromL, G.cutin.toL),
+    farL: far(G.pounce.fromL, G.cutin.toL),
+  },
+  { kind: 'Heavy', own: G.shove, added: G.bulwark, lane: false, nearL: near(0, G.shove.rangeL), farL: far(0, G.shove.rangeL) },
 ];
 
 interface Where {
@@ -112,6 +134,8 @@ interface Attack {
 }
 interface Ride {
   kind: string;
+  /** How far of the giant the knight kept. */
+  keptL: number;
   seed: number;
   level: LevelId;
   steps: number;
@@ -132,10 +156,10 @@ interface Ride {
 
 const dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
 
-function ride(g: Giant, where: Where, seed: number): Ride {
+function ride(g: Giant, where: Where, seed: number, keepL: number): Ride {
   const { sim, bed, cap } = begin({ level: where.level, atS: where.atS }, seed);
   const state: State = sim.state;
-  const out: Ride = { kind: g.kind, seed, level: where.level, steps: 0, fought: -1, attacks: [], open: [], strange: [], other: {}, held: [], said: [], ended: 'cap' };
+  const out: Ride = { kind: g.kind, keptL: keepL, seed, level: where.level, steps: 0, fought: -1, attacks: [], open: [], strange: [], other: {}, held: [], said: [], ended: 'cap' };
   let id = -1;
   while (state.run.end === null && out.steps < cap) {
     hands(state, id);
@@ -146,7 +170,7 @@ function ride(g: Giant, where: Where, seed: number): Ride {
       const d = dist(k, body.pos);
       const ux = d > 0 ? (k.x - body.pos.x) / d : 1;
       const uy = d > 0 ? (k.y - body.pos.y) / d : 0;
-      inputs = rideTo(state, { x: body.pos.x + ux * g.nearL, y: body.pos.y + uy * g.nearL }, SLACK_L);
+      inputs = rideTo(state, { x: body.pos.x + ux * keepL, y: body.pos.y + uy * keepL }, SLACK_L);
     }
     const events: readonly SimEvent[] = sim.step(inputs).events;
     out.steps += 1;
@@ -194,7 +218,8 @@ function ride(g: Giant, where: Where, seed: number): Ride {
     if (isOpen && (last === undefined || last.to >= 0)) out.open.push({ from: tick, to: -1 });
     if (!isOpen && last !== undefined && last.to < 0) last.to = tick;
     const done = out.open.filter((o) => o.to >= 0).length;
-    if (done >= LOOPS && out.attacks.length >= LOOPS * PLACES) {
+    // The knight kept near meets every place told; the knight kept far may meet places that pass.
+    if (done >= LOOPS && (keepL !== g.nearL || out.attacks.length >= LOOPS * PLACES)) {
       out.ended = 'loops';
       break;
     }
@@ -217,7 +242,7 @@ describe.each(GIANTS.map((g) => ({ g, where: whereOf(g.kind) })).map((x) => ({ .
       const k = `${g.kind} ${seed}`;
       const had = RIDES.get(k);
       if (had !== undefined) return had;
-      const made = ride(g, where, seed);
+      const made = ride(g, where, seed, g.nearL);
       RIDES.set(k, made);
       return made;
     };
@@ -331,6 +356,97 @@ describe.each(GIANTS.map((g) => ({ g, where: whereOf(g.kind) })).map((x) => ({ .
         if (first.told === end) onTheTick += 1;
       }
       expect(onTheTick, 'loops begun on the tick the opening ended').toBeGreaterThan(0);
+    });
+  },
+);
+
+describe.each(GIANTS.map((g) => ({ g, where: whereOf(g.kind) })).map((x) => ({ ...x, name: x.where.card, level: x.where.level })))(
+  'the loop of the $name, $level, the knight kept far (addendum 005)',
+  ({ g, where }) => {
+    const of = (seed: number): Ride => {
+      const k = `${g.kind} far ${seed}`;
+      const had = RIDES.get(k);
+      if (had !== undefined) return had;
+      const made = ride(g, where, seed, g.farL);
+      RIDES.set(k, made);
+      return made;
+    };
+    const card = (a: Attack): AttackTimes => (a.name === g.own.name ? g.own : g.added);
+    /** Addendum 005, rule 1: an inherited slot, "the tell, the strike and the recovery ... at their plain values". */
+    const SLOT = ticksOf(g.own.tellS) + Math.max(1, ticksOf(g.own.strikeS ?? 0)) + ticksOf(g.own.recoveryS);
+    interface Loop {
+      /** The tick the loop began: the ring's lock for the first, else the tick the opening before it ended. */
+      start: number;
+      attacks: Attack[];
+      open: { from: number; to: number };
+    }
+    /** The loops of a ride: what was told from one opening's end to the next's. */
+    const loopsOf = (r: Ride): Loop[] =>
+      r.open.slice(0, LOOPS).map((open, i) => {
+        const start = i === 0 ? r.fought : r.open[i - 1]!.to;
+        return { start, open, attacks: r.attacks.filter((a) => a.told >= start && a.told < open.to) };
+      });
+    const due = (r: Ride, got: number, from: number, at: number, what: string): void => {
+      const stood = r.held.filter((t) => t >= from - 1 && t <= got).length;
+      if (stood === 0) expect(got, what).toBe(at);
+      else {
+        expect(got, `${what} (under a freeze for ${stood} ticks)`).toBeGreaterThanOrEqual(at);
+        expect(got, `${what} (under a freeze for ${stood} ticks)`).toBeLessThanOrEqual(at + stood);
+      }
+    };
+
+    it.each(SEEDS)(`$name, addendum 005 rule 4: the loop comes round ${LOOPS} times, each with its opening; no loop tells more than its three places, and the added attack only last`, ({ seed }) => {
+      const r = of(seed);
+      expect(r.fought, 'the tick the ring was locked').toBeGreaterThan(0);
+      expect(r.ended).toBe('loops');
+      expect(r.strange).toEqual([]);
+      const loops = loopsOf(r);
+      expect(loops).toHaveLength(LOOPS);
+      for (const [i, loop] of loops.entries()) {
+        expect(loop.attacks.length, `loop ${i + 1}`).toBeLessThanOrEqual(PLACES);
+        for (const [p, a] of loop.attacks.entries()) {
+          expect(a.struck, `loop ${i + 1}, the ${a.name} told at tick ${a.told}: its strike`).toBeGreaterThan(a.told);
+          expect(a.rest, `loop ${i + 1}, the ${a.name} told at tick ${a.told}: its recovery`).toBeGreaterThanOrEqual(a.struck);
+          if (a.name === g.added.name) expect(p, `loop ${i + 1}, the ${a.name} told at tick ${a.told}: its place among the loop's told`).toBe(loop.attacks.length - 1);
+          expect(a.struck - a.told, `loop ${i + 1}, the ${a.name} told at tick ${a.told}: its tell`).toBe(ticksOf(card(a).tellS + (i === 0 ? KIT.firstLoopExtraTellS : 0)));
+        }
+      }
+    });
+
+    /** The loops, from the second on, whose first told attack is the added one: both inherited slots passed. */
+    const passedOf = (r: Ride): { i: number; loop: Loop; first: Attack }[] =>
+      loopsOf(r).flatMap((loop, i) => {
+        const first = loop.attacks[0];
+        return i === 0 || first === undefined || first.name !== g.added.name ? [] : [{ i, loop, first }];
+      });
+
+    it.each(SEEDS)('$name, addendum 005 rules 1 and 3: where a loop\'s first told attack is the added one, both slots passed, and it is told two slots and two rests after the loop began', ({ seed }) => {
+      const r = of(seed);
+      for (const { i, loop, first } of passedOf(r)) due(r, first.told, loop.start, loop.start + 2 * (SLOT + REST), `loop ${i + 1}, the ${first.name}`);
+    });
+
+    it('the rides hold such a loop', () => {
+      const passed = SEEDS.reduce((n, { seed }) => n + passedOf(of(seed)).length, 0);
+      expect(passed, 'loops whose two slots passed, over the seeds').toBeGreaterThan(0);
+    });
+
+    it.each(SEEDS)('$name, l.614 "opening" and LR67: the fight says open once a loop for the opening\'s time, after the last move told in it', ({ seed }) => {
+      const r = of(seed);
+      for (const [i, loop] of loopsOf(r).entries()) {
+        const last = loop.attacks[loop.attacks.length - 1];
+        if (last === undefined) {
+          due(r, loop.open.to, loop.open.from, loop.open.from + OPENING, `loop ${i + 1}, nothing told: open to`);
+          continue;
+        }
+        const what = `loop ${i + 1}, after the ${last.name} told at tick ${last.told}`;
+        const rec = ticksOf(card(last).recoveryS);
+        expect(loop.open.from, `${what}: open from`).toBeGreaterThanOrEqual(last.rest);
+        if (last.name === g.added.name) {
+          if (card(last).openRecovery) expect(loop.open.from, `${what}: open from`).toBe(last.rest);
+          else due(r, loop.open.from, last.rest, last.rest + rec, `${what}: open from`);
+          due(r, loop.open.to, last.rest, last.rest + rec + OPENING, `${what}: open to`);
+        } else due(r, loop.open.to, loop.open.from, loop.open.from + OPENING, `${what}: open to`);
+      }
     });
   },
 );

@@ -3,6 +3,87 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 14: THE GIANTS' LOOP AGAINST THE KNIGHT KEPT FAR (Dec 9, 2026; written 7:45 PM MT, the clock read)
+
+Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
+and this report touched; no boss land file edited, so no head merged under. It takes up the line piece 13
+named NOT DONE. Read first for what another holds: the boss builder holds the rider who only rides away on
+his own bed (`tests/sim/boss/giant*.test.ts`) and, as a printed reading, on the real loop for the Heavy
+(`giant-heavy-level.test.ts`); held here is this land's three on the real loop, to the tick.
+
+### What the sha holds
+
+- `tests/lands/la7/giant-loop.test.ts` grows from 45 tests to 66, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. The near way's tests are as they were.
+- A second way, FAR, three giants, two seeds, four loops each: from the ring's lock the knight rides to FAR
+  of the giant, beyond the far end of its inherited move's When, as the ring's wall lets him.
+- Held on FAR (kit/addenda/005-a-giants-loop.md, rules 1 to 4; l.614; LR67):
+  - the loop comes round four times, each with its opening; no loop tells more than its three places; the
+    added attack is told only last in its loop; each tell runs its move's time (loop 1 the longer one);
+  - where a loop's first told attack is its added one, both inherited slots passed, and it is told two
+    slots and two rests after the loop began (a slot: the inherited move's tell, strike and recovery "at
+    their plain values"); each giant's rides hold such a loop;
+  - the fight says open once a loop for the opening's time after the last move told in it; under a freeze
+    the bound of piece 13.
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| What | Command | Number |
+| --- | --- | --- |
+| types | `npx tsc --noEmit` | exit 0 |
+| the file | `LA7_SAY=1 npx vitest run tests/lands/la7/giant-loop.test.ts` | 66 passed, 10.71 s, exit 0 |
+| the land and the list's test | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 12 files, 322 passed, 2 expected fail (D1, D2), 96.79 s, exit 0 |
+| the list | `node tools/skips.mjs --check` | exit 0 (read of the command itself), 140 rows |
+| build | `npm run build` | exit 0 |
+| the test bites | a slot made one tick longer in the file, the file run, the file put back (`cmp` same) | 4 failed, 62 passed |
+| red first | the first form asked a loop of two passed slots of every ride; the file run | 2 failed, 61 passed (below) |
+
+NOT RUN: the whole `npm test` (the lead's order). NOT RUN: any other folder's tests.
+
+### What the rides read (MEASURED, `LA7_SAY=1`; a loop's told attacks, i the inherited move, A the added)
+
+| Giant | FAR | Seed | Loop 1 | Loop 2 | Loop 3 | Loop 4 | Loops of two passed slots |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Swarmer | 2.895 L | 20261202 | A | i i i | i i i | i i i | 0 |
+| Swarmer | 2.895 L | 20261203 | A | A | A | A | 3, each told at 252 ticks |
+| Pack Flanker | 2.6 L | 20261202 | i A | A | A | A | 3, each at 288 |
+| Pack Flanker | 2.6 L | 20261203 | i A | A | A | A | 3, each at 288 |
+| Heavy | 3.45 L | 20261202 | i | i i A | A | i | 1, at 284 |
+| Heavy | 3.45 L | 20261203 | i | i i i | i i i | i i i | 0 |
+
+- 252 is twice the Hook's slot (54 + 6 + 30) and the rest (36); 288 twice the Cut-in's (54 + 18 + 36) and
+  the rest; 284 twice the Shove's (54 + 10 + 42) and the rest: 10 of 10 on the tick.
+- THE WALL: at every tell of the 18 later loops the knight stood 0.36 L inside the ring's wall, his own body
+  against it: the knight who keeps far is at the wall by the second loop. In two rides of six (Swarmer
+  seed 20261202, Heavy seed 20261203) the giant then walked up to the touch (0.96 L, middle to middle) and
+  the loop turned to three inherited moves a loop, as the knight kept near meets it (piece 13).
+- A lone i in the third place (Heavy, loops 1 and 4 of seed 20261202; loop 1 of 20261203) is the Slam
+  swapped for the Shove by the way-out check: told at a knight 3.43, 3.28 and 2.52 L off, the first two
+  beyond the Shove's own 2.5 L. STATED: the plan's l.144 ("swapped for its role's plain attack ... played
+  with its own full tell") and kit/addenda/010, The fact ("It is the plan working"). So the Slam's giving way
+  near, which piece 13 left as read-not-measured, is the plan's own word; no row.
+- THE FREEZE (LR67), seed 20261202 alone, 23 ticks at a time: the Hound's second opening ran 202 ticks (180
+  and 22); the Heavy's fourth loop told its third place at 306, not 284 (the walk of a slot held 22 ticks).
+- The Hound's Fae Glamour said one beat of its own in each far ride (class `none`; left out, counted).
+
+### PICKS (rule 24: mine, each easy to undo; marked in the file)
+
+- FAR: as far beyond the far end of the inherited move's When as NEAR is inside it. No plan line: the
+  test's own knight. To undo: one function, `far`.
+- A loop is what was told from one opening's end to the next's (the first from the ring's lock); the exact
+  hold is asked from the second loop on, where the loop's first tick is read off the state.
+- "Such a loop" is asked of a giant's two rides together, not of each: two rides of six have none (the
+  giant at the touch), and that is the knight's place, not a fault.
+- NOT held: a loop in which nothing at all is told (none met); the third place's own slot when the knight
+  is beyond the added attack's far end (kit/addenda/011, rule 3: none met).
+
+### NOT DONE, UNKNOWN, parked
+
+- UNKNOWN: which weapon of the bed's freezes (met on one seed of the two).
+- NOT DONE: a knight who rides round the ring's wall away from the giant (the boss builder's `kites`).
+- Parked as before: D1, D2 (the lords' cure, once named for my round), the lure and runner todos, E3 and
+  E4, the wide window, the open cue (the enemies builder's by ld7i).
+
 ## LAND-7 13: THE LOOP OF THE LAND'S THREE GIANTS, RIDDEN NEAR (Dec 9, 2026; written 7:38 PM MT, the clock read)
 
 Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
