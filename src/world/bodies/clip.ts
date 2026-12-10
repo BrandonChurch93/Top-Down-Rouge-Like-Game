@@ -364,6 +364,21 @@ export function attackOf(clips: BodyClips, card: string | undefined): AttackClip
 }
 
 /**
+ * HOW MUCH OF A KEY'S OWN TIME IS GONE at a pose: 0 on the key's first tick and under 1 on its last (the key ends
+ * where the next begins, the clip's last key at the clip's end). For what is laid over one key by its own time (the
+ * sight's glint on a Crossbowman's W3: sight.ts). The card is the item's, as `poseAt` reads it (`attackOf`).
+ * A clip of no length, or a key of none, is gone whole.
+ */
+export function keyShareOf(clips: BodyClips, card: string | undefined, pose: Pose): number {
+  const attack = pose.clip === 'windup' || pose.clip === 'strike' || pose.clip === 'recovery' ? attackOf(clips, card) : undefined;
+  const c = attack ? attack[pose.clip as 'windup' | 'strike' | 'recovery'] : clips[pose.clip as 'move' | 'idle' | 'arrival' | 'hit' | 'death'];
+  if (c === undefined || !(c.ticks > 0)) return 1;
+  const t = c.loop ? ((pose.t % c.ticks) + c.ticks) % c.ticks : Math.min(Math.max(pose.t, 0), c.ticks);
+  const from = c.starts[pose.key] ?? 0, to = c.starts[pose.key + 1] ?? c.ticks;
+  return to > from ? Math.min(Math.max((t - from) / (to - from), 0), 1) : 1;
+}
+
+/**
  * The code's own, no number of the game: the share of a loop by which two bodies of neighbouring ids stand
  * apart in it (the golden section, so that no run of ids falls into step and a crowd shows every key at once).
  * PICK (game-plan/ENEMIES-animation.md l.66: "Play rate is painted keys over named phase seconds, not tied to

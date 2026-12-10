@@ -7,11 +7,12 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { FLAG } from '../index';
 import type { BodyClips, Moment } from './clip';
-import { APART_SHARE, clipsOf, frameOf, poseAt, sweepClipsOf } from './clip';
+import { APART_SHARE, clipsOf, frameOf, keyShareOf, poseAt, sweepClipsOf } from './clip';
 import { mixRgb } from './colour';
 import { FLASH, flashFrom } from './flash';
-import { glassStands, iceOverMark, iceTint, iceVeil, layIce, noteBody } from './ice';
+import { glassStands, holdEndAt, iceOverMark, iceTint, iceVeil, layIce, noteBody } from './ice';
 import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, flierClipTable, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
+import { sightOver } from './sight';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
 /**
@@ -32,6 +33,20 @@ export function momentOf(item: WorldItem): Moment {
   // The contract's item carries every one of these since T34's main (src/contracts/world.ts l.150 to l.207); its
   // `state` is a plain word there and one of the four here, so that one is narrowed.
   return { id: item.id, state: item.state as Moment['state'], until: item.until, card: item.card, since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt };
+}
+
+/**
+ * WHAT THE PAINTER TELLS A BODY'S OWN `over` OF THE KEY IT HAS JUST LAID: the key's name in its part (`windup-3`), the
+ * share of that key's own time that is gone (clip.ts, keyShareOf), the scale the body is drawn at over its keys' own
+ * size, and `at`: where a point of the key's own space stands in the picture, L forward along the key's facing and
+ * up from its ground point, laid as the key is laid (mirrored by the facing, the up scaled by the pose's squash,
+ * turned by the pose's lean about the ground point, lifted with a Flier).
+ */
+export interface Laid {
+  readonly frame: string;
+  readonly share: number;
+  readonly scale: number;
+  readonly at: (forwardL: number, upL: number) => readonly [number, number];
 }
 
 export interface RegularBody {
@@ -59,6 +74,15 @@ export interface RegularBody {
    * its act) and mirrored where that way leads left (`headingOf`). Absent: it faces by the item's `facing`.
    */
   readonly turned?: boolean;
+  /**
+   * What is laid over the body's key by code, after its pictures and its hit and under its ice: the sight's glint of
+   * a body whose part names a sight (sight.ts; the lead's ruling bod166 of Dec 10, 2026, 1:40 AM MT, as the
+   * Quarrelmaster's body lays the crank's glint: big/quarrelmaster.ts, `over`). Absent: nothing.
+   * PICK (game-plan/ENEMIES-behaviours.md l.246 names the glint on the wind-up alone; GAME-PLAN-systems.md l.175,
+   * Freeze: a held body is still): it is not called for a body the ice holds, nor for a dead one. A glint that stood
+   * on a body held for a Phial's whole Freeze would be read as a shot about to come.
+   */
+  readonly over?: (item: WorldItem, sink: WorldSink, laid: Laid) => void;
 }
 
 /**
@@ -117,7 +141,8 @@ export function regularBody(id: string, part: string, elite = false, veteran = f
   const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true, true)
     : body.sweep !== undefined ? sweepClipsOf(body)
     : clipsOf(body, body.flier ? flierClipTable() : body.heavy ? heavyClipTable() : regularClipTable());
-  return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.drawnClass), elite, veteran: elite && veteran, ...(body.sweep !== undefined ? { turned: true } : {}) };
+  const over = sightOver(part);
+  return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.drawnClass), elite, veteran: elite && veteran, ...(body.sweep !== undefined ? { turned: true } : {}), ...(over !== undefined ? { over } : {}) };
 }
 
 /** A colour between two (colour.ts): named here too, where its first readers found it. */
@@ -146,6 +171,9 @@ export function headShift(part: string, key: string, toward: string | undefined,
   const k = far > capL ? (capL / far) * travel : travel;
   return [dx * k, dy * k];
 }
+
+/** What a held body's item may say of its hold beyond the contract of today: the hold's first tick and its end (ice.ts, HOLD_END). */
+interface HoldSaid { heldSince?: number; heldUntil?: number }
 
 /**
  * Whether the body's own painter lays the ice over it (game-plan/GAME-PLAN-systems.md l.175, Freeze) and holds
@@ -320,7 +348,12 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     const within = frozen && (lines !== null || glassStands(frames));
     // the side its back is on: the first pane stands there, away from the face
     const back = facing < 0 ? 1 : -1;
-    if (within) layIce(sink, bx, by, bw, bh, item.id, alpha, 'under', frames, back);
+    // A LONG HOLD TELLS ITS END (ice.ts, HOLD_END): where the item says the hold's first tick and its end, the ice
+    // trembles for its last ordinary Freeze's length and the body stands. Read by a type of this file's own until
+    // the contract names the two (asked of the lead for kit/REQUESTS.md on Dec 9, 2026, 8:08 PM MT).
+    const said = item as HoldSaid;
+    const end = frozen ? holdEndAt(said.heldSince, said.heldUntil, sink.now ?? 0, (item.flags & FLAG.reduceMotion) !== 0) : null;
+    if (within) layIce(sink, bx, by, bw, bh, item.id, alpha, 'under', frames, back, end);
     // PICK (game-plan/ENEMIES-elites.md l.20, `a thin steady gold line round the body`): the rim stands while
     // the body is whole; a body that fades (the end of its death, an elite that cannot be struck) wears none,
     // since a line laid under a body shows through it once the body is clear.
@@ -373,12 +406,21 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
         if (since === undefined || (sink.now ?? 0) - since < tint.ticks) lay('flash-', gx, iy, tint.rgb, tint.alpha * alpha);
       }
     }
+    // THE BODY'S OWN SHAPES OVER ITS KEY (RegularBody.over: the sight's glint, sight.ts), over the body and its hit.
+    if (body.over !== undefined && !frozen && item.deadAt === undefined) {
+      const cos = Math.cos(rot), sin = Math.sin(rot), tall = 1 + pose.squash;
+      const at = (forwardL: number, upL: number): readonly [number, number] => {
+        const lx = facing * forwardL * scale, ly = -upL * tall * scale;
+        return [gx + lx * cos - ly * sin, iy + lx * sin + ly * cos];
+      };
+      body.over(item, sink, { frame: key, share: keyShareOf(body.clips, item.card, pose), scale, at });
+    }
     // The ice block over a frozen body, over all of it (ice.ts): round the box of the key it stands in.
     // Every body tells its box, so that the scene's item after it (`frozen`; `thawed`, whose ice falls round
     // the box the body stood in: ice.ts, thawMarkOf) finds the body it is of.
     const stunned = (item.flags & FLAG.stunned) !== 0;
     // and whether it stands a held body IN its ice (the half under it laid above): the thaw's plain fade reads it
-    noteBody(sink, item.id, bx, by, bw, bh, alpha, stunned, lines !== null || glassStands(frames));
+    noteBody(sink, item.id, bx, by, bw, bh, alpha, stunned, lines !== null || glassStands(frames), (item.flags & FLAG.reduceMotion) === 0);
     if (stunned) {
       if (within) {
         // the wash: at half in the painted ice (ice.ts, GLASS.wash, the lay BOTH), the code ice's veil round a rimmed body in the code ice
@@ -396,8 +438,8 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
         // there, where its cluster gives way, at the wash's whole strength (ice.ts, iceVeil); clear of a mark a held
         // baked body is its one picture in the ice's colour and adds no draw.
         else if (overMark) one(key, gx, iy, iceTint(), veil.alpha * alpha, 0, 0, true);
-        layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back);
-      } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);
+        layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back, end);
+      } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha, 'whole', null, -1, end);
     }
   };
 }

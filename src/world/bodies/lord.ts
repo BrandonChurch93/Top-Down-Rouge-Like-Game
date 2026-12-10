@@ -371,6 +371,6 @@ export function lordPainter(body: LordBody, frames: FrameBook): WorldPainter {
     }
     // He tells the box of the key he stands in (ice.ts, noteBody), so that a status mark of the scene's laid
     // right after him finds the body it is of.
-    noteBody(sink, item.id, item.x + (HALF - f.ax) * f.wL * item.facing, item.y + (HALF - f.ay) * h, f.wL, h, alpha, (item.flags & FLAG.stunned) !== 0);
+    noteBody(sink, item.id, item.x + (HALF - f.ax) * f.wL * item.facing, item.y + (HALF - f.ay) * h, f.wL, h, alpha, (item.flags & FLAG.stunned) !== 0, false, (item.flags & FLAG.reduceMotion) === 0);
   };
 }

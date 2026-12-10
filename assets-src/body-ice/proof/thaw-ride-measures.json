@@ -1,0 +1,958 @@
+{
+ "tree": "TREE: 6f79c3da7e3371b1396217af3f9eb3712a2b1c80, no uncommitted file of src/ or assets-src/",
+ "runTree": "bba3ab60d62dd843e7e3b3415815ce606d710de1, no uncommitted file of src/ or assets-src/",
+ "main": "main 817cc4b7",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "notHad": {},
+ "cases": {
+  "ipad": {
+   "window": "ipad",
+   "width": 2048,
+   "height": 1536,
+   "ride": "judged/la1-10-all-seed-20261203-ipad.json",
+   "foundBy": "this run, by the rules alone: the fullest Freeze by a Phial of 4 stored rides",
+   "seed": 20261203,
+   "pxPerL": 98.5373364126251,
+   "touch": {
+    "step": 41582,
+    "tick": 40483,
+    "heldBefore": 0,
+    "held": 57,
+    "heldInView": 56,
+    "phialsBefore": 2,
+    "phials": 1
+   },
+   "thaw": {
+    "tick": 40603,
+    "step": 41702,
+    "ticks": 15,
+    "heldInViewUntilIt": 56,
+    "liveInViewThroughIt": 11,
+    "cutInsideTheWindow": 8
+   },
+   "heldBack": [
+    "status thawed "
+   ],
+   "listed": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    15,
+    15,
+    15,
+    15,
+    14,
+    15,
+    14,
+    0
+   ],
+   "pictures": [
+    44,
+    44,
+    44,
+    44,
+    44,
+    44,
+    44,
+    44,
+    41,
+    41,
+    40,
+    40,
+    37,
+    40,
+    38,
+    0
+   ],
+   "shapes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reduceListed": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    15,
+    15,
+    15,
+    15,
+    14,
+    15,
+    14,
+    0
+   ],
+   "reducePictures": [
+    44,
+    44,
+    44,
+    44,
+    44,
+    44,
+    44,
+    44,
+    41,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reduceShapes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "spots": [
+    {
+     "id": 5921,
+     "look": "enemy_la1_boar_raider",
+     "form": "regular",
+     "part": "body-la1-boar-raider",
+     "baked": true,
+     "neighbours": 0,
+     "cut": [
+      138,
+      138
+     ],
+     "telling": {
+      "cuts": [
+       {
+        "what": "calm",
+        "tick": 40557,
+        "step": 41656
+       },
+       {
+        "what": "tell-39",
+        "tick": 40597,
+        "step": 41696,
+        "spent": 39,
+        "shiftOfBox": 0.06593991846313063
+       },
+       {
+        "what": "tell-43",
+        "tick": 40601,
+        "step": 41700,
+        "spent": 43,
+        "shiftOfBox": -0.0760256737792636
+       }
+      ],
+      "calmWithMotionAndUnderReduceMotionDifferPx": 0,
+      "withMotionAndUnderReduceMotionDifferPx": {
+       "tell-39": 2595,
+       "tell-43": 2581,
+       "held": 2472
+      }
+     },
+     "thawOverNothingPx": {
+      "motion-0": {
+       "pixels": 966,
+       "pixelsSeen": 834
+      },
+      "reduce-0": {
+       "pixels": 1035,
+       "pixelsSeen": 939
+      }
+     },
+     "afterWithMotionAndUnderReduceMotionDifferPx": 0
+    }
+   ]
+  },
+  "phoneSideways": {
+   "window": "phoneSideways",
+   "width": 2556,
+   "height": 1179,
+   "ride": "src/world/bodies/dev/rides/la1-1-none-seed-20261203-phone-sideways.json",
+   "foundBy": "this run, by the rules alone: the fullest Freeze by a Phial of 4 stored rides",
+   "seed": 20261203,
+   "pxPerL": 96.44169222903547,
+   "touch": {
+    "step": 34266,
+    "tick": 33411,
+    "heldBefore": 0,
+    "held": 68,
+    "heldInView": 64,
+    "phialsBefore": 1,
+    "phials": 0
+   },
+   "thaw": {
+    "tick": 33531,
+    "step": 34386,
+    "ticks": 15,
+    "heldInViewUntilIt": 63,
+    "liveInViewThroughIt": 18,
+    "cutInsideTheWindow": 18
+   },
+   "heldBack": [
+    "status thawed "
+   ],
+   "listed": [
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    28,
+    28,
+    28,
+    29,
+    29,
+    29,
+    26,
+    27,
+    25,
+    0
+   ],
+   "pictures": [
+    67,
+    67,
+    67,
+    67,
+    67,
+    67,
+    69,
+    69,
+    69,
+    72,
+    72,
+    72,
+    64,
+    66,
+    61,
+    0
+   ],
+   "shapes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reduceListed": [
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    28,
+    28,
+    28,
+    29,
+    29,
+    29,
+    26,
+    27,
+    25,
+    0
+   ],
+   "reducePictures": [
+    67,
+    67,
+    67,
+    67,
+    67,
+    67,
+    69,
+    69,
+    69,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reduceShapes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "spots": [
+    {
+     "id": 4606,
+     "look": "enemy_la1_boar_raider",
+     "form": "regular",
+     "part": "body-la1-boar-raider",
+     "baked": true,
+     "neighbours": 3,
+     "cut": [
+      135,
+      135
+     ],
+     "telling": {
+      "cuts": [
+       {
+        "what": "calm",
+        "tick": 33485,
+        "step": 34340
+       },
+       {
+        "what": "tell-39",
+        "tick": 33525,
+        "step": 34380,
+        "spent": 39,
+        "shiftOfBox": 0.06593991846313063
+       },
+       {
+        "what": "tell-43",
+        "tick": 33529,
+        "step": 34384,
+        "spent": 43,
+        "shiftOfBox": -0.0760256737792636
+       }
+      ],
+      "calmWithMotionAndUnderReduceMotionDifferPx": 0,
+      "withMotionAndUnderReduceMotionDifferPx": {
+       "tell-39": 3475,
+       "tell-43": 3340,
+       "held": 3130
+      }
+     },
+     "thawOverNothingPx": {
+      "motion-0": {
+       "pixels": 1427,
+       "pixelsSeen": 1146
+      },
+      "reduce-0": {
+       "pixels": 1775,
+       "pixelsSeen": 1531
+      }
+     },
+     "afterWithMotionAndUnderReduceMotionDifferPx": 0
+    },
+    {
+     "id": 4675,
+     "look": "enemy_la1_gargoyle_hound",
+     "form": "regular",
+     "part": "body-la1-gargoyle-hound",
+     "baked": true,
+     "neighbours": 0,
+     "cut": [
+      162,
+      162
+     ],
+     "telling": {
+      "cuts": [
+       {
+        "what": "calm",
+        "tick": 33485,
+        "step": 34340
+       },
+       {
+        "what": "tell-39",
+        "tick": 33525,
+        "step": 34380,
+        "spent": 39,
+        "shiftOfBox": 0.06593991846313063
+       },
+       {
+        "what": "tell-43",
+        "tick": 33529,
+        "step": 34384,
+        "spent": 43,
+        "shiftOfBox": -0.0760256737792636
+       }
+      ],
+      "calmWithMotionAndUnderReduceMotionDifferPx": 0,
+      "withMotionAndUnderReduceMotionDifferPx": {
+       "tell-39": 2155,
+       "tell-43": 2156,
+       "held": 2065
+      }
+     },
+     "thawOverNothingPx": {
+      "motion-0": {
+       "pixels": 1105,
+       "pixelsSeen": 933
+      },
+      "reduce-0": {
+       "pixels": 1244,
+       "pixelsSeen": 1129
+      }
+     },
+     "afterWithMotionAndUnderReduceMotionDifferPx": 0
+    }
+   ]
+  },
+  "phoneUpright": {
+   "window": "phoneUpright",
+   "width": 1179,
+   "height": 2556,
+   "ride": "judged/la1-5-none-seed-20261202-phone-upright.json",
+   "foundBy": "this run, by the rules alone: the fullest Freeze by a Phial of 5 stored rides",
+   "seed": 20261202,
+   "pxPerL": 96.44169222903548,
+   "touch": {
+    "step": 29488,
+    "tick": 28562,
+    "heldBefore": 0,
+    "held": 88,
+    "heldInView": 88,
+    "phialsBefore": 2,
+    "phials": 1
+   },
+   "thaw": {
+    "tick": 28682,
+    "step": 29608,
+    "ticks": 15,
+    "heldInViewUntilIt": 87,
+    "liveInViewThroughIt": 66,
+    "cutInsideTheWindow": 66
+   },
+   "heldBack": [
+    "status thawed "
+   ],
+   "listed": [
+    70,
+    71,
+    71,
+    71,
+    70,
+    69,
+    68,
+    68,
+    68,
+    68,
+    68,
+    68,
+    68,
+    68,
+    68,
+    0
+   ],
+   "pictures": [
+    175,
+    178,
+    178,
+    178,
+    175,
+    172,
+    170,
+    170,
+    170,
+    170,
+    170,
+    170,
+    170,
+    170,
+    170,
+    0
+   ],
+   "shapes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reduceListed": [
+    70,
+    71,
+    71,
+    71,
+    70,
+    69,
+    68,
+    68,
+    68,
+    68,
+    68,
+    68,
+    68,
+    68,
+    68,
+    0
+   ],
+   "reducePictures": [
+    175,
+    178,
+    178,
+    178,
+    175,
+    172,
+    170,
+    170,
+    170,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reduceShapes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "spots": [
+    {
+     "id": 2461,
+     "look": "enemy_la1_battering_rammer",
+     "form": "regular",
+     "part": "body-la1-battering-rammer",
+     "baked": true,
+     "neighbours": 19,
+     "cut": [
+      162,
+      162
+     ],
+     "telling": {
+      "cuts": [
+       {
+        "what": "calm",
+        "tick": 28636,
+        "step": 29562
+       },
+       {
+        "what": "tell-39",
+        "tick": 28676,
+        "step": 29602,
+        "spent": 39,
+        "shiftOfBox": 0.06593991846313063
+       },
+       {
+        "what": "tell-43",
+        "tick": 28680,
+        "step": 29606,
+        "spent": 43,
+        "shiftOfBox": -0.0760256737792636
+       }
+      ],
+      "calmWithMotionAndUnderReduceMotionDifferPx": 0,
+      "withMotionAndUnderReduceMotionDifferPx": {
+       "tell-39": 15305,
+       "tell-43": 16672,
+       "held": 16022
+      }
+     },
+     "thawOverNothingPx": {
+      "motion-0": {
+       "pixels": 5321,
+       "pixelsSeen": 3946
+      },
+      "reduce-0": {
+       "pixels": 3906,
+       "pixelsSeen": 2851
+      }
+     },
+     "afterWithMotionAndUnderReduceMotionDifferPx": 0
+    },
+    {
+     "id": 2726,
+     "look": "enemy_la1_battering_rammer",
+     "form": "regular",
+     "part": "body-la1-battering-rammer",
+     "baked": true,
+     "neighbours": 0,
+     "cut": [
+      162,
+      162
+     ],
+     "telling": {
+      "cuts": [
+       {
+        "what": "calm",
+        "tick": 28636,
+        "step": 29562
+       },
+       {
+        "what": "tell-39",
+        "tick": 28676,
+        "step": 29602,
+        "spent": 39,
+        "shiftOfBox": 0.06593991846313063
+       },
+       {
+        "what": "tell-43",
+        "tick": 28680,
+        "step": 29606,
+        "spent": 43,
+        "shiftOfBox": -0.0760256737792636
+       }
+      ],
+      "calmWithMotionAndUnderReduceMotionDifferPx": 0,
+      "withMotionAndUnderReduceMotionDifferPx": {
+       "tell-39": 6744,
+       "tell-43": 6786,
+       "held": 6475
+      }
+     },
+     "thawOverNothingPx": {
+      "motion-0": {
+       "pixels": 2122,
+       "pixelsSeen": 1850
+      },
+      "reduce-0": {
+       "pixels": 2499,
+       "pixelsSeen": 2265
+      }
+     },
+     "afterWithMotionAndUnderReduceMotionDifferPx": 0
+    }
+   ]
+  },
+  "wide": {
+   "window": "wide",
+   "width": 1920,
+   "height": 1080,
+   "ride": "judged/la1-5-none-seed-20261202-wide.json",
+   "foundBy": "this run, by the rules alone: the fullest Freeze by a Phial of 6 stored rides",
+   "seed": 20261202,
+   "pxPerL": 80,
+   "touch": {
+    "step": 36155,
+    "tick": 35259,
+    "heldBefore": 0,
+    "held": 84,
+    "heldInView": 80,
+    "phialsBefore": 1,
+    "phials": 0
+   },
+   "thaw": {
+    "tick": 35379,
+    "step": 36275,
+    "ticks": 15,
+    "heldInViewUntilIt": 80,
+    "liveInViewThroughIt": 62,
+    "cutInsideTheWindow": 60
+   },
+   "heldBack": [
+    "status thawed "
+   ],
+   "listed": [
+    65,
+    67,
+    67,
+    67,
+    67,
+    67,
+    68,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    0
+   ],
+   "pictures": [
+    161,
+    166,
+    166,
+    166,
+    166,
+    166,
+    168,
+    171,
+    171,
+    171,
+    171,
+    171,
+    171,
+    171,
+    171,
+    0
+   ],
+   "shapes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reduceListed": [
+    65,
+    67,
+    67,
+    67,
+    67,
+    67,
+    68,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    0
+   ],
+   "reducePictures": [
+    161,
+    166,
+    166,
+    166,
+    166,
+    166,
+    168,
+    171,
+    171,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reduceShapes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "spots": [
+    {
+     "id": 3442,
+     "look": "enemy_la1_gargoyle_hound",
+     "form": "regular",
+     "part": "body-la1-gargoyle-hound",
+     "baked": true,
+     "neighbours": 15,
+     "cut": [
+      134,
+      134
+     ],
+     "telling": {
+      "cuts": [
+       {
+        "what": "calm",
+        "tick": 35333,
+        "step": 36229
+       },
+       {
+        "what": "tell-39",
+        "tick": 35373,
+        "step": 36269,
+        "spent": 39,
+        "shiftOfBox": 0.06593991846313063
+       },
+       {
+        "what": "tell-43",
+        "tick": 35377,
+        "step": 36273,
+        "spent": 43,
+        "shiftOfBox": -0.0760256737792636
+       }
+      ],
+      "calmWithMotionAndUnderReduceMotionDifferPx": 0,
+      "withMotionAndUnderReduceMotionDifferPx": {
+       "tell-39": 10043,
+       "tell-43": 10415,
+       "held": 10103
+      }
+     },
+     "thawOverNothingPx": {
+      "motion-0": {
+       "pixels": 5886,
+       "pixelsSeen": 5060
+      },
+      "reduce-0": {
+       "pixels": 6169,
+       "pixelsSeen": 5185
+      }
+     },
+     "afterWithMotionAndUnderReduceMotionDifferPx": 0
+    },
+    {
+     "id": 3582,
+     "look": "enemy_la1_boar_raider",
+     "form": "regular",
+     "part": "body-la1-boar-raider",
+     "baked": true,
+     "neighbours": 0,
+     "cut": [
+      112,
+      112
+     ],
+     "telling": {
+      "cuts": [
+       {
+        "what": "calm",
+        "tick": 35333,
+        "step": 36229
+       },
+       {
+        "what": "tell-39",
+        "tick": 35373,
+        "step": 36269,
+        "spent": 39,
+        "shiftOfBox": 0.06593991846313063
+       },
+       {
+        "what": "tell-43",
+        "tick": 35377,
+        "step": 36273,
+        "spent": 43,
+        "shiftOfBox": -0.0760256737792636
+       }
+      ],
+      "calmWithMotionAndUnderReduceMotionDifferPx": 0,
+      "withMotionAndUnderReduceMotionDifferPx": {
+       "tell-39": 1332,
+       "tell-43": 1361,
+       "held": 1306
+      }
+     },
+     "thawOverNothingPx": {
+      "motion-0": {
+       "pixels": 509,
+       "pixelsSeen": 428
+      },
+      "reduce-0": {
+       "pixels": 654,
+       "pixelsSeen": 585
+      }
+     },
+     "afterWithMotionAndUnderReduceMotionDifferPx": 0
+    }
+   ]
+  }
+ },
+ "pairs": 168,
+ "calmPairsOnePicture": 7,
+ "byWindow": {
+  "wide": {
+   "pairs": 48,
+   "calmPairsOnePicture": 2,
+   "sheet": "Dusk Knight - Thaw of a Phial's hold on a stored ride of the real level, the ice as it breaks and falls, tick by tick, with motion and under Reduce Motion, wide, main 817cc4b7 - 2462x2470.jpg",
+   "bytes": 2312427
+  },
+  "phoneUpright": {
+   "pairs": 48,
+   "calmPairsOnePicture": 2,
+   "sheet": "Dusk Knight - Thaw of a Phial's hold on a stored ride of the real level, the ice as it breaks and falls, tick by tick, with motion and under Reduce Motion, upright phone, main 817cc4b7 - 2966x2813.jpg",
+   "bytes": 2951492
+  },
+  "phoneSideways": {
+   "pairs": 48,
+   "calmPairsOnePicture": 2,
+   "sheet": "Dusk Knight - Thaw of a Phial's hold on a stored ride of the real level, the ice as it breaks and falls, tick by tick, with motion and under Reduce Motion, sideways phone, main 817cc4b7 - 2480x2508.jpg",
+   "bytes": 2109884
+  },
+  "ipad/2": {
+   "pairs": 24,
+   "calmPairsOnePicture": 1,
+   "sheet": "Dusk Knight - Thaw of a Phial's hold on a stored ride of the real level, the ice as it breaks and falls, tick by tick, with motion and under Reduce Motion, iPad (body 2 of 2), main 817cc4b7 - 1328x1007.jpg",
+   "bytes": 587835
+  }
+ }
+}
