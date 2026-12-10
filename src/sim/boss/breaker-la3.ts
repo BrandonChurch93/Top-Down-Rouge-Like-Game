@@ -28,7 +28,7 @@
 // Every number is read by its name from src/data/ or off the kit's own mark. No number of the game is typed here.
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { firstHit, solidCircle, solidGap, solidsOf } from '../contract/index';
-import type { BossFight, Vec } from '../contract/index';
+import type { BossFight, SolidShape, Vec } from '../contract/index';
 import type { BreakerSignature } from './breaker';
 import { laySignOwn, signOwn } from './role';
 
@@ -101,25 +101,60 @@ export function bellsideSinkhole(): BreakerSignature {
         // the rim from where the Colossus stands. On a ground whose y grows down, right of a bearing is a
         // quarter turn on from it. To undo: the sign of the quarter turn.
         const facing = atan2(y - boss.pos.y, x - boss.pos.x);
-        const lip = wrap(facing + QUARTER);
+        const straight = wrap(facing + QUARTER);
         // PICK (l.34 "the marked `colossus.sinkhole.lip_width_L` = 1.5 L-wide arc" does not say how the width
         // is measured): along the rim, so the arc spans the width over the radius as an angle.
         const half = ctx.data.number('colossus.sinkhole.lip_width_L') / 2 / r;
         // PICK (l.35 "Skip the special rim if the reachable outside arc cannot fit; use plain B2" names no
         // measure of the fit): the arc fits when a rider's body can stand against the rim along the whole of
         // it: at its two ends and its middle he is inside the ring wall, and no solid meets his body between
-        // them. Only the bell-arm side is tried. Where it does not fit the Smash is the plain one: no rim, no
-        // lip and no disk after it.
+        // them, nor does the Colossus's own body where it stands at the lock. Where no lip fits the Smash is
+        // the plain one: no rim, no lip and no disk after it.
         const body = ctx.data.number('rider_body_radius_L');
         const at = (a: number): Vec => ({ x: x + cos(a) * (r + body), y: y + sin(a) * (r + body) });
-        const spots = [at(lip - half), at(lip), at(lip + half)];
-        if (spots.some((p) => hypot(p.x - ring.x, p.y - ring.y) > ring.r - body)) return;
         const solids = solidsOf(state);
-        for (let i = 1; i < spots.length; i++) {
-          const a = spots[i - 1]!;
-          const b = spots[i]!;
-          if (firstHit(solids, a.x, a.y, b.x, b.y, body) !== null) return;
+        const fits = (lip: number): boolean => {
+          const spots = [at(lip - half), at(lip), at(lip + half)];
+          if (spots.some((p) => hypot(p.x - ring.x, p.y - ring.y) > ring.r - body)) return false;
+          for (let i = 1; i < spots.length; i++) {
+            const a = spots[i - 1]!;
+            const b = spots[i]!;
+            if (firstHit(solids, a.x, a.y, b.x, b.y, body) !== null) return false;
+            // His way between the two spots as a shape of the contract, asked for its gap to the Colossus.
+            const way: SolidShape = { kind: 'capsule', x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, hx: (b.x - a.x) / 2, hy: (b.y - a.y) / 2, r: body };
+            if (solidGap(way, boss.pos.x, boss.pos.y, boss.radius) < 0) return false;
+          }
+          return true;
+        };
+        // PICK, A WORKING ONE (J 120; the keeper's row O2624 of rev 239 and the lead's bb25 of Dec 10, 2026,
+        // 3:22 AM MT, "the middle of the lip sought along the bell-arm half of the rim"; l.32 "picks a clear
+        // lip on the bell-arm side" says "picks" and names no one place of that side). The fault: the lip was
+        // tried at the one place straight to the bell-arm side, so a wall or a prop on that one place left
+        // the Smash plain with clear rim beside it. The lip's middle is sought along the bell-arm half of the
+        // rim: first straight to that side, as before, so a rim that was offered lies where it lay; then
+        // turned off it by even steps no more than one rider_body_radius_L of rim apart, the smallest turn
+        // first, as far as the whole arc stays on the bell-arm half. Of the two places of one turn the one
+        // whose middle lies nearer the ring's middle is tried first (the more floor about it), and where they
+        // lie alike the one turned toward where the Colossus stands. The first that fits is the lip. The
+        // Colossus's body is asked for here since a lip turned toward it can lie under its feet; straight to
+        // the side it is never in the way. To undo: the list of the one place, `straight` alone.
+        const most = QUARTER - half;
+        const steps = most > 0 ? Math.ceil((most * r) / body) : 0;
+        const inward = (a: number): number => hypot(x + cos(a) * r - ring.x, y + sin(a) * r - ring.y);
+        let lip: number | null = fits(straight) ? straight : null;
+        for (let i = 1; lip === null && i <= steps; i++) {
+          const turn = (most * i) / steps;
+          const toward = wrap(straight + turn);
+          const onward = wrap(straight - turn);
+          const two = inward(onward) < inward(toward) ? [onward, toward] : [toward, onward];
+          for (const a of two) {
+            if (fits(a)) {
+              lip = a;
+              break;
+            }
+          }
         }
+        if (lip === null) return;
         own.shown = true;
         own.x = x;
         own.y = y;

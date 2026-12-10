@@ -313,15 +313,104 @@ describe('Bellside Sinkhole: the lip that cannot fit (l.35)', () => {
     expect(log.map((p) => p.ticks)).toEqual([f.ctx.ticks(planNumber('breaker.smash.recovery_s'))]);
   });
 
-  it('a solid on the lip\'s place does the same', () => {
+  // THE KEEPER'S ROW O2624 (rev 239; the lead's bb25 of Dec 10, 2026, 3:22 AM MT: "the middle of the lip
+  // sought along the bell-arm half of the rim"): the lip was tried at one place, straight to the bell-arm
+  // side, so a wall or a prop at that one place left the Smash plain where a lip could lie beside it.
+  it('a solid on the place straight to the bell-arm side: the lip is offered turned off it, its whole arc on the bell-arm half of the rim, clear of the solid and inside the wall, and the rider on it earns the longer recovery', () => {
     const f = colossus();
     const ring = ringOf(f);
     const r = planNumber('breaker.smash.radius_L');
     const body = f.data.number('rider_body_radius_L');
-    // A solid of the test's own where the rider would stand on the lip's middle.
+    // A solid of the test's own where the rider would stand on the middle of the lip as it was first sought.
     const prop: Solid = { id: 1, class: 'small', shape: solidCircle(ring.x, ring.y + r + body, body) };
     f.state.field.solids = [prop];
     lockSmash(f, { x: ring.x - reach(f), y: ring.y }, { x: ring.x, y: ring.y });
+    const g = sinkholeOwn(f.state.boss!);
+    expect(g.shown).toBe(true);
+    // The Colossus faces east: the bell-arm half of the rim is its south half, and the whole arc lies on it.
+    expect(Math.abs(g.lip - QUARTER)).toBeGreaterThan(0);
+    expect(Math.abs(g.lip - QUARTER)).toBeLessThanOrEqual(QUARTER - g.half + NEAR);
+    expect(2 * g.half * g.r).toBeCloseTo(f.data.number('colossus.sinkhole.lip_width_L'));
+    // A rider's body against the rim, at the arc's two ends and its middle: clear of the solid, inside the wall.
+    for (const bearing of [g.lip - g.half, g.lip, g.lip + g.half]) {
+      const p = at({ x: g.x, y: g.y }, bearing, g.r + body);
+      expect(solidGap(prop.shape, p.x, p.y, body)).toBeGreaterThanOrEqual(0);
+      expect(Math.hypot(p.x - ring.x, p.y - ring.y)).toBeLessThanOrEqual(ring.r - body);
+    }
+    untilPhase(f, 'recovery', 'smash');
+    expect(barriers(f).map((x) => x.what)).toEqual([DISK]);
+    const long = f.state.clock.tick + f.ctx.ticks(f.data.number('colossus.sinkhole.open_s'));
+    tick(f);
+    rideTo(f, onRim(f, { disk: { x: g.x, y: g.y }, r: g.r }, g.lip));
+    tick(f);
+    expect(g.reached).toBe(true);
+    expect(own(f).until).toBe(long);
+  });
+
+  it('the ring wall across the place straight to the bell-arm side, and floor beside it: the lip is offered turned off the wall', () => {
+    const f = colossus();
+    const ring = ringOf(f);
+    const r = planNumber('breaker.smash.radius_L');
+    const body = f.data.number('rider_body_radius_L');
+    // The Smash's ring so near the south wall that a rider against the rim's south point would stand a body beyond it.
+    const disk = { x: ring.x, y: ring.y + ring.r - r - body };
+    lockSmash(f, { x: disk.x - reach(f), y: disk.y }, disk);
+    const g = sinkholeOwn(f.state.boss!);
+    expect(g.shown).toBe(true);
+    expect(Math.abs(g.lip - QUARTER)).toBeGreaterThan(0);
+    expect(Math.abs(g.lip - QUARTER)).toBeLessThanOrEqual(QUARTER - g.half + NEAR);
+    for (const bearing of [g.lip - g.half, g.lip, g.lip + g.half]) {
+      const p = at({ x: g.x, y: g.y }, bearing, g.r + body);
+      expect(Math.hypot(p.x - ring.x, p.y - ring.y)).toBeLessThanOrEqual(ring.r - body);
+    }
+  });
+
+  it('solids all along the bell-arm half of the rim: the Smash is the plain one; the other half is never tried', () => {
+    const f = colossus();
+    const ring = ringOf(f);
+    const r = planNumber('breaker.smash.radius_L');
+    const body = f.data.number('rider_body_radius_L');
+    const half = f.data.number('colossus.sinkhole.lip_width_L') / 2 / r;
+    // Solids of the test's own where a rider would stand against the south half of the rim, half a lip apart:
+    // every arc as wide as the lip holds one. The north half of the rim is clear floor.
+    const solids: Solid[] = [];
+    for (let bearing = 0; bearing <= Math.PI; bearing += half) {
+      const p = at({ x: ring.x, y: ring.y }, bearing, r + body);
+      solids.push({ id: solids.length + 1, class: 'small', shape: solidCircle(p.x, p.y, body) });
+    }
+    f.state.field.solids = solids;
+    lockSmash(f, { x: ring.x - reach(f), y: ring.y }, { x: ring.x, y: ring.y });
+    expect(sinkholeOwn(f.state.boss!).shown).toBe(false);
+    untilPhase(f, 'recovery', 'smash');
+    expect(barriers(f)).toEqual([]);
+  });
+
+  it('the one clear arc of the bell-arm half lies under the Colossus\'s own body: the Smash is the plain one', () => {
+    const f = colossus();
+    const ring = ringOf(f);
+    const r = planNumber('breaker.smash.radius_L');
+    const body = f.data.number('rider_body_radius_L');
+    const half = f.data.number('colossus.sinkhole.lip_width_L') / 2 / r;
+    // The Colossus stands west of the disk and faces east. How far round the rim from the bearing of the
+    // Colossus a rider's body against the rim first stands clear of the Colossus's: by the three sides.
+    const far = reach(f);
+    const touch = bossBody(f).radius + body;
+    const clearFrom = Math.acos((far * far + (r + body) * (r + body) - touch * touch) / (2 * far * (r + body)));
+    expect(clearFrom).toBeGreaterThan(0);
+    // Solids of the test's own against the south half of the rim, half a lip apart, from its east end to the
+    // last place an arc that begins after it must still reach into the Colossus's body.
+    const solids: Solid[] = [];
+    for (let bearing = Math.PI - clearFrom - 2 * half; bearing > -half; bearing -= half) {
+      const p = at({ x: ring.x, y: ring.y }, bearing, r + body);
+      solids.push({ id: solids.length + 1, class: 'small', shape: solidCircle(p.x, p.y, body) });
+    }
+    f.state.field.solids = solids;
+    // The arc that ends at the bearing of the Colossus is clear of every solid of these: its body alone is in the way.
+    for (const bearing of [Math.PI - 2 * half, Math.PI - half, Math.PI]) {
+      const p = at({ x: ring.x, y: ring.y }, bearing, r + body);
+      for (const solid of solids) expect(solidGap(solid.shape, p.x, p.y, body)).toBeGreaterThan(0);
+    }
+    lockSmash(f, { x: ring.x - far, y: ring.y }, { x: ring.x, y: ring.y });
     expect(sinkholeOwn(f.state.boss!).shown).toBe(false);
     untilPhase(f, 'recovery', 'smash');
     expect(barriers(f)).toEqual([]);

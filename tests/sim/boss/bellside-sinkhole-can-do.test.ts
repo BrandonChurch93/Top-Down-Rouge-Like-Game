@@ -26,14 +26,18 @@
 // one on the lip reaches it in more than half of the Smashes whose rim is offered him, and each recovery he
 // reached it in lasts `colossus.sinkhole.open_s`, open all through, his own place never in the disk and no
 // hit taken; the one on the far side never reaches
-// it, and every recovery of his is shorter than that. PRINTED, read and not held (`READING ...`): every
+// it, and every recovery of his is shorter than that; and NO SMASH IS PLAIN WHERE A LIP HAS ROOM (the keeper's
+// row O2624 of rev 239; l.32 "picks a clear lip on the bell-arm side", l.35 "Skip the special rim if the
+// reachable outside arc cannot fit"): at each Smash's lock this file reads, by its own measure and with a
+// body of his to spare, whether an arc as wide as the lip lies clear somewhere on the bell-arm half of the
+// rim; where one does, the rim is offered. PRINTED, read and not held (`READING ...`): every
 // Smash by loop: whether its rim was offered, whether he reached the lip, the recovery's ticks and those of
 // them open, how near the ring's middle he came, the hits he took from the Smash's lock to its recovery's end.
 //
 // No number of the game is typed: the opening is read by name; the ring and the lip off the signature's state.
 import { describe, expect, it, vi } from 'vitest';
 import { bellsideSinkhole, sinkholeOwn } from '../../../src/sim/boss/breaker-la3';
-import { ticksOf } from '../../../src/sim/contract/index';
+import { placeFree, solidsOf, ticksOf } from '../../../src/sim/contract/index';
 import { BED_SEEDS, data } from '../integration/bed';
 import { breakersOf, endedBy, listOf, rideFight, steerTo, STAND } from './can-do-ride';
 import type { Ridden, Where } from './can-do-ride';
@@ -50,6 +54,10 @@ const SMASH = 'smash';
 const LOOPS_ASKED = 6;
 /** How far off the rim he waits through the tell and the strike, in bodies of his: a limit of the test. */
 const WAIT_BODIES = 1.5;
+/** The places on the bell-arm half of the rim this file looks for a lip's middle at: a limit of the test. */
+const ROOM_PLACES = 48;
+/** The places across one arc this file asks for a clear body at: a limit of the test. */
+const ARC_PLACES = 12;
 /** The side of the ring a knight rides to. */
 type Side = 'the lip' | 'the far side';
 
@@ -57,6 +65,8 @@ interface Smash {
   loop: number;
   /** True where the rim was offered at the lock. */
   offered: boolean;
+  /** True where, by this file's own measure at the lock, a lip has room on the bell-arm half of the rim with a body of his to spare. */
+  room: boolean;
   /** True once the signature said he reached the lip. */
   reached: boolean;
   /** The steps of its recovery, and those of them the Colossus stood open. */
@@ -77,7 +87,7 @@ function ride(where: Where, seed: number, side: Side): Reading {
   /** The Smash being played: the tick its tell was seen first, or -1. */
   let now: Smash | null = null;
   const ridden = rideFight(where, seed, LOOPS_ASKED, (step) => {
-    const { fight, frame, events, body, p } = step;
+    const { state, ctx, fight, boss, frame, events, marks, body, p } = step;
     const own = sinkholeOwn(fight);
     const inSmash = frame.attack === SMASH && (frame.phase === 'tell' || frame.phase === 'strike' || frame.phase === 'recovery');
     if (!inSmash) {
@@ -85,7 +95,30 @@ function ride(where: Where, seed: number, side: Side): Reading {
       return null;
     }
     if (now === null || (frame.phase === 'tell' && now.recovery > 0)) {
-      now = { loop: frame.loop, offered: own.shown, reached: false, recovery: 0, open: 0, hits: 0, away: Number.NaN, nearest: Number.NaN, r: own.shown ? own.r : Number.NaN };
+      // THIS FILE'S OWN MEASURE OF ROOM FOR A LIP, at the lock: the Smash's ring off its mark, the Colossus's
+      // right as the bell-arm side (the signature's pick), and at each of this file's places of that half
+      // of the rim an arc as wide as the lip; the arc has room where, at each of this file's places across
+      // it, a body of his against the rim keeps a body more from the ring's wall, from every solid and from
+      // the Colossus.
+      const ringOf = marks.find((h) => h.shape.kind === 'circle')?.shape;
+      const wall = fight.ring;
+      let room = false;
+      if (ringOf !== undefined && ringOf.kind === 'circle' && wall) {
+        const solids = solidsOf(state);
+        const half = ctx.data.number('colossus.sinkhole.lip_width_L') / 2 / ringOf.r;
+        const facing = Math.atan2(ringOf.y - boss.pos.y, ringOf.x - boss.pos.x);
+        const stands = (a: number): boolean => {
+          const q = { x: ringOf.x + Math.cos(a) * (ringOf.r + body), y: ringOf.y + Math.sin(a) * (ringOf.r + body) };
+          return Math.hypot(q.x - wall.x, q.y - wall.y) <= wall.r - 2 * body && placeFree(solids, q.x, q.y, body, body) && Math.hypot(q.x - boss.pos.x, q.y - boss.pos.y) >= boss.radius + 2 * body;
+        };
+        for (let i = 0; i <= ROOM_PLACES && !room; i++) {
+          const lip = facing + half + ((Math.PI - 2 * half) * i) / ROOM_PLACES;
+          let all = true;
+          for (let j = 0; j <= ARC_PLACES && all; j++) all = stands(lip - half + (2 * half * j) / ARC_PLACES);
+          room = all;
+        }
+      }
+      now = { loop: frame.loop, offered: own.shown, room, reached: false, recovery: 0, open: 0, hits: 0, away: Number.NaN, nearest: Number.NaN, r: own.shown ? own.r : Number.NaN };
       smashes.push(now);
     }
     now.hits += events.filter((e) => e.type === 'riderHit').length;
@@ -110,8 +143,8 @@ function ride(where: Where, seed: number, side: Side): Reading {
 }
 
 function say(r: Reading): string {
-  const smashes = r.smashes.map((s) => `loop ${s.loop}${s.offered ? '' : ', no rim'}${s.reached ? ', the lip reached' : ''}, recovery ${s.recovery} ticks (${s.open} open)${s.offered ? `, ${s.away.toFixed(2)} L off the middle of a ring of ${s.r.toFixed(2)} L as it began and ${s.nearest.toFixed(2)} L at the nearest` : ''}, ${s.hits} hits`).join('; ') || 'none';
-  return `READING Bellside Sinkhole's "can do", ${r.where.level} fight ${r.where.fight}${r.where.stronger ? ' (stronger form)' : ''}, seed ${r.seed}, the knight on ${r.side}: ${r.steps} steps, ended by ${r.ended}; told ${listOf(r.told)}; Smashes ${r.smashes.length}, rims offered ${r.smashes.filter((s) => s.offered).length}, the lip reached ${r.smashes.filter((s) => s.reached).length}: ${smashes}; rode out of a mark on ${r.dodged} steps; hits ${listOf(r.hits)}`;
+  const smashes = r.smashes.map((s) => `loop ${s.loop}${s.offered ? '' : ', no rim'}${s.room ? ', a lip has room' : ', no room for a lip'}${s.reached ? ', the lip reached' : ''}, recovery ${s.recovery} ticks (${s.open} open)${s.offered ? `, ${s.away.toFixed(2)} L off the middle of a ring of ${s.r.toFixed(2)} L as it began and ${s.nearest.toFixed(2)} L at the nearest` : ''}, ${s.hits} hits`).join('; ') || 'none';
+  return `READING Bellside Sinkhole's "can do", ${r.where.level} fight ${r.where.fight}${r.where.stronger ? ' (stronger form)' : ''}, seed ${r.seed}, the knight on ${r.side}: ${r.steps} steps, ended by ${r.ended}; told ${listOf(r.told)}; Smashes ${r.smashes.length}, rims offered ${r.smashes.filter((s) => s.offered).length} (after the first Smash of the fight ${r.smashes.slice(1).filter((s) => s.offered).length} of ${Math.max(0, r.smashes.length - 1)}), a lip had room at ${r.smashes.filter((s) => s.room).length}, the lip reached ${r.smashes.filter((s) => s.reached).length}: ${smashes}; rode out of a mark on ${r.dodged} steps; hits ${listOf(r.hits)}`;
 }
 
 describe('Bellside Sinkhole\'s "can do" on the real loop (breaker-la3.ts; LA3-blighted-mire.md l.32 to l.35)', () => {
@@ -130,6 +163,8 @@ describe('Bellside Sinkhole\'s "can do" on the real loop (breaker-la3.ts; LA3-bl
     const offered = r.smashes.filter((s) => s.offered);
     const reached = r.smashes.filter((s) => s.reached);
     expect(offered.length).toBeGreaterThan(0);
+    // O2624: no Smash is plain where a lip has room on the bell-arm half of the rim.
+    expect(r.smashes.filter((s) => s.room && !s.offered).map((s) => `loop ${s.loop}`)).toEqual([]);
     expect(2 * reached.length).toBeGreaterThan(offered.length);
     for (const s of reached) {
       expect(s.offered).toBe(true);
@@ -147,6 +182,7 @@ describe('Bellside Sinkhole\'s "can do" on the real loop (breaker-la3.ts; LA3-bl
     console.log(say(r));
     expect(r.ended).toBe(endedBy(LOOPS_ASKED));
     expect(r.smashes.filter((s) => s.offered).length).toBeGreaterThan(0);
+    expect(r.smashes.filter((s) => s.room && !s.offered).map((s) => `loop ${s.loop}`)).toEqual([]);
     for (const s of r.smashes) {
       expect(s.reached).toBe(false);
       expect(s.recovery).toBeLessThan(openTicks);
