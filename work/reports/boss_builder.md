@@ -1,5 +1,37 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 124: A RECORD ALONE. THE STORED RIDES OF replays/ AND judged/ THAT THE BOX MOVES, BY NAME (THE LEAD'S bb36)
+
+WRITTEN 11:57 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this record's commit
+over 728676b20 (J 123). A MOVER, by the box. No line of code and no test moves in it. The lead's bb36
+(11:56 AM): "YES: add the eight stored rides by name as a record-only commit over 728676b2".
+
+- MY MISS IN J 121: its list of what moves names Land 1's levels as MAY MOVE and names no file of replays/
+  or judged/. They are named here.
+- MEASURED, 10:15 to 10:57 AM, by `node tools/replay.mjs`, plain, on 728676b20 alone (the nine that moved
+  on the join of the three) and on the join of the three (all 23): EIGHT STORED RIDES MOVE BY THE BOX, each
+  at one `livePlay` checkpoint inside a fight, and each ENDS THE SAME (the end's hash and tick equal the
+  file's). All eight are equal on the lords' head 7b22d3873 alone, which holds main and not the box.
+  - replays/la1-1-all-seed-0.json: checkpoint 123 of 125.
+  - replays/la1-1-none-seed-0.json: checkpoint 113 of 115.
+  - judged/la1-1-none-seed-20261202-ipad.json: checkpoint 108 of 111.
+  - judged/la1-1-none-seed-20261202-phone-sideways.json: checkpoint 119 of 122.
+  - judged/la1-1-none-seed-20261202-phone-upright.json: checkpoint 52 of 114.
+  - judged/la1-1-none-seed-20261202-wide.json: checkpoint 44 of 116.
+  - judged/la1-1-none-seed-20261203-phone-upright.json: checkpoint 56 of 120.
+  - judged/la1-5-none-seed-20261202-wide.json: checkpoint 137 of 139.
+- EQUAL on this head (played on the join of the three, which holds it): the other 14 of the 23, among them
+  replays/la1-5-all-seed-0.json and replays/la7-5-all-seed-0.json. A ninth ride moves on the join and not
+  by the box: judged/la1-10-all-seed-20261203-ipad.json, by the lords' f5d088e9 (his record names it).
+- NOT MEASURED: which lane of which fight stands in the state at each of the eight checkpoints (read by the
+  rule of J 121 alone: a lane told as a box where a capsule stood). The test files that read the stored
+  rides were not run: they are red where they read one of the eight until it is stored anew. No ride is
+  changed by my hand.
+- A FILE OF ANOTHER HAND THE BOX REDDENED, found by its owner and not by my runs: the Land 8 builder's
+  tests/sim/enemies/formation.giant.loop.test.ts, 3 of its 4 on 728676b20 (MEASURED by him, 11:26 AM): his
+  rides knew the giant's Ram by the hazard's capsule. Mended by him in his test alone on
+  agent/land-8-d8-plain c15a449db. My runs of J 121 did not hold tests/sim/enemies.
+
 ## J 123: THE JOIN. ONE HEAD: THE BOX (J 121, A MOVER) AND D8 OF LAND 8 (J 122), BY THE LEAD'S bb33
 
 WRITTEN 10:08 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
