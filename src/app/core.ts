@@ -856,7 +856,7 @@ export function createCore(options: CoreOptions): Core {
     // trouble's alone: its line stays over a save that is kept.
     if (menu.id === SETTINGS && saves !== null && fixed === null && !aside) {
       const now = settingsMoment(SETTINGS_SAVE), copied = `${SETTINGS_SAVE.slice(GROUP.length)}${EXPORT_DONE}`;
-      const forms: readonly string[] = [SETTINGS_SAVE, ...Object.values(STATUS_MOMENT), ...(troubleNow() === undefined ? [] : [copied])];
+      const forms: readonly string[] = [SETTINGS_SAVE, ...Object.values(STATUS_MOMENT), ...(saveForm() === null ? [] : [copied])];
       if (now !== null && menu.moment !== null && now !== menu.moment && forms.includes(menu.moment)) menu = at(SETTINGS, now);
     }
     if (saves === null || fixed !== null || (sim !== null && !aside) || GROUND_OF[menu.id] === undefined) return;
@@ -1537,6 +1537,7 @@ export function createCore(options: CoreOptions): Core {
    */
   function saveForm(): string | null {
     const trouble = troubleNow();
+    if (saves !== null && saves.temporaryExport() !== null) return null; // H7 (exact rules l.131): the plain group's own Export offers the progress the store lacks; the read-only form composes Export dimmed
     return trouble === undefined ? null : STATUS_MOMENT[trouble];
   }
   /** The moment of a group of the Settings that this window's family has a layout of; null when it has none. */
@@ -2720,7 +2721,7 @@ export function createCore(options: CoreOptions): Core {
       // PICK (game-plan/GAME-PLAN-settings.md l.67: "`Progress cannot be saved` with `Retry save`"; no composed
       // form holds both a banner and the "copied" line): under a trouble the group stays as composed for the
       // trouble, and the line is not shown; Retry save does not leave a page that cannot save (the lead's row sa62 (b)).
-      if (troubleNow() !== undefined) return;
+      if (saveForm() !== null) return;
       // The line stands on the Save group as it is shown outside a run (the one form composed with it).
       if (menu.moment === settingsMoment(SETTINGS_SAVE) && held.includes(`${group}${EXPORT_DONE}`)) menu = at(SETTINGS, `${group}${EXPORT_DONE}`);
     },
