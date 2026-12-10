@@ -345,15 +345,28 @@ describe('the first hand\'s lessons on every carried file of the hand (l.907, l.
     }
   });
 
-  it('the Banish prompt (PICK H3): nothing is laid on a file of its screen, and the app\'s door names nothing on it', () => {
+  it('the Banish prompt (PICK H3, the plate alone): no plate is laid on a file of its screen and the app\'s door names nothing on it; the hand under its dim is moved as a hand of its shape and Text size is', () => {
+    // The cards must not leap when the prompt opens (tests/app/prompt-shade-whole.test.ts holds it on the app's
+    // own road, part for part): the hand the prompt's file lays again is moved by the plan of that hand.
     expect(PROMPTS.length).toBeGreaterThan(FIRST);
+    let moved = [].length;
     for (const of of PROMPTS) {
       const elements = structuredClone(of.file.elements);
-      expect(lowerHandForLesson(elements, of.file, hand(FIRST), given()), of.name).toBe(0);
+      // The hand of the prompt's file is what lies before its last dim (src/ui/binders/level_up.ts `bindBanish`).
+      const under = elements.map((el) => { const dim = (el as LayoutElement & { dim?: unknown }).dim; return dim !== undefined && dim !== false && dim !== null; }).lastIndexOf(true);
+      expect(under, `${of.name}: the prompt's dim lies after a hand`).toBeGreaterThan([].length);
+      const by = lowerHandForLesson(elements.slice([].length, under), of.file, hand(FIRST), given());
+      const hands = HANDS.filter((h) => h.file.shape === of.file.shape && h.file.text_scale === of.file.text_scale).map((h) => lowerHandForLesson(structuredClone(h.file.elements), h.file, hand(FIRST), given()));
+      expect(hands, `${of.name}: its hand is moved by ${by}, as some hand of its shape and Text size is`).toContain(by);
+      if (by !== [].length) moved += 1;
+      // The prompt itself is not moved, and no plate is laid.
+      expect(elements.slice(under), of.name).toEqual(of.file.elements.slice(under));
+      const before = structuredClone(elements);
       expect(layFirstHandLesson(elements, of.file, hand(FIRST), given()), of.name).toEqual([]);
-      expect(elements, of.name).toEqual(of.file.elements);
+      expect(elements, of.name).toEqual(before);
       expect(handLessonLaid(hand(FIRST), given(), { id: BANISH, moment: of.moment }, of.file.shape, pctOf(of.file.text_scale)), of.name).toEqual([]);
     }
+    expect(moved, 'the hand under some carried prompt is moved for a lesson').toBeGreaterThan([].length);
     // No moment, no file: nothing.
     expect(handLessonLaid(hand(FIRST), given(), { id: HAND_SCREEN, moment: null }, HANDS[0]!.file.shape, pctOf(HANDS[0]!.file.text_scale))).toEqual([]);
   });
