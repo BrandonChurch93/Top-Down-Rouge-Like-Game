@@ -677,9 +677,19 @@ function hazard(it: DrawItem, s: PartSink): void {
   // `mark_overlap_wash_cap` of them (kit/REQUESTS.md R28). PICK (game-plan/GAME-PLAN-settings.md l.167,
   // l.168: the wash is counted, "Fronts, lines and the Bolt's track are not counted or capped"; the stand-in
   // of a strike is one fill, which the plan names neither): a strike's fill is its front, and is not counted.
-  // The fill that grows as the tell runs is the stand-in's front of the tell and is not counted either: where
-  // tells lie over each other it stacks. It ends with the painted marks, whose one wash climbs.
+  // THE FILL THAT GROWS AS THE TELL RUNS IS A PART OF THE SAME WASH (row O407; until Dec 10, 2026 it was laid
+  // through `add` as "the stand-in's front of the tell", uncounted, and where tells lay over each other it
+  // stacked: one tell more than the cap, each only just begun, weighed more at its middle than one strike,
+  // against the why of l.167, "a pile of attacks that have only just begun must never look like one").
+  // PICK (l.168's fronts are lines and bands of a painted mark; a fill over the mark's whole grown part is
+  // its wash): where the sink counts (`wash`), the grown part is laid FIRST, at what the faint fill and the
+  // growing fill weighed together there (`grown`), and the faint fill after it under the same number, so the
+  // one who draws lays the faint fill only where the grown part is not (wash.ts l.8 to l.11): one tell alone
+  // is the picture it was, and a pile is counted. A sink that does not count is laid as before. To undo:
+  // `counted` false.
   const washed = tell;
+  const counted = tell && s.wash !== undefined;
+  const grown = whole + (1 - whole) * ALPHA.tellGrow;
   const r = it.size;
   switch (row.shape) {
     case 'circle':
@@ -687,19 +697,22 @@ function hazard(it: DrawItem, s: PartSink): void {
         cutMark(it, s, washed, colour, whole, tell);
         break;
       }
+      if (counted) lay(s, true, 'discBig', it.x, it.y, r * it.t, r * it.t, 0, colour, grown);
       lay(s, washed, 'discBig', it.x, it.y, r, r, 0, colour, whole);
-      if (tell) s.add('discBig', it.x, it.y, r * it.t, r * it.t, 0, colour, ALPHA.tellGrow);
+      if (tell && !counted) s.add('discBig', it.x, it.y, r * it.t, r * it.t, 0, colour, ALPHA.tellGrow);
       markLine(s, 'edgeThin', it.x, it.y, r, colour, ALPHA.tellEdge);
       break;
     case 'capsule':
       if (it.size2 > 0) {
         // A box: its rectangle, and in the tell a fill that grows from its back end to its far end.
+        if (counted && it.t > 0) squareLane(s, true, it, it.t, colour, grown);
         squareLane(s, washed, it, 1, colour, whole);
-        if (tell && it.t > 0) squareLane(s, false, it, it.t, colour, ALPHA.tellGrow);
+        if (tell && !counted && it.t > 0) squareLane(s, false, it, it.t, colour, ALPHA.tellGrow);
         break;
       }
+      if (counted) capsule(s, it.x, it.y, it.x + (it.x2 - it.x) * it.t, it.y + (it.y2 - it.y) * it.t, r, colour, grown, true);
       capsule(s, it.x, it.y, it.x2, it.y2, r, colour, whole, washed);
-      if (tell) capsule(s, it.x, it.y, it.x + (it.x2 - it.x) * it.t, it.y + (it.y2 - it.y) * it.t, r, colour, ALPHA.tellGrow);
+      if (tell && !counted) capsule(s, it.x, it.y, it.x + (it.x2 - it.x) * it.t, it.y + (it.y2 - it.y) * it.t, r, colour, ALPHA.tellGrow);
       break;
     case 'sector': {
       if (it.cut) {
@@ -707,12 +720,11 @@ function hazard(it: DrawItem, s: PartSink): void {
         break;
       }
       const inner = r > 0 ? it.size2 / r : 0;
+      // The fill grows from the inner edge to the outer.
+      const reach = it.size2 + (r - it.size2) * it.t;
+      if (counted && reach > 0) lay(s, true, 'sector', it.x, it.y, reach, reach, it.angle, colour, grown, it.arc, it.size2 / reach);
       lay(s, washed, 'sector', it.x, it.y, r, r, it.angle, colour, whole, it.arc, inner);
-      if (tell) {
-        // The fill grows from the inner edge to the outer.
-        const reach = it.size2 + (r - it.size2) * it.t;
-        if (reach > 0) s.add('sector', it.x, it.y, reach, reach, it.angle, colour, ALPHA.tellGrow, it.arc, it.size2 / reach);
-      }
+      if (tell && !counted && reach > 0) s.add('sector', it.x, it.y, reach, reach, it.angle, colour, ALPHA.tellGrow, it.arc, it.size2 / reach);
       break;
     }
     case 'ring': {
@@ -721,11 +733,10 @@ function hazard(it: DrawItem, s: PartSink): void {
         break;
       }
       const inner = r > 0 ? it.size2 / r : 0;
+      const reach = it.size2 + (r - it.size2) * it.t;
+      if (counted && reach > 0) lay(s, true, 'annulus', it.x, it.y, reach, reach, 0, colour, grown, it.size2 / reach);
       lay(s, washed, 'annulus', it.x, it.y, r, r, 0, colour, whole, inner);
-      if (tell) {
-        const reach = it.size2 + (r - it.size2) * it.t;
-        if (reach > 0) s.add('annulus', it.x, it.y, reach, reach, 0, colour, ALPHA.tellGrow, it.size2 / reach);
-      }
+      if (tell && !counted && reach > 0) s.add('annulus', it.x, it.y, reach, reach, 0, colour, ALPHA.tellGrow, it.size2 / reach);
       markLine(s, 'edgeThin', it.x, it.y, r, colour, ALPHA.tellEdge);
       break;
     }
@@ -739,16 +750,18 @@ function hazard(it: DrawItem, s: PartSink): void {
  * whole one would show the mark behind the wall.
  */
 function cutMark(it: DrawItem, s: PartSink, washed: boolean, colour: number, whole: number, tell: boolean): void {
+  const counted = tell && s.wash !== undefined;
+  const grown = whole + (1 - whole) * ALPHA.tellGrow;
   for (const p of it.cut!) {
     const r = Math.min(it.size, p.r);
     if (!(r > it.size2)) continue;
     const dir = (p.from + p.to) / 2;
     const half = (p.to - p.from) / 2;
+    const reach = Math.min(r, it.size2 + (it.size - it.size2) * it.t);
+    // The grown part first where the sink counts, the faint fill after it under the same number (hazard, above).
+    if (counted && reach > it.size2) lay(s, true, 'sector', it.x, it.y, reach, reach, dir, colour, grown, half, it.size2 / reach);
     lay(s, washed, 'sector', it.x, it.y, r, r, dir, colour, whole, half, it.size2 / r);
-    if (tell) {
-      const reach = Math.min(r, it.size2 + (it.size - it.size2) * it.t);
-      if (reach > it.size2) s.add('sector', it.x, it.y, reach, reach, dir, colour, ALPHA.tellGrow, half, it.size2 / reach);
-    }
+    if (tell && !counted && reach > it.size2) s.add('sector', it.x, it.y, reach, reach, dir, colour, ALPHA.tellGrow, half, it.size2 / reach);
   }
 }
 

@@ -36,7 +36,11 @@ function expectedParts(dev: ReturnType<typeof demoScene>, alpha: number, ticked:
   const model = new SceneModel();
   ticked(model);
   const rec = recorder();
-  for (const it of copy(model.list(dev.state, alpha))) layRow(it, rec.sink);
+  // The table is asked as the view asks it: by a sink that counts the washes (view.ts, the sink's `wash`).
+  // A tell's row lays its grown part first there (table.ts, hazard; row O407); the recorder notes a wash part
+  // in its turn, as it notes every other.
+  const sink = { ...rec.sink, wash: rec.sink.add };
+  for (const it of copy(model.list(dev.state, alpha))) layRow(it, sink);
   return rec.parts.filter((p) => p.sx !== 0 && p.sy !== 0 && p.alpha > 0);
 }
 
