@@ -127,6 +127,27 @@ describe('THE SPRAY AT THE END OF A BIG BODY\'S DEATH, CALLED BY THE BIG BODIES\
     }
   });
 
+  // FOUND ON THE FIRST SHEET (Dec 10, 2026): the dev page's strips hand the painter an item that says no size, and
+  // the body is then drawn at its own size (./painter.ts: the scale is one), but the spray was handed the item's
+  // empty size and laid nothing. The spray is of the size the body is drawn at: its own radius times that scale.
+  it('the spray is of the size the body is drawn at: the body\'s own radius where the item says no size, the item\'s where it says one', () => {
+    const alone = bigDeathSpray(book);
+    for (const { body, line, make } of SPRAYED) {
+      const clips = body.clips, from = clips.times.deathHitstop + deathShares(clips)[1], end = deathTicks(clips);
+      const paint = make(body, book);
+      const [cx, cy] = middle(1);
+      let laid = 0;
+      for (let now = from; now < end; now++) {
+        const share = deathSprayShare(clips, now)!;
+        const none = item(body, { deadAt: 0, size: 0 });
+        const got = ofSpray(lays(paint, none, now));
+        expect(got, `${body.id} (${line}) at ${now}, no size said`).toEqual(lays(alone, { ...none, size: body.radiusL, x: cx, y: cy, t: share }, now));
+        laid += got.length;
+      }
+      expect(laid, `${body.id} (${line}): the spray is seen where the item says no size`).toBeGreaterThan(0);
+    }
+  });
+
   it('no spray while the body lives, none through the freeze of the blow, none from a body that names none', () => {
     for (const { body, make } of SPRAYED) {
       const paint = make(body, book), clips = body.clips;
