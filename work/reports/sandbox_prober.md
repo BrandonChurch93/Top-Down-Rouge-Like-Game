@@ -2,6 +2,568 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 11:37 AM (clock read) MT: THE REDS OF THE CUT COME IN WITH MERGE 37 (the landing builder's search, three steps run on my seat); pr39; the line on reads of history SENT to 39 seats; THE KEEPER'S THREE ROWS PROBED (O2098 the three readings; O1931 both UNKNOWNs; O755 the five places and the cause)
+
+Every run below was ALONE on my seat (`pgrep -af "node|chrom"` empty before each), software drawing (SwiftShader, 4
+cores, no GPU): no stall and no timing here is a figure of a device. No file of the game is touched; the probes are
+scratch (`out/work/k1-rows/`, gitignored) and stand whole at the foot of this entry.
+
+### THE LANDING BUILDER'S SEARCH (pr38 (3)): the reds of the cut under test (932aadc7) come in with MERGE 37
+
+His one command, the same at each step, the tree laid clean in my second folder (detached, no build):
+`npx vitest run tests/lands/la3/level-10-ride.test.ts tests/sim/enemies/elites/second-card-real-loop.test.ts tests/lands/la2/level-3-kiter.test.ts`.
+Each step by `/tmp/k1-step.sh <full sha> <tag>` (whole below): df, fetch, df, checkout, prune-packed on the five terms
+of pr36, the run.
+
+| step of the cut | sha | run (MEASURED) | exit | tests | log |
+|---|---|---|---|---|---|
+| merge 34 | e927a4bf3b9c051fab985e88f988c24ad1cf0303 | 10:50:41 to 10:55:25 AM, 278.22 s | 0 | 29 of 29 pass | /tmp/k1-cut34.log, 14,618 B, sha256 278f3b0f425e6579587886da44bcf8b54c1196278e91de87549a6b6909eb3c63 |
+| merge 36 | 463832ecf09467eded7d0308c7bc88fa7cc53cb4 | 10:59:38 to 11:04:27 AM, 285.38 s | 0 | 29 of 29 pass | /tmp/k1-cut36.log, 15,228 B, sha256 663de254984c56b8f0a852dce7721ca8d58e3a2a8b9369adcae143244badaf8c |
+| merge 37 | 87e907b11e41641580226507aec23e032887487b | 11:04:41 to 11:09:37 AM, 292.86 s | 1 | 3 files failed, 3 of 29 tests | /tmp/k1-cut37.log, 24,249 B, sha256 618e0e1f68ef14a013c553b326afbf87c4943943ac66ffb906330df923421619 |
+
+- Merge 37's first parent IS merge 36 (463832ec); its second parent is ecc733f94dcec59d84e4fe54e8dd9ef19dc21eb5
+  (WeaponsShatterBeat). It moves 11 files: src/sim/weapons/{fireball,pyre_nova,storm_falcons,stormward_snares,thunder_bell}.ts,
+  five tests of tests/sim/weapons, work/reports/weapons_builder.md (READ by `git diff --stat`, GIT_NO_LAZY_FETCH=1).
+- The three reds of merge 37, word for word as on 932aadc7: the kiter "its clouds: expected 1 to be +0"
+  (tests/lands/la2/level-3-kiter.test.ts:65); the second card "expected 'Acid Stampede, Bile-Belly Troll' to be 'Belly
+  Belch, Bile-Belly Troll'" (second-card-real-loop.test.ts:165); la3 "enemy_la3_marsh_leech first seen on tick 42582
+  stands on no told mark" (tests/lands/la3/level.ts:407).
+- Mailed to the landing builder one mail a step (10:55, 11:04, 11:09 AM) and the result to the lead at 11:10 AM. I
+  offered the landing builder a halving of merge 37 (one file of src/sim/weapons put back to merge 36 at a time, in a
+  scratch tree): NOT DONE, it waits on his word. The second folder stays laid at 87e907b1.
+- WHY the cure is not mine: the five files are the weapons' builder's; the tests that redden are the lands' and the
+  enemies'. I build nothing of another owner's (pr25).
+
+### THE DISK: measures of the copy rule (git 2.48+: a fetch into a partial clone copies the clone's own loose objects into the new pack)
+
+- MY OWN CLONE (MEASURED, merge 34's step): the fetch of one step cost 15 MB (12,138 to 12,123 MB free); the checkout
+  380 MB (to 11,743); prune-packable 2 before the fetch, 79 after (77 loose objects of mine copied into the new pack);
+  `git prune-packed` on the five terms: count 616 to 537, size 16,184 to 10,452 KiB, 6 MB back. The later steps cost 1
+  to 2 MB each.
+- FLOOR READER 1 (his mail of 10:48 AM, STATED; no pictures of his own): free 3,062 to 2,511 MB (551 MB) across `git
+  fetch origin trial/t64-join` (932aadc7) and its checkout; count 50, in-pack 457,305, packs 118, size-pack
+  7,254,106 KiB, prune-packable 19. Passed to the lead at 10:48 AM.
+- THE FLOORS' BUILDER (his mail of 11:02 AM, STATED): prune-packed done on the five terms: before count 2,109,
+  prune-packable 234, 2,122 MB free; after count 1,875, prune-packable 0, 2,215 MB free: 93 MB back of the 445. Passed
+  to the lead at 11:04 AM.
+- THE KIT BUILDER (his mail of 10:56 AM, STATED): a `git log --oneline --follow` typed without GIT_NO_LAZY_FETCH=1
+  fetched one pack, pack-841d23ccc326af1b2c6839c566db0142d29f990c, 10,710,111,836 B; free about 12,000 to 1,869 MB.
+  Passed to the lead at 10:57 AM with my reading in three parts ((a) pushed and quiet first, (b) no prune-packed before
+  that pack is gone, (c) the two readings before and after, then `git status` and `git cat-file -t HEAD`). The lead's
+  pr39 (11:02 AM): "YES to your reading (a), (b), (c) as it stands: the kit builder has my word in your order (kt43,
+  sent with this mail)". Whether he has run it: no mail to me yet, UNKNOWN.
+- THE SCENE'S BUILDER (his mail of 10:52 AM, STATED): `npm run build` exit 0 on 9d46a69b, `du -sm dist` 156; free 3,705
+  to 3,549 MB; no committed pictures of his.
+- pr39 (2): "YES: send your line on reads of history, low, to the 39 seats as you wrote it." SENT at 11:04 AM, low, to
+  the 39 seats (every seat but the lead, the keeper, the landing builder and me; each delivered): put
+  `GIT_NO_LAZY_FETCH=1` before every read of history (`git log --follow`, `-p`, `-S`/`-G`, `git blame`, `git diff` and
+  `git grep` on commits not checked out, `git show <commit>` of a large change); remove nothing by hand, mail me the
+  figures. The two words the lead forbids are named to no seat.
+
+### ROW O2098 (the app's builder's): the page's own textures on the iPad at minutes 1, 5 and 10 of a ride: MEASURED
+
+`node out/work/k1-rows/o2098-probe.mjs --window=ipad` on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c's built page
+(dist, 1,013 files), alone, 11:13:25 to 11:27:14 AM, EXIT 0, page faults 0. The page in capture mode on the iPad window
+(2048 by 1536) as tests/app/ride-memory-check.mjs opens it, the page's own textures counted as that check counts them
+(TALLY_SCRIPT, madeByThePage); the stored ride judged/la1-1-none-seed-20261202-ipad.json (48,554 steps) played back, a
+picture every 20 steps, 1,800 pictures. The log whole (sha256 22556468ab3ff963c19bd0fdeb343599a401616a1723fc6b5d07b30e6d53845b):
+
+```
+o2098-probe: drawing with software (SwiftShader); window ipad 2048 by 1536; the ride 48554 steps, seed 20261202, cap row ipad; a picture every 20 steps to step 36000
+o2098-probe: loaded: level "LA1.1", steps 48554, inputs 6106, data 13368c2d699c
+o2098-probe: step 180 (three pictures of 60, as the ride-memory check reads): step 180 (tick 180, the wave clock's minute 0, screen hud, overlay null): the page's own 8654860 B (8.7 MB), 58 textures; all held 182423704 B; 2026-12-10T18:13:38.204Z
+o2098-probe: MINUTE 1: step 3600 (tick 3540, the wave clock's minute 0, screen hud, overlay null): the page's own 14585868 B (14.6 MB), 88 textures; all held 189403288 B; 2026-12-10T18:14:49.164Z
+o2098-probe: (at step 7200, 360 pictures, 154 s; the highest so far 17780756 B at step 6880)
+o2098-probe: (at step 10800, 540 pictures, 238 s; the highest so far 18305044 B at step 10040)
+o2098-probe: (at step 14400, 720 pictures, 323 s; the highest so far 18829332 B at step 12220)
+o2098-probe: MINUTE 5: step 18000 (tick 17840, the wave clock's minute 4, screen hud, overlay null): the page's own 16732180 B (16.7 MB), 92 textures; all held 191549600 B; 2026-12-10T18:20:21.931Z
+o2098-probe: (at step 21600, 1080 pictures, 488 s; the highest so far 18960404 B at step 18620)
+o2098-probe: (at step 25200, 1260 pictures, 569 s; the highest so far 18960404 B at step 18620)
+o2098-probe: (at step 28800, 1440 pictures, 652 s; the highest so far 22188068 B at step 27200)
+o2098-probe: (at step 32400, 1620 pictures, 732 s; the highest so far 22188068 B at step 27200)
+o2098-probe: MINUTE 10: step 36000 (tick 35380, the wave clock's minute 7, screen hud, overlay null): the page's own 15028260 B (15.0 MB), 85 textures; all held 189845680 B; 2026-12-10T18:27:14.143Z
+o2098-probe: THE HIGHEST of every picture read (the heaviest picture of each batch of at most 600 steps by all held, then the page's own of it): 22188068 B (22.2 MB), 107 textures, at step 27200; 1800 pictures in 820 s; ended early false; page faults 0
+EXIT 0
+11:27:14 AM
+```
+
+| where | mine (MEASURED on 57b00891) | the app's builder's (STATED, his report at da0180ed, on ef02ba82) |
+|---|---|---|
+| step 180 (where the ride-memory check reads) | 8,654,860 B, 58 textures | 8,654,856 B |
+| MINUTE 1 (step 3,600) | 14,585,868 B, 88 textures | 15,175,688 B |
+| MINUTE 5 (step 18,000) | 16,732,180 B, 92 textures | 18,436,112 B |
+| MINUTE 10 (step 36,000) | 15,028,260 B, 85 textures | 15,159,328 B |
+| the highest read | 22,188,068 B, 107 textures, at step 27,200 | 19,255,328 B at the level-clear bar (step 47,300) |
+
+- The growth stops: it rises and falls, and minute 10 lies under minute 5, as he said. My ride is another ride than his
+  and my head another head: near, not equal.
+- My highest (22.2 MB at step 27,200) is ABOVE his level-clear bar (19.3 MB).
+- LEFT: the ride was played to step 36,000 of 48,554: the level-clear bar is NOT MEASURED by me. My highest is the
+  heaviest picture of each batch of at most 600 steps (picked by all held, then its own read): the ride's true highest
+  is 22,188,068 B OR MORE. No test of main holds a whole ride's highest (the ride-memory check reads step 180 alone, 9.6
+  MB at the most; 8.65 MB passes it). STATED until a test holds it.
+
+### ROW O1931 (the app's builder's): the two UNKNOWNs of his report (on main, l.53)
+
+- UNKNOWN 1, why pointer-ride passed on T54's head aa73b7e9 with its old line: MEASURED by ancestry
+  (`GIT_NO_LAZY_FETCH=1 git merge-base --is-ancestor`), NOT RUN on aa73b7e9 (it would need a whole build of an old
+  head). The four commits that make a ride ask the menus' rows left (df6edae72, e804329fc, 250d7f9c9 "the bytes of the
+  menus' rows left are asked from the ride's first step (Kit.bring)", 8c8b39dc5) and my own head
+  cb0ebfaa9b89b572a28ab619e5cc8ff6803f4a39 are NOT under aa73b7e9f403b2664d2dfdc6378907be9469f0f1 and ARE under
+  f08bb6e7d41a34903df64695ef215765aef9187a (joined by merge 1f05945bc2). The check's file is the same on both heads,
+  byte for byte (blob 5fc16b5a7f62a064f9095a7e20cd4ae0410f8044); src/app/game.ts is not (0ad28860 against 4f576357;
+  `bring|brought` 1 line, a comment, against 6). So on aa73b7e9 no code asked a file of the menus in a ride, and the old
+  line "no file of the menus is asked" was true there; his "12 lines each" are the same 12 lines.
+- UNKNOWN 2, how many files of ride 1 are asked before the first step and how many after: `node
+  out/work/k1-rows/o1931-probe.mjs rides=1` (263 lines, sha256
+  99ff35e1a061c9dbb82b5288134056afd421b42dce021afd7a68df7fa336b1b5: tests/app/pointer-ride-check.mjs with the
+  differences below, which read the page's own resource timings), MEASURED on 57b00891's dist, alone, 10:57:55 to
+  10:58:43 AM, EXIT 0, pointer-ride PASS in it; log out/work/k1-rows/o1931-a.log, 8,737 B, sha256
+  748de67beccbed4c8a3948e905eccf0dd737c110c3c7c8453834aaad15e6a9a0. The ledger names 102 files of the menus; 2 are
+  asked before the press of Ride; from the press on 77 are asked (77 different, none twice; the check's own count says
+  71 first asked because its 100 ms look misses the first 6). The asking begins 1 ms after the ride's state first
+  stands (tick 0) and lasts about 2.0 to 2.4 s.
+
+| window | asked before the first step's picture | asked from it on | the first step's picture after the state stands |
+|---|---|---|---|
+| wide | 12 | 65 | 1.26 s |
+| ipad | 77 | 0 | 2.1 to 2.4 s |
+| phoneUpright | 77 | 0 | 2.1 to 2.4 s |
+| phoneSideways | 77 | 0 | 2.1 to 2.4 s |
+
+  The split turns on when this sandbox's slow card paints the first step: no figure of a device. LEFT: on f08bb6e7 (his
+  61 files) NOT MEASURED; on a device NOT MEASURED.
+
+### ROW O755 (the app's builder's): the dash of an empty figure on Defeat, upright phone: the FIVE places and the CAUSE
+
+All on 57b00891's dist, alone, 11:10 to 11:35 AM, defeat/defeat_boss_ring, upright phone, stills 1179 by 2556.
+
+- WHY the five were not measured before: `node tools/walk.mjs --window phoneUpright --screen defeat --out
+  /tmp/k1-o755-walk` (11:10:32 to 11:10:53 AM, exit 0, 3 stills): as the screen opens, the "Damage by weapon" rows lie
+  below the fold of a list that scrolls. The five `damage –` places are out of sight until the list is turned.
+- The list turned: `o755-list.mjs` (the wheel by tools/lib/game-page.mjs `wheelHand`, `turnToEnd`; 11:12:06 to 11:12:38
+  AM, exit 0): Text 100 and Text 150 turned to their end by 1 turn at the window's middle; Text 125 NOT TURNED ("no
+  list moved when the wheel was turned at any of the 9 places"). `o755-list125.mjs` (a hand of mine down the window's
+  middle in steps of 2 % of its height; 11:27:50 to 11:28:17 AM, exit 0): the list of Text 125 answers at x 0.50, y
+  0.62. `o755-steps125.mjs` (11:32:46 to 11:33:19 AM, exit 0; then Text 100 and 150 by 50 px): at Text 125 the strip
+  shows three rows at a time; by turns of 25 px of wheel each, 75 px of the still (3 px of the still to 1 of the
+  wheel), 16 turns moved the picture: 15 by 75 px and the last by 54 px to the end = 1,179 px, which is the layout
+  file's own word (content_h 489.5 less the box's 96.5 = 393 units, 3 px a unit). All five dashes pass through the
+  strip (stills fine010 to fine016). Its log whole:
+
+```
+o755-steps125: drawing with software (SwiftShader); window phoneUpright 1179 x 2556; defeat/defeat_boss_ring; Text 125
+o755-steps125: Text 125: 19 small turns of 25 px of wheel each; 16 moved the picture, the last 3 did not; first still 37c756c268e6; page faults 0
+o755-steps125: Text 100: 8 small turns of 50 px of wheel each; 5 moved the picture, the last 3 did not; first still 65855c3d55ec; page faults 0
+o755-steps125: Text 150: 13 small turns of 50 px of wheel each; 10 moved the picture, the last 3 did not; first still 07cc172aec50; page faults 0
+```
+
+- The measure: `python3 out/work/k1-rows/o755-probe.py <still>` finds each dash (a bar of pixels within RGB 48 of the
+  ink #f4ecd8) and reads the WCAG ratio at its brightest pixel and over every pixel of it, against a ring of the panel
+  round it (4.5 asked of text of this size).
+
+| Text | the five `damage –` dashes | at the ink | over every pixel of the dash | panel | verdict |
+|---|---|---|---|---|---|
+| 100 | 22 by 3 px, x 989, y 1438 / 1528 / 1618 / 1708 / 1798 (list at its end) | 13.86 | 11.41 | #231f1e | PASS, all five |
+| 125 | 27 by 4 px, x 983 (three in fine013, the last three in fine016) | 13.90 | 11.24 | #221f1e | PASS, all five |
+| 150 | 32 by 5 px, x 977 (list at its end) | 13.90 | 11.64 | (as read) | PASS, all five |
+
+  Also at Text 100, agreeing with floor reader 10: three stat plates (24 by 4 px) 14.07 / 13.41; four gold lines (22 by
+  3 px) 13.77 to 13.90 / 11.35 to 11.45.
+- THE CAUSE of the low first measure: CONFIRMED in kind, MEASURED by replication. The first measure was the app's
+  builder's own scratch test (his report on agent/screens 6a2f7ebe, l.445 to 448): it "takes the pixels within 48 of
+  its ink (RGB distance) as the letters and the other pixels of the letters' own box, further than 96, as the ground".
+  A dash 3 px high fills its own box: the only ground left in it is ONE blurred corner pixel (about #b0ab9d). The same
+  way on the dash's own box ("first way, box +0" of my probe) reads 1.95 on the stat plates and 2.21 to 2.24 on the
+  16-size dashes at Text 100 (1.85 to 1.86 at Text 125), against his 1.91 and 2.06; with the box grown by 1 to 2 px
+  the same way reads 13 to 14 (at Text 125, 10.66 at +1 and 14.05 at +2). He guessed this himself. His scratch test is
+  not on hand and his build was 1b5b0b92: near, not equal. No fault of the game: a fault of the measure. Not the
+  composer's contrast (research/round7/compose/compose.py, read only).
+- LEFT: no test of main holds the dash's contrast (STATED until one does). The bound look, where figures stand in the
+  places and no dash does, is not this row's.
+- TWO SIDE FINDINGS, of tools and not of the game, given to the keeper to list or not: (i) at Text 125 on the upright
+  phone the nine wheel places of tools/lib/game-page.mjs all miss the Defeat's list (a strip 96.5 units high above
+  RETRY), so `turnToEnd` refuses; (ii) `window.game.lists()` gives an empty list for a screen opened by
+  `window.showcase.openScreen` (`o755-lists.mjs`, 11:32:00 to 11:32:07 AM, exit 0: "BEFORE []" at the three sizes), so
+  the door that would cure (i) answers nothing there. Not mine to build (pr25).
+- A WRONG TURN of mine, set right before any mail: an earlier version of `o755-steps125.mjs` turned back from the end
+  by 51 px of wheel and I read the shift as 51 px of the still; it is 153 (3 to 1). For some minutes I held that two of
+  the six rows could not be reached at Text 125. The fine steps above show all reach. The two earlier versions of that
+  file were overwritten and are not on hand; what stands below is the one that was run last.
+
+The keeper has the three rows in his form (my mail of 11:35 AM, high); the owner, the app's builder, one low line.
+
+### A CORRECTION of my entry of 688693ce
+
+"66 to 79 s a ride" there are the means of three runs (71.0, 78.4 and 66.1 s a ride), not the least and the most of
+single rides.
+
+### THE PROBES, whole
+
+`/tmp/k1-step.sh` (the landing builder's steps):
+
+```bash
+#!/bin/bash
+# K1: one step of the cut laid clean in dk-ra and the landing builder's one command run alone. usage: k1-step.sh <full sha> <tag>
+S=$1; T=$2; cd /home/user/workspace/dk-ra || exit 9
+L=/tmp/k1-cut$T.log; : > $L
+{
+echo "STEP $S tag $T"; TZ=America/Boise date '+%-I:%M:%S %p'
+echo "others running: $(pgrep -af 'node|chrom|vitest' | grep -v pgrep | wc -l)"
+echo "df before fetch: $(df -m / | tail -1 | awk '{print $4}') MB"
+git fetch -q origin $S; echo "fetch exit $?"
+echo "df after fetch: $(df -m / | tail -1 | awk '{print $4}') MB"
+git checkout -q --detach $S; echo "checkout exit $?"
+echo "head $(git rev-parse HEAD); status lines $(git status --short | wc -l)"
+echo "df after checkout: $(df -m / | tail -1 | awk '{print $4}') MB"
+echo "count before: $(git count-objects -v 2>/dev/null | tr '\n' ' ')"; echo "prune-packed -n: $(git prune-packed -n | wc -l)"
+git prune-packed; echo "prune-packed exit $?"
+echo "count after: $(git count-objects -v 2>/dev/null | tr '\n' ' ')"; echo "df after prune-packed: $(df -m / | tail -1 | awk '{print $4}') MB"
+echo "RUN BEGINS $(TZ=America/Boise date '+%-I:%M:%S %p')"
+npx vitest run tests/lands/la3/level-10-ride.test.ts tests/sim/enemies/elites/second-card-real-loop.test.ts tests/lands/la2/level-3-kiter.test.ts
+echo "EXIT $?"
+echo "RUN ENDS $(TZ=America/Boise date '+%-I:%M:%S %p')"
+} >> $L 2>&1
+touch /tmp/k1-cut$T.done
+```
+
+`out/work/k1-rows/o2098-probe.mjs` (sha256 b2607da43f09f64870e45d4f16f5bd6b7a94423b9c5fa86af32181b863a4a960):
+
+```js
+// K1 PROBE, row O2098 (a scratch probe, in no commit): THE PAGE'S OWN TEXTURES THROUGH A RIDE ON THE IPAD, read
+// at minutes 1, 5 and 10 of the ride and at every picture between for the highest.
+//   node out/work/k1-rows/o2098-probe.mjs [--window=ipad] [--to=36000] [--every=20]
+// HOW: the built page (dist/) in its capture mode, the window opened as tests/app/ride-memory-check.mjs opens it
+// (the window's size, one dot a point), under the count of the textures held (TALLY_SCRIPT, CLOCK_DOOR,
+// src/app/doorways/picture-memory.mjs) and by the ledger's own reading (madeByThePage, tests/doorways/page-made.mjs:
+// what is held less the pictures of the ledger's files). The judged ride of LA1.1 of that window
+// (judged/la1-1-none-seed-20261202-<window>.json) is played back by its own inputs (window.showcase.loadReplay),
+// a picture every `every` steps (window.showcase.advance, renderGame). No ride is stored. The marks are steps of
+// the rules: a minute is 60 s of the plan's 60 steps a second, read from the data's own step rate if the page gives it.
+import { readFileSync } from 'node:fs';
+import { ensureBuilt, launch, serveDist } from '../../../tools/browser.mjs';
+import { at, config } from '../../../tools/lib.mjs';
+import { clockScript } from '../../../tests/doorways/over-let-go.mjs';
+import { madeByThePage } from '../../../tests/doorways/page-made.mjs';
+import { CLOCK_DOOR, LEDGER, TALLY_SCRIPT, mb } from '../../../src/app/doorways/picture-memory.mjs';
+
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? '').slice(k.length + 3) || d;
+const name = arg('window', 'ipad');
+const TO = Number(arg('to', '36000'));
+const EVERY = Number(arg('every', '20'));
+const FILES = { wide: 'wide', ipad: 'ipad', phoneUpright: 'phone-upright', phoneSideways: 'phone-sideways' };
+const replay = JSON.parse(readFileSync(at(`judged/la1-1-none-seed-20261202-${FILES[name]}.json`), 'utf8'));
+const cfg = config();
+const win = cfg.windows[name];
+ensureBuilt();
+const rows = readFileSync(at(LEDGER), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1).map((l) => l.split('\t'))
+  .map(([group, file, width, height, bytes]) => ({ group, file, size: `${width}x${height}`, bytes: Number(bytes) }));
+const site = await serveDist();
+const { browser, drawing } = await launch({});
+console.log(`o2098-probe: drawing with ${drawing}; window ${name} ${win.width} by ${win.height}; the ride ${replay.steps} steps, seed ${replay.seed}, cap row ${replay.capRow}; a picture every ${EVERY} steps to step ${TO}`);
+const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+await context.addInitScript(clockScript(CLOCK_DOOR));
+await context.addInitScript(TALLY_SCRIPT);
+const page = await context.newPage();
+const faults = [];
+page.on('pageerror', (e) => faults.push(String(e.message)));
+await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+const snapOf = () => page.evaluate(() => ({ liveBytes: window.__pictureMemory.liveBytes, held: { ...window.__pictureMemory.held } }));
+const info = await page.evaluate(async (file) => { await window.showcase.ready; const i = await window.showcase.loadReplay(file); await window.showcase.renderGame(); return i; }, replay);
+console.log(`o2098-probe: loaded: level ${JSON.stringify(info.level)}, steps ${info.steps}, inputs ${info.inputs}, data ${String(info.dataHash).slice(0, 12)}`);
+const said = (label, step, snap, clock) => { const m = madeByThePage(snap, rows); console.log(`o2098-probe: ${label}: step ${step} (tick ${clock?.tick}, the wave clock's minute ${clock?.minute}, screen ${clock?.screen}, overlay ${clock?.overlay}): the page's own ${m.bytes} B (${mb(m.bytes)} MB), ${m.textures} textures; all held ${snap.liveBytes} B; ${new Date().toISOString()}`); return m.bytes; };
+const STEPS_A_MINUTE = 60 * 60;
+const marks = new Map([[180, 'step 180 (three pictures of 60, as the ride-memory check reads)'], [STEPS_A_MINUTE, 'MINUTE 1'], [5 * STEPS_A_MINUTE, 'MINUTE 5'], [10 * STEPS_A_MINUTE, 'MINUTE 10']]);
+let step = 0; let highest = null; let pictures = 0; const t0 = Date.now(); let ended = false;
+while (step < TO && !ended) {
+  // One call to the page a batch of pictures; the page's own count is read after every picture and the heaviest kept.
+  const next = [...marks.keys()].filter((m) => m > step).sort((a, b) => a - b)[0] ?? TO;
+  const upTo = Math.min(next, TO, step + 600);
+  const out = await page.evaluate(async ({ from, to, every }) => {
+    let at = from; let best = null; let n = 0; let ended = false;
+    while (at < to && !ended) {
+      const k = Math.min(every, to - at);
+      const now = window.showcase.advance(k);
+      await window.showcase.renderGame();
+      n += 1;
+      at = now === null ? at + k : now.step;
+      if (now === null || now.end) ended = true;
+      const live = window.__pictureMemory.liveBytes;
+      if (best === null || live > best.liveBytes) best = { step: at, liveBytes: live, held: { ...window.__pictureMemory.held } };
+    }
+    const c = window.showcase.clock();
+    const s = window.showcase.screen();
+    return { at, best, n, ended, clock: c === null ? null : { tick: c.tick, minute: c.minute, overlay: c.overlay, screen: s?.id } };
+  }, { from: step, to: upTo, every: EVERY });
+  pictures += out.n; step = out.at; ended = out.ended;
+  if (out.best) { const m = madeByThePage(out.best, rows); if (highest === null || m.bytes > highest.bytes) highest = { bytes: m.bytes, textures: m.textures, step: out.best.step }; }
+  if (marks.has(step)) said(marks.get(step), step, await snapOf(), out.clock);
+  else if (step % 3600 === 0) console.log(`o2098-probe: (at step ${step}, ${pictures} pictures, ${Math.round((Date.now() - t0) / 1000)} s; the highest so far ${highest?.bytes} B at step ${highest?.step})`);
+}
+console.log(`o2098-probe: THE HIGHEST of every picture read (the heaviest picture of each batch of at most 600 steps by all held, then the page's own of it): ${highest?.bytes} B (${highest ? mb(highest.bytes) : '-'} MB), ${highest?.textures} textures, at step ${highest?.step}; ${pictures} pictures in ${Math.round((Date.now() - t0) / 1000)} s; ended early ${ended}; page faults ${faults.length}${faults.length ? `: ${faults.slice(0, 2).join(' | ').slice(0, 300)}` : ''}`);
+await context.close(); await browser.close(); await site.close?.();
+```
+
+`out/work/k1-rows/o1931-probe.mjs`: `diff tests/app/pointer-ride-check.mjs out/work/k1-rows/o1931-probe.mjs`, whole:
+
+```diff
+38,44c38,44
+< import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
+< import { at, config } from '../../tools/lib.mjs';
+< import { STALL_WATCH, stallsHeld, stallsOf } from './stall-watch.mjs';
+< import { LEDGER, MENUS, TALLY_SCRIPT, landCodes } from '../../src/app/doorways/picture-memory.mjs';
+< import { heldTogether, ofLands, ownSizes } from '../doorways/held-together.mjs';
+< import { liveScreens } from '../doorways/live-screens.mjs';
+< import { trueWindow } from './true-window.mjs';
+---
+> import { ensureBuilt, launch, serveDist } from '../../../tools/browser.mjs';
+> import { at, config } from '../../../tools/lib.mjs';
+> import { STALL_WATCH, stallsHeld, stallsOf } from '../../../tests/app/stall-watch.mjs';
+> import { LEDGER, MENUS, TALLY_SCRIPT, landCodes } from '../../../src/app/doorways/picture-memory.mjs';
+> import { heldTogether, ofLands, ownSizes } from '../../../tests/doorways/held-together.mjs';
+> import { liveScreens } from '../../../tests/doorways/live-screens.mjs';
+> import { trueWindow } from '../../../tests/app/true-window.mjs';
+109a110,111
+>     // K1 PROBE (O1931): the page's own list of what it asked holds every file, not the first 250.
+>     await context.addInitScript('performance.setResourceTimingBufferSize(50000)');
+205a208,209
+>       const beforePress = askedOnce.size;
+>       const pressT = await page.evaluate(() => performance.now());
+225a230,244
+>       // K1 PROBE (O1931): the files of the menus asked from the press on, by the page's own clock, against the
+>       // picture that painted the first step. Waited until no new file is asked for 3 s (60 s at the most).
+>       {
+>         const list = () => page.evaluate(() => performance.getEntriesByType('resource').map((e) => ({ name: e.name, start: e.startTime, end: e.responseEnd })));
+>         let all = await list(); let still = 0; const t0 = Date.now();
+>         while (still < 6 && Date.now() - t0 < 60000) { await page.waitForTimeout(500); const next = await list(); still = next.length === all.length ? still + 1 : 0; all = next; }
+>         const mine = all.filter((e) => ofMenus(e.name) && e.start >= pressT);
+>         const stepT = first < 0 ? null : seen[first].t;
+>         const firstTickRow = seen.find((r) => r.tick !== null);
+>         const before = mine.filter((e) => stepT !== null && e.start < stepT);
+>         const after = mine.filter((e) => stepT !== null && e.start >= stepT);
+>         const names = new Set(mine.map((e) => decodeURIComponent(new URL(e.name).pathname)));
+>         console.log(`o1931-probe: ${name}, ride ${ride}: files of the menus in the ledger ${menus.length}; asked before the press ${beforePress}; asked from the press on ${mine.length} (${names.size} different); BEFORE the picture of the first step ${before.length}, FROM it on ${after.length}; the press at ${Math.round(pressT)} ms, the ride's state first seen at ${firstTickRow ? firstTickRow.t : null} ms (tick ${firstTickRow ? firstTickRow.tick : null}), the first step's picture at ${stepT} ms (tick ${first < 0 ? null : seen[first].tick}); the first asked at ${mine.length ? Math.round(Math.min(...mine.map((e) => e.start))) : null} ms, the last at ${mine.length ? Math.round(Math.max(...mine.map((e) => e.start))) : null} ms, the last come at ${mine.length ? Math.round(Math.max(...mine.map((e) => e.end))) : null} ms; the check's own count: ${brought.length} first asked in the ride, ${late.length} asked again; waited ${Date.now() - t0} ms`);
+>         if (before.length) console.log(`o1931-probe: ${name}, ride ${ride}: before the step: ${before.slice(0, 6).map((e) => `${e.name.split('/').pop()}@${Math.round(e.start)}`).join(', ')}`);
+>       }
+```
+
+`out/work/k1-rows/o755-probe.py` (sha256 1b966e6a6b0a00a907516913cf15b4dfa79baf985cb8d0f9e2234ad1a4a9bbc3):
+
+```python
+# K1 PROBE, row O755 (scratch, in no commit): the dashes of empty figures on a still of Defeat, read by pixels.
+#   python3 out/work/k1-rows/o755-probe.py <still.png> [ink hex, default f4ecd8]
+# Finds every run of pixels near the ink (RGB distance <= 48) that makes a low wide bar (a dash), and for each says:
+# its box; its brightest pixel; the panel around it (the middle colour of a ring 4 to 10 px outside its box);
+# WCAG's contrast of the brightest pixel and of the mean of every pixel of the bar against the panel; and THE FIRST
+# MEASURE'S WAY as the app's builder words it (his report at 6a2f7ebe l.445: "takes the pixels within 48 of its ink
+# (RGB distance) as the letters and the other pixels of the letters' own box, further than 96, as the ground; the
+# figure is WCAG's contrast of the ink against the ground's middle"), on the bar's own box, grown by 0, 1 and 2 px.
+import sys, numpy as np
+from PIL import Image
+from scipy import ndimage
+im = np.asarray(Image.open(sys.argv[1]).convert('RGB')).astype(float)
+ink = np.array([int((sys.argv[2] if len(sys.argv) > 2 else 'f4ecd8')[i:i+2], 16) for i in (0, 2, 4)], float)
+H, W, _ = im.shape
+def lum(rgb):
+    c = np.asarray(rgb, float) / 255; c = np.where(c <= 0.03928, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    return c[..., 0] * 0.2126 + c[..., 1] * 0.7152 + c[..., 2] * 0.0722
+ratio = lambda p, q: (max(p, q) + 0.05) / (min(p, q) + 0.05)
+hexc = lambda v: '#%02x%02x%02x' % tuple(int(round(x)) for x in v)
+dist = np.sqrt(((im - ink) ** 2).sum(axis=2))
+near = dist <= 48
+lab, n = ndimage.label(near)
+print(f'still {sys.argv[1]}: {W} x {H}; ink {hexc(ink)}; {n} runs of pixels within 48 of the ink')
+rows = []
+for i, sl in enumerate(ndimage.find_objects(lab), 1):
+    h = sl[0].stop - sl[0].start; w = sl[1].stop - sl[1].start
+    if not (2 <= h <= 9 and 12 <= w <= 60 and w >= 3 * h): continue
+    m = lab[sl] == i
+    if m.sum() < 0.8 * h * w: continue          # a bar, filled
+    rows.append((sl[0].start, sl[1].start, w, h, m.sum()))
+rows.sort()
+print(f'{len(rows)} bars (a dash): top, left, width x height')
+for (y, x, w, h, cnt) in rows:
+    box = im[y:y+h, x:x+w]; bd = dist[y:y+h, x:x+w]
+    bright = box.reshape(-1, 3)[np.argmax(lum(box.reshape(-1, 3)))]
+    y0, y1, x0, x1 = max(0, y-10), min(H, y+h+10), max(0, x-10), min(W, x+w+10)
+    ring = np.ones((y1-y0, x1-x0), bool); ring[max(0, y-4-y0):y+h+4-y0, max(0, x-4-x0):x+w+4-x0] = False
+    panel = np.median(im[y0:y1, x0:x1][ring], axis=0); pl = float(lum(panel))
+    # every pixel of the dash: the box grown by 1 px, each pixel lighter than half way from panel to ink
+    gy0, gy1, gx0, gx1 = max(0, y-2), min(H, y+h+2), max(0, x-2), min(W, x+w+2)
+    g = im[gy0:gy1, gx0:gx1].reshape(-1, 3); gl = lum(g); whole = g[gl > pl + 0.02]
+    out = [f'at y {y} x {x}, {w} x {h} px: brightest {hexc(bright)}; panel {hexc(panel)}; at the ink {ratio(float(lum(bright)), pl):.2f}; over every pixel of the dash ({len(whole)} px lighter than the panel) {ratio(float(np.mean(lum(whole))), pl):.2f}']
+    for grow in (0, 1, 2):
+        b = im[max(0, y-grow):y+h+grow, max(0, x-grow):x+w+grow].reshape(-1, 3); d = dist[max(0, y-grow):y+h+grow, max(0, x-grow):x+w+grow].reshape(-1)
+        ground = b[d > 96]
+        out.append(f'first way, box +{grow}: ' + (f'{ratio(float(lum(ink)), float(np.median(lum(ground)))):.2f} (ground {len(ground)} px, middle {hexc(np.median(ground, axis=0))})' if len(ground) else 'no ground pixel'))
+    print('  ' + '; '.join(out))
+```
+
+`out/work/k1-rows/o755-list.mjs`:
+
+```js
+// K1 PROBE, row O755 (scratch, in no commit): the Defeat of the upright phone with its list turned to its end, a
+// still at each text size, so that the five `damage –` places (out of sight in the still as it opens) are in view.
+//   node out/work/k1-rows/o755-list.mjs [--moment=defeat_boss_ring] [--window=phoneUpright] [--text=100,125,150]
+// The built page (dist/) in its driven drive; the screen opened as the walk opens it (window.showcase.openScreen);
+// the wheel turned by tools/lib/game-page.mjs (wheelHand, turnToEnd); stills to /tmp/k1-o755-list/.
+import { launch, serveDist, ensureBuilt } from '../../../tools/browser.mjs';
+import { call, keepStill, openGamePage, windowsAsked, wheelHand, turnToEnd } from '../../../tools/lib/game-page.mjs';
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? '').slice(k.length + 3) || d;
+const moment = arg('moment', 'defeat_boss_ring');
+const [win] = windowsAsked([arg('window', 'phoneUpright')]);
+const texts = arg('text', '100,125,150').split(',').map(Number);
+ensureBuilt();
+const site = await serveDist();
+const { browser, drawing } = await launch({});
+console.log(`o755-list: drawing with ${drawing}; window ${win.name} ${win.width} x ${win.height}; defeat/${moment}`);
+const opened = await openGamePage(browser, site.url, win, { needs: ['openScreen', 'screen', 'setTextSize', 'gamePng'] });
+try {
+  for (const pct of texts) {
+    await call(opened.page, 'setTextSize', pct);
+    await call(opened.page, 'openScreen', 'defeat', moment);
+    const stands = await call(opened.page, 'screen');
+    const first = await keepStill(opened.page, `/tmp/k1-o755-list/${win.name}-${moment}-t${pct}-first.png`);
+    const hand = wheelHand(opened.page, win);
+    let turned = null; let why = null;
+    try { turned = await turnToEnd(hand); } catch (e) { why = String(e.message ?? e).slice(0, 200); }
+    const end = await keepStill(opened.page, `/tmp/k1-o755-list/${win.name}-${moment}-t${pct}-end.png`);
+    console.log(`o755-list: Text ${pct}: stands ${JSON.stringify(stands)}; first still ${first.sha256.slice(0, 12)} ${first.width}x${first.height}; ${turned ? `the list turned to its end by ${turned.turns} turns at ${turned.place}` : `NOT TURNED: ${why}`}; end still ${end.sha256.slice(0, 12)}; page faults ${opened.faults.length}`);
+  }
+} finally { await opened.close(); await browser.close(); await site.close?.(); }
+```
+
+`out/work/k1-rows/o755-list125.mjs`:
+
+```js
+// K1 PROBE, row O755 (scratch, in no commit): Text 125 alone. The nine wheel places of tools/lib/game-page.mjs
+// miss the short strip the list keeps at Text 125 on the upright phone; this hand rests down the window's middle
+// in steps of 2 % of its height (y 0.40 to 0.90) and turns the wheel at each until a turn moves the picture.
+//   node out/work/k1-rows/o755-list125.mjs [--text=125] [--moment=defeat_boss_ring] [--window=phoneUpright]
+import { createHash } from 'node:crypto';
+import { launch, serveDist, ensureBuilt } from '../../../tools/browser.mjs';
+import { call, keepStill, openGamePage, windowsAsked, turnToEnd } from '../../../tools/lib/game-page.mjs';
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? '').slice(k.length + 3) || d;
+const moment = arg('moment', 'defeat_boss_ring');
+const [win] = windowsAsked([arg('window', 'phoneUpright')]);
+const pct = Number(arg('text', '125'));
+ensureBuilt();
+const site = await serveDist();
+const { browser, drawing } = await launch({});
+console.log(`o755-list125: drawing with ${drawing}; window ${win.name} ${win.width} x ${win.height}; defeat/${moment}; Text ${pct}`);
+const opened = await openGamePage(browser, site.url, win, { needs: ['openScreen', 'screen', 'setTextSize', 'gamePng'] });
+try {
+  const page = opened.page;
+  await call(page, 'setTextSize', pct);
+  await call(page, 'openScreen', 'defeat', moment);
+  const first = await keepStill(page, `/tmp/k1-o755-list/${win.name}-${moment}-t${pct}-first-b.png`);
+  const ys = []; for (let y = 0.40; y <= 0.9001; y += 0.02) ys.push(Number(y.toFixed(2)));
+  let x = win.width * 0.5; let y = win.height * ys[0];
+  const hand = {
+    picture: async () => { const got = await call(page, 'gamePng', {}); const s = typeof got === 'string' ? got : JSON.stringify(got); return createHash('sha256').update(s).digest('hex'); },
+    places: ys.map((v) => `x 0.50, y ${v.toFixed(2)}`),
+    rest: async (k) => { y = win.height * ys[k]; await page.mouse.move(x, y); },
+    turn: async (way) => { await page.mouse.move(x, y); await page.mouse.wheel(0, way * win.height); await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); },
+  };
+  let turned = null; let why = null;
+  try { turned = await turnToEnd(hand); } catch (e) { why = String(e.message ?? e).slice(0, 900); }
+  const end = await keepStill(page, `/tmp/k1-o755-list/${win.name}-${moment}-t${pct}-end-b.png`);
+  console.log(`o755-list125: Text ${pct}: first still ${first.sha256.slice(0, 12)} ${first.width}x${first.height}; ${turned ? `the list turned to its end by ${turned.turns} turns at ${turned.place}` : `NOT TURNED: ${why}`}; end still ${end.sha256.slice(0, 12)}; page faults ${opened.faults.length}`);
+} finally { await opened.close(); await browser.close(); await site.close?.(); }
+```
+
+`out/work/k1-rows/o755-steps125.mjs` (as last run):
+
+```js
+// K1 PROBE, row O755 (scratch, in no commit): one text size, by small turns down from the list as it opens. The nine wheel places of tools/lib/game-page.mjs
+// miss the short strip the list keeps at Text 125 on the upright phone; this hand rests down the window's middle
+// in steps of 2 % of its height (y 0.40 to 0.90) and turns the wheel at each until a turn moves the picture.
+//   node out/work/k1-rows/o755-steps125.mjs [--text=125] [--moment=defeat_boss_ring] [--window=phoneUpright]
+import { createHash } from 'node:crypto';
+import { launch, serveDist, ensureBuilt } from '../../../tools/browser.mjs';
+import { call, keepStill, openGamePage, windowsAsked, turnToEnd } from '../../../tools/lib/game-page.mjs';
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? '').slice(k.length + 3) || d;
+const moment = arg('moment', 'defeat_boss_ring');
+const [win] = windowsAsked([arg('window', 'phoneUpright')]);
+const pct = Number(arg('text', '125'));
+ensureBuilt();
+const site = await serveDist();
+const { browser, drawing } = await launch({});
+console.log(`o755-steps125: drawing with ${drawing}; window ${win.name} ${win.width} x ${win.height}; defeat/${moment}; Text ${pct}`);
+const opened = await openGamePage(browser, site.url, win, { needs: ['openScreen', 'screen', 'setTextSize', 'gamePng'] });
+try {
+  const page = opened.page;
+  await call(page, 'setTextSize', pct);
+  await call(page, 'openScreen', 'defeat', moment);
+  const first = await keepStill(page, `/tmp/k1-o755-list/${win.name}-${moment}-t${pct}-first-b.png`);
+  const ys = []; for (let y = 0.40; y <= 0.9001; y += 0.02) ys.push(Number(y.toFixed(2)));
+  let x = win.width * 0.5; let y = win.height * ys[0];
+  const hand = {
+    picture: async () => { const got = await call(page, 'gamePng', {}); const s = typeof got === 'string' ? got : JSON.stringify(got); return createHash('sha256').update(s).digest('hex'); },
+    places: ys.map((v) => `x 0.50, y ${v.toFixed(2)}`),
+    rest: async (k) => { y = win.height * ys[k]; await page.mouse.move(x, y); },
+    turn: async (way) => { await page.mouse.move(x, y); await page.mouse.wheel(0, way * win.height); await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); },
+  };
+  // From the list as it opens, small turns DOWN of --px pixels of wheel each (25 unless told) at the place where
+  // the list answered (x 0.50, y 0.62), a still after each, until three turns in a row leave the picture as it
+  // was: how far the list can go, counted in turns, and every row that passes through the strip.
+  y = win.height * 0.62; const px = Number(arg('px', '25'));
+  const settle = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  let before = await hand.picture(); let moved = 0; let same = 0; let k = 0;
+  for (; k < 120 && same < 3; k++) {
+    await page.mouse.move(x, y); await page.mouse.wheel(0, px); await settle();
+    const now = await hand.picture();
+    if (now === before) { same += 1; continue; }
+    same = 0; moved += 1; before = now;
+    await keepStill(page, `/tmp/k1-o755-list/fine/${win.name}-${moment}-t${pct}-fine${String(k + 1).padStart(3, '0')}.png`);
+  }
+  console.log(`o755-steps125: Text ${pct}: ${k} small turns of ${px} px of wheel each; ${moved} moved the picture, the last ${same} did not; first still ${first.sha256.slice(0, 12)}; page faults ${opened.faults.length}`);
+} finally { await opened.close(); await browser.close(); await site.close?.(); }
+```
+
+`out/work/k1-rows/o755-lists.mjs`:
+
+```js
+// K1 PROBE, row O755 (scratch, in no commit): what the page itself says of the Defeat's list on the upright phone
+// at each text size (window.game.lists(): its box and how far it can move and has), before the wheel and after
+// four whole turns of it at the list's own middle; and the layout file's own word (content_h less the box's height).
+//   node out/work/k1-rows/o755-lists.mjs [--moment=defeat_boss_ring] [--window=phoneUpright] [--text=100,125,150]
+import { readFileSync } from 'node:fs';
+import { launch, serveDist, ensureBuilt } from '../../../tools/browser.mjs';
+import { call, openGamePage, windowsAsked } from '../../../tools/lib/game-page.mjs';
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? '').slice(k.length + 3) || d;
+const moment = arg('moment', 'defeat_boss_ring');
+const [win] = windowsAsked([arg('window', 'phoneUpright')]);
+const texts = arg('text', '100,125,150').split(',').map(Number);
+ensureBuilt();
+const site = await serveDist();
+const { browser, drawing } = await launch({});
+console.log(`o755-lists: drawing with ${drawing}; window ${win.name} ${win.width} x ${win.height}; defeat/${moment}`);
+const opened = await openGamePage(browser, site.url, win, { needs: ['openScreen', 'screen', 'setTextSize', 'gamePng'] });
+const settle = () => opened.page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+try {
+  for (const pct of texts) {
+    await call(opened.page, 'setTextSize', pct);
+    await call(opened.page, 'openScreen', 'defeat', moment);
+    await settle();
+    const before = await opened.page.evaluate(() => window.game.lists());
+    const file = JSON.parse(readFileSync(`src/ui/layouts/defeat/${moment}_upright_phone${pct === 100 ? '' : `_t${pct}`}.json`, 'utf8'));
+    const find = (n) => { if (Array.isArray(n)) { for (const v of n) { const f = find(v); if (f) return f; } return null; } if (n && typeof n === 'object') { if (n.name === 'results list') return n; for (const v of Object.values(n)) { const f = find(v); if (f) return f; } } return null; };
+    const el = find(file);
+    console.log(`o755-lists: Text ${pct}: BEFORE ${JSON.stringify(before)}`);
+    const one = before[0];
+    if (one) {
+      const b = one.box ?? one.rect ?? one;
+      const x = b.x + b.width / 2; const y = b.y + b.height / 2;
+      for (let k = 0; k < 4; k++) { await opened.page.mouse.move(x, y); await opened.page.mouse.wheel(0, win.height); await settle(); }
+      console.log(`o755-lists: Text ${pct}: AFTER four whole turns at ${x.toFixed(0)} by ${y.toFixed(0)}: ${JSON.stringify(await opened.page.evaluate(() => window.game.lists()))}`);
+    }
+    console.log(`o755-lists: Text ${pct}: the file's own word: box ${JSON.stringify(el.box)}, content_h ${el.content_h}: ${el.content_h - el.box[3]} units over the box`);
+  }
+  console.log(`o755-lists: page faults ${opened.faults.length}`);
+} finally { await opened.close(); await browser.close(); await site.close?.(); }
+```
+
 ## Dec 10, 2026, 10:45 AM (clock read) MT: A FETCH THAT COST 445 MB AND BROUGHT NO BLOB (the floors' builder's measure; git's own rule since 2.48, READ); pr38: the lead's line on fetches SENT to 39 seats, the landing builder told that steps of a cut go to seats with no pictures of their own; O2718 RULED no fault of the first ten minutes; my seat offered to the landing builder for the reds of the cut 932aadc7
 
 Nothing is run by me in this entry but reads of my own clone; no file of the game is touched.
