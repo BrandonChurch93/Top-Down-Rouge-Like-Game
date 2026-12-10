@@ -30,7 +30,7 @@ import type { Clip } from '../clip';
 import { keyAt } from '../clip';
 import { stepHz } from '../plan';
 import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
-import { BIG_SHARES, bigPoseAt, even, holds, recoiled } from './big';
+import { BIG_SHARES, bigPoseAt, blowMoment, even, holds, recoiled } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
@@ -267,11 +267,15 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     // its word, so the word is said for it here; without it a body that stands and was hit showed the flinch's
     // first key, the boar thrown up, for the freeze (the lead's ruling of Dec 8, 2026, 3:41 AM MT: "The Fox
     // Plunder-Rider, whose own code in fox.ts keeps flinch-1: mended in the same sha, YES").
-    if (t < times.deathHitstop) {
-      const died = { ...at, deadAt: undefined, state: at.state ?? (at.open ? OPENING : undefined) };
-      return { ...living(died, at.deadAt), clip: 'hitstop', t };
-    }
-    return bigPoseAt(clips, at, now);
+    // KILLED IN A CARD, where the dead item says the word its living item last said (./big.ts, blowMoment): the
+    // freeze holds the pose of that card. And KILLED IN THE TELL OR THE STRIKE OF A CARD AIMED BEHIND HIM (BEHIND
+    // above; the lead's row to the contract builder of Dec 10, 2026, 2:38 AM MT: "the least word that lets a
+    // painter keep the side he drew at the blow") he is laid away from his aim through the freeze AND the fall.
+    // PICK, mine (no line of the plan names the side of a fall): the blow turns no body. To undo: `back` off the
+    // fall's pose.
+    const blow = blowMoment(at), died = { ...blow, state: blow.state ?? (at.open ? OPENING : undefined) };
+    if (t < times.deathHitstop) return { ...living(died, at.deadAt), clip: 'hitstop', t };
+    return back(bigPoseAt(clips, at, now), died);
   };
   return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt };
 }

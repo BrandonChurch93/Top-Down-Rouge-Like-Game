@@ -233,6 +233,12 @@ export interface BigMoment {
    * Absent: the rules count none. A count of the rules' ticks, no tick of a clock.
    */
   readonly spin?: number | undefined;
+  /**
+   * On a dead item: the word of `state` its living item said at the last tick the scene saw it alive (`blowMoment`,
+   * below; the contract builder's sha 55453da89870e61c4fb8fc46a0f7e5e99c1a3d15). With it the item says `card`,
+   * `stateSince` and `until` as that living item said them. Absent: it said none, or the scene lays no word yet.
+   */
+  readonly diedIn?: string | undefined;
 }
 
 /**
@@ -246,10 +252,12 @@ export const STRONGER_PICTURE = 2;
 export function bigMomentOf(item: WorldItem, openFlag: number, heldFlag = 0): BigMoment {
   // `spin` is the contract's own word (src/contracts/world.ts: the ticks a body's crank still spins, the rules' own
   // count on every tick the crank spins, absent otherwise) and is read off the item as it stands, by no cast.
-  const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown; run?: unknown };
+  const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown; run?: unknown; diedIn?: unknown };
   return {
     id: item.id,
     state: typeof more.state === 'string' ? more.state : undefined,
+    // the word of a dead item (`blowMoment`, below): read as the living words are, absent on every item until the scene lays it
+    diedIn: typeof more.diedIn === 'string' ? more.diedIn : undefined,
     until: typeof more.until === 'number' ? more.until : undefined,
     card: typeof more.card === 'string' ? more.card : undefined,
     first: more.first === true,
@@ -598,10 +606,31 @@ export function openEaseTicks(clips: Pick<BigClips, 'times' | 'deathKeys' | 'ope
  * To undo: return `{ was, up: false }` alone.
  */
 function blowOf(clips: BigClips, at: BigMoment): { readonly was: BigMoment; readonly up: boolean } {
-  const was: BigMoment = { ...at, deadAt: undefined };
+  const was = blowMoment(at);
   const into = intoOpening(clips);
-  if (!into || !at.open || at.state !== undefined || at.until === undefined || at.deadAt === undefined) return { was, up: false };
+  if (!into || !at.open || (was.state !== undefined && was.state !== 'opening') || at.until === undefined || at.deadAt === undefined) return { was, up: false };
   return at.until - at.deadAt <= into.tail ? { was: { ...was, state: 'opening' }, up: true } : { was, up: false };
+}
+
+/**
+ * THE MOMENT OF THE BLOW, AS THE LIVING ITEM SAID IT: a dead moment read alive again with the word its living item
+ * last said of its state.
+ * THE WORD (the contract builder's sha 55453da89870e61c4fb8fc46a0f7e5e99c1a3d15 on agent/door-cover,
+ * src/contracts/world.ts l.416 to l.428, as he wrote it to me on Dec 10, 2026, 2:55 AM MT): "YOU MAY READ on the
+ * dead item of a body of a fight ..., once the scene lays them over this sha: `diedIn` (the living item's last word
+ * of `state`), `card`, `stateSince`, `until`, and `angle` (the living item's aim at the blow ...). The moment of the
+ * blow is your own form: {...at, deadAt: undefined, state: at.state ?? at.diedIn} at `deadAt`. `state` itself stays
+ * 'aloft' or none." So the freeze of a death (ENEMIES-bosses.md l.223; the PICK in bigPoseAt: "the pose the body had
+ * on that tick") holds the key of the wind-up, the strike or the recovery it died in, and not the key of a body
+ * that stands and was hit. NOT GRANTED and not read: `spin` (the Quarrelmaster's handle stands at its key's place
+ * at the blow).
+ * ABSENT-SAFE: an item that says no `diedIn` (every item until the scene lays it) is the moment of before.
+ * KNOWN LIMIT: a body killed walking shows the flinch's key at the blow, as before: the walk's key is chosen by the
+ * speed, and a dead item says speed 0.
+ * To undo: `state: at.state` alone.
+ */
+export function blowMoment(at: BigMoment): BigMoment {
+  return { ...at, deadAt: undefined, state: at.state ?? at.diedIn };
 }
 
 /** The pose of a big body at the moment `now` (ticks of the rules, with the share between two ticks). */

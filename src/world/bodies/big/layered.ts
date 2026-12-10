@@ -23,7 +23,7 @@ import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
 import type { BigMoment, BigPose } from './big';
-import { STRONGER_PICTURE, bigMomentOf, bigPoseAt, holds } from './big';
+import { STRONGER_PICTURE, bigMomentOf, bigPoseAt, blowMoment, holds } from './big';
 import type { BigBody } from './painter';
 import { boxOf } from './painter';
 import { hitPulseRgb } from './plan';
@@ -224,7 +224,8 @@ export function shoulderOf(l: Layers, key: string): readonly [number, number] {
 export function layeredPoseAt(body: LayeredBody, at: BigMoment, now: number): BigPose {
   const asked = body.momentOf ? body.momentOf(at) : at;
   if (asked.deadAt !== undefined && now - asked.deadAt < body.clips.times.deathHitstop) {
-    const alive = { ...asked, deadAt: undefined };
+    // by the word its living item last said where the dead item says one (./big.ts, blowMoment)
+    const alive = blowMoment(asked);
     return body.ownPose?.(alive, asked.deadAt) ?? bigPoseAt(body.clips, alive, asked.deadAt);
   }
   if (asked.deadAt === undefined) {
