@@ -1615,6 +1615,9 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
   // down by a later pass keeps its cut where it was"; MEASURED before this, tests/ui/moved-cut-word.test.ts: seven ways of this pass wrote the box alone). `stand` sets the
   // box's top where the pass names it, by the very sum the pass wrote before, so a word with no part in sight stands to the last bit where it stood (the words' middles are
   // judged on the boxes: the lead's rule of Dec 7, 2026); `shift` is `stand` by how far. A cap moved with its word goes the same way.
+  // PICK (no line of the plan; the rule is this pass's own, two lines above, and nothing carried meets these today, tests/ui/moved-cut-word.test.ts): of two words moved as
+  // a block, one that would leave the part of it in sight is left alone and the other goes; a boss's name so left keeps its leading; a cap is left where its word is left.
+  // To undo: move the pair, the leading or the cap only where every `stand` of the group says yes.
   const stand = (word: Item, y: number): boolean => {
     const [was, now] = [word.rect, { ...word.rect, y }];
     if (word.clip !== undefined) {
