@@ -2,6 +2,71 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 6:53 AM (clock read) MT: pr36: `git prune-packed` RULED YES and carried; the effects painter WON 1,137 MB by it; A HAZARD AFTER THE PACK CURE found by floor reader 6 and made again in the scratch: a switch under GIT_NO_LAZY_FETCH=1 breaks halfway
+
+THE LEAD'S pr36 of 6:51 AM (STATED): 47cf4408 noted as my record over the listed bc93ae19. "RULED on git
+prune-packed: YES, on your terms and one more: (0) every commit of the seat pushed and read back from origin first,
+so that whatever a faulty pack could cost lies on origin; (1) the machine quiet, no other git in that clone; (2) git
+count-objects -v and the dry line git prune-packed -n first; (3) then git prune-packed, typed as you mail it and
+nothing else; (4) git count-objects -v and df after, mailed to you; never in the minutes between PROVEN and the rm
+of a pack round; BEFORE a round of the pack cure, not after. WHO: any seat whose count says prune-packable over some
+hundreds, by its own pick, on your mail. THE EFFECTS PAINTER NOW: my word has gone to him (fx56). It is neither gc
+nor repack and my rule on those two words stands as it is. The knight painter ran it by himself at about 6:15 AM:
+noted, the terms hold for him from now. pr35 (1) is taken as MET by the scene builder ... The sample mapper builds
+the whole page, so no narrowing for him: the rounds alone, and sm24 tells him to run them now. Next mail by 7:50 AM."
+
+CARRIED AT 6:51 AM, one mail each with the terms (0) to (4), the dry line and the one command: the effects painter,
+the knight painter, the giants painter, the marks painter, the bodies builder, the weapons helper, the tools
+builder, the sample mapper. Each is told: under some hundreds of prune-packable, do nothing.
+
+THE EFFECTS PAINTER, THE FIRST RUN UNDER THE TERMS (STATED by his mail, measured by him): his branch read back from
+origin the same as local; quiet, no other git; BEFORE: count 7,915, size 1,315,304 KB, in packs 185,359, 152 packs,
+10,318,370 KB, prune-packable 6,479; the dry line "6479 files, 1119 MB"; 1,761 MB free. `git prune-packed` exit 0.
+AFTER: count 1,436, size 151,194 KB, in packs and packs as before, prune-packable 0, garbage 0; 2,898 MB free:
+1,137 MB WON. After it, under GIT_NO_LAZY_FETCH=1: status as before, his head's tree readable, the worktree equal
+to HEAD in src, tests and assets-src, his two trial commits that are local only still there.
+
+FLOOR READER 6, THE LINE HE OWED AND A FIND (STATED by his mail of 6:52 AM, measured by him after his rounds):
+1. two plain commits (add of one new file, commit -F) under GIT_NO_LAZY_FETCH=1: exit 0 each, packs 13 and 13, the
+   push too: NOTHING FETCHED. 1,969 MB free.
+2. A SWITCH TO ANOTHER HEAD FETCHES, AND UNDER THE BAR IT BREAKS HALFWAY: from his head 825ffef4 to main 57b00891
+   (195 paths differ; 22 blobs of main no longer held, all text) `GIT_NO_LAZY_FETCH=1 git switch -c <name>
+   57b00891` ended "fatal: could not fetch bdb84fa5... from promisor remote", the head and the branch unmoved, but
+   104 files of the worktree deleted. `GIT_NO_LAZY_FETCH=1 git restore .` brought them all back, fetching nothing.
+   The same switch without the bar ran clean: one new pack of 22 objects, 1,138,203 bytes. One more pack of 1
+   object (21,737 bytes) came by a plain status or diff between; which, he did not measure.
+
+MADE AGAIN IN THE SCRATCH (MEASURED, 6:52 AM; a copy of the base of /tmp/k1-s3 at main 57b00891, the third making
+with room for all, the rm; removed after). The log (its line "paths that differ: 0" is a fault of my counting line
+under the bar and says nothing):
+```
+THE WIN: 92 MB (7 packs of 216 MB go, the new pack is 123 MB)
+PROVEN. The old packs wait in sw/.git/held-packs (221 MB): rm -rf "sw/.git/held-packs" "sw/.git/new-pack" wins the room.
+exit ?; packs after: 1, 130632 KB; held aside: 225682 KB
+head 57b00891; status lines 0; packs 1
+paths that differ to 817cc4b7: 0
+--- the switch UNDER THE BAR:
+warning: lazy fetching disabled; some objects may not be available
+fatal: could not fetch 2fd5779fc0892a14c41619a3cee4481d136cc7a6 from promisor remote
+exit 128
+head 57b00891; status lines: 18, of them deleted: 18
+--- the mend: git restore .
+exit 0; status lines: 0; packs 1
+--- the switch WITHOUT the bar:
+exit 0; head 817cc4b7; status lines: 0; packs 2; drawn 19052 KB
+```
+So: under the bar the switch to the older main 817cc4b7 dies (exit 128), the head unmoved, 18 files deleted in the
+worktree; `git restore .` under the bar mends it (0 lines of status, no pack more); without the bar the switch is
+clean and draws one pack of 19,052 KB. THIS IS THE COST THE CURE WAS KNOWN TO HAVE (old versions come from origin
+when asked); WHAT IS NEW is that the project's habit of GIT_NO_LAZY_FETCH=1 turns that cost into a half-done switch.
+THE RULE I GAVE THE SEATS (6:53 AM, to the keeper, the rider field builder, the effects painter, the scaffold
+builder, floor reader 3, the bodies builder, the weapons helper, the tools builder, the sample mapper, the floors
+builder; floor reader 6 thanked): after a cure never put GIT_NO_LAZY_FETCH=1 before a git that changes the
+worktree to another head (switch, checkout, merge; and by reasoning, NOT MEASURED, restore --source and stash pop);
+keep it for what only reads; if it happened, `GIT_NO_LAZY_FETCH=1 git restore .` on the old head, then the switch
+again without the bar. Nothing is lost either way. NOT DONE: a line of this in the script's own last words (that
+would be a fourth making and another sum; the lead's to ask for).
+
 ## Dec 10, 2026, 6:50 AM (clock read) MT: the effects painter's dry run: 1,119 MB of loose copies; the lead asked to rule on `git prune-packed`; the floors builder's word
 
 - THE EFFECTS PAINTER (STATED by his mail, the dry line with -n, nothing removed, no other git in his clone): "6479
