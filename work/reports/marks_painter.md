@@ -42,6 +42,71 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 218: THE TWO CURES OF mp174, EACH WITH ITS FAILING TEST FIRST, EACH ONE COMMIT OVER MARKS 217: (1) ticksRoom REFUSES AN ARC WHOSE WAY OR HALF ANGLE IS NO NUMBER; (2) cutSink CARRIES EVERY WORD OF A PICTURE, THE TWELFTH (cutFoot) WITH THEM. NO STORED STILL AND NO STORED RIDE MOVES.
+
+Dec 10, 2026. The lead's mp174 (10:44 AM MT): "YES to both cures, each with its failing test first, each as ONE commit over that head ... Say with the head whether a stored still or a stored ride moves; I expect none." Both files are mine (src/world/marks/). Clock reads (`TZ=America/Boise date`): 10:37:08 (MARKS 217 pushed), 10:39:22, 10:44:06, 10:49:19, 10:50:44, 10:51:56 AM, 11:00:38 AM. Working pictures: none made.
+
+THE HEADS, over MARKS 217 d4efa068:
+- d805b098d00af0563892f2ea44ff40784b06429f: cure 1, src/world/marks/shock.ts and tests/world/marks/shock-room.test.ts.
+- eda5daf2d218ebc7b10e5deec1c520da6a4e0c49: cure 2, src/world/marks/hole.ts and the new tests/world/marks/cut-picture.test.ts.
+- this record, one commit over the second.
+
+### CURE 1: ticksRoom (shock.ts)
+
+RED FIRST, MEASURED at 10:49:19 AM on shock.ts as it stood: the new test of shock-room.test.ts, "an arc of a ring or a notched disk whose way or half angle is no number or without end says no", 1 failed and 11 passed; its first word: "an arc of a ring, way NaN: expected { Object (angles, from, ...) } to be null".
+THE CURE: a wedge's `dir + half` joins the one sum that is asked whether it is a number (one line and its comment; the words over the function say it). A round mark has no way and is read as before.
+AFTER: shock-room.test.ts 12 of 12.
+What the test asks, each for no number, without end and without end below: an arc of a ring by its way and by its half; a notched disk (a fan wider than a half turn with no hole) by its way and by its half; a ring said as a wedge with no gap by its way, which nothing reads and which is still to be a number (my pick, PICK 144).
+
+### CURE 2: cutSink (hole.ts)
+
+RED FIRST, MEASURED at 10:50:44 AM on hole.ts as it stood: cut-picture.test.ts, 2 failed and 1 passed. Red: "the twelfth word, `cutFoot`, with the other eleven" and "through a cut sink made over a cut sink, and a twelfth word of none". Green before and after, a law held and not a fault: "a picture said in eight words: the eight as they came".
+THE CURE: the cut sink's `picture` hands on every word as it came (`(...words) => sink.picture(...words)`), not eleven named ones (PICK 145).
+AFTER: cut-picture.test.ts 3 of 3; floor reader 2's statements-reach.test.ts, whose test of cutSink says eleven words and asks eleven, 13 of 13 unchanged.
+
+### WHETHER A STORED STILL OR A STORED RIDE MOVES: NONE
+
+MEASURED: after the two cures and the whole chain the tree shows four files changed and no other (`git status`: shock.ts, hole.ts, shock-room.test.ts, cut-picture.test.ts); no stored file is written anew. THE LIST, which holds the marks' tests on the stored rides, is green (below).
+STATED by reading, not measured apart: cure 1 changes what is said only for a wedge whose way or half is no number or without end, and no card of the game is such; cure 2 changes only a picture laid through a cut sink with a twelfth word, and a mark lays no picture (the tests' own sink throws at one: tests/world/marks/raster.ts, "a mark lays no picture"); the two callers of cutSink outside my folder (src/world/effects/muster.ts l.129, src/scenes/level/stood-cut.ts l.186) hand it a mark's shapes and line.
+NOT DONE: no ride run outside the list; no picture made; the scene's and the effects' own tests are not in my list and not run by me (the rule: the whole `npm test` is not mine to run).
+
+### THE CHAIN
+
+MEASURED on the tree of the second cure's commit (out/work/marks/a24/chk/; started 10:51:56, read 11:00:38 AM; the sweep stopped first, no other job of mine beside it):
+- `tsc --noEmit`: exit 0.
+- THE LIST, 273 files (MARKS 217's 272 and cut-picture.test.ts): 273 passed, 4,553 tests, exit 0, 478.61 s.
+- `node tools/skips.mjs --check`: PASS, 149 rows, exit 0.
+- `npm run build`: exit 0; dist/ removed after.
+The whole `npm test` is not run (the rule).
+
+### PICKS
+
+- PICK 144: a ring said as a wedge with no gap is refused too where its way is no number, though nothing reads that way. Reason: one law for every card ("a number that is none says no"), as toll.ts and dive.ts hold it. Reason against: such a ring could be painted.
+- PICK 145: cutSink hands on the words as they came, not twelve named ones. Reason: a picture said in eleven words stays eleven words at the sink beneath (floor reader 2's test asks exactly that and stays as he wrote it), and a thirteenth word of the contract, if one comes, is not dropped a second time. Reason against: the line no longer names the words.
+- PICK 146: the record is a third commit, so each cure is one commit of its file and its test and nothing else.
+- PICK 147: ONE chain, on the tree of the last commit; the first cure's commit alone was run with its own test, limits.test.ts and tsc, not with the whole list.
+- PICK 148: the sweep of numbers.ts (66 of 265 copies asked) was stopped for the chain and goes on after it; the tool takes it up where it stopped.
+
+### MY OWN FAULTS
+
+- The counts in the head of shock-room.test.ts (74 lived, 37 live) are of shock.ts BEFORE the cure; the changed line has not been swept again. Said in that file's head.
+- The first cure's commit has no whole chain of its own (PICK 147).
+- "No still and no ride moves" rests on the list and on reading, not on a ride run for it.
+- I told the boss roles' builder that a grown rectangle's corners are round by the outset as a thing known; I did not read the line for it in this stretch. The loaned arm is the larger reading either way.
+
+### LOOKED AT / NOT
+
+LOOKED AT: shock.ts l.36 to l.67; hole.ts l.745 to l.760; the two callers of cutSink; floor reader 2's test of cutSink (statements-reach.test.ts l.261 to l.266); the boss roles' builder's patch.
+NOT: no picture; no ride outside the list; the tests of src/world/effects and src/scenes for muster.ts and stood-cut.ts.
+
+### OWED, NAMED TO THE KEEPER
+
+- The two rows asked in MARKS 217 (ticksRoom's way; cutSink's `cutFoot`): CURED in this head, each with its red first.
+- O2686, O2699: the sweep goes on at numbers.ts.
+- The loan of PICK 143 stands with the boss roles' builder. O2572 waits on the lead.
+- Mails read: the lead's mp174 (10:44 AM), the sandbox prober's line of pr38 (10:45 AM: it binds a clone that holds pictures of its own making; whether mine does I have NOT counted, so before a fetch of main I read df either way; free at 10:51 AM 9,126 MB; no fetch of main in this block), the boss roles' builder (10:32 AM, answered).
+
+
 ## MARKS 217: THE SWEEP GOES ON (THE KEEPER'S ROWS O2686 AND O2699): FOUR MORE FILES OF MINE SWEPT AND JUDGED, shock.ts, toll.ts, dive.ts, teeth.ts; FOUR NEW TEST FILES, 44 TESTS, TESTS ALONE, NO FILE OF src MOVED. FLOOR READER 2'S TWO FILES (O2684, O2685) STAND ON MY LINE BY ONE MERGE OF HIS HEAD 344771e1. TWO FAULTS FOUND AND NOT CURED, THE LEAD'S TO ORDER: ticksRoom TAKES A WAY THAT IS NO NUMBER; cutSink DROPS THE TWELFTH WORD OF A PICTURE.
 
 Dec 10, 2026. Clock reads (`TZ=America/Boise date`): 9:33:31, 9:40:13, 9:41:51, 9:42:23, 9:43:03, 9:44:19, 9:57:28, 10:00:20, 10:05:48, 10:10:08, 10:15:11, 10:18:41, 10:19:31, 10:27:38, 10:28:31 AM, 10:36:37 AM. Working pictures: none made in this block.
