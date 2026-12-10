@@ -4,7 +4,7 @@
 // cells of the rule's row of the plan's land rule table; the giants are those of the plan's one sentence
 // (ENEMIES-bosses.md, LR74). Every expected value is read from the made data and its provenance; none is typed.
 import { describe, expect, it } from 'vitest';
-import { dataTableHas, dataTableRow, landRuleCarriersHas, landRuleCarriersOf, landRuleGiantOf, rosters, views } from '../../src/data/index';
+import { dataTableHas, dataTableRow, landRuleCarriersHas, landRuleCarriersOf, landRuleFightOf, landRuleGiantOf, rosters, views } from '../../src/data/index';
 import type { LandRuleCarrierRule } from '../../src/data/index';
 import bossCardsJson from '../../src/data/boss-cards.json';
 
@@ -44,6 +44,27 @@ describe('the bodies and the giants that carry a land\'s rule', () => {
       for (const body of r.bodies.filter((b) => !r.giants.some((g) => g.body === b))) expect(() => landRuleGiantOf(rule, body), `${rule}: ${body}`).toThrow(/names no giant/);
       expect(() => landRuleGiantOf(rule, 'no such body')).toThrow(/names no giant/);
     }
+  }, READS_MADE_DATA_MS);
+
+  it('gives the named elites that carry a rule as bodies of its land, and the one fight whose helpers carry it as a boss of its land', () => {
+    let elites = 0, fights = 0;
+    for (const rule of carriers.order) {
+      const r = landRuleCarriersOf(rule), land = rosters.find((l) => l.code === r.land)!;
+      for (const elite of r.elites) {
+        expect(land.bodies.filter((b) => b.name === elite).length, `${rule}: ${elite}`).toBe(1);
+        expect(r.bodies, `${rule}: ${elite}`).not.toContain(elite);
+      }
+      for (const f of r.fights) {
+        expect(bossCards[r.land]!.filter((c) => c.name === f.fight).length, `${rule}: ${f.fight}`).toBe(1);
+        expect(r.bodies, `${rule}: ${f.fight}`).toContain(f.body);
+      }
+      // the one fight of a rule, asked by the rule's name; a rule no fight calls for throws by name
+      if (r.fights.length === 1) expect(landRuleFightOf(rule), rule).toEqual(r.fights[0]);
+      else expect(() => landRuleFightOf(rule), rule).toThrow(/names .* fights? whose helpers carry/);
+      elites += r.elites.length; fights += r.fights.length;
+    }
+    expect(elites).toBeGreaterThan(0);
+    expect(fights).toBeGreaterThan(0);
   }, READS_MADE_DATA_MS);
 
   it('throws by name for a rule the table does not hold', () => {
