@@ -1,152 +1,117 @@
-#!/usr/bin/env python3
-"""A big body AT PLAY: a sheet of the game's own frames, its keys laid by the game's painter in a fight.
+"""A sheet of stills AT PLAY of one stretch of one ride: the game's own frames of a clip, a few of each word the rules said.
 
-Run: python3 src/world/bodies/big/dev/play-sheet.py <dir> <name> <main's sha> <frames at 100> <frames at 300>
-        <what, in words> <part> <the body's name> <the code that lays it, in words> <a line of what is seen>
+    python3 src/world/bodies/big/dev/play-sheet.py <clip's folder> <part folder> "<body's name>" "<what the sheet shows>" "<main>" "<a word on the ride's tree>"
+        [each=<frames of each word of the rules, 3>] [columns=<cells in a row, 6>] [words=<word>,<word>,...]
 
-<dir>/<name>/ is what crop-clip.py (assets-src/body-la1-skull-banner-warchief/) left of a clip of
-src/world/bodies/big/dev/still.mjs (--replay <ride> --fight N --moment ... --clip S --pack kept): the frames of the
-game played again from a recorded ride, one a step of the rules, cut round the body. This script lays NOTHING over
-them: a cell is the game's pixels, at 100 percent, or each pixel three times (nearest) at 300. Under each cell: the
-clip's frame and what the rules said the body was doing in it (FACTS-fight0.json, the clip's `phases`).
+The folder is the --out of `still.mjs --replay <ride> --fight <n> --moment <phase>:<attack> --clip <s> --clip-box
+<box> --interface off --pack <pack>`: the game's own frames of one stretch of one ride, cut in the page to a box
+round the body at 100 percent, with FACTS-fight<n>.json (the step of each frame, what the rules said, the key the
+body's code named for the item its painter was handed, the side it was drawn to).
 
-The sheet and its record go to assets-src/<part>/proof/. It is the Warchief's play-sheet.py with the body, its part
-and its words handed in, for a body whose part is another painter's.
-
-PROVED before a sheet is written: no two neighbours of a row are one picture. Reads no clock and no random number;
-no number of the game is typed (the cells' sizes are this sheet's).
+Laid: for each stretch of frames in which the rules said one word, in the clip's order, `each` frames spread evenly
+over it (its first, its last and those between; a stretch shorter than that, every frame of it); `words=` keeps the
+stretches whose word begins with one of those alone. No pixel of a frame is changed or scaled. Under each cell the
+frame, the step, the rules' word and the key named. Written under <part folder>/proof/ as a JPEG of quality 92, with
+PLAY-<part>-<the sheet's first word>.json beside it (its bytes and sha256, the clip's facts, the frames laid). Reads no
+clock and no random number; types no number of the game.
 """
-import hashlib, json, os, sys
+import hashlib, json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, '..', '..', '..', '..', '..', 'assets-src')
-sys.path.insert(0, os.path.join(SRC, 'body-common'))
-import differ as D   # noqa: E402
-import sheet as S    # noqa: E402
-
-SMALL = (-110, -200, 110, 50)     # a cell at 100 percent, from the feet
-LARGE = (-110, -195, 110, 45)     # a cell at 300 percent, from the feet
-WIDTH, LABEL, BACK = 2640, 28, (14, 14, 14)
-WINDOW = 'wide window'
-COMMITTED = 'public/assets'   # what still.mjs --pack committed writes as the facts' pack
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..'))
+MOST = 3_000_000   # the lead's rule: a proof file of no more bytes than this
+INK, PAPER, DIM = (236, 232, 222), (24, 22, 26), (170, 164, 176)
 
 
-def sha(path):
-    return hashlib.sha256(open(path, 'rb').read()).hexdigest()
+def tree():
+    git = lambda *a: subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    dirty = [l for l in git('status', '--porcelain', '--', 'src', 'assets-src').splitlines() if '/proof/' not in l]
+    return f"{git('rev-parse', 'HEAD')}, {len(dirty)} uncommitted file(s) of src/ or assets-src/"
 
 
-def clip_of(o):
-    if isinstance(o, dict):
-        if 'track' in o and 'clip' in o:
-            return o
-        o = list(o.values())
-    if isinstance(o, list):
-        for v in o:
-            found = clip_of(v)
-            if found:
-                return found
-    return None
+def cut(draw, text, font, width):
+    while draw.textlength(text, font=font) > width:
+        text = text[:-1]
+    return text
 
 
-def said(clip, i):
-    now = ''
-    for p in clip['phases']:
-        if p['frame'] <= i:
-            now = p['now'].strip()
-    return now
-
-
-def named(clip, i):
-    """The key the body's code named for the item its painter was handed in frame `i` (still.mjs, `keys`), where the clip holds it."""
-    keys = clip.get('keys')
-    if not keys:
-        return None
-    k, before = keys[i], keys[i - 1] if i > 0 else None
-    if not k or (before and before['now'] == k['now']):
-        return 'not painted'
-    return k['key']
-
-
-def row(cells, labels, per_row, zoom):
-    w, h = cells[0].width * zoom, cells[0].height * zoom
-    rows = (len(cells) + per_row - 1) // per_row
-    size = 15 if zoom == 1 else 19
-    # a label of more lines than one (the key the code named, under what the rules said): each row as high as its longest
-    label = LABEL + (size + 3) * (max(words.count(chr(10)) for words in labels))
-    out = Image.new('RGB', (WIDTH, rows * (h + label)), BACK)
-    draw, font = ImageDraw.Draw(out), ImageFont.load_default(size=size)
-    gap = (WIDTH - per_row * w) // (per_row + 1)
-    for k, (c, words) in enumerate(zip(cells, labels)):
-        x, y = gap + (k % per_row) * (w + gap), (k // per_row) * (h + label)
-        out.paste(c.resize((w, h), Image.NEAREST) if zoom != 1 else c, (x, y))
-        for n, line in enumerate(words.split(chr(10))):
-            if draw.textlength(line, font=font) > w + gap - 4:
-                sys.exit(f'the label "{line}" is wider than its cell: it would run into the next')
-            draw.text((x + 2, y + h + 2 + n * (size + 3)), line, font=font, fill=(236, 236, 236))
-    return out
-
-
-def stacked(parts):
-    out = Image.new('RGB', (WIDTH, sum(p.height for p in parts)), BACK)
-    y = 0
-    for p in parts:
-        out.paste(p, (0, y))
-        y += p.height
-    return out
-
-
-def clip(root, name, main, small, large, what, part, body, code, seen):
-    f = json.load(open(os.path.join(root, name, 'FACTS-fight0.json')))
-    c = clip_of(f)
-    boxes = json.load(open(os.path.join(root, name, 'boxes.json')))
-
-    def cells(frames, box):
-        out = []
-        for i in frames:
-            im = Image.open(os.path.join(root, name, 'clip', f'{i:04d}.png')).convert('RGB')
-            cx, cy = round(boxes[i][2]), round(boxes[i][3])
-            if cx + box[0] < 0 or cy + box[1] < 0 or cx + box[2] > im.width or cy + box[3] > im.height:
-                sys.exit(f'{name}: the cell of frame {i} leaves the frame cut round the body: a cell holds the game\'s pixels alone')
-            out.append(im.crop((cx + box[0], cy + box[1], cx + box[2], cy + box[3])))
-        for a, b, i, j in zip(out, out[1:], frames, frames[1:]):
-            D.must_differ(a, b, f'{name}: frames {i} and {j}')
-        return out
-
-    a, b = cells(small, SMALL), cells(large, LARGE)
-    def words(i, lead):
-        key = named(c, i)
-        if key is None:
-            return f'{lead}{i}: {said(c, i)}'
-        # the two layers of a ridden body on a line each, so that no label runs into the next cell
-        return chr(10).join([f'{lead}{i}: {said(c, i)}'] + key.split(' + '))
-
-    parts = [row(a, [words(i, '') for i in small], 11, 1), row(b, [words(i, 'frame ') for i in large], 4, 3)]
-    s = f['stills'][0]
-    # the ride names the commit it was recorded on (bots/run.mjs, buildCommit); a replay plays only on the data it was recorded on
-    ride = os.path.join(HERE, '..', '..', '..', '..', '..', f['replay'])
-    recorded = (json.load(open(ride)).get('buildCommit') or '')[:8] if os.path.exists(ride) else ''
-    recorded = f'the commit {recorded}' if recorded else 'this tree'
-    lines = [f'{what}. ABOVE at 100 percent, the frames {small[0]} to {small[-1]} of the clip (60 a second, from step {c["fromStep"]} of the ride); BELOW at 300 percent, each pixel three times. '
-             'Under each: the frame and what the rules said he was doing'
-             + ("; under that, the key his code named for that frame (BigBody.poseAt on the item his painter was handed: the mount's key, then the rider's over it)." if c.get('keys') else '.'),
-             seen,
-             f"THE GAME'S OWN FRAMES: the ride {os.path.basename(f['replay'])} recorded on {recorded} and played again on this tree, {s['width']}x{s['height']} ({WINDOW}), {s['pxPerL']:.2f} px a L; "
-             f'the body is laid by the game\'s painter ({code}), not by this script.',
-             (f"THE PACK is the committed one ({f['pack']}, as this tree holds it and as the game enters it): no private pack. "
-              if f['pack'] == COMMITTED else
-              f"THE PACK is a private one made under out/ from this tree's parts ({f['pack']}): the committed pack la1 does not hold this body's frames yet. ")
-             + f'This tree was made from main {main}.']
-    out = S.legend(stacked(parts), f'Dusk Knight - WORK IN PROGRESS - {body} at play: {what}', lines)
-    title = f'Dusk Knight - Work In Progress - {body} at play, {name}, {WINDOW}, the frames of the game at 100 percent and 300 - {out.width}x{out.height}.jpg'
-    proof = os.path.join(SRC, part, 'proof')
-    size = S.write(out, os.path.join(proof, title))
-    json.dump({'sheet': title, 'bytes': size, 'main': main, 'clip': {k: v for k, v in c.items() if k not in ('track', 'boxes')}, 'framesAt100': small, 'framesAt300': large,
-               'replay': f['replay'], 'moment': f['moment'], 'factsSha256': sha(os.path.join(root, name, 'FACTS-fight0.json'))},
-              open(os.path.join(proof, f'play-sheet-{name}.json'), 'w'), indent=1)
-    print(title, size)
+def main():
+    more = dict(a.split('=', 1) for a in sys.argv[7:] if '=' in a)
+    v = sys.argv[:7]
+    if len(v) != 7 or len(more) != len(sys.argv) - 7 or any(k not in ('each', 'columns', 'words') for k in more):
+        sys.exit(__doc__)
+    folder, part, body, what, main_text, ride_word = v[1:7]
+    each, columns = int(more.get('each', 3)), int(more.get('columns', 6))
+    names = [n for n in os.listdir(os.path.join(ROOT, folder)) if n.startswith('FACTS-') and n.endswith('.json')]
+    if len(names) != 1:
+        sys.exit(f'{folder}: one FACTS file is asked, {len(names)} stand')
+    whole = json.load(open(os.path.join(ROOT, folder, names[0])))
+    clips = [s for s in whole['stills'] if 'clip' in s]
+    if len(clips) != 1:
+        sys.exit(f'{folder}: one clip is asked, {len(clips)} stand')
+    clip = clips[0]
+    if whole.get('asBefore'):
+        sys.exit(f'{folder}: a clip of --as-before on is no still of the game as it is')
+    n, w, h = clip['frames'], clip['box']['w'], clip['box']['h']
+    # the stretches: one word of the rules each, in the clip's order
+    marks = clip['phases']
+    stretches = []
+    for k, p in enumerate(marks):
+        end = marks[k + 1]['frame'] if k + 1 < len(marks) else n
+        stretches.append((p['now'].strip() or 'no word', p['frame'], end))
+    if more.get('words'):
+        keep = [x.strip() for x in more['words'].split(',')]
+        stretches = [s for s in stretches if any(s[0].startswith(x) for x in keep)]
+    picks = []
+    for word, a, b in stretches:
+        span = b - a
+        got = list(range(a, b)) if span <= each else sorted({a + round(i * (span - 1) / (each - 1)) for i in range(each)}) if each > 1 else [a + span // 2]
+        picks += [(word, i) for i in got]
+    if not picks:
+        sys.exit('no frame is laid: no stretch of the clip is kept')
+    ride = json.load(open(os.path.join(ROOT, whole['replay'])))
+    pack = 'the committed pack (public/assets)' if whole['pack'] == 'public/assets' else f"the pack {whole['pack']}"
+    big, small = ImageFont.load_default(size=22), ImageFont.load_default(size=17)
+    head, label, foot, gap = 64, 34, 132, 2
+    columns = min(columns, len(picks))
+    rows = -(-len(picks) // columns)
+    width, height = columns * w + (columns - 1) * gap, head + rows * (h + label) + foot
+    im = Image.new('RGB', (width, height), PAPER)
+    d = ImageDraw.Draw(im)
+    d.text((12, 6), cut(d, f'Dusk Knight - Work In Progress - {body}: {what}', big, width - 24), font=big, fill=INK)
+    d.text((12, 36), cut(d, f"{clip['window']} window, the game's own frames at 100 percent, cut to a box round him, the interface {'drawn' if clip['interface'] else 'not drawn'}; {len(picks)} frames of a clip of {n} at {clip['perSecond']} a second, from step {clip['fromStep'] + 1}; {each} of each word the rules said", small, width - 24), font=small, fill=DIM)
+    laid = []
+    for k, (word, i) in enumerate(picks):
+        x, y = (k % columns) * (w + gap), head + (k // columns) * (h + label)
+        frame = Image.open(os.path.join(ROOT, folder, 'clip', f'{i:04d}.png')).convert('RGB')
+        if frame.size != (w, h):
+            sys.exit(f'{folder}: frame {i} is {frame.size}, the box {w}x{h}')
+        im.paste(frame, (x, y))
+        key = clip['keys'][i]
+        named = key['key'] if key and key.get('key') else 'not painted'
+        d.text((x + 12, y + h + 6), cut(d, f"frame {i}, step {clip['fromStep'] + i + 1}: {word}: {named}", small, w - 24), font=small, fill=INK)
+        laid.append({'frame': i, 'step': clip['fromStep'] + i + 1, 'rules': word, 'key': named, 'side': (key or {}).get('side')})
+    for k, text in enumerate((f"the ride: {os.path.basename(whole['replay'])}: {ride['start']['level']}, {ride['steps']} steps", ride_word, pack, f'main {main_text}',
+                              'under each frame: its place in the clip, the step, what the rules said, the key the body\'s own code named for the item handed')):
+        d.text((12, height - foot + 6 + 24 * k), cut(d, text, small, width - 24), font=small, fill=DIM)
+    out_dir = os.path.join(ROOT, 'assets-src', part, 'proof')
+    os.makedirs(out_dir, exist_ok=True)
+    name = f'Dusk Knight - Work In Progress - {body}, {what} - {width}x{height}.jpg'
+    path = os.path.join(out_dir, name)
+    im.save(path, quality=92)
+    size = os.path.getsize(path)
+    if size > MOST:
+        os.remove(path)
+        sys.exit(f'{name}: {size} bytes, more than {MOST}')
+    first = what.split()[0].strip(',').lower() if what.split() else 'play'
+    json.dump({'sheet': name, 'bytes': size, 'sha256': hashlib.sha256(open(path, 'rb').read()).hexdigest(), 'width': width, 'height': height, 'coding': 'JPEG, quality 92',
+               'main': main_text, 'ride': {'file': whole['replay'], 'level': ride['start']['level'], 'seed': ride['seed'], 'buildCommit': ride['buildCommit'], 'steps': ride['steps'], 'said': ride_word},
+               'pack': whole['pack'], 'clip': {'folder': folder, 'frames': n, 'perSecond': clip['perSecond'], 'fromStep': clip['fromStep'], 'box': clip['box'], 'interface': clip['interface'], 'calm': clip['calm'], 'phases': clip['phases'], 'stepsTheRulesStood': clip.get('stepsTheRulesStood')},
+               'each': each, 'laid': laid, 'treeOfTheSheet': tree()},
+              open(os.path.join(out_dir, f"PLAY-{part.replace('body-', '')}-{first}.json"), 'w'), indent=1)
+    print(f'{name}: {size} bytes; {len(picks)} frames of {len(stretches)} stretches: {"; ".join(f"{s[0]} {s[1]} to {s[2] - 1}" for s in stretches)}')
 
 
 if __name__ == '__main__':
-    v = sys.argv
-    clip(v[1], v[2], v[3], [int(x) for x in v[4].split(',')], [int(x) for x in v[5].split(',')], v[6], v[7], v[8], v[9], v[10])
+    main()
