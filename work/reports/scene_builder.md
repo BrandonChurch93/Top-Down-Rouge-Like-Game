@@ -4,6 +4,51 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## ROW O2332 READ: WHY A CUE COMES AND GOES IN A THIRD OF A SECOND; AND THE POOL OVER THE PALISADE, ASKED (written Dec 9, 7:19 PM MT by my clock)
+
+No code moves. The head read is 54d82d84c0aea0f9dfca969b2abf61dec9934c5f (code d2d8b8b22c7bf7fc9ac1ceea947d9ac39dea5c7a),
+on main 988badfcc1f3260a6bc346f61221a67cef699955. src/data/MANIFEST.json does not move. No ride is stored or moved.
+
+ROW O2332 (five pieces of 16 to 23 steps left after d0917104, why UNKNOWN).
+- THE FIVE AS NAMED CANNOT BE READ ON TODAY'S HEAD (MEASURED, out/work/scene/rows/pieces.mjs): the judged rides play
+  otherwise than they did at 8a199b39. judged/la1-1-none-seed-20261202-phone-upright cued elites 140, 290, 645, 647,
+  920, 1209, 1514 then and cues 140, 290, 646, 647, 950 now; elite 645 is not cued in it. Which commit under mine
+  moved the play: UNKNOWN. The marks' painter's 15 rides are no longer on my disk. A tree of 8a199b39: NOT MADE (disk).
+- THE COUNT ON TODAY'S HEAD (MEASURED, pieces.mjs, the 15 rides of judged/, every step read): 58 elites cued, 88
+  pieces, 14 elites in more than one piece, 1 piece of 24 steps or fewer, 3 dark stretches of 24 steps or fewer
+  between two pieces of one elite.
+  | ride | elite | what | steps |
+  | la1-1-none-seed-20261202-ipad | 676 | dark | 29374 to 29395 (22) |
+  | la1-1-none-seed-20261202-ipad | 676 | piece | 29396 to 29409 (14) |
+  | la1-1-none-seed-20261202-wide | 147 | dark | 5770 to 5782 (13) |
+  | la1-1-none-seed-20261202-wide | 660 | dark | 26939 to 26950 (12) |
+- WHY, each of the four (MEASURED, out/work/scene/rows/why4.mjs: the elite's place, the view's and the rider's):
+  the elite walks straight on at his own pace and the VIEW leaves him. Elite 147: 0.20 L across and 0.13 L up in
+  6 steps throughout; the view goes up 0.41 L in 6 steps (steps 5758 to 5770), he is 2.490 L below the lower edge
+  at 5770 (dark; the line and the slack end at 2.47: 0.75 and 3 radii of 0.43 and one more, standin-style.ts
+  l.173), the rider turns at 5776 and the view comes down 0.26 to 0.32 L in 6 steps, he is listed again from 5783. Elite 660: the same, 2.491 L below at 26939, the rider turns at 26945.
+  Elite 676: above the view; the rider rides down faster than he follows (dark at 29374), slows and turns left
+  (listed at 29396), rides down again (dark at 29410).
+  So it is the rider's own riding: he outrides the cue's reach and turns back. The model lists by the place and
+  the view of the tick (src/scenes/level/model.ts l.1757 and l.1758), as the lead's ruling of 10:31 AM set it.
+- WHAT A PLAYER SEES in those steps: with the guide arrows on, the app's own marker of that elite in the place of
+  the gold cue (READ: src/ui/edge-marker.ts l.405 leaves out the cued and no other); with them off, no sign for
+  those steps. NOT SEEN in a still.
+- PICK (Rule 24 (1) and (4), the point "not ruled" since 11:27 AM): NOTHING IS BUILT. Reason: a slack in L is
+  outridden whatever its length (the view moves at the rider's pace: 0.41 L in 6 steps against the elite's 0.24,
+  elite 147), and the reach itself is the plan's: farther off he is the app's to point at (model.ts l.1721 to
+  l.1722). To undo: a least time
+  a cue stays listed once it is listed; it wants a setting of the plan, which is not mine to write.
+  The row can close for what it asks (the why); the keeper is told.
+
+THE POOL OVER THE PALISADE (the effects' painter's mail of 6:55 PM, point 3). READ, not seen in a still: the ring's
+wall is listed at model.ts l.3675 and l.3685, the ground looks at l.3804, the floor paint at l.3809; the view lays
+in the list's order, so a ground look that reaches the band lies over the stakes. My pick: the wall listed where
+the map's walls are (l.3831, R99), under every body; marks are cut at the ring's face (l.3200) and an entry mark
+is drawn whole inside the wall (src/world/marks/paint.ts l.1817), so nothing of a mark is hidden. It moves the
+lead's ruling of Dec 5, 6:15 AM (l.3666) and the sentence src/contracts/world.ts l.863: ASKED of the lead at
+7:03 PM MT, not built.
+
 ## A SNARE THAT HAS SPRUNG LIES OVER THE BODIES (the effects' painter's ask of Dec 9, 6:32 PM MT, by the lead's fx29) (written Dec 9, 6:53 PM MT by my clock)
 
 The head of the code is d2d8b8b22c7bf7fc9ac1ceea947d9ac39dea5c7a, over my 6731210e96b4f8fa4208006e2b50f94960c16c97.
