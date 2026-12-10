@@ -51,6 +51,11 @@ export interface MainView {
    * several are deferred, show the oldest first"). Not named: none is owed.
    */
   victory?: Pending;
+  /**
+   * Whether the Store holds a new thing: the gold `NEW` stands over STORE while it does (game-plan/SCREENS-menus.md
+   * l.113; LEAD-RULINGS.md LR430 (2), (3)). Not named (a view made by hand): the file's own badge stands as composed.
+   */
+  fresh?: boolean;
   /** The trouble of the save whose banner lies on Main, given by the app (not of the account). Not named: none. */
   trouble?: Banner;
   /** The ride kept, where the account hands it whole: the Resume card tells it. Not named: the card stands as its file composes it. */
