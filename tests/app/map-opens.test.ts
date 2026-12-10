@@ -12,7 +12,10 @@
 //   1. the composing of the map as it opens NAMES the control picked (`Control.picked`): the plaque of that land
 //      and nothing else;
 //   2. the place that control asks (its `reach`, its `across`: src/app/inputs/lists.ts `placesFor`) shows the
-//      plaque WHOLE in its window: in sight, cut at no side;
+//      plaque WHOLE in its window: in sight, cut at no side; a plaque cut at rest asks a place, and a plaque
+//      that asks none is whole at rest. (A plaque whole at rest may ask one all the same: the plan brings the
+//      map to the land's SITE, its flag and the knight's place with it, game-plan/LEAD-RULINGS.md l.660, LR501;
+//      tests/ui/map-brought-place.test.ts holds that place.)
 //   3. some map of a phone opens with its picked plaque cut or out of sight at rest: the row is of something;
 //   4. the page's road as a screen opens (src/app/inputs/lists.ts `openedAt`, which src/app/game.ts calls once a
 //      screen, whichever device leads) stands the map at that place, and moves nothing where the plaque is whole
@@ -75,6 +78,8 @@ describe('the World Map opens showing the land picked (O1566)', () => {
     const unnamed: string[] = [];
     const cutAtRest: Record<string, number> = {};
     let maps = 0;
+    let atRest = 0;
+    let bySite = 0;
     for (const window of WINDOWS) for (const scale of textScales()) for (const land of LANDS) {
       const pct = pctOf(scale);
       const account = lastRode(land);
@@ -90,15 +95,16 @@ describe('the World Map opens showing the land picked (O1566)', () => {
       if (named.length === 0 || named.some((c) => c.id !== id)) { unnamed.push(`${at}: the composing names [${named.map((c) => c.id).join(', ')}] picked, not ${id}`); continue; }
       const plaque = named[0]!;
       if (!whole(plaque)) cutAtRest[window] = (cutAtRest[window] ?? 0) + 1;
-      // 2. The place it asks shows it whole; a plaque whole at rest asks none.
+      // 2. The place it asks shows it whole; a plaque cut at rest asks one, and a plaque that asks none is whole at rest.
       const places = placesFor(plaque, {});
-      if (whole(plaque)) expect(places, `${at}: whole at rest`).toBeNull();
-      else expect(places, `${at}: cut at rest`).not.toBeNull();
+      if (places === null) { atRest += 1; expect(whole(plaque), `${at}: asks no place`).toBe(true); }
+      else if (whole(plaque)) bySite += 1;
+      if (!whole(plaque)) expect(places, `${at}: cut at rest`).not.toBeNull();
       const shown = (composed(core, places ?? {}).controls as Picked[]).filter((c) => c.picked === true);
       expect(shown.map((c) => c.id), at).toEqual(named.map((c) => c.id));
       expect(shown.every(whole), `${at}: the picked plaque whole in its window`).toBe(true);
     }
-    console.log(`map-opens: ${maps} maps opened; the picked plaque cut or out of sight at rest: ${Object.entries(cutAtRest).map(([k, n]) => `${k} ${n}`).join(', ') || 'none'}; ${unnamed.length} maps name no picked plaque`);
+    console.log(`map-opens: ${maps} maps opened; the picked plaque cut or out of sight at rest: ${Object.entries(cutAtRest).map(([k, n]) => `${k} ${n}`).join(', ') || 'none'}; ${atRest} ask no place; ${bySite} with the plaque whole at rest are moved for the land's site; ${unnamed.length} maps name no picked plaque`);
     expect(maps).toBeGreaterThan(0);
     expect(unnamed).toEqual([]);
     // 3. The row is of something: a phone's map opens with its picked plaque not whole at rest.
