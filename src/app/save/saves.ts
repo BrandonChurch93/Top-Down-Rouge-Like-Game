@@ -728,11 +728,30 @@ export function createSaves(options: SavesOptions): Saves {
   /** No write is taken from this page: it reads only, or its loop has thrown. */
   const refuses = (): boolean => readsOnly() || halted;
 
-  /** The profile is another page's from here on: nothing more is written, and the store is read again. */
+  /**
+   * Retry save has found the store answering again and writes memory: until that write is through, the page
+   * is still the one that could not save, and what it holds beyond the store is temporary progress (`lose`).
+   */
+  let retrying = false;
+  /** The claim was lost by a page that could not save: memory stays as it is, for the export (`lose`). */
+  let temporary = false;
+
+  /**
+   * The profile is another page's from here on: nothing more is written, and the store is read again.
+   * PICK (OWED O1131; exact-rules l.131, H7: "If shared progress changed while blocked, do not overwrite it
+   * automatically; offer export of temporary progress or return to the existing saved profile"; l.129, H6,
+   * gives a page that reads only "the last saved menu and settings", and names no page that could not
+   * save): a page that stood under the banner when its claim went is not read again from the store. It
+   * writes nothing from here on, as every page that reads only; what it holds beyond the store stays in its
+   * memory for the export, and `open()` or a Take over is the return to the saved profile. It is the pick
+   * of `handOver` for the page that could not save when asked, held for the page that was not asked, or
+   * did not hear. A page that could save is read again, as before.
+   */
   function lose(): void {
     if (status === 'elsewhere') return;
     // The count of this page's last write of the account, for the page that took the claim (addendum 021, rule 3).
     sayWrote();
+    temporary = status === 'cannotSave' || retrying;
     status = 'elsewhere';
     token = null;
     tabs?.claim.release();
@@ -837,9 +856,10 @@ export function createSaves(options: SavesOptions): Saves {
     if (saved && wrote && status === 'cannotSave') status = 'saved';
     if (rereadDue) {
       // The claim was found gone: this page shows what the store holds (H6: "the last saved menu and
-      // settings"), and its ride is paused by whoever hears.
+      // settings"), and its ride is paused by whoever hears. A page that could not save keeps its memory
+      // (`lose`).
       rereadDue = false;
-      await readStore();
+      if (!temporary) await readStore();
       for (const listener of listeners) void Promise.resolve().then(() => listener('lost')).catch(() => undefined);
     }
     return { saved: saved && status === 'saved' };
@@ -1315,8 +1335,13 @@ export function createSaves(options: SavesOptions): Saves {
             }
           }
           status = 'saved';
+          retrying = true;
         }
-        if ((await commitAll()).saved) return { saved: true };
+        try {
+          if ((await commitAll()).saved) return { saved: true };
+        } finally {
+          retrying = false;
+        }
         // Memory is not all in the store. The profile went to another page at a write (`lose`), or it holds a
         // record that is not replaced (`held`): held. Else the store did not answer or a write failed: shut.
         return not(refuses() || held ? 'held' : 'shut');
