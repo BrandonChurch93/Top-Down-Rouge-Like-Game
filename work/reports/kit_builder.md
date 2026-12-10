@@ -5,6 +5,31 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 128, THE WORD OF THE MIRROR: panel.frame SAYS `repeat` "mirror", BY THE KIT'S SCRIPT (written 12:18 AM MT by the clock, Dec 10, 2026); measured sha bc78a1e09f7485afad6755f3d920c430de38d140, the handed sha is its one child with this block alone
+
+FIRST LINES. (1) `node pipeline/art/ui_kit.base_table.mjs --check` is in my list and was run on the measured sha (whole, the table does not move): no test of `npm test` holds the base table. (2) WHICH MAIN: c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0, under my taken child 5600b358b22e1ba84877ed5350c84ef7f05054f0 (KIT 121), over which this lies in three commits. (3) IT IS READ ONLY WITH the third screens helper's half (agent/screens-3-rows 22c3526a, src/ui/kit-register.ts `REPEATS`): on a tree without it the word is one more word of the row that no code reads. With his half and without this, panel.frame is drawn as today ("No word = today"). (4) A WORKING LOOK UNDER THE GUARD, NOT APPROVED: the row's status does not move. No take, no model, no picture moves. (5) NO BUILD was run: 1,130 MB free, the lead's kt24 allows none under 1,600.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE ORDER (the lead's kt25, Dec 9, 2026, 11:44 PM MT): "THE MIRROR: I ruled MIRROR on panel.frame to the third screens helper, a working look under the guard; his 22c3526a is taken with your child 5600b358 and the second helpers a16ad450, all three or none; the word on the row of register.json is yours, or his with your written yes."
+
+WHAT IT HOLDS, a commit a thing:
+- a78d67e91 RED: tests/world/kit/ui_kit.repeat.test.ts, new. MEASURED on 5600b358: 3 failed of 3; the output, written before the cure: assets-src/ui-kit/red/KIT 128 no row of the register says repeat and the script does not know the word, 3 failed of 3 on 5600b358, before the cure.txt.
+- 2f6001f34 CURE: pipeline/art/ui_kit.mjs `REPEAT_KEY` ('repeat'), `REPEATS` (mirror, tile) and `repeatOf` (refuses the word on a row that is no frame and a word that is none of the two); the word is a bind's, carried as said to the row of kit.json and of the register. assets-src/ui-kit/binds.json: panel.frame says "repeat": "mirror"; no other row says the word.
+- bc78a1e09 PACK, public/assets/ui alone: kit/register.json 345,322 to 345,348 B (the one word on the one row), pack.json follows.
+
+MEASURED ALONE on bc78a1e0 (11:50 PM Dec 9 to 12:17 AM MT Dec 10, nothing beside it on my machine; 1,130 MB free before and after; the tree clean after, no __pycache__):
+- tsc 0.
+- ONE FILE AT A TIME (the lead's kt24): tests/engine-math.test.ts, tests/no-clock.test.ts, the 52 files of tests/world/kit and the 25 files of other pens that read the kit: 79 files, 799 passed, 2 failed, 15 expected fail, 3 skipped.
+- the kit's checks each exit 0 (`node pipeline/art/ui_kit.mjs --check`: "257 parts on 255 pictures, 7 by code, 0 lacking, 260 files, 28868223 bytes, whole"; base table "132 files, 59587196 bytes loaded, whole"; trim, lossless, no_run, part-edges "235 parts, as carried", the make.py --check of assets-src/ui-kit and of the hands, skips), BUT the keeper's `node src/app/doorways/picture-memory.mjs --check`, exit 1, first line "FAIL pipeline/PICTURE-MEMORY.tsv is not current: make it again". MEASURED after the run, not alone: it says the same with the pack of 5600b358 in the tree, so it is not of this rev. Peak 292.7 MB of 300, unchanged.
+
+KNOWN RED, word for word, TWO, not of this rev (red on 5600b358 before it, cured by the third screens helper's 440bf727): tests/ui/binders/codex_bestiary.test.ts "THE PANEL GROWS: on a register whose row names the band as drawn, each head th..." and "the measured frame made smaller as the kit makes its smallest names the four it names as cut, and those ...".
+
+NOT RUN, by name: `npm run build`, `npm run marks`, the whole `npm test`, any still, any test of the third screens helper's half (his code is not on my tree: my disk allows no fetch). So the line of my test that holds my list of the two words against his `REPEATS` did not run against his file; I read his file at 22c3526a through the API (l.173: `export const REPEATS = ['mirror', 'tile'] as const;`, l.380: the word is read on a row of kind frame), STATED.
+src/data/MANIFEST.json: not touched; no file of src/ is. Stored rides: I store none; whether a ride's hash moves is UNKNOWN (marks not run).
+FILES OUTSIDE MY FOLDERS: none.
+
+WHEN IT MEETS KIT 122, 124, 125 AND 127: kit.json, register.json and pack.json are made files and are made anew by the order of assets-src/ui-kit/join/JOIN.md. The word lies in binds.json three lines under the line KIT 124 moves (the piece) and in ui_kit.mjs away from the lines KIT 122 to 127 move: STATED by a read of the hunks, no merge was tried.
 ## KIT 122, KIT 124 AND KIT 125 WAIT FOR MAIN WITH B2, AND A SEAT WITH ROOM JOINS THEM: THE SEAT'S LINES AND THE HEADS' OWN WORDS (written 10:48 PM MT by the clock, Dec 9, 2026)
 
 FIRST LINES. (1) `node pipeline/art/ui_kit.base_table.mjs --check` is in the list the seat runs (assets-src/ui-kit/join/checks.sh): no test of `npm test` holds the base table. (2) WHICH MAIN: c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0 under all three as pushed; main with B2 is NOT under them. (3) I MEASURED NONE OF THE THREE ALONE. What stands below as MEASURED is a pre-run, not alone, on the sha named beside it. (4) The lead's kt24 of 10:23 PM MT: "NO fetch of main by you. When B2 is main a seat with room merges it under your heads (KIT 122, then KIT 124 and KIT 125 over it) and runs what you name". The lines are assets-src/ui-kit/join/JOIN.md, with measure.sh, checks.sh and others.txt beside it. My disk: 1,132 MB free at 10:47 PM MT; the floor is 900.

@@ -1147,6 +1147,28 @@ const RECORD_ROW_KEEPS = ['kind', 'status', 'caps', 'size', 'source', 'original'
 export const CUT_ANEW = 'cut_anew_of_the_record';
 const CUT_ANEW_KEEPS = ['run', 'clear_from'];
 /**
+ * KIT 128, THE WORD OF A FRAME WHOSE RUNS ARE LAID IN REPEATED LENGTHS (`repeat`). R210 (2) of kit/REQUESTS.md: where
+ * a box is longer than a frame's painted run, the composer lays the run in whole lengths in place of one stretch.
+ * The third screens helper's half (src/ui/kit-register.ts `REPEATS`, agent/screens-3-rows 22c3526a; his mail of Dec 9,
+ * 2026, 10:41 PM MT): "The word on a row of kind frame: \"mirror\" (an odd count of lengths, 2 * floor(times / 2) +
+ * 1, every other one turned over, evenly shared, none cut) or \"tile\" (... max(1, round(length / (run * scale))),
+ * each stretched alike, none cut). No word = today. An ill word is said in the faults and left unread."
+ * The lead's ruling of Dec 9, 2026, 11:44 PM MT (kt25): "I ruled MIRROR on panel.frame ..., a working look under the
+ * guard; ... the word on the row of register.json is yours, or his with your written yes."
+ * The word is a bind's (assets-src/ui-kit/binds.json), carried to the row of kit.json and of the register as it is
+ * said; this script types no row's word. It refuses the word on a row that is no frame and a word that is none of
+ * REPEATS, where the composer would only say a fault and draw the one stretch. tests/world/kit/ui_kit.repeat.test.ts
+ * holds the list against the composer's own where his file exports it.
+ */
+export const REPEAT_KEY = 'repeat';
+export const REPEATS = ['mirror', 'tile'];
+export function repeatOf(name, kind, said) {
+  if (kind !== 'frame') throw new Error(`${BINDS}: ${name} says ${REPEAT_KEY} and is no frame (a ${kind})`);
+  if (!REPEATS.includes(said)) throw new Error(`${BINDS}: ${name} says the ${REPEAT_KEY} ${JSON.stringify(said)}, none of ${REPEATS.join(', ')}`);
+  return said;
+}
+
+/**
  * KIT 121. TWO WORDS MORE OF A BIND, for the pieces the hands made (the lead's order of Dec 9, 2026, 2:26 PM MT).
  * (1) A piece MADE ANEW of the record's picture WITH ENDS OF ITS OWN (the card's ribbon: the record's `ribbon.card`, a
  * fault of its long run, made again by assets-src/ui-ribbon-card/make.py with wider ends) says CUT_ANEW and says its
@@ -1656,6 +1678,8 @@ export function take(root = ROOT, rev = 'origin/main') {
     else for (const k of CUT_ANEW_KEEPS) if (b[k] !== undefined) throw new Error(`${BINDS}: ${bound} says a ${k} of its own, and is no piece made anew of the record's picture (${CUT_ANEW})`);
     for (const key of BOUND_KINDS[boundKind]) { const said = b[key] ?? (drawnAnew && DRAWN_ANEW_KEEPS.includes(key) ? rows[bound][key] : undefined); if (said === undefined) throw new Error(`${BINDS}: ${bound} is a ${boundKind} with no ${key}`); row[key] = said; }
     if (boundKind === 'frame' && b.middle !== undefined) row.middle = b.middle;
+    // KIT 128. How the runs of a frame are laid where its box is longer than the painted run (REPEAT_KEY), as the bind says it.
+    if (b[REPEAT_KEY] !== undefined) row[REPEAT_KEY] = repeatOf(bound, boundKind, b[REPEAT_KEY]);
     // KIT 121. How a picture drawn anew in the record's place is laid, where that is not of its picture: the record's row's own.
     if (drawnAnew) for (const k of DRAWN_ANEW_KEEPS) if (rows[bound][k] !== undefined) row[k] = rows[bound][k];
     // The words the painter lays a seat by (`seatOf`): its numbers as the bind writes them, the plates as the script names them.
@@ -2151,6 +2175,7 @@ export function build(root = ROOT, given = {}) {
     if (kind === 'frame') out.slice = row.slice;
     if (kind === 'plate') out.caps = row.caps;
     for (const k of CARRIED) if (row[k] !== undefined) out[k] = row[k];
+    if (row[REPEAT_KEY] !== undefined) out[REPEAT_KEY] = row[REPEAT_KEY]; // KIT 128, see REPEAT_KEY
     // `seat` is ONE kind in the register, the painter's (a bind's, its words by `seatOf`). The record's own
     // `seat` of a plate (four numbers of its drawing: button.gold, button.iron, button.warn) is no word of the
     // register: carried beside the painter's it read as an ill-made seat and the painter's reader dropped the row
