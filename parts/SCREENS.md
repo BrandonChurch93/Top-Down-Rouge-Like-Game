@@ -4,7 +4,7 @@ BUILT here means "every listed piece is a painted piece of the pack": every item
 
 THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 44. TWO, not built by by-code rows not judged final alone: 2 (resume_panel, codex_armoury); the rows: icon.arrow (no status) 69 pieces, icon.plus (no status) 45 pieces. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
 
-Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3483 carried files, 144903 pieces listed, 144789 laid painted; 114 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
+Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3495 carried files, 145561 pieces listed, 145447 laid painted; 114 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
 
 | Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | controller_lost | 24 | 1405 of 1405 | 0 | 0 | every listed piece painted | - |
 | victory | 36 | 916 of 916 | 0 | 0 | every listed piece painted | - |
 | defeat | 36 | 910 of 910 | 0 | 0 | every listed piece painted | - |
-| title | 108 | 1956 of 1956 | 0 | 0 | every listed piece painted | - |
+| title | 120 | 2614 of 2614 | 0 | 0 | every listed piece painted | - |
 | main_menu | 192 | 5007 of 5007 | 0 | 0 | every listed piece painted | - |
 | resume_panel | 66 | 6232 of 6256 | 24 | 0 | 24 of 6256 listed pieces are not painted pieces | icon.arrow, by code, no status: 24 |
 | abandon_confirm | 36 | 3703 of 3703 | 0 | 0 | every listed piece painted | - |
