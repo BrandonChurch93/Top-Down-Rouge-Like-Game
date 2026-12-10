@@ -10,10 +10,8 @@
 //   A. EVERY LINED WELL WEARS THE KIT'S ROW in its own box and no colour by code; nothing else wears it.
 //   B. In a tree whose kit holds no such row, a well stays as the file lays it.
 //
-// A STAND-IN, UNTIL THE KIT'S SHA (G2's word: "build red and green on a stand-in row of your own making INSIDE
-// THE TEST (a register copied from COMMITTED with one row added)"): the register the page binds by is the
-// committed one with the row of the piece's record added, for this file alone. From the head that holds KIT 121
-// on, the stand-in goes and clause A stands on the committed register itself.
+// THE REGISTER IS THE COMMITTED ONE, as the page binds by it (from the head that holds KIT 121; before it this
+// file stood on a stand-in row of its own, which is gone).
 import '../fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -36,15 +34,6 @@ interface Record_ { part: string; file: string; kind: string; size: [number, num
 const RECORD = '../../../assets-src/ui-kit-hand/well.lined/well.lined.json';
 const record = JSON.parse(readFileSync(new URL(RECORD, import.meta.url), 'utf8')) as Record_;
 const ROW = record.part;
-
-// THE STAND-IN (see the head of this file): the committed register with the record's row added.
-vi.mock('../../../src/ui/kit-register', async (theReal) => {
-  const real = await theReal<typeof import('../../../src/ui/kit-register')>();
-  const fs = await import('node:fs');
-  const r = JSON.parse(fs.readFileSync(new URL('../../../assets-src/ui-kit-hand/well.lined/well.lined.json', import.meta.url), 'utf8')) as Record_;
-  const row = { file: r.file, size: r.size, kind: r.kind, slice: r.slice, slice_pt: r.slice_pt };
-  return { ...real, COMMITTED: { ...real.COMMITTED, parts: { ...real.COMMITTED.parts, [r.part]: row } } };
-});
 
 /** How many faults a red test shows of all it found. */
 const SHOWN = 12;
@@ -83,6 +72,8 @@ describe('the lined well is laid from the kit on Settings', () => {
     const row = COMMITTED.parts[ROW];
     expect(row?.kind).toBe(record.kind);
     expect(row?.slice).toEqual(record.slice);
+    expect(row?.slice_pt).toBe(record.slice_pt);
+    expect(row?.size).toEqual(record.size);
     const all = bound();
     expect(all.length).toBeGreaterThan(0);
     const held = FAMILIES.map((family) => all.filter((b) => b.family === family).reduce((n, b) => n + b.was.length, 0));
