@@ -8,6 +8,60 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 10, 2026, 5:10 AM MT, ONE HEAD: the baked record anew over abf86aae (bod168), the sight's glint (bod166), the Phial's record (BOD165), the thaw's sheets (bod162), the dead heading (ct48)
+
+HEAD: the commit of this entry on agent/world-bodies-hold-end. The code under it is e0a65dcfb538bae8c42250dbbfd1a4ced43ede9e; this entry adds no code.
+Under it: main 817cc4b7e9933ebde92fd85ac76a8306f95982e7, merged by 630bda66.
+
+MEASURED on e0a65dcf, tree clean, alone, niced, 5:00 to 5:09 AM MT:
+- tsc --noEmit: 0.
+- tests/world/bodies: 109 files, 109 passed; 1857 tests passed, 53 skipped, 0 failed.
+- tests/world/sheets, tests/engine-math.test.ts, tests/no-clock.test.ts: 26 files, 23 passed, 3 failed; 341 tests, 338 passed, 3 failed.
+- The 3 reds: tests/world/sheets/baked.test.ts, held.test.ts, passed.test.ts. Each names assets-src/body-la1-battering-rammer or assets-src/body-la1-great-barrel (the giants' painter's b35ebd5a, merged by ee0ad758): their sources are newer than this tree's pack. The pack is Q1's alone to commit. No file of mine is named.
+- tests/scenes/level/seam-marks.test.ts, tests/world/marks/status-row-rest.test.ts, tests/scenes/level/lord-mark-under-body.test.ts, tests/scenes/level/bar-over-body.test.ts: 4 files passed, 17 tests passed.
+- npm run build: 0.
+- Free space: 1,563 MB at the start, 1,562 MB at the end.
+NOT RUN: the whole npm test; any test on the tree of abf86aae but the one named below.
+
+THE BAKED RECORD (bod168; O2445, O2288):
+- a27f026c (RED): assets-src/body-common/proof/baked-ledger.json made anew by `baked-proof.py ledger baked --of abf86aae375cfc7bd694941b65e8aecec0221768 <folder>`. The two files public/assets/la1/pack.json and pipeline/PICTURE-MEMORY.tsv of abf86aae were read by gh api, no fetch, no checkout.
+- MEASURED from them: la1 182,527,184 B (before 186,786,128 B); peak 292.2 MB (before 295.2 MB); 15 of 16 parts hold fewer bytes; all 16 are baked.
+- The side before stays in the record as `bakedBefore` (tree 1fe4ea41). The `two` side is NOT made anew.
+- MEASURED red: the test of 6f79c3da (no more bytes than the record) on this tree's pack with the new record: 1 failed, 26 passed of 27 (body-la1-boar-raider 456192 over 454080).
+- e0a65dcf: tests/world/bodies/baked.test.ts l.283 on: a part's bytes are the record's or the record's before, and all parts of one pack are of one lay.
+- MEASURED, single file: 27 of 27 on this tree's pack; 27 of 27 with abf86aae's pack.json laid over it (not committed).
+- MEASURED mutations: one part of the lay before in his pack: 1 failed of 27; one part 4096 B more: 1 failed of 27.
+- PICK: the sheets' builder's pick (no more bytes than the record) is left: it is red on my own tree until his pack lands. Reason: a rev must be green on its own tree and on his.
+
+THE SIGHT'S GLINT (bod166; O2576, O2587): 446d0789 (RED, 3 of 5 failed), 38b6f9a8 (cure), 6625aa0d (tools), bffb58c3 (sheet).
+- Files: src/world/bodies/sight.ts (new), regular.ts, clip.ts; tests/world/bodies/sight-glint.test.ts (6 tests).
+- MEASURED on LA1.2, seed 20261202: wide body 248 tell at steps 10998 to 11043; upright phone body 209 at 11385 to 11430. Shapes of the glint counted before the key 0, on the key 6. 8 pairs of stills differ, 6 are one picture.
+- PICKS: no glint on a held or a dead body. The key is the part's own `sight_key`. r is half `shotDiameter_L` of 'Single Bolt, Skirmisher' times the body's scale. The place takes the key's lean (O2587). No part borrows another's measure.
+- NOT DONE: the elite Crossbowman (no measure in my part) and the tougher one (the knight's painter's release.json at 39755881 is not on this tree) lay no glint.
+- A fresh eye would fault: flicker or pop (the glint comes in one step); one thing reads as another (a pale dot by the head); flat material; no approved picture to match. NOT LOOKED AT: iPad, sideways phone, a film.
+
+THE PHIAL'S RECORD (BOD165; O2574): 1a0e88a4, 56ad6bf0, a5b1d9e5. tests/world/bodies/ice-phial.test.ts l.90 holds again.
+- MEASURED 3:24 to 3:58 AM MT, software drawing, held bodies and all over tint (median, 95th): wide 41 of 42, 1.041, 1.103; upright phone 39 of 40, 1.031, 1.023; sideways phone 59 of 60, 1.037, 1.028; stand-ins 161 of 161, 1.162, 1.144.
+- Marks: 24 pairs of stills differ, the least by 6708 px.
+- SAID: one vitest file ran beside the marks' stills at about 3:16 AM, not beside the Phial's timing.
+
+THE THAW ON STORED RIDES (bod162; O1222): 6f79c3da, ec44f446. Four sheets in assets-src/body-ice/proof/, thaw-ride-measures.json.
+- wide judged/la1-5-none-seed-20261202-wide.json step 36155 (80 held); iPad judged/la1-10-all-seed-20261203-ipad.json step 41582 (56); upright phone judged/la1-5-none-seed-20261202-phone-upright.json step 29488 (87); sideways phone step 34266 (63).
+- MEASURED: 168 pairs differ, 7 calm pairs are one picture.
+- NOT DONE: the iPad's first body is on no sheet (4,173,261 B, the limit is 3,000,000 B).
+- NOT DONE: the sheet of the hold's end made anew on main 817cc4b7: it came to 3,006,191 B and was not kept. The sheet of main 988badfc stays.
+
+THE DEAD HEADING (ct48): bba3ab60, tests/world/bodies/sweep.test.ts, 30 of 30. Not red first on the painter: regular.ts l.284 read `item.angle` already. MEASURED mutation: 1 of 30 failed ("expected 1 to be -1").
+
+PICKS OF MY OWN PIECE (rule 24):
+- O2504: the tint stays, ice.ts is not changed. Reason: the look waits on the look sample (b5). The Phial's sheets show the three ways.
+- O789: the stills ride the window's own cap row (`pageRowOf`).
+- The contract builder's pick on a dead item's `stateSince` and `until`: no painter of mine reads them.
+
+NOT TAKEN UP in this head: O421, O1022, O1216, O1242, O1534, O1535, O1607, O1995, O1448, O2633.
+NOT DONE: the knight's painter's ask of 5:07 AM MT (one run of the outline judge once his three heads are packed): it waits on that pack.
+MANIFEST and the stored rides: not moved by me. Takes: none in this stretch.
+
 ## Dec 9, 2026, 10:57 PM MT, THE THAW ANSWERED ON THE SCENE'S OWN ITEM, THE HOLD'S END TOLD IN THE LEVEL, A CURE UNDER REDUCE MOTION: NOT HANDED IN, IT WAITS ON B2's MAIN (the lead's bod162 of 9:12 PM, bod164 of 10:32 PM MT)
 
 HEAD ef0cbf8ce0f124bb10574351c94f871007e0bf26 on agent/world-bodies-hold-end, PUSHED 10:56 PM MT, NOT HANDED IN.
