@@ -3,6 +3,14 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## JOURNAL AFTER dd219d48 (branch agent/la5-heading)
+
+- 4:41 PM MT, Dec 10, 2026 (clock read by the shell), 5529 MB free. My turn was ended at about 4:22 PM MT, at the start of the
+  stored rides' run. The run went on alone and ended. PLAYED on dd219d48 (tests/capture/players-ride.test.ts,
+  MEASURED): 35 tests, 34 passed, 1 failed. The one is judged/la1-10-all-seed-20261203-ipad.json: 179 of 186
+  checkpoints equal, it parts at checkpoint 180. Which commit of mine moves it is UNKNOWN yet; read next.
+  The lead's ld178a (4:40 PM MT) lists dd219d48 in the place of 89fbdf36.
+
 ## THE SLED'S HEADING, THREE READINGS OF THE ELITES, AND MAIN caf5e0f3 MERGED WITH ITS THREE KNOTS CURED; branch agent/la5-heading
 
 Written 4:21 PM MT, Dec 10, 2026 (clock read by the shell). The journal below holds the first piece. This is the close.
