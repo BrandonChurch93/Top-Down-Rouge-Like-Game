@@ -98,7 +98,6 @@ const KEPT: Record<string, number> = {
   'tests/app/hand-ahead-file.test.ts': 1,
   'tests/app/hand-ahead.test.ts': 6,
   'tests/app/lift-choice.test.ts': 7,
-  'tests/app/map-focus.test.ts': 12,
   'tests/app/tap.test.ts': 5,
   'tests/app/touch-chase.test.ts': 14,
   'tests/app/touch-rows.test.ts': 10,
@@ -117,9 +116,7 @@ const KEPT: Record<string, number> = {
   'tests/ui/carried-blanks.test.ts': 4,
   'tests/ui/chest-show-edge.test.ts': 1,
   'tests/ui/chest-show-look.test.ts': 10,
-  'tests/ui/code-marks.test.ts': 1,
   'tests/ui/compose-treatment.test.ts': 3,
-  'tests/ui/dead-words.test.ts': 2,
   'tests/ui/part-edges-size.test.ts': 1,
 };
 
