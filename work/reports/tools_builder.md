@@ -1,5 +1,107 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## TWO ROWS OF THE KEEPER'S LIST THAT WAITED ON THE TOOLS, BUILT: O328 (THE SEAMS' LEDGER NAMES WHERE EACH SEAM'S TESTS ARE) AND O1255 (THE HOST CHECK HOLDS EVERY PICTURE OF THE BUILT SITE AGAINST THE DATA'S LINE) (Dec 10, 11:17 to 11:31 AM MT)
+
+Why: the lead's tb175 (11:14 AM: "take the next open row of the tools from the keepers list"). The keeper's rev
+253 (written 11:04 AM, read by gh api at his head dd270ad8, no pack) names ten rows as mine, none of which waits
+on me (O151, O152, O153, O222, O1179, O1557, O1561 not owed; O387 and O1934 on the lead; O1932 on the owners).
+Two rows of other owners' lists wait on the tools' builder by their own words: O328 and O1255 (O1254's last
+part is O1255).
+The code: agent/tools-ledger-sides 57fc3fceae8d5b4139e6a1bd63a9916bb87471f6, three commits over main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c: RED e1f66750eabfb1ef096412f8676c8156200bb044 (the tests alone),
+bb95df087175d4385029821c823a258b0418f30e (O328), 57fc3fce (O1255). Files, all mine: tests/tools/seams-ledger.test.ts
+(new), tests/tools/hostcheck.test.ts, tools/seams.mjs, tools/hostcheck.mjs, tools/store-seams.tsv.
+src/data/MANIFEST.json did not move. It changes no file of src, so the page step is not owed on it.
+
+### 1. O328: the ledger said "no test is titled M12.10 yet" beside tests that stood on main
+
+What the row said: l.28 and l.29 of tools/store-seams.tsv name no proof of M12.10 (Layout) and M12.11 (Input)
+and say no test is titled so, while tests/app/store-seams.test.ts opens tests under those titles.
+What I found (MEASURED by reading tools/lib/gate2.mjs, readM12): the gate finds a seam's tests by their titles
+("M12.<n>: ...") in npm test and never reads a note of a `none` row, so the two seams were read by the gate as
+their tests stand; the fault was the ledger's words alone, and no test held them. The same staleness stood in
+row 9 (the sound's test "is on agent/sound ... when it lands": tests/sound/engine.test.ts holds it on main), and
+rows 3, 4, 5 and 17 named no file though their tests are in the tree.
+
+Built:
+- tools/store-seams.tsv: the notes of rows 3, 4, 5, 9, 10, 11 and 17 name the test files that hold the seam's
+  titles, in the form row 13 already had. No `how`, no `proof`, no `opens`, no `due` changes: no line of the
+  gate reads differently.
+- tools/seams.mjs: `seamsTitled(text)` (the seams a test file is titled for) and `noteFaults(ledger, tests)`.
+- tests/tools/seams-ledger.test.ts, 8 clauses, 60,000 ms named: the three rules on made-up rows, then this
+  tree: the tests of Layout and Input are where the row says, and the ledger has no fault in its notes.
+
+PICK (marked at `noteFaults`; work/OWED.md, row O328, names the two lines and no rule for a note): three
+rules, each on what the ledger itself says. (1) A row with no proof of its own whose seam has tests names at
+least ONE of their files: one and not each, so an owner's second test file reddens nothing in a folder he
+cannot write. (2) A test file a note names holds a title of that seam. (3) No note says "no test is titled".
+The tools' own tests (tests/tools) are not read for titles: theirs are made-up rows.
+
+MEASURED:
+- RED e1f66750: `npx vitest run tests/tools/seams-ledger.test.ts tests/tools/hostcheck.test.ts`: exit 1, "Test
+  Files 2 failed (2)" (seamsTitled is not a function; SHIPPED_SIDE not exported).
+- main's ledger through `noteFaults` (a script of mine, /tmp): 9 faults (rows 3, 4, 5, 9, 10 twice, 11 twice,
+  17). The head's: none.
+- A trial of the test, never committed: rule 3 made deaf: 1 red ("no note says that no test is titled so");
+  restored, `git status --porcelain` 0 lines.
+- THE JOIN WITH O387 (ca95c053, in the round, which adds a second row of seam 12 to the same ledger):
+  `GIT_NO_LAZY_FETCH=1 git merge-tree --write-tree 57fc3fce ca95c053` exit 0, no clash; the merged ledger read
+  through `noteFaults`: no fault, 21 rows of seven cells. With 7c47e911 (the rings): exit 0, no file shared.
+
+### 2. O1255: the host check holds every picture of the built site against `shipped_picture_side_max_px`
+
+The row: addendum 028, rule 7, its end ("The host check then holds every picture of the built game against
+it"); not built since Dec 4. Until now the host check read the LONGEST picture alone, against the plan's own
+4096 px (game-plan/STORES.md l.175, `sprite_sheet_side_max_px`); that line stands, unchanged.
+
+Built in tools/hostcheck.mjs:
+- `SHIPPED_SIDE` (the setting's name; addendum 028 rule 7: "they read it by name"), `PICTURE_ENDINGS`, `icoSize`
+  (an icon file by its largest picture), `pictureOf(rel, bytes)`, `shippedSideLine(settings, provenance, site)`,
+  `shippedSideFaults`, `shippedSideWords`; `checkSite` gives `pictures` (every picture by its header) and
+  `picturesNotRead`.
+- The command says one line and a FAULT line a picture, counts each as a fault (exit 1), and writes the line
+  into out/work/hostcheck/hostcheck.json as `shippedPictureSide`. The number is read from src/data/settings.json
+  by its name and its place from src/data/provenance/settings.json: none is typed, in the code or in a clause.
+- Only the game's own build is held (not `--dir <another site>`), as the plan's size lines are.
+- tools/store-seams.tsv, row 2's note names the line (the host check is seam 1's and seam 2's command, so a
+  picture over the line turns M12.1 and M12.2 FAIL in a gate).
+- tests/tools/hostcheck.test.ts: 7 clauses more (24 in all), the last reads every picture under public/.
+
+PICKS (marked at `shippedSideLine`; kit/addenda/028-the-largest-side-of-a-shipped-picture.md l.32, rule 7):
+a picture as long as the line passes ("wider or taller than" is strict); where the data holds no such number
+the line says so and fails nothing, as the plan's size lines do; a file with a picture's ending that no reader
+of the check reads (.avif, .ktx2, .basis today) is NOT held and is a FAULT, not a silence; a file drawn from
+lines (.svg) is not read.
+
+MEASURED (each alone, nothing of the build's tools beside):
+- `npx vitest run tests/tools/hostcheck.test.ts tests/tools/seams-ledger.test.ts tests/tools/build-licence.test.ts
+  tests/tools/review.test.ts tests/tools/seams.test.ts`: exit 0, 5 files, 68 tests; the clause of public/ 3.7 s.
+- A trial of the test, never committed: the line's `>` made one pixel deaf: 1 red ("fails a site for one
+  picture a pixel longer"); restored.
+- `nice -n 15 node tools/hostcheck.mjs` on 57fc3fce, clean (a clean build, then every check), 11:29:05 to
+  11:29:49 AM, 44 s, exit 0: "dist/ holds 1013 files, 160878186 bytes"; "addendum size line, the longer side of
+  every picture of the built site: passed. Measured: 398 pictures read, the longest 2048 px
+  (assets/la1/la1-19.webp); 0 longer than the line; 0 with a picture's ending that this check cannot read.
+  kit/addenda/028-the-largest-side-of-a-shipped-picture.md l.11, setting shipped_picture_side_max_px = 2048 px.";
+  "PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- THE FAIL, on that dist/ with two trial files laid in it (dist/ is the built folder, tracked by nothing; a
+  PNG's head one pixel longer than the data's line, and a file ending .avif): `node tools/hostcheck.mjs
+  --no-build`, 11:30 AM, EXIT 1: "... not passed. Measured: 399 pictures read, the longest 2049 px
+  (assets/trial-long.png); 1 longer than the line; 1 with a picture's ending that this check cannot read";
+  "FAULT assets/trial-long.png  2049x1  (longer than 2048 px)"; "FAULT assets/trial.avif  (a picture's ending;
+  its size is not read, so it is not held to the line)"; "FAIL. 2 faults". dist/ removed after; disk 1,911 MB.
+
+### 3. The whole of the head
+
+MEASURED on 57fc3fce, clean tree, alone:
+- `node tools/pre-push.mjs`, 11:25:53 to 11:28:49 AM, 176 s, exit 0, "PASS: the push may go": tests/tools 41
+  files, 766 tests; tests/sim/contract 123 files, 907 tests; the guards 4 files, 47 tests; the data set EQUAL.
+- `npx tsc --noEmit` exit 0 (11:24 AM, on the tree of 57fc3fce before its commit, the same bytes).
+- `npx vitest run tests/*.test.ts` 8 files, 62 tests, exit 0.
+- pushed; `git ls-remote` equals; compare with main: ahead 3, behind 0, the five files.
+NOT RUN: the whole npm test, any gate (so M12.1 and M12.2 read through a gate with the new line: NOT MEASURED;
+`npm run seams` not run on this head), tests/tools/build-same.test.ts, a real device.
+
 ## THE TWO ROWS OF THE GIANTS' PAINTER BUILT (A RING THROUGH AN EAGER LIST FOUND WITHOUT A BUILD; THE BUILT PAGE OPENED FOR A HEAD THAT MOVES A READ); THE QUICK LIST ON THE APP BUILDER'S ONE HEAD GREEN; O459'S WALK; WHAT WAITS (Dec 10, 8:54 to 11:10 AM MT)
 
 Why: the lead's tb174 (9:50 AM: "TWO ROWS of kit/REQUESTS.md from the giants painter go to you ... a test that
