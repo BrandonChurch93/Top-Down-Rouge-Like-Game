@@ -8,7 +8,10 @@
 // its last hit is over: `blasts` of fireball.ts and comet_flail.ts (sent at the cast, hit at the landing),
 // `bolts` of thunder_bell.ts (sent on the tick they land; live for the hit span; the last row's jump a gap
 // later), `dives` of storm_falcons.ts (sent when the dive starts; hit at its end), `bolts` of
-// stormward_snares.ts (sent at the snap; its jumps a gap later each).
+// stormward_snares.ts (sent at the snap; its jumps a gap later each); and the `dives` of the_wild_hunt.ts,
+// which storm_falcons.ts's `flock` keeps in a list of the slot's own under `flock` (the_wild_hunt.ts l.153
+// to l.156). the_wild_hunt.ts sends arrows too (held by launch_values.test.ts, F-b): its bed stands the
+// arrows' bodies apart, and of that file the hits on the dive's body alone are read (the bed's note).
 //
 // THE RIDE: the bed's bodies stand still; the first tick the slot holds a record is waited for; a hand is
 // then laid once (and the bed may add a body: thunder_bell.ts, a body in the live circle); THE WINDOW runs
@@ -99,8 +102,32 @@ const snare: Bed = {
   },
 };
 
+/**
+ * the_wild_hunt.ts: the dive's body behind the knight, half the reach of the flock's aim away, of the form
+ * `elite` (BALANCE-weapons.md l.73: the flock's aim takes it first); and, apart from the bed's bodies, as many
+ * plain bodies as the row has arrows ahead of the knight and nearer (the_wild_hunt.ts l.59: with no mark the
+ * arrows aim at the nearest, one a body; they fly away from the dive's body). The first dive's strike marks
+ * its body (l.1122), and the arrows loosed from then on aim at it: every one of them is loosed after the hand,
+ * so the first hit on the body after the window is one sent after the hand, a dive's or an arrow's.
+ * Should a round of the data bring such an arrow to the body before the first dive's record is gone, clause
+ * (1) goes red on it and the bed is to be laid anew: it cannot go green by it.
+ */
+const hunt: Bed = {
+  first: (fx) => {
+    const way = forward(fx);
+    const far = settingNumber('aim_reach_strongest_L') * HALF;
+    const arrows = settingNumber('f_wildhunt_arrows');
+    for (let i = 0; i < arrows; i++) still(fx, (way.x * far * (i + 1)) / (arrows + 1), (way.y * far * (i + 1)) / (arrows + 1));
+    return [still(fx, -way.x * far, -way.y * far, 'elite')];
+  },
+};
+
 interface Thing {
   id: string;
+  /** Where the list is not the slot's own: the object of the slot that holds it. */
+  under?: string;
+  /** True where the file sends other things too: the hits on the bed's bodies alone are read. */
+  aimed?: true;
   /** The list of the slot that holds the records; true where a record's circle stands on the record's own place for its whole life. */
   key: string; fixed: boolean;
   rows: CheckRow[]; bed: Bed;
@@ -114,13 +141,19 @@ const THINGS: Thing[] = [
   { id: 'thunder_bell', key: 'bolts', fixed: true, rows: both('thunder_bell'), bed: bell, speed: false },
   { id: 'storm_falcons', key: 'dives', fixed: false, rows: both('storm_falcons'), bed: ahead('aim_reach_strongest_L'), speed: false },
   { id: 'stormward_snares', key: 'bolts', fixed: true, rows: [fusionRow('stormward_snares')], bed: snare, speed: false },
+  { id: 'the_wild_hunt', under: 'flock', key: 'dives', fixed: false, rows: [fusionRow('the_wild_hunt')], bed: hunt, speed: false, aimed: true },
 ];
 /** The file whose rows differ in their push. */
 const PUSHES = 'fireball';
 
 /** A record of a slot: the tick it was made (`born`, or `cast` in fireball.ts). */
 type Kept = { born?: number; cast?: number; x: number; y: number };
-const kept = (fx: WeaponFixture, key: string): Kept[] => (fx.slot.own[key] ?? []) as Kept[];
+/** The records of a thing: the slot's list, or the list of that name in the slot's own object `under`. */
+function kept(fx: WeaponFixture, t: Thing): Kept[] {
+  const held = t.under === undefined ? fx.slot.own : fx.slot.own[t.under];
+  const own = typeof held === 'object' && held !== null && !Array.isArray(held) ? held : {};
+  return (own[t.key] ?? []) as Kept[];
+}
 const madeAt = (k: Kept): number => k.born ?? k.cast ?? Number.NaN;
 
 /** One ride. */
@@ -141,18 +174,18 @@ function ride(t: Thing, row: CheckRow, lay: (fx: WeaponFixture) => void): Ridden
   const fx = weaponFixture(t.id, row.rank, row.form);
   const bodies = t.bed.first(fx);
   const within = bound(fx);
-  while (kept(fx, t.key).length === 0 && within()) run(fx, 1, liftMarks);
+  while (kept(fx, t).length === 0 && within()) run(fx, 1, liftMarks);
   lay(fx);
   bodies.push(...(t.bed.added?.(fx, bodies) ?? []));
   const laidAt = fx.state.clock.tick;
-  const blows = (from: number) => fx.hits.slice(from).filter((h) => h.kind !== 'status' && h.weapon === t.id);
+  const blows = (from: number) => fx.hits.slice(from).filter((h) => h.kind !== 'status' && h.weapon === t.id && (t.aimed !== true || bodies.some((b) => b.id === h.enemyId)));
   const out: Ridden = { laidAt, lastAt: laidAt, old: [], later: Number.NaN, widths: [], left: [], pushes: [] };
-  while (kept(fx, t.key).some((k) => madeAt(k) < laidAt) && within()) {
+  while (kept(fx, t).some((k) => madeAt(k) < laidAt) && within()) {
     const sent = fx.hits.length;
     const tick = fx.state.clock.tick;
     // The records made before the hand, as they stand before this tick: a circle is theirs when it starts on
     // the tick one of them was made and, where the record's place is fixed, stands on it.
-    const olds = kept(fx, t.key).filter((k) => madeAt(k) < laidAt).map((k) => ({ at: madeAt(k), x: k.x, y: k.y }));
+    const olds = kept(fx, t).filter((k) => madeAt(k) < laidAt).map((k) => ({ at: madeAt(k), x: k.x, y: k.y }));
     run(fx, 1, liftMarks);
     for (const h of blows(sent)) out.old.push([h.tick, bodies.findIndex((b) => b.id === h.enemyId), h.amount]);
     for (const s of fx.state.shapes) {
