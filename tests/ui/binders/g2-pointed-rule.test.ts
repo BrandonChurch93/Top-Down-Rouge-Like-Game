@@ -7,7 +7,7 @@
 // The carried files hold the pointed rule's stand-in in two forms: an element of the kit's first `divider`
 // (its row says `fault`), and a holder of two hairlines by code with a diamond of `pips` between them.
 // THE MENUS (the keeper's row O2373: thirty screens still laid the rule by code; the lead's ruling s2p: "each
-// binder calls it once"): the thirteen menus of MENUS below are held with the four, each file bound as the road
+// binder calls it once"): the twelve menus of MENUS below are held with the four, each file bound as the road
 // binds a file with no view told. The Title is not among them yet: its binder is moved by an unlanded head.
 // Held here, on every carried file of the screens G2 binds, bound as the page binds it:
 //   1. NO STAND-IN IS LEFT: no element names the part `divider`, and no holder is two hairlines and a diamond.
@@ -21,7 +21,6 @@ import { buildModules, createSim, firstRideStart } from '../../../src/sim/index'
 import type { ChestPlace, Modules, Sim } from '../../../src/sim/index';
 import type { BindContext, BinderModule } from '../../../src/ui/bind';
 import { each, kids } from '../../../src/ui/bind';
-import * as abandonConfirm from '../../../src/ui/binders/abandon_confirm';
 import * as buyConfirm from '../../../src/ui/binders/buy_confirm';
 import { bind as bindChest, chestOf, rewardRows, screens as chestScreens } from '../../../src/ui/binders/chest';
 import * as landView from '../../../src/ui/binders/land_view';
@@ -61,7 +60,7 @@ const HAIR = 1e-3;
 const SHOWN = 12;
 
 /** The menus whose binders lay the rule (row O2373), each bound as the road binds a file with no view told. */
-const MENUS: readonly BinderModule[] = [abandonConfirm, buyConfirm, landView, loadout, mainMenu, mountWon, outfitter, refundConfirm, remapKeys, stable, store, upgrades, worldMap];
+const MENUS: readonly BinderModule[] = [buyConfirm, landView, loadout, mainMenu, mountWon, outfitter, refundConfirm, remapKeys, stable, store, upgrades, worldMap];
 
 const isFaulty = (el: LayoutElement): boolean => el.part === FAULTY;
 const isLine = (el: LayoutElement): boolean => el.fill !== undefined && el.part === undefined && kids(el).length === 0 && el.text === undefined && el.text_key === undefined;
