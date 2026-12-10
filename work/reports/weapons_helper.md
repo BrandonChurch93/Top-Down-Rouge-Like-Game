@@ -2,6 +2,58 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## A CONTROL'S ROLE READ OFF WHAT THE PAGE DREW (O73, O202), LENT TO THE SCREENS APP BUILDER (Dec 10, 2026, 2:59 AM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. No stored ride moved, none stored by me. Line
+agent/weapons_helper-lent, over my head 6121c6af95f03db5773f1b6fa52265ecfed271f0. Nothing played, no credit spent.
+
+WHY: the carried file holds no control a binder makes (the Settings' rows `setting:*`, the remap's `slot:*`), so
+`roleOn` answers null for them and their press sounds iron whatever they are. What the page composed holds every
+control it drew.
+
+WHAT IS MINE AND COMMITTED (src/app/sound-signals.ts, tests/app/sound-signals.test.ts alone):
+- `export interface Drawn { id: string; role?: string }` and
+  `export function roleAmong(controls: readonly Drawn[], control: string): string | null`: the role of the control
+  of that id among those drawn; null where none has the id, where it has no role, where its role is ''.
+- `roleOn(file, control)` stays: the reader of a core no page stands over.
+- The failing tests first, each a commit of its own: bb5dc19e48 ("roleAmong is not a function", 2 failed) and
+  222d0f204e (a role told '' answered '', 1 failed). Green: e26037ce9b, 485fea45e5.
+
+THE LINES THAT ARE NOT MINE TO LAY (the patch is by mail, role-lines.patch: it holds the core's lines of the
+section below AND these):
+- src/ui/compose.ts, 2 lines. In `interface Control`, after `aside: boolean;`:
+  `role?: string;` with its doc. In `compose`, in the `found.map` that makes the controls, after
+  `aside: ASIDE_ROLES.includes(f.el.role ?? ''),`: `role: f.el.role ?? '',`.
+  It is OPTIONAL by need: a required `role` breaks the fixture of tests/ui/cross-fade.test.ts l.26 (MEASURED: tsc
+  red with it required, 0 with it optional).
+- src/app/core.ts, 2 lines over the lines of the section below. In `CoreOptions`, after `sounds?: SoundSession;`:
+  `roleOf?: (control: string) => string | null;`. The watch's reader of the role becomes
+  `role: (on, control) => (options.roleOf !== undefined ? options.roleOf(control) : on.moment === null ? null : roleOn(loadedLayout(on.id, on.moment, lay.family, store.textSizePct()), control)),`
+- src/app/game.ts, 2 lines: `import { roleAmong } from './sound-signals';` and, inside `createCore({ ... })` (l.277
+  on main), `roleOf: (id) => roleAmong(composed?.controls ?? [], id),`. STATED, not run: `let composed` is
+  declared at l.388, under the call; the arrow reads it at a press alone, and no press comes before the page is
+  made. If a press can be taken before l.388 has run it is a fault of the kind the door had (7c9df968): move the
+  declaration over the call rather than guard it.
+
+MEASURED on my head 485fea45e5 with nothing laid (core.ts and compose.ts byte for byte main's, `cmp`), each file alone:
+- `npx tsc --noEmit -p tsconfig.json` exit 0.
+- tests/app/sound-signals.test.ts 25 passed; tests/app/sound-door.test.ts 12 passed; tests/no-clock.test.ts 2 passed.
+
+MEASURED with the lines of compose.ts and core.ts laid on my machine, NOT COMMITTED, each file alone:
+- tsc exit 0, with the test below in the tree.
+- tests/app/sound-lines.test.ts, the variant by mail (sound-lines-role.test.ts): 7 passed, 77.4 s (the one taken
+  before: 36.8 s; it composes the page at every press where the other read a file held). Its core is made with
+  `roleOf: (control) => roleAmong(composed(core).controls, control)` and its `press()` loads no layout. The same
+  places and presses (63 and 1,819; 45 and 1,368); 26,113 signals where there were 25,905: the 208 more are STATED
+  to be the controls the binders make, now told by their role, NOT counted one by one. The same 9 lines unsent.
+  Its longest road 35.1 s under a limit of 240,000 ms.
+- tests/app/core.test.ts 7, tests/app/no-dead-control.test.ts 6, tests/ui/cross-fade.test.ts 5: all passed.
+
+NOT RUN: the whole npm test, the whole build, tests/app/page-check.mjs, any ride list, anything in a browser, the
+game.ts lines (not compiled this time: the page's file is not mine and was not touched), the other nine files of
+the core's list of the section below with the role lines laid.
+UNKNOWN: what the 77 s of the variant cost on the machine that makes the whole runs.
+
 ## THE SCREENS' SIGNALS TO THE SOUND (O73, O202), LENT TO THE SCREENS APP BUILDER: TWO MODULES AND THE LINES OF THE CORE (Dec 10, 2026, 2:47 AM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. No stored ride moved, none stored by me. On main
