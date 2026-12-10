@@ -8,6 +8,18 @@
 - NOT A FAULT, RULED R51 at 4:16 PM MT: the gold ring stands where the plan puts it (GAME-PLAN-systems.md l.347), in front of the rider, not over the helm.
 - A WORKING PICK FOR HIS EYE (added Dec 9, 2026, 10:20 PM MT, kp9, row O1889): HIS FLASH AT A HIT IS LAID IN THE DATA'S `HitFlash_rgb`, the warm white of every foe's pulse (addendum 047), no longer pure white. Brandon's to refuse: one word of `src/world/rider/index.ts` (`riderPlan`, `flashRgb`) sets it back. The sheet: `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, computer and upright phone - 1910x1814.jpg`. Two sheets more (kp12, Dec 9, 2026, 11:10 PM MT): `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, iPad and sideways phone - 1910x1938.jpg` and `assets-src/rider/proof/Dusk Knight - the knight at a hit with Flashing off, the four windows, the same before and after the colour of the data - 2213x1956.jpg`. NAMED WITH THEM: with Flashing on the outline round the shape stays pale white beside the warm fill (does not match: two whites on one figure); with Flashing reduced the two trees are hard to tell apart at the game's size.
 
+## Dec 10, 2026, 2:52 PM MT (the clock read before this was written): THE OWNER'S WORD ON MY FIFTEEN ROWS, GIVEN TO THE KEEPER (the lead's kp30: `the keepers next row of your own piece`). WORDS ALONE, NO TAKE, NOTHING CUT
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHY: the keeper's rev 258 (`work/OWED.md` on `agent/phase2-map`, list 2.1, read by me at 2:14 PM MT) still held my fifteen rows as waiting on NOTHING, in his words because `a sorter's word that a row is a look moves no row; its owner has not said so to me` (the lead's pm180 (1) moves a row to the phase on its owner's word). Nothing of the fifteen is left that I can build by code without a take, and no take is made before Brandon's look sample (the guard of Dec 9). So the next row of my piece was a word, not a build.
+- SAID TO THE KEEPER at 2:21 PM MT (one low mail, STATED from this report's entry of 8:00 AM MT and after):
+  - WAIT ON THE PHASE, THE LOOK SAMPLE OF PHASE 3: O1570; O1571; O1648; O1649; O1650 (whether its (1) wants a new take is mine to pick AFTER the look sample, kp29); O1653; O1670; O1702; O1690 (stands by kp24 with its three named faults); O1691; O1703; O1704 (the key IS laid on the round and stands in the game's stills on 9e28bd91; kp30 (b): nothing cut before the look sample, a cure if his eye faults the size by code and no take).
+  - NOT OWED, ANSWERED BY ITS OWNER: O1692 (measured: a turn of the head, no shortfall of size); O1783 (the lead's looks, kp24 and kp25); O1784 (rule 24: the Fox's flinch left as baked).
+  - TAKEN BACK: point 4 of my mail of 2:01 PM MT (his row O2813): no coin is drawn over Vane (the entry below).
+- The mapper closes rows, not I: what he writes of them is his.
+- KP30 (the lead, 2:14 PM MT) is recorded in the entry below. MEASURED: nothing new; no code moved. MANIFEST does not move; takes none.
+
 ## Dec 10, 2026, 2:14 PM MT (the clock read before this was written): TAKEN BACK, O2813: NO COIN IS DRAWN OVER CASTELLAN VANE. WORDS ALONE, NO TAKE, NOTHING CUT, NO RIDE
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
