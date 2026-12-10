@@ -552,7 +552,20 @@ function brokenAsIs(t: string, w: Measure, room: number, by: How): Laid {
   return plainLaid(lay(t, w, room, by.pair));
 }
 
-/** dk/measure.py broken: a text element's "break" key; the words for a browser and their lines. */
+/**
+ * dk/measure.py broken: a text element's "break" key; the words for a browser and their lines.
+ *
+ * A HYPHENED WORD OF A NAME STAYS WHOLE (dk/measure.py _whole_hyphens): where that costs no line, as the record's
+ * tool has it; and at ONE LINE MORE where the element's room holds that line (`by.maxLines`, the element's `lines`
+ * and its box's height by `lineCap`) and the line more parts fewer words after a hyphen than the words as they stand.
+ * PICK (game-plan/rulings/LR496.md l.13: "A hyphened word of a name stays whole where the name has a space to
+ * break at, so a first word may stand alone over the name"; the record's tool keeps the word whole "only where
+ * that keeps the count of lines", research/round7/compose/look/boss_bar/RULES.md l.124, and the plan names no room
+ * for the line more but the got-away plate's, l.167: "the name breaks at its space and the plate grows by one line
+ * of its words"): the line more is taken wherever the element is told it and is as high as it, and nowhere else,
+ * so no carried box holds a line more than it has room for (tests/ui/line-break-hyphen-name.test.ts). The keepers'
+ * row O1844; the screens app builder's rule of Dec 10, 2026, 2:01 AM MT. To undo: take `oneMore` out.
+ */
 function broken(text: string, w: Measure, room: number, by: How): Laid {
   const t = clean(text);
   const r = brokenAsIs(t, w, room, by);
@@ -561,7 +574,10 @@ function broken(text: string, w: Measure, room: number, by: How): Laid {
     if (t2 !== t) {
       const r2 = brokenAsIs(t2, w, room, by);
       const l2 = r2[1].map(([l, x]): Line => [bare(l), x]);
-      if (l2.length === r[1].length && !same(l2.map(([l]) => l), r[1].map(([l]) => l)) && !l2.some(([, x]) => over(x, room))) return [r2[0], l2];
+      /** The lines that end after a hyphen: a word parted there. */
+      const parted = (lines: Line[]): number => lines.slice(0, -1).filter(([l]) => bare(l).endsWith('-')).length;
+      const oneMore = l2.length === r[1].length + 1 && by.maxLines !== null && l2.length <= by.maxLines && parted(l2) < parted(r[1]);
+      if ((l2.length === r[1].length || oneMore) && !same(l2.map(([l]) => l), r[1].map(([l]) => l)) && !l2.some(([, x]) => over(x, room))) return [r2[0], l2];
     }
   }
   return r;

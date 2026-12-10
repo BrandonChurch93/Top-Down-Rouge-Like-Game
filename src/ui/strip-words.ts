@@ -1037,7 +1037,7 @@ const NOTICE_BARS = (tailPlates as unknown as { notices: Record<string, string> 
 /** By such a plate, then window: the nearest a carried stud's end stands to the words' room, in the file's units (src/ui/name-plates.json `near`). */
 const NOTICE_NEAR = (namePlateRooms as unknown as { near: Record<string, Record<string, number>> }).near;
 /** What `noticePlates` is told of a sentence: as a name, and the fewest lines the record's breaker makes of it at its full size in a room of so many of the file's units. */
-export interface SentenceWide extends NameWide { linesIn: (room: number) => number }
+export interface SentenceWide extends NameWide { linesIn: (room: number) => number; partsIn?: (room: number) => boolean }
 /**
  * THE GOT-AWAY NOTICE AND ITS PLATE: THE PLATE RUNS WITH THE SENTENCE (the lead's order of Dec 6, 2026, 7:30 PM MT:
  * "the got-away notice and the banner of the boss warning by the same rule"; the rule is his ruling of 5:41 PM MT:
@@ -1108,7 +1108,10 @@ export function noticePlates<F extends { shape: string; elements: LayoutElement[
       wide = bar.box[2];
       const full = name.linesIn(wide - fullPad * HALF);
       const fewest = name.linesIn(wide - nearPad * HALF);
-      pad = fewest < full ? nearPad : fullPad;
+      // The air goes first: where the full room parts a name after its hyphen and the near room does not, on no more lines (game-plan/rulings/LR496.md l.13:
+      // "no hyphened name parted", "The air goes first; a line is added only where that does not mend it"; the keepers' row O1844).
+      const mends = fewest <= full && name.partsIn?.(wide - fullPad * HALF) === true && name.partsIn(wide - nearPad * HALF) === false;
+      pad = fewest < full || mends ? nearPad : fullPad;
       lines = Math.min(full, fewest);
     }
     if (!(lines >= 1) || !Number.isFinite(lines)) return;
