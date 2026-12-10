@@ -12,6 +12,39 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE PLAYED ROAD TO A DEFEAT RIDES BY ITS OWN COMMAND ALONE, Dec 9, NIGHT (the lead's ruling of 10:52 PM MT; his sh15a of 11:04 PM: "FIRST, alone over af44534b")
+
+Written 11:26 PM MT Dec 9 (clock read). Measured sha bda4512e60da240ae704b95967c0ba9a6d1078e3 over af44534b; the head over it adds this record alone. It moves three files, all under tests/world/sheets/: bitmaps-check.mjs, bitmaps-road.mjs, bitmaps-road.test.ts. No file the build reads, no picture, no pack: public/assets/, packs.json and pipeline/PICTURE-MEMORY.tsv are not moved. The weapon groups are NOT in it (the lead's split: they come in a second sha over this one).
+
+THE RULING: "the third road of the bitmaps check (42 minutes by your measure, 3 before) rides by its own command alone; it is in no whole list and in no closing checks of a landing."
+
+WHAT IT IS:
+- `node tests/world/sheets/bitmaps-check.mjs [windows=..]` rides the live road and the driven road alone, as before the third road was written: six lines a window.
+- `node tests/world/sheets/bitmaps-check.mjs road=defeat [windows=..] [death=<ms>]` rides the played road to a Defeat ALONE, on a page of its own in each window: three lines a window (the death, none alive at Defeat, nothing thrown). The road's code is the same as on 754a20a0, moved into its own branch; the word of the command is `ROAD_DEFEAT` of tests/world/sheets/bitmaps-road.mjs.
+- No script of package.json names the long road (held by the test). A landing's closing list is the landing builder's: told to him by a low mail at 11:06 PM, and that on af44534b itself the bare command still rides all three.
+
+RED FIRST (10:57 PM): tests/world/sheets/bitmaps-road.test.ts with the check of af44534b put back under the new test lines: 2 failed (the new line "rides the played road to a Defeat by its own command alone, in no whole list", and the older line of the played page, which now asks the road's own judging), then 6 passed with the check moved.
+
+PICKS (mine, inside my piece):
+1. THE WORD IS `road=defeat`, an argument of the same script, not a script of its own: the two commands share the windows, the worker's count and the judging, and one file is read by the test. Undo: split the branch off into a file of its own.
+2. THE LONG ROAD RIDES ALL FOUR WINDOWS BY DEFAULT when asked (`windows=` narrows it), as before.
+3. IT IS RIDDEN BY HAND WHEN THE SHEETS' CLOSING MOVES (src/world/sheets/, the loader, the screens' leaving of a run): my own rule for my piece, in no list. Undo: none needed.
+
+MEASURED on bda4512e (11:06 to 11:26 PM; Chromium 156.0.8078.48, software drawing, for every check that rode a browser):
+- pack --check exit 0 ("85 parts, 6 packs, 48 sheets, 3247 frames, 62768578 bytes: whole"); the ledger's --check PASS, exit 0, "peak 295.4 MB of 300 MB" (the TSV not moved: 295,394,879 B MEASURED on ba2bde09), the iPad played with the heaviest land 246.5 MB of the tripwire of 290; tsc exit 0; build exit 0 (to /dev/shm/road).
+- the boot check on this sha's build: exit 0, 58 PASS. THE FIRST LOAD, read from the boot's own list: 60 files; wide 10,530,660 B, iPad 10,474,839 B, upright 10,360,542 B, sideways 10,434,132 B: the same as on af44534b, to the byte.
+- ten folders and one file (tests/world/sheets, effects, floors, rider, bodies; tests/doorways, page, tools, data, packs; tests/app/world-back.test.ts): 439 files, 439 passed, 0 failed; 5,782 tests: 5,721 passed, 0 failed, 8 expected fail, 53 skipped (655.08 s). One test more than on af44534b: the new line.
+- the default command on this sha's build, four windows: exit 0, 24 PASS, 11:18 to 11:20 PM.
+- `road=defeat windows=wide` on this sha's build: exit 0, 3 PASS: played to a Defeat in 352 s (Resume pressed 8 times after a Pause the page laid of itself, a hand's first card pressed once; the death at the page's step 5964), "no sheet's bitmap that is on the card is alive and not closed: 0 are, 0 B", the page threw nothing. One run's figures; they move run by run (the clock's drive).
+
+A PLAYER SEES: nothing new. It is a check; no file of the game moved.
+
+NOT RUN: `road=defeat` in the iPad's and the two phones' windows on this sha (the same road rode all four on 754a20a0, 9:37 to 10:19 PM: 0 alive in each; STATED for this sha's three other windows); `npm run marks` (this clone holds no originals); `npm test` whole; the played check (R49; this sha moves no pack: no gap of its own).
+
+FOUND OUTSIDE MY PIECE, one mail to the keeper for rows (11:06 PM, low): src/contracts/game.ts l.101 says seedNextRun "`driven` only" while the played page takes the seed; the played page lays a Pause of itself often under software drawing (UNKNOWN on a device).
+
+NOT DONE, NEXT: the weapon groups, a second sha over this one, with the effects painter's 681ac293 (src/world/effects/held-by.json, his table of which weapon holds which fx part) merged under my line for one packing (the lead's YES of 11:04 PM; taken when the painter has handed that head in). The pipeline builder's three rows at the head of "passed" in pipeline/art/held.json (his 949a2880) wait for the round after B2 with the giants painter's cd6e3128.
+
 ## NONE ALIVE AT DEFEAT, JUDGED ON THE PLAYED PAGE TOO, Dec 9, NIGHT (the lead's YES of 7:35 PM MT: "in the sha after the bake")
 
 Written 10:36 PM MT Dec 9 (clock read). Measured sha 754a20a062bf561c827d2d928ab263908e506f5a over 95c99a0e (the one packing for two); the head over it adds this record alone. It moves three files, all under tests/world/sheets/: bitmaps-check.mjs, bitmaps-road.mjs, bitmaps-road.test.ts. No file the build reads, no picture, no pack, no row of the ledger. MANIFEST not moved; no stored ride moved or recorded (replays/la1-1-death.json is read, not written).
