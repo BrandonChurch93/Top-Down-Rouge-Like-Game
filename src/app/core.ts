@@ -263,6 +263,13 @@ export interface Core {
   /** The view the road holds of the screen showing, for its binder (BindContext.view); undefined where the road holds none. */
   view(): unknown;
   /**
+   * A CODE HANDED TO THE PAGE (OWED O355; game-plan/SCREENS-menus.md l.547: "a paste box"): the words laid in
+   * the box of Import Save, by a paste or from the clipboard (the page's own to hear). The spaces and the line
+   * ends about them are not the code's. True where the box took them: the entry view of Import Save stands.
+   * Nothing is read yet: CONTINUE has the save read the code.
+   */
+  paste(text: string): boolean;
+  /**
    * What the app holds of the keys the player set (Remap keys, game-plan/GAME-PLAN-settings.md l.303): the
    * readers of the keys and of the controller read every row they play from it (src/app/inputs/keyboard.ts,
    * gamepad.ts); a device it does not name plays its rows' own keys.
@@ -2617,6 +2624,7 @@ export function createCore(options: CoreOptions): Core {
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
     bindings: () => handed(),
+    paste: () => false,
     heard(key) {
       if (halted || fixed !== null || landAsked || wanted !== null || (sim !== null && !aside)) return 'none';
       const road = roads[menu.id];
