@@ -83,6 +83,40 @@ describe('the device\'s largest picture', () => {
     expect(deviceSide()).toBeNull();
   });
 
+  // A COUNTED PASS (work/reports/sheets_builder.md, Dec 10, 2026): no test of the list reached the lines that
+  // catch a page that refuses the asking; they are held by the four clauses below.
+  it('is none where the page refuses to make a canvas, and the refusal reaches no caller', () => {
+    vi.stubGlobal('document', { createElement: () => { throw new Error('this page makes no canvas'); } });
+    expect(() => deviceSide()).not.toThrow();
+    expect(deviceSide()).toBeNull();
+  });
+
+  it('is none where the canvas refuses the context, and where the context refuses its own measure', () => {
+    vi.stubGlobal('document', { createElement: () => ({ getContext: () => { throw new Error('this canvas gives no context'); } }) });
+    expect(deviceSide()).toBeNull();
+    holdSide(null);
+    vi.stubGlobal('document', { createElement: () => ({ getContext: () => ({ MAX_TEXTURE_SIZE: 'name', getParameter: () => { throw new Error('the context is lost'); }, getExtension: () => null }) }) });
+    expect(deviceSide()).toBeNull();
+  });
+
+  it('is none where the context says no size, a size of nothing or a size that is no number, and the context is let go all the same', () => {
+    for (const said of [null, 0, -1, 'wide', '64']) {
+      holdSide(null);
+      let lost = 0;
+      vi.stubGlobal('document', { createElement: () => ({ getContext: () => ({ MAX_TEXTURE_SIZE: 'name', getParameter: () => said, getExtension: () => ({ loseContext: () => { lost += 1; } }) }) }) });
+      expect(deviceSide(), String(said)).toBeNull();
+      expect(lost, String(said)).toBe(1);
+    }
+  });
+
+  it('is asked once of a page that refused: the refusal is kept as the answer', () => {
+    let asked = 0;
+    vi.stubGlobal('document', { createElement: () => { asked += 1; throw new Error('this page makes no canvas'); } });
+    expect(deviceSide()).toBeNull();
+    expect(deviceSide()).toBeNull();
+    expect(asked).toBe(1);
+  });
+
   it('is asked once, of a context of its own that is let go', () => {
     const made = page(longest(big));
     expect(deviceSide()).toBe(longest(big));
