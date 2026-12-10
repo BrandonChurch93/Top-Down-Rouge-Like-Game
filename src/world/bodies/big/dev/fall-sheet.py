@@ -170,7 +170,9 @@ def main():
                 m = KEY.match(labels[way][c])
                 draw.text((x + 8, ch * zoom + 5), f'tick {c}: {m.group(2)}', font=small, fill=WORDS)
                 if m.group(3):
-                    draw.text((x + 8, ch * zoom + 29), m.group(3), font=small, fill=DIM)
+                    # a cell too narrow for the whole word of the ease: its share alone (the head names the two keys)
+                    said = m.group(3) if draw.textlength(m.group(3), font=small) <= cw * zoom - 12 else m.group(3).split(' over ')[0]
+                    draw.text((x + 8, ch * zoom + 29), said, font=small, fill=DIM)
             blocks.append(row)
 
     # the whole fall at the window's own size, a block a way
