@@ -2,6 +2,38 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 76: t64's red of second-card-real-loop.test.ts l.165 was a pin of one seeded ride that moved; the pin set anew by a measure on the join (11:52 AM MT, Dec 10, 2026)
+
+THE RED (the landing builder's lines of 10:35 AM and 11:07 AM MT): on trial/t64-join 932aadc7, "the first of his two cards, begun on tick 5480: expected 'Acid Stampede, Bile-Belly Troll' to be 'Belly Belch, Bile-Belly Troll'". His search: green after merges 25, 30, 33 to 36, red after merge 37, WeaponsShatterBeat ecc733f9 (files of src/sim/weapons alone). Green on my names' head f118f65e (ELITES 74).
+
+MEASURED on the join with the kiter's cure (9e1989fb checked out; probes untracked, removed after; git status clean):
+- the walk as first written (LA3.1, the bed's two seeds), 11:17:20 to 11:21:57 AM: 1 failed, 1 passed: the Stampede first on tick 5480 at 3.35 L (seed 20261202) and on tick 5485 at 3.34 L (seed 20261203); the fighter's on tick 5588 at 3.37 L.
+- a probe of the approach (11:22:44 to 11:22:54 AM): the Troll is born on tick 5400, 11.83 L of the knight, on screen on tick 5407 at 11.09 L; the two close by about 0.107 L a tick; the Stampede begins on the tick the rider is inside its range. No hold is on the body.
+- a probe of the first card of the named elite on LA3.1 to LA3.7, both seeds, knight and fighter (11:32:41 AM on; stopped at LA3.7): the Troll's levels are LA3.1, LA3.3, LA3.4, LA3.5; the knight's first card is the Stampede on LA3.1 (3.35, 3.34 L), LA3.3 (1.99, 1.96 L), LA3.4 (1.29, 3.03 L) and the Belly Belch on LA3.5 on both seeds (tick 10137 and tick 10157, 0.06 L). The fighter's is the Stampede on every one (3.35 to 3.39 L).
+- a probe of the lesson's beat on LA3.1 and LA3.5: `lessonUntil` 4680 on all four rides, long over when the Troll is born (5400; 9900). No lesson held a card.
+
+THE READING: the Stampede's When holds from 1.20 to 3.40 L (ENEMIES-elites.md l.174) and the Troll comes on screen far outside it, so a knight who rides at him is in the band, with the card free, before he is at the feet. The first goes first, as ruled (the lead's third ruling of Dec 9, 8:59 PM MT). The stead shows on the real loop only where something else holds the first card until the knight is at the feet. On my old head that happened on LA3.1 between tick 5480 and tick 5512; with the weapons' head it does not. The game was right on both. UNKNOWN: what held it then, and what holds it on LA3.5 until tick 10137 (the same tick on the join and on my own line, so not a thing of the weapons; not measured further).
+
+THE PIN SET ANEW (tests alone, tests/sim/enemies/elites/second-card-real-loop.test.ts):
+- the knight rides LA3.5, A PICK OF THE TEST (ENEMIES-elites.md l.185; no rule of the game: the level on which the measure shows the stead on both seeds), on the bed's seeds in their order, a walk bound by the bed's list that ends on the first ride that shows the stead;
+- each ride is held whole as before (a Clear under the bed's guards, no fault, no Stampede with the rider inside its least range, a Belch before any Stampede inside its own reach) and for the half it shows: the first went first with its range held, or the stead whole as before;
+- one ride or more of the walk shows the stead; a ride that shows neither half is red at once;
+- the knight's time limit is a ride's for each seed of the walk (`WALK_LIMIT_MS`); the fighter rides LA3.1 on the first seed as before.
+
+MEASURED after:
+- on the join with both cures (0c315d0f's tree), the file alone, 11:40:21 to 11:44:04 AM: 2 passed (the knight 125 s, the fighter 95 s); the knight on LA3.5: Belly Belch on ticks 10137, 10682, 11209, never a Stampede.
+- CONTROL, same tree, play.ts with the stead's clause taken out of the line where a card is chosen (put back clean), the knight's test alone, 11:44:15 to 11:46:23 AM: 1 failed for its own reason ("Bile-Belly Trolls that began a card on LA3.5: expected 0 to be greater than 0": at the knight's feet the Troll makes no card at all).
+- on my own line (045f5c7f with the file laid over), the file alone, 11:47:43 to 11:51:32 AM: 2 passed; the knight's Belch on tick 10137 at 0.06 L, as on the join.
+- tsc 0 and node tools/skips.mjs --check 0 on the join's tree.
+
+THE HEADS: agent/elites-t64-cure 0c315d0f over 9e1989fb over 932aadc7 (a chain of two, tests alone, as the landing builder asked by the lead's lb66). The same file is on this line.
+
+ALSO MEASURED (owed from ELITES 75): on agent/elites-o2449-names a99f49fa, tests/lands/la2 + tests/sim/enemies/elites + tests/engine-math.test.ts, 10:59:13 to 11:16:53 AM: 93 files, 3065 passed, 0 failed, 1 skipped.
+
+NOT RUN: the whole npm test, npm run build; the folders on 0c315d0f.
+
+STATED to the lead (el38), his to rule: the knight's clause is a pin and can move again with a change of what the rider kills with; the rule itself is held tick by tick on the bed (second-card-after-first.test.ts).
+
 ## ELITES 75: t64's red of tests/lands/la2/level-3-kiter.test.ts was a fault of my own test; the sign that a mark's blast came, cured failing test first (10:58 AM MT, Dec 10, 2026)
 
 THE RED (the landing builder's line of 10:38 AM MT): on trial/t64-join 932aadc7, level-3-kiter.test.ts l.65, "the lob laid on tick 53223, 3 rings of 3, its last never seen live: its clouds: expected 1 to be +0". Green on main and on my names' head f118f65e (ELITES 74).
