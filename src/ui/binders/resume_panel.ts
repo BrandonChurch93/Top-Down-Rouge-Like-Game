@@ -15,6 +15,7 @@ import { saveA } from './fixtures/account';
 import type { Carried, SavedRun } from './fixtures/account';
 import type { Step } from '../road';
 import { viewIn } from './g2/view';
+import { walleted } from './g2/wallet';
 
 export const screens = ['resume_panel'] as const;
 
@@ -371,13 +372,13 @@ export function show(elements: LayoutElement[], view: ResumeView, room?: Room): 
  * The file is the caller's to choose by `resumeMoment(view)`: a run that cannot be read laid over a file of a
  * run's values leaves those values as the file holds them.
  */
-export const bind: Binder = (elements, ctx) => {
+export const bind: Binder = walleted((elements, ctx) => {
   show(elements, viewIn<ResumeView>(ctx) ?? shownView(), ctx.file);
   // Every stand-in of the pointed rule that is this screen's own is laid from the kit (src/ui/pointed-rule.ts:
   // arm, star, arm mirrored in the rule's own box), after the view; a rule of the screen copied behind it stays
   // as that screen's own binder leaves it (src/ui/own-rules.ts).
   layOwnPointedRules(elements);
-};
+});
 
 /** The controls of the panel and of its prompt, and the screens they lead to. */
 export const RESUME = 'menu.resume.resume';

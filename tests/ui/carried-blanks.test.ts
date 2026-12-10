@@ -13,6 +13,7 @@
 // else: src/ui/layouts/CARRY.json names it under `fills`, src/ui/carry-layouts.mjs lays it, and a copy differs
 // from its source by the fills named and by nothing more (no file of src/ui/layouts is edited by hand).
 // No browser here and no number of the game typed: the value is held against the data's own order of the land.
+import './fit/limit-files';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import carry from '../../src/ui/layouts/CARRY.json';

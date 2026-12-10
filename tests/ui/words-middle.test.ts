@@ -7,7 +7,7 @@
 // Every number below is the test's own (a made look's boxes and rows), none of the game's; the words are no words of the game.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { MET, MET_SAID, OFF, judge, metWhere, pickBetween, sharedWords, toldFace } from './words-middle.mjs';
+import { CUT_SAID, MET, MET_SAID, OFF, judge, metWhere, pickBetween, sharedWords, toldFace } from './words-middle.mjs';
 import { COMMITTED, lay } from '../../src/ui/kit-register';
 import { HAIR_PX, seatIn, type SeatOf } from '../../src/ui/seat';
 import { frameRows } from '../../src/ui/strip-words';
@@ -17,7 +17,7 @@ const LIMIT_MS = 60_000;
 const at = (...parts: string[]): string => new URL(`../../${parts.join('/')}`, import.meta.url).pathname;
 const register = JSON.parse(readFileSync(at('public', 'assets', 'ui', 'kit', 'register.json'), 'utf8')).parts as Record<string, { kind?: string }>;
 const edges = JSON.parse(readFileSync(at('src', 'ui', 'part-edges.json'), 'utf8')).parts as Record<string, { flat?: number[]; face?: number[]; flat_ends?: number[]; size: number[] }>;
-const faces = JSON.parse(readFileSync(at('src', 'ui', 'face-ink.json'), 'utf8')).weights as Record<string, { caps: number }>;
+const faces = JSON.parse(readFileSync(at('src', 'ui', 'face-ink.json'), 'utf8')).weights as Record<string, { caps: number; hangs?: Record<string, number>; tails?: Record<string, number> }>;
 const config = JSON.parse(readFileSync(at('config', 'showcase.json'), 'utf8')) as { windows: Record<string, unknown> };
 const table = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-looks.json'), 'utf8')) as { looks: Record<string, { screen: string; moment: string; live?: boolean; kinds: string[]; under?: string[] }[]> };
 /** The table of the groups: the lines and the picture that one hand lays as one stack or one pair on one plate (tests/ui/words-middle-groups.json). */
@@ -55,6 +55,9 @@ const MIDDLE = BOX.y + BOX.height / 2;
 const SHADE = { kind: 'rect', rect: { x: 0, y: 0, width: WINDOW.w, height: WINDOW.h }, fill: { color: 0, alpha: 0.5 }, alpha: 1 };
 const asideOf = (aside: Record<string, number>): number => Object.values(aside).reduce((a, b) => a + b, 0);
 const BODY = 14;
+/** The rows of the bar of a figure with a thin foot, and the rows a round letter runs under the line of its word. */
+const BAR = 3;
+const OVER = 2;
 
 describe('the verdict of a word on its container', () => {
   it('a word whose capitals stand about the middle of its plate is judged and is not off', () => {
@@ -133,6 +136,50 @@ describe('the verdict of a word on its container', () => {
     expect(judge(look(things), register, edges, faces).rows.map((r: Row) => [r.judged, r.off, r.down])).toEqual([[true, false, 0]]);
   }, LIMIT_MS);
 
+  // THE LINE OF A LETTER WITH A THIN FOOT (MEASURED on the built page, the computer's window, the level 1 ride at step 10285: the lone "7" of the HUD's dark pill, its
+  // ink read on rows 68 to 90 and its line on row 73, the foot of its bar: the last row with the share of its fullest row's ink that the measure asks is the bar's, for
+  // the stem under it is thin; its body was read from 68 to 74 and the word said to stand 7.5 px high, where "194" beside it, of the same face and rows, read 0.5).
+  // The measure reads the FOOT of the ink too (the last row with the share of ink that the capitals' top is read by), and where the foot, less what the face's table
+  // says the word's letters hang under the line (src/ui/face-ink.json `hangs`, `tails`), stands more than a share of a capital's height under the line as read, the
+  // line is there.
+  const thin = (made: ReturnType<typeof word>, foot = made.ink.ink[3]!) => ({ ...made, ink: { ...made.ink, base: made.ink.cap + BAR, foot } });
+  it('a figure with a thin foot, its line read at the foot of its bar, stands on the line its ink ends at: about the middle of its plate it is not off', () => {
+    const things = [piece(PLATE, BOX), thin(word('7', MIDDLE - BODY / 2, MIDDLE + BODY / 2))];
+    expect(judge(look(things), register, edges, faces).rows.map((r: Row) => [r.judged, r.off, r.down])).toEqual([[true, false, 0]]);
+  }, LIMIT_MS);
+
+  it('such a figure that stands off the middle of its plate is off, by where its ink ends', () => {
+    const by = OFF + 1;
+    const things = [piece(PLATE, BOX), thin(word('7', MIDDLE - BODY / 2 + by, MIDDLE + BODY / 2 + by))];
+    expect(judge(look(things), register, edges, faces).rows.map((r: Row) => [r.judged, r.off, r.down])).toEqual([[true, true, by]]);
+  }, LIMIT_MS);
+
+  it('a word whose letters hang under its line keeps the line as read: the hang the table tells is taken from the foot of its ink', () => {
+    const hang = Math.round(faces['700']!.hangs!['J']! * SIZE);
+    expect(hang).toBeGreaterThan(OVER);
+    const made = word('JAB', MIDDLE - BODY / 2, MIDDLE + BODY / 2, hang);
+    const things = [piece(PLATE, BOX), { ...made, ink: { ...made.ink, foot: made.ink.ink[3]! } }];
+    expect(judge(look(things), register, edges, faces).rows.map((r: Row) => [r.judged, r.off, r.down])).toEqual([[true, false, 0]]);
+  }, LIMIT_MS);
+
+  it('a round letter that runs a row or two under the line of its word leaves the line as read', () => {
+    const made = word('RIDE', MIDDLE - BODY / 2, MIDDLE + BODY / 2, OVER);
+    const things = [piece(PLATE, BOX), { ...made, ink: { ...made.ink, foot: made.ink.ink[3]! } }];
+    expect(judge(look(things), register, edges, faces).rows.map((r: Row) => [r.judged, r.off, r.down])).toEqual([[true, false, 0]]);
+  }, LIMIT_MS);
+
+  it('ink of another thing far under the word, where the foot of its own ink is its line, leaves the line as read', () => {
+    const made = word('SAVED', MIDDLE - BODY / 2, MIDDLE + BODY / 2, BODY);
+    const things = [piece(PLATE, BOX), { ...made, ink: { ...made.ink, foot: made.ink.base } }];
+    expect(judge(look(things), register, edges, faces).rows.map((r: Row) => [r.judged, r.off, r.down])).toEqual([[true, false, 0]]);
+  }, LIMIT_MS);
+
+  it('a look measured with no foot of the ink is judged by the line as read', () => {
+    const made = word('7', MIDDLE - BODY / 2, MIDDLE + BODY / 2);
+    const things = [piece(PLATE, BOX), { ...made, ink: { ...made.ink, base: made.ink.cap + BAR } }];
+    expect(judge(look(things), register, edges, faces).rows.map((r: Row) => [r.judged, r.off, r.down])).toEqual([[true, true, -(BODY - BAR) / 2]]);
+  }, LIMIT_MS);
+
   // ONE READING OF A WORD'S CAPITALS, ALONE OR IN ITS BLOCK (row O2130, the third piece): two words of one line each on a plate are judged together, and the first one's
   // body began where its ink began, with the stem, the flag or the edge of its treatment over its capitals, where the same word judged alone begins no higher than a
   // capital of its size and weight (the clause above). MEASURED on the built page, sideways phone, the Main Menu at Text 150: "LEVEL SELECT" over its line on the pale
@@ -175,6 +222,51 @@ describe('the verdict of a word on its container', () => {
     const { rows, aside } = rowsOf([piece(PLATE, BOX), word('ABC', MIDDLE - BODY / 2, MIDDLE + BODY / 2), piece(PLATE, BOX)]);
     expect(rows).toEqual([]);
     expect(Object.values(aside).reduce((a, b) => a + b, 0)).toBe(1);
+  }, LIMIT_MS);
+});
+
+// A CONTAINER WHOSE OWN END IS HIDDEN (the keeper's row O2522, found by the second screens helper with this check: on the upright phone the price of the
+// selected row behind a prompt read 5 px low where the prompt's frame lies over the row's foot, and 0 on the look whose prompt ends clear of the row;
+// the same row box, the same ink). A word read by the paint alone, in the room a picture leaves, was read to the thing that hides the face's end.
+describe('the verdict of a word on a container whose head or foot a thing drawn over it hides', () => {
+  /** A picture at the plate's head, over the word; the room it leaves down to the plate's foot; and the word in the middle of that room. */
+  const over = { x: 280, y: BOX.y + 4, width: 40, height: 12 };
+  const room = (over.y + over.height + BOX.y + BOX.height) / 2;
+  /** A thing larger than the plate, drawn after it, whose head lies over the plate's foot, under the word. */
+  const cover = { x: 0, y: BOX.y + BOX.height - 10, width: WINDOW.w, height: BOX.height * 5 };
+  /** The word as the page reads it: `face` is where the paint about it ends ([left, top, right, foot]); with none, the plate's whole face. */
+  const read = (top: number, face?: number[]) => { const w = word('ABC', top, top + BODY); return face === undefined ? w : { ...w, ink: { ...w.ink, face } }; };
+  /** The face as the paint is read under the cover: from the word down no further than the cover's head. */
+  const footHidden = [BOX.x, BOX.y, BOX.x + BOX.width - 1, cover.y - 1];
+  const verdict = (things: Parameters<typeof look>[0]) => { const { rows, aside } = rowsOf(things); return { rows: rows.map((r) => [r.stacked, r.judged, r.off]), aside }; };
+
+  it('the same word with nothing over its plate is judged in the room the picture leaves, and is not off', () => {
+    expect(verdict([piece(PLATE, BOX), piece(PICTURE, over), read(room - BODY / 2)])).toEqual({ rows: [[true, true, false]], aside: {} });
+  }, LIMIT_MS);
+
+  it('with the plate\'s foot hidden across the word it is set aside and counted by that reason, not judged on what is left of the face', () => {
+    expect(verdict([piece(PLATE, BOX), piece(PICTURE, over), read(room - BODY / 2, footHidden), piece(PLATE, cover)])).toEqual({ rows: [[true, false, false]], aside: { [CUT_SAID]: 1 } });
+  }, LIMIT_MS);
+
+  it('with the plate\'s head hidden across the word, over a picture at the plate\'s foot, it is set aside by the same reason', () => {
+    const under = { x: 280, y: BOX.y + BOX.height - 16, width: 40, height: 12 };
+    const top = { x: 0, y: BOX.y + 10 - BOX.height * 5, width: WINDOW.w, height: BOX.height * 5 };
+    const headHidden = [BOX.x, top.y + top.height, BOX.x + BOX.width - 1, BOX.y + BOX.height - 1];
+    expect(verdict([piece(PLATE, BOX), piece(PICTURE, under), read((BOX.y + under.y) / 2 - BODY / 2, headHidden), piece(PLATE, top)])).toEqual({ rows: [[true, false, false]], aside: { [CUT_SAID]: 1 } });
+  }, LIMIT_MS);
+
+  it('a thing over the plate\'s foot beside the word\'s columns hides no end of its room: the word is judged as before', () => {
+    const beside = { ...cover, width: 215 };
+    expect(verdict([piece(PLATE, BOX), piece(PICTURE, over), read(room - BODY / 2), piece(PLATE, beside)])).toEqual({ rows: [[true, true, false]], aside: {} });
+  }, LIMIT_MS);
+
+  it('a word alone on its face keeps the reading by the plate\'s box under such a thing: it is judged, and in the plate\'s middle it is not off', () => {
+    expect(verdict([piece(PLATE, BOX), read(MIDDLE - BODY / 2, footHidden), piece(PLATE, cover)])).toEqual({ rows: [[false, true, false]], aside: {} });
+  }, LIMIT_MS);
+
+  it('a word alone on its face that stands more than the rule allows off the plate\'s middle is off under such a thing too: nothing is set aside that has another reading', () => {
+    const low = MIDDLE - BODY / 2 + OFF + 2;
+    expect(verdict([piece(PLATE, BOX), read(low, footHidden), piece(PLATE, cover)])).toEqual({ rows: [[false, true, true]], aside: {} });
   }, LIMIT_MS);
 });
 
@@ -844,6 +936,47 @@ describe('the verdict of a word on its container, across', () => {
     const rows = rowsOf([piece(PLATE, BOX), lettersAt('ABC', CENTRE - LETTERS / 2, MIDDLE - gap / 2 - BODY, MIDDLE - gap / 2), lettersAt('DEF', CENTRE - LETTERS / 2, MIDDLE + gap / 2, MIDDLE + gap / 2 + BODY)]).rows;
     expect(rows.filter((r) => r.block).map((r) => [r.judged, r.judgedAcross, r.offAcross])).toEqual([[true, false, false]]);
     expect(rows.filter((r) => !r.block).map((r) => [r.judgedAcross, r.offAcross, r.across])).toEqual([[true, false, 0], [true, false, 0]]);
+  }, LIMIT_MS);
+
+  // THE END OF A BAR'S FILLING IS NOT THE END OF ITS FACE (MEASURED on the built page, the sideways phone, the level 8 ride at step 14400: "21 / 100" on the HUD's
+  // bar.health.track said to stand 2.4 px off across, where "51 / 100" in the same room, 1,200 steps before, read 0.5. The ground left of the ink ended at px 491, the
+  // end of the red filling, where it had run to px 453, the end of the level's plate over the track). A filling is what the composer lays in a container as its WELL.
+  /** A bar's track of the kit; a piece of the kit's bars that is no plate, for its filling (a bar's own piece is no picture beside the word, as the game's fillings are none). */
+  const TRACK = Object.keys(register).find((part) => register[part]!.kind === 'plate' && part.startsWith('bar.') && edges[part] !== undefined)!;
+  const FILL = Object.keys(register).find((part) => register[part]!.kind === 'piece' && part.startsWith('bar.'))!;
+  /** A filling of the track `BOX` from its left end to `to`, as the composer tells one: with the container it fills as its WELL. */
+  const filling = (to: number, well: typeof BOX | null = BOX) => ({ kind: 'rect', rect: { x: BOX.x, y: BOX.y, width: to - BOX.x, height: BOX.height }, piece: { part: FILL }, fill: { color: 0, alpha: 1 }, alpha: 1, ...(well !== null ? { well: { piece: { part: TRACK }, rect: well } } : {}) });
+  /** As on the HUD: a picture at the track's left end, and the word left of the middle of the track and of the room the boxes tell, in the middle of the ground as the page reads it where no filling ends in it (`WHOLE`). `CUT`: the same ground ended at the filling. */
+  const SHIFT = 20;
+  const AT = CENTRE - SHIFT;
+  const FROM = AT - LETTERS / 2;
+  const WHOLE: [number, number] = [SEAL.x, 2 * AT - 2 - SEAL.x];
+  const FILL_END = (SEAL.x + SEAL.width + FROM) / 2;
+  const CUT: [number, number] = [FILL_END, WHOLE[1]];
+  const onBar = (fill: ReturnType<typeof filling>, ground: [number, number]) => [piece(TRACK, BOX), fill, piece(PICTURE, SEAL), lettersAt('21', FROM, TOP, LINE, ground)];
+  it('a word on a bar whose filling ends between the end of its room and the word, where the ground as read ends at the filling, is not judged across: the face\'s end is not read', () => {
+    expect(across(onBar(filling(FILL_END), CUT)).map((r) => r[0])).toEqual([false]);
+  }, LIMIT_MS);
+
+  it('the same word is judged up and down as it is with no filling beside it', () => {
+    const down = (things: Parameters<typeof look>[0]) => rowsOf(things).rows.map((r) => [r.judged, r.off, r.down]);
+    expect(down(onBar(filling(FILL_END), CUT))).toEqual(down(onBar(filling(AT), WHOLE)));
+  }, LIMIT_MS);
+
+  it('a filling that ends under the word, the ground read on to the ends of the room, leaves the word judged across: in the middle of the ground as read it is not off', () => {
+    expect(across(onBar(filling(AT), WHOLE)).map((r) => [r[0], r[1]])).toEqual([[true, false]]);
+  }, LIMIT_MS);
+
+  it('a filling that ends beside the word where the ground as read runs on past it leaves the word judged across', () => {
+    expect(across(onBar(filling(FILL_END), WHOLE)).map((r) => [r[0], r[1]])).toEqual([[true, false]]);
+  }, LIMIT_MS);
+
+  it('a thing that fills no well, ending where the ground as read ends, leaves the word judged across and off', () => {
+    expect(across(onBar(filling(FILL_END, null), CUT)).map((r) => [r[0], r[1]])).toEqual([[true, true]]);
+  }, LIMIT_MS);
+
+  it('the filling of another container, ending where the ground as read ends, leaves the word judged across and off', () => {
+    expect(across(onBar(filling(FILL_END, { ...BOX, y: BOX.y + BOX.height * 2 }), CUT)).map((r) => [r[0], r[1]])).toEqual([[true, true]]);
   }, LIMIT_MS);
 });
 

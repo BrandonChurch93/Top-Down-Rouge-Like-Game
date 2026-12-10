@@ -3,6 +3,7 @@
 // (game-plan/SCREENS-menus.md l.31, l.32, l.472, l.484; LR65). See src/ui/bind.ts for a binder's shape.
 import { NO_VALUE, count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
+import type { Kept } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement } from '../layouts';
 import { bestiaryClasses, bestiaryLore, catalogue, lordFightOfLand, planTable, rosters } from '../../data/index';
@@ -30,6 +31,23 @@ export interface BestiaryView { wallet: number; met: readonly string[]; slain: R
 export function shownView(): BestiaryView {
   const a = saveA();
   return { wallet: a.wallet, met: a.met, slain: a.slain };
+}
+
+/**
+ * The view of an account (the form the menus' screens share: src/app/roads.ts `row`; the keeper's row O2687):
+ * the purse and the tallies are the account's own; the entry opened and the land of the view it had stay, and
+ * nothing else of that view.
+ * PICK (GAME-PLAN-exact-rules.md l.99, G4: "Enemy types recorded in the Bestiary add one slain count per true
+ * kill"): a body the account holds a tally of is met, and its tally is its count slain; the bodies met stand in
+ * the Bestiary's own order.
+ */
+export function viewOf(account: Kept, was?: BestiaryView): BestiaryView {
+  // STAND-IN: the menus' shared type names the achievements of `records` alone (src/ui/binders/g2/account.ts, `Kept`); the save keeps the Bestiary's tallies beside them.
+  const tallies = (account.records as { bestiary?: Readonly<Record<string, number>> }).bestiary ?? {};
+  return {
+    wallet: account.gold, met: bodyIds().filter((id) => tallies[id] !== undefined), slain: { ...tallies },
+    ...(was?.opened === undefined ? {} : { opened: was.opened }), ...(was?.land === undefined ? {} : { land: was.land }),
+  };
 }
 
 const LAND_GROUP = /^Bestiary \/ \w+: /;

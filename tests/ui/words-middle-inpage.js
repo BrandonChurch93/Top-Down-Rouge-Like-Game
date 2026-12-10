@@ -38,24 +38,10 @@
   const wordsNow = () => globalThis.__composed.items.filter((it) => it.kind === 'text').map((it) => ({ kind: 'text', text: it.text, sizePx: it.sizePx, weight: it.weight }));
   /** `__wordsOf(screen, moment)`: the words of a screen's moment with its fixed state, as `wordsNow` tells them. */
   globalThis.__wordsOf = async (id, mo) => { await open(id, mo, false, false); return wordsNow(); };
-  globalThis.__measure = async (id, mo, live, other, before) => {
-    if (kit === null) { kit = (await (await fetch('assets/ui/kit/register.json')).json()).parts; seatIcons = Object.values(kit).find((row) => row?.seat !== undefined)?.seat?.icons ?? []; }
-    await open(other[0], other[1], false, false);
-    // The words of the screen shown between: one of them that the look holds too is kept by the painter and not drawn anew (tests/ui/words-middle.mjs `sharedWords`).
-    const between = wordsNow();
-    await open(id, mo, live, false);
-    const scr = window.game.screen();
-    if (scr.id !== id) return { fault: `shows ${scr.id}/${scr.moment}` };
-    const A = grab();
-    globalThis.__lastLook = A;
-    const items = JSON.parse(JSON.stringify(globalThis.__composed.items.map((it) => (it.kind === 'text' ? it : { kind: it.kind, rect: it.rect, piece: it.piece, art: it.art === undefined ? undefined : true, fill: it.fill, alpha: it.alpha, clip: it.clip, turn: it.turn, well: it.well === undefined ? undefined : { piece: it.well.piece, rect: it.well.rect } }))));
-    const sig = JSON.stringify(items);
-    if (before === sig) return { dup: true };
-    await open(other[0], other[1], false, true);
-    await open(id, mo, live, true);
-    const B = grab();
-    const same = JSON.stringify(JSON.parse(JSON.stringify(globalThis.__composed.items.map((it) => (it.kind === 'text' ? it : { kind: it.kind, rect: it.rect, piece: it.piece, art: it.art === undefined ? undefined : true, fill: it.fill, alpha: it.alpha, clip: it.clip, turn: it.turn, well: it.well === undefined ? undefined : { piece: it.well.piece, rect: it.well.rect } }))))) === sig;
-    globalThis.__noWords = false;
+  /** The page's composed items as the measure keeps them: a word whole, another thing by its kind, its box and what the judge reads of it. */
+  const itemsNow = () => JSON.parse(JSON.stringify(globalThis.__composed.items.map((it) => (it.kind === 'text' ? it : { kind: it.kind, rect: it.rect, piece: it.piece, art: it.art === undefined ? undefined : true, fill: it.fill, alpha: it.alpha, clip: it.clip, turn: it.turn, well: it.well === undefined ? undefined : { piece: it.well.piece, rect: it.well.rect } }))));
+  /** THE INK AND THE FACE OF EVERY WORD of `items`, from the picture with its words (`A`) and the same picture with none (`B`): the measure itself, whoever drew the two. */
+  const inksOf = (A, B, items) => {
     const W = A.width, H = A.height, a = A.data, b = B.data;
     const texts = items.map((it, n) => ({ it, n })).filter(({ it }) => it.kind === 'text' && /\S/.test(it.text) && it.alpha > 0);
     const inks = [];
@@ -130,6 +116,10 @@
       let last = fullest;
       if (several) { last = 0; for (let y = iy1; y >= iy0 && y > iy1 - it.sizePx; y -= 1) last = Math.max(last, perRow.get(y)); }
       for (let y = iy1; y >= iy0; y -= 1) if (perRow.get(y) >= last * BASE_SHARE) { base = y; break; }
+      // THE FOOT of the ink: the last row with CAP_SHARE of that line's fullest row, as the capitals' top is the first (a figure with a thin foot under a bar, 7,
+      // has no row at its foot with BASE_SHARE of its bar's ink: tests/ui/words-middle.mjs `lineOf`; a few px of another thing under the word are no foot).
+      let foot = iy1;
+      for (let y = iy1; y >= iy0; y -= 1) if (perRow.get(y) >= last * CAP_SHARE) { foot = y; break; }
       // THE AIR about the ink on the picture with no word (the same file's `reach` and `faceOf`): how far the ground runs from the ink up, down, left and right
       // before the paint steps (a rim, a stud, a seal, an icon, another plate) or the picture ends.
       const smooth = (x, y, dx, dy) => { let s0 = 0, s1 = 0, s2 = 0, c = 0; for (let j = -SMOOTH; j <= SMOOTH; j += 1) { const px = x + (dy !== 0 ? j : 0), py = y + (dx !== 0 ? j : 0); if (px < 0 || py < 0 || px >= W || py >= H) continue; const p = (py * W + px) * 4; s0 += b[p]; s1 += b[p + 1]; s2 += b[p + 2]; c += 1; } return [s0 / c, s1 / c, s2 / c]; };
@@ -196,9 +186,56 @@
         const least = STUD_SHARE * ends.length;
         for (let y = Math.max(top, cap); y <= Math.min(foot, base); y += 1) { const i = y - top; if (Math.min(above[i], below[i]) - ends[i] > least && (stud === undefined || ends[i] < stud)) stud = ends[i]; }
       }
-      inks.push({ n, ink: [ix0, iy0, ix1 + 1, iy1 + 1], cap, base: base + 1, px, light: k === 0, lit: light, overl, edge: ix0 === x0 || iy0 === y0 || ix1 + 1 === x1 || iy1 + 1 === y1, face, icon, stud });
+      inks.push({ n, ink: [ix0, iy0, ix1 + 1, iy1 + 1], cap, base: base + 1, foot: foot + 1, px, light: k === 0, lit: light, overl, edge: ix0 === x0 || iy0 === y0 || ix1 + 1 === x1 || iy1 + 1 === y1, face, icon, stud });
     }
+    return { inks, W, H };
+  };
+  globalThis.__measure = async (id, mo, live, other, before) => {
+    if (kit === null) { kit = (await (await fetch('assets/ui/kit/register.json')).json()).parts; seatIcons = Object.values(kit).find((row) => row?.seat !== undefined)?.seat?.icons ?? []; }
+    await open(other[0], other[1], false, false);
+    // The words of the screen shown between: one of them that the look holds too is kept by the painter and not drawn anew (tests/ui/words-middle.mjs `sharedWords`).
+    const between = wordsNow();
+    await open(id, mo, live, false);
+    const scr = window.game.screen();
+    if (scr.id !== id) return { fault: `shows ${scr.id}/${scr.moment}` };
+    const A = grab();
+    globalThis.__lastLook = A;
+    const items = itemsNow();
+    const sig = JSON.stringify(items);
+    if (before === sig) return { dup: true };
+    await open(other[0], other[1], false, true);
+    await open(id, mo, live, true);
+    const B = grab();
+    const same = JSON.stringify(itemsNow()) === sig;
+    globalThis.__noWords = false;
+    const { inks, W, H } = inksOf(A, B, items);
     return { items, inks, same, sig, w: W, h: H, moment: scr.moment, between };
+  };
+  // A LOOK AS A RIDE SHOWS IT (tests/ui/words-middle-ride-check.mjs): a stored ride stands at one step in two pages, one that draws its words and one that
+  // draws none from its first frame on (`__noWords` set before the ride is loaded), so no screen need be shown between and the ride is not left.
+  /** `__lookNow()`: the look that stands now, drawn: its picture as a PNG's data URL, its composed items, its screen. */
+  globalThis.__lookNow = async () => {
+    await window.game.draw();
+    const A = grab();
+    globalThis.__lastLook = A;
+    return { png: pad.toDataURL('image/png'), items: itemsNow(), screen: window.game.screen(), w: A.width, h: A.height };
+  };
+  /** `__measureGiven(png, sig)`: in the page that draws no word, the measure of the look that stands now against the picture `png` of the page that draws them. */
+  globalThis.__measureGiven = async (png, sig) => {
+    if (kit === null) { kit = (await (await fetch('assets/ui/kit/register.json')).json()).parts; seatIcons = Object.values(kit).find((row) => row?.seat !== undefined)?.seat?.icons ?? []; }
+    await window.game.draw();
+    const B = grab();
+    const items = itemsNow();
+    const scr = window.game.screen();
+    const bitmap = await createImageBitmap(await (await fetch(png)).blob());
+    if (bitmap.width !== B.width || bitmap.height !== B.height) return { fault: `the picture with its words is ${bitmap.width} by ${bitmap.height}, the one without ${B.width} by ${B.height}` };
+    const with_ = document.createElement('canvas'); with_.width = B.width; with_.height = B.height;
+    const c = with_.getContext('2d', { willReadFrequently: true });
+    c.drawImage(bitmap, 0, 0);
+    const A = c.getImageData(0, 0, B.width, B.height);
+    globalThis.__lastLook = A;
+    const { inks, W, H } = inksOf(A, B, items);
+    return { items, inks, same: JSON.stringify(items) === sig, w: W, h: H, id: scr.id, moment: scr.moment };
   };
   globalThis.__cropLast = (x, y, width, height) => {
     const A = globalThis.__lastLook;

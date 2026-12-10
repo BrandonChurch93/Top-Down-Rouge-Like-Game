@@ -7,6 +7,7 @@ import type { LayoutElement } from '../layouts';
 import { saveA } from './fixtures/account';
 import { UNREADABLE, show as showResume } from './resume_panel';
 import type { ResumeView } from './resume_panel';
+import { viewIn } from './g2/view';
 import { layOwnPointedRules } from '../own-rules';
 import type { Step } from '../road';
 
@@ -64,8 +65,9 @@ export function shownView(): ResumeView {
   return { wallet: a.wallet, open: a.open, run: a.run ?? UNREADABLE };
 }
 
-export const bind: Binder = (elements) => {
-  show(elements, shownView());
+export const bind: Binder = (elements, ctx) => {
+  // The view the road hands (the menu's own, behind the notice), or Save A where it hands none (the keeper's row O2687).
+  show(elements, viewIn<ResumeView>(ctx) ?? shownView());
   // Every stand-in of the pointed rule that is this screen's own is laid from the kit (src/ui/pointed-rule.ts:
   // arm, star, arm mirrored in the rule's own box), after the view; a rule of the screen copied behind it stays
   // as that screen's own binder leaves it (src/ui/own-rules.ts).
