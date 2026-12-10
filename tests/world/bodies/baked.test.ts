@@ -268,7 +268,7 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     expect(led.baked.tree).toMatch(/^[0-9a-f]{40}$/);
   });
 
-  it('the pack of this tree agrees with the ledger\'s record: each part\'s frames on the side the pack\'s word says, and its sheets\' bytes where it is cut at the record\'s size', () => {
+  it('the pack of this tree agrees with the ledger\'s record: each part\'s frames on the side the pack\'s word says, and its sheets\' bytes no more than the record\'s where it is cut at the record\'s size', () => {
     const packFile = resolve('public/assets/la1/pack.json');
     const led = JSON.parse(readFileSync(LEDGER, 'utf8')) as Ledger;
     // the pack is the sheets builder's, committed by him over a sha of this painter: a tree may hold it of either side
@@ -280,7 +280,11 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
       const side = said.edge === 'baked' ? part.baked : part.two;
       const names = Object.keys(pack.frames).filter((n) => n.startsWith(`${name}/`));
       expect(`${name} ${names.length} frames, ${names.filter((n) => n.includes('/edge-')).length} edge`).toBe(`${name} ${side.frames} frames, ${side.edgeFrames} edge`);
-      if (said.sizeL === part.sizeL && said.pxPerL === part.pxPerL) expect(`${name} ${pack.groups[name]!.memoryBytes}`).toBe(`${name} ${side.bytes}`);
+      // NO MORE BYTES THAN THE RECORD (the sheets' builder's pick of Dec 10, 2026, 4:16 AM MT, taken): a fuller lay of
+      // the pack (his agent/world-sheets-table abf86aae) makes a part's sheets smaller with no frame's pixel or size
+      // moved, and that is no change of the bake; the record is what the bake cost when it was measured, and a part
+      // whose sheets grew over it is the fault this holds.
+      if (said.sizeL === part.sizeL && said.pxPerL === part.pxPerL) expect(pack.groups[name]!.memoryBytes, `${name}: its sheets' bytes over the record's ${side.bytes}`).toBeLessThanOrEqual(side.bytes);
       held++;
     }
     expect(held).toBeGreaterThan(0);

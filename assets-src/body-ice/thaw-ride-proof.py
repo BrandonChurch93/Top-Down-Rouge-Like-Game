@@ -67,7 +67,14 @@ def spread(life, n):
 
 def main():
     said = json.load(open(os.path.join(ROOT, SAID)))
-    cases = [n for n in ORDER if n in said['cases']]
+    # ONE SHEET A CALL: of every window of the run, or of the windows named (`thaw-ride-proof.py wide`): the four
+    # windows on one sheet are over the limit of a proof's bytes (sheet.py, LIMIT), so each window has a sheet of its own
+    # A window whose two bodies on one sheet are over the limit too has a sheet a body (`thaw-ride-proof.py ipad/1`,
+    # `ipad/2`: the first or the second body of the run's two).
+    asked = sys.argv[1].split(',') if len(sys.argv) > 1 else list(ORDER)
+    only = {w.split('/')[0]: int(w.split('/')[1]) for w in asked if '/' in w}
+    asked = [w.split('/')[0] for w in asked]
+    cases = [n for n in ORDER if n in said['cases'] and n in asked]
     if not cases:
         sys.exit('STOPPED: the run holds no case')
 
@@ -105,6 +112,8 @@ def main():
             f"Items `thawed` the scene handed the painter, tick by tick: {' '.join(str(t['listed']) for t in ticks)}; pictures it laid: {' '.join(str(t['pictures']) for t in ticks)}; under Reduce Motion: {' '.join(str(t['reducePictures']) for t in ticks)}.",
             20, S.TITLE, None))
         for i, s in enumerate(c['spots']):
+            if name in only and i != only[name] - 1:
+                continue
             cuts = {k: pic(v) for k, v in s['cuts'].items()}
             if len({im.size for im in cuts.values()}) != 1:
                 sys.exit(f'STOPPED: {what}, body {s["id"]}: the stills are not of one size')
@@ -217,14 +226,32 @@ def main():
         sys.exit(f'STOPPED before the sheet: {faults} is not written: what a fresh eye faults is said on the sheet, after a look at out/work/bodies/thaw-ride-look.png')
     common[common.index('__FAULTS__')] = ' '.join(open(faults).read().split())
     os.makedirs(PROOF, exist_ok=True)
+    windows = ', '.join(S.WINDOWS[n] + (f" (body {only[n]} of {len(said['cases'][n]['spots'])})" if n in only else '') for n in cases)
     for f in os.listdir(PROOF):
-        if f.startswith(STEM):
+        if f.startswith(f'{STEM}, {windows}, '):
             os.remove(os.path.join(PROOF, f))
     sheet = S.legend(body, "THE THAW OF A PHIAL'S HOLD ON A STORED RIDE OF THE REAL LEVEL: the ice breaks and falls where it stood, tick by tick (R211; a WORKING picture)", common)
-    name = f"{STEM}, {', '.join(S.WINDOWS[n] for n in cases)}, {main_word} - {sheet.width}x{sheet.height}.jpg"
+    name = f"{STEM}, {windows}, {main_word} - {sheet.width}x{sheet.height}.jpg"
     size = S.write(sheet, os.path.join(PROOF, name))
     print(f'{name}  {size} bytes')
-    json.dump(measures, open(os.path.join(PROOF, 'thaw-ride-measures.json'), 'w'), indent=1)
+    # one record of the run: the windows (and the bodies) of an earlier call on the same run stay in it
+    record = os.path.join(PROOF, 'thaw-ride-measures.json')
+    key = ', '.join(n + (f'/{only[n]}' if n in only else '') for n in cases)
+    if os.path.exists(record):
+        was = json.load(open(record))
+        if was.get('runTree') == measures['runTree'] and was.get('main') == measures['main']:
+            kept = {k: v for k, v in was.get('byWindow', {}).items() if k != key}
+            for k in ('pairs', 'calmPairsOnePicture'):
+                measures[k] += sum(v.get(k, 0) for v in kept.values())
+            for n, c in was['cases'].items():
+                if n not in measures['cases']:
+                    measures['cases'][n] = c
+                elif n in only:
+                    mine = {x['id'] for x in measures['cases'][n]['spots']}
+                    measures['cases'][n]['spots'] = [x for x in c['spots'] if x['id'] not in mine] + measures['cases'][n]['spots']
+            measures['byWindow'] = kept
+    measures.setdefault('byWindow', {})[key] = {'pairs': pairs, 'calmPairsOnePicture': ones, 'sheet': name, 'bytes': size}
+    json.dump(measures, open(record, 'w'), indent=1)
 
 
 if __name__ == '__main__':
