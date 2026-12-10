@@ -21,7 +21,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { REDRAWN, REDRAWN_STATUS, ROOT, SRC, TRIM_PX, asRimmed, build, rimmed, sizeOf, withoutRim } from '../../../pipeline/art/ui_kit.mjs';
-import { REDRAW } from '../../../pipeline/art/ui_kit.trim.mjs';
+import { ENLARGE, REDRAW } from '../../../pipeline/art/ui_kit.trim.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -260,4 +260,134 @@ describe('the five pictures a judged window draws larger than they were cut, pai
     expect(ran.status, `${ran.stdout}${ran.stderr}`).toBe(0);
     expect(ran.stdout).toContain('whole');
   }, REDRAWN_CHECK_MS);
+});
+
+// THE THREE MADE AGAIN LARGER BY CODE (KIT 136; the lead's mail kt44 of Dec 10, 2026, 11:09 AM MT: "take the next
+// open row of the kit ... among them the light icons of the spent tools under O1401"; the look sample's keeper's
+// expected fail tests/lands/look/level-up-spent-tool-icons.test.ts on his c0fb9455, "drawn larger than cut on both
+// phones"). The hand's three tools, Reroll, Hold and Banish: flat line icons of one ink, 69 x 65, 61 x 75 and
+// 72 x 72 px as the record cuts them, which the judged windows draw at up to 1.29, 1.04 and 1.08 times that
+// (MEASURED by `node pipeline/art/ui_kit.trim.mjs --where`, the game's composer, at the page's own Text size).
+// Each file is laid by two rows: the icon, and its light copy on a spent tool (`copy_of`, the same file in the
+// row's ink). NOTHING IS GENERATED: a flat shape of one ink holds its edge in the soft px along it, so the made
+// picture is the record's own, enlarged by code to the plan's size with its edge brought back to the record's
+// sharpness (assets-src/ui-kit/redrawn/make.py, its head, BY CODE). The plan is the same plan as the five's.
+const THREE = ['icon.banish', 'icon.hold', 'icon.reroll'];
+/** The light copy of an icon: the same file, laid in the row's ink (pipeline/art/ui_kit.mjs, `copy_of`). */
+const LIGHT = '.light';
+/** The rows that lay a file of the three: the icon and its light copy. */
+const ROWS_OF_THREE = THREE.flatMap((n) => [n, `${n}${LIGHT}`]);
+/**
+ * "The same design" of a picture made by code of the record's own (the test's own floors, no number of the game):
+ * laid on the record's at the record's size, at least this share of the px either draws is drawn by both, and a
+ * channel stands this near the record's where both are whole, of 255. MEASURED at the hand-in (the index, `same`).
+ */
+const CODE_SHAPE = 0.97;
+const CODE_COLOUR = 4;
+/**
+ * AS SHARP AS THE RECORD'S: the soft px of a shape (neither clear nor whole) lie along its edge. A shape enlarged
+ * by a scale and left soft holds the square of that scale as many; one whose edge is as sharp, px for px, as the
+ * record's holds about the scale as many (its edge is that much longer and no wider). The made picture's soft px
+ * are at most this share over the record's times the scale. The test's own bound, no number of the game.
+ */
+const SOFT_OVER = 0.15;
+type Code = Omit<Made, 'take' | 'take_sha256'> & { take?: string; by_code?: string; soft?: { record: number; made: number } };
+
+describe('the three tools of the hand a judged window draws larger than they were cut, made again larger by code', { timeout: READS_MS }, () => {
+  const planOf = (name: string): Code | undefined => (asked?.redrawn as Record<string, Code> | undefined)?.[fileOf(name)];
+  const madeOf = (name: string): Code | undefined => (index?.rows as Record<string, Code> | undefined)?.[fileOf(name)];
+
+  it('have a plan, written from the measure, of the record\'s own picture and of no take', () => {
+    expect(ENLARGE, 'pipeline/art/ui_kit.trim.mjs names the three').toEqual(THREE);
+    for (const name of THREE) {
+      const a = planOf(name);
+      expect(a, `${name}: ${SRC}/${ASKED} holds no plan of it (run pipeline/art/ui_kit.trim.mjs)`).toBeDefined();
+      expect(a!.take, `${name}: no take, nothing generated`).toBeUndefined();
+      expect(typeof a!.by_code === 'string' && a!.by_code.length > 0, `${name}: the plan says it is made by code`).toBe(true);
+      expect(Object.keys(a!.rows).sort(), `${name}: the icon and its light copy lay the one file`).toEqual([name, `${name}${LIGHT}`]);
+      expect(a!.of, name).toBe(`${SRC}/${kit[name]!.original}`);
+      expect(a!.of_sha256, name).toBe(kit[name]!.sha256);
+      expect(sha(readFileSync(join(ROOT, a!.of))), `${name}: ${a!.of}`).toBe(a!.of_sha256);
+      expect(a!.from, name).toEqual(kit[name]!.size);
+      expect(asked!.rows[fileOf(name)], `${name} is no row of the trims`).toBeUndefined();
+      expect(asked!.recut[name], `${name} is not cut again`).toBeUndefined();
+      expect((REDRAW as Record<string, string>)[name], `${name} is not painted again from a take`).toBeUndefined();
+      // At its widest judged draw and no wider: its height its draw to the px, its width the record's proportions.
+      expect(a!.scale, `${name}: a judged window draws it larger than it was cut`).toBeGreaterThan(1);
+      expect(a!.widest.window.length > 0 && a!.widest.layout.length > 0, name).toBe(true);
+      expect(a!.size[1], `${name}: its height`).toBe(whole(a!.from[1] * a!.scale));
+      expect(a!.size[0], `${name}: its width holds its draw`).toBeGreaterThanOrEqual(whole(a!.from[0] * a!.scale - 1 + HAIR));
+      expect(a!.size[0], `${name}: its width is no wider`).toBeLessThanOrEqual(whole(a!.from[0] * a!.scale) + OVER_PX);
+      expect(a!.x, name).toEqual([[0, 0], [a!.from[0], a!.size[0]]]);
+      expect(a!.y, name).toEqual([[0, 0], [a!.from[1], a!.size[1]]]);
+    }
+  });
+
+  it('each ships at the size the plan asks, the made file byte for byte, where the record\'s file shipped before', () => {
+    for (const name of THREE) {
+      const file = fileOf(name);
+      const [a, m] = [planOf(name), madeOf(name)];
+      expect(a !== undefined && m !== undefined, `${name}: a plan and a made picture (run pipeline/art/ui_kit.trim.mjs and ${SRC}/redrawn/make.py)`).toBe(true);
+      for (const k of Object.keys(a!) as (keyof Code)[]) if (k !== 'rows') expect(m![k], `${name}: ${k} of the index is the plan's`).toEqual(a![k]);
+      const ships = made.files.get(file);
+      expect(ships, `${file} ships`).toBeDefined();
+      expect(sizeOf(ships!, file), `${file} as it ships`).toEqual(a!.size);
+      expect(Buffer.from(ships!).equals(readFileSync(join(ROOT, SRC, m!.file))), `${file} is the made file, byte for byte`).toBe(true);
+      expect(sha(ships!), file).toBe(m!.sha256);
+      const was = bare.files.get(file)!;
+      expect(sizeOf(was, file), `${file} before`).toEqual(a!.from);
+      expect(Buffer.from(was).equals(readFileSync(join(ROOT, a!.of))), `${file} was ${a!.of}`).toBe(true);
+      expect(a!.size[0] > a!.from[0] && a!.size[1] > a!.from[1], `${name}: ${a!.size.join(' x ')} against ${a!.from.join(' x ')}`).toBe(true);
+    }
+  });
+
+  it('each is the record\'s own design by measure, canvas on canvas, and as sharp at its size as the record\'s at its own', () => {
+    for (const name of THREE) {
+      const [a, m] = [planOf(name), madeOf(name)];
+      expect(m, `${name}: a made picture`).toBeDefined();
+      expect(m!.same.shape, `${name}: the px both draw, of the px either draws`).toBeGreaterThanOrEqual(CODE_SHAPE);
+      expect(m!.same.colour, `${name}: a channel's mean difference from the record's, of 255`).toBeLessThanOrEqual(CODE_COLOUR);
+      expect(m!.stretch, `${name}: the record's whole canvas on the made picture's, nothing cut away`).toBe(1);
+      expect(m!.box, name).toEqual([0, 0, a!.from[0], a!.from[1]]);
+      expect(m!.tone, `${name}: its colours are the record's own`).toBeUndefined();
+      expect(m!.mask, name).toBeUndefined();
+      const by = a!.size[1] / a!.from[1];
+      expect(m!.soft!.record, `${name}: the record's shape has a soft edge`).toBeGreaterThan(0);
+      expect(m!.soft!.made, `${name}: ${m!.soft!.made} soft px, the record's ${m!.soft!.record} at ${by} times`).toBeLessThanOrEqual(m!.soft!.record * by * (1 + SOFT_OVER));
+    }
+  });
+
+  it('every row of them gives its size in the made file\'s px, is traced to the record\'s file alone, keeps its ink, and is a working picture', () => {
+    for (const name of ROWS_OF_THREE) {
+      const [row, before] = [parts[name]!, bare.register.parts[name]!];
+      const icon = name.endsWith(LIGHT) ? name.slice(0, -LIGHT.length) : name;
+      const a = planOf(icon);
+      expect(a, `${name}: a plan of its file`).toBeDefined();
+      const MOVED = ['size', 'frame', 'redrawn', 'status'];
+      const rest = (r: Part): Record<string, unknown> => Object.fromEntries(Object.entries(r).filter(([k]) => !MOVED.includes(k)));
+      expect(rest(row), `${name}: but for its px and its status, the row it was`).toEqual(rest(before));
+      const [w, h] = a!.size;
+      expect(row.size, name).toEqual(a!.size);
+      expect(row.frame, name).toEqual({ x: 0, y: 0, w, h });
+      expect(row.trimmed, `${name} is no trimmed picture`).toBeUndefined();
+      expect(row.redrawn?.from, name).toEqual(a!.from);
+      expect(row.redrawn?.of, name).toBe(a!.of);
+      expect(row.redrawn?.of_sha256, name).toBe(a!.of_sha256);
+      expect(row.redrawn?.scale, name).toBe(a!.scale);
+      expect(row.redrawn?.widest, name).toEqual(a!.widest);
+      // No take: the one original of the made picture is the record's file, in the row, the register and the pack.
+      expect(row.take, `${name}: no take`).toBeUndefined();
+      expect(row.from, name).toBe(a!.of);
+      expect(made.register.originals[a!.of], name).toBe(a!.of_sha256);
+      const frame = pack.frames[`${name}/whole`]!;
+      expect(frame.from, `${name}: the pack's frame`).toEqual([a!.of]);
+      expect([frame.w, frame.h], name).toEqual(a!.size);
+      expect(pack.originals[a!.of], name).toBe(a!.of_sha256);
+      expect(row.redrawn?.before.status, name).toBe(before.status);
+      expect(row.status, name).toBe(REDRAWN_STATUS);
+      expect(row.redrawn?.says ?? '', name).toContain('NOT APPROVED');
+      expect(row.redrawn?.says ?? '', name).toContain('by code');
+      expect(row.redrawn?.says ?? '', `${name}: nothing generated`).not.toContain('generated by a machine');
+    }
+  });
 });
