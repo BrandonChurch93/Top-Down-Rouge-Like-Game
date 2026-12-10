@@ -17,10 +17,23 @@
 // still lie on the diamond.
 // The names are the files' own (a panel's head is named "<panel> head word", "<panel> head rule"; a seal is the
 // kit's part); every box is read from the files. No word and no number of the game is typed here.
+//
+// EVERY PROMPT (row O1750 (a); floor reader 7's red of Dec 10, 2026, on the composed page, and the screens app
+// builder's line of 3:51 AM MT: "the lead's order of Dec 9 (prompt-over-head) governs every prompt"). The rule is
+// held here on every screen of mine that lays a prompt over a dimmed page: Buy and Refund over Upgrades, the
+// Store and the Loadout; Leave, End the run and Restart over the Pause; the listening prompt over Remap keys.
+// Three things the first telling missed, each read in the carried files:
+//  - off the computer the head of Upgrades is a word of the files' style of a head with no panel's name
+//    (`screen title`): a head's word is told by that style as well as by its name;
+//  - a prompt over the Pause, and the listening prompt, lie over TWO dims (the page under the Pause, then the
+//    Pause): the prompt is what stands over the LAST dim, and the head is of what stands under it;
+//  - a dim is told by its mark whatever it names (the files write `true` on a menu and a word in a ride).
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Binder } from '../../../src/ui/bind';
 import * as buy from '../../../src/ui/binders/buy_confirm';
+import * as pause from '../../../src/ui/binders/pause';
 import * as refund from '../../../src/ui/binders/refund_confirm';
+import * as remap from '../../../src/ui/binders/remap_keys';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { widths } from '../../../src/ui/own-words';
 import { G2_READS_FILES_MS, boundOf, carried } from './g2-kit';
@@ -28,15 +41,27 @@ import { G2_READS_FILES_MS, boundOf, carried } from './g2-kit';
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
-/** The two screens of a prompt over a dimmed screen, each with its binder. */
-const PROMPTS: readonly { screen: string; bind: Binder }[] = [buy, refund].map((m) => ({ screen: m.screens[0], bind: m.bind }));
 const NONE = [].length;
-const ONE = [PROMPTS[0]].length;
+const ONE = [buy].length;
+/**
+ * The screens of a prompt over a dimmed page, each with its binder and the fewest dims a file of it lays under a
+ * prompt: Buy and Refund (one: the page), the prompts over the Pause (every screen of its binder after the Pause
+ * itself, which is the first) and Remap keys, whose list is itself a panel over a dimmed page and no prompt: its
+ * listening prompt lies over a second dim.
+ */
+const PROMPTS: readonly { screen: string; bind: Binder; dims: number }[] = [
+  ...[buy, refund].map((m) => ({ screen: m.screens[NONE], bind: m.bind, dims: ONE })),
+  ...pause.screens.slice(ONE).map((screen) => ({ screen, bind: pause.bind, dims: ONE })),
+  { screen: remap.screens[NONE], bind: remap.bind, dims: ONE + ONE },
+];
 const [X, Y, W, H] = [NONE, ONE, ONE + ONE, ONE + ONE + ONE];
 /** A seal, as the kit names it (public/assets/ui/kit/register.json). */
 const SEAL = 'seal';
 /** The word of a panel's head and the rule under it, as the carried files end their names. */
 const HEAD = [' head word', ' head rule'] as const;
+/** The style the carried files give the word of a head (src/data/ui/styles.json). */
+const HEAD_STYLE = 'title';
+const isHead = (el: LayoutElement, ends: readonly string[]): boolean => ends.some((end) => el.name.endsWith(end)) || (ends.includes(HEAD[NONE]) && el.style === HEAD_STYLE);
 /** The buttons of a prompt, by the roles the files give them. */
 const BUTTONS = ['primary', 'secondary'];
 /** Less than this of a unit is the arithmetic's own. */
@@ -51,7 +76,8 @@ const right = (b: Box): number => b[X]! + b[W]!;
 const foot = (b: Box): number => b[Y]! + b[H]!;
 const laps = (a: Box, b: Box): boolean => a[X]! < right(b) - HAIR && b[X]! < right(a) - HAIR && a[Y]! < foot(b) - HAIR && b[Y]! < foot(a) - HAIR;
 const inside = (a: Box, b: Box): boolean => a[X]! >= b[X]! - HAIR && a[Y]! >= b[Y]! - HAIR && right(a) <= right(b) + HAIR && foot(a) <= foot(b) + HAIR;
-const isDim = (el: LayoutElement): boolean => (el as LayoutElement & { dim?: boolean }).dim === true;
+/** A dim, by its mark: `true` on a menu, a word in a ride (what it dims). */
+const isDim = (el: LayoutElement): boolean => el.dim !== undefined && el.dim !== false;
 /** Every element in sight with its box told from the file's corner: a child's box is told from its parent's. */
 function placed(elements: readonly LayoutElement[], x = NONE, y = NONE, out: Placed[] = []): Placed[] {
   for (const el of elements) {
@@ -64,15 +90,15 @@ function placed(elements: readonly LayoutElement[], x = NONE, y = NONE, out: Pla
 }
 const sealsOf = (el: LayoutElement): Placed[] => placed([el]).filter((p) => p.el.part === SEAL);
 
-/** A file's elements as the rule reads them: the dim, the prompt over it (the first panel that holds a seal) and the head parts under it. */
+/** A file's elements as the rule reads them: the last dim, the prompt over it (the first panel that holds a seal) and the head parts under it. */
 interface Told { dim: number; prompt: number; window: Box; lap: number; word: number }
 function tell(elements: LayoutElement[]): Told | null {
-  const dim = elements.findIndex(isDim);
+  const dim = elements.reduce((last, el, i) => (isDim(el) ? i : last), -ONE);
   const prompt = elements.findIndex((el, i) => i > dim && el.hidden !== true && el.box !== undefined && sealsOf(el).length > NONE);
   if (dim < NONE || prompt < NONE || elements[dim]!.box === undefined) return null;
   const under = placed(elements.slice(NONE, dim));
   const lapOn = (ends: readonly string[]): number => {
-    const head = under.filter((p) => ends.some((end) => p.el.name.endsWith(end)));
+    const head = under.filter((p) => isHead(p.el, ends));
     return Math.max(NONE, ...sealsOf(elements[prompt]!).flatMap((seal) => head.filter((part) => laps(seal.box, part.box)).map((part) => foot(part.box) - seal.box[Y]!)));
   };
   return { dim, prompt, window: elements[dim]!.box!, lap: lapOn(HEAD), word: lapOn(HEAD.slice(NONE, ONE)) };
@@ -97,9 +123,11 @@ describe('a prompt\'s seal does not stand on the head of the panel dimmed under 
   // The hook binds the carried files, as the tests read them: the named limit of a test that reads them.
   beforeAll(async () => {
     await widths();
-    for (const { screen, bind } of PROMPTS) {
+    for (const { screen, bind, dims } of PROMPTS) {
       for (const of of carried(screen)) {
         const was = of.file.elements;
+        // A file with fewer dims than a prompt of its screen lies over lays no prompt (the lists of Remap keys).
+        if (was.filter(isDim).length < dims) continue;
         const now = boundOf(bind, screen, of);
         const [file, bound] = [tell(was), tell(now)];
         const where = `${screen}/${of.name}`;
@@ -122,7 +150,7 @@ describe('a prompt\'s seal does not stand on the head of the panel dimmed under 
     }
   }, G2_READS_FILES_MS);
 
-  it('the files are read: every file of the two screens holds a dim and over it a prompt with a seal and its buttons, in every window at every Text size, and some files lay the seal on a dimmed head', () => {
+  it('the files are read: every file read of these screens holds a dim and over it a prompt with a seal and its buttons, in every window at every Text size, and some files lay the seal on a dimmed head', () => {
     const windows = [...new Set(READ.map((r) => r.window))].sort();
     const lapped = READ.filter((r) => r.lap > HAIR);
     console.log(`prompt-over-head: ${READ.length} files read of ${PROMPTS.map((p) => p.screen).join(' and ')} in ${windows.length} windows and sizes (${windows.join(', ')}); as carried, ${lapped.length} lay a prompt's seal on a dimmed head, ${READ.filter((r) => r.word > HAIR).length} of them on its word:${lapped.map((r) => `\n  ${r.where}: ${r.lap.toFixed(ONE)} units on the head, ${r.word.toFixed(ONE)} on its word`).join('')}`);
