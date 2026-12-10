@@ -11,7 +11,7 @@
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2, hypot } from '../../../core/math';
 import { HAZARD_SEENS, addEnemy, addHazard, enemyById, firstHit, hitKindTold, moveRound, noteDeparture, placeFree, solidCircle, solidsOf, seenSpent } from '../../contract/index';
-import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, Solid, SolidShape, State, Tick, ToldBlow, Vec } from '../../contract/index';
+import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, PickupKind, Solid, SolidShape, State, Tick, ToldBlow, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
 import type { StoodMark } from './beats';
@@ -1924,6 +1924,12 @@ function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
   });
 }
 
+/**
+ * The word the field's keg hits by (src/sim/field/index.ts, the Powder Keg: `weapon: PICKUP.keg`), held to the
+ * contract's kinds of pickups by its type (types.ts, PICKUP_KINDS).
+ */
+const KEG: PickupKind = 'keg';
+
 /** A weapon's hit on the lord's body. */
 export function lordDamage(state: State, ctx: Ctx, enemy: Enemy, hit: EnemyHit): EnemyHitResult {
   const was = stoodMarks(state, ctx);
@@ -1944,8 +1950,10 @@ function damageLord(state: State, ctx: Ctx, enemy: Enemy, hit: EnemyHit): EnemyH
   // own shield (`LordOwn.shielded`: "as in a phase break, unhittable", the manager's ruling named there).
   if (own.step === 'warning' || own.step === 'break' || own.step === 'dying' || own.shielded) return { dealt: 0, killed: false };
   // "Open ... takes open_bonus_lord ... Apply the bonus to every weapon's damage resolving inside the window"
-  // (l.40).
-  const bonus = fight.open ? kit.openBonus : 0;
+  // (l.40). The Powder Keg is a pickup and no weapon: "No crit, opening, Shock or Smite" (BALANCE-build.md
+  // l.124; the lead's ruling ld178a of Dec 10, 2026: "the Kegs hit (weapon keg) takes no openings bonus on
+  // any class").
+  const bonus = fight.open && hit.weapon !== KEG ? kit.openBonus : 0;
   // "No refill or bypass. Stop damage at the gate and discard excess" (l.38).
   const floor = gateHealth(enemy.maxHp, own.phase, kit.phases);
   const dealt = Math.min(enemy.hp - floor, hit.amount * (1 + bonus));
