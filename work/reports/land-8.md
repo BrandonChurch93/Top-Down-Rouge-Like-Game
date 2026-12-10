@@ -48,7 +48,7 @@ by the elites' own test (`tests/sim/enemies/elites/judicator-star-after-hit.test
   and `fileWord` on the seams `calls` and `called` of e48cc4a8; `src/sim/enemies/formation.ts`, A FILE A FIGHT
   CALLS; `tests/sim/boss/bombardier-la8-files.test.ts`, `tests/sim/enemies/formation.called.test.ts`).
 
-Four expected fails stand: D1 one (the enemies builder's), D4 two (the Quake's gaps: the boss builder's seam
+Five expected fails stand: D7 one (below), D1 one (the enemies builder's), D4 two (the Quake's gaps: the boss builder's seam
 `BreakerSeams.gaps` is in his 742e171d, not landed; he says `breaker-la8.ts` is his and waits on a datum for
 the width), D6 one (the giant's called Acolytes: his seam `landRuleCalled`, not in the contract yet).
 
@@ -66,6 +66,21 @@ the width), D6 one (the giant's called Acolytes: his seam `landRuleCalled`, not 
   and a file not yet seen marches in; the bodies behind the head stand outside the ring's wall.
 - The hand: 30 levels given, as the lords' suite; none for the Judicator, so that he is not felled before
   his cards; the limit of a test by the hand is 240,000 ms; the rider who keeps by a body.
+
+### D7, the keeper's row O2428: a guard walks through the middle of the Hierarch (found, a failing test, not cured)
+
+LEVEL AND TICKS (MEASURED 6:22 PM MT, the Hierarch's fights ridden by the test's hand, health kept full): in
+all four fights of the Hierarch (Levels 1, 4, 7, 9) on both bed seeds a guard that has a post has its centre
+inside the Hierarch's body: 257 to 1,090 steps a fight with 30 levels given. One by its ticks (LA8.9, third
+fight, seed 20261202, no level given): the square's first turn is over at tick 877; guard 3 is inside from
+tick 862 to 876 (0.02 L from the Hierarch's centre at the nearest), guard 2 from 877 to 888, guard 4 from 889
+to 916 (0.003 L). It happens at the first walk from the entry marks too, before any turn.
+THE CAUSE (STATED, read): the Hierarch stands in the middle of its square and a guard walks straight to its
+post, rounding solids alone (`src/sim/enemies/index.ts`, `toPost`); at a half turn two posts go to the side
+across. The plan: boss card l.170 (the posts, the walk), `BALANCE-feel.md` l.248 (enemy centres kept apart).
+THE TEST: `tests/lands/la8/hierarch-guards.test.ts`, EXPECTED FAIL D7 with its row (owner: the enemies
+builder, whose file the walk is; lifts: O2428). PICK: the test holds the weakest reading of l.248, that the
+centre of a guard with a post is never inside the Hierarch's body.
 
 ### The Chariot's circling after its tilt (row O2429)
 

@@ -87,6 +87,10 @@
 // the third (the Cross's strike marks gone at the step's end) was no difference: a hit that lands spends its
 // group on that tick (the contract's H2), and the test is mended to read it so. 4 stand: D1 one, D4 two, D6
 // one (the giant's).
+// ADDED (Dec 9, 2026, the team of Land 8, by R47 and the lead's ruling of 5:14 PM MT on the keeper's row
+// O2428): 1 place new, D7 of tests/lands/la8/hierarch-guards.test.ts (a guard with a post walks through the
+// Hierarch's body). The owner is the owner of the cure: the walk is the enemies' module's
+// (src/sim/enemies/index.ts, toPost).
 // ADDED (Dec 9, 2026, the team of Land 3, by the lead's rule R47 of 3:41 PM MT: "a land head rides a round only
 // green ... each place has its row in tests/tools/skips.list.ts in the same sha (owner: the owner of the cure;
 // lifts: the row of the keeper)"): 4 places new, the expected fails of Land 3's differences D1 (the Giant Marsh
@@ -135,6 +139,7 @@ export const KEPT = [
   { file: 'tests/lands/la8/card-overrides-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.52; the cure is the land\\\'s team\\\'s, in src/sim/boss/breaker-la8.ts, on a seam of boss_builder\\\'s that is not built yet): every Quake of the Titan fills each of the four bearings between two compass points (l.52, "four gaps of 40 degrees": the band stands between them)', owner: 'cards_chests_builder', lifts: 'O2389 (the keeper\'s row of Land 8\'s D4, phase1_mapper\'s numbers by mail, Dec 9, 2026, 4:13 PM MT)' },
   { file: 'tests/lands/la8/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D1 (game-plan/ENEMIES-behaviours.md l.703, l.714; the cure is enemies_builder\\\'s): on every level the cell names, the lessons are the cell\\\'s roles in the cell\\\'s order, less the ones the level\\\'s first row teaches', owner: 'enemies_builder', lifts: 'O2359 (the keeper\'s row of Land 8\'s D1, phase1_mapper\'s numbers by mail, Dec 9, 2026, 4:13 PM MT)' },
   { file: 'tests/lands/la8/helper-files-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D6 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, l.220, game-plan/ENEMIES-behaviours.md l.517; the cure is the land\\\'s team\\\'s, in src/sim/enemies/formation.ts, on a seam of boss_builder\\\'s that is not built yet): the file\\\'s cue is said of the Acolytes the Giant Marble Acolyte calls (a tell of the rule for a helper of the fight)', owner: 'cards_chests_builder', lifts: 'O2391 (the keeper\'s row of Land 8\'s D6, phase1_mapper\'s numbers by mail, Dec 9, 2026, 4:13 PM MT)' },
+  { file: 'tests/lands/la8/hierarch-guards.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D7 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.170, game-plan/BALANCE-feel.md l.248; the cure is enemies_builder\\\'s, src/sim/enemies/index.ts, toPost): on no step of a fight of the Hierarch\\\'s does the centre of a guard that has a post lie inside the Hierarch\\\'s body', owner: 'enemies_builder', lifts: 'O2428 (the keeper\'s row, phase1_mapper by mail, Dec 9, 2026, 5:57 PM MT): a guard walks through the middle of the Hierarch of the Host' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },
