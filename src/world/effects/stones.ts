@@ -184,11 +184,17 @@ function layBolt(sink: WorldSink, f: FrameFacts, x: number, y: number, way: numb
  * THE CORNER (T55, src/contracts/world.ts at `shape`: on a flown circle `arc` is how far it has flown since
  * its way last turned, in L; the rules say it on every tick a stone is listed, src/sim/weapons/rune_stones.ts,
  * and the scene hands it on): where `arc` is over 0 the trace reaches no farther back than that either, so no
- * length lies on the line of the NEW way behind the stone, where it did not fly. `arc` 0 is "not told or
+ * length lies on the line of the NEW way behind the stone, where it did not fly. HELD ONE STEP SHORTER than
+ * the word (`size2`, the step the scene tells): the scene lists the stone "back by the share of its last move
+ * not yet shown" (src/scenes/level/model.ts, at the shapes), up to a whole step behind its place, the word is
+ * to its place ON the tick, and no share is told here; so in no picture of the tick does a length pass the
+ * corner, and in the tick's last picture it ends up to a step short of it. `arc` 0 is "not told or
  * nought": nought is the tick the stone stands on its turn, and `angle` is then still the way it came by, so
  * the trace is laid as before the word. CURED Dec 10, 2026: the word stood in the contract since Dec 6 and
  * this painter did not read it (seen on the strip of the stones in motion: the trace swung whole to the new
- * way a tick after a bounce). What is NOT cured by it: the trace of the way before the corner is gone at once
+ * way a tick after a bounce). What is NOT cured by it: on the tick an edge SETS the stone on itself the rules
+ * say nought (src/sim/weapons/rune_stones.ts) and the stone's last move is the set itself, so for that one
+ * tick the whole trace lies against that move, on no way the stone flew; and the trace of the way before the corner is gone at once
  * (this painter is told no way but the last), and comes back length by length. Under `flashing` reduced and off no light is added: the paint of each
  * length alone, at its strength (GAME-PLAN-settings.md l.36; the lead's rulings of Dec 6, 2026, 6:44 and
  * 7:09 PM MT, "The rule covers every knight weapon that lays an added light"; flare.ts).
@@ -196,7 +202,9 @@ function layBolt(sink: WorldSink, f: FrameFacts, x: number, y: number, way: numb
 function layTrace(item: WorldItem, sink: WorldSink, bolt: FrameFacts | null | undefined, strength: number): void {
   if (!bolt || !(item.size2 > 0) || !(strength > 0) || item.stateSince === undefined || sink.now === undefined) return;
   const listed = (sink.now - item.stateSince) * item.size2;
-  const flown = item.arc > 0 && item.arc < listed ? item.arc : listed;
+  // one step short of the word: the scene draws the stone up to a step behind its place between two ticks, and the word is to its place ON the tick
+  const told = item.arc > 0 ? Math.max(0, item.arc - item.size2) : listed;
+  const flown = told < listed ? told : listed;
   const cos = Math.cos(item.angle), sin = Math.sin(item.angle);
   const y = item.y - settingNumber('shot_flight_height_L') * STONES.low;
   const long = STONE_TRACE.bitOfHit * item.size;
