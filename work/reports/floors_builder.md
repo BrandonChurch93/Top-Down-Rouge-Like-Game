@@ -2,6 +2,19 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 12:17 PM MT: AN ELITE'S CHEST RIDDEN: A CHEST WITH NO WAIT LIES IN THE PICTURE FROM THE STEP IT DROPS (my own record's NOT DONE of the turn; the keeper: still NONE, "go on by your own record")
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- NEW: tests/world/floors/chest-seen-while-it-lies.test.ts, on the judged ride of the land's last level (judged/la1-10-all-seed-20261203-ipad.json, 61,245 steps): for every chest of a source with no wait (every source but a boss's and a war chest, whose wait is giant-chest-after-fall's and the rider and field's own), on every step from its drop to its opening at which it lies unopened with its place in the camera's box, the scene lists it, the floors' painter stands and lays a picture the packs hold that is not clear through; it bites (such a chest is on the ride and opens).
+- WRITTEN TO FIND A FAULT AND FOUND NONE: green as written, so not red first; no file of src. IT BITES, MEASURED: a copy that sought the chest under another kind (a temp file, deleted) failed, every in-box step a fault.
+- MEASURED on the lent line, alone with its copy beside, niced, 12:09 to 12:11 PM (`CHEST_SEEN=all`): 1 passed, 151 s. Seven chests on the ride: five of an elite (in the box unopened 69, 1,271, 28, 92 and 511 steps, listed on every one) and two of a boss (294 and 163 steps, listed on every one; printed, not held).
+- MEASURED AGAIN with the scene's 86ac8eb5 (thirteen files of src) and the rider and field's ac42d558 (four) laid on scratch and taken out, 12:12 to 12:14 PM: 1 passed; the same seven chests drop and open on the same steps, so by this measure the wait moves no chest's opening on this stored ride; an elite's chest is in the picture at once under both heads. SEEN THERE, printed and held by nothing: under the scene's head the two bosses' chests of this level are listed on every step they lie in the box, from the drop on (they are not the first giant's; the bound forbids the touch, not the picture). Not a fault by the ruling; said so that nobody reads "the scene hides a boss's chest for the fall" into my turn: it was 0 pictures on my beds because the knight took it on the fade's step.
+- CHECKS on this commit's tree: tsc exit 0; skips check PASS; pre-push PASS, alone, 12:15 to 12:16 PM (40 files, 751 passed; 123 files, 907 passed; data EQUAL 13368c2d699c, 23 stored rides). No whole npm test, no build.
+- ALSO, for floor reader 3 (his ask of 12:00 PM, O2683): spots where BOTH gates of a Runner's ring are blind, by a probe over my measure (deleted; STATED), mailed to him: LA1.7 the knight at -39, 11; LA2.5 at -47, 10; LA3.5 at 36, 10.
+- NEW ROW, THE LEAD'S fb33 AND THE KEEPER'S O2763 (12:15 PM): the Crow-Swarm at 1.97 against the gate of 2 at one place of the computer's whole floor on the round under test; stated cause a change of src/world/floors. BY READING (STATED): between main and my head in the round src/world/floors moved in walls.ts and index.ts only, and neither lays a picture on a ground with no legal bounds. In hand: the measure, pixel against pixel. The bodies' builder asked in one line for his record's figures.
+- src/data/MANIFEST.json does not move; no stored ride is stored or moved by me. Disk 2,209 MB free.
+
 ## Dec 10, 2026, 12:00 PM MT: THE EIGHTH AND THE TENTH LEVEL RIDDEN FOR THE THINGS OF THE FLOORS (the lead's fb31 and fb32, the keeper's "your sweep of the stored rides"): NO FAULT FOUND; THE PIKES ARE RIDDEN (O1671)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
