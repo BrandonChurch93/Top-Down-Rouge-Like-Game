@@ -90,6 +90,12 @@
 //   bring, and no first launch (`accountShown`; the lead's ruling of 9:01 AM MT, Dec 4).
 // - With no claim between pages (one writer: rule 10 there, rule 11 of addendum 015) the name is `account`
 //   alone, as it was.
+//   PICK (rule 1: "No page reads an account under any name but the one that the store's token names";
+//   rule 10 asks nothing new of one writer and has no line on a store that names a holder; OWED O1110):
+//   where the store's token names a holder whose own name holds an account, the one writer goes on as
+//   that holder, under its names, and writes no token. Read from the plain name it found the record that
+//   is no account: local data it may not read, and a reset by the player that the next page between pages
+//   wrote over, with all that was earned since (`readStore`).
 // - NOT STOPPED (rule 9): the token's own write, above. With the account under a token name it costs this:
 //   the store names the page that woke, a launch shows the wallet and the ride as that page brought them
 //   (one holder's, whole), and every change the newer page made since is lost. Shown by test with its measure.
@@ -337,7 +343,11 @@ export function createSaves(options: SavesOptions): Saves {
   const rules = options.rules ?? readSaveRules();
   const tabs = options.tabs;
 
-  /** The token this page wrote into the store when it took the claim; null while it holds none. */
+  /**
+   * The token this page wrote into the store when it took the claim; null while it holds none. With one
+   * writer: the token of the holder the store names, where that holder's name holds an account (the page
+   * goes on as that holder, `readStore`); null everywhere else, as it was.
+   */
   let token: string | null = null;
   /** The store is to be read again once the pass under way ends: the claim was found gone. */
   let rereadDue = false;
@@ -914,7 +924,17 @@ export function createSaves(options: SavesOptions): Saves {
       if (isObject(deviceRead) && settingsFault(deviceRead, false) === null) device = { ...device, ...(deviceRead as Record<string, SettingValue>) };
 
       // The account that counts (addendum 021, rule 1): the one under the name of the holder the store names.
-      const holder = tabs === undefined ? null : await door.read(KEY.claim);
+      const named = await door.read(KEY.claim);
+      if (tabs === undefined) {
+        // One writer on a store that names a holder (the PICK at the head of this file, OWED O1110): it goes
+        // on as that holder where the holder's own name holds an account, whole or torn. A token of a build
+        // older than the addenda names the plain name, and a holder whose name holds nothing left none.
+        const theirs = named === null || accountName(named) === KEY.account ? null : await accountUnder(accountName(named));
+        token = theirs !== null && (theirs.kept !== null || theirs.torn.length > 0) ? named : null;
+        // A Delete then takes the names of the holders before that one with it, as the holder's own would (`sweep`).
+        counted = countOf(token) ?? counted;
+      }
+      const holder = tabs === undefined ? token : named;
       const found = await accountShown(holder);
       accountKept = found.kept;
       if (found.kept === null) {
