@@ -1,3 +1,76 @@
+## Dec 9, 2026, 8:20 PM MT: O2268, THE FIELD'S STAND-IN GATE CALLS TAKEN OUT (`field.gates`, `nearestGate`): ONE DOOR, `gatesNear`
+
+Branch `agent/rider-field-gates-one-door`, over 4aa533ac5b0ac500a2a612bb20861afb3afbab08 (the sweep) and main
+988badfcc1f3260a6bc346f61221a67cef699955 (T61). Main is not merged under anew (the lead, 6:26 PM: "do not
+merge main under without need"). MANIFEST not moved. No stored ride moved (MEASURED below). Free disk 3011 MB
+(MEASURED 8:20 PM). The head of the code is 90616cd14c13e446b6d44793a9bffafc29bd4890 (tree
+e5f69aaaad7710c84d99d9b3c88c1945ee542fa2); this entry rides the commit over it.
+
+THE ROW (the keeper's list, rev 220): "`nearestGate` AND `field.gates` HAVE NO CALLER UNDER `src` ... KEEP OR
+TAKE OUT, FOR A QUIET HOUR; LOW". Rule 24 (6): out of rows, the next open row of my unit by my own pick.
+
+MY PICK, inside my piece (rule 24 (1)): TAKE OUT. The reasons:
+ - the contract has one door to the gates, `gatesNear` of ground.ts (src/sim/contract/modules.ts: a reader
+   asks through it "and never by the module's own files"); two more calls beside it are two more places a
+   reader could take the gates from and miss what the door adds;
+ - no file under src called either (MEASURED: `rg "nearestGate|\.gates\(" src` names none after the change;
+   tsc over the whole project, tests included, exit 0);
+ - the Plunderer picks its own gate (src/sim/enemies/plunderer.ts), so "nearest" was a second reading of
+   ENEMIES-behaviours.md l.488 that nobody rode: a rule with no rider is a trap for the next reader.
+ To undo: the two commits back out whole; nothing else stands on them.
+
+WHAT MOVED (two commits):
+ - 3cb1e2c493ac70add9a7806f529f97b97e1d99b5, RED FIRST: one test in tests/sim/field/gates.test.ts ("one door
+   (OWED O2268 ...)": the built field carries no `gates`, the maps no `nearestGate`). MEASURED red 5:30:55 PM:
+   1 failed, 16 passed.
+ - 90616cd14c13e446b6d44793a9bffafc29bd4890: `gates` out of src/sim/field/index.ts (BuiltField and the build;
+   the imports of `gatesOf` and of the type `Gate` go with it there), `nearestGate` out of
+   src/sim/field/maps.ts. tests/sim/field/maps.test.ts: the three expects of `field.gates` and the expects of
+   `nearestGate` (the Courtyard's nearest among them) go with the calls they asked. SAID PLAINLY: those are
+   tests of the two removed calls and of nothing else; no clause of the plan loses its test: the one clause
+   they also carried (BALANCE-feel.md l.307, the Bridge: "a reachable gate away from the knight always lies
+   nearby") is asked anew of `gatesOf` itself (a gate within a quarter of the spacing either side of any x),
+   and that test was seen red on a throwaway change (the south wall's stagger taken out of bridgeGateX; put
+   back, cmp equal).
+
+MEASURED:
+ - 5:32 PM: `npx tsc --noEmit` 0 errors; maps and gates tests, 2 files, 30 passed.
+ - 7:48:58 to 8:19:38 PM, niced, ALONE, nothing beside it, on 90616cd1: `node tools/plan-values.mjs --check`
+   exit 0; `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/rider tests/sim/field
+   tests/sim/enemies/gate.test.ts tests/sim/contract/gate.test.ts tests/sim/contract/world-cast-gates.test.ts
+   tests/sim/integration/gates.test.ts tests/sim/director/walled-levels.test.ts`: 128 files, 2425 passed, 1
+   expected fail, 1 todo, 0 failed, 705.25 s; `npm run build` exit 0 (dist 1008 files); `node tools/skips.mjs
+   --check` PASS (138 places, 138 rows); `node tools/replay.mjs`: 21 of 21 stored rides equal at every
+   checkpoint and at the end. `git status` clean at the end.
+ - Trailer check over 988badfc..HEAD: no empty middle field.
+
+THROWN AWAY, both times named: a whole `npm test` on 90616cd1, started 5:33:26 PM, stopped by me 7:48 PM at
+674 of 2303 test files. Why: (a) this machine stands still while I am not at it (three rides of other owners
+show a time of about 34 minutes each: tests/sim/weapons/rune_stones_box, tests/sim/weapons/steel_pulse_loop,
+tests/scenes/level/coming, each one test "failed" by its limit), so the run was neither alone in time nor
+near its end; (b) 101 files were marked not green by then (674 files reported), none of tests/sim/rider or
+tests/sim/field: 84 with failed tests (80 under tests/world, tests/ui/paint-title, the three rides above), 15
+under tests/world that held "(0 test)" (the file did not load), 2 under tests/ui/binders marked with skipped
+tests alone (why they are marked: UNKNOWN). MEASURED on three of them run alone afterwards
+(tests/world/kit/ui_kit.treasure, tests/world/floors/raised, tests/ui/paint-title: 3 files failed, 52 tests):
+"ENOENT ... assets-src/walls-la1/run_top_0.png" and rows built of such files: the pictures of assets-src are
+outside my sparse checkout (kit rule 1). So a whole `npm test` cannot be green on this clone; UNKNOWN for
+the other files of the 101 (not each read). Nothing of that run is counted.
+
+NOT RUN at this rev: the whole `npm test` as one call (above); its vitest part is run over my two folders
+and the five gate files of other folders named above, and tsc over everything. No ride (npm run bots).
+
+STATED, not in the row: `field.walls` too has no caller under src outside tests. Left as it is: the row does
+not name it, and the tests of the maps read the walls through it. A row for the keeper if he wants it.
+
+PICKS: none new in the code (no `PICK` mark added or removed).
+
+WHAT A PLAYER SEES: nothing. No rule, no place, no picture and no stored ride moves.
+
+ALSO NOTED: the lead's mail of 6:26 PM (4aa533ac form checked clean, rides the round after B) and of 7:35 PM
+(rf30: D8, the purse, row O2465: one sha, a failing test first, for the round after B2; the stored rides that
+move named here and recorded by the capture builder, none by me). D8 is the next entry above this one.
+
 ## Dec 9, 2026, 5:27 PM MT: THE SWEEP, BATCHES L, Q, U (the rider's hold, camera and carry in src/sim/rider/index.ts; the shape measures of src/sim/rider/geometry.ts; OWED O2269), TESTS ALONE. O2269's batches are all swept
 
 Branch `agent/rider-field-first-ten-sweep`, over d0d641ea9d30d24339a560e86cace929d7fd0b03 and main
