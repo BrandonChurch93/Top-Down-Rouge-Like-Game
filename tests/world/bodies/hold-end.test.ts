@@ -126,6 +126,12 @@ describe('a long hold tells its end before it comes (BUILD-56 point 1 (g))', () 
     const wide = (xs: number[]) => Math.max(...xs.map(Math.abs));
     expect(wide(all.slice(-third))).toBeGreaterThan(wide(all.slice(0, third)));
     for (let k = 0; k < T.tellTicks; k++) expect(at(k, true)).toBe(0);
+    // every second body goes the other way first: a pack that tells on one tick does not go one way as one
+    for (let k = 0; k < T.tellTicks; k++) {
+      const end = { spent: k, share: k / T.tellTicks, reduce: false };
+      expect(holdEndShiftL(end, bw, 1)).toBeCloseTo(-holdEndShiftL(end, bw, 0), 12);
+      expect(holdEndShiftL(end, bw, 2)).toBe(holdEndShiftL(end, bw, 0));
+    }
     expect(HOLD_END.reach).toBeLessThan(ICE.pad + 1 / 2);
   });
 
@@ -152,7 +158,7 @@ describe('a long hold tells its end before it comes (BUILD-56 point 1 (g))', () 
         expect(h.shapes).toEqual(bare.shapes);
         expect(h.ice.map((p) => p.frame)).toEqual(bare.ice.map((p) => p.frame));
         const dx = h.ice.map((p, k) => p.x - bare.ice[k]!.x);
-        const want = holdEndShiftL(holdEndAt(SINCE, SINCE + PHIAL, now, false), h.bw);
+        const want = holdEndShiftL(holdEndAt(SINCE, SINCE + PHIAL, now, false), h.bw, id);
         for (const d of dx) expect(d).toBeCloseTo(want, 9);
         expect(Math.abs(want)).toBeLessThanOrEqual(HOLD_END.reach * h.bw + 1e-12);
         // nothing else of a piece changes: its height on the ground, its size, its strength
@@ -189,7 +195,9 @@ describe('a long hold tells its end before it comes (BUILD-56 point 1 (g))', () 
     const first = SINCE + PHIAL - FREEZE;
     const mark = (now: number, book: FrameBook | null, told: boolean, id: number) => {
       const s = sink(now);
-      // the id is of no body painted before it in this picture: the ice round the item's own disc
+      // another body's mark first, on a sink thrown away: the painter's memory of one body (ice.ts, `last`) is then of
+      // that one, and this item's id is of no body painted before it in this picture: the ice round the item's own disc
+      frozenMarkOf(null)(item({ kind: 'status', id: id + 1, look: 'frozen', form: '', size: 0.5, flags: FLAG.stunned }), sink(now).sink);
       frozenMarkOf(book)(item({ kind: 'status', id, look: 'frozen', form: '', size: 0.5, flags: FLAG.stunned, ...(told ? { stateSince: SINCE, until: SINCE + PHIAL } : {}) }), s.sink);
       return s;
     };
@@ -201,7 +209,7 @@ describe('a long hold tells its end before it comes (BUILD-56 point 1 (g))', () 
       let moved = 0;
       for (let now = first; now < SINCE + PHIAL; now++) {
         const h = mark(now, book, true, id), bare = mark(now, book, false, id);
-        const want = holdEndShiftL(holdEndAt(SINCE, SINCE + PHIAL, now, false), 2 * 0.5 * (1 + 2 * ICE.pad));
+        const want = holdEndShiftL(holdEndAt(SINCE, SINCE + PHIAL, now, false), 2 * 0.5 * (1 + 2 * ICE.pad), id);
         expect(h.pics.length).toBe(bare.pics.length);
         expect(h.shapes.length).toBe(bare.shapes.length);
         h.pics.forEach((p, k) => expect(p.x - bare.pics[k]!.x).toBeCloseTo(want, 9));

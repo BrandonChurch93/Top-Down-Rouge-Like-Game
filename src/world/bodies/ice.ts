@@ -1,7 +1,8 @@
 // The ice over a frozen body (game-plan/GAME-PLAN-systems.md l.175: `an ice block over the body for Freeze`),
 // drawn by code alone: no generated picture, no frame of a pack. It is laid over the body from the sink's own
 // boxes and points, in the plan's colours (plan.ts, iceBlock) and mixes of them: the same body at the same
-// moment gives the same ice. It reads no clock at all: ice stands still. What it remembers is one body, from
+// moment gives the same ice. It reads no clock but the picture's own moment (`sink.now`), and that only for the
+// telling of a long hold's end (HOLD_END, below): else ice stands still. What it remembers is one body, from
 // that body's painting to the scene's `frozen` item right after it in the same picture (`last`, below).
 //
 // ITS LOOK IS THE CRYSTALS (offer B of the sheet of Dec 4, 2026; the lead's pick of 7:39 AM MT that day, the
@@ -40,9 +41,17 @@
 // moves. It is lesser than any death (smaller, weaker, shorter: plan.ts, thawTimes) and lays nothing of a
 // body. The pieces are two frames of the shared pack, shared by every body. Until the scene lists the item
 // (asked of the lead on Dec 4, 2026) the ice goes at once, as before.
+//
+// A LONG HOLD TELLS ITS END BEFORE IT COMES (the manager's BUILD-56 point 1 (g), work/manager/BUILD-56.md l.14;
+// kit/addenda/025-the-thaw-and-two-rules-for-a-mark.md l.30; the mapper's row O1222): for the last ordinary
+// Freeze's length of a hold longer than an ordinary Freeze the ice trembles sideways as one piece, ever wider,
+// while the body in it stands; under Reduce Motion nothing moves and the ice thins once to the strength its
+// plain fade begins at. The ordinary Freeze tells nothing. HOLD_END, holdEndAt, below.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { mixRgb } from './colour';
 import { FLAG } from '../sheets/words';
+import { settingNumber } from '../../data/index';
+import { ticksOf } from '../../sim/contract/ticks';
 import { iceBlock, thawTimes } from './plan';
 
 const HALF = 1 / 2;
@@ -300,30 +309,34 @@ export function iceOverMark(sink: WorldSink, book: IceBook, cx: number, cy: numb
  * by the pack's own shape of it, its anchor the middle of its foot line, and none leaves the ice's box
  * sideways. Says how many pictures it laid.
  */
-export function layGlass(sink: WorldSink, book: IceBook, cx: number, cy: number, w: number, h: number, id: number, alpha: number, layer: 'behind' | 'before', back: 1 | -1 = -1): number {
+export function layGlass(sink: WorldSink, book: IceBook, cx: number, cy: number, w: number, h: number, id: number, alpha: number, layer: 'behind' | 'before', back: 1 | -1 = -1, end: HoldEnd | null = null): number {
   if (!(w > 0) || !(h > 0) || !(alpha > 0)) return 0;
   const bw = w * (1 + 2 * ICE.pad), bh = h * (1 + 2 * ICE.pad), foot = cy + bh * HALF;
   const n = Math.abs(Math.trunc(id));
-  const piece = (short: string, x: number, y: number, tall: number, wide: number, mirror: number, see: number): number => layPiece(sink, book, short, cx, bw, x, y, tall, wide, mirror, alpha * see);
+  // THE TELLING OF A LONG HOLD'S END (HOLD_END): every piece stands about the ice's middle moved sideways by the
+  // one length, and is as strong as the one share says; the mark under it is asked at the body's own place
+  const mx = cx + holdEndShiftL(end, bw, id);
+  alpha *= holdEndSee(end);
+  const piece = (short: string, x: number, y: number, tall: number, wide: number, mirror: number, see: number): number => layPiece(sink, book, short, mx, bw, x, y, tall, wide, mirror, alpha * see);
   if (layer === 'behind') {
     // THE CLUSTER GIVES WAY WHERE A MARK IS (iceOverMark): no cluster while any part of this body's ice lies over a danger mark
     if (iceOverMark(sink, book, cx, cy, w, h, id)) return 0;
     const c = clusterOf(book, bw, bh, n);
     if (c === null || !(alpha > 0)) return 0;
-    sink.picture(`${GLASS.part}/${c.short}`, c.at(cx), foot - bh * GLASS.footBehind, c.mirror * c.wide, c.high, 0, WHITE, alpha * GLASS.seeBehind, c.ax, c.ay);
+    sink.picture(`${GLASS.part}/${c.short}`, c.at(mx), foot - bh * GLASS.footBehind, c.mirror * c.wide, c.high, 0, WHITE, alpha * GLASS.seeBehind, c.ax, c.ay);
     return 1;
   }
   // the panes lean away from the body's middle (the take's lean is to the right): the back one on every body, the front one on every second
   let laid = 0;
   const sides: number[] = n % 2 === 1 ? [back, -back] : [back];
   sides.forEach((side, k) => {
-    laid += piece(GLASS.panes[(n + k) % GLASS.panes.length]!, cx + side * bw * GLASS.paneAt[k]!, foot, bh * GLASS.paneTall[k]!, 0, side, GLASS.seePane);
+    laid += piece(GLASS.panes[(n + k) % GLASS.panes.length]!, mx + side * bw * GLASS.paneAt[k]!, foot, bh * GLASS.paneTall[k]!, 0, side, GLASS.seePane);
   });
   // the row: aside of the body's middle, before the front foot of a body with one pane and before the back foot of a body with two; its tallest shard (the take's left) outward
   const aside = n % 2 === 1 ? back : -back;
   // over a danger mark the row is thinned (GLASS.rowOnMark): the same answer as the cluster's, asked once a body a tick
   const see = iceOverMark(sink, book, cx, cy, w, h, id) ? GLASS.seeBefore * GLASS.rowOnMark : GLASS.seeBefore;
-  laid += piece(GLASS.row, cx + aside * bw * GLASS.rowAside, foot + bh * GLASS.footBefore, 0, bw * GLASS.rowWide, -aside, see);
+  laid += piece(GLASS.row, mx + aside * bw * GLASS.rowAside, foot + bh * GLASS.footBefore, 0, bw * GLASS.rowWide, -aside, see);
   return laid;
 }
 
@@ -407,13 +420,14 @@ export type IceShard = readonly [at: number, wide: number, long: number, lean: n
  * `book`: the frames the asker's pack holds; where they hold the painted pieces (glassStands) the ice is the
  * lay GLASS (`under`: the cluster; `over`: the panes and the row; `whole`: all of them over the body, for a
  * body whose painter laid nothing under it), with `back` the side the body's back is on; else, and with no
- * book, the crystals of code.
+ * book, the crystals of code. `end`: where the telling of a long hold's end stands (holdEndAt), null for the
+ * ice that stands still; the box the ice is noted by stays the body's own.
  */
-export function layIce(sink: WorldSink, cx: number, cy: number, w: number, h: number, id: number, alpha: number, half: IceHalf = 'whole', book: IceBook | null = null, back: 1 | -1 = -1): void {
+export function layIce(sink: WorldSink, cx: number, cy: number, w: number, h: number, id: number, alpha: number, half: IceHalf = 'whole', book: IceBook | null = null, back: 1 | -1 = -1, end: HoldEnd | null = null): void {
   if (glassStands(book)) {
-    if (half !== 'over') layGlass(sink, book, cx, cy, w, h, id, alpha, 'behind', back);
-    if (half !== 'under') layGlass(sink, book, cx, cy, w, h, id, alpha, 'before', back);
-  } else layCrystals(sink, cx, cy, w, h, id, alpha, ICE.shards, half);
+    if (half !== 'over') layGlass(sink, book, cx, cy, w, h, id, alpha, 'behind', back, end);
+    if (half !== 'under') layGlass(sink, book, cx, cy, w, h, id, alpha, 'before', back, end);
+  } else layCrystals(sink, cx + holdEndShiftL(end, w * (1 + 2 * ICE.pad), id), cy, w, h, id, alpha * holdEndSee(end), ICE.shards, half);
   // the half under a rimmed body is no ice worn yet: its painter tells the box and lays the other half
   if (half === 'under' || !(w > 0) || !(h > 0) || !(alpha > 0)) return;
   if (last !== null && last.id === id && last.now === (sink.now ?? 0) && last.held) last.iced = true;
@@ -508,9 +522,76 @@ export function frozenMarkOf(book: IceBook | null): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     const told = last !== null && last.id === item.id && last.now === (sink.now ?? 0) && last.held ? last : null;
     const back = item.facing < 0 ? 1 : -1;
-    if (told === null) layIce(sink, item.x, item.y, 2 * item.size, 2 * item.size, item.id, 1, 'whole', book, back);
-    else if (!told.iced) layIce(sink, told.cx, told.cy, told.w, told.h, item.id, told.alpha, 'whole', book, back);
+    // the item's own two ticks are the hold's (the scene's model: `stateSince` the hold's first tick, `until` its end; R104)
+    const end = holdEndAt(item.stateSince, item.until, sink.now ?? 0, (item.flags & FLAG.reduceMotion) !== 0);
+    if (told === null) layIce(sink, item.x, item.y, 2 * item.size, 2 * item.size, item.id, 1, 'whole', book, back, end);
+    else if (!told.iced) layIce(sink, told.cx, told.cy, told.w, told.h, item.id, told.alpha, 'whole', book, back, end);
   };
+}
+
+/**
+ * PICKS of the telling of a long hold's end (BUILD-56 point 1 (g): "A LONG HOLD TELLS ITS END BEFORE IT COMES";
+ * "Under Reduce Motion the telling is a still change and no shake"): a count and a share of the ice's box, none
+ * a number of the game; its times are the plan's by name (holdEndTimes). The plan and the manager's ruling
+ * give the telling no look.
+ * - WHEN: a hold is long where it is longer than an ordinary Freeze (`status_freeze_s`: "The ordinary Freeze
+ *   of 0.75 s needs none"), and the telling is its last ordinary Freeze's length: what the player learned as
+ *   `a Freeze` is what is left. The Phial's hold (`phial_freeze_s`) and its half on an elite are long.
+ * - WHAT: the ice trembles sideways as one piece and the body in it stands (a body never moves in a hold:
+ *   plan.ts, held); from nothing at the telling's first tick to its whole reach at the last, so the eye is
+ *   led to the end and no tick pops. No piece leaves, nothing is added, tinted or flashed, no shape.
+ */
+export const HOLD_END = {
+  /** The whole swings from side to side in a telling. */
+  swings: 6,
+  /**
+   * The widest the ice goes from its place, a share of the ice's box's width: under the margin the ice stands out of the body's box by
+   * (ICE.pad) and a half, so the body's middle is never bare, and under the panes' place aside of the middle (GLASS.paneAt), so no pane
+   * comes over the face. LOOKED AT FIRST at 0.05 (Dec 9, 2026; the dev page's stills): a regular Boar Raider's ice went 2.6 px aside at
+   * most in the wide window and 3.1 px on the upright phone: too little to plan by; this share is the second look.
+   */
+  reach: 0.08,
+} as const;
+
+/** Where a telling stands: the ticks of it spent, their share of the whole telling (0 on its first tick, under 1 on its last), and whether the device asks for Reduce Motion. */
+export interface HoldEnd { spent: number; share: number; reduce: boolean }
+
+/** The telling's two times in ticks: its length (an ordinary Freeze's, `status_freeze_s`) and the length of its still change under Reduce Motion (the plan's named fade, `mark_preview_close_s`: plan.ts, thawTimes). */
+export function holdEndTimes(): { tellTicks: number; easeTicks: number } {
+  return { tellTicks: ticksOf(settingNumber('status_freeze_s')), easeTicks: thawTimes().fadeTicks };
+}
+
+/**
+ * The telling of the hold from the tick `since` to the tick `until`, at the picture's moment `now`: null where
+ * there is none (the hold is not said, is no longer than an ordinary Freeze, is not yet in its last ordinary
+ * Freeze's length, or is over).
+ */
+export function holdEndAt(since: number | undefined, until: number | undefined, now: number, reduce: boolean): HoldEnd | null {
+  if (since === undefined || until === undefined) return null;
+  const { tellTicks } = holdEndTimes();
+  const left = until - now;
+  if (!(until - since > tellTicks) || !(left > 0) || left > tellTicks) return null;
+  const spent = tellTicks - left;
+  return { spent, share: spent / tellTicks, reduce };
+}
+
+/**
+ * How far the ice of the body `id` stands sideways of its place in a telling, in L, in a box `bw` wide: nothing
+ * with no telling, at its first tick and under Reduce Motion. EVERY SECOND BODY GOES THE OTHER WAY FIRST (by its
+ * id): a pack held by one Phial tells on one tick, and ice that went one way on all of them would read as the
+ * picture shaking, not as each body's ice giving.
+ */
+export function holdEndShiftL(end: HoldEnd | null, bw: number, id = 0): number {
+  if (end === null || end.reduce || !(end.share > 0)) return 0;
+  const first = Math.abs(Math.trunc(id)) % 2 === 1 ? -1 : 1;
+  return first * HOLD_END.reach * bw * end.share * Math.sin(TURN * HOLD_END.swings * end.share);
+}
+
+/** How strong the ice is in a telling, a share of its held strength: whole with motion; under Reduce Motion it thins in the plan's named fade to the strength its plain fade begins at (THAW.fadeFrom) and stays. */
+export function holdEndSee(end: HoldEnd | null): number {
+  if (end === null || !end.reduce) return 1;
+  const { easeTicks } = holdEndTimes();
+  return 1 - (1 - THAW.fadeFrom) * Math.min(1, end.spent / easeTicks);
 }
 
 /** The scene's words of that item: its kind, its look and its form. */

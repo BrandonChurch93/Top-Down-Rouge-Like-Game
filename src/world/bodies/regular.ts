@@ -10,7 +10,7 @@ import type { BodyClips, Moment } from './clip';
 import { APART_SHARE, clipsOf, frameOf, poseAt, sweepClipsOf } from './clip';
 import { mixRgb } from './colour';
 import { FLASH, flashFrom } from './flash';
-import { glassStands, iceOverMark, iceTint, iceVeil, layIce, noteBody } from './ice';
+import { glassStands, holdEndAt, iceOverMark, iceTint, iceVeil, layIce, noteBody } from './ice';
 import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, flierClipTable, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
@@ -146,6 +146,9 @@ export function headShift(part: string, key: string, toward: string | undefined,
   const k = far > capL ? (capL / far) * travel : travel;
   return [dx * k, dy * k];
 }
+
+/** What a held body's item may say of its hold beyond the contract of today: the hold's first tick and its end (ice.ts, HOLD_END). */
+interface HoldSaid { heldSince?: number; heldUntil?: number }
 
 /**
  * Whether the body's own painter lays the ice over it (game-plan/GAME-PLAN-systems.md l.175, Freeze) and holds
@@ -320,7 +323,12 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     const within = frozen && (lines !== null || glassStands(frames));
     // the side its back is on: the first pane stands there, away from the face
     const back = facing < 0 ? 1 : -1;
-    if (within) layIce(sink, bx, by, bw, bh, item.id, alpha, 'under', frames, back);
+    // A LONG HOLD TELLS ITS END (ice.ts, HOLD_END): where the item says the hold's first tick and its end, the ice
+    // trembles for its last ordinary Freeze's length and the body stands. Read by a type of this file's own until
+    // the contract names the two (asked of the lead for kit/REQUESTS.md on Dec 9, 2026, 8:08 PM MT).
+    const said = item as HoldSaid;
+    const end = frozen ? holdEndAt(said.heldSince, said.heldUntil, sink.now ?? 0, (item.flags & FLAG.reduceMotion) !== 0) : null;
+    if (within) layIce(sink, bx, by, bw, bh, item.id, alpha, 'under', frames, back, end);
     // PICK (game-plan/ENEMIES-elites.md l.20, `a thin steady gold line round the body`): the rim stands while
     // the body is whole; a body that fades (the end of its death, an elite that cannot be struck) wears none,
     // since a line laid under a body shows through it once the body is clear.
@@ -396,8 +404,8 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
         // there, where its cluster gives way, at the wash's whole strength (ice.ts, iceVeil); clear of a mark a held
         // baked body is its one picture in the ice's colour and adds no draw.
         else if (overMark) one(key, gx, iy, iceTint(), veil.alpha * alpha, 0, 0, true);
-        layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back);
-      } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);
+        layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back, end);
+      } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha, 'whole', null, -1, end);
     }
   };
 }
