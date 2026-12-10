@@ -3,6 +3,7 @@
 // (game-plan/SCREENS-menus.md l.31, l.32, l.472, l.484; LR65). See src/ui/bind.ts for a binder's shape.
 import { NO_VALUE, count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
+import { codexHead } from '../codex-head';
 import type { Kept } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement } from '../layouts';
@@ -992,10 +993,10 @@ const bindView: Binder = (elements, ctx) => {
  * kit (src/ui/pointed-rule.ts: arm, star, arm mirrored in the rule's own box): last, so that what is taken from
  * another moment's file wears it too.
  */
-export const bind: Binder = (elements, ctx) => {
+export const bind: Binder = codexHead((elements, ctx) => {
   bindView(elements, ctx);
   layPointedRules(elements);
-};
+});
 
 const CHIP = 'chip ';
 const ALL_LANDS = 'menu.codex.filter_all';

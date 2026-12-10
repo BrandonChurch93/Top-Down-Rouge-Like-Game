@@ -4,6 +4,7 @@
 // (game-plan/SCREENS-menus.md l.29, l.197, l.503; LR23). See src/ui/bind.ts for a binder's shape.
 import { count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
+import { codexHead } from '../codex-head';
 import type { Kept } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement, LayoutFile } from '../layouts';
@@ -440,10 +441,10 @@ const bindView: Binder = (elements, ctx) => {
  * kit (src/ui/pointed-rule.ts: arm, star, arm mirrored in the rule's own box): last, so that what is taken from
  * another moment's file wears it too.
  */
-export const bind: Binder = (elements, ctx) => {
+export const bind: Binder = codexHead((elements, ctx) => {
   bindView(elements, ctx);
   layPointedRules(elements);
-};
+});
 
 /** The id compose gives a control that has no key of its own: its element's name in small letters (src/ui/compose.ts, controlId). */
 export const controlOf = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
