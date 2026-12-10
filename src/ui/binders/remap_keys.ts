@@ -19,7 +19,11 @@ export type Device = (typeof DEVICES)[number];
 /** An action's keys, slot by slot; null where a slot holds none. */
 export type Keys = Readonly<Record<string, readonly (string | null)[]>>;
 /** What the app holds of the bindings: each device's keys by action, and the family of the controller's caps (the setting `gamepad_prompts`, as resolved). */
-export interface Bindings { keyboard?: Keys; controller?: Keys; prompts?: string }
+/**
+ * `attached`: the devices attached, of DEVICES (GAME-PLAN-settings.md l.309: "with one of the two the view holds
+ * that one list and no tabs, with both the two tabs"). Not named: nothing is told of it.
+ */
+export interface Bindings { keyboard?: Keys; controller?: Keys; prompts?: string; attached?: readonly Device[] }
 
 /**
  * What the view shows. `keys` holds what the app gave; an action or a device it does not name shows the
