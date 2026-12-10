@@ -1,5 +1,39 @@
 # effects_painter: report (newest on top)
 
+## Dec 9, 2026, 10:18 PM MT: THE WILD HUNT'S MARK, STEP TWO, BUILT AHEAD ON MY OWN TREE, RED FIRST; NOT HANDED IN (it rides with the weapon looks after B2); A FINDING THAT REACHES BEYOND MY PIECE, SAID TO THE LEAD
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): a working look; nothing here is called finished.
+
+READ SINCE THE LAST ENTRY. The lead, fx33, 10:12 PM: row R214 (the shatter's item) is laid in kit/REQUESTS.md at a3f704b0; my shards are owed on it once the round after B2 is main; no answer owed. The keeper, 10:17 PM (OWED rev 229, 3dc075e2): O2498 under the lead; O2505 NEW and mine (the pennant's tails read as one notch on the computer, dark barbs at the tails' points); my two mails laid in rev 230; a row built on my branch goes under the lead until it lands.
+
+PICK ON O2505: it IS a fault and a row of its own; I named it myself in FX36 (pick 10 of the 10:04 PM entry: not cured now, the offline raster's gain 86 to 92 px on the computer). No line to the keeper (he asks one only where I hold it no fault). Its place in my order: after the weapon looks and the shards are handed in.
+
+THE FINDING (MEASURED 10:12 PM on ae0f4a66, by the repo's own loader): `huntOf` (src/world/effects/weapons.ts) handed EVERY circle of the_wild_hunt to the Falcons' dive. The weapons builder's 14e03ea5 (on no main) lists the mark as a circle of that look that says `mark` and stands 240 ticks at the foe. The line of ae0f4a66, asked at 12 steps of those 240 for such a circle, laid 4 parts at every step (the dive's strike, `fx-bell/strike` first): on a main that holds his word and not this cure, every marked foe would wear a falcon's strike for the mark's whole 4.0 s. So his word and this line must land in ONE round. Said to the lead in one line with the ask below.
+
+WHAT IS BUILT (two commits):
+- RED: 27936238fdf2e5d94a75a632c1a2e9e519a7bc61, tests/world/effects/hunt-mark.test.ts: 9 failed, 6 passed of 15 (MEASURED 10:13 PM).
+- GREEN: the commit of this entry. `huntMark(settings, most)` and `MARK` (src/world/effects/hunt.ts); `HUNT_MARK = 'mark'` and `huntOf(falcon, arrow, mark)` (weapons.ts): a capsule is an arrow; a circle that says no word is a dive; one that says the word is the mark; another word lays nothing. `ShapePainters.huntMark`; index.ts hands it `weapon_ground_alpha_max` by name. The two spies of reach.test.ts and weapons.test.ts carry the new name.
+
+MEASURED (10:16 to 10:18 PM, tree of this commit before the record's lines): tests/world/effects + the quick list: 62 files, 1,045 passed, 0 failed, 0 skipped, 5 expected fail; after the last line added to the test, the five files hunt-mark, hunt, weapons, reach, falcons: 116 passed, 0 failed; tsc exit 0 both times. No build, no whole list, no still job (disk 1,642 MB). src/data/MANIFEST.json not moved. No stored ride moves (the rides of my tree hold no circle that says the word: the scene of 988badfc hands none). ASSETS.md and no `original` moved: tools/marks.mjs not owed.
+
+MY PICKS (rule 24, inside my piece), each with its reason:
+1. THE LOOK is the sheet's the lead looked at (fx28, "the ring broken into four arcs"): MARK.arcs 4, each arc 0.5 rad to either side of its middle, the middles on the four straight ways, the gaps on the diagonals (game-plan/LEAD-RULINGS.md LR290 l.377, LR328 l.415: a harmless cue has no closed outline); its middle 1.2 of the foe's own body radius (LR290: the cue touches the body).
+2. THE WIDTHS BY NAME, not typed in L: the whole line 1.25 and its pale core 7/12 of a danger mark's dark edge, read as the marks' painter reads it (src/world/marks/paint.ts `widths`, the data's `darkL` or its floor in points). At the data's own width that is the sheet's 0.075 L and 0.035 L (the test holds both). Why by the dark edge: the line is then thinner than any danger mark's rim on EVERY screen, and on a small screen it keeps the marks' own floor in points instead of thinning away. To undo: the two shares in MARK.
+3. THE STRENGTH: `weapon_ground_alpha_max` by name, every part, the three bands side by side (the lead's fx29: "The cap 0.35 of the plan STANDS; 0.55 is not taken"). My slip of the first stand-in (the core over the edge) cannot return: the test reads that each band ends where the next begins.
+4. THE FADE (fx29: mine): evenly to nothing over the last MARK.fadeLast (an eighth) of the mark's OWN life, which of `f_wildhunt_mark_s` is the half second (the test holds that by `ticksOf`); as a share, so that a longer mark of a later plan keeps the share. Whole from its first tick: its coming is the strike itself.
+5. LET GO IS GONE: nothing is laid once the item has an `endAt` (the weapons builder: a mark laid again is a NEW circle on that very tick; two rings at one foe would pass the cap; a dead foe keeps no ring), kept by the scene or not.
+6. PAINT ALONE: no added light, so Flashing has nothing to drop; Effect brightness dims it; no colour set recolours it (the lead, 7:56 AM). It stands still (told from the strike's ring, which grows and fades).
+7. THE WORD is typed in weapons.ts beside the Stormward's bolt (a painter imports nothing of src/sim's weapons; hunt.ts would close a ring of imports through falcons.ts if weapons.ts read it from there) and handed on by hunt.ts; the test holds it.
+8. NO NEW SHEET NOW: the parts are the stand-in's at the cap, cell for cell (the sheet of Dec 9, `assets-src/fx-hunt/proof/Dusk Knight - The Wild Hunt's mark, a stand-in laid by hand, nothing built - main 988badfc - 4450x1526.jpg`, its `cap` cells); the one new thing, the fade, is not in it. The sheet of the game (the fade's steps beside the whole ring, the guard measured anew) is made on the tree that holds the rules' word, the scene's `what` and the layer below, with the hand-in.
+
+ASKED OF THE SCENE BUILDER (the lead's order of 3:57 AM: a ground look is said to him once, a copy to the lead): the circle of the_wild_hunt that says `mark` listed ON THE GROUND UNDER THE DANGER MARKS AND THE BODIES, where the Pyre Nova's ring is (src/scenes/level/kinds.ts, SHAPES_UNDER_THE_MARKS, which today tells by look and kind alone: the dive's circle, of the same look and kind, must stay where it is). Until then the ring lies over the foe's body as every other shape does. The stand-in's sheet was made in that layer.
+
+MY OWN FAULTS OF IT, by the kinds of kit/FAULTS.md (no number; no comparison set): those of the stand-in's sheet stand (1 the strike's ring over it while the falcons keep diving; 2 the Shock's spark beside it; 3 two short brackets under a small body; 4 not found at a glance in a crowd, as good as gone inside a danger mark); 5 (it popped at both ends) is cured at its end by the fade, NOT SEEN MOVING; flicker or pop: where a mark is laid again the old ring goes and the new one stands whole on the same tick: if the old one was fading, the ring jumps back to full on that tick (by the rules: the mark IS renewed; not seen).
+
+NOT DONE: the sheet of the game; the hand-in (after B2 is main, with the Stormward Snares, the Maelstrom and the shards); the layer (the scene builder's).
+
 ## Dec 9, 2026, 10:09 PM MT: MY ROWS THAT WAIT ON NOTHING (the keeper's OWED rev 227, 70c8016c; the lead's fx32: "O400, O401 and O690 first, only what does not depend on the look"): EACH READ AGAINST THE CODE AND ITS TESTS; WHAT IS BUILT IS SAID WITH ITS PROOF, WHAT IS LEFT IS SAID WITH MY PICK
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

@@ -15,7 +15,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
-import { CUE, paintNumbers } from '../../../src/world/marks/numbers';
+import { paintNumbers } from '../../../src/world/marks/numbers';
 import { widths } from '../../../src/world/marks/paint';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { weaponLines } from '../../../src/world/effects/index';
@@ -58,9 +58,9 @@ const line = () => {
   return l.painter;
 };
 const lay = (it: WorldItem, now: number | undefined = FROM + 10, over: Partial<WorldSink> = {}): Laid => { const s = sink(now, over); line()(it, s.sink); return s.laid; };
-// the cue's own line where the sink names no point and no pixel: the data's own widths
+// a danger mark's dark edge where the sink names no point and no pixel: the data's own width (danger_mark_palette, by the marks' numbers)
 const DARK = widths(paintNumbers(undefined, undefined), undefined, false, undefined).dark;
-const WIDE = DARK * CUE.widthInDarks;
+const WIDE = DARK * MARK.wideInDarks, CORE = DARK * MARK.coreInDarks;
 const TURN = Math.PI * 2;
 const strongest = (l: Laid): number => Math.max(0, ...l.parts.map((p) => p.alpha));
 
@@ -108,7 +108,7 @@ describe('the Wild Hunt\'s mark: a ring of four arcs at the marked foe\'s feet, 
     expect(MARK.over).toBeGreaterThan(1);
   });
 
-  it('the line is the cue\'s own line (three dark edges wide by the marks\' numbers): a dark edge of the falcon\'s own violet each side of a pale core, side by side and never one over the other', () => {
+  it('the line is measured in a danger mark\'s own dark edge (the marks\' numbers, by the sink\'s point as theirs), a little wider than one such edge and so far thinner than a danger mark\'s rim: a dark edge of the falcon\'s own violet each side of a pale core, side by side and never one over the other', () => {
     const l = lay(mark());
     const r = BODY * MARK.over;
     const bands = [...new Map(l.parts.map((p) => [`${p.sx.toFixed(9)}`, { outer: p.sx, inner: p.sx * p.p1, colour: p.colour }])).values()].sort((a, b) => b.outer - a.outer);
@@ -118,10 +118,22 @@ describe('the Wild Hunt\'s mark: a ring of four arcs at the marked foe\'s feet, 
     // side by side: each band ends where the next begins
     expect(bands[0]!.inner).toBeCloseTo(bands[1]!.outer, 9);
     expect(bands[1]!.inner).toBeCloseTo(bands[2]!.outer, 9);
-    expect(bands[0]!.outer - bands[0]!.inner).toBeCloseTo(DARK, 9);
-    expect(bands[2]!.outer - bands[2]!.inner).toBeCloseTo(DARK, 9);
+    expect(bands[1]!.outer - bands[1]!.inner).toBeCloseTo(CORE, 9);
+    expect(bands[0]!.outer - bands[0]!.inner).toBeCloseTo((WIDE - CORE) / 2, 9);
+    expect(bands[2]!.outer - bands[2]!.inner).toBeCloseTo((WIDE - CORE) / 2, 9);
     expect(bands.map((b) => b.colour)).toEqual([FALCON_CUT.violet, MARK.pale, FALCON_CUT.violet]);
     expect(l.parts.length).toBe(3 * MARK.arcs);
+    // at the data's own widths these are the widths of the sheet the lead looked at (Dec 9, 2026; the dev page's stand-in, in L)
+    expect(WIDE).toBeCloseTo(0.075, 9);
+    expect(CORE).toBeCloseTo(0.035, 9);
+    // the whole line is under two dark edges of a danger mark (a mark's rim is a dark edge and a pale one beside its fill)
+    expect(MARK.wideInDarks).toBeLessThan(2);
+    expect(MARK.coreInDarks).toBeLessThan(MARK.wideInDarks);
+    // where a screen is small the line holds the marks' own floor in points: wider in L, the same share
+    const small = lay(mark(), FROM + 10, { pointL: DARK } as Partial<WorldSink>);
+    const dark = widths(paintNumbers(undefined, undefined), DARK, false, undefined).dark;
+    expect(dark).toBeGreaterThan(DARK);
+    expect(Math.max(...small.parts.map((p) => p.sx)) - Math.min(...small.parts.map((p) => p.sx * p.p1))).toBeCloseTo(dark * MARK.wideInDarks, 9);
   });
 
   it('THE CAP (BALANCE-weapons.md l.1211, weapon_ground_alpha_max by name; the lead\'s fx29: "The cap 0.35 of the plan STANDS"): every part is laid at the cap while the mark is whole, and none ever over it', () => {

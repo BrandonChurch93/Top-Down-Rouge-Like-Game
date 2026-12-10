@@ -16,9 +16,12 @@
 // ARROW, wood and steel, untouched, and what tells it from the Longbow's is the storm the falcons carry: a
 // short trace behind it in the falcon's own violet and pale, and the storm's crackle riding on its shaft. No
 // take: every picture stands in the common pack (the Longbow's arrow, the Thunder Bell's crackle).
-// NOT SHOWN: the mark a dive lays on its foe (l.1122). The rules keep it in the weapon's own list and lay no
-// shape and no item for it; a painter is handed nothing to draw it on. Asked of the lead with the hand-in.
+// THE MARK a dive lays on its foe (l.1122): the rules list it as a circle that says the word HUNT_MARK (the
+// weapons builder's 14e03ea5, src/sim/weapons/shape_hits.ts, MARK); `huntMark` below lays it. Before that word
+// the rules laid no shape for it and nothing was drawn.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { paintNumbers } from '../marks/numbers';
+import { widths } from '../marks/paint';
 import { FALCON_CUT, FALCON_STRIKE } from './falcons';
 import { flareLaid } from './flare';
 import { LONGBOW_PART } from './starters';
@@ -113,6 +116,73 @@ export function huntArrow(book: FrameBook, settings: SettingsOf, arrowRadiusL: n
       const rot = shareOf(id, salt + 1) * TURN;
       sink.picture(HUNT_SPARK, x, y, c.wL * s, c.hL * s, rot, WHITE, HUNT.sparkBody * bright, c.ax, c.ay, false);
       if (lit) sink.picture(HUNT_SPARK, x, y, c.wL * s, c.hL * s, rot, WHITE, HUNT.sparkGlow * bright, c.ax, c.ay, true);
+    }
+  };
+}
+
+/** The rules' word of the mark's circle (weapons.ts, HUNT_MARK), handed on. */
+export { HUNT_MARK } from './weapons';
+
+/**
+ * THE PICKS of the mark's look (game-plan/BALANCE-weapons.md l.1122 names the mark and no picture; the sheet of
+ * Dec 9, 2026, the lead's look and his fx28: "the ring broken into four arcs ... its edge stays weaker than the
+ * edge of a danger mark on the same floor"). None is a number of the game: counts, angles and shares.
+ */
+export const MARK = {
+  /** PICK: the arcs of the ring, and each arc's half angle in radians: their middles on the four straight ways, the gaps on the diagonals. A harmless cue has no closed outline (game-plan/LEAD-RULINGS.md LR290 l.377, LR328 l.415). */
+  arcs: 4,
+  halfRad: 0.5,
+  /** PICK: the middle of the line in the foe's own body radii: just outside his feet, so that it touches him (LR290) and shows at his sides and before him. */
+  over: 1.2,
+  /**
+   * PICK: the whole line and its pale core, in dark edges of a danger mark (src/world/marks/paint.ts, `widths`:
+   * the data's own width, or its floor in points of the screen where that is more). At the computer's and the
+   * upright phone's first camera these are the 0.075 L and 0.035 L of the sheet the lead looked at. A line a
+   * little wider than ONE dark edge: thinner than any danger mark's rim on every screen, which is half of the guard.
+   */
+  wideInDarks: 1.25,
+  coreInDarks: 7 / 12,
+  /** PICK: the core, a pale violet (the dark edge is the falcon's own cut colour, FALCON_CUT.violet): paired edges on a floor segment (LR162 l.219), the dark one carrying it on pale paving, the pale one on a dark floor. Violet is the Storm's and no danger colour. */
+  pale: 0xd9ccff,
+  /** PICK (the lead's fx29: the fade over the last half second is mine): the last share of the mark's OWN life over which it fades evenly to nothing; an eighth, which of the data's 4.0 s is the half second. It says the mark is about to end, and it does not pop. */
+  fadeLast: 1 / 8,
+} as const;
+
+/**
+ * The mark a falcon's dive lays on its foe: a ring of MARK.arcs separated arcs on the ground at his feet, as
+ * paint alone. It reads: x, y = the foe's place of this tick; size = his body's radius; `stateSince` the tick the
+ * mark was laid and `until` the last tick it stands; `state`; `endAt`; the sink's tick.
+ * `most`: the plan's most opacity of a ground effect (`weapon_ground_alpha_max`, BALANCE-weapons.md l.1211; the
+ * lead's fx29: "The cap 0.35 of the plan STANDS"). The three bands lie SIDE BY SIDE, never one over another, so
+ * that no place of the ring is stronger than `most`.
+ * WHEN: in the phase live alone, whole from its first tick (it is laid by a strike, which is its coming), fading
+ * evenly over the last MARK.fadeLast of its life, and NOT AT ALL once the rules let it go (`endAt`): a mark laid
+ * again is a new circle at the same foe on that very tick, and two rings would pass the cap; a foe that is gone
+ * keeps no ring on the ground. Where a tick is not told it stands whole.
+ * It stands still: no turn, no breath (the strike's ring grows and fades about the same foe; this lies still).
+ * No light is added, so the Flashing setting has nothing to drop; the player's Effect brightness dims it. No
+ * colour set recolours it (the lead, Dec 9, 2026, 7:56 AM MT).
+ */
+export function huntMark(settings: SettingsOf, most: number): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (item.state !== 'live' || item.endAt !== undefined) return;
+    if (!(item.size > 0) || !(most > 0)) return;
+    let left = 1;
+    const from = item.stateSince, until = item.until, now = sink.now;
+    if (from !== undefined && until !== undefined && now !== undefined) {
+      if (now > until) return;
+      const fade = Math.round((until - from + 1) * MARK.fadeLast);
+      if (fade > 0) left = clamp01((until - now + 1) / fade);
+    }
+    const alpha = Math.min(most, most * left) * clamp01(settings(sink).brightness);
+    if (!(alpha > 0)) return;
+    const dark = widths(paintNumbers(sink.highlightAttacks, sink.markPalette), sink.pointL, false, sink.pixelL).dark;
+    const r = item.size * MARK.over, half = (dark * MARK.wideInDarks) / 2, core = (dark * MARK.coreInDarks) / 2;
+    const step = TURN / MARK.arcs;
+    // each band from its outer radius in to its inner: the outer edge, the core, the inner edge
+    for (const [colour, out, inn] of [[FALCON_CUT.violet, r + half, r + core], [MARK.pale, r + core, r - core], [FALCON_CUT.violet, r - core, r - half]] as const) {
+      if (!(out > 0) || !(inn > 0)) continue;
+      for (let i = 0; i < MARK.arcs; i++) sink.add('sector', item.x, item.y, out, out, i * step, colour, alpha, MARK.halfRad, inn / out);
     }
   };
 }
