@@ -4,6 +4,41 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## A BODY OF WHICH A SLIVER SHOWS COUNTS AS HIDDEN (O1264): THE MEANS AND THE SHEET, THE NUMBER NOT FIXED (written Dec 10, 2026, 5:28 AM MT by the machine's clock)
+
+Asked: the lead's sc167 of Dec 10, 4:45 AM MT, point 5; the floors' builder's sheet of 4:41 AM MT (STATED: the standing stone hides all but 18 of 2,737 px of a body and stands whole).
+Stands on main 988badfcc1f3260a6bc346f61221a67cef699955. Over 892919b99b00823d08d7eb3b15bf86f69badb878.
+
+Commits:
+- RED 2de6759be5b88e6ed8fb28f21be26e7e420ba965: tests/scenes/level/sliver-hidden.test.ts. MEASURED: 7 tests, 6 failed, 1 passed; tsc 0.
+- CURE fb3ca067340801c5de8094c1477e764236ea46e9: src/scenes/level/give-way.ts l.47 `BODY_SLIVER_SHARE`, l.301 `shownShare`; src/scenes/level/model.ts l.318 `bodyHidden`, l.810 `bodySliverShare`, l.3044 the call; src/scenes/level/view.ts l.794 the door `bodySliverShare`.
+- DEV 1fe927cb4ea2a1d3040df10096dbce1fdded23da: src/scenes/level/dev/dev.ts l.1121 `loadBehind`; src/scenes/level/dev/behind-still.mjs.
+
+MEASURED:
+- sliver-hidden.test.ts 7 of 7 passed with the cure.
+- The wide set (tests/scenes/level, tests/world/effects, tests/world/marks, the 18 files of the earlier entries, the 4 of the dead in the opening): 446 files passed, 2 skipped; 5,398 passed, 5 expected fail, 17 skipped; exit 0.
+- `node src/scenes/level/dev/behind-still.mjs --shares 0.25,0.45,0.65 --aside 0,0.25,0.5`: exit 0. LA1.1, body enemy_la1_boar_raider behind a Small solid, the rounds touching. "box" is the share of the body's box that shows as the scene reckons it; "px" is the body's painted px seen with the solid whole, wide; upright phone:
+  - standing stone, straight behind: box 0.1868; px 98 of 2,747; 144 of 4,010.
+  - standing stone, 0.25 radii aside: box 0.3506; px 432 of 2,732; 653 of 4,000.
+  - standing stone, 0.5 radii aside: box 0.5811; px 1,250 of 2,745; 1,800 of 3,999.
+  - broken pillar, straight behind: box 0.7976; px 1,633 of 2,747; 2,373 of 4,010.
+  - broken pillar, 0.25 radii aside: box 0.8555; px 1,970 of 2,732; 2,883 of 4,000.
+  - broken pillar, 0.5 radii aside: box 0.9358; px 2,406 of 2,745; 3,488 of 3,999.
+  - stump, straight behind (wide, an earlier run of the same script): gives way at no share under 1; px 2,521 of 2,747.
+- At share 0.25 the stone gives way for the first row alone; at 0.45 for the first two; at 0.65 for the first three; the broken pillar stands whole at all three.
+- MANIFEST not moved. No stored ride moves: BODY_SLIVER_SHARE is 0 and the draw side alone reads it. No ride stored.
+
+NOT RUN: the whole test list, a build, a ride.
+
+Picks, each with its undo:
+1. The number stands at 0 (the rule as it was) until the lead has seen the sheet. Undo: none; the fixing is one line, give-way.ts l.47.
+2. The share is reckoned on the body's box (model.ts bodyBox), not on its painted px: the scene holds no outline of a body; the pack's `top` list is on standing frames alone (src/contracts/world.ts l.1354). The box share is over the px share in each row measured (0.1868 against 98 of 2,747). Undo: an outline of the body from its painter, read in bodyHidden.
+3. A body no part of which lies between the solid's sides is never hidden, at any share (`shows < 1`, model.ts bodyHidden). Undo: drop the guard.
+4. The share is a field of the model with a door on the view, as lineWallCut is, so that a test and the dev page set it. Undo: read the constant alone.
+5. The sheet shows the body set aside by 0.25 and 0.5 radii of the stone beside the two rows asked, so that the three shares differ in what they do. Undo: `--aside 0`.
+
+What a player sees: nothing new until the number is fixed. With a number over 0.1868, a foe standing straight behind a standing stone is seen through it; behind the broken pillar he shows over its top as now.
+
 ## THE BOSS'S RUNNER RIDES ON THROUGH HIS RING'S GATE (O2632), AND THE FIREBALL'S BLAST UNDER THE KNIGHT (the floors' builder's mail of Dec 10, 4:24 AM MT, the boss roles' builder's of 4:37 AM, the lead's sc167 of 4:45 AM, points 2 and 3; written Dec 10, 2026, 5:01 AM MT by the machine's clock)
 
 Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge; main 817cc4b7 is not under it), over my head 99df4fe77dedc4a40b475f182e5a99118f688889.
