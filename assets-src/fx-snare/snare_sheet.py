@@ -4,12 +4,15 @@ THE IRON SNARES AS THE GAME DRAWS THEM, base and evolved (the Maw of the Pit), t
 (his order of Dec 9, 2026, 3:57 AM MT: "ONE sheet of stills of the game (the darkest floor and the palest
 paving, the computer and the upright phone at true size, alone, in a crowd, under a foes danger mark)").
 
-  python3 assets-src/fx-snare/snare_sheet.py out/work/snare/cells --main 988badfc --out assets-src/fx-snare/proof
+  python3 assets-src/fx-snare/snare_sheet.py out/work/snare/cells --main 988badfc --out assets-src/fx-snare/proof [--rev 2 --head <sha>]
 
 Reads the cells cut by assets-src/fx-falcon/falcon_stills.py (--cell 460x340) from TWO builds of the game's own
 page at the same steps of the same rides: <cells>/with (the look's name off the list of looks that wait, the
 frames of fx-snare and fx-maw laid in the common pack by the packer's own code) and <cells>/without (the head
-as it is: the list holds the name, the scene draws its stand-in). PROVES before a leaf is written, and breaks
+as it is: the list holds the name, the scene draws its stand-in). FROM REV 2 the two are turned about: <cells>/with
+is the head as it is committed (the name off the list, the frames from the shared pack of the tree) and
+<cells>/without a scratch with the name back on the list; the script breaks if the pages' own records say
+otherwise. PROVES before a leaf is written, and breaks
 if a proof fails:
   1. no two cells shown are equal pixel for pixel, and every cell shown differs from its twin without the look;
   2. each still stood at the step and the world tick the ride's own reading names, on a screen of the level,
@@ -130,7 +133,13 @@ def main():
     src = sys.argv[1]
     main_sha = sys.argv[sys.argv.index('--main') + 1]
     out = sys.argv[sys.argv.index('--out') + 1]
-    stem = 'snares-in-game'
+    # --rev N --head <sha>: the sheet of a later rev (rev 2: the look off the list of looks that wait, the frames from the shared pack). The leaves'
+    # names say the rev and the record is snares-in-game-rev<N>.measures.json; the rev before stands untouched.
+    rev = int(sys.argv[sys.argv.index('--rev') + 1]) if '--rev' in sys.argv else 1
+    head_sha = sys.argv[sys.argv.index('--head') + 1] if '--head' in sys.argv else None
+    if rev > 1 and not head_sha:
+        raise SystemExit('snare sheet: --rev over 1 needs --head <sha>')
+    stem = 'snares-in-game' if rev == 1 else f'snares-in-game-rev{rev}'
     os.makedirs(out, exist_ok=True)
     n = named()
     records, twins, pages = [], {}, {}
@@ -143,6 +152,13 @@ def main():
                     records.append(c)
                 else:
                     twins[c['file']] = c
+    if rev > 1:
+        for tag, page in pages['with'].items():
+            if page['dirty'] or not page['commit'].startswith(head_sha):
+                raise SystemExit(f"snare sheet: the stills of {tag} are of {page['commit']} (dirty: {page['dirty']}), not of the head {head_sha} as it is committed")
+        for tag, page in pages['without'].items():
+            if not page['dirty']:
+                raise SystemExit(f'snare sheet: the twin of {tag} is not of a scratch')
     seen = {}
     for c in records:
         t = twins.get(c['file'])
@@ -241,8 +257,10 @@ def main():
         title = f"DUSK KNIGHT  ·  THE IRON SNARES AS THE GAME DRAWS THEM, {FORM_WORDS[of].upper()}  ·  {FLOOR_WORDS[level]}  ·  {WINDOW_WORDS[window]}, true size and enlarged {BIG} times"
         lights = [c['floorLight'] for c in cells]
         lines = [
-            (f"The game's own built page, my head over main {main_sha} with the look's name off the list of looks that wait and the frames of its two parts (fx-snare, fx-maw) laid in the common pack by the packer's own code (a scratch, never pushed). The ride: the kit's rider on seed 20261202 with the Iron Snares in the first slot, kept alive (--kept), replayed by the page.", DIM),
-            (f"ON MAIN {main_sha} THE SNARES ARE LISTED OVER THE BODIES: the scene's list of ground looks does not hold them yet (asked of the scene builder Dec 9, 2026, 7:43 AM MT; his sha is owed). Where a body stands on a trap here, the trap is drawn over it; under his listing it will lie under the bodies, at the same strength.", WARN),
+            *([(f"The game's own built page, my head over main {main_sha} with the look's name off the list of looks that wait and the frames of its two parts (fx-snare, fx-maw) laid in the common pack by the packer's own code (a scratch, never pushed). The ride: the kit's rider on seed 20261202 with the Iron Snares in the first slot, kept alive (--kept), replayed by the page.", DIM),
+               (f"ON MAIN {main_sha} THE SNARES ARE LISTED OVER THE BODIES: the scene's list of ground looks does not hold them yet (asked of the scene builder Dec 9, 2026, 7:43 AM MT; his sha is owed). Where a body stands on a trap here, the trap is drawn over it; under his listing it will lie under the bodies, at the same strength.", WARN)] if rev == 1 else
+              [(f"REV {rev}: THE LOOK OFF THE LIST OF LOOKS THAT WAIT. The game's own built page of my head {head_sha} over main {main_sha}, as it is committed (the page's record says the commit, not dirty); the trap and the Maw's jaws are read from the shared pack of the tree (public/assets/common). The ride: the kit's rider on seed 20261202 with the Iron Snares in the first slot, kept alive (--kept), replayed by the page. A WORKING LOOK: no painted look is called finished before Brandon has approved the look sample.", DIM),
+               ("THE SNARES LIE ON THE GROUND: the scene lists them in the ground looks' one capped layer, under every body and at or under the plan's cap of a ground effect (game-plan/BALANCE-weapons.md l.1211). THE TWIN each cell is measured against is the same step of the same ride on a scratch that is never pushed: the look's name back on the list, so the scene draws its stand-in ring, as the game did before this head.", WARN)]),
             (f"Every upper cell is the window's own pixels about the place the rules list for the snare on that step, at no other scale; under it, its middle third enlarged {BIG} times, pixel for pixel. The leaf is a JPG for its size limit; the cells' own pixels are held by sha256 in {stem}.measures.json. The floor's light in these cells (median, of 255, measured on the twins): {min(lights):.0f} to {max(lights):.0f}.", DIM),
             ("A row is ONE snare at seven steps of its life. ALONE and IN A CROWD are named by the bodies near; IN A FOE'S DANGER MARK by the rules' list of hazards, which holds a lord's sweeping mark as its moving band alone: the whole wedge of such a mark can lie over a cell of another row. Over each cell: the step and world tick the page stood at; bodies near the place; the foe's mark the place lies in; and what the STILL ITSELF measures against its twin, the same step drawn without the look (the head as it is: the scene's stand-in).", DIM),
             (f"laid = pixels the look changes by more than {SEEN} of 255 (the band of {BAND} px about the rules' circle left out: the twin's stand-in ring stands there);  middle off = the middle of those inside the iron's own circle against the rules' place (0 wanted);  change = the mean change of a pixel in that circle, of 255: how far the trap stands off this floor. Nothing is laid over the plan's cap of a ground effect ({n['most']:g}).", DIM),
@@ -285,7 +303,7 @@ def main():
                 bx = min(max(int(round(c['place'][0] - bw / 2)), 0), cw - bw)
                 by = min(max(int(round(c['place'][1] - bh / 2)), 0), ch - bh)
                 im.paste(cell.crop((bx, by, bx + bw, by + bh)).resize((bw * BIG, bh * BIG), Image.NEAREST), (x, y + strip + ch + mid))
-        what = f"Iron Snares in the game, {FORM_WORDS[of]}, {FLOOR_NAME[level]}, {WINDOW_WORDS[window].split(' (')[0].replace('the ', '')}"
+        what = f"Iron Snares in the game{'' if rev == 1 else f', rev {rev}'}, {FORM_WORDS[of]}, {FLOOR_NAME[level]}, {WINDOW_WORDS[window].split(' (')[0].replace('the ', '')}"
         tmp = os.path.join(out, '_leaf.jpg')
         q = save_under(im, tmp)
         name = f"Dusk Knight - {what} - main {main_sha} - {W}x{H}.jpg"
@@ -298,7 +316,7 @@ def main():
         print(f"snare sheet: {name}: {leaves[-1]['bytes']} B, quality {q}, {len(cells)} cells")
     for c in records:
         del c['_rgb']
-    json.dump({'main': main_sha, 'pages': pages, 'partner': PARTNER, 'named': n, 'seen': SEEN, 'leaves': leaves,
+    json.dump({'main': main_sha, 'rev': rev, 'head': head_sha, 'pages': pages, 'partner': PARTNER, 'named': n, 'seen': SEEN, 'leaves': leaves,
                'covered': {w: [sum(f), len(f)] for w, f in covered.items()}, 'offsets': offsets, 'standsOffTheFloor': stand,
                'fewestPxUnlikeTheTwin': min(c['differPx'] for c in records), 'cells': records}, open(os.path.join(out, stem + '.measures.json'), 'w'), indent=1)
 
