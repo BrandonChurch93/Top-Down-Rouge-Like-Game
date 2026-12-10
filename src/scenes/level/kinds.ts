@@ -2191,6 +2191,13 @@ export function isGroundShape(look: string, kind?: string, what?: string, state?
  *   the iPad and the sideways phone): drawn over the horse and the rider where the struck foe stands at the
  *   knight. Ordered by the lead (fx54, 6:07 AM MT, as the painter gives it: "the pair thunder_bell and
  *   circle is listed in SHAPES_UNDER_THE_KNIGHT ... under the knight and over every enemy and its marks").
+ *   the Storm line's circle: the scan that sparked, at the knight's place, on its one tick
+ *   (src/sim/weapons/mutation.ts l.451, `sparks@<tick>`). Seen by the effects' painter in the built game (his
+ *   mail of Dec 10, 2026, 7:07 AM MT, the iPad: 124 scans of one ride, each listed after the knight). Ordered
+ *   by the lead (fx57, 7:06 AM MT, as the painter gives it: "the pair mutation_storm with circle goes under
+ *   the knight and over the enemies, as mutation_steel with circle and mutation_frost with sector lie in
+ *   SHAPES_UNDER_THE_KNIGHT"), a working pick under the guard. The line's arc and its jumps are capsules of
+ *   the same look and are not of this row: they stay over the knight.
  *   The Stormward Snares' shapes carry their own look and are not of this row.
  * As every shape of this row, the striking parts of winding bodies and the enemy shots lie over them. They
  * rest on that word and on no plan line. To undo: drop a row.
@@ -2208,6 +2215,7 @@ export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: A
   [COMET_LOOK, 'circle'],
   [FIREBALL_LOOK, 'circle'],
   [BELL_LOOK, 'circle'],
+  ['mutation_storm', 'circle'],
 ];
 
 /**
