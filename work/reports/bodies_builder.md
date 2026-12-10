@@ -8,6 +8,16 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 10, 2026, 8:06 AM MT, AFTER THE HAND-IN c3694e0d (LISTED, bod173): the regular Brigand Crossbowman's glint sheet on main 57b00891; O2504 answered
+
+- NOT RUN of the entry below, now RUN: assets-src/body-common/sight-glint-proof.py in its regular mode after the edits. Stills 7:56 to 8:00 AM MT on tree c3694e0d, clean, alone.
+- MEASURED: LA1.2, seed 20261202; wide body 248, tell at steps 10998 to 11043; upright phone body 209, at 11385 to 11430 (the figures of main 817cc4b7 to the step). 8 pairs of stills differ, 6 are one picture.
+- 6e218a41: one line of the regular sheet's legend (the elite lays his own glint; the tougher part does not). A proof tool.
+- The sheet anew: assets-src/body-common/proof/, wide and upright phone, main 57b00891, 2576x3093, 2,555,444 B. The sheet of main 817cc4b7 is removed. Looked at at full size.
+- A fresh eye would fault: as on the sheet (flicker or pop; one thing reads as another; flat or plastic material; does not match the approved picture). NOT LOOKED AT: iPad, sideways phone, in motion.
+- O2504: the weapons helper asked a red test of his in tests/world/bodies/ (held-as-light.test.ts, f5697a31: a baked held body reads [166, 233, 255] against the washed [232.75, 249.5, 255] where the key is white). ANSWERED NO at 8:05 AM: my pick stands (the tint stays until the look sample is approved, b5). He took it out (d1204ab5). If the lead rules the cure, his measure is the failing test.
+- The lead's bod173: the picks of the glint's size and of SEEN stand as working picks; the elite's glint is a working look for the look sample.
+
 ## Dec 10, 2026, 7:53 AM MT, ONE HEAD OVER MAIN 57b00891 BY ONE MERGE: the elite Brigand Crossbowman's sight glint (bod170), the Phial's record on the rides of round C (O2574), the dev page's faults, the pack cure (bod171)
 
 HEAD: the commit of this entry on agent/world-bodies-hold-end. The code and records under it are b9268014dc529d0a743f1c10787e7f237c16f80d; this entry adds no code.
