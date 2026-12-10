@@ -4,6 +4,46 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## WHAT A FIGHT'S BODY DID AS IT DIED: `diedIn` (ct46, ct47), AND EVERY DEAD BODY'S `angle` (ct48) (the contract builder's mails of Dec 10, 2:43, 2:55 and 3:10 AM MT; written Dec 10, 2026, 3:26 AM MT by the machine's clock)
+
+Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge; main 817cc4b7 is not under it), over my 5fa9adb307792e37b21939f1b6eda895495c26aa.
+
+### The commits
+- RED db8a3b6571742f5f93f234468d3c39ecfed544f1: tests/scenes/level/dead-open.test.ts, 16 of 36 failed; tsc 0. MEASURED.
+- CURE a5560a5e0bde98b29819064fcde59c0424f84404: src/scenes/level/bodies.ts l.696 (the moment's didIn), l.438 (DeadBody.diedIn); model.ts l.4022 (layDead); kinds.ts l.250 (DrawItem.diedIn).
+- RED ac3f9bf7226b5b73674ca7c7060b124966921e30: tests/scenes/level/dead-angle.test.ts, new, and the control of dead-open.test.ts; 8 of 52 failed; tsc 0. MEASURED.
+- CURE 7c27e032d6d79b18a0fe0caf668a1b0fabccb5c3: bodies.ts l.609 (didAim on every body); model.ts l.4030 (`angle` on every dead body).
+
+### What it is
+- The dead item of a body of a fight (the fight's `enemyId` or one of its `enemyIds`) says `diedIn`: the word of `state` its living item said at the last tick the scene saw it alive (the fight's pose where it says one, else the act's state). With it `stateSince`, `until` and `card` as that item said them, each absent where it said none. Absent on every other dead body.
+- `state` on a dead item stays 'aloft' or none. `spin` is not laid. The bit `open` stays; an item that says it says `diedIn` 'opening'. The two ticks by the bit of 572efd08 are now that case.
+- EVERY dead body's `angle` is its living item's last; 0 where that item said 0.
+- THE CLAUSES: src/contracts/world.ts at the contract builder's 50f11079acadee227fec9e2bfb3eb690fd435d0d, l.420 to l.432 (the key at l.438) and l.144 to l.148, by his mail; READ by me at his 55453da8 (l.416 to l.428, l.434) by gh api. Not under my head: his file.
+
+### MEASURED
+- `npx tsc --noEmit -p .`: 0 at each RED and with each cure.
+- With a5560a5e in the tree, before its commit: 441 files passed, 2 skipped; 5,356 passed, 5 expected fail, 17 skipped; exit 0.
+- With 7c27e032 in the tree, before its commit: the same set (tests/scenes/level, tests/world/effects, tests/world/marks, 18 files more that read the scene, tests/sim/contract/world-dead-open.test.ts, 3 files of tests/world/bodies/big): 442 files passed, 2 skipped; 5,372 passed, 5 expected fail, 17 skipped; exit 0.
+- dead-open.test.ts and dead-angle.test.ts: 52 of 52.
+- `npm run parts -- --check`: PASS.
+- `git diff-tree -r --name-only --no-renames 5fa9adb3 7c27e032`: 5 paths, 3 of src/scenes/level and 2 of tests/scenes/level. src/data/MANIFEST.json not moved. No stored ride moves; none stored.
+
+### PICKS (rule 24), each with its undo
+1. A part that died with its boss (bodies.ts, partsFell) carries the same memory: `diedIn` only if it is one of the fight's `enemyIds`, its `angle` always. Reason: the clause names a body of a fight and every dead body. Undo: bodies.ts l.657.
+2. The contract builder's edge: a living item says 0 where its act has no way; the dead item says that 0 too. A body the scene never saw alive says 0. Undo: none needed.
+3. The test reads `diedIn` by Reflect.get. Reason: the RED had to compile before DrawItem held the key. Undo: `it.diedIn`.
+
+### READ, not run
+- Who reads an enemy item's `angle` in src/world: src/world/bodies/regular.ts (headingOf, a turned body) and src/world/bodies/big/layered.ts (the contract builder's line of 2:55 AM MT: STATED by him, by rg). A dead turned body and a dead boss with an aimed layer are drawn by the kept angle from this head on.
+- No painter reads `diedIn` yet (it is not on main's WorldItem).
+
+### NOT RUN
+- The whole list, a build, a ride, a still, a device. Nothing on main 817cc4b7. The contract builder's own tests. No picture looked at.
+
+### What a player sees
+- A flying foe killed on its way left falls to the left, not turned about.
+- A boss killed in a tell or a strike keeps its aim; its picture of the blow comes when the giants' painter reads `diedIn`.
+
 ## A SOLID GIVES WAY BY ITS PAINTED TOP (O1261), A DEAD ITEM'S TWO TICKS (ct46), THE CURSE'S THREAD UNDER THE KNIGHT (sc165b), THE CLOCK OVER THE GATE'S SPIKES (O2577) (the lead's sc67 of Dec 10, 1:53 AM MT; written Dec 10, 2026, 2:46 AM MT by the machine's clock)
 
 Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge; main 817cc4b7 is not under it), over the taken c79d47f403daaa46bef1fe3f3d886de5f80ad2cb.
