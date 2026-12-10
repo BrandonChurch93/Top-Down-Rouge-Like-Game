@@ -104,7 +104,7 @@ const BRAMBLE = 'bramble';
 
 /**
  * THE PLAN AGAINST A RIDE: BRAMBLE CUTOFF, the Reliquary Hart's signature (game-plan/boss-cards/
- * LA2-blackwood-weald.md l.166 to l.171), on a ride that draws it. Sees (l.167): "its five 0.6 L radius
+ * LA2-blackwood-weald.md l.166 to l.171), on each R1 a ride draws. Sees (l.167): "its five 0.6 L radius
  * circles since they never hurt". Happens (l.168): "The linked discs are R1's five rings, touching rim to rim,
  * a wall 6.0 L long with no way between them ...; they are solid to both riders while live, for
  * `hart.bramble.life_s` = 6.0 s. No damage, slow or contact pull."
@@ -117,6 +117,18 @@ const BRAMBLE = 'bramble';
  * none that lies wholly beyond it (src/sim/boss/runner.ts, `startCaltrop`: the manager's ruling BUILD-22 of
  * Dec 3, 2026, STATED there). So where a wall holds fewer discs than the card's rings, the place of the next
  * ring past one of its ends lies wholly beyond the ring's wall: held, with the count said.
+ * THE OTHER R1 (l.168, its last words: "An R1 without a legal link uses the normal damage marks and patch
+ * behaviour"): every R1 the Hart plays in its fight is the linked wall or the plain spill, and never both.
+ * Held in a case of its own on the marks the Hart's body made: every mark of R1 is a ring of R1's radius and
+ * of R1's class, the rings of a spill are laid on one tick, no more of them than R1's rings, in one line, rim
+ * to rim, and no disc of a wall stands on a ring's place. The case says how many of each the ride drew.
+ * PICK (the same words of l.168: a ride on which no link is legal draws no wall, and the plan is kept): a
+ * ride that links no wall is no difference of the plan and the game, and no case here asks a wall of a ride.
+ * The first case asked one ("the Hart linked a wall on this ride") and went red at the join of round C on
+ * LA2.7 (01ed7086, Dec 10, 2026), where the ride had moved and nothing of the plan was broken: that asking is
+ * out, and every line held on a wall is held as it was. What a ride then holds of the signature is what it
+ * drew, and the log says so by name (NO WALL LINKED ON THIS RIDE) where it drew none. To undo: put the
+ * asking back into the first case.
  * NOT HELD HERE (the watcher writes down neither the rider's place at the tell, nor the Hart's opening, nor
  * the gap): the gap on the inside of the bend and the legal link (l.168), "Never places a solid disc under
  * the knight" (l.170), and the whole of Can do (l.169, the hinge).
@@ -129,7 +141,6 @@ export function brambleCutoff(place: number, rider: LandRider = 'fighter'): void
       const kit = runnerKit(data, land.number).caltrop;
       const life = ticksOf(data.number('hart.bramble.life_s'));
       const discs = hers.solids.filter((b) => b.what === BRAMBLE);
-      expect(discs.length, 'the Hart linked a wall on this ride').toBeGreaterThan(NONE);
       // Every solid the boss raised in the Hart's fight is a disc of the wall: the Hart raises nothing else.
       expect(hers.solids.length, 'the solids of the boss in the Hart\'s fight that are no bramble').toBe(discs.length);
       const walls = sets(discs, NONE);
@@ -173,6 +184,42 @@ export function brambleCutoff(place: number, rider: LandRider = 'fighter'): void
         }
       }
       console.log(`  ${level.id}, ${hers.card} (${hers.body}), Bramble Cutoff: ${walls.length} wall${walls.length === ONE ? '' : 's'}, ${discs.length} discs, each to stand ${life} ticks${short.length > NONE ? `; SHORT, the rest of R1's rings wholly beyond the ring's wall: ${short.join(', ')}` : ''}`);
+    }, BED_MS);
+
+    it('every R1 of the Hart\'s fight is the linked wall or the plain spill and never both: a mark of R1 is a ring of R1\'s radius and class; a spill is R1\'s rings in one line, rim to rim, on one tick; no disc of a wall stands on a ring\'s place', () => {
+      const { level } = rideOf(place, rider);
+      const hers = fightOf(place, rider, RUNNER);
+      const kit = runnerKit(data, land.number).caltrop;
+      const discs = hers.solids.filter((b) => b.what === BRAMBLE);
+      const walls = sets(discs, NONE);
+      const marks = hers.marks.filter((h) => h.attack === kit.name);
+      const rings = marks.filter(isRing);
+      expect(rings.length, `the marks of ${kit.name} in the Hart's fight that are rings`).toBe(marks.length);
+      const spills = sets(rings, NONE);
+      for (const spill of spills) {
+        const first = spill[NONE]!;
+        const what = `the spill laid on tick ${first.tick}`;
+        for (const h of spill) {
+          const at = `the ring ${h.id} laid on tick ${h.tick}`;
+          expect(h.owner, `${at}: whose mark`).toBe(BOSS);
+          expect(h.class, `${at}: its class against R1's`).toBe(kit.class);
+          expect(Math.abs(h.shape.r - kit.radiusL), `${at}: its radius against R1's`).toBeLessThanOrEqual(EPS);
+          // Never both: no disc of a wall of this fight stands on a ring that hurts.
+          const solid = discs.filter((b) => Math.hypot((b.shape as Round).x - h.shape.x, (b.shape as Round).y - h.shape.y) <= EPS);
+          expect(solid.length, `${at}: discs of a wall raised on its place`).toBe(NONE);
+        }
+        expect(spill.length, `${what}: its rings against R1's`).toBeLessThanOrEqual(kit.count);
+        const a = first.shape;
+        const z = spill[spill.length - ONE]!.shape;
+        const span = Math.hypot(z.x - a.x, z.y - a.y);
+        expect(Math.abs(span - (spill.length - ONE) * kit.spacingL), `${what}: from its first ring's middle to its last's`).toBeLessThanOrEqual(EPS);
+        const u = spill.length > ONE ? { x: (z.x - a.x) / span, y: (z.y - a.y) / span } : { x: NONE, y: NONE };
+        spill.forEach((h, i) => {
+          expect(Math.hypot(h.shape.x - (a.x + u.x * i * kit.spacingL), h.shape.y - (a.y + u.y * i * kit.spacingL)), `${what}: ring ${i} off its place on the line, rim to rim`).toBeLessThanOrEqual(EPS);
+        });
+      }
+      const fought = hers.ended === NO_TICK ? 'not ended' : `${hers.ended - hers.begun} ticks`;
+      console.log(`  ${level.id}, ${hers.card} (${hers.body}), ${kit.name}: played ${walls.length + spills.length} times in a fight of ${fought}: ${walls.length} linked into a wall (on the ticks ${walls.map((w) => w[NONE]!.tick).join(', ') || 'none'}), ${spills.length} a plain spill of marks that hurt (on the ticks ${spills.map((w) => w[NONE]!.tick).join(', ') || 'none'}; ${rings.length} rings)${walls.length === NONE ? '; NO WALL LINKED ON THIS RIDE: of Bramble Cutoff the ride holds the plain spill alone' : ''}`);
     }, BED_MS);
   });
 }

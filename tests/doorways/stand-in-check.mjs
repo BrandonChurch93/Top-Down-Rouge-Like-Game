@@ -15,9 +15,24 @@
 // the ride: Pause, Leave, End the run, End the run again, and the Main menu stands: since the screens app
 // builder's road (c21f4cb6; the plan's exact-rules l.113, l.224 J18) End the run leaves to the Main menu with no
 // Defeat between, so its last press is the press on the way back of the lines below, and from it the menus are
-// told. (A FALL, the one road to the Defeat screen, is not ridden here: this check plays the page by the clock
-// with a person's presses alone.) A second ride is begun through the menus (Level select, Enter, Start, Ride out: the kept bytes
-// must serve a second release as the first) and left the same way. At every frame the page
+// told. A second ride is begun through the menus (Level select, Enter, Start, Ride out: the kept bytes
+// must serve a second release as the first) and left the same way.
+// A THIRD RIDE ENDS IN A DEATH, AND THE DEFEAT SCREEN STANDS (row O2440: since c21f4cb6 no ride of this check
+// came to Defeat, and the death screen of the ruling above was read by no played check). A FALL is the one
+// road to Defeat. The ride is a person's, begun through the menus as the second; once the menus' pictures are
+// let go, the land stands and the network is slowed, THE KNIGHT FALLS BY THE CHECK'S OWN HAND: the fields of
+// the rider the road names (tests/doorways/end-road.mjs, FALL) are laid to nothing, and the rules end the ride
+// by the route of a death in their next step (the heavy ride's way; the lead's ruling of Dec 9, 2026, 3:57 AM
+// MT: "a real death by the tests hand ... Defeat by the route death"). From there the page goes on by the
+// clock alone: the death's moment, and Defeat. A ride that has paused itself before the death came (the
+// page's frames come far apart on a software card) is taken up again by Pause's own Resume, as a person
+// would. Then the Defeat screen's own way back is pressed, Main menu. The six lines below are judged of this
+// ride as of the others (the press on the way back is the Defeat screen's), and one more: the ride ended by
+// the route of a death and the Defeat screen stood, laid on the canvas, the ride in hand.
+// NOT THE STORED RIDE THAT ENDS IN A DEATH, played whole by the clock (tried first: MEASURED Dec 9, 2026, 10:40
+// to 10:43 PM MT, alone, the sideways phone's window, a software card: 1,679 of its 13,599 steps in 3 minutes
+// 2 seconds; four windows of it are hours).
+// At every frame the page
 // paints a row is kept: the screen's name, the composition on the canvas (laid), whether the hold is waited
 // for, the count of controls, the count of the menus' own textures, the count of the lands' own textures.
 // The proof holds when, in every window and after each ride:
@@ -49,6 +64,10 @@
 //      both would hold more than the ledger says). The lands' pictures are told as the menus' are, by the
 //      sizes no other picture has; the judging is tests/doorways/held-together.mjs, held by its own test.
 //      NOT PLAYED here: Mount won over a lord's Victory (no ride of a lord's level is played by this check).
+//   7. of the ride that falls alone (row O2440): the ride ended by the route of a death, and the Defeat screen
+//      stood, laid on the canvas, the ride in hand, in every frame up to the press on its way back, and is
+//      looked at for as many frames as the menu is before that press. What its frames hold of the menus' own
+//      sizes and of a land's is printed, and judged by lines 2 and 6.
 // That a showing holds after a ride what the same showing held before any ride is the picture check's line
 // (tests/doorways/picture-memory-check.mjs), not asked again here.
 // Each wait is a condition under a far limit of the clock (PATIENCE_MS), never a count of rests, as in
@@ -65,9 +84,10 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { LEDGER, MENUS, TALLY_SCRIPT, landCodes } from '../../src/app/doorways/picture-memory.mjs';
-import { END_ROAD, MENU, PAUSE } from './end-road.mjs';
 import { heldTogether, ofLands, ownSizes } from './held-together.mjs';
 import { liveScreens } from './live-screens.mjs';
+import { standInRoads } from './stand-in-roads.mjs';
+import { familyLine, openedAs } from './window-opened.mjs';
 import { windowsAsked } from './window-asked.mjs';
 
 // The check's own numbers (none of the game's). The slowed network: bytes a second down and up, and the
@@ -75,23 +95,21 @@ import { windowsAsked } from './window-asked.mjs';
 const SLOW = { bytesASecond: 200000, latencyMs: 150 };
 const PATIENCE_MS = 900000;
 const REST_MS = 250;
-// The roads a person takes into a ride and out of it: each press is made on the screen that is laid on the
-// canvas (a person presses what is seen). The first ride is begun from the Title the page opens on and left
-// for the Main menu; the second is begun through the menus (so their pictures are made and let go a second
-// time) and left for the Main menu again. (The Upgrades, the Defeat screen's other way out, holds no picture
-// of a size the count can tell, MEASURED Dec 3, 2026: the check could prove nothing on it.)
+// The roads into a ride and out of it are tests/doorways/stand-in-roads.mjs (held by stand-in-roads.test.ts):
+// each press is made on the screen that is laid on the canvas (a person presses what is seen). The first ride
+// is begun from the Title the page opens on and left for the Main menu; the second is begun through the menus
+// (so their pictures are made and let go a second time) and left for the Main menu again; the third is begun
+// as the second, falls, and is left by the Defeat screen's own way back. (The Upgrades, the Defeat screen's
+// other way out, holds no picture of a size the count can tell, MEASURED Dec 3, 2026: the check could prove
+// nothing on it.)
 // Pause is pressed on whichever screen of live play is laid (the game's own list, read by name: a first ride
 // stands on the ride's lesson before the HUD, a ride may stand on a banner over it; Pause is theirs all).
-const LIVE = liveScreens();
-// The presses of the leaving are the folder's own road (tests/doorways/end-road.mjs; end-road.test.ts walks it).
-const END = [[LIVE, PAUSE], ...END_ROAD];
-// The road's last press is the way back itself: End the run leaves to the menu (tests/doorways/end-road.mjs, END_ON).
-const ROADS = [
-  { in: [['title', 'menu.title.ride']], out: END, menu: MENU },
-  { in: [[MENU, 'level_select'], ['world_map', 'menu.map.enter'], ['land_view', 'menu.land.start'], ['loadout', 'menu.loadout.ride_out']], out: END, menu: MENU },
-];
+const ROADS = standInRoads(liveScreens());
 // The frames of the menu that are looked at, at least, once it stands.
 const FRAMES_SEEN = 10;
+// The word of an end by a death, as the rules write it: read from the stored ride that ends in one (the
+// capture builder's replays/la1-1-death.json, read and never played here), so that it is typed nowhere.
+const DEATH = JSON.parse(readFileSync(at('replays', 'la1-1-death.json'), 'utf8')).end.route;
 
 // The windows asked for, judged before anything is built or opened.
 const ASKED = windowsAsked(process.argv.slice(2), Object.entries(config().windows).filter(([, w]) => typeof w === 'object'));
@@ -128,7 +146,9 @@ try {
   const ofMenus = (address) => { const path = decodeURIComponent(new URL(address).pathname); return menus.some((r) => path.endsWith(`/${r.file}`)); };
 
   for (const [name, win] of menus.length > 0 && menusOwn.length > 0 ? windows : []) {
-    const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+    // The window as its device opens it (tests/doorways/window-opened.mjs, row O2087): by its px alone, at the
+    // address alone, the page lays the computer's family in the iPad's and the phones' windows.
+    const context = await browser.newContext(openedAs(name).context);
     await context.addInitScript(TALLY_SCRIPT);
     const page = await context.newPage();
     const wire = await context.newCDPSession(page);
@@ -182,6 +202,7 @@ try {
       return null;
     }, { own: menusOwn, landOwn });
     if (begun !== null) { say(false, `${name}: the page did not come up: ${begun}`); await context.close(); continue; }
+    { const line = familyLine(name, await page.evaluate(() => { try { return window.game.layout().family; } catch { return null; } })); say(line.ok, line.text); }
 
     // A wait: the asking (it answers how far the condition is, 0 when it holds) is made again after a rest. It
     // is given up only when an asking begun after the far limit came no nearer than the one before it.
@@ -221,7 +242,7 @@ try {
           const laid = await page.evaluate(() => { const g = window.game; return String(g.laid ? g.laid() : `${g.screen().id}/`); });
           if (!there) { lost.push(`${id} was never to be pressed on ${screen.join(' or ')}: ${laid} is laid`); return false; }
           if (later.some((f) => laid.startsWith(`${f}/`))) { trace(`${name}: ${laid} is laid already, ${id} is not pressed`); break; }
-          if (ends !== null && road[i] === END.at(-1)) ends();
+          if (ends !== null && i === road.length - 1) ends();
           await mark(`press ${id}`);
           trace(`${name}: ${laid} is laid, press ${id}`);
           // A press that did nothing (the screen changed under it) is made again on the screen that is laid then.
@@ -274,7 +295,43 @@ try {
       await wire.send('Network.emulateNetworkConditions', { offline: false, latency: SLOW.latencyMs, downloadThroughput: SLOW.bytesASecond, uploadThroughput: SLOW.bytesASecond });
       trace(`${name}: let go ${letGo}, the land stands ${landed}; the network is slowed`);
       // The ride's end (the last press of the leaving) is marked for the count of what was asked before and after it.
-      const out = landed && (await walk(road.out, () => { phase = `after ride ${ride}`; }));
+      // A person's ride is left by its road. The ride that falls: the fields of the rider the road names are laid
+      // to nothing (the step that takes them ends the run: what is asked from here on is asked after the ride),
+      // and the page goes on by the clock until the screen the road names is laid: the death's moment, then
+      // Defeat. Where the ride has paused itself the road's own press takes it up again (a paused ride takes
+      // no step, and the death would never come).
+      let fall = null;
+      if (landed && road.fall !== null) {
+        const at0 = Date.now();
+        await mark('the fall');
+        phase = `after ride ${ride}`;
+        const fell = await page.evaluate((fields) => {
+          const state = window.game.state();
+          if (state === null) return false;
+          for (const field of fields) state.rider[field] = 0;
+          return true;
+        }, road.fall);
+        trace(`${name}: the knight falls (${road.fall.join(', ')} laid to nothing): ${fell}`);
+        const stood = fell && (await until(({ on, up }) => {
+          const g = window.game;
+          const laid = String(g.laid ? g.laid() : `${g.screen().id}/`);
+          if (laid.startsWith(`${on}/`)) return 0;
+          for (const [screen, control] of up) if (laid.startsWith(`${screen}/`)) { try { g.pressControl(control); } catch { /* pressed again at the next asking */ } return 2; }
+          return 1;
+        }, { on: road.stands, up: road.up }));
+        // The screen is looked at as the menu is: the frames of it that are read, at least, before the way back is pressed.
+        const looked = stood && (await until(({ id, want }) => {
+          const P = window.__standIn;
+          const since = P.marks.at(-1).frame;
+          return Math.max(0, want - P.rows.slice(since).filter((r) => String(r.laid).startsWith(`${id}/`)).length);
+        }, { id: road.stands, want: FRAMES_SEEN }));
+        const route = await page.evaluate(() => window.game.state()?.run?.end?.route ?? null);
+        if (stood && !looked) lost.push(`${road.stands} did not stand for ${FRAMES_SEEN} frames`);
+        if (!stood) lost.push(`${road.stands} was never laid after the fall: ${await page.evaluate(() => { const g = window.game; return String(g.laid ? g.laid() : `${g.screen().id}/`); })} is laid, the ride's end ${route}`);
+        fall = { stood: stood && looked, route, ms: Date.now() - at0 };
+        trace(`${name}: ${road.stands} stands ${stood}, the ride's end ${route}`);
+      }
+      const out = landed && (road.fall === null ? await walk(road.out, () => { phase = `after ride ${ride}`; }) : fall.stood && (await walk(road.out)));
       const back = out && (await stands(MENU)) && (await until(({ id, want }) => {
         const P = window.__standIn;
         const since = P.marks.at(-1).frame;
@@ -319,7 +376,16 @@ try {
       const withLand = seen.rows.filter((r) => r.land > 0);
       const together = heldTogether(seen.rows);
       say(landed && withLand.length > 0 && together.length === 0, `${name}, ride ${ride}: no painted frame holds the menus' pictures and a land's together (${together.length} of ${seen.rows.length} frames from the ride's first press to the menu${together.length ? `, for ${together.at(-1).t - together[0].t} ms, laid ${[...new Set(together.map((r) => r.laid))].join(', ')}` : ''}; ${withLand.length} frames held the land's, ${seen.rows.filter((r) => r.menus > 0).length} the menus')`);
-      record.push({ window: name, ride, full, together: together.length, withLand: withLand.length, frames: seen.rows.length, afterPress: after.length, menuFrames: menuFrames.length, short: short.length, waited: waited.length, waitedMs: waited.length ? waited.at(-1).t - waited[0].t : 0, firstMenuFrameMs: firstMs, menu: last.laid, askedAgain: again.length, rows: after });
+      // The line of the death screen: the ride ended by the route of a death, and the screen stood, laid on the
+      // canvas, the ride in hand, up to the press on the way back.
+      let stoodFrames = null;
+      if (road.stands !== null) {
+        const on = seen.rows.filter((r) => String(r.laid).startsWith(`${road.stands}/`) && (!lastPress || r.t <= lastPress.t));
+        const inHand = on.filter((r) => r.ride);
+        stoodFrames = on.length;
+        say(fall !== null && fall.stood && fall.route === DEATH && on.length >= FRAMES_SEEN && inHand.length === on.length, `${name}, ride ${ride}: the ride that falls ends by the route ${fall?.route ?? 'none'} and ${road.stands} stands, laid on the canvas (${on.length} frames laid as ${road.stands} up to the press on the way back${on.length ? `, ${on.at(-1).t - on[0].t} ms` : ''}; ${inHand.length} of them with the ride in hand; ${on.filter((r) => r.menus > 0).length} holding a picture of the menus' own sizes, ${on.filter((r) => r.land > 0).length} one of a land's; ${fall ? fall.ms : '-'} ms from the fall to the last of the frames looked at)`);
+      }
+      record.push({ window: name, ride, stands: road.stands, stoodFrames, full, together: together.length, withLand: withLand.length, frames: seen.rows.length, afterPress: after.length, menuFrames: menuFrames.length, short: short.length, waited: waited.length, waitedMs: waited.length ? waited.at(-1).t - waited[0].t : 0, firstMenuFrameMs: firstMs, menu: last.laid, askedAgain: again.length, rows: after });
       if (!back) break;
     }
     trace(`${name}: judged`);

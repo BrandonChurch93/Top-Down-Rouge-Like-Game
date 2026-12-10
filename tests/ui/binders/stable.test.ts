@@ -54,6 +54,23 @@ const isStepper = (el: LayoutElement): boolean => el.role === 'stepper';
 const BOUGHT = ITEMS.filter((i) => i.tab === ITEMS.find((c) => c.id.startsWith('horse_cloth'))!.tab && i.lock.kind === 'none').map((i) => i.id);
 const boxes = (elements: LayoutElement[]): unknown => [...each(elements)].map((el) => el.box);
 const shown = (elements: LayoutElement[], view: StableView): LayoutElement[] => { const out = structuredClone(elements); show(out, view); return out; };
+/**
+ * A shown page in the file's own order: the stall's owed ground, which the binder lays UNDER the stall's frame and the frame hollow over it
+ * (row O2495; ./stable-ground-under-frame.test.ts holds that order on every file), put back after its frame with the frame's own floor. Written
+ * here as its own undoing, by no call of the binder's helper: a ground the binder moved anywhere else, or a frame it hollowed with no ground
+ * under it, stays unlike the file.
+ */
+function asFiled(shownPage: LayoutElement[]): LayoutElement[] {
+  const out = [...shownPage];
+  for (let i = 0; i + 1 < out.length; i++) {
+    const [ground, frame] = [out[i]!, out[i + 1]!];
+    if (!/^PLACEHOLDER /.test(ground.name) || ground.part !== undefined || frame.part === undefined || frame.floor !== false) continue;
+    const { floor: _hollow, ...framed } = frame;
+    out.splice(i, 2, framed, ground);
+    i += 1;
+  }
+  return out;
+}
 const won = (mounts: readonly Mount[]): Record<number, number> => Object.fromEntries(mounts.filter((m) => m.land !== null).map((m) => [m.land!.number, m.land!.levels.length]));
 const seen = (els: LayoutElement[], pick: (el: LayoutElement) => boolean): LayoutElement[] => [...each(els)].filter((el) => pick(el) && el.hidden !== true);
 const hiddenOnes = (els: LayoutElement[], pick: (el: LayoutElement) => boolean): LayoutElement[] => [...each(els)].filter((el) => pick(el) && el.hidden === true);
@@ -107,8 +124,8 @@ describe('the binder of the Stable', () => {
     for (const { name, moment, file } of FILES.filter((f) => f.family === family)) {
       const view = viewOn(file.elements);
       const out = shown(file.elements, view);
-      expect(sayings(uncontrolled(out)), name).toEqual(sayings(file.elements));
-      expect(boxes(out), name).toEqual(boxes(file.elements));
+      expect(sayings(uncontrolled(asFiled(out))), name).toEqual(sayings(file.elements));
+      expect(boxes(asFiled(out)), name).toEqual(boxes(file.elements));
       // The moment the view asks for is the file's own, or (a file of the app's ring, of a scroll, of the cloth) one of the same form.
       const asked = momentOf(view);
       const twins = FILES.filter((f) => f.moment === asked && f.family === family);
@@ -391,8 +408,8 @@ describe('the road of the Stable', () => {
       expect(`${momentOf(view)}${BUILT}`, name).toBe(moment);
       expect(momentOf(view, LAID_MOMENTS.filter((m) => m !== moment)), name).toBe(momentOf(view));
       const out = shown(file.elements, view);
-      expect(sayings(uncontrolled(out)), name).toEqual(sayings(file.elements));
-      expect(boxes(out), name).toEqual(boxes(file.elements));
+      expect(sayings(uncontrolled(asFiled(out))), name).toEqual(sayings(file.elements));
+      expect(boxes(asFiled(out)), name).toEqual(boxes(file.elements));
       expect(unanswered(pressable(file, out), (id) => road.press(view, id), DEAD), name).toEqual([]);
       // The stepper walks the cloths the view may wear and is spent at an end, as on the planning's own fixture.
       const may = road.clothsOf(view);

@@ -69,7 +69,7 @@
 //     --floor ... --gold "name=key:value,key:value;name=..."   THE GOLD AFTER A RISE ON A SHEET (BUILD-43, 5; level.ts, `gold`): beside each picture
 //                                               of the game's look, the same moment with each of those (gold-<name>-<i>.png). A key is a lever of
 //                                               rig.json's `look`, or `ring` (1: the ring by the page's hand in his own item) or `across` (the
-//                                               ring's width in L where the data holds none yet). --window <key>: in that window (into
+//                                               ring's width in L in the place of the data's). --window <key>: in that window (into
 //                                               out/work/rider/floor-<key>/); --flashing and --reduce as ever
 //     --revive ... --gold "name=key:value" [--tag <word>]   the rise's pictures with that look by the page's hand
 //     --follow <ticks>                          with --strip: AN OFFER'S SHEET, NOT THE GAME: the cape and the tail drop on the tick of a turn and stream out over those ticks (level.ts, `follow`)

@@ -22,8 +22,8 @@ interface Glaive {
   left: number; back: boolean;
   /** The foes hit on this leg: one list a leg. */
   taken: number[];
-  /** Taken at the throw (BALANCE-build.md l.34, "hit, speed and shape values snapshot at launch"). */
-  damage: number; step: number; radius: number; chill: boolean;
+  /** Taken at the throw (BALANCE-build.md l.30, "hit, speed and shape values snapshot at launch"). */
+  damage: number; gain: number; step: number; radius: number; chill: boolean;
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its throw. */
   share: number; extra: boolean; shot: number;
   /** The tick it was thrown, and its own number for the scene (frame.ts, nameOf). */
@@ -61,7 +61,7 @@ function loose(f: Fire, glaives: Glaive[]): void {
     const dir = i === 0 ? first : opposite ? { x: -first.x, y: -first.y } : way(targets[i - own + 1] ?? targets[0]!);
     glaives.push({
       x: at.x, y: at.y, dx: dir.x, dy: dir.y, left: opposite ? row(f, 'second_throw_L') : row(f, 'throw_L'), back: false, taken: [],
-      damage: row(f, 'damage'), step: row(f, 'speed_L_s') * f.d.flightSpeedMult * stepSeconds(),
+      damage: row(f, 'damage'), gain: f.d.damageMult, step: row(f, 'speed_L_s') * f.d.flightSpeedMult * stepSeconds(),
       radius: sized(f, num('w_glaive_radius_L')), chill: rowFlag(f, 'chill'),
       share: i < own ? 1 : f.d.more['quiverHitShare'] ?? 1, extra: i >= own, shot: ownNumber(f.own, 'attackNo', 0),
       born: f.now, n: nameOf(f),
@@ -80,7 +80,7 @@ function tick(f: Fire): void {
   const scale = animScale(periodS(f, cooldown), num('w_glaive_anim_s'));
   if (startAt >= 0 && f.own['loosed'] === false && f.now >= startAt + f.ctx.ticks(num('w_glaive_windup_s') * scale)) {
     f.own['loosed'] = true;
-    loose(f, glaives);
+    if (inReach) loose(f, glaives); else f.own['nextAt'] = f.now; // PICK, l.75: the note at the end of this file.
   }
   // Quiver's hits on one foe in one throw (quiver_extra_same_target_cap): pairs of throw and foe, kept
   // while a glaive of that throw flies.
@@ -152,7 +152,7 @@ function tick(f: Fire): void {
         // For a guard: a direct hit from the glaive's place, and it pierces (w_glaive_pierce is all).
         // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
         // of the glaive's path this tick, the place the stretch began, as the Longbow's arrow.
-        hit(f, e, g.damage, { local: g.share, from, pierces: true });
+        hit(f, e, g.damage, { local: g.share, gain: g.gain, from, pierces: true });
         // Chill, one stack a hit (l.528): the frame's addChill lays one stack when no count is given.
         if (g.chill) addChill(f, e);
       }
@@ -196,3 +196,12 @@ export const rimeGlaive: WeaponDef = {
   id: 'rime_glaive', key: 'glaive', prefix: 'w', tick,
   reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'more.quiverHitShare'],
 };
+
+// PICK (game-plan/BALANCE-weapons.md l.75, `aim_hold_when_empty`: a weapon "with nothing in reach keeps its
+// cooldown full ... so no attack is wasted"; the line names the attack's start and not the tick its wind-up
+// ends): where nothing is in reach on the tick the wind-up ends, no glaive leaves and no cooldown is spent:
+// the cooldown of that throw is over as of that tick (frame.ts, cycle: `nextAt`), so the next throw starts on
+// the first tick a foe is in reach and spends its cooldown from its own start. As the lead ruled for
+// longbow.ts on Dec 9, 2026, 8:56 AM MT (BALANCE-weapons.md l.312). The note stands here and not at the line
+// of `tick` it speaks of, so that no line of this file moves under the tests and records that name one. To
+// undo: `loose(f, glaives);` alone on that line.

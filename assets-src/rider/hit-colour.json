@@ -1,0 +1,73 @@
+{
+ "note": "PICKS of the sheet `the knight's flash at a hit in the data's HitFlash_rgb, before and after` (hit-colour.mjs, hit-colour.py; the mapper's row O1889, the lead's kp9 of Dec 9, 2026, 10:00 PM MT): a sheet's picks, no number of the game, NOTHING READ BY THE GAME. The pictures of the driver are scratch and are never committed. `windows`: the sheet's windows, by their names in config/showcase.json. `flashing`: the values of the setting shown. `boxL`: the cut round him, in L from his place on the ground. `more`: the cuts of the second run of the driver (`--set more`): each window with its values of Flashing. `sheets`: the two sheets made of those cuts (hit-colour.py more, hit-colour.py off; the lead's kp12 of Dec 9, 2026, 11:04 PM MT): `what` is the end of the sheet's name, `record` its record under proof/, `rows` what it shows. `limit`: the most steps the driver rides for his first hit. `quality`: the sheet's JPEG quality (the lead's rule for a side-by-side sheet). `most`: the most bytes of the sheet. The rest: the sheet's paper, ink, type and gaps in pixels of the sheet.",
+ "windows": ["wide", "phoneUpright"],
+ "flashing": ["on", "reduced"],
+ "more": [
+  {
+   "window": "ipad",
+   "flashing": ["on", "reduced", "off"]
+  },
+  {
+   "window": "phoneSideways",
+   "flashing": ["on", "reduced", "off"]
+  },
+  {
+   "window": "wide",
+   "flashing": ["off"]
+  },
+  {
+   "window": "phoneUpright",
+   "flashing": ["off"]
+  }
+ ],
+ "sheets": {
+  "more": {
+   "what": "iPad and sideways phone",
+   "record": "hit-colour-more.json",
+   "rows": [
+    {
+     "window": "ipad",
+     "flashing": ["on", "reduced"]
+    },
+    {
+     "window": "phoneSideways",
+     "flashing": ["on", "reduced"]
+    }
+   ]
+  },
+  "off": {
+   "what": "with Flashing off, the four windows",
+   "record": "hit-colour-off.json",
+   "rows": [
+    {
+     "window": "wide",
+     "flashing": ["off"]
+    },
+    {
+     "window": "ipad",
+     "flashing": ["off"]
+    },
+    {
+     "window": "phoneUpright",
+     "flashing": ["off"]
+    },
+    {
+     "window": "phoneSideways",
+     "flashing": ["off"]
+    }
+   ]
+  }
+ },
+ "boxL": [-1.3, -1.8, 1.3, 0.5],
+ "limit": 8000,
+ "quality": 92,
+ "paper": "18161C",
+ "ink": "E8E2D4",
+ "title": 30,
+ "type": 20,
+ "small": 15,
+ "line": 28,
+ "pad": 12,
+ "gap": 6,
+ "most": 3000000
+}

@@ -18,7 +18,7 @@ import { attackCard, proseNumber } from '../../../data/index';
 import { wholeOf } from '../../contract/index';
 import type { BossFigure, Ctx, Shape, Vec } from '../../contract/index';
 import { callCard, classOf, nameOf } from './cards';
-import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, sinkProps, spend, wayOut } from './frame';
+import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, sinkProps, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import type { LordProp } from './seam';
 import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall } from './geometry';
@@ -559,6 +559,9 @@ function lastCourt(code: string, heading: string): LordCard {
         const h = lay(c, this, court(c, axis, refuge, reach), strikeAt, of);
         h.own['part'] = i === 0 ? 'first' : 'second';
         h.own['axis'] = axis;
+        // "One crescent identifies the first and two the second" (l.642): the beat the sector strikes on, for
+        // the picture (the contract's Hazard.strikeBeat), written once, here.
+        h.strikeBeat = i === 0 ? FIRST_BEAT : SECOND_BEAT;
         // Each sector is PRINTED, whole, from this tick to its front's last live tick, as G1's fan is (l.28,
         // l.31; l.642 "Two real Cone marks ... both lock immediately"; the lead's ruling of Dec 6, 2026, 10:16
         // AM MT): the front that hurts runs out inside it (the strike below). The word is the contract's of a

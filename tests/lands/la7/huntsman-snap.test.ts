@@ -32,6 +32,16 @@
 // STAY and OUT are ridden on EVERY level of the veteran's that holds him, on the bed's two seeds; BAND and
 // PAST on the first of them.
 //
+// A SNAP CUT BY THE BOSS'S WARNING (l.19, LR4: "The instant a boss or lord `boss_warning_s` 3.00 s warning
+// begins ..., every living elite halts, cancels any in-progress attack tell, active ground hazard ... and
+// withdraws cleanly"): a ride ends on the tick the Huntsman is gone, and where that is before a told Snap's
+// first live tick the Snap never strikes. Such a Snap is held as CUT: told as every other, hurting nobody,
+// no mark of the card left standing; what a Snap does to the knight is asked of the Snaps that were not cut.
+// (MEASURED Dec 10, 2026 on the join 01ed7086: LA7.7, seed 20261202, the Orbit told at tick 2606 and held 22
+// ticks, its Snap told at 2700, the warning and `eliteWithdrawn` at 2701. On main 817cc4b7 the same ride told
+// no Orbit before the warning. Until then no ride of this file had a Snap cut, and the file read each told
+// Snap as one that struck.)
+//
 // WHAT THIS FILE DOES NOT HOLD, said so: the plan's second condition of the Snap, the "clean outward exit
 // past 1.60 L" that "passes `EscapeGap`", is the elites' hand's own test of the way out (hasRoom of
 // src/sim/enemies/elites/play.ts), which no word of the contract lets a test read. So this file holds that a
@@ -112,8 +122,10 @@ interface Snap {
   r: number;
   cls: string;
   clip: string | null;
-  /** How far the knight was from its middle on its first live tick. */
+  /** How far the knight was from its middle on its first live tick; null where the ride ended before that tick. */
   at: number | null;
+  /** Cut: the Huntsman was withdrawn (a boss's warning, l.19, LR4) before its first live tick, so it never struck. */
+  cut: boolean;
 }
 interface Orbit {
   hz: number;
@@ -159,6 +171,9 @@ interface Ride {
   stray: number;
   tells: Record<string, number>;
   view: string;
+  /** The tick the rules said him withdrawn (`eliteWithdrawn`), and the marks of the card that stood once the ride was over. */
+  withdrawn: number | null;
+  marksLeft: number;
 }
 
 /** The first tick after the span in which an Orbit's Snap is, or would be, over. */
@@ -177,7 +192,7 @@ function inputs(state: State, way: Way, orbit: Orbit | undefined): InputBody[] |
 function ride(at: Meeting, seed: number, way: Way): Ride {
   const { sim, bed, cap } = begin(at, seed);
   const state = sim.state;
-  const out: Ride = { seed, level: at.level, way, steps: 0, arrived: -1, veteran: false, orbits: [], classes: [], hits: [], stray: 0, tells: {}, view: '' };
+  const out: Ride = { seed, level: at.level, way, steps: 0, arrived: -1, veteran: false, orbits: [], classes: [], hits: [], stray: 0, tells: {}, view: '', withdrawn: null, marksLeft: 0 };
   const seen = new Set<number>();
   let id = -1;
   while (state.run.end === null && out.steps < cap) {
@@ -193,6 +208,7 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
         out.veteran = e.veteran === true;
         out.view = `${state.view.w.toFixed(2)}x${state.view.h.toFixed(2)}`;
       }
+      if (e.type === 'eliteWithdrawn' && e.id === id && out.withdrawn === null) out.withdrawn = tick;
       if (e.type === 'attackBeat' && e.id === id && e.beat === 'tell') {
         const said = `${e.attack}, ${e.class}`;
         out.tells[said] = (out.tells[said] ?? 0) + 1;
@@ -236,7 +252,7 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
       } else if (h.shape.kind === 'circle') {
         const of = out.orbits[out.orbits.length - 1];
         if (of === undefined || of.snap !== null) throw new Error(`a disk of "${ORBIT}" at tick ${tick} follows no Orbit of this ride`);
-        of.snap = { hz: h.id, told: tick, tell: h.liveAt - tick, live: h.endAt - h.liveAt, liveAt: h.liveAt, endAt: h.endAt, x: h.shape.x, y: h.shape.y, r: h.shape.r, cls: h.class, clip: h.clip ?? null, at: null };
+        of.snap = { hz: h.id, told: tick, tell: h.liveAt - tick, live: h.endAt - h.liveAt, liveAt: h.liveAt, endAt: h.endAt, x: h.shape.x, y: h.shape.y, r: h.shape.r, cls: h.class, clip: h.clip ?? null, at: null, cut: false };
       } else {
         throw new Error(`a ${h.shape.kind} of "${ORBIT}" at tick ${tick}: no shape of the card this file knows`);
       }
@@ -256,6 +272,11 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
     }
     if (him === undefined) break;
   }
+  out.marksLeft = state.hazards.filter((h) => h.ownerId === id && h.card === ORBIT).length;
+  // PICK (game-plan/ENEMIES-elites.md l.19 says "the instant" the warning begins; no line says whether a mark
+  // whose first live tick is the warning's own tick still strikes): it is read as cut, and a hit of it would
+  // turn the test of the cut Snap red. No ride of this file has met that tick. To undo: `<` for `<=`.
+  for (const o of out.orbits) if (o.snap !== null) o.snap.cut = out.withdrawn !== null && out.withdrawn <= o.snap.liveAt;
   if (SAY) console.log(JSON.stringify(out));
   return out;
 }
@@ -272,6 +293,8 @@ const ridden = (at: Meeting, seed: number, way: Way): Ride => {
 
 const OF_CARD = `${ATTACK}, ${CLS}`;
 const orbitsOf = (rides: readonly Ride[]): Orbit[] => rides.flatMap((r) => r.orbits);
+/** Whether an Orbit's Snap was told and not cut by his withdrawal: a Snap that came to its strike. */
+const struck = (o: Orbit): boolean => o.snap !== null && !o.snap.cut;
 const veterans = (way: Way): Ride[] => VETERANS.flatMap((at) => SEEDS.map(({ seed }) => ridden(at, seed, way)));
 const first = (way: Way): Ride[] => SEEDS.map(({ seed }) => ridden(VETERAN, seed, way));
 
@@ -333,11 +356,24 @@ describe(`the veteran Huntsman's Inward Chain Snap on the real loop, ${VETERANS.
     it('the knight who stays is hurt once by each Snap told, by the trim\'s class, and by nothing of the card where none is told', () => {
       for (const r of veterans('stay')) {
         for (const o of r.orbits) {
-          if (o.snap !== null) expect(o.snap.at!).toBeLessThan(SNAP_R);
-          expect(o.bySnap, `${r.level} seed ${r.seed}, the Orbit of tick ${o.told}`).toBe(o.snap === null ? 0 : 1);
+          if (struck(o)) expect(o.snap!.at, `${r.level} seed ${r.seed}, the Snap of tick ${o.snap!.told}: the ride ended before its first live tick, and no withdrawal cut it`).not.toBeNull();
+          if (struck(o)) expect(o.snap!.at!).toBeLessThan(SNAP_R);
+          expect(o.bySnap, `${r.level} seed ${r.seed}, the Orbit of tick ${o.told}`).toBe(struck(o) ? 1 : 0);
         }
-        expect(r.classes).toEqual(r.orbits.filter((o) => o.snap !== null).map(() => TRIM.cls));
+        expect(r.classes).toEqual(r.orbits.filter(struck).map(() => TRIM.cls));
         expect(r.stray).toBe(0);
+      }
+    });
+
+    it('a Snap cut by a boss\'s warning is cancelled with him (l.19, LR4): told, never live, hurting no knight who stays, and no mark of the card stands once he is withdrawn', () => {
+      for (const r of veterans('stay')) {
+        const at = `${r.level} seed ${r.seed}`;
+        if (r.withdrawn !== null) expect(r.marksLeft, at).toBe(0);
+        for (const o of r.orbits) {
+          if (o.snap === null || !o.snap.cut) continue;
+          expect(r.withdrawn!, at).toBeLessThanOrEqual(o.snap.liveAt);
+          expect({ at: o.snap.at, bySnap: o.bySnap }, at).toEqual({ at: null, bySnap: 0 });
+        }
       }
     });
 
@@ -357,13 +393,16 @@ describe(`the veteran Huntsman's Inward Chain Snap on the real loop, ${VETERANS.
     });
 
     it('"ground beyond 1.60 L goes completely safe": past the disk\'s rim, his hurt circle clear of it, no Snap hurts him', () => {
-      const told = orbitsOf(veterans('out')).filter((o) => o.snap !== null);
+      const told = orbitsOf(veterans('out')).filter(struck);
       expect(told.length).toBeGreaterThan(1);
       for (const o of told) {
+        expect(o.snap!.at).not.toBeNull();
         expect(o.snap!.at!).toBeGreaterThan(SNAP_R + HURT);
         expect({ byOrbit: o.byOrbit, bySnap: o.bySnap }).toEqual({ byOrbit: 0, bySnap: 0 });
       }
+      // No hit of the card at all, so a Snap cut by his withdrawal (l.19, LR4) hurt him no more than one that struck.
       for (const r of veterans('out')) expect({ classes: r.classes, stray: r.stray }).toEqual({ classes: [], stray: 0 });
+      for (const r of veterans('out')) if (r.withdrawn !== null) expect(r.marksLeft, `${r.level} seed ${r.seed}`).toBe(0);
     });
   });
 
