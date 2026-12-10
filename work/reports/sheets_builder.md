@@ -12,6 +12,72 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a tree whose packs are of its sources.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## A LOT SORTED FOR THE KEEPER: THE 38 OPEN ROWS OF LIST 2.1 UNDER THE THREE PAINTERS OF MY UNIT, READ AGAINST THE PACKS AND THE TESTS OF MAIN 57b00891, Dec 10 (the lead's sh24 of 8:21 AM MT: "do not stand idle: go on with your rows, or ask the keeper for a lot in one line"; the keeper's yes of 8:30 AM MT by his stamp: "the open rows of list 2.1 under the knight's, the giants' and the effects' painters ... in the sorters' form ... LOOK where no test or pack can serve ... One mail a painter") (written 8:35 AM MT by the clock read, minute 10,542)
+
+No file of the game is changed by this block: a record alone, over 959e8c99. The rows were read in the keeper's rev 246 (5fba36b7, `work/OWED.md`); the three owners' lines were counted from it (knight's painter 15, giants' painter 10, effects' painter 13).
+
+WHAT THE RUNS RODE ON (MEASURED): my tree 959e8c99, which is main 57b00891 with my listed head over it. `git diff --name-only 57b00891 HEAD` names nothing under `src/world/effects`, `tests/world/effects`, `src/world/bodies`, `tests/world/bodies` or `assets-src`; it names my own `pipeline/art`, `public/assets`, `src/world/sheets`, `tests/world/sheets` and reports. So a test of those folders is main's own file, run beside MY packs. What main's packs hold was read from main's own `pack.json` of each pack by `git show 57b00891:` (common, la1, la4), not from my tree. "Under main" is `git merge-base --is-ancestor <sha> 57b00891`.
+- `npx vitest run tests/world/effects`, alone: 61 files passed, 0 failed; 1,033 tests passed, 5 expected fail. The first two runs were red in one and two tests by ENOENT alone (a proof file not written out in my sparse clone); with the 191 `.json` under `assets-src/fx-*/proof/` written out by `git show HEAD:` the run is whole. Not a fault of main.
+- The giants' thirteen files, alone (`tests/world/bodies/big/` captain, great-barrel, regular, standard, prepared, land4, packed, giants; `tests/world/bodies/baked.test.ts`; `tests/world/effects/great.test.ts`, `great-order.test.ts`; `tests/scenes/level/great-barrel.test.ts`; `tests/world/rider/vane-mirror.test.ts`): 12 files passed; `baked.test.ts` 26 passed and 1 failed at l.283, which is MY pack against the bodies' builder's record (named in my hand-in; his f217ae5f makes the record anew), not a row of this lot.
+- NOT RUN: any test on a tree of main alone; any test of the knight's painter's head e385b403 (its record was read by `git show`, STATED); `npm run marks`; no browser rode.
+
+THE EFFECTS' PAINTER'S 13. His shas 76aee028, ae0f4a66, c7fd6f30, 825adca1, 403a83ab, 3bb590a0, 96f724c3, 27936238, 65e3da02, 14e03ea5 and the scene's 3bf2b9b0 are all UNDER main: the rows' closing words "whether main holds it is not measured" are answered.
+
+| Row | Sort | The test of main, its line | Left, and whose |
+|---|---|---|---|
+| O400 | MET | `tests/world/effects/weapons.test.ts` l.40, l.89, l.233, l.249 | the three looks that wait on B2 (row O2234), his; the sheets of the other windows: LOOK |
+| O401 | PART | `censer-setting.test.ts` l.104; `cathedral.test.ts` l.239; `status.test.ts` l.57 | the Fireball's scorch: not built, the rules lay no shape for it (his report on main l.225); beyond his piece, the lead's to rule |
+| O690 | MET | `smite.test.ts` l.147; `weapons.test.ts` l.254 | the thinning by the quality setting: LOOK; a stored ride with the Smite: the capture builder's |
+| O700 | MET | `swing.test.ts` l.106; `rings.test.ts` l.80 | nothing |
+| O714 | MET | `weapons.test.ts` l.89 | nothing |
+| O1208 | MET | `smite.test.ts` l.147 | the film: LOOK |
+| O1366 | MET | `banner.test.ts` l.161, l.184, l.204 | the one still where the small outline does not show: a named fault on the plan's word, LOOK |
+| O1460 | MET | `shots.test.ts` l.229, l.350 | nothing |
+| O1681 | MET | `strays.test.ts` l.51; `strays-order.test.ts`; main's pack `common` holds `fx-knife` | nothing |
+| O2164 | PART | `cathedral.test.ts` l.239 (403a83ab under main); main's pack `common` holds `fx-cathedral` | a working look, not judged before the look sample: LOOK |
+| O2192 | PART | `snares.test.ts`, `mire.test.ts`; main's pack `common` holds `fx-snare` and `fx-mire`: the row's "the parts of both stand in no pack" is stale | the Stormward Snares, his, with B2; the lead's look at the Iron Snares |
+| O2234 | PART | `hunt-mark.test.ts`, `maelstrom.test.ts`, `shatter.test.ts` stand on main; main's pack `common` holds `fx-horn/front-a` and `front-b`: the row's wait on me for those frames is met | the three that wait on B2's words, his; the lead's row R215 |
+| O2590 | NOT | none; no pack can serve | a cure by code with the Thunder Bell's row after the look sample, his: LOOK |
+
+THE GIANTS' PAINTER'S 10. Under main: 8d94dc28, 7ab115f7, 7f74f851, e31731a2, 561ab919, e4740e92, 040713e7, f418c129, cd6e3128.
+
+| Row | Sort | The test of main, its line; the pack | Left, and whose |
+|---|---|---|---|
+| O1102 | MET by code | `tests/world/bodies/big/captain.test.ts` l.325 (the block of the veteran ring), l.358, l.382 | the painted trim, a take on the lead's word, his: LOOK |
+| O1103 | MET for the row | `prepared.test.ts` l.112, l.146; 21 folders `assets-src/body-la[2-8]-giant*`, each with a `prepared.json` (counted) | past the row: land 6's keys ARE cut and under main (cd6e3128; the three folders hold 30, 36 and 33 files of keys and a `part.json`): the row's "no key" is stale. Land 6 has no test under `tests/world/bodies/big/` and is passed by in `pipeline/art/held.json` l.9 to l.17: its code is his, then its pack mine on the lead's word |
+| O1161 | MET | `tests/world/bodies/baked.test.ts` l.190 to l.192 (the list OWED is empty; the clause passes); `regular.test.ts` l.92; main's pack `la1` holds `body-la1-battering-rammer` at 27 frames | nothing: the row's "left: his bake" is stale (f418c129 under main) |
+| O1212 | MET | `prepared.test.ts` l.146, l.159 (all 21 `prepared.json` carry `gait`, counted); `giants.test.ts` l.131, l.145 | land 6's takes are made by cd6e3128's own words (STATED); nothing I can find |
+| O1292 | MET | `land4.test.ts` l.43, l.68, l.90; main's pack `la4`: 3 parts, 206 frames | land 3's faults (takes) and the looks on land 4's floor, his: LOOK |
+| O1477 | MET for the plain form | `standard.test.ts` l.64, l.219, l.243; main's pack `la1` holds `body-la1-warchief-standard` at 8 frames | the stronger form's standard (`further.json`): in no pack until a scene shows the stronger form (the lead's ruling); then mine |
+| O1545 | MET | `big/great-barrel.test.ts` l.34, l.40, l.54; `effects/great.test.ts` l.81, l.99; `great-order.test.ts` l.97; `tests/scenes/level/great-barrel.test.ts` l.72, l.207; main's pack `la1` holds `body-la1-great-barrel` at 6 frames | nothing: the row's "left: the pack" is stale |
+| O1779 | PART | the Great Barrel's part and the Rammer's bake as above | by his record on main l.86: the dev page's `rules` word, the Fox's Caltrop tell, `lost` at play, his; the Badger's set-down and slap, the Fox's stronger Cart Fishtail, land 3's faults: takes, LOOK |
+| O2403 | MET for the line | `ASSETS.md` l.49 (040713e7 is under main; the row's "not in my clone" is answered); no test holds it | whose the line is to set: not ruled; the UNKNOWN stays said (l.41) |
+| O2607 | NOT on main | none | the key anew is the knight's painter's cc2101c7 and the coins e05f08e5: in my clone, not under main; they ride in the ONE pack that waits on the lead's word (sh23); whose the spray is: UNKNOWN, the lead's |
+
+THE KNIGHT'S PAINTER'S 15. Not one of them is held by a test of main: each is a look for Phase 3's list. What moves them stands on his head e385b403 (in my clone, NOT under main; cc92fb7b, 8037d6ee, a718839a under it), read from his record there, STATED: none of it is in a pack of main. MEASURED on main: `assets-src/body-la1-castellan-vane/keys.json` l.451 to l.455 still names `p2-v6-tell-2` and `p2-v6-strike-1` mirrored; `tests/world/rider/` holds `vane-mirror.test.ts` (4 tests, passed) and neither `vane-halberd.test.ts` nor `vane-look-rows.test.ts`.
+
+| Row | Sort on main | On his head e385b403 (STATED) | Left, and whose |
+|---|---|---|---|
+| O1570 | LOOK | none; a new working picture of the plinth stands on his c0d43484, which is not in my clone (not read) | (3) the layout's box: the screens'; (4) cured by his word on main (his report l.249), no test; (5) none. My recipe stays on `knight-plinth.png` until Brandon rules |
+| O1571 | LOOK | (2), (3) tried by code and left | (1), (4): his, no take without the lead's word |
+| O1648 | LOOK | none | no take, by his pick |
+| O1649 | NOT | (2) the boots cured by the cut | (1), (3): no take |
+| O1650 | NOT | (1) the gasp, one take kept (8037d6ee; `vane-look-rows.test.ts`); (2) the horn | (3) untouched; two new faults he names himself |
+| O1653 | NOT | (2) with cc92fb7b | (3) left; (1), (4): retakes on the lead's word |
+| O1670 | NOT | cc92fb7b: no key mirrored (`vane-mirror.test.ts`, 8 clauses there) | the pack |
+| O1690 | NOT | a718839a: the halberd as long as the guard's by code (`vane-halberd.test.ts`) | the pack |
+| O1691 | LOOK | left, no take | his |
+| O1692 | LOOK | left | his; by his record, the lead's ruling stands against his second cure |
+| O1702 | NOT | with O1670 | the pack |
+| O1703 | LOOK | left | his |
+| O1704 | LOOK | left | his |
+| O1783 | LOOK | none | the lead's look at Vane's sheets: no test or pack can serve |
+| O1784 | LOOK | none | the lead's ruling on the flinch in full gallop: no test or pack can serve |
+
+THE PACK that the rows O1649, O1650, O1653, O1670, O1690, O1702 and O2607 wait on is mine and is ONE: the Fox and Vane, on the lead's word after the round that takes my listed head (sh23). Its dry measure stands in the block below (STATED until made).
+
+PICKS (Rule 24): the lot named to the keeper as my pick and taken by his yes; MET where a clause of main named by its line passed in today's run and the pack of main holds the part, PART where the owner names a piece not built, NOT where main holds no line of it, LOOK where no test or pack can serve; a row's word found stale is said beside its measure and left to the keeper to write (his list, not mine).
+
 ## AFTER THE HAND-IN: MY SEVEN OTHER ROWS READ TODAY, THE DRY PACK OF THE FOX AND VANE, AND TWO MEASURES FOR OTHERS' ROWS, Dec 10 (the lead's sh23 of 7:54 AM MT: "NEXT in your own order by the list of the keeper. No answer owed."; written 8:02 AM MT Dec 10, clock read)
 
 THE HEAD df803fd78e5af8cecb3cc38895f6cfc87953ae00 IS LISTED for the round after, in the place of abf86aae (the lead, 7:54 AM). This block lies ONE commit over it: this record alone; no code of the game, no pack, no test and no file under public/ is moved, and main is not merged again. The handed sha stays df803fd7.
