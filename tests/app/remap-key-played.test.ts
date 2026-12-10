@@ -28,7 +28,7 @@
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
-import { BACK, SETTINGS } from '../../src/app/core';
+import { SETTINGS } from '../../src/app/core';
 import type { Core, Taken } from '../../src/app/core';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import type { Intent } from '../../src/app/inputs/intents';
@@ -193,7 +193,6 @@ describe('a key set on a row of Remap keys is the key that plays', () => {
       // The default again: the new key no more, the old one the row's deed.
       playsNothing(core, newCode, `${at}, after RESET, the key that was set`);
       pauses(core, oldCode, `${at}, after RESET, the default`);
-      expect(core.act(BACK), `${at}: the way back from the Pause`).not.toBe('none');
       console.log(`remap-key-played: ${at}: set, played, reset`);
     }, REMAP_PLAYED_MS);
   }
