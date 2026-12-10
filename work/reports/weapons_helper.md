@@ -2,6 +2,35 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O2807, THE BURROWER'S FAILING TEST, WRITTEN AND HELD ON THE ENEMIES' BUILDER'S YES (Dec 10, 2026, 1:43 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. The whole `npm test` was NOT RUN. NO HEAD IS HANDED IN: the test
+is one commit over main 57b00891 on my disk (37221c09, branch agent/weapons_helper-burrower), NOT PUSHED, by
+the lead's wh22 of 1:42 PM ("a failing test of it only on his yes"); his yes was asked at 1:43 PM. The lead's
+same word: c82831ea (shove-ride) is listed with or after the enemies' builder's 1b7666af, never before it,
+and whether shove-cap.test.ts and shove-ride.test.ts both stay is the enemies' builder's pick.
+
+The file: tests/sim/enemies/burrower-on-knight.test.ts, no file of src. The enemies' bed at the view of one
+on the first level of each land whose roster holds a Burrower (LA2 to LA5); the body, regular and elite, set
+beside the line of a knight who stands, in the middle of its card's dig band (`digFrom_L`, `digTo_L`).
+Held green: it goes under the soil, begins its card, and walks again above ground, each inside a bound.
+Held red: after its card, for the card's `digCooldown_s`, on no tick of its walk above ground (state `move`
+and not `underground`), outside the knight's hit safety, is its centre inside `rider_body_radius_L`.
+PICK: "crosses his centre" asked as the centre inside that circle, as in flanker-round-knight.test.ts; undo:
+another radius in `through`.
+
+| where | command | result |
+| --- | --- | --- |
+| main 57b00891 with the file | `timeout 900 nice -n 5 npx vitest run tests/sim/enemies/burrower-on-knight.test.ts` | MEASURED: 8 failed, 9 passed of 17, 1.43 s; regular 258 ticks of 258 at 0.000 L, first at tick 185; elite 152 of 152, first at tick 194 |
+| the same | `npx tsc --noEmit -p tsconfig.json` | MEASURED: exit 0 |
+| laid untracked over 1b7666af (removed after) | the same vitest command | MEASURED: 8 failed, 9 passed of 17, 1.16 s, the same figures |
+| the same tree | the same tsc command | MEASURED: exit 0 |
+
+STATED: no test of 1b7666af holds it. chase-touch.test.ts rides the bodies of the first Ride alone (no
+Burrower) and holds that a body in touch takes no stride nearer, which is what keeps a body that came up on
+his centre where it is (src/sim/enemies/index.ts l.1558 to l.1564 there); burrower.test.ts l.199 and l.229
+hold "clear of the rider" only where no place is open as the travel ends.
+
 ## O2718, THE TEST ALONE (THE KEEPER'S ORDER OF 1:33 PM), AND WHICH BODIES STAND INSIDE A KNIGHT WHO STANDS (Dec 10, 2026, 1:39 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. The whole `npm test` was NOT RUN. One head is new:
