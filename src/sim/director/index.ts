@@ -133,6 +133,8 @@ interface Own {
   /** The wave second each event kind is next due, and the wave tick the last event started. */
   next: Record<string, number>;
   lastEvent: number;
+  /** The last tick of a middle boss's death (row O2706): no event is told on it or before it. Absent before the first. */
+  deathUntil?: number;
   pending: Pending[];
   /** The health the cap's stopped budget has turned into so far. */
   toughness: number;
@@ -1168,6 +1170,11 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   // are read as: a due event waits, and starts on the first tick both hold.
   const gapOver = own.lastEvent < 0 || state.clock.wave - own.lastEvent >= ctx.ticks(data.number('ev_min_gap_s'));
   const bossNear = level.fights.some((f, i) => !state.fightsDone.includes(i) && f.atS >= now && f.atS - now <= data.number('ev_boss_clear_s'));
+  // Row O2706 (the lead's ruling of Dec 10, 2026, en38: "the deaths own length, boss_death_hitstop_s +
+  // boss_death_fall_s ...; no event is told, laid or born from the death until that time is over"): a kind
+  // that fell due while the fight held the clock waits out the body that falls (`resume`, below, sets the tick).
+  const overDeath = own.deathUntil !== undefined && tick <= own.deathUntil;
+  const barred = bossNear || overDeath;
   // On a level whose roster has met the land's event-only flock, the stampede's turn is a Crow Sweep
   // (./sweep.ts, sweepBody): its flock forms at once outside an edge and its own hand marks the lane for the
   // stampede's warning and flies it (the enemies' crow.ts). A sweep that may not start waits for the next
@@ -1197,14 +1204,14 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   // told either, so the gap stays over and he comes on the first tick the other is gone, if the clear window
   // has not opened by then. Two runners are never on the field at once and never nearer than the gap. To
   // undo: drop `held` below, and a kind takes that step as before.
-  const last = gapOver && !bossNear && runnerFirst(state, ctx, level);
+  const last = gapOver && !barred && runnerFirst(state, ctx, level);
   let told = last && sendGold(state, ctx, level);
   if (told) {
     own.lastEvent = state.clock.wave;
     ctx.emit({ type: 'eventStarted', kind: GOLD_EVENT });
   }
   const held = last && !told && own.gold !== undefined && own.gold.id >= 0;
-  const due = gapOver && !bossNear && !told && !held ? EVENT_KINDS.filter((k) => now >= own.next[k]!) : [];
+  const due = gapOver && !barred && !told && !held ? EVENT_KINDS.filter((k) => now >= own.next[k]!) : [];
   for (const kind of due) {
     if (kind === 'stampede' && sweep !== null) {
       const formed = formSweep(state, ctx, sweep);
@@ -1261,7 +1268,7 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
     told = true;
     break;
   }
-  if (!told && !last && gapOver && !bossNear && sendGold(state, ctx, level)) {
+  if (!told && !last && gapOver && !barred && sendGold(state, ctx, level)) {
     own.lastEvent = state.clock.wave;
     ctx.emit({ type: 'eventStarted', kind: GOLD_EVENT });
   }
@@ -1888,5 +1895,12 @@ export const director: DirectorModule = {
     const own = ownOf(state);
     own.resumeAt = state.clock.tick + ctx.ticks(ctx.data.number('elite_resume_delay_s'));
     own.returnAt = state.clock.tick + ctx.ticks(ctx.data.number('elite_return_gap_s'));
+    // Row O2706: no event is told across the death (ENEMIES-bosses.md l.223, "A boss's death plays 0.12 s of
+    // hitstop (a tiny freeze) and a shockwave of dust, then the body falls and fades in 1.0 s"; l.231).
+    // PICK (ENEMIES-bosses.md l.223 and l.231 time a death and name no time for a Runner who got away; this is
+    // called for both and is told neither which it was; the lead's ruling en38 of Dec 10, 2026, a working pick
+    // of his own): the same hold after an escaped Runner as after a slain boss. To undo the whole hold: take
+    // the line below out; to free the Runner's case alone the boss's module must say which end it was.
+    own.deathUntil = state.clock.tick + ctx.ticks(ctx.data.number('boss_death_hitstop_s') + ctx.data.number('boss_death_fall_s'));
   },
 };
