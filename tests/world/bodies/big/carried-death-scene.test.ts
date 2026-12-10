@@ -11,7 +11,9 @@
 // in the order the model lists it, on one sink a picture.
 // HELD: alive in the tell there is one standard a picture, his; from the tick he dies to the end of his fall
 // there is one standard in every picture, the part's, and never two; through the hitstop it stands upright and
-// the same on every tick; and his dead item says no state, the part's 'held'.
+// the same on every tick; his dead item says no state, the part's 'held'; and the dead part is listed before
+// him, as it left before him, so its standard is laid behind his body (the sheet of dev/carried-death.mjs
+// lays the two in that order).
 // Every tick is read from the state and from the bodies' own clips. No number of the game is typed.
 import { afterEach, describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
@@ -137,7 +139,8 @@ describe('a Warchief killed in his Roar with the standard in his hands: the scen
       if (t > 0) { b.state.clock.tick++; b.model.tick(b.state, []); }
       if (t === 1) b.state.departed = [];
       const got = picture(b, painters), where = `tick ${t} of his death`;
-      expect(got.items.map((it) => it.id).sort(), `${where}: both dead bodies are listed`).toEqual([b.boss.id, b.part.id].sort());
+      // the dead are listed in the order they left: the part before him (src/sim/boss/index.ts: clearMade, then his own record), so the standard lies BEHIND his body
+      expect(got.items.map((it) => it.id), `${where}: both dead bodies are listed, the part before him`).toEqual([b.part.id, b.boss.id]);
       const his = got.items.find((it) => it.id === b.boss.id)!, its = got.items.find((it) => it.id === b.part.id)!;
       expect([his.deadAt, its.deadAt], where).toEqual([died, died]);
       // what the scene lays on the two: no state on him, the part's last word

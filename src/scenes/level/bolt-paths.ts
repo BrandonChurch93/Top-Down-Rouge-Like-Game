@@ -12,7 +12,7 @@
 // Everything here moves in ticks of the rules: the same run gives the same list at any picture rate.
 import { piecePathOf, piecesOf, thingOf } from '../../sim/contract/index';
 import type { Hazard, State } from '../../sim/contract/index';
-import { isShot } from './footprint';
+import { isGround, isShot } from './footprint';
 
 /** What the scene holds of one bolt of several pieces. */
 export interface BoltPath {
@@ -40,12 +40,35 @@ export interface BoltPath {
    * the piece gone): a spent piece is over. To undo: `overOf` counts the absent alone.
    */
   over: number;
+  /**
+   * How many of its pieces, from the first and with none skipped, are listed on the ground no more at the
+   * last tick: over, or flying as the shot (WorldItem.boltGround: "the place of `boltPath` at which the
+   * first piece still listed on the ground begins"). Never less than `over`.
+   * PICK (the word says "over, or flying as the shot"; a piece whose printed footprint is ground AND shot,
+   * footprint.ts, GROUND_AND_SHOT, flies and is listed on the ground still, model.ts, list): such a piece is
+   * not counted, the line on the ground begins at it. To undo: `groundOf` asks isShot alone.
+   */
+  ground: number;
 }
 
 /** The pieces of a kept line, from its first and with none skipped, that stand no more among `pieces` (the thing's pieces of the state that are not spent). */
 function overOf(ids: readonly number[], pieces: readonly Hazard[]): number {
   let n = 0;
   while (n < ids.length && !pieces.some((h) => h.id === ids[n])) n++;
+  return n;
+}
+
+/**
+ * The pieces of a kept line, from its first and with none skipped, that the scene lists on the ground no
+ * more at the tick `now`: those that stand no more among `pieces`, and those that fly as the shot and lie
+ * on the ground no longer (footprint.ts, isShot and isGround, the two readings of the scene's list).
+ */
+function groundOf(ids: readonly number[], pieces: readonly Hazard[], now: number): number {
+  let n = 0;
+  for (; n < ids.length; n++) {
+    const h = pieces.find((p) => p.id === ids[n]);
+    if (h !== undefined && !(isShot(h) && !isGround(h, now))) break;
+  }
   return n;
 }
 
@@ -120,16 +143,18 @@ export class BoltPaths {
       const kept = this.paths.get(thing);
       if (kept !== undefined) {
         kept.seenAt = now;
-        // The two numbers of the line (WorldItem.boltTold, WorldItem.boltOver), of this tick: the first piece
-        // while it is told, and the pieces over from the first, by the ids kept from the tell.
+        // The numbers of the line (WorldItem.boltTold, WorldItem.boltOver, WorldItem.boltGround), of this
+        // tick: the first piece while it is told, the pieces over from the first and the pieces listed on
+        // the ground no more from the first, by the ids kept from the tell.
         kept.first = pieces.find((h) => h.id === thing && h.phase === 'tell') ?? null;
         kept.over = overOf(kept.ids, pieces);
+        kept.ground = groundOf(kept.ids, pieces, now);
       }
       if (pieces.some((h) => h.phase !== 'tell') || (kept !== undefined && pieces.length < kept.ids.length)) continue;
       const raw = piecePathOf(pieces);
       if (raw === null) continue;
       tipsOut(raw, pieces[0]!, pieces[pieces.length - 1]!);
-      const into = kept ?? { path: [], mouth: { x: 0, y: 0 }, ids: [], seenAt: now, first: null, over: 0 };
+      const into = kept ?? { path: [], mouth: { x: 0, y: 0 }, ids: [], seenAt: now, first: null, over: 0, ground: 0 };
       into.path.length = raw.length;
       for (let i = 0; i < raw.length; i++) into.path[i] = raw[i]!;
       into.mouth.x = raw[X]!;

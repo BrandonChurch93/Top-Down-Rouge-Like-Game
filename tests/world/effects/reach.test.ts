@@ -45,7 +45,7 @@ function lines(seen: Seen[], settings: () => EffectSettings = bright) {
   const of: ShapePainters = {
     greatsword: spy('greatsword'), lance: spy('lance'), sunder: spy('sunder'), flail: spy('flail'), arrow: spy('arrow'), fireballBlast: spy('blast'),
     fireballFlight: spy('flight'), horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'), curse: spy('curse'), unbrokenWave: spy('unbrokenWave'),
-    pyre: spy('pyre'), stone: spy('stone'), hatchet: spy('hatchet'), glaive: spy('glaive'), falcon: spy('falcon'), ray: spy('ray'), snare: spy('snare'), mire: spy('mire'), comet: spy('comet'), cathedralSmoke: spy('cathedralSmoke'), huntArrow: spy('huntArrow'), cathedralStar: spy('cathedralStar'),
+    pyre: spy('pyre'), stone: spy('stone'), hatchet: spy('hatchet'), glaive: spy('glaive'), falcon: spy('falcon'), ray: spy('ray'), snare: spy('snare'), mire: spy('mire'), comet: spy('comet'), cathedralSmoke: spy('cathedralSmoke'), huntArrow: spy('huntArrow'), ice: spy('ice'), shatter: spy('shatter'), huntMark: spy('huntMark'), cathedralStar: spy('cathedralStar'),
     greatswordReach: () => greatswordReach(lightLeft), lanceBand: () => lanceBand(() => true),
   } as unknown as ShapePainters;
   return shapeLines(of, settings, FACTS);
@@ -435,7 +435,7 @@ describe("the Lance's held light: a pale band of the lane's own width", () => {
     const painters = {
       greatsword: spy('greatsword'), lance: spy('lance'), sunder: spy('sunder'), flail: spy('flail'), arrow: spy('arrow'), fireballBlast: spy('blast'), fireballFlight: spy('flight'),
       horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'), curse: spy('curse'), unbrokenWave: spy('unbrokenWave'), pyre: spy('pyre'), stone: spy('stone'),
-      hatchet: spy('hatchet'), glaive: spy('glaive'), falcon: spy('falcon'), ray: spy('ray'), snare: spy('snare'), mire: spy('mire'), comet: spy('comet'), cathedralSmoke: spy('cathedralSmoke'), huntArrow: spy('huntArrow'), cathedralStar: spy('cathedralStar'), greatswordReach: spy('reach'), lanceBand: spy('band'),
+      hatchet: spy('hatchet'), glaive: spy('glaive'), falcon: spy('falcon'), ray: spy('ray'), snare: spy('snare'), mire: spy('mire'), comet: spy('comet'), cathedralSmoke: spy('cathedralSmoke'), huntArrow: spy('huntArrow'), ice: spy('ice'), shatter: spy('shatter'), huntMark: spy('huntMark'), cathedralStar: spy('cathedralStar'), greatswordReach: spy('reach'), lanceBand: spy('band'),
     } as unknown as ShapePainters;
     const paint = shapeLines(painters, bright, FACTS).find((l) => l.look === 'knight_lance')!.painter;
     run(paint, item({ ...LANE, state: 'live', t: 0.5 }), 205);

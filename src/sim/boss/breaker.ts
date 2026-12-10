@@ -158,8 +158,10 @@ export interface BreakerSeams {
   resolved?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { openS: number } | null;
   /**
    * An opening this signature earned the rider (`earned`, `resolved`, `stunned`) is over on this tick: the
-   * Breaker stands closed, before the loop goes on. Not asked where the opening was laid over another that
-   * runs on, and not at a Rise again or the Breaker's death, which cut it.
+   * Breaker stands closed, before the loop goes on; at the loop's last place it stands open still, as the
+   * loop's own opening begins on this tick and the two are one stretch of open (index.ts, `opensNext`). Not
+   * asked where the opening was laid over another that runs on, and not at a Rise again or the Breaker's
+   * death, which cut it.
    */
   closed?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
   /** The loop's own opening is over and a new loop begins. */
