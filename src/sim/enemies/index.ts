@@ -1951,6 +1951,13 @@ export function hostOf(state: State, ctx: Ctx): Host {
       const child = enemies.spawn(state, ctx, { body, form, pos, hpMult: small ? 1 : hpMult, hp: null, slot: -1, ...(of >= 0 ? { parent: of } : {}) });
       const ai = aiOf(child);
       ai.parent = of;
+      // A body born of another body carries no coin (ENEMIES-behaviours.md l.369, of a Summoner's summons:
+      // "give no independent experience or loot"; l.343, of a Small Child; ENEMIES-elites.md l.21, of an
+      // elite's: "zero experience, zero gold, zero chest"): it pays none at its death (paysNothing), so it
+      // shows none while it lives. The lead's order en1 of Dec 9, 2026, 6:18 AM MT: the flag is cleared here,
+      // after the birth, and the birth's draw on the coins' stream stands as every body's of the waves does
+      // (enemies.spawn), so that no later draw of a run is moved.
+      child.carriesGold = false;
       if (small) {
         // A Small Child (l.343): the class it is given, Walk, Graze on touch only, no experience, no coin.
         const size = small.hpClass.toLowerCase();
@@ -1960,7 +1967,6 @@ export function hostOf(state: State, ctx: Ctx): Host {
         child.radius = ctx.data.number(`enemy_${size}_body_radius_L` as SettingName);
         child.hurtRadius = ctx.data.number(`enemy_${size}_hurt_radius_L` as SettingName);
         child.contactClass = 'Graze';
-        child.carriesGold = false;
         ai.small = 1;
         // The tier of the brood (./splitter.ts, childClassOf): the child of a tougher body carries the word.
         if (small.tough) markTougher(child);
@@ -2589,7 +2595,12 @@ export const enemies: EnemiesModule = {
     if (how === 'withdrawn' && elites.plays(e)) aiOf(e).left = eliteBagOf(e, 0).left.slice();
     // Ruling O14: at a boss warning a body on screen leaves its gems and coins where it fell, with no credit
     // of a kill. Every other way leaves nothing.
-    if (how === 'clearedOnScreen' && !isPart(e)) ctx.modules.field.drop(state, ctx, e, false);
+    // And a body that pays nothing at its own end leaves nothing at a clearing either (the lead's ruling of
+    // Dec 9, 2026, 12:24 PM MT, row O2307; ENEMIES-elites.md l.69, "summoned hounds are cleared by the arena
+    // boundary with no drops"; ENEMIES-behaviours.md l.59, "no-drop children, summons and fight helpers are
+    // not ordinary wave bodies", l.343, l.369; BALANCE-build.md l.126, "no helper or no-loot child drops";
+    // ENEMIES-bosses.md l.67 speaks of "every ordinary enemy"): the one question the kill and the fall ask.
+    if (how === 'clearedOnScreen' && !isPart(e) && !paysNothing(e)) ctx.modules.field.drop(state, ctx, e, false);
     // No kill: the record says so (the far removal comes this way too).
     noteDeparture(state, e, false, null);
   },

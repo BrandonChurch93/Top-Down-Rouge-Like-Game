@@ -147,7 +147,8 @@
       ],
       "parts": 9,
       "by_state": {
-        "stand-in": 9
+        "stand-in": 1,
+        "fallback": 8
       }
     },
     {
@@ -159,7 +160,8 @@
       "parts": 79,
       "by_state": {
         "built": 14,
-        "stand-in": 65
+        "stand-in": 64,
+        "fallback": 1
       }
     },
     {
@@ -198,7 +200,8 @@
       "parts": 268,
       "by_state": {
         "built": 44,
-        "stand-in": 224
+        "stand-in": 223,
+        "fallback": 1
       }
     },
     {
@@ -210,7 +213,8 @@
       "parts": 72,
       "by_state": {
         "built": 1,
-        "stand-in": 71
+        "stand-in": 70,
+        "fallback": 1
       }
     },
     {
@@ -372,8 +376,8 @@
     },
     "by_state": {
       "built": 248,
-      "stand-in": 2061,
-      "fallback": 1
+      "stand-in": 2051,
+      "fallback": 11
     }
   },
   "parts": [
@@ -1299,16 +1303,16 @@
     {"id":"achievement_medals.achievement_keeper_of_the_bestiary","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"achievement_medals.achievement_unbroken_oath","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"level.ground","kind":"scene_stand_in","row":"ground","unit":"land-1","state":"fallback","file":null,"hash":null},
-    {"id":"level.rider","kind":"scene_stand_in","row":"rider","unit":"rider","state":"stand-in","file":null,"hash":null,"sample":true},
+    {"id":"level.rider","kind":"scene_stand_in","row":"rider","unit":"rider","state":"fallback","file":null,"hash":null,"sample":true},
     {"id":"level.enemy","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null},
     {"id":"level.enemy.form","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null},
     {"id":"level.enemy.health","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null},
     {"id":"level.enemy.flash","kind":"scene_stand_in","row":"look","unit":"sample","state":"stand-in","file":null,"hash":null},
     {"id":"level.elite.going","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null},
-    {"id":"level.hazard","kind":"scene_stand_in","row":"look","unit":"sample","state":"stand-in","file":null,"hash":null},
-    {"id":"level.warning","kind":"scene_stand_in","row":"look","unit":"sample","state":"stand-in","file":null,"hash":null},
-    {"id":"level.arena","kind":"scene_stand_in","row":"look","unit":"sample","state":"stand-in","file":null,"hash":null},
-    {"id":"level.shot","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.hazard","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
+    {"id":"level.warning","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
+    {"id":"level.arena","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
+    {"id":"level.shot","kind":"scene_stand_in","row":"bodies","unit":"game","state":"fallback","file":null,"hash":null},
     {"id":"level.gem","kind":"scene_stand_in","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"level.coin","kind":"scene_stand_in","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"level.pickup","kind":"scene_stand_in","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
@@ -1318,11 +1322,11 @@
     {"id":"level.solid.long","kind":"scene_stand_in","row":"ground","unit":"game","state":"stand-in","file":null,"hash":null},
     {"id":"level.prop","kind":"scene_stand_in","row":"ground","unit":"game","state":"stand-in","file":null,"hash":null},
     {"id":"level.weapon.trace","kind":"scene_stand_in","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"level.weapon.spark","kind":"scene_stand_in","row":"look","unit":"sample","state":"stand-in","file":null,"hash":null},
-    {"id":"level.guard.spark","kind":"scene_stand_in","row":"look","unit":"sample","state":"stand-in","file":null,"hash":null},
-    {"id":"level.burst","kind":"scene_stand_in","row":"look","unit":"sample","state":"stand-in","file":null,"hash":null},
-    {"id":"level.ring","kind":"scene_stand_in","row":"look","unit":"sample","state":"stand-in","file":null,"hash":null},
-    {"id":"level.number","kind":"scene_stand_in","row":"look","unit":"sample","state":"stand-in","file":null,"hash":null},
+    {"id":"level.weapon.spark","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
+    {"id":"level.guard.spark","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
+    {"id":"level.burst","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
+    {"id":"level.ring","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
+    {"id":"level.number","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
     {"id":"level.ground.LA2","kind":"scene_stand_in","row":"ground","unit":"land-2","state":"stand-in","file":null,"hash":null},
     {"id":"level.ground.LA3","kind":"scene_stand_in","row":"ground","unit":"land-3","state":"stand-in","file":null,"hash":null},
     {"id":"level.ground.LA4","kind":"scene_stand_in","row":"ground","unit":"land-4","state":"stand-in","file":null,"hash":null},
