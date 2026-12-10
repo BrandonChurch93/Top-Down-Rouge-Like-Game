@@ -2,6 +2,36 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 55, second half: D6 CURED, the glyph's site rests with the module (Dec 9, 2026, 6:55 PM MT, clock read)
+
+OVER WHAT: the enemies builder's ONE sha 2e38a8a59eec77807fd60c078df157a1c2320568 (agent/enemies-lands),
+merged under agent/land-2 at fa723e9e (the lead's ld2f and ld2g; the join as the enemies builder worded it at
+6:34 PM MT). His sha lifted the D6 mark and row of tests/lands/la2/level-6-kiter.test.ts; this sha lifts the
+mark and row of my own test.
+THE CURE: src/sim/enemies/elites/play.ts, seedPatch: a patch that is not the land's rule's own (the Elder
+Briar Witch's Hex-Cross Root Glyph) lays its site's rest with the module too, by the land's own `restSite`
+(src/sim/enemies/landrule.ts, now from lands/shared.ts), under the glyph's name, from the glyph's end. The
+bag's note stays (her own next glyph reads it). One line of code and its comment; no number typed (the
+rest's length is the module's).
+THE TESTS: tests/sim/enemies/elites/glyph-site-rest.test.ts is a plain test (name without EXPECTED FAIL, row
+out of tests/tools/skips.list.ts). tests/sim/enemies/elites/bed.ts gains `restsOf`; module.test.ts,
+soak.test.ts and sixteen-loop.test.ts count a site at rest apart from a live hazard where they counted the
+elite's hazards (the rest is a hazard of the state that shows, slows and hurts nothing).
+MEASURED (6:38 to 6:54 PM MT, on the tree of this sha and the next one together, one run after the other):
+- tsc exit 0.
+- tests/sim/enemies/elites whole: 59 files, 2749 passed, 1 skipped, 0 failed (6:38 to 6:39 PM).
+- the nine files that read a site's rest or a patch (tests/sim/contract/mark-patch-cross, tests/sim/enemies/
+  host-rest, land-frame, lingering-bile, patch-word, sand-ridges, toad, tests/world/marks/footprints, patch)
+  with tests/tools/skips.test.ts, writers-named, plunderer and three of tests/lands/la2: 15 files, 195
+  passed, 2 expected fail (D8 and D9 of Land 2, new), 0 failed.
+- the 17 level files of tests/lands/la2, three side by side: 17 files exit 0, 165 passed, 1 expected fail (D2,
+  level 4's order), 0 failed; level-6-kiter 7 passed with the D6 clause plain.
+- node tools/skips.mjs --check exit 0.
+NOT RUN: the rest of tests/sim/enemies, tests/scenes, tests/capture, the bots, the whole npm test, build.
+UNKNOWN: whether a stored ride holds a cast of the glyph: the rest is one more hazard of the state from the
+glyph's end, so a stored hash of a ride with a glyph moves. No stored file is touched here. Told to the
+capture builder.
+
 ## ELITES 55, first half: D6's failing test of its own, as an expected fail until the cure (Dec 9, 2026, 5:46 PM MT, clock read)
 
 THE DIFFERENCE (D6 of Land 2, the keeper's row O2392; game-plan/ENEMIES-behaviours.md l.523,

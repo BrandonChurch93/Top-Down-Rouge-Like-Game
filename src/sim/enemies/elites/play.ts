@@ -13,7 +13,7 @@ import { addHazard, clipsMark, enemyById, firstHit, hudOverGround, sharedStatus,
 import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, keysOf, linked, shapeTouches } from '../hand';
-import { ruleCap, ruleInPlay } from '../landrule';
+import { restSite, ruleCap, ruleInPlay } from '../landrule';
 import { births, cardsOfElite, flight, lane, rect } from './cards';
 import type { Act, Card, Clear, Lock, Look, Mark, Motion, Patch, Pool, Prop, Ridge, Spill, Whom } from './cards';
 import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
@@ -1631,6 +1631,18 @@ function seedPatch(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, 
   // bag, as a snag does under a host with no `rest` (a bed of one hand).
   if (patch.rule && host.rest) host.rest(e, h);
   else bag.sites.push({ x: p.x, y: p.y, r: patch.r, until: endAt + patch.rest });
+  // D6 of Land 2 (the keeper's row O2392; MEASURED on the kiter's ride of LA2.6, Dec 9, 2026: a Thorn Archer's
+  // Briar Snags laid on the glyph's site inside the site's rest): the glyph is laid "obeying
+  // `LandRule.SiteRest` 1.50 s" (ENEMIES-elites.md l.143), and the rest is of the site, whoever comes to it
+  // next (ENEMIES-behaviours.md l.523: "before the same footprint may host another instance (any intersection
+  // of shapes counts as the same site)"). The bag's note above is read by this Witch's next glyph alone; the
+  // land's rule and every other hand ask the module's reader (../landrule.ts siteFree), which reads the
+  // module's mark of a site at rest. So the glyph's site rests with the module too, laid here by the one who
+  // lays the effect (the enemies' builder's word of Dec 9, 2026, 4:14 PM MT), under the glyph's own name: no
+  // rule's count holds a rest (ruleInPlay), it shows nothing, slows nothing and hurts nothing. The rest's
+  // length is the module's, the one `LandRule.SiteRest` of both cards' lines. Held by
+  // tests/sim/enemies/elites/glyph-site-rest.test.ts.
+  if (!patch.rule) restSite(state, ctx, e, patch.of, card.heading, h.shape, endAt, h.id);
   if (patch.rule) ctx.emit({ type: 'attackBeat', id: e.id, hazard: h.id, body: e.body, attack: patch.of, class: 'none', beat: 'tell', pos: { x: p.x, y: p.y }, liveAt });
   ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: patch.beat });
 }
