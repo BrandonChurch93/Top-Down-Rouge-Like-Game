@@ -2,6 +2,34 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 55, first half: D6's failing test of its own, as an expected fail until the cure (Dec 9, 2026, 5:46 PM MT, clock read)
+
+THE DIFFERENCE (D6 of Land 2, the keeper's row O2392; game-plan/ENEMIES-behaviours.md l.523,
+ENEMIES-elites.md l.143): the site of the Elder Briar Witch's Hex-Cross Root Glyph rests in her bag alone
+(play.ts `seedPatch`), where only her own next glyph reads it; the land's rule asks the module's reader
+(src/sim/enemies/landrule.ts `siteFree`), which reads the module's mark of a site at rest (`restSite`). So
+a regular's Briar Snag is taken on the glyph's site inside the site's rest.
+
+THE TEST: tests/sim/enemies/elites/glyph-site-rest.test.ts, 2 tests on a bed of the hand (one cast, then on
+to the rest's end): (1) on every tick from the glyph's end for the rest's length, `siteFree` says no to a
+snag's disc on the glyph's middle and to one that only meets it, yes to one clear of it, and yes on the
+middle on the tick the rest is over; (2) the rest shows nothing, slows nothing, hurts nothing and takes no
+slot of the snags' count. MEASURED 5:33 PM MT as a plain test: (1) RED for its own reason ("a snag on the
+glyph's middle, 0 ticks after the glyph's end (the rest is 90): expected true to be false"); (2) passes
+(nothing rests today, so it guards the cure and proves nothing yet). COMMITTED AS AN EXPECTED FAIL (R47),
+EXPECTED FAIL D6, with its row in tests/tools/skips.list.ts (owner elites_builder, lifts O2392): the lead's
+order puts the cure after the enemies builder's one sha (D1, D3, D4) is under this line, because that sha
+lifts the D6 mark of tests/lands/la2/level-6-kiter and a cure before it would red that mark.
+
+MEASURED: the file and tests/tools/skips.test.ts: 2 files passed, 15 passed, 1 expected fail; node
+tools/skips.mjs --check exit 0 (157 rows); tsc --noEmit exit 0. Over 649470c3 (ELITES 54), 5:29 to 5:44 PM
+MT, niced, three lanes: tests/lands/la2 17 files, 17 exit 0; 132 tests: 115 passed, 17 expected fails, 0
+failed, 0 skipped (as on 08ce9852).
+NOT DONE: the cure (one call of `restSite` where the glyph is laid). NOT RUN: the whole elites folder over
+this commit (a new test file and a row; no file of src moved), the whole npm test, build.
+NOTED, not done (the data builder's mail of 5:29 PM, no order): the six summoned children's names typed in
+cards.ts can be read from views.eliteSummons once agent/data-views 4e5452e1 is on main; a sha of its own.
+
 ## ELITES 54: the two readers that filled a hazard's hole (the keeper's row O2022), and the lanes' pick written with its reason (row O317) (Dec 9, 2026, 5:28 PM MT, clock read)
 
 THE ROW (O2022, the keeper's words, STATED): "to say, for each of the two readers, whether it stays filled
