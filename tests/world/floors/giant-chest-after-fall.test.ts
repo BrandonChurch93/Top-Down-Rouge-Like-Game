@@ -30,8 +30,12 @@
 //      freeze, then more than one picture, then ONE last picture that pales to nothing; on this ride the knight
 //      does not touch the chest through that whole show (so the pick hides nothing he is taking here); and from
 //      the first paler picture on, and on the first step after the body is gone, the chest is in the picture.
-//   2. THE RED (it.fails, the row of tests/tools/skips.list.ts): from the step of the kill to the last step his
-//      body is drawn whole, the chest is in no picture.
+//   2. ROW A, the keeper's O2702: from the step of the kill to the last step his body is drawn whole, the
+//      chest is in no picture. RED on main 57b00891 (74 of the 74 steps had it; an `it.fails` with its row of
+//      tests/tools/skips.list.ts from e645f3c4 to 3188c519). CURED by the scene builder in
+//      13f722a8ab357d244c30cb9fa0377fd4e7768699 (agent/scene-dead, src/scenes/level/); the mark and the row
+//      are taken out here, in a sha of mine, on his ask of Dec 10, 2026, 9:29 AM MT (his head does not carry
+//      this file). ON A TREE WITHOUT THAT CURE THIS TEST IS RED.
 //   3. THE BOUND (fb27: "a chest that the knight can take must be seen; if the rules let it be taken before it
 //      is shown, say so in your mail"), MEASURED AS THE RULES STAND on two beds laid by hand on the same ride.
 //      No expect of them holds a rule; whoever cures the rules (a touch that waits) rewrites the lines of both
@@ -216,7 +220,7 @@ describe('the first giant\'s chest and the show of his death (the lead\'s fb27, 
     }
   });
 
-  it.fails('ROW A (fb27; game-plan/ENEMIES-bosses.md l.223, l.231, the death; exact-rules l.47, D1, the drop): while the giant\'s dead body is drawn whole, from the step of the kill to the step before his last death picture begins to fade, his chest is in no picture', () => {
+  it('ROW A (fb27; game-plan/ENEMIES-bosses.md l.223, l.231, the death; exact-rules l.47, D1, the drop): while the giant\'s dead body is drawn whole, from the step of the kill to the step before his last death picture begins to fade, his chest is in no picture', () => {
     const before = ride.seen.slice(0, fade);
     expect(before.length, 'steps stand between the kill and the fade').toBeGreaterThan(0);
     expect(before.filter((s) => s.chest).map((s) => s.step), 'the steps before the fade with the chest in the picture').toEqual([]);

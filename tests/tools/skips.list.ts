@@ -330,6 +330,11 @@
 // the scene builder's (src/scenes/level/model.ts). The owner of the cure takes the mark and the row out in the
 // sha of the cure.
 //
+// LIFTED (Dec 10, 2026, the floors' builder, by the rule above, TO LIFT ONE): the `it.fails` of
+// tests/world/floors/giant-chest-after-fall.test.ts added above (the keeper's row O2702) is a plain test and its
+// row is out: the scene builder cured it in 13f722a8ab357d244c30cb9fa0377fd4e7768699 (agent/scene-dead) and asked
+// at 9:29 AM MT that the mark be turned in a sha of the floors' builder, whose line alone carries the file.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -462,7 +467,6 @@ export const KEPT = [
   { file: 'tests/world/effects/hatchets.test.ts', how: 'it.fails', name: 'EXPECTED FAIL until Brandon picks a start under field_zoom_start: is never drawn larger than the frame the pack makes of it at the least of field_zoom_start_choices in the sharpest window, with the Area a knight starts with', owner: 'effects_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/effects/mutations.test.ts', how: 'it.fails', name: 'THE CONTROL: with every stamp laid whole the same reading at the same place is over the cap, and the same assertion is red', owner: 'effects_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/effects/strays-order.test.ts', how: 'it.fails', name: 'EXPECTED FAIL UNTIL THE SCENE HANDS IT (kit/REQUESTS.md, the burst look coin_stray): while a Camp Looter sprints in his burst a list of the scene holds a stray coin', owner: 'effects_painter', lifts: 'UNKNOWN' },
-  { file: 'tests/world/floors/giant-chest-after-fall.test.ts', how: 'it.fails', name: 'ROW A (fb27; game-plan/ENEMIES-bosses.md l.223, l.231, the death; exact-rules l.47, D1, the drop): while the giant\\\'s dead body is drawn whole, from the step of the kill to the step before his last death picture begins to fade, his chest is in no picture', owner: 'scene_builder', lifts: 'O2702' },
   { file: 'tests/world/floors/ipad-lord-ring-plan.test.ts', how: 'it.fails', name: 'O1374, the plan (BALANCE-feel.md l.144, the iPad\\\'s lord: 1.21x, fits, no markers; l.176): under the block the app tells the rules for a lord\\\'s fight on the iPad the whole outer ring fits, at the zoom of the plan\\\'s row, and no marker is owed', owner: 'lords_builder', lifts: 'O1374' },
   { file: 'tests/world/floors/playback-weapon-revealed.test.ts', how: 'it.fails', name: 'O2690, the plan (GAME-PLAN-exact-rules.md l.71, E3: "The first revealing run\\\'s results list `Weapon revealed: {weapon}`"): the first revealing run played back from its own file ends on the results the live ride ended on, and they say the weapon revealed', owner: 'screens_app_builder', lifts: 'O2690' },
   { file: 'tests/world/floors/runner-gate-under-bar.test.ts', how: 'it.fails', name: 'O2652, the plan (SCREENS-run.md l.993, "never covers ... arena floor"): on no tick of his ride for the gate does a piece of the boss\\\'s block lie over the Runner\\\'s body or over the open gate\\\'s point, in any window', owner: 'screens_app_builder', lifts: 'O2652' },
