@@ -39,10 +39,33 @@ export function planCaps(action: string, column: string): string[] {
   const { rows, at } = planKeyRows(column);
   return capsIn(rows.find((r) => r[0]?.startsWith(action) === true)?.[at]);
 }
-/** The caps that turn a way on a device: the ones the app holds of the action (Remap keys: a slot may hold none), else the plan's own. */
+/** The plan's table of the default map (l.276 to l.295), as src/data carries it: the heads of two of its columns, and the action of the turn's row (l.295). */
+export const PLAN_MAP = { action: 'Action', keyboard: 'Keyboard and Mouse', turn: 'Turn the plinth' } as const;
+/**
+ * The second keys of a way of the turn: l.295's cell of the keyboard, "`[` and `]` (or `J` and `L`) step 45
+ * deg left/right", read from the data (the lender's word of Dec 10, 2026, 2:31 AM MT: "J and L are IN ... the
+ * plan's rule stands as written"; the composed Remap keys list bears them on the rows' second slots).
+ * PICK (game-plan/GAME-PLAN-settings.md l.295; the table of l.256 names one key a way and no second): the
+ * cell names its keys pair after pair, each pair in the order of its own words, "left/right"; it is read
+ * only where it opens with the two keys of l.264 and l.265 in that order, and only for words a key bears.
+ */
+export function planSecondCaps(way: TurnWay): string[] {
+  const table = planTable('GAME-PLAN-settings').tables.find((t) => t.header.includes(PLAN_MAP.action) && t.header.includes(PLAN_MAP.keyboard));
+  if (table === undefined) return [];
+  const caps = capsIn(table.rows.find((r) => r[table.header.indexOf(PLAN_MAP.action)] === PLAN_MAP.turn)?.[table.header.indexOf(PLAN_MAP.keyboard)]);
+  const ways = TURN_WAYS.length;
+  if (!TURN_WAYS.every((w, i) => caps[i] !== undefined && caps[i] === planCaps(w.plan, PLAN_KEYS.keyboard)[0])) return [];
+  return caps.filter((cap, i) => i >= ways && i % ways === TURN_WAYS.indexOf(way) && capCode(cap) !== null);
+}
+/**
+ * The caps that turn a way on a device: the ones the app holds of the action (Remap keys: a slot may hold
+ * none), else the plan's own: the key or the button of the table of l.256 and, on the keyboard, the second
+ * key of l.295.
+ */
 export function turnCaps(way: TurnWay, held: Keys | undefined, column: string): string[] {
   const own = held?.[way.action];
-  return own === undefined ? planCaps(way.plan, column) : own.filter((cap): cap is string => cap !== null);
+  if (own !== undefined) return own.filter((cap): cap is string => cap !== null);
+  return [...planCaps(way.plan, column), ...(column === PLAN_KEYS.keyboard ? planSecondCaps(way) : [])];
 }
 
 /**
