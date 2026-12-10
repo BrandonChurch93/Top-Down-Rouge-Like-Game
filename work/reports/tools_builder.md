@@ -1,5 +1,93 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## RULE 24, SECOND HEAD: THREE TRIES WERE NOT ENOUGH FOR THE HOST'S LISTING (M15 FAIL AGAIN, 3 CUT OF 3), A TREE WHOSE WHOLE ANSWER DOES NOT COME IS LISTED BY ITS FOLDERS; THE FETCH BY NAME ASKS AGAIN (O2510) (Dec 9, 2026; written 11:11 PM MT)
+
+Why: the lead's tl14 of 10:52 PM MT: "Read your own there and take the next by your own pick ... ONE head over
+your last". work/OWED.md read at 8489affb (rev 230) by the host's raw answer, no fetch: 17 open rows are mine.
+src/data/MANIFEST.json does not move; no ride is touched; no file of src/ changes. Four commits over the first
+head 0c8ddcea (taken by the lead's tl13); main c0a13e39 is not merged under.
+
+MY ROWS IN REV 230 (STATED from the page, each by its own "Waits on"):
+- Not owed, by the page: O151, O153, O222. The lead's, by the page: O152, O387, O459, O727, O941, O992, O1026,
+  O1934. Other owners': O1932. A landing's: O1994 (B2), O2510 (the round after B2).
+- "On nothing", by the page: O1179, O1557, O1561. I said the three done to the keeper at 10:13 PM; rev 230 laid
+  my two other lines of that mail and not these. Read again tonight on main c0a13e39 itself (MEASURED: this
+  file as main holds it, by the host's raw answer): O1561's proof is the block at l.758 ("T53: THE PROOF AGAIN
+  OF THE GATE BY RECORDS, ON THE LANDED MAIN OF T50 06f459f6: MADE, EQUAL"), its line at l.765 to 768 ("40
+  lines, 27 held by a record, 0 differences"); O1557's ride is the block at l.1081 ("T48: ... THE WHOLE TEST
+  UNDER THE GATE'S M1 WORDS ON T47'S TREES"), l.1121 to 1122 ("npm test EXIT 0, 3,791.6 s: 1,286 files, 1,286
+  passed; 21,180 tests: 21,068 passed"). So no row of mine waits on nothing but what O2510 names not done,
+  taken here.
+
+THE FAULT THAT THE FIRST HEAD DID NOT CURE (MEASURED):
+- A probe of phase 0 on cd349cf3 (the first head and the fetch's mend, pushed), alone, clean, 11:01:45 to
+  11:02:50 PM, `PATH=<a stand-in npm>:$PATH node tools/gate.mjs --phase 0`: M15 FAIL, "the call
+  05d12392...?recursive of the host's listing failed 3 times of 3: unexpected end of JSON input". Three tries,
+  the pick of the first head, were not enough.
+- By hand at 11:03 PM, `gh api repos/.../git/trees/05d12392...?recursive=1`, four times: exit 1 after 10.2 s,
+  exit 0 (16,091,158 bytes) in 2.1 s, exit 0 in 3.5 s, exit 1 after 9.6 s. Two cut of four; at 10:04 PM it was
+  one of four. Why the host or the way to it cuts the answer at about ten seconds: UNKNOWN.
+- That answer, when it comes, says `truncated` (51,342 entries of the 76,493 files and their folders): the
+  gate then lists the tree folder by folder in any case. The one call that is cut is a call whose answer
+  the gate does not use.
+
+THE MEND (red first, 481582b1: 3 tests failed of 10; then 53b69cb1):
+- tools/lib/host-listing.mjs: a tree whose whole answer comes at none of its tries is listed as a tree the
+  host calls too large, by its own entries, each folder again whole where it can be (and by its own folders
+  where its whole answer does not come either). Only a call of a tree's OWN entries that fails every time
+  stops the listing, and M15 is FAIL then as before. `listingOf` gives `byFolder` (the trees so listed, with
+  what the giving up said) and `againWords` says them in the first minutes' note.
+- tools/gate.mjs: `remoteSizes` hands `byFolder` and `tries` to the note.
+- MEASURED after: the same probe on 53b69cb1 (pushed), alone, clean, four times, 11:06:36 to 11:09:52 PM: M15
+  PASS x4, "the sizes of 76493 files of commit 53b69cb1d were read from the host's tree listing, 0 of the
+  tracked files are not in it". No cut answer was met in the four.
+- MEASURED on the real host with the root's whole answer made to fail by a script of my own (/tmp, not in the
+  repo; `listingOf` with a call that throws for the root tree asked whole, every other call the gh command's),
+  11:10 PM: 76,493 files in 23 calls (3 of them the made cuts), 15 s; the words: "1 tree gave no whole answer
+  in 3 tries and was listed folder by folder". A REAL answer cut three times and then listed by folders by the
+  GATE itself: not met; held by the three tests and by this script (STATED for the gate).
+
+THE FETCH BY NAME ASKS AGAIN (the first head's NOT DONE; red first, 2ab68ff0: 10 tests failed of 10; then
+cd349cf3):
+- tools/lib/git-hold.mjs: `askOrigin` (the one call of `git fetch origin --stdin`, as it was) and `fetchByName`
+  (new): the call is asked again for what is STILL MISSING alone, `HOST_TRIES` times at the most, and says the
+  last call's exit code and word and how often it asked. `holdBlobs` and `holdShas` ride it;
+  tools/lib/gate-keys.mjs `holdUnheld` (M15's text files) rides it. Each gives `again`, and the five notes of
+  the gate's first minutes that say "N fetched by name" say where a fetch was asked again
+  (tools/gate.mjs). tools/GATE-2.md l.36 and l.44 say it.
+- No rule of a gate's line changes: a remote that cuts every call is the fault it was, with "; asked 3 times"
+  in its words. With `--no-remote` nothing is asked, as before.
+- tests/tools/fetch-again.test.ts (new, 10 tests, each on a small remote and clone of its own, limit 120,000
+  ms): once where the first call brings all; again where it was cut; the second call asks for the missing
+  alone; gives up after the count; one try is as before; the three holds each.
+- A real `git fetch` of the remote cut and asked again: NOT MET (in the probes of this head the clone lacked
+  no blob: "0 of their 24187 blobs were not in this clone"). Held by the tests alone (STATED).
+- My own guard caught my own test: the first form of fetch-again.test.ts asked `git cat-file -e` itself and
+  the walk of tests/tools/git-reads.test.ts named it a reader with no row (MEASURED: 1 failed of 709). It now
+  reads what the clone holds by the tool's `missingOf`; no row of the register moves.
+
+PICKS (2, both in comments that open with the word):
+- tools/lib/host-listing.mjs `HOST_TRIES` = 3, no wait (the first head's, stands by the lead's tl13). What is
+  new is no number: a tree that gave no whole answer is listed by its folders.
+- tools/lib/git-hold.mjs `fetchByName`: the fetch by name is asked again the listing's own count of times, no
+  wait, and a cut call is not told apart from a blob the remote does not hold (both are asked again). To undo:
+  `tries: 1`.
+
+MEASURED alone on the head (the command, the numbers): see the mail's line; the run's log is
+/tmp/g/owed230/m4.log of this machine (tsc, `npx vitest run tests/tools`, `node tools/skips.mjs --check`).
+
+NOT DONE, said:
+- The whole `npm test`, `npm run build`, a real gate of any phase with real npm and the remote asked (the
+  probe's M1, M3 and M6 are the stand-in npm's reds). No file of src/ changed.
+- Why the answer is cut: UNKNOWN. A wait between tries: none.
+- The join with 00ead7e8 (O1994, taken for B2) is not made here. It changes tools/lib/git-hold.mjs from l.331
+  on and tools/GATE-2.md at l.98; this head changes git-hold.mjs up to l.172 and GATE-2.md l.36 and l.44.
+  MEASURED, between 11:10 and 11:11 PM, on the report's own commit before this line: `GIT_NO_LAZY_FETCH=1 git merge-tree
+  --write-tree -X no-renames --name-only HEAD 00ead7e8...`, exit 0, no path named in conflict (a merge
+  made in the object store alone, no file of the working tree touched). No test was run on that joined tree.
+- The gate's kept record (out/work/gate/phase-N.json) does not carry `again` or `byFolder`: the note of the
+  first minutes alone says them.
+
 ## RULE 24, THE FOUR ROWS THAT WAIT ON NOTHING (O1179, O1557, O1561, O1994): THREE ARE DONE AND SAID TO THE KEEPER; O1179'S LEFTOVER RIDDEN, A RED FOUND AND MENDED (Dec 9, 2026; written 10:13 PM MT)
 
 Why: the lead's tl12 of 10:00 PM MT: "you own 4 rows that wait on nothing: O1179, O1557, O1561 and O1994. Take
