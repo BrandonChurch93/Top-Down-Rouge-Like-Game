@@ -9,7 +9,7 @@
 // cards are held at the foot, so that a card that ends one says so here.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
-import { eliteTrimNumber } from '../../../../src/data/index';
+import { eliteTrimMeasures } from '../../../../src/data/index';
 import type { Vec } from '../../../../src/sim/contract/index';
 import { births, eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import type { Card, Lock, Look } from '../../../../src/sim/enemies/elites/index';
@@ -40,7 +40,7 @@ const lookOf = (bed: EliteBed, d: number, lock: Lock): Look => ({
 /** A place off both axes, `far` L from the ground's origin each way: no bed of this folder lays a body there. */
 const off = (far: number): Vec => ({ x: far + far, y: far + far + far });
 
-describe('the edges of a card\'s range (ENEMIES-elites.md l.108, l.147)', () => {
+describe('the edges of a card\'s range (ENEMIES-elites.md l.108, l.147, l.457)', () => {
   it('the Wolf\'s next lunge is asked with the rider AT the re-check\'s range ("within 3.00 L", l.108), and not a hair past it', () => {
     const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
     const n = num(heading);
@@ -51,16 +51,36 @@ describe('the edges of a card\'s range (ENEMIES-elites.md l.108, l.147)', () => 
     expect(card.again(lookOf(bed, justPast(n('again_L')), lock))).toBeNull();
   }, LIMIT_MS);
 
-  it('the Witch\'s Double-X Volley is asked with the rider AT its range ("if rider stays in 4.80 L", l.147), and not a hair past it', () => {
-    const heading = 'Crossed Hex-Wands, Elder Briar Witch';
-    const t = (key: string): number => eliteTrimNumber(eliteOf(heading), key);
+  it('a veteran\'s added act that asks the rider within a length of its trim is asked with him AT that length, and not a hair past it (l.24; the Witch\'s l.147, "if rider stays in 4.80 L")', () => {
+    const bed = makeEliteBed('Ironclad Captain');
+    const asked: string[] = [];
+    for (const card of eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, true)) {
+      if (card.trim === null) continue;
+      const within = (eliteTrimMeasures(eliteOf(card.heading)).numbers as Record<string, number | undefined>)['trimWithin_L'];
+      if (within === undefined) continue;
+      for (const act of card.acts) {
+        if (!act.gate) continue;
+        const lock = lockOf({ x: 0, y: 0 }, { x: within, y: 0 });
+        expect(act.gate(lookOf(bed, within, lock), lock), card.heading).not.toBeNull();
+        expect(act.gate(lookOf(bed, justPast(within), lock), lock), card.heading).toBeNull();
+        asked.push(card.heading);
+      }
+    }
+    // The line the sweep changed is the Witch's; the others of the same words are asked beside it.
+    expect(asked).toContain('Crossed Hex-Wands, Elder Briar Witch');
+  }, LIMIT_MS);
+
+  it('the Huntsman\'s inward reel is asked with the rider AT the hollow\'s edge, and not a hair past it (l.457)', () => {
+    const heading = 'Chain-Snare Orbit, Huntsman of the Glade';
+    const n = num(heading);
     const bed = makeEliteBed(eliteOf(heading), false, true);
-    const card = cardOf(bed, heading);
-    const trim = card.acts[card.acts.length - 1]!;
-    expect(trim.gate, 'the veteran\'s last act is the trim\'s, with a check of its own').toBeDefined();
-    const lock = lockOf({ x: 0, y: 0 }, { x: t('trimWithin_L'), y: 0 });
-    expect(trim.gate!(lookOf(bed, t('trimWithin_L'), lock), lock)).not.toBeNull();
-    expect(trim.gate!(lookOf(bed, justPast(t('trimWithin_L')), lock), lock)).toBeNull();
+    const gates = cardOf(bed, heading).acts.filter((act) => act.gate);
+    expect(gates.length, 'the veteran\'s card holds the trim\'s act, with a check of its own').toBeGreaterThan(0);
+    const lock = lockOf({ x: 0, y: 0 }, { x: n('inner_L'), y: 0 });
+    for (const act of gates) {
+      expect(act.gate!(lookOf(bed, n('inner_L'), lock), lock)).not.toBeNull();
+      expect(act.gate!(lookOf(bed, justPast(n('inner_L')), lock), lock)).toBeNull();
+    }
   }, LIMIT_MS);
 });
 
