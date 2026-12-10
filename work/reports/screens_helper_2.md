@@ -58,7 +58,11 @@ the first minutes of a run and the two rows that wait are a comment's belief and
   the fitter moves that part by what the badge changed and leaves its end. MEASURED: 4 passed of 4, 0 faults;
   with the evolve_fuse_choice, evolution and fusion tests: 4 files, 21 passed.
 - The third screens' helper's 22c3526a moves the same binder: a trial `git merge-file` of my three places with
-  his file came out clean (MEASURED on 17af5a858f; my last commit does not touch that file).
+  his file came out clean (MEASURED on 17af5a858f). His mail of 12:24 AM MT Dec 10: his next piece (local, no
+  sha yet) rewrites the line `if (overlay === null) return;`, the line mine hung under. So the last commit of
+  this head moves my one line down, under the title's line, three lines clear of his: a trial `git merge-file`
+  with his 22c3526a file carrying the four lines of his mail came out clean (MEASURED; his piece itself UNKNOWN
+  until he names its sha). The badges are read before a card is bound either way: the title's key is no badge's.
 
 ### PICKS (rule 24 (1): inside my piece)
 

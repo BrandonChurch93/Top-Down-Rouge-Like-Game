@@ -121,10 +121,10 @@ export const bind: Binder = (elements, { state }) => {
   bindHud(elements, state);
   const overlay = chestOf(state);
   if (overlay === null) return;
-  const fitBadges = badgeFit(elements);
   const changes = overlay.choices.map(changeOf);
   const known = changes.filter((c): c is Change => c !== null);
   for (const el of each(elements)) if (el.text_key?.startsWith(KEY_TITLE) === true) el.text_key = titleKey(known);
+  const fitBadges = badgeFit(elements);
 
   // The cards of the file, in its order. A file too narrow for whole cards names a card twice: once in the row
   // of cards, once as the words set apart; the second is the same choice's, and a press on it is the same press.
