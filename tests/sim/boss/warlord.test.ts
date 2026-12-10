@@ -1023,5 +1023,6 @@ describe('the Warlord\'s loop (l.481, l.483)', () => {
     expect(left).not.toContain(after);
     expect(holds(f, guards()).free).toEqual([order[(order.indexOf(after) + 1) % order.length]]);
   });
-  it.todo('no guard may cut off the rider\'s way out (l.485): the plan names no measure of a way out cut off; no number is typed for it');
+  // "none may cut off the rider's way out" (l.485) is held in a ridden game by warlord-guards-way-out.test.ts (the
+  // lead's ruling of Dec 7, 2026, 10:10 AM MT, reading A: the regulars' own rule, ENEMIES-behaviours.md l.39).
 });

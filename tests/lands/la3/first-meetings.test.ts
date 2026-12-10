@@ -3,22 +3,19 @@
 // "In each two-item cell the comma is order, not simultaneity", and the land's row reads on level 4
 // "Flier, War Banner"; l.646: "`Lesson A` means the first new regular role in that level's first-meeting
 // entry (Pack Flanker on level 1, because minute zero teaches Swarmer); `Lesson B` means the second".
-// The build on main 988badfc: the lessons are taken in the order of the roster's bodies
-// (src/sim/director/plan-of-level.ts, newRoles and lessonRoles: "in roster order"), and the roster writes
-// the Swamp Hag before the Plague Mosquito, so level 4 teaches the War Banner first and the Flier second.
+// WHAT WAS FOUND on main 988badfc (Dec 9, 2026): the lessons were taken in the order of the roster's bodies,
+// and the roster writes the Swamp Hag before the Plague Mosquito, so level 4 taught the War Banner first and
+// the Flier second. CURED by the director's owner at ee3d9277 (Dec 9, 2026, 6:54 PM MT, by the commit's own
+// stamp): the order of a level's lessons is the cell's (src/sim/director/plan-of-level.ts, lessonRoles).
 // The first part reads the director's own word of the lessons against the plan's table as the data carries
 // it (src/data/plan-tables). The second plays THE REAL LOOP of each level whose cell is written in another
 // order than the roster, at a view of 1 by name, from its first tick until both roles have arrived, and
 // holds which arrived first.
 // Every number of the game is read from the data. The cure is the director's owner's (enemies_builder).
-// THE DIFFERENCE IS CARRIED AS EXPECTED FAILS (the lead's rule R47 of 3:41 PM MT, Dec 9, 2026: "a land head
-// rides a round only green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan
-// lines; whose cure it is): what it holds"; "the owner of the cure takes mark and row out in the sha of the
-// cure"). The cells written in another order than the roster (`parted`, worked out from the data, no level
-// typed) are where the two orders part: on them both clauses are expected fails, asserting what the plan
-// asks; on every other cell the first clause is a plain test. Each has its row in tests/tools/skips.list.ts.
-// TO FLIP ONE: write `it.each` for `it.fails.each`, take "EXPECTED FAIL D3 (...): " off its name and its row
-// out of the list; once the cure makes a clause pass, vitest reds its expected fail until that is done.
+// THE DIFFERENCE WAS CARRIED AS EXPECTED FAILS (the lead's rule R47 of 3:41 PM MT, Dec 9, 2026) until its
+// cure; the owner of the cure took the marks and the rows out in the sha of the cure, as the rule asks. Every
+// clause here is a plain test since: on the cells written in another order than the roster (`parted`, worked
+// out from the data, no level typed), where the two orders part, and on every other cell.
 import { describe, expect, it, vi } from 'vitest';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { LevelId } from '../../../src/sim/index';

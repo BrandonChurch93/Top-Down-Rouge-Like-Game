@@ -22,8 +22,8 @@
 //
 // No number of the game is typed here.
 import { TAU, atan2, cos, hypot, sin } from '../../core/math';
-import { SOUND_KEY_ANY, SOUND_KEY_JOIN, kitCard, proseNumber, soundCues, soundTriggers } from '../../data/index';
-import type { KitCardCode, SettingName } from '../../data/index';
+import { SOUND_KEY_ANY, SOUND_KEY_JOIN, cueNumber, cueNumberHas, kitCard, proseNumber, soundCues, soundTriggers, views } from '../../data/index';
+import type { CueNumberCue, CueNumberName, KitCardCode, SettingName } from '../../data/index';
 import { addEnemy, firstHit, moveRound, placeFree, shapeBox, solidGap, solidNormal, solidsOf } from '../contract/index';
 import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, DataId, Enemy, EnemyForm, EnemyHit, Hazard, HazardMark, Json, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
 import { sayMoment } from './beats';
@@ -416,22 +416,23 @@ export function namedOrNull(data: SimData, name: string): number | null {
   }
 }
 
-/** The count words of the plan's cards, in order from one: a list of words, no number of the game. */
-const COUNT_WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-
 /**
- * A count the plan writes as a word in the name of a sound cue ("last five seconds"), read off the cue's own
- * name in the data: of the cue the data keys to this moment of every body, the word that stands where the
- * pattern's one group is. Nothing (0) where the data holds no such cue or its name no such word.
+ * A number the plan's sound list names in the row of a cue ("last five seconds"), by the data's name of it
+ * (views.cueNumbers): of the cue the data keys to this moment of every body. It stops aloud where the data
+ * keys no cue to the moment or the cue's row names no such number: no nought stands in for a number the
+ * plan's words no longer give.
  */
-export function momentCount(moment: string, pattern: RegExp): number {
+export function momentCount(moment: string, name: CueNumberName): number {
   for (const [cue, lines] of Object.entries(soundTriggers.cues)) {
     if (!lines.some((l) => l.trigger === 'bossBeat' && l.key === SOUND_KEY_ANY + SOUND_KEY_JOIN + moment)) continue;
-    const name = String((soundCues as Record<string, Record<string, string | number | null>>)[cue]?.['name'] ?? '');
-    const at = COUNT_WORDS.indexOf(name.match(pattern)?.[1]?.toLowerCase() ?? '');
-    if (at >= 0) return at + 1;
+    if (isNumbered(cue) && cueNumberHas(cue, name)) return cueNumber(cue, name);
   }
-  return 0;
+  throw new Error('no cue of the moment ' + moment + ' names ' + name);
+}
+
+/** Whether the data names a number in this cue's row at all (views.cueNumbers). */
+function isNumbered(cue: string): cue is CueNumberCue {
+  return (views.cueNumbers.order as readonly string[]).includes(cue);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -447,29 +448,24 @@ export function sayCaltrops(ctx: Ctx, body: { id: number; body: DataId }): void 
   sayMoment(ctx, body, 'B428');
 }
 
-/** The words the plan counts a key pose by ("third entry pose"). */
-const ORDER_WORDS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
+/** The data's name of the entry key a cue plays on (views.cueNumbers). */
+const ENTRY_KEY: CueNumberName = 'entryKey';
 
 /**
- * The entry key a cue of the plan's sound list plays on, read off the cue's own row in the data ("third entry
- * pose", "Entry key 3"); 0 where the list holds no such cue or its row names no entry key.
+ * The entry key a cue of the plan's sound list plays on, by the data's name of it (views.cueNumbers: the
+ * place of the key pose, from one); none (0) where the cue's row names no entry key.
  */
 export function entryKeyOf(cue: string): number {
-  const when = String((soundCues as Record<string, Record<string, string | number | null>>)[cue]?.['plays_when'] ?? '');
-  const word = when.match(/(\w+) entry pose/i)?.[1]?.toLowerCase() ?? '';
-  if (ORDER_WORDS.includes(word)) return ORDER_WORDS.indexOf(word) + 1;
-  const n = Number(when.match(/entry key (\d+)/i)?.[1] ?? 0);
-  return Number.isInteger(n) && n > 0 ? n : 0;
+  return isNumbered(cue) && cueNumberHas(cue, ENTRY_KEY) ? cueNumber(cue, ENTRY_KEY) : 0;
 }
 
 /**
  * Whether this tick is the first of the entry key the cue's row names, of an entry begun on `from`: "each
  * entry key is held `boss_entry_key_s`" (ENEMIES-bosses.md l.227), one after another from the tick the ring
- * locks.
+ * locks. A role that asks it of a cue whose row names no entry key is stopped aloud.
  */
-export function entryKeyBegins(ctx: Ctx, cue: string, tick: Tick, from: Tick): boolean {
-  const key = entryKeyOf(cue);
-  return key > 0 && tick === from + ctx.ticks((key - 1) * ctx.data.number('boss_entry_key_s'));
+export function entryKeyBegins(ctx: Ctx, cue: CueNumberCue, tick: Tick, from: Tick): boolean {
+  return tick === from + ctx.ticks((cueNumber(cue, ENTRY_KEY) - 1) * ctx.data.number('boss_entry_key_s'));
 }
 
 /** The ticks a cue of the plan's sound list plays, by its own length there; 0 where the list holds no such cue or names no length. */

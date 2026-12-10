@@ -255,8 +255,8 @@ const POUCHES = 'B559';
 const PURSE = 'B660';
 /** The Gold-Thief passes the gate (LA4). */
 const THROUGH = 'B201';
-/** The seconds of the bar's end in which it ticks: the count word of the cue's own name ("last five seconds"), read from the data. */
-const LAST_SECONDS = /* @__PURE__ */ (() => momentCount(LAST, /last (\w+) seconds/))();
+/** The seconds of the bar's end in which it ticks ("last five seconds"): the number the data names in the cue's row (views.cueNumbers). */
+const LAST_SECONDS = /* @__PURE__ */ (() => momentCount(LAST, 'lastSeconds'))();
 
 /**
  * The two gates' points on the ring's wall (l.540): the top of the screen is where y is least. These are
