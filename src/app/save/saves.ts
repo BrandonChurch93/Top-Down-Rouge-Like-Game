@@ -219,6 +219,12 @@ export interface Saves {
    */
   canResume(): boolean;
   /**
+   * A mark that stands while what `run` answers stands, and has moved wherever that answer may have (OWED
+   * O1360, the app's half: a ride begun, a checkpoint the store took, a settling, a discard, a store read
+   * again). It reads no record: the app asks it at every frame and asks `run` where it has moved.
+   */
+  runMark(): number;
+  /**
    * Whether a ride is saved: one under way in this page, or one the store holds, read or refused (a ride this
    * build may not read is kept whole until the player discards it, H9). The account holds no ride (H1).
    */
@@ -1056,6 +1062,8 @@ export function createSaves(options: SavesOptions): Saves {
   }
   /** The last answer of `canResume`, for the record and the ride it was given of. */
   let asked: { body: string; ride: string | null; can: boolean } | null = null;
+  /** What `offered` stood on at the last asking of `runMark`, and the mark it was given. */
+  let marked: { body: string | null; ride: string | null; read: RunRead; mark: number } | null = null;
 
   /** Another page asks for the profile (H6: "asks the old tab to checkpoint and release"). */
   async function handOver(): Promise<void> {
@@ -1196,6 +1204,11 @@ export function createSaves(options: SavesOptions): Saves {
       if (record === null) return false;
       if (asked === null || asked.body !== record || asked.ride !== activeRun) asked = { body: record, ride: activeRun, can: offered().kind === 'ready' };
       return asked.can;
+    },
+    runMark() {
+      const body = rideRecord();
+      if (marked === null || marked.body !== body || marked.ride !== activeRun || marked.read !== run) marked = { body, ride: activeRun, read: run, mark: (marked?.mark ?? 0) + 1 };
+      return marked.mark;
     },
     hasRun: () => activeRun !== null,
     rides: () => ridesBegun(account),

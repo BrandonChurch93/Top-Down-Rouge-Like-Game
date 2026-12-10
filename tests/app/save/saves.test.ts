@@ -1334,6 +1334,55 @@ describe('OWED O1360, THE KEPT RIDE, the save\'s half: the page that rides is of
     }
   }, LONG);
 
+  it('O1360, the app\'s half, what is offered is read when it may have moved and not at every frame: `runMark` stands while what `run` answers stands, costs no reading, and has moved wherever the answer has (a ride begun, a checkpoint the store took, a settling, a discard)', async () => {
+    /** Each mark of a save with the answer it stood for: one mark, one answer. */
+    const marks = new Map<Saves, Map<number, string>>();
+    const told = (saves: Saves): string => { const o = saves.run(); return o.kind === 'ready' ? `${o.runId} ${o.why} ${hashState(o.state)}` : o.kind; };
+    function note(saves: Saves): number {
+      const mark = saves.runMark();
+      const answer = told(saves);
+      const stood = marks.get(saves) ?? new Map<number, string>();
+      marks.set(saves, stood);
+      if (stood.has(mark)) expect(stood.get(mark), 'one mark stands for one answer').toBe(answer);
+      stood.set(mark, answer);
+      expect(saves.runMark(), 'asking what is offered moves no mark').toBe(mark);
+      return mark;
+    }
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    const begun = note(page.saves);
+    const frames = 50;
+    const reading = vi.spyOn(JSON, 'parse');
+    try {
+      for (let frame = 0; frame < frames; frame++) expect(page.saves.runMark()).toBe(begun);
+      expect(reading.mock.calls.length, 'the mark reads no record').toBe(0);
+    } finally {
+      reading.mockRestore();
+    }
+    await page.ride(2);
+    const paused = pauseOf(page.sim);
+    await page.saves.checkpoint(paused.state, paused.why);
+    const kept = note(page.saves);
+    expect(kept).not.toBe(begun);
+    await page.saves.settle(settlement(1));
+    const settled = note(page.saves);
+    expect(settled).not.toBe(kept);
+    const next = await startPage(store.door());
+    const second = note(next.saves);
+    await next.saves.discardRun();
+    expect(note(next.saves)).not.toBe(second);
+    // A page opened on a store that holds a ride and on one that holds none: each mark its own answer.
+    const held = lastingStore();
+    const rider = await startPage(held.door());
+    const again = await openAgain(held.door());
+    expect(told(again.saves)).toBe(told(rider.saves));
+    const first = again.saves.runMark();
+    expect(again.saves.runMark()).toBe(first);
+    await again.saves.discardRun();
+    expect(again.saves.runMark()).not.toBe(first);
+    expect(again.saves.run()).toEqual({ kind: 'none' });
+  }, LONG);
+
   it('H4, the state offered is its taker\'s own: a ride taken up from the offer and ridden on does not move what the save offers', async () => {
     const store = lastingStore();
     const page = await startPage(store.door());
