@@ -1,3 +1,116 @@
+## Dec 10, 2026, 11:23 AM MT: ROW O2714: A BOSS'S CHEST IS NOT TOUCHED BEFORE IT IS SHOWN (THE LEAD'S YES OF 9:50 AM MT); A RULE MOVES; SIX STORED RIDES MOVE; ONE RED OF ANOTHER OWNER'S TEST NAMED
+
+Branch `agent/rider-field-rows`, over 071aeb327876e35f2b71473c8d36bfc558478bf9 (the second snare, rf42), main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c under it as before. Three commits: the red
+889c5653c2fa24f11fd558f3006808bf5fbaa486 (the test alone), the cure 7407e33f1a8563a9e173f21877a6ef099a9033d5, the one
+place of the figure 3d92348371b4bb8b0c3d130cc6b8ead574fb808d (tree 361f063d5dc99e5aaae3459cf9259ca55081d774). Paths
+since 071aeb32 (MEASURED, `git diff --cached --name-status` before each commit): A src/sim/field/chest-wait.ts;
+M src/sim/field/index.ts; A tests/sim/field/boss-chest-wait.test.ts (13 tests); this report.
+src/data/MANIFEST.json NOT moved. SIX of the 23 stored rides MOVE (named below).
+
+### Where it came from
+
+The scene's builder, 9:29 AM MT, by the lead's sc173 ("a chest that the knight can take must be seen; if the rules let
+it be taken before it is shown, say so and send the owner of the rules one line"): the field noted the touch of any
+unopened chest in reach from the tick of its drop (src/sim/field/index.ts, collect, the chest loop), and the scene
+lists the chest of a boss from the first paler tick of its last death picture. MEASURED by the floors' builder
+(tests/world/floors/giant-chest-after-fall.test.ts of e645f3c4, STATED here): a knight on the giant's place at the
+kill dropped and opened its chest in one step, in no picture. My question to the lead with my pick (rf42, 9:34 AM);
+his YES, 9:50 AM MT: "YES to your pick THE TOUCH WAITS for the chest of a boss or a war chest, a working PICK with
+one function to undo: the chest is not touched before the step at which the scene first shows it". His word of
+9:53 AM MT: "The rules and the scene must read the figure from one place: if the rules may not read that file, say
+so in one line and name where the figure should live; your pick, named." The keeper's row: O2714 (rev 250).
+
+### The plan
+
+`game-plan/GAME-PLAN-systems.md` l.68: "each drops a chest when killed". `game-plan/BALANCE-build.md` l.118: "Drops
+stay until taken". `game-plan/BALANCE-feel.md` l.193: the touch radius of "direct floor pickups (food, chests, magnet
+orb, bomb)". None names a tick from which a dropped chest is touched. `game-plan/ENEMIES-bosses.md` l.223: "A boss's
+death plays 0.12 s of hitstop (a tiny freeze) and a shockwave of dust, then the body falls and fades in 1.0 s";
+l.231: "after the 0.12 s hitstop the four keys take 0.25 s each of the 1.0 s fall and fade"; l.185: the boss that
+ends a level drops no chest.
+
+### The rule as built (src/sim/field/index.ts, heldChest; one PICK mark, l.804)
+
+On each step 9 the field holds back ONE chest at the most: the youngest chest of source `boss` or `war` on the
+ground, while the tick of the world is before the last death of a boss on record (state.stats.bossKillTicks, the
+boss's own record, written on the tick of the drop) plus the wait. The wait is the scene's sum, each term in whole
+ticks: the hitstop, the fall less one key, and the tick after (the data's boss_death_hitstop_s, boss_death_fall_s,
+boss_death_key_s; no number typed). Touched at once, as before: an elite's chest (also one that drops inside a
+boss's wait); an older chest of a fight when a later boss dies; any chest after a Runner that got away (no tick on
+the record) or with no death on record (a chest a test or a save lays: tests/sim/field/pickups.test.ts l.147 and
+l.151 stay green unmoved); any chest after the boss that ends a level (Clock.held `cleared`). The drop is not moved,
+no event is moved, and NOTHING NEW IS KEPT IN THE STATE: a ride in which no chest of a boss was taken inside the
+wait is the ride it was, hash for hash.
+
+PICKS OF MINE INSIDE THE PIECE (rule 24): (1) the death's tick is read from the boss's record and no drop tick is
+noted (rejected: a tick in the field's own bag or on GroundChest, each of which would move the hash of every ride
+with a middle boss, and the second is the contract's); (2) THE ONE PLACE OF THE FIGURE is
+src/sim/field/chest-wait.ts, `bossChestWaitTicks(number = settingNumber, ticks = ticksOf)`: the rules may not read
+src/scenes/ (the scene stands on the rules), so the figure lives with the rules and the scene reads it from there;
+with no argument it is the scene's deadFightLastKeyTicks() to the letter; the field gives its own readers
+(Ctx.data.number, Ctx.ticks) so a run at another step counts its own ticks. To undo the rule: the function heldChest
+and its one line in the loop.
+
+WHAT A PLAYER SEES: after he kills a middle boss or catches the Runner while standing on it, the chest screen no
+longer opens on the blow itself. The boss freezes, falls and pales, the chest appears, and the chest screen opens
+on that first step with the chest, 53 steps (under a second) after the kill at the build's step. If he rides off
+inside that time the chest lies where the boss fell till he comes back. Elite chests open as before.
+
+### The test (tests/sim/field/boss-chest-wait.test.ts), a clause a test
+
+RED FIRST, MEASURED on 889c5653 (the test alone, the old loop): 5 of 10 red (the boss chest and the war chest
+touched on the kill's tick; the knight who comes inside the wait; the older and the younger chest; the real boss).
+GREEN on 3d923483: 13 of 13. The clauses: the wait lies between the hitstop and the hitstop with the whole fall; the
+one place gives the sum and counts by the readers it is given; a boss chest and a war chest under the knight are
+untouched on the kill's tick and on every tick of the wait and touched on the first tick shown; an elite's chest on
+the tick it drops though a boss died on it; an elite's chest that drops inside the wait at once while the boss's
+still waits; a boss chest and a war chest with no death on record at once; a knight who comes inside the wait and
+one who comes after (four arrivals); the older chest at once and the younger waits; after a Runner that got away at
+once; after the boss that ends a level at once; WITH THE REAL BOSS (the boss's builder's helpers, read only: the
+middle boss of the first level killed with the knight on its place): its own record holds the kill's tick, its
+chest lies under him untouched, and the real field notes the touch exactly at the kill's tick and the wait.
+
+### MEASURED on 3d923483 (tree 361f063d), alone on this machine, 10:44:55 to 11:21:59 AM MT, niced
+
+- plan-values --check: exit 0. tsc --noEmit: exit 0. npm run build: exit 0. skips --check: PASS, 149 of 149 rows.
+- vitest, 209 files (my gate list: tests/sim/rider, tests/sim/field, tests/sim/boss/lords/ipad-lord-camera.test.ts,
+  tests/no-clock.test.ts, tests/engine-math.test.ts, the two picks tests; AND the 67 test files outside my folders
+  that name a chest's touch, drop or opening: `rg -l "touchedChests|chestOpened|chestDropped|chests\.open|
+  firstChestTick|field\.chests" tests`): 208 files passed, 1 failed; 4,172 tests passed, 1 expected fail, 1 FAILED;
+  1,273.27 s.
+- THE ONE RED, another owner's, NOT touched: tests/lands/la5/elite-cards.test.ts l.404, "the Jarl, Slow speed: in the
+  view and between his cards no step of his is longer than a Slow stride (l.299)": expected 0.030005575746548503 to
+  be less than or equal to 0.030001000000000003. GREEN with the field of 071aeb32 in the same tree (48 of 48,
+  MEASURED alone 10:41 to 10:44 AM MT, the cure's file put back after); red twice with the cure (the runs of 10:18
+  and 10:44 AM, the same figure). READ: the land's ride passes a middle boss, the chest is now taken later, and in
+  the moved ride one seen step of the Jarl is 0.0000056 L over a Slow stride. The cause in the Jarl's step is
+  UNKNOWN (not probed: the test and the elites are not mine).
+- replay (node tools/replay.mjs, the 23 stored rides): 17 equal at every checkpoint and at the end; SIX MOVE, each at
+  the first chest of a boss the recorded knight took inside the wait (recorded `beforeChest`, played `livePlay`):
+  replays/la1-5-all-seed-0.json (checkpoint 55 of 143); replays/la7-5-all-seed-0.json (51 of 129);
+  judged/la1-1-none-seed-20261202-phone-upright.json (60 of 114); judged/la1-5-none-seed-20261202-phone-upright.json
+  (102 of 136); judged/la1-5-none-seed-20261202-wide.json (50 of 139);
+  judged/la1-5-none-seed-20261206-phone-upright.json (98 of 111). Not recorded again by me (not mine).
+- picks --check: one new mark, src/sim/field/index.ts l.804 (heldChest); the three old ones as before
+  (src/sim/field/solids.ts l.655; src/sim/rider/stand.ts l.63; tests/sim/rider/lord-helper-stand.test.ts l.13).
+- Disk: 12,565 MB free at the end.
+
+THROWN AWAY, both times named: a whole `npx vitest run` on 7407e33f, started 9:42:25, killed 10:18:16 AM MT at 167 of
+2,679 test files (it ran alone; at that pace about nine and a half hours). In its 167 files: tests/sim/integration
+51 files green; 60 files red under tests/world, tests/ui, tests/data, none under tests/sim (READ: files my sparse
+checkout does not hold; not compared with the base). A gate on 7407e33f (10:18:36 to 10:40:15 AM, the same 209
+files, the same one red) was stopped after vitest for the one place of the figure.
+
+### NOT RUN, UNKNOWN
+
+NOT RUN: the whole npm test (2,679 files; see above), so a test outside my 209 files that rides onto a boss's chest
+inside the wait without naming a chest is NOT found by me; tests/world/floors/giant-chest-after-fall.test.ts (on the
+floors' builder's head e645f3c4, not under me: it then says the new rule, his to turn); the scene's head
+9d46a69b on this rule; replay at the other step rates (--all-rates, --twice); bots; the play proof; a browser.
+UNKNOWN: why the Jarl's one step is longer in the moved ride; whether a boss of five or six death keys should give
+its chest by a figure of its own (the scene's builder's own open point, his PICK in bodies.ts).
+
 ## Dec 10, 2026, 9:33 AM MT: A SECOND CLAUSE OF ROW O1940 (THE IDLE RULE): A SECOND SNARE OF A DROP AT A LET-GO, HELD ON THE REAL LOOP BY A TEST; TESTS ALONE
 
 Branch `agent/rider-field-rows`, over 0c2aafc0c8740a7914137a88d5ce6a6c67dec552 (the lead point of a gliding knight,
