@@ -1,5 +1,17 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 5:08 PM MT, Dec 9: THE LIST, rev 221 HANDED IN: e3c13743c194e9cb803abbfce8ea221f93555427
+
+- HANDED IN by mail to the lead at 5:06 PM MT, the full sha: `e3c13743c194e9cb803abbfce8ea221f93555427` on `agent/phase2-map`, one commit over rev 220 `159b34c0`, `work/OWED.md` alone; pushed 5:06 PM MT (clock read). `src/data/MANIFEST.json` not moved by me.
+- COUNTS (MEASURED by the store's own script, each asserted, and by the maker of the page): 1,272 open of 2,430; nothing 508, the lead 367, another owner 199, Brandon 82, not owed 78, UNKNOWN 36, the data 2; 53 new (O2378 to O2430), 7 closed, 15 under another wait. Page checks MEASURED: the id that is never laid 0 times, no doubled zone word, no bare brace of the maker, no triple quote.
+- A WORD OF MINE SET RIGHT: the block below names "the third giants' painter's mail of 4:40 PM MT": it is the third screens' helper's. The page of rev 221 has it right.
+- KEPT FOR REV 222, seven mails at the hand-in: the third screens' helper's 4:40 PM, the Land 4 team's 4:47 PM, the Land 5 team's 4:48 PM, 5:00 PM and 5:05 PM, the riders' 4:59 PM, the scene's 5:01 PM. The page of rev 221 says three, as it was made: four came while it was generated. PICK: the page was not made again for them. Reason: a page made again for each mail is never handed in; the hand-in says the seven.
+- PICK, NUMBERS GIVEN AHEAD to the Land 5 team, which asked one: O2432 (the seam `hit` of a signature is not told the place a blow comes from; the boss' roles builder's, then the team's read) and O2433 (the question of the plan on the string-mend stagger, his pick left as built, laid under the lead as a question with its pick). O2431 stands for the Land 4 team.
+- THE OWNERS' MAILS of their new rows on nothing went once, low, after the hand-in, each at most ten lines: the enemies' builder, the elites' builder, the riders' builder, the sandbox's prober, the effects' painter, the third screens' helper, the floors' builder, the weapons' helper, the builder of the screens' app, the weapons' builder, the contract's builder, the knight's painter, the scene's builder, the marks' painter, the cards and chests' builder, the boss' builder, the boss' roles builder (what waits on his seams), and the Land 5 team its numbers and the answer on S005 (row O2411, mine).
+- PICK, MY OWN ROW O2411 NEXT IN MY PIECE (RULE 24, 6): the unit of a cue that is a land's track read from the sound's data, or the pick that it stays `game`, after rev 222 is under way.
+- THE SCENE'S LIST: the scene's builder says his list of fallbacks by land stands at 1303b6ab on `agent/scene-dead` with nine ids of the first land, and that my two patterns of 9ba66036 find it (STATED by his mail of 5:01 PM MT; not read by me). His pick of nine ids stands with me: the one id of my ask was an example.
+- Whole `npm test`, tsc, build: NOT RUN. No fetch. Free disk 1,288 MB at 5:06 PM MT (MEASURED).
+
 ## 4:57 PM MT, Dec 9: THE LIST, rev 221: its scope closed, its store built, the page in the making (no hand-in yet)
 
 - THE SCOPE IS CLOSED, MY PICK: forty-one mails of 3:19 PM to 4:39 PM MT, Dec 9, three of the lead's (k201, k202, k203) and thirty-eight of builders; the block below said forty, and the Land 8 team's mail of 4:39 PM MT is the forty-first. Reason: the lead's k203 names things of it for rev 221, and a scope that keeps opening is never handed in.
