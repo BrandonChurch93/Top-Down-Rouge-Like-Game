@@ -207,6 +207,8 @@ let heldWas: { of: Bindings; family: string; held: Bindings } | null = null;
  * player set by that family's words. The app keeps the buttons by the Xbox labels, which "stand for the logical
  * controller buttons" (l.269): a word alone is not a button (the Nintendo's `X` is the north face and the
  * Xbox's the west), so a button set under one family is the same button, by its own word, under another.
+ * PICK (game-plan/GAME-PLAN-settings.md l.54 and l.309 say nothing of a button set before the family of caps
+ * is changed): the button stays, its word changes.
  */
 export function heldIn(bindings: Bindings, family: string): Bindings {
   if (heldWas !== null && heldWas.of === bindings && heldWas.family === family) return heldWas.held;
