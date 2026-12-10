@@ -26,6 +26,21 @@ NOT MOVED by me, each waits on another as written: O520 (the staff's picture, th
 O1336 (a reader of an elite shot's end), O681, O683, O740, O942, O971 (the lead's or Brandon's), O2449, O2499,
 O2519, O2550 (the lead's: a landing or the play review).
 
+THREE MORE whose wait names me, and the remainder of O2449 (written 8:26:11 AM MT, clock read). MEASURED on a
+checkout of main 57b00891, way-out.test.ts and ridge-way-out.test.ts together alone, niced, 8:25:35 to
+8:25:40 AM: 2 files, 95 passed, 0 failed.
+
+| row | found | the test of main and its line | left |
+|---|---|---|---|
+| O644 a warning that outlives its body | MET for the elites' half | way-out.test.ts l.281 to l.383 (Ashen Finality, BUILD-31, 7d: l.306, l.319, l.347, l.363, l.383), 83 passed | the frame's side, the enemies' builder's |
+| O1586 the ride of T48 | MET for my half | 5da759ce and fbc8af8b under main by ancestry | the rider's own join and whole run, not mine, NOT RUN by me |
+| O970 the three mends | MET for my mend | O1085 landed, bf1d654d under main; ridge-crest.test.ts l.143 to l.208 | the lords', the weapons' helper's, D's own entry |
+| O2449's remainder, the Pack Snarl's three names | NONE of mine as it stands | no view gives a list of them; typed in cards.ts l.226, held to the card's When line by rallies.test.ts l.177 to l.189 (NOT RUN in this entry) | asked of the data's builder in one line, not waited on |
+
+A SLIP, owned: my two mails to the keeper are headed 8:24 AM and 8:26 AM with the clock read at 8:23:53 and
+8:25:40; each names its reading beside the stamp, but the minute was rounded ahead. From here the stamp is
+the minute read, not the next.
+
 Said to the keeper in one mail at 8:24 AM (clock read at 8:23:53).
 
 ## ELITES 65: three old rows of the app's builder read on main for the keeper (Dec 10, 2026, 8:20 AM MT, clock read)
