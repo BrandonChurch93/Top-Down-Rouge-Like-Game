@@ -225,6 +225,25 @@ export function flinchTicks(): number {
   return ticksOf(settingNumber('boss_flinch_s'));
 }
 
+/**
+ * THE TICKS FROM THE DEATH OF A BODY OF A FIGHT TO THE FIRST TICK ITS LAST DEATH PICTURE IS PALER (the lead's
+ * sc173 of Dec 10, 2026, 8:47 AM MT: "the chest is shown from the fade of the last death picture"): the
+ * hitstop and the fall less one key, and the tick after (at the tick the fade begins the picture is still
+ * whole: src/world/bodies/big/big.ts, deathStrength), by the plan's two lines (game-plan/ENEMIES-bosses.md l.223, "0.12 s of hitstop ...
+ * then the body falls and fades in 1.0 s"; l.231, "after the 0.12 s hitstop the four keys take 0.25 s each
+ * of the 1.0 s fall and fade") and the data's three names, each in whole ticks as the big bodies' painter
+ * counts them (src/world/bodies/big/plan.ts).
+ * PICK (the scene is told no key count of a body, and the painter's own first tick of the fade is not said
+ * to it: src/world/bodies/big/big.ts, deathShares, by a body's own count of death keys): the plan's own
+ * four keys for every body of a fight. It is the painter's tick for a body of three or four keys; for one
+ * of one or two it is later than his (the chest comes while the body pales), for one of five or six
+ * earlier by a part of a key (asked of the giants' painter: a word of the world for a look's own tick).
+ * To undo: the painter's word here, by the look.
+ */
+export function deadFightLastKeyTicks(): number {
+  return ticksOf(settingNumber('boss_death_hitstop_s')) + Math.max(0, ticksOf(settingNumber('boss_death_fall_s')) - ticksOf(settingNumber('boss_death_key_s'))) + 1;
+}
+
 /** The ticks a dead body of the form `form` stays on the scene's list. */
 export function deadBodyListedTicks(form: Enemy['form']): number {
   return FIGHT_FORMS.includes(form) ? deadFightBodyListedTicks(form) : ticksOf(deadBodyListedS());

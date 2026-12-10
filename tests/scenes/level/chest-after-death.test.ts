@@ -34,7 +34,10 @@ const RING_CHEST = 'chest';
 const LATE = 0.9;
 
 /** The ticks from a fight's body's death to the tick its last death picture begins, by the plan's two lines and the data's three names. */
-const WAIT = ticksOf(settingNumber('boss_death_hitstop_s')) + ticksOf(settingNumber('boss_death_fall_s')) - ticksOf(settingNumber('boss_death_key_s'));
+// The tick after the last key begins: at the tick the fade begins the painter's picture is still whole
+// (src/world/bodies/big/big.ts, deathStrength), so the first paler picture is the next (moved by one tick in
+// the cure's sha, on the floors' builder's measure of the stored ride, tests/world/floors/giant-chest-after-fall.test.ts).
+const WAIT = ticksOf(settingNumber('boss_death_hitstop_s')) + ticksOf(settingNumber('boss_death_fall_s')) - ticksOf(settingNumber('boss_death_key_s')) + ticksOf(1) / ticksOf(1);
 
 let painted = false;
 /** The dead are listed for a painter alone (model.ts, the bodies that died): one stands in for every body. */

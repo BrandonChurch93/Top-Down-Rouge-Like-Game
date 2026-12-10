@@ -10,7 +10,7 @@
 import { hashUnit } from '../../core/rng';
 import { atan2 } from '../../core/math';
 import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
-import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, Barrier, BossFight, Bounds, ChestSource, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, STATUS_THAWED, MAELSTROM_LOOK, MAELSTROM_SHATTER, MAELSTROM_SHATTER_SHAPE, MAELSTROM_SHATTER_ID_FROM, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, PATCH_FADE_LISTED, SHOW_RUNS_OUT, SHOW_RUNS_OUT_WHEN, deathBurstTicks, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, edgeMarkerInsetsL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
@@ -19,7 +19,7 @@ import {
 import type { BoardBox, CastDisc, DrawItem, ItemKind, RingGate, RingLook, SparksLie } from './kinds';
 import { hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
-import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, PART_FORM, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarRim, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
+import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, FIGHT_FORMS, PART_FORM, POSE_ALOFT, POSE_UNDER, deadFightLastKeyTicks, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarRim, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { drawnTopOver, figureTopOver, laidBoxOf, laidStrongest, lowUnder, paintedBoxOf, topOver, turnedBoxOf } from './measure';
 import type { LaidBox, PaintedBox } from './measure';
 import type { WorldPainter } from '../../contracts/world';
@@ -76,6 +76,8 @@ type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
 const OVERLAY_REVIVE: NonNullable<State['run']['overlay']>['kind'] = 'revive';
 /** A chest's panel, by the contract's own word (types.ts, ChestOverlay.kind): the bar under the mount and the facing mark rest under it (mountBarHidden). */
 const OVERLAY_CHEST: NonNullable<State['run']['overlay']>['kind'] = 'chest';
+/** An elite's chest, by the contract's own word (types.ts, ChestSource). */
+const CHEST_OF_ELITE: ChestSource = 'elite';
 /**
  * The marks of an event that carry the bit `reduceMotion` while the option is on: the ones a painter moves.
  * The two rings the model lays itself (the going's cue and the coming's) carry it too, where they are laid:
@@ -884,6 +886,31 @@ export class SceneModel {
    * of, by the lead's order fx57 (b). The fallback of that row and the list as it was are the two other words.
    */
   sparksLie: SparksLie = SPARKS_LIE.withBody;
+  /**
+   * A FIGHT'S CHEST IS SHOWN FROM THE FADE OF THE LAST DEATH PICTURE (the lead's sc173 of Dec 10, 2026, 8:47 AM
+   * MT, on the giants' painter's finding on the stored ride la1-1-none-seed-0: "the chest of the first giant
+   * is drawn in front of his boots from the first step of his death, while he still stands and flinches ...
+   * the chest is shown from the fade of the last death picture; the rules own moment of the drop
+   * unchanged"). The plan names the drop (game-plan/GAME-PLAN-systems.md l.68, "each drops a chest when
+   * killed"; ENEMIES-bosses.md l.223 and l.231, the death's times) and no line names the tick a chest is seen.
+   * The chests a painted body of a fight dropped as it died, each with the tick it is first listed
+   * (bodies.ts, deadFightLastKeyTicks) and the place of its drop: not listed before, and the ring of its
+   * drop begins with it.
+   * PICKS, each inside the scene's list:
+   *  - WHICH CHESTS: one of a boss or a war chest (ChestSource), where a body of a fight (bodies.ts,
+   *    FIGHT_FORMS) that a painter answers for is killed in the same tick. A body no painter answers for
+   *    plays no death (the burst is its death): its chest is listed at the drop. An elite's is listed at the
+   *    drop as before: the scene is told no time of an elite's death but how long it is listed.
+   *  - THE RING goes with the chest (the cue of a chest round nothing, spent before the chest is seen,
+   *    says nothing): it is born the tick the chest is first listed, its life as ruled. A chest taken
+   *    before it is shown lays none.
+   *  - ASKED ONCE, at the drop, of the painters registered then.
+   * To undo: `chestAfterDeath` off.
+   */
+  chestAfterDeath = true;
+  private readonly chestsHeld: { id: number; from: number; x: number; y: number }[] = [];
+  /** The events of the tick in hand (tick), for a case that must read another event of its tick. */
+  private tickEvents: readonly SimEvent[] = [];
   /** The items of the bodies with a health mark in the picture being listed (list, the health marks): by a body's id, his own item as his painter is handed it. */
   private readonly barBodies = new Map<number, DrawItem>();
   /** How far over its place the top of the health mark of each body is in the picture being listed, in L (list, the health marks and the rows of status marks): by a body's id. */
@@ -1264,6 +1291,7 @@ export class SceneModel {
   /** Forget everything of a run. */
   reset(): void {
     this.cued.length = 0;
+    this.chestsHeld.length = 0;
     this.letHiddenGo();
     this.letBarsGo();
     this.barsCamOn = false;
@@ -1720,7 +1748,10 @@ export class SceneModel {
       this.ringSeen = { id: fight.fight, x: at.x, y: at.y, r: fight.ring.r, gates: gatesKept(this.ringSeen, fight.fight, fight.ring.gates) };
       this.ringDiedAt = -1;
     }
+    this.tickEvents = events;
     for (const e of events) this.onEvent(state, e);
+    this.tickEvents = [];
+    this.showChests(state);
     // The Badger's hoof dust (kinds.ts, RING_HOOF_DUST; hoof-dust.ts): one kick where the stride fell, for one
     // stride of the gallop. Its place, its size and its facing are the knight's own of this tick and are
     // never moved after. Asked once of a tick of the rules: a tick the scene is told again while the world
@@ -2282,7 +2313,10 @@ export class SceneModel {
         // PICK (no plan line gives this cue a length): the sum of the scene's two own lengths (standin-style.ts,
         // LIFE_S.burst and LIFE_S.ring), which is the 39 ticks asked at the rules' 60 steps a second; a sum of
         // two names moves with them and types no number. To undo: drop the last argument.
-        this.ring('chest', e.tick + this.stoodBefore, e.pos.x, e.pos.y, this.loose * RATIO.chest, false, this.life.burst + this.life.ring);
+        // A chest a painted body of a fight dropped as it died waits for the last picture of that death
+        // (chestAfterDeath): its ring is born with it (showChests).
+        if (this.chestWaits(e)) this.chestsHeld.push({ id: e.id, from: e.tick + deadFightLastKeyTicks(), x: e.pos.x, y: e.pos.y });
+        else this.chestRing(e.tick, e.pos.x, e.pos.y);
         break;
       case 'bossBeat': {
         // The Ogre's shuffle step (kinds.ts, RING_SHUFFLE_DUST: the effects' painter's row of Dec 7, 2026,
@@ -2773,6 +2807,45 @@ export class SceneModel {
       if (kept) stand(fx, fx.x + fx.ox, held(fx.x + fx.ox, fx.y + fx.oy, box), box);
     }
     born.length = 0;
+  }
+
+  /** The ring of a chest that drops, born at the tick `tick` of the rules. */
+  private chestRing(tick: number, x: number, y: number): void {
+    this.ring('chest', tick + this.stoodBefore, x, y, this.loose * RATIO.chest, false, this.life.burst + this.life.ring);
+  }
+
+  /** Whether the chest of this drop waits for the last picture of a death (chestAfterDeath): a painted body of a fight is killed in its tick. */
+  private chestWaits(e: Extract<SimEvent, { type: 'chestDropped' }>): boolean {
+    if (!this.chestAfterDeath || e.source === CHEST_OF_ELITE) return false;
+    for (const k of this.tickEvents) {
+      if (k.type === 'enemyKilled' && k.tick === e.tick && FIGHT_FORMS.includes(k.form) && lookFor('enemy', bodyLook(k.body).id, k.form)) return true;
+    }
+    return false;
+  }
+
+  /**
+   * The chests that waited and are due at this tick (chestAfterDeath): each is let go, and the ring of its
+   * drop is born now. One taken or gone meanwhile is let go with no ring.
+   */
+  private showChests(state: State): void {
+    const held = this.chestsHeld;
+    if (held.length === 0) return;
+    const tick = state.clock.tick;
+    let kept = 0;
+    for (const h of held) {
+      let lies = false;
+      for (const c of state.field.chests) if (c.id === h.id && !c.opened) lies = true;
+      if (!lies) continue;
+      if (tick < h.from) held[kept++] = h;
+      else this.chestRing(tick, h.x, h.y);
+    }
+    held.length = kept;
+  }
+
+  /** Whether a chest is not yet shown at the moment `at` of the rules' ticks (chestAfterDeath). */
+  private chestHidden(id: number, at: number): boolean {
+    for (const h of this.chestsHeld) if (h.id === id) return at < h.from;
+    return false;
   }
 
   /** A ring of the scene's own. `life`: its ticks, the ring's one life where none is said (the chest's alone says one). */
@@ -4115,6 +4188,8 @@ export class SceneModel {
     }
     for (const c of state.field.chests) {
       if (c.opened || !seen(c.pos.x, c.pos.y, this.loose)) continue;
+      // One a dying body of a fight dropped is listed from the last picture of that death (chestAfterDeath).
+      if (this.chestHidden(c.id, now + a)) continue;
       const it = this.item('chest', c.id, c.pos.x, c.pos.y, this.loose);
       it.form = c.source;
       if (c.touched) it.flags |= FLAG.set;
