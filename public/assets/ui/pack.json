@@ -571,8 +571,8 @@
     },
     {
       "file": "kit/cap.small.webp",
-      "bytes": 83994,
-      "sha256": "e3d30b5a69eaf1b63c1d572afd16a9deeb1ac44cb74ecfb549bcaf8cd8224582",
+      "bytes": 21974,
+      "sha256": "4038446bc7f42ac3b76c489a81050ab7fd47aa1d3a8821adb80628dd7e58c3c7",
       "hold": "over"
     },
     {
@@ -583,8 +583,8 @@
     },
     {
       "file": "kit/cap.trigger.wide.webp",
-      "bytes": 509968,
-      "sha256": "c4b56f2918f548508cdb3ba847a5d718fdac75ba6e5b49f6ca0f6db7ede27c1a",
+      "bytes": 27856,
+      "sha256": "514d3542678abb0eb53a8c98b4ce37ee39ea41ede5c0fb437d86470e021005c3",
       "hold": "over"
     },
     {
@@ -697,8 +697,8 @@
     },
     {
       "file": "kit/flourish.rule.webp",
-      "bytes": 39288,
-      "sha256": "5d5956dde8041c23af2558d584752ea8a695e884f7912c925db928e912afc9e5",
+      "bytes": 22412,
+      "sha256": "97eac516f427450ac8999779da405b75cd5c1dfd37e32b476d9380ebe29cc870",
       "hold": "over"
     },
     {
@@ -1411,14 +1411,14 @@
     },
     {
       "file": "kit/pips.square.empty.webp",
-      "bytes": 71826,
-      "sha256": "a6aa3e6e953e5dec5ada7141a53a6c9655f894e18e9fbe3f3ae66e97c7c133bb",
+      "bytes": 2542,
+      "sha256": "529a39355134e79dd539147d76aeb71141595da28fb3632d5d5a0539f2676bb0",
       "hold": "over"
     },
     {
       "file": "kit/pips.square.filled.webp",
-      "bytes": 86626,
-      "sha256": "98fee41bd5a1440af3ad500a262f75b810163d872a3a71e688b4839987ebc563",
+      "bytes": 3196,
+      "sha256": "a0ec8280b4deb7751fbdeeb46d84d853d4cbccf79a25095b6429ea44e38ac6db",
       "hold": "over"
     },
     {
@@ -1567,8 +1567,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 348098,
-      "sha256": "d56c722dc8e45451dc5b2d7da82b2c3f74d4007ccfd80ed6c6ee0b4b332354cb"
+      "bytes": 351564,
+      "sha256": "513782a5c8d856523fe1fac39605a246bcb5db45bc745e0cacc15044efaff860"
     },
     {
       "file": "kit/ribbon.card.png",
@@ -2366,8 +2366,8 @@
       "sheet": 59,
       "x": 0,
       "y": 0,
-      "w": 386,
-      "h": 208,
+      "w": 190,
+      "h": 103,
       "from": [
         "assets-src/ui-kit/original/cap.small.cap.webp"
       ]
@@ -2386,8 +2386,8 @@
       "sheet": 61,
       "x": 0,
       "y": 0,
-      "w": 1405,
-      "h": 462,
+      "w": 312,
+      "h": 102,
       "from": [
         "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png"
       ]
@@ -2576,8 +2576,8 @@
       "sheet": 80,
       "x": 0,
       "y": 0,
-      "w": 1185,
-      "h": 72,
+      "w": 791,
+      "h": 48,
       "from": [
         "assets-src/ui-kit/original/redraw/flourish.rule.png"
       ]
@@ -3766,8 +3766,8 @@
       "sheet": 199,
       "x": 0,
       "y": 0,
-      "w": 236,
-      "h": 239,
+      "w": 40,
+      "h": 40,
       "from": [
         "assets-src/ui-kit/original/pips.square_empty.webp"
       ]
@@ -3776,8 +3776,8 @@
       "sheet": 200,
       "x": 0,
       "y": 0,
-      "w": 236,
-      "h": 238,
+      "w": 40,
+      "h": 40,
       "from": [
         "assets-src/ui-kit/original/pips.square_filled.webp"
       ]

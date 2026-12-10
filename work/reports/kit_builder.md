@@ -5,6 +5,50 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 132, THE PICTURE MEMORY: FIVE PICTURES HELD OVER A RIDE SHIP AT THEIR WIDEST DRAW; CURE 2 DROPPED; THE APP BUILDER'S JOIN READ AND RUN; THE PACK CURE OF THE DISK (written 5:32 AM MT by the clock, Dec 10, 2026); measured sha 1ae050fb5fe240932133ee48935aec0b3c911d5a, the handed sha is its one child with this block alone
+
+STANDING, as before: no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in (it ran, exit 0: 133 files, 59,826,956 B loaded, whole).
+
+THE ORDER: the lead's kt31 (2:18 AM MT), kt33 (2:55 AM), kt34 (3:33 AM: cure 1 YES, "taken as the trims of Dec 5 were"; the pips "taken as a working look; by the guard nothing of it is called finished before the look sample is approved"; tooltip.pointer left out stands; cure 2 dropped stands).
+
+WHAT THE HEAD HOLDS, over b8a3a66a (KIT 131), main c0a13e39 under it (NOT 817cc4b7, NOT 57b00891):
+- 06c55184 THE RED: tests/world/kit/ui_kit.memory.test.ts, 3 failed of 4, kept in `assets-src/ui-kit/red/KIT 132 five pictures held over a ride ship as cut and not at their widest draw, 3 failed of 4 on b8a3a66a, before the cure.txt`.
+- 55e86e90 THE CURE: `pipeline/art/ui_kit.trim.mjs` (`HELD_OVER`, `--only`), trim/asked.json and trim.json (5 rows more), the five trimmed pictures, the lossless index and two files, `src/ui/part-edges.json` by the helper's own tool (the one file outside my folders).
+- 1398b8c1 THE PACK, public/assets/ui alone: cap.trigger.wide 1405 x 462 to 312 x 102, pips.square.empty and .filled to 40 x 40, cap.small 386 x 208 to 190 x 103, flourish.rule 1185 x 72 to 791 x 48; 3,709,160 B loaded as cut, 370,248 B after.
+- 762da835 THE SHEET (`assets-src/ui-kit/proof_memory.py`, the sheet under proof/) and the recipe's block.
+- 1ae050fb A RED OF MY OWN, CURED: tsc on 762da835 exits 1 with three TS2352 lines of the memory test (its type asked a `sources` the built kit does not carry); the output as it came in `assets-src/ui-kit/red/KIT 132 tsc names three conversions in the memory test, exit 1 on 762da835, before the cure.txt`; the cure is one word of the type.
+
+PAINTED PIXELS MOVE (the lead's term was "no painted pixel moves; if one would, stop and say so": said at 3:22 AM, taken by him at 3:33 AM on his look of the sheet). MEASURED by the script, which proves every pair laid differs: 16 pairs of the game's stills, 146,369 px differ in all, the most in one still 17,636, the largest step of a channel 158 of 255.
+
+MEASURED ALONE on exactly 1ae050fb, nothing beside any run, Dec 10:
+- 4:50 to 5:14 AM MT: tsc 0; 36 checks exit 0 (kit --check "257 parts on 255 pictures, 7 by code, 0 lacking, 260 files, 28969083 bytes, whole"; trim --check 60 trimmed, whole; base table, owed, part-edges, every maker's --check, skips); my 56 files one by one (tests/engine-math, tests/no-clock, the 54 of tests/world/kit): 393 passed, 0 failed, 15 expected fail, 0 skipped.
+- KNOWN RED, word for word, not mine: `node src/app/doorways/picture-memory.mjs --check` exits 1, "picture-ledger: FAIL  pipeline/PICTURE-MEMORY.tsv is not current: make it again" (its keeper makes it anew at the join, not I).
+- THE PEAK OF THE PICTURE MEMORY by that tool: 293.7 MB of 300 before (on b8a3a66a and on the join d20f0235), 289.6 MB after (on 1ae050fb): 4.1 MB of room won; played 248.5 of 290, unmoved.
+- 5:15 to 5:19 AM: the 28 others that read the kit: 438 passed, 2 failed, 3 skipped (tests/ui/boxed-plates). The two, word for word, known since KIT 131 and cured by the third helper's 440bf727, which this head does not hold: "panel.frame: expected 13.29 to be close to 14.802083333333334", "panel.frame left: expected 13.29 to be close to 14.5" (tests/ui/binders/codex_bestiary.test.ts).
+- 5:19 to 5:31 AM: tests/tools/parts, 8 files: 63 passed; `npm run parts -- --check` exit 0; `npm run marks` exit 0, its last line begins "marks: PASS  1176 pictures read of this tree (1151 named by a row of ASSETS.md, 25 with no row)"; `npm run build` exit 0.
+- NOT RUN: npm test whole, the page check, anything of tests/ui, tests/app, tests/doorways beyond the 28.
+- THROWN AWAY, both times named: the run begun at 3:22 AM on 762da835 and stopped by me at 3:27 AM to read the join; the run of 4:23 to 4:48 AM on 762da835, whole (56 files, 393 passed) but its tsc was red, so its head is not the measured one; the 28 others begun on 762da835 at 4:48 AM, stopped for the cure.
+
+DOES A RIDE'S HASH OR src/data/MANIFEST.json MOVE: no file of src/data moves; the one file of src/ is src/ui/part-edges.json. No hash of a ride was computed by me (UNKNOWN beyond that).
+LANDS TOGETHER WITH: nothing; it stands on b8a3a66a alone. At the meeting with the join d20f0235 and with main, by the lead's kt36: the kit's makers run with --check on the joined tree, and a made file is made anew only where a check fails; pipeline/PICTURE-MEMORY.tsv is its keeper's.
+
+THE SEVEN FILES OF THE PACK THAT MOVE, sha256 and bytes (the rows of ASSETS.md are the lead's pen):
+- public/assets/ui/kit/cap.small.webp 4038446bc7f42ac3b76c489a81050ab7fd47aa1d3a8821adb80628dd7e58c3c7, 21,974
+- public/assets/ui/kit/cap.trigger.wide.webp 514d3542678abb0eb53a8c98b4ce37ee39ea41ede5c0fb437d86470e021005c3, 27,856
+- public/assets/ui/kit/flourish.rule.webp 97eac516f427450ac8999779da405b75cd5c1dfd37e32b476d9380ebe29cc870, 22,412
+- public/assets/ui/kit/pips.square.empty.webp 529a39355134e79dd539147d76aeb71141595da28fb3632d5d5a0539f2676bb0, 2,542
+- public/assets/ui/kit/pips.square.filled.webp a0ec8280b4deb7751fbdeeb46d84d853d4cbccf79a25095b6429ea44e38ac6db, 3,196
+- public/assets/ui/kit/register.json 513782a5c8d856523fe1fac39605a246bcb5db45bc745e0cacc15044efaff860, 351,564
+- public/assets/ui/pack.json e50fc1e1ee870a03857f804982cf37d3a45a6e8de35bbead1e7c8eeceea64063, 132,698
+
+THE APP BUILDER'S JOIN d20f023504581e71a9ab2c1cd47a25ff48c2b260, fetched once by its id (kt29), run alone 3:42 to 4:22 AM MT, checked out detached: tsc 0; my 36 checks exit 0 and picture-memory --check PASS (peak 293.7 of 300); my 55 files 389 passed, 0 failed, 15 expected fail; the 28 others 444 passed, 0 failed, 3 skipped; tests/tools/parts 63 passed; parts --check exit 0. Not one file of my folders moves between b8a3a66a and it (git diff of the two trees). NOT RUN on it: build, marks.
+
+THE DISK: the fetch of the join took the free space from 1,074 to 821 MB, under the floor of 900; I stopped and said so. By the lead's kt34 the prober's k1-pack-cure.sh (sha256 2a906fece29c863fd2fbfb067623baa7ae67b51af71edd7ac908c7e69c2a9f26, read before the run) ran alone 3:37 to 3:39 AM, exit 0, "PROVEN ...", no KEPT WHOLE, no STOP: 821 MB free to 14,584; .git 13,716 MB to 206. Against its term 2 and said to both: a local line proof/kit of Dec 3 (10 trial merges, never pushed, no trailer) was there; its 55 objects all stand after. What came back by itself after: the checkout of the join 548 MB (14,584 to 14,036); the first plain commit (1ae050fb) NOTHING (14,032 before, 14,032 after, no new pack); between the end of the 28 others and the build's start 1,282 MB (14,032 to 12,750: the parts tests, parts --check and marks ran there; which of them asked is UNKNOWN); the build 153 MB of dist and its own.
+
+A SLIP OF MINE: the stamp "3:34 AM" on my mail to the prober was typed without a clock read; the clock read 3:33 AM a moment after.
+
+NOT DONE: the app builder's ask of 5:29 AM (one commit of mine over his 3f875a44 with the register and the ledger made anew); O2616 (the keeper's row of 4:33 AM, after this head); KIT 124 and KIT 125 over a newer main.
+
 ## KIT 131, THE ONE HEAD FOR THE ROUND AFTER THE THIRD: KIT 129 (7f11d16a) JOINED WITH KIT 127'S CHILD (78d6e9ed), KIT 130 UNDER IT, AND THE TWO GLYPHS KEPT BY CODE (written 2:47 AM MT by the clock, Dec 10, 2026); measured sha e8d76dc6b93f73fab7c267c2aa60af9a3a5d29cb, the handed sha is its one child with this block alone
 
 ORDERED by the lead's kt28 (2:02 AM MT) and kt29 (2:04 AM MT, my pick taken): one head of mine, 7f11d16a merged with 78d6e9ed, the three crossing files closed by my makers; icon.arrow and icon.plus kept as drawn by code, a failing test first, on that line; KIT 130 rides under it. It takes the place of fe702a5d in the list of the round after. STANDING, as before: no test of npm test holds BASE-TABLE.md; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in and was run here (exit 0).

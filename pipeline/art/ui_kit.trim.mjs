@@ -5,6 +5,8 @@
 // again from their 1254 px takes at their widest draw, in the trims' rev: free and exact").
 //
 //   node pipeline/art/ui_kit.trim.mjs            writes assets-src/ui-kit/trim/asked.json
+//   node pipeline/art/ui_kit.trim.mjs --only kit/<file> ...   writes the rows of these files alone into the plan as
+//                                                it stands; every other row stays as it is
 //   node pipeline/art/ui_kit.trim.mjs --check    writes nothing; exit 1 where a trimmed or recut picture is drawn
 //                                                larger than it is cut in some window, or the made pictures are
 //                                                not those of asked.json
@@ -152,13 +154,24 @@ const MASKED = 'a track with a well\'s mask: its well was ruled pixel by pixel, 
  */
 export const MEASURED_AS_CUT = {};
 /**
+ * THE PICTURES HELD OVER A RIDE THAT ARE TRIMMED BY THE SAME PLAN (KIT 132; the lead's mail kt31 of Dec 10, 2026,
+ * 2:18 AM MT, on the prober's reading of the picture memory: its peak is a sum of worst cases with 1.6 megabytes of
+ * room, and a picture held `over` counts whole in it): each is cut far larger than any window draws it, and is
+ * reduced once to its widest draw of every window, by the plan of its kind. Named by the file the plan reads (a
+ * picture let go at a land's load ships as the lossless WebP of the PNG named here, the same pixels).
+ * LEFT OUT OF THE LEAD'S LIST, MY PICK: kit/tooltip.pointer.webp. Its elements carry a `rotate` the composer does
+ * not turn by today (src/ui/compose.ts `TURNING_PARTS`: "`tooltip.pointer` and `path.dash` carry a turn in the
+ * committed files too and stay as they were"), so its widest draw is not settled; it is 207,452 bytes as cut.
+ */
+export const HELD_OVER = ['kit/cap.trigger.wide.png', 'kit/pips.square.empty.webp', 'kit/pips.square.filled.webp', 'kit/cap.small.webp', 'kit/flourish.rule.png'];
+/**
  * A PICTURE OUTSIDE THE BASE THAT IS TRIMMED BY THE SAME PLAN (KIT 36): the square tick badge is a plate made of
  * its take as the tool drew it, 1151 by 1061 px (assets-src/ui-kit/pieces/make.py), held with the menus, and the
  * page draws it no taller than a small part of that. Shipped whole it would be loaded at more than four megabytes
  * and laid many times smaller than it is cut; it is reduced once, by the plan of a plate (its height a whole px,
  * each cap and its run made by itself), to its widest draw of every window.
  */
-export const BESIDE_THE_BASE = ['kit/badge.iron.png'];
+export const BESIDE_THE_BASE = ['kit/badge.iron.png', ...HELD_OVER];
 /**
  * THE PICTURES SHIPPED WITH A SHORT RUN (the megabytes of the base; the lead's ruling of Dec 6, 2026, 5:18 AM MT:
  * "yours by way (a), one picture a commit, red first, each after ONE sheet with the short cut beside the whole in
@@ -399,7 +412,15 @@ async function main(argv) {
     return;
   }
   if (!check) {
-    const { asked } = await planOfKit(ROOT);
+    const planned = (await planOfKit(ROOT)).asked;
+    // --only <file> ...: the plan as it stands, with the rows of these files alone taken from the plan made now. So a
+    // picture that stands trimmed is not made again because the measure would today ask another size of it (what
+    // reads well as it is stays; `--check` says which those are and holds that none lies under its widest draw).
+    const only = argv.includes('--only') ? argv.slice(argv.indexOf('--only') + 1) : null;
+    if (only !== null && (only.length === 0 || !existsSync(path))) throw new Error('--only: name the files of the plan to write, on a plan that stands');
+    for (const f of only ?? []) if (!Object.hasOwn(planned.rows, f)) throw new Error(`--only ${f}: the plan made now holds no row of it`);
+    const stands = only !== null ? JSON.parse(readFileSync(path, 'utf8')) : null;
+    const asked = only === null ? planned : { ...stands, rows: Object.fromEntries(Object.entries({ ...stands.rows, ...Object.fromEntries(only.map((f) => [f, planned.rows[f]])) }).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) };
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, json(asked));
     const files = Object.values(asked.rows);
