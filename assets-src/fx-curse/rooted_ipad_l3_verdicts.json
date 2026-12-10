@@ -1,0 +1,17 @@
+{
+ "by": "the effects' painter's eye on every cell at true size, Dec 10, 2026 (STATED, not measured); the page is this line's own head 6b73ea0c over main 57b00891 (the Crimson Oath's cells of 63582107, between which nothing moved but a script of this folder); the rides are kept alive by the script (start.keptAlive), so the knight's bar may read empty where he would have fallen: no fault of the game; what lies over him on a step is READ from the scene's own list (over_him.mjs --level LA1.3, steps 44680, 45266 and 20734), not guessed from the picture",
+ "rows": {
+  "knight_lance|LA1.3|evolved|capsule": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: Sunderlance on the iPad on level 3, the knight and the horse read whole over the couch's fire in all four ways; right and left it runs out from under the horse, down it leaves below his bar, up it rises from behind his plume. NOT of the fire, seen with it and READ from the scene's list: to the right three sparks of frozen Battering Rammers that stand behind him are listed OVER him and two show on his plume and his cloak; up the screen the death bursts of two Gargoyle Hounds that died at his place are listed over him (the grey puff on the horse's head), with the heal's ring and the damage numbers (the numbers' layer). The sparks' and the bursts' order is the scene builder's row of fx57, held by his 927a63be, not landed. The cut of the Crimson Oath this ride also carries is listed over him and does not wash him, its bright edge beyond him; the blue glints at the hooves are gems taken up at his place, listed under him. Slight, as before: the fire leaves from the hooves and not from the lance's point (one thing reads as another)."
+  },
+  "greatsword|LA1.3|evolved|sector": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: Crimson Oath on the iPad on level 3, the white cut stands beyond the knight and the horse in all four ways; up the screen his plume and the lance's point stand before it. ['greatsword','sector'] is not in the scene's list and none is wanted. NOT of the cut, seen with it and READ from the scene's list: up the screen the two pale yellow bands on the ground are the Holy mutation's lines (mutation_holy, boxes), listed under him; the blue glint at the hooves is a gem taken up at his place, listed under him."
+  },
+  "greatsword|LA1.3|evolved|turn": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: the whole turn in the larger cell, the pale round of the cut lies on the ground about him and does not wash him; the bright edge stands at the reach's end, beyond him. Slight: the round's pale fill is one even wash (flat material)."
+  }
+ }
+}

@@ -1,5 +1,44 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 10:03 AM MT: SUNDERLANCE AND CRIMSON OATH ON THE IPAD ON LEVEL 3 (one leaf, no take; the knight reads whole in all nine cells; a cure of the moments' script)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): a working look; nothing here is called finished or judged.
+
+READ: the lead, 9:50 AM (fx59: ed1d71da is in the round that began 9:37 AM, its cut made 9:45 AM; fx60 6b73ea0c rides with my next head in the round after; the giants painter's b2c81cf3 builds only over mine and goes in the round after too; src/world/index.ts l.28 and l.29 stay as they are; the spurts that hang in the air after the body has faded are the first to cure after the look sample; the chest through the fading body is ruled today: the scene shows it from the fade, the touch waits. No answer owed).
+SENT: fx60 to the lead, 9:49 AM (6b73ea0c in the place of ed1d71da; three leaves); a line to the keeper, 9:49 AM.
+
+THE ROW I TOOK (rule 24 (6)): the next of my NOT DONE list that waits on nothing: Sunderlance and Crimson Oath on the iPad on level 3. (The Fireball's rows, the Bell's other windows and the shatters' other windows all show a pair whose order the scene builder's 927a63be moves; main was 57b00891 still at 9:47 AM.)
+
+WHAT WAS MADE (no code of the game moved; `assets-src/fx-curse` alone):
+- two rides of the real rules on the iPad on level 3 (scratch): the Lance 51,018 steps, Sunderlance from step 44,183; the Greatsword 47,529 steps, Crimson Oath from step 19,818; both end with the route clear.
+- nine cells at true size of the page of this head (the Lance's of 6b73ea0c, the Greatsword's of 63582107, between which only `rooted_moments.py` moved: the sheet's own proof reads that), one leaf: `assets-src/fx-curse/proof/Dusk Knight - The shapes rooted at the knight in the game, the evolved forms on the iPad on level 3, Sunderlance, Crimson Oath - main 57b00891 - 1938x1943.jpg` (1,656,657 B), its record `proof/rooted-ipad-level-3.measures.json`, the eye's lines `rooted_ipad_l3_verdicts.json`.
+- `rooted_moments.py`: a cut that is a whole turn is never taken as one of the four ways (the cure below).
+- `rooted_sheet.py`: takes ONE window (a leaf four cells broad, the title fitted); `--floor` for the level's words. `over_him.mjs`: `--level`.
+
+A FAULT OF MY OWN SCRIPT, FOUND BY LOOKING AND CURED: the first stills of the Greatsword gave four cells, and the cell of the way up showed the WHOLE TURN in the small cell, with no cell for the turn. Cause, MEASURED on the moments: the rules write a direction into a whole turn too (270 degrees here), and the script took the earliest sector within 15 degrees of each way, the whole turn among them. Cure: `is_whole_turn` keeps such a cut out of the four ways. After it: up the screen at step 20,734 (15 degrees off), the turn at step 19,821 in the larger cell. The Lance's moments are the same before and after (MEASURED: the two files equal). THE LEAVES MADE BEFORE: in their records no cell of a way stands on the step of its turn (MEASURED: rooted-evolved.measures.json, 15 cells of the Greatsword; rooted-ipad-sideways.measures.json, 18); whether a LATER whole turn stood in a way's cell there is UNKNOWN (the records hold no shapes, and the scans are gone). They are not made again.
+
+MEASURED by the sheet's script: 9 cells in 3 rows on 1 leaf; no two cells equal pixel for pixel; every cell of the page of the head named, its tree clean, at the step and tick its line says; every cell as large as its cut (320, the turn 480), pasted at that size.
+
+WHAT THE EYE SAYS (STATED; every cell looked at at true size, two at three times its size): THROUGH HIM: NO in all three rows.
+- Sunderlance: whole over the couch's fire in all four ways (right and left it runs out from under the horse, down it leaves below his bar, up it rises behind his plume).
+- Crimson Oath: the white cut stands beyond him in all four ways; up the screen his plume and the lance's point stand before it. The whole turn: the pale round lies on the ground about him and does not wash him.
+- WHAT ELSE LIES ON HIM, READ FROM THE SCENE'S OWN LIST and not guessed (`over_him.mjs --level LA1.3`): at step 45,266 three SPARKS of frozen Battering Rammers that stand behind him are listed OVER him (two show on his plume and his cloak); at step 44,680 the DEATH BURSTS of two Gargoyle Hounds that died at his place are listed over him (the grey puff on the horse's head), with the heal's ring and the damage numbers. This is the scene builder's row of fx57 (sparks and death bursts with their body), which his 927a63be holds and main does not yet: these two cells are a picture of that fault on main. Nothing of mine to build.
+- A SLIP OF MINE CAUGHT BEFORE THE LEAF WAS KEPT: I first wrote the blue glints at the hooves as the Crossbowman's sight glint and the pale yellow bands as the Thunder Bell's ring, from the picture alone. The scene's list says otherwise: the glints are gems taken up at his place (ring, look gem, listed under him), the bands are the Holy mutation's lines (mutation_holy, boxes, under him). The verdicts were written anew from the list before the leaf was made for the proof folder.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): one thing reads as another (Sunderlance's fire leaves from the hooves, not from the lance's point; sparks of foes behind him sit on his plume and read as his own); parts pass through each other (the death bursts over the horse's head: the scene's order, cured on a head not landed); flat material (the whole turn's pale fill is one even wash); up the screen at step 44,680 the damage numbers hide his head and the lance (the numbers' layer). Motion UNKNOWN on stills.
+
+PICKS (mine by rule 24):
+1. The whole turn out of the four ways: a whole turn has no way; a cell that says "up the screen" must show a cut that runs up.
+2. One window a leaf, not the iPad beside an empty half: an empty half is the fault "empty or unfinished area".
+3. `--floor` words for this leaf: the standing words "the first level on which a ride reached this form" are true of the computer and the upright phone, not of the iPad, whose ride of level 1 reached both forms (the leaf of 6:16 AM).
+4. What lies on him is read from the scene's list before it is written on a leaf (after the slip above).
+
+NOT DONE (my order): the Fireball on the iPad and the sideways phone and its plain form's blast, the other windows of the Bell's picture, the shatters in the other three windows (each after the scene builder's head lands: its pairs move the order these pictures show); after the look sample: the spurts that hang in the air after the body has faded (the lead, 9:50 AM: the first to cure), the ice ring's even hoop, the shatter's hoop, the Stormward strike's hard rim, new dust and spurt pieces and the puffs' places (a take wants a line to the lead). Fault (iii) of fx54: UNKNOWN to me still.
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new.
+
 ## Dec 10, 2026, 9:46 AM MT: THE BIG BODY'S SPRAY ON THE GAME'S OWN PAGE IN THE OTHER THREE WINDOWS (three leaves, no take; the sheet's script made to take any window)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

@@ -133,3 +133,16 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 
 PICKS: bell_moments.py l.25 to 27; bell_under_sheet.py l.32 to 35; storm_stills.py l.26 to 28; storm_moments.mjs l.52; over_him.mjs l.17.
 
+
+## The evolved Lance and Greatsword on the iPad on level 3, Dec 10, 2026, 10:00 AM MT (my own row by rule 24; no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. A working look under the guard.
+
+1. The rides: `node assets-src/fx-curse/rooted_ride.mjs --weapon knight_lance --level LA1.3 --window ipad --out <rides>` and the same with `--weapon greatsword` (one after another). MEASURED: the Lance 51,018 steps, Sunderlance from step 44,183; the Greatsword 47,529 steps, Crimson Oath from step 19,818; both end with the route clear, 5 chests each.
+2. The moments: `rooted_moments.py <scan> --form evolved` (the Lance), `--form evolved --turns` (the Greatsword). A CURE OF THE SCRIPT WITH IT: a cut that is a whole turn is never taken as one of the four ways (`is_whole_turn`). The rules write a direction into a whole turn too, and on this ride the first whole turn was written up the screen: it stood in the cell of the way up, in the small cell, and had no cell of its own. The four leaves made before are not touched by it: in their records no cell of a way stands on the step of its turn (MEASURED from `proof/rooted-evolved.measures.json` and `proof/rooted-ipad-sideways.measures.json`); whether a LATER whole turn stood in a way's cell there is UNKNOWN (the records do not hold the shapes).
+3. The stills as before (`rooted_stills.py`), one job at a time, on the built page of the head.
+4. Look at every cell at true size; write `rooted_ipad_l3_verdicts.json`.
+5. `rooted_sheet.py --cells <cells> --windows ipad --no-list --tag "the evolved forms on the iPad on level 3" --floor "<words of the level>" --record rooted-ipad-level-3.measures.json --main 57b00891 --head <the page's sha> --verdicts assets-src/fx-curse/rooted_ipad_l3_verdicts.json --out assets-src/fx-curse/proof`. The sheet now takes ONE window (a leaf four cells broad, its title fitted to that breadth) and `--floor` (the level's standing words say "the first level on which a ride reached this form", which is not true of the iPad: its ride of level 1 reached both).
+6. What the scene lists over him on a step: `over_him.mjs` now takes `--level`.
+
+PICKS: none new (CELL 320, JUMP 480, rooted_stills.py; NEAR 15, WIDE 35, rooted_moments.py; LABEL 600, CAP 40, LEAF 2500, rooted_sheet.py).

@@ -3,7 +3,7 @@
 // (src/scenes/level/model.ts, SceneModel.list) is read on those steps, and the items within NEAR of his place
 // are printed, those listed before him (under him) and those after him (over him). It reads and writes nothing.
 //
-//   node assets-src/fx-curse/over_him.mjs --weapon thunder_bell --window ipad --steps 684,768,2068
+//   node assets-src/fx-curse/over_him.mjs --weapon thunder_bell --window ipad --steps 684,768,2068 [--level LA1.3]
 //
 // For the picture after the cure of O2656 (which of the lights still lie over him, and whose they are). No number
 // of the game is typed; NEAR is the script's own.
@@ -12,7 +12,7 @@ import { args, at, config } from '../../tools/lib.mjs';
 import { openRules } from '../../tools/lib/replay-run.mjs';
 import { windowStart, BOTS } from '../../tools/lib/judged-ride.mjs';
 const a = args();
-const level = 'LA1.1', windowName = a.window ?? 'ipad', seed = 20261202, weapon = typeof a.weapon === 'string' ? a.weapon : 'thunder_bell';
+const level = typeof a.level === 'string' ? a.level : 'LA1.1', windowName = a.window ?? 'ipad', seed = 20261202, weapon = typeof a.weapon === 'string' ? a.weapon : 'thunder_bell';
 const wanted = String(a.steps).split(',').map(Number);
 const NEAR = 1.6;   // PICK, lengths: how far from his place an item is still printed
 const rules = await openRules();
