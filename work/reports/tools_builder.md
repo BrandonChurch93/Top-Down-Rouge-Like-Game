@@ -1,5 +1,53 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE TWO LOADS OF ONE LAND, RIDDEN ON THE BUILT PAGE (the lead's tb179): ON MAIN THE RIDE STOPS ON THE FAULT'S PLATE; WITH THE SHEETS BUILDER'S load.ts THE LAND STANDS PAINTED. Dec 10, 2026, 1:19 to 1:47 PM MT. NO FILE OF THE REPO CHANGED.
+
+No rev: nothing committed but this report. Main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, a detached checkout; back on agent/tools-keys-laid 25dae110 after, tree clean (MEASURED: `git status --porcelain` 0 lines).
+
+### What was ridden
+
+A scratch of mine, `/tmp/g/load/two-loads-ride.mjs` (195 lines, sha256 eed5582847399f1c..., NOT in the repo; sent to the lead beside the sheet). It opens dist/ by tools/browser.mjs (`serveDist`, `launch`: chromium, drawing by software, SwiftShader), the page `?mode=live&window=wide`, a fresh save, the window as tests/app/true-window.mjs opens it. EVERY PRESS IS THE MOUSE'S CLICK on the middle of the control's box (as tests/app/pointer-ride-check.mjs `point`), but the press that leaves a results screen. `window.game.pressControl` does NOT walk this road: it is the tool's door and waits for no land (src/app/game.ts l.2089 to l.2099; MEASURED by my first two rides, 1:20 and 1:22 PM, thrown away: the ride stood at once and no wait was there to leave).
+
+1. menu.title.ride: the first ride of LA1.1; ended by Victory (`run.phase = 'settling'`, as tests/app/way-back-check.mjs), run.result.main_menu. Two levels of land 1 are open.
+2. THE PLAIN ROAD, for the picture of the land painted and the wait's length: level_select, menu.map.enter, seal_2, menu.land.start, menu.loadout.ride_out; the ride is ended by Defeat and left.
+3. THE ROAD: level_select, menu.map.enter, seal_1, menu.land.start, menu.loadout.ride_out (`core.asking()` true); Escape (the asking is let go, the Loadout stands); Escape (land_view); seal_2, menu.land.start, menu.loadout.ride_out.
+4. Read: the screen, `state().meta.start.level`, `state().clock.tick`, `world()`, the page's throws, the console's errors, the window as the browser shows it (`page.screenshot`) at the ride's first steps and three seconds on.
+
+`--slow=3000`: every file of assets/la1/ is held 3,000 ms before it is let through, from the road's first RIDE OUT. `--gap=400`: 400 ms between two presses of the road.
+
+### (1) On main (dist built 1:19:10 to 1:19:45 PM, exit 0; and again 1:40:35 to 1:41:09 PM), MEASURED
+
+| ride (start, MT) | line | second RIDE OUT after the first | files of la1 answered of asked by then | what stands |
+|---|---|---|---|---|
+| 1:27:32 PM | unslowed, no gap, the canvas read in the wait | 1,122 ms | 9 of 9 | `ride_stopped`, tick 0 |
+| 1:33:23 PM | unslowed, no gap | 450 ms | 6 of 6 | `ride_stopped`, tick 0 |
+| 1:42:59, 1:44:32, 1:46:05 PM | unslowed, no gap, the canvas read in the wait | 1,004, 1,001, 891 ms | 5 of 5, 6 of 8, 1 of 1 | `ride_stopped`, tick 0, three of three |
+| 1:29:42 PM | 3,000 ms a file, gap 400 ms | 2,530 ms | 0 of 1 | `ride_stopped`, tick 0 |
+| 1:34:54 PM | 3,000 ms a file, gap 400 ms | 3,973 ms | 1 of 5 | `ride_stopped`, tick 0 |
+| 1:29:04 PM | unslowed, gap 400 ms, the canvas read in the wait | 2,533 ms | 11 of 11 | the ride of LA1.2 PAINTED, no throw (the first load had come: the window was shut) |
+| 1:24:21 PM | unslowed, no gap, the canvas read in the wait | 1,234 ms | 9 of 11 | a ride that STEPS (tick 2, then 159) on a field drawn flat; the page threw once |
+
+- WHAT IS DRAWN, seven rides of seven that pressed inside the window from 1:27 PM on: the plate THE RIDE STOPPED ("The game hit a fault and stopped this ride.", BACK TO TITLE) on a black window; no step of the ride was taken (tick 0, `meta.start.level` LA1.2). The canvas read by `toDataURL` there is 2,073,600 black dots of 2,073,600 (the loop has stopped; the still of the window is the browser's own). The console, in each of the seven: `TypeError: Cannot read properties of null (reading 'addressModeU')` in the engine's `updateStyle` (2 lines of error; `pageerror` 0: the frame's catch took it); once (1:27:32 PM) `world().faults` held `la1: Cannot read properties of null (reading 'resource')`. In the other six `world()` said `painted: true, faults: []` over the stopped ride.
+- THE EIGHTH, 1:24:21 PM, ONCE: the ride went on (the screen teach_captions, tick 2 and three seconds on 159) on a field of flat green with the stand-ins' tufts and the foes as red blobs; the page threw `Cannot read properties of null (reading 'resource')` once; colours counted 1,307 against the plain road's 2,573. Its still was SEEN by me and NOT KEPT (my own clearing of the scratch before the next ride), and the ride's level was not read in it (my script read a field that is not there; `world().level` said LA1.1). Three rides made the same way after (1:42:59 to 1:46:38 PM) did not bring it again. So it is STATED of one ride, not held by a still.
+- HOW LONG THE WINDOW STANDS OPEN: from the first RIDE OUT until the land's first load has come. On this seat's own line, unslowed: the wait of level 2 by the plain road stood 1,081 to 1,346 ms in eleven rides of main (1,147, 1,304, 1,196, 1,137, 1,177, 1,138, 1,081, 1,144, 1,081, 1,173 and 1,346 ms), 19 files of assets/la1, 25,457,025 bytes as they lie in dist. The wait of LEVEL 1 on the road is shorter: a hold of 900 ms before the first Escape outlasted it (1:41:09 PM: the asking had answered and the ride of LA1.1 stood), a second press 450 to 1,122 ms after the first fell inside it, and one at 2,533 ms fell outside. A hand at 400 ms a press (seven presses) does not reach it on this line. On the slowed line (3,000 ms a file) the second asking answered 16,265 and 14,894 ms after its press: the window stood about fifteen seconds and a hand at 400 ms a press was inside it at 2,530 and 3,973 ms. NOT MEASURED: a player's own line; the bytes of level 1's own eleven files.
+
+### (2) With the sheets builder's load.ts, MEASURED
+
+- PICK (tb179 says "on his head"): his head 1b49b243261b19d90fb867ce6fa8f44f3924d407 was NOT fetched and NOT built. It stands 27 over main with 130 files apart (MEASURED by `gh api .../compare`), pipeline files and packs among them, and my seat had 1,894 MB free against the lead's four thousand for a fetch. What was built is MAIN WITH HIS src/world/sheets/load.ts ALONE LAID OVER as scratch (blob dcfbfd92d5b36ade3a8d4ed5c17a82108b7ebe93 by `git hash-object`, the blob of his head by `gh api`; main's, ffda6f76's and the red's are all 94feca2ef15e), built 1:37:13 to 1:37:47 PM (exit 0), the file put back after (`git checkout --`; hash 94feca2ef15e again, tree clean). To undo: fetch his head by its full sha and ride it whole.
+- 1:38:15 PM, unslowed, no gap: the second RIDE OUT 322 ms after the first (1 file of 1 answered). The ride of LA1.2 stands: teach_captions, tick 1 and three seconds on 82, `painted: true, faults: []`, 0 throws, 0 errors of the console. The window against the plain road's of the same ride: 2,273 colours against 2,358; 23,090 dots of 2,073,600 differ (the rider's stroke and the foes).
+- 1:38:56 PM, 3,000 ms a file, gap 400 ms: the second RIDE OUT 3,729 ms after the first (1 file of 5 answered); the second asking answered 15,397 ms after its press. The ride of LA1.2 stands: tick 1 and 92, `painted: true, faults: []`, 0 throws, 0 errors. 2,525 colours against 2,576; 63,691 dots differ.
+- NOT RUN: his tests/world/sheets/two-loads.test.ts (not on main; his head not held); `npm test`; the other windows; a touch window; the ride of 1:24 PM's kind on his file (it came once on main and could not be called up).
+
+### Stills
+
+`out/work/sheets/two-loads-tb179/two-loads-main-and-his-load.png` (2,944 x 1,172, sha256 83a9e8a3a1e790bf..., six stills of the window three seconds after the ride was due; `node tools/sheet.mjs ... --cols 3 --cell 960x540`): main's plain road, main's road unslowed, main's road slowed; the same three with his file. Not committed (out/). The single stills lie in /tmp/g/load on my seat.
+
+### Beside the row
+
+- The dist of the scratch build and main's were removed after (as the lead's leave of 12:40 PM for a checkout's dist); free 1,829 MB at 1:47 PM.
+- The two runs I stopped myself (1:26:22 PM: my script read `state().start`, which is not there; 1:31:55 PM: a still of the window in the wait let the first asking answer) and the holds' run (stopped in its second ride) are thrown away but for the one fact each is named for above.
+- To floor reader 6 (he writes the test of tests/app by the lead's fr6r): the steps as pressed, 1:26 PM.
+
 ## FOUR MEASURES FOR THE KEEPER, NO FILE CHANGED: O2761 (TWO TESTS ON THE RUNNER'S OWN LIMIT), O2767 (THE PHIAL'S RECORD BEHIND ITS RIDE), O1836 (THE TEST THAT HOLDS THE HAND BEHIND THE BANISH PANEL), O1930 (THE WORKING SHEET OF THE STILL ON THE WAY BACK). Dec 10, 2026, 12:20 to 12:37 PM MT, written 12:37 PM MT (clock read)
 
 All on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c (a detached checkout of it for O2767, O1836 and O1930; O2761 on 25dae110, which changes neither file). No rev: nothing committed but this report. The knight's painter ran the keys-laid tool on his seat (his mail of 12:26 PM MT, STATED): `--check` exit 0 with the same counts as mine, the test 103 passed and 7 expected fail; he takes the pick of the Node rides. The lead's tb177 (12:29 PM MT): 25dae110 is listed for the round after; nothing more is owed on it.
