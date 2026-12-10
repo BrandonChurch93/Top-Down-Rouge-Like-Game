@@ -1,3 +1,34 @@
+## CURE F-c: src/sim/weapons/rime_glaive.ts l.83 AGAINST game-plan/BALANCE-weapons.md l.75, RED FIRST (its own head)
+
+Written at 19:57:49 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. The row: the lead's wb29 answer of 6:26 PM, "F-c: your pick, yes"; rule 24 (1).
+
+- THE SHA MEASURED: 3ba1651f9aae9812e6858e989ee58bf413621fdc, on the one head 40ec45d03ffeea0646c0937a285a24a45f8d6e20 (taken by the lead for B2 at 7:35 PM), main 988badfcc1f3260a6bc346f61221a67cef699955 under it. Three commits over 40ec45d0; this record is the commit after them and moves no code.
+- RED FIRST: f8c0f567e, one test a row in tests/sim/weapons/rime_glaive_clauses.test.ts (the test at l.808 of the file): 6 failed, 351 passed of 357 on that commit, as meant (MEASURED, on the file alone, before the cure). No expect of a standing test moved: two comment lines of the file's head and the new test.
+- THE CURE: 3e1cb5f2e, rime_glaive.ts l.83: `if (inReach) loose(f, glaives); else f.own['nextAt'] = f.now;` in the place of `loose(f, glaives);`. No line of the file moves: the note of the pick stands at the file's end. 357 of 357 on the file after it.
+- COMMENTS ALONE: 3e1cb5f2e and 3ba1651f9: the comment of the record's values in rime_glaive.ts, rune_stones.ts, storm_falcons.ts, the_wild_hunt.ts and stormward_snares.ts l.32 names BALANCE-build.md l.30 in the place of l.34 (the sentence "Active projectile hit, speed and shape values snapshot at launch" stands on l.30 of the plan's file; l.34 was a wrong number of mine).
+
+PICK G5 (BALANCE-weapons.md l.75, `aim_hold_when_empty`: the line names the attack's start and not the tick its wind-up ends): where nothing is in reach on the tick the wind-up ends, no glaive leaves and no cooldown is spent; the next throw starts on the first tick a foe is in reach. As the lead ruled for longbow.ts on Dec 9, 8:56 AM MT (BALANCE-weapons.md l.312). Reason: l.75 "so no attack is wasted"; before the cure the throw that did not leave cost its whole cooldown. To undo: `loose(f, glaives);` alone on l.83.
+
+WHAT A PLAYER SEES: a throw of rime_glaive.ts whose target leaves the reach in the wind-up no longer costs a whole cooldown. The beat fire is said anew on the first tick a foe is in reach and the glaive leaves one wind-up later. Nothing else of the weapon moves.
+
+MEASURED, alone on the machine (nothing beside the run but the wait for its end; ONE look at 19:49:51 inside the folder's run: a clock read, a list of processes, git status, df):
+- the 77 files of the piece (tests/sim/weapons of the words, the glaive, the shots and the shapes; the list as for 40ec45d0) at the view of the data (0.75): exit 0, 77 files, 5,367 passed, 4 expected fail (19:31:26 to 19:33:46);
+- the same with the ONE line 1.00 laid over src/data/settings.json l.2758, committed nowhere and put back (git status clean after): exit 0, 77 files, 5,365 passed, 4 expected fail (19:33:46 to 19:36:03);
+- npx tsc --noEmit exit 0 (19:36:04 to 19:36:19); node tools/plan-values.mjs --check exit 0; npm run build exit 0 (19:36:19 to 19:36:52);
+- npx vitest run tests/sim/weapons: exit 0, 133 files, 5,662 passed, 1 skipped (19:36:53 to 19:56:52).
+
+THE ONE HEAD 40ec45d0 (mailed wb30 at 18:55:42; its measure was not yet in this record), MEASURED alone: the 77 files at 0.75 exit 0, 5,361 passed, 4 expected fail (18:29:50 to 18:32:07); at 1.00 (l.2758 laid, put back) exit 0, 5,359 passed, 4 expected fail (18:32:07 to 18:34:33); tsc 0, plan-values 0, build 0 (18:34:34 to 18:35:17); tests/sim/weapons exit 0, 133 files, 5,656 passed, 1 skipped (18:35:18 to 18:55:19).
+
+STATED (a builder's own probes; the tests are what holds):
+- the cure's line, 6 changes of one line each, each run on the file and put back: 5 red (the cure taken off: 6 red; `nextAt = f.now + 2`: 6 red; the cooldown's whole period: 6 red; the cure on every tick: 213 red; no `loose`: 319 red), 1 green (`nextAt = f.now + 1`: 357 of 357; the frame reads `nextAt` first on the tick after, so the two say the same tick).
+- THE STORED RIDES: all 21 of replays/ and judged/ played on a25b0b3b (this head and the mark's commits over it), 708,441 steps, 19:09:32 to 19:31:05: rime_glaive.ts is carried in 0 of 21 and the cured branch ran on 0 steps of 0 rides. NO STORED RIDE MOVES by this head (10 of the 21 were also played on 3ba1651f itself: the same hash, ride for ride). The word `equal` of my probe is false on rides the base itself plays (63 of 124 checkpoints on la1-1-all-seed-0 with nothing of mine carried), so it names no moved ride; the count of steps on which the cured line ran does.
+
+FINDINGS (not cured here; each inside my piece, next rows by rule 24):
+- the_wild_hunt.ts l.186 and thunder_bell.ts l.38 hold the shape rime_glaive.ts l.83 held: an attack whose wind-up ends with nothing in reach spends its cooldown (against BALANCE-weapons.md l.75 as G5 reads it).
+- F-b (BALANCE-build.md l.30; the lead's ruling of 6:26 PM): its own head, red first, the round after B2: NOT IN THIS HEAD.
+
+NOT RUN on this sha: the whole `npm test` (the folders of the other owners; this head moves src/sim/weapons/rime_glaive.ts l.83 and comments), npm run bots, the play proof, any ride of the real loop beyond the probe above.
+
 ## TESTS ALONE: THE CLAUSES OF WEAPON 9 (src/sim/weapons/rime_glaive.ts; game-plan/BALANCE-weapons.md l.511 to l.541), EACH HELD BY A TEST
 
 Written at 18:00:25 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. The row: the lead's wb28 of 3:52 PM, "NEXT rime_glaive.ts by clause: yes".
