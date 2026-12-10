@@ -57,18 +57,23 @@ describe('a rule\'s site and a hazard that is, or will be, a solid', () => {
     expect(siteFree(bed.state, on)).toBe(false);
   });
 
-  it('the control: it is the solid that bars; the same hazard of no rule with any other effect leaves the site free', () => {
+  it('the control: it is the solid that bars; the same hazard of no rule with any other effect leaves the site free, but for the enemies\' own slowing patch, which is a mark on the ground', () => {
     const others = HAZARD_EFFECTS.filter((e) => e !== 'solid');
     expect(others.length).toBe(HAZARD_EFFECTS.length - 1);
     expect(others.length).toBeGreaterThan(0);
     for (const effect of others) {
       for (const owner of OWNERS) {
+        // Land 2's D3 (ENEMIES-behaviours.md l.519, "or obscure another mark"; ENEMIES-elites.md l.143; held
+        // in ./giants-lands.test.ts): a slowing patch of the enemies' own that waits or stands bars the site.
+        const free = !(effect === 'slow' && owner === 'enemies');
         const bed = makeBed();
         const { on } = sites(bed.state);
         const h = lay(bed.state, effect, owner);
-        expect(siteFree(bed.state, on), `${effect} of the ${owner}, tell`).toBe(true);
+        expect(siteFree(bed.state, on), `${effect} of the ${owner}, tell`).toBe(free);
         h.phase = 'live';
-        expect(siteFree(bed.state, on), `${effect} of the ${owner}, live`).toBe(true);
+        expect(siteFree(bed.state, on), `${effect} of the ${owner}, live`).toBe(free);
+        h.phase = 'spent';
+        expect(siteFree(bed.state, on), `${effect} of the ${owner}, spent`).toBe(true);
       }
     }
   });

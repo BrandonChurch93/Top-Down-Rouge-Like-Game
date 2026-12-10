@@ -64,11 +64,11 @@ function loose(f: Fire, hatchets: Hatchet[]): void {
 /**
  * Wildfire Volley's burst, as a hatchet ends that has hit at least one foe: each foe in the burst's radius
  * once, for the row's share of the hatchet's damage.
- * PICK (BALANCE-weapons.md l.392, "at the point where the hatchet ends after it has hit at least one foe",
+ * PICK (BALANCE-weapons.md l.393, "at the point where the hatchet ends after it has hit at least one foe",
  * against l.379 and l.381, "each hatchet bursts at its last hit", "Last-hit burst"): the burst goes off on
  * the tick the hatchet ends, at the place of the body it hit last. So a hatchet that flies on past a lone
  * foe bursts on that foe, which is what the check's One target column counts (check_weapons.py l.189, 1 + b).
- * PICK (l.393, "Burn from rank 3", names the hatchet's hits): the burst is a hit of the row too and lays the
+ * PICK (l.394, "Burn from rank 3", names the hatchet's hits): the burst is a hit of the row too and lays the
  * row's Burn, at its own strength.
  */
 function burst(f: Fire, h: Hatchet): void {

@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { CONTROL } from '../../src/packs/view';
-import { SEED, windowOf } from '../app/helpers';
+import { SEED, windowOf, toDefeat } from '../app/helpers';
 import { A, B, launched, pack, toPack } from './helpers';
 import type { Phone } from './helpers';
 
@@ -16,7 +16,6 @@ const turn = (): Promise<void> => new Promise((done) => setTimeout(done));
 const added = (id: string) => ({ key: 'menu.packs.added', vars: { pack: pack(id).name } });
 const removed = (id: string) => ({ key: 'menu.packs.removed', vars: { pack: pack(id).name } });
 /** The presses that end a ride from its Pause, and the one that leaves its results for the menus. */
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const TO_MENUS = 'run.result.main_menu';
 // The test's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: a test that
 // rides the real loop names its own limit, of four minutes at least, and stands on no default).
@@ -42,7 +41,7 @@ function ride(core: Core): void {
   expect(core.state()).not.toBeNull();
 }
 function endToMenus(core: Core): void {
-  for (const control of END) { core.act(control); core.step(); }
+  toDefeat(core);
   expect(core.state()!.run.end).not.toBeNull();
   core.act(TO_MENUS);
   expect(core.state()).toBeNull();
@@ -77,7 +76,7 @@ describe('the wired door: the real pack pages behind the real core', () => {
     expect(p.pages.takeNotices()).toEqual([]); // no notice over the run
     expect(p.pages.screen()).toBeNull(); // and nothing about packs opens
 
-    for (const control of END) { core.act(control); core.step(); }
+    toDefeat(core);
     expect(core.state()!.run.end).not.toBeNull();
     // The results stand over the ended run: still the run's things, still no notice.
     expect(told).toEqual({ starts: 1, ends: 0 });

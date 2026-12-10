@@ -1,4 +1,4 @@
-// MARKS 194. THE TICKS OF A SHOCKWAVE RING, WAY A (numbers.ts, SHOCK_TICKS, PICK 78; shock.ts).
+// MARKS 194, RESTATED AT MARKS 197. THE TICKS OF A SHOCKWAVE RING, WAY A (numbers.ts, SHOCK_TICKS, PICK 78 and PICK 82; shock.ts).
 // THE PLAN: game-plan/ENEMIES-bosses.md l.280, card B3 Quake Stomp of the Siege-Breaker Ogre, the boss of the
 // look sample's level ("Shockwave ring (FX6-8, way A, LR217) drawn as its full path: the band from 1 L out to
 // the ring wall ... with one gap 70 degrees wide ... Short ticks run outward along the band");
@@ -10,7 +10,8 @@
 // with the dark surround ... All of it lies inside the two edge lines. The order of painting is wash, fill,
 // surround, pale lines, dark edge, pale edge"), l.103 (Reduce Motion: "a steady positional step at 0%, 50%
 // and 90% of the authored tell ... with the endpoint reached at the same release event"); the fixture
-// (research/round6/tools/mark_paint.py l.303 to l.305: a tick every 24 degrees of the band, on one circle).
+// (research/round6/tools/mark_paint.py l.303 to l.305: a tick every 24 degrees of the band, on one circle;
+// PICK 82 leaves both: 15 degrees, three circles).
 //
 // THE LAW:
 //   - the word asks, in the TELL of a ring (a round mark, whole or with a hole; a ring with a gap; an arc of
@@ -19,14 +20,21 @@
 //   - a tick is the game's own: the pale arrowhead of the Flier's Dive (DIVE: so long, so broad), at full
 //     strength, pointing OUTWARD from the mark's middle, the way it runs; each in its dark surround, whole
 //     about it, laid before it;
-//   - the ticks stand on ONE circle about the mark's middle, a step of the fixture's apart (24 degrees): on a
-//     ring with a gap as many as the band holds, the row centred in the band and NONE IN THE GAP; on a whole
-//     ring evenly round, one at 12 o'clock;
-//   - the run: the circle grows evenly with the tell, from where the ticks first stand whole (clear of the
-//     hole's two lines and of one another) to where each point's surround touches the card's own edge (the
-//     last ground the band hurts; the painted rim lies the outset beyond it, on the Quake under the ring's wall) at
-//     release; all of every tick, its surround too, lies inside the two edge lines at every share;
-//   - Reduce Motion: the circle stands at the data's three steps of the run, and at its end at release;
+//   - the ticks stand IN THREES (RESTATED at MARKS 197, PICK 82, Dec 9, 2026, 3:23 PM MT; before: on ONE
+//     circle, 24 degrees apart, twelve on the Quake. The lead's look of mp31 (2), 2:55 PM MT: "at the
+//     computers size the twelve arrowheads read small and few against the whole band between tell 25 and 75
+//     ... a cure is yours to try"; my own eye at true size agreed): on THREE circles about the mark's middle,
+//     one behind another `rowGapL` apart, the same ways from the middle on each (a tick of the second and
+//     the third stands straight behind one of the first), a step of 15 degrees apart on a circle: on a ring
+//     with a gap as many as the band holds, the row centred in the band and NONE IN THE GAP; on a whole ring
+//     evenly round, one at 12 o'clock;
+//   - the run: the three circles grow as ONE, evenly with the tell: at its first step the LAST stands where
+//     its ticks first stand whole (clear of the hole's two lines and of one another); at release each point
+//     of the FIRST touches, with its surround, the card's own edge (the last ground the band hurts; the
+//     painted rim lies the outset beyond it, on the Quake under the ring's wall); all of every tick, its
+//     surround too, lies inside the two edge lines at every share;
+//   - a ring too short for three wears two, or one: as many as leave the first a run of its own length;
+//   - Reduce Motion: the circles stand at the data's three steps of the run, and at its end at release;
 //   - nothing but the dark and the pale is laid over the wash: no core, no glow;
 //   - a hole cut out of the mark (the strip behind a stone) cuts the ticks as it cuts the rest;
 //   - the strike, a lane, a cone, and a ring too small for the run: as without the word.
@@ -57,6 +65,8 @@ const DARK = n.edge;
 const STEP = SHOCK_TICKS.stepDeg * RAD;
 const LONG = SHOCK_TICKS.headLongL;
 const ACROSS = SHOCK_TICKS.headAcrossL;
+const ROWS = SHOCK_TICKS.rows;
+const GAP = SHOCK_TICKS.rowGapL;
 
 /** The marks: the Ogre's Quake by its card (1 to 6 L, a gap of 70 degrees), and the rest of the family. */
 const QUAKE = { size: 6, size2: 1, angle: 2.2, arc: Math.PI - 35 * RAD } as const;
@@ -100,19 +110,41 @@ function ticksOf(parts: readonly Part[]): { p: Part; r: number; a: number }[] {
     .map((p) => ({ p, r: Math.hypot(p.x - AT.x, p.y - AT.y), a: Math.atan2(p.y - AT.y, p.x - AT.x) }));
 }
 
-/** The two ends of the run on a card, by the law above: the circle of the ticks' middles at the tell's first step and at release. */
-function run(card: Card, count: number, lean: number): { from: number; to: number } {
+/**
+ * The run on a card, by the law above: `rows`, how many circles it wears; `from` and `to`, the FIRST circle's
+ * radius (its ticks' middles) at the tell's first step and at release; `base`, the last circle's at the first step.
+ */
+function run(card: Card, count: number, lean: number): { from: number; to: number; rows: number; base: number } {
   const hole = card.kind === 'lane' ? 0 : card.hole;
   const open = hole - n.outsetL;
   const lines = open > 0 ? open + w.dark + w.pale : 0;
   const apart = count > 1 || lean < Math.PI / 2 ? LONG / 2 + (ACROSS / 2 + w.surround) / Math.sin(lean) : 0;
-  return { from: Math.max(lines + w.surround + LONG / 2, apart), to: card.r - w.surround - LONG / 2 };
+  const base = Math.max(lines + w.surround + LONG / 2, apart);
+  const to = card.r - w.surround - LONG / 2;
+  let rows = ROWS;
+  while (rows > 1 && to - (base + (rows - 1) * GAP) < LONG * SHOCK_TICKS.leastRunHeads) rows--;
+  return { from: base + (rows - 1) * GAP, to, rows, base };
 }
 
-describe('MARKS 194: the ticks of a Shockwave ring, way A (numbers.ts, SHOCK_TICKS; shock.ts)', () => {
+/** The circles of an item's ticks, the first (the farthest out) first: each its radius and its ticks. */
+function circlesOf(ticks: readonly { p: Part; r: number; a: number }[]): { r: number; ticks: { p: Part; r: number; a: number }[] }[] {
+  const out: { r: number; ticks: { p: Part; r: number; a: number }[] }[] = [];
+  for (const k of [...ticks].sort((a, b) => b.r - a.r)) {
+    const last = out[out.length - 1];
+    if (last && Math.abs(last.r - k.r) < 1e-7) last.ticks.push(k);
+    else out.push({ r: k.r, ticks: [k] });
+  }
+  return out;
+}
+
+describe('MARKS 194, restated at MARKS 197: the ticks of a Shockwave ring, way A, in threes (numbers.ts, SHOCK_TICKS; shock.ts)', () => {
   it('the numbers are the fixture\'s and the game\'s own tick', () => {
     expect(SHOCK_TICKS.word).toBe('ticks');
-    expect(SHOCK_TICKS.stepDeg).toBe(24);
+    expect(SHOCK_TICKS.stepDeg).toBe(15);
+    expect(SHOCK_TICKS.rows).toBe(3);
+    expect(SHOCK_TICKS.rowGapL).toBe(0.45);
+    // A tick of one circle and the one straight behind it: clear of one another by more than both surrounds.
+    expect(SHOCK_TICKS.rowGapL - SHOCK_TICKS.headLongL).toBeGreaterThan(w.surround * 2 + EPS);
     expect(SHOCK_TICKS.headLongL).toBe(DIVE.headLongL);
     expect(SHOCK_TICKS.headAcrossL).toBe(DIVE.headAcrossL);
     expect(SHOCK_TICKS.word).not.toBe(DIVE.word);
@@ -143,75 +175,98 @@ describe('MARKS 194: the ticks of a Shockwave ring, way A (numbers.ts, SHOCK_TIC
     }
   });
 
-  it('the Quake: twelve pale arrowheads of the said size on one circle, a step apart, the row centred in the band, none in the gap, each pointing outward', () => {
+  it('the Quake: three circles of nineteen pale arrowheads of the said size, one behind another, a step apart on a circle, the row centred in the band, none in the gap, each pointing outward', () => {
     for (const t of [0, 0.5, 1]) {
       const ticks = ticksOf(laid(mark('the Quake: a ring with its gap', t, SHOCK_TICKS.word)).parts);
-      expect(ticks.length).toBe(12);
+      expect(ticks.length).toBe(57);
       const half = QUAKE.arc;
-      const offs = ticks.map((k) => near(k.a - QUAKE.angle)).sort((a, b) => a - b);
+      const circles = circlesOf(ticks);
+      expect(circles.length).toBe(3);
+      for (let c = 1; c < circles.length; c++) expect(circles[c - 1]!.r - circles[c]!.r, `at ${t}: from one circle to the next`).toBeCloseTo(GAP, 9);
       for (const k of ticks) {
         expect(k.p.sx).toBeCloseTo(LONG, 9);
         expect(k.p.sy).toBeCloseTo(ACROSS, 9);
-        expect(k.r).toBeCloseTo(ticks[0]!.r, 9);
         // Outward: the way it points is the way from the mark's middle to it.
         expect(near(k.p.rot - k.a)).toBeCloseTo(0, 9);
         // In the band, never in the gap.
         expect(Math.abs(near(k.a - QUAKE.angle))).toBeLessThan(half);
       }
-      for (let i = 1; i < offs.length; i++) expect(offs[i]! - offs[i - 1]!).toBeCloseTo(STEP, 9);
-      // Centred: as far from the one side of the gap as from the other, and no farther than a step.
-      expect(offs[0]! + half).toBeCloseTo(half - offs[offs.length - 1]!, 9);
-      expect(offs[0]! + half).toBeGreaterThanOrEqual(STEP / 2 - EPS);
-      expect(offs[0]! + half).toBeLessThan(STEP);
-    }
-  });
-
-  it('a whole ring wears them evenly round, one at 12 o\'clock; an arc of a ring as many as it holds, centred', () => {
-    for (const name of ['a whole ring', 'a ring from the middle out']) {
-      const ticks = ticksOf(laid(mark(name, 0.5, SHOCK_TICKS.word)).parts);
-      expect(ticks.length, name).toBe(15);
-      const angles = ticks.map((k) => k.a).sort((a, b) => a - b);
-      for (let i = 1; i < angles.length; i++) expect(angles[i]! - angles[i - 1]!).toBeCloseTo(TURN / 15, 9);
-      expect(ticks.some((k) => Math.abs(near(k.a + Math.PI / 2)) < EPS), `${name}: one at 12 o'clock`).toBe(true);
-      for (const k of ticks) expect(near(k.p.rot - k.a)).toBeCloseTo(0, 9);
-    }
-    // 50 degrees hold two, 13 degrees from each side.
-    const arc = MARKS['an arc of a ring']!;
-    const two = ticksOf(laid(mark('an arc of a ring', 0.5, SHOCK_TICKS.word)).parts);
-    expect(two.length).toBe(2);
-    const offs = two.map((k) => near(k.a - arc.angle!)).sort((a, b) => a - b);
-    expect(offs[1]! - offs[0]!).toBeCloseTo(STEP, 9);
-    expect(offs[0]! + arc.arc!).toBeCloseTo(13 * RAD, 9);
-    expect(arc.arc! - offs[1]!).toBeCloseTo(13 * RAD, 9);
-  });
-
-  it('the run: evenly outward with the tell, from where the ticks first stand whole to the card\'s edge at release', () => {
-    const cases: [string, number, number][] = [
-      ['the Quake: a ring with its gap', 12, STEP / 2],
-      ['a whole ring', 15, TURN / 15 / 2],
-      ['a ring from the middle out', 15, TURN / 15 / 2],
-      ['an arc of a ring', 2, STEP / 2],
-    ];
-    for (const [name, count, lean] of cases) {
-      const card = cardOf(mark(name, 0, SHOCK_TICKS.word));
-      const { from, to } = run(card, count, lean);
-      expect(to - from, `${name}: a run`).toBeGreaterThan(LONG);
-      for (const t of [0, 0.25, 0.5, 0.75, 1]) {
-        const ticks = ticksOf(laid(mark(name, t, SHOCK_TICKS.word)).parts);
-        expect(ticks.length, name).toBe(count);
-        for (const k of ticks) expect(k.r, `${name} at ${t}`).toBeCloseTo(from + (to - from) * t, 9);
+      const first = circles[0]!.ticks.map((k) => near(k.a - QUAKE.angle)).sort((a, b) => a - b);
+      for (const circle of circles) {
+        expect(circle.ticks.length).toBe(19);
+        const offs = circle.ticks.map((k) => near(k.a - QUAKE.angle)).sort((a, b) => a - b);
+        for (let i = 1; i < offs.length; i++) expect(offs[i]! - offs[i - 1]!).toBeCloseTo(STEP, 9);
+        // Centred: as far from the one side of the gap as from the other, and no farther than a step.
+        expect(offs[0]! + half).toBeCloseTo(half - offs[offs.length - 1]!, 9);
+        expect(offs[0]! + half).toBeGreaterThanOrEqual(STEP / 2 - EPS);
+        expect(offs[0]! + half).toBeLessThan(STEP);
+        // One behind another: the same ways from the middle on every circle.
+        offs.forEach((a, i) => expect(a, `at ${t}: a tick not straight behind the first circle's`).toBeCloseTo(first[i]!, 9));
       }
-      // At release each point's surround touches the CARD's own edge, the last ground the band hurts: the painted
-      // rim lies the outset beyond it, and on the Quake under the ring's wall (the sheet's stills: a tick run to
-      // the painted rim is hidden by the palisade before the tell ends).
-      expect(to + LONG / 2 + w.surround).toBeCloseTo(card.r, 9);
+    }
+  });
+
+  it('a whole ring wears them evenly round, one at 12 o\'clock; an arc of a ring as many as it holds, centred; a ring too short for three circles wears two', () => {
+    for (const [name, rows] of [['a whole ring', 3], ['a ring from the middle out', 2]] as const) {
+      const circles = circlesOf(ticksOf(laid(mark(name, 0.5, SHOCK_TICKS.word)).parts));
+      expect(circles.length, name).toBe(rows);
+      for (const circle of circles) {
+        expect(circle.ticks.length, name).toBe(24);
+        const angles = circle.ticks.map((k) => k.a).sort((a, b) => a - b);
+        for (let i = 1; i < angles.length; i++) expect(angles[i]! - angles[i - 1]!).toBeCloseTo(TURN / 24, 9);
+        expect(circle.ticks.some((k) => Math.abs(near(k.a + Math.PI / 2)) < EPS), `${name}: one at 12 o'clock`).toBe(true);
+        for (const k of circle.ticks) expect(near(k.p.rot - k.a)).toBeCloseTo(0, 9);
+      }
+    }
+    // 50 degrees hold three on a circle, 10 degrees from each side.
+    const arc = MARKS['an arc of a ring']!;
+    const circles = circlesOf(ticksOf(laid(mark('an arc of a ring', 0.5, SHOCK_TICKS.word)).parts));
+    expect(circles.length).toBe(3);
+    for (const circle of circles) {
+      expect(circle.ticks.length).toBe(3);
+      const offs = circle.ticks.map((k) => near(k.a - arc.angle!)).sort((a, b) => a - b);
+      expect(offs[1]! - offs[0]!).toBeCloseTo(STEP, 9);
+      expect(offs[2]! - offs[1]!).toBeCloseTo(STEP, 9);
+      expect(offs[0]! + arc.arc!).toBeCloseTo(10 * RAD, 9);
+      expect(arc.arc! - offs[2]!).toBeCloseTo(10 * RAD, 9);
+    }
+  });
+
+  it('the run: the circles as one, evenly outward with the tell, the last from where its ticks first stand whole, the first to the card\'s edge at release', () => {
+    const cases: [string, number, number, number][] = [
+      ['the Quake: a ring with its gap', 19, STEP / 2, 3],
+      ['a whole ring', 24, TURN / 24 / 2, 3],
+      ['a ring from the middle out', 24, TURN / 24 / 2, 2],
+      ['an arc of a ring', 3, STEP / 2, 3],
+    ];
+    for (const [name, count, lean, rows] of cases) {
+      const card = cardOf(mark(name, 0, SHOCK_TICKS.word));
+      const r = run(card, count, lean);
+      expect(r.rows, `${name}: its circles`).toBe(rows);
+      expect(r.to - r.from, `${name}: a run`).toBeGreaterThanOrEqual(LONG);
+      for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+        const circles = circlesOf(ticksOf(laid(mark(name, t, SHOCK_TICKS.word)).parts));
+        expect(circles.length, `${name} at ${t}`).toBe(rows);
+        circles.forEach((circle, c) => {
+          expect(circle.ticks.length, `${name} at ${t}`).toBe(count);
+          expect(circle.r, `${name} at ${t}, circle ${c}`).toBeCloseTo(r.from + (r.to - r.from) * t - c * GAP, 9);
+        });
+      }
+      // At the tell's first step the last circle stands where its ticks first stand whole.
+      const begun = circlesOf(ticksOf(laid(mark(name, 0, SHOCK_TICKS.word)).parts));
+      expect(begun[begun.length - 1]!.r, `${name}: the last circle at the first step`).toBeCloseTo(r.base, 9);
+      // At release each point's surround of the first circle touches the CARD's own edge, the last ground the
+      // band hurts: the painted rim lies the outset beyond it, and on the Quake under the ring's wall (the
+      // sheet's stills of MARKS 194: a tick run to the painted rim is hidden by the palisade before the tell ends).
+      expect(r.to + LONG / 2 + w.surround).toBeCloseTo(card.r, 9);
       const last = ticksOf(laid(mark(name, 1, SHOCK_TICKS.word)).parts);
       for (const k of last) expect(k.r + LONG / 2 + w.surround, `${name}: past the card's edge at release`).toBeLessThanOrEqual(card.r + EPS);
+      expect(Math.max(...last.map((k) => k.r)) + LONG / 2 + w.surround, `${name}: short of the card's edge at release`).toBeCloseTo(card.r, 9);
     }
-    // The Quake's ticks first stand about its card's own inner edge (1 L), not in the Ogre's middle.
-    const quake = run(cardOf(mark('the Quake: a ring with its gap', 0, SHOCK_TICKS.word)), 12, STEP / 2);
-    expect(quake.from).toBeGreaterThan(0.8);
-    expect(quake.from).toBeLessThan(1.1);
+    // The Quake's last circle first stands just outside its card's own inner edge (1 L), not in the Ogre's middle.
+    const quake = run(cardOf(mark('the Quake: a ring with its gap', 0, SHOCK_TICKS.word)), 19, STEP / 2);
+    expect(quake.base).toBeGreaterThan(1);
+    expect(quake.base).toBeLessThan(1.4);
   });
 
   it('each tick stands in its dark surround, and all of it lies inside the two edge lines at every share', () => {
@@ -253,22 +308,28 @@ describe('MARKS 194: the ticks of a Shockwave ring, way A (numbers.ts, SHOCK_TIC
 
   it('Reduce Motion: the ticks stand at the data\'s steps of the run, and at its end at release', () => {
     const name = 'the Quake: a ring with its gap';
-    const { from, to } = run(cardOf(mark(name, 0, SHOCK_TICKS.word)), 12, STEP / 2);
+    const { from, to } = run(cardOf(mark(name, 0, SHOCK_TICKS.word)), 19, STEP / 2);
+    /** The first circle's radius. */
+    const lead = (it: WorldItem): number => circlesOf(ticksOf(laid(it).parts))[0]!.r;
+    const seen = new Set<string>();
     for (const t of [0, 0.2, 0.49, 0.5, 0.7, 0.89, 0.9, 0.99]) {
-      const ticks = ticksOf(laid(mark(name, t, SHOCK_TICKS.word, { flags: REDUCE_MOTION_BIT })).parts);
-      expect(ticks.length).toBe(12);
-      expect(ticks[0]!.r, `at ${t}`).toBeCloseTo(from + (to - from) * chevronStep(t), 9);
+      const circles = circlesOf(ticksOf(laid(mark(name, t, SHOCK_TICKS.word, { flags: REDUCE_MOTION_BIT })).parts));
+      expect(circles.length).toBe(3);
+      expect(circles[0]!.r, `at ${t}`).toBeCloseTo(from + (to - from) * chevronStep(t), 9);
+      for (let c = 1; c < circles.length; c++) expect(circles[c - 1]!.r - circles[c]!.r, `at ${t}`).toBeCloseTo(GAP, 9);
+      seen.add(circles[0]!.r.toFixed(6));
     }
-    expect(ticksOf(laid(mark(name, 1, SHOCK_TICKS.word, { flags: REDUCE_MOTION_BIT })).parts)[0]!.r).toBeCloseTo(to, 9);
+    expect(seen.size, 'the places the circles stand at').toBe(3);
+    expect(lead(mark(name, 1, SHOCK_TICKS.word, { flags: REDUCE_MOTION_BIT }))).toBeCloseTo(to, 9);
     // And without the bit a share between two steps is its own place.
-    expect(ticksOf(laid(mark(name, 0.7, SHOCK_TICKS.word)).parts)[0]!.r).toBeCloseTo(from + (to - from) * 0.7, 9);
+    expect(lead(mark(name, 0.7, SHOCK_TICKS.word))).toBeCloseTo(from + (to - from) * 0.7, 9);
   });
 
   it('a hole cut out of the mark cuts the ticks as it cuts the rest', () => {
     const name = 'the Quake: a ring with its gap';
     // The strip behind a stone: a box from 2.6 to 9.5 L from the mark's middle, 1.05 L to each side, along the
-    // way the row's third tick runs (so that tick runs down the strip's own middle).
-    const way = QUAKE.angle - QUAKE.arc + 13 * RAD + 2 * STEP;
+    // way the row's third tick runs (so that tick, and the two behind it, run down the strip's own middle).
+    const way = QUAKE.angle - QUAKE.arc + 10 * RAD + 2 * STEP;
     const from = 2.6;
     const to = 9.5;
     const wide = 1.05;

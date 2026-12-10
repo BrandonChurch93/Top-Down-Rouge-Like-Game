@@ -5,7 +5,8 @@
 // holds it, red first."; the lead's mail of Dec 6, 2026, 10:50 PM MT: "a test that no painter of yours types a colour
 // for the pulse, and that the pulse laid is the settings colour").
 // OF THE BODIES BUILDER'S PAINTERS ALONE: the plan of the pulse (src/world/bodies/plan.ts), the regulars' and the elites'
-// painter (regular.ts) and the Battlement Gargoyle's (battlement.ts). The giants painter's files are his, by the lead's
+// painter (regular.ts), the Battlement Gargoyle's (battlement.ts) and the lords' (lord.ts, the bodies builder's by the
+// lead's ruling of Dec 8, 2026, 5:22 PM MT). The giants painter's files are his, by the lead's
 // mail to him; what of his reads plan.ts's reducedHitTint follows the plan of the pulse and is held here as far as that.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -16,7 +17,7 @@ import { FLAG } from '../../../src/world/index';
 import { bodyLines } from '../../../src/world/bodies/index';
 import type { BodyLine } from '../../../src/world/bodies/index';
 import { BODIES as GREAT } from '../../../src/world/bodies/big/index';
-import { LORDS } from '../../../src/world/bodies/lord';
+import { LORDS, lordBody, lordPainter } from '../../../src/world/bodies/lord';
 import { FLASHING_REDUCED, HIT_LOOK, eliteRim, hitCapped, reducedHitTint, veteranRing } from '../../../src/world/bodies/plan';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { withWord } from './made';
@@ -40,7 +41,7 @@ function shapesOf(paint: WorldPainter, look: string, form: string, flashing: str
 /** The lines an elite wears round its body are laid of the same shape in their own colours (regular.ts, eliteLines): not the hit's. */
 const lineColours = (): number[] => [eliteRim().goldRgb, eliteRim().darkRgb, veteranRing().lightRgb, veteranRing().darkRgb];
 const hitOf = (line: BodyLine, flashing: string): Laid[] => shapesOf(line.painter(every), line.look, line.form, flashing).filter((l) => !lineColours().includes(l.tint));
-/** The bodies builder's lines of the register: every line but the great bodies' and the lords' (the giants painter's). */
+/** The bodies builder's lines of the register but the lords': every line but the great bodies' (the giants painter's) and the lords' (held in a test of their own below). */
 const mine = (): BodyLine[] => bodyLines().filter((l) => !GREAT.some((g) => g.look === l.look && g.form === l.form) && !LORDS.some((lord) => lord.id === l.look));
 const name = (line: BodyLine): string => `${line.look} as ${line.form}`;
 const source = (file: string): string[] => readFileSync(resolve('src/world/bodies', file), 'utf8').split('\n');
@@ -86,7 +87,27 @@ describe('A HIT\'S PULSE IS THE SETTING HitFlash_rgb (addendum 047), AND NO PAIN
     for (const line of capped) for (const l of hitOf(line, ON)) expect(l.tint, `${name(line)}, ${l.frame}`).toBe(PULSE);
   });
 
-  it('no file of the three types a colour for the pulse: the plan reads the setting by its name, and no line that lays the hit\'s shape names a white of its own', () => {
+  it('each lord lays his hit in the setting\'s colour: as a line of the register the softer pulse, asked by himself with Flashing on the whole shape, and the tint under Flashing reduced (the lead\'s ruling of Dec 8, 2026, 5:22 PM MT: lord.ts is the bodies builder\'s, and its typed white goes to hitPulseRgb)', () => {
+    const lords = bodyLines().filter((l) => LORDS.some((lord) => lord.id === l.look));
+    expect(lords.length).toBe(LORDS.length);
+    for (const line of lords) {
+      // "Each keeps the strength and the length it has" (addendum 047, rule 1): a lord of a capped form is laid the softer pulse
+      const on = hitOf(line, ON);
+      expect(on.length, name(line)).toBeGreaterThan(0);
+      for (const l of on) { expect(l.tint, `${name(line)}, ${l.frame}`).toBe(PULSE); expect(l.alpha, `${name(line)}, ${l.frame}`).toBe(hitCapped(line.form) ? HIT_LOOK.reducedAlpha : 1); }
+      const reduced = hitOf(line, FLASHING_REDUCED);
+      expect(reduced.length, name(line)).toBeGreaterThan(0);
+      for (const l of reduced) { expect(l.tint, `${name(line)}, ${l.frame}`).toBe(PULSE); expect(l.alpha, `${name(line)}, ${l.frame}`).toBe(HIT_LOOK.reducedAlpha); }
+    }
+    for (const lord of LORDS) {
+      // his painter asked by itself, under no form of the register: the whole shape, and that too in the setting's colour
+      const alone = shapesOf(lordPainter(lordBody(lord.id, lord.part, lord.land), every), lord.id, 'no form of the register', ON);
+      expect(alone.length, lord.id).toBeGreaterThan(0);
+      for (const l of alone) { expect(l.tint, `${lord.id} alone, ${l.frame}`).toBe(PULSE); expect(l.alpha, `${lord.id} alone, ${l.frame}`).toBe(1); }
+    }
+  });
+
+  it('no file of the four types a colour for the pulse: the plan reads the setting by its name, and no line that lays the hit\'s shape names a white of its own', () => {
     const plan = source('plan.ts');
     // the plan of the pulse: the setting's name is read, and no name of the hit's colour is given a typed value
     expect(plan.some((l) => l.includes('\'HitFlash_rgb\''))).toBe(true);
@@ -99,5 +120,9 @@ describe('A HIT\'S PULSE IS THE SETTING HitFlash_rgb (addendum 047), AND NO PAIN
     const boss = source('battlement.ts').filter((l) => l.includes('hitLook') && l.includes('layShape'));
     expect(boss.length).toBeGreaterThan(0);
     for (const l of boss) expect(l, l.trim()).not.toMatch(/\bWHITE\b|0x[0-9a-fA-F]{6}/);
+    // the lords' painter: the line that lays the whole shape of his hit
+    const lord = source('lord.ts').filter((l) => l.includes('hit === \'white\'') && l.includes('shapeOf'));
+    expect(lord.length).toBeGreaterThan(0);
+    for (const l of lord) expect(l, l.trim()).not.toMatch(/\bWHITE\b|0x[0-9a-fA-F]{6}/);
   });
 });

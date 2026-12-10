@@ -27,7 +27,7 @@
 // plan lays for, read by its name; the lengths at which the form changes are the addendum's (rules 2 to 4).
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { makeCore, WINDOW_NAMES } from '../../app/helpers';
+import { makeCore, WINDOW_NAMES, toDefeat } from '../../app/helpers';
 import { weapons } from '../../../src/data/index';
 import { placeholders } from '../../../src/data/text';
 import { stepHz } from '../../../src/sim/contract/ticks';
@@ -43,7 +43,6 @@ import { carried, FAMILIES, G2_READS_FILES_MS, plain, TEXT_SIZES, TOTAL_FIGURES,
 const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
 const RATE = 'run.result.damage_dps';
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const NEAR = 1e-6;
 const DIGITS = '0123456789';
@@ -70,7 +69,7 @@ function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui
   const core = makeCore(WINDOW_NAMES[0]!);
   core.act('menu.title.ride');
   core.step();
-  for (const id of END) { core.act(id); core.step(); }
+  toDefeat(core);
   const state = core.state()!;
   expect(state.run.end).not.toBeNull();
   return { state: structuredClone(state), ui: core.ui() };
