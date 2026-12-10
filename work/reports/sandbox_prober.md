@@ -2,6 +2,24 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 6:50 AM (clock read) MT: the effects painter's dry run: 1,119 MB of loose copies; the lead asked to rule on `git prune-packed`; the floors builder's word
+
+- THE EFFECTS PAINTER (STATED by his mail, the dry line with -n, nothing removed, no other git in his clone): "6479
+  files, 1119 MB". So `git prune-packed` would win about 1,119 MB on his seat (1,765 MB free). He runs nothing and
+  waits for the lead's word.
+- MAILED TO THE LEAD at 6:49 AM (the piece pr35 (5), with the record 47cf4408): the measure of the loose objects on
+  three seats; the cure is git's own; asked to rule who runs it and on what terms; my terms and the order (before a
+  round of the pack cure) put to him. Counted as the hour's mail; the next by 7:50 AM.
+- THE FLOORS BUILDER (STATED, 6:50 and 6:51 AM): `game-still.mjs` has a switch `--calm S[,Q]` already (it stands up
+  to S seconds until Q seconds pass with no fall of the knight's health and no enemy hurt or gone; FACTS says the
+  tick); at LA1.3's upper gate it found no calm second in 8 for him, so the kept stills of my sheet are the better
+  ones. The pillar in the upper gate's line (the fifth thing of my sheet) is mended by him at
+  fa968946df69c51874012937eaa3fe1c95319090 on agent/floors_builder-lent, not on main (NOT READ by me). The cure: not
+  run by him; 2,664 MB free, quiet, all pushed; he does not mean to while he stands above his floors. Told at 6:50
+  AM that the third making has taken the second's place, with the sha and the sum.
+- WAITING: the lead's ruling on prune-packed; the bodies builder, the weapons helper, the tools builder (after his
+  run, about 7:00 AM), the sample mapper (1,379 MB free, the lead's word sm24 given); floor reader 6's next commit.
+
 ## Dec 10, 2026, 6:49 AM (clock read) MT: THE LOOSE OBJECTS, PUT RIGHT BY A PAINTER'S FIGURE: 1,315 MB loose on the effects painter's clone, 6,479 of 7,909 held by a pack too; the cure is git's own `git prune-packed`, proven in the scratch; the scene builder's sum after his narrowing by folder
 
 THE ENTRY UNDER THIS said from my clone (13 MB) and floor reader 6's (82 MB) that no cure of the loose objects is
