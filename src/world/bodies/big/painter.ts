@@ -200,7 +200,7 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
  * and this folder are loaded through each other (src/world/index.ts names both).
  * A LOOK NOT YET SEEN BY BRANDON at play: working, and named so in the report. To undo: `spray` off the body.
  */
-export function deathSprayOf(body: Pick<BigBody, 'spray' | 'clips'>, frames: FrameBook): ((item: WorldItem, sink: WorldSink, pose: BigPose, key: Parameters<typeof boxOf>[0], scale: number, tall: number) => void) | undefined {
+export function deathSprayOf(body: Pick<BigBody, 'spray' | 'clips' | 'radiusL'>, frames: FrameBook): ((item: WorldItem, sink: WorldSink, pose: BigPose, key: Parameters<typeof boxOf>[0], scale: number, tall: number) => void) | undefined {
   if (body.spray !== true) return undefined;
   let spray: WorldPainter | undefined;
   return (item, sink, pose, key, scale, tall): void => {
@@ -208,7 +208,9 @@ export function deathSprayOf(body: Pick<BigBody, 'spray' | 'clips'>, frames: Fra
     const share = deathSprayShare(body.clips, pose.t);
     if (share === undefined) return;
     const [cx, cy] = boxOf(key, item, scale, tall);
-    (spray ??= bigDeathSpray(frames))({ ...item, x: cx, y: cy, t: share }, sink);
+    // of the size the body is drawn at: its own radius times the scale its keys are laid at (an item that says no
+    // size, the dev page's strips, is drawn at the body's own, and its spray with it)
+    (spray ??= bigDeathSpray(frames))({ ...item, x: cx, y: cy, size: body.radiusL * scale, t: share }, sink);
   };
 }
 
