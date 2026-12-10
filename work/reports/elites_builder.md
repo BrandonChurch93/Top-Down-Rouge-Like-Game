@@ -2,6 +2,71 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 58, second half: one of the four on the real loop; a knight at the feet of each of the sixteen, measured; row O317 set right (Dec 9, 2026, 10:31 PM MT, clock read)
+
+THE ORDER (the lead, 10:00 PM MT, ld2k): "Owed by your own list before that round: a bot ride or a real loop
+with one of the four". No src in this sha.
+
+1. THE REAL LOOP: tests/sim/enemies/elites/second-card-real-loop.test.ts (new, 2 tests, each a whole ride of
+   LA3.1 under the bed's guards, kept alive, the bed's first seed, a view of 1 by name; a time limit of its
+   own, 480,000 ms). The Bile-Belly Troll, two riders: THE KNIGHT AT HIS FEET (the bed's fighter, who from the
+   first asking a named elite is on the field steers at that body) and THE FIGHTER as he is.
+   MEASURED (10:24 to 10:27 PM MT, the file alone, niced): 2 passed; tsc --noEmit exit 0 (10:28 PM).
+   - the knight at his feet: 39,876 steps of a cap of 72,000, the end clear, faults 0; 1,211 askings steered
+     at him; his cards in the order seen: Belly Belch on tick 5512 (the rider 0.05 L of him), 5965 (0.08 L),
+     6415 (0.05 L); no Acid Stampede. HELD: his first card of the two is the Belch, begun with the rider
+     inside the Stampede's least range.
+   - the fighter: 39,824 steps, the end clear, faults 0; Acid Stampede on tick 5594 (the rider 2.69 L of
+     him), then Belly Belch on 5732 (1.73 L), 6200 (0.05 L), 6637 (0.04 L): the first went first.
+   HELD of both: the ride ends by a Clear inside its cap with no fault; no Stampede begins with the rider
+   inside its least range; a Belch begun before any Stampede begins with the rider inside its own reach.
+   NOT RED FIRST: the file was not run against the hand as it stood before the cure (30a669db's parent);
+   what the knight at the feet met there on the real loop is UNKNOWN (on the bed: no card).
+   WHY THE TROLL ALONE (a pick of the test): the knight at the feet was ridden once on each of the four first
+   levels (10:13 to 10:23 PM MT, an earlier form of the file, /tmp/la2/loop2.log; a probe, held by no test
+   but the Troll's): LA4.1 Obsidian Scarab-Guard: one Lance-Charge on tick 5471 (the rider 2.24 L of him),
+   then NO card to his end, 1,493 askings steered at him; LA6.1 Dread Champion: Twin-Blade Rush on 5457
+   (3.40 L), then five X-Cleave Finish (0.51 to 0.01 L); LA7.1 Huntsman of the Glade: the Spear-Vault first
+   (tick 5469). On those three he was still outside the first card's least range when the arrival ended, so
+   the first went first, as ruled. Every one of the eight rides (four of the fighter at 10:05 to 10:12 PM,
+   four of this knight) ended by a Clear with faults 0.
+
+2. FOUND BY THAT RIDE, AND MEASURED ON THE BED: FIVE ELITES HAVE NO CARD FOR A KNIGHT AT THEIR FEET, BY THE
+   PLAN'S OWN LINES. tests/sim/enemies/elites/knight-at-the-feet.test.ts (new, 2 tests, the bed of one
+   elite): the knight put from the first tick at half the smallest least range a card of that elite names,
+   a regular beside him where a card links one. HELD: no card that names a least range begins with the
+   knight nearer than it (the plan's When). SAID IN THE LOG, held by no expect (a play review's question):
+   MEASURED (10:28 PM MT, the file alone: 2 passed), plain and veteran alike, NO CARD AT ALL in the whole ride:
+   - Houndmaster (LA1 Named Elite 2), 0.60 L, 2,328 ticks: Kennel Call l.74 "between 2.20 and 5.00 L",
+     Chain-Collar Lash l.85 "within 1.20 to 3.40 L".
+   - Alpha Dire Wolf (LA2, 1), 0.55 L, 2,568 ticks: the keeper's row O2499, as before.
+   - Elder Briar Witch (LA2, 2), 1.00 L, 2,472 ticks: Crossed Hex-Wands l.140 "within 2.00 to 4.80 L"; Briar
+     Ring Call l.151 needs a site "at least 1.50 L from rider" 0.95 L ahead of her: none is, so near.
+   - Obsidian Scarab-Guard (LA4, 1), 0.50 L, 1,920 ticks: Lance-Charge l.240 "within 1.30 to 3.60 L",
+     Horn-Toss Fissure l.251 "within 1.00 to 2.50 L". The cure of 30a669db reaches him only between 1.00
+     and 1.30 L (the bed's test of the four rides him at 1.15 L).
+   - Armillary Countess (LA7, 2), 1.60 L, 2,328 ticks: both her cards name a least range of 3.20 L.
+   The other eleven have a card there (the log names each count). NO CURE BY ME: the hand does what the
+   plan's lines say; the lead ruled the Wolf's the same way at 8:59 PM ("no cure now ... for a play
+   review"). Whether a first ride of Land 1 meets the Houndmaster inside ten minutes is UNKNOWN to me (LA1.1
+   sends elites at 1:30, 3:00, 6:15, 7:30, 8:45 by src/data/levels.json; which elite each is I did not read).
+   Contact with the body is not asked here.
+
+3. ROW O317 (the lanes): MY RECORD OF ELITES 54 WAS WRONG, and is set right here. It said the pick "as built
+   since ELITES 5" is a capsule set in by half its width. That was true until ELITES 31 only. READ of the
+   code today (src/sim/enemies/elites/cards.ts l.541 to l.561, `lane`): a lane, a strip and a lash are the
+   contract's box, the card's rectangle, square at its two ends, by BUILD-36 (the manager, Dec 3, 4:54 PM MT:
+   "a lane hurts, is checked for a way out and is painted as its card's rectangle, square at its two ends")
+   and the lead's order of Dec 4, 9:30 PM MT (row O785), built in ELITES 31 (ea3d1872), which is under the
+   main my clone holds (988badfc: MEASURED by git merge-base --is-ancestor, exit 0). So the question of row
+   O317 (which habit the lanes hold until the manager rules) WAS RULED, and built as ruled; no pick of mine
+   stands on it. Held by tests/sim/enemies/elites/lanes.test.ts (the far point touched, nothing past it or
+   behind the origin, the four corners in the mark). NOT RUN alone for this entry; it is in the folder's run
+   named in the mail of this rev if that run is made.
+
+NOT RUN: the whole npm test, npm run build, the bots, the stored rides (no src moved since they were played
+on 30a669db), tests/bots/courtier-ride.test.ts (the enemies builder names it red on my older head 516d1b57).
+
 ## ELITES 58, first half: the view's half of pick 1 held by a test (Dec 9, 2026, 10:09 PM MT, clock read)
 
 THE ORDER (the lead, 10:00 PM MT, his ld2k): "Pick 1 (for these four the second card waits on the first only
