@@ -1,0 +1,7304 @@
+{
+ "main": "988badfc",
+ "rev": 2,
+ "head": "086c4728",
+ "pages": {
+  "la1-1-phoneUpright": {
+   "commit": "086c4728548c6ab225099020aea085b01184d9f2",
+   "dirty": false,
+   "made": "Dec 9, 2026, 6:43 PM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "la1-1-wide": {
+   "commit": "086c4728548c6ab225099020aea085b01184d9f2",
+   "dirty": false,
+   "made": "Dec 9, 2026, 6:43 PM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "la1-5-phoneUpright": {
+   "commit": "086c4728548c6ab225099020aea085b01184d9f2",
+   "dirty": false,
+   "made": "Dec 9, 2026, 6:44 PM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "la1-5-wide": {
+   "commit": "086c4728548c6ab225099020aea085b01184d9f2",
+   "dirty": false,
+   "made": "Dec 9, 2026, 6:44 PM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  }
+ },
+ "twinPages": {
+  "la1-1-phoneUpright": {
+   "commit": "086c4728548c6ab225099020aea085b01184d9f2",
+   "dirty": true,
+   "made": "Dec 9, 2026, 6:46 PM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "la1-1-wide": {
+   "commit": "086c4728548c6ab225099020aea085b01184d9f2",
+   "dirty": true,
+   "made": "Dec 9, 2026, 6:46 PM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "la1-5-phoneUpright": {
+   "commit": "086c4728548c6ab225099020aea085b01184d9f2",
+   "dirty": true,
+   "made": "Dec 9, 2026, 6:47 PM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "la1-5-wide": {
+   "commit": "086c4728548c6ab225099020aea085b01184d9f2",
+   "dirty": true,
+   "made": "Dec 9, 2026, 6:46 PM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  }
+ },
+ "picks": {
+  "seen": 6,
+  "reach": 6,
+  "sizes": 0.12,
+  "sizeStep": 0.02,
+  "fit": 0.5,
+  "paint": 200,
+  "grace": 2,
+  "past": 1.5,
+  "shaken": 3,
+  "off": 1.5,
+  "inside": 0.6
+ },
+ "named": {
+  "embersOut": 0.08,
+  "keptTicks": 6,
+  "blastL": 1.3,
+  "partRadiusPx": 228.62,
+  "wreathOut": 1.55,
+  "half": 1.3,
+  "lengthInRadii": 6.321,
+  "sparkOut": 1.1,
+  "sparkSize": 0.13,
+  "inMark": 0.4,
+  "hz": 60,
+  "shakeTicks": 40,
+  "shakeMaxL": 0.28
+ },
+ "leaves": [
+  {
+   "file": "Dusk Knight - Comet Flail in the game, rev 2, the darkest floor, upright phone - main 988badfc - 3058x3881.jpg",
+   "size": [
+    3058,
+    3881
+   ],
+   "bytes": 2886529,
+   "quality": 76
+  },
+  {
+   "file": "Dusk Knight - Comet Flail in the game, rev 2, the darkest floor, computer - main 988badfc - 3058x3881.jpg",
+   "size": [
+    3058,
+    3881
+   ],
+   "bytes": 2880130,
+   "quality": 73
+  },
+  {
+   "file": "Dusk Knight - Comet Flail in the game, rev 2, the palest paving, upright phone - main 988badfc - 3058x3881.jpg",
+   "size": [
+    3058,
+    3881
+   ],
+   "bytes": 2925901,
+   "quality": 76
+  },
+  {
+   "file": "Dusk Knight - Comet Flail in the game, rev 2, the palest paving, computer - main 988badfc - 3058x3881.jpg",
+   "size": [
+    3058,
+    3881
+   ],
+   "bytes": 2892279,
+   "quality": 75
+  },
+  {
+   "file": "Dusk Knight - Comet Flail in the game, rev 2, the ball close, enlarged 3 times - main 988badfc - 2634x1619.jpg",
+   "size": [
+    2634,
+    1619
+   ],
+   "bytes": 2365594,
+   "quality": 95
+  }
+ ],
+ "cells": [
+  {
+   "file": "la1-1-phoneUpright-base-alone-0-q0.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "q0",
+   "n": 0,
+   "rank": 1,
+   "step": 15,
+   "tick": 15,
+   "replay": "out/work/comet/rides/comet-la1-1-phoneUpright-seed-20261202-none-kept.json",
+   "replaySha256": "867114b16ffb1ce36499c2a72b33e3cb78e4a60af11ec4a1eba22456291b192f",
+   "stillSha256": "a64ddeb2191792ea65515b08f50d5ec78b7bc31d6e70ed0e89be9f312a4bec2a",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    210,
+    821,
+    760,
+    760
+   ],
+   "place": [
+    379.5,
+    380.31999999999994
+   ],
+   "knight": [
+    379.5,
+    380.31999999999994
+   ],
+   "pxPerL": 128.5889229720473,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 0,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 15,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      5.948815842530379e-16,
+      2.1,
+      0.5
+     ],
+     "knight": [
+      0,
+      0
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 0,
+     "y": 0.5963188603474716,
+     "w": 9.168752430225203,
+     "h": 19.877295344915705
+    },
+    "x": 0,
+    "y": 0
+   },
+   "cellSha256": "fd74c238aad9aa3f0d0320bc83313f5d84fd8cef1cb8595de6fb5442e4de92aa",
+   "pixelsSha256": "dfa7183e14b1e73bf374539efe4cae85433325e6f62a95fbfd1f9075a8093733",
+   "twinPixelsSha256": "1ff2e6aa8662124c970abaaefbe5777dae58c10c2521cf9ffe7356fe4e65deed",
+   "differPx": 31958,
+   "laidPx": 29984,
+   "shift": null,
+   "floorLight": 124.28200000000001,
+   "fireballs": 0,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718886,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.14326175870064617,
+    "dx": -5.684341886080802e-14,
+    "dy": 0.14326175870064617,
+    "sizeShare": 1.0,
+    "fit": 0.9903749688687103,
+    "radiusPx": 64.29446148602365,
+    "reachPx": 270.0367382412994,
+    "turnDeg": 89.99999999999999
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-alone-1-q1.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "q1",
+   "n": 1,
+   "rank": 1,
+   "step": 30,
+   "tick": 30,
+   "replay": "out/work/comet/rides/comet-la1-1-phoneUpright-seed-20261202-none-kept.json",
+   "replaySha256": "867114b16ffb1ce36499c2a72b33e3cb78e4a60af11ec4a1eba22456291b192f",
+   "stillSha256": "7546d4756e0146f80d52d7a8059be86bdfcccc5a7e274ae1c9d8cd81f5ac2511",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    210,
+    821,
+    760,
+    760
+   ],
+   "place": [
+    379.5,
+    380.31999999999994
+   ],
+   "knight": [
+    379.5,
+    380.31999999999994
+   ],
+   "pxPerL": 128.5889229720473,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 0,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 15,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      -2.1,
+      -1.6079988535493188e-15,
+      0.5
+     ],
+     "knight": [
+      0,
+      0
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 0,
+     "y": 0.5963188603474716,
+     "w": 9.168752430225203,
+     "h": 19.877295344915705
+    },
+    "x": 0,
+    "y": 0
+   },
+   "cellSha256": "d56d73a0cc01b36e8e91f666dbb718d89a279e47e4302176d9987e4cdf046282",
+   "pixelsSha256": "afde9bc6c13aa013cbfcc05d5041d3acef7a1a87f6a987bd7824f8b78005c772",
+   "twinPixelsSha256": "186a42c6738150624713ccdf4efa6df361dba3c03c46d8d3bb3b4acdce23bfa3",
+   "differPx": 31959,
+   "laidPx": 29993,
+   "shift": null,
+   "floorLight": 124.30600000000001,
+   "fireballs": 0,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718887,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.1837109097845711,
+    "dx": 0.03673824129936065,
+    "dy": 0.18000000000029104,
+    "sizeShare": 1.0,
+    "fit": 0.9896894018551183,
+    "radiusPx": 64.29446148602365,
+    "reachPx": 270.03673824129936,
+    "turnDeg": -179.99999999999994
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-alone-2-q2.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "q2",
+   "n": 2,
+   "rank": 1,
+   "step": 45,
+   "tick": 45,
+   "replay": "out/work/comet/rides/comet-la1-1-phoneUpright-seed-20261202-none-kept.json",
+   "replaySha256": "867114b16ffb1ce36499c2a72b33e3cb78e4a60af11ec4a1eba22456291b192f",
+   "stillSha256": "8ede97488bcb534cb338a75a261b6caed7a4343c573cfcc83948b93b1d61c64a",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    210,
+    821,
+    760,
+    760
+   ],
+   "place": [
+    379.5,
+    380.31999999999994
+   ],
+   "knight": [
+    379.5,
+    380.31999999999994
+   ],
+   "pxPerL": 128.5889229720473,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 0,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 15,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      -3.8576374173141627e-16,
+      -2.1,
+      0.5
+     ],
+     "knight": [
+      0,
+      0
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 0,
+     "y": 0.5963188603474716,
+     "w": 9.168752430225203,
+     "h": 19.877295344915705
+    },
+    "x": 0,
+    "y": 0
+   },
+   "cellSha256": "3264478632f18f2b3a025628fcd96924667bdc3bd60171c0ad281063a20eefca",
+   "pixelsSha256": "b3f6f0c1db6a3dd91db87e77ff6de5b65678f1dcdb1db57b42bc065152b4893c",
+   "twinPixelsSha256": "d7465c24cf3dbc05b0f35a2f7100717f3fc5939d119028fad907525ae86c5d34",
+   "differPx": 31828,
+   "laidPx": 29775,
+   "shift": null,
+   "floorLight": 124.29500000000002,
+   "fireballs": 0,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718887,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.21673824129942432,
+    "dx": 5.684341886080802e-14,
+    "dy": 0.21673824129942432,
+    "sizeShare": 1.0,
+    "fit": 0.9851767066850824,
+    "radiusPx": 64.29446148602365,
+    "reachPx": 270.03673824129936,
+    "turnDeg": -90.00000000000001
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-alone-3-q3.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "q3",
+   "n": 3,
+   "rank": 1,
+   "step": 60,
+   "tick": 60,
+   "replay": "out/work/comet/rides/comet-la1-1-phoneUpright-seed-20261202-none-kept.json",
+   "replaySha256": "867114b16ffb1ce36499c2a72b33e3cb78e4a60af11ec4a1eba22456291b192f",
+   "stillSha256": "406dedf5a7c616e37356d6d22ef917687675d9a1c0d37d4489fe3c0aa20b5d91",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    210,
+    821,
+    760,
+    760
+   ],
+   "place": [
+    379.5,
+    380.31999999999994
+   ],
+   "knight": [
+    379.5,
+    380.31999999999994
+   ],
+   "pxPerL": 128.5889229720473,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 0,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 15,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      2.1,
+      -9.840225062493202e-15,
+      0.5
+     ],
+     "knight": [
+      0,
+      0
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 0,
+     "y": 0.5963188603474716,
+     "w": 9.168752430225203,
+     "h": 19.877295344915705
+    },
+    "x": 0,
+    "y": 0
+   },
+   "cellSha256": "db049faf8da0e4cf9cee1433e15b3e6bb6ea0b74b39776ee920847b8a3bff5cd",
+   "pixelsSha256": "2f573cfd1bdf405ba0bda13bb2cb6f0c0ca9a443864333bf318a554bc95d0802",
+   "twinPixelsSha256": "48b233da15d640b21cb7ced7b2c5787ae675d59c46a4bfc254c4f0c400f9be5b",
+   "differPx": 31571,
+   "laidPx": 29678,
+   "shift": null,
+   "floorLight": 124.27299999999998,
+   "fireballs": 0,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718886,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.183710909785585,
+    "dx": -0.036738241299417496,
+    "dy": 0.18000000000131422,
+    "sizeShare": 1.0,
+    "fit": 0.9901104467774376,
+    "radiusPx": 64.29446148602365,
+    "reachPx": 270.0367382412994,
+    "turnDeg": -2.6533995459530297e-13
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-crowd-0-q0.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "col": "q0",
+   "n": 0,
+   "rank": 1,
+   "step": 34556,
+   "tick": 33665,
+   "replay": "out/work/comet/rides/comet-la1-1-phoneUpright-seed-20261202-none-kept.json",
+   "replaySha256": "867114b16ffb1ce36499c2a72b33e3cb78e4a60af11ec4a1eba22456291b192f",
+   "stillSha256": "d5c7884386834f345ebca01f943f18f2f774f3dea9f02018b15bfbaef0d46bbd",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    193,
+    831,
+    760,
+    760
+   ],
+   "place": [
+    379.51433189628415,
+    379.59615774240365
+   ],
+   "knight": [
+    379.51433189628415,
+    379.59615774240365
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 83,
+   "marks": [],
+   "speed": 4.200000000000001,
+   "dive": {
+    "id": 1,
+    "firstStep": 34556,
+    "near": 83,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      8468,
+      "tell",
+      7.999640270532312,
+      2.976984061554046,
+      1.3,
+      33661,
+      33714
+     ]
+    ],
+    "pool": {
+     "ball": [
+      5.046618502133379,
+      7.072371473219572,
+      0.5
+     ],
+     "knight": [
+      3.2279651541834418,
+      6.022371473224104
+     ]
+    },
+    "inside": 8,
+    "view": {
+     "x": 3.404088858684368,
+     "y": 6.721279183154387,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": 3.2279651541834418,
+    "y": 6.022371473224104
+   },
+   "cellSha256": "488042ac7f5ac51b837ac98920ecd925531e51dad1085d8b11077cc6dda04c91",
+   "pixelsSha256": "a563f604cfcd08dd543ab563fca6a32a690e15a3a53a0014fd5d058bddb1ace4",
+   "twinPixelsSha256": "504e573cbf3cf3c604a00fcb09b5077d58623d04c2952cbddbe8bf807791588d",
+   "differPx": 17173,
+   "laidPx": 15922,
+   "shift": null,
+   "floorLight": 125.735,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718889,
+   "sweepDeg": null,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.5443281291630387,
+    "dx": -0.4083383505769689,
+    "dy": -0.3599345824538318,
+    "sizeShare": 1.0,
+    "fit": 0.8929110100412194,
+    "radiusPx": 48.220846114517734,
+    "reachPx": 202.52755368097448,
+    "turnDeg": 29.99999999985723
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-crowd-1-q1.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "col": "q1",
+   "n": 1,
+   "rank": 1,
+   "step": 34571,
+   "tick": 33680,
+   "replay": "out/work/comet/rides/comet-la1-1-phoneUpright-seed-20261202-none-kept.json",
+   "replaySha256": "867114b16ffb1ce36499c2a72b33e3cb78e4a60af11ec4a1eba22456291b192f",
+   "stillSha256": "ab12ed9d3533913bf3bb46624cdad8fa69047dcf9257aa439eaa22a0dbc8327c",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    184,
+    815,
+    760,
+    760
+   ],
+   "place": [
+    380.0119143232322,
+    379.5697249120208
+   ],
+   "knight": [
+    380.0119143232322,
+    379.5697249120208
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 91,
+   "marks": [],
+   "speed": 4.2,
+   "dive": {
+    "id": 1,
+    "firstStep": 34556,
+    "near": 83,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      8468,
+      "tell",
+      7.999640270532312,
+      2.976984061554046,
+      1.3,
+      33661,
+      33714
+     ]
+    ],
+    "pool": {
+     "ball": [
+      3.132772168866119,
+      8.265775059729519,
+      0.5
+     ],
+     "knight": [
+      4.182772168861586,
+      6.44712171177958
+     ]
+    },
+    "inside": 5,
+    "view": {
+     "x": 4.44705709675602,
+     "y": 7.312206854518926,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": 4.182772168861586,
+    "y": 6.44712171177958
+   },
+   "cellSha256": "ac15847344d632bfb2d8e62a1c56f824d9e973d94722a164ed95030931ab797d",
+   "pixelsSha256": "c835a51513525b8055ad170079805b28cf79761f52abd213bb1400b0cfffe676",
+   "twinPixelsSha256": "acb1260531755a120ab99e23bb768cf6c93b78ea2e663106150b9b6357a92e7e",
+   "differPx": 22375,
+   "laidPx": 20551,
+   "shift": null,
+   "floorLight": 122.50599999999999,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718889,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.5259458058233153,
+    "dx": -0.24813748318211992,
+    "dy": -0.46373136631370926,
+    "sizeShare": 1.0,
+    "fit": 0.901858185638099,
+    "radiusPx": 48.220846114517734,
+    "reachPx": 202.5275536809745,
+    "turnDeg": 119.9999999998572
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-crowd-2-q2.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "col": "q2",
+   "n": 2,
+   "rank": 1,
+   "step": 34586,
+   "tick": 33695,
+   "replay": "out/work/comet/rides/comet-la1-1-phoneUpright-seed-20261202-none-kept.json",
+   "replaySha256": "867114b16ffb1ce36499c2a72b33e3cb78e4a60af11ec4a1eba22456291b192f",
+   "stillSha256": "cc33d516ee93a3ee95410ec25160741cf5f9c08abc62c5f4814a38ba5ce7c71e",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    203,
+    816,
+    760,
+    760
+   ],
+   "place": [
+    379.9463754663103,
+    380.4505577731618
+   ],
+   "knight": [
+    379.9463754663103,
+    380.4505577731618
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 92,
+   "marks": [],
+   "speed": 4.2,
+   "dive": {
+    "id": 1,
+    "firstStep": 34556,
+    "near": 83,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      8468,
+      "tell",
+      7.999640270532312,
+      2.976984061554046,
+      1.3,
+      33661,
+      33714
+     ]
+    ],
+    "pool": {
+     "ball": [
+      2.506276140195432,
+      5.544542440448273,
+      0.5
+     ],
+     "knight": [
+      4.324929488145368,
+      6.594542440443744
+     ]
+    },
+    "inside": 6,
+    "view": {
+     "x": 4.392883755456706,
+     "y": 7.440125303435921,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": 4.324929488145368,
+    "y": 6.594542440443744
+   },
+   "cellSha256": "c829a68955459db9f17512192091a0c93269806cf6afa8dabb278e2aa8ddfa30",
+   "pixelsSha256": "7c5536e6d62642e16682d65a876b11b5800a2debf57d2fcf693337a898499388",
+   "twinPixelsSha256": "0d41c1b6e673a2a1816c69ef0c24f461b2a072227fdb3eefedeb4164e566637d",
+   "differPx": 22224,
+   "laidPx": 20613,
+   "shift": null,
+   "floorLight": 122.27799999999999,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718889,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.3175668390785163,
+    "dx": -0.05236901201766386,
+    "dy": 0.31321906688867784,
+    "sizeShare": 1.0,
+    "fit": 0.9556456399008568,
+    "radiusPx": 48.220846114517734,
+    "reachPx": 202.52755368097448,
+    "turnDeg": -150.00000000014268
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-crowd-3-q3.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "col": "q3",
+   "n": 3,
+   "rank": 1,
+   "step": 34601,
+   "tick": 33710,
+   "replay": "out/work/comet/rides/comet-la1-1-phoneUpright-seed-20261202-none-kept.json",
+   "replaySha256": "867114b16ffb1ce36499c2a72b33e3cb78e4a60af11ec4a1eba22456291b192f",
+   "stillSha256": "ed9519f9ac3a55298040bbcea4fb66d3a0bff975adc30333a2a038efe9ef1fc2",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    221,
+    830,
+    760,
+    760
+   ],
+   "place": [
+    380.0302104762534,
+    380.4198867789744
+   ],
+   "knight": [
+    380.0302104762534,
+    380.4198867789744
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 85,
+   "marks": [],
+   "speed": 4.200000000000001,
+   "dive": {
+    "id": 1,
+    "firstStep": 34556,
+    "near": 83,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      8468,
+      "live",
+      7.999640270532312,
+      2.976984061554046,
+      1.3,
+      33661,
+      33714
+     ]
+    ],
+    "pool": {
+     "ball": [
+      4.892944592103882,
+      4.460320601573425,
+      0.5
+     ],
+     "knight": [
+      3.8429445921084167,
+      6.278973949523364
+     ]
+    },
+    "inside": 7,
+    "view": {
+     "x": 3.723388306753419,
+     "y": 6.9797094059329465,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": 3.8429445921084167,
+    "y": 6.278973949523364
+   },
+   "cellSha256": "778e28b773b85ffb72dcdec69051ef273dde8351e17575c7b3c4a09c68011776",
+   "pixelsSha256": "79e16ee1291ffe642457ea4339b50caee3467b24aed7a9e505c5a59c752e4369",
+   "twinPixelsSha256": "60d50c4d3b6d7386645bf1365dd848a60bcf10c9dffefebcafaad96bbf75247e",
+   "differPx": 40707,
+   "laidPx": 35111,
+   "shift": null,
+   "floorLight": 121.65399999999998,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 120,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718891,
+   "sweepDeg": null,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.5169436065646199,
+    "dx": 0.20601268369665604,
+    "dy": 0.4741196753185193,
+    "sizeShare": 1.0,
+    "fit": 0.6036771430100388,
+    "radiusPx": 48.220846114517734,
+    "reachPx": 202.52755368097442,
+    "turnDeg": -60.00000000014284
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-mark-0-q0.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "q0",
+   "n": 0,
+   "rank": 1,
+   "step": 7462,
+   "tick": 7200,
+   "replay": "out/work/comet/rides/comet-la1-1-phoneUpright-seed-20261202-none-kept.json",
+   "replaySha256": "867114b16ffb1ce36499c2a72b33e3cb78e4a60af11ec4a1eba22456291b192f",
+   "stillSha256": "fc8286bcc3bf6306674f992184cb8b71fe90d2f3a5e7fa421f088f2bd274b268",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    202,
+    818,
+    760,
+    760
+   ],
+   "place": [
+    380.34402942649126,
+    380.20697451727233
+   ],
+   "knight": [
+    380.34402942649126,
+    380.20697451727233
+   ],
+   "pxPerL": 120.22786955626778,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 15,
+   "marks": [
+    {
+     "id": 19,
+     "attack": "Stampede lane",
+     "phase": "tell",
+     "kind": "capsule",
+     "mark": "stampede"
+    }
+   ],
+   "speed": 4,
+   "dive": {
+    "id": 1,
+    "firstStep": 7462,
+    "near": 13,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      -4.297176518406369,
+      12.312114936158052,
+      0.5
+     ],
+     "knight": [
+      -6.397176518406369,
+      12.31211493615917
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": -6.337656453716546,
+     "y": 12.97579654157416,
+     "w": 9.806378540611309,
+     "h": 21.259629813233676
+    },
+    "x": -6.397176518406369,
+    "y": 12.31211493615917
+   },
+   "cellSha256": "dda72fadcf27448f9a7c0087175cb3c9d8ef0a122e8f8ad609c5c93d780c772c",
+   "pixelsSha256": "3a6833a16b9763f78cf808fc05df21dc36fed8a700e1ad9f89b06afe139b27c1",
+   "twinPixelsSha256": "248e2be4d4d44e7b4d435038c3dac910e98c746a9f059e9faaf81a93da9a50df",
+   "differPx": 81845,
+   "laidPx": 56285,
+   "shift": null,
+   "floorLight": 125.506,
+   "fireballs": 0,
+   "letGo": 1,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 2976,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718886,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.27262612351354176,
+    "dx": 0.1774445053463296,
+    "dy": -0.20697451713778037,
+    "sizeShare": 1.0,
+    "fit": 0.5716614026299544,
+    "radiusPx": 60.11393477813389,
+    "reachPx": 252.4785260681624,
+    "turnDeg": -3.0533503191029746e-11
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-mark-1-q1.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "q1",
+   "n": 1,
+   "rank": 1,
+   "step": 7477,
+   "tick": 7215,
+   "replay": "out/work/comet/rides/comet-la1-1-phoneUpright-seed-20261202-none-kept.json",
+   "replaySha256": "867114b16ffb1ce36499c2a72b33e3cb78e4a60af11ec4a1eba22456291b192f",
+   "stillSha256": "312af45aabc092059437c73fc2a946ee7eb80c4ea10837fe38f4a3a020b6ae70",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    200,
+    816,
+    760,
+    760
+   ],
+   "place": [
+    380.0423391130578,
+    379.5367916240823
+   ],
+   "knight": [
+    380.0423391130578,
+    379.5367916240823
+   ],
+   "pxPerL": 120.19353405647193,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 18,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 1,
+    "firstStep": 7462,
+    "near": 13,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      802,
+      "tell",
+      -9.371649119503484,
+      14.373700619152034,
+      1.3,
+      7201,
+      7254
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -5.689740978052163,
+      15.011375624242325,
+      0.5
+     ],
+     "knight": [
+      -5.689740978053284,
+      12.911375624242325
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": -5.611054042344258,
+     "y": 13.597462517545363,
+     "w": 9.809179913505636,
+     "h": 21.265703018592372
+    },
+    "x": -5.689740978053284,
+    "y": 12.911375624242325
+   },
+   "cellSha256": "7ef466a80514cef07987ca08635aa367ef0440ce0ca42c8d862d2c4dbffa5705",
+   "pixelsSha256": "bd2e751dba63235f23d4cf1817a3ac7ad771eaf44c7f431ab4dbeb8fb26a0be9",
+   "twinPixelsSha256": "80dbd912885b6edb6b685bfca2078bb6bc0b13ad21500d7bbd80c98fe368036d",
+   "differPx": 34418,
+   "laidPx": 31516,
+   "shift": null,
+   "floorLight": 123.893,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718889,
+   "sweepDeg": 86.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.07083323846163982,
+    "dx": -0.04233911319249728,
+    "dy": 0.05678685732664235,
+    "sizeShare": 1.0,
+    "fit": 0.9924568635386802,
+    "radiusPx": 60.096767028235966,
+    "reachPx": 252.40642151859106,
+    "turnDeg": 89.99999999996943
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-mark-2-q2.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "q2",
+   "n": 2,
+   "rank": 1,
+   "step": 7492,
+   "tick": 7230,
+   "replay": "out/work/comet/rides/comet-la1-1-phoneUpright-seed-20261202-none-kept.json",
+   "replaySha256": "867114b16ffb1ce36499c2a72b33e3cb78e4a60af11ec4a1eba22456291b192f",
+   "stillSha256": "89adafcc001cb383df4ee8b7cc514d33468a08e87eb2cd06ab4441bfac385ad9",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    198,
+    818,
+    760,
+    760
+   ],
+   "place": [
+    379.8602022676357,
+    379.58591026047
+   ],
+   "knight": [
+    379.8602022676357,
+    379.58591026047
+   ],
+   "pxPerL": 120.15916834786627,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 18,
+   "marks": [
+    {
+     "id": 19,
+     "attack": "Stampede lane",
+     "phase": "tell",
+     "kind": "capsule",
+     "mark": "stampede"
+    }
+   ],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 1,
+    "firstStep": 7462,
+    "near": 13,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      802,
+      "tell",
+      -9.371649119503484,
+      14.373700619152034,
+      1.3,
+      7201,
+      7254
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -6.835469831117518,
+      13.14112221436942,
+      0.5
+     ],
+     "knight": [
+      -4.735469831117517,
+      13.1411222143683
+     ]
+    },
+    "inside": 8,
+    "view": {
+     "x": -4.638600005099193,
+     "y": 13.810351960588976,
+     "w": 9.81198535418239,
+     "h": 21.27178504265495
+    },
+    "x": -4.735469831117517,
+    "y": 13.1411222143683
+   },
+   "cellSha256": "012f422dd866699b5f1a3419b19e28cc28e5416eae79c3a2ffd03939692a79f5",
+   "pixelsSha256": "6ccea3863cd05cbcb41fb87ea1e0b5f060bf9eefef490b780d68167702a08121",
+   "twinPixelsSha256": "e7fbf92d74a55605045ddb30bf6acab694cd1e5b44489eadb087b6693adcb747",
+   "differPx": 30567,
+   "laidPx": 28623,
+   "shift": null,
+   "floorLight": 124.69649999999999,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718886,
+   "sweepDeg": null,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.6693970319228322,
+    "dx": -0.5259487371164937,
+    "dy": 0.4140897393955356,
+    "sizeShare": 1.0,
+    "fit": 0.8150293213854758,
+    "radiusPx": 60.079584173933135,
+    "reachPx": 252.33425353051922,
+    "turnDeg": 179.99999999996948
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-mark-3-q3.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "q3",
+   "n": 3,
+   "rank": 1,
+   "step": 7507,
+   "tick": 7245,
+   "replay": "out/work/comet/rides/comet-la1-1-phoneUpright-seed-20261202-none-kept.json",
+   "replaySha256": "867114b16ffb1ce36499c2a72b33e3cb78e4a60af11ec4a1eba22456291b192f",
+   "stillSha256": "471bbf5f611184e4ab26f822760ac6afc4384298af219a5aeadc306cdd6c64fb",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    211,
+    814,
+    760,
+    760
+   ],
+   "place": [
+    379.6483257730911,
+    380.14382950347726
+   ],
+   "knight": [
+    379.6483257730911,
+    380.14382950347726
+   ],
+   "pxPerL": 120.12477267752949,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 13,
+   "marks": [
+    {
+     "id": 19,
+     "attack": "Stampede lane",
+     "phase": "tell",
+     "kind": "capsule",
+     "mark": "stampede"
+    }
+   ],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 1,
+    "firstStep": 7462,
+    "near": 13,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      802,
+      "live",
+      -9.371649119503484,
+      14.373700619152034,
+      1.3,
+      7201,
+      7254
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -5.094440097366868,
+      11.638936955730092,
+      0.5
+     ],
+     "knight": [
+      -5.094440097365749,
+      13.738936955730091
+     ]
+    },
+    "inside": 3,
+    "view": {
+     "x": -5.103999539165266,
+     "y": 14.43701253687297,
+     "w": 9.814794848061705,
+     "h": 21.27787585381316
+    },
+    "x": -5.094440097365749,
+    "y": 13.738936955730091
+   },
+   "cellSha256": "f1709f97538910ae761a496589d32e32f47174c332233f4b9607f7cbf3d5ec6c",
+   "pixelsSha256": "cfbdfd68871e9f1d6b15ce98465b2d9cf91da79c6f081fc93d06b554e6015759",
+   "twinPixelsSha256": "0e36088553f73196da5171028eb65726e00cae84682a8de267095e1fbde9f04f",
+   "differPx": 37123,
+   "laidPx": 30561,
+   "shift": null,
+   "floorLight": 125.80099999999999,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718891,
+   "sweepDeg": null,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.3710045490618588,
+    "dx": 0.35167422704336104,
+    "dy": 0.11819311933462018,
+    "sizeShare": 1.0,
+    "fit": 0.9258202039101414,
+    "radiusPx": 60.062386338764746,
+    "reachPx": 252.26202262281188,
+    "turnDeg": -90.00000000003054
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-fire-0-air-a-third.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "fire",
+   "col": "air-a-third",
+   "n": 0,
+   "rank": 1,
+   "step": 30932,
+   "tick": 30143,
+   "replay": "out/work/comet/rides/comet-la1-1-phoneUpright-seed-20261202-none-kept.json",
+   "replaySha256": "867114b16ffb1ce36499c2a72b33e3cb78e4a60af11ec4a1eba22456291b192f",
+   "stillSha256": "41d91963f6bfde1ec80d9d8ddbe9aa2a2c32f24e8a50ccba8c16e5d9346841f0",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    40,
+    531,
+    760,
+    760
+   ],
+   "place": [
+    380.41927366648406,
+    379.8047075788876
+   ],
+   "knight": [
+    556.1997499454349,
+    694.8354645099787
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 1.3,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "tell",
+   "into": null,
+   "own": null,
+   "near": 61,
+   "marks": [],
+   "speed": 4.1,
+   "dive": {
+    "id": 6997,
+    "firstStep": 30932,
+    "near": 67,
+    "markSteps": 0
+   },
+   "pool": {
+    "others": [
+     [
+      6997,
+      "tell",
+      18.69161322766181,
+      7.985791849869731,
+      1.3,
+      30121,
+      30174
+     ]
+    ],
+    "pool": {
+     "ball": [
+      18.95366973206886,
+      12.657507280374254,
+      0.5
+     ],
+     "knight": [
+      20.514273865568256,
+      11.252333007017173
+     ]
+    },
+    "inside": 12,
+    "view": {
+     "x": 20.444804429781875,
+     "y": 11.793224962398233,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": 18.69161322766181,
+    "y": 7.985791849869731
+   },
+   "cellSha256": "a1a220f9faafe33a8f60286e2b65e50a3d641c1773c12ab6d1b420c9f58188e7",
+   "pixelsSha256": "1c01e10000f58a82589bc9acb16cef0be21637a49c4ee322d84b0e3b079070f4",
+   "twinPixelsSha256": "906ba5c2ccfca1c14c23c6fe079ddf2b367883e75321ee04614d2f994d7cd1cf",
+   "differPx": 5215,
+   "laidPx": 4334,
+   "shift": {
+    "read": false,
+    "dx": null,
+    "dy": null,
+    "px": null,
+    "fit": null,
+    "hitTick": null,
+    "ticksAfterHit": null
+   },
+   "floorLight": 123.399,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "measured": null,
+   "notRead": false
+  },
+  {
+   "file": "la1-1-phoneUpright-base-fire-1-air-two-thirds.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "fire",
+   "col": "air-two-thirds",
+   "n": 1,
+   "rank": 1,
+   "step": 30942,
+   "tick": 30153,
+   "replay": "out/work/comet/rides/comet-la1-1-phoneUpright-seed-20261202-none-kept.json",
+   "replaySha256": "867114b16ffb1ce36499c2a72b33e3cb78e4a60af11ec4a1eba22456291b192f",
+   "stillSha256": "1cb03c845f20bb002364170bfa804ffae3468a47937fb36c3e1527634820b704",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    54,
+    583,
+    760,
+    760
+   ],
+   "place": [
+    379.67362212494925,
+    380.0553202319452
+   ],
+   "knight": [
+    541.5751058747958,
+    641.8320078098889
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 1.3,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "tell",
+   "into": null,
+   "own": null,
+   "near": 64,
+   "marks": [],
+   "speed": 1.025,
+   "dive": {
+    "id": 6997,
+    "firstStep": 30932,
+    "near": 67,
+    "markSteps": 0
+   },
+   "pool": {
+    "others": [
+     [
+      6997,
+      "tell",
+      18.69161322766181,
+      7.985791849869731,
+      1.3,
+      30121,
+      30174
+     ]
+    ],
+    "pool": {
+     "ball": [
+      18.37314447003197,
+      10.05120803096197,
+      0.5
+     ],
+     "knight": [
+      20.37036315425324,
+      10.700143719144908
+     ]
+    },
+    "inside": 13,
+    "view": {
+     "x": 20.307370627531828,
+     "y": 11.251440476400521,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": 18.69161322766181,
+    "y": 7.985791849869731
+   },
+   "cellSha256": "1b60e6c8a811686966e4b4acad158fa840395db2fb2c9092a80b9d0c9098a96b",
+   "pixelsSha256": "0524cb9e6648dda8f64fdb5225e631e256e99ca4852de1fdb989bae67e59b62d",
+   "twinPixelsSha256": "f6c3895eede364f124251c23ee14dfc706cc8784cdb6a761dea4dc2bd463dc61",
+   "differPx": 20300,
+   "laidPx": 18889,
+   "shift": {
+    "read": true,
+    "dx": -0.45995621704884115,
+    "dy": 0.2524481062873747,
+    "px": 0.5246806342623694,
+    "fit": 0.8327158120680102,
+    "hitTick": null,
+    "ticksAfterHit": null
+   },
+   "floorLight": 124.36,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "measured": null,
+   "notRead": false
+  },
+  {
+   "file": "la1-1-phoneUpright-base-fire-2-opens.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "fire",
+   "col": "opens",
+   "n": 2,
+   "rank": 1,
+   "step": 30952,
+   "tick": 30163,
+   "replay": "out/work/comet/rides/comet-la1-1-phoneUpright-seed-20261202-none-kept.json",
+   "replaySha256": "867114b16ffb1ce36499c2a72b33e3cb78e4a60af11ec4a1eba22456291b192f",
+   "stillSha256": "1125850582d005b730a7f105fdd904554e4bd69583ef2b7ae262379b296e80ab",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    50,
+    569,
+    760,
+    760
+   ],
+   "place": [
+    380.027645234299,
+    379.94458061779346
+   ],
+   "knight": [
+    541.9291289841454,
+    641.7212681957374
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 1.3,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 67,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 6997,
+    "firstStep": 30932,
+    "near": 67,
+    "markSteps": 0
+   },
+   "pool": {
+    "others": [
+     [
+      6997,
+      "live",
+      18.69161322766181,
+      7.985791849869731,
+      1.3,
+      30121,
+      30174
+     ]
+    ],
+    "pool": {
+     "ball": [
+      19.933748603531367,
+      8.64603375760489,
+      0.5
+     ],
+     "knight": [
+      20.37036315425324,
+      10.700143719144908
+     ]
+    },
+    "inside": 10,
+    "view": {
+     "x": 20.345175614217375,
+     "y": 11.39775416385263,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": 18.69161322766181,
+    "y": 7.985791849869731
+   },
+   "cellSha256": "d6ec48f94d6274d527fdf8e765892f114df7371e3a02416591fe564a73f614c5",
+   "pixelsSha256": "3f3c73ea055225c8e470e9cb536c7fafacd5f732aa90b9a38a60fe01619c1a4d",
+   "twinPixelsSha256": "1272fd6a23260733a7a2e4c92bd74db9b7d2590fec0f413fa1dd1faf76469240",
+   "differPx": 60400,
+   "laidPx": 56423,
+   "shift": {
+    "read": true,
+    "dx": -0.32128286070792456,
+    "dy": -0.11942748029889572,
+    "px": 0.3427617242855608,
+    "fit": 0.8734370545240512,
+    "hitTick": null,
+    "ticksAfterHit": null
+   },
+   "floorLight": 121.223,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 852,
+   "measured": null,
+   "notRead": false
+  },
+  {
+   "file": "la1-1-phoneUpright-base-fire-3-last.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "fire",
+   "col": "last",
+   "n": 3,
+   "rank": 1,
+   "step": 30963,
+   "tick": 30174,
+   "replay": "out/work/comet/rides/comet-la1-1-phoneUpright-seed-20261202-none-kept.json",
+   "replaySha256": "867114b16ffb1ce36499c2a72b33e3cb78e4a60af11ec4a1eba22456291b192f",
+   "stillSha256": "25e3245cd5b3dfab4f77bfc202d1d4b5de3ebb0ba8ba2b0ed871531edc53e8b7",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    72,
+    619,
+    760,
+    760
+   ],
+   "place": [
+    379.5749541250464,
+    379.6790710919413
+   ],
+   "knight": [
+    523.812265565124,
+    598.8403664656371
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 1.3,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 67,
+   "marks": [],
+   "speed": 4.1,
+   "dive": {
+    "id": 6997,
+    "firstStep": 30932,
+    "near": 67,
+    "markSteps": 0
+   },
+   "pool": {
+    "others": [
+     [
+      6997,
+      "live",
+      18.69161322766181,
+      7.985791849869731,
+      1.3,
+      30121,
+      30174
+     ]
+    ],
+    "pool": {
+     "ball": [
+      21.886139755309674,
+      9.023917413853132,
+      0.5
+     ],
+     "knight": [
+      20.18720406712504,
+      10.258266443671118
+     ]
+    },
+    "inside": 6,
+    "view": {
+     "x": 20.121752441181634,
+     "y": 10.882059246803317,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": 18.69161322766181,
+    "y": 7.985791849869731
+   },
+   "cellSha256": "c18f96ca44e80571c0ca3d2b0c636dc3b5fd51493c9e2c7d195a5cb1bc4f81c0",
+   "pixelsSha256": "cb1438ca4fa0d40a80b85f97e8f2ccebb2793bc3966e91d819e755724a7f680a",
+   "twinPixelsSha256": "94223565835c10ac0a8adce80ee3060ec27452ee78caf8bf84122eff1b4385ea",
+   "differPx": 55561,
+   "laidPx": 42154,
+   "shift": {
+    "read": true,
+    "dx": -0.1604983219509677,
+    "dy": -0.29765722872235756,
+    "px": 0.33817086976815486,
+    "fit": 0.9523108678644753,
+    "hitTick": null,
+    "ticksAfterHit": null
+   },
+   "floorLight": 121.463,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 5596,
+   "measured": null,
+   "notRead": false
+  },
+  {
+   "file": "la1-1-wide-base-alone-0-q0.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "q0",
+   "n": 0,
+   "rank": 1,
+   "step": 15,
+   "tick": 15,
+   "replay": "out/work/comet/rides/comet-la1-1-wide-seed-20261202-none-kept.json",
+   "replaySha256": "77e64a64c1f2e84025c2f84d3cd7a4c48264636e9b9a513db1a3b3c5ed0c2d88",
+   "stillSha256": "f8d9e4b6ffef11d34aa080ec3d34dbf77176b38cdf7e08b990b51c6216b0e1f6",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    580,
+    203,
+    760,
+    760
+   ],
+   "place": [
+    380.0,
+    380.20000000000005
+   ],
+   "knight": [
+    380.0,
+    380.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 0,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 15,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      5.948815842530379e-16,
+      2.1,
+      0.5
+     ],
+     "knight": [
+      0,
+      0
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 0,
+     "y": -0.40500000000000025,
+     "w": 18,
+     "h": 10.125
+    },
+    "x": 0,
+    "y": 0
+   },
+   "cellSha256": "29d6c456ee89526ecca3dc25ac9619d05c8bb0fe5921fbd035c6a6c370b8ca33",
+   "pixelsSha256": "fed1773e7521e435581910fc5979ca9a3b51445e97000b2255cc5084fb4ecef8",
+   "twinPixelsSha256": "337681c68c33ce1cebaa4dc672b000ede9e7fe0f4da5f5917b6ce3d9a01cc85e",
+   "differPx": 21900,
+   "laidPx": 20583,
+   "shift": null,
+   "floorLight": 123.354,
+   "fireballs": 0,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.2301481671889,
+   "sweepDeg": 86.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.5830951894844579,
+    "dx": 0.49999999999994316,
+    "dy": 0.2999999999999545,
+    "sizeShare": 1.0,
+    "fit": 0.9098272324709279,
+    "radiusPx": 53.333333333333336,
+    "reachPx": 224.0,
+    "turnDeg": 89.99999999999999
+   }
+  },
+  {
+   "file": "la1-1-wide-base-alone-1-q1.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "q1",
+   "n": 1,
+   "rank": 1,
+   "step": 30,
+   "tick": 30,
+   "replay": "out/work/comet/rides/comet-la1-1-wide-seed-20261202-none-kept.json",
+   "replaySha256": "77e64a64c1f2e84025c2f84d3cd7a4c48264636e9b9a513db1a3b3c5ed0c2d88",
+   "stillSha256": "5a659e43bd34703fa83726dff7c05391289024fafbf161c902401c1e12ba29cc",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    580,
+    203,
+    760,
+    760
+   ],
+   "place": [
+    380.0,
+    380.20000000000005
+   ],
+   "knight": [
+    380.0,
+    380.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 0,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 15,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      -2.1,
+      -1.6079988535493188e-15,
+      0.5
+     ],
+     "knight": [
+      0,
+      0
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 0,
+     "y": -0.40500000000000025,
+     "w": 18,
+     "h": 10.125
+    },
+    "x": 0,
+    "y": 0
+   },
+   "cellSha256": "a8b3c65d25b8925b10ee13234510323073ca32a7fd04bb6b17caafb7b717d279",
+   "pixelsSha256": "9b81e70640477bf4c435c211a40889c64df10f135b952091b095e0362c41d5a1",
+   "twinPixelsSha256": "e564270ada392e843354e6bdab09e0b8df1cec71a75c747cb5148a708cc8187c",
+   "differPx": 22017,
+   "laidPx": 20653,
+   "shift": null,
+   "floorLight": 123.37,
+   "fireballs": 0,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718889,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.5830951894845701,
+    "dx": -0.4999999999999716,
+    "dy": 0.30000000000012506,
+    "sizeShare": 1.0,
+    "fit": 0.9089999935007157,
+    "radiusPx": 53.333333333333336,
+    "reachPx": 224.00000000000003,
+    "turnDeg": -179.99999999999997
+   }
+  },
+  {
+   "file": "la1-1-wide-base-alone-2-q2.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "q2",
+   "n": 2,
+   "rank": 1,
+   "step": 45,
+   "tick": 45,
+   "replay": "out/work/comet/rides/comet-la1-1-wide-seed-20261202-none-kept.json",
+   "replaySha256": "77e64a64c1f2e84025c2f84d3cd7a4c48264636e9b9a513db1a3b3c5ed0c2d88",
+   "stillSha256": "7fe8985631bcad1618951c6caa0d72a17b86da83ca55111649bae4858e5df8a1",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    580,
+    203,
+    760,
+    760
+   ],
+   "place": [
+    380.0,
+    380.20000000000005
+   ],
+   "knight": [
+    380.0,
+    380.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 0,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 15,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      -3.8576374173141627e-16,
+      -2.1,
+      0.5
+     ],
+     "knight": [
+      0,
+      0
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 0,
+     "y": -0.40500000000000025,
+     "w": 18,
+     "h": 10.125
+    },
+    "x": 0,
+    "y": 0
+   },
+   "cellSha256": "9e80a13348e81cda9168d1883cc3cf1b59f3ccb981247fef1bfa0563591a7aad",
+   "pixelsSha256": "66a0aa0c9ee48333ae43e1e9cc369aeceaf17762553dd582a7ef30f4e0f9aa56",
+   "twinPixelsSha256": "e2190fde5649b89edb8dfe7c68e26821bd5fe5fff402316575575f1ad85f4efa",
+   "differPx": 21849,
+   "laidPx": 20467,
+   "shift": null,
+   "floorLight": 123.36,
+   "fireballs": 0,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718889,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.5830951894845701,
+    "dx": 0.5000000000000568,
+    "dy": 0.29999999999998295,
+    "sizeShare": 1.0,
+    "fit": 0.9056050979806735,
+    "radiusPx": 53.333333333333336,
+    "reachPx": 224.00000000000003,
+    "turnDeg": -90.00000000000001
+   }
+  },
+  {
+   "file": "la1-1-wide-base-alone-3-q3.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "q3",
+   "n": 3,
+   "rank": 1,
+   "step": 60,
+   "tick": 60,
+   "replay": "out/work/comet/rides/comet-la1-1-wide-seed-20261202-none-kept.json",
+   "replaySha256": "77e64a64c1f2e84025c2f84d3cd7a4c48264636e9b9a513db1a3b3c5ed0c2d88",
+   "stillSha256": "b4cbbd0bb745384c1fb50faaa7315b65fa67d2c6b4b611fe0d6108b4f6cf53f0",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    580,
+    203,
+    760,
+    760
+   ],
+   "place": [
+    380.0,
+    380.20000000000005
+   ],
+   "knight": [
+    380.0,
+    380.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 0,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 15,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      2.1,
+      -9.840225062493202e-15,
+      0.5
+     ],
+     "knight": [
+      0,
+      0
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 0,
+     "y": -0.40500000000000025,
+     "w": 18,
+     "h": 10.125
+    },
+    "x": 0,
+    "y": 0
+   },
+   "cellSha256": "a51add085c42d717035182361d3893023269a4c31a8c1847da4a795cf7d50c11",
+   "pixelsSha256": "c534ee2b71a03795f7f3530201dc91b842fcc83adf6707dd1d41c91b62d44a90",
+   "twinPixelsSha256": "616ea67b5ec781b015f2fdcc3625690a10089ab9939e65a9ec9a0669d3a67c17",
+   "differPx": 21719,
+   "laidPx": 20416,
+   "shift": null,
+   "floorLight": 123.349,
+   "fireballs": 0,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.2301481671889,
+   "sweepDeg": 86.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.583095189485033,
+    "dx": -0.5,
+    "dy": 0.3000000000009777,
+    "sizeShare": 1.0,
+    "fit": 0.9087341145223632,
+    "radiusPx": 53.333333333333336,
+    "reachPx": 224.0,
+    "turnDeg": -2.6171421378899797e-13
+   }
+  },
+  {
+   "file": "la1-1-wide-base-crowd-0-q0.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "col": "q0",
+   "n": 0,
+   "rank": 1,
+   "step": 34606,
+   "tick": 33777,
+   "replay": "out/work/comet/rides/comet-la1-1-wide-seed-20261202-none-kept.json",
+   "replaySha256": "77e64a64c1f2e84025c2f84d3cd7a4c48264636e9b9a513db1a3b3c5ed0c2d88",
+   "stillSha256": "7b0430ea7d021d5352679a2a393257be37938fba66d7e66d5baa8fcf142c3ee5",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    592,
+    196,
+    760,
+    760
+   ],
+   "place": [
+    379.82226157292826,
+    380.2346345074443
+   ],
+   "knight": [
+    379.82226157292826,
+    380.2346345074443
+   ],
+   "pxPerL": 80.0,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 86,
+   "marks": [],
+   "speed": 4.1,
+   "dive": {
+    "id": 1,
+    "firstStep": 34606,
+    "near": 86,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      20.024367836728537,
+      9.316092936081422,
+      0.5
+     ],
+     "knight": [
+      18.027149152510336,
+      9.965028624273803
+     ]
+    },
+    "inside": 1,
+    "view": {
+     "x": 17.879370882848733,
+     "y": 9.51209569293075,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": 18.027149152510336,
+    "y": 9.965028624273803
+   },
+   "cellSha256": "42a62e128b5499f6c36e0de2a7d6966b878f8c6aa486d1d7c05465de32409b29",
+   "pixelsSha256": "60be955f454cbf7877dc13bdb86a0e3652af40c4bd25a208e34d678b8633926d",
+   "twinPixelsSha256": "1b908dd15f070fc0a8e6ffb760c31475236d275a7da16b297e6b8ebaa497db7a",
+   "differPx": 34250,
+   "laidPx": 26294,
+   "shift": null,
+   "floorLight": 120.16399999999999,
+   "fireballs": 0,
+   "letGo": 1,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 1911,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718891,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.2059872990344351,
+    "dx": -0.09975631038423671,
+    "dy": 0.1802205479461918,
+    "sizeShare": 1.0,
+    "fit": 0.9616310893031763,
+    "radiusPx": 40.0,
+    "reachPx": 167.99999999999994,
+    "turnDeg": -18.000000000143203
+   }
+  },
+  {
+   "file": "la1-1-wide-base-crowd-1-q1.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "col": "q1",
+   "n": 1,
+   "rank": 1,
+   "step": 34621,
+   "tick": 33792,
+   "replay": "out/work/comet/rides/comet-la1-1-wide-seed-20261202-none-kept.json",
+   "replaySha256": "77e64a64c1f2e84025c2f84d3cd7a4c48264636e9b9a513db1a3b3c5ed0c2d88",
+   "stillSha256": "c4a16dc7f718323fa8335ca34f6f15b46e580e3695ba38c38cfbc2cc4c9b0c04",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    590,
+    192,
+    760,
+    760
+   ],
+   "place": [
+    379.5573004922534,
+    380.11580961031143
+   ],
+   "knight": [
+    379.5573004922534,
+    380.11580961031143
+   ],
+   "pxPerL": 80.0,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 90,
+   "marks": [],
+   "speed": 3.485,
+   "dive": {
+    "id": 1,
+    "firstStep": 34606,
+    "near": 86,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      8385,
+      "tell",
+      20.420686652164854,
+      11.954186644741073,
+      1.3,
+      33781,
+      33834
+     ]
+    ],
+    "pool": {
+     "ball": [
+      18.318406858511388,
+      12.424379257958488,
+      0.5
+     ],
+     "knight": [
+      17.669471170319003,
+      10.427160573740288
+     ]
+    },
+    "inside": 2,
+    "view": {
+     "x": 17.550004914165836,
+     "y": 10.025712953611395,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": 17.669471170319003,
+    "y": 10.427160573740288
+   },
+   "cellSha256": "468d7fab1507c68fd4fc4fbfe954159c6ebb5b9a9066ded47378b02d01967f31",
+   "pixelsSha256": "a4559943f476312473031188d35bd8fb91597298984ee2624f80ee66c48e8952",
+   "twinPixelsSha256": "ca7cb8ef20352e2c584514597277df6888fbc4bcfbfd0d924e788f6dc0f5c634",
+   "differPx": 15162,
+   "laidPx": 13939,
+   "shift": null,
+   "floorLight": 121.104,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718882,
+   "sweepDeg": null,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.39428875649685463,
+    "dx": 0.027844452355850535,
+    "dy": -0.39330434776752554,
+    "sizeShare": 1.0,
+    "fit": 0.9051367166276175,
+    "radiusPx": 40.0,
+    "reachPx": 168.00000000000014,
+    "turnDeg": 71.99999999985673
+   }
+  },
+  {
+   "file": "la1-1-wide-base-crowd-2-q2.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "col": "q2",
+   "n": 2,
+   "rank": 1,
+   "step": 34636,
+   "tick": 33807,
+   "replay": "out/work/comet/rides/comet-la1-1-wide-seed-20261202-none-kept.json",
+   "replaySha256": "77e64a64c1f2e84025c2f84d3cd7a4c48264636e9b9a513db1a3b3c5ed0c2d88",
+   "stillSha256": "2bb92e4022f148a2f56c781d02ac68148f69487b1b305149bec49f067ae8c071",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    583,
+    197,
+    760,
+    760
+   ],
+   "place": [
+    380.15681170290077,
+    380.03693464316973
+   ],
+   "knight": [
+    380.15681170290077,
+    380.03693464316973
+   ],
+   "pxPerL": 80.0,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 94,
+   "marks": [],
+   "speed": 4.1000000000000005,
+   "dive": {
+    "id": 1,
+    "firstStep": 34606,
+    "near": 86,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      8385,
+      "tell",
+      20.420686652164854,
+      11.954186644741073,
+      1.3,
+      33781,
+      33834
+     ]
+    ],
+    "pool": {
+     "ball": [
+      15.584048814062445,
+      11.432172660800452,
+      0.5
+     ],
+     "knight": [
+      17.581267498280646,
+      10.78323697260807
+     ]
+    },
+    "inside": 3,
+    "view": {
+     "x": 17.541807351994386,
+     "y": 10.320275289568448,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": 17.581267498280646,
+    "y": 10.78323697260807
+   },
+   "cellSha256": "899abac4cf21889d6d655509494ed8d07438c70f8f853d7a22dc1b9d3dfccd0f",
+   "pixelsSha256": "d046b22624505a009ac5e5ec63f16bcbf22b455023ce8a734c3aebfaa5de1e14",
+   "twinPixelsSha256": "ed703fa9c099182294a325718d84e2d72df4b2d1131f04386dcf3cd583966407",
+   "differPx": 15032,
+   "laidPx": 13876,
+   "shift": null,
+   "floorLight": 121.42599999999999,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718887,
+   "sweepDeg": null,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.4676305449333962,
+    "dx": 0.1206830345552703,
+    "dy": -0.4517896985603329,
+    "sizeShare": 1.0,
+    "fit": 0.6524756625456013,
+    "radiusPx": 40.0,
+    "reachPx": 168.00000000000003,
+    "turnDeg": 161.99999999985678
+   }
+  },
+  {
+   "file": "la1-1-wide-base-crowd-3-q3.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "col": "q3",
+   "n": 3,
+   "rank": 1,
+   "step": 34651,
+   "tick": 33822,
+   "replay": "out/work/comet/rides/comet-la1-1-wide-seed-20261202-none-kept.json",
+   "replaySha256": "77e64a64c1f2e84025c2f84d3cd7a4c48264636e9b9a513db1a3b3c5ed0c2d88",
+   "stillSha256": "783a7eafa1e311ef9eb44ffdb9273bbe07faddc927aadac9f64a6fcf15c74d9a",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    584,
+    202,
+    760,
+    760
+   ],
+   "place": [
+    380.2021459919838,
+    380.16199183579465
+   ],
+   "knight": [
+    380.2021459919838,
+    380.16199183579465
+   ],
+   "pxPerL": 80.0,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 88,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 34606,
+    "near": 86,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      8385,
+      "tell",
+      20.420686652164854,
+      11.954186644741073,
+      1.3,
+      33781,
+      33834
+     ]
+    ],
+    "pool": {
+     "ball": [
+      16.73693752833046,
+      8.824419066894926,
+      0.5
+     ],
+     "knight": [
+      17.385873216522842,
+      10.821637751113126
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 17.333346391623046,
+     "y": 10.294612853165694,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": 17.385873216522842,
+    "y": 10.821637751113126
+   },
+   "cellSha256": "48952df1c031719bb44deedfa06e82a75678e01d9cb801188aab8be967234bea",
+   "pixelsSha256": "2f8aec7b0221a0d058c15e02ec4e4868c5c58568c9e9342cc278c38307aa4a52",
+   "twinPixelsSha256": "9f0d89f75ceb12b16525eac60d1b74b839be9b3c7c44a0d87e5667d84af032b7",
+   "differPx": 15328,
+   "laidPx": 14168,
+   "shift": null,
+   "floorLight": 124.13199999999999,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718889,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.24204558650707092,
+    "dx": 0.2127090634066917,
+    "dy": 0.11550290166138666,
+    "sizeShare": 1.0,
+    "fit": 0.9237089964572293,
+    "radiusPx": 40.0,
+    "reachPx": 168.0,
+    "turnDeg": -108.0000000001432
+   }
+  },
+  {
+   "file": "la1-1-wide-base-mark-0-q0.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "q0",
+   "n": 0,
+   "rank": 1,
+   "step": 25169,
+   "tick": 24482,
+   "replay": "out/work/comet/rides/comet-la1-1-wide-seed-20261202-none-kept.json",
+   "replaySha256": "77e64a64c1f2e84025c2f84d3cd7a4c48264636e9b9a513db1a3b3c5ed0c2d88",
+   "stillSha256": "05fb1722a75e7d012c62024059184bbff13b862f41a331b9f15790579bd21f68",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    593,
+    209,
+    760,
+    760
+   ],
+   "place": [
+    380.25082750964646,
+    379.95599313117725
+   ],
+   "knight": [
+    380.25082750964646,
+    379.95599313117725
+   ],
+   "pxPerL": 80.0,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 42,
+   "marks": [
+    {
+     "id": 45,
+     "attack": "Stampede lane",
+     "phase": "tell",
+     "kind": "capsule",
+     "mark": "stampede"
+    }
+   ],
+   "speed": 4.1000000000000005,
+   "dive": {
+    "id": 1,
+    "firstStep": 25169,
+    "near": 32,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      4953,
+      "tell",
+      4.454390721960175,
+      9.331131884647935,
+      1.3,
+      24481,
+      24534
+     ]
+    ],
+    "pool": {
+     "ball": [
+      5.056819646883039,
+      6.219427471980425,
+      0.5
+     ],
+     "knight": [
+      3.002709685341256,
+      5.782812921266853
+     ]
+    },
+    "inside": 1,
+    "view": {
+     "x": 2.8370743414706756,
+     "y": 5.170863007127138,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": 3.002709685341256,
+    "y": 5.782812921266853
+   },
+   "cellSha256": "e81a190d0cb871164d9cb45fd01d2cab29de45fd2acdea65df5a0b6011adba3d",
+   "pixelsSha256": "d08240205e2e8427949369866123c7b3097299a1efbf70f5444fbe0627a02ebe",
+   "twinPixelsSha256": "851dedf41072ad9204b45b745fae9f988937244b7b59bbce199c4b27053bd075",
+   "differPx": 12125,
+   "laidPx": 11396,
+   "shift": null,
+   "floorLight": 120.87349999999998,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718893,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.3933015509751895,
+    "dx": -0.07962443298902144,
+    "dy": -0.38515718826300827,
+    "sizeShare": 1.0,
+    "fit": 0.8897298371815255,
+    "radiusPx": 40.0,
+    "reachPx": 167.99999999999991,
+    "turnDeg": 11.99999999989617
+   }
+  },
+  {
+   "file": "la1-1-wide-base-mark-1-q1.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "q1",
+   "n": 1,
+   "rank": 1,
+   "step": 25184,
+   "tick": 24497,
+   "replay": "out/work/comet/rides/comet-la1-1-wide-seed-20261202-none-kept.json",
+   "replaySha256": "77e64a64c1f2e84025c2f84d3cd7a4c48264636e9b9a513db1a3b3c5ed0c2d88",
+   "stillSha256": "eac6246db992f429f3528f6aca2fa1204a7e1095c7c7442f2a0cedb0b8601f0d",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    573,
+    219,
+    760,
+    760
+   ],
+   "place": [
+    380.08082297015767,
+    380.12183780894713
+   ],
+   "knight": [
+    380.08082297015767,
+    380.12183780894713
+   ],
+   "pxPerL": 80.0,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 37,
+   "marks": [
+    {
+     "id": 45,
+     "attack": "Stampede lane",
+     "phase": "tell",
+     "kind": "capsule",
+     "mark": "stampede"
+    }
+   ],
+   "speed": 4.1,
+   "dive": {
+    "id": 1,
+    "firstStep": 25169,
+    "near": 32,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      4953,
+      "tell",
+      4.454390721960175,
+      9.331131884647935,
+      1.3,
+      24481,
+      24534
+     ]
+    ],
+    "pool": {
+     "ball": [
+      3.1942416585817353,
+      7.07210969218792,
+      0.5
+     ],
+     "knight": [
+      3.630856209295306,
+      5.017999730646136
+     ]
+    },
+    "inside": 1,
+    "view": {
+     "x": 3.717345922168336,
+     "y": 4.278976758034297,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": 3.630856209295306,
+    "y": 5.017999730646136
+   },
+   "cellSha256": "482c3cc9dd861064377862c50ebfb7091d9a032b6cdaad35ffb2e6cb69a06cbb",
+   "pixelsSha256": "6e5a5093d62264af307635e8d8b7d745960a45c0a2269ed3d8e5c761ed486fcd",
+   "twinPixelsSha256": "c9c665aa55f52ea2d7c9da57561965c285d8a5ac823c040cc2f81f18e913fe8e",
+   "differPx": 14860,
+   "laidPx": 13396,
+   "shift": null,
+   "floorLight": 121.03450000000001,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718889,
+   "sweepDeg": null,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.3518216060708332,
+    "dx": 0.3483410869279737,
+    "dy": 0.049365267710186345,
+    "sizeShare": 1.0,
+    "fit": 0.8984151434104719,
+    "radiusPx": 40.0,
+    "reachPx": 168.0,
+    "turnDeg": 101.99999999989613
+   }
+  },
+  {
+   "file": "la1-1-wide-base-mark-2-q2.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "q2",
+   "n": 2,
+   "rank": 1,
+   "step": 25199,
+   "tick": 24512,
+   "replay": "out/work/comet/rides/comet-la1-1-wide-seed-20261202-none-kept.json",
+   "replaySha256": "77e64a64c1f2e84025c2f84d3cd7a4c48264636e9b9a513db1a3b3c5ed0c2d88",
+   "stillSha256": "04c32a64f2d750461ea3f09fb55d63d2bf14b34d4457de380030458a14770715",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    586,
+    223,
+    760,
+    760
+   ],
+   "place": [
+    380.2229203751672,
+    379.9575224582592
+   ],
+   "knight": [
+    380.2229203751672,
+    379.9575224582592
+   ],
+   "pxPerL": 80.0,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 32,
+   "marks": [
+    {
+     "id": 45,
+     "attack": "Stampede lane",
+     "phase": "tell",
+     "kind": "capsule",
+     "mark": "stampede"
+    }
+   ],
+   "speed": 4.1000000000000005,
+   "dive": {
+    "id": 1,
+    "firstStep": 25169,
+    "near": 32,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      4953,
+      "tell",
+      4.454390721960175,
+      9.331131884647935,
+      1.3,
+      24481,
+      24534
+     ]
+    ],
+    "pool": {
+     "ball": [
+      1.2566546792217452,
+      3.6720810544907723,
+      0.5
+     ],
+     "knight": [
+      3.3107646407635283,
+      4.108695605204346
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 3.232978136073939,
+     "y": 3.3217265744761066,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": 3.3107646407635283,
+    "y": 4.108695605204346
+   },
+   "cellSha256": "8bed45ef9813d315400772284a97b034e43aab9fc1b8f85c7c1f66d79a70000d",
+   "pixelsSha256": "626d466a0d65900613c699a4c2d02b8121435ddf6c94148df5709b0385e8f677",
+   "twinPixelsSha256": "7aa4bada66eb9d40d44749209fa90f83d391371b2a6e70ea0aab173eac8a5c52",
+   "differPx": 14824,
+   "laidPx": 13196,
+   "shift": null,
+   "floorLight": 122.59899999999999,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718887,
+   "sweepDeg": null,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.6146373670888656,
+    "dx": -0.3941234518245267,
+    "dy": 0.47164159882674994,
+    "sizeShare": 1.0,
+    "fit": 0.6003192260192969,
+    "radiusPx": 40.0,
+    "reachPx": 168.00000000000003,
+    "turnDeg": -168.0000000001038
+   }
+  },
+  {
+   "file": "la1-1-wide-base-mark-3-q3.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "q3",
+   "n": 3,
+   "rank": 1,
+   "step": 25214,
+   "tick": 24527,
+   "replay": "out/work/comet/rides/comet-la1-1-wide-seed-20261202-none-kept.json",
+   "replaySha256": "77e64a64c1f2e84025c2f84d3cd7a4c48264636e9b9a513db1a3b3c5ed0c2d88",
+   "stillSha256": "27a103c7834590061b8113e449481093bf2e2d811c54998355df4d764552ffa1",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    587,
+    213,
+    760,
+    760
+   ],
+   "place": [
+    379.66163368108846,
+    380.28371700115554
+   ],
+   "knight": [
+    379.66163368108846,
+    380.28371700115554
+   ],
+   "pxPerL": 80.0,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 32,
+   "marks": [],
+   "speed": 0.4100000000000001,
+   "dive": {
+    "id": 1,
+    "firstStep": 25169,
+    "near": 32,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      4953,
+      "live",
+      4.454390721960175,
+      9.331131884647935,
+      1.3,
+      24481,
+      24534
+     ]
+    ],
+    "pool": {
+     "ball": [
+      3.4018986033023726,
+      1.7091050554878358,
+      0.5
+     ],
+     "knight": [
+      2.9652840525888013,
+      3.7632150170296192
+     ]
+    },
+    "inside": 1,
+    "view": {
+     "x": 2.8820136315751963,
+     "y": 3.097168554515175,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": 2.9652840525888013,
+    "y": 3.7632150170296192
+   },
+   "cellSha256": "eba0545624c12e7e9ee77a82e2356227b4a36c60fd6ba915a06d4f52e4bab3bd",
+   "pixelsSha256": "bd5a6ac73f79b4bb59b3779e4914fbd119ef69d6fba4302097d88429afa1bb98",
+   "twinPixelsSha256": "ed8f8a8ab90bf06c6757930918a4ddeb7dbf6b26ccb662e8d805d29d83fa0112",
+   "differPx": 22157,
+   "laidPx": 18863,
+   "shift": null,
+   "floorLight": 120.425,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 192,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718887,
+   "sweepDeg": 84.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.46389277473873214,
+    "dx": -0.09079773817416026,
+    "dy": -0.4549200778128579,
+    "sizeShare": 1.0,
+    "fit": 0.8504160050572063,
+    "radiusPx": 40.0,
+    "reachPx": 168.00000000000003,
+    "turnDeg": -78.00000000010385
+   }
+  },
+  {
+   "file": "la1-1-wide-base-fire-0-air-a-third.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "fire",
+   "col": "air-a-third",
+   "n": 0,
+   "rank": 1,
+   "step": 11807,
+   "tick": 11423,
+   "replay": "out/work/comet/rides/comet-la1-1-wide-seed-20261202-none-kept.json",
+   "replaySha256": "77e64a64c1f2e84025c2f84d3cd7a4c48264636e9b9a513db1a3b3c5ed0c2d88",
+   "stillSha256": "d40b381048fde1b1157b47d366df50ffbe4315b3a450ea12c609b60828da0a2b",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    500,
+    320,
+    760,
+    760
+   ],
+   "place": [
+    379.7078468592748,
+    454.3760840762824
+   ],
+   "knight": [
+    445.95039417088503,
+    257.68775069306366
+   ],
+   "pxPerL": 91.38441516834993,
+   "r": 1.3,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "tell",
+   "into": null,
+   "own": null,
+   "near": 20,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 1611,
+    "firstStep": 11807,
+    "near": 17,
+    "markSteps": 0
+   },
+   "pool": {
+    "others": [
+     [
+      1611,
+      "tell",
+      -9.46745363214272,
+      5.807049643909539,
+      1.3,
+      11401,
+      11454
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -10.303179818024907,
+      5.059905789267731,
+      0.5
+     ],
+     "knight": [
+      -8.742575684523565,
+      3.654731515912811
+     ]
+    },
+    "inside": 1,
+    "view": {
+     "x": -8.588833869759718,
+     "y": 3.2423225660537502,
+     "w": 21.01014704162568,
+     "h": 11.818207710914443
+    },
+    "x": -9.46745363214272,
+    "y": 5.807049643909539
+   },
+   "cellSha256": "7f521767bd4015a231a851e88bf1a2d01b1871e584ef4c8d7ddf18d849d7b89d",
+   "pixelsSha256": "25c618416d0b8767e72aea3f3bb5403a66a8efc75f153311cc5654ee71ea1f0d",
+   "twinPixelsSha256": "7c165dd773f12f83625d380e3dac76745d3cdcd941cee70af6b313e5f3e9eab3",
+   "differPx": 19645,
+   "laidPx": 18096,
+   "shift": {
+    "read": true,
+    "dx": 0.16450187844458242,
+    "dy": 0.40122012678591545,
+    "px": 0.4336340140601314,
+    "fit": 0.8871805842174948,
+    "hitTick": null,
+    "ticksAfterHit": null
+   },
+   "floorLight": 125.05399999999999,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "measured": null,
+   "notRead": false
+  },
+  {
+   "file": "la1-1-wide-base-fire-1-air-two-thirds.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "fire",
+   "col": "air-two-thirds",
+   "n": 1,
+   "rank": 1,
+   "step": 11817,
+   "tick": 11433,
+   "replay": "out/work/comet/rides/comet-la1-1-wide-seed-20261202-none-kept.json",
+   "replaySha256": "77e64a64c1f2e84025c2f84d3cd7a4c48264636e9b9a513db1a3b3c5ed0c2d88",
+   "stillSha256": "9c5603fd83067eddc4e4fcc536d4fd7ef6b6265accb308bd6f9fa0ad6d7ac14e",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    443,
+    320,
+    760,
+    760
+   ],
+   "place": [
+    379.71406053545934,
+    430.51243144139437
+   ],
+   "knight": [
+    502.21060213460316,
+    257.1885569689821
+   ],
+   "pxPerL": 91.36523020846151,
+   "r": 1.3,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "tell",
+   "into": null,
+   "own": null,
+   "near": 18,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 1611,
+    "firstStep": 11807,
+    "near": 17,
+    "markSteps": 0
+   },
+   "pool": {
+    "others": [
+     [
+      1611,
+      "tell",
+      -9.46745363214272,
+      5.807049643909539,
+      1.3,
+      11401,
+      11454
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -10.123937538815303,
+      3.261069816755962,
+      0.5
+     ],
+     "knight": [
+      -8.126718854594934,
+      3.910005504941668
+     ]
+    },
+    "inside": 1,
+    "view": {
+     "x": -7.964847671961749,
+     "y": 3.502973673640727,
+     "w": 21.014558772733054,
+     "h": 11.820689309662344
+    },
+    "x": -9.46745363214272,
+    "y": 5.807049643909539
+   },
+   "cellSha256": "f205746d4a2023567e44ed1e8efa1039eb065370835f822602348e432dd9d728",
+   "pixelsSha256": "6202684ef2187a72dfeaef0ff9476462205af7775d45417cc134f7fc90163eab",
+   "twinPixelsSha256": "18a47b6e4edc67c301be49229aafaddc17442fe2917e8108e7ff544aa1c90379",
+   "differPx": 19958,
+   "laidPx": 18533,
+   "shift": {
+    "read": true,
+    "dx": -0.2342572741685558,
+    "dy": -0.3983984274087504,
+    "px": 0.4621663958604599,
+    "fit": 0.9211054820346726,
+    "hitTick": null,
+    "ticksAfterHit": null
+   },
+   "floorLight": 125.91149999999999,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "measured": null,
+   "notRead": false
+  },
+  {
+   "file": "la1-1-wide-base-fire-2-opens.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "fire",
+   "col": "opens",
+   "n": 2,
+   "rank": 1,
+   "step": 11827,
+   "tick": 11443,
+   "replay": "out/work/comet/rides/comet-la1-1-wide-seed-20261202-none-kept.json",
+   "replaySha256": "77e64a64c1f2e84025c2f84d3cd7a4c48264636e9b9a513db1a3b3c5ed0c2d88",
+   "stillSha256": "2f444f11bf98385a701a68acda1e07fbc5ceb8fc28c5c688bbab1a4d61e1af87",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    386,
+    320,
+    760,
+    760
+   ],
+   "place": [
+    380.1805528746286,
+    406.95516069570795
+   ],
+   "knight": [
+    558.9074743796737,
+    256.9859368698245
+   ],
+   "pxPerL": 91.34605342377216,
+   "r": 1.3,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 17,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 1611,
+    "firstStep": 11807,
+    "near": 17,
+    "markSteps": 0
+   },
+   "pool": {
+    "others": [
+     [
+      1611,
+      "live",
+      -9.46745363214272,
+      5.807049643909539,
+      1.3,
+      11401,
+      11454
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -7.94747657538533,
+      2.111169532429904,
+      0.5
+     ],
+     "knight": [
+      -7.510862024666302,
+      4.1652794939705275
+     ]
+    },
+    "inside": 2,
+    "view": {
+     "x": -7.345638404656041,
+     "y": 3.760380371528537,
+     "w": 21.01897047585346,
+     "h": 11.823170892667571
+    },
+    "x": -9.46745363214272,
+    "y": 5.807049643909539
+   },
+   "cellSha256": "78b7dcb52975549c8f44006d9c6db586d9a6d52177df6e3c0740b69d2c25cecd",
+   "pixelsSha256": "4dbecd0ec49e7417aa125be96d3ea07e09627294169822ce925cb4306cbe2765",
+   "twinPixelsSha256": "fc92bdd9c6c7f49603ef793157bda13f17482f7ee278209aaa65e2537d8ea3cc",
+   "differPx": 58201,
+   "laidPx": 53290,
+   "shift": {
+    "read": true,
+    "dx": 0.4755416959029617,
+    "dy": 0.1489014153678454,
+    "px": 0.4983086754621201,
+    "fit": 0.918882591225349,
+    "hitTick": null,
+    "ticksAfterHit": null
+   },
+   "floorLight": 126.27999999999999,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "measured": null,
+   "notRead": false
+  },
+  {
+   "file": "la1-1-wide-base-fire-3-last.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "fire",
+   "col": "last",
+   "n": 3,
+   "rank": 1,
+   "step": 11838,
+   "tick": 11454,
+   "replay": "out/work/comet/rides/comet-la1-1-wide-seed-20261202-none-kept.json",
+   "replaySha256": "77e64a64c1f2e84025c2f84d3cd7a4c48264636e9b9a513db1a3b3c5ed0c2d88",
+   "stillSha256": "570d07a6ce6b9ac5ad196ff72ef07173be86e397fbeb77db20ef9861a5fe0f18",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    321,
+    320,
+    760,
+    760
+   ],
+   "place": [
+    379.9547588967471,
+    397.58113766760334
+   ],
+   "knight": [
+    623.2919658557697,
+    259.3029750334306
+   ],
+   "pxPerL": 91.32496844070359,
+   "r": 1.3,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 16,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 1611,
+    "firstStep": 11807,
+    "near": 17,
+    "markSteps": 0
+   },
+   "pool": {
+    "others": [
+     [
+      1611,
+      "live",
+      -9.46745363214272,
+      5.807049643909539,
+      1.3,
+      11401,
+      11454
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -5.103997921515644,
+      3.0585674586693266,
+      0.5
+     ],
+     "knight": [
+      -6.802933609701988,
+      4.292916488484958
+     ]
+    },
+    "inside": 2,
+    "view": {
+     "x": -6.6309320813967325,
+     "y": 3.8625525288308182,
+     "w": 21.023823306839,
+     "h": 11.825900610096937
+    },
+    "x": -9.46745363214272,
+    "y": 5.807049643909539
+   },
+   "cellSha256": "f990587c9975ce213819ef97447293040207779b971c72ad8caceeb3ef7de098",
+   "pixelsSha256": "0c30d5e625faabac11baf557ca387ed355f83fa3da3981dd153e02f108c15780",
+   "twinPixelsSha256": "79f89aa4d6cedf930f08ad5c34a23489fa1dc7d9ecee8d68c4846a0059fe097d",
+   "differPx": 46226,
+   "laidPx": 33848,
+   "shift": {
+    "read": false,
+    "dx": -24.947213962172555,
+    "dy": -6.076088840704898,
+    "px": 25.67649392098843,
+    "fit": 0.23551056374456383,
+    "hitTick": null,
+    "ticksAfterHit": null
+   },
+   "floorLight": 125.25699999999999,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 1514,
+   "measured": null,
+   "notRead": false
+  },
+  {
+   "file": "la1-5-phoneUpright-base-alone-0-q0.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "q0",
+   "n": 0,
+   "rank": 1,
+   "step": 15,
+   "tick": 15,
+   "replay": "out/work/comet/rides/comet-la1-5-phoneUpright-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "5b4ec116b3ce993fa341a20eaf8e9b16c0c7513d0604cf392081dc14d0faf7fb",
+   "stillSha256": "e86871b94783e68cbb5047482f16818aa3ec6b592adecec17da5564b37bb3ac0",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    210,
+    821,
+    760,
+    760
+   ],
+   "place": [
+    379.5,
+    380.31999999999994
+   ],
+   "knight": [
+    379.5,
+    380.31999999999994
+   ],
+   "pxPerL": 128.5889229720473,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 0,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 15,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      5.948815842530379e-16,
+      2.1,
+      0.5
+     ],
+     "knight": [
+      0,
+      0
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 0,
+     "y": 0.5963188603474716,
+     "w": 9.168752430225203,
+     "h": 19.877295344915705
+    },
+    "x": 0,
+    "y": 0
+   },
+   "cellSha256": "5eb5dce27866e8ba27377bd531a15db8bb8c8af500fb6cac6b0f4cc1f5351393",
+   "pixelsSha256": "972b0a9a62e048f67f50ce376a3eebc71430bfbb30f549be8f1c6a039e2743e5",
+   "twinPixelsSha256": "25a4e97fee22ee30434482dc3ebdfa27eb91fdcfdd0a4fd1c8c6d91f8e375038",
+   "differPx": 32087,
+   "laidPx": 30024,
+   "shift": null,
+   "floorLight": 144.30499999999998,
+   "fireballs": 0,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718886,
+   "sweepDeg": 86.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.14326175870064617,
+    "dx": -5.684341886080802e-14,
+    "dy": 0.14326175870064617,
+    "sizeShare": 1.0,
+    "fit": 0.9903144269351886,
+    "radiusPx": 64.29446148602365,
+    "reachPx": 270.0367382412994,
+    "turnDeg": 89.99999999999999
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-alone-1-q1.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "q1",
+   "n": 1,
+   "rank": 1,
+   "step": 30,
+   "tick": 30,
+   "replay": "out/work/comet/rides/comet-la1-5-phoneUpright-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "5b4ec116b3ce993fa341a20eaf8e9b16c0c7513d0604cf392081dc14d0faf7fb",
+   "stillSha256": "82069b3abf897c6ffe49f997247231fb31c43e4e34e1bc0fcaf03d4f4d3e9afe",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    210,
+    821,
+    760,
+    760
+   ],
+   "place": [
+    379.5,
+    380.31999999999994
+   ],
+   "knight": [
+    379.5,
+    380.31999999999994
+   ],
+   "pxPerL": 128.5889229720473,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 0,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 15,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      -2.1,
+      -1.6079988535493188e-15,
+      0.5
+     ],
+     "knight": [
+      0,
+      0
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 0,
+     "y": 0.5963188603474716,
+     "w": 9.168752430225203,
+     "h": 19.877295344915705
+    },
+    "x": 0,
+    "y": 0
+   },
+   "cellSha256": "fea1c208d0fec4870ac87e4c2ded8ee478b48106a5bd27bf8f6632d67b7366ac",
+   "pixelsSha256": "f2f8744d607cf6e8a6f61ee07bb9498f0fb73d197c8fda5940abbdc69f58baf4",
+   "twinPixelsSha256": "e5bb267f12d584b52135a18acad6837ae18a97c6f7f58fd6d60c30e5397f78cf",
+   "differPx": 32080,
+   "laidPx": 30061,
+   "shift": null,
+   "floorLight": 144.31199999999998,
+   "fireballs": 0,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718887,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.1837109097845711,
+    "dx": 0.03673824129936065,
+    "dy": 0.18000000000029104,
+    "sizeShare": 1.0,
+    "fit": 0.9896413038835802,
+    "radiusPx": 64.29446148602365,
+    "reachPx": 270.03673824129936,
+    "turnDeg": -179.99999999999994
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-alone-2-q2.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "q2",
+   "n": 2,
+   "rank": 1,
+   "step": 45,
+   "tick": 45,
+   "replay": "out/work/comet/rides/comet-la1-5-phoneUpright-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "5b4ec116b3ce993fa341a20eaf8e9b16c0c7513d0604cf392081dc14d0faf7fb",
+   "stillSha256": "46d0329217c5505ff86095e6a05572ca62a881adba54d21ea7a1dc3fd6cb04ac",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    210,
+    821,
+    760,
+    760
+   ],
+   "place": [
+    379.5,
+    380.31999999999994
+   ],
+   "knight": [
+    379.5,
+    380.31999999999994
+   ],
+   "pxPerL": 128.5889229720473,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 0,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 15,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      -3.8576374173141627e-16,
+      -2.1,
+      0.5
+     ],
+     "knight": [
+      0,
+      0
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 0,
+     "y": 0.5963188603474716,
+     "w": 9.168752430225203,
+     "h": 19.877295344915705
+    },
+    "x": 0,
+    "y": 0
+   },
+   "cellSha256": "83dc41595b1b320b16839b0629ed96eabdd1003e426825b16a4c8567ba3d1d82",
+   "pixelsSha256": "20c11ff2aa2dd36c5f05314ee898fc4d21356192bac2e4b619ba2480af1530da",
+   "twinPixelsSha256": "e60633a27b9c5740eefa26d435432edd7a8f1af47fe2dad655b21ed6ea8c644e",
+   "differPx": 31947,
+   "laidPx": 29810,
+   "shift": null,
+   "floorLight": 144.31199999999998,
+   "fireballs": 0,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718887,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.21673824129942432,
+    "dx": 5.684341886080802e-14,
+    "dy": 0.21673824129942432,
+    "sizeShare": 1.0,
+    "fit": 0.9850903896310393,
+    "radiusPx": 64.29446148602365,
+    "reachPx": 270.03673824129936,
+    "turnDeg": -90.00000000000001
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-alone-3-q3.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "q3",
+   "n": 3,
+   "rank": 1,
+   "step": 60,
+   "tick": 60,
+   "replay": "out/work/comet/rides/comet-la1-5-phoneUpright-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "5b4ec116b3ce993fa341a20eaf8e9b16c0c7513d0604cf392081dc14d0faf7fb",
+   "stillSha256": "70002b44d14595fa73668821475feb5f6cd5808e5a00b5d73849f0f8c0570571",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    210,
+    821,
+    760,
+    760
+   ],
+   "place": [
+    379.5,
+    380.31999999999994
+   ],
+   "knight": [
+    379.5,
+    380.31999999999994
+   ],
+   "pxPerL": 128.5889229720473,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 0,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 15,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      2.1,
+      -9.840225062493202e-15,
+      0.5
+     ],
+     "knight": [
+      0,
+      0
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 0,
+     "y": 0.5963188603474716,
+     "w": 9.168752430225203,
+     "h": 19.877295344915705
+    },
+    "x": 0,
+    "y": 0
+   },
+   "cellSha256": "480ba198fd71af077da2874b0808437df6a8f41c12f4ff1af5910280edd7c39b",
+   "pixelsSha256": "d08401b5cca364106d5d736b5951ac534c80e2569b77bbb284df529951f7c0fd",
+   "twinPixelsSha256": "74af88b904b0c02cab5aa3ae31cfa2cb87a5391b13d240818512dc83997c59df",
+   "differPx": 31733,
+   "laidPx": 29729,
+   "shift": null,
+   "floorLight": 144.298,
+   "fireballs": 0,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718886,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.183710909785585,
+    "dx": -0.036738241299417496,
+    "dy": 0.18000000000131422,
+    "sizeShare": 1.0,
+    "fit": 0.9900833993938145,
+    "radiusPx": 64.29446148602365,
+    "reachPx": 270.0367382412994,
+    "turnDeg": -2.6533995459530297e-13
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-crowd-0-q0.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "col": "q0",
+   "n": 0,
+   "rank": 1,
+   "step": 7595,
+   "tick": 7333,
+   "replay": "out/work/comet/rides/comet-la1-5-phoneUpright-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "5b4ec116b3ce993fa341a20eaf8e9b16c0c7513d0604cf392081dc14d0faf7fb",
+   "stillSha256": "bccfe942b00a6ad398ef0fd97af4f623529ab926f146430f804d1445f908b0a5",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    212,
+    1438,
+    760,
+    760
+   ],
+   "place": [
+    380.4123234478477,
+    380.4867510107524
+   ],
+   "knight": [
+    380.4123234478477,
+    380.4867510107524
+   ],
+   "pxPerL": 119.92239425068252,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 26,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 1,
+    "firstStep": 7595,
+    "near": 23,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      928,
+      "tell",
+      -10.44292613467488,
+      4.8500790148704835,
+      1.3,
+      7321,
+      7374
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -5.339644917289804,
+      8.404188976411238,
+      0.5
+     ],
+     "knight": [
+      -5.776259468008212,
+      6.3500790148704835
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": -5.800544535580828,
+     "y": 1.843108032612296,
+     "w": 9.831358082590066,
+     "h": 21.313783934775408
+    },
+    "x": -5.776259468008212,
+    "y": 6.3500790148704835
+   },
+   "cellSha256": "d41f0b8120e8870c83de8908037b7eafee191270941dcd943012d317827b9a9d",
+   "pixelsSha256": "ffe1b7f6e47cf4832634499ec7ecc55c941a91a7e4573ce5ecfabfb63a817462",
+   "twinPixelsSha256": "b03754ae41d66cf0bd93c0a895643aa49bed3492bdd53b79a221a1abce712d74",
+   "differPx": 34588,
+   "laidPx": 31923,
+   "shift": null,
+   "floorLight": 144.861,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718896,
+   "sweepDeg": 86.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.4205094278898793,
+    "dx": -0.2721857346853085,
+    "dy": -0.3205356528969787,
+    "sizeShare": 1.0,
+    "fit": 0.9560013284069518,
+    "radiusPx": 59.96119712534126,
+    "reachPx": 251.8370279264331,
+    "turnDeg": 77.99999999996892
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-crowd-1-q1.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "col": "q1",
+   "n": 1,
+   "rank": 1,
+   "step": 7610,
+   "tick": 7348,
+   "replay": "out/work/comet/rides/comet-la1-5-phoneUpright-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "5b4ec116b3ce993fa341a20eaf8e9b16c0c7513d0604cf392081dc14d0faf7fb",
+   "stillSha256": "1f84d22f163fd92dd96b564de8166734bfd771de34472861b858d15c7dcfc585",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    204,
+    1439,
+    760,
+    760
+   ],
+   "place": [
+    380.2620882485045,
+    379.69950609599437
+   ],
+   "knight": [
+    380.2620882485045,
+    379.69950609599437
+   ],
+   "pxPerL": 119.8877994834072,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 29,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 1,
+    "firstStep": 7595,
+    "near": 23,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      928,
+      "tell",
+      -10.44292613467488,
+      4.8500790148704835,
+      1.3,
+      7321,
+      7374
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -7.497036096215636,
+      6.786693565588891,
+      0.5
+     ],
+     "knight": [
+      -5.44292613467488,
+      6.3500790148704835
+     ]
+    },
+    "inside": 12,
+    "view": {
+     "x": -5.399236019633437,
+     "y": 1.8400328848568215,
+     "w": 9.83419501467434,
+     "h": 21.319934230286357
+    },
+    "x": -5.44292613467488,
+    "y": 6.3500790148704835
+   },
+   "cellSha256": "5c53ab21ea0a8bcffd93e7bcc9417f31cb6f0c91ab685c825c84a93c057fc160",
+   "pixelsSha256": "e1f1bd3e8de99fd792d792c84746ae5d1f0ca8c8eac0ffdbac7b31460e1db5e2",
+   "twinPixelsSha256": "5b283c27cbb5f465e1b32cfad5785cee10265220cd81930e3c5c9e408bf52a71",
+   "differPx": 34341,
+   "laidPx": 31313,
+   "shift": null,
+   "floorLight": 144.401,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718886,
+   "sweepDeg": null,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.6760628268674093,
+    "dx": -0.49936506243705026,
+    "dy": 0.4557361959392665,
+    "sizeShare": 1.0,
+    "fit": 0.9060594480025366,
+    "radiusPx": 59.9438997417036,
+    "reachPx": 251.76437891515522,
+    "turnDeg": 167.99999999996896
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-crowd-2-q2.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "col": "q2",
+   "n": 2,
+   "rank": 1,
+   "step": 7625,
+   "tick": 7363,
+   "replay": "out/work/comet/rides/comet-la1-5-phoneUpright-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "5b4ec116b3ce993fa341a20eaf8e9b16c0c7513d0604cf392081dc14d0faf7fb",
+   "stillSha256": "efa67884f56e38452b995c2bab43ac1b634b89dbcb83a4622d4201348a6cd00b",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    201,
+    1441,
+    760,
+    760
+   ],
+   "place": [
+    379.99719681085753,
+    379.95927353600155
+   ],
+   "knight": [
+    379.99719681085753,
+    379.95927353600155
+   ],
+   "pxPerL": 119.85317668362768,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 23,
+   "marks": [],
+   "speed": 1.8000000000000003,
+   "dive": {
+    "id": 1,
+    "firstStep": 7595,
+    "near": 23,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      928,
+      "live",
+      -10.44292613467488,
+      4.8500790148704835,
+      1.3,
+      7321,
+      7374
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -5.063101526177884,
+      4.313046948248459,
+      0.5
+     ],
+     "knight": [
+      -4.6264869754594775,
+      6.367156909789215
+     ]
+    },
+    "inside": 9,
+    "view": {
+     "x": -4.5555434808903925,
+     "y": 1.8369534678793489,
+     "w": 9.837035885266236,
+     "h": 21.326093064241302
+    },
+    "x": -4.6264869754594775,
+    "y": 6.367156909789215
+   },
+   "cellSha256": "d6f546c56046d7cd9edf161905928cac1012cdc671fee06b7baac48d043f4077",
+   "pixelsSha256": "130e873958408608ebbe8da9e29d7064cc401c8fed200fa8595ee6ed03db0bbe",
+   "twinPixelsSha256": "cdccbbfb09b1e0cb3b5d310e2663f07e63647016b1ae20ae5ea1772edee6f918",
+   "differPx": 27236,
+   "laidPx": 25215,
+   "shift": null,
+   "floorLight": 142.185,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718886,
+   "sweepDeg": null,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.3157877259258311,
+    "dx": -0.16755592096166083,
+    "dy": -0.2676693878576657,
+    "sizeShare": 1.0,
+    "fit": 0.6682230914255562,
+    "radiusPx": 59.92658834181384,
+    "reachPx": 251.69167103561819,
+    "turnDeg": -102.00000000003101
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-crowd-3-q3.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "col": "q3",
+   "n": 3,
+   "rank": 1,
+   "step": 7640,
+   "tick": 7378,
+   "replay": "out/work/comet/rides/comet-la1-5-phoneUpright-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "5b4ec116b3ce993fa341a20eaf8e9b16c0c7513d0604cf392081dc14d0faf7fb",
+   "stillSha256": "a031045dcdae7d3998d2fdec94bd0b11c245e1b33cf9ba2c5f937aded477dc6e",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    199,
+    1420,
+    760,
+    760
+   ],
+   "place": [
+    380.1233778746624,
+    380.22012118501766
+   ],
+   "knight": [
+    380.1233778746624,
+    380.22012118501766
+   ],
+   "pxPerL": 119.81852609473461,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 23,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 1,
+    "firstStep": 7595,
+    "near": 23,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      -1.7877238423754118,
+      5.7556807607977305,
+      0.5
+     ],
+     "knight": [
+      -3.8418338039161655,
+      6.192295311516147
+     ]
+    },
+    "inside": 2,
+    "view": {
+     "x": -3.7552309849402983,
+     "y": 1.8338697974840024,
+     "w": 9.839880679785885,
+     "h": 21.332260405031995
+    },
+    "x": -3.8418338039161655,
+    "y": 6.192295311516147
+   },
+   "cellSha256": "0c27c76e5e3abd2fe55d94cdc1fd0df72f9832b1af54100397833131bdc89d87",
+   "pixelsSha256": "6929e84145f87e9a0992d498e7931321946992cd3505c6cbfec65d69258f3ebf",
+   "twinPixelsSha256": "14f16f5f59df66e645c727a38e50dbe83b8cb01b8dc73d068728f8091d3d9a57",
+   "differPx": 27500,
+   "laidPx": 25664,
+   "shift": null,
+   "floorLight": 141.63199999999998,
+   "fireballs": 0,
+   "letGo": 1,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718887,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.47974396934955155,
+    "dx": 0.25619409701243967,
+    "dy": -0.4056092464222729,
+    "sizeShare": 1.0,
+    "fit": 0.810414749954181,
+    "radiusPx": 59.909263047367304,
+    "reachPx": 251.61890479894274,
+    "turnDeg": -12.000000000031283
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-mark-0-q0.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "q0",
+   "n": 0,
+   "rank": 1,
+   "step": 11050,
+   "tick": 10728,
+   "replay": "out/work/comet/rides/comet-la1-5-phoneUpright-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "5b4ec116b3ce993fa341a20eaf8e9b16c0c7513d0604cf392081dc14d0faf7fb",
+   "stillSha256": "5e03617c2afdf54c2e0bbfb6d4a45f8d7fc9f9e1bfd0d4911e2e6e67131a9c2d",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    214,
+    1178,
+    760,
+    760
+   ],
+   "place": [
+    379.5063076065834,
+    379.83623957374357
+   ],
+   "knight": [
+    379.5063076065834,
+    379.83623957374357
+   ],
+   "pxPerL": 111.7950767649715,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 19,
+   "marks": [
+    {
+     "id": 26,
+     "attack": "Heavy Cleave",
+     "phase": "tell",
+     "kind": "sector",
+     "mark": null
+    }
+   ],
+   "speed": 3.4,
+   "dive": {
+    "id": 1,
+    "firstStep": 11050,
+    "near": 19,
+    "markSteps": 2,
+    "markAt": [
+     true,
+     true,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      1717,
+      "live",
+      1.0989466047109975,
+      1.1389543346663045,
+      1.3,
+      10681,
+      10734
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -4.986126951311477,
+      1.5742686360602216,
+      0.5
+     ],
+     "knight": [
+      -5.635062639497286,
+      3.571487320280558
+     ]
+    },
+    "inside": 2,
+    "view": {
+     "x": -5.670898811558833,
+     "y": 1.0683695831547304,
+     "w": 10.546081581737537,
+     "h": 22.86326083369054
+    },
+    "x": -5.635062639497286,
+    "y": 3.571487320280558
+   },
+   "cellSha256": "fe0f55d5efab56daa9e85a143d437fb3a5b341ecb9a0b0dd2aef6e3ed35cd8ee",
+   "pixelsSha256": "7a89eb141076f36544beed9cc404a117fba3d11cd11f1039ad145cc8fd8d8c79",
+   "twinPixelsSha256": "fbb9c999896728d584c2a11a98d7b4c0f74e212ae9808128afafa9144c01aee7",
+   "differPx": 22825,
+   "laidPx": 21210,
+   "shift": null,
+   "floorLight": 140.501,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718889,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.4495089057640404,
+    "dx": 0.4458773171545545,
+    "dy": -0.05702345489569893,
+    "sizeShare": 1.0,
+    "fit": 0.6721024619149993,
+    "radiusPx": 55.89753838248575,
+    "reachPx": 234.76966120644016,
+    "turnDeg": -72.00000000004536
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-mark-1-q1.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "q1",
+   "n": 1,
+   "rank": 1,
+   "step": 11065,
+   "tick": 10743,
+   "replay": "out/work/comet/rides/comet-la1-5-phoneUpright-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "5b4ec116b3ce993fa341a20eaf8e9b16c0c7513d0604cf392081dc14d0faf7fb",
+   "stillSha256": "abba55b602c13856e54aceadcf271963479ab83e27b8ae1dad413c67a5608436",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    212,
+    1116,
+    760,
+    760
+   ],
+   "place": [
+    380.43001928562376,
+    380.20875958444094
+   ],
+   "knight": [
+    380.43001928562376,
+    380.20875958444094
+   ],
+   "pxPerL": 111.75950646861592,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 21,
+   "marks": [
+    {
+     "id": 26,
+     "attack": "Heavy Cleave",
+     "phase": "tell",
+     "kind": "sector",
+     "mark": null
+    }
+   ],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 1,
+    "firstStep": 11050,
+    "near": 19,
+    "markSteps": 2,
+    "markAt": [
+     true,
+     true,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      1732,
+      "tell",
+      -0.4158640274290333,
+      3.394044807359068,
+      1.3,
+      10741,
+      10794
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -3.8675905454029222,
+      3.6661518615305946,
+      0.5
+     ],
+     "knight": [
+      -5.864809229623261,
+      3.0172161733447935
+     ]
+    },
+    "inside": 6,
+    "view": {
+     "x": -5.891026411303878,
+     "y": 1.0647311769501666,
+     "w": 10.549438139574143,
+     "h": 22.870537646099667
+    },
+    "x": -5.864809229623261,
+    "y": 3.0172161733447935
+   },
+   "cellSha256": "472c359a4d25cfc4ccb51c1e7ac7ec3b272672895ee17d7dd87b4a0782a585c0",
+   "pixelsSha256": "a59b7bd2ff863fd3a01fc5b013da382f6ae69861849bf01fdb33d00e16d5b44f",
+   "twinPixelsSha256": "10d417102c79d71c9ac7bd1221b6f8d254a3e640115f26e90b398c0cc219f623",
+   "differPx": 23069,
+   "laidPx": 21527,
+   "shift": null,
+   "floorLight": 140.842,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718887,
+   "sweepDeg": null,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.27132258230065825,
+    "dx": -0.13819374398735818,
+    "dy": -0.23349182595768525,
+    "sizeShare": 1.0,
+    "fit": 0.5133384133564524,
+    "radiusPx": 55.87975323430796,
+    "reachPx": 234.6949635840935,
+    "turnDeg": 17.99999999995442
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-mark-2-q2.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "q2",
+   "n": 2,
+   "rank": 1,
+   "step": 11080,
+   "tick": 10758,
+   "replay": "out/work/comet/rides/comet-la1-5-phoneUpright-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "5b4ec116b3ce993fa341a20eaf8e9b16c0c7513d0604cf392081dc14d0faf7fb",
+   "stillSha256": "cf8edf1127ecf81c1d6983148ff28aceee6cc605403be274f9f95b400f6742e6",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    210,
+    1139,
+    760,
+    760
+   ],
+   "place": [
+    379.7405064545021,
+    379.890704960289
+   ],
+   "knight": [
+    379.7405064545021,
+    379.890704960289
+   ],
+   "pxPerL": 111.72395203922407,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 20,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 1,
+    "firstStep": 11050,
+    "near": 19,
+    "markSteps": 2,
+    "markAt": [
+     true,
+     true,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      1732,
+      "tell",
+      -0.4158640274290333,
+      3.394044807359068,
+      1.3,
+      10741,
+      10794
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -6.513744917809061,
+      5.214434857565133,
+      0.5
+     ],
+     "knight": [
+      -5.864809229623261,
+      3.217216173344794
+     ]
+    },
+    "inside": 3,
+    "view": {
+     "x": -5.866961914433566,
+     "y": 1.0610920785247604,
+     "w": 10.552795336008847,
+     "h": 22.87781584295048
+    },
+    "x": -5.864809229623261,
+    "y": 3.217216173344794
+   },
+   "cellSha256": "d0b8cefb24588e26579d37b84751447d5c172afd891c1cc2d6ed3c2c595adc31",
+   "pixelsSha256": "03a7908d71dd3dabb3363b3bb0c6c91353f09f400b4e73b8811d6514c38b4fe6",
+   "twinPixelsSha256": "5b8eddb523f55dc82781e3fff0fa0ca8691475bf7a370b5b72f09b5d5a5fe74a",
+   "differPx": 30102,
+   "laidPx": 27819,
+   "shift": null,
+   "floorLight": 143.99099999999999,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.2301481671889,
+   "sweepDeg": null,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.2404672049085515,
+    "dx": -0.23884675109093223,
+    "dy": -0.027869447964349092,
+    "sizeShare": 1.0,
+    "fit": 0.8231120516196018,
+    "radiusPx": 55.86197601961204,
+    "reachPx": 234.62029928237055,
+    "turnDeg": 107.9999999999544
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-mark-3-q3.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "q3",
+   "n": 3,
+   "rank": 1,
+   "step": 11095,
+   "tick": 10773,
+   "replay": "out/work/comet/rides/comet-la1-5-phoneUpright-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "5b4ec116b3ce993fa341a20eaf8e9b16c0c7513d0604cf392081dc14d0faf7fb",
+   "stillSha256": "c9ca3715cb6045bbe4ac1209c540e5ed6971ed0c961e9037b0b0eb67047c3c4c",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    209,
+    1248,
+    760,
+    760
+   ],
+   "place": [
+    379.82489950359377,
+    379.50409198683997
+   ],
+   "knight": [
+    379.82489950359377,
+    379.50409198683997
+   ],
+   "pxPerL": 111.68841362237086,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 25,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 1,
+    "firstStep": 11050,
+    "near": 19,
+    "markSteps": 2,
+    "markAt": [
+     true,
+     true,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      1732,
+      "tell",
+      -0.4158640274290333,
+      3.394044807359068,
+      1.3,
+      10741,
+      10794
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -7.862027913843599,
+      3.5377945831161703,
+      0.5
+     ],
+     "knight": [
+      -5.864809229623261,
+      4.186730271301974
+     ]
+    },
+    "inside": 1,
+    "view": {
+     "x": -5.858764730695299,
+     "y": 1.0574523036826413,
+     "w": 10.55615315646179,
+     "h": 22.885095392634717
+    },
+    "x": -5.864809229623261,
+    "y": 4.186730271301974
+   },
+   "cellSha256": "1cf56389a8e8b12e15563740c18a759ba908c51bac4b6edb96cd46ce04d1b961",
+   "pixelsSha256": "2c6e3602125142f6f7ec667afbc09c4524fe1dfa5b54d044c0674f97879b1ef7",
+   "twinPixelsSha256": "044d73342210c62392eed158ad1086acc4118a7b2d388e6192457d5f1b0b2aad",
+   "differPx": 26228,
+   "laidPx": 24258,
+   "shift": null,
+   "floorLight": 146.00199999999998,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718887,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.242630128847959,
+    "dx": 0.2412869939346649,
+    "dy": -0.025494430426078907,
+    "sizeShare": 1.0,
+    "fit": 0.886729448956385,
+    "radiusPx": 55.84420681118543,
+    "reachPx": 234.54566860697884,
+    "turnDeg": -162.00000000004553
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-fire-0-air-a-third.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "fire",
+   "col": "air-a-third",
+   "n": 0,
+   "rank": 1,
+   "step": 6443,
+   "tick": 6263,
+   "replay": "out/work/comet/rides/comet-la1-5-phoneUpright-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "5b4ec116b3ce993fa341a20eaf8e9b16c0c7513d0604cf392081dc14d0faf7fb",
+   "stillSha256": "2589202cf038f653a5b6e7b0cb6c06f42cbc5acb1b24f51e912898c3f84d72dc",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    147,
+    1634,
+    760,
+    760
+   ],
+   "place": [
+    380.02756973101987,
+    379.937997625922
+   ],
+   "knight": [
+    435.2658375858638,
+    694.5182643694693
+   ],
+   "pxPerL": 122.3020084035111,
+   "r": 1.3,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "tell",
+   "into": null,
+   "own": null,
+   "near": 19,
+   "marks": [],
+   "speed": 3.695140979571768,
+   "dive": {
+    "id": 723,
+    "firstStep": 6443,
+    "near": 18,
+    "markSteps": 0
+   },
+   "pool": {
+    "others": [
+     [
+      723,
+      "tell",
+      -8.856140456726457,
+      8.067840549391041,
+      1.3,
+      6241,
+      6294
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -9.965089964307587,
+      12.045174273354325,
+      0.5
+     ],
+     "knight": [
+      -8.40448583080571,
+      10.64
+     ]
+    },
+    "inside": 3,
+    "view": {
+     "x": -8.345335842113222,
+     "y": 2.0504577832974427,
+     "w": 9.640070636535457,
+     "h": 20.899084433405115
+    },
+    "x": -8.856140456726457,
+    "y": 8.067840549391041
+   },
+   "cellSha256": "25ad51eeede947479c2cc7ad342ba574a4378d9f32638524c841e234f252e206",
+   "pixelsSha256": "175f825a9cc663850fa518ce5215331bbf253239cb366d2ec5b9f84bd7026017",
+   "twinPixelsSha256": "8411974d80ee35fd33367dfd9c88eb8d525d67a20aabc62293b555d445f9fc0e",
+   "differPx": 7987,
+   "laidPx": 7076,
+   "shift": {
+    "read": false,
+    "dx": null,
+    "dy": null,
+    "px": null,
+    "fit": null,
+    "hitTick": null,
+    "ticksAfterHit": null
+   },
+   "floorLight": 141.28699999999998,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "measured": null,
+   "notRead": false
+  },
+  {
+   "file": "la1-5-phoneUpright-base-fire-1-air-two-thirds.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "fire",
+   "col": "air-two-thirds",
+   "n": 1,
+   "rank": 1,
+   "step": 6453,
+   "tick": 6273,
+   "replay": "out/work/comet/rides/comet-la1-5-phoneUpright-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "5b4ec116b3ce993fa341a20eaf8e9b16c0c7513d0604cf392081dc14d0faf7fb",
+   "stillSha256": "7c1062b58d4c2dc529c475d7b36dd4fdf1e818799f6df9d8e5831e98c9529646",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    80,
+    1634,
+    760,
+    760
+   ],
+   "place": [
+    379.6784786371743,
+    380.03235552306137
+   ],
+   "knight": [
+    500.71468633693473,
+    694.5578626038368
+   ],
+   "pxPerL": 122.28071903019523,
+   "r": 1.3,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "tell",
+   "into": null,
+   "own": null,
+   "near": 19,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 723,
+    "firstStep": 6443,
+    "near": 18,
+    "markSteps": 0
+   },
+   "pool": {
+    "others": [
+     [
+      723,
+      "tell",
+      -8.856140456726457,
+      8.067840549391041,
+      1.3,
+      6241,
+      6294
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -9.863536635324312,
+      9.991064311813531,
+      0.5
+     ],
+     "knight": [
+      -7.86631795110419,
+      10.64
+     ]
+    },
+    "inside": 3,
+    "view": {
+     "x": -7.7944724980128,
+     "y": 2.0486384923495695,
+     "w": 9.641748996494412,
+     "h": 20.90272301530086
+    },
+    "x": -8.856140456726457,
+    "y": 8.067840549391041
+   },
+   "cellSha256": "1ca561dc436afd00afa81d4e5759670fd61415acd22753291e355c994ba1fa45",
+   "pixelsSha256": "e1e0245f4eaf18455900ed378aa80288fc6323116973f74b3a9d6531bd1f4f33",
+   "twinPixelsSha256": "aea42ed49628f09ddd71a338e91ce93a92286602645baf68e039bace99c56239",
+   "differPx": 28507,
+   "laidPx": 26657,
+   "shift": {
+    "read": true,
+    "dx": 0.006650430042327571,
+    "dy": 0.2944599519591975,
+    "px": 0.29453504295339933,
+    "fit": 0.9371743863678983,
+    "hitTick": null,
+    "ticksAfterHit": null
+   },
+   "floorLight": 141.212,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "measured": null,
+   "notRead": false
+  },
+  {
+   "file": "la1-5-phoneUpright-base-fire-2-opens.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "fire",
+   "col": "opens",
+   "n": 2,
+   "rank": 1,
+   "step": 6463,
+   "tick": 6283,
+   "replay": "out/work/comet/rides/comet-la1-5-phoneUpright-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "5b4ec116b3ce993fa341a20eaf8e9b16c0c7513d0604cf392081dc14d0faf7fb",
+   "stillSha256": "13f0fd639dbd6f7a1e02fb71c296fa262c9c4700ca20cc907b2dbc569e15795f",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    51,
+    1634,
+    760,
+    760
+   ],
+   "place": [
+    380.1128277803232,
+    380.1268050298827
+   ],
+   "knight": [
+    532.3375893488634,
+    694.5974992831229
+   ],
+   "pxPerL": 122.25940898756839,
+   "r": 1.3,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 18,
+   "marks": [],
+   "speed": 1.5316439341731463,
+   "dive": {
+    "id": 723,
+    "firstStep": 6443,
+    "near": 18,
+    "markSteps": 0
+   },
+   "pool": {
+    "others": [
+     [
+      723,
+      "live",
+      -8.856140456726457,
+      8.067840549391041,
+      1.3,
+      6241,
+      6294
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -8.047658512793571,
+      8.58589003845921,
+      0.5
+     ],
+     "knight": [
+      -7.611043962075328,
+      10.64
+     ]
+    },
+    "inside": 5,
+    "view": {
+     "x": -7.560639574370794,
+     "y": 2.0468168005789256,
+     "w": 9.643429571296908,
+     "h": 20.90636639884215
+    },
+    "x": -8.856140456726457,
+    "y": 8.067840549391041
+   },
+   "cellSha256": "fd8fa29e4ccbe9eb41389b51d11dc600ed3bb804af1982d1322ac4d4f3d424ee",
+   "pixelsSha256": "edde80a66386c5e8ab4abe25018c2c4aa3546f923c2b78b3383dd10e51a5487b",
+   "twinPixelsSha256": "a803f456f0849049cf0adc7f978ce675857043cb4a4dbcd8faf151b1a26888d3",
+   "differPx": 88019,
+   "laidPx": 80223,
+   "shift": {
+    "read": false,
+    "dx": -0.45735242267824106,
+    "dy": 0.036770610331245734,
+    "px": 0.4588281991266326,
+    "fit": 0.49094452623576595,
+    "hitTick": null,
+    "ticksAfterHit": null
+   },
+   "floorLight": 141.374,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 228,
+   "measured": null,
+   "notRead": false
+  },
+  {
+   "file": "la1-5-phoneUpright-base-fire-3-last.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "fire",
+   "col": "last",
+   "n": 3,
+   "rank": 1,
+   "step": 6474,
+   "tick": 6294,
+   "replay": "out/work/comet/rides/comet-la1-5-phoneUpright-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "5b4ec116b3ce993fa341a20eaf8e9b16c0c7513d0604cf392081dc14d0faf7fb",
+   "stillSha256": "3d2cc208244a341adf81e2b384a560cf4ed7b5559e84edc890408035a473239e",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    2,
+    1634,
+    760,
+    760
+   ],
+   "place": [
+    379.84975153117836,
+    380.23080487215634
+   ],
+   "knight": [
+    581.4554116174897,
+    649.4732392106325
+   ],
+   "pxPerL": 122.23594416338226,
+   "r": 1.3,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 16,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 723,
+    "firstStep": 6443,
+    "near": 18,
+    "markSteps": 0
+   },
+   "pool": {
+    "others": [
+     [
+      723,
+      "live",
+      -8.856140456726457,
+      8.067840549391041,
+      1.3,
+      6241,
+      6294
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -5.507889082665424,
+      9.03613687222784,
+      0.5
+     ],
+     "knight": [
+      -7.20682477085224,
+      10.270485902042822
+     ]
+    },
+    "inside": 4,
+    "view": {
+     "x": -7.157374599514495,
+     "y": 2.0448101722697256,
+     "w": 9.64528075656807,
+     "h": 20.91037965546055
+    },
+    "x": -8.856140456726457,
+    "y": 8.067840549391041
+   },
+   "cellSha256": "1e1cdbebb9dffdce9515b3615c47d2239bbe3c77fe62160cac6aadbcc66abd7d",
+   "pixelsSha256": "32937ed7981fe3728ab1e1e78279aa51b04190ac4b71206bd42d3a560797b568",
+   "twinPixelsSha256": "ff5b8450d8d87ff064c0017766d3eb25d66342f1603931e82f5b4ee894b684fd",
+   "differPx": 80735,
+   "laidPx": 58948,
+   "shift": {
+    "read": false,
+    "dx": -35.626419535870696,
+    "dy": 24.90857987595649,
+    "px": 43.47043961570637,
+    "fit": 0.24676895273373964,
+    "hitTick": null,
+    "ticksAfterHit": null
+   },
+   "floorLight": 140.978,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 4154,
+   "measured": null,
+   "notRead": false
+  },
+  {
+   "file": "la1-5-wide-base-alone-0-q0.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "q0",
+   "n": 0,
+   "rank": 1,
+   "step": 15,
+   "tick": 15,
+   "replay": "out/work/comet/rides/comet-la1-5-wide-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "1a320bf87e6b78d86fde40d9e91174b0121e187f61263df727f182f9805fe1ab",
+   "stillSha256": "9a2ac5cc02a6709e032377678cab7076c22e6aef452c4306c935dcb2a2f71443",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    580,
+    203,
+    760,
+    760
+   ],
+   "place": [
+    380.0,
+    380.20000000000005
+   ],
+   "knight": [
+    380.0,
+    380.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 0,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 15,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      5.948815842530379e-16,
+      2.1,
+      0.5
+     ],
+     "knight": [
+      0,
+      0
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 0,
+     "y": -0.40500000000000025,
+     "w": 18,
+     "h": 10.125
+    },
+    "x": 0,
+    "y": 0
+   },
+   "cellSha256": "3ab8d056ca07444433810f7866025a7536027a0de7ec2ec04b5cf53fbfaf8bf4",
+   "pixelsSha256": "1d1663f56864b03c3c90f473107bb2564f37ae68ead3d46a0cc973d5cd0e7f87",
+   "twinPixelsSha256": "8cde526684dd6ed0c069910aa6eee521e9431708b926d155e763a6b95728de52",
+   "differPx": 21987,
+   "laidPx": 20618,
+   "shift": null,
+   "floorLight": 144.518,
+   "fireballs": 0,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.2301481671889,
+   "sweepDeg": 86.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.5830951894844579,
+    "dx": 0.49999999999994316,
+    "dy": 0.2999999999999545,
+    "sizeShare": 1.0,
+    "fit": 0.9093005579633301,
+    "radiusPx": 53.333333333333336,
+    "reachPx": 224.0,
+    "turnDeg": 89.99999999999999
+   }
+  },
+  {
+   "file": "la1-5-wide-base-alone-1-q1.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "q1",
+   "n": 1,
+   "rank": 1,
+   "step": 30,
+   "tick": 30,
+   "replay": "out/work/comet/rides/comet-la1-5-wide-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "1a320bf87e6b78d86fde40d9e91174b0121e187f61263df727f182f9805fe1ab",
+   "stillSha256": "324004bf85c48a144c63db8419c224b5a2afa728e9b0abe3306e3d347fd486d1",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    580,
+    203,
+    760,
+    760
+   ],
+   "place": [
+    380.0,
+    380.20000000000005
+   ],
+   "knight": [
+    380.0,
+    380.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 0,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 15,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      -2.1,
+      -1.6079988535493188e-15,
+      0.5
+     ],
+     "knight": [
+      0,
+      0
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 0,
+     "y": -0.40500000000000025,
+     "w": 18,
+     "h": 10.125
+    },
+    "x": 0,
+    "y": 0
+   },
+   "cellSha256": "3936488cbdb9c6479e0c54ab9637a9d148c3d6fcd16f3e7c3a4110145dfeb579",
+   "pixelsSha256": "5c67469fb98b03f01a813201f43f735ced81dffdca3182fd3ed5b960ea332fc6",
+   "twinPixelsSha256": "a701f0d4ad24c28cb183547a81d3e3addbf195588605bca03b4450e85311ea8b",
+   "differPx": 22086,
+   "laidPx": 20698,
+   "shift": null,
+   "floorLight": 144.523,
+   "fireballs": 0,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718889,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.5830951894845701,
+    "dx": -0.4999999999999716,
+    "dy": 0.30000000000012506,
+    "sizeShare": 1.0,
+    "fit": 0.9081838570765538,
+    "radiusPx": 53.333333333333336,
+    "reachPx": 224.00000000000003,
+    "turnDeg": -179.99999999999997
+   }
+  },
+  {
+   "file": "la1-5-wide-base-alone-2-q2.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "q2",
+   "n": 2,
+   "rank": 1,
+   "step": 45,
+   "tick": 45,
+   "replay": "out/work/comet/rides/comet-la1-5-wide-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "1a320bf87e6b78d86fde40d9e91174b0121e187f61263df727f182f9805fe1ab",
+   "stillSha256": "69cef93c943b3c11dca38e9ca7cbfa941de8eb86c6f283bf4d9e7cc024278cbc",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    580,
+    203,
+    760,
+    760
+   ],
+   "place": [
+    380.0,
+    380.20000000000005
+   ],
+   "knight": [
+    380.0,
+    380.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 0,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 15,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      -3.8576374173141627e-16,
+      -2.1,
+      0.5
+     ],
+     "knight": [
+      0,
+      0
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 0,
+     "y": -0.40500000000000025,
+     "w": 18,
+     "h": 10.125
+    },
+    "x": 0,
+    "y": 0
+   },
+   "cellSha256": "50d8d16209f177d80d643e96d91390ee49a184dfb0e20ba819da704f35992349",
+   "pixelsSha256": "3542c84c9e85c4dd2c7d0914d104bd9a60305e9aba6aedc4fb6fe73d2f4706de",
+   "twinPixelsSha256": "3234d75dcb6b65a166a0e26d5faf63dc897dddb53b2eb4f8dae809afd7ea0adf",
+   "differPx": 21929,
+   "laidPx": 20500,
+   "shift": null,
+   "floorLight": 144.523,
+   "fireballs": 0,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718889,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.5830951894845701,
+    "dx": 0.5000000000000568,
+    "dy": 0.29999999999998295,
+    "sizeShare": 1.0,
+    "fit": 0.9047740503524093,
+    "radiusPx": 53.333333333333336,
+    "reachPx": 224.00000000000003,
+    "turnDeg": -90.00000000000001
+   }
+  },
+  {
+   "file": "la1-5-wide-base-alone-3-q3.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "q3",
+   "n": 3,
+   "rank": 1,
+   "step": 60,
+   "tick": 60,
+   "replay": "out/work/comet/rides/comet-la1-5-wide-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "1a320bf87e6b78d86fde40d9e91174b0121e187f61263df727f182f9805fe1ab",
+   "stillSha256": "3a975b73e0dea8fab61b1263de1b9e95ad5a5b3deda40dc2bd141e1b2965eb96",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    580,
+    203,
+    760,
+    760
+   ],
+   "place": [
+    380.0,
+    380.20000000000005
+   ],
+   "knight": [
+    380.0,
+    380.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 0,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 1,
+    "firstStep": 15,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [],
+    "pool": {
+     "ball": [
+      2.1,
+      -9.840225062493202e-15,
+      0.5
+     ],
+     "knight": [
+      0,
+      0
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": 0,
+     "y": -0.40500000000000025,
+     "w": 18,
+     "h": 10.125
+    },
+    "x": 0,
+    "y": 0
+   },
+   "cellSha256": "1bf3c4723e445ac1aad7d262a137cc6952e77d3eb2ca674746fa5427087c07ee",
+   "pixelsSha256": "700c39e33c1e73bf246d567d648446ea2c72f82f86f6d09cc654a56ef4d0e461",
+   "twinPixelsSha256": "f6b5595b05b3349f3c29355c4e536db56f8c8a9ed1a3949f55823ed3a1b16ade",
+   "differPx": 21816,
+   "laidPx": 20448,
+   "shift": null,
+   "floorLight": 144.511,
+   "fireballs": 0,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.2301481671889,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.583095189485033,
+    "dx": -0.5,
+    "dy": 0.3000000000009777,
+    "sizeShare": 1.0,
+    "fit": 0.9084997250525715,
+    "radiusPx": 53.333333333333336,
+    "reachPx": 224.0,
+    "turnDeg": -2.6171421378899797e-13
+   }
+  },
+  {
+   "file": "la1-5-wide-base-crowd-0-q0.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "col": "q0",
+   "n": 0,
+   "rank": 1,
+   "step": 7587,
+   "tick": 7325,
+   "replay": "out/work/comet/rides/comet-la1-5-wide-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "1a320bf87e6b78d86fde40d9e91174b0121e187f61263df727f182f9805fe1ab",
+   "stillSha256": "ff098feb0f739993a2aaa38cbb2e220677df28f2e9e78dcc31a9bf5d5c638794",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    584,
+    197,
+    760,
+    760
+   ],
+   "place": [
+    379.95252962019185,
+    379.57309927158076
+   ],
+   "knight": [
+    379.95252962019185,
+    379.57309927158076
+   ],
+   "pxPerL": 99.49293130364448,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 32,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 1,
+    "firstStep": 7587,
+    "near": 30,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      877,
+      "tell",
+      -3.7274583250768547,
+      -2.8717365794731444,
+      1.3,
+      7321,
+      7374
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -5.991083512656525,
+      2.3014347865115954,
+      0.5
+     ],
+     "knight": [
+      -7.809736860604415,
+      1.2514347865125812
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": -7.849463598659092,
+     "y": 0.8838398348675983,
+     "w": 19.297853373525736,
+     "h": 10.855042522608228
+    },
+    "x": -7.809736860604415,
+    "y": 1.2514347865125812
+   },
+   "cellSha256": "810197fbc8b5475d0109d32b8ebfb2172980c7e4baa2626c7e48cc3a69ab0965",
+   "pixelsSha256": "fe77c51ab87f165e5c507a8109757a82a89d492f06773c0d1aeb2f2c5cb3a0d7",
+   "twinPixelsSha256": "4870f5b62c4879809917889964d7c8b6757fbc28c635846594b65bfb730bcfd4",
+   "differPx": 19219,
+   "laidPx": 17988,
+   "shift": null,
+   "floorLight": 145.252,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.2301481671889,
+   "sweepDeg": null,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.11196797004154174,
+    "dx": 0.10431776728569275,
+    "dy": -0.04067714030941261,
+    "sizeShare": 1.02,
+    "fit": 0.8964973603413062,
+    "radiusPx": 49.74646565182224,
+    "reachPx": 208.9351557376534,
+    "turnDeg": 29.999999999968956
+   }
+  },
+  {
+   "file": "la1-5-wide-base-crowd-1-q1.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "col": "q1",
+   "n": 1,
+   "rank": 1,
+   "step": 7602,
+   "tick": 7340,
+   "replay": "out/work/comet/rides/comet-la1-5-wide-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "1a320bf87e6b78d86fde40d9e91174b0121e187f61263df727f182f9805fe1ab",
+   "stillSha256": "fcface7c57dcf5bd518a6547f3bfd421f592b1e94fcbf0592b32213e44d9cdbf",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    589,
+    203,
+    760,
+    760
+   ],
+   "place": [
+    379.85118095633925,
+    380.05643912709434
+   ],
+   "knight": [
+    379.85118095633925,
+    380.05643912709434
+   ],
+   "pxPerL": 99.46424684890901,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 32,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 1,
+    "firstStep": 7587,
+    "near": 30,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      877,
+      "tell",
+      -3.7274583250768547,
+      -2.8717365794731444,
+      1.3,
+      7321,
+      7374
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -9.834331942234408,
+      2.9424511399460442,
+      0.5
+     ],
+     "knight": [
+      -8.784331942235395,
+      1.1237977919981528
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": -8.873320510859301,
+     "y": 0.6909142133138535,
+     "w": 19.30341867381324,
+     "h": 10.858173004019946
+    },
+    "x": -8.784331942235395,
+    "y": 1.1237977919981528
+   },
+   "cellSha256": "4e8dfc11d98e69aefff4d1f684d41141d93dd92bfdc51d3769316e7faa4b1b5a",
+   "pixelsSha256": "5bdd96def467c64f3444447bef38bda5bffd1710e56f4c23037b59687a07b0fc",
+   "twinPixelsSha256": "4ccd3c366ffb465486f5de8c4d2f313885982179b6da3adb635864d544ecb83d",
+   "differPx": 23819,
+   "laidPx": 21945,
+   "shift": null,
+   "floorLight": 143.75099999999998,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718889,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.45566737888178993,
+    "dx": 0.08627823491701747,
+    "dy": -0.44742465997819636,
+    "sizeShare": 1.0,
+    "fit": 0.9365224975399938,
+    "radiusPx": 49.73212342445451,
+    "reachPx": 208.87491838270893,
+    "turnDeg": 119.99999999996889
+   }
+  },
+  {
+   "file": "la1-5-wide-base-crowd-2-q2.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "col": "q2",
+   "n": 2,
+   "rank": 1,
+   "step": 7617,
+   "tick": 7355,
+   "replay": "out/work/comet/rides/comet-la1-5-wide-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "1a320bf87e6b78d86fde40d9e91174b0121e187f61263df727f182f9805fe1ab",
+   "stillSha256": "ea346c2a0eca747d13df5eb2c5c953784ea4e14af6e9cb128472ca0b502a9a4f",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    581,
+    209,
+    760,
+    760
+   ],
+   "place": [
+    380.3159169810166,
+    380.4206897054064
+   ],
+   "knight": [
+    380.3159169810166,
+    380.4206897054064
+   ],
+   "pxPerL": 99.43553903292114,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 30,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 1,
+    "firstStep": 7587,
+    "near": 30,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      877,
+      "tell",
+      -3.7274583250768547,
+      -2.8717365794731444,
+      1.3,
+      7321,
+      7374
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -10.479813924197558,
+      -0.6084807435284253,
+      0.5
+     ],
+     "knight": [
+      -8.661160576249669,
+      0.4415192564705913
+     ]
+    },
+    "inside": 1,
+    "view": {
+     "x": -8.674394446089515,
+     "y": -0.055493081231366315,
+     "w": 19.308991721403814,
+     "h": 10.861307843289644
+    },
+    "x": -8.661160576249669,
+    "y": 0.4415192564705913
+   },
+   "cellSha256": "fd286b01b30092bb95f0626a70f47e641663942159997f6d87443ce768308aa5",
+   "pixelsSha256": "cc1989c610b05f3b8268eb0474d6d4960bde364774aed47543d94f0c495098ce",
+   "twinPixelsSha256": "8c8036f353205f5f361cdd7a6d2ef7dffb5ea624d72487fe624e8ebaf8c69ff5",
+   "differPx": 21746,
+   "laidPx": 19793,
+   "shift": null,
+   "floorLight": 144.606,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718891,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.48716287699820277,
+    "dx": 0.022858986208404986,
+    "dy": 0.48662627906298894,
+    "sizeShare": 1.0,
+    "fit": 0.6939248075625637,
+    "radiusPx": 49.71776951646057,
+    "reachPx": 208.81463196913435,
+    "turnDeg": -150.000000000031
+   }
+  },
+  {
+   "file": "la1-5-wide-base-crowd-3-q3.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "col": "q3",
+   "n": 3,
+   "rank": 1,
+   "step": 7632,
+   "tick": 7370,
+   "replay": "out/work/comet/rides/comet-la1-5-wide-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "1a320bf87e6b78d86fde40d9e91174b0121e187f61263df727f182f9805fe1ab",
+   "stillSha256": "320592385da0a5a761ababfc8e4927f9214120515ca18697d62e9ea05df1c3b9",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    582,
+    213,
+    760,
+    760
+   ],
+   "place": [
+    379.81071232014256,
+    379.65972369298197
+   ],
+   "knight": [
+    379.81071232014256,
+    379.65972369298197
+   ],
+   "pxPerL": 99.40680805776293,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 30,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 1,
+    "firstStep": 7587,
+    "near": 30,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      877,
+      "live",
+      -3.7274583250768547,
+      -2.8717365794731444,
+      1.3,
+      7321,
+      7374
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -7.764324969667975,
+      -2.3466481894344775,
+      0.5
+     ],
+     "knight": [
+      -8.814324969666986,
+      -0.5279948414865855
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": -8.832540143813715,
+     "y": -1.0577344510954436,
+     "w": 19.314572487674422,
+     "h": 10.864447024316863
+    },
+    "x": -8.814324969666986,
+    "y": -0.5279948414865855
+   },
+   "cellSha256": "68ca9acd4f6a42cfcd963b22fdaef852c2a2b99ad71f156e9d2bdcd377c938d7",
+   "pixelsSha256": "afa13167621c536d6135ddedbc96aed6d5a2a6fb0c4e00ab96f41f5254b8f912",
+   "twinPixelsSha256": "86c0015c2e740e50d0f7c32b6f3ee26e8647817e90f363ffd4f6a6eae82a1a11",
+   "differPx": 21248,
+   "laidPx": 18615,
+   "shift": null,
+   "floorLight": 144.16949999999997,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 10,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718887,
+   "sweepDeg": null,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.4865271747715659,
+    "dx": 0.3121392193046404,
+    "dy": -0.3731994099179303,
+    "sizeShare": 1.0,
+    "fit": 0.6460619520704489,
+    "radiusPx": 49.703404028881465,
+    "reachPx": 208.75429692130217,
+    "turnDeg": -60.00000000003115
+   }
+  },
+  {
+   "file": "la1-5-wide-base-mark-0-q0.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "q0",
+   "n": 0,
+   "rank": 1,
+   "step": 7479,
+   "tick": 7217,
+   "replay": "out/work/comet/rides/comet-la1-5-wide-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "1a320bf87e6b78d86fde40d9e91174b0121e187f61263df727f182f9805fe1ab",
+   "stillSha256": "a850382ae24fa491bc531235a248c66e8b08e0aca3abf921c36a0937abcddb5b",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    580,
+    194,
+    760,
+    760
+   ],
+   "place": [
+    379.89346078301503,
+    379.8854956904603
+   ],
+   "knight": [
+    379.89346078301503,
+    379.8854956904603
+   ],
+   "pxPerL": 99.69875137948426,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 14,
+   "marks": [
+    {
+     "id": 17,
+     "attack": "Crow Sweep",
+     "phase": "tell",
+     "kind": "capsule",
+     "mark": "stampede"
+    }
+   ],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 1,
+    "firstStep": 7479,
+    "near": 14,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      858,
+      "tell",
+      -3.8157493052440956,
+      -3.4345500202804393,
+      1.3,
+      7201,
+      7254
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -3.073672063640094,
+      2.150659722210825,
+      0.5
+     ],
+     "knight": [
+      -2.637057512923896,
+      0.09654976066960007
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": -2.6359889015771047,
+     "y": -0.24332907654353186,
+     "w": 19.258014503029095,
+     "h": 10.832633157953866
+    },
+    "x": -2.637057512923896,
+    "y": 0.09654976066960007
+   },
+   "cellSha256": "c5a38ef74f9fcca5c132b5547a5f71ae622bcc3219f3fa8b2817e7fc2240f64e",
+   "pixelsSha256": "7df3ecccabb6d01018aaf1034997dc8727637542571bcef49d544e674bbb4294",
+   "twinPixelsSha256": "48cc4fb41a47585aa4efb94f6db70ab75386c083324cfc302cc6062ede6d31fd",
+   "differPx": 23146,
+   "laidPx": 21133,
+   "shift": null,
+   "floorLight": 142.37099999999998,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718886,
+   "sweepDeg": 86.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.4858384468847786,
+    "dx": -0.3635352424955727,
+    "dy": 0.32230594771908727,
+    "sizeShare": 1.0,
+    "fit": 0.6581584155047282,
+    "radiusPx": 49.84937568974213,
+    "reachPx": 209.36737789691702,
+    "turnDeg": 101.99999999996942
+   }
+  },
+  {
+   "file": "la1-5-wide-base-mark-1-q1.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "q1",
+   "n": 1,
+   "rank": 1,
+   "step": 7494,
+   "tick": 7232,
+   "replay": "out/work/comet/rides/comet-la1-5-wide-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "1a320bf87e6b78d86fde40d9e91174b0121e187f61263df727f182f9805fe1ab",
+   "stillSha256": "73af4efa28a6d09980b12121d152a115639b969cc392f737b27b14e1a18165c4",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    584,
+    194,
+    760,
+    760
+   ],
+   "place": [
+    379.97265943433536,
+    380.147769049442
+   ],
+   "knight": [
+    379.97265943433536,
+    380.147769049442
+   ],
+   "pxPerL": 99.67024112258154,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 15,
+   "marks": [],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 1,
+    "firstStep": 7479,
+    "near": 14,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      858,
+      "tell",
+      -3.8157493052440956,
+      -3.4345500202804393,
+      1.3,
+      7201,
+      7254
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -5.131088926083722,
+      0.5114943002775428,
+      0.5
+     ],
+     "knight": [
+      -3.0769789645424974,
+      0.9481088509937441
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": -3.116836994277265,
+     "y": 0.6055013819554713,
+     "w": 19.2635231777823,
+     "h": 10.835731787502544
+    },
+    "x": -3.0769789645424974,
+    "y": 0.9481088509937441
+   },
+   "cellSha256": "fe343ffc346403ee174a33b9340b90ae8950be6d0ade4c0e4d4384476eb057c1",
+   "pixelsSha256": "119602461475978814e7edfc2cf024c63fec4161d1c339579ee9fc10a68a4983",
+   "twinPixelsSha256": "a2cddfbdcba8e7980f5697a589fb92820c3554ff348cd2f3c291474397f89e6a",
+   "differPx": 23494,
+   "laidPx": 21334,
+   "shift": null,
+   "floorLight": 141.969,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718887,
+   "sweepDeg": 85.0,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.44024649651241393,
+    "dx": -0.23902427522480707,
+    "dy": 0.36970849806937167,
+    "sizeShare": 1.0,
+    "fit": 0.8800624804024562,
+    "radiusPx": 49.83512056129077,
+    "reachPx": 209.30750635742126,
+    "turnDeg": -168.00000000003052
+   }
+  },
+  {
+   "file": "la1-5-wide-base-mark-2-q2.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "q2",
+   "n": 2,
+   "rank": 1,
+   "step": 7509,
+   "tick": 7247,
+   "replay": "out/work/comet/rides/comet-la1-5-wide-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "1a320bf87e6b78d86fde40d9e91174b0121e187f61263df727f182f9805fe1ab",
+   "stillSha256": "526bac66d0341535d5fb65b8613d601673814e57fba57815b403ce999b280c00",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    586,
+    206,
+    760,
+    760
+   ],
+   "place": [
+    379.63320072207364,
+    380.46233022824765
+   ],
+   "knight": [
+    379.63320072207364,
+    380.46233022824765
+   ],
+   "pxPerL": 99.64170603922231,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 15,
+   "marks": [
+    {
+     "id": 17,
+     "attack": "Crow Sweep",
+     "phase": "tell",
+     "kind": "capsule",
+     "mark": "stampede"
+    }
+   ],
+   "speed": 4,
+   "dive": {
+    "id": 1,
+    "firstStep": 7479,
+    "near": 14,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      858,
+      "live",
+      -3.8157493052440956,
+      -3.4345500202804393,
+      1.3,
+      7201,
+      7254
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -3.2965259835959193,
+      -1.6930402572222971,
+      0.5
+     ],
+     "knight": [
+      -3.733140534312118,
+      0.36106970431892776
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": -3.789675101472742,
+     "y": -0.10522430122488036,
+     "w": 19.269039805924475,
+     "h": 10.838834890832517
+    },
+    "x": -3.733140534312118,
+    "y": 0.36106970431892776
+   },
+   "cellSha256": "420f506c409f38857a709d3e306b9479fa700b5e0b998a47b12301fdbf7ee324",
+   "pixelsSha256": "7e3de5206c5db636cc6b34042d9edd56191897f6b67eb6d71a313879b1d261e0",
+   "twinPixelsSha256": "2899580d4bfd5e17c97861fd4b1741eda0d4b5440d62ec0bc18d08bbefe056b2",
+   "differPx": 56381,
+   "laidPx": 50886,
+   "shift": null,
+   "floorLight": 140.01399999999998,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 1453,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.23014816718887,
+   "sweepDeg": null,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.25365717058355874,
+    "dx": -0.13821943698422956,
+    "dy": 0.21269073188133802,
+    "sizeShare": 1.0,
+    "fit": 0.7302096055581632,
+    "radiusPx": 49.82085301961116,
+    "reachPx": 209.24758268236687,
+    "turnDeg": -78.00000000003057
+   }
+  },
+  {
+   "file": "la1-5-wide-base-mark-3-q3.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "q3",
+   "n": 3,
+   "rank": 1,
+   "step": 7524,
+   "tick": 7262,
+   "replay": "out/work/comet/rides/comet-la1-5-wide-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "1a320bf87e6b78d86fde40d9e91174b0121e187f61263df727f182f9805fe1ab",
+   "stillSha256": "0083f4698e5cd15806a2c3d3446493b040d57cca2d7e4f47509d6cc24e09dbd5",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    589,
+    207,
+    760,
+    760
+   ],
+   "place": [
+    379.64678585325146,
+    380.27429149910756
+   ],
+   "knight": [
+    379.64678585325146,
+    380.27429149910756
+   ],
+   "pxPerL": 99.61314633397456,
+   "r": 0.5,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 17,
+   "marks": [
+    {
+     "id": 17,
+     "attack": "Crow Sweep",
+     "phase": "tell",
+     "kind": "capsule",
+     "mark": "stampede"
+    }
+   ],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 1,
+    "firstStep": 7479,
+    "near": 14,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "others": [
+     [
+      866,
+      "tell",
+      -2.533754413219337,
+      1.4625468519147462,
+      1.3,
+      7261,
+      7314
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -2.5412301346709736,
+      0.37363400372805056,
+      0.5
+     ],
+     "knight": [
+      -4.5953400962122,
+      -0.06298054698813967
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": -4.6821437578921685,
+     "y": -0.5375593876223899,
+     "w": 19.274564358832578,
+     "h": 10.841942451843325
+    },
+    "x": -4.5953400962122,
+    "y": -0.06298054698813967
+   },
+   "cellSha256": "35321077b9de893d9f7edf621ef343f4ba0e698770d2ad9ab58674368e4a3e99",
+   "pixelsSha256": "4f03add78e44c441a1c717782991c7a587c6a7ccd3076c9c195872c96e4e9fc7",
+   "twinPixelsSha256": "ce17b37f81eb6806fde19a8e3e8a5cb0147acbae6ff70b1b7533e251d9db8d9c",
+   "differPx": 18429,
+   "laidPx": 17294,
+   "shift": null,
+   "floorLight": 137.676,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "aheadPx": 0,
+   "cutSweepDeg": 86.2301481671889,
+   "sweepDeg": null,
+   "measured": {
+    "read": true,
+    "offsetPx": 0.35157790548333684,
+    "dx": -0.2631420383324894,
+    "dy": 0.23315936885802557,
+    "sizeShare": 1.0,
+    "fit": 0.916757304075971,
+    "radiusPx": 49.80657316698728,
+    "reachPx": 209.18760730134656,
+    "turnDeg": 11.999999999969198
+   }
+  },
+  {
+   "file": "la1-5-wide-base-fire-0-air-a-third.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "fire",
+   "col": "air-a-third",
+   "n": 0,
+   "rank": 1,
+   "step": 10725,
+   "tick": 10403,
+   "replay": "out/work/comet/rides/comet-la1-5-wide-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "1a320bf87e6b78d86fde40d9e91174b0121e187f61263df727f182f9805fe1ab",
+   "stillSha256": "8033b8eaf46cd1f9224aad165f8f9c433bf7583b511ec4a595eb77bdf262c4af",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    667,
+    61,
+    760,
+    760
+   ],
+   "place": [
+    380.35986863187236,
+    379.84094740739016
+   ],
+   "knight": [
+    301.68981253965467,
+    521.9405730581026
+   ],
+   "pxPerL": 93.37818403346927,
+   "r": 1.3,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "tell",
+   "into": null,
+   "own": null,
+   "near": 26,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 1572,
+    "firstStep": 10725,
+    "near": 24,
+    "markSteps": 0
+   },
+   "pool": {
+    "others": [
+     [
+      1572,
+      "tell",
+      -13.134810853974178,
+      -4.310601299328434,
+      1.3,
+      10381,
+      10434
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -15.537903593422604,
+      -1.3836623105688,
+      0.5
+     ],
+     "knight": [
+      -13.977299459921156,
+      -2.7888365839236022
+     ]
+    },
+    "inside": 4,
+    "view": {
+     "x": -14.07035987472361,
+     "y": -3.248693171439927,
+     "w": 20.561547859099722,
+     "h": 11.565870670743594
+    },
+    "x": -13.134810853974178,
+    "y": -4.310601299328434
+   },
+   "cellSha256": "9e2dc6f280ca21916f9d72d4a0b817083ad65b9561793c511c8f6b53d2a4235d",
+   "pixelsSha256": "5f7ae556830bc82971015c7c64c87e05f754bc8a591e11ddcd397caef31e1fba",
+   "twinPixelsSha256": "35a4a142036b7a1930d5740d769cceae4eab0d92a53bd2db39ddd9ca2f1673f2",
+   "differPx": 20831,
+   "laidPx": 19379,
+   "shift": {
+    "read": true,
+    "dx": 0.03656744183649607,
+    "dy": -0.1531949545237694,
+    "px": 0.15749879965893487,
+    "fit": 0.9761425560605648,
+    "hitTick": null,
+    "ticksAfterHit": null
+   },
+   "floorLight": 140.844,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "measured": null,
+   "notRead": false
+  },
+  {
+   "file": "la1-5-wide-base-fire-1-air-two-thirds.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "fire",
+   "col": "air-two-thirds",
+   "n": 1,
+   "rank": 1,
+   "step": 10735,
+   "tick": 10413,
+   "replay": "out/work/comet/rides/comet-la1-5-wide-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "1a320bf87e6b78d86fde40d9e91174b0121e187f61263df727f182f9805fe1ab",
+   "stillSha256": "22f4db53a1f46770b65fe285d9c134ea7fbeadba03f6090e31a2a44640bafc34",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    718,
+    102,
+    760,
+    760
+   ],
+   "place": [
+    379.7227784327815,
+    379.69964347400315
+   ],
+   "knight": [
+    252.36971579363512,
+    486.5347179005231
+   ],
+   "pxPerL": 93.35834217709765,
+   "r": 1.3,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "tell",
+   "into": null,
+   "own": null,
+   "near": 25,
+   "marks": [],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 1572,
+    "firstStep": 10725,
+    "near": 24,
+    "markSteps": 0
+   },
+   "pool": {
+    "others": [
+     [
+      1572,
+      "tell",
+      -13.134810853974178,
+      -4.310601299328434,
+      1.3,
+      10381,
+      10434
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -16.496161116254893,
+      -3.815182107862965,
+      0.5
+     ],
+     "knight": [
+      -14.498942432034571,
+      -3.166246419677108
+     ]
+    },
+    "inside": 4,
+    "view": {
+     "x": -14.61001676724464,
+     "y": -3.6861219526900477,
+     "w": 20.565917894705372,
+     "h": 11.568328815771773
+    },
+    "x": -13.134810853974178,
+    "y": -4.310601299328434
+   },
+   "cellSha256": "5c1d14d87d185a7cb6b1d5a40d35cb18a6b75ea37cb6711635d5ed3f1d87c57a",
+   "pixelsSha256": "07abf08d907a232e20885d6d796582045e22276009de6211ab2dfa6c2a5bef41",
+   "twinPixelsSha256": "f2c77e2813939ca2dfbc32699ade093f8218e42e871bd014dcc4fed2f093e0b7",
+   "differPx": 20830,
+   "laidPx": 18824,
+   "shift": {
+    "read": true,
+    "dx": 5.0873095302983415,
+    "dy": 11.048842128062518,
+    "px": 12.163783565482962,
+    "fit": 0.9164690752149292,
+    "hitTick": 10411,
+    "ticksAfterHit": 2
+   },
+   "floorLight": 144.17600000000002,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 0,
+   "measured": null,
+   "notRead": false
+  },
+  {
+   "file": "la1-5-wide-base-fire-2-opens.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "fire",
+   "col": "opens",
+   "n": 2,
+   "rank": 1,
+   "step": 10745,
+   "tick": 10423,
+   "replay": "out/work/comet/rides/comet-la1-5-wide-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "1a320bf87e6b78d86fde40d9e91174b0121e187f61263df727f182f9805fe1ab",
+   "stillSha256": "01d0714d5b97e50e033dab6682e136bffbafe9bac7c1a2204355d9a0ecd74660",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    779,
+    79,
+    760,
+    760
+   ],
+   "place": [
+    379.9367431176929,
+    380.083529763881
+   ],
+   "knight": [
+    193.70483103215747,
+    503.5747281088509
+   ],
+   "pxPerL": 93.33850495307969,
+   "r": 1.3,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 24,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 1572,
+    "firstStep": 10725,
+    "near": 24,
+    "markSteps": 0
+   },
+   "pool": {
+    "others": [
+     [
+      1572,
+      "live",
+      -13.134810853974178,
+      -4.310601299328434,
+      1.3,
+      10381,
+      10434
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -15.566656763703485,
+      -5.041664588897564,
+      0.5
+     ],
+     "knight": [
+      -15.130042212984613,
+      -2.987554627356908
+     ]
+    },
+    "inside": 2,
+    "view": {
+     "x": -15.26615786041805,
+     "y": -3.4436871541233565,
+     "w": 20.570288767375953,
+     "h": 11.570787431648974
+    },
+    "x": -13.134810853974178,
+    "y": -4.310601299328434
+   },
+   "cellSha256": "500f64fc756cd41db425a0525bfad39399053322d7f4c86afe5dbbdb9caa8312",
+   "pixelsSha256": "9573b5e61ef8351843f12dd25714d9cc1d535b71d7fef6df9dbe9cd22e81eb58",
+   "twinPixelsSha256": "d443bce4d184140a11ed0fced7b80b61ba9b4b8658a909a667ada8906c81ed4a",
+   "differPx": 59810,
+   "laidPx": 53344,
+   "shift": {
+    "read": true,
+    "dx": 3.048118372702504,
+    "dy": -0.8471752894180327,
+    "px": 3.1636579437428263,
+    "fit": 0.9830023053845306,
+    "hitTick": 10411,
+    "ticksAfterHit": 12
+   },
+   "floorLight": 142.73600000000002,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 164,
+   "measured": null,
+   "notRead": false
+  },
+  {
+   "file": "la1-5-wide-base-fire-3-last.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "fire",
+   "col": "last",
+   "n": 3,
+   "rank": 1,
+   "step": 10756,
+   "tick": 10434,
+   "replay": "out/work/comet/rides/comet-la1-5-wide-seed-20261202-none-kept-until-11250.json",
+   "replaySha256": "1a320bf87e6b78d86fde40d9e91174b0121e187f61263df727f182f9805fe1ab",
+   "stillSha256": "ffcf60a75efaedb4eacfb99288bebe0f808b09ca849aea1e164a1fb7d516b9cc",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    751,
+    98,
+    760,
+    760
+   ],
+   "place": [
+    380.4040141829869,
+    379.52253408673755
+   ],
+   "knight": [
+    210.21145196839552,
+    486.4642746151999
+   ],
+   "pxPerL": 93.31668940230183,
+   "r": 1.3,
+   "flight": false,
+   "sinceTurn": null,
+   "state": "live",
+   "into": null,
+   "own": null,
+   "near": 23,
+   "marks": [],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 1572,
+    "firstStep": 10725,
+    "near": 24,
+    "markSteps": 0
+   },
+   "pool": {
+    "others": [
+     [
+      1572,
+      "live",
+      -13.134810853974178,
+      -4.310601299328434,
+      1.3,
+      10381,
+      10434
+     ]
+    ],
+    "pool": {
+     "ball": [
+      -13.259692141129273,
+      -4.3989416010865074,
+      0.5
+     ],
+     "knight": [
+      -14.958627829315711,
+      -3.1645925712710032
+     ]
+    },
+    "inside": 0,
+    "view": {
+     "x": -14.97160998691426,
+     "y": -3.641080484633509,
+     "w": 20.57509768400163,
+     "h": 11.573492447250917
+    },
+    "x": -13.134810853974178,
+    "y": -4.310601299328434
+   },
+   "cellSha256": "361869bc12afbfc55f18ee44f20b4698ef35a6af542ba9e7410e6e8de87f866b",
+   "pixelsSha256": "be6b90762855a6d63585ab845a51577fef4e0fe06e90456dca3b4fc1fe11c0bb",
+   "twinPixelsSha256": "df582fc425d3d9f3535ad7541291fc1565eb5e7eee8a655068a64e1c5c694223",
+   "differPx": 47710,
+   "laidPx": 32450,
+   "shift": {
+    "read": true,
+    "dx": -0.7505058973752625,
+    "dy": -1.278909585873805,
+    "px": 1.4828583313435426,
+    "fit": 0.6133053015308443,
+    "hitTick": 10411,
+    "ticksAfterHit": 23
+   },
+   "floorLight": 145.307,
+   "fireballs": 1,
+   "letGo": 0,
+   "laidOutside": 0,
+   "outsideAt": [],
+   "pastBlast": 2030,
+   "measured": null,
+   "notRead": false
+  }
+ ]
+}

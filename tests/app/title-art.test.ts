@@ -9,7 +9,7 @@
 import '../ui/fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import * as kitScript from '../../pipeline/art/ui_kit.mjs';
-import { RIDER_AT, RIDER_ROW, TITLE_ART_OF, paintingAt, paintingOf, withPaintings } from '../../src/app/title-art';
+import { LANDSCAPE_ART_OF, LANDSCAPE_AT, RIDER_AT, RIDER_ROW, TITLE_ART_OF, paintingAt, paintingOf, withPaintings } from '../../src/app/title-art';
 import { noWorld, WorldBoot } from '../../src/app/world';
 import type { Hold } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
@@ -34,7 +34,9 @@ const isRider = (el: LayoutElement): boolean => el.name === RIDER_AT;
 /** The files that hold a placeholder of the Title's painting or its rider, and the rest. */
 const stoodFor = (el: LayoutElement): boolean => Object.hasOwn(TITLE_ART_OF, el.name);
 const PLACED = ALL.filter((held) => held.file.elements.some(stoodFor));
-const REST = ALL.filter((held) => !held.file.elements.some(stoodFor));
+/** The menu landscape's place stands for the same row and is laid by the same line (tests/app/menu-landscape.test.ts holds it): the rest is what names neither. */
+const landscape = (el: LayoutElement): boolean => el.name === LANDSCAPE_AT || Object.hasOwn(LANDSCAPE_ART_OF, el.name);
+const REST = ALL.filter((held) => !held.file.elements.some((el) => stoodFor(el) || landscape(el)));
 /** The words the composed files set on the painting's place while it is owed, as each file says them. */
 const owedWords = (file: LayoutFile): string[] => file.elements.filter(isPlace).flatMap((el) => (el.children ?? []).map((kid) => (kid.text_key !== undefined ? words(kid.text_key, kid.vars) : kid.text ?? ''))).filter((said) => said.length > NONE);
 const saidOn = (file: LayoutFile): string[] => composedOf(file, file.elements, { cut: yes }).items.flatMap((item) => (item.kind === 'text' ? [item.text] : []));
@@ -101,7 +103,7 @@ describe('the painting and the rider are laid where the register holds them', ()
     }
   }, READS_FILES_MS);
 
-  it('a file that names no place of the painting is never touched, whatever the register holds', () => {
+  it('a file that names no place of the painting, nor of the menu landscape, is never touched, whatever the register holds', () => {
     expect(REST.length).toBeGreaterThan(NONE);
     for (const { name, file } of REST) expect(withPaintings(file, yes), name).toBe(file);
   }, READS_FILES_MS);

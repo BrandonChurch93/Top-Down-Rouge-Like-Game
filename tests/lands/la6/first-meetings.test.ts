@@ -14,21 +14,17 @@
 // the cell's order, and the k-th lesson of the level (the cell's roles less the role the row of the first
 // second teaches) is first met inside the row of the minute pattern that names that lesson.
 //
-// MEASURED Dec 9, 2026 on main 988badfc (seed 0, the wide window): levels 1, 2, 3, 5 and 6 hold. Level 4 does
-// not: its cell is "Flier, War Banner" and the ride meets the War Banner (Banner of Ruin) in the row of
-// Lesson A and the Flier (Ash Drake) in the row of Lesson B. The rules take the lessons "in roster order"
-// (src/sim/director/plan-of-level.ts, newRoles and lessonRoles), and the roster of the land writes the Banner
-// of Ruin (game-plan/ENEMIES-rosters.md l.666, body 69) before the Ash Drake (l.674, body 70).
-//
-// CARRIED AS AN EXPECTED FAIL, D2 (the lead's rule R47 of Dec 9, 2026, 3:41 PM MT: "a land head rides a round
-// only green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan lines; whose cure it
-// is): what it holds"; its row is in tests/tools/skips.list.ts). A level has two tests on one ride: that every
-// role of its cell is met before its first fight, a plain test; and the order and the rows. The second is the
-// expected fail on a level where the difference shows today: one whose lessons the roster writes in another
-// order than the plan's cell (`shows`, read from the data: the rules take them "in roster order"), so no
-// level is named by hand and the expected fail fails FOR ITS OWN REASON. TO FLIP IT (the owner of the cure,
-// in the sha of the cure): take `shows` and the `it.fails` arm out, so that every level is a plain test, and
-// take the row out of the kept list; vitest reds the expected fail from the day the cure makes it pass.
+// WHAT THE RIDES FOUND, AND ITS CURE (the difference D2 of Land 6, the keeper's row O2359). MEASURED Dec 9,
+// 2026 on main 988badfc (seed 0, the wide window): levels 1, 2, 3, 5 and 6 held. Level 4 did not: its cell is
+// "Flier, War Banner" and the ride met the War Banner (Banner of Ruin) in the row of Lesson A and the Flier
+// (Ash Drake) in the row of Lesson B. The rules then took the lessons "in roster order", and the roster of the
+// land writes the Banner of Ruin (game-plan/ENEMIES-rosters.md l.666, body 69) before the Ash Drake (l.674,
+// body 70). Until its cure the order and the rows of such a level were carried as an expected fail (the lead's
+// rule R47 of Dec 9, 2026, 3:41 PM MT), with its row in tests/tools/skips.list.ts.
+// FLIPPED (Dec 9, 2026, the enemies builder, in the sha of the cure: src/sim/director/plan-of-level.ts,
+// lessonRoles, "A level's lessons come in the order of its first-meeting cell"): the mark and its row are out.
+// A level has two tests on one ride, both plain: that every role of its cell is met before its first fight;
+// and the order and the rows. No level is named by hand: every level of the plan's table is asked the same.
 //
 // No number of the game is typed: the cells are the plan's table in the data, the rows the data's minute
 // pattern, the bodies the catalogue's.

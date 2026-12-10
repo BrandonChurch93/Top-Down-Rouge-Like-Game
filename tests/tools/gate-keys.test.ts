@@ -211,7 +211,7 @@ describe('M15\'s words and state for the files not checked out', () => {
   type Held = ReturnType<typeof holdUnheld>;
   type Found = ReturnType<typeof searchUnheld>;
   // The counts of the gate of Dec 6, 2026 on main's tree; the lists are empty: the words read their lengths and the counts alone.
-  const held: Held = { absent: 53928, text: [], binary: 16493, large: 2, unsized: [], want: [], asked: 24183, missing: 20182, fetched: 20182, fault: null };
+  const held: Held = { absent: 53928, text: [], binary: 16493, large: 2, unsized: [], want: [], asked: 24183, missing: 20182, fetched: 20182, again: '', fault: null };
   const found: Found = { searched: 37433, blobs: 24183, bytes: 3 * 1024 * 1024, notHeld: 0, large: 0, hits: [], fault: null };
   const file = { mode: '100644', sha: '0'.repeat(40), path: 'research/no-size.txt' };
 

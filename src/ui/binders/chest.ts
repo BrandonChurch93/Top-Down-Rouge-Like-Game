@@ -19,6 +19,7 @@ import { ITEM_IDS, itemOf as pictureItem, showItem } from '../item-art';
 import { inkAslantOf, sizeOf, tallnessOf } from '../item-shapes';
 import { COMMITTED } from '../kit-register';
 import type { LayoutElement, LayoutFile } from '../layouts';
+import { linesTold } from '../line-break';
 import { lineCount, needOf, wordWidth } from '../own-words';
 import { layPointedRules } from '../pointed-rule';
 import { sizeAt } from '../text-size';
@@ -123,7 +124,16 @@ export function mostPlaces(): number {
  * l.31, l.52; LEAD-RULINGS.md l.653 LR494 (2)(g): "A chest of five positions on a phone is one list in one
  * frame, one line for each position"):
  * - `five`: a chest of the most places (chest_war_chest: five cards in a row, the list on a phone); rows that
- *   fall on one item leave four;
+ *   fall on one item leave four; AND EVERY WAR CHEST, of whatever count (the cards and chests builder's row CP1
+ *   of Dec 9, 2026: a war chest of three places, 85 in 100 of them, showed no "War chest: +{amount}", which the
+ *   plan asks of every war chest: game-plan/GAME-PLAN-text.md l.207, "only for a war chest"; LEAD-RULINGS.md
+ *   l.479, LR356 with LR489: the line "stands on a dark pill centred just over the gold block").
+ *   PICK (rule 24 (1); no file composes a war chest of fewer places): the war chest's own file, the one file
+ *   that lays the line and keeps its room in every window at every Text size, with as many of its rows as the
+ *   chest has (the binder shows a file's rows by the rewards, as it does for four of five). Not built: the
+ *   pill laid over the gold of a plain summary, which finds no room over the plate on the upright phone at the
+ *   larger Text sizes (the cards' window), on the sideways phone there (the head's word) and beside COLLECT on
+ *   the iPad at the largest (MEASURED by a probe on the bound pages, Dec 9, 2026; removed).
  * - `overflow`: a smaller chest that pays gold where no rank can be given and offers no Redraw that could be
  *   pressed (chest_overflow: the cards and the note under them);
  * - `plain`: every other chest, on the summaries with and without Redraw.
@@ -132,6 +142,7 @@ export function mostPlaces(): number {
  */
 export function summaryForm(state: State, overlay: ChestOverlay): 'five' | 'overflow' | 'plain' {
   if (overlay.count >= mostPlaces()) return 'five';
+  if (state.field.chests.find((c) => c.id === overlay.chestId)?.source === 'war') return 'five';
   // A chest that gives no rank at all keeps the plain summary: the note stands alone in the cards' place.
   const pays = overlay.places.some((p) => p.kind === 'gold') && overlay.places.some((p) => p.kind !== 'gold');
   if (pays && (!state.meta.start.purchases.chestRedraw || redrawDim(state, overlay) !== null)) return 'overflow';
@@ -301,6 +312,26 @@ function evenFields(cards: LayoutElement[], gave: Map<LayoutElement, number>): M
   return evened;
 }
 
+/**
+ * The lines the page draws of a line's words in a box `width` wide, a line of it `pitch` high. At a Text size
+ * over the first the composer asks the record's breaker for the lines of every word that grows, whatever lines
+ * its element has, and the painter draws the lines it is told (src/ui/line-break.ts `linesTold`; compose.ts
+ * `told`): the breaker pairs the last two words, and can so tell two lines of words whose one line measures
+ * less than the box (`lineCount` says one: the fault of Dec 9, 2026, a tag of the list on two lines in a row of
+ * one). So the count is the breaker's wherever it tells one, asked again with the lines it told until it tells
+ * no more than it is given; the measure's own count where the breaker tells nothing.
+ */
+function linesDrawn(el: LayoutElement, file: LayoutFile, text: string, width: number, pitch: number): number {
+  let takes = lineCount(text, el.style, sizeAt(el, file), width) ?? 1;
+  for (;;) {
+    const asked: LayoutElement = { ...el, box: [0, 0, width, pitch * takes] };
+    if (takes > 1) asked.lines = takes; else delete asked.lines;
+    const told = linesTold(asked, file, text);
+    if (told === null || told.length <= takes) return takes;
+    takes = told.length;
+  }
+}
+
 /** A line of the rank as an element set as the file sets a stat line. */
 function lineAs(pattern: LayoutElement, line: Line, name: string): LayoutElement {
   const copy = structuredClone(pattern);
@@ -339,7 +370,7 @@ function layCard(row: LayoutElement, words: LayoutElement, lines: Line[], form: 
     let y = bottom(words);
     const made = lines.map((line, i) => {
       const copy = lineAs(form.pattern, line, `${stem}${first + i}`);
-      const takes = lineCount(said(line.key, line.vars), copy.style, sizeAt(copy, file), width) ?? 1;
+      const takes = linesDrawn(copy, file, said(line.key, line.vars), width, pitch);
       copy.box = [x, y, width, pitch * takes];
       if (takes > 1) copy.lines = takes;
       y += pitch * takes;
@@ -417,25 +448,34 @@ function layLine(row: LayoutElement, words: LayoutElement, lines: Line[], form: 
   const room = (pill === undefined || top >= bottom(pill) - HAIR ? boxOf(row)[W]! : boxOf(pill)[X]!) - form.left;
   const made: LayoutElement[] = [];
   let [x, y] = [form.left, top];
+  // The height of the tags' row being laid: its highest tag's.
+  let rowTall = 0;
   lines.forEach((line, i) => {
     const copy = lineAs(form.pattern, line, `${row.name} ${line.key}`);
-    const wide = Math.min(room, Math.ceil((wordWidth(copy, file) ?? boxOf(form.pattern)[W]!) * HALF - HAIR) / HALF);
+    const text = said(line.key, line.vars);
+    // As wide as its words on one line, and wider by the layout's half unit until the page draws them on one
+    // (`linesDrawn`); a tag whose words do not hold one line in the whole room takes the lines they take there.
+    let wide = Math.min(room, Math.ceil((wordWidth(copy, file) ?? boxOf(form.pattern)[W]!) * HALF - HAIR) / HALF);
+    while (wide < room - HAIR && linesDrawn(copy, file, text, wide, tall) > 1) wide = Math.min(room, wide + 1 / HALF);
+    const takes = linesDrawn(copy, file, text, wide, tall);
+    if (takes > 1) copy.lines = takes;
     if (i > 0) {
       const lead = form.mark === null ? Infinity : form.mark.before + boxOf(form.mark.el)[W]! + form.mark.after;
-      if (x + lead + wide > form.left + room + HAIR) { x = form.left; y += tall; }
+      if (x + lead + wide > form.left + room + HAIR) { x = form.left; y += rowTall; rowTall = 0; }
       else {
         const mark = form.mark!;
         made.push({ ...structuredClone(mark.el), name: `${row.name} tag line`, box: [x + mark.before, y + mark.down, boxOf(mark.el)[W]!, boxOf(mark.el)[H]!] });
         x += lead;
       }
     }
-    copy.box = [x, y, wide, tall];
+    copy.box = [x, y, wide, tall * takes];
+    rowTall = Math.max(rowTall, tall * takes);
     x += wide;
     made.push(copy);
   });
   row.children = [...rest, ...made];
-  const said = saidIn(row);
-  const high = Math.max(form.least, said.length === 0 ? 0 : Math.max(...said.map(bottom)) - Math.min(...said.map((k) => boxOf(k)[Y]!)));
+  const spoken = saidIn(row);
+  const high = Math.max(form.least, spoken.length === 0 ? 0 : Math.max(...spoken.map(bottom)) - Math.min(...spoken.map((k) => boxOf(k)[Y]!)));
   const grew = high - boxOf(row)[H]!;
   if (Math.abs(grew) >= HAIR) lineHigh(row, high); else wordsMid(row);
   return grew;
@@ -619,6 +659,49 @@ function restack(elements: LayoutElement[], rows: LayoutElement[], grew: Map<Lay
     asks = Math.max(asks, over);
   }
   return asks;
+}
+
+/**
+ * THE CARDS SHOWN OF A ROW THAT HOLDS MORE stand in the middle of the row as composed (research/round7/compose/
+ * look/chest/RULES.md l.102, rule 13: "The three wide shapes: one row; on the iPad and the computer two rows,
+ * the lower centred"). The binder shows a file's rows by the rewards, the first of them, and the others are not
+ * drawn where they stand: three cards of a war chest's five stood at the row's left with the room of two bare
+ * at its right (seen by me on the stills of row CP1, Dec 9, 2026; tests/ui/binders/chest-fewer-rows.test.ts).
+ * `noted`: a place of the chest pays the overflow's gold. The cards of the page of such a chest come centred
+ * already, with the note under them (src/ui/chest-extras.ts `withNote`); its cards in a window do not, and no
+ * chest without such a place does. The step is kept on the half of a unit, as the layouts are laid.
+ */
+function centreCards(elements: LayoutElement[], rows: LayoutElement[], shown: number, noted: boolean): void {
+  if (shown <= 0 || shown >= rows.length || (noted && elements.includes(rows[0]!))) return;
+  for (const top of new Set(rows.map((row) => boxOf(row)[Y]!))) {
+    const all = rows.filter((row) => boxOf(row)[Y] === top);
+    const some = all.filter((row) => rows.indexOf(row) < shown);
+    if (some.length === 0 || some.length === all.length) continue;
+    // Half of the room the cards not shown leave, on the half of a unit.
+    const by = Math.round(Math.max(...all.map(right)) - Math.max(...some.map(right))) / HALF;
+    for (const row of some) row.box = [boxOf(row)[X]! + by, boxOf(row)[Y]!, boxOf(row)[W]!, boxOf(row)[H]!];
+  }
+}
+
+/**
+ * THE LINES OF A LIST THAT ARE NOT SHOWN GIVE THEIR ROOM BACK (RULES.md l.105, rule 16: "One line for each
+ * position that ranks [...] The panel is as high as its lines ask and stands centred in its room"; l.126, rule
+ * 37: "never a bare band under the last whole row"). Three lines of a war chest's five stood in a frame as high
+ * as five, the room of two bare under the last (the same stills; the same test). Each line not shown closes by
+ * what it took of the frame as composed, its own foot less the foot of the line over it, and `restack` takes
+ * that up as it takes up a line that asks less: the frame ends as it did under its last line, and stands
+ * centred where the file holds no chest. Not here: a list in the file's own window, which ends on the last
+ * thing it shows (`ownWindow`), and the chest that pays the overflow's gold, whose frame comes ended under its
+ * last line with the note under it (src/ui/chest-extras.ts `withNote`).
+ */
+function closeLines(elements: LayoutElement[], rows: LayoutElement[], grew: Map<LayoutElement, number>, stood: Map<LayoutElement, number>): void {
+  rows.forEach((row, i) => {
+    const over = rows[i - 1];
+    if (row.hidden !== true || over === undefined) return;
+    const holder = [...each(elements)].find((el) => kids(el).includes(row));
+    if (holder === undefined || isPane(holder) || !kids(holder).includes(over)) return;
+    grew.set(row, stood.get(over)! - stood.get(row)!);
+  });
 }
 
 /** The rows of cards as they stand: from the top, each from the left. */
@@ -1002,6 +1085,85 @@ export const LOCK_WELL = 'well.art.chosen.lock';
  */
 export function layLockWell(tile: LayoutElement, cut: (part: string) => boolean): void {
   if (tile.part === CHOSEN_WELL && cut(LOCK_WELL)) tile.part = LOCK_WELL;
+}
+
+/**
+ * THE NAME'S RIBBON OF A VIEW OF FIVE (the look sample's line chest 282, research/round7/compose/STAND-INS.md
+ * Part 2: "The name's ribbon with no rivets on a view of five ... a ribbon drawn by code, plain cut ends | a take
+ * of `section.strip` with no rivets"; the kit's row of KIT 120, a WORKING PICTURE, NOT APPROVED; the lead's yes
+ * of Dec 9, 2026, 4:26 PM MT; the kit builder's word of 3:36 PM MT: "the binder lays the row by name on the
+ * five-view ribbons; the tall table stays").
+ * The name is written WHOLE, as the lock's is: the kit's watches read the code for whole names.
+ */
+export const BARE_RIBBON = 'section.strip.iron.tall.bare';
+/** The composer's own mark on the ribbon it drew by code in place of the kit's strip (the carried files' `note`). */
+const RIBBON_BY_CODE = 'STAND-IN: section.strip.';
+type Noted = LayoutElement & { note?: string };
+/** A face by code with nothing in it and no words: the hairline the composer laid inside its ribbon. */
+const isHairline = (el: LayoutElement): boolean => el.fill !== undefined && el.part === undefined && kids(el).length === 0 && el.text === undefined && el.text_key === undefined;
+
+/**
+ * Every ribbon the composer drew by code in place of the kit's strip is given the kit's bare tall ribbon, where
+ * the kit has cut it: a plate laid in the ribbon's OWN box, which is not moved; its ground, its line and its
+ * hairline by code go with the stand-in's note, and nothing else of the tree is read or changed (the name over
+ * it is a sibling and stands where its file lays it). Where the register holds no such row the ribbon stays as
+ * the file lays it. Tells how many it laid.
+ * PICK (rule 24; the list names the two files `chest_peak_five` and `chest_war_chest`, and the mark is on no
+ * other element of the carried files): the ribbon is found by the composer's mark, not by a file's name, so a
+ * file composed later with the same stand-in is laid alike.
+ */
+export function layBareRibbons(elements: readonly LayoutElement[], cut: (part: string) => boolean): number {
+  if (!cut(BARE_RIBBON)) return 0;
+  let laid = 0;
+  for (const el of each(elements as LayoutElement[])) {
+    const ribbon = el as Noted;
+    if (ribbon.part !== undefined || ribbon.fill === undefined || ribbon.box === undefined || !(ribbon.note ?? '').startsWith(RIBBON_BY_CODE)) continue;
+    ribbon.part = BARE_RIBBON;
+    delete ribbon.fill;
+    delete ribbon.stroke;
+    delete ribbon.stroke_w;
+    delete ribbon.note;
+    const rest = kids(ribbon).filter((k) => !isHairline(k));
+    if (rest.length > 0) ribbon.children = rest;
+    else delete ribbon.children;
+    laid++;
+  }
+  return laid;
+}
+
+/**
+ * THE WAR CHEST LINE'S PILL (the look sample's line chest 283, research/round7/compose/STAND-INS.md Part 2: "The
+ * war chest line's pill | `chest_war_chest`, all shapes | a dark pill drawn by code in the library's
+ * `w.gold_block` | the library lays the redrawn `pill.dark` there (1.10 landed)"; the kit's row, a plate asked
+ * by the chest and held through a run, NOT JUDGED).
+ */
+export const WAR_PILL = 'pill.dark';
+/** The composer's own mark on the pill it drew by code in place of the kit's (the carried files' `note`). */
+const PILL_BY_CODE = 'STAND-IN: pill.dark.';
+
+/**
+ * Every pill the composer drew by code in place of the kit's dark pill is given the kit's, where the kit has
+ * cut it: a plate laid in the pill's OWN box, which is not moved; its ground, its line and its corner by code
+ * go with the stand-in's note, and nothing else of the tree is read or changed (its words stand inside it where
+ * the file lays them; whether it is shown is the war chest's, as before). Where the register holds no such row
+ * the pill stays as the file lays it. Tells how many it laid.
+ * PICK (rule 24; found by the composer's mark, not by a file's name, as the name's ribbon is).
+ */
+export function layWarPills(elements: readonly LayoutElement[], cut: (part: string) => boolean): number {
+  if (!cut(WAR_PILL)) return 0;
+  let laid = 0;
+  for (const el of each(elements as LayoutElement[])) {
+    const pill = el as Noted;
+    if (pill.part !== undefined || pill.fill === undefined || pill.box === undefined || !(pill.note ?? '').startsWith(PILL_BY_CODE)) continue;
+    pill.part = WAR_PILL;
+    delete pill.fill;
+    delete pill.stroke;
+    delete pill.stroke_w;
+    delete pill.radius;
+    delete pill.note;
+    laid++;
+  }
+  return laid;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1468,6 +1630,8 @@ const bindChest: Binder = (elements, ctx) => {
 export const bind: Binder = (elements, ctx) => {
   bindChest(elements, ctx);
   layPointedRules(elements);
+  layBareRibbons(elements, isCut);
+  layWarPills(elements, isCut);
 };
 
 /** The file bound, all but whether its chest is drawn; the chest it holds, or null. */
@@ -1516,6 +1680,9 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   const stood = new Map(rows.map((row) => [row, bottom(row)] as const));
   const grew = new Map<LayoutElement, number>();
   const gave = new Map<LayoutElement, number>();
+  // A file that holds more rows than the chest gives ranks: its cards shown stand in the middle of their row.
+  const noted = overlay.places.some((p) => p.kind === 'gold');
+  if (form !== null && !form.list) centreCards(elements, rows, rewards.length, noted);
   rows.forEach((row, i) => {
     const reward = rewards[i];
     if (reward === undefined) { row.hidden = true; return; }
@@ -1529,6 +1696,8 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
     const m = /^hairline (\d+)$/.exec(el.name);
     if (m && Number(m[1]) >= Math.min(rows.length, rewards.length)) el.hidden = true;
   }
+  // The lines of a list that are not shown give their room back to the frame.
+  if (form?.list === true && !noted) closeLines(elements, rows, grew, stood);
   // A list's own window ends on the last thing it shows; on a file that holds no chest its frame stands centred in its room.
   if (form !== null && !form.list) stackCards(elements, rows, grew, gave, stood, file); else restack(elements, rows, grew, stood, form?.list === true ? { centred: chestOn(file.elements) === null } : null);
 

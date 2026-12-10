@@ -74,9 +74,17 @@ export interface WorldFlags {
   readonly veteran?: 2048;
   /**
    * Reduce Motion is on (kit/REQUESTS.md R63; kit/addenda/012-sizes-and-lengths.md rule 7, "With Reduce Motion
-   * on it holds one strength from its start to its end"; game-plan/GAME-PLAN-settings.md l.97): on the rider's
-   * item, in every picture drawn while the player's option is on, hit or not. Optional only until `FLAG` of
-   * src/world/index.ts carries the value too (that file is not the scene's): the scene sets the bit from this rev on.
+   * on it holds one strength from its start to its end"; game-plan/GAME-PLAN-settings.md l.97): in every
+   * picture drawn while the player's option is on, and in none drawn while it is off, on the rider's item,
+   * hit or not (kit/REQUESTS.md R63); on every item of the kinds spark, ring and burst but the shuffle dust
+   * and the Badger's hoof dust, two rings that say no such bit (kit/REQUESTS.md R75, "every spark and ring");
+   * on every item of the kinds hazard and warning (game-plan/GAME-PLAN-settings.md l.103, "Danger mark
+   * interior motion"); on the thaw's item, the status `thawed` (kit/REQUESTS.md R211); and on a held living
+   * body's item, the one that says `heldSince` and `heldUntil` (kit/REQUESTS.md R212;
+   * kit/addenda/025-the-thaw-and-two-rules-for-a-mark.md l.30, "Under Reduce Motion the telling is a still
+   * change and no shake."). On no other item. A painter reads it and stills what it moves; no rule reads it.
+   * Optional only until `FLAG` of src/world/index.ts carries the value too (that file is not the scene's):
+   * the scene sets the bit from this rev on.
    */
   readonly reduceMotion?: 4096;
   /**
@@ -234,8 +242,10 @@ export interface WorldItem {
    * lays no mark of its own over a dead body.
    * The rider's item (kind rider) carries his own moments by the same names: `speed`, in L a second from the
    * rules' `vel`, 0 at a halt; `hitAt`, the tick of his last hit, absent where he was never hit, and with it
-   * `angle`, the direction the hit threw him, in radians: away from the body that struck, or against his
-   * facing where no body did (the rules' event names no place of such a hit); `since`, the tick his facing
+   * `angle`, the direction the hit threw him, in radians: away from the place the hit came from, where the
+   * rules' event names one that is another place than his (src/sim/contract/events.ts, riderHit, `pos`);
+   * else away from the body that struck, where it stands on the field at another place than his; else
+   * against his riding (row O1881 of work/OWED.md; kit/REQUESTS.md R213); `since`, the tick his facing
    * last changed, absent while it has not; and `sinceBefore` (kit/REQUESTS.md R22), the tick of his facing
    * change before that one, absent where there was none and wherever `since` is absent: the facing before
    * this one had lasted `since - sinceBefore` ticks when it ended, so a turn begun inside an unfinished flip
@@ -382,7 +392,7 @@ export interface WorldItem {
    * hold) `stateSince` is the first tick the scene saw 'frozen' in the body's Enemy.shown in this hold
    * (where the scene saw the hold begin; else the first tick it saw) and `until` is the body's
    * Enemy.stunUntil, the tick the hold ends: the ticks left are `until` - `sink.now`, the hold's whole
-   * length `until` - `stateSince`. On the look `thaw` (listed from the first tick 'frozen' is gone from
+   * length `until` - `stateSince`. On the look `thawed` (listed from the first tick 'frozen' is gone from
    * `shown` on a body still listed): `stateSince` that tick and no `until`. No `state` and no `card` on
    * any status item; `stateSince` and `until` are absent on every other look of status.
    * On a raised solid (kind solid, the look `barrier`): `state` 'passing', 'shattered', 'spent' or
@@ -484,6 +494,24 @@ export interface WorldItem {
    * ticks a burst born on its tick is, ticksOf(LIFE_S.burst)), with `endAt` the last tick it was in the
    * list, `keptUntil` (below) the last tick the scene lists it and `t` 1: a painter fades it by `sink.now`
    * less `endAt`. `endAt` is absent while it is in the list. `liveAt` is absent.
+   * TWO SHAPES OF THE SCENE'S OWN, EACH FROM A BEAT OF THE RULES (row O2500 of work/OWED.md; the lead's ruling
+   * of Dec 9, 2026, 9:20 PM MT, one row for both). The rules send the beat (weaponFired of
+   * src/sim/contract/events.ts) and lay no shape for it; the scene lists an item of the kind shape that is
+   * none of the rules' list, told from every shape of that list by `state`, which is the beat's own word
+   * and no phase, and by an `id` under 0 (the rules' count up from 1). On both: `value` the beat's slot,
+   * `form` its form, `stateSince` the rules' tick of the beat, `t` the share of its life gone (0 on the
+   * beat's tick), `facing` 1, `x2`, `y2` the knight's shown place; no `until`, `endAt` or `keptUntil`: it is
+   * never kept. Its life is the scene's own and plays out where the world stands (the gate's ticks go on).
+   * `state` 'block' on the look `unbroken_charge` (game-plan/BALANCE-weapons.md l.1100, "While couched, the
+   * shield blocks one enemy hit"; the lead's order of Dec 5, 2026, 2:05 AM MT): the shape `sector`, at the
+   * knight's shown place and following him, `angle` the way his forward weapons go, no size and no arc told
+   * (the painter's own); one item, the last block's, for the life of the scene's spark; while it is listed
+   * the rules' waiting shield of that look (a sector in the phase armed) is not.
+   * `state` 'shatter' on the look `frostfire_maelstrom` (kit/REQUESTS.md R214; game-plan/BALANCE-weapons.md
+   * l.1115, "a foe still Frozen when it is hit shatters"): the shape `circle` with `size` 0 (a place; the
+   * painter's own size), `x`, `y` the beat's place, where the foe stood, following no body; one item for
+   * each beat, for the life of the scene's burst, over the bodies and the knight; at the scene's cap of
+   * marks the oldest gives way; listed only where a painter answers the look.
    * THE LIGHT OF THE WING SWEEP (the lead's row of Dec 7, 2026, 5:29 AM MT): with Flashing on, the two boxes
    * of the look `mutation_holy` are not kept as every shape of one tick is: from the sweep's tick (the
    * rider's `sweepAt`) they are listed on every step before the knight's wing begins to close (the steps of
@@ -860,8 +888,11 @@ export interface WorldItem {
    * fight is dead and its ring is gone from the state, the array the scene last saw locked.
    * THE KIND `arenaWall` (the lead's ruling of Dec 5, 2026, 4:59 AM MT, by the floors' builder's line; the
    * one line of WorldKind is the scene's to write, lent by the lead at 6:15 AM MT): the ring's wall as a
-   * thing of its own layer, listed right after the item of the kind `arena`, only while the ring is locked
-   * or the fight is dead. It carries what the `arena` item of the same picture carries (its `id`, `x`, `y`,
+   * thing of its own layer, listed only while the ring is locked or the fight is dead (kit/REQUESTS.md
+   * R193; this sentence lent by the lead, Dec 9, 2026, 7:35 PM MT): the standing wall of a locked ring
+   * after the map's walls and gates, over the danger marks and what lies on the ground, under the loose
+   * things and every body; in the form `dead`, its lying wreck, right after the item of the kind
+   * `arena`. It carries what the `arena` item of the same picture carries (its `id`, `x`, `y`,
    * `size`, `form`, `t` and the bit `set`), and `gates`. `look` ''. The item of the kind `arena` is listed
    * as before, in the warning too.
    * PICK (game-plan/ENEMIES-bosses.md l.540 names the ring's gates and no item of a picture that carries
@@ -1016,6 +1047,28 @@ export interface WorldItem {
    * other item; a painter then lays no sign of a beat.
    */
   readonly strikeBeat?: number | undefined;
+  /**
+   * kind enemy, a living body that is held (the rules' Enemy.stunUntil past the picture's tick: a stun, a
+   * Freeze), by the two ticks of its hold (kit/REQUESTS.md R212, the bodies' builder's ask of Dec 9, 2026,
+   * 8:08 PM MT for the last of row O1222 of work/OWED.md; the lead's yes of 8:36 PM MT and the file lent
+   * by name at 8:59 PM MT for these two words; the plan:
+   * kit/addenda/025-the-thaw-and-two-rules-for-a-mark.md l.30, "A long hold tells its end before it comes.").
+   * `heldSince`: the first tick of this hold on which the scene saw the body held; the picture's own tick
+   * where the scene saw none before it. `heldUntil`: the body's Enemy.stunUntil as the state holds it on
+   * the picture's tick, the tick the hold ends. The ticks left are `heldUntil` - `sink.now`; the hold's
+   * whole length, as far as the scene saw it, `heldUntil` - `heldSince`. A hold made longer while it runs
+   * moves `heldUntil` and never `heldSince`. Both or neither: an item that says one says the other, and
+   * wears the bit `stunned` of `flags`. On a body that shows 'frozen' they are the `stateSince` and
+   * `until` of its status item `frozen`, where the scene saw the Freeze begin the hold. With them a body's
+   * painter that lays its own ice tells the end of a long hold; how long a hold is long, and the telling,
+   * are the painter's. Written by the scene; a reader reads them and never writes them. No rule reads them.
+   * Absent: a body that nothing holds, a dead body, an elite going off, an item of a scene that does not
+   * write the words yet, and every other item.
+   * PICK (the ask names "a held living body's item" and says nothing of an elite going off): none on it, as
+   * no mark of health is listed for it (the sentence at `value`). To undo: strike four words above.
+   */
+  readonly heldSince?: number | undefined;
+  readonly heldUntil?: number | undefined;
   /**
    * The fox's dust trail (the lead's row of Dec 6, 2026, 1:14 PM MT, the file lent by name for this
    * second word; the marks painter's sentence and his yes on the shape, 1:19 PM MT). On an item of the

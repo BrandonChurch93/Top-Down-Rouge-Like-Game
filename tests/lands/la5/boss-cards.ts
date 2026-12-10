@@ -27,8 +27,10 @@
 // NOT HELD HERE: the look of anything (the lead's order: free of the look for now); a hit taken by the rider
 // (the kept-alive rider of the tables); the way-out check of a mark (the roles' and the frame's own tests);
 // the order of a role's loop and its ranges (tests/sim/boss/, the roles' builder's); the Muster Line's row and
-// aisle (W4, the Warlord kit's own test); the second lane of Twin Avalanche, the Frostbow's rebound stagger
-// and the Ettin's second quarrel in a loop, which no measured ride showed.
+// aisle (W4, the Warlord kit's own test); the Ettin's second quarrel in a loop, which no measured ride showed.
+// The second lane of Twin Avalanche and the Frostbow's rebound stagger, which no ride of the test rider's own
+// showed, are held on STEERED rides (bossCardsSteered, at this file's end): twin-second-lane.test.ts (the
+// keeper's row O2496) and frostbow-rebound.test.ts (O2497), each with every clause of its card as well.
 //
 // No number of the game is typed: every number is read from the card's own cells in the data, from the
 // settings by name, or from the fight. The numbers of this file are its own: places of a list, turns of a
@@ -41,47 +43,50 @@ import { ticksOf } from '../../../src/sim/index';
 import type { Act, Fight, Mark, Tock } from './boss-watch';
 import { watchBosses } from './boss-watch';
 import { RIDE_LIMIT_MS, landData } from './ride';
+import type { Steer } from './ride';
 
 export const LAND = 5;
 const CARD_FILE = 'game-plan/boss-cards/LA5-frostpeak-pass.md';
 
-const ETTIN = 'Avalanche Ettin';
-const FROSTBOW = 'Frostbow Draugr';
+export const ETTIN = 'Avalanche Ettin';
+export const FROSTBOW = 'Frostbow Draugr';
 const MORTARMAN = 'Icebound Mortarman';
 const MATRIARCH = 'Crag Wyvern Matriarch';
 const MAMMOTH = 'Mammoth Bull';
 const SLED = 'Draugr Sled-Robber';
 
 /** The signatures' names, as the cards write them: the name a mark of a signature is made under. */
-const QUARREL = 'Two-Head Quarrel';
-const RICOCHET = 'Wall-Shatter Ricochet';
+export const QUARREL = 'Two-Head Quarrel';
+export const RICOCHET = 'Wall-Shatter Ricochet';
 const BREATH = 'Interruptible Frost Breath';
 const CREW = 'Platform Crew';
 const SHATTER = 'Shatter Shards';
 
 /** A slack of a float, in L, in radians and in degrees: no number of the game. */
-const SLACK = 1e-6;
+export const SLACK = 1e-6;
+/** The arithmetic's width for a bearing read back from a line's two ends, in degrees, and for a place on the ring's wall. */
+const NEAR_DEG = 1e-4;
 const TURN = 360;
 
 type Setting = Parameters<typeof landData.number>[0];
-const num = (name: Setting): number => landData.number(name);
-const T = (seconds: number): number => ticksOf(seconds);
-const dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
+export const num = (name: Setting): number => landData.number(name);
+export const T = (seconds: number): number => ticksOf(seconds);
+export const dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
 const rad = (deg: number): number => (deg * Math.PI) / (TURN / 2);
-const deg = (r: number): number => (r * (TURN / 2)) / Math.PI;
+export const deg = (r: number): number => (r * (TURN / 2)) / Math.PI;
 /** The turn from one bearing to another, in degrees, in (-180, 180]. */
-function turn(from: number, to: number): number {
+export function turn(from: number, to: number): number {
   let a = (to - from) % TURN;
   if (a > TURN / 2) a -= TURN;
   if (a <= -TURN / 2) a += TURN;
   return a;
 }
-const lengthOf = (a: Act): number => a.until - a.since;
+export const lengthOf = (a: Act): number => a.until - a.since;
 
 type Capsule = Extract<HazardShape, { kind: 'capsule' }>;
 type Circle = Extract<HazardShape, { kind: 'circle' }>;
 type Sector = Extract<HazardShape, { kind: 'sector' }>;
-function capsule(m: Mark): Capsule {
+export function capsule(m: Mark): Capsule {
   if (m.shape.kind !== 'capsule') throw new Error(`${m.attack}: a ${m.shape.kind}, no line`);
   return m.shape;
 }
@@ -93,8 +98,31 @@ function sector(m: Mark): Sector {
   if (m.shape.kind !== 'sector') throw new Error(`${m.attack}: a ${m.shape.kind}, no cone`);
   return m.shape;
 }
-const bearingOf = (c: Capsule): number => deg(Math.atan2(c.y1 - c.y0, c.x1 - c.x0));
-const reachOf = (c: Capsule): number => Math.hypot(c.x1 - c.x0, c.y1 - c.y0);
+export const bearingOf = (c: Capsule): number => deg(Math.atan2(c.y1 - c.y0, c.x1 - c.x0));
+export const reachOf = (c: Capsule): number => Math.hypot(c.x1 - c.x0, c.y1 - c.y0);
+
+/** A line of a card as it was laid: where it begins, the way it runs (in degrees, and as a unit), how long and how wide it is. */
+export interface Line { from: Vec; u: Vec; bearing: number; long: number; wide: number }
+/**
+ * The line a mark stands in for, read back from its capsule by the stand-in's own rule (src/sim/boss/role.ts,
+ * bandOn): a line at least as long as it is wide lies along its capsule, the capsule's rims on its two ends;
+ * a line the wall cut SHORTER than its width lies ACROSS its capsule, half its length the capsule's radius.
+ * `wide` is the width the card names for the line: it tells the two apart.
+ */
+export function lineOf(m: Mark, wide: number): Line {
+  const s = capsule(m);
+  const reach = reachOf(s);
+  const along = Math.abs(2 * s.r - wide) <= SLACK;
+  if (along) {
+    const u = reach > 0 ? { x: (s.x1 - s.x0) / reach, y: (s.y1 - s.y0) / reach } : { x: 1, y: 0 };
+    return { from: { x: s.x0 - u.x * s.r, y: s.y0 - u.y * s.r }, u, bearing: deg(Math.atan2(u.y, u.x)), long: reach + 2 * s.r, wide: 2 * s.r };
+  }
+  // Across: the capsule runs a quarter turn on from the line's way, about the line's middle.
+  const v = reach > 0 ? { x: (s.x1 - s.x0) / reach, y: (s.y1 - s.y0) / reach } : { x: 0, y: 1 };
+  const u = { x: v.y, y: -v.x };
+  const mid = { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
+  return { from: { x: mid.x - u.x * s.r, y: mid.y - u.y * s.r }, u, bearing: deg(Math.atan2(u.y, u.x)), long: 2 * s.r, wide: reach + 2 * s.r };
+}
 
 /** The id of the catalogue's row that shows this name. */
 function idOf(shown: string): string {
@@ -108,7 +136,7 @@ function idOf(shown: string): string {
 // The card's table, read from the data's cells
 
 interface Recovery { ticks: number; open: boolean }
-interface Row {
+export interface Row {
   attack: string;
   code: string;
   kitName: string;
@@ -166,19 +194,19 @@ export function rowsOf(card: number): Row[] {
 // A fight, read by its casts
 
 /** One playing of a row: its tells and strikes as they follow each other, the act after them, its marks. */
-interface Cast { tells: Act[]; strikes: Act[]; first: Act; after: Act | undefined; marks: Mark[]; loop: number }
+export interface Cast { tells: Act[]; strikes: Act[]; first: Act; after: Act | undefined; marks: Mark[]; loop: number }
 
 const tocks = new WeakMap<Fight, Map<number, Tock>>();
-function tockAt(f: Fight, tick: number): Tock | undefined {
+export function tockAt(f: Fight, tick: number): Tock | undefined {
   let map = tocks.get(f);
   if (!map) { map = new Map(f.ticks.map((t) => [t.tick, t])); tocks.set(f, map); }
   return map.get(tick);
 }
 /** The boss's marks of the fight itself: made from the tick its ring locked. */
-const bossMarks = (f: Fight): Mark[] => f.marks.filter((m) => m.owner === 'boss' && f.lockedAt !== null && m.at >= f.lockedAt);
-const told = (m: Mark): number => m.tellAt ?? m.at;
+export const bossMarks = (f: Fight): Mark[] => f.marks.filter((m) => m.owner === 'boss' && f.lockedAt !== null && m.at >= f.lockedAt);
+export const told = (m: Mark): number => m.tellAt ?? m.at;
 
-function castsOf(f: Fight, row: Row): Cast[] {
+export function castsOf(f: Fight, row: Row): Cast[] {
   const out: Cast[] = [];
   let cur: Cast | null = null;
   for (const a of f.acts) {
@@ -198,10 +226,10 @@ function castsOf(f: Fight, row: Row): Cast[] {
   return out;
 }
 /** A cast the fight went on after. */
-const whole = (c: Cast): boolean => c.after !== undefined;
+export const whole = (c: Cast): boolean => c.after !== undefined;
 
 /** The acts of the fight that stand open for this long (a stagger of a setting's length). */
-function openActs(f: Fight, seconds: number): Act[] {
+export function openActs(f: Fight, seconds: number): Act[] {
   return f.acts.filter((a) => a.open && a.state === 'move' && lengthOf(a) === T(seconds));
 }
 
@@ -210,7 +238,7 @@ function openActs(f: Fight, seconds: number): Act[] {
 
 export interface Clause { name: string; hold: (f: Fight) => void }
 
-const FIRST_LOOP = (): number => num('boss_first_loop_extra_tell_s');
+export const FIRST_LOOP = (): number => num('boss_first_loop_extra_tell_s');
 const REST = (): number => {
   const rest = landData.numbers('boss_rest_by_land_s')[LAND - 1];
   if (rest === undefined) throw new Error('boss_rest_by_land_s holds no rest for the land');
@@ -634,9 +662,14 @@ function ettinClauses(): Clause[] {
           seen.add(a.loop);
           const before = f.acts[f.acts.indexOf(a) - 1];
           expect(before?.state, 'the act the quarrel follows').not.toBe('tell');
-          // The signature's own count of the ticks held (fight.own), as it stood before the heads erupted.
-          const held = f.sign.filter((s) => s.at < a.since && s.at >= a.since - 2 * hold - REST()).map((s) => Number(s.own['held']));
-          expect(Math.max(...held) + 1, 'the ticks held inside the blind side before the quarrel').toBeGreaterThanOrEqual(hold);
+          // The signature's own count of the ticks held (fight.own), as it stood on the tick before the hold came
+          // whole (its `ready`): the heads erupt "between tells" (l.30), so a hold that came whole in a tell or
+          // a strike waits, however long, for the next place between two. Read back from the tick the quarrel
+          // first stood (Act.at; a weapon's Freeze moves its `since` on).
+          const said = f.sign.filter((s) => s.at < a.at);
+          let last = said.length - 1;
+          while (last >= 0 && said[last]!.own['ready'] === true) last -= 1;
+          expect(Number(said[last]?.own['held']) + 1, 'the ticks held inside the blind side before the quarrel').toBeGreaterThanOrEqual(hold);
         }
       },
     },
@@ -654,14 +687,29 @@ function frostbowClauses(): Clause[] {
       hold: (f) => {
         expect(shards(f).length, 'the shards of the ride').toBeGreaterThan(0);
         for (const pair of groupBy(shards(f), (m) => m.group ?? m.id)) {
-          expect(pair.length, 'the shards of one impact').toBe(2);
-          const [a, b] = pair.map(capsule) as [Capsule, Capsule];
-          const arrow = arrows(f, pair[0]!.at).map(capsule).find((s) => dist({ x: s.x1, y: s.y1 }, { x: a.x0, y: a.y0 }) <= s.r + a.r + num('frostbow.shard_width_L'));
+          // A shard's line is read back from its stand-in (lineOf): one the wall cut shorter than its width lies across it.
+          const lines = pair.map((m) => lineOf(m, num('frostbow.shard_width_L')));
+          const a = lines[0]!;
+          const arrow = arrows(f, pair[0]!.at).map(capsule).find((s) => dist({ x: s.x1, y: s.y1 }, a.from) <= 2 * s.r + SLACK);
           expect(arrow, `the arrow of M1 or M2 that ended where the pair lit up (tick ${pair[0]!.at})`).toBeDefined();
+          for (const l of lines) expect(dist(a.from, l.from), 'the shards of one impact begin at one place, the wall impact').toBeLessThanOrEqual(SLACK);
           const back = bearingOf(arrow!) + TURN / 2;
-          const offs = [a, b].map((s) => turn(back, bearingOf(s))).sort((x, y) => x - y);
-          expect(offs[0]!, 'one shard, off the incoming line').toBeCloseTo(-num('frostbow.shard_angle_deg'), 6);
-          expect(offs[1]!, 'the other shard, off the incoming line').toBeCloseTo(num('frostbow.shard_angle_deg'), 6);
+          const offs = lines.map((l) => turn(back, l.bearing)).sort((x, y) => x - y);
+          const wanted = [-num('frostbow.shard_angle_deg'), num('frostbow.shard_angle_deg')];
+          if (lines.length === 2) {
+            expect(offs[0]!, 'one shard, off the incoming line').toBeCloseTo(wanted[0]!, 6);
+            expect(offs[1]!, 'the other shard, off the incoming line').toBeCloseTo(wanted[1]!, 6);
+            continue;
+          }
+          // "back into the ring" (l.54; ENEMIES-bosses.md l.154): of an arrow that met the wall far aslant one
+          // shard alone lights up, and the one that does not would lead from the wall impact out of the ring.
+          expect(lines.length, `the shards of the impact of tick ${pair[0]!.at}`).toBe(1);
+          const lit = wanted.find((w) => Math.abs(turn(w, offs[0]!)) <= NEAR_DEG);
+          expect(lit, 'the one shard, off the incoming line by the card\'s angle to a side').toBeDefined();
+          const dark = ((back - lit!) * Math.PI) / (TURN / 2);
+          const outward = { x: a.from.x - f.ring!.x, y: a.from.y - f.ring!.y };
+          expect(dist(a.from, f.ring!), 'the wall impact, from the ring\'s middle: on the wall').toBeGreaterThanOrEqual(f.ring!.r - NEAR_DEG);
+          expect(outward.x * Math.cos(dark) + outward.y * Math.sin(dark), 'the way of the shard that did not light up, along the way out of the ring at the impact').toBeGreaterThanOrEqual(0);
         }
       },
     },
@@ -670,9 +718,9 @@ function frostbowClauses(): Clause[] {
       hold: (f) => {
         let full = 0;
         for (const m of shards(f)) {
-          const s = capsule(m);
-          expect(s.r * 2, 'a shard line\'s width').toBeCloseTo(num('frostbow.shard_width_L'), 6);
-          const long = reachOf(s) + 2 * s.r;
+          const l = lineOf(m, num('frostbow.shard_width_L'));
+          expect(l.wide, 'a shard line\'s width').toBeCloseTo(num('frostbow.shard_width_L'), 6);
+          const long = l.long;
           expect(long, 'a shard line\'s length, its round ends in').toBeLessThanOrEqual(num('frostbow.shard_length_L') + SLACK);
           if (Math.abs(long - num('frostbow.shard_length_L')) <= SLACK) full += 1;
           expect(m.liveAt - told(m), 'a shard line\'s tell').toBeGreaterThanOrEqual(T(num('frostbow.shard_tell_s')));
@@ -891,9 +939,10 @@ function mammothClauses(): Clause[] {
         for (const a of openActs(f, num('mammoth.platform_stagger_s'))) {
           expect(seen.has(a.loop), `a second rattle in loop ${a.loop}`).toBe(false);
           seen.add(a.loop);
-          const thrown = beats.filter((m) => m.endAt <= a.since).at(-1);
+          // From the tick the stagger first stood (Act.at): a weapon's Freeze moves its `since` on (boss-watch.ts).
+          const thrown = beats.filter((m) => m.endAt <= a.at).at(-1);
           expect(thrown, 'the throw the rattle follows').toBeDefined();
-          expect(a.since - thrown!.endAt, 'the ticks from the throw to the rattle').toBeLessThanOrEqual(T(num('mammoth.crew_window_s') - num('mammoth.crew_bolt_tell_s')));
+          expect(a.at - thrown!.endAt, 'the ticks from the throw to the rattle').toBeLessThanOrEqual(T(num('mammoth.crew_window_s') - num('mammoth.crew_bolt_tell_s')));
           // The next W1 or W2 that is played out is followed by no line of the crew.
           const next = f.acts.find((x) => x.since >= a.until && x.state === 'recover' && after.includes(x.card));
           if (!next) continue;
@@ -1005,7 +1054,7 @@ const SIGNATURES: Record<string, () => Clause[]> = {
   [SLED]: sledClauses,
 };
 
-function cardPlace(name: string): number {
+export function cardPlace(name: string): number {
   const at = cardsOfLand.findIndex((c) => c.name === name);
   if (at < 0) throw new Error(`${CARD_FILE}: no card of ${name}`);
   return at;
@@ -1101,5 +1150,43 @@ export function bossCardsRide(place: number): void {
       };
       for (const clause of clausesOf(asked.card, asked.stronger)) it(`${asked.body}: ${clause.name}`, () => clause.hold(fightOf()));
     }
+  });
+}
+
+// ---------------------------------------------------------------------------------------------------
+// A steered ride (the keeper's rows O2496 and O2497)
+
+/**
+ * What a steered ride is asked for: a card of the land in one of its forms; the steer that takes the reins in
+ * that fight (./ride.ts: an input as a player gives one), made for the fight's place in its level; and the
+ * clauses of what the steer brings about, which no ride of the test rider's own showed.
+ */
+export interface Steered { what: string; card: string; stronger: boolean; steer: (place: number) => Steer; more: Clause[] }
+
+/** The soonest fight of the land's levels that stands on this card in this form: the shortest ride to it. */
+export function soonestFight(card: string, stronger: boolean): { level: LevelId; asked: Asked } {
+  const place = cardPlace(card);
+  const all = roleFights().filter((f) => f.asked.card === place && f.asked.stronger === stronger).sort((a, b) => a.at_s - b.at_s);
+  if (!all[0]) throw new Error(`The land's levels show no fight of ${card}${stronger ? ', stronger form' : ''}`);
+  return all[0];
+}
+
+/**
+ * The tests of one steered ride: the level of the card's soonest fight in that form, ridden once to the end
+ * of that fight, the steer holding the reins in it; the clauses of what it brings about, and then every
+ * clause of the card, which a fight ridden another way must hold as well.
+ */
+export function bossCardsSteered(s: Steered): void {
+  const where = soonestFight(s.card, s.stronger);
+  describe(`LAND ${LAND}, ${s.what}: a steered ride of ${where.level}`, () => {
+    let fights: Fight[] = [];
+    beforeAll(() => { fights = watchBosses(where.level, LAND, where.asked.place, s.steer(where.asked.place)); }, RIDE_LIMIT_MS);
+    const fightOf = (): Fight => {
+      const f = fights.find((x) => x.fight === where.asked.place);
+      if (!f || f.lockedAt === null || f.ring === null) throw new Error(`The ride of ${where.level} shows no locked fight at place ${where.asked.place}`);
+      expect([f.card, f.dread], 'the fight is the card\'s, in the form asked for').toEqual([s.card, s.stronger]);
+      return f;
+    };
+    for (const clause of [...s.more, ...clausesOf(where.asked.card, where.asked.stronger)]) it(`${where.asked.body}: ${clause.name}`, () => clause.hold(fightOf()));
   });
 }

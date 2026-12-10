@@ -6,6 +6,10 @@
 // under the page and the judging (tests/doorways/hand-paint.mjs) on made numbers, and judges the row of the
 // tree (tests/doorways/hand-paint.row.json, written by the check's --write). The made numbers of this file are
 // no number of the game.
+// THE THREE OWED ROWS ARE PLAIN (the lead's PR20 of Dec 10, 2026, 1:08 AM MT: "Your offer: YES"). They stood as
+// `it.fails` on the hand of Dec 5, 2026 (MEASURED then: 2 to 4 pictures worked out in script, 39 to 45 textures,
+// 186 to 218 texts written). The new hand is within every line (the row made again on the merged main, Dec 10,
+// 2026: 0, 18 to 20, 63 to 66), so each is held as a plain test: a hand that goes over a line again is red.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
@@ -170,15 +174,15 @@ describe('the row of the tree: the first hand\'s first picture as the check coun
     expect(rowFaults(row, NAMES)).toEqual([]);
   }, OWN_MS);
 
-  it.fails('OWED (the new hand; MEASURED on today\'s, Dec 5, 2026: 2 to 4): no picture is worked out in script and laid on the card in the picture a hand opens in', () => {
+  it('no picture is worked out in script and laid on the card in the picture a hand opens in', () => {
     expect(over(row, 'script')).toEqual([]);
   }, OWN_MS);
 
-  it.fails('OWED (the new hand; MEASURED on today\'s, Dec 5, 2026: 39 to 45): the textures made in the picture a hand opens in are within their line', () => {
+  it('the textures made in the picture a hand opens in are within their line', () => {
     expect(over(row, 'textures')).toEqual([]);
   }, OWN_MS);
 
-  it.fails('OWED (the new hand; MEASURED on today\'s, Dec 5, 2026: 186 to 218): the texts written on a canvas in the picture a hand opens in are within their line', () => {
+  it('the texts written on a canvas in the picture a hand opens in are within their line', () => {
     expect(over(row, 'written')).toEqual([]);
   }, OWN_MS);
 
