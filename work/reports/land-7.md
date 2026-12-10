@@ -3,6 +3,100 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 22: THREE BOSSES' LOOPS ON THE REAL LOOP, PLAIN AND STRONGER (Dec 9, 2026; written 9:18 PM MT, the clock read)
+
+One new file, `tests/lands/la7/boss-loop.test.ts`. No stored ride and no `src/data/MANIFEST.json` moved by
+this piece. No file outside `tests/lands/la7/` and this report. No difference found, so no mark and no row.
+
+### What the sha holds
+
+- The loop of the land's Bombardier (Spore Duchess, LA7.3; Dread, LA7.8), Marksman (Lantern Courtier,
+  LA7.3; Dread, LA7.6) and Warlord (Hollow Herald, LA7.4; Dread, LA7.8), each in the plain and the
+  stronger form, on the real loop: 12 rides (6 bosses, seeds 20261202 and 20261203), 3 loops each, the
+  knight kept 3 L off. 2 tests of the data and 7 tests a ride: 86.
+- Held, each from the plan's lines (`game-plan/ENEMIES-bosses.md`): the order of every loop (l.134 and the
+  role's own lines: l.308 and l.346 Marksman and Bolt Wall; l.362 to l.412 Bombardier; l.481 and l.519
+  Warlord and Muster Line); every attack's tells, tell time, strike time and recovery from the role kits
+  (`bombardierKit`, `marksmanKit`, `warlordKit`: no number typed); the rest between attacks (l.136 to
+  l.141: Land 7, 0.586 s, 36 ticks); the opening that closes a loop (l.142, 120 ticks); the first loop's
+  extra (l.146, 0.2 s, 12 ticks); the entry (1 s, 60 ticks). A time that a freeze stood in is held with
+  the allowance of LR67 (`LEAD-RULINGS.md` l.93), the freeze read from the ride, not guessed.
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| What | Command | Number |
+| --- | --- | --- |
+| types | `npx tsc --noEmit` | exit 0 |
+| the file | `LA7_SAY=1 npx vitest run tests/lands/la7/boss-loop.test.ts` | 86 passed, 12.31 s, exit 0 (two runs before: 12.25 s and 12.40 s; the say lines of the three the same byte for byte) |
+| the land and the list's test | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 14 files, 524 passed, 1 expected fail (D2), 103.17 s, exit 0 |
+| the list | `node tools/skips.mjs --check` | exit 0 (read of the command itself), 140 rows |
+| build | `npm run build` | exit 0 |
+
+All five rows were run on the file as handed. The bites below were run before three comments were added
+(the marks of three picks: comments, no code); the five rows above were run again after them.
+
+Red first, on the test's side (one line changed, run, put back, the file compared SAME after each):
+
+| Bite | Changed | Read |
+| --- | --- | --- |
+| 1 | the first loop's extra left out of the tell | 12 failed, 74 passed |
+| 2 | the Marksman's order swapped | 18 failed, 68 passed |
+| 3 | the rest one tick longer | 12 failed, 74 passed |
+| 4 | the opening one tick longer | 12 failed, 74 passed |
+| 5 | the freezes of a ride read as none | 8 failed, 78 passed |
+
+NOT RUN: the whole `npm test` (the lead's order). NOT RUN: any folder but `tests/lands/la7` and the test of
+the kept list.
+
+### What the rides read (MEASURED, the say lines of the run above; both seeds unless said)
+
+- Order, every loop of every ride, as the plan has it. Bombardier: Keg Lob, Fuse Roll, Powder Ring (and
+  Great Barrel in the stronger form). Marksman: Fan Volley, Tracking Burst, (Bolt Wall in the stronger
+  form), Fan Volley. Warlord: Call to Arms, Rallying Roar, (Muster Line in the stronger form), Call to
+  Arms: the second Call stands in the Scimitar Reave's place, the knight being beyond its 2.5 L.
+- Times, as the kits say them. Keg Lob: 3 tells 0.4 s apart, tell 1.0 s, strike 0.15 s, recovery 0.6 s, a
+  wind-up of 0.6 s before. Fuse Roll: tell 1.0 s, recovery 0.6 s. Powder Ring: tell 2.0 s, strike 0.15 s.
+  Great Barrel: tell 2.4 s, strike 0.2 s. Fan Volley: tell 0.9 s, strike 0.3 s, recovery 0.6 s. Tracking
+  Burst: 3 tells 0.5 s apart, tell 0.9 s, strike 0.25 s, recovery 0.6 s. Bolt Wall: tell 1.2 s, strike
+  0.4 s, recovery 0.9 s. Call to Arms: tell 1.0 s, recovery 0.6 s. Rallying Roar: tell 0.9 s, strike
+  1.0 s, recovery 0.6 s. Muster Line: tell 1.2 s, recovery 0.8 s.
+- The ring locked at tick 182 in every ride. The rest 36 ticks, the opening 120, the first loop's extra 12.
+- Steps of the rides (seed 20261202 / 20261203): Bombardier 3,235 / 3,208; Dread Bombardier 3,857 / 3,753;
+  Marksman 2,692 / 2,626; Dread Marksman 3,284 / 3,196; Warlord 2,575 / 2,509; Dread Warlord 3,730 / 3,664.
+- Freezes: all on seed 20261202 (Bombardier 2, Dread Bombardier 2, Marksman 3, Dread Marksman 4, Warlord
+  5, Dread Warlord 6), each a stretch of 23 ticks that begins on a status laid by the knight's own weapons
+  (longbow, frost_horn, mutation_frost). On seed 20261203: none, so every time there is held to the tick.
+- The Dread Duchess's own Great Barrel caught her once (seed 20261202, loop 3): the open stretch read 210
+  ticks, the stun 90 and the opening 120. On seed 20261203: never.
+- The knight's nearest distance to a boss in the 12 rides: 2.83 L to 2.95 L, beyond the Bombardier's flee
+  (2 L), the Marksman's fall back (2.5 L) and the Warlord's reave (2.5 L).
+
+### PICKS (each marked `PICK` in the file with its plan line; each is the reading easiest to undo)
+
+- Where the knight is kept: the Bombardier's own `keepFromL`; for the Marksman and the Warlord the reach
+  of the move that would bend the loop (fall back, reave) and half an L more (`BEYOND_L`). The loop held
+  is therefore the loop of a knight who stays off; the moves of a knight who closes are not in this piece.
+- When an attack is over: the recovery said and its time gone; where the kit says no recovery, the strike
+  and its strike time. The plan names no cue for the end of an attack.
+- The opening of a loop: the first open stretch that begins no sooner than the last attack's first tell.
+- The rest before Powder Ring is held as no shorter than the rest, not to the tick: she walks in first
+  (seen 75 against 72 ticks; 147 in a first loop), and the plan gives the walk no time.
+- The cause of a held tick is read from the statuses the ride laid, as in LAND-7 19.
+
+### NOT HELD, NOT DONE, UNKNOWN, parked
+
+- NOT HELD: the strike lengths of Fuse Roll and Muster Line (the kits name none; Muster Line read 225
+  ticks); a recovery after Powder Ring and Great Barrel (the kits say none); the helpers the Warlord calls.
+- NOT DONE: the Breaker, the Skylord and the Runner (the wall stun, the perch and the flight bend their
+  loops; a probe of one seed read open stretches of 72, 210, 130; of 120, 112, 112; of 90, 112: a later
+  piece, nothing held yet, no finding claimed). The Marksman's Fall Back and the Warlord's Scimitar Reave
+  with a knight who closes.
+- UNKNOWN: whether a third seed reads otherwise.
+- Parked as before: D2 (the lords' head 7ced841a named by the lead at 9:12 PM: the next piece), the lure
+  and runner todos, O1380 step 3, E3 and E4, the wide window, O2473, O2435, O2476, O2484, the Level Up
+  cue, the tables of `rides/` that name the older data set (a row for the keeper). Pictures and sound: NOT
+  NOW.
+
 ## LAND-7 21: D1 IS OUT: THE ENEMIES BUILDER'S CURE MERGED UNDER THE LINE (Dec 9, 2026; written 9:03 PM MT, the clock read)
 
 By the lead's word (ld7k, 8:59 PM MT: "D1: YES: merge the enemies builders record 28978bd8... under your
