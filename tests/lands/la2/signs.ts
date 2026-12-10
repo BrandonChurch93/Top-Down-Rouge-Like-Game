@@ -1,11 +1,16 @@
 // What the tests of the signatures the kiter's rides draw share (level-3-kiter, level-6-kiter and
 // level-7-kiter .test.ts; level-1-kiter.test.ts was written before this file and keeps its own): the fight
 // of a role on a level's ride, its marks, the sets marks are laid in, the two tells a set may be told by.
+// And one signature whole, since three levels' rides draw it alike: the Reliquary Hart's Bramble Cutoff on the
+// fighter's rides of the third, the fifth and the seventh level (`brambleCutoff`, at the foot of this file).
 // No number of the game is typed here.
-import { expect } from 'vitest';
-import { NO_TICK } from '../../../src/sim/index';
+import { describe, expect, it } from 'vitest';
+import { NO_TICK, ticksOf } from '../../../src/sim/index';
+import { runnerKit } from '../../../src/sim/boss/runner';
+import { BED_MS } from '../../sim/integration/limits';
+import { data } from '../../sim/integration/bed';
 import { rideOf } from './level';
-import { bodyOfFight } from './ride';
+import { bodyOfFight, land } from './ride';
 import type { LandRider, SeenBarrier, SeenGround, SeenHazard } from './ride';
 
 export const NONE = 0;
@@ -91,4 +96,83 @@ export function tellsInOrder(what: string, told: readonly { tick: number; told: 
     } else plainSeen = true;
   }
   return extra;
+}
+
+/** The plan's words: the Hart's role (the level's row) and the contract's word for what its wall is (T49, BARRIER_WHATS). */
+const RUNNER = 'Runner';
+const BRAMBLE = 'bramble';
+
+/**
+ * THE PLAN AGAINST A RIDE: BRAMBLE CUTOFF, the Reliquary Hart's signature (game-plan/boss-cards/
+ * LA2-blackwood-weald.md l.166 to l.171), on a ride that draws it. Sees (l.167): "its five 0.6 L radius
+ * circles since they never hurt". Happens (l.168): "The linked discs are R1's five rings, touching rim to rim,
+ * a wall 6.0 L long with no way between them ...; they are solid to both riders while live, for
+ * `hart.bramble.life_s` = 6.0 s. No damage, slow or contact pull."
+ * Held on the solids the watcher saw in the Hart's fight, each number read by its name from the Runner's kit
+ * and the data: every disc is the boss's, says the contract's word for it, is a round of R1's radius, is to
+ * stand the card's life from its raise and is seen to its last tick or to the fight's end and never past it;
+ * the discs of a wall rise on one tick, no more of them than R1's rings, in one line, rim to rim; and no mark
+ * of R1 that hurts was laid in the fight on a disc's place.
+ * A WALL SHORTER THAN R1'S RINGS: the role lays a ring "while any of it lies inside the wall" of the ring and
+ * none that lies wholly beyond it (src/sim/boss/runner.ts, `startCaltrop`: the manager's ruling BUILD-22 of
+ * Dec 3, 2026, STATED there). So where a wall holds fewer discs than the card's rings, the place of the next
+ * ring past one of its ends lies wholly beyond the ring's wall: held, with the count said.
+ * NOT HELD HERE (the watcher writes down neither the rider's place at the tell, nor the Hart's opening, nor
+ * the gap): the gap on the inside of the bend and the legal link (l.168), "Never places a solid disc under
+ * the knight" (l.170), and the whole of Can do (l.169, the hinge).
+ */
+export function brambleCutoff(place: number, rider: LandRider = 'fighter'): void {
+  describe(`the plan against the ${rider}'s ride of level ${place + ONE} of the land: the Reliquary Hart's Bramble Cutoff`, () => {
+    it('every disc of the wall is the boss\'s solid, a round of R1\'s radius that says what it is and stands the card\'s life; a wall is R1\'s rings in one line, rim to rim, on one tick, a ring short only where it lies wholly beyond the ring\'s wall; nothing of it hurts', () => {
+      const { level } = rideOf(place, rider);
+      const hers = fightOf(place, rider, RUNNER);
+      const kit = runnerKit(data, land.number).caltrop;
+      const life = ticksOf(data.number('hart.bramble.life_s'));
+      const discs = hers.solids.filter((b) => b.what === BRAMBLE);
+      expect(discs.length, 'the Hart linked a wall on this ride').toBeGreaterThan(NONE);
+      // Every solid the boss raised in the Hart's fight is a disc of the wall: the Hart raises nothing else.
+      expect(hers.solids.length, 'the solids of the boss in the Hart\'s fight that are no bramble').toBe(discs.length);
+      const walls = sets(discs, NONE);
+      const short: string[] = [];
+      for (const wall of walls) {
+        const first = wall[NONE]!;
+        const rounds = wall.map((b) => b.shape as Round);
+        for (const [i, b] of wall.entries()) {
+          const at = `the disc ${b.id} raised on tick ${b.tick}`;
+          expect(b.owner, `${at}: whose solid`).toBe(BOSS);
+          expect(rounds[i]!.kind, `${at}: its shape`).toBe('circle');
+          expect(Math.abs(rounds[i]!.r - kit.radiusL), `${at}: its radius against R1's`).toBeLessThanOrEqual(EPS);
+          expect(b.until - b.tick, `${at}: the ticks it is to stand`).toBe(life);
+          expect(b.lastTick, `${at}: seen past its life`).toBeLessThan(b.until);
+          const cut = hers.ended !== NO_TICK && hers.ended < b.until - ONE;
+          if (!cut) expect(b.lastTick, `${at}: the last tick it stood, with the fight going on`).toBe(b.until - ONE);
+          // "No damage": no mark of R1 was laid in the fight on this disc's place.
+          const hurts = hers.inside.filter((h) => h.attack === kit.name && isRing(h) && Math.hypot(h.shape.x - rounds[i]!.x, h.shape.y - rounds[i]!.y) <= EPS);
+          expect(hurts.length, `${at}: marks of ${kit.name} laid on its place`).toBe(NONE);
+        }
+        expect(wall.length, `the wall raised on tick ${first.tick}: its discs against R1's rings`).toBeLessThanOrEqual(kit.count);
+        // In one line, rim to rim: along the line from the first disc to the last, each the card's spacing from the one before it.
+        const a = rounds[NONE]!;
+        const z = rounds[rounds.length - ONE]!;
+        const span = Math.hypot(z.x - a.x, z.y - a.y);
+        expect(Math.abs(span - (wall.length - ONE) * kit.spacingL), `the wall raised on tick ${first.tick}: from its first disc's middle to its last's`).toBeLessThanOrEqual(EPS);
+        const u = wall.length > ONE ? { x: (z.x - a.x) / span, y: (z.y - a.y) / span } : { x: NONE, y: NONE };
+        rounds.forEach((r, i) => {
+          expect(Math.hypot(r.x - (a.x + u.x * i * kit.spacingL), r.y - (a.y + u.y * i * kit.spacingL)), `the wall raised on tick ${first.tick}: disc ${i} off its place on the line, rim to rim`).toBeLessThanOrEqual(EPS);
+        });
+        const missing = kit.count - wall.length;
+        if (missing > NONE) {
+          const ring = first.ring;
+          expect(ring, `the wall raised on tick ${first.tick}: the ring it was raised in`).not.toBeNull();
+          expect(wall.length, `the wall raised on tick ${first.tick}: a short wall of one disc has no line to read`).toBeGreaterThan(ONE);
+          // The place of the next ring past either end: wholly beyond the ring's wall on one of them.
+          const beyond = (x: number, y: number): boolean => Math.hypot(x - ring!.x, y - ring!.y) >= ring!.r + kit.radiusL;
+          const past = beyond(z.x + u.x * kit.spacingL, z.y + u.y * kit.spacingL) || beyond(a.x - u.x * kit.spacingL, a.y - u.y * kit.spacingL);
+          expect(past, `the wall raised on tick ${first.tick}: ${wall.length} discs of R1's ${kit.count}, and the next ring's place past an end is not wholly beyond the ring's wall`).toBe(true);
+          short.push(`${wall.length} of ${kit.count} on tick ${first.tick}`);
+        }
+      }
+      console.log(`  ${level.id}, ${hers.card} (${hers.body}), Bramble Cutoff: ${walls.length} wall${walls.length === ONE ? '' : 's'}, ${discs.length} discs, each to stand ${life} ticks${short.length > NONE ? `; SHORT, the rest of R1's rings wholly beyond the ring's wall: ${short.join(', ')}` : ''}`);
+    }, BED_MS);
+  });
 }

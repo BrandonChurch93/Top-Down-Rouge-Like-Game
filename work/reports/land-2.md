@@ -3,6 +3,42 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## Bramble Cutoff held on the fighter's rides of LA2.3, LA2.5 and LA2.7; a finding: the wall is three rings of five (5:25 PM MT Dec 9, clock read)
+
+ONE COMMIT over 70f5576e, tests/lands/la2/ and this file only.
+
+THE SIGNATURE (boss-cards/LA2-blackwood-weald.md l.166 to l.171) was "NOT RIDDEN" in the note below: no
+kiter ride draws it. The FIGHTER's rides of the third, fifth and seventh level do (the dumps of the rides
+showed the brambles), so it is held there: `brambleCutoff(place)` of signs.ts, called by level-3-ride,
+level-5-ride and level-7-ride. Held, each number by its name from the Runner's kit and the data: every
+disc is the boss's solid, says 'bramble', is a round of R1's radius, is to stand `hart.bramble.life_s`
+from its raise and is seen to its last tick and never past it; the discs of a wall rise on one tick, no
+more than R1's rings, in one line, rim to rim; no mark of R1 that hurts lies on a disc's place; the Hart
+raises no other solid. The watcher now writes down the ring a solid was raised in (`SeenBarrier.ring`).
+MEASURED on each of the three rides: 1 wall, 3 discs, each to stand 360 ticks. HOLDS.
+
+A FINDING, no failing test (my pick, a question to the lead): THE WALL A PLAYER SEES IS THREE RINGS, NOT
+FIVE. The card's l.168: "The linked discs are R1's five rings, touching rim to rim, a wall 6.0 L long with
+no way between them". MEASURED by a probe on the three rides (STATED until a test holds the distances; the
+test holds the rule, below): the Hart spills at the ring's wall on its outside line, the row of rings runs
+out through the wall, the discs lie 8.51, 8.78 and 9.20 L from the middle of a ring of radius 9, and the
+fourth and fifth would lie wholly beyond the wall. src/sim/boss/runner.ts `startCaltrop` lays a ring
+"while any of it lies inside the wall" and none wholly beyond it, by the manager's ruling BUILD-22 of Dec
+3, 2026 (STATED in that file's words). So the wall is 3.6 L long on 3 of 3 rides, its far end closed by
+the ring's own wall. The test holds exactly that: a wall with fewer discs than R1's rings has the next
+ring's place past one of its ends wholly beyond the ring's wall ("3 of 5" on each ride). Whether the plan
+means the five rings to be laid INSIDE the ring (the row turned or begun further in) is not said by a
+line I hold; under the ruling the build is as ruled, so I wrote no expected fail.
+
+NOT HELD (the watcher sees neither the rider's place at the tell, nor the Hart's opening, nor the gap):
+the gap on the inside of the bend and the legal link (l.168), "Never places a solid disc under the
+knight" (l.170), the hinge (l.169).
+
+MEASURED (niced, three files at a time, each its own vitest run, 5:09 to 5:25 PM, all 17 again since the
+watcher changed): tests/lands/la2/ 17 files, 17 exit 0; 132 tests: 115 passed, 17 expected fails, 0
+failed, 0 skipped. tsc --noEmit exit 0.
+NOT RUN: the whole npm test, npm run build, the riders' expected file, the stored rides, the app's rides.
+
 ## D5 cured: the stake says what it is; the boss builder's round B head merged under this line (4:58 PM MT Dec 9, clock read)
 
 TWO COMMITS over 1fafb65b (ELITES 53, the Judicator's cure, work/reports/elites_builder.md).

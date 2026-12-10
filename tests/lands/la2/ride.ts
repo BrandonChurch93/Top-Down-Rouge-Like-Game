@@ -117,6 +117,8 @@ export interface SeenBarrier {
   lastTick: number;
   /** The stage of the fight that stood when it was first seen; null with no fight. */
   stage: string | null;
+  /** The ring of the fight that stood when it was first seen (its middle and its radius in L); null with none. */
+  ring: { x: number; y: number; r: number } | null;
 }
 
 /** A neutral ground of a fight's signature (the contract's BossFight.grounds, FightGround) as the watcher saw it. */
@@ -156,6 +158,12 @@ export interface Seen {
   mostAtOnce: Record<string, { count: number; tick: number }>;
   /** The gate ticks the watcher was asked on. */
   asked: number;
+}
+
+/** The ring of the fight that stands, as three plain numbers; null with no fight or no ring. */
+function ringOf(state: State): { x: number; y: number; r: number } | null {
+  const ring = state.boss?.ring ?? null;
+  return ring === null ? null : { x: ring.x, y: ring.y, r: ring.r };
 }
 
 /**
@@ -200,7 +208,7 @@ export class Watcher implements BedRider {
     for (const b of state.field.barriers ?? []) {
       let was = this.barrierById.get(b.id);
       if (was === undefined) {
-        was = { id: b.id, owner: b.owner, what: b.what ?? null, shape: JSON.parse(JSON.stringify(b.shape)) as unknown, tick, until: b.until, lastTick: tick, stage: state.boss?.stage ?? null };
+        was = { id: b.id, owner: b.owner, what: b.what ?? null, shape: JSON.parse(JSON.stringify(b.shape)) as unknown, tick, until: b.until, lastTick: tick, stage: state.boss?.stage ?? null, ring: ringOf(state) };
         this.barrierById.set(b.id, was);
         seen.barriers.push(was);
       }
