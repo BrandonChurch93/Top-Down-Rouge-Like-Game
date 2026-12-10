@@ -67,7 +67,7 @@ def main():
     first = four[0][1]
     if not four[0][0].get('asBefore') or four[1][0].get('asBefore'):
         sys.exit('the first clip must be of --as-before on and the second not (the facts, asBefore)')
-    tree_before, tree_after = 'the same tree, the body with no count named: dev.ts, before', 'the tree as it is'
+    tree_before, tree_after = 'the same tree, no count named: dev.ts, before', 'the tree as it is'
     for (whole, clip), folder in zip(four, (before, after)):
         for name in ('fromStep', 'frames', 'perSecond', 'box', 'window', 'width', 'height', 'interface'):
             if clip[name] != first[name]:
