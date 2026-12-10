@@ -1566,14 +1566,14 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 345322,
-      "sha256": "4a5ea79ec83619de4bf84943a74104b8b2aae62168d1f4e70af125e47521a046"
+      "bytes": 345319,
+      "sha256": "26bf79dff37171f15bd91c21257f49b1100d4b1175e9873045745afbb9ab5330"
     },
     {
-      "file": "kit/ribbon.card.webp",
-      "bytes": 21686,
-      "sha256": "74248d859800a885f89e45b9da63ff6a381ada7682ec163761147f2a453c30bb",
-      "hold": "menus"
+      "file": "kit/ribbon.card.png",
+      "bytes": 32550,
+      "sha256": "905b142d86e0b7726c20055efe30dd68bce84833c0a46d05c82e850c7179105c",
+      "hold": "run"
     },
     {
       "file": "kit/ring.medallion.webp",
