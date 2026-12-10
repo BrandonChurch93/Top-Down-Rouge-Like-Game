@@ -593,12 +593,38 @@ export function callHelpers(c: CardCtx, places: Vec[]): void {
 }
 
 /**
- * THE SEAM (seam.ts, ask 1e): a helper may start no attack outside the post-call rest. Today's contract gives
- * the boss's owner one way to hold a body of the enemies', `stunUntil`, which stops its pacing too.
+ * A helper may start no attack outside the post-call rest (l.41), and paces on: "if none qualify, keep pacing
+ * and recheck while time remains"; l.135 and l.558, "The other paces". The frame holds it back from a tell
+ * by the contract's word (Enemy.holdAttackUntil, E7 (c): "the body starts no tell before this tick"), to the
+ * end of its life; its feet stay its own, and Enemy.stunUntil stays the weapons'.
+ * "Outside that window helpers never attack, deal contact damage" (l.41): a body that walks has its `contact`
+ * written by its owner on every step, so the touch is held off by the contract's word for it
+ * (Enemy.harmlessUntil: "the body's touch lands no hit on the rider"), to the same tick.
  */
 function holdHelper(c: CardCtx, e: Enemy): void {
   const born = c.own.helpers.find((h) => h.id === e.id)?.born ?? c.state.clock.tick;
-  e.stunUntil = Math.max(e.stunUntil, born + c.ctx.ticks(c.kit.helperLifeS));
+  const until = born + c.ctx.ticks(c.kit.helperLifeS);
+  e.holdAttackUntil = Math.max(e.holdAttackUntil ?? 0, until);
+  e.harmlessUntil = Math.max(e.harmlessUntil ?? 0, until);
+}
+
+/**
+ * A helper whose own tell or strike still stands when the window shuts: "no reservation crosses the next
+ * lord tell" (l.41). Its marks are spent and the body is stopped where it is to the end of its life.
+ * PICK (l.41 names no way a helper's card under way ends at the lord's tell): THE SEAM (seam.ts, NOT DONE):
+ * Enemy.holdAttackUntil lets a card under way go on, and the contract gives the lord no word that ends a card
+ * of the enemies', so the frame stops this one body by `stunUntil`, as it held every helper before the word.
+ * A helper with no mark of its own is not stopped: it paces. To undo: the line that writes `stunUntil` here,
+ * the day the enemies' module ends a card at a word of the lord's.
+ */
+function cutHelper(c: CardCtx, e: Enemy): void {
+  let cut = false;
+  for (const z of c.state.hazards) {
+    if (z.ownerId !== e.id || z.phase === 'spent') continue;
+    z.phase = 'spent';
+    cut = true;
+  }
+  if (cut) e.stunUntil = Math.max(e.stunUntil, e.holdAttackUntil ?? 0);
 }
 
 /** His living helpers' bodies, first-born first. */
@@ -613,11 +639,14 @@ export function helperBodies(c: CardCtx): Enemy[] {
 
 /**
  * A card paces a helper toward a place, harmless (W5 l.185 "Living wolves pace to opposite flanks harmlessly").
- * THE SEAM (seam.ts, ask 1e): a held helper does not pace by its own gait today, so the frame steps its body.
  * PICK (the card names no pace, and the regular's gait is the enemies' module's to read): at the lord's own
- * Walk (l.34 "Walk or Slow between marks unless listed"), held inside the ring.
+ * Walk (l.34 "Walk or Slow between marks unless listed"), held inside the ring. The frame steps the body, and
+ * stands its own feet still while it does (Enemy.pausedUntil, read by its owner one tick later: the feet
+ * alone), so that the body's own chase is not laid on the card's step; the pause runs out by itself on the
+ * tick after the card paces it no more.
  */
 export function paceHelper(c: CardCtx, e: Enemy, to: Vec): void {
+  e.pausedUntil = c.state.clock.tick + PACED_TICKS;
   const away = dist(e.pos, to);
   if (away <= 0) return;
   const stride = Math.min(away, (c.kit.walkLs * e.slowMult) / c.ctx.data.stepHz);
@@ -625,6 +654,13 @@ export function paceHelper(c: CardCtx, e: Enemy, to: Vec): void {
   e.pos.y += ((to.y - e.pos.y) / away) * stride;
   holdInRing(c.fight, e);
 }
+
+/**
+ * How far ahead a paced helper's pause is written: over the owner's next step and no further (the loop's
+ * step 6 calls enemies.move before boss.move, so the word is read one tick after it is written). A count of
+ * the loop's order, no number of the game.
+ */
+const PACED_TICKS = 2;
 
 // ---------------------------------------------------------------------------------------------------
 // The field clearing and the entrance
@@ -1457,7 +1493,7 @@ function closeWindow(c: CardCtx): void {
     if (!e || e.gone) continue;
     holdHelper(c, e);
     // A helper's own tell or strike that still stands ends with the window.
-    for (const z of state.hazards) if (z.ownerId === e.id && z.phase !== 'spent') z.phase = 'spent';
+    cutHelper(c, e);
   }
 }
 
@@ -1497,14 +1533,16 @@ function tendHelpers(c: CardCtx): void {
   own.helpers = still;
   if (own.reserved >= 0 && !still.some((h) => h.id === own.reserved)) own.reserved = -1;
   // "Reserve one helper at a time through its full regular tell, strike and recovery" (l.41): in the window
-  // the first-born living helper is let go; the others stay held.
+  // the first-born living helper is let go (its hold ends on this tick; a weapon's stun on it stands); the
+  // others stay held back and pace.
   // PICK (l.41 "Eligible helpers check range, cooldown and the rider's safe route before starting"): those
   // checks are the regular card's own, in the enemies' module; the frame gives the reservation to the
   // first-born and does not pass it on while that helper lives.
   if (own.window && own.reserved < 0 && still.length > 0 && tick >= own.landedAt + ctx.ticks(kit.hitGraceS)) {
     const first = enemyById(state, still[0]!.id)!;
     own.reserved = first.id;
-    first.stunUntil = Math.min(first.stunUntil, tick);
+    first.holdAttackUntil = tick;
+    first.harmlessUntil = tick;
     // Contract 3 (V3): the lords' moment, a helper let go to attack.
     moment(ctx, c.body, 'helperReleased');
   }
