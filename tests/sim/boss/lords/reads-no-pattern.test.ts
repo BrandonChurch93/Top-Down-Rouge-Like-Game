@@ -3,10 +3,13 @@
 // l.171, l.226, l.311", "src/sim/lords/queen.ts l.380 to l.383"; the files are src/sim/boss/lords/archon.ts
 // and queen.ts). The data names each of the eight numbers on its card (views.lordNumbers, lordNumber(card,
 // key), each key held on the plan's own line by tests/data/lord-numbers.test.ts): the rules read the named
-// number (numbers.ts, `keyed`) and take no word of the card's prose for a count, a phase or a place in a row.
+// number and take no word of the card's prose for a count, a phase or a place in a row.
+// THE HAND THAT READS: since the merge of main caf5e0f3 (Dec 10, 2026) the two files ask through the door of
+// the lords of lands 5 to 8 (by-name.ts, `byName`; the sample mapper's row O375), which reads the same view
+// as numbers.ts `keyed` did here before. The control below still asks `keyed`: one view, two hands.
 //
-// What a pattern may still take from a card's words here: the CODE of a card that follows ("If followed by
-// G1"), which is a word and no number, and which the data's view does not name on this head.
+// The CODE of a card that follows ("If followed by G1") is a word and no number; the data names it too
+// since that main (views.lordWords, by-name.ts `wordByName`), held by late-lords-by-name.test.ts.
 //
 // No number of the game is typed here: a count's word, a phase's numeral and a place's word are read off the
 // plan's own line by the test's own patterns, the very ones the two files read by before this row.
@@ -72,8 +75,8 @@ describe('the two files of the rows O2543 and O2544 take no number from a card\'
 
 describe('each of the eight numbers is read by its name', () => {
   for (const r of READS) {
-    it(`${r.row}, ${DIR}/${r.file}: \`${r.key}\` is read by \`keyed(heading, '${r.key}')\``, () => {
-      expect(textOf(r.file).includes(`keyed(heading, '${r.key}')`)).toBe(true);
+    it(`${r.row}, ${DIR}/${r.file}: \`${r.key}\` is read by \`byName(heading, '${r.key}')\``, () => {
+      expect(textOf(r.file).includes(`byName(heading, '${r.key}')`)).toBe(true);
     });
   }
 });

@@ -62,7 +62,7 @@ function showing(screen: Screen, of: Carried): LayoutElement[] {
   fit();
   if (HEADED.includes(screen.id)) layHead(elements, of.file);
   if (PRICED.includes(screen.id)) layPrice(elements, of.file);
-  if (CLEARED.includes(screen.id)) layClear(elements);
+  if (CLEARED.includes(screen.id)) layClear(elements, of.file);
   return elements;
 }
 

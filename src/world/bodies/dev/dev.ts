@@ -53,12 +53,14 @@ import type { Moment } from '../clip';
 import { PAINTED, bodyLines, furtherPictures, installBodies, plainLines } from '../index';
 import type { BodyLine } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
-import { bodyOfPlan, cardCooldownOrNoneS, edgeAndShadow, eliteRim, iceBlock, lineNumber, paintedAs, reducedHitTint, thawTimes, FLASHING_OFF, FLASHING_REDUCED, veteranRing, THAW_OF_DEATH } from '../plan';
+import { bodyOfPlan, cardCooldownOrNoneS, codeMotionOfRegular, edgeAndShadow, eliteRim, iceBlock, lineNumber, paintedAs, reducedHitTint, thawTimes, FLASHING_OFF, FLASHING_REDUCED, veteranRing, THAW_OF_DEATH } from '../plan';
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
 import { FLASH, flashFrom, flashOf } from '../flash';
-import { FROZEN_ITEM, GLASS, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, glassStands, iceLeanOf, iceTint, iceVeil, icedBox, layIce, thawMarkOf } from '../ice';
+import { FROZEN_ITEM, GLASS, HOLD_END, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, glassStands, holdEndAt, holdEndSee, holdEndShiftL, holdEndTimes, iceLeanOf, iceTint, iceVeil, icedBox, layIce, thawMarkOf } from '../ice';
+import { sightOf } from '../sight';
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
+import { wholeSink } from './whole-sink';
 import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture, takeCluster } from './ice-painted';
 import { BODIES as GIANT_LINES } from '../big/index';
 import { BATTLEMENT, battlementPainter } from '../battlement';
@@ -188,13 +190,16 @@ const asked = new Map<string, number>();
 /** What the painters were handed in one picture, in the order the scene handed it. */
 let handed: { id: number; x: number; y: number; facing: 1 | -1; form: string; dead: boolean; look: string; deadAt: number | undefined; state: string | undefined; until: number | undefined; card: string | undefined; key: string; flash: boolean }[] = [];
 const counted = (key: string, p: WorldPainter): WorldPainter => (it, s) => {
+  // an asking outside the draw (the scene measures the rise of a health mark: measure.ts, drawnTopOver, the item set at
+  // the field's origin for it) is neither counted nor noted: `where` says the body's place in the picture
+  if (measuresTop(s)) { p(it, s); return; }
   asked.set(key, (asked.get(key) ?? 0) + 1);
   // what the scene says the body does (R7: state, until, card) and the key the painter laid for it: the first
   // picture that is the body's own (no shadow, no line of the rim, no outline pair)
   const said = it as WorldItem & { state?: string; until?: number; card?: string };
   const h = { id: it.id, x: it.x, y: it.y, facing: it.facing, form: it.form, dead: it.deadAt !== undefined, look: it.look, deadAt: it.deadAt, state: said.state, until: said.until, card: said.card, key: '', flash: (it.flags & FLAG.flash) !== 0 };
   handed.push(h);
-  p(it, { ...s, picture: (name, ...rest) => { if (h.key === '' && name.startsWith(`${key}/`) && !name.includes('/edge-') && !name.includes('/flash-')) h.key = name.slice(key.length + 1).replace(/^(?:nohead|head)-/, ''); s.picture(name, ...rest); } });
+  p(it, { ...wholeSink(s), picture: (name, ...rest) => { if (h.key === '' && name.startsWith(`${key}/`) && !name.includes('/edge-') && !name.includes('/flash-')) h.key = name.slice(key.length + 1).replace(/^(?:nohead|head)-/, ''); s.picture(name, ...rest); } });
 };
 
 /**
@@ -324,7 +329,8 @@ function laySprite(row: Container, t: Texture, name: string, x: number, y: numbe
   }
 }
 function flashAs(sink: WorldSink, how: FlashAs): WorldSink {
-  const { shapeOf, ...wordless } = sink;
+  // wholeSink: the scene's measuring sink holds `add` and `picture` by its kind (./whole-sink.ts)
+  const { shapeOf, ...wordless } = wholeSink(sink);
   const note = (x: number, y: number, colour: number): void => {
     const kind: FlashKind = isHit(colour) ? 'white' : colour === iceVeil().rgb ? 'wash' : 'other';
     flashLaid[kind]++;
@@ -362,7 +368,7 @@ function flashes(): { made: number; stored: number; dropped: number; white: numb
 }
 const handing = (p: WorldPainter): WorldPainter => (it, s) => {
   const { veteran, flash, ...more } = hands;
-  const given = Object.keys(more).length ? { ...s, ...more } : s;
+  const given = Object.keys(more).length ? { ...wholeSink(s), ...more } : s;
   const sink = flash === undefined ? given : flashAs(given, flash);
   // the ice held back (hold): a body's painter lays no shape but its ice (tests/world/bodies/frozen.test.ts), so its shapes are dropped
   p(veteran === true && it.form === 'elite' ? { ...it, flags: it.flags | FLAG.veteran } : it, iceHeld ? noIce(sink) : sink);
@@ -402,7 +408,7 @@ const noIce = (sink: WorldSink): WorldSink => ({
 });
 let iceHeld = false;
 let held: { kind: Parameters<typeof register>[0]; look: string; form: string; was: WorldPainter }[] = [];
-function hold(what: readonly ('ice' | 'health' | 'danger' | 'bodies')[]): string[] {
+function hold(what: readonly ('ice' | 'thaw' | 'health' | 'danger' | 'bodies')[]): string[] {
   for (const h of held) register(h.kind, h.look, h.form, h.was);
   held = [];
   iceHeld = what.includes('ice');
@@ -413,6 +419,9 @@ function hold(what: readonly ('ice' | 'health' | 'danger' | 'bodies')[]): string
     register(kind, look, form, NONE);
   };
   if (iceHeld) swap(FROZEN_ITEM.kind, FROZEN_ITEM.look, FROZEN_ITEM.form);
+  // `thaw`: the scene's item `thawed` laid by nobody (the scene still lists it: a painter answers), so that a still shows
+  // the ice of a hold gone in one picture, as the game drew a hold's end before the item was listed (kit/REQUESTS.md R211)
+  if (what.includes('thaw')) swap(THAWED_ITEM.kind, THAWED_ITEM.look, THAWED_ITEM.form);
   if (what.includes('health')) swap('health', ANY, ANY);
   if (what.includes('danger')) { swap('hazard', ANY, ANY); swap('warning', ANY, ANY); }
   // `bodies`: no body of the run at all (each look and form the state holds), so that the floor under a body can be read
@@ -1090,6 +1099,52 @@ function veilWay(way: VeilWay): { wrapped: number; frost: number } {
 let veilFrost = 0;
 
 /**
+ * THE SIGHT'S GLINT OFF, OR COUNTED, for a still of a tell BEFORE the glint was laid beside the same tick as the game
+ * lays it now (../sight.ts; the lead's order bod166 of Dec 10, 2026, 1:40 AM MT). The painter of every body of the
+ * run whose part names a sight is wrapped by the page; the wrap hands the painter a sink that is the scene's own but
+ * for `add`: the glint's shapes (the effects' painter's sightGlint lays diamonds and a disc; a painted body lays no
+ * other shape of those kinds) are counted, and under 'off' not laid. 'game': no wrap at all.
+ * Nothing of the run or of the painters is changed.
+ */
+type GlintWay = 'game' | 'off' | 'count';
+const GLINT_SHAPES: readonly string[] = ['diamond', 'disc'];
+let glintWrapped: { look: string; form: string; was: WorldPainter }[] = [];
+let glintShapes = 0;
+/** The glint's shapes laid in the draw, body by body of the run (its id); the body the painter is asked for now. */
+let glintOf = new Map<number, number>();
+let glintNow = -1;
+function glint(way: GlintWay): { wrapped: number } {
+  for (const w of glintWrapped) register('enemy', w.look, w.form, w.was);
+  glintWrapped = [];
+  glintShapes = 0;
+  glintOf = new Map();
+  if (way === 'game') return { wrapped: 0 };
+  // a sink of the page's own at each asking, whole (./whole-sink.ts): the scene's sink of the draw holds its fields as
+  // its own, its measuring sink holds its functions by its kind and keeps its top in itself
+  const of = (sink: WorldSink): WorldSink => {
+    const measuring = measuresTop(sink);
+    return { ...wholeSink(sink), add: (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => {
+      // counted in the draw alone: the scene asks the painter outside it too, for the rise of a health mark (measuresTop)
+      if (GLINT_SHAPES.includes(shape)) { if (!measuring) { glintShapes++; glintOf.set(glintNow, (glintOf.get(glintNow) ?? 0) + 1); } if (way === 'off') return; }
+      sink.add(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
+    } };
+  };
+  const sighted = new Set(BODIES.filter((b) => sightOf(b.part) !== null).map((b) => b.id));
+  for (const key of new Set(need().state.enemies.map((e) => `${e.body} ${e.form}`))) {
+    const [look, form] = key.split(' ') as [string, string];
+    if (!sighted.has(look)) continue;
+    const was = lookFor('enemy', look, form);
+    if (was === null) continue;
+    glintWrapped.push({ look, form, was });
+    register('enemy', look, form, (item, sink) => { glintNow = item.id; was(item, of(sink)); });
+  }
+  return { wrapped: glintWrapped.length };
+}
+/** The glint's shapes handed by a wrapped painter since `glint` was last called (six a glint: ../../effects/shots.ts). */
+/** The glint's shapes counted since `glint` was set: of the body `id` of the run, or of all where none is named. */
+function glintSeen(id?: number): number { return id === undefined ? glintShapes : glintOf.get(id) ?? 0; }
+
+/**
  * THE GRAPHICS CALLS OF THE PAGE'S CANVAS, counted (as the scene's own flash page counts them: src/scenes/level/dev/
  * flash.ts, read and not written): each draw call and its indices. `glCalls(true)` sets the count to nothing first.
  */
@@ -1624,6 +1679,55 @@ function flashingIs(word: 'on' | 'reduced' | 'off'): boolean {
   return true;
 }
 
+/**
+ * THE THAW ON A REAL RIDE (the lead's bod162, Dec 9, 2026, 9:12 PM MT; thaw-ride-still.mjs): the page's four words for
+ * it. Nothing of the rules is touched; the scene's option Reduce Motion is the scene's own word (setReduceMotion).
+ */
+/** Reduce Motion on or off for the pictures that follow (the scene's item `thawed` wears the bit while it is on). */
+function reduceMotionIs(on: boolean): boolean {
+  scene.setReduceMotion(on);
+  return on;
+}
+/** The ground point (x, y) of the rules in the picture at the tick the run stands at, in px of the window. */
+function pxOf(x: number, y: number): { px: number; py: number; pxPerL: number; tick: number } {
+  const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
+  return { px: width / 2 + (x - v.x) * k, py: height / 2 + (y - v.y) * k, pxPerL: k, tick: st.clock.tick };
+}
+/** Where the living body `id` stands on the ground, in L, whether the rules hold it and whether the scene is told it is frozen; null when it does not live. */
+function groundOf(id: number): { x: number; y: number; radius: number; held: boolean; frozen: boolean; inView: boolean } | null {
+  const st = need().state, v = st.view;
+  const e = st.enemies.find((x) => x.id === id && !x.gone && x.hp > 0);
+  return e ? { x: e.pos.x, y: e.pos.y, radius: e.radius, held: e.stunUntil > st.clock.tick, frozen: e.shown !== undefined && e.shown.includes('frozen'), inView: Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2 } : null;
+}
+/** What the scene still draws as a stand-in of its own with the run in hand (the scene's own list, word for word). */
+function standInsLeft(): readonly unknown[] {
+  return scene.standIns();
+}
+/**
+ * How many items `thawed` the scene handed its painter, and how many pictures and shapes that painter laid of them,
+ * since the last asking (the first asking sets the count round the game's own painter and answers nothing counted).
+ */
+let thawCount: { items: number; pictures: number; shapes: number } | null = null;
+function thawSeen(): { items: number; pictures: number; shapes: number } {
+  if (thawCount === null) {
+    const count = { items: 0, pictures: 0, shapes: 0 };
+    const was = lookFor(THAWED_ITEM.kind, THAWED_ITEM.look, THAWED_ITEM.form);
+    if (was === null) throw new Error('No painter answers the thaw: call bodiesDev.load first');
+    register(THAWED_ITEM.kind, THAWED_ITEM.look, THAWED_ITEM.form, (item, sink) => {
+      count.items++;
+      was(item, {
+        ...sink,
+        add: (...a: Parameters<WorldSink['add']>) => { count.shapes++; sink.add(...a); },
+        picture: (...a: Parameters<WorldSink['picture']>) => { count.pictures++; sink.picture(...a); },
+      });
+    });
+    thawCount = count;
+  }
+  const seen = { ...thawCount };
+  thawCount.items = 0; thawCount.pictures = 0; thawCount.shapes = 0;
+  return seen;
+}
+
 /** Where the living body `id` of the rules stands in the picture, in px, and its radius in px; null when it does not live. */
 function placeOf(id: number): { px: number; py: number; radiusPx: number; pxPerL: number; hp: number; tick: number } | null {
   const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
@@ -1859,7 +1963,7 @@ const ICE_ROOM_L = 0.12;
  * BODIES). The three modes of one body give stills of one size with the body at one place: the room is the
  * widest of them (`bare`, the frozen body with no ice, is the fourth: the proof measures the ice against it). Gives the PNG, the shapes the ice cost, and the block's box in px of the still (before its lean).
  */
-async function iceStill(look: string, formAsked: string, mode: IceMode, px: number, floor: string, win: StripWindow, facing: 1 | -1 = 1, more: { count?: number; gapL?: number; painted?: boolean; norim?: boolean; places?: { x: number; y: number }[]; origin?: { x: number; y: number }; thaw?: { tick: number; reduce?: boolean; bare?: boolean }; ids?: number[]; among?: { at: number; look: string; form: string }; lay?: IceLever; roomOf?: IceLever[]; noshadow?: boolean; marks?: IceMarks } = {}): Promise<{ url: string; width: number; height: number; shapes: number; frames: string[]; tall: TallSaid[]; gaveWay: number[]; markPx: number; box: { x: number; y: number; w: number; h: number }; place: { x: number; y: number }; floorAt: { x: number; y: number }; lean: number; darkPx: number }> {
+async function iceStill(look: string, formAsked: string, mode: IceMode, px: number, floor: string, win: StripWindow, facing: 1 | -1 = 1, more: { count?: number; gapL?: number; painted?: boolean; norim?: boolean; places?: { x: number; y: number }[]; origin?: { x: number; y: number }; thaw?: { tick: number; reduce?: boolean; bare?: boolean }; hold?: { left: number; reduce?: boolean }; ids?: number[]; among?: { at: number; look: string; form: string }; lay?: IceLever; roomOf?: IceLever[]; noshadow?: boolean; marks?: IceMarks } = {}): Promise<{ url: string; width: number; height: number; shapes: number; frames: string[]; tall: TallSaid[]; gaveWay: number[]; markPx: number; box: { x: number; y: number; w: number; h: number }; place: { x: number; y: number }; floorAt: { x: number; y: number }; lean: number; darkPx: number; holdShiftPx: number; holdSee: number }> {
   const big = BIG_LINES.find((l) => l.look === look && l.form === formAsked);
   const smallAsked = big ? null : BODIES.find((x) => (x.part === look || x.id === look) && x.forms.includes(formAsked)) ?? null;
   if (!big && !smallAsked) throw new Error(`"${look}", "${formAsked}" is no painted body of the bodies' nor of the giants' painter`);
@@ -2041,7 +2145,11 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
         if (withVeil || !(isVeil(name, tint) || isFrost(name, tint, add))) out.picture(taken && as === 'built' ? takeName(name) : name, x0, y0, sx, sy, rot, withVeil ? tint : plainOf(name, tint), alpha, ax, ay, add);
       },
     } as unknown as WorldSink;
-    const item = { kind: 'enemy', id, x, y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: big ? big.look : small!.id, form, t: 0, value: 1, flags: FLAG.stunned, speed: 0 } as WorldItem;
+    // A LONG HOLD THAT TELLS ITS END (`more.hold`; ../ice.ts, HOLD_END; BUILD-56 point 1 (g)): the body's item says a hold as long as the
+    // Stillwater Phial's (`phial_freeze_s`) with `left` ticks of it left, in the still's own pass alone: the room is the calm hold's, so
+    // the stills of a strip are of one size and the body stands at one place in them.
+    const told = saying && more.hold !== undefined ? { heldSince: now + more.hold.left - phialTicks(), heldUntil: now + more.hold.left } : {};
+    const item = { kind: 'enemy', id, x, y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: big ? big.look : small!.id, form, t: 0, value: 1, flags: FLAG.stunned | (saying && more.hold?.reduce === true ? FLAG.reduceMotion : 0), speed: 0, ...told } as WorldItem;
     if (small && !frozenOf(item)) throw new Error('the page asked a frozen body and the painter would not hold it one');
     const asGame = as === 'built' || as === 'wash';
     (asGame ? painter : codePainter)(item, worded(sink));
@@ -2215,7 +2323,10 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
   }
   app.renderer.render(app.stage);
   const pad = 1 + 2 * ICE.pad;
+  // the telling of a long hold's end on this still, as the game's own code says it: how far the first body's ice stands aside, in px, and its strength
+  const end = more.hold === undefined ? null : holdEndAt(now + more.hold.left - phialTicks(), now + more.hold.left, now, more.hold.reduce === true);
   return {
+    holdShiftPx: holdEndShiftL(end, box.w * pad) * px, holdSee: holdEndSee(end),
     url: alone.toDataURL('image/png'), width: w, height: h, shapes, frames, tall: tallSaid, gaveWay, markPx,
     box: { x: (box.cx - (box.w * pad) / 2) * px, y: (box.cy - (box.h * pad) / 2) * px, w: box.w * pad * px, h: box.h * pad * px },
     place: { x: at.x * px, y: at.y * px },
@@ -2468,7 +2579,9 @@ function thawStepL(id: string, elite: boolean): number {
   return settingNumber(`speed_${bodyOfPlan(id, elite).gait.toLowerCase()}` as Parameters<typeof settingNumber>[0]) / ticksOf(1);
 }
 /** What the ice costs in shapes on one body: the game's and the sheets' two other looks (the sheet says it beside the cap rows). */
-function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, number>; thaw: { breakTicks: number; fadeTicks: number; ticks: number; ofDeath: number; down: number; pictures: number; shapes: number; fadeFrom: number }; look: { clear: number; pad: number; wide: number; lit: number; away: number; rimGoldRgb: number; rimDarkRgb: number; lightRgb: number; darkRgb: number; solidRgb: number[] } } {
+/** The Stillwater Phial's hold in ticks (`phial_freeze_s`): the long hold the page shows the telling of. */
+function phialTicks(): number { return ticksOf(settingNumber('phial_freeze_s')); }
+function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, number>; hold: { tellTicks: number; easeTicks: number; phialTicks: number; freezeTicks: number; swings: number; reach: number; fadeFrom: number; leastShiftPx: number; shiftOfBox: number[]; see: number[] }; thaw: { breakTicks: number; fadeTicks: number; ticks: number; ofDeath: number; down: number; pictures: number; shapes: number; fadeFrom: number }; look: { clear: number; pad: number; wide: number; lit: number; away: number; rimGoldRgb: number; rimDarkRgb: number; lightRgb: number; darkRgb: number; solidRgb: number[] } } {
   return {
     // what a proof must know to measure the look on a still: the middle the shards keep clear (a share of the body's box), the ice's margin, the rim's two colours and the ice's, by their names in the plan
     look: { clear: ICE.clear, pad: ICE.pad, wide: ICE.wide, lit: ICE.lit[0], away: ICE.away[0], rimGoldRgb: eliteRim().goldRgb, rimDarkRgb: eliteRim().darkRgb, lightRgb: iceBlock().lightRgb, darkRgb: iceBlock().darkRgb,
@@ -2478,6 +2591,15 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
     caps: { phone: settingNumber('cap_phone'), ipad: settingNumber('cap_ipad'), computer: settingNumber('cap_computer') },
     // the thaw's times in ticks (../plan.ts, thawTimes): a strip's script reads them here and types none
     thaw: { ...thawTimes(), ofDeath: THAW_OF_DEATH, down: THAW.down, pictures: THAW.pictures, shapes: THAW.shapes, fadeFrom: THAW.fadeFrom },
+    // the telling of a long hold's end (../ice.ts, HOLD_END, holdEndTimes): its times in ticks and its two picks
+    // tick by tick of the telling, as the game's own code says it: how far the ice stands aside, a share of its box's width (with motion),
+    // and its strength under Reduce Motion; the plan's least shift a picture is seen to move by, in device px (game-plan/ENEMIES-animation.md l.70)
+    hold: {
+      ...holdEndTimes(), phialTicks: phialTicks(), freezeTicks: ticksOf(settingNumber('status_freeze_s')), swings: HOLD_END.swings, reach: HOLD_END.reach, fadeFrom: THAW.fadeFrom,
+      leastShiftPx: codeMotionOfRegular().holdShiftPx,
+      shiftOfBox: Array.from({ length: holdEndTimes().tellTicks }, (_, spent) => holdEndShiftL({ spent, share: spent / holdEndTimes().tellTicks, reduce: false }, 1)),
+      see: Array.from({ length: holdEndTimes().tellTicks }, (_, spent) => holdEndSee({ spent, share: spent / holdEndTimes().tellTicks, reduce: true })),
+    },
   };
 }
 
@@ -2485,7 +2607,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow, statesOf, statesSaid, rideThroughStates, stateNow,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow, statesOf, statesSaid, rideThroughStates, stateNow, reduceMotionIs, pxOf, groundOf, thawSeen, standInsLeft, glint, glintSeen,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

@@ -1,0 +1,101 @@
+{
+ "film": "Dusk Knight - Work In Progress - Giant Hellhound, recovery into opening, before beside after - 1122x624.mp4",
+ "bytes": 1524207,
+ "sha256": "291364daebc3d40312688bb8fe2e92804e9bb869e50e027cdf169b7dbd330d74",
+ "width": 1122,
+ "height": 624,
+ "frames": 240,
+ "perSecond": 60,
+ "coding": "H.264, yuv420p, crf 14",
+ "main": "988badfcc1f3260a6bc346f61221a67cef699955, not merged since",
+ "ride": {
+  "file": "out/work/giants/rides/la6-1-none-keeps-seed-20261202-wide.json",
+  "level": "LA6.1",
+  "seed": 20261202,
+  "buildCommit": "1ae42cc2894f27039b68ef481452a9a72d0d25b4",
+  "steps": 20375,
+  "said": "a ride of my own under out/ (not committed), of this branch's rules"
+ },
+ "pack": "out/work/giants/la6/pack",
+ "fromStep": 19502,
+ "box": {
+  "w": 560,
+  "h": 360,
+  "left": 280,
+  "above": 250
+ },
+ "phases": [
+  {
+   "frame": 0,
+   "now": "strike pounce"
+  },
+  {
+   "frame": 2,
+   "now": "crouch pounce"
+  },
+  {
+   "frame": 11,
+   "now": "strike pounce"
+  },
+  {
+   "frame": 29,
+   "now": "recovery pounce"
+  },
+  {
+   "frame": 89,
+   "now": "opening pounce"
+  },
+  {
+   "frame": 209,
+   "now": "approach cutin"
+  }
+ ],
+ "before": {
+  "tree": "the same tree, no count named: dev.ts, before",
+  "clip": "out/work/giants/into-hh-before",
+  "calm": {
+   "reduceMotion": false,
+   "flashing": "on"
+  },
+  "framesByTheKeyNamed": {
+   "move-1": 9,
+   "move-2": 11,
+   "move-3": 11,
+   "open-1": 60,
+   "open-2": 60,
+   "pounce-crouch-1": 9,
+   "pounce-recovery-1": 19,
+   "pounce-recovery-2": 20,
+   "pounce-recovery-3": 21,
+   "pounce-strike-1": 12,
+   "pounce-travel-1": 8
+  }
+ },
+ "after": {
+  "tree": "the tree as it is",
+  "clip": "out/work/giants/into-hh-after",
+  "calm": {
+   "reduceMotion": false,
+   "flashing": "on"
+  },
+  "framesByTheKeyNamed": {
+   "move-1": 9,
+   "move-2": 11,
+   "move-3": 11,
+   "open-1": 39,
+   "open-2": 60,
+   "pounce-crouch-1": 9,
+   "pounce-recovery-1": 29,
+   "pounce-recovery-2": 31,
+   "pounce-recovery-3": 21,
+   "pounce-strike-1": 12,
+   "pounce-travel-1": 8
+  }
+ },
+ "framesInWhichTheTwoNameAnotherKey": {
+  "count": 52,
+  "first": 48,
+  "last": 208
+ },
+ "treeOfTheFilm": "c6d13be396a2c65a96de3b7499f2b4b8430b4481, 0 uncommitted file(s) of src/ or assets-src/"
+}

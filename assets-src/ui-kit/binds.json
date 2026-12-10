@@ -577,6 +577,7 @@
       "take": "original/picked/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png",
       "take_from": "references/approved/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png",
       "kind": "frame",
+      "repeat": "mirror",
       "slice": {
         "left": 120,
         "top": 96,
