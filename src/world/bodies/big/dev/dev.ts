@@ -51,6 +51,9 @@
 //                 further pack) is drawn by the painter the game's own door stands for it (`lookFor`), state `look`.
 //   besideEnter() the bodies beside brought into the picture memory: the door loads of a pack only the groups the
 //                 level's bodies lie in, so a body beside that the level played never shows was drawn as nothing.
+//   giants()      the giants the page holds, each with its added attack and whether its pack is entered;
+//   intoKeys(n)   the shown giant's added attack's recovery into the opening key by key, as built: a moment a key of
+//                 the recovery, n of the opening, one of the walk (still.mjs, --into-all).
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
 import { Application, ColorMatrixFilter, Container, Sprite } from 'pixi.js';
 import { createGame } from '../../../../app/game';
@@ -686,6 +689,45 @@ function into(way: 'built' | 'low' | 'late', card: string, kept: number, every: 
   return { moments: out, recovery: rec, opening: open, keys, kept, leftOut: left, every };
 }
 
+/**
+ * THE GIANTS THE PAGE HOLDS, EACH WITH ITS ADDED ATTACK: every body of the page whose line is of the giants' form and
+ * whose clips hold two attacks, the inherited move first and the added attack second (giant.ts, flanker.ts,
+ * charger.ts, heavy.ts: each lays them in that order), and whether its pack is entered. For still.mjs, --into-all.
+ */
+function giants(): { look: string; part: string; pack: string; entered: boolean; added: string; prefix: string }[] {
+  return ALL.flatMap((b) => {
+    const line = BODIES.find((l) => l.look === b.id), a = b.clips.attacks[1];
+    if (!line || line.form !== PLAIN_FORM || b.clips.attacks.length !== 2 || !a) return [];
+    return [{ look: b.id, part: b.part, pack: line.pack, entered: !ABSENT.includes(line.pack) && entered(line.pack), added: a.names[0]!, prefix: a.prefix }];
+  });
+}
+
+/**
+ * THE ADDED ATTACK'S RECOVERY INTO THE OPENING, KEY BY KEY, AS BUILT, of the body shown: one moment at the middle of
+ * each key of the recovery, `open` moments of the opening the loop plays after it, evenly spread (so that both keys of
+ * its breath are met where it holds two), and one of the walk the loop begins again with. The game's own clips: no
+ * trial. The page's own list (still.mjs, --into-all); the count of the opening's moments is the page's.
+ */
+function intoKeys(open: number): { moments: StripMoment[]; card: string; prefix: string; recovery: number; opening: number; keys: number } {
+  const c = GIANT.clips, a = c.attacks[1];
+  if (ELITE || c.attacks.length !== 2 || !a) throw new Error('intoKeys: the body shown is no giant of two attacks');
+  if (!(open >= 1 && Number.isInteger(open))) throw new Error('intoKeys: the moments of the opening, 1 or more');
+  const rec = a.recovery.ticks, len = c.times.opening, base = 100000, name = a.names[0]!;
+  const key = (m: Partial<BigMoment>, now: number): string => bigPoseAt(c, { id: 0, open: false, ...m }, now).frame;
+  const out: StripMoment[] = [];
+  a.recovery.starts.forEach((from, k) => {
+    const s = (from + (a.recovery.starts[k + 1] ?? rec)) / 2, at: Partial<BigMoment> = { state: 'recovery', until: base + rec, card: name };
+    out.push({ at, now: base + s, label: `recovery ${Math.floor(s)}: ${key(at, base + s)}` });
+  });
+  for (let k = 0; k < open; k++) {
+    const s = ((k + 0.5) * len) / open, at: Partial<BigMoment> = { state: 'opening', until: base + rec + len, stateSince: base + rec };
+    out.push({ at, now: base + rec + s, label: `opening ${Math.floor(s)}: ${key(at, base + rec + s)}` });
+  }
+  const then: Partial<BigMoment> = { state: 'approach' };
+  out.push({ at: then, now: base + rec + len + 1, label: `then the walk: ${key(then, base + rec + len + 1)}` });
+  return { moments: out, card: name, prefix: a.prefix, recovery: rec, opening: len, keys: a.recovery.starts.length };
+}
+
 /** The clips with the recovery of the attack named showing its first `kept` keys alone, spread evenly over its ticks: the page's trial (StripMoment.recovery). */
 function keptClips(c: BigClips, card: string, kept: number): BigClips {
   return {
@@ -861,7 +903,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, elite, where, strip, moments, fall, into, wind, pick, info, painted, flashing, calm, statuses, beside, besideEnter, hold, wall,
+  load, says, fight, elite, where, strip, moments, fall, into, intoKeys, giants, wind, pick, info, painted, flashing, calm, statuses, beside, besideEnter, hold, wall,
   /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
   giant: info(),
 };

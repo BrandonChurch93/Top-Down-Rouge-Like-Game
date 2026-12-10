@@ -53,6 +53,9 @@
 //   --into pounce:2:10:10               also an attack's RECOVERY AND THE OPENING the loop plays after it (dev.ts, into): as built, and by the
 //                                      page's two trials of which keys the recovery shows (so many kept; no code of the game draws them),
 //                                      a cell every so many ticks, so many cells a row: into-<way>-<window>-1x.png
+//   --into-all 4:la1+la6                also, of EVERY giant the page holds whose pack is entered (of the lands named alone; all where none is),
+//                                      its ADDED ATTACK'S RECOVERY INTO THE OPENING KEY BY KEY, AS BUILT (dev.ts, giants, intoKeys): a cell a key of
+//                                      the recovery, so many of the opening, one of the walk: <out>/into-all/<look>-<window>-1x.png (into-all-sheet.py)
 //   --fall open:0.33:13 --tints death-2=ffe3ca   also the body's FALL TICK BY TICK (killed in its opening, or `standing`),
 //                                      a strip each at 1x: as built, and by the page's own three trials of an ease
 //                                      through that share of a key's time (dev.ts, fall: cross, over, tint; no code of
@@ -181,6 +184,13 @@ const INTO = typeof a.into === 'string' ? (() => {
   const [card, kept, every, row] = a.into.split(':');
   if (!card || !(Number(kept) >= 1)) throw new Error('still: --into <attack>:<keys of its recovery kept>[:<a cell every so many ticks>[:<cells a row>]]');
   return { card, kept: Number(kept), every: Number(every ?? 10), perRow: Number(row ?? 10) };
+})() : null;
+
+/** --into-all <moments of the opening>[:<lands, split by +>]: of EVERY giant the page holds whose pack is entered (of those lands alone where named), its added attack's recovery into the opening key by key, as built (dev.ts, giants, intoKeys), a strip each at 1x under <out>/into-all/. */
+const INTO_ALL = typeof a['into-all'] === 'string' ? (() => {
+  const [open, lands] = a['into-all'].split(':');
+  if (!(Number(open) >= 1)) throw new Error('still: --into-all <moments of the opening>[:<lands, split by +>]');
+  return { open: Number(open), lands: lands ? lands.split('+') : null };
 })() : null;
 
 /** The packs the page enters: made here of assets-src/, or the committed ones of public/assets/ (`--pack committed`). */
@@ -430,6 +440,29 @@ try {
         facts.push({ file: out, window: name, body: giant.id, into: way, card: INTO.card, kept: f.kept, keys: f.keys, every: f.every, recovery: f.recovery, opening: f.opening, leftOut: f.leftOut, ground: GROUND, width: s.width, height: s.height, pxPerL, zoom: 1, perRow: INTO.perRow, cellW: s.cellW, cellH: s.cellH, labels: f.moments.map((m) => m.label), frames: s.frames, sha256 });
         console.log(`big still: ${out}  ${s.width}x${s.height}  the recovery of ${INTO.card} into the opening, ${way}: ${f.moments.length} cells, one every ${f.every} ticks (the recovery ${f.recovery}, the opening ${f.opening}, ${f.kept} of ${f.keys} keys kept, the keys left out ${f.leftOut} ticks)`);
       }
+    }
+    // --into-all: of every giant of an entered pack, its added attack's recovery into the opening key by key, as built (dev.ts, giants, intoKeys), a strip each at 1x
+    if (INTO_ALL) {
+      const all = await page.evaluate(() => window.bigDev.giants());
+      const can = all.filter((g) => g.entered && (!INTO_ALL.lands || INTO_ALL.lands.includes(g.pack)));
+      console.log(`big still: ${name}: --into-all: the page holds ${all.length} giants of two attacks; drawn ${can.length}; not drawn: ${all.filter((g) => !can.includes(g)).map((g) => `${g.look} (${g.entered ? 'its land not asked' : `the pack ${g.pack} does not stand`})`).join(', ') || 'none'}`);
+      // the door loads of a pack only the groups the level's bodies lie in: each giant is asked for by name (dev.ts, besideEnter), then none stands beside
+      await page.evaluate(([l]) => window.bigDev.beside(l), [can.map((g) => ({ look: g.look, dx: 0, dy: 0, state: 'rest' }))]);
+      const brought = await page.evaluate(() => window.bigDev.besideEnter());
+      await page.evaluate(() => window.bigDev.beside([]));
+      console.log(`big still: ${name}: --into-all: brought into the picture memory: ${brought.length} bodies`);
+      mkdirSync(at(`${OUT}/into-all`), { recursive: true });
+      for (const g of can) {
+        await page.evaluate(([l]) => window.bigDev.pick(l), [g.look]);
+        const f = await page.evaluate(([o]) => window.bigDev.intoKeys(o), [INTO_ALL.open]);
+        const s = await page.evaluate(([m, px, gr, n, room]) => window.bigDev.strip(m, px, 1, gr, n, 1, room, true), [f.moments, pxPerL, GROUND, f.moments.length, FALL_ROOM]);
+        const out = `${OUT}/into-all/${g.look}-${name}-1x.png`;
+        const sha256 = save(out, s.url);
+        facts.push({ file: out, window: name, body: g.look, part: g.part, land: g.pack, intoAll: true, card: f.card, prefix: f.prefix, keys: f.keys, recovery: f.recovery, opening: f.opening, ground: GROUND, width: s.width, height: s.height, pxPerL, zoom: 1, perRow: f.moments.length, cellW: s.cellW, cellH: s.cellH, labels: f.moments.map((m) => m.label), frames: s.frames, sha256 });
+        console.log(`big still: ${out}  ${s.width}x${s.height}  ${g.look}: the recovery of ${f.card} (${f.keys} keys, ${f.recovery} ticks) into the opening (${f.opening} ticks), ${f.moments.length} cells`);
+      }
+      // the fight's own body is the page's again
+      await page.evaluate(([l]) => window.bigDev.pick(l), [giant.id]);
     }
     // (the clip of the wide window, or of the one window named: a ride begun in that window's own shape)
     if (clipS > 0 && (name === 'wide' || names.length === 1)) {
