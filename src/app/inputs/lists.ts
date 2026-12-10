@@ -2,8 +2,9 @@
 // windows a drag and a wheel move and by how much, and where the lists stand once the one that holds a control
 // has been moved to show it whole. A window moves one way (a list up and down, a row sideways) or both (a map
 // that names `content_h` and `content_w`: src/ui/compose.ts `ACROSS`, row O68). No number of the game is here.
-import { ACROSS, barDrag, barOf, barTo } from '../../ui/compose';
-import type { Scroll } from '../../ui/compose';
+import { ACROSS, SLIDER_TRACK, barDrag, barOf, barTo } from '../../ui/compose';
+import type { Item, Scroll } from '../../ui/compose';
+import type { Rect } from '../../ui/window-rule';
 import { listsFor } from './intents';
 
 /** One window moved: the Scroll and how many of its own pixels, positive down the list or along the row. */
@@ -94,4 +95,60 @@ export function openedAt(
     places = placesFor(control, places ?? at) ?? places;
   }
   return places;
+}
+
+/**
+ * A SECOND FINGER ON A LIST (row O1523): true where the finger that lands on a list, or on a control of a list
+ * that scrolls, is not the one the list waits on: another finger drags a list or carries a slider (`held`), or
+ * another finger's press waits for its lift (src/app/inputs/tap.ts `TapWatch.other`). The page begins no press
+ * and no drag for it, so the first finger's press still acts at its own lift and its drag goes on; before this
+ * row the second finger's press took the first's place ("one press waits at a time") and the list followed the
+ * second finger.
+ * PICK (the plan says nothing of a second finger on a list; game-plan/BALANCE-feel.md l.279 says it of the
+ * stick: "Second finger on touch: ignored for steering while the primary thumb is down (prevents accidental
+ * palm or off-hand hijacks)"): the same on a list. A second finger on a control of no list acts at its press
+ * as it did (the same line: "tapping the top-right Pause button always pauses immediately").
+ * PICK (no word of the plan): a finger the browser calls the first of its kind on the glass (`primary`:
+ * PointerEvent.isPrimary) is never a second finger, whatever is still held, so that a lift that never came
+ * cannot shut the lists to every finger after it. To undo: drop the word.
+ */
+export function secondFinger(held: { pointer: number } | null, taps: { other(pointer: number): boolean }, pointer: number, primary: boolean): boolean {
+  return !primary && ((held !== null && held.pointer !== pointer) || taps.other(pointer));
+}
+
+/**
+ * THE GROOVE OF THE SLIDER A CONTROL IS (row O1523: a finger drags a slider that lies in a list;
+ * game-plan/GAME-PLAN-settings.md l.297: "drag a slider or tap its groove"): the track the composer drew for
+ * it (src/ui/compose.ts `roledPieces`, the piece SLIDER_TRACK: as wide as the control and on its row), or null
+ * for a control that is no slider. A control carries no role, so the slider is told by its own drawn piece.
+ */
+export function sliderOf(items: readonly Item[], control: { drawn: Rect }): Rect | null {
+  const d = control.drawn;
+  const near = (a: number, b: number): boolean => Math.abs(a - b) <= 1 / 2;
+  for (const item of items) {
+    if (item.kind !== 'rect' || item.piece?.part !== SLIDER_TRACK) continue;
+    const r = item.rect;
+    // As wide as the control and on its row; a slider half under its list's edge keeps its whole track.
+    if (near(r.x, d.x) && near(r.width, d.width) && r.y < d.y + d.height && r.y + r.height > d.y) return r;
+  }
+  return null;
+}
+
+/**
+ * The way a finger left its landing on a slider of a list (`dx` right, `dy` down, from the landing): true
+ * where it went more sideways than up or down, and the slider is the finger's; else the list is, as before.
+ * PICK (GAME-PLAN-settings.md l.248: "Drag vertically to scroll long lists (... Settings)", and l.297: "drag
+ * a slider"; neither says which a finger on a slider of a list has begun): the way it leaves the stick's dead
+ * zone of its landing says it, once, and a finger that went as far each way scrolls, as it did before this row.
+ */
+export function slides(dx: number, dy: number): boolean {
+  return Math.abs(dx) > Math.abs(dy);
+}
+
+/**
+ * Where along a groove a pointer stands, none to all and never past an end: as a press on the groove is read
+ * (src/app/game.ts: the share of the control's width), so a tap and a drag to the same place set the same value.
+ */
+export function alongOf(groove: Rect, x: number): number {
+  return groove.width > 0 ? Math.max(0, Math.min(1, (x - groove.x) / groove.width)) : 0;
 }
