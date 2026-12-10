@@ -4,6 +4,47 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## TWO DOORS FOR THE APP (O1829) AND FOUR PAIRS OF THE EFFECTS' PAINTER'S SWEEP (written Dec 10, 2026, 4:02 AM MT by the machine's clock)
+
+Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge; main 817cc4b7 is not under it), over my head f3cda40c916757c70c75b24d16f1e791bc728c4e.
+
+### The commits
+- RED 60854a830bdcd7a034274ac409d8f4b628bdd28e: tests/scenes/level/listed-bars.test.ts, 6 of 6 failed; tsc 0. MEASURED.
+- RED 5163a61c33470fb20549d3daf1294adf27636bdc: tests/scenes/level/sweep-under.test.ts 4 of 4 failed (one test a pair); under-knight-shapes.test.ts 1 failed; cathedral-ground.test.ts 2 failed; tsc 0. MEASURED.
+- RED fdfe084962b2165bb536ca280c96ff12e2adb05a: listed-bars.test.ts, 8 of 8 failed (2 new: the camera's door); tsc 0. MEASURED.
+- CURE 4b84534e3c8273b488790644156c24e9a22c14db: src/scenes/level/model.ts `listedBars()` l.1060, `pictureCamera()` l.1073, `ListedBar` l.187, the record in list() l.4657; src/scenes/level/view.ts l.862, l.872.
+- CURE d5bce6fe59a2399d75304a41f7c180f9f2393cae: src/scenes/level/kinds.ts SHAPES_UNDER_THE_KNIGHT, four rows from l.2183; `RAY_LOOK`, `FLAIL_LOOK`, `COMET_LOOK` l.1313 to l.1317.
+
+### The doors (floor reader 6's ask, stamped Dec 10, 3:37 AM MT, for the screens' app builder; the keeper's row O1829)
+- `listedBars(): readonly ListedBar[]`, `ListedBar { id, x, y, size }`: for every `health` item of a living body in the last picture, the body's id, the bar's middle in L and the body's radius in L, in the order listed. None before a first picture, after reset() and while the Revive prompt hides the bars. The picture before a cut (`list(state, alpha, true)`) changes nothing. The list is the scene's own, used again by the next picture.
+- `pictureCamera(): Readonly<Camera> | null`: the middle and the size in L of the last picture's camera, no shake in it. Null before a first picture and after reset().
+- His (a): the place is the PICTURE's, not the tick's: the body between `prev` and `pos` by the picture's share of a step, the lift at that share; in a world that stands, at `pos`.
+- His (b): yes, between two ticks the camera lies between the view of the tick before and State.view (model.ts `cameraAt`); equal to State.view at the end of a step, on the tick of a cut and where the model was not shown both ticks. The shake is the drawing's own: `shake()` of view.ts, x, y, roll about the picture's middle.
+- Neither door is in src/contracts/level-scene.ts: that line is the contract's owner's.
+
+### The sweep (the effects' painter's mail stamped Dec 10, 3:40 AM MT; the lead's order of 2:38 AM MT)
+- Four pairs join SHAPES_UNDER_THE_KNIGHT: saints_ray box, cathedral_of_dawn box, spiked_flail circle, comet_flail circle. Under the knight, over every enemy and its marks; live, as a tell, and on the tick after they left the rules' list (kept 2 of 2 shapes in 9 of 9 pictures a pair, MEASURED).
+- Term (b) of the lead's order of Dec 8, 12:09 PM MT on row O2110 moves by his later order: the Cathedral's beams and tells are under the knight; still over every enemy and its marks. tests/scenes/level/cathedral-ground.test.ts changed to say so.
+
+### MEASURED
+- `npx tsc --noEmit -p .`: 0 at each RED and with both cures in the tree.
+- The wide set with both cures in the tree, before their commits (tests/scenes/level, tests/world/effects, tests/world/marks, the 18 files outside that read the scene, 4 of the dead bodies): 444 files passed, 2 skipped; 5,384 passed, 5 expected fail, 17 skipped; exit 0.
+- At d5bce6fe: listed-bars, sweep-under, under-knight-shapes, cathedral-ground: 21 of 21.
+- `npm run parts -- --check`: PASS.
+- `git diff-tree -r --name-only --no-renames f3cda40c d5bce6fe`: 7 paths: src/scenes/level/kinds.ts, model.ts, view.ts; tests/scenes/level/cathedral-ground.test.ts, listed-bars.test.ts, sweep-under.test.ts, under-knight-shapes.test.ts. src/data/MANIFEST.json not moved. No stored ride moves; none stored.
+- NOT RUN: the whole test list, a build, a ride, a still. No page seen: the order of the four pairs is SEEN by nobody on this head.
+
+### PICKS (rule 24), each with its undo
+1. The doors' names `listedBars`, `pictureCamera`. Reason: the ask leaves the name to the scene. Undo: rename, with a mail to floor reader 6 and the screens' app builder.
+2. The bar under the mount (MOUNT_BAR_ID) is not in `listedBars`. Reason: the app's marker points at a body. Undo: record it in `mountBarItem`.
+3. A second door hands the camera's whole rectangle, not an offset. Reason: the app maps a place to the window by the picture's own scale. Undo: drop `pictureCamera`.
+4. The Comet Flail's fireball's blast goes under the knight with the ball. Reason: the rules say both as a circle of the look comet_flail and no word tells them apart (src/sim/weapons/fireball.ts l.67). Undo: drop the row, or a word on the ball's shape from the weapons' builder.
+5. cathedral-ground.test.ts and sweep-under.test.ts were changed in the cure's commit: the first leaves out a winding body's striking part, which lies over the knight; the second now holds that the scene keeps both shapes.
+
+### What a player sees
+- From the doors: nothing until the app reads them.
+- The Saint's Ray's beam and tell, the Cathedral of Dawn's beams and tells, the Spiked Flail's and the Comet Flail's ball with the chain the painter lays from it: the horse and the rider are drawn over them; enemies and their marks under them, as before. A Comet's blast across the knight: he is drawn over it.
+
 ## WHAT A FIGHT'S BODY DID AS IT DIED: `diedIn` (ct46, ct47), AND EVERY DEAD BODY'S `angle` (ct48) (the contract builder's mails of Dec 10, 2:43, 2:55 and 3:10 AM MT; written Dec 10, 2026, 3:26 AM MT by the machine's clock)
 
 Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge; main 817cc4b7 is not under it), over my 5fa9adb307792e37b21939f1b6eda895495c26aa.
