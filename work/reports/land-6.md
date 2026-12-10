@@ -2,6 +2,31 @@
 
 Newest on top. Every claim is MEASURED (run by me, on the tree named), STATED (read, not run) or UNKNOWN.
 
+## THE HEAD WORDS OF THE FIRST MEETINGS AFTER THE CURE OF D2; D1 AND D2 ARE BOTH OUT, Dec 9, 2026, 10:19 PM MT
+
+The enemies' builder's mail of 8:21 PM MT: "O2359 cured in 807f9be33454ed348f599613567d8d6238c64099 ... YOURS:
+tests/lands/la6/first-meetings.test.ts: the it.fails arm, `shows` and `rosterPlace` are out; the words of its
+head that still speak of an expected fail are left for you." (D1, the giants' Cinder Fall, row O2358, he
+lifted in 2e38a8a59eec77807fd60c078df157a1c2320568 and wrote its FLIPPED words himself.)
+THE TREE: one commit over 807f9be33454ed348f599613567d8d6238c64099, HIS head, which already holds this line's
+last head cb8871f08c01cbbe2ca6b6dc4e524e8a741a261f under it (MEASURED: `git merge-base --is-ancestor`), so his
+sha came under my line by a fast-forward, no merge commit; 186 commits of his line come with it, none by my
+hand (his tree moves src/data/MANIFEST.json; I moved no data, no stored ride, no MANIFEST).
+WHAT MOVED BY MY HAND: the head comment of tests/lands/la6/first-meetings.test.ts alone (what the rides found
+is told as it was, the cure is named, "both plain" for the two tests of a level), and this report. No line of
+code, no expect, no title.
+MEASURED on this tree, alone (10:16:57 to 10:18:42 PM MT): `npx tsc --noEmit -p .` exit 0;
+`node tools/skips.mjs --check` exit 0 (139 places, 139 rows, PASS; no row of tests/lands/la6 is left in the
+list); `NO_COLOR=1 npx vitest run tests/lands/la6 tests/tools/skips.test.ts`: 4 files passed of 4, 35 tests
+passed of 35 (finds 2, first-meetings 13, giant-cinder-fall 6, skips 14), every one a plain test, no expected
+fail among them.
+NOT RUN: the whole `npm test`; `npm run build`; the ten rides and the tables of tests/lands/la6/rides/ are NOT
+ridden anew (they are of main 988badfc with RIDERS-BE; their re-ride has its place after B2, at the lead's
+word); no painting, no picture. Free disk 3,969 MB.
+A LIMIT of those tables, named (the giants' painter, 9:07 PM MT, STATED by him): in six rides of the land the
+rules never began the Giant Hellhound's Pounce Chain nor the Giant Iron Juggernaut's Wall Breaker, since the
+test rider stood nearer than the attack's When; no table of this land shows those two attacks.
+
 ## THE KEEPER'S NUMBERS IN THE TWO ROWS, Dec 9, 2026, 4:05 PM MT
 
 The keeper's mail of 4:05 PM MT (STATED): D1 is his row O2358 (the giants of LR74 no rule's file answers), D2
