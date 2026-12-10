@@ -1,4 +1,89 @@
-## Dec 9, 2026, 4:11 PM MT: THE SWEEP, BATCH Y (the way out, src/sim/rider/way-out.ts; OWED O2269), TESTS ALONE; and the lead's rf27
+## Dec 9, 2026, 5:27 PM MT: THE SWEEP, BATCHES L, Q, U (the rider's hold, camera and carry in src/sim/rider/index.ts; the shape measures of src/sim/rider/geometry.ts; OWED O2269), TESTS ALONE. O2269's batches are all swept
+
+Branch `agent/rider-field-first-ten-sweep`, over d0d641ea9d30d24339a560e86cace929d7fd0b03 and main
+988badfcc1f3260a6bc346f61221a67cef699955 (T61). No file under src moved, no MANIFEST, no stored ride. Free disk
+2283 MB (MEASURED 5:27 PM).
+
+METHOD (the lead's of 12:32 AM): one exact change at a time laid over the file and put back, the folder's fast
+tests run against it, each survivor read beside the plan's line; then one test for each clause no test held,
+each seen red on its change.
+
+MEASURED (every run below alone in the real tree but where it says otherwise; "src clean: true" at each end):
+ - THROWN AWAY: 4:11 to 4:12 PM, the first start of L against the 52 rider files alone: that set holds no
+   camera file, so it could not judge the camera's changes. Killed, src put back, nothing of it is counted.
+ - L, 34 changes of src/sim/rider/index.ts: L01 to L19 (the camera, the held edge, the ease) against the 28
+   camera, zoom and integration files (1115 tests), 4:12:00 to 4:28:39 PM; L20 to L34 (the walls, the solids)
+   against the 52 rider files and the two clause files (770 tests), to 4:35:29 PM. 24 red, 10 survive: L08,
+   L11, L12, L13, L14, L18, L22, L32, L33, L34.
+ - Q, 26 changes of index.ts (the carry, freeAt), the 770 tests, 4:35:31 to 4:50:07 PM: 26 red, no survivor.
+   Q04 (the carry's key not taken off) is red by a hang of the whole set, stopped at the tool's 150 s.
+ - U, 42 changes of src/sim/rider/geometry.ts, the 770 tests, 4:50:07 to 5:09:11 PM: 37 red, 5 survive: U05,
+   U10, U16, U18, U29.
+ - 5:10 PM, the three files on the tree as it stands (`npx vitest run` of them): 3 files, 21 passed, 0
+   failed, 0 skipped (geometry-clauses 6, wall-corner-clauses 11, camera-foot-ease-clauses 4).
+ - 5:11:04 to 5:11:16 PM, the 5 of U against tests/sim/rider/geometry-clauses.test.ts: 5 red, each on the
+   test written for it.
+ - 5:12:59 to 5:13:42 PM, the 10 of L against the two new files: 8 red, each on the test written for it;
+   L08 and L34 green (below). (A first run of the same, 5:11:16 to 5:11:56 PM, read the same; after it tsc
+   named two errors of type in the camera file, LEVEL typed number for a LevelId; mended, no line of a test
+   moved, and the run was made again.)
+ - 5:13:42 to 5:26:17 PM, niced, alone, nothing beside it: `npx tsc --noEmit` exit 0;
+   `npx vitest run tests/sim/rider tests/sim/field`: 123 files, 2384 passed, 1 expected fail, 0 failed, 0
+   skipped, 736.14 s; `node tools/skips.mjs --check` PASS (138 places, 138 rows).
+ - 5:27 PM: `node tools/plan-values.mjs --check` exit 0.
+STATED, not measures of this rev: beside the Q and U runs the two new L files were drafted and tried in a copy
+of src, tests and bots under /tmp (hard links; the real tree's src was under a run's change then). Nothing of
+that copy is counted above but one thing: under Q04 carry.test.ts alone shows 4 tests red there, so the hang
+is of the set, not a change no test sees.
+NOT RUN at this rev: `npm run build`, a whole `npm test` as one call (its three parts are run above, the
+vitest part over my two folders alone: the other folders' tests are not run), the stored rides
+(tools/replay.mjs). No file a build or a ride reads is moved.
+
+NO CLAUSE WAS RED BY ITSELF: every test here passes on the tree as it stands. No finding, no cure.
+
+THE 13, a clause a test:
+ tests/sim/rider/camera-foot-ease-clauses.test.ts (new, 4 tests; the lead's order of Dec 5, 2:05 AM MT, "CURE
+ IT BY AN EASE of the held edge", and the words of heldFoot's own record in index.ts):
+ - L12: "by the same curve the zoom goes by": on every step of the ease the foot held is the smooth step's
+   share of the way. (Before: the ease's ends and its limit of a step were held; a straight line passed.)
+ - L13, L14: a change that comes while an ease runs starts where the hold stood at the step before: no jump,
+   no step skipped, no step over his fastest.
+ - L18, L11: "the keys of the ease are gone": at its end the camera's part is, key for key, that of a run
+   begun under the new view (so the window's sides are the new view's too).
+ tests/sim/rider/wall-corner-clauses.test.ts (new, 11 tests; BALANCE-feel.md l.330, l.251; index.ts,
+ holdInWalls, wallSpan, holdBySolids):
+ - L32, L33: the corner between a round solid and a wall of the map, on each of the four sides: riding into
+   it and then every way of the compass he is never in the solid and never through the wall, and he is not
+   pinned. (By BALANCE-feel.md l.324 the plan's own maps have no such corner; a Sand Ridge raised against a
+   wall makes one.)
+ - L22: "Ground narrower than the circle holds it on its middle line": on every tick, whatever he steers.
+ tests/sim/rider/geometry-clauses.test.ts (4 tests added, 6 in all; ENEMIES-behaviours.md l.39;
+ LA7-gloaming-glade.md l.53 to l.54; the words geometry.ts gives each function):
+ - U10: on a shape's very point (a circle's middle, a place on a capsule's spine, a box of no length) the
+   way told is (0, 1) and a whole number; without it nothing over nothing reaches the way out's disk.
+ - U16, U18: in the hole near an END of the strip the room is the length left to that end and the way out of
+   the shape leads back along the strip (the side's case was held; the end's was not).
+ - U29: a ring's depth at its thickest is the most shapeDepth reads in it: half its band, not the band.
+ - U05: a hole of no length, asked for no room at all, is ridden to at its one point. The way out never asks
+   so (its keep is his circle and its pad): no player meets it; the test holds the function's own words.
+
+READ AS NO CLAUSE (each green under its change, each read beside the code and the plan):
+ - L08 (the held edge, the high wall given the last word): an equal. The line before it returns where the
+   least is no less than the most, so the order of the two clamps is never asked.
+ - L34 (the walls held before the solids, not after): where either hold leaves him in the other the corner's
+   rule returns him, and the new corner test passes under either order; on the plan's maps the two never meet
+   in one tick (BALANCE-feel.md l.324).
+
+PICKS OF THE GAME: none. Picks of mine inside my piece (RULE 24 (1)):
+ - The three clause files are sized from settings alone (rider_hurt_radius_L, courtyard_size_L and the
+   others each file names); geometry-clauses carries its own `turned` and `placeIn` as holed.test.ts has
+   them, so no test of another file is moved.
+ - U05 is tested though no player meets it: cheap, and the function says it.
+ - O2269 is out of batches with this rev. My next row by RULE 24 (6) is noted with the next entry.
+
+WHAT A PLAYER SEES: nothing new. No rule and no pixel moved.
+
+## Dec 9, 2026, 4:10 PM MT: THE SWEEP, BATCH Y (the way out, src/sim/rider/way-out.ts; OWED O2269), TESTS ALONE; and the lead's rf27
 
 Branch `agent/rider-field-first-ten-sweep`, over 4f701a9f6c642b459566bae52a0b901cde1ebbfa and main
 988badfcc1f3260a6bc346f61221a67cef699955 (T61). No file under src moved, no MANIFEST, no stored ride. Free disk
