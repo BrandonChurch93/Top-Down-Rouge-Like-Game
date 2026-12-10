@@ -1,25 +1,25 @@
 {
-  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_ironclad_captain --what \"Ironclad Captain rally\" --replay judged/la1-1-none-seed-20261202-wide.json --teller namedElite --forms namedElite --self --card \"Shield-Wall Rally\" --to 760",
-  "tree": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
-  "head": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
-  "browser": "159.0.8154.6",
+  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_ironclad_captain --what \"Ironclad Captain rally\" --replay judged/la1-1-none-seed-20261202-wide.json --teller namedElite --forms namedElite --self --card \"Shield-Wall Rally\" --out /tmp/sc/o/tells --to 760",
+  "tree": "abf86aae375cfc7bd694941b65e8aecec0221768",
+  "head": "abf86aae375cfc7bd694941b65e8aecec0221768",
+  "browser": "156.0.8078.48",
   "drawing": "software (SwiftShader)",
   "window": "wide",
   "width": 1920,
   "height": 1080,
   "seed": 20261202,
-  "tick": 6161,
-  "now": 6161.5,
+  "tick": 5843,
+  "now": 5843.5,
   "alpha": 0.5,
   "ride": {
-    "actsOfTheForm": 68,
+    "actsOfTheForm": 77,
     "replay": "judged/la1-1-none-seed-20261202-wide.json",
-    "sha256": "34886396d762174146498e292de960d33494bf6541a44f153d9c64ac52ad2454",
-    "steps": 45436,
+    "sha256": "b9e77efd423c3e0a4274b0d4b7ba5f6e5840dee46d9dbd37890d3fcf2a26a1ab",
+    "steps": 48083,
     "checkpoints": {
-      "passed": 17,
-      "equal": 17,
-      "of": 117
+      "passed": 16,
+      "equal": 16,
+      "of": 114
     }
   },
   "door": {
@@ -37,17 +37,12 @@
     "ground": "LA1"
   },
   "counts": {
-    "parts": 353,
-    "pool": 364,
-    "dynamicShapes": 9,
-    "pictures": 310,
-    "standIns": 6,
+    "parts": 402,
+    "pool": 426,
+    "dynamicShapes": 3,
+    "pictures": 333,
+    "standIns": 1,
     "standInIds": [
-      "level.enemy",
-      "level.enemy.form",
-      "level.enemy.flash",
-      "level.elite.going",
-      "level.shot",
       "level.weapon.trace"
     ]
   },
@@ -56,19 +51,19 @@
   "tellersInWindow": 1,
   "walkersInWindow": 0,
   "teller": {
-    "id": 209,
+    "id": 147,
     "form": "namedElite",
     "state": "tell",
-    "stateSince": 6134,
-    "until": 6188,
+    "stateSince": 5816,
+    "until": 5870,
     "card": "Shield-Wall Rally, Ironclad Captain",
-    "x": -23.709795052845028,
-    "y": -13.952097159169687,
+    "x": 6.925603209107745,
+    "y": -7.840854533020812,
     "size": 0.43,
     "facing": 1,
-    "px": 814.8378157998943,
-    "py": 335.1385493891827,
-    "rPx": 34.4,
+    "px": 328.8858164847926,
+    "py": 575.8336373959877,
+    "rPx": 43.93643368624335,
     "share": 0.5092592592592593,
     "frames": [
       "body-common/shadow",
@@ -78,81 +73,81 @@
     ]
   },
   "walker": {
-    "id": 209,
+    "id": 147,
     "form": "namedElite",
     "state": null,
     "stateSince": null,
     "until": null,
     "card": null,
-    "x": -27.701884881268583,
-    "y": -14.486356795592219,
+    "x": 6.867220157092989,
+    "y": -7.827021316342567,
     "size": 0.43,
     "facing": 1,
-    "px": 839.6819992798896,
-    "py": 769.0966929415699,
-    "rPx": 34.4,
+    "px": 266.3278777549591,
+    "py": 748.3959548592525,
+    "rPx": 43.9574316472147,
     "share": null,
     "frames": [
       "body-common/shadow",
-      "body-la1-ironclad-captain/move-6",
-      "body-la1-ironclad-captain/edge-move-6",
-      "body-la1-ironclad-captain/rim-move-6"
+      "body-la1-ironclad-captain/move-3",
+      "body-la1-ironclad-captain/edge-move-3",
+      "body-la1-ironclad-captain/rim-move-3"
     ]
   },
   "self": true,
   "walk": {
-    "tick": 6036,
-    "now": 6036.5,
+    "tick": 5814,
+    "now": 5814.5,
     "checkpoints": {
-      "passed": 17,
-      "equal": 17,
-      "of": 117
+      "passed": 16,
+      "equal": 16,
+      "of": 114
     },
-    "bytes": 5312348,
-    "sha256": "08903b8c5080d39848a011675b8619def9d4a6241aa56836f6a974a88a7a3218",
+    "bytes": 5509576,
+    "sha256": "dc72f8481b6bf9426274b72acbb085e4f532966caa77ce346bfc0ec91c55163b",
     "kept": false
   },
-  "file": "pipeline/art/proof/Dusk Knight - Ironclad Captain rally in a tell beside one walking through the door, seed 20261202 tick 6161 - 1920x1080.png",
-  "bytes": 5256836,
-  "sha256": "e15210b2fcb52886f55a773a66430f46792fe36a045626829de45d04f866a09e",
+  "file": "/tmp/sc/o/tells/Dusk Knight - Ironclad Captain rally in a tell beside one walking through the door, seed 20261202 tick 5843 - 1920x1080.png",
+  "bytes": 5485637,
+  "sha256": "6e60e6a4a562ed2e1d198e3ffe295a438e63ffd543104f2587e7d3ebf55ea962",
   "outside": 0,
   "errors": [],
   "drawn": {
     "how": "the same tick drawn again with the one body left out; the box of the pixels of the two stills that differ, in pixels of the window (x0, y0, x1, y1), and their count",
     "teller": {
       "box": [
-        761,
-        240,
-        869,
-        352
+        260,
+        454,
+        398,
+        598
       ],
-      "pixels": 7921
+      "pixels": 13076
     },
     "walker": {
       "box": [
-        786,
-        664,
-        894,
-        786
+        197,
+        613,
+        335,
+        771
       ],
-      "pixels": 8065
+      "pixels": 12843
     },
     "cuts": [
       [
-        660,
-        141,
-        970,
-        451
+        131,
+        328,
+        527,
+        724
       ],
       [
-        685,
-        570,
-        995,
-        880
+        68,
+        494,
+        464,
+        890
       ]
     ],
-    "side": 310,
-    "unlike": 96100
+    "side": 396,
+    "unlike": 156811
   },
-  "sheet": "pipeline/art/proof/Dusk Knight - Ironclad Captain rally in its tell beside itself walking at 400 percent, seed 20261202 ticks 6036 and 6161 - 2488x1382.jpg"
+  "sheet": "/tmp/sc/o/tells/Dusk Knight - Ironclad Captain rally in its tell beside itself walking at 400 percent, seed 20261202 ticks 5814 and 5843 - 3176x1726.jpg"
 }

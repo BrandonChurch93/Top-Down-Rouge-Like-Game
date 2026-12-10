@@ -10,16 +10,18 @@ import { fileURLToPath } from 'node:url';
 
 const at = (p) => fileURLToPath(new URL(`../../../../${p}`, import.meta.url));
 const WIDE = 'judged/la1-1-none-seed-20261202-wide.json';
+// the elite Boar Raider tells on no ride of level 1 that is committed today (acts.mjs, Dec 10): once on level 5's wide ride
+const FIVE = 'judged/la1-5-none-seed-20261202-wide.json';
 const ROWS = [
   ['Boar Raider', ['--look', 'enemy_la1_boar_raider', '--what', 'Boar Raider', '--replay', WIDE, '--teller', 'regular', '--forms', 'regular,event,helper']],
   ['Gargoyle Hound', ['--look', 'enemy_la1_gargoyle_hound', '--what', 'Gargoyle Hound', '--replay', WIDE, '--teller', 'regular', '--forms', 'regular,event,helper']],
   ['Gargoyle Hound elite', ['--look', 'enemy_la1_gargoyle_hound', '--what', 'Gargoyle Hound elite', '--replay', WIDE, '--teller', 'elite', '--forms', 'regular,event,helper,elite', '--to', '760']],
-  // the elite Boar Raider says a tell on the ride of seed 3 alone (acts.mjs)
-  ['Boar Raider elite', ['--look', 'enemy_la1_boar_raider', '--what', 'Boar Raider elite', '--replay', 'replays/la1-1-none-seed-3.json', '--teller', 'elite', '--forms', 'regular,event,helper,elite', '--to', '230']],
+  ['Boar Raider elite', ['--look', 'enemy_la1_boar_raider', '--what', 'Boar Raider elite', '--replay', FIVE, '--teller', 'elite', '--forms', 'regular,event,helper,elite', '--to', '760']],
   ['Ironclad Captain', ['--look', 'enemy_la1_ironclad_captain', '--what', 'Ironclad Captain', '--replay', WIDE, '--teller', 'namedElite', '--forms', 'namedElite', '--self', '--card', 'Heavy Cleave', '--to', '760']],
   ['Ironclad Captain rally', ['--look', 'enemy_la1_ironclad_captain', '--what', 'Ironclad Captain rally', '--replay', WIDE, '--teller', 'namedElite', '--forms', 'namedElite', '--self', '--card', 'Shield-Wall Rally', '--to', '760']],
   // the Ogre says the fight's pose and never a walk before a Charge: its tell beside the strike of the Charge before
-  ['Siege-Breaker Ogre', ['--look', 'enemy_la1_siege_breaker_ogre', '--what', 'Siege-Breaker Ogre', '--replay', WIDE, '--teller', 'boss', '--forms', 'boss', '--self', '--lead', '50', '--card', 'B1', '--margin', '2', '--clear', '2', '--moving', 'strike', '--walk', 'charge-strike', '--to', '760']],
+  // (the ride's second Charge, whose tell lies after 760 s of the rules' clock: the first has no strike before it)
+  ['Siege-Breaker Ogre', ['--look', 'enemy_la1_siege_breaker_ogre', '--what', 'Siege-Breaker Ogre', '--replay', WIDE, '--teller', 'boss', '--forms', 'boss', '--self', '--lead', '50', '--card', 'B1', '--margin', '2', '--clear', '2', '--moving', 'strike', '--walk', 'charge-strike', '--to', '790']],
 ];
 const i = process.argv.indexOf('--only');
 const only = i > 0 ? process.argv[i + 1] : '';
