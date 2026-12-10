@@ -1577,7 +1577,8 @@ export function createCore(options: CoreOptions): Core {
   function shut(control: string): boolean {
     if (fixed !== null || wanted !== null || (sim !== null && !aside)) return false;
     if (menu.id === SETTINGS) {
-      if (control === SETTINGS_EXPORT) return saves === null || readsOnly();
+      // Export is shut on a page that reads only (l.129, H6) but for the progress it made while it could not save (l.131, H7; O2531).
+      if (control === SETTINGS_EXPORT) return saves === null || (readsOnly() && saves.temporaryExport() === null);
       if (!readsOnly()) return false;
       if (NOT_IN_RUN.includes(control)) return true;
       // A row of the list: any press on it that would set a value (a slider is pressed along its groove).
@@ -1605,6 +1606,23 @@ export function createCore(options: CoreOptions): Core {
       // Export, the Settings' own: the code of the account as the page holds it, handed over as the banner's is
       // (exact-rules l.131, H7: "Settings says what is available and can export the in-memory account snapshot";
       // l.133, H8). A page that reads only exports nothing (l.129, H6), and a page with no save has no code.
+      // A PAGE THAT READS ONLY AND HOLDS TEMPORARY PROGRESS (row O2531; l.131, H7: "If shared progress changed while
+      // blocked, do not overwrite it automatically; offer export of temporary progress or return to the existing
+      // saved profile"): it could not save, changed in memory, and its profile went to another page; the save
+      // keeps what it held beyond the store as a code (./save/saves `temporaryExport`). That code, and no other,
+      // is handed over here; the return is the banner's Take over, and the code goes with it.
+      // PICK (l.131, H7, beside l.129, H6, "exporting new progress ... is disabled there": the two pull two ways
+      // on this page; floor reader 6, Dec 10, 2026, standing until the lead's word): H7 holds for the progress
+      // this page made while blocked, H6 for the rest (the stored account's code is not handed by a page that
+      // reads only). PICK (H7 names the offer and no place for it): the Settings' own Export, which H7 names
+      // for the snapshot in memory ("Settings says what is available and can export"). To undo: these lines
+      // and the clause of `shut`.
+      if (control === SETTINGS_EXPORT && saves !== null && readsOnly()) {
+        const temporary = saves.temporaryExport();
+        if (temporary === null) return 'none';
+        core.onExport?.(temporary);
+        return 'screen';
+      }
       if (control === SETTINGS_EXPORT) return saves !== null && !readsOnly() && offered({ type: NOTICE_DEED.exportCode }) ? 'screen' : 'none';
       // A page that reads only shows the settings and changes none (l.129, H6: "can view the last saved menu and settings read-only").
       if (readsOnly()) return 'none';

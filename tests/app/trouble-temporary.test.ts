@@ -25,18 +25,26 @@
 // the return, and the Settings' Export, and asks only that one of them hands the page the temporary code.
 // To undo: the lead's word that H6 holds whole on this page; this file is then struck.
 //
-// A RED, written before its cure: the cure is the app's builder's (src/app/core.ts and what the banner offers).
-// The first, third and fourth clauses stand today and hold what the cure must keep.
+// A RED, written before its cure (the first describe; its first, third and fourth clauses stood before the
+// cure and hold what it must keep). THE CURE (src/app/core.ts `shut` and the Settings' Export of `actInMenu`,
+// lent by the app's builder, Dec 10, 2026, 12:03 PM MT) picks the place: the Settings' own Export. The second
+// describe holds what he asked of it, in the four windows: on that page Export is drawn live on the Save group
+// and works, the page says the text plan's line after the hand-over, Import and Delete stay dead; and on a
+// page with nothing beyond the store Export is drawn dead and does nothing ("no button that looks live and
+// does nothing, none that looks dead and works").
 // No number of the game is typed here.
 import '../ui/fit/limit-files';
 import { describe, expect, it, vi } from 'vitest';
-import { createCore, SETTINGS } from '../../src/app/core';
+import showcase from '../../config/showcase.json';
+import { createCore, SETTINGS, SETTINGS_TAB } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { exportCode } from '../../src/app/save/index';
 import type { Saves } from '../../src/app/save/index';
+import { NOT_IN_RUN } from '../../src/app/roads';
 import { bannerOf, NOTICE_DEED } from '../../src/app/trouble';
 import { OFFERS, press as pressNotice } from '../../src/ui/binders/save_notices';
-import { composed, SEED, windowOf } from './helpers';
+import { words } from '../../src/ui/words';
+import { composed, SEED, WINDOW_NAMES, windowOf } from './helpers';
 import { faultyDoor, lastingStore } from './save/kit';
 import { browser, openPage, rules, within } from './save/web';
 
@@ -44,6 +52,10 @@ import { browser, openPage, rules, within } from './save/web';
 const TEST_MS = 60_000;
 /** The window of the test: the trouble's own tests ride this one (tests/app/trouble.test.ts). */
 const WINDOW = 'wide';
+/** The windows of the showcase: the rows that hold a size (the file also holds a note). */
+const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
+/** The line the page says after an Export (GAME-PLAN-text.md l.383, `menu.save.export_done`; tests/app/no-dead-control.test.ts has the same). */
+const EXPORT_DONE = 'menu.save.export_done';
 /** The Settings' own Export, by its control (game-plan/SCREENS-menus.md l.577; tests/app/no-dead-control.test.ts has the same). */
 const EXPORT = 'menu.settings.export';
 /** The made wallets, the test's own (tests/app/save/tabs.test.ts has the same): what the store holds, and what memory held beyond it. */
@@ -63,7 +75,7 @@ interface Lost { a: Saves; b: Saves; core: Core; given: string[] }
  * A page that could not save, changed in memory, and whose profile then went to another page (as
  * tests/app/save/tabs.test.ts makes it): with `beyond` it held more than the store when the claim went.
  */
-async function lost(beyond: boolean): Promise<Lost> {
+async function lost(beyond: boolean, window: string = WINDOW): Promise<Lost> {
   const store = lastingStore();
   const web = browser();
   const door = faultyDoor(store.door());
@@ -77,7 +89,7 @@ async function lost(beyond: boolean): Promise<Lost> {
   const b = await openPage(store.door(), web.tab());
   expect((await within(b.saves.takeOver())).status).toBe('saved');
   expect(a.saves.status()).toBe('elsewhere');
-  const core = createCore({ window: windowOf(WINDOW), seed: SEED, saves: a.saves });
+  const core = createCore({ window: windowOf(window), seed: SEED, saves: a.saves });
   const given: string[] = [];
   core.onExport = (code) => given.push(code);
   return { a: a.saves, b: b.saves, core, given };
@@ -134,4 +146,55 @@ describe('a page that reads only and holds temporary progress (O2531; exact rule
     expect(core.act(EXPORT)).toBe('none');
     expect(given).toEqual([]);
   }, TEST_MS);
+});
+
+describe("the Settings' Save group on a page that reads only (O2531): Export is live where the page holds temporary progress, and dead where it holds none", () => {
+  /** The Settings from the Title's gear, on the group that holds Export (as tests/app/no-dead-control.test.ts walks to it). */
+  const toSave = (core: Core): void => {
+    expect(core.act(SETTINGS)).toBe('screen');
+    for (const tab of composed(core).controls.map((c) => c.id).filter((id) => SETTINGS_TAB.test(id))) { if (composed(core).controls.some((c) => c.id === EXPORT)) break; core.act(tab); }
+    expect(composed(core).controls.some((c) => c.id === EXPORT), 'the group that holds Export').toBe(true);
+  };
+  const said = (core: Core): boolean => composed(core).items.some((item) => item.kind === 'text' && item.text === words(EXPORT_DONE));
+
+  for (const window of WINDOWS) {
+    it(`${window}: with temporary progress Export is drawn live and hands that code, the page then says the text plan's line, and Import and Delete stay dead`, async () => {
+      const { a, core, given } = await lost(true, window);
+      const temporary = a.temporaryExport();
+      toSave(core);
+      // Drawn live, and it works.
+      expect(live(core)).toContain(EXPORT);
+      expect(core.shut(EXPORT)).toBe(false);
+      expect(core.act(EXPORT)).toBe('screen');
+      expect(given).toEqual([temporary]);
+      // The code is the temporary one, not the stored account's (H6), and it is still held: exporting discards nothing.
+      expect(temporary).not.toBe(a.exportCode());
+      expect(a.temporaryExport()).toBe(temporary);
+      expect(a.status()).toBe('elsewhere');
+      // The rest of the group stays as a page that reads only has it: drawn dead, and dead.
+      for (const id of NOT_IN_RUN) {
+        for (const control of composed(core).controls.filter((c) => c.id === id)) expect(control.enabled, id).toBe(false);
+        expect(core.act(id), id).toBe('none');
+      }
+      // After the hand-over the page says the copy was made (src/app/game.ts answers `exported`): the line stands.
+      expect(said(core)).toBe(false);
+      core.onExport = () => core.exported(true);
+      expect(core.act(EXPORT)).toBe('screen');
+      expect(core.screen().id).toBe(SETTINGS);
+      expect(said(core), 'the line of menu.save.export_done is on the screen').toBe(true);
+      expect(live(core)).toContain(EXPORT);
+    }, TEST_MS);
+
+    it(`${window}: with nothing beyond the store Export is drawn dead and does nothing`, async () => {
+      const { core, given } = await lost(false, window);
+      toSave(core);
+      const drawn = composed(core).controls.filter((c) => c.id === EXPORT);
+      expect(drawn.length).toBeGreaterThan(0);
+      for (const control of drawn) expect(control.enabled).toBe(false);
+      expect(core.shut(EXPORT)).toBe(true);
+      expect(core.act(EXPORT)).toBe('none');
+      expect(given).toEqual([]);
+      expect(said(core)).toBe(false);
+    }, TEST_MS);
+  }
 });
