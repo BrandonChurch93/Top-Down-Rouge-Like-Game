@@ -470,6 +470,17 @@ const ARC_OFF = 1 / 8;
 const ARC_STEP_MOST = Math.PI / 12;
 
 /**
+ * The most a line of straight pieces (arcLine, the same words) stands off its circle: a piece's middle lies
+ * on the circle and its two ends stand OUTSIDE it, so toward a piece's ends the line's inner edge as laid
+ * lies farther out than the true one, by less than this. For a painter that hides a thing under the line's
+ * inner part (paint.ts, front: the bare ends of a grown side's strips).
+ */
+export function arcOff(r: number, w: number, fine = w): number {
+  if (!(r > 0) || !(w > 0)) return 0;
+  return Math.min((fine > 0 && fine < w ? fine : w) * ARC_OFF, r);
+}
+
+/**
  * A piece of a circle as a line of the width `w` whose middle lies at the radius `r`, from the angle `from`
  * to the angle `to`: straight pieces of the static shape `box`, so a line that moves makes no shape of its
  * own. The pieces lie over one another at their joints: for paint at full strength only. `fine`: the breadth
@@ -479,7 +490,7 @@ const ARC_STEP_MOST = Math.PI / 12;
 export function arcLine(lay: Lay, x: number, y: number, r: number, from: number, to: number, w: number, fine = w): void {
   const span = to - from;
   if (!(r > 0) || !(span > 0) || !(w > 0)) return;
-  const tol = Math.min((fine > 0 && fine < w ? fine : w) * ARC_OFF, r);
+  const tol = arcOff(r, w, fine);
   const step = Math.min(ARC_STEP_MOST, 2 * Math.acos(1 - tol / r));
   const n = Math.max(1, Math.ceil(span / step));
   const each = span / n;
