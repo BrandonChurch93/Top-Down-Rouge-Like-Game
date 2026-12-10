@@ -14,7 +14,7 @@ THE TEST: tests/sim/enemies/elites/glyph-site-rest.test.ts, 2 tests on a bed of 
 to the rest's end): (1) on every tick from the glyph's end for the rest's length, `siteFree` says no to a
 snag's disc on the glyph's middle and to one that only meets it, yes to one clear of it, and yes on the
 middle on the tick the rest is over; (2) the rest shows nothing, slows nothing, hurts nothing and takes no
-slot of the snags' count. MEASURED 5:33 PM MT as a plain test: (1) RED for its own reason ("a snag on the
+slot of the snags' count. MEASURED as a plain test (between 5:31 and 5:45 PM MT by the la2 ride's log; no clock read at the run): (1) RED for its own reason ("a snag on the
 glyph's middle, 0 ticks after the glyph's end (the rest is 90): expected true to be false"); (2) passes
 (nothing rests today, so it guards the cure and proves nothing yet). COMMITTED AS AN EXPECTED FAIL (R47),
 EXPECTED FAIL D6, with its row in tests/tools/skips.list.ts (owner elites_builder, lifts O2392): the lead's

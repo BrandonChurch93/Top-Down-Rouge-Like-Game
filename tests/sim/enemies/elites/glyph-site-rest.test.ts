@@ -91,7 +91,7 @@ function cast(): { glyph: Hazard; r: number; rest: number; asked: Asked[] } {
 
 describe('the rest of the site of the Hex-Cross Root Glyph, as the land\'s rule reads it (ENEMIES-elites.md l.143; ENEMIES-behaviours.md l.523)', () => {
   // An expected fail until the cure (the lead's R47): the cure's sha takes the mark and its row of
-  // tests/tools/skips.list.ts out. MEASURED Dec 9, 2026, 5:33 PM MT: it fails for its own reason, "a snag on the
+  // tests/tools/skips.list.ts out. MEASURED Dec 9, 2026, between 5:31 and 5:45 PM MT (no clock read at the run): it fails for its own reason, "a snag on the
   // glyph's middle, 0 ticks after the glyph's end (the rest is 90): expected true to be false".
   it.fails('EXPECTED FAIL D6 (game-plan/ENEMIES-behaviours.md l.523, ENEMIES-elites.md l.143; the cure is the elites builder, in src/sim/enemies/elites/play.ts, after the enemies builder has named his one sha of D1, D3 and D4): from the end of the glyph and for the whole length of the rest a footprint of a snag is refused on the middle of the glyph and where the two discs meet, taken clear of it, and taken on the middle once the rest is over', { timeout: LIMIT_MS }, () => {
     const { glyph, rest, asked } = cast();
