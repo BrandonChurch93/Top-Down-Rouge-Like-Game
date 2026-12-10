@@ -93,6 +93,49 @@ cure Level 7 said 207 tells, 200 of them running. MEASURED on the join, the six 
 to 15 tells a fight, none on two steps running, none with the chariot standing. So the circling is not seen
 in the cured rides; of what was seen before the cure I hold no figure beyond the 200 tells.
 
+### The Judicator stands with no card at a knight who keeps by him (found Dec 9, 2026, 6:40 to 6:58 PM MT; a question of the plan, no test)
+
+Found while a rider was sought that makes each ride of the veteran tell a Star-Turn. MEASURED, HAND-SET rides
+(`rideElite` of the hand, the rider who keeps by the Judicator, health kept): in all ten rides with no levels
+and in all ten with 30 levels (Levels 6 to 10, both bed seeds) the Judicator tells ONE Cardinal Bastion March
+and ONE Judgement Halberd-Cross in his first 400 ticks, and then no beat of his is said to the end of the ride
+(2,581 to 3,661 steps; the knight 0.00 to 1.39 L from him all that while). One March and one
+Cross too in four rides of a rider set to stop 2 L off (Levels 6 and 7, no levels). MEASURED by a line of
+print put into `src/sim/enemies/elites/play.ts` for one of those four and taken out again (LA8.6, seed
+20261202; he did not hold his 2 L there): the March is off its cooldown from tick 480 and the Cross from tick
+720, the `when` of both answers no at every reading from then to the end, the knight 0.02 to 0.07 L away.
+THE CAUSE (STATED, read): the March's When is "Rider within 1.20 to 3.40 L" (game-plan/ENEMIES-elites.md
+l.507; the data's 1.2), and the Cross's When is "Rider within 2.60 L after Cardinal Bastion March or while
+March is on cooldown" (l.518), built as `look.cool(0)`, the March on its cooldown
+(`src/sim/enemies/elites/cards.ts` l.1405). The March's cooldown is 4.20 s and the Cross's 4.40 s, and the
+Cross comes after the March: when the Cross is ready again the March's cooldown has run out, and inside
+1.20 L the March cannot begin to start it anew. So a knight who stays nearer than 1.20 L is hit by the
+Judicator's body alone.
+WHAT IT IS: not a difference I can prove. The build does what l.518 says under one reading ("after the March"
+= while its cooldown runs); under the other ("after a March has been made" = from then on) the Cross would
+come again each 4.40 s. The plan names no rule that an elite must have a card for a knight at its feet. No
+test is written: the reading is the elites builder's file and the plan's owner's word. One row to the keeper,
+one line to the elites builder, and it is said to the lead.
+
+### The Star-Turn: no rider found that makes every ride tell one (the row given to the keeper at 6:29 PM MT)
+
+Tried, MEASURED, ten rides each unless said: the rider who keeps by him with no levels: 3 of 10 tell a
+Star-Turn; the same with 30 levels: 4 of 10; a rider who stops 2 L off, no levels, Levels 6 and 7: 3 of 4.
+Each ride holds one Cross (above), so one chance. Where it was refused (LA8.6, both seeds, by the same line of
+print): at the pivot the lock, the lane, the sight and the whole shape in view all hold and the way out
+(`hasRoom`, ENEMIES-behaviours.md l.39, "Keep a way out") does not: the plan's own "if ... safe route holds"
+(l.525). So the refusals are the rule's, the field's doing, and no rider of mine drives the case in every
+ride. The test of the rides together stays as it is; the row stays owed.
+
+### The file of the fights' called Acolytes: the enemies builder's answer (his mail of 6:47 PM MT, STATED)
+
+Asked at 4:10 PM for D6 of the giant. His answer: the five parts of `src/sim/director/file.ts` stay as they
+are, but no module outside the director may import them; a file's id is the director's own count
+(`src/sim/director/index.ts`, sendFile), so a second sender would hand out a number twice. His pick: the
+fight's file is sent by the director through one door of its module, one new word of the contract, asked by
+whoever owns the seam; he builds the director's side when the lead names it. Until then the stand-in on this
+side sends no file. It waits with D6 of the giant on the boss builder's `landRuleCalled` (742e171d, after B2).
+
 ## LAND 8, PIECE 3: what each part of unit land-8 needs to be built (the lead's order of 1:51 PM MT, Dec 9, 2026, point 4)
 
 Written 4:13 PM to 4:17 PM MT, Dec 9, 2026 (the end is its first commit's push, read from the clock). The parts are the 38 rows of `parts/PARTS.json` whose unit is
