@@ -63,7 +63,7 @@ under the rider and field's builder; lent to this seat by the lead's pm192 (8) a
   expected fail, exit 0; skips check PASS; the nine READING lines the same to the digit as alone. On the branch
   after the move, alone, 12:20:33 to 12:20:43 PM MT: this file and tests/tools/skips, 2 files, 16 passed, 1
   expected fail; skips check PASS. NOT RUN at the join: the whole of tests/lands/la8 and anything else.
-- A RULING THAT BEARS ON IT, READ AFTER THE RED WAS MADE (added 12:25 PM MT, clock read; STATED, the head of
+- A RULING THAT BEARS ON IT, READ AFTER THE RED WAS MADE (added 12:22 PM MT, clock read; a stamp of 12:25 typed here unread is CORRECTED; STATED, the head of
   `tests/sim/boss/lords/ipad-lord-camera.test.ts`, the lords' builder's): work/CAMERA.md ruling 6 and the
   lead's ruling under it of Dec 5, 2026, 12:59 AM MT, "THE CAMERA STANDS AS BUILT ... a lord's fight on the iPad
   takes l.176's branch for a ring over the cap, as the sideways phone does by ruling 3, with the HUD-safe
@@ -71,7 +71,8 @@ under the rider and field's builder; lent to this seat by the lead's pm192 (8) a
   one thing left open by the row is the LOOK of a lord half in the window, and whether that is a fault is the
   owner's and the lead's word, not mine. The expected fail holds the row's words until that word.
 - THE OTHER WINDOWS, A PROBE (a scratch copy of the file with the window's key changed, untracked and removed;
-  alone, 12:23 PM MT; the same nine rides, top edge alone): `ipad` 2048x1536: zoom 1.25, view 25.981 x 19.485
+  alone, between 12:21 and 12:22 PM MT, the clock read before and after; a stamp of 12:23 typed here unread
+  is CORRECTED; the same nine rides, top edge alone): `ipad` 2048x1536: zoom 1.25, view 25.981 x 19.485
   L, block 4.191 L before the zoom, clear 14.246 L high; cut in 5 of 9 rides, 780 ticks, most 1.040 L at tick
   955; `phoneSideways` 2556x1179: zoom 1.25, view 33.129 x 15.281 L, block 3.842 L, clear 10.479 L high; cut
   in 8 of 9 rides, 1,216 ticks, most 2.174 L at tick 817; a marker on every such tick in both. The upright
