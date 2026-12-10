@@ -1,5 +1,29 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 12:55 AM MT: THE KNIFE'S POINT BEYOND ITS MARK'S END AT A WALL (the boss roles' builder's row, 12:52 AM): MY PICK, NO CURE; ONE CLAUSE THAT HOLDS WHERE THE POINT STANDS; NOT A HAND-IN
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): working pictures; nothing here is called finished or judged.
+
+THE ROW (his mail, STATED by him, seen on floor reader 7's sheet fr7a, head b92e5fbb, seed 0, the wide window): the Runner's knife (Knife Flick, LA1.6, step 14433, the last of its flight) stands with its point 14 px beyond its mark's end, over the ring wall; the Marksman's bolt on its last step (LA1.4, 13264) 0 to 1 px. His measure: what hurts lies within the mark on every tick. The scene's builder (12:54 AM, STATED): the item of a shot is the head's ground point, `size` its radius; a shot is laid over the standing solids by his pick.
+
+WHAT MY PAINTER DOES, AND BY WHICH LINE OF THE PLAN (src/world/effects/shots.ts, drawnAt and quarrelPainter):
+- the missile's MIDDLE is laid over the disk's middle: game-plan/BALANCE-feel.md l.203, "The disk sits under the middle of the missile, and a painted missile is at most `shot_body_max_len_L` = 0.50 L long, so its tip leads the disk by 0.14 L at most". The point so leads the disk's own front by half the missile's length less the disk's radius.
+- the missile is lifted over its ground point by `shot_flight_height_L`: l.198. The mark lies on the ground, the picture over it.
+- the two lines lie outside the missile's outline: l.201 (the plan as it stands today; my file's older comments cite it as l.200).
+- the missile is over every body and prop: l.205, "It is not sorted behind a body or a prop: a shot that can hurt is never hidden" (the scene's order, not mine).
+
+MEASURED (12:54 AM, tests/world/effects/shots.test.ts, 24 passed / 0 failed / 0 skipped, 23 before; tsc 0 at 12:55 AM): ONE NEW CLAUSE, green as written (it holds what is built; no cure, so no red first): for three radii and five ways the missile's own paint lies on the axis through the lifted disk's middle, its point and its nock as far before and behind that middle, no longer than the plan's most, and the point leads the disk's front by half the length less the radius.
+
+COMPUTED from the data by name, not measured on a still (the knife's and the bolt's ways at those two steps are UNKNOWN to me: his sheet is not mine): the cards R2, M1 and M2 all say `wide_L` 0.25, so the knife's disk and the bolt's are one radius, 0.125 L, and the point of each leads its disk by 0.25 - 0.125 = 0.125 L, which is 13.3 px in the wide window (106.67 px a L, read from my own still's facts of 12:25 AM). That is his 14 px for a knife that flies level. Along a line that runs DOWN the screen the lift of 0.38 L (40.5 px) pulls the picture back along it: the point stands 13.3 - 40.5 x sin(way) px beyond the mark's end, 0 at a way 19 degrees below level; along a line that runs UP the screen it stands farther out, 53.9 px at the most. So the knife and the bolt do not differ in breadth or in rule: ONE painter, one length; what differs is the way of the line against the lift. STATED as the likely cause, not proven on his two steps.
+
+MY PICK: NO CURE IN MY PIECE. Why: (1) it is the plan's own geometry, three lines of it; to lay the point on the disk's front I would have to move the disk from under the missile's middle, which l.203 forbids and which breaks the rule of the fit there (the head narrows to its point: the disk's side points would stand bare); (2) to cut the picture at the line's end I would need the line's end, which a shot's item does not say (a seam of the contract, not mine); (3) what hurts is inside the mark, so no player is hit by what he was not shown. What a fresh eye would fault stands and is named for the look sample's list: at a wall the point is laid over the wall for the last step or two of a flight (parts pass through each other). A cure, if one is wanted, is the plan's or the scene's: a shorter most length, or a shot laid under a solid whose anchor lies lower on the screen (the scene's builder names that undo). Not asked of the lead by me: rule 24, a row for his list by the keeper.
+
+MOVED: tests/world/effects/shots.test.ts alone (one clause). No file of src/. MANIFEST not moved; no stored ride moves. It rides in my next ONE sha and is measured whole there; 5a375045 stands as handed in.
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; none new.
+
 ## Dec 10, 2026, 12:28 AM MT: OUT OF ROWS THAT DO NOT WAIT ON B2: A LOOK OF MY OWN AT LEVEL 1 AS THE GAME DRAWS MY PAINTERS (rule 24 (6)); NOTHING BUILT, NOTHING HANDED IN, NO SHEET
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
