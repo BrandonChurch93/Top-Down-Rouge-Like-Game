@@ -1,5 +1,50 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## O1934, THE STEP AFTER A PUSH ON MAIN caf5e0f3 (the lead's tb186): PRINTED, NOT RIDDEN: THE DISK FELL UNDER THE LINE AT THE CHECKOUT. Dec 10, 2026, 4:02 to 4:05 PM MT
+
+No rev: nothing committed but this report. Main caf5e0f39584da7758476ae93e2bed3e05424660 fetched by its whole sha (free 1,841 MB before, 1,839 MB after) and checked out detached, tree clean. MEASURED: the checkout itself took the free room from 1,839 MB to 1,289 MB (`df -m /`), under the lead's line of 1,600 MB; by tb184 and tb186 the ride is stopped there and nothing is ridden. `git count-objects -v`: count 903, size 16919, in-pack 151805, packs 29, size-pack 7176666, prune-packable 186, garbage 0. What is mine to remove outside the clone would not reach the line: about 90 MB of scratch under /tmp and 41 MB of old sheets under out/; npm's download cache is 142 MB more; about 1,560 MB at the most.
+
+MEASURED, the print alone (`node tools/after-push.mjs 57b00891ece29f0883179de1aeb3f2093a1a3a6c`, 4:04:21 to 4:04:23 PM, exit 0, 34 lines, nothing ridden; 57b00891 is the main before, an ancestor, 741 commits behind the head, 55 by the first parent). Its lines:
+
+```
+after-push: the head caf5e0f39584da7758476ae93e2bed3e05424660 against 57b00891ece29f0883179de1aeb3f2093a1a3a6c (57b00891ece29f0883179de1aeb3f2093a1a3a6c)
+after-push: 1117 paths moved: 240 of src, 303 of tests, 574 other (assets-src 302, pipeline 120, public 77, work 35, judged 18, bots 9, replays 7, parts 2, tools 2, ASSETS.md 1, config 1)
+after-push: tests/app: 141 test files; moved: 9 of src, 15 of tests
+after-push: tests/bots: 42 test files; moved: 0 of src, 2 of tests
+after-push: tests/capture: 43 test files; moved: 1 of src, 5 of tests
+after-push: tests/data: 141 test files; moved: 7 of src, 5 of tests
+after-push: tests/doorways: 28 test files; moved: 0 of src, 14 of tests
+after-push: tests/lands/la2: 23 test files; moved: 0 of src, 5 of tests
+after-push: tests/lands/la3: 15 test files; moved: 0 of src, 5 of tests
+after-push: tests/lands/la5: 15 test files; moved: 0 of src, 1 of tests
+after-push: tests/lands/la8: 8 test files; moved: 0 of src, 1 of tests
+after-push: tests/scenes/level: 254 test files; moved: 1 of src, 4 of tests
+after-push: tests/sim/boss: 350 test files; moved: 28 of src, 30 of tests
+after-push: tests/sim/cards: 19 test files; moved: 0 of src, 1 of tests
+after-push: tests/sim/contract: 127 test files; moved: 0 of src, 5 of tests; ridden by the quick check before the push, not again here
+after-push: tests/sim/director: 46 test files; moved: 2 of src, 1 of tests
+after-push: tests/sim/enemies: 226 test files; moved: 13 of src, 18 of tests
+after-push: tests/sim/field: 42 test files; moved: 1 of src, 2 of tests
+after-push: tests/sim/integration: 116 test files; moved: 0 of src, 15 of tests
+after-push: tests/sim/rider: 93 test files; moved: 1 of src, 8 of tests
+after-push: tests/sim/weapons: 140 test files; moved: 5 of src, 5 of tests
+after-push: tests/sound: 23 test files; moved: 1 of src, 5 of tests
+after-push: tests/tools: 41 test files; moved: 0 of src, 3 of tests; ridden by the quick check before the push but for 1 file it leaves, not again here
+after-push: tests/ui: 335 test files; moved: 94 of src, 63 of tests
+after-push: tests/world/bodies: 117 test files; moved: 42 of src, 27 of tests
+after-push: tests/world/effects: 62 test files; moved: 8 of src, 8 of tests
+after-push: tests/world/floors: 30 test files; moved: 2 of src, 20 of tests
+after-push: tests/world/kit: 54 test files; moved: 0 of src, 5 of tests
+after-push: tests/world/marks: 146 test files; moved: 17 of src, 22 of tests
+after-push: tests/world/rider: 43 test files; moved: 1 of src, 3 of tests
+after-push: tests/world/sheets: 27 test files; moved: 4 of src, 5 of tests
+after-push: of src with no folder of tests of its own: 3 paths (src/contracts/game.ts, src/contracts/level-scene.ts, src/contracts/world.ts)
+after-push: TO RIDE: 27 folders, 2579 test files; and 1 test file the quick check leaves (tests/tools/build-same.test.ts); and the proof build of the packs (node tools/packs.mjs), which no run of the tests builds
+after-push: PRINTED ALONE, nothing ridden. To ride them: node tools/after-push.mjs 57b00891ece29f0883179de1aeb3f2093a1a3a6c --ride
+```
+
+NOT RUN: `--ride` (27 folders of 2,579 test files, tests/tools/build-same.test.ts, the proof build of the packs). How long the ride takes is UNKNOWN.
+
 ## THE FIVE RULED SAVE FAULTS ON THE LATER HEAD d5fa5006 (the lead's tb183, tb185): 1a AND 2a CURED; 1b CURED IN ITS RIDE, BUT THE OLD TAB'S PAUSE SAYS NOTHING AND OFFERS NO TAKE OVER; 3a CURED WHEN THE OTHER TAB IS CLOSED, STANDS WHILE IT IS OPEN; 2b STANDS. Dec 10, 2026, 3:33 to 4:01 PM MT
 
 No rev: nothing committed but this report. The head named by the scaffold builder at 3:30 PM, agent/signs-b-b319 = d5fa5006c42e55ffbe2efd0284cf5e553083fdef, fetched by its full sha, checked out detached, built alone by `npm run build` (3:33:42 to 3:35:07 PM, exit 0, free 1,866 MB before), ridden alone by the scratch `/tmp/g/save/save-states.mjs` (not a file of the repo; sha256 060c025c713eed8a at the end): eight states 3:35:07 to 3:45:48 PM, `tab4` to 3:47:10 PM, `changed4` to 3:49:07 PM, `refused` again to 3:51:43 PM, `esc` twice to 3:54:58 PM, `refused` five times more to 4:00:42 PM; every one exit 0, the pages threw 0 in every state. The scaffold builder's word of 3:51 PM (STATED, not measured by me): fa1c9249 moves no line under src/ over d5fa5006, so the built page is the same. Sheet (not committed): out/work/sheets/save-states-later/save-states-d5fa5006.png, nine stills, sha256 16d1d76c245a98fa20d4ea0d4cd33021484b5c682602045612cc72b1a8cf2d18. Logs /tmp/g/save/l/*.log.
