@@ -4,6 +4,27 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## O1265 RUN DOWN: THE FOOT OF A CUT SOLID DIFFERS BY THE GRID OF THE DRAWING, NO FAULT, NO CURE; O1266 DOES NOT SHOW (written Dec 10, 2026, 7:00 AM MT by the machine's clock)
+
+Asked: the lead's sc171 of Dec 10, 6:53 AM MT ("Go on by your own order, the rows of the keeper that name your files first"). Row O1265 of the keeper (my finding of Dec 4, cause UNKNOWN then).
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. Over 8a628fea2412209da44c6ffcbac99b88276562e5. No code moves.
+
+MEASURED (one still job, `node src/scenes/level/dev/behind-still.mjs --shares 0.45 --aside 0 --windows wide --frames floor-la1/solid_small_stone`, exit 0; window wide 1920 by 1080, LA1.1, boar raider behind floor-la1/solid_small_stone; the two stills share 0 and share 0.45 of out/work/scene/o1264, compared by python):
+- The solid alone against share 0 (the solid stands whole in both): 0 px differ under the cut line. The job is steady.
+- Share 0 (whole) against share 0.45 (gives way), the foot under the cut line (rows 316 to 409 of the still): 6,809 px differ; by 1 of 255 in 5,948, by 2 in 744, by 3 in 110, by 4 in 6, by 5 in 1. Alpha differs in 0. The mean of the signed difference is 0.014 of 255 or under in each of R, G, B.
+- A fit of the cut still as the whole still moved (least squares on the gradient): across, 0.0024 px or under in each of 14 strips of 12 px; down, the same in every strip (0.012 to 0.020 px). Down by rows, 9 bands of 10 rows: 0.0278, 0.0278, 0.0264, 0.0208, 0.0172, 0.0143, 0.0101, 0.0058, 0.0027 px; a straight line through them is 0.033 px at the cut line (row 316) and 0 at row 412; the last row that differs is 409, the picture's bottom.
+- The drawing of the still job: software (SwiftShader), Chrome 159.0.8154.6; `gl.getParameter(gl.SUBPIXEL_BITS)` is 4 on webgl2 and on webgl (out/work/scene/o1265-bits.mjs, scratch, not committed). A corner of a quad lands on a grid of 1/16 px; the most a corner is moved is 1/32 px, 0.03125.
+
+READ: src/scenes/level/table.ts `layCut` l.1502 lays the foot as one piece from the cut line down (l.1537); src/scenes/level/view.ts `piece` l.1827 gives the piece its own frame (l.1867 to 1872) and its own corner (l.1876 to 1877, l.1882). By the numbers the piece lies where the whole picture lies.
+
+THE CAUSE (MEASURED by the fit, the grid READ from the drawing): the foot piece has a top corner of its own, at the cut line. The drawing moves that corner to its grid of 1/16 px and keeps the corner's place in the picture, so the art of the foot is stretched by at most 1/32 px at the cut line, falling to 0 at the picture's bottom, which both lay at one place. No move across: the piece's left and right are the picture's own. The first guess of Dec 4 (give-way.ts `strengthsAt`) stays ruled out; a piece laid twice is ruled out (alpha differs in 0, mean near 0).
+
+PICK: no cure. Reason: not a fault of the cut (the places are right to the number); a player sees nothing (5 of 255 at the most, on stone, still while the solid gives way); a corner laid on the grid would not make the two equal, since the whole picture's own top corner is moved by the grid too. On a drawing with 8 bits the grid is 1/256 px (STATED, not measured here: no such drawing on this machine). Undo: none, nothing moved.
+NOT RUN: no test, no build (nothing moved). phoneUpright and the pillar not made anew.
+MANIFEST not moved. No stored ride moves. No ride stored.
+
+O1266 (one 404 at the first window's load, resource UNKNOWN, of Dec 4), MEASURED on this head: the dev page src/scenes/level/dev/index.html loaded once in each of wide and phoneUpright by a scratch (out/work/scene/o1266-404.mjs, not committed; every response and every failed request of the page counted, 4 s past the page's start): 627 responses in each window, 0 with a status of 400 or over, 0 failed requests, 0 console errors. The still job above: exit 0, 0 console errors. PICK: the row stands as "does not show"; nothing to cure. NOT RUN: the built page (the app's own load); Dec 9 my stills of the built page showed none (STATED, the entry of that day).
+
 ## A TEST HOLDS THE SLIVER ON A STORED RIDE (O1264), AND O2654 STANDS AS RULED (written Dec 10, 2026, 6:50 AM MT by the machine's clock)
 
 Asked: the lead's sc170 of Dec 10, 6:46 AM MT ("if a test can hold it cheaply it is yours to add, by your own pick"); his sc168, point 4, and the keeper's row O2654; the marks' painter's mail in answer to mine of 6:45 AM MT.
