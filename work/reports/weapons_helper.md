@@ -2,6 +2,133 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O2706, LENT BY THE ENEMIES' BUILDER: AN EVENT IS TOLD ONE TICK AFTER A MIDDLE BOSS'S DEATH; THE MEASURE AND THE FAILING TEST ALONE (Dec 10, 2026, 11:43 AM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. No file of src. No cure. The whole `npm test` was NOT RUN.
+
+THE LEND (the enemies' builder's mail of 11:19 AM MT): "on replays/la1-5-all-seed-0.json the Powder Badger dies at tick
+15088 and at tick 15089 a Crow Sweep (stampede's turn) is told and goes live across his death. MEASURE which it is, on
+main 57b00891, no src: (a) the event fell due while the fight held the wave clock or the director held it back ...; or
+(b) it only fell due that second by its own clock. Then the failing test ALONE in a new file under tests/sim/director/
+... and read the plan for a figure that already says how long a boss's death is ... the lead wants the figure named
+before any cure."
+
+### 1. THE MEASURE: IT IS (a), AND IT IS THE RULE, NOT A CHANCE OF ONE RIDE
+
+MEASURED (a scratch test of mine, not kept, on the tree of main 57b00891 with the new test file beside it:
+`npx vitest run tests/sim/director/o2706.scratch.test.ts`, 1 passed, 367 s; it plays five stored rides anew on the real
+loop and writes each boss's warning and end with the director's `own.next`, and each `eventStarted`):
+
+- replays/la1-5-all-seed-0.json: the first stampede is told at tick 7200, the wave second 120.000
+  (`ev_stampede_first_s`); `own.next.stampede` is then 210 (`ev_stampede_every_s` more). The first fight of LA1.5 is at
+  210 s. At tick 12600, wave 210.000 s, the boss's warning begins: the kind's time has come on that very tick. The
+  wave clock stands at 12600 through the warning and the fight. The Powder Badger is killed at tick 15088 (held
+  `none` again, `fightsDone` holds 0); at tick 15089, wave 12601 (210.017 s), `eventStarted stampede` is told and
+  the Crow Sweep's hazard is born in its tell (id 112, `liveAt` 15179).
+- WHY, STATED from src/sim/director/index.ts on main: the director's step returns before `runEvents` while
+  `state.clock.held !== 'none' || state.due.bossWarning !== null` (l.1762), so nothing is told through the warning
+  and the fight; before the warning `bossNear` (l.1147) holds a kind for `ev_boss_clear_s`; on the first tick after
+  the death the fight is in `fightsDone`, `bossNear` is false, the gap (`ev_min_gap_s`) is long over, and the kind
+  that waited is told at once. Nothing asks whether a boss has just died.
+- THE RULE, MEASURED on the same run: every end of a middle boss in the five rides is followed by an event ONE
+  TICK later, seven of seven (the ride of LA1.8 ends before its boss does):
+
+```
+replays/la1-5-all-seed-0.json: level LA1.5; fights at 210, 420, 600 s; steps 41988
+  tick 12600 wave 210.000 s: bossWarning 0 Powder-Badger; own.next {"stampede":210,"ring":240,"ambush":300}
+  tick 15088 wave 210.000 s: bossKilled 0 Powder-Badger; own.next {"stampede":210,"ring":240,"ambush":300}; held none
+  tick 15089 wave 210.017 s: eventStarted stampede, 1 tick(s) after the last boss end (own.next then {"stampede":210,"ring":240,"ambush":300}); was due at 210
+  tick 27688 wave 420.000 s: bossWarning 1 Battlement Gargoyle; own.next {"stampede":480,"ring":390,"ambush":420}
+  tick 28856 wave 420.000 s: bossKilled 1 Battlement Gargoyle; own.next {"stampede":480,"ring":390,"ambush":420}; held none
+  tick 28857 wave 420.017 s: eventStarted ring, 1 tick(s) after the last boss end (own.next then {"stampede":480,"ring":390,"ambush":420}); was due at 390
+  tick 39656 wave 600.000 s: bossWarning 2 Siege-Breaker Ogre; own.next {"stampede":570,"ring":690,"ambush":660}
+  tick 40802 wave 600.000 s: bossKilled 2 Siege-Breaker Ogre; own.next {"stampede":570,"ring":690,"ambush":660}; held cleared
+replays/la1-1-all-seed-0.json: level LA1.1; fights at 300, 600 s; steps 39265
+  tick 18000 wave 300.000 s: bossWarning 0 Giant Boar Raider; own.next {"stampede":300,"ring":390,"ambush":300}
+  tick 19036 wave 300.000 s: bossKilled 0 Giant Boar Raider; own.next {"stampede":300,"ring":390,"ambush":300}; held none
+  tick 19037 wave 300.017 s: eventStarted stampede, 1 tick(s) after the last boss end (own.next then {"stampede":300,"ring":390,"ambush":300}); was due at 300
+  tick 37036 wave 600.000 s: bossWarning 1 Siege-Breaker Ogre; own.next {"stampede":570,"ring":690,"ambush":660}
+  tick 38284 wave 600.000 s: bossKilled 1 Siege-Breaker Ogre; own.next {"stampede":570,"ring":690,"ambush":660}; held cleared
+replays/la7-5-all-seed-0.json: level LA7.5; fights at 210, 420, 600 s; steps 46315
+  tick 12600 wave 210.000 s: bossWarning 0 Lantern Courtier; own.next {"stampede":210,"ring":240,"ambush":300}
+  tick 16846 wave 210.000 s: bossKilled 0 Lantern Courtier; own.next {"stampede":210,"ring":240,"ambush":300}; held none
+  tick 16847 wave 210.017 s: eventStarted stampede, 1 tick(s) after the last boss end (own.next then {"stampede":210,"ring":240,"ambush":300}); was due at 210
+  tick 29446 wave 420.000 s: bossWarning 1 Hob Horse-Thief; own.next {"stampede":390,"ring":540,"ambush":420}
+  tick 31866 wave 420.000 s: bossEscaped 1 Hob Horse-Thief; own.next {"stampede":390,"ring":540,"ambush":420}; held none
+  tick 31867 wave 420.017 s: eventStarted ambush, 1 tick(s) after the last boss end (own.next then {"stampede":390,"ring":540,"ambush":420}); was due at 420
+  tick 42666 wave 600.000 s: bossWarning 2 Spore Duchess; own.next {"stampede":570,"ring":690,"ambush":660}
+  tick 45538 wave 600.000 s: bossKilled 2 Spore Duchess; own.next {"stampede":570,"ring":690,"ambush":660}; held cleared
+judged/la1-8-none-seed-20261204-wide.json: level LA1.8; fights at 210, 420, 600 s; steps 15742
+  tick 12600 wave 210.000 s: bossWarning 0 Skull-Banner Warchief; own.next {"stampede":210,"ring":240,"ambush":300}
+judged/la1-10-all-seed-20261203-ipad.json: level LA1.10; fights at 300, 600, 900 s; steps 61245
+  tick 18000 wave 300.000 s: bossWarning 0 Skull-Banner Warchief; own.next {"stampede":300,"ring":390,"ambush":300}
+  tick 19360 wave 300.000 s: bossKilled 0 Skull-Banner Warchief; own.next {"stampede":300,"ring":390,"ambush":300}; held none
+  tick 19361 wave 300.017 s: eventStarted stampede, 1 tick(s) after the last boss end (own.next then {"stampede":300,"ring":390,"ambush":300}); was due at 300
+  tick 37360 wave 600.000 s: bossWarning 1 Siege-Breaker Ogre; own.next {"stampede":570,"ring":690,"ambush":660}
+  tick 38245 wave 600.000 s: bossKilled 1 Siege-Breaker Ogre; own.next {"stampede":570,"ring":690,"ambush":660}; held none
+  tick 38246 wave 600.017 s: eventStarted stampede, 1 tick(s) after the last boss end (own.next then {"stampede":570,"ring":690,"ambush":660}); was due at 570
+  tick 56245 wave 900.000 s: bossWarning 2 Castellan Vane; own.next {"stampede":930,"ring":990,"ambush":900}
+  tick 59812 wave 900.000 s: bossKilled 2 Castellan Vane; own.next {"stampede":930,"ring":990,"ambush":900}; held cleared
+```
+
+- STATED from the data (src/data/settings.json: `ev_stampede_first_s` 120 and `ev_stampede_every_s` 90;
+  `ev_ring_first_s` 240 and `ev_ring_every_s` 150; `ev_ambush_first_s` 300 and `ev_ambush_every_s` 120;
+  `ev_boss_clear_s` 20; game-plan/BALANCE.md l.926, `boss_times_s`: "300, 600 (levels 1 and 2); 210, 420, 600
+  (levels 3 to 9); 300, 600, lord 900 (level 10)"): a kind's next time is its last time plus its period, whenever
+  it was told, so the times stay on the plan's grid: the stampede's at 120, 210, 300, ...; the ambush's at 300,
+  420, .... The stampede's second or third time IS the second of the first boss's warning on every level (210 on
+  levels 3 to 9, 300 on levels 1, 2 and 10), and the ambush's second time is the second boss's on levels 3 to 9.
+  So a player meets it at the first boss of every level. UNKNOWN: any level I did not play (the five rides are of
+  LA1.1, LA1.5, LA1.8, LA1.10 and LA7.5).
+
+### 2. THE FAILING TEST ALONE
+
+c7fad6b71a84b3a90622d274349454a3cc837fb9 on `agent/weapons_helper-o2706` = main 57b00891 + ONE file,
+tests/sim/director/no-event-over-boss-death.test.ts (5 tests; the director's bed with the boss's double of
+./driver.ts). It holds: from the tick `bossKilled` is told until the death is over, no `eventStarted` is told, no
+event stands in its warning (`own.pending`), and no hazard of an event is born (`own.event`, or a mark of the kind
+`stampede`); (1) as the plan's own times fall on the first ride's level, nothing set by hand; (2) the same on LA1.5,
+where the stampede's turn is a Crow Sweep; (3) to (5) each kind alone, due on the second the fight begins and every
+other time past the level's end. Each test first holds that a kind IS due at the death, so it cannot pass empty.
+
+MEASURED on main's own src (`npx vitest run tests/sim/director/no-event-over-boss-death.test.ts`, 268 s alone):
+5 failed (5), each "eventStarted <kind>, 1 tick(s) after the death" (stampede, stampede, stampede, ring, ambush).
+`npx tsc --noEmit -p tsconfig.json` exit 0 with the file. Each test names LEVEL_RIDE_LIMIT_MS (600,000 ms), and
+each loop has a bound.
+
+PICK, in the test's head, for the lead to rule before any cure (the row says "until the death is over"; no line of
+the plan says when an event may follow a boss's death): the death is over `boss_death_hitstop_s` and
+`boss_death_fall_s` after the tick `bossKilled` is told. To undo: DEATH_S in the test, the one place.
+
+### 3. THE PLAN'S FIGURES OF A BOSS'S DEATH, EACH WITH ITS FILE AND LINE (STATED, read)
+
+- game-plan/ENEMIES-bosses.md l.223: "A boss's death plays 0.12 s of hitstop (a tiny freeze) and a shockwave of
+  dust, then the body falls and fades in 1.0 s." l.231: "Death: after the 0.12 s hitstop the four keys take 0.25 s
+  each of the 1.0 s fall and fade." The data names them: `boss_death_hitstop_s` (0.12 s), `boss_death_fall_s`
+  (1.0 s), `boss_death_key_s` (0.25 s) (src/data/settings.json; src/data/provenance/settings.json gives l.223,
+  l.223 and l.231, each name "a PICK ... row R21"). The scene keeps a dead big body that long
+  (src/scenes/level/bodies.ts l.213). Together 1.12 s: the figure the test takes.
+- game-plan/ENEMIES-bosses.md l.86: "When the boss dies the wall breaks apart into experience gems ... and the band
+  fades in 0.8 s" (`boss_arena_band_fades_s`, a prose value of src/data/views.ts).
+- game-plan/ENEMIES-elites.md l.69 as src/sim/director/index.ts l.1852 quotes it: "Returns 0.50 s after a middle
+  boss" (`elite_resume_delay_s`, 0.50; `elite_return_gap_s`): what the director already waits after a middle
+  boss before an elite comes back.
+- A lord: `lord_death_s` 3.0 s (game-plan/ENEMIES-lords.md; src/sim/contract/types.ts l.1959: "'dying' runs for
+  lord_death_s after victory locks"); the last boss: `victory_settle_s` 1.2 (game-plan/BALANCE.md l.1060). After a
+  last boss the clock is `cleared` and no event is told, MEASURED above (no `eventStarted` after any last end).
+- NOT FOUND in game-plan/BALANCE.md, BALANCE-feel.md or GAME-PLAN-systems.md: a time of a boss's death, of its chest
+  or of its treasure. GAME-PLAN-systems.md l.293 has the chest open "at once" on touch, the fight frozen
+  (MEASURED in the ride, by the first scratch run, made on the lane's tree, on which this ride's checkpoints equal
+  main's: the boss's chest is opened at tick 15096, eight ticks after the death, under the sweep's warning).
+
+### 4. ALSO MEASURED FOR THE LANE'S HEAD f4903e0b (the section below), after its mail
+
+The 46 test files that read replays/ or judged/ (`rg -l "replays/|judged/" tests -g '*.test.ts'`, tests/sim/director/
+walls-ride.test.ts run with its folder), one command, 2,000 s: 44 passed, 1 skipped (tests/sim/boss/
+marks-in-window.measure.test.ts), 1 FAILED: tests/capture/players-ride.test.ts, 9 failed of 35, each "every stored
+ride is a player's ride <file> passes the guard, played whole" of one of the nine rides named below, no other.
+893 tests passed, 7 skipped, 9 failed (909).
+
 ## THE ENEMIES' BUILDER'S LEND: THE STAMPEDE'S LANE AS ITS MARK'S BOX; THE ELITES' "SAME CAP" (RED); THE MEASURE OF 337e410b (Dec 10, 2026, 10:56 AM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. STORED RIDES MOVE under the lane's head: NINE (named below, word for
