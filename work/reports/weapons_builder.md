@@ -1,3 +1,45 @@
+## tests/sim/weapons/steel_pulse_loop.test.ts, THE STURDIER FORM (the lead's wb44), OVER MAIN 57b00891 BY ONE MERGE; AND THE STORED RIDES OF THAT MAIN THAT MOVE UNDER f9aea9cf (wb46, wb50)
+
+Written at 07:55:00 MT, Dec 10, 2026 (24-hour clock; about, read at 07:54:48 before the writing). src/data/MANIFEST.json: NOT MOVED by me (main's own stands). STORED RIDES: this piece (a test file) moves none; f9aea9cf's code under it moves 10 of main's 23, named below, to be made anew once on the round's joined head (wb50).
+
+- THE SHA MEASURED: 79b63cccf087ffd1caf79ce81ab3b0ae03f7bfe3 = the merge 80e0c6ad5a8b84b2e0e15d3265e05329f5257d44 (main 57b00891ece29f0883179de1aeb3f2093a1a3a6c laid under 39cec6737063f4fa8f7453a7956f74e6a4800454 once, no conflict, the trailer on it) and one commit. Its files over the merge: tests/sim/weapons/steel_pulse_loop.test.ts; this record is the commit after it. No file of src/.
+- THE NEW ASKING, AS WRITTEN IN THE FILE'S HEAD (the lead's ruling of Dec 10, 2:57 AM MT: "the two witnesses over two rides, each where its count is not thin ..., and a second seed for a witness that stands on fewer than five bodies"; "The asking moves by this word"), in the place of one ride that shows both:
+  of the last level of RING_LAND (7): bodies their owner moved by the push in the locked ring; of the last level of AIR_LAND (6): a body in the air its owner moved by the push; each of the ride under the bed's first seed and, where the witness stands there on fewer than THIN (5) bodies, of the bed's second seed's ride with it; of every one of these rides: each capsule one pushed body's, its end where the owner put the body. 12 tests (11 before).
+- THE RIDES OF THE FILE NOW (MEASURED, the file's own print on 79b63ccc's tree): LA7.10 seed 20261202: 95 capsules, 77 in a locked ring, 0 in the air. LA6.10 seed 20261202: 93; 1; 3 (thin, so:) LA6.10 seed 20261203: 51; 31; 24. 0 capsules off their body's place on each.
+- THE PICKING (STATED, a probe's figures; 16 rides on 80e0c6ad, the scratch file deleted): in the file at RING_LAND, both seeds, eight lands.
+- IT BITES BOTH SIDES (MEASURED on a scratch tree, the two witness tests alone, put back by `git checkout`; 06:34:20 to 06:54:33): mutation.ts l.326 with no push while a ring stands locked: 1 failed, 1 passed (the ring's: l.517, "expected 0 to be greater than 0"; the air's green), 659.93 s. With no push on a body whose pose is `air`: 1 failed, 1 passed (the air's: l.528, 0; the ring's green), 545.00 s.
+- THE COST: the file alone, 06:55:25 to 07:10:53: 12 of 12, 923.83 s (774.84 s and 11 tests before, on the join of round C; so 149 s more). Longest test: the air's, two rides, 301,539 ms; the ring's 125,273 ms; FILE_MS 900,000 stands. In the whole folder beside 3 other workers: 950,014 ms the file.
+
+MEASURED on 79b63ccc, alone on my machine, the tree clean before and after each:
+- tests/sim/weapons whole: 139 files passed, 5,827 passed, 1 skipped, exit 0, 1,306.24 s (07:22:38 to 07:44:27). `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (07:21:49 to 07:22:37).
+- The 169 files, A RUN THROWN AWAY AND RUN AGAIN, both named: 07:11:53 to 07:21:48 at 0.75 and at 1.00: exit 1, 7 failed in 2 files (tests/world/kit/ui_kit.test.ts 6, ui_kit.land_badges.test.ts 1), every one by a file my narrowed tree did not hold (`ENOENT ... assets-src/rider/original/t11_title.png`): a fault of my tree (240 new pictures of assets-src left out of it for the disk), no fault of the code. With the tree made whole (the sparse list as before, 0 files changed by `git status`): 07:45:22 to 07:53:55: at 0.75: 169 passed, 6,734 passed, 4 expected fail, exit 0; with l.2812 of src/data/settings.json laid to 1 and put back: 169 passed, 6,731 passed, 4 expected fail, exit 0.
+- On the merge 80e0c6ad (before the test's commit): launch_values_landed.test.ts and frostfire_maelstrom_anim_scale.test.ts 37 of 37; `node tools/replay.mjs` 05:49:44 to 06:07:47: exit 1, 13 of 23 equal. On main 57b00891 itself, the same 10 files, 06:08:18 to 06:16:46: exit 0, 10 of 10 equal.
+
+THE 10 STORED RIDES OF MAIN 57b00891 THAT MOVE UNDER f9aea9cf's CODE (BALANCE-build.md l.30), each from this checkpoint; end hash on main -> on 80e0c6ad:
+- replays/la1-1-all-seed-0.json from 81 of 125; 9f8318703a81c7ab -> f1d38a4e75ebad4f; clears at the same tick.
+- replays/la1-1-death-revive.json from 5 of 46; 2d13cc0094a258fd -> 3ce1e42a1c447962; THE END DIFFERS: no end played.
+- replays/la1-1-death.json from 4 of 41; ec6928d52da91c40 -> b9693ae0e1e455df; THE END DIFFERS: tick 7432 in the place of 13359.
+- judged/la1-1-none-seed-20261203-phone-upright.json from 18 of 120; 65a28a7c929181b2 -> 28cda5e8d753ee19.
+- judged/la1-1-none-seed-20261203-wide.json from 11 of 119; a7eb9d614403a7c1 -> ea41cec8409cad01.
+- judged/la1-10-all-seed-20261203-ipad.json from 12 of 187; e8f4f6a87aaa0365 -> ced631521c037709; THE END DIFFERS: clear at tick 59884 on main, no end played.
+- judged/la1-5-none-seed-20261202-phone-upright.json from 123 of 136; judged/la1-5-none-seed-20261202-wide.json from 105 of 139; judged/la1-8-none-seed-20261203-ipad.json from 23 of 45; judged/la1-8-none-seed-20261203-phone-upright.json from 12 of 36: the end hash equal on these four.
+The lead's wb50: nothing is recorded now and nothing by me; the three of replays/ by the riders' builder, the seven of judged/ by the capture builder, on the landing builder's word.
+
+NOT RUN ON THIS HEAD, named: the ride-reading test files of main (they read the 10 rides above: reds by them are the renewal's, wb46); the replay tool on 79b63ccc itself (run on 80e0c6ad; the one commit between moves a test file alone); `npm test` as one command and every test file outside the 169 and the folder; no ride of the bots.
+
+PICKS (rule 24 (1)):
+- S1: RING_LAND 7 (the most bodies in a locked ring under the first seed: 77) and AIR_LAND 6 (the most in the air under the first seed: 3). To undo: the two numbers.
+- S2: THIN is 5 by the lead's word; "a second seed" is read as the bed's other seed, one ride more, not every seed of a longer bed. To undo: `witnessRides`.
+- S3: each witness still demands more than 0 bodies over its rides together, not THIN or more: the ruling names where the witness is ridden, not a count to demand. To undo: one line each (l.517, l.528).
+- S4: a clause of its own in each witness test: a second ride is ridden exactly where the first is thin (l.516, l.527).
+- S5: the wall's witness (the hand's rides) is not moved: on this tree 0 and 9 bodies on the two seeds, asked together as before.
+
+DISK, said once: the merge of main drew 562 MB into .git (I gave no -X no-renames; a fault of my hand); node_modules/.vitest-cache (1,089 MB, a cache) deleted at 05:48. Free 1,952 MB at 07:54.
+
+WHAT A PLAYER SEES: nothing new; a test's form.
+
+A NOTE RECEIVED, NOT LOOKED AT YET (the effects painter, 7:21 AM, MEASURED by him): frostfire_maelstrom.ts sent 0 beats `shatter` in 3,000 steps of LA1.1 and 9,000 of LA1.5. My next row by rule 24 (6) unless the lead names another.
+
 ## O2588: game-plan/BALANCE-weapons.md l.79 UNDER A LAID RATE ON src/sim/weapons/frostfire_maelstrom.ts l.57, AND THE DIVES OF the_wild_hunt.ts UNDER BALANCE-build.md l.30 (its own head; tests only)
 
 Written at 05:27:14 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. STORED RIDES: NONE MOVES BY THIS HEAD beyond those f9aea9cf moves (no file of src/ is touched). By the lead's wb46 ("Until then O2588, with the flock dives of the Wild Hunt as its first failing test") and the keeper's rev 237.
