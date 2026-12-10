@@ -4,6 +4,60 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## SC173: A FIGHT'S CHEST IS SHOWN FROM THE FADE OF THE LAST DEATH PICTURE (O2702); O1620, A MARK'S LINE CUT BY THE STRIPS OF A STANDING FRAME; THE SHEET OF PIECE (b) (written Dec 10, 2026, 9:51 AM MT by the machine's clock)
+
+Asked: the lead's sc173 of Dec 10, 8:47 AM MT (the sheet of piece (b); "Then O1620: yes"; the chest of the first giant); the lead's sc174 of 9:50 AM MT.
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. Over 927a63be257a6ed7177bb1dbbe74e3b80e9c35ce. Measured head: dff2703dc56a2e94094cf51304b9a737a7bc1706.
+src/data/MANIFEST.json does not move. No stored ride moves. No ride stored.
+
+(1) O1620. RED a5ff45e6954002608f32be1636646af662c56d0c (tests/scenes/level/stood-tops.test.ts, 6 failed of 6, tsc 0). CURE f33d72cad5f5db8113b789290f5997d1fbe02cef.
+- src/scenes/level/stood-cut.ts: StoodPictures.standing; a row of a standing frame is cut into steps, one a run of strips of the same share (FrameStand.top), from the share down to the foot.
+- src/scenes/level/view.ts: `picture` and `piece` call `standing` where the frame says `lies: 'stands'` and a `top`.
+- PICK: the step of a strip is 4 px (STEP). Reason: the frame's own strips. Undo: SceneView.lineTops off (the box as before).
+- LEFT: the bare lower corners at a frame's foot.
+- MEASURED on f33d72ca: stood-tops.test.ts 6 passed of 6; the wide set (tests/scenes/level, tests/world/effects, tests/world/marks, 18 files of /tmp/extra-tests.txt, 4 of tests/world/bodies/big and tests/sim/contract, tests/app/rest-word.test.ts) 475 files passed, 2 skipped; 5,811 passed, 5 expected fail, 17 skipped; exit 0; tsc 0.
+- A player sees: the pale line of a danger mark ends at the stones of a raised solid, not short of them in the air.
+
+(2) THE CHEST (the keeper's O2702). RED 07bf8d93137413d9931bca8b159fe6da80ff5969 (tests/scenes/level/chest-after-death.test.ts, 8 failed, 4 passed of 12, tsc 0). CURE 13f722a8ab357d244c30cb9fa0377fd4e7768699.
+- The picture of a chest is the scene's (src/scenes/level/model.ts, list, the loop over state.field.chests; the ring at onEvent, chestDropped).
+- THE PLAN, read: game-plan/GAME-PLAN-exact-rules.md l.47 (D1); game-plan/GAME-PLAN-systems.md l.68; game-plan/ENEMIES-elites.md l.37; game-plan/ENEMIES-bosses.md l.184, l.187, l.223, l.231; game-plan/SOUND.md l.785, l.1471. No line names the tick a chest is seen. The pick is not against the plan.
+- src/scenes/level/model.ts: chestAfterDeath, chestsHeld, tickEvents, chestWaits, showChests, chestHidden, chestRing. src/scenes/level/bodies.ts: deadFightLastKeyTicks.
+- PICKS, each with its undo:
+  1. The tick: boss_death_hitstop_s + boss_death_fall_s - boss_death_key_s in ticks, and one (the first paler picture). Reason: ENEMIES-bosses.md l.223, l.231; src/world/bodies/big/big.ts deathStrength is whole at the fade's first tick. It is the painter's tick for 3 or 4 death keys (big.ts deathShares); for 5 or 6 keys 3 or 5 ticks before his, for 1 or 2 after it. Undo: the painter's word by look (asked of the giants' painter, 9:29 AM MT).
+  2. Which chests: source boss or war, where a body of a FIGHT form that a painter answers for is killed in the same tick. An elite's chest and one of a body no painter answers for: at the drop, as before. Undo: chestWaits.
+  3. The ring is born with the chest; a chest taken before it is shown lays none. Undo: chestRing at the drop.
+  4. Asked once, at the drop. A state resumed shows its chests at once.
+  5. The floors' builder's lent file is not carried in my line (his line stands 35 commits over main; the same file in two lines clashes at the join). He turned it in 5afef45c7c7592d089a02c91df5d225a65a76bdd.
+  Undo of the whole: SceneModel.chestAfterDeath off.
+- MEASURED on the tree of 13f722a8: chest-after-death.test.ts 12 passed of 12; the floors' builder's tests/world/floors/giant-chest-after-fall.test.ts of e645f3c4 laid in the tree and taken out (GIANT_CHEST=all, replays/la1-1-none-seed-0.json): GREEN passed; ROW A turned (0 of the 74 steps before the fade have the chest; kill step 21558, tick 21319; fade step 21632, tick 21373); bed b passed; bed a failed at its last expect (21 steps with no chest), since withdrawn by him (3188c519). 91 files of tests/scenes/level and tests/app that name a chest or a dead body, with tests/world/bodies/big/death-fade.test.ts: 91 passed; 567 passed, 1 skipped; exit 0; tsc 0. Before the one tick was added: the wide set with 4 files of tests/app, 480 files passed, 2 skipped; 5,878 passed, 5 expected fail, 17 skipped; exit 0.
+- THE BOUND ("a chest that the knight can take must be seen"): the rules let it be taken before it is shown (src/sim/field/index.ts l.968-972). Said to rider_field_builder at 9:29 AM MT. RULED by the lead's sc174: the rules do not touch such a chest before the step the scene first shows it; the field's builder builds it.
+- A player sees: a giant or a boss dies, stands, flinches and falls with no chest at his boots; as his last picture pales the chest and its ring come.
+
+(3) THE SHEET OF PIECE (b) (the sparks and the death bursts with their body). DEV dff2703dc56a2e94094cf51304b9a737a7bc1706: src/scenes/level/dev/spark-order-still.mjs; src/scenes/level/dev/dev.ts (sparksLieAs, sparkMoment, placePx).
+- out/work/scene/sparks/SHEET-sparks.png (scratch, sent with the mail; 808 by 1624; sha256 db35ef9cf933f2f8...). Four rows, left BEFORE (sparksLie onTop), right AFTER (withBody), each cut 400 by 400 px of the window, no scaling: wide 1920 by 1080 cut; wide crowd; phoneUpright 1179 by 2556 cut; phoneUpright crowd. LA1.1, seed 1, the dev rider, the knight kept alive, software drawing.
+- MEASURED: wide cut tick 4365, 1,598 px differ, most 41 a channel; wide crowd tick 11504, 1,225 px, most 82; phone cut tick 3985, 1,576 px, most 179; phone crowd tick 8797, 3,326 px, most 234.
+- MEASURED: no step of 40,000 lists the Greatsword's shape over the spark of its blow: wide 359 hits inside a live shape, phone 392; the sector is listed under every body (place 5 of the list, the first body 7), before and after alike.
+- LOOKED AT at true size. What a fresh eye would fault:
+  1. The cut: before and after read the same at a glance. On the phone the foe's white drop over its head lies over the spark after, under it before. On the computer I see no change by eye.
+  2. The cut's white lies over the struck hound's legs in both pictures. Not of piece (b); whose it is: UNKNOWN.
+  3. The crowd, phone: after, the burst's streaks end at the outline of the hound that stands in front; the burst reads smaller by those streaks.
+  4. The crowd, computer: after, the hound in front is whole; before, the burst's pale dust lay over its back. The blood upward is the same.
+  5. Not on a still: a spark whose body walks behind another goes under it part way through its life.
+- Not called finished; the lead looks.
+
+(4) PICKS ON ROWS NAMED TO ME.
+- O2150 (the hard cut of the Censer's smoke at a lane's edge): left as it is. Reason: game-plan/BALANCE-weapons.md l.1210 dims inside the mark as painted; a feather would leave whole smoke over the mark's edge. Undo and its cost: the keeper's row O1485 (Phase 3).
+- O2577: waits on the app's call of setCovered (`standing`).
+- O2652: not the scene's; setCovered moves no camera; the view is the rules' under base.hudTop. Said to the app's builder and the keeper, 9:31 AM MT.
+- O825: lent to floor reader 5 with my yes (8:59 AM MT); his head 6a74e41fc7b2608dc23035987dbec1957785532a (src/scenes/level/footprint.ts). Not run by me.
+- O2290: floor reader 5's holding test 74ff6236ee0122bb6ad35d38cf024c3c062dc7db. Whether it is a fault: not yet read.
+- tests/scenes/level/lane-read.ts backOf: the boss builder's 0fbaa7767536c2e7239ac8889242047f4563bfd1, my yes (9:20 AM MT), read against footprint.ts keptLane.
+- O2656: built (c97e4de9, d9768ad1); floor reader 4 stopped. O407 lent to floor reader 4 for a failing test (9:49 AM MT).
+- tests/scenes/level/gate-leaving-game.test.ts: my bytes (blob 31400c03) named to the floors' builder for his turn (sc174).
+
+NOT RUN: the whole test list, the pipeline, the packer, paint, the build, a ride of the page beyond the sheet's.
+
+
 ## FX57: THE STORM'S SCAN UNDER THE KNIGHT (a, O2676); A FOE'S SPARK AND THE BURST OF ITS DEATH LIE WITH THEIR BODY (b, O2677); THE MAELSTROM'S RINGS UNDER THE MARKS (O2692) (written Dec 10, 2026, 8:23 AM MT by the machine's clock)
 
 Asked: the lead's fx57 of Dec 10, 7:06 AM MT, as the effects' painter gives it in his mail of 7:07 AM MT, rows (a) and (b); the lead's sc172 of 7:54 AM MT, point (2).
