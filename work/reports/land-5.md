@@ -5,6 +5,13 @@ written. MEASURED means I ran it and read the output; STATED means a line of the
 of my own probe that no test holds; UNKNOWN means neither. No look is judged here: no painted look of Land 5
 is called finished (the lead's guard of Dec 9).
 
+## The pace cure of a lord's helpers, merged under this line (written 9:07 PM MT, Dec 9, 2026)
+
+- WHAT: 915f2457ccd296e87f90fb25544eb339017823c6 (the keeper's row O2434; a lord's helper is held back from a tell and paces: src/sim/boss/lords/frame.ts, seam.ts and three test files of tests/sim/boss/lords/) is merged under agent/land-5 by the lead's word ld5j of 8:59 PM MT, no rebase. Its own message says HELD, NOT HANDED: that was written before the lead ruled O2434 (ld5g, 6:26 PM MT) and the contract's builder said yes to the three words it writes (6:30 and 6:50 PM MT); nothing holds it now.
+- MEASURED on the merged tree: tests/sim/boss/lords, 8:59:51 to 9:02:10 PM MT: 95 files, 94 passed, 1 skipped (live-shape.measure.test.ts, 8 tests); 1454 tests, 1435 passed, 19 skipped (those 8 and 11 of lord-ride-by-play.test.ts), 0 failed. tests/lands/la5 and tests/tools/skips.test.ts, 9:02:17 to 9:07:11 PM MT: 14 files passed, 337 tests, 335 passed, 2 expected fail (D5, twice), 0 failed, 0 skipped. node tools/skips.mjs --check exit 0 (147 rows). tsc --noEmit: 75 errors, every one in tests/world/ (no assets-src in this clone).
+- NOT RUN: the whole npm test, the build, tests/world, tests/capture/players-ride.test.ts (NOT PLAYED: the cure moves what a lord's helpers do, so a stored ride that reaches a lord may move; none is made anew).
+- Land 7's EXPECTED FAIL D2 names this cure; its mark and row stand in Land 7's head, not in this one (R53: the land takes them out over the cure).
+
 ## The six boss cards, clause by clause on rides (written 8:40 PM MT, Dec 9, 2026)
 
 - THE TEST: tests/lands/la5/boss-cards.ts (the clauses, read from the card's own cells in the data: Kit card, Mark, Recovery poses; and the signatures' lines by their settings), five ride files boss-cards-ride-1 to 5 (one level a file, side by side), boss-cards-cover.test.ts (the rides show every card in both its forms; every ride has its file), on the watch tests/lands/la5/boss-watch.ts. The rides are picked from the data's table of the land's levels: LA5.3, LA5.7, LA5.8, LA5.4, LA5.5, each ridden once from its first step to the end of the last fight asked for. One clause, one test, on every fight of the card: 255 clause tests and 4 of the cover.
