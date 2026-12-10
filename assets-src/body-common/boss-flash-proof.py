@@ -28,6 +28,12 @@ is the level's own: on that head a white sweep of the knight's blow crosses the 
 not flag, and by the plain count of white pixels it read as a flash of the boss. The white of the level in the box
 is written to the record beside (`whiteNotOfTheFlash`). Of Flashing off itself this count is nought by its making:
 what holds off is 2c (no flash laid where on lays one) and its own frames on the sheet.
+WHITE BESIDE THE FLAG (Dec 10, 2026, on main 57b00891, the measure made anew for the keeper's row O1448): the white
+of a blow is now paler under Flashing off than under on, so the count above leaves a part of it standing with
+Flashing on (step 14938 of this ride, 1.1 percent of the box; the script first stopped there). In a frame the scene
+does not flag, where the whole white and the game's own way are one picture pixel for pixel, no painter of a body
+has laid a hit's look: the white there is another painter's. It is counted to no way and written to the record
+(`whiteNotOfTheFlash.besideTheFlag`). In a flagged frame nothing is counted out by this.
 Writes assets-src/body-common/proof/boss-flash.json (tests/world/bodies/boss-flash.test.ts holds it) and one sheet.
 The sizes below are the sheet's own, none a number of the game.
 """
@@ -146,6 +152,12 @@ def main():
     white = {way: [float(laid[way][i].mean()) for i in range(hz)] for way in WAYS}
     level = [float(plain['off'][i].mean()) for i in range(hz)]
     stands = {way: [x >= SEEN for x in white[way]] for way in WAYS}
+    # WHITE BESIDE THE FLAG: no flag, the two ways one picture pixel for pixel, yet white with Flashing on: not a hit's look
+    same = [bool((pics['built'][i] == pics['white'][i]).all()) for i in range(hz)]
+    beside = [stands['white'][i] and not flags[i] and same[i] for i in range(hz)]
+    beside_most = max([white['white'][i] for i in range(hz) if beside[i]], default=0.0)
+    for way in ('white', 'built'):
+        stands[way] = [stands[way][i] and not beside[i] for i in range(hz)]
     # 1. the pixels and the flag say one thing of the whole white
     if stands['white'] != flags:
         sys.exit(f"STOPPED: under the whole white the boss is white in the frames {[first + i for i in range(hz) if stands['white'][i]]}, the scene flags {[first + i for i in range(hz) if flags[i]]}")
@@ -192,7 +204,7 @@ def main():
         facts[way] = {
             'lever': w['lever'], 'flashing': w['flashing'], 'framesAsBuilt': as_built[way], 'flaggedFramesAsBuilt': as_built_flagged[way], 'fightSteps': w['steps'], 'fightStepsFlagged': w['shown'], 'fightShare': round(w['share'], 4), 'fullestSecond': w['fullestSecond'],
             'secondFlagged': sum(let[way]), 'secondFramesWhite': sum(stands[way]),
-            'whiteShareMost': round(max(white[way]), 4), 'spreadInShapeLeast': round(min(spread[way]), 4), 'spreadInShapeMost': round(max(spread[way]), 4),
+            'whiteShareMost': round(max(white[way][i] for i in range(hz) if not beside[i]), 4), 'spreadInShapeLeast': round(min(spread[way]), 4), 'spreadInShapeMost': round(max(spread[way]), 4),
         }
     if not facts['white']['spreadInShapeMost'] < facts['built']['spreadInShapeLeast']:
         sys.exit('STOPPED: the capped pulse leaves no more of the picture inside the shape than the whole white')
@@ -243,6 +255,8 @@ def main():
         "WHAT A FRESH EYE WOULD FAULT as built, by the kinds of kit/FAULTS.md (the painter's word, no measure): `flicker or pop`, milder: a pale wash comes and goes on him as often as the white did, three frames at a time. In these frames the knight on his horse stands over the boss, so part of his shape is hidden by the knight in both ways alike.",
         (f"A WHITE THAT IS NOT THE BOSS'S: in the steps {first + min(i for i in range(hz) if level[i] >= SEEN)} to {first + max(i for i in range(hz) if level[i] >= SEEN)} a white sweep of the knight's blow crosses the box (at most {100 * max(level):.1f} percent of it white, with Flashing off too). It is counted out of every way: a pixel is the flash's white where it is white in the frame and not white in the frame of Flashing off at the same step."
          if any(x >= SEEN for x in level) else "No other white of the level reaches 1 percent of the box in this second; a pixel is the flash's white where it is white in the frame and not white in the frame of Flashing off at the same step."),
+        (f"WHITE BESIDE THE FLAG: in {sum(beside)} of the {hz} frames (step {', '.join(str(first + i) for i in range(hz) if beside[i])}) the white of a blow, paler under Flashing off, stands at {100 * beside_most:.1f} percent of the box with Flashing on. The scene flags none of them and the two ways are one picture there pixel for pixel: no hit's look, counted to no way."
+         if any(beside) else "No white stands with Flashing on in a frame the scene does not flag."),
         "THE SHEET'S FLOOR is land 1's painted floor as the game draws it. The script stops where the white frames of the lever are not the flagged frames, where the two ways differ in a frame with no flag, where the boss is white in a frame as built or under reduced or off, where a flagged frame as built is the whole white's, or where off is on's picture in every flagged frame. No comparison set holds an approved key of a boss at a hit: no picture here carries a number of the look.",
         STATUS,
     ]
@@ -263,7 +277,9 @@ def main():
         'blownFromL': BLOWN_L, 'seen': SEEN,
         'colours': {'cappedPulse': hexa(said['pulse']), 'wholeShapeMeasured': hexa(whole_rgb), 'wholeShapeShare': whole_share},
         'whiteNotOfTheFlash': {'what': 'white in the frame of Flashing off at the same step: the level\'s own, counted out of every way',
-                               'shareMost': round(max(level), 4), 'steps': [first + i for i in range(hz) if level[i] >= SEEN]},
+                               'shareMost': round(max(level), 4), 'steps': [first + i for i in range(hz) if level[i] >= SEEN],
+                               'besideTheFlag': {'what': 'white with Flashing on and not with it off, in a frame the scene does not flag where the whole white and the game\'s own way are one picture pixel for pixel: another painter\'s, counted to no way',
+                                                 'shareMost': round(beside_most, 4), 'steps': [first + i for i in range(hz) if beside[i]]}},
         'theSecond': {way: said['ways'][way]['theSecond'] for way in WAYS}, 'ways': facts, 'sheet': file,
     }
     json.dump(record, open(os.path.join(PROOF, 'boss-flash.json'), 'w'), indent=1)
