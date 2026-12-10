@@ -767,6 +767,32 @@ describe('Loose Drum: the Titan it strikes (l.57; ENEMIES-bosses.md l.161)', () 
     expect(events(f, 'bossOpen')).toHaveLength(opens + 1);
   });
 
+  it('a drum that strikes on the tick the loop\'s opening ends: the stagger begins on it and the Titan stands open on, ONE stretch of open, with no `bossOpen` on that tick and one false as the stagger ends', () => {
+    const f = titan();
+    smashed(f);
+    until(f, () => own(f).phase === 'opening' && own(f).until - f.state.clock.tick <= 2, 'two ticks before the opening ends');
+    const end = own(f).until;
+    const opens = events(f, 'bossOpen').length;
+    expect(f.state.boss!.open).toBe(true);
+    // The push takes a tick; the drum breaks on the Titan on the tick after: the tick the opening is over.
+    const at = strikes(f);
+    expect(at).toBe(end);
+    staggered(f);
+    // The opening ended and the stagger began on one tick (the lead's en20 of Dec 9, 2026: "one bossOpen true
+    // at the start of a stretch of open and one false at its end, none between while state.boss.open stays
+    // true"): nothing was sent on it.
+    expect(events(f, 'bossOpen')).toHaveLength(opens);
+    const stop = at + staggerTicks(f);
+    expect(f.state.boss!.openUntil).toBe(stop);
+    until(f, () => f.state.clock.tick === stop - 1, 'the last tick of the stagger');
+    expect(f.state.boss!.open).toBe(true);
+    expect(events(f, 'bossOpen')).toHaveLength(opens);
+    tick(f);
+    expect(f.state.boss!.open).toBe(false);
+    const sent = events(f, 'bossOpen').slice(opens);
+    expect(sent.map((e) => (e.type === 'bossOpen' ? [e.open, e.tick] : []))).toEqual([[false, stop]]);
+  });
+
   it('in the open recovery of the Overhead Smash: open to the later end, the times not added, and the rest and then the Quake Stomp follow, the Quake Stomp played', () => {
     const f = titan();
     smashed(f);

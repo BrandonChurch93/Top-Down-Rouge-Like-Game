@@ -246,11 +246,45 @@ export function own(f: BossFixture): BossOwn {
   return bossOwn(f.state.boss!);
 }
 
-/** One world tick as the boss sees it: the clock moves on, step 6 calls boss.move and the field ends its barriers. */
+/**
+ * One world tick as the boss sees it: the clock moves on, step 6 calls boss.move and the field ends its barriers.
+ * EVERY TICK OF EVERY TEST ON THIS FIXTURE IS HELD TO ONE STRETCH OF OPEN (`oneBossOpenATick`).
+ */
 export function tick(f: BossFixture): void {
+  const heard = f.ctx.events.length;
   f.state.clock.tick += 1;
   boss.move(f.state, f.ctx);
   fieldStep(f);
+  oneBossOpenATick(f, heard);
+}
+
+/**
+ * ONE STRETCH OF OPEN (the lead's en20 of Dec 9, 2026, 7:35 PM MT: "one bossOpen true at the start of a stretch
+ * of open and one false at its end, none between while state.boss.open stays true"; the sound asks the open
+ * cue at each true, src/sound/signals.ts). Held of what one tick of the boss sent, the events from `heard`
+ * on: at most one `bossOpen`, and where one was sent and its fight still stands, the fight's `open` is what
+ * it said. A tick that breaks it throws, in whatever test rides it. What a test does to the boss beside the
+ * tick (a hit that kills it in its opening) is not read here.
+ * HELD OF A GIANT AND A BREAKER, whose one writer is the frame's (src/sim/boss/index.ts, setOpen). A role
+ * writes its own (src/sim/boss/role.ts, the roles builder's): a fight a role runs is not read here. Found
+ * with this guard over every fight, Dec 9, 2026: the Bombardier sends false and true on one tick (LA6.1 the
+ * Twin Forge-Wardens, tick 981 of the fixture; LA3.6 the stronger Marsh-Gas Ferryman, tick 1185; a fight of
+ * land 3, tick 731), named to the roles builder. To hold the roles too: drop the line of `kind`.
+ */
+function oneBossOpenATick(f: BossFixture, heard: number): void {
+  const sent: { fight: number; open: boolean }[] = [];
+  for (let i = heard; i < f.ctx.events.length; i++) {
+    const e = f.ctx.events[i]!;
+    if (e.type === 'bossOpen') sent.push({ fight: e.fight, open: e.open });
+  }
+  if (sent.length === 0) return;
+  const fight = f.state.boss;
+  if (fight !== null && bossOwn(fight).kind === 'role') return;
+  const said = sent.map((e) => `${e.open} (fight ${e.fight})`).join(', ');
+  if (sent.length > 1) throw new Error(`one stretch of open: tick ${f.state.clock.tick} carries ${sent.length} bossOpen: ${said}`);
+  if (fight !== null && fight.fight === sent[0]!.fight && fight.open !== sent[0]!.open) {
+    throw new Error(`one stretch of open: tick ${f.state.clock.tick} sent bossOpen ${said} and the fight's open is ${fight.open}`);
+  }
 }
 
 /**
