@@ -8,6 +8,36 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 10, 2026, 1:18 PM MT, ROW O1242: THE ICE OVER A MARK, THE TURN'S RECORD ANEW AND THE WINDOWS. Over 0ada503b. Working minutes 10294. Takes none (ice: 3 made, 0 kept).
+
+THE ROW, MY PICK (rule 24 (6)): O1242, owed "the iPad and the two phones on the turn's sheet". It waits on no take.
+
+FILES: assets-src/body-ice/turn-proof.py; assets-src/body-ice/proof/turn-measures.json; the sheet in proof/ (the old one of main f66c178e removed); tests/world/bodies/ice-turn-proof.test.ts.
+
+MEASURED by `node src/world/bodies/dev/ice-turn.mjs` on 0ada503b, alone, niced, 12:33 to 12:55 PM MT, exit 0 (the record before was of Dec 5, 9 rides):
+- 23 stored rides, 23 end as stored, 0 refused.
+- 86,189 held body ticks; 809 with the ice over a mark; 7 turns (4 to the pale look, 3 back).
+- the most turns in one tick: 2 of 3 held, judged/la1-5-none-seed-20261206-phone-upright.json, tick 31250, 0 to pale, 2 back. No whole pack turns in one tick.
+- by the window a ride was made in: computer 11 rides, 0 turns; iPad 4 rides, 0 turns; sideways phone 3 rides, 0 turns; upright phone 5 rides, 7 turns.
+- the fallback's known fault: 94 held body ticks pale by a drawn missile alone.
+- NOT IN THE MEASURE: replays/la7-5-all-seed-0.json, 6,330 held body ticks of bodies no painter of this folder paints.
+
+THE SHEET (JPEG 92, 2258x1846, 1,344,889 B, legend on it, the game's own floor and marks): the pair of tick 31249 and 31250, upright phone at 100 percent, the two bodies that turned at 400 percent. The script proved the stills differ (2,905,717 px).
+
+WHAT THE ROW STILL OWES: nothing I can make. A stored ride is played in its own window only (src/world/bodies/dev/ice-turn-still.mjs l.26 to l.30). In the computer, the iPad and the sideways phone no stored ride holds a turn, so no pair exists there; the sheet says so by window. A new ride with a turn in those windows is a stored ride: beyond my piece.
+
+PICKS (rule 24 (1)):
+1. turn-proof.py names the window of the ride of the pair (it said "wide" by hand) and stops where the stills are of another window.
+2. turn-proof.py lays a line BY THE WINDOW A RIDE WAS MADE IN, and a line NOT IN THE MEASURE; it stops where a ride of land 1 holds a held body this folder does not paint.
+3. ice-turn-proof.test.ts l.45: heldNotPainted is 0 on every ride of land 1 (by the file's name); before, on every ride. Reason: the ride of land 7 is new since Dec 5 and its bodies are not this folder's.
+
+A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+- flicker or pop: two clusters of ice stand at once on the tick the mark ends (the switch is at once both ways, by the lead's ruling of Dec 4, 4:12 PM MT).
+- one thing reads as another: under the mark the two held Gargoyle Hounds, in the ice's colour with no cluster, read as pale bodies and not as frozen ones.
+NOT LOOKED AT: motion; the other 5 turns of the upright phone's rides.
+
+A WORKING LOOK, not called finished. MANIFEST and dev/rides: not touched.
+
 ## Dec 10, 2026, 12:21 PM MT, ROW O1534: THE ELITE OGRE-KNIGHT, TWO SHEETS AND THE ARMOUR'S MEASURE. Over 27d1494b. Working minutes 10236. Takes none (his: 6 made, 4 kept).
 
 THE ROW, MY PICK (rule 24 (6)): O1534, it waits on no take. Owed: a sheet at the iPad and the sideways phone; the armour's mean colour in EN1-3, EN11-1 and the built walk key, "a measure and no cure" (the lead, Dec 5, 5:32 AM MT, (d)).

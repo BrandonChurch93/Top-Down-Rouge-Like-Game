@@ -26,6 +26,9 @@ const M = JSON.parse(readFileSync(resolve(PROOF, 'turn-measures.json'), 'utf8'))
 };
 const sum = (of: (r: Ride) => number): number => M.rides.reduce((n, r) => n + of(r), 0);
 
+/** A stored ride of land 1, by its file's name: the land whose bodies this folder paints. A name of files, no number of the game. */
+const OWN_LAND = /\/la1-/;
+
 describe('THE ICE OVER A MARK, THE TURN ON THE STORED RIDES, MEASURED (assets-src/body-ice/proof/turn-measures.json)', () => {
   it('the measure is by the scene\'s own word: a sink with `markOver` (a box of the ground), the fallback by places beside it', () => {
     expect(M.by ?? '').toMatch(/^markOver/);
@@ -42,8 +45,11 @@ describe('THE ICE OVER A MARK, THE TURN ON THE STORED RIDES, MEASURED (assets-sr
     expect(M.refused).toHaveLength(0);
     for (const r of M.rides) {
       expect(r.stored, r.ride).toBe(true);
-      expect(r.heldNotPainted, r.ride).toBe(0);
+      // a ride of land 1 holds no held body that this folder does not paint; a ride of another land may: those body
+      // ticks are counted (heldNotPainted), said on the sheet and are no part of the measure
+      if (OWN_LAND.test(r.ride)) expect(r.heldNotPainted, r.ride).toBe(0);
     }
+    expect(M.rides.some((r) => OWN_LAND.test(r.ride))).toBe(true);
     expect(sum((r) => r.heldBodyTicks)).toBeGreaterThan(0);
     const most = M.mostTurnsInOneTick;
     expect(most).not.toBeNull();
