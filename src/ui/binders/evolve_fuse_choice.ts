@@ -8,12 +8,18 @@ import type { DataId, State } from '../../sim/contract/index';
 import { bindHud, each, kids, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
+import { layLights } from '../change-light';
+import { layPlainRule } from '../plain-rule';
+import { layPointedRules } from '../pointed-rule';
 import { hasWords, nameOf } from '../words';
 import { chestOf, itemName } from './chest';
+import { badgeFit } from './g2/badge-plate';
 
 export const screens = ['evolve_fuse_choice'] as const;
 
 const KEY_TITLE = 'run.chest.choice_title_';
+/** The name the carried files give the hair line over a card's closing line. */
+const RULE = 'rule';
 const KEY_CLOSES = ['run.chest.choice_closes', 'run.chest.choice_closes_both', 'run.chest.choice_closes_fusion', 'run.chest.choice_keeps_fusion'];
 
 /** A change a chest can offer, read from the data by the id of what it makes. */
@@ -97,8 +103,12 @@ export function bindChange(card: LayoutElement, change: Change, state: State, ch
       // STAND-IN (ui.mount-cue): the stage a change gives the mount is the weapons' to tell and the state names
       // no stage to come, so the sample's cue is taken off rather than shown as this change's.
       if (inner.name.startsWith('mount cue')) { inner.hidden = true; continue; }
-      // The picture of what is made, by the file's own way of naming it.
-      if (inner.picture !== undefined) inner.picture = inner.picture.replace(/[^/]+(?=\.\w+$)/, change.into);
+      // The picture of what is made, by the file's own way of naming it. Where the file cut the planning's
+      // picture to fit a small box (its `crop`, counted in that picture's pixels; the sideways phone), the cut is
+      // taken off: the site holds what is made as a file of its own, which is drawn whole in the same box, so the
+      // card shows the picture and not a bare plate. PICK (game-plan/SCREENS-run.md, Screen 21, read with LR495:
+      // each card shows what the change makes): the item's own file whole, as every other window's card draws it.
+      if (inner.picture !== undefined) { inner.picture = inner.picture.replace(/[^/]+(?=\.\w+$)/, change.into); delete inner.crop; }
       if (inner.name_id !== undefined) setText(inner, changeName(change));
       else if (inner.text_key === undefined) continue;
       else if (inner.text_key.startsWith('run.chest.choice_badge_')) inner.text_key = `run.chest.choice_badge_${change.kind}`;
@@ -109,13 +119,21 @@ export function bindChange(card: LayoutElement, change: Change, state: State, ch
         inner.hidden = true;
         // The rule that sets the line apart goes with it.
         const before = parts[i - 1];
-        if (inner === el && before !== undefined && before.name === 'rule') before.hidden = true;
+        if (inner === el && before !== undefined && before.name === RULE) before.hidden = true;
       }
     }
   });
 }
 
 export const bind: Binder = (elements, { state }) => {
+  // The rule under the title (the look sample's line 145): the files lay it by code, two hair lines and a
+  // diamond; it is the kit's pointed rule, arm, star, arm mirrored, in the same box (src/ui/pointed-rule.ts).
+  // Laid before all else, so that a file shown with no run on hand wears it too.
+  layPointedRules(elements);
+  // The rule over a card's closing line (the look sample's line 146; src/ui/plain-rule.ts): the kit's plain rule
+  // in the place of the file's hair line by code. With a run and with none, and before a line's fate is told, so
+  // that a rule that goes with its line goes as the kit's piece too.
+  for (const card of [...each(elements)].filter(isCard)) for (const el of each([card])) if (el.name === RULE) layPlainRule(el);
   if (state === null) return;
   bindHud(elements, state);
   const overlay = chestOf(state);
@@ -123,6 +141,7 @@ export const bind: Binder = (elements, { state }) => {
   const changes = overlay.choices.map(changeOf);
   const known = changes.filter((c): c is Change => c !== null);
   for (const el of each(elements)) if (el.text_key?.startsWith(KEY_TITLE) === true) el.text_key = titleKey(known);
+  const fitBadges = badgeFit(elements);
 
   // The cards of the file, in its order. A file too narrow for whole cards names a card twice: once in the row
   // of cards, once as the words set apart; the second is the same choice's, and a press on it is the same press.
@@ -137,6 +156,9 @@ export const bind: Binder = (elements, { state }) => {
     const change = changes[at];
     if (change === undefined || change === null) { card.hidden = true; continue; }
     bindChange(card, change, state, overlay.choices);
+    // The light behind what the change makes (the look sample's line 147; src/ui/change-light.ts): under every
+    // picture the card still shows, so not under a cue's that was taken off above.
+    layLights(card);
     card.control = `card:${at}`;
   }
   // The new names are given last, so that a file's own two names of one card were still told apart above.
@@ -145,4 +167,6 @@ export const bind: Binder = (elements, { state }) => {
     const id = at === undefined ? undefined : overlay.choices[at];
     if (id !== undefined) card.name = `card ${id}`;
   }
+  // A badge is as wide as the file composes the badge of the word it now says (row CP2; src/ui/binders/g2/badge-plate.ts).
+  fitBadges(elements);
 };

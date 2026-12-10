@@ -2446,6 +2446,7 @@
     "menu.common.continue": "CONTINUE",
     "menu.credits.title": "CREDITS",
     "menu.credits.to_map": "WORLD MAP",
+    "menu.end_run.receipt": "Run ended. {amount} gold kept.",
     "menu.ending.title": "DUSK KNIGHT",
     "menu.fault.back_title": "BACK TO TITLE",
     "menu.fault.head": "THE RIDE STOPPED",

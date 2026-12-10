@@ -53,7 +53,7 @@ import { GLAMOUR_RULE } from '../../../../src/sim/enemies/glamour';
 import { enemyById } from '../../../../src/sim/index';
 import { TEST_WEAPON } from '../../boss/helpers';
 import { BED_SEEDS } from '../../integration/bed';
-import { idByName, rulesOf } from './bed';
+import { idByName, restsOf, rulesOf } from './bed';
 import { REAL_LOOP_MS, VETERAN_FROM, all, his, levelsOf, names, probe, rideTo, said } from './real-loop';
 
 describe('the sixteen named elites on the real loop: each plays both of his cards in a level of his own land, and leaves the ground as his cards say', () => {
@@ -97,7 +97,9 @@ describe('the sixteen named elites on the real loop: each plays both of his card
             if (h.own['elite'] === true) expect(headings, `${level}: the card of his ${String(h.own['form'])} "${h.attack}" (tick ${tick})`).toContain(h.card);
             else {
               expect(h.own['rest'] === true || h.own['rule'] === GLAMOUR_RULE, `${level}: a thing with his number the hand did not lay is a rule's rest or the Glamour's: "${h.attack}" (tick ${tick})`).toBe(true);
-              expect(rules, `${level}: the rule it is of (tick ${tick})`).toContain(h.own['rest'] === true ? h.attack : h.own['rule']);
+              // A rest is of a rule or of an own patch of his cards (./bed.ts restsOf: the Witch's glyph rests under its own name).
+              if (h.own['rest'] === true) expect(restsOf(cards), `${level}: what the rest is of (tick ${tick})`).toContain(h.attack);
+              else expect(rules, `${level}: the rule it is of (tick ${tick})`).toContain(h.own['rule']);
             }
           }
         };

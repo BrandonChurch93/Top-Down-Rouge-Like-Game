@@ -11,6 +11,7 @@ import { decodePng } from '../../tools/lib/png.mjs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { STALL_WATCH, stallsHeld, stallsSum } from './stall-watch.mjs';
+import { trueWindow } from './true-window.mjs';
 
 const stills = process.argv.includes('stills');
 const boundToo = process.argv.includes('bound');
@@ -67,6 +68,50 @@ const packsAt = at('dist', 'assets');
 const packs = existsSync(packsAt) ? readdirSync(packsAt).filter((d) => existsSync(`${packsAt}/${d}/pack.json`)) : [];
 if (stills) mkdirSync(out, { recursive: true });
 
+/**
+ * THE LIVE PAGE'S WINDOW (row O2088). The live page reads no window's name from its address (src/app/mode.ts:
+ * "Never read in `live`"): it lays the window the browser gives it. The live parts here open A COMPUTER'S
+ * WINDOW smaller than the judged one, so the page lays the computer's family under a scale, and they prove
+ * nothing of the iPad or of a phone. PICK (row O2088; the plan names no window for a live check): the smaller
+ * window is kept, since it proves the pointer and the layout under a scale; the judged windows as their
+ * devices open them are tests/app/hand-page-check.mjs, title-chunk-check.mjs, hand-show-check.mjs,
+ * pointer-ride-check.mjs and way-back-check.mjs. The line says the family and the scale the page lays.
+ */
+async function liveLays(page, tag) {
+  const laid = await page.evaluate(() => { const l = window.game.layout(); return { family: l.family, scale: l.scale, width: window.innerWidth, height: window.innerHeight }; }).catch(() => null);
+  const family = trueWindow(windows[0][0]).family;
+  say(laid !== null && laid.family === family, `${tag}: the live page lays the family of a computer's window, ${family}, in a window of the browser's own (${JSON.stringify(laid)})`);
+}
+
+/**
+ * A PAUSE THE PAGE LAYS ON ITSELF IS RESUMED, AND COUNTED, in the parts that ride by the page's own clock and
+ * wait for the rules to go on (menus, mouse, face). A picture drawn in software may pass the plan's stall line
+ * (game-plan/BALANCE-feel.md l.412) and the page then pauses the ride itself (src/app/core.ts,
+ * RunFacts.selfPause); under that Pause the rules take no step. MEASURED Dec 8, 2026, 8:19 PM MT, in the whole
+ * check on 47049215: in `menus` the page paused itself at tick 40 on a picture of 517 ms (its own code 38 ms),
+ * the knight never fell and four lines went red. The watch is put in the page before its own code; at every
+ * picture it resumes a Pause that is the page's own and no other (a Pause the player or the check pressed has
+ * no selfPause and is not touched), as tests/app/hand-page-check.mjs does. The stalls themselves are still
+ * counted and judged by tests/app/stall-watch.mjs: a Pause on a picture of the page's own making stays red.
+ */
+const OWN_PAUSE_WATCH = `(() => {
+  window.__ownResumed = 0;
+  const raf = (fn) => (window.__watchRaf ?? requestAnimationFrame)(fn);
+  const look = () => {
+    try {
+      const g = window.game;
+      if (g && g.state && g.state() !== null && g.screen().id === 'pause' && (g.core.ui().selfPause ?? null) !== null && g.pressControl('run.pause.resume')) window.__ownResumed += 1;
+    } catch { /* the page is not up yet */ }
+    raf(look);
+  };
+  raf(look);
+})()`;
+/** The line that says how often the watch resumed the page's own Pause in a part. */
+async function ownResumed(page, tag) {
+  const times = await page.evaluate(() => window.__ownResumed ?? null).catch(() => null);
+  console.log(`page-check: NOTE  ${tag}: the page paused itself on a stalled picture and was resumed by the check ${times} times (software drawing)`);
+}
+
 async function still(page, name) {
   if (!stills) return;
   const url = await page.evaluate(async () => { await window.game.draw(); return document.getElementById('stage').toDataURL('image/png'); });
@@ -89,6 +134,10 @@ try {
     });
     say(!opened.fault && opened.screen.id === 'title' && opened.layout.widthPx === size.width && opened.layout.heightPx === size.height && opened.controls > 0,
       `${name}: opens on ${JSON.stringify(opened).slice(0, 260)}`);
+    // THE FAMILY OF THE WINDOW NAMED (row O2088). The driven page lays a named window as its reference shape
+    // (src/ui/window-rule.ts, referenceWindow), whatever the browser's own window is: so each of the judged
+    // windows is laid in its own family here, and the line says so (tests/app/true-window.mjs names the family).
+    say(!opened.fault && opened.layout.family === trueWindow(name).family, `${name}: the driven page lays the family of the window, ${trueWindow(name).family} (it lays ${opened.fault ? null : opened.layout.family})`);
     // WORLD BOOT (kit/REQUESTS.md R8): at boot no land is entered, the scene has been told a graphics quality, no load failed.
     say(!opened.fault && opened.world.level === null && typeof opened.world.quality === 'string' && typeof opened.world.flashing === 'string' && opened.world.faults.length === 0, `${name}: the painted world at boot: ${JSON.stringify(opened.world)}`);
     const loaded = await Promise.all(loads.splice(0));
@@ -215,7 +264,19 @@ try {
         ['pause_stats', async (g) => { g.pressControl('run.pause.tab_stats'); }],
         ['leave_prompt', async (g) => { g.pressControl('run.pause.leave'); g.advance(2); }],
         ['end_run_confirm', async (g) => { g.pressControl('run.pause.leave_end_btn'); g.advance(2); }],
-        ['defeat', async (g) => { g.pressControl('run.pause.leave_end_btn'); g.advance(2); }],
+        // THE STILL OF DEFEAT IS OF A REAL DEATH (the lead's ruling of Dec 9, 2026, 3:57 AM MT, (B) (v); End the run
+        // goes to the Main menu by the plan, game-plan/exact-rules l.113): the confirm is left and the Pause
+        // resumed (under it no hit lands), the last of the rider's health goes with no revive left by this
+        // check's hand, as tests/app/helpers.ts `toDefeat` has it under Node, and the ride is stepped past the
+        // death moment until Defeat stands.
+        ['defeat', async (g) => {
+          const limit = g.handLimitSteps();
+          for (let n = 0; g.state().run.pause !== null && n < limit; n++) { g.pressControl(g.controls().some((c) => c.id === 'run.pause.leave_cancel' && c.enabled) ? 'run.pause.leave_cancel' : 'run.pause.resume'); g.advance(1); }
+          const state = g.state();
+          state.rider.reviveLeft = 0;
+          state.rider.hp = 0;
+          for (let n = 0; g.screen().id !== 'defeat' && n < limit; n++) g.advance(1);
+        }],
         // Retry (the same level's Loadout, then RIDE OUT), then the field as it stands a while in (the scene of the level under the HUD).
         ['field', async (g) => { g.pressControl('run.result.retry'); if (g.screen().id === 'loadout') g.pressControl('menu.loadout.ride_out'); for (let s = 0; s < 20 && g.screen().id !== 'level_up'; s++) g.advance(60); if (g.screen().id === 'level_up') { g.pressControl('card:0'); g.advance(2); } g.advance(600); if (g.screen().id === 'level_up') { g.pressControl('card:0'); g.advance(30); } }],
         // The same run ridden to its end by this check's plain hand (it picks the first card and does not steer): the results of the route it ends by.
@@ -338,17 +399,22 @@ try {
       const limit = g.handLimitSteps();
       for (let n = 0; g.screen().id !== 'hud' && n < limit; n++) g.advance(1);
       g.advance(1);
+      // End the run goes to the Main menu (the lead's order of Dec 9, 2026, 12:53 AM MT, sa8 (3); exact-rules
+      // l.113): no ride stands after it, so its end is heard at the ending step, beside the page's own listener.
+      const heard = g.core.onStep;
+      let end = null;
+      g.core.onStep = (state, events) => { heard?.(state, events); for (const e of events) if (e.type === 'runEnded') end = { route: e.route, gold: e.bankedGold }; };
       for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { g.pressControl(id); g.advance(1); }
+      g.core.onStep = heard;
       await g.draw();
-      const end = g.state().run.end;
-      return { screen: g.screen().id, end: end === null ? null : { route: end.route, gold: end.bankedGold } };
+      return { screen: g.screen().id, ride: g.state() !== null, end };
     });
     // The save writes when the page's task ends (its asks are answered in turn): by the next call of the page it has.
     const after = await stored();
     const prefix = `${config().slug}.`;
-    say(fresh.id === 'title' && fresh.moment === 'first_ride' && ridden.end?.route === 'endRun' && after.keys.length > 0 && after.keys.every((k) => k.startsWith(prefix))
+    say(fresh.id === 'title' && fresh.moment === 'first_ride' && ridden.end?.route === 'endRun' && ridden.screen === 'main_menu' && ridden.ride === false && after.keys.length > 0 && after.keys.every((k) => k.startsWith(prefix))
       && after.account?.rides === 1 && after.account.receipts.length === 1 && after.account.receipts[0].route === ridden.end.route && after.account.receipts[0].gold === ridden.end.gold && after.account.gold === ridden.end.gold,
-      `save: a ride from the Title, ended, is settled in the page's storage under ${prefix}: ${JSON.stringify({ fresh, ridden, after }).slice(0, 500)}`);
+      `save: a ride from the Title, ended by End the run, leaves for Main and is settled in the page's storage under ${prefix}: ${JSON.stringify({ fresh, ridden, after }).slice(0, 500)}`);
 
     await page.goto(kept);
     const again = await opens();
@@ -363,6 +429,7 @@ try {
     await page.goto(`${site.url}?mode=live&window=${name}`);
     const liveOpens = await run(async () => { await window.showcase.ready; return window.game.screen(); });
     say(liveOpens.id === 'title' && liveOpens.moment === 'returning_main', `save: the live page reads the same profile: ${JSON.stringify(liveOpens)}`);
+    await liveLays(page, 'save');
     say(faults.length === 0, `save: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
 
     // The build's own composed banner views (CARRY 1; not approved), in the browser's own tabs and storage.
@@ -960,39 +1027,46 @@ try {
     }
   }
   // The scroll bar (LEAD-RULINGS.md l.391, LR304: "on touch it shows the place only and the list is dragged, and
-  // with a mouse the bar itself is dragged"): on a live screen with a list that scrolls, the thumb is found on the
-  // canvas by its own colour (styles.json `scrollbar.thumb`, its first), then dragged by a mouse, the track pressed,
-  // and the bar dragged by a finger. tests/ui/compose-scroll-bar.test.ts holds the composer's half.
+  // with a mouse the bar itself is dragged"): on a live screen with a list that scrolls, the thumb is found by
+  // the page's door `lists()` (src/app/list-boxes.ts, the lead's row O2251), then dragged by a mouse, the track
+  // pressed, and the bar dragged by a finger. tests/ui/compose-scroll-bar.test.ts holds the composer's half.
+  // UNTIL settings.173 the thumb was found on the canvas by its own flat colour (styles.json `scrollbar.thumb`);
+  // since then the thumb is the kit's picture `scroll.thumb` laid over that pill (src/ui/compose.ts `scrollBar`),
+  // so no run of that colour is left to find. What the canvas shows is still held: the thumb's middle is not the
+  // track's colour, and the page says the kit's picture is drawn in the thumb's place (`drawn`).
   if (only === null || only === 'bar') {
     const name = windows[0][0];
-    const gold = /#([0-9a-fA-F]{6})\b/.exec(JSON.parse(readFileSync(at('src', 'data', 'ui', 'styles.json'), 'utf8')).scrollbar.thumb)[1].toLowerCase();
-    const [goldR, goldG, goldB] = [0, 2, 4].map((i) => parseInt(gold.slice(i, i + 2), 16));
+    const KIT_THUMB = 'scroll.thumb';
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1, hasTouch: true });
     const page = await context.newPage();
     const faults = [];
     page.on('pageerror', (e) => faults.push(String(e.message)));
     await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
     await page.evaluate(async () => { await window.showcase.ready; });
-    /** The thumb on the canvas: the longest upright run of the thumb's own colour, in the canvas's px; and the canvas on the page. */
+    /**
+     * The thumb of the first list of the screen laid that carries a bar, by the page's door, in the canvas's px
+     * (`x` its middle, `y0` its top, `y1` its foot); the canvas on the page; whether the page draws the kit's
+     * picture there (`kit`); and the colour of the canvas at the thumb's middle and at the middle of the track
+     * free of it (`seen`, `bare`).
+     */
     const thumb = async () => {
-      const got = await page.evaluate(async () => {
+      const got = await page.evaluate(async (part) => {
         await window.game.draw();
         const c = document.getElementById('stage');
         const r = c.getBoundingClientRect();
-        return { url: c.toDataURL('image/png'), left: r.left, top: r.top, kx: r.width / c.width, ky: r.height / c.height };
-      });
+        const list = window.game.lists().find((l) => l.thumb !== undefined && l.bar !== undefined) ?? null;
+        return { list, drawn: window.game.drawn(part), url: c.toDataURL('image/png'), left: r.left, top: r.top, kx: r.width / c.width, ky: r.height / c.height };
+      }, KIT_THUMB);
+      if (got.list === null) return null;
+      const { thumb: t, bar } = got.list;
       const picture = decodePng(new Uint8Array(Buffer.from(got.url.split(',')[1], 'base64')));
-      let best = null;
-      for (let x = 0; x < picture.width; x++) {
-        let from = -1;
-        for (let y = 0; y <= picture.height; y++) {
-          const i = (y * picture.width + x) * 4;
-          const is = y < picture.height && picture.data[i] === goldR && picture.data[i + 1] === goldG && picture.data[i + 2] === goldB;
-          if (is && from < 0) from = y;
-          if (!is && from >= 0) { if (best === null || y - from > best.y1 - best.y0) best = { x, y0: from, y1: y }; from = -1; }
-        }
-      }
-      return best === null ? null : { ...best, page: (y) => ({ x: got.left + (best.x + 0.5) * got.kx, y: got.top + y * got.ky }), ky: got.ky };
+      const x = Math.floor(t.x + t.width / 2);
+      const hex = (y) => { const i = (Math.floor(y) * picture.width + x) * 4; return [0, 1, 2].map((k) => picture.data[i + k].toString(16).padStart(2, '0')).join(''); };
+      const above = t.y - bar.y;
+      const below = bar.y + bar.height - (t.y + t.height);
+      const bare = above < 1 && below < 1 ? null : hex(below >= above ? t.y + t.height + below / 2 : bar.y + above / 2);
+      const kit = got.drawn.some((d) => Math.abs(d.y - t.y) < 1e-6 && d.alpha > 0);
+      return { x, y0: t.y, y1: t.y + t.height, kit, seen: hex(t.y + t.height / 2), bare, list: got.list.name, page: (y) => ({ x: got.left + (x + 0.5) * got.kx, y: got.top + y * got.ky }), ky: got.ky };
     };
     // The first live screen moment with a thumb shorter than the screen is high.
     const moments = (await page.evaluate(() => window.game.moments())).filter((m) => ['codex_bestiary/', 'store/', 'settings/'].some((s) => m.startsWith(s)));
@@ -1004,7 +1078,8 @@ try {
       const t = await thumb();
       if (t !== null && t.y1 - t.y0 > 8) { found = { m, t }; break; }
     }
-    say(found !== null, `bar: a live screen with a list that scrolls shows its thumb in its own colour #${gold}: ${found === null ? `none among ${moments.length} moments` : `${found.m}, ${found.t.y1 - found.t.y0} px long at x ${found.t.x}, from y ${found.t.y0}`}`);
+    say(found !== null, `bar: a live screen with a list that scrolls names its thumb by the page's door: ${found === null ? `none among ${moments.length} moments` : `${found.m}, list ${found.t.list}, ${found.t.y1 - found.t.y0} px long at x ${found.t.x}, from y ${found.t.y0}`}`);
+    if (found !== null) say(found.t.kit && found.t.bare !== null && found.t.seen !== found.t.bare, `bar: the thumb is the kit's picture ${KIT_THUMB}, drawn in its place, and the canvas shows it apart from the track: the page draws the picture there ${found.t.kit}, the canvas at the thumb's middle #${found.t.seen}, at the bare track #${found.t.bare}`);
     if (found !== null) {
       const t0 = found.t;
       const by = Math.max(4, Math.round((t0.y1 - t0.y0) / 2));
@@ -1074,6 +1149,7 @@ try {
   if (only === null || only === 'menus') {
     const name = windows[0][0];
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    await context.addInitScript(OWN_PAUSE_WATCH);
     const page = await context.newPage();
     const faults = [];
     page.on('pageerror', (e) => faults.push(String(e.message)));
@@ -1096,9 +1172,11 @@ try {
     await page.goto(`${site.url}?mode=live&window=${name}`);
     await run(async () => { await window.showcase.ready; window.game.pressControl('menu.title.ride'); });
     const riding = await until(() => window.game.screen().id === 'hud' && window.game.state() !== null && window.game.state().clock.tick > 0, 60000);
+    await liveLays(page, 'menus');
     const inRide = await run(() => ({ held: window.game.world().held, holding: window.game.world().holding }));
     await run(() => { const s = window.game.state(); s.rider.reviveLeft = 0; s.rider.hp = 0; });
     const fell = await until(() => window.game.screen().id === 'defeat' && window.game.laid() !== null && window.game.laid().startsWith('defeat/'), 60000);
+    await ownResumed(page, 'menus');
     say(riding && fell && inRide.held === 'run' && inRide.holding === false, `menus: a live ride falls to Defeat; in the ride the kit holds the word run and nothing is waited for: ${JSON.stringify({ riding, fell, inRide })}`);
     // Defeat is a screen of the time over a ride (the register's own list): it is laid when the pictures of that
     // time have come (the lead's order of Dec 4, 2026, 12:57 PM MT; src/app/world.ts `timeOf`, `holds`).
@@ -1830,6 +1908,7 @@ try {
     for (const hold of [false, true]) {
       const tag = `${name}: mouse${hold ? ', Hold click to steer' : ''}`;
       const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      await context.addInitScript(OWN_PAUSE_WATCH);
       const page = await context.newPage();
       const faults = [];
       page.on('pageerror', (e) => faults.push(String(e.message)));
@@ -1867,6 +1946,7 @@ try {
 
       await page.goto(`${site.url}?mode=live&window=${name}`);
       await run(async () => { await window.showcase.ready; });
+      await liveLays(page, tag);
       // The route, by clicks alone.
       const route = [];
       route.push(['settings', await click('settings')]);
@@ -1886,6 +1966,9 @@ try {
         `${tag}: the route by clicks alone: ${route.map(([id, went]) => `${id}${went ? '' : ' (NOT LAID)'}`).join(', ')}; Hold click to steer took no press before Steer: ${dimmed}; the settings then: ${JSON.stringify(set)}; the ride begun: ${riding}`);
 
       // The ride's lesson draws the mouse's own icon, by the way it steers (the device told at the press of Ride).
+      // The ride's first pictures are the ones a software card stalls on (row O2009); a Pause of the page's own
+      // is resumed by the watch within a picture (OWN_PAUSE_WATCH), and the lesson is read when none stands.
+      await until(() => window.game.screen().id !== 'pause', 20000);
       const first = await ride();
       const lesson = `teach_ride_mouse_${hold ? 'hold' : 'point'}`;
       const device = await run(() => window.game.core.ui().lesson?.device ?? null);
@@ -1942,6 +2025,7 @@ try {
         say(paused && (hold ? tilt(under) === 0 && under.pos.x === before.pos.x && under.pos.y === before.pos.y : under.tick - before.tick <= r.settle),
           `${tag}: a press on ${pauseId}: the Pause opens${hold ? ' and the press steered nothing (he stands where he stood)' : ''}: ${JSON.stringify({ screen: under.screen, steer: under.steer, ticks: under.tick - before.tick })}`);
       }
+      await ownResumed(page, tag);
       say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
       await context.close();
     }
@@ -1958,6 +2042,7 @@ try {
     for (const by of ['mouse', 'stick']) {
       const tag = `${name}: face by the ${by === 'mouse' ? 'mouse' : 'right stick'}`;
       const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      await context.addInitScript(OWN_PAUSE_WATCH);
       const page = await context.newPage();
       const faults = [];
       page.on('pageerror', (e) => faults.push(String(e.message)));
@@ -1996,6 +2081,7 @@ try {
 
       await page.goto(`${site.url}?mode=live&window=${name}`);
       await run(async () => { await window.showcase.ready; });
+      await liveLays(page, tag);
       if (by === 'stick') await until(() => window.game.core.ui().attached?.controller === true || window.game.controls().length > 0, 20000);
       // The route, by clicks alone.
       const route = [];
@@ -2058,6 +2144,7 @@ try {
         say(gone.told === null && gone.last !== null && !('side' in gone.last) && gone.faces === left.faces + 1, `${tag}: the right stick let go: the told side is taken away by an input with no side: ${JSON.stringify(gone)}`);
         say(gone.steers === 0, `${tag}: the right stick steers nothing: steer inputs ${gone.steers}`);
       }
+      await ownResumed(page, tag);
       say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
       await context.close();
     }
@@ -2394,6 +2481,27 @@ try {
     const RIDDEN_TICKS = 90;
     const WATCH_MS = 700;
     /**
+     * HOW THE PAGES OF THIS PART RIDE (the lead's ruling of Dec 9, 2026, 12:53 AM MT, on the capture agent's measure
+     * of 12:35 AM and proposal of 12:47 AM). Drawn without a graphics card a picture's length goes with its count of
+     * pixels (about 120 to 190 ms a million), and a reference window at its full size (2 to 3 million) stalls over
+     * the plan's line: the ride pauses itself, and the door was opened under that Pause in 22 pages of 28, so that
+     * at the iPad's and the upright phone's size no page proved the plate over a field that runs.
+     *   - THE FIRST INPUT of each window rides as before: the reference window at its full size, the door at
+     *     RIDDEN_TICKS or at the first Pause. The plate is proven there at the window's own pixels a point.
+     *   - EVERY OTHER INPUT rides the same window IN POINTS, one pixel a point: the window the page itself reads
+     *     for the name, its width, its height and its insets divided by its own deviceScale. The page gives it the
+     *     same family and the same scale. A window that is one pixel a point already (the wide screen) rides at the
+     *     page's own size instead, with that window's touch and insets, and the line says its family.
+     *     There the door waits for the tick, and A PAUSE BEFORE THE TICK IS RED: said with its tick, its length
+     *     and the page's own code in its picture. One ride more is allowed (RIDES_MORE), the line says each time
+     *     it was used, and the second Pause is the FAIL. A Pause of the page's own making is red besides, as in
+     *     every page that rides by the clock (tests/app/stall-watch.mjs).
+     * `fault-pause=hand` (an argument of this check, for its own proof): in the pages that ride in points the check
+     * takes the window's focus away once the ride stands, which pauses it before the tick: those pages must FAIL.
+     */
+    const RIDES_MORE = 1;
+    const handPause = process.argv.includes('fault-pause=hand');
+    /**
      * Where the plate may draw, in the window's pixels: the box of the form's panel with what its head lays
      * outside it (the crest), from the carried file of the window's family (src/ui/fault-plate.ts: the plate is
      * that panel, shorter by the rows it does not lay, about the same middle).
@@ -2411,7 +2519,10 @@ try {
     const oneWindow = process.argv.find((a) => a.startsWith('window='))?.slice('window='.length) ?? null;
     for (const [name, size] of windows) {
       if (oneWindow !== null && oneWindow !== name) continue;
-      for (const input of INPUTS) {
+      const pages = INPUTS.map((input) => ({ input, early: [] }));
+      for (const ridden of pages) {
+        const { input, early } = ridden;
+        const full = input === INPUTS[0];
         const tag = `${name}: fault, ${input}`;
         const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1, hasTouch: input === 'a tap' });
         const page = await context.newPage();
@@ -2433,8 +2544,24 @@ try {
           return { screen: g.screen(), controls: g.controls().map((c) => [c.id, c.enabled]), tick: g.state()?.clock.tick ?? null, door: window.__door ?? null, halted: g.core.halted(), sounds: JSON.stringify(g.core.soundCounts()), store: JSON.stringify(Object.entries(localStorage).sort()) };
         });
         await page.goto(`${site.url}?mode=live`);
-        // The page by the clock, laid for the reference window by its name (the page's own window is the check's).
-        const laid = await run(async (name) => { await window.showcase.ready; window.game.setWindow(name); return window.game.layout(); }, name);
+        // The page by the clock, laid for the reference window by its name (the page's own window is the check's):
+        // at its full size for the window's first input, in points for the others (HOW THE PAGES OF THIS PART RIDE).
+        const laid = await run(async ([name, full]) => {
+          await window.showcase.ready;
+          const g = window.game;
+          g.setWindow(name);
+          const whole = g.layout();
+          const told = { whole: { family: whole.family, scale: whole.scale, widthPx: whole.widthPx, heightPx: whole.heightPx } };
+          if (full) return { ...whole, ...told, asked: null };
+          const w = g.core.window();
+          const points = w.deviceScale !== 1;
+          const k = w.deviceScale;
+          const asked = points
+            ? { width: w.width / k, height: w.height / k, deviceScale: 1, touch: w.touch, insets: Object.fromEntries(Object.entries(w.insets).map(([side, px]) => [side, px / k])) }
+            : { width: window.innerWidth, height: window.innerHeight, deviceScale: 1, touch: w.touch, insets: { ...w.insets } };
+          g.setWindow(asked);
+          return { ...g.layout(), ...told, asked: { width: asked.width, height: asked.height, points, pixelsAPoint: k } };
+        }, [name, full]);
         await until(() => window.game.controls().some((c) => c.id === 'menu.title.ride' && c.enabled), 30000);
         const ride = await middle('menu.title.ride');
         if (ride !== null && !ride.fault) await page.mouse.click(ride.x, ride.y);
@@ -2442,22 +2569,38 @@ try {
         // action is told in focus (a pointer has no ring: src/app/game.ts `focus`).
         const keys = input === 'Enter' || input === 'Escape';
         if (keys) { await until(() => window.game.state() !== null, 30000); await page.keyboard.press('KeyD'); }
+        if (handPause && !full) { await until(() => (window.game.state()?.clock.tick ?? 0) > 0, 30000); await run(() => { window.dispatchEvent(new Event('blur')); }); }
         // The ride is ridden RIDDEN_TICKS, or to the Pause the game itself takes at a stalled frame (src/app/core.ts
         // `frame`: "A stalled frame is a focus lost"; a large window drawn without a graphics card stalls): a paused
         // ride is a ride, and its loop steps on. THE DOOR IS OPENED IN THE SAME TASK that reads the ride, so that
         // nothing steps between the reading and the door; the page is marked, so that a page loaded again is known
         // from this one; the door counts its own calls.
-        const riding = await until(([ticks, words]) => {
+        // IN POINTS the door waits for the tick: a Pause that stands before it opens no door; it is read, with the
+        // page's own record of why it paused (`core.ui().selfPause`: the frame's length and the tick, or none where
+        // no stalled frame laid it), and the page is ridden once more or is red (below).
+        const riding = await until(([ticks, words, full]) => {
           const g = window.game;
           const s = g.state();
           if (s === null || s.run.end !== null || (s.clock.tick < ticks && s.run.pause === null) || s.clock.tick === 0) return false;
           window.__before = { screen: g.screen(), tick: s.clock.tick, paused: s.run.pause !== null };
+          if (!full && s.clock.tick < ticks) { window.__before.early = { tick: s.clock.tick, own: g.core.ui().selfPause ?? null }; return true; }
           window.__thrown = true;
           window.__door = 0;
           g.core.onStep = () => { window.__door += 1; throw new Error(words); };
           return true;
-        }, 90000, [RIDDEN_TICKS, DOOR]);
+        }, 90000, [RIDDEN_TICKS, DOOR, full]);
         const before = await run(() => window.__before ?? { screen: window.game.screen(), tick: null, paused: null });
+        if (before.early) {
+          // The Pause's picture as the watch of the stalls measured it (its length, the page's own code in it): the
+          // watch sees a Pause of the page's own at its look after, so it is given a moment.
+          await until(() => window.__stalls && window.__stalls.paused.length > 0, WATCH_MS);
+          const picture = await run(() => { const last = window.__stalls ? window.__stalls.paused[window.__stalls.paused.length - 1] ?? null : null; return last === null ? null : { tick: last.tick, lengthMs: Math.round(last.lengthMs ?? last.toldMs), ownMs: last.ownMs === null ? null : Math.round(last.ownMs) }; });
+          early.push({ tick: before.early.tick, lengthMs: picture && !picture.fault ? picture.lengthMs : before.early.own === null ? null : Math.round(before.early.own.seconds * 1000), ownMs: picture && !picture.fault ? picture.ownMs : null, cause: before.early.own === null ? 'no stalled frame of the page: a Pause of another making' : 'a stalled frame' });
+          await context.close();
+          if (early.length <= RIDES_MORE) { pages.splice(pages.indexOf(ridden) + 1, 0, { input, early }); continue; }
+          say(false, `${tag}: the ride paused before tick ${RIDDEN_TICKS} in ${early.length} rides of ${early.length} (one ride more is allowed): ${JSON.stringify({ family: laid.family, window: [laid.widthPx, laid.heightPx], pauses: early })}`);
+          continue;
+        }
         const halted = await until(() => window.game.core.halted() === true, 30000);
         const at = await read();
         // The page put away, a focus lost, the page hidden: each a road that paused and wrote before.
@@ -2498,10 +2641,17 @@ try {
         }, plateRoom(laid));
         say(under.outside === 0 && under.inside > 0, `${tag}: nothing of the screens stands under the plate: outside the plate's room the picture with the plate is the stilled field's alone, pixel for pixel: ${JSON.stringify(under)}`);
         const doorTold = told.filter((line) => line.includes(DOOR)).length;
-        say(laid.widthPx === size.width && laid.heightPx === size.height && riding && halted && at.screen?.id === PLATE && JSON.stringify(at.controls) === JSON.stringify([[ACTION, true]]) && at.tick !== null && at.tick >= before.tick
+        const windowHeld = laid.whole !== undefined && laid.whole.widthPx === size.width && laid.whole.heightPx === size.height
+          && (full ? laid.widthPx === size.width && laid.heightPx === size.height
+            : laid.asked !== null && laid.widthPx === laid.asked.width && laid.heightPx === laid.asked.height && laid.family === laid.whole.family
+              && (laid.asked.points ? laid.scale === laid.whole.scale && laid.widthPx * laid.asked.pixelsAPoint === size.width && laid.heightPx * laid.asked.pixelsAPoint === size.height : true));
+        const rode = full ? `the reference window at its full size, the door at tick ${RIDDEN_TICKS} or at the first Pause`
+          : laid.asked?.points ? `the reference window in points, one pixel a point of its ${laid.asked.pixelsAPoint}, the door at tick ${RIDDEN_TICKS}`
+            : `the page's own size in the reference window's family (${laid.family}), the door at tick ${RIDDEN_TICKS}`;
+        say(windowHeld && (full || before.tick >= RIDDEN_TICKS) && riding && halted && at.screen?.id === PLATE && JSON.stringify(at.controls) === JSON.stringify([[ACTION, true]]) && at.tick !== null && at.tick >= before.tick
           && later.tick === at.tick && drawn.tick === at.tick && at.door === 1 && later.door === 1 && drawn.door === 1 && focus === (keys ? ACTION : input === 'a click' || input === 'a tap' ? null : focus) && later.store === at.store && drawn.store === at.store && later.sounds === at.sounds && later.screen?.id === PLATE
           && faults.length === 0 && doorTold === 1,
-          `${tag}: the throw of the test door in a ride is caught: the plate is the screen with its one control${keys ? ', in focus' : ''}, the loop steps no more: the door is called once and the tick stands (${WATCH_MS} ms watched, the page put away and a focus lost in them), the store and the sounds' counts stand as at the throw, the fault's words are told in the console once and are no fault of the page: ${JSON.stringify({ family: laid.family, window: [laid.widthPx, laid.heightPx], riding, halted, before, at: { screen: at.screen, controls: at.controls, tick: at.tick, door: at.door }, later: { tick: later.tick, door: later.door, store: later.store === at.store, sounds: later.sounds === at.sounds }, drawn: drawn.tick, focus, faults, doorTold, told: told.length, fault: at.fault ?? later.fault })}`);
+          `${tag}: the throw of the test door in a ride is caught: the plate is the screen with its one control${keys ? ', in focus' : ''}, the loop steps no more: the door is called once and the tick stands (${WATCH_MS} ms watched, the page put away and a focus lost in them), the store and the sounds' counts stand as at the throw, the fault's words are told in the console once and are no fault of the page; ridden in ${rode}${early.length > 0 ? `, ONCE MORE after a Pause before the tick (${JSON.stringify(early)})` : ''}: ${JSON.stringify({ family: laid.family, window: [laid.widthPx, laid.heightPx], scale: laid.scale, whole: laid.whole, riding, halted, before, at: { screen: at.screen, controls: at.controls, tick: at.tick, door: at.door }, later: { tick: later.tick, door: later.door, store: later.store === at.store, sounds: later.sounds === at.sounds }, drawn: drawn.tick, focus, faults, doorTold, told: told.length, fault: at.fault ?? later.fault })}`);
         // The one action, by this input.
         let pressed = true;
         if (input === 'Enter' || input === 'Escape') await page.keyboard.press(input);

@@ -90,6 +90,12 @@
 //   bring, and no first launch (`accountShown`; the lead's ruling of 9:01 AM MT, Dec 4).
 // - With no claim between pages (one writer: rule 10 there, rule 11 of addendum 015) the name is `account`
 //   alone, as it was.
+//   PICK (rule 1: "No page reads an account under any name but the one that the store's token names";
+//   rule 10 asks nothing new of one writer and has no line on a store that names a holder; OWED O1110):
+//   where the store's token names a holder whose own name holds an account, the one writer goes on as
+//   that holder, under its names, and writes no token. Read from the plain name it found the record that
+//   is no account: local data it may not read, and a reset by the player that the next page between pages
+//   wrote over, with all that was earned since (`readStore`).
 // - NOT STOPPED (rule 9): the token's own write, above. With the account under a token name it costs this:
 //   the store names the page that woke, a launch shows the wallet and the ride as that page brought them
 //   (one holder's, whole), and every change the newer page made since is lost. Shown by test with its measure.
@@ -194,8 +200,24 @@ export interface Saves {
   /** A player setting by its name, from the account or from this device as the plan's table places it. */
   setting(name: string): SettingValue;
   setSetting(name: string, value: SettingValue): Promise<Saved>;
-  /** The ride the store holds, as open() or the last change left it. */
+  /**
+   * The ride the store holds, as a page opened again would read it (OWED O1360; exact-rules l.103, G6:
+   * "Resume then shows on Title and Main"; l.125, H4): what open() read, and from then on the last
+   * checkpoint the store took from this page. A checkpoint the store did not take is not offered (G6: "do
+   * not claim the run is saved"). A ride that can be taken up is read anew from its record at every call:
+   * the state handed is the caller's own (MEASURED: the rules' resumeSim steps the state it is given), and
+   * a call costs a reading of the whole record. Ask it when a ride is taken up or shown, not at every
+   * frame; `canResume` is the answer for every frame.
+   */
   run(): RunRead;
+  /**
+   * Whether this page may take a ride up now (exact-rules l.141, I1: "Do not show Resume if no usable run
+   * exists"): the store holds a record of the ride under way that this build reads. Read once for each
+   * record.
+   * PICK (l.129, H6: "starting, resuming ... is disabled there"): false on a page that reads only, and on
+   * a page whose loop has thrown; `run()` still says what the store holds.
+   */
+  canResume(): boolean;
   /**
    * Whether a ride is saved: one under way in this page, or one the store holds, read or refused (a ride this
    * build may not read is kept whole until the player discards it, H9). The account holds no ride (H1).
@@ -233,6 +255,14 @@ export interface Saves {
   exportCode(): string;
   /** When the local data is invalid or newer: what of it can be read, as a code; null when nothing can (H9). */
   readableExport(): string | null;
+  /**
+   * The temporary progress of a page that could not save and whose profile went to another page, as a code
+   * (exact-rules l.131, H7: "offer export of temporary progress or return to the existing saved profile");
+   * null on every other page, and where that page held nothing beyond the store. The page itself shows the
+   * stored profile (l.129, H6: "the last saved menu and settings"; the lead's ruling of 11:44 PM MT, Dec 9,
+   * 2026: "the stored wallet shows"). It is gone when the page opens the store again or takes over.
+   */
+  temporaryExport(): string | null;
   /** Check a code whole and say what Confirm would bring. Changes nothing. */
   previewCode(code: string): ImportPreview;
   /** Replace the profile by the code's account: no ride is kept, no receipt is paid again (H8). */
@@ -337,7 +367,11 @@ export function createSaves(options: SavesOptions): Saves {
   const rules = options.rules ?? readSaveRules();
   const tabs = options.tabs;
 
-  /** The token this page wrote into the store when it took the claim; null while it holds none. */
+  /**
+   * The token this page wrote into the store when it took the claim; null while it holds none. With one
+   * writer: the token of the holder the store names, where that holder's name holds an account (the page
+   * goes on as that holder, `readStore`); null everywhere else, as it was.
+   */
   let token: string | null = null;
   /** The store is to be read again once the pass under way ends: the claim was found gone. */
   let rereadDue = false;
@@ -718,11 +752,41 @@ export function createSaves(options: SavesOptions): Saves {
   /** No write is taken from this page: it reads only, or its loop has thrown. */
   const refuses = (): boolean => readsOnly() || halted;
 
-  /** The profile is another page's from here on: nothing more is written, and the store is read again. */
+  /**
+   * Retry save has found the store answering again and writes memory: until that write is through, the page
+   * is still the one that could not save, and what it holds beyond the store is temporary progress (`lose`).
+   */
+  let retrying = false;
+  /**
+   * The temporary progress of a page that could not save when its profile went to another page, as a code
+   * (`temporaryExport`); null on every other page.
+   */
+  let temporaryCode: string | null = null;
+  /** Memory as it stands is kept as a code, before the store is read over it (`lose`, `handOver`). */
+  function keepTemporary(): void {
+    temporaryCode = exportCode(account, rules);
+  }
+  /** The store was read: a code that says no more than the store holds is no temporary progress. */
+  function onlyBeyondStore(): void {
+    if (temporaryCode !== null && temporaryCode === exportCode(account, rules)) temporaryCode = null;
+  }
+
+  /**
+   * The profile is another page's from here on: nothing more is written, and the store is read again.
+   * OWED O1131 (exact-rules l.131, H7: "If shared progress changed while blocked, do not overwrite it
+   * automatically; offer export of temporary progress or return to the existing saved profile"; l.129, H6:
+   * a page that reads only can "view the last saved menu and settings"; the lead's ruling of 11:44 PM MT,
+   * Dec 9, 2026: "the stored wallet shows"): a page that stood under the banner when its claim went shows
+   * the stored profile as every page that reads only, and what it held beyond the store is kept as a code
+   * for the export. `open()` or a Take over is the return to the saved profile, and the code is then gone.
+   * `handOver` does the same for the page that could not save when asked.
+   * PICK (H7 names the offer and no place for what is offered): a code, made when the claim goes.
+   */
   function lose(): void {
     if (status === 'elsewhere') return;
     // The count of this page's last write of the account, for the page that took the claim (addendum 021, rule 3).
     sayWrote();
+    if (status === 'cannotSave' || retrying) keepTemporary();
     status = 'elsewhere';
     token = null;
     tabs?.claim.release();
@@ -830,6 +894,7 @@ export function createSaves(options: SavesOptions): Saves {
       // settings"), and its ride is paused by whoever hears.
       rereadDue = false;
       await readStore();
+      onlyBeyondStore();
       for (const listener of listeners) void Promise.resolve().then(() => listener('lost')).catch(() => undefined);
     }
     return { saved: saved && status === 'saved' };
@@ -886,6 +951,8 @@ export function createSaves(options: SavesOptions): Saves {
   }
 
   async function load(got = false): Promise<Opened> {
+    // The return to the saved profile (H7): what a page held beyond the store goes with it.
+    temporaryCode = null;
     await stand(got);
     await readStore();
     if (!held) await commitAll();
@@ -914,7 +981,17 @@ export function createSaves(options: SavesOptions): Saves {
       if (isObject(deviceRead) && settingsFault(deviceRead, false) === null) device = { ...device, ...(deviceRead as Record<string, SettingValue>) };
 
       // The account that counts (addendum 021, rule 1): the one under the name of the holder the store names.
-      const holder = tabs === undefined ? null : await door.read(KEY.claim);
+      const named = await door.read(KEY.claim);
+      if (tabs === undefined) {
+        // One writer on a store that names a holder (the PICK at the head of this file, OWED O1110): it goes
+        // on as that holder where the holder's own name holds an account, whole or torn. A token of a build
+        // older than the addenda names the plain name, and a holder whose name holds nothing left none.
+        const theirs = named === null || accountName(named) === KEY.account ? null : await accountUnder(accountName(named));
+        token = theirs !== null && (theirs.kept !== null || theirs.torn.length > 0) ? named : null;
+        // A Delete then takes the names of the holders before that one with it, as the holder's own would (`sweep`).
+        counted = countOf(token) ?? counted;
+      }
+      const holder = tabs === undefined ? token : named;
       const found = await accountShown(holder);
       accountKept = found.kept;
       if (found.kept === null) {
@@ -959,6 +1036,27 @@ export function createSaves(options: SavesOptions): Saves {
     }
   }
 
+  /**
+   * The record the store holds of the ride under way, where this page knows it whole: what `readStore`
+   * found, and from then on the last record the store took from this page. Null where no ride is under
+   * way, where the record did not read whole or was never taken, and on a page whose account this build
+   * may not read: `run` then stands as `readStore` left it.
+   */
+  const rideRecord = (): string | null => (held || activeRun === null || runKept === null ? null : runKept.body);
+  /**
+   * The ride as a page opened again would read it (OWED O1360; `Saves.run`). A record of another ride than
+   * the one under way is no record of it: a new ride begun over a saved one offers nothing until the store
+   * took its start.
+   */
+  function offered(): RunRead {
+    const record = rideRecord();
+    if (record === null) return run;
+    const read = readRun(record, rules);
+    return read.kind === 'ready' && read.runId !== activeRun ? { kind: 'none' } : read;
+  }
+  /** The last answer of `canResume`, for the record and the ride it was given of. */
+  let asked: { body: string; ride: string | null; can: boolean } | null = null;
+
   /** Another page asks for the profile (H6: "asks the old tab to checkpoint and release"). */
   async function handOver(): Promise<void> {
     // An asking may have waited on the line while this page ran no task and its claim was taken (addendum
@@ -980,12 +1078,20 @@ export function createSaves(options: SavesOptions): Saves {
       if (token === null) return;
       // Addendum 021, rule 3: "The old tab, as it lets go, says the number of its last write of the account."
       sayWrote();
+      const shut = status === 'cannotSave';
       status = 'elsewhere';
       token = null;
       // PICK (H6 names no case of an old tab that cannot save when asked; H7, l.131: "offer export of
-      // temporary progress"): the claim goes all the same, and what this page holds beyond the store stays
-      // in its memory for the export; when everything was kept, the page shows the store.
-      if (done.saved) await readStore();
+      // temporary progress"): the claim goes all the same. A page that could not save shows the store as
+      // every page that reads only (the lead's ruling of 11:44 PM MT, Dec 9, 2026: "the stored wallet
+      // shows"), and what it held beyond the store is kept as a code for the export (`lose`); when
+      // everything was kept, the page shows the store. A page that holds a record this build may not
+      // replace, or whose loop has thrown, stays as it stood.
+      if (shut) keepTemporary();
+      if (done.saved || shut) {
+        await readStore();
+        onlyBeyondStore();
+      }
       tabs?.claim.release();
     });
   }
@@ -1083,7 +1189,14 @@ export function createSaves(options: SavesOptions): Saves {
       return queued(commitAll);
     },
 
-    run: () => run,
+    run: offered,
+    canResume() {
+      if (refuses()) return false;
+      const record = rideRecord();
+      if (record === null) return false;
+      if (asked === null || asked.body !== record || asked.ride !== activeRun) asked = { body: record, ride: activeRun, can: offered().kind === 'ready' };
+      return asked.can;
+    },
     hasRun: () => activeRun !== null,
     rides: () => ridesBegun(account),
 
@@ -1192,6 +1305,8 @@ export function createSaves(options: SavesOptions): Saves {
       return encodeCode(unread, rules);
     },
 
+    temporaryExport: () => temporaryCode,
+
     previewCode(code) {
       const read = readCode(code, rules);
       return read.ok ? { ok: true, preview: previewOf(read.account), migratedFrom: read.migratedFrom } : read;
@@ -1295,8 +1410,13 @@ export function createSaves(options: SavesOptions): Saves {
             }
           }
           status = 'saved';
+          retrying = true;
         }
-        if ((await commitAll()).saved) return { saved: true };
+        try {
+          if ((await commitAll()).saved) return { saved: true };
+        } finally {
+          retrying = false;
+        }
         // Memory is not all in the store. The profile went to another page at a write (`lose`), or it holds a
         // record that is not replaced (`held`): held. Else the store did not answer or a write failed: shut.
         return not(refuses() || held ? 'held' : 'shut');
@@ -1304,7 +1424,7 @@ export function createSaves(options: SavesOptions): Saves {
     },
 
     takeOver() {
-      const asIs = (): Promise<Opened> => queued(async () => ({ status, local, run }));
+      const asIs = (): Promise<Opened> => queued(async () => ({ status, local, run: offered() }));
       if (tabs === undefined || !readsOnly()) return asIs();
       tabs.line.say(ASK);
       return tabs.claim.wait(rules.takeOverReplyS).then((got) => (got ? queued(() => load(true)) : asIs()));

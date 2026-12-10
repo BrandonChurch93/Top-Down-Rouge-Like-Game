@@ -28,7 +28,7 @@ const readPlan = (dir, byPath) => { for (const f of fs.readdirSync(path.join(ROO
 const flat = (rows) => rows.flatMap((r) => r.times_s);
 // The views readViews makes: every view but the ones made over the enemy cards (lib/attacks.mjs), the boss cards,
 // the text file's rows and the type roles (lib/extras.mjs; their tests are in extras.test.mjs) and the defaults of the composed keys (lib/composedefaults.mjs) and the children of the roster bodies (lib/rosterchildren.mjs) and the targets of the land rules (lib/landruletargets.mjs) and the two lists of the line rule (lib/linebreakrules.mjs) and the minute pattern inside a level (lib/minutepattern.mjs) and the fixed place of the touch stick (lib/touchstickplace.mjs; its test is touchstickplace.test.mjs) and the most flashes of a body in a second (lib/hitflashmost.mjs; its test is hitflashmost.test.mjs) and the pose rates of a regular's walk (lib/regularmoveposerate.mjs; its test is regularmoveposerate.test.mjs) and the key of the name of a land's rule (lib/landrulenames.mjs; its test is landrulenames.test.mjs).
-const { enemyAttacks: attacks, eliteAttacks: _eliteAttacks, behaviourAttacks: _behaviourAttacks, inheritedAttacks: _inheritedAttacks, landRuleAttacks: _landRuleAttacks, bossSignatures: _bossSignatures, cardOverrides: _cardOverrides, roleCaps: _roleCaps, touchStickPlace: _touchStickPlace, hitFlashMostPerS: _hitFlashMostPerS, regularMovePoseRate: _regularMovePoseRate, landRuleNames: _landRuleNames, kitNumbers: _kitNumbers, courtyardPillars: _courtyardPillars, lordFights: _lordFights, eliteBodies: _eliteBodies, landMults: _landMults, lordRules: _lordRules, eliteTrims: _eliteTrims, eliteTrimNumbers: _eliteTrimNumbers, bestiaryWords: _bestiaryWords, bestiaryClasses: _bestiaryClasses, runnerLands: _runnerLands, runnerStrongerSpill: _runnerStrongerSpill, rosterRaises: _rosterRaises, eliteMoveSounds: _eliteMoveSounds, unlocks: _unlocks, picks: _picks, bossHelperCaps: helperCaps, relicCardLines: _cardLines, fieldNumberSizes: _numberSizes, composeDefaults: _composeDefaults, rosterChildren: _rosterChildren, landRuleTargets: _landRuleTargets, lineBreakRules: _lineBreakRules, minutePattern: _minutePattern, ...viewsOfThePlan } = views;
+const { enemyAttacks: attacks, eliteAttacks: _eliteAttacks, behaviourAttacks: _behaviourAttacks, inheritedAttacks: _inheritedAttacks, landRuleAttacks: _landRuleAttacks, lordNumbers: _lordNumbers, cueNumbers: _cueNumbers, firstMeetings: _firstMeetings, tougherTierStart: _tougherTierStart, oneBarBosses: _oneBarBosses, relicTagFills: _relicTagFills, eliteSummons: _eliteSummons, bossSignatures: _bossSignatures, cardOverrides: _cardOverrides, roleCaps: _roleCaps, touchStickPlace: _touchStickPlace, hitFlashMostPerS: _hitFlashMostPerS, regularMovePoseRate: _regularMovePoseRate, landRuleNames: _landRuleNames, kitNumbers: _kitNumbers, courtyardPillars: _courtyardPillars, lordFights: _lordFights, eliteBodies: _eliteBodies, landMults: _landMults, lordRules: _lordRules, eliteTrims: _eliteTrims, eliteTrimNumbers: _eliteTrimNumbers, bestiaryWords: _bestiaryWords, bestiaryClasses: _bestiaryClasses, runnerLands: _runnerLands, runnerStrongerSpill: _runnerStrongerSpill, rosterRaises: _rosterRaises, eliteMoveSounds: _eliteMoveSounds, unlocks: _unlocks, picks: _picks, bossHelperCaps: helperCaps, relicCardLines: _cardLines, fieldNumberSizes: _numberSizes, composeDefaults: _composeDefaults, rosterChildren: _rosterChildren, landRuleTargets: _landRuleTargets, lineBreakRules: _lineBreakRules, minutePattern: _minutePattern, ...viewsOfThePlan } = views;
 
 test('views: every view has its plan file and line; a view of a setting stands on the setting\'s own line', () => {
   assert.deepEqual(Object.keys(views).sort(), Object.keys(prov).sort());
@@ -145,7 +145,11 @@ test('views: every value of the prose stands once in the plan, on the line its r
     // a span in code marks that begins with a number is a number of the plan (`0.00 L`); any other is a name
     const digits = numbersIn(v.raw.replace(/`([^`]*)`/g, (m, span) => (/^\d/.test(span) ? span : '')));
     const inWords = got.filter((n) => !digits.includes(n));
-    assert.ok(inWords.length === 0 || digits.length < got.length, `${name}: ${got} of "${v.raw}"`);
+    // a number that is no figure of the words stands in them as a number word (a row of several names keeps
+    // the same words for each, so the figures of the other names say nothing of this one), or the words hold
+    // fewer figures than numbers (a figure inside a name's code marks, a list)
+    const asWord = (n) => Object.entries(NUMBER_WORDS).some(([word, k]) => k === n && new RegExp('\\b' + word + '\\b', 'i').test(v.raw));
+    assert.ok(inWords.every(asWord) || digits.length < got.length, `${name}: ${got} of "${v.raw}"`);
     for (const n of got) assert.equal(typeof n, 'number', name);
   }
 });
@@ -163,6 +167,22 @@ test('views: a row of the where file that types a number, or whose words stand t
   assert.throws(() => run(['a_new_view', file, '<n> s'].join('\t')), /once is needed/);
   assert.throws(() => run(['a_new_view', file, 'words the plan does not hold <n>'].join('\t')), /stand 0 times/);
   assert.throws(() => run([name, file, 'x <n>'].join('\t')), ViewError);
+});
+
+test('views: of several names for one sentence, a figure takes its unit over "to", "and" or a comma from the next place, and a number written as a word takes none from a later place', () => {
+  const rows = fs.readFileSync(path.join(ROOT, 'pipeline/views.where.tsv'), 'utf8').trimEnd().split('\n').map((l) => l.split('\t')).filter((r) => r[0].includes(', '));
+  const direct = (tail) => /^\)?(?: |-(?=degree))?(L\/s|deg\/s|degrees|degree|deg|ms|mm|pt|px|s|L|%)(?![A-Za-z])/.test(tail);
+  let words = 0, taken = 0;
+  for (const [view, , pattern] of rows) {
+    const names = view.split(', '), kinds = pattern.match(/<n>|<w>/g), tails = pattern.split(/<n>|<w>/).slice(1);
+    assert.equal(kinds.length, names.length, view);
+    names.forEach((name, i) => {
+      if (direct(tails[i]) || i + 1 >= names.length || !/^(?: to| and|,) $/.test(tails[i])) return;
+      if (kinds[i] === '<w>') { assert.equal(views.prose[name].unit, '', `${name}: a count in a word`); words++; }
+      else { assert.equal(views.prose[name].unit, views.prose[names[i + 1]].unit, `${name}: the unit of the next place`); taken++; }
+    });
+  }
+  assert.ok(words > 0 && taken > 0, `${words} written as words, ${taken} figures`);
 });
 
 test('kit cards: every "**Card" line of the bosses file is a card; a field stands on its own bullet; the label\'s time and every named measure are numbers of that bullet', () => {

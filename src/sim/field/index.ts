@@ -20,7 +20,10 @@ import type { Gate, Walls } from './maps';
 
 /** The kind words of the pickups (GAME-PLAN-systems.md l.118 to l.129). The shown names are text keys. */
 export const PICKUP = { food: 'food', horn: 'horn', keg: 'keg', phial: 'phial' } as const;
-/** The role word of the body that is never a carrier (BALANCE-build.md l.130). */
+/**
+ * The role word of the gold runner (BALANCE.md l.197): the body that is never a carrier (BALANCE-build.md
+ * l.130) and that, caught, leaves its purse (BALANCE.md l.398; `drop` below).
+ */
 const PLUNDERER = 'Plunderer';
 /** The kind words of the breakable props: a standard one (gold) and a food one (BALANCE-build.md l.122, l.130). */
 export const PROP = { standard: 'standard', food: 'food' } as const;
@@ -324,9 +327,21 @@ function rollPropItem(state: State, ctx: Ctx, propId: number): void {
   }
 }
 
-/** Eligible to carry: a natural, payout-eligible ordinary regular; no helper, elite, boss or Plunderer (BALANCE-build.md l.130). */
+/**
+ * Eligible to carry: a natural, payout-eligible ordinary regular; no helper, elite, boss or Plunderer
+ * (BALANCE-build.md l.130: "Eligible carrier means a natural, payout-eligible ordinary regular, not a
+ * scripted helper, summoned no-loot body, elite, boss or Plunderer").
+ * A BODY BORN OF ANOTHER BODY IS NOT NATURAL (the lead's order rf11 of Dec 9, 2026, 6:18 AM MT: "mayCarry
+ * reads Enemy.parent ...: a body with a parent is not natural and carries no mark"): a Summoner's summon, an
+ * elite's summon and a Small Child are of form regular, each carries the id of the body it came of
+ * (Enemy.parent, src/sim/contract/types.ts, E2; written by the enemies' birth of a child), and a summon and
+ * a Small Child die paying nothing (l.127, "no helper or no-loot child drops"), so a mark on one was an item
+ * lost. Such a body takes no food mark, which waits for the next natural regular (l.122), and no draw of
+ * prop.drop is made for it. The word is read, not the parent: a child whose parent is dead and gone is a
+ * child still.
+ */
 function mayCarry(e: Enemy): boolean {
-  return !e.gone && e.owner === 'enemies' && e.form === 'regular' && e.role !== PLUNDERER;
+  return !e.gone && e.owner === 'enemies' && e.form === 'regular' && e.role !== PLUNDERER && e.parent === undefined;
 }
 
 /**
@@ -989,6 +1004,7 @@ export const field: BuiltField = {
   /**
    * For the enemies and the boss: what a body leaves (BALANCE-build.md l.126 to l.128; exact-rules F2).
    *  - an ordinary body: one gem of xp_<its health class>, and its coin if it carries one;
+   *  - a caught Plunderer, beside its gem: its purse (BALANCE.md l.197, l.398; LR45; D8, the row O2465);
    *  - an elite: one gem of xp_elite and its pouch;
    *  - a helper: nothing (F2); a giant or a boss: nothing here. PICK (src/sim/contract/README.md, "who calls
    *    whom": the boss places its pile and pays the fight's reward itself): the field adds none of its own.
@@ -1023,6 +1039,19 @@ export const field: BuiltField = {
     if (xpName in ctx.data.tables.settings) placeGem(state, ctx, from.pos, ctx.data.number(xpName as SettingName));
     if (elite) placeCoin(state, ctx, from.pos, ctx.data.number('pouch'), LINE.pouch);
     if (from.carriesGold) placeCoin(state, ctx, from.pos, ctx.data.number('coin'), LINE.coin);
+    // The gold runner's purse (BALANCE.md l.197: "its gem plus a purse of 50 gold x the land's gold factor if
+    // killed, no chest ...; nothing if it escapes"; l.398: "Gold runner's purse, if caught | 50 | `purse`";
+    // BALANCE-build.md l.127: "caught ordinary gold runner purse"; ENEMIES-behaviours.md l.488: "a kill drops
+    // its ordinary class experience gem and a gold pile"). Raw land-1 gold, as every coin of the ground: the
+    // land's factor and the Gold gain are credited where it is collected (l.127, "Credit land/gold multipliers
+    // on earning"). An escape hands no body here (the enemies remove it silently), so it pays nothing.
+    // PICK (BALANCE.md l.398, "if caught", names the catch and not a body that goes without one): only with
+    // `credit`, the rider's kill; a Plunderer the field clearing takes, or one dead of no hit of the rider's,
+    // leaves its gem as every body does (ruling O14) and no purse. To undo: take `credit` out of this line.
+    // PICK (BALANCE-build.md l.127, "one elite pouch, caught ordinary gold runner purse", and
+    // ENEMIES-behaviours.md l.500, "No scheduled elite or giant", settle no elite of this role): an elite pays
+    // its pouch and no purse beside it. To undo: take `!elite` out of this line.
+    if (credit && !elite && from.role === PLUNDERER) placeCoin(state, ctx, from.pos, ctx.data.number('purse'), LINE.purse);
   },
 
   /** For any module: put one thing on the ground. A coin's gold is raw land-1 gold. */

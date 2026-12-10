@@ -31,7 +31,22 @@
 //    setting `field_zoom_review_start` chosen (addendum 034, rule 1), else with none; a
 //    row pressed is chosen and reads in gold, pressed again it is let go; a row no test has ridden (the field's
 //    rule builder's one fact, src/sim/rider/field-zoom-ridden.ts `fieldZoomRidden`) is dim and takes no press.
-//    PICKS: (a) the words are words alone, of the kit's own text styles, on no plate (no new form is drawn);
+//    PICKS: (a) CHANGED BY THE LEAD (Dec 8, 2026, 8:52 PM MT; row O2155: "the block stands on the kits own shade
+//    or plate (no new form drawn, a piece the kit already holds), wide enough for its caption and rows, so that
+//    every row reads over the painting in the four windows. In the play copy alone"): the block stands on the
+//    kit's row plate (`ZOOM_PLATE_PART`, a painted part the kit lays under words on Pause and the results), its
+//    words of the kit's own text styles and in from every edge of the plate by the inset of the kit
+//    (src/ui/sheet-inset.ts `kitInset`). PICKS of mine under that order (game-plan names none of this; the
+//    order's words above): the plate is as wide as its band and the rows stand inside it; the door's LINE over
+//    it is not of the block and stands as it stood, on no plate; where a band does not hold the plate with the
+//    kit's least gap between the caption and the rows, the caption stands on the rows; where the rows' words
+//    would break inside the plate, the plate reaches past the band's right end by its two insets (the sideways
+//    phone's fresh Title takes both: the design box ends a point and a half short, and "75 (today)" needs the
+//    column's whole width); where no band holds the block with its plate at all, the block is laid as
+//    it was before the order, words alone, so that no file loses the choice to the plate
+//    (tests/app/review-plate.test.ts names those files); Main's block is the Title's, plate and all.
+//    (d) THE BLOCK LIES OVER NO PICTURE (the lead's order of Dec 9, 2026, 1:35 AM MT, row O2207): where no band
+//    holds it clear of the rider's picture it is left off, plate and words (`BLOCK_OVER_PICTURES`, and its undo).
 //    (b) the choice is laid as one block under the line where that holds it, else in the first of the line's
 //    bands that does, and where none holds it it is not laid (the line stands without it); (c) a Restart from Pause is a start, and carries what the
 //    door says at that press (rule 4: "every level started in that copy carries it").
@@ -47,6 +62,7 @@ import * as title from '../ui/binders/title';
 import * as map from '../ui/binders/world_map';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { needOf } from '../ui/own-words';
+import { kitInset } from '../ui/sheet-inset';
 import { designBox } from '../ui/window-rule';
 import type { Family } from '../ui/window-rule';
 import { hasWords } from '../ui/words';
@@ -81,6 +97,10 @@ export const ZOOM_TODAY = '(today)';
 export const zoomControl = (row: number): string => `review.field_zoom.${row}`;
 /** The name of a row's element. */
 export const zoomName = (row: number): string => `field view ${row} (the review door)`;
+/** The name of the plate the block stands on (pick 5 (a)): a built game that holds this name lays the block on a plate. */
+export const ZOOM_PLATE_NAME = 'field view plate (the review door of the play copy, src/app/review-door.ts)';
+/** The plate's part: the kit's row plate (src/data/ui/kit_parts.json `plate.row`: "only with words"), a piece the kit already holds. */
+export const ZOOM_PLATE_PART = 'plate.row';
 const HUNDREDTHS = 100; // a unit: a share is shown as hundredths (rule 8)
 /** A row as the door shows it: its hundredths, and the mark where it is the row a start that carries none takes. */
 export const zoomLabel = (value: number, today: number): string => `${Math.round(value * HUNDREDTHS)}${value === today ? ` ${ZOOM_TODAY}` : ''}`;
@@ -220,20 +240,25 @@ function bandsOf(file: LayoutFile, all: readonly LayoutElement[]): { x: number; 
 /**
  * A file with the pieces `make` gives for the first band that holds them: inside the design box and on no thing
  * of the screen, first with the rider's picture kept clear as well, then with the pieces let over it. The same
- * file where no band holds them.
+ * file where no band holds them. Given more than one maker, a band is asked of each in their order before the
+ * next band is: the first that it holds stands.
  */
-function placed(file: LayoutFile, make: (x: number, y: number, width: number) => LayoutElement[] | null, under?: LayoutElement): LayoutFile {
+type Make = (x: number, y: number, width: number) => LayoutElement[] | null;
+function placed(file: LayoutFile, makes: Make | readonly Make[], under?: LayoutElement, overPictures = true): LayoutFile {
   const all = things(file.elements);
   const own = bandsOf(file, all);
   if (own === null) return file;
   // `under`: a piece the door laid before; the first band is the one under it by the kit's least gap, as wide as it.
   const bands = under === undefined ? own : [{ x: boxOf(under)[X], y: boxOf(under)[Y] + boxOf(under)[H] + shapes[file.shape]!.gap_min, width: boxOf(under)[W] }, ...own];
-  for (const overPicture of [false, true]) {
+  // `overPictures` false: the pieces are laid clear of every picture or not at all (the block, pick 5 (d)).
+  for (const overPicture of overPictures ? [false, true] : [false]) {
     for (const band of bands) {
-      const pieces = make(band.x, band.y, band.width);
-      if (pieces === null || pieces.some((p) => !inside(boxOf(p), file.shape))) continue;
-      if (pieces.some((p) => all.some((e) => (!overPicture || !isPicture(e)) && hits(boxOf(p), boxOf(e))))) continue;
-      return { ...file, elements: pieces.reduce((els, p) => laidIn(els, p), file.elements) };
+      for (const make of typeof makes === 'function' ? [makes] : makes) {
+        const pieces = make(band.x, band.y, band.width);
+        if (pieces === null || pieces.some((p) => !inside(boxOf(p), file.shape))) continue;
+        if (pieces.some((p) => all.some((e) => (!overPicture || !isPicture(e)) && hits(boxOf(p), boxOf(e))))) continue;
+        return { ...file, elements: pieces.reduce((els, p) => laidIn(els, p), file.elements) };
+      }
     }
   }
   return file;
@@ -258,20 +283,41 @@ function withLine(file: LayoutFile): LayoutFile {
 }
 
 /**
+ * Whether the block of the choice may lie over a picture of the screen (the rider's layer) where no band holds
+ * it clear of one. PICK 5 (d) (the lead's order of Dec 9, 2026, 1:35 AM MT, sa9 (b), row O2207: "where the block
+ * is laid the plate lies over no picture, in every carried file; your pick how (another place, a narrower plate,
+ * or the block left off where no room holds it; say which and its undo)"): THE BLOCK IS LEFT OFF where no band
+ * holds it clear of every picture; the door's line stands without it, as where no band holds it at all (pick 5
+ * (b)). Before it is left off the block is tried with no plate, which is narrower and lower by the plate's
+ * edges. Another place than the five bands is NOT SEARCHED FOR. tests/app/review-plate.test.ts names the files
+ * that lose the block. TO UNDO: this one word, true.
+ */
+const BLOCK_OVER_PICTURES = false;
+
+/**
  * The Title or Main with the door's choice (pick 5): the caption, and under it by the kit's least gap the rows
  * of the list side by side, each as wide as the others and as high as a chip of the family, its words on one
- * line. The same file where the data holds no list, or no band holds the block.
+ * line; under them all the kit's plate, as wide as the band, the caption and the rows in from each of its edges
+ * by the inset of the kit (pick 5 (a)); where a band does not hold the plate so, the caption stands on the rows
+ * with no gap (a row's words stand in the middle of its height, so the lines stay apart); where it does not
+ * hold it so either (a row's words would break), the plate reaches past the band's right end by its two insets
+ * and the words keep the band's whole width, first with the gap, then with none. Where no band holds
+ * the block with its plate, the block alone, as wide as its band. Never over a picture (`BLOCK_OVER_PICTURES`).
+ * The same file where the data holds no list, or no band holds the block.
  */
 function withChoice(file: LayoutFile, zoom: Zoom): LayoutFile {
   if (zoom.rows.length === 0) return file;
   const shape = shapes[file.shape]!;
   const gap = shape.gap_min;
-  return placed(file, (x, y, width) => {
+  const block = (plated: boolean, air: number, past = false): Make => (left, up, across) => {
+    const pad = plated ? kitInset({ part: ZOOM_PLATE_PART }, file) : 0;
+    // `past`: the plate reaches past the band's right end by its two insets, so the words keep the band's whole width.
+    const [x, y, width] = [left + pad, up + pad, past ? across : across - pad - pad];
     const caption = wordsAt(file, ZOOM_CAPTION_NAME, { text: zoomCaption(zoom.chosen) }, ZOOM_STYLE.row, x, y, width);
     if (caption === null) return null;
     const each = (width - gap * (zoom.rows.length - 1)) / zoom.rows.length;
     if (each < shape.sizes.chip.min_w) return null;
-    const top = y + boxOf(caption)[H] + gap;
+    const top = y + boxOf(caption)[H] + air;
     const rows: LayoutElement[] = [];
     for (const [i, value] of zoom.rows.entries()) {
       const ridden = zoom.ridden.includes(value);
@@ -283,8 +329,14 @@ function withChoice(file: LayoutFile, zoom: Zoom): LayoutFile {
       if (needOf(row, file)?.lines !== 1) return null;
       rows.push(row);
     }
-    return [caption, ...rows];
-  }, file.elements.find((el) => el.name === REVIEW_NAME));
+    if (!plated) return [caption, ...rows];
+    // The plate first, so it is drawn under the words: it says nothing and takes no press.
+    const plate: LayoutElement = { name: ZOOM_PLATE_NAME, part: ZOOM_PLATE_PART, box: [left, up, width + pad + pad, top + shape.sizes.chip.h + pad - up] };
+    return [plate, caption, ...rows];
+  };
+  const under = file.elements.find((el) => el.name === REVIEW_NAME);
+  const plated = placed(file, [block(true, gap), block(true, 0), block(true, gap, true), block(true, 0, true)], under, BLOCK_OVER_PICTURES);
+  return plated !== file ? plated : placed(file, block(false, gap), under, BLOCK_OVER_PICTURES);
 }
 
 /** The setting of addendum 034, by its name: the row the door opens at. The review copy's alone. */

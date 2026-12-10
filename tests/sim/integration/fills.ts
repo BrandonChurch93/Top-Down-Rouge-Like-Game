@@ -162,6 +162,14 @@ export function fillFaults(events: readonly SimEvent[], state: State, worldTick:
       // number and "its maker gone" as no body of that id in the list, the last moment the plan can mean;
       // a maker dead and still listed is not asked for. To undo: the one line below.
       if (barrier.until === Number.MAX_SAFE_INTEGER && barrier.ownerId !== undefined && !state.enemies.some((e) => e.id === barrier.ownerId)) faults.push(`the barrier ${barrier.id} has no end and its maker, the body ${barrier.ownerId}, is no longer listed`);
+      // S2, the maker's name (row O2071, "a no-end barrier that names no maker"; my line to the lead of
+      // Dec 9, 2026, 5:16 AM MT): the line above can hold a barrier to its maker only where it names one.
+      // PICK (game-plan/ENEMIES-bosses.md l.161, "When a boss dies, everything it made is cleared at once",
+      // does not say how a thing is known for its maker's, and the contract's Barrier.ownerId is optional,
+      // src/sim/contract/types.ts l.1831 to l.1832): a barrier with no end that a body's module owns
+      // ('boss', 'enemies') names the body that will lower it; one of the field's or the director's has
+      // no body to name and is not asked for. To undo: the one line below.
+      if (barrier.until === Number.MAX_SAFE_INTEGER && barrier.ownerId === undefined && (barrier.owner === 'boss' || barrier.owner === 'enemies')) faults.push(`the barrier ${barrier.id} of the module ${barrier.owner} has no end and names no maker`);
     }
   }
 

@@ -6,7 +6,8 @@
 //   Field#unit<i>  by place: the measure number i (from nought) of that unit among the field's measures
 //   Field~words    by the plan's own words: the first number after `words` in the field's text
 //   Field/pattern/ by the plan's own words as a pattern with one group: what the group holds, figures or a
-//                  count in a word (the behaviours owner's reads; pipeline/behaviour-numbers.where.tsv)
+//                  count in a word (the behaviours owner's reads; pipeline/behaviour-numbers.where.tsv), or,
+//                  where it is neither, a place in an order in a word ("second") or a numeral ("III")
 // A read may open with "Other heading|" to take another card's field (a value the plan states once), and
 // "Other heading|=key" takes the number another card of the same where file holds under that key.
 // The same reader lays the behaviours' cards (views.behaviourAttacks) from their own where file.
@@ -27,6 +28,11 @@ const HEADER = ['card', 'key', 'read'];
 const NUMBER = /-?\d+(?:\.\d+)?/;
 // A count the plan writes as a word, at the place of its count (none of them a value of the game).
 const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+// A place in an order the plan writes as a word ("between the second and fourth keys"), from the first, and a
+// phase the plan writes as a numeral ("In Phase III"), from I: read only where the group holds neither a count
+// word nor figures, so that no read that stood before reads otherwise (none of them a value of the game).
+const ORDER_WORDS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
+const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
 /**
  * @param {{cards: any[]}} enemyCards the enemy cards (heading, file, fields{raw, measures})
@@ -86,9 +92,12 @@ export function readEliteNumbers(enemyCards, enemyProv, cardMeasures, file, clas
       const found = re.exec(field.raw)?.[1];
       if (found === undefined) throw new EliteNumberError(`${rowAt}: the ${fieldName} of "${from}" no longer holds the words of the pattern /${source}/ (the key ${key} of ${heading})`);
       const count = COUNT_WORDS.indexOf(found.toLowerCase());
-      value = count >= 0 ? count : /^\d+(?:\.\d+)?$/.test(found) ? Number(found) : NaN;
+      const figures = /^\d+(?:\.\d+)?$/.test(found);
+      const order = count >= 0 || figures ? -1 : ORDER_WORDS.indexOf(found.toLowerCase());
+      const numeral = count >= 0 || figures || order >= 0 ? -1 : NUMERALS.indexOf(found);
+      value = count >= 0 ? count : figures ? Number(found) : order >= 0 ? order + 1 : numeral >= 0 ? numeral + 1 : NaN;
       if (!Number.isFinite(value)) throw new EliteNumberError(`${rowAt}: the words of the pattern /${source}/ in the ${fieldName} of "${from}" hold no number: "${found}" (the key ${key} of ${heading})`);
-      how = `the plan's words at the group of the pattern /${source}/${count >= 0 ? ` (the count word "${found}")` : ''}`; byPattern++;
+      how = `the plan's words at the group of the pattern /${source}/${count >= 0 ? ` (the count word "${found}")` : order >= 0 ? ` (the order word "${found}")` : numeral >= 0 ? ` (the numeral "${found}")` : ''}`; byPattern++;
     } else if (rest[mark] === '#') {
       const m = /^([A-Za-z]+)(\d+)$/.exec(tail);
       if (!m) throw new EliteNumberError(`${rowAt}: the read "${read}" is no read by place`);

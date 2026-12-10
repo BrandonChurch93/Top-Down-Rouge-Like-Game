@@ -14,7 +14,8 @@ import { casesOf } from '../../../src/scenes/level/table';
 import { ANY } from '../../../src/world/index';
 import { MARK_ROWS, cardOf, dangerPalette, painterFaults, paintNumbers, unknownLooks } from '../../../src/world/marks/index';
 import { AURA, BRACKET, CUE, NEUTRAL, SOLID, SPARK, SPOT, STRIP } from '../../../src/world/marks/numbers';
-import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, NEUTRAL_WORDS, SOLID_LOOK, WARNING_CASES, hazard, warning, widths } from '../../../src/world/marks/paint';
+import { markFamilyOf } from '../../../src/sim/contract/marks';
+import { AURA_WORDS, COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, NEUTRAL_WORDS, SOLID_LOOK, WARNING_CASES, hazard, warning, widths } from '../../../src/world/marks/paint';
 import type { WorldItem } from '../../../src/contracts/world';
 import { count, item, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
@@ -488,16 +489,32 @@ describe('the neutral families of the contract (spark, aura, spot, bracket): eac
   const CIRCLE = ['spark', 'aura', 'spot'] as const;
   const MOMENTS: readonly Partial<WorldItem>[] = [{ t: 0 }, { t: 0.2 }, { t: 0.6 }, { t: 1 }, { form: 'live', t: 1, liveAt: 3 }];
 
-  it('the painter\'s words are the contract\'s, where the contract has them (R71), with its red control', () => {
+  // THE FOUR AURAS THAT SAY WHICH THEY ARE (MARKS 204; tests/world/marks/aura-words.test.ts) stand in the
+  // painter AHEAD of the contract: the contract builder's f3aa72e1 (Dec 9, 2026, 10:35 PM MT, on
+  // agent/door-cover) lays them in NEUTRAL_MARK_KINDS, and that sha goes under no pushed head of the painter's
+  // (the lead's standing word; his mp39 of 10:52 PM MT). So a word of AHEAD may be the painter's alone until
+  // the contract's list holds it; from then on the two lists are held whole against each other, as before.
+  // RED FIRST on a merge with f3aa72e1 (the contract builder's measure of 10:28 PM MT): "tests/world/marks/
+  // looks.test.ts l.497 (NEUTRAL_WORDS of paint.ts l.174 against the list: 1 failed)".
+  const AHEAD: readonly string[] = AURA_WORDS;
+  it('the painter\'s words are the contract\'s, where the contract has them (R71), with its red control; a word ahead of the contract is one of the four auras alone', () => {
     const theirs = (contract as Record<string, unknown>)['NEUTRAL_MARK_KINDS'];
     // A base of before R71 has no such list: the painter's words are then ahead of the contract, and held to
     // the four the lead read out of it (12:03 PM MT).
     const held: readonly string[] = Array.isArray(theirs) ? (theirs as string[]) : ['spark', 'aura', 'spot', 'bracket'];
     const apart = (a: readonly string[], b: readonly string[]): string[] => [...a.filter((w) => !b.includes(w)), ...b.filter((w) => !a.includes(w))];
-    expect(apart(held, NEUTRAL_WORDS), 'the neutral words: the contract\'s list and the painter\'s').toEqual([]);
+    // The words ahead: those of AHEAD the contract's list does not hold yet. All four or none: the contract lays them together.
+    const ahead = AHEAD.filter((w) => !held.includes(w));
+    expect([0, AHEAD.length], 'the auras ahead of the contract: all of them, or none').toContain(ahead.length);
+    const mine = NEUTRAL_WORDS.filter((w) => !ahead.includes(w));
+    expect(apart(held, mine), 'the neutral words: the contract\'s list and the painter\'s').toEqual([]);
+    // every word ahead is of a family the contract's list holds (src/sim/contract/marks.ts, markFamilyOf)
+    for (const w of ahead) expect(held, w).toContain(markFamilyOf(w));
     // RED CONTROL: a word the contract gains, and a word the painter has alone, each part the two lists.
-    expect(apart([...held, 'a word nobody has'], NEUTRAL_WORDS)).toEqual(['a word nobody has']);
-    expect(apart(held, NEUTRAL_WORDS.slice(1))).toEqual([NEUTRAL_WORDS[0]]);
+    expect(apart([...held, 'a word nobody has'], mine)).toEqual(['a word nobody has']);
+    expect(apart(held, mine.slice(1))).toEqual([mine[0]]);
+    // and a word the painter has alone that is not of AHEAD parts them too
+    expect(apart(held, [...mine, 'aura.nobody'].filter((w) => !ahead.includes(w)))).toEqual(['aura.nobody']);
   });
 
   for (const word of CIRCLE) {
