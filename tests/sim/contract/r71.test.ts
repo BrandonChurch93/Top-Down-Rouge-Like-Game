@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import {
   DANGER_MARK_KINDS, HAZARD_EFFECTS, HAZARD_MARK_KINDS, NEUTRAL_MARK_KINDS, addHazard, isDangerMarkKind, isNeutralMarkKind, makeFixture,
-  neutralMarkStrays,
+  markFamilyOf, neutralMarkStrays,
 } from '../../../src/sim/contract/index';
 import type { Hazard, HazardEffect, HazardMark, HazardMarkKind } from '../../../src/sim/contract/index';
 import { readLimit } from '../integration/limits';
@@ -37,12 +37,17 @@ describe('R71: the words of a hazard\'s printed footprint', () => {
     expect(HAZARD_MARK_KINDS.filter((kind) => kind !== 'none')).toEqual([...DANGER_MARK_KINDS, ...NEUTRAL_MARK_KINDS]);
   });
 
-  it('the scene\'s four neutral words stand, and the type of HazardMark.kind takes each', () => {
-    for (const kind of ['spark', 'aura', 'spot', 'bracket'] as const) {
+  it('the scene\'s four neutral words stand, the type of HazardMark.kind takes each, and every other neutral word is a pointed word of one of the four families', () => {
+    const four = ['spark', 'aura', 'spot', 'bracket'] as const;
+    for (const kind of four) {
       const mark: HazardMark = hazard(kind, HAZARD_EFFECTS[0]).mark!;
       expect(NEUTRAL_MARK_KINDS).toContain(mark.kind);
     }
-    expect(NEUTRAL_MARK_KINDS.length).toBe(['spark', 'aura', 'spot', 'bracket'].length);
+    // Since the aura's four words (mark-aura-words.test.ts) the list holds more than the four: each of the
+    // others is a word of a family of the four (markFamilyOf), so the families are the scene's four still.
+    const families = new Set(NEUTRAL_MARK_KINDS.map((kind) => markFamilyOf(kind)));
+    expect([...families]).toEqual([...four]);
+    for (const kind of NEUTRAL_MARK_KINDS) expect([kind, (four as readonly string[]).includes(kind) || kind.startsWith(`${markFamilyOf(kind)}.`)]).toEqual([kind, true]);
   });
 
   it('a word is a danger family, a neutral family or none, and never two of them', () => {

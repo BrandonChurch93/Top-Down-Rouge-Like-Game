@@ -1,0 +1,1 @@
+tests/world/kit/ui_kit.hands.test.ts(43,7): error TS6133: 'KEPT' is declared but its value is never read.

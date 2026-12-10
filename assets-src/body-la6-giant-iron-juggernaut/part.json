@@ -1,0 +1,400 @@
+{
+  "part": "body-la6-giant-iron-juggernaut",
+  "pack": "la6",
+  "size": {
+    "px": 493,
+    "L": 1.85,
+    "pick": "game-plan/BALANCE-feel.md l.240: Giant, drawn length 1.85 L, and no setting holds it; 493 px is the Giant Iron Juggernaut's breadth, gauntlet to gauntlet, in the reference pose (the kept look, passed-in/look-giant-iron-juggernaut-crop.png, asked again as the first figure of every sheet) as original/t1_move.png paints it, to which build.py scales every key. tests/world/bodies/big/keys.test.ts reads the plan's table in src/data and fails if this number parts from it."
+  },
+  "anchor": [
+    512,
+    740
+  ],
+  "frames": [
+    {
+      "name": "move-1",
+      "file": "keys/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-2",
+      "file": "keys/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-3",
+      "file": "keys/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "entry-1",
+      "file": "keys/entry-1.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "entry-2",
+      "file": "keys/entry-2.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "entry-3",
+      "file": "keys/entry-3.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "rest-1",
+      "file": "keys/rest-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "rest-2",
+      "file": "keys/rest-2.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "open-1",
+      "file": "keys/open-1.png",
+      "from": "original/t1_opening.png"
+    },
+    {
+      "name": "open-2",
+      "file": "keys/open-2.png",
+      "from": "original/t1_opening.png"
+    },
+    {
+      "name": "flinch-1",
+      "file": "keys/flinch-1.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "flinch-2",
+      "file": "keys/flinch-2.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "ram-tell-1",
+      "file": "keys/ram-tell-1.png",
+      "from": "original/t1_ramtell.png"
+    },
+    {
+      "name": "ram-tell-2",
+      "file": "keys/ram-tell-2.png",
+      "from": "original/t1_ramtell.png"
+    },
+    {
+      "name": "ram-tell-3",
+      "file": "keys/ram-tell-3.png",
+      "from": "original/t1_ramtell.png"
+    },
+    {
+      "name": "ram-strike-1",
+      "file": "keys/ram-strike-1.png",
+      "from": "original/t1_ramstrike.png"
+    },
+    {
+      "name": "ram-strike-2",
+      "file": "keys/ram-strike-2.png",
+      "from": "original/t1_ramstrike.png"
+    },
+    {
+      "name": "ram-recovery-1",
+      "file": "keys/ram-recovery-1.png",
+      "from": "original/t1_ramrecovery.png"
+    },
+    {
+      "name": "ram-recovery-2",
+      "file": "keys/ram-recovery-2.png",
+      "from": "original/t1_ramrecovery.png"
+    },
+    {
+      "name": "ram-recovery-3",
+      "file": "keys/ram-recovery-3.png",
+      "from": "original/t1_ramrecovery.png"
+    },
+    {
+      "name": "breaker-tell-1",
+      "file": "keys/breaker-tell-1.png",
+      "from": "original/t1_breakertella.png"
+    },
+    {
+      "name": "breaker-tell-2",
+      "file": "keys/breaker-tell-2.png",
+      "from": "original/t1_breakertella.png"
+    },
+    {
+      "name": "breaker-tell-3",
+      "file": "keys/breaker-tell-3.png",
+      "from": "original/t1_breakertellb.png"
+    },
+    {
+      "name": "breaker-tell-4",
+      "file": "keys/breaker-tell-4.png",
+      "from": "original/t1_breakertellb.png"
+    },
+    {
+      "name": "breaker-strike-1",
+      "file": "keys/breaker-strike-1.png",
+      "from": "original/t1_breakerstrike.png"
+    },
+    {
+      "name": "breaker-strike-2",
+      "file": "keys/breaker-strike-2.png",
+      "from": "original/t1_breakerstrike.png"
+    },
+    {
+      "name": "breaker-recovery-1",
+      "file": "keys/breaker-recovery-1.png",
+      "from": "original/t1_breakerrecovery.png"
+    },
+    {
+      "name": "breaker-recovery-2",
+      "file": "keys/breaker-recovery-2.png",
+      "from": "original/t1_breakerrecovery.png"
+    },
+    {
+      "name": "breaker-recovery-3",
+      "file": "keys/breaker-recovery-3.png",
+      "from": "original/t1_breakerrecovery.png"
+    },
+    {
+      "name": "death-1",
+      "file": "keys/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-2",
+      "file": "keys/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-3",
+      "file": "keys/death-3.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-move-1",
+      "file": "edge/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-2",
+      "file": "edge/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-3",
+      "file": "edge/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-entry-1",
+      "file": "edge/entry-1.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-entry-2",
+      "file": "edge/entry-2.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-entry-3",
+      "file": "edge/entry-3.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-rest-1",
+      "file": "edge/rest-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-rest-2",
+      "file": "edge/rest-2.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-open-1",
+      "file": "edge/open-1.png",
+      "from": "original/t1_opening.png"
+    },
+    {
+      "name": "edge-open-2",
+      "file": "edge/open-2.png",
+      "from": "original/t1_opening.png"
+    },
+    {
+      "name": "edge-flinch-1",
+      "file": "edge/flinch-1.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "edge-flinch-2",
+      "file": "edge/flinch-2.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "edge-ram-tell-1",
+      "file": "edge/ram-tell-1.png",
+      "from": "original/t1_ramtell.png"
+    },
+    {
+      "name": "edge-ram-tell-2",
+      "file": "edge/ram-tell-2.png",
+      "from": "original/t1_ramtell.png"
+    },
+    {
+      "name": "edge-ram-tell-3",
+      "file": "edge/ram-tell-3.png",
+      "from": "original/t1_ramtell.png"
+    },
+    {
+      "name": "edge-ram-strike-1",
+      "file": "edge/ram-strike-1.png",
+      "from": "original/t1_ramstrike.png"
+    },
+    {
+      "name": "edge-ram-strike-2",
+      "file": "edge/ram-strike-2.png",
+      "from": "original/t1_ramstrike.png"
+    },
+    {
+      "name": "edge-ram-recovery-1",
+      "file": "edge/ram-recovery-1.png",
+      "from": "original/t1_ramrecovery.png"
+    },
+    {
+      "name": "edge-ram-recovery-2",
+      "file": "edge/ram-recovery-2.png",
+      "from": "original/t1_ramrecovery.png"
+    },
+    {
+      "name": "edge-ram-recovery-3",
+      "file": "edge/ram-recovery-3.png",
+      "from": "original/t1_ramrecovery.png"
+    },
+    {
+      "name": "edge-breaker-tell-1",
+      "file": "edge/breaker-tell-1.png",
+      "from": "original/t1_breakertella.png"
+    },
+    {
+      "name": "edge-breaker-tell-2",
+      "file": "edge/breaker-tell-2.png",
+      "from": "original/t1_breakertella.png"
+    },
+    {
+      "name": "edge-breaker-tell-3",
+      "file": "edge/breaker-tell-3.png",
+      "from": "original/t1_breakertellb.png"
+    },
+    {
+      "name": "edge-breaker-tell-4",
+      "file": "edge/breaker-tell-4.png",
+      "from": "original/t1_breakertellb.png"
+    },
+    {
+      "name": "edge-breaker-strike-1",
+      "file": "edge/breaker-strike-1.png",
+      "from": "original/t1_breakerstrike.png"
+    },
+    {
+      "name": "edge-breaker-strike-2",
+      "file": "edge/breaker-strike-2.png",
+      "from": "original/t1_breakerstrike.png"
+    },
+    {
+      "name": "edge-breaker-recovery-1",
+      "file": "edge/breaker-recovery-1.png",
+      "from": "original/t1_breakerrecovery.png"
+    },
+    {
+      "name": "edge-breaker-recovery-2",
+      "file": "edge/breaker-recovery-2.png",
+      "from": "original/t1_breakerrecovery.png"
+    },
+    {
+      "name": "edge-breaker-recovery-3",
+      "file": "edge/breaker-recovery-3.png",
+      "from": "original/t1_breakerrecovery.png"
+    },
+    {
+      "name": "edge-death-1",
+      "file": "edge/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-death-2",
+      "file": "edge/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-death-3",
+      "file": "edge/death-3.png",
+      "from": "original/t1_death.png"
+    }
+  ],
+  "looks": [
+    {
+      "kind": "enemy",
+      "look": "enemy_la6_giant_iron_juggernaut",
+      "form": "giant",
+      "sets": {
+        "move": [
+          "move-1",
+          "move-2",
+          "move-3"
+        ],
+        "entry": [
+          "entry-1",
+          "entry-2",
+          "entry-3"
+        ],
+        "rest": [
+          "rest-1",
+          "rest-2"
+        ],
+        "open": [
+          "open-1",
+          "open-2"
+        ],
+        "flinch": [
+          "flinch-1",
+          "flinch-2"
+        ],
+        "ram-tell": [
+          "ram-tell-1",
+          "ram-tell-2",
+          "ram-tell-3"
+        ],
+        "ram-strike": [
+          "ram-strike-1",
+          "ram-strike-2"
+        ],
+        "ram-recovery": [
+          "ram-recovery-1",
+          "ram-recovery-2",
+          "ram-recovery-3"
+        ],
+        "breaker-tell": [
+          "breaker-tell-1",
+          "breaker-tell-2",
+          "breaker-tell-3",
+          "breaker-tell-4"
+        ],
+        "breaker-strike": [
+          "breaker-strike-1",
+          "breaker-strike-2"
+        ],
+        "breaker-recovery": [
+          "breaker-recovery-1",
+          "breaker-recovery-2",
+          "breaker-recovery-3"
+        ],
+        "death": [
+          "death-1",
+          "death-2",
+          "death-3"
+        ]
+      }
+    }
+  ]
+}

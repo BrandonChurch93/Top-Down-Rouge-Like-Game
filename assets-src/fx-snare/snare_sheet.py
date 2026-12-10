@@ -81,7 +81,7 @@ def named():
     setting = lambda const: re.search(r"export const " + const + r" = '(\w+)';", src).group(1)
     snare = json.load(open(os.path.join(HERE, 'pieces/index.json')))
     maw = json.load(open(os.path.join(ROOT, 'assets-src/fx-maw/pieces/index.json')))
-    return {'most': settings['weapon_ground_alpha_max']['value'], 'shut': pick('shut'),
+    return {'most': settings['weapon_ground_alpha_max']['value'], 'shut': pick('shut'), 'dropR': pick('dropR'),
             'ironL': {'base': settings[setting('SNARE_PART_SETTING')]['value'], 'evolved': settings[setting('MAW_PART_SETTING')]['value']},
             'solid': {'base': snare['solidAreaPx'], 'evolved': maw['solidAreaPx']},
             'partRadiusPx': {'base': snare['partRadiusPx'], 'evolved': maw['partRadiusPx']}}

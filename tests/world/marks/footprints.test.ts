@@ -59,9 +59,15 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS });
 // the dress word be laid here AHEAD of the contract, so that the one head is green by tsc) stands here the
 // same way. RED FIRST, 3:08 PM MT, with the row alone: 1 failed of 11 ("the kind ticks: expected [] to have
 // a length of 1"; out/work/marks/a3/ticks-red.log).
+// The four auras that say which they are (`aura.howl`, `aura.toll`, `aura.sun`, `aura.chime`: MARKS 204; the
+// contract builder's f3aa72e1 of Dec 9, 2026, 10:35 PM MT, on agent/door-cover, and his measure of it: "tsc
+// at tests/world/marks/footprints.test.ts l.62 (KINDS lacks the four keys)") stand here the same way, AHEAD
+// of the contract: neutral families (NEUTRAL_WORDS of paint.ts holds them), so no footprint of the data
+// words them and the looks answer for them (tests/world/marks/aura-words.test.ts).
 const KINDS: Record<MarkKind, true> & Record<string, true> = {
   none: true, cone: true, lane: true, ring: true, boltLine: true, fissure: true, clamp: true, stampede: true,
   spark: true, aura: true, spot: true, bracket: true,
+  'aura.howl': true, 'aura.toll': true, 'aura.sun': true, 'aura.chime': true,
   patch: true, fuse: true,
   chevrons: true,
   sweep: true, 'sweep.against': true,

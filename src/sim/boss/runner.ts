@@ -64,7 +64,7 @@ import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { sayMoment } from './beats';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, boltMark, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Flight, Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -775,6 +775,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     }
     // A knife's line as it is told and checked: as wide as the card, past neither of its ends (BUILD-36; the
     // STAND-IN of role.ts, bandOn). No box in a mark: a Bolt's track is painted with round ends (LR490 l.45).
+    // Each knife says its line as its printed footprint, a Bolt line ("three Bolt lines in a fan", l.568; the
+    // keeper's row O2442; role.ts, boltMark, has the why): a thing of the mark's own, from this tick.
     const marks: Shape[] = knives.map((l) => laneTold(l, k2.wideL));
     const tellS = tellSeconds(ctx.data, own, k2.tellS);
     // The knives lock together and are checked as one mark: "the gaps between them are too tight to count as
@@ -787,7 +789,10 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const raw = frame.raw(state, ctx, k2.class);
     // A shot is spent by its first landed hit (l.156 "A volley is one attack: it can hit the knight once").
     own.hazards = marks.map((shape) =>
-      addHazard(state, { ownerId: body.id, owner: 'boss', attack: k2.name, class: k2.class, phase: 'tell', shape, liveAt, endAt, once: true, raw, own: {} }).id,
+      addHazard(state, {
+        ownerId: body.id, owner: 'boss', attack: k2.name, class: k2.class, phase: 'tell', shape, liveAt, endAt, once: true, raw, own: {},
+        mark: boltMark(shape, state.clock.tick),
+      }).id,
     );
   }
 

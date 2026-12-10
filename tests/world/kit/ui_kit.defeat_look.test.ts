@@ -38,7 +38,8 @@ const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
 /** Victory's carried file, whose own dim is the black it keeps. */
 const VICTORY = ['victory', 'victory_first_clear'] as const;
-/** The way to a Defeat: a ride of the first level ended by End the run (as tests/app/results.test.ts walks it). */
+/** The way to a Defeat: a ride of the first level ended by a real death (tests/app/helpers `toDefeat`, as
+ * tests/app/results.test.ts walks it); End the run goes to the Main menu and is no way here. */
 /** The two blacks by their names in src/data/ui/styles.json: Defeat's is the black of a prompt over a menu
  * (`"dim": true`), Victory's its own. */
 const BLACK = { defeat: styles.dim_layer.color, victory: styles.dim_layer_victory.color };

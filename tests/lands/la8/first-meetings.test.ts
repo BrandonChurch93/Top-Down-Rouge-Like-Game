@@ -3,14 +3,17 @@
 // order, not simultaneity"; l.646: "`Lesson A` means the first new regular role in that level's first-meeting
 // entry ...; `Lesson B` means the second").
 //
-// What the rules do today (src/sim/director/plan-of-level.ts, lessonRoles over newRoles "in roster order"):
-// the lessons of a level are its new roles in the order of the roster's rows, not of the cell. On level 4 of
+// CURED (Dec 9, 2026) by the enemies builder's 807f9be3 on agent/enemies-level4 (the director; the keeper's
+// row O2359): the test below stood as EXPECTED FAIL D1 until the join over that sha, where its mark and its
+// row left (R53). What follows is what the rules did before it.
+// What the rules did (src/sim/director/plan-of-level.ts, lessonRoles over newRoles "in roster order"):
+// the lessons of a level were its new roles in the order of the roster's rows, not of the cell. On level 4 of
 // the land the roster lists the War Banner (Standard of Dawn) before the Flier (Winged Sentinel), so the
 // Standard is taught first and the Sentinel second, where the cell says "Flier, War Banner". MEASURED in a
 // ride of LA8.4 by the test rider (tests/lands/la8/ride.ts, the riders' first seed), Dec 9, 2026: the first
 // Standard of Dawn arrived at 60 s of the level and the first Winged Sentinel at 180 s.
 //
-// The cure is the director's (its owner: the enemies builder). No number of the game is typed here: the cells
+// No number of the game is typed here: the cells
 // are the plan's own (src/data/plan-tables), the levels are the data's.
 import { describe, expect, it, vi } from 'vitest';
 import { levels, planTable } from '../../../src/data/index';
@@ -51,7 +54,7 @@ describe('Land 8: the lessons of a level come in the order of its cell of first 
     expect(mine.length).toBeGreaterThan(0);
   });
 
-  it.fails('EXPECTED FAIL D1 (game-plan/ENEMIES-behaviours.md l.703, l.714; the cure is enemies_builder\'s): on every level the cell names, the lessons are the cell\'s roles in the cell\'s order, less the ones the level\'s first row teaches', () => {
+  it('on every level the cell names, the lessons are the cell\'s roles in the cell\'s order, less the ones the level\'s first row teaches', () => {
     const differences: string[] = [];
     for (const level of mine) {
       const roles = cell(level.level);
