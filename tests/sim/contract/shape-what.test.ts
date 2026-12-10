@@ -10,6 +10,10 @@
 // WeaponShape with the plan's line, the clause of the seam's sentence, the painter's line in
 // kit/REQUESTS.md word for word, and that the bed asks the guard of every ride. Which weapon says which
 // word is the weapons' own; the carrying is the scene's.
+// ONE NAME MORE (the weapons' builder's ask of Dec 9, 2026, 5:17 PM MT, with the lead's yes wb28 of 3:52 PM MT
+// to him, as he told it): the Stormward Snares say `bolt` on a bolt's circle, which the scene would else
+// draw as a snare's. The sentence and the README name it; that the weapon says it is held by the weapons'
+// own tests/sim/weapons/shape_what.test.ts, which comes with his sha and is not under this head.
 // No number of the game is typed: the one length is a setting of the plan, the id is a count of this file.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,6 +34,8 @@ const ONE = 1;
 const NONE = 0;
 /** The two words the order names for the Frostfire Maelstrom, as its weapon is to say them. */
 const WORDS = ['ice', 'fire'] as const;
+/** The word the Stormward Snares say on a bolt's circle (the lead's yes wb28 of Dec 9, 2026, 3:52 PM MT to the weapons' builder, as he told it at 5:17 PM MT). */
+const BOLT = 'bolt';
 /** The painter's line for kit/REQUESTS.md, word for word from his mail of Dec 9, 2026, 2:34 PM MT. */
 const PAINTERS_LINE = 'Q7 asks: a word on a weapon\'s shape for which of its shapes it is where a weapon lays two of one kind (WeaponShape.what?: string, said by the weapon: the Frostfire Maelstrom says `ice` and `fire`; absent on every other shape; no rule reads it), carried by the scene as it is to the item\'s `what` on kind shape.';
 
@@ -140,6 +146,26 @@ describe('WeaponShape.what: which of its shapes a weapon\'s shape is', () => {
     expect(lines.length, words).toBe(ONE);
     expect(said, words).toContain(words);
     expect(said, words).toContain(`BALANCE-weapons.md l.${lines[NONE]}`);
+  });
+
+  it('the sentence over WeaponShape says the Stormward Snares\' word on a bolt\'s circle and none on a snare\'s, with the plan\'s line of the bolt', () => {
+    const said = sentenceOver('src/sim/contract/types.ts', 'export interface WeaponShape {');
+    for (const words of [`the Stormward Snares say ${BOLT} on a bolt's circle and nothing on a snare's`, 'Absent on every other shape']) expect(said, words).toContain(words);
+    const plan = fs.readFileSync(path.join(ROOT, 'game-plan/BALANCE-weapons.md'), 'utf8').split('\n');
+    const words = 'Each snap calls a bolt on the snared spot';
+    const lines = plan.map((row, i) => (row.includes(words) ? i + ONE : NONE)).filter((line) => line > NONE);
+    expect(lines.length, words).toBe(ONE);
+    expect(said, words).toContain(words);
+    expect(said, words).toContain(`BALANCE-weapons.md l.${lines[NONE]}`);
+  });
+
+  it('the README names the Snares\' word beside the Maelstrom\'s two, and the weapon\'s file that says it', () => {
+    const readme = fs.readFileSync(path.join(ROOT, 'src/sim/contract/README.md'), 'utf8');
+    const from = readme.indexOf('### Which of its shapes a weapon\'s shape is: `WeaponShape.what`');
+    expect(from, 'the section of the word in the README').toBeGreaterThan(-ONE);
+    const next = readme.indexOf('\n### ', from + ONE);
+    const section = readme.slice(from, next < NONE ? undefined : next).replace(/`/g, '');
+    for (const words of [`the Stormward Snares say ${BOLT} on a bolt's circle and nothing on a snare's`, 'src/sim/weapons/stormward_snares.ts']) expect(section, words).toContain(words);
   });
 
   it('the README says the word, its guard and what moves', () => {
