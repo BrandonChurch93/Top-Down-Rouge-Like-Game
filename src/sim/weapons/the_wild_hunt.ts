@@ -186,7 +186,7 @@ function tick(f: Fire): void {
     f.own['loosed'] = true;
     // The arrows choose their foes on the tick they are loosed, as the Longbow's do. The beat `volley`: the
     // arrows leave the knight; a volley with nothing left to aim at looses none and says nothing.
-    if (loose(f, arrows, marks)) beat(f, 'volley', f.state.rider.pos);
+    if (loose(f, arrows, marks)) beat(f, 'volley', f.state.rider.pos); else f.own['nextAt'] = f.now; // PICK, l.75: the note at the end of this file.
   }
   // Quiver's hits on one foe in one volley: pairs of volley and foe, kept while an arrow of that volley flies.
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => arrows.some((a) => a.shot === q[0]));
@@ -220,3 +220,13 @@ export const theWildHunt: WeaponDef = {
   id: 'the_wild_hunt', key: 'wildhunt', prefix: 'f', tick,
   reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'extraPierce', 'more.quiverHitShare'],
 };
+
+// PICK (game-plan/BALANCE-weapons.md l.75, `aim_hold_when_empty`: a weapon "with nothing in reach keeps its
+// cooldown full ... so no attack is wasted"; the line names the attack's start and not the tick its wind-up
+// ends): where the volley has nothing to aim at on the tick its wind-up ends, no arrow leaves and no cooldown
+// is spent: the cooldown of that volley is over as of that tick (frame.ts, cycle: `nextAt`), so the next
+// volley starts on the first tick a foe is in reach and spends its cooldown from its own start. As
+// rime_glaive.ts l.83, and as the lead ruled for longbow.ts on Dec 9, 2026, 8:56 AM MT (BALANCE-weapons.md
+// l.312); the lead's wb34 of Dec 9, 2026, 8:00 PM MT. The falcons' clock is the flock's own and is not
+// touched. The note stands here and not at the line of `tick` it speaks of, so that no line of this file
+// moves under the tests and records that name one. To undo: the `else` of that line taken off.
