@@ -26,7 +26,13 @@ export type Intent =
   /** A step of the figure's turn on its plinth, -1 to the left and 1 to the right (game-plan/GAME-PLAN-settings.md l.264, l.265). */
   | { kind: 'turn'; step: 1 | -1 }
   /** A key or a button pressed while a slot of Remap keys listens, by the word of its cap (game-plan/GAME-PLAN-settings.md l.306). */
-  | { kind: 'heard'; key: string };
+  | { kind: 'heard'; key: string }
+  /**
+   * Open Settings (game-plan/GAME-PLAN-settings.md l.291, the Title and Main: "`G` opens Settings", "`Menu` opens
+   * Settings"). `pause`: the button is Pause's too (the plan's own `Menu`, l.266): where no gear takes a press
+   * it is the Pause's.
+   */
+  | { kind: 'settings'; pause?: boolean };
 
 export interface ControlLike { id: string; enabled: boolean; aside?: boolean }
 
@@ -140,13 +146,6 @@ export function listens(core: Core): boolean {
   if (!REMAP_SCREENS.some((id) => id === core.screen().id)) return false;
   return ((core.view() as RemapView | undefined)?.listening ?? null) !== null;
 }
-/**
- * The core's door for a key heard while a slot listens: the view's own answer to it (`heard`, the deed `bind`)
- * walked as a press is. src/app/core.ts is another hand's: until the door stands there the key is taken by
- * nothing, as before.
- */
-interface Hears { heard(key: string): Taken }
-
 /** Take an intent on the screen showing. Returns what it became. */
 export function takeIntent(core: Core, focus: Focus, controls: readonly ControlLike[], intent: Intent): Taken {
   const screen = core.screen();
@@ -194,7 +193,14 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       return has(arrow) ? core.act(arrow) : 'none';
     }
     // l.306: the key is the slot's that listens; with no slot listening it is nobody's.
-    case 'heard': return listens(core) ? (core as Core & Partial<Hears>).heard?.(intent.key) ?? 'none' : 'none';
+    case 'heard': return listens(core) ? core.heard(intent.key) : 'none';
+    case 'settings':
+      // l.291: the key and the button are the tap on the gear, where the screen shows it and it takes a press (the
+      // Title and Main; src/app/core.ts opens the Settings from those two alone). Elsewhere a button that is
+      // Pause's too is the Pause's, and a key or a button that is Open Settings' alone is nothing.
+      // PICK (l.291 names the deed and no focus): the focus stays where it is, as for the turn.
+      if (has(SETTINGS)) return core.act(SETTINGS);
+      return intent.pause === true ? takeIntent(core, focus, controls, { kind: 'pause' }) : 'none';
     case 'pause':
     case 'back':
       // Esc or P, Menu or B: Pause from live play; resume from Pause; cancel from its prompts; nothing on a hand or a chest (LR28).
