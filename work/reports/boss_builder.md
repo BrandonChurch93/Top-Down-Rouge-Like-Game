@@ -1,5 +1,33 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 123: THE JOIN. ONE HEAD: THE BOX (J 121, A MOVER) AND D8 OF LAND 8 (J 122), BY THE LEAD'S bb33
+
+WRITTEN 10:08 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
+over e7686dab6, the one merge of agent/boss-d8 89d8363b7 (J 122) into the box 0fbaa7767 (J 121). A MOVER, by
+the box. Never rebased, never forced. The lead's bb33 (9:50 AM): "join agent/boss-d8 89d8363b and the box
+0fbaa776 by one merge and name me ONE head".
+
+- THE MERGE: src/sim/boss/index.ts joined by git with no conflict (the box's lanes and D8's `marksAtBirth`
+  stand in other lines). One conflict, the top of this file: both reports kept whole, J 122 above J 121.
+  No line of code was written in the merge.
+- MEASURED on the merge, 9:50 to 10:06 AM: my folder with the two guards (`tests/sim/boss
+  tests/tools/skips.test.ts tests/engine-math.test.ts`): 340 files, 335 passed, 5 skipped; 5,662 tests
+  passed, 131 skipped, 10 todo; 0 failed; 950 s. tsc --noEmit: 0. build: 0 (3,787 MB free). plan-values
+  --check: 0. skips --check: 0. mathcheck: 0.
+- NOT RUN on the merge: the other hands' files measured on the box alone (J 121, MEASURED); the Land 8
+  team's ride (measured on D8 alone, J 122, and by them at 9:53 AM); the whole `npm test`.
+- WHAT GOES WITH THIS HEAD, each by its owner, none of it in this head: the lords' Land5Stall
+  (agent/land-5-stall 7b22d3873: the two readings of the Sled-Robber rows; until it is joined
+  tests/lands/la5/boss-cards-ride-1.test.ts is 59 of 61 here, under his name); the Land 8 team's
+  agent/land-8-d8-plain 3d15cc4db (its two rows plain, D8 out of the skips list; red without this head).
+- THE CAUSE OF THE 2 OF 61 (J 121, LEFT RED), now known and agreed by the lead: the test's reading, both
+  rows. On the box ride a Freeze of the rider's weapon stands on the sled 22 ticks inside the stall, so the
+  opening is longer by the hold (LR67) and the act's `since` is moved on: the clause read the moved `since`.
+  And the third Caltrop Spill ends into the ride for the gate, an act with no end, whose way the clause
+  measured from one tick to itself. No fault of the Runner, none of the box.
+- THE PICKS of J 121 (two) and of J 122 (two) stand as they are written below, each with its undo.
+  `lungeBody` is untouched: the lead's ruling follows.
+
 ## J 122: LAND 8, THE ROW D8: A GIANT'S ENTRY MARKS, FROM THE STEP ITS HELPERS ARE BORN, STAND ONLY WHERE A BODY OF THE CALL STANDS
 
 WRITTEN 9:41 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-d8, this report's commit
