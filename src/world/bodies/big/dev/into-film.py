@@ -85,7 +85,7 @@ def main():
     pack = 'the committed pack (public/assets)' if four[0][0]['pack'] == 'public/assets' else f"the pack {four[0][0]['pack']}"
 
     big, small = ImageFont.load_default(size=22), ImageFont.load_default(size=17)
-    head, label, foot, gap = 64, 34, 84, 2
+    head, label, foot, gap = 64, 34, 132, 2
     width, height = 2 * w + gap, head + label + h + label + foot
     width, height = width + width % 2, height + height % 2
     y_play = head + label
@@ -104,12 +104,12 @@ def main():
     base = Image.new('RGB', (width, height), PAPER)
     d = ImageDraw.Draw(base)
     d.text((12, 6), fit(d, f'Dusk Knight - Work In Progress - {body}: {what}', big, width - 24), font=big, fill=INK)
-    d.text((12, 36), fit(d, f"{first['window']} window, the game's own frames at 100 percent, cut to a box round him; {n} frames at {per} a second; {os.path.basename(four[0][0]['replay'])}", small, width - 24), font=small, fill=DIM)
+    d.text((12, 36), fit(d, f"{first['window']} window, the game's own frames at 100 percent, cut to a box round him; {n} frames at {per} a second", small, width - 24), font=small, fill=DIM)
     d.text((12, head + 6), fit(d, f'BEFORE ({tree_before})', small, w - 24), font=small, fill=INK)
     d.text((w + gap + 12, head + 6), fit(d, f'AFTER ({tree_after})', small, w - 24), font=small, fill=INK)
-    d.text((12, height - foot + 6), fit(d, f"the ride: {ride['start']['level']}, {ride['steps']} steps, {ride_word}", small, width - 24), font=small, fill=DIM)
-    d.text((12, height - foot + 30), fit(d, f'{pack}; main {main_text}', small, width - 24), font=small, fill=DIM)
-    d.text((12, height - foot + 54), fit(d, 'under each frame: the step, what the rules said, the key the body\'s own code named for the item its painter was handed', small, width - 24), font=small, fill=DIM)
+    for k, text in enumerate((f"the ride: {os.path.basename(four[0][0]['replay'])}: {ride['start']['level']}, {ride['steps']} steps", ride_word, pack, f'main {main_text}',
+                              'under each frame: the step, what the rules said, the key the body\'s own code named for the item handed')):
+        d.text((12, height - foot + 6 + 24 * k), fit(d, text, small, width - 24), font=small, fill=DIM)
     d.line([(w, head), (w, head + label + h + label)], fill=RULE, width=gap)
 
     out_dir = os.path.join(ROOT, 'assets-src', part, 'proof')
