@@ -29,7 +29,7 @@ const FACTOR_SLACK = 0.0002;
 interface Canvas { width: number; height: number; footX: number; footY: number }
 interface Keys { canvas: Canvas; headOver?: Record<string, { over: number; say: string }>; ground?: Record<string, number> }
 interface Yard { size: number; row: string; headOver?: number }
-interface Key { sheet: string; sheetBox: [number, number, number, number]; factor: number; box: [number, number, number, number]; stance: number }
+interface Key { sheet: string; sheetBox: [number, number, number, number]; factor: number; box: [number, number, number, number]; stance: number; longer?: { grown: [number, number, number, number] } }
 interface Index { canvasOverApproved: number; yardsticks: Record<string, Yard>; keys: Record<string, Key> }
 interface Heads { boxes: Record<string, [number, number, number, number]>; cure1?: { say: string; keys: string[] } }
 const json = <T>(rel: string): T => JSON.parse(readFileSync(join(DIR, rel), 'utf8')) as T;
@@ -75,8 +75,13 @@ describe('Castellan Vane: Phase I\'s sweep tell cut smaller by code', () => {
       expect(Math.abs(key.factor - ix.canvasOverApproved / (row.scale * yard.size * over!)), k).toBeLessThanOrEqual(FACTOR_SLACK);
       const [sx0, sy0, sx1, sy1] = key.sheetBox;
       const [x0, y0, x1, y1] = paintOf(k).box;
-      expect(Math.abs((x1 - x0 + 1) - (sx1 - sx0) * key.factor), `${k}: the paint's breadth`).toBeLessThanOrEqual(BOX_SLACK_PX);
-      expect(Math.abs((y1 - y0 + 1) - (sy1 - sy0) * key.factor), `${k}: the paint's height`).toBeLessThanOrEqual(BOX_SLACK_PX);
+      // Dec 10, 2026 (row O1690; tests/world/rider/vane-halberd.test.ts): the tell's halberd is made longer by the cut
+      // after the key is laid, and the index names by how much the box grew at each side (`longer.grown`: left, top,
+      // right, bottom). The paint is the sheet's figure times the factor and that growth; a key the cut does not
+      // make longer has none.
+      const [left, top, right, bottom] = key.longer?.grown ?? [0, 0, 0, 0];
+      expect(Math.abs((x1 - x0 + 1) - ((sx1 - sx0) * key.factor + left + right)), `${k}: the paint's breadth`).toBeLessThanOrEqual(BOX_SLACK_PX);
+      expect(Math.abs((y1 - y0 + 1) - ((sy1 - sy0) * key.factor + top + bottom)), `${k}: the paint's height`).toBeLessThanOrEqual(BOX_SLACK_PX);
     }
   });
 

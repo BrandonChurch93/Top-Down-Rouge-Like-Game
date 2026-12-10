@@ -466,6 +466,102 @@
    }
   }
  },
+ "longer": {
+  "say": "THE HALBERD OF PHASE I'S SWEEP TELL MADE AS LONG AS THE GUARD'S, BY CODE, NO TAKE (row O1690 of the list, its painter's own fault of Dec 5, 2026: `through the sweep's tell of Phase I (p1-v1-tell-1 to -4) the halberd is about a seventh shorter than in the guard and the strike (the tool drew the man larger and the weapon no longer; the cut made both smaller)`; the lead's kp21 of Dec 10, 2026, 4:45 AM MT). MEASURED ANEW on Dec 10 by its painter's eye on a grid of each key, from the blade's tip to the butt's cap: the guard 724 px of the key, the tell's four keys 492, 602, 475 and 465: two thirds to five sixths of it, more than the row said; the wood is what the tool drew short (four broad figures in one row), the head of the weapon came with the man. `yardstick`: the guard's key and its halberd's two ends. `keys`: for each key of the tell its halberd's two ends (`tip`, `butt`) and two points on the middle of the bare wood between the head's collar and the front hand (`wood`, the first the nearer to the head), px of the canvas, PICKS of its painter's eye. cut-keys.py (step 11) parts the wood at the first point, moves the head of the weapon out along the line of the two points and draws the wood between them out to reach it. HOW FAR IS NOT TYPED: the yardstick's length over the factor the key's sheet is cut smaller by (`headOver`: the head of the weapon is already that much smaller, with the man), less the key's own length. MY PICK that all the length goes out at the head: at the butt it would have to pass behind his arm and across his body, which code cannot paint; and in the strike he holds the halberd by its end as well. NO TAKE: the row's own cure was a take of the whole row, and each retake of a whole figure has brought new faults of its own (the Banner's strike, the open recovery); by code not one pixel of the man moves.",
+  "yardstick": {
+   "key": "p1-guard-1",
+   "tip": [
+    1210,
+    445
+   ],
+   "butt": [
+    760,
+    1012
+   ]
+  },
+  "keys": {
+   "p1-v1-tell-1": {
+    "tip": [
+     737,
+     440
+    ],
+    "butt": [
+     1105,
+     767
+    ],
+    "wood": [
+     [
+      892,
+      588
+     ],
+     [
+      903,
+      597
+     ]
+    ]
+   },
+   "p1-v1-tell-2": {
+    "tip": [
+     552,
+     812
+    ],
+    "butt": [
+     1150,
+     878
+    ],
+    "wood": [
+     [
+      760,
+      831
+     ],
+     [
+      798,
+      836
+     ]
+    ]
+   },
+   "p1-v1-tell-3": {
+    "tip": [
+     583,
+     787
+    ],
+    "butt": [
+     1058,
+     792
+    ],
+    "wood": [
+     [
+      787,
+      813
+     ],
+     [
+      835,
+      808
+     ]
+    ]
+   },
+   "p1-v1-tell-4": {
+    "tip": [
+     507,
+     869
+    ],
+    "butt": [
+     972,
+     877
+    ],
+    "wood": [
+     [
+      728,
+      882
+     ],
+     [
+      808,
+      882
+     ]
+    ]
+   }
+  }
+ },
  "stanceSay": "named where one boot alone shows or stands on the line (the other leg is folded under him or thrown up): from the planted boot's outer column to the forward knee's or the lifted boot's, so that his hips stand over the anchor as in the keys beside it",
  "stance": {
   "p3-open-1": [

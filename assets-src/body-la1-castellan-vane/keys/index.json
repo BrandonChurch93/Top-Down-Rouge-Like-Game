@@ -512,12 +512,27 @@
    ],
    "factor": 1.19704,
    "box": [
-    736,
-    438,
-    418,
-    662
+    613,
+    337,
+    541,
+    763
    ],
-   "stance": 264.5
+   "stance": 387.5,
+   "longer": {
+    "by": 159,
+    "vector": [
+     -123,
+     -101
+    ],
+    "breadth": 18,
+    "movedPx": 17408,
+    "grown": [
+     123,
+     101,
+     0,
+     0
+    ]
+   }
   },
   "p1-v1-tell-2": {
    "sheet": "original/t1_p1sweeptell.png",
@@ -530,12 +545,27 @@
    ],
    "factor": 1.19704,
    "box": [
-    550,
+    500,
     578,
-    649,
+    699,
     522
    ],
-   "stance": 450.0
+   "stance": 500.0,
+   "longer": {
+    "by": 50,
+    "vector": [
+     -50,
+     -7
+    ],
+    "breadth": 18,
+    "movedPx": 17535,
+    "grown": [
+     50,
+     0,
+     0,
+     0
+    ]
+   }
   },
   "p1-v1-tell-4": {
    "sheet": "original/t1_p1sweeptell.png",
@@ -548,12 +578,27 @@
    ],
    "factor": 1.19704,
    "box": [
-    505,
+    319,
     606,
-    691,
+    877,
     494
    ],
-   "stance": 495.0
+   "stance": 681.0,
+   "longer": {
+    "by": 186,
+    "vector": [
+     -186,
+     0
+    ],
+    "breadth": 18,
+    "movedPx": 17079,
+    "grown": [
+     186,
+     0,
+     0,
+     0
+    ]
+   }
   },
   "p1-v1-tell-3": {
    "sheet": "original/t1_p1sweepmid.png",
@@ -566,12 +611,27 @@
    ],
    "factor": 1.28991,
    "box": [
-    580,
+    391,
     504,
-    578,
+    767,
     596
    ],
-   "stance": 420.5
+   "stance": 609.5,
+   "longer": {
+    "by": 190,
+    "vector": [
+     -189,
+     20
+    ],
+    "breadth": 21,
+    "movedPx": 17287,
+    "grown": [
+     189,
+     0,
+     0,
+     0
+    ]
+   }
   },
   "p1-v1-strike-1": {
    "sheet": "original/t2_p1sweep.png",
