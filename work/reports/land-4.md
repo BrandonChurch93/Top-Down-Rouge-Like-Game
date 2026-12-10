@@ -9,6 +9,9 @@ mine, with its exit), STATED (another's word, or a figure of my own probe that n
 NOT HANDED IN (this head stands over D5's, which waits for the main that holds B2, the lead's pr14 of 7:35 PM).
 `src/data/MANIFEST.json` is NOT moved on this line; no stored ride is moved or made; four files of
 `tests/lands/la4/rides/` and this record alone are touched by this commit.
+A SLIP OF MINE, said: before the push of this record I typed `git fetch origin main` to set the base of the
+trailer check, against the lead's rule (1) of the disk ("No fetch of a branch name"). Free space before and
+after: 6,059 and 6,056 MB. The base of the check is read by `gh api` from now on.
 
 THE RIDES. MEASURED: `nice -n 15 node bots/run.mjs --level LA4.<n> --seeds 5 --out <file>`, one process at a
 time, on e2fa37407c8bfbdb1b2cd8b4b144071facc3e38a (each table names it as its build): LA4.1 7:36:01 to 7:48:01
@@ -28,9 +31,13 @@ cure), boss 444d64217 (D5's cure, over the boss builder's fac5da5b); bots holds 
 | LA4.10 | 0% | 0% | 100% | 100% |
 
 Five seeds a rider: 20% and 0% are one ride of five (95% 3.6 to 62.4 against 0 to 43.4); I READ NO FALL OUT
-OF IT (STATED). LA4.3's rider none now carries the lent Cinder Hatchets, as the plan asks (E1, E2, E5). The
-other rows of each table moved with the cures (the giants' ridges on LA4.1 and LA4.4; the loan on LA4.3; round
-B's boss on every one): they are in the four files, not copied here.
+OF IT (STATED). LA4.3's rider none now carries the lent Cinder Hatchets, as the plan asks (E1, E2, E5).
+WHAT MOVED, MEASURED by `git diff` of the four files against the tables of 2:27 to 3:32 PM: 107 rows of
+LA4.1's tables, 127 of LA4.3's and 91 of LA4.4's differ; NO ROW of LA4.10's tables differs (its two lines that
+name the build and the modules' commits alone), so round B's boss and D5's cure moved nothing the riders'
+table of the lord's level counts. Which cure moved which row of the other three is not told apart by me
+(UNKNOWN: the giants' ridges, the loan and round B's boss lie under them together). The rows are in the four
+files, not copied here.
 NOT RIDDEN ANEW: LA4.2, LA4.5, LA4.6, LA4.7, LA4.8, LA4.9 (their tables are of 2:27 to 3:32 PM, before round B's
 boss stood under this line), and the kept-alive walk of the ten levels. The ten are owed once more over the
 head that holds D1's and D4's cures, which move LA4.4 and the Khan's fights again.
