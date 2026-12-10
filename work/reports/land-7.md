@@ -3,6 +3,131 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 23: THE SKYLORD'S LOOP ON THE REAL LOOP; D2 STOPPED; ONE TEST LOOSENED TO THE PLAN'S WORD (Dec 9, 2026; written 9:36 PM MT, the clock read)
+
+One new file, `tests/lands/la7/moth-loop.test.ts`, and one test of `tests/lands/la7/queen-helpers.test.ts`
+loosened. No stored ride and no `src/data/MANIFEST.json` moved by this piece. No file outside
+`tests/lands/la7/` and this report. No difference found on this head, so no new mark and no new row.
+
+### What the sha holds
+
+- The loop of the land's Skylord, the Death's-Head Moth (LA7.1) and the Dread Death's-Head Moth (LA7.7), on
+  the real loop: 4 rides (2 forms, seeds 20261202 and 20261203), 3 loops each, the knight kept 3 L off. 1
+  test of the data, 6 tests a ride of the plain form, 7 of the stronger: 27.
+- Held, each from the plan's lines (`game-plan/ENEMIES-bosses.md`): the order of every loop (l.425; the
+  Cross Swoop last in the stronger form, l.462); each tell's time to its strike or dive, with the first
+  loop's extra (l.146); the Block Drop's flight in the rest's place (l.445, 1.2 s after its 0.15 s strike);
+  each dive no longer than the ring is wide at the dive's pace (l.434, 72 ticks); each perch (l.427,
+  1.5 s, 90 ticks, open); the Rookery Call told as the first perch ends, its recovery said when its strike
+  has run, then its recovery and the land's rest before the second Swoop (l.456, l.136 to l.141); the Cross
+  Swoop told as the second perch ends, its second tell as its first dive ends, its own perch (l.468,
+  l.469); the opening last, 120 ticks, the loop starting again at its end (l.142); and that a loop holds no
+  other open stretch.
+- The Moth lost (`game-plan/boss-cards/LA7-gloaming-glade.md` l.138): read of the signature's own state
+  (`dustOwn(fight).lost`, `src/sim/boss/skylord-la7.ts`). Where it is lost, one open stretch stands between
+  the Block Drop and its Swoop, the search (`deathshead.lost_open_s`, 120 ticks), and the Swoop is told as
+  it ends; where it is not, nothing is open there and the Swoop is told as the flight ends. What makes it
+  lost and how often is `signatures.test.ts`'s, not this file's.
+- `queen-helpers.test.ts`, one test loosened by the lead's word (ld7m, 9:27 PM MT). It held that no touch
+  of a hound hurts at all; the plan (`ENEMIES-lords.md` l.41) forbids the touch "Outside that window"
+  only. It now holds: a hound hurts him inside the rest alone, only the first-born, by its card or by its
+  touch, by no other card. The reason is in a comment above the test.
+
+### D2: STOPPED, NOTHING FORCED (the lead's order ld7l; his answer ld7m: the first road, no D3 written)
+
+MEASURED with the lords builder's head `7ced841a79b87586cce0d8a637ea6e7f487e40d0` merged under LAND-7 22
+without a commit (fetched by its full sha, 5,358 MB free; one conflict, `tests/tools/skips.list.ts`, closed
+by hand to 143 rows, the tool's check exit 0; tsc exit 0), then `git merge --abort`: nothing of it is in
+this sha. `npx vitest run tests/lands/la7 tests/tools/skips.test.ts`: 4 failed, 521 passed, 103.44 s, exit
+1, all four in `queen-helpers.test.ts`:
+
+1. D2's own mark fails as it should: the other hound paces (path 7.71 L and 6.93 L on the two seeds).
+2. Both seeds, `expect(tells).toHaveLength(1)`: got 2. The first-born says a second Cut-in tell on the
+   tick it is taken off (11224 = born 10684 + 540; 11168 = born 10628 + 540), 391 ticks after the rest
+   shut. `holdHelper` of `src/sim/boss/lords/frame.ts` sets `holdAttackUntil` to the tick of removal, and
+   the hold lapses on it. l.41: "Outside that window helpers never attack". The lords builder's to cure;
+   written to him at 9:24 PM. UNKNOWN: whether a mark stays on the floor after the body is gone.
+3. Seed 20261202: a hit by contact at tick 10829, inside the rest (10740 to 10833), by the first-born let
+   go. Not a fault by l.41: the test above is loosened for it.
+
+D2's mark and its row stand in this sha. The next ONE head of the lords builder is merged the same road
+when the lead names it.
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| What | Command | Number |
+| --- | --- | --- |
+| types | `npx tsc --noEmit` | exit 0 |
+| the new file | `LA7_SAY=1 npx vitest run tests/lands/la7/moth-loop.test.ts` | 27 passed, 6.96 s, exit 0 (a run before: 6.97 s; the say lines the same byte for byte) |
+| the loosened file | `npx vitest run tests/lands/la7/queen-helpers.test.ts` | 18 passed, 1 expected fail (D2), 31.64 s, exit 0 |
+| the land and the list's test | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 15 files, 551 passed, 1 expected fail (D2), 103.96 s, exit 0 |
+| the list | `node tools/skips.mjs --check` | exit 0 (read of the command itself), 140 rows |
+| build | `npm run build` | exit 0 |
+
+The first, second, fourth, fifth and sixth rows were run on the two files as handed; the third on the
+loosened file as handed, before the whole run, which rides it again.
+
+Red first, on the test's side (one line changed, run, put back, the file compared SAME after each).
+`moth-loop.test.ts`, of 27:
+
+| Bite | Changed | Read |
+| --- | --- | --- |
+| 1 | the perch one tick longer | 5 failed, 22 passed |
+| 2 | the flight after the Block Drop one tick longer | 4 failed, 23 passed |
+| 3 | the rest after the Rookery Call one tick longer | 4 failed, 23 passed |
+| 4 | the search one tick longer | 4 failed, 23 passed |
+| 5 | the opening one tick longer | 4 failed, 23 passed |
+| 6 | the plain form's order swapped | 2 failed, 25 passed |
+| 7 | the first loop's extra left out | 4 failed, 23 passed |
+| 8 | the freezes of a ride read as none | 6 failed, 21 passed |
+
+`queen-helpers.test.ts`, the loosened test, of 19: held of the other hound, 1 failed; the card's own hit
+read as no card's, 1 failed. The old test red on the cure: the 4 failed above, its third.
+
+NOT RUN: the whole `npm test` (the lead's order). NOT RUN: any folder but `tests/lands/la7` and the test of
+the kept list; the lords' folder not run with his head under.
+
+### What the rides read (MEASURED, the say lines of the run above; ticks counted from the ring's lock)
+
+- Order, every loop of every ride, as the plan has it: Block Drop, Swoop, Rookery Call, Swoop, and Cross
+  Swoop in the stronger form. The ring locked at tick 182 in each. Steps: plain 4,089 / 3,888; Dread 5,139 /
+  4,948 (seed 20261202 / 20261203).
+- The Moth was lost once in each of the 4 rides, in the first loop, and in no later loop: it is lost from
+  tick 213, the tick the flight ends (60 entry + 72 tell + 9 strike + 72 flight), lands, searches 120
+  ticks open, and the Swoop is told as the search ends. The flight to the cloud's edge took 25 to 37 ticks.
+- Seed 20261203, no freeze: every perch 90 ticks, every opening 120, every search 120, to the tick. The
+  flight to the middle before the opening: 93 to 101 ticks plain, 94 to 95 Dread (not held: no plan time;
+  on seed 20261202, with freezes among them, 111 to 137).
+- Seed 20261202: 6 freezes a ride (longbow, frost_horn, mutation_frost), each a stretch of 23 ticks; the
+  perches and openings they stood in read 112 and 142 ticks, inside LR67's allowance.
+
+### PICKS (each marked `PICK` in the file with its plan line; each is the reading easiest to undo)
+
+- Where the knight is kept: no range turns the Skylord's loop (l.431, l.441, l.452, l.464 "any range"), so
+  he keeps as he does of the Bombardier (`bombardier.keep_from_L`, 3 L, read by name). Where he stands
+  when a Swoop would be told decides whether the Moth is lost; both ways are held, the ride's way is said.
+- The cause of a held tick is read from the statuses the ride laid, as in LAND-7 19 and 22.
+- The opening begins after the last perch's end; how long after is not held (l.427 gives the flight to
+  the middle no time).
+- `queen-helpers.test.ts`: the touch of the helper let go may hurt inside the window (l.41 is silent
+  there; the lead's reading; the keeper holds the question for a play review).
+
+### NOT HELD, NOT DONE, UNKNOWN, parked
+
+- NOT HELD: the two flights the plan gives no time (to the middle; to the cloud's edge); the Fliers the
+  Rookery Call brings; the dive's length against the lane's length (only its most).
+- NOT DONE: the Breaker and the Runner. A probe of both forms and both seeds read: the Breaker's Overhead
+  Smash recovery open 72 ticks, an open stretch of 108 after a Charge that ended at the wall, its first
+  loop on seed 20261202 begun with the Smash and no Charge, and once 90 + 120 ticks open in one stretch;
+  the Runner's opening 90 ticks, its escape at ticks 2,120 to 2,175. Nothing of it is held and none of it
+  is called a finding: the cards are not yet read against it.
+- UNKNOWN: whether a third seed reads otherwise; whether a knight who never stands in the cloud rides the
+  first loop as the later ones (seen only in loops 2 and 3).
+- Rows sent to the keeper at 9:24 PM (no number back yet): R, the 23 tables of `rides/` that name data
+  0147251e; S, the touch inside the window; T, the tell on the last tick.
+- Parked as before: D2 (above), the lure and runner todos, O1380 step 3, E3 and E4, the wide window,
+  O2473, O2435, O2476, O2484, the Level Up cue. Pictures and sound: NOT NOW.
+
 ## LAND-7 22: THREE BOSSES' LOOPS ON THE REAL LOOP, PLAIN AND STRONGER (Dec 9, 2026; written 9:18 PM MT, the clock read)
 
 One new file, `tests/lands/la7/boss-loop.test.ts`. No stored ride and no `src/data/MANIFEST.json` moved by

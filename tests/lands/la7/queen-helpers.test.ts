@@ -326,11 +326,21 @@ describe('the Queen\'s hounds on the real loop, nothing of the knight\'s hitting
       }
     });
 
-    it(`${name}: a hound hurts him by that card alone and inside the rest: no touch of a hound hurts`, () => {
+    // LOOSENED (LAND-7 23, Dec 9, 2026) to the plan's word: l.41 forbids a helper's touch "Outside that
+    // window"; inside it a let-go helper's touch is the plan's (the lead's reading, ld7m, 9:27 PM MT). Before,
+    // this test held that no touch of a hound hurts at all, which is more than the plan says: with the lords
+    // builder's head 7ced841a merged under (not committed) the first-born's touch hurt him at tick 10829 of
+    // seed 20261202, inside the rest (10740 to 10833), and the test failed on it.
+    // PICK (l.41 is silent on the touch inside the window): the touch of the helper let go may hurt there;
+    // the keeper holds the question for a play review.
+    it(`${name}: a hound hurts him inside the rest alone, and only the first-born, let go: by that card or by its touch, by no other card`, () => {
       const got = rides.get(seed)!;
       const rest = got.rests[0]!;
       for (const h of got.hits) {
-        expect({ id: h.id, attack: h.attack }, `tick ${h.tick}`).toEqual({ id: got.hounds[0]!.id, attack: CARD.name });
+        expect(h.id, `tick ${h.tick}: the hound that hurt him`).toBe(got.hounds[0]!.id);
+        // A hit that is not the card's is of no card told in the ride: the body's touch.
+        if (h.attack !== CARD.name) expect(got.beats.map((x) => x.attack), `tick ${h.tick}: a hit by ${h.attack}`).not.toContain(h.attack);
+        expect(h.tick, `tick ${h.tick}`).toBeGreaterThanOrEqual(rest.from);
         expect(h.tick, `tick ${h.tick}`).toBeLessThan(rest.to);
       }
     });
