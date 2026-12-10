@@ -21,11 +21,14 @@ import { LANDS, landControl } from '../../src/ui/binders/world_map';
 import { pctOf } from '../../src/ui/chest-extras';
 import { textScales } from '../../src/ui/window-rule';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
+import showcase from '../../config/showcase.json';
 import { WINDOW_NAMES, composed, makeCore } from './helpers';
 
 /** This test's own time limit: it walks the app from the Title to the map in every window, at every Text size, and composes carried files. */
 const PAN_BAR_MS = RIDES_LOOP_MS;
 const MAP = 'world_map';
+/** The windows of the config: every key of its table that is a window (one is a note). */
+const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 /** The parts a file names for the bar it draws itself (src/ui/compose.ts). */
 const TRACK = 'scroll.track';
 const THUMB = 'scroll.thumb';
@@ -73,10 +76,9 @@ describe('the pan bar of a map that pans stands where the map stands (O1566, O76
     const walked = new Map<string, number>();
     const off: string[] = [];
     let bars = 0;
-    for (const window of WINDOW_NAMES) for (const scale of textScales()) for (const lands of ACCOUNTS) {
+    for (const window of WINDOWS) for (const scale of textScales()) for (const lands of ACCOUNTS) {
       const pct = pctOf(scale);
-      let first: Core;
-      try { first = atMap(window, cleared(lands), pct); } catch { continue; }
+      const first = atMap(window, cleared(lands), pct);
       if (!composed(first).scrolls.some((sc) => sc.place === true && sc.axis === 'x' && sc.lead === undefined)) continue;
       // The map as it opens, and with each land picked in turn (a land picked changes the moment).
       const picks: (string | null)[] = [null, ...LANDS.map((land) => landControl(land.code))];

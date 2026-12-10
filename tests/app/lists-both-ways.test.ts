@@ -19,11 +19,14 @@ import { LANDS, landControl } from '../../src/ui/binders/world_map';
 import { pctOf } from '../../src/ui/chest-extras';
 import { textScales } from '../../src/ui/window-rule';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
+import showcase from '../../config/showcase.json';
 import { WINDOW_NAMES, composed, makeCore } from './helpers';
 
 /** This test's own time limit: it walks the app from the Title to the map, in every window, and composes carried files. */
 const BOTH_WAYS_MS = RIDES_LOOP_MS;
 const MAP = 'world_map';
+/** The windows of the config: every key of its table that is a window (one is a note). */
+const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 /** The largest Text size the rules hold. */
 const LARGEST = pctOf(Math.max(...textScales()));
 
@@ -60,9 +63,8 @@ describe('a window that moves both ways (O68)', () => {
   it('the focus on a land the window cuts moves the map each way it must, and the land stands whole in it, pressed', () => {
     let maps = 0;
     const told: string[] = [];
-    for (const window of WINDOW_NAMES) {
-      let core: Core;
-      try { core = atMap(window, cleared(LANDS.length)); } catch { continue; }
+    for (const window of WINDOWS) {
+      const core = atMap(window, cleared(LANDS.length));
       if (bothWays(core).length === 0) continue;
       maps += 1;
       const rest = composed(core);
@@ -100,9 +102,8 @@ describe('a window that moves both ways (O68)', () => {
 
   it('a finger that drags the map moves it both ways at once; a wheel moves it each turn its own way; neither moves it past an end', () => {
     let maps = 0;
-    for (const window of WINDOW_NAMES) {
-      let core: Core;
-      try { core = atMap(window, cleared(LANDS.length)); } catch { continue; }
+    for (const window of WINDOWS) {
+      const core = atMap(window, cleared(LANDS.length));
       const rest = composed(core);
       const down = rest.scrolls.find((sc) => sc.axis !== 'x' && otherWay(rest.scrolls, sc) !== undefined);
       if (down === undefined) continue;
