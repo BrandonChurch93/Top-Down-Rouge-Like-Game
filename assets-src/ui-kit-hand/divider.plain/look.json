@@ -1,0 +1,25 @@
+{
+  "note": "The numbers and names look.py reads; it holds none itself. Written by hand. A sheet is a look, not a piece: nothing here reaches the picture divider.plain.png. `rules` lists the three rules the kit builder names (his words of Dec 9, 2026, 3:56 PM MT), each by its layout of a shape and its element's name. `heights_pt` are the box heights the piece is shown at (my pick; the height is the composer's to set). `ground` is the kit's floor the look is laid on (the floor of panel.frame, which Defeat and Victory stand in; the card of the Evolve or Fuse choice has a face of its own, not read here).",
+  "rules_file": "src/data/ui/rules.json",
+  "rules": [
+    { "screen": "Defeat", "layout": "src/ui/layouts/defeat/defeat_boss_ring_{shape}.json", "element": "rule above the gold block" },
+    { "screen": "Victory", "layout": "src/ui/layouts/victory/victory_weapon_revealed_{shape}.json", "element": "rule above the gold block" },
+    { "screen": "Evolve or Fuse choice", "layout": "src/ui/layouts/evolve_fuse_choice/choice_two_changes_{shape}.json", "element": "rule" }
+  ],
+  "heights_pt": [2, 3, 4],
+  "ground": { "row": "floor.iron" },
+  "folder": "proof",
+  "sheet": "Dusk Knight - the plain rule with no star, the piece divider.plain beside the hairline by code at the widths drawn, not approved, a look by script - {w}x{h}.webp",
+  "close": "Dusk Knight - the plain rule with no star, a tip and the middle of divider.plain beside the hairline at 300 percent, not approved, a look by script - {w}x{h}.webp",
+  "face": "fonts/Vollkorn-wght.ttf",
+  "letter_px": 30,
+  "small_px": 24,
+  "ink": [236, 224, 200, 255],
+  "paper": [24, 22, 20, 255],
+  "gap_px": 40,
+  "edge_pt": 6,
+  "close_pt": 36,
+  "zoom": 3,
+  "fine": 8,
+  "quality": 92
+}

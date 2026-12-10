@@ -1,5 +1,42 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 3:21 PM MT, Dec 9: sb1, THE LINED WELL OF SETTINGS AS A KIT PIECE: `well.lined`, f7488ac8 on agent/signs-b-b319 over main 988badfc; a working picture, NOT APPROVED; and what was left of Dec 7
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main 988badfc's, by `git diff --quiet`).
+
+### 1. The piece (the lead's order sb1 of 3:02 PM MT, under rule 24 as a hand of the kit builder; his words of 3:07 PM MT)
+
+- THE HEAD: f7488ac8a80214cd9ee12422dc9732490614e899 = 3dea7cf0 + main 988badfcc1f3260a6bc346f61221a67cef699955 (T61, fetched by its full sha at 5,204 MB free; `git merge --no-ff`, a428e03a, no conflict, its tree equal to main's) + ONE commit: the folder assets-src/ui-kit-hand/well.lined/ (8 files, nothing else of the tree). The commit after it holds this report alone.
+- WHAT IT IS: part `well.lined`, a FRAME of nine parts, `well.lined.png` (PNG, RGBA, 100 x 100 px = 2 x 18 + a run of 64 each way), slice 18 px on the four sides, painted at 3 px per pt, so `slice_pt` 6. The middle its own, one flat field. The record `well.lined.json` is written by the script and says what the binder needs (part, file, kind, size, slice, slice_pt, middle) and what the piece was read from.
+- BY SCRIPT, NO GENERATED TAKE: `make.py` reads no clock and no random number; its numbers are in `make.json` beside it or read from the repo by name. `--check` writes nothing, makes the picture and the record again and compares (the picture by its px: size, mode and every px; the record as written).
+- READ FROM: the element `display well` of src/ui/layouts/settings/focus_group_tab_sideways_phone.json (`fill` rgba(12,9,6,.55), `stroke` rgba(181,138,46,.45), `stroke_w` 1, `radius` 4); the kit's well `well.art.field` (its original, sha256 held to kit.json's) for the inner shade, px for px; the kit's plate `plate.lesson` (the same) for the rim's relief, toned to the layout's stroke (its mean tone kept, no hue taken).
+- WHAT THE PICTURE HOLDS, from the outside in: a rim of 3 px (1 pt) of the stroke's colour at alpha 192 of 255 over the face, its three rows at 1.14, 1.32 and 0.54 of the stroke's tone (a lit bead with a dark inner edge); a dark line of 2 px (the face's colour at alpha 220 and 235); then the face rising to its own alpha 140 by the slice's inner edge. Corner radius 12 px (4 pt).
+- THE SCRIPT PROVES ON ITS OWN PICTURE and fails by name otherwise: every column of the top and bottom runs alike, every row of the side runs alike, the middle one colour, the four sides the same; and that EVERY lined well of the game says the same `fill`, `stroke` and `stroke_w`: 429 elements whose name ends in ` well`, drawn by code with a stroke, in 5 screens (delete_save, import_save, remap_keys, save_notices, settings) under src/ui/layouts and src/packs/layouts. Their radius: 5.5 pt on the computer, 4 pt on the iPad and the sideways phone; the upright phone draws none.
+
+### 2. My picks inside the piece (each in make.py's head, to undo by the line named)
+
+- (a) THE RIM LIES INSIDE THE BOX. By code the stroke stands on the box's edge, half of it outside (src/ui/paint.ts `shape`); a picture cannot paint outside its box. The binder lays the piece half a `stroke_w` larger each way if the rim is to stand where the stroke stood. REASON: the piece must be whole inside its own px.
+- (b) ONE RADIUS, the phone's and the iPad's 4 pt; the computer's wells say 5.5 pt. REASON: a frame holds one corner, and two of the three shapes say 4.
+- (c) THE TOP RUN ALONE of both kit pictures is read and laid round all four sides. REASON: the kit builder's rule that no stretch shows a seam, and a 1 pt rim reads as one bead; the kit's well is lit from above and its four sides differ.
+- (d) The kit's px one for one for the shade (no scale). (e) Where the rim is on the plate and the dark line on the well: found by two shares of make.json (`rim_chroma_share` 0.25, `line_share` 0.5), each must give one run of rows. (f) Luminance by the weights of Rec. 709. (g) `--check` by px, not by the file's bytes (a PNG's bytes turn with the library that packs it).
+
+### 3. Measured, and not
+
+- ON f7488ac8: `make.py` then `make.py --check`: PASS, exit 0, px sha256 9ebea85de7cb40145b070a5c0bef41a3c1ade0567c4e6be7887903f806dc4133; `make.py` and `look.py` run again leave `git status` empty (the picture, the record and both sheets come out byte for byte on this machine).
+- ON f7488ac8, niced 15, one at a time: `npm run marks` PASS, 0 faults (1163 pictures read; the piece carries no block and is none of them); `npm run art -- --check` exit 0, with the note "assets-src/ui-kit-hand: the folder holds no part.json, so the pack takes nothing from it"; tests/tools/marks.test.ts and tests/tools/after-push.test.ts: 2 files, 83 tests passed.
+- NOT RUN: tsc, the rest of vitest, the build, any play (no file of src/, tests/, tools/, pipeline/ or public/ is touched). No row of ASSETS.md is written by me: the piece is made by script from two kit pictures that have their rows; the binder's to say.
+- NOT MEASURED: how the engine's sampler reduces the piece on the computer (3 px to 1) and the iPad (3 to 2). The corner sheet shows the two bounds (by whole areas; by a linear sampler). On the computer the 1 pt rim is one px either way and its relief is not seen there; the dark line reads as a faint second line.
+- THE LOOK (rule (e), by `look.py`, numbers in `look.json`; sheets in proof/): the piece laid as nine parts beside the same box by code on the kit's floor.iron, the largest and the smallest lined well of each of the three shapes at its px per pt (computer 1384 x 594 and 1384 x 404 pt; iPad 924 x 407 and 924 x 283 pt; sideways phone 696 x 184.5 and 696 x 85 pt), and the top left corner at 300 percent three ways (by code, the piece by whole areas, the piece by a linear sampler), the computer's once more at 900 percent. I looked at both: the piece reads as a dim gold bead, a dark inner line and the same face; against the stroke by code it sits half a pt inside and is a little brighter on its outer row.
+- sha256 of each file: make.py 6dfc71450169f8d9269c9bc3bb38f87800f8f8c8c7051240baddb12f3d054f5d; make.json be3e4790af1b0937e89afedeaec1837d3bcc3d9ef147c475cdb8759aa1c90cd1; well.lined.png fe11ee662164d86483075349be0b6341d1214827fa41b6f9d68b14d60483ccb3; well.lined.json c3e26d2e21071b93cf1e271883935e28f9f066c9346a6a5621c2908d69eda5cb; look.py e4749dc4312d90e4b6d5511ceb65c7720847207483bc7aa61c4b207b15aa68e7; look.json 0298a59456b9139733d636bafe9b9a766f30c59f3489b761d9f3eeb4812c6f7b; the corner sheet (2044x1748) 68587877ae3c7bfa540903898ae8857d3e8b265d1e1edfaab6ad13c526575585; the sizes sheet (4392x5707) 908f4de3deb02d2db7bcfec3c58051c030b994debbc8f458738ea646bd5a3b77.
+- Free disk 4,181 MB.
+
+### 4. Left of Dec 7, written here for the first time (MEASURED then, read from /tmp/g/measure/)
+
+- `npm run replay` on the code of 6597d102 (head 3dea7cf0 at its end, the report alone more) ended 9:02:00 AM MT Dec 7, exit 0: "replay: PASS  17 of 17 replays equal at every checkpoint and at the end, and at 30, 60, 120 pictures a second" (7:35:43 to 9:02:00 AM, niced 15, alone). So no stored ride of replays/ or judged/ moved with O1851: MEASURED for all 17.
+- J2's `continue` (tests/sim/boss/bombardier-ring-wall.test.ts l.204) taken out, never committed, the file put back byte for byte: 13 passed, 1 todo, exit 0 at 9:02 AM on 3dea7cf0. Told to J2 9:03 AM Dec 7.
+- out/work/replay (the replay's own record) was removed by me after its end; the log stands in /tmp/g/measure/replay.log.
+- STILL OWED BY ME after sb1: O1968 (the Slam's end `{ skip: true }` to J2's `{ plain: true }`, red first); a word to the capture builder on tools/browser.mjs; row O1110 of OWED rev 219. No gate before the lead names a head.
+
 ## 8:07 AM MT, Dec 7: ONE SHA FOR THE ROUND AFTER T56: 6597d102 on agent/signs-b-b319 (main c1274b26 merged; O1851, the Slag-Vent Slam's plus inside a locked ring); the whole gate on 6315bbcc, FAIL (3 red of 40)
 
 Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main c1274b26's, by `git diff --quiet`).
