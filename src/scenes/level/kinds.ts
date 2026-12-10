@@ -472,6 +472,15 @@ export interface DrawItem {
   boltTold: number | undefined;
   boltOver: number | undefined;
   /**
+   * On the same items (src/contracts/world.ts, WorldItem.boltGround, the contract builder's
+   * 92e5f46b137f5758b937ce54fe237152f83aa8de; the marks' painter's ask of Dec 9, 2026, 6:30 PM MT;
+   * bolt-paths.ts): the place of `boltPath` at which the first piece still listed on the ground begins,
+   * the count of the thing's pieces, from its first and with none skipped, that are listed on the ground no
+   * more: over, or flying as the shot. From `boltOver` to the list's places less one; `boltOver` while no
+   * piece is the shot. Undefined on every item with no `boltPath`.
+   */
+  boltGround: number | undefined;
+  /**
    * kind warning, look `trail` alone (src/contracts/world.ts, WorldItem.path; fox-trail.ts): the places the
    * Runner will stand on, in L, nearest first: the rules' own list as it stands (src/sim/boss/runner-la1.ts,
    * fight.own['runner.la1'].trail), handed and not copied. Undefined on every other item. A reader reads it
@@ -588,7 +597,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined, spin: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, path: undefined,
   };
 }
 
